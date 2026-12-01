@@ -1,0 +1,245 @@
+// Autonoom treinverkeer (puur): AI-treinen volgen de dienstregeling, stoppen aan haltes, openen/sluiten deuren,
+// wachten voor rode seinen; een automatische treindienstleider stelt rijwegen in en regelt inhalingen.
+import { clamp, Rng } from '../core/util.js';
+import { TrainPhysics, SteamBoiler } from '../physics/trainPhysics.js';
+import { aiControl, currentLimit } from './driverAI.js';
+import { trainSpec, profilePos } from './timetable.js';
+import { Interlocking } from '../signalling/interlocking.js';
+
+let UID = 0;
+export class TrainSim {
+  constructor(run, spec) {
+    this.uid = ++UID; this.id = run.id; this.run = run; this.spec = spec; this.dir = run.dir; this.len = spec.lengthM;
+    this.load = run.load ?? 0.5; this.phys = new TrainPhysics(spec, this.load);
+    if (spec.traction === 'steam') { this.boiler = new SteamBoiler(spec.steam); }
+    this.assign = {}; this.stopIdx = 0; this.state = 'run'; this.doors = 0; this.doorTarget = 0; this.dwellUntil = 0;
+    this.delay = 0; this.player = false; this.lzbActive = !!spec.lzb; this.endS = run.endEdge ? run.edgeEnd : null;
+    this.served = new Set(); this.arrivals = {}; this.waitSignal = 0; this.magIdx = 0; this.passengers = Math.round((spec.seats || 0) * this.load);
+    this.lights = 1; this.pantoUp = spec.traction === 'electric';
+  }
+  get nextStop() { return this.run.stops[this.stopIdx] || null; }
+  stopTrack(infra, stop) { const st = infra.stationById[stop.station]; return this.assign[st.id] || st.tracks.find(t => t.id === stop.trackId) || infra.mainTrack(st, this.dir); }
+  get rearS() { return this.sFront - this.dir * this.len; }
+  snapshot() { return { id: this.id, s: this.sFront, v: this.phys.v, dir: this.dir, stopIdx: this.stopIdx, state: this.state, doors: this.doors, delay: this.delay, assign: Object.fromEntries(Object.entries(this.assign).map(([k, v]) => [k, v.id])), phys: this.phys.snapshot(), boiler: this.boiler?.snapshot(), served: [...this.served] }; }
+}
+
+export class TrafficSim {
+  constructor(ctx, runs, catalog, opts = {}) {
+    this.ctx = ctx; this.runs = runs; this.catalog = catalog; this.trains = []; this.byId = new Map();
+    this.ilk = ctx.ilk || new Interlocking(ctx.infra); ctx.ilk = this.ilk;
+    this.ctx.tsr = this.ctx.tsr || []; this.ctx.adhesion = 1;
+    this.manual = new Set(); this.holds = new Map(); this.listeners = []; this.time = 0; this.runIdx = 0; this.rng = new Rng(opts.seed ?? 11);
+    this.maxTrains = opts.maxTrains ?? 70; this.log = [];
+    for (const d of [1, -1]) ctx.infra['sig' + d] = ctx.infra.signals.filter(s => s.dir === d && s.kind !== 'distant').sort((a, b) => d * (a.s - b.s));
+  }
+  on(fn) { this.listeners.push(fn); }
+  emit(type, data) { for (const f of this.listeners) { try { f(type, data); } catch (e) { console.error(e); } } }
+  // ---------- spawnen ----------
+  createTrain(run) { const spec = trainSpec(this.catalog, run.typeId); const hour = Math.floor((this.time % 86400) / 3600); run.load = run.freight ? 1 : (hour >= 6 && hour < 9) || (hour >= 16 && hour < 19) ? 0.85 : 0.45 + this.rng.range(-0.15, 0.15); const t = new TrainSim(run, spec); return t; }
+  intervalFree(dir, s, len, margin = 400, except = null) {
+    for (const o of this.trains) { if (o.dir !== dir || o === except || o.inactive) continue; const a0 = Math.min(o.sFront, o.rearS) - margin, a1 = Math.max(o.sFront, o.rearS) + margin; const b0 = Math.min(s, s - dir * len), b1 = Math.max(s, s - dir * len); if (!(b1 < a0 || b0 > a1)) return false; }
+    return true;
+  }
+  placeAtStation(t, stop, dwelling) {
+    const inf = this.ctx.infra, st = inf.stationById[stop.station];
+    let tr = st.tracks.find(x => x.id === stop.trackId) || inf.mainTrack(st, t.dir);
+    const rtE = this.ilk.rt(st, t.dir).entry; const taken = x => !this.ilk.trackFree(x) || (rtE && rtE.track === x);
+    if (taken(tr)) { const alt = inf.tracksOf(st, t.dir).find(x => !taken(x) && !x.closed && (x.platform || !st.passenger)); if (!alt) return false; tr = alt; }
+    t.assign[st.id] = tr; t.sFront = tr.stopS;
+    if (!this.intervalFree(t.dir, t.sFront, t.len, 30)) return false;
+    if (dwelling) { t.state = 'dwell'; t.doors = 1; t.doorTarget = 1; t.dwellUntil = stop.dep ?? this.time + 60; t.arrivedAt = this.time; }
+    return true;
+  }
+  spawn(run, warm = false) {
+    if (run.cancelled || run.spawned) return null;
+    const t = this.createTrain(run);
+    if (run.startEdge) {
+      t.sFront = run.edgeStart; t.phys.v = Math.min(currentLimitSafe(this.ctx, t), t.spec.phys.vmax) / 3.6 * 0.8;
+      if (!this.intervalFree(t.dir, t.sFront, t.len, 1500)) return null;
+    } else if (!this.placeAtStation(t, run.stops[0], true)) return null;
+    run.spawned = true; this.add(t); return t;
+  }
+  add(t) { this.trains.push(t); this.byId.set(t.id, t); this.ilk.updateOccupancy(this.trains); this.emit('spawn', t); this.magInit(t); }
+  remove(t, why) { t.inactive = true; this.trains = this.trains.filter(x => x !== t); this.byId.delete(t.id); this.emit('despawn', { train: t, why }); }
+  warmStart(T) {
+    this.time = T;
+    for (const run of this.runs) {
+      if (run.cancelled || run.spawnTime > T) continue;
+      const lastStop = run.stops[run.stops.length - 1];
+      const endT = run.endEdge ? run.profile[run.profile.length - 1][0] + 600 : (lastStop.arr ?? 0) + 60;
+      if (T > endT) { run.spawned = true; continue; }
+      const firstDep = run.startEdge ? null : run.stops[0].dep;
+      if (firstDep != null && T < firstDep) { this.spawn(run, true); continue; }
+      const p = profilePos(run, T); if (!p) { run.spawned = true; continue; }
+      const t = this.createTrain(run);
+      // volgende halte bepalen
+      t.stopIdx = run.stops.findIndex(st => run.dir * (st.s - p.s) > 2); if (t.stopIdx < 0) t.stopIdx = run.stops.length;
+      for (let i = 0; i < t.stopIdx; i++) t.served.add(i);
+      let s = p.s, ok = false;
+      for (let k = 0; k < 4 && !ok; k++) { if (this.intervalFree(t.dir, s, t.len, 2200)) ok = true; else s -= t.dir * 3000; }
+      if (!ok || s * t.dir < (t.dir > 0 ? 200 : -(this.ctx.route.L - 200))) { run.spawned = true; continue; }
+      t.sFront = s; t.phys.v = Math.min(p.v, t.spec.phys.vmax / 3.6 * 0.9);
+      // treinen binnen stationszones het juiste spoor geven
+      for (const st of this.ctx.infra.stations) { if (Math.abs(st.s - s) < st.platLen / 2 + st.maxTrans + 300) { const stop = run.stops.find(x => x.station === st.id); const tr = stop ? (st.tracks.find(x => x.id === stop.trackId) || this.ctx.infra.mainTrack(st, t.dir)) : this.ctx.infra.mainTrack(st, t.dir); if (this.ilk.trackFree(tr)) t.assign[st.id] = tr; } }
+      run.spawned = true; this.add(t);
+    }
+    this.ilk.updateOccupancy(this.trains); this.ilk.updateAspects();
+  }
+  // ---------- PZB-magneten ----------
+  magInit(t) { const ms = this.ctx.infra.magnets[t.dir]; t.magIdx = 0; while (t.magIdx < ms.length && t.dir * (ms[t.magIdx].s - t.sFront) < 0) t.magIdx++; }
+  magActive(t, m) {
+    const inf = this.ctx.infra;
+    if (m.exitGroup) { const st = m.station, tr = t.assign[st.id] || inf.mainTrack(st, t.dir); return tr.exitSignal.aspect === 'Hp0'; }
+    if (m.track) { const tr = t.assign[m.signal.station.id] || inf.mainTrack(m.signal.station, t.dir); if (tr !== m.track) return null; }
+    if (m.signal.aspect === 'Zs1' && t.zs1Signal === m.signal.id) return m.hz === 2000 ? false : false;
+    return m.signal.aspect === 'Hp0' || m.signal.aspect === 'Zs1';
+  }
+  // ---------- hoofdstap ----------
+  step(dt) {
+    this.time += dt; const T = this.time, ctx = this.ctx, inf = ctx.infra;
+    // spawnen volgens dienstregeling
+    while (this.runIdx < this.runs.length && this.runs[this.runIdx].spawnTime <= T) {
+      const run = this.runs[this.runIdx];
+      if (!run.spawned && !run.cancelled && this.trains.length < this.maxTrains) { if (!this.spawn(run)) { run.retry = (run.retry || 0) + 1; if (run.retry < 400) { run.spawnTime = T + 15; this.runs.sort((a, b) => a.spawnTime - b.spawnTime); continue; } } }
+      this.runIdx++;
+    }
+    for (const t of this.trains) this.stepTrain(t, dt);
+    for (const t of this.trains.slice()) if (t.state === 'gone') this.remove(t, 'end');
+    this.ilk.updateOccupancy(this.trains); this.ilk.releaseRoutes(this.trains);
+    this.dispatch(); this.ilk.updateAspects();
+  }
+  stepTrain(t, dt) {
+    const ctx = this.ctx, inf = ctx.infra, r = ctx.route, T = this.time;
+    const stop = t.nextStop;
+    // stopdoel
+    t.stopTarget = null;
+    if (stop && !t.served.has(t.stopIdx) && t.state === 'run') { const tr = t.stopTrack(inf, stop); t.stopTarget = tr.stopS; }
+    t.gradeNow = r.grade(t.sFront - t.dir * t.len / 2) * t.dir;
+    // deuren
+    if (t.doorTarget !== t.doors) { t.doors = clamp(t.doors + Math.sign(t.doorTarget - t.doors) * dt / 3, 0, 1); if (t.doors === t.doorTarget) this.emit(t.doors ? 'doorsOpen' : 'doorsClosed', t); }
+    // besturing
+    if (!t.player || t.autopilot) {
+      let c;
+      const holdHere = t.state === 'dwell' || t.doors > 0 || (t.defectUntil && T < t.defectUntil) || t.state === 'ended';
+      c = holdHere ? { power: 0, brake: 1 } : aiControl(ctx, t);
+      t.phys.ctl.power = c.power; t.phys.ctl.brake = c.brake; t.phys.ctl.emergency = false;
+      if (t.boiler) { t.boiler.regulator = c.power; t.boiler.cutoff = 0.25 + 0.5 * c.power; }
+    }
+    if (t.defectUntil && T < t.defectUntil) { t.phys.ctl.power = 0; }
+    const locked = t.doors > 0 || t.doorTarget > 0;
+    if (locked) { t.phys.ctl.power = 0; if (Math.abs(t.phys.v) < 0.5) t.phys.ctl.brake = Math.max(t.phys.ctl.brake, 0.4); }
+    // fysica
+    const env = { grade: t.gradeNow, radius: r.radiusAt(t.sFront), adhesion: ctx.adhesion ?? 1 };
+    if (t.boiler) { t.boiler.step(dt, t.phys.v, 0); env.steamForce = t.boiler.force(t.phys.v, t.spec.phys.tractiveKN * 1000); env.tractionOverride = t.boiler.regulator; }
+    const prevS = t.sFront; const dd = t.phys.step(dt, env); t.sFront += t.dir * dd;
+    t.odometer = (t.odometer || 0) + Math.abs(dd);
+    // magneten / seinpassage
+    const ms = inf.magnets[t.dir];
+    while (t.magIdx < ms.length && t.dir * (ms[t.magIdx].s - t.sFront) <= 0) { const m = ms[t.magIdx++]; const act = this.magActive(t, m); if (act !== null) this.emit('magnet', { train: t, m, active: act }); }
+    if (t.dir * (t.sFront - prevS) > 0) for (const sg of inf['sig' + t.dir]) { const a = t.dir * (sg.s - prevS), b = t.dir * (sg.s - t.sFront); if (a > 0 && b <= 0) { if (sg.kind === 'exit') { const tr = t.assign[sg.station.id] || inf.mainTrack(sg.station, t.dir); if (tr !== sg.track) continue; } this.passSignal(t, sg); } else if (a > 4000) break; }
+    // aankomst
+    if (stop && !t.served.has(t.stopIdx) && t.state === 'run' && t.stopTarget != null && Math.abs(t.phys.v) < 0.05) {
+      const err = t.dir * (t.sFront - t.stopTarget);
+      if (err > -30 && err < 25 && (!t.player || t.autoDoors)) this.arrive(t, stop);
+    }
+    // vertrek
+    if (t.state === 'dwell' && (!t.player || t.autoDoors)) {
+      const stp = t.nextStop;
+      const final = !stp || (stp.dep == null && !t.run.endEdge);
+      const timeUp = T >= t.dwellUntil && (!t.boardingUntil || T >= t.boardingUntil) && !t.conductorHold;
+      if (final) { if (T >= t.dwellUntil) { t.state = 'ended'; t.endAt = T + 20; t.doorTarget = 0; } }
+      else if (t.run.freight) { if (timeUp) { t.doorTarget = 0; t.doors = 0; this.departReady(t); } }
+      else {
+        if (t.doors === 1 && timeUp && !t.conductorMode) t.doorTarget = 0;
+        if (t.doors === 0 && t.doorTarget === 0 && T > t.arrivedAt + 4 && (!t.conductorMode || t.departOrder)) { t.departOrder = false; this.departReady(t); }
+      }
+    }
+    if (t.state === 'ended' && T > t.endAt) t.state = 'gone';
+    if (t.endS != null && t.dir * (t.sFront - t.endS) >= 0) t.state = 'gone';
+    if (t.sFront < 20 || t.sFront > r.L - 20) t.state = 'gone';
+    // wachten voor sein
+    if (Math.abs(t.phys.v) < 0.1 && t.state === 'run') t.waitSignal += dt; else t.waitSignal = 0;
+    // vertraging
+    const nx = t.nextStop; if (nx && nx.arr != null && t.state === 'run') { const lateBy = T - nx.arr; if (lateBy > t.delay) t.delay = Math.max(0, lateBy); }
+  }
+  passSignal(t, sg) {
+    if (sg.aspect === 'Hp0' && !t.ignoreSignals) this.emit('spad', { train: t, sg });
+    if (sg.aspect === 'Zs1') { sg.zs1 = false; if (t.zs1Signal === sg.id) { t.zs1Signal = null; } }
+    this.emit('passSignal', { train: t, sg });
+  }
+  arrive(t, stop) {
+    t.state = 'dwell'; t.arrivedAt = this.time; t.arrivals[t.stopIdx] = this.time;
+    t.delay = stop.arr != null ? Math.max(0, this.time - stop.arr) : 0;
+    const minDwell = t.run.freight ? 30 : 25;
+    t.dwellUntil = stop.dep != null ? Math.max(stop.dep, this.time + minDwell) : this.time + 75;
+    if (!t.run.freight) t.doorTarget = 1; else if (stop.dep == null) { t.doorTarget = 0; }
+    this.emit('arrive', { train: t, stop, idx: t.stopIdx });
+  }
+  departReady(t) { t.served.add(t.stopIdx); t.state = 'run'; const prev = t.nextStop; t.stopIdx++; t.departedAt = this.time; this.emit('depart', { train: t, stop: prev }); }
+  // speler-trein: handmatig vertrek
+  playerServe(t) { if (t.state === 'dwell') this.departReady(t); }
+  // ---------- automatische treindienstleiding ----------
+  dispatch() {
+    const inf = this.ctx.infra, ilk = this.ilk, T = this.time;
+    for (const st of inf.stations) for (const d of [1, -1]) {
+      if (this.manual.has(st.id)) continue;
+      const rt = ilk.rt(st, d), ent = st['entry' + d];
+      if (!rt.entry) {
+        let best = null, bd = 1e9;
+        for (const t of this.trains) { if (t.dir !== d || t.inactive) continue; const dist = d * (ent.s - t.sFront); if (dist > -2 && dist < 4500 && dist < bd && !(t.assign[st.id] && t.routedAt === st.id)) { if (inf.mainSignalsAhead(t.sFront, d, t.assign, dist - 1).some(x => x.sg.kind === 'exit' || x.sg.kind === 'entry')) continue; bd = dist; best = t; } }
+        if (best) { const tr = this.chooseTrack(st, d, best); if (tr && !ilk.setEntry(st, d, best, tr)) { best.routedAt = st.id; this.emit('route', { train: best, st, tr }); } }
+      }
+      if (!rt.exit) {
+        let cand = null;
+        for (const t of this.trains) {
+          if (t.dir !== d || t.inactive) continue; const tr = t.assign[st.id]; if (!tr) continue;
+          const toExit = d * (tr.exitSignal.s - t.sFront); if (toExit < -5 || toExit > st.platLen + st.maxTrans + 400) continue;
+          if (this.holds.has(t.id)) { const h = this.holds.get(t.id); const f = this.byId.get(h.fast); if (!f || d * (f.rearS - tr.exitSignal.s) > 150 || T - h.since > 900) { this.holds.delete(t.id); this.emit('holdEnd', { train: t, st }); } else continue; }
+          const stopIdx = t.run.stops.findIndex(x => x.station === st.id);
+          if (t.state === 'ended' || t.state === 'gone') continue;
+          if (stopIdx >= 0 && t.run.stops[stopIdx].dep == null && !t.run.endEdge) continue; // eindigt hier
+          const stopsHere = stopIdx >= 0 && !t.served.has(stopIdx);
+          let ready;
+          if (t.player) ready = t.state !== 'dwell' && (stopIdx < 0 || t.served.has(stopIdx)) && (stopIdx < 0 || t.run.stops[stopIdx].dep == null || T >= t.run.stops[stopIdx].dep - 20);
+          else ready = !stopsHere || (t.state === 'dwell' && T >= t.dwellUntil - 25) || t.served.has(stopIdx);
+          if (t.state === 'dwell' && t.doors > 0 && T < t.dwellUntil - 25) ready = false;
+          if (ready && (!cand || d * (t.sFront - cand.sFront) > 0)) cand = t;
+        }
+        if (cand) ilk.setExit(st, d, cand);
+      }
+    }
+    // Ersatzsignal bij storing na wachten
+    for (const t of this.trains) {
+      if (t.waitSignal < 90) continue;
+      const ah = inf.mainSignalsAhead(t.sFront, t.dir, t.assign, 200)[0];
+      if (ah && ah.sg.failed && !this.manual.has(ah.sg.station?.id || '') && !ah.sg.zs1) { this.grantZs1(ah.sg, t); }
+    }
+  }
+  grantZs1(sg, t) { sg.zs1 = true; t.zs1Signal = sg.id; t.zs1Until = sg.s + t.dir * 600; this.emit('zs1', { sg, train: t }); }
+  chooseTrack(st, d, t) {
+    const inf = this.ctx.infra, ilk = this.ilk;
+    const trs = inf.tracksOf(st, d).filter(x => !x.closed);
+    const free = x => ilk.trackFree(x, t.id);
+    const stop = t.run.stops.find(x => x.station === st.id && !t.served.has(t.run.stops.indexOf(x)));
+    if (stop) { const pref = trs.find(x => x.id === stop.trackId); if (pref && free(pref)) return pref; const alt = trs.find(x => (x.platform || !st.passenger) && free(x)); if (alt) { if (pref && alt !== pref) this.emit('platformChange', { train: t, st, from: pref, to: alt }); return alt; } return null; }
+    const main = trs.find(x => x.main), loops = trs.filter(x => !x.main);
+    if (loops.length && this.shouldOvertake(st, d, t)) { const lp = loops.find(free); if (lp) { const f = this.overtaker; this.holds.set(t.id, { fast: f.id, since: this.time, st: st.id }); this.emit('overtake', { slow: t, fast: f, st }); return lp; } }
+    if (main && free(main)) return main;
+    return loops.find(free) || null;
+  }
+  shouldOvertake(st, d, s) {
+    const vS = Math.min(s.spec.phys.vmax, 160) * 0.85;
+    for (const f of this.trains) {
+      if (f === s || f.dir !== d || f.inactive) continue; const gap = d * (s.sFront - f.sFront); if (gap <= 0 || gap > 30000) continue;
+      const vF = Math.min(f.spec.phys.vmax, f.lzbActive ? 200 : 160) * 0.85; if (vF < vS * 1.15) continue;
+      const stopsF = f.run.stops.some(x => x.station === st.id && !f.served.has(f.run.stops.indexOf(x))); if (stopsF && !s.run.freight) continue;
+      const tCatch = gap / ((vF - vS) / 3.6); const distS = vS / 3.6 * tCatch;
+      const nextLoop = this.ctx.infra.stations.filter(x => d * (x.s - st.s) > 1000 && x.tracks.some(tr => tr.dir === d && !tr.main)).sort((a, b) => d * (a.s - b.s))[0];
+      const toNext = nextLoop ? d * (nextLoop.s - st.s) : 1e9;
+      if (distS < toNext + 2000) { this.overtaker = f; return true; }
+    }
+    return false;
+  }
+  snapshot() { return { time: this.time, trains: this.trains.map(t => t.snapshot()), manual: [...this.manual], holds: [...this.holds.entries()], spawned: this.runs.filter(r => r.spawned).map(r => r.id), ilk: this.ilk.snapshot(), tsr: this.ctx.tsr }; }
+}
+function currentLimitSafe(ctx, t) { try { return currentLimit(ctx, t); } catch (e) { return 80; } }

@@ -1,0 +1,75 @@
+// Snelheidsbeperkingen, beperkingen vooruit en de AI-machinist (puur).
+import { clamp } from '../core/util.js';
+import { LB } from '../world/routeCore.js';
+
+// Lijst van snelheidsdalingen in rijrichting (voor snelle vooruitblik)
+export function buildDrops(route) {
+  const out = {};
+  for (const d of [1, -1]) for (const lzb of [0, 1]) {
+    const arr = []; const nb = route.limLine.length; let prev = null;
+    const val = b => { const l = route.limLine[b], z = route.limLzb[b]; return lzb && z > 0 ? z : l; };
+    if (d > 0) for (let b = 0; b < nb; b++) { const v = val(b); if (prev !== null && v < prev) arr.push({ s: b * LB, v }); prev = v; }
+    else for (let b = nb - 1; b >= 0; b--) { const v = val(b); if (prev !== null && v < prev) arr.push({ s: (b + 1) * LB, v }); prev = v; }
+    out[d + ':' + lzb] = arr;
+  }
+  return out;
+}
+// beperkende snelheid op positie s (km/h) voor een trein
+export function limitAt(ctx, t, s) {
+  const r = ctx.route; const lzbOk = t.lzbActive && r.lzbLimit(s) > 0;
+  let v = lzbOk ? r.lzbLimit(s) : r.lineLimit(s);
+  v = Math.min(v, t.spec.phys.vmax);
+  for (const st of ctx.infra.stations) {
+    if (Math.abs(st.s - s) > st.platLen / 2 + st.maxTrans + 40) continue;
+    const tr = t.assign[st.id]; if (tr && !tr.main) { const u = t.dir * s; if (u >= t.dir * tr.sA - 20 && u <= t.dir * tr.sD + 20) v = Math.min(v, st.layout === 'hbf' ? 60 : 80); }
+  }
+  for (const z of ctx.tsr) if (s >= z.s0 && s <= z.s1) v = Math.min(v, z.v);
+  if (t.zs1Until != null && t.dir * (t.zs1Until - s) > -5) v = Math.min(v, 40);
+  return v;
+}
+export function currentLimit(ctx, t) { let v = 999; const n = Math.ceil(t.len / LB); for (let k = 0; k <= n; k++) v = Math.min(v, limitAt(ctx, t, t.sFront - t.dir * Math.min(k * LB, t.len))); return v; }
+
+// doelen vooruit: [{dist, v(km/h), kind}]
+export function targetsAhead(ctx, t, range = 7000) {
+  const out = []; const d = t.dir, s0 = t.sFront;
+  const drops = ctx.drops[d + ':' + (t.lzbActive ? 1 : 0)];
+  for (const p of drops) { const dist = d * (p.s - s0); if (dist <= 0 || dist > range) continue; out.push({ dist, v: Math.min(p.v, t.spec.phys.vmax), kind: 'limit' }); }
+  for (const st of ctx.infra.stations) { const tr = t.assign[st.id]; if (!tr || tr.main) continue; const dist = d * (tr.sA - s0); if (dist > 0 && dist < range) out.push({ dist, v: st.layout === 'hbf' ? 60 : 80, kind: 'switch' }); }
+  for (const z of ctx.tsr) { const edge = d > 0 ? z.s0 : z.s1; const dist = d * (edge - s0); if (dist > 0 && dist < range) out.push({ dist, v: z.v, kind: 'tsr' }); }
+  if (t.stopTarget != null) { const dist = d * (t.stopTarget - s0); if (dist > -30 && dist < range + 2000) out.push({ dist, v: 0, kind: 'stop' }); }
+  if (ctx.ilk && !t.ignoreSignals) {
+    for (const { sg, dist } of ctx.infra.mainSignalsAhead(s0, d, t.assign, range + 1500)) {
+      if (sg.aspect === 'Hp0' || (sg.aspect === 'Zs1' && t.zs1Signal !== sg.id)) { out.push({ dist: dist - 12, v: 0, kind: 'signal', sg }); break; }
+    }
+  }
+  if (t.endS != null) { const dist = d * (t.endS - s0); if (dist < range + 2000) out.push({ dist: dist + 400, v: 0, kind: 'end' }); }
+  return out;
+}
+
+// AI-hendel: geeft {power, brake} (0..1)
+export function aiControl(ctx, t, opts = {}) {
+  const ph = t.phys, v = Math.max(0, ph.v * 1), spec = t.spec.phys;
+  const bPlan = Math.min(0.55, spec.serviceDecel * 0.6) * (ctx.adhesion < 0.8 ? 0.75 : 1);
+  const vl = Math.max(0, (opts.vCap ?? currentLimit(ctx, t)) / 3.6 - 0.6);
+  const lag = ({ ep: 0.8, P: 2.2, G: 9, R: 2 })[spec.brakeSystem || 'P'] * (ph.c < 0.5 ? 1 : 0.4); // remopbouwtijd
+  let target = vl, areq = 0;
+  for (const g of targetsAhead(ctx, t, opts.range ?? (spec.serviceDecel < 0.6 ? 9000 : 6500))) {
+    const vt = Math.max(0, g.v / 3.6 - (g.v > 0 ? 0.7 : 0));
+    const margin = (g.v > 0 ? 40 : 1.0) + v * lag;
+    const dist = Math.max(0, g.dist - margin);
+    const vb = Math.sqrt(vt * vt + 2 * bPlan * dist);
+    if (vb < target) target = vb;
+    if (v > vt) areq = Math.max(areq, (v * v - vt * vt) / (2 * Math.max(dist, 0.5)));
+    if (g.v === 0 && g.dist < 0.5 && v < 0.6) return { power: 0, brake: 1 };
+  }
+  if (opts.hold) return { power: 0, brake: 1 };
+  if (target < 1.0) {
+    // eindnadering: kruipen tot het doel
+    const stop = targetsAhead(ctx, t, 400).filter(g => g.v === 0).sort((a, b) => a.dist - b.dist)[0];
+    if (stop && stop.dist > 2.5) target = Math.max(target, 1.2); else if (stop && stop.dist > 0.6) target = Math.max(target, 0.45);
+  }
+  if (v > target + 0.25) return { power: 0, brake: clamp(Math.max(areq, (v - target) * 0.5) / spec.serviceDecel * 1.15, 0.05, 1) };
+  if (v < target - 0.35) return { power: clamp((target - v) * 0.4 + 0.15, 0.05, 1), brake: 0 };
+  const res = (spec.davis[0] + spec.davis[1] * v * 3.6 + spec.davis[2] * (v * 3.6) ** 2) * 1000 + ph.mass * 9.81 * (t.gradeNow || 0);
+  const avail = ph.tracMax(ph.v) || 1; return { power: clamp(res / avail, 0, 1), brake: res < 0 ? clamp(-res / (ph.mass * spec.serviceDecel), 0, 0.4) : 0 };
+}

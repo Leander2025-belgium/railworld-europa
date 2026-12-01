@@ -1,37 +1,53 @@
-# Treinsimulator Deutschland 🚆
+# Treinsimulator Deutschland 2.0
 
-3D-treinsimulator in de browser (Three.js, één bestand: `index.html`) over een
-fictieve versie van de lijn **Hamburg Hbf – Harburg – Winsen – Lüneburg – Uelzen – Celle – Hannover Hbf**.
+Browsergebaseerde Duitse spoorwegsimulator (Three.js, WebGL2) met het traject **Hamburg Hbf – Hamburg-Harburg – Winsen – Lüneburg – Uelzen – Celle – Hannover Hbf** op ware schaal (≈175 km), 16 stations/haltes, het rangeerterrein Maschen, 30 treintypes en vier speelmodi.
 
-Open `treinsimulator/index.html` via de website (bv. `/treinsimulator/`). Er is geen build-stap nodig.
+## Starten
 
-## Modi
-- **Machinist**: bestuur de trein zelf met de rij-/remhendel, let op snelheidsborden (Lf 7), seinen (Ks) en de PZB,
-  stop precies bij het gele H-bord, open/sluit de deuren en vertrek op tijd. Je krijgt punten voor stopnauwkeurigheid en stiptheid.
-- **Passagier**: de trein rijdt automatisch. Kies een bestemming, zit aan het raam, loop door de wagon (WASD),
-  kijk mee in de cabine, luister naar de Duitse omroep en laat je ticket zien bij de *Fahrkartenkontrolle*.
+Browsers laden ES-modules en JSON niet vanaf `file://`, dus de game draait via een kleine lokale webserver. Alles staat lokaal; er is geen internet nodig.
 
-## Treinen
-ICE 3 (BR 403) · ICE 4 (BR 412) · Intercity 2 (BR 146.5 + Twindexx) · Regional-Express (BR 146 + dubbeldeks) ·
-S-Bahn (BR 423) · Stoomlocomotief BR 01 met groene rijtuigen. Tegenliggers: o.a. goederentreinen met containers.
+| Systeem | Starten |
+|---|---|
+| Windows | dubbelklik `start-windows.bat` |
+| macOS | dubbelklik `start-macos.command` (eerste keer: rechtsklik → Open) |
+| Linux | `./start-linux.sh` |
+| Handmatig | `node server.mjs 8080` of `python3 -m http.server 8080`, open dan http://localhost:8080/ |
 
-## Wereld
-Stations met perrons, overkappingen, stationsnaamborden en eigen stationsgebouwen (glazen stationshal in de Hauptbahnhöfe,
-een kleurrijk station in Uelzen), dorpen met vakwerkhuizen en kerken, steden met torens, een stalen vakwerkbrug over de rivier,
-overwegen met slagbomen en auto's, windturbines, akkers en bossen. Tijdstip: dag, avond of nacht.
+Vereist: Node.js 18+ **of** Python 3, en een recente browser met WebGL2 (Chrome, Edge, Firefox of Safari 16+).
 
-## Bediening
-| Toets | Machinist | Passagier |
-|---|---|---|
-| W/↑, S/↓ | rijden / remmen (hendel) | rondlopen |
-| X | hendel naar 0 | – |
-| Spatie | noodrem | – |
-| T | deuren open/dicht | – |
-| H | hoorn / fluit | – |
-| A | autopilot (AFB) | rondlopen |
-| C / V | camera wisselen | uitzicht wisselen |
-| Z | tijdversnelling x1–x8 | idem |
-| K | – | ticket tonen |
-| P, M, Esc | pauze, geluid, menu | idem |
+## Speelmodi
+* **Machinist**: interactieve 3D-cabine (hendels slepen, knoppen klikken) of toetsenbord/gamepad. Werkende PZB 90, LZB, SIFA en AFB, en Ks-seinen met voorseinen, Zs 3 en Zs 1. Verder Lf 6/Lf 7-borden, deurvrijgave aan de perronzijde en een rijrapport.
+  * Drie moeilijkheden: *beginner* (assistentie en autopilot), *gevorderd* en *expert* (koude start, volledige bediening).
+* **Passagier / vrije wereld**: je begint op het stationsplein en loopt het station in. Je kunt:
+  * tickets kopen (automaat of smartphone) en vertrekborden lezen;
+  * zelf in- en uitstappen, door alle rijtuigen lopen, gaan zitten, het toilet of de Bordbistro bezoeken en overstappen.
+* **Conducteur**: kaartcontrole bij AI-reizigers, deuren sluiten, vertrekopdracht (Zp 9), omroepen, reizigers helpen, deurstoringen verhelpen en incidenten melden.
+* **Treindienstleider**: schematisch spoorbeeld met live bezetting. Je kunt rijwegen en perrons toewijzen (ook voor inhalingen), seinen vasthouden, Zs 1 geven, stations op handbediening zetten, en je ziet een conflictvoorspelling en vertragingen.
+* **Carrière**: zeven rangen van leerling tot instructeur, met een theorie-examen, praktijkexamens, XP, virtueel salaris, statistieken en rijrapporten.
+* **Tutorial**: begeleide eerste rit met de S-Bahn (pantograaf, hoofdschakelaar, richting, deuren, SIFA).
 
-Muis slepen = rondkijken, muiswiel = zoom. Op telefoon/tablet zijn er knoppen op het scherm.
+## Bediening (machinist)
+`W/S` tractie · `A/D` rem · `X` hendel 0 · `Spatie` noodrem · `Q` PZB Wachsam · `R` PZB Frei · `B` Befehl · `F` SIFA · `T` deuren · `[`/`]` deurvrijgave links/rechts · `P` pantograaf · `O` hoofdschakelaar · `V` richting · `L` lichten · `I` ruitenwissers · `K` AFB · `PgUp/PgDn` AFB-snelheid · `H` hoorn · `C` camera · `Z` tijdversnelling · `N` smartphone · `F1` hulp · `F3` diagnose · `F5` opslaan · `Esc` menu.
+
+Gamepad: linkerstick = hendel, triggers = rem, A = hoorn, B = noodrem, X = deuren, Y = PZB, LB = Frei, RB = SIFA.
+
+Op mobiel verschijnen schermknoppen of een virtuele joystick.
+
+## Structuur
+Zie `docs/ARCHITECTURE.md`. Content staat in `data/`:
+* route: `data/routes/`
+* treinen: `data/trains.json`
+* dienstregeling: `data/timetables/`
+* carrière: `data/career.json`
+* vertalingen: `data/i18n/`
+
+## Tests
+* `npm test`: 20 Node-tests (fysica, PZB/LZB/SIFA, interlocking, 2 uur verkeerssimulatie, opslag, weer).
+* `node tests/e2e/smoke.cjs '<scenario-json>'`: Playwright-rooktest per modus (vereist Playwright).
+
+Zie verder:
+* `TESTS.md`
+* `LIMITATIONS.md`
+* `FEATURES.md`
+* `CHANGELOG.md`
+* `LICENSES.md`

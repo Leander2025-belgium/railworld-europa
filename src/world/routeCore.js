@@ -1,0 +1,173 @@
+// Routegeometrie op ware schaal (puur, zonder three.js).
+// Bouwt uit de routedata een gladde spoorhartlijn met booglengte-parametrisatie, hoogteprofiel,
+// stations, rivierkruisingen (bruggen) en baanvaksnelheden.
+import { clamp, lerp, smooth } from '../core/util.js';
+
+export const DS = 2;          // bemonsteringsafstand (m)
+export const LB = 25;         // emmer voor snelheidsprofiel (m)
+export const MAIN_LAT = 2.25; // halve spoorafstand (4,50 m)
+
+function catmull(p0, p1, p2, p3, t) {
+  // centripetale Catmull-Rom (Barry-Goldman)
+  const d = (a, b) => Math.pow(Math.hypot(b[0] - a[0], b[1] - a[1]) || 1e-6, 0.5);
+  const t0 = 0, t1 = t0 + d(p0, p1), t2 = t1 + d(p1, p2), t3 = t2 + d(p2, p3);
+  const tt = lerp(t1, t2, t);
+  const L = (a, b, ta, tb) => [a[0] + (b[0] - a[0]) * (tt - ta) / (tb - ta), a[1] + (b[1] - a[1]) * (tt - ta) / (tb - ta)];
+  const A1 = L(p0, p1, t0, t1), A2 = L(p1, p2, t1, t2), A3 = L(p2, p3, t2, t3);
+  const B1 = L(A1, A2, t0, t2), B2 = L(A2, A3, t1, t3);
+  return L(B1, B2, t1, t2);
+}
+function segIntersect(a, b, c, d) {
+  const r = [b[0] - a[0], b[1] - a[1]], s = [d[0] - c[0], d[1] - c[1]];
+  const den = r[0] * s[1] - r[1] * s[0]; if (Math.abs(den) < 1e-9) return null;
+  const t = ((c[0] - a[0]) * s[1] - (c[1] - a[1]) * s[0]) / den, u = ((c[0] - a[0]) * r[1] - (c[1] - a[1]) * r[0]) / den;
+  return t >= 0 && t <= 1 && u >= 0 && u <= 1 ? t : null;
+}
+
+export class Route {
+  constructor(data) {
+    this.data = data; this.id = data.id;
+    const cosLat = Math.cos(data.refLat * Math.PI / 180);
+    this.project = (lat, lon) => [(lon - data.refLon) * cosLat * 111320, -(lat - data.refLat) * 110540];
+    this.unproject = (x, z) => [data.refLat - z / 110540, data.refLon + x / (cosLat * 111320)];
+    this.stations = data.stations.map(s => ({ ...s, p: this.project(s.lat, s.lon) }));
+    this.stationById = Object.fromEntries(this.stations.map(s => [s.id, s]));
+    this._buildCenterline();
+    this._buildElevation();
+    this._buildLimits();
+  }
+  _buildCenterline() {
+    const data = this.data, wps = data.waypoints;
+    const pts = wps.map(w => w.station ? this.stationById[w.station].p : this.project(w.lat, w.lon));
+    const ctrl = [];
+    const anchorLen = st => st.layout === 'hbf' ? 900 : 700;
+    for (let i = 0; i < wps.length; i++) {
+      const w = wps[i];
+      if (!w.station) {
+        // tussenpunten die te dicht bij een station liggen worden weggelaten (station is recht)
+        const near = this.stations.some(st => Math.hypot(st.p[0] - pts[i][0], st.p[1] - pts[i][1]) < anchorLen(st) + 300);
+        if (!near) ctrl.push({ p: pts[i], w });
+        continue;
+      }
+      const st = this.stationById[w.station], prev = pts[Math.max(0, i - 1)], next = pts[Math.min(pts.length - 1, i + 1)];
+      let bx = next[0] - prev[0], bz = next[1] - prev[1]; const bl = Math.hypot(bx, bz); bx /= bl; bz /= bl;
+      st.bearing = [bx, bz];
+      const A = anchorLen(st), offs = i === 0 ? [-2400, -1600, -A, -A / 2, 0, A / 2, A] : i === wps.length - 1 ? [-A, -A / 2, 0, A / 2, A, 1600, 2400] : [-A, -A / 2, 0, A / 2, A];
+      for (const o of offs) ctrl.push({ p: [st.p[0] + bx * o, st.p[1] + bz * o], station: o === 0 ? st.id : null });
+    }
+    // dicht bemonsteren
+    const dense = []; const P = ctrl.map(c => c.p);
+    for (let i = 0; i < P.length - 1; i++) {
+      const p0 = P[Math.max(0, i - 1)], p1 = P[i], p2 = P[i + 1], p3 = P[Math.min(P.length - 1, i + 2)];
+      const n = Math.max(2, Math.ceil(Math.hypot(p2[0] - p1[0], p2[1] - p1[1]) / 0.5));
+      for (let k = 0; k < n; k++) dense.push(catmull(p0[0] === p1[0] && p0[1] === p1[1] ? [2 * p1[0] - p2[0], 2 * p1[1] - p2[1]] : p0, p1, p2, (p3[0] === p2[0] && p3[1] === p2[1]) ? [2 * p2[0] - p1[0], 2 * p2[1] - p1[1]] : p3, k / n));
+    }
+    dense.push(P[P.length - 1]);
+    const cum = new Float64Array(dense.length); for (let i = 1; i < dense.length; i++) cum[i] = cum[i - 1] + Math.hypot(dense[i][0] - dense[i - 1][0], dense[i][1] - dense[i - 1][1]);
+    const L = cum[cum.length - 1]; this.L = L; const N = Math.floor(L / DS) + 1; this.N = N;
+    const PX = new Float64Array(N), PZ = new Float64Array(N), TX = new Float32Array(N), TZ = new Float32Array(N);
+    let j = 0;
+    for (let i = 0; i < N; i++) { const t = i * DS; while (j < dense.length - 2 && cum[j + 1] < t) j++; const f = (t - cum[j]) / ((cum[j + 1] - cum[j]) || 1); PX[i] = lerp(dense[j][0], dense[j + 1][0], f); PZ[i] = lerp(dense[j][1], dense[j + 1][1], f); }
+    for (let i = 0; i < N; i++) { const a = Math.max(0, i - 2), b = Math.min(N - 1, i + 2); const dx = PX[b] - PX[a], dz = PZ[b] - PZ[a], l = Math.hypot(dx, dz) || 1; TX[i] = dx / l; TZ[i] = dz / l; }
+    Object.assign(this, { PX, PZ, TX, TZ });
+    this._buildGrid();
+    for (const st of this.stations) st.s = this.nearestS(st.p[0], st.p[1], true);
+    this.stations.sort((a, b) => a.s - b.s);
+    this.waypointS = wps.map((w, i) => ({ w, s: this.nearestS(pts[i][0], pts[i][1], true) }));
+    // rivieren
+    this.rivers = (data.rivers || []).map(r => ({ ...r, P: r.points.map(([la, lo]) => this.project(la, lo)) }));
+    this.crossings = [];
+    for (const r of this.rivers) for (let k = 0; k < r.P.length - 1; k++) {
+      for (let i = 0; i < N - 5; i += 5) {
+        const t = segIntersect([PX[i], PZ[i]], [PX[i + 5], PZ[i + 5]], r.P[k], r.P[k + 1]);
+        if (t !== null) this.crossings.push({ river: r, s: (i + 5 * t) * DS, width: r.width, level: r.level, name: r.name });
+      }
+    }
+    this.villages = [];
+    for (const { w, s } of this.waypointS) if (w.name && (this.data.villages || []).includes(w.name)) this.villages.push({ name: w.name, s, p: [this.PX[Math.round(s / DS)], this.PZ[Math.round(s / DS)]] });
+    this.yards = (data.yards || []).map(y => ({ ...y, s: this.nearestS(...this.project(y.nearLat, y.nearLon), true) }));
+    this.levelCrossings = (data.levelCrossings || []).map(c => ({ ...c, s: this.nearestS(...this.project(c.lat, c.lon), true) }));
+  }
+  _buildElevation() {
+    const N = this.N, keys = [];
+    for (const { w, s } of this.waypointS) { const e = w.station ? this.stationById[w.station].elev : w.elev; if (e != null) keys.push([s, e]); }
+    keys.sort((a, b) => a[0] - b[0]);
+    const raw = new Float32Array(N); let k = 0;
+    for (let i = 0; i < N; i++) { const s = i * DS; while (k < keys.length - 2 && keys[k + 1][0] < s) k++; const a = keys[k], b = keys[Math.min(k + 1, keys.length - 1)]; raw[i] = b[0] === a[0] ? a[1] : lerp(a[1], b[1], clamp((s - a[0]) / (b[0] - a[0]), 0, 1)); }
+    // bruggen: spoor boven het water houden
+    for (const c of this.crossings) {
+      const need = c.level + (c.width > 100 ? 10 : 6), half = c.width / 2 + 30;
+      for (let i = 0; i < N; i++) { const d = Math.max(0, Math.abs(i * DS - c.s) - half); const req = need - d * 0.009; if (raw[i] < req) raw[i] = req; }
+    }
+    // stations vlak
+    for (const st of this.stations) for (let i = 0; i < N; i++) { const d = Math.abs(i * DS - st.s); const w = 1 - smooth(500, 1200, d); if (w > 0) raw[i] = lerp(raw[i], st.elev, w); }
+    // glad maken (glijdend gemiddelde ~600 m), twee keer
+    let a = raw; for (let pass = 0; pass < 2; pass++) { const pre = new Float64Array(N + 1); for (let i = 0; i < N; i++) pre[i + 1] = pre[i] + a[i]; const W = 150, out = new Float32Array(N); for (let i = 0; i < N; i++) { const lo = Math.max(0, i - W), hi = Math.min(N, i + W + 1); out[i] = (pre[hi] - pre[lo]) / (hi - lo); } a = out; }
+    for (const c of this.crossings) { const need = c.level + (c.width > 100 ? 10 : 6), half = c.width / 2 + 25; for (let i = 0; i < N; i++) { const req = need - Math.max(0, Math.abs(i * DS - c.s) - half) * 0.008; if (a[i] < req) a[i] = req; } }
+    this.PY = a;
+  }
+  _buildLimits() {
+    const nb = Math.ceil(this.L / LB) + 1, line = new Float32Array(nb), lzb = new Float32Array(nb), curve = new Float32Array(nb), radius = new Float32Array(nb);
+    const segs = (this.data.speedProfile || []).map(p => ({ s0: this.stationById[p.from].s, s1: this.stationById[p.to].s, kmh: p.kmh, lzb: p.lzb }));
+    for (let b = 0; b < nb; b++) {
+      const s = b * LB; let da = this.heading(clamp(s + 20, 0, this.L)) - this.heading(clamp(s - 20, 0, this.L));
+      while (da > Math.PI) da -= 2 * Math.PI; while (da < -Math.PI) da += 2 * Math.PI;
+      const R = 40 / (Math.abs(da) + 1e-7); radius[b] = Math.min(R, 99999);
+      const v = Math.sqrt(1.05 * R) * 3.6; let q = 40; for (const x of [40, 60, 70, 80, 90, 100, 110, 120, 130, 140, 150, 160, 170, 180, 190, 200, 230, 250, 280, 300]) if (x <= v) q = x; curve[b] = q;
+      const sg = segs.find(g => s >= Math.min(g.s0, g.s1) && s <= Math.max(g.s0, g.s1)) || { kmh: 80, lzb: 0 };
+      line[b] = sg.kmh; lzb[b] = sg.lzb || 0;
+    }
+    const mins = (arr, w) => { const o = new Float32Array(arr.length); for (let b = 0; b < arr.length; b++) { let m = 9999; for (let k = -w; k <= w; k++) { const bb = b + k; if (bb >= 0 && bb < arr.length) m = Math.min(m, arr[bb]); } o[b] = m; } return o; };
+    const cm = mins(curve, 10);
+    for (let b = 0; b < nb; b++) {
+      const s = b * LB;
+      line[b] = Math.min(line[b], cm[b]); if (lzb[b]) lzb[b] = Math.min(lzb[b], cm[b]);
+      for (const st of this.stations) { const d = Math.abs(s - st.s); if (st.layout === 'hbf') { if (d < 520) { line[b] = Math.min(line[b], 60); lzb[b] = 0; } else if (d < 1200) { line[b] = Math.min(line[b], 100); lzb[b] = 0; } } }
+      if (s < 300 || s > this.L - 300) { line[b] = 40; lzb[b] = 0; }
+    }
+    // LZB-snelheden alleen in blokken >= 1 km (vermijdt flikkeren)
+    this.limLine = line; this.limLzb = lzb; this.radius = radius;
+  }
+  _buildGrid() {
+    const C = 250, g = new Map(); this.gridC = C;
+    for (let i = 0; i < this.N; i += 4) { const key = Math.floor(this.PX[i] / C) + ',' + Math.floor(this.PZ[i] / C); if (!g.has(key)) g.set(key, []); g.get(key).push(i); }
+    this.grid = g;
+  }
+  // --- queries ---
+  frame(s, out = {}) {
+    s = clamp(s, 0, this.L - 0.001); const f = s / DS, i = Math.min(this.N - 2, Math.floor(f)), t = f - i;
+    out.x = this.PX[i] + (this.PX[i + 1] - this.PX[i]) * t; out.z = this.PZ[i] + (this.PZ[i + 1] - this.PZ[i]) * t; out.y = this.PY[i] + (this.PY[i + 1] - this.PY[i]) * t;
+    let tx = this.TX[i] + (this.TX[i + 1] - this.TX[i]) * t, tz = this.TZ[i] + (this.TZ[i + 1] - this.TZ[i]) * t; const l = Math.hypot(tx, tz) || 1;
+    out.tx = tx / l; out.tz = tz / l; return out;
+  }
+  pos(s, lat, dy = 0, out = {}) { const f = this.frame(s, _F); out.x = f.x - f.tz * lat; out.z = f.z + f.tx * lat; out.y = f.y + dy; return out; }
+  heading(s) { const f = this.frame(s, _F); return Math.atan2(-f.tz, f.tx); } // yaw zodat lokale +x langs +s wijst
+  elev(s) { return this.frame(s, _F).y; }
+  grade(s) { return (this.elev(s + 10) - this.elev(s - 10)) / 20; }
+  radiusAt(s) { return this.radius[clamp(Math.floor(s / LB), 0, this.radius.length - 1)]; }
+  curveSign(s) { let da = this.heading(clamp(s + 20, 0, this.L)) - this.heading(clamp(s - 20, 0, this.L)); while (da > Math.PI) da -= 2 * Math.PI; while (da < -Math.PI) da += 2 * Math.PI; return Math.sign(da); }
+  lineLimit(s) { return this.limLine[clamp(Math.floor(s / LB), 0, this.limLine.length - 1)]; }
+  lzbLimit(s) { return this.limLzb[clamp(Math.floor(s / LB), 0, this.limLzb.length - 1)]; }
+  // dichtstbijzijnde s (en laterale afstand) voor een wereldpunt
+  nearestS(x, z, force = false) { const r = this.nearest(x, z, force ? 40 : 6); return r ? r.s : 0; }
+  nearest(x, z, maxRing = 6) {
+    const C = this.gridC, cx = Math.floor(x / C), cz = Math.floor(z / C); let best = -1, bd = 1e18;
+    for (let ring = 0; ring <= maxRing && best < 0; ring++) {
+      for (let a = -ring; a <= ring; a++) for (let b = -ring; b <= ring; b++) {
+        if (Math.max(Math.abs(a), Math.abs(b)) !== ring) continue;
+        const l = this.grid.get((cx + a) + ',' + (cz + b)); if (!l) continue;
+        for (const i of l) { const d = (this.PX[i] - x) ** 2 + (this.PZ[i] - z) ** 2; if (d < bd) { bd = d; best = i; } }
+      }
+      if (best >= 0 && ring < maxRing) { // één extra ring voor correctheid
+        for (let a = -ring - 1; a <= ring + 1; a++) for (let b = -ring - 1; b <= ring + 1; b++) { if (Math.max(Math.abs(a), Math.abs(b)) !== ring + 1) continue; const l = this.grid.get((cx + a) + ',' + (cz + b)); if (!l) continue; for (const i of l) { const d = (this.PX[i] - x) ** 2 + (this.PZ[i] - z) ** 2; if (d < bd) { bd = d; best = i; } } }
+      }
+    }
+    if (best < 0) return null;
+    let bi = best; for (let i = Math.max(0, best - 4); i <= Math.min(this.N - 1, best + 4); i++) { const d = (this.PX[i] - x) ** 2 + (this.PZ[i] - z) ** 2; if (d <= bd) { bd = d; bi = i; } }
+    const tx = this.TX[bi], tz = this.TZ[bi], dx = x - this.PX[bi], dz = z - this.PZ[bi];
+    const along = dx * tx + dz * tz; const s = clamp(bi * DS + along, 0, this.L); const lat = -dx * tz + dz * tx;
+    return { s, lat, dist: Math.abs(lat) };
+  }
+  stationAt(s, range = 600) { return this.stations.find(st => Math.abs(st.s - s) < range) || null; }
+}
+const _F = {};

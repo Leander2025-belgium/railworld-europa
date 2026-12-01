@@ -1,0 +1,42 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>World preview</title>
+<style>html,body{margin:0;height:100%;overflow:hidden;background:#000}canvas{width:100%;height:100%;display:block}</style>
+<script type="importmap">{"imports":{"three":"../../vendor/three/three.module.js","three/addons/":"../../vendor/three/addons/"}}</script></head>
+<body><canvas id="c"></canvas><script type="module">
+// Ontwikkelhulpmiddel: toont de gestreamde wereld vanaf een positie langs de route (?s=meter&lat=&h=&yaw=&season=).
+import * as THREE from 'three';
+import { Route } from '../../src/world/routeCore.js';
+import { Infra } from '../../src/railway/infra.js';
+import { Interlocking } from '../../src/signalling/interlocking.js';
+import { buildDrops } from '../../src/traffic/driverAI.js';
+import { Renderer } from '../../src/rendering/renderer.js';
+import { World } from '../../src/world/world.js';
+import { ORIGIN } from '../../src/world/origin.js';
+import { TrainView } from '../../src/trains/view.js';
+import { makeCatalog } from '../../src/traffic/timetable.js';
+const q = new URLSearchParams(location.search);
+const route = new Route(await (await fetch('../../data/routes/hamburg-hannover.json')).json());
+const infra = new Infra(route); const ilk = new Interlocking(infra); ilk.updateAspects();
+const W = { route, infra, ilk, drops: buildDrops(route), tsr: [], season: q.get('season') || 'summer' };
+const R = new Renderer(document.getElementById('c'));
+const world = new World(W, R); await world.ready;
+const s = +(q.get('s') || 30000), lat = +(q.get('lat') || 2.25), h = +(q.get('h') || 3.5), yaw = +(q.get('yaw') || 0), pitch = +(q.get('pitch') || -0.03);
+const p = route.pos(s, lat, h); const f = route.frame(s, {});
+const camWorld = { x: p.x, z: p.z }; window.__state = { s };
+const sunDir = new THREE.Vector3(0.5, +(q.get('sun') || 0.55), 0.35).normalize();
+let t = 0; world.initialLoad = true;
+const views = [];
+if (q.get('trains')) { const cat = makeCatalog(await (await fetch('../../data/trains.json')).json()); let off = +(q.get('toff') || 60);
+  q.get('trains').split(',').forEach((id, i) => { const dir = i % 2 ? -1 : 1; const spec = cat.byId[id]; const sim = { id, run: { line: 'ICE 25', dest: 'München Hbf' }, spec, dir, sFront: dir > 0 ? s + off + spec.lengthM : s + off, assign: {}, phys: { wheelOmegaFactor: 1 }, doors: +(q.get('doors') || 0), doorSide: 1, pantoUp: true };
+    if (i % 2) off += 25; else off += 0; const v = new TrainView(sim, cat, R.scene); views.push(v); }); }
+window.__views = views;
+function loop() {
+  requestAnimationFrame(loop); t += 0.016;
+  const dx = Math.cos(yaw) * f.tx - Math.sin(yaw) * (-f.tz), dz = Math.cos(yaw) * f.tz - Math.sin(yaw) * f.tx;
+  world.update(0.016, camWorld, { x: dx, z: dz }, t);
+  R.camera.position.set(p.x - ORIGIN.x, p.y, p.z - ORIGIN.z); R.camera.lookAt(R.camera.position.x + dx, p.y + pitch, R.camera.position.z + dz);
+  R.setAtmosphere(sunDir, { cloud: +(q.get('cloud') || 0.3), visibility: 20000 }, t); R.updateEnv(); R.followSun(R.camera.position);
+  for (const v of views) { v.place(route, infra); v.animate(0.016, 0, t); }
+  R.render(); window.__state.loaded = world.loadedRange(); window.__state.info = { calls: R.info().render.calls, tris: R.info().render.triangles };
+}
+loop();
+</script></body></html>

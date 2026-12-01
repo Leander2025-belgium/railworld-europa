@@ -1,0 +1,42 @@
+// Gedeelde materialenbibliotheek (lazy).
+import * as THREE from 'three';
+import { pbr, canvasTexture } from './textures.js';
+const M = {};
+const std = (o) => new THREE.MeshStandardMaterial(o);
+const defs = {
+  ballast: () => { const m = pbr('ballast'); m.color.setRGB(0.95, 0.93, 0.9); return m; },
+  sleepers: () => pbr('sleepers', { roughness: 0.9 }),
+  rail: () => std({ color: 0x8a8580, metalness: 0.85, roughness: 0.38 }),
+  railHead: () => std({ color: 0xd0d2d6, metalness: 1.0, roughness: 0.18 }),
+  concrete: () => pbr('concrete', { roughness: 1 }),
+  concreteDark: () => { const m = pbr('concrete'); m.color.setRGB(0.6, 0.6, 0.58); return m; },
+  paving: () => pbr('paving'),
+  tactile: () => pbr('tactile'),
+  asphalt: () => pbr('asphalt'),
+  brick: () => pbr('brick'),
+  plaster: () => pbr('plaster'),
+  roofTiles: () => pbr('roofTiles', { side: THREE.DoubleSide }),
+  metal: () => pbr('metal', { metalness: 0.6 }),
+  wood: () => pbr('wood'),
+  steel: () => std({ color: 0x5a666b, metalness: 0.7, roughness: 0.5 }),
+  steelGreen: () => std({ color: 0x4d6a5e, metalness: 0.6, roughness: 0.55 }),
+  galv: () => std({ color: 0xa4aaad, metalness: 0.45, roughness: 0.5 }),
+  wire: () => std({ color: 0x6b4a2e, metalness: 0.9, roughness: 0.35 }),
+  dark: () => std({ color: 0x222428, roughness: 0.8, metalness: 0.2 }),
+  black: () => std({ color: 0x0c0c0d, roughness: 0.6 }),
+  white: () => std({ color: 0xf2f2f0, roughness: 0.6 }),
+  yellow: () => std({ color: 0xf0c400, roughness: 0.6 }),
+  red: () => std({ color: 0xc8102e, roughness: 0.5 }),
+  water: () => std({ color: 0x1f3d4d, roughness: 0.05, metalness: 0.0, transparent: true, opacity: 0.93 }),
+  glass: () => std({ color: 0xa9c7da, roughness: 0.05, metalness: 0.1, transparent: true, opacity: 0.25, side: THREE.DoubleSide, depthWrite: false, envMapIntensity: 1.5 }),
+  glassDark: () => std({ color: 0x1b2530, roughness: 0.08, metalness: 0.4, envMapIntensity: 1.2 }),
+  noiseWall: () => { const m = pbr('concrete'); m.color.setRGB(0.55, 0.6, 0.55); return m; },
+  fence: () => new THREE.MeshStandardMaterial({ map: canvasTexture(64, 64, (g) => { g.clearRect(0, 0, 64, 64); g.strokeStyle = '#4b5a4b'; g.lineWidth = 3; for (let i = -64; i < 128; i += 16) { g.beginPath(); g.moveTo(i, 0); g.lineTo(i + 64, 64); g.stroke(); g.beginPath(); g.moveTo(i + 64, 0); g.lineTo(i, 64); g.stroke(); } }), alphaTest: 0.5, side: THREE.DoubleSide, roughness: 0.6, metalness: 0.4 }),
+  lampOff: () => std({ color: 0x1a1a1a, roughness: 0.3 }),
+  lampWarm: () => std({ color: 0xfff1c8, emissive: 0xffe0a0, emissiveIntensity: 0.0 }),
+  grassBlade: () => null,
+};
+export function mat(name) { if (!M[name]) { if (!defs[name]) throw new Error('mat ' + name); M[name] = defs[name](); } return M[name]; }
+export function colorMat(hex, rough = 0.7, metal = 0.05, extra) { const k = 'c' + hex + '_' + rough + '_' + metal + (extra ? JSON.stringify(extra) : ''); if (!M[k]) M[k] = new THREE.MeshStandardMaterial({ color: hex, roughness: rough, metalness: metal, ...(extra || {}) }); return M[k]; }
+export function emissiveMat(hex, intensity = 2) { const k = 'e' + hex + '_' + intensity; if (!M[k]) M[k] = new THREE.MeshStandardMaterial({ color: hex, emissive: hex, emissiveIntensity: intensity, roughness: 0.4, toneMapped: true }); return M[k]; }
+export function allMats() { return M; }

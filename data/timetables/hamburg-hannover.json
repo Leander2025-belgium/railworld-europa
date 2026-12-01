@@ -1,0 +1,607 @@
+{
+ "routeId": "hamburg-hannover",
+ "note": "Fictieve maar realistisch opgebouwde dienstregeling (lijnnummers/patronen naar voorbeeld van het werkelijke aanbod).",
+ "lines": [
+  {
+   "id": "ICE25",
+   "product": "ICE",
+   "label": "ICE 25",
+   "trains": [
+    "ice4",
+    "ice1"
+   ],
+   "every": 60,
+   "dwell": 120,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "05:46",
+     "last": "21:46",
+     "stops": [
+      "hamburg-hbf",
+      "hamburg-harburg",
+      "lueneburg",
+      "uelzen",
+      "celle",
+      "hannover-hbf"
+     ],
+     "origin": "Hamburg-Altona",
+     "dest": "München Hbf",
+     "num": 581
+    },
+    {
+     "dir": -1,
+     "first": "06:12",
+     "last": "22:12",
+     "stops": [
+      "hannover-hbf",
+      "celle",
+      "uelzen",
+      "lueneburg",
+      "hamburg-harburg",
+      "hamburg-hbf"
+     ],
+     "origin": "München Hbf",
+     "dest": "Hamburg-Altona",
+     "num": 580
+    }
+   ]
+  },
+  {
+   "id": "ICE22",
+   "product": "ICE",
+   "label": "ICE 22",
+   "trains": [
+    "ice3",
+    "ice406",
+    "ice408",
+    "ice2",
+    "ice411"
+   ],
+   "every": 60,
+   "dwell": 120,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "06:16",
+     "last": "22:16",
+     "stops": [
+      "hamburg-hbf",
+      "hamburg-harburg",
+      "hannover-hbf"
+     ],
+     "origin": "Kiel Hbf",
+     "dest": "Frankfurt (Main) Hbf",
+     "num": 771
+    },
+    {
+     "dir": -1,
+     "first": "05:44",
+     "last": "21:44",
+     "stops": [
+      "hannover-hbf",
+      "hamburg-harburg",
+      "hamburg-hbf"
+     ],
+     "origin": "Frankfurt (Main) Hbf",
+     "dest": "Kiel Hbf",
+     "num": 770
+    }
+   ]
+  },
+  {
+   "id": "IC26",
+   "product": "IC",
+   "label": "IC 26",
+   "trains": [
+    "ic101",
+    "ic2",
+    "kiss"
+   ],
+   "every": 120,
+   "dwell": 90,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "07:24",
+     "last": "19:24",
+     "stops": [
+      "hamburg-hbf",
+      "hamburg-harburg",
+      "lueneburg",
+      "uelzen",
+      "celle",
+      "hannover-hbf"
+     ],
+     "origin": "Hamburg Hbf",
+     "dest": "Karlsruhe Hbf",
+     "num": 2071
+    },
+    {
+     "dir": -1,
+     "first": "08:36",
+     "last": "20:36",
+     "stops": [
+      "hannover-hbf",
+      "celle",
+      "uelzen",
+      "lueneburg",
+      "hamburg-harburg",
+      "hamburg-hbf"
+     ],
+     "origin": "Karlsruhe Hbf",
+     "dest": "Hamburg Hbf",
+     "num": 2070
+    }
+   ]
+  },
+  {
+   "id": "EC",
+   "product": "EC",
+   "label": "EC",
+   "trains": [
+    "ec"
+   ],
+   "every": 240,
+   "dwell": 120,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "08:54",
+     "last": "16:54",
+     "stops": [
+      "hamburg-hbf",
+      "hamburg-harburg",
+      "hannover-hbf"
+     ],
+     "origin": "Hamburg Hbf",
+     "dest": "Zürich HB",
+     "num": 7
+    },
+    {
+     "dir": -1,
+     "first": "10:06",
+     "last": "18:06",
+     "stops": [
+      "hannover-hbf",
+      "hamburg-harburg",
+      "hamburg-hbf"
+     ],
+     "origin": "Zürich HB",
+     "dest": "Hamburg Hbf",
+     "num": 6
+    }
+   ]
+  },
+  {
+   "id": "NJ",
+   "product": "NJ",
+   "label": "NJ",
+   "trains": [
+    "nightjet"
+   ],
+   "every": 100,
+   "dwell": 180,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "21:31",
+     "last": "23:11",
+     "stops": [
+      "hamburg-hbf",
+      "hamburg-harburg",
+      "hannover-hbf"
+     ],
+     "origin": "Hamburg-Altona",
+     "dest": "Wien Hbf",
+     "num": 490
+    },
+    {
+     "dir": -1,
+     "first": "05:02",
+     "last": "06:42",
+     "stops": [
+      "hannover-hbf",
+      "hamburg-harburg",
+      "hamburg-hbf"
+     ],
+     "origin": "Zürich HB",
+     "dest": "Hamburg-Altona",
+     "num": 491
+    }
+   ]
+  },
+  {
+   "id": "RE3",
+   "product": "RE",
+   "label": "RE 3",
+   "trains": [
+    "re146",
+    "desirohc",
+    "flirt",
+    "talent2"
+   ],
+   "every": 60,
+   "dwell": 45,
+   "loop": true,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "05:09",
+     "last": "23:09",
+     "stops": [
+      "hamburg-hbf",
+      "wilhelmsburg",
+      "hamburg-harburg",
+      "stelle",
+      "winsen",
+      "lueneburg",
+      "bienenbuettel",
+      "bad-bevensen",
+      "uelzen"
+     ],
+     "origin": "Hamburg Hbf",
+     "dest": "Uelzen",
+     "num": 82101
+    },
+    {
+     "dir": -1,
+     "first": "05:20",
+     "last": "23:20",
+     "stops": [
+      "uelzen",
+      "bad-bevensen",
+      "bienenbuettel",
+      "lueneburg",
+      "winsen",
+      "stelle",
+      "hamburg-harburg",
+      "wilhelmsburg",
+      "hamburg-hbf"
+     ],
+     "origin": "Uelzen",
+     "dest": "Hamburg Hbf",
+     "num": 82100
+    }
+   ]
+  },
+  {
+   "id": "RE2",
+   "product": "RE",
+   "label": "RE 2",
+   "trains": [
+    "re146",
+    "desirohc",
+    "coradia"
+   ],
+   "every": 60,
+   "dwell": 45,
+   "loop": true,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "05:52",
+     "last": "22:52",
+     "stops": [
+      "uelzen",
+      "suderburg",
+      "unterluess",
+      "eschede",
+      "celle",
+      "hannover-hbf"
+     ],
+     "origin": "Uelzen",
+     "dest": "Hannover Hbf",
+     "num": 82801
+    },
+    {
+     "dir": -1,
+     "first": "05:15",
+     "last": "22:15",
+     "stops": [
+      "hannover-hbf",
+      "celle",
+      "eschede",
+      "unterluess",
+      "suderburg",
+      "uelzen"
+     ],
+     "origin": "Hannover Hbf",
+     "dest": "Uelzen",
+     "num": 82800
+    }
+   ]
+  },
+  {
+   "id": "RB47",
+   "product": "RB",
+   "label": "RB 47",
+   "trains": [
+    "lint",
+    "coradia"
+   ],
+   "every": 120,
+   "dwell": 35,
+   "loop": true,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "06:38",
+     "last": "20:38",
+     "stops": [
+      "uelzen",
+      "suderburg",
+      "unterluess",
+      "eschede",
+      "celle"
+     ],
+     "origin": "Uelzen",
+     "dest": "Celle",
+     "num": 83501
+    },
+    {
+     "dir": -1,
+     "first": "07:22",
+     "last": "21:22",
+     "stops": [
+      "celle",
+      "eschede",
+      "unterluess",
+      "suderburg",
+      "uelzen"
+     ],
+     "origin": "Celle",
+     "dest": "Uelzen",
+     "num": 83500
+    }
+   ]
+  },
+  {
+   "id": "S6",
+   "product": "S",
+   "label": "S 6",
+   "trains": [
+    "br430",
+    "br423",
+    "mireo"
+   ],
+   "every": 30,
+   "dwell": 30,
+   "loop": true,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "05:27",
+     "last": "23:27",
+     "stops": [
+      "celle",
+      "grossburgwedel",
+      "isernhagen",
+      "hannover-hbf"
+     ],
+     "origin": "Celle",
+     "dest": "Hannover Hbf",
+     "num": 34601,
+     "reverse": true
+    },
+    {
+     "dir": -1,
+     "first": "05:03",
+     "last": "23:03",
+     "stops": [
+      "hannover-hbf",
+      "isernhagen",
+      "grossburgwedel",
+      "celle"
+     ],
+     "origin": "Hannover Hbf",
+     "dest": "Celle",
+     "num": 34600
+    }
+   ]
+  },
+  {
+   "id": "S3",
+   "product": "S",
+   "label": "S 3",
+   "trains": [
+    "br474",
+    "br490"
+   ],
+   "every": 20,
+   "dwell": 30,
+   "loop": true,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "05:05",
+     "last": "23:45",
+     "stops": [
+      "hamburg-hbf",
+      "wilhelmsburg",
+      "hamburg-harburg"
+     ],
+     "origin": "Pinneberg",
+     "dest": "Hamburg-Harburg",
+     "num": 31001
+    },
+    {
+     "dir": -1,
+     "first": "05:12",
+     "last": "23:52",
+     "stops": [
+      "hamburg-harburg",
+      "wilhelmsburg",
+      "hamburg-hbf"
+     ],
+     "origin": "Hamburg-Harburg",
+     "dest": "Pinneberg",
+     "num": 31000
+    }
+   ]
+  },
+  {
+   "id": "GC",
+   "product": "GC",
+   "label": "GC",
+   "trains": [
+    "br185",
+    "br187",
+    "br193",
+    "br189"
+   ],
+   "every": 30,
+   "dwell": 0,
+   "freight": true,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "00:07",
+     "last": "23:37",
+     "stops": [
+      "maschen"
+     ],
+     "end": "edge",
+     "origin": "Maschen Rbf",
+     "dest": "Lehrte",
+     "num": 44201
+    },
+    {
+     "dir": -1,
+     "first": "00:22",
+     "last": "23:52",
+     "stops": [
+      "maschen"
+     ],
+     "start": "edge",
+     "origin": "Seelze Rbf",
+     "dest": "Maschen Rbf",
+     "num": 44200
+    }
+   ]
+  },
+  {
+   "id": "SPECIAL",
+   "product": "D",
+   "label": "Sonderzug",
+   "trains": [
+    "br01"
+   ],
+   "every": 1440,
+   "dwell": 120,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "10:14",
+     "last": "10:14",
+     "stops": [
+      "hamburg-hbf",
+      "hamburg-harburg",
+      "lueneburg",
+      "uelzen",
+      "celle",
+      "hannover-hbf"
+     ],
+     "origin": "Hamburg Hbf",
+     "dest": "Hannover Hbf",
+     "num": 1966
+    },
+    {
+     "dir": -1,
+     "first": "15:40",
+     "last": "15:40",
+     "stops": [
+      "hannover-hbf",
+      "celle",
+      "uelzen",
+      "lueneburg",
+      "hamburg-harburg",
+      "hamburg-hbf"
+     ],
+     "origin": "Hannover Hbf",
+     "dest": "Hamburg Hbf",
+     "num": 1967
+    }
+   ]
+  },
+  {
+   "id": "TEE",
+   "product": "TEE",
+   "label": "TEE",
+   "trains": [
+    "br103"
+   ],
+   "every": 1440,
+   "dwell": 90,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "13:02",
+     "last": "13:02",
+     "stops": [
+      "hamburg-hbf",
+      "hamburg-harburg",
+      "hannover-hbf"
+     ],
+     "origin": "Hamburg Hbf",
+     "dest": "Köln Hbf",
+     "num": 78
+    },
+    {
+     "dir": -1,
+     "first": "17:30",
+     "last": "17:30",
+     "stops": [
+      "hannover-hbf",
+      "hamburg-harburg",
+      "hamburg-hbf"
+     ],
+     "origin": "Köln Hbf",
+     "dest": "Hamburg Hbf",
+     "num": 79
+    }
+   ]
+  },
+  {
+   "id": "MUSEUM",
+   "product": "D",
+   "label": "Museumszug",
+   "trains": [
+    "br218"
+   ],
+   "every": 1440,
+   "dwell": 60,
+   "loop": true,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "11:20",
+     "last": "11:20",
+     "stops": [
+      "lueneburg",
+      "bienenbuettel",
+      "bad-bevensen",
+      "uelzen"
+     ],
+     "origin": "Lüneburg",
+     "dest": "Uelzen",
+     "num": 1218
+    },
+    {
+     "dir": -1,
+     "first": "14:05",
+     "last": "14:05",
+     "stops": [
+      "uelzen",
+      "bad-bevensen",
+      "bienenbuettel",
+      "lueneburg"
+     ],
+     "origin": "Uelzen",
+     "dest": "Lüneburg",
+     "num": 1219
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,501 @@
+{
+ "ranks": [
+  {
+   "id": "leerling",
+   "name": {
+    "nl": "Leerling-machinist",
+    "de": "Auszubildender Tf",
+    "en": "Trainee driver",
+    "fr": "Conducteur stagiaire"
+   },
+   "needXp": 0,
+   "trains": [
+    "br423",
+    "br430",
+    "lint"
+   ],
+   "salary": 12
+  },
+  {
+   "id": "sbahn",
+   "name": {
+    "nl": "S-Bahn-machinist",
+    "de": "S-Bahn-Tf",
+    "en": "S-Bahn driver",
+    "fr": "Conducteur S-Bahn"
+   },
+   "needXp": 300,
+   "exam": "exam_sbahn",
+   "trains": [
+    "br423",
+    "br430",
+    "br474",
+    "br490",
+    "mireo",
+    "lint"
+   ],
+   "salary": 18
+  },
+  {
+   "id": "regio",
+   "name": {
+    "nl": "Regionale machinist",
+    "de": "Regio-Tf",
+    "en": "Regional driver",
+    "fr": "Conducteur régional"
+   },
+   "needXp": 900,
+   "exam": "exam_regio",
+   "trains": [
+    "re146",
+    "desirohc",
+    "flirt",
+    "coradia",
+    "talent2",
+    "br218"
+   ],
+   "salary": 22
+  },
+  {
+   "id": "ic",
+   "name": {
+    "nl": "Intercity-machinist",
+    "de": "Fernverkehrs-Tf (IC)",
+    "en": "Intercity driver",
+    "fr": "Conducteur Intercités"
+   },
+   "needXp": 2000,
+   "exam": "exam_ic",
+   "trains": [
+    "ic101",
+    "ic2",
+    "kiss",
+    "ec",
+    "nightjet",
+    "br103"
+   ],
+   "salary": 27
+  },
+  {
+   "id": "ice",
+   "name": {
+    "nl": "ICE-machinist",
+    "de": "ICE-Tf",
+    "en": "ICE driver",
+    "fr": "Conducteur ICE"
+   },
+   "needXp": 3600,
+   "exam": "exam_ice",
+   "trains": [
+    "ice1",
+    "ice2",
+    "ice3",
+    "ice406",
+    "ice408",
+    "ice411",
+    "ice4"
+   ],
+   "salary": 32
+  },
+  {
+   "id": "freight",
+   "name": {
+    "nl": "Goederenmachinist",
+    "de": "Güterzug-Tf",
+    "en": "Freight driver",
+    "fr": "Conducteur fret"
+   },
+   "needXp": 5000,
+   "exam": "exam_freight",
+   "trains": [
+    "br185",
+    "br187",
+    "br193",
+    "br189"
+   ],
+   "salary": 30
+  },
+  {
+   "id": "instructor",
+   "name": {
+    "nl": "Instructeur",
+    "de": "Ausbilder",
+    "en": "Instructor",
+    "fr": "Instructeur"
+   },
+   "needXp": 8000,
+   "exam": "exam_master",
+   "trains": [
+    "br01"
+   ],
+   "salary": 38
+  }
+ ],
+ "exams": {
+  "theory": {
+   "type": "theory",
+   "pass": 8
+  },
+  "exam_sbahn": {
+   "type": "drive",
+   "train": "br430",
+   "line": "S6",
+   "dir": 1,
+   "from": "celle",
+   "to": "hannover-hbf",
+   "minScore": 65
+  },
+  "exam_regio": {
+   "type": "drive",
+   "train": "re146",
+   "line": "RE2",
+   "dir": -1,
+   "from": "hannover-hbf",
+   "to": "uelzen",
+   "minScore": 68
+  },
+  "exam_ic": {
+   "type": "drive",
+   "train": "ic101",
+   "line": "IC26",
+   "dir": 1,
+   "from": "hamburg-hbf",
+   "to": "uelzen",
+   "minScore": 70
+  },
+  "exam_ice": {
+   "type": "drive",
+   "train": "ice4",
+   "line": "ICE25",
+   "dir": 1,
+   "from": "lueneburg",
+   "to": "hannover-hbf",
+   "minScore": 72
+  },
+  "exam_freight": {
+   "type": "drive",
+   "train": "br185",
+   "line": "GC",
+   "dir": 1,
+   "from": "maschen",
+   "to": "celle",
+   "minScore": 65,
+   "weather": "lightRain"
+  },
+  "exam_master": {
+   "type": "drive",
+   "train": "ice3",
+   "line": "ICE22",
+   "dir": -1,
+   "from": "hannover-hbf",
+   "to": "hamburg-hbf",
+   "minScore": 80,
+   "weather": "heavyRain",
+   "difficulty": "expert"
+  }
+ },
+ "questions": [
+  {
+   "q": {
+    "nl": "Wat betekent een geel Ks-seinbeeld (Ks 2)?",
+    "de": "Was bedeutet das Signalbild Ks 2 (gelb)?",
+    "en": "What does a yellow Ks signal (Ks 2) mean?",
+    "fr": "Que signifie un signal Ks jaune (Ks 2) ?"
+   },
+   "a": [
+    {
+     "nl": "Halt verwachten bij het volgende hoofdsein",
+     "de": "Halt erwarten am nächsten Hauptsignal",
+     "en": "Expect stop at the next main signal",
+     "fr": "Arrêt attendu au prochain signal principal"
+    },
+    {
+     "nl": "Onmiddellijk stoppen",
+     "de": "Sofort halten",
+     "en": "Stop immediately",
+     "fr": "Arrêt immédiat"
+    },
+    {
+     "nl": "Vrije rit met maximumsnelheid",
+     "de": "Fahrt mit Höchstgeschwindigkeit",
+     "en": "Proceed at line speed",
+     "fr": "Voie libre à vitesse maximale"
+    }
+   ],
+   "ok": 0
+  },
+  {
+   "q": {
+    "nl": "Wat moet je doen na een 1000 Hz-beïnvloeding van de PZB?",
+    "de": "Was ist nach einer 1000-Hz-Beeinflussung der PZB zu tun?",
+    "en": "What must you do after a 1000 Hz PZB influence?",
+    "fr": "Que faire après une influence PZB 1000 Hz ?"
+   },
+   "a": [
+    {
+     "nl": "Binnen 4 s de Wachsam-toets bedienen en afremmen",
+     "de": "Innerhalb 4 s Wachsamkeitstaste drücken und abbremsen",
+     "en": "Press the vigilance button within 4 s and slow down",
+     "fr": "Appuyer sur la touche de vigilance en 4 s et ralentir"
+    },
+    {
+     "nl": "Niets, het is alleen informatie",
+     "de": "Nichts, nur Information",
+     "en": "Nothing, it is informational",
+     "fr": "Rien, c'est informatif"
+    },
+    {
+     "nl": "Direct de noodrem trekken",
+     "de": "Sofort Notbremse ziehen",
+     "en": "Pull the emergency brake at once",
+     "fr": "Freinage d'urgence immédiat"
+    }
+   ],
+   "ok": 0
+  },
+  {
+   "q": {
+    "nl": "Wat gebeurt er als je een 2000 Hz-magneet passeert bij een rood sein?",
+    "de": "Was passiert beim Überfahren eines 2000-Hz-Magneten an einem Halt zeigenden Signal?",
+    "en": "What happens when passing a 2000 Hz magnet at a red signal?",
+    "fr": "Que se passe-t-il au passage d'un aimant 2000 Hz au rouge ?"
+   },
+   "a": [
+    {
+     "nl": "Directe dwangremming",
+     "de": "Sofortige Zwangsbremsung",
+     "en": "Immediate forced braking",
+     "fr": "Freinage d'urgence forcé"
+    },
+    {
+     "nl": "Een waarschuwingstoon",
+     "de": "Ein Warnton",
+     "en": "A warning tone",
+     "fr": "Une alarme sonore"
+    },
+    {
+     "nl": "De snelheid wordt beperkt tot 85 km/h",
+     "de": "Begrenzung auf 85 km/h",
+     "en": "Speed limited to 85 km/h",
+     "fr": "Vitesse limitée à 85 km/h"
+    }
+   ],
+   "ok": 0
+  },
+  {
+   "q": {
+    "nl": "Waarvoor dient de SIFA?",
+    "de": "Wozu dient die SIFA?",
+    "en": "What is the SIFA for?",
+    "fr": "À quoi sert la SIFA ?"
+   },
+   "a": [
+    {
+     "nl": "Controle of de machinist alert is (dodemansinrichting)",
+     "de": "Überwachung der Dienstfähigkeit des Triebfahrzeugführers",
+     "en": "Checking the driver is alert (dead-man device)",
+     "fr": "Vérifier la vigilance du conducteur"
+    },
+    {
+     "nl": "Snelheidsbewaking",
+     "de": "Geschwindigkeitsüberwachung",
+     "en": "Speed supervision",
+     "fr": "Contrôle de vitesse"
+    },
+    {
+     "nl": "Deursturing",
+     "de": "Türsteuerung",
+     "en": "Door control",
+     "fr": "Commande des portes"
+    }
+   ],
+   "ok": 0
+  },
+  {
+   "q": {
+    "nl": "Wat geeft een Lf 7-bord aan?",
+    "de": "Was zeigt eine Lf-7-Tafel an?",
+    "en": "What does an Lf 7 board indicate?",
+    "fr": "Qu'indique un panneau Lf 7 ?"
+   },
+   "a": [
+    {
+     "nl": "Begin van een snelheidsbeperking (getal × 10 km/h)",
+     "de": "Beginn einer Geschwindigkeitsbeschränkung (Zahl × 10 km/h)",
+     "en": "Start of a speed restriction (number × 10 km/h)",
+     "fr": "Début d'une limitation (chiffre × 10 km/h)"
+    },
+    {
+     "nl": "Kilometerpositie",
+     "de": "Kilometerstand",
+     "en": "Kilometre position",
+     "fr": "Point kilométrique"
+    },
+    {
+     "nl": "Stopplaats",
+     "de": "Haltepunkt",
+     "en": "Stopping point",
+     "fr": "Point d'arrêt"
+    }
+   ],
+   "ok": 0
+  },
+  {
+   "q": {
+    "nl": "Wat is het voordeel van LZB?",
+    "de": "Welchen Vorteil hat die LZB?",
+    "en": "What is the advantage of LZB?",
+    "fr": "Quel est l'avantage de la LZB ?"
+   },
+   "a": [
+    {
+     "nl": "Cabinesignalering met remcurves, rijden boven 160 km/h",
+     "de": "Führerraumsignalisierung mit Bremskurven, Fahrten über 160 km/h",
+     "en": "Cab signalling with braking curves, running above 160 km/h",
+     "fr": "Signalisation en cabine, circulation au-delà de 160 km/h"
+    },
+    {
+     "nl": "Automatisch deuren openen",
+     "de": "Automatisches Türöffnen",
+     "en": "Automatic door opening",
+     "fr": "Ouverture automatique des portes"
+    },
+    {
+     "nl": "Minder energieverbruik",
+     "de": "Weniger Energieverbrauch",
+     "en": "Lower energy use",
+     "fr": "Moins d'énergie"
+    }
+   ],
+   "ok": 0
+  },
+  {
+   "q": {
+    "nl": "Waarom remt een goederentrein (G-rem) trager?",
+    "de": "Warum bremst ein Güterzug (Stellung G) langsamer?",
+    "en": "Why does a freight train (G brake) brake more slowly?",
+    "fr": "Pourquoi un train de fret (frein G) freine-t-il plus lentement ?"
+   },
+   "a": [
+    {
+     "nl": "De remcilinders vullen langzamer om ruk in lange treinen te voorkomen",
+     "de": "Bremszylinder füllen langsamer, um Längskräfte zu vermeiden",
+     "en": "Cylinders fill slowly to avoid longitudinal forces",
+     "fr": "Les cylindres se remplissent lentement pour éviter les à-coups"
+    },
+    {
+     "nl": "Er zijn geen remmen op de wagens",
+     "de": "Wagen haben keine Bremsen",
+     "en": "Wagons have no brakes",
+     "fr": "Les wagons n'ont pas de freins"
+    },
+    {
+     "nl": "Om energie te besparen",
+     "de": "Um Energie zu sparen",
+     "en": "To save energy",
+     "fr": "Pour économiser l'énergie"
+    }
+   ],
+   "ok": 0
+  },
+  {
+   "q": {
+    "nl": "Wat doet de elektrodynamische rem?",
+    "de": "Was bewirkt die elektrodynamische Bremse?",
+    "en": "What does the electrodynamic brake do?",
+    "fr": "Que fait le frein électrodynamique ?"
+   },
+   "a": [
+    {
+     "nl": "De motoren werken als generator en leveren stroom terug",
+     "de": "Fahrmotoren arbeiten als Generator und speisen zurück",
+     "en": "Motors act as generators and feed power back",
+     "fr": "Les moteurs deviennent générateurs et renvoient l'énergie"
+    },
+    {
+     "nl": "Het remt met zand",
+     "de": "Bremsen mit Sand",
+     "en": "It brakes with sand",
+     "fr": "Il freine avec du sable"
+    },
+    {
+     "nl": "Het is alleen een noodrem",
+     "de": "Nur Notbremse",
+     "en": "It is only an emergency brake",
+     "fr": "Frein d'urgence uniquement"
+    }
+   ],
+   "ok": 0
+  },
+  {
+   "q": {
+    "nl": "Wat betekent het Zs 1-sein (drie witte lampen)?",
+    "de": "Was bedeutet Zs 1 (Ersatzsignal)?",
+    "en": "What does Zs 1 (substitute signal) mean?",
+    "fr": "Que signifie Zs 1 (signal de substitution) ?"
+   },
+   "a": [
+    {
+     "nl": "Langs het rode sein rijden zonder schriftelijke last, max. 40 km/h",
+     "de": "Am Halt zeigenden Signal ohne schriftlichen Befehl vorbeifahren, max. 40 km/h",
+     "en": "Pass the red signal without written order, max 40 km/h",
+     "fr": "Franchir le signal rouge sans ordre écrit, 40 km/h max"
+    },
+    {
+     "nl": "Stoppen en wachten",
+     "de": "Halten und warten",
+     "en": "Stop and wait",
+     "fr": "S'arrêter et attendre"
+    },
+    {
+     "nl": "Voorrang voor goederentreinen",
+     "de": "Vorrang für Güterzüge",
+     "en": "Priority for freight",
+     "fr": "Priorité au fret"
+    }
+   ],
+   "ok": 0
+  },
+  {
+   "q": {
+    "nl": "Wanneer mag je de deuren vrijgeven?",
+    "de": "Wann dürfen die Türen freigegeben werden?",
+    "en": "When may you release the doors?",
+    "fr": "Quand peut-on libérer les portes ?"
+   },
+   "a": [
+    {
+     "nl": "Bij stilstand, aan de perronzijde",
+     "de": "Im Stillstand, auf der Bahnsteigseite",
+     "en": "At standstill, on the platform side",
+     "fr": "À l'arrêt, côté quai"
+    },
+    {
+     "nl": "Vlak voor het station tijdens het remmen",
+     "de": "Kurz vor dem Bahnhof beim Bremsen",
+     "en": "Just before the station while braking",
+     "fr": "Juste avant la gare en freinant"
+    },
+    {
+     "nl": "Altijd aan beide zijden",
+     "de": "Immer beidseitig",
+     "en": "Always on both sides",
+     "fr": "Toujours des deux côtés"
+    }
+   ],
+   "ok": 0
+  }
+ ],
+ "achievements": [
+  "firstStop",
+  "onTime10",
+  "noSpad100km",
+  "ice300",
+  "nightDrive",
+  "snowDrive",
+  "steamDriver",
+  "dispatcher10",
+  "conductor50",
+  "marathon"
+ ]
+}

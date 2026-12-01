@@ -1,0 +1,71 @@
+// 3D-weergave van een trein (uit gecachte rijtuigsjablonen) + animatie.
+import * as THREE from 'three';
+import { carTemplate, makePantograph, setPantograph, wheelsetGeo, WHEEL_MAT, LAMP, TRAIN_GLASS } from './builder.js';
+import { ORIGIN } from '../world/origin.js';
+import { clamp } from '../core/util.js';
+import { canvasTexture } from '../rendering/textures.js';
+export const GAP = 0.9;
+const lampGeo = new THREE.SphereGeometry(0.1, 10, 8); lampGeo.userData.shared = true;
+const doorGeoCache = {}; const doorMat = {};
+const steamWheelGeo = new THREE.CylinderGeometry(1, 1, 0.14, 26).rotateX(Math.PI / 2); steamWheelGeo.userData.shared = true;
+const _a = new THREE.Vector3(), _b = new THREE.Vector3(), _f = new THREE.Vector3(), _u = new THREE.Vector3(), _z = new THREE.Vector3(), _m = new THREE.Matrix4(), _q = new THREE.Quaternion();
+const P1 = {}, P2 = {};
+export class TrainView {
+  constructor(sim, catalog, scene) {
+    this.sim = sim; this.scene = scene; const spec = { ...sim.spec, carLengths: catalog.carLengths };
+    this.cars = []; this.root = new THREE.Group(); this.root.name = 'train:' + sim.id; scene.add(this.root);
+    this.dispTex = this.makeDisplay(sim); this.dispMat = new THREE.MeshBasicMaterial({ map: this.dispTex, toneMapped: false });
+    spec.formation.forEach((code, i) => {
+      const T = carTemplate(code, spec); const g = new THREE.Group(); const body = new THREE.Group(); if (T.flip) body.rotation.y = Math.PI; g.add(body);
+      for (const p of T.parts) { const m = new THREE.Mesh(p.geo, p.mat); m.castShadow = true; m.receiveShadow = true; body.add(m); }
+      const doors = T.doors.map(d => { const k = d.h.toFixed(2); if (!doorGeoCache[k]) { doorGeoCache[k] = new THREE.BoxGeometry(d.w, d.h, 0.04); doorGeoCache[k].userData.shared = true; } if (!doorMat[d.color]) doorMat[d.color] = new THREE.MeshPhysicalMaterial({ color: d.color, roughness: 0.35, clearcoat: 0.5 }); const m = new THREE.Mesh(doorGeoCache[k], doorMat[d.color]); m.position.set(d.x, d.y + d.h / 2, d.z); body.add(m); const wnd = new THREE.Mesh(new THREE.PlaneGeometry(0.5, d.h * 0.4), TRAIN_GLASS); wnd.position.set(0, d.h * 0.12, d.side * 0.025); if (d.side < 0) wnd.rotation.y = Math.PI; m.add(wnd); return { m, d }; });
+      const wheels = T.wheels.map(w => { const m = new THREE.Mesh(wheelsetGeo(w.r), WHEEL_MAT); m.position.set(w.x, w.r, 0); body.add(m); return { m, r: w.r }; });
+      if (T.steamWheels) for (const [x, r] of T.steamWheels) for (const sd of [1, -1]) { const m = new THREE.Mesh(steamWheelGeo, new THREE.MeshStandardMaterial({ color: 0xa8151a, roughness: 0.55 })); m.scale.set(r, r, 1); m.position.set(x, r, sd * 1.15); body.add(m); const sp = new THREE.Mesh(new THREE.BoxGeometry(1.9 * r, 0.12, 0.17), new THREE.MeshStandardMaterial({ color: 0x111111 })); m.add(sp); const sp2 = sp.clone(); sp2.rotation.z = Math.PI / 2; m.add(sp2); wheels.push({ m, r, steam: true }); }
+      const pantos = T.pantos.map(p => { const pg = makePantograph(); pg.position.set(p.x, p.y, 0); body.add(pg); return { g: pg, y: p.y, up: 0.15 }; });
+      const lamps = {}; for (const e of ['f', 'r']) { lamps[e] = { w: [], r: [] }; for (const t of ['w', 'r']) for (const p of T.lights[e][t]) { const m = new THREE.Mesh(lampGeo, t === 'w' ? LAMP.head : LAMP.tail); m.position.set(...p); m.visible = false; body.add(m); lamps[e][t].push(m); } }
+      if (T.kind === 'coach' && T.doors.length) for (const sd of [1, -1]) { const dsp = new THREE.Mesh(new THREE.PlaneGeometry(1.1, 0.18), this.dispMat); const dx = T.doors[0].x + (T.doors[0].x > 0 ? -1.2 : 1.2); dsp.position.set(dx, T.by + (T.deck2 ? 3.4 : 2.25), sd * (T.W / 2 + 0.025)); if (sd < 0) dsp.rotation.y = Math.PI; body.add(dsp); }
+      this.root.add(g); this.cars.push({ g, body, T, doors, wheels, pantos, lamps, L: T.L, flip: T.flip });
+    });
+    this.len = this.cars.reduce((a, c) => a + c.L, 0) + GAP * (this.cars.length - 1);
+    this.setLights(); this.pantoT = 0;
+  }
+  makeDisplay(sim) {
+    const r = sim.run; const txt = (r.line ? r.line.replace(' ', '') + ' ' : '') + (r.dest || '');
+    return canvasTexture(512, 80, (g) => { g.fillStyle = '#050505'; g.fillRect(0, 0, 512, 80); g.fillStyle = '#ffa31a'; g.font = 'bold 44px Arial'; g.textBaseline = 'middle'; g.fillText(txt.slice(0, 22), 12, 42); });
+  }
+  setLights(night = 0) {
+    const first = this.cars[0], last = this.cars[this.cars.length - 1];
+    for (const c of this.cars) for (const e of ['f', 'r']) for (const t of ['w', 'r']) c.lamps[e][t].forEach(m => m.visible = false);
+    const frontEnd = first.flip ? 'r' : 'f', rearEnd = last.flip ? 'f' : 'r';
+    first.lamps[frontEnd].w.forEach(m => m.visible = true); last.lamps[rearEnd].r.forEach(m => m.visible = true);
+  }
+  place(route, infra) {
+    const sim = this.sim; let off = 0; const d = sim.dir;
+    for (const c of this.cars) {
+      const Lc = c.L, sc = sim.sFront - d * (off + Lc / 2);
+      const sa = sc + d * Lc * 0.36, sb = sc - d * Lc * 0.36;
+      route.pos(sa, infra.latAt(sa, d, sim.assign), 0, P1); route.pos(sb, infra.latAt(sb, d, sim.assign), 0, P2);
+      _a.set(P1.x - ORIGIN.x, P1.y, P1.z - ORIGIN.z); _b.set(P2.x - ORIGIN.x, P2.y, P2.z - ORIGIN.z);
+      c.g.position.copy(_a).add(_b).multiplyScalar(0.5);
+      _f.subVectors(_a, _b).normalize(); _u.set(0, 1, 0); _z.crossVectors(_f, _u).normalize(); _u.crossVectors(_z, _f).normalize();
+      _m.makeBasis(_f, _u, _z); c.g.quaternion.setFromRotationMatrix(_m);
+      const R = route.radiusAt(sc); if (R < 8000) { const roll = -route.curveSign(sc) * d * clamp(260 / R, 0, 0.08) * (sim.spec.tilting ? 1.8 : 1); c.g.rotateX(roll); }
+      c.sCenter = sc; off += Lc + GAP;
+    }
+  }
+  animate(dt, dist, t) {
+    const sim = this.sim;
+    for (const c of this.cars) { const sgn = c.flip ? -1 : 1; for (const w of c.wheels) w.m.rotation.z -= sgn * dist / w.r * (sim.phys.wheelOmegaFactor || 1); }
+    // deuren: openen aan perronzijde (sim.doorSide: +1 = rechts in rijrichting)
+    const open = clamp(sim.doors * 1.3 - 0.15, 0, 1), side = sim.doorSide || 1;
+    for (const c of this.cars) for (const dr of c.doors) { const s = dr.d.side * (c.flip ? -1 : 1); const o = s === side ? open : 0; dr.m.position.x = dr.d.x + o * 0.72 * Math.sign(dr.d.x || 1); dr.m.position.z = dr.d.z + dr.d.side * Math.min(o * 4, 1) * 0.07; }
+    // pantografen: achterste in rijrichting omhoog
+    const up = sim.pantoUp !== false && sim.spec.traction === 'electric';
+    let chosen = null; for (const c of this.cars) for (const p of c.pantos) chosen = p; // laatste = achterste
+    for (const c of this.cars) for (const p of c.pantos) { const target = (up && p === chosen) ? 5.55 - p.y : 0.15; p.up += clamp(target - p.up, -1.5 * dt, 0.9 * dt); setPantograph(p.g, p.up); }
+  }
+  setVisible(v) { this.root.visible = v; }
+  dispose() { this.scene.remove(this.root); this.root.traverse(o => { if (o.isMesh && o.geometry && !o.geometry.userData.shared && !this.cars.some(c => c.T.parts.some(p => p.geo === o.geometry)) && !Object.values(doorGeoCache).includes(o.geometry)) o.geometry.dispose(); }); this.dispTex.dispose(); this.dispMat.dispose(); }
+  carAt(i) { return this.cars[i]; }
+  frontCar() { return this.cars[0]; }
+}

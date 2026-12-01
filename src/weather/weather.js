@@ -1,0 +1,78 @@
+// Weer en seizoenen: toestandsmachine met overgangen, deeltjes (regen/sneeuw), bliksem, natheid, sneeuwlaag,
+// zonnestand op basis van datum/tijd (≈53° N) en effecten op adhesie en zicht.
+import * as THREE from 'three';
+import { clamp, lerp, mulberry } from '../core/util.js';
+
+export const WEATHER_TYPES = {
+  clear: { cloud: 0.12, rain: 0, snow: 0, fog: 0, wind: 0.25, vis: 25000, dark: 0 },
+  cloudy: { cloud: 0.7, rain: 0, snow: 0, fog: 0.1, wind: 0.4, vis: 18000, dark: 0.15 },
+  lightRain: { cloud: 0.85, rain: 0.35, snow: 0, fog: 0.25, wind: 0.5, vis: 9000, dark: 0.3 },
+  heavyRain: { cloud: 0.95, rain: 1, snow: 0, fog: 0.45, wind: 0.7, vis: 3500, dark: 0.5 },
+  thunder: { cloud: 1, rain: 0.9, snow: 0, fog: 0.4, wind: 0.9, vis: 3000, dark: 0.65, lightning: true },
+  fog: { cloud: 0.6, rain: 0, snow: 0, fog: 1, wind: 0.05, vis: 450, dark: 0.2 },
+  snow: { cloud: 0.9, rain: 0, snow: 0.8, fog: 0.4, wind: 0.45, vis: 2500, dark: 0.3, cold: true },
+  freezingRain: { cloud: 0.95, rain: 0.5, snow: 0, fog: 0.3, wind: 0.4, vis: 5000, dark: 0.4, cold: true, ice: true },
+  storm: { cloud: 1, rain: 0.7, snow: 0, fog: 0.3, wind: 1.3, vis: 4500, dark: 0.55 }
+};
+const SEASON_WEATHER = {
+  spring: { clear: 3, cloudy: 3, lightRain: 3, heavyRain: 1, thunder: 0.5, fog: 1 },
+  summer: { clear: 5, cloudy: 2, lightRain: 1.5, heavyRain: 1, thunder: 1.5, fog: 0.3, storm: 0.3 },
+  autumn: { clear: 2, cloudy: 3, lightRain: 3, heavyRain: 2, fog: 2.5, storm: 1 },
+  winter: { clear: 2, cloudy: 3, snow: 3, fog: 2, freezingRain: 0.8, lightRain: 1 }
+};
+export const SEASON_DAY = { spring: 110, summer: 190, autumn: 285, winter: 15 };
+
+export class Weather {
+  constructor(o = {}) {
+    this.season = o.season || 'summer'; this.type = o.type || 'clear'; this.dynamic = o.dynamic ?? true;
+    this.s = { ...WEATHER_TYPES[this.type] }; this.target = { ...this.s }; this.wet = this.s.rain > 0 ? 0.6 : 0; this.snowCover = o.season === 'winter' && this.s.snow ? 0.6 : (o.season === 'winter' ? 0.15 : 0);
+    this.next = 600 + Math.random() * 900; this.rng = mulberry(o.seed || 3); this.flash = 0; this.flashT = 4; this.listeners = [];
+  }
+  set(type, instant) { this.type = type; this.target = { ...WEATHER_TYPES[type] }; if (instant) this.s = { ...this.target }; this.emit(); }
+  on(f) { this.listeners.push(f); } emit() { for (const f of this.listeners) f(this); }
+  pickNext() { const w = SEASON_WEATHER[this.season]; const tot = Object.values(w).reduce((a, b) => a + b, 0); let r = this.rng() * tot; for (const [k, v] of Object.entries(w)) { r -= v; if (r <= 0) return k; } return 'cloudy'; }
+  update(dt) {
+    if (this.dynamic) { this.next -= dt; if (this.next <= 0) { this.next = 900 + this.rng() * 1800; this.set(this.pickNext()); } }
+    const k = Math.min(1, dt / 90); for (const key of ['cloud', 'rain', 'snow', 'fog', 'wind', 'dark']) this.s[key] = lerp(this.s[key], this.target[key], k);
+    this.s.vis = lerp(this.s.vis, this.target.vis, k); this.s.lightning = this.target.lightning; this.s.ice = this.target.ice;
+    this.wet = clamp(this.wet + (this.s.rain > 0.05 ? this.s.rain * dt / 300 : -dt / 2400), 0, 1);
+    if (this.target.cold) this.snowCover = clamp(this.snowCover + this.s.snow * dt / 900, 0, 1); else if (this.season !== 'winter') this.snowCover = clamp(this.snowCover - dt / 1800, 0, 1);
+    if (this.s.lightning) { this.flashT -= dt; if (this.flashT <= 0) { this.flash = 1; this.flashT = 4 + this.rng() * 14; this.thunderIn = 0.8 + this.rng() * 3; } }
+    this.flash = Math.max(0, this.flash - dt * 4);
+    if (this.thunderIn != null) { this.thunderIn -= dt; if (this.thunderIn <= 0) { this.thunderIn = null; this.onThunder && this.onThunder(); } }
+  }
+  // adhesiefactor voor de fysica
+  adhesion() { let a = 1 - this.wet * 0.25; if (this.season === 'autumn' && this.wet > 0.3) a -= 0.18; if (this.snowCover > 0.3) a -= 0.12; if (this.s.ice) a = Math.min(a, 0.45); return clamp(a, 0.35, 1); }
+  atmosphere() { return { cloud: this.s.cloud, fog: this.s.fog, visibility: this.s.vis, darkness: this.s.dark - this.flash * 0.6 }; }
+  snapshot() { return { season: this.season, type: this.type, dynamic: this.dynamic, wet: this.wet, snowCover: this.snowCover }; }
+}
+// zonnestand (vereenvoudigd) voor dag-van-het-jaar en lokale tijd (s)
+export function sunDirection(dayOfYear, tSec, lat = 53) {
+  const decl = -23.44 * Math.cos(2 * Math.PI / 365 * (dayOfYear + 10)) * Math.PI / 180, phi = lat * Math.PI / 180;
+  const solar = ((tSec / 3600) - 12.6) * 15 * Math.PI / 180; // ≈ zomertijd/zonnetijd
+  const el = Math.asin(Math.sin(phi) * Math.sin(decl) + Math.cos(phi) * Math.cos(decl) * Math.cos(solar));
+  const az = Math.atan2(-Math.sin(solar), Math.tan(decl) * Math.cos(phi) - Math.sin(phi) * Math.cos(solar));
+  return new THREE.Vector3(Math.sin(az) * Math.cos(el), Math.sin(el), -Math.cos(az) * Math.cos(el)).normalize();
+}
+// deeltjes rond de camera
+export class Precip {
+  constructor(scene, maxDrops) {
+    this.max = maxDrops; const g = new THREE.BufferGeometry(); this.pos = new Float32Array(maxDrops * 6); g.setAttribute('position', new THREE.BufferAttribute(this.pos, 3));
+    this.rain = new THREE.LineSegments(g, new THREE.LineBasicMaterial({ color: 0xaabbcc, transparent: true, opacity: 0.45, depthWrite: false })); this.rain.frustumCulled = false; scene.add(this.rain);
+    const sg = new THREE.BufferGeometry(); this.spos = new Float32Array(maxDrops * 3); sg.setAttribute('position', new THREE.BufferAttribute(this.spos, 3));
+    this.snow = new THREE.Points(sg, new THREE.PointsMaterial({ color: 0xffffff, size: 0.09, transparent: true, opacity: 0.9, depthWrite: false })); this.snow.frustumCulled = false; scene.add(this.snow);
+    this.seed = new Float32Array(maxDrops * 3); for (let i = 0; i < this.seed.length; i++) this.seed[i] = Math.random();
+  }
+  update(dt, cam, w, vel) {
+    const t = performance.now() / 1000, R = 28, H = 22; const nr = Math.floor(this.max * w.s.rain), ns = Math.floor(this.max * w.s.snow); const wind = w.s.wind * 6;
+    for (let i = 0; i < this.max; i++) {
+      const sx = this.seed[i * 3], sy = this.seed[i * 3 + 1], sz = this.seed[i * 3 + 2];
+      if (i < nr) { const fall = 9 + sy * 4; const y = H - ((t * fall + sy * H) % H); const x = cam.x + (sx - 0.5) * 2 * R + wind * 0.4 - (vel?.x || 0) * 0.05; const z = cam.z + (sz - 0.5) * 2 * R - (vel?.z || 0) * 0.05; const k = i * 6; this.pos[k] = x; this.pos[k + 1] = cam.y - 6 + y; this.pos[k + 2] = z; this.pos[k + 3] = x + wind * 0.04 - (vel?.x || 0) * 0.012; this.pos[k + 4] = cam.y - 6 + y - 0.45; this.pos[k + 5] = z - (vel?.z || 0) * 0.012; }
+      else { const k = i * 6; this.pos[k] = this.pos[k + 3] = 0; this.pos[k + 1] = this.pos[k + 4] = -9999; this.pos[k + 2] = this.pos[k + 5] = 0; }
+      if (i < ns) { const fall = 1.2 + sy * 0.6; const y = H - ((t * fall + sy * H) % H); const k = i * 3; this.spos[k] = cam.x + ((sx - 0.5) * 2 * R + Math.sin(t + i) * 0.6 + wind * 0.5 * t % (2 * R)) % R; this.spos[k + 1] = cam.y - 6 + y; this.spos[k + 2] = cam.z + (sz - 0.5) * 2 * R + Math.cos(t * 0.7 + i) * 0.6; }
+      else { const k = i * 3; this.spos[k + 1] = -9999; }
+    }
+    this.rain.geometry.attributes.position.needsUpdate = true; this.snow.geometry.attributes.position.needsUpdate = true;
+    this.rain.visible = nr > 0; this.snow.visible = ns > 0;
+  }
+}

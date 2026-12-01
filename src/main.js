@@ -1,0 +1,82 @@
+// Ingangspunt: laadt gegevens/vertalingen, toont het menu, start sessies en verbindt UI ↔ spel.
+import { Game, loadData } from './gameplay/game.js';
+import { installDriver } from './gameplay/driver.js';
+import { installPassenger } from './gameplay/passenger.js';
+import { UI } from './ui/ui.js';
+import { DispatcherUI } from './ui/dispatcher.js';
+import { Input } from './core/input.js';
+import { loadLang, applyI18n, t } from './core/i18n.js';
+import { settings } from './core/settings.js';
+import { SaveStore } from './save/save.js';
+import { audio } from './audio/audio.js';
+import { bus } from './core/util.js';
+
+const CAMS = { driver: ['cab', 'chase', 'side', 'drone', 'trackside', 'platform', 'cinematic', 'free', 'photo'], passenger: ['fp', 'chase', 'side', 'drone', 'trackside', 'platform', 'cinematic', 'free', 'photo'], conductor: ['fp', 'chase', 'side', 'drone', 'trackside', 'cinematic', 'free', 'photo'], dispatcher: ['drone', 'free', 'trackside'] };
+class App {
+  async init() {
+    await loadLang(settings.lang); applyI18n();
+    this.saves = new SaveStore(); this.data = await loadData(); this.ui = new UI(this); this.input = new Input(document.getElementById('gl'));
+    this.freeMode = false;
+    const on = (id, f) => document.getElementById(id).onclick = f;
+    on('btnContinue', () => this.loadSave(this.saves.latest().id)); on('btnNew', () => this.ui.newRide()); on('btnFree', () => { this.freeMode = true; this.ui.newRide('passenger'); });
+    on('btnDriver', () => this.ui.newRide('driver')); on('btnPassenger', () => this.ui.newRide('passenger')); on('btnConductor', () => this.ui.newRide('conductor')); on('btnDispatcher', () => this.ui.newRide('dispatcher'));
+    on('btnCareer', () => this.ui.career()); on('btnCollection', () => this.ui.collection()); on('btnMap', () => this.ui.worldMap()); on('btnSettings', () => this.ui.settingsScreen());
+    on('btnTutorial', () => this.start({ mode: 'driver', trainId: 'br430', dir: 1, from: 'celle', to: 'isernhagen', time: 10 * 3600 + 600, season: 'spring', weather: 'clear', dynamicWeather: false, difficulty: 'advanced', traffic: true, events: false, tutorial: true }));
+    document.querySelectorAll('[data-back]').forEach(b => b.onclick = () => this.ui.menu());
+    this.ui.menu();
+    bus.on('ui:ticket', d => this.ui.ticketMachine(d.station)); bus.on('ui:board', d => this.ui.board(d.station)); bus.on('ui:shop', d => this.ui.shop(d.name)); bus.on('ui:question', q => this.ui.question(q)); bus.on('ui:ticketCheck', d => this.ui.ticketCheck(d)); bus.on('ui:controlPlayer', d => this.ui.controlPlayer(d)); bus.on('ui:announce', l => this.ui.announceMenu(l)); bus.on('ui:info', d => this.ui.board(d.station.id));
+    bus.on('autosave', () => this.saveTo('auto', true)); bus.on('drive:finished', d => this.finishDrive(d)); bus.on('journey:done', d => this.ui.toast(t('msg.arrivedDest', { st: d.st.name }), 'good'));
+    bus.on('disruption', ({ e, what }) => { if (what === 'start') this.ui.toast('⚠ ' + t('ev.' + e.kind) + (e.train ? ' · ' + e.train : '') + (e.v ? ' · ' + e.v + ' km/h' : ''), 'info'); });
+    addEventListener('pointerdown', () => audio.resume(), { once: false });
+    window.__app = this;
+  }
+  async start(cfg) {
+    audio.init(); audio.resume(); this.ui.loading(0, t('load.start'));
+    if (this.ui.showroom) this.ui.showroom.on = false;
+    const g = this.game = new Game(document.getElementById('gl'), this.input); window.__game = g;
+    g.installMode = (gg) => { if (cfg.mode === 'driver') installDriver(gg); else if (cfg.mode !== 'dispatcher') installPassenger(gg); };
+    try { await g.start(cfg, (p, txt) => this.ui.loading(p, txt)); } catch (e) { console.error(e); this.ui.toast('Fout bij starten: ' + e.message, 'bad'); this.ui.menu(); return; }
+    if (cfg.mode === 'dispatcher') { this.ui.disp = new DispatcherUI(g, document.getElementById('dispatch')); this.ui.disp.view = { s0: g.dispFocus - 20000, s1: g.dispFocus + 20000 }; for (const st of g.infra.stations) g.traffic.manual.delete(st.id); }
+    if (cfg.tutorial) this.tutorial(g);
+    this.ui.hudStart(g); this.loop(); this.ui.toast(t('msg.start.' + cfg.mode, { train: g.playerTrain?.id || '', st: g.startStation?.name || '' }), 'info');
+  }
+  loop() {
+    let last = performance.now(); const g = this.game;
+    const f = (now) => { requestAnimationFrame(f); const dt = Math.min(0.1, (now - last) / 1000); last = now; this.input.pollPad(); this.keys(g); try { g.frame(dt); } catch (e) { console.error(e); } this.ui.hudFrame(dt); this.ui.frameStats(dt); this.input.endFrame(); };
+    requestAnimationFrame(f);
+  }
+  keys(g) {
+    const I = this.input;
+    if (I.hit('Escape') || I.hit('PadStart')) { if (!document.getElementById('modal').hidden) { this.ui.closeModal(); g.paused = false; } else this.ui.pauseMenu(); }
+    if (!document.getElementById('modal').hidden) return;
+    if (I.hit('KeyC') || I.hit('PadBack')) { const L = CAMS[g.mode].filter(c => c !== 'fp' || g.player.space); const i = L.indexOf(g.camMode); g.setCam(L[(i + 1) % L.length]); if (g.updateInsideVisibility) g.updateInsideVisibility(); this.ui.toast('🎥 ' + t('cam.' + g.camMode)); }
+    for (let k = 1; k <= 9; k++) if (I.hit('Digit' + k) && g.mode !== 'driver') { const L = CAMS[g.mode]; if (L[k - 1]) { g.setCam(L[k - 1]); g.updateInsideVisibility?.(); } }
+    if (I.hit('KeyZ') || I.hit('PadRight')) { g.timeScale = g.timeScale >= 16 ? 1 : g.timeScale * 2; this.ui.toast('⏩ x' + g.timeScale); }
+    if (I.hit('KeyP') && g.mode !== 'driver') { g.paused = !g.paused; }
+    if (I.hit('KeyN')) { const el = document.getElementById('phone'); if (el.hidden) this.ui.phone(); else el.hidden = true; }
+    if (I.hit('F3')) { settings.showDiag = !settings.showDiag; }
+    if (I.hit('F1')) { g.paused = true; this.ui.help(); }
+    if (I.hit('F5')) this.saveTo('1');
+    if (I.hit('KeyM')) { audio.on = !audio.on; audio.setVolumes(); }
+    if (g.camMode === 'photo' && I.hit('Enter')) { g.r.render(); const a = document.createElement('a'); a.download = 'treinsimulator-' + Date.now() + '.png'; a.href = g.r.renderer.domElement.toDataURL('image/png'); a.click(); this.ui.toast('📷 ' + t('msg.photo'), 'good'); }
+    document.body.classList.toggle('photo', g.camMode === 'photo');
+    if (g.mode === 'dispatcher' && I.hit('Tab')) { const d = document.getElementById('dispatch'); d.hidden = !d.hidden; }
+    // pointer lock voor rondkijken te voet
+    if ((g.camMode === 'fp') && I.mouse.clicked && !document.pointerLockElement && !('ontouchstart' in window)) document.getElementById('gl').requestPointerLock?.();
+  }
+  saveTo(slot, quiet) { if (!this.game) return; const ok = this.saves.save(slot, this.game.serialize()); if (!quiet) this.ui.toast(ok ? t('save.done') : t('save.fail'), ok ? 'good' : 'bad'); }
+  loadSave(slot) { const d = this.saves.load(slot); if (!d) return this.ui.toast(t('save.fail'), 'bad'); const cfg = { ...d.cfg, time: d.time, season: d.weather?.season, weather: d.weather?.type, dynamicWeather: d.weather?.dynamic, restore: d }; if (d.playerTrain?.run && cfg.mode !== 'passenger') { cfg.from = d.playerTrain.run.stops[0]?.station || cfg.from; } this.start(cfg); }
+  finishDrive({ report, sim, exam }) {
+    const C = this.saves.career(); C.xp += report.xp; C.money += report.pay; C.stats.km += report.km; C.stats.stops += report.stops.length; C.stats.onTime += report.stops.filter(s => s.delay <= 60).length; C.stats.spads += report.events.filter(e => e.kind === 'spad').length; C.stats.pzb += report.events.filter(e => e.kind === 'pzb').length; C.stats.energy += report.kwh; C.stats.shifts++; C.stats.hours += (Date.now() - (this.game.startedAt || Date.now())) / 3600000;
+    C.reports.push({ date: new Date().toLocaleDateString(), train: sim.spec.name, km: report.km, total: report.total, stars: report.stars }); if (C.reports.length > 40) C.reports.shift();
+    let passed = false; if (exam) { const ex = this.data.career.exams[exam]; passed = report.total >= ex.minScore && !report.events.some(e => e.kind === 'spad'); if (passed) { const ni = C.rank + 1; const rk = this.data.career.ranks[ni]; if (rk && rk.exam === exam) { C.rank = ni; C.certs.push(rk.id); } } }
+    if (!C.achievements.includes('firstStop') && report.stops.length) C.achievements.push('firstStop');
+    this.saves.saveCareer(C); this.ui.report(report, exam, passed);
+  }
+  tutorial(g) {
+    const steps = [['tut.1', () => g.D.panto], ['tut.2', () => g.D.mainSwitch], ['tut.3', () => g.D.reverser === 1], ['tut.4', () => g.playerTrain.doors === 0 && g.playerTrain.state === 'run'], ['tut.5', () => Math.abs(g.playerTrain.phys.v) > 5], ['tut.6', () => g.protection.sifa.t < 2 && Math.abs(g.playerTrain.phys.v) > 5 && g.t > 40], ['tut.7', () => g.playerTrain.state === 'dwell' || g.playerTrain.stopIdx > 1], ['tut.8', () => true]];
+    g.D.panto = false; g.D.mainSwitch = false; g.D.reverser = 0; let i = 0; const show = () => this.ui.toast('🎓 ' + t(steps[i][0]), 'info');
+    show(); const iv = setInterval(() => { if (!this.game.running) return clearInterval(iv); if (steps[i][1]()) { i++; if (i >= steps.length) { clearInterval(iv); return; } show(); } }, 500);
+  }
+}
+new App().init();

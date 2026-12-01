@@ -1,0 +1,71 @@
+// Mensen-renderer: één InstancedMesh per lichaamsdeel voor alle personen (stations + treinen), met loop-/zitanimatie.
+import * as THREE from 'three';
+import { mulberry } from '../core/util.js';
+
+const SKIN = [0xf1c9a5, 0xe0ac86, 0xc68a62, 0x8d5a3c, 0x5c3a24, 0xf6d7bc];
+const SHIRT = [0x2b4a7a, 0x8a2b2b, 0x3c6b3c, 0x444444, 0xd9a03a, 0x6a3d7a, 0xe0e0e0, 0x1f6f8b, 0xb5523a, 0x222831, 0x7d8b99, 0x9b7b5a, 0x203a2a, 0xc9c2b2];
+const PANTS = [0x23262e, 0x2f3d57, 0x4a4036, 0x1c1c1c, 0x5a5f66, 0x6b5a45, 0x283648];
+const HAIR = [0x1c140e, 0x3b2a1c, 0x6b4a2a, 0xb89a5a, 0x8a8a8a, 0xd8c8a8, 0x2a1a10];
+const ACC = [0x1d1d1d, 0x7a1f1f, 0x2a4b7a, 0x5a5a5a, 0x8a6a3a, 0x2f5a3a];
+// deel-definities (lokaal t.o.v. de voeten, hoogte ~1,75 m)
+function partGeos() {
+  const torso = new THREE.CylinderGeometry(0.17, 0.2, 0.62, 10); torso.translate(0, 0.31, 0);
+  const head = new THREE.SphereGeometry(0.115, 14, 10); head.scale(1, 1.12, 1);
+  const hair = new THREE.SphereGeometry(0.122, 12, 8, 0, Math.PI * 2, 0, Math.PI * 0.55); hair.translate(0, 0.02, -0.01);
+  const leg = new THREE.CylinderGeometry(0.075, 0.06, 0.86, 8); leg.translate(0, -0.43, 0);
+  const arm = new THREE.CylinderGeometry(0.055, 0.045, 0.62, 7); arm.translate(0, -0.31, 0);
+  const shoe = new THREE.BoxGeometry(0.11, 0.07, 0.24); shoe.translate(0, -0.86, 0.04);
+  const bag = new THREE.BoxGeometry(0.34, 0.42, 0.14);
+  const suitcase = new THREE.BoxGeometry(0.4, 0.55, 0.22); suitcase.translate(0, 0.3, 0);
+  const backpack = new THREE.BoxGeometry(0.3, 0.42, 0.16);
+  return { torso, head, hair, legL: leg, legR: leg, armL: arm, armR: arm, shoeL: shoe, shoeR: shoe, bag, suitcase, backpack };
+}
+export class Crowd {
+  constructor(scene, cap = 900) {
+    this.cap = cap; this.people = []; this.free = []; const G = partGeos(); this.G = G;
+    const mat = (rough = 0.85) => new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: rough, metalness: 0 });
+    this.meshes = {};
+    for (const k of Object.keys(G)) { const im = new THREE.InstancedMesh(G[k], mat(k === 'head' ? 0.6 : 0.9), cap); im.count = 0; im.frustumCulled = false; im.castShadow = true; im.receiveShadow = false; im.instanceMatrix.setUsage(THREE.DynamicDrawUsage); scene.add(im); this.meshes[k] = im; }
+    this._m = new THREE.Matrix4(); this._p = new THREE.Matrix4(); this._q = new THREE.Quaternion(); this._e = new THREE.Euler(); this._v = new THREE.Vector3(); this._s = new THREE.Vector3(); this._c = new THREE.Color();
+    this.rnd = mulberry(77); this.visible = 0;
+  }
+  // nieuwe persoon (wereldcoördinaten)
+  spawn(o = {}) {
+    const r = this.rnd; const child = r() < 0.07;
+    const p = { id: Math.floor(r() * 1e9), x: 0, y: 0, z: 0, yaw: 0, phase: r() * 6, speed: 0, pose: 'stand', h: child ? 0.62 + r() * 0.12 : 0.92 + r() * 0.14, w: 0.92 + r() * 0.2,
+      skin: SKIN[Math.floor(r() * SKIN.length)], shirt: SHIRT[Math.floor(r() * SHIRT.length)], pants: PANTS[Math.floor(r() * PANTS.length)], hair: HAIR[Math.floor(r() * HAIR.length)], hairOn: r() < 0.9,
+      acc: child ? null : (r() < 0.25 ? 'suitcase' : r() < 0.45 ? 'bag' : r() < 0.6 ? 'backpack' : null), accCol: ACC[Math.floor(r() * ACC.length)], visible: true, ...o };
+    this.people.push(p); return p;
+  }
+  remove(p) { const i = this.people.indexOf(p); if (i >= 0) this.people.splice(i, 1); }
+  clear(filter) { this.people = filter ? this.people.filter(p => !filter(p)) : []; }
+  // per frame: matrices opbouwen (alleen dichtbij de camera)
+  update(dt, cam, range = 220) {
+    const M = this.meshes, mm = this._m, pm = this._p, q = this._q, e = this._e, v = this._v, s = this._s, c = this._c;
+    let n = 0; const r2 = range * range;
+    const set = (k, i, mat, col) => { M[k].setMatrixAt(i, mat); M[k].setColorAt(i, c.set(col)); };
+    let nAcc = { bag: 0, suitcase: 0, backpack: 0 };
+    for (const p of this.people) {
+      if (!p.visible) continue; if (p.carRef) { this._worldFromCar(p); }
+      const dx = p.rx - cam.x, dz = p.rz - cam.z; if (dx * dx + dz * dz > r2 || n >= this.cap) continue;
+      if (p.speed > 0.05) p.phase += dt * p.speed * 4.2;
+      const walk = p.pose === 'walk' ? Math.sin(p.phase) : 0, sit = p.pose === 'sit';
+      pm.compose(v.set(p.rx, p.ry + (p.pose === 'walk' ? Math.abs(Math.cos(p.phase)) * 0.035 : 0), p.rz), q.setFromEuler(e.set(0, p.yaw, 0)), s.set(p.w * p.h, p.h, p.w * p.h));
+      const part = (k, x, y, z, rx = 0, rz = 0, col) => { mm.compose(v.set(x, y, z), q.setFromEuler(e.set(rx, 0, rz)), s.set(1, 1, 1)); mm.premultiply(pm); set(k, n, mm, col); };
+      const hip = sit ? 0.5 : 0.92;
+      part('torso', 0, hip, sit ? -0.05 : 0, sit ? -0.08 : 0, 0, p.shirt);
+      part('head', 0, hip + 0.76, sit ? -0.08 : 0, 0, 0, p.skin);
+      part('hair', 0, hip + 0.8, sit ? -0.08 : 0, 0, 0, p.hairOn ? p.hair : p.skin);
+      const lr = sit ? -1.45 : walk * 0.5;
+      part('legL', 0.09, hip, 0, lr, 0, p.pants); part('legR', -0.09, hip, 0, sit ? -1.45 : -walk * 0.5, 0, p.pants);
+      part('shoeL', 0.09, hip, 0, lr, 0, 0x1a1a1a); part('shoeR', -0.09, hip, 0, sit ? -1.45 : -walk * 0.5, 0, 0x1a1a1a);
+      part('armL', 0.22, hip + 0.58, 0, sit ? -0.6 : -walk * 0.45, 0.08, p.shirt); part('armR', -0.22, hip + 0.58, 0, sit ? -0.6 : walk * 0.45, -0.08, p.shirt);
+      if (p.acc && !sit) { const k = p.acc; const i = nAcc[k]++; if (k === 'suitcase') mm.compose(v.set(-0.38, 0, p.pose === 'walk' ? -0.35 : 0.1), q.identity(), s.set(1, 1, 1)); else if (k === 'bag') mm.compose(v.set(0.26, hip + 0.1, 0.05), q.identity(), s.set(1, 1, 1)); else mm.compose(v.set(0, hip + 0.38, -0.2), q.identity(), s.set(1, 1, 1)); mm.premultiply(pm); M[k].setMatrixAt(i, mm); M[k].setColorAt(i, c.set(p.accCol)); }
+      n++;
+    }
+    for (const k of ['torso', 'head', 'hair', 'legL', 'legR', 'armL', 'armR', 'shoeL', 'shoeR']) { M[k].count = n; M[k].instanceMatrix.needsUpdate = true; if (M[k].instanceColor) M[k].instanceColor.needsUpdate = true; }
+    for (const k of ['bag', 'suitcase', 'backpack']) { M[k].count = nAcc[k]; M[k].instanceMatrix.needsUpdate = true; if (M[k].instanceColor) M[k].instanceColor.needsUpdate = true; }
+    this.visible = n;
+  }
+  _worldFromCar(p) { const car = p.carRef; const v = this._v.set(p.lx, p.ly, p.lz).applyMatrix4(car.matrixWorld); p.rx = v.x; p.ry = v.y; p.rz = v.z; p.yaw = p.lyaw + car.rotation.y; }
+}

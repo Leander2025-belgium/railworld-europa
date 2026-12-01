@@ -1,0 +1,280 @@
+// Stations: perrons, overkappingen, toegang (onderdoorgang of Wandelhalle), stationsgebouwen, winkels, automaten,
+// vertrekborden, liften — met loopruimte (vloeren/botsingen) en een navigatienetwerk voor AI-reizigers.
+// Lokaal stelsel: x langs het spoor (+s), z = zijrichting (lat), y = hoogte t.o.v. spoorstaaf.
+import * as THREE from 'three';
+import { Batch } from '../rendering/geo.js';
+import { mat, colorMat, emissiveMat } from '../rendering/materials.js';
+import { textTexture, canvasTexture, pbr } from '../rendering/textures.js';
+import { anchor, unanchor } from '../world/origin.js';
+import { mulberry } from '../core/util.js';
+
+const PH = 0.76, UND = -3.2; // perronhoogte, onderdoorgang-vloer
+const STYLE = {
+  hamburg: { canopy: 'hall', access: 'over', building: 'hamburg' }, hannover: { canopy: 'big', access: 'under', building: 'hannover' },
+  harburg: { canopy: 'historic', access: 'under', building: 'brick' }, lueneburg: { canopy: 'historic', access: 'under', building: 'lueneburg' },
+  uelzen: { canopy: 'hundertwasser', access: 'under', building: 'uelzen' }, celle: { canopy: 'modern', access: 'under', building: 'celle' },
+  winsen: { canopy: 'modern', access: 'under', building: 'small' }, halt: { canopy: 'shelter', access: 'under', building: 'none' }
+};
+export class StationView {
+  constructor(W, st, scene) {
+    this.W = W; this.st = st; this.scene = scene; const R = W.route;
+    const p = R.pos(st.s, 0, 0, {}); this.yaw = R.heading(st.s); this.oy = p.y; this.ox = p.x; this.oz = p.z;
+    this.group = new THREE.Group(); this.group.rotation.y = this.yaw; this.group.position.y = p.y; scene.add(this.group); anchor(this.group, p.x, p.z);
+    this.style = STYLE[st.style] || STYLE.halt; this.side = st.buildingSide || 1;
+    this.floors = []; this.blocks = []; this.nodes = {}; this.inter = []; this.displays = []; this.textures = [];
+    this.B = new Batch();
+    this.buildPlatforms(); this.buildAccess(); this.buildBuilding(); this.buildFurniture();
+    this.B.build(this.group);
+    this.group.traverse(o => { if (o.isMesh) { o.receiveShadow = true; } });
+  }
+  // ---- hulpfuncties ----
+  floor(x0, x1, z0, z1, y, extra = {}) { this.floors.push({ x0: Math.min(x0, x1), x1: Math.max(x0, x1), z0: Math.min(z0, z1), z1: Math.max(z0, z1), y, ...extra }); }
+  ramp(x0, x1, z0, z1, ya, yb, axis = 'x') { this.floors.push({ x0: Math.min(x0, x1), x1: Math.max(x0, x1), z0: Math.min(z0, z1), z1: Math.max(z0, z1), y: Math.min(ya, yb), ramp: { axis, a: axis === 'x' ? x0 : z0, b: axis === 'x' ? x1 : z1, ya, yb } }); }
+  block(x0, x1, z0, z1, y0, y1, tag) { this.blocks.push({ x0: Math.min(x0, x1), x1: Math.max(x0, x1), z0: Math.min(z0, z1), z1: Math.max(z0, z1), y0, y1, tag }); }
+  box(m, x0, x1, y0, y1, z0, z1, solid = false) { this.B.box(m, (x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2, Math.abs(x1 - x0), Math.abs(y1 - y0), Math.abs(z1 - z0)); if (solid) this.block(x0, x1, z0, z1, y0, y1); }
+  sign(text, x, y, z, rotY, w, h, o = {}) { const t = textTexture(text, { w: Math.round(1024 * Math.min(1, w / h / 4) * 1) || 512, h: Math.round(1024 * Math.min(1, w / h / 4) * h / w) || 128, bg: '#0a3d91', fg: '#fff', border: '#fff', bw: 8, ...o }); this.textures.push(t); const mm = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshStandardMaterial({ map: t, roughness: 0.5, emissive: 0xffffff, emissiveMap: t, emissiveIntensity: 0.15 })); mm.position.set(x, y, z); mm.rotation.y = rotY; this.group.add(mm); return mm; }
+  node(id, x, y, z) { this.nodes[id] = { x, y, z }; return this.nodes[id]; }
+  // ---- perrons ----
+  buildPlatforms() {
+    const st = this.st, B = this.B, L = st.platLen; this.platforms = [];
+    const paving = mat('paving'), edge = colorMat(0xd8d6cf, 0.6), white = colorMat(0xf4f4f4, 0.5), tact = mat('tactile');
+    for (const pl of st.platforms) {
+      const z0 = pl.lat0, z1 = pl.lat1, x0 = -L / 2, x1 = L / 2; const stairX = this.style.access === 'over' ? null : -24; const sw = 2.6;
+      const zc = (z0 + z1) / 2; const segs = stairX == null ? [[x0, x1]] : [[x0, stairX - 6], [stairX + 6, x1]];
+      for (const [a, b] of segs) { B.box(mat('concrete'), (a + b) / 2, (PH - 1.4) / 2 + 0.0, zc, b - a, PH + 0.7, z1 - z0); B.box(paving, (a + b) / 2, PH - 0.01, zc, b - a, 0.04, z1 - z0 - 0.6); }
+      if (stairX != null) { // trapgat: twee stroken naast de trap
+        for (const [za, zb] of [[z0, zc - sw / 2], [zc + sw / 2, z1]]) { B.box(mat('concrete'), stairX, (PH - 1.4) / 2, (za + zb) / 2, 12, PH + 0.7, zb - za); B.box(paving, stairX, PH - 0.01, (za + zb) / 2, 12, 0.04, zb - za - 0.3); this.floor(stairX - 6, stairX + 6, za, zb, PH); }
+        for (const sd of [1, -1]) { B.box(colorMat(0x8d959c, 0.4, 0.7), stairX, PH + 0.55, zc + sd * (sw / 2 + 0.05), 12, 1.1, 0.06); this.block(stairX - 6, stairX + 6, zc + sd * (sw / 2) - 0.05, zc + sd * (sw / 2) + 0.15, PH, PH + 1.2, 'rail'); }
+        B.box(colorMat(0x8d959c, 0.4, 0.7), stairX + 6, PH + 0.55, zc, 0.06, 1.1, sw); this.block(stairX + 5.95, stairX + 6.1, zc - sw / 2, zc + sw / 2, PH, PH + 1.2, 'rail');
+        // trap omlaag (richting -x)
+        const n = 20; for (let k = 0; k < n; k++) { const x = stairX + 6 - (k + 0.5) * 12 / n; const y = PH + (UND - PH) * (k + 1) / n; B.box(mat('concrete'), x, y - 0.1, zc, 12 / n, 0.2, sw); }
+        this.ramp(stairX + 6, stairX - 6, zc - sw / 2, zc + sw / 2, PH, UND);
+        // lift
+        B.box(mat('glass'), stairX + 9, PH + 1.3, zc + (z1 - zc) * 0.55, 2.0, 2.6, 2.0); B.box(colorMat(0x55606a, 0.4, 0.6), stairX + 9, PH + 2.65, zc + (z1 - zc) * 0.55, 2.1, 0.1, 2.1);
+        this.block(stairX + 8, stairX + 10, zc + (z1 - zc) * 0.55 - 1, zc + (z1 - zc) * 0.55 + 1, PH, PH + 2.7, 'lift');
+        this.inter.push({ kind: 'lift', x: stairX + 9, z: zc + (z1 - zc) * 0.55 - 1.3, y: PH, to: UND, tx: stairX - 8, tz: zc, label: 'lift' });
+      }
+      for (const [a, b] of segs) this.floor(a, b, z0 + 0.05, z1 - 0.05, PH);
+      // randen + veiligheidslijn + geleidestrook
+      for (const tr of pl.tracks) {
+        const ez = Math.abs(tr.lat - z0) < Math.abs(tr.lat - z1) ? z0 : z1, sg = ez === z0 ? 1 : -1;
+        B.box(edge, 0, PH - 0.02, ez + sg * 0.15, L, 0.05, 0.3); B.box(white, 0, PH + 0.005, ez + sg * 0.85, L, 0.012, 0.1); B.box(tact, 0, PH + 0.006, ez + sg * 1.05, L, 0.012, 0.3);
+        this.platforms.push({ pl, tr, edgeZ: ez, inward: sg });
+        // perron-nummerborden + DSA-displays
+        for (let x = -L / 2 + 40; x < L / 2 - 30; x += 90) { this.trackSign(tr.no, x, (ez + zc) / 2 + sg * 0.6, sg); }
+        this.dsa(tr, 0, (ez + zc) / 2 + sg * 1.0, sg);
+      }
+      this.node('plat:' + pl.id, stairX == null ? 150 : stairX + 9, PH, zc);
+      for (const tr of pl.tracks) { const ez = Math.abs(tr.lat - z0) < Math.abs(tr.lat - z1) ? z0 : z1; const sg = ez === z0 ? 1 : -1; this.node('wait:' + tr.id, 0, PH, ez + sg * 2.4); }
+      // perronrand tegen vallen: blokkade aan de spoorzijde (wordt bij open deuren tijdelijk genegeerd)
+      for (const tr of pl.tracks) { const ez = Math.abs(tr.lat - z0) < Math.abs(tr.lat - z1) ? z0 : z1, sg = ez === z0 ? 1 : -1; this.block(-L / 2, L / 2, ez - sg * 0.5, ez + sg * 0.05, -2, 4, 'edge:' + tr.id); }
+      for (const xe of [-L / 2, L / 2]) this.block(xe - 0.5, xe + 0.02, z0, z1, -2, 4, 'end');
+    }
+  }
+  trackSign(no, x, z, sg) {
+    const g = new THREE.Group(); g.position.set(x, PH, z); this.group.add(g);
+    const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 3.0, 8), mat('galv')); pole.position.y = 1.5; g.add(pole);
+    const t = textTexture(String(no), { w: 256, h: 256, bg: '#0a3d91', fg: '#fff', size: 170 }); this.textures.push(t);
+    const box = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.7, 0.7), [mat('dark'), mat('dark'), mat('dark'), mat('dark'), new THREE.MeshStandardMaterial({ map: t, emissive: 0xffffff, emissiveMap: t, emissiveIntensity: 0.2 }), new THREE.MeshStandardMaterial({ map: t, emissive: 0xffffff, emissiveMap: t, emissiveIntensity: 0.2 })]); box.position.y = 3.2; box.rotation.y = Math.PI / 2; g.add(box);
+  }
+  dsa(tr, x, z, sg) { // dynamische perronaanwijzer (vertrekinformatie per spoor)
+    const cv = document.createElement('canvas'); cv.width = 1024; cv.height = 200; const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace; this.textures.push(tex);
+    const m = new THREE.MeshBasicMaterial({ map: tex, toneMapped: false });
+    for (const xx of [x - 60, x + 60]) { const g = new THREE.Group(); g.position.set(xx, PH, z); this.group.add(g); for (const zz of [-0.35, 0.35]) { const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 2.9, 8), mat('galv')); pole.position.set(zz * 3, 1.45, 0); pole.position.x = zz * 4; g.add(pole); } const housing = new THREE.Mesh(new THREE.BoxGeometry(3.2, 0.72, 0.16), mat('dark')); housing.position.y = 3.0; g.add(housing); for (const s of [1, -1]) { const p = new THREE.Mesh(new THREE.PlaneGeometry(3.05, 0.6), m); p.position.set(0, 3.0, s * 0.085); if (s < 0) p.rotation.y = Math.PI; g.add(p); } g.rotation.y = 0; }
+    this.displays.push({ kind: 'dsa', tr, cv, ctx: cv.getContext('2d'), tex });
+  }
+  // ---- toegang ----
+  buildAccess() {
+    const st = this.st, B = this.B, sd = this.side; const allLat = st.platforms.flatMap(p => [p.lat0, p.lat1]).concat(st.tracks.map(t => t.lat));
+    const minZ = Math.min(...allLat) - 3, maxZ = Math.max(...allLat) + 3; this.extent = { minZ, maxZ };
+    this.bz = sd > 0 ? maxZ + 6 : minZ - 6; // binnenrand van het stationsgebouw
+    if (this.style.access === 'under') {
+      const x0 = -24 - 13, x1 = -24 - 4, zA = sd > 0 ? minZ - 2 : this.bz - 2, zB = sd > 0 ? this.bz + 2 : maxZ + 2;
+      const tile = colorMat(0xd9d4c8, 0.7); const wall = this.style.building === 'uelzen' ? colorMat(0x3a7ab8, 0.6) : colorMat(0xe8e2d6, 0.8);
+      B.box(tile, (x0 + x1) / 2, UND - 0.05, (zA + zB) / 2, x1 - x0, 0.1, zB - zA); B.box(colorMat(0x9a9a96, 0.8), (x0 + x1) / 2, -0.75, (zA + zB) / 2, x1 - x0, 0.2, zB - zA);
+      for (const xw of [x0, x1]) { B.box(wall, xw, (UND - 0.65) / 2 - 0.3, (zA + zB) / 2, 0.2, -0.6 - UND, zB - zA); this.block(xw - 0.1, xw + 0.1, zA, zB, UND, -0.6); }
+      this.floor(x0, x1, zA, zB, UND); this.underpass = { x0, x1, zA, zB };
+      for (let z = zA + 4; z < zB - 2; z += 6) B.box(emissiveMat(0xfff4dc, 1.2), (x0 + x1) / 2, -0.86, z, 1.2, 0.02, 0.3);
+      if (this.style.building === 'uelzen') for (let z = zA; z < zB; z += 1.4) B.box(colorMat([0xd9483b, 0xf0c419, 0x3c9a5f, 0xe58fb3][Math.floor(Math.abs(z)) % 4], 0.5), x0 + 0.12, UND + 1.2, z, 0.04, 0.5, 1.2);
+      this.node('under', (x0 + x1) / 2, UND, (zA + zB) / 2);
+      for (const pl of st.platforms) this.node('under:' + pl.id, (x0 + x1) / 2, UND, (pl.lat0 + pl.lat1) / 2);
+      // trap naar stationsgebouw
+      const zs = sd > 0 ? this.bz - 1 : this.bz + 1; const n = 14;
+      for (let k = 0; k < n; k++) { const z = zs - sd * (k + 0.5) * 7 / n * -1; const y = UND + (-0.7 - UND) * (k + 1) / n; B.box(mat('concrete'), (x0 + x1) / 2 + 3, y - 0.1, zs + sd * (k + 0.5) * 7 / n, 3, 0.2, 7 / n); }
+      this.ramp((x0 + x1) / 2 + 1.5, (x0 + x1) / 2 + 4.5, zs, zs + sd * 7, UND, -0.7, 'z');
+      this.node('underStair', (x0 + x1) / 2 + 3, UND, zs - sd * 1); this.node('hallStair', (x0 + x1) / 2 + 3, -0.7, zs + sd * 8);
+      this.underpassReachesBuilding = true;
+    } else { // Hamburg: Wandelhalle over de sporen (noordkant)
+      const xb = 150, y = 7.5, zA = minZ - 4, zB = this.bz + 4 * sd; const za = Math.min(zA, zB), zb = Math.max(zA, zB), wid = 22;
+      B.box(mat('paving'), xb, y - 0.05, (za + zb) / 2, wid, 0.1, zb - za); B.box(mat('concreteDark'), xb, y - 0.7, (za + zb) / 2, wid, 1.2, zb - za);
+      B.box(mat('glass'), xb, y + 5.5, (za + zb) / 2, wid, 0.08, zb - za); for (let z = za; z <= zb; z += 8) B.box(mat('steel'), xb, y + 2.75, z, wid, 5.5, 0.25);
+      for (const sx of [-1, 1]) { B.box(mat('glass'), xb + sx * wid / 2, y + 2.7, (za + zb) / 2, 0.06, 5.4, zb - za); this.block(xb + sx * wid / 2 - 0.1, xb + sx * wid / 2 + 0.1, za, zb, y, y + 5, 'wall'); }
+      this.floor(xb - wid / 2, xb + wid / 2, za, zb, y); this.overpass = { xb, y, za, zb, wid };
+      // winkels langs de westrand van de Wandelhalle
+      const shops = ['Bäckerei', 'Kaffee', 'Presse', 'Apotheke', 'Blumen', 'Imbiss', 'Reisebedarf', 'Buchhandlung'];
+      let i = 0; for (let z = za + 6; z < zb - 8; z += 9) { if (st.platforms.some(p => z > p.lat0 - 3 && z < p.lat1 + 3)) continue; this.shop(shops[i++ % shops.length], xb + wid / 2 - 3, y, z, -Math.PI / 2); }
+      this.node('over', xb, y, (za + zb) / 2);
+      for (const pl of st.platforms) { const zc = (pl.lat0 + pl.lat1) / 2; const n = 30; for (let k = 0; k < n; k++) { const x = xb - wid / 2 - (k + 0.5) * 14 / n; const yy = y + (PH - y) * (k + 1) / n; B.box(mat('concrete'), x, yy - 0.1, zc, 14 / n, 0.2, 3); } this.ramp(xb - wid / 2, xb - wid / 2 - 14, zc - 1.5, zc + 1.5, y, PH); this.node('over:' + pl.id, xb, y, zc); this.node('plat:' + pl.id, xb - wid / 2 - 16, PH, zc); }
+      this.node('underStair', xb, y, this.bz - sd * 3); this.node('hallStair', xb, y, this.bz + sd * 6);
+    }
+  }
+  shop(name, x, y, z, rot) {
+    const B = this.B; const c = [0xc9a24a, 0x8a1f2b, 0x2a6fb5, 0x3c7a3c, 0x7a4a9a][name.length % 5];
+    const g = new THREE.Group(); g.position.set(x, y, z); g.rotation.y = rot; this.group.add(g);
+    const front = new THREE.Mesh(new THREE.BoxGeometry(7.5, 3.6, 0.15), mat('glass')); front.position.set(0, 1.8, 0); g.add(front);
+    const lit = new THREE.Mesh(new THREE.BoxGeometry(7.4, 3.0, 0.1), new THREE.MeshStandardMaterial({ color: 0xfff0d8, emissive: 0xffe8c8, emissiveIntensity: 0.6 })); lit.position.set(0, 1.6, -2.5); g.add(lit);
+    const counter = new THREE.Mesh(new THREE.BoxGeometry(4, 1.0, 0.7), colorMat(c, 0.5)); counter.position.set(0, 0.5, -1.4); g.add(counter);
+    const t = textTexture(name, { w: 512, h: 96, bg: '#' + c.toString(16).padStart(6, '0'), fg: '#fff' }); this.textures.push(t);
+    const sgn = new THREE.Mesh(new THREE.PlaneGeometry(4.5, 0.85), new THREE.MeshStandardMaterial({ map: t, emissive: 0xffffff, emissiveMap: t, emissiveIntensity: 0.4 })); sgn.position.set(0, 4.0, 0.1); g.add(sgn);
+    const wp = new THREE.Vector3(0, 0, 1.2).applyAxisAngle(new THREE.Vector3(0, 1, 0), rot).add(new THREE.Vector3(x, y, z));
+    this.inter.push({ kind: 'shop', name, x: wp.x, y, z: wp.z }); this.node('shop:' + name, wp.x, y, wp.z);
+  }
+  // ---- stationsgebouwen ----
+  buildBuilding() {
+    const st = this.st, B = this.B, sd = this.side, kind = this.style.building; if (kind === 'none') { this.buildHaltAccess(); return; }
+    const bz = this.bz; const depth = kind === 'hamburg' || kind === 'hannover' ? 34 : kind === 'small' ? 12 : 18; const len = kind === 'hamburg' ? 120 : kind === 'hannover' ? 140 : kind === 'small' ? 22 : 54;
+    const cx = kind === 'hamburg' ? 150 : -14, gy = -0.7; const zIn = bz, zOut = bz + sd * depth; const za = Math.min(zIn, zOut), zb = Math.max(zIn, zOut);
+    const hallY = kind === 'hamburg' ? 7.5 : gy; const H = kind === 'hamburg' ? 14 : kind === 'hannover' ? 18 : kind === 'small' ? 7 : 11;
+    const facadeMat = kind === 'uelzen' ? colorMat(0xf4e2b8, 0.9) : kind === 'hannover' ? colorMat(0xc8b48a, 0.85) : kind === 'celle' ? colorMat(0xe6d2a0, 0.85) : mat('brick');
+    // vloer + dak + wanden met deuropeningen
+    B.box(mat('paving'), cx, gy - 0.05, (za + zb) / 2, len, 0.1, zb - za); this.floor(cx - len / 2, cx + len / 2, za, zb, gy);
+    if (kind === 'hamburg') { B.box(mat('paving'), cx, hallY - 0.05, (za + zb) / 2, len * 0.6, 0.1, zb - za); this.floor(cx - len * 0.3, cx + len * 0.3, za, zb, hallY); }
+    B.box(facadeMat, cx, gy + H + 0.2, (za + zb) / 2, len + 1, 0.4, zb - za + 1);
+    const wallT = 0.5, door = 6;
+    for (const [z, outer] of [[zIn, false], [zOut, true]]) {
+      for (const sgn of [-1, 1]) { const a = cx + sgn * door / 2, b = cx + sgn * len / 2; this.box(facadeMat, Math.min(a, b), Math.max(a, b), gy, gy + H, z - wallT / 2, z + wallT / 2, true); }
+      this.box(facadeMat, cx - door / 2, cx + door / 2, gy + 4, gy + H, z - wallT / 2, z + wallT / 2, false);
+      if (outer) { B.box(mat('glassDark'), cx, gy + 2, z + sd * 0.3, door, 4, 0.05); }
+    }
+    for (const sgn of [-1, 1]) this.box(facadeMat, cx + sgn * len / 2 - 0.25, cx + sgn * len / 2 + 0.25, gy, gy + H, za, zb, true);
+    // ramen in de gevel
+    for (let x = cx - len / 2 + 4; x < cx + len / 2 - 3; x += 5) { if (Math.abs(x - cx) < door) continue; for (const z of [zIn, zOut]) B.box(mat('glassDark'), x, gy + H * 0.55, z + (z === zOut ? sd : -sd) * 0.27, 2.0, H * 0.45, 0.05); }
+    // interieur: automaten, Reisezentrum, vertrekbord, banken, wc, kluisjes
+    const iz = (za + zb) / 2; const inner = zIn + sd * 3.5, outerZ = zOut - sd * 3.5;
+    for (let k = 0; k < 3; k++) this.ticketMachine(cx + 8 + k * 2.2, gy, inner + sd * 0.4, sd > 0 ? 0 : Math.PI);
+    this.board(cx, gy + Math.min(H - 2.5, 5.5), outerZ - sd * 0.3, sd > 0 ? Math.PI : 0, kind === 'small' ? 4 : 8);
+    if (kind !== 'small') { const rz = cx - len / 2 + 9; B.box(colorMat(0xec0016, 0.5), rz, gy + 0.55, iz, 6, 1.1, 0.8); this.block(rz - 3, rz + 3, iz - 0.4, iz + 0.4, gy, gy + 1.2); this.sign('DB Reisezentrum', rz, gy + 3.2, iz, sd > 0 ? Math.PI / 2 * 0 : 0, 4.5, 0.6, { bg: '#ec0016' }); this.inter.push({ kind: 'travelcenter', x: rz, y: gy, z: iz + sd * 1.2 }); }
+    const wcx = cx + len / 2 - 6; this.box(colorMat(0xdedad2, 0.8), wcx - 3, wcx + 3, gy, gy + 3, outerZ - sd * 0.1, outerZ - sd * 0.3, true); this.sign('WC', wcx, gy + 3.4, outerZ - sd * 0.4, sd > 0 ? Math.PI : 0, 0.8, 0.5); this.inter.push({ kind: 'wc', x: wcx, y: gy, z: outerZ - sd * 1.2 });
+    for (let x = cx - 10; x <= cx + 10; x += 5) { B.box(mat('wood'), x, gy + 0.45, iz - sd * 2, 2.2, 0.08, 0.5); B.box(colorMat(0x444444, 0.5, 0.6), x, gy + 0.22, iz - sd * 2, 0.1, 0.44, 0.4); this.block(x - 1.1, x + 1.1, iz - sd * 2 - 0.25, iz - sd * 2 + 0.25, gy, gy + 0.5); }
+    if (kind !== 'small') { this.shop('Bäckerei', cx - len / 2 + 22, gy, outerZ, sd > 0 ? Math.PI : 0); this.shop('Kiosk', cx + len / 2 - 18, gy, outerZ, sd > 0 ? Math.PI : 0); }
+    for (const [x, y, z] of [[cx - 12, gy + H - 0.3, iz], [cx + 12, gy + H - 0.3, iz], [cx, gy + H - 0.3, iz]]) B.box(emissiveMat(0xfff4dc, 1.5), x, y, z, 6, 0.08, 1.2);
+    this.node('hall', cx, gy, iz); this.node('entrance', cx, gy, zOut + sd * 4); this.node('machines', cx + 10, gy, inner + sd * 1.4); this.node('boardSpot', cx, gy, outerZ - sd * 5);
+    this.node('plaza', cx, gy, zOut + sd * 16);
+    // voorplein
+    B.box(mat('paving'), cx, gy - 0.06, zOut + sd * 22, len + 40, 0.1, 40); this.floor(cx - len / 2 - 20, cx + len / 2 + 20, zOut, zOut + sd * 42, gy);
+    B.box(mat('asphalt'), cx, gy - 0.04, zOut + sd * 48, len + 120, 0.1, 12);
+    this.block(cx - len / 2 - 22, cx + len / 2 + 22, zOut + sd * 42, zOut + sd * 43, gy, gy + 3, 'boundary');
+    for (const sgn of [-1, 1]) this.block(cx + sgn * (len / 2 + 20), cx + sgn * (len / 2 + 21), zOut, zOut + sd * 43, gy, gy + 3, 'boundary');
+    const rnd = mulberry(Math.floor(st.s));
+    for (let i = 0; i < 12; i++) { const x = cx - len / 2 - 10 + rnd() * (len + 20), z = zOut + sd * (34 + rnd() * 6); B.box(colorMat([0x1d1d1d, 0xe8e8e8, 0x8a1a1a, 0x24467a, 0xf2c200][i % 5], 0.3, 0.6), x, gy + 0.6, z, 4.3, 0.75, 1.8); B.box(mat('glassDark'), x - 0.2, gy + 1.2, z, 2.2, 0.55, 1.6); }
+    // fietsenrekken + taxistandplaats
+    for (let k = 0; k < 10; k++) B.box(mat('galv'), cx + len / 2 + 6 + k * 0.8, gy + 0.45, zOut + sd * 8, 0.05, 0.9, 1.6);
+    this.sign('TAXI', cx - len / 2 - 6, gy + 2.6, zOut + sd * 30, 0, 1.4, 0.5, { bg: '#f2c200', fg: '#111', border: '#111' });
+    // unieke gevels
+    this.facade(kind, cx, gy, zOut, len, H, sd, facadeMat);
+  }
+  buildHaltAccess() { // halte: kleine trap naar het maaiveld + abri
+    const sd = this.side, x = -24 - 8.5; this.node('hall', x, -0.7, this.bz + sd * 3); this.node('entrance', x, -0.7, this.bz + sd * 12); this.node('plaza', x, -0.7, this.bz + sd * 18); this.node('machines', x + 3, -0.7, this.bz + sd * 2); this.node('boardSpot', x, -0.7, this.bz + sd * 4);
+    this.B.box(mat('paving'), x, -0.75, this.bz + sd * 10, 30, 0.1, 22); this.floor(x - 15, x + 15, this.bz - sd * 1, this.bz + sd * 21, -0.7);
+    this.ticketMachine(x + 3, -0.7, this.bz + sd * 1.5, sd > 0 ? 0 : Math.PI);
+    this.block(x - 16, x + 16, this.bz + sd * 21, this.bz + sd * 22, -1, 3, 'boundary');
+  }
+  facade(kind, cx, gy, z, len, H, sd, fm) {
+    const B = this.B, rot = sd > 0 ? 0 : Math.PI, fz = z + sd * 0.3;
+    const name = this.st.name;
+    if (kind === 'hamburg') {
+      for (const x of [cx - len / 2 + 8, cx + len / 2 - 8]) { B.box(mat('brick'), x, gy + 22, z - sd * 6, 12, 44, 12); B.box(colorMat(0x4e7a6b, 0.6, 0.3), x, gy + 46, z - sd * 6, 13, 3, 13); this.clock(x, gy + 34, z + sd * 0.2 - sd * 0, rot); }
+      this.sign('Hamburg Hauptbahnhof', cx, gy + H - 2, fz + sd * 0.05, rot, 26, 2.6, { bg: '#ffffff', fg: '#0a3d91', border: '#0a3d91', bw: 14 });
+      // grote stationshal (boog) over de sporen
+      const hallW = Math.max(-this.extent.minZ, this.extent.maxZ) + 6, Hh = 30; const arch = new THREE.Shape(); const r0 = hallW;
+      arch.absarc(0, 0, r0, 0, Math.PI, false); arch.lineTo(-r0 + 0.4, 0); arch.absarc(0, 0, r0 - 0.4, Math.PI, 0, true); arch.lineTo(r0, 0);
+      const eg = new THREE.ExtrudeGeometry(arch, { depth: 160, bevelEnabled: false, curveSegments: 40 }); eg.rotateY(Math.PI / 2); eg.scale(1, Hh / r0, 1); eg.translate(-80, 8, 0);
+      const hall = new THREE.Mesh(eg, mat('glass')); hall.renderOrder = 2; this.group.add(hall);
+      const rib = new THREE.TorusGeometry(r0, 0.35, 6, 48, Math.PI); rib.scale(1, Hh / r0, 1); rib.rotateY(Math.PI / 2);
+      for (let x = -80; x <= 80; x += 10) { const m = new THREE.Mesh(rib, mat('steel')); m.position.set(x, 8, 0); this.group.add(m); }
+      for (const zz of [-r0, r0]) for (let x = -80; x <= 80; x += 10) B.box(mat('steel'), x, 4, zz, 0.6, 8, 0.6);
+      B.box(mat('steel'), 0, 8, -r0, 160, 0.8, 0.8); B.box(mat('steel'), 0, 8, r0, 160, 0.8, 0.8);
+    } else if (kind === 'hannover') {
+      B.box(fm, cx, gy + H / 2, z - sd * 0.5, 34, H + 6, 2); B.box(mat('glassDark'), cx, gy + 7, fz + sd * 0.6, 12, 12, 0.1);
+      const t = textTexture('HAUPTBAHNHOF', { w: 1024, h: 128, bg: '#c8b48a', fg: '#3a2a1a', size: 96 }); this.textures.push(t); const p = new THREE.Mesh(new THREE.PlaneGeometry(22, 2.8), new THREE.MeshStandardMaterial({ map: t })); p.position.set(cx, gy + H + 1.2, fz + sd * 0.7); p.rotation.y = rot; this.group.add(p);
+      this.clock(cx, gy + H - 4, fz + sd * 0.7, rot);
+      for (const x of [cx - len / 2 + 6, cx + len / 2 - 6]) B.box(fm, x, gy + (H + 8) / 2, z - sd * 3, 10, H + 8, 10);
+      // Ernst-August-monument
+      const mx = cx, mz = z + sd * 24; B.box(mat('concrete'), mx, gy + 1.5, mz, 4, 3, 7); B.box(colorMat(0x3a4a3a, 0.4, 0.8), mx, gy + 4.2, mz, 1.0, 2.4, 3.2); B.box(colorMat(0x3a4a3a, 0.4, 0.8), mx, gy + 5.4, mz + 0.8 * sd, 0.6, 1.8, 0.6); this.block(mx - 2, mx + 2, mz - 3.5, mz + 3.5, gy, gy + 3);
+      this.sign('U', cx + len / 2 - 2, gy + 2.5, z + sd * 14, rot, 1.2, 1.2, { bg: '#0a3d91', fg: '#fff', size: 100 });
+      this.sign('Hannover Hbf', cx - 30, gy + H - 3, fz + sd * 0.05, rot, 10, 1.4);
+    } else if (kind === 'uelzen') {
+      const cols = [0xd9483b, 0x2f6fb5, 0xf0c419, 0x3c9a5f, 0xe58fb3, 0xffffff, 0x7b4fa3];
+      for (let i = 0; i < 9; i++) { const x = cx - len / 2 + 3 + i * (len - 6) / 8; for (let k = 0; k < 7; k++) B.cyl(colorMat(cols[(i + k) % cols.length], 0.5), x, gy + 0.3 + k * 0.6, fz + sd * 1.2, 0.42, 0.42, 0.6, 14); }
+      for (const [x, h] of [[cx - 16, H + 8], [cx + 16, H + 6]]) { B.box(colorMat(0xf4e2b8, 0.9), x, gy + h / 2, z - sd * 4, 7, h, 7); B.cyl(colorMat(0xd9a520, 0.2, 0.9), x, gy + h + 3, z - sd * 4, 0.1, 0.1, 0.1); const ball = new THREE.Mesh(new THREE.SphereGeometry(3.2, 28, 18), colorMat(0xd9a520, 0.18, 1.0)); ball.position.set(x, gy + h + 3, z - sd * 4); this.group.add(ball); }
+      for (let i = 0; i < 18; i++) { const x = cx - len / 2 + 2 + i * 3; B.box(colorMat(cols[i % cols.length], 0.6), x, gy + H * 0.55 + (i % 3) * 0.5, fz + sd * 0.4, 1.4, 1.6 + (i % 2) * 0.6, 0.05); }
+      B.box(colorMat(0x4f8a3a, 0.9), cx, gy + H + 0.7, z - sd * 9, len, 0.6, 18);
+      this.sign('Uelzen', cx, gy + H - 1.4, fz + sd * 0.6, rot, 8, 1.3); this.sign('Hundertwasser-Bahnhof', cx, gy + 5.0, fz + sd * 1.3, rot, 7, 0.7, { bg: '#2f6fb5' });
+    } else if (kind === 'lueneburg' || kind === 'brick' || kind === 'celle') {
+      B.box(fm, cx, gy + (H + 10) / 2, z - sd * 4, 10, H + 10, 10); B.box(colorMat(kind === 'celle' ? 0x4b5257 : 0x7a3424, 0.7), cx, gy + H + 11.5, z - sd * 4, 11, 3, 11); this.clock(cx, gy + H + 5, z + sd * 0.8, rot);
+      B.box(colorMat(kind === 'celle' ? 0x4b5257 : 0x7a3424, 0.7), cx, gy + H + 1.5, (z + this.bz) / 2, len + 1, 3, Math.abs(z - this.bz) + 1);
+      this.sign(name, cx, gy + H - 1.8, fz + sd * 0.05, rot, Math.min(16, name.length * 0.9 + 2), 1.4);
+    } else if (kind === 'small') { this.sign(name, cx, gy + H - 1.2, fz + sd * 0.05, rot, Math.min(12, name.length * 0.8 + 2), 1.1); B.box(colorMat(0x7a3424, 0.7), cx, gy + H + 1.2, (z + this.bz) / 2, len + 1, 2.4, Math.abs(z - this.bz) + 1); }
+  }
+  clock(x, y, z, rot) { const t = canvasTexture(128, 128, (g) => { g.fillStyle = '#fff'; g.beginPath(); g.arc(64, 64, 62, 0, 7); g.fill(); g.strokeStyle = '#111'; g.lineWidth = 6; g.stroke(); for (let i = 0; i < 12; i++) { const a = i / 12 * Math.PI * 2; g.fillStyle = '#111'; g.fillRect(64 + Math.cos(a) * 48 - 3, 64 + Math.sin(a) * 48 - 3, 6, 6); } }); this.textures.push(t); const c = new THREE.Mesh(new THREE.CircleGeometry(1.6, 28), new THREE.MeshStandardMaterial({ map: t })); c.position.set(x, y, z); c.rotation.y = rot; this.group.add(c); const hands = new THREE.Group(); hands.position.copy(c.position); hands.rotation.y = rot; this.group.add(hands); const h1 = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.9, 0.02), mat('black')); h1.geometry.translate(0, 0.45, 0.03); const h2 = new THREE.Mesh(new THREE.BoxGeometry(0.08, 1.3, 0.02), mat('black')); h2.geometry.translate(0, 0.65, 0.04); hands.add(h1, h2); (this.clocks = this.clocks || []).push({ h1, h2 }); }
+  ticketMachine(x, y, z, rot) {
+    const g = new THREE.Group(); g.position.set(x, y, z); g.rotation.y = rot; this.group.add(g);
+    const body = new THREE.Mesh(new THREE.BoxGeometry(1.0, 1.8, 0.6), colorMat(0xc8102e, 0.4, 0.3)); body.position.y = 0.9; g.add(body);
+    const scr = new THREE.Mesh(new THREE.PlaneGeometry(0.55, 0.42), emissiveMat(0x5aa0e0, 0.8)); scr.position.set(0, 1.25, 0.31); g.add(scr);
+    this.block(x - 0.55, x + 0.55, z - 0.35, z + 0.35, y, y + 1.8, 'machine');
+    const fz = new THREE.Vector3(0, 0, 1.0).applyAxisAngle(new THREE.Vector3(0, 1, 0), rot);
+    this.inter.push({ kind: 'ticket', x: x + fz.x, y, z: z + fz.z });
+  }
+  board(x, y, z, rot, w) {
+    const cv = document.createElement('canvas'); cv.width = 1024; cv.height = 512; const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace; this.textures.push(tex);
+    const p = new THREE.Mesh(new THREE.PlaneGeometry(w, w / 2), new THREE.MeshBasicMaterial({ map: tex, toneMapped: false })); p.position.set(x, y, z); p.rotation.y = rot; this.group.add(p);
+    const fr = new THREE.Mesh(new THREE.BoxGeometry(w + 0.3, w / 2 + 0.3, 0.2), mat('dark')); fr.position.set(x, y, z); fr.rotation.y = rot; fr.translateZ(-0.12); this.group.add(fr);
+    this.displays.push({ kind: 'board', cv, ctx: cv.getContext('2d'), tex });
+    const fz = new THREE.Vector3(0, 0, 4).applyAxisAngle(new THREE.Vector3(0, 1, 0), rot); this.inter.push({ kind: 'board', x: x + fz.x, y: y - 4, z: z + fz.z });
+  }
+  buildFurniture() {
+    const st = this.st, B = this.B, L = st.platLen, style = this.style.canopy;
+    for (const pl of st.platforms) {
+      const z0 = pl.lat0, z1 = pl.lat1, zc = (z0 + z1) / 2, w = z1 - z0;
+      if (style === 'hall') { }
+      else if (style === 'big' || style === 'historic' || style === 'modern' || style === 'hundertwasser') {
+        const cl = style === 'big' ? L * 0.9 : L * 0.55; const roofY = PH + (style === 'historic' ? 4.4 : 4.2);
+        const roofM = style === 'hundertwasser' ? colorMat(0x4f8a3a, 0.9) : style === 'historic' ? colorMat(0x5d4a3a, 0.8) : colorMat(0x6b7480, 0.5, 0.4);
+        B.box(roofM, 0, roofY, zc, cl, 0.25, w - 0.6); if (style === 'modern' || style === 'big') B.box(mat('glass'), 0, roofY + 0.2, zc, cl, 0.05, w * 0.35);
+        for (let x = -cl / 2 + 6; x <= cl / 2 - 6; x += 12) { const col = style === 'hundertwasser' ? colorMat([0xd9483b, 0xf0c419, 0x3c9a5f, 0x2f6fb5][Math.floor((x + 300) / 12) % 4], 0.5) : style === 'historic' ? colorMat(0x3d5b52, 0.5, 0.5) : mat('galv'); B.cyl(col, x, (PH + roofY) / 2, zc, 0.14, 0.17, roofY - PH, 10); this.block(x - 0.2, x + 0.2, zc - 0.2, zc + 0.2, PH, roofY, 'col'); if (style === 'historic') { B.beam(col, [x, roofY - 0.1, zc], [x, roofY - 1.4, zc - w * 0.35], 0.12); B.beam(col, [x, roofY - 0.1, zc], [x, roofY - 1.4, zc + w * 0.35], 0.12); } }
+        for (let x = -cl / 2 + 10; x < cl / 2; x += 20) B.box(emissiveMat(0xfff4dc, 1.4), x, roofY - 0.14, zc, 4, 0.05, 0.25);
+      } else if (style === 'shelter') { B.box(mat('glass'), 10, PH + 1.3, zc, 6, 2.6, 0.05); B.box(colorMat(0x6b7480, 0.5, 0.4), 10, PH + 2.65, zc, 6.4, 0.1, 2.2); this.block(7, 13, zc - 0.05, zc + 0.05, PH, PH + 2.6); }
+      // banken, lampen, naamborden, afvalbakken, klokken, infozuil
+      for (let x = -L / 2 + 25; x < L / 2 - 20; x += 32) { if (Math.abs(x + 24) < 9 && this.style.access === 'under') continue; B.box(mat('wood'), x, PH + 0.45, zc, 2.0, 0.08, 0.5); B.box(mat('galv'), x, PH + 0.22, zc, 0.1, 0.44, 0.4); this.block(x - 1, x + 1, zc - 0.3, zc + 0.3, PH, PH + 0.5, 'bench'); }
+      for (let x = -L / 2 + 12; x < L / 2 - 8; x += 28) { if (style === 'hall') break; B.cyl(mat('galv'), x, PH + 2.5, zc + w * 0.3, 0.06, 0.08, 5, 8); B.box(emissiveMat(0xfff0d0, 2.5), x, PH + 5.0, zc + w * 0.3, 0.6, 0.12, 0.3); }
+      for (let x = -L / 2 + 18; x < L / 2 - 15; x += 55) { const nameT = textTexture(st.name, { w: 1024, h: 180, bg: '#0a3d91', fg: '#fff', size: 100, border: '#fff', bw: 8 }); this.textures.push(nameT); for (const zz of [zc - w * 0.32, zc + w * 0.32]) { const b = new THREE.Mesh(new THREE.BoxGeometry(3.2, 0.56, 0.06), [mat('dark'), mat('dark'), mat('dark'), mat('dark'), new THREE.MeshStandardMaterial({ map: nameT }), new THREE.MeshStandardMaterial({ map: nameT })]); b.position.set(x + 6, PH + 2.9, zz); this.group.add(b); B.cyl(mat('galv'), x + 4.6, PH + 1.5, zz, 0.05, 0.05, 3, 6); B.cyl(mat('galv'), x + 7.4, PH + 1.5, zz, 0.05, 0.05, 3, 6); } }
+      for (let x = -L / 2 + 40; x < L / 2; x += 70) { B.cyl(colorMat(0x5a5a5a, 0.5, 0.6), x + 3, PH + 0.45, zc - 0.9, 0.22, 0.22, 0.9, 10); }
+      this.clock(30, PH + 3.6, zc, Math.PI / 2);
+      const pil = new THREE.Mesh(new THREE.CylinderGeometry(0.25, 0.25, 2.4, 12), colorMat(0x0a3d91, 0.5)); pil.position.set(-60, PH + 1.2, zc); this.group.add(pil); this.inter.push({ kind: 'info', x: -60, y: PH, z: zc + 0.6 }); this.block(-60.3, -59.7, zc - 0.3, zc + 0.3, PH, PH + 2.4);
+    }
+  }
+  // ---- displays bijwerken ----
+  updateDisplays(deps, now, lang) {
+    for (const d of this.displays) {
+      const c = d.ctx, W = d.cv.width, H = d.cv.height;
+      if (d.kind === 'board') {
+        c.fillStyle = '#0a2a5c'; c.fillRect(0, 0, W, H); c.fillStyle = '#fff'; c.font = 'bold 38px Arial'; c.fillText('Abfahrt / Departure', 24, 50); c.textAlign = 'right'; c.fillText(fmtHM(now), W - 24, 50); c.textAlign = 'left';
+        c.font = '22px Arial'; c.fillStyle = '#9fc0ff'; c.fillText('Zeit      Zug            Ziel                                   Gleis', 24, 86);
+        deps.slice(0, 9).forEach((dp, i) => { const y = 124 + i * 42; c.fillStyle = i % 2 ? '#0d3270' : '#0a2a5c'; c.fillRect(0, y - 30, W, 42); c.fillStyle = '#fff'; c.font = 'bold 26px Arial'; c.fillText(fmtHM(dp.time), 24, y); c.fillText(dp.train, 140, y); c.fillText(dp.dest.slice(0, 24), 330, y); c.textAlign = 'right'; c.fillText(dp.track || '', W - 30, y); c.textAlign = 'left'; if (dp.delay > 60) { c.fillStyle = '#ffd400'; c.font = 'bold 22px Arial'; c.fillText('+' + Math.round(dp.delay / 60), 95, y - 2); } if (dp.note) { c.fillStyle = '#ffd400'; c.font = '20px Arial'; c.fillText(dp.note, 680, y); } });
+      } else if (d.kind === 'dsa') {
+        const dp = deps.find(x => x.trackId === d.tr.id);
+        c.fillStyle = '#0a2a5c'; c.fillRect(0, 0, W, H); c.fillStyle = '#fff';
+        if (dp) { c.font = 'bold 56px Arial'; c.fillText(fmtHM(dp.time), 24, 72); c.font = 'bold 44px Arial'; c.fillText(dp.train, 210, 70); c.font = 'bold 60px Arial'; c.fillText(dp.dest.slice(0, 22), 210, 150); c.font = '26px Arial'; c.fillStyle = '#c6d6ff'; c.fillText(dp.via ? 'über ' + dp.via : '', 470, 66); if (dp.delay > 60 || dp.note) { c.fillStyle = '#ffd400'; c.fillRect(0, 168, W, 32); c.fillStyle = '#0a2a5c'; c.font = 'bold 26px Arial'; c.fillText(dp.note || ('ca. ' + Math.round(dp.delay / 60) + ' Minuten später'), 24, 194); } }
+        else { c.font = 'bold 44px Arial'; c.fillText('Gleis ' + d.tr.no, 24, 110); }
+        c.textAlign = 'right'; c.font = 'bold 90px Arial'; c.fillStyle = '#fff'; c.fillText(d.tr.no, W - 20, 120); c.textAlign = 'left';
+      }
+      d.tex.needsUpdate = true;
+    }
+    if (this.clocks) { const h = (now / 3600) % 12, m = (now / 60) % 60; for (const k of this.clocks) { k.h1.rotation.z = -h / 12 * Math.PI * 2; k.h2.rotation.z = -m / 60 * Math.PI * 2; } }
+  }
+  // wereld <-> lokaal
+  toLocal(wx, wy, wz, out = {}) { const dx = wx - this.ox, dz = wz - this.oz, c = Math.cos(this.yaw), s = Math.sin(this.yaw); out.x = dx * c - dz * s; out.z = dx * s + dz * c; out.y = wy - this.oy; return out; }
+  toWorld(x, y, z, out = {}) { const c = Math.cos(this.yaw), s = Math.sin(this.yaw); out.x = this.ox + x * c + z * s; out.z = this.oz - x * s + z * c; out.y = this.oy + y; return out; }
+  dispose() { unanchor(this.group); this.scene.remove(this.group); this.group.traverse(o => { if (o.isMesh && o.geometry) o.geometry.dispose(); }); for (const t of this.textures) t.dispose(); }
+}
+const fmtHM = (t) => { t = Math.floor(((t % 86400) + 86400) % 86400); return String(Math.floor(t / 3600)).padStart(2, '0') + ':' + String(Math.floor(t / 60) % 60).padStart(2, '0'); };

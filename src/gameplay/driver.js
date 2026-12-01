@@ -1,0 +1,161 @@
+// Machinistenmodus.
+import * as THREE from 'three';
+import { Cab } from '../trains/cab.js';
+import { PZB, LZB, SIFA } from '../signalling/protection.js';
+import { targetsAhead, currentLimit, aiControl } from '../traffic/driverAI.js';
+import { DriveReport } from './scoring.js';
+import { audio } from '../audio/audio.js';
+import { clamp, fmtTime, bus } from '../core/util.js';
+import { t } from '../core/i18n.js';
+import { settings } from '../core/settings.js';
+
+export function installDriver(game) {
+  const sim = game.playerTrain, spec = sim.spec; const diff = game.cfg.difficulty || settings.difficulty;
+  const loco = ['loco'].includes(game.views.get(sim.id)?.cars[0].T.cab) || spec.cab === 'loco';
+  const cold = diff === 'expert';
+  const D = game.D = { master: 0, traction: 0, brake: cold ? 0.6 : 0.3, ed: 0, reverser: cold ? 0 : 1, mainSwitch: !cold, panto: !cold, lights: 1, wipers: 0, doorRelease: 0, afb: false, afbSet: 80, cabLight: false, cutoff: 0.6, emergencyLever: false, sanding: false };
+  if (spec.traction !== 'electric') { D.panto = false; D.mainSwitch = spec.traction === 'diesel' ? !cold : true; }
+  sim.pantoUp = D.panto;
+  const pzb = new PZB(), lzb = new LZB(), sifa = new SIFA(); sifa.enabled = diff !== 'beginner';
+  const report = new DriveReport(sim, 'driver'); game.report = report; game.protection = { pzb, lzb, sifa };
+  let cab = null, emergencyLatch = false, msgT = 0, boardingDone = 0, finished = false;
+  const say = (k, vars, kind = 'info') => bus.emit('toast', { text: t(k, vars), kind });
+  // ---- cabine ----
+  game.cabEye = () => { if (!cab) return null; const e = cab.eye.clone(); e.y += cab.seatH; return e; };
+  function ensureCab() {
+    const v = game.views.get(sim.id); if (!v) return; const lead = v.cars[0];
+    if (!cab || cab.group.parent !== lead.body) { if (cab && cab.group.parent) cab.group.parent.remove(cab.group); cab = cab && cab.T === lead.T ? cab : new Cab(lead.T, spec); cab.group.name = 'cab'; lead.body.add(cab.group); game.cab = cab; }
+    cab.group.visible = game.camMode === 'cab';
+    for (const ch of lead.body.children) if (ch !== cab.group) ch.visible = game.camMode !== 'cab';
+  }
+  // ---- acties ----
+  const act = {
+    master: (dv) => { D.master = clamp(D.master + dv, -1, 1); }, traction: (dv) => { D.traction = clamp(D.traction + dv, 0, 1); }, brake: (dv) => { D.brake = clamp(D.brake + dv, 0, 1); }, edbrake: (dv) => { D.ed = clamp(D.ed + dv, 0, 1); },
+    reverser: () => { if (Math.abs(sim.phys.v) > 0.2) return say('msg.reverserMoving', null, 'bad'); D.reverser = D.reverser === 1 ? 0 : D.reverser === 0 ? -1 : 1; say('msg.reverser', { v: D.reverser > 0 ? 'V' : D.reverser < 0 ? 'R' : '0' }); },
+    mainSwitch: () => { if (spec.traction === 'electric' && !D.panto && !D.mainSwitch) return say('msg.pantoFirst', null, 'bad'); D.mainSwitch = !D.mainSwitch; audio.click(0.2, 1); say(D.mainSwitch ? 'msg.mainOn' : 'msg.mainOff'); },
+    panto: () => { if (spec.traction !== 'electric') return; D.panto = !D.panto; if (!D.panto) D.mainSwitch = false; sim.pantoUp = D.panto; audio.pantoUp(); say(D.panto ? 'msg.pantoUp' : 'msg.pantoDown'); },
+    lights: () => { D.lights = (D.lights + 1) % 3; }, wipers: () => { D.wipers = (D.wipers + 1) % 3; },
+    horn: () => audio.horn({ ...spec, hornHz: spec.horn || [370, 466] }),
+    sifa: () => { sifa.ack(); }, pzbWachsam: () => { if (pzb.wachsam()) audio.click(0.1); }, pzbFrei: () => { const r = pzb.frei(sim.phys.v); if (r) say('msg.pzbFrei'); if (r === 'reset') { emergencyLatch = false; sim.phys.ctl.emergency = false; } }, pzbBefehl: () => { pzb.befehlHeld = true; setTimeout(() => pzb.befehlHeld = false, 3000); },
+    emergency: () => { emergencyLatch = !emergencyLatch || Math.abs(sim.phys.v) > 0.1; if (emergencyLatch) { report.ev('emergency', t('rep.emergency')); say('msg.emergency', null, 'bad'); } },
+    afb: () => { if (diff === 'expert' && false) return; D.afb = !D.afb; D.afbSet = Math.max(10, Math.round(Math.abs(sim.phys.v) * 3.6 / 10) * 10 || 80); say(D.afb ? 'msg.afbOn' : 'msg.afbOff', { v: D.afbSet }); },
+    afbUp: () => { D.afbSet = Math.min(spec.phys.vmax, D.afbSet + 10); }, afbDown: () => { D.afbSet = Math.max(10, D.afbSet - 10); },
+    doorL: () => { D.doorRelease = -1; doorsOpen(-1); }, doorR: () => { D.doorRelease = 1; doorsOpen(1); }, doorClose: () => doorsClose(),
+    cabLight: () => { D.cabLight = !D.cabLight; }, seatUp: () => { if (cab) cab.seatH = Math.min(0.15, cab.seatH + 0.03); }, seatDown: () => { if (cab) cab.seatH = Math.max(-0.15, cab.seatH - 0.03); },
+    visor: () => { if (cab && cab.visor) cab.visor.userData.down = !cab.visor.userData.down; },
+    autopilot: () => { if (diff !== 'beginner') return say('msg.autopilotBeginner', null, 'bad'); sim.autopilot = !sim.autopilot; sim.autoDoors = sim.autopilot; say(sim.autopilot ? 'msg.autopilotOn' : 'msg.autopilotOff'); },
+    injector: () => { if (sim.boiler) { sim.boiler.injector = !sim.boiler.injector; say(sim.boiler.injector ? 'msg.injOn' : 'msg.injOff'); } }, blower: () => { if (sim.boiler) sim.boiler.blower = !sim.boiler.blower; },
+    firing: () => { if (sim.boiler) { sim.boiler.autoFireman = false; sim.boiler.firing = clamp(sim.boiler.firing + 0.15, 0, 1); say('msg.firing', { v: Math.round(sim.boiler.firing * 100) }); } },
+    autoFireman: () => { if (sim.boiler) { sim.boiler.autoFireman = !sim.boiler.autoFireman; say(sim.boiler.autoFireman ? 'msg.fireAuto' : 'msg.fireManual'); } },
+    regulator: (dv) => { D.traction = clamp(D.traction + dv, 0, 1); }, cutoff: (dv) => { D.cutoff = clamp(D.cutoff + dv, -1, 1); },
+    sanding: () => { D.sanding = !D.sanding; }
+  };
+  game.driverAction = (id, dv) => { sifa.activity(); if (act[id]) act[id](dv); };
+  // ---- deuren en haltes ----
+  function curStop() { return sim.nextStop; }
+  function stopWindow() { const stop = curStop(); if (!stop) return null; const tr = sim.stopTrack(game.infra, stop); return { stop, tr, err: sim.dir * (sim.sFront - tr.stopS) }; }
+  function doorsOpen(side) {
+    if (Math.abs(sim.phys.v) > 0.05) return say('msg.doorsMoving', null, 'bad');
+    if (sim.doors > 0 || sim.doorTarget > 0) return;
+    const w = stopWindow(); if (!w || w.err < -40 || w.err > 25 || !w.tr.platform) return say('msg.notAtPlatform', null, 'bad');
+    const need = w.tr.doorSide || 1; const s = side ?? (diff === 'expert' ? D.doorRelease : need);
+    if (s !== need) { report.ev('wrongSide', t('rep.wrongSide')); return say('msg.wrongSide', null, 'bad'); }
+    if (sim.state !== 'dwell') { game.traffic.arrive(sim, w.stop); const delay = w.stop.arr != null ? game.time - w.stop.arr : 0; report.stop(w.stop.name, delay, w.err); say(delay <= 60 ? 'msg.onTime' : 'msg.late', { name: w.stop.name, d: Math.round(delay / 60), err: w.err.toFixed(1) }, delay <= 60 ? 'good' : 'info'); }
+    sim.doorTarget = 1; audio.doorBeep(1); boardingDone = game.time + 18 + Math.random() * 18;
+  }
+  function doorsClose() {
+    if (sim.doorTarget === 0) return; if (game.time < boardingDone) return say('msg.boarding', null, 'bad');
+    sim.doorTarget = 0; audio.doorBeep(4);
+  }
+  game.on && 0;
+  const offTraffic = (type, d) => {
+    if (type === 'magnet' && d.train === sim) { pzb.magnet(d.m.hz, d.active, sim.phys); if (d.active && d.m.hz === 1000 && diff !== 'beginner') audio.pzbBuzz(); if (pzb.emergency && !emergencyLatch) { emergencyLatch = true; report.ev('pzb', pzb.reason); say('msg.pzbTrip', { r: pzb.reason }, 'bad'); } }
+    if (type === 'spad' && d.train === sim) { report.ev('spad', t('rep.spad', { n: d.sg.id })); say('msg.spad', null, 'bad'); }
+  };
+  game.traffic.on(offTraffic);
+  // ---- simulatiestap ----
+  game.modeStep = (h) => {
+    if (finished) return; const ph = sim.phys;
+    // invoer → regelaars
+    if (!sim.autopilot) {
+      let power = 0, brake = D.brake;
+      if (loco || spec.traction === 'steam') { power = D.traction; brake = Math.max(D.brake, D.ed * 0.7); ph.ctl.edEnabled = D.ed > 0.02 || D.brake > 0.02; }
+      else { power = Math.max(0, D.master); brake = Math.max(D.brake, -Math.min(0, D.master)); ph.ctl.edEnabled = true; }
+      if (D.afb && !emergencyLatch) { const c = aiControl(game.ctx, sim, { vCap: D.afbSet, range: 3000 }); const hold = D.master < -0.01 || D.brake > 0.05; if (!hold) { const cap = loco ? (D.traction > 0.01 ? D.traction : 1) : (D.master > 0.01 ? D.master : 1); power = Math.min(c.power, cap); brake = Math.max(brake, c.brake); } }
+      ph.ctl.power = power; ph.ctl.brake = brake; ph.ctl.reverser = D.reverser; ph.ctl.mainSwitch = D.mainSwitch; ph.ctl.panto = D.panto; ph.ctl.sanding = D.sanding;
+      if (sim.boiler) { sim.boiler.regulator = D.traction; sim.boiler.cutoff = D.cutoff * (D.reverser || 1); ph.ctl.mainSwitch = true; }
+    }
+    // beveiliging
+    pzb.step(h, ph, diff === 'beginner');
+    const inLzb = game.route.lzbLimit(sim.sFront) > 0; sim.lzbActive = !!spec.lzb && lzb.on && inLzb;
+    if (sim.lzbActive || lzb.active) { const tg = targetsAhead(game.ctx, sim, 9000).filter(x => x.kind !== 'stop'); lzb.update(ph, tg.map(x => ({ dist: x.dist, v: x.v })), inLzb, !!spec.lzb); if (lzb.active) { if (lzb.service) ph.ctl.brake = Math.max(ph.ctl.brake, 0.65); if (lzb.emergency && !emergencyLatch) { emergencyLatch = true; report.ev('pzb', 'LZB Zwangsbremsung'); say('msg.lzbTrip', null, 'bad'); } } } else lzb.update(ph, [], false, !!spec.lzb);
+    sifa.step(h, ph.v); if (sifa.state === 'buzzer' && Math.floor(game.t * 4) % 2 === 0) audio.warn(); if (sifa.state === 'brake' && !emergencyLatch) { emergencyLatch = true; report.ev('sifa', 'SIFA'); say('msg.sifaTrip', null, 'bad'); }
+    ph.ctl.emergency = emergencyLatch || pzb.emergency || D.emergencyLever;
+    if (emergencyLatch && Math.abs(ph.v) < 0.05 && !pzb.emergency) { if (lzb.emergency) lzb.reset(); if (sifa.state === 'brake') sifa.release(ph.v); }
+    if (emergencyLatch && Math.abs(ph.v) < 0.05 && !pzb.emergency && sifa.state !== 'brake' && !lzb.emergency && game.input.hit('PadStart')) emergencyLatch = false;
+    // overschrijding
+    const lim = currentLimit(game.ctx, sim); const vk = Math.abs(ph.v) * 3.6; game.limitNow = lim; if (vk > lim + 3) report.overspeed += h;
+    if (Math.abs(ph.a) > 1.3 && ph.ctl.emergency === false) report.hardBrake += h * 0.2;
+    // deuren dicht -> vertrekgereed
+    if (sim.state === 'dwell' && sim.doors === 0 && sim.doorTarget === 0 && game.time > (sim.arrivedAt || 0) + 3) {
+      const stop = sim.nextStop; const final = !stop || (stop.dep == null && !sim.run.endEdge);
+      if (final) finish(); else game.traffic.departReady(sim);
+    }
+    // goederentrein: stoppen in de halteplaats zonder deuren
+    if (sim.run.freight && sim.state === 'run' && Math.abs(ph.v) < 0.05) { const w = stopWindow(); if (w && w.err > -60 && w.err < 30) { game.traffic.arrive(sim, w.stop); report.stop(w.stop.name, w.stop.arr != null ? game.time - w.stop.arr : 0, w.err); sim.doorTarget = 0; sim.doors = 0; const stop = sim.nextStop; if (!stop || stop.dep == null) finish(); } }
+    // eindhalte met open deuren
+    if (sim.state === 'dwell' && sim.doors >= 1 && (!sim.nextStop || sim.nextStop.dep == null) && game.time > boardingDone) finish();
+    // halte gemist
+    const w = stopWindow(); if (w && sim.state === 'run' && w.err > 60) { report.ev('missed', t('rep.missed', { name: w.stop.name })); say('msg.missed', { name: w.stop.name }, 'bad'); sim.served.add(sim.stopIdx); sim.stopIdx++; }
+    // ritkilometers voor carrière
+  };
+  function finish() { if (finished) return; finished = true; const r = report.compute(); bus.emit('drive:finished', { report: r, sim, exam: game.cfg.exam }); }
+  // ---- per frame invoer ----
+  game.modeFrame = (dt) => {
+    ensureCab(); const I = game.input, ph = sim.phys;
+    const rate = dt * (I.down('ShiftLeft') ? 1.2 : 0.55); let any = false;
+    const hold = (codes) => codes.some(c => I.down(c));
+    if (loco || spec.traction === 'steam') { if (hold(['KeyW', 'ArrowUp'])) { act.traction(rate); any = true; } if (hold(['KeyS', 'ArrowDown'])) { act.traction(-rate); any = true; } }
+    else { if (hold(['KeyW', 'ArrowUp'])) { const before = D.master; act.master(rate); if (before < 0 && D.master >= 0 && !I.hit('KeyW')) D.master = 0; any = true; } if (hold(['KeyS', 'ArrowDown'])) { const before = D.master; act.master(-rate); if (before > 0 && D.master <= 0) D.master = 0; any = true; } }
+    if (hold(['KeyD'])) { act.brake(rate); any = true; } if (hold(['KeyA'])) { act.brake(-rate); any = true; }
+    if (spec.traction === 'steam') { if (hold(['BracketRight'])) { act.cutoff(rate); any = true; } if (hold(['BracketLeft'])) { act.cutoff(-rate); any = true; } }
+    if (I.axes) { const ly = -I.axes.ly; if (Math.abs(ly) > 0) { if (loco) act.traction(ly * rate * 1.5); else act.master(ly * rate * 1.5); any = true; } if (I.axes.lt > 0.1) { act.brake(I.axes.lt * rate); any = true; } if (I.axes.rt > 0.1) { act.brake(-I.axes.rt * rate); any = true; } }
+    const map = { KeyQ: 'pzbWachsam', KeyR: 'pzbFrei', KeyF: 'sifa', Space: 'emergency', KeyH: 'horn', KeyV: 'reverser', KeyP: 'panto', KeyO: 'mainSwitch', KeyL: 'lights', KeyI: 'wipers', KeyK: 'afb', PageUp: 'afbUp', PageDown: 'afbDown', NumpadAdd: 'afbUp', NumpadSubtract: 'afbDown', KeyX: null, KeyJ: 'injector', KeyG: 'firing', KeyU: 'autoFireman', KeyB: 'pzbBefehl', Digit0: 'sanding', PadA: 'horn', PadB: 'emergency', PadY: 'pzbWachsam', PadLB: 'pzbFrei', PadRB: 'sifa' };
+    for (const [k, a] of Object.entries(map)) if (I.hit(k) && a) { game.driverAction(a); any = true; }
+    if (I.hit('KeyX')) { D.master = 0; D.traction = 0; any = true; }
+    if (I.hit('KeyT') || I.hit('PadX')) { if (sim.doorTarget > 0) doorsClose(); else doorsOpen(); any = true; }
+    if (I.hit('BracketLeft') && spec.traction !== 'steam') game.driverAction('doorL'); if (I.hit('BracketRight') && spec.traction !== 'steam') game.driverAction('doorR');
+    if (I.hit('KeyN') && I.down('ShiftLeft')) act.autopilot();
+    if (any) sifa.activity();
+    // cabine-interactie (klikken/slepen)
+    if (cab && game.camMode === 'cab') {
+      const rc = new THREE.Raycaster(); const nd = new THREE.Vector2(I.mouse.x / innerWidth * 2 - 1, -(I.mouse.y / innerHeight) * 2 + 1); rc.setFromCamera(nd, game.camera);
+      const ctl = cab.pick(rc); game.cabHover = ctl; bus.emit('cabHover', ctl ? t('ctl.' + ctl.id) : null);
+      if (I.mouse.down && !game.cabDrag && ctl && !I.mouse.dragging) { if (ctl.type === 'lever') { game.cabDrag = ctl; I.dragCapture = (dx, dy) => { const dv = -dy * 0.006; const id = ctl.id === 'regulator' ? 'traction' : ctl.id; game.driverAction(id, dv); }; } }
+      if (I.mouse.clicked && ctl && ctl.type === 'button') game.driverAction(ctl.id);
+      if (!I.mouse.down) game.cabDrag = null;
+      const info = { phys: ph, pzb: { lamps: pzb.lamps(), waitAck: pzb.waitAck, befehlHeld: pzb.befehlHeld }, lzb, sifa, limit: game.limitNow || 0, doors: sim.doors, t: game.t, trainId: sim.id, clock: fmtTime(game.time), ebula: ebula(), boiler: sim.boiler };
+      cab.speedFac = Math.abs(ph.v) / 40; cab.update(dt, D, info, { rain: game.weather.s.rain, snow: game.weather.s.snow });
+    }
+    // cabinebeweging (dwarsversnelling, schokken)
+    const R = game.route.radiusAt(sim.sFront); const lat = ph.v * ph.v / Math.max(R, 50) * game.route.curveSign(sim.sFront) * sim.dir; game.roll = clamp(-lat * 0.012, -0.04, 0.04) + Math.sin(game.t * 7.3) * 0.0015 * Math.min(1, Math.abs(ph.v) / 30); game.swayY = Math.sin(game.t * 11) * 0.003 * Math.min(1, Math.abs(ph.v) / 30) - ph.a * 0.004;
+    // HUD-gegevens
+    game.hud = hudData();
+  };
+  function ebula() {
+    const rows = []; const inf = game.infra; const s0 = sim.sFront, d = sim.dir; const stops = new Map(sim.run.stops.map(s => [s.station, s]));
+    for (const st of inf.stations.filter(x => d * (x.s - s0) > -50).sort((a, b) => d * (a.s - b.s)).slice(0, 8)) { const sp = stops.get(st.id); rows.push({ km: (st.s / 1000).toFixed(1), v: null, name: st.name, stop: !!sp, arr: sp?.arr ? fmtTime(sp.arr, false) : '', dep: sp?.dep ? fmtTime(sp.dep, false) : (sp ? '' : '|'), s: st.s }); }
+    for (const p of game.ctx.drops[d + ':' + (sim.lzbActive ? 1 : 0)]) { const dist = d * (p.s - s0); if (dist > 0 && dist < 15000) rows.push({ km: (p.s / 1000).toFixed(1), v: Math.min(p.v, spec.phys.vmax), name: '', s: p.s }); }
+    return rows.sort((a, b) => d * (a.s - b.s)).slice(0, 9);
+  }
+  function hudData() {
+    const ph = sim.phys, vk = Math.abs(ph.v) * 3.6; const tg = targetsAhead(game.ctx, sim, 6000);
+    const sig = game.infra.mainSignalsAhead(sim.sFront, sim.dir, sim.assign, 4000)[0];
+    let nextLim = null; for (const g of tg) if (g.kind === 'limit' || g.kind === 'tsr' || g.kind === 'switch') { if (g.v < (game.limitNow || 999) - 1 && (!nextLim || g.dist < nextLim.dist)) nextLim = g; }
+    const stop = sim.nextStop; const w = stopWindow();
+    return { v: vk, limit: game.limitNow || 0, nextLim, sig: sig ? { aspect: sig.sg.aspect, dist: sig.dist, speed: sig.sg.speed, kind: sig.sg.kind } : null, stop: stop ? { name: stop.name, arr: stop.arr, dep: stop.dep, dist: w ? -w.err : 0, track: (sim.assign[stop.station] || {}).no || stop.track } : null, delay: sim.delay, D, pzb: pzb.lamps(), pzbWait: pzb.waitAck, lzb: { active: lzb.active, vPerm: lzb.vPerm, target: lzb.target }, sifa: sifa.state, phys: { hl: ph.hl, c: ph.c, trac: ph.F.trac, ed: ph.F.ed, pn: ph.F.pn, slip: ph.slip, asr: ph.asr, wsp: ph.wsp, kwh: ph.energyIn - ph.energyRegen, grade: game.route.grade(sim.sFront) * sim.dir }, doors: sim.doors, state: sim.state, emergency: ph.ctl.emergency, boiler: sim.boiler, adhesion: game.ctx.adhesion, autopilot: sim.autopilot, report };
+  }
+  // opgeslagen toestand herstellen
+  if (game.cfg.restore?.playerTrain) { const p = game.cfg.restore.playerTrain; sim.sFront = p.s; sim.phys.restore(p.phys); if (p.boiler) sim.boiler?.restore(p.boiler); sim.stopIdx = p.stopIdx; sim.served = new Set(p.served); sim.state = p.state; sim.doors = p.doors; sim.doorTarget = p.doors > 0 ? 1 : 0; for (const [k, id] of Object.entries(p.assign || {})) { const st = game.infra.stationById[k]; const tr = st && st.tracks.find(x => x.id === id); if (tr) sim.assign[k] = tr; } D.reverser = 1; D.panto = true; D.mainSwitch = true; }
+  return { D, pzb, lzb, sifa, report };
+}

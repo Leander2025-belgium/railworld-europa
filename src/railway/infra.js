@@ -1,0 +1,125 @@
+// Spoorinfrastructuur (puur): stationssporen, perrons, wisselzones, seinen, blokken, PZB-magneten.
+import { MAIN_LAT } from '../world/routeCore.js';
+import { smooth } from '../core/util.js';
+
+export const DIRS = [1, -1];
+const LAYOUTS = {
+  simple: { w: 5.5, tracks: (d) => [{ lat: d * MAIN_LAT, main: true, plat: 0 }], plats: (d) => [{ lat0: 3.9, lat1: 3.9 + 5.5 }] },
+  loop: { w: 9, tracks: (d) => [{ lat: d * MAIN_LAT, main: true, plat: 0 }, { lat: d * (3.9 + 9 + 1.65), plat: 0 }], plats: () => [{ lat0: 3.9, lat1: 12.9 }] },
+  hbf: { w: 10, tracks: (d) => [{ lat: d * MAIN_LAT, main: true, plat: 0 }, { lat: d * 15.55, plat: 0 }, { lat: d * 20.05, plat: 1 }, { lat: d * 33.35, plat: 1 }], plats: () => [{ lat0: 3.9, lat1: 13.9 }, { lat0: 21.7, lat1: 31.7 }] },
+  yard: { w: 0, tracks: (d) => [{ lat: d * MAIN_LAT, main: true, plat: -1 }, { lat: d * 7.25, plat: -1 }, { lat: d * 11.75, plat: -1 }], plats: () => [] }
+};
+
+export class Infra {
+  constructor(route) {
+    this.route = route; const L = route.L;
+    this.stations = [];
+    // stations + Maschen als 'yard'-station (inhaalsporen voor goederentreinen)
+    const list = route.stations.map(st => ({ id: st.id, name: st.name, short: st.short, s: st.s, layout: st.layout, style: st.style, cat: st.cat, platLen: st.platformLen, trackNumbers: st.trackNumbers, town: st.town, buildingSide: st.buildingSide, elev: st.elev, passenger: true }));
+    for (const y of route.yards) if (y.id === 'maschen') list.push({ id: 'maschen', name: 'Maschen Rbf', short: 'Maschen', s: y.s, layout: 'yard', cat: 0, platLen: 750, passenger: false, yard: y });
+    list.sort((a, b) => a.s - b.s);
+    this.platforms = [];
+    for (const st of list) {
+      const lay = LAYOUTS[st.layout]; st.tracks = []; st.platforms = [];
+      for (const d of DIRS) {
+        const plats = lay.plats(d).map((p, i) => { const lat0 = d > 0 ? p.lat0 : -p.lat1, lat1 = d > 0 ? p.lat1 : -p.lat0; const pl = { id: st.id + ':' + d + ':' + i, station: st, lat0, lat1, s0: st.s - st.platLen / 2, s1: st.s + st.platLen / 2, h: 0.76, tracks: [] }; this.platforms.push(pl); st.platforms.push(pl); return pl; });
+        lay.tracks(d).forEach((t, i) => {
+          const no = st.trackNumbers ? String(st.trackNumbers[String(d)][i]) : (st.layout === 'yard' ? (d > 0 ? 'A' : 'B') + (i + 1) : String(i + 1));
+          const dl = Math.abs(t.lat - d * MAIN_LAT), trans = Math.max(160, dl * 13);
+          const sB = st.s - d * (st.platLen / 2 + 30), sA = sB - d * trans, sC = st.s + d * (st.platLen / 2 + 30), sD = sC + d * trans;
+          const pl = t.plat >= 0 ? plats[t.plat] : null;
+          const tr = { id: st.id + ':' + no, no, station: st, dir: d, lat: t.lat, main: !!t.main, platform: pl, sA, sB, sC, sD, stopS: st.s + d * (st.platLen / 2 - 18), doorSide: pl ? Math.sign((pl.lat0 + pl.lat1) / 2 - t.lat) * d : 0 };
+          if (pl) pl.tracks.push(tr);
+          st.tracks.push(tr);
+        });
+      }
+      st.maxTrans = Math.max(...st.tracks.map(t => Math.abs(t.sB - t.sA)));
+    }
+    this.stations = list; this.stationById = Object.fromEntries(list.map(s => [s.id, s]));
+    this._buildSignals();
+    this._buildKm();
+  }
+  tracksOf(st, d) { return st.tracks.filter(t => t.dir === d); }
+  mainTrack(st, d) { return st.tracks.find(t => t.dir === d && t.main); }
+  // laterale positie van een trein met gegeven sporentoewijzing (map stationId -> track)
+  latAt(s, dir, assign) {
+    let lat = dir * MAIN_LAT;
+    for (const st of this.stations) {
+      if (Math.abs(s - st.s) > st.platLen / 2 + 30 + st.maxTrans + 5) continue;
+      const tr = assign && assign[st.id]; if (!tr || tr.main) continue;
+      const m = dir * MAIN_LAT; const u = dir * s;
+      const a = dir * tr.sA, b = dir * tr.sB, c = dir * tr.sC, e = dir * tr.sD;
+      if (u <= a || u >= e) continue;
+      const k = u < b ? smooth(a, b, u) : u > c ? 1 - smooth(c, e, u) : 1;
+      lat = m + (tr.lat - m) * k;
+    }
+    return lat;
+  }
+  _buildSignals() {
+    const R = this.route, L = R.L; this.signals = []; this.sections = { 1: [], [-1]: [] }; this.magnets = { 1: [], [-1]: [] };
+    let sid = 0; const mk = (o) => { const sg = { id: 'S' + (++sid), aspect: 'Hp0', failed: false, hold: false, zs1: false, ...o }; this.signals.push(sg); return sg; };
+    for (const d of DIRS) {
+      const sts = this.stations.slice().sort((a, b) => d * (a.s - b.s));
+      const main = [];
+      for (const st of sts) {
+        const entryS = st.s - d * (st.platLen / 2 + 30 + st.maxTrans + 60);
+        const exitS = st.s + d * (st.platLen / 2 + 22);
+        st['entry' + d] = mk({ dir: d, s: entryS, kind: 'entry', station: st, name: 'A' + (d > 0 ? '' : '') });
+        st['exits' + d] = {};
+        for (const tr of this.tracksOf(st, d)) { const sg = mk({ dir: d, s: exitS, kind: 'exit', station: st, track: tr, lat: tr.lat }); st['exits' + d][tr.no] = sg; tr.exitSignal = sg; }
+      }
+      // secties in rijrichting
+      const secs = this.sections[d];
+      const startS = d > 0 ? 150 : L - 150, endS = d > 0 ? L - 150 : 150;
+      let cur = startS, prevExits = null;
+      const openSec = (s0, s1) => {
+        const len = Math.abs(s1 - s0), n = Math.max(1, Math.ceil(len / 3000));
+        for (let k = 0; k < n; k++) {
+          const a = s0 + (s1 - s0) * k / n, b = s0 + (s1 - s0) * (k + 1) / n;
+          let sig = null;
+          if (k > 0) sig = mk({ dir: d, s: a, kind: 'block', name: 'Bk' });
+          secs.push({ type: 'open', dir: d, s0: a, s1: b, signal: sig, startSignals: k === 0 ? prevExits : null });
+        }
+      };
+      for (const st of sts) {
+        const e = st['entry' + d];
+        openSec(cur, e.s);
+        secs.push({ type: 'station', dir: d, station: st, s0: e.s, s1: st['exits' + d][this.tracksOf(st, d)[0].no].s, signal: e });
+        cur = st['exits' + d][this.tracksOf(st, d)[0].no].s; prevExits = Object.values(st['exits' + d]);
+      }
+      openSec(cur, endS);
+      secs.forEach((sec, i) => { sec.idx = i; sec.next = secs[i + 1] || null; sec.prev = secs[i - 1] || null; });
+      // seinen bij secties onderbrengen; startsein van open sectie = blokseinen of uitrijseinen
+      for (const sec of secs) { if (sec.type === 'open') sec.entrySignals = sec.signal ? [sec.signal] : (sec.startSignals || []); else sec.entrySignals = [sec.signal]; for (const sg of sec.entrySignals) sg.section = sec; }
+      // hoofdseinen gesorteerd in rijrichting
+      const mains = this.signals.filter(sg => sg.dir === d && sg.kind !== 'distant').sort((a, b) => d * (a.s - b.s));
+      // voorseinen + PZB-magneten
+      let prev = null;
+      for (const sg of mains) {
+        const D = prev ? d * (sg.s - prev.s) : 99999;
+        if (sg.kind !== 'exit' || !prev || prev.kind !== 'exit') {
+          if (D > 1500 && sg.kind !== 'exit') { const v = mk({ dir: d, s: sg.s - d * 1000, kind: 'distant', main: sg }); sg.distant = v; this.magnets[d].push({ s: v.s, hz: 1000, signal: sg }); }
+          else if (prev && sg.kind !== 'exit') { sg.distantAt = prev; this.magnets[d].push({ s: prev.s + d * 1, hz: 1000, signal: sg }); }
+        }
+        if (sg.kind === 'exit') { if (!this.magnets[d].some(m => m.exitGroup === sg.station.id)) { const ent = sg.station['entry' + d]; this.magnets[d].push({ s: ent.s + d * 1, hz: 1000, exitGroup: sg.station.id, station: sg.station }); } }
+        this.magnets[d].push({ s: sg.s - d * 250, hz: 500, signal: sg, track: sg.track || null });
+        this.magnets[d].push({ s: sg.s, hz: 2000, signal: sg, track: sg.track || null });
+        if (sg.kind !== 'exit' || prev?.kind !== 'exit') prev = sg;
+      }
+      this.magnets[d].sort((a, b) => d * (a.s - b.s));
+    }
+    this.signals.sort((a, b) => a.s - b.s);
+  }
+  _buildKm() { this.kmPosts = []; for (let s = 0; s < this.route.L; s += 100) this.kmPosts.push({ s, km: Math.floor(s / 1000), hm: Math.floor((s % 1000) / 100) }); }
+  // volgende hoofdseinen voor een trein (rekening houdend met zijn spoor bij uitrijseinen)
+  mainSignalsAhead(sFront, dir, assign, range) {
+    const out = [];
+    for (const sg of this.signals) {
+      if (sg.dir !== dir || sg.kind === 'distant') continue;
+      const dist = dir * (sg.s - sFront); if (dist < -0.5 || dist > range) continue;
+      if (sg.kind === 'exit') { const tr = assign && assign[sg.station.id]; const want = tr || this.mainTrack(sg.station, dir); if (sg.track !== want) continue; }
+      out.push({ sg, dist });
+    }
+    out.sort((a, b) => a.dist - b.dist); return out;
+  }
+}

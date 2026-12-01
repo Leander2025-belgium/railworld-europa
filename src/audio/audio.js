@@ -1,0 +1,102 @@
+// Geluid: volledig synthetisch (geen externe bestanden) met WebAudio. Ruimtelijke 3D-bronnen voor AI-treinen (HRTF),
+// Doppler via toonhoogteverschuiving, aparte mixen voor cabine / reizigersruimte / buiten / station.
+import { clamp } from '../core/util.js';
+import { settings } from '../core/settings.js';
+
+export class Audio {
+  constructor() { this.ctx = null; this.on = true; this.sources = new Map(); this.space = 'outside'; }
+  init() {
+    if (this.ctx) return; try { this.ctx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { return; }
+    const c = this.ctx; const g = (v = 1) => { const n = c.createGain(); n.gain.value = v; return n; };
+    this.master = g(settings.volume.master); this.master.connect(c.destination);
+    this.trainBus = g(settings.volume.train); this.envBus = g(settings.volume.env); this.voiceBus = g(settings.volume.voice);
+    this.muffle = c.createBiquadFilter(); this.muffle.type = 'lowpass'; this.muffle.frequency.value = 18000; this.trainBus.connect(this.muffle); this.muffle.connect(this.master); this.envBus.connect(this.master); this.voiceBus.connect(this.master);
+    const nb = c.createBuffer(1, c.sampleRate * 2, c.sampleRate), d = nb.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; this.noise = nb;
+    const bb = c.createBuffer(1, c.sampleRate * 2, c.sampleRate), bd = bb.getChannelData(0); let last = 0; for (let i = 0; i < bd.length; i++) { last = (last + 0.02 * (Math.random() * 2 - 1)) / 1.02; bd[i] = last * 3.5; } this.brown = bb;
+    const src = (buf) => { const s = c.createBufferSource(); s.buffer = buf; s.loop = true; s.start(); return s; };
+    const chain = (input, type, f, q, gain, bus) => { const fl = c.createBiquadFilter(); fl.type = type; fl.frequency.value = f; fl.Q.value = q; const gg = g(gain); input.connect(fl); fl.connect(gg); gg.connect(bus); return { fl, g: gg }; };
+    // speler-trein
+    this.p = {};
+    this.p.osc = [c.createOscillator(), c.createOscillator(), c.createOscillator()]; this.p.osc[0].type = 'sawtooth'; this.p.osc[1].type = 'square'; this.p.osc[2].type = 'sine';
+    this.p.motF = c.createBiquadFilter(); this.p.motF.type = 'bandpass'; this.p.motF.Q.value = 2; this.p.motG = g(0); this.p.osc.forEach(o => { o.connect(this.p.motF); o.start(); }); this.p.motF.connect(this.p.motG); this.p.motG.connect(this.trainBus);
+    this.p.roll = chain(src(this.brown), 'lowpass', 400, 0.7, 0, this.trainBus);
+    this.p.hiss = chain(src(this.noise), 'bandpass', 2500, 0.8, 0, this.trainBus);
+    this.p.fan = chain(src(this.noise), 'bandpass', 900, 3, 0, this.trainBus);
+    this.p.comp = chain(src(this.brown), 'bandpass', 180, 2, 0, this.trainBus);
+    this.p.squeal = c.createOscillator(); this.p.squeal.frequency.value = 3200; this.p.sqG = g(0); this.p.squeal.connect(this.p.sqG); this.p.sqG.connect(this.trainBus); this.p.squeal.start();
+    this.p.wind = chain(src(this.noise), 'lowpass', 700, 0.5, 0, this.envBus);
+    this.p.rain = chain(src(this.noise), 'highpass', 2500, 0.3, 0, this.envBus);
+    this.p.chuffF = c.createBiquadFilter(); this.p.chuffF.type = 'bandpass'; this.p.chuffF.frequency.value = 650; this.p.chuffG = g(0); src(this.noise).connect(this.p.chuffF); this.p.chuffF.connect(this.p.chuffG); this.p.chuffG.connect(this.trainBus);
+    this.p.station = chain(src(this.brown), 'bandpass', 500, 0.6, 0, this.envBus);
+    this.compT = 0; this.jointAcc = 0; this.chuffAcc = 0;
+  }
+  resume() { if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume(); }
+  setVolumes() { if (!this.ctx) return; const v = settings.volume; this.master.gain.value = this.on ? v.master : 0; this.trainBus.gain.value = v.train; this.envBus.gain.value = v.env; this.voiceBus.gain.value = v.voice; }
+  setSpace(space) { if (!this.ctx || this.space === space) return; this.space = space; const f = { cab: 3500, interior: 1600, outside: 18000, station: 18000 }[space] || 18000; this.muffle.frequency.setTargetAtTime(f, this.ctx.currentTime, 0.2); }
+  // speler-trein bijwerken
+  update(dt, st) {
+    if (!this.ctx) return; const c = this.ctx, t = c.currentTime, P = this.p, v = Math.abs(st.v), kmh = v * 3.6, prof = st.sound || 'emu';
+    const tr = st.trac, br = st.brake, near = st.near ?? 1;
+    // motor / omvormer
+    let f0 = 60, f1 = 0, gm = 0;
+    if (prof === 'ice3' || prof === 'ice4' || prof === 'emu' || prof === 'sbahn') { const step = Math.floor(kmh / 22); f0 = 220 + (kmh % 22) * 26 + step * 60; f1 = f0 * 1.5; gm = (tr * 0.06 + (st.ed > 0 ? 0.04 : 0)) * (kmh > 0.5 || tr > 0.05 ? 1 : 0); if (kmh > 60) f0 = 400 + kmh * 2.2; }
+    else if (prof === 'ice1' || prof === 'loco' || prof === 'freight') { f0 = 300 + kmh * 3.5; f1 = f0 * 0.5; gm = tr * 0.05 + (st.ed > 0 ? 0.03 : 0); }
+    else if (prof === 'loco103') { f0 = 100 + Math.floor(tr * 39) * 3 + kmh * 0.8; f1 = f0 * 2; gm = 0.03 + tr * 0.05; }
+    else if (prof === 'diesel' || prof === 'diesel218') { const rpm = 600 + tr * 1000; f0 = rpm / 60 * 4; f1 = f0 * 2; gm = 0.05 + tr * 0.07; }
+    else if (prof === 'steam') { gm = 0; }
+    P.osc[0].frequency.setTargetAtTime(f0, t, 0.08); P.osc[1].frequency.setTargetAtTime(f1 || f0 * 0.5, t, 0.08); P.osc[2].frequency.setTargetAtTime(f0 * 0.25, t, 0.08); P.motF.frequency.setTargetAtTime(f0, t, 0.1);
+    P.motG.gain.setTargetAtTime(gm * near, t, 0.15);
+    // rollen + voegen + wissels
+    P.roll.g.gain.setTargetAtTime(Math.min(0.5, kmh / 200) * 0.6 * near, t, 0.2); P.roll.fl.frequency.setTargetAtTime(200 + kmh * 4, t, 0.3);
+    this.jointAcc += v * dt; const jointL = st.inSwitch ? 6 : 60; if (this.jointAcc > jointL && v > 1) { this.jointAcc = 0; this.click(0.08 * near * (st.inSwitch ? 1.6 : 0.6), st.inSwitch ? 2 : 1); if (st.inSwitch) setTimeout(() => this.click(0.08 * near, 2), 1000 * Math.min(0.5, 2.5 / Math.max(v, 1))); }
+    // boogpiepen bij lage snelheid in krappe bogen
+    P.sqG.gain.setTargetAtTime((st.radius < 600 && kmh > 8 && kmh < 70 ? 0.015 : 0) + (br > 0.3 && kmh > 1 && kmh < 18 ? 0.02 * br : 0), t, 0.2);
+    // ventilatie en compressor
+    P.fan.g.gain.setTargetAtTime(prof === 'steam' ? 0 : 0.012 + tr * 0.02, t, 0.5);
+    this.compT -= dt; if (this.compT < 0) { this.compT = 40 + Math.random() * 40; this.compOn = 12; } if (this.compOn > 0) this.compOn -= dt; P.comp.g.gain.setTargetAtTime(prof !== 'steam' && this.compOn > 0 ? 0.05 : 0, t, 0.3);
+    // perslucht bij lossen
+    P.hiss.g.gain.setTargetAtTime(st.releasing ? 0.03 : 0, t, 0.1);
+    // stoom
+    if (prof === 'steam') { this.chuffAcc += v * dt; const per = 1.57; if (this.chuffAcc > per) { this.chuffAcc %= per; const gg = P.chuffG.gain; gg.cancelScheduledValues(t); gg.setValueAtTime((0.15 + tr * 0.5) * (kmh < 90 ? 1 : 90 / kmh) * near, t); gg.exponentialRampToValueAtTime(0.001, t + Math.min(0.2, per / Math.max(v, 0.2) * 0.8)); } if (st.safety) P.hiss.g.gain.setTargetAtTime(0.08, t, 0.1); }
+    // wind + regen + stationsrumoer
+    const inside = this.space === 'cab' || this.space === 'interior';
+    P.wind.g.gain.setTargetAtTime((inside ? Math.min(0.08, kmh / 2500) : Math.min(0.3, (kmh / 280) ** 2 * 0.35)) + (st.windWeather || 0) * 0.05, t, 0.3);
+    P.rain.g.gain.setTargetAtTime((st.rain || 0) * (inside ? 0.04 : 0.12), t, 0.5);
+    P.station.g.gain.setTargetAtTime((st.stationNear || 0) * 0.05, t, 0.8);
+  }
+  click(vol, n = 1) { if (!this.ctx) return; const c = this.ctx, t = c.currentTime; for (let i = 0; i < n; i++) { const s = c.createBufferSource(); s.buffer = this.noise; const f = c.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = 900 + Math.random() * 400; f.Q.value = 1.2; const g = c.createGain(); g.gain.setValueAtTime(vol, t + i * 0.12); g.gain.exponentialRampToValueAtTime(0.0001, t + i * 0.12 + 0.09); s.connect(f); f.connect(g); g.connect(this.trainBus); s.start(t + i * 0.12, Math.random()); s.stop(t + i * 0.12 + 0.12); } }
+  tone(freqs, dur, type = 'square', vol = 0.15, lp = 2200, bus) { if (!this.ctx) return; const c = this.ctx, t = c.currentTime; const g = c.createGain(), f = c.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = lp; f.connect(g); g.connect(bus || this.trainBus); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.04); g.gain.setValueAtTime(vol, t + Math.max(0.05, dur - 0.08)); g.gain.exponentialRampToValueAtTime(0.0001, t + dur); for (const fr of freqs) { const o = c.createOscillator(); o.type = type; o.frequency.value = fr; o.connect(f); o.start(t); o.stop(t + dur + 0.05); } }
+  horn(spec, high = false) { const h = spec.hornHz || [370, 466]; if (spec.traction === 'steam') this.tone([740, 880, 1110], 1.3, 'sine', 0.18, 4000); else if (high) this.tone([h[1]], 0.6); else { this.tone([h[0]], 0.5); setTimeout(() => this.tone([h[1]], 0.7), 520); } }
+  doorBeep(n = 3) { for (let i = 0; i < n; i++) setTimeout(() => this.tone([1300], 0.16, 'sine', 0.1, 6000), i * 320); }
+  doorHiss() { if (!this.ctx) return; const c = this.ctx, t = c.currentTime, s = c.createBufferSource(); s.buffer = this.noise; const f = c.createBiquadFilter(); f.type = 'highpass'; f.frequency.value = 2000; const g = c.createGain(); g.gain.setValueAtTime(0.05, t); g.gain.exponentialRampToValueAtTime(0.001, t + 1.2); s.connect(f); f.connect(g); g.connect(this.trainBus); s.start(t); s.stop(t + 1.3); }
+  pantoUp() { this.click(0.15, 1); this.tone([50, 100], 1.5, 'sine', 0.05, 300); }
+  warn() { this.tone([1000, 1200], 0.3, 'square', 0.08, 4000); }
+  pzbBuzz() { this.tone([880], 0.25, 'square', 0.1, 3000); }
+  thunder(dist = 1) { if (!this.ctx) return; const c = this.ctx, t = c.currentTime, s = c.createBufferSource(); s.buffer = this.brown; const f = c.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 220; const g = c.createGain(); g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(0.6 / dist, t + 0.2); g.gain.exponentialRampToValueAtTime(0.001, t + 4.5); s.connect(f); f.connect(g); g.connect(this.envBus); s.start(t); s.stop(t + 4.6); }
+  chime() { if (!this.ctx) return; [784, 659, 523].forEach((f, i) => setTimeout(() => this.tone([f], 0.7, 'sine', 0.14, 5000, this.voiceBus), i * 380)); }
+  // ruimtelijke AI-trein (positie relatief aan de luisteraar)
+  aiSource(id) {
+    if (!this.ctx) return null; if (this.sources.has(id)) return this.sources.get(id);
+    const c = this.ctx; const p = c.createPanner(); p.panningModel = 'HRTF'; p.distanceModel = 'inverse'; p.refDistance = 25; p.maxDistance = 3000; p.rolloffFactor = 1.3;
+    const s = c.createBufferSource(); s.buffer = this.brown; s.loop = true; const f = c.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 600; const g = c.createGain(); g.gain.value = 0;
+    const o = c.createOscillator(); o.type = 'sawtooth'; const og = c.createGain(); og.gain.value = 0; o.connect(og); og.connect(p);
+    s.connect(f); f.connect(g); g.connect(p); p.connect(this.envBus); s.start(); o.start();
+    const src = { p, s, f, g, o, og, lastD: null }; this.sources.set(id, src); return src;
+  }
+  updateAI(id, rel, v, radialV, kind) {
+    const src = this.aiSource(id); if (!src) return; const t = this.ctx.currentTime;
+    src.p.positionX.setTargetAtTime(rel.x, t, 0.05); src.p.positionY.setTargetAtTime(rel.y, t, 0.05); src.p.positionZ.setTargetAtTime(rel.z, t, 0.05);
+    const doppler = 343 / (343 - clamp(radialV, -120, 120)); const kmh = Math.abs(v) * 3.6;
+    src.g.gain.setTargetAtTime(Math.min(0.8, kmh / 120) * 0.9, t, 0.2); src.f.frequency.setTargetAtTime((250 + kmh * 5) * doppler, t, 0.1);
+    src.o.frequency.setTargetAtTime((kind === 'freight' ? 120 : 380 + kmh * 2) * doppler, t, 0.1); src.og.gain.setTargetAtTime(kmh > 5 ? 0.02 : 0, t, 0.2);
+  }
+  dropAI(id) { const s = this.sources.get(id); if (!s) return; try { s.s.stop(); s.o.stop(); s.p.disconnect(); } catch (e) { } this.sources.delete(id); }
+  listener(pos, fwd, up) { if (!this.ctx) return; const L = this.ctx.listener, t = this.ctx.currentTime; if (L.positionX) { L.positionX.setTargetAtTime(0, t, 0.02); L.positionY.setTargetAtTime(0, t, 0.02); L.positionZ.setTargetAtTime(0, t, 0.02); L.forwardX.setTargetAtTime(fwd.x, t, 0.05); L.forwardY.setTargetAtTime(fwd.y, t, 0.05); L.forwardZ.setTargetAtTime(fwd.z, t, 0.05); L.upX.setTargetAtTime(up.x, t, 0.05); L.upY.setTargetAtTime(up.y, t, 0.05); L.upZ.setTargetAtTime(up.z, t, 0.05); } }
+  // Duitse omroep (spraaksynthese + gong)
+  announce(textDe, onText) {
+    this.chime(); onText && onText();
+    if (!settings.voice || !('speechSynthesis' in window)) return;
+    setTimeout(() => { try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(textDe); u.lang = 'de-DE'; const vo = speechSynthesis.getVoices().find(v => v.lang && v.lang.startsWith('de')); if (vo) u.voice = vo; u.rate = 0.95; u.volume = settings.volume.voice; speechSynthesis.speak(u); } catch (e) { } }, 1300);
+  }
+}
+export const audio = new Audio();
