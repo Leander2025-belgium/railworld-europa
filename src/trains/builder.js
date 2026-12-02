@@ -15,8 +15,13 @@ const C = (h) => new THREE.Color(h);
 const hex = (s) => typeof s === 'string' ? parseInt(s.replace('#', ''), 16) : s;
 
 // ----------------- definities per rijtuigcode -----------------
-function def(code, train) {
-  const lv = train.livery, Lc = train.carLengths[code];
+export const carLen = (train, code) => (train.carLen && train.carLen[code]) || train.carLengths[code];
+function def(code, train) { // per-trein maataanpassing (bv. meterspoor RhB: smaller en lager)
+  const d = def0(code, train), b = train.body; if (!b || !d) return d;
+  if (b.W) { const k = b.W / 2.92; d.W *= k; } if (b.H) { d.H *= b.H; } d.gaugeHalf = train.narrow ? 0.5 : 0.7175; return d;
+}
+function def0(code, train) {
+  const lv = train.livery, Lc = carLen(train, code);
   const base = code.replace(/R$/, '');
   const coach = (o) => ({ kind: 'coach', W: 2.82, H: 3.0, by: 1.08, r: 0.7, tumble: 0.08, win: [{ y: 1.05, h: 0.85, single: 1.15, pitch: 1.8 }], doors: [-Lc / 2 + 1.25, Lc / 2 - 1.25], doorH: 2.0, bogies: [Lc / 2 - 3.6, -Lc / 2 + 3.6], color: hex(lv.body), stripes: lv.stripe ? [{ y: 0.3, h: 0.2, c: hex(lv.stripe) }] : [], buffers: true, gangway: true, ...o });
   const ice = (o) => ({ kind: 'coach', W: 2.95, H: 3.0, by: 0.98, r: 0.85, tumble: 0.07, win: [{ y: 1.0, h: 0.9 }], doors: [-Lc / 2 + 2.5], doorH: 2.0, bogies: [Lc / 2 - 3.5, -Lc / 2 + 3.5], color: hex(lv.body), stripes: [{ y: 0.3, h: 0.22, c: hex(lv.stripe) }], gangway: true, ...o });
@@ -81,7 +86,7 @@ function def(code, train) {
 export function carTemplate(code, train) {
   const key = train.id + ':' + code;
   if (CACHE.has(key)) return CACHE.get(key);
-  const L = train.carLengths[code], d = def(code, train);
+  const L = carLen(train, code), d = def(code, train);
   const B = new Batch(); const T = { code, L, W: d.W, H: d.H, by: d.by, kind: d.kind, parts: [], doors: [], wheels: [], pantos: [], lights: { f: { w: [], r: [] }, r: { w: [], r: [] } }, cab: d.cab, interior: d.interior, deck2: !!d.deck2, flip: /R$/.test(code), def: d };
   if (d.kind === 'steam') buildSteam(B, T, L); else if (d.kind === 'tender') buildTender(B, T, L); else if (d.kind === 'hood') buildHood(B, T, L, d); else if (d.kind === 'wagon') buildWagon(B, T, L, d); else buildBody(B, T, L, d, train);
   if (d.bogies && d.kind !== 'steam' && d.kind !== 'tender') for (const x of d.bogies) addBogie(B, T, x, d.axleR || 0.46, d.kind === 'wagon' || d.kind === 'loco' || d.kind === 'hood');
@@ -144,7 +149,7 @@ function addBogie(B, T, x, r, heavy) {
   for (const ax of [-wb / 2, wb / 2]) T.wheels.push({ x: x + ax, r });
 }
 const WHEEL_GEO = {};
-export function wheelsetGeo(r) { const k = r.toFixed(3); if (!WHEEL_GEO[k]) { const w = new THREE.CylinderGeometry(r, r, 0.14, 18).rotateX(Math.PI / 2); const a = w.clone().translate(0, 0, 0.75), b = w.clone().translate(0, 0, -0.75); const axle = new THREE.CylinderGeometry(0.08, 0.08, 1.5, 8).rotateX(Math.PI / 2); const disc = new THREE.CylinderGeometry(r * 0.7, r * 0.7, 0.05, 14).rotateX(Math.PI / 2); const d1 = disc.clone().translate(0, 0, 0.3), d2 = disc.clone().translate(0, 0, -0.3); const g = mergeGeometries([a, b, axle, d1, d2].map(x => x.toNonIndexed())); g.userData.shared = true; WHEEL_GEO[k] = g; } return WHEEL_GEO[k]; }
+export function wheelsetGeo(r, hg = 0.75) { const k = r.toFixed(3) + '_' + hg; if (!WHEEL_GEO[k]) { const w = new THREE.CylinderGeometry(r, r, 0.14, 18).rotateX(Math.PI / 2); const a = w.clone().translate(0, 0, hg), b = w.clone().translate(0, 0, -hg); const axle = new THREE.CylinderGeometry(0.08, 0.08, hg * 2, 8).rotateX(Math.PI / 2); const disc = new THREE.CylinderGeometry(r * 0.7, r * 0.7, 0.05, 14).rotateX(Math.PI / 2); const d1 = disc.clone().translate(0, 0, 0.3), d2 = disc.clone().translate(0, 0, -0.3); const g = mergeGeometries([a, b, axle, d1, d2].map(x => x.toNonIndexed())); g.userData.shared = true; WHEEL_GEO[k] = g; } return WHEEL_GEO[k]; }
 export const WHEEL_MAT = plain(0x55585c, 0.35, 0.85);
 function buildWagon(B, T, L, d) {
   const w = d.wag === 'mixed' ? ['container', 'tank', 'coal', 'cover'][Math.floor(Math.random() * 4)] : d.wag;

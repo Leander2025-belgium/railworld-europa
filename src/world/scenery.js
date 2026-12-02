@@ -5,6 +5,7 @@ import { mat, colorMat, emissiveMat } from '../rendering/materials.js';
 import { canvasTexture } from '../rendering/textures.js';
 import { mulberry, hash2, clamp } from '../core/util.js';
 import { MAIN_LAT } from './routeCore.js';
+import { buildTunnels, buildBridges } from './structures.js';
 
 const P = (R, s, lat, dy, base) => { const p = R.pos(s, lat, dy, {}); return [p.x - base.x, p.y, p.z - base.z]; };
 export function overpassList(W) {
@@ -15,6 +16,7 @@ export function overpassList(W) {
     if (nearSt || nearX || s - last < 4200) continue;
     if (hash2(Math.floor(s / 600), 3) < 0.55) continue;
     if (R.radiusAt(s) < 2500) continue;
+    if (R.tunnelAt?.(s) || R.bridgeAt?.(s, 120) || R.tunnelAt?.(s + 150) || R.tunnelAt?.(s - 150)) continue;
     out.push({ s }); last = s;
   }
   return out;
@@ -29,9 +31,11 @@ export function buildScenery(W, ch, group, dyn) {
   for (const lc of R.levelCrossings) if (ins(lc.s)) dyn.crossings.push(buildLevelCrossing(W, ch, lc, base, B, group));
   // --- emplacementen ---
   for (const y of R.yards) if (Math.abs(y.s - (ch.s0 + ch.s1) / 2) < y.length / 2 + 300) buildYardContent(W, ch, y, base, B, group, dyn);
+  // --- echte tunnels en bruggen (OSM) ---
+  dyn._B = B; buildTunnels(W, ch, group, dyn); buildBridges(W, ch, group, dyn); delete dyn._B;
   // --- windturbines ---
   const rnd = mulberry(Math.floor(ch.s0 / 500) + 99);
-  if (ch.s0 > 30000 && ch.s0 < 160000 && rnd() < 0.22) {
+  if (!R.dem && ch.s0 > 30000 && ch.s0 < 160000 && rnd() < 0.22) {
     const side = rnd() < 0.5 ? -1 : 1, cov = side > 0 ? ch.covR : ch.covL; if (cov > 700) { const lat = side * (600 + rnd() * (cov - 650)); const p = ch.sample(ch.s0 + rnd() * 400, lat); if (p) dyn.turbines.push(buildTurbine(p, group)); }
   }
   B.build(group);

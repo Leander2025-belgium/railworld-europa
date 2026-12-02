@@ -44,6 +44,7 @@ export class TerrainCore {
     return best;
   }
   natural(x, z, n) {
+    if (this.r.dem) { const h = this.r.dem.at(x, z); if (h !== null) return h + (fbm(x * 0.02, z * 0.02, 2) - 0.5) * 0.8; } // echte hoogte + fijn reliëf (< 1 m)
     const base = this.r.elev(n.s) - 0.7;
     const a = this.amp(n.s);
     const hills = (fbm(x * 0.00055 + 31, z * 0.00055 - 7, 4) - 0.5) * 2 * a * 1.6 + (fbm(x * 0.004, z * 0.004, 2) - 0.5) * 2.2;
@@ -58,6 +59,16 @@ export class TerrainCore {
     if (al < 900) {
       const half = this.corridorHalf(n.s, Math.sign(lat) || 1);
       const fy = this.r.elev(n.s) - 0.7;
+      const tun = this.r.tunnels && this.r.tunnelAt(n.s);
+      if (tun) { // tunnel: terrein blijft staan; minimaal ~8 m dekking boven de buis (ondiepe/stedelijke tunnels)
+        const ramp = Math.min(n.s - tun.s0, tun.s1 - n.s); const cover = fy + 0.7 + 8.5, k = (1 - smooth(10, 34, al)) * smooth(0, 25, ramp);
+        if (h < cover) h = lerp(h, cover, k);
+        return h;
+      }
+      const br = this.r.bridges && this.r.bridgeAt(n.s, -8);
+      if (br && h < fy - 2.5 && al < 60) { // brug: dal/water onder het dek niet ophogen
+        return Math.min(h, fy - 4);
+      }
       if (!(water || (rv && rv.d < rv.rv.width / 2 + 12))) {
         if (al < half) h = fy;
         else { const diff = h - fy, k = al - half, need = Math.abs(diff) * 1.6; if (k < need) h = fy + Math.sign(diff) * k / 1.6; }
@@ -97,4 +108,26 @@ export const LAT_COLS = [0, 2.3, 4.6, 6.9, 9, 12, 16, 22, 30, 40, 55, 75, 100, 1
 export function chunkCols(covL, covR) {
   const cols = []; for (let i = LAT_COLS.length - 1; i > 0; i--) if (LAT_COLS[i] <= covL) cols.push(-LAT_COLS[i]); cols.push(0); for (let i = 1; i < LAT_COLS.length; i++) if (LAT_COLS[i] <= covR) cols.push(LAT_COLS[i]);
   if (cols[0] > -covL + 1) cols.unshift(-covL); if (cols[cols.length - 1] < covR - 1) cols.push(covR); return cols;
+}
+
+// Pure rekenfuncties voor chunk- en ver-terrein: gebruikt door de worker én als fallback in de hoofdthread.
+export function computeChunk(route, core, m) {
+      const { s0, s1, step, W, season, snow, id } = m;
+      const covL = core.coverage(s0, s1, -1, W), covR = core.coverage(s0, s1, 1, W);
+      const cols = chunkCols(covL, covR);
+      const rows = Math.round((s1 - s0) / step) + 1, nc = cols.length;
+      const f0 = route.frame(s0), bx = f0.x, bz = f0.z;
+      const pos = new Float32Array(rows * nc * 3), col = new Float32Array(rows * nc * 3), F = {};
+      for (let r = 0; r < rows; r++) { const s = s0 + (s1 - s0) * r / (rows - 1); route.frame(s, F);
+        for (let c = 0; c < nc; c++) { const lat = cols[c]; const x = F.x - F.tz * lat, z = F.z + F.tx * lat; const h = core.height(x, z); const k = (r * nc + c) * 3; pos[k] = x - bx; pos[k + 1] = h; pos[k + 2] = z - bz; const cc = core.color(x, z, h, season, snow); col[k] = cc[0]; col[k + 1] = cc[1]; col[k + 2] = cc[2]; } }
+  return { type: 'chunk', id, rows, cols: nc, pos, col, bx, bz, covL, covR };
+}
+export function computeFar(route, core, m) {
+      const { cx, cz, size, n, season, snow, id, cover } = m; const N = n + 1, pos = new Float32Array(N * N * 3), col = new Float32Array(N * N * 3);
+      for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) {
+        const x = cx - size / 2 + size * i / n, z = cz - size / 2 + size * j / n; let h = core.height(x, z); const nr = core.near(x, z);
+        if (Math.abs(nr.lat) < cover - 40 && nr.dist < 9000) h -= 8;
+        const k = (j * N + i) * 3; pos[k] = x - cx; pos[k + 1] = h; pos[k + 2] = z - cz; const cc = core.color(x, z, h, season, snow); col[k] = cc[0]; col[k + 1] = cc[1]; col[k + 2] = cc[2];
+      }
+  return { type: 'far', id, n, pos, col, cx, cz };
 }

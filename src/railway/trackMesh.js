@@ -28,7 +28,7 @@ export function buildTrackChunk(W, ch, group, dyn) {
   B.add(mat('ballast'), sweep(R, base, PROFILE.ballastDouble, 0, s0, s1, 5, 1.6, { uScale: 8 }));
   B.add(mat('sleepers'), sweep(R, base, PROFILE.sleepers, 2.25, s0, s1, 5, 0.6));
   B.add(mat('sleepers'), sweep(R, base, PROFILE.sleepers, -2.25, s0, s1, 5, 0.6));
-  for (const o of [2.25 - 0.7175, 2.25 + 0.7175, -2.25 - 0.7175, -2.25 + 0.7175]) { B.add(mat('rail'), sweep(R, base, PROFILE.rail, o, s0, s1, 5, 10)); B.add(mat('railHead'), sweep(R, base, PROFILE.railHead, o, s0, s1, 5, 10)); }
+  for (const o of [2.25 - R.halfGauge, 2.25 + R.halfGauge, -2.25 - R.halfGauge, -2.25 + R.halfGauge]) { B.add(mat('rail'), sweep(R, base, PROFILE.rail, o, s0, s1, 5, 10)); B.add(mat('railHead'), sweep(R, base, PROFILE.railHead, o, s0, s1, 5, 10)); }
   for (const o of [5.3, -5.3]) B.add(mat('concrete'), sweep(R, base, PROFILE.duct, o, s0, s1, 10, 4));
   // --- stationssporen + wissels ---
   const electrified = [{ lat: 2.25, from: s0, to: s1 }, { lat: -2.25, from: s0, to: s1 }];
@@ -40,7 +40,7 @@ export function buildTrackChunk(W, ch, group, dyn) {
       const lf = trackLatFn(tr);
       B.add(mat('ballast'), sweep(R, base, PROFILE.ballastSingle, lf, lo, hi, 4, 1.6, { uScale: 3 }));
       B.add(mat('sleepers'), sweep(R, base, PROFILE.sleepers, lf, lo, hi, 4, 0.6));
-      for (const o of [-0.7175, 0.7175]) { B.add(mat('rail'), sweep(R, base, PROFILE.rail, s => lf(s) + o, lo, hi, 4, 10)); B.add(mat('railHead'), sweep(R, base, PROFILE.railHead, s => lf(s) + o, lo, hi, 4, 10)); }
+      for (const o of [-R.halfGauge, R.halfGauge]) { B.add(mat('rail'), sweep(R, base, PROFILE.rail, s => lf(s) + o, lo, hi, 4, 10)); B.add(mat('railHead'), sweep(R, base, PROFILE.railHead, s => lf(s) + o, lo, hi, 4, 10)); }
       electrified.push({ lat: lf, from: lo, to: hi, station: true });
       // wisselaandrijving + puntstuk
       for (const sw of [tr.sA, tr.sD]) if (ins(sw)) { R.pos(sw, tr.dir * (MAIN_LAT + 1.6), 0, F); const yaw = R.heading(sw); B.box(colorMat(0x5c6066, 0.6, 0.5), F.x - base.x, F.y - 0.05, F.z - base.z, 1.4, 0.35, 0.5, yaw); }
@@ -54,7 +54,7 @@ export function buildTrackChunk(W, ch, group, dyn) {
       const lat = sd * (24 + i * 5); const fade = s => clamp(Math.min(s - (y.s - half), (y.s + half) - s) / 60, 0, 1);
       B.add(mat('ballast'), sweep(R, base, PROFILE.ballastSingle, lat, lo, hi, 10, 4));
       B.add(mat('sleepers'), sweep(R, base, PROFILE.sleepers, lat, lo, hi, 10, 0.65));
-      for (const o of [-0.7175, 0.7175]) B.add(mat('rail'), sweep(R, base, PROFILE.rail, lat + o, lo, hi, 10, 10));
+      for (const o of [-R.halfGauge, R.halfGauge]) B.add(mat('rail'), sweep(R, base, PROFILE.rail, lat + o, lo, hi, 10, 10));
       dyn.yardTracks.push({ lat, lo, hi, kind: y.kind, i });
     }
   }
@@ -68,6 +68,10 @@ export function buildTrackChunk(W, ch, group, dyn) {
     const wide = maxL - minL > 6;
     const mastAt = (lat, h) => { R.pos(s, lat, 0, F); B.box(mat('galv'), F.x - base.x, F.y - 0.5 + h / 2, F.z - base.z, 0.32, h, 0.32, yaw); B.box(mat('concrete'), F.x - base.x, F.y - 0.6, F.z - base.z, 0.8, 0.5, 0.8, yaw); };
     if (inHall) continue;
+    if (R.tunnelAt?.(s)) { // tunnel: draagconstructie aan het gewelf in plaats van masten
+      for (const l of lats) { const p = R.pos(s, l, 6.6, {}); B.box(mat('galv'), p.x - base.x, p.y + 0.3, p.z - base.z, 0.08, 0.6, 1.2, yaw); }
+      continue;
+    }
     if (wide) { // portaal over alle sporen
       const l0 = minL - 3.2, l1 = maxL + 3.2; mastAt(l0, 8.6); mastAt(l1, 8.6);
       const pa = R.pos(s, l0, 8.0, {}), pb = R.pos(s, l1, 8.0, {});

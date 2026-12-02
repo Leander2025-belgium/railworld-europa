@@ -1,5 +1,48 @@
 # Changelog
 
+## 3.0.0 – RailWorld Europe
+**Echte wereld**
+* Importpijplijn voor OSM-data via Overture Maps (spoorsegmenten, stations, landsgrenzen).
+* Netwerkgraaf voor 8 landen: 276.180 randen en 14.271 stations.
+* Elevatie uit AWS Terrain Tiles (Terrarium z12, PNG-decoder zonder afhankelijkheden).
+* Routegenerator: randgebaseerde Dijkstra met afbuighoek-beperking. Werkt met stations, DEM-profiel, hellingbegrenzing, OSM-tunnels en -bruggen met namen, landsgrenzen, DEM-raster per route en snelheidssecties.
+* 8 speelbare routes, samen 1.007,8 km. Hamburg–Hannover volgt nu het OSM-tracé; de oude benadering staat in `legacy/`.
+
+**Rendering**
+* Terrein volgt de DEM.
+* Tunnels: buis, portalen, verlichting, nooduitgangborden, lichtdemping in de tunnel; geen masten of bomen in tunnels.
+* Bruggen: stenen boog, stalen vakwerk of betonligger, met pijlers tot het maaiveld.
+* Spoorwijdte per route (meterspoor), smalle wielstellen.
+
+**Gameplay**
+* Routekeuze bij een nieuwe rit.
+* Europakaart: pannen en zoomen, echt net en echte grenzen, status per land, klik op een station om te starten.
+* Grensovergangen met wissel van beveiligingssysteem.
+* Nationale beveiliging (vereenvoudigd): TBL1+, ATB-EG/Vv, ETCS, ATC, ZSI 127, ZUB/Signum.
+* 23 nieuwe treinen (53 in totaal).
+* Deens als 5e taal.
+
+**Stabiliteit**
+* Worker-watchdog (time-outs, retry met backoff, herstart, terugval naar de hoofdthread). Een chunk met een workerfout bleef eerder voor altijd hangen.
+* Fetch met time-out en retry bij het laden van routes.
+
+**Verkeer**
+* Unieke spoornummers op gegenereerde stations.
+* Remplanning houdt rekening met helling en massa.
+* Terugrolbeveiliging.
+* Goederentreinen worden ingekort op steile routes.
+
+**Server en tools**
+* `server.mjs`: Control Center (`/control`), API voor status, regio's en importtaken, gzip, afscherming van paden.
+* Dockerfile en docker-compose.
+* Startscripts kiezen zelf een poort.
+* `npm run build:*`-scripts.
+
+**Tests**
+* 42 Node-tests, waarvan 22 nieuw.
+* Playwright-tests op alle routes en de Europakaart.
+
+
 ## 2.0.0 – Treinsimulator Deutschland 2.0
 Complete herbouw van de game. Versie 1 is bewaard als `legacy/v1.html`.
 

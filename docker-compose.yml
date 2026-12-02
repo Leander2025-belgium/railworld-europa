@@ -1,0 +1,7 @@
+services:
+  railworld:
+    build: .
+    ports: ["127.0.0.1:8080:8080"]
+    volumes:
+      - ./tools/cache:/app/tools/cache   # DEM-tegelcache blijft bewaard
+    restart: unless-stopped

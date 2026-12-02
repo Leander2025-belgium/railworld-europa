@@ -2,6 +2,7 @@
 // Bouwt uit de routedata een gladde spoorhartlijn met booglengte-parametrisatie, hoogteprofiel,
 // stations, rivierkruisingen (bruggen) en baanvaksnelheden.
 import { clamp, lerp, smooth } from '../core/util.js';
+import { DemGrid } from './dem.js';
 
 export const DS = 2;          // bemonsteringsafstand (m)
 export const LB = 25;         // emmer voor snelheidsprofiel (m)
@@ -32,16 +33,38 @@ export class Route {
     this.unproject = (x, z) => [data.refLat - z / 110540, data.refLon + x / (cosLat * 111320)];
     this.stations = data.stations.map(s => ({ ...s, p: this.project(s.lat, s.lon) }));
     this.stationById = Object.fromEntries(this.stations.map(s => [s.id, s]));
+    this.exact = !!data.exact; this.gauge = data.gauge || 1.435; this.halfGauge = this.gauge / 2 + 0.0325;
+    this.dem = data.dem ? new DemGrid(data.dem) : null;
     this._buildCenterline();
+    this._buildStructures();
     this._buildElevation();
     this._buildLimits();
   }
+  // echte tunnels/bruggen (OSM) en landsgrenzen op de booglengte afbeelden
+  get mapB() { // schaal voor minikaarten (telefoon): bounding box van de route
+    if (this._mapB) return this._mapB; let x0 = 1e18, x1 = -1e18, z0 = 1e18, z1 = -1e18; for (let i = 0; i < this.N; i += 50) { x0 = Math.min(x0, this.PX[i]); x1 = Math.max(x1, this.PX[i]); z0 = Math.min(z0, this.PZ[i]); z1 = Math.max(z1, this.PZ[i]); }
+    const k = Math.max(x1 - x0, z1 - z0, 1) / 260; return (this._mapB = { x0, z0, k, cx: (x1 - x0) / k / 2, cz: (z1 - z0) / k / 2 }); }
+  nearestSWin(x, z, sA, sB) { const i0 = Math.max(0, Math.floor(sA / DS)), i1 = Math.min(this.N - 1, Math.ceil(sB / DS)); let bi = i0, bd = 1e18; for (let i = i0; i <= i1; i++) { const d = (this.PX[i] - x) ** 2 + (this.PZ[i] - z) ** 2; if (d < bd) { bd = d; bi = i; } } return bi * DS; }
+  _buildStructures() {
+    const S = (p, hint) => hint != null ? this.nearestSWin(...this.project(p.lat, p.lon), hint - 300, hint + 300) : this.nearestS(...this.project(p.lat, p.lon), true);
+    const iv = (list) => (list || []).map(t => { const a = S(t.a, t.sa), b = S(t.b, t.sb); return { ...t, s0: Math.min(a, b), s1: Math.max(a, b) }; }).filter(t => t.s1 - t.s0 > 8).sort((a, b) => a.s0 - b.s0);
+    this.tunnels = iv(this.data.tunnels); this.bridges = iv(this.data.bridges);
+    this.countries = (this.data.countries || []).map(c => ({ cc: c.cc, s: S(c, c.s) })).sort((a, b) => a.s - b.s); if (this.countries.length) this.countries[0].s = 0;
+  }
+  tunnelAt(s) { for (const t of this.tunnels) { if (s < t.s0) return null; if (s <= t.s1) return t; } return null; }
+  bridgeAt(s, pad = 0) { for (const b of this.bridges) { if (s < b.s0 - pad) return null; if (s <= b.s1 + pad) return b; } return null; }
+  // 0 buiten een tunnel, 1 dieper dan 'ramp' meter in de tunnel
+  tunnelDepth(s, ramp = 70) { const t = this.tunnelAt(s); if (!t) return 0; return clamp(Math.min(s - t.s0, t.s1 - s) / ramp, 0, 1); }
+  countryAt(s) { let cc = this.data.country || null; for (const c of this.countries) { if (c.s <= s) cc = c.cc; else break; } return cc; }
   _buildCenterline() {
     const data = this.data, wps = data.waypoints;
     const pts = wps.map(w => w.station ? this.stationById[w.station].p : this.project(w.lat, w.lon));
     const ctrl = [];
     const anchorLen = st => st.layout === 'hbf' ? 900 : 700;
-    for (let i = 0; i < wps.length; i++) {
+    for (let i = 0; i < wps.length && this.exact; i++) { // echt tracé: alle punten gebruiken, stations liggen op het spoor
+      const w = wps[i]; if (w.station) { const st = this.stationById[w.station]; const prev = pts[Math.max(0, i - 1)], next = pts[Math.min(pts.length - 1, i + 1)]; let bx = next[0] - prev[0], bz = next[1] - prev[1]; const bl = Math.hypot(bx, bz) || 1; st.bearing = [bx / bl, bz / bl]; ctrl.push({ p: pts[i], station: st.id }); } else ctrl.push({ p: pts[i], w });
+    }
+    for (let i = 0; i < wps.length && !this.exact; i++) {
       const w = wps[i];
       if (!w.station) {
         // tussenpunten die te dicht bij een station liggen worden weggelaten (station is recht)
@@ -59,7 +82,7 @@ export class Route {
     const dense = []; const P = ctrl.map(c => c.p);
     for (let i = 0; i < P.length - 1; i++) {
       const p0 = P[Math.max(0, i - 1)], p1 = P[i], p2 = P[i + 1], p3 = P[Math.min(P.length - 1, i + 2)];
-      const n = Math.max(2, Math.ceil(Math.hypot(p2[0] - p1[0], p2[1] - p1[1]) / 0.5));
+      const n = Math.max(2, Math.ceil(Math.hypot(p2[0] - p1[0], p2[1] - p1[1]) / (this.exact ? 1 : 0.5)));
       for (let k = 0; k < n; k++) dense.push(catmull(p0[0] === p1[0] && p0[1] === p1[1] ? [2 * p1[0] - p2[0], 2 * p1[1] - p2[1]] : p0, p1, p2, (p3[0] === p2[0] && p3[1] === p2[1]) ? [2 * p2[0] - p1[0], 2 * p2[1] - p1[1]] : p3, k / n));
     }
     dense.push(P[P.length - 1]);
@@ -71,9 +94,14 @@ export class Route {
     for (let i = 0; i < N; i++) { const a = Math.max(0, i - 2), b = Math.min(N - 1, i + 2); const dx = PX[b] - PX[a], dz = PZ[b] - PZ[a], l = Math.hypot(dx, dz) || 1; TX[i] = dx / l; TZ[i] = dz / l; }
     Object.assign(this, { PX, PZ, TX, TZ });
     this._buildGrid();
-    for (const st of this.stations) st.s = this.nearestS(st.p[0], st.p[1], true);
+    if (this.exact) { // monotoon langs het tracé (spiraaltunnels: het spoor kruist zichzelf, dus geen globale 'dichtstbijzijnde')
+      let sp = 0; this.waypointS = wps.map((w, i) => { sp = this.nearestSWin(pts[i][0], pts[i][1], sp - 20, sp + 400); return { w, s: sp }; });
+      for (const { w, s } of this.waypointS) if (w.station) this.stationById[w.station].s = s;
+    } else {
+      for (const st of this.stations) st.s = this.nearestS(st.p[0], st.p[1], true);
+      this.waypointS = wps.map((w, i) => ({ w, s: this.nearestS(pts[i][0], pts[i][1], true) }));
+    }
     this.stations.sort((a, b) => a.s - b.s);
-    this.waypointS = wps.map((w, i) => ({ w, s: this.nearestS(pts[i][0], pts[i][1], true) }));
     // rivieren
     this.rivers = (data.rivers || []).map(r => ({ ...r, P: r.points.map(([la, lo]) => this.project(la, lo)) }));
     this.crossings = [];
@@ -94,6 +122,10 @@ export class Route {
     keys.sort((a, b) => a[0] - b[0]);
     const raw = new Float32Array(N); let k = 0;
     for (let i = 0; i < N; i++) { const s = i * DS; while (k < keys.length - 2 && keys[k + 1][0] < s) k++; const a = keys[k], b = keys[Math.min(k + 1, keys.length - 1)]; raw[i] = b[0] === a[0] ? a[1] : lerp(a[1], b[1], clamp((s - a[0]) / (b[0] - a[0]), 0, 1)); }
+    if (this.exact) { // profiel komt al gladgemaakt uit DEM (tools/routegen); alleen kleine stapjes wegwerken
+      let a = raw; const pre = new Float64Array(N + 1); for (let i = 0; i < N; i++) pre[i + 1] = pre[i] + a[i]; const W = 15, out = new Float32Array(N); for (let i = 0; i < N; i++) { const lo = Math.max(0, i - W), hi = Math.min(N, i + W + 1); out[i] = (pre[hi] - pre[lo]) / (hi - lo); }
+      this.PY = out; return;
+    }
     // bruggen: spoor boven het water houden
     for (const c of this.crossings) {
       const need = c.level + (c.width > 100 ? 10 : 6), half = c.width / 2 + 30;

@@ -1,0 +1,38 @@
+<!DOCTYPE html><html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RailWorld Control Center</title>
+<style>:root{--bg:#0b1118;--panel:#121b26;--line:#243446;--fg:#e6eef6;--mut:#8ea3b8;--ok:#3ccf7a;--warn:#f0b400;--bad:#ff4d5e}
+body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.45 system-ui,sans-serif}main{max-width:1100px;margin:0 auto;padding:16px}h1{font-size:22px;margin:4px 0 14px}h2{font-size:15px;margin:0 0 8px;color:var(--mut);text-transform:uppercase;letter-spacing:.06em}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px}.big{font-size:24px;font-weight:600}.mut{color:var(--mut)}
+table{width:100%;border-collapse:collapse}td,th{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{color:var(--mut);font-weight:500}.st{padding:2px 8px;border-radius:8px;font-size:12px}.playable{background:#173a26;color:var(--ok)}.imported{background:#3a3217;color:var(--warn)}.missing{background:#3a1720;color:var(--bad)}
+section{margin-top:16px}.bar{height:6px;background:var(--line);border-radius:4px;overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;background:var(--ok)}button,select{background:#1c2a3a;color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:6px 10px}pre{white-space:pre-wrap;background:#081018;padding:8px;border-radius:8px;max-height:220px;overflow:auto;font-size:12px}
+.wrap{overflow-x:auto}</style></head><body><main>
+<h1>RailWorld Europe · Control Center</h1><div id="err" class="mut"></div>
+<section><h2>Server</h2><div class="grid" id="sys"></div></section>
+<section><h2>Regio's</h2><div class="card wrap"><table id="cc"></table></div></section>
+<section><h2>Speelbare routes</h2><div class="card wrap"><table id="routes"></table></div></section>
+<section><h2>Importtaken</h2><div class="card"><p class="mut">Hergenereert een route uit het lokale netwerk (data/world/network) en DEM-tegels. Ontbrekende DEM-tegels worden gedownload (internet nodig).</p>
+<select id="jobRoute"></select> <button id="jobGo">Route genereren</button> <span id="jobMsg" class="mut"></span><div id="jobs"></div></div></section>
+<p class="mut">Bronnen: OpenStreetMap-bijdragers via Overture Maps (ODbL) · hoogtes: AWS Terrain Tiles (Terrarium). <a style="color:#7fb4ff" href="/">Naar het spel →</a></p>
+</main><script>
+const $ = s => document.querySelector(s), esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const j = async (u, o) => { const r = await fetch(u, o); const b = await r.json().catch(() => ({})); if (!r.ok) throw new Error(b.error || r.status); return b; };
+const card = (t, v, sub, pct) => `<div class="card"><div class="mut">${t}</div><div class="big">${v}</div><div class="mut">${sub || ''}</div>${pct != null ? `<div class="bar"><i style="width:${Math.min(100, pct)}%"></i></div>` : ''}</div>`;
+async function tick() {
+  try { const s = await j('/api/status'); $('#err').textContent = '';
+    $('#sys').innerHTML = card('CPU', s.cpu.loadPct + ' %', s.cpu.cores + ' kernen · load ' + s.cpu.loadavg.join(' / '), s.cpu.loadPct)
+      + card('RAM', Math.round((s.ram.totalMB - s.ram.freeMB) / 1024 * 10) / 10 + ' / ' + Math.round(s.ram.totalMB / 1024 * 10) / 10 + ' GB', 'server ' + s.ram.serverRssMB + ' MB', (1 - s.ram.freeMB / s.ram.totalMB) * 100)
+      + card('Opslag', s.disk ? s.disk.freeGB + ' GB vrij' : '—', s.disk ? 'van ' + s.disk.totalGB + ' GB' : 'niet beschikbaar', s.disk ? (1 - s.disk.freeGB / s.disk.totalGB) * 100 : null)
+      + card('Wereldgegevens', s.data.worldMB + ' MB', 'routes ' + s.data.routesMB + ' MB · DEM-cache ' + s.data.demCacheMB + ' MB')
+      + card('HTTP', s.http.requests + ' verzoeken', (s.http.bytes / 1048576).toFixed(1) + ' MB verzonden · ' + s.http.errors + ' fouten · ' + s.http.notFound + ' × 404')
+      + card('Uptime', Math.floor(s.uptimeS / 60) + ' min', s.node + ' · ' + s.platform);
+    const jb = await j('/api/jobs'); $('#jobs').innerHTML = jb.slice().reverse().map(x => `<p><b>#${x.id} ${esc(x.type)} ${esc(x.arg)}</b> · <span class="st ${x.state === 'done' ? 'playable' : x.state === 'running' ? 'imported' : 'missing'}">${esc(x.state)}</span> <span class="mut">${esc(x.started)}</span></p><pre>${esc(x.log.join('\n'))}</pre>`).join('') || '<p class="mut">Nog geen taken.</p>';
+  } catch (e) { $('#err').textContent = 'Server niet bereikbaar: ' + e.message; }
+}
+async function loadRegions() {
+  const r = await j('/api/regions');
+  $('#cc').innerHTML = '<tr><th>Land</th><th>Status</th><th>Geïmporteerd spoor (OSM, km)</th><th>Netwerkbestand</th><th>Speelbare routes</th></tr>' + r.countries.map(c => `<tr><td><b>${c.cc}</b></td><td><span class="st ${c.status}">${{ playable: 'speelbaar', imported: 'geïmporteerd', missing: 'ontbreekt' }[c.status]}</span></td><td>${c.importedKm.toLocaleString('nl')}</td><td>${c.networkMB} MB</td><td>${c.playableRoutes.join(', ') || '—'}</td></tr>`).join('');
+  $('#routes').innerHTML = '<tr><th>Route</th><th>km</th><th>Stations</th><th>Tunnels</th><th>Bruggen</th><th>Hoogte</th><th>Beveiliging</th></tr>' + r.routes.map(x => `<tr><td>${esc(x.name)}</td><td>${x.km}</td><td>${x.stations}</td><td>${x.tunnels}</td><td>${x.bridges}</td><td>${x.minElev}–${x.maxElev} m</td><td>${esc(x.protection || '')}</td></tr>`).join('');
+  $('#jobRoute').innerHTML = r.routes.map(x => `<option value="${esc(x.id)}">${esc(x.id)}</option>`).join('');
+}
+$('#jobGo').onclick = async () => { $('#jobMsg').textContent = ''; try { const r = await j('/api/jobs', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ type: 'routegen', id: $('#jobRoute').value }) }); $('#jobMsg').textContent = 'Taak #' + r.id + ' gestart'; tick(); } catch (e) { $('#jobMsg').textContent = 'Fout: ' + e.message; } };
+loadRegions().catch(e => $('#err').textContent = e.message); tick(); setInterval(tick, 3000);
+</script></body></html>

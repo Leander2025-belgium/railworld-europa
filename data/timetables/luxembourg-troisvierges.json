@@ -1,0 +1,154 @@
+{
+ "routeId": "luxembourg-troisvierges",
+ "note": "Gegenereerde dienstregeling naar het patroon van het werkelijke aanbod (geen officiële dienstregeling).",
+ "lines": [
+  {
+   "id": "RE10",
+   "product": "RE",
+   "label": "RE 10",
+   "trains": [
+    "cfl_kiss",
+    "cfl_coradia"
+   ],
+   "every": 60,
+   "dwell": 60,
+   "freight": false,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "05:48",
+     "last": "21:48",
+     "stops": [
+      "luxembourg-gare-centrale",
+      "ettelbruck",
+      "clervaux",
+      "troisvierges"
+     ],
+     "origin": "Luxembourg",
+     "dest": "Liers",
+     "num": 3201
+    },
+    {
+     "dir": -1,
+     "first": "05:48",
+     "last": "21:48",
+     "stops": [
+      "troisvierges",
+      "clervaux",
+      "ettelbruck",
+      "luxembourg-gare-centrale"
+     ],
+     "origin": "Liers",
+     "dest": "Luxembourg",
+     "num": 3202
+    }
+   ]
+  },
+  {
+   "id": "RB10",
+   "product": "RB",
+   "label": "RB 10",
+   "trains": [
+    "cfl_coradia"
+   ],
+   "every": 60,
+   "dwell": 40,
+   "freight": false,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "06:15",
+     "last": "20:15",
+     "stops": [
+      "luxembourg-gare-centrale",
+      "pfaffenthal-kirchberg",
+      "dommeldange",
+      "heisdorf",
+      "lorentzweiler",
+      "lintgen",
+      "mersch",
+      "cruchten",
+      "colmar-berg",
+      "schieren",
+      "ettelbruck",
+      "michelau",
+      "goebelsmuhle",
+      "kautenbach",
+      "wilwerwiltz",
+      "drauffelt",
+      "clervaux",
+      "troisvierges"
+     ],
+     "origin": "Luxembourg Gare Centrale",
+     "dest": "Troisvierges",
+     "num": 3301
+    },
+    {
+     "dir": -1,
+     "first": "06:15",
+     "last": "20:15",
+     "stops": [
+      "troisvierges",
+      "clervaux",
+      "drauffelt",
+      "wilwerwiltz",
+      "kautenbach",
+      "goebelsmuhle",
+      "michelau",
+      "ettelbruck",
+      "schieren",
+      "colmar-berg",
+      "cruchten",
+      "mersch",
+      "lintgen",
+      "lorentzweiler",
+      "heisdorf",
+      "dommeldange",
+      "pfaffenthal-kirchberg",
+      "luxembourg-gare-centrale"
+     ],
+     "origin": "Troisvierges",
+     "dest": "Luxembourg Gare Centrale",
+     "num": 3302
+    }
+   ]
+  },
+  {
+   "id": "GZ",
+   "product": "GZ",
+   "label": "CFL cargo",
+   "trains": [
+    "br185"
+   ],
+   "every": 180,
+   "dwell": 60,
+   "freight": true,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "06:30",
+     "last": "19:30",
+     "stops": [
+      "luxembourg-gare-centrale",
+      "troisvierges"
+     ],
+     "origin": "Luxembourg Gare Centrale",
+     "dest": "Troisvierges",
+     "num": 47001
+    },
+    {
+     "dir": -1,
+     "first": "06:30",
+     "last": "19:30",
+     "stops": [
+      "troisvierges",
+      "luxembourg-gare-centrale"
+     ],
+     "origin": "Troisvierges",
+     "dest": "Luxembourg Gare Centrale",
+     "num": 47002
+    }
+   ]
+  }
+ ]
+}

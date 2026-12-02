@@ -1,0 +1,804 @@
+{
+ "id": "hamburg-hannover",
+ "name": "Hamburg – Lüneburg – Uelzen – Celle – Hannover",
+ "kbs": "KBS 110",
+ "refLat": 52.95,
+ "refLon": 10.1,
+ "note": "Tracé benaderd uit echte stations- en plaatscoördinaten (geen OSM-import). Hoogtes zijn benaderingen van het werkelijke profiel.",
+ "waypoints": [
+  {
+   "station": "hamburg-hbf"
+  },
+  {
+   "lat": 53.5465,
+   "lon": 10.0125
+  },
+  {
+   "lat": 53.5395,
+   "lon": 10.0215,
+   "name": "Oberhafen"
+  },
+  {
+   "lat": 53.53,
+   "lon": 10.0245,
+   "name": "Norderelbbrücken",
+   "elev": 11
+  },
+  {
+   "lat": 53.51,
+   "lon": 10.015,
+   "elev": 8
+  },
+  {
+   "station": "wilhelmsburg"
+  },
+  {
+   "lat": 53.478,
+   "lon": 9.9995,
+   "name": "Süderelbbrücken",
+   "elev": 11
+  },
+  {
+   "station": "hamburg-harburg"
+  },
+  {
+   "lat": 53.4405,
+   "lon": 10.0115,
+   "elev": 7
+  },
+  {
+   "lat": 53.426,
+   "lon": 10.038,
+   "name": "Meckelfeld",
+   "elev": 6
+  },
+  {
+   "lat": 53.406,
+   "lon": 10.073,
+   "name": "Maschen",
+   "elev": 7
+  },
+  {
+   "station": "stelle"
+  },
+  {
+   "lat": 53.37,
+   "lon": 10.168,
+   "name": "Ashausen",
+   "elev": 9
+  },
+  {
+   "station": "winsen"
+  },
+  {
+   "lat": 53.336,
+   "lon": 10.258,
+   "elev": 10
+  },
+  {
+   "lat": 53.312,
+   "lon": 10.309,
+   "name": "Radbruch",
+   "elev": 12
+  },
+  {
+   "lat": 53.288,
+   "lon": 10.364,
+   "name": "Bardowick",
+   "elev": 13
+  },
+  {
+   "station": "lueneburg"
+  },
+  {
+   "lat": 53.214,
+   "lon": 10.436,
+   "name": "Deutsch Evern",
+   "elev": 30
+  },
+  {
+   "lat": 53.172,
+   "lon": 10.462,
+   "elev": 38
+  },
+  {
+   "station": "bienenbuettel"
+  },
+  {
+   "lat": 53.107,
+   "lon": 10.544,
+   "elev": 38
+  },
+  {
+   "station": "bad-bevensen"
+  },
+  {
+   "lat": 53.032,
+   "lon": 10.584,
+   "elev": 42
+  },
+  {
+   "station": "uelzen"
+  },
+  {
+   "lat": 52.933,
+   "lon": 10.505,
+   "elev": 55
+  },
+  {
+   "station": "suderburg"
+  },
+  {
+   "lat": 52.866,
+   "lon": 10.372,
+   "elev": 92
+  },
+  {
+   "station": "unterluess"
+  },
+  {
+   "lat": 52.782,
+   "lon": 10.261,
+   "elev": 90
+  },
+  {
+   "station": "eschede"
+  },
+  {
+   "lat": 52.682,
+   "lon": 10.156,
+   "elev": 50
+  },
+  {
+   "station": "celle"
+  },
+  {
+   "lat": 52.585,
+   "lon": 10.017,
+   "elev": 44
+  },
+  {
+   "lat": 52.537,
+   "lon": 9.948,
+   "name": "Ehlershausen",
+   "elev": 48
+  },
+  {
+   "station": "grossburgwedel"
+  },
+  {
+   "station": "isernhagen"
+  },
+  {
+   "lat": 52.406,
+   "lon": 9.772,
+   "elev": 56
+  },
+  {
+   "station": "hannover-hbf"
+  }
+ ],
+ "stations": [
+  {
+   "id": "hamburg-hbf",
+   "name": "Hamburg Hbf",
+   "short": "Hamburg",
+   "lat": 53.553,
+   "lon": 10.0067,
+   "elev": 9,
+   "cat": 3,
+   "layout": "hbf",
+   "style": "hamburg",
+   "platformLen": 420,
+   "town": "city",
+   "trackNumbers": {
+    "1": [
+     7,
+     8,
+     5,
+     6
+    ],
+    "-1": [
+     11,
+     12,
+     13,
+     14
+    ]
+   },
+   "buildingSide": -1
+  },
+  {
+   "id": "hamburg-harburg",
+   "name": "Hamburg-Harburg",
+   "short": "Harburg",
+   "lat": 53.456,
+   "lon": 9.9915,
+   "elev": 7,
+   "cat": 2,
+   "layout": "loop",
+   "style": "harburg",
+   "platformLen": 420,
+   "town": "town",
+   "trackNumbers": {
+    "1": [
+     2,
+     1
+    ],
+    "-1": [
+     3,
+     4
+    ]
+   },
+   "buildingSide": 1
+  },
+  {
+   "id": "winsen",
+   "name": "Winsen (Luhe)",
+   "short": "Winsen",
+   "lat": 53.3576,
+   "lon": 10.2105,
+   "elev": 10,
+   "cat": 1,
+   "layout": "simple",
+   "style": "winsen",
+   "platformLen": 320,
+   "town": "small",
+   "trackNumbers": {
+    "1": [
+     1
+    ],
+    "-1": [
+     2
+    ]
+   },
+   "buildingSide": -1
+  },
+  {
+   "id": "lueneburg",
+   "name": "Lüneburg",
+   "short": "Lüneburg",
+   "lat": 53.2497,
+   "lon": 10.4194,
+   "elev": 18,
+   "cat": 2,
+   "layout": "loop",
+   "style": "lueneburg",
+   "platformLen": 420,
+   "town": "town",
+   "trackNumbers": {
+    "1": [
+     1,
+     2
+    ],
+    "-1": [
+     3,
+     4
+    ]
+   },
+   "buildingSide": -1
+  },
+  {
+   "id": "uelzen",
+   "name": "Uelzen",
+   "short": "Uelzen",
+   "lat": 52.9675,
+   "lon": 10.5562,
+   "elev": 37,
+   "cat": 2,
+   "layout": "loop",
+   "style": "uelzen",
+   "platformLen": 420,
+   "town": "town",
+   "trackNumbers": {
+    "1": [
+     102,
+     101
+    ],
+    "-1": [
+     103,
+     104
+    ]
+   },
+   "buildingSide": -1
+  },
+  {
+   "id": "celle",
+   "name": "Celle",
+   "short": "Celle",
+   "lat": 52.621,
+   "lon": 10.0617,
+   "elev": 40,
+   "cat": 2,
+   "layout": "loop",
+   "style": "celle",
+   "platformLen": 420,
+   "town": "town",
+   "trackNumbers": {
+    "1": [
+     4,
+     5
+    ],
+    "-1": [
+     3,
+     2
+    ]
+   },
+   "buildingSide": 1
+  },
+  {
+   "id": "hannover-hbf",
+   "name": "Hannover Hbf",
+   "short": "Hannover",
+   "lat": 52.3768,
+   "lon": 9.741,
+   "elev": 56,
+   "cat": 3,
+   "layout": "hbf",
+   "style": "hannover",
+   "platformLen": 420,
+   "town": "city",
+   "trackNumbers": {
+    "1": [
+     9,
+     10,
+     11,
+     12
+    ],
+    "-1": [
+     4,
+     3,
+     2,
+     1
+    ]
+   },
+   "buildingSide": 1
+  },
+  {
+   "id": "wilhelmsburg",
+   "name": "Hamburg-Wilhelmsburg",
+   "short": "Wilhelmsburg",
+   "lat": 53.4985,
+   "lon": 10.007,
+   "elev": 6,
+   "cat": 1,
+   "layout": "simple",
+   "style": "halt",
+   "platformLen": 220,
+   "town": "small",
+   "trackNumbers": {
+    "1": [
+     1
+    ],
+    "-1": [
+     2
+    ]
+   },
+   "buildingSide": 1
+  },
+  {
+   "id": "stelle",
+   "name": "Stelle",
+   "short": "Stelle",
+   "lat": 53.388,
+   "lon": 10.116,
+   "elev": 9,
+   "cat": 1,
+   "layout": "simple",
+   "style": "halt",
+   "platformLen": 220,
+   "town": "small",
+   "trackNumbers": {
+    "1": [
+     1
+    ],
+    "-1": [
+     2
+    ]
+   },
+   "buildingSide": 1
+  },
+  {
+   "id": "bienenbuettel",
+   "name": "Bienenbüttel",
+   "short": "Bienenbüttel",
+   "lat": 53.142,
+   "lon": 10.495,
+   "elev": 34,
+   "cat": 1,
+   "layout": "simple",
+   "style": "halt",
+   "platformLen": 220,
+   "town": "small",
+   "trackNumbers": {
+    "1": [
+     1
+    ],
+    "-1": [
+     2
+    ]
+   },
+   "buildingSide": 1
+  },
+  {
+   "id": "bad-bevensen",
+   "name": "Bad Bevensen",
+   "short": "Bad Bevensen",
+   "lat": 53.078,
+   "lon": 10.579,
+   "elev": 40,
+   "cat": 1,
+   "layout": "simple",
+   "style": "halt",
+   "platformLen": 220,
+   "town": "small",
+   "trackNumbers": {
+    "1": [
+     1
+    ],
+    "-1": [
+     2
+    ]
+   },
+   "buildingSide": 1
+  },
+  {
+   "id": "suderburg",
+   "name": "Suderburg",
+   "short": "Suderburg",
+   "lat": 52.901,
+   "lon": 10.446,
+   "elev": 72,
+   "cat": 1,
+   "layout": "simple",
+   "style": "halt",
+   "platformLen": 220,
+   "town": "small",
+   "trackNumbers": {
+    "1": [
+     1
+    ],
+    "-1": [
+     2
+    ]
+   },
+   "buildingSide": 1
+  },
+  {
+   "id": "unterluess",
+   "name": "Unterlüß",
+   "short": "Unterlüß",
+   "lat": 52.835,
+   "lon": 10.296,
+   "elev": 108,
+   "cat": 1,
+   "layout": "simple",
+   "style": "halt",
+   "platformLen": 220,
+   "town": "small",
+   "trackNumbers": {
+    "1": [
+     1
+    ],
+    "-1": [
+     2
+    ]
+   },
+   "buildingSide": 1
+  },
+  {
+   "id": "eschede",
+   "name": "Eschede",
+   "short": "Eschede",
+   "lat": 52.736,
+   "lon": 10.238,
+   "elev": 68,
+   "cat": 1,
+   "layout": "simple",
+   "style": "halt",
+   "platformLen": 220,
+   "town": "small",
+   "trackNumbers": {
+    "1": [
+     1
+    ],
+    "-1": [
+     2
+    ]
+   },
+   "buildingSide": 1
+  },
+  {
+   "id": "grossburgwedel",
+   "name": "Großburgwedel",
+   "short": "Großburgwedel",
+   "lat": 52.494,
+   "lon": 9.865,
+   "elev": 50,
+   "cat": 1,
+   "layout": "simple",
+   "style": "halt",
+   "platformLen": 220,
+   "town": "small",
+   "trackNumbers": {
+    "1": [
+     1
+    ],
+    "-1": [
+     2
+    ]
+   },
+   "buildingSide": 1
+  },
+  {
+   "id": "isernhagen",
+   "name": "Isernhagen",
+   "short": "Isernhagen",
+   "lat": 52.446,
+   "lon": 9.816,
+   "elev": 54,
+   "cat": 1,
+   "layout": "simple",
+   "style": "halt",
+   "platformLen": 220,
+   "town": "small",
+   "trackNumbers": {
+    "1": [
+     1
+    ],
+    "-1": [
+     2
+    ]
+   },
+   "buildingSide": 1
+  }
+ ],
+ "speedProfile": [
+  {
+   "from": "hamburg-hbf",
+   "to": "hamburg-harburg",
+   "kmh": 120,
+   "lzb": 0
+  },
+  {
+   "from": "hamburg-harburg",
+   "to": "winsen",
+   "kmh": 160,
+   "lzb": 200
+  },
+  {
+   "from": "winsen",
+   "to": "lueneburg",
+   "kmh": 160,
+   "lzb": 200
+  },
+  {
+   "from": "lueneburg",
+   "to": "uelzen",
+   "kmh": 160,
+   "lzb": 200
+  },
+  {
+   "from": "uelzen",
+   "to": "celle",
+   "kmh": 160,
+   "lzb": 200
+  },
+  {
+   "from": "celle",
+   "to": "hannover-hbf",
+   "kmh": 160,
+   "lzb": 0
+  }
+ ],
+ "rivers": [
+  {
+   "name": "Norderelbe",
+   "width": 320,
+   "level": 1,
+   "points": [
+    [
+     53.548,
+     9.94
+    ],
+    [
+     53.541,
+     9.985
+    ],
+    [
+     53.533,
+     10.024
+    ],
+    [
+     53.526,
+     10.06
+    ],
+    [
+     53.515,
+     10.11
+    ]
+   ]
+  },
+  {
+   "name": "Süderelbe",
+   "width": 240,
+   "level": 1,
+   "points": [
+    [
+     53.492,
+     9.92
+    ],
+    [
+     53.482,
+     9.965
+    ],
+    [
+     53.478,
+     9.999
+    ],
+    [
+     53.474,
+     10.04
+    ],
+    [
+     53.462,
+     10.09
+    ]
+   ]
+  },
+  {
+   "name": "Luhe",
+   "width": 18,
+   "level": 6,
+   "points": [
+    [
+     53.41,
+     10.17
+    ],
+    [
+     53.385,
+     10.165
+    ],
+    [
+     53.365,
+     10.178
+    ],
+    [
+     53.33,
+     10.19
+    ]
+   ]
+  },
+  {
+   "name": "Ilmenau",
+   "width": 25,
+   "level": 12,
+   "points": [
+    [
+     53.33,
+     10.34
+    ],
+    [
+     53.295,
+     10.385
+    ],
+    [
+     53.27,
+     10.4
+    ],
+    [
+     53.22,
+     10.4
+    ]
+   ]
+  },
+  {
+   "name": "Elbe-Seitenkanal",
+   "width": 55,
+   "level": 36,
+   "points": [
+    [
+     53.07,
+     10.5
+    ],
+    [
+     53.04,
+     10.545
+    ],
+    [
+     53.012,
+     10.6
+    ],
+    [
+     52.99,
+     10.66
+    ]
+   ]
+  },
+  {
+   "name": "Aller",
+   "width": 45,
+   "level": 33,
+   "points": [
+    [
+     52.665,
+     9.95
+    ],
+    [
+     52.648,
+     10.03
+    ],
+    [
+     52.64,
+     10.09
+    ],
+    [
+     52.628,
+     10.16
+    ]
+   ]
+  }
+ ],
+ "yards": [
+  {
+   "id": "maschen",
+   "name": "Rangierbahnhof Maschen",
+   "nearLat": 53.406,
+   "nearLon": 10.073,
+   "side": -1,
+   "length": 3600,
+   "tracks": 22,
+   "kind": "yard"
+  },
+  {
+   "id": "harburg-terminal",
+   "name": "Containerterminal Harburg",
+   "nearLat": 53.443,
+   "nearLon": 10.005,
+   "side": 1,
+   "length": 900,
+   "tracks": 6,
+   "kind": "terminal"
+  },
+  {
+   "id": "bw-hannover",
+   "name": "Betriebswerk Hannover",
+   "nearLat": 52.406,
+   "nearLon": 9.772,
+   "side": 1,
+   "length": 700,
+   "tracks": 7,
+   "kind": "depot"
+  },
+  {
+   "id": "bw-uelzen",
+   "name": "Abstellanlage Uelzen",
+   "nearLat": 52.933,
+   "nearLon": 10.505,
+   "side": 1,
+   "length": 500,
+   "tracks": 5,
+   "kind": "depot"
+  }
+ ],
+ "levelCrossings": [
+  {
+   "lat": 53.312,
+   "lon": 10.309,
+   "name": "Radbruch"
+  },
+  {
+   "lat": 52.866,
+   "lon": 10.372,
+   "name": "Suderburg-Süd"
+  }
+ ],
+ "villages": [
+  "Meckelfeld",
+  "Maschen",
+  "Ashausen",
+  "Radbruch",
+  "Bardowick",
+  "Deutsch Evern",
+  "Ehlershausen"
+ ]
+}

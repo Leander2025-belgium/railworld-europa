@@ -49,7 +49,11 @@ export function targetsAhead(ctx, t, range = 7000) {
 // AI-hendel: geeft {power, brake} (0..1)
 export function aiControl(ctx, t, opts = {}) {
   const ph = t.phys, v = Math.max(0, ph.v * 1), spec = t.spec.phys;
-  const bPlan = Math.min(0.55, spec.serviceDecel * 0.6) * (ctx.adhesion < 0.8 ? 0.75 : 1);
+  if (ph.v < -0.05) return { power: 0, brake: 1 }; // terugrollen voorkomen (bv. vastgelopen op een helling)
+  // werkelijk haalbare vertraging: remkracht is gedimensioneerd op de leeg-massa; beladen massa en afdalende helling verminderen ze
+  const down = 9.81 * Math.max(0, -(t.gradeNow || 0)), mRatio = ph.mass > 0 ? Math.min(1, spec.massT * 1000 / ph.mass) : 1;
+  const effDec = Math.max(0.15, spec.serviceDecel * mRatio - down);
+  const bPlan = Math.max(0.12, Math.min(0.55, spec.serviceDecel * 0.6 * mRatio) - down) * (ctx.adhesion < 0.8 ? 0.75 : 1);
   const vl = Math.max(0, (opts.vCap ?? currentLimit(ctx, t)) / 3.6 - 0.6);
   const lag = ({ ep: 0.8, P: 2.2, G: 9, R: 2 })[spec.brakeSystem || 'P'] * (ph.c < 0.5 ? 1 : 0.4); // remopbouwtijd
   let target = vl, areq = 0;
@@ -68,7 +72,7 @@ export function aiControl(ctx, t, opts = {}) {
     const stop = targetsAhead(ctx, t, 400).filter(g => g.v === 0).sort((a, b) => a.dist - b.dist)[0];
     if (stop && stop.dist > 2.5) target = Math.max(target, 1.2); else if (stop && stop.dist > 0.6) target = Math.max(target, 0.45);
   }
-  if (v > target + 0.25) return { power: 0, brake: clamp(Math.max(areq, (v - target) * 0.5) / spec.serviceDecel * 1.15, 0.05, 1) };
+  if (v > target + 0.25) return { power: 0, brake: clamp(Math.max(areq, (v - target) * 0.5) / effDec * 1.15, 0.05, 1) };
   if (v < target - 0.35) return { power: clamp((target - v) * 0.4 + 0.15, 0.05, 1), brake: 0 };
   const res = (spec.davis[0] + spec.davis[1] * v * 3.6 + spec.davis[2] * (v * 3.6) ** 2) * 1000 + ph.mass * 9.81 * (t.gradeNow || 0);
   const avail = ph.tracMax(ph.v) || 1; return { power: clamp(res / avail, 0, 1), brake: res < 0 ? clamp(-res / (ph.mass * spec.serviceDecel), 0, 0.4) : 0 };

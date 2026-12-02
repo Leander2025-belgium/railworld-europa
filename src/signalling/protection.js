@@ -67,3 +67,49 @@ export class SIFA {
   }
   release(v) { if (this.state === 'brake' && Math.abs(v) < 0.1) { this.state = 'ok'; this.t = 0; } }
 }
+
+// ---------------- Nationale systemen (v3, vereenvoudigd) ----------------
+// Keuze per land (route.countryAt) en spoorwijdte. DE/AT gebruiken PZB/LZB hierboven.
+export const ATP_BY_COUNTRY = { DE: 'PZB', AT: 'PZB', BE: 'TBL1+', NL: 'ATB-EG', LU: 'ETCS', DK: 'ATC', CH: 'ZUB', FR: 'KVB' };
+export function atpFor(cc, narrow) { if (cc === 'CH' && narrow) return 'ZSI 127'; return ATP_BY_COUNTRY[cc] || 'PZB'; }
+const ATB_CODES = [40, 60, 80, 130, 140];
+export class NationalATP {
+  constructor(sys) { this.sys = sys; this.reset(); }
+  reset() { Object.assign(this, { emergency: false, reason: '', waitAck: false, ackDeadline: 0, warn: false, warnT: 0, vPerm: Infinity, code: null, service: false, cautionDist: null, lampT: 0 }); }
+  get continuous() { return this.sys === 'ETCS' || this.sys === 'ATC' || this.sys === 'ZSI 127' || this.sys === 'KVB'; }
+  trip(r) { if (!this.emergency) { this.emergency = true; this.reason = this.sys + ': ' + r; } }
+  // baken/magneet aan een sein: 1000 = voorsein op 'verwachten stop', 500 = 250 m voor rood sein, 2000 = rood sein
+  magnet(hz, active, st, befehl) {
+    if (!active) return; const vk = Math.abs(st.v) * 3.6;
+    if (this.sys === 'TBL1+') {
+      if (hz === 1000) { this.waitAck = true; this.ackDeadline = 3; this.cautionDist = 0; }
+      if (hz === 500 && vk > 40) this.trip(`snelheid ${Math.round(vk)} > 40 km/h vóór rood sein`);
+      if (hz === 2000 && !(befehl && vk <= 40)) this.trip('rood sein gepasseerd');
+    } else if (this.sys === 'ATB-EG') { if (hz === 2000 && vk > 40 && !befehl) this.trip('ATB-Vv: rood sein gepasseerd boven 40 km/h'); }
+    else if (this.sys === 'ZUB' && hz === 2000 && !befehl) this.trip('Signum/ZUB: Halt überfahren');
+    else if (this.continuous && hz === 2000 && !befehl) this.trip('rood sein / End of Authority gepasseerd');
+  }
+  ack() { if (this.waitAck) { this.waitAck = false; return true; } if (this.warn) { this.warnT = -99; return true; } return false; }
+  release(v) { if (this.emergency && Math.abs(v) < 0.1) { this.emergency = false; this.reason = ''; return true; } return false; }
+  // lim = actuele lijnsnelheid, targets = [{dist, v}] (snelheidsdalingen en rode seinen)
+  step(dt, st, lim, targets, auto) {
+    const vk = Math.abs(st.v) * 3.6; this.lampT += dt; this.service = false;
+    if (this.waitAck) { if (auto) this.waitAck = false; else if ((this.ackDeadline -= dt) <= 0) { this.waitAck = false; this.trip('gele bevestiging niet gegeven'); } }
+    if (this.sys === 'ATB-EG') { // continue snelheidscode; bel bij overschrijding, remmen binnen 2 s of noodrem
+      let c = ATB_CODES.find(x => x >= lim) ?? Infinity; for (const t of targets) if (t.dist < 1200) c = Math.min(c, ATB_CODES.find(x => x >= t.v) ?? 40);
+      this.code = c; this.vPerm = c;
+      if (vk > c + 3) { if (!this.warn) { this.warn = true; this.warnT = 0; } this.warnT += dt; if (this.warnT > 2 && !(st.ctl.brake > 0.3) && !auto) this.trip(`snelheidscode ${c} overschreden`); if (auto) this.service = true; }
+      else this.warn = false;
+      return;
+    }
+    if (this.continuous) { // remcurve zoals ETCS/ATC: vPerm uit doelen, eerst bedrijfsremming, daarna noodrem
+      const b = this.sys === 'ZSI 127' ? 0.45 : 0.55; let vp = lim;
+      for (const t of targets) vp = Math.min(vp, Math.sqrt(Math.max(0, (t.v / 3.6) ** 2 + 2 * b * Math.max(0, t.dist - 25))) * 3.6);
+      this.vPerm = vp; this.warn = vk > vp + 2; this.service = vk > vp + 5; if (vk > vp + 12) this.trip(`remcurve overschreden (${Math.round(vk)} > ${Math.round(vp)} km/h)`);
+      return;
+    }
+    if (this.cautionDist != null) { this.cautionDist += Math.abs(st.v) * dt; if (this.cautionDist > 1500) this.cautionDist = null; }
+    this.vPerm = Infinity; this.warn = false;
+  }
+  lamps() { const blink = Math.floor(this.lampT * 2) % 2 === 0; return { sys: this.sys, ack: this.waitAck && blink, warn: this.warn, service: this.service, emergency: this.emergency, code: this.code, vPerm: Number.isFinite(this.vPerm) ? Math.round(this.vPerm) : null }; }
+}

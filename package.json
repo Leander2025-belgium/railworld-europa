@@ -1,9 +1,22 @@
 {
-  "name": "treinsimulator-deutschland",
-  "version": "2.0.0",
+  "name": "railworld-europe",
+  "version": "3.0.0",
   "private": true,
   "type": "module",
-  "description": "Duitse spoorwegsimulator in de browser (Three.js, geen build-stap).",
-  "scripts": { "start": "node server.mjs 8080", "test": "node --import ./tests/three-loader.mjs --test tests/core.test.mjs", "test:e2e": "node tests/e2e/smoke.cjs" },
-  "license": "SEE LICENSES.md"
+  "description": "Europese spoorwegsimulator in de browser met echte OSM-geometrie en hoogtedata (Three.js, geen build-stap).",
+  "scripts": {
+    "start": "node server.mjs 8080",
+    "test": "node --import ./tests/three-loader.mjs --test tests/core.test.mjs tests/world.test.mjs tests/server.test.mjs",
+    "test:e2e": "node tests/e2e/smoke.cjs",
+    "import:rail": "python3 tools/import/overture_rail.py",
+    "import:stations": "python3 tools/import/overture_stations.py",
+    "build:network": "python3 tools/import/build_network.py",
+    "build:routes": "node tools/routegen/routegen.mjs",
+    "build:map": "node tools/routegen/mapdata.mjs",
+    "build:trains": "node tools/trains/add_v3_trains.mjs"
+  },
+  "license": "SEE LICENSES.md",
+  "engines": {
+    "node": ">=18"
+  }
 }

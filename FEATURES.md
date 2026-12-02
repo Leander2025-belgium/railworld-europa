@@ -4,7 +4,19 @@
 |---|---|---|
 | Modulaire architectuur, data-gedreven content | ✅ | `src/*`, `data/*` |
 | Offline spelen (lokale three.js, startscripts) | ✅ | `vendor/`, `start-*`, `server.mjs` |
-| Route Hamburg–Hannover op ware schaal (175 km), hoogteprofiel, bogen, bruggen | ✅ benaderd tracé | `world/routeCore.js` |
+| **v3:** 8 routes (1.007,8 km) met OSM-tracé, DEM-hoogtes (Terrarium z12), echte tunnel- en brugposities | ✅ | `data/routes/`, `tools/routegen/` |
+| **v3:** importpijplijn Overture/OSM → netwerkgraaf 8 landen (276.180 randen, 14.271 stations), landsgrenzen | ✅ | `tools/import/`, `data/world/` |
+| **v3:** randgebaseerde routering met afbuighoek-beperking (geen keren op wissels), multi-kandidaat-stations | ✅ | `world/network.js` |
+| **v3:** tunnelbuizen, portalen, tunnelverlichting en -verduistering, geen masten/bomen in tunnels | ✅ | `world/structures.js`, `gameplay/game.js` |
+| **v3:** bruggen: stenen boog / stalen vakwerk / betonligger met pijlers tot het maaiveld | ✅ procedureel type | `world/structures.js` |
+| **v3:** grensovergangen BE→DE, BE→NL, DE→AT met wissel van beveiligingssysteem + melding | ✅ | `routeCore.countryAt`, `gameplay/driver.js` |
+| **v3:** TBL1+, ATB-EG (+Vv), ETCS-, ATC-, ZSI 127-remcurve, ZUB/Signum (sein) | ✅ vereenvoudigd | `signalling/protection.js` |
+| **v3:** 23 nieuwe treinen (BE/NL/LU/DK/AT/CH), meterspoor-treinen met smalle wielstellen | ✅ procedureel, gedeelde vormfamilies | `data/trains.json`, `tools/trains/` |
+| **v3:** routekeuze in nieuwe-ritscherm, Europakaart (pannen/zoomen, echt net, status per land, klik = start) | ✅ | `ui/ui.js`, `data/world/map.json` |
+| **v3:** Deens (5e taal) | ✅ | `data/i18n/da.json` |
+| **v3:** lokale wereldserver + Control Center (CPU/RAM/opslag, regio's, importtaken), gzip, Docker | ✅ (Docker-image niet gebouwd in testomgeving) | `server.mjs`, `tools/control/`, `Dockerfile` |
+| **v3:** worker-watchdog: time-outs, retry met backoff, herstart, terugval naar hoofdthread | ✅ | `world/world.js` |
+| Route Hamburg–Hannover (v2-benadering) | vervangen door OSM-tracé; oude versie in `legacy/` | — |
 | Chunk-streaming, Web Worker voor terrein, floating origin, ver-terrein | ✅ | `world/world.js`, `terrainWorker.js`, `origin.js` |
 | PBR-materialen (procedureel), HDR/ACES, PMREM-omgevingsreflecties, schaduwen, MSAA, bloom, GTAO, kleurcorrectie | ✅ per profiel | `rendering/*` |
 | Grafische profielen Low/Medium/High/Ultra/Cinematic/Custom | ✅ | `core/settings.js` |
@@ -12,9 +24,9 @@
 | Ks-seinen, voorseinen, Zs 3, Zs 1, Lf 6/7, PZB-magneten | ✅ | idem + `signalling/` |
 | Interlocking: blokken, rijwegen, spoorbezetting, conflictvrij | ✅ | `signalling/interlocking.js` |
 | PZB 90, LZB, SIFA, AFB | ✅ (vereenvoudigd) | `signalling/protection.js`, `gameplay/driver.js` |
-| ETCS, H/V-, Sh-seinen | ❌ | — |
+| ETCS-DMI, Balise-telegrammen, H/V-, Sh-seinen, landspecifieke seinbeelden | ❌ (alle routes gebruiken Ks-seinen) | — |
 | 16 stations/haltes, unieke gebouwen, beloopbaar, winkels, automaten, borden, liften | ✅ | `stations/stations.js` |
-| 30 treinen, 17 vormfamilies, details, pantografen, deuren | ✅ procedureel | `trains/builder.js`, `shapes.js`, `view.js` |
+| 53 treinen, 17 vormfamilies, details, pantografen, deuren | ✅ procedureel | `trains/builder.js`, `shapes.js`, `view.js` |
 | Interieurs: 1e/2e klas, restaurant, bistro, dubbeldeks, toiletten, fiets/rolstoel, slaap/lig | ✅ | `trains/interior.js` |
 | Interactieve cabine met instrumenten, wissers, zonneklep, stoel, licht | ✅ | `trains/cab.js` |
 | Treinfysica (massa, vermogen, trekkracht, Davis, helling, boog, adhesie, slip, P/G/ep, ED, recuperatie, Mg, energie, comfort) | ✅ | `physics/trainPhysics.js` |
@@ -31,7 +43,7 @@
 | Carrière, examens, XP, salaris, statistieken, rapporten | ✅ | `ui/ui.js`, `main.js`, `data/career.json` |
 | Camera's: cabine, achtervolg, buiten, drone, spoor, perron, cinematisch, vrij, foto, te voet, zitplaats | ✅ | `gameplay/game.js` |
 | Opslag: auto + 3 slots, migratie | ✅ | `save/save.js` |
-| NL/DE/EN/FR | ✅ (cabinelabels NL) | `data/i18n/` |
+| NL/DE/EN/FR/DA | ✅ (cabinelabels NL; treinbeschrijvingen NL) | `data/i18n/` |
 | Gamepad + touch | ✅ (niet op echt toestel getest) | `core/input.js`, `ui/ui.js` |
 | Diagnosescherm | ✅ | F3 |
 | Multiplayer | voorbereid, niet speelbaar | `net/protocol.js` |

@@ -1,0 +1,1337 @@
+{
+ "routes": [
+  {
+   "id": "hamburg-hannover",
+   "name": "Hamburg – Lüneburg – Uelzen – Celle – Hannover",
+   "line": "KBS 110 · Strecke 1720",
+   "country": "DE",
+   "classes": [
+    "standard_gauge",
+    "unknown"
+   ],
+   "via": [
+    "Hamburg Hauptbahnhof",
+    "Hamburg-Harburg",
+    "Lüneburg",
+    "Uelzen",
+    "Celle",
+    "Hannover Hauptbahnhof"
+   ],
+   "stations": [
+    {
+     "id": "hamburg-hbf",
+     "name": "Hamburg Hbf",
+     "short": "Hamburg",
+     "cat": 3,
+     "layout": "hbf",
+     "style": "hamburg",
+     "platformLen": 420,
+     "town": "city",
+     "trackNumbers": {
+      "1": [
+       7,
+       8,
+       5,
+       6
+      ],
+      "-1": [
+       11,
+       12,
+       13,
+       14
+      ]
+     },
+     "buildingSide": -1,
+     "osm": "Hamburg Hauptbahnhof",
+     "lat": 53.553,
+     "lon": 10.0067
+    },
+    {
+     "id": "hamburg-harburg",
+     "name": "Hamburg-Harburg",
+     "short": "Harburg",
+     "cat": 2,
+     "layout": "loop",
+     "style": "harburg",
+     "platformLen": 420,
+     "town": "town",
+     "trackNumbers": {
+      "1": [
+       2,
+       1
+      ],
+      "-1": [
+       3,
+       4
+      ]
+     },
+     "buildingSide": 1,
+     "osm": "Hamburg-Harburg",
+     "lat": 53.456,
+     "lon": 9.9915
+    },
+    {
+     "id": "winsen",
+     "name": "Winsen (Luhe)",
+     "short": "Winsen",
+     "cat": 1,
+     "layout": "simple",
+     "style": "winsen",
+     "platformLen": 320,
+     "town": "small",
+     "trackNumbers": {
+      "1": [
+       1
+      ],
+      "-1": [
+       2
+      ]
+     },
+     "buildingSide": -1,
+     "osm": "Winsen (Luhe)",
+     "lat": 53.3576,
+     "lon": 10.2105
+    },
+    {
+     "id": "lueneburg",
+     "name": "Lüneburg",
+     "short": "Lüneburg",
+     "cat": 2,
+     "layout": "loop",
+     "style": "lueneburg",
+     "platformLen": 420,
+     "town": "town",
+     "trackNumbers": {
+      "1": [
+       1,
+       2
+      ],
+      "-1": [
+       3,
+       4
+      ]
+     },
+     "buildingSide": -1,
+     "osm": "Lüneburg",
+     "lat": 53.2497,
+     "lon": 10.4194
+    },
+    {
+     "id": "uelzen",
+     "name": "Uelzen",
+     "short": "Uelzen",
+     "cat": 2,
+     "layout": "loop",
+     "style": "uelzen",
+     "platformLen": 420,
+     "town": "town",
+     "trackNumbers": {
+      "1": [
+       102,
+       101
+      ],
+      "-1": [
+       103,
+       104
+      ]
+     },
+     "buildingSide": -1,
+     "osm": "Uelzen",
+     "lat": 52.9675,
+     "lon": 10.5562
+    },
+    {
+     "id": "celle",
+     "name": "Celle",
+     "short": "Celle",
+     "cat": 2,
+     "layout": "loop",
+     "style": "celle",
+     "platformLen": 420,
+     "town": "town",
+     "trackNumbers": {
+      "1": [
+       4,
+       5
+      ],
+      "-1": [
+       3,
+       2
+      ]
+     },
+     "buildingSide": 1,
+     "osm": "Celle",
+     "lat": 52.621,
+     "lon": 10.0617
+    },
+    {
+     "id": "hannover-hbf",
+     "name": "Hannover Hbf",
+     "short": "Hannover",
+     "cat": 3,
+     "layout": "hbf",
+     "style": "hannover",
+     "platformLen": 420,
+     "town": "city",
+     "trackNumbers": {
+      "1": [
+       9,
+       10,
+       11,
+       12
+      ],
+      "-1": [
+       4,
+       3,
+       2,
+       1
+      ]
+     },
+     "buildingSide": 1,
+     "osm": "Hannover Hauptbahnhof",
+     "lat": 52.3768,
+     "lon": 9.741
+    },
+    {
+     "id": "wilhelmsburg",
+     "name": "Hamburg-Wilhelmsburg",
+     "short": "Wilhelmsburg",
+     "cat": 1,
+     "layout": "simple",
+     "style": "halt",
+     "platformLen": 220,
+     "town": "small",
+     "trackNumbers": {
+      "1": [
+       1
+      ],
+      "-1": [
+       2
+      ]
+     },
+     "buildingSide": 1,
+     "osm": "Hamburg-Wilhelmsburg",
+     "lat": 53.4985,
+     "lon": 10.007
+    },
+    {
+     "id": "stelle",
+     "name": "Stelle",
+     "short": "Stelle",
+     "cat": 1,
+     "layout": "simple",
+     "style": "halt",
+     "platformLen": 220,
+     "town": "small",
+     "trackNumbers": {
+      "1": [
+       1
+      ],
+      "-1": [
+       2
+      ]
+     },
+     "buildingSide": 1,
+     "osm": "Stelle",
+     "lat": 53.388,
+     "lon": 10.116
+    },
+    {
+     "id": "bienenbuettel",
+     "name": "Bienenbüttel",
+     "short": "Bienenbüttel",
+     "cat": 1,
+     "layout": "simple",
+     "style": "halt",
+     "platformLen": 220,
+     "town": "small",
+     "trackNumbers": {
+      "1": [
+       1
+      ],
+      "-1": [
+       2
+      ]
+     },
+     "buildingSide": 1,
+     "osm": "Bienenbüttel",
+     "lat": 53.142,
+     "lon": 10.495
+    },
+    {
+     "id": "bad-bevensen",
+     "name": "Bad Bevensen",
+     "short": "Bad Bevensen",
+     "cat": 1,
+     "layout": "simple",
+     "style": "halt",
+     "platformLen": 220,
+     "town": "small",
+     "trackNumbers": {
+      "1": [
+       1
+      ],
+      "-1": [
+       2
+      ]
+     },
+     "buildingSide": 1,
+     "osm": "Bad Bevensen",
+     "lat": 53.078,
+     "lon": 10.579
+    },
+    {
+     "id": "suderburg",
+     "name": "Suderburg",
+     "short": "Suderburg",
+     "cat": 1,
+     "layout": "simple",
+     "style": "halt",
+     "platformLen": 220,
+     "town": "small",
+     "trackNumbers": {
+      "1": [
+       1
+      ],
+      "-1": [
+       2
+      ]
+     },
+     "buildingSide": 1,
+     "osm": "Suderburg",
+     "lat": 52.901,
+     "lon": 10.446
+    },
+    {
+     "id": "unterluess",
+     "name": "Unterlüß",
+     "short": "Unterlüß",
+     "cat": 1,
+     "layout": "simple",
+     "style": "halt",
+     "platformLen": 220,
+     "town": "small",
+     "trackNumbers": {
+      "1": [
+       1
+      ],
+      "-1": [
+       2
+      ]
+     },
+     "buildingSide": 1,
+     "osm": "Unterlüß",
+     "lat": 52.835,
+     "lon": 10.296
+    },
+    {
+     "id": "eschede",
+     "name": "Eschede",
+     "short": "Eschede",
+     "cat": 1,
+     "layout": "simple",
+     "style": "halt",
+     "platformLen": 220,
+     "town": "small",
+     "trackNumbers": {
+      "1": [
+       1
+      ],
+      "-1": [
+       2
+      ]
+     },
+     "buildingSide": 1,
+     "osm": "Eschede",
+     "lat": 52.736,
+     "lon": 10.238
+    },
+    {
+     "id": "grossburgwedel",
+     "name": "Großburgwedel",
+     "short": "Großburgwedel",
+     "cat": 1,
+     "layout": "simple",
+     "style": "halt",
+     "platformLen": 220,
+     "town": "small",
+     "trackNumbers": {
+      "1": [
+       1
+      ],
+      "-1": [
+       2
+      ]
+     },
+     "buildingSide": 1,
+     "osm": "Großburgwedel",
+     "lat": 52.494,
+     "lon": 9.865
+    },
+    {
+     "id": "isernhagen",
+     "name": "Isernhagen",
+     "short": "Isernhagen",
+     "cat": 1,
+     "layout": "simple",
+     "style": "halt",
+     "platformLen": 220,
+     "town": "small",
+     "trackNumbers": {
+      "1": [
+       1
+      ],
+      "-1": [
+       2
+      ]
+     },
+     "buildingSide": 1,
+     "osm": "Isernhagen",
+     "lat": 52.446,
+     "lon": 9.816
+    }
+   ],
+   "keepTimetable": true,
+   "vmax": 160,
+   "sections": [
+    {
+     "from": "hamburg-hbf",
+     "to": "hamburg-harburg",
+     "kmh": 120
+    },
+    {
+     "from": "hamburg-harburg",
+     "to": "celle",
+     "kmh": 160,
+     "lzb": 200
+    },
+    {
+     "from": "celle",
+     "to": "hannover-hbf",
+     "kmh": 160,
+     "lzb": 200
+    }
+   ],
+   "yards": [
+    {
+     "id": "maschen",
+     "name": "Rangierbahnhof Maschen",
+     "nearLat": 53.406,
+     "nearLon": 10.073,
+     "side": -1,
+     "length": 3600,
+     "tracks": 22,
+     "kind": "yard"
+    },
+    {
+     "id": "harburg-terminal",
+     "name": "Containerterminal Harburg",
+     "nearLat": 53.443,
+     "nearLon": 10.005,
+     "side": 1,
+     "length": 900,
+     "tracks": 6,
+     "kind": "terminal"
+    },
+    {
+     "id": "bw-hannover",
+     "name": "Betriebswerk Hannover",
+     "nearLat": 52.406,
+     "nearLon": 9.772,
+     "side": 1,
+     "length": 700,
+     "tracks": 7,
+     "kind": "depot"
+    },
+    {
+     "id": "bw-uelzen",
+     "name": "Abstellanlage Uelzen",
+     "nearLat": 52.933,
+     "nearLon": 10.505,
+     "side": 1,
+     "length": 500,
+     "tracks": 5,
+     "kind": "depot"
+    }
+   ],
+   "electrification": "15 kV 16,7 Hz",
+   "protection": "PZB/LZB",
+   "defaultTrain": "ice4",
+   "tutorial": true,
+   "maxGrade": 0.0125,
+   "landmarks": [
+    {
+     "name": "Norderelbbrücken",
+     "lat": 53.532,
+     "lon": 10.025,
+     "kind": "bridge"
+    },
+    {
+     "name": "Süderelbbrücken",
+     "lat": 53.474,
+     "lon": 10.004,
+     "kind": "bridge"
+    }
+   ]
+  },
+  {
+   "id": "oostende-brussel",
+   "name": "Oostende – Brugge – Gent – Brussel",
+   "line": "Lijn 50A",
+   "country": "BE",
+   "classes": [
+    "standard_gauge",
+    "unknown"
+   ],
+   "via": [
+    "Oostende",
+    "Brugge",
+    "Gent-Sint-Pieters",
+    "Bruxelles-Midi - Brussel-Zuid"
+   ],
+   "majors": [
+    "Oostende",
+    "Brugge",
+    "Gent-Sint-Pieters",
+    "Bruxelles-Midi - Brussel-Zuid"
+   ],
+   "rename": {
+    "Bruxelles-Midi - Brussel-Zuid": "Brussel-Zuid"
+   },
+   "vmax": 160,
+   "sections": [],
+   "electrification": "3 kV DC",
+   "protection": "TBL1+",
+   "defaultTrain": "nmbs_m6",
+   "maxGrade": 0.015,
+   "lines": [
+    {
+     "id": "IC01",
+     "product": "IC",
+     "label": "IC 01",
+     "trains": [
+      "nmbs_m6",
+      "nmbs_i11",
+      "nmbs_m7"
+     ],
+     "every": 60,
+     "first": "05:52",
+     "last": "21:52",
+     "stops": "major",
+     "origin": "Oostende",
+     "dest": "Eupen",
+     "num": 501,
+     "dwell": 90
+    },
+    {
+     "id": "IC03",
+     "product": "IC",
+     "label": "IC 03",
+     "trains": [
+      "nmbs_am08",
+      "nmbs_am96"
+     ],
+     "every": 60,
+     "first": "06:20",
+     "last": "21:20",
+     "stops": [
+      "Brugge",
+      "Gent-Sint-Pieters",
+      "Bruxelles-Midi - Brussel-Zuid"
+     ],
+     "origin": "Knokke",
+     "dest": "Genk",
+     "num": 701,
+     "dwell": 60
+    },
+    {
+     "id": "L",
+     "product": "L",
+     "label": "L",
+     "trains": [
+      "nmbs_am08",
+      "nmbs_am80"
+     ],
+     "every": 60,
+     "first": "06:05",
+     "last": "20:05",
+     "stops": "all",
+     "num": 1801,
+     "dwell": 40
+    },
+    {
+     "id": "EUR",
+     "product": "EUR",
+     "label": "Eurostar/ICE",
+     "trains": [
+      "ice3"
+     ],
+     "every": 240,
+     "first": "07:40",
+     "last": "19:40",
+     "stops": [
+      "Oostende",
+      "Brugge",
+      "Bruxelles-Midi - Brussel-Zuid"
+     ],
+     "origin": "Oostende",
+     "dest": "Frankfurt (Main) Hbf",
+     "num": 16,
+     "dwell": 120
+    },
+    {
+     "id": "GZ",
+     "product": "GZ",
+     "label": "Lineas",
+     "trains": [
+      "lineas_hle13"
+     ],
+     "every": 120,
+     "first": "05:10",
+     "last": "21:10",
+     "stops": [
+      "Oostende",
+      "Bruxelles-Midi - Brussel-Zuid"
+     ],
+     "origin": "Zeebrugge",
+     "dest": "Antwerpen-Noord",
+     "num": 44001,
+     "freight": true
+    }
+   ]
+  },
+  {
+   "id": "brussel-koeln",
+   "name": "Brussel – Leuven – Luik – Aken – Keulen",
+   "line": "L36/L37 · KBS 480",
+   "country": "BE",
+   "classes": [
+    "standard_gauge",
+    "unknown"
+   ],
+   "via": [
+    "Bruxelles-Midi - Brussel-Zuid",
+    "Bruxelles-Central - Brussel-Centraal",
+    "Bruxelles-Nord - Brussel-Noord",
+    "Leuven",
+    "Liège-Guillemins",
+    "Welkenraedt",
+    "Aachen Hauptbahnhof",
+    "Düren",
+    "Köln Hauptbahnhof"
+   ],
+   "majors": [
+    "Bruxelles-Midi - Brussel-Zuid",
+    "Bruxelles-Central - Brussel-Centraal",
+    "Bruxelles-Nord - Brussel-Noord",
+    "Leuven",
+    "Liège-Guillemins",
+    "Aachen Hauptbahnhof",
+    "Köln Hauptbahnhof"
+   ],
+   "rename": {
+    "Bruxelles-Midi - Brussel-Zuid": "Brussel-Zuid",
+    "Bruxelles-Central - Brussel-Centraal": "Brussel-Centraal",
+    "Bruxelles-Nord - Brussel-Noord": "Brussel-Noord",
+    "Liège-Guillemins": "Liège-Guillemins"
+   },
+   "vmax": 160,
+   "sections": [],
+   "electrification": "3 kV DC / 15 kV 16,7 Hz",
+   "protection": "TBL1+ / ETCS / PZB",
+   "defaultTrain": "ice3",
+   "maxGrade": 0.03,
+   "minSpacing": 1300,
+   "landmarks": [
+    {
+     "name": "Hohenzollernbrücke",
+     "lat": 50.9413,
+     "lon": 6.9655,
+     "kind": "bridge"
+    },
+    {
+     "name": "Noord-Zuidverbinding",
+     "lat": 50.8455,
+     "lon": 4.3575,
+     "kind": "tunnel"
+    },
+    {
+     "name": "Buschtunnel",
+     "lat": 50.7535,
+     "lon": 6.031,
+     "kind": "tunnel"
+    }
+   ],
+   "lines": [
+    {
+     "id": "ICE",
+     "product": "ICE",
+     "label": "ICE International",
+     "trains": [
+      "ice3",
+      "ice406"
+     ],
+     "every": 120,
+     "first": "06:25",
+     "last": "20:25",
+     "stops": [
+      "Bruxelles-Midi - Brussel-Zuid",
+      "Bruxelles-Nord - Brussel-Noord",
+      "Liège-Guillemins",
+      "Aachen Hauptbahnhof",
+      "Köln Hauptbahnhof"
+     ],
+     "origin": "Bruxelles-Midi",
+     "dest": "Frankfurt (Main) Hbf",
+     "num": 11,
+     "dwell": 120
+    },
+    {
+     "id": "IC01",
+     "product": "IC",
+     "label": "IC 01",
+     "trains": [
+      "nmbs_m6",
+      "nmbs_i11"
+     ],
+     "every": 60,
+     "first": "06:10",
+     "last": "21:10",
+     "stops": [
+      "Bruxelles-Midi - Brussel-Zuid",
+      "Bruxelles-Central - Brussel-Centraal",
+      "Bruxelles-Nord - Brussel-Noord",
+      "Leuven",
+      "Liège-Guillemins",
+      "Welkenraedt"
+     ],
+     "origin": "Oostende",
+     "dest": "Eupen",
+     "num": 510,
+     "dwell": 90
+    },
+    {
+     "id": "RE29",
+     "product": "RE",
+     "label": "RE 29",
+     "trains": [
+      "flirt"
+     ],
+     "every": 60,
+     "first": "06:40",
+     "last": "20:40",
+     "stops": [
+      "Welkenraedt",
+      "Aachen Hauptbahnhof"
+     ],
+     "origin": "Spa-Géronstère",
+     "dest": "Aachen Hbf",
+     "num": 24001,
+     "dwell": 60
+    },
+    {
+     "id": "RE1",
+     "product": "RE",
+     "label": "RE 1",
+     "trains": [
+      "re146",
+      "desirohc"
+     ],
+     "every": 60,
+     "first": "05:30",
+     "last": "21:30",
+     "stops": [
+      "Aachen Hauptbahnhof",
+      "Düren",
+      "Köln Hauptbahnhof"
+     ],
+     "origin": "Aachen Hbf",
+     "dest": "Hamm (Westf)",
+     "num": 10101,
+     "dwell": 60
+    },
+    {
+     "id": "GZ",
+     "product": "GZ",
+     "label": "Güterzug",
+     "trains": [
+      "br185",
+      "lineas_hle13"
+     ],
+     "every": 120,
+     "first": "05:20",
+     "last": "21:20",
+     "stops": [
+      "Bruxelles-Nord - Brussel-Noord",
+      "Köln Hauptbahnhof"
+     ],
+     "origin": "Antwerpen-Noord",
+     "dest": "Köln-Gremberg",
+     "num": 45001,
+     "freight": true
+    }
+   ]
+  },
+  {
+   "id": "antwerpen-rotterdam",
+   "name": "Antwerpen – Roosendaal – Dordrecht – Rotterdam",
+   "line": "L12 · Staatslijn I",
+   "country": "NL",
+   "classes": [
+    "standard_gauge",
+    "unknown"
+   ],
+   "via": [
+    "Antwerpen-Centraal",
+    "Essen",
+    "Roosendaal",
+    "Dordrecht",
+    "Rotterdam Centraal"
+   ],
+   "majors": [
+    "Antwerpen-Centraal",
+    "Roosendaal",
+    "Dordrecht",
+    "Rotterdam Centraal"
+   ],
+   "vmax": 140,
+   "sections": [],
+   "electrification": "3 kV DC / 1,5 kV DC",
+   "protection": "TBL1+ / ATB-EG",
+   "defaultTrain": "ns_virm",
+   "maxGrade": 0.02,
+   "landmarks": [
+    {
+     "name": "Moerdijkspoorbrug",
+     "lat": 51.7045,
+     "lon": 4.643,
+     "kind": "bridge"
+    }
+   ],
+   "lines": [
+    {
+     "id": "IC",
+     "product": "IC",
+     "label": "Intercity Brussel",
+     "trains": [
+      "ns_icng",
+      "nmbs_i11"
+     ],
+     "every": 60,
+     "first": "06:15",
+     "last": "21:15",
+     "stops": [
+      "Antwerpen-Centraal",
+      "Roosendaal",
+      "Dordrecht",
+      "Rotterdam Centraal"
+     ],
+     "origin": "Brussel-Zuid",
+     "dest": "Amsterdam Centraal",
+     "num": 9201,
+     "dwell": 90
+    },
+    {
+     "id": "IC1900",
+     "product": "IC",
+     "label": "IC 1900",
+     "trains": [
+      "ns_virm",
+      "ns_icm"
+     ],
+     "every": 30,
+     "first": "06:05",
+     "last": "21:35",
+     "stops": [
+      "Roosendaal",
+      "Dordrecht",
+      "Rotterdam Centraal"
+     ],
+     "origin": "Vlissingen",
+     "dest": "Den Haag Centraal",
+     "num": 2101,
+     "dwell": 60
+    },
+    {
+     "id": "SPR",
+     "product": "SPR",
+     "label": "Sprinter",
+     "trains": [
+      "ns_sng",
+      "ns_slt"
+     ],
+     "every": 30,
+     "first": "06:00",
+     "last": "21:00",
+     "stops": "all",
+     "num": 5101,
+     "dwell": 40
+    },
+    {
+     "id": "L",
+     "product": "L",
+     "label": "L Essen",
+     "trains": [
+      "nmbs_am08"
+     ],
+     "every": 60,
+     "first": "06:20",
+     "last": "20:20",
+     "stops": [
+      "Antwerpen-Centraal",
+      "Essen"
+     ],
+     "origin": "Antwerpen-Centraal",
+     "dest": "Essen",
+     "num": 3801,
+     "dwell": 40
+    },
+    {
+     "id": "GZ",
+     "product": "GZ",
+     "label": "Goederen",
+     "trains": [
+      "br189",
+      "br185"
+     ],
+     "every": 120,
+     "first": "05:45",
+     "last": "20:45",
+     "stops": [
+      "Antwerpen-Centraal",
+      "Rotterdam Centraal"
+     ],
+     "origin": "Antwerpen-Noord",
+     "dest": "Kijfhoek",
+     "num": 46001,
+     "freight": true
+    }
+   ]
+  },
+  {
+   "id": "luxembourg-troisvierges",
+   "name": "Luxembourg – Ettelbruck – Clervaux – Troisvierges",
+   "line": "Ligne 10",
+   "country": "LU",
+   "classes": [
+    "standard_gauge",
+    "unknown"
+   ],
+   "via": [
+    {
+     "n": "Luxembourg",
+     "cc": "LU"
+    },
+    "Ettelbruck",
+    "Clervaux",
+    "Troisvierges"
+   ],
+   "majors": [
+    "Luxembourg",
+    "Ettelbruck"
+   ],
+   "vmax": 120,
+   "sections": [],
+   "electrification": "25 kV 50 Hz",
+   "protection": "ETCS L1 / Memor II+",
+   "defaultTrain": "cfl_kiss",
+   "maxGrade": 0.02,
+   "minSpacing": 1500,
+   "rename": {
+    "Luxembourg": "Luxembourg Gare Centrale"
+   },
+   "lines": [
+    {
+     "id": "RE10",
+     "product": "RE",
+     "label": "RE 10",
+     "trains": [
+      "cfl_kiss",
+      "cfl_coradia"
+     ],
+     "every": 60,
+     "first": "05:48",
+     "last": "21:48",
+     "stops": [
+      "Luxembourg",
+      "Ettelbruck",
+      "Clervaux",
+      "Troisvierges"
+     ],
+     "origin": "Luxembourg",
+     "dest": "Liers",
+     "num": 3201,
+     "dwell": 60
+    },
+    {
+     "id": "RB10",
+     "product": "RB",
+     "label": "RB 10",
+     "trains": [
+      "cfl_coradia"
+     ],
+     "every": 60,
+     "first": "06:15",
+     "last": "20:15",
+     "stops": "all",
+     "num": 3301,
+     "dwell": 40
+    },
+    {
+     "id": "GZ",
+     "product": "GZ",
+     "label": "CFL cargo",
+     "trains": [
+      "br185"
+     ],
+     "every": 180,
+     "first": "06:30",
+     "last": "19:30",
+     "stops": [
+      "Luxembourg",
+      "Troisvierges"
+     ],
+     "num": 47001,
+     "freight": true
+    }
+   ]
+  },
+  {
+   "id": "kobenhavn-odense",
+   "name": "København – Roskilde – Storebælt – Odense",
+   "line": "Vestbanen",
+   "country": "DK",
+   "classes": [
+    "standard_gauge",
+    "unknown"
+   ],
+   "via": [
+    "Københavns Hovedbanegård",
+    "Roskilde",
+    "Odense"
+   ],
+   "majors": [
+    "Københavns Hovedbanegård",
+    "Roskilde",
+    "Odense"
+   ],
+   "rename": {
+    "Københavns Hovedbanegård": "København H"
+   },
+   "vmax": 180,
+   "sections": [],
+   "electrification": "25 kV 50 Hz",
+   "protection": "ATC / ETCS",
+   "defaultTrain": "dsb_ic3",
+   "maxGrade": 0.016,
+   "minSpacing": 2500,
+   "landmarks": [
+    {
+     "name": "Storebælt Østtunnel",
+     "lat": 55.3445,
+     "lon": 11.029,
+     "kind": "tunnel"
+    },
+    {
+     "name": "Storebælt Vestbro",
+     "lat": 55.3242,
+     "lon": 10.924,
+     "kind": "bridge"
+    }
+   ],
+   "lines": [
+    {
+     "id": "IC",
+     "product": "IC",
+     "label": "InterCity",
+     "trains": [
+      "dsb_ic3",
+      "dsb_vectron"
+     ],
+     "every": 30,
+     "first": "05:30",
+     "last": "22:00",
+     "stops": "major",
+     "origin": "København H",
+     "dest": "Aarhus H",
+     "num": 101,
+     "dwell": 90
+    },
+    {
+     "id": "ICL",
+     "product": "ICL",
+     "label": "InterCityLyn",
+     "trains": [
+      "dsb_ic3"
+     ],
+     "every": 60,
+     "first": "06:00",
+     "last": "21:00",
+     "stops": [
+      "Københavns Hovedbanegård",
+      "Odense"
+     ],
+     "origin": "København H",
+     "dest": "Aalborg",
+     "num": 201,
+     "dwell": 90
+    },
+    {
+     "id": "RE",
+     "product": "RE",
+     "label": "Regionaltog",
+     "trains": [
+      "dsb_ir4"
+     ],
+     "every": 60,
+     "first": "05:45",
+     "last": "21:45",
+     "stops": "all",
+     "num": 3101,
+     "dwell": 45
+    },
+    {
+     "id": "GZ",
+     "product": "GZ",
+     "label": "Godstog",
+     "trains": [
+      "br189"
+     ],
+     "every": 180,
+     "first": "06:20",
+     "last": "19:20",
+     "stops": [
+      "Københavns Hovedbanegård",
+      "Odense"
+     ],
+     "num": 48001,
+     "freight": true
+    }
+   ]
+  },
+  {
+   "id": "garmisch-innsbruck",
+   "name": "Garmisch-Partenkirchen – Mittenwald – Seefeld – Innsbruck",
+   "line": "Mittenwaldbahn / Karwendelbahn",
+   "country": "AT",
+   "classes": [
+    "standard_gauge",
+    "unknown"
+   ],
+   "via": [
+    "Garmisch-Partenkirchen",
+    "Mittenwald",
+    "Seefeld in Tirol",
+    "Innsbruck Hauptbahnhof"
+   ],
+   "majors": [
+    "Garmisch-Partenkirchen",
+    "Innsbruck Hauptbahnhof"
+   ],
+   "vmax": 100,
+   "sections": [],
+   "electrification": "15 kV 16,7 Hz",
+   "protection": "PZB",
+   "defaultTrain": "talent2",
+   "maxGrade": 0.04,
+   "minSpacing": 1500,
+   "elevSmooth": 6,
+   "landmarks": [
+    {
+     "name": "Martinswandtunnel",
+     "lat": 47.267,
+     "lon": 11.301,
+     "kind": "tunnel"
+    },
+    {
+     "name": "Vorbergtunnel",
+     "lat": 47.258,
+     "lon": 11.364,
+     "kind": "tunnel"
+    },
+    {
+     "name": "Schlossbachbrücke",
+     "lat": 47.269,
+     "lon": 11.285,
+     "kind": "bridge"
+    }
+   ],
+   "lines": [
+    {
+     "id": "RB6",
+     "product": "RB",
+     "label": "S6 / RB 6",
+     "trains": [
+      "talent2",
+      "obb_talent"
+     ],
+     "every": 60,
+     "first": "05:55",
+     "last": "20:55",
+     "stops": "all",
+     "origin": "München Hbf",
+     "dest": "Innsbruck Hbf",
+     "num": 5401,
+     "dwell": 40
+    },
+    {
+     "id": "S5",
+     "product": "S",
+     "label": "S5",
+     "trains": [
+      "obb_cityjet"
+     ],
+     "every": 60,
+     "first": "06:25",
+     "last": "20:25",
+     "stops": [
+      "Seefeld in Tirol",
+      "Innsbruck Hauptbahnhof"
+     ],
+     "origin": "Seefeld",
+     "dest": "Innsbruck Hbf",
+     "num": 5501,
+     "dwell": 40
+    }
+   ]
+  },
+  {
+   "id": "albula",
+   "name": "Albulabahn: Chur – Thusis – Filisur – Bergün – Preda – St. Moritz",
+   "line": "RhB 940 · UNESCO-werelderfgoed",
+   "country": "CH",
+   "classes": null,
+   "narrow": true,
+   "via": [
+    "Chur",
+    "Thusis",
+    "Filisur",
+    "Bergün/Bravuogn",
+    "Preda",
+    "Samedan",
+    "St. Moritz"
+   ],
+   "majors": [
+    "Chur",
+    "St. Moritz"
+   ],
+   "rename": {
+    "Bergün/Bravuogn": "Bergün/Bravuogn"
+   },
+   "vmax": 90,
+   "sections": [
+    {
+     "from": "Thusis",
+     "to": "Samedan",
+     "kmh": 70
+    }
+   ],
+   "electrification": "11 kV 16,7 Hz",
+   "protection": "ZSI 127",
+   "defaultTrain": "rhb_allegra",
+   "maxGrade": 0.036,
+   "minSpacing": 1200,
+   "elevSmooth": 5,
+   "maxTurnDeg": 80,
+   "landmarks": [
+    {
+     "name": "Landwasserviadukt",
+     "lat": 46.6807,
+     "lon": 9.6758,
+     "kind": "bridge"
+    },
+    {
+     "name": "Solisviadukt",
+     "lat": 46.6878,
+     "lon": 9.5359,
+     "kind": "bridge"
+    },
+    {
+     "name": "Albulatunnel",
+     "lat": 46.5713,
+     "lon": 9.8193,
+     "kind": "tunnel"
+    },
+    {
+     "name": "Schmittentobelviadukt",
+     "lat": 46.6797,
+     "lon": 9.6713,
+     "kind": "bridge"
+    }
+   ],
+   "lines": [
+    {
+     "id": "RE",
+     "product": "RE",
+     "label": "RE Chur – St. Moritz",
+     "trains": [
+      "rhb_allegra",
+      "rhb_ge44"
+     ],
+     "every": 60,
+     "first": "05:58",
+     "last": "20:58",
+     "stops": "major",
+     "origin": "Chur",
+     "dest": "St. Moritz",
+     "num": 1121,
+     "dwell": 60
+    },
+    {
+     "id": "R",
+     "product": "R",
+     "label": "Regio",
+     "trains": [
+      "rhb_allegra"
+     ],
+     "every": 120,
+     "first": "06:30",
+     "last": "18:30",
+     "stops": "all",
+     "num": 1801,
+     "dwell": 40
+    },
+    {
+     "id": "GEX",
+     "product": "GEX",
+     "label": "Glacier Express",
+     "trains": [
+      "rhb_glacier"
+     ],
+     "every": 240,
+     "first": "08:30",
+     "last": "16:30",
+     "stops": [
+      "Chur",
+      "Filisur",
+      "St. Moritz"
+     ],
+     "origin": "Zermatt",
+     "dest": "St. Moritz",
+     "num": 902,
+     "dwell": 120
+    },
+    {
+     "id": "GZ",
+     "product": "GZ",
+     "label": "Güterzug RhB",
+     "trains": [
+      "rhb_ge44"
+     ],
+     "every": 240,
+     "first": "07:10",
+     "last": "17:10",
+     "stops": [
+      "Chur",
+      "Samedan"
+     ],
+     "num": 5501,
+     "freight": true
+    }
+   ],
+   "preferClasses": [
+    "narrow_gauge"
+   ]
+  }
+ ]
+}

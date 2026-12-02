@@ -1,0 +1,86 @@
+// Tunnel- en brug-engine voor echte kunstwerken (posities en lengtes uit OSM; vorm per type procedureel).
+// Tunnel: buis (gewelf + wanden) langs het spoor, portalen met vleugelmuren, tunnelverlichting, nisjes en nooduitgang-borden.
+// Brug: type gekozen uit lengte en hoogte boven het (DEM-)maaiveld: stenen boogviaduct, betonnen liggerbrug, stalen vakwerk of boogbrug.
+import * as THREE from 'three';
+import { mat, colorMat, emissiveMat } from '../rendering/materials.js';
+import { clamp, hash2 } from '../core/util.js';
+
+const P = (R, s, lat, dy, base) => { const p = R.pos(s, lat, dy, {}); return [p.x - base.x, p.y, p.z - base.z]; };
+const TUBE_MAT = () => colorMat(0x6b6760, 0.92);
+const LIGHT_MAT = () => emissiveMat(0xfff0c8, 2.2);
+
+// tunnelbuis als één doorlopende geometrie (normaal naar binnen) voor het deel [a,b] van de tunnel binnen deze chunk
+function tubeGeo(R, a, b, base, half, H) {
+  // doorsnede: wanden tot 4,2 m, daarna gewelf; lat-offsets t.o.v. de as van beide sporen
+  const prof = []; const ws = 4.2;
+  prof.push([-half, -0.6], [-half, ws]);
+  for (let i = 1; i < 10; i++) { const t = Math.PI - i / 10 * Math.PI; prof.push([Math.cos(t) * half, ws + Math.sin(t) * (H - ws)]); }
+  prof.push([half, ws], [half, -0.6]);
+  const step = 6, n = Math.max(2, Math.ceil((b - a) / step) + 1), P2 = prof.length, pos = [], idx = [], uv = [];
+  const F = {};
+  for (let k = 0; k < n; k++) { const s = a + (b - a) * k / (n - 1); R.frame(s, F); for (let j = 0; j < P2; j++) { const [lat, y] = prof[j]; pos.push(F.x - F.tz * lat - base.x, F.y + y, F.z + F.tx * lat - base.z); uv.push(j / (P2 - 1) * 4, s / 4); } }
+  for (let k = 0; k < n - 1; k++) for (let j = 0; j < P2 - 1; j++) { const p = k * P2 + j, q = p + P2; idx.push(p, p + 1, q, q, p + 1, q + 1); }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx); g.computeVertexNormals(); return g;
+}
+function portal(R, s, dir, base, B, half, H, name) {
+  const yaw = R.heading(s), F = R.frame(s, {}); const w = half * 2 + 7;
+  // gevel: twee pijlers + bovenbalk boven de opening, vleugelmuren schuin naar buiten
+  const c = (lat, dy) => P(R, s, lat, dy, base);
+  const conc = mat('concrete'), stone = colorMat(0x8c8478, 0.95);
+  const m = R.data.country === 'CH' || R.data.country === 'AT' ? stone : conc;
+  for (const sg of [-1, 1]) { const p = c(sg * (half + 1.8), 0); B.box(m, p[0], p[1] + H / 2 + 1, p[2], 1.6, H + 4, 3.6, yaw); }
+  const top = c(0, H + 1.8); B.box(m, top[0], top[1], top[2], w, 3.6, 3.6, yaw);
+  for (const sg of [-1, 1]) { const a = P(R, s, sg * (half + 2.5), 0, base), b2 = P(R, s - dir * 14, sg * (half + 9), 0, base); B.beam(m, [a[0], a[1] + 3, a[2]], [b2[0], b2[1] + 1.2, b2[2]], 4.5, 1.2); }
+  return { name, s };
+}
+export function buildTunnels(W, ch, group, dyn) {
+  const R = W.route; if (!R.tunnels || !R.tunnels.length) return; const base = { x: ch.bx, z: ch.bz };
+  const tubes = []; const lights = []; const B = dyn._B;
+  for (const t of R.tunnels) {
+    const a = Math.max(t.s0, ch.s0), b = Math.min(t.s1, ch.s1); if (a >= b) continue;
+    const single = R.gauge < 1.2 || (t.len < 0 ? false : false); const half = R.gauge < 1.2 ? 2.9 : 5.4, H = R.gauge < 1.2 ? 5.6 : 7.4;
+    tubes.push(tubeGeo(R, a, b, base, half, H));
+    // tunnelverlichting en nisjes om de 25 m, nooduitgangsbord om de 500 m
+    for (let s = Math.ceil(a / 25) * 25; s < b; s += 25) { const p = P(R, s, -half + 0.15, 3.0, base); lights.push(p); if (Math.round(s) % 500 === 0) { const q = P(R, s, half - 0.1, 2.2, base); B.box(emissiveMat(0x18c060, 1.6), q[0], q[1], q[2], 0.05, 0.3, 0.6, R.heading(s)); } }
+    // kabelgoot
+    B.beam(mat('dark'), P(R, a, -half + 0.3, 0.6, base), P(R, b, -half + 0.3, 0.6, base), 0.35, 0.25);
+    if (t.s0 >= ch.s0 && t.s0 < ch.s1) portal(R, t.s0, 1, base, B, half, H, t.name);
+    if (t.s1 >= ch.s0 && t.s1 < ch.s1) portal(R, t.s1, -1, base, B, half, H, t.name);
+  }
+  if (tubes.length) { const tm = TUBE_MAT(); tm.side = THREE.DoubleSide; for (const g of tubes) { const m = new THREE.Mesh(g, tm); m.receiveShadow = false; group.add(m); dyn.disposables.push(g); } }
+  if (lights.length) { const geo = new THREE.BoxGeometry(0.12, 0.12, 1.2); const im = new THREE.InstancedMesh(geo, LIGHT_MAT(), lights.length); const M = new THREE.Matrix4(); lights.forEach((p, i) => { M.makeTranslation(p[0], p[1], p[2]); im.setMatrixAt(i, M); }); group.add(im); dyn.disposables.push(geo); }
+}
+// ---- bruggen ----
+function groundAt(W, s, lat) { const p = W.route.pos(s, lat, 0, {}); return W.terrain.height(p.x, p.z); }
+export function buildBridges(W, ch, group, dyn) {
+  const R = W.route; if (!R.bridges || !R.bridges.length) return; const base = { x: ch.bx, z: ch.bz }, B = dyn._B;
+  const narrow = R.gauge < 1.2, half = narrow ? 2.6 : 6.3;
+  for (const br of R.bridges) {
+    const a = Math.max(br.s0, ch.s0), b = Math.min(br.s1, ch.s1); if (a >= b) continue; const L = br.s1 - br.s0;
+    // hoogte boven maaiveld (DEM onder het dek, gemeten naast de as zodat de dijk zelf niet meetelt)
+    let hmax = 0; for (let s = br.s0; s <= br.s1; s += Math.max(4, L / 12)) hmax = Math.max(hmax, R.elev(s) - Math.min(groundAt(W, s, 18), groundAt(W, s, -18), br.ground ?? 1e9));
+    const atStation = W.infra.stations.some(st => Math.abs(st.s - (br.s0 + br.s1) / 2) < st.platLen / 2 + L / 2 + 30);
+    // type: stenen boog (smalspoor/bergen), stalen vakwerk alleen voor middellange vrije overspanningen, anders betonnen ligger (stadsviaducten, stations, lange aanbruggen)
+    const type = narrow || (hmax > 18 && L < 400 && (R.data.country === 'CH' || R.data.country === 'AT')) ? 'arch' : !atStation && L > 120 && L < 700 && hmax < 25 ? 'truss' : L > 60 ? 'beam' : 'short';
+    const stone = colorMat(narrow ? 0x8a8174 : 0x9c958a, 0.95), conc = mat('concreteDark'), steel = mat('steelGreen');
+    // dek
+    const ds = 10; for (let s = a; s < b; s += ds) { const e = Math.min(b, s + ds); B.beam(type === 'arch' ? stone : conc, P(R, s, 0, -0.9, base), P(R, e, 0, -0.9, base), 1.4, half * 2 + 0.4); }
+    for (const sg of [-1, 1]) B.beam(mat('galv'), P(R, a, sg * (half + 0.1), 0.5, base), P(R, b, sg * (half + 0.1), 0.5, base), 0.06, 0.06);
+    // pijlers/bogen
+    const span = type === 'arch' ? clamp(L / Math.max(1, Math.round(L / 20)), 12, 26) : type === 'truss' ? 60 : type === 'beam' ? 35 : L;
+    for (let s = br.s0 + span; s < br.s1 - 2; s += span) {
+      if (s < ch.s0 || s >= ch.s1) continue; const top = R.elev(s) - 1.6, gnd = Math.min(groundAt(W, s, 0), groundAt(W, s, 4), groundAt(W, s, -4)) - 1; const h = top - gnd; if (h < 1.5) continue;
+      const p = P(R, s, 0, 0, base), yaw = R.heading(s); const w = type === 'arch' ? 2.4 + h * 0.03 : 3;
+      B.box(type === 'arch' ? stone : conc, p[0], gnd + h / 2, p[2], w, h, half * 2 * (type === 'arch' ? 0.9 : 0.7), yaw);
+    }
+    if (type === 'arch') { // halfronde bogen tussen de pijlers
+      for (let s0 = br.s0; s0 < br.s1 - 1; s0 += span) { const s1 = Math.min(br.s1, s0 + span); if (s1 < ch.s0 || s0 >= ch.s1) continue; const N = 8, r = (s1 - s0) / 2, sm = (s0 + s1) / 2, top = R.elev(sm) - 1.6;
+        let prev = null; for (let i = 0; i <= N; i++) { const t = Math.PI - i / N * Math.PI; const s = sm + Math.cos(t) * r * 0.92, y = top - r * 0.92 + Math.sin(t) * r * 0.92 - 0.8; const q = P(R, s, 0, 0, base); q[1] = y; if (prev) B.beam(stone, prev, q, 1.1, half * 2 * 0.9); prev = q; } }
+    } else if (type === 'truss') {
+      for (const sg of [-1, 1]) { const lat = sg * (half - 0.2); for (let s = a; s < b; s += 10) { const e = Math.min(b, s + 10); B.beam(steel, P(R, s, lat, 7.5, base), P(R, e, lat, 7.5, base), 0.5); B.beam(steel, P(R, s, lat, -0.2, base), P(R, e, lat, -0.2, base), 0.6); B.beam(steel, P(R, s, lat, -0.2, base), P(R, e, lat, 7.5, base), 0.3); B.beam(steel, P(R, s, lat, 0, base), P(R, s, lat, 7.5, base), 0.3); } }
+      for (let s = a; s < b; s += 10) B.beam(steel, P(R, s, -(half - 0.2), 7.5, base), P(R, s, half - 0.2, 7.5, base), 0.25);
+    }
+    // landhoofden
+    for (const se of [br.s0, br.s1]) if (se >= ch.s0 && se < ch.s1) { const p = P(R, se, 0, 0, base); const gnd = groundAt(W, se, 0); const h = Math.max(2, R.elev(se) - gnd + 2); B.box(type === 'arch' ? stone : mat('concrete'), p[0], R.elev(se) - 0.8 - h / 2, p[2], 4, h, half * 2 + 2, R.heading(se)); }
+  }
+}

@@ -14,7 +14,7 @@ import { ORIGIN } from '../../src/world/origin.js';
 import { TrainView } from '../../src/trains/view.js';
 import { makeCatalog } from '../../src/traffic/timetable.js';
 const q = new URLSearchParams(location.search);
-const route = new Route(await (await fetch('../../data/routes/hamburg-hannover.json')).json());
+const route = new Route(await (await fetch('../../data/routes/' + (q.get('route') || 'hamburg-hannover') + '.json')).json());
 const infra = new Infra(route); const ilk = new Interlocking(infra); ilk.updateAspects();
 const W = { route, infra, ilk, drops: buildDrops(route), tsr: [], season: q.get('season') || 'summer' };
 const R = new Renderer(document.getElementById('c'));

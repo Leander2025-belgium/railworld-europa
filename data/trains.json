@@ -73,7 +73,7 @@
   "tee_a": 26.4,
   "tee_r": 26.4,
   "nwagen": 26.4,
-  "wag_cover": 16.0
+  "wag_cover": 16
  },
  "trains": [
   {
@@ -115,7 +115,7 @@
     "tractiveKN": 400,
     "vmax": 280,
     "davis": [
-     6.0,
+     6,
      0.055,
      0.00105
     ],
@@ -136,7 +136,8 @@
     "wsp": true
    },
    "desc": "Eerste ICE-generatie (1991): twee motorwagens met twaalf rijtuigen en een Bordrestaurant met verhoogd dak.",
-   "lengthM": 343.0
+   "lengthM": 343,
+   "country": "DE"
   },
   {
    "id": "ice2",
@@ -186,13 +187,14 @@
     "mgBrake": true,
     "regen": true,
     "rotFactor": 1.06,
-    "tracTau": 1.0,
+    "tracTau": 1,
     "payloadT": 35,
     "auxKW": 180,
     "wsp": true
    },
    "desc": "Halve ICE-1-trein met één motorwagen en een stuurstandrijtuig.",
-   "lengthM": 212.0
+   "lengthM": 212,
+   "country": "DE"
   },
   {
    "id": "ice3",
@@ -248,7 +250,8 @@
     "wsp": true
    },
    "desc": "Elektrisch treinstel met gespreide aandrijving, 300 km/h. Wervelstroomrem en een lounge achter de cabine.",
-   "lengthM": 206.5
+   "lengthM": 206.5,
+   "country": "DE"
   },
   {
    "id": "ice406",
@@ -306,7 +309,8 @@
     "wsp": true
    },
    "desc": "Meersysteemversie voor Nederland, België en Frankrijk – vier pantografen op het dak.",
-   "lengthM": 206.5
+   "lengthM": 206.5,
+   "country": "DE"
   },
   {
    "id": "ice408",
@@ -364,7 +368,8 @@
     "wsp": true
    },
    "desc": "Nieuwste ICE 3-generatie (Velaro MS) met ETCS, fietsplaatsen en frequentiedoorlatende ramen.",
-   "lengthM": 206.5
+   "lengthM": 206.5,
+   "country": "DE"
   },
   {
    "id": "ice411",
@@ -399,11 +404,11 @@
     "tractiveKN": 200,
     "vmax": 230,
     "davis": [
-     3.0,
+     3,
      0.03,
      0.0006
     ],
-    "serviceDecel": 1.0,
+    "serviceDecel": 1,
     "pnDecel": 0.9,
     "emDecel": 1.25,
     "brakeSystem": "ep",
@@ -420,7 +425,8 @@
     "wsp": true
    },
    "desc": "Kantelbaktrein voor bochtige trajecten, 230 km/h.",
-   "lengthM": 189.7
+   "lengthM": 189.7,
+   "country": "DE"
   },
   {
    "id": "ice4",
@@ -464,7 +470,7 @@
      0.05,
      0.0009
     ],
-    "serviceDecel": 1.0,
+    "serviceDecel": 1,
     "pnDecel": 0.9,
     "emDecel": 1.25,
     "brakeSystem": "ep",
@@ -481,7 +487,8 @@
     "wsp": true
    },
    "desc": "Ruggengraat van het ICE-net: 12 rijtuigen, 918 zitplaatsen, Bordrestaurant en acht fietsplaatsen.",
-   "lengthM": 355.5
+   "lengthM": 355.5,
+   "country": "DE"
   },
   {
    "id": "ic101",
@@ -518,7 +525,7 @@
     "tractiveKN": 300,
     "vmax": 200,
     "davis": [
-     5.0,
+     5,
      0.04,
      0.0008
     ],
@@ -539,7 +546,8 @@
     "wsp": true
    },
    "desc": "Klassieke Intercity met Adtranz BR 101 en Bpmz/Apmz-rijtuigen, stuurstandrijtuig met \"Karlsruher Kopf\".",
-   "lengthM": 210.6
+   "lengthM": 210.6,
+   "country": "DE"
   },
   {
    "id": "ic2",
@@ -595,7 +603,8 @@
     "wsp": true
    },
    "desc": "Dubbeldeks-Intercity met Traxx-locomotief en stuurstandrijtuig.",
-   "lengthM": 157.9
+   "lengthM": 157.9,
+   "country": "DE"
   },
   {
    "id": "kiss",
@@ -633,7 +642,7 @@
      0.035,
      0.0007
     ],
-    "serviceDecel": 1.0,
+    "serviceDecel": 1,
     "pnDecel": 0.9,
     "emDecel": 1.25,
     "brakeSystem": "ep",
@@ -650,7 +659,8 @@
     "wsp": true
    },
    "desc": "Dubbeldeks treinstel van Stadler, 200 km/h, met Intercity-interieur.",
-   "lengthM": 160.7
+   "lengthM": 160.7,
+   "country": "DE"
   },
   {
    "id": "ec",
@@ -710,7 +720,8 @@
     "wsp": true
    },
    "desc": "Internationale EuroCity met Siemens Vectron.",
-   "lengthM": 210.1
+   "lengthM": 210.1,
+   "country": "DE"
   },
   {
    "id": "nightjet",
@@ -769,7 +780,8 @@
     "wsp": true
    },
    "desc": "Nachttrein met slaaprijtuigen, ligrijtuigen en zitrijtuigen.",
-   "lengthM": 210.4
+   "lengthM": 210.4,
+   "country": "DE"
   },
   {
    "id": "re146",
@@ -804,7 +816,7 @@
     "tractiveKN": 300,
     "vmax": 160,
     "davis": [
-     4.0,
+     4,
      0.035,
      0.0007
     ],
@@ -825,7 +837,8 @@
     "wsp": true
    },
    "desc": "Rode regionale trein: Traxx-locomotief met dubbeldeksrijtuigen.",
-   "lengthM": 157.9
+   "lengthM": 157.9,
+   "country": "DE"
   },
   {
    "id": "desirohc",
@@ -859,7 +872,7 @@
      0.03,
      0.0006
     ],
-    "serviceDecel": 1.0,
+    "serviceDecel": 1,
     "pnDecel": 0.95,
     "emDecel": 1.25,
     "brakeSystem": "ep",
@@ -876,7 +889,8 @@
     "wsp": true
    },
    "desc": "Vierdelig treinstel: enkeldeks eindrijtuigen en dubbeldeks middenrijtuigen.",
-   "lengthM": 106.9
+   "lengthM": 106.9,
+   "country": "DE"
   },
   {
    "id": "mireo",
@@ -905,7 +919,7 @@
     "tractiveKN": 200,
     "vmax": 160,
     "davis": [
-     2.0,
+     2,
      0.025,
      0.0004
     ],
@@ -926,7 +940,8 @@
     "wsp": true
    },
    "desc": "Lichtgewicht lagevloertrein met hoge energie-efficiëntie.",
-   "lengthM": 72.1
+   "lengthM": 72.1,
+   "country": "DE"
   },
   {
    "id": "flirt",
@@ -977,7 +992,8 @@
     "wsp": true
    },
    "desc": "Snel optrekkend Stadler-treinstel met Jakobs-draaistellen.",
-   "lengthM": 77.5
+   "lengthM": 77.5,
+   "country": "DE"
   },
   {
    "id": "coradia",
@@ -1010,7 +1026,7 @@
      0.026,
      0.00045
     ],
-    "serviceDecel": 1.0,
+    "serviceDecel": 1,
     "pnDecel": 0.95,
     "emDecel": 1.25,
     "brakeSystem": "ep",
@@ -1027,7 +1043,8 @@
     "wsp": true
    },
    "desc": "Elektrisch treinstel van Alstom met hoge instap.",
-   "lengthM": 57.8
+   "lengthM": 57.8,
+   "country": "DE"
   },
   {
    "id": "talent2",
@@ -1060,7 +1077,7 @@
      0.026,
      0.00045
     ],
-    "serviceDecel": 1.0,
+    "serviceDecel": 1,
     "pnDecel": 0.95,
     "emDecel": 1.25,
     "brakeSystem": "ep",
@@ -1077,7 +1094,8 @@
     "wsp": true
    },
    "desc": "Herkenbaar aan de ronde \"hamsterbak\"-kop.",
-   "lengthM": 60.8
+   "lengthM": 60.8,
+   "country": "DE"
   },
   {
    "id": "lint",
@@ -1126,7 +1144,8 @@
     "wsp": true
    },
    "desc": "Dieseltreinstel voor niet-geëlektrificeerde lijnen.",
-   "lengthM": 42.5
+   "lengthM": 42.5,
+   "country": "DE"
   },
   {
    "id": "br423",
@@ -1158,12 +1177,12 @@
     "tractiveKN": 160,
     "vmax": 140,
     "davis": [
-     2.0,
+     2,
      0.025,
      0.0005
     ],
     "serviceDecel": 1.1,
-    "pnDecel": 1.0,
+    "pnDecel": 1,
     "emDecel": 1.4,
     "brakeSystem": "ep",
     "edKN": 150,
@@ -1179,7 +1198,8 @@
     "wsp": true
    },
    "desc": "Vierdelige S-Bahn met acht deuren per zijde – snel optrekken en remmen.",
-   "lengthM": 71.7
+   "lengthM": 71.7,
+   "country": "DE"
   },
   {
    "id": "br430",
@@ -1211,12 +1231,12 @@
     "tractiveKN": 165,
     "vmax": 140,
     "davis": [
-     2.0,
+     2,
      0.025,
      0.0005
     ],
     "serviceDecel": 1.15,
-    "pnDecel": 1.0,
+    "pnDecel": 1,
     "emDecel": 1.4,
     "brakeSystem": "ep",
     "edKN": 160,
@@ -1232,7 +1252,8 @@
     "wsp": true
    },
    "desc": "Opvolger van de 423 met doorloopbare wagenovergangen en nieuwe kop.",
-   "lengthM": 71.7
+   "lengthM": 71.7,
+   "country": "DE"
   },
   {
    "id": "br474",
@@ -1268,7 +1289,7 @@
      0.0005
     ],
     "serviceDecel": 1.1,
-    "pnDecel": 1.0,
+    "pnDecel": 1,
     "emDecel": 1.4,
     "brakeSystem": "ep",
     "edKN": 120,
@@ -1284,7 +1305,8 @@
     "wsp": true
    },
    "desc": "Hamburgse S-Bahn, 100 km/h (stroomrail; deze versie rijdt hier onder bovenleiding).",
-   "lengthM": 53.9
+   "lengthM": 53.9,
+   "country": "DE"
   },
   {
    "id": "br490",
@@ -1320,7 +1342,7 @@
      0.0005
     ],
     "serviceDecel": 1.15,
-    "pnDecel": 1.0,
+    "pnDecel": 1,
     "emDecel": 1.4,
     "brakeSystem": "ep",
     "edKN": 140,
@@ -1336,7 +1358,8 @@
     "wsp": true
    },
    "desc": "Nieuwe Hamburgse S-Bahn met meersysteemuitrusting.",
-   "lengthM": 53.9
+   "lengthM": 53.9,
+   "country": "DE"
   },
   {
    "id": "br185",
@@ -1400,13 +1423,14 @@
     "mgBrake": false,
     "regen": true,
     "rotFactor": 1.06,
-    "tracTau": 2.0,
+    "tracTau": 2,
     "payloadT": 0,
     "auxKW": 40,
     "wsp": true
    },
    "desc": "Zware goederentrein (~1400 t, G-rem): lange remwegen en langzaam optrekken.",
-   "lengthM": 345.8
+   "lengthM": 345.8,
+   "country": "DE"
   },
   {
    "id": "br187",
@@ -1470,13 +1494,14 @@
     "mgBrake": false,
     "regen": true,
     "rotFactor": 1.06,
-    "tracTau": 2.0,
+    "tracTau": 2,
     "payloadT": 0,
     "auxKW": 40,
     "wsp": true
    },
    "desc": "Zware goederentrein (~1400 t, G-rem): lange remwegen en langzaam optrekken.",
-   "lengthM": 389.7
+   "lengthM": 389.7,
+   "country": "DE"
   },
   {
    "id": "br193",
@@ -1540,13 +1565,14 @@
     "mgBrake": false,
     "regen": true,
     "rotFactor": 1.06,
-    "tracTau": 2.0,
+    "tracTau": 2,
     "payloadT": 0,
     "auxKW": 40,
     "wsp": true
    },
    "desc": "Zware goederentrein (~1400 t, G-rem): lange remwegen en langzaam optrekken.",
-   "lengthM": 332.2
+   "lengthM": 332.2,
+   "country": "DE"
   },
   {
    "id": "br189",
@@ -1610,13 +1636,14 @@
     "mgBrake": false,
     "regen": true,
     "rotFactor": 1.06,
-    "tracTau": 2.0,
+    "tracTau": 2,
     "payloadT": 0,
     "auxKW": 40,
     "wsp": true
    },
    "desc": "Zware goederentrein (~1400 t, G-rem): lange remwegen en langzaam optrekken.",
-   "lengthM": 318.4
+   "lengthM": 318.4,
+   "country": "DE"
   },
   {
    "id": "br01",
@@ -1665,7 +1692,7 @@
     "mgBrake": false,
     "regen": false,
     "rotFactor": 1.12,
-    "tracTau": 1.0,
+    "tracTau": 1,
     "payloadT": 20,
     "auxKW": 0,
     "wsp": false
@@ -1676,7 +1703,8 @@
     "waterM3": 34
    },
    "desc": "Legendarische sneltreinlocomotief (2'C1'). Beheer stoomdruk, water en kolen.",
-   "lengthM": 112.6
+   "lengthM": 112.6,
+   "country": "DE"
   },
   {
    "id": "br103",
@@ -1734,7 +1762,8 @@
     "wsp": true
    },
    "desc": "Legendarische Trans-Europ-Express-locomotief, 200 km/h, met trapschakelaar.",
-   "lengthM": 156.7
+   "lengthM": 156.7,
+   "country": "DE"
   },
   {
    "id": "br218",
@@ -1768,7 +1797,7 @@
     "tractiveKN": 245,
     "vmax": 140,
     "davis": [
-     3.0,
+     3,
      0.03,
      0.0006
     ],
@@ -1783,13 +1812,1422 @@
     "mgBrake": false,
     "regen": false,
     "rotFactor": 1.08,
-    "tracTau": 3.0,
+    "tracTau": 3,
     "payloadT": 30,
     "auxKW": 60,
     "wsp": true
    },
    "desc": "Dieselhydraulische locomotief met \"Silberling\"-rijtuigen.",
-   "lengthM": 125.6
+   "lengthM": 125.6,
+   "country": "DE"
+  },
+  {
+   "id": "nmbs_m6",
+   "name": "NMBS M6 + HLE 18",
+   "model": "M6 dubbeldeks (Bombardier)",
+   "cat": "regional",
+   "built": 2002,
+   "family": "loco",
+   "loco": "br146",
+   "traction": "electric",
+   "lzb": false,
+   "cab": "loco",
+   "sound": "loco",
+   "livery": {
+    "body": "#eef1f4",
+    "stripe": "#0a3b8c",
+    "window": "#141b24",
+    "loco": "#eef1f4",
+    "locoAccent": "#0a3b8c",
+    "front": "#f6c400"
+   },
+   "formation": [
+    "taurus",
+    "dosto",
+    "dosto",
+    "dosto",
+    "dosto",
+    "dosto_ctrlR"
+   ],
+   "seats": 690,
+   "phys": {
+    "massT": 390,
+    "powerKW": 5000,
+    "tractiveKN": 300,
+    "vmax": 160,
+    "davis": [
+     4,
+     0.035,
+     0.0007
+    ],
+    "serviceDecel": 0.9,
+    "pnDecel": 0.9,
+    "emDecel": 1.25,
+    "brakeSystem": "P",
+    "edKN": 150,
+    "edKW": 5600,
+    "adhesionRatio": 0.22,
+    "antiSlip": true,
+    "mgBrake": false,
+    "regen": true,
+    "rotFactor": 1.07,
+    "tracTau": 1.2,
+    "payloadT": 50,
+    "auxKW": 180,
+    "wsp": true
+   },
+   "desc": "Dubbeldeks duwtrein met HLE 18 – het IC-werkpaard tussen Oostende, Brussel en Luik.",
+   "lengthM": 159.2,
+   "country": "BE",
+   "protect": [
+    "TBL1+",
+    "ETCS"
+   ],
+   "v3": true
+  },
+  {
+   "id": "nmbs_m7",
+   "name": "NMBS M7",
+   "model": "M7 dubbeldeks (CAF/Alstom)",
+   "cat": "regional",
+   "built": 2018,
+   "family": "loco",
+   "loco": "br146",
+   "traction": "electric",
+   "lzb": false,
+   "cab": "loco",
+   "sound": "loco",
+   "livery": {
+    "body": "#f2f3f5",
+    "stripe": "#0a3b8c",
+    "window": "#141b24",
+    "loco": "#f2f3f5",
+    "locoAccent": "#0a3b8c",
+    "front": "#f6c400"
+   },
+   "formation": [
+    "taurus",
+    "dosto",
+    "dosto",
+    "dosto",
+    "dosto_ctrlR"
+   ],
+   "seats": 560,
+   "phys": {
+    "massT": 360,
+    "powerKW": 5000,
+    "tractiveKN": 300,
+    "vmax": 200,
+    "davis": [
+     4,
+     0.035,
+     0.0007
+    ],
+    "serviceDecel": 0.9,
+    "pnDecel": 0.9,
+    "emDecel": 1.25,
+    "brakeSystem": "P",
+    "edKN": 150,
+    "edKW": 5600,
+    "adhesionRatio": 0.22,
+    "antiSlip": true,
+    "mgBrake": false,
+    "regen": true,
+    "rotFactor": 1.07,
+    "tracTau": 1.2,
+    "payloadT": 50,
+    "auxKW": 180,
+    "wsp": true
+   },
+   "desc": "Nieuwste dubbeldeksrijtuigen van de NMBS met stuurstand.",
+   "lengthM": 131.5,
+   "country": "BE",
+   "protect": [
+    "TBL1+",
+    "ETCS"
+   ],
+   "v3": true
+  },
+  {
+   "id": "nmbs_i11",
+   "name": "NMBS I11 + HLE 18",
+   "model": "I11 (IC-rijtuigen)",
+   "cat": "ic",
+   "built": 2008,
+   "family": "loco",
+   "loco": "br193",
+   "traction": "electric",
+   "lzb": true,
+   "etcs": true,
+   "cab": "loco",
+   "sound": "loco",
+   "livery": {
+    "body": "#eef1f4",
+    "stripe": "#0a3b8c",
+    "window": "#141b24",
+    "loco": "#eef1f4",
+    "locoAccent": "#0a3b8c"
+   },
+   "formation": [
+    "taurus",
+    "ec_a",
+    "ec_b",
+    "ec_b",
+    "ec_b",
+    "ec_b",
+    "ic_ctrlR"
+   ],
+   "seats": 470,
+   "phys": {
+    "massT": 380,
+    "powerKW": 5000,
+    "tractiveKN": 300,
+    "vmax": 200,
+    "davis": [
+     4.6,
+     0.04,
+     0.0008
+    ],
+    "serviceDecel": 0.9,
+    "pnDecel": 0.85,
+    "emDecel": 1.25,
+    "brakeSystem": "P",
+    "edKN": 150,
+    "edKW": 6400,
+    "adhesionRatio": 0.22,
+    "antiSlip": true,
+    "mgBrake": true,
+    "regen": true,
+    "rotFactor": 1.07,
+    "tracTau": 1.2,
+    "payloadT": 35,
+    "auxKW": 250,
+    "wsp": true
+   },
+   "desc": "Snelle IC-duwtrein Oostende – Brussel – Eupen.",
+   "lengthM": 184.4,
+   "country": "BE",
+   "protect": [
+    "TBL1+",
+    "ETCS"
+   ],
+   "v3": true
+  },
+  {
+   "id": "nmbs_am08",
+   "name": "NMBS AM08 Desiro",
+   "model": "AM08 Desiro ML",
+   "cat": "sbahn",
+   "built": 2012,
+   "family": "desirohc",
+   "traction": "electric",
+   "cab": "emu",
+   "sound": "emu",
+   "livery": {
+    "body": "#eef1f4",
+    "stripe": "#0a3b8c",
+    "window": "#141b24",
+    "front": "#f6c400"
+   },
+   "formation": [
+    "dhce",
+    "dhcm",
+    "dhceR"
+   ],
+   "seats": 280,
+   "phys": {
+    "massT": 212,
+    "powerKW": 4000,
+    "tractiveKN": 240,
+    "vmax": 160,
+    "davis": [
+     2.8,
+     0.03,
+     0.0006
+    ],
+    "serviceDecel": 1,
+    "pnDecel": 0.95,
+    "emDecel": 1.25,
+    "brakeSystem": "ep",
+    "edKN": 200,
+    "edKW": 4000,
+    "adhesionRatio": 0.5,
+    "antiSlip": true,
+    "mgBrake": false,
+    "regen": true,
+    "rotFactor": 1.06,
+    "tracTau": 0.5,
+    "payloadT": 40,
+    "auxKW": 120,
+    "wsp": true
+   },
+   "desc": "Driedelig treinstel voor S-treinen rond Brussel en Antwerpen.",
+   "lengthM": 81.1,
+   "country": "BE",
+   "protect": [
+    "TBL1+",
+    "ETCS"
+   ],
+   "v3": true
+  },
+  {
+   "id": "nmbs_am96",
+   "name": "NMBS AM96",
+   "model": "AM96 (Bombardier/ACEC)",
+   "cat": "ic",
+   "built": 1996,
+   "family": "coradia",
+   "traction": "electric",
+   "cab": "emu",
+   "sound": "emu",
+   "livery": {
+    "body": "#d5d9de",
+    "stripe": "#0a3b8c",
+    "window": "#141b24",
+    "front": "#f6c400"
+   },
+   "formation": [
+    "core",
+    "corm",
+    "coreR"
+   ],
+   "seats": 230,
+   "phys": {
+    "massT": 125,
+    "powerKW": 2160,
+    "tractiveKN": 180,
+    "vmax": 160,
+    "davis": [
+     2.1,
+     0.026,
+     0.00045
+    ],
+    "serviceDecel": 1,
+    "pnDecel": 0.95,
+    "emDecel": 1.25,
+    "brakeSystem": "ep",
+    "edKN": 150,
+    "edKW": 2160,
+    "adhesionRatio": 0.55,
+    "antiSlip": true,
+    "mgBrake": false,
+    "regen": true,
+    "rotFactor": 1.06,
+    "tracTau": 0.5,
+    "payloadT": 22,
+    "auxKW": 80,
+    "wsp": true
+   },
+   "desc": "Driedelig IC-treinstel met ronde koppen (gangway-neus).",
+   "lengthM": 58.7,
+   "country": "BE",
+   "protect": [
+    "TBL1+"
+   ],
+   "v3": true
+  },
+  {
+   "id": "nmbs_am80",
+   "name": "NMBS AM80 \"Break\"",
+   "model": "AM80",
+   "cat": "regional",
+   "built": 1981,
+   "family": "sbahn",
+   "variant": "474",
+   "traction": "electric",
+   "cab": "emu",
+   "sound": "sbahn",
+   "livery": {
+    "body": "#d5d9de",
+    "stripe": "#0a3b8c",
+    "window": "#141b24"
+   },
+   "formation": [
+    "sbe",
+    "sbeR"
+   ],
+   "seats": 150,
+   "phys": {
+    "massT": 112,
+    "powerKW": 1500,
+    "tractiveKN": 140,
+    "vmax": 140,
+    "davis": [
+     1.9,
+     0.025,
+     0.0005
+    ],
+    "serviceDecel": 1.1,
+    "pnDecel": 1,
+    "emDecel": 1.4,
+    "brakeSystem": "ep",
+    "edKN": 120,
+    "edKW": 1500,
+    "adhesionRatio": 0.6,
+    "antiSlip": true,
+    "mgBrake": false,
+    "regen": true,
+    "rotFactor": 1.08,
+    "tracTau": 0.35,
+    "payloadT": 35,
+    "auxKW": 50,
+    "wsp": true
+   },
+   "desc": "Tweedelig motorstel – de \"Break\" uit de jaren ’80.",
+   "lengthM": 37,
+   "country": "BE",
+   "protect": [
+    "TBL1+"
+   ],
+   "v3": true
+  },
+  {
+   "id": "lineas_hle13",
+   "name": "Lineas HLE 13 + goederen",
+   "model": "HLE 13 (Alstom)",
+   "cat": "freight",
+   "built": 1997,
+   "family": "loco",
+   "loco": "br185",
+   "traction": "electric",
+   "lzb": true,
+   "cab": "loco",
+   "sound": "freight",
+   "livery": {
+    "body": "#555b60",
+    "stripe": "#7ab800",
+    "window": "#141b24",
+    "loco": "#7ab800",
+    "locoAccent": "#1d1d1b"
+   },
+   "formation": [
+    "br185",
+    "wag_container",
+    "wag_container",
+    "wag_cover",
+    "wag_cover",
+    "wag_tank",
+    "wag_tank",
+    "wag_container",
+    "wag_container",
+    "wag_coal",
+    "wag_coal",
+    "wag_cover",
+    "wag_container"
+   ],
+   "seats": 0,
+   "wagonMix": "mixed",
+   "phys": {
+    "massT": 1381,
+    "powerKW": 5000,
+    "tractiveKN": 300,
+    "vmax": 100,
+    "davis": [
+     12,
+     0.1,
+     0.0055
+    ],
+    "serviceDecel": 0.5,
+    "pnDecel": 0.5,
+    "emDecel": 0.62,
+    "brakeSystem": "G",
+    "edKN": 150,
+    "edKW": 5600,
+    "adhesionRatio": 0.06154960173787111,
+    "antiSlip": true,
+    "mgBrake": false,
+    "regen": true,
+    "rotFactor": 1.06,
+    "tracTau": 2,
+    "payloadT": 0,
+    "auxKW": 40,
+    "wsp": true
+   },
+   "desc": "Tweespanningslocomotief met containertrein van Lineas.",
+   "lengthM": 241.5,
+   "country": "BE",
+   "protect": [
+    "TBL1+"
+   ],
+   "v3": true
+  },
+  {
+   "id": "ns_icng",
+   "name": "NS ICNG",
+   "model": "ICNG (Alstom Coradia Stream)",
+   "cat": "ic",
+   "built": 2023,
+   "family": "coradia",
+   "traction": "electric",
+   "cab": "emu",
+   "sound": "emu",
+   "livery": {
+    "body": "#ffc917",
+    "stripe": "#003082",
+    "window": "#141b24",
+    "front": "#ffc917"
+   },
+   "formation": [
+    "core",
+    "corm",
+    "corm",
+    "corm",
+    "corm",
+    "coreR"
+   ],
+   "seats": 410,
+   "phys": {
+    "massT": 300,
+    "powerKW": 4800,
+    "tractiveKN": 250,
+    "vmax": 200,
+    "davis": [
+     2.1,
+     0.026,
+     0.00045
+    ],
+    "serviceDecel": 1,
+    "pnDecel": 0.95,
+    "emDecel": 1.25,
+    "brakeSystem": "ep",
+    "edKN": 150,
+    "edKW": 2160,
+    "adhesionRatio": 0.55,
+    "antiSlip": true,
+    "mgBrake": false,
+    "regen": true,
+    "rotFactor": 1.06,
+    "tracTau": 0.5,
+    "payloadT": 22,
+    "auxKW": 80,
+    "wsp": true
+   },
+   "desc": "Intercity Nieuwe Generatie op de HSL en Antwerpen – Rotterdam.",
+   "lengthM": 113,
+   "country": "NL",
+   "protect": [
+    "ATB-EG",
+    "ETCS"
+   ],
+   "v3": true
+  },
+  {
+   "id": "ns_virm",
+   "name": "NS VIRM",
+   "model": "VIRM (dubbeldeks)",
+   "cat": "ic",
+   "built": 1994,
+   "family": "kiss",
+   "traction": "electric",
+   "lzb": true,
+   "etcs": true,
+   "cab": "emu",
+   "sound": "emu",
+   "livery": {
+    "body": "#ffc917",
+    "stripe": "#003082",
+    "window": "#141b24",
+    "front": "#ffc917"
+   },
+   "formation": [
+    "kisse",
+    "kissm",
+    "kissm",
+    "kissm",
+    "kissm",
+    "kisseR"
+   ],
+   "seats": 570,
+   "phys": {
+    "massT": 300,
+    "powerKW": 6000,
+    "tractiveKN": 300,
+    "vmax": 160,
+    "davis": [
+     3.6,
+     0.035,
+     0.0007
+    ],
+    "serviceDecel": 1,
+    "pnDecel": 0.9,
+    "emDecel": 1.25,
+    "brakeSystem": "ep",
+    "edKN": 200,
+    "edKW": 6000,
+    "adhesionRatio": 0.55,
+    "antiSlip": true,
+    "mgBrake": false,
+    "regen": true,
+    "rotFactor": 1.06,
+    "tracTau": 0.6,
+    "payloadT": 40,
+    "auxKW": 180,
+    "wsp": true
+   },
+   "desc": "Dubbeldeks intercity – de meest voorkomende NS-trein.",
+   "lengthM": 161.6,
+   "country": "NL",
+   "protect": [
+    "ATB-EG"
+   ],
+   "v3": true
+  },
+  {
+   "id": "ns_icm",
+   "name": "NS ICM Koploper",
+   "model": "ICM-III",
+   "cat": "ic",
+   "built": 1983,
+   "family": "iceT",
+   "traction": "electric",
+   "lzb": true,
+   "cab": "ice",
+   "sound": "ice3",
+   "tilting": true,
+   "livery": {
+    "body": "#ffc917",
+    "stripe": "#003082",
+    "window": "#141b24"
+   },
+   "formation": [
+    "icete",
+    "icetm",
+    "icetm",
+    "iceteR"
+   ],
+   "seats": 260,
+   "phys": {
+    "massT": 180,
+    "powerKW": 1300,
+    "tractiveKN": 120,
+    "vmax": 140,
+    "davis": [
+     3,
+     0.03,
+     0.0006
+    ],
+    "serviceDecel": 1,
+    "pnDecel": 0.9,
+    "emDecel": 1.25,
+    "brakeSystem": "ep",
+    "edKN": 180,
+    "edKW": 4000,
+    "adhesionRatio": 0.5,
+    "antiSlip": true,
+    "mgBrake": false,
+    "regen": true,
+    "rotFactor": 1.05,
+    "tracTau": 0.6,
+    "payloadT": 30,
+    "auxKW": 160,
+    "wsp": true,
+    "tilt": false
+   },
+   "desc": "Klassieke Koploper met hoge cabine (procedurele benadering).",
+   "lengthM": 110.2,
+   "country": "NL",
+   "protect": [
+    "ATB-EG"
+   ],
+   "v3": true
+  },
+  {
+   "id": "ns_sng",
+   "name": "NS SNG",
+   "model": "Sprinter Nieuwe Generatie (CAF)",
+   "cat": "sbahn",
+   "built": 2018,
+   "family": "mireo",
+   "traction": "electric",
+   "cab": "emu",
+   "sound": "emu",
+   "livery": {
+    "body": "#ffc917",
+    "stripe": "#003082",
+    "window": "#141b24",
+    "front": "#ffc917"
+   },
+   "formation": [
+    "mire",
+    "mirm",
+    "mirm",
+    "mireR"
+   ],
+   "seats": 230,
+   "phys": {
+    "massT": 120,
+    "powerKW": 2600,
+    "tractiveKN": 200,
+    "vmax": 160,
+    "davis": [
+     2,
+     0.025,
+     0.0004
+    ],
+    "serviceDecel": 1.05,
+    "pnDecel": 0.95,
+    "emDecel": 1.25,
+    "brakeSystem": "ep",
+    "edKN": 160,
+    "edKW": 2600,
+    "adhesionRatio": 0.6,
+    "antiSlip": true,
+    "mgBrake": false,
+    "regen": true,
+    "rotFactor": 1.06,
+    "tracTau": 0.4,
+    "payloadT": 25,
+    "auxKW": 80,
+    "wsp": true
+   },
+   "desc": "Gelede Sprinter met lage vloer.",
+   "lengthM": 94.4,
+   "country": "NL",
+   "protect": [
+    "ATB-EG"
+   ],
+   "v3": true
+  },
+  {
+   "id": "ns_slt",
+   "name": "NS SLT",
+   "model": "Sprinter Lighttrain",
+   "cat": "sbahn",
+   "built": 2009,
+   "family": "sbahn",
+   "variant": "423",
+   "traction": "electric",
+   "cab": "emu",
+   "sound": "sbahn",
+   "livery": {
+    "body": "#ffc917",
+    "stripe": "#003082",
+    "window": "#141b24",
+    "front": "#ffc917"
+   },
+   "formation": [
+    "sbe",
+    "sbm",
+    "sbm",
+    "sbeR"
+   ],
+   "seats": 220,
+   "phys": {
+    "massT": 119,
+    "powerKW": 2350,
+    "tractiveKN": 160,
+    "vmax": 160,
+    "davis": [
+     2,
+     0.025,
+     0.0005
+    ],
+    "serviceDecel": 1.1,
+    "pnDecel": 1,
+    "emDecel": 1.4,
+    "brakeSystem": "ep",
+    "edKN": 150,
+    "edKW": 2350,
+    "adhesionRatio": 0.6,
+    "antiSlip": true,
+    "mgBrake": false,
+    "regen": true,
+    "rotFactor": 1.08,
+    "tracTau": 0.35,
+    "payloadT": 40,
+    "auxKW": 60,
+    "wsp": true
+   },
+   "desc": "Snel optrekkende stoptrein voor de Randstad.",
+   "lengthM": 72.6,
+   "country": "NL",
+   "protect": [
+    "ATB-EG"
+   ],
+   "v3": true
+  },
+  {
+   "id": "cfl_kiss",
+   "name": "CFL KISS (2300)",
+   "model": "Stadler KISS Z2300",
+   "cat": "regional",
+   "built": 2014,
+   "family": "kiss",
+   "traction": "electric",
+   "lzb": true,
+   "etcs": true,
+   "cab": "emu",
+   "sound": "emu",
+   "livery": {
+    "body": "#f1f1f1",
+    "stripe": "#d50f25",
+    "window": "#141b24",
+    "front": "#d50f25"
+   },
+   "formation": [
+    "kisse",
+    "kissm",
+    "kisseR"
+   ],
+   "seats": 300,
+   "phys": {
+    "massT": 200,
+    "powerKW": 4000,
+    "tractiveKN": 300,
+    "vmax": 160,
+    "davis": [
+     3.6,
+     0.035,
+     0.0007
+    ],
+    "serviceDecel": 1,
+    "pnDecel": 0.9,
+    "emDecel": 1.25,
+    "brakeSystem": "ep",
+    "edKN": 200,
+    "edKW": 6000,
+    "adhesionRatio": 0.55,
+    "antiSlip": true,
+    "mgBrake": false,
+    "regen": true,
+    "rotFactor": 1.06,
+    "tracTau": 0.6,
+    "payloadT": 40,
+    "auxKW": 180,
+    "wsp": true
+   },
+   "desc": "Driedelige dubbeldeks KISS van de CFL, ook naar Koblenz.",
+   "lengthM": 81.5,
+   "country": "LU",
+   "protect": [
+    "ETCS"
+   ],
+   "v3": true
+  },
+  {
+   "id": "cfl_coradia",
+   "name": "CFL Coradia (2400)",
+   "model": "Alstom Coradia Polyvalent Z2400",
+   "cat": "regional",
+   "built": 2022,
+   "family": "coradia",
+   "traction": "electric",
+   "cab": "emu",
+   "sound": "emu",
+   "livery": {
+    "body": "#f1f1f1",
+    "stripe": "#d50f25",
+    "window": "#141b24"
+   },
+   "formation": [
+    "core",
+    "corm",
+    "coreR"
+   ],
+   "seats": 220,
+   "phys": {
+    "massT": 125,
+    "powerKW": 2160,
+    "tractiveKN": 180,
+    "vmax": 160,
+    "davis": [
+     2.1,
+     0.026,
+     0.00045
+    ],
+    "serviceDecel": 1,
+    "pnDecel": 0.95,
+    "emDecel": 1.25,
+    "brakeSystem": "ep",
+    "edKN": 150,
+    "edKW": 2160,
+    "adhesionRatio": 0.55,
+    "antiSlip": true,
+    "mgBrake": false,
+    "regen": true,
+    "rotFactor": 1.06,
+    "tracTau": 0.5,
+    "payloadT": 22,
+    "auxKW": 80,
+    "wsp": true
+   },
+   "desc": "Tweespannings-treinstel voor Luxemburg – Troisvierges – Liers.",
+   "lengthM": 58.7,
+   "country": "LU",
+   "protect": [
+    "ETCS"
+   ],
+   "v3": true
+  },
+  {
+   "id": "dsb_ic3",
+   "name": "DSB IC3 (MF)",
+   "model": "IC3 dieseltreinstel",
+   "cat": "ic",
+   "built": 1989,
+   "family": "lint",
+   "traction": "diesel",
+   "cab": "emu",
+   "sound": "diesel",
+   "livery": {
+    "body": "#ececec",
+    "stripe": "#c8102e",
+    "window": "#141b24",
+    "front": "#222222"
+   },
+   "formation": [
+    "core",
+    "corm",
+    "coreR"
+   ],
+   "seats": 140,
+   "phys": {
+    "massT": 97,
+    "powerKW": 1200,
+    "tractiveKN": 80,
+    "vmax": 180,
+    "davis": [
+     1.6,
+     0.02,
+     0.00035
+    ],
+    "serviceDecel": 0.95,
+    "pnDecel": 0.95,
+    "emDecel": 1.25,
+    "brakeSystem": "ep",
+    "edKN": 0,
+    "edKW": 630,
+    "adhesionRatio": 0.5,
+    "antiSlip": true,
+    "mgBrake": false,
+    "regen": false,
+    "rotFactor": 1.08,
+    "tracTau": 2.5,
+    "payloadT": 12,
+    "auxKW": 30,
+    "wsp": true
+   },
+   "desc": "Iconische Deense dieseltrein met rubberen frontbalg.",
+   "lengthM": 58.7,
+   "country": "DK",
+   "protect": [
+    "ATC-DK",
+    "ETCS"
+   ],
+   "v3": true
+  },
+  {
+   "id": "dsb_ir4",
+   "name": "DSB IR4 (ER)",
+   "model": "IR4 elektrisch",
+   "cat": "regional",
+   "built": 1995,
+   "family": "coradia",
+   "traction": "electric",
+   "cab": "emu",
+   "sound": "emu",
+   "livery": {
+    "body": "#ececec",
+    "stripe": "#c8102e",
+    "window": "#141b24",
+    "front": "#222222"
+   },
+   "formation": [
+    "core",
+    "corm",
+    "corm",
+    "coreR"
+   ],
+   "seats": 210,
+   "phys": {
+    "massT": 125,
+    "powerKW": 2160,
+    "tractiveKN": 180,
+    "vmax": 160,
+    "davis": [
+     2.1,
+     0.026,
+     0.00045
+    ],
+    "serviceDecel": 1,
+    "pnDecel": 0.95,
+    "emDecel": 1.25,
+    "brakeSystem": "ep",
+    "edKN": 150,
+    "edKW": 2160,
+    "adhesionRatio": 0.55,
+    "antiSlip": true,
+    "mgBrake": false,
+    "regen": true,
+    "rotFactor": 1.06,
+    "tracTau": 0.5,
+    "payloadT": 22,
+    "auxKW": 80,
+    "wsp": true
+   },
+   "desc": "Elektrische zuster van de IC3, vaak gekoppeld over de Storebælt.",
+   "lengthM": 76.8,
+   "country": "DK",
+   "protect": [
+    "ATC-DK",
+    "ETCS"
+   ],
+   "v3": true
+  },
+  {
+   "id": "dsb_vectron",
+   "name": "DSB Vectron + dubbeldeks",
+   "model": "Siemens Vectron EB",
+   "cat": "ic",
+   "built": 2019,
+   "family": "loco",
+   "loco": "br193",
+   "traction": "electric",
+   "lzb": true,
+   "etcs": true,
+   "cab": "loco",
+   "sound": "loco",
+   "livery": {
+    "body": "#ececec",
+    "stripe": "#c8102e",
+    "window": "#141b24",
+    "loco": "#2d2f33",
+    "locoAccent": "#c8102e"
+   },
+   "formation": [
+    "br193",
+    "dosto_ic",
+    "dosto_ic",
+    "dosto_ic",
+    "dosto_ic",
+    "dosto_ctrlR"
+   ],
+   "seats": 560,
+   "phys": {
+    "massT": 380,
+    "powerKW": 6400,
+    "tractiveKN": 300,
+    "vmax": 160,
+    "davis": [
+     4.6,
+     0.04,
+     0.0008
+    ],
+    "serviceDecel": 0.9,
+    "pnDecel": 0.85,
+    "emDecel": 1.25,
+    "brakeSystem": "P",
+    "edKN": 150,
+    "edKW": 6400,
+    "adhesionRatio": 0.22,
+    "antiSlip": true,
+    "mgBrake": true,
+    "regen": true,
+    "rotFactor": 1.07,
+    "tracTau": 1.2,
+    "payloadT": 35,
+    "auxKW": 250,
+    "wsp": true
+   },
+   "desc": "Vectron-locomotief met Deense dubbeldeksrijtuigen.",
+   "lengthM": 158.9,
+   "country": "DK",
+   "protect": [
+    "ATC-DK",
+    "ETCS"
+   ],
+   "v3": true
+  },
+  {
+   "id": "obb_railjet",
+   "name": "ÖBB Railjet",
+   "model": "Railjet (Taurus + 7 rijtuigen)",
+   "cat": "hst",
+   "built": 2008,
+   "family": "loco",
+   "loco": "br193",
+   "traction": "electric",
+   "lzb": true,
+   "etcs": true,
+   "cab": "loco",
+   "sound": "loco",
+   "livery": {
+    "body": "#7a1f2b",
+    "stripe": "#4b4b4b",
+    "window": "#141b24",
+    "loco": "#7a1f2b",
+    "locoAccent": "#c0c0c0"
+   },
+   "formation": [
+    "taurus",
+    "ec_a",
+    "ec_a",
+    "ec_bistro",
+    "ec_b",
+    "ec_b",
+    "ec_b",
+    "ic_ctrlR"
+   ],
+   "seats": 408,
+   "phys": {
+    "massT": 430,
+    "powerKW": 6400,
+    "tractiveKN": 300,
+    "vmax": 230,
+    "davis": [
+     4.6,
+     0.04,
+     0.0008
+    ],
+    "serviceDecel": 0.9,
+    "pnDecel": 0.85,
+    "emDecel": 1.25,
+    "brakeSystem": "P",
+    "edKN": 150,
+    "edKW": 6400,
+    "adhesionRatio": 0.22,
+    "antiSlip": true,
+    "mgBrake": true,
+    "regen": true,
+    "rotFactor": 1.07,
+    "tracTau": 1.2,
+    "payloadT": 35,
+    "auxKW": 250,
+    "wsp": true
+   },
+   "desc": "Hogesnelheids-duwtrein van de ÖBB, ook via München en Innsbruck.",
+   "lengthM": 211.7,
+   "country": "AT",
+   "protect": [
+    "PZB",
+    "LZB",
+    "ETCS"
+   ],
+   "v3": true
+  },
+  {
+   "id": "obb_cityjet",
+   "name": "ÖBB Cityjet",
+   "model": "Siemens Desiro ML (4744)",
+   "cat": "sbahn",
+   "built": 2015,
+   "family": "desirohc",
+   "traction": "electric",
+   "cab": "emu",
+   "sound": "emu",
+   "livery": {
+    "body": "#f2f2f2",
+    "stripe": "#d0102e",
+    "window": "#141b24",
+    "front": "#d0102e"
+   },
+   "formation": [
+    "dhce",
+    "dhcm",
+    "dhceR"
+   ],
+   "seats": 244,
+   "phys": {
+    "massT": 212,
+    "powerKW": 4000,
+    "tractiveKN": 240,
+    "vmax": 160,
+    "davis": [
+     2.8,
+     0.03,
+     0.0006
+    ],
+    "serviceDecel": 1,
+    "pnDecel": 0.95,
+    "emDecel": 1.25,
+    "brakeSystem": "ep",
+    "edKN": 200,
+    "edKW": 4000,
+    "adhesionRatio": 0.5,
+    "antiSlip": true,
+    "mgBrake": false,
+    "regen": true,
+    "rotFactor": 1.06,
+    "tracTau": 0.5,
+    "payloadT": 40,
+    "auxKW": 120,
+    "wsp": true
+   },
+   "desc": "S-Bahn-treinstel van Tirol en Wenen.",
+   "lengthM": 81.1,
+   "country": "AT",
+   "protect": [
+    "PZB"
+   ],
+   "v3": true
+  },
+  {
+   "id": "obb_talent",
+   "name": "ÖBB Cityjet Talent 3",
+   "model": "Bombardier Talent 3",
+   "cat": "regional",
+   "built": 2019,
+   "family": "talent2",
+   "traction": "electric",
+   "cab": "emu",
+   "sound": "emu",
+   "livery": {
+    "body": "#f2f2f2",
+    "stripe": "#d0102e",
+    "window": "#141b24"
+   },
+   "formation": [
+    "tl2e",
+    "tl2m",
+    "tl2m",
+    "tl2eR"
+   ],
+   "seats": 200,
+   "phys": {
+    "massT": 120,
+    "powerKW": 2020,
+    "tractiveKN": 170,
+    "vmax": 160,
+    "davis": [
+     2.1,
+     0.026,
+     0.00045
+    ],
+    "serviceDecel": 1,
+    "pnDecel": 0.95,
+    "emDecel": 1.25,
+    "brakeSystem": "ep",
+    "edKN": 140,
+    "edKW": 2020,
+    "adhesionRatio": 0.55,
+    "antiSlip": true,
+    "mgBrake": false,
+    "regen": true,
+    "rotFactor": 1.06,
+    "tracTau": 0.5,
+    "payloadT": 22,
+    "auxKW": 80,
+    "wsp": true
+   },
+   "desc": "Talent 3 – ook in Tirol (Mittenwaldbahn).",
+   "lengthM": 79.4,
+   "country": "AT",
+   "protect": [
+    "PZB"
+   ],
+   "v3": true
+  },
+  {
+   "id": "rhb_allegra",
+   "name": "RhB Allegra",
+   "model": "ABe 8/12 (Stadler)",
+   "cat": "regional",
+   "built": 2010,
+   "family": "flirt",
+   "traction": "electric",
+   "cab": "emu",
+   "sound": "emu",
+   "livery": {
+    "body": "#c8102e",
+    "stripe": "#f2f2f2",
+    "window": "#141b24"
+   },
+   "formation": [
+    "flre",
+    "flrm",
+    "flreR"
+   ],
+   "seats": 100,
+   "phys": {
+    "massT": 107,
+    "powerKW": 2600,
+    "tractiveKN": 260,
+    "vmax": 100,
+    "davis": [
+     2.3,
+     0.026,
+     0.00045
+    ],
+    "serviceDecel": 1.05,
+    "pnDecel": 0.95,
+    "emDecel": 1.25,
+    "brakeSystem": "ep",
+    "edKN": 160,
+    "edKW": 3000,
+    "adhesionRatio": 0.55,
+    "antiSlip": true,
+    "mgBrake": false,
+    "regen": true,
+    "rotFactor": 1.06,
+    "tracTau": 0.4,
+    "payloadT": 25,
+    "auxKW": 90,
+    "wsp": true
+   },
+   "desc": "Driedelig meterspoortreinstel, tot 7 % hellingen (hier max. 3,5 %).",
+   "lengthM": 51.7,
+   "country": "CH",
+   "narrow": true,
+   "body": {
+    "W": 2.65,
+    "H": 0.92
+   },
+   "carLen": {
+    "flre": 18.5,
+    "flreR": 18.5,
+    "flrm": 12
+   },
+   "protect": [
+    "ZSI 127"
+   ],
+   "v3": true
+  },
+  {
+   "id": "rhb_ge44",
+   "name": "RhB Ge 4/4 III + RE",
+   "model": "Ge 4/4 III",
+   "cat": "regional",
+   "built": 1993,
+   "family": "loco",
+   "loco": "br193",
+   "traction": "electric",
+   "lzb": true,
+   "etcs": true,
+   "cab": "loco",
+   "sound": "loco",
+   "livery": {
+    "body": "#c8102e",
+    "stripe": "#f2f2f2",
+    "window": "#141b24",
+    "loco": "#c8102e",
+    "locoAccent": "#f2f2f2"
+   },
+   "formation": [
+    "br146",
+    "ic_b",
+    "ic_b",
+    "ic_a",
+    "ic_b",
+    "ic_b"
+   ],
+   "seats": 260,
+   "phys": {
+    "massT": 230,
+    "powerKW": 2400,
+    "tractiveKN": 205,
+    "vmax": 100,
+    "davis": [
+     4.6,
+     0.04,
+     0.0008
+    ],
+    "serviceDecel": 0.9,
+    "pnDecel": 0.85,
+    "emDecel": 1.25,
+    "brakeSystem": "P",
+    "edKN": 150,
+    "edKW": 6400,
+    "adhesionRatio": 0.22,
+    "antiSlip": true,
+    "mgBrake": true,
+    "regen": true,
+    "rotFactor": 1.07,
+    "tracTau": 1.2,
+    "payloadT": 35,
+    "auxKW": 250,
+    "wsp": true
+   },
+   "desc": "RegioExpress Chur – St. Moritz achter een Ge 4/4 III.",
+   "lengthM": 113.9,
+   "country": "CH",
+   "narrow": true,
+   "body": {
+    "W": 2.65,
+    "H": 0.92
+   },
+   "carLen": {
+    "br146": 16,
+    "ic_a": 18.5,
+    "ic_b": 18.5
+   },
+   "protect": [
+    "ZSI 127"
+   ],
+   "v3": true
+  },
+  {
+   "id": "rhb_glacier",
+   "name": "Glacier Express",
+   "model": "Ge 4/4 III + panoramarijtuigen",
+   "cat": "ic",
+   "built": 2006,
+   "family": "loco",
+   "loco": "br193",
+   "traction": "electric",
+   "lzb": true,
+   "etcs": true,
+   "cab": "loco",
+   "sound": "loco",
+   "livery": {
+    "body": "#c8102e",
+    "stripe": "#f2f2f2",
+    "window": "#141b24",
+    "loco": "#c8102e",
+    "locoAccent": "#f2f2f2"
+   },
+   "formation": [
+    "br146",
+    "ec_a",
+    "ec_a",
+    "ec_bistro",
+    "ec_b",
+    "ec_b"
+   ],
+   "seats": 230,
+   "phys": {
+    "massT": 240,
+    "powerKW": 2400,
+    "tractiveKN": 205,
+    "vmax": 100,
+    "davis": [
+     4.6,
+     0.04,
+     0.0008
+    ],
+    "serviceDecel": 0.9,
+    "pnDecel": 0.85,
+    "emDecel": 1.25,
+    "brakeSystem": "P",
+    "edKN": 150,
+    "edKW": 6400,
+    "adhesionRatio": 0.22,
+    "antiSlip": true,
+    "mgBrake": true,
+    "regen": true,
+    "rotFactor": 1.07,
+    "tracTau": 1.2,
+    "payloadT": 35,
+    "auxKW": 250,
+    "wsp": true
+   },
+   "desc": "Panoramatrein over de Albula (UNESCO-werelderfgoed).",
+   "lengthM": 113.9,
+   "country": "CH",
+   "narrow": true,
+   "body": {
+    "W": 2.65,
+    "H": 0.92
+   },
+   "carLen": {
+    "br146": 16,
+    "ec_a": 18.5,
+    "ec_b": 18.5,
+    "ec_bistro": 18.5
+   },
+   "protect": [
+    "ZSI 127"
+   ],
+   "v3": true
   }
  ]
 }

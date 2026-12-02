@@ -1,7 +1,7 @@
 // Wereldbeheer: chunk-streaming langs de route, ver-terrein, floating origin, tijdgebudgetteerd opbouwen.
 import * as THREE from 'three';
 import { ORIGIN, anchor, unanchor, maybeShift } from './origin.js';
-import { TerrainCore, chunkCols } from './terrainCore.js';
+import { TerrainCore, chunkCols, computeChunk, computeFar } from './terrainCore.js';
 import { buildTrackChunk, prepareStatic, updateSignalVisual } from '../railway/trackMesh.js';
 import { buildScenery, overpassList, buildRivers, updateCrossing } from './scenery.js';
 import { buildVegetation, WIND } from './vegetation.js';
@@ -21,14 +21,51 @@ export class World {
     this.terrainMat = new THREE.MeshStandardMaterial({ vertexColors: true, map: grass.map, normalMap: grass.normalMap, roughness: 0.95, metalness: 0 });
     this.terrainMat.normalScale.set(0.6, 0.6);
     this.farMat = this.terrainMat.clone(); this.farMat.polygonOffset = true; this.farMat.polygonOffsetFactor = 2; this.farMat.polygonOffsetUnits = 8;
-    this.worker = new Worker(new URL('./terrainWorker.js', import.meta.url), { type: 'module' });
     this.ready = new Promise(res => { this._res = res; });
-    this.worker.onmessage = (e) => this.onMsg(e.data);
-    this.worker.onerror = (e) => { console.error('terreinworker', e); };
-    this.worker.postMessage({ type: 'init', route: W.route.data, stations: this.terrainStations() });
+    this.health = { timeouts: 0, retries: 0, fallbacks: 0, restarts: 0, errors: 0 };
+    this.startWorker();
     this.rivers = buildRivers(W, this.scene, anchor);
     this.far = null; this.farCenter = null; this.farPending = false;
     this.camS = 0; this.dirHint = 1; this.dynAll = [];
+  }
+  // ---- worker met herstel: time-outs, retries met backoff, herstart, fallback in de hoofdthread ----
+  startWorker() {
+    try { this.worker?.terminate(); } catch (e) { }
+    try {
+      this.worker = new Worker(new URL('./terrainWorker.js', import.meta.url), { type: 'module' });
+      this.worker.onmessage = (e) => this.onMsg(e.data);
+      this.worker.onerror = (e) => { console.error('terreinworker', e.message || e); this.health.errors++; this.workerDead = true; };
+      this.worker.postMessage({ type: 'init', route: this.W.route.data, stations: this.terrainStations() });
+      this.workerDead = false; this.workerStart = performance.now(); this.workerReady = false;
+    } catch (e) { console.error('worker niet beschikbaar, terrein in hoofdthread', e); this.workerDead = true; this.noWorker = true; this._res(); }
+  }
+  post(msg) {
+    if (this.noWorker || this.workerDead) return false;
+    try { this.worker.postMessage(msg); return true; } catch (e) { this.workerDead = true; return false; }
+  }
+  // chunk op de hoofdthread berekenen (laatste redmiddel; blokkeert kort maar laat de game nooit vastlopen)
+  computeLocal(msg) {
+    this.health.fallbacks++;
+    try { const r = msg.type === 'far' ? computeFar(this.W.route, this.W.terrain, { ...msg, cover: msg.cover || 0 }) : computeChunk(this.W.route, this.W.terrain, msg); this.onMsg(r); }
+    catch (e) { console.error('terrein-fallback mislukt', e); if (msg.type === 'far') this.farPending = false; else { const p = this.pending.get(msg.id); this.pending.delete(msg.id); if (p) { p.ch.dead = true; this.chunks.delete(p.ch.i); } } }
+  }
+  failPending(id, why) {
+    const p = this.pending.get(id); if (!p) return; this.pending.delete(id);
+    if (p.ch.dead) return; p.tries++; this.health.retries++;
+    if (p.tries >= 3 || this.noWorker) { const nid = id + 'L'; this.pending.set(nid, { ...p, id: nid }); this.computeLocal({ ...p.msg, id: nid }); return; }
+    // opnieuw aanvragen met backoff
+    p.retryAt = performance.now() + 400 * p.tries * p.tries; this.retryList = (this.retryList || []).concat([p]);
+  }
+  watchdog() {
+    const now = performance.now();
+    if (!this.workerReady && !this.noWorker && now - this.workerStart > 15000) { console.warn('terreinworker reageert niet; herstart'); this.health.restarts++; if (this.health.restarts > 2) { this.noWorker = true; this._res(); } else this.startWorker(); }
+    if (this.workerDead && !this.noWorker) { this.health.restarts++; if (this.health.restarts > 2) { this.noWorker = true; this._res(); } else { this.startWorker(); for (const [id] of [...this.pending]) this.failPending(id, 'crash'); this.farPending = false; } }
+    for (const [id, p] of [...this.pending]) if (now - p.t0 > (this.initialLoad ? 20000 : 10000)) { this.health.timeouts++; this.failPending(id, 'timeout'); }
+    if (this.farPending && now - this.farT0 > 20000) { this.health.timeouts++; this.farPending = false; this.farFails = (this.farFails || 0) + 1; }
+    if (this.retryList && this.retryList.length) {
+      const due = this.retryList.filter(p => p.retryAt <= now); this.retryList = this.retryList.filter(p => p.retryAt > now);
+      for (const p of due) { if (p.ch.dead) continue; const id = 'c' + p.ch.i + '_r' + p.tries + '_' + Math.random().toString(36).slice(2, 6); const np = { ...p, id, t0: performance.now(), msg: { ...p.msg, id } }; this.pending.set(id, np); if (!this.post(np.msg)) this.failPending(id, 'post'); }
+    }
   }
   terrainStations() {
     return this.W.infra.stations.map(st => {
@@ -39,9 +76,9 @@ export class World {
     }).concat(this.W.route.yards.map(y => ({ s: y.s, half: 6.9, len: y.length, layout: 'yard', yard: { side: y.side, lat0: 20, lat1: 24 + y.tracks * 5 + 6, len: y.length } })));
   }
   onMsg(m) {
-    if (m.type === 'ready') { this._res(); return; }
-    if (m.type === 'error') { console.error('worker', m.msg); const p = this.pending.get(m.id); if (p) this.pending.delete(m.id); return; }
-    if (m.type === 'chunk') { const ch = this.pending.get(m.id); this.pending.delete(m.id); if (!ch || ch.dead) return; Object.assign(ch, { rows: m.rows, ncols: m.cols, pos: m.pos, col: m.col, bx: m.bx, bz: m.bz, covL: m.covL, covR: m.covR, cols: chunkCols(m.covL, m.covR) }); ch.stage = 0; this.queue.push(ch); return; }
+    if (m.type === 'ready') { this.workerReady = true; this._res(); return; }
+    if (m.type === 'error') { console.error('worker', m.msg); this.health.errors++; if (m.id === 'far') { this.farPending = false; this.farFails = (this.farFails || 0) + 1; } else this.failPending(m.id, 'error'); return; }
+    if (m.type === 'chunk') { const pp = this.pending.get(m.id); const ch = pp && pp.ch; this.pending.delete(m.id); if (!ch || ch.dead) return; Object.assign(ch, { rows: m.rows, ncols: m.cols, pos: m.pos, col: m.col, bx: m.bx, bz: m.bz, covL: m.covL, covR: m.covR, cols: chunkCols(m.covL, m.covR) }); ch.stage = 0; this.queue.push(ch); return; }
     if (m.type === 'far') { this.farPending = false; this.setFar(m); }
   }
   // ---- chunk-hoogtebemonstering in (s, lat) ----
@@ -59,6 +96,8 @@ export class World {
   blocked(wx, wz, s, lat, grass) {
     const W = this.W, al = Math.abs(lat);
     if (al < W.terrain.corridorHalf(s, Math.sign(lat) || 1) + (grass ? 1.5 : 10)) return true;
+    const R = W.route; if (al < 40 && (R.tunnelAt?.(s) || R.bridgeAt?.(s, 15))) return true; // geen bomen/huizen in tunnels of op bruggen
+    if (R.tunnelAt?.(s - 40) && R.tunnelAt?.(s + 40) && al < 120) return true;
     for (const st of W.infra.stations) { const d = Math.abs(s - st.s); if (d < st.platLen / 2 + st.maxTrans + 60 && al < (st.layout === 'hbf' ? 110 : st.passenger ? 70 : 30) && (!grass || al < 45)) return true; }
     const rv = W.terrain.river(wx, wz); if (rv && rv.d < rv.rv.width / 2 + 18) return true;
     for (const o of W.overpasses) if (Math.abs(o.s - s) < 14) return true;
@@ -89,8 +128,10 @@ export class World {
   }
   requestChunk(i) {
     const R = this.W.route, s0 = i * CH, s1 = Math.min(R.L, s0 + CH); if (s1 - s0 < 20) return;
-    const ch = { i, s0, s1, stage: -1, lod: 0 }; this.chunks.set(i, ch); const id = 'c' + i + '_' + Math.random().toString(36).slice(2, 7); this.pending.set(id, ch);
-    this.worker.postMessage({ type: 'chunk', id, s0, s1, step: STEP, W: gfx().lateral, season: this.season, snow: this.snow });
+    const ch = { i, s0, s1, stage: -1, lod: 0 }; this.chunks.set(i, ch); const id = 'c' + i + '_' + Math.random().toString(36).slice(2, 7);
+    const msg = { type: 'chunk', id, s0, s1, step: STEP, W: gfx().lateral, season: this.season, snow: this.snow };
+    this.pending.set(id, { ch, id, msg, t0: performance.now(), tries: 0 });
+    if (!this.post(msg)) this.failPending(id, 'post');
   }
   disposeChunk(ch) {
     ch.dead = true; if (ch.group) { unanchor(ch.group); this.scene.remove(ch.group); ch.group.traverse(o => { if (o.isMesh || o.isInstancedMesh) { if (o.geometry && !o.geometry.userData.shared) o.geometry.dispose(); if (o.material && o.material.userData && o.material.userData.chunkOwned) o.material.dispose(); } }); }
@@ -106,6 +147,7 @@ export class World {
   }
   // ---- per frame ----
   update(dt, camWorld, camDir, t) {
+    this.watchdog();
     if (maybeShift(camWorld.x, camWorld.z, 2000)) this.r.camera.position.set(camWorld.x - ORIGIN.x, this.r.camera.position.y, camWorld.z - ORIGIN.z);
     const g = gfx(), R = this.W.route;
     const near = R.nearest(camWorld.x, camWorld.z, 20); if (near) this.camS = near.s;
@@ -123,7 +165,7 @@ export class World {
     while (this.queue.length && performance.now() - t0 < budget) { const ch = this.queue[0]; if (this.buildStep(ch)) this.queue.shift(); }
     // ver-terrein
     if (!this.farPending && (!this.farCenter || Math.hypot(camWorld.x - this.farCenter[0], camWorld.z - this.farCenter[1]) > 3000)) {
-      this.farPending = true; const size = Math.max(14000, g.view * 2.6); this.worker.postMessage({ type: 'far', id: 'far', cx: Math.round(camWorld.x / 100) * 100, cz: Math.round(camWorld.z / 100) * 100, size, n: g.view > 6000 ? 160 : 112, season: this.season, snow: this.snow, cover: g.lateral * 0.5 });
+      this.farPending = true; const size = Math.max(14000, g.view * 2.6); const fm = { type: 'far', id: 'far', cx: Math.round(camWorld.x / 100) * 100, cz: Math.round(camWorld.z / 100) * 100, size, n: g.view > 6000 ? 160 : 112, season: this.season, snow: this.snow, cover: g.lateral * 0.5 }; this.farT0 = performance.now(); if ((this.farFails || 0) >= 3 || !this.post(fm)) this.computeLocal(fm);
     }
     // dynamische elementen
     WIND.time.value = t;

@@ -4,6 +4,19 @@ import { TrainPhysics } from '../physics/trainPhysics.js';
 import { aiControl } from './driverAI.js';
 
 export function trainSpec(catalog, id) { const t = catalog.byId[id]; if (!t) throw new Error('onbekende trein ' + id); return t; }
+// Zware goederentreinen inkorten als de loc de steilste helling van de route niet kan nemen
+// (in werkelijkheid: schuiflok of beperkte treinmassa, bv. Ronheide bij Aken). Geeft een afgeleide spec met minder wagens.
+export function fitForRoute(catalog, spec, route) {
+  if (spec.cat !== 'freight' || !route) return spec; const key = spec.id + '~' + (route.data?.id || 'r'); if (catalog.byId[key]) return catalog.byId[key];
+  let G = 0; for (let s = 300; s < route.L - 300; s += 100) { let a = 0; for (let k = -2; k <= 2; k++) a += route.grade(s + k * 100); G = Math.max(G, Math.abs(a / 5)); }
+  const p = spec.phys, g = 9.81, Fmax = 0.8 * Math.min(p.tractiveKN * 1000, 85000 * g * 0.3); // aandrijfmassa loc ≈ 85 t, μ ≈ 0,3
+  const totT = p.massT + (p.payloadT || 0); const needT = Fmax / (g * (G + 0.004)) / 1000;
+  if (needT >= totT) { catalog.byId[key] = spec; return spec; }
+  const nW = spec.formation.length - 1, locoT = 85, wagonT = (totT - locoT) / Math.max(1, nW); const keep = Math.max(3, Math.min(nW, Math.floor((needT - locoT) / wagonT)));
+  const f = (1 + keep * wagonT / locoT) / (1 + nW * wagonT / locoT); const L1 = spec.lengthM / spec.formation.length;
+  const d = { ...spec, id: key, baseId: spec.id, formation: spec.formation.slice(0, 1 + keep), lengthM: Math.round((spec.lengthM - (nW - keep) * L1) * 10) / 10, phys: { ...p, massT: p.massT * f, payloadT: (p.payloadT || 0) * f }, note: `ingekort tot ${keep} wagens voor ${(G * 100).toFixed(1)} % helling` };
+  catalog.byId[key] = d; return d;
+}
 export function makeCatalog(json) { const byId = {}; for (const t of json.trains) byId[t.id] = t; return { ...json, byId }; }
 
 // Simuleer een rit langs haltes en geef per halte de aankomsttijd (s sinds vertrek) + profiel
@@ -33,7 +46,7 @@ export function generateTimetable(ctx, ttJson, catalog, opts = {}) {
   const stopPos = (stId, dir, loopPref) => { const st = infra.stationById[stId]; const trs = infra.tracksOf(st, dir); const tr = (loopPref && trs.find(x => !x.main)) || trs.find(x => x.main); return { st, tr, s: tr.stopS }; };
   for (const line of ttJson.lines) {
     // langzaamste materieel bepaalt de rijtijd
-    const types = line.trains.map(id => trainSpec(catalog, id));
+    const types = line.trains.map(id => fitForRoute(catalog, trainSpec(catalog, id), route));
     const slow = types.slice().sort((a, b) => (a.phys.powerKW / a.phys.massT) - (b.phys.powerKW / b.phys.massT) || a.phys.vmax - b.phys.vmax)[0];
     for (const dl of line.dirs) {
       const dir = dl.dir; const stops = dl.stops.map(id => stopPos(id, dir, line.loop));
@@ -60,7 +73,7 @@ export function generateTimetable(ctx, ttJson, catalog, opts = {}) {
           st.push({ station: stops[k].st.id, name: stops[k].st.name, arr, dep, track: stops[k].tr.no, trackId: stops[k].tr.id, s: stops[k].s });
         }
         runs.push({
-          id: (line.product === 'GC' ? 'GC ' : line.product + ' ') + num, num, product: line.product, line: line.label, lineId: line.id, typeId: type.id, dir,
+          id: (line.product === 'GC' ? 'GC ' : line.product + ' ') + num, num, product: line.product, line: line.label, lineId: line.id, typeId: type.id, baseTypeId: type.baseId || type.id, dir,
           origin: dl.origin, dest: dl.dest, stops: st, startEdge, endEdge: contEnd, freight: !!line.freight, loopPref: !!line.loop,
           spawnTime: startEdge ? base - 5 : tDep - (line.freight ? 120 : 300), edgeStart, edgeEnd,
           profile: prof.prof.map(([tt, s]) => [base + tt * 1.04, s]), cancelled: false

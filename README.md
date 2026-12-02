@@ -1,53 +1,85 @@
-# Treinsimulator Deutschland 2.0
+# RailWorld Europe 3.0
 
-Browsergebaseerde Duitse spoorwegsimulator (Three.js, WebGL2) met het traject **Hamburg Hbf – Hamburg-Harburg – Winsen – Lüneburg – Uelzen – Celle – Hannover Hbf** op ware schaal (≈175 km), 16 stations/haltes, het rangeerterrein Maschen, 30 treintypes en vier speelmodi.
+Spoorwegsimulator in de browser (Three.js, geen build-stap), met spoorgeometrie uit **OpenStreetMap** (via Overture Maps) en **echte hoogtedata** (AWS Terrain Tiles / Terrarium). Opvolger van *Treinsimulator Deutschland 2.0*. Alle v2-modi blijven bestaan: machinist, reiziger, conducteur, treindienstleider, carrière, tutorial en collectie.
 
-## Starten
-
-Browsers laden ES-modules en JSON niet vanaf `file://`, dus de game draait via een kleine lokale webserver. Alles staat lokaal; er is geen internet nodig.
-
-| Systeem | Starten |
+## Snel starten
+| Systeem | Opdracht |
 |---|---|
-| Windows | dubbelklik `start-windows.bat` |
-| macOS | dubbelklik `start-macos.command` (eerste keer: rechtsklik → Open) |
+| Windows | `start-windows.bat` dubbelklikken |
+| macOS | `start-macos.command` dubbelklikken (de eerste keer: rechtsklik → Open) |
 | Linux | `./start-linux.sh` |
-| Handmatig | `node server.mjs 8080` of `python3 -m http.server 8080`, open dan http://localhost:8080/ |
+| Elk systeem | `node server.mjs 8080` → http://localhost:8080/ |
+| Docker | `docker compose up --build` → http://localhost:8080/ (zie de opmerking in LIMITATIONS) |
 
-Vereist: Node.js 18+ **of** Python 3, en een recente browser met WebGL2 (Chrome, Edge, Firefox of Safari 16+).
+- Vereist Node.js 18+. Zonder Node valt het script terug op Python 3, maar dan zonder Control Center.
+- Browser: recente Chrome, Edge, Firefox of Safari met WebGL2.
+- **Control Center:** http://localhost:8080/control. Toont CPU, RAM, opslag, datagroottes, de status per land/regio en taken voor route-generatie.
 
-## Speelmodi
-* **Machinist**: interactieve 3D-cabine (hendels slepen, knoppen klikken) of toetsenbord/gamepad. Werkende PZB 90, LZB, SIFA en AFB, en Ks-seinen met voorseinen, Zs 3 en Zs 1. Verder Lf 6/Lf 7-borden, deurvrijgave aan de perronzijde en een rijrapport.
-  * Drie moeilijkheden: *beginner* (assistentie en autopilot), *gevorderd* en *expert* (koude start, volledige bediening).
-* **Passagier / vrije wereld**: je begint op het stationsplein en loopt het station in. Je kunt:
-  * tickets kopen (automaat of smartphone) en vertrekborden lezen;
-  * zelf in- en uitstappen, door alle rijtuigen lopen, gaan zitten, het toilet of de Bordbistro bezoeken en overstappen.
-* **Conducteur**: kaartcontrole bij AI-reizigers, deuren sluiten, vertrekopdracht (Zp 9), omroepen, reizigers helpen, deurstoringen verhelpen en incidenten melden.
-* **Treindienstleider**: schematisch spoorbeeld met live bezetting. Je kunt rijwegen en perrons toewijzen (ook voor inhalingen), seinen vasthouden, Zs 1 geven, stations op handbediening zetten, en je ziet een conflictvoorspelling en vertragingen.
-* **Carrière**: zeven rangen van leerling tot instructeur, met een theorie-examen, praktijkexamens, XP, virtueel salaris, statistieken en rijrapporten.
-* **Tutorial**: begeleide eerste rit met de S-Bahn (pantograaf, hoofdschakelaar, richting, deuren, SIFA).
+## Inhoud (gemeten, niet geschat)
+**8 speelbare routes, samen 1.007,8 km**, gegenereerd uit het OSM-spoornet:
+
+| Route | Landen | km | Stations | Tunnels | Bruggen | Hoogte | Beveiliging |
+|---|---|---|---|---|---|---|---|
+| Hamburg – Lüneburg – Uelzen – Celle – Hannover | DE | 179,7 | 16 | 0 | 22 | −1 tot 118 m | PZB/LZB |
+| Oostende – Brugge – Gent – Brussel | BE | 112,0 | 9 | 1 | 6 | −1 tot 68 m | TBL1+ |
+| Brussel – Leuven – Luik – Aken – Keulen | BE→DE | 232,2 | 43 | 12 | 29 | 14 tot 286 m | TBL1+ → PZB |
+| Antwerpen – Roosendaal – Dordrecht – Rotterdam | BE→NL | 94,5 | 18 | 3 | 3 | −3 tot 27 m | TBL1+ → ATB-EG |
+| Luxembourg – Ettelbruck – Clervaux – Troisvierges | LU | 70,0 | 18 | 15 | 10 | 198 tot 433 m | ETCS (vereenvoudigd) |
+| København – Roskilde – Storebælt – Odense | DK | 166,6 | 15 | 5 | 8 | −8 tot 60 m | ATC (vereenvoudigd) |
+| Garmisch-Partenkirchen – Mittenwald – Seefeld – Innsbruck | DE→AT | 61,0 | 15 | 11 | 16 | 571 tot 1185 m | PZB |
+| Albulabahn Chur – St. Moritz (meterspoor) | CH | 91,8 | 24 | 28 | 23 | 559 tot 1854 m | ZSI 127 (vereenvoudigd) |
+
+**Geïmporteerd maar nog niet speelbaar:** het volledige OSM-spoornet van DE, BE, NL, LU, FR, CH, AT en DK. Dit is zichtbaar op de Europakaart in het spel.
+- 276.180 graafranden.
+- 14.271 stations en haltes.
+- Kilometers per land: DE 81.589 · FR 62.159 · AT 12.140 · CH 10.435 · BE 8.935 · NL 7.368 · DK 4.862 · LU 729. Dit zijn afzonderlijke sporen inclusief emplacementen, geen lijnkilometers.
+- FR heeft nog geen speelbare route.
+
+**53 treintypes:** de 30 uit v2 plus 23 nieuwe.
+- NMBS: M6, M7, I11, AM08, AM96, AM80 en Lineas HLE 13.
+- NS: ICNG, VIRM, ICM, SNG, SLT.
+- CFL: KISS, Coradia.
+- DSB: IC3, IR4, Vectron.
+- ÖBB: Railjet, Cityjet, Talent 3.
+- RhB: Allegra, Ge 4/4 III, Glacier Express.
+
+**5 talen:** NL, DE, EN, FR, DA.
+
+Zie `FEATURES.md` (wat precies werkt), `LIMITATIONS.md` (wat ontbreekt) en `TESTS.md` (testresultaten).
 
 ## Bediening (machinist)
-`W/S` tractie · `A/D` rem · `X` hendel 0 · `Spatie` noodrem · `Q` PZB Wachsam · `R` PZB Frei · `B` Befehl · `F` SIFA · `T` deuren · `[`/`]` deurvrijgave links/rechts · `P` pantograaf · `O` hoofdschakelaar · `V` richting · `L` lichten · `I` ruitenwissers · `K` AFB · `PgUp/PgDn` AFB-snelheid · `H` hoorn · `C` camera · `Z` tijdversnelling · `N` smartphone · `F1` hulp · `F3` diagnose · `F5` opslaan · `Esc` menu.
+- W/S: tractie · A/D: rem · spatie: noodrem.
+- Q: bevestigen. Afhankelijk van het land is dat PZB Wachsam, TBL1+-bevestiging of de ATB-bel.
+- R: vrijgeven · F: SIFA · T: deuren · C: camera · N: smartphone · Esc: menu.
 
-Gamepad: linkerstick = hendel, triggers = rem, A = hoorn, B = noodrem, X = deuren, Y = PZB, LB = Frei, RB = SIFA.
+## Data opnieuw opbouwen (optioneel, internet nodig)
+```sh
+pip install pyarrow fsspec aiohttp requests
+python3 tools/import/overture_rail.py --out raw_rail.ndjson          # ~380.000 segmenten, ~3-4 min
+python3 tools/import/overture_stations.py --out raw_stations.ndjson --borders borders.json
+python3 tools/import/build_network.py --raw raw_rail.ndjson --stations raw_stations.ndjson --borders borders.json --out data/world
+node tools/routegen/routegen.mjs [route-id ...]   # specs in tools/routegen/routes.json; DEM-tegels worden gecachet in tools/cache/dem
+node tools/routegen/mapdata.mjs                   # data voor de Europakaart
+node tools/trains/add_v3_trains.mjs               # treindatabase v3
+```
 
-Op mobiel verschijnen schermknoppen of een virtuele joystick.
+Een nieuwe route toevoegen:
+1. Voeg een spec toe aan `tools/routegen/routes.json`. Geef daarin op:
+   - `via`-stations (namen uit `data/world/stations.json`);
+   - `classes`;
+   - `maxGrade`;
+   - `sections` (snelheden);
+   - `landmarks` (namen van tunnels en bruggen).
+2. Draai `routegen`.
 
-## Structuur
-Zie `docs/ARCHITECTURE.md`. Content staat in `data/`:
-* route: `data/routes/`
-* treinen: `data/trains.json`
-* dienstregeling: `data/timetables/`
-* carrière: `data/career.json`
-* vertalingen: `data/i18n/`
+De route verschijnt daarna automatisch in het spel en op de kaart.
 
 ## Tests
-* `npm test`: 20 Node-tests (fysica, PZB/LZB/SIFA, interlocking, 2 uur verkeerssimulatie, opslag, weer).
-* `node tests/e2e/smoke.cjs '<scenario-json>'`: Playwright-rooktest per modus (vereist Playwright).
+- `npm test`: 35 Node-tests (fysica, beveiliging, interlocking, dienstregeling, routes, netwerkgraaf, server).
+- `node tests/e2e/smoke.cjs '<scenario-json>' <map>`: end-to-end test met Playwright, inclusief screenshots.
 
-Zie verder:
-* `TESTS.md`
-* `LIMITATIONS.md`
-* `FEATURES.md`
-* `CHANGELOG.md`
-* `LICENSES.md`
+## Bronnen en licenties
+Zie `LICENSES.md`.
+- © OpenStreetMap-bijdragers (ODbL), via Overture Maps.
+- Hoogtedata: AWS Terrain Tiles (Mapzen/Terrarium; bronnen o.a. SRTM en EU-DEM).
+- Three.js (MIT).

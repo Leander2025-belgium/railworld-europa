@@ -24,7 +24,7 @@ export class Infra {
       for (const d of DIRS) {
         const plats = lay.plats(d).map((p, i) => { const lat0 = d > 0 ? p.lat0 : -p.lat1, lat1 = d > 0 ? p.lat1 : -p.lat0; const pl = { id: st.id + ':' + d + ':' + i, station: st, lat0, lat1, s0: st.s - st.platLen / 2, s1: st.s + st.platLen / 2, h: 0.76, tracks: [] }; this.platforms.push(pl); st.platforms.push(pl); return pl; });
         lay.tracks(d).forEach((t, i) => {
-          const no = st.trackNumbers ? String(st.trackNumbers[String(d)][i]) : (st.layout === 'yard' ? (d > 0 ? 'A' : 'B') + (i + 1) : String(i + 1));
+          const no = st.trackNumbers ? String(st.trackNumbers[String(d)][i]) : (st.layout === 'yard' ? (d > 0 ? 'A' : 'B') + (i + 1) : String(d > 0 ? 2 * i + 1 : 2 * i + 2)); // zonder opgave: oneven sporen richting +1, even richting −1 (unieke ids per station)
           const dl = Math.abs(t.lat - d * MAIN_LAT), trans = Math.max(160, dl * 13);
           const sB = st.s - d * (st.platLen / 2 + 30), sA = sB - d * trans, sC = st.s + d * (st.platLen / 2 + 30), sD = sC + d * trans;
           const pl = t.plat >= 0 ? plats[t.plat] : null;

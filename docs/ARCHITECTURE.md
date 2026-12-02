@@ -1,4 +1,4 @@
-# Architectuur – Treinsimulator Deutschland 2.0
+# Architectuur – RailWorld Europe 3.0 (bouwt voort op Treinsimulator Deutschland 2.0)
 
 Geen bundler: native ES-modules + importmap (`three` → `vendor/three/three.module.js`).
 Start altijd via een lokale webserver (zie README), omdat browsers ES-modules/JSON niet via `file://` laden.
@@ -30,3 +30,38 @@ Start altijd via een lokale webserver (zie README), omdat browsers ES-modules/JS
 | `src/net` | multiplayer-voorbereiding (snapshot-protocol, loopback) | ja |
 
 Alle content (treinen, route, dienstregeling, carrière, vertalingen) staat in `data/`.
+
+
+## v3: echte-wereldpijplijn
+```
+Overture Maps (S3, GeoParquet; OSM-afgeleid)
+  ├─ tools/import/overture_rail.py      → raw_rail.ndjson      (segmenten, klasse, tunnel/brug-intervallen, connectors)
+  └─ tools/import/overture_stations.py  → raw_stations.ndjson, borders.json
+tools/import/build_network.py           → data/world/network/<LAND>.json, stations.json, overview.json, borders.json, stats.json
+tools/routegen/routegen.mjs (+ dem.mjs) → data/routes/<id>.json, data/timetables/<id>.json, data/routes/index.json
+tools/routegen/mapdata.mjs              → data/world/map.json (Europakaart)
+```
+
+* **Netwerkgraaf** (`src/world/network.js`):
+  * Randen zijn ketens tussen OSM-verbindingspunten. Geometrie is delta-gecodeerd in stappen van 1e-5°.
+  * Routering is een randgebaseerde Dijkstra (toestand = rand + rijrichting) met een maximale afbuighoek. Treinen keren dus niet op een wissel.
+  * Meerdere start- en doelkandidaten per station zijn mogelijk.
+* **Route-JSON v3**: het v2-schema plus:
+  * `exact: true`;
+  * `gauge`;
+  * `tunnels[]` / `bridges[]` met `sa`/`sb` (s-hints) en `name`;
+  * `countries[]` met `s`;
+  * `dem` (1 km-tegels met 21×21 Int16-punten, base64, plus een ver raster van 400 m);
+  * `provenance`.
+* **Exacte modus** (`routeCore.js`):
+  * Waypoints om de 40 m zijn controlepunten. De hartlijn wordt op 1 m bemonsterd.
+  * `s` van stations en kunstwerken wordt monotoon toegekend met een zoekvenster, zodat spiralen niet verkeerd gemapt worden.
+* **Terrein** (`terrainCore.js`):
+  * `natural()` = DEM (bilineair) + fijne ruis < 1 m.
+  * In tunnels blijft het terrein liggen, met minstens ~8,5 m dekking.
+  * Onder bruggen wordt het terrein verlaagd tot ten minste 4 m onder het dek.
+* **Kunstwerken** (`structures.js`):
+  * Tunnel: buis per chunk, portalen en verlichting.
+  * Brug: type uit lengte, hoogte, land en stationsligging.
+* **Beveiliging per land**: `route.countryAt(s)` → `atpFor()` → PZB/LZB (DE/AT) of `NationalATP` (TBL1+, ATB-EG, ETCS, ATC, ZSI 127, ZUB, KVB).
+* **Server** (`server.mjs`): statische bestanden, Control Center, `/api/status`, `/api/regions` en `/api/jobs`. `handle()` is geëxporteerd voor tests.

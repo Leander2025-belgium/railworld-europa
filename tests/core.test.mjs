@@ -12,12 +12,13 @@ const spec = id => W.catalog.byId[id];
 function accelerate(id, secs, grade = 0, adhesion = 1) { const p = new TrainPhysics(spec(id)); p.ctl.power = 1; for (let t = 0; t < secs; t += 0.1) p.step(0.1, { grade, adhesion }); return p; }
 function brakeDist(id, v0, emergency = false) { const p = new TrainPhysics(spec(id)); p.v = v0; let d = 0; if (emergency) p.ctl.emergency = true; else p.ctl.brake = 1; for (let t = 0; t < 600 && p.v > 0.01; t += 0.05) d += p.step(0.05, {}); return d; }
 
-test('route op ware schaal (~175 km) met 16 stations/haltes + Maschen', () => {
-  assert.ok(W.route.L > 170000 && W.route.L < 182000, 'lengte ' + W.route.L);
+test('route uit OSM-geometrie (~180 km incl. uitloop) met 16 stations/haltes + Maschen', () => {
+  assert.ok(W.route.exact, 'exacte geometrie');
+  assert.ok(W.route.L > 175000 && W.route.L < 190000, 'lengte ' + W.route.L);
   assert.equal(W.infra.stations.length, 17);
-  assert.ok(W.route.crossings.length >= 5, 'rivierkruisingen');
+  assert.ok(W.route.bridges.length >= 5, 'OSM-bruggen ' + W.route.bridges.length);
 });
-test('hellingen blijven realistisch (< 1,25 %)', () => { let mg = 0; for (let s = 200; s < W.route.L - 200; s += 50) mg = Math.max(mg, Math.abs(W.route.grade(s))); assert.ok(mg < 0.0125, 'max ' + mg); });
+test('hellingen blijven realistisch (< 1,35 % na DEM-glad)', () => { let mg = 0; for (let s = 200; s < W.route.L - 200; s += 50) mg = Math.max(mg, Math.abs(W.route.grade(s))); assert.ok(mg < 0.0135, 'max ' + mg); });
 test('S-Bahn trekt sneller op dan een goederentrein', () => { const s = accelerate('br423', 30), g = accelerate('br185', 30); assert.ok(s.v > g.v * 2, `${s.v} vs ${g.v}`); });
 test('ICE 3 haalt > 250 km/h op vlak spoor binnen 8 minuten', () => { const p = accelerate('ice3', 480); assert.ok(p.v * 3.6 > 250, String(p.v * 3.6)); });
 test('remweg goederentrein (G) veel langer dan ICE', () => { const f = brakeDist('br185', 100 / 3.6), i = brakeDist('ice4', 100 / 3.6); assert.ok(f > i * 1.6, `${f} vs ${i}`); });
