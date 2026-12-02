@@ -27,6 +27,7 @@ export const PROFILE = {
   duct: [[-0.3, -0.62], [-0.3, -0.42], [0.3, -0.42], [0.3, -0.62]],
 };
 // collector: geometrieën per materiaal samenvoegen
+export const NAN_DROPPED = { n: 0 };
 export class Batch {
   constructor() { this.m = new Map(); }
   add(mat, geo) { if (!geo) return; if (!this.m.has(mat)) this.m.set(mat, []); this.m.get(mat).push(geo); }
@@ -38,7 +39,8 @@ export class Batch {
     for (const [mat, list] of this.m) {
       const keep = ['position', 'normal', 'uv'].concat(mat.vertexColors ? ['color'] : []);
       const clean = list.map(g => { const ng = g.index ? g.toNonIndexed() : g; for (const k of Object.keys(ng.attributes)) if (!keep.includes(k)) ng.deleteAttribute(k); if (mat.vertexColors && !ng.attributes.color) { const c = new Float32Array(ng.attributes.position.count * 3).fill(1); ng.setAttribute('color', new THREE.BufferAttribute(c, 3)); } if (!ng.attributes.uv) ng.setAttribute('uv', new THREE.BufferAttribute(new Float32Array(ng.attributes.position.count * 2), 2)); if (!ng.attributes.normal) ng.computeVertexNormals(); return ng; });
-      const merged = mergeGeometries(clean, false); clean.forEach(g => g.dispose()); list.forEach(g => g.dispose());
+      const ok = clean.filter(g => { const a = g.attributes.position.array; for (let i = 0; i < a.length; i++) if (!Number.isFinite(a[i])) { NAN_DROPPED.n++; return false; } return true; }); // ongeldige maten (bijv. ontbrekende treinparameter) niet tekenen
+      const merged = ok.length ? mergeGeometries(ok, false) : null; clean.forEach(g => g.dispose()); list.forEach(g => g.dispose());
       if (!merged) continue; merged.computeBoundingSphere();
       const mesh = new THREE.Mesh(merged, mat); mesh.castShadow = opts.cast ?? true; mesh.receiveShadow = opts.receive ?? true; parent.add(mesh); meshes.push(mesh);
     }

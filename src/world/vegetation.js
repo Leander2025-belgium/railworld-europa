@@ -126,7 +126,7 @@ export function buildVegetation(ctx, ch, group, opts) {
     for (let i = 0; i < n; i++) {
       const ss = ch.s0 + rnd() * (ch.s1 - ch.s0), side = rnd() < 0.5 ? -1 : 1, ll = side * (8.5 + Math.pow(rnd(), 1.6) * 40); const p = ch.sample(ss, ll); if (!p || opts.blocked(p.wx, p.wz, ss, ll, true)) continue;
       let reed = false; if (lc && lc.has(p.wx, p.wz)) { const c = lc.at(p.wx, p.wz); if (c === LC.road || c === LC.paved || c === LC.industrial || c === LC.railway) continue; if (c === LC.water || c === LC.wetland || near(p.wx, p.wz, LC.water, null, 4)) reed = true; }
-      tmp.position.set(p.x, p.y - 0.05, p.z); tmp.rotation.set(0, rnd() * 6.28, 0); const sc = (0.45 + rnd() * 0.45) * (reed ? 1.6 : 1); tmp.scale.set(sc, sc * (snow > 0.3 ? 0.4 : reed ? 2.4 : 0.8), sc); tmp.updateMatrix();
+      tmp.position.set(p.x, p.y - 0.05, p.z); tmp.rotation.set(0, rnd() * 6.28, 0); const sc = (0.45 + rnd() * 0.45) * (reed ? 1.05 : 1); tmp.scale.set(sc * (reed ? 0.8 : 1), sc * (snow > 0.3 ? 0.4 : reed ? 2.5 : 0.8), sc * (reed ? 0.8 : 1)); tmp.updateMatrix();
       const tint = reed ? [0.95, 0.9, 0.62] : season === 'autumn' ? [0.95, 0.8, 0.5] : [0.85 + rnd() * 0.2, 0.9 + rnd() * 0.15, 0.7 + rnd() * 0.2];
       if (!reed && S.flowers && rnd() < (season === 'spring' ? 0.18 : 0.08)) fm.push([tmp.matrix.clone(), new THREE.Color(...(rnd() < 0.5 ? S.flowers : [0.9, 0.3, 0.35]))]); else gm.push([tmp.matrix.clone(), new THREE.Color(...tint)]);
     }
