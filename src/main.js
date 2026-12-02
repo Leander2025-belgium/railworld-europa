@@ -33,6 +33,7 @@ class App {
   async selectRoute(id) { this.data = await loadRoute(id); return this.data; }
   async start(cfg) {
     audio.init(); audio.resume(); this.ui.loading(0, t('load.start'));
+    if (!cfg.trainId && cfg.mode !== 'dispatcher' && this.data) { const D = this.data, RI = (D.index || []).find(r => r.id === (cfg.route || D.routeId)) || {}; cfg = { ...cfg, trainId: RI.defaultTrain || D.trains?.trains?.[0]?.id }; } // zonder keuze: standaardtrein van de route
     if (this.ui.showroom) this.ui.showroom.on = false;
     const g = this.game = new Game(document.getElementById('gl'), this.input); window.__game = g;
     g.installMode = (gg) => { if (cfg.mode === 'driver') installDriver(gg); else if (cfg.mode !== 'dispatcher') installPassenger(gg); };
