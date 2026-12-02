@@ -133,8 +133,9 @@ export class Renderer {
     this.sunDirV = sunDir; this.nightF = night; this.dayF = day;
   }
   updateEnv(force) {
-    if (!force && performance.now() - this.envTime < 8000) return;
-    this.envTime = performance.now();
+    const sig = (this.nightF || 0) * 4 + (this.dayF || 0) * 2 + (this.skyU.cloudCover.value || 0); // licht-'handtekening'
+    if (!force && performance.now() - this.envTime < 8000 && Math.abs(sig - (this.envSig ?? -9)) < 0.12) return;
+    this.envTime = performance.now(); this.envSig = sig;
     const old = this.envRT; this.envRT = this.pmrem.fromScene(this.envScene, 0, 0.1, 100); this.scene.environment = this.envRT.texture; this.scene.environmentIntensity = 1; if (old) old.dispose();
   }
   followSun(target) { const d = this.skyU.sunDir.value; const p = d.y > 0.02 ? d : new THREE.Vector3(-d.x, 0.6, -d.z).normalize(); this.sun.position.copy(target).addScaledVector(p, 600); this.sun.target.position.copy(target); this.sun.target.updateMatrixWorld(); }

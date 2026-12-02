@@ -178,7 +178,7 @@ export function buildOsmChunk(W, ch, group, dyn, opts = {}) {
   }
   // watervlakken uit het raster (cellen van deze chunk, één cel verbreed; oever volgt het verlaagde terrein)
   out.water += waterCells(W, ch, A(M.water));
-  for (const [mat, a] of acc) { if (!a.p.length) continue; const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(a.p, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(a.n, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(a.uv, 2)); g.computeBoundingSphere();
+  for (const [mat, a] of acc) { dropNaN(a); if (!a.p.length) continue; const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(a.p, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(a.n, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(a.uv, 2)); g.computeBoundingSphere();
     const m = new THREE.Mesh(g, mat); m.castShadow = mat !== M.water && !acc.get(mat).flat && mat !== M.road && mat !== M.roadMinor && mat !== M.track && mat !== M.cycle; m.receiveShadow = true; m.name = 'osm'; group.add(m); }
   return out;
 }
@@ -191,6 +191,12 @@ function waterCells(W, ch, a) {
     const X0 = gx * C, Z0 = gz * C, X1 = X0 + C, Z1 = Z0 + C; const h = [[X0, Z0], [X1, Z0], [X1, Z1], [X0, Z1]].map(([x, z]) => waterLevel(W.terrain, x, z));
     const q = [[X0, Z0, h[0]], [X0, Z1, h[3]], [X1, Z1, h[2]], [X1, Z0, h[1]]]; for (const i of [0, 1, 2, 0, 2, 3]) { a.p.push(q[i][0] - ch.bx, q[i][2], q[i][1] - ch.bz); a.n.push(0, 1, 0); a.uv.push(q[i][0] * 0.05, q[i][1] * 0.05); } n++; } }
   return n;
+}
+// verwijdert driehoeken met ongeldige hoogtes (bijv. buiten het DEM-raster), anders faalt de bounding sphere
+function dropNaN(a) {
+  if (!a.p.some(v => !Number.isFinite(v))) return; const p = [], n = [], uv = [];
+  for (let t = 0; t < a.p.length / 9; t++) { let ok = true; for (let k = 0; k < 9; k++) if (!Number.isFinite(a.p[t * 9 + k])) { ok = false; break; } if (!ok) continue; p.push(...a.p.slice(t * 9, t * 9 + 9)); n.push(...a.n.slice(t * 9, t * 9 + 9)); uv.push(...a.uv.slice(t * 6, t * 6 + 6)); }
+  a.p = p; a.n = n; a.uv = uv;
 }
 function ribbon(W, ch, a, P, w, hf, dy, skipCorridor) {
   if (P.length < 2) return false; const R = W.route; const pts = [];

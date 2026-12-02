@@ -108,8 +108,8 @@ export const SPECIES = {
   willow: { H: [5, 8], r: 0.42, crown: 0.0, br: 12, ang: 0.32, sub: 2, leaf: 1.4, len: 0.6, pollard: true },
   chestnut: { H: [15, 24], r: 0.5, crown: 0.3, br: 7, ang: 0.85, sub: 4, leaf: 2.1, len: 0.5 },
   fruit: { H: [4, 7], r: 0.2, crown: 0.3, br: 6, ang: 1.05, sub: 3, leaf: 1.2, len: 0.6 },
-  pine: { H: [18, 28], r: 0.34, crown: 0.65, br: 9, ang: 1.2, sub: 3, leaf: 1.7, len: 0.28, conifer: true },
-  spruce: { H: [18, 32], r: 0.36, crown: 0.08, br: 22, ang: 1.65, sub: 2, leaf: 1.5, len: 0.26, conifer: true, cone: true },
+  pine: { H: [18, 28], r: 0.34, crown: 0.65, br: 9, ang: 1.2, sub: 3, leaf: 2.0, len: 0.28, conifer: true },
+  spruce: { H: [18, 32], r: 0.36, crown: 0.08, br: 22, ang: 1.65, sub: 2, leaf: 2.0, len: 0.26, conifer: true, cone: true },
 };
 function buildTree(kind, seed, lod) {
   const P = SPECIES[kind], rnd = mulberry(seed), wood = G(), leaves = G();
@@ -127,7 +127,7 @@ function buildTree(kind, seed, lod) {
     const yaw = b * 2.399 + rnd() * 0.5; const ang = P.ang * (P.cone ? 1 : 0.8 + rnd() * 0.4);
     let blen = H * P.len * (0.75 + rnd() * 0.5) * (P.cone ? (1 - u) * 1.1 + 0.08 : P.column ? 1 : 1 - u * 0.3);
     const dir = new V3(Math.sin(ang) * Math.cos(yaw), Math.cos(ang), Math.sin(ang) * Math.sin(yaw)).normalize();
-    const bp = [at.clone()], brr = [R * (P.pollard ? 0.28 : 0.45) * (1 - u * 0.5)]; const q = at.clone(); const st = lod ? 2 : 4;
+    const bp = [at.clone()], brr = [R * (P.pollard ? 0.28 : P.conifer ? 0.2 : 0.45) * (1 - u * 0.5)]; const q = at.clone(); const st = lod ? 2 : 4;
     for (let i = 1; i <= st; i++) { dir.y += P.cone ? -0.05 : P.droop ? -0.06 : 0.04; dir.normalize(); q.addScaledVector(dir, blen / st); bp.push(q.clone()); brr.push(brr[0] * (1 - i / st * 0.85)); }
     tube(bp, brr, lod ? 3 : 5, wood, 1.4);
     // zijtakken + bladkaarten
@@ -137,7 +137,7 @@ function buildTree(kind, seed, lod) {
       const d2 = dir.clone().applyAxisAngle(new V3(0, 1, 0), (rnd() - 0.5) * 2.2); d2.y += (rnd() - 0.3) * 0.6 - (P.droop || 0) * 0.5; d2.normalize();
       const l2 = blen * (0.35 + rnd() * 0.3); const e = o.clone().addScaledVector(d2, l2);
       if (!lod) tube([o, o.clone().lerp(e, 0.5), e], [brr[0] * 0.35, brr[0] * 0.22, brr[0] * 0.08], 3, wood, 1);
-      const nc = lod ? 3 : P.conifer ? 5 : 7;
+      const nc = lod ? (P.conifer ? 4 : 3) : P.conifer ? 8 : 7;
       for (let k = 0; k < nc; k++) { const cpos = o.clone().lerp(e, 0.4 + k / nc * 0.7); cpos.x += (rnd() - 0.5) * 0.8; cpos.y += (rnd() - 0.4) * 0.8; cpos.z += (rnd() - 0.5) * 0.8;
         const depth = cpos.distanceTo(center) / (H * 0.4); card(leaves, cpos, P.leaf * (lod ? 1.5 : 1), rnd, center, Math.min(1, 0.55 + depth * 0.5), P.droop ? 0.6 : P.cone ? 0.9 : 0); }
     }
