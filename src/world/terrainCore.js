@@ -1,6 +1,7 @@
 // Terreinhoogte en -kleur (puur; draait ook in een Web Worker).
 // Spoordijk/insnijding met taluds 1:1,6, vlakke stations/emplacementen, rivierbeddingen, glooiend landschap.
 import { clamp, lerp, smooth, fbm, vnoise, hash2 } from '../core/util.js';
+import { LandCover, LC } from './landcover.js';
 
 const SEASON = {
   spring: { grass: [0.36, 0.56, 0.20], crops: [[0.86, 0.78, 0.16], [0.40, 0.62, 0.24], [0.45, 0.34, 0.22], [0.50, 0.66, 0.30]], forest: [0.22, 0.32, 0.14] },
@@ -9,10 +10,18 @@ const SEASON = {
   winter: { grass: [0.40, 0.43, 0.31], crops: [[0.36, 0.30, 0.25], [0.44, 0.42, 0.33], [0.33, 0.28, 0.23], [0.40, 0.40, 0.30]], forest: [0.22, 0.22, 0.17] }
 };
 const lin = c => c.map(v => Math.pow(v, 2.2));
+const _LCO = [0, 0, 0, 0];
+// gewaskleuren per seizoen: tarwe, maïs, aardappel, suikerbiet, gerst, grasland, geploegd, groenten  (rows: rijenstructuur zichtbaar)
+const LCS = {
+  spring: { crop: [[0.38, 0.56, 0.22], [0.44, 0.36, 0.26], [0.46, 0.38, 0.28], [0.42, 0.34, 0.25], [0.42, 0.60, 0.24], [0.36, 0.56, 0.22], [0.45, 0.36, 0.26], [0.40, 0.52, 0.26]], rows: [1, 1, 1, 1, 1, 0, 1, 1], hay: [0.40, 0.58, 0.22], floor: [0.24, 0.30, 0.15], lawn: [0.32, 0.54, 0.21], lawn2: [0.28, 0.56, 0.19], reed: [0.40, 0.50, 0.26], orchard: [0.38, 0.54, 0.22], scrub: [0.30, 0.40, 0.18], alp: [0.42, 0.50, 0.26] },
+  summer: { crop: [[0.80, 0.68, 0.34], [0.24, 0.42, 0.14], [0.30, 0.46, 0.18], [0.22, 0.40, 0.15], [0.84, 0.74, 0.44], [0.33, 0.50, 0.19], [0.50, 0.40, 0.28], [0.34, 0.48, 0.20]], rows: [1, 1, 1, 1, 1, 0, 1, 1], hay: [0.52, 0.54, 0.26], floor: [0.22, 0.26, 0.13], lawn: [0.30, 0.50, 0.19], lawn2: [0.26, 0.52, 0.17], reed: [0.44, 0.50, 0.28], orchard: [0.32, 0.48, 0.18], scrub: [0.30, 0.38, 0.17], alp: [0.40, 0.48, 0.24] },
+  autumn: { crop: [[0.62, 0.54, 0.36], [0.62, 0.54, 0.30], [0.44, 0.36, 0.26], [0.30, 0.40, 0.18], [0.56, 0.50, 0.36], [0.36, 0.48, 0.20], [0.42, 0.32, 0.22], [0.40, 0.44, 0.24]], rows: [1, 1, 1, 1, 1, 0, 1, 1], hay: [0.42, 0.48, 0.22], floor: [0.34, 0.24, 0.12], lawn: [0.32, 0.46, 0.19], lawn2: [0.28, 0.48, 0.18], reed: [0.56, 0.48, 0.30], orchard: [0.42, 0.42, 0.20], scrub: [0.42, 0.32, 0.16], alp: [0.48, 0.42, 0.24] },
+  winter: { crop: [[0.40, 0.44, 0.30], [0.38, 0.32, 0.25], [0.36, 0.30, 0.24], [0.36, 0.30, 0.24], [0.40, 0.42, 0.30], [0.40, 0.44, 0.30], [0.34, 0.28, 0.22], [0.38, 0.38, 0.28]], rows: [1, 1, 1, 1, 1, 0, 1, 1], hay: [0.42, 0.44, 0.32], floor: [0.24, 0.22, 0.16], lawn: [0.38, 0.42, 0.30], lawn2: [0.36, 0.42, 0.29], reed: [0.52, 0.46, 0.34], orchard: [0.40, 0.42, 0.31], scrub: [0.32, 0.30, 0.22], alp: [0.46, 0.44, 0.36] }
+};
 
 export class TerrainCore {
-  constructor(route, stations) {
-    this.r = route;
+  constructor(route, stations, lcBuf) {
+    this.r = route; this.lc = lcBuf ? (lcBuf instanceof LandCover ? lcBuf : new LandCover(lcBuf)) : null;
     this.st = stations; // [{s, half, len, layout, yard?:{side, lat0, lat1, len}}]
     this.rivers = route.rivers.map(rv => ({ ...rv, seg: rv.P.slice(0, -1).map((p, i) => { const q = rv.P[i + 1]; return { ax: p[0], az: p[1], bx: q[0], bz: q[1], minx: Math.min(p[0], q[0]) - rv.width, maxx: Math.max(p[0], q[0]) + rv.width, minz: Math.min(p[1], q[1]) - rv.width, maxz: Math.max(p[1], q[1]) + rv.width }; }) }));
     this.coarse = new Map();
@@ -53,6 +62,7 @@ export class TerrainCore {
   height(x, z) {
     const n = this.near(x, z), lat = n.lat, al = Math.abs(lat);
     let h = this.natural(x, z, n);
+    if (this.lc && al > 9) { const w = this.waterDepth(x, z); if (w > 0) h -= w * smooth(9, 17, al); }
     const rv = this.river(x, z);
     let water = false;
     if (rv && rv.d < rv.rv.width / 2 + 70) { const bed = rv.rv.level - 2.8; const k = smooth(rv.rv.width / 2 - 4, rv.rv.width / 2 + 70, rv.d); h = lerp(bed, Math.max(h, rv.rv.level + 0.8), k); water = rv.d < rv.rv.width / 2; }
@@ -76,8 +86,41 @@ export class TerrainCore {
     }
     return h;
   }
+  // OSM-water (raster): verlaging van het maaiveld zodat er een wateroppervlak in past (sloten ondieper)
+  waterDepth(x, z) { const lc = this.lc; if (!lc.has(x, z)) return 0; let n = 0, dsum = 0; for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) { const X = x + i * 5, Z = z + j * 5; if (lc.at(X, Z) === LC.water) { n++; dsum += lc.variant(X, Z) === 1 ? 1.1 : 1.9; } } return n ? dsum / 9 : 0; }
+  // kleur + materiaal per landgebruikklasse (lineair RGB, materiaal: 1 gras, 2 bodem/verhard, 3 water, 4 akker met rijen)
+  lcColor(cls, v, season, out) {
+    const P = SEASON[season] || SEASON.summer, S = LCS[season] || LCS.summer; let c, m = 1;
+    switch (cls) {
+      case LC.farmland: { const k = v % S.crop.length; c = S.crop[k]; m = S.rows[k] ? 4 : 2; break; }
+      case LC.meadow: c = v & 1 ? P.grass : S.hay; break;
+      case LC.forest: c = S.floor; m = 2; break;
+      case LC.residential: c = [0.34, 0.40, 0.27]; break;
+      case LC.garden: case LC.park: case LC.cemetery: c = S.lawn; break;
+      case LC.sport: c = v & 2 ? [0.48, 0.30, 0.22] : S.lawn2; m = v & 2 ? 2 : 1; break;
+      case LC.industrial: c = [0.44, 0.43, 0.41]; m = 2; break;
+      case LC.paved: c = [0.40, 0.39, 0.37]; m = 2; break;
+      case LC.railway: c = v & 1 ? [0.40, 0.44, 0.30] : [0.46, 0.44, 0.38]; m = v & 1 ? 1 : 2; break;
+      case LC.construction: c = [0.50, 0.42, 0.32]; m = 2; break;
+      case LC.farmyard: c = [0.42, 0.40, 0.33]; m = 2; break;
+      case LC.water: c = v === 1 ? [0.22, 0.30, 0.14] : [0.14, 0.17, 0.14]; m = v === 1 ? 1 : 3; break; // sloot: begroeide oever (water zelf = lint)
+      case LC.wetland: c = S.reed; break;
+      case LC.orchard: case LC.vineyard: c = S.orchard; m = 4; break;
+      case LC.scrub: c = S.scrub; break;
+      case LC.sand: c = [0.78, 0.72, 0.56]; m = 2; break;
+      case LC.rock: c = [0.50, 0.48, 0.45]; m = 2; break;
+      case LC.moss: c = S.alp; break;
+      case LC.snow: c = [0.92, 0.93, 0.95]; m = 2; break;
+      case LC.road: c = [0.31, 0.43, 0.19]; m = 1; break; // weg zelf = lint (osmFeatures); raster toont berm
+      default: return null;
+    }
+    out[0] = c[0]; out[1] = c[1]; out[2] = c[2]; out[3] = m; return out;
+  }
   color(x, z, h, season, snow) {
     const P = SEASON[season] || SEASON.summer; const n = this.near(x, z), al = Math.abs(n.lat);
+    if (this.lc && al > this.corridorHalf(n.s, Math.sign(n.lat) || 1) + 1.5) { const cls = this.lc.at(x, z); if (cls) { const o = this.lcColor(cls, this.lc.variant(x, z), season, _LCO);
+      if (o) { const v = fbm(x * 0.013, z * 0.013, 2); let c = [o[0] * (0.88 + v * 0.24), o[1] * (0.88 + v * 0.24), o[2] * (0.88 + v * 0.24)];
+        if (snow > 0 && cls !== LC.water) { const s = clamp(snow * (0.85 + v * 0.3), 0, 1); c = c.map(q => lerp(q, 0.92, s)); } return lin(c); } } }
     let c = P.grass.slice();
     const v = fbm(x * 0.01, z * 0.01, 3); c = c.map((q, i) => q * (0.82 + v * 0.36));
     // akkers (gedraaid raster)
@@ -96,7 +139,8 @@ export class TerrainCore {
     if (snow > 0) { const s = clamp(snow * (0.85 + v * 0.3), 0, 1); c = c.map(q => lerp(q, 0.92, s)); }
     return lin(c);
   }
-  forestDensity(x, z, al) { if (al < 18) return 0; const f = fbm(x * 0.0016 + 11, z * 0.0016 - 4, 4); const heath = 1; return clamp((f - 0.45) * 3.2 * heath, 0, 1); }
+  forestDensity(x, z, al) { if (al < 18) return 0;
+    if (this.lc && this.lc.has(x, z)) { const c = this.lc.at(x, z); return c === LC.forest ? 1 : c === LC.scrub ? 0.45 : c === LC.wetland ? 0.25 : c === LC.park || c === LC.cemetery ? 0.18 : 0; } const f = fbm(x * 0.0016 + 11, z * 0.0016 - 4, 4); const heath = 1; return clamp((f - 0.45) * 3.2 * heath, 0, 1); }
   // laterale dekking van een nabije chunk (binnenbocht beperkt)
   coverage(s0, s1, side, W) {
     let rmin = 1e9; for (let s = s0; s <= s1; s += 25) { if (this.r.curveSign(s) === side) rmin = Math.min(rmin, this.r.radiusAt(s)); }

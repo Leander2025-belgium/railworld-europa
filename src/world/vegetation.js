@@ -3,6 +3,8 @@ import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { mulberry, hash2, clamp } from '../core/util.js';
 import { canvasTexture } from '../rendering/textures.js';
+import { treeLibrary, buildTreeInstances } from './trees.js';
+import { LC, regionOf } from './landcover.js';
 
 export const WIND = { time: { value: 0 }, strength: { value: 0.4 } };
 function windify(m, amp = 1) {
@@ -63,46 +65,70 @@ const SEAS = {
   autumn: { leaf: [0.75, 0.45, 0.12], conifer: [0.18, 0.28, 0.14], birch: [0.86, 0.7, 0.2], bloom: 0, flowers: [0.7, 0.5, 0.3] },
   winter: { leaf: null, conifer: [0.16, 0.24, 0.14], birch: null, bloom: 0, flowers: null }
 };
-// bomen/gras plaatsen in een chunk. sample(s,lat) → {x,y,z} (chunk-lokaal), dens(x,z,lat) bosdichtheid
+// soortenmix per regio en landgebruik (aandelen; gebaseerd op de typische bosbeelden van die streken)
+const MIX = {
+  flanders: { forest: { oak: 3, beech: 2, birch: 1.5, pine: 1.5, poplar: 1, chestnut: 1 }, park: { oak: 2, beech: 1, chestnut: 2, poplar: 1, birch: 1 }, garden: { fruit: 3, birch: 2, oak: 1, spruce: 1, willow: 1 }, wet: { willow: 3, poplar: 2, birch: 1 }, line: { poplar: 3, willow: 2, oak: 1 } },
+  'germany-north': { forest: { pine: 3.5, oak: 2, beech: 2, birch: 1.5, spruce: 1 }, park: { oak: 2, beech: 2, chestnut: 1, birch: 1 }, garden: { fruit: 2, birch: 2, spruce: 1, oak: 1 }, wet: { willow: 2, birch: 2, poplar: 1 }, line: { oak: 2, birch: 2, poplar: 1 } },
+  denmark: { forest: { beech: 4.5, oak: 2, spruce: 2, birch: 1.5 }, park: { beech: 2, oak: 2, chestnut: 1 }, garden: { fruit: 2, birch: 2, spruce: 1 }, wet: { willow: 2, birch: 2 }, line: { beech: 1, oak: 1, poplar: 1 } },
+  ardennes: { forest: { spruce: 4.5, beech: 3, oak: 1.5, birch: 1 }, park: { beech: 2, oak: 1, chestnut: 1 }, garden: { fruit: 3, spruce: 1, birch: 1 }, wet: { willow: 2, birch: 2 }, line: { oak: 1, beech: 1 } },
+  alpine: { forest: { spruce: 6.5, pine: 2, birch: 1 }, park: { spruce: 1, birch: 1 }, garden: { fruit: 1, spruce: 2, birch: 1 }, wet: { willow: 1, birch: 2 }, line: { spruce: 1, birch: 1 } },
+  'alpine-low': { forest: { spruce: 4, beech: 3, pine: 2, birch: 1 }, park: { beech: 2, chestnut: 1, spruce: 1 }, garden: { fruit: 2, spruce: 1, birch: 1 }, wet: { willow: 2, birch: 1 }, line: { birch: 1, beech: 1 } },
+};
+const pick = (mix, r) => { let t = 0; for (const k in mix) t += mix[k]; let x = r * t; for (const k in mix) { x -= mix[k]; if (x <= 0) return k; } return Object.keys(mix)[0]; };
+// bomen/gras plaatsen in een chunk. Met landgebruik (OSM): bossen, parken, tuinen, boomgaarden, rijen langs sloten en wegen.
 export function buildVegetation(ctx, ch, group, opts) {
-  const { season, snow, density, grass } = opts; const S = SEAS[season] || SEAS.summer; const T = treeTypes(), M = vegMats();
-  const rnd = mulberry(Math.floor(ch.s0) * 7 + 3); const lists = {}; const push = (t, m) => (lists[t] = lists[t] || []).push(m);
-  const tmp = new THREE.Object3D(); const col = new THREE.Color();
-  const heathy = ch.s0 > 88000 && ch.s0 < 135000;
-  const step = 9 / Math.sqrt(Math.max(0.15, density));
+  const { season, snow, density, grass } = opts; const S = SEAS[season] || SEAS.summer, M = vegMats();
+  const lib = treeLibrary(opts.renderer || null, season); const lc = ctx.lc; const R = ctx.route; const region = regionOf(R.id, R.stations[0]?.lat || 50); const MX = MIX[region] || MIX.flanders;
+  const rnd = mulberry(Math.floor(ch.s0) * 7 + 3); const trees = []; const tmp = new THREE.Object3D();
+  const step = 8 / Math.sqrt(Math.max(0.15, density));
+  const near = (x, z, cls, v, r) => { for (const [dx, dz] of [[r, 0], [-r, 0], [0, r], [0, -r]]) { const c = lc.at(x + dx, z + dz); if (c === cls && (v == null || lc.variant(x + dx, z + dz) === v)) return true; } return false; };
   for (let s = ch.s0; s < ch.s1; s += step) for (let side = -1; side <= 1; side += 2) {
     const cov = side > 0 ? ch.covR : ch.covL;
-    for (let lat = 14 + rnd() * step; lat < cov - 6; lat += step * (1 + lat / 500)) {
+    for (let lat = 12 + rnd() * step; lat < cov - 6; lat += step * (1 + lat / 420)) {
       const ss = s + (rnd() - 0.5) * step, ll = side * (lat + (rnd() - 0.5) * step * 0.8);
       const p = ch.sample(ss, ll); if (!p) continue;
       if (opts.blocked(p.wx, p.wz, ss, ll)) continue;
-      const f = ctx.terrain.forestDensity(p.wx, p.wz, Math.abs(ll));
-      const hedge = Math.abs(((p.wx * 0.37 + p.wz * 0.93) % 170 + 170) % 170 - 85) < 3 && hash2(Math.floor(p.wx / 170), Math.floor(p.wz / 120)) < 0.5;
-      const prob = f > 0.5 ? 0.85 : hedge ? 0.6 : 0.025;
-      if (rnd() > prob) continue;
-      let type; const r = rnd();
-      if (heathy) type = r < 0.55 ? 'pine' : r < 0.72 ? 'birch' : r < 0.85 ? 'spruce' : 'oak';
-      else type = f > 0.5 ? (r < 0.35 ? 'spruce' : r < 0.6 ? 'beech' : r < 0.8 ? 'oak' : r < 0.9 ? 'birch' : 'pine') : (r < 0.45 ? 'oak' : r < 0.7 ? 'bush' : r < 0.85 ? 'birch' : 'beech');
-      let base = (type === 'spruce' || type === 'pine') ? S.conifer : type === 'birch' ? S.birch : S.leaf;
-      if (!base) { if (type === 'bush') continue; type = 'bare'; base = [1, 1, 1]; }
-      const sc = 0.75 + rnd() * 0.55;
-      tmp.position.set(p.x, p.y - 0.15, p.z); tmp.rotation.set(0, rnd() * 6.28, 0); tmp.scale.set(sc, sc * (0.85 + rnd() * 0.3), sc); tmp.updateMatrix();
-      const v = 0.85 + rnd() * 0.3; col.setRGB(base[0] * v, base[1] * v, base[2] * v);
-      if (season === 'autumn' && type !== 'spruce' && type !== 'pine') col.offsetHSL((rnd() - 0.5) * 0.06, 0, (rnd() - 0.5) * 0.1);
-      if (snow > 0.3 && type !== 'bare') col.lerp(new THREE.Color(0.9, 0.92, 0.95), snow * 0.45);
-      push(type, [tmp.matrix.clone(), col.clone()]);
+      let kind = null, prob = 0; const r = rnd(), al = Math.abs(ll);
+      if (lc && lc.has(p.wx, p.wz)) {
+        const c = lc.at(p.wx, p.wz);
+        switch (c) {
+          case LC.forest: prob = 0.9; kind = pick(MX.forest, r); break;
+          case LC.scrub: prob = 0.4; kind = r < 0.6 ? 'shrub' : pick(MX.forest, rnd()); break;
+          case LC.wetland: prob = 0.3; kind = r < 0.5 ? 'shrub' : pick(MX.wet, rnd()); break;
+          case LC.park: case LC.cemetery: prob = 0.2; kind = pick(MX.park, r); break;
+          case LC.garden: case LC.residential: prob = 0.06; kind = r < 0.35 ? 'shrub' : pick(MX.garden, rnd()); break;
+          case LC.orchard: prob = 0.55; kind = 'fruit'; break;
+          case LC.meadow: case LC.farmland: case LC.farmyard: case LC.sport: {
+            if (near(p.wx, p.wz, LC.water, 1, 6)) { prob = c === LC.farmland ? 0.12 : 0.3; kind = pick(MX.line, r); } // rij bomen langs een sloot (knotwilgen/populieren)
+            else if (near(p.wx, p.wz, LC.road, null, 9)) { prob = 0.1; kind = pick(MX.line, r); }
+            else if (c === LC.farmyard) { prob = 0.12; kind = pick(MX.garden, r); }
+            else { prob = 0.005; kind = r < 0.5 ? 'oak' : pick(MX.park, rnd()); }
+            break; }
+          default: prob = 0;
+        }
+      } else { // geen kaartdata: procedureel (zoals v3)
+        const f = ctx.terrain.forestDensity(p.wx, p.wz, al); prob = f > 0.5 ? 0.85 : 0.02; kind = f > 0.5 ? pick(MX.forest, r) : pick(MX.park, r);
+      }
+      if (!kind || rnd() > prob) continue;
+      let sc = 0.8 + rnd() * 0.4, sy = 0.9 + rnd() * 0.2;
+      if (kind === 'shrub') { kind = rnd() < 0.5 ? 'fruit' : 'willow'; sc *= 0.38; sy = 0.6; }
+      trees.push({ kind, v: Math.floor(rnd() * 3), x: p.x, y: p.y - 0.2, z: p.z, rot: rnd() * 6.283, scale: sc, sy, col: [0.86 + rnd() * 0.24, 0.88 + rnd() * 0.22, 0.85 + rnd() * 0.2], al });
     }
   }
   const meshes = [];
-  for (const t in lists) { const L = lists[t]; const im = new THREE.InstancedMesh(T[t], M.tree, L.length); L.forEach(([m, c], i) => { im.setMatrixAt(i, m); im.setColorAt(i, c); }); im.castShadow = true; im.receiveShadow = true; im.computeBoundingSphere(); group.add(im); meshes.push(im); }
-  // gras + bloemen langs de baan
+  // detailniveau op laterale afstand tot het spoor (de camera is meestal op of bij het spoor)
+  const L0 = trees.filter(t => t.al < 220), L1 = trees.filter(t => t.al >= 220 && t.al < 520), L2 = trees.filter(t => t.al >= 520);
+  meshes.push(...buildTreeInstances(lib, L0, 0, group), ...buildTreeInstances(lib, L1, 1, group), ...buildTreeInstances(lib, L2, lib.impostor || lib.impostorMat ? 2 : 1, group));
+  ch.treeCount = trees.length;
+  // gras + bloemen (+ riet langs water) langs de baan
   if (grass > 0 && season !== 'winter') {
     const n = Math.floor((ch.s1 - ch.s0) * 1.6 * grass); const gm = []; const fm = [];
     for (let i = 0; i < n; i++) {
       const ss = ch.s0 + rnd() * (ch.s1 - ch.s0), side = rnd() < 0.5 ? -1 : 1, ll = side * (8.5 + Math.pow(rnd(), 1.6) * 40); const p = ch.sample(ss, ll); if (!p || opts.blocked(p.wx, p.wz, ss, ll, true)) continue;
-      tmp.position.set(p.x, p.y - 0.05, p.z); tmp.rotation.set(0, rnd() * 6.28, 0); const sc = 0.7 + rnd() * 0.8; tmp.scale.set(sc, sc * (snow > 0.3 ? 0.4 : 1), sc); tmp.updateMatrix();
-      const tint = season === 'autumn' ? [0.95, 0.8, 0.5] : [0.85 + rnd() * 0.2, 0.9 + rnd() * 0.15, 0.7 + rnd() * 0.2];
-      if (S.flowers && rnd() < (season === 'spring' ? 0.18 : 0.08)) fm.push([tmp.matrix.clone(), new THREE.Color(...(rnd() < 0.5 ? S.flowers : [0.9, 0.3, 0.35]))]); else gm.push([tmp.matrix.clone(), new THREE.Color(...tint)]);
+      let reed = false; if (lc && lc.has(p.wx, p.wz)) { const c = lc.at(p.wx, p.wz); if (c === LC.road || c === LC.paved || c === LC.industrial || c === LC.railway) continue; if (c === LC.water || c === LC.wetland || near(p.wx, p.wz, LC.water, null, 4)) reed = true; }
+      tmp.position.set(p.x, p.y - 0.05, p.z); tmp.rotation.set(0, rnd() * 6.28, 0); const sc = (0.45 + rnd() * 0.45) * (reed ? 1.6 : 1); tmp.scale.set(sc, sc * (snow > 0.3 ? 0.4 : reed ? 2.4 : 0.8), sc); tmp.updateMatrix();
+      const tint = reed ? [0.95, 0.9, 0.62] : season === 'autumn' ? [0.95, 0.8, 0.5] : [0.85 + rnd() * 0.2, 0.9 + rnd() * 0.15, 0.7 + rnd() * 0.2];
+      if (!reed && S.flowers && rnd() < (season === 'spring' ? 0.18 : 0.08)) fm.push([tmp.matrix.clone(), new THREE.Color(...(rnd() < 0.5 ? S.flowers : [0.9, 0.3, 0.35]))]); else gm.push([tmp.matrix.clone(), new THREE.Color(...tint)]);
     }
     for (const [L, m] of [[gm, M.grass], [fm, M.flowers]]) { if (!L.length) continue; const im = new THREE.InstancedMesh(grassGeo(), m, L.length); L.forEach(([mm, c], i) => { im.setMatrixAt(i, mm); im.setColorAt(i, c); }); im.receiveShadow = true; im.computeBoundingSphere(); group.add(im); meshes.push(im); }
   }

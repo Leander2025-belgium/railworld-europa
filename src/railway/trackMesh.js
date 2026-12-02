@@ -1,6 +1,7 @@
 // Spoorinfrastructuur per chunk: ballastbed, dwarsliggers, rails, wissels, kabelgoten, bovenleiding,
 // Ks-seinen (met Zs3/Zs1), voorseinen met Ne 2, PZB-magneten, Lf 6/Lf 7-borden, hectometerpaaltjes, geluidsschermen.
 import * as THREE from 'three';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { sweep, PROFILE, Batch } from '../rendering/geo.js';
 import { mat, colorMat, emissiveMat } from '../rendering/materials.js';
 import { canvasTexture, textTexture } from '../rendering/textures.js';
@@ -17,17 +18,37 @@ const LAMP = {
   yellow: [emissiveMat(0xffc010, 6), colorMat(0x2a2005, 0.3)], white: [emissiveMat(0xffffff, 5), colorMat(0x222222, 0.3)]
 };
 const lampGeo = new THREE.CircleGeometry(0.085, 16);
+// nationale bovenleidingstijl: mastkleur/-vorm, isolatoren, portaalfrequentie; DC = dubbele rijdraad (3 kV BE / 1,5 kV NL)
+const CAT = { DE: { mast: 0xa4aaad, metal: 0.45, ins: 'brown' }, AT: { mast: 0x9aa3a6, metal: 0.45, ins: 'brown' }, CH: { mast: 0x8f979a, metal: 0.4, ins: 'white' },
+  BE: { mast: 0x7f8788, metal: 0.35, ins: 'white', portal: 0.5 }, LU: { mast: 0x8c9396, metal: 0.4, ins: 'white' }, NL: { mast: 0x9ba3a5, metal: 0.4, ins: 'brown', portal: 1, tube: true }, DK: { mast: 0x6f7475, metal: 0.3, ins: 'grey' } };
+const DC = { BE: true, NL: true };
+const INS = { brown: colorMat(0x5a3420, 0.4), white: colorMat(0xe8e6df, 0.3), grey: colorMat(0x8a9094, 0.5) };
 let zs3Tex = {};
 function zs3Texture(v) { if (!zs3Tex[v]) zs3Tex[v] = textTexture(String(v / 10), { w: 64, h: 64, bg: '#000', fg: '#fff', size: 52 }); return zs3Tex[v]; }
 
+let SLP = null;
+function sleeperGeo(hg) { // ligger B70-achtig (taps), onderlegplaten + Pandrol-achtige klemmen per spoorstaaf
+  const key = hg.toFixed(4); if (SLP && SLP.key === key) return SLP;
+  const parts = []; const sl = new THREE.BoxGeometry(0.26, 0.2, 2.6); const p = sl.attributes.position; for (let i = 0; i < p.count; i++) { if (p.getY(i) > 0 && Math.abs(p.getZ(i)) < 0.5) p.setX(i, p.getX(i) * 0.75); } sl.computeVertexNormals(); parts.push([sl, 0]);
+  for (const sd of [-1, 1]) { const pad = new THREE.BoxGeometry(0.2, 0.012, 0.19); pad.translate(0, 0.106, sd * hg); parts.push([pad, 1]); for (const o of [-0.1, 0.1]) { const c = new THREE.BoxGeometry(0.05, 0.045, 0.06); c.translate(0, 0.125, sd * hg + o); parts.push([c, 1]); } }
+  const g0 = mergeGeometries(parts.filter(x => x[1] === 0).map(x => x[0])), g1 = mergeGeometries(parts.filter(x => x[1] === 1).map(x => x[0])); g0.userData.shared = g1.userData.shared = true;
+  SLP = { key, g0, g1 }; return SLP;
+}
+function sleepers3D(R, base, group, lats, s0, s1) {
+  const G = sleeperGeo(R.halfGauge - 0.0325), n = Math.floor((s1 - s0) / 0.6); const M = new THREE.Matrix4(), Q = new THREE.Quaternion(), S = new THREE.Vector3(1, 1, 1), P = new THREE.Vector3(), up = new THREE.Vector3(0, 1, 0);
+  const a = new THREE.InstancedMesh(G.g0, mat('concrete'), n * lats.length), b = new THREE.InstancedMesh(G.g1, colorMat(0x1e1f21, 0.6, 0.4), n * lats.length); let k = 0;
+  for (const lt of lats) for (let i = 0; i < n; i++) { const s = s0 + (i + 0.5) * 0.6; const q = R.pos(s, lt, -0.27, {}); P.set(q.x - base.x, q.y, q.z - base.z); Q.setFromAxisAngle(up, R.heading(s)); M.compose(P, Q, S); a.setMatrixAt(k, M); b.setMatrixAt(k, M); k++; }
+  for (const m of [a, b]) { m.count = k; m.receiveShadow = true; m.castShadow = false; m.computeBoundingSphere(); group.add(m); }
+}
 export function buildTrackChunk(W, ch, group, dyn) {
   const R = W.route, inf = W.infra, base = { x: ch.bx, z: ch.bz };
   const s0 = ch.s0, s1 = ch.s1, B = new Batch(), Bn = new Batch();
   const ins = s => s >= s0 - 0.01 && s <= s1 + 0.01;
   // --- hoofdsporen ---
   B.add(mat('ballast'), sweep(R, base, PROFILE.ballastDouble, 0, s0, s1, 5, 1.6, { uScale: 8 }));
-  B.add(mat('sleepers'), sweep(R, base, PROFILE.sleepers, 2.25, s0, s1, 5, 0.6));
-  B.add(mat('sleepers'), sweep(R, base, PROFILE.sleepers, -2.25, s0, s1, 5, 0.6));
+  // 3D-betondwarsliggers met bevestigingsklemmen (instanced), ballast in de vakken net onder de liggerbovenkant
+  for (const lt of [2.25, -2.25]) B.add(mat('ballast'), sweep(R, base, [[-1.45, -0.205], [1.45, -0.205]], lt, s0, s1, 5, 1.6, { uScale: 2 }));
+  sleepers3D(R, base, group, [2.25, -2.25], s0, s1);
   for (const o of [2.25 - R.halfGauge, 2.25 + R.halfGauge, -2.25 - R.halfGauge, -2.25 + R.halfGauge]) { B.add(mat('rail'), sweep(R, base, PROFILE.rail, o, s0, s1, 5, 10)); B.add(mat('railHead'), sweep(R, base, PROFILE.railHead, o, s0, s1, 5, 10)); }
   for (const o of [5.3, -5.3]) B.add(mat('concrete'), sweep(R, base, PROFILE.duct, o, s0, s1, 10, 4));
   // --- stationssporen + wissels ---
@@ -66,31 +87,39 @@ export function buildTrackChunk(W, ch, group, dyn) {
     const inHall = inf.stations.some(st => st.layout === 'hbf' && Math.abs(st.s - s) < 220);
     const lats = latsAt(s); const maxL = Math.max(...lats), minL = Math.min(...lats); R.frame(s, F); const yaw = R.heading(s);
     const wide = maxL - minL > 6;
-    const mastAt = (lat, h) => { R.pos(s, lat, 0, F); B.box(mat('galv'), F.x - base.x, F.y - 0.5 + h / 2, F.z - base.z, 0.32, h, 0.32, yaw); B.box(mat('concrete'), F.x - base.x, F.y - 0.6, F.z - base.z, 0.8, 0.5, 0.8, yaw); };
+    const cc = (R.countryAt && R.countryAt(s)) || 'DE', CS = CAT[cc] || CAT.DE; const mm = colorMat(CS.mast, 0.55, CS.metal);
+    const mastAt = (lat, h) => { // H-profielmast (twee flenzen + lijf) of buismast, op betonnen voet
+      if (CS.tube) { R.pos(s, lat, 0, F); B.box(mm, F.x - base.x, F.y - 0.5 + h / 2, F.z - base.z, 0.26, h, 0.26, yaw); }
+      else { for (const o of [-0.11, 0.11]) { R.pos(s + o, lat, 0, F); B.box(mm, F.x - base.x, F.y - 0.5 + h / 2, F.z - base.z, 0.025, h, 0.24, yaw); } R.pos(s, lat, 0, F); B.box(mm, F.x - base.x, F.y - 0.5 + h / 2, F.z - base.z, 0.22, h, 0.025, yaw); }
+      R.pos(s, lat, 0, F); B.box(mat('concrete'), F.x - base.x, F.y - 0.6, F.z - base.z, 0.8, 0.5, 0.8, yaw); };
+    const insul = (l, y) => { const p = R.pos(s, l, y, {}); B.box(INS[CS.ins], p.x - base.x, p.y, p.z - base.z, 0.11, 0.11, 0.42, yaw); };
     if (inHall) continue;
     if (R.tunnelAt?.(s)) { // tunnel: draagconstructie aan het gewelf in plaats van masten
       for (const l of lats) { const p = R.pos(s, l, 6.6, {}); B.box(mat('galv'), p.x - base.x, p.y + 0.3, p.z - base.z, 0.08, 0.6, 1.2, yaw); }
       continue;
     }
-    if (wide) { // portaal over alle sporen
+    const portal = wide || (CS.portal && (CS.portal >= 1 || Math.round(s / span) % 2 === 0));
+    if (portal) { // portaal over alle sporen (NL: jukken, BE: veel portieken)
       const l0 = minL - 3.2, l1 = maxL + 3.2; mastAt(l0, 8.6); mastAt(l1, 8.6);
       const pa = R.pos(s, l0, 8.0, {}), pb = R.pos(s, l1, 8.0, {});
       B.beam(mat('galv'), [pa.x - base.x, pa.y, pa.z - base.z], [pb.x - base.x, pb.y, pb.z - base.z], 0.45, 0.25);
-      for (const l of lats) { const p = R.pos(s, l, 6.85, {}); B.box(mat('galv'), p.x - base.x, p.y + 0.55, p.z - base.z, 0.06, 1.1, 0.06, yaw); }
+      for (const l of lats) { const p = R.pos(s, l, 6.85, {}); B.box(mat('galv'), p.x - base.x, p.y + 0.55, p.z - base.z, 0.06, 1.1, 0.06, yaw); insul(l, 7.55); }
     } else {
-      for (const sg of [1, -1]) { const ml = sg * 5.6; mastAt(ml, 8.0); const a = R.pos(s, ml, 7.0, {}), b = R.pos(s, sg * 1.6, 7.0, {}); B.beam(mat('galv'), [a.x - base.x, a.y, a.z - base.z], [b.x - base.x, b.y, b.z - base.z], 0.09); const c = R.pos(s, ml, 5.6, {}), d = R.pos(s, sg * 2.25 + (Math.round(s / span) % 2 ? 0.3 : -0.3), 5.6, {}); B.beam(mat('galv'), [c.x - base.x, c.y, c.z - base.z], [d.x - base.x, d.y, d.z - base.z], 0.06); B.beam(mat('galv'), [c.x - base.x, c.y, c.z - base.z], [b.x - base.x, b.y, b.z - base.z], 0.05); }
+      for (const sg of [1, -1]) { const ml = sg * 5.6; mastAt(ml, 8.0); const a = R.pos(s, ml, 7.0, {}), b = R.pos(s, sg * 1.6, 7.0, {}); B.beam(mat('galv'), [a.x - base.x, a.y, a.z - base.z], [b.x - base.x, b.y, b.z - base.z], 0.09); const c = R.pos(s, ml, 5.6, {}), d = R.pos(s, sg * 2.25 + (Math.round(s / span) % 2 ? 0.3 : -0.3), 5.6, {}); B.beam(mat('galv'), [c.x - base.x, c.y, c.z - base.z], [d.x - base.x, d.y, d.z - base.z], 0.06); B.beam(mat('galv'), [c.x - base.x, c.y, c.z - base.z], [b.x - base.x, b.y, b.z - base.z], 0.05); insul(ml - sg * 0.5, 7.0); insul(ml - sg * 0.5, 5.6); }
     }
   }
   // rijdraad (zigzag) + draagkabel (doorhang) + hangers
   for (const e of electrified) {
     const lf = typeof e.lat === 'function' ? e.lat : () => e.lat; const lo = Math.max(e.from, s0), hi = Math.min(e.to, s1);
-    const pts = [], mes = [];
+    const pts = [], mes = [], p2 = [];
     for (let s = lo; s <= hi + 0.01; s += 5.5) {
       const ph = (s / span); const zig = (Math.abs(((ph % 2) + 2) % 2 - 1) * 2 - 1) * 0.3; const sag = 0.55 * (1 - Math.pow(2 * ((ph % 1 + 1) % 1) - 1, 2));
       const c = R.pos(s, lf(s) + zig, 5.55, {}), m = R.pos(s, lf(s) + zig * 0.3, 6.85 - sag, {});
       pts.push([c.x - base.x, c.y, c.z - base.z]); mes.push([m.x - base.x, m.y, m.z - base.z]);
+      if (DC[(R.countryAt && R.countryAt(s)) || 'DE']) { const c2 = R.pos(s, lf(s) + zig + 0.04, 5.55, {}); p2.push([c2.x - base.x, c2.y, c2.z - base.z]); }
     }
     for (let i = 1; i < pts.length; i++) { wires.beam(mat('wire'), pts[i - 1], pts[i], 0.014); wires.beam(mat('wire'), mes[i - 1], mes[i], 0.012); if (i % 2 === 0) wires.beam(mat('wire'), pts[i], mes[i], 0.006); }
+    for (let i = 1; i < p2.length; i++) wires.beam(mat('wire'), p2[i - 1], p2[i], 0.013);
   }
   wires.build(group, { cast: false, receive: false });
   // --- hectometerpaaltjes ---
@@ -106,7 +135,10 @@ export function buildTrackChunk(W, ch, group, dyn) {
   // --- seinen ---
   for (const sg of inf.signals) { if (!ins(sg.s)) continue; buildSignal(W, sg, base, B, group, dyn); }
   // --- PZB-magneten ---
-  for (const d of [1, -1]) for (const m of inf.magnets[d]) { if (!ins(m.s)) continue; const lat = (m.track ? m.track.lat : d * MAIN_LAT) + d * 0.98; const p = R.pos(m.s, lat, -0.14, {}); B.box(m.hz === 2000 ? colorMat(0xd4a017, 0.6) : colorMat(0xe6c200, 0.6), p.x - base.x, p.y, p.z - base.z, 0.55, 0.16, 0.24, R.heading(m.s)); }
+  for (const d of [1, -1]) for (const m of inf.magnets[d]) { if (!ins(m.s)) continue; const mcc = (R.countryAt && R.countryAt(m.s)) || 'DE';
+    if (mcc === 'NL') continue; // ATB: spoorstroomcodes, geen magneten
+    if (mcc === 'BE' || mcc === 'LU') { if (m.hz !== 1000) continue; const q = R.pos(m.s, m.track ? m.track.lat : d * MAIN_LAT, -0.05, {}); B.box(colorMat(0x8a8f93, 0.35, 0.6), q.x - base.x, q.y, q.z - base.z, 3.6, 0.1, 0.16, R.heading(m.s)); B.box(colorMat(0x2a2b2d, 0.8), q.x - base.x, q.y - 0.07, q.z - base.z, 3.8, 0.06, 0.3, R.heading(m.s)); continue; } // krokodil (TBL/memor) tussen de sporen
+    const lat = (m.track ? m.track.lat : d * MAIN_LAT) + d * 0.98; const p = R.pos(m.s, lat, -0.14, {}); B.box(m.hz === 2000 ? colorMat(0xd4a017, 0.6) : colorMat(0xe6c200, 0.6), p.x - base.x, p.y, p.z - base.z, 0.55, 0.16, 0.24, R.heading(m.s)); }
   // --- snelheidsborden (Lf 6 / Lf 7) ---
   for (const d of [1, -1]) for (const sgn of W.speedSigns[d]) { if (!ins(sgn.s)) continue; buildSpeedSign(W, sgn, d, base, B, group); }
   // --- geluidsschermen in bebouwing ---
@@ -126,21 +158,38 @@ function buildSignal(W, sg, base, B, group, dyn) {
   const H = main ? 5.4 : 3.6;
   add(new THREE.CylinderGeometry(0.09, 0.11, H, 10), mat('galv'), 0, H / 2, 0);
   add(new THREE.BoxGeometry(0.9, 0.08, 0.9), mat('concrete'), 0, 0.04, 0);
-  // schermbord
-  const sh = add(new THREE.BoxGeometry(0.12, main ? 1.25 : 0.9, 0.62), mat('black'), -0.12, H - 0.2, 0);
+  const cc = (R.countryAt && R.countryAt(sg.s)) || 'DE'; const style = SIGSTYLE[cc] || 'ks';
   const lamps = {};
-  const L = (name, y, z = 0) => { const m = add(lampGeo, LAMP[name][1], -0.185, H - 0.2 + y, z); m.rotation.y = -Math.PI / 2; lamps[name] = lamps[name] || []; lamps[name].push(m); };
-  if (main) { L('red', 0.32); L('green', 0.02); L('yellow', -0.28); L('white', -0.5, 0.18); L('white', -0.5, -0.18); }
-  else { L('green', 0.18); L('yellow', -0.12); }
-  // mastschild (wit-rood-wit) of Ne 2 voorsignaaltafel
-  if (main) { const ms = add(new THREE.PlaneGeometry(0.2, 0.8), new THREE.MeshStandardMaterial({ map: msTex() }), -0.11, 2.6, 0); ms.rotation.y = -Math.PI / 2; }
-  else { const ne = add(new THREE.PlaneGeometry(0.6, 0.85), new THREE.MeshStandardMaterial({ map: ne2Tex() }), -0.11, 1.6, 0); ne.rotation.y = -Math.PI / 2; }
-  // Zs3-snelheidsaanwijzer
-  let zs3 = null; if (main) { zs3 = add(new THREE.PlaneGeometry(0.38, 0.38), new THREE.MeshBasicMaterial({ color: 0x050505 }), -0.19, H + 0.62, 0); zs3.rotation.y = -Math.PI / 2; add(new THREE.BoxGeometry(0.1, 0.45, 0.45), mat('black'), -0.12, H + 0.62, 0); }
+  const L = (name, y, z = 0) => { const m = add(lampGeo, LAMP[name][1], -0.185, H - 0.2 + y, z); m.rotation.y = -Math.PI / 2; lamps[name] = lamps[name] || []; lamps[name].push(m); return m; };
+  let zs3 = null;
+  if (style === 'ks') { // Duitsland/Oostenrijk: Ks-scherm met mastschild en Zs3
+    add(new THREE.BoxGeometry(0.12, main ? 1.25 : 0.9, 0.62), mat('black'), -0.12, H - 0.2, 0);
+    if (main) { L('red', 0.32); L('green', 0.02); L('yellow', -0.28); L('white', -0.5, 0.18); L('white', -0.5, -0.18); } else { L('green', 0.18); L('yellow', -0.12); }
+    if (main) { const ms = add(new THREE.PlaneGeometry(0.2, 0.8), new THREE.MeshStandardMaterial({ map: msTex() }), -0.11, 2.6, 0); ms.rotation.y = -Math.PI / 2; }
+    else { const ne = add(new THREE.PlaneGeometry(0.6, 0.85), new THREE.MeshStandardMaterial({ map: ne2Tex() }), -0.11, 1.6, 0); ne.rotation.y = -Math.PI / 2; }
+    if (main) { zs3 = add(new THREE.PlaneGeometry(0.38, 0.38), new THREE.MeshBasicMaterial({ color: 0x050505 }), -0.19, H + 0.62, 0); zs3.rotation.y = -Math.PI / 2; add(new THREE.BoxGeometry(0.1, 0.45, 0.45), mat('black'), -0.12, H + 0.62, 0); }
+  } else if (style === 'be') { // België/Luxemburg: zwart scherm met witte rand, dubbel geel diagonaal, cijferbak bovenaan, identificatiebord
+    add(new THREE.BoxGeometry(0.1, 1.15, 0.86), colorMat(0xf2f2f2, 0.6), -0.11, H - 0.2, 0); add(new THREE.BoxGeometry(0.11, 1.05, 0.76), mat('black'), -0.12, H - 0.2, 0);
+    L('green', 0.3, -0.16); L('red', 0.02, 0); L('yellow', 0.3, 0.16); L('yellow', -0.3, -0.16); L('white', -0.3, 0.16);
+    zs3 = add(new THREE.PlaneGeometry(0.34, 0.34), new THREE.MeshBasicMaterial({ color: 0x050505 }), -0.19, H + 0.58, 0); zs3.rotation.y = -Math.PI / 2; add(new THREE.BoxGeometry(0.1, 0.42, 0.42), mat('black'), -0.12, H + 0.58, 0);
+    const id = add(new THREE.PlaneGeometry(0.36, 0.22), new THREE.MeshStandardMaterial({ map: idTex(sg, cc) }), -0.11, H - 1.1, 0); id.rotation.y = -Math.PI / 2;
+  } else if (style === 'nl') { // Nederland: verticale lampen rood-geel-groen in zwart scherm, wit-rood nummerbord
+    add(new THREE.BoxGeometry(0.12, 1.0, 0.36), mat('black'), -0.12, H - 0.25, 0); add(new THREE.BoxGeometry(0.02, 1.08, 0.5), colorMat(0x111111, 0.7), -0.06, H - 0.25, 0);
+    L('red', 0.28); L('yellow', 0.0); L('green', -0.28); if (main) L('white', -0.52);
+    const id = add(new THREE.PlaneGeometry(0.3, 0.2), new THREE.MeshStandardMaterial({ map: idTex(sg, cc) }), -0.11, H - 1.15, 0); id.rotation.y = -Math.PI / 2;
+  } else { // CH (Signal L), DK, overige: zwart scherm met witte omranding
+    add(new THREE.BoxGeometry(0.1, 1.3, 0.66), colorMat(0xf2f2f2, 0.6), -0.11, H - 0.2, 0); add(new THREE.BoxGeometry(0.11, 1.2, 0.56), mat('black'), -0.12, H - 0.2, 0);
+    L('green', 0.4); L('red', 0.12); L('yellow', -0.16); L('green', -0.44);
+    const id = add(new THREE.PlaneGeometry(0.3, 0.2), new THREE.MeshStandardMaterial({ map: idTex(sg, cc) }), -0.11, H - 1.15, 0); id.rotation.y = -Math.PI / 2;
+  }
+  // (2e groene lamp bij CH = snelheidsbeeld; bij BE: witte lamp = 'Zs1'-equivalent)
+  const cs = style;
   // nummerbord
-  dyn.signals.push({ sg, lamps, zs3, state: '' });
+  dyn.signals.push({ sg, lamps, zs3, state: '', style: cs });
 }
-let _ms, _ne2;
+let _ms, _ne2; const _id = {};
+const SIGSTYLE = { DE: 'ks', AT: 'ks', BE: 'be', LU: 'be', NL: 'nl', CH: 'other', DK: 'other' };
+function idTex(sg, cc) { const k = cc + (sg.name || sg.id || ''); if (!_id[k]) { const lbl = String(sg.name || sg.id || '').replace(/[^A-Za-z0-9]/g, '').slice(-4).toUpperCase() || 'A'; _id[k] = canvasTexture(128, 80, (g) => { g.fillStyle = cc === 'NL' ? '#fff' : '#fff'; g.fillRect(0, 0, 128, 80); if (cc === 'NL') { g.fillStyle = '#c8102e'; g.fillRect(0, 0, 128, 10); g.fillRect(0, 70, 128, 10); } g.strokeStyle = '#111'; g.lineWidth = 5; g.strokeRect(2, 2, 124, 76); g.fillStyle = '#111'; g.font = 'bold 44px Arial'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(lbl, 64, 42); }); } return _id[k]; }
 function msTex() { if (!_ms) _ms = canvasTexture(32, 128, (g) => { g.fillStyle = '#fff'; g.fillRect(0, 0, 32, 128); g.fillStyle = '#c8102e'; g.fillRect(0, 43, 32, 42); }); return _ms; }
 function ne2Tex() { if (!_ne2) _ne2 = canvasTexture(96, 128, (g) => { g.fillStyle = '#fff'; g.fillRect(0, 0, 96, 128); g.fillStyle = '#111'; for (const y of [10, 66]) { g.beginPath(); g.moveTo(48, y); g.lineTo(88, y + 50); g.lineTo(8, y + 50); g.closePath(); g.fill(); } }); return _ne2; }
 // seinbeeld weergeven (aangeroepen elke frame voor zichtbare seinen)
@@ -152,16 +201,21 @@ export function updateSignalVisual(e, t) {
   else if (a === 'Hp0') on.red = true; else if (a === 'Zs1') { on.red = true; on.white = blink; } else if (a === 'Ks2') on.yellow = true; else on.green = true;
   const key = JSON.stringify(on) + (sg.speed || 0);
   if (key === e.state) return; e.state = key;
-  for (const n in e.lamps) for (const m of e.lamps[n]) m.material = LAMP[n][on[n] ? 0 : 1];
+  for (const n in e.lamps) e.lamps[n].forEach((m, i) => { let lit = on[n]; if (e.style === 'other' && n === 'green' && i === 1) lit = on.green && !!sg.speed; if (e.style === 'be' && n === 'yellow' && on.yellow) lit = true; m.material = LAMP[n][lit ? 0 : 1]; });
   if (e.zs3) { if (sg.speed && a !== 'Hp0') { e.zs3.material = new THREE.MeshBasicMaterial({ map: zs3Texture(sg.speed), toneMapped: false }); } else e.zs3.material = new THREE.MeshBasicMaterial({ color: 0x050505 }); }
 }
 const signTex = {};
-function speedTex(v, kind) { const k = kind + v; if (!signTex[k]) signTex[k] = kind === 'lf7' ? textTexture(String(v / 10), { w: 96, h: 128, bg: '#fff', fg: '#111', size: 84, border: '#111', bw: 8 }) : canvasTexture(128, 112, (g) => { g.fillStyle = '#f2c200'; g.beginPath(); g.moveTo(64, 108); g.lineTo(4, 4); g.lineTo(124, 4); g.closePath(); g.fill(); g.strokeStyle = '#111'; g.lineWidth = 6; g.stroke(); g.fillStyle = '#111'; g.font = 'bold 56px Arial'; g.textAlign = 'center'; g.fillText(String(v / 10), 64, 62); }); return signTex[k]; }
+function speedTex(v, kind, cc = 'DE') {
+  if (cc === 'BE' || cc === 'LU' || cc === 'NL') { const k = cc + kind + v; if (!signTex[k]) signTex[k] = canvasTexture(128, 128, (g) => { g.clearRect(0, 0, 128, 128);
+      if (kind === 'lf6') { g.fillStyle = '#f2c200'; g.beginPath(); if (cc === 'NL') { g.moveTo(64, 124); g.lineTo(4, 8); g.lineTo(124, 8); } else { g.moveTo(64, 2); g.lineTo(126, 64); g.lineTo(64, 126); g.lineTo(2, 64); } g.closePath(); g.fill(); g.strokeStyle = '#111'; g.lineWidth = 5; g.stroke(); }
+      else { g.fillStyle = cc === 'NL' ? '#f2c200' : '#fff'; g.fillRect(10, 14, 108, 100); g.strokeStyle = '#111'; g.lineWidth = 6; g.strokeRect(10, 14, 108, 100); }
+      g.fillStyle = '#111'; g.font = 'bold 60px Arial'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(String(v / 10), 64, kind === 'lf6' && cc === 'NL' ? 46 : 66); }); return signTex[k]; }
+  const k = kind + v; if (!signTex[k]) signTex[k] = kind === 'lf7' ? textTexture(String(v / 10), { w: 96, h: 128, bg: '#fff', fg: '#111', size: 84, border: '#111', bw: 8 }) : canvasTexture(128, 112, (g) => { g.fillStyle = '#f2c200'; g.beginPath(); g.moveTo(64, 108); g.lineTo(4, 4); g.lineTo(124, 4); g.closePath(); g.fill(); g.strokeStyle = '#111'; g.lineWidth = 6; g.stroke(); g.fillStyle = '#111'; g.font = 'bold 56px Arial'; g.textAlign = 'center'; g.fillText(String(v / 10), 64, 62); }); return signTex[k]; }
 function buildSpeedSign(W, sgn, d, base, B, group) {
   const R = W.route; const p = R.pos(sgn.s, d * (MAIN_LAT + 2.9), 0, {}); const yaw = R.heading(sgn.s) + (d > 0 ? 0 : Math.PI);
   const g = new THREE.Group(); g.position.set(p.x - base.x, p.y - 0.6, p.z - base.z); g.rotation.y = yaw; group.add(g);
   const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 3.2, 8), mat('galv')); pole.position.y = 1.6; g.add(pole);
-  const pl = new THREE.Mesh(sgn.kind === 'lf7' ? new THREE.PlaneGeometry(0.55, 0.72) : new THREE.PlaneGeometry(0.7, 0.62), new THREE.MeshStandardMaterial({ map: speedTex(sgn.v, sgn.kind), roughness: 0.5 })); pl.position.set(-0.07, 3.3, 0); pl.rotation.y = -Math.PI / 2; g.add(pl);
+  const pl = new THREE.Mesh(/BE|LU|NL/.test((R.countryAt && R.countryAt(sgn.s)) || '') ? new THREE.PlaneGeometry(0.7, 0.7) : sgn.kind === 'lf7' ? new THREE.PlaneGeometry(0.55, 0.72) : new THREE.PlaneGeometry(0.7, 0.62), new THREE.MeshStandardMaterial({ map: speedTex(sgn.v, sgn.kind, (R.countryAt && R.countryAt(sgn.s)) || 'DE'), roughness: 0.5, transparent: /BE|LU|NL/.test((R.countryAt && R.countryAt(sgn.s)) || ''), alphaTest: 0.3 })); pl.position.set(-0.07, 3.3, 0); pl.rotation.y = -Math.PI / 2; g.add(pl);
 }
 // statische lijsten: snelheidsborden en geluidsschermen
 export function prepareStatic(W) {

@@ -88,10 +88,10 @@ export function installDriver(game) {
     }
     // beveiliging
     const cc = game.route.countryAt ? game.route.countryAt(sim.sFront) : 'DE', sys = atpFor(cc, game.route.gauge < 1.2);
-    if (sys !== atpSys) { const old = atpSys; atpSys = sys; nat = sys === 'PZB' ? null : new NationalATP(sys); pzb.reset(); game.atpSys = sys; game.country = cc; if (old) bus.emit('atpChange', { from: old, to: sys, cc }); else if (sys !== 'PZB') bus.emit('toast', { text: t('spec.protect') + ': ' + sys, kind: 'info' }); }
+    game.country = cc; if (sys !== atpSys) { const old = atpSys; atpSys = sys; nat = sys === 'PZB' ? null : new NationalATP(sys); pzb.reset(); game.atpSys = sys; game.country = cc; if (old) bus.emit('atpChange', { from: old, to: sys, cc }); else if (sys !== 'PZB') bus.emit('toast', { text: t('spec.protect') + ': ' + sys, kind: 'info' }); }
     if (nat) {
       const lim0 = currentLimit(game.ctx, sim); const tg = targetsAhead(game.ctx, sim, 6000).filter(x => x.kind !== 'stop');
-      nat.step(h, ph, lim0, tg, diff === 'beginner' || sim.autopilot);
+      nat.step(h, ph, lim0, tg, diff === 'beginner' || sim.autopilot); game.atpTarget = tg.filter(x => x.v < lim0).sort((a, b) => a.dist - b.dist)[0] || null;
       if (nat.service) ph.ctl.brake = Math.max(ph.ctl.brake, 0.65);
       if (nat.emergency && !emergencyLatch) { emergencyLatch = true; report.ev('pzb', nat.reason); say('msg.pzbTrip', { r: nat.reason }, 'bad'); }
     } else pzb.step(h, ph, diff === 'beginner');
@@ -142,7 +142,7 @@ export function installDriver(game) {
       if (I.mouse.down && !game.cabDrag && ctl && !I.mouse.dragging) { if (ctl.type === 'lever') { game.cabDrag = ctl; I.dragCapture = (dx, dy) => { const dv = -dy * 0.006; const id = ctl.id === 'regulator' ? 'traction' : ctl.id; game.driverAction(id, dv); }; } }
       if (I.mouse.clicked && ctl && ctl.type === 'button') game.driverAction(ctl.id);
       if (!I.mouse.down) game.cabDrag = null;
-      const info = { phys: ph, pzb: { lamps: pzb.lamps(), waitAck: pzb.waitAck, befehlHeld: pzb.befehlHeld }, nat: nat ? nat.lamps() : null, atp: atpSys, lzb, sifa, limit: game.limitNow || 0, doors: sim.doors, t: game.t, trainId: sim.id, clock: fmtTime(game.time), ebula: ebula(), boiler: sim.boiler };
+      const info = { phys: ph, pzb: { lamps: pzb.lamps(), waitAck: pzb.waitAck, befehlHeld: pzb.befehlHeld }, nat: nat ? nat.lamps() : null, atp: atpSys, lzb, sifa, limit: game.limitNow || 0, doors: sim.doors, t: game.t, trainId: sim.id, clock: fmtTime(game.time), ebula: ebula(), boiler: sim.boiler, target: nat ? game.atpTarget : null };
       cab.speedFac = Math.abs(ph.v) / 40; cab.update(dt, D, info, { rain: game.weather.s.rain, snow: game.weather.s.snow });
     }
     // cabinebeweging (dwarsversnelling, schokken)

@@ -1,0 +1,260 @@
+// Echte omgeving uit OpenStreetMap (via Overture Maps, ODbL): gebouwvoetafdrukken met regionale gevel-/dakstijl,
+// wegen als linten op het terrein, waterlopen/vlakken met wateroppervlak, en een scherpe landgebruiktextuur per chunk.
+// Hoogtes, dakvormen en gevelmaterialen zijn – waar OSM ze niet geeft – afgeleid (gemarkeerd in LIMITATIONS.md).
+import * as THREE from 'three';
+import { mulberry, clamp } from '../core/util.js';
+import { getSet } from '../rendering/textures.js';
+import { LC, regionOf } from './landcover.js';
+
+// ---------------------------------------------------------------- gevels (canvas, 2 traveeën × 2 verdiepingen per tegel)
+const STY = {
+  flBrickRed: { wall: '#7e4433', mortar: '#b9ab98', brick: true, frame: '#f2efe8', roof: 'tileDark' },
+  flBrickBrown: { wall: '#6a4a3a', mortar: '#a89a88', brick: true, frame: '#f2efe8', roof: 'tileRed' },
+  flBrickYellow: { wall: '#a88c62', mortar: '#cfc3ad', brick: true, frame: '#ffffff', roof: 'tileRed' },
+  flWhite: { wall: '#e9e5dc', brick: false, frame: '#3a3d40', roof: 'tileDark' },
+  deClinker: { wall: '#7c3a2a', mortar: '#a99c8c', brick: true, frame: '#ffffff', roof: 'tileRed' },
+  dePlaster: { wall: '#ddd6c6', brick: false, frame: '#ffffff', roof: 'tileDark' },
+  dkYellow: { wall: '#c2a265', mortar: '#e0d6c0', brick: true, frame: '#ffffff', roof: 'tileRed' },
+  dkWhite: { wall: '#f0ede4', brick: false, frame: '#ffffff', roof: 'tileBlack' },
+  ardStone: { wall: '#7a746a', stone: true, frame: '#e9e6df', roof: 'slate' },
+  alpChalet: { wall: '#eeeae0', wood: '#6e4526', brick: false, frame: '#5a3a22', roof: 'slate' },
+  apt: { wall: '#d8d2c6', brick: false, frame: '#2e3236', roof: 'flat', apt: true },
+  ind: { wall: '#9aa2a8', metal: true, roof: 'flat' },
+  shed: { wall: '#5a4a3a', woodBoard: true, roof: 'tileDark', noWin: true },
+  station: { wall: '#d8cfbd', stone: true, frame: '#3c3f42', roof: 'slate', tall: true },
+};
+const REGION_STY = {
+  flanders: ['flBrickRed', 'flBrickRed', 'flBrickBrown', 'flBrickYellow', 'flWhite'],
+  'germany-north': ['deClinker', 'deClinker', 'dePlaster', 'flBrickBrown'],
+  denmark: ['dkYellow', 'dkYellow', 'dkWhite', 'deClinker'],
+  ardennes: ['ardStone', 'dePlaster', 'ardStone', 'flWhite'],
+  alpine: ['alpChalet', 'alpChalet', 'dePlaster'], 'alpine-low': ['alpChalet', 'dePlaster', 'dePlaster'],
+};
+const PITCH = { flanders: 46, 'germany-north': 42, denmark: 40, ardennes: 38, alpine: 24, 'alpine-low': 28 };
+function cv(w, h) { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; }
+function facade(name) {
+  const S = STY[name], W = 256, H = 256, c = cv(W, H), g = c.getContext('2d'), e = cv(W, H), ge = e.getContext('2d'), r = mulberry(name.length * 97 + 3);
+  ge.fillStyle = '#000'; ge.fillRect(0, 0, W, H); g.fillStyle = S.wall; g.fillRect(0, 0, W, H);
+  if (S.brick) { const bh = 5, bw = 14; for (let y = 0; y < H; y += bh) { for (let x = -((y / bh) % 2) * bw / 2; x < W; x += bw) { const k = 0.85 + r() * 0.3; g.fillStyle = shade(S.wall, k); g.fillRect(x + 1, y + 1, bw - 1, bh - 1); } g.fillStyle = S.mortar; g.globalAlpha = 0.55; g.fillRect(0, y, W, 1); g.globalAlpha = 1; } }
+  if (S.stone) for (let i = 0; i < 260; i++) { g.fillStyle = shade(S.wall, 0.75 + r() * 0.5); const w = 10 + r() * 18, h = 7 + r() * 9; g.fillRect(r() * W, r() * H, w, h); }
+  if (S.metal) for (let x = 0; x < W; x += 8) { g.fillStyle = 'rgba(0,0,0,0.13)'; g.fillRect(x, 0, 2, H); g.fillStyle = 'rgba(255,255,255,0.10)'; g.fillRect(x + 3, 0, 2, H); }
+  if (S.woodBoard) for (let x = 0; x < W; x += 12) { g.fillStyle = shade(S.wall, 0.8 + r() * 0.35); g.fillRect(x, 0, 11, H); }
+  if (!S.brick && !S.stone && !S.metal && !S.woodBoard) for (let i = 0; i < 2500; i++) { g.fillStyle = `rgba(0,0,0,${r() * 0.05})`; g.fillRect(r() * W, r() * H, 3, 3); }
+  if (S.wood) { g.fillStyle = S.wood; g.fillRect(0, 0, W, H / 2); for (let x = 0; x < W; x += 10) { g.fillStyle = 'rgba(0,0,0,0.25)'; g.fillRect(x, 0, 1, H / 2); } } // houten bovenverdieping
+  // ramen: tegel = 2 traveeën (128 px) × 2 verdiepingen (128 px)
+  if (!S.noWin) for (let fy = 0; fy < 2; fy++) for (let bx = 0; bx < 2; bx++) {
+    const x0 = bx * 128, y0 = fy * 128; const ground = fy === 1;
+    if (S.metal) { if (fy === 0) { g.fillStyle = '#3c4a56'; g.fillRect(x0 + 10, y0 + 30, 108, 26); } continue; }
+    if (ground && bx === 0 && !S.apt) { g.fillStyle = '#3b2a20'; g.fillRect(x0 + 40, y0 + 34, 44, 94); g.fillStyle = S.frame; g.fillRect(x0 + 37, y0 + 31, 50, 4); continue; } // voordeur
+    if (S.tall) { const wx = x0 + 30, wy = y0 + 14, ww = 68, wh = 100; g.fillStyle = shade(S.wall, 0.75); g.fillRect(wx - 6, wy - 6, ww + 12, wh + 12); g.fillStyle = '#2a333b'; g.beginPath(); g.moveTo(wx, wy + wh); g.lineTo(wx, wy + ww / 2); g.arc(wx + ww / 2, wy + ww / 2, ww / 2, Math.PI, 0); g.lineTo(wx + ww, wy + wh); g.fill(); g.strokeStyle = S.frame; g.lineWidth = 3; for (let k = 1; k < 3; k++) { g.beginPath(); g.moveTo(wx + ww * k / 3, wy + 10); g.lineTo(wx + ww * k / 3, wy + wh); g.stroke(); } if (r() < 0.6) { ge.fillStyle = 'hsl(42,70%,60%)'; ge.fillRect(wx, wy + ww / 2, ww, wh - ww / 2); } continue; }
+    const ww = S.apt ? 80 : 56, wh = S.apt ? 62 : 72, wx = x0 + (128 - ww) / 2, wy = y0 + (ground ? 32 : 26);
+    g.fillStyle = shade(S.wall, 0.8); g.fillRect(wx - 4, wy + wh, ww + 8, 6); // vensterbank
+    g.fillStyle = S.frame; g.fillRect(wx - 3, wy - 3, ww + 6, wh + 6);
+    const gl = g.createLinearGradient(wx, wy, wx + ww, wy + wh); gl.addColorStop(0, '#5d7183'); gl.addColorStop(0.5, '#27323c'); gl.addColorStop(1, '#3d4a56'); g.fillStyle = gl; g.fillRect(wx, wy, ww, wh);
+    g.fillStyle = S.frame; g.fillRect(wx + ww / 2 - 2, wy, 4, wh); g.fillRect(wx, wy + wh * 0.32, ww, 3);
+    if (S.wood && !ground) { g.fillStyle = '#4a2e18'; g.fillRect(wx - 14, wy - 2, 10, wh + 4); g.fillRect(wx + ww + 4, wy - 2, 10, wh + 4); } // luiken
+    if (r() < 0.45) { ge.fillStyle = `hsl(${34 + r() * 16},80%,${48 + r() * 20}%)`; ge.fillRect(wx, wy, ww, wh); }
+  }
+  if (S.apt) { g.fillStyle = 'rgba(0,0,0,0.18)'; for (let y = 0; y < H; y += 128) g.fillRect(0, y + 120, W, 4); }
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8;
+  const te = new THREE.CanvasTexture(e); te.colorSpace = THREE.SRGBColorSpace; te.wrapS = te.wrapT = THREE.RepeatWrapping; return [t, te];
+}
+function shade(hex, k) { const n = parseInt(hex.slice(1), 16); const f = v => Math.max(0, Math.min(255, Math.round(v * k))); return `rgb(${f(n >> 16)},${f((n >> 8) & 255)},${f(n & 255)})`; }
+function roofTex(kind) {
+  const W = 256, c = cv(W, W), g = c.getContext('2d'), r = mulberry(kind.length * 11);
+  const base = { tileRed: '#8e4630', tileDark: '#3b3a3a', tileBlack: '#252628', slate: '#4a4d52', flat: '#5b5a57' }[kind];
+  g.fillStyle = base; g.fillRect(0, 0, W, W);
+  if (kind === 'flat') { for (let i = 0; i < 5000; i++) { g.fillStyle = `rgba(${r() < 0.5 ? 0 : 255},${r() < 0.5 ? 0 : 255},${r() < 0.5 ? 0 : 255},0.06)`; g.fillRect(r() * W, r() * W, 2, 2); } }
+  else { const rh = kind === 'slate' ? 10 : 16, tw = kind === 'slate' ? 22 : 18; for (let y = 0; y < W; y += rh) for (let x = -((y / rh) % 2) * tw / 2; x < W; x += tw) { g.fillStyle = shade(base, 0.8 + r() * 0.4); g.fillRect(x + 1, y + 1, tw - 2, rh - 1); g.fillStyle = 'rgba(0,0,0,0.35)'; g.fillRect(x, y + rh - 2, tw, 2); }
+    for (let i = 0; i < 60; i++) { g.fillStyle = 'rgba(70,90,40,0.12)'; g.beginPath(); g.arc(r() * W, r() * W, 4 + r() * 10, 0, 7); g.fill(); } } // mos
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8; return t;
+}
+let MATS = null;
+export const OSM_NIGHT = { f: 0 };
+function mats() {
+  if (MATS) return MATS; MATS = { wall: {}, roof: {} };
+  for (const k in STY) { const [t, te] = facade(k); MATS.wall[k] = new THREE.MeshStandardMaterial({ map: t, emissiveMap: te, emissive: 0xffffff, emissiveIntensity: OSM_NIGHT.f, roughness: 0.88, side: THREE.DoubleSide }); }
+  for (const k of ['tileRed', 'tileDark', 'tileBlack', 'slate', 'flat']) MATS.roof[k] = new THREE.MeshStandardMaterial({ map: roofTex(k), roughness: k === 'slate' ? 0.6 : 0.85, side: THREE.DoubleSide });
+  const asp = getSet('asphalt'); MATS.road = new THREE.MeshStandardMaterial({ map: roadTex(true), roughness: 0.9, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -4 });
+  MATS.roadMinor = new THREE.MeshStandardMaterial({ map: roadTex(false), roughness: 0.92, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -4 });
+  MATS.track = new THREE.MeshStandardMaterial({ color: 0x8a7a62, map: asp.map, roughness: 1, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -4 });
+  MATS.cycle = new THREE.MeshStandardMaterial({ color: 0xa05548, map: asp.map, roughness: 0.9, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -4 });
+  MATS.water = waterMat();
+  return MATS;
+}
+export function setOsmNight(f) { OSM_NIGHT.f = f; if (MATS) for (const k in MATS.wall) MATS.wall[k].emissiveIntensity = f; }
+function roadTex(major) { // u: dwars (0..1), v: langs (per 12 m)
+  const c = cv(128, 256), g = c.getContext('2d'), r = mulberry(major ? 5 : 9); g.fillStyle = '#3a3b3d'; g.fillRect(0, 0, 128, 256);
+  for (let i = 0; i < 3000; i++) { const v = 40 + r() * 50; g.fillStyle = `rgba(${v},${v},${v + 3},0.5)`; g.fillRect(r() * 128, r() * 256, 1.5, 1.5); }
+  g.fillStyle = 'rgba(20,20,20,0.35)'; g.fillRect(28, 0, 14, 256); g.fillRect(86, 0, 14, 256); // bandensporen
+  if (major) { g.fillStyle = '#e8e6df'; g.fillRect(4, 0, 3, 256); g.fillRect(121, 0, 3, 256); g.fillRect(62, 0, 4, 120); }
+  else { g.fillStyle = 'rgba(90,110,60,0.6)'; g.fillRect(0, 0, 3, 256); g.fillRect(125, 0, 3, 256); }
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = THREE.ClampToEdgeWrapping; t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8; return t;
+}
+export const WATER_T = { value: 0 };
+function waterMat() {
+  const m = new THREE.MeshStandardMaterial({ color: 0x2a3d3c, roughness: 0.06, metalness: 0.0, transparent: true, opacity: 0.92, envMapIntensity: 1.4 });
+  const nm = getSet('concrete').normalMap; m.normalMap = nm; m.normalScale.set(0.12, 0.12);
+  m.onBeforeCompile = (sh) => { sh.uniforms.uT = WATER_T; sh.fragmentShader = 'uniform float uT;\n' + sh.fragmentShader; sh.vertexShader = sh.vertexShader.replace('#include <uv_vertex>', '#include <uv_vertex>\n#ifdef USE_NORMALMAP\nvNormalMapUv = (position.xz) * 0.08;\n#endif'); };
+  return m;
+}
+// ---------------------------------------------------------------- landgebruiktextuur per chunk (scherpe perceelgrenzen)
+export function landTexture(W, ch, season) {
+  const lc = W.lc; if (!lc) return null; const R = W.route, F = {}; let x0 = Infinity, z0 = Infinity, x1 = -Infinity, z1 = -Infinity; const LAT = 640;
+  for (let s = ch.s0; s <= ch.s1 + 1; s += (ch.s1 - ch.s0) / 4) { R.frame(Math.min(s, ch.s1), F); for (const lat of [-LAT, 0, LAT]) { const x = F.x - F.tz * lat, z = F.z + F.tx * lat; x0 = Math.min(x0, x); x1 = Math.max(x1, x); z0 = Math.min(z0, z); z1 = Math.max(z1, z); } }
+  const C = lc.C; x0 = Math.floor(x0 / C) * C; z0 = Math.floor(z0 / C) * C; const nx = Math.ceil((x1 - x0) / C) + 1, nz = Math.ceil((z1 - z0) / C) + 1;
+  const data = new Uint8Array(nx * nz * 4), o = [0, 0, 0, 0], T = W.terrain; let any = 0;
+  const g = c => Math.round(255 * Math.pow(clamp(c, 0, 1), 1)); // waarden zijn al "sRGB-achtig" (lineair → sRGB gebeurt via colorSpace)
+  for (let j = 0; j < nz; j++) for (let i = 0; i < nx; i++) {
+    const x = x0 + (i + 0.5) * C, z = z0 + (j + 0.5) * C; const cls = lc.at(x, z); if (!cls) continue; const v = lc.variant(x, z); if (!T.lcColor(cls, v, season, o)) continue;
+    const k = (j * nx + i) * 4; data[k] = g(o[0]); data[k + 1] = g(o[1]); data[k + 2] = g(o[2]); data[k + 3] = o[3] * 32 + (v % 32); any++;
+  }
+  if (!any) return null;
+  const tex = new THREE.DataTexture(data, nx, nz, THREE.RGBAFormat); tex.colorSpace = THREE.SRGBColorSpace; tex.magFilter = THREE.LinearFilter; tex.minFilter = THREE.LinearFilter; tex.generateMipmaps = false; tex.needsUpdate = true;
+  return { tex, x0: x0 - ch.bx, z0: z0 - ch.bz, w: nx * C, h: nz * C, n: [nx, nz], base: [((ch.bx % 900) + 900) % 900, ((ch.bz % 900) + 900) % 900] };
+}
+// terreinmateriaal met landgebruiktextuur (één programma voor alle chunks; uniforms per chunk)
+export function landMaterial(baseMat, lt) {
+  const m = baseMat.clone(); m.userData.chunkOwned = true;
+  const U = { uLc: { value: lt.tex }, uLcBox: { value: new THREE.Vector4(lt.x0, lt.z0, lt.w, lt.h) }, uLcN: { value: new THREE.Vector2(lt.n[0], lt.n[1]) }, uBase: { value: new THREE.Vector2(lt.base[0], lt.base[1]) } };
+  m.onBeforeCompile = (sh) => {
+    Object.assign(sh.uniforms, U);
+    sh.vertexShader = 'varying vec2 vLcP;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvLcP = position.xz;');
+    sh.fragmentShader = 'uniform sampler2D uLc; uniform vec4 uLcBox; uniform vec2 uLcN; uniform vec2 uBase; varying vec2 vLcP;\n' + sh.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>
+      vec2 luv = (vLcP - uLcBox.xy) / uLcBox.zw;
+      if (luv.x > 0.0 && luv.y > 0.0 && luv.x < 1.0 && luv.y < 1.0) {
+        vec4 lcs = texture2D(uLc, luv); float a = texelFetch(uLc, ivec2(luv * uLcN), 0).a * 255.0;
+        float w = smoothstep(0.0, 0.03, lcs.a);
+        float mt = floor(a / 32.0 + 0.01); float ang = mod(a, 32.0) / 32.0 * 3.14159;
+        vec3 col = lcs.rgb;
+        vec2 wp = vLcP + uBase;
+        if (mt > 3.5) { float rows = 0.78 + 0.22 * sin(dot(wp, vec2(cos(ang), sin(ang))) * 8.37); col *= rows; }
+        vec3 det = diffuseColor.rgb / max(vColor.rgb, vec3(0.02)); float lum = dot(det, vec3(0.3, 0.59, 0.11));
+        vec3 res = mt < 1.5 ? det / max(lum, 0.05) * col * clamp(lum * 2.4, 0.7, 1.25) : col * clamp(lum * 2.4, 0.75, 1.25); // gras: grastextuur; anders alleen helderheidsdetail
+        diffuseColor.rgb = mix(diffuseColor.rgb, res, w);
+      }`);
+  };
+  m.customProgramCacheKey = () => 'terrainLC'; m.userData.lt = lt; return m;
+}
+// ---------------------------------------------------------------- per-chunk index (gebouwen/wegen/water die bij deze chunk horen)
+function tilesFor(W, ch) {
+  const F = W.feat, R = W.route, T = F.tile, keys = new Set(), f = {};
+  for (let s = ch.s0; s <= ch.s1; s += 100) { R.frame(s, f); for (let lat = -900; lat <= 900; lat += 150) { const x = f.x - f.tz * lat, z = f.z + f.tx * lat; keys.add(Math.floor(x / T) + ',' + Math.floor(z / T)); } }
+  return [...keys];
+}
+const CI = (W, x, z) => { const n = W.route.nearest(x, z, 40); return n ? { i: Math.floor(n.s / 500), s: n.s, lat: n.lat, d: n.dist } : null; };
+function indexTile(W, k) { // eenmalig per tegel: elk object krijgt één chunk (op basis van zijn zwaartepunt)
+  const t = W.feat.tiles[k]; if (!t || t._ix) return t; t._ix = true; const u = W.feat.unit;
+  for (const b of t.b) { let cx = 0, cz = 0; const p = b[0]; for (let i = 0; i < p.length; i += 2) { cx += p[i]; cz += p[i + 1]; } const n = p.length / 2; b._c = CI(W, cx / n * u, cz / n * u); }
+  for (const r of [...t.r, ...t.w]) { const p = r[r.length - 1], m = Math.floor(p.length / 4) * 2; r._c = CI(W, p[m] * u, p[m + 1] * u); }
+  return t;
+}
+// ---------------------------------------------------------------- bouwen
+export function buildOsmChunk(W, ch, group, dyn, opts = {}) {
+  const out = { buildings: 0, roads: 0, water: 0 }; if (!W.feat) return out;
+  const M = mats(), u = W.feat.unit, R = W.route, region = regionOf(R.id, R.stations[0]?.lat || 50), sty = REGION_STY[region] || REGION_STY.flanders, pitch = (PITCH[region] || 40) * Math.PI / 180;
+  const bx = ch.bx, bz = ch.bz, T = W.terrain; const acc = new Map(); const A = (mat) => { if (!acc.has(mat)) acc.set(mat, { p: [], n: [], uv: [] }); return acc.get(mat); };
+  const groundH = (x, z) => { const nr = R.nearest(x, z, 8); if (nr && ch.sample) { const q = ch.sample(nr.s, nr.lat); if (q) return q.y; } return T.height(x, z); };
+  const density = opts.density ?? 1;
+  for (const k of tilesFor(W, ch)) {
+    const t = indexTile(W, k); if (!t) continue;
+    // gebouwen
+    for (const b of t.b) {
+      const c = b._c; if (!c || c.i !== ch.i) continue; if (density < 1 && ((b[0][0] * 7 + b[0][1]) & 1023) / 1024 > density) continue;
+      const P = []; for (let i = 0; i < b[0].length; i += 2) P.push([b[0][i] * u, b[0][i + 1] * u]);
+      if (opts.blocked && opts.blocked(P, c, b[3])) continue;
+      if (addBuilding(W, ch, A, M, P, b, sty, pitch, groundH, c)) out.buildings++;
+    }
+    // wegen
+    for (const r of t.r) {
+      const c = r._c; if (!c || c.i !== ch.i) continue; const [cls, br, tu] = r; if (tu) continue;
+      const w = { motorway: 11, trunk: 9, primary: 7, secondary: 6.2, tertiary: 5.6, residential: 5, living_street: 4.5, unclassified: 4.2, service: 3.4, track: 2.8, cycleway: 2.2, pedestrian: 4, unknown: 3.6 }[cls] || 3.5;
+      const mat = cls === 'track' ? M.track : cls === 'cycleway' ? M.cycle : ['motorway', 'trunk', 'primary', 'secondary'].includes(cls) ? M.road : M.roadMinor;
+      const p = r[r.length - 1]; const P = []; for (let i = 0; i < p.length; i += 2) P.push([p[i] * u, p[i + 1] * u]);
+      if (ribbon(W, ch, A(mat), P, w, br ? null : groundH, 0.07, true)) out.roads++;
+    }
+    // waterlopen (lijnen)
+    for (const r of t.w) { const c = r._c; if (!c || c.i !== ch.i) continue; const p = r[r.length - 1]; const P = []; for (let i = 0; i < p.length; i += 2) P.push([p[i] * u, p[i + 1] * u]); if (ribbon(W, ch, A(M.water), P, Math.max(1.4, r[0] * 0.85), (x, z) => waterLevel(T, x, z), 0, true)) out.water++; }
+  }
+  // watervlakken uit het raster (cellen van deze chunk, één cel verbreed; oever volgt het verlaagde terrein)
+  out.water += waterCells(W, ch, A(M.water));
+  for (const [mat, a] of acc) { if (!a.p.length) continue; const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(a.p, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(a.n, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(a.uv, 2)); g.computeBoundingSphere();
+    const m = new THREE.Mesh(g, mat); m.castShadow = mat !== M.water && !acc.get(mat).flat && mat !== M.road && mat !== M.roadMinor && mat !== M.track && mat !== M.cycle; m.receiveShadow = true; m.name = 'osm'; group.add(m); }
+  return out;
+}
+function waterLevel(T, x, z) { const n = T.near(x, z); return T.natural(x, z, n) - 0.55; }
+function waterCells(W, ch, a) {
+  const lc = W.lc; if (!lc) return 0; const R = W.route, C = lc.C, F = {}; let n = 0; const seen = new Set();
+  for (let s = ch.s0; s < ch.s1; s += C) { R.frame(s, F); for (let lat = -900; lat <= 900; lat += C) { const x = F.x - F.tz * lat, z = F.z + F.tx * lat; const gx = Math.floor(x / C), gz = Math.floor(z / C); const key = gx * 1e6 + gz; if (seen.has(key)) continue; seen.add(key);
+    let wet = false; for (let i = -1; i <= 1 && !wet; i++) for (let j = -1; j <= 1 && !wet; j++) if (lc.at((gx + i + 0.5) * C, (gz + j + 0.5) * C) === LC.water && lc.variant((gx + i + 0.5) * C, (gz + j + 0.5) * C) === 0) wet = true; if (!wet) continue;
+    const nr = R.nearest((gx + 0.5) * C, (gz + 0.5) * C, 8); if (!nr || nr.s < ch.s0 || nr.s >= ch.s1 || Math.abs(nr.lat) < W.terrain.corridorHalf(nr.s, Math.sign(nr.lat) || 1) + 6) continue;
+    const X0 = gx * C, Z0 = gz * C, X1 = X0 + C, Z1 = Z0 + C; const h = [[X0, Z0], [X1, Z0], [X1, Z1], [X0, Z1]].map(([x, z]) => waterLevel(W.terrain, x, z));
+    const q = [[X0, Z0, h[0]], [X0, Z1, h[3]], [X1, Z1, h[2]], [X1, Z0, h[1]]]; for (const i of [0, 1, 2, 0, 2, 3]) { a.p.push(q[i][0] - ch.bx, q[i][2], q[i][1] - ch.bz); a.n.push(0, 1, 0); a.uv.push(q[i][0] * 0.05, q[i][1] * 0.05); } n++; } }
+  return n;
+}
+function ribbon(W, ch, a, P, w, hf, dy, skipCorridor) {
+  if (P.length < 2) return false; const R = W.route; const pts = [];
+  for (let i = 0; i + 1 < P.length; i++) { const [ax, az] = P[i], [bx2, bz2] = P[i + 1]; const L = Math.hypot(bx2 - ax, bz2 - az), n = Math.max(1, Math.ceil(L / 8)); for (let k = 0; k < n; k++) pts.push([ax + (bx2 - ax) * k / n, az + (bz2 - az) * k / n]); }
+  pts.push(P[P.length - 1]); let any = false;
+  const H = pts.map(([x, z]) => { const nr = R.nearest(x, z, 8); const cor = nr && Math.abs(nr.lat) < W.terrain.corridorHalf(nr.s, Math.sign(nr.lat) || 1) + 3; const st = nr && W.infra.stations.some(s2 => Math.abs(s2.s - nr.s) < s2.platLen / 2 + 40 && Math.abs(nr.lat) < 40); return { cut: skipCorridor && (cor || st), y: hf ? hf(x, z) + dy : null }; });
+  if (!hf) return false;
+  for (let i = 0; i + 1 < pts.length; i++) {
+    if (H[i].cut || H[i + 1].cut) continue; const [x0, z0] = pts[i], [x1, z1] = pts[i + 1]; const dx = x1 - x0, dz = z1 - z0, L = Math.hypot(dx, dz) || 1; const nx = -dz / L * w / 2, nz = dx / L * w / 2;
+    const v0 = (a.vacc || 0) / 12, v1 = v0 + L / 12; a.vacc = (a.vacc || 0) + L;
+    const q = [[x0 + nx, H[i].y, z0 + nz, 0, v0], [x0 - nx, H[i].y, z0 - nz, 1, v0], [x1 - nx, H[i + 1].y, z1 - nz, 1, v1], [x1 + nx, H[i + 1].y, z1 + nz, 0, v1]];
+    for (const j of [0, 2, 1, 0, 3, 2]) { a.p.push(q[j][0] - ch.bx, q[j][1], q[j][2] - ch.bz); a.n.push(0, 1, 0); a.uv.push(q[j][3], q[j][4]); } any = true;
+  }
+  return any;
+}
+// ---------------------------------------------------------------- gebouw: muren + dak (zadeldak op georiënteerde rechthoek of plat)
+function addBuilding(W, ch, A, M, P, b, sty, pitch, groundH, c) {
+  if (P.length > 3 && Math.hypot(P[0][0] - P[P.length - 1][0], P[0][1] - P[P.length - 1][1]) < 0.05) P.pop(); if (P.length < 3) return false;
+  let area = 0; for (let i = 0, j = P.length - 1; i < P.length; j = i++) area += (P[j][0] + P[i][0]) * (P[j][1] - P[i][1]); area /= 2; if (Math.abs(area) < 6) return false;
+  if (area < 0) P.reverse(); area = Math.abs(area);
+  const [, hOsm, floors, cls, roofOsm] = b; const seed = Math.abs(Math.round(P[0][0] * 13 + P[0][1] * 7)); const r = mulberry(seed);
+  const small = area < 30 || /shed|garage|hut|roof|carport|kiosk/.test(cls); const big = area > 700;
+  const ind = /industrial|warehouse|commercial|retail|factory|barn|farm_auxiliary|hangar/.test(cls) || (big && !/apartments|church|school/.test(cls));
+  let style = cls === 'train_station' ? 'station' : ind ? 'ind' : /apartments/.test(cls) || (floors >= 4) ? 'apt' : /shed|garage/.test(cls) ? 'shed' : sty[seed % sty.length];
+  // hoogtes (OSM indien aanwezig, anders afgeleid uit klasse/oppervlak)
+  let wallH = cls === 'train_station' && !(hOsm > 0) ? Math.max(10, (floors || 2) * 4.6) : hOsm > 0 ? hOsm : floors > 0 ? floors * 3 + 0.6 : small ? 2.6 : ind ? 7 + r() * 3 : style === 'apt' ? 12 : 5.6 + r() * 1.2;
+  let roof = roofOsm || (small ? (r() < 0.5 ? 'flat' : 'gabled') : ind || style === 'apt' || area > 400 ? 'flat' : 'gabled');
+  if (roof === 'roof') roof = 'flat'; if (cls === 'roof') { wallH = 3.2; roof = 'flat'; }
+  // georiënteerde rechthoek (minimaal oppervlak over de randrichtingen)
+  let best = null; for (let i = 0; i < P.length; i++) { const j = (i + 1) % P.length; const ex = P[j][0] - P[i][0], ez = P[j][1] - P[i][1], L = Math.hypot(ex, ez); if (L < 0.5) continue; const ux = ex / L, uz = ez / L; let a0 = Infinity, a1 = -Infinity, b0 = Infinity, b1 = -Infinity; for (const p of P) { const a = p[0] * ux + p[1] * uz, bb = -p[0] * uz + p[1] * ux; a0 = Math.min(a0, a); a1 = Math.max(a1, a); b0 = Math.min(b0, bb); b1 = Math.max(b1, bb); } const ar = (a1 - a0) * (b1 - b0); if (!best || ar < best.ar) best = { ar, ux, uz, a0, a1, b0, b1 }; }
+  if (!best) return false; const rect = area / best.ar;
+  if (roof !== 'flat' && rect < 0.78) roof = 'hipped_flat';
+  if (roofOsm === 'gabled' || roofOsm === 'hipped') { if (rect < 0.6) roof = 'flat'; }
+  const hs = P.map(p => groundH(p[0], p[1])); const g0 = Math.min(...hs) - 0.4, gTop = Math.max(...hs); const eave = gTop + (hOsm > 0 && roof !== 'flat' ? Math.max(2.5, wallH * 0.62) : wallH);
+  // muren
+  const wa = A(M.wall[style]); let acc = 0; const bay = style === 'ind' ? 8 : 6.2, fl = style === 'ind' ? 8 : 5.8;
+  let ccx = 0, ccz = 0; for (const p of P) { ccx += p[0]; ccz += p[1]; } ccx /= P.length; ccz /= P.length;
+  for (let i = 0; i < P.length; i++) { const p = P[i], q = P[(i + 1) % P.length]; const L = Math.hypot(q[0] - p[0], q[1] - p[1]); if (L < 0.05) continue; let nx = -(q[1] - p[1]) / L, nz = (q[0] - p[0]) / L;
+    const out = nx * ((p[0] + q[0]) / 2 - ccx) + nz * ((p[1] + q[1]) / 2 - ccz) >= 0; if (!out) { nx = -nx; nz = -nz; } const ORD = out ? [0, 1, 2, 0, 2, 3] : [0, 2, 1, 0, 3, 2];
+    const u0 = acc / bay, u1 = (acc + L) / bay; acc += L; const vb = (gTop - g0) / fl; // v=0 op maaiveld bovenste punt → ramen niet onder de grond
+    const quad = [[p[0], g0, p[1], u0, -vb], [q[0], g0, q[1], u1, -vb], [q[0], eave, q[1], u1, (eave - gTop) / fl], [p[0], eave, p[1], u0, (eave - gTop) / fl]];
+    for (const j of ORD) { wa.p.push(quad[j][0] - ch.bx, quad[j][1], quad[j][2] - ch.bz); wa.n.push(nx, 0, nz); wa.uv.push(quad[j][3], 1 - quad[j][4]); } }
+  // dak
+  const rs = STY[style].roof, rk = roof === 'flat' || roof === 'hipped_flat' ? 'flat' : rs === 'flat' ? 'flat' : rs; const ra = A(M.roof[rk]);
+  if (rk === 'flat') { // plat dak: voetafdruk trianguleren
+    const tri = THREE.ShapeUtils.triangulateShape(P.map(p => new THREE.Vector2(p[0], p[1])), []); const y = eave + 0.15;
+    for (const t of tri) for (const j of [t[0], t[2], t[1]]) { ra.p.push(P[j][0] - ch.bx, y, P[j][1] - ch.bz); ra.n.push(0, 1, 0); ra.uv.push(P[j][0] / 6, P[j][1] / 6); }
+    // dakrand
+    for (let i = 0; i < P.length; i++) { const p = P[i], q = P[(i + 1) % P.length]; const L = Math.hypot(q[0] - p[0], q[1] - p[1]); const nx = (q[1] - p[1]) / L, nz = -(q[0] - p[0]) / L; const quad = [[p[0], eave, p[1]], [q[0], eave, q[1]], [q[0], y + 0.25, q[1]], [p[0], y + 0.25, p[1]]]; for (const j of [0, 1, 2, 0, 2, 3]) { ra.p.push(quad[j][0] - ch.bx, quad[j][1], quad[j][2] - ch.bz); ra.n.push(nx, 0, nz); ra.uv.push(j * 0.3, quad[j][1] * 0.3); } }
+    return true;
+  }
+  // zadeldak over de georiënteerde rechthoek; nok langs de lange as
+  let { ux, uz, a0, a1, b0, b1 } = best; if (a1 - a0 < b1 - b0) { [ux, uz] = [-uz, ux]; [a0, a1, b0, b1] = [b0, b1, -a1, -a0]; }
+  const ov = 0.35; a0 -= ov; a1 += ov; b0 -= ov; b1 += ov; const half = (b1 - b0) / 2, ridgeH = Math.min(7, half * Math.tan(pitch)); const bm = (b0 + b1) / 2;
+  const W2 = (a, bb, y) => [a * ux - bb * uz, y, a * uz + bb * ux];
+  const e0 = eave - ov * Math.tan(pitch);
+  const p1 = W2(a0, b0, e0), p2 = W2(a1, b0, e0), p3 = W2(a1, bm, eave + ridgeH), p4 = W2(a0, bm, eave + ridgeH), p5 = W2(a0, b1, e0), p6 = W2(a1, b1, e0);
+  const slope = Math.hypot(half, ridgeH + ov * Math.tan(pitch));
+  const pushQ = (q, uvs, n) => { for (const j of [0, 1, 2, 0, 2, 3]) { ra.p.push(q[j][0] - ch.bx, q[j][1], q[j][2] - ch.bz); ra.n.push(n[0], n[1], n[2]); ra.uv.push(uvs[j][0], uvs[j][1]); } };
+  const L = (a1 - a0) / 3, sv = slope / 3; const ny = Math.cos(pitch), nh = Math.sin(pitch);
+  pushQ([p1, p4, p3, p2], [[0, 0], [0, sv], [L, sv], [L, 0]], [uz * nh * 1, ny, -ux * nh * 1].map((v, i) => i === 1 ? v : v)); // zijde b0 (normaal naar -b)
+  pushQ([p6, p3, p4, p5], [[0, 0], [0, sv], [L, sv], [L, 0]], [-uz * nh, ny, ux * nh]);
+  // geveldriehoeken in muurmateriaal
+  const gEnd = (a, sgn) => { const q1 = W2(a + sgn * ov, b0 + ov, eave), q2 = W2(a + sgn * ov, b1 - ov, eave), q3 = W2(a + sgn * ov, bm, eave + ridgeH - ov * 0.2); const n = [ux * sgn, 0, uz * sgn]; const tri = sgn > 0 ? [q1, q3, q2] : [q1, q2, q3]; for (const p of tri) { wa.p.push(p[0] - ch.bx, p[1], p[2] - ch.bz); wa.n.push(...n); wa.uv.push(0.1, 0.5); } };
+  gEnd(a0, -1); gEnd(a1, 1);
+  return true;
+}

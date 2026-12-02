@@ -5,7 +5,7 @@ let core = null, route = null;
 self.onmessage = (e) => {
   const m = e.data;
   try {
-    if (m.type === 'init') { route = new Route(m.route); core = new TerrainCore(route, m.stations); self.postMessage({ type: 'ready' }); return; }
+    if (m.type === 'init') { route = new Route(m.route); core = new TerrainCore(route, m.stations, m.lc || null); self.postMessage({ type: 'ready' }); return; }
     if (m.type === 'chunk') {
       const r = computeChunk(route, core, m); self.postMessage(r, [r.pos.buffer, r.col.buffer]); return;
     }

@@ -1,5 +1,66 @@
 # Changelog
 
+## 4.0.0 – RailWorld Europe 4.0 "Photorealistic Revolution" (eerste fase)
+Prioriteit volgens de opdracht: cabine, vegetatie, landschap, spoorinfrastructuur, grafische kwaliteit. Wat **niet** is gelukt staat in `LIMITATIONS.md`.
+
+**Echt landschap uit OpenStreetMap (via Overture Maps 2026-11-18.0)**
+* Nieuwe importstap `tools/import/overture_corridor.py`: haalt gebouwen, landgebruik, landbedekking, water en wegen op in een corridor van 1,3 tot 3 km rond elke route. Dat gebeurt rechtstreeks uit de publieke Parquet-bestanden (HTTP-range-reads).
+  - Oostende–Brussel alleen al: 238.662 gebouwen, 41.003 landgebruikvlakken, 11.741 waterobjecten en 60.733 wegsegmenten.
+* `tools/import/landcover_raster.mjs`: zet die data om naar een landgebruikraster van 8 m (`data/world/lc/*.lc.gz`, 0,6 tot 3 MB per route) plus gebouwen, wegen en waterlopen per tegel (`*.feat.gz`).
+* **Terrein**: elk perceel krijgt de kleur van zijn echte landgebruik (akker, weide, bos, bebouwing, park, boomgaard, water, moeras …) via een landgebruiktextuur per chunk met scherpe perceelgrenzen. Gewassen verschillen per perceel en hebben rijen.
+* **Water**: sloten, kanalen en vijvers verlagen het maaiveld en krijgen een wateroppervlak; waterlopen zijn linten op hun echte ligging.
+* **Gebouwen**: echte voetafdrukken (Oostende–Brussel: ±103.000 gebouwen binnen 650 m van het spoor).
+  - Muren worden geëxtrudeerd, met zadeldaken op de best passende rechthoek of platte daken.
+  - Gevel- en dakstijl per regio: Vlaamse baksteen, Noord-Duitse klinker, Deense gele baksteen, Ardense steen, Alpenchalet, industriehallen, appartementen.
+  - Stationsgebouwen uit OSM (o.a. Oostende, Brugge) krijgen een eigen stijl.
+* **Wegen**: OSM-wegen als linten op het terrein (autosnelweg tot veldweg, rode fietspaden), met markering op hoofdwegen.
+
+**Vegetatie-engine (`src/world/trees.js`)**
+* 9 boomsoorten met vertakte stam, schorstextuur en normal map, en bladkaarten per soort: gelobd eikenblad, ovaal beukenblad, hangende berk, zuilpopulier, knotwilg, den, spar, handvormige kastanje en fruitboom.
+* Seizoenskleuren, wind en "zachte" kroonnormalen.
+* 3 varianten per soort, twee detailniveaus en impostors die bij het opstarten uit het echte model worden gerenderd.
+* Alfa-behoud over mipmapniveaus, zodat bomen op afstand niet kaal worden.
+* Plaatsing volgens het echte landgebruik en de regio:
+  - bos, park, tuinen, boomgaarden;
+  - rijen populieren en knotwilgen langs sloten en wegen;
+  - riet langs water;
+  - sparrenbossen in de Alpen, beukenbossen in Denemarken.
+
+**Stuurcabine**
+* Volledig nieuw cabine-interieur:
+  - geëxtrudeerde lessenaar met een schuin instrumentenvlak dat in beeld valt;
+  - smalle A-stijlen aan de rand (de grote zwarte balk is weg), een zonnekap, zijramen, een plafond met lamp en een verstelbare stoel;
+  - kleurthema per land.
+* Zittende ooghoogte, en instelbaar gezichtsveld (FOV), kijkhoek en camerabeweging.
+* Lampen en schermen per beveiligingssysteem:
+  - TBL1+ (België), ATB-EG (codes 40/60/80/130/140), ETCS/ATC/ZSI met een **DMI-achtige** snelheidsweergave en doelafstand;
+  - PZB/LZB alleen in Duitsland en Oostenrijk.
+* Rijweg-/dienstregelingsscherm met de titel en huiskleur van het land.
+
+**HUD**
+* Compact, met 3 modi: beginner, realistisch en expert. Versleepbaar, en de positie wordt onthouden.
+* Seinbeelden met nationale namen: in België "Rood / Groen / Dubbel geel" in plaats van "Hp0/Ks1".
+
+**Spoorinfrastructuur**
+* Nationale seinkoppen: België/Luxemburg, Nederland, Zwitserland/Denemarken; Ks blijft in Duitsland en Oostenrijk.
+* Nationale snelheidsborden: Belgische ruit en uitvoeringsbord, Nederlandse driehoek en bord.
+* Belgische krokodillen in plaats van PZB-magneten; geen magneten in Nederland.
+* Bovenleiding per land:
+  - H-profiel- en buismasten, isolatoren;
+  - Belgische portieken, Nederlandse jukken;
+  - dubbele rijdraad bij gelijkstroom.
+* 3D-betondwarsliggers met onderlegplaten en klemmen, en ballast net onder de bovenkant van de ligger.
+
+**Lucht en weer**
+* Nieuwe wolken: domeinvervorming, zelfschaduw richting de zon, een zilverrand, cirrus en luchtperspectief.
+* Optioneel live weer via Open-Meteo, met een cache van 1 uur en een offline terugval.
+
+**Overig**
+* **Alle 53 treinen kiesbaar op alle routes**, met een waarschuwing bij een andere spoorwijdte.
+* Diagnosescherm toont de backend (WebGL2), de GPU, de pixelratio, het profiel en de OSM-status.
+* Tests: 56 Node-tests, waarvan 14 nieuw in `tests/v4.test.mjs`.
+* Voor/na-opnames: `docs/screenshots/v3` en `docs/screenshots/v4`, vanuit identieke camerastandpunten (`tests/e2e/compare.sh`).
+
 ## 3.0.0 – RailWorld Europe
 **Echte wereld**
 * Importpijplijn voor OSM-data via Overture Maps (spoorsegmenten, stations, landsgrenzen).

@@ -19,7 +19,7 @@ export function sweep(route, base, profile, latFn, s0, s1, step, vScale = 1, opt
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.BufferAttribute(uv, 2)); g.setIndex(idx); g.computeVertexNormals(); return g;
 }
 export const PROFILE = {
-  ballastDouble: [[-6.4, -0.75], [-4.9, -0.18], [4.9, -0.18], [6.4, -0.75]],
+  ballastDouble: [[-6.4, -0.75], [-4.9, -0.24], [4.9, -0.24], [6.4, -0.75]],
   ballastSingle: [[-2.4, -0.75], [-1.85, -0.18], [1.85, -0.18], [2.4, -0.75]],
   sleepers: [[-1.3, -0.16], [1.3, -0.16]],
   rail: [[-0.075, -0.17], [-0.035, -0.15], [-0.012, -0.13], [-0.012, -0.04], [-0.036, -0.03], [-0.036, 0], [0.036, 0], [0.036, -0.03], [0.012, -0.04], [0.012, -0.13], [0.035, -0.15], [0.075, -0.17]],

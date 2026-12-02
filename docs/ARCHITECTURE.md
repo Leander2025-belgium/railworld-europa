@@ -1,4 +1,4 @@
-# Architectuur – RailWorld Europe 3.0 (bouwt voort op Treinsimulator Deutschland 2.0)
+# Architectuur – RailWorld Europe 4.0 (bouwt voort op 3.0 en Treinsimulator Deutschland 2.0)
 
 Geen bundler: native ES-modules + importmap (`three` → `vendor/three/three.module.js`).
 Start altijd via een lokale webserver (zie README), omdat browsers ES-modules/JSON niet via `file://` laden.
@@ -65,3 +65,26 @@ tools/routegen/mapdata.mjs              → data/world/map.json (Europakaart)
   * Brug: type uit lengte, hoogte, land en stationsligging.
 * **Beveiliging per land**: `route.countryAt(s)` → `atpFor()` → PZB/LZB (DE/AT) of `NationalATP` (TBL1+, ATB-EG, ETCS, ATC, ZSI 127, ZUB, KVB).
 * **Server** (`server.mjs`): statische bestanden, Control Center, `/api/status`, `/api/regions` en `/api/jobs`. `handle()` is geëxporteerd voor tests.
+
+## v4: landgebruik, OSM-objecten, vegetatie, cabine
+* **Importpijplijn**:
+  1. `tools/import/overture_corridor.py` leest de Overture-Parquetbestanden met HTTP-range-reads en filtert op een corridor rond elk tracé. Het resultaat komt in `data/world/corridor/<id>.json` (ruwe data, niet meegeleverd).
+  2. `tools/import/landcover_raster.mjs` projecteert de data met `route.project` en rasteriseert ze per wereldtegel van 512 m in cellen van 8 m. Per cel bewaart het een klassebyte (`LC` in `src/world/landcover.js`) en een perceelvariant.
+  3. Gebouwen, wegen en waterlijnen worden per tegel bewaard in `*.feat.gz`.
+* **Runtime**:
+  - `World` laadt `lc.gz` en `feat.gz` asynchroon en ontpakt ze met `DecompressionStream`.
+  - Het raster gaat naar de terreinworker (`TerrainCore(route, stations, lcBuf)`). Die gebruikt het voor de vertexkleur, de waterverlaging en de bosdichtheid.
+  - Per chunk maakt `landTexture` een `DataTexture`:
+    - de RGB bevat de kleur van het perceel;
+    - de alfa bevat `materiaal*32 + variant`, waarbij materiaal 1 gras is, 2 grond/verharding, 3 water en 4 akkerrijen met een hoek;
+    - `landMaterial` mengt die textuur in de terreinshader (`texelFetch`, scherpe perceelgrenzen).
+  - `buildOsmChunk` wijst elk object toe aan de chunk met het dichtstbijzijnde `s` van zijn zwaartepunt. Het extrudeert gebouwen, legt wegen en water als linten op het terrein en slaat de spoorcorridor over (`blocked`).
+* **Vegetatie**:
+  - `treeLibrary` bouwt één keer 9 soorten × 3 varianten × 2 LOD's.
+  - `makeImpostors` rendert daaruit een impostoratlas.
+  - `buildVegetation` kiest per regio (`regionOf`) en per landgebruikklasse de soorten en dichtheden. Instancing gebeurt per LOD-band: tot 220 m, 220–520 m, en daarbuiten impostors.
+  - Wind en alfa-mipcompensatie zitten als `onBeforeCompile`-patches in de materialen.
+* **Cabine en beveiliging**:
+  - `driver.js` zet bij elke stap `game.country` (via `route.countryAt(s)`) en gebruikt `atpFor(cc)` voor het nationale systeem.
+  - `cab.js` tekent de lampen of de DMI per systeem en kiest het kleurthema per land.
+  - `trackMesh.js` kiest seinkop, bord en bovenleidingstijl per land (`SIGSTYLE`, `CAT`).

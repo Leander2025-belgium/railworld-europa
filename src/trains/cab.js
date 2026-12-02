@@ -11,59 +11,81 @@ export class Cab {
     this.T = T; this.spec = spec; this.type = spec.traction === 'steam' ? 'steam' : (T.cab || 'loco');
     const g = new THREE.Group(); this.group = g; this.controls = []; this.byId = {};
     const W = T.W, by = T.by;
-    // oogpunt en bureaupositie
+    // oogpunt: zittende machinist, ±1,15 m achter de voorruit; ICE/treinstellen centraal, locomotieven links
     const ice = this.type === 'ice'; const front = T.def.noseF ? T.xf + (ice ? Math.min(1.8, T.noseLen * 0.25) : 0.4) : (T.cabX ?? T.L / 2 - 1.0);
-    this.eye = new THREE.Vector3(this.type === 'steam' ? -4.7 : front - (ice ? 0.2 : 1.4), this.type === 'steam' ? 3.55 : by + 2.1, this.type === 'steam' ? 0.95 : (ice ? 0 : -0.42));
+    const centre = ice || this.type === 'emu';
+    this.eye = new THREE.Vector3(this.type === 'steam' ? -4.7 : front - 1.35, this.type === 'steam' ? 3.55 : by + 2.02, this.type === 'steam' ? 0.95 : (centre ? 0 : -0.42));
     this.seatH = 0;
     const ex = this.eye.x, ey = this.eye.y, ez = this.eye.z;
-    const dark = M('cabdark', { color: 0x2a2e34, roughness: 0.75, metalness: 0.2 }), panel = M('cabpanel', { color: 0x3a4048, roughness: 0.6, metalness: 0.3 }), wall = M('cabwall', { color: 0xbfc3c4, roughness: 0.85 }), floor = M('cabfloor', { color: 0x2b2f33, roughness: 0.9 });
+    // kleurthema per land/vervoerder (benadering van de echte cabine-inrichting)
+    const cc = spec.country || 'DE'; const TH = { BE: [0x3b4148, 0x23272c, 0xc9cdd0, 0x2c5aa0], NL: [0x3d4246, 0x24282c, 0xd2d2cc, 0xf0c000], DE: [0x45484b, 0x26292c, 0xd6d3cb, 0xd0101a], LU: [0x3c4249, 0x23272c, 0xcfd2d4, 0x0090d0], DK: [0x40444a, 0x24272b, 0xd0d0cc, 0xb01020], AT: [0x3e4247, 0x25282c, 0xd2d0ca, 0xd0101a], CH: [0x3f4246, 0x24272b, 0xd4d2cc, 0xd0101a] }[cc] || [0x45484b, 0x26292c, 0xd6d3cb, 0xd0101a];
+    const dark = M('cabdark' + cc, { color: TH[1], roughness: 0.7, metalness: 0.15 }), panel = M('cabpanel' + cc, { color: TH[0], roughness: 0.55, metalness: 0.1 }), wall = M('cabwall' + cc, { color: TH[2], roughness: 0.8 }), floor = M('cabfloor', { color: 0x30343a, roughness: 0.95 });
+    const hood = M('cabhood', { color: 0x15171a, roughness: 0.95 }), accent = M('cabacc' + cc, { color: TH[3], roughness: 0.5 });
     const add = (geo, m, x, y, z, rx = 0, ry = 0, rz = 0) => { const me = new THREE.Mesh(geo, m); me.position.set(x, y, z); me.rotation.set(rx, ry, rz); g.add(me); return me; };
     if (this.type !== 'steam') {
-      // romp van de cabine
-      add(new THREE.BoxGeometry(2.6, 0.05, W - 0.3), floor, ex + 0.3, ey - 1.55, 0);
-      add(new THREE.BoxGeometry(0.06, 2.2, W - 0.3), wall, ex - 1.0, ey - 0.45, 0);
-      add(new THREE.BoxGeometry(2.4, 0.05, W - 0.3), wall, ex + 0.2, ey + 0.72, 0);
-      for (const s of [1, -1]) { add(new THREE.BoxGeometry(2.2, 0.9, 0.05), wall, ex + 0.1, ey - 1.1, s * (W / 2 - 0.15)); add(new THREE.BoxGeometry(2.2, 0.35, 0.05), wall, ex + 0.1, ey + 0.55, s * (W / 2 - 0.15)); add(new THREE.BoxGeometry(0.12, 1.3, 0.12), dark, ex + 1.12, ey - 0.05, s * (W / 2 - 0.3)); }
-      // bureau (schuin paneel)
-      const desk = add(new THREE.BoxGeometry(0.9, 0.06, W - 0.5), panel, ex + 0.62, ey - 0.62, 0, 0, 0, -0.42);
-      add(new THREE.BoxGeometry(0.4, 0.55, W - 0.5), dark, ex + 0.95, ey - 0.95, 0);
-      add(new THREE.BoxGeometry(0.06, 0.25, W - 0.5), dark, ex + 1.08, ey - 0.38, 0);
-      // stoel
-      const seat = new THREE.Group(); seat.position.set(ex - 0.45, ey - 1.55, ez); g.add(seat); this.seat = seat;
-      const s1 = new THREE.Mesh(new THREE.BoxGeometry(0.55, 0.1, 0.55), M('seatc', { color: 0x1d2a3a, roughness: 0.9 })); s1.position.set(0, 0.55, 0); seat.add(s1);
-      const s2 = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.8, 0.55), M('seatc', { color: 0x1d2a3a })); s2.position.set(-0.28, 0.95, 0); seat.add(s2);
-      // zonneklep
-      this.visor = add(new THREE.BoxGeometry(0.02, 0.35, 0.8), M('visor', { color: 0x222222, transparent: true, opacity: 0.85 }), ex + 0.95, ey + 0.55, ez); this.visor.userData.down = 0;
-      this.addCtl('visor', this.visor, 'button');
-      // instrumenten
-      this.speedo = screen(0.22, 0.22, 512, 512); this.speedo.m.position.set(ex + 0.55, ey - 0.5, ez - 0.0); this.orient(this.speedo.m); g.add(this.speedo.m);
-      this.brakeG = screen(0.13, 0.13, 256, 256); this.brakeG.m.position.set(ex + 0.55, ey - 0.52, ez + 0.3); this.orient(this.brakeG.m); g.add(this.brakeG.m);
-      this.mfd1 = screen(0.27, 0.2, 640, 470); this.mfd1.m.position.set(ex + 0.55, ey - 0.52, ez - 0.38); this.orient(this.mfd1.m); g.add(this.mfd1.m);
-      this.mfd2 = screen(0.24, 0.18, 600, 440); this.mfd2.m.position.set(ex + 0.55, ey - 0.5, ez + 0.6); this.orient(this.mfd2.m); g.add(this.mfd2.m);
-      this.lamps = screen(0.62, 0.07, 1240, 140); this.lamps.m.position.set(ex + 0.77, ey - 0.42, ez + 0.05); this.orient(this.lamps.m); g.add(this.lamps.m);
-      // bediening
-      const lever = (id, x, z, col) => { const pivot = new THREE.Group(); pivot.position.set(x, ey - 0.67, z); g.add(pivot); const rod = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, 0.22, 8), M('lever', { color: 0x777c82, metalness: 0.8, roughness: 0.3 })); rod.position.y = 0.11; pivot.add(rod); const knob = new THREE.Mesh(new THREE.SphereGeometry(0.045, 14, 10), M('knob' + col, { color: col, roughness: 0.4 })); knob.position.y = 0.23; pivot.add(knob); this.addCtl(id, knob, 'lever', { pivot }); this.addCtl(id, rod, 'lever', { pivot }); return pivot; };
-      const button = (id, x, z, col, r = 0.022, lit = false) => { const b = new THREE.Mesh(new THREE.CylinderGeometry(r, r, 0.02, 14), new THREE.MeshStandardMaterial({ color: col, emissive: lit ? col : 0x000000, emissiveIntensity: 0.2, roughness: 0.4 })); b.position.set(x, ey - 0.6 + (x - (ex + 0.62)) * -0.45, z); b.rotation.z = -0.42 + Math.PI / 2 * 0; b.rotation.x = 0; b.rotateZ(Math.PI / 2 - 0.42 - Math.PI / 2); g.add(b); this.addCtl(id, b, 'button'); return b; };
+      const CW = W - 0.24, wx = ex + 1.32; // binnenbreedte, voorruitpositie
+      // lessenaar: zijprofiel geëxtrudeerd over de breedte (zonnekap, schuin instrumentenvlak, bureaublad, knieruimte)
+      const prof = [[1.34, -0.31], [0.98, -0.25], [0.93, -0.29], [0.63, -0.50], [0.30, -0.55], [0.20, -0.62], [0.24, -0.80], [0.40, -1.58], [1.34, -1.58]];
+      const sh = new THREE.Shape(prof.map(([x, y]) => new THREE.Vector2(x, y)));
+      const dg = new THREE.ExtrudeGeometry(sh, { depth: CW - 0.1, bevelEnabled: false }); dg.translate(ex, ey, -(CW - 0.1) / 2); dg.computeVertexNormals(); add(dg, panel, 0, 0, 0);
+      add(new THREE.BoxGeometry(0.38, 0.012, CW - 0.12), hood, ex + 1.15, ey - 0.27, 0, 0, 0, 0.17); // antiverblinding
+      add(new THREE.BoxGeometry(0.34, 0.01, CW - 0.12), dark, ex + 0.45, ey - 0.525, 0, 0, 0, 0.15); // bureaublad
+      add(new THREE.BoxGeometry(0.04, 0.025, CW - 0.12), accent, ex + 0.21, ey - 0.58, 0); // accentlijst (huiskleur)
+      // voorruit, smalle stijlen en rand
+      const glass = new THREE.MeshPhysicalMaterial({ color: 0xbfd4dc, transparent: true, opacity: 0.07, roughness: 0.05, metalness: 0, depthWrite: false, side: THREE.DoubleSide });
+      add(new THREE.PlaneGeometry(CW, 0.98), glass, wx, ey + 0.17, 0, 0, -Math.PI / 2, 0);
+      add(new THREE.BoxGeometry(0.06, 0.09, CW), hood, wx, ey + 0.69, 0); // bovenrand
+      for (const sd of [1, -1]) { add(new THREE.BoxGeometry(0.1, 1.1, 0.07), dark, wx - 0.02, ey + 0.15, sd * (CW / 2 - 0.02), 0, 0, 0.08); } // A-stijlen aan de uiterste rand
+      if (!centre) add(new THREE.BoxGeometry(0.05, 0.98, 0.035), dark, wx, ey + 0.17, ez + 0.95); // middenstijl (tweedelige ruit locomotief)
+      // zijwanden met zijramen, plafond met verlichting, achterwand met deur, vloer
+      add(new THREE.BoxGeometry(2.8, 0.04, CW), floor, ex + 0.1, ey - 1.6, 0);
+      const ceil = add(new THREE.BoxGeometry(2.7, 0.04, CW), wall, ex + 0.1, ey + 0.78, 0, 0, 0, 0.03);
+      add(new THREE.BoxGeometry(0.6, 0.012, 0.4), M('cablamp', { color: 0xffffff, emissive: 0xfff4dc, emissiveIntensity: 0.25 }), ex + 0.2, ey + 0.755, 0);
+      for (const sd of [1, -1]) { const z = sd * (CW / 2);
+        add(new THREE.BoxGeometry(2.4, 1.0, 0.04), wall, ex + 0.05, ey - 1.08, z); add(new THREE.BoxGeometry(2.4, 0.3, 0.04), wall, ex + 0.05, ey + 0.63, z);
+        add(new THREE.BoxGeometry(0.08, 0.9, 0.05), wall, ex - 0.35, ey + 0.03, z); add(new THREE.BoxGeometry(0.08, 0.9, 0.05), wall, ex - 1.15, ey + 0.03, z);
+        add(new THREE.PlaneGeometry(1.4, 0.82), glass, ex + 0.38, ey + 0.06, z - sd * 0.01, 0, 0, 0);
+        add(new THREE.BoxGeometry(0.9, 0.05, 0.1), dark, ex + 0.35, ey - 0.38, z - sd * 0.06); } // armsteun
+      const back = add(new THREE.BoxGeometry(0.05, 2.4, CW), wall, ex - 1.25, ey - 0.4, 0); add(new THREE.BoxGeometry(0.06, 1.95, 0.7), dark, ex - 1.22, ey - 0.6, 0.2); // tussendeur
+      // stoel (verstelbaar)
+      const seat = new THREE.Group(); seat.position.set(ex - 0.2, ey - 1.6, ez); g.add(seat); this.seat = seat; const sc = M('seatc' + cc, { color: cc === 'NL' ? 0x2a3550 : cc === 'BE' ? 0x262f3c : 0x1d2a3a, roughness: 0.9 });
+      const s1 = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.1, 0.5), sc); s1.position.set(0, 0.62, 0); seat.add(s1); const s2 = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.75, 0.5), sc); s2.position.set(-0.27, 1.05, 0); s2.rotation.z = 0.12; seat.add(s2);
+      const s3 = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.08, 0.57, 10), dark); s3.position.set(0, 0.28, 0); seat.add(s3);
+      // zonneklep (rolgordijn)
+      this.visor = add(new THREE.BoxGeometry(0.02, 0.45, CW * 0.45), M('visor', { color: 0x222222, transparent: true, opacity: 0.8 }), wx - 0.06, ey + 0.45, ez); this.visor.userData.down = 0; this.addCtl('visor', this.visor, 'button');
+      // instrumenten op het schuine vlak (normaal naar de machinist)
+      const faceN = new THREE.Vector3(-0.21, 0.30, 0).normalize(); const onFace = (m, u, zz) => { const x = ex + 0.78 - u * 0.21 / 0.366 * 0.36, y = ey - 0.395 - u * 0.30 / 0.366 * 0.36; m.position.set(x + faceN.x * 0.006, y + faceN.y * 0.006, zz); m.lookAt(m.position.x + faceN.x, m.position.y + faceN.y, zz); g.add(m); const bz = new THREE.Mesh(new THREE.BoxGeometry(m.geometry.parameters.width + 0.03, m.geometry.parameters.height + 0.03, 0.02), hood); bz.position.copy(m.position).addScaledVector(faceN, -0.011); bz.quaternion.copy(m.quaternion); g.add(bz); };
+      this.speedo = screen(0.21, 0.165, 640, 504); onFace(this.speedo.m, 0, ez - 0.02);
+      this.brakeG = screen(0.1, 0.1, 256, 256); onFace(this.brakeG.m, 0.02, ez - 0.25);
+      this.mfd1 = screen(0.24, 0.165, 640, 440); onFace(this.mfd1.m, 0, ez + 0.27);
+      this.mfd2 = screen(0.2, 0.15, 600, 450); onFace(this.mfd2.m, 0.03, ez + 0.54);
+      this.lamps = screen(0.5, 0.045, 1240, 112); onFace(this.lamps.m, -0.3, ez + 0.1);
+      // bediening op het bureaublad
+      const lever = (id, x, z, col) => { const pivot = new THREE.Group(); pivot.position.set(x, ey - 0.54, z); g.add(pivot); const base = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.02, 0.07), hood); pivot.add(base); const rod = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.014, 0.13, 8), M('lever', { color: 0x777c82, metalness: 0.8, roughness: 0.3 })); rod.position.y = 0.065; pivot.add(rod); const knob = new THREE.Mesh(new THREE.SphereGeometry(0.034, 14, 10), M('knob' + col, { color: col, roughness: 0.4 })); knob.position.y = 0.14; knob.scale.set(1, 0.8, 1.25); pivot.add(knob); this.addCtl(id, knob, 'lever', { pivot }); this.addCtl(id, rod, 'lever', { pivot }); return pivot; };
+      const deskY = (x) => ey - 0.55 + (x - (ex + 0.3)) * 0.15;
+      const button = (id, x, z, col, r = 0.016, lit = false) => { const b = new THREE.Mesh(new THREE.CylinderGeometry(r, r * 1.1, 0.014, 16), new THREE.MeshStandardMaterial({ color: col, emissive: lit ? col : 0x000000, emissiveIntensity: 0.2, roughness: 0.4 })); b.position.set(x, deskY(x) + 0.01, z); b.rotation.z = 0.15; g.add(b); this.addCtl(id, b, 'button'); return b; };
       const lx = ex + 0.42;
-      if (this.type === 'loco') { this.tracLever = lever('traction', lx, ez + 0.25, 0x222222); this.brakeLever = lever('brake', lx, ez - 0.3, 0xc8102e); this.edLever = lever('edbrake', lx + 0.12, ez - 0.45, 0xf0c400); }
-      else this.masterLever = lever('master', lx, ez + (ice ? 0.0 : 0.25), 0x222222);
-      if (this.type !== 'loco') this.brakeLever = lever('brake', lx + 0.02, ez - 0.32, 0xc8102e);
-      this.revKnob = button('reverser', lx + 0.18, ez + 0.42, 0x666666, 0.035);
+      if (this.type === 'loco') { this.tracLever = lever('traction', lx, ez + 0.22, 0x222222); this.brakeLever = lever('brake', lx, ez - 0.28, 0xc8102e); this.edLever = lever('edbrake', lx + 0.1, ez - 0.42, 0xf0c400); }
+      else this.masterLever = lever('master', lx, ez - 0.24, 0x222222);
+      if (this.type !== 'loco') this.brakeLever = lever('brake', lx + 0.02, ez - 0.46, 0xc8102e);
+      this.revKnob = button('reverser', lx + 0.1, ez + 0.36, 0x666666, 0.028);
       this.btn = {
-        mainSwitch: button('mainSwitch', lx + 0.3, ez + 0.55, 0x20a040, 0.022, true), panto: button('panto', lx + 0.3, ez + 0.65, 0x3a6fb5, 0.022, true),
-        lights: button('lights', lx + 0.3, ez + 0.75, 0xe0e0e0, 0.02, true), wipers: button('wipers', lx + 0.3, ez + 0.85, 0x9aa0a6, 0.02),
-        doorL: button('doorL', lx + 0.25, ez - 0.75, 0x20c050, 0.025, true), doorR: button('doorR', lx + 0.25, ez + 0.95, 0x20c050, 0.025, true), doorClose: button('doorClose', lx + 0.32, ez - 0.75, 0xc0c0c0, 0.025),
-        horn: button('horn', lx + 0.1, ez + 0.15, 0xf0c400, 0.03), sifa: button('sifa', lx + 0.02, ez + 0.45, 0x222222, 0.04),
-        pzbW: button('pzbWachsam', lx + 0.18, ez - 0.55, 0x1f5fc8, 0.022, true), pzbF: button('pzbFrei', lx + 0.24, ez - 0.55, 0x1f5fc8, 0.022, true), pzbB: button('pzbBefehl', lx + 0.3, ez - 0.55, 0xeeeeee, 0.022, true),
-        emg: button('emergency', lx + 0.25, ez - 0.95, 0xd0101a, 0.045), afb: button('afb', lx + 0.1, ez + 0.6, 0x20a0d0, 0.02, true), afbUp: button('afbUp', lx + 0.1, ez + 0.68, 0x888888, 0.016), afbDn: button('afbDown', lx + 0.1, ez + 0.52, 0x888888, 0.016),
-        cabLight: button('cabLight', lx - 0.1, ez + 0.85, 0xfff0c0, 0.016), seatUp: button('seatUp', ex - 0.3, ez + 0.42, 0x555555, 0.015), seatDn: button('seatDown', ex - 0.3, ez + 0.36, 0x555555, 0.015)
+        mainSwitch: button('mainSwitch', lx + 0.16, ez + 0.5, 0x20a040, 0.016, true), panto: button('panto', lx + 0.16, ez + 0.57, 0x3a6fb5, 0.016, true),
+        lights: button('lights', lx + 0.16, ez + 0.64, 0xe0e0e0, 0.015, true), wipers: button('wipers', lx + 0.16, ez + 0.71, 0x9aa0a6, 0.015),
+        doorL: button('doorL', lx + 0.12, ez - 0.62, 0x20c050, 0.02, true), doorR: button('doorR', lx + 0.12, ez + 0.82, 0x20c050, 0.02, true), doorClose: button('doorClose', lx + 0.18, ez - 0.62, 0xc0c0c0, 0.02),
+        horn: button('horn', lx - 0.06, ez + 0.12, 0xf0c400, 0.022), sifa: button('sifa', lx - 0.1, ez + 0.3, 0x222222, 0.032),
+        pzbW: button('pzbWachsam', lx + 0.1, ez - 0.1, 0x1f5fc8, 0.017, true), pzbF: button('pzbFrei', lx + 0.15, ez - 0.1, 0x1f5fc8, 0.017, true), pzbB: button('pzbBefehl', lx + 0.2, ez - 0.1, 0xeeeeee, 0.017, true),
+        emg: button('emergency', lx + 0.12, ez - 0.78, 0xd0101a, 0.034), afb: button('afb', lx - 0.02, ez + 0.5, 0x20a0d0, 0.015, true), afbUp: button('afbUp', lx - 0.02, ez + 0.56, 0x888888, 0.012), afbDn: button('afbDown', lx - 0.02, ez + 0.44, 0x888888, 0.012),
+        cabLight: button('cabLight', lx - 0.1, ez + 0.75, 0xfff0c0, 0.012), seatUp: button('seatUp', ex - 0.25, ez + 0.4, 0x555555, 0.012), seatDn: button('seatDown', ex - 0.25, ez + 0.34, 0x555555, 0.012)
       };
-      this.btn.emg.scale.y = 2.0;
-      // ruitenwissers + regenruit
-      this.rain = screen(1.6, 0.9, 512, 288); this.rain.m.material = new THREE.MeshBasicMaterial({ map: this.rain.t, transparent: true, depthWrite: false, toneMapped: false }); this.rain.m.position.set(ex + 1.18, ey + 0.05, 0); this.rain.m.rotation.y = -Math.PI / 2; this.rain.m.rotateX(-0.0); g.add(this.rain.m);
-      this.wiperArm = new THREE.Group(); this.wiperArm.position.set(ex + 1.16, ey - 0.42, ez - 0.0); g.add(this.wiperArm); const arm = new THREE.Mesh(new THREE.BoxGeometry(0.015, 0.85, 0.03), M('wiper', { color: 0x111111 })); arm.position.y = 0.42; this.wiperArm.add(arm);
+      this.btn.emg.scale.y = 2.2;
+      // ruitenwisser + regen op de ruit
+      this.rain = screen(CW, 0.98, 768, 288); this.rain.m.material = new THREE.MeshBasicMaterial({ map: this.rain.t, transparent: true, depthWrite: false, toneMapped: false }); this.rain.m.position.set(wx - 0.01, ey + 0.17, 0); this.rain.m.rotation.y = -Math.PI / 2; g.add(this.rain.m);
+      this.wiperArm = new THREE.Group(); this.wiperArm.position.set(wx - 0.03, ey - 0.3, ez); g.add(this.wiperArm); const arm = new THREE.Mesh(new THREE.BoxGeometry(0.012, 0.9, 0.025), M('wiper', { color: 0x111111 })); arm.position.y = 0.45; this.wiperArm.add(arm);
       this.drops = []; this.wipeAng = 0; this.wipeDir = 1;
       this.light = new THREE.PointLight(0xfff0d8, 0, 3.5, 2); this.light.position.set(ex, ey + 0.6, 0); g.add(this.light);
+      // zachte vullicht zodat het paneel overdag leesbaar is (cabine is binnen)
+      this.fill = new THREE.PointLight(0xdfe6ee, 0.35, 2.2, 2); this.fill.position.set(ex + 0.2, ey + 0.4, ez); g.add(this.fill);
     } else this.buildSteam(add, dark, panel);
     this.hover = null;
   }
@@ -97,12 +119,12 @@ export class Cab {
     if (this.revKnob) this.revKnob.rotation.y = D.reverser * 0.8;
     const lit = (b, on) => { if (b) b.material.emissiveIntensity = on ? 1.6 : 0.1; };
     if (this.btn) { lit(this.btn.mainSwitch, D.mainSwitch); lit(this.btn.panto, D.panto); lit(this.btn.lights, D.lights > 0); lit(this.btn.doorL, D.doorRelease === -1); lit(this.btn.doorR, D.doorRelease === 1); lit(this.btn.afb, D.afb); lit(this.btn.pzbW, info.pzb.waitAck && Math.floor(info.t * 3) % 2 === 0); lit(this.btn.pzbB, info.pzb.befehlHeld); }
-    if (this.seat) this.seat.position.y = this.eye.y - 1.55 + this.seatH;
+    if (this.seat) this.seat.position.y = this.eye.y - 1.6 + this.seatH;
     if (this.visor) { this.visor.position.y = this.eye.y + 0.58; this.visor.scale.y = this.visor.userData.down ? 1 : 0.15; }
     if (this.light) this.light.intensity = D.cabLight ? 1.2 : (this.type === 'steam' ? 0.5 + (info.boiler?.fire ?? 0) * 0.8 : 0);
     if (this.fireDoor) this.fireDoor.material.emissiveIntensity = 0.6 + (info.boiler?.fire ?? 0) * 2.5 + Math.random() * 0.3;
     this.t = (this.t || 0) + dt; if (this.t < 0.1) { this.updateWipers(dt, D, weather); return; } this.t = 0;
-    this.drawSpeedo(v, info); if (this.brakeG) this.drawBrake(ph); if (this.mfd1) this.drawEbula(info); if (this.mfd2) this.drawStatus(D, info); if (this.lamps) this.drawLamps(D, info);
+    if (info.nat && /ETCS|ATC|ZSI|KVB|TBL/.test(info.atp || '') && this.speedo.cv.width > 600) this.drawDMI(v, info); else this.drawSpeedo(v, info); if (this.brakeG) this.drawBrake(ph); if (this.mfd1) this.drawEbula(info); if (this.mfd2) this.drawStatus(D, info); if (this.lamps) this.drawLamps(D, info);
     if (this.pressG) this.drawSteam(info.boiler);
     this.updateWipers(dt, D, weather);
   }
@@ -140,7 +162,7 @@ export class Cab {
   }
   drawEbula(info) {
     const s = this.mfd1, c = s.ctx, W = s.cv.width, H = s.cv.height; c.fillStyle = '#f4f1e6'; c.fillRect(0, 0, W, H);
-    c.fillStyle = '#0a3d91'; c.fillRect(0, 0, W, 46); c.fillStyle = '#fff'; c.font = 'bold 26px Arial'; c.fillText('EBuLa  ' + (info.trainId || ''), 12, 32); c.textAlign = 'right'; c.fillText(info.clock || '', W - 12, 32); c.textAlign = 'left';
+    c.fillStyle = { BE: '#2c5aa0', NL: '#003082', DK: '#8c1020', CH: '#c00', AT: '#c00', LU: '#0090d0' }[this.spec.country] || '#0a3d91'; c.fillRect(0, 0, W, 46); c.fillStyle = '#fff'; c.font = 'bold 26px Arial'; c.fillText(({ BE: 'Dienstregeling', NL: 'Dienstregeling', DK: 'Køreplan', LU: 'Horaire', CH: 'LEA', AT: 'Fahrplan' }[this.spec.country] || 'EBuLa') + '  ' + (info.trainId || ''), 12, 32); c.textAlign = 'right'; c.fillText(info.clock || '', W - 12, 32); c.textAlign = 'left';
     const rows = info.ebula || []; c.font = '22px Arial';
     rows.slice(0, 9).forEach((r, i) => { const y = 78 + i * 42; c.fillStyle = i === 0 ? '#ffe9a8' : (i % 2 ? '#ebe7da' : '#f4f1e6'); c.fillRect(0, y - 28, W, 42); c.fillStyle = '#111'; c.fillText(r.km, 10, y); c.fillText(r.v ? String(r.v) : '', 110, y); c.font = r.stop ? 'bold 22px Arial' : '22px Arial'; c.fillText(r.name, 180, y); c.font = '22px Arial'; c.textAlign = 'right'; c.fillText(r.arr || '', W - 110, y); c.fillText(r.dep || '', W - 10, y); c.textAlign = 'left'; });
     s.t.needsUpdate = true;
@@ -160,9 +182,29 @@ export class Cab {
   }
   drawLamps(D, info) {
     const s = this.lamps, c = s.ctx, W = s.cv.width, H = s.cv.height; c.fillStyle = '#121418'; c.fillRect(0, 0, W, H);
-    const L = info.pzb.lamps; const lz = info.lzb || {};
-    const items = [['85', L.l85, '#3a7bff'], ['70', L.l70, '#3a7bff'], ['55', L.l55, '#3a7bff'], ['1000', L.h1000, '#ffd000'], ['500', L.h500, '#ff3030'], ['Befehl', L.befehl, '#ffffff'], ['Ü', lz.active, '#3a7bff'], ['G', lz.service, '#ffd000'], ['Ende', lz.end, '#ffd000'], ['SIFA', info.sifa.state !== 'ok', '#ffffff'], ['HS', !D.mainSwitch, '#ffffff'], ['Tür', info.doors > 0, '#ffd000'], ['PZB', L.emergency, '#ff3030']];
-    const w = W / items.length; items.forEach(([t, on, col], i) => { const x = i * w + w / 2; c.beginPath(); c.arc(x, H * 0.45, H * 0.28, 0, 7); c.fillStyle = on ? col : '#2a2d33'; c.fill(); c.fillStyle = on ? '#111' : '#777'; c.font = `bold ${H * 0.2}px Arial`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(t, x, H * 0.45); });
+    const N = info.nat, sys = info.atp || 'PZB', blink = Math.floor((info.t || 0) * 2) % 2 === 0; let items;
+    const common = [[sys === 'TBL1+' || sys === 'ATB-EG' ? 'Waak' : sys === 'ATC' ? 'VAKO' : 'SIFA', info.sifa.state !== 'ok', '#ffffff'], ['HS', !D.mainSwitch, '#ffffff'], [this.spec.country === 'BE' || this.spec.country === 'NL' ? 'Deur' : 'Tür', info.doors > 0, '#ffd000']];
+    if (!N) { const L = info.pzb.lamps; const lz = info.lzb || {}; items = [['85', L.l85, '#3a7bff'], ['70', L.l70, '#3a7bff'], ['55', L.l55, '#3a7bff'], ['1000', L.h1000, '#ffd000'], ['500', L.h500, '#ff3030'], ['Befehl', L.befehl, '#ffffff'], ['Ü', lz.active, '#3a7bff'], ['G', lz.service, '#ffd000'], ['Ende', lz.end, '#ffd000'], ...common, ['PZB', L.emergency, '#ff3030']]; }
+    else if (sys === 'TBL1+') items = [['TBL1+', true, '#e8e8e8'], ['Bevestig', N.ack, '#ffd000'], ['Waarsch.', N.warn, '#ffd000'], ['Rem', N.service || N.emergency, '#ff3030'], ...common, ['Noodrem', N.emergency, '#ff3030']];
+    else if (sys === 'ATB-EG') { const codes = [40, 60, 80, 130, 140]; items = [...codes.map(k => [String(k), N.code === k, '#ffffff']), ['Bel', N.warn && blink, '#ffd000'], ...common, ['Rem', N.emergency, '#ff3030']]; }
+    else items = [[sys, true, '#e8e8e8'], ['Ind.', N.warn, '#ffd000'], ['SB', N.service, '#ffd000'], ['EB', N.emergency, '#ff3030'], ['Ack', N.ack, '#ffd000'], ...common];
+    const w = W / items.length; items.forEach(([t, on, col], i) => { const x = i * w + w / 2; c.fillStyle = on ? col : '#2a2d33'; c.beginPath(); c.roundRect(x - w * 0.44, H * 0.12, w * 0.88, H * 0.76, 10); c.fill(); c.fillStyle = on ? '#111' : '#8a8d93'; c.font = `bold ${Math.min(H * 0.36, w * 0.2)}px Arial`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(t, x, H * 0.5); });
+    s.t.needsUpdate = true;
+  }
+  // ETCS-DMI-achtige weergave (ERA-stijl: snelheidswijzer met toegestane snelheid als band, doelafstand links)
+  drawDMI(v, info) {
+    const s = this.speedo, c = s.ctx, W = s.cv.width, H = s.cv.height, N = info.nat || {}; c.fillStyle = '#031122'; c.fillRect(0, 0, W, H);
+    const cx = W * 0.58, cy = H * 0.5, R = H * 0.42, vmax = this.spec.phys.vmax, scale = vmax <= 160 ? 180 : vmax <= 250 ? 300 : 400;
+    const a0 = Math.PI * 0.72, a1 = Math.PI * 2.28, ang = x => a0 + (a1 - a0) * clamp(x / scale, 0, 1);
+    const vp = N.vPerm ?? info.limit ?? 0; c.lineWidth = R * 0.09; c.strokeStyle = '#c3c3c3'; c.beginPath(); c.arc(cx, cy, R * 0.95, a0, ang(vp)); c.stroke();
+    if (N.warn || v > vp + 2) { c.strokeStyle = N.service || N.emergency ? '#bf0002' : '#ff7f00'; c.beginPath(); c.arc(cx, cy, R * 0.95, ang(vp), ang(Math.max(vp, v))); c.stroke(); }
+    c.textAlign = 'center'; c.textBaseline = 'middle'; const step = scale <= 180 ? 20 : 50;
+    for (let x = 0; x <= scale; x += 10) { const a = ang(x), mj = x % step === 0; c.strokeStyle = '#fff'; c.lineWidth = mj ? 3 : 1.5; c.beginPath(); c.moveTo(cx + Math.cos(a) * R * 0.86, cy + Math.sin(a) * R * 0.86); c.lineTo(cx + Math.cos(a) * R * (mj ? 0.74 : 0.8), cy + Math.sin(a) * R * (mj ? 0.74 : 0.8)); c.stroke(); if (mj) { c.fillStyle = '#fff'; c.font = `${R * 0.11}px Arial`; c.fillText(x, cx + Math.cos(a) * R * 0.62, cy + Math.sin(a) * R * 0.62); } }
+    const a = ang(v); c.fillStyle = v > vp + 2 ? '#ff7f00' : '#c3c3c3'; c.beginPath(); c.moveTo(cx + Math.cos(a + 1.57) * R * 0.05, cy + Math.sin(a + 1.57) * R * 0.05); c.lineTo(cx + Math.cos(a) * R * 0.84, cy + Math.sin(a) * R * 0.84); c.lineTo(cx + Math.cos(a - 1.57) * R * 0.05, cy + Math.sin(a - 1.57) * R * 0.05); c.fill();
+    c.beginPath(); c.arc(cx, cy, R * 0.2, 0, 7); c.fill(); c.fillStyle = '#031122'; c.font = `bold ${R * 0.2}px Arial`; c.fillText(Math.round(v), cx, cy);
+    // doelafstand (staafje) en systeem
+    c.fillStyle = '#c3c3c3'; c.font = `${H * 0.06}px Arial`; c.textAlign = 'left'; c.fillText(info.atp || 'ETCS', W * 0.03, H * 0.07); c.fillText('Vperm ' + (vp ? Math.round(vp) : '—'), W * 0.03, H * 0.93);
+    if (info.target) { const d = info.target.dist, hh = clamp(Math.log10(Math.max(10, d)) / 3.6, 0, 1) * H * 0.62; c.fillStyle = '#c3c3c3'; c.fillRect(W * 0.08, H * 0.82 - hh, W * 0.05, hh); c.fillText(Math.round(d) + ' m', W * 0.03, H * 0.16); c.fillText('→ ' + Math.round(info.target.v), W * 0.03, H * 0.24); }
     s.t.needsUpdate = true;
   }
   drawSteam(b) {

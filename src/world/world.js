@@ -6,6 +6,8 @@ import { buildTrackChunk, prepareStatic, updateSignalVisual } from '../railway/t
 import { buildScenery, overpassList, buildRivers, updateCrossing } from './scenery.js';
 import { buildVegetation, WIND } from './vegetation.js';
 import { buildBuildings } from './buildings.js';
+import { loadLandCover, LandCover } from './landcover.js';
+import { buildOsmChunk, landTexture, landMaterial } from './osmFeatures.js';
 import { gfx } from '../core/settings.js';
 import { getSet } from '../rendering/textures.js';
 import { clamp, lowerBound } from '../core/util.js';
@@ -23,7 +25,11 @@ export class World {
     this.farMat = this.terrainMat.clone(); this.farMat.polygonOffset = true; this.farMat.polygonOffsetFactor = 2; this.farMat.polygonOffsetUnits = 8;
     this.ready = new Promise(res => { this._res = res; });
     this.health = { timeouts: 0, retries: 0, fallbacks: 0, restarts: 0, errors: 0 };
-    this.startWorker();
+    // echt landgebruik (OSM) laden vóór de terreinworker start; zonder data blijft het procedurele terrein werken
+    this.lcInfo = null;
+    (async () => { let L = null; try { L = await loadLandCover(W.route.id, new URL('../../', import.meta.url)); } catch (e) { }
+      if (L) { this.lcBuf = L.buf; W.terrain.lc = L.lc; W.lc = L.lc; W.feat = L.feat; this.lcInfo = { tiles: L.lc.head.tiles.length, source: L.lc.source }; }
+      this.startWorker(); })();
     this.rivers = buildRivers(W, this.scene, anchor);
     this.far = null; this.farCenter = null; this.farPending = false;
     this.camS = 0; this.dirHint = 1; this.dynAll = [];
@@ -35,7 +41,7 @@ export class World {
       this.worker = new Worker(new URL('./terrainWorker.js', import.meta.url), { type: 'module' });
       this.worker.onmessage = (e) => this.onMsg(e.data);
       this.worker.onerror = (e) => { console.error('terreinworker', e.message || e); this.health.errors++; this.workerDead = true; };
-      this.worker.postMessage({ type: 'init', route: this.W.route.data, stations: this.terrainStations() });
+      this.worker.postMessage({ type: 'init', route: this.W.route.data, stations: this.terrainStations(), lc: this.lcBuf ? this.lcBuf.slice(0) : null });
       this.workerDead = false; this.workerStart = performance.now(); this.workerReady = false;
     } catch (e) { console.error('worker niet beschikbaar, terrein in hoofdthread', e); this.workerDead = true; this.noWorker = true; this._res(); }
   }
@@ -105,6 +111,14 @@ export class World {
     for (const y of W.route.yards) if (Math.abs(y.s - s) < y.length / 2 + 40 && Math.sign(lat) === y.side && al < 24 + y.tracks * 5 + 60) return true;
     return false;
   }
+  osmBlocked(P, c, cls) { // echte gebouwen niet op het spoor/perron of in stationszones waar het station zelf gebouwd wordt
+    const W = this.W, R = W.route; if (c.d > 650) return true;
+    if (cls === 'train_station') { for (const p of P) { const n = R.nearest(p[0], p[1], 8); if (n && Math.abs(n.lat) < W.terrain.corridorHalf(n.s, Math.sign(n.lat) || 1) + 2) return true; } return false; } // echt stationsgebouw (OSM-voetafdruk)
+    for (const st of W.infra.stations) if (Math.abs(c.s - st.s) < st.platLen / 2 + 30 && Math.abs(c.lat) < (st.layout === 'hbf' ? 75 : st.passenger ? 40 : 22)) return true;
+    for (const p of P) { const n = R.nearest(p[0], p[1], 8); if (n && Math.abs(n.lat) < W.terrain.corridorHalf(n.s, Math.sign(n.lat) || 1) + 4) return true; }
+    if (Math.abs(c.lat) < 40 && (R.tunnelAt?.(c.s) || R.bridgeAt?.(c.s, 15))) return true;
+    return false;
+  }
   // ---- opbouwstappen (tijdgebudgetteerd) ----
   buildStep(ch) {
     const g = gfx(), W = this.W;
@@ -116,12 +130,14 @@ export class World {
         const uv = new Float32Array(ch.rows * ch.ncols * 2); for (let i = 0; i < ch.rows * ch.ncols; i++) { uv[i * 2] = (ch.pos[i * 3] + ch.bx) / 6; uv[i * 2 + 1] = (ch.pos[i * 3 + 2] + ch.bz) / 6; } geo.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
         const idx = []; const nc = ch.ncols; for (let r = 0; r < ch.rows - 1; r++) for (let c = 0; c < nc - 1; c++) { const a = r * nc + c, b = a + nc; idx.push(a, b, a + 1, a + 1, b, b + 1); }
         geo.setIndex(idx); geo.computeVertexNormals(); const n = geo.attributes.normal; if (n.getY(0) < 0) { const ix = geo.index.array; for (let i = 0; i < ix.length; i += 3) { const t = ix[i]; ix[i] = ix[i + 1]; ix[i + 1] = t; } geo.computeVertexNormals(); }
-        const m = new THREE.Mesh(geo, this.terrainMat); m.receiveShadow = true; ch.group.add(m); ch.terrain = m; break;
+        let tm = this.terrainMat; if (W.lc && ch.lod === 0) { const lt = landTexture(W, ch, this.season); if (lt) { tm = landMaterial(this.terrainMat, lt); ch.dyn0 = lt; } }
+        const m = new THREE.Mesh(geo, tm); m.receiveShadow = true; ch.group.add(m); ch.terrain = m; break;
       }
       case 1: ch.dyn = { signals: [], crossings: [], turbines: [], yardTracks: [], disposables: [] }; buildTrackChunk(W, ch, ch.group, ch.dyn); break;
       case 2: buildScenery(W, ch, ch.group, ch.dyn); break;
-      case 3: buildVegetation(W, ch, ch.group, { season: this.season, snow: this.snow, density: g.trees, grass: ch.lod === 0 ? g.grass : 0, blocked: (x, z, s, l, gr) => this.blocked(x, z, s, l, gr) }); break;
-      case 4: buildBuildings(W, ch, ch.group, { density: g.buildings, snow: this.snow, blocked: (x, z, s, l) => this.blocked(x, z, s, l) }); break;
+      case 3: buildVegetation(W, ch, ch.group, { renderer: this.r.renderer, season: this.season, snow: this.snow, density: g.trees, grass: ch.lod === 0 ? g.grass : 0, blocked: (x, z, s, l, gr) => this.blocked(x, z, s, l, gr) }); break;
+      case 4: if (W.feat) { ch.osm = buildOsmChunk(W, ch, ch.group, ch.dyn, { density: Math.min(1, g.buildings * 1.6 + 0.2), blocked: (P, c) => this.osmBlocked(P, c) }); if (!ch.osm.buildings && !W.lc.has(ch.group ? ch.bx : 0, ch.bz)) buildBuildings(W, ch, ch.group, { density: g.buildings, snow: this.snow, blocked: (x, z, s, l) => this.blocked(x, z, s, l) }); }
+        else buildBuildings(W, ch, ch.group, { density: g.buildings, snow: this.snow, blocked: (x, z, s, l) => this.blocked(x, z, s, l) }); break;
       case 5: ch.ready = true; this.stats.built++; if (this.onChunkReady) this.onChunkReady(ch); ch.pos = ch.pos; return true;
     }
     ch.stage++; return false;
@@ -134,7 +150,7 @@ export class World {
     if (!this.post(msg)) this.failPending(id, 'post');
   }
   disposeChunk(ch) {
-    ch.dead = true; if (ch.group) { unanchor(ch.group); this.scene.remove(ch.group); ch.group.traverse(o => { if (o.isMesh || o.isInstancedMesh) { if (o.geometry && !o.geometry.userData.shared) o.geometry.dispose(); if (o.material && o.material.userData && o.material.userData.chunkOwned) o.material.dispose(); } }); }
+    ch.dead = true; if (ch.group) { unanchor(ch.group); this.scene.remove(ch.group); ch.group.traverse(o => { if (o.isMesh || o.isInstancedMesh) { if (o.geometry && !o.geometry.userData.shared) o.geometry.dispose(); if (o.material && o.material.userData && o.material.userData.chunkOwned) { o.material.userData.lt?.tex.dispose(); o.material.dispose(); } } }); }
     if (ch.dyn) for (const d of ch.dyn.disposables) d.dispose?.();
     this.chunks.delete(ch.i); this.stats.disposed++; if (this.onChunkDispose) this.onChunkDispose(ch);
   }

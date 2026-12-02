@@ -1,6 +1,6 @@
-# RailWorld Europe 3.0
+# RailWorld Europe 4.0
 
-Spoorwegsimulator in de browser (Three.js, geen build-stap), met spoorgeometrie uit **OpenStreetMap** (via Overture Maps) en **echte hoogtedata** (AWS Terrain Tiles / Terrarium). Opvolger van *Treinsimulator Deutschland 2.0*. Alle v2-modi blijven bestaan: machinist, reiziger, conducteur, treindienstleider, carrière, tutorial en collectie.
+Spoorwegsimulator in de browser (Three.js, geen build-stap), met spoorgeometrie uit **OpenStreetMap** (via Overture Maps) en **echte hoogtedata** (AWS Terrain Tiles / Terrarium). Versie 4.0 voegt echt landgebruik, echte gebouwvoetafdrukken, wegen en water uit OSM toe, plus een nieuwe vegetatie-engine, een nieuwe stuurcabine en nationale spoorinfrastructuur (zie `CHANGELOG.md`; wat ontbreekt staat in `LIMITATIONS.md`). Opvolger van *Treinsimulator Deutschland 2.0*. Alle v2-modi blijven bestaan: machinist, reiziger, conducteur, treindienstleider, carrière, tutorial en collectie.
 
 ## Snel starten
 | Systeem | Opdracht |
@@ -13,6 +13,9 @@ Spoorwegsimulator in de browser (Three.js, geen build-stap), met spoorgeometrie 
 
 - Vereist Node.js 18+. Zonder Node valt het script terug op Python 3, maar dan zonder Control Center.
 - Browser: recente Chrome, Edge, Firefox of Safari met WebGL2.
+- **Windows in detail:** installeer Node.js LTS (nodejs.org), pak de zip uit ("Alles uitpakken"), dubbelklik `start-windows.bat` en laat het zwarte venster open. Bij SmartScreen: "Meer informatie → Toch uitvoeren"; bij de firewall: toestaan. Is poort 8080 bezet, gebruik dan `node server.mjs 8081`.
+- **macOS in detail:** installeer Node.js LTS, pak de zip uit, en rechtsklik op `start-macos.command` → Open. Lukt dat niet, voer dan in Terminal uit: `cd` naar de map en daarna `node server.mjs`.
+- **Trage computer?** Instellingen → Grafisch profiel Low of Medium.
 - **Control Center:** http://localhost:8080/control. Toont CPU, RAM, opslag, datagroottes, de status per land/regio en taken voor route-generatie.
 
 ## Inhoud (gemeten, niet geschat)
@@ -61,6 +64,9 @@ python3 tools/import/build_network.py --raw raw_rail.ndjson --stations raw_stati
 node tools/routegen/routegen.mjs [route-id ...]   # specs in tools/routegen/routes.json; DEM-tegels worden gecachet in tools/cache/dem
 node tools/routegen/mapdata.mjs                   # data voor de Europakaart
 node tools/trains/add_v3_trains.mjs               # treindatabase v3
+# 4.0: landgebruik, gebouwen, wegen en water langs de routes
+python3 tools/import/overture_corridor.py --routes oostende-brussel,albula # schrijft data/world/corridor/ (±210 MB, niet meegeleverd)
+node tools/import/landcover_raster.mjs [route-id ...]      # schrijft data/world/lc/<id>.lc.gz + .feat.gz (meegeleverd)
 ```
 
 Een nieuwe route toevoegen:
@@ -75,7 +81,8 @@ Een nieuwe route toevoegen:
 De route verschijnt daarna automatisch in het spel en op de kaart.
 
 ## Tests
-- `npm test`: 35 Node-tests (fysica, beveiliging, interlocking, dienstregeling, routes, netwerkgraaf, server).
+- `npm test`: 56 Node-tests (fysica, beveiliging, interlocking, dienstregeling, routes, netwerkgraaf, server, landgebruik/OSM, boomsoorten, nationale ATP, weer).
+- `sh tests/e2e/compare.sh <map>`: maakt de 12 voor/na-opnames vanuit vaste camerastandpunten (`docs/screenshots/v3` en `docs/screenshots/v4`).
 - `node tests/e2e/smoke.cjs '<scenario-json>' <map>`: end-to-end test met Playwright, inclusief screenshots.
 
 ## Bronnen en licenties

@@ -1,50 +1,75 @@
-# Bekende beperkingen – RailWorld Europe 3.0 (eerlijk overzicht)
+# Bekende beperkingen – RailWorld Europe 4.0 (eerlijk overzicht)
 
-De wensenlijst voor 3.0 was groter dan wat in één ontwikkelsessie te bouwen is. Hieronder staat precies wat ontbreekt, vereenvoudigd is of niet getest kon worden.
+De 4.0-wensenlijst ("Photorealistic Revolution", 43 secties) is veel groter dan wat in één ontwikkelsessie te bouwen is. Volgens de opgegeven prioriteit ging het werk eerst naar **cabine, vegetatie, landschap, spoorinfrastructuur en grafische kwaliteit**. Hieronder staat precies wat ontbreekt, vereenvoudigd is of niet getest kon worden. Wat wél gerealiseerd is, staat in `CHANGELOG.md` en `FEATURES.md`.
 
-## Wereld en data
-* **Speelbaar vs. geïmporteerd.** Speelbaar zijn 8 routes (1.007,8 km). Het volledige spoornet van 8 landen is geïmporteerd (graaf, stations, grenzen) en zichtbaar op de Europakaart, maar is **niet** vrij berijdbaar. Een open wereld waarin je overal kunt rijden bestaat nog niet; elke speelbare route wordt vooraf door `routegen` gegenereerd.
-* **Frankrijk**: het net is geïmporteerd (62.159 km sporen), maar er is geen speelbare route. TGV-, TVM- en KVB-treinen ontbreken; KVB bestaat alleen als vereenvoudigd systeem in de code.
-* **Ontbrekende lijsten uit de wensenlijst**: veel genoemde lijnen en stations hebben geen speelbare route, bijvoorbeeld:
-  - Berlijn, Frankfurt, Liège-Guillemins als eindpunt en Zürich;
-  - de Bernina, de Zugspitzbahn en tandradbanen.
-* **Tandrad**: niet gesimuleerd. De Albula rijdt op adhesie (max. 3,5 %), net als in werkelijkheid.
-* **Snelheden**: Overture/OSM levert geen `maxspeed`, elektrificatie of spoorwijdte-tags mee. Lijnsnelheden zijn daarom per sectie in `tools/routegen/routes.json` opgegeven, op basis van de publiek bekende vmax van de lijn.
-* **Kilometertotalen per land** tellen afzonderlijke sporen (incl. emplacementen), geen lijnkilometers.
-* **Hoogtes**: DEM op zoomniveau 12 (~30 m per pixel bij 47° N).
-  - In de bergen wijken stations tot ~70 m af (Bergün 1304 m tegen 1373 m in werkelijkheid; Preda, Thusis, Seefeld en Mittenwald liggen binnen ±40 m).
-  - Smalle kloven worden niet opgelost. Het Landwasserviadukt ligt daardoor te laag boven het terrein en heeft geen hoge pijlers.
-  - Het profiel is gladgestreken tot de opgegeven maximale helling.
-* **Tunnel- en brugposities** komen uit OSM; hun vorm is procedureel. Bijvoorbeeld de Albulatunnel: 5665 m in het spel tegen 5865 m in werkelijkheid. Bij Hamburg voegt het samenvoegen van aaneengesloten OSM-bruggen de Elbbrücken en aanbruggen samen tot één lang kunstwerk.
-* **Rivieren/water**: de v2-rivieren (handgetekend) passen niet bij het echte tracé en zijn uitgeschakeld. Waterpartijen uit OSM zijn nog niet geïmporteerd.
-* **Enkelspoor**: alle routes worden dubbelsporig gemodelleerd, ook de Albula en delen van Luxemburg–Troisvierges, die in werkelijkheid enkelsporig zijn.
-* **Stations, gebouwen en dorpen** zijn procedureel. De posities en namen komen uit OSM, maar de gebouwen en perronindelingen zijn generiek. Dorpen in de Alpen gebruiken dezelfde huisstijlen als in Duitsland. Er zijn geen herkenbare replica's van Antwerpen-Centraal, Liège-Guillemins enz.
-* **Open-Meteo-weer en Overpass**: niet geïntegreerd. Ze waren niet bereikbaar vanuit de bouwomgeving, dus het weer blijft gesimuleerd.
+## Grafische engine
+* **Geen WebGPU.** De engine blijft op WebGL2 (three.js r160). Een migratie naar WebGPU (TSL/node-materialen) zou alle eigen shaders herschrijven en is niet gedaan. Het diagnosescherm toont de echte backend ("WebGL2") en de GPU.
+* **Niet gerealiseerd**: TAA, volumetrische mist, cascaded shadow maps (er is één schaduwkaart), screen-space reflections, KTX2/Basis-texturen, occlusion culling.
+* **Profielen**: de bestaande profielen (Low, Medium, High, Ultra, Cinematic, Custom) zijn gebleven. Er zijn geen aparte profielen "Very Low" of "Photorealistic" toegevoegd.
+* **Fotorealisme** is niet bereikt. Het beeld is duidelijk realistischer dan in v3 (zie de voor/na-opnames), maar het blijft procedurele, stileerde grafiek.
 
-## Treinen
-* De 23 nieuwe treinen hergebruiken de 17 bestaande procedurele vormfamilies met een eigen livery, eigen maten en eigen prestaties. Het zijn **geen** exacte 3D-replica's. Voorbeelden: de M6 gebruikt de dubbeldeksvorm uit v2, de ICM de ICE-T-vorm en de IC3 de Coradia-vorm.
-* Prestaties zijn afgeronde openbare kengetallen, geen fabrieksdata.
-* Cabines blijven één generiek bureau per familie. Ook in België tonen de cabineknoppen PZB-labels; de nationale lampen staan in de HUD.
+## Assets (texturen, modellen, geluid)
+* **Geen externe CC0-assets.** Poly Haven en ambientCG waren vanuit de bouwomgeving niet bereikbaar, en een netwerkuitbreiding is niet toegestaan. Alle texturen (schors, bladkaarten, gevels, daken, asfalt, wegmarkering) zijn daarom **zelf procedureel op canvas gegenereerd**. Er zijn geen gescande PBR-texturen in 1K/2K/4K.
+* **Geen opgenomen geluiden.** Het geluid blijft gesynthetiseerd met de Web Audio API.
+* **Geen GLTF-modellen.**
 
-## Beveiliging
-* TBL1+, ATB-EG/Vv, ETCS, ATC en ZSI 127 zijn **vereenvoudigde** functionele modellen (bevestigen, snelheidscode, remcurve). Er zijn geen echte balisetelegrammen, geen ETCS-DMI en geen modi (SR/OS/FS).
-* Alle routes gebruiken Ks-seinbeelden; landspecifieke seinen zijn niet gemodelleerd.
+## Wereld en landschap
+* **OSM-landgebruik** (akkers, weiden, bos, bebouwing, water, wegen) komt echt uit OpenStreetMap via Overture Maps. Het raster heeft een resolutie van **8 m**: kleine tuinen en smalle stroken zijn daardoor grofkorrelig. De ligging is echt, het **gewas per akker is willekeurig** (OSM kent het gewas niet).
+* **Gebouwen**: de voetafdrukken zijn echt (OSM).
+  - Hoogte, dakvorm en gevelmateriaal komen alleen uit OSM als ze daar zijn ingevuld. Meestal zijn ze **afgeleid** uit klasse en oppervlak, met regionale stijlen (Vlaamse baksteen, Noord-Duitse klinker, Deense gele baksteen, Ardense steen, Alpenchalet).
+  - Een gebouw is dus **geen exacte replica**: zadeldaken liggen op de best passende rechthoek, onregelmatige vormen krijgen een plat dak.
+  - Gebouwen worden alleen tot ±650 m van het spoor geplaatst.
+* **Stations**:
+  - De echte OSM-voetafdruk van het stationsgebouw wordt getekend, onder meer Oostende en Brugge, met een eigen "station"-gevelstijl.
+  - Het **betreedbare stationsgebouw uit v3** (hal, winkels, automaten) is nog **procedureel en generiek** en staat er naast. Echte architectuur van Antwerpen-Centraal, Liège-Guillemins, Brussel-Zuid, Frankfurt Hbf enz. is **niet** gemodelleerd.
+  - Volledig ingerichte winkels zijn niet uitgebreid ten opzichte van v3.
+* **Wegen** zijn platte linten op het terrein. Er zijn geen bruggen of viaducten voor OSM-wegen; wegbruggen en -tunnels worden overgeslagen. Overwegen blijven de procedurele uit v3.
+* **Water**:
+  - Sloten, kanalen en vijvers zijn echte OSM-data. Het maaiveld wordt er verlaagd en er ligt een wateroppervlak in.
+  - Er zijn geen golven, geen boten, geen reflecties van de omgeving buiten de omgevingskaart, en geen sluizen.
+* **Niet aanwezig**: windturbines, hoogspanningsmasten en zonneparken uit OSM (alleen procedurele windturbines zonder DEM, zoals in v3).
+* **Bomen**:
+  - Er zijn 9 soorten met een vertakte stam, een schorstextuur en bladkaarten: eik, beuk, berk, populier, (knot)wilg, den, spar, kastanje en fruitboom.
+  - Er zijn 3 varianten per soort, met detailniveau op afstand en impostors die bij het opstarten uit het echte model worden gerenderd.
+  - Het zijn **geen** SpeedTree-achtige fotorealistische modellen.
+  - Soorten en dichtheden worden gekozen per regio en per landgebruikklasse. Het zijn geen echte boomkaarten.
+  - Varens, bloemenvelden en gewasmodellen ontbreken (gewassen zijn alleen een textuur met rijen).
+* **Hagen**: niet als aparte objecten (in de Vlaamse polder zijn het vooral rijen populieren en knotwilgen langs sloten, en die zijn er wel).
 
-## Niet gerealiseerd
-* WebGPU, KTX2-texturen, occlusion culling, LOD per trein.
-* Fotorealistische modellen, opgenomen geluiden en GLTF-assets.
-* Een 3D-Europakaart (alleen 2D), multiplayer (alleen het protocol is voorbereid) en editors.
-* Treinreizen over meerdere routes heen (bijv. Oostende → Chur). Elke rit blijft binnen één route.
+## Spoorinfrastructuur
+* **Seinen**:
+  - Nationale seinkoppen voor BE/LU (zwart scherm met witte rand, dubbel geel, cijferbak, identificatiebord), NL (verticaal rood-geel-groen) en CH/DK (zwart scherm met witte omranding).
+  - De **seinlogica rekent intern verder met de Ks-begrippen**. Belgische seinbeelden zoals "groen-geel horizontaal" of knipperende cijfers zijn niet apart gemodelleerd.
+  - Oostenrijk gebruikt de Ks-vorm in plaats van ÖBB-hoofdseinen.
+* **Bovenleiding**:
+  - Er zijn mastvormen per land (H-profiel of buis), isolatoren, Belgische portieken op ongeveer elke tweede mast, Nederlandse jukken, en een dubbele rijdraad bij 1,5/3 kV DC.
+  - Er zijn geen afspaninrichtingen met gewichten, geen sectiescheidingen en geen nauwkeurige pantografencontactsimulatie.
+* **Spoor**:
+  - Er zijn 3D-betondwarsliggers met onderlegplaten en klemmen, maar alleen op de hoofdsporen. Stationssporen en wissels gebruiken nog de getextureerde strook.
+  - Er zijn geen houten liggers, geen slab track en geen wisselmotoren.
+  - Belgische "krokodillen" vervangen de PZB-magneten. NL heeft geen magneten.
+
+## Treinen en cabine
+* **Cabine**:
+  - Er is een nieuw cabine-interieur met een natuurlijke zittende ooghoogte, smalle A-stijlen, een schuin instrumentenvlak, kleurthema's per land, en een ETCS-DMI-achtige weergave bij TBL1+/ETCS/ATC/ZSI.
+  - Er is **één gedeeld cabinemodel** (in varianten voor locomotief, treinstel en ICE). Er zijn **geen** aparte, typetrouwe cabines per treintype (M7, ICNG, Railjet …).
+* **Exterieurmodellen**: niet vernieuwd. Ze hergebruiken de procedurele vormfamilies uit v3 en zijn dus **geen** exacte replica's van ICE 3/4, M7, ICNG, TGV Duplex enz. TGV Duplex en Giruno ontbreken nog.
+* **Alle 53 treinen** zijn nu op elke route kiesbaar. Een trein met een andere spoorwijdte dan de lijn (bijv. ICE op de Albula) krijgt een waarschuwing; dat is speelbaar, maar niet realistisch.
+* **Ontbreekt**: regendruppels als 3D-effect op glas (er is een 2D-regenlaag met wissers), interieurs met twee verdiepingen die je kunt betreden (onveranderd ten opzichte van v3), en mensen met nieuwe animaties.
+
+## Weer en lucht
+* **Lucht**:
+  - Nieuwe wolkenlaag met domeinvervorming, zelfschaduw richting de zon, een zilverrand en cirrus.
+  - Er is geen fysisch correcte atmosferische verstrooiing (de kleurverloop-hemel uit v3 is gebleven), geen volumetrische 3D-wolken en geen positie van de zon per echte datum/locatie buiten de bestaande dag-van-het-jaar-berekening.
+* **Live weer (Open-Meteo)**:
+  - Optioneel, met een cache van 1 uur en een offline terugval.
+  - Open-Meteo was in de bouwomgeving niet bereikbaar. De echte netwerkoproep is daar dus **niet** getest; alleen de omzetting van WMO-codes is getest.
+
+## UI
+* De HUD is compact, heeft 3 modi (beginner/realistisch/expert) en is versleepbaar.
+* **Geen nieuw hoofdmenu** met een 3D-achtergrond of showroom.
 
 ## Niet getest
-* **Docker**: het `Dockerfile` en `docker-compose.yml` zijn aanwezig, maar de Docker-daemon draaide niet in de bouwomgeving. Het image is dus niet gebouwd of gestart.
-* **Server**: de lokale server is getest door de request-handler direct aan te roepen (zie `TESTS.md`). Er is geen live poort geopend in de testomgeving.
-* **Prestaties**: alleen gemeten met SwiftShader (CPU-rendering). Uitspraken over FPS op echte GPU's zijn niet mogelijk.
-* **Mobiel en gamepad**: niet getest op een echt toestel.
-* **Geluid**: kon in de testomgeving niet beluisterd worden.
-* **Lange ritten**: er is geen volledige rit van begin tot eind door een speler gereden. Getest zijn:
-  * het starten op alle 8 routes in de browser;
-  * 1 uur AI-verkeer per route in Node, zonder roodseinpassages of botsingen;
-  * unittests van alle beveiligingssystemen.
-* **Goederentreinen** worden op steile routes automatisch ingekort (bv. Brussel–Keulen tot 7 wagens). Schuif- en voorspanlocs zijn niet gemodelleerd.
-* **Hellingen**: de maximale helling ligt door DEM-ruis soms iets boven de werkelijke waarde (Ronheide 3,0 % tegen 2,7 % echt, Mittenwaldbahn 4,1 % tegen 3,7 % echt).
+* **Echte GPU's, Apple Silicon/Safari, Windows en mobiel.** Alle beelden en metingen komen uit Chromium met SwiftShader (softwarerendering) in een Linux-container. Daar duurt één frame **seconden**; dat zegt niets over de FPS op een echte GPU. Er zijn **geen** benchmarkresultaten van echte hardware.
+* **Docker**: het image is niet gebouwd. Er was geen Docker-daemon in de bouwomgeving.
+* **Streaming**: geen meting van "popping" of geheugengebruik over lange ritten op echte hardware.

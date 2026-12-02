@@ -48,3 +48,26 @@
 | Diagnosescherm | ✅ | F3 |
 | Multiplayer | voorbereid, niet speelbaar | `net/protocol.js` |
 | WebGPU | ❌ | — |
+
+## Nieuw in 4.0
+| Onderdeel | Status | Waar |
+|---|---|---|
+| Corridor-import Overture/OSM: gebouwen, landgebruik, landbedekking, water, wegen | ✅ | `tools/import/overture_corridor.py` |
+| Landgebruikraster 8 m + objecttegels voor alle 8 routes | ✅ | `tools/import/landcover_raster.mjs`, `data/world/lc/` |
+| Terreinkleur en -textuur per echt perceel (akker met rijen, weide, bos, bebouwing, water …), seizoenen | ✅ | `src/world/terrainCore.js`, `src/world/osmFeatures.js` |
+| Water verlaagt het maaiveld, wateroppervlak, waterlopen als lint | ✅ | `terrainCore.js`, `osmFeatures.js` |
+| Echte gebouwvoetafdrukken (≤650 m), zadel-/platte daken, regionale gevelstijlen, nachtverlichting | ✅ (afgeleide hoogte/stijl) | `osmFeatures.js` |
+| OSM-wegen als linten met markering, fietspaden | ✅ (geen bruggen) | `osmFeatures.js` |
+| 9 boomsoorten, 3 varianten, LOD0/LOD1/impostor, wind, alfa-mipcompensatie | ✅ | `src/world/trees.js` |
+| Plaatsing van vegetatie volgens landgebruik en regio, riet langs water | ✅ | `src/world/vegetation.js` |
+| Nieuwe stuurcabine (lessenaar, A-stijlen, zijramen, stoel, wisser), thema per land | ✅ (één gedeeld model) | `src/trains/cab.js` |
+| Instelbare FOV, kijkhoek, camerabeweging | ✅ | `src/core/settings.js`, `src/ui/ui.js` |
+| Beveiligingsweergave per land (TBL1+, ATB-EG, DMI-achtig voor ETCS/ATC/ZSI) | ✅ | `cab.js`, `src/gameplay/driver.js` |
+| Compacte HUD met 3 modi, versleepbaar | ✅ | `src/ui/ui.js`, `src/ui/style.css` |
+| Nationale seinkoppen, snelheidsborden, krokodillen (BE) | ✅ (logica blijft Ks) | `src/railway/trackMesh.js` |
+| Bovenleiding per land (masten, portieken, jukken, dubbele draad DC) | ✅ | `trackMesh.js` |
+| 3D-betondwarsliggers met klemmen (hoofdsporen) | ✅ | `trackMesh.js` |
+| Nieuwe wolkenshader (domeinvervorming, zelfschaduw, cirrus) | ✅ | `src/rendering/renderer.js` |
+| Live weer via Open-Meteo | ⚠️ code aanwezig, netwerkoproep niet getest | `src/weather/weather.js` |
+| Alle 53 treinen op alle routes kiesbaar (waarschuwing bij andere spoorwijdte) | ✅ | `src/ui/ui.js` |
+| WebGPU, TAA, volumetrische wolken, gescande PBR-texturen | ❌ | zie `LIMITATIONS.md` |

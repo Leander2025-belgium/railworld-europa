@@ -32,14 +32,24 @@ void main(){
   // maan
   vec3 md = normalize(vec3(-sunDir.x, max(0.25, -sunDir.y), -sunDir.z)); float mdot = dot(d, md);
   col += vec3(0.9,0.92,1.0) * smoothstep(0.9993, 0.9996, mdot) * night * 1.5 * (1.0-cloudCover*0.9);
-  // wolken
+  // wolken: twee lagen (cumulus + hoge cirrus), domein-vervorming, zelfschaduw richting zon, lichtrand tegen de zon in
   if (y > 0.0) {
-    vec2 uv = d.xz / (y + 0.08) * 1.4 + vec2(time*0.004, time*0.0016);
-    float c = fbm(uv*0.9) * 0.65 + fbm(uv*3.1)*0.35;
-    float cov = smoothstep(1.0 - cloudCover*0.95 - 0.12, 1.0 - cloudCover*0.95 + 0.25, c);
-    float light = 0.65 + 0.35*clamp(dot(normalize(sunDir), vec3(0,1,0)),0.0,1.0);
-    vec3 cc = cloudCol * light + sunColor * pow(sd, 6.0) * 0.35;
-    col = mix(col, cc, cov * smoothstep(0.0, 0.12, y));
+    vec2 uv = d.xz / (y + 0.06) * 1.1; vec2 w = vec2(time*0.006, time*0.0025);
+    vec2 q = vec2(fbm(uv*0.5 + w*0.5), fbm(uv*0.5 + vec2(5.2,1.3)));
+    float c = fbm(uv*0.75 + q*1.3 + w) * 0.7 + fbm(uv*2.6 + q + w*1.6) * 0.3;
+    float th = 1.0 - cloudCover*0.92 - 0.08;
+    float cov = smoothstep(th, th + 0.22 + cloudCover*0.15, c);
+    vec2 sl = normalize(sunDir.xz + 1e-4) * 0.12;
+    float c2 = fbm((uv + sl)*0.75 + q*1.3 + w) * 0.7 + fbm((uv + sl)*2.6 + q + w*1.6) * 0.3;
+    float shade = smoothstep(th, th + 0.45, c2);
+    float sunUp = clamp(sunDir.y*2.0, 0.0, 1.0);
+    vec3 base = cloudCol * (0.62 + 0.38*sunUp);
+    vec3 cc = mix(base * 1.12, base * mix(0.62, 0.42, cloudCover), shade);
+    cc += sunColor * pow(sd, 5.0) * (1.0 - cov) * 0.9 + sunColor * pow(sd, 12.0) * 0.4; // zilverrand
+    cc = mix(cc, horizon, (1.0 - smoothstep(0.0, 0.25, y)) * 0.55); // luchtperspectief naar de horizon
+    float ci = smoothstep(0.55, 0.85, fbm(vec2(uv.x*0.25, uv.y*1.6) + w*2.0)) * (1.0 - cloudCover) * 0.35; // cirrus
+    col = mix(col, cloudCol * (0.9 + 0.1*sunUp), ci * smoothstep(0.05, 0.3, y));
+    col = mix(col, cc, cov * smoothstep(0.0, 0.1, y));
   }
   gl_FragColor = vec4(col, 1.0);
   #include <tonemapping_fragment>

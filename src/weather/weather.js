@@ -4,7 +4,7 @@ import * as THREE from 'three';
 import { clamp, lerp, mulberry } from '../core/util.js';
 
 export const WEATHER_TYPES = {
-  clear: { cloud: 0.12, rain: 0, snow: 0, fog: 0, wind: 0.25, vis: 25000, dark: 0 },
+  clear: { cloud: 0.3, rain: 0, snow: 0, fog: 0, wind: 0.25, vis: 25000, dark: 0 },
   cloudy: { cloud: 0.7, rain: 0, snow: 0, fog: 0.1, wind: 0.4, vis: 18000, dark: 0.15 },
   lightRain: { cloud: 0.85, rain: 0.35, snow: 0, fog: 0.25, wind: 0.5, vis: 9000, dark: 0.3 },
   heavyRain: { cloud: 0.95, rain: 1, snow: 0, fog: 0.45, wind: 0.7, vis: 3500, dark: 0.5 },
@@ -75,4 +75,24 @@ export class Precip {
     this.rain.geometry.attributes.position.needsUpdate = true; this.snow.geometry.attributes.position.needsUpdate = true;
     this.rain.visible = nr > 0; this.snow.visible = ns > 0;
   }
+}
+
+// Optioneel echt weer (Open-Meteo, geen sleutel nodig). Cache 1 uur in localStorage; offline → null (gekozen weer blijft).
+// WMO-weercode → speltype.
+export function wmoToType(code, wind = 0) {
+  if (code == null) return null; if (wind > 60) return 'storm';
+  if (code >= 95) return 'thunder'; if (code === 56 || code === 57 || code === 66 || code === 67) return 'freezingRain';
+  if ((code >= 71 && code <= 77) || code === 85 || code === 86) return 'snow'; if (code >= 63 && code <= 65 || code === 81 || code === 82) return 'heavyRain';
+  if ((code >= 51 && code <= 61) || code === 80) return 'lightRain'; if (code === 45 || code === 48) return 'fog'; if (code >= 2) return 'cloudy'; return 'clear';
+}
+export async function liveWeather(lat, lon) {
+  const key = 'rw.wx.' + lat.toFixed(1) + ',' + lon.toFixed(1);
+  try { const c = JSON.parse(localStorage.getItem(key) || 'null'); if (c && Date.now() - c.t < 3600e3) return c.v; } catch { }
+  const ac = new AbortController(); const to = setTimeout(() => ac.abort(), 6000);
+  try {
+    const r = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat.toFixed(3)}&longitude=${lon.toFixed(3)}&current=weather_code,temperature_2m,wind_speed_10m,precipitation`, { signal: ac.signal });
+    if (!r.ok) return null; const j = await r.json(); const c = j.current || {};
+    const v = { type: wmoToType(c.weather_code, c.wind_speed_10m), temp: c.temperature_2m, wind: c.wind_speed_10m, code: c.weather_code, source: 'Open-Meteo' };
+    try { localStorage.setItem(key, JSON.stringify({ t: Date.now(), v })); } catch { } return v;
+  } catch { return null; } finally { clearTimeout(to); }
 }

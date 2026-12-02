@@ -17,7 +17,7 @@ import { StationView } from '../stations/stations.js';
 import { Crowd } from '../passengers/people.js';
 import { StationCrowds } from '../passengers/crowd.js';
 import { Player } from '../passengers/player.js';
-import { Weather, Precip, sunDirection, SEASON_DAY } from '../weather/weather.js';
+import { Weather, Precip, sunDirection, SEASON_DAY, liveWeather } from '../weather/weather.js';
 import { audio } from '../audio/audio.js';
 import { gfx, settings } from '../core/settings.js';
 import { setNightWindows } from '../world/buildings.js';
@@ -59,7 +59,9 @@ export class Game {
     this.runs = generateTimetable(this.ctx, D.tt, this.catalog, { seed: cfg.seed || 7 });
     this.time = cfg.time ?? 8 * 3600;
     // weer
-    this.weather = new Weather({ season: cfg.season || 'summer', type: cfg.weather || 'clear', dynamic: cfg.dynamicWeather ?? true });
+    let wtype = cfg.weather || 'clear'; this.liveWx = null;
+    if (wtype === 'live') { const mid = D.route.stations[Math.floor(D.route.stations.length / 2)] || D.route.stations[0]; this.liveWx = mid ? await liveWeather(mid.lat, mid.lon) : null; wtype = this.liveWx?.type || 'clear'; if (!this.liveWx) bus.emit('toast', { text: t('weather.liveFail'), kind: 'info' }); else bus.emit('toast', { text: `${t('weather.live')}: ${t('weather.' + wtype)} · ${Math.round(this.liveWx.temp)} °C (Open-Meteo)`, kind: 'info' }); }
+    this.weather = new Weather({ season: cfg.season || 'summer', type: wtype, dynamic: cfg.weather === 'live' ? false : (cfg.dynamicWeather ?? true) });
     this.day = cfg.dayOfYear ?? SEASON_DAY[this.weather.season];
     // spelertrein voorbereiden (machinist/conducteur/carrière)
     if (this.mode === 'driver' || this.mode === 'conductor') this.preparePlayerRun(cfg);
@@ -176,7 +178,7 @@ export class Game {
     else if (this.mode === 'passenger' || this.mode === 'free') { this.setCam('fp'); const st = (this.infra.stationById[cfg.from] || this.infra.stations.find(x => x.passenger && x.layout) || this.infra.stations[0]); this.startStation = st; this.camWorldOverride = this.route.pos(st.s, (st.buildingSide || 1) * 70, 2, {}); this.pendingSpace = () => this.enterStationPlaza(st); }
     else if (this.mode === 'dispatcher') { this.setCam('drone'); const st = this.infra.stationById[cfg.from] || this.infra.stations[Math.floor(this.infra.stations.length / 2)]; this.camWorldOverride = this.route.pos(st.s, 0, 0, {}); this.dispFocus = st.s; }
   }
-  setCam(m) { this.camMode = m; this.cam.yaw = m === 'side' ? Math.PI / 2 : 0; this.cam.pitch = m === 'chase' ? 0.22 : m === 'drone' ? 0.95 : m === 'side' ? 0.08 : 0; this.cam.dist = 1; this.tsPos = null; this.cinT = 0; if (m === 'free' || m === 'photo') { const p = this.cameraWorld(); this.cam.free = { x: p.x, y: p.y, z: p.z, yaw: 0, pitch: 0 }; } bus.emit('cam', m); }
+  setCam(m) { this.camMode = m; this.cam.yaw = m === 'side' ? Math.PI / 2 : 0; this.cam.pitch = m === 'chase' ? 0.22 : m === 'drone' ? 0.95 : m === 'side' ? 0.08 : m === 'cab' ? (settings.cabPitch ?? -5) * Math.PI / 180 : 0; if (m === 'cab' && this.camera) { this.camera.fov = settings.cabFov || 62; this.camera.updateProjectionMatrix(); } this.cam.dist = 1; this.tsPos = null; this.cinT = 0; if (m === 'free' || m === 'photo') { const p = this.cameraWorld(); this.cam.free = { x: p.x, y: p.y, z: p.z, yaw: 0, pitch: 0 }; } bus.emit('cam', m); }
   cameraWorld() {
     if (this.camWorldOverride && !this.player?.space && this.camMode !== 'free') return this.camWorldOverride;
     if (this.camMode === 'free' || this.camMode === 'photo') return this.cam.free;
@@ -287,7 +289,7 @@ export class Game {
     const lead = v && v.cars[0];
     const orbit = (target, dist, yaw, pitch, q) => { const o = new THREE.Vector3(-Math.cos(yaw) * Math.cos(pitch) * dist, Math.sin(pitch) * dist + 1, Math.sin(yaw) * Math.cos(pitch) * dist); if (q) o.applyQuaternion(q); const p = target.clone().add(o); const g = this.groundY(p.x + ORIGIN.x, p.z + ORIGIN.z) + 1.0; if (p.y < g) p.y = g; this.smoothCam(p, target, dt); };
     switch (this.camMode) {
-      case 'cab': { if (!lead) break; const cabEye = this.cabEye ? this.cabEye() : null; if (cabEye) { lead.body.updateWorldMatrix(true, false); const e = cabEye.clone().applyMatrix4(lead.body.matrixWorld); const shake = ft.phys.v > 1 ? Math.sin(this.t * 31) * 0.004 * Math.min(1, Math.abs(ft.phys.v) / 40) : 0; cam.position.set(e.x, e.y + shake + (this.swayY || 0), e.z); const d = new THREE.Vector3(Math.cos(this.cam.yaw) * Math.cos(this.cam.pitch), Math.sin(this.cam.pitch), Math.sin(this.cam.yaw) * Math.cos(this.cam.pitch)); const q = new THREE.Quaternion(); lead.body.getWorldQuaternion(q); d.applyQuaternion(q); cam.up.set(0, 1, 0).applyAxisAngle(d.clone().normalize(), this.roll || 0); cam.lookAt(cam.position.clone().add(d)); cam.up.set(0, 1, 0); } break; }
+      case 'cab': { if (!lead) break; const cabEye = this.cabEye ? this.cabEye() : null; if (cabEye) { lead.body.updateWorldMatrix(true, false); const e = cabEye.clone().applyMatrix4(lead.body.matrixWorld); const mo = settings.camMotion ?? 0.5; const shake = ft.phys.v > 1 ? (Math.sin(this.t * 31) * 0.6 + Math.sin(this.t * 13.7) * 0.4) * 0.0025 * mo * Math.min(1, Math.abs(ft.phys.v) / 40) : 0; cam.position.set(e.x, e.y + shake + (this.swayY || 0) * mo * 2, e.z); const d = new THREE.Vector3(Math.cos(this.cam.yaw) * Math.cos(this.cam.pitch), Math.sin(this.cam.pitch), Math.sin(this.cam.yaw) * Math.cos(this.cam.pitch)); const q = new THREE.Quaternion(); lead.body.getWorldQuaternion(q); d.applyQuaternion(q); cam.up.set(0, 1, 0).applyAxisAngle(d.clone().normalize(), this.roll || 0); cam.lookAt(cam.position.clone().add(d)); cam.up.set(0, 1, 0); } break; }
       case 'chase': if (lead) orbit(lead.g.position.clone().add(new THREE.Vector3(0, 2.5, 0)), 42 * this.cam.dist, this.cam.yaw, this.cam.pitch, lead.g.quaternion); break;
       case 'side': if (lead) { const mid = v.cars[Math.min(2, v.cars.length - 1)].g.position.clone().add(new THREE.Vector3(0, 2.2, 0)); orbit(mid, 30 * this.cam.dist, this.cam.yaw, this.cam.pitch, lead.g.quaternion); } break;
       case 'drone': { const target = lead ? lead.g.position.clone() : this.camTargetPoint(); orbit(target, 160 * this.cam.dist, this.cam.yaw, this.cam.pitch, lead ? lead.g.quaternion : null); break; }
