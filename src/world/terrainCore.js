@@ -100,7 +100,7 @@ export class TerrainCore {
       case LC.sport: c = v & 2 ? [0.48, 0.30, 0.22] : S.lawn2; m = v & 2 ? 2 : 1; break;
       case LC.industrial: c = [0.44, 0.43, 0.41]; m = 2; break;
       case LC.paved: c = [0.40, 0.39, 0.37]; m = 2; break;
-      case LC.railway: c = v & 1 ? [0.40, 0.44, 0.30] : [0.46, 0.44, 0.38]; m = v & 1 ? 1 : 2; break;
+      case LC.railway: c = v % 4 === 0 ? [0.42, 0.42, 0.34] : [0.33, 0.42, 0.21]; m = v % 4 === 0 ? 2 : 1; break; // spoorterrein: vooral begroeide taluds
       case LC.construction: c = [0.50, 0.42, 0.32]; m = 2; break;
       case LC.farmyard: c = [0.42, 0.40, 0.33]; m = 2; break;
       case LC.water: c = v === 1 ? [0.22, 0.30, 0.14] : [0.14, 0.17, 0.14]; m = v === 1 ? 1 : 3; break; // sloot: begroeide oever (water zelf = lint)
