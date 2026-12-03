@@ -14,7 +14,9 @@ const SC = [
   ['kobenhavn-odense', 'dsb_ic3', 'k-benhavn-h', ['chase']]];
 (async () => {
   const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] }); let n = 0; const log = [];
+  const fs = require('fs'); const file = (k, route, cam) => `${LABEL}_${String(k).padStart(2, '0')}_${route}_${cam}.png`;
   for (const [route, train, from, cams] of SC) {
+    if (cams.every((cam, i) => fs.existsSync(path.join(OUT, file(n + i + 1, route, cam))))) { n += cams.length; console.log('al aanwezig', route); continue; } // hervatbaar
     const ctx = await b.newContext({ viewport: { width: 1100, height: 640 } }); await serve(ctx);
     await ctx.addInitScript(() => localStorage.setItem('tsd2.settings', JSON.stringify({ profile: 'medium', lang: 'nl', voice: false })));
     const p = await ctx.newPage(); const errs = []; p.on('pageerror', e => errs.push(e.message));
@@ -22,8 +24,10 @@ const SC = [
     await p.evaluate(c => window.__app.start(c), { mode: 'driver', route, trainId: train, from, dir: 1, time: 13 * 3600, season: 'summer', weather: 'clear', dynamicWeather: false, difficulty: 'beginner', traffic: false, events: false });
     try { await p.waitForFunction(() => window.__game && window.__game.running, null, { timeout: 300000, polling: 1000 }); } catch (e) { log.push({ route, error: 'start mislukt' }); await ctx.close(); n += cams.length; continue; }
     await p.waitForTimeout(4000); await p.evaluate(() => Promise.all([...(window.__game.stationViews?.values() || [])].map(v => v.assetsReady)));
-    for (const cam of cams) { n++; await p.evaluate(c => window.__game.setCam(c), cam); await p.waitForTimeout(5000); const f = `${LABEL}_${String(n).padStart(2, '0')}_${route}_${cam}.png`; await p.screenshot({ path: path.join(OUT, f), timeout: 180000 }); log.push({ n, route, train, cam, file: f }); }
+    for (const cam of cams) { n++; await p.evaluate(c => window.__game.setCam(c), cam); await p.waitForTimeout(5000); const f = file(n, route, cam);
+      let ok = false; for (let t = 0; t < 2 && !ok; t++) { try { await p.screenshot({ path: path.join(OUT, f), timeout: 240000 }); ok = true; } catch (e) { console.log('opname mislukt', f, e.message.split('\n')[0]); } }
+      log.push(ok ? { n, route, train, cam, file: f } : { n, route, train, cam, error: 'screenshot time-out' }); }
     if (errs.length) log.push({ route, errors: errs.slice(0, 3) }); await ctx.close(); console.log('klaar', route);
   }
-  require('fs').writeFileSync(path.join(OUT, LABEL + '_log.json'), JSON.stringify(log, null, 1)); await b.close();
+  fs.writeFileSync(path.join(OUT, LABEL + '_log.json'), JSON.stringify(log, null, 1)); await b.close();
 })();

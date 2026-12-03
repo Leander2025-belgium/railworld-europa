@@ -68,3 +68,5 @@ Dit document zegt per onderdeel wat **niet** of **slechts gedeeltelijk** gereali
 * Voor/na-paren:
   - De v4-opnames zijn gemaakt met de opgeleverde 4.0-zip, de v5-opnames met deze versie: dezelfde route, trein, startstation, tijd, weer en camera.
   - Sommige verschillen komen door gecorrigeerde gegevens en zijn dus geen grafische verbetering. Voorbeeld: de M7 rijdt nu met de stuurstand vooraan.
+  - Bij Oostende kijkt de zijcamera in v5 daardoor vanaf de andere kant van het spoor, over het havenwater, en is de trein nauwelijks te zien (paar 04). Dat is geen grafische verbetering en ook geen gelijk standpunt.
+  - De zijcamera volgt de oriëntatie van het eerste rijtuig. Een poging om dat in de camera te corrigeren is niet opgenomen, omdat ze in de test niet aantoonbaar werkte.
