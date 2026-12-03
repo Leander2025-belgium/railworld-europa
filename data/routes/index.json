@@ -245,7 +245,7 @@
    "protection": "TBL1+ / ETCS / PZB",
    "sizeKB": 2866,
    "tutorial": null,
-   "defaultTrain": "ice3",
+   "defaultTrain": "ice406",
    "start": [
     {
      "id": "brussel-zuid",
@@ -572,7 +572,7 @@
    "protection": "TBL1+ / ATB-EG",
    "sizeKB": 1206,
    "tutorial": null,
-   "defaultTrain": "ns_virm",
+   "defaultTrain": "ns_icng",
    "start": [
     {
      "id": "antwerpen-centraal",
@@ -2169,7 +2169,7 @@
    "protection": "TBL1+ / ETCS",
    "sizeKB": 2892,
    "tutorial": null,
-   "defaultTrain": "nmbs_am08",
+   "defaultTrain": "nmbs_i11",
    "start": [
     {
      "id": "brussel-luxemburg",

@@ -392,5 +392,9 @@
  "compat.noWire": "lijn niet geëlektrificeerd",
  "prof.battery": "Batterijbesparing",
  "prof.verylow": "Zeer laag",
- "prof.photo": "Fotorealistisch"
+ "prof.photo": "Fotorealistisch",
+ "xfer.title": "Overstappen",
+ "xfer.info": "Kies een aansluitende route. De wereld wordt voor die route opnieuw geladen; je reis gaat verder vanaf dit station.",
+ "xfer.none": "Hier geen aansluitende speelbare route.",
+ "xfer.done": "Overgestapt in {st} – {route}"
 }

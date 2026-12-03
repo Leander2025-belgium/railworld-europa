@@ -639,7 +639,7 @@
    "sections": [],
    "electrification": "3 kV DC / 15 kV 16,7 Hz",
    "protection": "TBL1+ / ETCS / PZB",
-   "defaultTrain": "ice3",
+   "defaultTrain": "ice406",
    "maxGrade": 0.03,
    "minSpacing": 1300,
    "landmarks": [
@@ -798,7 +798,7 @@
    "sections": [],
    "electrification": "3 kV DC / 1,5 kV DC",
    "protection": "TBL1+ / ATB-EG",
-   "defaultTrain": "ns_virm",
+   "defaultTrain": "ns_icng",
    "maxGrade": 0.02,
    "landmarks": [
     {
@@ -1921,7 +1921,7 @@
    "sections": [],
    "electrification": "3 kV DC / 25 kV 50 Hz",
    "protection": "TBL1+ / ETCS",
-   "defaultTrain": "nmbs_am08",
+   "defaultTrain": "nmbs_i11",
    "maxGrade": 0.017,
    "minSpacing": 3000,
    "lines": [

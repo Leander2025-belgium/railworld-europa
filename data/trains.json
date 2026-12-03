@@ -1253,7 +1253,11 @@
    },
    "desc": "Herkenbaar aan de ronde \"hamsterbak\"-kop.",
    "lengthM": 60.8,
-   "country": "DE"
+   "country": "DE",
+   "admit": [
+    "AT",
+    "DE"
+   ]
   },
   {
    "id": "lint",
@@ -2127,7 +2131,12 @@
     "front": "#f6c400"
    },
    "formation": [
-    "m7ctrl", "m7", "m7", "m7", "m7a", "hle18R"
+    "m7ctrl",
+    "m7",
+    "m7",
+    "m7",
+    "m7a",
+    "hle18R"
    ],
    "seats": 640,
    "phys": {
@@ -2294,13 +2303,18 @@
    "lengthM": 81.1,
    "country": "BE",
    "protect": [
-    "TBL1+",
-    "ETCS"
+    "ETCS",
+    "KVB",
+    "TBL1+"
    ],
    "v3": true,
    "volts": [
     "3kV",
     "25kV"
+   ],
+   "admit": [
+    "BE",
+    "FR"
    ]
   },
   {

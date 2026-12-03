@@ -34,7 +34,7 @@ class App {
   async selectRoute(id) { this.data = await loadRoute(id); return this.data; }
   async start(cfg) {
     audio.init(); audio.resume(); this.ui.loading(0, t('load.start'));
-    if (!cfg.trainId && cfg.mode !== 'dispatcher' && this.data) { const D = this.data, RI = (D.index || []).find(r => r.id === (cfg.route || D.routeId)) || {}; cfg = { ...cfg, trainId: RI.defaultTrain || D.trains?.trains?.[0]?.id }; } // zonder keuze: standaardtrein van de route
+    if (!cfg.trainId && cfg.mode !== 'dispatcher' && this.data) { const D = this.data, RI = (D.index || []).find(r => r.id === (cfg.route || D.routeId)) || {}; const all = D.trains?.trains || [], def = all.find(x => x.id === RI.defaultTrain); const okT = (x) => x && compat(x, RI, { sandbox: !!settings.sandbox || !!cfg.sandbox }).ok; cfg = { ...cfg, trainId: okT(def) ? def.id : (all.find(okT)?.id || RI.defaultTrain || all[0]?.id) }; } // zonder keuze: standaardtrein van de route, anders de eerste toegelaten trein
     if (cfg.trainId && cfg.mode !== 'passenger' && cfg.mode !== 'dispatcher' && this.data) { const D = this.data, RI = (D.index || []).find(r => r.id === (cfg.route || D.routeId)), tr = D.trains?.trains?.find(x => x.id === cfg.trainId); if (RI && tr) { const c = compat(tr, RI, { sandbox: !!settings.sandbox || !!cfg.sandbox }); if (!c.ok) { this.ui.toast(t('compat.blocked') + ': ' + c.problems.filter(p => p.hard).map(p => t('compat.' + p.key, { m: (p.missing || p.needs || p.countries || []).join('/'), c: p.country || '' })).join(' · '), 'bad'); this.ui.menu(); return; } } }
     if (this.ui.showroom) this.ui.showroom.on = false;
     const g = this.game = new Game(document.getElementById('gl'), this.input); window.__game = g;
@@ -44,9 +44,16 @@ class App {
     if (cfg.tutorial) this.tutorial(g);
     this.ui.hudStart(g); this.loop(); this.ui.toast(t('msg.start.' + cfg.mode, { train: g.playerTrain?.id || '', st: g.startStation?.name || '' }), 'info');
   }
+  // 5.0 doorreizen: aansluitende route laden vanaf het huidige station, zonder hoofdmenu (wereld wordt opnieuw opgebouwd)
+  async transfer(opt) {
+    const old = this.game; if (!old) return; const cfg = { ...old.cfg, route: opt.route, from: opt.station, dir: opt.dir, time: Math.round(old.time + 240), restore: undefined, tutorial: false, trainId: opt.trainId };
+    if (cfg.mode === 'driver' && !cfg.trainId) delete cfg.trainId; // standaardtrein van de nieuwe route (met compatibiliteitscontrole)
+    old.dispose(); try { old.r?.renderer?.dispose?.(); } catch (e) { } this.ui.closeModal?.(); this.journey = [...(this.journey || [old.route?.data?.id]), opt.route];
+    await this.start(cfg); this.ui.toast(t('xfer.done', { st: opt.name, route: opt.routeName }), 'info');
+  }
   loop() {
-    let last = performance.now(); const g = this.game;
-    const f = (now) => { requestAnimationFrame(f); const cap = gfx().fpsCap; if (cap && now - last < 1000 / cap - 2) return; const dt = Math.min(0.1, (now - last) / 1000); last = now; /* FPS-limiet (Batterijbesparing) */ this.input.pollPad(); this.keys(g); try { g.frame(dt); } catch (e) { console.error(e); } this.ui.hudFrame(dt); this.ui.frameStats(dt); this.input.endFrame(); };
+    if (this._looping) return; this._looping = true; let last = performance.now(); // één lus; leest altijd het actuele spel (nodig voor overstappen)
+    const f = (now) => { requestAnimationFrame(f); const g = this.game; if (!g || !g.running) { last = now; return; } const cap = gfx().fpsCap; if (cap && now - last < 1000 / cap - 2) return; const dt = Math.min(0.1, (now - last) / 1000); last = now; /* FPS-limiet (Batterijbesparing) */ this.input.pollPad(); this.keys(g); try { g.frame(dt); } catch (e) { console.error(e); } this.ui.hudFrame(dt); this.ui.frameStats(dt); this.input.endFrame(); };
     requestAnimationFrame(f);
   }
   keys(g) {

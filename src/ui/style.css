@@ -48,3 +48,6 @@ body.photo #hud>*:not(#toasts){display:none!important}
 #hudDriver .lamp{font-size:10px;padding:1px 5px}
 #hudDriver.m-realistic #hLever,#hudDriver.m-realistic #hBrake,#hudDriver.m-realistic #hProt,#hudDriver.m-realistic #hEnergy,#hudDriver.m-realistic #hLzb{display:none}
 #hudDriver.m-expert .info>div:not(#hStatus){display:none}#hudDriver.m-expert .info:has(#hStatus:empty){display:none}#hudDriver.m-expert .speed{opacity:.75}
+/* 5.0: overstapknop */
+#btnTransfer.xfer { position: absolute; top: 64px; left: 50%; transform: translateX(-50%); z-index: 5; pointer-events: auto; padding: 8px 16px; border-radius: 10px; border: 1px solid rgba(255,255,255,.25); background: rgba(16,48,110,.92); color: #fff; font: 600 14px/1.2 system-ui, sans-serif; cursor: pointer; }
+#btnTransfer.xfer:hover { background: rgba(30,80,170,.95); }

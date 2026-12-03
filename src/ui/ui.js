@@ -168,7 +168,8 @@ export class UI {
   hudStart(game) {
     this.show('hud'); this.g = game; const drv = game.mode === 'driver'; $('#hudDriver').hidden = !drv; $('#hudWalk').hidden = drv || game.mode === 'dispatcher'; $('#dispatch').hidden = game.mode !== 'dispatcher';
     $('#touch').hidden = !('ontouchstart' in window);
-    this.buildTouch(game); this.hudT = 0;
+    this.buildTouch(game); this.hudT = 0; $('#btnTransfer').hidden = true; $('#btnTransfer').onclick = () => this.transferMenu();
+    clearInterval(this.xferIv); this.xferIv = setInterval(() => { if (this.g !== game || !game.running) return; this.transferOptions().then(o => { const b = $('#btnTransfer'); b.hidden = !o.length; b.textContent = '🔁 ' + t('xfer.title') + (o.length ? ' (' + o.length + ')' : ''); }).catch(() => { }); }, 1000); // overstapknop bij stilstand op een overstapstation
   }
   buildTouch(game) {
     const T = $('#touch'); T.innerHTML = ''; const I = game.input; const drv = game.mode === 'driver';
@@ -252,6 +253,20 @@ export class UI {
   controlPlayer(d) { const g = this.g; const tr = d.train; const valid = d.tickets.find(k => k.valid && tr.run.stops.some(s => s.station === k.to)); this.modal(`<h3>🎫 Fahrkartenkontrolle</h3><p>${t('ctrl.ask')}</p><button class="primary" id="cShow">${t('ctrl.show')}</button>`); $('#cShow').onclick = () => { this.closeModal(); if (valid) this.toast(t('ctrl.ok'), 'good'); else { this.toast(t('ctrl.fine'), 'bad'); g.fines = (g.fines || 0) + 60; } }; }
   announceMenu(list) { this.modal(`<h3>🔊 ${t('cond.annTitle')}</h3>${list.map((a, i) => `<button class="answer" data-i="${i}">${a.de}</button>`).join('')}<button id="aX">${t('ui.close')}</button>`); document.querySelectorAll('.answer').forEach(b => b.onclick = () => { this.closeModal(); this.g.doAnnouncement(list[+b.dataset.i]); }); $('#aX').onclick = () => this.closeModal(); }
   board(stId) { const deps = this.g.departures(stId, 7200, 14); this.modal(`<h3>${this.g.infra.stationById[stId].name} · Abfahrt</h3><table class="board">${deps.map(d => `<tr><td>${fmtTime(d.time, false)}</td><td>${d.train}</td><td>${d.dest}</td><td>${d.track}</td><td class="bad">${d.delay > 60 ? '+' + Math.round(d.delay / 60) : ''} ${d.note}</td></tr>`).join('')}</table><button id="bX">${t('ui.close')}</button>`, 'wide'); $('#bX').onclick = () => this.closeModal(); }
+  // overstapmogelijkheden op het station waar de speler nu stilstaat (data/routes/connections.json)
+  async transferOptions() {
+    const g = this.g; if (!g || g.mode === 'dispatcher') return []; if (!this.conn) { try { this.conn = await (await fetch('data/routes/connections.json')).json(); } catch (e) { this.conn = { stations: {} }; } }
+    const tr = g.playerTrain || g.passengerTrain; if (!tr || Math.abs(tr.phys?.v || 0) > 0.3) return []; const rid = g.route?.data?.id;
+    const st = g.infra.stations.find(x => Math.abs(x.s - tr.sFront) < x.platLen / 2 + 120) ; if (!st) return [];
+    const out = []; for (const list of Object.values(this.conn.stations)) { if (!list.some(e => e.route === rid && e.station === st.id)) continue;
+      for (const e of list) { if (e.route === rid) continue; for (const d of e.dirs) out.push({ route: e.route, routeName: e.routeName, station: e.station, name: e.name, dir: d, dest: d > 0 ? e.last : e.first }); } }
+    return out;
+  }
+  async transferMenu() {
+    const opts = await this.transferOptions(); if (!opts.length) return this.toast(t('xfer.none'), 'warn'); const g = this.g; g.paused = true;
+    const m = this.modal(`<h3>🔁 ${t('xfer.title')}</h3><p>${t('xfer.info')}</p>${opts.map((o, i) => `<button class="answer" data-i="${i}">→ <b>${o.dest}</b> <small>${o.routeName}</small></button>`).join('')}<button id="xfX">${t('ui.close')}</button>`);
+    document.querySelectorAll('.answer[data-i]').forEach(b => b.onclick = () => this.app.transfer(opts[+b.dataset.i])); $('#xfX').onclick = () => { this.closeModal(); g.paused = false; };
+  }
   pauseMenu() { const g = this.g; g.paused = true; const m = this.modal(`<h3>⏸ ${t('pause.title')}</h3><div class="col"><button class="primary" id="pRes">${t('pause.resume')}</button>${g.mode !== 'dispatcher' ? `<button id="pSave">${t('pause.save')}</button>` : ''}<button id="pHelp">${t('pause.help')}</button><button id="pMenu">${t('pause.menu')}</button></div>`); $('#pRes').onclick = () => { this.closeModal(); g.paused = false; }; if ($('#pSave')) $('#pSave').onclick = () => { this.saveMenu(); }; $('#pHelp').onclick = () => this.help(); $('#pMenu').onclick = () => location.reload(); }
   saveMenu() { this.modal(`<h3>💾 ${t('pause.save')}</h3>${['1', '2', '3'].map(s => `<button class="answer" data-s="${s}">${t('save.slot')} ${s}</button>`).join('')}`); document.querySelectorAll('.answer').forEach(b => b.onclick = () => { this.app.saveTo(b.dataset.s); this.closeModal(); this.g.paused = false; }); }
   help() { this.modal(`<h3>${t('help.title')}</h3><div class="help">${t('help.' + (this.g?.mode || 'driver'))}</div><button id="hX">${t('ui.close')}</button>`, 'wide'); $('#hX').onclick = () => { this.closeModal(); if (this.g) this.g.paused = false; }; }

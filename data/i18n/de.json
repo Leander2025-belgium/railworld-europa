@@ -392,5 +392,9 @@
  "compat.noWire": "Strecke nicht elektrifiziert",
  "prof.battery": "Akkusparmodus",
  "prof.verylow": "Sehr niedrig",
- "prof.photo": "Fotorealistisch"
+ "prof.photo": "Fotorealistisch",
+ "xfer.title": "Umsteigen",
+ "xfer.info": "Anschlussstrecke wählen. Die Welt wird für diese Strecke neu geladen; die Reise geht ab diesem Bahnhof weiter.",
+ "xfer.none": "Hier keine spielbare Anschlussstrecke.",
+ "xfer.done": "Umgestiegen in {st} – {route}"
 }

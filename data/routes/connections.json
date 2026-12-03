@@ -1,0 +1,416 @@
+{
+ "generated": "2026-12-03",
+ "note": "Overstapstations tussen speelbare routes (automatisch uit de routebestanden).",
+ "stations": {
+  "uic:8001071": [
+   {
+    "route": "hamburg-hannover",
+    "routeName": "Hamburg – Lüneburg – Uelzen – Celle – Hannover",
+    "station": "hamburg-hbf",
+    "name": "Hamburg Hbf",
+    "pos": "start",
+    "dirs": [
+     1
+    ],
+    "first": "Hamburg Hbf",
+    "last": "Hannover Hbf"
+   },
+   {
+    "route": "hamburg-odense",
+    "routeName": "Hamburg – Neumünster – Rendsburg – Flensburg – Padborg – Odense",
+    "station": "hamburg-hbf",
+    "name": "Hamburg Hbf",
+    "pos": "start",
+    "dirs": [
+     1
+    ],
+    "first": "Hamburg Hbf",
+    "last": "Odense"
+   }
+  ],
+  "uic:8891009": [
+   {
+    "route": "oostende-brussel",
+    "routeName": "Oostende – Brugge – Gent – Brussel",
+    "station": "brugge",
+    "name": "Brugge",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Oostende",
+    "last": "Brussel-Zuid"
+   },
+   {
+    "route": "brugge-knokke",
+    "routeName": "Brugge – Knokke",
+    "station": "brugge",
+    "name": "Brugge",
+    "pos": "start",
+    "dirs": [
+     1
+    ],
+    "first": "Brugge",
+    "last": "Knokke"
+   },
+   {
+    "route": "brugge-blankenberge",
+    "routeName": "Brugge – Blankenberge",
+    "station": "brugge",
+    "name": "Brugge",
+    "pos": "start",
+    "dirs": [
+     1
+    ],
+    "first": "Brugge",
+    "last": "Blankenberge"
+   }
+  ],
+  "uic:8892007": [
+   {
+    "route": "oostende-brussel",
+    "routeName": "Oostende – Brugge – Gent – Brussel",
+    "station": "gent-sint-pieters",
+    "name": "Gent-Sint-Pieters",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Oostende",
+    "last": "Brussel-Zuid"
+   },
+   {
+    "route": "gent-kortrijk-lille",
+    "routeName": "Gent-Sint-Pieters – Kortrijk – Moeskroen – Lille-Flandres",
+    "station": "gent-sint-pieters",
+    "name": "Gent-Sint-Pieters",
+    "pos": "start",
+    "dirs": [
+     1
+    ],
+    "first": "Gent-Sint-Pieters",
+    "last": "Lille-Flandres"
+   }
+  ],
+  "uic:8814001": [
+   {
+    "route": "oostende-brussel",
+    "routeName": "Oostende – Brugge – Gent – Brussel",
+    "station": "brussel-zuid",
+    "name": "Brussel-Zuid",
+    "pos": "end",
+    "dirs": [
+     -1
+    ],
+    "first": "Oostende",
+    "last": "Brussel-Zuid"
+   },
+   {
+    "route": "brussel-koeln",
+    "routeName": "Brussel – Leuven – Luik – Aken – Keulen",
+    "station": "brussel-zuid",
+    "name": "Brussel-Zuid",
+    "pos": "start",
+    "dirs": [
+     1
+    ],
+    "first": "Brussel-Zuid",
+    "last": "Köln Hauptbahnhof"
+   },
+   {
+    "route": "brussel-antwerpen",
+    "routeName": "Brussel-Zuid – Brussel-Centraal – Brussel-Noord – Mechelen – Antwerpen-Centraal",
+    "station": "brussel-zuid",
+    "name": "Brussel-Zuid",
+    "pos": "start",
+    "dirs": [
+     1
+    ],
+    "first": "Brussel-Zuid",
+    "last": "Antwerpen-Centraal"
+   }
+  ],
+  "uic:8813003": [
+   {
+    "route": "brussel-koeln",
+    "routeName": "Brussel – Leuven – Luik – Aken – Keulen",
+    "station": "brussel-centraal",
+    "name": "Brussel-Centraal",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Brussel-Zuid",
+    "last": "Köln Hauptbahnhof"
+   },
+   {
+    "route": "brussel-antwerpen",
+    "routeName": "Brussel-Zuid – Brussel-Centraal – Brussel-Noord – Mechelen – Antwerpen-Centraal",
+    "station": "brussel-centraal",
+    "name": "Brussel-Centraal",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Brussel-Zuid",
+    "last": "Antwerpen-Centraal"
+   }
+  ],
+  "uic:8812005": [
+   {
+    "route": "brussel-koeln",
+    "routeName": "Brussel – Leuven – Luik – Aken – Keulen",
+    "station": "brussel-noord",
+    "name": "Brussel-Noord",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Brussel-Zuid",
+    "last": "Köln Hauptbahnhof"
+   },
+   {
+    "route": "brussel-antwerpen",
+    "routeName": "Brussel-Zuid – Brussel-Centraal – Brussel-Noord – Mechelen – Antwerpen-Centraal",
+    "station": "brussel-noord",
+    "name": "Brussel-Noord",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Brussel-Zuid",
+    "last": "Antwerpen-Centraal"
+   }
+  ],
+  "uic:8811007": [
+   {
+    "route": "brussel-koeln",
+    "routeName": "Brussel – Leuven – Luik – Aken – Keulen",
+    "station": "schaerbeek-schaarbeek",
+    "name": "Schaerbeek - Schaarbeek",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Brussel-Zuid",
+    "last": "Köln Hauptbahnhof"
+   },
+   {
+    "route": "brussel-antwerpen",
+    "routeName": "Brussel-Zuid – Brussel-Centraal – Brussel-Noord – Mechelen – Antwerpen-Centraal",
+    "station": "schaerbeek-schaarbeek",
+    "name": "Schaerbeek - Schaarbeek",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Brussel-Zuid",
+    "last": "Antwerpen-Centraal"
+   }
+  ],
+  "uic:8015458": [
+   {
+    "route": "brussel-koeln",
+    "routeName": "Brussel – Leuven – Luik – Aken – Keulen",
+    "station": "koln-hauptbahnhof",
+    "name": "Köln Hauptbahnhof",
+    "pos": "end",
+    "dirs": [
+     -1
+    ],
+    "first": "Brussel-Zuid",
+    "last": "Köln Hauptbahnhof"
+   },
+   {
+    "route": "koeln-frankfurt",
+    "routeName": "Köln – Siegburg/Bonn – Montabaur – Frankfurt Flughafen – Frankfurt (Main) Hbf",
+    "station": "koln-hbf",
+    "name": "Köln Hbf",
+    "pos": "start",
+    "dirs": [
+     1
+    ],
+    "first": "Köln Hbf",
+    "last": "Frankfurt (Main) Hbf"
+   }
+  ],
+  "uic:8821006": [
+   {
+    "route": "antwerpen-rotterdam",
+    "routeName": "Antwerpen – Roosendaal – Dordrecht – Rotterdam",
+    "station": "antwerpen-centraal",
+    "name": "Antwerpen-Centraal",
+    "pos": "start",
+    "dirs": [
+     1
+    ],
+    "first": "Antwerpen-Centraal",
+    "last": "Rotterdam Centraal"
+   },
+   {
+    "route": "brussel-antwerpen",
+    "routeName": "Brussel-Zuid – Brussel-Centraal – Brussel-Noord – Mechelen – Antwerpen-Centraal",
+    "station": "antwerpen-centraal",
+    "name": "Antwerpen-Centraal",
+    "pos": "end",
+    "dirs": [
+     -1
+    ],
+    "first": "Brussel-Zuid",
+    "last": "Antwerpen-Centraal"
+   }
+  ],
+  "uic:8400530": [
+   {
+    "route": "antwerpen-rotterdam",
+    "routeName": "Antwerpen – Roosendaal – Dordrecht – Rotterdam",
+    "station": "rotterdam-centraal",
+    "name": "Rotterdam Centraal",
+    "pos": "end",
+    "dirs": [
+     -1
+    ],
+    "first": "Antwerpen-Centraal",
+    "last": "Rotterdam Centraal"
+   },
+   {
+    "route": "rotterdam-amsterdam",
+    "routeName": "Rotterdam Centraal – Den Haag HS – Leiden Centraal – Schiphol – Amsterdam Centraal",
+    "station": "rotterdam-centraal",
+    "name": "Rotterdam Centraal",
+    "pos": "start",
+    "dirs": [
+     1
+    ],
+    "first": "Rotterdam Centraal",
+    "last": "Amsterdam Centraal"
+   }
+  ],
+  "uic:8200100": [
+   {
+    "route": "luxembourg-troisvierges",
+    "routeName": "Luxembourg – Ettelbruck – Clervaux – Troisvierges",
+    "station": "luxembourg-gare-centrale",
+    "name": "Luxembourg Gare Centrale",
+    "pos": "start",
+    "dirs": [
+     1
+    ],
+    "first": "Luxembourg Gare Centrale",
+    "last": "Troisvierges"
+   },
+   {
+    "route": "luxembourg-metz",
+    "routeName": "Luxembourg – Thionville – Metz",
+    "station": "luxembourg",
+    "name": "Luxembourg",
+    "pos": "start",
+    "dirs": [
+     1
+    ],
+    "first": "Luxembourg",
+    "last": "Metz"
+   },
+   {
+    "route": "brussel-namen-luxembourg",
+    "routeName": "Brussel-Luxemburg – Namen – Ciney – Libramont – Aarlen – Luxembourg",
+    "station": "luxembourg",
+    "name": "Luxembourg",
+    "pos": "end",
+    "dirs": [
+     -1
+    ],
+    "first": "Brussel-Luxemburg",
+    "last": "Luxembourg"
+   }
+  ],
+  "wd:Q2203165": [
+   {
+    "route": "kobenhavn-odense",
+    "routeName": "København – Roskilde – Storebælt – Odense",
+    "station": "odense",
+    "name": "Odense",
+    "pos": "end",
+    "dirs": [
+     -1
+    ],
+    "first": "København H",
+    "last": "Odense"
+   },
+   {
+    "route": "hamburg-odense",
+    "routeName": "Hamburg – Neumünster – Rendsburg – Flensburg – Padborg – Odense",
+    "station": "odense",
+    "name": "Odense",
+    "pos": "end",
+    "dirs": [
+     -1
+    ],
+    "first": "Hamburg Hbf",
+    "last": "Odense"
+   }
+  ],
+  "uic:8002187": [
+   {
+    "route": "garmisch-innsbruck",
+    "routeName": "Garmisch-Partenkirchen – Mittenwald – Seefeld – Innsbruck",
+    "station": "garmisch-partenkirchen",
+    "name": "Garmisch-Partenkirchen",
+    "pos": "start",
+    "dirs": [
+     1
+    ],
+    "first": "Garmisch-Partenkirchen",
+    "last": "Innsbruck Hauptbahnhof"
+   },
+   {
+    "route": "munchen-garmisch",
+    "routeName": "München Hbf – Weilheim – Murnau – Garmisch-Partenkirchen",
+    "station": "garmisch-partenkirchen",
+    "name": "Garmisch-Partenkirchen",
+    "pos": "end",
+    "dirs": [
+     -1
+    ],
+    "first": "München Hbf",
+    "last": "Garmisch-Partenkirchen"
+   }
+  ],
+  "uic:8891033": [
+   {
+    "route": "brugge-knokke",
+    "routeName": "Brugge – Knokke",
+    "station": "brugge-sint-pieters",
+    "name": "Brugge-Sint-Pieters",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Brugge",
+    "last": "Knokke"
+   },
+   {
+    "route": "brugge-blankenberge",
+    "routeName": "Brugge – Blankenberge",
+    "station": "brugge-sint-pieters",
+    "name": "Brugge-Sint-Pieters",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Brugge",
+    "last": "Blankenberge"
+   }
+  ]
+ }
+}

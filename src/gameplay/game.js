@@ -142,7 +142,7 @@ export class Game {
     run.spawned = false; run.cancelled = false; run.spawnTime = this.time;
     const sim = tr.createTrain(run); sim.player = true; sim.autoDoors = this.mode === 'conductor'; sim.conductorMode = this.mode === 'conductor';
     if (!tr.placeAtStation(sim, run.stops[0], true)) { sim.sFront = st.tracks.find(x => x.dir === run.dir && x.main).stopS; sim.assign[st.id] = inf.mainTrack(st, run.dir); sim.state = 'dwell'; sim.doors = 1; sim.doorTarget = 1; sim.dwellUntil = run.stops[0].dep; }
-    sim.dwellUntil = run.stops[0].dep; run.spawned = true; tr.add(sim); this.playerTrain = sim; sim.doorSide = sim.assign[st.id]?.doorSide || 1;
+    sim.dwellUntil = run.stops[0].dep; run.spawned = true; tr.add(sim); this.playerTrain = sim; this.startStation = st; sim.doorSide = sim.assign[st.id]?.doorSide || 1;
     if (this.mode === 'conductor') { sim.autopilot = true; }
     bus.emit('player:train', sim);
   }

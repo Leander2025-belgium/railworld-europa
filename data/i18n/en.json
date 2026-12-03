@@ -392,5 +392,9 @@
  "compat.noWire": "line not electrified",
  "prof.battery": "Battery saver",
  "prof.verylow": "Very low",
- "prof.photo": "Photorealistic"
+ "prof.photo": "Photorealistic",
+ "xfer.title": "Change trains",
+ "xfer.info": "Choose a connecting route. The world is reloaded for that route; your journey continues from this station.",
+ "xfer.none": "No connecting playable route here.",
+ "xfer.done": "Changed at {st} – {route}"
 }
