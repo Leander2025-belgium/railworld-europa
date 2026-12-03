@@ -26,7 +26,7 @@
 | PZB 90, LZB, SIFA, AFB | ✅ (vereenvoudigd) | `signalling/protection.js`, `gameplay/driver.js` |
 | ETCS-DMI, Balise-telegrammen, H/V-, Sh-seinen, landspecifieke seinbeelden | ❌ (alle routes gebruiken Ks-seinen) | — |
 | 16 stations/haltes, unieke gebouwen, beloopbaar, winkels, automaten, borden, liften | ✅ | `stations/stations.js` |
-| 53 treinen, 17 vormfamilies, details, pantografen, deuren | ✅ procedureel | `trains/builder.js`, `shapes.js`, `view.js` |
+| 60 treinen (5.0), 17 vormfamilies, details, pantografen, deuren | ✅ procedureel | `trains/builder.js`, `shapes.js`, `view.js` |
 | Interieurs: 1e/2e klas, restaurant, bistro, dubbeldeks, toiletten, fiets/rolstoel, slaap/lig | ✅ | `trains/interior.js` |
 | Interactieve cabine met instrumenten, wissers, zonneklep, stoel, licht | ✅ | `trains/cab.js` |
 | Treinfysica (massa, vermogen, trekkracht, Davis, helling, boog, adhesie, slip, P/G/ep, ED, recuperatie, Mg, energie, comfort) | ✅ | `physics/trainPhysics.js` |
@@ -71,3 +71,20 @@
 | Live weer via Open-Meteo | ⚠️ code aanwezig, netwerkoproep niet getest | `src/weather/weather.js` |
 | Alle 53 treinen op alle routes kiesbaar (waarschuwing bij andere spoorwijdte) | ✅ | `src/ui/ui.js` |
 | WebGPU, TAA, volumetrische wolken, gescande PBR-texturen | ❌ | zie `LIMITATIONS.md` |
+
+## Nieuw in 5.0
+| Onderdeel | Status | Waar |
+|---|---|---|
+| Assetpipeline: licentiecontrole aan de bron, download, SHA-256, glTF-Transform-optimalisatie, WebP, LOD1 | ✅ | `tools/assets/fetch_assets.mjs`, `sources.json` |
+| 38 GLB-assets (CC0 / CC-BY 4.0 / MIT) met manifest en licentieoverzicht | ✅ (doel was ≥ 100) | `assets/` |
+| AssetManager: laden met cache, normalisatie, instancing, LOD, skeletanimatie | ✅ | `src/assets/AssetManager.js` |
+| Assets in het landschap volgens echt landgebruik (vee, hekken, rotsen, struiken, bloemen, vossen) | ✅ | `src/assets/scatter.js` |
+| Stationsgebouw, hal, wachtzaal, winkel, lounge, stationsplein en geanimeerde reizigers voor alle `city`/`town`-stations | ✅ generiek gebouw | `src/stations/stations.js` |
+| 7 nieuwe treintypes (60 totaal) | ✅ procedureel | `data/trains.json`, `src/trains/` |
+| TGV-cabine (TVM 430, KVB, manipulator, GSM-R) en NMBS M7-cabine (TBL1+, DIS) | ✅ (6 cabine-indelingen, doel was 15) | `src/trains/cab.js` |
+| Compatibiliteit trein/route met sandbox-modus | ✅ | `src/core/compat.js` |
+| 11 nieuwe routes (19 totaal, 2.407,9 km), Frankrijk speelbaar (Paris Nord – Lille-Europe) | ✅ (doel was 20 routes / 3000 km) | `data/routes/` |
+| Doorreizen zonder menu op 14 overstapstations | ✅ (Frankfurt → Alpen ontbreekt) | `data/routes/connections.json`, `src/main.js`, `src/ui/ui.js` |
+| Profielen Batterijbesparing, Zeer laag, Fotorealistisch | ✅ (fotorealisme niet bereikt) | `src/core/settings.js` |
+| 15 architectonisch nagebouwde stations | ❌ | — |
+| Opgenomen geluiden, WebGPU | ❌ | — |

@@ -1,5 +1,79 @@
 # Changelog
 
+## 5.0.0 – RailWorld Europe 5.0 "Next Generation Reality" (eerste fase)
+Gebouwd volgens de terugvalprioriteit uit de opdracht: assetpipeline, gedetailleerde treinen, unieke cabines, realistischere stations, nieuwe internationale verbindingen. Wat niet gehaald is, staat met cijfers in `LIMITATIONS.md`.
+
+### Assetpipeline (nieuw)
+* `tools/assets/fetch_assets.mjs`:
+  - controleert per asset de licentie **aan de bron**: Khronos `metadata.json` (`legal`), het LICENSE-bestand van Kenney (MIT) en dat van kayquer (CC0);
+  - downloadt het model en berekent de SHA-256;
+  - optimaliseert met glTF-Transform: dedup, prune, weld, kwantisatie en WebP-texturen;
+  - maakt een LOD1 met meshoptimizer;
+  - schrijft `assets/manifest.json` en `assets/LICENSES.md`.
+  - Een niet-bevestigde licentie leidt tot weigering met melding, niet tot stil overslaan.
+* **38 assets** opgenomen, 0 geweigerd: 9 PBR-modellen (Khronos), 5 Kenney en 24 kayquer. Licenties: 26 CC0, 5 CC-BY 4.0, 5 MIT, 2 gemengd. Samen 5,9 MB.
+* `src/assets/AssetManager.js`:
+  - GLTFLoader met cache;
+  - normalisatie naar echte hoogte;
+  - InstancedMesh + `THREE.LOD`;
+  - geanimeerde modellen met skelet (wandelende reizigers, vossen) via SkeletonUtils + AnimationMixer, alleen bijgewerkt binnen 250 m.
+* `src/assets/scatter.js`: koeien en hekken in weiden, boomstammen en stronken in bos, rotsen, struiken, bloemen en grassen volgens het echte landgebruik. Er wordt niets op spoor, wegen of water gezet.
+
+### Treinen en cabines
+* **7 nieuwe treintypes** (60 in totaal): TGV Duplex, TGV POS, Ouigo, Eurostar e320, NMBS HLE18 + M7, SBB Re 460 + IC2000, SNCF BB 26000.
+* **TGV-cabine** met:
+  - TVM 430-snelheidsweergave (groen VL / aankondiging / uitvoering / rood);
+  - KVB-paneel;
+  - manipulator, zijconsole en GSM-R;
+  - Frans kleurthema.
+* **NMBS M7-cabine** met TBL1+-kastje, DIS-scherm en gele spreeksleutel.
+* M7-samenstelling met de stuurstand vooraan en de HLE18 duwend.
+* Alle 60 treinen en hun interieurs bouwen zonder NaN. Dit verhelpt de ICE-restaurant-/coupéfout.
+
+### Compatibiliteit
+* Trein/route-controle op spanning, spoorwijdte en beveiliging, met **sandbox-modus**.
+* Vier routes hadden een niet-toegelaten standaardtrein; dat is gecorrigeerd. Is de standaardtrein niet toegelaten, dan valt de keuze terug op de eerste toegelaten trein.
+
+### Routes en doorreizen
+* **11 nieuwe routes**, samen 19 routes en 2.407,9 km:
+  - **Paris Nord – Lille-Europe** over de LGV Nord (222,7 km), waarmee Frankrijk speelbaar is;
+  - Köln – Frankfurt (NBS);
+  - Brussel – Antwerpen;
+  - Gent – Kortrijk – Lille-Flandres;
+  - Brugge – Knokke;
+  - Brugge – Blankenberge;
+  - Hamburg – Flensburg – Odense;
+  - Luxembourg – Metz;
+  - Brussel – Namen – Luxembourg;
+  - Rotterdam – Amsterdam;
+  - München – Garmisch.
+* Routegenerator:
+  - `headTo`/`headPast`/`headStation` (procedurele kop waar OSM-sporen ontbreken; Paris Nord begint nu bovengronds in plaats van in de RER-tunnel);
+  - `surface` filtert tunnelkandidaten.
+* **Doorreizen zonder menu:** `data/routes/connections.json` bevat 14 overstapstations. Op zo'n station toont de HUD de knop *Overstappen*; de nieuwe route start op hetzelfde station met de klok 4 minuten verder.
+
+### Stations
+* Stations op gegenereerde routes (stijl `city`/`town`, 244 stations) krijgen een gebouw met hal, wachtzaal, winkel en lounge, een stationsplein met fietsenrekken, bushokje, kiosk, lantaarns, auto's en vrachtwagens, en branding per land.
+* Er lopen geanimeerde reizigers rond. Banken, vuilnisbakken en bloembakken zijn GLB-assets.
+* OSM-stationsgebouwen krijgen voorrang en worden niet meer dubbel getekend.
+* Pleinen boven water of op een talud worden overgeslagen.
+
+### Grafiek
+* Nieuwe profielen:
+  - **Batterijbesparing**: FPS-limiet 30 en minder assets;
+  - **Zeer laag**: zonder assets;
+  - **Fotorealistisch**: grotere zichtafstand.
+* Correctie van de mist in tunnels (near > far gaf een volledig grijs beeld).
+
+### Overige correcties
+* `setCam('free')` crashte (fout uit v4).
+* De OSM-klasse `train_station` werd niet doorgegeven aan de bezettingstest.
+* `startStation` werd niet gezet in de machinistmodus.
+
+### Tests
+* `npm test`: 81/81 geslaagd, waarvan 14 nieuw in `tests/v5.test.mjs`.
+* Playwright: `tests/e2e/transfer.cjs` (doorreizen) en `tests/e2e/compare_versions.cjs` (20 v4/v5-paren).
+
 ## 4.0.0 – RailWorld Europe 4.0 "Photorealistic Revolution" (eerste fase)
 Prioriteit volgens de opdracht: cabine, vegetatie, landschap, spoorinfrastructuur, grafische kwaliteit. Wat **niet** is gelukt staat in `LIMITATIONS.md`.
 

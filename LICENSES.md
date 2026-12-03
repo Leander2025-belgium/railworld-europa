@@ -1,11 +1,16 @@
 # Licenties en bronnen
 
 ## Externe software
-* **three.js r160** (`vendor/three/`): MIT-licentie, © 2010–2023 three.js authors. De licentietekst staat in `vendor/three/LICENSE`. Er worden alleen de kernbibliotheek en enkele addons (postprocessing, shaders, utils, math, environments) gebruikt.
+* **three.js r160** (`vendor/three/`): MIT-licentie, © 2010–2023 three.js authors. De licentietekst staat in `vendor/three/LICENSE`. Er worden alleen de kernbibliotheek en enkele addons (postprocessing, shaders, utils, math, environments en sinds 5.0 `loaders/GLTFLoader.js`, uit het npm-pakket three@0.160.0) gebruikt.
 
 ## Assets
-* **3D-modellen**: allemaal procedureel gegenereerd door de broncode van dit project (treinen, gebouwen, stations, bomen, mensen). Er zijn geen externe GLTF/GLB-modellen gebruikt.
-* **Texturen**: allemaal procedureel op canvas gegenereerd (`src/rendering/textures.js`, `src/world/buildings.js`, `src/world/trees.js`, `src/world/osmFeatures.js`). Er zijn geen fotobestanden gebruikt.
+* **3D-modellen (5.0)**:
+  - Treinen, gebouwen, stations, bomen en spoorinfrastructuur blijven procedureel gegenereerd door de eigen broncode.
+  - Daarnaast zijn er **38 externe GLB-assets** in `assets/models/`: Khronos glTF Sample Assets, Kenney Starter Kits en kayquer-kits.
+  - Elke licentie is aan de bron gecontroleerd door `tools/assets/fetch_assets.mjs`: 26 × CC0 1.0, 5 × CC BY 4.0, 5 × MIT en 2 gemengd (CC BY 4.0 + CC0).
+  - Maker, bron-URL, licentiebron en SHA-256 per bestand staan in **`assets/LICENSES.md`** en `assets/manifest.json`. Daar staat ook de volledige MIT-licentietekst van Kenney.
+  - De bestanden zijn geoptimaliseerd en geschaald ("changes were made").
+* **Texturen**: allemaal procedureel op canvas gegenereerd (`src/rendering/textures.js`, `src/world/buildings.js`, `src/world/trees.js`, `src/world/osmFeatures.js`). Er zijn geen fotobestanden gebruikt. De texturen in de GLB-assets vallen onder de licentie van het betreffende asset.
 * **Geluid**: volledig gesynthetiseerd met de Web Audio API (`src/audio/audio.js`). De omroepen gebruiken de spraaksynthese van de browser (`speechSynthesis`). Er zijn geen geluidsbestanden van derden gebruikt.
 
 ## Geografische gegevens

@@ -1,6 +1,39 @@
-# Testoverzicht – RailWorld Europe 4.0
+# Testoverzicht – RailWorld Europe 5.0
 
 Alle resultaten hieronder zijn echt uitgevoerd in de ontwikkelomgeving: een Linux-container met Node 22 en Chromium met SwiftShader (software-rendering). Er is **niet** getest op echte GPU's, Windows, macOS of mobiele toestellen.
+
+
+## 5.0 – uitgevoerd op 3 december 2026
+### `npm test` – 81/81 geslaagd
+De 56 tests uit v3/v4 slagen allemaal nog. Daarnaast zijn er **14 nieuwe tests** in `tests/v5.test.mjs`. De belangrijkste:
+* **Compatibiliteit:**
+  - ICE 3 wordt geweigerd op Brussel–Keulen (spanning), ICE 406 wordt toegelaten;
+  - normaalspoor wordt geweigerd op de Albulalijn, de sandbox heft dat op;
+  - **elke route heeft een toegelaten standaardtrein** (deze test vond 4 fouten in de data, die zijn hersteld).
+* **Alle 60 treinen, meer dan 300 rijtuigen en hun interieurs** bouwen zonder één NaN-coördinaat. Dit is de regressietest voor de ICE-restaurantfout.
+* De nieuwe treinen hebben hun eigen cabinetype (`tgv`, `nmbs`).
+* **Assets:**
+  - elk bestand in het manifest bestaat, de SHA-256 klopt en de GLB-kop is geldig (versie 2, juiste lengte);
+  - LOD1 heeft minder driehoeken dan LOD0;
+  - elke licentie is CC0, CC-BY 4.0 of MIT, heeft een https-licentiebron en staat in `assets/LICENSES.md`;
+  - de reiziger en de vos hebben een skelet en een animatie.
+* **Overstapgraaf:** Oostende → Brussel-Zuid → Keulen → Frankfurt is aaneengesloten, en elk overstapstation bestaat in zijn route.
+* **Routes:**
+  - er zijn minstens 19 routes en meer dan 2.300 km;
+  - Paris Nord ligt niet in de RER-tunnel;
+  - de eindpunten zijn Paris Nord en Lille-Europe.
+* **Profielen:** Batterijbesparing heeft de FPS-limiet 30, Zeer laag heeft geen assets, Fotorealistisch heeft een grotere zichtafstand dan Cinematic.
+
+### End-to-end (Playwright, Chromium + SwiftShader)
+* `tests/e2e/transfer.cjs`: start op Oostende–Brussel en zet de trein op Brussel-Zuid. Daar verschijnt de knop *Overstappen*; in het menu is Brussel–Keulen kiesbaar. Na de keuze rijdt de speler op Brussel–Keulen met de ICE 406, zonder JS-fouten. Resultaat: **ok**.
+* Rooktests met schermafbeeldingen (`tests/e2e/smoke.cjs`): Paris Nord – Lille-Europe (TGV-cabine) en het station Oostende (plein, hal, geanimeerde reizigers). Geen JS-fouten.
+  - Bij Oostende zijn 135 asset-instanties en 6 wandelaars geteld via `AssetManager.summary()`.
+* `tests/e2e/compare_versions.cjs`: 20 opnames per versie. De opgeleverde 4.0-zip en deze versie zijn opgenomen met dezelfde route, trein, starttijd (13:00), weer (helder), camera en profiel (Medium), zonder verkeer. Resultaat: zie `docs/screenshots-5.0/` (COMPARE_RESULT).
+
+### Niet getest in 5.0
+* Echte GPU's, mobiele toestellen, Windows en macOS.
+* Prestaties (FPS): software-rendering is niet representatief, daarom zijn geen cijfers opgenomen.
+* De volledige rit Oostende → Frankfurt in één sessie. De overstappen zijn wel afzonderlijk getest: de keten in de unittest, één overstap in e2e.
 
 ## 4.0 – uitgevoerd op 2 december 2026
 ### `npm test` – 56/56 geslaagd (24,4 s)
