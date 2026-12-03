@@ -28,7 +28,10 @@ De 56 tests uit v3/v4 slagen allemaal nog. Daarnaast zijn er **14 nieuwe tests**
 * `tests/e2e/transfer.cjs`: start op Oostende–Brussel en zet de trein op Brussel-Zuid. Daar verschijnt de knop *Overstappen*; in het menu is Brussel–Keulen kiesbaar. Na de keuze rijdt de speler op Brussel–Keulen met de ICE 406, zonder JS-fouten. Resultaat: **ok**.
 * Rooktests met schermafbeeldingen (`tests/e2e/smoke.cjs`): Paris Nord – Lille-Europe (TGV-cabine) en het station Oostende (plein, hal, geanimeerde reizigers). Geen JS-fouten.
   - Bij Oostende zijn 135 asset-instanties en 6 wandelaars geteld via `AssetManager.summary()`.
-* `tests/e2e/compare_versions.cjs`: 20 opnames per versie. De opgeleverde 4.0-zip en deze versie zijn opgenomen met dezelfde route, trein, starttijd (13:00), weer (helder), camera en profiel (Medium), zonder verkeer. Resultaat: zie `docs/screenshots-5.0/` (COMPARE_RESULT).
+* `tests/e2e/compare_versions.cjs`: 20 opnames per versie. De opgeleverde 4.0-zip en deze versie zijn opgenomen met dezelfde route, trein, starttijd (13:00), weer (helder), camera en profiel (Medium), zonder verkeer. Resultaat: **20/20 paren** opgenomen, met **0 JS-fouten** in beide versies. De v5-run liep de eerste keer vast op een screenshot-time-out, omdat v4 en v5 tegelijk draaiden. Het script probeert nu opnieuw, en v5 is daarna alleen gedraaid.
+  - Visuele beoordeling per paar: zie `docs/screenshots-5.0/README.md`.
+  - In 3 paren (04, 17, 20) verbergen de nieuwe perronoverkappingen de trein; dat is een regressie in die camerastandpunten.
+  - In 3 paren (13–15, Antwerpen ondergronds) is geen zinvolle vergelijking mogelijk.
 
 ### Niet getest in 5.0
 * Echte GPU's, mobiele toestellen, Windows en macOS.

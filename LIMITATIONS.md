@@ -68,5 +68,6 @@ Dit document zegt per onderdeel wat **niet** of **slechts gedeeltelijk** gereali
 * Voor/na-paren:
   - De v4-opnames zijn gemaakt met de opgeleverde 4.0-zip, de v5-opnames met deze versie: dezelfde route, trein, startstation, tijd, weer en camera.
   - Sommige verschillen komen door gecorrigeerde gegevens en zijn dus geen grafische verbetering. Voorbeeld: de M7 rijdt nu met de stuurstand vooraan.
-  - Bij Oostende kijkt de zijcamera in v5 daardoor vanaf de andere kant van het spoor, over het havenwater, en is de trein nauwelijks te zien (paar 04). Dat is geen grafische verbetering en ook geen gelijk standpunt.
-  - De zijcamera volgt de oriëntatie van het eerste rijtuig. Een poging om dat in de camera te corrigeren is niet opgenomen, omdat ze in de test niet aantoonbaar werkte.
+  - **Regressie (paar 04, Oostende, zijcamera):** de zijcamera (30 m opzij, ±4,6 m boven de trein) hangt in v5 net boven het nieuwe overkappingsdak van het naburige perron. Het dak verbergt daardoor de trein. In v4 was er geen overkapping. Bij Brussel-Zuid (paar 12) treedt dit niet op.
+  - In de achtervolgcamera (paren 17 en 20, Garmisch en København) verbergen de overkappingen van de perrons links en rechts de trein. De daken liggen alleen boven de perrons, maar vanuit 12,6° hoogte vallen ze voor het spoor.
+  - Een poging om de camera onder de dakrand te laten zakken, is niet opgenomen: ze werkte in de test niet aantoonbaar. Workaround in het spel: met het muiswiel inzoomen of de camera draaien.
