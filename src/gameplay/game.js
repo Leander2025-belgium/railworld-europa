@@ -14,6 +14,7 @@ import { ORIGIN, setOrigin } from '../world/origin.js';
 import { TrainView } from '../trains/view.js';
 import { TRAIN_GLASS } from '../trains/builder.js';
 import { StationView } from '../stations/stations.js';
+import { AssetManager } from '../assets/AssetManager.js';
 import { Crowd } from '../passengers/people.js';
 import { StationCrowds } from '../passengers/crowd.js';
 import { Player } from '../passengers/player.js';
@@ -78,6 +79,9 @@ export class Game {
     this.r = new Renderer(this.canvas); this.scene = this.r.scene; this.camera = this.r.camera;
     this.world = new World({ ...this.ctx, season: this.weather.season }, this.r); this.world.snow = this.weather.snowCover > 0.4 ? this.weather.snowCover : 0;
     await this.world.ready; progress(0.35, t('load.world'));
+    // 5.0: assetpipeline (GLB, gecontroleerde licenties). Uit bij profiel 'Zeer laag'; mislukt laden -> procedurele objecten blijven.
+    this.assets = null; if ((gfx().assets ?? 1) > 0) { try { this.assets = await new AssetManager().init(); } catch (e) { console.warn('assets niet geladen:', e.message); this.assets = null; } }
+    this.world.W.assets = this.assets; this.world.assetDensity = gfx().assets ?? 1;
     this.crowd = new Crowd(this.scene, 900); this.crowds = new StationCrowds(this.crowd, this);
     this.player = new Player(); this.precip = new Precip(this.scene, gfx().rainDrops);
     this.headSpot = new THREE.SpotLight(0xfff1d0, 0, 400, 0.33, 0.6, 1.6); this.scene.add(this.headSpot); this.scene.add(this.headSpot.target);
@@ -178,7 +182,7 @@ export class Game {
     else if (this.mode === 'passenger' || this.mode === 'free') { this.setCam('fp'); const st = (this.infra.stationById[cfg.from] || this.infra.stations.find(x => x.passenger && x.layout) || this.infra.stations[0]); this.startStation = st; this.camWorldOverride = this.route.pos(st.s, (st.buildingSide || 1) * 70, 2, {}); this.pendingSpace = () => this.enterStationPlaza(st); }
     else if (this.mode === 'dispatcher') { this.setCam('drone'); const st = this.infra.stationById[cfg.from] || this.infra.stations[Math.floor(this.infra.stations.length / 2)]; this.camWorldOverride = this.route.pos(st.s, 0, 0, {}); this.dispFocus = st.s; }
   }
-  setCam(m) { this.camMode = m; this.cam.yaw = m === 'side' ? Math.PI / 2 : 0; this.cam.pitch = m === 'chase' ? 0.22 : m === 'drone' ? 0.95 : m === 'side' ? 0.08 : m === 'cab' ? (settings.cabPitch ?? -5) * Math.PI / 180 : 0; if (m === 'cab' && this.camera) { this.camera.fov = settings.cabFov || 62; this.camera.updateProjectionMatrix(); } this.cam.dist = 1; this.tsPos = null; this.cinT = 0; if (m === 'free' || m === 'photo') { const p = this.cameraWorld(); this.cam.free = { x: p.x, y: p.y, z: p.z, yaw: 0, pitch: 0 }; } bus.emit('cam', m); }
+  setCam(m) { const prevW = (m === 'free' || m === 'photo') && this.camMode !== 'free' && this.camMode !== 'photo' ? { ...this.cameraWorld() } : null; this.camMode = m; this.cam.yaw = m === 'side' ? Math.PI / 2 : 0; this.cam.pitch = m === 'chase' ? 0.22 : m === 'drone' ? 0.95 : m === 'side' ? 0.08 : m === 'cab' ? (settings.cabPitch ?? -5) * Math.PI / 180 : 0; if (m === 'cab' && this.camera) { this.camera.fov = settings.cabFov || 62; this.camera.updateProjectionMatrix(); } this.cam.dist = 1; this.tsPos = null; this.cinT = 0; if (m === 'free' || m === 'photo') { const p = prevW || this.cam.free || this.cameraWorld(); /* v4-fout: cameraWorld() gaf in vrije modus nog null terug */ this.cam.free = { x: p.x, y: p.y, z: p.z, yaw: 0, pitch: 0 }; } bus.emit('cam', m); }
   cameraWorld() {
     if (this.camWorldOverride && !this.player?.space && this.camMode !== 'free') return this.camWorldOverride;
     if (this.camMode === 'free' || this.camMode === 'photo') return this.cam.free;
@@ -217,6 +221,7 @@ export class Game {
   updateWorld(dt) {
     const cw = this.cameraWorld(); const dir = new THREE.Vector3(); this.camera.getWorldDirection(dir);
     this.world.update(dt, { x: cw.x, z: cw.z }, dir, this.t);
+    if (this.assets) this.assets.update(dt, new THREE.Vector3(cw.x - ORIGIN.x, cw.y, cw.z - ORIGIN.z));
     if (this.traffic) this.world.updateCrossings(this.traffic.trains, dt, this.t);
   }
   // stations rond de camera laden/opruimen
@@ -225,7 +230,7 @@ export class Game {
     const s = this.world.camS;
     for (const st of this.infra.stations) {
       if (!st.passenger) continue; const d = Math.abs(st.s - s); const has = this.stationViews.has(st.id);
-      if (!has && d < 2200) { const sv = new StationView({ route: this.route, infra: this.infra }, st, this.scene); this.stationViews.set(st.id, sv); sv.dispT = 0; }
+      if (!has && d < 2200) { const sv = new StationView({ route: this.route, infra: this.infra, assets: this.assets, terrain: this.world.W.terrain, feat: this.world.W.feat }, st, this.scene); this.stationViews.set(st.id, sv); sv.dispT = 0; }
       else if (has && d > 3200 && !(this.player.space?.sv?.st === st)) { const sv = this.stationViews.get(st.id); this.crowds.clearStation(sv); sv.dispose(); this.stationViews.delete(st.id); }
     }
   }

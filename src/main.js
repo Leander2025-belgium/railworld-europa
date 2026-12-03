@@ -7,7 +7,7 @@ import { UI } from './ui/ui.js';
 import { DispatcherUI } from './ui/dispatcher.js';
 import { Input } from './core/input.js';
 import { loadLang, applyI18n, t } from './core/i18n.js';
-import { settings } from './core/settings.js';
+import { settings, gfx } from './core/settings.js';
 import { SaveStore } from './save/save.js';
 import { audio } from './audio/audio.js';
 import { bus } from './core/util.js';
@@ -46,7 +46,7 @@ class App {
   }
   loop() {
     let last = performance.now(); const g = this.game;
-    const f = (now) => { requestAnimationFrame(f); const dt = Math.min(0.1, (now - last) / 1000); last = now; this.input.pollPad(); this.keys(g); try { g.frame(dt); } catch (e) { console.error(e); } this.ui.hudFrame(dt); this.ui.frameStats(dt); this.input.endFrame(); };
+    const f = (now) => { requestAnimationFrame(f); const cap = gfx().fpsCap; if (cap && now - last < 1000 / cap - 2) return; const dt = Math.min(0.1, (now - last) / 1000); last = now; /* FPS-limiet (Batterijbesparing) */ this.input.pollPad(); this.keys(g); try { g.frame(dt); } catch (e) { console.error(e); } this.ui.hudFrame(dt); this.ui.frameStats(dt); this.input.endFrame(); };
     requestAnimationFrame(f);
   }
   keys(g) {

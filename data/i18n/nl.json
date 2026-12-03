@@ -389,5 +389,8 @@
  "compat.admit": "niet toegelaten in {m}",
  "compat.rack": "geen tandradaandrijving",
  "compat.length": "trein {tr} m langer dan perron {pl} m",
- "compat.noWire": "lijn niet geëlektrificeerd"
+ "compat.noWire": "lijn niet geëlektrificeerd",
+ "prof.battery": "Batterijbesparing",
+ "prof.verylow": "Zeer laag",
+ "prof.photo": "Fotorealistisch"
 }

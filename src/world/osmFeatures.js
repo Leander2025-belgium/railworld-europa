@@ -264,3 +264,12 @@ function addBuilding(W, ch, A, M, P, b, sty, pitch, groundH, c) {
   gEnd(a0, -1); gEnd(a1, 1);
   return true;
 }
+// OSM-stationsgebouwen (building=train_station) binnen r meter van een punt, als lijst van polygonen in wereldcoördinaten (5.0: station engine)
+export function stationFootprints(W, wx, wz, r = 250) {
+  const F = W.feat; if (!F) return []; const T = F.tile, u = F.unit, out = [];
+  for (let i = Math.floor((wx - r) / T); i <= Math.floor((wx + r) / T); i++) for (let j = Math.floor((wz - r) / T); j <= Math.floor((wz + r) / T); j++) {
+    const t = F.tiles[i + ',' + j]; if (!t) continue;
+    for (const b of t.b) { if (b[3] !== 'train_station') continue; const P = []; let cx = 0, cz = 0; for (let k = 0; k < b[0].length; k += 2) { const x = b[0][k] * u, z = b[0][k + 1] * u; P.push([x, z]); cx += x; cz += z; } cx /= P.length; cz /= P.length; if (Math.hypot(cx - wx, cz - wz) < r) out.push({ P, cx, cz }); }
+  }
+  return out;
+}

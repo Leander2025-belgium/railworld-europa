@@ -7,25 +7,69 @@ import { mat, colorMat, emissiveMat } from '../rendering/materials.js';
 import { textTexture, canvasTexture, pbr } from '../rendering/textures.js';
 import { anchor, unanchor } from '../world/origin.js';
 import { mulberry } from '../core/util.js';
+import { stationFootprints } from '../world/osmFeatures.js';
+// loketten en winkels per land (5.0): geen DB-branding meer in België, Nederland, Frankrijk, ...
+const BRAND = { DE: ['DB Reisezentrum', '#ec0016', ['Bäckerei', 'Kiosk']], AT: ['ÖBB Reisezentrum', '#e2002a', ['Bäckerei', 'Trafik']], CH: ['SBB Reisezentrum', '#eb0000', ['Bäckerei', 'Kiosk']], BE: ['NMBS Tickets & Info', '#0069b4', ['Bakkerij', 'Dagbladhandel']], NL: ['NS Service', '#ffc917', ['Bakkerij', 'Kiosk']], FR: ['SNCF Boutique', '#82be00', ['Boulangerie', 'Presse']], LU: ['CFL Guichet', '#0099d8', ['Boulangerie', 'Presse']], DK: ['DSB Billetsalg', '#b41730', ['Bageri', 'Kiosk']] };
 
 const PH = 0.76, UND = -3.2; // perronhoogte, onderdoorgang-vloer
 const STYLE = {
   hamburg: { canopy: 'hall', access: 'over', building: 'hamburg' }, hannover: { canopy: 'big', access: 'under', building: 'hannover' },
   harburg: { canopy: 'historic', access: 'under', building: 'brick' }, lueneburg: { canopy: 'historic', access: 'under', building: 'lueneburg' },
   uelzen: { canopy: 'hundertwasser', access: 'under', building: 'uelzen' }, celle: { canopy: 'modern', access: 'under', building: 'celle' },
-  winsen: { canopy: 'modern', access: 'under', building: 'small' }, halt: { canopy: 'shelter', access: 'under', building: 'none' }
+  winsen: { canopy: 'modern', access: 'under', building: 'small' },
+  city: { canopy: 'big', access: 'under', building: 'station' }, town: { canopy: 'modern', access: 'under', building: 'small' }, halt: { canopy: 'shelter', access: 'under', building: 'none' }
 };
 export class StationView {
   constructor(W, st, scene) {
     this.W = W; this.st = st; this.scene = scene; const R = W.route;
     const p = R.pos(st.s, 0, 0, {}); this.yaw = R.heading(st.s); this.oy = p.y; this.ox = p.x; this.oz = p.z;
     this.group = new THREE.Group(); this.group.rotation.y = this.yaw; this.group.position.y = p.y; scene.add(this.group); anchor(this.group, p.x, p.z);
-    this.style = STYLE[st.style] || STYLE.halt; this.side = st.buildingSide || 1;
+    this.style = STYLE[st.style] || STYLE.halt; this.side = st.buildingSide || 1; this.cc = st.cc || R.countryAt?.(st.s) || 'DE';
+    // echt OSM-stationsgebouw naast het spoor? Dan dat gebruiken en GEEN generiek gebouw erbij (v4: dubbele stations)
+    this.osmHall = null; if (W.feat && this.style.building !== 'none') { for (const f of stationFootprints(W, p.x, p.z, 260)) { const n = R.nearest(f.cx, f.cz, 8); if (!n || Math.abs(n.s - st.s) > st.platLen / 2 + 120) continue; const side = Math.sign(n.lat) || 1; let far = 0, near = Infinity; const q = {}; for (const [x, z] of f.P) { this.toLocal(x, 0, z, q); far = Math.max(far, side * q.z); near = Math.min(near, side * q.z); } if (near > 2) { this.osmHall = { side, near, far, cx: 0 }; this.side = side; break; } } }
     this.floors = []; this.blocks = []; this.nodes = {}; this.inter = []; this.displays = []; this.textures = [];
-    this.B = new Batch();
+    this.B = new Batch(); this.A = W.assets || null; this.slots = new Map(); this.walkers = []; this.animInst = [];
     this.buildPlatforms(); this.buildAccess(); this.buildBuilding(); this.buildFurniture();
     this.B.build(this.group);
     this.group.traverse(o => { if (o.isMesh) { o.receiveShadow = true; } });
+    if (this.A) { this.buildSquare(); this.assetsReady = this.placeAssets(); }
+  }
+  slot(id, x, y, z, yaw = 0, s = 1) { if (!this.slots.has(id)) this.slots.set(id, []); this.slots.get(id).push({ x, y, z, yaw, s }); }
+  // stationsplein en hal (5.0): interieur (wachtzaal, winkel, lounge) en plein (fietsen, bus, fontein, auto's) - alleen met assets
+  buildSquare() {
+    const st = this.st, kind = this.style.building; if (!this.bz || kind === 'none') return; const sd = this.side;
+    if (this.osmHall) return this.buildSquareAt(sd * (this.osmHall.far + 3), -0.7);
+    const depth = kind === 'hamburg' || kind === 'hannover' ? 34 : kind === 'small' ? 12 : 18, len = kind === 'hamburg' ? 120 : kind === 'hannover' ? 140 : kind === 'small' ? 22 : 54, cx = kind === 'hamburg' ? 150 : -14, gy = kind === 'hamburg' ? 7.5 : -0.7;
+    const zIn = this.bz, zOut = this.bz + sd * depth, rnd = mulberry((st.s | 0) + 7);
+    // hal: wachtzaal (stoelen + planten), winkel (koelkasten + kiosk), bij grote stations een lounge
+    const zw = zIn + sd * 2.2; for (let i = 0; i < Math.min(6, Math.floor(len / 8)); i++) this.slot('sheen_chair', cx - len / 2 + 4 + i * 1.3, gy, zw, sd > 0 ? 0 : Math.PI);
+    this.slot('plant', cx - len / 2 + 2, gy, zIn + sd * 1.4, 0); this.slot('plant', cx + len / 2 - 2, gy, zIn + sd * 1.4, 0);
+    if (kind !== 'small') { for (let i = 0; i < 3; i++) this.slot('fridge', cx + len / 2 - 3 - i * 1.6, gy, zOut - sd * 1.2, sd > 0 ? Math.PI : 0); this.slot('kiosk', cx + len / 2 - 10, gy, (zIn + zOut) / 2, 0); }
+    if (st.cat >= 3) { this.slot('velvet_sofa', cx - len / 2 + 12, gy, (zIn + zOut) / 2, Math.PI / 2); this.slot('velvet_sofa', cx - len / 2 + 15, gy, (zIn + zOut) / 2, -Math.PI / 2); this.slot('table_chairs', cx + 4, gy, (zIn + zOut) / 2 - sd * 3, 0); }
+    this.buildSquareAt(zOut, gy, cx, len);
+  }
+  buildSquareAt(zOut, gy, cx = -14, len = 54) {
+    const st = this.st, sd = this.side, rnd = mulberry((st.s | 0) + 11);
+    // plein voor het gebouw (hoogte uit het terrein, zodat niets zweeft of wegzakt)
+    const T = this.W.terrain, q = {}; const ground = (x, z) => { if (!T) return gy; this.toWorld(x, 0, z, q); const h = T.height(q.x, q.z) - this.oy; return Number.isFinite(h) && Math.abs(h - gy) < 1.5 ? h : gy; }; // stationsplein is afgevlakt; alleen kleine terreinverschillen volgen
+    const zq = zOut + sd * 6, put = (id, x, z, yaw = 0) => { if (T) { this.toWorld(x, 0, z, q); const h = T.height(q.x, q.z) - this.oy; if (Number.isFinite(h) && h < gy - 1.5) return; if (T.waterDepth?.(q.x, q.z) > 0.2) return; } this.slot(id, x, ground(x, z), z, yaw); }; // geen objecten boven water of een talud
+    for (let i = 0; i < 4; i++) put('bike_rack', cx - len / 2 + 3 + i * 2.2, zq, 0);
+    put('bus_shelter', cx + len / 2 - 6, zOut + sd * 14, sd > 0 ? Math.PI : 0); put('street_lamp', cx - 6, zq + sd * 4); put('street_lamp', cx + 12, zq + sd * 4); put('bin', cx + 3, zq); put('hydrant', cx - len / 2 - 2, zq);
+    if (st.cat >= 2) { put('fountain', cx, zOut + sd * 16, 0); put('market_stall', cx - 18, zOut + sd * 18, rnd() * 6); }
+    // parking: echte auto's en bestelwagens, kop naar het gebouw
+    const nCars = st.cat >= 3 ? 8 : st.cat >= 2 ? 5 : 2; for (let i = 0; i < nCars; i++) { const x = cx + len / 2 + 6 + i * 3.0, z = zOut + sd * 8; put(rnd() < 0.75 ? 'car_concept' : ['truck_red', 'truck_green', 'truck_yellow', 'truck_purple'][i % 4], x, z, sd > 0 ? Math.PI : 0); }
+    if (rnd() < 0.5) put('milk_truck', cx + len / 2 + 6 + nCars * 3 + 3, zOut + sd * 8, sd > 0 ? Math.PI : 0);
+    if (st.cat >= 2) put('dog', cx + 2, zq + sd * 2, rnd() * 6);
+  }
+  async placeAssets() {
+    const A = this.A, jobs = [];
+    for (const [id, items] of this.slots) if (A.has(id)) jobs.push(A.instanced(id, items, { parent: this.group, shadow: /car|truck|kiosk|shelter|lantern|fridge/.test(id) }).then(l => { if (this.disposed && l) this.group.remove(l); }));
+    // geanimeerde reizigers (skelet + loopanimatie) heen en weer over het perron
+    const nW = Math.min(this.walkers.length * 2, this.st.cat >= 3 ? 6 : 3);
+    for (let i = 0; i < nW && A.has('passenger_walk'); i++) { const w = this.walkers[i % this.walkers.length]; jobs.push(A.animated('passenger_walk').then(inst => { if (this.disposed) { A.release(inst); return; }
+      const o = inst.object; let x = w.x0 + (w.x1 - w.x0) * ((i * 0.37) % 1), dir = i % 2 ? 1 : -1; const sp = 1.15 + (i % 3) * 0.12; o.position.set(x, w.y, w.z + (i % 3 - 1) * 0.6); this.group.add(o); this.animInst.push(inst);
+      inst.tick = (dt) => { x += dir * sp * dt; if (x > w.x1) dir = -1; if (x < w.x0) dir = 1; o.position.x = x; o.rotation.y = dir > 0 ? Math.PI / 2 : -Math.PI / 2; }; inst.mixer.timeScale = sp / 1.2; })); }
+    const r = await Promise.allSettled(jobs); this.assetErrors = r.filter(x => x.status === 'rejected').map(x => String(x.reason?.message || x.reason)); return r.length;
   }
   // ---- hulpfuncties ----
   floor(x0, x1, z0, z1, y, extra = {}) { this.floors.push({ x0: Math.min(x0, x1), x1: Math.max(x0, x1), z0: Math.min(z0, z1), z1: Math.max(z0, z1), y, ...extra }); }
@@ -132,6 +176,7 @@ export class StationView {
   // ---- stationsgebouwen ----
   buildBuilding() {
     const st = this.st, B = this.B, sd = this.side, kind = this.style.building; if (kind === 'none') { this.buildHaltAccess(); return; }
+    if (this.osmHall) { this.node('entrance', -14, -0.7, sd * (this.osmHall.far + 4)); this.node('plaza', -14, -0.7, sd * (this.osmHall.far + 14)); return; } // het echte gebouw staat al in de wereld (OSM-voetafdruk)
     const bz = this.bz; const depth = kind === 'hamburg' || kind === 'hannover' ? 34 : kind === 'small' ? 12 : 18; const len = kind === 'hamburg' ? 120 : kind === 'hannover' ? 140 : kind === 'small' ? 22 : 54;
     const cx = kind === 'hamburg' ? 150 : -14, gy = -0.7; const zIn = bz, zOut = bz + sd * depth; const za = Math.min(zIn, zOut), zb = Math.max(zIn, zOut);
     const hallY = kind === 'hamburg' ? 7.5 : gy; const H = kind === 'hamburg' ? 14 : kind === 'hannover' ? 18 : kind === 'small' ? 7 : 11;
@@ -153,10 +198,10 @@ export class StationView {
     const iz = (za + zb) / 2; const inner = zIn + sd * 3.5, outerZ = zOut - sd * 3.5;
     for (let k = 0; k < 3; k++) this.ticketMachine(cx + 8 + k * 2.2, gy, inner + sd * 0.4, sd > 0 ? 0 : Math.PI);
     this.board(cx, gy + Math.min(H - 2.5, 5.5), outerZ - sd * 0.3, sd > 0 ? Math.PI : 0, kind === 'small' ? 4 : 8);
-    if (kind !== 'small') { const rz = cx - len / 2 + 9; B.box(colorMat(0xec0016, 0.5), rz, gy + 0.55, iz, 6, 1.1, 0.8); this.block(rz - 3, rz + 3, iz - 0.4, iz + 0.4, gy, gy + 1.2); this.sign('DB Reisezentrum', rz, gy + 3.2, iz, sd > 0 ? Math.PI / 2 * 0 : 0, 4.5, 0.6, { bg: '#ec0016' }); this.inter.push({ kind: 'travelcenter', x: rz, y: gy, z: iz + sd * 1.2 }); }
+    if (kind !== 'small') { const rz = cx - len / 2 + 9; B.box(colorMat(parseInt((BRAND[this.cc]?.[1] || '#ec0016').slice(1), 16), 0.5), rz, gy + 0.55, iz, 6, 1.1, 0.8); this.block(rz - 3, rz + 3, iz - 0.4, iz + 0.4, gy, gy + 1.2); this.sign(BRAND[this.cc]?.[0] || BRAND.DE[0], rz, gy + 3.2, iz, sd > 0 ? Math.PI / 2 * 0 : 0, 4.5, 0.6, { bg: BRAND[this.cc]?.[1] || '#ec0016' }); this.inter.push({ kind: 'travelcenter', x: rz, y: gy, z: iz + sd * 1.2 }); }
     const wcx = cx + len / 2 - 6; this.box(colorMat(0xdedad2, 0.8), wcx - 3, wcx + 3, gy, gy + 3, outerZ - sd * 0.1, outerZ - sd * 0.3, true); this.sign('WC', wcx, gy + 3.4, outerZ - sd * 0.4, sd > 0 ? Math.PI : 0, 0.8, 0.5); this.inter.push({ kind: 'wc', x: wcx, y: gy, z: outerZ - sd * 1.2 });
     for (let x = cx - 10; x <= cx + 10; x += 5) { B.box(mat('wood'), x, gy + 0.45, iz - sd * 2, 2.2, 0.08, 0.5); B.box(colorMat(0x444444, 0.5, 0.6), x, gy + 0.22, iz - sd * 2, 0.1, 0.44, 0.4); this.block(x - 1.1, x + 1.1, iz - sd * 2 - 0.25, iz - sd * 2 + 0.25, gy, gy + 0.5); }
-    if (kind !== 'small') { this.shop('Bäckerei', cx - len / 2 + 22, gy, outerZ, sd > 0 ? Math.PI : 0); this.shop('Kiosk', cx + len / 2 - 18, gy, outerZ, sd > 0 ? Math.PI : 0); }
+    if (kind !== 'small') { const sh = (BRAND[this.cc] || BRAND.DE)[2]; this.shop(sh[0], cx - len / 2 + 22, gy, outerZ, sd > 0 ? Math.PI : 0); this.shop(sh[1], cx + len / 2 - 18, gy, outerZ, sd > 0 ? Math.PI : 0); }
     for (const [x, y, z] of [[cx - 12, gy + H - 0.3, iz], [cx + 12, gy + H - 0.3, iz], [cx, gy + H - 0.3, iz]]) B.box(emissiveMat(0xfff4dc, 1.5), x, y, z, 6, 0.08, 1.2);
     this.node('hall', cx, gy, iz); this.node('entrance', cx, gy, zOut + sd * 4); this.node('machines', cx + 10, gy, inner + sd * 1.4); this.node('boardSpot', cx, gy, outerZ - sd * 5);
     this.node('plaza', cx, gy, zOut + sd * 16);
@@ -245,10 +290,16 @@ export class StationView {
         for (let x = -cl / 2 + 10; x < cl / 2; x += 20) B.box(emissiveMat(0xfff4dc, 1.4), x, roofY - 0.14, zc, 4, 0.05, 0.25);
       } else if (style === 'shelter') { B.box(mat('glass'), 10, PH + 1.3, zc, 6, 2.6, 0.05); B.box(colorMat(0x6b7480, 0.5, 0.4), 10, PH + 2.65, zc, 6.4, 0.1, 2.2); this.block(7, 13, zc - 0.05, zc + 0.05, PH, PH + 2.6); }
       // banken, lampen, naamborden, afvalbakken, klokken, infozuil
-      for (let x = -L / 2 + 25; x < L / 2 - 20; x += 32) { if (Math.abs(x + 24) < 9 && this.style.access === 'under') continue; B.box(mat('wood'), x, PH + 0.45, zc, 2.0, 0.08, 0.5); B.box(mat('galv'), x, PH + 0.22, zc, 0.1, 0.44, 0.4); this.block(x - 1, x + 1, zc - 0.3, zc + 0.3, PH, PH + 0.5, 'bench'); }
+      for (let x = -L / 2 + 25; x < L / 2 - 20; x += 32) { if (Math.abs(x + 24) < 9 && this.style.access === 'under') continue; if (this.A) this.slot('bench', x, PH, zc, Math.PI / 2); else { B.box(mat('wood'), x, PH + 0.45, zc, 2.0, 0.08, 0.5); B.box(mat('galv'), x, PH + 0.22, zc, 0.1, 0.44, 0.4); } this.block(x - 1, x + 1, zc - 0.3, zc + 0.3, PH, PH + 0.5, 'bench'); }
       for (let x = -L / 2 + 12; x < L / 2 - 8; x += 28) { if (style === 'hall') break; B.cyl(mat('galv'), x, PH + 2.5, zc + w * 0.3, 0.06, 0.08, 5, 8); B.box(emissiveMat(0xfff0d0, 2.5), x, PH + 5.0, zc + w * 0.3, 0.6, 0.12, 0.3); }
       for (let x = -L / 2 + 18; x < L / 2 - 15; x += 55) { const nameT = textTexture(st.name, { w: 1024, h: 180, bg: '#0a3d91', fg: '#fff', size: 100, border: '#fff', bw: 8 }); this.textures.push(nameT); for (const zz of [zc - w * 0.32, zc + w * 0.32]) { const b = new THREE.Mesh(new THREE.BoxGeometry(3.2, 0.56, 0.06), [mat('dark'), mat('dark'), mat('dark'), mat('dark'), new THREE.MeshStandardMaterial({ map: nameT }), new THREE.MeshStandardMaterial({ map: nameT })]); b.position.set(x + 6, PH + 2.9, zz); this.group.add(b); B.cyl(mat('galv'), x + 4.6, PH + 1.5, zz, 0.05, 0.05, 3, 6); B.cyl(mat('galv'), x + 7.4, PH + 1.5, zz, 0.05, 0.05, 3, 6); } }
-      for (let x = -L / 2 + 40; x < L / 2; x += 70) { B.cyl(colorMat(0x5a5a5a, 0.5, 0.6), x + 3, PH + 0.45, zc - 0.9, 0.22, 0.22, 0.9, 10); }
+      for (let x = -L / 2 + 40; x < L / 2; x += 70) { if (this.A) this.slot('bin_sorting', x + 3, PH, zc - 0.9, Math.PI / 2); else B.cyl(colorMat(0x5a5a5a, 0.5, 0.6), x + 3, PH + 0.45, zc - 0.9, 0.22, 0.22, 0.9, 10); }
+      if (this.A) { // 5.0: echte assets op het perron (instanced + LOD)
+        for (const x of [-L / 2 + 6, L / 2 - 6]) this.slot('planter', x, PH, zc, 0);
+        if (style === 'historic') for (let x = -L / 2 + 30; x < L / 2 - 20; x += 40) this.slot('lantern', x, PH, zc - w * 0.3, 0);
+        if (st.cat >= 2 && w > 6) { this.slot('kiosk', 48, PH, zc, Math.PI / 2); this.slot('drinking_fountain', 60, PH, zc + w * 0.25, 0); }
+        if (st.cat >= 2) this.walkers.push({ z: zc + (this.walkers.length % 2 ? 0.8 : -0.8), x0: -L / 2 + 15, x1: L / 2 - 15, y: PH });
+      }
       this.clock(30, PH + 3.6, zc, Math.PI / 2);
       const pil = new THREE.Mesh(new THREE.CylinderGeometry(0.25, 0.25, 2.4, 12), colorMat(0x0a3d91, 0.5)); pil.position.set(-60, PH + 1.2, zc); this.group.add(pil); this.inter.push({ kind: 'info', x: -60, y: PH, z: zc + 0.6 }); this.block(-60.3, -59.7, zc - 0.3, zc + 0.3, PH, PH + 2.4);
     }
@@ -275,6 +326,6 @@ export class StationView {
   // wereld <-> lokaal
   toLocal(wx, wy, wz, out = {}) { const dx = wx - this.ox, dz = wz - this.oz, c = Math.cos(this.yaw), s = Math.sin(this.yaw); out.x = dx * c - dz * s; out.z = dx * s + dz * c; out.y = wy - this.oy; return out; }
   toWorld(x, y, z, out = {}) { const c = Math.cos(this.yaw), s = Math.sin(this.yaw); out.x = this.ox + x * c + z * s; out.z = this.oz - x * s + z * c; out.y = this.oy + y; return out; }
-  dispose() { unanchor(this.group); this.scene.remove(this.group); this.group.traverse(o => { if (o.isMesh && o.geometry) o.geometry.dispose(); }); for (const t of this.textures) t.dispose(); }
+  dispose() { this.disposed = true; for (const i of this.animInst) this.A?.release(i); unanchor(this.group); this.scene.remove(this.group); this.group.traverse(o => { if (o.isInstancedMesh && o.userData.asset) { o.dispose(); return; } if (o.isMesh && o.geometry && !o.geometry.userData.shared) o.geometry.dispose(); }); for (const t of this.textures) t.dispose(); }
 }
 const fmtHM = (t) => { t = Math.floor(((t % 86400) + 86400) % 86400); return String(Math.floor(t / 3600)).padStart(2, '0') + ':' + String(Math.floor(t / 60) % 60).padStart(2, '0'); };

@@ -389,5 +389,8 @@
  "compat.admit": "not authorised in {m}",
  "compat.rack": "no rack drive",
  "compat.length": "train {tr} m longer than platform {pl} m",
- "compat.noWire": "line not electrified"
+ "compat.noWire": "line not electrified",
+ "prof.battery": "Battery saver",
+ "prof.verylow": "Very low",
+ "prof.photo": "Photorealistic"
 }

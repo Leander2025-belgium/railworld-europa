@@ -8,7 +8,7 @@
 import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path'; import os from 'node:os'; import zlib from 'node:zlib';
 import { spawn } from 'node:child_process'; import { fileURLToPath } from 'node:url';
 export const ROOT = path.dirname(fileURLToPath(import.meta.url));
-const T = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.mjs': 'text/javascript', '.json': 'application/json', '.css': 'text/css', '.png': 'image/png', '.svg': 'image/svg+xml', '.wasm': 'application/wasm', '.md': 'text/plain; charset=utf-8' };
+const T = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.mjs': 'text/javascript', '.json': 'application/json', '.css': 'text/css', '.png': 'image/png', '.svg': 'image/svg+xml', '.wasm': 'application/wasm', '.glb': 'model/gltf-binary', '.webp': 'image/webp', '.md': 'text/plain; charset=utf-8' };
 const stats = { started: Date.now(), requests: 0, bytes: 0, errors: 0, notFound: 0 };
 const jobs = []; const MAX_JOBS = 50;
 const readJSON = p => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, p))); } catch { return null; } };
@@ -59,7 +59,7 @@ export async function handle(req, res) {
     if (p === '/control' || p === '/control/') p = '/tools/control/index.html';
     if (p.endsWith('/')) p += 'index.html';
     const f = path.normalize(path.join(ROOT, p)); if (!f.startsWith(ROOT + path.sep)) return send(req, res, 403, 'verboden', 'text/plain');
-    if (/[\\/]\.(git|env)/.test(f) || /[\\/]tools[\\/]cache[\\/]/.test(f)) return send(req, res, 403, 'verboden', 'text/plain');
+    if (/[\\/]\.(git|env)/.test(f) || /[\\/]tools[\\/](cache|assets[\\/](cache|node_modules))[\\/]/.test(f)) return send(req, res, 403, 'verboden', 'text/plain');
     let data; try { data = await fs.promises.readFile(f); } catch { stats.notFound++; return send(req, res, 404, 'niet gevonden', 'text/plain'); }
     return send(req, res, 200, data, T[path.extname(f)] || 'application/octet-stream');
   } catch (e) { stats.errors++; console.error(e); try { send(req, res, 500, { error: 'interne fout' }); } catch { } }

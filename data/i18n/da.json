@@ -389,5 +389,8 @@
  "compat.admit": "ikke godkendt i {m}",
  "compat.rack": "intet tandhjulsdrev",
  "compat.length": "tog {tr} m længere end perron {pl} m",
- "compat.noWire": "strækning ikke elektrificeret"
+ "compat.noWire": "strækning ikke elektrificeret",
+ "prof.battery": "Batterisparer",
+ "prof.verylow": "Meget lav",
+ "prof.photo": "Fotorealistisk"
 }

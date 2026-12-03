@@ -9,6 +9,7 @@ import { buildBuildings } from './buildings.js';
 import { loadLandCover, LandCover } from './landcover.js';
 import { buildOsmChunk, landTexture, landMaterial } from './osmFeatures.js';
 import { gfx } from '../core/settings.js';
+import { scatterChunkAssets } from '../assets/scatter.js';
 import { getSet } from '../rendering/textures.js';
 import { clamp, lowerBound } from '../core/util.js';
 
@@ -143,7 +144,7 @@ export class World {
       }
       case 1: ch.dyn = { signals: [], crossings: [], turbines: [], yardTracks: [], disposables: [] }; buildTrackChunk(W, ch, ch.group, ch.dyn); break;
       case 2: buildScenery(W, ch, ch.group, ch.dyn); break;
-      case 3: buildVegetation(W, ch, ch.group, { renderer: this.r.renderer, season: this.season, snow: this.snow, density: g.trees, grass: ch.lod === 0 ? g.grass : 0, blocked: (x, z, s, l, gr) => this.blocked(x, z, s, l, gr) }); break;
+      case 3: buildVegetation(W, ch, ch.group, { renderer: this.r.renderer, season: this.season, snow: this.snow, density: g.trees, grass: ch.lod === 0 ? g.grass : 0, blocked: (x, z, s, l, gr) => this.blocked(x, z, s, l, gr) }); scatterChunkAssets(W, ch, (x, z, s, l, gr) => this.blocked(x, z, s, l, gr), this.assetDensity ?? 1); break;
       case 4: if (W.feat) { ch.osm = buildOsmChunk(W, ch, ch.group, ch.dyn, { density: Math.min(1, g.buildings * 1.6 + 0.2), blocked: (P, c, cls) => this.osmBlocked(P, c, cls) }); if (!ch.osm.buildings && !W.lc.has(ch.group ? ch.bx : 0, ch.bz)) buildBuildings(W, ch, ch.group, { density: g.buildings, snow: this.snow, blocked: (x, z, s, l) => this.blocked(x, z, s, l) }); }
         else buildBuildings(W, ch, ch.group, { density: g.buildings, snow: this.snow, blocked: (x, z, s, l) => this.blocked(x, z, s, l) }); break;
       case 5: ch.ready = true; this.stats.built++; if (this.onChunkReady) this.onChunkReady(ch); ch.pos = ch.pos; return true;
@@ -158,7 +159,7 @@ export class World {
     if (!this.post(msg)) this.failPending(id, 'post');
   }
   disposeChunk(ch) {
-    ch.dead = true; if (ch.group) { unanchor(ch.group); this.scene.remove(ch.group); ch.group.traverse(o => { if (o.isMesh || o.isInstancedMesh) { if (o.geometry && !o.geometry.userData.shared) o.geometry.dispose(); if (o.material && o.material.userData && o.material.userData.chunkOwned) { o.material.userData.lt?.tex.dispose(); o.material.dispose(); } } }); }
+    ch.dead = true; if (ch.anim) for (const i of ch.anim) this.W.assets?.release(i); if (ch.group) { unanchor(ch.group); this.scene.remove(ch.group); ch.group.traverse(o => { if (o.isInstancedMesh && o.userData.asset) { o.dispose(); return; } if (o.isMesh || o.isInstancedMesh) { if (o.geometry && !o.geometry.userData.shared) o.geometry.dispose(); if (o.material && o.material.userData && o.material.userData.chunkOwned) { o.material.userData.lt?.tex.dispose(); o.material.dispose(); } } }); }
     if (ch.dyn) for (const d of ch.dyn.disposables) d.dispose?.();
     this.chunks.delete(ch.i); this.stats.disposed++; if (this.onChunkDispose) this.onChunkDispose(ch);
   }
