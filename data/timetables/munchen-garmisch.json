@@ -1,0 +1,139 @@
+{
+ "routeId": "munchen-garmisch",
+ "note": "Gegenereerde dienstregeling naar het patroon van het werkelijke aanbod (geen officiële dienstregeling).",
+ "lines": [
+  {
+   "id": "RB",
+   "product": "RB",
+   "label": "RB 6",
+   "trains": [
+    "talent2"
+   ],
+   "every": 60,
+   "dwell": 40,
+   "freight": false,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "05:20",
+     "last": "23:20",
+     "stops": [
+      "munchen-hbf",
+      "hirschgarten",
+      "munchen-pasing",
+      "lochham",
+      "planegg",
+      "gauting",
+      "starnberg",
+      "possenhofen",
+      "tutzing",
+      "weilheim-oberbayern",
+      "huglfing",
+      "uffing-am-staffelsee",
+      "murnau",
+      "ohlstadt",
+      "eschenlohe",
+      "oberau",
+      "farchant",
+      "garmisch-partenkirchen"
+     ],
+     "origin": "München Hbf",
+     "dest": "Garmisch-Partenkirchen",
+     "num": 59501
+    },
+    {
+     "dir": -1,
+     "first": "05:20",
+     "last": "23:20",
+     "stops": [
+      "garmisch-partenkirchen",
+      "farchant",
+      "oberau",
+      "eschenlohe",
+      "ohlstadt",
+      "murnau",
+      "uffing-am-staffelsee",
+      "huglfing",
+      "weilheim-oberbayern",
+      "tutzing",
+      "possenhofen",
+      "starnberg",
+      "gauting",
+      "planegg",
+      "lochham",
+      "munchen-pasing",
+      "hirschgarten",
+      "munchen-hbf"
+     ],
+     "origin": "Garmisch-Partenkirchen",
+     "dest": "München Hbf",
+     "num": 59502
+    }
+   ]
+  },
+  {
+   "id": "EC",
+   "product": "EC",
+   "label": "EC/RE",
+   "trains": [
+    "ec",
+    "br218"
+   ],
+   "every": 120,
+   "dwell": 60,
+   "freight": false,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "07:32",
+     "last": "19:32",
+     "stops": [
+      "munchen-hbf",
+      "munchen-pasing",
+      "planegg",
+      "gauting",
+      "starnberg",
+      "tutzing",
+      "weilheim-oberbayern",
+      "huglfing",
+      "uffing-am-staffelsee",
+      "murnau",
+      "ohlstadt",
+      "eschenlohe",
+      "oberau",
+      "farchant",
+      "garmisch-partenkirchen"
+     ],
+     "origin": "München Hbf",
+     "dest": "Garmisch-Partenkirchen",
+     "num": 3501
+    },
+    {
+     "dir": -1,
+     "first": "07:32",
+     "last": "19:32",
+     "stops": [
+      "garmisch-partenkirchen",
+      "farchant",
+      "oberau",
+      "eschenlohe",
+      "ohlstadt",
+      "murnau",
+      "uffing-am-staffelsee",
+      "huglfing",
+      "weilheim-oberbayern",
+      "tutzing",
+      "starnberg",
+      "gauting",
+      "planegg",
+      "munchen-pasing",
+      "munchen-hbf"
+     ],
+     "origin": "Garmisch-Partenkirchen",
+     "dest": "München Hbf",
+     "num": 3502
+    }
+   ]
+  }
+ ]
+}

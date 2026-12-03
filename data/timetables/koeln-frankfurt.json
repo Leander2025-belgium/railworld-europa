@@ -1,0 +1,93 @@
+{
+ "routeId": "koeln-frankfurt",
+ "note": "Gegenereerde dienstregeling naar het patroon van het werkelijke aanbod (geen officiële dienstregeling).",
+ "lines": [
+  {
+   "id": "ICE",
+   "product": "ICE",
+   "label": "ICE",
+   "trains": [
+    "ice3",
+    "ice408"
+   ],
+   "every": 30,
+   "dwell": 120,
+   "freight": false,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "05:42",
+     "last": "22:12",
+     "stops": [
+      "koln-hbf",
+      "siegburg-bonn",
+      "montabaur",
+      "limburg-sud",
+      "frankfurt-flughafen-fernbf",
+      "frankfurt-am-main-stadion",
+      "frankfurt-main-hbf"
+     ],
+     "origin": "Köln Hbf",
+     "dest": "München Hbf",
+     "num": 101
+    },
+    {
+     "dir": -1,
+     "first": "05:42",
+     "last": "22:12",
+     "stops": [
+      "frankfurt-main-hbf",
+      "frankfurt-am-main-stadion",
+      "frankfurt-flughafen-fernbf",
+      "limburg-sud",
+      "montabaur",
+      "siegburg-bonn",
+      "koln-hbf"
+     ],
+     "origin": "München Hbf",
+     "dest": "Köln Hbf",
+     "num": 102
+    }
+   ]
+  },
+  {
+   "id": "ICEB",
+   "product": "ICE",
+   "label": "ICE Brussel",
+   "trains": [
+    "ice406"
+   ],
+   "every": 120,
+   "dwell": 120,
+   "freight": false,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "07:05",
+     "last": "19:05",
+     "stops": [
+      "koln-hbf",
+      "frankfurt-flughafen-fernbf",
+      "frankfurt-main-hbf"
+     ],
+     "origin": "Brussel-Zuid",
+     "dest": "Frankfurt (Main) Hbf",
+     "num": 11
+    },
+    {
+     "dir": -1,
+     "first": "07:05",
+     "last": "19:05",
+     "stops": [
+      "frankfurt-main-hbf",
+      "frankfurt-flughafen-fernbf",
+      "koln-hbf"
+     ],
+     "origin": "Frankfurt (Main) Hbf",
+     "dest": "Brussel-Zuid",
+     "num": 12
+    }
+   ]
+  }
+ ]
+}

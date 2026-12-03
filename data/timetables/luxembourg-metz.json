@@ -1,0 +1,60 @@
+{
+ "routeId": "luxembourg-metz",
+ "note": "Gegenereerde dienstregeling naar het patroon van het werkelijke aanbod (geen officiële dienstregeling).",
+ "lines": [
+  {
+   "id": "TER",
+   "product": "TER",
+   "label": "TER Grand Est",
+   "trains": [
+    "cfl_coradia",
+    "cfl_kiss"
+   ],
+   "every": 30,
+   "dwell": 45,
+   "freight": false,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "05:35",
+     "last": "22:35",
+     "stops": [
+      "luxembourg",
+      "berchem",
+      "bettembourg",
+      "hettange-grande",
+      "thionville",
+      "uckange",
+      "hagondange",
+      "walygator-parc",
+      "woippy",
+      "metz"
+     ],
+     "origin": "Luxembourg",
+     "dest": "Metz",
+     "num": 88701
+    },
+    {
+     "dir": -1,
+     "first": "05:35",
+     "last": "22:35",
+     "stops": [
+      "metz",
+      "woippy",
+      "walygator-parc",
+      "hagondange",
+      "uckange",
+      "thionville",
+      "hettange-grande",
+      "bettembourg",
+      "berchem",
+      "luxembourg"
+     ],
+     "origin": "Metz",
+     "dest": "Luxembourg",
+     "num": 88702
+    }
+   ]
+  }
+ ]
+}

@@ -252,7 +252,7 @@ export class Game {
     this.r.setAtmosphere(sun, atm, this.time);
     // tunnel: daglicht en omgevingslicht dimmen naar diepte in de tunnel (route.tunnelDepth 0..1)
     const td = this.route.tunnelDepth ? this.route.tunnelDepth(this.world.camS) : 0; this.tunnelF = td;
-    if (td > 0) { const k = 1 - td * 0.96; this.r.sun.intensity *= k; this.r.hemi.intensity = this.r.hemi.intensity * k + td * 0.08; this.r.scene.fog.far = Math.max(250, this.r.scene.fog.far * (1 - td * 0.9)); }
+    if (td > 0) { const k = 1 - td * 0.96; this.r.sun.intensity *= k; this.r.hemi.intensity = this.r.hemi.intensity * k + td * 0.08; this.r.scene.fog.far = Math.max(250, this.r.scene.fog.far * (1 - td * 0.9)); this.r.scene.fog.near = Math.min(this.r.scene.fog.near, this.r.scene.fog.far * 0.3); } // v4-fout: near > far maakte alles mistig in/bij tunnels
     const camW = this.cameraWorld(); this.r.followSun(new THREE.Vector3(camW.x - ORIGIN.x, camW.y, camW.z - ORIGIN.z));
     this.r.updateEnv(); if (this.r.scene.environment) this.r.scene.environmentIntensity = 1 - (this.tunnelF || 0) * 0.9; const night = Math.max(this.r.nightF, this.tunnelF || 0);
     setNightWindows(Math.max(0, night * 1.3 - 0.1) + (atm.darkness > 0.4 ? 0.3 : 0)); TRAIN_GLASS.emissiveIntensity = night * 0.5 + atm.darkness * 0.2;

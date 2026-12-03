@@ -73,7 +73,21 @@
   "tee_a": 26.4,
   "tee_r": 26.4,
   "nwagen": 26.4,
-  "wag_cover": 16
+  "wag_cover": 16,
+  "tgvpc": 22.15,
+  "tgvpcR": 22.15,
+  "tgvdd": 18.7,
+  "tgvdd1": 18.7,
+  "tgvddb": 18.7,
+  "tgvr": 18.7,
+  "tgvr1": 18.7,
+  "tgvrb": 18.7,
+  "m7ctrl": 26.5,
+  "m7ctrlR": 26.5,
+  "m7": 26.5,
+  "m7a": 26.5,
+  "hle18": 19.1,
+  "hle18R": 19.1
  },
  "trains": [
   {
@@ -137,7 +151,19 @@
    },
    "desc": "Eerste ICE-generatie (1991): twee motorwagens met twaalf rijtuigen en een Bordrestaurant met verhoogd dak.",
    "lengthM": 343,
-   "country": "DE"
+   "country": "DE",
+   "volts": [
+    "15kV"
+   ],
+   "protect": [
+    "PZB",
+    "LZB"
+   ],
+   "admit": [
+    "DE",
+    "CH",
+    "AT"
+   ]
   },
   {
    "id": "ice2",
@@ -194,7 +220,17 @@
    },
    "desc": "Halve ICE-1-trein met één motorwagen en een stuurstandrijtuig.",
    "lengthM": 212,
-   "country": "DE"
+   "country": "DE",
+   "volts": [
+    "15kV"
+   ],
+   "protect": [
+    "PZB",
+    "LZB"
+   ],
+   "admit": [
+    "DE"
+   ]
   },
   {
    "id": "ice3",
@@ -251,7 +287,18 @@
    },
    "desc": "Elektrisch treinstel met gespreide aandrijving, 300 km/h. Wervelstroomrem en een lounge achter de cabine.",
    "lengthM": 206.5,
-   "country": "DE"
+   "country": "DE",
+   "volts": [
+    "15kV"
+   ],
+   "protect": [
+    "PZB",
+    "LZB",
+    "ETCS"
+   ],
+   "admit": [
+    "DE"
+   ]
   },
   {
    "id": "ice406",
@@ -310,7 +357,27 @@
    },
    "desc": "Meersysteemversie voor Nederland, België en Frankrijk – vier pantografen op het dak.",
    "lengthM": 206.5,
-   "country": "DE"
+   "country": "DE",
+   "volts": [
+    "15kV",
+    "25kV",
+    "1.5kV",
+    "3kV"
+   ],
+   "protect": [
+    "PZB",
+    "LZB",
+    "TBL1+",
+    "ATB",
+    "KVB",
+    "ETCS"
+   ],
+   "admit": [
+    "DE",
+    "BE",
+    "NL",
+    "FR"
+   ]
   },
   {
    "id": "ice408",
@@ -369,7 +436,21 @@
    },
    "desc": "Nieuwste ICE 3-generatie (Velaro MS) met ETCS, fietsplaatsen en frequentiedoorlatende ramen.",
    "lengthM": 206.5,
-   "country": "DE"
+   "country": "DE",
+   "volts": [
+    "15kV",
+    "25kV"
+   ],
+   "protect": [
+    "PZB",
+    "LZB",
+    "ETCS"
+   ],
+   "admit": [
+    "DE",
+    "AT",
+    "NL"
+   ]
   },
   {
    "id": "ice411",
@@ -426,7 +507,19 @@
    },
    "desc": "Kantelbaktrein voor bochtige trajecten, 230 km/h.",
    "lengthM": 189.7,
-   "country": "DE"
+   "country": "DE",
+   "volts": [
+    "15kV"
+   ],
+   "protect": [
+    "PZB",
+    "LZB",
+    "ETCS"
+   ],
+   "admit": [
+    "DE",
+    "AT"
+   ]
   },
   {
    "id": "ice4",
@@ -488,7 +581,20 @@
    },
    "desc": "Ruggengraat van het ICE-net: 12 rijtuigen, 918 zitplaatsen, Bordrestaurant en acht fietsplaatsen.",
    "lengthM": 355.5,
-   "country": "DE"
+   "country": "DE",
+   "volts": [
+    "15kV"
+   ],
+   "protect": [
+    "PZB",
+    "LZB",
+    "ETCS"
+   ],
+   "admit": [
+    "DE",
+    "AT",
+    "CH"
+   ]
   },
   {
    "id": "ic101",
@@ -660,7 +766,10 @@
    },
    "desc": "Dubbeldeks treinstel van Stadler, 200 km/h, met Intercity-interieur.",
    "lengthM": 160.7,
-   "country": "DE"
+   "country": "DE",
+   "admit": [
+    "DE"
+   ]
   },
   {
    "id": "ec",
@@ -721,7 +830,23 @@
    },
    "desc": "Internationale EuroCity met Siemens Vectron.",
    "lengthM": 210.1,
-   "country": "DE"
+   "country": "DE",
+   "volts": [
+    "15kV",
+    "25kV"
+   ],
+   "protect": [
+    "PZB",
+    "LZB",
+    "ATC",
+    "ETCS"
+   ],
+   "admit": [
+    "DE",
+    "AT",
+    "CH",
+    "DK"
+   ]
   },
   {
    "id": "nightjet",
@@ -781,7 +906,27 @@
    },
    "desc": "Nachttrein met slaaprijtuigen, ligrijtuigen en zitrijtuigen.",
    "lengthM": 210.4,
-   "country": "DE"
+   "country": "DE",
+   "volts": [
+    "15kV",
+    "25kV",
+    "3kV",
+    "1.5kV"
+   ],
+   "protect": [
+    "PZB",
+    "LZB",
+    "TBL1+",
+    "ATB",
+    "ETCS"
+   ],
+   "admit": [
+    "AT",
+    "DE",
+    "CH",
+    "BE",
+    "NL"
+   ]
   },
   {
    "id": "re146",
@@ -838,7 +983,17 @@
    },
    "desc": "Rode regionale trein: Traxx-locomotief met dubbeldeksrijtuigen.",
    "lengthM": 157.9,
-   "country": "DE"
+   "country": "DE",
+   "volts": [
+    "15kV"
+   ],
+   "protect": [
+    "PZB",
+    "LZB"
+   ],
+   "admit": [
+    "DE"
+   ]
   },
   {
    "id": "desirohc",
@@ -993,7 +1148,10 @@
    },
    "desc": "Snel optrekkend Stadler-treinstel met Jakobs-draaistellen.",
    "lengthM": 77.5,
-   "country": "DE"
+   "country": "DE",
+   "admit": [
+    "DE"
+   ]
   },
   {
    "id": "coradia",
@@ -1430,7 +1588,24 @@
    },
    "desc": "Zware goederentrein (~1400 t, G-rem): lange remwegen en langzaam optrekken.",
    "lengthM": 345.8,
-   "country": "DE"
+   "country": "DE",
+   "volts": [
+    "15kV",
+    "25kV"
+   ],
+   "protect": [
+    "PZB",
+    "LZB",
+    "ATC",
+    "ETCS"
+   ],
+   "admit": [
+    "DE",
+    "AT",
+    "CH",
+    "DK",
+    "LU"
+   ]
   },
   {
    "id": "br187",
@@ -1572,7 +1747,27 @@
    },
    "desc": "Zware goederentrein (~1400 t, G-rem): lange remwegen en langzaam optrekken.",
    "lengthM": 332.2,
-   "country": "DE"
+   "country": "DE",
+   "volts": [
+    "15kV",
+    "25kV",
+    "3kV",
+    "1.5kV"
+   ],
+   "protect": [
+    "PZB",
+    "LZB",
+    "ATB",
+    "TBL1+",
+    "ETCS"
+   ],
+   "admit": [
+    "DE",
+    "AT",
+    "NL",
+    "BE",
+    "CH"
+   ]
   },
   {
    "id": "br189",
@@ -1643,7 +1838,25 @@
    },
    "desc": "Zware goederentrein (~1400 t, G-rem): lange remwegen en langzaam optrekken.",
    "lengthM": 318.4,
-   "country": "DE"
+   "country": "DE",
+   "volts": [
+    "15kV",
+    "25kV",
+    "3kV",
+    "1.5kV"
+   ],
+   "protect": [
+    "PZB",
+    "LZB",
+    "ATB",
+    "TBL1+",
+    "ETCS"
+   ],
+   "admit": [
+    "DE",
+    "NL",
+    "BE"
+   ]
   },
   {
    "id": "br01",
@@ -1883,7 +2096,15 @@
     "TBL1+",
     "ETCS"
    ],
-   "v3": true
+   "v3": true,
+   "volts": [
+    "3kV",
+    "25kV"
+   ],
+   "admit": [
+    "BE",
+    "LU"
+   ]
   },
   {
    "id": "nmbs_m7",
@@ -1892,7 +2113,7 @@
    "cat": "regional",
    "built": 2018,
    "family": "loco",
-   "loco": "br146",
+   "loco": "hle18",
    "traction": "electric",
    "lzb": false,
    "cab": "loco",
@@ -1901,20 +2122,16 @@
     "body": "#f2f3f5",
     "stripe": "#0a3b8c",
     "window": "#141b24",
-    "loco": "#f2f3f5",
-    "locoAccent": "#0a3b8c",
+    "loco": "#0a3b8c",
+    "locoAccent": "#f6c400",
     "front": "#f6c400"
    },
    "formation": [
-    "taurus",
-    "dosto",
-    "dosto",
-    "dosto",
-    "dosto_ctrlR"
+    "m7ctrl", "m7", "m7", "m7", "m7a", "hle18R"
    ],
-   "seats": 560,
+   "seats": 640,
    "phys": {
-    "massT": 360,
+    "massT": 400,
     "powerKW": 5000,
     "tractiveKN": 300,
     "vmax": 200,
@@ -1939,14 +2156,18 @@
     "auxKW": 180,
     "wsp": true
    },
-   "desc": "Nieuwste dubbeldeksrijtuigen van de NMBS met stuurstand.",
-   "lengthM": 131.5,
+   "desc": "NMBS M7-dubbeldeksrijtuigen (CAF/Alstom) met HLE 18 en Bxd-stuurstandrijtuig; gele kop, blauwe band.",
+   "lengthM": 151.6,
    "country": "BE",
    "protect": [
     "TBL1+",
     "ETCS"
    ],
-   "v3": true
+   "v3": true,
+   "volts": [
+    "3kV",
+    "25kV"
+   ]
   },
   {
    "id": "nmbs_i11",
@@ -2011,7 +2232,15 @@
     "TBL1+",
     "ETCS"
    ],
-   "v3": true
+   "v3": true,
+   "volts": [
+    "3kV",
+    "25kV"
+   ],
+   "admit": [
+    "BE",
+    "LU"
+   ]
   },
   {
    "id": "nmbs_am08",
@@ -2068,7 +2297,11 @@
     "TBL1+",
     "ETCS"
    ],
-   "v3": true
+   "v3": true,
+   "volts": [
+    "3kV",
+    "25kV"
+   ]
   },
   {
    "id": "nmbs_am96",
@@ -2122,9 +2355,19 @@
    "lengthM": 58.7,
    "country": "BE",
    "protect": [
-    "TBL1+"
+    "TBL1+",
+    "KVB",
+    "ETCS"
    ],
-   "v3": true
+   "v3": true,
+   "volts": [
+    "3kV",
+    "25kV"
+   ],
+   "admit": [
+    "BE",
+    "FR"
+   ]
   },
   {
    "id": "nmbs_am80",
@@ -2179,7 +2422,10 @@
    "protect": [
     "TBL1+"
    ],
-   "v3": true
+   "v3": true,
+   "volts": [
+    "3kV"
+   ]
   },
   {
    "id": "lineas_hle13",
@@ -2247,9 +2493,19 @@
    "lengthM": 241.5,
    "country": "BE",
    "protect": [
-    "TBL1+"
+    "TBL1+",
+    "Memor",
+    "ETCS"
    ],
-   "v3": true
+   "v3": true,
+   "volts": [
+    "3kV",
+    "25kV"
+   ],
+   "admit": [
+    "BE",
+    "LU"
+   ]
   },
   {
    "id": "ns_icng",
@@ -2306,10 +2562,20 @@
    "lengthM": 113,
    "country": "NL",
    "protect": [
-    "ATB-EG",
+    "ATB",
+    "TBL1+",
     "ETCS"
    ],
-   "v3": true
+   "v3": true,
+   "volts": [
+    "1.5kV",
+    "3kV",
+    "25kV"
+   ],
+   "admit": [
+    "NL",
+    "BE"
+   ]
   },
   {
    "id": "ns_virm",
@@ -2368,9 +2634,12 @@
    "lengthM": 161.6,
    "country": "NL",
    "protect": [
-    "ATB-EG"
+    "ATB"
    ],
-   "v3": true
+   "v3": true,
+   "volts": [
+    "1.5kV"
+   ]
   },
   {
    "id": "ns_icm",
@@ -2427,9 +2696,12 @@
    "lengthM": 110.2,
    "country": "NL",
    "protect": [
-    "ATB-EG"
+    "ATB"
    ],
-   "v3": true
+   "v3": true,
+   "volts": [
+    "1.5kV"
+   ]
   },
   {
    "id": "ns_sng",
@@ -2484,9 +2756,12 @@
    "lengthM": 94.4,
    "country": "NL",
    "protect": [
-    "ATB-EG"
+    "ATB"
    ],
-   "v3": true
+   "v3": true,
+   "volts": [
+    "1.5kV"
+   ]
   },
   {
    "id": "ns_slt",
@@ -2542,9 +2817,12 @@
    "lengthM": 72.6,
    "country": "NL",
    "protect": [
-    "ATB-EG"
+    "ATB"
    ],
-   "v3": true
+   "v3": true,
+   "volts": [
+    "1.5kV"
+   ]
   },
   {
    "id": "cfl_kiss",
@@ -2600,9 +2878,19 @@
    "lengthM": 81.5,
    "country": "LU",
    "protect": [
-    "ETCS"
+    "ETCS",
+    "Memor",
+    "PZB"
    ],
-   "v3": true
+   "v3": true,
+   "volts": [
+    "25kV",
+    "15kV"
+   ],
+   "admit": [
+    "LU",
+    "DE"
+   ]
   },
   {
    "id": "cfl_coradia",
@@ -2655,9 +2943,21 @@
    "lengthM": 58.7,
    "country": "LU",
    "protect": [
-    "ETCS"
+    "ETCS",
+    "Memor",
+    "TBL1+",
+    "KVB"
    ],
-   "v3": true
+   "v3": true,
+   "volts": [
+    "25kV",
+    "3kV"
+   ],
+   "admit": [
+    "LU",
+    "BE",
+    "FR"
+   ]
   },
   {
    "id": "dsb_ic3",
@@ -2711,10 +3011,15 @@
    "lengthM": 58.7,
    "country": "DK",
    "protect": [
-    "ATC-DK",
+    "ATC",
+    "PZB",
     "ETCS"
    ],
-   "v3": true
+   "v3": true,
+   "admit": [
+    "DK",
+    "DE"
+   ]
   },
   {
    "id": "dsb_ir4",
@@ -2769,10 +3074,13 @@
    "lengthM": 76.8,
    "country": "DK",
    "protect": [
-    "ATC-DK",
+    "ATC",
     "ETCS"
    ],
-   "v3": true
+   "v3": true,
+   "volts": [
+    "25kV"
+   ]
   },
   {
    "id": "dsb_vectron",
@@ -2833,10 +3141,20 @@
    "lengthM": 158.9,
    "country": "DK",
    "protect": [
-    "ATC-DK",
+    "PZB",
+    "LZB",
+    "ATC",
     "ETCS"
    ],
-   "v3": true
+   "v3": true,
+   "volts": [
+    "15kV",
+    "25kV"
+   ],
+   "admit": [
+    "DK",
+    "DE"
+   ]
   },
   {
    "id": "obb_railjet",
@@ -2903,7 +3221,16 @@
     "LZB",
     "ETCS"
    ],
-   "v3": true
+   "v3": true,
+   "volts": [
+    "15kV",
+    "25kV"
+   ],
+   "admit": [
+    "AT",
+    "DE",
+    "CH"
+   ]
   },
   {
    "id": "obb_cityjet",
@@ -2957,9 +3284,14 @@
    "lengthM": 81.1,
    "country": "AT",
    "protect": [
-    "PZB"
+    "PZB",
+    "ETCS"
    ],
-   "v3": true
+   "v3": true,
+   "volts": [
+    "15kV",
+    "25kV"
+   ]
   },
   {
    "id": "obb_talent",
@@ -3015,7 +3347,10 @@
    "protect": [
     "PZB"
    ],
-   "v3": true
+   "v3": true,
+   "volts": [
+    "15kV"
+   ]
   },
   {
    "id": "rhb_allegra",
@@ -3228,6 +3563,517 @@
     "ZSI 127"
    ],
    "v3": true
+  },
+  {
+   "id": "tgv_duplex",
+   "name": "TGV Duplex (Euroduplex)",
+   "model": "TGV 2N2 (Alstom)",
+   "cat": "hst",
+   "built": 2011,
+   "family": "tgv",
+   "traction": "electric",
+   "lzb": false,
+   "cab": "tgv",
+   "sound": "ice3",
+   "livery": {
+    "body": "#e9eaee",
+    "stripe": "#5b2a86",
+    "window": "#141b24",
+    "loco": "#e9eaee",
+    "front": "#3c3f46"
+   },
+   "formation": [
+    "tgvpc",
+    "tgvdd1",
+    "tgvdd1",
+    "tgvdd1",
+    "tgvddb",
+    "tgvdd",
+    "tgvdd",
+    "tgvdd",
+    "tgvdd",
+    "tgvpcR"
+   ],
+   "seats": 509,
+   "phys": {
+    "massT": 380,
+    "powerKW": 9280,
+    "tractiveKN": 220,
+    "vmax": 320,
+    "davis": [
+     3.2,
+     0.028,
+     0.00055
+    ],
+    "serviceDecel": 0.9,
+    "pnDecel": 0.85,
+    "emDecel": 1.2,
+    "brakeSystem": "ep",
+    "edKN": 220,
+    "edKW": 9280,
+    "adhesionRatio": 0.25,
+    "antiSlip": true,
+    "mgBrake": false,
+    "regen": true,
+    "rotFactor": 1.05,
+    "tracTau": 0.8,
+    "payloadT": 40,
+    "auxKW": 250,
+    "wsp": true
+   },
+   "desc": "Dubbeldeks-TGV op Jacobs-draaistellen, 320 km/h. Twee motorwagens, acht gelede dubbeldeksrijtuigen.",
+   "lengthM": 200.2,
+   "country": "FR",
+   "volts": [
+    "25kV",
+    "1.5kV"
+   ],
+   "protect": [
+    "TVM",
+    "KVB",
+    "ETCS"
+   ],
+   "admit": [
+    "FR",
+    "LU",
+    "CH",
+    "DE"
+   ]
+  },
+  {
+   "id": "tgv_pos",
+   "name": "TGV POS",
+   "model": "TGV POS (Alstom)",
+   "cat": "hst",
+   "built": 2006,
+   "family": "tgv",
+   "traction": "electric",
+   "lzb": true,
+   "cab": "tgv",
+   "sound": "ice3",
+   "livery": {
+    "body": "#e9eaee",
+    "stripe": "#8a1538",
+    "window": "#141b24",
+    "loco": "#e9eaee",
+    "front": "#3c3f46"
+   },
+   "formation": [
+    "tgvpc",
+    "tgvr1",
+    "tgvr1",
+    "tgvr1",
+    "tgvrb",
+    "tgvr",
+    "tgvr",
+    "tgvr",
+    "tgvr",
+    "tgvpcR"
+   ],
+   "seats": 357,
+   "phys": {
+    "massT": 383,
+    "powerKW": 9280,
+    "tractiveKN": 220,
+    "vmax": 320,
+    "davis": [
+     3.0,
+     0.027,
+     0.00052
+    ],
+    "serviceDecel": 0.9,
+    "pnDecel": 0.85,
+    "emDecel": 1.2,
+    "brakeSystem": "ep",
+    "edKN": 220,
+    "edKW": 9280,
+    "adhesionRatio": 0.25,
+    "antiSlip": true,
+    "mgBrake": false,
+    "regen": true,
+    "rotFactor": 1.05,
+    "tracTau": 0.8,
+    "payloadT": 30,
+    "auxKW": 220,
+    "wsp": true
+   },
+   "desc": "Drie-systeem-TGV (25 kV, 15 kV, 1,5 kV) voor Oost-Frankrijk, Duitsland en Zwitserland.",
+   "lengthM": 200.2,
+   "country": "FR",
+   "volts": [
+    "25kV",
+    "15kV",
+    "1.5kV"
+   ],
+   "protect": [
+    "TVM",
+    "KVB",
+    "PZB",
+    "LZB",
+    "ETCS"
+   ],
+   "admit": [
+    "FR",
+    "DE",
+    "CH",
+    "LU"
+   ]
+  },
+  {
+   "id": "ouigo",
+   "name": "OUIGO (TGV Duplex)",
+   "model": "TGV Duplex Dasye in OUIGO-livrei",
+   "cat": "hst",
+   "built": 2013,
+   "family": "tgv",
+   "traction": "electric",
+   "lzb": false,
+   "cab": "tgv",
+   "sound": "ice3",
+   "livery": {
+    "body": "#2fb3e6",
+    "stripe": "#e6007e",
+    "window": "#141b24",
+    "loco": "#2fb3e6",
+    "front": "#e6007e"
+   },
+   "formation": [
+    "tgvpc",
+    "tgvdd",
+    "tgvdd",
+    "tgvdd",
+    "tgvdd",
+    "tgvdd",
+    "tgvdd",
+    "tgvdd",
+    "tgvdd",
+    "tgvpcR"
+   ],
+   "seats": 634,
+   "phys": {
+    "massT": 380,
+    "powerKW": 9280,
+    "tractiveKN": 220,
+    "vmax": 320,
+    "davis": [
+     3.2,
+     0.028,
+     0.00055
+    ],
+    "serviceDecel": 0.9,
+    "pnDecel": 0.85,
+    "emDecel": 1.2,
+    "brakeSystem": "ep",
+    "edKN": 220,
+    "edKW": 9280,
+    "adhesionRatio": 0.25,
+    "antiSlip": true,
+    "mgBrake": false,
+    "regen": true,
+    "rotFactor": 1.05,
+    "tracTau": 0.8,
+    "payloadT": 48,
+    "auxKW": 250,
+    "wsp": true
+   },
+   "desc": "Lowcost-TGV met alleen tweede klasse, 634 zitplaatsen.",
+   "lengthM": 200.2,
+   "country": "FR",
+   "volts": [
+    "25kV",
+    "1.5kV"
+   ],
+   "protect": [
+    "TVM",
+    "KVB",
+    "ETCS"
+   ],
+   "admit": [
+    "FR"
+   ]
+  },
+  {
+   "id": "eurostar",
+   "name": "Eurostar e320",
+   "model": "Velaro e320 (Siemens, Class 374)",
+   "cat": "hst",
+   "built": 2015,
+   "family": "ice3",
+   "traction": "electric",
+   "lzb": false,
+   "cab": "ice",
+   "sound": "ice3",
+   "livery": {
+    "body": "#1b2a4e",
+    "stripe": "#f6c400",
+    "window": "#0b0f16"
+   },
+   "formation": [
+    "ice3e",
+    "ice3m",
+    "ice3m",
+    "ice3m",
+    "ice3b",
+    "ice3m",
+    "ice3m",
+    "ice3eR"
+   ],
+   "seats": 894,
+   "phys": {
+    "massT": 965,
+    "powerKW": 16000,
+    "tractiveKN": 600,
+    "vmax": 320,
+    "davis": [
+     5.5,
+     0.05,
+     0.0009
+    ],
+    "serviceDecel": 0.9,
+    "pnDecel": 0.85,
+    "emDecel": 1.2,
+    "brakeSystem": "ep",
+    "edKN": 600,
+    "edKW": 16000,
+    "adhesionRatio": 0.3,
+    "antiSlip": true,
+    "mgBrake": false,
+    "regen": true,
+    "rotFactor": 1.05,
+    "tracTau": 0.6,
+    "payloadT": 80,
+    "auxKW": 400,
+    "wsp": true
+   },
+   "desc": "Velaro e320 voor Londen–Parijs/Brussel/Amsterdam (hier als halve treinstam van 8 rijtuigen getoond).",
+   "lengthM": 200.0,
+   "country": "FR",
+   "volts": [
+    "25kV",
+    "1.5kV",
+    "3kV"
+   ],
+   "protect": [
+    "TVM",
+    "KVB",
+    "TBL1+",
+    "ATB",
+    "ETCS"
+   ],
+   "admit": [
+    "FR",
+    "BE",
+    "NL",
+    "DE"
+   ]
+  },
+  {
+   "id": "nmbs_hle18",
+   "name": "NMBS HLE 18 + M6",
+   "model": "HLE 18 (Siemens ES60U3) met M6-rijtuigen",
+   "cat": "ic",
+   "built": 2009,
+   "family": "loco",
+   "loco": "hle18",
+   "traction": "electric",
+   "lzb": false,
+   "cab": "loco",
+   "sound": "loco",
+   "livery": {
+    "body": "#f2f3f5",
+    "stripe": "#0a3b8c",
+    "window": "#141b24",
+    "loco": "#0a3b8c",
+    "locoAccent": "#f6c400"
+   },
+   "formation": [
+    "hle18",
+    "dosto",
+    "dosto",
+    "dosto",
+    "dosto",
+    "dosto_ctrlR"
+   ],
+   "seats": 700,
+   "phys": {
+    "massT": 415,
+    "powerKW": 5000,
+    "tractiveKN": 300,
+    "vmax": 200,
+    "davis": [
+     4.2,
+     0.036,
+     0.0007
+    ],
+    "serviceDecel": 0.9,
+    "pnDecel": 0.85,
+    "emDecel": 1.2,
+    "brakeSystem": "P",
+    "edKN": 150,
+    "edKW": 5000,
+    "adhesionRatio": 0.3,
+    "antiSlip": true,
+    "mgBrake": false,
+    "regen": true,
+    "rotFactor": 1.05,
+    "tracTau": 1.2,
+    "payloadT": 55,
+    "auxKW": 180,
+    "wsp": true
+   },
+   "desc": "Universele locomotief van de NMBS (3 kV / 25 kV), hier met M6-dubbeldeksrijtuigen.",
+   "lengthM": 153.1,
+   "country": "BE",
+   "volts": [
+    "3kV",
+    "25kV"
+   ],
+   "protect": [
+    "TBL1+",
+    "ETCS"
+   ],
+   "admit": [
+    "BE",
+    "LU",
+    "NL"
+   ]
+  },
+  {
+   "id": "sbb_re460",
+   "name": "SBB Re 460 + IC2000",
+   "model": "Re 460 (SLM/ABB) met IC2000-dubbeldekkers",
+   "cat": "ic",
+   "built": 1992,
+   "family": "loco",
+   "loco": "taurus",
+   "traction": "electric",
+   "lzb": false,
+   "cab": "loco",
+   "sound": "loco",
+   "livery": {
+    "body": "#f2f2f2",
+    "stripe": "#d81e05",
+    "window": "#141b24",
+    "loco": "#d81e05",
+    "locoAccent": "#f2f2f2"
+   },
+   "formation": [
+    "taurus",
+    "dosto",
+    "dosto",
+    "dosto",
+    "dosto",
+    "dosto_ctrlR"
+   ],
+   "seats": 550,
+   "phys": {
+    "massT": 374,
+    "powerKW": 6100,
+    "tractiveKN": 300,
+    "vmax": 200,
+    "davis": [
+     4.0,
+     0.035,
+     0.0007
+    ],
+    "serviceDecel": 0.9,
+    "pnDecel": 0.85,
+    "emDecel": 1.2,
+    "brakeSystem": "P",
+    "edKN": 150,
+    "edKW": 6100,
+    "adhesionRatio": 0.3,
+    "antiSlip": true,
+    "mgBrake": false,
+    "regen": true,
+    "rotFactor": 1.05,
+    "tracTau": 1.0,
+    "payloadT": 50,
+    "auxKW": 170,
+    "wsp": true
+   },
+   "desc": "Locomotief Re 460 met IC2000-dubbeldeksrijtuigen (vorm: generieke dubbeldekker).",
+   "lengthM": 152.5,
+   "country": "CH",
+   "volts": [
+    "15kV"
+   ],
+   "protect": [
+    "ZUB",
+    "ETCS"
+   ],
+   "admit": [
+    "CH"
+   ]
+  },
+  {
+   "id": "sncf_bb26000",
+   "name": "SNCF BB 26000 + Corail",
+   "model": "BB 26000 Sybic (Alstom) met Corail-rijtuigen",
+   "cat": "ic",
+   "built": 1988,
+   "family": "loco",
+   "loco": "br101",
+   "traction": "electric",
+   "lzb": false,
+   "cab": "loco",
+   "sound": "loco",
+   "livery": {
+    "body": "#c9ccd0",
+    "stripe": "#f28c00",
+    "window": "#141b24",
+    "loco": "#2b4d8c",
+    "locoAccent": "#d8dde3"
+   },
+   "formation": [
+    "br101",
+    "ic_a",
+    "ic_b",
+    "ic_b",
+    "ic_b",
+    "ic_b",
+    "ic_b"
+   ],
+   "seats": 480,
+   "phys": {
+    "massT": 342,
+    "powerKW": 5600,
+    "tractiveKN": 320,
+    "vmax": 200,
+    "davis": [
+     3.8,
+     0.035,
+     0.0007
+    ],
+    "serviceDecel": 0.9,
+    "pnDecel": 0.85,
+    "emDecel": 1.2,
+    "brakeSystem": "P",
+    "edKN": 150,
+    "edKW": 5600,
+    "adhesionRatio": 0.3,
+    "antiSlip": true,
+    "mgBrake": false,
+    "regen": false,
+    "rotFactor": 1.05,
+    "tracTau": 1.0,
+    "payloadT": 40,
+    "auxKW": 150,
+    "wsp": true
+   },
+   "desc": "Tweesysteemlocomotief (1,5 kV / 25 kV) met Corail-rijtuigen (Intercités).",
+   "lengthM": 176.09999999999997,
+   "country": "FR",
+   "volts": [
+    "25kV",
+    "1.5kV"
+   ],
+   "protect": [
+    "KVB"
+   ],
+   "admit": [
+    "FR"
+   ]
   }
  ]
 }

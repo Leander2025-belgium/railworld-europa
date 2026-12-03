@@ -12,13 +12,13 @@ export class Cab {
     const g = new THREE.Group(); this.group = g; this.controls = []; this.byId = {};
     const W = T.W, by = T.by;
     // oogpunt: zittende machinist, ±1,15 m achter de voorruit; ICE/treinstellen centraal, locomotieven links
-    const ice = this.type === 'ice'; const front = T.def.noseF ? T.xf + (ice ? Math.min(1.8, T.noseLen * 0.25) : 0.4) : (T.cabX ?? T.L / 2 - 1.0);
-    const centre = ice || this.type === 'emu';
+    const ice = this.type === 'ice' || this.type === 'tgv'; const front = T.def.noseF ? T.xf + (ice ? Math.min(1.8, T.noseLen * 0.25) : 0.4) : (T.cabX ?? T.L / 2 - 1.0);
+    const centre = ice || this.type === 'emu' || this.type === 'nmbs';
     this.eye = new THREE.Vector3(this.type === 'steam' ? -4.7 : front - 1.35, this.type === 'steam' ? 3.55 : by + 2.02, this.type === 'steam' ? 0.95 : (centre ? 0 : -0.42));
     this.seatH = 0;
     const ex = this.eye.x, ey = this.eye.y, ez = this.eye.z;
     // kleurthema per land/vervoerder (benadering van de echte cabine-inrichting)
-    const cc = spec.country || 'DE'; const TH = { BE: [0x3b4148, 0x23272c, 0xc9cdd0, 0x2c5aa0], NL: [0x3d4246, 0x24282c, 0xd2d2cc, 0xf0c000], DE: [0x45484b, 0x26292c, 0xd6d3cb, 0xd0101a], LU: [0x3c4249, 0x23272c, 0xcfd2d4, 0x0090d0], DK: [0x40444a, 0x24272b, 0xd0d0cc, 0xb01020], AT: [0x3e4247, 0x25282c, 0xd2d0ca, 0xd0101a], CH: [0x3f4246, 0x24272b, 0xd4d2cc, 0xd0101a] }[cc] || [0x45484b, 0x26292c, 0xd6d3cb, 0xd0101a];
+    const cc = this.type === 'tgv' ? 'FR' : (spec.country || 'DE'); const TH = { BE: [0x3b4148, 0x23272c, 0xc9cdd0, 0x2c5aa0], NL: [0x3d4246, 0x24282c, 0xd2d2cc, 0xf0c000], DE: [0x45484b, 0x26292c, 0xd6d3cb, 0xd0101a], LU: [0x3c4249, 0x23272c, 0xcfd2d4, 0x0090d0], DK: [0x40444a, 0x24272b, 0xd0d0cc, 0xb01020], AT: [0x3e4247, 0x25282c, 0xd2d0ca, 0xd0101a], CH: [0x3f4246, 0x24272b, 0xd4d2cc, 0xd0101a], FR: [0x5a5f66, 0x2b2e33, 0xcfc9bd, 0x8a1538] }[cc] || [0x45484b, 0x26292c, 0xd6d3cb, 0xd0101a];
     const dark = M('cabdark' + cc, { color: TH[1], roughness: 0.7, metalness: 0.15 }), panel = M('cabpanel' + cc, { color: TH[0], roughness: 0.55, metalness: 0.1 }), wall = M('cabwall' + cc, { color: TH[2], roughness: 0.8 }), floor = M('cabfloor', { color: 0x30343a, roughness: 0.95 });
     const hood = M('cabhood', { color: 0x15171a, roughness: 0.95 }), accent = M('cabacc' + cc, { color: TH[3], roughness: 0.5 });
     const add = (geo, m, x, y, z, rx = 0, ry = 0, rz = 0) => { const me = new THREE.Mesh(geo, m); me.position.set(x, y, z); me.rotation.set(rx, ry, rz); g.add(me); return me; };
@@ -65,9 +65,9 @@ export class Cab {
       const deskY = (x) => ey - 0.55 + (x - (ex + 0.3)) * 0.15;
       const button = (id, x, z, col, r = 0.016, lit = false) => { const b = new THREE.Mesh(new THREE.CylinderGeometry(r, r * 1.1, 0.014, 16), new THREE.MeshStandardMaterial({ color: col, emissive: lit ? col : 0x000000, emissiveIntensity: 0.2, roughness: 0.4 })); b.position.set(x, deskY(x) + 0.01, z); b.rotation.z = 0.15; g.add(b); this.addCtl(id, b, 'button'); return b; };
       const lx = ex + 0.42;
-      if (this.type === 'loco') { this.tracLever = lever('traction', lx, ez + 0.22, 0x222222); this.brakeLever = lever('brake', lx, ez - 0.28, 0xc8102e); this.edLever = lever('edbrake', lx + 0.1, ez - 0.42, 0xf0c400); }
+      if (this.type === 'loco' || this.type === 'tgv') { this.tracLever = lever('traction', lx, ez + 0.22, 0x222222); this.brakeLever = lever('brake', lx, ez - 0.28, 0xc8102e); this.edLever = lever('edbrake', lx + 0.1, ez - 0.42, 0xf0c400); }
       else this.masterLever = lever('master', lx, ez - 0.24, 0x222222);
-      if (this.type !== 'loco') this.brakeLever = lever('brake', lx + 0.02, ez - 0.46, 0xc8102e);
+      if (this.type !== 'loco' && this.type !== 'tgv') this.brakeLever = lever('brake', lx + 0.02, ez - 0.46, 0xc8102e);
       this.revKnob = button('reverser', lx + 0.1, ez + 0.36, 0x666666, 0.028);
       this.btn = {
         mainSwitch: button('mainSwitch', lx + 0.16, ez + 0.5, 0x20a040, 0.016, true), panto: button('panto', lx + 0.16, ez + 0.57, 0x3a6fb5, 0.016, true),
@@ -79,6 +79,21 @@ export class Cab {
         cabLight: button('cabLight', lx - 0.1, ez + 0.75, 0xfff0c0, 0.012), seatUp: button('seatUp', ex - 0.25, ez + 0.4, 0x555555, 0.012), seatDn: button('seatDown', ex - 0.25, ez + 0.34, 0x555555, 0.012)
       };
       this.btn.emg.scale.y = 2.2;
+      // --- type-specifieke inrichting (5.0) ---
+      if (this.type === 'tgv') {
+        // TVM 430-cabinesein boven de snelheidsmeter, KVB-paneel en 'manipulateur' met draaiknop; brede middenconsole (TGV Duplex)
+        this.tvm = screen(0.2, 0.075, 512, 192); onFace(this.tvm.m, 0.06, ez - 0.5);
+        this.kvb = screen(0.16, 0.05, 384, 120); onFace(this.kvb.m, 0.12, ez + 0.78);
+        add(new THREE.BoxGeometry(0.5, 0.42, 0.34), panel, ex + 0.25, ey - 0.88, ez + 0.42); // zijconsole (radio/GSM-R)
+        add(new THREE.BoxGeometry(0.22, 0.012, 0.16), M('gsmr', { color: 0x10161c, emissive: 0x1a3048, emissiveIntensity: 0.6 }), ex + 0.33, ey - 0.665, ez + 0.42);
+        add(new THREE.TorusGeometry(0.05, 0.012, 8, 20), M('manip', { color: 0x1b1b1b, metalness: 0.4 }), lx - 0.02, ey - 0.47, ez + 0.22, Math.PI / 2, 0, 0); // draaigreep op de tractiemanipulator
+      } else if (this.type === 'nmbs') {
+        // NMBS M7-stuurstand: TBL1+-kastje met eigen lampen, DIS-reizigersinformatie en een gecombineerde rij-/remhendel
+        this.tbl = screen(0.16, 0.06, 384, 144); onFace(this.tbl.m, 0.06, ez - 0.5);
+        add(new THREE.BoxGeometry(0.2, 0.09, 0.14), M('tblbox', { color: 0x2a2f36, roughness: 0.6 }), ex + 0.5, ey - 0.5, ez - 0.66);
+        this.dis = screen(0.18, 0.1, 432, 240); this.dis.m.position.set(ex + 0.62, ey - 0.42, ez + 0.66); this.dis.m.lookAt(this.eye); g.add(this.dis.m);
+        add(new THREE.BoxGeometry(0.06, 0.06, 0.06), M('ptt', { color: 0xf6c400 }), lx - 0.1, ey - 0.52, ez - 0.36); // spreeksleutel conducteur (NMBS-geel)
+      }
       // ruitenwisser + regen op de ruit
       this.rain = screen(CW, 0.98, 768, 288); this.rain.m.material = new THREE.MeshBasicMaterial({ map: this.rain.t, transparent: true, depthWrite: false, toneMapped: false }); this.rain.m.position.set(wx - 0.01, ey + 0.17, 0); this.rain.m.rotation.y = -Math.PI / 2; g.add(this.rain.m);
       this.wiperArm = new THREE.Group(); this.wiperArm.position.set(wx - 0.03, ey - 0.3, ez); g.add(this.wiperArm); const arm = new THREE.Mesh(new THREE.BoxGeometry(0.012, 0.9, 0.025), M('wiper', { color: 0x111111 })); arm.position.y = 0.45; this.wiperArm.add(arm);
@@ -126,6 +141,7 @@ export class Cab {
     this.t = (this.t || 0) + dt; if (this.t < 0.1) { this.updateWipers(dt, D, weather); return; } this.t = 0;
     if (info.nat && /ETCS|ATC|ZSI|KVB|TBL/.test(info.atp || '') && this.speedo.cv.width > 600) this.drawDMI(v, info); else this.drawSpeedo(v, info); if (this.brakeG) this.drawBrake(ph); if (this.mfd1) this.drawEbula(info); if (this.mfd2) this.drawStatus(D, info); if (this.lamps) this.drawLamps(D, info);
     if (this.pressG) this.drawSteam(info.boiler);
+    if (this.tvm) this.drawTVM(v, info); if (this.kvb) this.drawKVB(v, info); if (this.tbl) this.drawTBL(info); if (this.dis) this.drawDIS(info);
     this.updateWipers(dt, D, weather);
   }
   updateWipers(dt, D, weather) {
@@ -206,6 +222,38 @@ export class Cab {
     c.fillStyle = '#c3c3c3'; c.font = `${H * 0.06}px Arial`; c.textAlign = 'left'; c.fillText(info.atp || 'ETCS', W * 0.03, H * 0.07); c.fillText('Vperm ' + (vp ? Math.round(vp) : '—'), W * 0.03, H * 0.93);
     if (info.target) { const d = info.target.dist, hh = clamp(Math.log10(Math.max(10, d)) / 3.6, 0, 1) * H * 0.62; c.fillStyle = '#c3c3c3'; c.fillRect(W * 0.08, H * 0.82 - hh, W * 0.05, hh); c.fillText(Math.round(d) + ' m', W * 0.03, H * 0.16); c.fillText('→ ' + Math.round(info.target.v), W * 0.03, H * 0.24); }
     s.t.needsUpdate = true;
+  }
+  // TVM 430: blokcode als getal; groen = vrije baan (VL), wit-op-zwart = aankondiging, zwart-op-wit = uitvoering, rood = stop
+  drawTVM(v, info) {
+    const s = this.tvm, c = s.ctx, W = s.cv.width, H = s.cv.height, N = info.nat || {}; c.fillStyle = '#060708'; c.fillRect(0, 0, W, H);
+    const vp = Math.round(N.vPerm ?? info.limit ?? 0), tv = info.target ? Math.round(info.target.v) : null, vmax = this.spec.phys.vmax;
+    let bg = '#1d9a3a', fg = '#ffffff', txt = 'VL';
+    if (vp <= 0) { bg = '#c0141a'; fg = '#fff'; txt = '000'; }
+    else if (tv != null && tv < vp) { bg = '#000'; fg = '#fff'; txt = String(tv).padStart(3, '0'); } // aankondiging
+    else if (vp < vmax - 5) { bg = '#f2f2f2'; fg = '#000'; txt = String(vp).padStart(3, '0'); } // uitvoering
+    const bx = W * 0.3, bw = W * 0.4; c.fillStyle = bg; c.fillRect(bx, H * 0.1, bw, H * 0.8); c.strokeStyle = '#888'; c.lineWidth = 4; c.strokeRect(bx, H * 0.1, bw, H * 0.8);
+    if (tv != null && tv < vp && Math.floor((info.t || 0) * 2) % 2) { c.fillStyle = '#000'; c.fillRect(bx, H * 0.1, bw, H * 0.8); }
+    c.fillStyle = fg; c.font = `bold ${H * 0.55}px Arial`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(txt, W / 2, H / 2 + 4);
+    c.fillStyle = '#8a9099'; c.font = `${H * 0.2}px Arial`; c.textAlign = 'left'; c.fillText('TVM 430', 8, H * 0.22); c.textAlign = 'right'; c.fillText(Math.round(v) + ' km/h', W - 8, H * 0.22);
+    s.t.needsUpdate = true;
+  }
+  drawKVB(v, info) {
+    const s = this.kvb, c = s.ctx, W = s.cv.width, H = s.cv.height, N = info.nat || {}; c.fillStyle = '#101010'; c.fillRect(0, 0, W, H);
+    const seg = (t, x, col) => { c.fillStyle = col; c.font = `bold ${H * 0.5}px monospace`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(t, x, H / 2); };
+    seg('KVB', W * 0.14, '#9aa0a6'); seg(N.emergency ? 'FU' : N.service ? 'b' : '---', W * 0.42, N.emergency || N.service ? '#ff3030' : '#30ff60');
+    seg(String(Math.round(N.vPerm ?? info.limit ?? 0)).padStart(3, '0'), W * 0.78, '#ffb000'); s.t.needsUpdate = true;
+  }
+  drawTBL(info) {
+    const s = this.tbl, c = s.ctx, W = s.cv.width, H = s.cv.height, N = info.nat || {}; c.fillStyle = '#20242a'; c.fillRect(0, 0, W, H);
+    const blink = Math.floor((info.t || 0) * 2) % 2 === 0, lamps = [['TBL1+', true, '#d8d8d8'], ['!', N.warn && blink, '#ffd000'], ['ACK', N.ack, '#ffd000'], ['REM', N.service || N.emergency, '#ff3030']];
+    const w = W / lamps.length; lamps.forEach(([t, on, col], i) => { c.fillStyle = on ? col : '#3a3f46'; c.beginPath(); c.arc(i * w + w / 2, H * 0.42, H * 0.26, 0, 7); c.fill(); c.fillStyle = '#c8ccd0'; c.font = `${H * 0.17}px Arial`; c.textAlign = 'center'; c.fillText(t, i * w + w / 2, H * 0.9); });
+    s.t.needsUpdate = true;
+  }
+  drawDIS(info) {
+    const s = this.dis, c = s.ctx, W = s.cv.width, H = s.cv.height; c.fillStyle = '#0a1830'; c.fillRect(0, 0, W, H);
+    const rows = (info.ebula || []).filter(r => r.stop || r.name).slice(0, 3); c.fillStyle = '#f6c400'; c.font = 'bold 26px Arial'; c.textAlign = 'left'; c.fillText('DIS · reizigersinfo', 12, 32);
+    c.fillStyle = '#fff'; c.font = '24px Arial'; rows.forEach((r, i) => c.fillText((r.name || r.txt || r.km || '').toString().slice(0, 26), 12, 80 + i * 44));
+    if (!rows.length) c.fillText('—', 12, 80); s.t.needsUpdate = true;
   }
   drawSteam(b) {
     if (!b) return; const g = this.pressG, c = g.ctx, S = 256, cx = 128, cy = 128, R = 110; c.fillStyle = '#f2ead0'; c.fillRect(0, 0, S, S); c.beginPath(); c.arc(cx, cy, R, 0, 7); c.strokeStyle = '#3a2a1a'; c.lineWidth = 8; c.stroke();

@@ -111,8 +111,16 @@ export class World {
     for (const y of W.route.yards) if (Math.abs(y.s - s) < y.length / 2 + 40 && Math.sign(lat) === y.side && al < 24 + y.tracks * 5 + 60) return true;
     return false;
   }
+  coversTrack(P, c) {
+    const R = this.W.route; let minX = Infinity, maxX = -Infinity, minZ = Infinity, maxZ = -Infinity;
+    for (const [x, z] of P) { if (x < minX) minX = x; if (x > maxX) maxX = x; if (z < minZ) minZ = z; if (z > maxZ) maxZ = z; }
+    const span = Math.hypot(maxX - minX, maxZ - minZ); if (Math.abs(c.lat) > span) return false; const q = {};
+    for (let d = -span; d <= span; d += 4) { const s = c.s + d; if (s < 0 || s > R.L) continue; R.pos(s, 0, 0, q); if (q.x < minX || q.x > maxX || q.z < minZ || q.z > maxZ) continue; if (pointInPoly(q.x, q.z, P)) return true; }
+    return false;
+  }
   osmBlocked(P, c, cls) { // echte gebouwen niet op het spoor/perron of in stationszones waar het station zelf gebouwd wordt
     const W = this.W, R = W.route; if (c.d > 650) return true;
+    if (this.coversTrack(P, c)) return true; // voetafdruk die het spoor zelf omsluit (bv. hal Paris-Nord): nooit als massief blok over de trein (v4-fout)
     if (cls === 'train_station') { for (const p of P) { const n = R.nearest(p[0], p[1], 8); if (n && Math.abs(n.lat) < W.terrain.corridorHalf(n.s, Math.sign(n.lat) || 1) + 2) return true; } return false; } // echt stationsgebouw (OSM-voetafdruk)
     for (const st of W.infra.stations) if (Math.abs(c.s - st.s) < st.platLen / 2 + 30 && Math.abs(c.lat) < (st.layout === 'hbf' ? 75 : st.passenger ? 40 : 22)) return true;
     for (const p of P) { const n = R.nearest(p[0], p[1], 8); if (n && Math.abs(n.lat) < W.terrain.corridorHalf(n.s, Math.sign(n.lat) || 1) + 4) return true; }
@@ -136,7 +144,7 @@ export class World {
       case 1: ch.dyn = { signals: [], crossings: [], turbines: [], yardTracks: [], disposables: [] }; buildTrackChunk(W, ch, ch.group, ch.dyn); break;
       case 2: buildScenery(W, ch, ch.group, ch.dyn); break;
       case 3: buildVegetation(W, ch, ch.group, { renderer: this.r.renderer, season: this.season, snow: this.snow, density: g.trees, grass: ch.lod === 0 ? g.grass : 0, blocked: (x, z, s, l, gr) => this.blocked(x, z, s, l, gr) }); break;
-      case 4: if (W.feat) { ch.osm = buildOsmChunk(W, ch, ch.group, ch.dyn, { density: Math.min(1, g.buildings * 1.6 + 0.2), blocked: (P, c) => this.osmBlocked(P, c) }); if (!ch.osm.buildings && !W.lc.has(ch.group ? ch.bx : 0, ch.bz)) buildBuildings(W, ch, ch.group, { density: g.buildings, snow: this.snow, blocked: (x, z, s, l) => this.blocked(x, z, s, l) }); }
+      case 4: if (W.feat) { ch.osm = buildOsmChunk(W, ch, ch.group, ch.dyn, { density: Math.min(1, g.buildings * 1.6 + 0.2), blocked: (P, c, cls) => this.osmBlocked(P, c, cls) }); if (!ch.osm.buildings && !W.lc.has(ch.group ? ch.bx : 0, ch.bz)) buildBuildings(W, ch, ch.group, { density: g.buildings, snow: this.snow, blocked: (x, z, s, l) => this.blocked(x, z, s, l) }); }
         else buildBuildings(W, ch, ch.group, { density: g.buildings, snow: this.snow, blocked: (x, z, s, l) => this.blocked(x, z, s, l) }); break;
       case 5: ch.ready = true; this.stats.built++; if (this.onChunkReady) this.onChunkReady(ch); ch.pos = ch.pos; return true;
     }
@@ -198,3 +206,4 @@ export class World {
     return this.W.terrain.height(wx, wz);
   }
 }
+function pointInPoly(x, z, P) { let ins = false; for (let i = 0, j = P.length - 1; i < P.length; j = i++) { const [xi, zi] = P[i], [xj, zj] = P[j]; if ((zi > z) !== (zj > z) && x < (xj - xi) * (z - zi) / (zj - zi) + xi) ins = !ins; } return ins; }

@@ -1,0 +1,113 @@
+{
+ "routeId": "brussel-namen-luxembourg",
+ "note": "Gegenereerde dienstregeling naar het patroon van het werkelijke aanbod (geen officiële dienstregeling).",
+ "lines": [
+  {
+   "id": "IC",
+   "product": "IC",
+   "label": "IC 16",
+   "trains": [
+    "nmbs_am08",
+    "nmbs_i11"
+   ],
+   "every": 60,
+   "dwell": 60,
+   "freight": false,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "05:52",
+     "last": "21:52",
+     "stops": [
+      "brussel-luxemburg",
+      "watermael-watermaal",
+      "la-hulpe",
+      "rixensart",
+      "ottignies",
+      "gembloux",
+      "namur",
+      "ciney",
+      "rochefort-jemelle",
+      "libramont",
+      "marbehan",
+      "stockem",
+      "arlon",
+      "kleinbettingen",
+      "capellen",
+      "mamer",
+      "bertrange-strassen",
+      "luxembourg"
+     ],
+     "origin": "Brussel-Luxemburg",
+     "dest": "Luxembourg",
+     "num": 1601
+    },
+    {
+     "dir": -1,
+     "first": "05:52",
+     "last": "21:52",
+     "stops": [
+      "luxembourg",
+      "bertrange-strassen",
+      "mamer",
+      "capellen",
+      "kleinbettingen",
+      "arlon",
+      "stockem",
+      "marbehan",
+      "libramont",
+      "rochefort-jemelle",
+      "ciney",
+      "namur",
+      "gembloux",
+      "ottignies",
+      "rixensart",
+      "la-hulpe",
+      "watermael-watermaal",
+      "brussel-luxemburg"
+     ],
+     "origin": "Luxembourg",
+     "dest": "Brussel-Luxemburg",
+     "num": 1602
+    }
+   ]
+  },
+  {
+   "id": "GZ",
+   "product": "GZ",
+   "label": "Lineas",
+   "trains": [
+    "lineas_hle13"
+   ],
+   "every": 180,
+   "dwell": 60,
+   "freight": true,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "05:00",
+     "last": "20:00",
+     "stops": [
+      "namur",
+      "arlon"
+     ],
+     "origin": "Brussel-Luxemburg",
+     "dest": "Luxembourg",
+     "num": 46001
+    },
+    {
+     "dir": -1,
+     "first": "05:00",
+     "last": "20:00",
+     "stops": [
+      "arlon",
+      "namur"
+     ],
+     "origin": "Luxembourg",
+     "dest": "Brussel-Luxemburg",
+     "num": 46002
+    }
+   ]
+  }
+ ]
+}

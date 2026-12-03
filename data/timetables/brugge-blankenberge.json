@@ -1,0 +1,46 @@
+{
+ "routeId": "brugge-blankenberge",
+ "note": "Gegenereerde dienstregeling naar het patroon van het werkelijke aanbod (geen officiële dienstregeling).",
+ "lines": [
+  {
+   "id": "IC",
+   "product": "IC",
+   "label": "IC 32",
+   "trains": [
+    "nmbs_am96",
+    "nmbs_am08"
+   ],
+   "every": 60,
+   "dwell": 40,
+   "freight": false,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "05:50",
+     "last": "22:50",
+     "stops": [
+      "brugge",
+      "brugge-sint-pieters",
+      "blankenberge"
+     ],
+     "origin": "Brugge",
+     "dest": "Blankenberge",
+     "num": 3201
+    },
+    {
+     "dir": -1,
+     "first": "05:50",
+     "last": "22:50",
+     "stops": [
+      "blankenberge",
+      "brugge-sint-pieters",
+      "brugge"
+     ],
+     "origin": "Blankenberge",
+     "dest": "Brugge",
+     "num": 3202
+    }
+   ]
+  }
+ ]
+}

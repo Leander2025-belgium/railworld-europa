@@ -1,0 +1,232 @@
+{
+ "routeId": "hamburg-odense",
+ "note": "Gegenereerde dienstregeling naar het patroon van het werkelijke aanbod (geen officiële dienstregeling).",
+ "lines": [
+  {
+   "id": "IC",
+   "product": "IC",
+   "label": "IC/EC Hamburg–Aarhus",
+   "trains": [
+    "dsb_ic3",
+    "ec"
+   ],
+   "every": 120,
+   "dwell": 120,
+   "freight": false,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "06:02",
+     "last": "20:02",
+     "stops": [
+      "hamburg-hbf",
+      "tornesch",
+      "elmshorn",
+      "dauenhof",
+      "wrist",
+      "brokstedt",
+      "neumunster",
+      "nortorf",
+      "rendsburg",
+      "owschlag",
+      "schleswig",
+      "jubek",
+      "tarp",
+      "flensburg",
+      "padborg",
+      "tinglev",
+      "r-dekro",
+      "vojens",
+      "vamdrup",
+      "lunderskov",
+      "kolding",
+      "taulov",
+      "middelfart",
+      "kavslunde",
+      "ejby",
+      "aarup",
+      "tommerup",
+      "holmstrup",
+      "odense"
+     ],
+     "origin": "Hamburg Hbf",
+     "dest": "Aarhus H",
+     "num": 381
+    },
+    {
+     "dir": -1,
+     "first": "06:02",
+     "last": "20:02",
+     "stops": [
+      "odense",
+      "holmstrup",
+      "tommerup",
+      "aarup",
+      "ejby",
+      "kavslunde",
+      "middelfart",
+      "taulov",
+      "kolding",
+      "lunderskov",
+      "vamdrup",
+      "vojens",
+      "r-dekro",
+      "tinglev",
+      "padborg",
+      "flensburg",
+      "tarp",
+      "jubek",
+      "schleswig",
+      "owschlag",
+      "rendsburg",
+      "nortorf",
+      "neumunster",
+      "brokstedt",
+      "wrist",
+      "dauenhof",
+      "elmshorn",
+      "tornesch",
+      "hamburg-hbf"
+     ],
+     "origin": "Aarhus H",
+     "dest": "Hamburg Hbf",
+     "num": 382
+    }
+   ]
+  },
+  {
+   "id": "RE",
+   "product": "RE",
+   "label": "RE 7",
+   "trains": [
+    "flirt"
+   ],
+   "every": 60,
+   "dwell": 40,
+   "freight": false,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "05:30",
+     "last": "22:30",
+     "stops": [
+      "hamburg-hbf",
+      "tornesch",
+      "elmshorn",
+      "dauenhof",
+      "wrist",
+      "brokstedt",
+      "neumunster",
+      "nortorf",
+      "rendsburg",
+      "owschlag",
+      "schleswig",
+      "jubek",
+      "tarp",
+      "flensburg",
+      "padborg",
+      "tinglev",
+      "r-dekro",
+      "vojens",
+      "vamdrup",
+      "lunderskov",
+      "kolding",
+      "taulov",
+      "middelfart",
+      "kavslunde",
+      "n-rre-aaby",
+      "ejby",
+      "gelsted",
+      "aarup",
+      "bred",
+      "tommerup",
+      "holmstrup",
+      "odense"
+     ],
+     "origin": "Hamburg Hbf",
+     "dest": "Odense",
+     "num": 21001
+    },
+    {
+     "dir": -1,
+     "first": "05:30",
+     "last": "22:30",
+     "stops": [
+      "odense",
+      "holmstrup",
+      "tommerup",
+      "bred",
+      "aarup",
+      "gelsted",
+      "ejby",
+      "n-rre-aaby",
+      "kavslunde",
+      "middelfart",
+      "taulov",
+      "kolding",
+      "lunderskov",
+      "vamdrup",
+      "vojens",
+      "r-dekro",
+      "tinglev",
+      "padborg",
+      "flensburg",
+      "tarp",
+      "jubek",
+      "schleswig",
+      "owschlag",
+      "rendsburg",
+      "nortorf",
+      "neumunster",
+      "brokstedt",
+      "wrist",
+      "dauenhof",
+      "elmshorn",
+      "tornesch",
+      "hamburg-hbf"
+     ],
+     "origin": "Odense",
+     "dest": "Hamburg Hbf",
+     "num": 21002
+    }
+   ]
+  },
+  {
+   "id": "GZ",
+   "product": "GZ",
+   "label": "Güterzug",
+   "trains": [
+    "br185"
+   ],
+   "every": 120,
+   "dwell": 60,
+   "freight": true,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "04:40",
+     "last": "22:40",
+     "stops": [
+      "hamburg-hbf",
+      "padborg"
+     ],
+     "origin": "Hamburg Hbf",
+     "dest": "Odense",
+     "num": 41001
+    },
+    {
+     "dir": -1,
+     "first": "04:40",
+     "last": "22:40",
+     "stops": [
+      "padborg",
+      "hamburg-hbf"
+     ],
+     "origin": "Odense",
+     "dest": "Hamburg Hbf",
+     "num": 41002
+    }
+   ]
+  }
+ ]
+}

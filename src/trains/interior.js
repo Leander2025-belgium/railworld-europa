@@ -83,7 +83,7 @@ export function buildInterior(T, train, carIndex, opts = {}) {
     const zsL = layout[0] === 1 ? [-(hw - 0.4)] : [-(hw - 0.33), -(hw - 0.82)], zsR = layout[1] === 1 ? [hw - 0.4] : [hw - 0.82, hw - 0.33];
     for (let x = xa; x < xb; x += pitch) { const f = face === 0 ? (x < (xa + xb) / 2 ? 1 : -1) : face; for (const z of [...zsL, ...zsR]) addSeat(x, z, f, cls, yb ?? fy); }
   };
-  const addSeat = (x, z, f, cls, yb) => {
+  const addSeat = (x, z, f, cls, yb = fy) => { // zonder opgegeven hoogte: vloer van dit rijtuig (v4-fout: NaN in restaurant- en coupérijtuigen)
     const w = cls === 1 ? 0.6 : 0.47;
     B.box(seatM, x, yb + 0.45, z, 0.5, 0.12, w); B.box(seatM, x - f * 0.25, yb + 0.85, z, 0.1, 0.72, w); B.box(darkM, x, yb + 0.22, z, 0.3, 0.44, 0.1);
     B.box(m('hrest', { color: 0xeeeeee, roughness: 0.9 }), x - f * 0.26, yb + 1.15, z, 0.08, 0.14, w * 0.6);

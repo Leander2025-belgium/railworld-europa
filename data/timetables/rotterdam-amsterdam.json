@@ -1,0 +1,139 @@
+{
+ "routeId": "rotterdam-amsterdam",
+ "note": "Gegenereerde dienstregeling naar het patroon van het werkelijke aanbod (geen officiële dienstregeling).",
+ "lines": [
+  {
+   "id": "IC",
+   "product": "IC",
+   "label": "Intercity",
+   "trains": [
+    "ns_virm",
+    "ns_icng",
+    "ns_icm"
+   ],
+   "every": 15,
+   "dwell": 60,
+   "freight": false,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "05:30",
+     "last": "23:30",
+     "stops": [
+      "rotterdam-centraal",
+      "delft-campus",
+      "rijswijk",
+      "den-haag-moerwijk",
+      "den-haag-hs",
+      "den-haag-mariahoeve",
+      "voorschoten",
+      "de-vink",
+      "leiden-centraal",
+      "sassenheim",
+      "nieuw-vennep",
+      "hoofddorp",
+      "schiphol-airport",
+      "amsterdam-lelylaan",
+      "amsterdam-sloterdijk",
+      "amsterdam-centraal"
+     ],
+     "origin": "Rotterdam Centraal",
+     "dest": "Amsterdam Centraal",
+     "num": 2101
+    },
+    {
+     "dir": -1,
+     "first": "05:30",
+     "last": "23:30",
+     "stops": [
+      "amsterdam-centraal",
+      "amsterdam-sloterdijk",
+      "amsterdam-lelylaan",
+      "schiphol-airport",
+      "hoofddorp",
+      "nieuw-vennep",
+      "sassenheim",
+      "leiden-centraal",
+      "de-vink",
+      "voorschoten",
+      "den-haag-mariahoeve",
+      "den-haag-hs",
+      "den-haag-moerwijk",
+      "rijswijk",
+      "delft-campus",
+      "rotterdam-centraal"
+     ],
+     "origin": "Amsterdam Centraal",
+     "dest": "Rotterdam Centraal",
+     "num": 2102
+    }
+   ]
+  },
+  {
+   "id": "SPR",
+   "product": "SPR",
+   "label": "Sprinter",
+   "trains": [
+    "ns_sng",
+    "ns_slt"
+   ],
+   "every": 30,
+   "dwell": 40,
+   "freight": false,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "05:45",
+     "last": "23:45",
+     "stops": [
+      "rotterdam-centraal",
+      "delft-campus",
+      "rijswijk",
+      "den-haag-moerwijk",
+      "den-haag-hs",
+      "den-haag-mariahoeve",
+      "voorschoten",
+      "de-vink",
+      "leiden-centraal",
+      "sassenheim",
+      "nieuw-vennep",
+      "hoofddorp",
+      "schiphol-airport",
+      "amsterdam-lelylaan",
+      "amsterdam-sloterdijk",
+      "amsterdam-centraal"
+     ],
+     "origin": "Rotterdam Centraal",
+     "dest": "Amsterdam Centraal",
+     "num": 5101
+    },
+    {
+     "dir": -1,
+     "first": "05:45",
+     "last": "23:45",
+     "stops": [
+      "amsterdam-centraal",
+      "amsterdam-sloterdijk",
+      "amsterdam-lelylaan",
+      "schiphol-airport",
+      "hoofddorp",
+      "nieuw-vennep",
+      "sassenheim",
+      "leiden-centraal",
+      "de-vink",
+      "voorschoten",
+      "den-haag-mariahoeve",
+      "den-haag-hs",
+      "den-haag-moerwijk",
+      "rijswijk",
+      "delft-campus",
+      "rotterdam-centraal"
+     ],
+     "origin": "Amsterdam Centraal",
+     "dest": "Rotterdam Centraal",
+     "num": 5102
+    }
+   ]
+  }
+ ]
+}

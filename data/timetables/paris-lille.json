@@ -1,0 +1,134 @@
+{
+ "routeId": "paris-lille",
+ "note": "Gegenereerde dienstregeling naar het patroon van het werkelijke aanbod (geen officiële dienstregeling).",
+ "lines": [
+  {
+   "id": "TGV",
+   "product": "TGV",
+   "label": "TGV inOui",
+   "trains": [
+    "tgv_duplex",
+    "tgv_pos"
+   ],
+   "every": 60,
+   "dwell": 120,
+   "freight": false,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "06:13",
+     "last": "21:13",
+     "stops": [
+      "paris-nord",
+      "stade-de-france-saint-denis",
+      "pierrefitte-stains-t11",
+      "villiers-le-bel-gonesse-arnouville",
+      "tgv-haute-picardie",
+      "lille-europe"
+     ],
+     "origin": "Paris Nord",
+     "dest": "Lille-Europe",
+     "num": 7011
+    },
+    {
+     "dir": -1,
+     "first": "06:13",
+     "last": "21:13",
+     "stops": [
+      "lille-europe",
+      "tgv-haute-picardie",
+      "villiers-le-bel-gonesse-arnouville",
+      "pierrefitte-stains-t11",
+      "stade-de-france-saint-denis",
+      "paris-nord"
+     ],
+     "origin": "Lille-Europe",
+     "dest": "Paris Nord",
+     "num": 7012
+    }
+   ]
+  },
+  {
+   "id": "EST",
+   "product": "EST",
+   "label": "Eurostar",
+   "trains": [
+    "eurostar"
+   ],
+   "every": 60,
+   "dwell": 120,
+   "freight": false,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "06:43",
+     "last": "20:43",
+     "stops": [
+      "paris-nord",
+      "lille-europe"
+     ],
+     "origin": "Paris Nord",
+     "dest": "London St Pancras",
+     "num": 9311
+    },
+    {
+     "dir": -1,
+     "first": "06:43",
+     "last": "20:43",
+     "stops": [
+      "lille-europe",
+      "paris-nord"
+     ],
+     "origin": "London St Pancras",
+     "dest": "Paris Nord",
+     "num": 9312
+    }
+   ]
+  },
+  {
+   "id": "OUI",
+   "product": "OUIGO",
+   "label": "OUIGO",
+   "trains": [
+    "ouigo"
+   ],
+   "every": 180,
+   "dwell": 120,
+   "freight": false,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "07:25",
+     "last": "19:25",
+     "stops": [
+      "paris-nord",
+      "stade-de-france-saint-denis",
+      "pierrefitte-stains-t11",
+      "villiers-le-bel-gonesse-arnouville",
+      "tgv-haute-picardie",
+      "lille-europe"
+     ],
+     "origin": "Paris Nord",
+     "dest": "Lille-Europe",
+     "num": 7801
+    },
+    {
+     "dir": -1,
+     "first": "07:25",
+     "last": "19:25",
+     "stops": [
+      "lille-europe",
+      "tgv-haute-picardie",
+      "villiers-le-bel-gonesse-arnouville",
+      "pierrefitte-stains-t11",
+      "stade-de-france-saint-denis",
+      "paris-nord"
+     ],
+     "origin": "Lille-Europe",
+     "dest": "Paris Nord",
+     "num": 7802
+    }
+   ]
+  }
+ ]
+}

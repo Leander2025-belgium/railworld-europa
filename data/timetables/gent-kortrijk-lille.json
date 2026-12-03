@@ -1,0 +1,116 @@
+{
+ "routeId": "gent-kortrijk-lille",
+ "note": "Gegenereerde dienstregeling naar het patroon van het werkelijke aanbod (geen officiële dienstregeling).",
+ "lines": [
+  {
+   "id": "IC",
+   "product": "IC",
+   "label": "IC 23",
+   "trains": [
+    "nmbs_am08",
+    "nmbs_am96"
+   ],
+   "every": 60,
+   "dwell": 60,
+   "freight": false,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "05:58",
+     "last": "21:58",
+     "stops": [
+      "gent-sint-pieters",
+      "de-pinte",
+      "deinze",
+      "waregem",
+      "kortrijk",
+      "moeskroen",
+      "tourcoing",
+      "roubaix",
+      "croix-wasquehal",
+      "lille-flandres"
+     ],
+     "origin": "Gent-Sint-Pieters",
+     "dest": "Lille-Flandres",
+     "num": 2301
+    },
+    {
+     "dir": -1,
+     "first": "05:58",
+     "last": "21:58",
+     "stops": [
+      "lille-flandres",
+      "croix-wasquehal",
+      "roubaix",
+      "tourcoing",
+      "moeskroen",
+      "kortrijk",
+      "waregem",
+      "deinze",
+      "de-pinte",
+      "gent-sint-pieters"
+     ],
+     "origin": "Lille-Flandres",
+     "dest": "Gent-Sint-Pieters",
+     "num": 2302
+    }
+   ]
+  },
+  {
+   "id": "L",
+   "product": "L",
+   "label": "L",
+   "trains": [
+    "nmbs_am80",
+    "nmbs_am08"
+   ],
+   "every": 60,
+   "dwell": 40,
+   "freight": false,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "06:15",
+     "last": "20:15",
+     "stops": [
+      "gent-sint-pieters",
+      "de-pinte",
+      "deinze",
+      "waregem",
+      "harelbeke",
+      "kortrijk",
+      "moeskroen",
+      "tourcoing",
+      "roubaix",
+      "croix-wasquehal",
+      "lille-flandres"
+     ],
+     "origin": "Gent-Sint-Pieters",
+     "dest": "Lille-Flandres",
+     "num": 3101
+    },
+    {
+     "dir": -1,
+     "first": "06:15",
+     "last": "20:15",
+     "stops": [
+      "lille-flandres",
+      "croix-wasquehal",
+      "roubaix",
+      "tourcoing",
+      "moeskroen",
+      "kortrijk",
+      "harelbeke",
+      "waregem",
+      "deinze",
+      "de-pinte",
+      "gent-sint-pieters"
+     ],
+     "origin": "Lille-Flandres",
+     "dest": "Gent-Sint-Pieters",
+     "num": 3102
+    }
+   ]
+  }
+ ]
+}

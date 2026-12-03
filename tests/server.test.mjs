@@ -17,7 +17,7 @@ test('server: pad-traversal en cache geblokkeerd', async () => {
 });
 test('server: status en regio’s bevatten echte meetwaarden', () => {
   const s = status(); assert.ok(s.cpu.cores > 0 && s.ram.totalMB > 0 && s.data.worldMB > 1);
-  const r = regions(); assert.equal(r.countries.length, 8); assert.equal(r.countries.find(c => c.cc === 'FR').status, 'imported'); assert.equal(r.countries.find(c => c.cc === 'BE').status, 'playable');
+  const r = regions(); assert.equal(r.countries.length, 8); assert.equal(r.countries.find(c => c.cc === 'FR').status, 'playable'); assert.equal(r.countries.find(c => c.cc === 'BE').status, 'playable');
 });
 test('server: importtaken gevalideerd (alleen localhost, bekende route)', () => {
   assert.equal(startJob({ type: 'routegen', id: 'albula' }, '10.0.0.5').code, 403);

@@ -21,6 +21,18 @@ export class RailNetwork {
         for (const n of [e.a, e.b]) { if (!this.nodeEdges.has(n)) this.nodeEdges.set(n, []); this.nodeEdges.get(n).push(ed.i); } }
     }
   }
+  // Topologie-opschoning: losse eindpunten (graad 1) die binnen maxM van een ander knooppunt liggen, samenvoegen.
+  // OSM/Overture splitst lijnen soms zonder gedeeld knooppunt (bijv. op landsgrenzen of kunstwerken). Er wordt geen nieuw spoor verzonnen.
+  snapGaps(maxM = 15) {
+    const pos = new Map(); for (const e of this.edges) { pos.set(e.a, e.g[0]); pos.set(e.b, e.g[e.g.length - 1]); }
+    const cell = maxM / 111000 * 2, grid = new Map(), key = (p) => Math.floor(p[0] / cell) + ',' + Math.floor(p[1] / cell);
+    for (const [n, p] of pos) { const k = key(p); if (!grid.has(k)) grid.set(k, []); grid.get(k).push(n); }
+    const alias = new Map(); let merged = 0;
+    for (const [n, list] of this.nodeEdges) { if (list.length !== 1 || alias.has(n)) continue; const p = pos.get(n); const gx = Math.floor(p[0] / cell), gy = Math.floor(p[1] / cell); let best = null, bd = maxM;
+      for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) for (const m of grid.get((gx + a) + ',' + (gy + b)) || []) { if (m === n || alias.has(m)) continue; const q = pos.get(m); const d = llDist(p, q); if (d < bd && !this.nodeEdges.get(m).includes(list[0])) { bd = d; best = m; } }
+      if (best) { alias.set(n, best); const ei = list[0], e = this.edges[ei]; if (e.a === n) e.a = best; if (e.b === n) e.b = best; this.nodeEdges.get(best).push(ei); this.nodeEdges.delete(n); merged++; } }
+    this.snapped = merged; return merged;
+  }
   // richting (eenheidsvector, in meters) aan het begin (of eind) van een rand, gemeten over ~30 m
   _bearing(g, atEnd) {
     const pts = atEnd ? g.slice().reverse() : g; const a = pts[0]; let b = pts[1], acc = 0;

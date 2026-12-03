@@ -1,0 +1,170 @@
+{
+ "routeId": "brussel-antwerpen",
+ "note": "Gegenereerde dienstregeling naar het patroon van het werkelijke aanbod (geen officiële dienstregeling).",
+ "lines": [
+  {
+   "id": "IC",
+   "product": "IC",
+   "label": "IC 08",
+   "trains": [
+    "nmbs_m7",
+    "nmbs_am96"
+   ],
+   "every": 30,
+   "dwell": 60,
+   "freight": false,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "05:47",
+     "last": "22:47",
+     "stops": [
+      "brussel-zuid",
+      "brussel-centraal",
+      "brussel-noord",
+      "schaerbeek-schaarbeek",
+      "vilvoorde",
+      "weerde",
+      "mechelen",
+      "mechelen-nekkerspoel",
+      "sint-katelijne-waver",
+      "duffel",
+      "kontich-lint",
+      "hove",
+      "mortsel-oude-god",
+      "antwerpen-berchem",
+      "antwerpen-centraal"
+     ],
+     "origin": "Brussel-Zuid",
+     "dest": "Antwerpen-Centraal",
+     "num": 801
+    },
+    {
+     "dir": -1,
+     "first": "05:47",
+     "last": "22:47",
+     "stops": [
+      "antwerpen-centraal",
+      "antwerpen-berchem",
+      "mortsel-oude-god",
+      "hove",
+      "kontich-lint",
+      "duffel",
+      "sint-katelijne-waver",
+      "mechelen-nekkerspoel",
+      "mechelen",
+      "weerde",
+      "vilvoorde",
+      "schaerbeek-schaarbeek",
+      "brussel-noord",
+      "brussel-centraal",
+      "brussel-zuid"
+     ],
+     "origin": "Antwerpen-Centraal",
+     "dest": "Brussel-Zuid",
+     "num": 802
+    }
+   ]
+  },
+  {
+   "id": "S1",
+   "product": "S",
+   "label": "S1",
+   "trains": [
+    "nmbs_am08"
+   ],
+   "every": 30,
+   "dwell": 40,
+   "freight": false,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "05:30",
+     "last": "23:00",
+     "stops": [
+      "brussel-zuid",
+      "brussel-centraal",
+      "brussel-noord",
+      "schaerbeek-schaarbeek",
+      "vilvoorde",
+      "weerde",
+      "mechelen",
+      "mechelen-nekkerspoel",
+      "sint-katelijne-waver",
+      "duffel",
+      "kontich-lint",
+      "hove",
+      "mortsel-oude-god",
+      "antwerpen-berchem",
+      "antwerpen-centraal"
+     ],
+     "origin": "Brussel-Zuid",
+     "dest": "Antwerpen-Centraal",
+     "num": 1501
+    },
+    {
+     "dir": -1,
+     "first": "05:30",
+     "last": "23:00",
+     "stops": [
+      "antwerpen-centraal",
+      "antwerpen-berchem",
+      "mortsel-oude-god",
+      "hove",
+      "kontich-lint",
+      "duffel",
+      "sint-katelijne-waver",
+      "mechelen-nekkerspoel",
+      "mechelen",
+      "weerde",
+      "vilvoorde",
+      "schaerbeek-schaarbeek",
+      "brussel-noord",
+      "brussel-centraal",
+      "brussel-zuid"
+     ],
+     "origin": "Antwerpen-Centraal",
+     "dest": "Brussel-Zuid",
+     "num": 1502
+    }
+   ]
+  },
+  {
+   "id": "GZ",
+   "product": "GZ",
+   "label": "Lineas",
+   "trains": [
+    "lineas_hle13"
+   ],
+   "every": 120,
+   "dwell": 60,
+   "freight": true,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "05:20",
+     "last": "21:20",
+     "stops": [
+      "brussel-zuid",
+      "antwerpen-centraal"
+     ],
+     "origin": "Brussel-Zuid",
+     "dest": "Antwerpen-Centraal",
+     "num": 45001
+    },
+    {
+     "dir": -1,
+     "first": "05:20",
+     "last": "21:20",
+     "stops": [
+      "antwerpen-centraal",
+      "brussel-zuid"
+     ],
+     "origin": "Antwerpen-Centraal",
+     "dest": "Brussel-Zuid",
+     "num": 45002
+    }
+   ]
+  }
+ ]
+}

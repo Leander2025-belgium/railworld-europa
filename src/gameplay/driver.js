@@ -11,7 +11,7 @@ import { settings } from '../core/settings.js';
 
 export function installDriver(game) {
   const sim = game.playerTrain, spec = sim.spec; const diff = game.cfg.difficulty || settings.difficulty;
-  const loco = ['loco'].includes(game.views.get(sim.id)?.cars[0].T.cab) || spec.cab === 'loco';
+  const loco = ['loco', 'tgv'].includes(game.views.get(sim.id)?.cars[0].T.cab) || spec.cab === 'loco' || spec.cab === 'tgv';
   const cold = diff === 'expert';
   const D = game.D = { master: 0, traction: 0, brake: cold ? 0.6 : 0.3, ed: 0, reverser: cold ? 0 : 1, mainSwitch: !cold, panto: !cold, lights: 1, wipers: 0, doorRelease: 0, afb: false, afbSet: 80, cabLight: false, cutoff: 0.6, emergencyLever: false, sanding: false };
   if (spec.traction !== 'electric') { D.panto = false; D.mainSwitch = spec.traction === 'diesel' ? !cold : true; }

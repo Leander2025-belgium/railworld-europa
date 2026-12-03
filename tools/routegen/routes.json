@@ -1332,6 +1332,760 @@
    "preferClasses": [
     "narrow_gauge"
    ]
+  },
+  {
+   "id": "paris-lille",
+   "name": "Paris Nord – LGV Nord – TGV Haute-Picardie – Lille-Europe",
+   "line": "LGV Nord (Ligne de Gonesse à Lille-Frontière)",
+   "country": "FR",
+   "classes": [
+    "standard_gauge",
+    "unknown"
+   ],
+   "via": [
+    {
+     "wp": [
+      2.3555,
+      48.896
+     ],
+     "label": "Paris Nord (voorterrein)",
+     "r": 40
+    },
+    "TGV Haute-Picardie",
+    "Lille-Europe"
+   ],
+   "majors": [
+    "Paris Gare du Nord",
+    "TGV Haute-Picardie",
+    "Lille-Europe"
+   ],
+   "rename": {
+    "Paris Gare du Nord": "Paris Nord"
+   },
+   "vmax": 300,
+   "sections": [],
+   "electrification": "25 kV 50 Hz",
+   "protection": "TVM 430 / KVB",
+   "defaultTrain": "tgv_duplex",
+   "maxGrade": 0.035,
+   "minSpacing": 4000,
+   "lines": [
+    {
+     "id": "TGV",
+     "product": "TGV",
+     "label": "TGV inOui",
+     "trains": [
+      "tgv_duplex",
+      "tgv_pos"
+     ],
+     "every": 60,
+     "first": "06:13",
+     "last": "21:13",
+     "stops": "major",
+     "num": 7011,
+     "dwell": 120,
+     "origin": "Paris Nord",
+     "dest": "Lille-Europe"
+    },
+    {
+     "id": "EST",
+     "product": "EST",
+     "label": "Eurostar",
+     "trains": [
+      "eurostar"
+     ],
+     "every": 60,
+     "first": "06:43",
+     "last": "20:43",
+     "stops": [
+      "Paris Gare du Nord",
+      "Lille-Europe"
+     ],
+     "num": 9311,
+     "dwell": 120,
+     "origin": "Paris Nord",
+     "dest": "London St Pancras"
+    },
+    {
+     "id": "OUI",
+     "product": "OUIGO",
+     "label": "OUIGO",
+     "trains": [
+      "ouigo"
+     ],
+     "every": 180,
+     "first": "07:25",
+     "last": "19:25",
+     "stops": "major",
+     "num": 7801,
+     "dwell": 120
+    }
+   ],
+   "headTo": [
+    2.354973,
+    48.8804
+   ],
+   "headPast": 250,
+   "headStation": "Paris Gare du Nord",
+   "skipStations": [
+    "Paris Gare du Nord (RER)"
+   ]
+  },
+  {
+   "id": "koeln-frankfurt",
+   "name": "Köln – Siegburg/Bonn – Montabaur – Frankfurt Flughafen – Frankfurt (Main) Hbf",
+   "line": "SFS Köln–Rhein/Main (Strecke 2690)",
+   "country": "DE",
+   "classes": [
+    "standard_gauge",
+    "unknown"
+   ],
+   "via": [
+    "Köln Hauptbahnhof",
+    "Siegburg/Bonn",
+    "Montabaur",
+    "Frankfurt am Main Flughafen Fernbahnhof",
+    "Frankfurt (Main) Hauptbahnhof"
+   ],
+   "majors": [
+    "Köln Hauptbahnhof",
+    "Siegburg/Bonn",
+    "Montabaur",
+    "Frankfurt am Main Flughafen Fernbahnhof",
+    "Frankfurt (Main) Hauptbahnhof"
+   ],
+   "rename": {
+    "Frankfurt am Main Flughafen Fernbahnhof": "Frankfurt Flughafen Fernbf",
+    "Frankfurt (Main) Hauptbahnhof": "Frankfurt (Main) Hbf",
+    "Köln Hauptbahnhof": "Köln Hbf"
+   },
+   "vmax": 300,
+   "sections": [],
+   "electrification": "15 kV 16,7 Hz",
+   "protection": "LZB/ETCS / PZB",
+   "defaultTrain": "ice3",
+   "maxGrade": 0.04,
+   "minSpacing": 3000,
+   "lines": [
+    {
+     "id": "ICE",
+     "product": "ICE",
+     "label": "ICE",
+     "trains": [
+      "ice3",
+      "ice408"
+     ],
+     "every": 30,
+     "first": "05:42",
+     "last": "22:12",
+     "stops": "major",
+     "num": 101,
+     "dwell": 120,
+     "origin": "Köln Hbf",
+     "dest": "München Hbf"
+    },
+    {
+     "id": "ICEB",
+     "product": "ICE",
+     "label": "ICE Brussel",
+     "trains": [
+      "ice406"
+     ],
+     "every": 120,
+     "first": "07:05",
+     "last": "19:05",
+     "stops": [
+      "Köln Hauptbahnhof",
+      "Frankfurt am Main Flughafen Fernbahnhof",
+      "Frankfurt (Main) Hauptbahnhof"
+     ],
+     "num": 11,
+     "dwell": 120,
+     "origin": "Brussel-Zuid",
+     "dest": "Frankfurt (Main) Hbf"
+    }
+   ]
+  },
+  {
+   "id": "brussel-antwerpen",
+   "name": "Brussel-Zuid – Brussel-Centraal – Brussel-Noord – Mechelen – Antwerpen-Centraal",
+   "line": "Lijn 0 / 25",
+   "country": "BE",
+   "classes": [
+    "standard_gauge",
+    "unknown"
+   ],
+   "via": [
+    "Bruxelles-Midi - Brussel-Zuid",
+    "Bruxelles-Central - Brussel-Centraal",
+    "Bruxelles-Nord - Brussel-Noord",
+    "Mechelen",
+    "Antwerpen-Centraal"
+   ],
+   "majors": [
+    "Bruxelles-Midi - Brussel-Zuid",
+    "Bruxelles-Central - Brussel-Centraal",
+    "Bruxelles-Nord - Brussel-Noord",
+    "Mechelen",
+    "Antwerpen-Centraal"
+   ],
+   "rename": {
+    "Bruxelles-Midi - Brussel-Zuid": "Brussel-Zuid",
+    "Bruxelles-Central - Brussel-Centraal": "Brussel-Centraal",
+    "Bruxelles-Nord - Brussel-Noord": "Brussel-Noord"
+   },
+   "vmax": 160,
+   "sections": [],
+   "electrification": "3 kV DC",
+   "protection": "TBL1+ / ETCS",
+   "defaultTrain": "nmbs_m7",
+   "maxGrade": 0.025,
+   "minSpacing": 1500,
+   "lines": [
+    {
+     "id": "IC",
+     "product": "IC",
+     "label": "IC 08",
+     "trains": [
+      "nmbs_m7",
+      "nmbs_am96"
+     ],
+     "every": 30,
+     "first": "05:47",
+     "last": "22:47",
+     "stops": "major",
+     "num": 801,
+     "dwell": 60
+    },
+    {
+     "id": "S1",
+     "product": "S",
+     "label": "S1",
+     "trains": [
+      "nmbs_am08"
+     ],
+     "every": 30,
+     "first": "05:30",
+     "last": "23:00",
+     "stops": "all",
+     "num": 1501,
+     "dwell": 40
+    },
+    {
+     "id": "GZ",
+     "product": "GZ",
+     "label": "Lineas",
+     "trains": [
+      "lineas_hle13"
+     ],
+     "every": 120,
+     "first": "05:20",
+     "last": "21:20",
+     "stops": [
+      "Bruxelles-Midi - Brussel-Zuid",
+      "Antwerpen-Centraal"
+     ],
+     "num": 45001,
+     "dwell": 0,
+     "freight": true
+    }
+   ]
+  },
+  {
+   "id": "gent-kortrijk-lille",
+   "name": "Gent-Sint-Pieters – Kortrijk – Moeskroen – Lille-Flandres",
+   "line": "Lijn 75 / 75A",
+   "country": "BE",
+   "classes": [
+    "standard_gauge",
+    "unknown"
+   ],
+   "via": [
+    "Gent-Sint-Pieters",
+    "Kortrijk",
+    "Mouscron - Moeskroen",
+    "Lille-Flandres"
+   ],
+   "majors": [
+    "Gent-Sint-Pieters",
+    "Kortrijk",
+    "Mouscron - Moeskroen",
+    "Lille-Flandres"
+   ],
+   "rename": {
+    "Mouscron - Moeskroen": "Moeskroen"
+   },
+   "vmax": 160,
+   "sections": [],
+   "electrification": "3 kV DC / 25 kV 50 Hz",
+   "protection": "TBL1+ / KVB",
+   "defaultTrain": "nmbs_am08",
+   "maxGrade": 0.02,
+   "minSpacing": 2000,
+   "lines": [
+    {
+     "id": "IC",
+     "product": "IC",
+     "label": "IC 23",
+     "trains": [
+      "nmbs_am08",
+      "nmbs_am96"
+     ],
+     "every": 60,
+     "first": "05:58",
+     "last": "21:58",
+     "stops": "major",
+     "num": 2301,
+     "dwell": 60
+    },
+    {
+     "id": "L",
+     "product": "L",
+     "label": "L",
+     "trains": [
+      "nmbs_am80",
+      "nmbs_am08"
+     ],
+     "every": 60,
+     "first": "06:15",
+     "last": "20:15",
+     "stops": "all",
+     "num": 3101,
+     "dwell": 40
+    }
+   ]
+  },
+  {
+   "id": "brugge-knokke",
+   "name": "Brugge – Knokke",
+   "line": "Lijn 51B",
+   "country": "BE",
+   "classes": [
+    "standard_gauge",
+    "unknown"
+   ],
+   "via": [
+    "Brugge",
+    "Knokke"
+   ],
+   "majors": [
+    "Brugge",
+    "Knokke"
+   ],
+   "vmax": 120,
+   "sections": [],
+   "electrification": "3 kV DC",
+   "protection": "TBL1+",
+   "defaultTrain": "nmbs_am08",
+   "maxGrade": 0.015,
+   "minSpacing": 1500,
+   "lines": [
+    {
+     "id": "IC",
+     "product": "IC",
+     "label": "IC 03",
+     "trains": [
+      "nmbs_am08",
+      "nmbs_am96"
+     ],
+     "every": 60,
+     "first": "05:40",
+     "last": "22:40",
+     "stops": "all",
+     "num": 701,
+     "dwell": 40
+    }
+   ]
+  },
+  {
+   "id": "brugge-blankenberge",
+   "name": "Brugge – Blankenberge",
+   "line": "Lijn 51",
+   "country": "BE",
+   "classes": [
+    "standard_gauge",
+    "unknown"
+   ],
+   "via": [
+    "Brugge",
+    "Blankenberge"
+   ],
+   "majors": [
+    "Brugge",
+    "Blankenberge"
+   ],
+   "vmax": 120,
+   "sections": [],
+   "electrification": "3 kV DC",
+   "protection": "TBL1+",
+   "defaultTrain": "nmbs_am96",
+   "maxGrade": 0.015,
+   "minSpacing": 1500,
+   "lines": [
+    {
+     "id": "IC",
+     "product": "IC",
+     "label": "IC 32",
+     "trains": [
+      "nmbs_am96",
+      "nmbs_am08"
+     ],
+     "every": 60,
+     "first": "05:50",
+     "last": "22:50",
+     "stops": "all",
+     "num": 3201,
+     "dwell": 40
+    }
+   ]
+  },
+  {
+   "id": "hamburg-odense",
+   "name": "Hamburg – Neumünster – Rendsburg – Flensburg – Padborg – Odense",
+   "line": "Strecke 1040 / Jyllandslinjen",
+   "country": "DE",
+   "classes": [
+    "standard_gauge",
+    "unknown"
+   ],
+   "via": [
+    "Hamburg Hauptbahnhof",
+    "Neumünster",
+    "Rendsburg",
+    "Flensburg / Flensborg",
+    "Padborg",
+    "Kolding",
+    "Odense"
+   ],
+   "majors": [
+    "Hamburg Hauptbahnhof",
+    "Neumünster",
+    "Rendsburg",
+    "Flensburg / Flensborg",
+    "Padborg",
+    "Kolding",
+    "Odense"
+   ],
+   "rename": {
+    "Hamburg Hauptbahnhof": "Hamburg Hbf",
+    "Flensburg / Flensborg": "Flensburg"
+   },
+   "vmax": 160,
+   "sections": [],
+   "electrification": "15 kV 16,7 Hz / 25 kV 50 Hz",
+   "protection": "PZB / ATC",
+   "defaultTrain": "dsb_ic3",
+   "maxGrade": 0.02,
+   "minSpacing": 3000,
+   "landmarks": [
+    {
+     "name": "Rendsburger Hochbrücke",
+     "lat": 54.2905,
+     "lon": 9.6738,
+     "kind": "bridge"
+    },
+    {
+     "name": "Lillebæltsbroen (Den gamle Lillebæltsbro)",
+     "lat": 55.5226,
+     "lon": 9.7568,
+     "kind": "bridge"
+    }
+   ],
+   "lines": [
+    {
+     "id": "IC",
+     "product": "IC",
+     "label": "IC/EC Hamburg–Aarhus",
+     "trains": [
+      "dsb_ic3",
+      "ec"
+     ],
+     "every": 120,
+     "first": "06:02",
+     "last": "20:02",
+     "stops": "major",
+     "num": 381,
+     "dwell": 120,
+     "origin": "Hamburg Hbf",
+     "dest": "Aarhus H"
+    },
+    {
+     "id": "RE",
+     "product": "RE",
+     "label": "RE 7",
+     "trains": [
+      "flirt"
+     ],
+     "every": 60,
+     "first": "05:30",
+     "last": "22:30",
+     "stops": "all",
+     "num": 21001,
+     "dwell": 40
+    },
+    {
+     "id": "GZ",
+     "product": "GZ",
+     "label": "Güterzug",
+     "trains": [
+      "br185"
+     ],
+     "every": 120,
+     "first": "04:40",
+     "last": "22:40",
+     "stops": [
+      "Hamburg Hauptbahnhof",
+      "Padborg"
+     ],
+     "num": 41001,
+     "dwell": 0,
+     "freight": true
+    }
+   ]
+  },
+  {
+   "id": "luxembourg-metz",
+   "name": "Luxembourg – Thionville – Metz",
+   "line": "Ligne Metz–Luxembourg",
+   "country": "LU",
+   "classes": [
+    "standard_gauge",
+    "unknown"
+   ],
+   "via": [
+    {
+     "n": "Luxembourg",
+     "cc": "LU"
+    },
+    "Thionville",
+    "Metz"
+   ],
+   "majors": [
+    "Luxembourg",
+    "Thionville",
+    "Metz"
+   ],
+   "vmax": 160,
+   "sections": [],
+   "electrification": "25 kV 50 Hz",
+   "protection": "ETCS / KVB",
+   "defaultTrain": "cfl_coradia",
+   "maxGrade": 0.015,
+   "minSpacing": 2500,
+   "lines": [
+    {
+     "id": "TER",
+     "product": "TER",
+     "label": "TER Grand Est",
+     "trains": [
+      "cfl_coradia",
+      "cfl_kiss"
+     ],
+     "every": 30,
+     "first": "05:35",
+     "last": "22:35",
+     "stops": "all",
+     "num": 88701,
+     "dwell": 45
+    }
+   ]
+  },
+  {
+   "id": "brussel-namen-luxembourg",
+   "name": "Brussel-Luxemburg – Namen – Ciney – Libramont – Aarlen – Luxembourg",
+   "line": "Lijn 161 / 162",
+   "country": "BE",
+   "classes": [
+    "standard_gauge",
+    "unknown"
+   ],
+   "via": [
+    "Bruxelles-Luxembourg - Brussel-Luxemburg",
+    "Namur",
+    "Arlon",
+    {
+     "n": "Luxembourg",
+     "cc": "LU"
+    }
+   ],
+   "majors": [
+    "Bruxelles-Luxembourg - Brussel-Luxemburg",
+    "Namur",
+    "Arlon",
+    "Luxembourg"
+   ],
+   "rename": {
+    "Bruxelles-Luxembourg - Brussel-Luxemburg": "Brussel-Luxemburg"
+   },
+   "vmax": 160,
+   "sections": [],
+   "electrification": "3 kV DC / 25 kV 50 Hz",
+   "protection": "TBL1+ / ETCS",
+   "defaultTrain": "nmbs_am08",
+   "maxGrade": 0.017,
+   "minSpacing": 3000,
+   "lines": [
+    {
+     "id": "IC",
+     "product": "IC",
+     "label": "IC 16",
+     "trains": [
+      "nmbs_am08",
+      "nmbs_i11"
+     ],
+     "every": 60,
+     "first": "05:52",
+     "last": "21:52",
+     "stops": "major",
+     "num": 1601,
+     "dwell": 60
+    },
+    {
+     "id": "GZ",
+     "product": "GZ",
+     "label": "Lineas",
+     "trains": [
+      "lineas_hle13"
+     ],
+     "every": 180,
+     "first": "05:00",
+     "last": "20:00",
+     "stops": [
+      "Namur",
+      "Arlon"
+     ],
+     "num": 46001,
+     "dwell": 0,
+     "freight": true
+    }
+   ]
+  },
+  {
+   "id": "rotterdam-amsterdam",
+   "name": "Rotterdam Centraal – Den Haag HS – Leiden Centraal – Schiphol – Amsterdam Centraal",
+   "line": "Oude Lijn",
+   "country": "NL",
+   "classes": [
+    "standard_gauge",
+    "unknown"
+   ],
+   "via": [
+    "Rotterdam Centraal",
+    "Den Haag HS",
+    "Leiden Centraal",
+    "Schiphol Airport",
+    "Amsterdam Centraal"
+   ],
+   "majors": [
+    "Rotterdam Centraal",
+    "Den Haag HS",
+    "Leiden Centraal",
+    "Schiphol Airport",
+    "Amsterdam Centraal"
+   ],
+   "vmax": 140,
+   "sections": [],
+   "electrification": "1,5 kV DC",
+   "protection": "ATB-EG",
+   "defaultTrain": "ns_virm",
+   "maxGrade": 0.02,
+   "minSpacing": 2000,
+   "lines": [
+    {
+     "id": "IC",
+     "product": "IC",
+     "label": "Intercity",
+     "trains": [
+      "ns_virm",
+      "ns_icng",
+      "ns_icm"
+     ],
+     "every": 15,
+     "first": "05:30",
+     "last": "23:30",
+     "stops": "major",
+     "num": 2101,
+     "dwell": 60
+    },
+    {
+     "id": "SPR",
+     "product": "SPR",
+     "label": "Sprinter",
+     "trains": [
+      "ns_sng",
+      "ns_slt"
+     ],
+     "every": 30,
+     "first": "05:45",
+     "last": "23:45",
+     "stops": "all",
+     "num": 5101,
+     "dwell": 40
+    }
+   ]
+  },
+  {
+   "id": "munchen-garmisch",
+   "name": "München Hbf – Weilheim – Murnau – Garmisch-Partenkirchen",
+   "line": "Strecke 5500 / 5504",
+   "country": "DE",
+   "classes": [
+    "standard_gauge",
+    "unknown"
+   ],
+   "via": [
+    "München Hauptbahnhof",
+    "Weilheim (Oberbayern)",
+    "Murnau",
+    "Garmisch-Partenkirchen"
+   ],
+   "majors": [
+    "München Hauptbahnhof",
+    "Weilheim (Oberbayern)",
+    "Murnau",
+    "Garmisch-Partenkirchen"
+   ],
+   "rename": {
+    "München Hauptbahnhof": "München Hbf"
+   },
+   "vmax": 140,
+   "sections": [],
+   "electrification": "15 kV 16,7 Hz",
+   "protection": "PZB",
+   "defaultTrain": "talent2",
+   "maxGrade": 0.025,
+   "minSpacing": 2500,
+   "lines": [
+    {
+     "id": "RB",
+     "product": "RB",
+     "label": "RB 6",
+     "trains": [
+      "talent2"
+     ],
+     "every": 60,
+     "first": "05:20",
+     "last": "23:20",
+     "stops": "all",
+     "num": 59501,
+     "dwell": 40
+    },
+    {
+     "id": "EC",
+     "product": "EC",
+     "label": "EC/RE",
+     "trains": [
+      "ec",
+      "br218"
+     ],
+     "every": 120,
+     "first": "07:32",
+     "last": "19:32",
+     "stops": "major",
+     "num": 3501,
+     "dwell": 60
+    }
+   ]
   }
  ]
 }

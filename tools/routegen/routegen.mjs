@@ -21,11 +21,11 @@ const b64 = (i16) => Buffer.from(i16.buffer, i16.byteOffset, i16.byteLength).toS
 async function gen(spec, net, dem) {
   log(`\n== ${spec.id}: ${spec.name}`);
   const find = (n, cc) => { const c = stationsAll.filter(s => (s.n === n || s.n === n.replace(/ Hbf$/, ' Hauptbahnhof')) && (!cc || s.cc === cc)); if (!c.length) throw new Error('station niet gevonden: ' + n); return c.sort((a, b) => (a.k === 'station' ? 0 : 1) - (b.k === 'station' ? 0 : 1) || a.d - b.d)[0]; };
-  const via = spec.via.map(v => typeof v === 'string' ? find(v) : find(v.n, v.cc));
+  const via = spec.via.map(v => typeof v === 'string' ? find(v) : v.wp ? { id: 'wp:' + v.wp.join(','), n: v.label || 'tussenpunt', lon: v.wp[0], lat: v.wp[1], d: v.r || 60, wp: true } : find(v.n, v.cc)); // wp = tussenpunt op het spoor (geen station), om de juiste lijn af te dwingen
   // 1. routeren langs de via-stations, met doorlopende rijrichting
   const legsAll = []; let lastDir = null;
   for (let i = 0; i < via.length - 1; i++) {
-    const a = via[i], b = via[i + 1]; const cand = (s) => { const c = net.candidates(s.lon, s.lat, s.d + 160, spec.preferClasses || spec.classes); if (!c.length) { const e = net.edgeOf(s.e[0], s.e[1]); return [{ edge: e.i, pi: s.e[2] }]; } return c; };
+    const a = via[i], b = via[i + 1]; const cand = (s) => { let c = net.candidates(s.lon, s.lat, s.d + 160, spec.preferClasses || spec.classes); if ((spec.surface || []).includes(s.n)) c = c.filter(k => !(net.edges[k.edge].tun || []).some(([x, y]) => k.pi >= x && k.pi <= y)); /* bovengronds station: ondergrondse perrons (RER, S-Bahn) uitsluiten */ if (!c.length) { const e = net.edgeOf(s.e[0], s.e[1]); return [{ edge: e.i, pi: s.e[2] }]; } return c; };
     let from = cand(a), startDirs = [1, -1];
     if (legsAll.length) { const L = legsAll[legsAll.length - 1]; from = [{ edge: L.e, pi: L.to }]; startDirs = [L.dir]; legsAll.pop(); }
     const r = net.route(from, cand(b), { classes: spec.classes, startDirs, maxTurnDeg: spec.maxTurnDeg || 65 });
@@ -44,13 +44,14 @@ async function gen(spec, net, dem) {
   last.to = last.dir > 0 ? le.g.length - 1 : 0; const tail = walk(last.e, last.dir, RUN - tailRest); legsAll.push(...tail.legs);
   const first = legsAll[0]; const fe = net.edges[first.e];
   const headRest = first.dir > 0 ? llDist(fe.g[0], fe.g[first.from]) : llDist(fe.g[fe.g.length - 1], fe.g[first.from]);
-  first.from = first.dir > 0 ? 0 : fe.g.length - 1; const head = walk(first.e, -first.dir, RUN - headRest);
+  first.from = first.dir > 0 ? 0 : fe.g.length - 1; const head = spec.headTo ? { legs: [], acc: 0 } : walk(first.e, -first.dir, RUN - headRest); // headTo: kopstation ontbreekt in de graaf -> procedureel naar het echte stationspunt
   const headLegs = head.legs.reverse().map(L => ({ e: L.e, dir: -L.dir, from: L.to, to: L.from })); legsAll.unshift(...headLegs);
   const A = net.assemble(legsAll); let pts = A.pts, cum = A.cum;
   // verlengen indien doodlopend (kopstation): recht doorgetrokken, gemarkeerd als procedureel
   const extend = (atEnd, meters) => { if (meters <= 50) return 0; const p = atEnd ? pts[pts.length - 1] : pts[0], q = atEnd ? pts[pts.length - 2] : pts[1]; const dx = p[0] - q[0], dy = p[1] - q[1], l = llDist(p, q) || 1; const n = Math.ceil(meters / 50), add = [];
     for (let k = 1; k <= n; k++) add.push([p[0] + dx / l * 50 * k, p[1] + dy / l * 50 * k]); if (atEnd) pts = pts.concat(add); else pts = add.reverse().concat(pts); return n * 50; };
-  const extHead = extend(false, RUN - headRest - head.acc), extTail = extend(true, RUN - tailRest - tail.acc);
+  const extendTo = (to, past) => { const p = pts[0], d = llDist(p, to), n = Math.ceil((d + past) / 50), dx = (to[0] - p[0]) / d, dy = (to[1] - p[1]) / d, add = []; for (let k = 1; k <= n; k++) add.push([p[0] + dx * 50 * k, p[1] + dy * 50 * k]); pts = add.reverse().concat(pts); return n * 50; };
+  const extHead = spec.headTo ? extendTo(spec.headTo, spec.headPast ?? 250) : extend(false, RUN - headRest - head.acc), extTail = extend(true, RUN - tailRest - tail.acc);
   cum = [0]; for (let i = 1; i < pts.length; i++) cum.push(cum[i - 1] + llDist(pts[i - 1], pts[i])); const L = cum[cum.length - 1];
   const shift = extHead; const tunnels = A.tunnels.map(([a, b]) => [a + shift, b + shift]), bridges = A.bridges.map(([a, b]) => [a + shift, b + shift]);
   log(`  lengte ${(L / 1000).toFixed(1)} km (incl. doorloop), tunnels ${tunnels.length}, bruggen ${bridges.length}, procedurele verlenging ${extHead}+${extTail} m`);
@@ -71,11 +72,11 @@ async function gen(spec, net, dem) {
   const proj = ([lon, lat]) => [(lon - refLon) * cosLat * 111320, -(lat - refLat) * 110540];
   const XY = PS.map(proj); const grid = new Map(); XY.forEach((p, i) => { const k = Math.floor(p[0] / 300) + ',' + Math.floor(p[1] / 300); if (!grid.has(k)) grid.set(k, []); grid.get(k).push(i); });
   const nearestI = (x, y, R = 1) => { let best = -1, bd = 1e18; const cx = Math.floor(x / 300), cy = Math.floor(y / 300); for (let a = -R; a <= R; a++) for (let b = -R; b <= R; b++) for (const i of grid.get((cx + a) + ',' + (cy + b)) || []) { const d = (XY[i][0] - x) ** 2 + (XY[i][1] - y) ** 2; if (d < bd) { bd = d; best = i; } } return best < 0 ? null : { i: best, d: Math.sqrt(bd) }; };
-  const required = new Set(via.map(v => v.id)); const defs = spec.stations || null; let list = [];
+  const required = new Set(via.filter(v => !v.wp).map(v => v.id)); if (spec.headStation) required.add(find(spec.headStation).id); const defs = spec.stations || null; let list = [];
   if (defs) { for (const d of defs) { let s; try { s = find(d.osm || d.name, d.cc); } catch (e) { if (d.lat == null) throw e; s = { n: null, lat: d.lat, lon: d.lon }; log('  ' + d.name + ': niet als OSM-station gevonden, coördinaat uit v2 gebruikt'); } const n = nearestI(...proj([s.lon, s.lat]), 2); if (!n) throw new Error('station buiten route ' + d.name); list.push({ ...d, osm: s.n || d.name, lat: s.lat, lon: s.lon, i: n.i, req: true, wd: s.wd, uic: s.uic }); } }
   else for (const s of stationsAll) { const p = proj([s.lon, s.lat]); const n = nearestI(p[0], p[1], 2); if (!n) continue; const isReq = required.has(s.id); if (!isReq && n.d > (s.k === 'station' ? 90 : 60)) continue; if (spec.skipStations && spec.skipStations.includes(s.n)) continue; list.push({ osm: s.n, lat: s.lat, lon: s.lon, i: n.i, req: isReq, k: s.k, wd: s.wd, uic: s.uic, cc: s.cc }); }
   list.sort((a, b) => a.i - b.i);
-  { const iA = nearestI(...proj([via[0].lon, via[0].lat]), 3)?.i ?? 0, iB = nearestI(...proj([via[via.length - 1].lon, via[via.length - 1].lat]), 3)?.i ?? N - 1; list = list.filter(s => s.req || (s.i >= iA - 5 && s.i <= iB + 5)); }
+  { const iA = spec.headTo ? 0 : nearestI(...proj([via[0].lon, via[0].lat]), 3)?.i ?? 0, iB = nearestI(...proj([via[via.length - 1].lon, via[via.length - 1].lat]), 3)?.i ?? N - 1; list = list.filter(s => s.req || (s.i >= iA - 5 && s.i <= iB + 5)); }
   // eindstations: perron volledig op het spoor (kopstation: midden van het perron een halve perronlengte vóór het eind)
   const minSp = spec.minSpacing || 1800; const out = [];
   for (const s of list) { const prev = out[out.length - 1]; if (prev && (s.i - prev.i) * STEP < minSp) { if (s.req && !prev.req) out[out.length - 1] = s; continue; } out.push(s); }
@@ -133,7 +134,7 @@ async function gen(spec, net, dem) {
   }
   const kb = Math.round(fs.statSync(path.join(ROOT, 'data/routes', spec.id + '.json')).size / 1024);
   log(`  ${stations.length} stations, ${tunOut.length} tunnels (${tunOut.reduce((a, t) => a + t.len, 0)} m), ${briOut.length} bruggen, hoogte ${Math.round(Math.min(...Hs))}–${Math.round(Math.max(...Hs))} m, ${kb} kB`);
-  return { id: spec.id, name: spec.name, country: spec.country, countries: countries.map(c => c.cc), km: Math.round((L - extHead - extTail - 2 * RUN + headRest + tailRest) / 100) / 10, stations: stations.length, tunnels: tunOut.length, bridges: briOut.length, minElev: Math.round(Math.min(...Hs)), maxElev: Math.round(Math.max(...Hs)), from: stations[0].name, to: stations[stations.length - 1].name, narrow: !!spec.narrow, protection: spec.protection, sizeKB: kb, tutorial: spec.tutorial || null, defaultTrain: spec.defaultTrain, start: stations.map(s => ({ id: s.id, name: s.name, lat: s.lat, lon: s.lon, cat: s.cat })) };
+  return { id: spec.id, name: spec.name, country: spec.country, electrification: spec.electrification, minPlatform: Math.min(...stations.filter(x => (x.cat || 0) >= 2 && x.platformLen).map(x => x.platformLen).concat([9999])),  countries: countries.map(c => c.cc), km: Math.round((L - extHead - extTail - 2 * RUN + headRest + tailRest) / 100) / 10, stations: stations.length, tunnels: tunOut.length, bridges: briOut.length, minElev: Math.round(Math.min(...Hs)), maxElev: Math.round(Math.max(...Hs)), from: stations[0].name, to: stations[stations.length - 1].name, narrow: !!spec.narrow, protection: spec.protection, sizeKB: kb, tutorial: spec.tutorial || null, defaultTrain: spec.defaultTrain, start: stations.map(s => ({ id: s.id, name: s.name, lat: s.lat, lon: s.lon, cat: s.cat })) };
 }
 
 const ccs = ['DE', 'BE', 'NL', 'LU', 'DK', 'FR', 'CH', 'AT'];
