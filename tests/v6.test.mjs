@@ -59,3 +59,24 @@ test('dodemansinrichting volgt het land: VACMA (FR) remt pas na 60 s, SIFA (DE) 
   const run = (cc, sec) => { const s = new SIFA(); s.configure(cc); for (let t = 0; t < sec; t += 0.1) s.step(0.1, 20); return s.state; };
   assert.equal(run('DE', 36), 'brake'); assert.equal(run('FR', 36), 'ok'); assert.equal(run('FR', 58), 'buzzer'); assert.equal(run('FR', 61), 'brake');
 });
+
+// --- eigen GLB-treinmodellen: manifest, integriteit en structuur ---
+import crypto from 'crypto';
+const MAN = JSON.parse(fs.readFileSync('assets/trains/manifest.json', 'utf8'));
+const glbJson = (file) => { const b = fs.readFileSync('assets/trains/' + file); assert.equal(b.readUInt32LE(0), 0x46546c67, 'glTF-magic'); assert.equal(b.readUInt32LE(4), 2); assert.equal(b.readUInt32LE(8), b.length); const n = b.readUInt32LE(12); return { j: JSON.parse(b.subarray(20, 20 + n)), b }; };
+test('GLB-manifest: bestanden bestaan, sha256 klopt, CC0, drie LOD-niveaus met dalend aantal driehoeken', () => {
+  assert.equal(MAN.license, 'CC0-1.0'); const seen = new Set();
+  for (const m of MAN.models) { if (m.aliasOf) { assert.ok(MAN.models.some(x => x.key === m.aliasOf && !x.aliasOf), m.key + ' alias'); continue; }
+    const b = fs.readFileSync('assets/trains/' + m.file); assert.equal(crypto.createHash('sha256').update(b).digest('hex'), m.sha256, m.file);
+    assert.equal(m.triangles.length, 3); assert.ok(m.triangles[0] > 50000 && m.triangles[0] > m.triangles[1] && m.triangles[1] > m.triangles[2], m.key + ' LOD-driehoeken'); seen.add(m.key.split(':')[0]); }
+  for (const t of ['ice3', 'tgv_duplex', 'nmbs_m7']) assert.ok(seen.has(t), t);
+});
+test('GLB-structuur: LOD0/1/2-meshes, wielstel- en deurknopen, extras (lichten, draaistellen, cabine-oog op stuurrijtuigen)', () => {
+  for (const m of MAN.models.filter(x => !x.aliasOf)) { const { j } = glbJson(m.file);
+    const names = j.nodes.map(n => n.name || ''); for (const k of ['LOD0', 'LOD1', 'LOD2', 'WHEELSET']) assert.ok(names.some(n => n.startsWith(k)), m.key + ' mist ' + k);
+    assert.ok((j.extensionsUsed || []).includes('KHR_mesh_quantization'));
+    const ex = j.nodes.find(n => n.extras && n.extras.license)?.extras; assert.ok(ex, m.key + ' extras'); assert.equal(ex.license, 'CC0-1.0'); assert.equal(ex.bogies.length, 2);
+    for (const acc of j.accessors) if (acc.min && acc.max && acc.type === 'VEC3' && !acc.normalized) for (const v of [...acc.min, ...acc.max]) assert.ok(Number.isFinite(v));
+    if (/ice3e|tgvpc|m7ctrl/.test(m.key)) { assert.equal(ex.cabEye.length, 5); assert.ok(ex.cabEye[4] > ex.cabEye[3], 'ruit boven > onder'); assert.ok(ex.lights.w.length >= 2); }
+  }
+});

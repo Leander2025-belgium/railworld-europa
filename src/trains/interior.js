@@ -1,4 +1,5 @@
 // Doorloopbare treininterieurs: meshes + botsingsboxen + vloeren (incl. trappen) + interactiepunten, in lokale rijtuigcoördinaten.
+import { buildM7Interior } from './interiorM7.js';
 import * as THREE from 'three';
 import { Batch } from '../rendering/geo.js';
 import { canvasTexture } from '../rendering/textures.js';
@@ -10,6 +11,7 @@ const SEAT = { ice2nd: 0x7d1d28, ice1st: 0x5b5f66, ic2nd: 0x2f4f7a, ic1st: 0x6a2
 export const INTERIOR_LIGHT = { v: 1 };
 export function buildInterior(T, train, carIndex, opts = {}) {
   const type = T.interior; if (!type) return null;
+  if (T.glb && /^m7/.test(T.code) && T.glb.windows) return buildM7Interior(T, train, carIndex); // 6.0: vernieuwd M7-interieur (sluit aan op het GLB-exterieur)
   const g = new THREE.Group(); g.name = 'interior'; const B = new Batch();
   const rnd = mulberry(carIndex * 977 + 13);
   const L = T.L, W = T.W, by = T.by, hw = W / 2 - 0.16;

@@ -1,5 +1,6 @@
 // Spelsessie: verbindt simulatie (verkeer, beveiliging, weer) met weergave (wereld, treinen, stations, mensen),
 // camera's, geluid en de speelmodi. Simulatie draait op vaste stap (30 Hz) los van de renderfrequentie.
+import { loadTrainModels } from '../trains/glbTrains.js';
 import * as THREE from 'three';
 import { Route } from '../world/routeCore.js';
 import { composeJourney, composeTimetable } from '../world/continental.js';
@@ -65,6 +66,8 @@ export class Game {
     this.catalog = makeCatalog(D.trains); progress(0.15, t('load.timetable'));
     await new Promise(r => setTimeout(r, 20));
     this.runs = generateTimetable(this.ctx, D.tt, this.catalog, { seed: cfg.seed || 7 });
+    // 6.0: GLB-treinmodellen laden voor de treinen in deze rit (speler + dienstregeling); procedureel als ze ontbreken
+    if ((gfx().trainGlb ?? 1) > 0) { const ids = new Set([cfg.trainId, ...this.runs.map(r => r.baseTypeId || r.typeId)].filter(Boolean)); try { this.glbTrains = await loadTrainModels(ids); } catch (e) { console.warn('GLB-treinen', e.message); } }
     this.time = cfg.time ?? 8 * 3600;
     // weer
     let wtype = cfg.weather || 'clear'; this.liveWx = null;

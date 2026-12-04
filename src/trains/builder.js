@@ -4,6 +4,7 @@ import * as THREE from 'three';
 import { Batch, mergeGeometries } from '../rendering/geo.js';
 import { sectionPts, loftGeo, NOSES } from './shapes.js';
 import { lerp } from '../core/util.js';
+import { modelFor } from './glbTrains.js';
 
 const CACHE = new Map(), MATC = new Map();
 function paint(hex, vc = false) { const k = hex + (vc ? 'v' : ''); if (!MATC.has(k)) MATC.set(k, new THREE.MeshPhysicalMaterial({ color: vc ? 0xffffff : hex, vertexColors: vc, roughness: 0.32, metalness: 0.15, clearcoat: 0.6, clearcoatRoughness: 0.25 })); return MATC.get(k); }
@@ -16,6 +17,7 @@ const hex = (s) => typeof s === 'string' ? parseInt(s.replace('#', ''), 16) : s;
 
 // ----------------- definities per rijtuigcode -----------------
 export const carLen = (train, code) => (train.carLen && train.carLen[code]) || train.carLengths[code];
+export function carDef(code, train) { return def(code, train); }
 function def(code, train) { // per-trein maataanpassing (bv. meterspoor RhB: smaller en lager)
   const d = def0(code, train), b = train.body; if (!b || !d) return d;
   if (b.W) { const k = b.W / 2.92; d.W *= k; } if (b.H) { d.H *= b.H; } d.gaugeHalf = train.narrow ? 0.5 : 0.7175; return d;
@@ -98,6 +100,9 @@ export function carTemplate(code, train) {
   if (d.kind === 'steam') buildSteam(B, T, L); else if (d.kind === 'tender') buildTender(B, T, L); else if (d.kind === 'hood') buildHood(B, T, L, d); else if (d.kind === 'wagon') buildWagon(B, T, L, d); else buildBody(B, T, L, d, train);
   if (d.bogies && d.kind !== 'steam' && d.kind !== 'tender') for (const x of d.bogies) addBogie(B, T, x, d.axleR || 0.46, d.kind === 'wagon' || d.kind === 'loco' || d.kind === 'hood');
   const tmp = new THREE.Group(); B.build(tmp); for (const m of tmp.children) T.parts.push({ geo: m.geometry, mat: m.material });
+  // 6.0: eigen GLB-model (indien geladen) vervangt carrosserie, draaistellen en wielstellen; deuren/lampen/pantografen blijven geanimeerd
+  const G = modelFor(train.id, code); if (G) { T.glb = G.ex; T.lodParts = G.lods; T.parts = G.lods[0]; T.wheelParts = G.wheel; T.doorParts = G.door;
+    T.lights = { f: { w: G.ex.lights.w.slice(), r: G.ex.lights.r.slice() }, r: { w: [], r: G.ex.lights.r.length ? [] : T.lights.r.r } }; if (!G.ex.lights.w.length) T.lights.f = { w: [], r: [] }; }
   CACHE.set(key, T); return T;
 }
 function buildBody(B, T, L, d, train) {

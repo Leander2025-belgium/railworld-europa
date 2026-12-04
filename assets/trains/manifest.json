@@ -1,0 +1,145 @@
+{
+ "generated": "2026-12-04T08:48:51.588Z",
+ "license": "CC0-1.0",
+ "note": "Eigen modellen, gegenereerd door tools/trainmodels (geen externe 3D-bronnen).",
+ "models": [
+  {
+   "key": "ice3:ice3e",
+   "file": "ice3/ice3e.glb",
+   "bytes": 3274944,
+   "sha256": "8cc5b4a24581ded8495420348366d04ed57d035dfdb74dc0961088474e24b764",
+   "triangles": [
+    120560,
+    26080,
+    4360
+   ],
+   "lengthM": 25.7,
+   "alsoFor": [
+    "ice406"
+   ]
+  },
+  {
+   "key": "ice3:ice3m",
+   "file": "ice3/ice3m.glb",
+   "bytes": 2877236,
+   "sha256": "d3962bbf52e79e54f95f757cd26e0acc926c4eb7d017f047da9ab462c09b96c8",
+   "triangles": [
+    88708,
+    21436,
+    3824
+   ],
+   "lengthM": 24.8,
+   "alsoFor": [
+    "ice406"
+   ]
+  },
+  {
+   "key": "ice3:ice3b",
+   "file": "ice3/ice3b.glb",
+   "bytes": 2768856,
+   "sha256": "8bcd0f984d4068615b61d2c7489eef95a421a4ab8ac590de258ac697b7ca3272",
+   "triangles": [
+    84532,
+    19612,
+    3224
+   ],
+   "lengthM": 24.8,
+   "alsoFor": [
+    "ice406"
+   ]
+  },
+  {
+   "key": "tgv_duplex:tgvpc",
+   "file": "tgv_duplex/tgvpc.glb",
+   "bytes": 2982836,
+   "sha256": "c5bfb082562b65eaebfff133997c71e8c6cd2e520cdd7935b031eda038ab3e1b",
+   "triangles": [
+    104136,
+    21672,
+    2668
+   ],
+   "lengthM": 22.15,
+   "alsoFor": []
+  },
+  {
+   "key": "tgv_duplex:tgvdd",
+   "file": "tgv_duplex/tgvdd.glb",
+   "bytes": 2546220,
+   "sha256": "b98cd3541aef9c9b479fbf8090f41368e92f9a910e12ec30e0362fd72906fed9",
+   "triangles": [
+    77392,
+    17848,
+    2948
+   ],
+   "lengthM": 18.7,
+   "alsoFor": []
+  },
+  {
+   "key": "tgv_duplex:tgvddb",
+   "file": "tgv_duplex/tgvddb.glb",
+   "bytes": 2542400,
+   "sha256": "ce349f20781a6b93352c54db3fe8bebf68a0b5096974a7de8e5d5a814321a91f",
+   "triangles": [
+    78096,
+    18040,
+    3020
+   ],
+   "lengthM": 18.7,
+   "alsoFor": []
+  },
+  {
+   "key": "tgv_duplex:tgvdd1",
+   "file": "tgv_duplex/tgvdd.glb",
+   "bytes": 2546220,
+   "sha256": "b98cd3541aef9c9b479fbf8090f41368e92f9a910e12ec30e0362fd72906fed9",
+   "triangles": [
+    77392,
+    17848,
+    2948
+   ],
+   "lengthM": 18.7,
+   "aliasOf": "tgv_duplex:tgvdd",
+   "alsoFor": []
+  },
+  {
+   "key": "nmbs_m7:m7ctrl",
+   "file": "nmbs_m7/m7ctrl.glb",
+   "bytes": 3509532,
+   "sha256": "d750e531b0101f5a055a3673586271c33dc0d12ab4ee938e03fc7852af853f2e",
+   "triangles": [
+    124420,
+    26668,
+    5768
+   ],
+   "lengthM": 26.5,
+   "alsoFor": []
+  },
+  {
+   "key": "nmbs_m7:m7",
+   "file": "nmbs_m7/m7.glb",
+   "bytes": 2770204,
+   "sha256": "28a445486d012bffcaef15ca821fe16bb5024b5271cb58df7dc389a0a0baa3b7",
+   "triangles": [
+    86152,
+    20104,
+    3544
+   ],
+   "lengthM": 26.5,
+   "alsoFor": []
+  },
+  {
+   "key": "nmbs_m7:m7a",
+   "file": "nmbs_m7/m7.glb",
+   "bytes": 2770204,
+   "sha256": "28a445486d012bffcaef15ca821fe16bb5024b5271cb58df7dc389a0a0baa3b7",
+   "triangles": [
+    86152,
+    20104,
+    3544
+   ],
+   "lengthM": 26.5,
+   "aliasOf": "nmbs_m7:m7",
+   "alsoFor": []
+  }
+ ]
+}

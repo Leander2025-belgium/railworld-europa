@@ -1,0 +1,22 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Treinmodel-preview</title><style>html,body{margin:0;background:#9fb4c8}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"../../vendor/three/three.module.js","three/addons/":"../../vendor/three/addons/"}}</script></head><body>
+<script type="module">
+// Preview van een GLB-treinmodel: ?m=ice3/ice3e&lod=0&view=front3q  (gebruikt door tests/e2e/trainmodels.cjs)
+import * as THREE from 'three'; import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'; import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+const q = new URLSearchParams(location.search), file = q.get('m'), lod = +(q.get('lod') || 0), view = q.get('view') || 'front3q';
+const r = new THREE.WebGLRenderer({ antialias: true }); r.setSize(innerWidth, innerHeight); r.toneMapping = THREE.ACESFilmicToneMapping; r.shadowMap.enabled = true; document.body.appendChild(r.domElement);
+const scene = new THREE.Scene(); scene.background = new THREE.Color(0xa9bfd3); const pm = new THREE.PMREMGenerator(r); const sky = new THREE.Scene(); { const g = new THREE.SphereGeometry(50, 32, 16); const c = []; const p = g.attributes.position; for (let i = 0; i < p.count; i++) { const y = p.getY(i) / 50; const k = Math.max(0, y); const col = y >= 0 ? new THREE.Color(0xdfe9f3).lerp(new THREE.Color(0x5d86b8), Math.pow(k, 0.6)) : new THREE.Color(0x5a5650); c.push(col.r, col.g, col.b); } g.setAttribute('color', new THREE.Float32BufferAttribute(c, 3)); sky.add(new THREE.Mesh(g, new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.BackSide }))); }
+scene.environment = pm.fromScene(sky, 0.02).texture;
+const sun = new THREE.DirectionalLight(0xffffff, 2.2); sun.position.set(30, 40, 25); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -20, right: 20, top: 20, bottom: -20 }); scene.add(sun, new THREE.HemisphereLight(0xdde8ff, 0x5a5040, 0.6));
+const ground = new THREE.Mesh(new THREE.PlaneGeometry(200, 200), new THREE.MeshStandardMaterial({ color: 0x6d6a62, roughness: 0.95 })); ground.rotation.x = -Math.PI / 2; ground.position.y = -0.18; ground.receiveShadow = true; scene.add(ground);
+for (const z of [-0.75, 0.75]) { const rail = new THREE.Mesh(new THREE.BoxGeometry(60, 0.17, 0.07), new THREE.MeshStandardMaterial({ color: 0x8a8a8a, metalness: 0.8, roughness: 0.4 })); rail.position.set(0, -0.085, z); scene.add(rail); }
+const g = await new GLTFLoader().loadAsync('../../assets/trains/' + file + '.glb'); const root = g.scene.children[0]; const ex = root.userData;
+for (const c of root.children) c.visible = c.name === 'LOD' + lod; root.traverse(o => { if (o.isMesh) { o.castShadow = o.receiveShadow = true; } });
+scene.add(g.scene);
+// wielstellen plaatsen zoals het spel
+const ws = root.children.find(c => c.name === 'WHEELSET'); ws.visible = false; for (const b of (ex.bogies || [])) for (const a of [-1, 1]) { const w = ws.clone(); w.visible = true; w.position.set(b + a * (ex.wb || 1.25), ex.wheelR, 0); scene.add(w); }
+const dr = root.children.find(c => c.name === 'DOOR'); if (dr) { dr.visible = false; for (const d of ex.doors || []) for (const sd of [1, -1]) { const m = dr.clone(); m.visible = true; m.position.set(d.x, d.y + d.h / 2, sd * d.z); if (sd < 0) m.rotation.y = Math.PI; scene.add(m); } }
+const L = ex.lengthM, cam = new THREE.PerspectiveCamera(32, innerWidth / innerHeight, 0.05, 500);
+const V = { front3q: [[L / 2 + 9, 2.6, 8.5], [L / 2 - 3, 1.8, 0]], side: [[0, 2.2, 22], [0, 2.0, 0]], rear3q: [[-L / 2 - 8, 3, -8], [-L / 2 + 4, 1.8, 0]], nose: [[L / 2 + 4.2, 1.6, 2.4], [L / 2 - 1.5, 1.5, 0]], bogie: [[(ex.bogies?.[0] ?? 0) + 1.5, 0.9, 3.4], [(ex.bogies?.[0] ?? 0), 0.6, 1]], top: [[L / 2 - 4, 9, 6], [L / 2 - 6, 3, 0]] };
+const [p, t] = V[view]; cam.position.set(...p); cam.lookAt(...t); r.render(scene, cam); window.__tris = r.info.render.triangles; window.__ready = true;
+</script></body></html>
