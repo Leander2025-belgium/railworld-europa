@@ -36,15 +36,19 @@ async function gen(spec, net, dem) {
   const walk = (edge, dir, meters, maxTurn = 30) => { const out = []; let e = net.edges[edge], d = dir, acc = 0; const cosM = Math.cos(maxTurn * Math.PI / 180);
     for (let guard = 0; guard < 60 && acc < meters; guard++) { const node = d > 0 ? e.b : e.a, inDir = d > 0 ? e.hb : e.ha; let best = null, bd = cosM;
       for (const nj of net.nodeEdges.get(node) || []) { if (nj === e.i) continue; const n = net.edges[nj]; if (spec.classes && !spec.classes.includes(n.c)) continue; const nd = n.a === node ? 1 : -1, od = nd > 0 ? n.ha : n.hb; const dot = -(inDir[0] * od[0] + inDir[1] * od[1]); if (dot > bd) { bd = dot; best = [nj, nd]; } }
-      if (!best) break; const n = net.edges[best[0]]; out.push({ e: n.i, dir: best[1], from: best[1] > 0 ? 0 : n.g.length - 1, to: best[1] > 0 ? n.g.length - 1 : 0 }); acc += n.len; e = n; d = best[1]; }
+      if (!best) break; const n = net.edges[best[0]]; const L = { e: n.i, dir: best[1], from: best[1] > 0 ? 0 : n.g.length - 1, to: best[1] > 0 ? n.g.length - 1 : 0 };
+      if (acc + n.len > meters) { const st = best[1] > 0 ? 1 : -1; let i = L.from, a = acc; while (i !== L.to && a < meters) { a += llDist(n.g[i], n.g[i + st]); i += st; } if (Math.abs(i - L.from) >= 1) { L.to = i; out.push(L); } acc = a; break; } // 6.0: lange rand afknippen
+      out.push(L); acc += n.len; e = n; d = best[1]; }
     return { legs: out, acc }; };
   const RUN = 2200;
   const last = legsAll[legsAll.length - 1]; const le = net.edges[last.e];
   const tailRest = last.dir > 0 ? llDist(le.g[last.to], le.g[le.g.length - 1]) : llDist(le.g[last.to], le.g[0]);
-  last.to = last.dir > 0 ? le.g.length - 1 : 0; const tail = walk(last.e, last.dir, RUN - tailRest); legsAll.push(...tail.legs);
+  // 6.0: doorloop binnen een lange rand afknippen op RUN meter (anders telde een rand van 7 km volledig mee, bv. Gouvy -> grens LU)
+  const clip = (g, i, step, m) => { let acc = 0; while (i + step >= 0 && i + step < g.length && acc < m) { acc += llDist(g[i], g[i + step]); i += step; } return { i, acc, end: i === 0 || i === g.length - 1 }; };
+  const ct = clip(le.g, last.to, last.dir > 0 ? 1 : -1, RUN); last.to = ct.i; const tail = ct.end && ct.acc < RUN ? walk(last.e, last.dir, RUN - tailRest) : { legs: [], acc: 0 }; legsAll.push(...tail.legs);
   const first = legsAll[0]; const fe = net.edges[first.e];
   const headRest = first.dir > 0 ? llDist(fe.g[0], fe.g[first.from]) : llDist(fe.g[fe.g.length - 1], fe.g[first.from]);
-  first.from = first.dir > 0 ? 0 : fe.g.length - 1; const head = spec.headTo ? { legs: [], acc: 0 } : walk(first.e, -first.dir, RUN - headRest); // headTo: kopstation ontbreekt in de graaf -> procedureel naar het echte stationspunt
+  const ch = clip(fe.g, first.from, first.dir > 0 ? -1 : 1, RUN); if (process.env.RG_DEBUG) log("  kop:", first, fe.g.length, fe.len, ch, legsAll.length); first.from = ch.i; const head = spec.headTo || !(ch.end && ch.acc < RUN) ? { legs: [], acc: 0 } : walk(first.e, -first.dir, RUN - headRest); // headTo: kopstation ontbreekt in de graaf -> procedureel naar het echte stationspunt
   const headLegs = head.legs.reverse().map(L => ({ e: L.e, dir: -L.dir, from: L.to, to: L.from })); legsAll.unshift(...headLegs);
   const A = net.assemble(legsAll); let pts = A.pts, cum = A.cum;
   // verlengen indien doodlopend (kopstation): recht doorgetrokken, gemarkeerd als procedureel

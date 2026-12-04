@@ -1,0 +1,148 @@
+{
+ "routeId": "frankfurt-mannheim",
+ "note": "Gegenereerde dienstregeling naar het patroon van het werkelijke aanbod (geen officiële dienstregeling).",
+ "lines": [
+  {
+   "id": "RE60",
+   "product": "RE",
+   "label": "RE 60",
+   "trains": [
+    "re146",
+    "desirohc"
+   ],
+   "every": 60,
+   "dwell": 60,
+   "freight": false,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "05:35",
+     "last": "22:35",
+     "stops": [
+      "frankfurt-louisa",
+      "neu-isenburg",
+      "dreieich-buchschlag",
+      "langen-hess",
+      "darmstadt-arheilgen",
+      "darmstadt-hbf",
+      "darmstadt-eberstadt",
+      "bickenbach-bergstrasse",
+      "zwingenberg-bergstr",
+      "bensheim",
+      "heppenheim-bergstr",
+      "weinheim-bergstr-hbf",
+      "ladenburg",
+      "neu-edingen-friedrichsfeld",
+      "mannheim-hbf"
+     ],
+     "origin": "Frankfurt (Main) Hbf",
+     "dest": "Mannheim Hbf",
+     "num": 4601
+    },
+    {
+     "dir": -1,
+     "first": "05:35",
+     "last": "22:35",
+     "stops": [
+      "mannheim-hbf",
+      "neu-edingen-friedrichsfeld",
+      "ladenburg",
+      "weinheim-bergstr-hbf",
+      "heppenheim-bergstr",
+      "bensheim",
+      "zwingenberg-bergstr",
+      "bickenbach-bergstrasse",
+      "darmstadt-eberstadt",
+      "darmstadt-hbf",
+      "darmstadt-arheilgen",
+      "langen-hess",
+      "dreieich-buchschlag",
+      "neu-isenburg",
+      "frankfurt-louisa"
+     ],
+     "origin": "Mannheim Hbf",
+     "dest": "Frankfurt (Main) Hbf",
+     "num": 4602
+    }
+   ]
+  },
+  {
+   "id": "IC",
+   "product": "IC",
+   "label": "IC",
+   "trains": [
+    "ic2",
+    "ic101"
+   ],
+   "every": 120,
+   "dwell": 90,
+   "freight": false,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "06:50",
+     "last": "20:50",
+     "stops": [
+      "frankfurt-louisa",
+      "darmstadt-hbf",
+      "mannheim-hbf"
+     ],
+     "origin": "Frankfurt (Main) Hbf",
+     "dest": "Mannheim Hbf",
+     "num": 2271
+    },
+    {
+     "dir": -1,
+     "first": "06:50",
+     "last": "20:50",
+     "stops": [
+      "mannheim-hbf",
+      "darmstadt-hbf",
+      "frankfurt-louisa"
+     ],
+     "origin": "Mannheim Hbf",
+     "dest": "Frankfurt (Main) Hbf",
+     "num": 2272
+    }
+   ]
+  },
+  {
+   "id": "GZ",
+   "product": "GZ",
+   "label": "Güterzug",
+   "trains": [
+    "br185",
+    "br187"
+   ],
+   "every": 120,
+   "dwell": 60,
+   "freight": true,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "05:10",
+     "last": "21:10",
+     "stops": [
+      "frankfurt-louisa",
+      "mannheim-hbf"
+     ],
+     "origin": "Frankfurt (Main) Hbf",
+     "dest": "Mannheim Hbf",
+     "num": 44001
+    },
+    {
+     "dir": -1,
+     "first": "05:10",
+     "last": "21:10",
+     "stops": [
+      "mannheim-hbf",
+      "frankfurt-louisa"
+     ],
+     "origin": "Mannheim Hbf",
+     "dest": "Frankfurt (Main) Hbf",
+     "num": 44002
+    }
+   ]
+  }
+ ]
+}

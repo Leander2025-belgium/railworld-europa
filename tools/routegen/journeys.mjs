@@ -24,6 +24,9 @@ const PRESETS = [
   ['oostende-knokke', 'Oostende – Brugge – Knokke', [['oostende-brussel', null, 'brugge'], ['brugge-knokke', 'brugge', null]]],
   ['brussel-metz', 'Brussel – Namen – Luxemburg – Metz', [['brussel-namen-luxembourg', null, 'luxembourg'], ['luxembourg-metz', 'luxembourg', null]]],
   ['muenchen-innsbruck', 'München – Garmisch-Partenkirchen – Innsbruck', [['munchen-garmisch', null, 'garmisch-partenkirchen'], ['garmisch-innsbruck', 'garmisch-partenkirchen', null]]],
+  // 6.0 onderzocht en bewust NIET opgenomen (zie docs/LIMITATIONS.md): München/Garmisch – Innsbruck – Brenner (kopmaken in Innsbruck Hbf is echt:
+  // beide lijnen vertrekken westwaarts), Luxemburg – Troisvierges – Luik (bestaande route komt Troisvierges van de verkeerde kant binnen),
+  // Gouvy – Luik – Brussel (compatibiliteit wordt per volledig routebestand bepaald; brussel-koeln eist 15 kV, dus enkel een ICE zou passen).
   ['hamburg-kobenhavn', 'Hamburg – Flensburg – Odense – København', [['hamburg-odense', null, 'odense'], ['kobenhavn-odense', 'odense', null]]],
 ];
 const out = [], rejected = [];

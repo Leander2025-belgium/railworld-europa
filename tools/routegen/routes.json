@@ -2086,6 +2086,253 @@
      "dwell": 60
     }
    ]
+  },
+  {
+   "id": "innsbruck-brenner",
+   "name": "Innsbruck – Patsch – Matrei – Steinach – Gries am Brenner",
+   "line": "Brennerbahn",
+   "country": "AT",
+   "classes": [
+    "standard_gauge",
+    "unknown"
+   ],
+   "via": [
+    "Innsbruck Hauptbahnhof",
+    "Patsch",
+    "Matrei am Brenner",
+    "Steinach am Brenner",
+    "St. Jodok am Brenner",
+    "Gries am Brenner"
+   ],
+   "majors": [
+    "Innsbruck Hauptbahnhof",
+    "Steinach am Brenner",
+    "Gries am Brenner"
+   ],
+   "vmax": 100,
+   "sections": [],
+   "electrification": "15 kV 16,7 Hz",
+   "protection": "PZB",
+   "defaultTrain": "obb_cityjet",
+   "maxGrade": 0.031,
+   "minSpacing": 1200,
+   "elevSmooth": 6,
+   "lines": [
+    {
+     "id": "S3",
+     "product": "S",
+     "label": "S3",
+     "trains": [
+      "obb_cityjet",
+      "obb_talent"
+     ],
+     "every": 60,
+     "first": "05:40",
+     "last": "21:40",
+     "stops": "all",
+     "origin": "Innsbruck Hbf",
+     "dest": "Brennero/Brenner",
+     "num": 5301,
+     "dwell": 40
+    },
+    {
+     "id": "RJ",
+     "product": "RJ",
+     "label": "EC/RJ",
+     "trains": [
+      "obb_railjet"
+     ],
+     "every": 120,
+     "first": "07:10",
+     "last": "19:10",
+     "stops": [
+      "Innsbruck Hauptbahnhof"
+     ],
+     "origin": "München Hbf",
+     "dest": "Verona Porta Nuova",
+     "num": 81,
+     "dwell": 60
+    },
+    {
+     "id": "GZ",
+     "product": "GZ",
+     "label": "RoLa / Güterzug",
+     "trains": [
+      "br189",
+      "br193"
+     ],
+     "every": 120,
+     "first": "06:20",
+     "last": "20:20",
+     "stops": [
+      "Innsbruck Hauptbahnhof",
+      "Gries am Brenner"
+     ],
+     "num": 43001,
+     "freight": true
+    }
+   ]
+  },
+  {
+   "id": "gouvy-liege",
+   "name": "Gouvy – Vielsalm – Trois-Ponts – Aywaille – Liège-Guillemins",
+   "line": "Lijn 42 (Amblève/Ourthe)",
+   "country": "BE",
+   "classes": [
+    "standard_gauge",
+    "unknown"
+   ],
+   "via": [
+    "Gouvy",
+    "Vielsalm",
+    "Trois-Ponts",
+    "Coo",
+    "Aywaille",
+    "Rivage",
+    "Angleur",
+    "Liège-Guillemins"
+   ],
+   "majors": [
+    "Gouvy",
+    "Trois-Ponts",
+    "Liège-Guillemins"
+   ],
+   "vmax": 120,
+   "sections": [],
+   "electrification": "3 kV DC",
+   "protection": "TBL1+",
+   "defaultTrain": "nmbs_am96",
+   "maxGrade": 0.02,
+   "minSpacing": 1500,
+   "elevSmooth": 4,
+   "lines": [
+    {
+     "id": "L",
+     "product": "L",
+     "label": "L 42",
+     "trains": [
+      "nmbs_am96",
+      "nmbs_am80"
+     ],
+     "every": 60,
+     "first": "05:30",
+     "last": "21:30",
+     "stops": "all",
+     "origin": "Gouvy",
+     "dest": "Liers",
+     "num": 4201,
+     "dwell": 40
+    },
+    {
+     "id": "IC",
+     "product": "IC",
+     "label": "IC 33 (Liers – Luxembourg)",
+     "trains": [
+      "nmbs_am08"
+     ],
+     "every": 120,
+     "first": "06:45",
+     "last": "20:45",
+     "stops": "major",
+     "origin": "Liers",
+     "dest": "Luxembourg",
+     "num": 3301,
+     "dwell": 60
+    }
+   ]
+  },
+  {
+   "id": "frankfurt-mannheim",
+   "name": "Frankfurt-Louisa – Darmstadt – Bensheim – Weinheim – Mannheim Hbf",
+   "line": "Main-Neckar-Bahn (Strecke 3601/3520)",
+   "country": "DE",
+   "classes": [
+    "standard_gauge",
+    "unknown"
+   ],
+   "via": [
+    "Frankfurt-Louisa",
+    "Darmstadt Hauptbahnhof",
+    "Bensheim",
+    "Heppenheim (Bergstr)",
+    "Weinheim (Bergstr) Hbf",
+    "Mannheim Hauptbahnhof"
+   ],
+   "majors": [
+    "Frankfurt-Louisa",
+    "Darmstadt Hauptbahnhof",
+    "Weinheim (Bergstr) Hbf",
+    "Mannheim Hauptbahnhof"
+   ],
+   "rename": {
+    "Frankfurt (Main) Hauptbahnhof": "Frankfurt (Main) Hbf",
+    "Darmstadt Hauptbahnhof": "Darmstadt Hbf",
+    "Mannheim Hauptbahnhof": "Mannheim Hbf"
+   },
+   "vmax": 160,
+   "sections": [],
+   "electrification": "15 kV 16,7 Hz",
+   "protection": "PZB / LZB",
+   "defaultTrain": "re146",
+   "maxGrade": 0.0125,
+   "minSpacing": 2500,
+   "lines": [
+    {
+     "id": "RE60",
+     "product": "RE",
+     "label": "RE 60",
+     "trains": [
+      "re146",
+      "desirohc"
+     ],
+     "every": 60,
+     "first": "05:35",
+     "last": "22:35",
+     "stops": "major",
+     "num": 4601,
+     "dwell": 60,
+     "origin": "Frankfurt (Main) Hbf"
+    },
+    {
+     "id": "IC",
+     "product": "IC",
+     "label": "IC",
+     "trains": [
+      "ic2",
+      "ic101"
+     ],
+     "every": 120,
+     "first": "06:50",
+     "last": "20:50",
+     "stops": [
+      "Frankfurt-Louisa",
+      "Darmstadt Hauptbahnhof",
+      "Mannheim Hauptbahnhof"
+     ],
+     "num": 2271,
+     "dwell": 90,
+     "origin": "Frankfurt (Main) Hbf"
+    },
+    {
+     "id": "GZ",
+     "product": "GZ",
+     "label": "Güterzug",
+     "trains": [
+      "br185",
+      "br187"
+     ],
+     "every": 120,
+     "first": "05:10",
+     "last": "21:10",
+     "stops": [
+      "Frankfurt-Louisa",
+      "Mannheim Hauptbahnhof"
+     ],
+     "num": 44001,
+     "freight": true,
+     "origin": "Frankfurt (Main) Hbf"
+    }
+   ]
   }
  ]
 }

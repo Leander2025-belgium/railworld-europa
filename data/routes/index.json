@@ -2707,6 +2707,347 @@
    ],
    "electrification": "15 kV 16,7 Hz",
    "minPlatform": 320
+  },
+  {
+   "id": "innsbruck-brenner",
+   "name": "Innsbruck – Patsch – Matrei – Steinach – Gries am Brenner",
+   "country": "AT",
+   "electrification": "15 kV 16,7 Hz",
+   "minPlatform": 320,
+   "countries": [
+    "AT"
+   ],
+   "km": 33.6,
+   "stations": 7,
+   "tunnels": 11,
+   "bridges": 4,
+   "minElev": 572,
+   "maxElev": 1347,
+   "from": "Innsbruck Hauptbahnhof",
+   "to": "Gries am Brenner",
+   "narrow": false,
+   "protection": "PZB",
+   "sizeKB": 484,
+   "tutorial": null,
+   "defaultTrain": "obb_cityjet",
+   "start": [
+    {
+     "id": "innsbruck-hauptbahnhof",
+     "name": "Innsbruck Hauptbahnhof",
+     "lat": 47.263393,
+     "lon": 11.403332,
+     "cat": 3
+    },
+    {
+     "id": "unterberg-stefansbrucke",
+     "name": "Unterberg-Stefansbrücke",
+     "lat": 47.214182,
+     "lon": 11.391838,
+     "cat": 1
+    },
+    {
+     "id": "patsch",
+     "name": "Patsch",
+     "lat": 47.192997,
+     "lon": 11.416515,
+     "cat": 1
+    },
+    {
+     "id": "matrei-am-brenner",
+     "name": "Matrei am Brenner",
+     "lat": 47.127215,
+     "lon": 11.452757,
+     "cat": 2
+    },
+    {
+     "id": "steinach-am-brenner",
+     "name": "Steinach am Brenner",
+     "lat": 47.089441,
+     "lon": 11.469771,
+     "cat": 3
+    },
+    {
+     "id": "st-jodok-am-brenner",
+     "name": "St. Jodok am Brenner",
+     "lat": 47.063742,
+     "lon": 11.499922,
+     "cat": 1
+    },
+    {
+     "id": "gries-am-brenner",
+     "name": "Gries am Brenner",
+     "lat": 47.041172,
+     "lon": 11.485169,
+     "cat": 3
+    }
+   ]
+  },
+  {
+   "id": "gouvy-liege",
+   "name": "Gouvy – Vielsalm – Trois-Ponts – Aywaille – Liège-Guillemins",
+   "country": "BE",
+   "electrification": "3 kV DC",
+   "minPlatform": 320,
+   "countries": [
+    "BE"
+   ],
+   "km": 78,
+   "stations": 12,
+   "tunnels": 7,
+   "bridges": 12,
+   "minElev": 67,
+   "maxElev": 494,
+   "from": "Gouvy",
+   "to": "Liège-Guillemins",
+   "narrow": false,
+   "protection": "TBL1+",
+   "sizeKB": 955,
+   "tutorial": null,
+   "defaultTrain": "nmbs_am96",
+   "start": [
+    {
+     "id": "gouvy",
+     "name": "Gouvy",
+     "lat": 50.189585,
+     "lon": 5.953739,
+     "cat": 3
+    },
+    {
+     "id": "vielsalm",
+     "name": "Vielsalm",
+     "lat": 50.278859,
+     "lon": 5.90879,
+     "cat": 2
+    },
+    {
+     "id": "trois-ponts",
+     "name": "Trois-Ponts",
+     "lat": 50.369151,
+     "lon": 5.873551,
+     "cat": 3
+    },
+    {
+     "id": "coo",
+     "name": "Coo",
+     "lat": 50.391127,
+     "lon": 5.880637,
+     "cat": 1
+    },
+    {
+     "id": "aywaille",
+     "name": "Aywaille",
+     "lat": 50.473187,
+     "lon": 5.672725,
+     "cat": 2
+    },
+    {
+     "id": "rivage",
+     "name": "Rivage",
+     "lat": 50.486039,
+     "lon": 5.585732,
+     "cat": 2
+    },
+    {
+     "id": "poulseur",
+     "name": "Poulseur",
+     "lat": 50.509224,
+     "lon": 5.578728,
+     "cat": 1
+    },
+    {
+     "id": "esneux",
+     "name": "Esneux",
+     "lat": 50.530437,
+     "lon": 5.57285,
+     "cat": 2
+    },
+    {
+     "id": "mery",
+     "name": "Méry",
+     "lat": 50.547904,
+     "lon": 5.587205,
+     "cat": 1
+    },
+    {
+     "id": "tilff",
+     "name": "Tilff",
+     "lat": 50.570488,
+     "lon": 5.58364,
+     "cat": 2
+    },
+    {
+     "id": "angleur",
+     "name": "Angleur",
+     "lat": 50.613433,
+     "lon": 5.595036,
+     "cat": 2
+    },
+    {
+     "id": "liege-guillemins",
+     "name": "Liège-Guillemins",
+     "lat": 50.62431,
+     "lon": 5.566381,
+     "cat": 3
+    }
+   ]
+  },
+  {
+   "id": "frankfurt-mannheim",
+   "name": "Frankfurt-Louisa – Darmstadt – Bensheim – Weinheim – Mannheim Hbf",
+   "country": "DE",
+   "electrification": "15 kV 16,7 Hz",
+   "minPlatform": 320,
+   "countries": [
+    "DE"
+   ],
+   "km": 85.5,
+   "stations": 19,
+   "tunnels": 0,
+   "bridges": 7,
+   "minElev": 94,
+   "maxElev": 143,
+   "from": "Frankfurt-Louisa",
+   "to": "Mannheim Hbf",
+   "narrow": false,
+   "protection": "PZB / LZB",
+   "sizeKB": 1084,
+   "tutorial": null,
+   "defaultTrain": "re146",
+   "start": [
+    {
+     "id": "frankfurt-louisa",
+     "name": "Frankfurt-Louisa",
+     "lat": 50.083766,
+     "lon": 8.670449,
+     "cat": 3
+    },
+    {
+     "id": "neu-isenburg",
+     "name": "Neu Isenburg",
+     "lat": 50.053194,
+     "lon": 8.665521,
+     "cat": 2
+    },
+    {
+     "id": "dreieich-buchschlag",
+     "name": "Dreieich-Buchschlag",
+     "lat": 50.022751,
+     "lon": 8.661091,
+     "cat": 2
+    },
+    {
+     "id": "langen-hess",
+     "name": "Langen (Hess)",
+     "lat": 49.993568,
+     "lon": 8.656872,
+     "cat": 2
+    },
+    {
+     "id": "egelsbach",
+     "name": "Egelsbach",
+     "lat": 49.968886,
+     "lon": 8.653386,
+     "cat": 1
+    },
+    {
+     "id": "darmstadt-arheilgen",
+     "name": "Darmstadt-Arheilgen",
+     "lat": 49.913407,
+     "lon": 8.645296,
+     "cat": 2
+    },
+    {
+     "id": "darmstadt-hbf",
+     "name": "Darmstadt Hbf",
+     "lat": 49.872891,
+     "lon": 8.629231,
+     "cat": 3
+    },
+    {
+     "id": "darmstadt-eberstadt",
+     "name": "Darmstadt-Eberstadt",
+     "lat": 49.81453,
+     "lon": 8.626076,
+     "cat": 2
+    },
+    {
+     "id": "bickenbach-bergstrasse",
+     "name": "Bickenbach (Bergstraße)",
+     "lat": 49.760551,
+     "lon": 8.603702,
+     "cat": 2
+    },
+    {
+     "id": "zwingenberg-bergstr",
+     "name": "Zwingenberg (Bergstr)",
+     "lat": 49.725852,
+     "lon": 8.608954,
+     "cat": 2
+    },
+    {
+     "id": "bensheim",
+     "name": "Bensheim",
+     "lat": 49.680732,
+     "lon": 8.616797,
+     "cat": 2
+    },
+    {
+     "id": "heppenheim-bergstr",
+     "name": "Heppenheim (Bergstr)",
+     "lat": 49.641554,
+     "lon": 8.633394,
+     "cat": 2
+    },
+    {
+     "id": "laudenbach-bergstrasse",
+     "name": "Laudenbach (Bergstraße)",
+     "lat": 49.611922,
+     "lon": 8.644641,
+     "cat": 1
+    },
+    {
+     "id": "weinheim-bergstr-hbf",
+     "name": "Weinheim (Bergstr) Hbf",
+     "lat": 49.553435,
+     "lon": 8.665504,
+     "cat": 3
+    },
+    {
+     "id": "weinheim-lutzelsachsen",
+     "name": "Weinheim-Lützelsachsen",
+     "lat": 49.527949,
+     "lon": 8.650045,
+     "cat": 1
+    },
+    {
+     "id": "ladenburg",
+     "name": "Ladenburg",
+     "lat": 49.474634,
+     "lon": 8.603124,
+     "cat": 2
+    },
+    {
+     "id": "neu-edingen-friedrichsfeld",
+     "name": "Neu-Edingen/Friedrichsfeld",
+     "lat": 49.448905,
+     "lon": 8.580005,
+     "cat": 2
+    },
+    {
+     "id": "mannheim-seckenheim",
+     "name": "Mannheim-Seckenheim",
+     "lat": 49.451141,
+     "lon": 8.538861,
+     "cat": 1
+    },
+    {
+     "id": "mannheim-hbf",
+     "name": "Mannheim Hbf",
+     "lat": 49.479057,
+     "lon": 8.469358,
+     "cat": 3
+    }
+   ]
   }
  ]
 }

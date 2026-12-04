@@ -1,0 +1,115 @@
+{
+ "routeId": "gouvy-liege",
+ "note": "Gegenereerde dienstregeling naar het patroon van het werkelijke aanbod (geen officiële dienstregeling).",
+ "lines": [
+  {
+   "id": "L",
+   "product": "L",
+   "label": "L 42",
+   "trains": [
+    "nmbs_am96",
+    "nmbs_am80"
+   ],
+   "every": 60,
+   "dwell": 40,
+   "freight": false,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "05:30",
+     "last": "21:30",
+     "stops": [
+      "gouvy",
+      "vielsalm",
+      "trois-ponts",
+      "coo",
+      "aywaille",
+      "rivage",
+      "poulseur",
+      "esneux",
+      "mery",
+      "tilff",
+      "angleur",
+      "liege-guillemins"
+     ],
+     "origin": "Gouvy",
+     "dest": "Liers",
+     "num": 4201
+    },
+    {
+     "dir": -1,
+     "first": "05:30",
+     "last": "21:30",
+     "stops": [
+      "liege-guillemins",
+      "angleur",
+      "tilff",
+      "mery",
+      "esneux",
+      "poulseur",
+      "rivage",
+      "aywaille",
+      "coo",
+      "trois-ponts",
+      "vielsalm",
+      "gouvy"
+     ],
+     "origin": "Liers",
+     "dest": "Gouvy",
+     "num": 4202
+    }
+   ]
+  },
+  {
+   "id": "IC",
+   "product": "IC",
+   "label": "IC 33 (Liers – Luxembourg)",
+   "trains": [
+    "nmbs_am08"
+   ],
+   "every": 120,
+   "dwell": 60,
+   "freight": false,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "06:45",
+     "last": "20:45",
+     "stops": [
+      "gouvy",
+      "vielsalm",
+      "trois-ponts",
+      "aywaille",
+      "rivage",
+      "esneux",
+      "tilff",
+      "angleur",
+      "liege-guillemins"
+     ],
+     "origin": "Liers",
+     "dest": "Luxembourg",
+     "num": 3301
+    },
+    {
+     "dir": -1,
+     "first": "06:45",
+     "last": "20:45",
+     "stops": [
+      "liege-guillemins",
+      "angleur",
+      "tilff",
+      "esneux",
+      "rivage",
+      "aywaille",
+      "trois-ponts",
+      "vielsalm",
+      "gouvy"
+     ],
+     "origin": "Luxembourg",
+     "dest": "Liers",
+     "num": 3302
+    }
+   ]
+  }
+ ]
+}

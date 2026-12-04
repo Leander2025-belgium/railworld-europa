@@ -1,0 +1,127 @@
+{
+ "routeId": "innsbruck-brenner",
+ "note": "Gegenereerde dienstregeling naar het patroon van het werkelijke aanbod (geen officiële dienstregeling).",
+ "lines": [
+  {
+   "id": "S3",
+   "product": "S",
+   "label": "S3",
+   "trains": [
+    "obb_cityjet",
+    "obb_talent"
+   ],
+   "every": 60,
+   "dwell": 40,
+   "freight": false,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "05:40",
+     "last": "21:40",
+     "stops": [
+      "innsbruck-hauptbahnhof",
+      "unterberg-stefansbrucke",
+      "patsch",
+      "matrei-am-brenner",
+      "steinach-am-brenner",
+      "st-jodok-am-brenner",
+      "gries-am-brenner"
+     ],
+     "origin": "Innsbruck Hbf",
+     "dest": "Brennero/Brenner",
+     "num": 5301
+    },
+    {
+     "dir": -1,
+     "first": "05:40",
+     "last": "21:40",
+     "stops": [
+      "gries-am-brenner",
+      "st-jodok-am-brenner",
+      "steinach-am-brenner",
+      "matrei-am-brenner",
+      "patsch",
+      "unterberg-stefansbrucke",
+      "innsbruck-hauptbahnhof"
+     ],
+     "origin": "Brennero/Brenner",
+     "dest": "Innsbruck Hbf",
+     "num": 5302
+    }
+   ]
+  },
+  {
+   "id": "RJ",
+   "product": "RJ",
+   "label": "EC/RJ",
+   "trains": [
+    "obb_railjet"
+   ],
+   "every": 120,
+   "dwell": 60,
+   "freight": false,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "07:10",
+     "last": "19:10",
+     "stops": [
+      "innsbruck-hauptbahnhof"
+     ],
+     "origin": "München Hbf",
+     "dest": "Verona Porta Nuova",
+     "num": 81
+    },
+    {
+     "dir": -1,
+     "first": "07:10",
+     "last": "19:10",
+     "stops": [
+      "innsbruck-hauptbahnhof"
+     ],
+     "origin": "Verona Porta Nuova",
+     "dest": "München Hbf",
+     "num": 82
+    }
+   ]
+  },
+  {
+   "id": "GZ",
+   "product": "GZ",
+   "label": "RoLa / Güterzug",
+   "trains": [
+    "br189",
+    "br193"
+   ],
+   "every": 120,
+   "dwell": 60,
+   "freight": true,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "06:20",
+     "last": "20:20",
+     "stops": [
+      "innsbruck-hauptbahnhof",
+      "gries-am-brenner"
+     ],
+     "origin": "Innsbruck Hauptbahnhof",
+     "dest": "Gries am Brenner",
+     "num": 43001
+    },
+    {
+     "dir": -1,
+     "first": "06:20",
+     "last": "20:20",
+     "stops": [
+      "gries-am-brenner",
+      "innsbruck-hauptbahnhof"
+     ],
+     "origin": "Gries am Brenner",
+     "dest": "Innsbruck Hauptbahnhof",
+     "num": 43002
+    }
+   ]
+  }
+ ]
+}

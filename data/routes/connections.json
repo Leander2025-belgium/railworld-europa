@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-03",
+ "generated": "2026-12-04",
  "note": "Overstapstations tussen speelbare routes (automatisch uit de routebestanden).",
  "stations": {
   "uic:8001071": [
@@ -216,6 +216,61 @@
     "last": "Antwerpen-Centraal"
    }
   ],
+  "uic:8841004": [
+   {
+    "route": "brussel-koeln",
+    "routeName": "Brussel – Leuven – Luik – Aken – Keulen",
+    "station": "liege-guillemins",
+    "name": "Liège-Guillemins",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Brussel-Zuid",
+    "last": "Köln Hauptbahnhof"
+   },
+   {
+    "route": "gouvy-liege",
+    "routeName": "Gouvy – Vielsalm – Trois-Ponts – Aywaille – Liège-Guillemins",
+    "station": "liege-guillemins",
+    "name": "Liège-Guillemins",
+    "pos": "end",
+    "dirs": [
+     -1
+    ],
+    "first": "Gouvy",
+    "last": "Liège-Guillemins"
+   }
+  ],
+  "uic:8842002": [
+   {
+    "route": "brussel-koeln",
+    "routeName": "Brussel – Leuven – Luik – Aken – Keulen",
+    "station": "angleur",
+    "name": "Angleur",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Brussel-Zuid",
+    "last": "Köln Hauptbahnhof"
+   },
+   {
+    "route": "gouvy-liege",
+    "routeName": "Gouvy – Vielsalm – Trois-Ponts – Aywaille – Liège-Guillemins",
+    "station": "angleur",
+    "name": "Angleur",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Gouvy",
+    "last": "Liège-Guillemins"
+   }
+  ],
   "uic:8015458": [
    {
     "route": "brussel-koeln",
@@ -382,6 +437,32 @@
     ],
     "first": "München Hbf",
     "last": "Garmisch-Partenkirchen"
+   }
+  ],
+  "uic:8101187": [
+   {
+    "route": "garmisch-innsbruck",
+    "routeName": "Garmisch-Partenkirchen – Mittenwald – Seefeld – Innsbruck",
+    "station": "innsbruck-hauptbahnhof",
+    "name": "Innsbruck Hauptbahnhof",
+    "pos": "end",
+    "dirs": [
+     -1
+    ],
+    "first": "Garmisch-Partenkirchen",
+    "last": "Innsbruck Hauptbahnhof"
+   },
+   {
+    "route": "innsbruck-brenner",
+    "routeName": "Innsbruck – Patsch – Matrei – Steinach – Gries am Brenner",
+    "station": "innsbruck-hauptbahnhof",
+    "name": "Innsbruck Hauptbahnhof",
+    "pos": "start",
+    "dirs": [
+     1
+    ],
+    "first": "Innsbruck Hauptbahnhof",
+    "last": "Gries am Brenner"
    }
   ],
   "uic:8891033": [
