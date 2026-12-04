@@ -26,6 +26,7 @@ import { setTextureSize } from '../rendering/textures.js';
 import { mat } from '../rendering/materials.js';
 import { clamp, fmtTime, bus, Rng } from '../core/util.js';
 import { t } from '../core/i18n.js';
+const _ov = new THREE.Vector3(), _od = new THREE.Vector3(), _ol = new THREE.Vector3(), _ol2 = new THREE.Vector3(), _on = new THREE.Vector3(), _op = new THREE.Vector3();
 
 let DATA = null;
 const jget = async (p, tries = 3) => { // fetch met time-out en retry
@@ -292,7 +293,7 @@ export class Game {
     if (this.input.wheel) { if (inside) { cam.fov = clamp(cam.fov + this.input.wheel * 3, 30, 85); cam.updateProjectionMatrix(); } else this.cam.dist = clamp(this.cam.dist * (1 + this.input.wheel * 0.1), 0.25, 4); }
     const ft = this.focusTrain(); const v = ft && this.views.get(ft.id);
     const lead = v && v.cars[0];
-    const orbit = (target, dist, yaw, pitch, q) => { const o = new THREE.Vector3(-Math.cos(yaw) * Math.cos(pitch) * dist, Math.sin(pitch) * dist + 1, Math.sin(yaw) * Math.cos(pitch) * dist); if (q) o.applyQuaternion(q); const p = target.clone().add(o); const g = this.groundY(p.x + ORIGIN.x, p.z + ORIGIN.z) + 1.0; if (p.y < g) p.y = g; this.smoothCam(p, target, dt); };
+    const orbit = (target, dist, yaw, pitch, q) => { const o = new THREE.Vector3(-Math.cos(yaw) * Math.cos(pitch) * dist, Math.sin(pitch) * dist + 1, Math.sin(yaw) * Math.cos(pitch) * dist); if (q) o.applyQuaternion(q); const p = target.clone().add(o); const g = this.groundY(p.x + ORIGIN.x, p.z + ORIGIN.z) + 1.0; if (p.y < g) p.y = g; this.occludeCam(target, p, v); this.smoothCam(p, target, dt); };
     switch (this.camMode) {
       case 'cab': { if (!lead) break; const cabEye = this.cabEye ? this.cabEye() : null; if (cabEye) { lead.body.updateWorldMatrix(true, false); const e = cabEye.clone().applyMatrix4(lead.body.matrixWorld); const mo = settings.camMotion ?? 0.5; const shake = ft.phys.v > 1 ? (Math.sin(this.t * 31) * 0.6 + Math.sin(this.t * 13.7) * 0.4) * 0.0025 * mo * Math.min(1, Math.abs(ft.phys.v) / 40) : 0; cam.position.set(e.x, e.y + shake + (this.swayY || 0) * mo * 2, e.z); const d = new THREE.Vector3(Math.cos(this.cam.yaw) * Math.cos(this.cam.pitch), Math.sin(this.cam.pitch), Math.sin(this.cam.yaw) * Math.cos(this.cam.pitch)); const q = new THREE.Quaternion(); lead.body.getWorldQuaternion(q); d.applyQuaternion(q); cam.up.set(0, 1, 0).applyAxisAngle(d.clone().normalize(), this.roll || 0); cam.lookAt(cam.position.clone().add(d)); cam.up.set(0, 1, 0); } break; }
       case 'chase': if (lead) orbit(lead.g.position.clone().add(new THREE.Vector3(0, 2.5, 0)), 42 * this.cam.dist, this.cam.yaw, this.cam.pitch, lead.g.quaternion); break;
@@ -303,11 +304,36 @@ export class Game {
       case 'fp': case 'seat': { if (!this.player.space) break; this.player.yaw = this.cam.yaw; this.player.pitch = this.cam.pitch; const e = this.player.eyeWorld(); cam.position.copy(e); cam.lookAt(e.clone().add(this.player.lookDirWorld())); break; }
     }
   }
+  // 6.0: camerabotsing. Straal van het doel (trein) naar de gewenste camerapositie tegen stationsgeometrie (overkappingen,
+  // hallen, gebouwen) en andere treinen; bij een treffer schuift de camera tot vóór het obstakel. Lost op dat zij- en
+  // achtervolgcamera boven of in een perrondak hingen en alleen het dak toonden (5.0, paren 04/17/20).
+  occludeCam(target, p, focusView) {
+    const occ = this._occ || (this._occ = []); occ.length = 0;
+    for (const sv of this.stationViews.values()) if (sv.group && sv.group.visible) { sv.group.getWorldPosition(_ov); if (_ov.distanceToSquared(target) < 600 * 600) occ.push(sv.group); }
+    for (const [, v] of this.views) if (v !== focusView && v.root && v.root.visible && v.cars?.[0]) { if (v.cars[0].g.position.distanceToSquared(target) < 400 * 400) occ.push(v.root); }
+    if (!occ.length) { this._occK = 1; return false; }
+    const rc = this._ray || (this._ray = new THREE.Raycaster());
+    const ok = (h) => { const o = h.object; return !(o.isSprite || o.isPoints || o.isLine || o.userData.noOcclude || (o.material && o.material.transparent && o.material.opacity < 0.35)); };
+    const firstHit = (org, dir, far) => { rc.set(org, dir); rc.near = 1.0; rc.far = far; for (const h of rc.intersectObjects(occ, true)) if (ok(h)) return h; return null; };
+    const clear = (q) => { _od.subVectors(q, target); const L = _od.length(); if (L < 2) return 1; _od.multiplyScalar(1 / L);
+      let from = 0; for (let tries = 0; tries < 4; tries++) {
+        const h = firstHit(_ol2.copy(target).addScaledVector(_od, from), _od, L - from); if (!h) return 1; const d = from + h.distance;
+        const n = h.face ? _on.copy(h.face.normal).transformDirection(h.object.matrixWorld) : null;
+        if (n && Math.abs(n.y) < 0.6) { // verticaal vlak: alleen een echt obstakel (muur) als ook stralen 0,6 m links en rechts het raken; dunne palen/kolommen negeren
+          _op.set(-_od.z, 0, _od.x).normalize(); let wide = 0; for (const sgn of [-1, 1]) { const o2 = _ol2.copy(target).addScaledVector(_op, 0.6 * sgn); const h2 = firstHit(o2, _od, L); if (h2 && Math.abs(h2.distance - d) < 1.5) wide++; }
+          if (wide < 2) { from = d + 0.3; continue; } }
+        return Math.max(0.12, (d - 0.8) / L); }
+      return 1; };
+    let k = clear(p);
+    if (k < 0.9 && p.y > target.y + 1) { const low = _ol.copy(p); low.y = target.y + 0.4; const kl = clear(low); if (kl > k + 0.15) { p.y = low.y; k = kl; } } // eerst onder de dakrand zakken, pas dan inkorten
+ this._occK = k < (this._occK ?? 1) ? k : (this._occK ?? 1) + (k - (this._occK ?? 1)) * 0.25; // naar binnen direct, naar buiten vloeiend
+    if (this._occK < 0.999) { p.sub(target).multiplyScalar(this._occK).add(target); return true; } return false;
+  }
   smoothCam(p, target, dt) { this.camera.position.copy(p); this.camera.lookAt(target); }
   camTargetPoint() { const p = this.camWorldOverride || this.route.pos(this.dispFocus || 85000, 0, 0, {}); return new THREE.Vector3(p.x - ORIGIN.x, p.y, p.z - ORIGIN.z); }
   tracksideCam(dt, ft, v) {
     const cam = this.camera; if (!v) return; const lead = v.cars[0].g.position; const sP = ft.sFront;
-    if (this.camMode === 'cinematic') { this.cinT -= dt; if (this.cinT <= 0) { this.cinT = 9 + Math.random() * 6; this.cinShot = ['track', 'chase', 'drone', 'side', 'track', 'low'][Math.floor(Math.random() * 6)]; this.tsPos = null; } if (this.cinShot === 'chase' || this.cinShot === 'drone' || this.cinShot === 'side') { const yaw = this.cinShot === 'side' ? Math.PI / 2 + Math.sin(this.t * 0.1) * 0.6 : Math.sin(this.t * 0.05) * 0.8; const dist = this.cinShot === 'drone' ? 120 : 45; const pitch = this.cinShot === 'drone' ? 0.7 : 0.15; const o = new THREE.Vector3(-Math.cos(yaw) * Math.cos(pitch) * dist, Math.sin(pitch) * dist + 2, Math.sin(yaw) * Math.cos(pitch) * dist).applyQuaternion(v.cars[0].g.quaternion); cam.position.copy(lead).add(o); cam.lookAt(lead); return; } }
+    if (this.camMode === 'cinematic') { this.cinT -= dt; if (this.cinT <= 0) { this.cinT = 9 + Math.random() * 6; this.cinShot = ['track', 'chase', 'drone', 'side', 'track', 'low'][Math.floor(Math.random() * 6)]; this.tsPos = null; } if (this.cinShot === 'chase' || this.cinShot === 'drone' || this.cinShot === 'side') { const yaw = this.cinShot === 'side' ? Math.PI / 2 + Math.sin(this.t * 0.1) * 0.6 : Math.sin(this.t * 0.05) * 0.8; const dist = this.cinShot === 'drone' ? 120 : 45; const pitch = this.cinShot === 'drone' ? 0.7 : 0.15; const o = new THREE.Vector3(-Math.cos(yaw) * Math.cos(pitch) * dist, Math.sin(pitch) * dist + 2, Math.sin(yaw) * Math.cos(pitch) * dist).applyQuaternion(v.cars[0].g.quaternion); const cp = lead.clone().add(o); this.occludeCam(lead, cp, v); cam.position.copy(cp); cam.lookAt(lead); return; } }
     if (this.camMode === 'platform') { const stop = ft.nextStop; const st = stop && this.infra.stationById[stop.station]; if (st && (!this.tsPos || this.tsPos.st !== st.id)) { const tr = ft.assign[st.id] || st.tracks.find(x => x.id === stop.trackId) || this.infra.mainTrack(st, ft.dir); const pl = tr.platform; const lat = pl ? (pl.lat0 + pl.lat1) / 2 : tr.lat + ft.dir * 4; const p = this.route.pos(st.s - ft.dir * st.platLen * 0.35, lat, 0.76 + 1.7, {}); this.tsPos = { x: p.x, y: p.y, z: p.z, st: st.id }; } }
     else if (!this.tsPos || Math.hypot(this.tsPos.x - ORIGIN.x - lead.x, this.tsPos.z - ORIGIN.z - lead.z) > 1400 || (this.tsPos.s - sP) * ft.dir < -ft.len - 150) {
       const s = clamp(sP + ft.dir * (Math.abs(ft.phys.v) < 3 ? 150 : 500 + Math.abs(ft.phys.v) * 4), 50, this.route.L - 50); const sd = Math.random() < 0.5 ? 1 : -1; const low = this.cinShot === 'low'; const p = this.route.pos(s, sd * (low ? 6.5 : 14 + Math.random() * 14), 0, {}); p.y = this.groundY(p.x, p.z) + (low ? 0.5 : 1.7 + Math.random() * 3); this.tsPos = { ...p, s };
