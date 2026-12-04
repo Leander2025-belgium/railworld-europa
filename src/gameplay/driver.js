@@ -69,7 +69,7 @@ export function installDriver(game) {
   }
   game.on && 0;
   const offTraffic = (type, d) => {
-    if (type === 'magnet' && d.train === sim && nat) { nat.magnet(d.m.hz, d.active, sim.phys, pzb.befehlHeld); if (nat.emergency && !emergencyLatch) { emergencyLatch = true; report.ev('pzb', nat.reason); say('msg.pzbTrip', { r: nat.reason }, 'bad'); } return; }
+    if (type === 'magnet' && d.train === sim && nat) { nat.magnet(d.m.hz, d.active, sim.phys, pzb.befehlHeld); if (nat.emergency && !emergencyLatch) { emergencyLatch = true; report.ev('pzb', nat.reason); say('msg.atpTrip', { r: nat.reason }, 'bad'); } return; }
     if (type === 'magnet' && d.train === sim) { pzb.magnet(d.m.hz, d.active, sim.phys); if (d.active && d.m.hz === 1000 && diff !== 'beginner') audio.pzbBuzz(); if (pzb.emergency && !emergencyLatch) { emergencyLatch = true; report.ev('pzb', pzb.reason); say('msg.pzbTrip', { r: pzb.reason }, 'bad'); } }
     if (type === 'spad' && d.train === sim) { report.ev('spad', t('rep.spad', { n: d.sg.id })); say('msg.spad', null, 'bad'); }
   };
@@ -88,6 +88,7 @@ export function installDriver(game) {
     }
     // beveiliging
     const cc = game.route.countryAt ? game.route.countryAt(sim.sFront) : 'DE', sys = atpFor(cc, game.route.gauge < 1.2);
+    if (cc !== sifa.cc) { sifa.configure(cc); game.vigName = sifa.name; }
     game.country = cc; if (sys !== atpSys) { const old = atpSys; atpSys = sys; nat = sys === 'PZB' ? null : new NationalATP(sys); pzb.reset(); game.atpSys = sys; game.country = cc; if (old) bus.emit('atpChange', { from: old, to: sys, cc }); else if (sys !== 'PZB') bus.emit('toast', { text: t('spec.protect') + ': ' + sys, kind: 'info' }); }
     if (nat) {
       const lim0 = currentLimit(game.ctx, sim); const tg = targetsAhead(game.ctx, sim, 6000).filter(x => x.kind !== 'stop');
@@ -97,7 +98,7 @@ export function installDriver(game) {
     } else pzb.step(h, ph, diff === 'beginner');
     const inLzb = !nat && game.route.lzbLimit(sim.sFront) > 0; sim.lzbActive = !!spec.lzb && lzb.on && inLzb;
     if (sim.lzbActive || lzb.active) { const tg = targetsAhead(game.ctx, sim, 9000).filter(x => x.kind !== 'stop'); lzb.update(ph, tg.map(x => ({ dist: x.dist, v: x.v })), inLzb, !!spec.lzb); if (lzb.active) { if (lzb.service) ph.ctl.brake = Math.max(ph.ctl.brake, 0.65); if (lzb.emergency && !emergencyLatch) { emergencyLatch = true; report.ev('pzb', 'LZB Zwangsbremsung'); say('msg.lzbTrip', null, 'bad'); } } } else lzb.update(ph, [], false, !!spec.lzb);
-    sifa.step(h, ph.v); if (sifa.state === 'buzzer' && Math.floor(game.t * 4) % 2 === 0) audio.warn(); if (sifa.state === 'brake' && !emergencyLatch) { emergencyLatch = true; report.ev('sifa', 'SIFA'); say('msg.sifaTrip', null, 'bad'); }
+    sifa.step(h, ph.v); if (sifa.state === 'buzzer' && Math.floor(game.t * 4) % 2 === 0) audio.warn(); if (sifa.state === 'brake' && !emergencyLatch) { emergencyLatch = true; report.ev('sifa', sifa.name); say('msg.sifaTrip', { n: sifa.name }, 'bad'); }
     ph.ctl.emergency = emergencyLatch || pzb.emergency || !!nat?.emergency || D.emergencyLever;
     if (emergencyLatch && Math.abs(ph.v) < 0.05 && !pzb.emergency) { if (lzb.emergency) lzb.reset(); if (sifa.state === 'brake') sifa.release(ph.v); }
     if (emergencyLatch && Math.abs(ph.v) < 0.05 && !pzb.emergency && !nat?.emergency && sifa.state !== 'brake' && !lzb.emergency && game.input.hit('PadStart')) emergencyLatch = false;

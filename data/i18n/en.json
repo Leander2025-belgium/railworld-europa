@@ -129,7 +129,7 @@
  "hud.rev0": "Reverser 0 (V)",
  "hud.doorsOpen": "Doors open",
  "hud.pzbAck": "PZB: acknowledge (Q)!",
- "hud.sifa": "SIFA: acknowledge (F)!",
+ "hud.sifa": "{n}: acknowledge (F)!",
  "hud.emergency": "EMERGENCY BRAKE",
  "hud.lowAdh": "Low adhesion",
  "hud.boiler": "Boiler",
@@ -202,7 +202,7 @@
  "msg.pzbTrip": "PZB forced braking: {r}",
  "msg.spad": "SIGNAL PASSED AT DANGER",
  "msg.lzbTrip": "LZB forced braking",
- "msg.sifaTrip": "SIFA forced braking",
+ "msg.sifaTrip": "{n} forced braking",
  "msg.missed": "Missed stop {name}",
  "msg.boarded": "Boarded {train} to {dest}",
  "msg.alighted": "Alighted at {st}",
@@ -396,5 +396,8 @@
  "xfer.title": "Change trains",
  "xfer.info": "Choose a connecting route. The world is reloaded for that route; your journey continues from this station.",
  "xfer.none": "No connecting playable route here.",
- "xfer.done": "Changed at {st} – {route}"
+ "xfer.done": "Changed at {st} – {route}",
+ "setup.routes": "Routes",
+ "setup.journeys": "Through journeys (seamless across route borders)",
+ "msg.atpTrip": "Train protection emergency brake: {r}"
 }

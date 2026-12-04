@@ -7,6 +7,7 @@ import { buildScenery, overpassList, buildRivers, updateCrossing } from './scene
 import { buildVegetation, WIND } from './vegetation.js';
 import { buildBuildings } from './buildings.js';
 import { loadLandCover, LandCover } from './landcover.js';
+import { CompositeLandCover, compositeFeatures } from './continental.js';
 import { buildOsmChunk, landTexture, landMaterial } from './osmFeatures.js';
 import { gfx } from '../core/settings.js';
 import { scatterChunkAssets } from '../assets/scatter.js';
@@ -28,8 +29,12 @@ export class World {
     this.health = { timeouts: 0, retries: 0, fallbacks: 0, restarts: 0, errors: 0 };
     // echt landgebruik (OSM) laden vóór de terreinworker start; zonder data blijft het procedurele terrein werken
     this.lcInfo = null;
-    (async () => { let L = null; try { L = await loadLandCover(W.route.id, new URL('../../', import.meta.url)); } catch (e) { }
-      if (L) { this.lcBuf = L.buf; W.terrain.lc = L.lc; W.lc = L.lc; W.feat = L.feat; this.lcInfo = { tiles: L.lc.head.tiles.length, source: L.lc.source }; }
+    (async () => { let L = null; const base = new URL('../../', import.meta.url);
+      if (W.route.data.composite) { // 6.0: reis over meerdere routes -> landgebruik en OSM-objecten van elk segment, geprojecteerd naar één stelsel
+        const parts = await Promise.all(W.route.data.dem.parts.map(async p => { let l = null; try { l = await loadLandCover(p.id, base); } catch (e) { } return { id: p.id, refLat: p.refLat, refLon: p.refLon, buf: l ? l.buf : null, lc: l ? l.lc : null, feat: l ? l.feat : null }; }));
+        if (parts.some(p => p.buf)) { const lc = new CompositeLandCover({ composite: true, parts: parts.map(p => ({ ...p, buf: p.lc })) }, W.route); L = { lc, feat: compositeFeatures(parts, W.route), desc: { composite: true, parts: parts.map(p => ({ id: p.id, refLat: p.refLat, refLon: p.refLon, buf: p.buf })) } }; }
+      } else { try { L = await loadLandCover(W.route.id, base); } catch (e) { } }
+      if (L) { this.lcBuf = L.desc || L.buf; W.terrain.lc = L.lc; W.lc = L.lc; W.feat = L.feat; this.lcInfo = { tiles: L.lc.head.tiles.length, source: L.lc.source }; }
       this.startWorker(); })();
     this.rivers = buildRivers(W, this.scene, anchor);
     this.far = null; this.farCenter = null; this.farPending = false;
@@ -42,7 +47,7 @@ export class World {
       this.worker = new Worker(new URL('./terrainWorker.js', import.meta.url), { type: 'module' });
       this.worker.onmessage = (e) => this.onMsg(e.data);
       this.worker.onerror = (e) => { console.error('terreinworker', e.message || e); this.health.errors++; this.workerDead = true; };
-      this.worker.postMessage({ type: 'init', route: this.W.route.data, stations: this.terrainStations(), lc: this.lcBuf ? this.lcBuf.slice(0) : null });
+      this.worker.postMessage({ type: 'init', route: this.W.route.data, stations: this.terrainStations(), lc: this.lcBuf ? (this.lcBuf.composite ? { composite: true, parts: this.lcBuf.parts.map(p => ({ ...p, buf: p.buf ? p.buf.slice(0) : null })) } : this.lcBuf.slice(0)) : null });
       this.workerDead = false; this.workerStart = performance.now(); this.workerReady = false;
     } catch (e) { console.error('worker niet beschikbaar, terrein in hoofdthread', e); this.workerDead = true; this.noWorker = true; this._res(); }
   }

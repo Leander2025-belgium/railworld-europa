@@ -1,0 +1,2145 @@
+{
+ "generated": "2026-12-04T08:18:04.557Z",
+ "note": "Doorlopende reizen: één tracé over meerdere routebestanden, gecontroleerd door tools/routegen/journeys.mjs",
+ "journeys": [
+  {
+   "id": "reis:oostende-frankfurt",
+   "journey": true,
+   "name": "Oostende – Brussel – Luik – Keulen – Frankfurt",
+   "country": "BE",
+   "from": "Oostende",
+   "to": "Frankfurt (Main) Hbf",
+   "narrow": false,
+   "minElev": -1,
+   "maxElev": 393,
+   "minPlatform": 320,
+   "start": [
+    {
+     "id": "oostende",
+     "name": "Oostende",
+     "lat": 51.228637,
+     "lon": 2.926747,
+     "cat": 3
+    },
+    {
+     "id": "brugge",
+     "name": "Brugge",
+     "lat": 51.196891,
+     "lon": 3.216845,
+     "cat": 3
+    },
+    {
+     "id": "oostkamp",
+     "name": "Oostkamp",
+     "lat": 51.154363,
+     "lon": 3.257425,
+     "cat": 2
+    },
+    {
+     "id": "beernem",
+     "name": "Beernem",
+     "lat": 51.128111,
+     "lon": 3.329623,
+     "cat": 2
+    },
+    {
+     "id": "aalter",
+     "name": "Aalter",
+     "lat": 51.092056,
+     "lon": 3.44899,
+     "cat": 2
+    },
+    {
+     "id": "bellem",
+     "name": "Bellem",
+     "lat": 51.083433,
+     "lon": 3.488764,
+     "cat": 2
+    },
+    {
+     "id": "gent-sint-pieters",
+     "name": "Gent-Sint-Pieters",
+     "lat": 51.035076,
+     "lon": 3.710362,
+     "cat": 3
+    },
+    {
+     "id": "brussel-zuid",
+     "name": "Brussel-Zuid",
+     "lat": 50.835572,
+     "lon": 4.336348,
+     "cat": 3
+    },
+    {
+     "id": "brussel-centraal",
+     "name": "Brussel-Centraal",
+     "lat": 50.845743,
+     "lon": 4.356809,
+     "cat": 3
+    },
+    {
+     "id": "brussel-noord",
+     "name": "Brussel-Noord",
+     "lat": 50.860088,
+     "lon": 4.361941,
+     "cat": 3
+    },
+    {
+     "id": "schaerbeek-schaarbeek",
+     "name": "Schaerbeek - Schaarbeek",
+     "lat": 50.878807,
+     "lon": 4.377973,
+     "cat": 2
+    },
+    {
+     "id": "haren-sud-haren-zuid",
+     "name": "Haren-Sud - Haren-Zuid",
+     "lat": 50.889691,
+     "lon": 4.415714,
+     "cat": 2
+    },
+    {
+     "id": "diegem",
+     "name": "Diegem",
+     "lat": 50.889949,
+     "lon": 4.445236,
+     "cat": 2
+    },
+    {
+     "id": "zaventem",
+     "name": "Zaventem",
+     "lat": 50.884993,
+     "lon": 4.47292,
+     "cat": 2
+    },
+    {
+     "id": "nossegem",
+     "name": "Nossegem",
+     "lat": 50.883316,
+     "lon": 4.505802,
+     "cat": 2
+    },
+    {
+     "id": "kortenberg",
+     "name": "Kortenberg",
+     "lat": 50.892708,
+     "lon": 4.541038,
+     "cat": 2
+    },
+    {
+     "id": "erps-kwerps",
+     "name": "Erps-Kwerps",
+     "lat": 50.896576,
+     "lon": 4.586491,
+     "cat": 2
+    },
+    {
+     "id": "veltem",
+     "name": "Veltem",
+     "lat": 50.900428,
+     "lon": 4.6331,
+     "cat": 2
+    },
+    {
+     "id": "herent",
+     "name": "Herent",
+     "lat": 50.90381,
+     "lon": 4.676074,
+     "cat": 2
+    },
+    {
+     "id": "leuven",
+     "name": "Leuven",
+     "lat": 50.88122,
+     "lon": 4.716053,
+     "cat": 3
+    },
+    {
+     "id": "ans",
+     "name": "Ans",
+     "lat": 50.66123,
+     "lon": 5.509778,
+     "cat": 2
+    },
+    {
+     "id": "liege-guillemins",
+     "name": "Liège-Guillemins",
+     "lat": 50.624517,
+     "lon": 5.566469,
+     "cat": 3
+    },
+    {
+     "id": "angleur",
+     "name": "Angleur",
+     "lat": 50.613127,
+     "lon": 5.598741,
+     "cat": 2
+    },
+    {
+     "id": "chenee",
+     "name": "Chênée",
+     "lat": 50.607484,
+     "lon": 5.617425,
+     "cat": 2
+    },
+    {
+     "id": "pepinster",
+     "name": "Pepinster",
+     "lat": 50.568351,
+     "lon": 5.80639,
+     "cat": 2
+    },
+    {
+     "id": "verviers-central",
+     "name": "Verviers-Central",
+     "lat": 50.588225,
+     "lon": 5.855331,
+     "cat": 2
+    },
+    {
+     "id": "welkenraedt",
+     "name": "Welkenraedt",
+     "lat": 50.659372,
+     "lon": 5.975553,
+     "cat": 2
+    },
+    {
+     "id": "aachen-hauptbahnhof",
+     "name": "Aachen Hauptbahnhof",
+     "lat": 50.767764,
+     "lon": 6.091389,
+     "cat": 3
+    },
+    {
+     "id": "aachen-rothe-erde",
+     "name": "Aachen-Rothe Erde",
+     "lat": 50.770034,
+     "lon": 6.116051,
+     "cat": 2
+    },
+    {
+     "id": "eschweiler-hbf",
+     "name": "Eschweiler Hbf",
+     "lat": 50.81353,
+     "lon": 6.251865,
+     "cat": 2
+    },
+    {
+     "id": "langerwehe",
+     "name": "Langerwehe",
+     "lat": 50.817921,
+     "lon": 6.353411,
+     "cat": 2
+    },
+    {
+     "id": "duren",
+     "name": "Düren",
+     "lat": 50.809982,
+     "lon": 6.483272,
+     "cat": 2
+    },
+    {
+     "id": "sindorf",
+     "name": "Sindorf",
+     "lat": 50.903841,
+     "lon": 6.681321,
+     "cat": 2
+    },
+    {
+     "id": "horrem",
+     "name": "Horrem",
+     "lat": 50.916322,
+     "lon": 6.713387,
+     "cat": 2
+    },
+    {
+     "id": "koln-ehrenfeld",
+     "name": "Köln-Ehrenfeld",
+     "lat": 50.95152,
+     "lon": 6.916659,
+     "cat": 2
+    },
+    {
+     "id": "koln-hauptbahnhof",
+     "name": "Köln Hauptbahnhof",
+     "lat": 50.942572,
+     "lon": 6.958513,
+     "cat": 3
+    },
+    {
+     "id": "siegburg-bonn",
+     "name": "Siegburg/Bonn",
+     "lat": 50.793928,
+     "lon": 7.202425,
+     "cat": 3
+    },
+    {
+     "id": "montabaur",
+     "name": "Montabaur",
+     "lat": 50.44469,
+     "lon": 7.825205,
+     "cat": 3
+    },
+    {
+     "id": "limburg-sud",
+     "name": "Limburg Süd",
+     "lat": 50.382373,
+     "lon": 8.096073,
+     "cat": 2
+    },
+    {
+     "id": "frankfurt-flughafen-fernbf",
+     "name": "Frankfurt Flughafen Fernbf",
+     "lat": 50.052828,
+     "lon": 8.570053,
+     "cat": 3
+    },
+    {
+     "id": "frankfurt-am-main-stadion",
+     "name": "Frankfurt am Main Stadion",
+     "lat": 50.068094,
+     "lon": 8.633119,
+     "cat": 2
+    },
+    {
+     "id": "frankfurt-main-hbf",
+     "name": "Frankfurt (Main) Hbf",
+     "lat": 50.106918,
+     "lon": 8.662197,
+     "cat": 3
+    }
+   ],
+   "electrification": "3 kV DC / 3 kV DC / 15 kV 16,7 Hz / 15 kV 16,7 Hz",
+   "protection": "TBL1+ / TBL1+ / ETCS / PZB / LZB/ETCS / PZB",
+   "countries": [
+    "BE",
+    "DE"
+   ],
+   "defaultTrain": "ice406",
+   "segments": [
+    {
+     "route": "oostende-brussel",
+     "from": null,
+     "to": "brussel-zuid"
+    },
+    {
+     "route": "brussel-koeln",
+     "from": "brussel-zuid",
+     "to": "koln-hauptbahnhof"
+    },
+    {
+     "route": "koeln-frankfurt",
+     "from": "koln-hbf",
+     "to": null
+    }
+   ],
+   "km": 524.7,
+   "stations": 60,
+   "gauge": 1.435,
+   "junctions": [
+    {
+     "at": "brussel-zuid",
+     "maxStepM": 2,
+     "turnDeg": 3.6,
+     "kink60mDeg": 0.6
+    },
+    {
+     "at": "koln-hauptbahnhof",
+     "maxStepM": 2,
+     "turnDeg": 58,
+     "kink60mDeg": 15
+    }
+   ],
+   "tunnels": 37,
+   "bridges": 55
+  },
+  {
+   "id": "reis:oostende-koeln",
+   "journey": true,
+   "name": "Oostende – Brussel – Luik – Aken – Keulen",
+   "country": "BE",
+   "from": "Oostende",
+   "to": "Köln Hauptbahnhof",
+   "narrow": false,
+   "minElev": -1,
+   "maxElev": 284,
+   "minPlatform": 320,
+   "start": [
+    {
+     "id": "oostende",
+     "name": "Oostende",
+     "lat": 51.228637,
+     "lon": 2.926747,
+     "cat": 3
+    },
+    {
+     "id": "brugge",
+     "name": "Brugge",
+     "lat": 51.196891,
+     "lon": 3.216845,
+     "cat": 3
+    },
+    {
+     "id": "oostkamp",
+     "name": "Oostkamp",
+     "lat": 51.154363,
+     "lon": 3.257425,
+     "cat": 2
+    },
+    {
+     "id": "beernem",
+     "name": "Beernem",
+     "lat": 51.128111,
+     "lon": 3.329623,
+     "cat": 2
+    },
+    {
+     "id": "aalter",
+     "name": "Aalter",
+     "lat": 51.092056,
+     "lon": 3.44899,
+     "cat": 2
+    },
+    {
+     "id": "bellem",
+     "name": "Bellem",
+     "lat": 51.083433,
+     "lon": 3.488764,
+     "cat": 2
+    },
+    {
+     "id": "gent-sint-pieters",
+     "name": "Gent-Sint-Pieters",
+     "lat": 51.035076,
+     "lon": 3.710362,
+     "cat": 3
+    },
+    {
+     "id": "brussel-zuid",
+     "name": "Brussel-Zuid",
+     "lat": 50.835572,
+     "lon": 4.336348,
+     "cat": 3
+    },
+    {
+     "id": "brussel-centraal",
+     "name": "Brussel-Centraal",
+     "lat": 50.845743,
+     "lon": 4.356809,
+     "cat": 3
+    },
+    {
+     "id": "brussel-noord",
+     "name": "Brussel-Noord",
+     "lat": 50.860088,
+     "lon": 4.361941,
+     "cat": 3
+    },
+    {
+     "id": "schaerbeek-schaarbeek",
+     "name": "Schaerbeek - Schaarbeek",
+     "lat": 50.878807,
+     "lon": 4.377973,
+     "cat": 2
+    },
+    {
+     "id": "haren-sud-haren-zuid",
+     "name": "Haren-Sud - Haren-Zuid",
+     "lat": 50.889691,
+     "lon": 4.415714,
+     "cat": 2
+    },
+    {
+     "id": "diegem",
+     "name": "Diegem",
+     "lat": 50.889949,
+     "lon": 4.445236,
+     "cat": 2
+    },
+    {
+     "id": "zaventem",
+     "name": "Zaventem",
+     "lat": 50.884993,
+     "lon": 4.47292,
+     "cat": 2
+    },
+    {
+     "id": "nossegem",
+     "name": "Nossegem",
+     "lat": 50.883316,
+     "lon": 4.505802,
+     "cat": 2
+    },
+    {
+     "id": "kortenberg",
+     "name": "Kortenberg",
+     "lat": 50.892708,
+     "lon": 4.541038,
+     "cat": 2
+    },
+    {
+     "id": "erps-kwerps",
+     "name": "Erps-Kwerps",
+     "lat": 50.896576,
+     "lon": 4.586491,
+     "cat": 2
+    },
+    {
+     "id": "veltem",
+     "name": "Veltem",
+     "lat": 50.900428,
+     "lon": 4.6331,
+     "cat": 2
+    },
+    {
+     "id": "herent",
+     "name": "Herent",
+     "lat": 50.90381,
+     "lon": 4.676074,
+     "cat": 2
+    },
+    {
+     "id": "leuven",
+     "name": "Leuven",
+     "lat": 50.88122,
+     "lon": 4.716053,
+     "cat": 3
+    },
+    {
+     "id": "ans",
+     "name": "Ans",
+     "lat": 50.66123,
+     "lon": 5.509778,
+     "cat": 2
+    },
+    {
+     "id": "liege-guillemins",
+     "name": "Liège-Guillemins",
+     "lat": 50.624517,
+     "lon": 5.566469,
+     "cat": 3
+    },
+    {
+     "id": "angleur",
+     "name": "Angleur",
+     "lat": 50.613127,
+     "lon": 5.598741,
+     "cat": 2
+    },
+    {
+     "id": "chenee",
+     "name": "Chênée",
+     "lat": 50.607484,
+     "lon": 5.617425,
+     "cat": 2
+    },
+    {
+     "id": "pepinster",
+     "name": "Pepinster",
+     "lat": 50.568351,
+     "lon": 5.80639,
+     "cat": 2
+    },
+    {
+     "id": "verviers-central",
+     "name": "Verviers-Central",
+     "lat": 50.588225,
+     "lon": 5.855331,
+     "cat": 2
+    },
+    {
+     "id": "welkenraedt",
+     "name": "Welkenraedt",
+     "lat": 50.659372,
+     "lon": 5.975553,
+     "cat": 2
+    },
+    {
+     "id": "aachen-hauptbahnhof",
+     "name": "Aachen Hauptbahnhof",
+     "lat": 50.767764,
+     "lon": 6.091389,
+     "cat": 3
+    },
+    {
+     "id": "aachen-rothe-erde",
+     "name": "Aachen-Rothe Erde",
+     "lat": 50.770034,
+     "lon": 6.116051,
+     "cat": 2
+    },
+    {
+     "id": "eschweiler-hbf",
+     "name": "Eschweiler Hbf",
+     "lat": 50.81353,
+     "lon": 6.251865,
+     "cat": 2
+    },
+    {
+     "id": "langerwehe",
+     "name": "Langerwehe",
+     "lat": 50.817921,
+     "lon": 6.353411,
+     "cat": 2
+    },
+    {
+     "id": "duren",
+     "name": "Düren",
+     "lat": 50.809982,
+     "lon": 6.483272,
+     "cat": 2
+    },
+    {
+     "id": "sindorf",
+     "name": "Sindorf",
+     "lat": 50.903841,
+     "lon": 6.681321,
+     "cat": 2
+    },
+    {
+     "id": "horrem",
+     "name": "Horrem",
+     "lat": 50.916322,
+     "lon": 6.713387,
+     "cat": 2
+    },
+    {
+     "id": "koln-ehrenfeld",
+     "name": "Köln-Ehrenfeld",
+     "lat": 50.95152,
+     "lon": 6.916659,
+     "cat": 2
+    },
+    {
+     "id": "koln-hauptbahnhof",
+     "name": "Köln Hauptbahnhof",
+     "lat": 50.942572,
+     "lon": 6.958513,
+     "cat": 3
+    }
+   ],
+   "electrification": "3 kV DC / 3 kV DC / 15 kV 16,7 Hz",
+   "protection": "TBL1+ / TBL1+ / ETCS / PZB",
+   "countries": [
+    "BE",
+    "DE"
+   ],
+   "defaultTrain": "ice406",
+   "segments": [
+    {
+     "route": "oostende-brussel",
+     "from": null,
+     "to": "brussel-zuid"
+    },
+    {
+     "route": "brussel-koeln",
+     "from": "brussel-zuid",
+     "to": null
+    }
+   ],
+   "km": 348,
+   "stations": 51,
+   "gauge": 1.435,
+   "junctions": [
+    {
+     "at": "brussel-zuid",
+     "maxStepM": 2,
+     "turnDeg": 3.6,
+     "kink60mDeg": 0.6
+    }
+   ],
+   "tunnels": 12,
+   "bridges": 32
+  },
+  {
+   "id": "reis:oostende-amsterdam",
+   "journey": true,
+   "name": "Oostende – Brussel – Antwerpen – Rotterdam – Amsterdam",
+   "country": "BE",
+   "from": "Oostende",
+   "to": "Amsterdam Centraal",
+   "narrow": false,
+   "minElev": -7,
+   "maxElev": 68,
+   "minPlatform": 320,
+   "start": [
+    {
+     "id": "oostende",
+     "name": "Oostende",
+     "lat": 51.228637,
+     "lon": 2.926747,
+     "cat": 3
+    },
+    {
+     "id": "brugge",
+     "name": "Brugge",
+     "lat": 51.196891,
+     "lon": 3.216845,
+     "cat": 3
+    },
+    {
+     "id": "oostkamp",
+     "name": "Oostkamp",
+     "lat": 51.154363,
+     "lon": 3.257425,
+     "cat": 2
+    },
+    {
+     "id": "beernem",
+     "name": "Beernem",
+     "lat": 51.128111,
+     "lon": 3.329623,
+     "cat": 2
+    },
+    {
+     "id": "aalter",
+     "name": "Aalter",
+     "lat": 51.092056,
+     "lon": 3.44899,
+     "cat": 2
+    },
+    {
+     "id": "bellem",
+     "name": "Bellem",
+     "lat": 51.083433,
+     "lon": 3.488764,
+     "cat": 2
+    },
+    {
+     "id": "gent-sint-pieters",
+     "name": "Gent-Sint-Pieters",
+     "lat": 51.035076,
+     "lon": 3.710362,
+     "cat": 3
+    },
+    {
+     "id": "brussel-zuid",
+     "name": "Brussel-Zuid",
+     "lat": 50.835572,
+     "lon": 4.336348,
+     "cat": 3
+    },
+    {
+     "id": "brussel-centraal",
+     "name": "Brussel-Centraal",
+     "lat": 50.845743,
+     "lon": 4.356809,
+     "cat": 3
+    },
+    {
+     "id": "brussel-noord",
+     "name": "Brussel-Noord",
+     "lat": 50.860088,
+     "lon": 4.361941,
+     "cat": 3
+    },
+    {
+     "id": "schaerbeek-schaarbeek",
+     "name": "Schaerbeek - Schaarbeek",
+     "lat": 50.878205,
+     "lon": 4.378605,
+     "cat": 2
+    },
+    {
+     "id": "vilvoorde",
+     "name": "Vilvoorde",
+     "lat": 50.924439,
+     "lon": 4.433093,
+     "cat": 2
+    },
+    {
+     "id": "weerde",
+     "name": "Weerde",
+     "lat": 50.977876,
+     "lon": 4.470895,
+     "cat": 2
+    },
+    {
+     "id": "mechelen",
+     "name": "Mechelen",
+     "lat": 51.017807,
+     "lon": 4.483679,
+     "cat": 3
+    },
+    {
+     "id": "mechelen-nekkerspoel",
+     "name": "Mechelen-Nekkerspoel",
+     "lat": 51.030308,
+     "lon": 4.489986,
+     "cat": 2
+    },
+    {
+     "id": "sint-katelijne-waver",
+     "name": "Sint-Katelijne-Waver",
+     "lat": 51.070672,
+     "lon": 4.495864,
+     "cat": 2
+    },
+    {
+     "id": "duffel",
+     "name": "Duffel",
+     "lat": 51.091454,
+     "lon": 4.492921,
+     "cat": 2
+    },
+    {
+     "id": "kontich-lint",
+     "name": "Kontich-Lint",
+     "lat": 51.134047,
+     "lon": 4.47669,
+     "cat": 2
+    },
+    {
+     "id": "hove",
+     "name": "Hove",
+     "lat": 51.153414,
+     "lon": 4.465476,
+     "cat": 2
+    },
+    {
+     "id": "mortsel-oude-god",
+     "name": "Mortsel-Oude-God",
+     "lat": 51.171195,
+     "lon": 4.455728,
+     "cat": 2
+    },
+    {
+     "id": "antwerpen-berchem",
+     "name": "Antwerpen-Berchem",
+     "lat": 51.199581,
+     "lon": 4.431758,
+     "cat": 2
+    },
+    {
+     "id": "antwerpen-centraal",
+     "name": "Antwerpen-Centraal",
+     "lat": 51.216072,
+     "lon": 4.421028,
+     "cat": 3
+    },
+    {
+     "id": "antwerpen-luchtbal",
+     "name": "Antwerpen-Luchtbal",
+     "lat": 51.244354,
+     "lon": 4.42468,
+     "cat": 2
+    },
+    {
+     "id": "antwerpen-noorderdokken",
+     "name": "Antwerpen-Noorderdokken",
+     "lat": 51.261372,
+     "lon": 4.427685,
+     "cat": 2
+    },
+    {
+     "id": "ekeren",
+     "name": "Ekeren",
+     "lat": 51.281758,
+     "lon": 4.434291,
+     "cat": 2
+    },
+    {
+     "id": "kapellen",
+     "name": "Kapellen",
+     "lat": 51.313442,
+     "lon": 4.432723,
+     "cat": 2
+    },
+    {
+     "id": "kijkuit",
+     "name": "Kijkuit",
+     "lat": 51.379173,
+     "lon": 4.467273,
+     "cat": 2
+    },
+    {
+     "id": "wildert",
+     "name": "Wildert",
+     "lat": 51.427735,
+     "lon": 4.463367,
+     "cat": 2
+    },
+    {
+     "id": "essen",
+     "name": "Essen",
+     "lat": 51.462654,
+     "lon": 4.450739,
+     "cat": 2
+    },
+    {
+     "id": "roosendaal",
+     "name": "Roosendaal",
+     "lat": 51.540257,
+     "lon": 4.458446,
+     "cat": 3
+    },
+    {
+     "id": "zevenbergen",
+     "name": "Zevenbergen",
+     "lat": 51.641292,
+     "lon": 4.610085,
+     "cat": 2
+    },
+    {
+     "id": "lage-zwaluwe",
+     "name": "Lage Zwaluwe",
+     "lat": 51.69005,
+     "lon": 4.663649,
+     "cat": 2
+    },
+    {
+     "id": "dordrecht-zuid",
+     "name": "Dordrecht Zuid",
+     "lat": 51.790125,
+     "lon": 4.671537,
+     "cat": 2
+    },
+    {
+     "id": "dordrecht",
+     "name": "Dordrecht",
+     "lat": 51.80724,
+     "lon": 4.667609,
+     "cat": 3
+    },
+    {
+     "id": "zwijndrecht",
+     "name": "Zwijndrecht",
+     "lat": 51.815371,
+     "lon": 4.641164,
+     "cat": 2
+    },
+    {
+     "id": "barendrecht",
+     "name": "Barendrecht",
+     "lat": 51.855405,
+     "lon": 4.5527,
+     "cat": 2
+    },
+    {
+     "id": "rotterdam-lombardijen",
+     "name": "Rotterdam Lombardijen",
+     "lat": 51.880472,
+     "lon": 4.53125,
+     "cat": 2
+    },
+    {
+     "id": "rotterdam-zuid",
+     "name": "Rotterdam Zuid",
+     "lat": 51.904875,
+     "lon": 4.509647,
+     "cat": 2
+    },
+    {
+     "id": "rotterdam-centraal",
+     "name": "Rotterdam Centraal",
+     "lat": 51.924892,
+     "lon": 4.46943,
+     "cat": 3
+    },
+    {
+     "id": "delft-campus",
+     "name": "Delft Campus",
+     "lat": 51.991146,
+     "lon": 4.364861,
+     "cat": 2
+    },
+    {
+     "id": "rijswijk",
+     "name": "Rijswijk",
+     "lat": 52.037667,
+     "lon": 4.322156,
+     "cat": 2
+    },
+    {
+     "id": "den-haag-moerwijk",
+     "name": "Den Haag Moerwijk",
+     "lat": 52.05458,
+     "lon": 4.308811,
+     "cat": 2
+    },
+    {
+     "id": "den-haag-hs",
+     "name": "Den Haag HS",
+     "lat": 52.069817,
+     "lon": 4.322573,
+     "cat": 3
+    },
+    {
+     "id": "den-haag-mariahoeve",
+     "name": "Den Haag Mariahoeve",
+     "lat": 52.090991,
+     "lon": 4.36997,
+     "cat": 2
+    },
+    {
+     "id": "voorschoten",
+     "name": "Voorschoten",
+     "lat": 52.126302,
+     "lon": 4.433678,
+     "cat": 2
+    },
+    {
+     "id": "de-vink",
+     "name": "De Vink",
+     "lat": 52.147198,
+     "lon": 4.456305,
+     "cat": 2
+    },
+    {
+     "id": "leiden-centraal",
+     "name": "Leiden Centraal",
+     "lat": 52.166534,
+     "lon": 4.481862,
+     "cat": 3
+    },
+    {
+     "id": "sassenheim",
+     "name": "Sassenheim",
+     "lat": 52.214918,
+     "lon": 4.51623,
+     "cat": 2
+    },
+    {
+     "id": "nieuw-vennep",
+     "name": "Nieuw Vennep",
+     "lat": 52.258773,
+     "lon": 4.645296,
+     "cat": 2
+    },
+    {
+     "id": "hoofddorp",
+     "name": "Hoofddorp",
+     "lat": 52.292715,
+     "lon": 4.69902,
+     "cat": 2
+    },
+    {
+     "id": "schiphol-airport",
+     "name": "Schiphol Airport",
+     "lat": 52.309671,
+     "lon": 4.76196,
+     "cat": 3
+    },
+    {
+     "id": "amsterdam-lelylaan",
+     "name": "Amsterdam Lelylaan",
+     "lat": 52.357837,
+     "lon": 4.834125,
+     "cat": 2
+    },
+    {
+     "id": "amsterdam-sloterdijk",
+     "name": "Amsterdam Sloterdijk",
+     "lat": 52.389053,
+     "lon": 4.838232,
+     "cat": 2
+    },
+    {
+     "id": "amsterdam-centraal",
+     "name": "Amsterdam Centraal",
+     "lat": 52.378803,
+     "lon": 4.900418,
+     "cat": 3
+    }
+   ],
+   "electrification": "3 kV DC / 3 kV DC / 1,5 kV DC / 1,5 kV DC",
+   "protection": "TBL1+ / TBL1+ / ETCS / TBL1+ / ATB-EG / ATB-EG",
+   "countries": [
+    "BE",
+    "NL"
+   ],
+   "defaultTrain": "ns_icng",
+   "segments": [
+    {
+     "route": "oostende-brussel",
+     "from": null,
+     "to": "brussel-zuid"
+    },
+    {
+     "route": "brussel-antwerpen",
+     "from": "brussel-zuid",
+     "to": "antwerpen-centraal"
+    },
+    {
+     "route": "antwerpen-rotterdam",
+     "from": "antwerpen-centraal",
+     "to": "rotterdam-centraal"
+    },
+    {
+     "route": "rotterdam-amsterdam",
+     "from": "rotterdam-centraal",
+     "to": null
+    }
+   ],
+   "km": 341,
+   "stations": 55,
+   "gauge": 1.435,
+   "junctions": [
+    {
+     "at": "brussel-zuid",
+     "maxStepM": 2,
+     "turnDeg": 3.7,
+     "kink60mDeg": 0.6
+    },
+    {
+     "at": "antwerpen-centraal",
+     "maxStepM": 2,
+     "turnDeg": 14.1,
+     "kink60mDeg": 2.9
+    },
+    {
+     "at": "rotterdam-centraal",
+     "maxStepM": 2,
+     "turnDeg": 7.3,
+     "kink60mDeg": 2.2
+    }
+   ],
+   "tunnels": 11,
+   "bridges": 34
+  },
+  {
+   "id": "reis:amsterdam-brussel",
+   "journey": true,
+   "name": "Amsterdam – Rotterdam – Antwerpen – Brussel",
+   "country": "NL",
+   "from": "Amsterdam Centraal",
+   "to": "Brussel-Zuid",
+   "narrow": false,
+   "minElev": -7,
+   "maxElev": 29,
+   "minPlatform": 320,
+   "start": [
+    {
+     "id": "amsterdam-centraal",
+     "name": "Amsterdam Centraal",
+     "lat": 52.378803,
+     "lon": 4.900418,
+     "cat": 3
+    },
+    {
+     "id": "amsterdam-sloterdijk",
+     "name": "Amsterdam Sloterdijk",
+     "lat": 52.389053,
+     "lon": 4.838232,
+     "cat": 2
+    },
+    {
+     "id": "amsterdam-lelylaan",
+     "name": "Amsterdam Lelylaan",
+     "lat": 52.357837,
+     "lon": 4.834125,
+     "cat": 2
+    },
+    {
+     "id": "schiphol-airport",
+     "name": "Schiphol Airport",
+     "lat": 52.309671,
+     "lon": 4.76196,
+     "cat": 3
+    },
+    {
+     "id": "hoofddorp",
+     "name": "Hoofddorp",
+     "lat": 52.292715,
+     "lon": 4.69902,
+     "cat": 2
+    },
+    {
+     "id": "nieuw-vennep",
+     "name": "Nieuw Vennep",
+     "lat": 52.258773,
+     "lon": 4.645296,
+     "cat": 2
+    },
+    {
+     "id": "sassenheim",
+     "name": "Sassenheim",
+     "lat": 52.214918,
+     "lon": 4.51623,
+     "cat": 2
+    },
+    {
+     "id": "leiden-centraal",
+     "name": "Leiden Centraal",
+     "lat": 52.166534,
+     "lon": 4.481862,
+     "cat": 3
+    },
+    {
+     "id": "de-vink",
+     "name": "De Vink",
+     "lat": 52.147198,
+     "lon": 4.456305,
+     "cat": 2
+    },
+    {
+     "id": "voorschoten",
+     "name": "Voorschoten",
+     "lat": 52.126302,
+     "lon": 4.433678,
+     "cat": 2
+    },
+    {
+     "id": "den-haag-mariahoeve",
+     "name": "Den Haag Mariahoeve",
+     "lat": 52.090991,
+     "lon": 4.36997,
+     "cat": 2
+    },
+    {
+     "id": "den-haag-hs",
+     "name": "Den Haag HS",
+     "lat": 52.069817,
+     "lon": 4.322573,
+     "cat": 3
+    },
+    {
+     "id": "den-haag-moerwijk",
+     "name": "Den Haag Moerwijk",
+     "lat": 52.05458,
+     "lon": 4.308811,
+     "cat": 2
+    },
+    {
+     "id": "rijswijk",
+     "name": "Rijswijk",
+     "lat": 52.037667,
+     "lon": 4.322156,
+     "cat": 2
+    },
+    {
+     "id": "delft-campus",
+     "name": "Delft Campus",
+     "lat": 51.991146,
+     "lon": 4.364861,
+     "cat": 2
+    },
+    {
+     "id": "rotterdam-centraal",
+     "name": "Rotterdam Centraal",
+     "lat": 51.925095,
+     "lon": 4.469321,
+     "cat": 3
+    },
+    {
+     "id": "rotterdam-zuid",
+     "name": "Rotterdam Zuid",
+     "lat": 51.904875,
+     "lon": 4.509647,
+     "cat": 2
+    },
+    {
+     "id": "rotterdam-lombardijen",
+     "name": "Rotterdam Lombardijen",
+     "lat": 51.880472,
+     "lon": 4.53125,
+     "cat": 2
+    },
+    {
+     "id": "barendrecht",
+     "name": "Barendrecht",
+     "lat": 51.855405,
+     "lon": 4.5527,
+     "cat": 2
+    },
+    {
+     "id": "zwijndrecht",
+     "name": "Zwijndrecht",
+     "lat": 51.815371,
+     "lon": 4.641164,
+     "cat": 2
+    },
+    {
+     "id": "dordrecht",
+     "name": "Dordrecht",
+     "lat": 51.80724,
+     "lon": 4.667609,
+     "cat": 3
+    },
+    {
+     "id": "dordrecht-zuid",
+     "name": "Dordrecht Zuid",
+     "lat": 51.790125,
+     "lon": 4.671537,
+     "cat": 2
+    },
+    {
+     "id": "lage-zwaluwe",
+     "name": "Lage Zwaluwe",
+     "lat": 51.69005,
+     "lon": 4.663649,
+     "cat": 2
+    },
+    {
+     "id": "zevenbergen",
+     "name": "Zevenbergen",
+     "lat": 51.641292,
+     "lon": 4.610085,
+     "cat": 2
+    },
+    {
+     "id": "roosendaal",
+     "name": "Roosendaal",
+     "lat": 51.540257,
+     "lon": 4.458446,
+     "cat": 3
+    },
+    {
+     "id": "essen",
+     "name": "Essen",
+     "lat": 51.462654,
+     "lon": 4.450739,
+     "cat": 2
+    },
+    {
+     "id": "wildert",
+     "name": "Wildert",
+     "lat": 51.427735,
+     "lon": 4.463367,
+     "cat": 2
+    },
+    {
+     "id": "kijkuit",
+     "name": "Kijkuit",
+     "lat": 51.379173,
+     "lon": 4.467273,
+     "cat": 2
+    },
+    {
+     "id": "kapellen",
+     "name": "Kapellen",
+     "lat": 51.313442,
+     "lon": 4.432723,
+     "cat": 2
+    },
+    {
+     "id": "ekeren",
+     "name": "Ekeren",
+     "lat": 51.281758,
+     "lon": 4.434291,
+     "cat": 2
+    },
+    {
+     "id": "antwerpen-noorderdokken",
+     "name": "Antwerpen-Noorderdokken",
+     "lat": 51.261372,
+     "lon": 4.427685,
+     "cat": 2
+    },
+    {
+     "id": "antwerpen-luchtbal",
+     "name": "Antwerpen-Luchtbal",
+     "lat": 51.244354,
+     "lon": 4.42468,
+     "cat": 2
+    },
+    {
+     "id": "antwerpen-centraal",
+     "name": "Antwerpen-Centraal",
+     "lat": 51.215978,
+     "lon": 4.42102,
+     "cat": 3
+    },
+    {
+     "id": "antwerpen-berchem",
+     "name": "Antwerpen-Berchem",
+     "lat": 51.199581,
+     "lon": 4.431758,
+     "cat": 2
+    },
+    {
+     "id": "mortsel-oude-god",
+     "name": "Mortsel-Oude-God",
+     "lat": 51.171195,
+     "lon": 4.455728,
+     "cat": 2
+    },
+    {
+     "id": "hove",
+     "name": "Hove",
+     "lat": 51.153414,
+     "lon": 4.465476,
+     "cat": 2
+    },
+    {
+     "id": "kontich-lint",
+     "name": "Kontich-Lint",
+     "lat": 51.134047,
+     "lon": 4.47669,
+     "cat": 2
+    },
+    {
+     "id": "duffel",
+     "name": "Duffel",
+     "lat": 51.091454,
+     "lon": 4.492921,
+     "cat": 2
+    },
+    {
+     "id": "sint-katelijne-waver",
+     "name": "Sint-Katelijne-Waver",
+     "lat": 51.070672,
+     "lon": 4.495864,
+     "cat": 2
+    },
+    {
+     "id": "mechelen-nekkerspoel",
+     "name": "Mechelen-Nekkerspoel",
+     "lat": 51.030308,
+     "lon": 4.489986,
+     "cat": 2
+    },
+    {
+     "id": "mechelen",
+     "name": "Mechelen",
+     "lat": 51.017807,
+     "lon": 4.483679,
+     "cat": 3
+    },
+    {
+     "id": "weerde",
+     "name": "Weerde",
+     "lat": 50.977876,
+     "lon": 4.470895,
+     "cat": 2
+    },
+    {
+     "id": "vilvoorde",
+     "name": "Vilvoorde",
+     "lat": 50.924439,
+     "lon": 4.433093,
+     "cat": 2
+    },
+    {
+     "id": "schaerbeek-schaarbeek",
+     "name": "Schaerbeek - Schaarbeek",
+     "lat": 50.878205,
+     "lon": 4.378605,
+     "cat": 2
+    },
+    {
+     "id": "brussel-noord",
+     "name": "Brussel-Noord",
+     "lat": 50.860088,
+     "lon": 4.361941,
+     "cat": 3
+    },
+    {
+     "id": "brussel-centraal",
+     "name": "Brussel-Centraal",
+     "lat": 50.845743,
+     "lon": 4.356809,
+     "cat": 3
+    },
+    {
+     "id": "brussel-zuid",
+     "name": "Brussel-Zuid",
+     "lat": 50.836172,
+     "lon": 4.335459,
+     "cat": 3
+    }
+   ],
+   "electrification": "1,5 kV DC / 3 kV DC / 1,5 kV DC / 3 kV DC",
+   "protection": "ATB-EG / TBL1+ / ATB-EG / TBL1+ / ETCS",
+   "countries": [
+    "NL",
+    "BE"
+   ],
+   "defaultTrain": "ns_icng",
+   "segments": [
+    {
+     "route": "rotterdam-amsterdam",
+     "from": null,
+     "to": "rotterdam-centraal"
+    },
+    {
+     "route": "antwerpen-rotterdam",
+     "from": "rotterdam-centraal",
+     "to": "antwerpen-centraal"
+    },
+    {
+     "route": "brussel-antwerpen",
+     "from": "antwerpen-centraal",
+     "to": null
+    }
+   ],
+   "km": 230.2,
+   "stations": 47,
+   "gauge": 1.435,
+   "junctions": [
+    {
+     "at": "rotterdam-centraal",
+     "maxStepM": 2,
+     "turnDeg": 0.8,
+     "kink60mDeg": 0.4
+    },
+    {
+     "at": "antwerpen-centraal",
+     "maxStepM": 2,
+     "turnDeg": 13.6,
+     "kink60mDeg": 2.9
+    }
+   ],
+   "tunnels": 11,
+   "bridges": 31
+  },
+  {
+   "id": "reis:oostende-knokke",
+   "journey": true,
+   "name": "Oostende – Brugge – Knokke",
+   "country": "BE",
+   "from": "Brussel-Zuid",
+   "to": "Knokke",
+   "narrow": false,
+   "minElev": 0,
+   "maxElev": 67,
+   "minPlatform": 320,
+   "start": [
+    {
+     "id": "brussel-zuid",
+     "name": "Brussel-Zuid",
+     "lat": 50.835572,
+     "lon": 4.336348,
+     "cat": 3
+    },
+    {
+     "id": "gent-sint-pieters",
+     "name": "Gent-Sint-Pieters",
+     "lat": 51.035076,
+     "lon": 3.710362,
+     "cat": 3
+    },
+    {
+     "id": "bellem",
+     "name": "Bellem",
+     "lat": 51.083433,
+     "lon": 3.488764,
+     "cat": 2
+    },
+    {
+     "id": "aalter",
+     "name": "Aalter",
+     "lat": 51.092056,
+     "lon": 3.44899,
+     "cat": 2
+    },
+    {
+     "id": "beernem",
+     "name": "Beernem",
+     "lat": 51.128111,
+     "lon": 3.329623,
+     "cat": 2
+    },
+    {
+     "id": "oostkamp",
+     "name": "Oostkamp",
+     "lat": 51.154363,
+     "lon": 3.257425,
+     "cat": 2
+    },
+    {
+     "id": "brugge",
+     "name": "Brugge",
+     "lat": 51.196891,
+     "lon": 3.216845,
+     "cat": 3
+    },
+    {
+     "id": "brugge-sint-pieters",
+     "name": "Brugge-Sint-Pieters",
+     "lat": 51.223045,
+     "lon": 3.201857,
+     "cat": 2
+    },
+    {
+     "id": "heist",
+     "name": "Heist",
+     "lat": 51.33388,
+     "lon": 3.239168,
+     "cat": 2
+    },
+    {
+     "id": "knokke",
+     "name": "Knokke",
+     "lat": 51.339852,
+     "lon": 3.284295,
+     "cat": 3
+    }
+   ],
+   "electrification": "3 kV DC",
+   "protection": "TBL1+",
+   "countries": [
+    "BE"
+   ],
+   "defaultTrain": "nmbs_m6",
+   "segments": [
+    {
+     "route": "oostende-brussel",
+     "from": null,
+     "to": "brugge"
+    },
+    {
+     "route": "brugge-knokke",
+     "from": "brugge",
+     "to": null
+    }
+   ],
+   "km": 118.2,
+   "stations": 11,
+   "gauge": 1.435,
+   "junctions": [
+    {
+     "at": "brugge",
+     "maxStepM": 2,
+     "turnDeg": 5.2,
+     "kink60mDeg": 0.9
+    }
+   ],
+   "tunnels": 2,
+   "bridges": 6
+  },
+  {
+   "id": "reis:muenchen-innsbruck",
+   "journey": true,
+   "name": "München – Garmisch-Partenkirchen – Innsbruck",
+   "country": "DE",
+   "from": "München Hbf",
+   "to": "Innsbruck Hauptbahnhof",
+   "narrow": false,
+   "minElev": 518,
+   "maxElev": 1185,
+   "minPlatform": 320,
+   "start": [
+    {
+     "id": "munchen-hbf",
+     "name": "München Hbf",
+     "lat": 48.141778,
+     "lon": 11.553336,
+     "cat": 3
+    },
+    {
+     "id": "munchen-pasing",
+     "name": "München-Pasing",
+     "lat": 48.14984,
+     "lon": 11.461561,
+     "cat": 2
+    },
+    {
+     "id": "planegg",
+     "name": "Planegg",
+     "lat": 48.105575,
+     "lon": 11.413651,
+     "cat": 2
+    },
+    {
+     "id": "gauting",
+     "name": "Gauting",
+     "lat": 48.070782,
+     "lon": 11.3762,
+     "cat": 2
+    },
+    {
+     "id": "starnberg",
+     "name": "Starnberg",
+     "lat": 47.996117,
+     "lon": 11.343716,
+     "cat": 2
+    },
+    {
+     "id": "tutzing",
+     "name": "Tutzing",
+     "lat": 47.907124,
+     "lon": 11.272865,
+     "cat": 2
+    },
+    {
+     "id": "weilheim-oberbayern",
+     "name": "Weilheim (Oberbayern)",
+     "lat": 47.845352,
+     "lon": 11.142919,
+     "cat": 3
+    },
+    {
+     "id": "huglfing",
+     "name": "Huglfing",
+     "lat": 47.776734,
+     "lon": 11.140553,
+     "cat": 2
+    },
+    {
+     "id": "uffing-am-staffelsee",
+     "name": "Uffing am Staffelsee",
+     "lat": 47.720581,
+     "lon": 11.158736,
+     "cat": 2
+    },
+    {
+     "id": "murnau",
+     "name": "Murnau",
+     "lat": 47.682214,
+     "lon": 11.192733,
+     "cat": 3
+    },
+    {
+     "id": "ohlstadt",
+     "name": "Ohlstadt",
+     "lat": 47.633272,
+     "lon": 11.217463,
+     "cat": 2
+    },
+    {
+     "id": "eschenlohe",
+     "name": "Eschenlohe",
+     "lat": 47.601741,
+     "lon": 11.187968,
+     "cat": 2
+    },
+    {
+     "id": "oberau",
+     "name": "Oberau",
+     "lat": 47.559545,
+     "lon": 11.139369,
+     "cat": 2
+    },
+    {
+     "id": "farchant",
+     "name": "Farchant",
+     "lat": 47.531032,
+     "lon": 11.114851,
+     "cat": 2
+    },
+    {
+     "id": "garmisch-partenkirchen",
+     "name": "Garmisch-Partenkirchen",
+     "lat": 47.491506,
+     "lon": 11.097,
+     "cat": 3
+    },
+    {
+     "id": "klais",
+     "name": "Klais",
+     "lat": 47.483041,
+     "lon": 11.238509,
+     "cat": 2
+    },
+    {
+     "id": "mittenwald",
+     "name": "Mittenwald",
+     "lat": 47.440005,
+     "lon": 11.265689,
+     "cat": 2
+    },
+    {
+     "id": "scharnitz",
+     "name": "Scharnitz",
+     "lat": 47.391888,
+     "lon": 11.266837,
+     "cat": 2
+    },
+    {
+     "id": "seefeld-in-tirol",
+     "name": "Seefeld in Tirol",
+     "lat": 47.328925,
+     "lon": 11.189494,
+     "cat": 2
+    },
+    {
+     "id": "reith-bei-seefeld",
+     "name": "Reith bei Seefeld",
+     "lat": 47.301081,
+     "lon": 11.200615,
+     "cat": 2
+    },
+    {
+     "id": "hochzirl",
+     "name": "Hochzirl",
+     "lat": 47.280989,
+     "lon": 11.249816,
+     "cat": 2
+    },
+    {
+     "id": "innsbruck-hotting",
+     "name": "Innsbruck Hötting",
+     "lat": 47.26156,
+     "lon": 11.373699,
+     "cat": 2
+    },
+    {
+     "id": "innsbruck-westbf",
+     "name": "Innsbruck Westbf",
+     "lat": 47.255612,
+     "lon": 11.391557,
+     "cat": 2
+    },
+    {
+     "id": "innsbruck-hauptbahnhof",
+     "name": "Innsbruck Hauptbahnhof",
+     "lat": 47.263402,
+     "lon": 11.40086,
+     "cat": 3
+    }
+   ],
+   "electrification": "15 kV 16,7 Hz",
+   "protection": "PZB",
+   "countries": [
+    "DE",
+    "AT"
+   ],
+   "defaultTrain": "talent2",
+   "segments": [
+    {
+     "route": "munchen-garmisch",
+     "from": null,
+     "to": "garmisch-partenkirchen"
+    },
+    {
+     "route": "garmisch-innsbruck",
+     "from": "garmisch-partenkirchen",
+     "to": null
+    }
+   ],
+   "km": 162.6,
+   "stations": 32,
+   "gauge": 1.435,
+   "junctions": [
+    {
+     "at": "garmisch-partenkirchen",
+     "maxStepM": 2,
+     "turnDeg": 7.5,
+     "kink60mDeg": 1.3
+    }
+   ],
+   "tunnels": 12,
+   "bridges": 29
+  },
+  {
+   "id": "reis:hamburg-kobenhavn",
+   "journey": true,
+   "name": "Hamburg – Flensburg – Odense – København",
+   "country": "DE",
+   "from": "Hamburg Hbf",
+   "to": "København H",
+   "narrow": false,
+   "minElev": -8,
+   "maxElev": 62,
+   "minPlatform": 320,
+   "start": [
+    {
+     "id": "hamburg-hbf",
+     "name": "Hamburg Hbf",
+     "lat": 53.55305,
+     "lon": 10.006133,
+     "cat": 3
+    },
+    {
+     "id": "tornesch",
+     "name": "Tornesch",
+     "lat": 53.696984,
+     "lon": 9.715392,
+     "cat": 2
+    },
+    {
+     "id": "elmshorn",
+     "name": "Elmshorn",
+     "lat": 53.754176,
+     "lon": 9.659407,
+     "cat": 2
+    },
+    {
+     "id": "dauenhof",
+     "name": "Dauenhof",
+     "lat": 53.852571,
+     "lon": 9.680773,
+     "cat": 2
+    },
+    {
+     "id": "wrist",
+     "name": "Wrist",
+     "lat": 53.932159,
+     "lon": 9.747952,
+     "cat": 2
+    },
+    {
+     "id": "brokstedt",
+     "name": "Brokstedt",
+     "lat": 53.990393,
+     "lon": 9.824315,
+     "cat": 2
+    },
+    {
+     "id": "neumunster",
+     "name": "Neumünster",
+     "lat": 54.076267,
+     "lon": 9.980141,
+     "cat": 3
+    },
+    {
+     "id": "nortorf",
+     "name": "Nortorf",
+     "lat": 54.167221,
+     "lon": 9.851847,
+     "cat": 2
+    },
+    {
+     "id": "rendsburg",
+     "name": "Rendsburg",
+     "lat": 54.302521,
+     "lon": 9.671106,
+     "cat": 3
+    },
+    {
+     "id": "owschlag",
+     "name": "Owschlag",
+     "lat": 54.39232,
+     "lon": 9.590701,
+     "cat": 2
+    },
+    {
+     "id": "schleswig",
+     "name": "Schleswig",
+     "lat": 54.499601,
+     "lon": 9.537919,
+     "cat": 2
+    },
+    {
+     "id": "jubek",
+     "name": "Jübek",
+     "lat": 54.559005,
+     "lon": 9.40511,
+     "cat": 2
+    },
+    {
+     "id": "tarp",
+     "name": "Tarp",
+     "lat": 54.664714,
+     "lon": 9.398512,
+     "cat": 2
+    },
+    {
+     "id": "flensburg",
+     "name": "Flensburg",
+     "lat": 54.774191,
+     "lon": 9.436556,
+     "cat": 3
+    },
+    {
+     "id": "padborg",
+     "name": "Padborg",
+     "lat": 54.823455,
+     "lon": 9.358669,
+     "cat": 3
+    },
+    {
+     "id": "tinglev",
+     "name": "Tinglev",
+     "lat": 54.93607,
+     "lon": 9.258255,
+     "cat": 2
+    },
+    {
+     "id": "r-dekro",
+     "name": "Rødekro",
+     "lat": 55.069585,
+     "lon": 9.332859,
+     "cat": 2
+    },
+    {
+     "id": "vojens",
+     "name": "Vojens",
+     "lat": 55.248543,
+     "lon": 9.30507,
+     "cat": 2
+    },
+    {
+     "id": "vamdrup",
+     "name": "Vamdrup",
+     "lat": 55.427962,
+     "lon": 9.286602,
+     "cat": 2
+    },
+    {
+     "id": "lunderskov",
+     "name": "Lunderskov",
+     "lat": 55.480325,
+     "lon": 9.303989,
+     "cat": 2
+    },
+    {
+     "id": "kolding",
+     "name": "Kolding",
+     "lat": 55.491061,
+     "lon": 9.480981,
+     "cat": 3
+    },
+    {
+     "id": "taulov",
+     "name": "Taulov",
+     "lat": 55.544912,
+     "lon": 9.61571,
+     "cat": 2
+    },
+    {
+     "id": "middelfart",
+     "name": "Middelfart",
+     "lat": 55.501565,
+     "lon": 9.7344,
+     "cat": 2
+    },
+    {
+     "id": "kavslunde",
+     "name": "Kavslunde",
+     "lat": 55.475786,
+     "lon": 9.810904,
+     "cat": 2
+    },
+    {
+     "id": "ejby",
+     "name": "Ejby",
+     "lat": 55.428659,
+     "lon": 9.930087,
+     "cat": 2
+    },
+    {
+     "id": "aarup",
+     "name": "Aarup",
+     "lat": 55.383045,
+     "lon": 10.05182,
+     "cat": 2
+    },
+    {
+     "id": "tommerup",
+     "name": "Tommerup",
+     "lat": 55.349618,
+     "lon": 10.182673,
+     "cat": 2
+    },
+    {
+     "id": "holmstrup",
+     "name": "Holmstrup",
+     "lat": 55.361958,
+     "lon": 10.271855,
+     "cat": 2
+    },
+    {
+     "id": "odense",
+     "name": "Odense",
+     "lat": 55.401887,
+     "lon": 10.386043,
+     "cat": 3
+    },
+    {
+     "id": "nyborg",
+     "name": "Nyborg",
+     "lat": 55.313896,
+     "lon": 10.803332,
+     "cat": 2
+    },
+    {
+     "id": "kors-r",
+     "name": "Korsør",
+     "lat": 55.357162,
+     "lon": 11.134628,
+     "cat": 2
+    },
+    {
+     "id": "slagelse",
+     "name": "Slagelse",
+     "lat": 55.407621,
+     "lon": 11.348528,
+     "cat": 2
+    },
+    {
+     "id": "sor",
+     "name": "Sorø",
+     "lat": 55.419136,
+     "lon": 11.569329,
+     "cat": 2
+    },
+    {
+     "id": "ringsted",
+     "name": "Ringsted",
+     "lat": 55.438126,
+     "lon": 11.786182,
+     "cat": 2
+    },
+    {
+     "id": "borup",
+     "name": "Borup",
+     "lat": 55.494698,
+     "lon": 11.972203,
+     "cat": 2
+    },
+    {
+     "id": "viby-sj-lland",
+     "name": "Viby Sjælland",
+     "lat": 55.549746,
+     "lon": 12.024407,
+     "cat": 2
+    },
+    {
+     "id": "roskilde",
+     "name": "Roskilde",
+     "lat": 55.638352,
+     "lon": 12.088203,
+     "cat": 3
+    },
+    {
+     "id": "h-je-taastrup",
+     "name": "Høje Taastrup",
+     "lat": 55.648484,
+     "lon": 12.268823,
+     "cat": 2
+    },
+    {
+     "id": "k-benhavn-h",
+     "name": "København H",
+     "lat": 55.672343,
+     "lon": 12.56518,
+     "cat": 3
+    }
+   ],
+   "electrification": "15 kV 16,7 Hz / 25 kV 50 Hz / 25 kV 50 Hz",
+   "protection": "PZB / ATC / ATC / ETCS",
+   "countries": [
+    "DE",
+    "DK"
+   ],
+   "defaultTrain": "dsb_ic3",
+   "segments": [
+    {
+     "route": "hamburg-odense",
+     "from": null,
+     "to": "odense"
+    },
+    {
+     "route": "kobenhavn-odense",
+     "from": "odense",
+     "to": null
+    }
+   ],
+   "km": 517.5,
+   "stations": 46,
+   "gauge": 1.435,
+   "junctions": [
+    {
+     "at": "odense",
+     "maxStepM": 2,
+     "turnDeg": 1.4,
+     "kink60mDeg": 0.3
+    }
+   ],
+   "tunnels": 4,
+   "bridges": 27
+  }
+ ],
+ "rejected": [
+  {
+   "id": "oostende-lille",
+   "reason": "knik van 168° over 60 m bij gent-sint-pieters"
+  },
+  {
+   "id": "brussel-metz",
+   "reason": "knik van 174° over 60 m bij luxembourg"
+  }
+ ]
+}

@@ -129,7 +129,7 @@
  "hud.rev0": "Kørselsretning 0 (V)",
  "hud.doorsOpen": "Døre åbne",
  "hud.pzbAck": "PZB: kvittér (Q)!",
- "hud.sifa": "Dødmandsknap: kvittér (F)!",
+ "hud.sifa": "{n}: kvittér (F)!",
  "hud.emergency": "NØDBREMSNING",
  "hud.lowAdh": "Lav adhæsion",
  "hud.boiler": "Kedel",
@@ -202,7 +202,7 @@
  "msg.pzbTrip": "Tvangsbremsning: {r}",
  "msg.spad": "STOPSIGNAL PASSERET",
  "msg.lzbTrip": "LZB-tvangsbremsning",
- "msg.sifaTrip": "Dødmandsbremsning",
+ "msg.sifaTrip": "Tvangsbremsning ({n})",
  "msg.missed": "Stop sprunget over: {name}",
  "msg.boarded": "Steget på {train} mod {dest}",
  "msg.alighted": "Steget af i {st}",
@@ -396,5 +396,8 @@
  "xfer.title": "Skift tog",
  "xfer.info": "Vælg en tilsluttende strækning. Verden genindlæses for strækningen; rejsen fortsætter fra denne station.",
  "xfer.none": "Ingen spilbar tilslutning her.",
- "xfer.done": "Skiftet i {st} – {route}"
+ "xfer.done": "Skiftet i {st} – {route}",
+ "setup.routes": "Ruter",
+ "setup.journeys": "Gennemgående rejser (uden skift mellem ruter)",
+ "msg.atpTrip": "Tvangsbremsning fra togkontrol: {r}"
 }

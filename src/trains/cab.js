@@ -199,7 +199,7 @@ export class Cab {
   drawLamps(D, info) {
     const s = this.lamps, c = s.ctx, W = s.cv.width, H = s.cv.height; c.fillStyle = '#121418'; c.fillRect(0, 0, W, H);
     const N = info.nat, sys = info.atp || 'PZB', blink = Math.floor((info.t || 0) * 2) % 2 === 0; let items;
-    const common = [[sys === 'TBL1+' || sys === 'ATB-EG' ? 'Waak' : sys === 'ATC' ? 'VAKO' : 'SIFA', info.sifa.state !== 'ok', '#ffffff'], ['HS', !D.mainSwitch, '#ffffff'], [this.spec.country === 'BE' || this.spec.country === 'NL' ? 'Deur' : 'Tür', info.doors > 0, '#ffd000']];
+    const common = [[info.sifa.name || 'SIFA', info.sifa.state !== 'ok', '#ffffff'], ['HS', !D.mainSwitch, '#ffffff'], [this.spec.country === 'BE' || this.spec.country === 'NL' ? 'Deur' : 'Tür', info.doors > 0, '#ffd000']];
     if (!N) { const L = info.pzb.lamps; const lz = info.lzb || {}; items = [['85', L.l85, '#3a7bff'], ['70', L.l70, '#3a7bff'], ['55', L.l55, '#3a7bff'], ['1000', L.h1000, '#ffd000'], ['500', L.h500, '#ff3030'], ['Befehl', L.befehl, '#ffffff'], ['Ü', lz.active, '#3a7bff'], ['G', lz.service, '#ffd000'], ['Ende', lz.end, '#ffd000'], ...common, ['PZB', L.emergency, '#ff3030']]; }
     else if (sys === 'TBL1+') items = [['TBL1+', true, '#e8e8e8'], ['Bevestig', N.ack, '#ffd000'], ['Waarsch.', N.warn, '#ffd000'], ['Rem', N.service || N.emergency, '#ff3030'], ...common, ['Noodrem', N.emergency, '#ff3030']];
     else if (sys === 'ATB-EG') { const codes = [40, 60, 80, 130, 140]; items = [...codes.map(k => [String(k), N.code === k, '#ffffff']), ['Bel', N.warn && blink, '#ffd000'], ...common, ['Rem', N.emergency, '#ff3030']]; }

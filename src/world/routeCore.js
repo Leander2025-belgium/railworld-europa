@@ -3,6 +3,7 @@
 // stations, rivierkruisingen (bruggen) en baanvaksnelheden.
 import { clamp, lerp, smooth } from '../core/util.js';
 import { DemGrid } from './dem.js';
+import { CompositeDem } from './continental.js';
 
 export const DS = 2;          // bemonsteringsafstand (m)
 export const LB = 25;         // emmer voor snelheidsprofiel (m)
@@ -34,7 +35,7 @@ export class Route {
     this.stations = data.stations.map(s => ({ ...s, p: this.project(s.lat, s.lon) }));
     this.stationById = Object.fromEntries(this.stations.map(s => [s.id, s]));
     this.exact = !!data.exact; this.gauge = data.gauge || 1.435; this.halfGauge = this.gauge / 2 + 0.0325;
-    this.dem = data.dem ? new DemGrid(data.dem) : null;
+    this.dem = data.dem ? (data.dem.composite ? new CompositeDem(data.dem, this) : new DemGrid(data.dem)) : null; // 6.0: reis over meerdere routes
     this._buildCenterline();
     this._buildStructures();
     this._buildElevation();
@@ -47,9 +48,10 @@ export class Route {
   nearestSWin(x, z, sA, sB) { const i0 = Math.max(0, Math.floor(sA / DS)), i1 = Math.min(this.N - 1, Math.ceil(sB / DS)); let bi = i0, bd = 1e18; for (let i = i0; i <= i1; i++) { const d = (this.PX[i] - x) ** 2 + (this.PZ[i] - z) ** 2; if (d < bd) { bd = d; bi = i; } } return bi * DS; }
   _buildStructures() {
     const S = (p, hint) => hint != null ? this.nearestSWin(...this.project(p.lat, p.lon), hint - 300, hint + 300) : this.nearestS(...this.project(p.lat, p.lon), true);
-    const iv = (list) => (list || []).map(t => { const a = S(t.a, t.sa), b = S(t.b, t.sb); return { ...t, s0: Math.min(a, b), s1: Math.max(a, b) }; }).filter(t => t.s1 - t.s0 > 8).sort((a, b) => a.s0 - b.s0);
+    const far = (p) => this.data.composite && (this.nearest(...this.project(p.lat, p.lon), 40)?.dist ?? 1e9) > 45; // reis: objecten van niet-gebruikte routedelen weglaten
+    const iv = (list) => (list || []).filter(t => !far(t.a) && !far(t.b)).map(t => { const a = S(t.a, t.sa), b = S(t.b, t.sb); return { ...t, s0: Math.min(a, b), s1: Math.max(a, b) }; }).filter(t => t.s1 - t.s0 > 8).sort((a, b) => a.s0 - b.s0);
     this.tunnels = iv(this.data.tunnels); this.bridges = iv(this.data.bridges);
-    this.countries = (this.data.countries || []).map(c => ({ cc: c.cc, s: S(c, c.s) })).sort((a, b) => a.s - b.s); if (this.countries.length) this.countries[0].s = 0;
+    this.countries = (this.data.countries || []).filter(c => !this.data.composite || c.keep || !far(c)).map(c => ({ cc: c.cc, s: S(c, c.s) })).sort((a, b) => a.s - b.s); if (this.countries.length) this.countries[0].s = 0;
   }
   tunnelAt(s) { for (const t of this.tunnels) { if (s < t.s0) return null; if (s <= t.s1) return t; } return null; }
   bridgeAt(s, pad = 0) { for (const b of this.bridges) { if (s < b.s0 - pad) return null; if (s <= b.s1 + pad) return b; } return null; }
@@ -113,8 +115,9 @@ export class Route {
     }
     this.villages = [];
     for (const { w, s } of this.waypointS) if (w.name && (this.data.villages || []).includes(w.name)) this.villages.push({ name: w.name, s, p: [this.PX[Math.round(s / DS)], this.PZ[Math.round(s / DS)]] });
-    this.yards = (data.yards || []).map(y => ({ ...y, s: this.nearestS(...this.project(y.nearLat, y.nearLon), true) }));
-    this.levelCrossings = (data.levelCrossings || []).map(c => ({ ...c, s: this.nearestS(...this.project(c.lat, c.lon), true) }));
+    const nearOk = (la, lo) => !data.composite || (this.nearest(...this.project(la, lo), 40)?.dist ?? 1e9) < 120;
+    this.yards = (data.yards || []).filter(y => nearOk(y.nearLat, y.nearLon)).map(y => ({ ...y, s: this.nearestS(...this.project(y.nearLat, y.nearLon), true) }));
+    this.levelCrossings = (data.levelCrossings || []).filter(c => nearOk(c.lat, c.lon)).map(c => ({ ...c, s: this.nearestS(...this.project(c.lat, c.lon), true) }));
   }
   _buildElevation() {
     const N = this.N, keys = [];

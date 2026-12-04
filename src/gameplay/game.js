@@ -2,6 +2,7 @@
 // camera's, geluid en de speelmodi. Simulatie draait op vaste stap (30 Hz) los van de renderfrequentie.
 import * as THREE from 'three';
 import { Route } from '../world/routeCore.js';
+import { composeJourney, composeTimetable } from '../world/continental.js';
 import { Infra } from '../railway/infra.js';
 import { Interlocking } from '../signalling/interlocking.js';
 import { buildDrops, targetsAhead, currentLimit } from '../traffic/driverAI.js';
@@ -36,15 +37,20 @@ const jget = async (p, tries = 3) => { // fetch met time-out en retry
 export const DEFAULT_ROUTE = 'hamburg-hannover';
 export async function loadData() {
   if (DATA) return DATA;
-  const [trains, career, index] = await Promise.all([jget('data/trains.json'), jget('data/career.json'), jget('data/routes/index.json').catch(() => ({ routes: [{ id: DEFAULT_ROUTE, name: 'Hamburg – Hannover' }] }))]);
-  DATA = { trains, career, index: index.routes, route: null, tt: null, routeId: null };
+  const [trains, career, index, jn] = await Promise.all([jget('data/trains.json'), jget('data/career.json'), jget('data/routes/index.json').catch(() => ({ routes: [{ id: DEFAULT_ROUTE, name: 'Hamburg – Hannover' }] })), jget('data/routes/journeys.json').catch(() => ({ journeys: [] }))]);
+  DATA = { trains, career, index: index.routes.concat(jn.journeys || []), journeys: jn.journeys || [], route: null, tt: null, routeId: null }; // 6.0: doorlopende reizen staan als 'reis:...' in de index
   let id = DEFAULT_ROUTE; try { id = localStorage.getItem('rw.route') || id; } catch { }
   if (!DATA.index.some(r => r.id === id)) id = DEFAULT_ROUTE;
   await loadRoute(id); return DATA;
 }
 export async function loadRoute(id) {
   if (!DATA) await loadData(); if (DATA.routeId === id) return DATA;
-  const [route, tt] = await Promise.all([jget('data/routes/' + id + '.json'), jget('data/timetables/' + id + '.json')]);
+  let route, tt;
+  if (id.startsWith('reis:')) { // 6.0: doorlopende reis = één tracé over meerdere routebestanden (geen laadscherm of nieuwe wereld bij de grens)
+    const J = DATA.journeys.find(j => j.id === id); if (!J) throw new Error('onbekende reis ' + id);
+    const segs = await Promise.all(J.segments.map(g => Promise.all([jget('data/routes/' + g.route + '.json'), jget('data/timetables/' + g.route + '.json').catch(() => null)])));
+    route = composeJourney(J.segments.map((g, k) => ({ data: segs[k][0], from: g.from, to: g.to })), { id, name: J.name }); tt = composeTimetable(route, segs.map(x => x[1]), { trains: [J.defaultTrain].filter(Boolean) });
+  } else [route, tt] = await Promise.all([jget('data/routes/' + id + '.json'), jget('data/timetables/' + id + '.json')]);
   Object.assign(DATA, { route, tt, routeId: id }); try { localStorage.setItem('rw.route', id); } catch { }
   return DATA;
 }

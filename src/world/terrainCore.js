@@ -2,6 +2,7 @@
 // Spoordijk/insnijding met taluds 1:1,6, vlakke stations/emplacementen, rivierbeddingen, glooiend landschap.
 import { clamp, lerp, smooth, fbm, vnoise, hash2 } from '../core/util.js';
 import { LandCover, LC } from './landcover.js';
+import { CompositeLandCover } from './continental.js';
 
 const SEASON = {
   spring: { grass: [0.36, 0.56, 0.20], crops: [[0.86, 0.78, 0.16], [0.40, 0.62, 0.24], [0.45, 0.34, 0.22], [0.50, 0.66, 0.30]], forest: [0.22, 0.32, 0.14] },
@@ -21,7 +22,7 @@ const LCS = {
 
 export class TerrainCore {
   constructor(route, stations, lcBuf) {
-    this.r = route; this.lc = lcBuf ? (lcBuf instanceof LandCover ? lcBuf : new LandCover(lcBuf)) : null;
+    this.r = route; this.lc = lcBuf ? (lcBuf instanceof LandCover || lcBuf instanceof CompositeLandCover ? lcBuf : lcBuf.composite ? new CompositeLandCover(lcBuf, route) : new LandCover(lcBuf)) : null;
     this.st = stations; // [{s, half, len, layout, yard?:{side, lat0, lat1, len}}]
     this.rivers = route.rivers.map(rv => ({ ...rv, seg: rv.P.slice(0, -1).map((p, i) => { const q = rv.P[i + 1]; return { ax: p[0], az: p[1], bx: q[0], bz: q[1], minx: Math.min(p[0], q[0]) - rv.width, maxx: Math.max(p[0], q[0]) + rv.width, minz: Math.min(p[1], q[1]) - rv.width, maxz: Math.max(p[1], q[1]) + rv.width }; }) }));
     this.coarse = new Map();

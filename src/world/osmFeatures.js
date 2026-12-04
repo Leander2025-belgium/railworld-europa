@@ -5,6 +5,7 @@ import * as THREE from 'three';
 import { mulberry, clamp } from '../core/util.js';
 import { getSet } from '../rendering/textures.js';
 import { LC, regionOf } from './landcover.js';
+import { regionAtS } from './continental.js';
 
 // ---------------------------------------------------------------- gevels (canvas, 2 traveeën × 2 verdiepingen per tegel)
 const STY = {
@@ -152,7 +153,7 @@ function indexTile(W, k) { // eenmalig per tegel: elk object krijgt één chunk 
 // ---------------------------------------------------------------- bouwen
 export function buildOsmChunk(W, ch, group, dyn, opts = {}) {
   const out = { buildings: 0, roads: 0, water: 0 }; if (!W.feat) return out;
-  const M = mats(), u = W.feat.unit, R = W.route, region = regionOf(R.id, R.stations[0]?.lat || 50), sty = REGION_STY[region] || REGION_STY.flanders, pitch = (PITCH[region] || 40) * Math.PI / 180;
+  const M = mats(), u = W.feat.unit, R = W.route, region = regionOf(...regionAtS(R, (ch.s0 + ch.s1) / 2)), sty = REGION_STY[region] || REGION_STY.flanders, pitch = (PITCH[region] || 40) * Math.PI / 180;
   const bx = ch.bx, bz = ch.bz, T = W.terrain; const acc = new Map(); const A = (mat) => { if (!acc.has(mat)) acc.set(mat, { p: [], n: [], uv: [] }); return acc.get(mat); };
   const groundH = (x, z) => { const nr = R.nearest(x, z, 8); if (nr && ch.sample) { const q = ch.sample(nr.s, nr.lat); if (q) return q.y; } return T.height(x, z); };
   const density = opts.density ?? 1;

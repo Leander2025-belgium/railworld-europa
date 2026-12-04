@@ -1,11 +1,12 @@
 // Spoorinfrastructuur per chunk: ballastbed, dwarsliggers, rails, wissels, kabelgoten, bovenleiding,
-// Ks-seinen (met Zs3/Zs1), voorseinen met Ne 2, PZB-magneten, Lf 6/Lf 7-borden, hectometerpaaltjes, geluidsschermen.
+// seinen per land (Ks/Zs3 in DE, ÖBB, Signal L, NMBS, ProRail, SNCF-cible, Banedanmark), voorseinen, PZB-magneten/krokodillen/balises, Lf 6/Lf 7-borden, hectometerpaaltjes, geluidsschermen.
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { sweep, PROFILE, Batch } from '../rendering/geo.js';
 import { mat, colorMat, emissiveMat } from '../rendering/materials.js';
 import { canvasTexture, textTexture } from '../rendering/textures.js';
 import { smooth, clamp } from '../core/util.js';
+import { nationalRules } from '../signalling/protection.js';
 import { MAIN_LAT } from '../world/routeCore.js';
 
 const F = {};
@@ -138,6 +139,8 @@ export function buildTrackChunk(W, ch, group, dyn) {
   for (const d of [1, -1]) for (const m of inf.magnets[d]) { if (!ins(m.s)) continue; const mcc = (R.countryAt && R.countryAt(m.s)) || 'DE';
     if (mcc === 'NL') continue; // ATB: spoorstroomcodes, geen magneten
     if (mcc === 'BE' || mcc === 'LU') { if (m.hz !== 1000) continue; const q = R.pos(m.s, m.track ? m.track.lat : d * MAIN_LAT, -0.05, {}); B.box(colorMat(0x8a8f93, 0.35, 0.6), q.x - base.x, q.y, q.z - base.z, 3.6, 0.1, 0.16, R.heading(m.s)); B.box(colorMat(0x2a2b2d, 0.8), q.x - base.x, q.y - 0.07, q.z - base.z, 3.8, 0.06, 0.3, R.heading(m.s)); continue; } // krokodil (TBL/memor) tussen de sporen
+    if (mcc === 'FR' || mcc === 'DK') { if (m.hz === 500) continue; const q = R.pos(m.s, m.track ? m.track.lat : d * MAIN_LAT, -0.1, {}); const hd = R.heading(m.s); // KVB-/ATC-balise midden in het spoor
+      B.box(colorMat(mcc === 'FR' ? 0xd8c27a : 0xe0b020, 0.55), q.x - base.x, q.y, q.z - base.z, 0.36, 0.09, 0.52, hd); continue; }
     const lat = (m.track ? m.track.lat : d * MAIN_LAT) + d * 0.98; const p = R.pos(m.s, lat, -0.14, {}); B.box(m.hz === 2000 ? colorMat(0xd4a017, 0.6) : colorMat(0xe6c200, 0.6), p.x - base.x, p.y, p.z - base.z, 0.55, 0.16, 0.24, R.heading(m.s)); }
   // --- snelheidsborden (Lf 6 / Lf 7) ---
   for (const d of [1, -1]) for (const sgn of W.speedSigns[d]) { if (!ins(sgn.s)) continue; buildSpeedSign(W, sgn, d, base, B, group); }
@@ -158,7 +161,7 @@ function buildSignal(W, sg, base, B, group, dyn) {
   const H = main ? 5.4 : 3.6;
   add(new THREE.CylinderGeometry(0.09, 0.11, H, 10), mat('galv'), 0, H / 2, 0);
   add(new THREE.BoxGeometry(0.9, 0.08, 0.9), mat('concrete'), 0, 0.04, 0);
-  const cc = (R.countryAt && R.countryAt(sg.s)) || 'DE'; const style = SIGSTYLE[cc] || 'ks';
+  const cc = (R.countryAt && R.countryAt(sg.s)) || 'DE'; const style = nationalRules(cc).style;
   const lamps = {};
   const L = (name, y, z = 0) => { const m = add(lampGeo, LAMP[name][1], -0.185, H - 0.2 + y, z); m.rotation.y = -Math.PI / 2; lamps[name] = lamps[name] || []; lamps[name].push(m); return m; };
   let zs3 = null;
@@ -177,18 +180,32 @@ function buildSignal(W, sg, base, B, group, dyn) {
     add(new THREE.BoxGeometry(0.12, 1.0, 0.36), mat('black'), -0.12, H - 0.25, 0); add(new THREE.BoxGeometry(0.02, 1.08, 0.5), colorMat(0x111111, 0.7), -0.06, H - 0.25, 0);
     L('red', 0.28); L('yellow', 0.0); L('green', -0.28); if (main) L('white', -0.52);
     const id = add(new THREE.PlaneGeometry(0.3, 0.2), new THREE.MeshStandardMaterial({ map: idTex(sg, cc) }), -0.11, H - 1.15, 0); id.rotation.y = -Math.PI / 2;
-  } else { // CH (Signal L), DK, overige: zwart scherm met witte omranding
+  } else if (style === 'fr') { // Frankrijk: hoge 'cible' (zwart, witte rand), twee rode lampen bovenaan = carré, onderste rode = sémaphore,
+    // geel = avertissement, groen = voie libre; wit œilleton; onder het scherm een plaque (damier bij carré, wit met nummer bij sémaphore)
+    const hh = main ? 1.55 : 0.95; add(new THREE.BoxGeometry(0.1, hh + 0.1, 0.62), colorMat(0xf2f2f2, 0.6), -0.11, H - 0.25, 0); add(new THREE.BoxGeometry(0.11, hh, 0.52), mat('black'), -0.12, H - 0.25, 0);
+    if (main) { L('red', 0.45, -0.12); L('red', 0.45, 0.12); L('yellow', 0.15); L('green', -0.13); L('red', -0.41); const oe = add(new THREE.CircleGeometry(0.035, 10), colorMat(0xdedede, 0.4), -0.185, H - 0.2 - 0.66, 0); oe.rotation.y = -Math.PI / 2; }
+    else { L('yellow', 0.18); L('green', -0.12); }
+    const carre = sg.kind === 'exit' || sg.kind === 'entry'; const pl = add(new THREE.PlaneGeometry(0.42, 0.42), new THREE.MeshStandardMaterial({ map: carre && main ? damierTex() : idTex(sg, cc) }), -0.11, H - 0.25 - hh / 2 - 0.35, 0); pl.rotation.y = -Math.PI / 2;
+  } else if (style === 'at') { // Oostenrijk (ÖBB-lichtsein, vereenvoudigd): groen boven rood boven geel; 'Frei mit …' = groen + geel; geen Zs3
+    add(new THREE.BoxGeometry(0.12, main ? 1.05 : 0.7, 0.44), mat('black'), -0.12, H - 0.2, 0); add(new THREE.BoxGeometry(0.02, main ? 1.13 : 0.78, 0.56), colorMat(0x111111, 0.7), -0.06, H - 0.2, 0);
+    if (main) { L('green', 0.3); L('red', 0.02); L('yellow', -0.28); } else { L('yellow', 0.14, -0.1); L('green', -0.14, 0.1); }
+    const id = add(new THREE.PlaneGeometry(0.3, 0.2), new THREE.MeshStandardMaterial({ map: idTex(sg, cc) }), -0.11, H - 1.05, 0); id.rotation.y = -Math.PI / 2;
+  } else if (style === 'dk') { // Denemarken (vereenvoudigd): smal zwart scherm, rood – groen – geel – groen; twee groen = snelheidsbeperking
+    add(new THREE.BoxGeometry(0.12, main ? 1.3 : 0.8, 0.36), mat('black'), -0.12, H - 0.2, 0); add(new THREE.BoxGeometry(0.02, 0.06, 0.6), colorMat(0xf2f2f2, 0.6), -0.1, H - 0.2 + (main ? 0.7 : 0.45), 0);
+    if (main) { L('red', 0.42); L('green', 0.14); L('yellow', -0.14); L('green', -0.42); } else { L('yellow', 0.14); L('green', -0.14); }
+    const id = add(new THREE.PlaneGeometry(0.3, 0.2), new THREE.MeshStandardMaterial({ map: idTex(sg, cc) }), -0.11, H - 1.2, 0); id.rotation.y = -Math.PI / 2;
+  } else { // Zwitserland (Signal L): zwart scherm met witte omranding; tweede groen = Fahrbegriff (snelheid)
     add(new THREE.BoxGeometry(0.1, 1.3, 0.66), colorMat(0xf2f2f2, 0.6), -0.11, H - 0.2, 0); add(new THREE.BoxGeometry(0.11, 1.2, 0.56), mat('black'), -0.12, H - 0.2, 0);
     L('green', 0.4); L('red', 0.12); L('yellow', -0.16); L('green', -0.44);
     const id = add(new THREE.PlaneGeometry(0.3, 0.2), new THREE.MeshStandardMaterial({ map: idTex(sg, cc) }), -0.11, H - 1.15, 0); id.rotation.y = -Math.PI / 2;
   }
   // (2e groene lamp bij CH = snelheidsbeeld; bij BE: witte lamp = 'Zs1'-equivalent)
-  const cs = style;
+  const cs = style; if (style === 'fr') g.userData.carre = sg.kind === 'exit' || sg.kind === 'entry';
   // nummerbord
-  dyn.signals.push({ sg, lamps, zs3, state: '', style: cs });
+  dyn.signals.push({ sg, lamps, zs3, state: '', style: cs, carre: !!g.userData.carre });
 }
 let _ms, _ne2; const _id = {};
-const SIGSTYLE = { DE: 'ks', AT: 'ks', BE: 'be', LU: 'be', NL: 'nl', CH: 'other', DK: 'other' };
+let _dam; function damierTex() { if (!_dam) _dam = canvasTexture(64, 64, (g) => { for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) { g.fillStyle = (i + j) % 2 ? '#111' : '#f4f4f4'; g.fillRect(i * 16, j * 16, 16, 16); } }); return _dam; }
 function idTex(sg, cc) { const k = cc + (sg.name || sg.id || ''); if (!_id[k]) { const lbl = String(sg.name || sg.id || '').replace(/[^A-Za-z0-9]/g, '').slice(-4).toUpperCase() || 'A'; _id[k] = canvasTexture(128, 80, (g) => { g.fillStyle = cc === 'NL' ? '#fff' : '#fff'; g.fillRect(0, 0, 128, 80); if (cc === 'NL') { g.fillStyle = '#c8102e'; g.fillRect(0, 0, 128, 10); g.fillRect(0, 70, 128, 10); } g.strokeStyle = '#111'; g.lineWidth = 5; g.strokeRect(2, 2, 124, 76); g.fillStyle = '#111'; g.font = 'bold 44px Arial'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(lbl, 64, 42); }); } return _id[k]; }
 function msTex() { if (!_ms) _ms = canvasTexture(32, 128, (g) => { g.fillStyle = '#fff'; g.fillRect(0, 0, 32, 128); g.fillStyle = '#c8102e'; g.fillRect(0, 43, 32, 42); }); return _ms; }
 function ne2Tex() { if (!_ne2) _ne2 = canvasTexture(96, 128, (g) => { g.fillStyle = '#fff'; g.fillRect(0, 0, 96, 128); g.fillStyle = '#111'; for (const y of [10, 66]) { g.beginPath(); g.moveTo(48, y); g.lineTo(88, y + 50); g.lineTo(8, y + 50); g.closePath(); g.fill(); } }); return _ne2; }
@@ -198,14 +215,22 @@ export function updateSignalVisual(e, t) {
   const on = { red: false, green: false, yellow: false, white: false };
   const a = sg.aspect;
   if (sg.kind === 'distant') { if (a === 'Ks2') on.yellow = true; else on.green = !sg.speed || blink; }
-  else if (a === 'Hp0') on.red = true; else if (a === 'Zs1') { on.red = true; on.white = blink; } else if (a === 'Ks2') on.yellow = true; else on.green = true;
+  else if (a === 'Hp0') on.red = true; else if (a === 'Zs1') { on.red = e.style !== 'fr' || blink; on.white = blink; on.permissive = true; } else if (a === 'Ks2') on.yellow = true; else on.green = true;
   const key = JSON.stringify(on) + (sg.speed || 0);
   if (key === e.state) return; e.state = key;
-  for (const n in e.lamps) e.lamps[n].forEach((m, i) => { let lit = on[n]; if (e.style === 'other' && n === 'green' && i === 1) lit = on.green && !!sg.speed; if (e.style === 'be' && n === 'yellow' && on.yellow) lit = true; m.material = LAMP[n][lit ? 0 : 1]; });
+  for (const n in e.lamps) e.lamps[n].forEach((m, i) => { let lit = on[n];
+    if ((e.style === 'ch' || e.style === 'dk') && n === 'green' && i === 1) lit = on.green && !!sg.speed; // tweede groen = snelheidsbeeld
+    if (e.style === 'at' && n === 'yellow' && on.green && sg.speed) lit = true; // 'Frei mit …': groen + geel
+    if (e.style === 'fr' && n === 'red' && sg.kind !== 'distant') lit = on.red && (i < 2 ? e.carre && !on.permissive : !e.carre || on.permissive); // carré (2×rood) of sémaphore (1×rood)
+    m.material = LAMP[n][lit ? 0 : 1]; });
   if (e.zs3) { if (sg.speed && a !== 'Hp0') { e.zs3.material = new THREE.MeshBasicMaterial({ map: zs3Texture(sg.speed), toneMapped: false }); } else e.zs3.material = new THREE.MeshBasicMaterial({ color: 0x050505 }); }
 }
 const signTex = {};
 function speedTex(v, kind, cc = 'DE') {
+  if (cc === 'FR' || cc === 'DK' || cc === 'CH') { const k = cc + kind + v; if (!signTex[k]) signTex[k] = canvasTexture(128, 128, (g) => { g.clearRect(0, 0, 128, 128);
+      // FR: TIV à distance (aankondiging) = wit paneel met gele rand; exécution = wit paneel. DK/CH: aankondiging geel, uitvoering wit (benaderd).
+      g.fillStyle = kind === 'lf6' && cc !== 'FR' ? '#f2c200' : '#fff'; g.fillRect(12, 8, 104, 112); g.strokeStyle = kind === 'lf6' && cc === 'FR' ? '#e0b000' : '#111'; g.lineWidth = kind === 'lf6' && cc === 'FR' ? 12 : 6; g.strokeRect(12, 8, 104, 112);
+      g.fillStyle = '#111'; g.font = 'bold 64px Arial'; g.textAlign = 'center'; g.textBaseline = 'middle'; if (cc === 'FR') g.font = 'bold 50px Arial'; g.fillText(String(cc === 'FR' ? v : v / 10), 64, 66); }); return signTex[k]; }
   if (cc === 'BE' || cc === 'LU' || cc === 'NL') { const k = cc + kind + v; if (!signTex[k]) signTex[k] = canvasTexture(128, 128, (g) => { g.clearRect(0, 0, 128, 128);
       if (kind === 'lf6') { g.fillStyle = '#f2c200'; g.beginPath(); if (cc === 'NL') { g.moveTo(64, 124); g.lineTo(4, 8); g.lineTo(124, 8); } else { g.moveTo(64, 2); g.lineTo(126, 64); g.lineTo(64, 126); g.lineTo(2, 64); } g.closePath(); g.fill(); g.strokeStyle = '#111'; g.lineWidth = 5; g.stroke(); }
       else { g.fillStyle = cc === 'NL' ? '#f2c200' : '#fff'; g.fillRect(10, 14, 108, 100); g.strokeStyle = '#111'; g.lineWidth = 6; g.strokeRect(10, 14, 108, 100); }
@@ -215,7 +240,7 @@ function buildSpeedSign(W, sgn, d, base, B, group) {
   const R = W.route; const p = R.pos(sgn.s, d * (MAIN_LAT + 2.9), 0, {}); const yaw = R.heading(sgn.s) + (d > 0 ? 0 : Math.PI);
   const g = new THREE.Group(); g.position.set(p.x - base.x, p.y - 0.6, p.z - base.z); g.rotation.y = yaw; group.add(g);
   const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 3.2, 8), mat('galv')); pole.position.y = 1.6; g.add(pole);
-  const pl = new THREE.Mesh(/BE|LU|NL/.test((R.countryAt && R.countryAt(sgn.s)) || '') ? new THREE.PlaneGeometry(0.7, 0.7) : sgn.kind === 'lf7' ? new THREE.PlaneGeometry(0.55, 0.72) : new THREE.PlaneGeometry(0.7, 0.62), new THREE.MeshStandardMaterial({ map: speedTex(sgn.v, sgn.kind, (R.countryAt && R.countryAt(sgn.s)) || 'DE'), roughness: 0.5, transparent: /BE|LU|NL/.test((R.countryAt && R.countryAt(sgn.s)) || ''), alphaTest: 0.3 })); pl.position.set(-0.07, 3.3, 0); pl.rotation.y = -Math.PI / 2; g.add(pl);
+  const pl = new THREE.Mesh(/BE|LU|NL|FR|DK|CH/.test((R.countryAt && R.countryAt(sgn.s)) || '') ? new THREE.PlaneGeometry(0.7, 0.7) : sgn.kind === 'lf7' ? new THREE.PlaneGeometry(0.55, 0.72) : new THREE.PlaneGeometry(0.7, 0.62), new THREE.MeshStandardMaterial({ map: speedTex(sgn.v, sgn.kind, (R.countryAt && R.countryAt(sgn.s)) || 'DE'), roughness: 0.5, transparent: /BE|LU|NL/.test((R.countryAt && R.countryAt(sgn.s)) || ''), alphaTest: 0.3 })); pl.position.set(-0.07, 3.3, 0); pl.rotation.y = -Math.PI / 2; g.add(pl);
 }
 // statische lijsten: snelheidsborden en geluidsschermen
 export function prepareStatic(W) {

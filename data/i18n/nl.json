@@ -129,7 +129,7 @@
  "hud.rev0": "Richting 0 (V)",
  "hud.doorsOpen": "Deuren open",
  "hud.pzbAck": "PZB: Wachsam (Q)!",
- "hud.sifa": "SIFA: bevestig (F)!",
+ "hud.sifa": "{n}: bevestig (F)!",
  "hud.emergency": "NOODREMMING",
  "hud.lowAdh": "Lage adhesie",
  "hud.boiler": "Ketel",
@@ -202,7 +202,7 @@
  "msg.pzbTrip": "PZB-dwangremming: {r}",
  "msg.spad": "ROOD SEIN GEPASSEERD",
  "msg.lzbTrip": "LZB-dwangremming",
- "msg.sifaTrip": "SIFA-dwangremming – bevestig vaker (F)",
+ "msg.sifaTrip": "{n}-dwangremming – bevestig vaker (F)",
  "msg.missed": "Halte {name} gemist",
  "msg.boarded": "Ingestapt in {train} naar {dest}",
  "msg.alighted": "Uitgestapt in {st}",
@@ -396,5 +396,8 @@
  "xfer.title": "Overstappen",
  "xfer.info": "Kies een aansluitende route. De wereld wordt voor die route opnieuw geladen; je reis gaat verder vanaf dit station.",
  "xfer.none": "Hier geen aansluitende speelbare route.",
- "xfer.done": "Overgestapt in {st} – {route}"
+ "xfer.done": "Overgestapt in {st} – {route}",
+ "setup.routes": "Routes",
+ "setup.journeys": "Doorlopende reizen (naadloos over routegrenzen)",
+ "msg.atpTrip": "Noodremming door de beveiliging: {r}"
 }

@@ -129,7 +129,7 @@
  "hud.rev0": "Fahrtrichtung 0 (V)",
  "hud.doorsOpen": "Türen offen",
  "hud.pzbAck": "PZB: Wachsam (Q)!",
- "hud.sifa": "SIFA bedienen (F)!",
+ "hud.sifa": "{n} bedienen (F)!",
  "hud.emergency": "ZWANGSBREMSUNG",
  "hud.lowAdh": "Geringe Haftung",
  "hud.boiler": "Kessel",
@@ -202,7 +202,7 @@
  "msg.pzbTrip": "PZB-Zwangsbremsung: {r}",
  "msg.spad": "HALT ZEIGENDES SIGNAL ÜBERFAHREN",
  "msg.lzbTrip": "LZB-Zwangsbremsung",
- "msg.sifaTrip": "SIFA-Zwangsbremsung",
+ "msg.sifaTrip": "{n}-Zwangsbremsung",
  "msg.missed": "Halt {name} verpasst",
  "msg.boarded": "Eingestiegen: {train} nach {dest}",
  "msg.alighted": "Ausgestiegen in {st}",
@@ -396,5 +396,8 @@
  "xfer.title": "Umsteigen",
  "xfer.info": "Anschlussstrecke wählen. Die Welt wird für diese Strecke neu geladen; die Reise geht ab diesem Bahnhof weiter.",
  "xfer.none": "Hier keine spielbare Anschlussstrecke.",
- "xfer.done": "Umgestiegen in {st} – {route}"
+ "xfer.done": "Umgestiegen in {st} – {route}",
+ "setup.routes": "Strecken",
+ "setup.journeys": "Durchgehende Reisen (nahtlos über Streckengrenzen)",
+ "msg.atpTrip": "Zwangsbremsung der Zugbeeinflussung: {r}"
 }

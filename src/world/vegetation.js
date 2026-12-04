@@ -5,6 +5,7 @@ import { mulberry, hash2, clamp } from '../core/util.js';
 import { canvasTexture } from '../rendering/textures.js';
 import { treeLibrary, buildTreeInstances } from './trees.js';
 import { LC, regionOf } from './landcover.js';
+import { regionAtS } from './continental.js';
 
 export const WIND = { time: { value: 0 }, strength: { value: 0.4 } };
 function windify(m, amp = 1) {
@@ -78,7 +79,7 @@ const pick = (mix, r) => { let t = 0; for (const k in mix) t += mix[k]; let x = 
 // bomen/gras plaatsen in een chunk. Met landgebruik (OSM): bossen, parken, tuinen, boomgaarden, rijen langs sloten en wegen.
 export function buildVegetation(ctx, ch, group, opts) {
   const { season, snow, density, grass } = opts; const S = SEAS[season] || SEAS.summer, M = vegMats();
-  const lib = treeLibrary(opts.renderer || null, season); const lc = ctx.lc; const R = ctx.route; const region = regionOf(R.id, R.stations[0]?.lat || 50); const MX = MIX[region] || MIX.flanders;
+  const lib = treeLibrary(opts.renderer || null, season); const lc = ctx.lc; const R = ctx.route; const region = regionOf(...regionAtS(R, (ch.s0 + ch.s1) / 2)); const MX = MIX[region] || MIX.flanders;
   const rnd = mulberry(Math.floor(ch.s0) * 7 + 3); const trees = []; const tmp = new THREE.Object3D();
   const step = 8 / Math.sqrt(Math.max(0.15, density));
   const near = (x, z, cls, v, r) => { for (const [dx, dz] of [[r, 0], [-r, 0], [0, r], [0, -r]]) { const c = lc.at(x + dx, z + dz); if (c === cls && (v == null || lc.variant(x + dx, z + dz) === v)) return true; } return false; };

@@ -1,6 +1,7 @@
 // Gebruikersinterface: hoofdmenu (met live 3D-trein), nieuwe rit, treinencollectie, wereldkaart, carrière,
 // instellingen, HUD, smartphone, dialogen, laadscherm en diagnose.
 import { compat } from '../core/compat.js';
+import { aspectLabel } from '../signalling/protection.js';
 import * as THREE from 'three';
 import { t, applyI18n, LANGS, loadLang } from '../core/i18n.js';
 import { settings, saveSettings, PROFILES } from '../core/settings.js';
@@ -51,7 +52,7 @@ export class UI {
     const opts = (arr, sel) => arr.map(([v, l]) => `<option value="${v}" ${v === sel ? 'selected' : ''}>${l}</option>`).join('');
     const stations = D.route.stations.filter(s => s.layout).map(s => [s.id, s.name]);
     $('#setupBody').innerHTML = `
-      <label class="routepick">${t('setup.route')}<select id="sRoute">${D.index.map(r => `<option value="${r.id}" ${r.id === D.routeId ? 'selected' : ''}>${r.name} · ${r.km} km · ${(r.countries || [r.country]).join('/')}</option>`).join('')}</select></label>
+      <label class="routepick">${t('setup.route')}<select id="sRoute"><optgroup label="${t('setup.routes')}">${D.index.filter(r => !r.journey).map(r => `<option value="${r.id}" ${r.id === D.routeId ? 'selected' : ''}>${r.name} · ${r.km} km · ${(r.countries || [r.country]).join('/')}</option>`).join('')}</optgroup><optgroup label="${t('setup.journeys')}">${D.index.filter(r => r.journey).map(r => `<option value="${r.id}" ${r.id === D.routeId ? 'selected' : ''}>⇢ ${r.name} · ${r.km} km · ${(r.countries || [r.country]).join('→')}</option>`).join('')}</optgroup></select></label>
       <div class="muted small" id="sRouteInfo">${RI.km ? `${RI.from} → ${RI.to} · ${RI.stations} ${t('setup.stations')} · ${RI.tunnels} ${t('setup.tunnels')} · ${RI.bridges} ${t('setup.bridges')} · ${RI.minElev}–${RI.maxElev} m · ${RI.protection || ''}${RI.narrow ? ' · 1000 mm' : ''}` : ''}</div>
       <div class="seg" id="sMode">${['driver', 'passenger', 'conductor', 'dispatcher'].map(m => `<button data-v="${m}" class="${m === cfg.mode ? 'on' : ''}">${t('mode.' + m)}</button>`).join('')}</div>
       <div class="grid2"><div id="trainPick" class="trainlist"></div><div>
@@ -185,15 +186,15 @@ export class UI {
       const H = g.hud; $('#hudDriver').hidden = !show || g.camMode === 'photo';
       $('#hSpeed').textContent = Math.round(H.v); $('#hLim').textContent = Math.round(H.limit); $('#hLim').classList.toggle('over', H.v > H.limit + 3);
       $('#hNext').textContent = H.nextLim ? `${H.nextLim.v} · ${fmtDist(H.nextLim.dist)}` : '—';
-      const s = H.sig; $('#hSig').innerHTML = s ? `<span class="asp ${s.aspect}"></span>${aspectName(s.aspect, g.country)}${s.speed ? (/^(DE|AT)$/.test(g.country || 'DE') ? ' Zs3 ' : ' · ') + s.speed : ''} · ${fmtDist(s.dist)}` : '—';
+      const s = H.sig; $('#hSig').innerHTML = s ? `<span class="asp ${s.aspect}"></span>${aspectLabel(s.aspect, g.country || 'DE', s.speed)} · ${fmtDist(s.dist)}` : '—';
       $('#hStop').innerHTML = H.stop ? `<b>${H.stop.name}</b> ${t('hud.track')} ${H.stop.track} · ${H.stop.arr ? fmtTime(H.stop.arr, false) : ''} ${H.stop.dep ? '→ ' + fmtTime(H.stop.dep, false) : ''}<br>${fmtDist(Math.max(0, H.stop.dist))}${H.delay > 60 ? ` · <span class="bad">+${Math.round(H.delay / 60)} min</span>` : ''}` : t('hud.noStop');
       const D = H.D; const lv = ['loco', 'tgv'].includes(g.playerTrain.spec.cab) || g.playerTrain.spec.traction === 'steam';
       $('#hLever').textContent = lv ? `${t('hud.traction')} ${Math.round(D.traction * 100)}% · ${t('hud.brake')} ${Math.round(D.brake * 100)}%` : `${D.master >= 0 ? t('hud.traction') : t('hud.brake')} ${Math.round(Math.abs(D.master) * 100)}%` + (D.brake > 0.01 ? ` · ${t('hud.brake')} ${Math.round(D.brake * 100)}%` : '');
       $('#hBrake').textContent = `HL ${H.phys.hl.toFixed(1)} · C ${H.phys.c.toFixed(1)} bar · ${(H.phys.grade * 1000).toFixed(1)}‰`;
-      if (H.nat) { const N = H.nat; $('#hProt').innerHTML = [[N.sys, true, 'b'], [N.code ? 'Code ' + N.code : N.vPerm != null ? 'V ' + N.vPerm : '', !!(N.code || N.vPerm != null), 'g'], [t('atp.ack'), N.ack, 'y'], [t('atp.warn'), N.warn, 'y'], [t('atp.brake'), N.service, 'r'], [N.sys + '!', N.emergency, 'r'], ['SIFA', H.sifa !== 'ok', 'w'], ['AFB ' + D.afbSet, D.afb, 'g'], ['AUTO', H.autopilot, 'g']].filter(x => x[0]).map(([n, on, c]) => `<span class="lamp ${on ? c : ''}">${n}</span>`).join(''); } else {
-      const L = H.pzb; $('#hProt').innerHTML = [['85', L.l85, 'b'], ['1000Hz', L.h1000, 'y'], ['500Hz', L.h500, 'r'], ['LZB', H.lzb.active, 'b'], ['SIFA', H.sifa !== 'ok', 'w'], ['PZB!', L.emergency, 'r'], ['AFB ' + D.afbSet, D.afb, 'g'], ['AUTO', H.autopilot, 'g'], ['ASR', H.phys.asr || H.phys.slip, 'y']].map(([n, on, c]) => `<span class="lamp ${on ? c : ''}">${n}</span>`).join(''); }
+      if (H.nat) { const N = H.nat; $('#hProt').innerHTML = [[N.sys, true, 'b'], [N.code ? 'Code ' + N.code : N.vPerm != null ? 'V ' + N.vPerm : '', !!(N.code || N.vPerm != null), 'g'], [t('atp.ack'), N.ack, 'y'], [t('atp.warn'), N.warn, 'y'], [t('atp.brake'), N.service, 'r'], [N.sys + '!', N.emergency, 'r'], [g.vigName || 'SIFA', H.sifa !== 'ok', 'w'], ['AFB ' + D.afbSet, D.afb, 'g'], ['AUTO', H.autopilot, 'g']].filter(x => x[0]).map(([n, on, c]) => `<span class="lamp ${on ? c : ''}">${n}</span>`).join(''); } else {
+      const L = H.pzb; $('#hProt').innerHTML = [['85', L.l85, 'b'], ['1000Hz', L.h1000, 'y'], ['500Hz', L.h500, 'r'], ['LZB', H.lzb.active, 'b'], [g.vigName || 'SIFA', H.sifa !== 'ok', 'w'], ['PZB!', L.emergency, 'r'], ['AFB ' + D.afbSet, D.afb, 'g'], ['AUTO', H.autopilot, 'g'], ['ASR', H.phys.asr || H.phys.slip, 'y']].map(([n, on, c]) => `<span class="lamp ${on ? c : ''}">${n}</span>`).join(''); }
       $('#hLzb').textContent = H.lzb.active && H.lzb.target ? `LZB: ${Math.round(H.lzb.vPerm)} → ${Math.round(H.lzb.target.v)} km/h · ${fmtDist(H.lzb.target.dist)}` : '';
-      $('#hStatus').textContent = [!D.panto && g.playerTrain.spec.traction === 'electric' ? t('hud.pantoDown') : '', !D.mainSwitch ? t('hud.mainOff') : '', D.reverser === 0 ? t('hud.rev0') : '', H.doors > 0 ? t('hud.doorsOpen') : '', H.pzbWait ? t('hud.pzbAck') : '', H.sifa === 'light' || H.sifa === 'buzzer' ? t('hud.sifa') : '', H.emergency ? t('hud.emergency') : '', H.adhesion < 0.8 ? t('hud.lowAdh') : ''].filter(Boolean).join(' · ');
+      $('#hStatus').textContent = [!D.panto && g.playerTrain.spec.traction === 'electric' ? t('hud.pantoDown') : '', !D.mainSwitch ? t('hud.mainOff') : '', D.reverser === 0 ? t('hud.rev0') : '', H.doors > 0 ? t('hud.doorsOpen') : '', H.pzbWait ? t('hud.pzbAck') : '', H.sifa === 'light' || H.sifa === 'buzzer' ? t('hud.sifa', { n: g.vigName || 'SIFA' }) : '', H.emergency ? t('hud.emergency') : '', H.adhesion < 0.8 ? t('hud.lowAdh') : ''].filter(Boolean).join(' · ');
       if (H.boiler) $('#hStatus').textContent += ` · ${t('hud.boiler')} ${H.boiler.p.toFixed(1)} bar · ${t('hud.water')} ${Math.round(H.boiler.water * 100)}% · ${t('hud.coal')} ${Math.round(H.boiler.coal)} kg`;
       $('#hEnergy').textContent = `${H.phys.kwh.toFixed(1)} kWh`;
     } else if (g.hud) {
@@ -274,5 +275,3 @@ export class UI {
 }
 
 // seinbeeldnamen per land (intern rekent de simulatie met Ks-begrippen)
-const ASPECT = { BE: { Hp0: 'Rood', Ks1: 'Groen', Ks2: 'Dubbel geel', Zs1: 'Wit (toelating)' }, LU: { Hp0: 'Rouge', Ks1: 'Vert', Ks2: 'Double jaune', Zs1: 'Blanc' }, NL: { Hp0: 'Rood', Ks1: 'Groen', Ks2: 'Geel', Zs1: 'Wit' }, DK: { Hp0: 'Stop', Ks1: 'Kør', Ks2: 'Kør med forsigtighed', Zs1: 'Hvid' }, CH: { Hp0: 'Halt', Ks1: 'Fahrt', Ks2: 'Warnung', Zs1: 'Hilfssignal' } };
-function aspectName(a, cc) { return (ASPECT[cc] && ASPECT[cc][a]) || a; }

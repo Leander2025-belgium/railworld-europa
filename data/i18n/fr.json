@@ -129,7 +129,7 @@
  "hud.rev0": "Inverseur 0 (V)",
  "hud.doorsOpen": "Portes ouvertes",
  "hud.pzbAck": "PZB : vigilance (Q) !",
- "hud.sifa": "SIFA : appuyer (F) !",
+ "hud.sifa": "{n} : appuyer (F) !",
  "hud.emergency": "FREINAGE D'URGENCE",
  "hud.lowAdh": "Faible adhérence",
  "hud.boiler": "Chaudière",
@@ -202,7 +202,7 @@
  "msg.pzbTrip": "Freinage PZB : {r}",
  "msg.spad": "SIGNAL FRANCHI",
  "msg.lzbTrip": "Freinage LZB",
- "msg.sifaTrip": "Freinage SIFA",
+ "msg.sifaTrip": "Freinage d'urgence {n}",
  "msg.missed": "Arrêt {name} manqué",
  "msg.boarded": "Monté dans {train} pour {dest}",
  "msg.alighted": "Descendu à {st}",
@@ -396,5 +396,8 @@
  "xfer.title": "Correspondance",
  "xfer.info": "Choisissez une ligne en correspondance. Le monde est rechargé pour cette ligne ; le voyage continue depuis cette gare.",
  "xfer.none": "Aucune ligne jouable en correspondance ici.",
- "xfer.done": "Correspondance à {st} – {route}"
+ "xfer.done": "Correspondance à {st} – {route}",
+ "setup.routes": "Lignes",
+ "setup.journeys": "Voyages continus (sans rupture entre lignes)",
+ "msg.atpTrip": "Freinage d'urgence du contrôle de vitesse : {r}"
 }

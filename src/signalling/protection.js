@@ -55,15 +55,36 @@ export class LZB {
   reset() { this.emergency = false; }
 }
 
-// ---------------- SIFA ----------------
+// ---------------- Nationale regels (6.0) ----------------
+// Eén bron voor alles wat per land verschilt: beveiligingssysteem, dodemansinrichting (naam + tijden),
+// seinvorm, snelheidsaanduiding bij het sein en de naam van elk seinbeeld. Interne seinbeelden blijven
+// neutraal genummerd (Hp0 = stop, Ks1 = vrij, Ks2 = verwacht stop, Zs1 = toelating/rijden op zicht).
+// Tijden zijn vereenvoudigde, plausibele waarden; geen officiële voorschriften (zie LIMITATIONS.md).
+// t1 = lampje, t2 = zoemer/alarm, t3 = noodrem (seconden zonder bediening).
+export const NATIONAL = {
+  DE: { vig: { name: 'SIFA', t1: 30, t2: 32.5, t3: 35 }, style: 'ks', speedAtSignal: 'Zs3', aspects: { Hp0: 'Hp 0 (Halt)', Ks1: 'Ks 1 (Fahrt)', Ks2: 'Ks 2 (Halt erwarten)', Zs1: 'Zs 1 (Ersatzsignal)' } },
+  AT: { vig: { name: 'SIFA', t1: 30, t2: 32.5, t3: 35 }, style: 'at', speedAtSignal: 'aspect', aspects: { Hp0: 'Halt', Ks1: 'Frei', Ks2: 'Vorsicht', Zs1: 'Ersatzsignal' }, speedAspect: 'Frei mit' },
+  CH: { vig: { name: 'SIFA', t1: 30, t2: 32.5, t3: 35 }, style: 'ch', speedAtSignal: 'aspect', aspects: { Hp0: 'Halt', Ks1: 'Fahrt', Ks2: 'Warnung', Zs1: 'Hilfssignal' }, speedAspect: 'Fahrbegriff' },
+  BE: { vig: { name: 'Dodeman', t1: 60, t2: 62.5, t3: 65 }, style: 'be', speedAtSignal: 'number', aspects: { Hp0: 'Rood', Ks1: 'Groen', Ks2: 'Dubbel geel', Zs1: 'Wit (toelating)' } },
+  LU: { vig: { name: 'Veille', t1: 60, t2: 62.5, t3: 65 }, style: 'be', speedAtSignal: 'number', aspects: { Hp0: 'Rouge', Ks1: 'Vert', Ks2: 'Double jaune', Zs1: 'Blanc' } },
+  NL: { vig: { name: 'Dodeman', t1: 60, t2: 62.5, t3: 65 }, style: 'nl', speedAtSignal: 'number', aspects: { Hp0: 'Rood', Ks1: 'Groen', Ks2: 'Geel', Zs1: 'Wit (op zicht)' } },
+  FR: { vig: { name: 'VACMA', t1: 55, t2: 57.5, t3: 60 }, style: 'fr', speedAtSignal: 'none', aspects: { Hp0: 'Carré / sémaphore', Ks1: 'Voie libre', Ks2: 'Avertissement', Zs1: 'Rouge clignotant (marche à vue)' } },
+  DK: { vig: { name: 'Dødmand', t1: 60, t2: 62.5, t3: 65 }, style: 'dk', speedAtSignal: 'aspect', aspects: { Hp0: 'Stop', Ks1: 'Kør', Ks2: 'Kør med forsigtighed', Zs1: 'Hvidt blink (forbikørsel)' }, speedAspect: 'Kør' },
+};
+export function nationalRules(cc) { return NATIONAL[cc] || NATIONAL.DE; }
+export function aspectLabel(aspect, cc, speed) { const N = nationalRules(cc), base = N.aspects[aspect] || aspect; if (!speed || aspect === 'Hp0') return base;
+  if (N.speedAtSignal === 'Zs3') return base + ' · Zs 3 ' + speed; if (N.speedAspect && aspect === 'Ks1') return N.speedAspect + ' ' + speed; return base + ' · ' + speed; }
+
+// ---------------- SIFA / dodemansinrichting ----------------
 export class SIFA {
-  constructor() { this.t = 0; this.state = 'ok'; this.enabled = true; }
+  constructor() { this.t = 0; this.state = 'ok'; this.enabled = true; this.configure('DE'); }
+  configure(cc) { const v = nationalRules(cc).vig; this.name = v.name; this.t1 = v.t1; this.t2 = v.t2; this.t3 = v.t3; this.cc = cc; }
   activity() { this.t = 0; if (this.state !== 'brake') this.state = 'ok'; }
   ack() { this.t = 0; if (this.state !== 'brake') this.state = 'ok'; }
   step(dt, v) {
     if (!this.enabled || Math.abs(v) < 1) { this.t = 0; if (this.state !== 'brake') this.state = 'ok'; return; }
     this.t += dt;
-    if (this.t > 35) this.state = 'brake'; else if (this.t > 32.5) this.state = 'buzzer'; else if (this.t > 30) this.state = 'light';
+    if (this.t > this.t3) this.state = 'brake'; else if (this.t > this.t2) this.state = 'buzzer'; else if (this.t > this.t1) this.state = 'light';
   }
   release(v) { if (this.state === 'brake' && Math.abs(v) < 0.1) { this.state = 'ok'; this.t = 0; } }
 }
