@@ -8,6 +8,7 @@ import { textTexture, canvasTexture, pbr } from '../rendering/textures.js';
 import { anchor, unanchor } from '../world/origin.js';
 import { mulberry } from '../core/util.js';
 import { stationFootprints } from '../world/osmFeatures.js';
+import { landmarkFor, terminusSide } from './landmarks.js';
 // loketten en winkels per land (5.0): geen DB-branding meer in België, Nederland, Frankrijk, ...
 const BRAND = { DE: ['DB Reisezentrum', '#ec0016', ['Bäckerei', 'Kiosk']], AT: ['ÖBB Reisezentrum', '#e2002a', ['Bäckerei', 'Trafik']], CH: ['SBB Reisezentrum', '#eb0000', ['Bäckerei', 'Kiosk']], BE: ['NMBS Tickets & Info', '#0069b4', ['Bakkerij', 'Dagbladhandel']], NL: ['NS Service', '#ffc917', ['Bakkerij', 'Kiosk']], FR: ['SNCF Boutique', '#82be00', ['Boulangerie', 'Presse']], LU: ['CFL Guichet', '#0099d8', ['Boulangerie', 'Presse']], DK: ['DSB Billetsalg', '#b41730', ['Bageri', 'Kiosk']] };
 
@@ -24,12 +25,13 @@ export class StationView {
     this.W = W; this.st = st; this.scene = scene; const R = W.route;
     const p = R.pos(st.s, 0, 0, {}); this.yaw = R.heading(st.s); this.oy = p.y; this.ox = p.x; this.oz = p.z;
     this.group = new THREE.Group(); this.group.rotation.y = this.yaw; this.group.position.y = p.y; scene.add(this.group); anchor(this.group, p.x, p.z);
-    this.style = STYLE[st.style] || STYLE.halt; this.side = st.buildingSide || 1; this.cc = st.cc || R.countryAt?.(st.s) || 'DE';
+    this.style = STYLE[st.style] || STYLE.halt; this.landmark = landmarkFor(st); if (this.landmark) this.style = { ...this.style, canopy: this.landmark.canopy, building: this.landmark.terminus && terminusSide(st, R) ? 'none' : this.style.building }; this.side = st.buildingSide || 1; this.cc = st.cc || R.countryAt?.(st.s) || 'DE';
     // echt OSM-stationsgebouw naast het spoor? Dan dat gebruiken en GEEN generiek gebouw erbij (v4: dubbele stations)
-    this.osmHall = null; if (W.feat && this.style.building !== 'none') { for (const f of stationFootprints(W, p.x, p.z, 260)) { const n = R.nearest(f.cx, f.cz, 8); if (!n || Math.abs(n.s - st.s) > st.platLen / 2 + 120) continue; const side = Math.sign(n.lat) || 1; let far = 0, near = Infinity; const q = {}; for (const [x, z] of f.P) { this.toLocal(x, 0, z, q); far = Math.max(far, side * q.z); near = Math.min(near, side * q.z); } if (near > 2) { this.osmHall = { side, near, far, cx: 0 }; this.side = side; break; } } }
+    this.osmHall = null; if (W.feat && this.style.building !== 'none' && !this.landmark) { for (const f of stationFootprints(W, p.x, p.z, 260)) { const n = R.nearest(f.cx, f.cz, 8); if (!n || Math.abs(n.s - st.s) > st.platLen / 2 + 120) continue; const side = Math.sign(n.lat) || 1; let far = 0, near = Infinity; const q = {}; for (const [x, z] of f.P) { this.toLocal(x, 0, z, q); far = Math.max(far, side * q.z); near = Math.min(near, side * q.z); } if (near > 2) { this.osmHall = { side, near, far, cx: 0 }; this.side = side; break; } } }
     this.floors = []; this.blocks = []; this.nodes = {}; this.inter = []; this.displays = []; this.textures = [];
     this.B = new Batch(); this.A = W.assets || null; this.slots = new Map(); this.walkers = []; this.animInst = [];
     this.buildPlatforms(); this.buildAccess(); this.buildBuilding(); this.buildFurniture();
+    if (this.landmark) { try { this.landmarkGroup = this.landmark.build(this); } catch (e) { console.warn('landmark ' + st.id, e); } }
     this.B.build(this.group);
     this.group.traverse(o => { if (o.isMesh) { o.receiveShadow = true; } });
     if (this.A) { this.buildSquare(); this.assetsReady = this.placeAssets(); }

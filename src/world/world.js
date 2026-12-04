@@ -13,6 +13,7 @@ import { gfx } from '../core/settings.js';
 import { scatterChunkAssets } from '../assets/scatter.js';
 import { getSet } from '../rendering/textures.js';
 import { clamp, lowerBound } from '../core/util.js';
+import { landmarkFor } from '../stations/landmarks.js';
 
 export const CH = 500, STEP = 10;
 export class World {
@@ -126,7 +127,8 @@ export class World {
   }
   osmBlocked(P, c, cls) { // echte gebouwen niet op het spoor/perron of in stationszones waar het station zelf gebouwd wordt
     const W = this.W, R = W.route; if (c.d > 650) return true;
-    if (this.coversTrack(P, c)) return true; // voetafdruk die het spoor zelf omsluit (bv. hal Paris-Nord): nooit als massief blok over de trein (v4-fout)
+    if (this.coversTrack(P, c)) return true;
+    for (const st of W.infra.stations) { const lm = landmarkFor(st); if (lm && Math.abs(c.s - st.s) < st.platLen / 2 + lm.reach && Math.abs(c.lat) < lm.lat) return true; } // eigen herbouwd megastation (6.0) // voetafdruk die het spoor zelf omsluit (bv. hal Paris-Nord): nooit als massief blok over de trein (v4-fout)
     if (cls === 'train_station') { for (const p of P) { const n = R.nearest(p[0], p[1], 8); if (n && Math.abs(n.lat) < W.terrain.corridorHalf(n.s, Math.sign(n.lat) || 1) + 2) return true; } return false; } // echt stationsgebouw (OSM-voetafdruk)
     for (const st of W.infra.stations) if (Math.abs(c.s - st.s) < st.platLen / 2 + 30 && Math.abs(c.lat) < (st.layout === 'hbf' ? 75 : st.passenger ? 40 : 22)) return true;
     for (const p of P) { const n = R.nearest(p[0], p[1], 8); if (n && Math.abs(n.lat) < W.terrain.corridorHalf(n.s, Math.sign(n.lat) || 1) + 4) return true; }

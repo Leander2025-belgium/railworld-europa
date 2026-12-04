@@ -26,7 +26,8 @@ const signTex = {}; function sign(txt, bg) { const k = txt + bg; if (!signTex[k]
 export function buildM7Interior(T, train, carIndex) {
   const g = new THREE.Group(); g.name = 'interior'; const B = new Batch();
   const L = T.L, W = T.W, by = T.by, H = T.H, hw = W / 2 - 0.17; const first = T.code.startsWith('m7a'), ctrl = T.code.startsWith('m7ctrl');
-  const yL = by + 0.2, yU = by + 2.25, yM = by + 0.98, topL = by + 2.05, topU = by + H - 0.3, topM = by + H - 0.32;
+  // niveaus afgestemd op de ramen van het GLB-model (beneden by+0,78…1,62, boven by+2,45…3,3) en het dak (by+H): stahoogte beneden 1,78 m, boven 1,88 m
+  const yL = by + 0.2, yU = by + 2.05, yM = by + 0.98, topL = by + 1.98, topU = by + H - 0.12, topM = by + H - 0.14;
   const vest0 = 6.3, vest1 = 9.0; const doors = (T.doors || []).filter(d => d.side > 0).map(d => d.x);
   const isLead = ctrl, nl = T.glb?.noseStartX != null ? L / 2 - T.glb.noseStartX : 2.9, cabX = isLead ? L / 2 - nl - 0.35 : null;
   const x0 = -L / 2 + 0.55, x1 = isLead ? cabX - 0.1 : L / 2 - 0.55;

@@ -6,6 +6,19 @@ const mats = {};
 const M = (k, o) => mats[k] || (mats[k] = new THREE.MeshStandardMaterial(o));
 function screen(w, h, pw, ph) { const cv = document.createElement('canvas'); cv.width = pw; cv.height = ph; const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: t, toneMapped: false })); return { m, cv, ctx: cv.getContext('2d'), t }; }
 
+// 6.0: geometrie van de cabine-schaal afgeleid van de voorruit van het GLB-model (cabEye = [oog x, oog y, ruitlengte, ruit onder y, ruit boven y])
+function cabShell(ce, type, W) {
+  const x0 = ce[0] + 0.35, x1 = x0 + ce[2], top = ce[4], bot = ce[3], ey = ce[1];
+  const xg = y => x0 + (x1 - x0) * clamp((top - y) / (top - bot), 0, 1);
+  const ex = Math.min(ce[0], xg(ey - 0.31) - 1.38), hw = Math.min(W / 2 - 0.22, { ice: 0.98, tgv: 0.9, nmbs: 1.2 }[type] ?? 1.05);
+  const len = Math.hypot(x1 - x0, top - bot), tilt = Math.atan2(x1 - x0, top - bot); // tilt: 0 = verticale ruit
+  const nIn = new THREE.Vector3(-(top - bot), -(x1 - x0), 0).normalize(); // normaal naar binnen (cabinezijde)
+  const glassGeo = (o) => quadGeo([x0 + nIn.x * o, top + nIn.y * o, -hw], [x0 + nIn.x * o, top + nIn.y * o, hw], [x1 + nIn.x * o, bot + nIn.y * o, -hw], [x1 + nIn.x * o, bot + nIn.y * o, hw]);
+  return { x0, x1, top, bot, xg, ex, ey, hw, len, tilt, nIn, glassGeo };
+}
+// vierhoek a-b (boven) en c-d (onder) met uv (u langs a→b, v boven = 1)
+function quadGeo(a, b, c, d) { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute([...a, ...b, ...c, ...d], 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute([0, 1, 1, 1, 0, 0, 1, 0], 2)); g.setIndex([0, 2, 1, 1, 2, 3]); g.computeVertexNormals(); return g; }
+
 export class Cab {
   constructor(T, spec) {
     this.T = T; this.spec = spec; this.type = spec.traction === 'steam' ? 'steam' : (T.cab || 'loco');
@@ -15,6 +28,9 @@ export class Cab {
     const ice = this.type === 'ice' || this.type === 'tgv'; const front = T.def.noseF ? T.xf + (ice ? Math.min(1.8, T.noseLen * 0.25) : 0.4) : (T.cabX ?? T.L / 2 - 1.0);
     const centre = ice || this.type === 'emu' || this.type === 'nmbs';
     this.eye = new THREE.Vector3(this.type === 'steam' ? -4.7 : front - 1.35, this.type === 'steam' ? 3.55 : by + 2.02, this.type === 'steam' ? 0.95 : (centre ? 0 : -0.42));
+    // 6.0: cabine van een GLB-model sluit aan op de echte (schuine) voorruit van dat model
+    const ce = T.glb?.cabEye; const GS = ce && this.type !== 'steam' ? cabShell(ce, this.type, T.W) : null; this.shell = GS;
+    if (GS) this.eye.set(GS.ex, GS.ey, 0);
     this.seatH = 0;
     const ex = this.eye.x, ey = this.eye.y, ez = this.eye.z;
     // kleurthema per land/vervoerder (benadering van de echte cabine-inrichting)
@@ -33,6 +49,8 @@ export class Cab {
       add(new THREE.BoxGeometry(0.04, 0.025, CW - 0.12), accent, ex + 0.21, ey - 0.58, 0); // accentlijst (huiskleur)
       // voorruit, smalle stijlen en rand
       const glass = new THREE.MeshPhysicalMaterial({ color: 0xbfd4dc, transparent: true, opacity: 0.07, roughness: 0.05, metalness: 0, depthWrite: false, side: THREE.DoubleSide });
+      if (GS) this.buildShell(GS, add, { glass, wall, dark, hood, floor, accent, panel }, CW);
+      else {
       add(new THREE.PlaneGeometry(CW, 0.98), glass, wx, ey + 0.17, 0, 0, -Math.PI / 2, 0);
       add(new THREE.BoxGeometry(0.06, 0.09, CW), hood, wx, ey + 0.69, 0); // bovenrand
       for (const sd of [1, -1]) { add(new THREE.BoxGeometry(0.1, 1.1, 0.07), dark, wx - 0.02, ey + 0.15, sd * (CW / 2 - 0.02), 0, 0, 0.08); } // A-stijlen aan de uiterste rand
@@ -47,12 +65,13 @@ export class Cab {
         add(new THREE.PlaneGeometry(1.4, 0.82), glass, ex + 0.38, ey + 0.06, z - sd * 0.01, 0, 0, 0);
         add(new THREE.BoxGeometry(0.9, 0.05, 0.1), dark, ex + 0.35, ey - 0.38, z - sd * 0.06); } // armsteun
       const back = add(new THREE.BoxGeometry(0.05, 2.4, CW), wall, ex - 1.25, ey - 0.4, 0); add(new THREE.BoxGeometry(0.06, 1.95, 0.7), dark, ex - 1.22, ey - 0.6, 0.2); // tussendeur
+      }
       // stoel (verstelbaar)
       const seat = new THREE.Group(); seat.position.set(ex - 0.2, ey - 1.6, ez); g.add(seat); this.seat = seat; const sc = M('seatc' + cc, { color: cc === 'NL' ? 0x2a3550 : cc === 'BE' ? 0x262f3c : 0x1d2a3a, roughness: 0.9 });
       const s1 = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.1, 0.5), sc); s1.position.set(0, 0.62, 0); seat.add(s1); const s2 = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.75, 0.5), sc); s2.position.set(-0.27, 1.05, 0); s2.rotation.z = 0.12; seat.add(s2);
       const s3 = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.08, 0.57, 10), dark); s3.position.set(0, 0.28, 0); seat.add(s3);
       // zonneklep (rolgordijn)
-      this.visor = add(new THREE.BoxGeometry(0.02, 0.45, CW * 0.45), M('visor', { color: 0x222222, transparent: true, opacity: 0.8 }), wx - 0.06, ey + 0.45, ez); this.visor.userData.down = 0; this.addCtl('visor', this.visor, 'button');
+      this.visor = add(new THREE.BoxGeometry(0.02, 0.45, CW * 0.45), M('visor', { color: 0x222222, transparent: true, opacity: 0.8 }), wx - 0.06, ey + 0.45, ez); this.visor.userData.down = 0; this.addCtl('visor', this.visor, 'button'); if (GS) this.onGlass(this.visor, 0.18, -0.05, 0.45, CW * 0.45);
       // instrumenten op het schuine vlak (normaal naar de machinist)
       const faceN = new THREE.Vector3(-0.21, 0.30, 0).normalize(); const onFace = (m, u, zz) => { const x = ex + 0.78 - u * 0.21 / 0.366 * 0.36, y = ey - 0.395 - u * 0.30 / 0.366 * 0.36; m.position.set(x + faceN.x * 0.006, y + faceN.y * 0.006, zz); m.lookAt(m.position.x + faceN.x, m.position.y + faceN.y, zz); g.add(m); const bz = new THREE.Mesh(new THREE.BoxGeometry(m.geometry.parameters.width + 0.03, m.geometry.parameters.height + 0.03, 0.02), hood); bz.position.copy(m.position).addScaledVector(faceN, -0.011); bz.quaternion.copy(m.quaternion); g.add(bz); };
       this.speedo = screen(0.21, 0.165, 640, 504); onFace(this.speedo.m, 0, ez - 0.02);
@@ -79,6 +98,7 @@ export class Cab {
         cabLight: button('cabLight', lx - 0.1, ez + 0.75, 0xfff0c0, 0.012), seatUp: button('seatUp', ex - 0.25, ez + 0.4, 0x555555, 0.012), seatDn: button('seatDown', ex - 0.25, ez + 0.34, 0x555555, 0.012)
       };
       this.btn.emg.scale.y = 2.2;
+      if (GS) this.buildTypeExtras(GS, add, { panel, dark, hood, wall }, onFace, lx);
       // --- type-specifieke inrichting (5.0) ---
       if (this.type === 'tgv') {
         // TVM 430-cabinesein boven de snelheidsmeter, KVB-paneel en 'manipulateur' met draaiknop; brede middenconsole (TGV Duplex)
@@ -95,8 +115,8 @@ export class Cab {
         add(new THREE.BoxGeometry(0.06, 0.06, 0.06), M('ptt', { color: 0xf6c400 }), lx - 0.1, ey - 0.52, ez - 0.36); // spreeksleutel conducteur (NMBS-geel)
       }
       // ruitenwisser + regen op de ruit
-      this.rain = screen(CW, 0.98, 768, 288); this.rain.m.material = new THREE.MeshBasicMaterial({ map: this.rain.t, transparent: true, depthWrite: false, toneMapped: false }); this.rain.m.position.set(wx - 0.01, ey + 0.17, 0); this.rain.m.rotation.y = -Math.PI / 2; g.add(this.rain.m);
-      this.wiperArm = new THREE.Group(); this.wiperArm.position.set(wx - 0.03, ey - 0.3, ez); g.add(this.wiperArm); const arm = new THREE.Mesh(new THREE.BoxGeometry(0.012, 0.9, 0.025), M('wiper', { color: 0x111111 })); arm.position.y = 0.45; this.wiperArm.add(arm);
+      this.rain = screen(CW, 0.98, 768, 288); this.rain.m.material = new THREE.MeshBasicMaterial({ map: this.rain.t, transparent: true, depthWrite: false, toneMapped: false }); this.rain.m.position.set(wx - 0.01, ey + 0.17, 0); this.rain.m.rotation.y = -Math.PI / 2; g.add(this.rain.m); if (GS) { this.rain.m.geometry.dispose(); this.rain.m.geometry = GS.glassGeo(0.012); this.rain.m.position.set(0, 0, 0); this.rain.m.rotation.set(0, 0, 0); }
+      this.wiperArm = new THREE.Group(); this.wiperArm.position.set(wx - 0.03, ey - 0.3, ez); g.add(this.wiperArm); const arm = new THREE.Mesh(new THREE.BoxGeometry(0.012, 0.9, 0.025), M('wiper', { color: 0x111111 })); arm.position.y = 0.45; this.wiperArm.add(arm); if (GS) { this.onGlass(this.wiperArm, 0.96, -0.035, 0, 0); arm.scale.y = GS.len * 0.75 / 0.9; arm.position.y = GS.len * 0.375; this.wiperArm.rotation.order = 'ZXY'; }
       this.drops = []; this.wipeAng = 0; this.wipeDir = 1;
       this.light = new THREE.PointLight(0xfff0d8, 0, 3.5, 2); this.light.position.set(ex, ey + 0.6, 0); g.add(this.light);
       // zachte vullicht zodat het paneel overdag leesbaar is (cabine is binnen)
@@ -104,6 +124,78 @@ export class Cab {
     } else this.buildSteam(add, dark, panel);
     this.hover = null;
   }
+  // plaats o op de voorruit: t = 0 bovenrand … 1 onderrand, off = afstand langs de buitennormaal (negatief = binnen)
+  onGlass(o, t, off) { const S = this.shell; o.position.set(S.x0 + (S.x1 - S.x0) * t - S.nIn.x * off, S.top + (S.bot - S.top) * t - S.nIn.y * off, 0); o.rotation.z = S.tilt; }
+  buildShell(S, add, m, CW) {
+    const g = this.group, ex = S.ex, ey = S.ey, zW = CW / 2, fy = ey - 1.6, xb = ex - 1.25;
+    const two = (k, mat) => M(k + '2s' + mat.uuid, { color: mat.color.getHex(), roughness: mat.roughness, metalness: mat.metalness, side: THREE.DoubleSide });
+    const dark2 = two('d', m.dark), wall2 = two('w', m.wall), hood2 = two('h', m.hood);
+    const mesh = (geo, mat) => { const me = new THREE.Mesh(geo, mat); g.add(me); return me; };
+    mesh(S.glassGeo(0), m.glass);
+    // A-stijlen: van de ruitrand tot de zijwand (bij een smalle neus breed), boven- en onderlijst langs de ruit
+    for (const sd of [1, -1]) mesh(quadGeo([S.x0, S.top, sd * S.hw], [S.x0, S.top, sd * zW], [S.x1, S.bot, sd * S.hw], [S.x1, S.bot, sd * zW]), dark2);
+    const bar = (t0, t1) => mesh(quadGeo([S.x0 + (S.x1 - S.x0) * t0, S.top + (S.bot - S.top) * t0, -S.hw], [S.x0 + (S.x1 - S.x0) * t0, S.top + (S.bot - S.top) * t0, S.hw], [S.x0 + (S.x1 - S.x0) * t1, S.top + (S.bot - S.top) * t1, -S.hw], [S.x0 + (S.x1 - S.x0) * t1, S.top + (S.bot - S.top) * t1, S.hw]), hood2);
+    bar(0, 0.05 / S.len); bar(1 - 0.04 / S.len, 1);
+    // plafond tot aan de ruit, met verlichting; vloer tot de neus; schot onder de ruit
+    mesh(quadGeo([xb, S.top + 0.005, -zW], [xb, S.top + 0.005, zW], [S.x0, S.top + 0.005, -zW], [S.x0, S.top + 0.005, zW]), wall2);
+    add(new THREE.BoxGeometry(0.6, 0.012, 0.4), M('cablamp', { color: 0xffffff, emissive: 0xfff4dc, emissiveIntensity: 0.25 }), ex + 0.1, S.top - 0.006, 0);
+    add(new THREE.BoxGeometry(S.x1 - xb, 0.04, CW), m.floor, (S.x1 + xb) / 2, fy, 0);
+    mesh(quadGeo([S.x1, S.bot, -zW], [S.x1, S.bot, zW], [S.x1, fy, -zW], [S.x1, fy, zW]), dark2);
+    // dashboard-afdekking tussen lessenaar en ruit (antiverblinding)
+    const yc = Math.max(S.bot, ey - 0.31), xi = S.xg(yc) - 0.01;
+    if (xi > ex + 1.34) mesh(quadGeo([xi, yc, -zW], [xi, yc, zW], [ex + 1.34, ey - 0.31, -zW], [ex + 1.34, ey - 0.31, zW]), hood2);
+    // zijwanden: één vlak per kant dat de ruitlijn volgt, met zijraam
+    const wx0 = ex - 0.95, wx1 = Math.min(S.x0, ex + 0.9) - 0.05, wy0 = ey - 0.32, wy1 = Math.min(S.top - 0.1, ey + 0.45);
+    const sh = new THREE.Shape([[xb, fy], [S.x1, fy], [S.x1, S.bot], [S.x0, S.top], [xb, S.top]].map(([x, y]) => new THREE.Vector2(x, y)));
+    sh.holes.push(new THREE.Path([[wx0, wy0], [wx0, wy1], [wx1, wy1], [wx1, wy0]].map(([x, y]) => new THREE.Vector2(x, y))));
+    const sg = new THREE.ShapeGeometry(sh);
+    for (const sd of [1, -1]) { const w = mesh(sg, wall2); w.position.z = sd * zW;
+      add(new THREE.PlaneGeometry(wx1 - wx0, wy1 - wy0), m.glass, (wx0 + wx1) / 2, (wy0 + wy1) / 2, sd * (zW - 0.01));
+      add(new THREE.BoxGeometry(wx1 - wx0 + 0.06, 0.04, 0.05), m.dark, (wx0 + wx1) / 2, wy0, sd * (zW - 0.03)); add(new THREE.BoxGeometry(wx1 - wx0 + 0.06, 0.04, 0.05), m.dark, (wx0 + wx1) / 2, wy1, sd * (zW - 0.03));
+      add(new THREE.BoxGeometry(0.9, 0.05, 0.1), m.dark, ex + 0.1, ey - 0.38, sd * (zW - 0.06)); }
+    // achterwand: ICE met glazen scheidingswand (lounge-zicht), andere met deur naar de machineruimte/het rijtuig
+    if (this.type === 'ice') {
+      const tint = M('icePartition', { color: 0x203040, transparent: true, opacity: 0.35, roughness: 0.05, metalness: 0.2, depthWrite: false, side: THREE.DoubleSide });
+      add(new THREE.PlaneGeometry(CW - 0.1, S.top - ey + 1.0), tint, xb, (S.top + ey - 1.0) / 2, 0, 0, Math.PI / 2, 0);
+      add(new THREE.BoxGeometry(0.06, ey - 1.0 - fy, CW), m.wall, xb, (ey - 1.0 + fy) / 2, 0);
+      for (const z of [-zW + 0.05, 0, zW - 0.05]) add(new THREE.BoxGeometry(0.07, S.top - ey + 1.0, 0.05), m.dark, xb + 0.01, (S.top + ey - 1.0) / 2, z);
+      this.lcdGlass = add(new THREE.BoxGeometry(0.02, 0.06, CW - 0.2), M('lcdStrip', { color: 0x9fb8c8, emissive: 0x3a5060, emissiveIntensity: 0.4 }), xb + 0.03, S.top - 0.08, 0);
+    } else {
+      add(new THREE.BoxGeometry(0.05, S.top - fy, CW), m.wall, xb, (S.top + fy) / 2, 0); add(new THREE.BoxGeometry(0.06, 1.95, 0.7), m.dark, xb + 0.03, fy + 0.98, 0.25);
+      add(new THREE.BoxGeometry(0.03, 0.03, 0.14), M('handle', { color: 0xb0b4b8, metalness: 0.8, roughness: 0.3 }), xb + 0.07, fy + 1.0, 0.5);
+    }
+  }
+  // 6.0: eigen inrichting per GLB-cabine (ICE 3 · TGV Duplex · NMBS M7)
+  buildTypeExtras(S, add, m, onFace, lx) {
+    const ex = S.ex, ey = S.ey;
+    if (this.type === 'ice') {
+      // omsluitende lessenaar: twee schuine vleugels met elk een extra beeldscherm (treinbus-diagnose links, bedieningsknoppen rechts)
+      for (const sd of [1, -1]) { const wing = add(new THREE.BoxGeometry(0.62, 0.06, 0.5), m.panel, ex + 0.38, ey - 0.6, sd * 0.98, 0, sd * 0.55, 0); wing.rotation.order = 'YXZ'; wing.rotation.x = sd * 0.25;
+        add(new THREE.BoxGeometry(0.5, 0.7, 0.42), m.panel, ex + 0.36, ey - 0.98, sd * 1.0, 0, sd * 0.55, 0); }
+      this.mfd3 = screen(0.22, 0.15, 560, 380); this.mfd3.m.position.set(ex + 0.55, ey - 0.47, -0.82); this.mfd3.m.lookAt(this.eye); this.group.add(this.mfd3.m);
+      add(new THREE.BoxGeometry(0.04, 0.17, 0.24), m.hood, ex + 0.575, ey - 0.475, -0.83, 0, -0.55, 0);
+      for (let i = 0; i < 8; i++) add(new THREE.CylinderGeometry(0.012, 0.012, 0.012, 12), M('icebtn' + (i % 3), { color: [0x3a6fb5, 0x20a040, 0xcfcfcf][i % 3], roughness: 0.4 }), ex + 0.42 + (i % 4) * 0.06, ey - 0.565 + (i % 4) * 0.012, 0.78 + Math.floor(i / 4) * 0.08);
+    } else if (this.type === 'tgv') {
+      // analoge klokken onder een gebogen kap: snelheid, manometers (CG/CF) en ampèremeter
+      this.amp = screen(0.11, 0.11, 256, 256); onFace(this.amp.m, 0.0, -0.36);
+      const hoodG = new THREE.CylinderGeometry(0.42, 0.42, 1.05, 24, 1, true, -0.55, 1.1); const kap = add(hoodG, M('tgvhood', { color: 0x1c2026, roughness: 0.8, side: THREE.DoubleSide }), ex + 0.62, ey - 0.62, -0.08, Math.PI / 2, 0, 0); kap.rotation.z = -0.9;
+      const ringOn = (sc, r) => { const ring = new THREE.Mesh(new THREE.TorusGeometry(r, 0.006, 8, 32), M('chrome', { color: 0xb8bcc0, metalness: 0.9, roughness: 0.25 })); ring.quaternion.copy(sc.m.quaternion); ring.position.copy(sc.m.position).add(new THREE.Vector3(0, 0, 0.004).applyQuaternion(sc.m.quaternion)); this.group.add(ring); };
+      ringOn(this.brakeG, 0.052); ringOn(this.amp, 0.057);
+      // manipulateur met kwadrant-schaal en het VACMA-pedaal op de vloer
+      add(new THREE.BoxGeometry(0.2, 0.012, 0.12), M('quadrant', { color: 0xd8d4c8, roughness: 0.6 }), lx, ey - 0.535, 0.22);
+      add(new THREE.BoxGeometry(0.28, 0.03, 0.16), M('vacma', { color: 0x222222, roughness: 0.6 }), ex + 0.55, ey - 1.55, -0.12, 0, 0, 0.25);
+    } else if (this.type === 'nmbs') {
+      // ETCS-DMI met behuizing en softkeys rond de snelheidsweergave, gecombineerde tractie-/remhendel met gele knop
+      { const sp = this.speedo.m, q = sp.quaternion, at = (x, y, z) => sp.position.clone().add(new THREE.Vector3(x, y, z).applyQuaternion(q));
+        const bz = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.215, 0.02), M('dmibezel', { color: 0x2d3136, roughness: 0.5 })); bz.quaternion.copy(q); bz.position.copy(at(0.02, 0, -0.012)); this.group.add(bz);
+        for (let i = 0; i < 5; i++) { const k = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.022, 0.012), M('softkey', { color: 0x8d949b, roughness: 0.5 })); k.quaternion.copy(q); k.position.copy(at(0.143, 0.07 - i * 0.035, 0.002)); this.group.add(k); } }
+      if (this.masterLever) { const knob = new THREE.Mesh(new THREE.SphereGeometry(0.03, 14, 10), M('m7knob', { color: 0xf6c400, roughness: 0.4 })); knob.position.y = 0.14; this.masterLever.add(knob); }
+      add(new THREE.BoxGeometry(0.22, 0.012, 0.1), M('quadrantM7', { color: 0x30343a, roughness: 0.6 }), lx, ey - 0.535, -0.24);
+      // brede zijconsoles en panoramische onderrand van de ruit (M7 heeft een diepe voorruit)
+      for (const sd of [1, -1]) add(new THREE.BoxGeometry(0.7, 0.75, 0.3), m.panel, ex + 0.3, ey - 1.0, sd * 1.05);
+    }
+  }
+
   orient(m) { m.position.x += 0.22; m.position.y -= 0.1; m.lookAt(this.eye.x, this.eye.y, this.eye.z + (m.position.z - this.eye.z) * 0.3); }
   addCtl(id, mesh, type, extra = {}) { mesh.userData.ctl = { id, type, ...extra }; this.controls.push(mesh); }
   buildSteam(add, dark, panel) {
@@ -135,13 +227,13 @@ export class Cab {
     const lit = (b, on) => { if (b) b.material.emissiveIntensity = on ? 1.6 : 0.1; };
     if (this.btn) { lit(this.btn.mainSwitch, D.mainSwitch); lit(this.btn.panto, D.panto); lit(this.btn.lights, D.lights > 0); lit(this.btn.doorL, D.doorRelease === -1); lit(this.btn.doorR, D.doorRelease === 1); lit(this.btn.afb, D.afb); lit(this.btn.pzbW, info.pzb.waitAck && Math.floor(info.t * 3) % 2 === 0); lit(this.btn.pzbB, info.pzb.befehlHeld); }
     if (this.seat) this.seat.position.y = this.eye.y - 1.6 + this.seatH;
-    if (this.visor) { this.visor.position.y = this.eye.y + 0.58; this.visor.scale.y = this.visor.userData.down ? 1 : 0.15; }
+    if (this.visor) { if (!this.shell) this.visor.position.y = this.eye.y + 0.58; else this.visor.visible = !!this.visor.userData.down; this.visor.scale.y = this.visor.userData.down ? 1 : 0.15; }
     if (this.light) this.light.intensity = D.cabLight ? 1.2 : (this.type === 'steam' ? 0.5 + (info.boiler?.fire ?? 0) * 0.8 : 0);
     if (this.fireDoor) this.fireDoor.material.emissiveIntensity = 0.6 + (info.boiler?.fire ?? 0) * 2.5 + Math.random() * 0.3;
     this.t = (this.t || 0) + dt; if (this.t < 0.1) { this.updateWipers(dt, D, weather); return; } this.t = 0;
     if (info.nat && /ETCS|ATC|ZSI|KVB|TBL/.test(info.atp || '') && this.speedo.cv.width > 600) this.drawDMI(v, info); else this.drawSpeedo(v, info); if (this.brakeG) this.drawBrake(ph); if (this.mfd1) this.drawEbula(info); if (this.mfd2) this.drawStatus(D, info); if (this.lamps) this.drawLamps(D, info);
     if (this.pressG) this.drawSteam(info.boiler);
-    if (this.tvm) this.drawTVM(v, info); if (this.kvb) this.drawKVB(v, info); if (this.tbl) this.drawTBL(info); if (this.dis) this.drawDIS(info);
+    if (this.amp) this.drawAmp(v, ph); if (this.mfd3) this.drawBus(D, info); if (this.tvm) this.drawTVM(v, info); if (this.kvb) this.drawKVB(v, info); if (this.tbl) this.drawTBL(info); if (this.dis) this.drawDIS(info);
     this.updateWipers(dt, D, weather);
   }
   updateWipers(dt, D, weather) {
@@ -169,6 +261,25 @@ export class Cab {
     if (info.lzb && info.lzb.active && info.lzb.target) { c.fillStyle = '#ffd000'; c.font = `bold ${S * 0.055}px Arial`; c.fillText(`Ziel ${Math.round(info.lzb.target.v)} · ${(info.lzb.target.dist / 1000).toFixed(1)} km`, cx, cy - R * 0.35); }
     s.t.needsUpdate = true;
   }
+  // TGV: ampèremeter (tractiestroom uit vermogen / lijnspanning, analoog)
+  drawAmp(v, ph) {
+    const s = this.amp, c = s.ctx, S = s.cv.width, cx = S / 2, cy = S / 2, R = S * 0.44, U = this.spec.country === 'FR' || this.spec.country === 'BE' ? 25000 : 15000;
+    const I = Math.abs(ph.F.trac - ph.F.ed) * Math.abs(ph.v) / U / 0.9, sc = 1000, a0 = Math.PI * 0.75, a1 = Math.PI * 2.25, ang = x => a0 + (a1 - a0) * clamp(x / sc, 0, 1);
+    c.fillStyle = '#f0ede2'; c.fillRect(0, 0, S, S); c.beginPath(); c.arc(cx, cy, R, 0, 7); c.lineWidth = 6; c.strokeStyle = '#111'; c.stroke(); c.fillStyle = '#111'; c.font = `bold ${S * 0.08}px Arial`; c.textAlign = 'center'; c.textBaseline = 'middle';
+    for (let x = 0; x <= sc; x += 100) { const a = ang(x); c.lineWidth = 3; c.beginPath(); c.moveTo(cx + Math.cos(a) * R * 0.95, cy + Math.sin(a) * R * 0.95); c.lineTo(cx + Math.cos(a) * R * 0.82, cy + Math.sin(a) * R * 0.82); c.stroke(); if (x % 200 === 0) c.fillText(x / 100, cx + Math.cos(a) * R * 0.66, cy + Math.sin(a) * R * 0.66); }
+    const a = ang(I); c.strokeStyle = ph.F.ed > ph.F.trac ? '#1d6fd0' : '#111'; c.lineWidth = 5; c.beginPath(); c.moveTo(cx, cy); c.lineTo(cx + Math.cos(a) * R * 0.8, cy + Math.sin(a) * R * 0.8); c.stroke();
+    c.font = `${S * 0.065}px Arial`; c.fillStyle = '#333'; c.fillText('A ×100', cx, cy + R * 0.45); c.fillText(ph.F.ed > ph.F.trac ? 'FREIN' : 'TRACTION', cx, cy + R * 0.62); s.t.needsUpdate = true;
+  }
+  // ICE: treinbus-diagnose (rijtuigen, deuren, rem) op het linker vleugelscherm
+  drawBus(D, info) {
+    const s = this.mfd3, c = s.ctx, W = s.cv.width, H = s.cv.height, ph = info.phys, n = info.cars || 8; c.fillStyle = '#e9ecef'; c.fillRect(0, 0, W, H);
+    c.fillStyle = '#5a6670'; c.fillRect(0, 0, W, 44); c.fillStyle = '#fff'; c.font = 'bold 24px Arial'; c.textAlign = 'left'; c.textBaseline = 'middle'; c.fillText('Zugbus · Diagnose', 12, 23);
+    const w = (W - 24) / n; for (let i = 0; i < n; i++) { const x = 12 + i * w; c.fillStyle = '#c9d1d8'; c.beginPath(); c.roundRect(x + 2, 70, w - 4, 70, i === 0 || i === n - 1 ? 18 : 5); c.fill();
+      c.fillStyle = info.doors > 0 ? '#e0a000' : '#2a9a4a'; c.fillRect(x + w * 0.25, 120, w * 0.5, 12); c.fillStyle = '#222'; c.font = '18px Arial'; c.textAlign = 'center'; c.fillText(String(i + 1), x + w / 2, 95); }
+    c.textAlign = 'left'; c.font = '21px Arial'; const rows = [['Türen', info.doors > 0 ? 'freigegeben/offen' : 'geschlossen'], ['Bremszylinder', ph.c.toFixed(1) + ' bar'], ['Hauptluftleitung', ph.hl.toFixed(1) + ' bar'], ['Stromabnehmer', D.panto ? 'gehoben' : 'gesenkt']];
+    rows.forEach(([k, v], i) => { c.fillStyle = '#4a555e'; c.fillText(k, 14, 180 + i * 46); c.fillStyle = '#111'; c.textAlign = 'right'; c.fillText(v, W - 14, 180 + i * 46); c.textAlign = 'left'; }); s.t.needsUpdate = true;
+  }
+
   drawBrake(ph) {
     const s = this.brakeG, c = s.ctx, S = s.cv.width, cx = S / 2, cy = S / 2, R = S * 0.44; c.fillStyle = '#f2f0e8'; c.fillRect(0, 0, S, S); c.beginPath(); c.arc(cx, cy, R, 0, 7); c.strokeStyle = '#111'; c.lineWidth = 6; c.stroke();
     const a0 = Math.PI * 0.75, a1 = Math.PI * 2.25, ang = x => a0 + (a1 - a0) * x / 10; c.fillStyle = '#111'; c.font = `bold ${S * 0.08}px Arial`; c.textAlign = 'center'; c.textBaseline = 'middle';
