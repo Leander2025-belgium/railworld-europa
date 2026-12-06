@@ -15,7 +15,7 @@ Wat werkt, staat in `CHANGELOG.md` en `TESTS.md`. Hieronder staat wat **niet** o
 * **Drie** treinfamilies hebben een eigen GLB-model (ICE 3, TGV Duplex, NMBS M7, samen 9 modellen). De andere 57 treintypes blijven procedureel.
 * De modellen zijn **eigen reconstructies** op basis van publiek bekende maten en vormen (lengte, dubbeldeks, neusvorm). Het zijn geen maatvaste replica's uit fabrieksgegevens.
 * **Drie cabines** volgen de voorruit van het model. De andere treinen gebruiken de 5.0-cabine-indelingen. De instrumentindeling is geloofwaardig, maar niet knop-voor-knop nagebouwd.
-* Het M7-interieur is getest in conducteursmodus (zitplaatsen en twee dekken). Het **bovendek is na de laatste hoogtecorrectie alleen in screenshots gecontroleerd, niet door een geautomatiseerde zichtbaarheidstest**.
+* Het M7-interieur is getest in conducteursmodus: 96 zitplaatsen, benedendek op 0,78 m, bovendek op 2,63 m. Een eerdere opname toonde de camera op het dak; na de hoogtecorrectie staat hij op beide dekken binnen (`docs/screenshots-6.0/bewijs/m7_interior_*.png`). Dat is visueel gecontroleerd; er is geen geautomatiseerde zichtbaarheidstest. Op het bovendek zijn vanuit dat standpunt geen ramen in de zijwanden zichtbaar.
 
 ### Megastations
 * Liège-Guillemins, Frankfurt (Main) Hbf en Oostende zijn **geloofwaardige reconstructies** (vorm, materiaal, orde van grootte), **niet** maatvast uit bouwtekeningen.

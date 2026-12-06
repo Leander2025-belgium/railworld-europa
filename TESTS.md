@@ -17,7 +17,7 @@ De 81 tests uit 5.0 slagen allemaal nog. Nieuw in `tests/v6.test.mjs`:
 | Test | Resultaat |
 |---|---|
 | `keyboard.cjs`: pijltjesbediening met **echte toetsaanslagen** bij **alle 60 treintypes** (56 elektrisch, 3 diesel, 1 stoom, waarvan 3 RhB-smalspoor op de Albulabahn) | **60/60 geslaagd**, geen JS-fouten |
-| `cabs.cjs`: ICE 3-, TGV Duplex- en M7-cabine op de voorruit van het GLB-model, M7-interieur (2 dekken, > 40 zitplaatsen) | 3/3 geslaagd |
+| `cabs.cjs`: ICE 3-, TGV Duplex- en M7-cabine op de voorruit van het GLB-model, M7-interieur (2 dekken, > 40 zitplaatsen) | 3/3 geslaagd; M7 opnieuw gedraaid op 6 december na de correctie van de dekhoogtes (96 zitplaatsen, dekken op 0,78 en 2,63 m) |
 | `megastations.cjs`: Liège-Guillemins, Frankfurt (Main) Hbf, Oostende | 3/3 geslaagd |
 | `seamless.cjs`: reis Oostende – Keulen, vertrek Anderlecht, met automatische piloot over de overgang Brussel-Zuid | **zie hieronder** |
 
@@ -32,6 +32,9 @@ De 81 tests uit 5.0 slagen allemaal nog. Nieuw in `tests/v6.test.mjs`:
 De test houdt elke toets ingedrukt tot het effect zichtbaar is (maximaal 10 s), omdat SwiftShader soms minder dan 1 beeld per seconde haalt. Tijdens de test bleek de besturing in het spel de begrensde simulatiestap te gebruiken, waardoor toetsen bij een lage framerate traag reageerden. Dat is opgelost: de bediening volgt nu de echte tijd.
 
 **`seamless.cjs` – gedeeltelijk:** de trein reed zonder herladen over de routegrens (zelfde pagina en spelinstantie, grootste sprong 315 m per 3 s, wereld rond de trein geladen, geen JS-fouten). Binnen de tijdslimiet van 25 minuten kwam hij met SwiftShader echter maar **712 m voorbij de grens**, niet de vereiste 1,2 km. De test geeft daarom `ok: false`. Op echte hardware is deze afstand niet gemeten.
+
+### v5/v6-vergelijking
+12 echte paren in `docs/screenshots-6.0/` (zie `LEESMIJ.md` daar). Eén standpunt is mislukt (Frankfurt, kopzijde) en weggelaten. Twee paren tonen weinig verschil.
 
 ### Niet getest in 6.0
 * Windows en macOS op echte toestellen (de toetsbindingen gebruiken `KeyboardEvent.code`, dat op beide gelijk is).
