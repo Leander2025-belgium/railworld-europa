@@ -1,5 +1,6 @@
 // Gebruikersinterface: hoofdmenu (met live 3D-trein), nieuwe rit, treinencollectie, wereldkaart, carrière,
 // instellingen, HUD, smartphone, dialogen, laadscherm en diagnose.
+import { mountKeyBar, updateKeyBar, keySettingsHtml, wireKeySettings, allBoundKeys } from './keyControls.js';
 import { compat } from '../core/compat.js';
 import { aspectLabel } from '../signalling/protection.js';
 import * as THREE from 'three';
@@ -156,7 +157,9 @@ export class UI {
       <label class="chk"><input id="xVoice" type="checkbox" ${S.voice ? 'checked' : ''}> ${t('set.voice')}</label><label class="chk"><input id="xSubs" type="checkbox" ${S.subtitles ? 'checked' : ''}> ${t('set.subs')}</label>
       <label class="chk"><input id="xAuto" type="checkbox" ${S.autoSave ? 'checked' : ''}> ${t('set.autosave')}</label><label class="chk"><input id="xDiag" type="checkbox" ${S.showDiag ? 'checked' : ''}> ${t('set.diag')}</label>
       <label>${t('set.sens')}<input id="xSens" type="range" min="0.3" max="2.5" step="0.1" value="${S.sensitivity}"></label><label class="chk"><input id="xInv" type="checkbox" ${S.invertY ? 'checked' : ''}> ${t('set.invert')}</label>
+      ${keySettingsHtml()}
       <h4>${t('set.saves')}</h4><div id="slots"></div>`;
+    wireKeySettings($('#settingsBody'));
     $('#xProf').onchange = e => { $('#xCustom').hidden = e.target.value !== 'custom'; };
     const slots = $('#slots'); for (const s of this.app.saves.list()) { const row = h('div', { class: 'slot' }, `<span>${s.id === 'auto' ? t('save.auto') : t('save.slot') + ' ' + s.id}: ${s.meta ? new Date(s.meta.time).toLocaleString() + ' · ' + (s.meta.train || s.meta.mode) : '—'}</span>`); if (s.meta) { const b = h('button', {}, t('save.load')); b.onclick = () => this.app.loadSave(s.id); const d = h('button', {}, '🗑'); d.onclick = () => { this.app.saves.remove(s.id); this.settingsScreen(); }; row.append(b, d); } slots.appendChild(row); }
     $('#btnSettingsSave').onclick = async () => { S.lang = $('#xLang').value; S.profile = $('#xProf').value; if (S.profile === 'custom') S.custom = { ...PROFILES.high, view: +$('#cView').value, ahead: +$('#cView').value, shadows: +$('#cSh').value, trees: +$('#cTrees').value, grass: +$('#cGrass').value, pixelRatio: +$('#cPx').value, bloom: $('#cBloom').checked, gtao: $('#cAo').checked };
@@ -167,7 +170,7 @@ export class UI {
   loading(p, txt) { this.show('loading'); $('#loadBar').style.width = Math.round(p * 100) + '%'; $('#loadTxt').textContent = txt || ''; if (!this.tipT || Date.now() - this.tipT > 5000) { this.tipT = Date.now(); const n = Math.floor(Math.random() * 8) + 1; $('#loadTip').textContent = t('tip.' + n); } }
   // ---------------- HUD ----------------
   hudStart(game) {
-    this.show('hud'); this.g = game; const drv = game.mode === 'driver'; $('#hudDriver').hidden = !drv; $('#hudWalk').hidden = drv || game.mode === 'dispatcher'; $('#dispatch').hidden = game.mode !== 'dispatcher';
+    this.show('hud'); this.g = game; const drv = game.mode === 'driver'; if (drv) { mountKeyBar($('#hud') || document.body, game.input); game.input.block = allBoundKeys(); } else if (game.input) game.input.block = null; $('#hudDriver').hidden = !drv; $('#hudWalk').hidden = drv || game.mode === 'dispatcher'; $('#dispatch').hidden = game.mode !== 'dispatcher';
     $('#touch').hidden = !('ontouchstart' in window);
     this.buildTouch(game); this.hudT = 0; $('#btnTransfer').hidden = true; $('#btnTransfer').onclick = () => this.transferMenu();
     clearInterval(this.xferIv); this.xferIv = setInterval(() => { if (this.g !== game || !game.running) return; this.transferOptions().then(o => { const b = $('#btnTransfer'); b.hidden = !o.length; b.textContent = '🔁 ' + t('xfer.title') + (o.length ? ' (' + o.length + ')' : ''); }).catch(() => { }); }, 1000); // overstapknop bij stilstand op een overstapstation
@@ -175,7 +178,7 @@ export class UI {
   buildTouch(game) {
     const T = $('#touch'); T.innerHTML = ''; const I = game.input; const drv = game.mode === 'driver';
     const btn = (lbl, code, hold) => { const b = h('button', {}, lbl); if (hold) { b.addEventListener('pointerdown', e => { e.preventDefault(); I.setVirtual(code, true); }); for (const ev of ['pointerup', 'pointerleave', 'pointercancel']) b.addEventListener(ev, () => I.setVirtual(code, false)); } else b.addEventListener('pointerdown', e => { e.preventDefault(); I.setVirtual(code, true); setTimeout(() => I.setVirtual(code, false), 60); }); T.appendChild(b); };
-    if (drv) { btn('▲', 'KeyW', 1); btn('▼', 'KeyS', 1); btn('Rem+', 'KeyD', 1); btn('Rem−', 'KeyA', 1); btn('⛔', 'Space'); btn('🚪', 'KeyT'); btn('📯', 'KeyH'); btn('PZB', 'KeyQ'); btn('Frei', 'KeyR'); btn('SIFA', 'KeyF'); btn('AFB', 'KeyK'); btn('🎥', 'KeyC'); btn('⏩', 'KeyZ'); btn('☰', 'Escape'); }
+    if (drv) { btn('▲', 'VK_tracUp', 1); btn('▼', 'VK_tracDn', 1); btn('Rem+', 'VK_brakeUp', 1); btn('Rem−', 'VK_brakeDn', 1); btn('⛔', 'VK_emergency'); btn('🚪', 'KeyT'); btn('📯', 'KeyH'); btn('PZB', 'KeyQ'); btn('Frei', 'KeyR'); btn('SIFA', 'KeyF'); btn('AFB', 'KeyK'); btn('🎥', 'KeyC'); btn('⏩', 'KeyZ'); btn('☰', 'Escape'); }
     else { const stick = h('div', { class: 'stick' }, '<i></i>'); T.appendChild(stick); let o = null; stick.addEventListener('pointerdown', e => { o = { x: e.clientX, y: e.clientY }; stick.setPointerCapture(e.pointerId); }); stick.addEventListener('pointermove', e => { if (!o) return; game.touchMove = { x: clamp((e.clientX - o.x) / 50, -1, 1), y: clamp(-(e.clientY - o.y) / 50, -1, 1) }; }); stick.addEventListener('pointerup', () => { o = null; game.touchMove = null; }); btn('E', 'KeyE'); btn('📱', 'KeyN'); btn('🎥', 'KeyC'); btn('☰', 'Escape'); if (game.mode === 'conductor') { btn('🚪', 'KeyT'); btn('✅', 'KeyG'); btn('🔊', 'KeyJ'); } }
   }
   hudFrame(dt) {
@@ -183,7 +186,7 @@ export class UI {
     $('#clock').textContent = fmtTime(g.time) + (g.timeScale > 1 ? '  ⏩x' + g.timeScale : '') + (g.paused ? '  ⏸' : '');
     const show = settings.hud !== 'off'; $('#hudDriver').classList.toggle('minimal', settings.hud === 'minimal'); const hm = settings.hudMode || 'realistic'; for (const k of ['beginner', 'realistic', 'expert']) $('#hudDriver').classList.toggle('m-' + k, hm === k); this.hudDrag(); $('#hudTop').hidden = !show && g.mode === 'driver';
     if (g.mode === 'driver' && g.hud) {
-      const H = g.hud; $('#hudDriver').hidden = !show || g.camMode === 'photo';
+      const H = g.hud; $('#hudDriver').hidden = !show || g.camMode === 'photo'; if (g.mode === 'driver') { if (g.input) g.input.block = allBoundKeys(); updateKeyBar({ visible: g.camMode !== 'photo', held: g.keyHeld || {}, trac: g.ctlPct?.trac || 0, brake: g.ctlPct?.brake || 0 }); }
       $('#hSpeed').textContent = Math.round(H.v); $('#hLim').textContent = Math.round(H.limit); $('#hLim').classList.toggle('over', H.v > H.limit + 3);
       $('#hNext').textContent = H.nextLim ? `${H.nextLim.v} · ${fmtDist(H.nextLim.dist)}` : '—';
       const s = H.sig; $('#hSig').innerHTML = s ? `<span class="asp ${s.aspect}"></span>${aspectLabel(s.aspect, g.country || 'DE', s.speed)} · ${fmtDist(s.dist)}` : '—';

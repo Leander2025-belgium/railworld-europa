@@ -12,7 +12,7 @@ import { mat, colorMat, emissiveMat } from '../rendering/materials.js';
 
 const PH = 0.76;
 export const LANDMARKS = {
-  'liege-guillemins': { canopy: 'hall', terminus: false, reach: 130, lat: 95, build: buildGuillemins },
+  'liege-guillemins': { canopy: 'hall', terminus: false, noBuilding: true, reach: 130, lat: 95, build: buildGuillemins },
   'frankfurt-main-hbf': { canopy: 'hall', terminus: true, reach: 120, lat: 110, build: buildFrankfurt },
   'oostende': { canopy: 'modern', terminus: true, reach: 70, lat: 80, build: buildOostende }
 };

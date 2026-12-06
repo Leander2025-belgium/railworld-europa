@@ -3,7 +3,7 @@ export class Input {
   constructor(canvas) {
     this.keys = new Set(); this.pressed = new Set(); this.canvas = canvas; this.look = { dx: 0, dy: 0 }; this.wheel = 0; this.mouse = { x: 0, y: 0, down: false, button: 0, clicked: false, dragging: false };
     this.touchMove = { x: 0, y: 0 }; this.touchActive = false; this.pad = null; this.padPrev = []; this.virtual = new Set();
-    addEventListener('keydown', e => { if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT' || e.target.tagName === 'TEXTAREA')) return; if (!this.keys.has(e.code)) this.pressed.add(e.code); this.keys.add(e.code); if (['Space', 'ArrowUp', 'ArrowDown', 'F1', 'F3', 'F5', 'F9', 'Tab'].includes(e.code)) e.preventDefault(); });
+    addEventListener('keydown', e => { if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT' || e.target.tagName === 'TEXTAREA')) return; if (!this.keys.has(e.code)) this.pressed.add(e.code); this.keys.add(e.code); if (['Space', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'PageUp', 'PageDown', 'F1', 'F3', 'F5', 'F9', 'Tab'].includes(e.code) || (this.block && this.block.has(e.code) && !e.metaKey && !e.ctrlKey)) e.preventDefault(); /* geen scrollen tijdens het rijden (ook voor eigen bindingen) */ });
     addEventListener('keyup', e => this.keys.delete(e.code));
     addEventListener('blur', () => this.keys.clear());
     canvas.addEventListener('pointerdown', e => { this.mouse.down = true; this.mouse.button = e.button; this.mouse.sx = e.clientX; this.mouse.sy = e.clientY; this.mouse.x = e.clientX; this.mouse.y = e.clientY; this.mouse.dragging = false; this.onDown && this.onDown(e); canvas.setPointerCapture?.(e.pointerId); });

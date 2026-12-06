@@ -1,4 +1,5 @@
 // Machinistenmodus.
+import { KEY_ACTIONS, keysFor, virtualCode } from '../ui/keyControls.js';
 import * as THREE from 'three';
 import { Cab } from '../trains/cab.js';
 import { PZB, LZB, SIFA, NationalATP, atpFor } from '../signalling/protection.js';
@@ -122,15 +123,24 @@ export function installDriver(game) {
   // ---- per frame invoer ----
   game.modeFrame = (dt) => {
     ensureCab(); const I = game.input, ph = sim.phys;
-    const rate = dt * (I.down('ShiftLeft') ? 1.2 : 0.55); let any = false;
+    const nowMs = performance.now(), rdt = Math.min(0.25, Math.max(0, (nowMs - (game._ctlT || nowMs)) / 1000)); game._ctlT = nowMs; /* echte tijd: geleidelijk, ook bij lage fps */
+    const rate = rdt * (I.down('ShiftLeft') ? 1.2 : 0.55); let any = false;
     const hold = (codes) => codes.some(c => I.down(c));
-    if (loco || spec.traction === 'steam') { if (hold(['KeyW', 'ArrowUp'])) { act.traction(rate); any = true; } if (hold(['KeyS', 'ArrowDown'])) { act.traction(-rate); any = true; } }
-    else { if (hold(['KeyW', 'ArrowUp'])) { const before = D.master; act.master(rate); if (before < 0 && D.master >= 0 && !I.hit('KeyW')) D.master = 0; any = true; } if (hold(['KeyS', 'ArrowDown'])) { const before = D.master; act.master(-rate); if (before > 0 && D.master <= 0) D.master = 0; any = true; } }
-    if (hold(['KeyD'])) { act.brake(rate); any = true; } if (hold(['KeyA'])) { act.brake(-rate); any = true; }
+    // 6.0: aanpasbare bindingen (standaard ↑ tractie+, ↓ rem+, → tractie−, ← rem−, spatie noodrem; WASD als tweede binding) + klikbare toetsenbalk.
+    // Niet in vrije/fotocamera: daar sturen de pijltjes de camera.
+    const camFree = game.camMode === 'free' || game.camMode === 'photo'; const held = {};
+    for (const a of KEY_ACTIONS) held[a] = I.down(virtualCode(a)) || (!camFree && hold(keysFor(a)));
+    const hitA = (a) => I.hit(virtualCode(a)) || (!camFree && keysFor(a).some(c => I.hit(c)));
+    if (loco || spec.traction === 'steam') { if (held.tracUp) { act.traction(rate); any = true; } if (held.tracDn) { act.traction(-rate); any = true; } }
+    else { if (held.tracUp) { const before = D.master; act.master(rate); if (before < 0 && D.master >= 0 && !hitA('tracUp')) D.master = 0; any = true; } if (held.tracDn && D.master > 0) { D.master = Math.max(0, D.master - rate); any = true; } }
+    if (held.brakeUp) { act.brake(rate); any = true; }
+    if (held.brakeDn) { act.brake(-rate); if (!loco && D.master < 0) D.master = Math.min(0, D.master + rate); any = true; }
+    if (hitA('emergency')) { game.driverAction('emergency'); any = true; }
+    game.keyHeld = held; game.ctlPct = loco || spec.traction === 'steam' ? { trac: D.traction, brake: Math.max(D.brake, (D.ed || 0) * 0.7, D.emergencyLever || sim.phys.ctl.emergency || emergencyLatch ? 1 : 0) } : { trac: Math.max(0, D.master), brake: Math.max(D.brake, -Math.min(0, D.master), D.emergencyLever || sim.phys.ctl.emergency || emergencyLatch ? 1 : 0) };
     if (spec.traction === 'steam') { if (hold(['BracketRight'])) { act.cutoff(rate); any = true; } if (hold(['BracketLeft'])) { act.cutoff(-rate); any = true; } }
     if (I.axes) { const ly = -I.axes.ly; if (Math.abs(ly) > 0) { if (loco) act.traction(ly * rate * 1.5); else act.master(ly * rate * 1.5); any = true; } if (I.axes.lt > 0.1) { act.brake(I.axes.lt * rate); any = true; } if (I.axes.rt > 0.1) { act.brake(-I.axes.rt * rate); any = true; } }
-    const map = { KeyQ: 'pzbWachsam', KeyR: 'pzbFrei', KeyF: 'sifa', Space: 'emergency', KeyH: 'horn', KeyV: 'reverser', KeyP: 'panto', KeyO: 'mainSwitch', KeyL: 'lights', KeyI: 'wipers', KeyK: 'afb', PageUp: 'afbUp', PageDown: 'afbDown', NumpadAdd: 'afbUp', NumpadSubtract: 'afbDown', KeyX: null, KeyJ: 'injector', KeyG: 'firing', KeyU: 'autoFireman', KeyB: 'pzbBefehl', Digit0: 'sanding', PadA: 'horn', PadB: 'emergency', PadY: 'pzbWachsam', PadLB: 'pzbFrei', PadRB: 'sifa' };
-    for (const [k, a] of Object.entries(map)) if (I.hit(k) && a) { game.driverAction(a); any = true; }
+    const map = { KeyQ: 'pzbWachsam', KeyR: 'pzbFrei', KeyF: 'sifa', KeyH: 'horn', KeyV: 'reverser', KeyP: 'panto', KeyO: 'mainSwitch', KeyL: 'lights', KeyI: 'wipers', KeyK: 'afb', PageUp: 'afbUp', PageDown: 'afbDown', NumpadAdd: 'afbUp', NumpadSubtract: 'afbDown', KeyX: null, KeyJ: 'injector', KeyG: 'firing', KeyU: 'autoFireman', KeyB: 'pzbBefehl', Digit0: 'sanding', PadA: 'horn', PadB: 'emergency', PadY: 'pzbWachsam', PadLB: 'pzbFrei', PadRB: 'sifa' };
+    for (const [k, a] of Object.entries(map)) if (I.hit(k) && a) { if (KEY_ACTIONS.some(x => keysFor(x).includes(k))) continue; /* toets is aan een rijfunctie gebonden */ game.driverAction(a); any = true; }
     if (I.hit('KeyX')) { D.master = 0; D.traction = 0; any = true; }
     if (I.hit('KeyT') || I.hit('PadX')) { if (sim.doorTarget > 0) doorsClose(); else doorsOpen(); any = true; }
     if (I.hit('BracketLeft') && spec.traction !== 'steam') game.driverAction('doorL'); if (I.hit('BracketRight') && spec.traction !== 'steam') game.driverAction('doorR');
