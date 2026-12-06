@@ -34,7 +34,7 @@ export function mountKeyBar(parent, input) {
 }
 export function refreshKeyBar() { const bar = document.getElementById('keyBar'); if (!bar) return; for (const b of bar.querySelectorAll('.kbKey')) b.querySelector('kbd').textContent = keyName(keysFor(b.dataset.act)[0]); }
 export function updateKeyBar(state) { // state = { trac 0..1, brake 0..1, held: {action: bool}, visible }
-  const bar = document.getElementById('keyBar'); if (!bar) return; bar.hidden = !state.visible; if (!state.visible) return;
+  const bar = document.getElementById('keyBar'); if (!bar) return; bar.hidden = !state.visible; document.body.classList.toggle('kbOn', !!state.visible); if (!state.visible) return;
   for (const b of bar.querySelectorAll('.kbKey')) b.classList.toggle('on', !!state.held[b.dataset.act]);
   const tp = Math.round(state.trac * 100), bp = Math.round(state.brake * 100);
   document.getElementById('kbTrac').textContent = tp + '%'; document.getElementById('kbBrake').textContent = bp + '%';
