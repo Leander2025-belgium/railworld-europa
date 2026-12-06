@@ -1,16 +1,16 @@
 // E2E (6.0): pijltjesbediening bij ALLE treintypes, met echte toetsaanslagen (Playwright keyboard) in de draaiende game.
 // Per trein: ↑ verhoogt tractie, → verlaagt tractie, ↓ verhoogt rem, ← verlaagt rem, W werkt nog (WASD), spatie = noodrem;
 // de toetsenbalk licht op, toont percentages en is klikbaar; de pagina scrolt niet; geen JS-fouten.
-// Gebruik: node tests/e2e/keyboard.cjs <uitmap> [max-aantal-treinen]
+// Gebruik: node tests/e2e/keyboard.cjs <uitmap> [max-aantal-treinen] [vanaf-index]
 const { chromium } = require('playwright'); const { serve, BASE } = require('./serve.cjs'); const path = require('path'); const fs = require('fs');
 (async () => {
-  const OUT = process.argv[2] || '.', MAX = +(process.argv[3] || 999);
+  const OUT = process.argv[2] || '.', MAX = +(process.argv[3] || 999), OFF = +(process.argv[4] || 0); const JF = path.join(OUT, `keyboard${OFF ? '_' + OFF : ''}.json`);
   const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
   const ctx = await b.newContext({ viewport: { width: 800, height: 480 } }); await serve(ctx);
   await ctx.addInitScript(() => localStorage.setItem('tsd2.settings', JSON.stringify({ profile: 'low', lang: 'nl', voice: false, sandbox: true })));
   const p = await ctx.newPage(); const errs = []; p.on('pageerror', e => errs.push(e.message)); p.on('console', m => { if (m.type() === 'error') errs.push(m.text()); });
   await p.goto(BASE + 'index.html'); await p.waitForFunction(() => window.__app && window.__app.data, null, { timeout: 60000 });
-  const trains = (await p.evaluate(() => (window.__app.data.trains.trains || window.__app.data.trains).map(t => ({ id: t.id, narrow: !!t.narrow, traction: t.traction })))).slice(0, MAX);
+  const trains = (await p.evaluate(() => (window.__app.data.trains.trains || window.__app.data.trains).map(t => ({ id: t.id, narrow: !!t.narrow, traction: t.traction })))).slice(OFF, OFF + MAX);
   const res = []; let shot = 0;
   const pct = () => p.evaluate(() => ({ ...(window.__game.ctlPct || { trac: 0, brake: 0 }), scroll: scrollY + document.documentElement.scrollTop }));
   // houdt een echte toets ingedrukt tot het effect zichtbaar is (SwiftShader haalt soms <1 fps), max 10 s; verzamelt oplichtende toetsen
@@ -41,9 +41,9 @@ const { chromium } = require('playwright'); const { serve, BASE } = require('./s
         r.upLit.includes('tracUp') && r.downLit.includes('brakeUp') && bar.visible && Math.max(p1.scroll, p3.scroll, p7.scroll) === 0;
       if (shot < 2) { await p.keyboard.down('ArrowUp'); await p.waitForTimeout(300); await p.screenshot({ path: path.join(OUT, `keys_${tr.id}.png`), timeout: 240000 }); await p.keyboard.up('ArrowUp'); shot++; }
     } catch (e) { r.pass = false; r.error = e.message.split('\n')[0]; }
-    r.errors = errs.splice(0); if (r.errors.length) r.pass = false; res.push(r);
+    r.errors = errs.splice(0); if (r.errors.length) r.pass = false; res.push(r); fs.writeFileSync(JF, JSON.stringify(res, null, 1));
     console.error(JSON.stringify({ train: r.train, pass: r.pass, t: r.p1 && [r.p0.trac, r.p1.trac, r.p2.trac].map(x => +x.toFixed(2)), b: r.p3 && [r.p2.brake, r.p3.brake, r.p4.brake, r.p7.brake].map(x => +x.toFixed(2)), err: r.error || r.errors[0] }));
   }
-  const ok = res.every(r => r.pass); fs.writeFileSync(path.join(OUT, 'keyboard.json'), JSON.stringify(res, null, 1));
+  const ok = res.every(r => r.pass); 
   console.log(JSON.stringify({ ok, trains: res.length, passed: res.filter(r => r.pass).length, failed: res.filter(r => !r.pass).map(r => r.train) })); await b.close(); process.exit(ok ? 0 : 1);
 })();

@@ -72,6 +72,20 @@
 | Alle 53 treinen op alle routes kiesbaar (waarschuwing bij andere spoorwijdte) | ✅ | `src/ui/ui.js` |
 | WebGPU, TAA, volumetrische wolken, gescande PBR-texturen | ❌ | zie `LIMITATIONS.md` |
 
+## Nieuw in 6.0
+* **Doorlopende reizen**: 7 reizen over meerdere routes in één wereld, zonder laadscherm (`src/world/continental.js`).
+* **Eigen GLB-treinen**: ICE 3, TGV Duplex en NMBS M7 (9 modellen, CC0, 3 LOD-niveaus, draaiende wielstellen, schuifdeuren).
+* **Drie cabines op de echte voorruit** (ICE 3, TGV Duplex, M7) en een **nieuw M7-dubbeldeksinterieur**.
+* **Drie megastations**: Liège-Guillemins, Frankfurt (Main) Hbf, Oostende (reconstructies).
+* **Nationale seinregels**: dodemansinrichting, seinvorm en seinbeeldnamen per land.
+* **3 nieuwe routes**: Innsbruck – Brenner, Gouvy – Luik, Frankfurt – Mannheim.
+* **Pijltjesbediening voor alle treintypes**:
+  - ↑ tractie+, ↓ rem+, → tractie−, ← rem−, spatie noodrem;
+  - WASD blijft als alternatief;
+  - een permanente, klikbare toetsenbalk met tractie- en rempercentage;
+  - aanpasbare bindingen in de instellingen.
+* **Camera** wordt niet meer door perronoverkappingen geblokkeerd.
+
 ## Nieuw in 5.0
 | Onderdeel | Status | Waar |
 |---|---|---|

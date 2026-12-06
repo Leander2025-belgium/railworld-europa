@@ -1,6 +1,17 @@
-# RailWorld Europe 5.0
+# RailWorld Europe 6.0 – Continental Reality
 
-Spoorwegsimulator in de browser (Three.js, geen build-stap), met spoorgeometrie uit **OpenStreetMap** (via Overture Maps) en **echte hoogtedata** (AWS Terrain Tiles / Terrarium). Versie 5.0 ("Next Generation Reality", eerste fase) voegt een assetpipeline met 38 licentiegecontroleerde 3D-modellen, 7 nieuwe treintypes, twee nieuwe cabines (TGV en NMBS M7), stationsgebouwen en -pleinen, 11 nieuwe routes (o.a. Paris Nord – Lille-Europe), doorreizen zonder menu en drie nieuwe grafische profielen toe. Versie 4.0 voegde echt landgebruik, echte gebouwvoetafdrukken, wegen en water uit OSM toe, plus een nieuwe vegetatie-engine, een nieuwe stuurcabine en nationale spoorinfrastructuur (zie `CHANGELOG.md`; wat ontbreekt staat in `LIMITATIONS.md`). Opvolger van *Treinsimulator Deutschland 2.0*. Alle v2-modi blijven bestaan: machinist, reiziger, conducteur, treindienstleider, carrière, tutorial en collectie.
+Spoorwegsimulator in de browser (Three.js, geen build-stap), met spoorgeometrie uit **OpenStreetMap** (via Overture Maps) en **echte hoogtedata** (AWS Terrain Tiles / Terrarium).
+
+**Nieuw in 6.0** (details in `CHANGELOG.md`, wat ontbreekt in `LIMITATIONS.md`):
+- een continentale wereldlaag: 7 doorlopende reizen over meerdere routes zonder laadscherm (o.a. Oostende → Frankfurt, 524,7 km);
+- drie eigen, gedetailleerde GLB-treinmodellen (ICE 3, TGV Duplex, NMBS M7) met LOD, draaiende wielstellen en deuren;
+- drie eigen cabines op de echte voorruit van die modellen en een nieuw M7-dubbeldeksinterieur;
+- drie individueel herbouwde grote stations (Liège-Guillemins, Frankfurt (Main) Hbf, Oostende);
+- nationale seinregels per land, 3 nieuwe routes (22 routes, 2.605 km);
+- pijltjestoetsbediening voor alle treintypes met een toetsenbalk onderaan en aanpasbare toetsen;
+- de camera wordt niet meer door perronoverkappingen geblokkeerd.
+
+Versie 5.0 ("Next Generation Reality", eerste fase) voegt een assetpipeline met 38 licentiegecontroleerde 3D-modellen, 7 nieuwe treintypes, twee nieuwe cabines (TGV en NMBS M7), stationsgebouwen en -pleinen, 11 nieuwe routes (o.a. Paris Nord – Lille-Europe), doorreizen zonder menu en drie nieuwe grafische profielen toe. Versie 4.0 voegde echt landgebruik, echte gebouwvoetafdrukken, wegen en water uit OSM toe, plus een nieuwe vegetatie-engine, een nieuwe stuurcabine en nationale spoorinfrastructuur (zie `CHANGELOG.md`; wat ontbreekt staat in `LIMITATIONS.md`). Opvolger van *Treinsimulator Deutschland 2.0*. Alle v2-modi blijven bestaan: machinist, reiziger, conducteur, treindienstleider, carrière, tutorial en collectie.
 
 ## Snel starten
 | Systeem | Opdracht |
@@ -19,7 +30,7 @@ Spoorwegsimulator in de browser (Three.js, geen build-stap), met spoorgeometrie 
 - **Control Center:** http://localhost:8080/control. Toont CPU, RAM, opslag, datagroottes, de status per land/regio en taken voor route-generatie.
 
 ## Inhoud (gemeten, niet geschat)
-**19 speelbare routes, samen 2.407,9 km** (v4: 8 routes, 1.007,8 km), gegenereerd uit het OSM-spoornet:
+**22 speelbare routes, samen 2.605,0 km** (v5: 19 routes, 2.407,9 km; v4: 8 routes, 1.007,8 km), gegenereerd uit het OSM-spoornet:
 
 | Route | Landen | km | Stations | Tunnels | Bruggen | Hoogte | Beveiliging |
 |---|---|---|---|---|---|---|---|
@@ -42,6 +53,11 @@ Spoorwegsimulator in de browser (Three.js, geen build-stap), met spoorgeometrie 
 | Brussel-Luxemburg – Namen – Ciney – Libramont – Aarlen – Luxembourg | BE→LU | 220,8 | 35 | 6 | 10 | 60 tot 487 m | TBL1+ / ETCS |
 | Rotterdam Centraal – Den Haag HS – Leiden Centraal – Schiphol – Amsterdam Centraal | NL | 84,8 | 16 | 6 | 22 | -7 tot 8 m | ATB-EG |
 | München Hbf – Weilheim – Murnau – Garmisch-Partenkirchen | DE | 105,2 | 18 | 1 | 13 | 518 tot 841 m | PZB |
+| Innsbruck – Patsch – Matrei – Steinach – Gries am Brenner (6.0) | AT | 33,6 | 7 | 11 | 4 | 572 tot 1347 m | PZB |
+| Gouvy – Vielsalm – Trois-Ponts – Aywaille – Liège-Guillemins (6.0) | BE | 78,0 | 12 | 7 | 12 | 67 tot 494 m | TBL1+ |
+| Frankfurt-Louisa – Darmstadt – Bensheim – Weinheim – Mannheim Hbf (6.0) | DE | 85,5 | 19 | 0 | 7 | 94 tot 143 m | PZB / LZB |
+
+**Doorlopende reizen (6.0):** 7 reizen die meerdere routes tot één doorlopend spoor samenvoegen, zonder laadscherm of verplaatsing van de trein: Oostende – Frankfurt (524,7 km), Oostende – Keulen (348 km), Oostende – Amsterdam (341 km), Amsterdam – Brussel (230,2 km), Oostende – Knokke (118,2 km), München – Innsbruck (162,6 km) en Hamburg – København (517,5 km). Kies ze in de routekeuze onder *Doorlopende reizen*.
 
 **Doorreizen (5.0):** op 14 overstapstations verschijnt in de HUD de knop *Overstappen*. Daarmee rijd je verder op een aansluitende route zonder via het hoofdmenu te gaan. Aaneengesloten keten: Oostende → Brussel-Zuid → (via Leuven en Luik) Keulen → Frankfurt. Frankfurt → Alpen bestaat (nog) niet; zie `LIMITATIONS.md`.
 
@@ -64,7 +80,23 @@ Spoorwegsimulator in de browser (Three.js, geen build-stap), met spoorgeometrie 
 Zie `FEATURES.md` (wat precies werkt), `LIMITATIONS.md` (wat ontbreekt) en `TESTS.md` (testresultaten).
 
 ## Bediening (machinist)
-- W/S: tractie · A/D: rem · spatie: noodrem.
+Geldt voor **alle** treintypes (motorwagens, locomotieven, stoom, smalspoor):
+
+| Toets | Functie | Alternatief |
+|---|---|---|
+| ↑ | tractie verhogen (meer gas) | W |
+| ↓ | remkracht verhogen | D |
+| → | tractie verminderen | S |
+| ← | remkracht verminderen (rem lossen) | A |
+| Spatie | noodrem | |
+
+- Zolang je een toets ingedrukt houdt, verandert de waarde geleidelijk (ongeveer 55 % per seconde, met Shift sneller). De snelheid volgt de echte tijd, dus ook bij een lage framerate.
+- **Toetsenbalk onderaan:** toont de vier pijltjestoetsen en de noodrem, met hun functie, het actuele tractie- en rempercentage. Een toets licht op zolang hij ingedrukt is. Je kunt de toetsen ook met de muis (of vinger) ingedrukt houden.
+- **Aanpassen:** Instellingen → *Rijbediening (toetsen)*. Per functie twee toetsen. Klik en druk een nieuwe toets (Escape annuleert). Een toets hoort altijd bij één functie. *Standaard herstellen* zet alles terug.
+- De bindingen gebruiken de fysieke toetspositie (`KeyboardEvent.code`). Dat werkt gelijk op Windows en macOS en op AZERTY-, QWERTY- en QWERTZ-toetsenborden. Met Ctrl of Cmd ingedrukt blijven de sneltoetsen van de browser werken.
+- De pagina scrolt niet tijdens het rijden: pijltjes, spatie, PageUp/PageDown en alle gebonden toetsen worden afgevangen.
+- **Geen conflicten:** in de vrije camera en de fotomodus sturen de pijltjes en WASD de camera, niet de trein (de muisknoppen op de balk werken wel). In reizigers- en conducteursmodus is de balk verborgen. Een toets die je aan een rijfunctie koppelt, voert niet ook nog een andere sneltoets uit.
+- PZB, SIFA, LZB, TBL1+, ATB, TVM/KVB, ETCS en de andere beveiligingssystemen werken ongewijzigd: elke bediening telt als activiteit voor de dodemansinrichting, en een gedwongen remming kan niet met ← worden opgeheven.
 - Q: bevestigen. Afhankelijk van het land is dat PZB Wachsam, TBL1+-bevestiging of de ATB-bel.
 - R: vrijgeven · F: SIFA · T: deuren · C: camera · N: smartphone · Esc: menu.
 
@@ -104,7 +136,10 @@ Het script controleert per asset de licentie aan de bron (alleen CC0, CC-BY 4.0 
 Batterijbesparing (FPS-limiet 30, minder assets) · Zeer laag (geen assets) · Low · Medium · High · Ultra · Cinematic · Fotorealistisch (grotere zichtafstand) · Custom.
 
 ## Tests
-- `npm test`: 81 Node-tests (o.a. compatibiliteit, alle 60 treinen zonder NaN, assetmanifest + SHA-256 + licenties, overstapgraaf, nieuwe routes, profielen, en de v3/v4-tests voor fysica, beveiliging, interlocking, dienstregeling, routes, netwerkgraaf, server, landgebruik/OSM, boomsoorten, nationale ATP en weer).
+- `npm test`: 94 Node-tests (v6-tests in `tests/v6.test.mjs`) (o.a. compatibiliteit, alle 60 treinen zonder NaN, assetmanifest + SHA-256 + licenties, overstapgraaf, nieuwe routes, profielen, en de v3/v4-tests voor fysica, beveiliging, interlocking, dienstregeling, routes, netwerkgraaf, server, landgebruik/OSM, boomsoorten, nationale ATP en weer).
+- `node tests/e2e/keyboard.cjs <uitmap> [aantal] [vanaf]`: pijltjesbediening met echte toetsaanslagen bij elk treintype.
+- `node tests/e2e/cabs.cjs`, `megastations.cjs`, `glbtrains.cjs`, `seamless.cjs`: de 6.0-cabines, stations, GLB-treinen en doorlopende reizen.
+- `SET=v6 node tests/e2e/compare_versions.cjs <spelmap> <uitmap> <label>`: de v5/v6-opnames (`docs/screenshots-6.0/`).
 - `node tests/e2e/compare_versions.cjs <spelmap> <uitmap> <label>`: maakt de 20 v4/v5-opnames vanuit identieke standpunten (`docs/screenshots-5.0/`).
 - `node tests/e2e/transfer.cjs`: doorreizen Oostende → Brussel-Zuid → Keulen zonder menu.
 - `sh tests/e2e/compare.sh <map>`: maakt de 12 voor/na-opnames vanuit vaste camerastandpunten (`docs/screenshots/v3` en `docs/screenshots/v4`).

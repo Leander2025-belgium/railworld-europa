@@ -1,5 +1,75 @@
 # Changelog
 
+## 6.0.0 – RailWorld Europe 6.0 "Continental Reality"
+Uitbreiding van 5.0, niets is verwijderd. Wat niet of maar gedeeltelijk gehaald is, staat in `LIMITATIONS.md`.
+
+### Camera (A)
+* Oorzaak van de 5.0-regressie gevonden: de zijcamera hing 0,6 m boven het overkappingsdak van het naburige perron.
+* Nu wordt een straal van doel naar camera getrokken. De camera zakt eerst onder de dakrand en wordt pas daarna ingekort. Dunne palen en kolommen tellen niet als obstakel. Geldt voor de zij-, achtervolg- en cinematische camera.
+
+### Continentale wereldlaag (B)
+* `src/world/continental.js` stelt meerdere routes samen tot één doorlopend spoor in één gemeenschappelijk coördinatenstelsel.
+  - Hoogtedata, landgebruik en OSM-objecten van de bronroutes worden tijdens het spelen affien herprojecteerd, niet gekopieerd.
+  - Een eigendomsraster bepaalt per plek welke bronroute geldt.
+* **7 doorlopende reizen** (`data/routes/journeys.json`, gemaakt door `tools/routegen/journeys.mjs`): Oostende – Frankfurt (524,7 km), Oostende – Keulen (348), Oostende – Amsterdam (341), Amsterdam – Brussel (230,2), Oostende – Knokke (118,2), München – Innsbruck (162,6) en Hamburg – København (517,5).
+  - Elke overgang is gecontroleerd: geen sprong, geen knik, geen kopmaken. De standaardtrein moet op elk segment toegelaten zijn.
+  - Onderzochte maar geweigerde koppelingen (o.a. Innsbruck – Brenner wegens kopmaken) staan met reden in `journeys.mjs`.
+
+### Nationale seinlogica (C)
+* Per land eigen dodemansinrichting, seinvorm, seinbeeldnamen en balises: SIFA (DE) en VACMA (FR, remt pas na 60 s) als dodemansinrichting; seinvormen ÖBB-lichtsein (AT), Signal L (CH), SNCF-cible (FR), NMBS (BE), ProRail (NL) en Banedanmark (DK).
+* Ks-seinen, Zs3 en SIFA verschijnen niet meer buiten Duitsland.
+
+### Treinmodellen (D)
+* `tools/trainmodels`: eigen procedurele modelpipeline.
+  - geloft koetsprofiel, conforme vlakken, supersampled livrei;
+  - eigen GLB-schrijver met `KHR_mesh_quantization`.
+* **9 eigen GLB-modellen** in `assets/trains/` (ICE 3, TGV Duplex, NMBS M7: kop-, tussen- en stuurrijtuigen). Licentie CC0-1.0; manifest met SHA-256.
+  - Drie LOD-niveaus, bijvoorbeeld 120.560 / 26.080 / 4.360 driehoeken voor het ICE 3-eindrijtuig.
+  - Draaiende wielstellen en schuifdeuren.
+  - Geen merknamen of logo's.
+
+### Cabines en interieur (E/F)
+* De cabine volgt de schuine voorruit van het GLB-model (`cabEye`). Elk type heeft een eigen inrichting:
+  - **ICE 3:** omsluitende lessenaar, treinbusscherm en glazen scheidingswand.
+  - **TGV Duplex:** analoge klokken, ampèremeter en VACMA-pedaal.
+  - **NMBS M7:** ETCS-DMI met softkeys en een gele combihendel.
+* **Nieuw M7-dubbeldeksinterieur**: drie niveaus, trappen, 2+2- en 2+1-zitplaatsen. De dekhoogtes zijn afgestemd op de ramen en het dak van het model.
+
+### Megastations (G)
+* `src/stations/landmarks.js`: drie individueel herbouwde stations. Het zijn **geloofwaardige reconstructies**, niet maatvast.
+  - **Liège-Guillemins:** wit stalen en glazen gewelf over alle sporen, met lange luifels.
+  - **Frankfurt (Main) Hbf:** kopstation met parallelle tongewelfhallen en een zandstenen kopgebouw.
+  - **Oostende:** kopstation met een stenen stationsgebouw: middenpaviljoen met leien dak en lantaarn, en hoekpaviljoens.
+* OSM-gebouwen in de zone van deze stations worden onderdrukt, zodat ze niet dubbel staan.
+
+### Netwerk (H)
+* 3 nieuwe routes uit de echte spoorweggraaf, DEM en OSM-landgebruik:
+  - **Innsbruck – Brenner:** 33,6 km, 572 tot 1347 m, 11 tunnels.
+  - **Gouvy – Liège-Guillemins:** lijn 42/43 door de Ardennen, 78 km.
+  - **Frankfurt-Louisa – Mannheim:** Main-Neckar-Bahn, 85,5 km.
+* In totaal 22 routes en 2.605 km.
+* De routegenerator knipt een te lange aanloop binnen lange graafranden af op 2,2 km.
+
+### Toetsenbordbediening
+* Nieuwe bediening voor **alle** treintypes:
+  - ↑ tractie+, ↓ rem+, → tractie−, ← rem−;
+  - spatie: noodrem;
+  - WASD blijft als tweede binding.
+* Waarden veranderen geleidelijk zolang een toets ingedrukt is. De snelheid volgt de echte tijd, zodat de bediening bij een lage framerate niet traag wordt.
+* **Toetsenbalk** onderaan het scherm (`src/ui/keyControls.js`):
+  - de vier pijltjestoetsen en de noodrem, met hun functie;
+  - een toets licht op zolang hij ingedrukt is;
+  - tractie- en rempercentage met balkjes;
+  - klikbaar met muis of vinger.
+* **Aanpasbare bindingen** in Instellingen: twee per functie, één toets per functie, en een knop om de standaard te herstellen.
+* Geen scrollen tijdens het rijden. Geen conflict met de vrije camera, de fotomodus of de reizigersmodus. Cmd- en Ctrl-sneltoetsen van de browser blijven werken.
+* De noodrem (ook een gedwongen remming door PZB, LZB, SIFA of ATP) telt als 100 % rem in de weergave.
+
+### Overig
+* Versie 6.0.0.
+* Nieuwe tests: `tests/v6.test.mjs` (10) en de e2e-tests `seamless`, `glbtrains`, `trainmodels`, `cabs`, `megastations` en `keyboard`.
+* `compare_versions.cjs` met `SET=v6` en vaste standpunten.
+
 ## 5.0.0 – RailWorld Europe 5.0 "Next Generation Reality" (eerste fase)
 Gebouwd volgens de terugvalprioriteit uit de opdracht: assetpipeline, gedetailleerde treinen, unieke cabines, realistischere stations, nieuwe internationale verbindingen. Wat niet gehaald is, staat met cijfers in `LIMITATIONS.md`.
 

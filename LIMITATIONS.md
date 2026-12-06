@@ -1,4 +1,44 @@
-# Bekende beperkingen – RailWorld Europe 5.0 (eerlijk overzicht)
+# Bekende beperkingen – RailWorld Europe 6.0 (eerlijk overzicht)
+
+## 6.0 "Continental Reality"
+Wat werkt, staat in `CHANGELOG.md` en `TESTS.md`. Hieronder staat wat **niet** of **slechts gedeeltelijk** gerealiseerd is.
+
+### Continentale wereld
+* **Geen vrij doorlopende wereld.** Er zijn 7 vaste, doorlopende reizen tussen routes die al bestonden. Je kunt niet op elk punt van het Europese net afslaan of een eigen reis samenstellen.
+* Een reis bestaat alleen waar de spoorweggraaf een overgang zonder sprong, knik of kopmaken toelaat. Geweigerd, met reden in `tools/routegen/journeys.mjs`:
+  - Garmisch – Innsbruck – Brenner: kopmaken in Innsbruck;
+  - Luxemburg – Troisvierges – Gouvy – Luik: de oude geometrie van de Troisvierges-route sluit niet aan;
+  - koppelingen waar de standaardtrein niet op elk segment toegelaten is.
+* Spooraansluitingen, seinen, perrons en snelheden op de reizen blijven procedureel of benaderd, zoals op de afzonderlijke routes.
+
+### Treinen, cabines, interieur
+* **Drie** treinfamilies hebben een eigen GLB-model (ICE 3, TGV Duplex, NMBS M7, samen 9 modellen). De andere 57 treintypes blijven procedureel.
+* De modellen zijn **eigen reconstructies** op basis van publiek bekende maten en vormen (lengte, dubbeldeks, neusvorm). Het zijn geen maatvaste replica's uit fabrieksgegevens.
+* **Drie cabines** volgen de voorruit van het model. De andere treinen gebruiken de 5.0-cabine-indelingen. De instrumentindeling is geloofwaardig, maar niet knop-voor-knop nagebouwd.
+* Het M7-interieur is getest in conducteursmodus (zitplaatsen en twee dekken). Het **bovendek is na de laatste hoogtecorrectie alleen in screenshots gecontroleerd, niet door een geautomatiseerde zichtbaarheidstest**.
+
+### Megastations
+* Liège-Guillemins, Frankfurt (Main) Hbf en Oostende zijn **geloofwaardige reconstructies** (vorm, materiaal, orde van grootte), **niet** maatvast uit bouwtekeningen.
+  - Geografisch geverifieerd: de ligging (OSM-stationspunt op het echte tracé) en of het een kop- of doorgangsstation is. Het aantal perrons en sporen is procedureel bepaald.
+  - Gereconstrueerd: gewelfvorm, aantal spanten, gevelindeling en materialen.
+* Interieurs van de stationshallen (loketten, winkels) blijven generiek.
+
+### Netwerk
+* 22 routes en 2.605 km (het 5.0-doel was ≥ 3.000 km). Frankfurt – Mannheim begint in Frankfurt-Louisa, niet in Frankfurt Hbf: de verbinding in de graaf loopt door de S-Bahn-tunnel.
+* Innsbruck – Brenner stopt in Gries am Brenner, vóór de Italiaanse grens (Italië is niet geïmporteerd).
+
+### Toetsenbordbediening
+* De labels op de toetsenbalk en in de instellingen zijn **alleen in het Nederlands**. De rest van het spel blijft vijftalig.
+* De e2e-test drukt echte toetsen in via Playwright (Chromium, Linux). **Windows en macOS zijn niet op echte toestellen getest.** De ondersteuning steunt op `KeyboardEvent.code` (fysieke toetspositie), dat op beide systemen gelijk is. Met Cmd of Ctrl ingedrukt worden toetsen niet afgevangen.
+* In de vrije camera en de fotomodus sturen de toetsen de camera. Rijden kan dan alleen via de klikbare toetsenbalk of een gamepad.
+
+### Prestaties en tests
+* Er zijn nog steeds **geen gemeten FPS-cijfers**. De bouwomgeving rendert met SwiftShader (soms minder dan 1 beeld per seconde), dus metingen daar zeggen niets over echte hardware.
+* Geen tests op echte GPU's, mobiele toestellen, Safari of Firefox.
+
+---
+
+# Bekende beperkingen – RailWorld Europe 5.0
 
 De 5.0-opdracht ("Next Generation Reality", 48 secties) vraagt veel meer dan in één ontwikkelsessie te bouwen valt. Het werk volgde de opgegeven terugvalprioriteit:
 
