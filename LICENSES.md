@@ -4,7 +4,7 @@
 * **three.js r160** (`vendor/three/`): MIT-licentie, © 2010–2023 three.js authors. De licentietekst staat in `vendor/three/LICENSE`. Er worden alleen de kernbibliotheek en enkele addons (postprocessing, shaders, utils, math, environments en sinds 5.0 `loaders/GLTFLoader.js`, uit het npm-pakket three@0.160.0) gebruikt.
 
 ## Assets
-* **Eigen treinmodellen (6.0)** in `assets/trains/` (ICE 3, TGV Duplex, NMBS M7; 9 GLB-bestanden): gemaakt door de eigen pipeline `tools/trainmodels/`, **zonder externe 3D-bronnen, foto's of texturen**. Uitgegeven onder **CC0 1.0**. SHA-256 per bestand in `assets/trains/manifest.json`. Er staan **geen merknamen of logo's** op de modellen; kleurstellingen zijn neutraal benaderd. Echte typenamen (ICE, TGV, M7) worden alleen beschrijvend gebruikt.
+* **Eigen treinmodellen (6.0)** in `assets/trains/` (ICE 3, TGV Duplex, NMBS M7; 9 GLB-bestanden): gemaakt door de eigen pipeline `tools/trainmodels/`, **zonder externe 3D-bronnen, foto's of texturen**. Uitgegeven onder **CC0 1.0**. SHA-256 per bestand in `assets/trains/manifest.json`. Er staan **geen merknamen of logo's** op de modellen. Echte typenamen (ICE, TGV, M7) worden alleen beschrijvend gebruikt.
 * **Megastations (6.0)** (`src/stations/landmarks.js`): eigen procedurele code, geen externe modellen of bouwtekeningen.
 * **3D-modellen (5.0)**:
   - Treinen, gebouwen, stations, bomen en spoorinfrastructuur blijven procedureel gegenereerd door de eigen broncode.
