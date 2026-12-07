@@ -1,2 +1,3 @@
 tools/assets/node_modules/
 tools/assets/cache/
+__pycache__/
