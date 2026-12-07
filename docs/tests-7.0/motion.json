@@ -1,0 +1,60 @@
+{
+ "stable": {
+  "vKmh": 91,
+  "f60": {
+   "dt": 0.0167,
+   "frames": 60,
+   "camLocalSdM": 0,
+   "stepRatioMean": 1,
+   "stepRatioSd": 0,
+   "zeroFrames": 0
+  },
+  "f144": {
+   "dt": 0.0069,
+   "frames": 72,
+   "camLocalSdM": 0,
+   "stepRatioMean": 1,
+   "stepRatioSd": 0,
+   "zeroFrames": 0
+  },
+  "ref60_noInterp": {
+   "dt": 0.0167,
+   "frames": 60,
+   "camLocalSdM": 0,
+   "stepRatioMean": 1.017,
+   "stepRatioSd": 1,
+   "zeroFrames": 29
+  },
+  "errors": [],
+  "pass": true
+ },
+ "realistic": {
+  "vKmh": 90,
+  "f60": {
+   "dt": 0.0167,
+   "frames": 60,
+   "camLocalSdM": 0.0003,
+   "stepRatioMean": 1,
+   "stepRatioSd": 0,
+   "zeroFrames": 0
+  },
+  "f144": {
+   "dt": 0.0069,
+   "frames": 72,
+   "camLocalSdM": 0.00017,
+   "stepRatioMean": 1,
+   "stepRatioSd": 0,
+   "zeroFrames": 0
+  },
+  "ref60_noInterp": {
+   "dt": 0.0167,
+   "frames": 60,
+   "camLocalSdM": 0.00016,
+   "stepRatioMean": 0.983,
+   "stepRatioSd": 1,
+   "zeroFrames": 30
+  },
+  "errors": [],
+  "pass": true
+ }
+}

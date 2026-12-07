@@ -79,7 +79,9 @@ body.kbOn #hudDriver, body.kbOn #touch { bottom: calc(132px * var(--btnScale, 1)
 #keyBar .kbF { display: flex; align-items: center; gap: 4px; padding: 3px 7px; min-height: 30px; background: #1b2027; border: 1px solid #353c46; border-radius: 7px; color: inherit; cursor: pointer; touch-action: none; }
 #keyBar .kbF small { font-size: 10.5px; } #keyBar .kbF kbd { font: 600 10px system-ui; opacity: .6; } #keyBar .kbF span { font-size: 14px; }
 #keyBar .kbF.on { background: #f5c400; color: #111; } #keyBar .kbF.act { border-color: #4caf50; box-shadow: inset 0 -2px 0 #4caf50; }
-@media (max-width: 760px) { #keyBar .kbF small, #keyBar .kbKey small { display: none; } #keyBar .kbKey { min-width: 48px; } }
+@media (max-width: 900px) { #keyBar { gap: 3px; padding: 4px 6px; background: rgba(14,17,22,.6); } #keyBar .kbF small, #keyBar .kbKey small, #keyBar .kbF kbd, #keyBar .kbPct i, #keyBar .kbPct span { display: none; }
+  #keyBar .kbKey { min-width: 36px; padding: 2px 4px; } #keyBar .kbKey kbd { font-size: 15px; } #keyBar .kbF { padding: 2px 5px; min-height: 26px; } #keyBar .kbPct { min-width: 40px; text-align: center; } #keyBar .kbPct b { font-size: 13px; }
+  body.kbOn #hudDriver, body.kbOn #touch { bottom: calc(84px * var(--btnScale, 1)); } #whyBox { bottom: calc(92px * var(--btnScale, 1)); } }
 .ctlOv { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; } .ctlOv table { font-size: 13px; border-collapse: collapse; } .ctlOv td { padding: 2px 6px; } .ctlOv th { text-align: left; color: #9ab; }
 .ctlOv kbd { background: #232830; border: 1px solid #3a414b; border-radius: 4px; padding: 0 5px; font: 600 12px system-ui; }
 #whyBox { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(140px * var(--btnScale, 1)); background: rgba(60,14,18,.9); border: 1px solid #c33; border-radius: 10px; padding: 8px 12px; font: 13px system-ui; color: #fdd; z-index: 31; pointer-events: none; } #whyBox[hidden] { display: none; }
