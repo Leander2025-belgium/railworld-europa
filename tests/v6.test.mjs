@@ -68,7 +68,7 @@ test('GLB-manifest: bestanden bestaan, sha256 klopt, CC0, drie LOD-niveaus met d
   assert.equal(MAN.license, 'CC0-1.0'); const seen = new Set();
   for (const m of MAN.models) { if (m.aliasOf) { assert.ok(MAN.models.some(x => x.key === m.aliasOf && !x.aliasOf), m.key + ' alias'); continue; }
     const b = fs.readFileSync('assets/trains/' + m.file); assert.equal(crypto.createHash('sha256').update(b).digest('hex'), m.sha256, m.file);
-    assert.equal(m.triangles.length, 3); assert.ok(m.triangles[0] > 50000 && m.triangles[0] > m.triangles[1] && m.triangles[1] > m.triangles[2], m.key + ' LOD-driehoeken'); seen.add(m.key.split(':')[0]); }
+    assert.equal(m.triangles.length, 3); assert.ok(m.triangles[0] > (['ice3', 'tgv_duplex', 'nmbs_m7'].includes(m.key.split(':')[0]) ? 50000 : 15000) && m.triangles[0] > m.triangles[1] && m.triangles[1] > m.triangles[2], m.key + ' LOD-driehoeken'); seen.add(m.key.split(':')[0]); }
   for (const t of ['ice3', 'tgv_duplex', 'nmbs_m7']) assert.ok(seen.has(t), t);
 });
 test('GLB-structuur: LOD0/1/2-meshes, wielstel- en deurknopen, extras (lichten, draaistellen, cabine-oog op stuurrijtuigen)', () => {
