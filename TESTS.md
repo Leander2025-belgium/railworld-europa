@@ -153,3 +153,11 @@ Draw calls bij de start (profiel "low") liggen tussen 266 en 1390 per frame; Bru
   - Realistic: afwijking 0,0003 m; 0 stilstaande frames (referentie: 30/59).
 - `tests/e2e/keyboard.cjs`: 60/60 treinen geslaagd (pijltjestoetsen tractie/rem ongewijzigd).
 - Bewijs: `docs/tests-7.0/` (motion.json, keyboard_*.json, screenshots). Gemeten in headless Chromium/SwiftShader; geen metingen op echte M4-hardware.
+
+## 7.0.1 – P1 (treinen en stations, werkelijke resultaten)
+- `npm test`: 104/104 geslaagd (incl. `tests/p1.test.mjs`: 51 GLB-modellen, sha256/glTF/LOD, lengte = spellengte, locomotief met twee koppen; 15 stations bouwen als doorgaand en als kopstation zonder NaN).
+- `tests/e2e/glbtrains.cjs` (IC 101, FLIRT, ICE 4, HLE 18 + M6): 4/4 – alle rijtuigen GLB (8/8, 4/4, 12/12, 6/6), 3 LOD's, 0 JS-fouten.
+- `tests/e2e/cabs.cjs` (IC 101, FLIRT, ICE 4, KISS): 4/4 – cabine volgt de voorruit van het model, 0 JS-fouten.
+- `tests/e2e/megastations.cjs` (12 nieuwe stations): 12/12 – eigen bouwgroep in de scène, 0 JS-fouten.
+- Niet in de game getest: de overige 10 nieuwe treinfamilies (wel unit-getest en als preview gerenderd).
+- Bewijs: `docs/tests-7.0/p1/`.
