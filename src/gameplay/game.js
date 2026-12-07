@@ -215,7 +215,7 @@ export class Game {
     // 7.0 Smooth Motion: vaste fysicastap (SIM_DT) + interpolatie van de weergave (alpha), zodat de trein bij 30/60/120 FPS even vloeiend beweegt.
     // Volgorde: invoer/modus -> wereld (kan de floating origin verschuiven) -> treinen plaatsen (geïnterpoleerd) -> camera vanuit die
     // actuele treintransformatie -> rest -> renderen. Vroeger kwam de camera vóór het plaatsen: één frame achter op de cabine (trillen).
-    this.simAlpha = this.paused ? 1 : Math.min(1, Math.max(0, this.accum / SIM_DT));
+    this.simAlpha = this.paused || this.noInterp ? 1 : Math.min(1, Math.max(0, this.accum / SIM_DT)); // noInterp: alleen voor de vergelijkingstest (gedrag van 6.0)
     this.modeFrame && this.modeFrame(realDt);
     this.updateWorld(realDt);
     this.ensureStations(); this.updateViews();
