@@ -3,6 +3,8 @@
 // Werkt met KeyboardEvent.code, dus gelijk op Windows en macOS (ook op AZERTY/QWERTZ: de fysieke toetspositie telt).
 import { settings, saveSettings } from '../core/settings.js';
 
+// sneltoetsen in de cabine (functie per fysieke toets); de rijfuncties hierboven hebben voorrang
+export const DRIVER_KEYS = { KeyQ: 'pzbWachsam', KeyR: 'pzbFrei', KeyF: 'sifa', KeyH: 'horn', KeyV: 'reverser', KeyP: 'panto', KeyO: 'mainSwitch', KeyL: 'lights', KeyI: 'wipers', KeyK: 'afb', PageUp: 'afbUp', PageDown: 'afbDown', NumpadAdd: 'afbUp', NumpadSubtract: 'afbDown', KeyX: null, KeyJ: 'injector', KeyG: 'firing', KeyU: 'autoFireman', KeyB: 'pzbBefehl', Digit0: 'sanding', PadA: 'horn', PadB: 'emergency', PadY: 'pzbWachsam', PadLB: 'pzbFrei', PadRB: 'sifa' };
 export const KEY_ACTIONS = ['tracUp', 'brakeUp', 'tracDn', 'brakeDn', 'emergency'];
 export const DEFAULT_KEYS = { tracUp: ['ArrowUp', 'KeyW'], brakeUp: ['ArrowDown', 'KeyD'], tracDn: ['ArrowRight', 'KeyS'], brakeDn: ['ArrowLeft', 'KeyA'], emergency: ['Space'] };
 const LABEL = { tracUp: 'Tractie +', brakeUp: 'Rem +', tracDn: 'Tractie −', brakeDn: 'Rem −', emergency: 'Noodrem' };
@@ -53,4 +55,33 @@ export function wireKeySettings(root) {
     const cap = (e) => { e.preventDefault(); e.stopPropagation(); removeEventListener('keydown', cap, true); b.classList.remove('wait'); if (e.code !== 'Escape') setBinding(b.dataset.act, +b.dataset.slot, e.code); redraw(); };
     addEventListener('keydown', cap, true); };
   const r = root.querySelector('#kbReset'); if (r) r.onclick = () => { resetBindings(); redraw(); };
+}
+
+// 7.0: tweede rij met de belangrijkste functietoetsen. De toets wordt opgezocht in DRIVER_KEYS (of de vaste spelbediening),
+// dus de balk toont altijd de werkelijke binding. Klikken/tikken = dezelfde invoer als de toets (input.pressed + virtual).
+const keyOf = (action) => Object.keys(DRIVER_KEYS).find(k => DRIVER_KEYS[k] === action && k.startsWith('Key')) || null;
+export const FUNC_BTNS = [
+  ['doors', '🚪', 'Deuren', () => 'KeyT'], ['horn', '📯', 'Hoorn', () => keyOf('horn')], ['lights', '💡', 'Licht', () => keyOf('lights')],
+  ['wipers', '🌧', 'Wissers', () => keyOf('wipers')], ['panto', '⚡', 'Pantograaf', () => keyOf('panto')], ['main', '⏻', 'Hoofdschak.', () => keyOf('mainSwitch')],
+  ['atp', '🛡', 'Beveiliging', () => keyOf('pzbWachsam')], ['cam', '🎥', 'Camera', () => 'KeyC'], ['map', '🗺', 'Kaart', () => 'KeyN'], ['help', '❔', 'Bediening', () => 'F1']];
+const OTHER_KEYS = [['KeyT', 'Deuren open/dicht'], ['KeyC', 'Volgende camera'], ['KeyZ', 'Tijdversnelling'], ['KeyN', 'Smartphone (dienstregeling, tickets, kaart)'], ['KeyM', 'Geluid aan/uit'], ['F1', 'Bedieningsoverzicht'], ['F3', 'Diagnose'], ['F4', 'Diagnoserapport exporteren'], ['F5', 'Opslaan'], ['Escape', 'Pauze/menu'], ['ShiftLeft', 'Ingedrukt: sneller regelen']];
+const ACT_NL = { pzbWachsam: 'Beveiliging bevestigen (PZB Wachsam / TBL1+ / ATB)', pzbFrei: 'Beveiliging vrijgeven', sifa: 'Dodemansknop (SIFA/VACMA)', horn: 'Hoorn', reverser: 'Rijrichtingschakelaar', panto: 'Pantograaf', mainSwitch: 'Hoofdschakelaar', lights: 'Frontverlichting', wipers: 'Ruitenwissers', afb: 'Snelheidsregeling (AFB) aan/uit', afbUp: 'AFB-snelheid +', afbDown: 'AFB-snelheid −', injector: 'Injector (stoom)', firing: 'Stoken (stoom)', autoFireman: 'Automatische stoker', pzbBefehl: 'Befehl (PZB)', sanding: 'Zand strooien', horn2: 'Hoorn', emergency: 'Noodrem' };
+export function controlsOverviewHtml() {
+  const row = (k, l) => `<tr><td><kbd>${keyName(k)}</kbd></td><td>${l}</td></tr>`;
+  return `<h3>Bediening</h3><div class="ctlOv"><table><tr><th colspan="2">Rijden (aanpasbaar in Instellingen)</th></tr>${KEY_ACTIONS.map(a => `<tr><td>${keysFor(a).map(k => `<kbd>${keyName(k)}</kbd>`).join(' ')}</td><td>${LABEL[a]}</td></tr>`).join('')}</table>
+  <table><tr><th colspan="2">Cabine</th></tr>${Object.entries(DRIVER_KEYS).filter(([k, a]) => a && !k.startsWith('Pad') && !KEY_ACTIONS.some(x => keysFor(x).includes(k))).map(([k, a]) => row(k, ACT_NL[a] || a)).join('')}</table>
+  <table><tr><th colspan="2">Spel</th></tr>${OTHER_KEYS.map(([k, l]) => row(k, l)).join('')}</table></div>
+  <p class="small">Alle knoppen op de balk onderaan zijn ook aanklikbaar en werken met aanraking. Toetsen gebruiken de fysieke positie, dus AZERTY, QWERTY en QWERTZ werken gelijk. Gamepad: linkerstick tractie/rem, B noodrem, A hoorn.</p>`;
+}
+export function mountFuncRow(bar, input, onSpecial) {
+  if (bar.querySelector('.kbFunc')) return; const row = document.createElement('div'); row.className = 'kbFunc';
+  row.innerHTML = FUNC_BTNS.map(([id, ic, l, k]) => `<button class="kbF" data-f="${id}" data-code="${k() || ''}" title="${l}"><span>${ic}</span><small>${l}</small><kbd>${keyName(k() || '')}</kbd></button>`).join('');
+  bar.prepend(row);
+  for (const b of row.querySelectorAll('.kbF')) { const code = b.dataset.code, f = b.dataset.f;
+    b.addEventListener('pointerdown', (e) => { e.preventDefault(); if (onSpecial && onSpecial(f)) return; if (code) { input.pressed.add(code); input.virtual.add(code); } });
+    const up = () => code && input.virtual.delete(code); b.addEventListener('pointerup', up); b.addEventListener('pointercancel', up); b.addEventListener('pointerleave', up); }
+}
+export function updateFuncRow(input, state) {
+  const bar = document.getElementById('keyBar'); if (!bar) return;
+  for (const b of bar.querySelectorAll('.kbF')) { const c = b.dataset.code; const f = b.dataset.f; b.classList.toggle('on', !!(c && input.down(c))); b.classList.toggle('act', !!(state && state[f])); }
 }

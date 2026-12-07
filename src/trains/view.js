@@ -1,5 +1,5 @@
 // 3D-weergave van een trein (uit gecachte rijtuigsjablonen) + animatie.
-import { curvature } from '../core/motion.js';
+import { cantAt } from '../core/motion.js';
 import * as THREE from 'three';
 import { carTemplate, makePantograph, setPantograph, wheelsetGeo, WHEEL_MAT, LAMP, TRAIN_GLASS } from './builder.js';
 import { ORIGIN } from '../world/origin.js';
@@ -52,7 +52,7 @@ export class TrainView {
       c.g.position.copy(_a).add(_b).multiplyScalar(0.5);
       _f.subVectors(_a, _b).normalize(); _u.set(0, 1, 0); _z.crossVectors(_f, _u).normalize(); _u.crossVectors(_z, _f).normalize();
       _m.makeBasis(_f, _u, _z); c.g.quaternion.setFromRotationMatrix(_m);
-      const roll = clamp(-curvature(route, sc) * d * 260, -0.08, 0.08) * (sim.spec.tilting ? 1.8 : 1); if (roll) c.g.rotateX(roll); // 7.0: continue kromming (geen sprong bij bucketgrenzen)
+      const roll = cantAt(route, sc) * d * (sim.spec.tilting ? 1.8 : 1); if (roll) c.g.rotateX(roll); // 7.0: continue kromming (geen sprong bij bucketgrenzen)
       c.sCenter = sc; off += Lc + GAP;
     }
   }

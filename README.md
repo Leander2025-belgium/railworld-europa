@@ -1,3 +1,21 @@
+# RailWorld Europe 7.0 – Ultimate Smooth Reality
+
+**Starten:**
+- macOS: `cd` naar deze map en voer `python3 -m http.server 8080` uit. Open daarna http://localhost:8080/.
+- Met het Control Center: `node server.mjs 8080`.
+
+**Nieuw in 7.0:**
+- een stabiele cabine zonder schudden: de weergave wordt tussen de fysicastappen geïnterpoleerd en de camera volgt de cabine in de juiste volgorde;
+- camerapresets: Stable (standaard), Realistic en Cinematic, plus instelbare sliders;
+- profielen voor de MacBook Air M4 en voor mobiel, een FPS-limiet en dynamische resolutie;
+- een uitgebreide bedieningsbalk en een bedieningsoverzicht (F1);
+- het vak "Trein kan niet vertrekken";
+- een diagnoserapport (F3 tonen, F4 exporteren).
+
+Zie `STATUS.md`, `CHANGELOG.md`, `TESTS.md` en `LIMITATIONS.md`.
+
+---
+
 # RailWorld Europe 6.0 – Continental Reality
 
 Spoorwegsimulator in de browser (Three.js, geen build-stap), met spoorgeometrie uit **OpenStreetMap** (via Overture Maps) en **echte hoogtedata** (AWS Terrain Tiles / Terrarium).

@@ -1,3 +1,33 @@
+# Bekende beperkingen – RailWorld Europe 7.0
+
+## 7.0
+De 7.0-opdracht is veel groter dan één sessie. Volgens de opgegeven prioriteiten zijn eerst de P0-punten uitgevoerd: cabine, beweging, camera, bediening, prestaties en diagnose.
+
+**Niet gerealiseerd**, met de huidige stand tussen haakjes:
+- 15 GLB-treinfamilies (nog 3);
+- 15 individuele stations (nog 3);
+- betreedbare winkels;
+- 40 routes en 5.000 km (nog 22 routes en 2.605 km);
+- 80 treintypes (nog 60);
+- nieuwe bergspoorlijnen;
+- echte geluidsopnames;
+- uitgebreid AI-wegverkeer;
+- nieuw weer (plassen, sneeuwophoping);
+- WebGPU;
+- liften, roltrappen en slapen in nachttreinen.
+
+**Treinfysica**: niet herschreven. Tractie en remmen hadden al een geleidelijke opbouw (tractie-tijdconstante, remcilinderdruk).
+
+**Mobiel**: het profiel, de knopgrootte en de smalle lay-out zijn alleen getest met een smalle viewport in Chromium. Op een echte iPhone, iPad of in Safari is niets getest.
+
+**Prestaties**: de dynamische resolutie en de profielen zijn ingebouwd, maar niet gemeten op echte hardware (MacBook Air M4). De testomgeving gebruikt software-rendering. Temperaturen worden niet gemeten, want browsers geven die niet.
+
+**Bewegingsonscherpte**: bestaat niet in de game, dus er is ook geen optie om ze uit te schakelen.
+
+**Taal**: de nieuwe camera-instellingen, de bedieningsbalk en het bedieningsoverzicht zijn alleen in het Nederlands.
+
+---
+
 # Bekende beperkingen – RailWorld Europe 6.0 (eerlijk overzicht)
 
 ## 6.0 "Continental Reality"

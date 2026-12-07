@@ -1,5 +1,5 @@
 // Machinistenmodus.
-import { KEY_ACTIONS, keysFor, virtualCode } from '../ui/keyControls.js';
+import { KEY_ACTIONS, keysFor, virtualCode, DRIVER_KEYS } from '../ui/keyControls.js';
 import { curvature, damp } from '../core/motion.js';
 import * as THREE from 'three';
 import { Cab } from '../trains/cab.js';
@@ -85,6 +85,7 @@ export function installDriver(game) {
       if (loco || spec.traction === 'steam') { power = D.traction; brake = Math.max(D.brake, D.ed * 0.7); ph.ctl.edEnabled = D.ed > 0.02 || D.brake > 0.02; }
       else { power = Math.max(0, D.master); brake = Math.max(D.brake, -Math.min(0, D.master)); ph.ctl.edEnabled = true; }
       if (D.afb && !emergencyLatch) { const c = aiControl(game.ctx, sim, { vCap: D.afbSet, range: 3000 }); const hold = D.master < -0.01 || D.brake > 0.05; if (!hold) { const cap = loco ? (D.traction > 0.01 ? D.traction : 1) : (D.master > 0.01 ? D.master : 1); power = Math.min(c.power, cap); brake = Math.max(brake, c.brake); } }
+      if (sim.doors > 0.01 || sim.doorTarget > 0) power = 0; // 7.0: tractievergrendeling zolang deuren open zijn (zoals in echte treinen)
       ph.ctl.power = power; ph.ctl.brake = brake; ph.ctl.reverser = D.reverser; ph.ctl.mainSwitch = D.mainSwitch; ph.ctl.panto = D.panto; ph.ctl.sanding = D.sanding;
       if (sim.boiler) { sim.boiler.regulator = D.traction; sim.boiler.cutoff = D.cutoff * (D.reverser || 1); ph.ctl.mainSwitch = true; }
     }
@@ -137,10 +138,22 @@ export function installDriver(game) {
     if (held.brakeUp) { act.brake(rate); any = true; }
     if (held.brakeDn) { act.brake(-rate); if (!loco && D.master < 0) D.master = Math.min(0, D.master + rate); any = true; }
     if (hitA('emergency')) { game.driverAction('emergency'); any = true; }
+    // 7.0: waarom vertrekt de trein niet? (getoond bij stilstand als de machinist tractie vraagt)
+    { const ph = sim.phys, why = []; const wants = held.tracUp || (loco ? D.traction : D.master) > 0.02;
+      if (Math.abs(ph.v) < 0.3 && wants) {
+        if (sim.doors > 0.01 || sim.doorTarget > 0) why.push('Deuren niet gesloten (T)');
+        if (ph.ctl.emergency) why.push('Noodrem actief – bij stilstand opnieuw spatie om te lossen');
+        else if (D.brake > 0.02 || (!loco && D.master < 0)) why.push('Remmen actief (← lossen)');
+        if (spec.traction === 'electric' && !D.panto) why.push('Pantograaf neer (P)');
+        if ((spec.traction === 'electric' || spec.traction === 'diesel') && !D.mainSwitch) why.push('Hoofdschakelaar uit (O)');
+        if (!D.reverser) why.push('Rijrichtingschakelaar op 0 (V)');
+        if (pzb.emergency || nat?.emergency || sifa.state === 'brake') why.push('Treinbeveiliging grijpt in (R vrijgeven)');
+        const sg = game.hud?.sig; if (sg && /red|rood|hp0|stop/i.test(String(sg.aspect)) && sg.dist < 400) why.push('Sein op rood: geen toestemming om te vertrekken');
+      } game.departWhy = why; }
     game.keyHeld = held; game.ctlPct = loco || spec.traction === 'steam' ? { trac: D.traction, brake: Math.max(D.brake, (D.ed || 0) * 0.7, D.emergencyLever || sim.phys.ctl.emergency || emergencyLatch ? 1 : 0) } : { trac: Math.max(0, D.master), brake: Math.max(D.brake, -Math.min(0, D.master), D.emergencyLever || sim.phys.ctl.emergency || emergencyLatch ? 1 : 0) };
     if (spec.traction === 'steam') { if (hold(['BracketRight'])) { act.cutoff(rate); any = true; } if (hold(['BracketLeft'])) { act.cutoff(-rate); any = true; } }
     if (I.axes) { const ly = -I.axes.ly; if (Math.abs(ly) > 0) { if (loco) act.traction(ly * rate * 1.5); else act.master(ly * rate * 1.5); any = true; } if (I.axes.lt > 0.1) { act.brake(I.axes.lt * rate); any = true; } if (I.axes.rt > 0.1) { act.brake(-I.axes.rt * rate); any = true; } }
-    const map = { KeyQ: 'pzbWachsam', KeyR: 'pzbFrei', KeyF: 'sifa', KeyH: 'horn', KeyV: 'reverser', KeyP: 'panto', KeyO: 'mainSwitch', KeyL: 'lights', KeyI: 'wipers', KeyK: 'afb', PageUp: 'afbUp', PageDown: 'afbDown', NumpadAdd: 'afbUp', NumpadSubtract: 'afbDown', KeyX: null, KeyJ: 'injector', KeyG: 'firing', KeyU: 'autoFireman', KeyB: 'pzbBefehl', Digit0: 'sanding', PadA: 'horn', PadB: 'emergency', PadY: 'pzbWachsam', PadLB: 'pzbFrei', PadRB: 'sifa' };
+    const map = DRIVER_KEYS; // 7.0: één tabel, ook gebruikt door de bedieningsbalk en het bedieningsoverzicht
     for (const [k, a] of Object.entries(map)) if (I.hit(k) && a) { if (KEY_ACTIONS.some(x => keysFor(x).includes(k))) continue; /* toets is aan een rijfunctie gebonden */ game.driverAction(a); any = true; }
     if (I.hit('KeyX')) { D.master = 0; D.traction = 0; any = true; }
     if (I.hit('KeyT') || I.hit('PadX')) { if (sim.doorTarget > 0) doorsClose(); else doorsOpen(); any = true; }

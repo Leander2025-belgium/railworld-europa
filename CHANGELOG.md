@@ -1,5 +1,37 @@
 # Changelog
 
+## 7.0.0 – "Ultimate Smooth Reality" (P0: rijcomfort, camera, prestaties)
+* **Schuddende cabine opgelost.** Er waren drie oorzaken:
+  1. De fysica liep op een vaste stap van 1/30 s, maar de weergave werd **niet geïnterpoleerd**. Bij 60 FPS stond de trein daardoor om het andere frame stil.
+  2. De camera werd **vóór** het plaatsen van de trein bijgewerkt, waardoor hij één frame achterliep op de cabine.
+  3. Drie kunstmatige sinustrillingen stonden standaard aan.
+
+  Nu interpoleert de weergave tussen de fysicastappen, volgt de camera de actuele cabinetransformatie, en staan alle effecten standaard uit (preset Stable).
+* **Wagenkanteling** komt uit een verkantingsprofiel dat over ±24 m gemiddeld wordt. Vroeger kwam ze uit getrapte boogstraal-buckets, wat sprongen gaf.
+* **Floating origin**: de oorsprong verschuift nu vóór het plaatsen van treinen en camera, zodat er geen verspringing van één frame meer is.
+* **Camera-instellingen**:
+  - presets Stable, Realistic en Cinematic;
+  - trillingen, zijwaartse en verticale beweging, kanteling en vloeiendheid, elk van 0 tot 100 %;
+  - camerahoogte en camera-afstand;
+  - vloeiende overgang bij het wisselen van cameramodus;
+  - loopbeweging van de reiziger standaard uit.
+* **Prestaties**:
+  - profielen MacBook Air M4 (Batterij 30 FPS, Gebalanceerd 60 FPS, Kwaliteit) en Mobiel;
+  - handmatige FPS-limiet 30, 45, 60, 90 of 120;
+  - dynamische resolutie op basis van gemeten frametijden.
+
+  Een Mac zonder touchscreen start standaard met M4 Gebalanceerd, een mobiel toestel met Mobiel.
+* **Bedieningsbalk**:
+  - een tweede rij met deuren, hoorn, licht, wissers, pantograaf, hoofdschakelaar, beveiliging, camera, kaart en hulp;
+  - de toetsen worden gelezen uit dezelfde tabel die de cabine gebruikt;
+  - klikbaar en geschikt voor aanraking, met instelbare knopgrootte;
+  - F1 toont een volledig bedieningsoverzicht.
+
+  De pijltjesbediening is ongewijzigd.
+* **Vertrekken**: tractievergrendeling zolang de deuren open zijn. Een vak toont waarom de trein niet vertrekt (deuren, rem, noodrem, pantograaf, hoofdschakelaar, rijrichting, beveiliging, rood sein).
+* **Diagnose** (F3): frametijd-percentielen, CPU-tijd, draw calls, chunks, treinen, reizigers en resolutieschaal. F4 exporteert een JSON-rapport.
+* **Tests**: `tests/v7.test.mjs` (6 tests) en `tests/e2e/motion.cjs`.
+
 ## 6.0.0 – RailWorld Europe 6.0 "Continental Reality"
 Uitbreiding van 5.0, niets is verwijderd. Wat niet of maar gedeeltelijk gehaald is, staat in `LIMITATIONS.md`.
 

@@ -11,6 +11,16 @@ export function curvature(route, s) {
   let da = route.heading(b) - route.heading(a); while (da > Math.PI) da -= 2 * Math.PI; while (da < -Math.PI) da += 2 * Math.PI;
   return da / (b - a);
 }
+// wagenkanteling (rad, positief = …) als verkantingsprofiel: verzadigde kanteling uit de kromming, gemiddeld over ±24 m,
+// zodat ze lineair op- en afloopt zoals in een overgangsboog (ook bij tegenbogen geen sprong). Lui berekend per blok van 2 km,
+// tabel met 2 m resolutie, gecachet op het route-object.
+const RES = 2, BLK = 1000;
+function rollRaw(route, s) { return Math.max(-0.08, Math.min(0.08, -curvature(route, s) * 260)); }
+export function cantAt(route, s) {
+  const C = route._cant || (route._cant = new Map()); const x = Math.max(0, Math.min(route.L, s)) / RES, i0 = Math.floor(x), f = x - i0;
+  const get = (i) => { const b = Math.floor(i / BLK); let T = C.get(b); if (!T) { T = new Float32Array(BLK); for (let k = 0; k < BLK; k++) { const sc = (b * BLK + k) * RES; let a = 0; for (let j = -6; j <= 6; j++) a += rollRaw(route, sc + j * 4); T[k] = a / 13; } C.set(b, T); } return T[i - b * BLK]; };
+  return get(i0) * (1 - f) + get(i0 + 1) * f;
+}
 export const CAM_PRESETS = {
   stable:    { camShake: 0,    camSway: 0,   camVert: 0,   camTilt: 0,   camSmooth: 0.3 },
   realistic: { camShake: 0.2,  camSway: 0.35, camVert: 0.35, camTilt: 0.5, camSmooth: 0.45 },

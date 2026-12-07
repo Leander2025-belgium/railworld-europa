@@ -53,7 +53,7 @@ class App {
   }
   loop() {
     if (this._looping) return; this._looping = true; let last = performance.now(); // één lus; leest altijd het actuele spel (nodig voor overstappen)
-    const f = (now) => { requestAnimationFrame(f); const g = this.game; if (!g || !g.running) { last = now; return; } const cap = settings.fpsLimit || gfx().fpsCap; if (cap && now - last < 1000 / cap - 1.5) return; const dt = Math.min(0.1, (now - last) / 1000); last = now; /* FPS-limiet: handmatig of uit het profiel */ this.dynRes(g, dt, cap); this.input.pollPad(); this.keys(g); try { g.frame(dt); } catch (e) { console.error(e); } this.ui.hudFrame(dt); this.ui.frameStats(dt); this.input.endFrame(); };
+    const f = (now) => { requestAnimationFrame(f); const g = this.game; if (!g || !g.running) { last = now; return; } const cap = settings.fpsLimit || gfx().fpsCap; if (cap && now - last < 1000 / cap - 1.5) return; const dt = Math.min(0.1, (now - last) / 1000); last = now; /* FPS-limiet: handmatig of uit het profiel */ this.dynRes(g, dt, cap); this.input.pollPad(); this.keys(g); const c0 = performance.now(); try { g.frame(dt); } catch (e) { console.error(e); } g.cpuMs = (g.cpuMs || 0) * 0.9 + (performance.now() - c0) * 0.1; this.ui.hudFrame(dt); this.ui.frameStats(dt); this.input.endFrame(); };
     requestAnimationFrame(f);
   }
   // 7.0: dynamische resolutie op basis van gemeten frametijden (geen temperatuur: die is in de browser niet betrouwbaar leesbaar)
@@ -72,6 +72,7 @@ class App {
     if (I.hit('KeyP') && g.mode !== 'driver') { g.paused = !g.paused; }
     if (I.hit('KeyN')) { const el = document.getElementById('phone'); if (el.hidden) this.ui.phone(); else el.hidden = true; }
     if (I.hit('F3')) { settings.showDiag = !settings.showDiag; }
+    if (I.hit('F4')) this.ui.exportDiag();
     if (I.hit('F1')) { g.paused = true; this.ui.help(); }
     if (I.hit('F5')) this.saveTo('1');
     if (I.hit('KeyM')) { audio.on = !audio.on; audio.setVolumes(); }
@@ -96,4 +97,5 @@ class App {
     show(); const iv = setInterval(() => { if (!this.game.running) return clearInterval(iv); if (steps[i][1]()) { i++; if (i >= steps.length) { clearInterval(iv); return; } show(); } }, 500);
   }
 }
+document.documentElement.style.setProperty('--btnScale', settings.btnScale || 1); // 7.0: knopgrootte (balk en touch)
 new App().init();
