@@ -1,11 +1,14 @@
 # Bekende beperkingen – RailWorld Europe 7.0
 
+## 7.0 – P1 treinen en stations
+* **17 GLB-treinfamilies.** De 14 nieuwe zijn **parametrisch**: maten, deuren, ruiten en strepen komen uit de spelgegevens; de neus is een van twee vormtypes (lange hogesnelheidsneus of stompe kop) met parameters per type. Herkenbaar van vorm en kleur, maar minder gedetailleerd dan ICE 3, TGV Duplex en M7 (geen ruitenwissers of veren op LOD0, lampen benaderd). Geen logo's.
+* De andere 43 treintypes blijven procedureel. Families die dezelfde rijtuigcodes delen (bijv. NS VIRM op KISS-codes) krijgen bewust **geen** GLB, omdat de kleuren in het model zitten.
+* **15 individuele stations.** De 12 nieuwe zijn opgebouwd uit gedeelde bouwstenen (hal, luifels, gebouw met torens/koepel). Herkenbare hoofdkenmerken, niet maatvast; interieurs, perronindeling en sporen blijven die van de route.
+
 ## 7.0
 De 7.0-opdracht is veel groter dan één sessie. Volgens de opgegeven prioriteiten zijn eerst de P0-punten uitgevoerd: cabine, beweging, camera, bediening, prestaties en diagnose.
 
 **Niet gerealiseerd**, met de huidige stand tussen haakjes:
-- 15 GLB-treinfamilies (nog 3);
-- 15 individuele stations (nog 3);
 - betreedbare winkels;
 - 40 routes en 5.000 km (nog 22 routes en 2.605 km);
 - 80 treintypes (nog 60);

@@ -1,5 +1,10 @@
 # Changelog
 
+## 7.0.1 – P1: treinen en stations
+* 14 nieuwe GLB-treinfamilies (samen 17, 51 modellen): ICE 1, ICE 4, ICE T, KISS-, FLIRT-, Coradia-, Desiro HC-, Mireo- en Talent 2-type, S-Bahn 423, IC (BR 101), NMBS HLE 18 + M6, EC (BR 193), ÖBB Railjet. Locomotieven hebben een kop aan beide zijden.
+* 12 nieuwe individuele stations (samen 15): Antwerpen-Centraal, Brussel-Zuid, Gent-Sint-Pieters, Brugge, Leuven, Mechelen, Amsterdam Centraal, Rotterdam Centraal, Aachen Hbf, Luxembourg, Paris-Nord, Namur.
+* Tests: `tests/p1.test.mjs`; e2e `glbtrains.cjs`, `cabs.cjs` en `megastations.cjs` nemen nu een lijst treinen/stations.
+
 ## 7.0.0 – "Ultimate Smooth Reality" (P0: rijcomfort, camera, prestaties)
 * **Schuddende cabine opgelost.** Er waren drie oorzaken:
   1. De fysica liep op een vaste stap van 1/30 s, maar de weergave werd **niet geïnterpoleerd**. Bij 60 FPS stond de trein daardoor om het andere frame stil.

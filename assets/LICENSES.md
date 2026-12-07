@@ -78,3 +78,7 @@ Public domain dedication: https://creativecommons.org/publicdomain/zero/1.0/
 ## CC BY 4.0
 
 https://creativecommons.org/licenses/by/4.0/
+
+
+## Treinmodellen (`assets/trains/`)
+Alle treinmodellen zijn eigen, procedureel gegenereerde geometrie (`tools/trainmodels/`), vrijgegeven als **CC0-1.0**. Geen externe 3D-bronnen, geen logo's of merktekens.

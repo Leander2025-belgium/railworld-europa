@@ -27,6 +27,13 @@
   - het vak "Trein kan niet vertrekken" toont de redenen: deuren, rem, noodrem, pantograaf, hoofdschakelaar, rijrichting, beveiliging, rood sein.
 - **Diagnose** (F3): frametijd p50/p95/max, CPU-tijd per frame, draw calls, driehoeken, chunks, treinen, reizigers, resolutieschaal en profiel. F4 exporteert dit als JSON.
 
+## Voltooid in 7.0 – P1 (treinen en stations)
+- **17 GLB-treinfamilies** (was 3), 51 modellen in `assets/trains/` (CC0, eigen geometrie):
+  - nieuw: ICE 1, ICE 4, ICE T, KISS-type, FLIRT-type, Coradia-type, Desiro HC-type, Mireo-type, Talent 2-type, S-Bahn 423, IC (BR 101 + rijtuigen + stuurstand), NMBS HLE 18 + M6, EC (BR 193 + rijtuigen), ÖBB Railjet;
+  - parametrisch ontwerp `tools/trainmodels/designs7.mjs`: maten, deuren, ruitrijen en strepen uit `carDef`, neusvorm per type (lang/stomp), locomotieven met kop aan beide zijden;
+  - lichtere LOD-reeks (`LOD_LITE`, ±1 MB per rijtuig).
+- **15 individuele stations** (was 3), `src/stations/landmarks7.js`: Antwerpen-Centraal, Brussel-Zuid, Gent-Sint-Pieters, Brugge, Leuven, Mechelen, Amsterdam Centraal, Rotterdam Centraal, Aachen Hbf, Luxembourg, Paris-Nord, Namur. Bouwstenen: hallen, luifeltypes (vlak, vlinder, golf, boog, paraplu), stationsgebouw (koepel, torens, uurwerk, beelden), puntdak.
+
 ## Belangrijke gewijzigde modules
 `src/core/motion.js` (nieuw), `src/gameplay/game.js`, `src/gameplay/driver.js`, `src/trains/view.js`, `src/ui/keyControls.js`, `src/ui/ui.js`, `src/ui/style.css`, `src/main.js`, `src/rendering/renderer.js`, `src/core/settings.js`, `src/passengers/player.js`, `src/passengers/crowd.js`, `tests/v7.test.mjs` (nieuw), `tests/e2e/motion.cjs` (nieuw).
 
@@ -35,8 +42,8 @@ Zie `TESTS.md` (sectie 7.0).
 
 ## Openstaand (niet gedaan in 7.0)
 - **P1/P2 uit de 7.0-opdracht:**
-  - 12 extra GLB-treinfamilies (nu 3);
-  - 12 extra individuele stations (nu 3);
+  - GLB-modellen voor de overige 43 treintypes (nu 17 families);
+  - eigen cabines voor de nieuwe GLB-families (ze gebruiken de bestaande cabine-indeling per type);
   - betreedbare winkels;
   - nieuwe routes (nog 22 routes / 2.605 km);
   - Alpenuitbreidingen (Bernina, Gotthard enz.);

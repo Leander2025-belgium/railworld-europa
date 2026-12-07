@@ -6,19 +6,22 @@ import { arcMap, colorize, bodyProfile, roundProfile, blendProfile, loft, Surfac
 
 export const srgb = (h) => { const c = new THREE.Color(h); return [c.r, c.g, c.b]; }; // THREE.Color zet hex om naar lineair
 export const LOD = [{ n: 168, nose: 110, dx: 0.5, detail: 2, name: 'LOD0' }, { n: 72, nose: 36, dx: 1.6, detail: 1, name: 'LOD1' }, { n: 32, nose: 12, dx: 4, detail: 0, name: 'LOD2' }];
+// 7.0: lichtere LOD-reeks voor de generieke families (houdt de ZIP beperkt)
+export const LOD_LITE = [{ n: 96, nose: 36, dx: 1.0, detail: 1, name: 'LOD0' }, { n: 48, nose: 14, dx: 2.5, detail: 0, name: 'LOD1' }, { n: 24, nose: 6, dx: 6, detail: 0, name: 'LOD2' }];
 
 export function buildCar(D, d, L, lodIx) {
-  const Q = LOD[lodIx], M = new Model(); const { W, H, by } = d; const yb = by - (D.skirtDrop ?? 0.08), yt = by + H;
+  const Q = (D.lite ? LOD_LITE : LOD)[lodIx], M = new Model(); const { W, H, by } = d; const yb = by - (D.skirtDrop ?? 0.08), yt = by + H;
   const prof = (o) => bodyProfile({ w: W / 2, yb, yt, r: D.r ?? 0.3, tumble: D.tumble ?? 0.07, ys: by + H * (D.shoulder ?? 0.72), ...o }, Q.n);
   // --- stations langs x ---
-  const nose = D.nose, xr = -L / 2, xf = L / 2, xn = nose ? xf - nose.len : xf;
+  const nose = D.nose, xr = -L / 2, xf = L / 2, xn = nose ? xf - nose.len : xf; const rn = D.noseRear ? nose : null, xb = rn ? xr + rn.len : xr; // 7.0: gespiegelde achterneus (locomotieven)
   const xs = new Set(); const addX = (x) => { if (x > xr - 1e-6 && x < xn + 1e-6) xs.add(+x.toFixed(4)); };
-  addX(xr); addX(xn); for (let x = xr; x < xn; x += Q.dx) addX(x);
+  if (rn) { xs.add(+xb.toFixed(4)); for (let x = xb; x < xn; x += Q.dx) xs.add(+x.toFixed(4)); xs.add(+xn.toFixed(4)); } else { addX(xr); addX(xn); for (let x = xr; x < xn; x += Q.dx) addX(x); }
   for (const w of D.windows || []) { addX(w.x0); addX(w.x1); } for (const s of D.breaks || []) addX(s);
   const st = [...xs].sort((a, b) => a - b).map(x => ({ x, prof: prof({}) }));
   if (nose) for (let i = 1; i <= Q.nose; i++) { const t = i / Q.nose; const tt = 1 - Math.pow(1 - t, 1.0); const q = nose.at(Math.min(tt, 0.9995), { W, H, by, yb, yt });
     const a = bodyProfile({ w: q.w, yb: q.yb, yt: q.yt, r: Math.min(D.r ?? 0.3, (q.yt - q.yb) * 0.3), tumble: (D.tumble ?? 0.07) * q.w / (W / 2), ys: lerp(q.yb, q.yt, q.ys ?? D.shoulder ?? 0.72), round: q.round ?? 0 }, Q.n);
-    const b = roundProfile({ w: q.w, yb: q.yb, yt: q.yt, e: q.e ?? 2.4, eb: q.eb ?? 3 }, Q.n); st.push({ x: xn + t * nose.len, prof: blendProfile(a, b, q.round ?? 0) }); }
+    const b = roundProfile({ w: q.w, yb: q.yb, yt: q.yt, e: q.e ?? 2.4, eb: q.eb ?? 3 }, Q.n); const pr = blendProfile(a, b, q.round ?? 0); st.push({ x: xn + t * nose.len, prof: pr }); if (rn) st.push({ x: xb - t * rn.len, prof: pr }); }
+  st.sort((a, b) => a.x - b.x);
   const S = new Surface(st);
   // --- livery (vertexkleuren) incl. 'ingebakken' ruiten zodat er op afstand niets flikkert ---
   const glassC = srgb(0x0c1118); const perC = new Map(); const per = (x) => { const k = x.toFixed(3); if (!perC.has(k)) perC.set(k, S.perim(x)); return perC.get(k); };
@@ -48,7 +51,7 @@ export function buildCar(D, d, L, lodIx) {
     if (D.coupler) M.add('black', cyl(0.18, 0.18, 0.06, xf + 0.02, D.coupler.y, 0, 'x', 20));
   }
   // --- kopse kant zonder neus: rubberen balg (loopbrug) + kopplaat ---
-  for (const [x0, s, open] of [[xr, -1, true], [xn, 1, !nose]]) { if (!open) continue; const gw = W * 0.7, gh = H * 0.82, gy = by + 0.08;
+  for (const [x0, s, open] of [[xr, -1, !rn], [xn, 1, !nose]]) { if (!open) continue; const gw = W * 0.7, gh = H * 0.82, gy = by + 0.08;
     const n = Q.detail > 1 ? 9 : Q.detail ? 4 : 1; for (let i = 0; i < n; i++) { const k = i / Math.max(1, n - 1); M.add('rubber', box(0.46 / n * 0.75, gh - (i % 2) * 0.04, gw - (i % 2) * 0.04, x0 + s * (0.04 + k * 0.4), gy + gh / 2, 0, Q.detail ? 0.03 : 0)); }
     M.add('frame', box(0.05, gh + 0.1, gw + 0.12, x0 + s * 0.46, gy + gh / 2, 0, Q.detail ? 0.02 : 0)); }
   // --- onderbouw ---

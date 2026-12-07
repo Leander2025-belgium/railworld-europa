@@ -4,12 +4,14 @@
 const { chromium } = require('playwright'); const { serve, BASE } = require('./serve.cjs'); const path = require('path');
 const SC = [['brussel-koeln', 'ice406', 'brussel-zuid'], ['paris-lille', 'tgv_duplex', 'paris-nord'], ['oostende-brussel', 'nmbs_m7', 'oostende']];
 (async () => { const OUT = process.argv[2] || '.'; const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] }); const res = []; let ok = true;
-  for (const [route, train, from] of (process.argv[3] ? SC.filter(s => s[1] === process.argv[3]) : SC)) {
+  // 7.0: lijst treinen als argument; onbekende treinen rijden in sandbox op brugge-blankenberge
+  const LIST = process.argv[3] ? process.argv[3].split(',').map(t => SC.find(s => s[1] === t) || ['brugge-blankenberge', t, 'brugge']) : SC;
+  for (const [route, train, from] of LIST) {
     const ctx = await b.newContext({ viewport: { width: 1100, height: 640 } }); await serve(ctx);
     await ctx.addInitScript(() => localStorage.setItem('tsd2.settings', JSON.stringify({ profile: 'medium', lang: 'nl', voice: false })));
     const p = await ctx.newPage(); const errs = []; p.on('pageerror', e => errs.push(e.message)); p.on('console', m => { if (m.type() === 'error') errs.push(m.text()); });
     await p.goto(BASE + 'index.html'); await p.waitForFunction(() => window.__app && window.__app.data, null, { timeout: 60000 });
-    await p.evaluate(c => window.__app.start(c), { mode: 'driver', route, trainId: train, from, dir: 1, time: 13 * 3600, season: 'summer', weather: 'clear', dynamicWeather: false, difficulty: 'beginner', traffic: false, events: false });
+    await p.evaluate(c => window.__app.start(c), { mode: 'driver', route, trainId: train, from, dir: 1, time: 13 * 3600, season: 'summer', weather: 'clear', dynamicWeather: false, difficulty: 'beginner', traffic: false, events: false, sandbox: true });
     await p.waitForFunction(() => window.__game && window.__game.running, null, { timeout: 400000, polling: 1000 }); await p.waitForTimeout(3000);
     const info = await p.evaluate(() => { const g = window.__game, v = g.views.get(g.playerTrain.id); return { glbLoaded: g.glbTrains, cars: v.cars.length, glbCars: v.cars.filter(c => c.T.glb).length, lodLevels: v.cars.map(c => c.body.children.find(o => o.isLOD)?.levels.length || 0), glbWheels: v.cars.filter(c => c.T.wheelParts).length, model: v.cars[0].T.glb?.name }; });
     // vaste standpunten t.o.v. het eerste rijtuig (vrije camera), los van spelcamera's die in stations kunnen botsen met overkappingen

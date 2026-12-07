@@ -9,24 +9,26 @@
 import * as THREE from 'three';
 import { Batch } from '../rendering/geo.js';
 import { mat, colorMat, emissiveMat } from '../rendering/materials.js';
+import { LANDMARKS7 } from './landmarks7.js';
 
-const PH = 0.76;
+export const PH = 0.76;
 export const LANDMARKS = {
   'liege-guillemins': { canopy: 'hall', terminus: false, noBuilding: true, reach: 130, lat: 95, build: buildGuillemins },
   'frankfurt-main-hbf': { canopy: 'hall', terminus: true, reach: 120, lat: 110, build: buildFrankfurt },
   'oostende': { canopy: 'modern', terminus: true, reach: 70, lat: 80, build: buildOostende }
 };
+Object.assign(LANDMARKS, LANDMARKS7); // 7.0: twaalf extra stations
 export const landmarkFor = (st) => (st && st.id && LANDMARKS[String(st.id).split(':').pop()]) || null;
 
 // kopzijde van een kopstation: +1 als de route hier eindigt, -1 als ze hier begint, 0 bij een doorgaand station
 export function terminusSide(st, R) { const L = st.platLen; if (st.s + L / 2 + 60 >= R.L) return 1; if (st.s - L / 2 - 60 <= 0) return -1; return 0; }
 
-function extent(st) { const z = st.platforms.flatMap(p => [p.lat0, p.lat1]).concat(st.tracks.map(t => t.lat)); return { z0: Math.min(...z) - 4, z1: Math.max(...z) + 4 }; }
+export function extent(st) { const z = st.platforms.flatMap(p => [p.lat0, p.lat1]).concat(st.tracks.map(t => t.lat)); return { z0: Math.min(...z) - 4, z1: Math.max(...z) + 4 }; }
 // vierhoekstrook-geometrie uit rijen punten (rij i en i+1 vormen quads)
-function gridGeo(rows) { const pos = [], idx = []; const n = rows[0].length; rows.forEach(r => r.forEach(p => pos.push(p[0], p[1], p[2])));
+export function gridGeo(rows) { const pos = [], idx = []; const n = rows[0].length; rows.forEach(r => r.forEach(p => pos.push(p[0], p[1], p[2])));
   for (let i = 0; i < rows.length - 1; i++) for (let j = 0; j < n - 1; j++) { const a = i * n + j, b = a + 1, c = a + n, d = c + 1; idx.push(a, c, b, b, c, d); }
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals(); return g; }
-function finish(B, sv, name) { const grp = new THREE.Group(); grp.name = name; B.build(grp); grp.traverse(o => { if (o.isMesh) { o.userData.noOcclude = true; o.castShadow = !o.material.transparent; o.receiveShadow = true; } }); sv.group.add(grp); return grp; }
+export function finish(B, sv, name) { const grp = new THREE.Group(); grp.name = name; B.build(grp); grp.traverse(o => { if (o.isMesh) { o.userData.noOcclude = true; o.castShadow = !o.material.transparent; o.receiveShadow = true; } }); sv.group.add(grp); return grp; }
 
 // ---------------------------------------------------------------- Liège-Guillemins
 function buildGuillemins(sv) {

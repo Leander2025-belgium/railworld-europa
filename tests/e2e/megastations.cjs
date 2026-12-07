@@ -2,10 +2,13 @@
 // (landmark:<id>) in de scène staat, maakt een luchtopname en een opname vanaf het perron (vrije camera), zonder JS-fouten.
 // Gebruik: node tests/e2e/megastations.cjs <uitmap> [station-id]
 const { chromium } = require('playwright'); const { serve, BASE } = require('./serve.cjs'); const path = require('path');
-const SC = [['brussel-koeln', 'liege-guillemins', 1], ['koeln-frankfurt', 'frankfurt-main-hbf', -1], ['oostende-brussel', 'oostende', 1]];
+const SC = [['brussel-koeln', 'liege-guillemins', 1], ['koeln-frankfurt', 'frankfurt-main-hbf', -1], ['oostende-brussel', 'oostende', 1],
+  // 7.0
+  ['antwerpen-rotterdam', 'antwerpen-centraal', 1], ['brussel-koeln', 'brussel-zuid', 1], ['gent-kortrijk-lille', 'gent-sint-pieters', 1], ['brugge-blankenberge', 'brugge', 1], ['brussel-koeln', 'leuven', 1], ['brussel-antwerpen', 'mechelen', 1],
+  ['rotterdam-amsterdam', 'amsterdam-centraal', -1], ['antwerpen-rotterdam', 'rotterdam-centraal', -1], ['brussel-koeln', 'aachen-hauptbahnhof', 1], ['luxembourg-metz', 'luxembourg', 1], ['paris-lille', 'paris-nord', 1], ['brussel-namen-luxembourg', 'namur', 1]];
 (async () => {
   const OUT = process.argv[2] || '.'; const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] }); const res = []; let ok = true;
-  for (const [route, id, dir] of (process.argv[3] ? SC.filter(s => s[1] === process.argv[3]) : SC)) {
+  for (const [route, id, dir] of (process.argv[3] ? SC.filter(s => process.argv[3].split(',').includes(s[1])) : SC)) {
     const ctx = await b.newContext({ viewport: { width: 1100, height: 640 } }); await serve(ctx);
     await ctx.addInitScript(() => localStorage.setItem('tsd2.settings', JSON.stringify({ profile: 'medium', lang: 'nl', voice: false })));
     const p = await ctx.newPage(); const errs = []; p.on('pageerror', e => errs.push(e.message)); p.on('console', m => { if (m.type() === 'error') errs.push(m.text()); });
