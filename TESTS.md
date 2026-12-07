@@ -145,3 +145,11 @@ Draw calls bij de start (profiel "low") liggen tussen 266 en 1390 per frame; Bru
 * De server op een echte netwerkpoort (alleen de handler is getest).
 * Echte GPU's, gamepad, touch en geluid.
 * Een volledige rit van begin tot eind door een speler.
+
+## 7.0 (werkelijke resultaten)
+- `npm test`: 100/100 geslaagd (incl. `tests/v7.test.mjs`: cant-continuïteit, interpolatie, fixed-step, damp, presets, toetsen).
+- `tests/e2e/motion.cjs` (koeln-frankfurt, ICE 3, synchroon gestuurde frames):
+  - Stable: camera-afwijking t.o.v. cabine 0 m; 0 stilstaande frames bij 60 en 144 FPS (referentie zonder interpolatie: 29/59).
+  - Realistic: afwijking 0,0003 m; 0 stilstaande frames (referentie: 30/59).
+- `tests/e2e/keyboard.cjs`: 60/60 treinen geslaagd (pijltjestoetsen tractie/rem ongewijzigd).
+- Bewijs: `docs/tests-7.0/` (motion.json, keyboard_*.json, screenshots). Gemeten in headless Chromium/SwiftShader; geen metingen op echte M4-hardware.
