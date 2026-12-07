@@ -1,5 +1,6 @@
 // First-person speler: lopen in stations en treinen met botsingen, trappen, deuren, zitten en liften.
 // De speler leeft in de lokale coördinaten van een 'ruimte' (station of rijtuig) en beweegt dus vanzelf mee met de trein.
+import { settings } from '../core/settings.js';
 import * as THREE from 'three';
 import { clamp } from '../core/util.js';
 import { floorAt as interiorFloor } from '../trains/interior.js';
@@ -37,7 +38,7 @@ export class Player {
     if (len > 0) {
       const dx = mx / len * sp * dt, dz = mz / len * sp * dt;
       this.tryMove(dx, dz, ctx);
-      this.bob = Math.sin(performance.now() * 0.011 * run) * 0.025;
+      this.bob = Math.sin(performance.now() * 0.011 * run) * 0.025 * (settings.walkBob ?? 0); // 7.0: loopbeweging instelbaar, standaard uit
     } else this.bob *= 0.8;
     // vloer
     const fy = this.floorAt(this.p.x, this.p.z, this.p.y); if (fy !== null) this.p.y += (fy - this.p.y) * Math.min(1, dt * 14);

@@ -399,5 +399,9 @@
  "xfer.done": "Changed at {st} – {route}",
  "setup.routes": "Routes",
  "setup.journeys": "Through journeys (seamless across route borders)",
- "msg.atpTrip": "Train protection emergency brake: {r}"
+ "msg.atpTrip": "Train protection emergency brake: {r}",
+ "prof.m4battery": "MacBook Air M4 – Battery saver",
+ "prof.m4balanced": "MacBook Air M4 – Balanced",
+ "prof.m4quality": "MacBook Air M4 – Quality",
+ "prof.mobile": "Mobile (iPhone/iPad)"
 }

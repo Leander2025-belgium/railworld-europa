@@ -399,5 +399,9 @@
  "xfer.done": "Umgestiegen in {st} – {route}",
  "setup.routes": "Strecken",
  "setup.journeys": "Durchgehende Reisen (nahtlos über Streckengrenzen)",
- "msg.atpTrip": "Zwangsbremsung der Zugbeeinflussung: {r}"
+ "msg.atpTrip": "Zwangsbremsung der Zugbeeinflussung: {r}",
+ "prof.m4battery": "MacBook Air M4 – Akku sparen",
+ "prof.m4balanced": "MacBook Air M4 – Ausgewogen",
+ "prof.m4quality": "MacBook Air M4 – Qualität",
+ "prof.mobile": "Mobil (iPhone/iPad)"
 }

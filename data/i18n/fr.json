@@ -399,5 +399,9 @@
  "xfer.done": "Correspondance à {st} – {route}",
  "setup.routes": "Lignes",
  "setup.journeys": "Voyages continus (sans rupture entre lignes)",
- "msg.atpTrip": "Freinage d'urgence du contrôle de vitesse : {r}"
+ "msg.atpTrip": "Freinage d'urgence du contrôle de vitesse : {r}",
+ "prof.m4battery": "MacBook Air M4 – Économie de batterie",
+ "prof.m4balanced": "MacBook Air M4 – Équilibré",
+ "prof.m4quality": "MacBook Air M4 – Qualité",
+ "prof.mobile": "Mobile (iPhone/iPad)"
 }

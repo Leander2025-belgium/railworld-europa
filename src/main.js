@@ -53,8 +53,14 @@ class App {
   }
   loop() {
     if (this._looping) return; this._looping = true; let last = performance.now(); // één lus; leest altijd het actuele spel (nodig voor overstappen)
-    const f = (now) => { requestAnimationFrame(f); const g = this.game; if (!g || !g.running) { last = now; return; } const cap = gfx().fpsCap; if (cap && now - last < 1000 / cap - 2) return; const dt = Math.min(0.1, (now - last) / 1000); last = now; /* FPS-limiet (Batterijbesparing) */ this.input.pollPad(); this.keys(g); try { g.frame(dt); } catch (e) { console.error(e); } this.ui.hudFrame(dt); this.ui.frameStats(dt); this.input.endFrame(); };
+    const f = (now) => { requestAnimationFrame(f); const g = this.game; if (!g || !g.running) { last = now; return; } const cap = settings.fpsLimit || gfx().fpsCap; if (cap && now - last < 1000 / cap - 1.5) return; const dt = Math.min(0.1, (now - last) / 1000); last = now; /* FPS-limiet: handmatig of uit het profiel */ this.dynRes(g, dt, cap); this.input.pollPad(); this.keys(g); try { g.frame(dt); } catch (e) { console.error(e); } this.ui.hudFrame(dt); this.ui.frameStats(dt); this.input.endFrame(); };
     requestAnimationFrame(f);
+  }
+  // 7.0: dynamische resolutie op basis van gemeten frametijden (geen temperatuur: die is in de browser niet betrouwbaar leesbaar)
+  dynRes(g, dt, cap) {
+    const D = this._dr || (this._dr = { ema: 1 / 60, t: 0, n: 0 }); D.ema += (dt - D.ema) * 0.05; D.t += dt; D.n++;
+    if (settings.dynRes === false || !g.r?.setResScale || D.t < 1.0 || D.n < 20) return; const target = 1 / Math.min(cap || 60, 60), sc = g.r.resScale || 1; D.t = 0; D.n = 0;
+    if (D.ema > target * 1.2) g.r.setResScale(sc - 0.1); else if (D.ema < target * 0.8 && sc < 1) g.r.setResScale(sc + 0.05);
   }
   keys(g) {
     const I = this.input;

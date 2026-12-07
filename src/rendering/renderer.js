@@ -86,7 +86,7 @@ export class Renderer {
   }
   applyProfile() {
     const g = gfx(), r = this.renderer; this.g = g;
-    r.setPixelRatio(Math.min(devicePixelRatio || 1, g.pixelRatio)); r.setSize(innerWidth, innerHeight, false);
+    this.resScale = this.resScale || 1; r.setPixelRatio(Math.min(devicePixelRatio || 1, g.pixelRatio) * this.resScale); r.setSize(innerWidth, innerHeight, false);
     r.shadowMap.enabled = g.shadows > 0; this.sun.castShadow = g.shadows > 0;
     if (g.shadows) { this.sun.shadow.mapSize.set(g.shadows, g.shadows); if (this.sun.shadow.map) { this.sun.shadow.map.dispose(); this.sun.shadow.map = null; } const ext = g.shadows >= 4096 ? 160 : g.shadows >= 2048 ? 120 : 80; Object.assign(this.sun.shadow.camera, { left: -ext, right: ext, top: ext, bottom: -ext, near: 1, far: 1500 }); this.sun.shadow.camera.updateProjectionMatrix(); }
     this.camera.far = g.view + 3000; this.camera.updateProjectionMatrix();
@@ -104,6 +104,8 @@ export class Renderer {
       this.composer = c;
     }
   }
+  // 7.0: dynamische resolutie: schaal 0,5–1 op de pixelverhouding van het profiel (zonder de postprocessing opnieuw op te bouwen)
+  setResScale(f) { f = Math.max(0.5, Math.min(1, f)); if (Math.abs(f - (this.resScale || 1)) < 0.02) return; this.resScale = f; this.renderer.setPixelRatio(Math.min(devicePixelRatio || 1, this.g.pixelRatio) * f); this.resize(); }
   resize() { this.camera.aspect = innerWidth / innerHeight; this.camera.updateProjectionMatrix(); this.renderer.setSize(innerWidth, innerHeight, false); if (this.composer) { const s = this.renderer.getDrawingBufferSize(new THREE.Vector2()); this.composer.setSize(s.x, s.y); if (this.gtao) this.gtao.setSize(s.x, s.y); } }
   // atmosfeer bijwerken vanuit zonnestand + weer
   setAtmosphere(sunDir, w, gameTime) {

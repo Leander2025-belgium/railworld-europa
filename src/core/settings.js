@@ -7,16 +7,21 @@ export const PROFILES = {
   high:      { pixelRatio: 1.5,  shadows: 2048, smaa: true,  bloom: true,  gtao: false, view: 6500, ahead: 6500, behind: 2000, lateral: 1000, trees: 0.9,  grass: 0.8,  buildings: 1.0,  texSize: 512, fog: 1.1, rainDrops: 5000, aiRender: 14, assets: 1 },
   ultra:     { pixelRatio: 1.75, shadows: 4096, smaa: true,  bloom: true,  gtao: true,  view: 8500, ahead: 8000, behind: 2500, lateral: 1200, trees: 1.0,  grass: 1.0,  buildings: 1.0,  texSize: 1024, fog: 1.2, rainDrops: 7000, aiRender: 20, assets: 1 },
   cinematic: { pixelRatio: 2.0,  shadows: 4096, smaa: true,  bloom: true,  gtao: true,  view: 9500, ahead: 9000, behind: 3000, lateral: 1300, trees: 1.0,  grass: 1.0,  buildings: 1.0,  texSize: 1024, fog: 1.3, rainDrops: 9000, aiRender: 24, grade: true, assets: 1 },
+  // 7.0: Apple Silicon (MacBook Air M4, passief gekoeld) en mobiel (iPhone/iPad, Safari). dynRes: dynamische resolutie actief.
+  m4battery:  { pixelRatio: 0.85, shadows: 0,    smaa: false, bloom: false, gtao: false, view: 2800, ahead: 3000, behind: 1000, lateral: 550,  trees: 0.35, grass: 0,   buildings: 0.55, texSize: 256, fog: 0.75, rainDrops: 1000, aiRender: 5, assets: 0.5, fpsCap: 30, dynRes: true },
+  m4balanced: { pixelRatio: 1.25, shadows: 1024, smaa: true,  bloom: false, gtao: false, view: 4800, ahead: 5000, behind: 1600, lateral: 800,  trees: 0.65, grass: 0.4, buildings: 0.85, texSize: 512, fog: 1.0, rainDrops: 3000, aiRender: 10, assets: 1, fpsCap: 60, dynRes: true },
+  m4quality:  { pixelRatio: 1.75, shadows: 2048, smaa: true,  bloom: true,  gtao: false, view: 6500, ahead: 6500, behind: 2000, lateral: 1000, trees: 0.9,  grass: 0.8, buildings: 1.0,  texSize: 1024, fog: 1.1, rainDrops: 5000, aiRender: 14, assets: 1, fpsCap: 60, dynRes: true },
+  mobile:     { pixelRatio: 0.75, shadows: 0,    smaa: false, bloom: false, gtao: false, view: 2200, ahead: 2400, behind: 800,  lateral: 450,  trees: 0.25, grass: 0,   buildings: 0.45, texSize: 256, fog: 0.7, rainDrops: 500, aiRender: 3, assets: 0.3, fpsCap: 30, dynRes: true, crowdMax: 40 },
   photo:     { pixelRatio: 2.0,  shadows: 4096, smaa: true,  bloom: true,  gtao: true,  view: 11000, ahead: 10500, behind: 3500, lateral: 1500, trees: 1.0, grass: 1.0, buildings: 1.0, texSize: 1024, fog: 1.4, rainDrops: 9000, aiRender: 24, grade: true, assets: 1 }
 };
 const KEY = 'tsd2.settings';
-const DEFAULTS = { cabFov: 62, cabPitch: -5, camMotion: 0.5, hudMode: 'realistic', lang: 'nl', profile: 'high', custom: null, hud: 'full', difficulty: 'beginner', volume: { master: 0.8, train: 0.9, env: 0.7, voice: 0.9 }, voice: true, subtitles: true, sensitivity: 1, invertY: false, showDiag: false, traffic: true, events: true, eventRate: 1, autoSave: true };
+const DEFAULTS = { cabFov: 62, cabPitch: -5, camMotion: 0.5, camPreset: 'stable', camShake: 0, camSway: 0, camVert: 0, camTilt: 0, camSmooth: 0.3, camHeight: 0, camDist: 1, walkBob: 0, fpsLimit: 0, dynRes: true, hudMode: 'realistic', lang: 'nl', profile: 'high', custom: null, hud: 'full', difficulty: 'beginner', volume: { master: 0.8, train: 0.9, env: 0.7, voice: 0.9 }, voice: true, subtitles: true, sensitivity: 1, invertY: false, showDiag: false, traffic: true, events: true, eventRate: 1, autoSave: true };
 export const settings = load();
 function load() {
   let s = {}; try { s = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { s = {}; }
   const out = { ...DEFAULTS, ...s, volume: { ...DEFAULTS.volume, ...(s.volume || {}) } };
   if (!s.lang) { const nl = (navigator.language || 'nl').slice(0, 2); out.lang = ['nl', 'de', 'en', 'fr'].includes(nl) ? nl : 'en'; }
-  if (!s.profile) { const mobile = /Android|iPhone|iPad|Mobile/i.test(navigator.userAgent); out.profile = mobile ? 'low' : 'high'; }
+  if (!s.profile) { const mobile = /Android|iPhone|iPad|Mobile/i.test(navigator.userAgent); out.profile = mobile ? 'mobile' : (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints === 0 ? 'm4balanced' : 'high'); /* 7.0 */ }
   return out;
 }
 export function saveSettings() { try { localStorage.setItem(KEY, JSON.stringify(settings)); } catch (e) { /* opslag niet beschikbaar */ } }

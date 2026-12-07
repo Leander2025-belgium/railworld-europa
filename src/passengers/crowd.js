@@ -2,6 +2,7 @@
 // stappen in/uit, reageren op vertraging en perronwijzigingen. Alleen stations dicht bij de camera worden gesimuleerd.
 import { ORIGIN } from '../world/origin.js';
 import { mulberry } from '../core/util.js';
+import { gfx } from '../core/settings.js';
 
 export class StationCrowds {
   constructor(crowd, game) { this.crowd = crowd; this.game = game; this.agents = []; this.rnd = mulberry(4242); this.tick = 0; }
@@ -9,7 +10,7 @@ export class StationCrowds {
   path(sv, keys) { return keys.map(k => sv.nodes[k]).filter(Boolean).map(n => ({ x: n.x, y: n.y, z: n.z })); }
   target(sv) { // populatiedoel o.b.v. drukte (spits) en stationsgrootte
     const h = (this.game.time % 86400) / 3600; const rush = (h > 6.5 && h < 9) || (h > 16 && h < 19) ? 1.6 : h < 6 || h > 22 ? 0.35 : 1;
-    const base = sv.st.layout === 'hbf' ? 70 : sv.st.cat >= 2 ? 34 : 12; return Math.round(base * rush * (this.game.crowdFactor ?? 1));
+    const base = sv.st.layout === 'hbf' ? 70 : sv.st.cat >= 2 ? 34 : 12; const g = gfx(); return Math.min(g.crowdMax || 1e9, Math.round(base * rush * (this.game.crowdFactor ?? 1))); // 7.0: mobiel profiel begrenst reizigers
   }
   spawnDeparting(sv) {
     const deps = this.game.departures(sv.st.id, 1800).filter(d => d.trackId); if (!deps.length) return;

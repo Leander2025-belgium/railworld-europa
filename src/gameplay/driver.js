@@ -1,5 +1,6 @@
 // Machinistenmodus.
 import { KEY_ACTIONS, keysFor, virtualCode } from '../ui/keyControls.js';
+import { curvature, damp } from '../core/motion.js';
 import * as THREE from 'three';
 import { Cab } from '../trains/cab.js';
 import { PZB, LZB, SIFA, NationalATP, atpFor } from '../signalling/protection.js';
@@ -157,7 +158,9 @@ export function installDriver(game) {
       cab.speedFac = Math.abs(ph.v) / 40; cab.update(dt, D, info, { rain: game.weather.s.rain, snow: game.weather.s.snow });
     }
     // cabinebeweging (dwarsversnelling, schokken)
-    const R = game.route.radiusAt(sim.sFront); const lat = ph.v * ph.v / Math.max(R, 50) * game.route.curveSign(sim.sFront) * sim.dir; game.roll = clamp(-lat * 0.012, -0.04, 0.04) + Math.sin(game.t * 7.3) * 0.0015 * Math.min(1, Math.abs(ph.v) / 30); game.swayY = Math.sin(game.t * 11) * 0.003 * Math.min(1, Math.abs(ph.v) / 30) - ph.a * 0.004;
+    // 7.0: bewegingssignalen voor de camera (gedempt, framerate-onafhankelijk); de camera schaalt ze met de instellingen (Stable = 0)
+    { const k = curvature(game.route, sim.sFront); const lat = clamp(ph.v * ph.v * k * sim.dir, -2, 2); const M = game.motion || (game.motion = { roll: 0, lat: 0, vert: 0 });
+      M.roll = damp(M.roll, clamp(-lat * 0.012, -0.04, 0.04), 3, dt); M.lat = damp(M.lat, clamp(-lat * 0.012, -0.03, 0.03), 2.5, dt); M.vert = damp(M.vert, clamp(-ph.a * 0.004, -0.01, 0.01), 4, dt); game.roll = M.roll; }
     // HUD-gegevens
     game.hud = hudData();
   };

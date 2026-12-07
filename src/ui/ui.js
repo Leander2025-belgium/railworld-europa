@@ -1,5 +1,6 @@
 // Gebruikersinterface: hoofdmenu (met live 3D-trein), nieuwe rit, treinencollectie, wereldkaart, carrière,
 // instellingen, HUD, smartphone, dialogen, laadscherm en diagnose.
+import { CAM_PRESETS, CAM_KEYS } from '../core/motion.js';
 import { mountKeyBar, updateKeyBar, keySettingsHtml, wireKeySettings, allBoundKeys } from './keyControls.js';
 import { compat } from '../core/compat.js';
 import { aspectLabel } from '../signalling/protection.js';
@@ -151,7 +152,13 @@ export class UI {
       <label>${t('set.hudMode')}<select id="xHudM">${opts(['beginner', 'realistic', 'expert'].map(x => [x, t('hudm.' + x)]), S.hudMode || 'realistic')}</select></label>
       <label>${t('set.cabFov')} <output>${S.cabFov}</output><input id="xFov" type="range" min="45" max="85" step="1" value="${S.cabFov}" oninput="this.previousElementSibling.value=this.value"></label>
       <label>${t('set.cabPitch')} <output>${S.cabPitch}</output><input id="xPitch" type="range" min="-15" max="5" step="1" value="${S.cabPitch}" oninput="this.previousElementSibling.value=this.value"></label>
-      <label>${t('set.camMotion')}<input id="xMot" type="range" min="0" max="1" step="0.1" value="${S.camMotion}"></label>
+      <h4>Camera</h4><label>Camerapreset<select id="xCamP">${opts([['stable', 'Stable (standaard, geen trillingen)'], ['realistic', 'Realistic (subtiele vering)'], ['cinematic', 'Cinematic (meer beweging)'], ['custom', 'Eigen instelling']], S.camPreset || 'stable')}</select></label>
+      ${[['camShake', 'Cabinetrillingen'], ['camSway', 'Zijwaartse beweging'], ['camVert', 'Verticale beweging'], ['camTilt', 'Kanteling in bochten'], ['camSmooth', 'Cameravloeiendheid'], ['walkBob', 'Loopbeweging (reiziger)']].map(([k, l]) => `<label>${l} <output>${Math.round((S[k] ?? 0) * 100)}%</output><input class="xCam" data-k="${k}" type="range" min="0" max="1" step="0.05" value="${S[k] ?? 0}" oninput="this.previousElementSibling.value=Math.round(this.value*100)+'%'"></label>`).join('')}
+      <label>Camerahoogte (cabine) <output>${(S.camHeight || 0).toFixed(2)} m</output><input id="xCamH" type="range" min="-0.3" max="0.3" step="0.02" value="${S.camHeight || 0}" oninput="this.previousElementSibling.value=(+this.value).toFixed(2)+' m'"></label>
+      <label>Camera-afstand (buiten) <output>${(S.camDist || 1).toFixed(2)}×</output><input id="xCamD" type="range" min="0.5" max="2" step="0.05" value="${S.camDist || 1}" oninput="this.previousElementSibling.value=(+this.value).toFixed(2)+'×'"></label>
+      <p class="mut small">Bewegingsonscherpte (motion blur) bestaat niet in deze game; er is niets uit te schakelen.</p>
+      <h4>Prestaties</h4><label>FPS-limiet<select id="xFps">${opts([[0, 'Volgens profiel'], [30, '30'], [45, '45'], [60, '60'], [90, '90'], [120, '120']], +(S.fpsLimit || 0))}</select></label>
+      <label class="chk"><input id="xDyn" type="checkbox" ${S.dynRes !== false ? 'checked' : ''}> Dynamische resolutie (houdt de framerate stabiel)</label>
       <label>${t('set.difficulty')}<select id="xDiff">${opts(['beginner', 'advanced', 'expert'].map(x => [x, t('diff.' + x)]), S.difficulty)}</select></label>
       ${['master', 'train', 'env', 'voice'].map(k => `<label>${t('vol.' + k)}<input type="range" min="0" max="1" step="0.05" value="${S.volume[k]}" data-vol="${k}"></label>`).join('')}
       <label class="chk"><input id="xVoice" type="checkbox" ${S.voice ? 'checked' : ''}> ${t('set.voice')}</label><label class="chk"><input id="xSubs" type="checkbox" ${S.subtitles ? 'checked' : ''}> ${t('set.subs')}</label>
@@ -160,10 +167,11 @@ export class UI {
       ${keySettingsHtml()}
       <h4>${t('set.saves')}</h4><div id="slots"></div>`;
     wireKeySettings($('#settingsBody'));
+    $('#xCamP').onchange = e => { const p = CAM_PRESETS[e.target.value]; if (p) document.querySelectorAll('.xCam').forEach(i => { if (i.dataset.k in p) { i.value = p[i.dataset.k]; i.previousElementSibling.value = Math.round(p[i.dataset.k] * 100) + '%'; } }); };
     $('#xProf').onchange = e => { $('#xCustom').hidden = e.target.value !== 'custom'; };
     const slots = $('#slots'); for (const s of this.app.saves.list()) { const row = h('div', { class: 'slot' }, `<span>${s.id === 'auto' ? t('save.auto') : t('save.slot') + ' ' + s.id}: ${s.meta ? new Date(s.meta.time).toLocaleString() + ' · ' + (s.meta.train || s.meta.mode) : '—'}</span>`); if (s.meta) { const b = h('button', {}, t('save.load')); b.onclick = () => this.app.loadSave(s.id); const d = h('button', {}, '🗑'); d.onclick = () => { this.app.saves.remove(s.id); this.settingsScreen(); }; row.append(b, d); } slots.appendChild(row); }
     $('#btnSettingsSave').onclick = async () => { S.lang = $('#xLang').value; S.profile = $('#xProf').value; if (S.profile === 'custom') S.custom = { ...PROFILES.high, view: +$('#cView').value, ahead: +$('#cView').value, shadows: +$('#cSh').value, trees: +$('#cTrees').value, grass: +$('#cGrass').value, pixelRatio: +$('#cPx').value, bloom: $('#cBloom').checked, gtao: $('#cAo').checked };
-      S.hud = $('#xHud').value; S.hudMode = $('#xHudM').value; S.sandbox = $('#xSandbox').checked; S.cabFov = +$('#xFov').value; S.cabPitch = +$('#xPitch').value; S.camMotion = +$('#xMot').value; S.difficulty = $('#xDiff').value; document.querySelectorAll('[data-vol]').forEach(i => S.volume[i.dataset.vol] = +i.value); S.voice = $('#xVoice').checked; S.subtitles = $('#xSubs').checked; S.autoSave = $('#xAuto').checked; S.showDiag = $('#xDiag').checked; S.sensitivity = +$('#xSens').value; S.invertY = $('#xInv').checked;
+      S.hud = $('#xHud').value; S.hudMode = $('#xHudM').value; S.sandbox = $('#xSandbox').checked; S.cabFov = +$('#xFov').value; S.cabPitch = +$('#xPitch').value; document.querySelectorAll('.xCam').forEach(i => S[i.dataset.k] = +i.value); S.camHeight = +$('#xCamH').value; S.camDist = +$('#xCamD').value; S.fpsLimit = +$('#xFps').value; S.dynRes = $('#xDyn').checked; { const pr = $('#xCamP').value, P = CAM_PRESETS[pr]; S.camPreset = P && CAM_KEYS.every(k => Math.abs(S[k] - P[k]) < 1e-6) ? pr : 'custom'; } S.difficulty = $('#xDiff').value; document.querySelectorAll('[data-vol]').forEach(i => S.volume[i.dataset.vol] = +i.value); S.voice = $('#xVoice').checked; S.subtitles = $('#xSubs').checked; S.autoSave = $('#xAuto').checked; S.showDiag = $('#xDiag').checked; S.sensitivity = +$('#xSens').value; S.invertY = $('#xInv').checked;
       saveSettings(); audio.setVolumes(); await loadLang(S.lang); applyI18n(); this.toast(t('set.saved'), 'good'); this.menu(); };
   }
   // ---------------- laadscherm ----------------

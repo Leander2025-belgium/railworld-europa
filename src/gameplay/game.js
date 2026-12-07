@@ -20,6 +20,7 @@ import { AssetManager } from '../assets/AssetManager.js';
 import { Crowd } from '../passengers/people.js';
 import { StationCrowds } from '../passengers/crowd.js';
 import { Player } from '../passengers/player.js';
+import { damp, renderS, camVal } from '../core/motion.js';
 import { Weather, Precip, sunDirection, SEASON_DAY, liveWeather } from '../weather/weather.js';
 import { audio } from '../audio/audio.js';
 import { gfx, settings } from '../core/settings.js';
@@ -56,6 +57,7 @@ export async function loadRoute(id) {
   return DATA;
 }
 const SIM_DT = 1 / 30;
+const _ce = new THREE.Vector3(), _cq = new THREE.Quaternion(), _cr = new THREE.Vector3(), _cd = new THREE.Vector3(), _cu = new THREE.Vector3(), _cl = new THREE.Vector3(); // 7.0: geen allocaties per frame in de cabinecamera
 export class Game {
   constructor(canvas, input) { this.canvas = canvas; this.input = input; this.views = new Map(); this.stationViews = new Map(); this.timeScale = 1; this.paused = false; this.camMode = 'cab'; this.cam = { yaw: 0, pitch: 0, dist: 1, free: null }; this.accum = 0; this.t = 0; this.tickets = []; this.platformChanges = new Map(); this.toastLog = []; }
   async start(cfg, progress = () => { }) {
@@ -192,7 +194,7 @@ export class Game {
     else if (this.mode === 'passenger' || this.mode === 'free') { this.setCam('fp'); const st = (this.infra.stationById[cfg.from] || this.infra.stations.find(x => x.passenger && x.layout) || this.infra.stations[0]); this.startStation = st; this.camWorldOverride = this.route.pos(st.s, (st.buildingSide || 1) * 70, 2, {}); this.pendingSpace = () => this.enterStationPlaza(st); }
     else if (this.mode === 'dispatcher') { this.setCam('drone'); const st = this.infra.stationById[cfg.from] || this.infra.stations[Math.floor(this.infra.stations.length / 2)]; this.camWorldOverride = this.route.pos(st.s, 0, 0, {}); this.dispFocus = st.s; }
   }
-  setCam(m) { const prevW = (m === 'free' || m === 'photo') && this.camMode !== 'free' && this.camMode !== 'photo' ? { ...this.cameraWorld() } : null; this.camMode = m; this.cam.yaw = m === 'side' ? Math.PI / 2 : 0; this.cam.pitch = m === 'chase' ? 0.22 : m === 'drone' ? 0.95 : m === 'side' ? 0.08 : m === 'cab' ? (settings.cabPitch ?? -5) * Math.PI / 180 : 0; if (m === 'cab' && this.camera) { this.camera.fov = settings.cabFov || 62; this.camera.updateProjectionMatrix(); } this.cam.dist = 1; this.tsPos = null; this.cinT = 0; if (m === 'free' || m === 'photo') { const p = prevW || this.cam.free || this.cameraWorld(); /* v4-fout: cameraWorld() gaf in vrije modus nog null terug */ this.cam.free = { x: p.x, y: p.y, z: p.z, yaw: 0, pitch: 0 }; } bus.emit('cam', m); }
+  setCam(m) { if (this.camera && m !== this.camMode && !(settings.camBlend === false)) { this._blend = { t: 0.35, T: 0.35, p: this.camera.position.clone(), q: this.camera.quaternion.clone(), ox: ORIGIN.x, oz: ORIGIN.z }; } const prevW = (m === 'free' || m === 'photo') && this.camMode !== 'free' && this.camMode !== 'photo' ? { ...this.cameraWorld() } : null; this.camMode = m; this.cam.yaw = m === 'side' ? Math.PI / 2 : 0; this.cam.pitch = m === 'chase' ? 0.22 : m === 'drone' ? 0.95 : m === 'side' ? 0.08 : m === 'cab' ? (settings.cabPitch ?? -5) * Math.PI / 180 : 0; if (m === 'cab' && this.camera) { this.camera.fov = settings.cabFov || 62; this.camera.updateProjectionMatrix(); } this.cam.dist = 1; this.tsPos = null; this.cinT = 0; if (m === 'free' || m === 'photo') { const p = prevW || this.cam.free || this.cameraWorld(); /* v4-fout: cameraWorld() gaf in vrije modus nog null terug */ this.cam.free = { x: p.x, y: p.y, z: p.z, yaw: 0, pitch: 0 }; } bus.emit('cam', m); }
   cameraWorld() {
     if (this.camWorldOverride && !this.player?.space && this.camMode !== 'free') return this.camWorldOverride;
     if (this.camMode === 'free' || this.camMode === 'photo') return this.cam.free;
@@ -207,13 +209,17 @@ export class Game {
     const realDt = Math.min(0.1, dt); this.t += realDt;
     if (!this.paused) {
       this.accum += realDt * this.timeScale; let n = 0;
-      while (this.accum >= SIM_DT && n < 40) { this.simStep(SIM_DT); this.accum -= SIM_DT; n++; }
+      while (this.accum >= SIM_DT && n < 40) { const T = this.traffic.trains; for (let i = 0; i < T.length; i++) { T[i]._sPrev = T[i].sFront; T[i]._dPrev = T[i].dir; } this.simStep(SIM_DT); this.accum -= SIM_DT; n++; }
       if (n >= 40) this.accum = 0;
     }
+    // 7.0 Smooth Motion: vaste fysicastap (SIM_DT) + interpolatie van de weergave (alpha), zodat de trein bij 30/60/120 FPS even vloeiend beweegt.
+    // Volgorde: invoer/modus -> wereld (kan de floating origin verschuiven) -> treinen plaatsen (geïnterpoleerd) -> camera vanuit die
+    // actuele treintransformatie -> rest -> renderen. Vroeger kwam de camera vóór het plaatsen: één frame achter op de cabine (trillen).
+    this.simAlpha = this.paused ? 1 : Math.min(1, Math.max(0, this.accum / SIM_DT));
     this.modeFrame && this.modeFrame(realDt);
-    this.updateCamera(realDt);
     this.updateWorld(realDt);
     this.ensureStations(); this.updateViews();
+    this.updateCamera(realDt);
     this.updateStationsAndPeople(realDt);
     this.updateAtmosphere(realDt);
     this.updateAudio(realDt);
@@ -253,7 +259,8 @@ export class Game {
     for (const [id, v] of this.views) if (!keep.has(id) || !this.traffic.byId.has(id)) { v.dispose(); this.views.delete(id); audio.dropAI(id); }
     for (const [tr] of want.slice(0, max + 1)) { if (!this.views.has(tr.id)) { const v = new TrainView(tr, this.catalog, this.scene); this.views.set(tr.id, v); } }
     const night = this.r.nightF || 0;
-    for (const [id, v] of this.views) { const sim = v.sim; const prev = v.prevS ?? sim.sFront; v.place(this.route, this.infra); v.animate(this.lastDt || 0.016, Math.abs(sim.sFront - prev), this.t); v.prevS = sim.sFront; sim.doorSide = this.doorSideFor(sim); }
+    const al = this.simAlpha ?? 1;
+    for (const [id, v] of this.views) { const sim = v.sim; const sNow = sim.sFront, sR = renderS(sim, al); const prev = v.prevS ?? sR; sim.sFront = sR; try { v.place(this.route, this.infra); } finally { sim.sFront = sNow; } v.animate(this.lastDt || 0.016, Math.abs(sR - prev), this.t); v.prevS = sR; v.sRender = sR; sim.doorSide = this.doorSideFor(sim); }
   }
   doorSideFor(sim) { const stop = sim.nextStop; const st = stop && this.infra.stationById[stop.station]; const tr = st && (sim.assign[st.id] || st.tracks.find(x => x.id === stop.trackId)); if (sim.state === 'dwell') { const prevStop = sim.run.stops[sim.stopIdx]; const st2 = prevStop && this.infra.stationById[prevStop.station]; const tr2 = st2 && sim.assign[st2.id]; if (tr2) return tr2.doorSide || 1; } return tr?.doorSide || 1; }
   updateStationsAndPeople(dt) {
@@ -298,20 +305,36 @@ export class Game {
   updateCamera(dt) {
     const cam = this.camera, look = this.input.consumeLook(), sens = 0.0028 * settings.sensitivity * (settings.invertY ? -1 : 1);
     const inside = this.camMode === 'cab' || this.camMode === 'fp' || this.camMode === 'seat';
-    if (!this.cabDrag) { this.cam.yaw += look.dx * 0.0028 * settings.sensitivity * (inside ? 1 : 1); this.cam.pitch = clamp(this.cam.pitch + look.dy * sens * (inside ? -1 : 1), inside ? -1.3 : -0.2, inside ? 1.3 : 1.5); }
+    const C = this.cam; if (C._ay !== C.yaw || C.ty == null) C.ty = C.yaw; if (C._ap !== C.pitch || C.tp == null) C.tp = C.pitch; // extern gezet -> doel volgt
+    if (!this.cabDrag) { C.ty += look.dx * 0.0028 * settings.sensitivity; C.tp = clamp(C.tp + look.dy * sens * (inside ? -1 : 1), inside ? -1.3 : -0.2, inside ? 1.3 : 1.5); }
+    const sm = camVal('camSmooth'); if (sm <= 0.01) { C.yaw = C.ty; C.pitch = C.tp; } else { const k = 4 + (1 - sm) * 60; C.yaw = damp(C.yaw, C.ty, k, dt); C.pitch = damp(C.pitch, C.tp, k, dt); } C._ay = C.yaw; C._ap = C.pitch; // 7.0: instelbare cameravloeiendheid
     if (this.input.wheel) { if (inside) { cam.fov = clamp(cam.fov + this.input.wheel * 3, 30, 85); cam.updateProjectionMatrix(); } else this.cam.dist = clamp(this.cam.dist * (1 + this.input.wheel * 0.1), 0.25, 4); }
     const ft = this.focusTrain(); const v = ft && this.views.get(ft.id);
     const lead = v && v.cars[0];
     const orbit = (target, dist, yaw, pitch, q) => { const o = new THREE.Vector3(-Math.cos(yaw) * Math.cos(pitch) * dist, Math.sin(pitch) * dist + 1, Math.sin(yaw) * Math.cos(pitch) * dist); if (q) o.applyQuaternion(q); const p = target.clone().add(o); const g = this.groundY(p.x + ORIGIN.x, p.z + ORIGIN.z) + 1.0; if (p.y < g) p.y = g; this.occludeCam(target, p, v); this.smoothCam(p, target, dt); };
     switch (this.camMode) {
-      case 'cab': { if (!lead) break; const cabEye = this.cabEye ? this.cabEye() : null; if (cabEye) { lead.body.updateWorldMatrix(true, false); const e = cabEye.clone().applyMatrix4(lead.body.matrixWorld); const mo = settings.camMotion ?? 0.5; const shake = ft.phys.v > 1 ? (Math.sin(this.t * 31) * 0.6 + Math.sin(this.t * 13.7) * 0.4) * 0.0025 * mo * Math.min(1, Math.abs(ft.phys.v) / 40) : 0; cam.position.set(e.x, e.y + shake + (this.swayY || 0) * mo * 2, e.z); const d = new THREE.Vector3(Math.cos(this.cam.yaw) * Math.cos(this.cam.pitch), Math.sin(this.cam.pitch), Math.sin(this.cam.yaw) * Math.cos(this.cam.pitch)); const q = new THREE.Quaternion(); lead.body.getWorldQuaternion(q); d.applyQuaternion(q); cam.up.set(0, 1, 0).applyAxisAngle(d.clone().normalize(), this.roll || 0); cam.lookAt(cam.position.clone().add(d)); cam.up.set(0, 1, 0); } break; }
-      case 'chase': if (lead) orbit(lead.g.position.clone().add(new THREE.Vector3(0, 2.5, 0)), 42 * this.cam.dist, this.cam.yaw, this.cam.pitch, lead.g.quaternion); break;
+      case 'cab': { if (!lead) break; const cabEye = this.cabEye ? this.cabEye() : null; if (cabEye) {
+        // 7.0: camera vast aan de (geïnterpoleerde) cabine. Alle kunstmatige effecten zijn instelbaar (0 = echt uit).
+        lead.body.updateWorldMatrix(true, false); const e = _ce.copy(cabEye); e.y += settings.camHeight || 0; e.applyMatrix4(lead.body.matrixWorld);
+        const q = _cq; lead.body.getWorldQuaternion(q); const M = this.motion || {};
+        const shk = camVal('camShake'), vert = camVal('camVert'), sway = camVal('camSway'), tilt = camVal('camTilt');
+        const vf = Math.min(1, Math.abs(ft.phys.v) / 40);
+        const vib = shk > 0 && ft.phys.v > 1 ? (Math.sin(this.t * 31) * 0.6 + Math.sin(this.t * 13.7) * 0.4) * 0.0025 * shk * vf : 0;
+        const vy = vib + (M.vert || 0) * vert, vx = (M.lat || 0) * sway;
+        _cr.set(0, 0, 1).applyQuaternion(q); cam.position.set(e.x + _cr.x * vx, e.y + vy, e.z + _cr.z * vx);
+        const d = _cd.set(Math.cos(this.cam.yaw) * Math.cos(this.cam.pitch), Math.sin(this.cam.pitch), Math.sin(this.cam.yaw) * Math.cos(this.cam.pitch)).applyQuaternion(q);
+        const roll = (M.roll || 0) * tilt; cam.up.set(0, 1, 0); if (roll) cam.up.applyAxisAngle(_cu.copy(d).normalize(), roll);
+        cam.lookAt(_cl.copy(cam.position).add(d)); cam.up.set(0, 1, 0); } break; }
+      case 'chase': if (lead) orbit(lead.g.position.clone().add(new THREE.Vector3(0, 2.5, 0)), 42 * this.cam.dist * (settings.camDist || 1), this.cam.yaw, this.cam.pitch, lead.g.quaternion); break;
       case 'side': if (lead) { const mid = v.cars[Math.min(2, v.cars.length - 1)].g.position.clone().add(new THREE.Vector3(0, 2.2, 0)); orbit(mid, 30 * this.cam.dist, this.cam.yaw, this.cam.pitch, lead.g.quaternion); } break;
       case 'drone': { const target = lead ? lead.g.position.clone() : this.camTargetPoint(); orbit(target, 160 * this.cam.dist, this.cam.yaw, this.cam.pitch, lead ? lead.g.quaternion : null); break; }
       case 'trackside': case 'platform': case 'cinematic': this.tracksideCam(dt, ft, v); break;
       case 'free': case 'photo': { const f = this.cam.free; const k = this.input; const sp = (k.down('ShiftLeft') ? 60 : 15) * dt; const fw = (k.down('KeyW') || k.down('ArrowUp') ? 1 : 0) - (k.down('KeyS') || k.down('ArrowDown') ? 1 : 0), st = (k.down('KeyD') ? 1 : 0) - (k.down('KeyA') ? 1 : 0), up = (k.down('KeyE') ? 1 : 0) - (k.down('KeyQ') ? 1 : 0); f.yaw = this.cam.yaw; f.pitch = this.cam.pitch; const d = new THREE.Vector3(Math.cos(f.yaw) * Math.cos(f.pitch), Math.sin(f.pitch), Math.sin(f.yaw) * Math.cos(f.pitch)); const r = new THREE.Vector3(-Math.sin(f.yaw), 0, Math.cos(f.yaw)); f.x += (d.x * fw + r.x * st) * sp; f.z += (d.z * fw + r.z * st) * sp; f.y += (d.y * fw + up) * sp; const g = this.groundY(f.x, f.z) + 0.8; if (f.y < g) f.y = g; cam.position.set(f.x - ORIGIN.x, f.y, f.z - ORIGIN.z); cam.lookAt(cam.position.clone().add(d)); break; }
       case 'fp': case 'seat': { if (!this.player.space) break; this.player.yaw = this.cam.yaw; this.player.pitch = this.cam.pitch; const e = this.player.eyeWorld(); cam.position.copy(e); cam.lookAt(e.clone().add(this.player.lookDirWorld())); break; }
     }
+    // 7.0: vloeiende overgang tussen cameramodi (0,35 s, ease-in-out); corrigeert voor een tussentijdse origin-verschuiving
+    const B = this._blend; if (B && B.t > 0) { B.t -= dt; const a = 1 - Math.max(0, B.t) / B.T, e = a * a * (3 - 2 * a); B.p.x -= ORIGIN.x - B.ox; B.p.z -= ORIGIN.z - B.oz; B.ox = ORIGIN.x; B.oz = ORIGIN.z;
+      cam.position.lerpVectors(B.p, _cl.copy(cam.position), e); cam.quaternion.slerpQuaternions(B.q, _cq.copy(cam.quaternion), e); if (B.t <= 0) this._blend = null; }
   }
   // 6.0: camerabotsing. Straal van het doel (trein) naar de gewenste camerapositie tegen stationsgeometrie (overkappingen,
   // hallen, gebouwen) en andere treinen; bij een treffer schuift de camera tot vóór het obstakel. Lost op dat zij- en
