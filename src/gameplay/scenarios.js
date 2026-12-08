@@ -22,7 +22,12 @@ export const CHALLENGES = [
   C('ch-polder', 'Zuinig door Utrecht', 'amsterdam-arnhem', 'ns_virm', 'amsterdam-centraal', 'breukelen', 14 * 3600, 'summer', 'clear', { minEnergy: 80, minAccuracy: 80 }),
   C('ch-kyst', 'Kystbanen op de seconde', 'kystbanen', 'dsb_ir4', 'k-benhavn-h', 'klampenborg', 8 * 3600, 'spring', 'lightRain', { minPunct: 95, minAccuracy: 85 }),
   C('ch-semmering', 'Semmering-precisie', 'semmering', 'obb_railjet', 'wien-meidling', 'baden', 10 * 3600 + 15 * 60, 'summer', 'clear', { minAccuracy: 90, minTotal: 75 }),
-  C('ch-storing', 'Storingsdag in het Zwarte Woud', 'schwarzwald', 'ic2', 'offenburg', 'haslach', 16 * 3600, 'autumn', 'fog', { minTotal: 65, maxSpad: 0 }, { events: true, difficulty: 'expert' })
+  C('ch-storing', 'Storingsdag in het Zwarte Woud', 'schwarzwald', 'ic2', 'offenburg', 'haslach', 16 * 3600, 'autumn', 'fog', { minTotal: 65, maxSpad: 0 }, { events: true, difficulty: 'expert' }),
+  // 8.0 (P3): uitdagingen rond de nieuwe stations en cabines
+  C('ch-kust', 'Ochtendtrein van de kust', 'oostende-brussel', 'nmbs_am08', 'oostende', 'brugge', 6 * 3600 + 50 * 60, 'spring', 'fog', { minPunct: 90, minComfort: 80, maxSpad: 0 }),
+  C('ch-antwerpen', 'Kopstation Antwerpen-Centraal', 'brussel-antwerpen', 'nmbs_hle18', 'mortsel-oude-god', 'antwerpen-centraal', 17 * 3600 + 30 * 60, 'autumn', 'lightRain', { minAccuracy: 85, maxSpad: 0, maxEmergency: 0 }),
+  C('ch-ourthe', 'Door het Ourthedal naar Guillemins', 'gouvy-liege', 'nmbs_am96', 'tilff', 'liege-guillemins', 19 * 3600, 'winter', 'snow', { minSafety: 90, minComfort: 80 }),
+  C('ch-luxemburg', 'Grensoverschrijdend naar Luxemburg', 'brussel-namen-luxembourg', 'nmbs_hle18', 'mamer', 'luxembourg', 8 * 3600 + 20 * 60, 'summer', 'clear', { minPunct: 85, minEnergy: 75 })
 ];
 
 // evaluatie: [{ key, target, value, ok }]

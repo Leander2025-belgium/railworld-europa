@@ -10,6 +10,9 @@ import { t, applyI18n, LANGS, loadLang } from '../core/i18n.js';
 import { settings, saveSettings, PROFILES, gfx } from '../core/settings.js';
 import { fmtTime, fmtDur, fmtDist, bus, clamp, parseTime } from '../core/util.js';
 import { carTemplate } from '../trains/builder.js';
+import { loadTrainModels } from '../trains/glbTrains.js';
+import { dailyContracts, today } from '../gameplay/contracts.js';
+import { buildHall, applyMood, previewSpec, mountMuseumBar } from './museum.js';
 import { ticketPrice } from '../gameplay/passenger.js';
 import { audio } from '../audio/audio.js';
 
@@ -29,20 +32,22 @@ export class UI {
     this.startShowroom();
   }
   startShowroom() {
-    if (this.showroom) { this.showroom.on = true; return; } const cv = $('#showroom'); const r = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: true }); r.setPixelRatio(Math.min(devicePixelRatio, 1.5)); r.toneMapping = THREE.ACESFilmicToneMapping; r.outputColorSpace = THREE.SRGBColorSpace;
+    if (this.showroom) { this.showroom.on = true; return; } const cv = $('#showroom'); const r = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: true, preserveDrawingBuffer: true }); r.setPixelRatio(Math.min(devicePixelRatio, 1.5)); r.toneMapping = THREE.ACESFilmicToneMapping; r.outputColorSpace = THREE.SRGBColorSpace;
     const sc = new THREE.Scene(); const cam = new THREE.PerspectiveCamera(32, 1, 0.1, 500); sc.add(new THREE.HemisphereLight(0xdfe8ff, 0x3a2a20, 1.2)); const sun = new THREE.DirectionalLight(0xffd8b0, 3); sun.position.set(-20, 15, 10); sc.add(sun);
     const pm = new THREE.PMREMGenerator(r); const env = new THREE.Scene(); env.background = new THREE.Color(0xa0b8d8); const ball = new THREE.Mesh(new THREE.SphereGeometry(10, 16, 8), new THREE.MeshBasicMaterial({ color: 0xffd8a8, side: THREE.BackSide })); env.add(ball); sc.environment = pm.fromScene(env).texture;
     const floor = new THREE.Mesh(new THREE.CircleGeometry(30, 48).rotateX(-Math.PI / 2), new THREE.MeshStandardMaterial({ color: 0x1a1f26, roughness: 0.35, metalness: 0.3 })); sc.add(floor);
     const train = new THREE.Group(); sc.add(train);
-    this.showroom = { r, sc, cam, train, on: true, id: null };
-    const loop = () => { requestAnimationFrame(loop); const s = this.showroom; if (!s.on) return; const w = cv.clientWidth, hh = cv.clientHeight; if (cv.width !== Math.floor(w * r.getPixelRatio())) { r.setSize(w, hh, false); cam.aspect = w / hh; cam.updateProjectionMatrix(); } s.ang = (s.ang ?? 0.6) + (s.drag ? 0 : 0.003); cam.position.set(Math.cos(s.ang) * s.dist, 4.2, Math.sin(s.ang) * s.dist); cam.lookAt(s.look || new THREE.Vector3(0, 1.8, 0)); r.render(sc, cam); };
+    this.showroom = { r, sc, cam, train, on: true, id: null, mood: 1, cars: 2 }; buildHall(this.showroom); applyMood(this.showroom, 1); /* 8.0: museumhal */
+    const loop = () => { requestAnimationFrame(loop); const s = this.showroom; if (!s.on) return; const w = cv.clientWidth, hh = cv.clientHeight; if (cv.width !== Math.floor(w * r.getPixelRatio())) { r.setSize(w, hh, false); cam.aspect = w / hh; cam.updateProjectionMatrix(); } s.ang = (s.ang ?? 0.6) + (s.drag || s.spin === false ? 0 : 0.003); cam.position.set(Math.cos(s.ang) * s.dist, 4.2, Math.sin(s.ang) * s.dist); cam.lookAt(s.look || new THREE.Vector3(0, 1.8, 0)); r.render(sc, cam); };
     let dx = null; cv.addEventListener('pointerdown', e => { dx = e.clientX; this.showroom.drag = true; }); addEventListener('pointerup', () => { dx = null; this.showroom.drag = false; }); cv.addEventListener('pointermove', e => { if (dx == null) return; this.showroom.ang += (e.clientX - dx) * 0.01; dx = e.clientX; }); cv.addEventListener('wheel', e => { this.showroom.dist = clamp(this.showroom.dist * (e.deltaY > 0 ? 1.1 : 0.9), 8, 60); }, { passive: true });
     this.showTrain(this.app.data.trains.trains[2].id); loop();
   }
   showTrain(id) {
     const s = this.showroom; if (!s) return; const spec = this.app.data.trains.trains.find(x => x.id === id); s.id = id; s.train.clear();
-    const sp = { ...spec, carLengths: this.app.data.trains.carLengths }; let off = 0;
-    for (const code of spec.formation.slice(0, 2)) { const T = carTemplate(code, sp); const g = new THREE.Group(); const b = new THREE.Group(); if (T.flip) b.rotation.y = Math.PI; g.add(b); for (const p of T.parts) b.add(new THREE.Mesh(p.geo, p.mat)); g.position.x = -off - T.L / 2; s.train.add(g); off += T.L + 0.9; }
+    const sp = { ...previewSpec(spec, s.liv), carLengths: this.app.data.trains.carLengths }; let off = 0;
+    // 8.0: GLB-model laden (eenmalig per type) en daarna opnieuw tonen
+    if ((gfx().trainGlb ?? 1) > 0 && !s.glbTried?.has(id)) { (s.glbTried ||= new Set()).add(id); loadTrainModels(new Set([id])).then(n => { if (n && s.id === id) this.showTrain(id); }).catch(() => {}); }
+    for (const code of spec.formation.slice(0, s.cars || 2)) { const T = carTemplate(code, sp); const g = new THREE.Group(); const b = new THREE.Group(); if (T.flip) b.rotation.y = Math.PI; g.add(b); for (const p of T.parts) b.add(new THREE.Mesh(p.geo, p.mat)); g.position.x = -off - T.L / 2; s.train.add(g); off += T.L + 0.9; }
     s.train.position.x = (spec.formation.length > 1 ? off / 2 : 0) - 4; s.dist = 26; s.look = new THREE.Vector3(0, 2, 0);
   }
   // ---------------- nieuwe rit ----------------
@@ -83,7 +88,7 @@ export class UI {
   collection() {
     this.show('collection'); const L = $('#collList'); L.innerHTML = ''; const cats = ['hst', 'ic', 'regional', 'sbahn', 'freight', 'historic'];
     for (const c of cats) { L.appendChild(h('h4', {}, t('cat.' + c))); for (const tr of this.app.data.trains.trains.filter(x => x.cat === c)) { const b = h('button', { class: 'trainbtn' }, `<b>${tr.name}</b><small>${tr.model}</small>`); b.onclick = () => { this.showTrain(tr.id); this.specs(tr); }; L.appendChild(b); } }
-    this.startShowroom(); this.specs(this.app.data.trains.trains.find(x => x.id === this.showroom.id));
+    this.startShowroom(); this.specs(this.app.data.trains.trains.find(x => x.id === this.showroom.id)); mountMuseumBar(this, $('#collection')).redraw();
   }
   specs(tr) { const p = tr.phys; $('#collSpecs').innerHTML = `<h3>${tr.name}</h3><div class="muted">${tr.model}</div><p>${tr.desc}</p><table>${[[t('spec.vmax'), p.vmax + ' km/h'], [t('spec.power'), (p.powerKW / 1000).toFixed(1) + ' MW'], [t('spec.tractive'), p.tractiveKN + ' kN'], [t('spec.mass'), Math.round(p.massT) + ' t'], [t('spec.length'), tr.lengthM + ' m'], [t('spec.seats'), tr.seats || '—'], [t('spec.built'), tr.built], [t('spec.cars'), tr.formation.length], [t('spec.brake'), p.brakeSystem + (p.edKN ? ' + ED' : '') + (p.mgBrake ? ' + Mg' : '')], [t('spec.protect'), ['PZB 90', tr.lzb ? 'LZB' : null, tr.etcs ? 'ETCS' : null].filter(Boolean).join(', ')]].map(([a, b]) => `<tr><td>${a}</td><td>${b}</td></tr>`).join('')}</table>`; }
   // ---------------- wereldkaart ----------------
@@ -126,8 +131,12 @@ export class UI {
       <h4>${t('career.stats')}</h4><div class="stats">${Object.entries(C.stats).map(([k, v]) => `<div><b>${typeof v === 'number' ? (Math.round(v * 10) / 10) : v}</b><span>${t('stat.' + k)}</span></div>`).join('')}</div>
       <h4>${t('career.certs')}</h4><p>${C.certs.length ? C.certs.map(x => (D.ranks.find(r => r.id === x)?.name[L] || x)).join(' · ') : '—'}</p>
       <h4>${t('career.reports')}</h4><div class="reports">${C.reports.slice(-8).reverse().map(r => `<div>${r.date} · ${r.train} · ${r.km.toFixed(1)} km · <b>${r.total}</b>/100 ${'★'.repeat(r.stars)}</div>`).join('') || '—'}</div>
+      <h4>📋 Opdrachten van vandaag</h4><div class="reports" id="cContracts">${dailyContracts(this.app.data.index || [], this.app.data.trains.trains, today(), C.rank).map((c, i) => { const done = (C.contracts?.done || []).includes(c.id); const R = (this.app.data.index || []).find(r => r.id === c.cfg.route); const T = this.app.data.trains.trains.find(x => x.id === c.cfg.trainId);
+        return `<div>${done ? '✅' : '▫️'} <b>${({ dienst: 'Dienst', stipt: 'Stipte dienst', nacht: 'Nachtdienst', winter: 'Winterdienst' })[c.kind]}</b> · ${R?.name || c.cfg.route} · ${T?.name || ''} · ${fmtTime(c.cfg.time).slice(0, 5)} · min. ${'★'.repeat(c.minStars)}${c.punctual ? ' · ≥' + Math.round(c.punctual * 100) + '% stipt' : ''} · <b>+€ ${c.bonus}</b> / +${c.xp} XP ${done ? '' : `<button data-ct="${i}">Aannemen</button>`}</div>`; }).join('') || '—'}</div>
       ${Object.keys(C.legacy || {}).length ? `<p class="muted">${t('career.legacy')}: ${Object.entries(C.legacy).map(([k, v]) => k + ' ' + v).join(', ')}</p>` : ''}`;
     $('#cTheory').onclick = () => this.theory(); if ($('#cExam')) $('#cExam').onclick = () => { const ex = D.exams[nx.exam]; this.app.start({ mode: 'driver', trainId: ex.train, dir: ex.dir, from: ex.from, to: ex.to, time: 9 * 3600 + 1800, season: 'summer', weather: ex.weather || 'clear', dynamicWeather: false, difficulty: ex.difficulty || 'advanced', traffic: true, events: false, exam: nx.exam, examMin: ex.minScore }); };
+    { const cts = dailyContracts(this.app.data.index || [], this.app.data.trains.trains, today(), C.rank); $('#cContracts').querySelectorAll('[data-ct]').forEach(b => b.onclick = async () => { const c = cts[+b.dataset.ct]; const cfg = { ...c.cfg, mode: 'driver', contract: c };
+      try { await this.app.selectRoute(cfg.route); } catch (e) { return this.toast(t('err.route') + ': ' + e.message, 'bad'); } const term = this.app.data.route.stations.filter(s => s.layout); cfg.from = (cfg.dir > 0 ? term[0] : term.at(-1))?.id; this.app.start(cfg); }); }
     $('#cShift').onclick = () => { const tr = D.ranks.slice(0, C.rank + 1).flatMap(r => r.trains); this.setup = { mode: 'driver', trainId: tr[Math.floor(Math.random() * tr.length)] }; this.newRide('driver'); };
   }
   theory() {

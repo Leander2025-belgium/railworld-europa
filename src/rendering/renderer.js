@@ -7,6 +7,7 @@ import { SMAAPass } from 'three/addons/postprocessing/SMAAPass.js';
 import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
 import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+import { BokehPass } from 'three/addons/postprocessing/BokehPass.js';
 import { gfx } from '../core/settings.js';
 import { clamp, lerp } from '../core/util.js';
 
@@ -141,6 +142,22 @@ export class Renderer {
     const old = this.envRT; this.envRT = this.pmrem.fromScene(this.envScene, 0, 0.1, 100); this.scene.environment = this.envRT.texture; this.scene.environmentIntensity = 1; if (old) old.dispose();
   }
   followSun(target) { const d = this.skyU.sunDir.value; const p = d.y > 0.02 ? d : new THREE.Vector3(-d.x, 0.6, -d.z).normalize(); this.sun.position.copy(target).addScaledVector(p, 600); this.sun.target.position.copy(target); this.sun.target.updateMatrixWorld(); }
-  render() { this.sky.position.copy(this.camera.position); if (this.composer) this.composer.render(); else this.renderer.render(this.scene, this.camera); }
+  // 8.0 (P3): scherptediepte voor de fotomodus. Eigen composer (RenderPass + Bokeh + Output), los van het grafische profiel.
+  setDof(o) { this.dof = o && o.on ? o : null; }
+  dofComposer() {
+    const s = this.renderer.getDrawingBufferSize(new THREE.Vector2());
+    if (this._dofC && this._dofC.w === s.x && this._dofC.h === s.y) return this._dofC;
+    if (this._dofC) { this._dofC.c.renderTarget1.dispose(); this._dofC.c.renderTarget2.dispose(); this._dofC.bokeh.renderTargetDepth?.dispose(); }
+    const rt = new THREE.WebGLRenderTarget(s.x, s.y, { type: THREE.HalfFloatType });
+    const c = new EffectComposer(this.renderer, rt); c.setPixelRatio(1); c.setSize(s.x, s.y); c.addPass(new RenderPass(this.scene, this.camera));
+    const bokeh = new BokehPass(this.scene, this.camera, { focus: 30, aperture: 0.0004, maxblur: 0.012 }); c.addPass(bokeh); c.addPass(new OutputPass());
+    if (this.gradePass) c.addPass(new ShaderPass(GRADE));
+    this._dofC = { c, bokeh, w: s.x, h: s.y }; return this._dofC;
+  }
+  render() {
+    this.sky.position.copy(this.camera.position);
+    if (this.dof) { const D = this.dofComposer(), u = D.bokeh.uniforms; u.focus.value = this.dof.focus; u.aperture.value = this.dof.aperture; u.maxblur.value = this.dof.maxblur; D.c.render(); return; }
+    if (this.composer) this.composer.render(); else this.renderer.render(this.scene, this.camera);
+  }
   info() { return this.renderer.info; }
 }

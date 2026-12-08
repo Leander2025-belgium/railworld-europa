@@ -133,3 +133,45 @@ test('8.0 reisplanner: doorgaande reizen over echte overstapstations, gecontrole
   const c = await planJourney(ctx, { route: 'bernina', station: 'st-moritz' }, { route: 'oostende-brussel', station: 'oostende' }); assert.equal(c.entry, null);
   assert.ok(candidateChains(conn, { route: 'brugge-knokke', station: 'knokke' }, { route: 'rotterdam-amsterdam', station: 'amsterdam-centraal' }).length >= 1);
 });
+
+test('8.0 P3 fotomodus: brandpuntsafstand, camerapad en scherptediepte-parameters', async () => {
+  const P = await import('../src/ui/photo.js');
+  assert.ok(Math.abs(P.fovToMm(P.mmToFov(50)) - 50) < 1e-6);
+  assert.ok(P.mmToFov(14) > P.mmToFov(200), 'korter brandpunt = grotere FOV');
+  const keys = new Set(); const I = { hit: (c) => keys.has(c) };
+  P.photo.fov = P.mmToFov(35); keys.add('Equal'); P.photoKeys(I); assert.ok(Math.abs(P.fovToMm(P.photo.fov) - 50) < 0.5, 'Equal = volgende brandpuntsafstand');
+  keys.clear(); keys.add('Digit8'); P.photoKeys(I); assert.equal(P.dofParams().on, true);
+  keys.clear(); const f0 = P.photo.focus; keys.add('Period'); P.photoKeys(I); assert.ok(P.photo.focus > f0);
+  P.photo.path.length = 0;
+  P.pathAdd({ x: 0, y: 10, z: 0, yaw: 3.0, pitch: 0 }); P.pathAdd({ x: 100, y: 20, z: 0, yaw: -3.0, pitch: 0.1 }); P.pathAdd({ x: 200, y: 10, z: 50, yaw: -2.5, pitch: 0 });
+  assert.ok(Math.abs(P.photo.path[1].yaw - (2 * Math.PI - 3.0)) < 1e-9, 'yaw ontwonden (geen draai door 360°)');
+  const a = P.pathSample(P.photo.path, 0), b = P.pathSample(P.photo.path, 0.5), c = P.pathSample(P.photo.path, 1);
+  assert.equal(a.x, 0); assert.ok(Math.abs(b.x - 100) < 1e-9); assert.equal(c.z, 50);
+  let prev = a, maxStep = 0; for (let u = 0.01; u <= 1.0001; u += 0.01) { const q = P.pathSample(P.photo.path, u); maxStep = Math.max(maxStep, Math.hypot(q.x - prev.x, q.z - prev.z)); prev = q; }
+  assert.ok(maxStep < 6, 'vloeiend pad zonder sprongen: ' + maxStep);
+  P.photo.play = { t: 0 }; let last = null, n = 0; while (P.photo.play && n < 10000) { last = P.pathStep(1 / 60); n++; }
+  assert.ok(last && Math.abs(last.x - 200) < 1e-6 && n > 4 * 60 - 2, 'afspelen eindigt op de laatste sleutel');
+});
+
+test('8.0 P3 loopbaan-opdrachten en nieuwe uitdagingen', async () => {
+  const { dailyContracts, contractResult, applyContract } = await import('../src/gameplay/contracts.js');
+  const { CHALLENGES } = await import('../src/gameplay/scenarios.js');
+  const fs = await import('node:fs');
+  const index = JSON.parse(fs.readFileSync(new URL('../data/routes/index.json', import.meta.url))); const idx = index.routes || index;
+  const trains = JSON.parse(fs.readFileSync(new URL('../data/trains.json', import.meta.url))).trains;
+  const a = dailyContracts(idx, trains, '2026-12-08', 1), b = dailyContracts(idx, trains, '2026-12-08', 1), c = dailyContracts(idx, trains, '2026-12-09', 1);
+  assert.equal(a.length, 3); assert.deepEqual(a, b, 'deterministisch per dag'); assert.notDeepEqual(a.map(x => x.cfg.route), c.map(x => x.cfg.route));
+  assert.equal(new Set(a.map(x => x.cfg.route)).size, 3);
+  for (const ct of a) { assert.ok(idx.find(r => r.id === ct.cfg.route)); assert.ok(trains.find(t => t.id === ct.cfg.trainId)); assert.ok(ct.bonus > 0 && ct.xp > 0); }
+  const ct = { ...a[0], punctual: 0.8, minStars: 2 };
+  assert.equal(contractResult(ct, { stars: 3, stops: [{ delay: 0 }, { delay: 300 }], events: [] }).why, 'late');
+  assert.equal(contractResult(ct, { stars: 3, stops: [{ delay: 0 }], events: [{ kind: 'spad' }] }).why, 'spad');
+  assert.equal(contractResult(ct, { stars: 1, stops: [], events: [] }).why, 'stars');
+  const ok = contractResult(ct, { stars: 3, stops: [{ delay: 10 }], events: [] }); assert.ok(ok.ok);
+  const C = { money: 0, xp: 0 }; assert.ok(applyContract(C, ct, ok)); assert.ok(!applyContract(C, ct, ok), 'geen dubbele beloning'); assert.equal(C.money, ct.bonus);
+  // nieuwe uitdagingen verwijzen naar bestaande routes, stations en treinen
+  for (const ch of CHALLENGES.filter(x => ['ch-kust', 'ch-antwerpen', 'ch-ourthe', 'ch-luxemburg'].includes(x.id))) {
+    const R = JSON.parse(fs.readFileSync(new URL('../data/routes/' + ch.route + '.json', import.meta.url))); const ids = R.stations.map(s => s.id);
+    assert.ok(ids.includes(ch.from) && ids.includes(ch.to) && ids.indexOf(ch.from) < ids.indexOf(ch.to), ch.id); assert.ok(trains.find(t => t.id === ch.trainId), ch.trainId);
+  }
+});
