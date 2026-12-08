@@ -30,6 +30,7 @@ import { setTextureSize } from '../rendering/textures.js';
 import { mat } from '../rendering/materials.js';
 import { clamp, fmtTime, bus, Rng } from '../core/util.js';
 import { t } from '../core/i18n.js';
+import { applyLiveries } from '../trains/liveries.js';
 const _ov = new THREE.Vector3(), _od = new THREE.Vector3(), _ol = new THREE.Vector3(), _ol2 = new THREE.Vector3(), _on = new THREE.Vector3(), _op = new THREE.Vector3();
 
 let DATA = null;
@@ -41,6 +42,7 @@ export const DEFAULT_ROUTE = 'hamburg-hannover';
 export async function loadData() {
   if (DATA) return DATA;
   const [trains, career, index, jn] = await Promise.all([jget('data/trains.json'), jget('data/career.json'), jget('data/routes/index.json').catch(() => ({ routes: [{ id: DEFAULT_ROUTE, name: 'Hamburg – Hannover' }] })), jget('data/routes/journeys.json').catch(() => ({ journeys: [] }))]);
+  applyLiveries(trains.trains); // 7.2: eigen livreien uit de livrei-editor
   DATA = { trains, career, index: index.routes.concat(jn.journeys || []), journeys: jn.journeys || [], route: null, tt: null, routeId: null }; // 6.0: doorlopende reizen staan als 'reis:...' in de index
   let id = DEFAULT_ROUTE; try { id = localStorage.getItem('rw.route') || id; } catch { }
   if (!DATA.index.some(r => r.id === id)) id = DEFAULT_ROUTE;

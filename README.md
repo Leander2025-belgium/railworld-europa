@@ -1,8 +1,15 @@
-# RailWorld Europe 7.1 – Ultimate Smooth Reality
+# RailWorld Europe 7.2 – Ultimate Smooth Reality
 
 **Starten:**
 - macOS: `cd` naar deze map en voer `python3 -m http.server 8080` uit. Open daarna http://localhost:8080/.
 - Met het Control Center: `node server.mjs 8080`.
+
+**Nieuw in 7.2:**
+- Uitdagingen: 8 ritten met meetbare doelen en een bewaarde beste score;
+- Willekeurige dienst;
+- Scenario-editor met opslaan, spelen en JSON-export/-import;
+- Livrei-editor;
+- Fotomodus met filters, vignet en bijschrift. Toetsen: 1–7, 0, 9, Enter.
 
 **Nieuw in 7.1:**
 - 42 routes, samen 5.034,0 km (20 nieuw, o.a. Gotthard, Bernina, Semmering, Arlberg, Tauern, Schwarzwaldbahn, Linke Rheinstrecke, Hamburg – Berlin, Kystbanen);

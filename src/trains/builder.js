@@ -1,5 +1,6 @@
 // Procedurele treinmodellen. Elk rijtuigtype wordt één keer per livery opgebouwd (gecachte, samengevoegde geometrie);
 // instanties delen geometrie en materialen. Deuren, wielstellen, pantografen en lampen zijn aparte meshes voor animatie.
+import { liveryKey } from './liveries.js';
 import * as THREE from 'three';
 import { Batch, mergeGeometries } from '../rendering/geo.js';
 import { sectionPts, loftGeo, NOSES } from './shapes.js';
@@ -93,7 +94,7 @@ function def0(code, train) {
 
 // ----------------- opbouw van een rijtuigsjabloon -----------------
 export function carTemplate(code, train) {
-  const key = train.id + ':' + code;
+  const key = train.id + ':' + code + liveryKey(train);
   if (CACHE.has(key)) return CACHE.get(key);
   const L = carLen(train, code), d = def(code, train);
   const B = new Batch(); const T = { code, L, W: d.W, H: d.H, by: d.by, kind: d.kind, parts: [], doors: [], wheels: [], pantos: [], lights: { f: { w: [], r: [] }, r: { w: [], r: [] } }, cab: d.cab, interior: d.interior, deck2: !!d.deck2, flip: /R$/.test(code), def: d };
@@ -101,7 +102,7 @@ export function carTemplate(code, train) {
   if (d.bogies && d.kind !== 'steam' && d.kind !== 'tender') for (const x of d.bogies) addBogie(B, T, x, d.axleR || 0.46, d.kind === 'wagon' || d.kind === 'loco' || d.kind === 'hood');
   const tmp = new THREE.Group(); B.build(tmp); for (const m of tmp.children) T.parts.push({ geo: m.geometry, mat: m.material });
   // 6.0: eigen GLB-model (indien geladen) vervangt carrosserie, draaistellen en wielstellen; deuren/lampen/pantografen blijven geanimeerd
-  const G = modelFor(train.id, code); if (G) { T.glb = G.ex; T.lodParts = G.lods; T.parts = G.lods[0]; T.wheelParts = G.wheel; T.doorParts = G.door;
+  const G = train.customLivery ? null : modelFor(train.id, code); if (G) { T.glb = G.ex; T.lodParts = G.lods; T.parts = G.lods[0]; T.wheelParts = G.wheel; T.doorParts = G.door;
     T.lights = { f: { w: G.ex.lights.w.slice(), r: G.ex.lights.r.slice() }, r: { w: [], r: G.ex.lights.r.length ? [] : T.lights.r.r } }; if (!G.ex.lights.w.length) T.lights.f = { w: [], r: [] }; }
   CACHE.set(key, T); return T;
 }

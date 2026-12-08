@@ -1,0 +1,41 @@
+{
+ "challengeCards": 8,
+ "saved": [
+  {
+   "name": "E2E-scenario",
+   "route": "hamburg-hannover",
+   "from": "hamburg-hbf",
+   "goals": {
+    "minTotal": 55
+   }
+  }
+ ],
+ "exportFormat": "railworld-scenario",
+ "livery": {
+  "body": "#1c1f2b",
+  "stripe": "#6c5ce7",
+  "front": "#6c5ce7",
+  "window": "#0b0e14"
+ },
+ "liveryRide": {
+  "spec": "#1c1f2b",
+  "custom": true,
+  "glbNodes": 0
+ },
+ "photoFilter": "grayscale(1) contrast(1.12)",
+ "photoBar": "flex",
+ "photoBytes": 184372,
+ "challengeCfg": {
+  "route": "amsterdam-arnhem",
+  "train": "ns_virm",
+  "scenario": "ch-polder"
+ },
+ "goalResult": "🏆 Uitdaging gehaald – Zuinig door Utrecht\nEnergie ≥ 80: 90\nStopnauwkeurigheid ≥ 80: 85",
+ "best": {
+  "total": 92,
+  "ok": true,
+  "date": "2026-12-08"
+ },
+ "errors": [],
+ "ok": true
+}

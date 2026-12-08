@@ -1,3 +1,5 @@
+import { challengesScreen, randomRide, scenarioEditor, liveryEditor, scenarioResult } from './ui/p3.js';
+import { photoKeys, mountPhotoBar, applyLive, composePhoto } from './ui/photo.js';
 import { compat } from './core/compat.js';
 // Ingangspunt: laadt gegevens/vertalingen, toont het menu, start sessies en verbindt UI ↔ spel.
 import { Game, loadData, loadRoute, DEFAULT_ROUTE } from './gameplay/game.js';
@@ -22,6 +24,7 @@ class App {
     on('btnContinue', () => this.loadSave(this.saves.latest().id)); on('btnNew', () => this.ui.newRide()); on('btnFree', () => { this.freeMode = true; this.ui.newRide('passenger'); });
     on('btnDriver', () => this.ui.newRide('driver')); on('btnPassenger', () => this.ui.newRide('passenger')); on('btnConductor', () => this.ui.newRide('conductor')); on('btnDispatcher', () => this.ui.newRide('dispatcher'));
     on('btnCareer', () => this.ui.career()); on('btnCollection', () => this.ui.collection()); on('btnMap', () => this.ui.worldMap()); on('btnSettings', () => this.ui.settingsScreen());
+    on('btnChallenges', () => challengesScreen(this.ui)); on('btnRandom', () => randomRide(this)); on('btnScenEd', () => scenarioEditor(this.ui)); on('btnLivEd', () => liveryEditor(this.ui)); // 7.2 (P3)
     on('btnTutorial', () => this.start({ route: DEFAULT_ROUTE, mode: 'driver', trainId: 'br430', dir: 1, from: 'celle', to: 'isernhagen', time: 10 * 3600 + 600, season: 'spring', weather: 'clear', dynamicWeather: false, difficulty: 'advanced', traffic: true, events: false, tutorial: true }));
     document.querySelectorAll('[data-back]').forEach(b => b.onclick = () => this.ui.menu());
     this.ui.menu();
@@ -76,8 +79,12 @@ class App {
     if (I.hit('F1')) { g.paused = true; this.ui.help(); }
     if (I.hit('F5')) this.saveTo('1');
     if (I.hit('KeyM')) { audio.on = !audio.on; audio.setVolumes(); }
-    if (g.camMode === 'photo' && I.hit('Enter')) { g.r.render(); const a = document.createElement('a'); a.download = 'treinsimulator-' + Date.now() + '.png'; a.href = g.r.renderer.domElement.toDataURL('image/png'); a.click(); this.ui.toast('📷 ' + t('msg.photo'), 'good'); }
-    document.body.classList.toggle('photo', g.camMode === 'photo');
+    const inPhoto = g.camMode === 'photo';
+    if (inPhoto && photoKeys(I)) document.getElementById('photoBar')?.redraw?.();
+    if (inPhoto && I.hit('Enter')) this.savePhoto();
+    if (inPhoto && !document.getElementById('photoBar')) mountPhotoBar(document.body, () => this.savePhoto());
+    applyLive(g.r.renderer.domElement, inPhoto);
+    document.body.classList.toggle('photo', inPhoto);
     if (g.mode === 'dispatcher' && I.hit('Tab')) { const d = document.getElementById('dispatch'); d.hidden = !d.hidden; }
     // pointer lock voor rondkijken te voet
     if ((g.camMode === 'fp') && I.mouse.clicked && !document.pointerLockElement && !('ontouchstart' in window)) document.getElementById('gl').requestPointerLock?.();
@@ -89,8 +96,12 @@ class App {
     C.reports.push({ date: new Date().toLocaleDateString(), train: sim.spec.name, km: report.km, total: report.total, stars: report.stars }); if (C.reports.length > 40) C.reports.shift();
     let passed = false; if (exam) { const ex = this.data.career.exams[exam]; passed = report.total >= ex.minScore && !report.events.some(e => e.kind === 'spad'); if (passed) { const ni = C.rank + 1; const rk = this.data.career.ranks[ni]; if (rk && rk.exam === exam) { C.rank = ni; C.certs.push(rk.id); } } }
     if (!C.achievements.includes('firstStop') && report.stops.length) C.achievements.push('firstStop');
-    this.saves.saveCareer(C); this.ui.report(report, exam, passed);
+    this.saves.saveCareer(C); this.ui.report(report, exam, passed); if (this.game?.cfg?.scenario) scenarioResult(this.ui, this.game.cfg.scenario, report);
   }
+  savePhoto() { // 7.2: filter, vignet en bijschrift worden in de PNG meegenomen
+    const g = this.game; g.r.render(); const fmt = (x) => String(Math.floor(x)).padStart(2, '0'); const tt = ((g.time % 86400) + 86400) % 86400;
+    const cap = [g.route?.data?.name, g.playerTrain?.spec?.name, fmt(tt / 3600) + ':' + fmt(tt / 60 % 60)].filter(Boolean).join(' · ');
+    const c = composePhoto(g.r.renderer.domElement, cap); const a = document.createElement('a'); a.download = 'railworld-' + Date.now() + '.png'; a.href = c.toDataURL('image/png'); a.click(); this.ui.toast('📷 ' + t('msg.photo'), 'good'); }
   tutorial(g) {
     const steps = [['tut.1', () => g.D.panto], ['tut.2', () => g.D.mainSwitch], ['tut.3', () => g.D.reverser === 1], ['tut.4', () => g.playerTrain.doors === 0 && g.playerTrain.state === 'run'], ['tut.5', () => Math.abs(g.playerTrain.phys.v) > 5], ['tut.6', () => g.protection.sifa.t < 2 && Math.abs(g.playerTrain.phys.v) > 5 && g.t > 40], ['tut.7', () => g.playerTrain.state === 'dwell' || g.playerTrain.stopIdx > 1], ['tut.8', () => true]];
     g.D.panto = false; g.D.mainSwitch = false; g.D.reverser = 0; let i = 0; const show = () => this.ui.toast('🎓 ' + t(steps[i][0]), 'info');

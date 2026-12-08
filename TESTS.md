@@ -186,3 +186,19 @@ Draw calls bij de start (profiel "low") liggen tussen 266 en 1390 per frame; Bru
   - het nieuwe wegverkeer visueel (alleen unit-getest);
   - de andere 16 nieuwe routes zijn niet in de browser gestart. Ze zijn wel unit-getest op data, compatibiliteit en landgebruik.
 - Bewijs: `docs/tests-7.0/p2/`.
+
+## 7.2 – P3 (werkelijke resultaten, 8 december 2026)
+- `npm test`: **134/134 geslaagd**. Nieuw is `tests/p3.test.mjs`. Die test controleert:
+  - de 8 uitdagingen: stations, rijrichting, toegelaten trein en doelen;
+  - de evaluatie van doelen;
+  - het valideren, exporteren, importeren en opslaan van scenario's, en de beste score;
+  - 60 willekeurige diensten: allemaal een toegelaten personentrein;
+  - livreien: opslaan, toepassen, terugzetten en de sjabloonsleutel.
+- `tests/e2e/p3.cjs`: **geslaagd**, met 0 JS-fouten.
+  - Uitdagingenscherm met 8 kaarten.
+  - Scenario-editor: opslaan met doel totaalscore ≥ 55 en exporteren als JSON.
+  - Livrei-editor: preset "Nacht" voor ICE 4. In de rit is de romp `#1c1f2b` en er zijn 0 GLB-knopen.
+  - Fotomodus: zwart-witfilter en vignet; de opgeslagen PNG is 184 KB.
+  - Uitdaging "Zuinig door Utrecht": start op amsterdam-arnhem met NS VIRM. Een gesimuleerd eindrapport geeft "Uitdaging gehaald", en de beste score (92) is bewaard.
+- Niet getest: een volledig gereden uitdaging van begin tot eind.
+- Bewijs: `docs/tests-7.0/p3/`.

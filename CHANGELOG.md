@@ -1,5 +1,17 @@
 # Changelog
 
+## 7.2.0 – P3: speelmodi, editors, cosmetisch
+* **Uitdagingen** (nieuwe speelmodus): 8 vaste ritten op de nieuwe routes (o.a. Gotthard in de winter, Nachtregen naar Berlijn, Comfortabel over de Bernina, Storingsdag in het Zwarte Woud). Elke uitdaging heeft meetbare doelen op het ritrapport (stiptheid, stopnauwkeurigheid, veiligheid, energie, comfort, totaalscore, aantal haltes, rood sein voorbij, noodremmingen, beveiligingsingrepen). Het eindrapport toont per doel gehaald of niet gehaald. De beste score per uitdaging wordt bewaard.
+* **Willekeurige dienst** (nieuwe speelmodus): kiest een route, een toegelaten personentrein, de rijrichting, een tijd en weer dat bij het seizoen past.
+* **Scenario-editor**: kies route, trein (alleen toegelaten treinen), traject, tijd, seizoen, weer, moeilijkheid, verkeer, storingen en doelen. Opslaan in de browser, spelen, exporteren als JSON en importeren. Geïmporteerde bestanden worden gevalideerd (onbekende velden en waarden worden genegeerd of begrensd).
+* **Livrei-editor**: eigen kleuren per treintype (romp, streep, front, ramen), 5 voorinstellingen, live voorbeeld, terugzetten naar standaard. Een trein met eigen livrei gebruikt het procedurele model.
+* **Fotomodus**:
+  - 7 filters, live zichtbaar en meegenomen in de opgeslagen foto;
+  - vignet en bijschrift met route, trein en tijd;
+  - fotobalk met knoppen; sneltoetsen 1–7, 0, 9 en Enter.
+* **Fix**: beste score van een uitdaging werd overschreven door een lagere, wel gehaalde poging.
+* Tests: `tests/p3.test.mjs` (5 tests), e2e `tests/e2e/p3.cjs`.
+
 ## 7.1.0 – P1/P2: treinen, netwerk, weer, winkels, wegverkeer
 * **31 GLB-treinfamilies** (was 17), 84 modellen. Nieuw: NS VIRM, NS ICNG, CFL KISS, NMBS AM96, NMBS AM08, ÖBB Cityjet, DSB IR4, SBB Re 460 + rijtuigen, NMBS I11-rijtuigen, NMBS M6 (eigen livrei), IC2 (dubbeldeks), BR 185, Eurostar (e320-type) en Ouigo (dubbeldeks). Livreien zitten in het model, daarom één model per treintype.
 * **20 nieuwe routes, 42 in totaal, 5.034,0 km** (was 22 / 2.605 km). Alpen: Gotthard-Bergstrecke, Berninabahn, Semmering, Arlberg, Tauern, Zürich – Chur, Basel – Bern, Bern – Interlaken. Duitsland: Geislinger Steige, Linke Rheinstrecke, Moselstrecke, Schwarzwaldbahn, Hamburg – Berlin. Benelux/Frankrijk: Amsterdam – Arnhem, Zwolle – Groningen, Liège – Namur – Charleroi – Mons, Sélestat – Mulhouse – Saint-Louis. Denemarken: Kystbanen, Fredericia – Aarhus, Aarhus – Aalborg. Allemaal met OSM-spoorgeometrie, DEM-hoogtes, landgebruik/gebouwen (Overture), dienstregeling en alleen toegelaten treinen.

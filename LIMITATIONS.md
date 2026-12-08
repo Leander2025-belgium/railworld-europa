@@ -1,5 +1,15 @@
 # Bekende beperkingen – RailWorld Europe 7.0
 
+## 7.2 – P3
+* **Uitdagingen** zijn uitgetest door een eindrapport te simuleren. Een volledige rit van begin tot eind is niet geautomatiseerd gereden: onder SwiftShader duurt een rit te lang.
+* **Scenario-editor**: scenario's beginnen altijd in de machinistenmodus. Er zijn geen eigen storingen of gebeurtenissen op een gekozen tijdstip; alleen storingen aan of uit. Scenario's staan in de browser (localStorage); gebruik export/import om ze te bewaren of te delen.
+* **Livrei-editor**:
+  - alleen vier kleurvlakken;
+  - geen eigen patronen, teksten of afbeeldingen;
+  - een trein met eigen livrei ziet er minder gedetailleerd uit dan het GLB-model, omdat GLB-kleuren in de geometrie zitten.
+* **Fotofilters** zijn CSS-filters op het canvas en geen nabewerking in de 3D-pijplijn. Een externe schermopname zonder de fotoknop toont het filter ook.
+* Er is **geen route- of stationseditor** in de game. Routes worden gemaakt met de bestaande routegenerator (`tools/routegen`).
+
 ## 7.1 – P1/P2
 * **GLB-treinen:** 31 families zijn GLB; de overige treintypes blijven procedureel. Ook de nieuwe modellen zijn parametrisch (zie 7.0 P1) en gebruiken de lichtere LOD-reeks. Eurostar en Ouigo hergebruiken de vormen van ICE 3 resp. TGV Duplex met eigen maten en kleuren; het zijn geen exacte e320/Euroduplex-modellen.
 * **Goederenwagens** (bij BR 185) zijn nog procedureel; alleen de locomotief is GLB.
@@ -10,7 +20,7 @@
   - Stationsnamen die in meerdere landen voorkomen (bijv. Münsingen in CH en DE) moeten in de spec met land worden opgegeven; anders kiest de generator het verkeerde station.
   - De Overture-corridors (± 1 GB voor alle routes) worden niet meegeleverd; alleen de afgeleide rasters in `data/world/lc/`.
 * **Plassen/sneeuw** zijn een shader-effect (ruismasker), geen echte waterophoping of sneeuwgeometrie; ze volgen het weer maar niet het reliëf. Op treinen en gebouwvoetafdrukken uit OSM komt geen sneeuwlaag.
-* **Winkels:** je kunt binnenlopen en de winkelactie (E) gebruiken; er is geen winkelpersoneel en geen assortiment of kassa. Stations met een individueel (landmark-)gebouw zonder onderdoorgang hebben geen winkel.
+* **Winkels:** je kunt binnenlopen en met E iets kopen (bestaand winkelmenu); er is geen winkelpersoneel. Stations met een individueel (landmark-)gebouw zonder onderdoorgang hebben geen winkel.
 * **Wegverkeer** rijdt alleen op de wegen bij overwegen (bestaand systeem), niet op het volledige OSM-wegennet.
 * **Echte geluidsopnames:** niet toegevoegd. Er zijn geen opnames met een geschikte licentie gevonden die we zonder twijfel mogen meeleveren; het geluid blijft synthetisch (Web Audio).
 * **WebGPU:** niet gedaan. De render-pijplijn gebruikt WebGL-specifieke onderdelen (EffectComposer, GTAO, SMAA, `onBeforeCompile`-shaders voor weer en kanteling) die in three.js r160 geen WebGPU-tegenhanger hebben. Overstappen vraagt een nieuwere three.js en het herschrijven van alle shader-aanpassingen naar TSL.

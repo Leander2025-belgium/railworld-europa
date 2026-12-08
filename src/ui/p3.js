@@ -1,0 +1,106 @@
+// 7.2 (P3): schermen voor uitdagingen, willekeurige dienst, scenario-editor en livrei-editor.
+import { t } from '../core/i18n.js';
+import { fmtTime, parseTime } from '../core/util.js';
+import { compat } from '../core/compat.js';
+import { settings } from '../core/settings.js';
+import { CHALLENGES, GOALS, SEASONS, WEATHERS, evaluateGoals, passed, loadScenarios, saveScenario, deleteScenario, bestScores, recordResult, exportJSON, importJSON, toStartCfg, randomService, sanitizeScenario } from '../gameplay/scenarios.js';
+import { PRESETS, LIVERY_KEYS, customLiveries, setLivery, applyLiveries, cleanLivery } from '../trains/liveries.js';
+import { clearTemplateCache } from '../trains/builder.js';
+
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const goalTxt = (goals) => Object.entries(goals || {}).map(([k, v]) => t('goal.' + k, { v })).join(' · ') || t('p3.noGoals');
+const routeName = (app, id) => app.data.index.find(r => r.id === id)?.name || id;
+const trainName = (app, id) => app.data.trains.trains.find(x => x.id === id)?.name || id;
+const download = (name, text) => { const a = document.createElement('a'); a.download = name; a.href = URL.createObjectURL(new Blob([text], { type: 'application/json' })); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); };
+
+// ---------- uitdagingen + eigen scenario's ----------
+export function challengesScreen(ui) {
+  const app = ui.app; ui.show('p3Screen'); const best = bestScores();
+  const card = (s, own) => { const b = best[s.id]; return `<div class="p3card"><h3>${esc(s.name)}</h3><div class="muted small">${esc(routeName(app, s.route))}<br>${esc(trainName(app, s.trainId))} · ${fmtTime(s.time).slice(0, 5)} · ${t('season.' + s.season)} · ${t('weather.' + s.weather)}</div>
+    <div class="goals">🎯 ${esc(goalTxt(s.goals))}</div><div class="best">${b ? (b.ok ? '🏆 ' : '') + t('p3.best', { v: b.total, d: b.date }) : t('p3.notPlayed')}</div>
+    <div class="row"><button class="primary" data-play="${esc(s.id)}">▶ ${t('p3.play')}</button>${own ? `<button data-edit="${esc(s.id)}">✎</button><button data-exp="${esc(s.id)}">⤓ JSON</button><button data-del="${esc(s.id)}">🗑</button>` : ''}</div></div>`; };
+  const own = loadScenarios();
+  $('#p3Body').innerHTML = `<h2>🏁 ${t('menu.challenges')}</h2><p class="muted">${t('p3.chIntro')}</p><div class="p3list">${CHALLENGES.map(s => card(s, false)).join('')}</div>
+    <h2>📁 ${t('p3.own')}</h2>${own.length ? `<div class="p3list">${own.map(s => card(s, true)).join('')}</div>` : `<p class="muted">${t('p3.noOwn')}</p>`}
+    <div class="row"><button id="p3New">＋ ${t('menu.scenEditor')}</button><label class="btnlike">⤒ ${t('p3.import')}<input id="p3Imp" type="file" accept=".json,application/json" hidden></label></div>`;
+  const all = [...CHALLENGES, ...own]; const find = id => all.find(s => s.id === id);
+  $('#p3Body').querySelectorAll('[data-play]').forEach(b => b.onclick = () => playScenario(app, find(b.dataset.play)));
+  $('#p3Body').querySelectorAll('[data-edit]').forEach(b => b.onclick = () => scenarioEditor(ui, find(b.dataset.edit)));
+  $('#p3Body').querySelectorAll('[data-exp]').forEach(b => b.onclick = () => { const s = find(b.dataset.exp); download((s.id || 'scenario') + '.json', exportJSON(s)); });
+  $('#p3Body').querySelectorAll('[data-del]').forEach(b => b.onclick = () => { deleteScenario(b.dataset.del); challengesScreen(ui); });
+  $('#p3New').onclick = () => scenarioEditor(ui);
+  $('#p3Imp').onchange = async (e) => { const f = e.target.files[0]; if (!f) return; try { const s = importJSON(await f.text()); if (!app.data.index.some(r => r.id === s.route)) throw new Error(t('p3.unknownRoute') + ' ' + s.route); saveScenario(s); ui.toast('✔ ' + esc(s.name), 'good'); challengesScreen(ui); } catch (err) { ui.toast(t('p3.importErr') + ': ' + err.message, 'bad'); } };
+}
+export async function playScenario(app, s) {
+  try { await app.selectRoute(s.route); } catch (e) { app.ui.toast(t('err.route') + ': ' + e.message, 'bad'); return; }
+  app.start(toStartCfg(s));
+}
+// na de rit: doelen evalueren en tonen (wordt vanuit App.finishDrive aangeroepen)
+export function scenarioResult(ui, sc, report) {
+  const res = evaluateGoals(sc.goals, report); const ok = passed(res); recordResult(sc.id, report, ok);
+  const html = `<h3>${ok ? '🏆 ' + t('p3.passed') : '❌ ' + t('p3.failed')} – ${esc(sc.name)}</h3><ul class="goalres">${res.map(r => `<li class="${r.ok ? 'ok' : 'no'}">${t('goal.' + r.key, { v: r.target })}: <b>${r.value}</b></li>`).join('')}</ul>`;
+  const card = document.querySelector('#modal .card'); if (card) { const d = document.createElement('div'); d.className = 'scenRes'; d.innerHTML = html; card.insertBefore(d, card.querySelector('.row')); }
+  return { res, ok };
+}
+
+// ---------- willekeurige dienst ----------
+export async function randomRide(app) {
+  const D = app.data; const cfg = randomService(D.index, D.trains.trains, Math.random, { sandbox: !!settings.sandbox }); if (!cfg) return app.ui.toast(t('p3.noRandom'), 'bad');
+  try { await app.selectRoute(cfg.route); } catch (e) { return app.ui.toast(t('err.route') + ': ' + e.message, 'bad'); }
+  const term = app.data.route.stations.filter(s => s.layout); cfg.from = (cfg.dir > 0 ? term[0] : term.at(-1))?.id; cfg.mode = 'driver';
+  app.ui.toast('🎲 ' + routeName(app, cfg.route) + ' · ' + trainName(app, cfg.trainId) + ' · ' + fmtTime(cfg.time).slice(0, 5) + ' · ' + t('weather.' + cfg.weather), 'info');
+  app.start(cfg);
+}
+
+// ---------- scenario-editor ----------
+export async function scenarioEditor(ui, base) {
+  const app = ui.app; const D = app.data; ui.show('p3Screen');
+  const s = base && !base.builtin ? { ...base } : base ? { ...base, id: 'sc-' + Date.now().toString(36), name: base.name + ' (kopie)', builtin: false } : { id: 'sc-' + Date.now().toString(36), name: t('p3.newName'), route: D.routeId, trainId: '', from: '', to: null, dir: 1, time: 8 * 3600, season: 'summer', weather: 'clear', dynamicWeather: false, difficulty: 'advanced', traffic: true, events: false, goals: { minTotal: 70 } };
+  if (D.routeId !== s.route) { try { await app.selectRoute(s.route); } catch (e) { s.route = D.routeId; } }
+  const R = app.data; const RI = R.index.find(r => r.id === s.route) || {}; const st = R.route.stations.filter(x => x.layout);
+  const trains = R.trains.trains.filter(tr => compat(tr, RI, { sandbox: !!settings.sandbox }).ok); if (!trains.some(x => x.id === s.trainId)) s.trainId = (trains.find(x => x.id === RI.defaultTrain) || trains[0])?.id || '';
+  if (!st.some(x => x.id === s.from)) s.from = st[0]?.id; if (s.to && !st.some(x => x.id === s.to)) s.to = null;
+  const opt = (arr, sel) => arr.map(([v, l]) => `<option value="${esc(v)}" ${String(v) === String(sel) ? 'selected' : ''}>${esc(l)}</option>`).join('');
+  $('#p3Body').innerHTML = `<h2>✎ ${t('menu.scenEditor')}</h2><div class="grid2"><div>
+    <label>${t('p3.name')}<input id="eName" maxlength="80" value="${esc(s.name)}"></label>
+    <label>${t('setup.route')}<select id="eRoute">${opt(R.index.filter(r => !r.journey).map(r => [r.id, r.name + ' · ' + r.km + ' km']), s.route)}</select></label>
+    <label>${t('p3.train')}<select id="eTrain">${opt(trains.map(x => [x.id, x.name]), s.trainId)}</select></label>
+    <label>${t('setup.from')}<select id="eFrom">${opt(st.map(x => [x.id, x.name]), s.from)}</select></label>
+    <label>${t('setup.to')}<select id="eTo"><option value="">${t('setup.auto')}</option>${opt(st.map(x => [x.id, x.name]), s.to)}</select></label>
+    <label>${t('setup.time')}<input id="eTime" type="time" value="${fmtTime(s.time).slice(0, 5)}"></label>
+    <label>${t('setup.season')}<select id="eSeason">${opt(SEASONS.map(x => [x, t('season.' + x)]), s.season)}</select></label>
+    <label>${t('setup.weather')}<select id="eWeather">${opt(WEATHERS.map(x => [x, t('weather.' + x)]), s.weather)}</select></label>
+    <label>${t('setup.difficulty')}<select id="eDiff">${opt(['beginner', 'advanced', 'expert'].map(x => [x, t('diff.' + x)]), s.difficulty)}</select></label>
+    <label class="chk"><input id="eDyn" type="checkbox" ${s.dynamicWeather ? 'checked' : ''}> ${t('setup.dynamic')}</label><label class="chk"><input id="eTraffic" type="checkbox" ${s.traffic ? 'checked' : ''}> ${t('setup.traffic')}</label><label class="chk"><input id="eEvents" type="checkbox" ${s.events ? 'checked' : ''}> ${t('setup.events')}</label>
+    </div><div><h3>🎯 ${t('p3.goals')}</h3><p class="muted small">${t('p3.goalHint')}</p>${Object.keys(GOALS).map(k => `<label>${t('goal.' + k, { v: '…' })}<input type="number" min="0" max="100" data-goal="${k}" value="${s.goals?.[k] ?? ''}"></label>`).join('')}</div></div>
+    <div class="row"><button class="primary" id="eSave">💾 ${t('p3.save')}</button><button id="ePlay">▶ ${t('p3.saveplay')}</button><button id="eExp">⤓ JSON</button><button id="eList">🏁 ${t('menu.challenges')}</button></div>`;
+  const read = () => { const goals = {}; document.querySelectorAll('[data-goal]').forEach(i => { if (i.value !== '') goals[i.dataset.goal] = +i.value; });
+    const from = $('#eFrom').value, to = $('#eTo').value || null; const order = R.route.waypoints.map(w => w.station); const dir = to ? (order.indexOf(to) > order.indexOf(from) ? 1 : -1) : (st.at(-1)?.id === from ? -1 : 1);
+    return sanitizeScenario({ ...s, name: $('#eName').value, route: $('#eRoute').value, trainId: $('#eTrain').value, from, to, dir, time: parseTime($('#eTime').value + ':00'), season: $('#eSeason').value, weather: $('#eWeather').value, difficulty: $('#eDiff').value, dynamicWeather: $('#eDyn').checked, traffic: $('#eTraffic').checked, events: $('#eEvents').checked, goals }); };
+  $('#eRoute').onchange = () => scenarioEditor(ui, { ...read(), route: $('#eRoute').value, from: '', to: null, trainId: '' });
+  $('#eSave').onclick = () => { const v = read(); saveScenario(v); ui.toast('💾 ' + esc(v.name), 'good'); };
+  $('#ePlay').onclick = () => { const v = read(); saveScenario(v); playScenario(app, v); };
+  $('#eExp').onclick = () => { const v = read(); download(v.id + '.json', exportJSON(v)); };
+  $('#eList').onclick = () => challengesScreen(ui);
+}
+
+// ---------- livrei-editor ----------
+const sideSvg = (l) => `<svg viewBox="0 0 320 90" width="100%" style="max-width:480px"><rect x="2" y="70" width="316" height="6" fill="#333"/><path d="M10 18 H270 Q312 20 316 62 V66 H10 Z" fill="${l.body}"/><path d="M270 18 Q312 20 316 62 V66 H286 V22 Z" fill="${l.front}"/>${[30, 80, 130, 180, 230].map(x => `<rect x="${x}" y="28" width="34" height="18" rx="3" fill="${l.window}"/>`).join('')}<rect x="290" y="26" width="18" height="16" rx="3" fill="${l.window}"/><rect x="10" y="54" width="306" height="6" fill="${l.stripe}"/><circle cx="50" cy="72" r="7" fill="#222"/><circle cx="70" cy="72" r="7" fill="#222"/><circle cx="250" cy="72" r="7" fill="#222"/><circle cx="270" cy="72" r="7" fill="#222"/></svg>`;
+export function liveryEditor(ui, trainId) {
+  const app = ui.app; ui.show('p3Screen'); const T = app.data.trains.trains; const tr = T.find(x => x.id === trainId) || T[0]; const cur = customLiveries();
+  const base = tr._livery0 || tr.livery; const lv = { ...base, ...cleanLivery(cur[tr.id] || {}) };
+  $('#p3Body').innerHTML = `<h2>🎨 ${t('menu.livEditor')}</h2><p class="muted small">${t('p3.livHint')}</p>
+    <label>${t('p3.train')}<select id="lTrain">${T.map(x => `<option value="${esc(x.id)}" ${x.id === tr.id ? 'selected' : ''}>${esc(x.name)}${cur[x.id] ? ' 🎨' : ''}</option>`).join('')}</select></label>
+    <div id="lPrev">${sideSvg(lv)}</div><div class="livgrid">${LIVERY_KEYS.map(k => `<label>${t('liv.' + k)}</label><input type="color" data-k="${k}" value="${lv[k] || '#888888'}">`).join('')}</div>
+    <div class="row">${Object.keys(PRESETS).map(p => `<button data-p="${p}">${t('liv.p.' + p)}</button>`).join('')}</div>
+    <div class="row"><button class="primary" id="lSave">💾 ${t('p3.save')}</button><button id="lReset">↺ ${t('p3.reset')}</button></div>`;
+  const val = () => { const o = {}; document.querySelectorAll('#p3Body [data-k]').forEach(i => o[i.dataset.k] = i.value); return o; };
+  const prev = () => { $('#lPrev').innerHTML = sideSvg(val()); };
+  document.querySelectorAll('#p3Body [data-k]').forEach(i => i.oninput = prev);
+  document.querySelectorAll('#p3Body [data-p]').forEach(b => b.onclick = () => { const P = PRESETS[b.dataset.p]; document.querySelectorAll('#p3Body [data-k]').forEach(i => { if (P[i.dataset.k]) i.value = P[i.dataset.k]; }); prev(); });
+  $('#lTrain').onchange = (e) => liveryEditor(ui, e.target.value);
+  const commit = (v) => { setLivery(tr.id, v); applyLiveries(T); clearTemplateCache(); liveryEditor(ui, tr.id); };
+  $('#lSave').onclick = () => { commit(val()); ui.toast('🎨 ' + esc(tr.name), 'good'); };
+  $('#lReset').onclick = () => commit(null);
+}

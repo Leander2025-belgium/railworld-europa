@@ -1,4 +1,4 @@
-# STATUS – RailWorld Europe 7.1 (voor de volgende ontwikkelsessie)
+# STATUS – RailWorld Europe 7.2 (voor de volgende ontwikkelsessie)
 
 ## Voltooid in 7.0
 - **Smooth Motion** (`src/core/motion.js`, `Game.frame` / `updateViews` / `updateCamera` in `src/gameplay/game.js`):
@@ -40,6 +40,12 @@
 - **Weer op oppervlakken**: `src/weather/surfaceFx.js` (`applySurfaceFx`, `updateSurfaceFx`), toegepast in `game.js` (perron, asfalt, beton, terrein) en `osmFeatures.js` (landgebruik). `weatherType()` in `weather.js` vangt onbekende weernamen af.
 - **Betreedbare winkels**: `StationView.shop()` in `src/stations/stations.js` (ruimte met vloer, botsvlakken, deur- en binnenpunt in `inter`); winkel in de westwand van de onderdoorgang.
 - **Wegverkeer**: `carMesh` (6 types) en volggedrag in `updateCrossing` (`src/world/scenery.js`).
+
+## Voltooid in 7.2 – P3
+- **Uitdagingen en eigen scenario's**: `src/gameplay/scenarios.js` (`CHALLENGES`, `evaluateGoals`, `sanitizeScenario`, opslag, `exportJSON` / `importJSON`, `toStartCfg`, `randomService`). Het resultaat verschijnt via `scenarioResult` in `App.finishDrive`.
+- **Schermen**: `src/ui/p3.js` (uitdagingen, scenario-editor, livrei-editor, willekeurige dienst). Menuknoppen en de `#p3Screen` staan in `index.html`.
+- **Livreien**: `src/trains/liveries.js`. Toegepast in `loadData`. De sjabloonsleutel in `carTemplate` bevat de eigen kleuren; met een eigen livrei wordt geen GLB gebruikt.
+- **Fotomodus**: `src/ui/photo.js` (filters, vignet, bijschrift, fotobalk) en `App.savePhoto` in `src/main.js`.
 
 ## Belangrijke gewijzigde modules
 `src/core/motion.js` (nieuw), `src/gameplay/game.js`, `src/gameplay/driver.js`, `src/trains/view.js`, `src/ui/keyControls.js`, `src/ui/ui.js`, `src/ui/style.css`, `src/main.js`, `src/rendering/renderer.js`, `src/core/settings.js`, `src/passengers/player.js`, `src/passengers/crowd.js`, `tests/v7.test.mjs` (nieuw), `tests/e2e/motion.cjs` (nieuw).

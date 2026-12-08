@@ -1,0 +1,23 @@
+{
+  "format": "railworld-scenario",
+  "version": 1,
+  "scenario": {
+    "id": "sc-mxeejnkt",
+    "name": "E2E-scenario",
+    "route": "hamburg-hannover",
+    "trainId": "ice4",
+    "from": "hamburg-hbf",
+    "to": null,
+    "dir": 1,
+    "time": 28800,
+    "season": "summer",
+    "weather": "clear",
+    "dynamicWeather": false,
+    "difficulty": "advanced",
+    "traffic": true,
+    "events": false,
+    "goals": {
+      "minTotal": 55
+    }
+  }
+}
