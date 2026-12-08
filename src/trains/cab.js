@@ -1,5 +1,6 @@
 // Interactieve stuurcabine: klikbare/sleepbare bediening + werkende instrumenten (canvas-texturen).
 import * as THREE from 'three';
+import { buildCabVariant } from './cabVariants.js';
 import { clamp } from '../core/util.js';
 
 const mats = {};
@@ -114,6 +115,7 @@ export class Cab {
         this.dis = screen(0.18, 0.1, 432, 240); this.dis.m.position.set(ex + 0.62, ey - 0.42, ez + 0.66); this.dis.m.lookAt(this.eye); g.add(this.dis.m);
         add(new THREE.BoxGeometry(0.06, 0.06, 0.06), M('ptt', { color: 0xf6c400 }), lx - 0.1, ey - 0.52, ez - 0.36); // spreeksleutel conducteur (NMBS-geel)
       }
+      buildCabVariant(this, spec, CW); // 8.0: familie-specifieke cabine-indeling
       // ruitenwisser + regen op de ruit
       this.rain = screen(CW, 0.98, 768, 288); this.rain.m.material = new THREE.MeshBasicMaterial({ map: this.rain.t, transparent: true, depthWrite: false, toneMapped: false }); this.rain.m.position.set(wx - 0.01, ey + 0.17, 0); this.rain.m.rotation.y = -Math.PI / 2; g.add(this.rain.m); if (GS) { this.rain.m.geometry.dispose(); this.rain.m.geometry = GS.glassGeo(0.012); this.rain.m.position.set(0, 0, 0); this.rain.m.rotation.set(0, 0, 0); }
       this.wiperArm = new THREE.Group(); this.wiperArm.position.set(wx - 0.03, ey - 0.3, ez); g.add(this.wiperArm); const arm = new THREE.Mesh(new THREE.BoxGeometry(0.012, 0.9, 0.025), M('wiper', { color: 0x111111 })); arm.position.y = 0.45; this.wiperArm.add(arm); if (GS) { this.onGlass(this.wiperArm, 0.96, -0.035, 0, 0); arm.scale.y = GS.len * 0.75 / 0.9; arm.position.y = GS.len * 0.375; this.wiperArm.rotation.order = 'ZXY'; }

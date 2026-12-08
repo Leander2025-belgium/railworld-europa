@@ -110,6 +110,7 @@ export function buildVegetation(ctx, ch, group, opts) {
       } else { // geen kaartdata: procedureel (zoals v3)
         const f = ctx.terrain.forestDensity(p.wx, p.wz, al); prob = f > 0.5 ? 0.85 : 0.02; kind = f > 0.5 ? pick(MX.forest, r) : pick(MX.park, r);
       }
+      if (p.y > 1600 && ctx.terrain.treeLine) prob *= ctx.terrain.treeLine(p.wx, p.wz, p.y); // 8.0: boomgrens in de bergen
       if (!kind || rnd() > prob) continue;
       let sc = 0.8 + rnd() * 0.4, sy = 0.9 + rnd() * 0.2;
       if (kind === 'shrub') { kind = rnd() < 0.5 ? 'fruit' : 'willow'; sc *= 0.38; sy = 0.6; }

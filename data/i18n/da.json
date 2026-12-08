@@ -403,5 +403,12 @@
  "prof.m4battery": "MacBook Air M4 – Batterisparer",
  "prof.m4balanced": "MacBook Air M4 – Balanceret",
  "prof.m4quality": "MacBook Air M4 – Kvalitet",
- "prof.mobile": "Mobil (iPhone/iPad)"
+ "prof.mobile": "Mobil (iPhone/iPad)",
+ "int.liftcall": "Kald elevator",
+ "int.liftgo": "Elevator: anden etage",
+ "int.restaurant": "Restaurantvogn – bestil",
+ "int.bed": "Sov / stå op",
+ "msg.sleep": "Du sover… tiden går hurtigere til næste stop.",
+ "msg.wake": "Godmorgen! Du er vågen.",
+ "menu.planner": "Rejseplanlægger"
 }

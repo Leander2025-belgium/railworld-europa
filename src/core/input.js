@@ -5,14 +5,25 @@ export class Input {
     this.touchMove = { x: 0, y: 0 }; this.touchActive = false; this.pad = null; this.padPrev = []; this.virtual = new Set();
     addEventListener('keydown', e => { if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT' || e.target.tagName === 'TEXTAREA')) return; if (!this.keys.has(e.code)) this.pressed.add(e.code); this.keys.add(e.code); if (['Space', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'PageUp', 'PageDown', 'F1', 'F3', 'F4', 'F5', 'F9', 'Tab'].includes(e.code) || (this.block && this.block.has(e.code) && !e.metaKey && !e.ctrlKey)) e.preventDefault(); /* geen scrollen tijdens het rijden (ook voor eigen bindingen) */ });
     addEventListener('keyup', e => this.keys.delete(e.code));
-    addEventListener('blur', () => this.keys.clear());
+    // 8.0: bij focusverlies of tabwissel ALLE ingedrukte toestanden wissen (toetsen, touch-/gamepadknoppen, muis, joystick)
+    const reset = () => this.releaseAll(); addEventListener('blur', reset); document.addEventListener('visibilitychange', () => { if (document.hidden) reset(); }); addEventListener('pointercancel', reset);
     canvas.addEventListener('pointerdown', e => { this.mouse.down = true; this.mouse.button = e.button; this.mouse.sx = e.clientX; this.mouse.sy = e.clientY; this.mouse.x = e.clientX; this.mouse.y = e.clientY; this.mouse.dragging = false; this.onDown && this.onDown(e); canvas.setPointerCapture?.(e.pointerId); });
-    canvas.addEventListener('pointermove', e => { const dx = e.movementX ?? (e.clientX - this.mouse.x), dy = e.movementY ?? (e.clientY - this.mouse.y); this.mouse.x = e.clientX; this.mouse.y = e.clientY; if (document.pointerLockElement === canvas || (this.mouse.down && (this.mouse.dragging || Math.hypot(e.clientX - this.mouse.sx, e.clientY - this.mouse.sy) > 4))) { if (this.mouse.down) this.mouse.dragging = true; if (!this.dragCapture) { this.look.dx += dx; this.look.dy += dy; } else this.dragCapture(dx, dy); } });
+    // 8.0 touch: per vinger volgen; twee vingers = knijpen (zoom externe camera's), geen kijkdraai tijdens knijpen
+    this.tp = new Map(); this.pinchD = 0;
+    const tpDist = () => { const a = [...this.tp.values()]; return a.length >= 2 ? Math.hypot(a[0].x - a[1].x, a[0].y - a[1].y) : 0; };
+    canvas.addEventListener('pointerdown', e => { if (e.pointerType === 'touch') { this.tp.set(e.pointerId, { x: e.clientX, y: e.clientY }); this.pinchD = tpDist(); } });
+    const tpEnd = e => { if (this.tp.delete(e.pointerId)) this.pinchD = tpDist(); };
+    for (const ev of ['pointerup', 'pointercancel', 'lostpointercapture']) canvas.addEventListener(ev, tpEnd);
+    canvas.addEventListener('pointermove', e => { if (e.pointerType === 'touch' && this.tp.has(e.pointerId)) { const t = this.tp.get(e.pointerId), dx = e.clientX - t.x, dy = e.clientY - t.y; t.x = e.clientX; t.y = e.clientY;
+        if (this.tp.size >= 2) { const d = tpDist(); if (this.pinchD && Math.abs(d - this.pinchD) > 28) { this.wheel += d < this.pinchD ? 1 : -1; this.pinchD = d; } return; }
+        this.mouse.x = e.clientX; this.mouse.y = e.clientY; if (this.mouse.down && (this.mouse.dragging || Math.hypot(e.clientX - this.mouse.sx, e.clientY - this.mouse.sy) > 6)) { this.mouse.dragging = true; if (!this.dragCapture) { this.look.dx += dx * 1.3; this.look.dy += dy * 1.3; } else this.dragCapture(dx, dy); } return; }
+      const dx = e.movementX ?? (e.clientX - this.mouse.x), dy = e.movementY ?? (e.clientY - this.mouse.y); this.mouse.x = e.clientX; this.mouse.y = e.clientY; if (document.pointerLockElement === canvas || (this.mouse.down && (this.mouse.dragging || Math.hypot(e.clientX - this.mouse.sx, e.clientY - this.mouse.sy) > 4))) { if (this.mouse.down) this.mouse.dragging = true; if (!this.dragCapture) { this.look.dx += dx; this.look.dy += dy; } else this.dragCapture(dx, dy); } });
     canvas.addEventListener('pointerup', e => { if (!this.mouse.dragging) this.mouse.clicked = true; this.mouse.down = false; this.dragCapture = null; this.onUp && this.onUp(e); });
     canvas.addEventListener('wheel', e => { this.wheel += Math.sign(e.deltaY); }, { passive: true });
     canvas.addEventListener('contextmenu', e => e.preventDefault());
     addEventListener('gamepadconnected', e => { this.pad = e.gamepad.index; });
   }
+  releaseAll() { this.keys.clear(); this.virtual.clear(); this.pressed.clear(); this.padPrev = []; this.mouse.down = false; this.mouse.dragging = false; this.dragCapture = null; this.touchMove.x = this.touchMove.y = 0; this.touchActive = false; if (this.tp) this.tp.clear(); this.look.dx = this.look.dy = 0; }
   down(code) { return this.keys.has(code) || this.virtual.has(code); }
   hit(code) { return this.pressed.has(code); }
   consumeLook() { const l = { ...this.look }; this.look.dx = this.look.dy = 0; return l; }

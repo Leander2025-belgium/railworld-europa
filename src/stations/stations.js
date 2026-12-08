@@ -9,6 +9,8 @@ import { anchor, unanchor } from '../world/origin.js';
 import { mulberry } from '../core/util.js';
 import { stationFootprints } from '../world/osmFeatures.js';
 import { landmarkFor, terminusSide } from './landmarks.js';
+import { Vertical } from './vertical.js';
+import { buildConcourse } from './concourse.js';
 // loketten en winkels per land (5.0): geen DB-branding meer in België, Nederland, Frankrijk, ...
 const BRAND = { DE: ['DB Reisezentrum', '#ec0016', ['Bäckerei', 'Kiosk']], AT: ['ÖBB Reisezentrum', '#e2002a', ['Bäckerei', 'Trafik']], CH: ['SBB Reisezentrum', '#eb0000', ['Bäckerei', 'Kiosk']], BE: ['NMBS Tickets & Info', '#0069b4', ['Bakkerij', 'Dagbladhandel']], NL: ['NS Service', '#ffc917', ['Bakkerij', 'Kiosk']], FR: ['SNCF Boutique', '#82be00', ['Boulangerie', 'Presse']], LU: ['CFL Guichet', '#0099d8', ['Boulangerie', 'Presse']], DK: ['DSB Billetsalg', '#b41730', ['Bageri', 'Kiosk']] };
 
@@ -29,8 +31,8 @@ export class StationView {
     // echt OSM-stationsgebouw naast het spoor? Dan dat gebruiken en GEEN generiek gebouw erbij (v4: dubbele stations)
     this.osmHall = null; if (W.feat && this.style.building !== 'none' && !this.landmark) { for (const f of stationFootprints(W, p.x, p.z, 260)) { const n = R.nearest(f.cx, f.cz, 8); if (!n || Math.abs(n.s - st.s) > st.platLen / 2 + 120) continue; const side = Math.sign(n.lat) || 1; let far = 0, near = Infinity; const q = {}; for (const [x, z] of f.P) { this.toLocal(x, 0, z, q); far = Math.max(far, side * q.z); near = Math.min(near, side * q.z); } if (near > 2) { this.osmHall = { side, near, far, cx: 0 }; this.side = side; break; } } }
     this.floors = []; this.blocks = []; this.nodes = {}; this.inter = []; this.displays = []; this.textures = [];
-    this.B = new Batch(); this.A = W.assets || null; this.slots = new Map(); this.walkers = []; this.animInst = [];
-    this.buildPlatforms(); this.buildAccess(); this.buildBuilding(); this.buildFurniture();
+    this.B = new Batch(); this.vert = new Vertical(this); this.A = W.assets || null; this.slots = new Map(); this.walkers = []; this.animInst = [];
+    this.buildPlatforms(); this.buildAccess(); this.buildBuilding(); this.buildFurniture(); if (this.landmark) buildConcourse(this); // 8.0: Grand Station-hal met galerij
     if (this.landmark) { try { this.landmarkGroup = this.landmark.build(this); } catch (e) { console.warn('landmark ' + st.id, e); } }
     this.B.build(this.group);
     this.group.traverse(o => { if (o.isMesh) { o.receiveShadow = true; } });
@@ -85,7 +87,9 @@ export class StationView {
     const st = this.st, B = this.B, L = st.platLen; this.platforms = [];
     const paving = mat('paving'), edge = colorMat(0xd8d6cf, 0.6), white = colorMat(0xf4f4f4, 0.5), tact = mat('tactile');
     for (const pl of st.platforms) {
-      const z0 = pl.lat0, z1 = pl.lat1, x0 = -L / 2, x1 = L / 2; const stairX = this.style.access === 'over' ? null : -24; const sw = 2.6;
+      const z0 = pl.lat0, z1 = pl.lat1, x0 = -L / 2, x1 = L / 2; const stairX = this.style.access === 'over' ? null : -24;
+      // 8.0: brede perrons krijgen naast de trap een roltrap omhoog (trap 2.6 m + scheiding + roltrap 1.2 m)
+      const esc = stairX != null && this.style.access === 'under' && z1 - z0 >= 7.5; const sw = esc ? 3.9 : 2.6;
       const zc = (z0 + z1) / 2; const segs = stairX == null ? [[x0, x1]] : [[x0, stairX - 6], [stairX + 6, x1]];
       for (const [a, b] of segs) { B.box(mat('concrete'), (a + b) / 2, (PH - 1.4) / 2 + 0.0, zc, b - a, PH + 0.7, z1 - z0); B.box(paving, (a + b) / 2, PH - 0.01, zc, b - a, 0.04, z1 - z0 - 0.6); }
       if (stairX != null) { // trapgat: twee stroken naast de trap
@@ -93,12 +97,17 @@ export class StationView {
         for (const sd of [1, -1]) { B.box(colorMat(0x8d959c, 0.4, 0.7), stairX, PH + 0.55, zc + sd * (sw / 2 + 0.05), 12, 1.1, 0.06); this.block(stairX - 6, stairX + 6, zc + sd * (sw / 2) - 0.05, zc + sd * (sw / 2) + 0.15, PH, PH + 1.2, 'rail'); }
         B.box(colorMat(0x8d959c, 0.4, 0.7), stairX + 6, PH + 0.55, zc, 0.06, 1.1, sw); this.block(stairX + 5.95, stairX + 6.1, zc - sw / 2, zc + sw / 2, PH, PH + 1.2, 'rail');
         // trap omlaag (richting -x)
-        const n = 20; for (let k = 0; k < n; k++) { const x = stairX + 6 - (k + 0.5) * 12 / n; const y = PH + (UND - PH) * (k + 1) / n; B.box(mat('concrete'), x, y - 0.1, zc, 12 / n, 0.2, sw); }
-        this.ramp(stairX + 6, stairX - 6, zc - sw / 2, zc + sw / 2, PH, UND);
-        // lift
-        B.box(mat('glass'), stairX + 9, PH + 1.3, zc + (z1 - zc) * 0.55, 2.0, 2.6, 2.0); B.box(colorMat(0x55606a, 0.4, 0.6), stairX + 9, PH + 2.65, zc + (z1 - zc) * 0.55, 2.1, 0.1, 2.1);
-        this.block(stairX + 8, stairX + 10, zc + (z1 - zc) * 0.55 - 1, zc + (z1 - zc) * 0.55 + 1, PH, PH + 2.7, 'lift');
-        this.inter.push({ kind: 'lift', x: stairX + 9, z: zc + (z1 - zc) * 0.55 - 1.3, y: PH, to: UND, tx: stairX - 8, tz: zc, label: 'lift' });
+        const sz0 = zc - sw / 2, sz1 = esc ? zc + sw / 2 - 1.3 : zc + sw / 2, szc = (sz0 + sz1) / 2;
+        const n = 20; for (let k = 0; k < n; k++) { const x = stairX + 6 - (k + 0.5) * 12 / n; const y = PH + (UND - PH) * (k + 1) / n; B.box(mat('concrete'), x, y - 0.1, szc, 12 / n, 0.2, sz1 - sz0); }
+        this.ramp(stairX + 6, stairX - 6, sz0, sz1, PH, UND);
+        if (esc) { B.box(colorMat(0x8d959c, 0.4, 0.7), stairX, (PH + UND) / 2 + 0.6, sz1 + 0.05, 12.4, 0.08, 0.08); this.block(stairX - 6, stairX + 6, sz1, sz1 + 0.1, UND, PH + 1.2, 'rail');
+          this.vert.addEscalator({ x0: stairX - 6, x1: stairX + 6, z0: sz1 + 0.1, z1: zc + sw / 2, ya: UND, yb: PH, dir: 1, group: this.group }); }
+        // 8.0: echte lift (rijdende kooi) boven de onderdoorgang; botst hij met de winkel, dan de oude lift (overgang)
+        const lz = zc + (z1 - zc) * 0.5, lx0 = -24 - 12.6, lx1 = lx0 + 1.8;
+        const oldLift = () => { B.box(mat('glass'), stairX + 9, PH + 1.3, zc + (z1 - zc) * 0.55, 2.0, 2.6, 2.0); B.box(colorMat(0x55606a, 0.4, 0.6), stairX + 9, PH + 2.65, zc + (z1 - zc) * 0.55, 2.1, 0.1, 2.1);
+          this.block(stairX + 8, stairX + 10, zc + (z1 - zc) * 0.55 - 1, zc + (z1 - zc) * 0.55 + 1, PH, PH + 2.7, 'lift');
+          this.inter.push({ kind: 'lift', x: stairX + 9, z: zc + (z1 - zc) * 0.55 - 1.3, y: PH, to: UND, tx: stairX - 8, tz: zc, label: 'lift' }); };
+        if (this.style.access === 'under' && z1 - lz > 1.4) (this._liftCand = this._liftCand || []).push({ lz, lx0, lx1, oldLift }); else oldLift();
       }
       for (const [a, b] of segs) this.floor(a, b, z0 + 0.05, z1 - 0.05, PH);
       // randen + veiligheidslijn + geleidestrook
@@ -143,6 +152,8 @@ export class StationView {
       const wallSeg = (xw, za, zb) => { if (zb - za < 0.05) return; B.box(wall, xw, (UND - 0.65) / 2 - 0.3, (za + zb) / 2, 0.2, -0.6 - UND, zb - za); this.block(xw - 0.1, xw + 0.1, za, zb, UND, -0.6); };
       wallSeg(x1, zA, zB); if (shopZ == null) wallSeg(x0, zA, zB); else { wallSeg(x0, zA, shopZ - sW / 2); wallSeg(x0, shopZ + sW / 2, zB); }
       this.floor(x0, x1, zA, zB, UND); this.underpass = { x0, x1, zA, zB };
+      for (const c of this._liftCand || []) { if (shopZ != null && Math.abs(c.lz - shopZ) < sW / 2 + 1.5) { c.oldLift(); continue; }
+        this.vert.addLift({ x0: c.lx0, x1: c.lx1, z0: c.lz - 0.9, z1: c.lz + 0.9, levels: [UND, PH], door: 'x+', group: this.group }); }
       if (shopZ != null) { const names = (BRAND[this.cc] || BRAND.DE)[2]; this.shop(names[(st.s | 0) % names.length] || 'Kiosk', x0, UND, shopZ, Math.PI / 2, { H: 2.55, D: 4.6 }); }
       for (let z = zA + 4; z < zB - 2; z += 6) B.box(emissiveMat(0xfff4dc, 1.2), (x0 + x1) / 2, -0.86, z, 1.2, 0.02, 0.3);
       if (this.style.building === 'uelzen') for (let z = zA; z < zB; z += 1.4) B.box(colorMat([0xd9483b, 0xf0c419, 0x3c9a5f, 0xe58fb3][Math.floor(Math.abs(z)) % 4], 0.5), x0 + 0.12, UND + 1.2, z, 0.04, 0.5, 1.2);

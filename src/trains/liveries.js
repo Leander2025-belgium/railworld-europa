@@ -1,6 +1,6 @@
 // 7.2 (P3): livrei-editor - eigen kleuren per treintype (romp, streep, front, ramen), opgeslagen in localStorage.
-// Een eigen livrei vervangt de spelkleuren; omdat GLB-modellen hun kleuren in de vertexkleuren dragen, gebruikt een trein
-// met eigen livrei het procedurele model (zelfde maten, deuren en lampen). Geen merken of logo's.
+// Een eigen livrei vervangt de spelkleuren. 8.0: GLB-modellen worden herkleurd (vertexkleuren, glbTrains.liveryModelFor);
+// alleen treinen zonder GLB gebruiken het procedurele model. Geen merken of logo's.
 const KEY = 'rw.liveries'; const HEX = /^#[0-9a-f]{6}$/i; export const LIVERY_KEYS = ['body', 'stripe', 'front', 'window'];
 const get = () => { try { return JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { return {}; } };
 const put = (v) => { try { localStorage.setItem(KEY, JSON.stringify(v)); return true; } catch (e) { return false; } };

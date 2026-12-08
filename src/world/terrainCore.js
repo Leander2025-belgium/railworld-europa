@@ -121,6 +121,7 @@ export class TerrainCore {
     const P = SEASON[season] || SEASON.summer; const n = this.near(x, z), al = Math.abs(n.lat);
     if (this.lc && al > this.corridorHalf(n.s, Math.sign(n.lat) || 1) + 1.5) { const cls = this.lc.at(x, z); if (cls) { const o = this.lcColor(cls, this.lc.variant(x, z), season, _LCO);
       if (o) { const v = fbm(x * 0.013, z * 0.013, 2); let c = [o[0] * (0.88 + v * 0.24), o[1] * (0.88 + v * 0.24), o[2] * (0.88 + v * 0.24)];
+        if (cls !== LC.water && h > 700) c = this.alpine(c, x, z, h, season, v, n);
         if (snow > 0 && cls !== LC.water) { const s = clamp(snow * (0.85 + v * 0.3), 0, 1); c = c.map(q => lerp(q, 0.92, s)); } return lin(c); } } }
     let c = P.grass.slice();
     const v = fbm(x * 0.01, z * 0.01, 3); c = c.map((q, i) => q * (0.82 + v * 0.36));
@@ -129,7 +130,7 @@ export class TerrainCore {
     const u = x * ca - z * sa, w = x * sa + z * ca; const fx = Math.floor(u / 170), fz = Math.floor(w / 120);
     const fh = hash2(fx, fz); const isField = al > 25 && fh < 0.55 && fbm(x * 0.0009 + 5, z * 0.0009, 2) > 0.42;
     if (isField) { const crop = P.crops[Math.floor(hash2(fx + 7, fz - 3) * 4)]; const edge = Math.min((u / 170 - fx), 1 - (u / 170 - fx), (w / 120 - fz), 1 - (w / 120 - fz)); const rows = 0.93 + 0.07 * Math.sin(u * 2.2); c = crop.map(q => q * rows * (edge < 0.03 ? 0.85 : 1)); }
-    const forest = this.forestDensity(x, z, al);
+    const forest = this.forestDensity(x, z, al) * (h > 1600 ? this.treeLine(x, z, h) : 1);
     if (forest > 0.5) c = c.map((q, i) => lerp(q, P.forest[i], smooth(0.5, 0.7, forest)));
     // spoorwegterrein: grind/aarde
     if (al < this.corridorHalf(n.s, Math.sign(n.lat) || 1) + 1.5) c = [0.36, 0.33, 0.29];
@@ -137,9 +138,25 @@ export class TerrainCore {
     const rv = this.river(x, z); if (rv && rv.d < rv.rv.width / 2 + 14) c = c.map((q, i) => lerp(q, [0.55, 0.5, 0.38][i], 0.6));
     // stedelijk
     for (const st of this.st) { if (st.layout === 'hbf' && Math.abs(st.s - n.s) < 2200 && al < 1500) c = c.map((q, i) => lerp(q, [0.42, 0.42, 0.40][i], 0.45)); }
+    if (h > 700 && al > this.corridorHalf(n.s, Math.sign(n.lat) || 1) + 1.5) c = this.alpine(c, x, z, h, season, v, n);
     if (snow > 0) { const s = clamp(snow * (0.85 + v * 0.3), 0, 1); c = c.map(q => lerp(q, 0.92, s)); }
     return lin(c);
   }
+  // 8.0 (P1): bergen - hoogtezones en helling. Boomgrens (~1900 m), alpenweide, rotswanden op steile hellingen met
+  // gelaagdheid, puin aan de voet, en een seizoensafhankelijke sneeuwgrens (alleen op hellingen waar sneeuw blijft liggen).
+  alpine(c, x, z, h, season, v, n) {
+    const d = 3, gx = (this.natural(x + d, z, n) - this.natural(x - d, z, n)) / (2 * d), gz = (this.natural(x, z + d, n) - this.natural(x, z - d, n)) / (2 * d), sl = Math.hypot(gx, gz);
+    const jitter = (vnoise(x * 0.004, z * 0.004) - 0.5) * 160;
+    const meadow = smooth(1750, 2050, h + jitter); if (meadow > 0) c = c.map((q, i) => lerp(q, [0.47, 0.5, 0.3][i] * (0.9 + v * 0.2), meadow * 0.75));
+    const strata = 0.9 + 0.1 * Math.sin(h * 0.35 + vnoise(x * 0.02, z * 0.02) * 4);
+    const rock = smooth(0.55, 0.95, sl) * smooth(700, 1300, h) + smooth(2300, 2700, h + jitter) * 0.6; if (rock > 0) c = c.map((q, i) => lerp(q, [0.47, 0.45, 0.42][i] * strata * (0.85 + v * 0.3), clamp(rock, 0, 1)));
+    const scree = smooth(0.35, 0.55, sl) * (1 - smooth(0.6, 0.9, sl)) * smooth(1600, 2100, h); if (scree > 0) c = c.map((q, i) => lerp(q, [0.6, 0.58, 0.55][i], scree * 0.5));
+    const line = { winter: 900, spring: 2000, summer: 2900, autumn: 2400 }[season] ?? 2900;
+    const sn = smooth(line - 150, line + 150, h + jitter) * (1 - smooth(0.85, 1.25, sl)); if (sn > 0) c = c.map(q => lerp(q, 0.93, sn));
+    return c;
+  }
+  // boomgrens: boven ~1900 m (met ruis) geen bos meer
+  treeLine(x, z, h) { return h == null ? 1 : 1 - smooth(1800, 2050, h + (vnoise(x * 0.004, z * 0.004) - 0.5) * 160); }
   forestDensity(x, z, al) { if (al < 18) return 0;
     if (this.lc && this.lc.has(x, z)) { const c = this.lc.at(x, z); return c === LC.forest ? 1 : c === LC.scrub ? 0.45 : c === LC.wetland ? 0.25 : c === LC.park || c === LC.cemetery ? 0.18 : 0; } const f = fbm(x * 0.0016 + 11, z * 0.0016 - 4, 4); const heath = 1; return clamp((f - 0.45) * 3.2 * heath, 0, 1); }
   // laterale dekking van een nabije chunk (binnenbocht beperkt)

@@ -403,5 +403,12 @@
  "prof.m4battery": "MacBook Air M4 – Économie de batterie",
  "prof.m4balanced": "MacBook Air M4 – Équilibré",
  "prof.m4quality": "MacBook Air M4 – Qualité",
- "prof.mobile": "Mobile (iPhone/iPad)"
+ "prof.mobile": "Mobile (iPhone/iPad)",
+ "int.liftcall": "Appeler l’ascenseur",
+ "int.liftgo": "Ascenseur : autre niveau",
+ "int.restaurant": "Voiture-restaurant – commander",
+ "int.bed": "Dormir / se lever",
+ "msg.sleep": "Vous dormez… le temps accélère jusqu’au prochain arrêt.",
+ "msg.wake": "Bonjour ! Vous êtes réveillé.",
+ "menu.planner": "Planificateur"
 }

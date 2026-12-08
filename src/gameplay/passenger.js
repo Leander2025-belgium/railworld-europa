@@ -9,6 +9,7 @@ import { t } from '../core/i18n.js';
 
 export function ticketPrice(game, from, to, cls) { const a = game.infra.stationById[from], b = game.infra.stationById[to]; const km = Math.abs(a.s - b.s) / 1000; return Math.round((4 + km * (cls === 1 ? 0.33 : 0.2)) * 10) / 10; }
 export function installPassenger(game) {
+  const wake = () => { const sl = game.sleep, P = game.player; if (!sl) return; game.sleep = null; game.timeScale = sl.prevScale; P.sitting = null; P.p.x = sl.from.x; P.p.y = sl.from.y; P.p.z = sl.from.z; game.cam.pitch = 0; say('msg.wake'); };
   const P = game.player, rnd = mulberry(321); const conductor = game.mode === 'conductor';
   const say = (k, vars, kind = 'info') => bus.emit('toast', { text: t(k, vars), kind });
   game.score = { conductor: 0, checks: 0, fines: 0, helped: 0, announcements: 0 };
@@ -67,6 +68,7 @@ export function installPassenger(game) {
     return list;
   }
   game.interact = () => {
+    if (P.sitting && game.sleep) { wake(); return; }
     if (P.sitting) { P.stand(); game.setCam('fp'); return; }
     const it = P.nearest(interactables(), 1.6); if (!it) return;
     switch (it.kind) {
@@ -74,10 +76,15 @@ export function installPassenger(game) {
       case 'toilet': it.open = !it.open; it.col.open = it.open; it.door.position.x += (it.open ? 0.75 : -0.75); break;
       case 'ticket': case 'travelcenter': bus.emit('ui:ticket', { station: P.space.sv.st.id }); break;
       case 'board': bus.emit('ui:board', { station: P.space.sv.st.id }); break;
-      case 'shop': case 'bistro': bus.emit('ui:shop', { name: it.name || 'Bordbistro' }); break;
+      case 'shop': case 'bistro': case 'restaurant': bus.emit('ui:shop', { name: it.name || (it.kind === 'restaurant' ? 'Bordrestaurant' : 'Bordbistro'), type: it.kind === 'shop' ? undefined : it.kind, onboard: it.kind !== 'shop' }); break;
       case 'wc': say('msg.wc'); break;
       case 'info': bus.emit('ui:info', { station: P.space.sv.st }); break;
+      case 'liftcall': { const V = P.space?.sv?.vert; if (V) V.call(it.lift, it.level); say('msg.lift'); break; }
+      case 'liftgo': { const V = P.space?.sv?.vert; if (V) V.go(it.lift); say('msg.lift'); break; }
       case 'lift': { const target = { x: it.tx, y: it.to, z: it.tz }; P.transition({ x: it.x, y: it.to, z: it.z + 1.4 }, 3.0, () => { P.p.x = target.x; P.p.z = target.z; }); say('msg.lift'); break; }
+      case 'bed': { // 8.0: slaaprijtuig - liggen en de tijd versnellen tot de volgende halte (of opnieuw E)
+        if (game.sleep) { wake(); break; }
+        game.sleep = { prevScale: game.timeScale, from: { ...P.p }, stopIdx: P.space.view?.sim?.stopIdx ?? null }; P.sitting = { x: it.bx, z: it.bz, y: it.bedY - 1.0, face: 1, no: 0, bed: true }; P.p.x = it.bx; P.p.z = it.bz; P.p.y = it.bedY - 1.0; game.cam.pitch = 0.9; game.timeScale = Math.max(game.timeScale, 20); say('msg.sleep'); break; }
       case 'npc': if (conductor) conductorTalk(it.npc); else say(it.npc.help ? 'msg.npcHelp' : 'msg.npcHello'); break;
     }
   };
@@ -121,6 +128,8 @@ export function installPassenger(game) {
     if (conductor) { if (I.hit('KeyT')) game.conductorAction('close'); if (I.hit('KeyG')) game.conductorAction('depart'); if (I.hit('KeyJ')) bus.emit('ui:announce', game.announcements()); if (I.hit('KeyR') && game.conductorState.incident) game.conductorAction('report'); }
     // eindtussendeuren openen
     if (P.space.kind === 'car') { for (const ed of P.space.I.endDoors) { const near = Math.abs(P.p.x - ed.x) < 1.6 && Math.abs(P.p.z) < 1; ed.open += ((near ? 1 : 0) - ed.open) * Math.min(1, dt * 5); ed.m.position.z = ed.open * 0.85; } }
+    // 8.0: wakker worden bij aankomst in de volgende halte
+    if (game.sleep && P.space.kind === 'car') { const sim = P.space.view?.sim; if (sim && sim.state === 'dwell' && sim.stopIdx !== game.sleep.stopIdx) wake(); }
     // prompt
     const it = P.sitting ? { kind: 'stand' } : P.nearest(interactables(), 1.6); bus.emit('prompt', it ? t('int.' + it.kind, { name: it.name || '' }) : null);
     // interieurschermen

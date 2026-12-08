@@ -21,9 +21,21 @@ function load() {
   let s = {}; try { s = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { s = {}; }
   const out = { ...DEFAULTS, ...s, volume: { ...DEFAULTS.volume, ...(s.volume || {}) } };
   if (!s.lang) { const nl = (navigator.language || 'nl').slice(0, 2); out.lang = ['nl', 'de', 'en', 'fr'].includes(nl) ? nl : 'en'; }
-  if (!s.profile) { const mobile = /Android|iPhone|iPad|Mobile/i.test(navigator.userAgent); out.profile = mobile ? 'mobile' : (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints === 0 ? 'm4balanced' : 'high'); /* 7.0 */ }
+  if (!s.profile) { const mobile = /Android|iPhone|iPad|Mobile/i.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1); /* 8.0: iPadOS meldt zich als Mac */ out.profile = mobile ? 'mobile' : (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints === 0 ? 'm4balanced' : 'high'); /* 7.0 */ }
   return out;
 }
 export function saveSettings() { try { localStorage.setItem(KEY, JSON.stringify(settings)); } catch (e) { /* opslag niet beschikbaar */ } }
-export function gfx() { const base = PROFILES[settings.profile] || PROFILES.high; return settings.profile === 'custom' && settings.custom ? { ...PROFILES.high, ...settings.custom } : base; }
+function gfxBase() { const base = PROFILES[settings.profile] || PROFILES.high; return settings.profile === 'custom' && settings.custom ? { ...PROFILES.high, ...settings.custom } : base; }
+// 8.0: adaptieve kwaliteitstrappen (0 = profiel ongewijzigd). Niet alleen resolutie: schaduwen, AO/bloom, vegetatie,
+// zichtafstand, reizigers, AI-treinweergave, neerslagdeeltjes en anti-aliasing. Wordt gezet door App.dynRes (met hysterese).
+export const ADAPT = { level: 0 };
+const _ad = { key: null, val: null };
+export function adaptOverrides(b, L) {
+  if (!L) return b; const o = { ...b };
+  o.gtao = false; o.bloom = false; o.shadows = Math.min(b.shadows || 0, 1024); o.crowdMax = Math.min(b.crowdMax || 80, 40); o.rainDrops = Math.round((b.rainDrops || 3000) * 0.5);
+  if (L >= 2) { o.shadows = Math.min(o.shadows, 512); o.trees = (b.trees ?? 1) * 0.7; o.grass = (b.grass ?? 1) * 0.5; o.view = Math.round((b.view || 4000) * 0.8); o.crowdMax = 25; o.aiRender = Math.min(b.aiRender ?? 10, 6); }
+  if (L >= 3) { o.shadows = 0; o.trees = (b.trees ?? 1) * 0.5; o.grass = (b.grass ?? 1) * 0.25; o.view = Math.round((b.view || 4000) * 0.65); o.crowdMax = 15; o.aiRender = Math.min(b.aiRender ?? 10, 4); o.smaa = false; o.grade = false; }
+  return o;
+}
+export function gfx() { const b = gfxBase(); if (!ADAPT.level) return b; if (_ad.key !== b || _ad.level !== ADAPT.level) { _ad.key = b; _ad.level = ADAPT.level; _ad.val = adaptOverrides(b, ADAPT.level); } return _ad.val; }
 export function isMobile() { return /Android|iPhone|iPad|Mobile/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && innerWidth < 1000); }

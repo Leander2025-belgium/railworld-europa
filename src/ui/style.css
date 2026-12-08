@@ -96,3 +96,11 @@ body.photo #photoBar{display:flex}#photoBar button{padding:6px 9px;font-size:12p
 #p3Screen textarea{width:100%;min-height:120px;font-family:ui-monospace,monospace;font-size:12px}
 @media (max-width:600px){.livgrid{grid-template-columns:1fr}}
 .btnlike{display:inline-flex;align-items:center;padding:8px 12px;border:1px solid var(--line);border-radius:8px;cursor:pointer}
+
+/* 8.0 P0: touch/iPhone/iPad - geen browserzoom of tekstselectie op het canvas, grotere knoppen, compacte HUD in liggende stand, safe-area */
+#gl{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#touch button,#keyBar button,#keyBar .kbKey{touch-action:manipulation;-webkit-user-select:none;user-select:none}
+@media (pointer:coarse){#touch{grid-template-columns:repeat(5,58px);gap:8px;right:max(10px,env(safe-area-inset-right));bottom:max(10px,env(safe-area-inset-bottom))}#touch button{height:54px;font-size:15px}.stick{left:max(24px,env(safe-area-inset-left));width:140px;height:140px}}
+@media (pointer:coarse) and (orientation:landscape) and (max-height:500px){#hudDriver{transform:scale(.72);transform-origin:left bottom}#hudTop{transform:scale(.85);transform-origin:left top}#touch{grid-template-columns:repeat(7,50px);gap:5px}#touch button{height:46px}#toasts .toast{font-size:12px;padding:5px 8px}#announce{top:40px;font-size:12px}}
+#rotateHint{display:none}
+@media (pointer:coarse) and (orientation:portrait) and (max-width:600px){body.driving #rotateHint{display:block;position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:40;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 18px;text-align:center;pointer-events:none}}

@@ -61,6 +61,7 @@ export async function loadRoute(id) {
 }
 const SIM_DT = 1 / 30;
 const _ce = new THREE.Vector3(), _cq = new THREE.Quaternion(), _cr = new THREE.Vector3(), _cd = new THREE.Vector3(), _cu = new THREE.Vector3(), _cl = new THREE.Vector3(); // 7.0: geen allocaties per frame in de cabinecamera
+const _orbF = new THREE.Vector3(), _orbUp = new THREE.Vector3(0, 1, 0); const angDiff = (a, b) => { let d = a - b; while (d > Math.PI) d -= 2 * Math.PI; while (d < -Math.PI) d += 2 * Math.PI; return d; };
 export class Game {
   constructor(canvas, input) { this.canvas = canvas; this.input = input; this.views = new Map(); this.stationViews = new Map(); this.timeScale = 1; this.paused = false; this.camMode = 'cab'; this.cam = { yaw: 0, pitch: 0, dist: 1, free: null }; this.accum = 0; this.t = 0; this.tickets = []; this.platformChanges = new Map(); this.toastLog = []; }
   async start(cfg, progress = () => { }) {
@@ -268,6 +269,7 @@ export class Game {
   doorSideFor(sim) { const stop = sim.nextStop; const st = stop && this.infra.stationById[stop.station]; const tr = st && (sim.assign[st.id] || st.tracks.find(x => x.id === stop.trackId)); if (sim.state === 'dwell') { const prevStop = sim.run.stops[sim.stopIdx]; const st2 = prevStop && this.infra.stationById[prevStop.station]; const tr2 = st2 && sim.assign[st2.id]; if (tr2) return tr2.doorSide || 1; } return tr?.doorSide || 1; }
   updateStationsAndPeople(dt) {
     const svs = [...this.stationViews.values()]; const camW = this.cameraWorld();
+    for (const sv of svs) if (sv.vert) sv.vert.update(this.paused ? 0 : dt, this.player); // 8.0: liften en roltrappen
     for (const sv of svs) { sv.dispT -= dt; if (sv.dispT <= 0) { sv.dispT = 4; sv.updateDisplays(this.departures(sv.st.id, 7200, 12), this.time); } }
     this.crowds.update(this.paused ? 0 : dt * Math.min(this.timeScale, 4), svs.filter(sv => Math.abs(sv.st.s - this.world.camS) < 1500), this.views);
     this.crowd.update(dt * Math.min(this.timeScale, 4), { x: camW.x - ORIGIN.x, z: camW.z - ORIGIN.z }, 260);
@@ -315,7 +317,9 @@ export class Game {
     if (this.input.wheel) { if (inside) { cam.fov = clamp(cam.fov + this.input.wheel * 3, 30, 85); cam.updateProjectionMatrix(); } else this.cam.dist = clamp(this.cam.dist * (1 + this.input.wheel * 0.1), 0.25, 4); }
     const ft = this.focusTrain(); const v = ft && this.views.get(ft.id);
     const lead = v && v.cars[0];
-    const orbit = (target, dist, yaw, pitch, q) => { const o = new THREE.Vector3(-Math.cos(yaw) * Math.cos(pitch) * dist, Math.sin(pitch) * dist + 1, Math.sin(yaw) * Math.cos(pitch) * dist); if (q) o.applyQuaternion(q); const p = target.clone().add(o); const g = this.groundY(p.x + ORIGIN.x, p.z + ORIGIN.z) + 1.0; if (p.y < g) p.y = g; this.occludeCam(target, p, v); this.smoothCam(p, target, dt); };
+    const orbit = (target, dist, yaw, pitch, q) => { const o = new THREE.Vector3(-Math.cos(yaw) * Math.cos(pitch) * dist, Math.sin(pitch) * dist + 1, Math.sin(yaw) * Math.cos(pitch) * dist);
+      // 8.0: externe camera's volgen alleen de koers van de trein (geen verkanting/helling: die gaf meters zwaai op afstand), framerate-onafhankelijk gedempt
+      if (q) { const f = _orbF.set(1, 0, 0).applyQuaternion(q); const hd = Math.atan2(-f.z, f.x); if (this._orbHd == null || Math.abs(angDiff(hd, this._orbHd)) > 1.2) this._orbHd = hd; else this._orbHd += angDiff(hd, this._orbHd) * (1 - Math.exp(-6 * dt)); o.applyAxisAngle(_orbUp, this._orbHd); } const p = target.clone().add(o); const g = this.groundY(p.x + ORIGIN.x, p.z + ORIGIN.z) + 1.0; if (p.y < g) p.y = g; this.occludeCam(target, p, v); this.smoothCam(p, target, dt); };
     switch (this.camMode) {
       case 'cab': { if (!lead) break; const cabEye = this.cabEye ? this.cabEye() : null; if (cabEye) {
         // 7.0: camera vast aan de (geïnterpoleerde) cabine. Alle kunstmatige effecten zijn instelbaar (0 = echt uit).

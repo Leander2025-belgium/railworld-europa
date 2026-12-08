@@ -1,4 +1,5 @@
-import { challengesScreen, randomRide, scenarioEditor, liveryEditor, scenarioResult } from './ui/p3.js';
+import { challengesScreen, randomRide, journeyPlanner, scenarioEditor, liveryEditor, scenarioResult } from './ui/p3.js';
+import { ADAPT } from './core/settings.js';
 import { photoKeys, mountPhotoBar, applyLive, composePhoto } from './ui/photo.js';
 import { compat } from './core/compat.js';
 // Ingangspunt: laadt gegevens/vertalingen, toont het menu, start sessies en verbindt UI ↔ spel.
@@ -24,11 +25,11 @@ class App {
     on('btnContinue', () => this.loadSave(this.saves.latest().id)); on('btnNew', () => this.ui.newRide()); on('btnFree', () => { this.freeMode = true; this.ui.newRide('passenger'); });
     on('btnDriver', () => this.ui.newRide('driver')); on('btnPassenger', () => this.ui.newRide('passenger')); on('btnConductor', () => this.ui.newRide('conductor')); on('btnDispatcher', () => this.ui.newRide('dispatcher'));
     on('btnCareer', () => this.ui.career()); on('btnCollection', () => this.ui.collection()); on('btnMap', () => this.ui.worldMap()); on('btnSettings', () => this.ui.settingsScreen());
-    on('btnChallenges', () => challengesScreen(this.ui)); on('btnRandom', () => randomRide(this)); on('btnScenEd', () => scenarioEditor(this.ui)); on('btnLivEd', () => liveryEditor(this.ui)); // 7.2 (P3)
+    on('btnChallenges', () => challengesScreen(this.ui)); on('btnRandom', () => randomRide(this)); on('btnPlanner', () => journeyPlanner(this.ui)); on('btnScenEd', () => scenarioEditor(this.ui)); on('btnLivEd', () => liveryEditor(this.ui)); // 7.2 (P3)
     on('btnTutorial', () => this.start({ route: DEFAULT_ROUTE, mode: 'driver', trainId: 'br430', dir: 1, from: 'celle', to: 'isernhagen', time: 10 * 3600 + 600, season: 'spring', weather: 'clear', dynamicWeather: false, difficulty: 'advanced', traffic: true, events: false, tutorial: true }));
     document.querySelectorAll('[data-back]').forEach(b => b.onclick = () => this.ui.menu());
     this.ui.menu();
-    bus.on('ui:ticket', d => this.ui.ticketMachine(d.station)); bus.on('ui:board', d => this.ui.board(d.station)); bus.on('ui:shop', d => this.ui.shop(d.name)); bus.on('ui:question', q => this.ui.question(q)); bus.on('ui:ticketCheck', d => this.ui.ticketCheck(d)); bus.on('ui:controlPlayer', d => this.ui.controlPlayer(d)); bus.on('ui:announce', l => this.ui.announceMenu(l)); bus.on('ui:info', d => this.ui.board(d.station.id));
+    bus.on('ui:ticket', d => this.ui.ticketMachine(d.station)); bus.on('ui:board', d => this.ui.board(d.station)); bus.on('ui:shop', d => this.ui.shop(d.name, d)); bus.on('ui:question', q => this.ui.question(q)); bus.on('ui:ticketCheck', d => this.ui.ticketCheck(d)); bus.on('ui:controlPlayer', d => this.ui.controlPlayer(d)); bus.on('ui:announce', l => this.ui.announceMenu(l)); bus.on('ui:info', d => this.ui.board(d.station.id));
     bus.on('autosave', () => this.saveTo('auto', true)); bus.on('drive:finished', d => this.finishDrive(d)); bus.on('journey:done', d => this.ui.toast(t('msg.arrivedDest', { st: d.st.name }), 'good'));
     bus.on('disruption', ({ e, what }) => { if (what === 'start') this.ui.toast('⚠ ' + t('ev.' + e.kind) + (e.train ? ' · ' + e.train : '') + (e.v ? ' · ' + e.v + ' km/h' : ''), 'info'); });
     addEventListener('pointerdown', () => audio.resume(), { once: false });
@@ -56,14 +57,18 @@ class App {
   }
   loop() {
     if (this._looping) return; this._looping = true; let last = performance.now(); // één lus; leest altijd het actuele spel (nodig voor overstappen)
-    const f = (now) => { requestAnimationFrame(f); const g = this.game; if (!g || !g.running) { last = now; return; } const cap = settings.fpsLimit || gfx().fpsCap; if (cap && now - last < 1000 / cap - 1.5) return; const dt = Math.min(0.1, (now - last) / 1000); last = now; /* FPS-limiet: handmatig of uit het profiel */ this.dynRes(g, dt, cap); this.input.pollPad(); this.keys(g); const c0 = performance.now(); try { g.frame(dt); } catch (e) { console.error(e); } g.cpuMs = (g.cpuMs || 0) * 0.9 + (performance.now() - c0) * 0.1; this.ui.hudFrame(dt); this.ui.frameStats(dt); this.input.endFrame(); };
+    const f = (now) => { requestAnimationFrame(f); const g = this.game; if (!g || !g.running) { last = now; return; } const cap = g.paused || document.hidden ? 10 : (settings.fpsLimit || gfx().fpsCap); /* 8.0: pauze/achtergrond: max. 10 FPS */ if (cap && now - last < 1000 / cap - 1.5) return; const dt = Math.min(0.1, (now - last) / 1000); last = now; /* FPS-limiet: handmatig of uit het profiel */ this.dynRes(g, dt, cap); this.input.pollPad(); this.keys(g); const c0 = performance.now(); try { g.frame(dt); } catch (e) { console.error(e); } g.cpuMs = (g.cpuMs || 0) * 0.9 + (performance.now() - c0) * 0.1; this.ui.hudFrame(dt); this.ui.frameStats(dt); this.input.endFrame(); };
     requestAnimationFrame(f);
   }
   // 7.0: dynamische resolutie op basis van gemeten frametijden (geen temperatuur: die is in de browser niet betrouwbaar leesbaar)
-  dynRes(g, dt, cap) {
-    const D = this._dr || (this._dr = { ema: 1 / 60, t: 0, n: 0 }); D.ema += (dt - D.ema) * 0.05; D.t += dt; D.n++;
-    if (settings.dynRes === false || !g.r?.setResScale || D.t < 1.0 || D.n < 20) return; const target = 1 / Math.min(cap || 60, 60), sc = g.r.resScale || 1; D.t = 0; D.n = 0;
+  dynRes(g, dt, cap) { // 7.0 resolutie + 8.0 kwaliteitstrappen met hysterese (eerst resolutie, dan pas detail; terug omhoog pas na lange rustige periode)
+    const D = this._dr || (this._dr = { ema: 1 / 60, t: 0, n: 0, slow: 0, fast: 0 }); D.ema += (dt - D.ema) * 0.05; D.t += dt; D.n++;
+    if (settings.dynRes === false || !g.r?.setResScale || D.t < 1.0 || D.n < 20) return; const target = 1 / Math.min(cap || 60, 60), sc = g.r.resScale || 1; const win = D.t; D.t = 0; D.n = 0;
     if (D.ema > target * 1.2) g.r.setResScale(sc - 0.1); else if (D.ema < target * 0.8 && sc < 1) g.r.setResScale(sc + 0.05);
+    if (settings.adaptive === false) return;
+    D.slow = D.ema > target * 1.25 && (g.r.resScale || 1) <= 0.61 ? D.slow + win : 0; D.fast = D.ema < target * 0.7 && (g.r.resScale || 1) >= 0.99 ? D.fast + win : 0;
+    let L = ADAPT.level; if (D.slow > 4 && L < 3) { L++; D.slow = 0; } else if (D.fast > 12 && L > 0) { L--; D.fast = 0; }
+    if (L !== ADAPT.level) { ADAPT.level = L; g.adaptLevel = L; g.r.applyProfile(); }
   }
   keys(g) {
     const I = this.input;
@@ -84,7 +89,7 @@ class App {
     if (inPhoto && I.hit('Enter')) this.savePhoto();
     if (inPhoto && !document.getElementById('photoBar')) mountPhotoBar(document.body, () => this.savePhoto());
     applyLive(g.r.renderer.domElement, inPhoto);
-    document.body.classList.toggle('photo', inPhoto);
+    document.body.classList.toggle('photo', inPhoto); document.body.classList.toggle('driving', !!g.running && g.mode === 'driver' && !document.querySelector('.screen:not([hidden])'));
     if (g.mode === 'dispatcher' && I.hit('Tab')) { const d = document.getElementById('dispatch'); d.hidden = !d.hidden; }
     // pointer lock voor rondkijken te voet
     if ((g.camMode === 'fp') && I.mouse.clicked && !document.pointerLockElement && !('ontouchstart' in window)) document.getElementById('gl').requestPointerLock?.();

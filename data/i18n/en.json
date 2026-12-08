@@ -448,5 +448,12 @@
  "liv.p.nacht": "Night",
  "liv.p.bos": "Forest",
  "liv.p.sneeuw": "Snow",
- "liv.p.koper": "Copper"
+ "liv.p.koper": "Copper",
+ "int.liftcall": "Call lift",
+ "int.liftgo": "Lift: other level",
+ "int.restaurant": "Restaurant car – order",
+ "int.bed": "Sleep / get up",
+ "msg.sleep": "You are asleep… time runs faster until the next stop.",
+ "msg.wake": "Good morning! You are awake.",
+ "menu.planner": "Journey planner"
 }

@@ -71,6 +71,7 @@ export function buildCar(D, d, L, lodIx) {
     else if (r.kind === 'box') M.add(r.mat || 'roofgrey', box(r.len, r.h, r.w, r.x, yt + r.h / 2 - 0.08, r.z ?? 0, Q.detail ? 0.04 : 0)); }
   // --- buffers/koppeling aan een stompe kop ---
   for (const bf of D.buffers || []) for (const z of [-0.88, 0.88]) { M.add('steel', lathe([[0, 0], [0.19, 0], [0.19, 0.04], [0.11, 0.06], [0.1, 0.42], [0.17, 0.43], [0.2, 0.47], [0.2, 0.5], [0, 0.5]], Q.detail ? 24 : 10, 0, 0, 0, 'x').translate(bf.x, by + 0.02, z)); }
+  if (Q.detail && D.details !== false) addDetails(M, { S, Q, D, d, W, by, yb, yt, xb, xn, bog });
   if (D.extra) D.extra(M, { S, Q, W, H, by, yb, yt, L, xf, xn, xr });
   // lampposities voor het spel (lampbollen/lichtbundels vallen samen met de modellenzen)
   const lights = { w: [], r: [] }; if (D.lampsGameAbs) { lights.w = D.lampsGameAbs.w; lights.r = D.lampsGameAbs.r; }
@@ -103,3 +104,24 @@ export function wheelset(r, gaugeHalf = 0.75, detail = 2) { const M = new Model(
   M.add('steel', cyl(0.085, 0.085, gaugeHalf * 2 + 0.3, 0, 0, 0, 'z', detail ? 14 : 8));
   if (detail) for (const z of [-0.3, 0.3]) { M.add('brakeDisc', cyl(r * 0.72, r * 0.72, 0.045, 0, 0, z, 'z', seg)); M.add('steel', cyl(r * 0.3, r * 0.3, 0.1, 0, 0, z, 'z', 14)); }
   return M.meshes(); }
+
+// 8.0 (P1): generieke detaildelen voor alle families - dakgoot, deurhandgrepen en treeplanken, hoogspanningsleiding tussen
+// de isolatoren, hoofdluchtleiding en kabelgoten onder de bak, typeplaatje (zonder tekst/logo). Alleen LOD0/LOD1.
+function addDetails(M, c) {
+  const { S, Q, D, d, W, by, yt, xb, xn, bog } = c; const x0 = xb + 0.5, x1 = xn - 0.5; if (x1 - x0 < 2) return;
+  const winTop = Math.max(by + 1.6, ...(D.windows || []).map(w => w.y1)); const gy = Math.min(yt - 0.28, winTop + 0.22);
+  for (const side of [1, -1]) { const sm = sideMap(S, side);
+    if (d.kind !== 'wagon' && gy > by + 1.2) M.add('frame', patch(rrect(x0, x1, gy, gy + 0.03, 0.01, Q.detail > 1 ? 32 : 12), sm, 0.012, 1)); // dakgoot
+    if (Q.detail > 1) for (const dr of D.doorFrames || []) { if (dr.x < x0 || dr.x > x1) continue;
+      for (const s of [-1, 1]) M.add('chrome', patch(rrect(dr.x + s * (dr.w / 2 + 0.09) - 0.018, dr.x + s * (dr.w / 2 + 0.09) + 0.018, dr.y0 + 0.55, dr.y0 + 1.55, 0.015, 12), sm, 0.03, 1));
+      const q = sm(dr.x, dr.y0 + 0.02); if (q) M.add('under', box(dr.w + 0.1, 0.05, 0.16, dr.x, dr.y0 - 0.16, q.p.z + side * 0.04, 0.01)); }
+    if (Q.detail > 1 && d.kind !== 'wagon') { const px = x0 + 1.2; M.add('black', patch(rrect(px, px + 0.45, by + 0.25, by + 0.43, 0.02, 12), sm, 0.004, 1)); } // typeplaatje
+  }
+  // hoogspanningsleiding over het dak tussen de isolatoren
+  const ins = (D.roof || []).filter(r => r.kind === 'insulator').map(r => r.x).sort((a, b) => a - b);
+  if (ins.length >= 2) M.add('chrome', tube([[ins[0], yt + 0.33, 0.18], [(ins[0] + ins[ins.length - 1]) / 2, yt + 0.33, 0.18], [ins[ins.length - 1], yt + 0.33, 0.18]], 0.016, 6));
+  // leidingen en kabelgoten onder de bak tussen de draaistellen
+  if (Q.detail > 1 && D.underfloor !== false) { const bs = [...bog].sort((a, b) => a - b); const segs = []; let a = x0; for (const b of bs) { if (b - 1.9 > a) segs.push([a, b - 1.9]); a = b + 1.9; } if (x1 > a) segs.push([a, x1]);
+    for (const [a0, a1] of segs) { if (a1 - a0 < 1) continue; for (const [z, r] of [[W / 2 - 0.42, 0.022], [-(W / 2 - 0.42), 0.018]]) M.add('steel', cyl(r, r, a1 - a0, (a0 + a1) / 2, by - 0.1, z, 'x', 8));
+      M.add('frame', box(a1 - a0, 0.06, 0.22, (a0 + a1) / 2, by - 0.05, W / 2 - 0.7, 0)); } }
+}

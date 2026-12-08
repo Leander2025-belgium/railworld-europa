@@ -16,7 +16,7 @@ const SC = [['brussel-koeln', 'ice406', 'brussel-zuid', 'ice'], ['paris-lille', 
     await p.evaluate(c => window.__app.start(c), { mode: 'driver', route, trainId: train, from, dir: 1, time: 13 * 3600, season: 'summer', weather: 'clear', dynamicWeather: false, difficulty: 'beginner', traffic: false, events: false, sandbox: true });
     await p.waitForFunction(() => window.__game && window.__game.running, null, { timeout: 400000, polling: 1000 });
     await p.evaluate(() => { const g = window.__game; g.setCam('cab'); g.cam.yaw = 0; g.cam.pitch = -0.08; }); await p.waitForTimeout(6000);
-    const info = await p.evaluate(() => { const c = window.__game.cab; return c ? { type: c.type, shell: !!c.shell, glb: !!c.T.glb, eye: c.eye.toArray().map(v => +v.toFixed(2)), tilt: c.shell ? +c.shell.tilt.toFixed(2) : null, screens: ['speedo', 'mfd1', 'mfd2', 'mfd3', 'amp', 'tvm', 'kvb', 'tbl', 'dis'].filter(k => c[k]), controls: c.controls.length } : null; });
+    const info = await p.evaluate(() => { const c = window.__game.cab; return c ? { type: c.type, shell: !!c.shell, variant: c.variant ? c.variant.name + '/' + c.variant.parts : null, glb: !!c.T.glb, eye: c.eye.toArray().map(v => +v.toFixed(2)), tilt: c.shell ? +c.shell.tilt.toFixed(2) : null, screens: ['speedo', 'mfd1', 'mfd2', 'mfd3', 'amp', 'tvm', 'kvb', 'tbl', 'dis'].filter(k => c[k]), controls: c.controls.length } : null; });
     await p.screenshot({ path: path.join(OUT, `cab_${train}_view.png`), timeout: 240000 });
     await p.evaluate(() => { window.__game.cam.pitch = -0.5; }); await p.waitForTimeout(4000); await p.screenshot({ path: path.join(OUT, `cab_${train}_desk.png`), timeout: 240000 });
     let interior = null;

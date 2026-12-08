@@ -107,6 +107,25 @@ export function buildInterior(T, train, carIndex, opts = {}) {
   };
   const sign = (txt, x, y, z, rotY, w = 1.2, color = '#16406b') => { const p = new THREE.Mesh(new THREE.PlaneGeometry(w, 0.2), new THREE.MeshBasicMaterial({ map: canvasTexture(384, 64, (c) => { c.fillStyle = color; c.fillRect(0, 0, 384, 64); c.fillStyle = '#fff'; c.font = 'bold 34px Arial'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(txt, 192, 34); }) })); p.position.set(x, y, z); p.rotation.y = rotY; g.add(p); };
   const counter = (xa, xb) => { B.box(m('counter', { color: 0x5a3a2a, roughness: 0.5 }), (xa + xb) / 2, fy + 0.55, hw - 0.4, xb - xa, 1.1, 0.7); B.box(metalM, (xa + xb) / 2, fy + 1.12, hw - 0.4, xb - xa, 0.04, 0.72); col.push({ x0: xa, x1: xb, z0: hw - 0.8, z1: hw, y0: fy, y1: fy + 1.2, tag: 'counter' }); inter.push({ kind: 'bistro', x: (xa + xb) / 2, z: hw - 1.0, y: fy }); };
+  // ---- 8.0: vernieuwde interieurs ----
+  const lampM = m('readlamp', { color: 0xfff6e0, emissive: 0xffe9c0, emissiveIntensity: 1.2 }), leatherM = m('leather1', { color: 0x3a3d44, roughness: 0.45, metalness: 0.05 }), clothM = m('cloth', { color: 0xf4f1ea, roughness: 0.9 }), woodM = m('iwood', { color: 0x8a6448, roughness: 0.5 });
+  const firstClass = (xa, xb) => { // tapijt, leren armleuningen, leeslampjes, glazen scheidingswand met schuifdeur
+    B.box(m('carpet1', { color: 0x4a2f2f, roughness: 1 }), (xa + xb) / 2, fy + 0.003, 0, xb - xa, 0.01, hw * 2 - 0.1);
+    for (const st of seats.filter(q => q.cls === 1)) { for (const sd of [-1, 1]) B.box(leatherM, st.x, st.y + 0.62, st.z + sd * 0.33, 0.46, 0.06, 0.07); B.box(lampM, st.x - st.face * 0.1, ceil - 0.08, Math.sign(st.z || 1) * (hw - 0.45), 0.12, 0.02, 0.12); B.box(leatherM, st.x - st.face * 0.29, st.y + 0.85, st.z, 0.04, 0.6, 0.5); }
+    B.box(glassM, xa - 0.15, (fy + ceil) / 2, -(hw / 2 + 0.25), 0.03, ceil - fy, hw - 0.5); B.box(glassM, xa - 0.15, (fy + ceil) / 2, hw / 2 + 0.25, 0.03, ceil - fy, hw - 0.5); B.box(metalM, xa - 0.15, ceil - 0.05, 0, 0.06, 0.06, hw * 2);
+    sign('1', xa - 0.12, ceil - 0.25, 0, Math.PI / 2, 0.3, '#b8902a'); };
+  const dining = (ca, cb, full) => { // tafelkleden, tafellampjes, koelvitrine, barkrukken, menubord
+    for (const c of col.filter(q => q.tag === 'table')) { const cx = (c.x0 + c.x1) / 2, cz = (c.z0 + c.z1) / 2; B.box(clothM, cx, fy + 0.745, cz, 0.66, 0.01, c.z1 - c.z0 + 0.06); B.box(lampM, cx, fy + 0.86, cz, 0.06, 0.16, 0.06); B.box(woodM, cx, fy + 0.77, cz, 0.12, 0.02, 0.12); }
+    const fx = (ca + cb) / 2; B.box(glassM, fx, fy + 1.55, hw - 0.4, (cb - ca) * 0.5, 0.7, 0.6); B.box(lampM, fx, fy + 1.88, hw - 0.4, (cb - ca) * 0.5, 0.02, 0.5); for (let k = 0; k < 4; k++) B.box(m('bottle' + (k % 3), { color: [0x2f7a3a, 0xc8a020, 0x9a1f2b][k % 3], roughness: 0.3 }), fx - (cb - ca) * 0.2 + k * (cb - ca) * 0.13, fy + 1.35, hw - 0.4, 0.07, 0.24, 0.07);
+    for (let x = ca + 0.5; x < cb - 0.3; x += 0.8) { B.box(darkM, x, fy + 0.4, hw - 1.05, 0.05, 0.8, 0.05); B.box(m('stool', { color: 0x7a1f28, roughness: 0.6 }), x, fy + 0.8, hw - 1.05, 0.34, 0.06, 0.34); col.push({ x0: x - 0.15, x1: x + 0.15, z0: hw - 1.2, z1: hw - 0.9, y0: fy, y1: fy + 0.85, tag: 'stool' }); }
+    const menu = new THREE.Mesh(new THREE.PlaneGeometry(1.0, 0.42), new THREE.MeshBasicMaterial({ map: canvasTexture(512, 216, (c) => { c.fillStyle = '#1b1b1b'; c.fillRect(0, 0, 512, 216); c.fillStyle = '#f0d8a0'; c.font = 'bold 30px Arial'; c.fillText(full ? 'MENU' : 'BISTRO', 18, 40); c.font = '22px Arial'; c.fillStyle = '#fff'; (full ? ['Ontbijt', 'Chili sin carne', 'Schnitzel', 'Salade', 'Dessert'] : ['Koffie', 'Soep', 'Croque', 'Frisdrank']).forEach((t, i) => c.fillText('• ' + t, 24, 78 + i * 28)); }), toneMapped: false }));
+    menu.position.set(fx, ceil - 0.35, hw - 0.12); menu.rotation.y = Math.PI; g.add(menu); };
+  const sleeperDetails = (x, comp, beds) => { // kussens, dekens, wastafel, ladder, rolgordijn en een bed om te slapen
+    for (const yy of beds) { B.box(clothM, x + 0.35, yy + 0.16, -0.5, 0.36, 0.1, 0.6); B.box(m('blanket', { color: 0x2f4a6e, roughness: 1 }), x + comp / 2 + 0.25, yy + 0.13, -0.5, comp - 0.9, 0.05, 0.78); B.box(lampM, x + 0.12, yy + 0.45, -0.82, 0.05, 0.08, 0.1); }
+    if (beds.length > 1) for (let k = 0; k < 5; k++) B.box(metalM, x + comp - 0.25, fy + 0.3 + k * 0.33, -0.05, 0.03, 0.03, 0.34);
+    B.box(m('basin', { color: 0xf5f5f5, roughness: 0.3 }), x + comp - 0.35, fy + 0.85, -(hw - 0.3), 0.36, 0.12, 0.28); B.box(metalM, x + comp - 0.35, fy + 1.05, -(hw - 0.12), 0.04, 0.2, 0.04);
+    B.box(m('blind', { color: 0x6a5a48, roughness: 0.9 }), x + comp / 2, ceil - 0.45, -(hw - 0.06), comp - 0.4, 0.5, 0.02);
+    inter.push({ kind: 'bed', x: x + comp / 2, z: 0.15, y: fy, bedY: beds[0] + 0.2, bx: x + comp / 2, bz: -0.5 }); };
   const xa = x0 + 0.4, xb = (isLead ? cabX : x1) - 0.4;
   const doorXs = T.doors.filter(d => d.side > 0).map(d => d.x);
   const nearDoor = (x) => doorXs.some(dx => Math.abs(dx - x) < 1.3);
@@ -118,15 +137,16 @@ export function buildInterior(T, train, carIndex, opts = {}) {
       if (carIndex % 4 === 2 && !first) { sign('Familienbereich', xa + 4, ceil - 0.2, 0, 0, 1.4, '#7a4a1a'); zones.push({ kind: 'family', x0: xa, x1: xa + 6 }); }
       while (x < xb - 0.6) { if (nearDoor(x)) { x += 1.6; continue; } const bay = Math.floor((x - xa) / pitch) % 7 === 3; if (bay) { const z = layout[1] === 2 ? hw - 0.57 : hw - 0.4; addSeat(x, -(hw - 0.33), 1, first ? 1 : 2, fy); addSeat(x, z + (layout[1] === 2 ? 0.24 : 0), 1, first ? 1 : 2, fy); if (layout[1] === 2) addSeat(x, hw - 0.82, 1, 2, fy); table(x + 0.75, z, 0.9); x += 1.5; for (const zz of (layout[1] === 2 ? [hw - 0.33, hw - 0.82] : [hw - 0.4])) addSeat(x, zz, -1, first ? 1 : 2, fy); addSeat(x, -(hw - 0.33), -1, first ? 1 : 2, fy); if (!first) addSeat(x, -(hw - 0.82), -1, 2, fy); x += pitch; continue; }
         rowSeats(x, x + 0.01, pitch, layout, 1, first ? 1 : 2); x += pitch; }
+      if (first) firstClass(xa + 2.2, xb); // 8.0: vernieuwde 1e klasse
       break;
     }
     case 'restaurant': {
-      counter(xb - 5, xb - 0.5); zones.push({ kind: 'restaurant', x0: xa, x1: xb });
+      counter(xb - 5, xb - 0.5); inter[inter.length - 1].kind = 'restaurant'; zones.push({ kind: 'restaurant', x0: xa, x1: xb }); dining(xa, xb, true);
       for (let x = xa + 1.2; x < xb - 6; x += 2.0) { table(x, -(hw - 0.45), 0.8); table(x, hw - 0.6, 1.1); for (const f of [-1, 1]) { addSeat(x - f * 0.65, -(hw - 0.4), f, 2); addSeat(x - f * 0.65, hw - 0.45, f, 2); addSeat(x - f * 0.65, hw - 0.95, f, 2); } }
       sign('Bordrestaurant', (xa + xb) / 2, ceil - 0.2, 0, 0, 1.5, '#8a1f2b'); break;
     }
     case 'bistro': {
-      counter((xa + xb) / 2 - 2, (xa + xb) / 2 + 2); zones.push({ kind: 'bistro', x0: xa, x1: xb });
+      counter((xa + xb) / 2 - 2, (xa + xb) / 2 + 2); zones.push({ kind: 'bistro', x0: xa, x1: xb }); dining((xa + xb) / 2 - 2, (xa + xb) / 2 + 2, false);
       for (const x of [xa + 2, xa + 4, xb - 4, xb - 2]) { B.box(tableM, x, fy + 1.05, -(hw - 0.4), 0.7, 0.04, 0.5); B.box(darkM, x, fy + 0.52, -(hw - 0.4), 0.06, 1.04, 0.06); col.push({ x0: x - 0.35, x1: x + 0.35, z0: -hw, z1: -(hw - 0.65), y0: fy, y1: fy + 1.1 }); }
       sign('Bordbistro', (xa + xb) / 2, ceil - 0.2, 0, 0, 1.3, '#8a1f2b'); break;
     }
@@ -153,7 +173,8 @@ export function buildInterior(T, train, carIndex, opts = {}) {
       for (let x = xa; x < xb - comp + 0.01; x += comp) {
         B.box(wallM, x, (fy + ceil) / 2, -0.4, 0.06, ceil - fy, hw * 2 - 1.2); col.push({ x0: x - 0.04, x1: x + 0.04, z0: -hw, z1: corrZ - 0.6, y0: fy, y1: ceil });
         if (type === 'old') { for (const f of [1, -1]) { addSeat(x + (f > 0 ? 0.45 : comp - 0.45), -0.3, f, 2); addSeat(x + (f > 0 ? 0.45 : comp - 0.45), -0.85, f, 2); } }
-        else { for (const yy of type === 'sleeper' ? [fy + 0.5, fy + 1.55] : [fy + 0.45, fy + 1.25, fy + 2.0]) { B.box(m('bunk', { color: 0xe8e4dc, roughness: 0.9 }), x + comp / 2, yy, -0.5, comp - 0.2, 0.12, 0.8); B.box(seatM, x + comp / 2, yy + 0.08, -0.5, comp - 0.3, 0.06, 0.75); } }
+        else { const beds = type === 'sleeper' ? [fy + 0.5, fy + 1.55] : [fy + 0.45, fy + 1.25, fy + 2.0]; for (const yy of beds) { B.box(m('bunk', { color: 0xe8e4dc, roughness: 0.9 }), x + comp / 2, yy, -0.5, comp - 0.2, 0.12, 0.8); B.box(seatM, x + comp / 2, yy + 0.08, -0.5, comp - 0.3, 0.06, 0.75); }
+          sleeperDetails(x, comp, beds); }
         const dw = new THREE.Mesh(new THREE.BoxGeometry(0.7, 2.0, 0.04), m('compdoor', { color: 0x8aa0b0, transparent: true, opacity: 0.6 })); dw.position.set(x + comp / 2, fy + 1.0, corrZ - 0.55); g.add(dw);
         col.push({ x0: x, x1: x + comp, z0: corrZ - 0.62, z1: corrZ - 0.5, y0: fy, y1: ceil, tag: 'compwall' });
       }

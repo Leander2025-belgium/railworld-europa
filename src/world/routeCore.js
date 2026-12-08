@@ -58,6 +58,26 @@ export class Route {
   // 0 buiten een tunnel, 1 dieper dan 'ramp' meter in de tunnel
   tunnelDepth(s, ramp = 70) { const t = this.tunnelAt(s); if (!t) return 0; return clamp(Math.min(s - t.s0, t.s1 - s) / ramp, 0, 1); }
   countryAt(s) { let cc = this.data.country || null; for (const c of this.countries) { if (c.s <= s) cc = c.cc; else break; } return cc; }
+  // 8.0: OSM-doorloop achter kopstations keert soms om over het naastliggende spoor (180°-keerlus met straal < 10 m).
+  // Zulke keerpunten worden verwijderd; wat achter het eerste/laatste station wegvalt wordt vervangen door een rechte uitloop.
+  _dropHairpins(ctrl) {
+    this._dropW = new Set();
+    const rev = (a, b, c) => { const ux = b[0] - a[0], uz = b[1] - a[1], vx = c[0] - b[0], vz = c[1] - b[1], l = Math.hypot(ux, uz) * Math.hypot(vx, vz); return l > 1e-9 && (ux * vx + uz * vz) / l < -0.5; };
+    const firstSt = ctrl.findIndex(c => c.station), lastSt = ctrl.length - 1 - [...ctrl].reverse().findIndex(c => c.station);
+    let lostHead = 0, lostTail = 0, removed = 0;
+    for (let guard = 0; guard < 4000; guard++) { let hit = -1;
+      const ls = ctrl.length - 1 - [...ctrl].reverse().findIndex(c => c.station), fs = ctrl.findIndex(c => c.station);
+      const far = (i, d) => { const p = ctrl[i].p; let j = i; do { j += d; } while (j > 0 && j < ctrl.length - 1 && Math.hypot(ctrl[j].p[0] - p[0], ctrl[j].p[1] - p[1]) < 12); return ctrl[Math.max(0, Math.min(ctrl.length - 1, j))].p; };
+      for (let i = 1; i < ctrl.length - 1; i++) if ((!ctrl[i].station || i === ls || i === fs) && (rev(ctrl[i - 1].p, ctrl[i].p, ctrl[i + 1].p) || rev(far(i, -1), ctrl[i].p, far(i, 1)))) { hit = i; break; }
+      if (hit < 0) break;
+      const drop = c => { if (c.w) this._dropW.add(c.w); };
+      // achter het laatste station: de rest van de staart is de terugkerende lus -> afknippen
+      if (hit >= ls) { for (let k = hit; k < ctrl.length - 1; k++) { lostTail += Math.hypot(ctrl[k + 1].p[0] - ctrl[k].p[0], ctrl[k + 1].p[1] - ctrl[k].p[1]); drop(ctrl[k + 1]); } removed += ctrl.length - hit - 1; ctrl.length = hit + 1; continue; }
+      if (hit <= fs) { for (let k = 0; k < hit; k++) { lostHead += Math.hypot(ctrl[k + 1].p[0] - ctrl[k].p[0], ctrl[k + 1].p[1] - ctrl[k].p[1]); drop(ctrl[k]); } removed += hit; ctrl.splice(0, hit); continue; }
+      drop(ctrl[hit]); ctrl.splice(hit, 1); removed++; }
+    const ext = (atEnd, m) => { m = Math.min(400, m); if (m < 50 || ctrl.length < 2) return; const p = atEnd ? ctrl[ctrl.length - 1].p : ctrl[0].p; let q = p; for (let k = 1; k < ctrl.length && Math.hypot(q[0] - p[0], q[1] - p[1]) < 120; k++) q = ctrl[atEnd ? ctrl.length - 1 - k : k].p; const dx = p[0] - q[0], dz = p[1] - q[1], l = Math.hypot(dx, dz) || 1; const n = Math.ceil(m / 50), add = []; for (let k = 1; k <= n; k++) add.push({ p: [p[0] + dx / l * 50 * k, p[1] + dz / l * 50 * k], ext: true }); if (atEnd) ctrl.push(...add); else ctrl.unshift(...add.reverse()); };
+    ext(true, lostTail); ext(false, lostHead); this.hairpinsRemoved = removed; void firstSt; void lastSt;
+  }
   _buildCenterline() {
     const data = this.data, wps = data.waypoints;
     const pts = wps.map(w => w.station ? this.stationById[w.station].p : this.project(w.lat, w.lon));
@@ -80,6 +100,7 @@ export class Route {
       const A = anchorLen(st), offs = i === 0 ? [-2400, -1600, -A, -A / 2, 0, A / 2, A] : i === wps.length - 1 ? [-A, -A / 2, 0, A / 2, A, 1600, 2400] : [-A, -A / 2, 0, A / 2, A];
       for (const o of offs) ctrl.push({ p: [st.p[0] + bx * o, st.p[1] + bz * o], station: o === 0 ? st.id : null });
     }
+    if (this.exact) this._dropHairpins(ctrl);
     // dicht bemonsteren
     const dense = []; const P = ctrl.map(c => c.p);
     for (let i = 0; i < P.length - 1; i++) {
@@ -97,7 +118,7 @@ export class Route {
     Object.assign(this, { PX, PZ, TX, TZ });
     this._buildGrid();
     if (this.exact) { // monotoon langs het tracé (spiraaltunnels: het spoor kruist zichzelf, dus geen globale 'dichtstbijzijnde')
-      let sp = 0; this.waypointS = wps.map((w, i) => { sp = this.nearestSWin(pts[i][0], pts[i][1], sp - 20, sp + 400); return { w, s: sp }; });
+      let sp = 0; this.waypointS = wps.map((w, i) => { if (this._dropW && this._dropW.has(w)) return { w, s: sp }; sp = this.nearestSWin(pts[i][0], pts[i][1], sp - 20, sp + 400); return { w, s: sp }; });
       for (const { w, s } of this.waypointS) if (w.station) this.stationById[w.station].s = s;
     } else {
       for (const st of this.stations) st.s = this.nearestS(st.p[0], st.p[1], true);
@@ -121,7 +142,7 @@ export class Route {
   }
   _buildElevation() {
     const N = this.N, keys = [];
-    for (const { w, s } of this.waypointS) { const e = w.station ? this.stationById[w.station].elev : w.elev; if (e != null) keys.push([s, e]); }
+    for (const { w, s } of this.waypointS) { if (this._dropW && this._dropW.has(w)) continue; const e = w.station ? this.stationById[w.station].elev : w.elev; if (e != null) keys.push([s, e]); }
     keys.sort((a, b) => a[0] - b[0]);
     const raw = new Float32Array(N); let k = 0;
     for (let i = 0; i < N; i++) { const s = i * DS; while (k < keys.length - 2 && keys[k + 1][0] < s) k++; const a = keys[k], b = keys[Math.min(k + 1, keys.length - 1)]; raw[i] = b[0] === a[0] ? a[1] : lerp(a[1], b[1], clamp((s - a[0]) / (b[0] - a[0]), 0, 1)); }

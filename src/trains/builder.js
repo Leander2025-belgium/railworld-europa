@@ -5,7 +5,7 @@ import * as THREE from 'three';
 import { Batch, mergeGeometries } from '../rendering/geo.js';
 import { sectionPts, loftGeo, NOSES } from './shapes.js';
 import { lerp } from '../core/util.js';
-import { modelFor } from './glbTrains.js';
+import { modelFor, liveryModelFor } from './glbTrains.js';
 
 const CACHE = new Map(), MATC = new Map();
 function paint(hex, vc = false) { const k = hex + (vc ? 'v' : ''); if (!MATC.has(k)) MATC.set(k, new THREE.MeshPhysicalMaterial({ color: vc ? 0xffffff : hex, vertexColors: vc, roughness: 0.32, metalness: 0.15, clearcoat: 0.6, clearcoatRoughness: 0.25 })); return MATC.get(k); }
@@ -102,7 +102,7 @@ export function carTemplate(code, train) {
   if (d.bogies && d.kind !== 'steam' && d.kind !== 'tender') for (const x of d.bogies) addBogie(B, T, x, d.axleR || 0.46, d.kind === 'wagon' || d.kind === 'loco' || d.kind === 'hood');
   const tmp = new THREE.Group(); B.build(tmp); for (const m of tmp.children) T.parts.push({ geo: m.geometry, mat: m.material });
   // 6.0: eigen GLB-model (indien geladen) vervangt carrosserie, draaistellen en wielstellen; deuren/lampen/pantografen blijven geanimeerd
-  const G = train.customLivery ? null : modelFor(train.id, code); if (G) { T.glb = G.ex; T.lodParts = G.lods; T.parts = G.lods[0]; T.wheelParts = G.wheel; T.doorParts = G.door;
+  const G = train.customLivery ? liveryModelFor(train, code) : modelFor(train.id, code); /* 8.0: eigen livrei ook op GLB */ if (G) { T.glb = G.ex; T.lodParts = G.lods; T.parts = G.lods[0]; T.wheelParts = G.wheel; T.doorParts = G.door;
     T.lights = { f: { w: G.ex.lights.w.slice(), r: G.ex.lights.r.slice() }, r: { w: [], r: G.ex.lights.r.length ? [] : T.lights.r.r } }; if (!G.ex.lights.w.length) T.lights.f = { w: [], r: [] }; }
   CACHE.set(key, T); return T;
 }

@@ -448,5 +448,12 @@
  "liv.p.nacht": "Nacht",
  "liv.p.bos": "Bos",
  "liv.p.sneeuw": "Sneeuw",
- "liv.p.koper": "Koper"
+ "liv.p.koper": "Koper",
+ "int.liftcall": "Lift roepen",
+ "int.liftgo": "Lift: andere verdieping",
+ "int.restaurant": "Bordrestaurant – bestellen",
+ "int.bed": "Gaan slapen / opstaan",
+ "msg.sleep": "Je slaapt… de tijd gaat sneller tot de volgende halte.",
+ "msg.wake": "Goedemorgen! Je bent wakker.",
+ "menu.planner": "Reisplanner"
 }

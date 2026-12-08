@@ -104,3 +104,25 @@ export function liveryEditor(ui, trainId) {
   $('#lSave').onclick = () => { commit(val()); ui.toast('🎨 ' + esc(tr.name), 'good'); };
   $('#lReset').onclick = () => commit(null);
 }
+
+// ---------- 8.0 (P2): vrije internationale reisplanner ----------
+export async function journeyPlanner(ui) {
+  const app = ui.app; const D = app.data; ui.show('p3Screen'); const { planJourney } = await import('../gameplay/planner.js');
+  let conn; try { conn = await (await fetch('data/routes/connections.json')).json(); } catch (e) { return ui.toast('connections.json ontbreekt', 'bad'); }
+  const routes = D.index.filter(r => !r.journey && r.start); const opts = routes.map(r => `<optgroup label="${esc(r.name)}">${r.start.map(s => `<option value="${r.id}|${s.id}">${esc(s.name)}</option>`).join('')}</optgroup>`).join('');
+  $('#p3Body').innerHTML = `<h2>🗺 ${t('menu.planner') !== 'menu.planner' ? t('menu.planner') : 'Reisplanner'}</h2><p class="muted">Kies een vertrek- en aankomststation op eender welke route. De planner zoekt een doorgaande reis over echte overstapstations en controleert elke overgang (geen sprong, knik of kopmaken).</p>
+    <div class="grid2"><label>Van<select id="jpFrom">${opts}</select></label><label>Naar<select id="jpTo">${opts}</select></label></div>
+    <div class="row4" style="margin-top:10px"><button id="jpGo" class="primary">Zoeken</button></div><div id="jpRes" style="margin-top:12px"></div>`;
+  const pick = (id) => { const [route, station] = $(id).value.split('|'); return { route, station }; };
+  try { $('#jpFrom').value = 'oostende-brussel|oostende'; $('#jpTo').value = 'koeln-frankfurt|frankfurt-main-hbf'; } catch (e) { /* standaardkeuze ontbreekt */ }
+  $('#jpGo').onclick = async () => {
+    const from = pick('#jpFrom'), to = pick('#jpTo'); $('#jpRes').innerHTML = '<p class="muted">Bezig met plannen…</p>';
+    if (from.route === to.route) { $('#jpRes').innerHTML = `<p>Beide stations liggen op dezelfde route.</p><button id="jpStart" class="primary">Start rit</button>`; $('#jpStart').onclick = async () => { await app.selectRoute(from.route); app.start({ mode: 'driver', route: from.route, from: from.station, to: to.station, trainId: D.index.find(r => r.id === from.route)?.defaultTrain, time: 9 * 3600, season: 'summer', weather: 'clear', difficulty: 'beginner', traffic: true, events: false, sandbox: !!settings.sandbox }); }; return; }
+    const r = await planJourney({ conn, index: D.index, trains: D.trains.trains, load: async (id) => (await fetch('data/routes/' + id + '.json')).json() }, from, to);
+    if (!r.entry) { $('#jpRes').innerHTML = `<p class="bad">Geen speelbare doorgaande reis: ${esc(r.reason)}</p>${r.tried.map(x => `<div class="muted">✗ ${esc(x.chain)} – ${esc(x.reason)}</div>`).join('')}`; return; }
+    const E = r.entry; $('#jpRes').innerHTML = `<div class="card"><b>${esc(E.name)}</b><br>${E.km} km · ${E.stations} stations · ${E.countries.join(' → ')} · trein: ${esc(D.trains.trains.find(x => x.id === E.defaultTrain)?.name || E.defaultTrain)}<br><span class="muted">${E.segments.map(g => esc(D.index.find(i => i.id === g.route)?.name || g.route)).join(' ⟶ ')}</span><br><span class="muted">overgangen: ${E.junctions.map(j => `${esc(j.at)} ${j.turnDeg}°`).join(', ')}</span></div>
+      <div class="row4" style="margin-top:8px"><button id="jpDrive" class="primary">Rijden (machinist)</button><button id="jpRide">Meereizen (reiziger)</button></div>`;
+    const go = async (mode) => { if (!D.journeys.some(j => j.id === E.id)) { D.journeys.push(E); D.index.push(E); } await app.selectRoute(E.id); const st = app.data.route.stations; app.start({ mode, route: E.id, from: st[0].id, to: st.at(-1).id, trainId: E.defaultTrain, dir: 1, time: 9 * 3600, season: 'summer', weather: 'clear', dynamicWeather: true, difficulty: 'beginner', traffic: true, events: false, sandbox: !!settings.sandbox }); };
+    $('#jpDrive').onclick = () => go('driver'); $('#jpRide').onclick = () => go('passenger');
+  };
+}

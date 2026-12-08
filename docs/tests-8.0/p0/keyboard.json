@@ -1,0 +1,529 @@
+[
+ {
+  "train": "ice1",
+  "kind": "electric",
+  "upLit": [
+   "tracUp"
+  ],
+  "downLit": [
+   "brakeUp"
+  ],
+  "p0": {
+   "trac": 0,
+   "brake": 0,
+   "scroll": 0
+  },
+  "p1": {
+   "trac": 0.42410500000005125,
+   "brake": 0,
+   "scroll": 0
+  },
+  "p2": {
+   "trac": 0,
+   "brake": 0,
+   "scroll": 0
+  },
+  "p3": {
+   "trac": 0,
+   "brake": 0.4315849999999744,
+   "scroll": 0
+  },
+  "p4": {
+   "trac": 0,
+   "brake": 0,
+   "scroll": 0
+  },
+  "p5": {
+   "trac": 0.4256450000000769,
+   "brake": 0,
+   "scroll": 0
+  },
+  "p6": {
+   "trac": 0.1859,
+   "brake": 0,
+   "scroll": 0
+  },
+  "p7": {
+   "trac": 0.1859,
+   "brake": 1,
+   "scroll": 0
+  },
+  "clickLit": true,
+  "bar": {
+   "visible": true,
+   "trac": "19%",
+   "brake": "100%",
+   "keys": [
+    "T",
+    "H",
+    "L",
+    "I",
+    "P",
+    "O",
+    "Q",
+    "C",
+    "N",
+    "F1",
+    "←",
+    "↑",
+    "↓",
+    "→",
+    "Spatie"
+   ]
+  },
+  "pass": true,
+  "errors": []
+ },
+ {
+  "train": "ice2",
+  "kind": "electric",
+  "upLit": [
+   "tracUp"
+  ],
+  "downLit": [
+   "brakeUp"
+  ],
+  "p0": {
+   "trac": 0,
+   "brake": 0,
+   "scroll": 0
+  },
+  "p1": {
+   "trac": 0.42630499999992316,
+   "brake": 0,
+   "scroll": 0
+  },
+  "p2": {
+   "trac": 0.10796499999989753,
+   "brake": 0,
+   "scroll": 0
+  },
+  "p3": {
+   "trac": 0.10796499999989753,
+   "brake": 0.4255349999999744,
+   "scroll": 0
+  },
+  "p4": {
+   "trac": 0.10796499999989753,
+   "brake": 0,
+   "scroll": 0
+  },
+  "p5": {
+   "trac": 0.5504949999998208,
+   "brake": 0,
+   "scroll": 0
+  },
+  "p6": {
+   "trac": 0.149875,
+   "brake": 0,
+   "scroll": 0
+  },
+  "p7": {
+   "trac": 0.149875,
+   "brake": 1,
+   "scroll": 0
+  },
+  "clickLit": true,
+  "bar": {
+   "visible": true,
+   "trac": "15%",
+   "brake": "100%",
+   "keys": [
+    "T",
+    "H",
+    "L",
+    "I",
+    "P",
+    "O",
+    "Q",
+    "C",
+    "N",
+    "F1",
+    "←",
+    "↑",
+    "↓",
+    "→",
+    "Spatie"
+   ]
+  },
+  "pass": true,
+  "errors": []
+ },
+ {
+  "train": "ice3",
+  "kind": "electric",
+  "upLit": [
+   "tracUp"
+  ],
+  "downLit": [
+   "tracDn",
+   "brakeUp"
+  ],
+  "p0": {
+   "trac": 0,
+   "brake": 0,
+   "scroll": 0
+  },
+  "p1": {
+   "trac": 0.4374150000001537,
+   "brake": 0,
+   "scroll": 0
+  },
+  "p2": {
+   "trac": 0,
+   "brake": 0,
+   "scroll": 0
+  },
+  "p3": {
+   "trac": 0,
+   "brake": 0.4198699999999488,
+   "scroll": 0
+  },
+  "p4": {
+   "trac": 0,
+   "brake": 0,
+   "scroll": 0
+  },
+  "p5": {
+   "trac": 0.182875,
+   "brake": 0,
+   "scroll": 0
+  },
+  "p6": {
+   "trac": 0.1554849999999744,
+   "brake": 0,
+   "scroll": 0
+  },
+  "p7": {
+   "trac": 0.1554849999999744,
+   "brake": 1,
+   "scroll": 0
+  },
+  "clickLit": true,
+  "bar": {
+   "visible": true,
+   "trac": "16%",
+   "brake": "100%",
+   "keys": [
+    "T",
+    "H",
+    "L",
+    "I",
+    "P",
+    "O",
+    "Q",
+    "C",
+    "N",
+    "F1",
+    "←",
+    "↑",
+    "↓",
+    "→",
+    "Spatie"
+   ]
+  },
+  "pass": true,
+  "errors": []
+ },
+ {
+  "train": "ice406",
+  "kind": "electric",
+  "upLit": [
+   "tracUp"
+  ],
+  "downLit": [
+   "brakeUp"
+  ],
+  "p0": {
+   "trac": 0,
+   "brake": 0,
+   "scroll": 0
+  },
+  "p1": {
+   "trac": 0.4177800000000512,
+   "brake": 0,
+   "scroll": 0
+  },
+  "p2": {
+   "trac": 0,
+   "brake": 0,
+   "scroll": 0
+  },
+  "p3": {
+   "trac": 0,
+   "brake": 0.41250000000000003,
+   "scroll": 0
+  },
+  "p4": {
+   "trac": 0,
+   "brake": 0,
+   "scroll": 0
+  },
+  "p5": {
+   "trac": 0.30299500000007684,
+   "brake": 0,
+   "scroll": 0
+  },
+  "p6": {
+   "trac": 0.14674000000015366,
+   "brake": 0,
+   "scroll": 0
+  },
+  "p7": {
+   "trac": 0.14674000000015366,
+   "brake": 1,
+   "scroll": 0
+  },
+  "clickLit": true,
+  "bar": {
+   "visible": true,
+   "trac": "15%",
+   "brake": "100%",
+   "keys": [
+    "T",
+    "H",
+    "L",
+    "I",
+    "P",
+    "O",
+    "Q",
+    "C",
+    "N",
+    "F1",
+    "←",
+    "↑",
+    "↓",
+    "→",
+    "Spatie"
+   ]
+  },
+  "pass": true,
+  "errors": []
+ },
+ {
+  "train": "ice408",
+  "kind": "electric",
+  "upLit": [
+   "tracUp"
+  ],
+  "downLit": [
+   "tracDn",
+   "brakeUp"
+  ],
+  "p0": {
+   "trac": 0,
+   "brake": 0,
+   "scroll": 0
+  },
+  "p1": {
+   "trac": 0.33269500000007685,
+   "brake": 0,
+   "scroll": 0
+  },
+  "p2": {
+   "trac": 0,
+   "brake": 0,
+   "scroll": 0
+  },
+  "p3": {
+   "trac": 0,
+   "brake": 0.5720000000000001,
+   "scroll": 0
+  },
+  "p4": {
+   "trac": 0,
+   "brake": 0,
+   "scroll": 0
+  },
+  "p5": {
+   "trac": 0.286825,
+   "brake": 0,
+   "scroll": 0
+  },
+  "p6": {
+   "trac": 0.14822500000000002,
+   "brake": 0,
+   "scroll": 0
+  },
+  "p7": {
+   "trac": 0.14822500000000002,
+   "brake": 1,
+   "scroll": 0
+  },
+  "clickLit": true,
+  "bar": {
+   "visible": true,
+   "trac": "15%",
+   "brake": "100%",
+   "keys": [
+    "T",
+    "H",
+    "L",
+    "I",
+    "P",
+    "O",
+    "Q",
+    "C",
+    "N",
+    "F1",
+    "←",
+    "↑",
+    "↓",
+    "→",
+    "Spatie"
+   ]
+  },
+  "pass": true,
+  "errors": []
+ },
+ {
+  "train": "ice411",
+  "kind": "electric",
+  "upLit": [
+   "tracUp"
+  ],
+  "downLit": [
+   "brakeUp"
+  ],
+  "p0": {
+   "trac": 0,
+   "brake": 0,
+   "scroll": 0
+  },
+  "p1": {
+   "trac": 0.4508349999999744,
+   "brake": 0,
+   "scroll": 0
+  },
+  "p2": {
+   "trac": 0,
+   "brake": 0,
+   "scroll": 0
+  },
+  "p3": {
+   "trac": 0,
+   "brake": 0.41250000000000003,
+   "scroll": 0
+  },
+  "p4": {
+   "trac": 0,
+   "brake": 0,
+   "scroll": 0
+  },
+  "p5": {
+   "trac": 0.29452500000000004,
+   "brake": 0,
+   "scroll": 0
+  },
+  "p6": {
+   "trac": 0.14388000000005124,
+   "brake": 0,
+   "scroll": 0
+  },
+  "p7": {
+   "trac": 0.14388000000005124,
+   "brake": 1,
+   "scroll": 0
+  },
+  "clickLit": true,
+  "bar": {
+   "visible": true,
+   "trac": "14%",
+   "brake": "100%",
+   "keys": [
+    "T",
+    "H",
+    "L",
+    "I",
+    "P",
+    "O",
+    "Q",
+    "C",
+    "N",
+    "F1",
+    "←",
+    "↑",
+    "↓",
+    "→",
+    "Spatie"
+   ]
+  },
+  "pass": true,
+  "errors": []
+ },
+ {
+  "train": "ice4",
+  "kind": "electric",
+  "upLit": [
+   "tracUp"
+  ],
+  "downLit": [
+   "brakeUp"
+  ],
+  "p0": {
+   "trac": 0,
+   "brake": 0,
+   "scroll": 0
+  },
+  "p1": {
+   "trac": 0.3948450000000769,
+   "brake": 0,
+   "scroll": 0
+  },
+  "p2": {
+   "trac": 0,
+   "brake": 0,
+   "scroll": 0
+  },
+  "p3": {
+   "trac": 0,
+   "brake": 0.55,
+   "scroll": 0
+  },
+  "p4": {
+   "trac": 0,
+   "brake": 0,
+   "scroll": 0
+  },
+  "p5": {
+   "trac": 0.41250000000000003,
+   "brake": 0,
+   "scroll": 0
+  },
+  "p6": {
+   "trac": 0.18782500000000002,
+   "brake": 0,
+   "scroll": 0
+  },
+  "p7": {
+   "trac": 0.18782500000000002,
+   "brake": 1,
+   "scroll": 0
+  },
+  "clickLit": true,
+  "bar": {
+   "visible": true,
+   "trac": "19%",
+   "brake": "100%",
+   "keys": [
+    "T",
+    "H",
+    "L",
+    "I",
+    "P",
+    "O",
+    "Q",
+    "C",
+    "N",
+    "F1",
+    "←",
+    "↑",
+    "↓",
+    "→",
+    "Spatie"
+   ]
+  },
+  "pass": true,
+  "errors": []
+ }
+]

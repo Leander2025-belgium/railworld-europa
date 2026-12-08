@@ -36,7 +36,7 @@ test('willekeurige dienst: altijd een toegelaten personentrein op een bestaande 
   for (let i = 0; i < 60; i++) { const c = randomService(IDX, TRAINS, rng); assert.ok(c); const ri = IDX.find(r => r.id === c.route); const tr = TRAINS.find(t => t.id === c.trainId);
     assert.ok(ri && !ri.journey); assert.ok(compat(tr, ri).ok, c.route + ' ' + c.trainId); assert.notEqual(tr.cat, 'freight'); assert.ok(c.time >= 5 * 3600 && c.time < 24 * 3600); }
 });
-test('livreien: opslaan, toepassen en terugzetten; eigen sleutel en geen GLB-model', () => {
+test('livreien: opslaan, toepassen en terugzetten; eigen sleutel (8.0: GLB wordt herkleurd, zie p80)', () => {
   const T = JSON.parse(JSON.stringify(TRAINS.slice(0, 3))); const id = T[0].id, orig = { ...T[0].livery };
   assert.deepEqual(cleanLivery({ body: '#ABCDEF', stripe: 'red', x: '#000000' }), { body: '#abcdef' });
   setLivery(id, { body: '#112233', stripe: '#445566', front: '#778899', window: '#000000' }); applyLiveries(T, customLiveries());
