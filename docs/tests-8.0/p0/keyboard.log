@@ -5,3 +5,57 @@
 {"train":"ice408","pass":true,"t":[0,0.33,0],"b":[0,0.57,0,1]}
 {"train":"ice411","pass":true,"t":[0,0.45,0],"b":[0,0.41,0,1]}
 {"train":"ice4","pass":true,"t":[0,0.39,0],"b":[0,0.55,0,1]}
+{"train":"ic101","pass":true,"t":[0,0.41,0],"b":[0,0.56,0,1]}
+{"train":"ic2","pass":true,"t":[0,0.58,0],"b":[0,0.43,0,1]}
+{"train":"kiss","pass":true,"t":[0,0.43,0],"b":[0,0.4,0,1]}
+{"train":"ec","pass":true,"t":[0,0.42,0],"b":[0,0.31,0,1]}
+{"train":"nightjet","pass":true,"t":[0,0.3,0],"b":[0,0.41,0,1]}
+{"train":"re146","pass":true,"t":[0,0.32,0],"b":[0,0.37,0,1]}
+{"train":"desirohc","pass":true,"t":[0,0.34,0],"b":[0,0.45,0,1]}
+{"train":"mireo","pass":false,"err":"page.goto: net::ERR_ABORTED; maybe frame was detached?"}
+{"train":"flirt","pass":false,"err":"page.goto: Target page, context or browser has been closed"}
+{"train":"coradia","pass":false,"err":"page.goto: Target page, context or browser has been closed"}
+{"train":"talent2","pass":false,"err":"page.goto: Target page, context or browser has been closed"}
+{"train":"lint","pass":false,"err":"page.goto: Target page, context or browser has been closed"}
+{"train":"br423","pass":false,"err":"page.goto: Target page, context or browser has been closed"}
+{"train":"br430","pass":false,"err":"page.goto: Target page, context or browser has been closed"}
+{"train":"br474","pass":false,"err":"page.goto: Target page, context or browser has been closed"}
+{"train":"br490","pass":false,"err":"page.goto: Target page, context or browser has been closed"}
+{"train":"br185","pass":false,"err":"page.goto: Target page, context or browser has been closed"}
+{"train":"br187","pass":false,"err":"page.goto: Target page, context or browser has been closed"}
+{"train":"br193","pass":false,"err":"page.goto: Target page, context or browser has been closed"}
+{"train":"br189","pass":false,"err":"page.goto: Target page, context or browser has been closed"}
+{"train":"br01","pass":false,"err":"page.goto: Target page, context or browser has been closed"}
+{"train":"br103","pass":false,"err":"page.goto: Target page, context or browser has been closed"}
+{"train":"br218","pass":false,"err":"page.goto: Target page, context or browser has been closed"}
+{"train":"nmbs_m6","pass":false,"err":"page.goto: Target page, context or browser has been closed"}
+{"train":"nmbs_m7","pass":false,"err":"page.goto: Target page, context or browser has been closed"}
+{"train":"nmbs_i11","pass":false,"err":"page.goto: Target page, context or browser has been closed"}
+{"train":"nmbs_am08","pass":false,"err":"page.goto: Target page, context or browser has been closed"}
+{"train":"nmbs_am96","pass":false,"err":"page.goto: Target page, context or browser has been closed"}
+{"train":"nmbs_am80","pass":false,"err":"page.goto: Target page, context or browser has been closed"}
+{"train":"lineas_hle13","pass":false,"err":"page.goto: Target page, context or browser has been closed"}
+{"train":"ns_icng","pass":false,"err":"page.goto: Target page, context or browser has been closed"}
+{"train":"ns_virm","pass":false,"err":"page.goto: Target page, context or browser has been closed"}
+{"train":"ns_icm","pass":false,"err":"page.goto: Target page, context or browser has been closed"}
+{"train":"ns_sng","pass":false,"err":"page.goto: Target page, context or browser has been closed"}
+{"train":"ns_slt","pass":false,"err":"page.goto: Target page, context or browser has been closed"}
+{"train":"cfl_kiss","pass":false,"err":"page.goto: Target page, context or browser has been closed"}
+{"train":"cfl_coradia","pass":false,"err":"page.goto: Target page, context or browser has been closed"}
+{"train":"dsb_ic3","pass":false,"err":"page.goto: Target page, context or browser has been closed"}
+{"train":"dsb_ir4","pass":false,"err":"page.goto: Target page, context or browser has been closed"}
+{"train":"dsb_vectron","pass":false,"err":"page.goto: Target page, context or browser has been closed"}
+{"train":"obb_railjet","pass":false,"err":"page.goto: Target page, context or browser has been closed"}
+{"train":"obb_cityjet","pass":false,"err":"page.goto: Target page, context or browser has been closed"}
+{"train":"obb_talent","pass":false,"err":"page.goto: Target page, context or browser has been closed"}
+{"train":"rhb_allegra","pass":false,"err":"page.goto: Target page, context or browser has been closed"}
+{"train":"rhb_ge44","pass":false,"err":"page.goto: Target page, context or browser has been closed"}
+{"train":"rhb_glacier","pass":false,"err":"page.goto: Target page, context or browser has been closed"}
+{"train":"tgv_duplex","pass":false,"err":"page.goto: Target page, context or browser has been closed"}
+{"train":"tgv_pos","pass":false,"err":"page.goto: Target page, context or browser has been closed"}
+{"train":"ouigo","pass":false,"err":"page.goto: Target page, context or browser has been closed"}
+{"train":"eurostar","pass":false,"err":"page.goto: Target page, context or browser has been closed"}
+{"train":"nmbs_hle18","pass":false,"err":"page.goto: Target page, context or browser has been closed"}
+{"train":"sbb_re460","pass":false,"err":"page.goto: Target page, context or browser has been closed"}
+{"train":"sncf_bb26000","pass":false,"err":"page.goto: Target page, context or browser has been closed"}
+{"ok":false,"trains":60,"passed":14,"failed":["mireo","flirt","coradia","talent2","lint","br423","br430","br474","br490","br185","br187","br193","br189","br01","br103","br218","nmbs_m6","nmbs_m7","nmbs_i11","nmbs_am08","nmbs_am96","nmbs_am80","lineas_hle13","ns_icng","ns_virm","ns_icm","ns_sng","ns_slt","cfl_kiss","cfl_coradia","dsb_ic3","dsb_ir4","dsb_vectron","obb_railjet","obb_cityjet","obb_talent","rhb_allegra","rhb_ge44","rhb_glacier","tgv_duplex","tgv_pos","ouigo","eurostar","nmbs_hle18","sbb_re460","sncf_bb26000"]}

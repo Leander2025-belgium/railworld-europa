@@ -525,5 +525,853 @@
   },
   "pass": true,
   "errors": []
+ },
+ {
+  "train": "ic101",
+  "kind": "electric",
+  "upLit": [
+   "tracUp"
+  ],
+  "downLit": [
+   "brakeUp"
+  ],
+  "p0": {
+   "trac": 0,
+   "brake": 0,
+   "scroll": 0
+  },
+  "p1": {
+   "trac": 0.41250000000000003,
+   "brake": 0,
+   "scroll": 0
+  },
+  "p2": {
+   "trac": 0,
+   "brake": 0,
+   "scroll": 0
+  },
+  "p3": {
+   "trac": 0,
+   "brake": 0.5577550000000513,
+   "scroll": 0
+  },
+  "p4": {
+   "trac": 0,
+   "brake": 0,
+   "scroll": 0
+  },
+  "p5": {
+   "trac": 0.275,
+   "brake": 0,
+   "scroll": 0
+  },
+  "p6": {
+   "trac": 0.2833599999999744,
+   "brake": 0,
+   "scroll": 0
+  },
+  "p7": {
+   "trac": 0.2833599999999744,
+   "brake": 1,
+   "scroll": 0
+  },
+  "clickLit": true,
+  "bar": {
+   "visible": true,
+   "trac": "28%",
+   "brake": "100%",
+   "keys": [
+    "T",
+    "H",
+    "L",
+    "I",
+    "P",
+    "O",
+    "Q",
+    "C",
+    "N",
+    "F1",
+    "←",
+    "↑",
+    "↓",
+    "→",
+    "Spatie"
+   ]
+  },
+  "pass": true,
+  "errors": []
+ },
+ {
+  "train": "ic2",
+  "kind": "electric",
+  "upLit": [
+   "brakeDn",
+   "tracUp"
+  ],
+  "downLit": [
+   "brakeUp"
+  ],
+  "p0": {
+   "trac": 0,
+   "brake": 0,
+   "scroll": 0
+  },
+  "p1": {
+   "trac": 0.5768950000000769,
+   "brake": 0,
+   "scroll": 0
+  },
+  "p2": {
+   "trac": 0,
+   "brake": 0,
+   "scroll": 0
+  },
+  "p3": {
+   "trac": 0,
+   "brake": 0.42520499999992317,
+   "scroll": 0
+  },
+  "p4": {
+   "trac": 0,
+   "brake": 0,
+   "scroll": 0
+  },
+  "p5": {
+   "trac": 0.2847349999999744,
+   "brake": 0,
+   "scroll": 0
+  },
+  "p6": {
+   "trac": 0.1648349999999744,
+   "brake": 0,
+   "scroll": 0
+  },
+  "p7": {
+   "trac": 0.1648349999999744,
+   "brake": 1,
+   "scroll": 0
+  },
+  "clickLit": true,
+  "bar": {
+   "visible": true,
+   "trac": "16%",
+   "brake": "100%",
+   "keys": [
+    "T",
+    "H",
+    "L",
+    "I",
+    "P",
+    "O",
+    "Q",
+    "C",
+    "N",
+    "F1",
+    "←",
+    "↑",
+    "↓",
+    "→",
+    "Spatie"
+   ]
+  },
+  "pass": true,
+  "errors": []
+ },
+ {
+  "train": "kiss",
+  "kind": "electric",
+  "upLit": [
+   "tracUp"
+  ],
+  "downLit": [
+   "brakeUp"
+  ],
+  "p0": {
+   "trac": 0,
+   "brake": 0,
+   "scroll": 0
+  },
+  "p1": {
+   "trac": 0.42718499999997445,
+   "brake": 0,
+   "scroll": 0
+  },
+  "p2": {
+   "trac": 0,
+   "brake": 0,
+   "scroll": 0
+  },
+  "p3": {
+   "trac": 0,
+   "brake": 0.39682500000000004,
+   "scroll": 0
+  },
+  "p4": {
+   "trac": 0,
+   "brake": 0,
+   "scroll": 0
+  },
+  "p5": {
+   "trac": 0.29458000000005125,
+   "brake": 0,
+   "scroll": 0
+  },
+  "p6": {
+   "trac": 0.17517500000000003,
+   "brake": 0,
+   "scroll": 0
+  },
+  "p7": {
+   "trac": 0.17517500000000003,
+   "brake": 1,
+   "scroll": 0
+  },
+  "clickLit": true,
+  "bar": {
+   "visible": true,
+   "trac": "18%",
+   "brake": "100%",
+   "keys": [
+    "T",
+    "H",
+    "L",
+    "I",
+    "P",
+    "O",
+    "Q",
+    "C",
+    "N",
+    "F1",
+    "←",
+    "↑",
+    "↓",
+    "→",
+    "Spatie"
+   ]
+  },
+  "pass": true,
+  "errors": []
+ },
+ {
+  "train": "ec",
+  "kind": "electric",
+  "upLit": [
+   "tracUp"
+  ],
+  "downLit": [
+   "brakeUp"
+  ],
+  "p0": {
+   "trac": 0,
+   "brake": 0,
+   "scroll": 0
+  },
+  "p1": {
+   "trac": 0.42481999999994885,
+   "brake": 0,
+   "scroll": 0
+  },
+  "p2": {
+   "trac": 0,
+   "brake": 0,
+   "scroll": 0
+  },
+  "p3": {
+   "trac": 0,
+   "brake": 0.3082199999999488,
+   "scroll": 0
+  },
+  "p4": {
+   "trac": 0,
+   "brake": 0,
+   "scroll": 0
+  },
+  "p5": {
+   "trac": 0.275,
+   "brake": 0,
+   "scroll": 0
+  },
+  "p6": {
+   "trac": 0.14476000000010245,
+   "brake": 0,
+   "scroll": 0
+  },
+  "p7": {
+   "trac": 0.14476000000010245,
+   "brake": 1,
+   "scroll": 0
+  },
+  "clickLit": true,
+  "bar": {
+   "visible": true,
+   "trac": "14%",
+   "brake": "100%",
+   "keys": [
+    "T",
+    "H",
+    "L",
+    "I",
+    "P",
+    "O",
+    "Q",
+    "C",
+    "N",
+    "F1",
+    "←",
+    "↑",
+    "↓",
+    "→",
+    "Spatie"
+   ]
+  },
+  "pass": true,
+  "errors": []
+ },
+ {
+  "train": "nightjet",
+  "kind": "electric",
+  "upLit": [
+   "tracUp"
+  ],
+  "downLit": [
+   "brakeUp"
+  ],
+  "p0": {
+   "trac": 0,
+   "brake": 0,
+   "scroll": 0
+  },
+  "p1": {
+   "trac": 0.3040400000000256,
+   "brake": 0,
+   "scroll": 0
+  },
+  "p2": {
+   "trac": 0,
+   "brake": 0,
+   "scroll": 0
+  },
+  "p3": {
+   "trac": 0,
+   "brake": 0.41250000000000003,
+   "scroll": 0
+  },
+  "p4": {
+   "trac": 0,
+   "brake": 0,
+   "scroll": 0
+  },
+  "p5": {
+   "trac": 0.29749500000007684,
+   "brake": 0,
+   "scroll": 0
+  },
+  "p6": {
+   "trac": 0.16654000000015365,
+   "brake": 0,
+   "scroll": 0
+  },
+  "p7": {
+   "trac": 0.16654000000015365,
+   "brake": 1,
+   "scroll": 0
+  },
+  "clickLit": true,
+  "bar": {
+   "visible": true,
+   "trac": "17%",
+   "brake": "100%",
+   "keys": [
+    "T",
+    "H",
+    "L",
+    "I",
+    "P",
+    "O",
+    "Q",
+    "C",
+    "N",
+    "F1",
+    "←",
+    "↑",
+    "↓",
+    "→",
+    "Spatie"
+   ]
+  },
+  "pass": true,
+  "errors": []
+ },
+ {
+  "train": "re146",
+  "kind": "electric",
+  "upLit": [
+   "tracUp"
+  ],
+  "downLit": [
+   "brakeUp"
+  ],
+  "p0": {
+   "trac": 0,
+   "brake": 0,
+   "scroll": 0
+  },
+  "p1": {
+   "trac": 0.3174049999999232,
+   "brake": 0,
+   "scroll": 0
+  },
+  "p2": {
+   "trac": 0,
+   "brake": 0,
+   "scroll": 0
+  },
+  "p3": {
+   "trac": 0,
+   "brake": 0.37455000000000005,
+   "scroll": 0
+  },
+  "p4": {
+   "trac": 0,
+   "brake": 0,
+   "scroll": 0
+  },
+  "p5": {
+   "trac": 0.15350500000005124,
+   "brake": 0,
+   "scroll": 0
+  },
+  "p6": {
+   "trac": 0.1375,
+   "brake": 0,
+   "scroll": 0
+  },
+  "p7": {
+   "trac": 0.1375,
+   "brake": 1,
+   "scroll": 0
+  },
+  "clickLit": true,
+  "bar": {
+   "visible": true,
+   "trac": "14%",
+   "brake": "100%",
+   "keys": [
+    "T",
+    "H",
+    "L",
+    "I",
+    "P",
+    "O",
+    "Q",
+    "C",
+    "N",
+    "F1",
+    "←",
+    "↑",
+    "↓",
+    "→",
+    "Spatie"
+   ]
+  },
+  "pass": true,
+  "errors": []
+ },
+ {
+  "train": "desirohc",
+  "kind": "electric",
+  "upLit": [
+   "tracUp"
+  ],
+  "downLit": [
+   "brakeUp"
+  ],
+  "p0": {
+   "trac": 0,
+   "brake": 0,
+   "scroll": 0
+  },
+  "p1": {
+   "trac": 0.33836000000010247,
+   "brake": 0,
+   "scroll": 0
+  },
+  "p2": {
+   "trac": 0,
+   "brake": 0,
+   "scroll": 0
+  },
+  "p3": {
+   "trac": 0,
+   "brake": 0.4479199999999488,
+   "scroll": 0
+  },
+  "p4": {
+   "trac": 0,
+   "brake": 0,
+   "scroll": 0
+  },
+  "p5": {
+   "trac": 0.3138850000001025,
+   "brake": 0,
+   "scroll": 0
+  },
+  "p6": {
+   "trac": 0.275,
+   "brake": 0,
+   "scroll": 0
+  },
+  "p7": {
+   "trac": 0.275,
+   "brake": 1,
+   "scroll": 0
+  },
+  "clickLit": true,
+  "bar": {
+   "visible": true,
+   "trac": "28%",
+   "brake": "100%",
+   "keys": [
+    "T",
+    "H",
+    "L",
+    "I",
+    "P",
+    "O",
+    "Q",
+    "C",
+    "N",
+    "F1",
+    "←",
+    "↑",
+    "↓",
+    "→",
+    "Spatie"
+   ]
+  },
+  "pass": true,
+  "errors": []
+ },
+ {
+  "train": "mireo",
+  "kind": "electric",
+  "pass": false,
+  "error": "page.goto: net::ERR_ABORTED; maybe frame was detached?",
+  "errors": []
+ },
+ {
+  "train": "flirt",
+  "kind": "electric",
+  "pass": false,
+  "error": "page.goto: Target page, context or browser has been closed",
+  "errors": []
+ },
+ {
+  "train": "coradia",
+  "kind": "electric",
+  "pass": false,
+  "error": "page.goto: Target page, context or browser has been closed",
+  "errors": []
+ },
+ {
+  "train": "talent2",
+  "kind": "electric",
+  "pass": false,
+  "error": "page.goto: Target page, context or browser has been closed",
+  "errors": []
+ },
+ {
+  "train": "lint",
+  "kind": "diesel",
+  "pass": false,
+  "error": "page.goto: Target page, context or browser has been closed",
+  "errors": []
+ },
+ {
+  "train": "br423",
+  "kind": "electric",
+  "pass": false,
+  "error": "page.goto: Target page, context or browser has been closed",
+  "errors": []
+ },
+ {
+  "train": "br430",
+  "kind": "electric",
+  "pass": false,
+  "error": "page.goto: Target page, context or browser has been closed",
+  "errors": []
+ },
+ {
+  "train": "br474",
+  "kind": "electric",
+  "pass": false,
+  "error": "page.goto: Target page, context or browser has been closed",
+  "errors": []
+ },
+ {
+  "train": "br490",
+  "kind": "electric",
+  "pass": false,
+  "error": "page.goto: Target page, context or browser has been closed",
+  "errors": []
+ },
+ {
+  "train": "br185",
+  "kind": "electric",
+  "pass": false,
+  "error": "page.goto: Target page, context or browser has been closed",
+  "errors": []
+ },
+ {
+  "train": "br187",
+  "kind": "electric",
+  "pass": false,
+  "error": "page.goto: Target page, context or browser has been closed",
+  "errors": []
+ },
+ {
+  "train": "br193",
+  "kind": "electric",
+  "pass": false,
+  "error": "page.goto: Target page, context or browser has been closed",
+  "errors": []
+ },
+ {
+  "train": "br189",
+  "kind": "electric",
+  "pass": false,
+  "error": "page.goto: Target page, context or browser has been closed",
+  "errors": []
+ },
+ {
+  "train": "br01",
+  "kind": "steam",
+  "pass": false,
+  "error": "page.goto: Target page, context or browser has been closed",
+  "errors": []
+ },
+ {
+  "train": "br103",
+  "kind": "electric",
+  "pass": false,
+  "error": "page.goto: Target page, context or browser has been closed",
+  "errors": []
+ },
+ {
+  "train": "br218",
+  "kind": "diesel",
+  "pass": false,
+  "error": "page.goto: Target page, context or browser has been closed",
+  "errors": []
+ },
+ {
+  "train": "nmbs_m6",
+  "kind": "electric",
+  "pass": false,
+  "error": "page.goto: Target page, context or browser has been closed",
+  "errors": []
+ },
+ {
+  "train": "nmbs_m7",
+  "kind": "electric",
+  "pass": false,
+  "error": "page.goto: Target page, context or browser has been closed",
+  "errors": []
+ },
+ {
+  "train": "nmbs_i11",
+  "kind": "electric",
+  "pass": false,
+  "error": "page.goto: Target page, context or browser has been closed",
+  "errors": []
+ },
+ {
+  "train": "nmbs_am08",
+  "kind": "electric",
+  "pass": false,
+  "error": "page.goto: Target page, context or browser has been closed",
+  "errors": []
+ },
+ {
+  "train": "nmbs_am96",
+  "kind": "electric",
+  "pass": false,
+  "error": "page.goto: Target page, context or browser has been closed",
+  "errors": []
+ },
+ {
+  "train": "nmbs_am80",
+  "kind": "electric",
+  "pass": false,
+  "error": "page.goto: Target page, context or browser has been closed",
+  "errors": []
+ },
+ {
+  "train": "lineas_hle13",
+  "kind": "electric",
+  "pass": false,
+  "error": "page.goto: Target page, context or browser has been closed",
+  "errors": []
+ },
+ {
+  "train": "ns_icng",
+  "kind": "electric",
+  "pass": false,
+  "error": "page.goto: Target page, context or browser has been closed",
+  "errors": []
+ },
+ {
+  "train": "ns_virm",
+  "kind": "electric",
+  "pass": false,
+  "error": "page.goto: Target page, context or browser has been closed",
+  "errors": []
+ },
+ {
+  "train": "ns_icm",
+  "kind": "electric",
+  "pass": false,
+  "error": "page.goto: Target page, context or browser has been closed",
+  "errors": []
+ },
+ {
+  "train": "ns_sng",
+  "kind": "electric",
+  "pass": false,
+  "error": "page.goto: Target page, context or browser has been closed",
+  "errors": []
+ },
+ {
+  "train": "ns_slt",
+  "kind": "electric",
+  "pass": false,
+  "error": "page.goto: Target page, context or browser has been closed",
+  "errors": []
+ },
+ {
+  "train": "cfl_kiss",
+  "kind": "electric",
+  "pass": false,
+  "error": "page.goto: Target page, context or browser has been closed",
+  "errors": []
+ },
+ {
+  "train": "cfl_coradia",
+  "kind": "electric",
+  "pass": false,
+  "error": "page.goto: Target page, context or browser has been closed",
+  "errors": []
+ },
+ {
+  "train": "dsb_ic3",
+  "kind": "diesel",
+  "pass": false,
+  "error": "page.goto: Target page, context or browser has been closed",
+  "errors": []
+ },
+ {
+  "train": "dsb_ir4",
+  "kind": "electric",
+  "pass": false,
+  "error": "page.goto: Target page, context or browser has been closed",
+  "errors": []
+ },
+ {
+  "train": "dsb_vectron",
+  "kind": "electric",
+  "pass": false,
+  "error": "page.goto: Target page, context or browser has been closed",
+  "errors": []
+ },
+ {
+  "train": "obb_railjet",
+  "kind": "electric",
+  "pass": false,
+  "error": "page.goto: Target page, context or browser has been closed",
+  "errors": []
+ },
+ {
+  "train": "obb_cityjet",
+  "kind": "electric",
+  "pass": false,
+  "error": "page.goto: Target page, context or browser has been closed",
+  "errors": []
+ },
+ {
+  "train": "obb_talent",
+  "kind": "electric",
+  "pass": false,
+  "error": "page.goto: Target page, context or browser has been closed",
+  "errors": []
+ },
+ {
+  "train": "rhb_allegra",
+  "kind": "electric",
+  "pass": false,
+  "error": "page.goto: Target page, context or browser has been closed",
+  "errors": []
+ },
+ {
+  "train": "rhb_ge44",
+  "kind": "electric",
+  "pass": false,
+  "error": "page.goto: Target page, context or browser has been closed",
+  "errors": []
+ },
+ {
+  "train": "rhb_glacier",
+  "kind": "electric",
+  "pass": false,
+  "error": "page.goto: Target page, context or browser has been closed",
+  "errors": []
+ },
+ {
+  "train": "tgv_duplex",
+  "kind": "electric",
+  "pass": false,
+  "error": "page.goto: Target page, context or browser has been closed",
+  "errors": []
+ },
+ {
+  "train": "tgv_pos",
+  "kind": "electric",
+  "pass": false,
+  "error": "page.goto: Target page, context or browser has been closed",
+  "errors": []
+ },
+ {
+  "train": "ouigo",
+  "kind": "electric",
+  "pass": false,
+  "error": "page.goto: Target page, context or browser has been closed",
+  "errors": []
+ },
+ {
+  "train": "eurostar",
+  "kind": "electric",
+  "pass": false,
+  "error": "page.goto: Target page, context or browser has been closed",
+  "errors": []
+ },
+ {
+  "train": "nmbs_hle18",
+  "kind": "electric",
+  "pass": false,
+  "error": "page.goto: Target page, context or browser has been closed",
+  "errors": []
+ },
+ {
+  "train": "sbb_re460",
+  "kind": "electric",
+  "pass": false,
+  "error": "page.goto: Target page, context or browser has been closed",
+  "errors": []
+ },
+ {
+  "train": "sncf_bb26000",
+  "kind": "electric",
+  "pass": false,
+  "error": "page.goto: Target page, context or browser has been closed",
+  "errors": []
  }
 ]
