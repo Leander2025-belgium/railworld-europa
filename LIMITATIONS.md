@@ -6,6 +6,7 @@
 * **Krappe bogen** die overblijven zijn echt of komen uit de brondata: Bernina (R ≈ 26 m) en Gouvy – Luik bij Angleur (R ≈ 45 m).
 * **Cabines:** 6 basisindelingen + 9 varianten = 15 verschillende cabines, niet 20. Varianten zijn benaderingen (consoles, meters, bureau), niet knop-voor-knop nagebouwd. Geen merknamen op panelen.
 * **Grand Station:** Antwerpen-Centraal, Frankfurt Hbf, Oostende en Luik-Guillemins hebben een dwarshal + galerij. Bij Luik alleen op Gouvy – Luik, waar Guillemins eindpunt is; op doorgaande routes (Brussel – Keulen) is er geen kopse hal.
+* **Grand Station op echte routes:** de routes lopen enkele km door voorbij het kopstation (uitloopspoor). De kopse hal ligt over dat uitloopspoor; het spoor eronder blijft zichtbaar doorlopen.
 * **Liften:** één kooi per lift, twee niveaus. NPC-reizigers gebruiken liften en roltrappen niet (zij volgen hun eigen paden).
 * **Slapen:** versnelt de tijd tot maximaal ×20 (of hoger als dat al ingesteld was); geen echte tijdsprong over de halte heen.
 * **Winkels:** aankopen hebben geen effect op de gameplay (alleen portemonnee en bon). Portemonnee in localStorage.

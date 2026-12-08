@@ -2,7 +2,7 @@
 // (Antwerpen-Centraal, Frankfurt (Main) Hbf, Oostende, Luik-Guillemins als eindpunt). Twee roltrappen (op/af), een glazen lift, winkelbalies met
 // openingsuren (gameplay/shops.js), banken en een groot vertrekbord. Lokaal stelsel van StationView: x langs het spoor.
 import { mat, colorMat, emissiveMat } from '../rendering/materials.js';
-import { extent, terminusSide } from './landmarks.js';
+import { extent, endSide } from './landmarks.js';
 
 const PH = 0.76;
 export const CONCOURSE = {
@@ -13,7 +13,7 @@ export const CONCOURSE = {
 };
 export function buildConcourse(sv) {
   const id = String(sv.st.id || '').split(':').pop(), C = CONCOURSE[id]; if (!C) return null;
-  const st = sv.st, R = sv.W.route, side = terminusSide(st, R); if (!side) return null;
+  const st = sv.st, R = sv.W.route, side = endSide(st, R); if (!side) return null;
   const B = sv.B, L = st.platLen, { z0, z1 } = extent(st), zA = z0 - 2, zB = z1 + 2, zc = (zA + zB) / 2, GY = PH + C.gy;
   const X = (d) => side * (L / 2 + d); const xr = (a, b) => [Math.min(X(a), X(b)), Math.max(X(a), X(b))];
   const floorM = colorMat(C.floor, 0.55), railM = colorMat(C.rail, 0.4, 0.6), glass = mat('glass'), wood = colorMat(0x7a5a3c, 0.6);

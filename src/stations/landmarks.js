@@ -21,6 +21,8 @@ Object.assign(LANDMARKS, LANDMARKS7); // 7.0: twaalf extra stations
 export const landmarkFor = (st) => (st && st.id && LANDMARKS[String(st.id).split(':').pop()]) || null;
 
 // kopzijde van een kopstation: +1 als de route hier eindigt, -1 als ze hier begint, 0 bij een doorgaand station
+// 8.0: eindpunt volgens de stationsvolgorde (routes hebben vaak een uitloopspoor van enkele km voorbij het kopstation)
+export function endSide(st, R) { const S = (R && R.stations) || []; if (S.length > 1) { const id = String(st.id); if (String(S[0].id) === id) return -1; if (String(S[S.length - 1].id) === id) return 1; } return terminusSide(st, R); }
 export function terminusSide(st, R) { const L = st.platLen; if (st.s + L / 2 + 60 >= R.L) return 1; if (st.s - L / 2 - 60 <= 0) return -1; return 0; }
 
 export function extent(st) { const z = st.platforms.flatMap(p => [p.lat0, p.lat1]).concat(st.tracks.map(t => t.lat)); return { z0: Math.min(...z) - 4, z1: Math.max(...z) + 4 }; }

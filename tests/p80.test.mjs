@@ -175,3 +175,11 @@ test('8.0 P3 loopbaan-opdrachten en nieuwe uitdagingen', async () => {
     assert.ok(ids.includes(ch.from) && ids.includes(ch.to) && ids.indexOf(ch.from) < ids.indexOf(ch.to), ch.id); assert.ok(trains.find(t => t.id === ch.trainId), ch.trainId);
   }
 });
+
+test('8.0 Grand Station: kopstation herkend op de echte routes (uitloopspoor voorbij het station)', async () => {
+  const fs = await import('node:fs'); const { Route } = await import('../src/world/routeCore.js'); const { endSide } = await import('../src/stations/landmarks.js');
+  for (const [id, st, side] of [['brussel-antwerpen', 'antwerpen-centraal', 1], ['koeln-frankfurt', 'frankfurt-main-hbf', 1], ['oostende-brussel', 'oostende', -1], ['gouvy-liege', 'liege-guillemins', 1], ['brussel-koeln', 'liege-guillemins', 0]]) {
+    const R = new Route(JSON.parse(fs.readFileSync(`data/routes/${id}.json`, 'utf8'))); const S = R.stations.find(s => s.id === st); assert.ok(S, id + ' ' + st);
+    assert.equal(endSide({ ...S, platLen: 300 }, R), side, id + ' ' + st);
+  }
+});
