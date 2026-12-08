@@ -27,12 +27,12 @@ const { chromium } = require('playwright'); const { serve, BASE } = require('./s
   // camera naast de trein, kijkend naar de kop
   await p.evaluate(async () => { const g = window.__game; const c = g.camera.position, O = window.__ORIGIN || { x: 0, z: 0 }; g.cam.free.x = c.x + (g.cam.free.x - c.x); g.cam.pitch = -0.08; });
   await p.waitForTimeout(1500); await p.screenshot({ path: path.join(OUT, 'photo_plain.png'), timeout: 180000 });
-  res.dof = await p.evaluate(async () => { const P = await import('./src/ui/photo.js'); P.photo.dof = true; P.photo.focus = 25; for (let i = 0; i < 3; i++) document.dispatchEvent(new KeyboardEvent('keydown', { code: 'Equal' }));
-    await new Promise(r => setTimeout(r, 2500)); const g = window.__game; return { dofComposer: !!g.r._dofC, fov: +g.camera.fov.toFixed(2), mm: Math.round(P.fovToMm(P.photo.fov)) }; });
+  for (let i = 0; i < 3; i++) { await p.keyboard.press('Equal'); await p.waitForTimeout(1500); } await p.waitForTimeout(3000);
+  res.dof = await p.evaluate(async () => { const P = await import('./src/ui/photo.js'); P.photo.dof = true; P.photo.focus = 25;  const g = window.__game; return { dofComposer: !!g.r._dofC, fov: +g.camera.fov.toFixed(2), mm: Math.round(P.fovToMm(P.photo.fov)) }; });
   await p.screenshot({ path: path.join(OUT, 'photo_dof.png'), timeout: 180000 });
   res.path = await p.evaluate(async () => { const g = window.__game, P = await import('./src/ui/photo.js'); const f = g.cam.free; P.photo.path.length = 0; P.pathAdd(f); const p0 = { x: f.x, z: f.z };
-    P.pathAdd({ ...f, x: f.x + 40, z: f.z + 10, yaw: f.yaw + 0.4 }); P.photo.play = { t: 0 }; await new Promise(r => setTimeout(r, 2000)); const mid = { x: g.cam.free.x, z: g.cam.free.z };
-    const t0 = performance.now(); while (P.photo.play && performance.now() - t0 < 30000) await new Promise(r => setTimeout(r, 200));
+    P.pathAdd({ ...f, x: f.x + 40, z: f.z + 10, yaw: f.yaw + 0.4 }); P.photo.play = { t: 0 }; let mid = { x: p0.x, z: p0.z }; const t0 = performance.now(); /* speltijd: SwiftShader ~1 fps */
+    while (P.photo.play && performance.now() - t0 < 300000) { await new Promise(r => setTimeout(r, 200)); if (P.photo.play && P.photo.play.t > 1.5 && mid.x === p0.x) mid = { x: g.cam.free.x, z: g.cam.free.z }; }
     return { moved: Math.hypot(mid.x - p0.x, mid.z - p0.z) > 0.5, end: Math.hypot(g.cam.free.x - (p0.x + 40), g.cam.free.z - (p0.z + 10)) < 1, done: !P.photo.play }; });
   res.save = await p.evaluate(async () => { const P = await import('./src/ui/photo.js'); P.photo.hires = 2; const cv = window.__game.r.renderer.domElement; const w0 = cv.width, h0 = cv.height; window.__app.savePhoto();
     return { w0, h0, ...window.__app.lastPhoto, after: [cv.width, cv.height] }; });

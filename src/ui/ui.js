@@ -22,7 +22,7 @@ export class UI {
   constructor(app) { this.app = app; this.root = $('#ui'); this.toasts = $('#toasts'); bus.on('toast', (x) => this.toast(x.text, x.kind)); bus.on('atpChange', (x) => this.toast(t('atp.change', { cc: x.cc, from: x.from, to: x.to }), 'info')); bus.on('announce', (a) => this.announce(a)); bus.on('prompt', (p) => { const el = $('#prompt'); el.textContent = p ? '[E] ' + p : ''; el.hidden = !p; }); bus.on('cabHover', (n) => { const el = $('#prompt'); if (n) { el.textContent = '🖱 ' + n; el.hidden = false; } }); }
   toast(text, kind = 'info') { const e = h('div', { class: 'toast ' + kind }, text); this.toasts.prepend(e); setTimeout(() => e.remove(), 5000); while (this.toasts.children.length > 5) this.toasts.lastChild.remove(); }
   announce(a) { const el = $('#announce'); el.innerHTML = (a.de ? `<b>🔊 ${a.de}</b>` : '') + (settings.subtitles && a.txt ? `<div>${a.txt}</div>` : ''); el.hidden = false; clearTimeout(this.annT); this.annT = setTimeout(() => el.hidden = true, 9000); }
-  show(id) { for (const s of document.querySelectorAll('.screen')) s.hidden = s.id !== id; }
+  show(id) { for (const s of document.querySelectorAll('.screen')) s.hidden = s.id !== id; if (id === 'menu' || id === 'collection') { const cv = $('#showroom'), sc = $('#' + id); if (cv && sc && cv.parentElement !== sc) sc.prepend(cv); } } // 8.0: showroom-canvas zichtbaar in de collectie (museum)
   modal(html, cls = '') { const m = $('#modal'); m.innerHTML = `<div class="card ${cls}">${html}</div>`; m.hidden = false; applyI18n(m); return m.firstChild; }
   closeModal() { $('#modal').hidden = true; $('#modal').innerHTML = ''; }
   // ---------------- hoofdmenu ----------------

@@ -1,0 +1,45 @@
+{
+ "museum": {
+  "hall": true,
+  "spots": 3,
+  "mood": 1,
+  "cars": 2,
+  "glbMeshes": 2,
+  "bar": true,
+  "after": {
+   "liv": "klassiek",
+   "mood": 2
+  }
+ },
+ "photo": {
+  "fov0": 62,
+  "free": true,
+  "tp": false
+ },
+ "dof": {
+  "dofComposer": true,
+  "fov": 62,
+  "mm": 20
+ },
+ "path": {
+  "moved": false,
+  "end": false,
+  "done": false
+ },
+ "save": {
+  "w0": 405,
+  "h0": 252,
+  "w": 810,
+  "h": 504,
+  "after": [
+   405,
+   252
+  ]
+ },
+ "exit": {
+  "fov": 62,
+  "dof": false
+ },
+ "errors": [],
+ "pass": false
+}
