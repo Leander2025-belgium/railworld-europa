@@ -2,6 +2,7 @@
 
 ## 7.1 – P1/P2
 * **GLB-treinen:** 31 families zijn GLB; de overige treintypes blijven procedureel. Ook de nieuwe modellen zijn parametrisch (zie 7.0 P1) en gebruiken de lichtere LOD-reeks. Eurostar en Ouigo hergebruiken de vormen van ICE 3 resp. TGV Duplex met eigen maten en kleuren; het zijn geen exacte e320/Euroduplex-modellen.
+* **Goederenwagens** (bij BR 185) zijn nog procedureel; alleen de locomotief is GLB.
 * **Eigen cabines per nieuwe familie:** niet gemaakt. De nieuwe families gebruiken de bestaande cabine-indeling van hun type.
 * **Routes:**
   - Lötschberg is geschrapt: de Lötschberg-basistunnel/bergtunnel ontbreekt in de spoorgraaf, waardoor de route via een omweg van 185 km liep. Vervangen door Basel – Bern en Bern – Interlaken.

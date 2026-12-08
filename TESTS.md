@@ -1,4 +1,4 @@
-# Testoverzicht – RailWorld Europe 6.0
+# Testoverzicht – RailWorld Europe 7.1 (secties 7.0–7.1 onderaan)
 
 Alle resultaten hieronder zijn echt uitgevoerd in de ontwikkelomgeving: een Linux-container met Node 22 en Chromium met SwiftShader (software-rendering). Er is **niet** getest op echte GPU's, Windows, macOS of mobiele toestellen.
 
@@ -161,3 +161,28 @@ Draw calls bij de start (profiel "low") liggen tussen 266 en 1390 per frame; Bru
 - `tests/e2e/megastations.cjs` (12 nieuwe stations): 12/12 – eigen bouwgroep in de scène, 0 JS-fouten.
 - Niet in de game getest: de overige 10 nieuwe treinfamilies (wel unit-getest en als preview gerenderd).
 - Bewijs: `docs/tests-7.0/p1/`.
+
+## 7.1 – P1/P2 (werkelijke resultaten, 8 december 2026)
+- `npm test`: **129/129 geslaagd**. Nieuw: `tests/p2.test.mjs`. Die test controleert:
+  - 42 routes en 5.034 km;
+  - voor elke nieuwe route: data, dienstregeling, landgebruik, alle via-stations en alleen toegelaten treinen;
+  - de weer-terugval zonder NaN;
+  - de shader-injectie;
+  - 6 voertuigtypes.
+- `tests/e2e/smoke.cjs`, 4 nieuwe routes:
+  - Gotthard, Re 460;
+  - Hamburg – Berlin, ICE 4, zware regen;
+  - Bernina, Allegra, sneeuw, winter;
+  - Basel – Bern, Re 460.
+
+  Alle vier starten met 0 JS-fouten.
+- Gevonden en opgelost: met `weather:"rain"` (geen geldige naam) werd de weertoestand NaN en het beeld volledig zwart. Dit bestond al vóór 7.1. Nu valt een onbekende naam terug op een alias of op `clear`.
+- `tests/e2e/shop.cjs` (Celle, reizigersmodus): de speler loopt door de deur de winkel in via de echte botsingslogica. Afstand tot de toonbank 0,12 m, prompt "[E] Winkel Bäckerei", 0 JS-fouten.
+- `tests/e2e/glbtrains.cjs` (14 nieuwe families): **13/14**.
+  - Alle rijtuigen zijn GLB met 3 LOD's en er zijn 0 JS-fouten bij Re 460, VIRM, ICNG, AM96, AM08, Cityjet, IR4, CFL KISS, I11, IC2, Eurostar, Ouigo en M6.
+  - BR 185 faalt de controle "alle wagens GLB": de locomotief is GLB, maar de 18 goederenwagens zijn procedureel. Er zijn geen JS-fouten.
+- Niet getest:
+  - plassen en sneeuw op echte hardware (alleen SwiftShader);
+  - het nieuwe wegverkeer visueel (alleen unit-getest);
+  - de andere 16 nieuwe routes zijn niet in de browser gestart. Ze zijn wel unit-getest op data, compatibiliteit en landgebruik.
+- Bewijs: `docs/tests-7.0/p2/`.
