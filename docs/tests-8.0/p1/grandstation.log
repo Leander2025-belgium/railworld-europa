@@ -1,0 +1,3 @@
+{"route":"brussel-antwerpen","from":"antwerpen-centraal","info":null,"errors":[],"pass":false}
+{"route":"koeln-frankfurt","from":"frankfurt-main-hbf","info":null,"errors":[],"pass":false}
+{"ok":false,"res":[{"route":"brussel-antwerpen","from":"antwerpen-centraal","info":null,"errors":[],"pass":false},{"route":"koeln-frankfurt","from":"frankfurt-main-hbf","info":null,"errors":[],"pass":false},{"mountains":true}]}
