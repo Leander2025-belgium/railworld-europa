@@ -15,7 +15,7 @@ const { chromium } = require('playwright'); const { serve, BASE } = require('./s
     await p.waitForFunction((id) => { const sv = [...window.__game.stationViews.values()].find(s => String(s.st.id).endsWith(id)); return sv && sv.concourse; }, from, { timeout: 120000, polling: 1000 }).catch(() => {});
     const r = { route, from };
     r.info = await p.evaluate((id) => { const g = window.__game; const sv = [...g.stationViews.values()].find(s => String(s.st.id).endsWith(id)); if (!sv || !sv.concourse) return null; const c = sv.concourse;
-      g.setCam('fp'); g.camWorldOverride = null; const E = sv.vert.escalators[0]; g.player.enterStation(sv, (E.c[0] + E.c[1]) / 2, E.ya, E.aa + 0.3, 0); g.cam.yaw = Math.PI / 2 * Math.sign(E.ab - E.aa); g.cam.pitch = 0.15;
+      g.setCam('fp'); g.camWorldOverride = null; const E = sv.vert.escalators.find(e => Math.abs(Math.max(e.ya, e.yb) - c.GY) < 0.05 && e.ya < e.yb) || sv.vert.escalators[0]; g.player.enterStation(sv, (E.c[0] + E.c[1]) / 2, E.ya, E.aa + 0.3, 0); g.cam.yaw = Math.PI / 2 * Math.sign(E.ab - E.aa); g.cam.pitch = 0.15;
       return { GY: c.GY, escalators: sv.vert.escalators.length, lifts: sv.vert.lifts.length, shops: sv.inter.filter(i => i.kind === 'shop').map(i => i.name) }; }, from);
     if (r.info) {
       await p.waitForTimeout(1500); await p.screenshot({ path: path.join(OUT, `grand_${from}_escalator.png`), timeout: 180000 });
