@@ -1,0 +1,113 @@
+{
+ "routeId": "aarhus-aalborg",
+ "note": "Gegenereerde dienstregeling naar het patroon van het werkelijke aanbod (geen officiële dienstregeling).",
+ "lines": [
+  {
+   "id": "IC",
+   "product": "IC",
+   "label": "InterCity",
+   "trains": [
+    "dsb_ic3",
+    "dsb_vectron"
+   ],
+   "every": 30,
+   "dwell": 60,
+   "freight": false,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "05:40",
+     "last": "21:40",
+     "stops": [
+      "aarhus-h",
+      "hinnerup",
+      "hadsten",
+      "langa",
+      "randers",
+      "hobro",
+      "sk-rping",
+      "aalborg"
+     ],
+     "origin": "Aarhus H",
+     "dest": "Aalborg",
+     "num": 151
+    },
+    {
+     "dir": -1,
+     "first": "05:40",
+     "last": "21:40",
+     "stops": [
+      "aalborg",
+      "sk-rping",
+      "hobro",
+      "randers",
+      "langa",
+      "hadsten",
+      "hinnerup",
+      "aarhus-h"
+     ],
+     "origin": "Aalborg",
+     "dest": "Aarhus H",
+     "num": 152
+    }
+   ]
+  },
+  {
+   "id": "RE",
+   "product": "RE",
+   "label": "Regionaltog",
+   "trains": [
+    "dsb_ir4"
+   ],
+   "every": 60,
+   "dwell": 40,
+   "freight": false,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "05:40",
+     "last": "21:40",
+     "stops": [
+      "aarhus-h",
+      "hinnerup",
+      "hadsten",
+      "langa",
+      "randers",
+      "hobro",
+      "arden",
+      "sk-rping",
+      "st-vring",
+      "svenstrup",
+      "skalborg",
+      "aalborg"
+     ],
+     "origin": "Aarhus H",
+     "dest": "Aalborg",
+     "num": 4151
+    },
+    {
+     "dir": -1,
+     "first": "05:40",
+     "last": "21:40",
+     "stops": [
+      "aalborg",
+      "skalborg",
+      "svenstrup",
+      "st-vring",
+      "sk-rping",
+      "arden",
+      "hobro",
+      "randers",
+      "langa",
+      "hadsten",
+      "hinnerup",
+      "aarhus-h"
+     ],
+     "origin": "Aalborg",
+     "dest": "Aarhus H",
+     "num": 4152
+    }
+   ]
+  }
+ ]
+}

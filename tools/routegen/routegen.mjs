@@ -107,7 +107,10 @@ async function gen(spec, net, dem) {
   const tunOut = tunnels.filter(([a, b]) => b - a > 30).map(([a, b]) => ({ a: llAt(a), b: llAt(b), sa: Math.round(a), sb: Math.round(b), len: Math.round(b - a), name: named(a, b, 'tunnel') }));
   const briOut = bridges.filter(([a, b]) => b - a > 12).map(([a, b]) => { const i0 = Math.round(a / STEP), i1 = Math.round(b / STEP); let low = 1e9; for (let i = i0; i <= i1; i++) low = Math.min(low, dem.at(PS[Math.min(N - 1, i)][0], PS[Math.min(N - 1, i)][1]) ?? low); return { a: llAt(a), b: llAt(b), sa: Math.round(a), sb: Math.round(b), len: Math.round(b - a), ground: Math.round(low * 10) / 10, deck: Math.round(Hs[Math.round((i0 + i1) / 2)] * 10) / 10, name: named(a, b, 'bridge') }; });
   // landen langs de route
-  const countries = []; for (let i = 0; i < N; i += 10) { const cc = countryAt(PS[i][0], PS[i][1]); if (cc && (!countries.length || countries[countries.length - 1].cc !== cc)) countries.push({ cc, lat: +PS[i][1].toFixed(6), lon: +PS[i][0].toFixed(6), s: i * STEP }); }
+  // 7.x: alleen tussen eerste en laatste station (de doorloop achter een grensstation telt niet als bereden land)
+  const nearI = (st) => { let bi = 0, bd = 1e18; for (let i = 0; i < N; i += 2) { const d = (PS[i][0] - st.lon) ** 2 + (PS[i][1] - st.lat) ** 2; if (d < bd) { bd = d; bi = i; } } return bi * STEP; };
+  const sSt = [nearI(stations[0]), nearI(stations[stations.length - 1])], sLo = Math.min(...sSt) - 300, sHi = Math.max(...sSt) + 300;
+  const countries = []; for (let i = 0; i < N; i += 10) { if (i * STEP < sLo || i * STEP > sHi) continue; const cc = countryAt(PS[i][0], PS[i][1]); if (cc && (!countries.length || countries[countries.length - 1].cc !== cc)) countries.push({ cc, lat: +PS[i][1].toFixed(6), lon: +PS[i][0].toFixed(6), s: i * STEP }); }
   // 6. DEM-raster in lokale coördinaten (1-km-tegels, 50 m) binnen 3,5 km van het spoor + grof raster (400 m) voor de horizon
   const TILE = 1000, TN = 21, R = 3500; const tiles = new Set();
   for (let i = 0; i < N; i += 10) { const [x, y] = XY[i]; for (let a = -4; a <= 4; a++) for (let b = -4; b <= 4; b++) { const tx = Math.floor(x / TILE) + a, tz = Math.floor(y / TILE) + b; const cx = Math.max(tx * TILE, Math.min(x, (tx + 1) * TILE)), cz = Math.max(tz * TILE, Math.min(y, (tz + 1) * TILE)); if (Math.hypot(cx - x, cz - y) < R) tiles.add(tx + ',' + tz); } }

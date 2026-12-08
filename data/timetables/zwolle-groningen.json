@@ -1,0 +1,105 @@
+{
+ "routeId": "zwolle-groningen",
+ "note": "Gegenereerde dienstregeling naar het patroon van het werkelijke aanbod (geen officiële dienstregeling).",
+ "lines": [
+  {
+   "id": "IC",
+   "product": "IC",
+   "label": "Intercity",
+   "trains": [
+    "ns_icng",
+    "ns_virm"
+   ],
+   "every": 30,
+   "dwell": 60,
+   "freight": false,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "05:40",
+     "last": "21:40",
+     "stops": [
+      "zwolle",
+      "meppel",
+      "hoogeveen",
+      "beilen",
+      "assen",
+      "haren",
+      "groningen-europapark",
+      "groningen"
+     ],
+     "origin": "Zwolle",
+     "dest": "Groningen",
+     "num": 500
+    },
+    {
+     "dir": -1,
+     "first": "05:40",
+     "last": "21:40",
+     "stops": [
+      "groningen",
+      "groningen-europapark",
+      "haren",
+      "assen",
+      "beilen",
+      "hoogeveen",
+      "meppel",
+      "zwolle"
+     ],
+     "origin": "Groningen",
+     "dest": "Zwolle",
+     "num": 501
+    }
+   ]
+  },
+  {
+   "id": "SPR",
+   "product": "SPR",
+   "label": "Sprinter",
+   "trains": [
+    "ns_sng"
+   ],
+   "every": 60,
+   "dwell": 40,
+   "freight": false,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "05:40",
+     "last": "21:40",
+     "stops": [
+      "zwolle",
+      "meppel",
+      "hoogeveen",
+      "beilen",
+      "assen",
+      "haren",
+      "groningen-europapark",
+      "groningen"
+     ],
+     "origin": "Zwolle",
+     "dest": "Groningen",
+     "num": 8601
+    },
+    {
+     "dir": -1,
+     "first": "05:40",
+     "last": "21:40",
+     "stops": [
+      "groningen",
+      "groningen-europapark",
+      "haren",
+      "assen",
+      "beilen",
+      "hoogeveen",
+      "meppel",
+      "zwolle"
+     ],
+     "origin": "Groningen",
+     "dest": "Zwolle",
+     "num": 8602
+    }
+   ]
+  }
+ ]
+}

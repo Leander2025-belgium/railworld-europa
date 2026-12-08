@@ -1,8 +1,22 @@
 # Bekende beperkingen – RailWorld Europe 7.0
 
+## 7.1 – P1/P2
+* **GLB-treinen:** 31 families zijn GLB; de overige treintypes blijven procedureel. Ook de nieuwe modellen zijn parametrisch (zie 7.0 P1) en gebruiken de lichtere LOD-reeks. Eurostar en Ouigo hergebruiken de vormen van ICE 3 resp. TGV Duplex met eigen maten en kleuren; het zijn geen exacte e320/Euroduplex-modellen.
+* **Eigen cabines per nieuwe familie:** niet gemaakt. De nieuwe families gebruiken de bestaande cabine-indeling van hun type.
+* **Routes:**
+  - Lötschberg is geschrapt: de Lötschberg-basistunnel/bergtunnel ontbreekt in de spoorgraaf, waardoor de route via een omweg van 185 km liep. Vervangen door Basel – Bern en Bern – Interlaken.
+  - Bonn Hbf en Strasbourg ontbreken in de OSM-stationslijst; de Linke Rheinstrecke stopt daarom niet in Bonn en de Elzasroute begint in Sélestat.
+  - Stationsnamen die in meerdere landen voorkomen (bijv. Münsingen in CH en DE) moeten in de spec met land worden opgegeven; anders kiest de generator het verkeerde station.
+  - De Overture-corridors (± 1 GB voor alle routes) worden niet meegeleverd; alleen de afgeleide rasters in `data/world/lc/`.
+* **Plassen/sneeuw** zijn een shader-effect (ruismasker), geen echte waterophoping of sneeuwgeometrie; ze volgen het weer maar niet het reliëf. Op treinen en gebouwvoetafdrukken uit OSM komt geen sneeuwlaag.
+* **Winkels:** je kunt binnenlopen en de winkelactie (E) gebruiken; er is geen winkelpersoneel en geen assortiment of kassa. Stations met een individueel (landmark-)gebouw zonder onderdoorgang hebben geen winkel.
+* **Wegverkeer** rijdt alleen op de wegen bij overwegen (bestaand systeem), niet op het volledige OSM-wegennet.
+* **Echte geluidsopnames:** niet toegevoegd. Er zijn geen opnames met een geschikte licentie gevonden die we zonder twijfel mogen meeleveren; het geluid blijft synthetisch (Web Audio).
+* **WebGPU:** niet gedaan. De render-pijplijn gebruikt WebGL-specifieke onderdelen (EffectComposer, GTAO, SMAA, `onBeforeCompile`-shaders voor weer en kanteling) die in three.js r160 geen WebGPU-tegenhanger hebben. Overstappen vraagt een nieuwere three.js en het herschrijven van alle shader-aanpassingen naar TSL.
+
 ## 7.0 – P1 treinen en stations
 * **17 GLB-treinfamilies.** De 14 nieuwe zijn **parametrisch**: maten, deuren, ruiten en strepen komen uit de spelgegevens; de neus is een van twee vormtypes (lange hogesnelheidsneus of stompe kop) met parameters per type. Herkenbaar van vorm en kleur, maar minder gedetailleerd dan ICE 3, TGV Duplex en M7 (geen ruitenwissers of veren op LOD0, lampen benaderd). Geen logo's.
-* De andere 43 treintypes blijven procedureel. Families die dezelfde rijtuigcodes delen (bijv. NS VIRM op KISS-codes) krijgen bewust **geen** GLB, omdat de kleuren in het model zitten.
+* De andere treintypes bleven in 7.0.1 procedureel. (Sinds 7.1 wordt per treintype een model gebouwd, zodat ook families met gedeelde rijtuigcodes, zoals NS VIRM, een GLB hebben.)
 * **15 individuele stations.** De 12 nieuwe zijn opgebouwd uit gedeelde bouwstenen (hal, luifels, gebouw met torens/koepel). Herkenbare hoofdkenmerken, niet maatvast; interieurs, perronindeling en sporen blijven die van de route.
 
 ## 7.0

@@ -1,0 +1,159 @@
+{
+ "routeId": "schwarzwald",
+ "note": "Gegenereerde dienstregeling naar het patroon van het werkelijke aanbod (geen officiële dienstregeling).",
+ "lines": [
+  {
+   "id": "RE",
+   "product": "RE",
+   "label": "RE 2 Schwarzwaldbahn",
+   "trains": [
+    "ic2",
+    "kiss"
+   ],
+   "every": 60,
+   "dwell": 60,
+   "freight": false,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "05:40",
+     "last": "21:40",
+     "stops": [
+      "offenburg",
+      "gengenbach",
+      "biberach-baden",
+      "steinach-baden",
+      "haslach",
+      "hausach",
+      "hornberg",
+      "triberg",
+      "st-georgen-schwarzw",
+      "villingen-schwarzwald",
+      "donaueschingen",
+      "engen",
+      "singen-hohentwiel",
+      "radolfzell",
+      "konstanz"
+     ],
+     "origin": "Offenburg",
+     "dest": "Konstanz",
+     "num": 4701
+    },
+    {
+     "dir": -1,
+     "first": "05:40",
+     "last": "21:40",
+     "stops": [
+      "konstanz",
+      "radolfzell",
+      "singen-hohentwiel",
+      "engen",
+      "donaueschingen",
+      "villingen-schwarzwald",
+      "st-georgen-schwarzw",
+      "triberg",
+      "hornberg",
+      "hausach",
+      "haslach",
+      "steinach-baden",
+      "biberach-baden",
+      "gengenbach",
+      "offenburg"
+     ],
+     "origin": "Konstanz",
+     "dest": "Offenburg",
+     "num": 4702
+    }
+   ]
+  },
+  {
+   "id": "RB",
+   "product": "RB",
+   "label": "Ringzug",
+   "trains": [
+    "flirt"
+   ],
+   "every": 120,
+   "dwell": 40,
+   "freight": false,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "05:40",
+     "last": "21:40",
+     "stops": [
+      "offenburg",
+      "gengenbach",
+      "biberach-baden",
+      "steinach-baden",
+      "haslach",
+      "hausach",
+      "hornberg",
+      "triberg",
+      "st-georgen-schwarzw",
+      "villingen-schwarzwald",
+      "marbach-west",
+      "brigachtal-klengen",
+      "donaueschingen-gruningen",
+      "donaueschingen-aufen",
+      "donaueschingen",
+      "geisingen",
+      "immendingen-zimmern",
+      "engen",
+      "welschingen-neuhausen",
+      "muhlhausen-bei-engen",
+      "singen-landesgartenschau",
+      "singen-hohentwiel",
+      "singen-industriegebiet",
+      "radolfzell",
+      "hegne",
+      "reichenau-baden",
+      "konstanz-furstenberg",
+      "konstanz"
+     ],
+     "origin": "Offenburg",
+     "dest": "Konstanz",
+     "num": 88201
+    },
+    {
+     "dir": -1,
+     "first": "05:40",
+     "last": "21:40",
+     "stops": [
+      "konstanz",
+      "konstanz-furstenberg",
+      "reichenau-baden",
+      "hegne",
+      "radolfzell",
+      "singen-industriegebiet",
+      "singen-hohentwiel",
+      "singen-landesgartenschau",
+      "muhlhausen-bei-engen",
+      "welschingen-neuhausen",
+      "engen",
+      "immendingen-zimmern",
+      "geisingen",
+      "donaueschingen",
+      "donaueschingen-aufen",
+      "donaueschingen-gruningen",
+      "brigachtal-klengen",
+      "marbach-west",
+      "villingen-schwarzwald",
+      "st-georgen-schwarzw",
+      "triberg",
+      "hornberg",
+      "hausach",
+      "haslach",
+      "steinach-baden",
+      "biberach-baden",
+      "gengenbach",
+      "offenburg"
+     ],
+     "origin": "Konstanz",
+     "dest": "Offenburg",
+     "num": 88202
+    }
+   ]
+  }
+ ]
+}

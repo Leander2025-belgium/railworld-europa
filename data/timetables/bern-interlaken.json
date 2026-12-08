@@ -1,0 +1,100 @@
+{
+ "routeId": "bern-interlaken",
+ "note": "Gegenereerde dienstregeling naar het patroon van het werkelijke aanbod (geen officiële dienstregeling).",
+ "lines": [
+  {
+   "id": "IC",
+   "product": "IC",
+   "label": "IC 61",
+   "trains": [
+    "sbb_re460"
+   ],
+   "every": 30,
+   "dwell": 60,
+   "freight": false,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "05:45",
+     "last": "22:45",
+     "stops": [
+      "bern",
+      "ostermundigen",
+      "gumligen",
+      "munsingen",
+      "wichtrach",
+      "uttigen",
+      "thun",
+      "spiez",
+      "interlaken-west",
+      "interlaken-ost"
+     ],
+     "origin": "Bern",
+     "dest": "Interlaken Ost",
+     "num": 1061
+    },
+    {
+     "dir": -1,
+     "first": "05:45",
+     "last": "22:45",
+     "stops": [
+      "interlaken-ost",
+      "interlaken-west",
+      "spiez",
+      "thun",
+      "uttigen",
+      "wichtrach",
+      "munsingen",
+      "gumligen",
+      "ostermundigen",
+      "bern"
+     ],
+     "origin": "Interlaken Ost",
+     "dest": "Bern",
+     "num": 1062
+    }
+   ]
+  },
+  {
+   "id": "ICE",
+   "product": "ICE",
+   "label": "ICE Berlin – Interlaken",
+   "trains": [
+    "ice4"
+   ],
+   "every": 240,
+   "dwell": 60,
+   "freight": false,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "08:15",
+     "last": "16:15",
+     "stops": [
+      "bern",
+      "thun",
+      "spiez",
+      "interlaken-ost"
+     ],
+     "origin": "Bern",
+     "dest": "Interlaken Ost",
+     "num": 271
+    },
+    {
+     "dir": -1,
+     "first": "08:15",
+     "last": "16:15",
+     "stops": [
+      "interlaken-ost",
+      "spiez",
+      "thun",
+      "bern"
+     ],
+     "origin": "Interlaken Ost",
+     "dest": "Bern",
+     "num": 272
+    }
+   ]
+  }
+ ]
+}

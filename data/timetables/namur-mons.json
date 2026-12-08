@@ -1,0 +1,225 @@
+{
+ "routeId": "namur-mons",
+ "note": "Gegenereerde dienstregeling naar het patroon van het werkelijke aanbod (geen officiële dienstregeling).",
+ "lines": [
+  {
+   "id": "IC",
+   "product": "IC",
+   "label": "IC 25 / IC 01",
+   "trains": [
+    "nmbs_am08",
+    "nmbs_m6"
+   ],
+   "every": 60,
+   "dwell": 60,
+   "freight": false,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "05:40",
+     "last": "21:40",
+     "stops": [
+      "liege-guillemins",
+      "flemalle-haute",
+      "engis",
+      "huy",
+      "andenne",
+      "sclaigneaux",
+      "nameche",
+      "namur",
+      "ronet",
+      "jemeppe-sur-sambre",
+      "auvelais",
+      "tamines",
+      "chatelet",
+      "charleroi-central",
+      "marchienne-au-pont",
+      "pieton",
+      "la-louviere-sud",
+      "obourg",
+      "mons"
+     ],
+     "origin": "Liège-Guillemins",
+     "dest": "Mons",
+     "num": 2501
+    },
+    {
+     "dir": -1,
+     "first": "05:40",
+     "last": "21:40",
+     "stops": [
+      "mons",
+      "obourg",
+      "la-louviere-sud",
+      "pieton",
+      "marchienne-au-pont",
+      "charleroi-central",
+      "chatelet",
+      "tamines",
+      "auvelais",
+      "jemeppe-sur-sambre",
+      "ronet",
+      "namur",
+      "nameche",
+      "sclaigneaux",
+      "andenne",
+      "huy",
+      "engis",
+      "flemalle-haute",
+      "liege-guillemins"
+     ],
+     "origin": "Mons",
+     "dest": "Liège-Guillemins",
+     "num": 2502
+    }
+   ]
+  },
+  {
+   "id": "L",
+   "product": "L",
+   "label": "L",
+   "trains": [
+    "nmbs_am96",
+    "nmbs_am80"
+   ],
+   "every": 60,
+   "dwell": 40,
+   "freight": false,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "05:40",
+     "last": "21:40",
+     "stops": [
+      "liege-guillemins",
+      "sclessin",
+      "pont-de-seraing",
+      "flemalle-grande",
+      "flemalle-haute",
+      "engis",
+      "haute-flone",
+      "huy",
+      "bas-oha",
+      "andenne",
+      "sclaigneaux",
+      "nameche",
+      "marche-les-dames",
+      "namur",
+      "ronet",
+      "flawinne",
+      "floreffe",
+      "franiere",
+      "moustier",
+      "jemeppe-sur-sambre",
+      "auvelais",
+      "tamines",
+      "aiseau",
+      "farciennes",
+      "chatelet",
+      "couillet",
+      "charleroi-central",
+      "marchienne-au-pont",
+      "forchies",
+      "pieton",
+      "carnieres",
+      "morlanwelz",
+      "la-louviere-sud",
+      "bracquegnies",
+      "havre",
+      "obourg",
+      "nimy",
+      "mons"
+     ],
+     "origin": "Liège-Guillemins",
+     "dest": "Mons",
+     "num": 5801
+    },
+    {
+     "dir": -1,
+     "first": "05:40",
+     "last": "21:40",
+     "stops": [
+      "mons",
+      "nimy",
+      "obourg",
+      "havre",
+      "bracquegnies",
+      "la-louviere-sud",
+      "morlanwelz",
+      "carnieres",
+      "pieton",
+      "forchies",
+      "marchienne-au-pont",
+      "charleroi-central",
+      "couillet",
+      "chatelet",
+      "farciennes",
+      "aiseau",
+      "tamines",
+      "auvelais",
+      "jemeppe-sur-sambre",
+      "moustier",
+      "franiere",
+      "floreffe",
+      "flawinne",
+      "ronet",
+      "namur",
+      "marche-les-dames",
+      "nameche",
+      "sclaigneaux",
+      "andenne",
+      "bas-oha",
+      "huy",
+      "haute-flone",
+      "engis",
+      "flemalle-haute",
+      "flemalle-grande",
+      "pont-de-seraing",
+      "sclessin",
+      "liege-guillemins"
+     ],
+     "origin": "Mons",
+     "dest": "Liège-Guillemins",
+     "num": 5802
+    }
+   ]
+  },
+  {
+   "id": "GZ",
+   "product": "GZ",
+   "label": "Lineas",
+   "trains": [
+    "lineas_hle13"
+   ],
+   "every": 180,
+   "dwell": 60,
+   "freight": true,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "05:40",
+     "last": "21:40",
+     "stops": [
+      "liege-guillemins",
+      "mons"
+     ],
+     "origin": "Liège-Guillemins",
+     "dest": "Mons",
+     "num": 44001
+    },
+    {
+     "dir": -1,
+     "first": "05:40",
+     "last": "21:40",
+     "stops": [
+      "mons",
+      "liege-guillemins"
+     ],
+     "origin": "Mons",
+     "dest": "Liège-Guillemins",
+     "num": 44002
+    }
+   ]
+  }
+ ]
+}

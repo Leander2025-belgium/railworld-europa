@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-04",
+ "generated": "2026-12-08",
  "note": "Overstapstations tussen speelbare routes (automatisch uit de routebestanden).",
  "stations": {
   "uic:8001071": [
@@ -26,6 +26,18 @@
     ],
     "first": "Hamburg Hbf",
     "last": "Odense"
+   },
+   {
+    "route": "hamburg-berlin",
+    "routeName": "Hamburg – Ludwigslust – Wittenberge – Berlin-Spandau – Berlin Hbf",
+    "station": "hamburg-hauptbahnhof",
+    "name": "Hamburg Hauptbahnhof",
+    "pos": "start",
+    "dirs": [
+     1
+    ],
+    "first": "Hamburg Hauptbahnhof",
+    "last": "Berlin Hauptbahnhof"
    }
   ],
   "uic:8891009": [
@@ -241,6 +253,18 @@
     ],
     "first": "Gouvy",
     "last": "Liège-Guillemins"
+   },
+   {
+    "route": "namur-mons",
+    "routeName": "Sambre-Maas-as: Liège-Guillemins – Huy – Namur – Charleroi – Mons",
+    "station": "liege-guillemins",
+    "name": "Liège-Guillemins",
+    "pos": "start",
+    "dirs": [
+     1
+    ],
+    "first": "Liège-Guillemins",
+    "last": "Mons"
    }
   ],
   "uic:8842002": [
@@ -295,6 +319,18 @@
     ],
     "first": "Köln Hbf",
     "last": "Frankfurt (Main) Hbf"
+   },
+   {
+    "route": "koeln-mainz",
+    "routeName": "Linke Rheinstrecke: Köln – Remagen – Koblenz – Boppard – Bingen – Mainz",
+    "station": "koln-hauptbahnhof",
+    "name": "Köln Hauptbahnhof",
+    "pos": "start",
+    "dirs": [
+     1
+    ],
+    "first": "Köln Hauptbahnhof",
+    "last": "Mainz Hauptbahnhof"
    }
   ],
   "uic:8821006": [
@@ -387,6 +423,32 @@
     "last": "Luxembourg"
    }
   ],
+  "wd:Q1495052": [
+   {
+    "route": "kobenhavn-odense",
+    "routeName": "København – Roskilde – Storebælt – Odense",
+    "station": "k-benhavn-h",
+    "name": "København H",
+    "pos": "start",
+    "dirs": [
+     1
+    ],
+    "first": "København H",
+    "last": "Odense"
+   },
+   {
+    "route": "kystbanen",
+    "routeName": "Kystbanen: København H – Hellerup – Klampenborg – Humlebæk – Helsingør",
+    "station": "k-benhavn-h",
+    "name": "København H",
+    "pos": "start",
+    "dirs": [
+     1
+    ],
+    "first": "København H",
+    "last": "Helsingør"
+   }
+  ],
   "wd:Q2203165": [
    {
     "route": "kobenhavn-odense",
@@ -439,6 +501,34 @@
     "last": "Garmisch-Partenkirchen"
    }
   ],
+  "uic:8100109": [
+   {
+    "route": "garmisch-innsbruck",
+    "routeName": "Garmisch-Partenkirchen – Mittenwald – Seefeld – Innsbruck",
+    "station": "innsbruck-westbf",
+    "name": "Innsbruck Westbf",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Garmisch-Partenkirchen",
+    "last": "Innsbruck Hauptbahnhof"
+   },
+   {
+    "route": "arlberg",
+    "routeName": "Arlbergbahn: Innsbruck – Landeck-Zams – St. Anton – Bludenz – Feldkirch",
+    "station": "innsbruck-westbf",
+    "name": "Innsbruck Westbf",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Innsbruck Hauptbahnhof",
+    "last": "Feldkirch"
+   }
+  ],
   "uic:8101187": [
    {
     "route": "garmisch-innsbruck",
@@ -463,6 +553,70 @@
     ],
     "first": "Innsbruck Hauptbahnhof",
     "last": "Gries am Brenner"
+   },
+   {
+    "route": "arlberg",
+    "routeName": "Arlbergbahn: Innsbruck – Landeck-Zams – St. Anton – Bludenz – Feldkirch",
+    "station": "innsbruck-hauptbahnhof",
+    "name": "Innsbruck Hauptbahnhof",
+    "pos": "start",
+    "dirs": [
+     1
+    ],
+    "first": "Innsbruck Hauptbahnhof",
+    "last": "Feldkirch"
+   }
+  ],
+  "uic:8509000": [
+   {
+    "route": "albula",
+    "routeName": "Albulabahn: Chur – Thusis – Filisur – Bergün – Preda – St. Moritz",
+    "station": "chur",
+    "name": "Chur",
+    "pos": "start",
+    "dirs": [
+     1
+    ],
+    "first": "Chur",
+    "last": "St. Moritz"
+   },
+   {
+    "route": "zuerich-chur",
+    "routeName": "Zürich HB – Thalwil – Ziegelbrücke – Sargans – Landquart – Chur",
+    "station": "chur",
+    "name": "Chur",
+    "pos": "end",
+    "dirs": [
+     -1
+    ],
+    "first": "Zürich HB",
+    "last": "Chur"
+   }
+  ],
+  "uic:8509253": [
+   {
+    "route": "albula",
+    "routeName": "Albulabahn: Chur – Thusis – Filisur – Bergün – Preda – St. Moritz",
+    "station": "st-moritz",
+    "name": "St. Moritz",
+    "pos": "end",
+    "dirs": [
+     -1
+    ],
+    "first": "Chur",
+    "last": "St. Moritz"
+   },
+   {
+    "route": "bernina",
+    "routeName": "Berninabahn: St. Moritz – Pontresina – Alp Grüm – Poschiavo – Campocologno",
+    "station": "st-moritz",
+    "name": "St. Moritz",
+    "pos": "start",
+    "dirs": [
+     1
+    ],
+    "first": "St. Moritz",
+    "last": "Campocologno"
    }
   ],
   "uic:8891033": [
@@ -491,6 +645,139 @@
     ],
     "first": "Brugge",
     "last": "Blankenberge"
+   }
+  ],
+  "uic:8863008": [
+   {
+    "route": "brussel-namen-luxembourg",
+    "routeName": "Brussel-Luxemburg – Namen – Ciney – Libramont – Aarlen – Luxembourg",
+    "station": "namur",
+    "name": "Namur",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Brussel-Luxemburg",
+    "last": "Luxembourg"
+   },
+   {
+    "route": "namur-mons",
+    "routeName": "Sambre-Maas-as: Liège-Guillemins – Huy – Namur – Charleroi – Mons",
+    "station": "namur",
+    "name": "Namur",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Liège-Guillemins",
+    "last": "Mons"
+   }
+  ],
+  "uic:8400058": [
+   {
+    "route": "rotterdam-amsterdam",
+    "routeName": "Rotterdam Centraal – Den Haag HS – Leiden Centraal – Schiphol – Amsterdam Centraal",
+    "station": "amsterdam-centraal",
+    "name": "Amsterdam Centraal",
+    "pos": "end",
+    "dirs": [
+     -1
+    ],
+    "first": "Rotterdam Centraal",
+    "last": "Amsterdam Centraal"
+   },
+   {
+    "route": "amsterdam-arnhem",
+    "routeName": "Rhijnspoorweg: Amsterdam Centraal – Utrecht Centraal – Ede-Wageningen – Arnhem Centraal",
+    "station": "amsterdam-centraal",
+    "name": "Amsterdam Centraal",
+    "pos": "start",
+    "dirs": [
+     1
+    ],
+    "first": "Amsterdam Centraal",
+    "last": "Arnhem Centraal"
+   }
+  ],
+  "uic:8019021": [
+   {
+    "route": "koeln-mainz",
+    "routeName": "Linke Rheinstrecke: Köln – Remagen – Koblenz – Boppard – Bingen – Mainz",
+    "station": "koblenz-hbf",
+    "name": "Koblenz Hbf",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Köln Hauptbahnhof",
+    "last": "Mainz Hauptbahnhof"
+   },
+   {
+    "route": "mosel",
+    "routeName": "Moselstrecke: Koblenz – Cochem – Bullay – Wittlich – Trier",
+    "station": "koblenz-hbf",
+    "name": "Koblenz Hbf",
+    "pos": "start",
+    "dirs": [
+     1
+    ],
+    "first": "Koblenz Hbf",
+    "last": "Trier Hbf"
+   }
+  ],
+  "uic:8600087": [
+   {
+    "route": "fredericia-aarhus",
+    "routeName": "Fredericia – Vejle – Horsens – Skanderborg – Aarhus H",
+    "station": "aarhus-h",
+    "name": "Aarhus H",
+    "pos": "end",
+    "dirs": [
+     -1
+    ],
+    "first": "Fredericia",
+    "last": "Aarhus H"
+   },
+   {
+    "route": "aarhus-aalborg",
+    "routeName": "Aarhus H – Randers – Hobro – Aalborg",
+    "station": "aarhus-h",
+    "name": "Aarhus H",
+    "pos": "start",
+    "dirs": [
+     1
+    ],
+    "first": "Aarhus H",
+    "last": "Aalborg"
+   }
+  ],
+  "uic:8507000": [
+   {
+    "route": "basel-bern",
+    "routeName": "Basel SBB – Liestal – Olten – Langenthal – Burgdorf – Bern",
+    "station": "bern",
+    "name": "Bern",
+    "pos": "end",
+    "dirs": [
+     -1
+    ],
+    "first": "Basel SBB",
+    "last": "Bern"
+   },
+   {
+    "route": "bern-interlaken",
+    "routeName": "Bern – Münsingen – Thun – Spiez – Interlaken Ost",
+    "station": "bern",
+    "name": "Bern",
+    "pos": "start",
+    "dirs": [
+     1
+    ],
+    "first": "Bern",
+    "last": "Interlaken Ost"
    }
   ]
  }

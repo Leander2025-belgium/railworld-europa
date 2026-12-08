@@ -1,0 +1,201 @@
+{
+ "routeId": "stuttgart-ulm",
+ "note": "Gegenereerde dienstregeling naar het patroon van het werkelijke aanbod (geen officiële dienstregeling).",
+ "lines": [
+  {
+   "id": "IRE",
+   "product": "IRE",
+   "label": "IRE 200",
+   "trains": [
+    "flirt",
+    "mireo"
+   ],
+   "every": 60,
+   "dwell": 60,
+   "freight": false,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "05:40",
+     "last": "21:40",
+     "stops": [
+      "stuttgart-hauptbahnhof",
+      "bad-cannstatt",
+      "stuttgart-neckarpark",
+      "stuttgart-oberturkheim",
+      "esslingen-neckar",
+      "plochingen",
+      "reichenbach-fils",
+      "ebersbach-fils",
+      "uhingen",
+      "goppingen",
+      "eislingen-fils",
+      "sussen",
+      "geislingen-west",
+      "geislingen-steige",
+      "amstetten-wurttemberg",
+      "westerstetten",
+      "beimerstetten",
+      "ulm-hauptbahnhof"
+     ],
+     "origin": "Stuttgart Hauptbahnhof",
+     "dest": "Ulm Hauptbahnhof",
+     "num": 4201
+    },
+    {
+     "dir": -1,
+     "first": "05:40",
+     "last": "21:40",
+     "stops": [
+      "ulm-hauptbahnhof",
+      "beimerstetten",
+      "westerstetten",
+      "amstetten-wurttemberg",
+      "geislingen-steige",
+      "geislingen-west",
+      "sussen",
+      "eislingen-fils",
+      "goppingen",
+      "uhingen",
+      "ebersbach-fils",
+      "reichenbach-fils",
+      "plochingen",
+      "esslingen-neckar",
+      "stuttgart-oberturkheim",
+      "stuttgart-neckarpark",
+      "bad-cannstatt",
+      "stuttgart-hauptbahnhof"
+     ],
+     "origin": "Ulm Hauptbahnhof",
+     "dest": "Stuttgart Hauptbahnhof",
+     "num": 4202
+    }
+   ]
+  },
+  {
+   "id": "RB",
+   "product": "RB",
+   "label": "MEX 16",
+   "trains": [
+    "flirt"
+   ],
+   "every": 60,
+   "dwell": 40,
+   "freight": false,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "05:40",
+     "last": "21:40",
+     "stops": [
+      "stuttgart-hauptbahnhof",
+      "bad-cannstatt",
+      "stuttgart-neckarpark",
+      "stuttgart-oberturkheim",
+      "esslingen-mettingen",
+      "esslingen-neckar",
+      "oberesslingen",
+      "esslingen-zell",
+      "altbach",
+      "plochingen",
+      "reichenbach-fils",
+      "ebersbach-fils",
+      "uhingen",
+      "faurndau",
+      "goppingen",
+      "eislingen-fils",
+      "sussen",
+      "gingen-fils",
+      "kuchen-fils",
+      "geislingen-west",
+      "geislingen-steige",
+      "amstetten-wurttemberg",
+      "urspring",
+      "lonsee",
+      "westerstetten",
+      "beimerstetten",
+      "ulm-hauptbahnhof"
+     ],
+     "origin": "Stuttgart Hauptbahnhof",
+     "dest": "Ulm Hauptbahnhof",
+     "num": 19301
+    },
+    {
+     "dir": -1,
+     "first": "05:40",
+     "last": "21:40",
+     "stops": [
+      "ulm-hauptbahnhof",
+      "beimerstetten",
+      "westerstetten",
+      "lonsee",
+      "urspring",
+      "amstetten-wurttemberg",
+      "geislingen-steige",
+      "geislingen-west",
+      "kuchen-fils",
+      "gingen-fils",
+      "sussen",
+      "eislingen-fils",
+      "goppingen",
+      "faurndau",
+      "uhingen",
+      "ebersbach-fils",
+      "reichenbach-fils",
+      "plochingen",
+      "altbach",
+      "esslingen-zell",
+      "oberesslingen",
+      "esslingen-neckar",
+      "esslingen-mettingen",
+      "stuttgart-oberturkheim",
+      "stuttgart-neckarpark",
+      "bad-cannstatt",
+      "stuttgart-hauptbahnhof"
+     ],
+     "origin": "Ulm Hauptbahnhof",
+     "dest": "Stuttgart Hauptbahnhof",
+     "num": 19302
+    }
+   ]
+  },
+  {
+   "id": "ICE",
+   "product": "ICE",
+   "label": "ICE",
+   "trains": [
+    "ice4",
+    "ice3"
+   ],
+   "every": 60,
+   "dwell": 60,
+   "freight": false,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "05:40",
+     "last": "21:40",
+     "stops": [
+      "stuttgart-hauptbahnhof",
+      "ulm-hauptbahnhof"
+     ],
+     "origin": "Stuttgart Hauptbahnhof",
+     "dest": "Ulm Hauptbahnhof",
+     "num": 591
+    },
+    {
+     "dir": -1,
+     "first": "05:40",
+     "last": "21:40",
+     "stops": [
+      "ulm-hauptbahnhof",
+      "stuttgart-hauptbahnhof"
+     ],
+     "origin": "Ulm Hauptbahnhof",
+     "dest": "Stuttgart Hauptbahnhof",
+     "num": 592
+    }
+   ]
+  }
+ ]
+}

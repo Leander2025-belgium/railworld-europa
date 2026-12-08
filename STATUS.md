@@ -1,4 +1,4 @@
-# STATUS – RailWorld Europe 7.0 (voor de volgende ontwikkelsessie)
+# STATUS – RailWorld Europe 7.1 (voor de volgende ontwikkelsessie)
 
 ## Voltooid in 7.0
 - **Smooth Motion** (`src/core/motion.js`, `Game.frame` / `updateViews` / `updateCamera` in `src/gameplay/game.js`):
@@ -34,6 +34,13 @@
   - lichtere LOD-reeks (`LOD_LITE`, ±1 MB per rijtuig).
 - **15 individuele stations** (was 3), `src/stations/landmarks7.js`: Antwerpen-Centraal, Brussel-Zuid, Gent-Sint-Pieters, Brugge, Leuven, Mechelen, Amsterdam Centraal, Rotterdam Centraal, Aachen Hbf, Luxembourg, Paris-Nord, Namur. Bouwstenen: hallen, luifeltypes (vlak, vlinder, golf, boog, paraplu), stationsgebouw (koepel, torens, uurwerk, beelden), puntdak.
 
+## Voltooid in 7.1 – P1/P2
+- **31 GLB-treinfamilies / 84 modellen** (`tools/trainmodels/designs7.mjs`, `build.mjs`; `node --import ./tests/three-loader.mjs tools/trainmodels/build.mjs [ids]`).
+- **42 routes / 5.034,0 km**: 20 nieuwe specs met `v7: true` in `tools/routegen/routes.json`. Pijplijn per route: `routegen.mjs` → `tools/import/overture_corridor.py --routes` → `tools/import/landcover_raster.mjs` → `connections.mjs`, `journeys.mjs`, `mapdata.mjs`.
+- **Weer op oppervlakken**: `src/weather/surfaceFx.js` (`applySurfaceFx`, `updateSurfaceFx`), toegepast in `game.js` (perron, asfalt, beton, terrein) en `osmFeatures.js` (landgebruik). `weatherType()` in `weather.js` vangt onbekende weernamen af.
+- **Betreedbare winkels**: `StationView.shop()` in `src/stations/stations.js` (ruimte met vloer, botsvlakken, deur- en binnenpunt in `inter`); winkel in de westwand van de onderdoorgang.
+- **Wegverkeer**: `carMesh` (6 types) en volggedrag in `updateCrossing` (`src/world/scenery.js`).
+
 ## Belangrijke gewijzigde modules
 `src/core/motion.js` (nieuw), `src/gameplay/game.js`, `src/gameplay/driver.js`, `src/trains/view.js`, `src/ui/keyControls.js`, `src/ui/ui.js`, `src/ui/style.css`, `src/main.js`, `src/rendering/renderer.js`, `src/core/settings.js`, `src/passengers/player.js`, `src/passengers/crowd.js`, `tests/v7.test.mjs` (nieuw), `tests/e2e/motion.cjs` (nieuw).
 
@@ -42,16 +49,12 @@ Zie `TESTS.md` (sectie 7.0).
 
 ## Openstaand (niet gedaan in 7.0)
 - **P1/P2 uit de 7.0-opdracht:**
-  - GLB-modellen voor de overige 43 treintypes (nu 17 families);
+  - GLB-modellen voor de resterende procedurele treintypes (nu 31 families);
   - eigen cabines voor de nieuwe GLB-families (ze gebruiken de bestaande cabine-indeling per type);
-  - betreedbare winkels;
-  - nieuwe routes (nog 22 routes / 2.605 km);
-  - Alpenuitbreidingen (Bernina, Gotthard enz.);
-  - echte geluidsopnames;
-  - ander AI-wegverkeer;
-  - weer met plassen en sneeuwophoping;
-  - WebGPU.
-- **Passagiersmodus:** lopen in een rijdende trein werkt in lokale treincoördinaten (bestaand). Liften, roltrappen en winkels zijn niet toegevoegd.
+  - echte geluidsopnames (geen geschikte licentie gevonden);
+  - wegverkeer op het volledige OSM-wegennet (nu alleen bij overwegen);
+  - WebGPU (zie `LIMITATIONS.md`).
+- **Passagiersmodus:** lopen in een rijdende trein werkt in lokale treincoördinaten (bestaand). Liften en roltrappen zijn niet toegevoegd; winkels zijn sinds 7.1 betreedbaar.
 - **Deuren:** linker- en rechterdeuren en de deurvrijgave bestonden al. Instaptreden en waarschuwingsgeluiden zijn niet uitgebreid.
 - **Mobiel:** alleen getest met een smalle viewport in Chromium. Geen test op een echte iPhone of iPad of in Safari.
 

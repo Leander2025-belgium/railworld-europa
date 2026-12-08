@@ -1,0 +1,175 @@
+{
+ "routeId": "gotthard",
+ "note": "Gegenereerde dienstregeling naar het patroon van het werkelijke aanbod (geen officiële dienstregeling).",
+ "lines": [
+  {
+   "id": "IR",
+   "product": "IR",
+   "label": "IR 26 Gotthard",
+   "trains": [
+    "sbb_re460"
+   ],
+   "every": 60,
+   "dwell": 60,
+   "freight": false,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "05:40",
+     "last": "21:40",
+     "stops": [
+      "arth-goldau",
+      "steinen",
+      "schwyz",
+      "brunnen",
+      "fluelen",
+      "altdorf-ur",
+      "erstfeld",
+      "goschenen",
+      "airolo",
+      "ambri-piotta",
+      "faido",
+      "lavorgo",
+      "bodio",
+      "biasca",
+      "castione-arbedo",
+      "bellinzona"
+     ],
+     "origin": "Arth-Goldau",
+     "dest": "Bellinzona",
+     "num": 2601
+    },
+    {
+     "dir": -1,
+     "first": "05:40",
+     "last": "21:40",
+     "stops": [
+      "bellinzona",
+      "castione-arbedo",
+      "biasca",
+      "bodio",
+      "lavorgo",
+      "faido",
+      "ambri-piotta",
+      "airolo",
+      "goschenen",
+      "erstfeld",
+      "altdorf-ur",
+      "fluelen",
+      "brunnen",
+      "schwyz",
+      "steinen",
+      "arth-goldau"
+     ],
+     "origin": "Bellinzona",
+     "dest": "Arth-Goldau",
+     "num": 2602
+    }
+   ]
+  },
+  {
+   "id": "RE",
+   "product": "RE",
+   "label": "Treno Gottardo",
+   "trains": [
+    "sbb_re460"
+   ],
+   "every": 120,
+   "dwell": 40,
+   "freight": false,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "05:40",
+     "last": "21:40",
+     "stops": [
+      "arth-goldau",
+      "steinen",
+      "schwyz",
+      "brunnen",
+      "sisikon",
+      "fluelen",
+      "altdorf-ur",
+      "erstfeld",
+      "goschenen",
+      "airolo",
+      "ambri-piotta",
+      "faido",
+      "lavorgo",
+      "bodio",
+      "biasca",
+      "castione-arbedo",
+      "bellinzona"
+     ],
+     "origin": "Arth-Goldau",
+     "dest": "Bellinzona",
+     "num": 4001
+    },
+    {
+     "dir": -1,
+     "first": "05:40",
+     "last": "21:40",
+     "stops": [
+      "bellinzona",
+      "castione-arbedo",
+      "biasca",
+      "bodio",
+      "lavorgo",
+      "faido",
+      "ambri-piotta",
+      "airolo",
+      "goschenen",
+      "erstfeld",
+      "altdorf-ur",
+      "fluelen",
+      "sisikon",
+      "brunnen",
+      "schwyz",
+      "steinen",
+      "arth-goldau"
+     ],
+     "origin": "Bellinzona",
+     "dest": "Arth-Goldau",
+     "num": 4002
+    }
+   ]
+  },
+  {
+   "id": "GZ",
+   "product": "GZ",
+   "label": "Güterzug",
+   "trains": [
+    "br193"
+   ],
+   "every": 120,
+   "dwell": 60,
+   "freight": true,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "05:40",
+     "last": "21:40",
+     "stops": [
+      "arth-goldau",
+      "bellinzona"
+     ],
+     "origin": "Arth-Goldau",
+     "dest": "Bellinzona",
+     "num": 43601
+    },
+    {
+     "dir": -1,
+     "first": "05:40",
+     "last": "21:40",
+     "stops": [
+      "bellinzona",
+      "arth-goldau"
+     ],
+     "origin": "Bellinzona",
+     "dest": "Arth-Goldau",
+     "num": 43602
+    }
+   ]
+  }
+ ]
+}

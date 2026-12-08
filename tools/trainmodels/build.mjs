@@ -4,7 +4,8 @@
 import fs from 'node:fs'; import path from 'node:path'; import crypto from 'node:crypto'; import { fileURLToPath } from 'node:url';
 import { carDef, carLen } from '../../src/trains/builder.js';
 import { buildCar, wheelset, LOD, srgb } from './car.mjs'; import { DESIGNS as D6, MATS } from './designs.mjs'; import { DESIGNS7 } from './designs7.mjs';
-const DESIGNS = { ...D6, ...DESIGNS7 }; const ONLY = process.argv[2] ? new Set(process.argv[2].split(',')) : null;
+const lite = (D) => ({ ...D, fn: (...a) => ({ ...D.fn(...a), lite: true }) }); // 7.x: zelfde ontwerp, lichtere LOD-reeks
+const DESIGNS = { ...D6, ...DESIGNS7, eurostar: lite({ ...D6.ice3, also: [], name: 'Eurostar (e320-achtig, ICE 3-vorm)' }), ouigo: lite({ ...D6.tgv_duplex, alias: {}, codes: ['tgvpc', 'tgvdd'], name: 'Ouigo (TGV Duplex)' }) }; const ONLY = process.argv[2] ? new Set(process.argv[2].split(',')) : null;
 import { writeGLB, tris, Model, box, rrect, patch, band } from './lib.mjs';
 import * as THREE from 'three';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..'); const CAT = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/trains.json'), 'utf8'));

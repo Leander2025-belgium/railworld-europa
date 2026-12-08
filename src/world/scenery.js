@@ -98,15 +98,37 @@ function buildLevelCrossing(W, ch, lc, base, B, group) {
     const lm = new THREE.MeshStandardMaterial({ color: 0x300000, emissive: 0xff1000, emissiveIntensity: 0 }); const lt = new THREE.Mesh(new THREE.SphereGeometry(0.14, 12, 8), lm); lt.position.set(sd * 4.75, 1.8, pz - sd * 1.2); g.add(lt); lights.push(lm);
   }
   const cars = []; const rnd = mulberry(Math.floor(s));
-  for (const lane of [1, -1]) for (let i = 0; i < 2; i++) { const m = carMesh(rnd); m.rotation.y = lane > 0 ? 0 : Math.PI; g.add(m); cars.push({ m, lane, z: -lane * (25 + rnd() * 250), v: 13 }); }
+  for (const lane of [1, -1]) for (let i = 0; i < 3; i++) { const m = carMesh(rnd); m.rotation.y = lane > 0 ? 0 : Math.PI; g.add(m); cars.push({ m, lane, z: -lane * (25 + i * 120 + rnd() * 90), v: m.userData.vmax, vmax: m.userData.vmax, len: m.userData.len }); }
   return { s, g, arms, lights, cars, k: 0 };
 }
 const CARCOL = [0x1d1d1d, 0xe8e8e8, 0x8a1a1a, 0x24467a, 0x6b6e72, 0x2d6a3e, 0xd9b23a, 0x9aa4ad];
+// 7.1: meerdere voertuigtypes (hatchback, sedan, stationwagen, bestelwagen, vrachtwagen, bus) met koplampen en achterlichten - geen merken
+const VTYPES = [
+  { w: 1.75, l: 3.9, h: 0.65, cab: [1.55, 0.55, 2.0, -0.35], p: 0.3 },
+  { w: 1.82, l: 4.6, h: 0.62, cab: [1.6, 0.52, 2.2, -0.1], p: 0.25 },
+  { w: 1.85, l: 4.8, h: 0.65, cab: [1.62, 0.55, 3.0, -0.5], p: 0.15 },
+  { w: 2.0, l: 5.4, h: 1.9, cab: [1.9, 0.6, 0.9, 1.9], van: true, p: 0.15 },
+  { w: 2.5, l: 9.5, h: 2.9, cab: [2.4, 1.3, 1.9, 3.6], truck: true, p: 0.1 },
+  { w: 2.55, l: 12, h: 2.9, bus: true, p: 0.05 }];
+const VMAT = {};
+const vm = (k, f) => VMAT[k] || (VMAT[k] = f());
 export function carMesh(rnd) {
-  const g = new THREE.Group(); const c = colorMat(CARCOL[Math.floor(rnd() * CARCOL.length)], 0.3, 0.6, { envMapIntensity: 1.2 });
-  const body = new THREE.Mesh(new THREE.BoxGeometry(1.8, 0.7, 4.3), c); body.position.y = 0.6; g.add(body);
-  const cab = new THREE.Mesh(new THREE.BoxGeometry(1.6, 0.55, 2.2), mat('glassDark')); cab.position.set(0, 1.2, -0.2); g.add(cab);
-  for (const [x, z] of [[-0.85, 1.4], [0.85, 1.4], [-0.85, -1.35], [0.85, -1.35]]) { const w = new THREE.Mesh(new THREE.CylinderGeometry(0.33, 0.33, 0.24, 12).rotateZ(Math.PI / 2), mat('black')); w.position.set(x, 0.33, z); g.add(w); }
+  let r = rnd(), T = VTYPES[0]; for (const v of VTYPES) { if (r < v.p) { T = v; break; } r -= v.p; }
+  const g = new THREE.Group(); const col = T.bus ? [0xf2f2f2, 0xd8c23a, 0x2a6fb5][Math.floor(rnd() * 3)] : CARCOL[Math.floor(rnd() * CARCOL.length)];
+  const c = colorMat(col, 0.3, 0.6, { envMapIntensity: 1.2 }); const glass = mat('glassDark');
+  const box = (m, w, h, l, x, y, z) => { const o = new THREE.Mesh(new THREE.BoxGeometry(w, h, l), m); o.position.set(x, y, z); g.add(o); return o; };
+  const wr = T.truck || T.bus ? 0.5 : 0.33;
+  if (T.bus) { box(c, T.w, T.h, T.l, 0, wr + T.h / 2 + 0.05, 0); for (const sd of [-1, 1]) box(glass, 0.04, 1.0, T.l - 1.5, sd * (T.w / 2 + 0.01), wr + 1.9, -0.2); box(glass, T.w - 0.2, 1.4, 0.04, 0, wr + 1.7, T.l / 2 + 0.01); }
+  else if (T.truck) { box(colorMat(0xd9d9d9, 0.7), T.w, T.h, T.l - 2.4, 0, wr + T.h / 2 + 0.3, -1.2); box(c, T.w, 2.6, 2.2, 0, wr + 1.5, T.l / 2 - 1.1); box(glass, T.w - 0.2, 0.9, 0.04, 0, wr + 2.2, T.l / 2 + 0.01); }
+  else { box(c, T.w, T.h, T.l, 0, wr + T.h / 2 - 0.05, 0); const [cw, ch, cl, cz] = T.cab; if (T.van) box(glass, cw, ch, 0.04, 0, wr + T.h - 0.45, T.l / 2 + 0.01); else box(glass, cw, ch, cl, 0, wr + T.h - 0.05 + ch / 2, cz); }
+  const wheelG = vm('wg' + wr, () => new THREE.CylinderGeometry(wr, wr, 0.26, 12).rotateZ(Math.PI / 2));
+  const ax = T.bus ? [T.l / 2 - 2.5, -T.l / 2 + 3] : T.truck ? [T.l / 2 - 1.3, -T.l / 2 + 2, -T.l / 2 + 3.3] : [T.l / 2 - 0.9, -T.l / 2 + 0.9];
+  for (const z of ax) for (const x of [-T.w / 2 + 0.12, T.w / 2 - 0.12]) { const w = new THREE.Mesh(wheelG, mat('black')); w.position.set(x, wr, z); g.add(w); }
+  const head = vm('head', () => new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: 0xfff4d6, emissiveIntensity: 1.5 }));
+  const tail = vm('tail', () => new THREE.MeshStandardMaterial({ color: 0x400000, emissive: 0xff1a10, emissiveIntensity: 1.2 }));
+  const ly = wr + (T.truck ? 0.6 : 0.35);
+  for (const sd of [-1, 1]) { box(head, 0.3, 0.12, 0.04, sd * (T.w / 2 - 0.3), ly, T.l / 2 + 0.02); box(tail, 0.3, 0.12, 0.04, sd * (T.w / 2 - 0.3), ly, -T.l / 2 - 0.02); }
+  g.userData.len = T.l; g.userData.vmax = T.truck || T.bus ? 11 : 12 + rnd() * 4;
   return g;
 }
 export function updateCrossing(c, trains, dt, R, t) {
@@ -116,8 +138,13 @@ export function updateCrossing(c, trains, dt, R, t) {
   for (const a of c.arms) a.pv.rotation.z = -a.sd * Math.PI / 2 * (1 - clamp((c.k - 0.15) / 0.85, 0, 1));
   const on = want || c.k > 0.02; c.lights.forEach((m, i) => m.emissiveIntensity = on && ((Math.floor(t * 1.6) + i) % 2) ? 4 : 0);
   for (const car of c.cars) {
-    const dsl = -13 - car.lane * car.z; let tv = 13; if (on && dsl > -1) tv = dsl > 0 ? Math.min(13, Math.sqrt(2 * 3 * Math.max(0, dsl - 1))) : 0; if (on && dsl < -1) tv = 13;
-    car.v += clamp(tv - car.v, -6 * dt, 3 * dt); car.z += car.lane * car.v * dt; if (car.lane * car.z > 380) car.z = -car.lane * 380;
+    const vmax = car.vmax || 13, half = (car.len || 4.3) / 2, pz = car.lane * car.z;
+    const dsl = -13 - pz - half; let tv = vmax; if (on && dsl > -1) tv = dsl > 0 ? Math.min(vmax, Math.sqrt(2 * 3 * Math.max(0, dsl - 1))) : 0;
+    // volgen: afstand tot de voorligger op dezelfde rijstrook (7.1)
+    let gap = 1e9; for (const o of c.cars) { if (o === car || o.lane !== car.lane) continue; const d = o.lane * o.z - pz; if (d > 0) gap = Math.min(gap, d - half - (o.len || 4.3) / 2); }
+    if (gap < 1e8) tv = Math.min(tv, Math.sqrt(2 * 3 * Math.max(0, gap - 2.5)));
+    car.v += clamp(tv - car.v, -6 * dt, 3 * dt); car.z += car.lane * car.v * dt;
+    if (car.lane * car.z > 380) { let back = -380; for (const o of c.cars) if (o !== car && o.lane === car.lane) back = Math.min(back, o.lane * o.z - 15); car.z = car.lane * back; }
     car.m.position.set(car.lane * 1.7, 0.02, car.z);
   }
 }

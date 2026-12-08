@@ -1,0 +1,158 @@
+{
+ "routeId": "mosel",
+ "note": "Gegenereerde dienstregeling naar het patroon van het werkelijke aanbod (geen officiële dienstregeling).",
+ "lines": [
+  {
+   "id": "RE",
+   "product": "RE",
+   "label": "RE 1",
+   "trains": [
+    "flirt"
+   ],
+   "every": 60,
+   "dwell": 60,
+   "freight": false,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "05:40",
+     "last": "21:40",
+     "stops": [
+      "koblenz-hbf",
+      "winningen-mosel",
+      "kobern-gondorf",
+      "hatzenport",
+      "moselkern",
+      "treis-karden",
+      "cochem-mosel",
+      "ediger-eller",
+      "bullay-db",
+      "urzig-db",
+      "wittlich-hauptbahnhof",
+      "hetzerath",
+      "schweich-db",
+      "trier-hbf"
+     ],
+     "origin": "Koblenz Hbf",
+     "dest": "Trier Hbf",
+     "num": 4101
+    },
+    {
+     "dir": -1,
+     "first": "05:40",
+     "last": "21:40",
+     "stops": [
+      "trier-hbf",
+      "schweich-db",
+      "hetzerath",
+      "wittlich-hauptbahnhof",
+      "urzig-db",
+      "bullay-db",
+      "ediger-eller",
+      "cochem-mosel",
+      "treis-karden",
+      "moselkern",
+      "hatzenport",
+      "kobern-gondorf",
+      "winningen-mosel",
+      "koblenz-hbf"
+     ],
+     "origin": "Trier Hbf",
+     "dest": "Koblenz Hbf",
+     "num": 4102
+    }
+   ]
+  },
+  {
+   "id": "RB",
+   "product": "RB",
+   "label": "RB 81",
+   "trains": [
+    "talent2"
+   ],
+   "every": 60,
+   "dwell": 40,
+   "freight": false,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "05:40",
+     "last": "21:40",
+     "stops": [
+      "koblenz-hbf",
+      "koblenz-moselweiss",
+      "winningen-mosel",
+      "kobern-gondorf",
+      "lehmen",
+      "kattenes",
+      "lof",
+      "hatzenport",
+      "moselkern",
+      "muden-mosel",
+      "treis-karden",
+      "pommern-mosel",
+      "klotten",
+      "cochem-mosel",
+      "ediger-eller",
+      "neef",
+      "bullay-db",
+      "bengel",
+      "urzig-db",
+      "wittlich-hauptbahnhof",
+      "salmtal",
+      "sehlem-kreis-wittlich",
+      "hetzerath",
+      "fohren",
+      "schweich-db",
+      "trier-quint",
+      "trier-ehrang-ort",
+      "pfalzel",
+      "trier-hbf"
+     ],
+     "origin": "Koblenz Hbf",
+     "dest": "Trier Hbf",
+     "num": 12801
+    },
+    {
+     "dir": -1,
+     "first": "05:40",
+     "last": "21:40",
+     "stops": [
+      "trier-hbf",
+      "pfalzel",
+      "trier-ehrang-ort",
+      "trier-quint",
+      "schweich-db",
+      "fohren",
+      "hetzerath",
+      "sehlem-kreis-wittlich",
+      "salmtal",
+      "wittlich-hauptbahnhof",
+      "urzig-db",
+      "bengel",
+      "bullay-db",
+      "neef",
+      "ediger-eller",
+      "cochem-mosel",
+      "klotten",
+      "pommern-mosel",
+      "treis-karden",
+      "muden-mosel",
+      "moselkern",
+      "hatzenport",
+      "lof",
+      "kattenes",
+      "lehmen",
+      "kobern-gondorf",
+      "winningen-mosel",
+      "koblenz-moselweiss",
+      "koblenz-hbf"
+     ],
+     "origin": "Trier Hbf",
+     "dest": "Koblenz Hbf",
+     "num": 12802
+    }
+   ]
+  }
+ ]
+}

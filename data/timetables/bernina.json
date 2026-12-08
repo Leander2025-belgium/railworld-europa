@@ -1,0 +1,114 @@
+{
+ "routeId": "bernina",
+ "note": "Gegenereerde dienstregeling naar het patroon van het werkelijke aanbod (geen officiële dienstregeling).",
+ "lines": [
+  {
+   "id": "R",
+   "product": "R",
+   "label": "Regio Bernina",
+   "trains": [
+    "rhb_allegra"
+   ],
+   "every": 60,
+   "dwell": 40,
+   "freight": false,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "05:40",
+     "last": "21:40",
+     "stops": [
+      "st-moritz",
+      "pontresina",
+      "surovas",
+      "morteratsch",
+      "bernina-suot",
+      "bernina-diavolezza",
+      "bernina-lagalb",
+      "ospizio-bernina",
+      "alp-grum",
+      "cavaglia",
+      "cadera",
+      "poschiavo",
+      "li-curt",
+      "le-prese",
+      "miralago",
+      "brusio",
+      "campascio",
+      "campocologno"
+     ],
+     "origin": "St. Moritz",
+     "dest": "Campocologno",
+     "num": 1601
+    },
+    {
+     "dir": -1,
+     "first": "05:40",
+     "last": "21:40",
+     "stops": [
+      "campocologno",
+      "campascio",
+      "brusio",
+      "miralago",
+      "le-prese",
+      "li-curt",
+      "poschiavo",
+      "cadera",
+      "cavaglia",
+      "alp-grum",
+      "ospizio-bernina",
+      "bernina-lagalb",
+      "bernina-diavolezza",
+      "bernina-suot",
+      "morteratsch",
+      "surovas",
+      "pontresina",
+      "st-moritz"
+     ],
+     "origin": "Campocologno",
+     "dest": "St. Moritz",
+     "num": 1602
+    }
+   ]
+  },
+  {
+   "id": "BEX",
+   "product": "BEX",
+   "label": "Bernina Express",
+   "trains": [
+    "rhb_glacier"
+   ],
+   "every": 240,
+   "dwell": 60,
+   "freight": false,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "08:15",
+     "last": "16:15",
+     "stops": [
+      "st-moritz",
+      "alp-grum",
+      "poschiavo"
+     ],
+     "origin": "St. Moritz",
+     "dest": "Campocologno",
+     "num": 951
+    },
+    {
+     "dir": -1,
+     "first": "08:15",
+     "last": "16:15",
+     "stops": [
+      "poschiavo",
+      "alp-grum",
+      "st-moritz"
+     ],
+     "origin": "Campocologno",
+     "dest": "St. Moritz",
+     "num": 952
+    }
+   ]
+  }
+ ]
+}

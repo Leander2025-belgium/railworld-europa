@@ -1,0 +1,4 @@
+start ms 7025
+start {"t":32851,"cam":"cab","trains":22,"views":1,"st":1,"people":2,"chunks":{"n":10,"total":12,"queue":2},"v":0,"s":2500,"state":"dwell","calls":571}
+ext {"t":32853,"cam":"chase","trains":22,"views":1,"st":1,"people":10,"chunks":{"n":12,"total":12,"queue":0},"v":0,"s":2500,"state":"dwell","calls":862}
+GEEN JS-FOUTEN

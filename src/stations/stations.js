@@ -138,8 +138,12 @@ export class StationView {
       const x0 = -24 - 13, x1 = -24 - 4, zA = sd > 0 ? minZ - 2 : this.bz - 2, zB = sd > 0 ? this.bz + 2 : maxZ + 2;
       const tile = colorMat(0xd9d4c8, 0.7); const wall = this.style.building === 'uelzen' ? colorMat(0x3a7ab8, 0.6) : colorMat(0xe8e2d6, 0.8);
       B.box(tile, (x0 + x1) / 2, UND - 0.05, (zA + zB) / 2, x1 - x0, 0.1, zB - zA); B.box(colorMat(0x9a9a96, 0.8), (x0 + x1) / 2, -0.75, (zA + zB) / 2, x1 - x0, 0.2, zB - zA);
-      for (const xw of [x0, x1]) { B.box(wall, xw, (UND - 0.65) / 2 - 0.3, (zA + zB) / 2, 0.2, -0.6 - UND, zB - zA); this.block(xw - 0.1, xw + 0.1, zA, zB, UND, -0.6); }
+      // 7.1: betreedbare winkel in de westwand van de onderdoorgang (oostkant heeft de perrontrappen)
+      const shopZ = zB - zA >= 16 && st.cat >= 1 ? zA + (zB - zA) * 0.3 : null, sW = 7.5;
+      const wallSeg = (xw, za, zb) => { if (zb - za < 0.05) return; B.box(wall, xw, (UND - 0.65) / 2 - 0.3, (za + zb) / 2, 0.2, -0.6 - UND, zb - za); this.block(xw - 0.1, xw + 0.1, za, zb, UND, -0.6); };
+      wallSeg(x1, zA, zB); if (shopZ == null) wallSeg(x0, zA, zB); else { wallSeg(x0, zA, shopZ - sW / 2); wallSeg(x0, shopZ + sW / 2, zB); }
       this.floor(x0, x1, zA, zB, UND); this.underpass = { x0, x1, zA, zB };
+      if (shopZ != null) { const names = (BRAND[this.cc] || BRAND.DE)[2]; this.shop(names[(st.s | 0) % names.length] || 'Kiosk', x0, UND, shopZ, Math.PI / 2, { H: 2.55, D: 4.6 }); }
       for (let z = zA + 4; z < zB - 2; z += 6) B.box(emissiveMat(0xfff4dc, 1.2), (x0 + x1) / 2, -0.86, z, 1.2, 0.02, 0.3);
       if (this.style.building === 'uelzen') for (let z = zA; z < zB; z += 1.4) B.box(colorMat([0xd9483b, 0xf0c419, 0x3c9a5f, 0xe58fb3][Math.floor(Math.abs(z)) % 4], 0.5), x0 + 0.12, UND + 1.2, z, 0.04, 0.5, 1.2);
       this.node('under', (x0 + x1) / 2, UND, (zA + zB) / 2);
@@ -158,22 +162,43 @@ export class StationView {
       this.floor(xb - wid / 2, xb + wid / 2, za, zb, y); this.overpass = { xb, y, za, zb, wid };
       // winkels langs de westrand van de Wandelhalle
       const shops = ['Bäckerei', 'Kaffee', 'Presse', 'Apotheke', 'Blumen', 'Imbiss', 'Reisebedarf', 'Buchhandlung'];
-      let i = 0; for (let z = za + 6; z < zb - 8; z += 9) { if (st.platforms.some(p => z > p.lat0 - 3 && z < p.lat1 + 3)) continue; this.shop(shops[i++ % shops.length], xb + wid / 2 - 3, y, z, -Math.PI / 2); }
+      let i = 0; for (let z = za + 6; z < zb - 8; z += 9) { if (st.platforms.some(p => z > p.lat0 - 3 && z < p.lat1 + 3)) continue; this.shop(shops[i++ % shops.length], xb + wid / 2 - 5.6, y, z, -Math.PI / 2); }
       this.node('over', xb, y, (za + zb) / 2);
       for (const pl of st.platforms) { const zc = (pl.lat0 + pl.lat1) / 2; const n = 30; for (let k = 0; k < n; k++) { const x = xb - wid / 2 - (k + 0.5) * 14 / n; const yy = y + (PH - y) * (k + 1) / n; B.box(mat('concrete'), x, yy - 0.1, zc, 14 / n, 0.2, 3); } this.ramp(xb - wid / 2, xb - wid / 2 - 14, zc - 1.5, zc + 1.5, y, PH); this.node('over:' + pl.id, xb, y, zc); this.node('plat:' + pl.id, xb - wid / 2 - 16, PH, zc); }
       this.node('underStair', xb, y, this.bz - sd * 3); this.node('hallStair', xb, y, this.bz + sd * 6);
     }
   }
-  shop(name, x, y, z, rot) {
+  shop(name, x, y, z, rot, o = {}) {
+    // 7.1: betreedbare winkel - glazen pui met deuropening, vloer, wanden, plafondlicht, schappen en toonbank (lokaal: z+ = hal, z- = winkel)
     const B = this.B; const c = [0xc9a24a, 0x8a1f2b, 0x2a6fb5, 0x3c7a3c, 0x7a4a9a][name.length % 5];
     const g = new THREE.Group(); g.position.set(x, y, z); g.rotation.y = rot; this.group.add(g);
-    const front = new THREE.Mesh(new THREE.BoxGeometry(7.5, 3.6, 0.15), mat('glass')); front.position.set(0, 1.8, 0); g.add(front);
-    const lit = new THREE.Mesh(new THREE.BoxGeometry(7.4, 3.0, 0.1), new THREE.MeshStandardMaterial({ color: 0xfff0d8, emissive: 0xffe8c8, emissiveIntensity: 0.6 })); lit.position.set(0, 1.6, -2.5); g.add(lit);
-    const counter = new THREE.Mesh(new THREE.BoxGeometry(4, 1.0, 0.7), colorMat(c, 0.5)); counter.position.set(0, 0.5, -1.4); g.add(counter);
+    const W = o.W || 7.5, D = o.D || 5.2, H = o.H || 3.6, door = 1.8, low = H < 3, tr = low ? 0.45 : 0.6;
+    const add = (geo, m, px, py, pz) => { const o = new THREE.Mesh(geo, m); o.position.set(px, py, pz); g.add(o); return o; };
+    const pw = (W - door) / 2; for (const sd of [-1, 1]) add(new THREE.BoxGeometry(pw, H, 0.12), mat('glass'), sd * (door / 2 + pw / 2), H / 2, 0);
+    add(new THREE.BoxGeometry(door, tr, 0.12), mat('glass'), 0, H - tr / 2, 0);
+    const wall = colorMat(0xe9e4da, 0.9); add(new THREE.BoxGeometry(W, H, 0.15), wall, 0, H / 2, -D);
+    for (const sd of [-1, 1]) add(new THREE.BoxGeometry(0.15, H, D), wall, sd * W / 2, H / 2, -D / 2);
+    add(new THREE.BoxGeometry(W, 0.1, D), colorMat(0xf2f0ea, 0.8), 0, H + 0.05, -D / 2);
+    add(new THREE.BoxGeometry(W - 0.2, 0.04, D - 0.1), colorMat(0xb9b1a3, 0.55), 0, 0.02, -D / 2);
+    add(new THREE.BoxGeometry(W - 1.5, 0.05, 0.5), new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: 0xfff2dc, emissiveIntensity: 1.2 }), 0, H - 0.03, -D / 2);
+    add(new THREE.BoxGeometry(2.6, 1.0, 0.7), colorMat(c, 0.5), -W / 2 + 1.6, 0.5, -1.2);
+    const shelfM = colorMat(0x6d5a45, 0.8), goods = [0xd23b2b, 0xf2c14e, 0x3d7bd9, 0x4caf50, 0xffffff, 0x8e44ad];
+    const shelf = (cx, cz, w, d, rotY) => { const sg = new THREE.Group(); sg.position.set(cx, 0, cz); sg.rotation.y = rotY; g.add(sg); const sh = Math.min(1.9, H - 0.4); const b = new THREE.Mesh(new THREE.BoxGeometry(w, sh, d), shelfM); b.position.y = sh / 2; sg.add(b);
+      for (let k = 0; k < (sh > 1.8 ? 4 : 3); k++) for (let j = 0; j < Math.floor(w / 0.35); j++) { const it = new THREE.Mesh(new THREE.BoxGeometry(0.25, 0.28, 0.12), colorMat(goods[(j + k * 3 + name.length) % goods.length], 0.6)); it.position.set(-w / 2 + 0.2 + j * 0.35, 0.35 + k * 0.45, d / 2 + 0.06); sg.add(it); } };
+    shelf(0, -D + 0.35, W - 1.0, 0.5, 0); shelf(W / 2 - 0.35, -2.6, 2.6, 0.5, -Math.PI / 2);
     const t = textTexture(name, { w: 512, h: 96, bg: '#' + c.toString(16).padStart(6, '0'), fg: '#fff' }); this.textures.push(t);
-    const sgn = new THREE.Mesh(new THREE.PlaneGeometry(4.5, 0.85), new THREE.MeshStandardMaterial({ map: t, emissive: 0xffffff, emissiveMap: t, emissiveIntensity: 0.4 })); sgn.position.set(0, 4.0, 0.1); g.add(sgn);
-    const wp = new THREE.Vector3(0, 0, 1.2).applyAxisAngle(new THREE.Vector3(0, 1, 0), rot).add(new THREE.Vector3(x, y, z));
-    this.inter.push({ kind: 'shop', name, x: wp.x, y, z: wp.z }); this.node('shop:' + name, wp.x, y, wp.z);
+    const sgn = new THREE.Mesh(new THREE.PlaneGeometry(4.5, 0.85), new THREE.MeshStandardMaterial({ map: t, emissive: 0xffffff, emissiveMap: t, emissiveIntensity: 0.4 })); if (low) { sgn.scale.set(Math.min(1, (door + 1.4) / 4.5), tr / 0.85 * 0.9, 1); sgn.position.set(0, H - tr / 2, 0.08); } else sgn.position.set(0, H + 0.45, 0.1); g.add(sgn);
+    // loopbare vloer + botsvlakken in stationscoordinaten (rot is een veelvoud van 90 graden)
+    const ax = new THREE.Vector3(0, 1, 0), org = new THREE.Vector3(x, y, z);
+    const W2 = (lx, lz) => new THREE.Vector3(lx, 0, lz).applyAxisAngle(ax, rot).add(org);
+    const rect = (lx0, lx1, lz0, lz1) => { const a = W2(lx0, lz0), b = W2(lx1, lz1); return [a.x, b.x, a.z, b.z]; };
+    const fl = rect(-W / 2 + 0.1, W / 2 - 0.1, 0.3, -D + 0.1); this.floor(fl[0], fl[1], fl[2], fl[3], y);
+    const blk = (lx0, lx1, lz0, lz1, tag) => { const r = rect(lx0, lx1, lz0, lz1); this.block(r[0], r[1], r[2], r[3], y, y + H, tag); };
+    for (const sd of [-1, 1]) blk(sd * door / 2, sd * W / 2, -0.08, 0.08, 'shopfront');
+    blk(-W / 2, W / 2, -D - 0.1, -D + 0.6, 'shelf'); for (const sd of [-1, 1]) blk(sd * W / 2 - 0.1, sd * W / 2 + 0.1, -D, 0, 'shopwall');
+    blk(W / 2 - 0.6, W / 2, -3.9, -1.3, 'shelf'); blk(-W / 2 + 0.3, -W / 2 + 2.9, -1.55, -0.85, 'counter');
+    const wp = W2(-W / 2 + 1.6, -0.5);
+    const dp = W2(0, 1.5), ip = W2(0, -1.0); this.inter.push({ kind: 'shop', name, x: wp.x, y, z: wp.z, door: { x: dp.x, z: dp.z }, inside: { x: ip.x, z: ip.z } }); this.node('shop:' + name, wp.x, y, wp.z);
   }
   // ---- stationsgebouwen ----
   buildBuilding() {
@@ -203,7 +228,7 @@ export class StationView {
     if (kind !== 'small') { const rz = cx - len / 2 + 9; B.box(colorMat(parseInt((BRAND[this.cc]?.[1] || '#ec0016').slice(1), 16), 0.5), rz, gy + 0.55, iz, 6, 1.1, 0.8); this.block(rz - 3, rz + 3, iz - 0.4, iz + 0.4, gy, gy + 1.2); this.sign(BRAND[this.cc]?.[0] || BRAND.DE[0], rz, gy + 3.2, iz, sd > 0 ? Math.PI / 2 * 0 : 0, 4.5, 0.6, { bg: BRAND[this.cc]?.[1] || '#ec0016' }); this.inter.push({ kind: 'travelcenter', x: rz, y: gy, z: iz + sd * 1.2 }); }
     const wcx = cx + len / 2 - 6; this.box(colorMat(0xdedad2, 0.8), wcx - 3, wcx + 3, gy, gy + 3, outerZ - sd * 0.1, outerZ - sd * 0.3, true); this.sign('WC', wcx, gy + 3.4, outerZ - sd * 0.4, sd > 0 ? Math.PI : 0, 0.8, 0.5); this.inter.push({ kind: 'wc', x: wcx, y: gy, z: outerZ - sd * 1.2 });
     for (let x = cx - 10; x <= cx + 10; x += 5) { B.box(mat('wood'), x, gy + 0.45, iz - sd * 2, 2.2, 0.08, 0.5); B.box(colorMat(0x444444, 0.5, 0.6), x, gy + 0.22, iz - sd * 2, 0.1, 0.44, 0.4); this.block(x - 1.1, x + 1.1, iz - sd * 2 - 0.25, iz - sd * 2 + 0.25, gy, gy + 0.5); }
-    if (kind !== 'small') { const sh = (BRAND[this.cc] || BRAND.DE)[2]; this.shop(sh[0], cx - len / 2 + 22, gy, outerZ, sd > 0 ? Math.PI : 0); this.shop(sh[1], cx + len / 2 - 18, gy, outerZ, sd > 0 ? Math.PI : 0); }
+    if (kind !== 'small') { const sh = (BRAND[this.cc] || BRAND.DE)[2]; const shz = zOut - sd * 5.6; this.shop(sh[0], cx - len / 2 + 18, gy, shz, sd > 0 ? Math.PI : 0); this.shop(sh[1], cx + len / 2 - 18, gy, shz, sd > 0 ? Math.PI : 0); }
     for (const [x, y, z] of [[cx - 12, gy + H - 0.3, iz], [cx + 12, gy + H - 0.3, iz], [cx, gy + H - 0.3, iz]]) B.box(emissiveMat(0xfff4dc, 1.5), x, y, z, 6, 0.08, 1.2);
     this.node('hall', cx, gy, iz); this.node('entrance', cx, gy, zOut + sd * 4); this.node('machines', cx + 10, gy, inner + sd * 1.4); this.node('boardSpot', cx, gy, outerZ - sd * 5);
     this.node('plaza', cx, gy, zOut + sd * 16);

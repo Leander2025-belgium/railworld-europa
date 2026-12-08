@@ -1,12 +1,12 @@
 {
   "name": "railworld-europe",
-  "version": "7.0.1",
+  "version": "7.1.0",
   "private": true,
   "type": "module",
   "description": "Europese spoorwegsimulator in de browser met echte OSM-geometrie en hoogtedata (Three.js, geen build-stap).",
   "scripts": {
     "start": "node server.mjs 8080",
-    "test": "node --import ./tests/three-loader.mjs --test tests/core.test.mjs tests/world.test.mjs tests/server.test.mjs tests/v4.test.mjs tests/v5.test.mjs tests/v6.test.mjs tests/v7.test.mjs tests/p1.test.mjs",
+    "test": "node --import ./tests/three-loader.mjs --test tests/core.test.mjs tests/world.test.mjs tests/server.test.mjs tests/v4.test.mjs tests/v5.test.mjs tests/v6.test.mjs tests/v7.test.mjs tests/p1.test.mjs tests/p2.test.mjs",
     "test:e2e": "node tests/e2e/smoke.cjs",
     "import:rail": "python3 tools/import/overture_rail.py",
     "import:stations": "python3 tools/import/overture_stations.py",

@@ -1,0 +1,109 @@
+{
+ "routeId": "basel-bern",
+ "note": "Gegenereerde dienstregeling naar het patroon van het werkelijke aanbod (geen officiële dienstregeling).",
+ "lines": [
+  {
+   "id": "IC",
+   "product": "IC",
+   "label": "IC 6/61",
+   "trains": [
+    "sbb_re460"
+   ],
+   "every": 30,
+   "dwell": 60,
+   "freight": false,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "05:30",
+     "last": "22:30",
+     "stops": [
+      "basel-sbb",
+      "muttenz",
+      "liestal",
+      "lausen",
+      "sissach",
+      "gelterkinden",
+      "tecknau",
+      "olten",
+      "rothrist",
+      "murgenthal",
+      "roggwil-wynau",
+      "langenthal",
+      "herzogenbuchsee",
+      "burgdorf",
+      "hindelbank",
+      "bern"
+     ],
+     "origin": "Basel SBB",
+     "dest": "Bern",
+     "num": 961
+    },
+    {
+     "dir": -1,
+     "first": "05:30",
+     "last": "22:30",
+     "stops": [
+      "bern",
+      "hindelbank",
+      "burgdorf",
+      "herzogenbuchsee",
+      "langenthal",
+      "roggwil-wynau",
+      "murgenthal",
+      "rothrist",
+      "olten",
+      "tecknau",
+      "gelterkinden",
+      "sissach",
+      "lausen",
+      "liestal",
+      "muttenz",
+      "basel-sbb"
+     ],
+     "origin": "Bern",
+     "dest": "Basel SBB",
+     "num": 962
+    }
+   ]
+  },
+  {
+   "id": "GZ",
+   "product": "GZ",
+   "label": "Güterzug",
+   "trains": [
+    "br185",
+    "br193"
+   ],
+   "every": 60,
+   "dwell": 60,
+   "freight": true,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "05:20",
+     "last": "21:20",
+     "stops": [
+      "basel-sbb",
+      "bern"
+     ],
+     "origin": "Basel SBB",
+     "dest": "Bern",
+     "num": 45101
+    },
+    {
+     "dir": -1,
+     "first": "05:20",
+     "last": "21:20",
+     "stops": [
+      "bern",
+      "basel-sbb"
+     ],
+     "origin": "Bern",
+     "dest": "Basel SBB",
+     "num": 45102
+    }
+   ]
+  }
+ ]
+}

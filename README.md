@@ -1,8 +1,15 @@
-# RailWorld Europe 7.0 – Ultimate Smooth Reality
+# RailWorld Europe 7.1 – Ultimate Smooth Reality
 
 **Starten:**
 - macOS: `cd` naar deze map en voer `python3 -m http.server 8080` uit. Open daarna http://localhost:8080/.
 - Met het Control Center: `node server.mjs 8080`.
+
+**Nieuw in 7.1:**
+- 42 routes, samen 5.034,0 km (20 nieuw, o.a. Gotthard, Bernina, Semmering, Arlberg, Tauern, Schwarzwaldbahn, Linke Rheinstrecke, Hamburg – Berlin, Kystbanen);
+- 31 GLB-treinfamilies (84 modellen);
+- plassen en sneeuwophoping op perrons, wegen en terrein;
+- betreedbare stationswinkels;
+- gevarieerder wegverkeer bij overwegen (6 voertuigtypes, volggedrag).
 
 **Nieuw in 7.0:**
 - een stabiele cabine zonder schudden: de weergave wordt tussen de fysicastappen geïnterpoleerd en de camera volgt de cabine in de juiste volgorde;
@@ -48,7 +55,7 @@ Versie 5.0 ("Next Generation Reality", eerste fase) voegt een assetpipeline met 
 - **Control Center:** http://localhost:8080/control. Toont CPU, RAM, opslag, datagroottes, de status per land/regio en taken voor route-generatie.
 
 ## Inhoud (gemeten, niet geschat)
-**22 speelbare routes, samen 2.605,0 km** (v5: 19 routes, 2.407,9 km; v4: 8 routes, 1.007,8 km), gegenereerd uit het OSM-spoornet:
+**42 speelbare routes, samen 5.034,0 km** (7.0: 22 routes, 2.605,0 km; v5: 19 routes, 2.407,9 km; v4: 8 routes, 1.007,8 km), gegenereerd uit het OSM-spoornet:
 
 | Route | Landen | km | Stations | Tunnels | Bruggen | Hoogte | Beveiliging |
 |---|---|---|---|---|---|---|---|
@@ -74,6 +81,26 @@ Versie 5.0 ("Next Generation Reality", eerste fase) voegt een assetpipeline met 
 | Innsbruck – Patsch – Matrei – Steinach – Gries am Brenner (6.0) | AT | 33,6 | 7 | 11 | 4 | 572 tot 1347 m | PZB |
 | Gouvy – Vielsalm – Trois-Ponts – Aywaille – Liège-Guillemins (6.0) | BE | 78,0 | 12 | 7 | 12 | 67 tot 494 m | TBL1+ |
 | Frankfurt-Louisa – Darmstadt – Bensheim – Weinheim – Mannheim Hbf (6.0) | DE | 85,5 | 19 | 0 | 7 | 94 tot 143 m | PZB / LZB |
+| Gotthard-Bergstrecke: Arth-Goldau – Erstfeld – Göschenen – Airolo – Bellinzona (7.1) | CH | 140,4 | 17 | 37 | 20 | 239 tot 1149 m | ZUB / ETCS |
+| Berninabahn: St. Moritz – Pontresina – Alp Grüm – Poschiavo – Campocologno (7.1) | CH | 53,8 | 18 | 11 | 13 | 557 tot 2244 m | ZSI 127 |
+| Semmeringbahn: Wien Meidling – Wiener Neustadt – Gloggnitz – Semmering – Mürzzuschlag (7.1) | AT | 112,4 | 26 | 12 | 26 | 210 tot 899 m | PZB |
+| Arlbergbahn: Innsbruck – Landeck-Zams – St. Anton – Bludenz – Feldkirch (7.1) | AT | 156,6 | 27 | 18 | 25 | 456 tot 1304 m | PZB |
+| Tauernbahn: Schwarzach-St. Veit – Bad Gastein – Mallnitz – Spittal – Villach (7.1) | AT | 112,8 | 16 | 5 | 22 | 499 tot 1311 m | PZB |
+| Filstalbahn / Geislinger Steige: Stuttgart – Plochingen – Göppingen – Geislingen – Ulm (7.1) | DE | 92,5 | 27 | 1 | 8 | 225 tot 591 m | PZB / LZB |
+| Linke Rheinstrecke: Köln – Remagen – Koblenz – Boppard – Bingen – Mainz (7.1) | DE | 183,6 | 40 | 5 | 19 | 53 tot 97 m | PZB / LZB |
+| Moselstrecke: Koblenz – Cochem – Bullay – Wittlich – Trier (7.1) | DE | 111,0 | 29 | 4 | 15 | 76 tot 195 m | PZB |
+| Schwarzwaldbahn: Offenburg – Hausach – Triberg – St. Georgen – Villingen – Singen – Konstanz (7.1) | DE | 179,7 | 28 | 23 | 14 | 158 tot 809 m | PZB |
+| Rhijnspoorweg: Amsterdam Centraal – Utrecht Centraal – Ede-Wageningen – Arnhem Centraal (7.1) | NL | 97,2 | 14 | 0 | 9 | -2 tot 45 m | ATB-EG |
+| Zwolle – Meppel – Assen – Groningen (7.1) | NL | 104,0 | 8 | 0 | 1 | 1 tot 15 m | ATB-EG |
+| Sambre-Maas-as: Liège-Guillemins – Huy – Namur – Charleroi – Mons (7.1) | BE | 136,5 | 38 | 3 | 6 | 32 tot 171 m | TBL1+ / ETCS |
+| Hamburg – Ludwigslust – Wittenberge – Berlin-Spandau – Berlin Hbf (7.1) | DE | 286,2 | 27 | 2 | 8 | 7 tot 44 m | PZB / LZB |
+| Elzas: Sélestat – Colmar – Mulhouse – Saint-Louis (7.1) | FR | 92,2 | 13 | 0 | 3 | 174 tot 252 m | KVB |
+| Kystbanen: København H – Hellerup – Klampenborg – Humlebæk – Helsingør (7.1) | DK | 45,3 | 12 | 2 | 2 | 7 tot 23 m | ATC / ETCS |
+| Zürich HB – Thalwil – Ziegelbrücke – Sargans – Landquart – Chur (7.1) | CH | 116,0 | 33 | 6 | 6 | 404 tot 584 m | ZUB / ETCS |
+| Fredericia – Vejle – Horsens – Skanderborg – Aarhus H (7.1) | DK | 109,6 | 10 | 2 | 12 | 2 tot 66 m | ATC / ETCS |
+| Aarhus H – Randers – Hobro – Aalborg (7.1) | DK | 139,0 | 12 | 2 | 8 | 7 tot 73 m | ATC / ETCS |
+| Basel SBB – Liestal – Olten – Langenthal – Burgdorf – Bern (7.1) | CH | 101,8 | 19 | 7 | 13 | 263 tot 551 m | ZUB / ETCS |
+| Bern – Münsingen – Thun – Spiez – Interlaken Ost (7.1) | CH | 58,4 | 12 | 4 | 4 | 530 tot 637 m | ZUB / ETCS |
 
 **Doorlopende reizen (6.0):** 7 reizen die meerdere routes tot één doorlopend spoor samenvoegen, zonder laadscherm of verplaatsing van de trein: Oostende – Frankfurt (524,7 km), Oostende – Keulen (348 km), Oostende – Amsterdam (341 km), Amsterdam – Brussel (230,2 km), Oostende – Knokke (118,2 km), München – Innsbruck (162,6 km) en Hamburg – København (517,5 km). Kies ze in de routekeuze onder *Doorlopende reizen*.
 

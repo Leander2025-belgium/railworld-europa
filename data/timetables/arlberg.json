@@ -1,0 +1,160 @@
+{
+ "routeId": "arlberg",
+ "note": "Gegenereerde dienstregeling naar het patroon van het werkelijke aanbod (geen officiële dienstregeling).",
+ "lines": [
+  {
+   "id": "RJ",
+   "product": "RJ",
+   "label": "Railjet Wien – Zürich",
+   "trains": [
+    "obb_railjet"
+   ],
+   "every": 120,
+   "dwell": 60,
+   "freight": false,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "05:40",
+     "last": "21:40",
+     "stops": [
+      "innsbruck-hauptbahnhof",
+      "innsbruck-westbf",
+      "vols",
+      "zirl",
+      "stams",
+      "silz",
+      "otztal",
+      "roppen",
+      "imst-pitztal",
+      "schonwies",
+      "landeck-zams",
+      "st-anton-am-arlberg",
+      "langen-am-arlberg",
+      "bludenz",
+      "ludesch",
+      "frastanz",
+      "feldkirch"
+     ],
+     "origin": "Innsbruck Hauptbahnhof",
+     "dest": "Feldkirch",
+     "num": 161
+    },
+    {
+     "dir": -1,
+     "first": "05:40",
+     "last": "21:40",
+     "stops": [
+      "feldkirch",
+      "frastanz",
+      "ludesch",
+      "bludenz",
+      "langen-am-arlberg",
+      "st-anton-am-arlberg",
+      "landeck-zams",
+      "schonwies",
+      "imst-pitztal",
+      "roppen",
+      "otztal",
+      "silz",
+      "stams",
+      "zirl",
+      "vols",
+      "innsbruck-westbf",
+      "innsbruck-hauptbahnhof"
+     ],
+     "origin": "Feldkirch",
+     "dest": "Innsbruck Hauptbahnhof",
+     "num": 162
+    }
+   ]
+  },
+  {
+   "id": "REX",
+   "product": "REX",
+   "label": "REX",
+   "trains": [
+    "obb_talent"
+   ],
+   "every": 120,
+   "dwell": 40,
+   "freight": false,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "05:40",
+     "last": "21:40",
+     "stops": [
+      "innsbruck-hauptbahnhof",
+      "innsbruck-westbf",
+      "vols",
+      "kematen-in-tirol",
+      "zirl",
+      "inzing",
+      "flaurling",
+      "oberhofen-im-inntal",
+      "rietz",
+      "stams",
+      "motz",
+      "silz",
+      "haiming",
+      "otztal",
+      "roppen",
+      "imst-pitztal",
+      "imsterberg",
+      "schonwies",
+      "landeck-zams",
+      "st-anton-am-arlberg",
+      "langen-am-arlberg",
+      "bludenz",
+      "nuziders",
+      "ludesch",
+      "nenzing",
+      "frastanz",
+      "feldkirch"
+     ],
+     "origin": "Innsbruck Hauptbahnhof",
+     "dest": "Feldkirch",
+     "num": 5501
+    },
+    {
+     "dir": -1,
+     "first": "05:40",
+     "last": "21:40",
+     "stops": [
+      "feldkirch",
+      "frastanz",
+      "nenzing",
+      "ludesch",
+      "nuziders",
+      "bludenz",
+      "langen-am-arlberg",
+      "st-anton-am-arlberg",
+      "landeck-zams",
+      "schonwies",
+      "imsterberg",
+      "imst-pitztal",
+      "roppen",
+      "otztal",
+      "haiming",
+      "silz",
+      "motz",
+      "stams",
+      "rietz",
+      "oberhofen-im-inntal",
+      "flaurling",
+      "inzing",
+      "zirl",
+      "kematen-in-tirol",
+      "vols",
+      "innsbruck-westbf",
+      "innsbruck-hauptbahnhof"
+     ],
+     "origin": "Feldkirch",
+     "dest": "Innsbruck Hauptbahnhof",
+     "num": 5502
+    }
+   ]
+  }
+ ]
+}

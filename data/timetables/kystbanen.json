@@ -1,0 +1,63 @@
+{
+ "routeId": "kystbanen",
+ "note": "Gegenereerde dienstregeling naar het patroon van het werkelijke aanbod (geen officiële dienstregeling).",
+ "lines": [
+  {
+   "id": "RE",
+   "product": "RE",
+   "label": "Øresundstog",
+   "trains": [
+    "dsb_ir4"
+   ],
+   "every": 20,
+   "dwell": 40,
+   "freight": false,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "05:40",
+     "last": "21:40",
+     "stops": [
+      "k-benhavn-h",
+      "n-rreport",
+      "sterport",
+      "klampenborg",
+      "skodsborg",
+      "vedb-k",
+      "rungsted-kyst",
+      "kokkedal",
+      "niva",
+      "esperg-rde",
+      "snekkersten",
+      "helsing-r"
+     ],
+     "origin": "København H",
+     "dest": "Helsingør",
+     "num": 1001
+    },
+    {
+     "dir": -1,
+     "first": "05:40",
+     "last": "21:40",
+     "stops": [
+      "helsing-r",
+      "snekkersten",
+      "esperg-rde",
+      "niva",
+      "kokkedal",
+      "rungsted-kyst",
+      "vedb-k",
+      "skodsborg",
+      "klampenborg",
+      "sterport",
+      "n-rreport",
+      "k-benhavn-h"
+     ],
+     "origin": "Helsingør",
+     "dest": "København H",
+     "num": 1002
+    }
+   ]
+  }
+ ]
+}

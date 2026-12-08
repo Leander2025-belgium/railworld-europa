@@ -1,0 +1,4 @@
+start ms 6490
+start {"t":30451,"cam":"cab","trains":16,"views":1,"st":1,"people":2,"chunks":{"n":11,"total":12,"queue":1},"v":0,"s":2174,"state":"dwell","calls":763}
+ext {"t":30453,"cam":"chase","trains":16,"views":1,"st":1,"people":10,"chunks":{"n":12,"total":12,"queue":0},"v":0,"s":2174,"state":"dwell","calls":942}
+GEEN JS-FOUTEN

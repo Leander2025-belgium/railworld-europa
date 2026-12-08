@@ -79,3 +79,12 @@ export const DESIGNS7 = {
   ec: fam(['br193', 'ec_a', 'ec_b', 'ec_bistro'], 'BR 193 + EC-rijtuigen'),
   obb_railjet: fam(['taurus', 'ec_a', 'ec_b', 'ec_bistro', 'ic_ctrl'], 'ÖBB Railjet (Taurus + rijtuigen)'),
 };
+
+// 7.x: extra treinen met eigen livery op dezelfde rijtuigcodes (kleuren zitten in het model, dus per trein gebouwd)
+Object.assign(DESIGNS7, {
+  ns_virm: fam(['kisse', 'kissm'], 'NS VIRM-type'), ns_icng: fam(['core', 'corm'], 'NS ICNG-type'), cfl_kiss: fam(['kisse', 'kissm'], 'CFL KISS-type'),
+  nmbs_am96: fam(['core', 'corm'], 'NMBS AM96-type'), nmbs_am08: fam(['dhce', 'dhcm'], 'NMBS AM08-type'), obb_cityjet: fam(['dhce', 'dhcm'], 'ÖBB Cityjet-type'),
+  dsb_ir4: fam(['core', 'corm'], 'DSB IR4-type'), sbb_re460: fam(['taurus', 'dosto', 'dosto_ctrl'], 'SBB Re 460 + dubbeldeksrijtuigen'),
+  nmbs_i11: fam(['taurus', 'ec_a', 'ec_b', 'ic_ctrl'], 'NMBS I11-rijtuigen + loc'), nmbs_m6: fam(['taurus', 'dosto', 'dosto_ctrl'], 'NMBS M6 + loc'),
+  ic2: fam(['br146', 'dosto_ic', 'dosto_ctrl'], 'DB IC 2 (BR 146 + Dosto)'), br185: fam(['br185'], 'BR 185 (goederenloc)'),
+});

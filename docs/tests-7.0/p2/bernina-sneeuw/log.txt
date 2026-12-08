@@ -1,0 +1,4 @@
+start ms 5146
+start {"t":31051,"cam":"cab","trains":5,"views":1,"st":1,"people":2,"chunks":{"n":10,"total":10,"queue":0},"v":0,"s":2334,"state":"dwell","calls":1078}
+ext {"t":31052,"cam":"chase","trains":5,"views":1,"st":1,"people":8,"chunks":{"n":10,"total":10,"queue":0},"v":0,"s":2334,"state":"dwell","calls":1232}
+GEEN JS-FOUTEN

@@ -1,0 +1,125 @@
+{
+ "routeId": "tauern",
+ "note": "Gegenereerde dienstregeling naar het patroon van het werkelijke aanbod (geen officiële dienstregeling).",
+ "lines": [
+  {
+   "id": "RJ",
+   "product": "RJ",
+   "label": "Railjet Salzburg – Klagenfurt",
+   "trains": [
+    "obb_railjet"
+   ],
+   "every": 120,
+   "dwell": 60,
+   "freight": false,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "05:40",
+     "last": "21:40",
+     "stops": [
+      "schwarzach-st-veit",
+      "dorfgastein",
+      "bad-hofgastein",
+      "bad-gastein",
+      "bockstein",
+      "mallnitz-obervellach",
+      "pusarnitz",
+      "spittal-millstattersee",
+      "rothenthurn",
+      "villach-hauptbahnhof"
+     ],
+     "origin": "Schwarzach-St. Veit",
+     "dest": "Villach Hauptbahnhof",
+     "num": 591
+    },
+    {
+     "dir": -1,
+     "first": "05:40",
+     "last": "21:40",
+     "stops": [
+      "villach-hauptbahnhof",
+      "rothenthurn",
+      "spittal-millstattersee",
+      "pusarnitz",
+      "mallnitz-obervellach",
+      "bockstein",
+      "bad-gastein",
+      "bad-hofgastein",
+      "dorfgastein",
+      "schwarzach-st-veit"
+     ],
+     "origin": "Villach Hauptbahnhof",
+     "dest": "Schwarzach-St. Veit",
+     "num": 592
+    }
+   ]
+  },
+  {
+   "id": "R",
+   "product": "R",
+   "label": "Regionalzug",
+   "trains": [
+    "obb_talent",
+    "obb_cityjet"
+   ],
+   "every": 120,
+   "dwell": 40,
+   "freight": false,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "05:40",
+     "last": "21:40",
+     "stops": [
+      "schwarzach-st-veit",
+      "dorfgastein",
+      "bad-hofgastein",
+      "bad-gastein",
+      "bockstein",
+      "mallnitz-obervellach",
+      "kolbnitz",
+      "muhldorf-mollbrucke",
+      "pusarnitz",
+      "spittal-millstattersee",
+      "rothenthurn",
+      "ferndorf",
+      "paternion-feistritz",
+      "weissenstein-kellerberg",
+      "puch",
+      "villach-hauptbahnhof"
+     ],
+     "origin": "Schwarzach-St. Veit",
+     "dest": "Villach Hauptbahnhof",
+     "num": 4501
+    },
+    {
+     "dir": -1,
+     "first": "05:40",
+     "last": "21:40",
+     "stops": [
+      "villach-hauptbahnhof",
+      "puch",
+      "weissenstein-kellerberg",
+      "paternion-feistritz",
+      "ferndorf",
+      "rothenthurn",
+      "spittal-millstattersee",
+      "pusarnitz",
+      "muhldorf-mollbrucke",
+      "kolbnitz",
+      "mallnitz-obervellach",
+      "bockstein",
+      "bad-gastein",
+      "bad-hofgastein",
+      "dorfgastein",
+      "schwarzach-st-veit"
+     ],
+     "origin": "Villach Hauptbahnhof",
+     "dest": "Schwarzach-St. Veit",
+     "num": 4502
+    }
+   ]
+  }
+ ]
+}

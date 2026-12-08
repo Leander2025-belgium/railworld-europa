@@ -1,5 +1,15 @@
 # Changelog
 
+## 7.1.0 – P1/P2: treinen, netwerk, weer, winkels, wegverkeer
+* **31 GLB-treinfamilies** (was 17), 84 modellen. Nieuw: NS VIRM, NS ICNG, CFL KISS, NMBS AM96, NMBS AM08, ÖBB Cityjet, DSB IR4, SBB Re 460 + rijtuigen, NMBS I11-rijtuigen, NMBS M6 (eigen livrei), IC2 (dubbeldeks), BR 185, Eurostar (e320-type) en Ouigo (dubbeldeks). Livreien zitten in het model, daarom één model per treintype.
+* **20 nieuwe routes, 42 in totaal, 5.034,0 km** (was 22 / 2.605 km). Alpen: Gotthard-Bergstrecke, Berninabahn, Semmering, Arlberg, Tauern, Zürich – Chur, Basel – Bern, Bern – Interlaken. Duitsland: Geislinger Steige, Linke Rheinstrecke, Moselstrecke, Schwarzwaldbahn, Hamburg – Berlin. Benelux/Frankrijk: Amsterdam – Arnhem, Zwolle – Groningen, Liège – Namur – Charleroi – Mons, Sélestat – Mulhouse – Saint-Louis. Denemarken: Kystbanen, Fredericia – Aarhus, Aarhus – Aalborg. Allemaal met OSM-spoorgeometrie, DEM-hoogtes, landgebruik/gebouwen (Overture), dienstregeling en alleen toegelaten treinen.
+* **Weer op oppervlakken** (`src/weather/surfaceFx.js`): plassen op perrons, asfalt, beton en terrein bij natheid (donkerder en spiegelend), sneeuw die geleidelijk naar boven gerichte vlakken bedekt. Ruis in wereldcoördinaten, stabiel bij verschuiving van de oorsprong.
+* **Betreedbare winkels**: winkels zijn nu echte ruimtes met deuropening, vloer, wanden, verlichting, schappen en toonbank. Ze staan in de onderdoorgang van stations met onderdoorgang (dus ook bij stations met een echt OSM-gebouw) en in de procedurele stationshallen.
+* **Wegverkeer**: zes voertuigtypes (hatchback, sedan, stationwagen, bestelwagen, vrachtwagen, bus) met koplampen en achterlichten; drie voertuigen per rijstrook per overweg met volggedrag (afstand houden, aanschuiven in de rij).
+* **Bugfix**: een onbekende weernaam (bijv. `rain`) gaf een NaN-weertoestand en een volledig zwart beeld. Nu alias/terugval (`weatherType`).
+* **Routegenerator**: landen worden alleen bepaald tussen eerste en laatste station (een doorloop over de grens gaf foutieve toelatingseisen).
+* Tests: `tests/p2.test.mjs` (5 tests); e2e `tests/e2e/shop.cjs` (nieuw).
+
 ## 7.0.1 – P1: treinen en stations
 * 14 nieuwe GLB-treinfamilies (samen 17, 51 modellen): ICE 1, ICE 4, ICE T, KISS-, FLIRT-, Coradia-, Desiro HC-, Mireo- en Talent 2-type, S-Bahn 423, IC (BR 101), NMBS HLE 18 + M6, EC (BR 193), ÖBB Railjet. Locomotieven hebben een kop aan beide zijden.
 * 12 nieuwe individuele stations (samen 15): Antwerpen-Centraal, Brussel-Zuid, Gent-Sint-Pieters, Brugge, Leuven, Mechelen, Amsterdam Centraal, Rotterdam Centraal, Aachen Hbf, Luxembourg, Paris-Nord, Namur.

@@ -1,0 +1,215 @@
+{
+ "routeId": "hamburg-berlin",
+ "note": "Gegenereerde dienstregeling naar het patroon van het werkelijke aanbod (geen officiële dienstregeling).",
+ "lines": [
+  {
+   "id": "ICE",
+   "product": "ICE",
+   "label": "ICE Hamburg – Berlin",
+   "trains": [
+    "ice4",
+    "ice1",
+    "ice3"
+   ],
+   "every": 30,
+   "dwell": 60,
+   "freight": false,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "05:40",
+     "last": "21:40",
+     "stops": [
+      "hamburg-hauptbahnhof",
+      "hamburg-bergedorf",
+      "schwarzenbek",
+      "buchen",
+      "boizenburg-elbe",
+      "brahlstorf",
+      "pritzier",
+      "hagenow-land",
+      "jasnitz",
+      "ludwigslust",
+      "grabow-meckl",
+      "karstadt",
+      "wittenberge",
+      "bad-wilsnack",
+      "glowen",
+      "breddin",
+      "neustadt-dosse",
+      "friesack-mark",
+      "paulinenaue",
+      "nauen",
+      "brieselang",
+      "falkensee",
+      "berlin-spandau",
+      "berlin-hauptbahnhof"
+     ],
+     "origin": "Hamburg Hauptbahnhof",
+     "dest": "Berlin Hauptbahnhof",
+     "num": 1001
+    },
+    {
+     "dir": -1,
+     "first": "05:40",
+     "last": "21:40",
+     "stops": [
+      "berlin-hauptbahnhof",
+      "berlin-spandau",
+      "falkensee",
+      "brieselang",
+      "nauen",
+      "paulinenaue",
+      "friesack-mark",
+      "neustadt-dosse",
+      "breddin",
+      "glowen",
+      "bad-wilsnack",
+      "wittenberge",
+      "karstadt",
+      "grabow-meckl",
+      "ludwigslust",
+      "jasnitz",
+      "hagenow-land",
+      "pritzier",
+      "brahlstorf",
+      "boizenburg-elbe",
+      "buchen",
+      "schwarzenbek",
+      "hamburg-bergedorf",
+      "hamburg-hauptbahnhof"
+     ],
+     "origin": "Berlin Hauptbahnhof",
+     "dest": "Hamburg Hauptbahnhof",
+     "num": 1002
+    }
+   ]
+  },
+  {
+   "id": "RE",
+   "product": "RE",
+   "label": "RE",
+   "trains": [
+    "kiss",
+    "talent2"
+   ],
+   "every": 120,
+   "dwell": 40,
+   "freight": false,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "05:40",
+     "last": "21:40",
+     "stops": [
+      "hamburg-hauptbahnhof",
+      "hamburg-bergedorf",
+      "schwarzenbek",
+      "buchen",
+      "schwanheide",
+      "boizenburg-elbe",
+      "brahlstorf",
+      "pritzier",
+      "hagenow-land",
+      "strohkirchen",
+      "jasnitz",
+      "ludwigslust",
+      "grabow-meckl",
+      "karstadt",
+      "wittenberge",
+      "bad-wilsnack",
+      "glowen",
+      "breddin",
+      "neustadt-dosse",
+      "friesack-mark",
+      "paulinenaue",
+      "nauen",
+      "brieselang",
+      "falkensee",
+      "berlin-spandau",
+      "berlin-jungfernheide",
+      "berlin-hauptbahnhof"
+     ],
+     "origin": "Hamburg Hauptbahnhof",
+     "dest": "Berlin Hauptbahnhof",
+     "num": 2701
+    },
+    {
+     "dir": -1,
+     "first": "05:40",
+     "last": "21:40",
+     "stops": [
+      "berlin-hauptbahnhof",
+      "berlin-jungfernheide",
+      "berlin-spandau",
+      "falkensee",
+      "brieselang",
+      "nauen",
+      "paulinenaue",
+      "friesack-mark",
+      "neustadt-dosse",
+      "breddin",
+      "glowen",
+      "bad-wilsnack",
+      "wittenberge",
+      "karstadt",
+      "grabow-meckl",
+      "ludwigslust",
+      "jasnitz",
+      "strohkirchen",
+      "hagenow-land",
+      "pritzier",
+      "brahlstorf",
+      "boizenburg-elbe",
+      "schwanheide",
+      "buchen",
+      "schwarzenbek",
+      "hamburg-bergedorf",
+      "hamburg-hauptbahnhof"
+     ],
+     "origin": "Berlin Hauptbahnhof",
+     "dest": "Hamburg Hauptbahnhof",
+     "num": 2702
+    }
+   ]
+  },
+  {
+   "id": "GZ",
+   "product": "GZ",
+   "label": "Güterzug",
+   "trains": [
+    "br185",
+    "br193"
+   ],
+   "every": 60,
+   "dwell": 60,
+   "freight": true,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "05:40",
+     "last": "21:40",
+     "stops": [
+      "hamburg-hauptbahnhof",
+      "berlin-spandau"
+     ],
+     "origin": "Hamburg Hauptbahnhof",
+     "dest": "Berlin Hauptbahnhof",
+     "num": 41001
+    },
+    {
+     "dir": -1,
+     "first": "05:40",
+     "last": "21:40",
+     "stops": [
+      "berlin-spandau",
+      "hamburg-hauptbahnhof"
+     ],
+     "origin": "Berlin Hauptbahnhof",
+     "dest": "Hamburg Hauptbahnhof",
+     "num": 41002
+    }
+   ]
+  }
+ ]
+}

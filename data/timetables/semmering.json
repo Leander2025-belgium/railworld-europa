@@ -1,0 +1,152 @@
+{
+ "routeId": "semmering",
+ "note": "Gegenereerde dienstregeling naar het patroon van het werkelijke aanbod (geen officiële dienstregeling).",
+ "lines": [
+  {
+   "id": "RJ",
+   "product": "RJ",
+   "label": "Railjet Wien – Graz",
+   "trains": [
+    "obb_railjet"
+   ],
+   "every": 60,
+   "dwell": 60,
+   "freight": false,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "05:40",
+     "last": "21:40",
+     "stops": [
+      "wien-meidling",
+      "modling",
+      "pfaffstatten",
+      "bad-voslau",
+      "wiener-neustadt-hauptbahnhof",
+      "neunkirchen-no",
+      "ternitz",
+      "gloggnitz",
+      "payerbach-reichenau",
+      "eichberg",
+      "breitenstein",
+      "semmering",
+      "spital-am-semmering",
+      "murzzuschlag"
+     ],
+     "origin": "Wien Meidling",
+     "dest": "Mürzzuschlag",
+     "num": 551
+    },
+    {
+     "dir": -1,
+     "first": "05:40",
+     "last": "21:40",
+     "stops": [
+      "murzzuschlag",
+      "spital-am-semmering",
+      "semmering",
+      "breitenstein",
+      "eichberg",
+      "payerbach-reichenau",
+      "gloggnitz",
+      "ternitz",
+      "neunkirchen-no",
+      "wiener-neustadt-hauptbahnhof",
+      "bad-voslau",
+      "pfaffstatten",
+      "modling",
+      "wien-meidling"
+     ],
+     "origin": "Mürzzuschlag",
+     "dest": "Wien Meidling",
+     "num": 552
+    }
+   ]
+  },
+  {
+   "id": "REX",
+   "product": "REX",
+   "label": "REX",
+   "trains": [
+    "obb_cityjet"
+   ],
+   "every": 60,
+   "dwell": 40,
+   "freight": false,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "05:40",
+     "last": "21:40",
+     "stops": [
+      "wien-meidling",
+      "modling",
+      "guntramsdorf-thallern",
+      "pfaffstatten",
+      "baden",
+      "bad-voslau",
+      "kottingbrunn",
+      "sollenau",
+      "theresienfeld",
+      "wiener-neustadt-nord",
+      "wiener-neustadt-hauptbahnhof",
+      "st-egyden",
+      "neunkirchen-no",
+      "ternitz",
+      "pottschach",
+      "gloggnitz",
+      "schloglmuhl",
+      "payerbach-reichenau",
+      "kub",
+      "eichberg",
+      "klamm-schottwien",
+      "breitenstein",
+      "semmering",
+      "steinhaus-am-semmering",
+      "spital-am-semmering",
+      "murzzuschlag"
+     ],
+     "origin": "Wien Meidling",
+     "dest": "Mürzzuschlag",
+     "num": 2101
+    },
+    {
+     "dir": -1,
+     "first": "05:40",
+     "last": "21:40",
+     "stops": [
+      "murzzuschlag",
+      "spital-am-semmering",
+      "steinhaus-am-semmering",
+      "semmering",
+      "breitenstein",
+      "klamm-schottwien",
+      "eichberg",
+      "kub",
+      "payerbach-reichenau",
+      "schloglmuhl",
+      "gloggnitz",
+      "pottschach",
+      "ternitz",
+      "neunkirchen-no",
+      "st-egyden",
+      "wiener-neustadt-hauptbahnhof",
+      "wiener-neustadt-nord",
+      "theresienfeld",
+      "sollenau",
+      "kottingbrunn",
+      "bad-voslau",
+      "baden",
+      "pfaffstatten",
+      "guntramsdorf-thallern",
+      "modling",
+      "wien-meidling"
+     ],
+     "origin": "Mürzzuschlag",
+     "dest": "Wien Meidling",
+     "num": 2102
+    }
+   ]
+  }
+ ]
+}

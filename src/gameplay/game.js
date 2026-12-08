@@ -1,6 +1,7 @@
 // Spelsessie: verbindt simulatie (verkeer, beveiliging, weer) met weergave (wereld, treinen, stations, mensen),
 // camera's, geluid en de speelmodi. Simulatie draait op vaste stap (30 Hz) los van de renderfrequentie.
 import { loadTrainModels } from '../trains/glbTrains.js';
+import { applySurfaceFx, updateSurfaceFx } from '../weather/surfaceFx.js';
 import * as THREE from 'three';
 import { Route } from '../world/routeCore.js';
 import { composeJourney, composeTimetable } from '../world/continental.js';
@@ -281,6 +282,7 @@ export class Game {
     mat('lampWarm').emissiveIntensity = night * 2.5;
     // natheid: wegen/perrons glanzender
     const wet = this.weather.wet; for (const k of ['paving', 'asphalt', 'concrete']) { const m = mat(k); m.roughness = 1 - wet * 0.55; }
+    for (const k of ['paving', 'asphalt', 'concrete']) applySurfaceFx(mat(k), { puddle: true }); applySurfaceFx(this.world.terrainMat, { puddle: true }); updateSurfaceFx(this.weather); // 7.x: plassen + sneeuwophoping
     this.flashLight.intensity = this.weather.flash * 3;
     // koplamp van de focus-trein
     const ft = this.focusTrain(); const v = ft && this.views.get(ft.id);

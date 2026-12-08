@@ -2333,6 +2333,1474 @@
      "origin": "Frankfurt (Main) Hbf"
     }
    ]
+  },
+  {
+   "id": "gotthard",
+   "name": "Gotthard-Bergstrecke: Arth-Goldau – Erstfeld – Göschenen – Airolo – Bellinzona",
+   "line": "Gotthardbahn (Bergstrecke)",
+   "country": "CH",
+   "classes": [
+    "standard_gauge",
+    "unknown"
+   ],
+   "via": [
+    "Arth-Goldau",
+    "Flüelen",
+    "Erstfeld",
+    "Göschenen",
+    "Airolo",
+    "Faido",
+    "Biasca",
+    "Bellinzona"
+   ],
+   "majors": [
+    "Arth-Goldau",
+    "Erstfeld",
+    "Göschenen",
+    "Airolo",
+    "Bellinzona"
+   ],
+   "vmax": 125,
+   "sections": [],
+   "electrification": "15 kV 16,7 Hz",
+   "protection": "ZUB / ETCS",
+   "defaultTrain": "sbb_re460",
+   "maxGrade": 0.027,
+   "minSpacing": 1500,
+   "elevSmooth": 6,
+   "maxTurnDeg": 75,
+   "landmarks": [
+    {
+     "name": "Gotthard-Scheiteltunnel",
+     "lat": 46.6005,
+     "lon": 8.5904,
+     "kind": "tunnel"
+    },
+    {
+     "name": "Kirche Wassen (Kehrtunnels)",
+     "lat": 46.7072,
+     "lon": 8.5996,
+     "kind": "tunnel"
+    }
+   ],
+   "lines": [
+    {
+     "id": "IR",
+     "product": "IR",
+     "label": "IR 26 Gotthard",
+     "trains": [
+      "sbb_re460"
+     ],
+     "every": 60,
+     "first": "05:40",
+     "last": "21:40",
+     "stops": "major",
+     "num": 2601,
+     "dwell": 60
+    },
+    {
+     "id": "RE",
+     "product": "RE",
+     "label": "Treno Gottardo",
+     "trains": [
+      "sbb_re460"
+     ],
+     "every": 120,
+     "first": "05:40",
+     "last": "21:40",
+     "stops": "all",
+     "num": 4001,
+     "dwell": 40
+    },
+    {
+     "id": "GZ",
+     "product": "GZ",
+     "label": "Güterzug",
+     "trains": [
+      "br193"
+     ],
+     "every": 120,
+     "first": "05:40",
+     "last": "21:40",
+     "stops": [
+      "Arth-Goldau",
+      "Bellinzona"
+     ],
+     "num": 43601,
+     "dwell": 60,
+     "freight": true
+    }
+   ],
+   "v7": true
+  },
+  {
+   "id": "bernina",
+   "name": "Berninabahn: St. Moritz – Pontresina – Alp Grüm – Poschiavo – Campocologno",
+   "line": "RhB 950 · UNESCO-werelderfgoed",
+   "country": "CH",
+   "classes": null,
+   "narrow": true,
+   "via": [
+    "St. Moritz",
+    "Pontresina",
+    "Alp Grüm",
+    "Poschiavo",
+    "Campocologno"
+   ],
+   "majors": [
+    "St. Moritz",
+    "Pontresina",
+    "Alp Grüm",
+    "Poschiavo"
+   ],
+   "vmax": 60,
+   "sections": [],
+   "electrification": "1 kV DC",
+   "protection": "ZSI 127",
+   "defaultTrain": "rhb_allegra",
+   "maxGrade": 0.07,
+   "minSpacing": 1000,
+   "elevSmooth": 5,
+   "maxTurnDeg": 85,
+   "lines": [
+    {
+     "id": "R",
+     "product": "R",
+     "label": "Regio Bernina",
+     "trains": [
+      "rhb_allegra"
+     ],
+     "every": 60,
+     "first": "05:40",
+     "last": "21:40",
+     "stops": "all",
+     "num": 1601,
+     "dwell": 40
+    },
+    {
+     "id": "BEX",
+     "product": "BEX",
+     "label": "Bernina Express",
+     "trains": [
+      "rhb_glacier"
+     ],
+     "every": 240,
+     "first": "08:15",
+     "last": "16:15",
+     "stops": [
+      "St. Moritz",
+      "Alp Grüm",
+      "Poschiavo"
+     ],
+     "num": 951,
+     "dwell": 60
+    }
+   ],
+   "v7": true
+  },
+  {
+   "id": "semmering",
+   "name": "Semmeringbahn: Wien Meidling – Wiener Neustadt – Gloggnitz – Semmering – Mürzzuschlag",
+   "line": "Südbahn · UNESCO-werelderfgoed",
+   "country": "AT",
+   "classes": [
+    "standard_gauge",
+    "unknown"
+   ],
+   "via": [
+    "Wien Meidling",
+    "Mödling",
+    {
+     "n": "Baden",
+     "cc": "AT"
+    },
+    "Wiener Neustadt Hauptbahnhof",
+    "Gloggnitz",
+    "Payerbach-Reichenau",
+    "Semmering",
+    "Mürzzuschlag"
+   ],
+   "majors": [
+    "Wien Meidling",
+    "Wiener Neustadt Hauptbahnhof",
+    "Gloggnitz",
+    "Semmering",
+    "Mürzzuschlag"
+   ],
+   "vmax": 140,
+   "sections": [
+    {
+     "from": "Gloggnitz",
+     "to": "Mürzzuschlag",
+     "kmh": 70
+    }
+   ],
+   "electrification": "15 kV 16,7 Hz",
+   "protection": "PZB",
+   "defaultTrain": "obb_railjet",
+   "maxGrade": 0.028,
+   "minSpacing": 1500,
+   "elevSmooth": 6,
+   "maxTurnDeg": 75,
+   "lines": [
+    {
+     "id": "RJ",
+     "product": "RJ",
+     "label": "Railjet Wien – Graz",
+     "trains": [
+      "obb_railjet"
+     ],
+     "every": 60,
+     "first": "05:40",
+     "last": "21:40",
+     "stops": "major",
+     "num": 551,
+     "dwell": 60
+    },
+    {
+     "id": "REX",
+     "product": "REX",
+     "label": "REX",
+     "trains": [
+      "obb_cityjet"
+     ],
+     "every": 60,
+     "first": "05:40",
+     "last": "21:40",
+     "stops": "all",
+     "num": 2101,
+     "dwell": 40
+    }
+   ],
+   "v7": true
+  },
+  {
+   "id": "arlberg",
+   "name": "Arlbergbahn: Innsbruck – Landeck-Zams – St. Anton – Bludenz – Feldkirch",
+   "line": "Arlbergbahn",
+   "country": "AT",
+   "classes": [
+    "standard_gauge",
+    "unknown"
+   ],
+   "via": [
+    "Innsbruck Hauptbahnhof",
+    "Ötztal",
+    "Imst-Pitztal",
+    "Landeck-Zams",
+    "St. Anton am Arlberg",
+    "Langen am Arlberg",
+    "Bludenz",
+    "Feldkirch"
+   ],
+   "majors": [
+    "Innsbruck Hauptbahnhof",
+    "Landeck-Zams",
+    "St. Anton am Arlberg",
+    "Bludenz",
+    "Feldkirch"
+   ],
+   "vmax": 140,
+   "sections": [
+    {
+     "from": "Landeck-Zams",
+     "to": "Bludenz",
+     "kmh": 90
+    }
+   ],
+   "electrification": "15 kV 16,7 Hz",
+   "protection": "PZB",
+   "defaultTrain": "obb_railjet",
+   "maxGrade": 0.031,
+   "minSpacing": 1500,
+   "elevSmooth": 6,
+   "maxTurnDeg": 75,
+   "lines": [
+    {
+     "id": "RJ",
+     "product": "RJ",
+     "label": "Railjet Wien – Zürich",
+     "trains": [
+      "obb_railjet"
+     ],
+     "every": 120,
+     "first": "05:40",
+     "last": "21:40",
+     "stops": "major",
+     "num": 161,
+     "dwell": 60
+    },
+    {
+     "id": "REX",
+     "product": "REX",
+     "label": "REX",
+     "trains": [
+      "obb_talent"
+     ],
+     "every": 120,
+     "first": "05:40",
+     "last": "21:40",
+     "stops": "all",
+     "num": 5501,
+     "dwell": 40
+    }
+   ],
+   "v7": true
+  },
+  {
+   "id": "tauern",
+   "name": "Tauernbahn: Schwarzach-St. Veit – Bad Gastein – Mallnitz – Spittal – Villach",
+   "line": "Tauernbahn",
+   "country": "AT",
+   "classes": [
+    "standard_gauge",
+    "unknown"
+   ],
+   "via": [
+    "Schwarzach-St. Veit",
+    "Bad Hofgastein",
+    "Bad Gastein",
+    "Mallnitz-Obervellach",
+    "Spittal-Millstättersee",
+    "Villach Hauptbahnhof"
+   ],
+   "majors": [
+    "Schwarzach-St. Veit",
+    "Bad Gastein",
+    "Mallnitz-Obervellach",
+    "Spittal-Millstättersee",
+    "Villach Hauptbahnhof"
+   ],
+   "vmax": 140,
+   "sections": [],
+   "electrification": "15 kV 16,7 Hz",
+   "protection": "PZB",
+   "defaultTrain": "obb_railjet",
+   "maxGrade": 0.027,
+   "minSpacing": 1500,
+   "elevSmooth": 6,
+   "maxTurnDeg": 75,
+   "lines": [
+    {
+     "id": "RJ",
+     "product": "RJ",
+     "label": "Railjet Salzburg – Klagenfurt",
+     "trains": [
+      "obb_railjet"
+     ],
+     "every": 120,
+     "first": "05:40",
+     "last": "21:40",
+     "stops": "major",
+     "num": 591,
+     "dwell": 60
+    },
+    {
+     "id": "R",
+     "product": "R",
+     "label": "Regionalzug",
+     "trains": [
+      "obb_talent",
+      "obb_cityjet"
+     ],
+     "every": 120,
+     "first": "05:40",
+     "last": "21:40",
+     "stops": "all",
+     "num": 4501,
+     "dwell": 40
+    }
+   ],
+   "v7": true
+  },
+  {
+   "id": "stuttgart-ulm",
+   "name": "Filstalbahn / Geislinger Steige: Stuttgart – Plochingen – Göppingen – Geislingen – Ulm",
+   "line": "KBS 750 · Strecke 4700",
+   "country": "DE",
+   "classes": [
+    "standard_gauge",
+    "unknown"
+   ],
+   "via": [
+    "Stuttgart Hauptbahnhof",
+    "Esslingen (Neckar)",
+    "Plochingen",
+    "Göppingen",
+    "Geislingen (Steige)",
+    "Ulm Hauptbahnhof"
+   ],
+   "majors": [
+    "Stuttgart Hauptbahnhof",
+    "Plochingen",
+    "Göppingen",
+    "Geislingen (Steige)",
+    "Ulm Hauptbahnhof"
+   ],
+   "vmax": 160,
+   "sections": [],
+   "electrification": "15 kV 16,7 Hz",
+   "protection": "PZB / LZB",
+   "defaultTrain": "flirt",
+   "maxGrade": 0.023,
+   "minSpacing": 1500,
+   "lines": [
+    {
+     "id": "IRE",
+     "product": "IRE",
+     "label": "IRE 200",
+     "trains": [
+      "flirt",
+      "mireo"
+     ],
+     "every": 60,
+     "first": "05:40",
+     "last": "21:40",
+     "stops": "major",
+     "num": 4201,
+     "dwell": 60
+    },
+    {
+     "id": "RB",
+     "product": "RB",
+     "label": "MEX 16",
+     "trains": [
+      "flirt"
+     ],
+     "every": 60,
+     "first": "05:40",
+     "last": "21:40",
+     "stops": "all",
+     "num": 19301,
+     "dwell": 40
+    },
+    {
+     "id": "ICE",
+     "product": "ICE",
+     "label": "ICE",
+     "trains": [
+      "ice4",
+      "ice3"
+     ],
+     "every": 60,
+     "first": "05:40",
+     "last": "21:40",
+     "stops": [
+      "Stuttgart Hauptbahnhof",
+      "Ulm Hauptbahnhof"
+     ],
+     "num": 591,
+     "dwell": 60
+    }
+   ],
+   "v7": true
+  },
+  {
+   "id": "koeln-mainz",
+   "name": "Linke Rheinstrecke: Köln – Remagen – Koblenz – Boppard – Bingen – Mainz",
+   "line": "KBS 470/471 · Strecke 2630",
+   "country": "DE",
+   "classes": [
+    "standard_gauge",
+    "unknown"
+   ],
+   "via": [
+    "Köln Hauptbahnhof",
+    "Remagen",
+    "Andernach",
+    "Koblenz Hbf",
+    "Boppard Hbf",
+    "Gau-Algesheim",
+    "Mainz Hauptbahnhof"
+   ],
+   "majors": [
+    "Köln Hauptbahnhof",
+    "Remagen",
+    "Koblenz Hbf",
+    "Boppard Hbf",
+    "Bingen (Rhein) Hauptbahnhof",
+    "Mainz Hauptbahnhof"
+   ],
+   "vmax": 160,
+   "sections": [],
+   "electrification": "15 kV 16,7 Hz",
+   "protection": "PZB / LZB",
+   "defaultTrain": "ic101",
+   "maxGrade": 0.012,
+   "minSpacing": 1500,
+   "landmarks": [
+    {
+     "name": "Loreley",
+     "lat": 50.1405,
+     "lon": 7.7299,
+     "kind": "view"
+    }
+   ],
+   "lines": [
+    {
+     "id": "IC",
+     "product": "IC",
+     "label": "IC Rheintal",
+     "trains": [
+      "ic101",
+      "ic2"
+     ],
+     "every": 60,
+     "first": "05:40",
+     "last": "21:40",
+     "stops": "major",
+     "num": 2001,
+     "dwell": 60
+    },
+    {
+     "id": "RE",
+     "product": "RE",
+     "label": "RE 5",
+     "trains": [
+      "flirt"
+     ],
+     "every": 60,
+     "first": "05:40",
+     "last": "21:40",
+     "stops": "all",
+     "num": 10501,
+     "dwell": 40
+    },
+    {
+     "id": "GZ",
+     "product": "GZ",
+     "label": "Güterzug",
+     "trains": [
+      "br185",
+      "br187"
+     ],
+     "every": 60,
+     "first": "05:40",
+     "last": "21:40",
+     "stops": [
+      "Köln Hauptbahnhof",
+      "Mainz Hauptbahnhof"
+     ],
+     "num": 46001,
+     "dwell": 60,
+     "freight": true
+    }
+   ],
+   "v7": true
+  },
+  {
+   "id": "mosel",
+   "name": "Moselstrecke: Koblenz – Cochem – Bullay – Wittlich – Trier",
+   "line": "KBS 690 · Strecke 3010",
+   "country": "DE",
+   "classes": [
+    "standard_gauge",
+    "unknown"
+   ],
+   "via": [
+    "Koblenz Hbf",
+    "Treis-Karden",
+    "Cochem (Mosel)",
+    "Bullay (DB)",
+    "Wittlich Hauptbahnhof",
+    "Trier Hbf"
+   ],
+   "majors": [
+    "Koblenz Hbf",
+    "Cochem (Mosel)",
+    "Bullay (DB)",
+    "Wittlich Hauptbahnhof",
+    "Trier Hbf"
+   ],
+   "vmax": 160,
+   "sections": [],
+   "electrification": "15 kV 16,7 Hz",
+   "protection": "PZB",
+   "defaultTrain": "flirt",
+   "maxGrade": 0.012,
+   "minSpacing": 1500,
+   "landmarks": [
+    {
+     "name": "Kaiser-Wilhelm-Tunnel",
+     "lat": 50.1534,
+     "lon": 7.1592,
+     "kind": "tunnel"
+    }
+   ],
+   "lines": [
+    {
+     "id": "RE",
+     "product": "RE",
+     "label": "RE 1",
+     "trains": [
+      "flirt"
+     ],
+     "every": 60,
+     "first": "05:40",
+     "last": "21:40",
+     "stops": "major",
+     "num": 4101,
+     "dwell": 60
+    },
+    {
+     "id": "RB",
+     "product": "RB",
+     "label": "RB 81",
+     "trains": [
+      "talent2"
+     ],
+     "every": 60,
+     "first": "05:40",
+     "last": "21:40",
+     "stops": "all",
+     "num": 12801,
+     "dwell": 40
+    }
+   ],
+   "v7": true
+  },
+  {
+   "id": "schwarzwald",
+   "name": "Schwarzwaldbahn: Offenburg – Hausach – Triberg – St. Georgen – Villingen – Singen – Konstanz",
+   "line": "KBS 720 · Strecke 4250",
+   "country": "DE",
+   "classes": [
+    "standard_gauge",
+    "unknown"
+   ],
+   "via": [
+    "Offenburg",
+    "Hausach",
+    "Hornberg",
+    "Triberg",
+    "St. Georgen(Schwarzw)",
+    "Villingen (Schwarzwald)",
+    "Donaueschingen",
+    "Singen (Hohentwiel)",
+    "Konstanz"
+   ],
+   "majors": [
+    "Offenburg",
+    "Hausach",
+    "Triberg",
+    "Villingen (Schwarzwald)",
+    "Singen (Hohentwiel)",
+    "Konstanz"
+   ],
+   "vmax": 120,
+   "sections": [],
+   "electrification": "15 kV 16,7 Hz",
+   "protection": "PZB",
+   "defaultTrain": "ic2",
+   "maxGrade": 0.02,
+   "minSpacing": 1500,
+   "elevSmooth": 6,
+   "maxTurnDeg": 75,
+   "lines": [
+    {
+     "id": "RE",
+     "product": "RE",
+     "label": "RE 2 Schwarzwaldbahn",
+     "trains": [
+      "ic2",
+      "kiss"
+     ],
+     "every": 60,
+     "first": "05:40",
+     "last": "21:40",
+     "stops": "major",
+     "num": 4701,
+     "dwell": 60
+    },
+    {
+     "id": "RB",
+     "product": "RB",
+     "label": "Ringzug",
+     "trains": [
+      "flirt"
+     ],
+     "every": 120,
+     "first": "05:40",
+     "last": "21:40",
+     "stops": "all",
+     "num": 88201,
+     "dwell": 40
+    }
+   ],
+   "v7": true
+  },
+  {
+   "id": "amsterdam-arnhem",
+   "name": "Rhijnspoorweg: Amsterdam Centraal – Utrecht Centraal – Ede-Wageningen – Arnhem Centraal",
+   "line": "Rhijnspoorweg",
+   "country": "NL",
+   "classes": [
+    "standard_gauge",
+    "unknown"
+   ],
+   "via": [
+    "Amsterdam Centraal",
+    "Utrecht Centraal",
+    "Driebergen-Zeist",
+    "Ede-Wageningen",
+    "Arnhem Centraal"
+   ],
+   "majors": [
+    "Amsterdam Centraal",
+    "Utrecht Centraal",
+    "Driebergen-Zeist",
+    "Ede-Wageningen",
+    "Arnhem Centraal"
+   ],
+   "vmax": 140,
+   "sections": [],
+   "electrification": "1,5 kV DC",
+   "protection": "ATB-EG",
+   "defaultTrain": "ns_virm",
+   "maxGrade": 0.01,
+   "minSpacing": 1500,
+   "lines": [
+    {
+     "id": "IC",
+     "product": "IC",
+     "label": "Intercity",
+     "trains": [
+      "ns_virm",
+      "ns_icng",
+      "ns_icm"
+     ],
+     "every": 15,
+     "first": "05:40",
+     "last": "21:40",
+     "stops": "major",
+     "num": 3001,
+     "dwell": 60
+    },
+    {
+     "id": "SPR",
+     "product": "SPR",
+     "label": "Sprinter",
+     "trains": [
+      "ns_sng",
+      "ns_slt"
+     ],
+     "every": 30,
+     "first": "05:40",
+     "last": "21:40",
+     "stops": "all",
+     "num": 7501,
+     "dwell": 40
+    },
+    {
+     "id": "ICE",
+     "product": "ICE",
+     "label": "ICE International",
+     "trains": [
+      "ice406"
+     ],
+     "every": 120,
+     "first": "05:40",
+     "last": "21:40",
+     "stops": [
+      "Amsterdam Centraal",
+      "Utrecht Centraal",
+      "Arnhem Centraal"
+     ],
+     "num": 121,
+     "dwell": 60
+    }
+   ],
+   "v7": true
+  },
+  {
+   "id": "zwolle-groningen",
+   "name": "Zwolle – Meppel – Assen – Groningen",
+   "line": "Staatslijn C",
+   "country": "NL",
+   "classes": [
+    "standard_gauge",
+    "unknown"
+   ],
+   "via": [
+    "Zwolle",
+    "Meppel",
+    "Hoogeveen",
+    "Beilen",
+    "Assen",
+    "Groningen"
+   ],
+   "majors": [
+    "Zwolle",
+    "Meppel",
+    "Hoogeveen",
+    "Assen",
+    "Groningen"
+   ],
+   "vmax": 140,
+   "sections": [],
+   "electrification": "1,5 kV DC",
+   "protection": "ATB-EG",
+   "defaultTrain": "ns_icng",
+   "maxGrade": 0.01,
+   "minSpacing": 1500,
+   "lines": [
+    {
+     "id": "IC",
+     "product": "IC",
+     "label": "Intercity",
+     "trains": [
+      "ns_icng",
+      "ns_virm"
+     ],
+     "every": 30,
+     "first": "05:40",
+     "last": "21:40",
+     "stops": "major",
+     "num": 500,
+     "dwell": 60
+    },
+    {
+     "id": "SPR",
+     "product": "SPR",
+     "label": "Sprinter",
+     "trains": [
+      "ns_sng"
+     ],
+     "every": 60,
+     "first": "05:40",
+     "last": "21:40",
+     "stops": "all",
+     "num": 8601,
+     "dwell": 40
+    }
+   ],
+   "v7": true
+  },
+  {
+   "id": "namur-mons",
+   "name": "Sambre-Maas-as: Liège-Guillemins – Huy – Namur – Charleroi – Mons",
+   "line": "Lijn 125 / 130 / 118",
+   "country": "BE",
+   "classes": [
+    "standard_gauge",
+    "unknown"
+   ],
+   "via": [
+    "Liège-Guillemins",
+    "Huy",
+    "Andenne",
+    "Namur",
+    "Tamines",
+    "Charleroi-Central",
+    "Mons"
+   ],
+   "majors": [
+    "Liège-Guillemins",
+    "Huy",
+    "Namur",
+    "Charleroi-Central",
+    "Mons"
+   ],
+   "vmax": 140,
+   "sections": [],
+   "electrification": "3 kV DC",
+   "protection": "TBL1+ / ETCS",
+   "defaultTrain": "nmbs_am08",
+   "maxGrade": 0.015,
+   "minSpacing": 1500,
+   "lines": [
+    {
+     "id": "IC",
+     "product": "IC",
+     "label": "IC 25 / IC 01",
+     "trains": [
+      "nmbs_am08",
+      "nmbs_m6"
+     ],
+     "every": 60,
+     "first": "05:40",
+     "last": "21:40",
+     "stops": "major",
+     "num": 2501,
+     "dwell": 60
+    },
+    {
+     "id": "L",
+     "product": "L",
+     "label": "L",
+     "trains": [
+      "nmbs_am96",
+      "nmbs_am80"
+     ],
+     "every": 60,
+     "first": "05:40",
+     "last": "21:40",
+     "stops": "all",
+     "num": 5801,
+     "dwell": 40
+    },
+    {
+     "id": "GZ",
+     "product": "GZ",
+     "label": "Lineas",
+     "trains": [
+      "lineas_hle13"
+     ],
+     "every": 180,
+     "first": "05:40",
+     "last": "21:40",
+     "stops": [
+      "Liège-Guillemins",
+      "Mons"
+     ],
+     "num": 44001,
+     "dwell": 60,
+     "freight": true
+    }
+   ],
+   "v7": true
+  },
+  {
+   "id": "hamburg-berlin",
+   "name": "Hamburg – Ludwigslust – Wittenberge – Berlin-Spandau – Berlin Hbf",
+   "line": "KBS 200 · Strecke 6100",
+   "country": "DE",
+   "classes": [
+    "standard_gauge",
+    "unknown"
+   ],
+   "via": [
+    "Hamburg Hauptbahnhof",
+    "Büchen",
+    "Hagenow Land",
+    "Ludwigslust",
+    "Wittenberge",
+    "Berlin-Spandau",
+    "Berlin Hauptbahnhof"
+   ],
+   "majors": [
+    "Hamburg Hauptbahnhof",
+    "Ludwigslust",
+    "Wittenberge",
+    "Berlin-Spandau",
+    "Berlin Hauptbahnhof"
+   ],
+   "vmax": 230,
+   "sections": [],
+   "electrification": "15 kV 16,7 Hz",
+   "protection": "PZB / LZB",
+   "defaultTrain": "ice4",
+   "maxGrade": 0.01,
+   "minSpacing": 3000,
+   "lines": [
+    {
+     "id": "ICE",
+     "product": "ICE",
+     "label": "ICE Hamburg – Berlin",
+     "trains": [
+      "ice4",
+      "ice1",
+      "ice3"
+     ],
+     "every": 30,
+     "first": "05:40",
+     "last": "21:40",
+     "stops": "major",
+     "num": 1001,
+     "dwell": 60
+    },
+    {
+     "id": "RE",
+     "product": "RE",
+     "label": "RE",
+     "trains": [
+      "kiss",
+      "talent2"
+     ],
+     "every": 120,
+     "first": "05:40",
+     "last": "21:40",
+     "stops": "all",
+     "num": 2701,
+     "dwell": 40
+    },
+    {
+     "id": "GZ",
+     "product": "GZ",
+     "label": "Güterzug",
+     "trains": [
+      "br185",
+      "br193"
+     ],
+     "every": 60,
+     "first": "05:40",
+     "last": "21:40",
+     "stops": [
+      "Hamburg Hauptbahnhof",
+      "Berlin-Spandau"
+     ],
+     "num": 41001,
+     "dwell": 60,
+     "freight": true
+    }
+   ],
+   "v7": true
+  },
+  {
+   "id": "selestat-saint-louis",
+   "name": "Elzas: Sélestat – Colmar – Mulhouse – Saint-Louis",
+   "line": "Ligne Strasbourg – Bâle",
+   "country": "FR",
+   "classes": [
+    "standard_gauge",
+    "unknown"
+   ],
+   "via": [
+    "Sélestat",
+    "Colmar",
+    "Mulhouse-Ville",
+    "Saint-Louis (Haut-Rhin)"
+   ],
+   "majors": [
+    "Sélestat",
+    "Colmar",
+    "Mulhouse-Ville",
+    "Saint-Louis (Haut-Rhin)"
+   ],
+   "vmax": 160,
+   "sections": [],
+   "electrification": "25 kV 50 Hz",
+   "protection": "KVB",
+   "defaultTrain": "sncf_bb26000",
+   "maxGrade": 0.01,
+   "minSpacing": 1500,
+   "lines": [
+    {
+     "id": "TER",
+     "product": "TER",
+     "label": "TER 200",
+     "trains": [
+      "sncf_bb26000"
+     ],
+     "every": 60,
+     "first": "05:40",
+     "last": "21:40",
+     "stops": "major",
+     "num": 96001,
+     "dwell": 60
+    },
+    {
+     "id": "TGV",
+     "product": "TGV",
+     "label": "TGV Lyria / TGV",
+     "trains": [
+      "tgv_duplex"
+     ],
+     "every": 120,
+     "first": "05:40",
+     "last": "21:40",
+     "stops": [
+      "Colmar",
+      "Mulhouse-Ville"
+     ],
+     "num": 9201,
+     "dwell": 60
+    }
+   ],
+   "v7": true
+  },
+  {
+   "id": "kystbanen",
+   "name": "Kystbanen: København H – Hellerup – Klampenborg – Humlebæk – Helsingør",
+   "line": "Kystbanen",
+   "country": "DK",
+   "classes": [
+    "standard_gauge",
+    "unknown"
+   ],
+   "via": [
+    "Københavns Hovedbanegård",
+    "Østerport",
+    "Klampenborg",
+    "Rungsted Kyst",
+    "Helsingør"
+   ],
+   "majors": [
+    "Københavns Hovedbanegård",
+    "Østerport",
+    "Helsingør"
+   ],
+   "rename": {
+    "Københavns Hovedbanegård": "København H"
+   },
+   "vmax": 120,
+   "sections": [],
+   "electrification": "25 kV 50 Hz",
+   "protection": "ATC / ETCS",
+   "defaultTrain": "dsb_ir4",
+   "maxGrade": 0.01,
+   "minSpacing": 1200,
+   "lines": [
+    {
+     "id": "RE",
+     "product": "RE",
+     "label": "Øresundstog",
+     "trains": [
+      "dsb_ir4"
+     ],
+     "every": 20,
+     "first": "05:40",
+     "last": "21:40",
+     "stops": "all",
+     "num": 1001,
+     "dwell": 40
+    }
+   ],
+   "v7": true
+  },
+  {
+   "id": "zuerich-chur",
+   "name": "Zürich HB – Thalwil – Ziegelbrücke – Sargans – Landquart – Chur",
+   "line": "Linksufrige / Walenseestrecke",
+   "country": "CH",
+   "classes": [
+    "standard_gauge",
+    "unknown"
+   ],
+   "via": [
+    "Zürich Hauptbahnhof",
+    "Thalwil",
+    "Pfäffikon SZ",
+    "Ziegelbrücke",
+    "Walenstadt",
+    "Sargans",
+    "Landquart",
+    "Chur"
+   ],
+   "majors": [
+    "Zürich Hauptbahnhof",
+    "Thalwil",
+    "Ziegelbrücke",
+    "Sargans",
+    "Landquart",
+    "Chur"
+   ],
+   "rename": {
+    "Zürich Hauptbahnhof": "Zürich HB"
+   },
+   "vmax": 160,
+   "sections": [],
+   "electrification": "15 kV 16,7 Hz",
+   "protection": "ZUB / ETCS",
+   "defaultTrain": "sbb_re460",
+   "maxGrade": 0.015,
+   "minSpacing": 1500,
+   "lines": [
+    {
+     "id": "IC",
+     "product": "IC",
+     "label": "IC 3",
+     "trains": [
+      "sbb_re460"
+     ],
+     "every": 60,
+     "first": "05:40",
+     "last": "21:40",
+     "stops": "major",
+     "num": 551,
+     "dwell": 60
+    },
+    {
+     "id": "RE",
+     "product": "RE",
+     "label": "RE",
+     "trains": [
+      "sbb_re460"
+     ],
+     "every": 60,
+     "first": "05:40",
+     "last": "21:40",
+     "stops": "all",
+     "num": 3601,
+     "dwell": 40
+    },
+    {
+     "id": "RJ",
+     "product": "RJ",
+     "label": "Railjet Zürich – Wien",
+     "trains": [
+      "obb_railjet"
+     ],
+     "every": 120,
+     "first": "05:40",
+     "last": "21:40",
+     "stops": [
+      "Zürich Hauptbahnhof",
+      "Sargans"
+     ],
+     "num": 161,
+     "dwell": 60
+    }
+   ],
+   "v7": true
+  },
+  {
+   "id": "fredericia-aarhus",
+   "name": "Fredericia – Vejle – Horsens – Skanderborg – Aarhus H",
+   "line": "Den østjyske længdebane",
+   "country": "DK",
+   "classes": [
+    "standard_gauge",
+    "unknown"
+   ],
+   "via": [
+    "Fredericia",
+    "Vejle",
+    "Horsens",
+    "Skanderborg",
+    "Aarhus H"
+   ],
+   "majors": [
+    "Fredericia",
+    "Vejle",
+    "Horsens",
+    "Aarhus H"
+   ],
+   "vmax": 180,
+   "sections": [],
+   "electrification": "25 kV 50 Hz",
+   "protection": "ATC / ETCS",
+   "defaultTrain": "dsb_ic3",
+   "maxGrade": 0.012,
+   "minSpacing": 2500,
+   "lines": [
+    {
+     "id": "IC",
+     "product": "IC",
+     "label": "InterCity",
+     "trains": [
+      "dsb_ic3",
+      "dsb_vectron"
+     ],
+     "every": 30,
+     "first": "05:40",
+     "last": "21:40",
+     "stops": "major",
+     "num": 101,
+     "dwell": 60
+    },
+    {
+     "id": "RE",
+     "product": "RE",
+     "label": "Regionaltog",
+     "trains": [
+      "dsb_ir4"
+     ],
+     "every": 60,
+     "first": "05:40",
+     "last": "21:40",
+     "stops": "all",
+     "num": 4101,
+     "dwell": 40
+    }
+   ],
+   "v7": true
+  },
+  {
+   "id": "aarhus-aalborg",
+   "name": "Aarhus H – Randers – Hobro – Aalborg",
+   "line": "Den østjyske længdebane",
+   "country": "DK",
+   "classes": [
+    "standard_gauge",
+    "unknown"
+   ],
+   "via": [
+    "Aarhus H",
+    "Randers",
+    "Hobro",
+    "Aalborg"
+   ],
+   "majors": [
+    "Aarhus H",
+    "Randers",
+    "Aalborg"
+   ],
+   "vmax": 180,
+   "sections": [],
+   "electrification": "25 kV 50 Hz",
+   "protection": "ATC / ETCS",
+   "defaultTrain": "dsb_ic3",
+   "maxGrade": 0.012,
+   "minSpacing": 2500,
+   "lines": [
+    {
+     "id": "IC",
+     "product": "IC",
+     "label": "InterCity",
+     "trains": [
+      "dsb_ic3",
+      "dsb_vectron"
+     ],
+     "every": 30,
+     "first": "05:40",
+     "last": "21:40",
+     "stops": "major",
+     "num": 151,
+     "dwell": 60
+    },
+    {
+     "id": "RE",
+     "product": "RE",
+     "label": "Regionaltog",
+     "trains": [
+      "dsb_ir4"
+     ],
+     "every": 60,
+     "first": "05:40",
+     "last": "21:40",
+     "stops": "all",
+     "num": 4151,
+     "dwell": 40
+    }
+   ],
+   "v7": true
+  },
+  {
+   "id": "basel-bern",
+   "name": "Basel SBB – Liestal – Olten – Langenthal – Burgdorf – Bern",
+   "line": "Hauensteinlinie / Stammlinie",
+   "country": "CH",
+   "classes": [
+    "standard_gauge",
+    "unknown"
+   ],
+   "via": [
+    "Basel SBB",
+    "Liestal",
+    "Sissach",
+    "Olten",
+    "Langenthal",
+    "Burgdorf",
+    "Bern"
+   ],
+   "majors": [
+    "Basel SBB",
+    "Liestal",
+    "Olten",
+    "Langenthal",
+    "Burgdorf",
+    "Bern"
+   ],
+   "vmax": 160,
+   "sections": [],
+   "electrification": "15 kV 16,7 Hz",
+   "protection": "ZUB / ETCS",
+   "defaultTrain": "sbb_re460",
+   "maxGrade": 0.021,
+   "minSpacing": 2000,
+   "lines": [
+    {
+     "id": "IC",
+     "product": "IC",
+     "label": "IC 6/61",
+     "trains": [
+      "sbb_re460"
+     ],
+     "every": 30,
+     "first": "05:30",
+     "last": "22:30",
+     "stops": "major",
+     "num": 961,
+     "dwell": 60
+    },
+    {
+     "id": "GZ",
+     "product": "GZ",
+     "label": "Güterzug",
+     "trains": [
+      "br185",
+      "br193"
+     ],
+     "every": 60,
+     "first": "05:20",
+     "last": "21:20",
+     "stops": [
+      "Basel SBB",
+      "Bern"
+     ],
+     "freight": true,
+     "num": 45101,
+     "dwell": 60
+    }
+   ],
+   "v7": true
+  },
+  {
+   "id": "bern-interlaken",
+   "name": "Bern – Münsingen – Thun – Spiez – Interlaken Ost",
+   "line": "Thunerseelinie",
+   "country": "CH",
+   "classes": [
+    "standard_gauge",
+    "unknown"
+   ],
+   "via": [
+    "Bern",
+    "Thun",
+    "Spiez",
+    "Interlaken West",
+    "Interlaken Ost"
+   ],
+   "majors": [
+    "Bern",
+    "Thun",
+    "Spiez",
+    "Interlaken Ost"
+   ],
+   "vmax": 140,
+   "sections": [],
+   "electrification": "15 kV 16,7 Hz",
+   "protection": "ZUB / ETCS",
+   "defaultTrain": "sbb_re460",
+   "maxGrade": 0.015,
+   "minSpacing": 1500,
+   "lines": [
+    {
+     "id": "IC",
+     "product": "IC",
+     "label": "IC 61",
+     "trains": [
+      "sbb_re460"
+     ],
+     "every": 30,
+     "first": "05:45",
+     "last": "22:45",
+     "stops": "major",
+     "num": 1061,
+     "dwell": 60
+    },
+    {
+     "id": "ICE",
+     "product": "ICE",
+     "label": "ICE Berlin – Interlaken",
+     "trains": [
+      "ice4"
+     ],
+     "every": 240,
+     "first": "08:15",
+     "last": "16:15",
+     "stops": [
+      "Bern",
+      "Thun",
+      "Spiez",
+      "Interlaken Ost"
+     ],
+     "num": 271,
+     "dwell": 60
+    }
+   ],
+   "v7": true
   }
  ]
 }

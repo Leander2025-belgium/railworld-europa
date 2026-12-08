@@ -1,0 +1,227 @@
+{
+ "routeId": "zuerich-chur",
+ "note": "Gegenereerde dienstregeling naar het patroon van het werkelijke aanbod (geen officiële dienstregeling).",
+ "lines": [
+  {
+   "id": "IC",
+   "product": "IC",
+   "label": "IC 3",
+   "trains": [
+    "sbb_re460"
+   ],
+   "every": 60,
+   "dwell": 60,
+   "freight": false,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "05:40",
+     "last": "21:40",
+     "stops": [
+      "zurich-hb",
+      "zurich-wiedikon",
+      "zurich-wollishofen",
+      "kilchberg",
+      "thalwil",
+      "oberrieden",
+      "horgen",
+      "au",
+      "wadenswil",
+      "richterswil",
+      "pfaffikon-sz",
+      "lachen-sz",
+      "siebnen-wangen",
+      "reichenburg",
+      "bilten",
+      "ziegelbrucke",
+      "muhlehorn",
+      "unterterzen",
+      "walenstadt",
+      "flums",
+      "mels",
+      "sargans",
+      "bad-ragaz",
+      "landquart",
+      "haldenstein",
+      "chur"
+     ],
+     "origin": "Zürich HB",
+     "dest": "Chur",
+     "num": 551
+    },
+    {
+     "dir": -1,
+     "first": "05:40",
+     "last": "21:40",
+     "stops": [
+      "chur",
+      "haldenstein",
+      "landquart",
+      "bad-ragaz",
+      "sargans",
+      "mels",
+      "flums",
+      "walenstadt",
+      "unterterzen",
+      "muhlehorn",
+      "ziegelbrucke",
+      "bilten",
+      "reichenburg",
+      "siebnen-wangen",
+      "lachen-sz",
+      "pfaffikon-sz",
+      "richterswil",
+      "wadenswil",
+      "au",
+      "horgen",
+      "oberrieden",
+      "thalwil",
+      "kilchberg",
+      "zurich-wollishofen",
+      "zurich-wiedikon",
+      "zurich-hb"
+     ],
+     "origin": "Chur",
+     "dest": "Zürich HB",
+     "num": 552
+    }
+   ]
+  },
+  {
+   "id": "RE",
+   "product": "RE",
+   "label": "RE",
+   "trains": [
+    "sbb_re460"
+   ],
+   "every": 60,
+   "dwell": 40,
+   "freight": false,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "05:40",
+     "last": "21:40",
+     "stops": [
+      "zurich-hb",
+      "zurich-wiedikon",
+      "zurich-wollishofen",
+      "kilchberg",
+      "thalwil",
+      "oberrieden",
+      "horgen",
+      "au",
+      "wadenswil",
+      "richterswil",
+      "bach-sz",
+      "freienbach-sbb",
+      "pfaffikon-sz",
+      "altendorf",
+      "lachen-sz",
+      "siebnen-wangen",
+      "schubelbach-buttikon",
+      "reichenburg",
+      "bilten",
+      "ziegelbrucke",
+      "muhlehorn",
+      "murg",
+      "unterterzen",
+      "walenstadt",
+      "flums",
+      "mels",
+      "sargans",
+      "bad-ragaz",
+      "maienfeld",
+      "landquart",
+      "zizers",
+      "haldenstein",
+      "chur"
+     ],
+     "origin": "Zürich HB",
+     "dest": "Chur",
+     "num": 3601
+    },
+    {
+     "dir": -1,
+     "first": "05:40",
+     "last": "21:40",
+     "stops": [
+      "chur",
+      "haldenstein",
+      "zizers",
+      "landquart",
+      "maienfeld",
+      "bad-ragaz",
+      "sargans",
+      "mels",
+      "flums",
+      "walenstadt",
+      "unterterzen",
+      "murg",
+      "muhlehorn",
+      "ziegelbrucke",
+      "bilten",
+      "reichenburg",
+      "schubelbach-buttikon",
+      "siebnen-wangen",
+      "lachen-sz",
+      "altendorf",
+      "pfaffikon-sz",
+      "freienbach-sbb",
+      "bach-sz",
+      "richterswil",
+      "wadenswil",
+      "au",
+      "horgen",
+      "oberrieden",
+      "thalwil",
+      "kilchberg",
+      "zurich-wollishofen",
+      "zurich-wiedikon",
+      "zurich-hb"
+     ],
+     "origin": "Chur",
+     "dest": "Zürich HB",
+     "num": 3602
+    }
+   ]
+  },
+  {
+   "id": "RJ",
+   "product": "RJ",
+   "label": "Railjet Zürich – Wien",
+   "trains": [
+    "obb_railjet"
+   ],
+   "every": 120,
+   "dwell": 60,
+   "freight": false,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "05:40",
+     "last": "21:40",
+     "stops": [
+      "zurich-hb",
+      "sargans"
+     ],
+     "origin": "Zürich HB",
+     "dest": "Chur",
+     "num": 161
+    },
+    {
+     "dir": -1,
+     "first": "05:40",
+     "last": "21:40",
+     "stops": [
+      "sargans",
+      "zurich-hb"
+     ],
+     "origin": "Chur",
+     "dest": "Zürich HB",
+     "num": 162
+    }
+   ]
+  }
+ ]
+}

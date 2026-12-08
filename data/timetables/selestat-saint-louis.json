@@ -1,0 +1,94 @@
+{
+ "routeId": "selestat-saint-louis",
+ "note": "Gegenereerde dienstregeling naar het patroon van het werkelijke aanbod (geen officiële dienstregeling).",
+ "lines": [
+  {
+   "id": "TER",
+   "product": "TER",
+   "label": "TER 200",
+   "trains": [
+    "sncf_bb26000"
+   ],
+   "every": 60,
+   "dwell": 60,
+   "freight": false,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "05:40",
+     "last": "21:40",
+     "stops": [
+      "selestat",
+      "colmar",
+      "bollwiller",
+      "lutterbach",
+      "mulhouse-musees",
+      "mulhouse-zu-rhein",
+      "mulhouse-ville",
+      "habsheim",
+      "saint-louis-haut-rhin"
+     ],
+     "origin": "Sélestat",
+     "dest": "Saint-Louis (Haut-Rhin)",
+     "num": 96001
+    },
+    {
+     "dir": -1,
+     "first": "05:40",
+     "last": "21:40",
+     "stops": [
+      "saint-louis-haut-rhin",
+      "habsheim",
+      "mulhouse-ville",
+      "mulhouse-zu-rhein",
+      "mulhouse-musees",
+      "lutterbach",
+      "bollwiller",
+      "colmar",
+      "selestat"
+     ],
+     "origin": "Saint-Louis (Haut-Rhin)",
+     "dest": "Sélestat",
+     "num": 96002
+    }
+   ]
+  },
+  {
+   "id": "TGV",
+   "product": "TGV",
+   "label": "TGV Lyria / TGV",
+   "trains": [
+    "tgv_duplex"
+   ],
+   "every": 120,
+   "dwell": 60,
+   "freight": false,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "05:40",
+     "last": "21:40",
+     "stops": [
+      "colmar",
+      "mulhouse-ville"
+     ],
+     "origin": "Sélestat",
+     "dest": "Saint-Louis (Haut-Rhin)",
+     "num": 9201
+    },
+    {
+     "dir": -1,
+     "first": "05:40",
+     "last": "21:40",
+     "stops": [
+      "mulhouse-ville",
+      "colmar"
+     ],
+     "origin": "Saint-Louis (Haut-Rhin)",
+     "dest": "Sélestat",
+     "num": 9202
+    }
+   ]
+  }
+ ]
+}

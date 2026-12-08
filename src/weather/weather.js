@@ -22,13 +22,16 @@ const SEASON_WEATHER = {
 };
 export const SEASON_DAY = { spring: 110, summer: 190, autumn: 285, winter: 15 };
 
+// 7.1: onbekende/korte namen (bv. 'rain') niet meer als NaN-toestand laten doorlopen (gaf zwart beeld)
+const ALIAS = { rain: 'lightRain', regen: 'lightRain', sun: 'clear', thunderstorm: 'thunder', sneeuw: 'snow', mist: 'fog' };
+export const weatherType = (t) => WEATHER_TYPES[t] ? t : WEATHER_TYPES[ALIAS[t]] ? ALIAS[t] : 'clear';
 export class Weather {
   constructor(o = {}) {
-    this.season = o.season || 'summer'; this.type = o.type || 'clear'; this.dynamic = o.dynamic ?? true;
+    this.season = o.season || 'summer'; this.type = weatherType(o.type || 'clear'); this.dynamic = o.dynamic ?? true;
     this.s = { ...WEATHER_TYPES[this.type] }; this.target = { ...this.s }; this.wet = this.s.rain > 0 ? 0.6 : 0; this.snowCover = o.season === 'winter' && this.s.snow ? 0.6 : (o.season === 'winter' ? 0.15 : 0);
     this.next = 600 + Math.random() * 900; this.rng = mulberry(o.seed || 3); this.flash = 0; this.flashT = 4; this.listeners = [];
   }
-  set(type, instant) { this.type = type; this.target = { ...WEATHER_TYPES[type] }; if (instant) this.s = { ...this.target }; this.emit(); }
+  set(type, instant) { type = weatherType(type); this.type = type; this.target = { ...WEATHER_TYPES[type] }; if (instant) this.s = { ...this.target }; this.emit(); }
   on(f) { this.listeners.push(f); } emit() { for (const f of this.listeners) f(this); }
   pickNext() { const w = SEASON_WEATHER[this.season]; const tot = Object.values(w).reduce((a, b) => a + b, 0); let r = this.rng() * tot; for (const [k, v] of Object.entries(w)) { r -= v; if (r <= 0) return k; } return 'cloudy'; }
   update(dt) {

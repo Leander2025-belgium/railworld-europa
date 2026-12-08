@@ -1,0 +1,1 @@
+{"shops":["Bäckerei"],"res":[{"name":"Bäckerei","floorAtDoor":-3.2,"inside":true,"distCounter":0.12397725719358024,"moved":58,"prompt":"[E] Winkel Bäckerei"}],"errors":[],"ok":true}

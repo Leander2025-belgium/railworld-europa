@@ -1,6 +1,7 @@
 // Echte omgeving uit OpenStreetMap (via Overture Maps, ODbL): gebouwvoetafdrukken met regionale gevel-/dakstijl,
 // wegen als linten op het terrein, waterlopen/vlakken met wateroppervlak, en een scherpe landgebruiktextuur per chunk.
 // Hoogtes, dakvormen en gevelmaterialen zijn – waar OSM ze niet geeft – afgeleid (gemarkeerd in LIMITATIONS.md).
+import { applySurfaceFx } from '../weather/surfaceFx.js';
 import * as THREE from 'three';
 import { mulberry, clamp } from '../core/util.js';
 import { getSet } from '../rendering/textures.js';
@@ -135,7 +136,7 @@ export function landMaterial(baseMat, lt) {
         diffuseColor.rgb = mix(diffuseColor.rgb, res, w);
       }`);
   };
-  m.customProgramCacheKey = () => 'terrainLC'; m.userData.lt = lt; return m;
+  m.customProgramCacheKey = () => 'terrainLC'; m.userData.lt = lt; applySurfaceFx(m, { puddle: true }); return m;
 }
 // ---------------------------------------------------------------- per-chunk index (gebouwen/wegen/water die bij deze chunk horen)
 function tilesFor(W, ch) {
