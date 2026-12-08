@@ -83,7 +83,7 @@ test('8.0 winkels: type uit naam, openingsuren, aankoop met spelgeld, gesloten w
   let n = 0; while (S.buy('books', 'DE', 0, 10).ok) n++; assert.equal(S.buy('books', 'DE', 0, 10).why, 'funds'); assert.ok(n >= 1);
 });
 
-test('8.0 Grand Station: kopse hal + galerij (Antwerpen, Frankfurt, Oostende) - roltrap op en af, lift, winkels, geen val in de vide', async () => {
+test('8.0 Grand Station: kopse hal + galerij (Antwerpen, Frankfurt, Oostende, Luik) - roltrap op en af, lift, winkels, geen val in de vide', async () => {
   const THREE = await import('three'); const { buildConcourse, CONCOURSE } = await import('../src/stations/concourse.js'); const { Vertical } = await import('../src/stations/vertical.js');
   const { StationView } = await import('../src/stations/stations.js'); const { Player } = await import('../src/passengers/player.js'); const { Batch } = await import('../src/rendering/geo.js');
   for (const id of Object.keys(CONCOURSE)) {

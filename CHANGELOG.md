@@ -1,5 +1,31 @@
 # Changelog
 
+## 8.0.0 – Immersive Reality
+### P0 – stabiliteit
+* **Geometrie:** 180°-haarspelden aan kopstations verwijderd (`Route._dropHairpins`, o.a. Blankenberge, München Hbf, Stuttgart Hbf, Helsingør, St. Moritz, Lille, Troisvierges, Köln). Nieuw meetscript `tools/geomcheck.mjs` (elk 10 m: hoogtesprong, hellingsverandering, koerswijziging, verkantingsverandering, minimale straal).
+* **Externe camera's** (volg, zij, drone): gedempte koers-only-baan, geen rol of schokken bij 30/60 fps of wisselende frametijd.
+* **Invoer:** alle toetsen worden losgelaten bij focusverlies, tabwissel of geannuleerde aanraking (`Input.releaseAll`). Pijltjestoetsen ongewijzigd.
+* **Prestaties:** adaptieve kwaliteitstrappen L0–L3 met hysterese bovenop de dynamische resolutie; lus begrensd op 10 fps bij pauze of verborgen tabblad.
+* **Mobiel/iPad:** iPadOS krijgt het mobiele profiel; pinch-zoom, sleep-rondkijken (iOS-correctie), joystick-reset, grotere knoppen met safe-area, compacte HUD in liggende stand, draaihint in staande stand.
+### P1 – immersief
+* **Cabines:** 9 nieuwe cabinevarianten (BE/AT-locomotief, NL dubbeldeks en ICNG-achtig, BE Desiro-achtig en AM96, DK, LU dubbeldeks, ICE 4) bovenop de 6 basisindelingen.
+* **GLB-treinen:** alle 84 modellen (31 families) opnieuw gebouwd met extra detail (dakgoten, deurgrepen, treeplanken, typeplaat, dakleiding, onderstelleidingen en kabelgoten).
+* **Interieurs:** eerste klas (tapijt, armleuningen, leeslampjes, glazen tussenwand), restaurant- en bistrorijtuig (tafellinnen, lampjes, vitrine, krukken, menubord), slaaprijtuig (kussens, dekens, ladder, wastafel, rolgordijn).
+* **Slapen in de nachttrein:** in een bed gaan liggen versnelt de tijd tot de volgende halte; wakker worden bij aankomst of bij interactie.
+* **Grand Station Engine** (`src/stations/concourse.js`): dwarshal en galerij met roltrappen, lift, winkels en vertrekbord in Antwerpen-Centraal, Frankfurt (Main) Hbf, Oostende en Luik-Guillemins (als eindpunt).
+* **Verticaal transport** (`src/stations/vertical.js`): echte liften (roepen, deuren, rijden) en roltrappen die de speler meenemen; trappen. Ook op brede perrons met onderdoorgang.
+* **Winkels:** 8 winkeltypes met openingsuren, prijzen in lokale munt (EUR/CHF/DKK), portemonnee en aankopen (station en trein).
+* **Alpen:** alpenweiden, rots naar helling en hoogte met gesteentelagen, puin, seizoensgebonden sneeuwgrens en boomgrens (ook in de vegetatie).
+### P2 – wereld
+* **Vrije internationale reisplanner:** van elk station naar elk station over meerdere routes (tot 5 delen), met controle op aansluitingen; resultaat meteen rijden of meerijden.
+### P3 – extra's
+* **Livreien op GLB-modellen:** eigen livreien herkleuren nu de GLB-vertexkleuren in plaats van terug te vallen op het procedurele model.
+* **Fotomodus:** scherptediepte (Bokeh, focusafstand), brandpuntsafstand 14–200 mm, camerapad met sleutelposities en vloeiend afspelen, PNG tot 3× resolutie, fotobalk verbergen.
+* **Museum:** de showroom is een museumhal (sokkel met spoor, wand, spots), met GLB-modellen, 4 belichtingssferen, draaitafel aan/uit, livrei-voorbeeld, 1–4 rijtuigen en PNG-export.
+* **Loopbaan-opdrachten:** drie dagelijkse opdrachten (dienst, stipte dienst, nachtdienst, winterdienst) met bonus en XP.
+* **Uitdagingen:** 4 nieuwe (Oostende, Antwerpen-Centraal, Ourthedal, Luxemburg).
+* **Menu:** knop Reisplanner.
+
 ## 7.2.0 – P3: speelmodi, editors, cosmetisch
 * **Uitdagingen** (nieuwe speelmodus): 8 vaste ritten op de nieuwe routes (o.a. Gotthard in de winter, Nachtregen naar Berlijn, Comfortabel over de Bernina, Storingsdag in het Zwarte Woud). Elke uitdaging heeft meetbare doelen op het ritrapport (stiptheid, stopnauwkeurigheid, veiligheid, energie, comfort, totaalscore, aantal haltes, rood sein voorbij, noodremmingen, beveiligingsingrepen). Het eindrapport toont per doel gehaald of niet gehaald. De beste score per uitdaging wordt bewaard.
 * **Willekeurige dienst** (nieuwe speelmodus): kiest een route, een toegelaten personentrein, de rijrichting, een tijd en weer dat bij het seizoen past.

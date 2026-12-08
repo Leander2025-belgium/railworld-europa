@@ -1,4 +1,19 @@
-# Bekende beperkingen – RailWorld Europe 7.0
+# Bekende beperkingen – RailWorld Europe 8.0
+
+## 8.0
+* **Netwerk:** 42 speelbare routes, samen ongeveer 5.034 km. Het doel van 10.000 km en 70 routes is **niet** gehaald: er zijn geen nieuwe routes uit echte data toegevoegd in 8.0. Doorlopende reizen en de nieuwe reisplanner verbinden bestaande routes.
+* **Reisplanner:** zoekt alleen over routes die elkaar in een gedeeld station raken (tot 5 delen). Aansluitingen met een te scherpe knik worden afgewezen; dan is er geen reis. Geen dienstregeling-optimalisatie.
+* **Krappe bogen** die overblijven zijn echt of komen uit de brondata: Bernina (R ≈ 26 m) en Gouvy – Luik bij Angleur (R ≈ 45 m).
+* **Cabines:** 6 basisindelingen + 9 varianten = 15 verschillende cabines, niet 20. Varianten zijn benaderingen (consoles, meters, bureau), niet knop-voor-knop nagebouwd. Geen merknamen op panelen.
+* **Grand Station:** Antwerpen-Centraal, Frankfurt Hbf, Oostende en Luik-Guillemins hebben een dwarshal + galerij. Bij Luik alleen op Gouvy – Luik, waar Guillemins eindpunt is; op doorgaande routes (Brussel – Keulen) is er geen kopse hal.
+* **Liften:** één kooi per lift, twee niveaus. NPC-reizigers gebruiken liften en roltrappen niet (zij volgen hun eigen paden).
+* **Slapen:** versnelt de tijd tot maximaal ×20 (of hoger als dat al ingesteld was); geen echte tijdsprong over de halte heen.
+* **Winkels:** aankopen hebben geen effect op de gameplay (alleen portemonnee en bon). Portemonnee in localStorage.
+* **Geluid:** gesynthetiseerd (WebAudio), geen echte opnames.
+* **Fotomodus:** scherptediepte gebruikt een eigen, eenvoudiger render-pijplijn (zonder GTAO en bloom) zolang ze aan staat. Hoge resolutie is begrensd door de GPU-textuurlimiet (max. 8192 px). Camerapaden worden niet opgeslagen tussen sessies.
+* **Museum:** livrei-voorbeeld gebruikt de 5 voorinstellingen; opslaan gebeurt in de livrei-editor.
+* **Opdrachten:** alleen machinistenmodus; geen eigen tijdslimiet.
+* **Lokale server:** ongewijzigd t.o.v. 7.x (optioneel, `server/`).
 
 ## 7.2 – P3
 * **Uitdagingen** zijn uitgetest door een eindrapport te simuleren. Een volledige rit van begin tot eind is niet geautomatiseerd gereden: onder SwiftShader duurt een rit te lang.

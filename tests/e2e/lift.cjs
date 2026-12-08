@@ -22,7 +22,7 @@ const { chromium } = require('playwright'); const { serve, BASE } = require('./s
   await p.screenshot({ path: path.join(OUT, 'lift_open_under.png'), timeout: 180000 });
   res.enter = await p.evaluate(() => { const g = window.__game, P = g.player, L = P.space.sv.vert.lifts[0]; const ok = P.tryMove(L.cx - P.p.x, 0, null); return { ok, x: +P.p.x.toFixed(2), inside: !!P.space.sv.vert.insideLift(P.p) }; });
   await p.evaluate(() => { const g = window.__game, L = g.player.space.sv.vert.lifts[0]; g.player.space.sv.vert.go(L); g.cam.yaw = 0; });
-  await p.waitForFunction(() => { const L = window.__game.player.space.sv.vert.lifts[0]; return L.state === 'moving'; }, null, { timeout: 60000, polling: 200 });
+  await p.waitForFunction(() => { const L = window.__game.player.space.sv.vert.lifts[0]; return L.state === 'moving' && L.y > L.levels[0] + 0.3; }, null, { timeout: 120000, polling: 100 });
   const mid = await p.evaluate(() => +window.__game.player.p.y.toFixed(2));
   await p.waitForFunction(() => { const L = window.__game.player.space.sv.vert.lifts[0]; return L.at === 1 && L.state === 'open'; }, null, { timeout: 90000, polling: 200 });
   res.ride = await p.evaluate(() => { const g = window.__game, P = g.player, L = P.space.sv.vert.lifts[0]; return { y: +P.p.y.toFixed(2), top: L.levels[1], doorOpen: L.doors[1].b.open }; }); res.ride.midY = mid;
@@ -31,7 +31,7 @@ const { chromium } = require('playwright'); const { serve, BASE } = require('./s
   await p.screenshot({ path: path.join(OUT, 'lift_platform.png'), timeout: 180000 });
   // roltrap
   if (info.escalators) { res.esc = await p.evaluate(async () => { const g = window.__game, P = g.player, E = P.space.sv.vert.escalators[0]; P.p.x = E.xa + 0.3; P.p.z = (E.z0 + E.z1) / 2; P.p.y = E.ya; g.cam.yaw = 0; g.cam.pitch = 0.1;
-      const t0 = performance.now(); while (performance.now() - t0 < 40000 && P.p.x < E.xb - 0.6) await new Promise(r => setTimeout(r, 250)); return { x: +P.p.x.toFixed(2), y: +P.p.y.toFixed(2), xb: E.xb, yb: E.yb, s: +((performance.now() - t0) / 1000).toFixed(1) }; });
+      const t0 = performance.now(), g0 = g.t; while (g.t - g0 < 40 && performance.now() - t0 < 600000 && P.p.x < E.xb - 0.6) await new Promise(r => setTimeout(r, 250)); /* speltijd: SwiftShader haalt ~1-2 fps */ return { x: +P.p.x.toFixed(2), y: +P.p.y.toFixed(2), xb: E.xb, yb: E.yb, s: +((performance.now() - t0) / 1000).toFixed(1) }; });
     await p.screenshot({ path: path.join(OUT, 'escalator.png'), timeout: 180000 }); }
   res.errors = errs.slice(0, 3);
   const ok = res.enter.inside && res.ride.midY > info.levels[0] + 0.1 && res.ride.midY < info.levels[1] && Math.abs(res.ride.y - info.levels[1]) < 0.1 && res.ride.doorOpen && res.exit.ok && res.exit.out && (!res.esc || (res.esc.x > res.esc.xb - 1 && Math.abs(res.esc.y - res.esc.yb) < 0.3)) && errs.length === 0;

@@ -1,8 +1,17 @@
-# RailWorld Europe 7.2 – Ultimate Smooth Reality
+# RailWorld Europe 8.0 – Immersive Reality
 
 **Starten:**
 - macOS: `cd` naar deze map en voer `python3 -m http.server 8080` uit. Open daarna http://localhost:8080/.
 - Met het Control Center: `node server.mjs 8080`.
+
+**Nieuw in 8.0:**
+- Grand Stations met galerij, liften en roltrappen (Antwerpen-Centraal, Frankfurt Hbf, Oostende, Luik-Guillemins);
+- winkels met openingsuren en portemonnee; slapen in de nachttrein; nieuwe interieurs (1e klas, restaurant, slaaprijtuig);
+- 9 nieuwe cabinevarianten, extra detail op alle GLB-treinen, eigen livreien op GLB-modellen;
+- Alpen met rots, sneeuw- en boomgrens; geen haarspelden meer aan kopstations;
+- vrije internationale reisplanner; museum-showroom; fotomodus met scherptediepte, brandpuntsafstand, camerapaden en 2–3× PNG;
+- loopbaan-opdrachten en 4 nieuwe uitdagingen; adaptieve kwaliteit en betere bediening op iPad/mobiel.
+- Fotomodus-toetsen: 1–7 filter, 8 scherptediepte, −/= brandpuntsafstand, ,/. focus, Y sleutelpositie, L pad afspelen, ` balk verbergen, Enter foto.
 
 **Nieuw in 7.2:**
 - Uitdagingen: 8 ritten met meetbare doelen en een bewaarde beste score;

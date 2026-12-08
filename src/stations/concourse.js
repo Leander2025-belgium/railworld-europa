@@ -1,5 +1,5 @@
 // 8.0 (P1): Grand Station - betreedbare kopse hal (dwarsperron) met galerij op een tweede niveau voor de grote kopstations
-// (Antwerpen-Centraal, Frankfurt (Main) Hbf, Oostende). Twee roltrappen (op/af), een glazen lift, winkelbalies met
+// (Antwerpen-Centraal, Frankfurt (Main) Hbf, Oostende, Luik-Guillemins als eindpunt). Twee roltrappen (op/af), een glazen lift, winkelbalies met
 // openingsuren (gameplay/shops.js), banken en een groot vertrekbord. Lokaal stelsel van StationView: x langs het spoor.
 import { mat, colorMat, emissiveMat } from '../rendering/materials.js';
 import { extent, terminusSide } from './landmarks.js';
@@ -8,6 +8,7 @@ const PH = 0.76;
 export const CONCOURSE = {
   'antwerpen-centraal': { gy: 4.6, shops: ['Bakkerij', 'Koffiebar', 'Boekhandel', 'Chocolatier'], floor: 0xcfc6b4, rail: 0x2f3a3c },
   'frankfurt-main-hbf': { gy: 4.6, shops: ['Bäckerei', 'Kaffeebar', 'Buchhandlung', 'Apotheke'], floor: 0xc9c4ba, rail: 0x3a3f44 },
+  'liege-guillemins': { gy: 4.6, shops: ['Boulangerie', 'Café', 'Librairie', 'Pharmacie'], floor: 0xe4e4e0, rail: 0xdcdedf }, // kopse hal alleen waar Guillemins eindpunt is (Gouvy – Luik)
   'oostende': { gy: 4.2, shops: ['Bakkerij', 'Koffiebar', 'Krantenwinkel'], floor: 0xd2ccbe, rail: 0x2c5a6e },
 };
 export function buildConcourse(sv) {

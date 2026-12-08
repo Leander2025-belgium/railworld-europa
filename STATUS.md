@@ -1,4 +1,76 @@
-# STATUS – RailWorld Europe 7.2 (voor de volgende ontwikkelsessie)
+# STATUS – RailWorld Europe 8.0 „Immersive Reality" (voor de volgende ontwikkelsessie)
+
+Start: `python3 -m http.server 8080` in deze map, open `http://localhost:8080`. Tests: `npm test`.
+
+## Voltooid per fase
+### P0 – stabiliteit
+| Taak | Modules |
+|---|---|
+| Geen haarspelden/sprongen in de geometrie; meetscript | `src/world/routeCore.js` (`_dropHairpins`), `tools/geomcheck.mjs` |
+| Externe camera's geïnterpoleerd en gedempt (volg/zij/drone) | `src/gameplay/game.js` (`updateCamera`) |
+| Pijltjestoetsen ongewijzigd; toetsen los bij focusverlies/tabwissel | `src/core/input.js` (`releaseAll`) |
+| M4-profielen + adaptieve kwaliteit L0–L3 met hysterese; 10 fps bij pauze/verborgen | `src/core/settings.js` (`ADAPT`), `src/main.js` (`dynRes`, lus) |
+| Mobiel/iPad: pinch, sleep-kijken, joystick-reset, compacte HUD, draaihint | `src/core/input.js`, `src/ui/ui.js`, `src/ui/style.css`, `index.html` |
+### P1 – immersief
+| Taak | Modules |
+|---|---|
+| 9 cabinevarianten (15 cabines in totaal) | `src/trains/cabVariants.js`, `src/trains/cab.js` |
+| Extra detail op alle 84 GLB-modellen (31 families) | `tools/trainmodels/car.mjs` (`addDetails`), `assets/trains/` |
+| Interieurs: 1e klas, restaurant/bistro, slaaprijtuig | `src/trains/interior.js` |
+| Slapen in de nachttrein (tijd versnellen tot de volgende halte) | `src/gameplay/passenger.js` |
+| Grand Station: Antwerpen-C, Frankfurt Hbf, Oostende, Luik-Guillemins (eindpunt) | `src/stations/concourse.js`, `src/stations/stations.js` |
+| Liften, roltrappen, trappen | `src/stations/vertical.js`, `src/passengers/player.js` |
+| Winkels met openingsuren, lokale munt, portemonnee | `src/gameplay/shops.js`, `src/ui/ui.js` (`shop`) |
+| Alpen: weiden, rots, puin, sneeuw- en boomgrens | `src/world/terrainCore.js`, `src/world/vegetation.js` |
+### P2 – wereld
+| Taak | Modules |
+|---|---|
+| Vrije internationale reisplanner (tot 5 delen, aansluitingscontrole) | `src/gameplay/planner.js`, `src/ui/p3.js` (`journeyPlanner`) |
+| Netwerk | ongewijzigd: 42 routes, ≈ 5.034 km (doel 10.000 km/70 routes niet gehaald) |
+### P3 – extra's
+| Taak | Modules |
+|---|---|
+| Eigen livreien op GLB-modellen (vertexkleuren herkleuren) | `src/trains/glbTrains.js` (`liveryModelFor`), `src/trains/builder.js` |
+| Fotomodus: scherptediepte, 14–200 mm, camerapad, PNG tot 3×, balk verbergen | `src/ui/photo.js`, `src/rendering/renderer.js` (`setDof`), `src/main.js` (`savePhoto`) |
+| Museum-showroom (hal, sfeer, GLB, livrei-voorbeeld, PNG) | `src/ui/museum.js`, `src/ui/ui.js` |
+| Loopbaan-opdrachten (3 per dag) | `src/gameplay/contracts.js`, `src/ui/ui.js` (`career`), `src/main.js` (`finishDrive`) |
+| 4 nieuwe uitdagingen | `src/gameplay/scenarios.js` |
+
+## Minimale acceptatie
+| # | Eis | Stand |
+|---|---|---|
+| 1 | Geen bewegingsregressie | e2e `motion.cjs` geslaagd (Stable: camLocalSd 0, stepRatio 1, 0 stilstaande frames) |
+| 2 | Betere prestaties/geheugen | adaptieve trappen + pauze-begrenzing; geen nieuwe meting op echte hardware |
+| 3 | ≥ 5 verbeterde treinfamilies | alle 31 GLB-families kregen extra detail |
+| 4 | ≥ 5 vernieuwde cabines | 9 varianten |
+| 5 | ≥ 3 vernieuwde interieurs | 1e klas, restaurant/bistro, slaaprijtuig |
+| 6 | ≥ 3 gedetailleerde stations | 4 Grand Stations |
+| 7 | Verticale verplaatsing in een station met meerdere niveaus | lift + roltrappen (unit + e2e) |
+| 8 | Eigen livreien op GLB | ja (unit-test op het echte ICE 3-GLB) |
+| 9 | Betere bergen | ja (Alpen-kleuring, sneeuw- en boomgrens) |
+| 10 | Alle routes en modi behouden | ja (42 routes, alle modi; bestaande tests groen) |
+
+## Teststatus
+__TESTS__
+
+## Open taken
+* Netwerk uitbreiden naar 10.000 km / 70 routes met echte OSM/DEM-data (routegenerator `tools/routegen`).
+* Cabines: nog 5 varianten om 20 te halen; meer knop-voor-knop-detail.
+* NPC-reizigers laten liften en roltrappen gebruiken.
+* Toetsenbord-e2e over alle 60 treinen (nu een deel binnen de tijdslimiet).
+* Prestatiemeting op een echte M4 en iPad.
+
+## Bekende problemen
+* Krappe bogen uit de brondata: Bernina (R ≈ 26 m), Gouvy – Luik bij Angleur (R ≈ 45 m).
+* Scherptediepte gebruikt een eenvoudigere pijplijn (geen GTAO/bloom) zolang ze aan staat.
+* Zie `LIMITATIONS.md` voor de volledige lijst.
+
+## Volgende prioriteit
+1. Echte routes toevoegen (P2-doel km/routes).
+2. Prestatiemeting op doelhardware; trappen afstellen.
+3. Meer cabinevarianten en NPC-gebruik van verticaal transport.
+
+## Historie: status 7.2
 
 ## Voltooid in 7.0
 - **Smooth Motion** (`src/core/motion.js`, `Game.frame` / `updateViews` / `updateCamera` in `src/gameplay/game.js`):

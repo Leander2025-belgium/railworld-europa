@@ -19,7 +19,7 @@ const { chromium } = require('playwright'); const { serve, BASE } = require('./s
       return { GY: c.GY, escalators: sv.vert.escalators.length, lifts: sv.vert.lifts.length, shops: sv.inter.filter(i => i.kind === 'shop').map(i => i.name) }; }, from);
     if (r.info) {
       await p.waitForTimeout(1500); await p.screenshot({ path: path.join(OUT, `grand_${from}_escalator.png`), timeout: 180000 });
-      r.ride = await p.evaluate(async () => { const P = window.__game.player; const t0 = performance.now(); const y0 = P.p.y; while (performance.now() - t0 < 60000 && Math.abs(P.p.y - P.space.sv.concourse.GY) > 0.1) await new Promise(q => setTimeout(q, 250)); return { y0: +y0.toFixed(2), y: +P.p.y.toFixed(2), s: +((performance.now() - t0) / 1000).toFixed(1) }; });
+      r.ride = await p.evaluate(async () => { const P = window.__game.player; const t0 = performance.now(), g0 = window.__game.t; const y0 = P.p.y; while (window.__game.t - g0 < 60 && performance.now() - t0 < 900000 && Math.abs(P.p.y - P.space.sv.concourse.GY) > 0.1) await new Promise(q => setTimeout(q, 250)); return { y0: +y0.toFixed(2), y: +P.p.y.toFixed(2), s: +((performance.now() - t0) / 1000).toFixed(1) }; });
       await p.evaluate(() => { const g = window.__game, c = g.player.space.sv.concourse; g.cam.yaw = c.side > 0 ? Math.PI : 0; g.cam.pitch = -0.12; g.player.p.z = c.zc; g.player.p.x = c.x(7.5); });
       await p.waitForTimeout(2500); await p.screenshot({ path: path.join(OUT, `grand_${from}_gallery.png`), timeout: 180000 });
       // winkel-UI via de interactie op de galerij of het dwarsperron

@@ -2,6 +2,17 @@
 
 | Onderdeel | Status | Waar |
 |---|---|---|
+| 8.0 Grand Station (galerij, roltrappen, lift, winkels) | ✅ | `src/stations/concourse.js`, `src/stations/vertical.js` |
+| 8.0 Winkels met openingsuren en portemonnee | ✅ | `src/gameplay/shops.js` |
+| 8.0 Slapen in de nachttrein, nieuwe interieurs | ✅ | `src/gameplay/passenger.js`, `src/trains/interior.js` |
+| 8.0 Cabinevarianten (9) | ✅ | `src/trains/cabVariants.js` |
+| 8.0 Livreien op GLB | ✅ | `src/trains/glbTrains.js` |
+| 8.0 Alpen (rots, sneeuw-, boomgrens) | ✅ | `src/world/terrainCore.js` |
+| 8.0 Reisplanner | ✅ | `src/gameplay/planner.js` |
+| 8.0 Fotomodus (DOF, brandpunt, camerapad, hoge resolutie) | ✅ | `src/ui/photo.js` |
+| 8.0 Museum-showroom | ✅ | `src/ui/museum.js` |
+| 8.0 Loopbaan-opdrachten | ✅ | `src/gameplay/contracts.js` |
+| 8.0 10.000 km / 70 routes | ❌ (42 routes, ≈ 5.034 km) | `data/routes` |
 | Modulaire architectuur, data-gedreven content | ✅ | `src/*`, `data/*` |
 | Offline spelen (lokale three.js, startscripts) | ✅ | `vendor/`, `start-*`, `server.mjs` |
 | **v3:** 8 routes (1.007,8 km) met OSM-tracé, DEM-hoogtes (Terrarium z12), echte tunnel- en brugposities | ✅ | `data/routes/`, `tools/routegen/` |
