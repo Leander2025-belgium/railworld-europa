@@ -1,0 +1,48 @@
+{
+ "vKmh": 145,
+ "chase_f60": {
+  "frames": 90,
+  "maxJerkM": 0.0004,
+  "maxRollDeg": 0
+ },
+ "chase_f30": {
+  "frames": 45,
+  "maxJerkM": 0.0011,
+  "maxRollDeg": 0
+ },
+ "chase_var": {
+  "frames": 80,
+  "maxJerkM": 0.0002,
+  "maxRollDeg": 0
+ },
+ "side_f60": {
+  "frames": 90,
+  "maxJerkM": 0.0001,
+  "maxRollDeg": 0
+ },
+ "side_f30": {
+  "frames": 45,
+  "maxJerkM": 0.0002,
+  "maxRollDeg": 0
+ },
+ "side_var": {
+  "frames": 80,
+  "maxJerkM": 0.0002,
+  "maxRollDeg": 0
+ },
+ "drone_f60": {
+  "frames": 90,
+  "maxJerkM": 0,
+  "maxRollDeg": 0
+ },
+ "drone_f30": {
+  "frames": 45,
+  "maxJerkM": 0,
+  "maxRollDeg": 0
+ },
+ "drone_var": {
+  "frames": 80,
+  "maxJerkM": 0,
+  "maxRollDeg": 0
+ }
+}
