@@ -90,7 +90,7 @@ export class StationView {
       const z0 = pl.lat0, z1 = pl.lat1, x0 = -L / 2, x1 = L / 2; const stairX = this.style.access === 'over' ? null : -24;
       // 8.0: brede perrons krijgen naast de trap een roltrap omhoog (trap 2.6 m + scheiding + roltrap 1.2 m)
       const esc = stairX != null && this.style.access === 'under' && z1 - z0 >= 7.5; const sw = esc ? 3.9 : 2.6;
-      const zc = (z0 + z1) / 2; const segs = stairX == null ? [[x0, x1]] : [[x0, stairX - 6], [stairX + 6, x1]];
+      const zc = (z0 + z1) / 2; if (stairX != null) (this._stairGaps ||= []).push([zc - sw / 2, zc + sw / 2]); /* 8.0: opening in de onderdoorgangswand */ const segs = stairX == null ? [[x0, x1]] : [[x0, stairX - 6], [stairX + 6, x1]];
       for (const [a, b] of segs) { B.box(mat('concrete'), (a + b) / 2, (PH - 1.4) / 2 + 0.0, zc, b - a, PH + 0.7, z1 - z0); B.box(paving, (a + b) / 2, PH - 0.01, zc, b - a, 0.04, z1 - z0 - 0.6); }
       if (stairX != null) { // trapgat: twee stroken naast de trap
         for (const [za, zb] of [[z0, zc - sw / 2], [zc + sw / 2, z1]]) { B.box(mat('concrete'), stairX, (PH - 1.4) / 2, (za + zb) / 2, 12, PH + 0.7, zb - za); B.box(paving, stairX, PH - 0.01, (za + zb) / 2, 12, 0.04, zb - za - 0.3); this.floor(stairX - 6, stairX + 6, za, zb, PH); }
@@ -150,7 +150,8 @@ export class StationView {
       // 7.1: betreedbare winkel in de westwand van de onderdoorgang (oostkant heeft de perrontrappen)
       const shopZ = zB - zA >= 16 && st.cat >= 1 ? zA + (zB - zA) * 0.3 : null, sW = 7.5;
       const wallSeg = (xw, za, zb) => { if (zb - za < 0.05) return; B.box(wall, xw, (UND - 0.65) / 2 - 0.3, (za + zb) / 2, 0.2, -0.6 - UND, zb - za); this.block(xw - 0.1, xw + 0.1, za, zb, UND, -0.6); };
-      wallSeg(x1, zA, zB); if (shopZ == null) wallSeg(x0, zA, zB); else { wallSeg(x0, zA, shopZ - sW / 2); wallSeg(x0, shopZ + sW / 2, zB); }
+      { let za = zA; for (const [ga, gb] of (this._stairGaps || []).slice().sort((a, b) => a[0] - b[0])) { if (gb <= zA || ga >= zB) continue; wallSeg(x1, za, Math.max(za, ga)); za = Math.max(za, gb); } wallSeg(x1, za, zB); } // 8.0: trap- en roltrapopeningen vrij
+      if (shopZ == null) wallSeg(x0, zA, zB); else { wallSeg(x0, zA, shopZ - sW / 2); wallSeg(x0, shopZ + sW / 2, zB); }
       this.floor(x0, x1, zA, zB, UND); this.underpass = { x0, x1, zA, zB };
       for (const c of this._liftCand || []) { if (shopZ != null && Math.abs(c.lz - shopZ) < sW / 2 + 1.5) { c.oldLift(); continue; }
         this.vert.addLift({ x0: c.lx0, x1: c.lx1, z0: c.lz - 0.9, z1: c.lz + 0.9, levels: [UND, PH], door: 'x+', group: this.group }); }

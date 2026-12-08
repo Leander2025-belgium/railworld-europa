@@ -17,7 +17,7 @@
   "y": 0.76,
   "top": 0.76,
   "doorOpen": true,
-  "midY": -3.2
+  "midY": -2.8
  },
  "exit": {
   "ok": true,
@@ -29,7 +29,7 @@
   "y": -2.67,
   "xb": -18,
   "yb": 0.76,
-  "s": 40.2
+  "s": 301.4
  },
  "errors": [],
  "pass": false
