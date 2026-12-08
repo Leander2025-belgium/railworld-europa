@@ -30,7 +30,8 @@ const { chromium } = require('playwright'); const { serve, BASE } = require('./s
         out[mode + '_' + name] = { frames: S.length, maxJerkM: +jerk.toFixed(4), maxRollDeg: +(maxRoll * 180 / Math.PI).toFixed(3) }; } }
     g.frame = orig; return out; });
   await p.evaluate(() => window.__game.setCam('chase')); await p.waitForTimeout(1500);
-  await p.screenshot({ path: path.join(OUT, 'chase.png'), timeout: 240000 });
+  fs.writeFileSync(path.join(OUT, 'chase_partial.json'), JSON.stringify(res, null, 1));
+  try { await p.screenshot({ path: path.join(OUT, 'chase.png'), timeout: 240000 }); } catch (e) { res.screenshot = 'timeout (SwiftShader)'; }
   res.errors = errs.slice(0, 3); let ok = res.vKmh > 100 && errs.length === 0;
   for (const [k, m] of Object.entries(res)) if (m && m.maxJerkM != null) { m.pass = m.frames > 30 && m.maxJerkM < 0.08 && m.maxRollDeg < 0.5; ok = ok && m.pass; }
   res.pass = ok; fs.writeFileSync(path.join(OUT, 'chase.json'), JSON.stringify(res, null, 1)); console.log(JSON.stringify(res)); await b.close(); process.exit(ok ? 0 : 1);
