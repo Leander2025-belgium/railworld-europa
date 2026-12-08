@@ -17,23 +17,23 @@
   "tp": false
  },
  "dof": {
-  "dofComposer": true,
-  "fov": 62,
-  "mm": 20
+  "dofComposer": false,
+  "fov": 26.99,
+  "mm": 50
  },
  "path": {
-  "moved": false,
-  "end": false,
-  "done": false
+  "moved": true,
+  "end": true,
+  "done": true
  },
  "save": {
-  "w0": 405,
-  "h0": 252,
-  "w": 810,
-  "h": 504,
+  "w0": 337,
+  "h0": 210,
+  "w": 675,
+  "h": 420,
   "after": [
-   405,
-   252
+   337,
+   210
   ]
  },
  "exit": {

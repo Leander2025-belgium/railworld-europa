@@ -1,0 +1,1 @@
+{"museum":{"hall":true,"spots":3,"mood":1,"cars":2,"glbMeshes":2,"bar":true,"after":{"liv":"klassiek","mood":2}},"photo":{"fov0":62,"free":true,"tp":false},"dof":{"dofComposer":false,"fov":26.99,"mm":50},"path":{"moved":true,"end":true,"done":true},"save":{"w0":337,"h0":210,"w":675,"h":420,"after":[337,210]},"exit":{"fov":62,"dof":false},"errors":[],"pass":false}

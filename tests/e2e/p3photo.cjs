@@ -28,7 +28,7 @@ const { chromium } = require('playwright'); const { serve, BASE } = require('./s
   await p.evaluate(async () => { const g = window.__game; const c = g.camera.position, O = window.__ORIGIN || { x: 0, z: 0 }; g.cam.free.x = c.x + (g.cam.free.x - c.x); g.cam.pitch = -0.08; });
   await p.waitForTimeout(1500); await p.screenshot({ path: path.join(OUT, 'photo_plain.png'), timeout: 180000 });
   for (let i = 0; i < 3; i++) { await p.keyboard.press('Equal'); await p.waitForTimeout(1500); } await p.waitForTimeout(3000);
-  res.dof = await p.evaluate(async () => { const P = await import('./src/ui/photo.js'); P.photo.dof = true; P.photo.focus = 25;  const g = window.__game; return { dofComposer: !!g.r._dofC, fov: +g.camera.fov.toFixed(2), mm: Math.round(P.fovToMm(P.photo.fov)) }; });
+  res.dof = await p.evaluate(async () => { const P = await import('./src/ui/photo.js'); P.photo.dof = true; P.photo.focus = 25; { const g0 = window.__game.t; const t0 = performance.now(); while ((window.__game.t - g0 < 0.5 || !window.__game.r._dofC) && performance.now() - t0 < 120000) await new Promise(r => setTimeout(r, 250)); }  const g = window.__game; return { dofComposer: !!g.r._dofC, fov: +g.camera.fov.toFixed(2), mm: Math.round(P.fovToMm(P.photo.fov)) }; });
   await p.screenshot({ path: path.join(OUT, 'photo_dof.png'), timeout: 180000 });
   res.path = await p.evaluate(async () => { const g = window.__game, P = await import('./src/ui/photo.js'); const f = g.cam.free; P.photo.path.length = 0; P.pathAdd(f); const p0 = { x: f.x, z: f.z };
     P.pathAdd({ ...f, x: f.x + 40, z: f.z + 10, yaw: f.yaw + 0.4 }); P.photo.play = { t: 0 }; let mid = { x: p0.x, z: p0.z }; const t0 = performance.now(); /* speltijd: SwiftShader ~1 fps */
