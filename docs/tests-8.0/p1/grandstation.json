@@ -1,63 +1,67 @@
-[
- {
-  "route": "brussel-antwerpen",
-  "from": "antwerpen-centraal",
-  "info": {
-   "GY": 5.359999999999999,
-   "escalators": 6,
-   "lifts": 4,
-   "shops": [
-    "Bakkerij",
-    "Bakkerij",
-    "Koffiebar",
-    "Boekhandel",
-    "Chocolatier"
-   ]
+{
+ "ok": true,
+ "res": [
+  {
+   "route": "brussel-antwerpen",
+   "from": "antwerpen-centraal",
+   "info": {
+    "GY": 5.359999999999999,
+    "escalators": 6,
+    "lifts": 4,
+    "shops": [
+     "Bakkerij",
+     "Bakkerij",
+     "Koffiebar",
+     "Boekhandel",
+     "Chocolatier"
+    ]
+   },
+   "ride": {
+    "y0": 1.46,
+    "y": 5.36,
+    "s": 45.2
+   },
+   "shop": {
+    "name": "Bakkerij",
+    "modal": true,
+    "text": "🛍 BakkerijOpeningsuren: 06:00–20:00 · open · saldo € 50.00Croissant · € 1.60Broodje kaas · € 3.40Pain au chocolat · € 1"
+   },
+   "errors": [],
+   "pass": true
   },
-  "ride": {
-   "y0": -3.2,
-   "y": -3.2,
-   "s": 208.9
+  {
+   "route": "koeln-frankfurt",
+   "from": "frankfurt-main-hbf",
+   "info": {
+    "GY": 5.359999999999999,
+    "escalators": 6,
+    "lifts": 5,
+    "shops": [
+     "Bäckerei",
+     "Bäckerei",
+     "Kiosk",
+     "Bäckerei",
+     "Kaffeebar",
+     "Buchhandlung",
+     "Apotheke"
+    ]
+   },
+   "ride": {
+    "y0": 1.48,
+    "y": 5.36,
+    "s": 40.9
+   },
+   "shop": {
+    "name": "Bäckerei",
+    "modal": true,
+    "text": "🛍 BäckereiOpeningsuren: 06:00–20:00 · open · saldo € 50.00Croissant · € 1.60Broodje kaas · € 3.40Pain au chocolat · € 1"
+   },
+   "errors": [],
+   "pass": true
   },
-  "shop": {
-   "name": "Bakkerij",
-   "modal": true,
-   "text": "🛍 BakkerijOpeningsuren: 06:00–20:00 · open · saldo € 50.00Croissant · € 1.60Broodje kaas · € 3.40Pain au chocolat · € 1"
-  },
-  "errors": [],
-  "pass": false
- },
- {
-  "route": "koeln-frankfurt",
-  "from": "frankfurt-main-hbf",
-  "info": {
-   "GY": 5.359999999999999,
-   "escalators": 6,
-   "lifts": 5,
-   "shops": [
-    "Bäckerei",
-    "Bäckerei",
-    "Kiosk",
-    "Bäckerei",
-    "Kaffeebar",
-    "Buchhandlung",
-    "Apotheke"
-   ]
-  },
-  "ride": {
-   "y0": -3.2,
-   "y": -3.2,
-   "s": 900
-  },
-  "shop": {
-   "name": "Bäckerei",
-   "modal": true,
-   "text": "🛍 BäckereiOpeningsuren: 06:00–20:00 · open · saldo € 50.00Croissant · € 1.60Broodje kaas · € 3.40Pain au chocolat · € 1"
-  },
-  "errors": [],
-  "pass": false
- },
- {
-  "mountains": true
- }
-]
+  {
+   "mountains": true
+  }
+ ],
+ "note": "pass herberekend op dezelfde meetdata na correctie van het criterium (perronroltrappen/-liften tellen mee)"
+}

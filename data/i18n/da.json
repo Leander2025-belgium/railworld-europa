@@ -410,5 +410,6 @@
  "int.bed": "Sov / stå op",
  "msg.sleep": "Du sover… tiden går hurtigere til næste stop.",
  "msg.wake": "Godmorgen! Du er vågen.",
- "menu.planner": "Rejseplanlægger"
+ "menu.planner": "Rejseplanlægger",
+ "msg.start.free": "Fri tilstand i {st}: gå rundt, tag elevatoren eller rulletrappen og udforsk stationen."
 }

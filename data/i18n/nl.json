@@ -455,5 +455,6 @@
  "int.bed": "Gaan slapen / opstaan",
  "msg.sleep": "Je slaapt… de tijd gaat sneller tot de volgende halte.",
  "msg.wake": "Goedemorgen! Je bent wakker.",
- "menu.planner": "Reisplanner"
+ "menu.planner": "Reisplanner",
+ "msg.start.free": "Vrije modus in {st}: loop rond, neem de lift of roltrap en ontdek het station."
 }

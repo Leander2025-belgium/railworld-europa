@@ -410,5 +410,6 @@
  "int.bed": "Dormir / se lever",
  "msg.sleep": "Vous dormez… le temps accélère jusqu’au prochain arrêt.",
  "msg.wake": "Bonjour ! Vous êtes réveillé.",
- "menu.planner": "Planificateur"
+ "menu.planner": "Planificateur",
+ "msg.start.free": "Mode libre à {st} : promenez-vous, prenez l'ascenseur ou l'escalator et explorez la gare."
 }

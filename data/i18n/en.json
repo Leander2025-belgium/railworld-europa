@@ -455,5 +455,6 @@
  "int.bed": "Sleep / get up",
  "msg.sleep": "You are asleep… time runs faster until the next stop.",
  "msg.wake": "Good morning! You are awake.",
- "menu.planner": "Journey planner"
+ "menu.planner": "Journey planner",
+ "msg.start.free": "Free mode at {st}: walk around, take the lift or escalator and explore the station."
 }

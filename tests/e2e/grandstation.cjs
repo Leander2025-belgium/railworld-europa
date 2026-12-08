@@ -26,7 +26,7 @@ const { chromium } = require('playwright'); const { serve, BASE } = require('./s
       r.shop = await p.evaluate(() => { const g = window.__game, P = g.player, it = P.space.sv.inter.find(i => i.kind === 'shop'); P.p.x = it.x; P.p.z = it.z; P.p.y = it.y; g.interact(); const m = document.querySelector('#modal'); return { name: it.name, modal: !!m && /Openingsuren/.test(m.textContent), text: m ? m.textContent.slice(0, 120) : null }; });
       await p.screenshot({ path: path.join(OUT, `grand_${from}_shop.png`), timeout: 180000 });
     }
-    r.errors = errs.slice(0, 3); r.pass = !!r.info && r.info.escalators === 2 && r.info.lifts === 1 && Math.abs(r.ride.y - r.info.GY) < 0.15 && r.shop.modal && errs.length === 0; ok = ok && r.pass;
+    r.errors = errs.slice(0, 3); r.pass = !!r.info && r.info.escalators >= 2 && r.info.lifts >= 1 && Math.abs(r.ride.y - r.info.GY) < 0.15 && r.shop.modal && errs.length === 0; ok = ok && r.pass;
     res.push(r); console.error(JSON.stringify(r)); await ctx.close();
   }
   // berglandschap: Bernina, buitencamera

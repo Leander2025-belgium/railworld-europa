@@ -410,5 +410,6 @@
  "int.bed": "Schlafen / aufstehen",
  "msg.sleep": "Du schläfst… die Zeit läuft schneller bis zum nächsten Halt.",
  "msg.wake": "Guten Morgen! Du bist wach.",
- "menu.planner": "Reiseplaner"
+ "menu.planner": "Reiseplaner",
+ "msg.start.free": "Freier Modus in {st}: herumlaufen, Aufzug oder Rolltreppe nehmen und den Bahnhof erkunden."
 }
