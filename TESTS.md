@@ -1,7 +1,26 @@
-# Testoverzicht – RailWorld Europe 7.1 (secties 7.0–7.1 onderaan)
+# Testoverzicht – RailWorld Europe 8.0 (oudere secties onderaan)
 
 Alle resultaten hieronder zijn echt uitgevoerd in de ontwikkelomgeving: een Linux-container met Node 22 en Chromium met SwiftShader (software-rendering). Er is **niet** getest op echte GPU's, Windows, macOS of mobiele toestellen.
 
+
+
+## 8.0 – uitgevoerd op 8 december 2026
+Uitgevoerd op 8 december 2026 in een Linux-container (Node 22, Chromium met SwiftShader-softwarerendering; ~1–2 fps). Niet getest op echte GPU's, macOS, iPad of telefoons.
+
+| Test | Resultaat |
+|---|---|
+| `npm test` (unit/integratie) | **146/146 geslaagd** (o.a. nieuw `tests/p80.test.mjs`: geometrie alle routes, adaptieve trappen, toetsen loslaten, GLB-livrei, lift/roltrap, winkels, Grand Station, bergen, planner, fotomodus, opdrachten, kopstations op echte routes) |
+| e2e `motion.cjs` (Stable + Realistic) | geslaagd – Stable: camLocalSd 0, stepRatio 1, 0 stilstaande frames |
+| e2e `chase.cjs` (volg/zij/drone × 60 fps/30 fps/variabel) | **9/9 geslaagd** – max. schok 0,0011 m, rol 0° (screenshot: time-out onder SwiftShader) |
+| e2e `keyboard.cjs` (pijltjestoetsen per trein) | **14/14 geteste treinen geslaagd**; de overige 46 niet uitgevoerd (tijdslimiet 900 s) – geen fout, niet getest |
+| e2e `cabs.cjs` (5 nieuwe cabinevarianten) | **5/5 geslaagd** (GLB + variant geladen, schermen, bedieningselementen) |
+| e2e `lift.cjs` (Brugge) | geslaagd – lift roepen/instappen/rijden/uitstappen; roltrap onderdoorgang → perron |
+| e2e `grandstation.cjs` (Antwerpen-C, Frankfurt Hbf) | **2/2 geslaagd** – roltrap naar galerij (1,46 → 5,36 m), winkelvenster; criterium gecorrigeerd (perronroltrappen tellen mee) en herberekend op dezelfde meetdata |
+| e2e `p3photo.cjs` (museum + fotomodus) | geslaagd – museumhal/GLB/sfeer/livrei, scherptediepte, 50 mm, camerapad, 2×-PNG (675×420 uit 337×210), herstel bij verlaten |
+
+Door de e2e-tests gevonden en opgelost: onderdoorgangswand blokkeerde trap en roltrap (al aanwezig in 7.x); showroom-canvas was onzichtbaar in de collectie (al aanwezig in 7.x); Grand Station werd niet gebouwd op echte routes (uitloopspoor); ontbrekende vertaling `msg.start.free`.
+
+Resultaten en screenshots: `docs/tests-8.0/p0`, `p1`, `p3`.
 
 ## 6.0 – uitgevoerd op 4–6 december 2026
 ### `npm test` – 94/94 geslaagd

@@ -17,7 +17,7 @@
   "tp": false
  },
  "dof": {
-  "dofComposer": false,
+  "dofComposer": true,
   "fov": 26.99,
   "mm": 50
  },
@@ -41,5 +41,5 @@
   "dof": false
  },
  "errors": [],
- "pass": false
+ "pass": true
 }

@@ -51,13 +51,28 @@ Start: `python3 -m http.server 8080` in deze map, open `http://localhost:8080`. 
 | 10 | Alle routes en modi behouden | ja (42 routes, alle modi; bestaande tests groen) |
 
 ## Teststatus
-__TESTS__
+Uitgevoerd op 8 december 2026 in een Linux-container (Node 22, Chromium met SwiftShader-softwarerendering; ~1–2 fps). Niet getest op echte GPU's, macOS, iPad of telefoons.
+
+| Test | Resultaat |
+|---|---|
+| `npm test` (unit/integratie) | **146/146 geslaagd** (o.a. nieuw `tests/p80.test.mjs`: geometrie alle routes, adaptieve trappen, toetsen loslaten, GLB-livrei, lift/roltrap, winkels, Grand Station, bergen, planner, fotomodus, opdrachten, kopstations op echte routes) |
+| e2e `motion.cjs` (Stable + Realistic) | geslaagd – Stable: camLocalSd 0, stepRatio 1, 0 stilstaande frames |
+| e2e `chase.cjs` (volg/zij/drone × 60 fps/30 fps/variabel) | **9/9 geslaagd** – max. schok 0,0011 m, rol 0° (screenshot: time-out onder SwiftShader) |
+| e2e `keyboard.cjs` (pijltjestoetsen per trein) | **14/14 geteste treinen geslaagd**; de overige 46 niet uitgevoerd (tijdslimiet 900 s) – geen fout, niet getest |
+| e2e `cabs.cjs` (5 nieuwe cabinevarianten) | **5/5 geslaagd** (GLB + variant geladen, schermen, bedieningselementen) |
+| e2e `lift.cjs` (Brugge) | geslaagd – lift roepen/instappen/rijden/uitstappen; roltrap onderdoorgang → perron |
+| e2e `grandstation.cjs` (Antwerpen-C, Frankfurt Hbf) | **2/2 geslaagd** – roltrap naar galerij (1,46 → 5,36 m), winkelvenster; criterium gecorrigeerd (perronroltrappen tellen mee) en herberekend op dezelfde meetdata |
+| e2e `p3photo.cjs` (museum + fotomodus) | geslaagd – museumhal/GLB/sfeer/livrei, scherptediepte, 50 mm, camerapad, 2×-PNG (675×420 uit 337×210), herstel bij verlaten |
+
+Door de e2e-tests gevonden en opgelost: onderdoorgangswand blokkeerde trap en roltrap (al aanwezig in 7.x); showroom-canvas was onzichtbaar in de collectie (al aanwezig in 7.x); Grand Station werd niet gebouwd op echte routes (uitloopspoor); ontbrekende vertaling `msg.start.free`.
+
+Resultaten en screenshots: `docs/tests-8.0/p0`, `p1`, `p3`.
 
 ## Open taken
 * Netwerk uitbreiden naar 10.000 km / 70 routes met echte OSM/DEM-data (routegenerator `tools/routegen`).
 * Cabines: nog 5 varianten om 20 te halen; meer knop-voor-knop-detail.
 * NPC-reizigers laten liften en roltrappen gebruiken.
-* Toetsenbord-e2e over alle 60 treinen (nu een deel binnen de tijdslimiet).
+* Toetsenbord-e2e over alle 60 treinen (nu 14 binnen de tijdslimiet van 900 s).
 * Prestatiemeting op een echte M4 en iPad.
 
 ## Bekende problemen
