@@ -1,5 +1,5 @@
 {
- "menu.sub": "8 echte routes in Europa op ware schaal · 53 treintypes",
+ "menu.sub": "70 echte routes in 8 landen op ware schaal · ±9.000 routekm · 60 treintypes",
  "menu.continue": "Verder spelen",
  "menu.new": "Nieuwe rit",
  "menu.free": "Vrije wereld (alle treinen)",
@@ -457,5 +457,8 @@
  "msg.wake": "Goedemorgen! Je bent wakker.",
  "menu.planner": "Reisplanner",
  "msg.start.free": "Vrije modus in {st}: loop rond, neem de lift of roltrap en ontdek het station.",
- "prof.extreme": "Extreme Reality"
+ "prof.extreme": "Extreme Reality",
+ "weather.drizzle": "Motregen",
+ "weather.hail": "Hagel",
+ "weather.frost": "Rijp / vorst"
 }

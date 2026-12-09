@@ -33,5 +33,5 @@ export function applySurfaceFx(m, o = {}) {
 }
 // per frame: weerstoestand -> uniforms (plassen pas vanaf ~25 % natheid; sneeuw alleen in de koude)
 export function updateSurfaceFx(weather) {
-  FX.uWet.value = weather?.wet ?? 0; FX.uSnow.value = weather?.snowCover ?? 0; FX.uFxO.value[0] = ORIGIN.x; FX.uFxO.value[1] = ORIGIN.z;
+  FX.uWet.value = weather?.wet ?? 0; FX.uSnow.value = Math.max(weather?.snowCover ?? 0, (weather?.rime ?? 0) * 0.32); /* 9.0: rijp = lichte witte aanslag */ FX.uFxO.value[0] = ORIGIN.x; FX.uFxO.value[1] = ORIGIN.z;
 }

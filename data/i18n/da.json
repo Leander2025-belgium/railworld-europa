@@ -1,5 +1,5 @@
 {
- "menu.sub": "8 ægte ruter i Europa i fuld skala · 53 togtyper",
+ "menu.sub": "70 ægte ruter i 8 lande i fuld skala · ±9.000 rutekm · 60 togtyper",
  "menu.continue": "Fortsæt",
  "menu.new": "Ny tur",
  "menu.free": "Fri verden (alle tog)",
@@ -411,5 +411,8 @@
  "msg.sleep": "Du sover… tiden går hurtigere til næste stop.",
  "msg.wake": "Godmorgen! Du er vågen.",
  "menu.planner": "Rejseplanlægger",
- "msg.start.free": "Fri tilstand i {st}: gå rundt, tag elevatoren eller rulletrappen og udforsk stationen."
+ "msg.start.free": "Fri tilstand i {st}: gå rundt, tag elevatoren eller rulletrappen og udforsk stationen.",
+ "weather.drizzle": "Støvregn",
+ "weather.hail": "Hagl",
+ "weather.frost": "Rimfrost"
 }

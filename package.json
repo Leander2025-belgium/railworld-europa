@@ -1,6 +1,6 @@
 {
   "name": "railworld-europe",
-  "version": "8.1.0",
+  "version": "9.0.0",
   "private": true,
   "type": "module",
   "description": "Europese spoorwegsimulator in de browser met echte OSM-geometrie en hoogtedata (Three.js, geen build-stap).",

@@ -1,5 +1,5 @@
 {
- "menu.sub": "8 echte Strecken in Europa im Maßstab 1:1 · 53 Zugtypen",
+ "menu.sub": "70 echte Strecken in 8 Ländern im Maßstab 1:1 · ±9.000 Streckenkm · 60 Zugtypen",
  "menu.continue": "Weiterspielen",
  "menu.new": "Neue Fahrt",
  "menu.free": "Freie Welt (alle Züge)",
@@ -412,5 +412,8 @@
  "msg.wake": "Guten Morgen! Du bist wach.",
  "menu.planner": "Reiseplaner",
  "msg.start.free": "Freier Modus in {st}: herumlaufen, Aufzug oder Rolltreppe nehmen und den Bahnhof erkunden.",
- "prof.extreme": "Extreme Reality"
+ "prof.extreme": "Extreme Reality",
+ "weather.drizzle": "Nieselregen",
+ "weather.hail": "Hagel",
+ "weather.frost": "Raureif / Frost"
 }

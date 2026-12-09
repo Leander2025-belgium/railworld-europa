@@ -1,5 +1,5 @@
 {
- "menu.sub": "8 vraies lignes européennes à l’échelle réelle · 53 types de trains",
+ "menu.sub": "70 lignes réelles dans 8 pays à l'échelle · ±9 000 km · 60 types de trains",
  "menu.continue": "Continuer",
  "menu.new": "Nouveau trajet",
  "menu.free": "Monde libre (tous les trains)",
@@ -412,5 +412,8 @@
  "msg.wake": "Bonjour ! Vous êtes réveillé.",
  "menu.planner": "Planificateur",
  "msg.start.free": "Mode libre à {st} : promenez-vous, prenez l'ascenseur ou l'escalator et explorez la gare.",
- "prof.extreme": "Extreme Reality"
+ "prof.extreme": "Extreme Reality",
+ "weather.drizzle": "Bruine",
+ "weather.hail": "Grêle",
+ "weather.frost": "Givre / gel"
 }

@@ -69,7 +69,7 @@ export class UI {
       <label>${t('setup.dir')}<select id="sDir">${opts([['1', (term[0]?.name || '') + ' → ' + (term.at(-1)?.name || '')], ['-1', (term.at(-1)?.name || '') + ' → ' + (term[0]?.name || '')]], '1')}</select></label>
       <label>${t('setup.time')}<input id="sTime" type="time" value="${cfg.time}"></label>
       <label>${t('setup.season')}<select id="sSeason">${opts(['spring', 'summer', 'autumn', 'winter'].map(x => [x, t('season.' + x)]), cfg.season)}</select></label>
-      <label>${t('setup.weather')}<select id="sWeather">${opts(['live', 'clear', 'cloudy', 'lightRain', 'heavyRain', 'thunder', 'fog', 'snow', 'freezingRain', 'storm'].map(x => [x, t('weather.' + x)]), cfg.weather)}</select></label>
+      <label>${t('setup.weather')}<select id="sWeather">${opts(['live', 'clear', 'cloudy', 'lightRain', 'heavyRain', 'thunder', 'fog', 'snow', 'freezingRain', 'storm', 'drizzle', 'hail', 'frost'].map(x => [x, t('weather.' + x)]), cfg.weather)}</select></label>
       <label class="chk"><input id="sDyn" type="checkbox" checked> ${t('setup.dynamic')}</label>
       <label>${t('setup.difficulty')}<select id="sDiff">${opts(['beginner', 'advanced', 'expert'].map(x => [x, t('diff.' + x)]), cfg.difficulty)}</select></label>
       <label class="chk"><input id="sTraffic" type="checkbox" checked> ${t('setup.traffic')}</label><label class="chk"><input id="sEvents" type="checkbox" checked> ${t('setup.events')}</label>
@@ -195,7 +195,7 @@ export class UI {
   hudStart(game) {
     this.show('hud'); this.g = game; const drv = game.mode === 'driver'; if (drv) { const kb = mountKeyBar($('#hud') || document.body, game.input); mountFuncRow(kb, game.input, (f) => { if (f === 'map') { this.phone('map'); return true; } if (f === 'help') { if (this.g) this.g.paused = true; this.help(); return true; } return false; }); game.input.block = allBoundKeys(); } else if (game.input) game.input.block = null; $('#hudDriver').hidden = !drv; $('#hudWalk').hidden = drv || game.mode === 'dispatcher'; $('#dispatch').hidden = game.mode !== 'dispatcher';
     $('#touch').hidden = !('ontouchstart' in window);
-    $('#btnRecover').onclick = () => this.g?.recoverPlayer?.(); $('#btnNav').onclick = () => { const g = this.g; if (!g?.navToPlatform) return; if (g.nav) { g.nav = null; g.navUpdate(); } else g.navToPlatform(); }; // 8.1
+    $('#btnRecover').onclick = () => this.g?.recoverPlayer?.(); $('#navSel').onchange = (e) => { const v = e.target.value; e.target.value = ''; if (v) this.g?.navTo?.(v); e.target.blur(); }; // 9.0 $('#btnNav').onclick = () => { const g = this.g; if (!g?.navToPlatform) return; if (g.nav) { g.nav = null; g.navUpdate(); } else g.navToPlatform(); }; // 8.1
     this.buildTouch(game); this.hudT = 0; $('#btnTransfer').hidden = true; $('#btnTransfer').onclick = () => this.transferMenu();
     clearInterval(this.xferIv); this.xferIv = setInterval(() => { if (this.g !== game || !game.running) return; this.transferOptions().then(o => { const b = $('#btnTransfer'); b.hidden = !o.length; b.textContent = '🔁 ' + t('xfer.title') + (o.length ? ' (' + o.length + ')' : ''); }).catch(() => { }); }, 1000); // overstapknop bij stilstand op een overstapstation
   }
@@ -228,7 +228,7 @@ export class UI {
       const H = g.hud; const tr = H.train; let txt = '';
       if (H.station) txt = `📍 ${H.station.name}`; if (tr) { const nx = tr.nextStop; txt += ` 🚆 ${tr.id} → ${tr.run.dest} · ${Math.round(Math.abs(tr.phys.v) * 3.6)} km/h` + (nx ? ` · ${t('hud.next')}: ${nx.name} ${nx.arr ? fmtTime(nx.arr, false) : ''}` : '') + (tr.delay > 60 ? ` (+${Math.round(tr.delay / 60)})` : ''); }
       if (H.conductor) txt += ` · ⭐ ${H.conductor.conductor} · ${t('cond.checks')} ${H.conductor.checks}` + (H.conductor.state.obstruction ? ' · ⚠ ' + t('cond.obstructedShort') : '') + (H.conductor.state.incident && !H.conductor.state.incident.reported ? ' · 🚑 ' + t('cond.incidentShort') : '');
-      $('#walkInfo').textContent = txt + (g.tickets.length ? ` · 🎫 ${g.tickets.length}` : ''); $('#navInfo').textContent = g.navText || ''; $('#btnNav').hidden = H.space !== 'station';
+      $('#walkInfo').textContent = txt + (g.tickets.length ? ` · 🎫 ${g.tickets.length}` : ''); $('#navInfo').textContent = g.navText || ''; $('#btnNav').hidden = H.space !== 'station'; { const sel = $('#navSel'); sel.hidden = H.space !== 'station'; const sv = g.player?.space?.sv; if (sel && !sel.hidden && sel._sv !== sv && g.navTargets) { sel._sv = sv; sel.innerHTML = '<option value="">🧭 Doel…</option>' + g.navTargets().map(t => `<option value="${t.id}">${t.label}</option>`).join(''); } }
     }
     if (g.mode === 'dispatcher' && this.disp) this.disp.draw();
     if (settings.showDiag) this.diag(); else $('#diag').hidden = true;
@@ -252,6 +252,26 @@ export class UI {
       chunks: g.world?.chunks?.size ?? null, trainsSim: g.traffic?.trains?.length ?? null, trainsRendered: g.views?.size ?? null, stations: g.stationViews?.size ?? null,
       passengers: g.crowd?.people?.length ?? null, route: g.route?.data?.id, mode: g.mode, camMode: g.camMode, camPreset: settings.camPreset };
   }
+  // 9.0 Wereldpakketten: downloadbeheer (voortgang, benodigde ruimte, pauzeren/hervatten, integriteit, updates, verwijderen)
+  async packsScreen() { this.show('packsScreen'); const body = $('#packsBody'); const PM = this.packs || (this.packs = new (await import('../world/packs.js')).PackManager());
+    if (!PM.supported) { body.innerHTML = '<p class="bad">Cache Storage of WebCrypto is niet beschikbaar (open het spel via http://localhost of https). Online spelen werkt gewoon.</p>'; return; }
+    let M; try { M = await PM.load(); } catch (e) { body.innerHTML = '<p class="bad">Pakketlijst niet geladen: ' + e.message + '</p>'; return; }
+    const mb = (b) => (b / 1e6).toFixed(1) + ' MB'; const est = await PM.space();
+    const draw = async () => { const rows = [];
+      for (const pk of M.packs) { const st = await PM.status(pk); const pct = Math.round(100 * st.have / st.total);
+        rows.push(`<div class="packRow" data-id="${pk.id}"><div><b>${pk.name}</b> <span class="muted small">v${pk.version} · ${pk.files.length} bestanden · ${mb(pk.bytes)}${pk.routes ? ' · ' + pk.routes.length + ' routes' : ''}</span>
+          <div class="bar"><i style="width:${pct}%"></i></div><span class="small">${st.installed ? '✅ geïnstalleerd' : st.running ? '⏬ bezig…' : st.have ? `⏸ ${pct}% (nog ${mb(st.need)})` : `nodig: ${mb(st.need)}`}${st.stale ? ` · ⚠ ${st.stale} verouderd → bijwerken` : ''}</span></div>
+          <div class="row">${st.running ? '<button data-a="pause">Pauzeren</button>' : `<button data-a="install">${st.have ? (st.installed ? (st.stale ? 'Bijwerken' : 'Opnieuw') : 'Hervatten') : 'Downloaden'}</button>`}${st.have ? '<button data-a="verify">Controleren</button><button data-a="remove">Verwijderen</button>' : ''}</div></div>`); }
+      body.innerHTML = (est ? `<p class="small muted">Opslag: ${mb(est.usage || 0)} gebruikt van ${mb(est.quota || 0)} beschikbaar.</p>` : '') + rows.join(''); };
+    body.onclick = async (e) => { const a = e.target.dataset?.a; if (!a) return; const pk = M.packs.find(p => p.id === e.target.closest('.packRow').dataset.id); const info = (t) => this.toast(t, "info");
+      if (a === 'install') { const need = (await PM.status(pk)).need, sp = await PM.space(); if (sp && sp.quota && sp.quota - sp.usage < need) { info('Onvoldoende opslagruimte: ' + mb(need) + ' nodig'); return; }
+        const pr = PM.install(pk, (p) => { const row = body.querySelector(`[data-id="${pk.id}"]`); if (row) { row.querySelector('.bar i').style.width = Math.round(100 * p.done / p.total) + '%'; row.querySelector('.small:last-of-type').textContent = `⏬ ${p.done}/${p.total} · ${mb(p.bytes)}`; } });
+        await draw(); const r = await pr; info(r === 'ok' ? pk.name + ': geïnstalleerd en gecontroleerd' : r === 'paused' ? pk.name + ': gepauzeerd' : pk.name + ': ' + (r.errors?.length || 0) + ' fouten'); }
+      else if (a === 'pause') PM.pause(pk.id);
+      else if (a === 'verify') { const v = await PM.verify(pk); info(`${pk.name}: ${v.ok} bestanden in orde${v.bad.length ? ', ' + v.bad.length + ' beschadigd (opnieuw downloaden)' : ''}`); }
+      else if (a === 'remove') { const n = await PM.remove(pk); info(`${pk.name}: ${n} bestanden verwijderd`); }
+      await draw(); };
+    await draw(); }
   exportDiag() { const r = this.diagReport(); const a = document.createElement('a'); a.download = 'railworld-diagnose-' + Date.now() + '.json'; a.href = URL.createObjectURL(new Blob([JSON.stringify(r, null, 1)], { type: 'application/json' })); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); this.toast('Diagnoserapport opgeslagen', 'good'); return r; }
   diag() {
     const g = this.g, i = g.r.info(), m = performance.memory; const el = $('#diag'); el.hidden = false; this.fps = this.fps || { n: 0, t: performance.now(), v: 0, ft: 0 };

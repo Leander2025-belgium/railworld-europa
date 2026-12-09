@@ -80,6 +80,7 @@ export class Game {
     // weer
     let wtype = cfg.weather || 'clear'; this.liveWx = null;
     if (wtype === 'live') { const mid = D.route.stations[Math.floor(D.route.stations.length / 2)] || D.route.stations[0]; this.liveWx = mid ? await liveWeather(mid.lat, mid.lon) : null; wtype = this.liveWx?.type || 'clear'; if (!this.liveWx) bus.emit('toast', { text: t('weather.liveFail'), kind: 'info' }); else bus.emit('toast', { text: `${t('weather.live')}: ${t('weather.' + wtype)} · ${Math.round(this.liveWx.temp)} °C (Open-Meteo)`, kind: 'info' }); }
+    this.liveRoute = cfg.weather === 'live' ? D.route.stations : null; this.liveT = 0;
     this.weather = new Weather({ season: cfg.season || 'summer', type: wtype, dynamic: cfg.weather === 'live' ? false : (cfg.dynamicWeather ?? true) });
     this.day = cfg.dayOfYear ?? SEASON_DAY[this.weather.season];
     // spelertrein voorbereiden (machinist/conducteur/carrière)
@@ -239,6 +240,9 @@ export class Game {
     this.traffic.step(h);
     this.disruptions.update(h, this.weather);
     this.weather.update(h);
+    // 9.0: live weer verandert geografisch tijdens de reis: elke 10 spelminuten opnieuw op de positie van de trein (offline → huidig weer blijft)
+    if (this.liveRoute && (this.liveT = (this.liveT || 0) + h) > 600 && !this.liveBusy) { this.liveT = 0; const tr = this.focusTrain && this.focusTrain(); const near = tr && this.liveRoute.reduce((b, st) => { const v = this.infra.stationById[st.id]; const d = v ? Math.abs(v.s - tr.sFront) : 1e12; return d < b.d ? { d, st } : b; }, { d: 1e12, st: null }).st;
+      if (near) { this.liveBusy = true; liveWeather(near.lat, near.lon).then(v => { this.liveBusy = false; if (!v || !v.type) return; this.liveWx = v; if (v.type !== this.weather.type) { this.weather.set(v.type); bus.emit('toast', { text: `${t('weather.live')} ${near.name}: ${t('weather.' + v.type)} · ${Math.round(v.temp)} °C`, kind: 'info' }); } }); } }
   }
   updateWorld(dt) {
     const cw = this.cameraWorld(); const dir = new THREE.Vector3(); this.camera.getWorldDirection(dir);

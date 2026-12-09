@@ -1,5 +1,5 @@
 {
- "menu.sub": "8 real European routes at true scale · 53 train types",
+ "menu.sub": "70 real routes in 8 countries at true scale · ±9,000 route km · 60 train types",
  "menu.continue": "Continue",
  "menu.new": "New run",
  "menu.free": "Free world (all trains)",
@@ -457,5 +457,8 @@
  "msg.wake": "Good morning! You are awake.",
  "menu.planner": "Journey planner",
  "msg.start.free": "Free mode at {st}: walk around, take the lift or escalator and explore the station.",
- "prof.extreme": "Extreme Reality"
+ "prof.extreme": "Extreme Reality",
+ "weather.drizzle": "Drizzle",
+ "weather.hail": "Hail",
+ "weather.frost": "Frost / rime"
 }

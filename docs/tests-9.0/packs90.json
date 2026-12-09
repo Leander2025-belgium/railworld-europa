@@ -1,0 +1,22 @@
+{
+ "pack": "LU",
+ "files": 8,
+ "bytes": 6741243,
+ "first": "paused",
+ "afterPause": 2,
+ "second": "ok",
+ "progress": 6,
+ "installed": true,
+ "verify": {
+  "ok": 8,
+  "bad": []
+ },
+ "verifyCorrupt": 1,
+ "repairedStatus": true,
+ "screen": 10,
+ "removed": 8,
+ "afterRemove": 0,
+ "offline": "ok",
+ "errors": [],
+ "pass": true
+}

@@ -1,0 +1,72 @@
+{
+ "station": "Brugge",
+ "targets": 7,
+ "out": [
+  {
+   "t": "Perron 1",
+   "kind": "platform",
+   "n": 19,
+   "walked": true,
+   "arrived": true,
+   "cleared": true,
+   "y": 0.75
+  },
+  {
+   "t": "Perron 2",
+   "kind": "platform",
+   "n": 9,
+   "walked": true,
+   "arrived": true,
+   "cleared": true,
+   "y": 0.63
+  },
+  {
+   "t": "Perron 3",
+   "kind": "platform",
+   "n": 18,
+   "walked": true,
+   "arrived": true,
+   "cleared": true,
+   "y": 0.76
+  },
+  {
+   "t": "Perron 4",
+   "kind": "platform",
+   "n": 18,
+   "walked": true,
+   "arrived": true,
+   "cleared": true,
+   "y": 0.75
+  },
+  {
+   "t": "Winkel: Bakkerij",
+   "kind": "shop",
+   "n": 11,
+   "walked": true,
+   "arrived": true,
+   "cleared": true,
+   "y": -3.2
+  },
+  {
+   "t": "Ticketautomaat",
+   "kind": "ticket",
+   "n": 6,
+   "walked": true,
+   "arrived": true,
+   "cleared": true,
+   "y": -0.92
+  },
+  {
+   "t": "Uitgang / stationsplein",
+   "kind": "exit",
+   "n": 1,
+   "walked": true,
+   "arrived": true,
+   "cleared": true,
+   "y": -0.7
+  }
+ ],
+ "select": 0,
+ "errors": [],
+ "pass": true
+}

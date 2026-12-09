@@ -25,7 +25,7 @@ class App {
     const on = (id, f) => document.getElementById(id).onclick = f;
     on('btnContinue', () => this.loadSave(this.saves.latest().id)); on('btnNew', () => this.ui.newRide()); on('btnFree', () => { this.freeMode = true; this.ui.newRide('passenger'); });
     on('btnDriver', () => this.ui.newRide('driver')); on('btnPassenger', () => this.ui.newRide('passenger')); on('btnConductor', () => this.ui.newRide('conductor')); on('btnDispatcher', () => this.ui.newRide('dispatcher'));
-    on('btnCareer', () => this.ui.career()); on('btnCollection', () => this.ui.collection()); on('btnMap', () => this.ui.worldMap()); on('btnSettings', () => this.ui.settingsScreen());
+    on('btnCareer', () => this.ui.career()); on('btnCollection', () => this.ui.collection()); on('btnMap', () => this.ui.worldMap()); on('btnSettings', () => this.ui.settingsScreen()); on('btnPacks', () => this.ui.packsScreen()); // 9.0
     on('btnChallenges', () => challengesScreen(this.ui)); on('btnRandom', () => randomRide(this)); on('btnPlanner', () => journeyPlanner(this.ui)); on('btnScenEd', () => scenarioEditor(this.ui)); on('btnLivEd', () => liveryEditor(this.ui)); // 7.2 (P3)
     on('btnTutorial', () => this.start({ route: DEFAULT_ROUTE, mode: 'driver', trainId: 'br430', dir: 1, from: 'celle', to: 'isernhagen', time: 10 * 3600 + 600, season: 'spring', weather: 'clear', dynamicWeather: false, difficulty: 'advanced', traffic: true, events: false, tutorial: true }));
     document.querySelectorAll('[data-back]').forEach(b => b.onclick = () => this.ui.menu());
@@ -123,3 +123,6 @@ class App {
 }
 document.documentElement.style.setProperty('--btnScale', settings.btnScale || 1); // 7.0: knopgrootte (balk en touch)
 new App().init();
+
+// 9.0: service worker voor offline spelen met wereldpakketten (alleen via http(s), nooit verplicht)
+if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol) && !/[?&]nosw\b/.test(location.search)) navigator.serviceWorker.register('./sw.js').catch(() => { });

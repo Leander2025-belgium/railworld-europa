@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>Treinsimulator Deutschland 2.0</title>
+<title>RAILWORLD EUROPE 9.0 — BEYOND REALITY</title>
 <meta name="description" content="Duitse spoorwegsimulator: Hamburg – Hannover op ware schaal, 30 treinen, machinist, passagier, conducteur en treindienstleider.">
 <script type="importmap">{"imports":{"three":"./vendor/three/three.module.js","three/addons/":"./vendor/three/addons/"}}</script>
 <link rel="stylesheet" href="src/ui/style.css">
@@ -14,14 +14,14 @@
  <section id="menu" class="screen">
   <canvas id="showroom"></canvas>
   <div class="menuPanel">
-   <div class="brand"><div class="logo">🚆</div><div><h1>Treinsimulator <span>Deutschland 2.0</span></h1><p data-i18n="menu.sub"></p></div></div>
+   <div class="brand"><div class="logo">🚆</div><div><h1>RAILWORLD EUROPE <span>9.0 — BEYOND REALITY</span></h1><p data-i18n="menu.sub"></p></div></div>
    <button id="btnContinue" class="big primary" data-i18n="menu.continue" hidden></button>
    <button id="btnNew" class="big" data-i18n="menu.new"></button>
    <button id="btnFree" class="big" data-i18n="menu.free"></button>
    <div class="row4"><button id="btnDriver" data-i18n="mode.driver"></button><button id="btnPassenger" data-i18n="mode.passenger"></button><button id="btnConductor" data-i18n="mode.conductor"></button><button id="btnDispatcher" data-i18n="mode.dispatcher"></button></div>
    <div class="row4"><button id="btnCareer" data-i18n="menu.career"></button><button id="btnTutorial" data-i18n="menu.tutorial"></button><button id="btnCollection" data-i18n="menu.collection"></button><button id="btnMap" data-i18n="menu.map"></button></div>
    <div class="row4"><button id="btnChallenges" data-i18n="menu.challenges"></button><button id="btnRandom" data-i18n="menu.random"></button><button id="btnPlanner" data-i18n="menu.planner"></button><button id="btnScenEd" data-i18n="menu.scenEditor"></button><button id="btnLivEd" data-i18n="menu.livEditor"></button></div>
-   <button id="btnSettings" data-i18n="menu.settings"></button>
+   <div class="row2"><button id="btnSettings" data-i18n="menu.settings"></button><button id="btnPacks">📦 Wereldpakketten</button></div>
    <div id="menuCareer" class="muted"></div>
   </div>
  </section>
@@ -31,7 +31,8 @@
  <section id="p3Screen" class="screen panel" hidden><div id="p3Body"></div><button data-back data-i18n="ui.back"></button></section>
  <section id="careerScreen" class="screen panel" hidden><h2 data-i18n="menu.career"></h2><div id="careerBody"></div><button data-back data-i18n="ui.back"></button></section>
  <section id="settingsScreen" class="screen panel" hidden><h2 data-i18n="menu.settings"></h2><div id="settingsBody"></div><div class="row"><button class="primary" id="btnSettingsSave" data-i18n="ui.save"></button><button data-back data-i18n="ui.back"></button></div></section>
- <section id="loading" class="screen" hidden><div class="loadBox"><h2>Treinsimulator Deutschland</h2><div class="bar"><i id="loadBar"></i></div><div id="loadTxt"></div><div id="loadTip" class="muted"></div></div></section>
+ <section id="packsScreen" class="screen panel" hidden><h2>📦 Wereldpakketten</h2><p class="muted small">Download per land de routes, dienstregelingen en het landgebruik, plus de treinmodellen, om offline te spelen. Elk bestand wordt met SHA-256 gecontroleerd. Pauzeren en hervatten slaat reeds gecontroleerde bestanden over.</p><div id="packsBody"></div><button data-back data-i18n="ui.back"></button></section>
+ <section id="loading" class="screen" hidden><div class="loadBox"><h2>RAILWORLD EUROPE 9.0</h2><div class="bar"><i id="loadBar"></i></div><div id="loadTxt"></div><div id="loadTip" class="muted"></div></div></section>
  <section id="hud" class="screen" hidden>
   <button id="btnTransfer" class="xfer" hidden>🔁</button>
   <div id="hudTop"><span id="clock"></span></div>
@@ -39,7 +40,7 @@
    <div class="speed"><b id="hSpeed">0</b><small>km/h</small><span id="hLim" class="lim">--</span></div>
    <div class="info"><div><span data-i18n="hud.nextLimit"></span> <b id="hNext"></b></div><div><span data-i18n="hud.signal"></span> <b id="hSig"></b></div><div id="hStop"></div><div id="hLever"></div><div id="hBrake" class="muted"></div><div id="hLzb" class="lzb"></div><div id="hProt" class="lamps"></div><div id="hStatus" class="status"></div><div id="hEnergy" class="muted"></div></div>
   </div>
-  <div id="hudWalk"><div id="walkInfo"></div><div id="navInfo"></div><div class="walkBtns"><button id="btnRecover" title="Terug naar de laatste geldige plek">⟲ Speler herstellen</button><button id="btnNav" title="Toon de looproute naar je perron">🧭 Naar perron</button></div></div>
+  <div id="hudWalk"><div id="walkInfo"></div><div id="navInfo"></div><div class="walkBtns"><button id="btnRecover" title="Terug naar de laatste geldige plek">⟲ Speler herstellen</button><select id="navSel" title="Navigatiedoel kiezen" hidden></select><button id="btnNav" title="Toon de looproute naar je perron">🧭 Naar perron</button></div></div>
   <div id="dispatch" hidden><canvas></canvas></div>
   <div id="prompt" hidden></div>
   <div id="announce" hidden></div>

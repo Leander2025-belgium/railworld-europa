@@ -12,18 +12,22 @@ export const WEATHER_TYPES = {
   fog: { cloud: 0.6, rain: 0, snow: 0, fog: 1, wind: 0.05, vis: 450, dark: 0.2 },
   snow: { cloud: 0.9, rain: 0, snow: 0.8, fog: 0.4, wind: 0.45, vis: 2500, dark: 0.3, cold: true },
   freezingRain: { cloud: 0.95, rain: 0.5, snow: 0, fog: 0.3, wind: 0.4, vis: 5000, dark: 0.4, cold: true, ice: true },
-  storm: { cloud: 1, rain: 0.7, snow: 0, fog: 0.3, wind: 1.3, vis: 4500, dark: 0.55 }
+  storm: { cloud: 1, rain: 0.7, snow: 0, fog: 0.3, wind: 1.3, vis: 4500, dark: 0.55 },
+  // 9.0: motregen, hagel, rijp/vorst
+  drizzle: { cloud: 0.9, rain: 0.14, snow: 0, fog: 0.35, wind: 0.3, vis: 6000, dark: 0.3 },
+  hail: { cloud: 1, rain: 0.45, snow: 0, hail: 0.7, fog: 0.3, wind: 0.95, vis: 3000, dark: 0.6, lightning: true },
+  frost: { cloud: 0.2, rain: 0, snow: 0, fog: 0.15, wind: 0.1, vis: 15000, dark: 0, cold: true, rime: true }
 };
 const SEASON_WEATHER = {
   spring: { clear: 3, cloudy: 3, lightRain: 3, heavyRain: 1, thunder: 0.5, fog: 1 },
-  summer: { clear: 5, cloudy: 2, lightRain: 1.5, heavyRain: 1, thunder: 1.5, fog: 0.3, storm: 0.3 },
-  autumn: { clear: 2, cloudy: 3, lightRain: 3, heavyRain: 2, fog: 2.5, storm: 1 },
-  winter: { clear: 2, cloudy: 3, snow: 3, fog: 2, freezingRain: 0.8, lightRain: 1 }
+  summer: { clear: 5, cloudy: 2, lightRain: 1.5, heavyRain: 1, thunder: 1.5, fog: 0.3, storm: 0.3, hail: 0.3 },
+  autumn: { clear: 2, cloudy: 3, lightRain: 3, heavyRain: 2, fog: 2.5, storm: 1, drizzle: 2.5 },
+  winter: { clear: 2, cloudy: 3, snow: 3, fog: 2, freezingRain: 0.8, lightRain: 1, drizzle: 1, frost: 1.5 }
 };
 export const SEASON_DAY = { spring: 110, summer: 190, autumn: 285, winter: 15 };
 
 // 7.1: onbekende/korte namen (bv. 'rain') niet meer als NaN-toestand laten doorlopen (gaf zwart beeld)
-const ALIAS = { rain: 'lightRain', regen: 'lightRain', sun: 'clear', thunderstorm: 'thunder', sneeuw: 'snow', mist: 'fog' };
+const ALIAS = { motregen: 'drizzle', hagel: 'hail', rijp: 'frost', vorst: 'frost', rain: 'lightRain', regen: 'lightRain', sun: 'clear', thunderstorm: 'thunder', sneeuw: 'snow', mist: 'fog' };
 export const weatherType = (t) => WEATHER_TYPES[t] ? t : WEATHER_TYPES[ALIAS[t]] ? ALIAS[t] : 'clear';
 export class Weather {
   constructor(o = {}) {
@@ -36,7 +40,8 @@ export class Weather {
   pickNext() { const w = SEASON_WEATHER[this.season]; const tot = Object.values(w).reduce((a, b) => a + b, 0); let r = this.rng() * tot; for (const [k, v] of Object.entries(w)) { r -= v; if (r <= 0) return k; } return 'cloudy'; }
   update(dt) {
     if (this.dynamic) { this.next -= dt; if (this.next <= 0) { this.next = 900 + this.rng() * 1800; this.set(this.pickNext()); } }
-    const k = Math.min(1, dt / 90); for (const key of ['cloud', 'rain', 'snow', 'fog', 'wind', 'dark']) this.s[key] = lerp(this.s[key], this.target[key], k);
+    const k = Math.min(1, dt / 90); for (const key of ['cloud', 'rain', 'snow', 'fog', 'wind', 'dark']) this.s[key] = lerp(this.s[key], this.target[key], k); this.s.hail = lerp(this.s.hail || 0, this.target.hail || 0, k);
+    this.rime = clamp((this.rime || 0) + (this.target.rime ? dt / 1200 : -dt / 900), 0, 1); /* 9.0: rijp bouwt traag op en smelt weg */
     this.s.vis = lerp(this.s.vis, this.target.vis, k); this.s.lightning = this.target.lightning; this.s.ice = this.target.ice;
     this.wet = clamp(this.wet + (this.s.rain > 0.05 ? this.s.rain * dt / 300 : -dt / 2400), 0, 1);
     if (this.target.cold) this.snowCover = clamp(this.snowCover + this.s.snow * dt / 900, 0, 1); else if (this.season !== 'winter') this.snowCover = clamp(this.snowCover - dt / 1800, 0, 1);
@@ -45,9 +50,9 @@ export class Weather {
     if (this.thunderIn != null) { this.thunderIn -= dt; if (this.thunderIn <= 0) { this.thunderIn = null; this.onThunder && this.onThunder(); } }
   }
   // adhesiefactor voor de fysica
-  adhesion() { let a = 1 - this.wet * 0.25; if (this.season === 'autumn' && this.wet > 0.3) a -= 0.18; if (this.snowCover > 0.3) a -= 0.12; if (this.s.ice) a = Math.min(a, 0.45); return clamp(a, 0.35, 1); }
+  adhesion() { let a = 1 - this.wet * 0.25; if (this.season === 'autumn' && this.wet > 0.3) a -= 0.18; if (this.snowCover > 0.3) a -= 0.12; if (this.s.ice) a = Math.min(a, 0.45); if (this.rime > 0.2) a = Math.min(a, 1 - this.rime * 0.3); if ((this.s.hail || 0) > 0.2) a -= 0.05; return clamp(a, 0.35, 1); }
   atmosphere() { return { cloud: this.s.cloud, fog: this.s.fog, visibility: this.s.vis, darkness: this.s.dark - this.flash * 0.6 }; }
-  snapshot() { return { season: this.season, type: this.type, dynamic: this.dynamic, wet: this.wet, snowCover: this.snowCover }; }
+  snapshot() { return { season: this.season, type: this.type, dynamic: this.dynamic, wet: this.wet, snowCover: this.snowCover, rime: this.rime || 0 }; }
 }
 // zonnestand (vereenvoudigd) voor dag-van-het-jaar en lokale tijd (s)
 export function sunDirection(dayOfYear, tSec, lat = 53) {
@@ -67,26 +72,26 @@ export class Precip {
     this.seed = new Float32Array(maxDrops * 3); for (let i = 0; i < this.seed.length; i++) this.seed[i] = Math.random();
   }
   update(dt, cam, w, vel) {
-    const t = performance.now() / 1000, R = 28, H = 22; const nr = Math.floor(this.max * w.s.rain), ns = Math.floor(this.max * w.s.snow); const wind = w.s.wind * 6;
+    const t = performance.now() / 1000, R = 28, H = 22; const hail = (w.s.hail || 0) > (w.s.snow || 0), nr = Math.floor(this.max * w.s.rain), ns = Math.floor(this.max * Math.max(w.s.snow, (w.s.hail || 0) * 0.5)); /* 9.0: hagel = snelle, grotere korrels */ const wind = w.s.wind * 6;
     for (let i = 0; i < this.max; i++) {
       const sx = this.seed[i * 3], sy = this.seed[i * 3 + 1], sz = this.seed[i * 3 + 2];
       if (i < nr) { const fall = 9 + sy * 4; const y = H - ((t * fall + sy * H) % H); const x = cam.x + (sx - 0.5) * 2 * R + wind * 0.4 - (vel?.x || 0) * 0.05; const z = cam.z + (sz - 0.5) * 2 * R - (vel?.z || 0) * 0.05; const k = i * 6; this.pos[k] = x; this.pos[k + 1] = cam.y - 6 + y; this.pos[k + 2] = z; this.pos[k + 3] = x + wind * 0.04 - (vel?.x || 0) * 0.012; this.pos[k + 4] = cam.y - 6 + y - 0.45; this.pos[k + 5] = z - (vel?.z || 0) * 0.012; }
       else { const k = i * 6; this.pos[k] = this.pos[k + 3] = 0; this.pos[k + 1] = this.pos[k + 4] = -9999; this.pos[k + 2] = this.pos[k + 5] = 0; }
-      if (i < ns) { const fall = 1.2 + sy * 0.6; const y = H - ((t * fall + sy * H) % H); const k = i * 3; this.spos[k] = cam.x + ((sx - 0.5) * 2 * R + Math.sin(t + i) * 0.6 + wind * 0.5 * t % (2 * R)) % R; this.spos[k + 1] = cam.y - 6 + y; this.spos[k + 2] = cam.z + (sz - 0.5) * 2 * R + Math.cos(t * 0.7 + i) * 0.6; }
+      if (i < ns) { const fall = hail ? 14 + sy * 5 : 1.2 + sy * 0.6; const y = H - ((t * fall + sy * H) % H); const k = i * 3; this.spos[k] = cam.x + ((sx - 0.5) * 2 * R + Math.sin(t + i) * 0.6 + wind * 0.5 * t % (2 * R)) % R; this.spos[k + 1] = cam.y - 6 + y; this.spos[k + 2] = cam.z + (sz - 0.5) * 2 * R + Math.cos(t * 0.7 + i) * 0.6; }
       else { const k = i * 3; this.spos[k + 1] = -9999; }
     }
     this.rain.geometry.attributes.position.needsUpdate = true; this.snow.geometry.attributes.position.needsUpdate = true;
-    this.rain.visible = nr > 0; this.snow.visible = ns > 0;
+    this.rain.visible = nr > 0; this.snow.visible = ns > 0; this.snow.material.size = hail ? 0.05 : 0.09;
   }
 }
 
 // Optioneel echt weer (Open-Meteo, geen sleutel nodig). Cache 1 uur in localStorage; offline → null (gekozen weer blijft).
 // WMO-weercode → speltype.
-export function wmoToType(code, wind = 0) {
-  if (code == null) return null; if (wind > 60) return 'storm';
-  if (code >= 95) return 'thunder'; if (code === 56 || code === 57 || code === 66 || code === 67) return 'freezingRain';
+export function wmoToType(code, wind = 0, temp = null) {
+  if (code == null) return null; if (wind > 60) return 'storm'; if (code <= 3 && temp != null && temp < -1) return 'frost';
+  if (code === 96 || code === 99) return 'hail'; if (code >= 95) return 'thunder'; if (code === 56 || code === 57 || code === 66 || code === 67) return 'freezingRain';
   if ((code >= 71 && code <= 77) || code === 85 || code === 86) return 'snow'; if (code >= 63 && code <= 65 || code === 81 || code === 82) return 'heavyRain';
-  if ((code >= 51 && code <= 61) || code === 80) return 'lightRain'; if (code === 45 || code === 48) return 'fog'; if (code >= 2) return 'cloudy'; return 'clear';
+  if (code >= 51 && code <= 55) return 'drizzle'; if (code === 61 || code === 80) return 'lightRain'; if (code === 45 || code === 48) return 'fog'; if (code >= 2) return 'cloudy'; return 'clear';
 }
 export async function liveWeather(lat, lon) {
   const key = 'rw.wx.' + lat.toFixed(1) + ',' + lon.toFixed(1);
@@ -95,7 +100,7 @@ export async function liveWeather(lat, lon) {
   try {
     const r = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat.toFixed(3)}&longitude=${lon.toFixed(3)}&current=weather_code,temperature_2m,wind_speed_10m,precipitation`, { signal: ac.signal });
     if (!r.ok) return null; const j = await r.json(); const c = j.current || {};
-    const v = { type: wmoToType(c.weather_code, c.wind_speed_10m), temp: c.temperature_2m, wind: c.wind_speed_10m, code: c.weather_code, source: 'Open-Meteo' };
+    const v = { type: wmoToType(c.weather_code, c.wind_speed_10m, c.temperature_2m), temp: c.temperature_2m, wind: c.wind_speed_10m, code: c.weather_code, source: 'Open-Meteo' };
     try { localStorage.setItem(key, JSON.stringify({ t: Date.now(), v })); } catch { } return v;
   } catch { return null; } finally { clearTimeout(to); }
 }

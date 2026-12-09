@@ -28,9 +28,20 @@ export function installAssist(game) {
     const path = pathToPlatform(sv, { ...P.p }, tgt.pl);
     if (!path) { game.nav = null; toast('Geen looproute gevonden', 'bad'); return null; }
     const idx = sv.st.platforms.indexOf(tgt.pl) + 1;
-    game.nav = { sv, pl: tgt.pl, path, i: 1, label: `Perron ${idx}` + (tgt.train ? ` (${tgt.train.run?.line || tgt.train.id} → ${tgt.train.run?.dest || ''})` : '') };
+    game.nav = { sv, pl: tgt.pl, path, i: 1, done: (p) => { const zc = (tgt.pl.lat0 + tgt.pl.lat1) / 2; return Math.abs(p.z - zc) < Math.abs(tgt.pl.lat1 - tgt.pl.lat0) / 2 && Math.abs(p.y - 0.76) < 0.3; }, label: `Perron ${idx}` + (tgt.train ? ` (${tgt.train.run?.line || tgt.train.id} → ${tgt.train.run?.dest || ''})` : '') };
     navMarkers(); return game.nav;
   };
+  // 9.0: navigatie naar een gekozen doel: elk perron, winkel/kiosk, ticketautomaat of uitgang (stationsplein)
+  game.navTargets = () => { const s = P.space; if (s?.kind !== 'station') return []; const sv = s.sv, out = [];
+    sv.st.platforms.forEach((pl, i) => out.push({ id: 'pl:' + i, kind: 'platform', label: `Perron ${i + 1}`, pl }));
+    const seen = new Set(); for (const it of sv.inter || []) { if (it.kind !== 'shop' && it.kind !== 'ticket') continue; const key = it.kind + (it.name || '') + Math.round(it.x / 20); if (seen.has(key)) continue; seen.add(key);
+      out.push({ id: 'it:' + out.length, kind: it.kind, label: it.kind === 'ticket' ? 'Ticketautomaat' : `Winkel: ${it.name || 'kiosk'}`, pt: it.door ? { x: it.door.x, y: it.y, z: it.door.z } : it }); }
+    const ex = sv.nodes?.plaza || sv.nodes?.plazaFront || sv.nodes?.entrance; if (ex) out.push({ id: 'exit', kind: 'exit', label: 'Uitgang / stationsplein', pt: ex });
+    return out; };
+  game.navTo = (id) => { const T = game.navTargets().find(t => t.id === id); if (!T) return null; if (T.kind === 'platform') return game.navToPlatform(T.pl);
+    const sv = P.space.sv, q = T.pt, R = T.kind === 'exit' ? 4 : 2.6, near = (n) => Math.hypot(n.x - q.x, n.z - q.z) < R && Math.abs(n.y - q.y) < 0.7;
+    const path = pathTo(sv, { ...P.p }, near); if (!path) { game.nav = null; navMarkers(); toast('Geen looproute gevonden naar ' + T.label, 'bad'); return null; }
+    game.nav = { sv, path, i: 1, label: T.label, done: (p) => Math.hypot(p.x - q.x, p.z - q.z) < R + 0.8 && Math.abs(p.y - q.y) < 0.8 }; navMarkers(); return game.nav; };
   let markers = null;
   function navMarkers() { if (markers) { markers.parent?.remove(markers); markers = null; } const N = game.nav; if (!N) return;
     markers = new THREE.Group(); const m = new THREE.MeshBasicMaterial({ color: 0x29d36a, transparent: true, opacity: 0.85, depthWrite: false }); const g = new THREE.ConeGeometry(0.22, 0.5, 8); g.rotateX(Math.PI / 2);
@@ -40,7 +51,7 @@ export function installAssist(game) {
   game.navUpdate = () => {
     const N = game.nav; if (!N) return null; const s = P.space; if (s?.kind !== 'station' || s.sv !== N.sv) { game.nav = null; navMarkers(); return null; }
     while (N.i < N.path.length - 1 && Math.hypot(N.path[N.i].x - P.p.x, N.path[N.i].z - P.p.z) < 1.5) N.i++;
-    const w = N.path[N.i]; const zc = (N.pl.lat0 + N.pl.lat1) / 2; const on = Math.abs(P.p.z - zc) < Math.abs(N.pl.lat1 - N.pl.lat0) / 2 && Math.abs(P.p.y - 0.76) < 0.3;
+    const w = N.path[N.i]; const on = N.done(P.p);
     if (on) { game.nav = null; navMarkers(); toast(`${N.label}: aangekomen`, 'good'); return null; }
     let rest = Math.hypot(w.x - P.p.x, w.z - P.p.z); for (let i = N.i + 1; i < N.path.length; i++) rest += Math.hypot(N.path[i].x - N.path[i - 1].x, N.path[i].z - N.path[i - 1].z);
     const ang = Math.atan2(w.z - P.p.z, w.x - P.p.x) - P.yaw; const rel = Math.atan2(Math.sin(ang), Math.cos(ang)); const arrows = ['⬆', '↗', '➡', '↘', '⬇', '↙', '⬅', '↖'];
