@@ -6,6 +6,7 @@ import { ORIGIN } from '../world/origin.js';
 import { audio } from '../audio/audio.js';
 import { clamp, fmtTime, bus, mulberry } from '../core/util.js';
 import { t } from '../core/i18n.js';
+import { installAssist } from './assist.js';
 
 export function ticketPrice(game, from, to, cls) { const a = game.infra.stationById[from], b = game.infra.stationById[to]; const km = Math.abs(a.s - b.s) / 1000; return Math.round((4 + km * (cls === 1 ? 0.33 : 0.2)) * 10) / 10; }
 export function installPassenger(game) {
@@ -21,6 +22,7 @@ export function installPassenger(game) {
   };
   game.releaseTrainNPCs = (view) => { for (const c of view.cars) for (const p of c.npcs || []) game.crowd.remove(p); };
   bus.on('traffic:despawn', ({ train }) => { const v = game.views.get(train.id); if (v) game.releaseTrainNPCs(v); });
+  installAssist(game); // 8.1: noodknop, navigatie, botsingsweergave
   // ---- portalen: in/uitstappen, rijtuig wisselen ----
   const tmp = new THREE.Vector3();
   game.portals = (pl, input) => {
@@ -41,7 +43,7 @@ export function installPassenger(game) {
     }
   };
   function boardAt(v, d) {
-    const sim = v.sim; let best = null, bd = 1e9;
+    const sim = v.sim; let best = null, bd = 1e9; game.ensureInteriors(v); // 8.1: interieurs bestonden nog niet bij instappen vanaf het perron → instappen faalde stil
     for (let ci = 0; ci < v.cars.length; ci++) { const c = v.cars[ci]; if (!c.I) continue; c.body.updateWorldMatrix(true, false); for (const dr of c.doors) { const w = new THREE.Vector3(dr.d.x, 0.8, dr.d.side * (c.T.W / 2 + 0.7)).applyMatrix4(c.body.matrixWorld); const l = P.space.sv.toLocal(w.x + ORIGIN.x, w.y, w.z + ORIGIN.z); const dd = Math.hypot(l.x - d.x, l.z - d.z); if (dd < bd) { bd = dd; best = { c, ci, dr }; } } }
     if (!best) return; const { c, ci, dr } = best; const I = c.I;
     P.enterCar(v, ci, I, dr.d.x, I.decks[0].y, dr.d.side * (I.hw - 0.4), dr.d.side > 0 ? -Math.PI / 2 : Math.PI / 2); game.cam.yaw = P.yaw;
@@ -124,6 +126,7 @@ export function installPassenger(game) {
     const fw = (I.down('KeyW') || I.down('ArrowUp') ? 1 : 0) - (I.down('KeyS') || I.down('ArrowDown') ? 1 : 0) + (I.axes ? -I.axes.ly : 0) + (game.touchMove?.y || 0);
     const st = (I.down('KeyD') || I.down('ArrowRight') ? 1 : 0) - (I.down('KeyA') || I.down('ArrowLeft') ? 1 : 0) + (I.axes ? I.axes.lx : 0) + (game.touchMove?.x || 0);
     if (game.camMode === 'fp' || game.camMode === 'seat') P.update(dt, { fw: clamp(fw, -1, 1), st: clamp(st, -1, 1), run: I.down('ShiftLeft') }, { portals: game.portals, ignore: (b) => b.tag && b.tag.startsWith('edge:') && false });
+    game.assistFrame(); game.navText = game.navUpdate();
     if (I.hit('KeyE') || I.hit('PadA')) { if (!(conductor && game.clearObstruction())) game.interact(); }
     if (conductor) { if (I.hit('KeyT')) game.conductorAction('close'); if (I.hit('KeyG')) game.conductorAction('depart'); if (I.hit('KeyJ')) bus.emit('ui:announce', game.announcements()); if (I.hit('KeyR') && game.conductorState.incident) game.conductorAction('report'); }
     // eindtussendeuren openen

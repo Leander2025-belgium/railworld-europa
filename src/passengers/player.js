@@ -8,7 +8,9 @@ import { floorAt as interiorFloor } from '../trains/interior.js';
 import { inHole } from '../stations/vertical.js';
 import { ORIGIN } from '../world/origin.js';
 
-const RAD = 0.28, STEP = 0.5, EYE = 1.65;
+// 8.1: centrale loopparameters (stapgrootte, straal, ooghoogte) — ook gebruikt door tools/stationcheck.mjs
+export const WALK = { RAD: 0.28, RAD_CAR: 0.22, STEP: 0.5, EYE: 1.65, DROP: 0.65, ACCEL: 7, DECEL: 9 };
+const RAD = WALK.RAD, STEP = WALK.STEP, EYE = WALK.EYE;
 export class Player {
   constructor() { this.space = null; this.p = { x: 0, y: 0, z: 0 }; this.yaw = 0; this.pitch = 0; this.sitting = null; this.trans = null; this.bob = 0; this.eye = EYE; this.speed = 0; this.prompt = null; this.lift = null; }
   // ---- ruimtes ----
@@ -34,23 +36,33 @@ export class Player {
     if (!this.space) return;
     if (this.trans) { this.trans.t += dt / this.trans.dur; const k = Math.min(1, this.trans.t); const e = k * k * (3 - 2 * k); this.p.x = this.trans.a.x + (this.trans.b.x - this.trans.a.x) * e; this.p.y = this.trans.a.y + (this.trans.b.y - this.trans.a.y) * e; this.p.z = this.trans.a.z + (this.trans.b.z - this.trans.a.z) * e; if (k >= 1) { const f = this.trans.done; this.trans = null; f && f(); } return; }
     if (this.sitting) { this.bob = 0; return; }
-    let fw = input.fw, st = input.st; const run = input.run ? 2.3 : 1;
-    const sp = 1.45 * run; const mx = (Math.cos(this.yaw) * fw - Math.sin(this.yaw) * st), mz = (Math.sin(this.yaw) * fw + Math.cos(this.yaw) * st);
-    const len = Math.hypot(mx, mz); this.speed = len > 0 ? sp : 0;
-    if (len > 0) {
-      const dx = mx / len * sp * dt, dz = mz / len * sp * dt;
-      this.tryMove(dx, dz, ctx);
-      this.bob = Math.sin(performance.now() * 0.011 * run) * 0.025 * (settings.walkBob ?? 0); // 7.0: loopbeweging instelbaar, standaard uit
+    let fw = input.fw, st = input.st; const run = input.run ? (settings.runMul ?? 2.3) : 1;
+    const sp = (settings.walkSpeed ?? 1.45) * run; const mx = (Math.cos(this.yaw) * fw - Math.sin(this.yaw) * st), mz = (Math.sin(this.yaw) * fw + Math.cos(this.yaw) * st);
+    const len = Math.hypot(mx, mz);
+    // 8.1: vloeiend optrekken en natuurlijk uitlopen (snelheidsvector i.p.v. direct aan/uit)
+    const v = this.vel || (this.vel = { x: 0, z: 0 }); const tx = len > 0 ? mx / Math.max(1, len) * sp : 0, tz = len > 0 ? mz / Math.max(1, len) * sp : 0;
+    const k = Math.min(1, dt * (len > 0 ? WALK.ACCEL : WALK.DECEL)); v.x += (tx - v.x) * k; v.z += (tz - v.z) * k; if (len === 0 && Math.hypot(v.x, v.z) < 0.05) v.x = v.z = 0;
+    const vs = Math.hypot(v.x, v.z); this.speed = vs;
+    if (vs > 0) {
+      if (!this.tryMove(v.x * dt, v.z * dt, ctx)) { v.x *= 0.3; v.z *= 0.3; }
+      this.bob = Math.sin(performance.now() * 0.011 * run) * 0.025 * (settings.walkBob ?? 0) * Math.min(1, vs / 1.45); // 7.0: loopbeweging instelbaar, standaard uit
     } else this.bob *= 0.8;
     // vloer
     const fy = this.floorAt(this.p.x, this.p.z, this.p.y); if (fy !== null) this.p.y += (fy - this.p.y) * Math.min(1, dt * 14);
+    // 8.1: laatst geldige positie (voor 'Speler herstellen')
+    this.markValid(dt, fy);
     // portalen
     if (ctx && ctx.portals) ctx.portals(this, input);
   }
+  markValid(dt, fy) { this.validT = (this.validT || 0) + dt; if (fy === null || Math.abs(fy - this.p.y) > 0.08 || this.validT < 0.5) return; this.validT = 0; const s = this.space; this.lastValid = { kind: s.kind, ref: s.kind === 'station' ? s.sv : s.car, p: { ...this.p }, yaw: this.yaw }; }
+  // 8.1: noodknop — terug naar de laatst geldige plek in dezelfde ruimte; anders false (spel kiest dan het stationsplein)
+  recover() { this.trans = null; if (this.vel) this.vel.x = this.vel.z = 0; const s = this.space, L = this.lastValid; if (this.sitting) { this.stand(); return true; }
+    if (s && L && L.kind === s.kind && L.ref === (s.kind === 'station' ? s.sv : s.car) && this.floorAt(L.p.x, L.p.z, L.p.y) !== null) { Object.assign(this.p, L.p); return true; }
+    return false; }
   tryMove(dx, dz, ctx) {
     const nx = this.p.x + dx, nz = this.p.z + dz;
     let x = nx, z = nz;
-    const y0 = this.p.y + 0.3, y1 = this.p.y + 1.7;
+    const y0 = this.p.y + 0.3, y1 = this.p.y + 1.7; const RAD = this.space.kind === 'car' ? WALK.RAD_CAR : WALK.RAD; // 8.1: in de trein schouders iets in (smalle gangpaden)
     for (let it = 0; it < 3; it++) for (const b of this.blocks()) {
       if (b.y1 < y0 || b.y0 > y1) continue; if (b.open) continue; if (ctx && ctx.ignore && ctx.ignore(b)) continue;
       const cx = clamp(x, b.x0, b.x1), cz = clamp(z, b.z0, b.z1); const ddx = x - cx, ddz = z - cz; const d2 = ddx * ddx + ddz * ddz;
@@ -58,7 +70,7 @@ export class Player {
         const opts = [[b.x0 - RAD, z, x - b.x0], [b.x1 + RAD, z, b.x1 - x], [x, b.z0 - RAD, z - b.z0], [x, b.z1 + RAD, b.z1 - z]].sort((a, c) => a[2] - c[2])[0]; x = opts[0]; z = opts[1]; } }
     }
     const fy = this.floorAt(x, z, this.p.y);
-    if (fy === null || fy < this.p.y - 0.65) return false; // geen vloer: niet verder (geen val van perron)
+    if (fy === null || fy < this.p.y - WALK.DROP) return false; // geen vloer: niet verder (geen val van perron)
     this.p.x = x; this.p.z = z; return true;
   }
   transition(b, dur, done) { this.trans = { a: { ...this.p }, b, dur, t: 0, done }; }

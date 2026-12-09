@@ -295,7 +295,7 @@ export class Game {
     this.flashLight.intensity = this.weather.flash * 3;
     // koplamp van de focus-trein
     const ft = this.focusTrain(); const v = ft && this.views.get(ft.id);
-    if (v && night > 0.2) { const front = (this.playerTrain?.dir ?? 1) < 0 ? v.cars[v.cars.length - 1] : v.cars[0]; const c = front.g; this.headSpot.position.copy(c.position).add(new THREE.Vector3(0, 2.5, 0)); const fwd = new THREE.Vector3((this.playerTrain?.dir ?? 1) < 0 ? -1 : 1, 0, 0).applyQuaternion(c.quaternion); /* 8.1: koplamp in rijrichting */ this.headSpot.target.position.copy(this.headSpot.position).addScaledVector(fwd, 80).add(new THREE.Vector3(0, -2.5, 0)); this.headSpot.intensity = 40000 * night; } else this.headSpot.intensity = 0;
+    if (v && night > 0.2) { const front = (this.playerTrain?.dir ?? 1) < 0 ? v.cars[v.cars.length - 1] : v.cars[0]; const c = front.g; const fwd = new THREE.Vector3((this.playerTrain?.dir ?? 1) < 0 ? -1 : 1, 0, 0).applyQuaternion(c.quaternion); /* 8.1: koplamp in rijrichting, aan de neus (niet midden in het rijtuig: dat verlichtte de cabine en de tunnelwanden fel) */ this.headSpot.position.copy(c.position).addScaledVector(fwd, (front.L || 20) / 2 + 0.6).add(new THREE.Vector3(0, 1.6, 0)); this.headSpot.target.position.copy(this.headSpot.position).addScaledVector(fwd, 80).add(new THREE.Vector3(0, -1.6, 0)); this.headSpot.intensity = 40000 * night * (1 - 0.97 * (this.tunnelF || 0)); /* tunnelwanden liggen op enkele meters: veel minder licht nodig */ } else this.headSpot.intensity = 0;
     // neerslag
     const cp = this.camera.position; this.precip.update(dt, cp, this.weather, ft ? { x: 0, z: 0 } : null);
     // seizoen/sneeuw veranderd -> wereld herbouwen (zelden)

@@ -1,0 +1,232 @@
+{
+ "route": "oostende-brussel",
+ "from": "brugge",
+ "steps": [
+  {
+   "k": "nav",
+   "station": "Brugge",
+   "label": "Perron 1",
+   "start": {
+    "x": 0,
+    "y": -0.7,
+    "z": 75.35
+   },
+   "pts": [
+    [
+     0,
+     -0.7,
+     75.3
+    ],
+    [
+     -16,
+     -0.7,
+     75.3
+    ],
+    [
+     -16,
+     -0.7,
+     62.3
+    ],
+    [
+     -30,
+     -0.7,
+     62.3
+    ],
+    [
+     -30,
+     -0.7,
+     48.3
+    ],
+    [
+     -30,
+     -1.4,
+     46.3
+    ],
+    [
+     -31,
+     -1.4,
+     46.3
+    ],
+    [
+     -31,
+     -3.2,
+     41.3
+    ],
+    [
+     -31,
+     -3.2,
+     27.3
+    ],
+    [
+     -30.3,
+     -3.2,
+     27.3
+    ],
+    [
+     -30.3,
+     -3.2,
+     26.3
+    ],
+    [
+     -29.3,
+     -3,
+     26.3
+    ],
+    [
+     -29.3,
+     -3,
+     25.3
+    ],
+    [
+     -29.3,
+     -3.2,
+     24.3
+    ],
+    [
+     -29.3,
+     -3.2,
+     11.3
+    ],
+    [
+     -28.6,
+     -2.7,
+     10.6
+    ],
+    [
+     -27.6,
+     -2.4,
+     10.6
+    ],
+    [
+     -18.6,
+     0.6,
+     10.5
+    ]
+   ],
+   "plat": "brugge:1:0"
+  },
+  {
+   "k": "underpass",
+   "y": -3.11
+  },
+  {
+   "k": "stairs",
+   "y": -0.7
+  },
+  {
+   "k": "platform",
+   "y": 0.48,
+   "z": 10.5,
+   "navDone": true,
+   "txt": null
+  },
+  {
+   "k": "walkSmooth",
+   "maxJumpPerStep": 0.203
+  },
+  {
+   "k": "train",
+   "id": "IC 509",
+   "state": "dwell",
+   "doors": 1,
+   "v": 0,
+   "dist": 999976087,
+   "type": "NMBS M6 + HLE 18",
+   "cars": 6,
+   "deck2": true
+  },
+  {
+   "k": "board",
+   "walk": {
+    "ok": true,
+    "t": 31.40000000000072,
+    "until": true,
+    "maxJump": 0.048333333333334186
+   },
+   "inCar": true,
+   "ci": 5,
+   "deck": 0.78,
+   "train": "IC 509",
+   "dest": "Eupen",
+   "type": "dosto",
+   "decks": 2
+  },
+  {
+   "k": "walkInTrain",
+   "v": 15,
+   "ci0": 5,
+   "aisle": {
+    "ok": true,
+    "t": 0.16666666666666666,
+    "maxJump": 0.035531279355281206,
+    "y": 0.78
+   },
+   "along": {
+    "ok": false,
+    "t": 40.00000000000029,
+    "maxJump": 0.048193620621950074,
+    "p": {
+     "x": 6.9,
+     "y": 0.78,
+     "z": -0.07
+    }
+   },
+   "ci1": 5,
+   "y": 0.78,
+   "vEnd": 15
+  },
+  {
+   "k": "upperDeck",
+   "ci": 5,
+   "steps": [
+    true,
+    true,
+    true,
+    false,
+    false
+   ],
+   "y": 1.54,
+   "upperY": 2.83,
+   "onUpper": false,
+   "maxJump": 0.061547964357234475
+  },
+  {
+   "k": "alight",
+   "ok": true,
+   "station": "Oostkamp",
+   "y": 0.76
+  },
+  {
+   "k": "exit",
+   "ok": true,
+   "pts": 21,
+   "maxJump": 0.257,
+   "y": -0.7
+  }
+ ],
+ "shots": [
+  "1_plaza",
+  "2_underpass",
+  "3_stairs",
+  "4_platform",
+  "5_boarded",
+  "6_moving_train",
+  "7_upper_deck",
+  "8_alighted",
+  "9_exit_plaza"
+ ],
+ "errors": [],
+ "checks": {
+  "plazaToUnderpass": true,
+  "stairs": true,
+  "platform": false,
+  "noTeleportWalking": true,
+  "closedDoorBlocks": "niet waargenomen",
+  "boarded": true,
+  "walkMovingTrain": false,
+  "upperDeck": false,
+  "alighted": true,
+  "exitToPlaza": true
+ },
+ "pass": false
+}

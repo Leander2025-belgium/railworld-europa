@@ -1,41 +1,12 @@
 [
  {
-  "route": "oostende-brussel",
-  "station": "oostende",
-  "name": "Oostende",
-  "access": "under",
-  "start": "plaza",
-  "cells": 398078,
-  "ok": true,
-  "fail": []
- },
- {
-  "route": "oostende-brussel",
-  "station": "brugge",
-  "name": "Brugge",
-  "access": "under",
-  "start": "plaza",
-  "cells": 206468,
-  "ok": true,
-  "fail": []
- },
- {
-  "route": "gent-kortrijk-lille",
-  "station": "gent-sint-pieters",
-  "name": "Gent-Sint-Pieters",
-  "access": "under",
-  "start": "plaza",
-  "cells": 186451,
-  "ok": true,
-  "fail": []
- },
- {
   "route": "brussel-antwerpen",
   "station": "brussel-zuid",
   "name": "Brussel-Zuid",
   "access": "under",
   "start": "plaza",
-  "cells": 214479,
+  "cells": 214402,
+  "walked": "4/4",
   "ok": true,
   "fail": []
  },
@@ -45,17 +16,8 @@
   "name": "Antwerpen-Centraal",
   "access": "under",
   "start": "plaza",
-  "cells": 400001,
-  "ok": true,
-  "fail": []
- },
- {
-  "route": "gouvy-liege",
-  "station": "liege-guillemins",
-  "name": "Liège-Guillemins",
-  "access": "under",
-  "start": "plaza",
-  "cells": 392522,
+  "cells": 400000,
+  "walked": "4/4",
   "ok": true,
   "fail": []
  },
@@ -65,17 +27,30 @@
   "name": "Liège-Guillemins",
   "access": "under",
   "start": "plaza",
-  "cells": 206453,
+  "cells": 206371,
+  "walked": "4/4",
   "ok": true,
   "fail": []
  },
  {
-  "route": "koeln-frankfurt",
-  "station": "frankfurt-main-hbf",
-  "name": "Frankfurt (Main) Hbf",
+  "route": "gent-kortrijk-lille",
+  "station": "gent-sint-pieters",
+  "name": "Gent-Sint-Pieters",
   "access": "under",
   "start": "plaza",
-  "cells": 393944,
+  "cells": 186374,
+  "walked": "4/4",
+  "ok": true,
+  "fail": []
+ },
+ {
+  "route": "gouvy-liege",
+  "station": "liege-guillemins",
+  "name": "Liège-Guillemins",
+  "access": "under",
+  "start": "plaza",
+  "cells": 387156,
+  "walked": "4/4",
   "ok": true,
   "fail": []
  },
@@ -85,7 +60,41 @@
   "name": "Hamburg Hbf",
   "access": "over",
   "start": "plaza",
-  "cells": 242941,
+  "cells": 241556,
+  "walked": "4/4",
+  "ok": true,
+  "fail": []
+ },
+ {
+  "route": "koeln-frankfurt",
+  "station": "frankfurt-main-hbf",
+  "name": "Frankfurt (Main) Hbf",
+  "access": "under",
+  "start": "plaza",
+  "cells": 389119,
+  "walked": "4/4",
+  "ok": true,
+  "fail": []
+ },
+ {
+  "route": "oostende-brussel",
+  "station": "oostende",
+  "name": "Oostende",
+  "access": "under",
+  "start": "plaza",
+  "cells": 395070,
+  "walked": "4/4",
+  "ok": true,
+  "fail": []
+ },
+ {
+  "route": "oostende-brussel",
+  "station": "brugge",
+  "name": "Brugge",
+  "access": "under",
+  "start": "plaza",
+  "cells": 206380,
+  "walked": "4/4",
   "ok": true,
   "fail": []
  },
@@ -95,7 +104,8 @@
   "name": "Amsterdam Centraal",
   "access": "under",
   "start": "plaza",
-  "cells": 206468,
+  "cells": 206380,
+  "walked": "4/4",
   "ok": true,
   "fail": []
  },
@@ -105,7 +115,8 @@
   "name": "Zürich HB",
   "access": "under",
   "start": "plaza",
-  "cells": 185737,
+  "cells": 184859,
+  "walked": "4/4",
   "ok": true,
   "fail": []
  }

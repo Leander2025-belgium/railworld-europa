@@ -26,6 +26,7 @@ select,input[type=time]{font:inherit;color:var(--txt);background:#141b24;border:
 .asp{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px;vertical-align:middle}.asp.Hp0{background:#ff3030}.asp.Ks1{background:#30ff80}.asp.Ks2{background:#ffd000}.asp.Zs1{background:#fff}
 .lamps{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}.lamp{font-size:10px;font-weight:700;padding:2px 6px;border-radius:5px;background:#1b222c;color:#6d7a8a}.lamp.b{background:#2f6bff;color:#fff}.lamp.y{background:#ffd000;color:#000}.lamp.r{background:#ff3030;color:#fff}.lamp.w{background:#fff;color:#000}.lamp.g{background:#1f9d5a;color:#fff}
 .status{color:var(--warn);font-weight:600}.lzb{color:#ffd000}
+#hudWalk .walkBtns{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}#hudWalk .walkBtns button{font-size:13px;padding:6px 10px;min-height:36px}#navInfo{color:#5fe08f;font-weight:600}#navInfo:empty{display:none}
 #hudWalk{position:absolute;left:12px;bottom:12px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-size:13px;max-width:70vw}
 #prompt{position:absolute;left:50%;top:58%;transform:translateX(-50%);background:rgba(0,0,0,.6);padding:6px 12px;border-radius:8px;font-size:14px}
 #announce{position:absolute;left:50%;top:56px;transform:translateX(-50%);background:rgba(8,20,48,.92);border:1px solid #2e4f8f;border-radius:12px;padding:10px 16px;max-width:min(92vw,640px);text-align:center;font-size:14px}

@@ -5,7 +5,8 @@
   "name": "Aarhus H",
   "access": "under",
   "start": "plaza",
-  "cells": 185737,
+  "cells": 184859,
+  "walked": "4/4",
   "ok": true,
   "fail": []
  },
@@ -15,7 +16,8 @@
   "name": "Hinnerup",
   "access": "under",
   "start": "plaza",
-  "cells": 141338,
+  "cells": 141299,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -25,7 +27,8 @@
   "name": "Hadsten",
   "access": "under",
   "start": "plaza",
-  "cells": 114576,
+  "cells": 114526,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -35,7 +38,8 @@
   "name": "Langå",
   "access": "under",
   "start": "plaza",
-  "cells": 141338,
+  "cells": 141299,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -45,7 +49,8 @@
   "name": "Randers",
   "access": "under",
   "start": "plaza",
-  "cells": 185737,
+  "cells": 184859,
+  "walked": "4/4",
   "ok": true,
   "fail": []
  },
@@ -55,7 +60,8 @@
   "name": "Hobro",
   "access": "under",
   "start": "plaza",
-  "cells": 141338,
+  "cells": 141299,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -65,7 +71,8 @@
   "name": "Arden",
   "access": "under",
   "start": "plaza",
-  "cells": 75298,
+  "cells": 75525,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -75,7 +82,8 @@
   "name": "Skørping",
   "access": "under",
   "start": "plaza",
-  "cells": 141338,
+  "cells": 141299,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -85,7 +93,8 @@
   "name": "Støvring",
   "access": "under",
   "start": "plaza",
-  "cells": 75298,
+  "cells": 75525,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -95,7 +104,8 @@
   "name": "Svenstrup",
   "access": "under",
   "start": "plaza",
-  "cells": 100938,
+  "cells": 100915,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -105,7 +115,8 @@
   "name": "Skalborg",
   "access": "under",
   "start": "plaza",
-  "cells": 75298,
+  "cells": 75525,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -115,7 +126,8 @@
   "name": "Aalborg",
   "access": "under",
   "start": "plaza",
-  "cells": 205229,
+  "cells": 205142,
+  "walked": "4/4",
   "ok": true,
   "fail": []
  },
@@ -125,7 +137,8 @@
   "name": "Chur",
   "access": "under",
   "start": "plaza",
-  "cells": 106784,
+  "cells": 106293,
+  "walked": "4/4",
   "ok": true,
   "fail": []
  },
@@ -135,7 +148,8 @@
   "name": "Chur West",
   "access": "under",
   "start": "plaza",
-  "cells": 75044,
+  "cells": 75020,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -145,7 +159,8 @@
   "name": "Felsberg",
   "access": "under",
   "start": "plaza",
-  "cells": 63528,
+  "cells": 63478,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -155,7 +170,8 @@
   "name": "Domat/Ems",
   "access": "under",
   "start": "plaza",
-  "cells": 78050,
+  "cells": 78011,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -165,7 +181,8 @@
   "name": "Ems Werk",
   "access": "under",
   "start": "plaza",
-  "cells": 63528,
+  "cells": 63478,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -175,7 +192,8 @@
   "name": "Reichenau-Tamins",
   "access": "under",
   "start": "plaza",
-  "cells": 78050,
+  "cells": 78011,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -185,7 +203,8 @@
   "name": "Bonaduz",
   "access": "under",
   "start": "plaza",
-  "cells": 63528,
+  "cells": 63478,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -195,7 +214,8 @@
   "name": "Rhäzüns",
   "access": "under",
   "start": "plaza",
-  "cells": 78050,
+  "cells": 78011,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -205,7 +225,8 @@
   "name": "Rothenbrunnen",
   "access": "under",
   "start": "plaza",
-  "cells": 63528,
+  "cells": 63478,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -215,7 +236,8 @@
   "name": "Rodels-Realta",
   "access": "under",
   "start": "plaza",
-  "cells": 78050,
+  "cells": 78011,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -225,7 +247,8 @@
   "name": "Cazis",
   "access": "under",
   "start": "plaza",
-  "cells": 63528,
+  "cells": 63478,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -235,7 +258,8 @@
   "name": "Thusis",
   "access": "under",
   "start": "plaza",
-  "cells": 78050,
+  "cells": 78011,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -245,7 +269,8 @@
   "name": "Tiefencastel",
   "access": "under",
   "start": "plaza",
-  "cells": 63528,
+  "cells": 63478,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -255,7 +280,8 @@
   "name": "Surava",
   "access": "under",
   "start": "plaza",
-  "cells": 78050,
+  "cells": 78011,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -265,7 +291,8 @@
   "name": "Alvaneu",
   "access": "under",
   "start": "plaza",
-  "cells": 63528,
+  "cells": 63478,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -275,7 +302,8 @@
   "name": "Schmitten GR Landwasserviadukt",
   "access": "under",
   "start": "plaza",
-  "cells": 75044,
+  "cells": 75020,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -285,7 +313,8 @@
   "name": "Filisur",
   "access": "under",
   "start": "plaza",
-  "cells": 63528,
+  "cells": 63478,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -295,7 +324,8 @@
   "name": "Bergün/Bravuogn",
   "access": "under",
   "start": "plaza",
-  "cells": 78050,
+  "cells": 78011,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -305,7 +335,8 @@
   "name": "Preda",
   "access": "under",
   "start": "plaza",
-  "cells": 63528,
+  "cells": 63478,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -315,7 +346,8 @@
   "name": "Spinas",
   "access": "under",
   "start": "plaza",
-  "cells": 78050,
+  "cells": 78011,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -325,7 +357,8 @@
   "name": "Bever",
   "access": "under",
   "start": "plaza",
-  "cells": 63528,
+  "cells": 63478,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -335,7 +368,8 @@
   "name": "Samedan",
   "access": "under",
   "start": "plaza",
-  "cells": 78050,
+  "cells": 78011,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -345,7 +379,8 @@
   "name": "Celerina/Schlarigna",
   "access": "under",
   "start": "plaza",
-  "cells": 63528,
+  "cells": 63478,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -355,7 +390,8 @@
   "name": "St. Moritz",
   "access": "under",
   "start": "plaza",
-  "cells": 117473,
+  "cells": 117376,
+  "walked": "4/4",
   "ok": true,
   "fail": []
  },
@@ -365,7 +401,8 @@
   "name": "Amsterdam Centraal",
   "access": "under",
   "start": "plaza",
-  "cells": 198463,
+  "cells": 198386,
+  "walked": "4/4",
   "ok": true,
   "fail": []
  },
@@ -375,7 +412,8 @@
   "name": "Amsterdam Muiderpoort",
   "access": "under",
   "start": "plaza",
-  "cells": 141338,
+  "cells": 141299,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -385,7 +423,8 @@
   "name": "Amsterdam ArenA",
   "access": "under",
   "start": "plaza",
-  "cells": 75298,
+  "cells": 75525,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -395,7 +434,8 @@
   "name": "Abcoude",
   "access": "under",
   "start": "plaza",
-  "cells": 141338,
+  "cells": 141299,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -405,7 +445,8 @@
   "name": "Breukelen",
   "access": "under",
   "start": "plaza",
-  "cells": 114576,
+  "cells": 114526,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -415,7 +456,8 @@
   "name": "Maarssen",
   "access": "under",
   "start": "plaza",
-  "cells": 141338,
+  "cells": 141299,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -425,7 +467,8 @@
   "name": "Utrecht Zuilen",
   "access": "under",
   "start": "plaza",
-  "cells": 114576,
+  "cells": 114526,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -435,7 +478,8 @@
   "name": "Utrecht Centraal",
   "access": "under",
   "start": "plaza",
-  "cells": 205229,
+  "cells": 205142,
+  "walked": "4/4",
   "ok": true,
   "fail": []
  },
@@ -445,7 +489,8 @@
   "name": "Driebergen-Zeist",
   "access": "under",
   "start": "plaza",
-  "cells": 185737,
+  "cells": 184859,
+  "walked": "4/4",
   "ok": true,
   "fail": []
  },
@@ -455,7 +500,8 @@
   "name": "Maarn",
   "access": "under",
   "start": "plaza",
-  "cells": 141338,
+  "cells": 141299,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -465,7 +511,8 @@
   "name": "Ede-Wageningen",
   "access": "under",
   "start": "plaza",
-  "cells": 185737,
+  "cells": 184859,
+  "walked": "4/4",
   "ok": true,
   "fail": []
  },
@@ -475,7 +522,8 @@
   "name": "Wolfheze",
   "access": "under",
   "start": "plaza",
-  "cells": 141338,
+  "cells": 141299,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -485,7 +533,8 @@
   "name": "Oosterbeek",
   "access": "under",
   "start": "plaza",
-  "cells": 114576,
+  "cells": 114526,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -495,7 +544,8 @@
   "name": "Arnhem Centraal",
   "access": "under",
   "start": "plaza",
-  "cells": 205229,
+  "cells": 205142,
+  "walked": "4/4",
   "ok": true,
   "fail": []
  },
@@ -506,6 +556,7 @@
   "access": "under",
   "start": "plaza",
   "cells": 400000,
+  "walked": "4/4",
   "ok": true,
   "fail": []
  },
@@ -515,7 +566,8 @@
   "name": "Antwerpen-Luchtbal",
   "access": "under",
   "start": "plaza",
-  "cells": 141338,
+  "cells": 141299,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -525,7 +577,8 @@
   "name": "Antwerpen-Noorderdokken",
   "access": "under",
   "start": "plaza",
-  "cells": 114576,
+  "cells": 114526,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -535,7 +588,8 @@
   "name": "Ekeren",
   "access": "under",
   "start": "plaza",
-  "cells": 141338,
+  "cells": 141299,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -545,7 +599,8 @@
   "name": "Kapellen",
   "access": "under",
   "start": "plaza",
-  "cells": 114576,
+  "cells": 114526,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -555,7 +610,8 @@
   "name": "Kijkuit",
   "access": "under",
   "start": "plaza",
-  "cells": 141338,
+  "cells": 141299,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -565,7 +621,8 @@
   "name": "Wildert",
   "access": "under",
   "start": "plaza",
-  "cells": 114576,
+  "cells": 114526,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -575,7 +632,8 @@
   "name": "Essen",
   "access": "under",
   "start": "plaza",
-  "cells": 141338,
+  "cells": 141299,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -585,7 +643,8 @@
   "name": "Roosendaal",
   "access": "under",
   "start": "plaza",
-  "cells": 185737,
+  "cells": 184859,
+  "walked": "4/4",
   "ok": true,
   "fail": []
  },
@@ -595,7 +654,8 @@
   "name": "Zevenbergen",
   "access": "under",
   "start": "plaza",
-  "cells": 141338,
+  "cells": 141299,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -605,7 +665,8 @@
   "name": "Lage Zwaluwe",
   "access": "under",
   "start": "plaza",
-  "cells": 114576,
+  "cells": 114526,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -615,7 +676,8 @@
   "name": "Dordrecht Zuid",
   "access": "under",
   "start": "plaza",
-  "cells": 141338,
+  "cells": 141299,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -625,7 +687,8 @@
   "name": "Dordrecht",
   "access": "under",
   "start": "plaza",
-  "cells": 185737,
+  "cells": 184859,
+  "walked": "4/4",
   "ok": true,
   "fail": []
  },
@@ -635,7 +698,8 @@
   "name": "Zwijndrecht",
   "access": "under",
   "start": "plaza",
-  "cells": 141338,
+  "cells": 141299,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -645,7 +709,8 @@
   "name": "Barendrecht",
   "access": "under",
   "start": "plaza",
-  "cells": 114576,
+  "cells": 114526,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -655,7 +720,8 @@
   "name": "Rotterdam Lombardijen",
   "access": "under",
   "start": "plaza",
-  "cells": 141338,
+  "cells": 141299,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -665,7 +731,8 @@
   "name": "Rotterdam Zuid",
   "access": "under",
   "start": "plaza",
-  "cells": 114576,
+  "cells": 114526,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -675,7 +742,8 @@
   "name": "Rotterdam Centraal",
   "access": "under",
   "start": "plaza",
-  "cells": 206468,
+  "cells": 206380,
+  "walked": "4/4",
   "ok": true,
   "fail": []
  },
@@ -685,7 +753,8 @@
   "name": "Innsbruck Hauptbahnhof",
   "access": "under",
   "start": "plaza",
-  "cells": 185737,
+  "cells": 184859,
+  "walked": "4/4",
   "ok": true,
   "fail": []
  },
@@ -695,7 +764,8 @@
   "name": "Innsbruck Westbf",
   "access": "under",
   "start": "plaza",
-  "cells": 141338,
+  "cells": 141299,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -705,7 +775,8 @@
   "name": "Völs",
   "access": "under",
   "start": "plaza",
-  "cells": 114576,
+  "cells": 114526,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -715,7 +786,8 @@
   "name": "Kematen in Tirol",
   "access": "under",
   "start": "plaza",
-  "cells": 100938,
+  "cells": 100915,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -725,7 +797,8 @@
   "name": "Zirl",
   "access": "under",
   "start": "plaza",
-  "cells": 114576,
+  "cells": 114526,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -735,7 +808,8 @@
   "name": "Inzing",
   "access": "under",
   "start": "plaza",
-  "cells": 100938,
+  "cells": 100915,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -745,7 +819,8 @@
   "name": "Flaurling",
   "access": "under",
   "start": "plaza",
-  "cells": 75298,
+  "cells": 75525,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -755,7 +830,8 @@
   "name": "Oberhofen im Inntal",
   "access": "under",
   "start": "plaza",
-  "cells": 100938,
+  "cells": 100915,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -765,7 +841,8 @@
   "name": "Rietz",
   "access": "under",
   "start": "plaza",
-  "cells": 75298,
+  "cells": 75525,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -775,7 +852,8 @@
   "name": "Stams",
   "access": "under",
   "start": "plaza",
-  "cells": 141338,
+  "cells": 141299,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -785,7 +863,8 @@
   "name": "Mötz",
   "access": "under",
   "start": "plaza",
-  "cells": 75298,
+  "cells": 75525,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -795,7 +874,8 @@
   "name": "Silz",
   "access": "under",
   "start": "plaza",
-  "cells": 141338,
+  "cells": 141299,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -805,7 +885,8 @@
   "name": "Haiming",
   "access": "under",
   "start": "plaza",
-  "cells": 75298,
+  "cells": 75525,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -815,7 +896,8 @@
   "name": "Ötztal",
   "access": "under",
   "start": "plaza",
-  "cells": 141338,
+  "cells": 141299,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -825,7 +907,8 @@
   "name": "Roppen",
   "access": "under",
   "start": "plaza",
-  "cells": 114576,
+  "cells": 114526,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -835,7 +918,8 @@
   "name": "Imst-Pitztal",
   "access": "under",
   "start": "plaza",
-  "cells": 141338,
+  "cells": 141299,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -845,7 +929,8 @@
   "name": "Imsterberg",
   "access": "under",
   "start": "plaza",
-  "cells": 75298,
+  "cells": 75525,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -855,7 +940,8 @@
   "name": "Schönwies",
   "access": "under",
   "start": "plaza",
-  "cells": 141338,
+  "cells": 141299,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -865,7 +951,8 @@
   "name": "Landeck-Zams",
   "access": "under",
   "start": "plaza",
-  "cells": 185737,
+  "cells": 184859,
+  "walked": "4/4",
   "ok": true,
   "fail": []
  },
@@ -875,7 +962,8 @@
   "name": "St. Anton am Arlberg",
   "access": "under",
   "start": "plaza",
-  "cells": 205229,
+  "cells": 205142,
+  "walked": "4/4",
   "ok": true,
   "fail": []
  },
@@ -885,7 +973,8 @@
   "name": "Langen am Arlberg",
   "access": "under",
   "start": "plaza",
-  "cells": 114576,
+  "cells": 114526,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -895,7 +984,8 @@
   "name": "Bludenz",
   "access": "under",
   "start": "plaza",
-  "cells": 205229,
+  "cells": 205142,
+  "walked": "4/4",
   "ok": true,
   "fail": []
  },
@@ -905,7 +995,8 @@
   "name": "Nüziders",
   "access": "under",
   "start": "plaza",
-  "cells": 75298,
+  "cells": 75525,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -915,7 +1006,8 @@
   "name": "Ludesch",
   "access": "under",
   "start": "plaza",
-  "cells": 141338,
+  "cells": 141299,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -925,7 +1017,8 @@
   "name": "Nenzing",
   "access": "under",
   "start": "plaza",
-  "cells": 75298,
+  "cells": 75525,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -935,7 +1028,8 @@
   "name": "Frastanz",
   "access": "under",
   "start": "plaza",
-  "cells": 141338,
+  "cells": 141299,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -945,7 +1039,8 @@
   "name": "Feldkirch",
   "access": "under",
   "start": "plaza",
-  "cells": 185737,
+  "cells": 184859,
+  "walked": "4/4",
   "ok": true,
   "fail": []
  },
@@ -955,7 +1050,8 @@
   "name": "Basel SBB",
   "access": "under",
   "start": "plaza",
-  "cells": 185737,
+  "cells": 184859,
+  "walked": "4/4",
   "ok": true,
   "fail": []
  },
@@ -965,7 +1061,8 @@
   "name": "Basel St. Jakob",
   "access": "under",
   "start": "plaza",
-  "cells": 100938,
+  "cells": 100915,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -975,7 +1072,8 @@
   "name": "Muttenz",
   "access": "under",
   "start": "plaza",
-  "cells": 114576,
+  "cells": 114526,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -985,7 +1083,8 @@
   "name": "Liestal",
   "access": "under",
   "start": "plaza",
-  "cells": 205229,
+  "cells": 205142,
+  "walked": "4/4",
   "ok": true,
   "fail": []
  },
@@ -995,7 +1094,8 @@
   "name": "Lausen",
   "access": "under",
   "start": "plaza",
-  "cells": 114576,
+  "cells": 114526,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -1005,7 +1105,8 @@
   "name": "Sissach",
   "access": "under",
   "start": "plaza",
-  "cells": 141338,
+  "cells": 141299,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -1015,7 +1116,8 @@
   "name": "Gelterkinden",
   "access": "under",
   "start": "plaza",
-  "cells": 114576,
+  "cells": 114526,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -1025,7 +1127,8 @@
   "name": "Tecknau",
   "access": "under",
   "start": "plaza",
-  "cells": 141338,
+  "cells": 141299,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -1035,7 +1138,8 @@
   "name": "Olten",
   "access": "under",
   "start": "plaza",
-  "cells": 185737,
+  "cells": 184859,
+  "walked": "4/4",
   "ok": true,
   "fail": []
  },
@@ -1045,7 +1149,8 @@
   "name": "Rothrist",
   "access": "under",
   "start": "plaza",
-  "cells": 141338,
+  "cells": 141299,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -1055,7 +1160,8 @@
   "name": "Murgenthal",
   "access": "under",
   "start": "plaza",
-  "cells": 114576,
+  "cells": 114526,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -1065,7 +1171,8 @@
   "name": "Roggwil-Wynau",
   "access": "under",
   "start": "plaza",
-  "cells": 141338,
+  "cells": 141299,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -1075,7 +1182,8 @@
   "name": "Langenthal",
   "access": "under",
   "start": "plaza",
-  "cells": 185737,
+  "cells": 184859,
+  "walked": "4/4",
   "ok": true,
   "fail": []
  },
@@ -1085,7 +1193,8 @@
   "name": "Herzogenbuchsee",
   "access": "under",
   "start": "plaza",
-  "cells": 141338,
+  "cells": 141299,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -1095,7 +1204,8 @@
   "name": "Wynigen",
   "access": "under",
   "start": "plaza",
-  "cells": 75298,
+  "cells": 75525,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -1105,7 +1215,8 @@
   "name": "Burgdorf",
   "access": "under",
   "start": "plaza",
-  "cells": 205229,
+  "cells": 205142,
+  "walked": "4/4",
   "ok": true,
   "fail": []
  },
@@ -1115,7 +1226,8 @@
   "name": "Lyssach",
   "access": "under",
   "start": "plaza",
-  "cells": 75298,
+  "cells": 75525,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -1125,7 +1237,8 @@
   "name": "Hindelbank",
   "access": "under",
   "start": "plaza",
-  "cells": 141338,
+  "cells": 141299,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -1135,7 +1248,8 @@
   "name": "Bern",
   "access": "under",
   "start": "plaza",
-  "cells": 185737,
+  "cells": 184859,
+  "walked": "4/4",
   "ok": true,
   "fail": []
  },
@@ -1145,7 +1259,8 @@
   "name": "Bern",
   "access": "under",
   "start": "plaza",
-  "cells": 185737,
+  "cells": 184859,
+  "walked": "4/4",
   "ok": true,
   "fail": []
  },
@@ -1155,7 +1270,8 @@
   "name": "Bern Wankdorf",
   "access": "under",
   "start": "plaza",
-  "cells": 100938,
+  "cells": 100915,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -1165,7 +1281,8 @@
   "name": "Ostermundigen",
   "access": "under",
   "start": "plaza",
-  "cells": 114576,
+  "cells": 114526,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -1175,7 +1292,8 @@
   "name": "Gümligen",
   "access": "under",
   "start": "plaza",
-  "cells": 141338,
+  "cells": 141299,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -1185,7 +1303,8 @@
   "name": "Rubigen",
   "access": "under",
   "start": "plaza",
-  "cells": 75298,
+  "cells": 75525,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -1195,7 +1314,8 @@
   "name": "Münsingen",
   "access": "under",
   "start": "plaza",
-  "cells": 141338,
+  "cells": 141299,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -1205,7 +1325,8 @@
   "name": "Wichtrach",
   "access": "under",
   "start": "plaza",
-  "cells": 114576,
+  "cells": 114526,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -1215,7 +1336,8 @@
   "name": "Uttigen",
   "access": "under",
   "start": "plaza",
-  "cells": 141338,
+  "cells": 141299,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -1225,7 +1347,8 @@
   "name": "Thun",
   "access": "under",
   "start": "plaza",
-  "cells": 185737,
+  "cells": 184859,
+  "walked": "4/4",
   "ok": true,
   "fail": []
  },
@@ -1235,7 +1358,8 @@
   "name": "Spiez",
   "access": "under",
   "start": "plaza",
-  "cells": 205229,
+  "cells": 205142,
+  "walked": "4/4",
   "ok": true,
   "fail": []
  },
@@ -1245,7 +1369,8 @@
   "name": "Interlaken West",
   "access": "under",
   "start": "plaza",
-  "cells": 114576,
+  "cells": 114526,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -1255,7 +1380,8 @@
   "name": "Interlaken Ost",
   "access": "under",
   "start": "plaza",
-  "cells": 205229,
+  "cells": 205142,
+  "walked": "4/4",
   "ok": true,
   "fail": []
  },
@@ -1265,7 +1391,8 @@
   "name": "St. Moritz",
   "access": "under",
   "start": "plaza",
-  "cells": 106784,
+  "cells": 106293,
+  "walked": "4/4",
   "ok": true,
   "fail": []
  },
@@ -1275,7 +1402,8 @@
   "name": "Pontresina",
   "access": "under",
   "start": "plaza",
-  "cells": 117473,
+  "cells": 117376,
+  "walked": "4/4",
   "ok": true,
   "fail": []
  },
@@ -1285,7 +1413,8 @@
   "name": "Surovas",
   "access": "under",
   "start": "plaza",
-  "cells": 63528,
+  "cells": 63478,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -1295,7 +1424,8 @@
   "name": "Morteratsch",
   "access": "under",
   "start": "plaza",
-  "cells": 78050,
+  "cells": 78011,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -1305,7 +1435,8 @@
   "name": "Bernina Suot",
   "access": "under",
   "start": "plaza",
-  "cells": 63528,
+  "cells": 63478,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -1315,7 +1446,8 @@
   "name": "Bernina Diavolezza",
   "access": "under",
   "start": "plaza",
-  "cells": 75044,
+  "cells": 75020,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -1325,7 +1457,8 @@
   "name": "Bernina Lagalb",
   "access": "under",
   "start": "plaza",
-  "cells": 63528,
+  "cells": 63478,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -1335,7 +1468,8 @@
   "name": "Ospizio Bernina",
   "access": "under",
   "start": "plaza",
-  "cells": 78050,
+  "cells": 78011,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -1345,7 +1479,8 @@
   "name": "Alp Grüm",
   "access": "under",
   "start": "plaza",
-  "cells": 106784,
+  "cells": 106293,
+  "walked": "4/4",
   "ok": true,
   "fail": []
  },
@@ -1355,7 +1490,8 @@
   "name": "Cavaglia",
   "access": "under",
   "start": "plaza",
-  "cells": 78050,
+  "cells": 78011,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -1365,7 +1501,8 @@
   "name": "Cadera",
   "access": "under",
   "start": "plaza",
-  "cells": 63528,
+  "cells": 63478,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -1375,7 +1512,8 @@
   "name": "Poschiavo",
   "access": "under",
   "start": "plaza",
-  "cells": 117473,
+  "cells": 117376,
+  "walked": "4/4",
   "ok": true,
   "fail": []
  },
@@ -1385,7 +1523,8 @@
   "name": "Li Curt",
   "access": "under",
   "start": "plaza",
-  "cells": 55799,
+  "cells": 55784,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -1395,7 +1534,8 @@
   "name": "Le Prese",
   "access": "under",
   "start": "plaza",
-  "cells": 75044,
+  "cells": 75020,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -1405,7 +1545,8 @@
   "name": "Miralago",
   "access": "under",
   "start": "plaza",
-  "cells": 63528,
+  "cells": 63478,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -1415,7 +1556,8 @@
   "name": "Brusio",
   "access": "under",
   "start": "plaza",
-  "cells": 78050,
+  "cells": 78011,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -1425,7 +1567,8 @@
   "name": "Campascio",
   "access": "under",
   "start": "plaza",
-  "cells": 55799,
+  "cells": 55784,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -1435,7 +1578,8 @@
   "name": "Campocologno",
   "access": "under",
   "start": "plaza",
-  "cells": 78050,
+  "cells": 78011,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -1445,7 +1589,8 @@
   "name": "Brugge",
   "access": "under",
   "start": "plaza",
-  "cells": 182447,
+  "cells": 182370,
+  "walked": "4/4",
   "ok": true,
   "fail": []
  },
@@ -1455,7 +1600,8 @@
   "name": "Brugge-Sint-Pieters",
   "access": "under",
   "start": "plaza",
-  "cells": 141338,
+  "cells": 141299,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -1465,7 +1611,8 @@
   "name": "Blankenberge",
   "access": "under",
   "start": "plaza",
-  "cells": 185737,
+  "cells": 184859,
+  "walked": "4/4",
   "ok": true,
   "fail": []
  },
@@ -1475,7 +1622,8 @@
   "name": "Brugge",
   "access": "under",
   "start": "plaza",
-  "cells": 182447,
+  "cells": 182370,
+  "walked": "4/4",
   "ok": true,
   "fail": []
  },
@@ -1485,7 +1633,8 @@
   "name": "Brugge-Sint-Pieters",
   "access": "under",
   "start": "plaza",
-  "cells": 141338,
+  "cells": 141299,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -1495,7 +1644,8 @@
   "name": "Heist",
   "access": "under",
   "start": "plaza",
-  "cells": 114576,
+  "cells": 114526,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -1505,7 +1655,8 @@
   "name": "Knokke",
   "access": "under",
   "start": "plaza",
-  "cells": 205229,
+  "cells": 205142,
+  "walked": "4/4",
   "ok": true,
   "fail": []
  },
@@ -1515,7 +1666,8 @@
   "name": "Brussel-Zuid",
   "access": "under",
   "start": "plaza",
-  "cells": 214479,
+  "cells": 214402,
+  "walked": "4/4",
   "ok": true,
   "fail": []
  },
@@ -1525,7 +1677,8 @@
   "name": "Brussel-Centraal",
   "access": "under",
   "start": "plaza",
-  "cells": 205229,
+  "cells": 205142,
+  "walked": "4/4",
   "ok": true,
   "fail": []
  },
@@ -1535,7 +1688,8 @@
   "name": "Brussel-Noord",
   "access": "under",
   "start": "plaza",
-  "cells": 185737,
+  "cells": 184859,
+  "walked": "4/4",
   "ok": true,
   "fail": []
  },
@@ -1545,7 +1699,8 @@
   "name": "Schaerbeek - Schaarbeek",
   "access": "under",
   "start": "plaza",
-  "cells": 141338,
+  "cells": 141299,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -1555,7 +1710,8 @@
   "name": "Vilvoorde",
   "access": "under",
   "start": "plaza",
-  "cells": 114576,
+  "cells": 114526,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -1565,7 +1721,8 @@
   "name": "Weerde",
   "access": "under",
   "start": "plaza",
-  "cells": 141338,
+  "cells": 141299,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -1575,7 +1732,8 @@
   "name": "Mechelen",
   "access": "under",
   "start": "plaza",
-  "cells": 194459,
+  "cells": 194382,
+  "walked": "4/4",
   "ok": true,
   "fail": []
  },
@@ -1585,7 +1743,8 @@
   "name": "Mechelen-Nekkerspoel",
   "access": "under",
   "start": "plaza",
-  "cells": 141338,
+  "cells": 141299,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -1595,7 +1754,8 @@
   "name": "Sint-Katelijne-Waver",
   "access": "under",
   "start": "plaza",
-  "cells": 114576,
+  "cells": 114526,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -1605,7 +1765,8 @@
   "name": "Duffel",
   "access": "under",
   "start": "plaza",
-  "cells": 141338,
+  "cells": 141299,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -1615,7 +1776,8 @@
   "name": "Kontich-Lint",
   "access": "under",
   "start": "plaza",
-  "cells": 114576,
+  "cells": 114526,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -1625,7 +1787,8 @@
   "name": "Hove",
   "access": "under",
   "start": "plaza",
-  "cells": 141338,
+  "cells": 141299,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -1635,7 +1798,8 @@
   "name": "Mortsel-Oude-God",
   "access": "under",
   "start": "plaza",
-  "cells": 114576,
+  "cells": 114526,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -1645,7 +1809,8 @@
   "name": "Antwerpen-Berchem",
   "access": "under",
   "start": "plaza",
-  "cells": 141338,
+  "cells": 141299,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -1655,7 +1820,8 @@
   "name": "Antwerpen-Centraal",
   "access": "under",
   "start": "plaza",
-  "cells": 400001,
+  "cells": 400000,
+  "walked": "4/4",
   "ok": true,
   "fail": []
  },
@@ -1665,7 +1831,8 @@
   "name": "Brussel-Zuid",
   "access": "under",
   "start": "plaza",
-  "cells": 214479,
+  "cells": 214402,
+  "walked": "4/4",
   "ok": true,
   "fail": []
  },
@@ -1675,7 +1842,8 @@
   "name": "Brussel-Centraal",
   "access": "under",
   "start": "plaza",
-  "cells": 205229,
+  "cells": 205142,
+  "walked": "4/4",
   "ok": true,
   "fail": []
  },
@@ -1685,7 +1853,8 @@
   "name": "Brussel-Noord",
   "access": "under",
   "start": "plaza",
-  "cells": 185737,
+  "cells": 184859,
+  "walked": "4/4",
   "ok": true,
   "fail": []
  },
@@ -1695,7 +1864,8 @@
   "name": "Schaerbeek - Schaarbeek",
   "access": "under",
   "start": "plaza",
-  "cells": 141338,
+  "cells": 141299,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -1705,7 +1875,8 @@
   "name": "Haren-Sud - Haren-Zuid",
   "access": "under",
   "start": "plaza",
-  "cells": 114576,
+  "cells": 114526,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -1715,7 +1886,8 @@
   "name": "Diegem",
   "access": "under",
   "start": "plaza",
-  "cells": 141338,
+  "cells": 141299,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -1725,7 +1897,8 @@
   "name": "Zaventem",
   "access": "under",
   "start": "plaza",
-  "cells": 114576,
+  "cells": 114526,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -1735,7 +1908,8 @@
   "name": "Nossegem",
   "access": "under",
   "start": "plaza",
-  "cells": 141338,
+  "cells": 141299,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -1745,7 +1919,8 @@
   "name": "Kortenberg",
   "access": "under",
   "start": "plaza",
-  "cells": 114576,
+  "cells": 114526,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -1755,7 +1930,8 @@
   "name": "Erps-Kwerps",
   "access": "under",
   "start": "plaza",
-  "cells": 141338,
+  "cells": 141299,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -1765,7 +1941,8 @@
   "name": "Veltem",
   "access": "under",
   "start": "plaza",
-  "cells": 114576,
+  "cells": 114526,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -1775,7 +1952,8 @@
   "name": "Herent",
   "access": "under",
   "start": "plaza",
-  "cells": 141338,
+  "cells": 141299,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -1785,7 +1963,8 @@
   "name": "Leuven",
   "access": "under",
   "start": "plaza",
-  "cells": 182447,
+  "cells": 182370,
+  "walked": "4/4",
   "ok": true,
   "fail": []
  },
@@ -1795,7 +1974,8 @@
   "name": "Bierset-Awans",
   "access": "under",
   "start": "plaza",
-  "cells": 100938,
+  "cells": 100915,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -1805,7 +1985,8 @@
   "name": "Ans",
   "access": "under",
   "start": "plaza",
-  "cells": 114576,
+  "cells": 114526,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -1815,7 +1996,8 @@
   "name": "Liège-Guillemins",
   "access": "under",
   "start": "plaza",
-  "cells": 206453,
+  "cells": 206371,
+  "walked": "4/4",
   "ok": true,
   "fail": []
  },
@@ -1825,7 +2007,8 @@
   "name": "Angleur",
   "access": "under",
   "start": "plaza",
-  "cells": 114576,
+  "cells": 114526,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -1835,7 +2018,8 @@
   "name": "Chênée",
   "access": "under",
   "start": "plaza",
-  "cells": 141338,
+  "cells": 141299,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -1845,7 +2029,8 @@
   "name": "Chaudfontaine",
   "access": "under",
   "start": "plaza",
-  "cells": 75298,
+  "cells": 75525,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -1855,7 +2040,8 @@
   "name": "Trooz",
   "access": "under",
   "start": "plaza",
-  "cells": 100938,
+  "cells": 100915,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -1865,7 +2051,8 @@
   "name": "Fraipont",
   "access": "under",
   "start": "plaza",
-  "cells": 75298,
+  "cells": 75525,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -1875,7 +2062,8 @@
   "name": "Nessonvaux",
   "access": "under",
   "start": "plaza",
-  "cells": 100938,
+  "cells": 100915,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -1885,7 +2073,8 @@
   "name": "Pepinster",
   "access": "under",
   "start": "plaza",
-  "cells": 114576,
+  "cells": 114526,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -1895,7 +2084,8 @@
   "name": "Verviers-Central",
   "access": "under",
   "start": "plaza",
-  "cells": 141338,
+  "cells": 141299,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -1905,7 +2095,8 @@
   "name": "Dolhain-Gileppe",
   "access": "under",
   "start": "plaza",
-  "cells": 75298,
+  "cells": 75525,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -1915,7 +2106,8 @@
   "name": "Welkenraedt",
   "access": "under",
   "start": "plaza",
-  "cells": 141338,
+  "cells": 141299,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -1925,7 +2117,8 @@
   "name": "Hergenrath",
   "access": "under",
   "start": "plaza",
-  "cells": 75298,
+  "cells": 75525,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -1935,7 +2128,8 @@
   "name": "Aachen Hauptbahnhof",
   "access": "under",
   "start": "plaza",
-  "cells": 206468,
+  "cells": 206380,
+  "walked": "4/4",
   "ok": true,
   "fail": []
  },
@@ -1945,7 +2139,8 @@
   "name": "Aachen-Rothe Erde",
   "access": "under",
   "start": "plaza",
-  "cells": 114576,
+  "cells": 114526,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -1955,7 +2150,8 @@
   "name": "Eilendorf",
   "access": "under",
   "start": "plaza",
-  "cells": 100938,
+  "cells": 100915,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -1965,7 +2161,8 @@
   "name": "Eschweiler Hbf",
   "access": "under",
   "start": "plaza",
-  "cells": 114576,
+  "cells": 114526,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -1975,7 +2172,8 @@
   "name": "Langerwehe",
   "access": "under",
   "start": "plaza",
-  "cells": 141338,
+  "cells": 141299,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -1985,7 +2183,8 @@
   "name": "Düren",
   "access": "under",
   "start": "plaza",
-  "cells": 114576,
+  "cells": 114526,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -1995,7 +2194,8 @@
   "name": "Merzenich",
   "access": "under",
   "start": "plaza",
-  "cells": 100938,
+  "cells": 100915,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -2005,7 +2205,8 @@
   "name": "Buir",
   "access": "under",
   "start": "plaza",
-  "cells": 75298,
+  "cells": 75525,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -2015,7 +2216,8 @@
   "name": "Sindorf",
   "access": "under",
   "start": "plaza",
-  "cells": 141338,
+  "cells": 141299,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -2025,7 +2227,8 @@
   "name": "Horrem",
   "access": "under",
   "start": "plaza",
-  "cells": 114576,
+  "cells": 114526,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -2035,7 +2238,8 @@
   "name": "Frechen-Königsdorf",
   "access": "under",
   "start": "plaza",
-  "cells": 100938,
+  "cells": 100915,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -2045,7 +2249,8 @@
   "name": "Köln-Weiden West",
   "access": "under",
   "start": "plaza",
-  "cells": 75298,
+  "cells": 75525,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -2055,7 +2260,8 @@
   "name": "Lövenich",
   "access": "under",
   "start": "plaza",
-  "cells": 100938,
+  "cells": 100915,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -2065,7 +2271,8 @@
   "name": "Köln-Müngersdorf/Technologiepark",
   "access": "under",
   "start": "plaza",
-  "cells": 75298,
+  "cells": 75525,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -2075,7 +2282,8 @@
   "name": "Köln-Ehrenfeld",
   "access": "under",
   "start": "plaza",
-  "cells": 141338,
+  "cells": 141299,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -2085,7 +2293,8 @@
   "name": "Köln Hauptbahnhof",
   "access": "under",
   "start": "plaza",
-  "cells": 185737,
+  "cells": 184859,
+  "walked": "4/4",
   "ok": true,
   "fail": []
  },
@@ -2095,7 +2304,8 @@
   "name": "Brussel-Luxemburg",
   "access": "under",
   "start": "plaza",
-  "cells": 185737,
+  "cells": 184859,
+  "walked": "4/4",
   "ok": true,
   "fail": []
  },
@@ -2105,7 +2315,8 @@
   "name": "Watermael - Watermaal",
   "access": "under",
   "start": "plaza",
-  "cells": 141338,
+  "cells": 141299,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -2115,7 +2326,8 @@
   "name": "Groenendaal",
   "access": "under",
   "start": "plaza",
-  "cells": 75298,
+  "cells": 75525,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -2125,7 +2337,8 @@
   "name": "La Hulpe",
   "access": "under",
   "start": "plaza",
-  "cells": 141338,
+  "cells": 141299,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -2135,7 +2348,8 @@
   "name": "Rixensart",
   "access": "under",
   "start": "plaza",
-  "cells": 114576,
+  "cells": 114526,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -2145,7 +2359,8 @@
   "name": "Ottignies",
   "access": "under",
   "start": "plaza",
-  "cells": 141338,
+  "cells": 141299,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -2155,7 +2370,8 @@
   "name": "Mont-Saint-Guibert",
   "access": "under",
   "start": "plaza",
-  "cells": 75298,
+  "cells": 75525,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -2165,7 +2381,8 @@
   "name": "Gembloux",
   "access": "under",
   "start": "plaza",
-  "cells": 141338,
+  "cells": 141299,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -2175,7 +2392,8 @@
   "name": "Beuzet",
   "access": "under",
   "start": "plaza",
-  "cells": 75298,
+  "cells": 75525,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -2185,7 +2403,8 @@
   "name": "Rhisnes",
   "access": "under",
   "start": "plaza",
-  "cells": 100938,
+  "cells": 100915,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -2195,7 +2414,8 @@
   "name": "Namur",
   "access": "under",
   "start": "plaza",
-  "cells": 190455,
+  "cells": 190378,
+  "walked": "4/4",
   "ok": true,
   "fail": []
  },
@@ -2205,7 +2425,8 @@
   "name": "Dave-Saint-Martin",
   "access": "under",
   "start": "plaza",
-  "cells": 100938,
+  "cells": 100915,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -2215,7 +2436,8 @@
   "name": "Naninne",
   "access": "under",
   "start": "plaza",
-  "cells": 75298,
+  "cells": 75525,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -2225,7 +2447,8 @@
   "name": "Courrière",
   "access": "under",
   "start": "plaza",
-  "cells": 100938,
+  "cells": 100915,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -2235,7 +2458,8 @@
   "name": "Assesse",
   "access": "under",
   "start": "plaza",
-  "cells": 75298,
+  "cells": 75525,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -2245,7 +2469,8 @@
   "name": "Natoye",
   "access": "under",
   "start": "plaza",
-  "cells": 100938,
+  "cells": 100915,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -2255,7 +2480,8 @@
   "name": "Ciney",
   "access": "under",
   "start": "plaza",
-  "cells": 114576,
+  "cells": 114526,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -2265,7 +2491,8 @@
   "name": "Leignon",
   "access": "under",
   "start": "plaza",
-  "cells": 100938,
+  "cells": 100915,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -2275,7 +2502,8 @@
   "name": "Haversin",
   "access": "under",
   "start": "plaza",
-  "cells": 75298,
+  "cells": 75525,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -2285,7 +2513,8 @@
   "name": "Aye",
   "access": "under",
   "start": "plaza",
-  "cells": 100938,
+  "cells": 100915,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -2295,7 +2524,8 @@
   "name": "Rochefort-Jemelle",
   "access": "under",
   "start": "plaza",
-  "cells": 114576,
+  "cells": 114526,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -2305,7 +2535,8 @@
   "name": "Forrières",
   "access": "under",
   "start": "plaza",
-  "cells": 100938,
+  "cells": 100915,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -2315,7 +2546,8 @@
   "name": "Grupont",
   "access": "under",
   "start": "plaza",
-  "cells": 75298,
+  "cells": 75525,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -2325,7 +2557,8 @@
   "name": "Poix-Saint-Hubert",
   "access": "under",
   "start": "plaza",
-  "cells": 100938,
+  "cells": 100915,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -2335,7 +2568,8 @@
   "name": "Libramont",
   "access": "under",
   "start": "plaza",
-  "cells": 114576,
+  "cells": 114526,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -2345,7 +2579,8 @@
   "name": "Neufchâteau",
   "access": "under",
   "start": "plaza",
-  "cells": 100938,
+  "cells": 100915,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -2355,7 +2590,8 @@
   "name": "Marbehan",
   "access": "under",
   "start": "plaza",
-  "cells": 114576,
+  "cells": 114526,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -2365,7 +2601,8 @@
   "name": "Habay",
   "access": "under",
   "start": "plaza",
-  "cells": 100938,
+  "cells": 100915,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -2375,7 +2612,8 @@
   "name": "Stockem",
   "access": "under",
   "start": "plaza",
-  "cells": 114576,
+  "cells": 114526,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -2385,7 +2623,8 @@
   "name": "Arlon",
   "access": "under",
   "start": "plaza",
-  "cells": 205229,
+  "cells": 205142,
+  "walked": "4/4",
   "ok": true,
   "fail": []
  },
@@ -2395,7 +2634,8 @@
   "name": "Kleinbettingen",
   "access": "under",
   "start": "plaza",
-  "cells": 114576,
+  "cells": 114526,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -2405,7 +2645,8 @@
   "name": "Capellen",
   "access": "under",
   "start": "plaza",
-  "cells": 141338,
+  "cells": 141299,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -2415,7 +2656,8 @@
   "name": "Mamer",
   "access": "under",
   "start": "plaza",
-  "cells": 114576,
+  "cells": 114526,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -2425,7 +2667,8 @@
   "name": "Bertrange-Strassen",
   "access": "under",
   "start": "plaza",
-  "cells": 141338,
+  "cells": 141299,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -2435,7 +2678,8 @@
   "name": "Luxembourg",
   "access": "under",
   "start": "plaza",
-  "cells": 186451,
+  "cells": 186374,
+  "walked": "4/4",
   "ok": true,
   "fail": []
  },
@@ -2445,7 +2689,8 @@
   "name": "Frankfurt-Louisa",
   "access": "under",
   "start": "plaza",
-  "cells": 185737,
+  "cells": 184859,
+  "walked": "4/4",
   "ok": true,
   "fail": []
  },
@@ -2455,7 +2700,8 @@
   "name": "Neu Isenburg",
   "access": "under",
   "start": "plaza",
-  "cells": 141338,
+  "cells": 141299,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -2465,7 +2711,8 @@
   "name": "Dreieich-Buchschlag",
   "access": "under",
   "start": "plaza",
-  "cells": 114576,
+  "cells": 114526,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -2475,7 +2722,8 @@
   "name": "Langen (Hess)",
   "access": "under",
   "start": "plaza",
-  "cells": 141338,
+  "cells": 141299,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -2485,7 +2733,8 @@
   "name": "Egelsbach",
   "access": "under",
   "start": "plaza",
-  "cells": 75298,
+  "cells": 75525,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -2495,7 +2744,8 @@
   "name": "Darmstadt-Arheilgen",
   "access": "under",
   "start": "plaza",
-  "cells": 141338,
+  "cells": 141299,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -2505,7 +2755,8 @@
   "name": "Darmstadt Hbf",
   "access": "under",
   "start": "plaza",
-  "cells": 185737,
+  "cells": 184859,
+  "walked": "4/4",
   "ok": true,
   "fail": []
  },
@@ -2515,7 +2766,8 @@
   "name": "Darmstadt-Eberstadt",
   "access": "under",
   "start": "plaza",
-  "cells": 141338,
+  "cells": 141299,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -2525,7 +2777,8 @@
   "name": "Bickenbach (Bergstraße)",
   "access": "under",
   "start": "plaza",
-  "cells": 114576,
+  "cells": 114526,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -2535,7 +2788,8 @@
   "name": "Zwingenberg (Bergstr)",
   "access": "under",
   "start": "plaza",
-  "cells": 141338,
+  "cells": 141299,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -2545,7 +2799,8 @@
   "name": "Bensheim",
   "access": "under",
   "start": "plaza",
-  "cells": 114576,
+  "cells": 114526,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -2555,7 +2810,8 @@
   "name": "Heppenheim (Bergstr)",
   "access": "under",
   "start": "plaza",
-  "cells": 141338,
+  "cells": 141299,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -2565,7 +2821,8 @@
   "name": "Laudenbach (Bergstraße)",
   "access": "under",
   "start": "plaza",
-  "cells": 75298,
+  "cells": 75525,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -2575,7 +2832,8 @@
   "name": "Weinheim (Bergstr) Hbf",
   "access": "under",
   "start": "plaza",
-  "cells": 205229,
+  "cells": 205142,
+  "walked": "4/4",
   "ok": true,
   "fail": []
  },
@@ -2585,7 +2843,8 @@
   "name": "Weinheim-Lützelsachsen",
   "access": "under",
   "start": "plaza",
-  "cells": 75298,
+  "cells": 75525,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -2595,7 +2854,8 @@
   "name": "Ladenburg",
   "access": "under",
   "start": "plaza",
-  "cells": 141338,
+  "cells": 141299,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -2605,7 +2865,8 @@
   "name": "Neu-Edingen/Friedrichsfeld",
   "access": "under",
   "start": "plaza",
-  "cells": 114576,
+  "cells": 114526,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -2615,7 +2876,8 @@
   "name": "Mannheim-Seckenheim",
   "access": "under",
   "start": "plaza",
-  "cells": 100938,
+  "cells": 100915,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -2625,7 +2887,8 @@
   "name": "Mannheim Hbf",
   "access": "under",
   "start": "plaza",
-  "cells": 185737,
+  "cells": 184859,
+  "walked": "4/4",
   "ok": true,
   "fail": []
  },
@@ -2635,7 +2898,8 @@
   "name": "Fredericia",
   "access": "under",
   "start": "plaza",
-  "cells": 185737,
+  "cells": 184859,
+  "walked": "4/4",
   "ok": true,
   "fail": []
  },
@@ -2645,7 +2909,8 @@
   "name": "Børkop",
   "access": "under",
   "start": "plaza",
-  "cells": 141338,
+  "cells": 141299,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -2655,7 +2920,8 @@
   "name": "Brejning",
   "access": "under",
   "start": "plaza",
-  "cells": 75298,
+  "cells": 75525,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -2665,7 +2931,8 @@
   "name": "Vejle",
   "access": "under",
   "start": "plaza",
-  "cells": 205229,
+  "cells": 205142,
+  "walked": "4/4",
   "ok": true,
   "fail": []
  },
@@ -2675,7 +2942,8 @@
   "name": "Hedensted",
   "access": "under",
   "start": "plaza",
-  "cells": 114576,
+  "cells": 114526,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -2685,7 +2953,8 @@
   "name": "Horsens",
   "access": "under",
   "start": "plaza",
-  "cells": 205229,
+  "cells": 205142,
+  "walked": "4/4",
   "ok": true,
   "fail": []
  },
@@ -2695,7 +2964,8 @@
   "name": "Skanderborg",
   "access": "under",
   "start": "plaza",
-  "cells": 114576,
+  "cells": 114526,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -2705,7 +2975,8 @@
   "name": "Hørning",
   "access": "under",
   "start": "plaza",
-  "cells": 141338,
+  "cells": 141299,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -2715,7 +2986,8 @@
   "name": "Viby J",
   "access": "under",
   "start": "plaza",
-  "cells": 75298,
+  "cells": 75525,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -2725,7 +2997,8 @@
   "name": "Aarhus H",
   "access": "under",
   "start": "plaza",
-  "cells": 205229,
+  "cells": 205142,
+  "walked": "4/4",
   "ok": true,
   "fail": []
  },
@@ -2735,7 +3008,8 @@
   "name": "Garmisch-Partenkirchen",
   "access": "under",
   "start": "plaza",
-  "cells": 185737,
+  "cells": 184859,
+  "walked": "4/4",
   "ok": true,
   "fail": []
  },
@@ -2745,7 +3019,8 @@
   "name": "Kainzenbad",
   "access": "under",
   "start": "plaza",
-  "cells": 100938,
+  "cells": 100915,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -2755,7 +3030,8 @@
   "name": "Klais",
   "access": "under",
   "start": "plaza",
-  "cells": 114576,
+  "cells": 114526,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -2765,7 +3041,8 @@
   "name": "Mittenwald",
   "access": "under",
   "start": "plaza",
-  "cells": 141338,
+  "cells": 141299,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -2775,7 +3052,8 @@
   "name": "Scharnitz",
   "access": "under",
   "start": "plaza",
-  "cells": 114576,
+  "cells": 114526,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -2785,7 +3063,8 @@
   "name": "Gießenbach",
   "access": "under",
   "start": "plaza",
-  "cells": 100938,
+  "cells": 100915,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -2795,7 +3074,8 @@
   "name": "Seefeld in Tirol",
   "access": "under",
   "start": "plaza",
-  "cells": 114576,
+  "cells": 114526,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -2805,7 +3085,8 @@
   "name": "Reith bei Seefeld",
   "access": "under",
   "start": "plaza",
-  "cells": 141338,
+  "cells": 141299,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -2815,7 +3096,8 @@
   "name": "Leithen",
   "access": "under",
   "start": "plaza",
-  "cells": 75298,
+  "cells": 75525,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -2825,7 +3107,8 @@
   "name": "Hochzirl",
   "access": "under",
   "start": "plaza",
-  "cells": 141338,
+  "cells": 141299,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -2835,7 +3118,8 @@
   "name": "Kranebitten",
   "access": "under",
   "start": "plaza",
-  "cells": 75298,
+  "cells": 75525,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -2845,7 +3129,8 @@
   "name": "Innsbruck Allerheiligenhöfe",
   "access": "under",
   "start": "plaza",
-  "cells": 100938,
+  "cells": 100915,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -2855,7 +3140,8 @@
   "name": "Innsbruck Hötting",
   "access": "under",
   "start": "plaza",
-  "cells": 114576,
+  "cells": 114526,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -2865,7 +3151,8 @@
   "name": "Innsbruck Westbf",
   "access": "under",
   "start": "plaza",
-  "cells": 141338,
+  "cells": 141299,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -2875,7 +3162,8 @@
   "name": "Innsbruck Hauptbahnhof",
   "access": "under",
   "start": "plaza",
-  "cells": 185737,
+  "cells": 184859,
+  "walked": "4/4",
   "ok": true,
   "fail": []
  },
@@ -2885,7 +3173,8 @@
   "name": "Gent-Sint-Pieters",
   "access": "under",
   "start": "plaza",
-  "cells": 186451,
+  "cells": 186374,
+  "walked": "4/4",
   "ok": true,
   "fail": []
  },
@@ -2895,7 +3184,8 @@
   "name": "De Pinte",
   "access": "under",
   "start": "plaza",
-  "cells": 141338,
+  "cells": 141299,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -2905,7 +3195,8 @@
   "name": "Deinze",
   "access": "under",
   "start": "plaza",
-  "cells": 114576,
+  "cells": 114526,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -2915,7 +3206,8 @@
   "name": "Waregem",
   "access": "under",
   "start": "plaza",
-  "cells": 141338,
+  "cells": 141299,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -2925,7 +3217,8 @@
   "name": "Harelbeke",
   "access": "under",
   "start": "plaza",
-  "cells": 75298,
+  "cells": 75525,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -2935,7 +3228,8 @@
   "name": "Kortrijk",
   "access": "under",
   "start": "plaza",
-  "cells": 205229,
+  "cells": 205142,
+  "walked": "4/4",
   "ok": true,
   "fail": []
  },
@@ -2945,7 +3239,8 @@
   "name": "Moeskroen",
   "access": "under",
   "start": "plaza",
-  "cells": 185737,
+  "cells": 184859,
+  "walked": "4/4",
   "ok": true,
   "fail": []
  },
@@ -2955,7 +3250,8 @@
   "name": "Tourcoing",
   "access": "under",
   "start": "plaza",
-  "cells": 141338,
+  "cells": 141299,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -2965,7 +3261,8 @@
   "name": "Roubaix",
   "access": "under",
   "start": "plaza",
-  "cells": 114576,
+  "cells": 114526,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -2975,7 +3272,8 @@
   "name": "Croix - Wasquehal",
   "access": "under",
   "start": "plaza",
-  "cells": 141338,
+  "cells": 141299,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -2985,7 +3283,8 @@
   "name": "Lille-Flandres",
   "access": "under",
   "start": "plaza",
-  "cells": 185737,
+  "cells": 184859,
+  "walked": "4/4",
   "ok": true,
   "fail": []
  },
@@ -2995,7 +3294,8 @@
   "name": "Arth-Goldau",
   "access": "under",
   "start": "plaza",
-  "cells": 185737,
+  "cells": 184859,
+  "walked": "4/4",
   "ok": true,
   "fail": []
  },
@@ -3005,7 +3305,8 @@
   "name": "Steinen",
   "access": "under",
   "start": "plaza",
-  "cells": 141338,
+  "cells": 141299,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -3015,7 +3316,8 @@
   "name": "Schwyz",
   "access": "under",
   "start": "plaza",
-  "cells": 114576,
+  "cells": 114526,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -3025,7 +3327,8 @@
   "name": "Brunnen",
   "access": "under",
   "start": "plaza",
-  "cells": 141338,
+  "cells": 141299,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -3035,7 +3338,8 @@
   "name": "Sisikon",
   "access": "under",
   "start": "plaza",
-  "cells": 75298,
+  "cells": 75525,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -3045,7 +3349,8 @@
   "name": "Flüelen",
   "access": "under",
   "start": "plaza",
-  "cells": 141338,
+  "cells": 141299,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -3055,7 +3360,8 @@
   "name": "Altdorf UR",
   "access": "under",
   "start": "plaza",
-  "cells": 114576,
+  "cells": 114526,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -3065,7 +3371,8 @@
   "name": "Erstfeld",
   "access": "under",
   "start": "plaza",
-  "cells": 205229,
+  "cells": 205142,
+  "walked": "4/4",
   "ok": true,
   "fail": []
  },
@@ -3075,7 +3382,8 @@
   "name": "Göschenen",
   "access": "under",
   "start": "plaza",
-  "cells": 185737,
+  "cells": 184859,
+  "walked": "4/4",
   "ok": true,
   "fail": []
  },
@@ -3085,7 +3393,8 @@
   "name": "Airolo",
   "access": "under",
   "start": "plaza",
-  "cells": 205229,
+  "cells": 205142,
+  "walked": "4/4",
   "ok": true,
   "fail": []
  },
@@ -3095,7 +3404,8 @@
   "name": "Ambri-Piotta",
   "access": "under",
   "start": "plaza",
-  "cells": 114576,
+  "cells": 114526,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -3105,7 +3415,8 @@
   "name": "Faido",
   "access": "under",
   "start": "plaza",
-  "cells": 141338,
+  "cells": 141299,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -3115,7 +3426,8 @@
   "name": "Lavorgo",
   "access": "under",
   "start": "plaza",
-  "cells": 114576,
+  "cells": 114526,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -3125,7 +3437,8 @@
   "name": "Bodio",
   "access": "under",
   "start": "plaza",
-  "cells": 141338,
+  "cells": 141299,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -3135,7 +3448,8 @@
   "name": "Biasca",
   "access": "under",
   "start": "plaza",
-  "cells": 114576,
+  "cells": 114526,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -3145,7 +3459,8 @@
   "name": "Castione-Arbedo",
   "access": "under",
   "start": "plaza",
-  "cells": 141338,
+  "cells": 141299,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -3155,7 +3470,8 @@
   "name": "Bellinzona",
   "access": "under",
   "start": "plaza",
-  "cells": 185737,
+  "cells": 184859,
+  "walked": "4/4",
   "ok": true,
   "fail": []
  },
@@ -3165,7 +3481,8 @@
   "name": "Gouvy",
   "access": "under",
   "start": "plaza",
-  "cells": 185737,
+  "cells": 184859,
+  "walked": "4/4",
   "ok": true,
   "fail": []
  },
@@ -3175,7 +3492,8 @@
   "name": "Vielsalm",
   "access": "under",
   "start": "plaza",
-  "cells": 141338,
+  "cells": 141299,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -3185,7 +3503,8 @@
   "name": "Trois-Ponts",
   "access": "under",
   "start": "plaza",
-  "cells": 185737,
+  "cells": 184859,
+  "walked": "4/4",
   "ok": true,
   "fail": []
  },
@@ -3195,7 +3514,8 @@
   "name": "Coo",
   "access": "under",
   "start": "plaza",
-  "cells": 100938,
+  "cells": 100915,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -3205,7 +3525,8 @@
   "name": "Aywaille",
   "access": "under",
   "start": "plaza",
-  "cells": 114576,
+  "cells": 114526,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -3215,7 +3536,8 @@
   "name": "Rivage",
   "access": "under",
   "start": "plaza",
-  "cells": 141338,
+  "cells": 141299,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -3225,7 +3547,8 @@
   "name": "Poulseur",
   "access": "under",
   "start": "plaza",
-  "cells": 75298,
+  "cells": 75525,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -3235,7 +3558,8 @@
   "name": "Esneux",
   "access": "under",
   "start": "plaza",
-  "cells": 141338,
+  "cells": 141299,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -3245,7 +3569,8 @@
   "name": "Méry",
   "access": "under",
   "start": "plaza",
-  "cells": 75298,
+  "cells": 75525,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -3255,7 +3580,8 @@
   "name": "Tilff",
   "access": "under",
   "start": "plaza",
-  "cells": 141338,
+  "cells": 141299,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -3265,7 +3591,8 @@
   "name": "Angleur",
   "access": "under",
   "start": "plaza",
-  "cells": 114576,
+  "cells": 114526,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -3275,7 +3602,8 @@
   "name": "Liège-Guillemins",
   "access": "under",
   "start": "plaza",
-  "cells": 392522,
+  "cells": 387156,
+  "walked": "4/4",
   "ok": true,
   "fail": []
  },
@@ -3285,7 +3613,8 @@
   "name": "Hamburg Hauptbahnhof",
   "access": "under",
   "start": "plaza",
-  "cells": 185737,
+  "cells": 184859,
+  "walked": "4/4",
   "ok": true,
   "fail": []
  },
@@ -3295,7 +3624,8 @@
   "name": "Hamburg-Bergedorf",
   "access": "under",
   "start": "plaza",
-  "cells": 141338,
+  "cells": 141299,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -3305,7 +3635,8 @@
   "name": "Schwarzenbek",
   "access": "under",
   "start": "plaza",
-  "cells": 114576,
+  "cells": 114526,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -3315,7 +3646,8 @@
   "name": "Büchen",
   "access": "under",
   "start": "plaza",
-  "cells": 141338,
+  "cells": 141299,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -3325,7 +3657,8 @@
   "name": "Schwanheide",
   "access": "under",
   "start": "plaza",
-  "cells": 75298,
+  "cells": 75525,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -3335,7 +3668,8 @@
   "name": "Boizenburg (Elbe)",
   "access": "under",
   "start": "plaza",
-  "cells": 141338,
+  "cells": 141299,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -3345,7 +3679,8 @@
   "name": "Brahlstorf",
   "access": "under",
   "start": "plaza",
-  "cells": 114576,
+  "cells": 114526,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -3355,7 +3690,8 @@
   "name": "Pritzier",
   "access": "under",
   "start": "plaza",
-  "cells": 141338,
+  "cells": 141299,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -3365,7 +3701,8 @@
   "name": "Hagenow Land",
   "access": "under",
   "start": "plaza",
-  "cells": 114576,
+  "cells": 114526,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -3375,7 +3712,8 @@
   "name": "Strohkirchen",
   "access": "under",
   "start": "plaza",
-  "cells": 100938,
+  "cells": 100915,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -3385,7 +3723,8 @@
   "name": "Jasnitz",
   "access": "under",
   "start": "plaza",
-  "cells": 114576,
+  "cells": 114526,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -3395,7 +3734,8 @@
   "name": "Ludwigslust",
   "access": "under",
   "start": "plaza",
-  "cells": 205229,
+  "cells": 205142,
+  "walked": "4/4",
   "ok": true,
   "fail": []
  },
@@ -3405,7 +3745,8 @@
   "name": "Grabow (Meckl)",
   "access": "under",
   "start": "plaza",
-  "cells": 114576,
+  "cells": 114526,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -3415,7 +3756,8 @@
   "name": "Karstädt",
   "access": "under",
   "start": "plaza",
-  "cells": 141338,
+  "cells": 141299,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -3425,7 +3767,8 @@
   "name": "Wittenberge",
   "access": "under",
   "start": "plaza",
-  "cells": 185737,
+  "cells": 184859,
+  "walked": "4/4",
   "ok": true,
   "fail": []
  },
@@ -3435,7 +3778,8 @@
   "name": "Bad Wilsnack",
   "access": "under",
   "start": "plaza",
-  "cells": 141338,
+  "cells": 141299,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -3445,7 +3789,8 @@
   "name": "Glöwen",
   "access": "under",
   "start": "plaza",
-  "cells": 114576,
+  "cells": 114526,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -3455,7 +3800,8 @@
   "name": "Breddin",
   "access": "under",
   "start": "plaza",
-  "cells": 141338,
+  "cells": 141299,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -3465,7 +3811,8 @@
   "name": "Neustadt (Dosse)",
   "access": "under",
   "start": "plaza",
-  "cells": 114576,
+  "cells": 114526,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -3475,7 +3822,8 @@
   "name": "Friesack (Mark)",
   "access": "under",
   "start": "plaza",
-  "cells": 141338,
+  "cells": 141299,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -3485,7 +3833,8 @@
   "name": "Paulinenaue",
   "access": "under",
   "start": "plaza",
-  "cells": 114576,
+  "cells": 114526,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -3495,7 +3844,8 @@
   "name": "Nauen",
   "access": "under",
   "start": "plaza",
-  "cells": 141338,
+  "cells": 141299,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -3505,7 +3855,8 @@
   "name": "Brieselang",
   "access": "under",
   "start": "plaza",
-  "cells": 114576,
+  "cells": 114526,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -3515,7 +3866,8 @@
   "name": "Falkensee",
   "access": "under",
   "start": "plaza",
-  "cells": 141338,
+  "cells": 141299,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -3525,7 +3877,8 @@
   "name": "Berlin-Spandau",
   "access": "under",
   "start": "plaza",
-  "cells": 185737,
+  "cells": 184859,
+  "walked": "4/4",
   "ok": true,
   "fail": []
  },
@@ -3535,7 +3888,8 @@
   "name": "Berlin Jungfernheide",
   "access": "under",
   "start": "plaza",
-  "cells": 100938,
+  "cells": 100915,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -3545,7 +3899,8 @@
   "name": "Berlin Hauptbahnhof",
   "access": "under",
   "start": "plaza",
-  "cells": 185737,
+  "cells": 184859,
+  "walked": "4/4",
   "ok": true,
   "fail": []
  },
@@ -3555,7 +3910,8 @@
   "name": "Hamburg Hbf",
   "access": "over",
   "start": "plaza",
-  "cells": 242941,
+  "cells": 241556,
+  "walked": "4/4",
   "ok": true,
   "fail": []
  },
@@ -3565,7 +3921,8 @@
   "name": "Hamburg-Wilhelmsburg",
   "access": "under",
   "start": "plaza",
-  "cells": 100938,
+  "cells": 100915,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -3575,7 +3932,8 @@
   "name": "Hamburg-Harburg",
   "access": "under",
   "start": "plaza",
-  "cells": 176179,
+  "cells": 176121,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -3585,7 +3943,8 @@
   "name": "Stelle",
   "access": "under",
   "start": "plaza",
-  "cells": 100938,
+  "cells": 100915,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -3595,7 +3954,8 @@
   "name": "Winsen (Luhe)",
   "access": "under",
   "start": "plaza",
-  "cells": 106389,
+  "cells": 106112,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -3605,7 +3965,8 @@
   "name": "Lüneburg",
   "access": "under",
   "start": "plaza",
-  "cells": 156001,
+  "cells": 155923,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -3615,7 +3976,8 @@
   "name": "Bienenbüttel",
   "access": "under",
   "start": "plaza",
-  "cells": 100938,
+  "cells": 100915,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -3625,7 +3987,8 @@
   "name": "Bad Bevensen",
   "access": "under",
   "start": "plaza",
-  "cells": 100938,
+  "cells": 100915,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -3635,7 +3998,8 @@
   "name": "Uelzen",
   "access": "under",
   "start": "plaza",
-  "cells": 156001,
+  "cells": 155923,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -3645,7 +4009,8 @@
   "name": "Suderburg",
   "access": "under",
   "start": "plaza",
-  "cells": 100938,
+  "cells": 100915,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -3655,7 +4020,8 @@
   "name": "Unterlüß",
   "access": "under",
   "start": "plaza",
-  "cells": 100938,
+  "cells": 100915,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -3665,7 +4031,8 @@
   "name": "Eschede",
   "access": "under",
   "start": "plaza",
-  "cells": 100938,
+  "cells": 100915,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -3675,7 +4042,8 @@
   "name": "Celle",
   "access": "under",
   "start": "plaza",
-  "cells": 176179,
+  "cells": 176121,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -3685,7 +4053,8 @@
   "name": "Großburgwedel",
   "access": "under",
   "start": "plaza",
-  "cells": 100938,
+  "cells": 100915,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -3695,7 +4064,8 @@
   "name": "Isernhagen",
   "access": "under",
   "start": "plaza",
-  "cells": 100938,
+  "cells": 100915,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -3705,7 +4075,8 @@
   "name": "Hannover Hbf",
   "access": "under",
   "start": "plaza",
-  "cells": 228400,
+  "cells": 227644,
+  "walked": "4/4",
   "ok": true,
   "fail": []
  },
@@ -3715,7 +4086,8 @@
   "name": "Hamburg Hbf",
   "access": "under",
   "start": "plaza",
-  "cells": 185737,
+  "cells": 184859,
+  "walked": "4/4",
   "ok": true,
   "fail": []
  },
@@ -3725,7 +4097,8 @@
   "name": "Tornesch",
   "access": "under",
   "start": "plaza",
-  "cells": 141338,
+  "cells": 141299,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -3735,7 +4108,8 @@
   "name": "Elmshorn",
   "access": "under",
   "start": "plaza",
-  "cells": 114576,
+  "cells": 114526,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -3745,7 +4119,8 @@
   "name": "Dauenhof",
   "access": "under",
   "start": "plaza",
-  "cells": 141338,
+  "cells": 141299,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -3755,7 +4130,8 @@
   "name": "Wrist",
   "access": "under",
   "start": "plaza",
-  "cells": 114576,
+  "cells": 114526,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -3765,7 +4141,8 @@
   "name": "Brokstedt",
   "access": "under",
   "start": "plaza",
-  "cells": 141338,
+  "cells": 141299,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -3775,7 +4152,8 @@
   "name": "Neumünster",
   "access": "under",
   "start": "plaza",
-  "cells": 185737,
+  "cells": 184859,
+  "walked": "4/4",
   "ok": true,
   "fail": []
  },
@@ -3785,7 +4163,8 @@
   "name": "Nortorf",
   "access": "under",
   "start": "plaza",
-  "cells": 141338,
+  "cells": 141299,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -3795,7 +4174,8 @@
   "name": "Rendsburg",
   "access": "under",
   "start": "plaza",
-  "cells": 185737,
+  "cells": 184859,
+  "walked": "4/4",
   "ok": true,
   "fail": []
  },
@@ -3805,7 +4185,8 @@
   "name": "Owschlag",
   "access": "under",
   "start": "plaza",
-  "cells": 141338,
+  "cells": 141299,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -3815,7 +4196,8 @@
   "name": "Schleswig",
   "access": "under",
   "start": "plaza",
-  "cells": 114576,
+  "cells": 114526,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -3825,7 +4207,8 @@
   "name": "Jübek",
   "access": "under",
   "start": "plaza",
-  "cells": 141338,
+  "cells": 141299,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -3835,7 +4218,8 @@
   "name": "Tarp",
   "access": "under",
   "start": "plaza",
-  "cells": 114576,
+  "cells": 114526,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -3845,7 +4229,8 @@
   "name": "Flensburg",
   "access": "under",
   "start": "plaza",
-  "cells": 205229,
+  "cells": 205142,
+  "walked": "4/4",
   "ok": true,
   "fail": []
  },
@@ -3855,7 +4240,8 @@
   "name": "Padborg",
   "access": "under",
   "start": "plaza",
-  "cells": 185737,
+  "cells": 184859,
+  "walked": "4/4",
   "ok": true,
   "fail": []
  },
@@ -3865,7 +4251,8 @@
   "name": "Tinglev",
   "access": "under",
   "start": "plaza",
-  "cells": 141338,
+  "cells": 141299,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -3875,7 +4262,8 @@
   "name": "Rødekro",
   "access": "under",
   "start": "plaza",
-  "cells": 114576,
+  "cells": 114526,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -3885,7 +4273,8 @@
   "name": "Vojens",
   "access": "under",
   "start": "plaza",
-  "cells": 141338,
+  "cells": 141299,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -3895,7 +4284,8 @@
   "name": "Vamdrup",
   "access": "under",
   "start": "plaza",
-  "cells": 114576,
+  "cells": 114526,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -3905,7 +4295,8 @@
   "name": "Lunderskov",
   "access": "under",
   "start": "plaza",
-  "cells": 141338,
+  "cells": 141299,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -3915,7 +4306,8 @@
   "name": "Kolding",
   "access": "under",
   "start": "plaza",
-  "cells": 185737,
+  "cells": 184859,
+  "walked": "4/4",
   "ok": true,
   "fail": []
  },
@@ -3925,7 +4317,8 @@
   "name": "Taulov",
   "access": "under",
   "start": "plaza",
-  "cells": 141338,
+  "cells": 141299,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -3935,7 +4328,8 @@
   "name": "Middelfart",
   "access": "under",
   "start": "plaza",
-  "cells": 114576,
+  "cells": 114526,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -3945,7 +4339,8 @@
   "name": "Kavslunde",
   "access": "under",
   "start": "plaza",
-  "cells": 141338,
+  "cells": 141299,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -3955,7 +4350,8 @@
   "name": "Nørre Aaby",
   "access": "under",
   "start": "plaza",
-  "cells": 75298,
+  "cells": 75525,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -3965,7 +4361,8 @@
   "name": "Ejby",
   "access": "under",
   "start": "plaza",
-  "cells": 141338,
+  "cells": 141299,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -3975,7 +4372,8 @@
   "name": "Gelsted",
   "access": "under",
   "start": "plaza",
-  "cells": 75298,
+  "cells": 75525,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -3985,7 +4383,8 @@
   "name": "Aarup",
   "access": "under",
   "start": "plaza",
-  "cells": 141338,
+  "cells": 141299,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -3995,7 +4394,8 @@
   "name": "Bred",
   "access": "under",
   "start": "plaza",
-  "cells": 75298,
+  "cells": 75525,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -4005,7 +4405,8 @@
   "name": "Tommerup",
   "access": "under",
   "start": "plaza",
-  "cells": 141338,
+  "cells": 141299,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -4015,7 +4416,8 @@
   "name": "Holmstrup",
   "access": "under",
   "start": "plaza",
-  "cells": 114576,
+  "cells": 114526,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -4025,7 +4427,8 @@
   "name": "Odense",
   "access": "under",
   "start": "plaza",
-  "cells": 205229,
+  "cells": 205142,
+  "walked": "4/4",
   "ok": true,
   "fail": []
  },
@@ -4035,7 +4438,8 @@
   "name": "Innsbruck Hauptbahnhof",
   "access": "under",
   "start": "plaza",
-  "cells": 185737,
+  "cells": 184859,
+  "walked": "4/4",
   "ok": true,
   "fail": []
  },
@@ -4045,7 +4449,8 @@
   "name": "Unterberg-Stefansbrücke",
   "access": "under",
   "start": "plaza",
-  "cells": 100938,
+  "cells": 100915,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -4055,7 +4460,8 @@
   "name": "Patsch",
   "access": "under",
   "start": "plaza",
-  "cells": 75298,
+  "cells": 75525,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -4065,7 +4471,8 @@
   "name": "Matrei am Brenner",
   "access": "under",
   "start": "plaza",
-  "cells": 141338,
+  "cells": 141299,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -4075,7 +4482,8 @@
   "name": "Steinach am Brenner",
   "access": "under",
   "start": "plaza",
-  "cells": 185737,
+  "cells": 184859,
+  "walked": "4/4",
   "ok": true,
   "fail": []
  },
@@ -4085,7 +4493,8 @@
   "name": "St. Jodok am Brenner",
   "access": "under",
   "start": "plaza",
-  "cells": 100938,
+  "cells": 100915,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -4095,7 +4504,8 @@
   "name": "Gries am Brenner",
   "access": "under",
   "start": "plaza",
-  "cells": 185737,
+  "cells": 184859,
+  "walked": "4/4",
   "ok": true,
   "fail": []
  },
@@ -4105,7 +4515,8 @@
   "name": "København H",
   "access": "under",
   "start": "plaza",
-  "cells": 185737,
+  "cells": 184859,
+  "walked": "4/4",
   "ok": true,
   "fail": []
  },
@@ -4115,7 +4526,8 @@
   "name": "Valby",
   "access": "under",
   "start": "plaza",
-  "cells": 100938,
+  "cells": 100915,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -4125,7 +4537,8 @@
   "name": "Høje Taastrup",
   "access": "under",
   "start": "plaza",
-  "cells": 114576,
+  "cells": 114526,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -4135,7 +4548,8 @@
   "name": "Hedehusene",
   "access": "under",
   "start": "plaza",
-  "cells": 100938,
+  "cells": 100915,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -4145,7 +4559,8 @@
   "name": "Trekroner",
   "access": "under",
   "start": "plaza",
-  "cells": 75298,
+  "cells": 75525,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -4155,7 +4570,8 @@
   "name": "Roskilde",
   "access": "under",
   "start": "plaza",
-  "cells": 205229,
+  "cells": 205142,
+  "walked": "4/4",
   "ok": true,
   "fail": []
  },
@@ -4165,7 +4581,8 @@
   "name": "Viby Sjælland",
   "access": "under",
   "start": "plaza",
-  "cells": 114576,
+  "cells": 114526,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -4175,7 +4592,8 @@
   "name": "Borup",
   "access": "under",
   "start": "plaza",
-  "cells": 141338,
+  "cells": 141299,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -4185,7 +4603,8 @@
   "name": "Ringsted",
   "access": "under",
   "start": "plaza",
-  "cells": 114576,
+  "cells": 114526,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -4195,7 +4614,8 @@
   "name": "Sorø",
   "access": "under",
   "start": "plaza",
-  "cells": 141338,
+  "cells": 141299,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -4205,7 +4625,8 @@
   "name": "Slagelse",
   "access": "under",
   "start": "plaza",
-  "cells": 114576,
+  "cells": 114526,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -4215,7 +4636,8 @@
   "name": "Korsør",
   "access": "under",
   "start": "plaza",
-  "cells": 141338,
+  "cells": 141299,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -4225,7 +4647,8 @@
   "name": "Nyborg",
   "access": "under",
   "start": "plaza",
-  "cells": 114576,
+  "cells": 114526,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -4235,7 +4658,8 @@
   "name": "Langeskov",
   "access": "under",
   "start": "plaza",
-  "cells": 100938,
+  "cells": 100915,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -4245,7 +4669,8 @@
   "name": "Odense",
   "access": "under",
   "start": "plaza",
-  "cells": 185737,
+  "cells": 184859,
+  "walked": "4/4",
   "ok": true,
   "fail": []
  },
@@ -4255,7 +4680,8 @@
   "name": "Köln Hbf",
   "access": "under",
   "start": "plaza",
-  "cells": 185737,
+  "cells": 184859,
+  "walked": "4/4",
   "ok": true,
   "fail": []
  },
@@ -4265,7 +4691,8 @@
   "name": "Köln Airport-Businesspark",
   "access": "under",
   "start": "plaza",
-  "cells": 100938,
+  "cells": 100915,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -4275,7 +4702,8 @@
   "name": "Porz (Rhein)",
   "access": "under",
   "start": "plaza",
-  "cells": 75298,
+  "cells": 75525,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -4285,7 +4713,8 @@
   "name": "Spich",
   "access": "under",
   "start": "plaza",
-  "cells": 100938,
+  "cells": 100915,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -4295,7 +4724,8 @@
   "name": "Siegburg/Bonn",
   "access": "under",
   "start": "plaza",
-  "cells": 185737,
+  "cells": 184859,
+  "walked": "4/4",
   "ok": true,
   "fail": []
  },
@@ -4305,7 +4735,8 @@
   "name": "Montabaur",
   "access": "under",
   "start": "plaza",
-  "cells": 205229,
+  "cells": 205142,
+  "walked": "4/4",
   "ok": true,
   "fail": []
  },
@@ -4315,7 +4746,8 @@
   "name": "Limburg Süd",
   "access": "under",
   "start": "plaza",
-  "cells": 114576,
+  "cells": 114526,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -4325,7 +4757,8 @@
   "name": "Frankfurt Flughafen Fernbf",
   "access": "under",
   "start": "plaza",
-  "cells": 205229,
+  "cells": 205142,
+  "walked": "4/4",
   "ok": true,
   "fail": []
  },
@@ -4335,7 +4768,8 @@
   "name": "Frankfurt am Main Stadion",
   "access": "under",
   "start": "plaza",
-  "cells": 114576,
+  "cells": 114526,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -4345,7 +4779,8 @@
   "name": "Frankfurt (Main) Hbf",
   "access": "under",
   "start": "plaza",
-  "cells": 393944,
+  "cells": 389119,
+  "walked": "4/4",
   "ok": true,
   "fail": []
  },
@@ -4355,7 +4790,8 @@
   "name": "Köln Hauptbahnhof",
   "access": "under",
   "start": "plaza",
-  "cells": 185737,
+  "cells": 184859,
+  "walked": "4/4",
   "ok": true,
   "fail": []
  },
@@ -4365,7 +4801,8 @@
   "name": "Köln West",
   "access": "under",
   "start": "plaza",
-  "cells": 141338,
+  "cells": 141299,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -4375,7 +4812,8 @@
   "name": "Köln Süd",
   "access": "under",
   "start": "plaza",
-  "cells": 114576,
+  "cells": 114526,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -4385,7 +4823,8 @@
   "name": "Hürth-Kalscheuren",
   "access": "under",
   "start": "plaza",
-  "cells": 141338,
+  "cells": 141299,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -4395,7 +4834,8 @@
   "name": "Brühl",
   "access": "under",
   "start": "plaza",
-  "cells": 114576,
+  "cells": 114526,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -4405,7 +4845,8 @@
   "name": "Sechtem",
   "access": "under",
   "start": "plaza",
-  "cells": 141338,
+  "cells": 141299,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -4415,7 +4856,8 @@
   "name": "Roisdorf",
   "access": "under",
   "start": "plaza",
-  "cells": 114576,
+  "cells": 114526,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -4425,7 +4867,8 @@
   "name": "Bonn West",
   "access": "under",
   "start": "plaza",
-  "cells": 100938,
+  "cells": 100915,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -4435,7 +4878,8 @@
   "name": "Bonn UN Campus",
   "access": "under",
   "start": "plaza",
-  "cells": 75298,
+  "cells": 75525,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -4445,7 +4889,8 @@
   "name": "Bonn-Bad Godesberg",
   "access": "under",
   "start": "plaza",
-  "cells": 141338,
+  "cells": 141299,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -4455,7 +4900,8 @@
   "name": "Bonn-Mehlem",
   "access": "under",
   "start": "plaza",
-  "cells": 114576,
+  "cells": 114526,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -4465,7 +4911,8 @@
   "name": "Rolandseck",
   "access": "under",
   "start": "plaza",
-  "cells": 100938,
+  "cells": 100915,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -4475,7 +4922,8 @@
   "name": "Oberwinter",
   "access": "under",
   "start": "plaza",
-  "cells": 114576,
+  "cells": 114526,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -4485,7 +4933,8 @@
   "name": "Remagen",
   "access": "under",
   "start": "plaza",
-  "cells": 205229,
+  "cells": 205142,
+  "walked": "4/4",
   "ok": true,
   "fail": []
  },
@@ -4495,7 +4944,8 @@
   "name": "Sinzig (Rhein)",
   "access": "under",
   "start": "plaza",
-  "cells": 114576,
+  "cells": 114526,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -4505,7 +4955,8 @@
   "name": "Brohl",
   "access": "under",
   "start": "plaza",
-  "cells": 141338,
+  "cells": 141299,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -4515,7 +4966,8 @@
   "name": "Andernach",
   "access": "under",
   "start": "plaza",
-  "cells": 114576,
+  "cells": 114526,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -4525,7 +4977,8 @@
   "name": "Weißenthurm",
   "access": "under",
   "start": "plaza",
-  "cells": 141338,
+  "cells": 141299,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -4535,7 +4988,8 @@
   "name": "Mülheim-Kärlich",
   "access": "under",
   "start": "plaza",
-  "cells": 114576,
+  "cells": 114526,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -4545,7 +4999,8 @@
   "name": "Koblenz-Lützel",
   "access": "under",
   "start": "plaza",
-  "cells": 141338,
+  "cells": 141299,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -4555,7 +5010,8 @@
   "name": "Koblenz Hbf",
   "access": "under",
   "start": "plaza",
-  "cells": 185737,
+  "cells": 184859,
+  "walked": "4/4",
   "ok": true,
   "fail": []
  },
@@ -4565,7 +5021,8 @@
   "name": "Rhens",
   "access": "under",
   "start": "plaza",
-  "cells": 141338,
+  "cells": 141299,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -4575,7 +5032,8 @@
   "name": "Spay",
   "access": "under",
   "start": "plaza",
-  "cells": 75298,
+  "cells": 75525,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -4585,7 +5043,8 @@
   "name": "Boppard Hbf",
   "access": "under",
   "start": "plaza",
-  "cells": 205229,
+  "cells": 205142,
+  "walked": "4/4",
   "ok": true,
   "fail": []
  },
@@ -4595,7 +5054,8 @@
   "name": "Boppard-Bad Salzig",
   "access": "under",
   "start": "plaza",
-  "cells": 75298,
+  "cells": 75525,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -4605,7 +5065,8 @@
   "name": "Boppard-Hirzenach",
   "access": "under",
   "start": "plaza",
-  "cells": 100938,
+  "cells": 100915,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -4615,7 +5076,8 @@
   "name": "St. Goar",
   "access": "under",
   "start": "plaza",
-  "cells": 114576,
+  "cells": 114526,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -4625,7 +5087,8 @@
   "name": "Oberwesel",
   "access": "under",
   "start": "plaza",
-  "cells": 141338,
+  "cells": 141299,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -4635,7 +5098,8 @@
   "name": "Bacharach",
   "access": "under",
   "start": "plaza",
-  "cells": 114576,
+  "cells": 114526,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -4645,7 +5109,8 @@
   "name": "Niederheimbach",
   "access": "under",
   "start": "plaza",
-  "cells": 141338,
+  "cells": 141299,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -4655,7 +5120,8 @@
   "name": "Trechtingshausen",
   "access": "under",
   "start": "plaza",
-  "cells": 75298,
+  "cells": 75525,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -4665,7 +5131,8 @@
   "name": "Bingen (Rhein) Hauptbahnhof",
   "access": "under",
   "start": "plaza",
-  "cells": 205229,
+  "cells": 205142,
+  "walked": "4/4",
   "ok": true,
   "fail": []
  },
@@ -4675,7 +5142,8 @@
   "name": "Bingen-Gaulsheim",
   "access": "under",
   "start": "plaza",
-  "cells": 75298,
+  "cells": 75525,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -4685,7 +5153,8 @@
   "name": "Gau-Algesheim",
   "access": "under",
   "start": "plaza",
-  "cells": 141338,
+  "cells": 141299,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -4695,7 +5164,8 @@
   "name": "Ingelheim am Rhein",
   "access": "under",
   "start": "plaza",
-  "cells": 114576,
+  "cells": 114526,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -4705,7 +5175,8 @@
   "name": "Heidesheim (Rheinhessen)",
   "access": "under",
   "start": "plaza",
-  "cells": 100938,
+  "cells": 100915,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -4715,7 +5186,8 @@
   "name": "Uhlerborn",
   "access": "under",
   "start": "plaza",
-  "cells": 114576,
+  "cells": 114526,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -4725,7 +5197,8 @@
   "name": "Budenheim",
   "access": "under",
   "start": "plaza",
-  "cells": 141338,
+  "cells": 141299,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -4735,7 +5208,8 @@
   "name": "Mainz-Mombach",
   "access": "under",
   "start": "plaza",
-  "cells": 114576,
+  "cells": 114526,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -4745,7 +5219,8 @@
   "name": "Mainz Hauptbahnhof",
   "access": "under",
   "start": "plaza",
-  "cells": 205229,
+  "cells": 205142,
+  "walked": "4/4",
   "ok": true,
   "fail": []
  },
@@ -4755,7 +5230,8 @@
   "name": "København H",
   "access": "under",
   "start": "plaza",
-  "cells": 185737,
+  "cells": 184859,
+  "walked": "4/4",
   "ok": true,
   "fail": []
  },
@@ -4765,7 +5241,8 @@
   "name": "Nørreport",
   "access": "under",
   "start": "plaza",
-  "cells": 141338,
+  "cells": 141299,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -4775,7 +5252,8 @@
   "name": "Østerport",
   "access": "under",
   "start": "plaza",
-  "cells": 185737,
+  "cells": 184859,
+  "walked": "4/4",
   "ok": true,
   "fail": []
  },
@@ -4785,7 +5263,8 @@
   "name": "Klampenborg",
   "access": "under",
   "start": "plaza",
-  "cells": 141338,
+  "cells": 141299,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -4795,7 +5274,8 @@
   "name": "Skodsborg",
   "access": "under",
   "start": "plaza",
-  "cells": 114576,
+  "cells": 114526,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -4805,7 +5285,8 @@
   "name": "Vedbæk",
   "access": "under",
   "start": "plaza",
-  "cells": 100938,
+  "cells": 100915,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -4815,7 +5296,8 @@
   "name": "Rungsted Kyst",
   "access": "under",
   "start": "plaza",
-  "cells": 114576,
+  "cells": 114526,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -4825,7 +5307,8 @@
   "name": "Kokkedal",
   "access": "under",
   "start": "plaza",
-  "cells": 100938,
+  "cells": 100915,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -4835,7 +5318,8 @@
   "name": "Nivå",
   "access": "under",
   "start": "plaza",
-  "cells": 114576,
+  "cells": 114526,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -4845,7 +5329,8 @@
   "name": "Espergærde",
   "access": "under",
   "start": "plaza",
-  "cells": 100938,
+  "cells": 100915,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -4855,7 +5340,8 @@
   "name": "Snekkersten",
   "access": "under",
   "start": "plaza",
-  "cells": 114576,
+  "cells": 114526,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -4865,7 +5351,8 @@
   "name": "Helsingør",
   "access": "under",
   "start": "plaza",
-  "cells": 205229,
+  "cells": 205142,
+  "walked": "4/4",
   "ok": true,
   "fail": []
  },
@@ -4875,7 +5362,8 @@
   "name": "Luxembourg",
   "access": "under",
   "start": "plaza",
-  "cells": 186451,
+  "cells": 186374,
+  "walked": "4/4",
   "ok": true,
   "fail": []
  },
@@ -4885,7 +5373,8 @@
   "name": "Berchem",
   "access": "under",
   "start": "plaza",
-  "cells": 141338,
+  "cells": 141299,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -4895,7 +5384,8 @@
   "name": "Bettembourg",
   "access": "under",
   "start": "plaza",
-  "cells": 114576,
+  "cells": 114526,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -4905,7 +5395,8 @@
   "name": "Hettange-Grande",
   "access": "under",
   "start": "plaza",
-  "cells": 100938,
+  "cells": 100915,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -4915,7 +5406,8 @@
   "name": "Thionville",
   "access": "under",
   "start": "plaza",
-  "cells": 185737,
+  "cells": 184859,
+  "walked": "4/4",
   "ok": true,
   "fail": []
  },
@@ -4925,7 +5417,8 @@
   "name": "Uckange",
   "access": "under",
   "start": "plaza",
-  "cells": 100938,
+  "cells": 100915,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -4935,7 +5428,8 @@
   "name": "Hagondange",
   "access": "under",
   "start": "plaza",
-  "cells": 114576,
+  "cells": 114526,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -4945,7 +5439,8 @@
   "name": "Walygator Parc",
   "access": "under",
   "start": "plaza",
-  "cells": 100938,
+  "cells": 100915,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -4955,7 +5450,8 @@
   "name": "Woippy",
   "access": "under",
   "start": "plaza",
-  "cells": 114576,
+  "cells": 114526,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -4965,7 +5461,8 @@
   "name": "Metz",
   "access": "under",
   "start": "plaza",
-  "cells": 205229,
+  "cells": 205142,
+  "walked": "4/4",
   "ok": true,
   "fail": []
  },
@@ -4975,7 +5472,8 @@
   "name": "Luxembourg Gare Centrale",
   "access": "under",
   "start": "plaza",
-  "cells": 185737,
+  "cells": 184859,
+  "walked": "4/4",
   "ok": true,
   "fail": []
  },
@@ -4985,7 +5483,8 @@
   "name": "Pfaffenthal-Kirchberg",
   "access": "under",
   "start": "plaza",
-  "cells": 141338,
+  "cells": 141299,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -4995,7 +5494,8 @@
   "name": "Dommeldange",
   "access": "under",
   "start": "plaza",
-  "cells": 114576,
+  "cells": 114526,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -5005,7 +5505,8 @@
   "name": "Heisdorf",
   "access": "under",
   "start": "plaza",
-  "cells": 100938,
+  "cells": 100915,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -5015,7 +5516,8 @@
   "name": "Lorentzweiler",
   "access": "under",
   "start": "plaza",
-  "cells": 114576,
+  "cells": 114526,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -5025,7 +5527,8 @@
   "name": "Lintgen",
   "access": "under",
   "start": "plaza",
-  "cells": 141338,
+  "cells": 141299,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -5035,7 +5538,8 @@
   "name": "Mersch",
   "access": "under",
   "start": "plaza",
-  "cells": 114576,
+  "cells": 114526,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -5045,7 +5549,8 @@
   "name": "Cruchten",
   "access": "under",
   "start": "plaza",
-  "cells": 141338,
+  "cells": 141299,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -5055,7 +5560,8 @@
   "name": "Colmar-Berg",
   "access": "under",
   "start": "plaza",
-  "cells": 114576,
+  "cells": 114526,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -5065,7 +5571,8 @@
   "name": "Schieren",
   "access": "under",
   "start": "plaza",
-  "cells": 100938,
+  "cells": 100915,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -5075,7 +5582,8 @@
   "name": "Ettelbruck",
   "access": "under",
   "start": "plaza",
-  "cells": 185737,
+  "cells": 184859,
+  "walked": "4/4",
   "ok": true,
   "fail": []
  },
@@ -5085,7 +5593,8 @@
   "name": "Michelau",
   "access": "under",
   "start": "plaza",
-  "cells": 141338,
+  "cells": 141299,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -5095,7 +5604,8 @@
   "name": "Goebelsmühle",
   "access": "under",
   "start": "plaza",
-  "cells": 114576,
+  "cells": 114526,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -5105,7 +5615,8 @@
   "name": "Kautenbach",
   "access": "under",
   "start": "plaza",
-  "cells": 141338,
+  "cells": 141299,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -5115,7 +5626,8 @@
   "name": "Wilwerwiltz",
   "access": "under",
   "start": "plaza",
-  "cells": 114576,
+  "cells": 114526,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -5125,7 +5637,8 @@
   "name": "Drauffelt",
   "access": "under",
   "start": "plaza",
-  "cells": 141338,
+  "cells": 141299,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -5135,7 +5648,8 @@
   "name": "Clervaux",
   "access": "under",
   "start": "plaza",
-  "cells": 114576,
+  "cells": 114526,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -5145,7 +5659,8 @@
   "name": "Troisvierges",
   "access": "under",
   "start": "plaza",
-  "cells": 141338,
+  "cells": 141299,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -5155,7 +5670,8 @@
   "name": "Koblenz Hbf",
   "access": "under",
   "start": "plaza",
-  "cells": 185737,
+  "cells": 184859,
+  "walked": "4/4",
   "ok": true,
   "fail": []
  },
@@ -5165,7 +5681,8 @@
   "name": "Koblenz-Moselweiß",
   "access": "under",
   "start": "plaza",
-  "cells": 100938,
+  "cells": 100915,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -5175,7 +5692,8 @@
   "name": "Winningen (Mosel)",
   "access": "under",
   "start": "plaza",
-  "cells": 114576,
+  "cells": 114526,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -5185,7 +5703,8 @@
   "name": "Kobern-Gondorf",
   "access": "under",
   "start": "plaza",
-  "cells": 141338,
+  "cells": 141299,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -5195,7 +5714,8 @@
   "name": "Lehmen",
   "access": "under",
   "start": "plaza",
-  "cells": 75298,
+  "cells": 75525,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -5205,7 +5725,8 @@
   "name": "Kattenes",
   "access": "under",
   "start": "plaza",
-  "cells": 100938,
+  "cells": 100915,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -5215,7 +5736,8 @@
   "name": "Löf",
   "access": "under",
   "start": "plaza",
-  "cells": 75298,
+  "cells": 75525,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -5225,7 +5747,8 @@
   "name": "Hatzenport",
   "access": "under",
   "start": "plaza",
-  "cells": 141338,
+  "cells": 141299,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -5235,7 +5758,8 @@
   "name": "Moselkern",
   "access": "under",
   "start": "plaza",
-  "cells": 114576,
+  "cells": 114526,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -5245,7 +5769,8 @@
   "name": "Müden (Mosel)",
   "access": "under",
   "start": "plaza",
-  "cells": 100938,
+  "cells": 100915,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -5255,7 +5780,8 @@
   "name": "Treis-Karden",
   "access": "under",
   "start": "plaza",
-  "cells": 114576,
+  "cells": 114526,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -5265,7 +5791,8 @@
   "name": "Pommern (Mosel)",
   "access": "under",
   "start": "plaza",
-  "cells": 100938,
+  "cells": 100915,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -5275,7 +5802,8 @@
   "name": "Klotten",
   "access": "under",
   "start": "plaza",
-  "cells": 75298,
+  "cells": 75525,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -5285,7 +5813,8 @@
   "name": "Cochem (Mosel)",
   "access": "under",
   "start": "plaza",
-  "cells": 205229,
+  "cells": 205142,
+  "walked": "4/4",
   "ok": true,
   "fail": []
  },
@@ -5295,7 +5824,8 @@
   "name": "Ediger-Eller",
   "access": "under",
   "start": "plaza",
-  "cells": 114576,
+  "cells": 114526,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -5305,7 +5835,8 @@
   "name": "Neef",
   "access": "under",
   "start": "plaza",
-  "cells": 100938,
+  "cells": 100915,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -5315,7 +5846,8 @@
   "name": "Bullay (DB)",
   "access": "under",
   "start": "plaza",
-  "cells": 185737,
+  "cells": 184859,
+  "walked": "4/4",
   "ok": true,
   "fail": []
  },
@@ -5325,7 +5857,8 @@
   "name": "Bengel",
   "access": "under",
   "start": "plaza",
-  "cells": 100938,
+  "cells": 100915,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -5335,7 +5868,8 @@
   "name": "Ürzig (DB)",
   "access": "under",
   "start": "plaza",
-  "cells": 114576,
+  "cells": 114526,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -5345,7 +5879,8 @@
   "name": "Wittlich Hauptbahnhof",
   "access": "under",
   "start": "plaza",
-  "cells": 205229,
+  "cells": 205142,
+  "walked": "4/4",
   "ok": true,
   "fail": []
  },
@@ -5355,7 +5890,8 @@
   "name": "Salmtal",
   "access": "under",
   "start": "plaza",
-  "cells": 75298,
+  "cells": 75525,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -5365,7 +5901,8 @@
   "name": "Sehlem (Kreis Wittlich)",
   "access": "under",
   "start": "plaza",
-  "cells": 100938,
+  "cells": 100915,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -5375,7 +5912,8 @@
   "name": "Hetzerath",
   "access": "under",
   "start": "plaza",
-  "cells": 114576,
+  "cells": 114526,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -5385,7 +5923,8 @@
   "name": "Föhren",
   "access": "under",
   "start": "plaza",
-  "cells": 100938,
+  "cells": 100915,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -5395,7 +5934,8 @@
   "name": "Schweich DB",
   "access": "under",
   "start": "plaza",
-  "cells": 114576,
+  "cells": 114526,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -5405,7 +5945,8 @@
   "name": "Trier-Quint",
   "access": "under",
   "start": "plaza",
-  "cells": 100938,
+  "cells": 100915,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -5415,7 +5956,8 @@
   "name": "Trier-Ehrang Ort",
   "access": "under",
   "start": "plaza",
-  "cells": 75298,
+  "cells": 75525,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -5425,7 +5967,8 @@
   "name": "Pfalzel",
   "access": "under",
   "start": "plaza",
-  "cells": 100938,
+  "cells": 100915,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -5435,7 +5978,8 @@
   "name": "Trier Hbf",
   "access": "under",
   "start": "plaza",
-  "cells": 185737,
+  "cells": 184859,
+  "walked": "4/4",
   "ok": true,
   "fail": []
  },
@@ -5445,7 +5989,8 @@
   "name": "München Hbf",
   "access": "under",
   "start": "plaza",
-  "cells": 185737,
+  "cells": 184859,
+  "walked": "4/4",
   "ok": true,
   "fail": []
  },
@@ -5455,7 +6000,8 @@
   "name": "Hirschgarten",
   "access": "under",
   "start": "plaza",
-  "cells": 100938,
+  "cells": 100915,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -5465,7 +6011,8 @@
   "name": "München-Pasing",
   "access": "under",
   "start": "plaza",
-  "cells": 114576,
+  "cells": 114526,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -5475,7 +6022,8 @@
   "name": "Lochham",
   "access": "under",
   "start": "plaza",
-  "cells": 100938,
+  "cells": 100915,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -5485,7 +6033,8 @@
   "name": "Planegg",
   "access": "under",
   "start": "plaza",
-  "cells": 114576,
+  "cells": 114526,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -5495,7 +6044,8 @@
   "name": "Gauting",
   "access": "under",
   "start": "plaza",
-  "cells": 141338,
+  "cells": 141299,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -5505,7 +6055,8 @@
   "name": "Starnberg",
   "access": "under",
   "start": "plaza",
-  "cells": 114576,
+  "cells": 114526,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -5515,7 +6066,8 @@
   "name": "Possenhofen",
   "access": "under",
   "start": "plaza",
-  "cells": 100938,
+  "cells": 100915,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -5525,7 +6077,8 @@
   "name": "Tutzing",
   "access": "under",
   "start": "plaza",
-  "cells": 114576,
+  "cells": 114526,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -5535,7 +6088,8 @@
   "name": "Weilheim (Oberbayern)",
   "access": "under",
   "start": "plaza",
-  "cells": 205229,
+  "cells": 205142,
+  "walked": "4/4",
   "ok": true,
   "fail": []
  },
@@ -5545,7 +6099,8 @@
   "name": "Huglfing",
   "access": "under",
   "start": "plaza",
-  "cells": 114576,
+  "cells": 114526,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -5555,7 +6110,8 @@
   "name": "Uffing am Staffelsee",
   "access": "under",
   "start": "plaza",
-  "cells": 141338,
+  "cells": 141299,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -5565,7 +6121,8 @@
   "name": "Murnau",
   "access": "under",
   "start": "plaza",
-  "cells": 185737,
+  "cells": 184859,
+  "walked": "4/4",
   "ok": true,
   "fail": []
  },
@@ -5575,7 +6132,8 @@
   "name": "Ohlstadt",
   "access": "under",
   "start": "plaza",
-  "cells": 141338,
+  "cells": 141299,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -5585,7 +6143,8 @@
   "name": "Eschenlohe",
   "access": "under",
   "start": "plaza",
-  "cells": 114576,
+  "cells": 114526,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -5595,7 +6154,8 @@
   "name": "Oberau",
   "access": "under",
   "start": "plaza",
-  "cells": 141338,
+  "cells": 141299,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -5605,7 +6165,8 @@
   "name": "Farchant",
   "access": "under",
   "start": "plaza",
-  "cells": 114576,
+  "cells": 114526,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -5615,7 +6176,8 @@
   "name": "Garmisch-Partenkirchen",
   "access": "under",
   "start": "plaza",
-  "cells": 205229,
+  "cells": 205142,
+  "walked": "4/4",
   "ok": true,
   "fail": []
  },
@@ -5625,7 +6187,8 @@
   "name": "Liège-Guillemins",
   "access": "under",
   "start": "plaza",
-  "cells": 392364,
+  "cells": 388233,
+  "walked": "4/4",
   "ok": true,
   "fail": []
  },
@@ -5635,7 +6198,8 @@
   "name": "Sclessin",
   "access": "under",
   "start": "plaza",
-  "cells": 100938,
+  "cells": 100915,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -5645,7 +6209,8 @@
   "name": "Pont-de-Seraing",
   "access": "under",
   "start": "plaza",
-  "cells": 75298,
+  "cells": 75525,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -5655,7 +6220,8 @@
   "name": "Flémalle-Grande",
   "access": "under",
   "start": "plaza",
-  "cells": 100938,
+  "cells": 100915,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -5665,7 +6231,8 @@
   "name": "Flémalle-Haute",
   "access": "under",
   "start": "plaza",
-  "cells": 114576,
+  "cells": 114526,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -5675,7 +6242,8 @@
   "name": "Engis",
   "access": "under",
   "start": "plaza",
-  "cells": 141338,
+  "cells": 141299,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -5685,7 +6253,8 @@
   "name": "Haute-Flone",
   "access": "under",
   "start": "plaza",
-  "cells": 75298,
+  "cells": 75525,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -5695,7 +6264,8 @@
   "name": "Huy",
   "access": "under",
   "start": "plaza",
-  "cells": 205229,
+  "cells": 205142,
+  "walked": "4/4",
   "ok": true,
   "fail": []
  },
@@ -5705,7 +6275,8 @@
   "name": "Bas-Oha",
   "access": "under",
   "start": "plaza",
-  "cells": 75298,
+  "cells": 75525,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -5715,7 +6286,8 @@
   "name": "Andenne",
   "access": "under",
   "start": "plaza",
-  "cells": 141338,
+  "cells": 141299,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -5725,7 +6297,8 @@
   "name": "Sclaigneaux",
   "access": "under",
   "start": "plaza",
-  "cells": 114576,
+  "cells": 114526,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -5735,7 +6308,8 @@
   "name": "Namêche",
   "access": "under",
   "start": "plaza",
-  "cells": 141338,
+  "cells": 141299,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -5745,7 +6319,8 @@
   "name": "Marche-les-Dames",
   "access": "under",
   "start": "plaza",
-  "cells": 75298,
+  "cells": 75525,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -5755,7 +6330,8 @@
   "name": "Namur",
   "access": "under",
   "start": "plaza",
-  "cells": 206468,
+  "cells": 206380,
+  "walked": "4/4",
   "ok": true,
   "fail": []
  },
@@ -5765,7 +6341,8 @@
   "name": "Ronet",
   "access": "under",
   "start": "plaza",
-  "cells": 114576,
+  "cells": 114526,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -5775,7 +6352,8 @@
   "name": "Flawinne",
   "access": "under",
   "start": "plaza",
-  "cells": 100938,
+  "cells": 100915,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -5785,7 +6363,8 @@
   "name": "Floreffe",
   "access": "under",
   "start": "plaza",
-  "cells": 75298,
+  "cells": 75525,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -5795,7 +6374,8 @@
   "name": "Franière",
   "access": "under",
   "start": "plaza",
-  "cells": 100938,
+  "cells": 100915,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -5805,7 +6385,8 @@
   "name": "Moustier",
   "access": "under",
   "start": "plaza",
-  "cells": 75298,
+  "cells": 75525,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -5815,7 +6396,8 @@
   "name": "Jemeppe-sur-Sambre",
   "access": "under",
   "start": "plaza",
-  "cells": 141338,
+  "cells": 141299,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -5825,7 +6407,8 @@
   "name": "Auvelais",
   "access": "under",
   "start": "plaza",
-  "cells": 114576,
+  "cells": 114526,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -5835,7 +6418,8 @@
   "name": "Tamines",
   "access": "under",
   "start": "plaza",
-  "cells": 141338,
+  "cells": 141299,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -5845,7 +6429,8 @@
   "name": "Aiseau",
   "access": "under",
   "start": "plaza",
-  "cells": 75298,
+  "cells": 75525,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -5855,7 +6440,8 @@
   "name": "Farciennes",
   "access": "under",
   "start": "plaza",
-  "cells": 100938,
+  "cells": 100915,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -5865,7 +6451,8 @@
   "name": "Châtelet",
   "access": "under",
   "start": "plaza",
-  "cells": 114576,
+  "cells": 114526,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -5875,7 +6462,8 @@
   "name": "Couillet",
   "access": "under",
   "start": "plaza",
-  "cells": 100938,
+  "cells": 100915,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -5885,7 +6473,8 @@
   "name": "Charleroi-Central",
   "access": "under",
   "start": "plaza",
-  "cells": 185737,
+  "cells": 184859,
+  "walked": "4/4",
   "ok": true,
   "fail": []
  },
@@ -5895,7 +6484,8 @@
   "name": "Marchienne-au-Pont",
   "access": "under",
   "start": "plaza",
-  "cells": 141338,
+  "cells": 141299,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -5905,7 +6495,8 @@
   "name": "Forchies",
   "access": "under",
   "start": "plaza",
-  "cells": 75298,
+  "cells": 75525,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -5915,7 +6506,8 @@
   "name": "Piéton",
   "access": "under",
   "start": "plaza",
-  "cells": 141338,
+  "cells": 141299,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -5925,7 +6517,8 @@
   "name": "Carnières",
   "access": "under",
   "start": "plaza",
-  "cells": 75298,
+  "cells": 75525,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -5935,7 +6528,8 @@
   "name": "Morlanwelz",
   "access": "under",
   "start": "plaza",
-  "cells": 100938,
+  "cells": 100915,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -5945,7 +6539,8 @@
   "name": "La Louvière-Sud",
   "access": "under",
   "start": "plaza",
-  "cells": 114576,
+  "cells": 114526,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -5955,7 +6550,8 @@
   "name": "Bracquegnies",
   "access": "under",
   "start": "plaza",
-  "cells": 100938,
+  "cells": 100915,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -5965,7 +6561,8 @@
   "name": "Havré",
   "access": "under",
   "start": "plaza",
-  "cells": 75298,
+  "cells": 75525,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -5975,7 +6572,8 @@
   "name": "Obourg",
   "access": "under",
   "start": "plaza",
-  "cells": 141338,
+  "cells": 141299,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -5985,7 +6583,8 @@
   "name": "Nimy",
   "access": "under",
   "start": "plaza",
-  "cells": 75298,
+  "cells": 75525,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -5995,7 +6594,8 @@
   "name": "Mons",
   "access": "under",
   "start": "plaza",
-  "cells": 205229,
+  "cells": 205142,
+  "walked": "4/4",
   "ok": true,
   "fail": []
  },
@@ -6005,7 +6605,8 @@
   "name": "Oostende",
   "access": "under",
   "start": "plaza",
-  "cells": 398078,
+  "cells": 395070,
+  "walked": "4/4",
   "ok": true,
   "fail": []
  },
@@ -6015,7 +6616,8 @@
   "name": "Brugge",
   "access": "under",
   "start": "plaza",
-  "cells": 206468,
+  "cells": 206380,
+  "walked": "4/4",
   "ok": true,
   "fail": []
  },
@@ -6025,7 +6627,8 @@
   "name": "Oostkamp",
   "access": "under",
   "start": "plaza",
-  "cells": 114576,
+  "cells": 114526,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -6035,7 +6638,8 @@
   "name": "Beernem",
   "access": "under",
   "start": "plaza",
-  "cells": 141338,
+  "cells": 141299,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -6045,7 +6649,8 @@
   "name": "Aalter",
   "access": "under",
   "start": "plaza",
-  "cells": 114576,
+  "cells": 114526,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -6055,7 +6660,8 @@
   "name": "Bellem",
   "access": "under",
   "start": "plaza",
-  "cells": 141338,
+  "cells": 141299,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -6065,7 +6671,8 @@
   "name": "Gent-Sint-Pieters",
   "access": "under",
   "start": "plaza",
-  "cells": 186451,
+  "cells": 186374,
+  "walked": "4/4",
   "ok": true,
   "fail": []
  },
@@ -6075,7 +6682,8 @@
   "name": "Anderlecht",
   "access": "under",
   "start": "plaza",
-  "cells": 100938,
+  "cells": 100915,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -6085,7 +6693,8 @@
   "name": "Brussel-Zuid",
   "access": "under",
   "start": "plaza",
-  "cells": 214479,
+  "cells": 214402,
+  "walked": "4/4",
   "ok": true,
   "fail": []
  },
@@ -6095,7 +6704,8 @@
   "name": "Paris Nord",
   "access": "under",
   "start": "plaza",
-  "cells": 182447,
+  "cells": 182370,
+  "walked": "4/4",
   "ok": true,
   "fail": []
  },
@@ -6105,7 +6715,8 @@
   "name": "Stade de France - Saint-Denis",
   "access": "under",
   "start": "plaza",
-  "cells": 141338,
+  "cells": 141299,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -6115,7 +6726,8 @@
   "name": "Pierrefitte - Stains T11",
   "access": "under",
   "start": "plaza",
-  "cells": 114576,
+  "cells": 114526,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -6125,7 +6737,8 @@
   "name": "Villiers-le-Bel - Gonesse - Arnouville",
   "access": "under",
   "start": "plaza",
-  "cells": 141338,
+  "cells": 141299,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -6135,7 +6748,8 @@
   "name": "TGV Haute-Picardie",
   "access": "under",
   "start": "plaza",
-  "cells": 185737,
+  "cells": 184859,
+  "walked": "4/4",
   "ok": true,
   "fail": []
  },
@@ -6145,7 +6759,8 @@
   "name": "Lille-Europe",
   "access": "under",
   "start": "plaza",
-  "cells": 205229,
+  "cells": 205142,
+  "walked": "4/4",
   "ok": true,
   "fail": []
  },
@@ -6155,7 +6770,8 @@
   "name": "Rotterdam Centraal",
   "access": "under",
   "start": "plaza",
-  "cells": 194459,
+  "cells": 194382,
+  "walked": "4/4",
   "ok": true,
   "fail": []
  },
@@ -6165,7 +6781,8 @@
   "name": "Delft Campus",
   "access": "under",
   "start": "plaza",
-  "cells": 141338,
+  "cells": 141299,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -6175,7 +6792,8 @@
   "name": "Rijswijk",
   "access": "under",
   "start": "plaza",
-  "cells": 114576,
+  "cells": 114526,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -6185,7 +6803,8 @@
   "name": "Den Haag Moerwijk",
   "access": "under",
   "start": "plaza",
-  "cells": 141338,
+  "cells": 141299,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -6195,7 +6814,8 @@
   "name": "Den Haag HS",
   "access": "under",
   "start": "plaza",
-  "cells": 185737,
+  "cells": 184859,
+  "walked": "4/4",
   "ok": true,
   "fail": []
  },
@@ -6205,7 +6825,8 @@
   "name": "Den Haag Mariahoeve",
   "access": "under",
   "start": "plaza",
-  "cells": 141338,
+  "cells": 141299,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -6215,7 +6836,8 @@
   "name": "Voorschoten",
   "access": "under",
   "start": "plaza",
-  "cells": 114576,
+  "cells": 114526,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -6225,7 +6847,8 @@
   "name": "De Vink",
   "access": "under",
   "start": "plaza",
-  "cells": 141338,
+  "cells": 141299,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -6235,7 +6858,8 @@
   "name": "Leiden Centraal",
   "access": "under",
   "start": "plaza",
-  "cells": 185737,
+  "cells": 184859,
+  "walked": "4/4",
   "ok": true,
   "fail": []
  },
@@ -6245,7 +6869,8 @@
   "name": "Sassenheim",
   "access": "under",
   "start": "plaza",
-  "cells": 141338,
+  "cells": 141299,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -6255,7 +6880,8 @@
   "name": "Nieuw Vennep",
   "access": "under",
   "start": "plaza",
-  "cells": 114576,
+  "cells": 114526,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -6265,7 +6891,8 @@
   "name": "Hoofddorp",
   "access": "under",
   "start": "plaza",
-  "cells": 141338,
+  "cells": 141299,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -6275,7 +6902,8 @@
   "name": "Schiphol Airport",
   "access": "under",
   "start": "plaza",
-  "cells": 185737,
+  "cells": 184859,
+  "walked": "4/4",
   "ok": true,
   "fail": []
  },
@@ -6285,7 +6913,8 @@
   "name": "Amsterdam Lelylaan",
   "access": "under",
   "start": "plaza",
-  "cells": 141338,
+  "cells": 141299,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -6295,7 +6924,8 @@
   "name": "Amsterdam Sloterdijk",
   "access": "under",
   "start": "plaza",
-  "cells": 114576,
+  "cells": 114526,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -6305,7 +6935,8 @@
   "name": "Amsterdam Centraal",
   "access": "under",
   "start": "plaza",
-  "cells": 206468,
+  "cells": 206380,
+  "walked": "4/4",
   "ok": true,
   "fail": []
  },
@@ -6315,7 +6946,8 @@
   "name": "Offenburg",
   "access": "under",
   "start": "plaza",
-  "cells": 185737,
+  "cells": 184859,
+  "walked": "4/4",
   "ok": true,
   "fail": []
  },
@@ -6325,7 +6957,8 @@
   "name": "Gengenbach",
   "access": "under",
   "start": "plaza",
-  "cells": 141338,
+  "cells": 141299,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -6335,7 +6968,8 @@
   "name": "Biberach (Baden)",
   "access": "under",
   "start": "plaza",
-  "cells": 114576,
+  "cells": 114526,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -6345,7 +6979,8 @@
   "name": "Steinach (Baden)",
   "access": "under",
   "start": "plaza",
-  "cells": 141338,
+  "cells": 141299,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -6355,7 +6990,8 @@
   "name": "Haslach",
   "access": "under",
   "start": "plaza",
-  "cells": 114576,
+  "cells": 114526,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -6365,7 +7001,8 @@
   "name": "Hausach",
   "access": "under",
   "start": "plaza",
-  "cells": 205229,
+  "cells": 205142,
+  "walked": "4/4",
   "ok": true,
   "fail": []
  },
@@ -6375,7 +7012,8 @@
   "name": "Hornberg",
   "access": "under",
   "start": "plaza",
-  "cells": 114576,
+  "cells": 114526,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -6385,7 +7023,8 @@
   "name": "Triberg",
   "access": "under",
   "start": "plaza",
-  "cells": 205229,
+  "cells": 205142,
+  "walked": "4/4",
   "ok": true,
   "fail": []
  },
@@ -6395,7 +7034,8 @@
   "name": "St. Georgen(Schwarzw)",
   "access": "under",
   "start": "plaza",
-  "cells": 114576,
+  "cells": 114526,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -6405,7 +7045,8 @@
   "name": "Villingen (Schwarzwald)",
   "access": "under",
   "start": "plaza",
-  "cells": 205229,
+  "cells": 205142,
+  "walked": "4/4",
   "ok": true,
   "fail": []
  },
@@ -6415,7 +7056,8 @@
   "name": "Marbach West",
   "access": "under",
   "start": "plaza",
-  "cells": 75298,
+  "cells": 75525,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -6425,7 +7067,8 @@
   "name": "Brigachtal Klengen",
   "access": "under",
   "start": "plaza",
-  "cells": 100938,
+  "cells": 100915,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -6435,7 +7078,8 @@
   "name": "Donaueschingen Grüningen",
   "access": "under",
   "start": "plaza",
-  "cells": 75298,
+  "cells": 75525,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -6445,7 +7089,8 @@
   "name": "Donaueschingen Aufen",
   "access": "under",
   "start": "plaza",
-  "cells": 100938,
+  "cells": 100915,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -6455,7 +7100,8 @@
   "name": "Donaueschingen",
   "access": "under",
   "start": "plaza",
-  "cells": 114576,
+  "cells": 114526,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -6465,7 +7111,8 @@
   "name": "Geisingen",
   "access": "under",
   "start": "plaza",
-  "cells": 100938,
+  "cells": 100915,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -6475,7 +7122,8 @@
   "name": "Immendingen Zimmern",
   "access": "under",
   "start": "plaza",
-  "cells": 75298,
+  "cells": 75525,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -6485,7 +7133,8 @@
   "name": "Engen",
   "access": "under",
   "start": "plaza",
-  "cells": 141338,
+  "cells": 141299,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -6495,7 +7144,8 @@
   "name": "Welschingen-Neuhausen",
   "access": "under",
   "start": "plaza",
-  "cells": 75298,
+  "cells": 75525,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -6505,7 +7155,8 @@
   "name": "Mühlhausen (bei Engen)",
   "access": "under",
   "start": "plaza",
-  "cells": 100938,
+  "cells": 100915,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -6515,7 +7166,8 @@
   "name": "Singen Landesgartenschau",
   "access": "under",
   "start": "plaza",
-  "cells": 75298,
+  "cells": 75525,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -6525,7 +7177,8 @@
   "name": "Singen (Hohentwiel)",
   "access": "under",
   "start": "plaza",
-  "cells": 205229,
+  "cells": 205142,
+  "walked": "4/4",
   "ok": true,
   "fail": []
  },
@@ -6535,7 +7188,8 @@
   "name": "Singen Industriegebiet",
   "access": "under",
   "start": "plaza",
-  "cells": 75298,
+  "cells": 75525,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -6545,7 +7199,8 @@
   "name": "Radolfzell",
   "access": "under",
   "start": "plaza",
-  "cells": 141338,
+  "cells": 141299,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -6555,7 +7210,8 @@
   "name": "Hegne",
   "access": "under",
   "start": "plaza",
-  "cells": 75298,
+  "cells": 75525,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -6565,7 +7221,8 @@
   "name": "Reichenau (Baden)",
   "access": "under",
   "start": "plaza",
-  "cells": 100938,
+  "cells": 100915,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -6575,7 +7232,8 @@
   "name": "Konstanz-Fürstenberg",
   "access": "under",
   "start": "plaza",
-  "cells": 75298,
+  "cells": 75525,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -6585,7 +7243,8 @@
   "name": "Konstanz",
   "access": "under",
   "start": "plaza",
-  "cells": 205229,
+  "cells": 205142,
+  "walked": "4/4",
   "ok": true,
   "fail": []
  },
@@ -6595,7 +7254,8 @@
   "name": "Sélestat",
   "access": "under",
   "start": "plaza",
-  "cells": 185737,
+  "cells": 184859,
+  "walked": "4/4",
   "ok": true,
   "fail": []
  },
@@ -6605,7 +7265,8 @@
   "name": "Colmar",
   "access": "under",
   "start": "plaza",
-  "cells": 205229,
+  "cells": 205142,
+  "walked": "4/4",
   "ok": true,
   "fail": []
  },
@@ -6615,7 +7276,8 @@
   "name": "Rouffach",
   "access": "under",
   "start": "plaza",
-  "cells": 75298,
+  "cells": 75525,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -6625,7 +7287,8 @@
   "name": "Raedersheim",
   "access": "under",
   "start": "plaza",
-  "cells": 100938,
+  "cells": 100915,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -6635,7 +7298,8 @@
   "name": "Bollwiller",
   "access": "under",
   "start": "plaza",
-  "cells": 114576,
+  "cells": 114526,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -6645,7 +7309,8 @@
   "name": "Lutterbach",
   "access": "under",
   "start": "plaza",
-  "cells": 141338,
+  "cells": 141299,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -6655,7 +7320,8 @@
   "name": "Mulhouse Musées",
   "access": "under",
   "start": "plaza",
-  "cells": 114576,
+  "cells": 114526,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -6665,7 +7331,8 @@
   "name": "Mulhouse Zu Rhein",
   "access": "under",
   "start": "plaza",
-  "cells": 141338,
+  "cells": 141299,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -6675,7 +7342,8 @@
   "name": "Mulhouse-Ville",
   "access": "under",
   "start": "plaza",
-  "cells": 185737,
+  "cells": 184859,
+  "walked": "4/4",
   "ok": true,
   "fail": []
  },
@@ -6685,7 +7353,8 @@
   "name": "Rixheim",
   "access": "under",
   "start": "plaza",
-  "cells": 100938,
+  "cells": 100915,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -6695,7 +7364,8 @@
   "name": "Habsheim",
   "access": "under",
   "start": "plaza",
-  "cells": 114576,
+  "cells": 114526,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -6705,7 +7375,8 @@
   "name": "Saint-Louis La Chaussée",
   "access": "under",
   "start": "plaza",
-  "cells": 100938,
+  "cells": 100915,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -6715,7 +7386,8 @@
   "name": "Saint-Louis (Haut-Rhin)",
   "access": "under",
   "start": "plaza",
-  "cells": 185737,
+  "cells": 184859,
+  "walked": "4/4",
   "ok": true,
   "fail": []
  },
@@ -6725,7 +7397,8 @@
   "name": "Wien Meidling",
   "access": "under",
   "start": "plaza",
-  "cells": 185737,
+  "cells": 184859,
+  "walked": "4/4",
   "ok": true,
   "fail": []
  },
@@ -6735,7 +7408,8 @@
   "name": "Mödling",
   "access": "under",
   "start": "plaza",
-  "cells": 141338,
+  "cells": 141299,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -6745,7 +7419,8 @@
   "name": "Guntramsdorf Thallern",
   "access": "under",
   "start": "plaza",
-  "cells": 75298,
+  "cells": 75525,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -6755,7 +7430,8 @@
   "name": "Pfaffstätten",
   "access": "under",
   "start": "plaza",
-  "cells": 141338,
+  "cells": 141299,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -6765,7 +7441,8 @@
   "name": "Baden",
   "access": "under",
   "start": "plaza",
-  "cells": 75298,
+  "cells": 75525,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -6775,7 +7452,8 @@
   "name": "Bad Vöslau",
   "access": "under",
   "start": "plaza",
-  "cells": 141338,
+  "cells": 141299,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -6785,7 +7463,8 @@
   "name": "Kottingbrunn",
   "access": "under",
   "start": "plaza",
-  "cells": 75298,
+  "cells": 75525,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -6795,7 +7474,8 @@
   "name": "Sollenau",
   "access": "under",
   "start": "plaza",
-  "cells": 100938,
+  "cells": 100915,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -6805,7 +7485,8 @@
   "name": "Theresienfeld",
   "access": "under",
   "start": "plaza",
-  "cells": 75298,
+  "cells": 75525,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -6815,7 +7496,8 @@
   "name": "Wiener Neustadt Nord",
   "access": "under",
   "start": "plaza",
-  "cells": 100938,
+  "cells": 100915,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -6825,7 +7507,8 @@
   "name": "Wiener Neustadt Hauptbahnhof",
   "access": "under",
   "start": "plaza",
-  "cells": 185737,
+  "cells": 184859,
+  "walked": "4/4",
   "ok": true,
   "fail": []
  },
@@ -6835,7 +7518,8 @@
   "name": "St. Egyden",
   "access": "under",
   "start": "plaza",
-  "cells": 100938,
+  "cells": 100915,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -6845,7 +7529,8 @@
   "name": "Neunkirchen NÖ",
   "access": "under",
   "start": "plaza",
-  "cells": 114576,
+  "cells": 114526,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -6855,7 +7540,8 @@
   "name": "Ternitz",
   "access": "under",
   "start": "plaza",
-  "cells": 141338,
+  "cells": 141299,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -6865,7 +7551,8 @@
   "name": "Pottschach",
   "access": "under",
   "start": "plaza",
-  "cells": 75298,
+  "cells": 75525,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -6875,7 +7562,8 @@
   "name": "Gloggnitz",
   "access": "under",
   "start": "plaza",
-  "cells": 205229,
+  "cells": 205142,
+  "walked": "4/4",
   "ok": true,
   "fail": []
  },
@@ -6885,7 +7573,8 @@
   "name": "Schlöglmühl",
   "access": "under",
   "start": "plaza",
-  "cells": 75298,
+  "cells": 75525,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -6895,7 +7584,8 @@
   "name": "Payerbach-Reichenau",
   "access": "under",
   "start": "plaza",
-  "cells": 141338,
+  "cells": 141299,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -6905,7 +7595,8 @@
   "name": "Küb",
   "access": "under",
   "start": "plaza",
-  "cells": 75298,
+  "cells": 75525,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -6915,7 +7606,8 @@
   "name": "Eichberg",
   "access": "under",
   "start": "plaza",
-  "cells": 141338,
+  "cells": 141299,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -6925,7 +7617,8 @@
   "name": "Klamm-Schottwien",
   "access": "under",
   "start": "plaza",
-  "cells": 75298,
+  "cells": 75525,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -6935,7 +7628,8 @@
   "name": "Breitenstein",
   "access": "under",
   "start": "plaza",
-  "cells": 141338,
+  "cells": 141299,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -6945,7 +7639,8 @@
   "name": "Semmering",
   "access": "under",
   "start": "plaza",
-  "cells": 185737,
+  "cells": 184859,
+  "walked": "4/4",
   "ok": true,
   "fail": []
  },
@@ -6955,7 +7650,8 @@
   "name": "Steinhaus am Semmering",
   "access": "under",
   "start": "plaza",
-  "cells": 100938,
+  "cells": 100915,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -6965,7 +7661,8 @@
   "name": "Spital am Semmering",
   "access": "under",
   "start": "plaza",
-  "cells": 114576,
+  "cells": 114526,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -6975,7 +7672,8 @@
   "name": "Mürzzuschlag",
   "access": "under",
   "start": "plaza",
-  "cells": 205229,
+  "cells": 205142,
+  "walked": "4/4",
   "ok": true,
   "fail": []
  },
@@ -6985,7 +7683,8 @@
   "name": "Stuttgart Hauptbahnhof",
   "access": "under",
   "start": "plaza",
-  "cells": 185737,
+  "cells": 184859,
+  "walked": "4/4",
   "ok": true,
   "fail": []
  },
@@ -6995,7 +7694,8 @@
   "name": "Bad Cannstatt",
   "access": "under",
   "start": "plaza",
-  "cells": 141338,
+  "cells": 141299,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -7005,7 +7705,8 @@
   "name": "Stuttgart Neckarpark",
   "access": "under",
   "start": "plaza",
-  "cells": 114576,
+  "cells": 114526,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -7015,7 +7716,8 @@
   "name": "Stuttgart-Obertürkheim",
   "access": "under",
   "start": "plaza",
-  "cells": 141338,
+  "cells": 141299,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -7025,7 +7727,8 @@
   "name": "Esslingen-Mettingen",
   "access": "under",
   "start": "plaza",
-  "cells": 75298,
+  "cells": 75525,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -7035,7 +7738,8 @@
   "name": "Esslingen (Neckar)",
   "access": "under",
   "start": "plaza",
-  "cells": 141338,
+  "cells": 141299,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -7045,7 +7749,8 @@
   "name": "Oberesslingen",
   "access": "under",
   "start": "plaza",
-  "cells": 75298,
+  "cells": 75525,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -7055,7 +7760,8 @@
   "name": "Esslingen-Zell",
   "access": "under",
   "start": "plaza",
-  "cells": 100938,
+  "cells": 100915,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -7065,7 +7771,8 @@
   "name": "Altbach",
   "access": "under",
   "start": "plaza",
-  "cells": 75298,
+  "cells": 75525,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -7075,7 +7782,8 @@
   "name": "Plochingen",
   "access": "under",
   "start": "plaza",
-  "cells": 205229,
+  "cells": 205142,
+  "walked": "4/4",
   "ok": true,
   "fail": []
  },
@@ -7085,7 +7793,8 @@
   "name": "Reichenbach (Fils)",
   "access": "under",
   "start": "plaza",
-  "cells": 114576,
+  "cells": 114526,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -7095,7 +7804,8 @@
   "name": "Ebersbach (Fils)",
   "access": "under",
   "start": "plaza",
-  "cells": 141338,
+  "cells": 141299,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -7105,7 +7815,8 @@
   "name": "Uhingen",
   "access": "under",
   "start": "plaza",
-  "cells": 114576,
+  "cells": 114526,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -7115,7 +7826,8 @@
   "name": "Faurndau",
   "access": "under",
   "start": "plaza",
-  "cells": 100938,
+  "cells": 100915,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -7125,7 +7837,8 @@
   "name": "Göppingen",
   "access": "under",
   "start": "plaza",
-  "cells": 185737,
+  "cells": 184859,
+  "walked": "4/4",
   "ok": true,
   "fail": []
  },
@@ -7135,7 +7848,8 @@
   "name": "Eislingen (Fils)",
   "access": "under",
   "start": "plaza",
-  "cells": 141338,
+  "cells": 141299,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -7145,7 +7859,8 @@
   "name": "Süßen",
   "access": "under",
   "start": "plaza",
-  "cells": 114576,
+  "cells": 114526,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -7155,7 +7870,8 @@
   "name": "Gingen (Fils)",
   "access": "under",
   "start": "plaza",
-  "cells": 100938,
+  "cells": 100915,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -7165,7 +7881,8 @@
   "name": "Kuchen (Fils)",
   "access": "under",
   "start": "plaza",
-  "cells": 75298,
+  "cells": 75525,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -7175,7 +7892,8 @@
   "name": "Geislingen West",
   "access": "under",
   "start": "plaza",
-  "cells": 141338,
+  "cells": 141299,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -7185,7 +7903,8 @@
   "name": "Geislingen (Steige)",
   "access": "under",
   "start": "plaza",
-  "cells": 185737,
+  "cells": 184859,
+  "walked": "4/4",
   "ok": true,
   "fail": []
  },
@@ -7195,7 +7914,8 @@
   "name": "Amstetten (Württemberg)",
   "access": "under",
   "start": "plaza",
-  "cells": 141338,
+  "cells": 141299,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -7205,7 +7925,8 @@
   "name": "Urspring",
   "access": "under",
   "start": "plaza",
-  "cells": 75298,
+  "cells": 75525,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -7215,7 +7936,8 @@
   "name": "Lonsee",
   "access": "under",
   "start": "plaza",
-  "cells": 100938,
+  "cells": 100915,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -7225,7 +7947,8 @@
   "name": "Westerstetten",
   "access": "under",
   "start": "plaza",
-  "cells": 114576,
+  "cells": 114526,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -7235,7 +7958,8 @@
   "name": "Beimerstetten",
   "access": "under",
   "start": "plaza",
-  "cells": 141338,
+  "cells": 141299,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -7245,7 +7969,8 @@
   "name": "Ulm Hauptbahnhof",
   "access": "under",
   "start": "plaza",
-  "cells": 185737,
+  "cells": 184859,
+  "walked": "4/4",
   "ok": true,
   "fail": []
  },
@@ -7255,7 +7980,8 @@
   "name": "Schwarzach-St. Veit",
   "access": "under",
   "start": "plaza",
-  "cells": 185737,
+  "cells": 184859,
+  "walked": "4/4",
   "ok": true,
   "fail": []
  },
@@ -7265,7 +7991,8 @@
   "name": "Dorfgastein",
   "access": "under",
   "start": "plaza",
-  "cells": 141338,
+  "cells": 141299,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -7275,7 +8002,8 @@
   "name": "Bad Hofgastein",
   "access": "under",
   "start": "plaza",
-  "cells": 114576,
+  "cells": 114526,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -7285,7 +8013,8 @@
   "name": "Bad Gastein",
   "access": "under",
   "start": "plaza",
-  "cells": 205229,
+  "cells": 205142,
+  "walked": "4/4",
   "ok": true,
   "fail": []
  },
@@ -7295,7 +8024,8 @@
   "name": "Böckstein",
   "access": "under",
   "start": "plaza",
-  "cells": 114576,
+  "cells": 114526,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -7305,7 +8035,8 @@
   "name": "Mallnitz-Obervellach",
   "access": "under",
   "start": "plaza",
-  "cells": 205229,
+  "cells": 205142,
+  "walked": "4/4",
   "ok": true,
   "fail": []
  },
@@ -7315,7 +8046,8 @@
   "name": "Kolbnitz",
   "access": "under",
   "start": "plaza",
-  "cells": 75298,
+  "cells": 75525,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -7325,7 +8057,8 @@
   "name": "Mühldorf-Möllbrücke",
   "access": "under",
   "start": "plaza",
-  "cells": 100938,
+  "cells": 100915,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -7335,7 +8068,8 @@
   "name": "Pusarnitz",
   "access": "under",
   "start": "plaza",
-  "cells": 114576,
+  "cells": 114526,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -7345,7 +8079,8 @@
   "name": "Spittal-Millstättersee",
   "access": "under",
   "start": "plaza",
-  "cells": 205229,
+  "cells": 205142,
+  "walked": "4/4",
   "ok": true,
   "fail": []
  },
@@ -7355,7 +8090,8 @@
   "name": "Rothenthurn",
   "access": "under",
   "start": "plaza",
-  "cells": 114576,
+  "cells": 114526,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -7365,7 +8101,8 @@
   "name": "Ferndorf",
   "access": "under",
   "start": "plaza",
-  "cells": 100938,
+  "cells": 100915,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -7375,7 +8112,8 @@
   "name": "Paternion-Feistritz",
   "access": "under",
   "start": "plaza",
-  "cells": 75298,
+  "cells": 75525,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -7385,7 +8123,8 @@
   "name": "Weißenstein-Kellerberg",
   "access": "under",
   "start": "plaza",
-  "cells": 100938,
+  "cells": 100915,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -7395,7 +8134,8 @@
   "name": "Puch",
   "access": "under",
   "start": "plaza",
-  "cells": 75298,
+  "cells": 75525,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -7405,7 +8145,8 @@
   "name": "Villach Hauptbahnhof",
   "access": "under",
   "start": "plaza",
-  "cells": 205229,
+  "cells": 205142,
+  "walked": "4/4",
   "ok": true,
   "fail": []
  },
@@ -7415,7 +8156,8 @@
   "name": "Zürich HB",
   "access": "under",
   "start": "plaza",
-  "cells": 185737,
+  "cells": 184859,
+  "walked": "4/4",
   "ok": true,
   "fail": []
  },
@@ -7425,7 +8167,8 @@
   "name": "Zürich Wiedikon",
   "access": "under",
   "start": "plaza",
-  "cells": 141338,
+  "cells": 141299,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -7435,7 +8178,8 @@
   "name": "Zürich Wollishofen",
   "access": "under",
   "start": "plaza",
-  "cells": 114576,
+  "cells": 114526,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -7445,7 +8189,8 @@
   "name": "Kilchberg",
   "access": "under",
   "start": "plaza",
-  "cells": 141338,
+  "cells": 141299,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -7455,7 +8200,8 @@
   "name": "Thalwil",
   "access": "under",
   "start": "plaza",
-  "cells": 185737,
+  "cells": 184859,
+  "walked": "4/4",
   "ok": true,
   "fail": []
  },
@@ -7465,7 +8211,8 @@
   "name": "Oberrieden",
   "access": "under",
   "start": "plaza",
-  "cells": 141338,
+  "cells": 141299,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -7475,7 +8222,8 @@
   "name": "Horgen",
   "access": "under",
   "start": "plaza",
-  "cells": 114576,
+  "cells": 114526,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -7485,7 +8233,8 @@
   "name": "Au",
   "access": "under",
   "start": "plaza",
-  "cells": 141338,
+  "cells": 141299,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -7495,7 +8244,8 @@
   "name": "Wädenswil",
   "access": "under",
   "start": "plaza",
-  "cells": 114576,
+  "cells": 114526,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -7505,7 +8255,8 @@
   "name": "Richterswil",
   "access": "under",
   "start": "plaza",
-  "cells": 141338,
+  "cells": 141299,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -7515,7 +8266,8 @@
   "name": "Bäch SZ",
   "access": "under",
   "start": "plaza",
-  "cells": 75298,
+  "cells": 75525,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -7525,7 +8277,8 @@
   "name": "Freienbach SBB",
   "access": "under",
   "start": "plaza",
-  "cells": 100938,
+  "cells": 100915,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -7535,7 +8288,8 @@
   "name": "Pfäffikon SZ",
   "access": "under",
   "start": "plaza",
-  "cells": 114576,
+  "cells": 114526,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -7545,7 +8299,8 @@
   "name": "Altendorf",
   "access": "under",
   "start": "plaza",
-  "cells": 100938,
+  "cells": 100915,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -7555,7 +8310,8 @@
   "name": "Lachen SZ",
   "access": "under",
   "start": "plaza",
-  "cells": 114576,
+  "cells": 114526,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -7565,7 +8321,8 @@
   "name": "Siebnen-Wangen",
   "access": "under",
   "start": "plaza",
-  "cells": 141338,
+  "cells": 141299,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -7575,7 +8332,8 @@
   "name": "Schübelbach-Buttikon",
   "access": "under",
   "start": "plaza",
-  "cells": 75298,
+  "cells": 75525,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -7585,7 +8343,8 @@
   "name": "Reichenburg",
   "access": "under",
   "start": "plaza",
-  "cells": 141338,
+  "cells": 141299,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -7595,7 +8354,8 @@
   "name": "Bilten",
   "access": "under",
   "start": "plaza",
-  "cells": 114576,
+  "cells": 114526,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -7605,7 +8365,8 @@
   "name": "Ziegelbrücke",
   "access": "under",
   "start": "plaza",
-  "cells": 205229,
+  "cells": 205142,
+  "walked": "4/4",
   "ok": true,
   "fail": []
  },
@@ -7615,7 +8376,8 @@
   "name": "Mühlehorn",
   "access": "under",
   "start": "plaza",
-  "cells": 114576,
+  "cells": 114526,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -7625,7 +8387,8 @@
   "name": "Murg",
   "access": "under",
   "start": "plaza",
-  "cells": 100938,
+  "cells": 100915,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -7635,7 +8398,8 @@
   "name": "Unterterzen",
   "access": "under",
   "start": "plaza",
-  "cells": 114576,
+  "cells": 114526,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -7645,7 +8409,8 @@
   "name": "Walenstadt",
   "access": "under",
   "start": "plaza",
-  "cells": 141338,
+  "cells": 141299,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -7655,7 +8420,8 @@
   "name": "Flums",
   "access": "under",
   "start": "plaza",
-  "cells": 114576,
+  "cells": 114526,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -7665,7 +8431,8 @@
   "name": "Mels",
   "access": "under",
   "start": "plaza",
-  "cells": 141338,
+  "cells": 141299,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -7675,7 +8442,8 @@
   "name": "Sargans",
   "access": "under",
   "start": "plaza",
-  "cells": 185737,
+  "cells": 184859,
+  "walked": "4/4",
   "ok": true,
   "fail": []
  },
@@ -7685,7 +8453,8 @@
   "name": "Bad Ragaz",
   "access": "under",
   "start": "plaza",
-  "cells": 141338,
+  "cells": 141299,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -7695,7 +8464,8 @@
   "name": "Maienfeld",
   "access": "under",
   "start": "plaza",
-  "cells": 75298,
+  "cells": 75525,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -7705,7 +8475,8 @@
   "name": "Landquart",
   "access": "under",
   "start": "plaza",
-  "cells": 205229,
+  "cells": 205142,
+  "walked": "4/4",
   "ok": true,
   "fail": []
  },
@@ -7715,7 +8486,8 @@
   "name": "Zizers",
   "access": "under",
   "start": "plaza",
-  "cells": 75298,
+  "cells": 75525,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -7725,7 +8497,8 @@
   "name": "Haldenstein",
   "access": "under",
   "start": "plaza",
-  "cells": 141338,
+  "cells": 141299,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -7735,7 +8508,8 @@
   "name": "Chur",
   "access": "under",
   "start": "plaza",
-  "cells": 185737,
+  "cells": 184859,
+  "walked": "4/4",
   "ok": true,
   "fail": []
  },
@@ -7745,7 +8519,8 @@
   "name": "Zwolle",
   "access": "under",
   "start": "plaza",
-  "cells": 185737,
+  "cells": 184859,
+  "walked": "4/4",
   "ok": true,
   "fail": []
  },
@@ -7755,7 +8530,8 @@
   "name": "Meppel",
   "access": "under",
   "start": "plaza",
-  "cells": 205229,
+  "cells": 205142,
+  "walked": "4/4",
   "ok": true,
   "fail": []
  },
@@ -7765,7 +8541,8 @@
   "name": "Hoogeveen",
   "access": "under",
   "start": "plaza",
-  "cells": 185737,
+  "cells": 184859,
+  "walked": "4/4",
   "ok": true,
   "fail": []
  },
@@ -7775,7 +8552,8 @@
   "name": "Beilen",
   "access": "under",
   "start": "plaza",
-  "cells": 141338,
+  "cells": 141299,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -7785,7 +8563,8 @@
   "name": "Assen",
   "access": "under",
   "start": "plaza",
-  "cells": 185737,
+  "cells": 184859,
+  "walked": "4/4",
   "ok": true,
   "fail": []
  },
@@ -7795,7 +8574,8 @@
   "name": "Haren",
   "access": "under",
   "start": "plaza",
-  "cells": 141338,
+  "cells": 141299,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -7805,7 +8585,8 @@
   "name": "Groningen Europapark",
   "access": "under",
   "start": "plaza",
-  "cells": 114576,
+  "cells": 114526,
+  "walked": "2/2",
   "ok": true,
   "fail": []
  },
@@ -7815,7 +8596,8 @@
   "name": "Groningen",
   "access": "under",
   "start": "plaza",
-  "cells": 205229,
+  "cells": 205142,
+  "walked": "4/4",
   "ok": true,
   "fail": []
  }

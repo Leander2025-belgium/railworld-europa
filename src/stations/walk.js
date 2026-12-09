@@ -24,7 +24,7 @@ export function finalizeWalk(sv) {
   // 2. trapgaten: vlakke vloeren op (ongeveer) het bovenniveau van een trap/helling worden boven die trap uitgespaard
   for (const r of sv.floors) { if (!r.ramp) continue; const top = Math.max(r.ramp.ya, r.ramp.yb), bot = Math.min(r.ramp.ya, r.ramp.yb);
     const cut = { x0: r.x0 + 0.02, x1: r.x1 - 0.02, z0: r.z0 + 0.02, z1: r.z1 - 0.02 };
-    for (const f of sv.floors) { if (f === r || f.ramp || f.lift) continue; if (!ov(f, cut)) continue; if (f.y > bot + 0.3 && f.y < top + 1.2) (f.cuts ||= []).push(cut); } }
+    for (const f of sv.floors) { if (f === r || f.ramp || f.lift) continue; if (!ov(f, cut)) continue; if ((f.y > bot + 0.3 && f.y < top + 1.2) || (top - bot > 1 && Math.abs(f.y - bot) <= 0.3)) (f.cuts ||= []).push(cut); } } // 8.1: ook de vloer ónder een trap (niet onder de treden door lopen)
   // 2b. botsblokken die boven een trapgat zweven (meubilair, automaten, wanden op hal-niveau) blokkeren de doorgang naar
   //     beneden; leuningen ('rail') en blokken die tot onderaan de trap reiken blijven staan.
   const ramps = sv.floors.filter(f => f.ramp); sv.removedBlocks = [];

@@ -34,7 +34,10 @@ export function buildInterior(T, train, carIndex, opts = {}) {
   const winY0 = (d) => d.y + 0.72, winY1 = (d) => Math.min(d.top - 0.28, d.y + 1.7);
   for (const d of decks) {
     const a = T.deck2 ? -L / 2 + vest + 0.4 : x0, b = T.deck2 ? L / 2 - vest - 0.4 : x1;
-    B.box(floorM, (a + b) / 2, d.y - 0.03, 0, b - a, 0.06, hw * 2);
+    if (T.deck2 && !d.lo) { // 8.1: bovenvloer met open trapgaten (trap: 2,6 m lang, z 0,35..hw)
+      B.box(floorM, (a + b) / 2, d.y - 0.03, 0, b - a - 5.2, 0.06, hw * 2);
+      for (const e of [1, -1]) { const xc = e * ((b - a) / 2 - 1.3); B.box(floorM, xc, d.y - 0.03, (-hw + 0.35) / 2, 2.6, 0.06, hw + 0.35); }
+    } else B.box(floorM, (a + b) / 2, d.y - 0.03, 0, b - a, 0.06, hw * 2);
     if (!T.deck2 || !d.lo) B.box(ceilM, (a + b) / 2, d.top + 0.03, 0, b - a, 0.06, hw * 2);
     for (const sd of [1, -1]) {
       B.box(wallM, (a + b) / 2, (d.y + winY0(d)) / 2, sd * hw, b - a, winY0(d) - d.y, 0.06);
@@ -55,15 +58,15 @@ export function buildInterior(T, train, carIndex, opts = {}) {
       floors.push({ x0: va, x1: vb, z0: -hw, z1: hw, y: vy, deck: 0 });
       // trap naar boven: langs de wand, 2,4 m
       const s0 = e > 0 ? L / 2 - vest - 0.4 : -L / 2 + vest + 0.4, s1 = s0 - e * 2.6;
-      const zs0 = 0.15, zs1 = hw - 0.05;
+      const zs0 = 0.35, zs1 = hw - 0.05; // 8.1: trap iets naar buiten → gangpad benedendek 0,58 m breed (was 0,38 m)
       for (let k = 0; k < 9; k++) { const x = s0 - e * (k + 0.5) * 2.6 / 9; const y = vy + (by + 2.25 - vy) * (k + 1) / 9; B.box(floorM, x, y - 0.05, (zs0 + zs1) / 2, 2.6 / 9, 0.1, zs1 - zs0); }
       floors.push({ x0: Math.min(s0, s1), x1: Math.max(s0, s1), z0: zs0, z1: zs1, ramp: { axis: 'x', a: s0, b: s1, ya: vy, yb: by + 2.25 }, deck: 1 });
       // trapgat in de bovenvloer blokkeren voor de benedenverdieping (scheidingswand)
       B.box(wallM, (s0 + s1) / 2, (vy + by + 2.1) / 2, zs0 - 0.03, 2.6, by + 2.1 - vy, 0.05);
       col.push({ x0: Math.min(s0, s1), x1: Math.max(s0, s1), z0: zs0 - 0.08, z1: zs0, y0: vy, y1: by + 2.0, tag: 'stairwall' });
       // scheiding portaal/benedendek met doorgang
-      B.box(wallM, s0 + e * 0.02, (vy + by + 2.05) / 2, -hw * 0.55, 0.06, by + 2.05 - vy, hw * 0.9);
-      col.push({ x0: s0 - 0.04, x1: s0 + 0.04, z0: -hw, z1: -0.25, y0: vy, y1: by + 2.0 });
+      B.box(wallM, s0 + e * 0.02, (vy + by + 2.05) / 2, -(hw + 0.62) / 2, 0.06, by + 2.05 - vy, hw - 0.62); // 8.1: doorgang 0,69 m (was 0,32 m: onbegaanbaar)
+      col.push({ x0: s0 - 0.04, x1: s0 + 0.04, z0: -hw, z1: -0.62, y0: vy, y1: by + 2.0 });
     }
   }
   // --- eindwanden met tussendeur ---
@@ -154,8 +157,8 @@ export function buildInterior(T, train, carIndex, opts = {}) {
       const sb = type === 'sbahn'; let x = xa + 0.8; zones.push({ kind: 'second', x0: xa, x1: xb });
       if (!sb && carIndex % 2 === 0) { // fiets/rolstoel
         const fx = doorXs.length ? doorXs[0] + 1.4 : xa + 2; B.box(m('bike', { color: 0x2a6fb5, roughness: 0.6 }), fx + 1.5, fy + 0.005, hw - 0.6, 3, 0.01, 0.9); sign('🚲 ♿ Mehrzweckbereich', fx + 1.5, ceil - 0.2, 0, 0, 1.6, '#2a6fb5'); for (let k = 0; k < 3; k++) { B.box(metalM, fx + 0.5 + k, fy + 0.6, hw - 0.12, 0.06, 1.2, 0.2); } zones.push({ kind: 'bike', x0: fx, x1: fx + 3 }); zones.push({ kind: 'wheelchair', x0: fx, x1: fx + 3 }); }
-      if (!sb && carIndex === 0) toilet(xb - 1.8, 1);
-      while (x < xb - 1.2) { if (nearDoor(x) || zones.some(z => z.kind === 'bike' && x > z.x0 - 0.5 && x < z.x1 + 0.5)) { if (sb) { B.box(metalM, x, (fy + ceil) / 2, 0.45, 0.04, ceil - fy, 0.04); B.box(metalM, x, (fy + ceil) / 2, -0.45, 0.04, ceil - fy, 0.04); } x += 1.2; continue; }
+      const wcX = !sb && carIndex === 0 ? xb - 1.8 : null; if (wcX != null) toilet(wcX, 1);
+      while (x < (wcX != null ? wcX - 1.7 : xb - 1.2)) { // 8.1: geen zitbanken in/naast de toiletruimte (gangpad was 0,35 m) if (nearDoor(x) || zones.some(z => z.kind === 'bike' && x > z.x0 - 0.5 && x < z.x1 + 0.5)) { if (sb) { B.box(metalM, x, (fy + ceil) / 2, 0.45, 0.04, ceil - fy, 0.04); B.box(metalM, x, (fy + ceil) / 2, -0.45, 0.04, ceil - fy, 0.04); } x += 1.2; continue; }
         // vis-à-vis-banken
         for (const z of [-(hw - 0.33), -(hw - 0.82), hw - 0.82, hw - 0.33]) { addSeat(x, z, 1, 2, fy); addSeat(x + 1.55, z, -1, 2, fy); }
         x += 2.4; }
@@ -163,7 +166,7 @@ export function buildInterior(T, train, carIndex, opts = {}) {
     }
     case 'dosto': {
       zones.push({ kind: 'second', x0: x0, x1: x1 });
-      for (const d of decks) { const a = -L / 2 + vest + 1.0 + (d.lo ? 0 : 2.8), b = L / 2 - vest - 1.0 - (d.lo ? 0 : 2.8); for (let x = a; x < b - 1.2; x += 2.4) for (const z of [-(hw - 0.33), -(hw - 0.82), hw - 0.82, hw - 0.33]) { addSeat(x, z, 1, 2, d.y); addSeat(x + 1.55, z, -1, 2, d.y); } }
+      for (const d of decks) { const a = -L / 2 + vest + 1.0 + (d.lo ? 0 : 2.8), b = L / 2 - vest - 1.0 - (d.lo ? 0 : 2.8); for (let x = a; x < b - 1.2; x += 2.4) for (const z of [-(hw - 0.33), -(hw - 0.82), hw - 0.82, hw - 0.33]) { const free = (xs) => !(d.lo && z > 0 && Math.abs(xs) > L / 2 - vest - 3.0 - 0.35); /* 8.1: geen zetels in de trap naar boven */ if (free(x)) addSeat(x, z, 1, 2, d.y); if (free(x + 1.55)) addSeat(x + 1.55, z, -1, 2, d.y); } }
       break;
     }
     case 'sleeper': case 'couchette': case 'old': {
@@ -192,6 +195,10 @@ export function buildInterior(T, train, carIndex, opts = {}) {
   for (const d of decks) for (const [x, ry] of [[xa + 0.3, Math.PI / 2], [xb - 0.3, -Math.PI / 2]]) { const p = new THREE.Mesh(new THREE.PlaneGeometry(1.4, 0.24), scrM); p.position.set(x, d.top - 0.22, 0); p.rotation.y = ry; g.add(p); }
   B.build(g, { cast: false, receive: true });
   g.traverse(o => { if (o.isMesh) o.castShadow = false; });
+  // 8.1: trapgat in de bovenvloer (anders blijft men boven 'zweven' en kan men de trap niet af)
+  for (const r of floors) { if (!r.ramp) continue; const bot = Math.min(r.ramp.ya, r.ramp.yb), cut = { x0: r.x0 + 0.02, x1: r.x1 - 0.02, z0: r.z0 + 0.02, z1: r.z1 - 0.02 }; for (const f of floors) if (!f.ramp && f.y > bot + 0.3 && f.x0 < cut.x1 && f.x1 > cut.x0 && f.z0 < cut.z1 && f.z1 > cut.z0) (f.cuts ||= []).push(cut); }
+  // 8.1: middenpad altijd begaanbaar (min. 0,62 m voor spelerstraal 0,28 m): zitblokken niet tot in het gangpad
+  const AH = 0.31; for (const c of col) if (c.tag === 'seat' && c.z1 > -AH && c.z0 < AH) { if (c.z0 >= 0 || (c.z0 + c.z1) / 2 > 0) c.z0 = Math.max(c.z0, AH); else c.z1 = Math.min(c.z1, -AH); }
   return { group: g, col, floors, seats, inter, zones, endDoors, screen: { cv, ctx: cv.getContext('2d'), tex: st }, x0, x1, hw, fy, ceil, decks, isLead, cabX, type };
 }
 let _wc; function wcTex() { if (!_wc) _wc = canvasTexture(64, 64, (g) => { g.fillStyle = '#16406b'; g.fillRect(0, 0, 64, 64); g.fillStyle = '#fff'; g.font = 'bold 30px Arial'; g.textAlign = 'center'; g.fillText('WC', 32, 42); }); return _wc; }
@@ -202,6 +209,7 @@ export function floorAt(I, x, z, y) {
   let best = null;
   for (const f of I.floors) {
     if (x < f.x0 - 0.01 || x > f.x1 + 0.01 || z < f.z0 - 0.01 || z > f.z1 + 0.01) continue;
+    if (f.cuts && f.cuts.some(c => x > c.x0 && x < c.x1 && z > c.z0 && z < c.z1)) continue;
     let fy = f.y; if (f.ramp) { const t = Math.min(1, Math.max(0, (x - f.ramp.a) / (f.ramp.b - f.ramp.a))); fy = f.ramp.ya + (f.ramp.yb - f.ramp.ya) * t; }
     if (fy <= y + 0.5 && (best === null || fy > best)) best = fy;
   }

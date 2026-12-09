@@ -20,17 +20,12 @@ export function buildStation(routeId, stId) {
 }
 export function stationIds(routeId) { const { infra } = routeCtx(routeId); return infra.stations.filter(s => s.passenger !== false && s.platforms && s.platforms.length && s.layout !== false).map(s => s.id); }
 // rasterbereikbaarheid vanaf een startknoop; stappen van 0,35 m in 8 richtingen via Player.tryMove (inclusief trappen/hellingen)
-export function reach(sv, start, { step = 0.5, max = 400000 } = {}) {
-  const P = new Player(); P.enterStation(sv, start.x, start.y, start.z); const fy = P.floorAt(start.x, start.z, start.y + 0.3); if (fy == null) return { seen: new Map(), startOk: false };
-  const key = (x, y, z) => Math.round(x / step) + ',' + Math.round(z / step) + ',' + Math.round(y * 2);
-  const seen = new Map(); const q = [{ x: start.x, y: fy, z: start.z }]; seen.set(key(start.x, fy, start.z), q[0]); const D = [[1, 0], [-1, 0], [0, 1], [0, -1], [0.7, 0.7], [-0.7, 0.7], [0.7, -0.7], [-0.7, -0.7]];
-  let qi = 0; while (qi < q.length && seen.size < max) { const c = q[qi++];
-    for (const [dx, dz] of D) { P.p.x = c.x; P.p.y = c.y; P.p.z = c.z; if (!P.tryMove(dx * step, dz * step, null)) continue;
-      // vloer volgen zoals Player.update (meerdere stappen om op een helling te convergeren)
-      const f = P.floorAt(P.p.x, P.p.z, P.p.y); if (f == null) continue; const n = { x: P.p.x, y: f, z: P.p.z }; const k = key(n.x, n.y, n.z); if (seen.has(k)) continue; seen.set(k, n); q.push(n); } }
-  return { seen, startOk: true };
-}
-export function canReach(R, pt, tol = 0.8) { for (const n of R.seen.values()) if (Math.abs(n.x - pt.x) < tol && Math.abs(n.z - pt.z) < tol && Math.abs(n.y - pt.y) < 0.6) return true; return false; }
+export { reach, canReach } from '../src/stations/nav.js'; // 8.1: gedeeld met de navigatie in het spel
+import { reach, canReach, pathToPlatform } from '../src/stations/nav.js';
+// 8.1: loop het navigatiepad écht af met Player.update (1/30 s), zoals in het spel; geeft per perron ok/vast
+export function walkPlatforms(sv, start) { const out = []; for (const pl of sv.st.platforms) { const path = pathToPlatform(sv, start, pl, { max: 120000 }); if (!path) { out.push({ id: pl.id, ok: false, why: 'geen pad' }); continue; }
+  const P = new Player(); P.enterStation(sv, start.x, start.y, start.z); let ok = true, mj = 0; for (const w of path.slice(1)) { let t = 0; while (Math.hypot(w.x - P.p.x, w.z - P.p.z) > 0.35 && t < 120) { P.yaw = Math.atan2(w.z - P.p.z, w.x - P.p.x); const q = { ...P.p }; P.update(1 / 30, { fw: 1, st: 0 }, null); mj = Math.max(mj, Math.hypot(P.p.x - q.x, P.p.z - q.z)); t += 1 / 30; } if (t >= 120 || Math.abs(P.p.y - w.y) > 0.8) { ok = false; break; } }
+  out.push({ id: pl.id, ok, maxStep: +mj.toFixed(3) }); } return out; }
 // doelen: elk perron (midden en bij de trap), onderdoorgang, plein/ingang
 export function targets(sv) {
   const T = []; const PH = 0.76; const st = sv.st;
@@ -41,8 +36,8 @@ export function targets(sv) {
 export function checkStation(routeId, stId) {
   const sv = buildStation(routeId, stId); if (!sv) return { route: routeId, station: stId, error: 'station niet gevonden' };
   const T = targets(sv); const start = sv.nodes.plaza || sv.nodes.entrance || sv.nodes.square || sv.nodes.under || T[0];
-  const R = reach(sv, start); const res = T.map(t => ({ id: t.id, ok: R.startOk && canReach(R, t) }));
-  return { route: routeId, station: stId, name: sv.st.name, access: sv.style.access, start: Object.keys(sv.nodes).find(k => sv.nodes[k] === start) || 'perron', cells: R.seen.size, ok: res.every(r => r.ok), fail: res.filter(r => !r.ok).map(r => r.id), nodes: Object.keys(sv.nodes) };
+  const R = reach(sv, start); const res = T.map(t => ({ id: t.id, ok: R.startOk && canReach(R, t) })); const walk = walkPlatforms(sv, start); for (const w of walk) if (!w.ok) res.push({ id: 'lopen→' + w.id, ok: false });
+  return { route: routeId, station: stId, name: sv.st.name, access: sv.style.access, start: Object.keys(sv.nodes).find(k => sv.nodes[k] === start) || 'perron', cells: R.seen.size, walked: walk.filter(w => w.ok).length + '/' + walk.length, ok: res.every(r => r.ok), fail: res.filter(r => !r.ok).map(r => r.id), nodes: Object.keys(sv.nodes) };
 }
 if (import.meta.url === 'file://' + process.argv[1]) {
   let args = process.argv.slice(2); const out = [];
