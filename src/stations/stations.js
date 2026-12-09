@@ -9,6 +9,7 @@ import { anchor, unanchor } from '../world/origin.js';
 import { mulberry } from '../core/util.js';
 import { stationFootprints } from '../world/osmFeatures.js';
 import { landmarkFor, terminusSide } from './landmarks.js';
+import { finalizeWalk } from './walk.js';
 import { Vertical } from './vertical.js';
 import { buildConcourse } from './concourse.js';
 // loketten en winkels per land (5.0): geen DB-branding meer in België, Nederland, Frankrijk, ...
@@ -37,6 +38,7 @@ export class StationView {
     this.B.build(this.group);
     this.group.traverse(o => { if (o.isMesh) { o.receiveShadow = true; } });
     if (this.A) { this.buildSquare(); this.assetsReady = this.placeAssets(); }
+    finalizeWalk(this); // 8.1: centrale toegankelijkheid (maaiveld, trapgaten, ruimtelijke index)
   }
   slot(id, x, y, z, yaw = 0, s = 1) { if (!this.slots.has(id)) this.slots.set(id, []); this.slots.get(id).push({ x, y, z, yaw, s }); }
   // stationsplein en hal (5.0): interieur (wachtzaal, winkel, lounge) en plein (fietsen, bus, fontein, auto's) - alleen met assets
@@ -95,7 +97,7 @@ export class StationView {
       if (stairX != null) { // trapgat: twee stroken naast de trap
         for (const [za, zb] of [[z0, zc - sw / 2], [zc + sw / 2, z1]]) { B.box(mat('concrete'), stairX, (PH - 1.4) / 2, (za + zb) / 2, 12, PH + 0.7, zb - za); B.box(paving, stairX, PH - 0.01, (za + zb) / 2, 12, 0.04, zb - za - 0.3); this.floor(stairX - 6, stairX + 6, za, zb, PH); }
         for (const sd of [1, -1]) { B.box(colorMat(0x8d959c, 0.4, 0.7), stairX, PH + 0.55, zc + sd * (sw / 2 + 0.05), 12, 1.1, 0.06); this.block(stairX - 6, stairX + 6, zc + sd * (sw / 2) - 0.05, zc + sd * (sw / 2) + 0.15, PH, PH + 1.2, 'rail'); }
-        B.box(colorMat(0x8d959c, 0.4, 0.7), stairX + 6, PH + 0.55, zc, 0.06, 1.1, sw); this.block(stairX + 5.95, stairX + 6.1, zc - sw / 2, zc + sw / 2, PH, PH + 1.2, 'rail');
+        B.box(colorMat(0x8d959c, 0.4, 0.7), stairX - 6, PH + 0.55, zc, 0.06, 1.1, sw); this.block(stairX - 6.1, stairX - 5.95, zc - sw / 2, zc + sw / 2, PH, PH + 1.2, 'rail'); /* 8.1: leuning aan de gat-kant (x = -30), niet over de uitgang van de trap */
         // trap omlaag (richting -x)
         const sz0 = zc - sw / 2, sz1 = esc ? zc + sw / 2 - 1.3 : zc + sw / 2, szc = (sz0 + sz1) / 2;
         const n = 20; for (let k = 0; k < n; k++) { const x = stairX + 6 - (k + 0.5) * 12 / n; const y = PH + (UND - PH) * (k + 1) / n; B.box(mat('concrete'), x, y - 0.1, szc, 12 / n, 0.2, sz1 - sz0); }
@@ -122,7 +124,7 @@ export class StationView {
       this.node('plat:' + pl.id, stairX == null ? 150 : stairX + 9, PH, zc);
       for (const tr of pl.tracks) { const ez = Math.abs(tr.lat - z0) < Math.abs(tr.lat - z1) ? z0 : z1; const sg = ez === z0 ? 1 : -1; this.node('wait:' + tr.id, 0, PH, ez + sg * 2.4); }
       // perronrand tegen vallen: blokkade aan de spoorzijde (wordt bij open deuren tijdelijk genegeerd)
-      for (const tr of pl.tracks) { const ez = Math.abs(tr.lat - z0) < Math.abs(tr.lat - z1) ? z0 : z1, sg = ez === z0 ? 1 : -1; this.block(-L / 2, L / 2, ez - sg * 0.5, ez + sg * 0.05, -2, 4, 'edge:' + tr.id); }
+      for (const tr of pl.tracks) { const ez = Math.abs(tr.lat - z0) < Math.abs(tr.lat - z1) ? z0 : z1, sg = ez === z0 ? 1 : -1; this.block(-L / 2, L / 2, ez - sg * 0.5, ez + sg * 0.05, PH - 0.3, 4, 'edge:' + tr.id); /* 8.1: niet meer tot -2 m (sloot de voetgangerstunnel af) */ }
       for (const xe of [-L / 2, L / 2]) this.block(xe - 0.5, xe + 0.02, z0, z1, -2, 4, 'end');
     }
   }
@@ -167,16 +169,24 @@ export class StationView {
       this.node('underStair', (x0 + x1) / 2 + 3, UND, zs - sd * 1); this.node('hallStair', (x0 + x1) / 2 + 3, -0.7, zs + sd * 8);
       this.underpassReachesBuilding = true;
     } else { // Hamburg: Wandelhalle over de sporen (noordkant)
-      const xb = 150, y = 7.5, zA = minZ - 4, zB = this.bz + 4 * sd; const za = Math.min(zA, zB), zb = Math.max(zA, zB), wid = 22;
+      const xb = 150, y = 7.5, zA = sd > 0 ? minZ - 4 : maxZ + 4, zB = this.bz + 4 * sd; /* 8.1: brug overspant alle sporen, ook als het gebouw aan de -z-kant staat */ const za = Math.min(zA, zB), zb = Math.max(zA, zB), wid = 22;
       B.box(mat('paving'), xb, y - 0.05, (za + zb) / 2, wid, 0.1, zb - za); B.box(mat('concreteDark'), xb, y - 0.7, (za + zb) / 2, wid, 1.2, zb - za);
       B.box(mat('glass'), xb, y + 5.5, (za + zb) / 2, wid, 0.08, zb - za); for (let z = za; z <= zb; z += 8) B.box(mat('steel'), xb, y + 2.75, z, wid, 5.5, 0.25);
-      for (const sx of [-1, 1]) { B.box(mat('glass'), xb + sx * wid / 2, y + 2.7, (za + zb) / 2, 0.06, 5.4, zb - za); this.block(xb + sx * wid / 2 - 0.1, xb + sx * wid / 2 + 0.1, za, zb, y, y + 5, 'wall'); }
+      for (const sx of [-1, 1]) { B.box(mat('glass'), xb + sx * wid / 2, y + 2.7, (za + zb) / 2, 0.06, 5.4, zb - za);
+        // 8.1: openingen in de westwand naar de perrontrappen (vroeger één gesloten wand)
+        const gaps = sx < 0 ? st.platforms.map(p => [(p.lat0 + p.lat1) / 2 - 1.6, (p.lat0 + p.lat1) / 2 + 1.6]).sort((a, b) => a[0] - b[0]) : []; let z0w = za;
+        for (const [ga, gb] of gaps) { if (ga > z0w) this.block(xb + sx * wid / 2 - 0.1, xb + sx * wid / 2 + 0.1, z0w, ga, y, y + 5, 'wall'); z0w = Math.max(z0w, gb); }
+        if (zb > z0w) this.block(xb + sx * wid / 2 - 0.1, xb + sx * wid / 2 + 0.1, z0w, zb, y, y + 5, 'wall'); }
       this.floor(xb - wid / 2, xb + wid / 2, za, zb, y); this.overpass = { xb, y, za, zb, wid };
       // winkels langs de westrand van de Wandelhalle
       const shops = ['Bäckerei', 'Kaffee', 'Presse', 'Apotheke', 'Blumen', 'Imbiss', 'Reisebedarf', 'Buchhandlung'];
       let i = 0; for (let z = za + 6; z < zb - 8; z += 9) { if (st.platforms.some(p => z > p.lat0 - 3 && z < p.lat1 + 3)) continue; this.shop(shops[i++ % shops.length], xb + wid / 2 - 5.6, y, z, -Math.PI / 2); }
       this.node('over', xb, y, (za + zb) / 2);
       for (const pl of st.platforms) { const zc = (pl.lat0 + pl.lat1) / 2; const n = 30; for (let k = 0; k < n; k++) { const x = xb - wid / 2 - (k + 0.5) * 14 / n; const yy = y + (PH - y) * (k + 1) / n; B.box(mat('concrete'), x, yy - 0.1, zc, 14 / n, 0.2, 3); } this.ramp(xb - wid / 2, xb - wid / 2 - 14, zc - 1.5, zc + 1.5, y, PH); this.node('over:' + pl.id, xb, y, zc); this.node('plat:' + pl.id, xb - wid / 2 - 16, PH, zc); }
+      // 8.1: brede trap in het gebouw van de hal (maaiveld) naar de Wandelhalle; vroeger ontbrak elke verbinding
+      { const g0 = -0.7, xa = xb + wid / 2 + 1, xe = xa + 14, zc = this.bz + sd * 10, n = 28; for (let k = 0; k < n; k++) { const x = xa + (k + 0.5) * 14 / n; const yy = y + (g0 - y) * (k + 1) / n; B.box(mat('concrete'), x, yy - 0.1, zc, 14 / n, 0.2, 4); }
+        for (const sz of [-1, 1]) { B.box(mat('steel'), (xa + xe) / 2, (y + g0) / 2 + 0.9, zc + sz * 2.05, 14.4, 0.06, 0.06); this.block(xa, xe, zc + sz * 2.02, zc + sz * 2.12, g0, y + 1.1, 'rail'); }
+        this.ramp(xa, xe, zc - 2, zc + 2, y, g0); this.node('hallUp', xe + 1.5, g0, zc); }
       this.node('underStair', xb, y, this.bz - sd * 3); this.node('hallStair', xb, y, this.bz + sd * 6);
     }
   }

@@ -1,0 +1,112 @@
+[
+ {
+  "route": "oostende-brussel",
+  "station": "oostende",
+  "name": "Oostende",
+  "access": "under",
+  "start": "plaza",
+  "cells": 398078,
+  "ok": true,
+  "fail": []
+ },
+ {
+  "route": "oostende-brussel",
+  "station": "brugge",
+  "name": "Brugge",
+  "access": "under",
+  "start": "plaza",
+  "cells": 206468,
+  "ok": true,
+  "fail": []
+ },
+ {
+  "route": "gent-kortrijk-lille",
+  "station": "gent-sint-pieters",
+  "name": "Gent-Sint-Pieters",
+  "access": "under",
+  "start": "plaza",
+  "cells": 186451,
+  "ok": true,
+  "fail": []
+ },
+ {
+  "route": "brussel-antwerpen",
+  "station": "brussel-zuid",
+  "name": "Brussel-Zuid",
+  "access": "under",
+  "start": "plaza",
+  "cells": 214479,
+  "ok": true,
+  "fail": []
+ },
+ {
+  "route": "brussel-antwerpen",
+  "station": "antwerpen-centraal",
+  "name": "Antwerpen-Centraal",
+  "access": "under",
+  "start": "plaza",
+  "cells": 400001,
+  "ok": true,
+  "fail": []
+ },
+ {
+  "route": "gouvy-liege",
+  "station": "liege-guillemins",
+  "name": "Liège-Guillemins",
+  "access": "under",
+  "start": "plaza",
+  "cells": 392522,
+  "ok": true,
+  "fail": []
+ },
+ {
+  "route": "brussel-koeln",
+  "station": "liege-guillemins",
+  "name": "Liège-Guillemins",
+  "access": "under",
+  "start": "plaza",
+  "cells": 206453,
+  "ok": true,
+  "fail": []
+ },
+ {
+  "route": "koeln-frankfurt",
+  "station": "frankfurt-main-hbf",
+  "name": "Frankfurt (Main) Hbf",
+  "access": "under",
+  "start": "plaza",
+  "cells": 393944,
+  "ok": true,
+  "fail": []
+ },
+ {
+  "route": "hamburg-hannover",
+  "station": "hamburg-hbf",
+  "name": "Hamburg Hbf",
+  "access": "over",
+  "start": "plaza",
+  "cells": 242941,
+  "ok": true,
+  "fail": []
+ },
+ {
+  "route": "rotterdam-amsterdam",
+  "station": "amsterdam-centraal",
+  "name": "Amsterdam Centraal",
+  "access": "under",
+  "start": "plaza",
+  "cells": 206468,
+  "ok": true,
+  "fail": []
+ },
+ {
+  "route": "zuerich-chur",
+  "station": "zurich-hb",
+  "name": "Zürich HB",
+  "access": "under",
+  "start": "plaza",
+  "cells": 185737,
+  "ok": true,
+  "fail": []
+ }
+]

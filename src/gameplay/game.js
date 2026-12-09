@@ -1,5 +1,6 @@
 // Spelsessie: verbindt simulatie (verkeer, beveiliging, weer) met weergave (wereld, treinen, stations, mensen),
 // camera's, geluid en de speelmodi. Simulatie draait op vaste stap (30 Hz) los van de renderfrequentie.
+import { tunnelBlend, TUNNEL_FOG, TUNNEL_AMB } from '../world/tunnelLight.js';
 import { photo, pathStep } from '../ui/photo.js';
 import { loadTrainModels } from '../trains/glbTrains.js';
 import { applySurfaceFx, updateSurfaceFx } from '../weather/surfaceFx.js';
@@ -29,7 +30,7 @@ import { gfx, settings } from '../core/settings.js';
 import { setNightWindows } from '../world/buildings.js';
 import { setTextureSize } from '../rendering/textures.js';
 import { mat } from '../rendering/materials.js';
-import { clamp, fmtTime, bus, Rng } from '../core/util.js';
+import { clamp, lerp, fmtTime, bus, Rng } from '../core/util.js';
 import { t } from '../core/i18n.js';
 import { applyLiveries } from '../trains/liveries.js';
 const _ov = new THREE.Vector3(), _od = new THREE.Vector3(), _ol = new THREE.Vector3(), _ol2 = new THREE.Vector3(), _on = new THREE.Vector3(), _op = new THREE.Vector3();
@@ -279,8 +280,11 @@ export class Game {
     const sun = sunDirection(this.day, this.time); const atm = this.weather.atmosphere();
     this.r.setAtmosphere(sun, atm, this.time);
     // tunnel: daglicht en omgevingslicht dimmen naar diepte in de tunnel (route.tunnelDepth 0..1)
-    const td = this.route.tunnelDepth ? this.route.tunnelDepth(this.world.camS) : 0; this.tunnelF = td;
-    if (td > 0) { const k = 1 - td * 0.96; this.r.sun.intensity *= k; this.r.hemi.intensity = this.r.hemi.intensity * k + td * 0.08; this.r.scene.fog.far = Math.max(250, this.r.scene.fog.far * (1 - td * 0.9)); this.r.scene.fog.near = Math.min(this.r.scene.fog.near, this.r.scene.fog.far * 0.3); } // v4-fout: near > far maakte alles mistig in/bij tunnels
+    // 8.1: vloeiende overgang (geen sprong bij in-/uitrijden) en donkere tunnelmist. Vroeger bleef de mistkleur de heldere
+    // horizonkleur terwijl de mistafstand naar 250 m zakte: in lange tunnels werd het beeld vanuit de cabine bijna volledig wit.
+    const tdRaw = this.route.tunnelDepth ? this.route.tunnelDepth(this.world.camS) : 0; const td = this.tunnelF = tunnelBlend(this.tunnelF || 0, tdRaw, dt);
+    if (td > 0.001) { const k = 1 - td * 0.96; this.r.sun.intensity *= k; this.r.hemi.intensity = this.r.hemi.intensity * k + td * 0.22; this.r.hemi.color.lerp(TUNNEL_AMB, td); this.r.hemi.groundColor.lerp(TUNNEL_AMB, td);
+      this.r.scene.fog.color.lerp(TUNNEL_FOG, Math.min(1, td * 1.15)); this.r.scene.fog.far = Math.max(600, this.r.scene.fog.far * (1 - td * 0.8)); this.r.scene.fog.near = Math.min(this.r.scene.fog.near, this.r.scene.fog.far * 0.3); this.r.renderer.toneMappingExposure = lerp(this.r.renderer.toneMappingExposure, 1.15, td); } // v4-fout: near > far maakte alles mistig in/bij tunnels
     const camW = this.cameraWorld(); this.r.followSun(new THREE.Vector3(camW.x - ORIGIN.x, camW.y, camW.z - ORIGIN.z));
     this.r.updateEnv(); if (this.r.scene.environment) this.r.scene.environmentIntensity = 1 - (this.tunnelF || 0) * 0.9; const night = Math.max(this.r.nightF, this.tunnelF || 0);
     setNightWindows(Math.max(0, night * 1.3 - 0.1) + (atm.darkness > 0.4 ? 0.3 : 0)); TRAIN_GLASS.emissiveIntensity = night * 0.5 + atm.darkness * 0.2;
@@ -291,7 +295,7 @@ export class Game {
     this.flashLight.intensity = this.weather.flash * 3;
     // koplamp van de focus-trein
     const ft = this.focusTrain(); const v = ft && this.views.get(ft.id);
-    if (v && night > 0.2) { const c = v.cars[0].g; this.headSpot.position.copy(c.position).add(new THREE.Vector3(0, 2.5, 0)); const fwd = new THREE.Vector3(1, 0, 0).applyQuaternion(c.quaternion); this.headSpot.target.position.copy(this.headSpot.position).addScaledVector(fwd, 80).add(new THREE.Vector3(0, -2.5, 0)); this.headSpot.intensity = 40000 * night; } else this.headSpot.intensity = 0;
+    if (v && night > 0.2) { const front = (this.playerTrain?.dir ?? 1) < 0 ? v.cars[v.cars.length - 1] : v.cars[0]; const c = front.g; this.headSpot.position.copy(c.position).add(new THREE.Vector3(0, 2.5, 0)); const fwd = new THREE.Vector3((this.playerTrain?.dir ?? 1) < 0 ? -1 : 1, 0, 0).applyQuaternion(c.quaternion); /* 8.1: koplamp in rijrichting */ this.headSpot.target.position.copy(this.headSpot.position).addScaledVector(fwd, 80).add(new THREE.Vector3(0, -2.5, 0)); this.headSpot.intensity = 40000 * night; } else this.headSpot.intensity = 0;
     // neerslag
     const cp = this.camera.position; this.precip.update(dt, cp, this.weather, ft ? { x: 0, z: 0 } : null);
     // seizoen/sneeuw veranderd -> wereld herbouwen (zelden)

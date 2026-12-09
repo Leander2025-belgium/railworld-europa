@@ -21,7 +21,14 @@ export function buildConcourse(sv) {
   const floor = (a, b, za, zb, y) => { const [x0, x1] = xr(a, b); sv.floor(x0, x1, za, zb, y); };
   // --- dwarsperron (niveau 0) tussen de stootjukken en de gevel ---
   box(floorM, -0.05, 9.8, PH - 0.12, PH - 0.01, zA, zB); floor(-0.05, 9.8, zA, zB, PH);
-  box(colorMat(0xb9b2a2, 0.8), 9.8, 10.0, PH, GY + 3.2, zA, zB, true, 'wall'); // binnengevel
+  // binnengevel met 8.1-hoofdingang (10 m breed) naar de ontvangsthal en het stationsplein (vroeger een gesloten wand)
+  const gevel = colorMat(0xb9b2a2, 0.8), dA = zc - 5, dB = zc + 5;
+  box(gevel, 9.8, 10.0, PH, GY + 3.2, zA, dA, true, 'wall'); box(gevel, 9.8, 10.0, PH, GY + 3.2, dB, zB, true, 'wall'); box(gevel, 9.8, 10.0, PH + 4, GY + 3.2, dA, dB);
+  // ontvangsthal (PH) tot x = L/2 + 24, brede trap naar het plein (maaiveld -0,7) en het plein zelf
+  box(floorM, 10.0, 24, PH - 0.12, PH - 0.01, zc - 14, zc + 14); floor(10.0, 24, zc - 14, zc + 14, PH);
+  for (const zz of [zc - 14, zc + 14]) box(gevel, 10, 24, PH, PH + 6, zz - 0.1, zz + 0.1, true, 'wall');
+  { const n = 8; for (let k = 0; k < n; k++) box(floorM, 24 + k * 3.5 / n, 24 + (k + 1) * 3.5 / n, -0.82, PH - 0.12 - (PH + 0.7) * (k + 1) / n, zc - 8, zc + 8); const [x0r, x1r] = xr(24, 27.5); sv.ramp(side > 0 ? x0r : x1r, side > 0 ? x1r : x0r, zc - 8, zc + 8, PH, -0.7); }
+  floor(27.5, 140, zA - 60, zB + 60, -0.7); sv.node('plazaFront', X(40), -0.7, zc);
   box(railM, -0.05, 0.25, PH, PH + 1.0, zA, zB); // stootjukken-lijn: lage borstwering waar geen perron is
   for (const p of st.platforms) { const a = Math.max(zA, p.lat0 + 0.2), b = Math.min(zB, p.lat1 - 0.2); if (b > a) box(floorM, -0.06, 0.26, PH - 0.12, PH - 0.01, a, b); }
   // blokkade tussen de perrons (sporen eindigen hier): geen doorgang naar het spoor

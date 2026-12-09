@@ -3,6 +3,7 @@
 import { settings } from '../core/settings.js';
 import * as THREE from 'three';
 import { clamp } from '../core/util.js';
+import { nearFloors, nearBlocks, inRects } from '../stations/walk.js';
 import { floorAt as interiorFloor } from '../trains/interior.js';
 import { inHole } from '../stations/vertical.js';
 import { ORIGIN } from '../world/origin.js';
@@ -14,8 +15,8 @@ export class Player {
   enterStation(sv, x, y, z, yaw = 0) { this.space = { kind: 'station', sv }; Object.assign(this.p, { x, y, z }); this.yaw = yaw; this.sitting = null; }
   enterCar(view, ci, I, x, y, z, yaw = 0) { this.space = { kind: 'car', view, ci, I, car: view.cars[ci] }; Object.assign(this.p, { x, y, z }); this.yaw = yaw; this.sitting = null; }
   floors() { const s = this.space; return s.kind === 'station' ? s.sv.floors : s.I.floors; }
-  blocks() { const s = this.space; return s.kind === 'station' ? s.sv.blocks : s.I.col; }
-  floorAt(x, z, y) { if (this.space.kind === 'car') return interiorFloor(this.space.I, x, z, y); let best = null; const H = this.space.sv.holes; for (const f of this.space.sv.floors) { if (x < f.x0 || x > f.x1 || z < f.z0 || z > f.z1) continue; if (H && H.length && inHole(H, x, z, f)) continue; /* 8.0: liftschacht / vide */ let fy = f.y; if (f.ramp) { const r = f.ramp, t = clamp(((r.axis === 'x' ? x : z) - r.a) / (r.b - r.a), 0, 1); fy = r.ya + (r.yb - r.ya) * t; } if (fy <= y + STEP && (best === null || fy > best)) best = fy; } return best; }
+  blocks() { const s = this.space; return s.kind === 'station' ? nearBlocks(s.sv, this.p.x, this.p.z) : s.I.col; } // 8.1: ruimtelijke index
+  floorAt(x, z, y) { if (this.space.kind === 'car') return interiorFloor(this.space.I, x, z, y); let best = null; const H = this.space.sv.holes; for (const f of nearFloors(this.space.sv, x, z)) { if (x < f.x0 || x > f.x1 || z < f.z0 || z > f.z1) continue; if (f.cuts && inRects(f.cuts, x, z)) continue; /* 8.1: trapgat */ if (H && H.length && inHole(H, x, z, f)) continue; /* 8.0: liftschacht / vide */ let fy = f.y; if (f.ramp) { const r = f.ramp, t = clamp(((r.axis === 'x' ? x : z) - r.a) / (r.b - r.a), 0, 1); fy = r.ya + (r.yb - r.ya) * t; } if (fy <= y + STEP && (best === null || fy > best)) best = fy; } return best; }
   // wereldpositie van het oog
   eyeWorld(out = new THREE.Vector3()) {
     const s = this.space; const ey = this.p.y + (this.sitting ? 1.15 : this.eye) + this.bob;
