@@ -1,8 +1,16 @@
-# RailWorld Europe 8.0 – Immersive Reality
+# RailWorld Europe 8.1 – Stability & Accessibility
 
 **Starten:**
 - macOS: `cd` naar deze map en voer `python3 -m http.server 8080` uit. Open daarna http://localhost:8080/.
 - Met het Control Center: `node server.mjs 8080`.
+
+**Nieuw in 8.1:**
+* tunnels donker maar zichtbaar, zonder wit scherm;
+* alle 782 stations te voet bereikbaar: plein, hal, voetgangerstunnel en perrons;
+* instappen bij een open deur;
+* begaanbare treininterieurs, ook het bovendek van dubbeldeksrijtuigen;
+* navigatie naar je perron (🧭), de knop ⟲ Speler herstellen en een ontwikkelaarsmodus voor botsingen;
+* zie CHANGELOG.md.
 
 **Nieuw in 8.0:**
 - Grand Stations met galerij, liften en roltrappen (Antwerpen-Centraal, Frankfurt Hbf, Oostende, Luik-Guillemins);

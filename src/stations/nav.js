@@ -20,7 +20,7 @@ export function canReach(R, pt, tol = 0.8) { for (const n of R.seen.values()) if
 // pad van start naar een perron (z-band van het perron, op perronhoogte); vereenvoudigd tot knikpunten
 export function pathToPlatform(sv, from, pl, { step = 1.0, max = 60000 } = {}) {
   const zc = (pl.lat0 + pl.lat1) / 2, hw = Math.max(0.6, Math.abs(pl.lat1 - pl.lat0) / 2 - 0.6), PH = 0.76;
-  return pathTo(sv, from, n => Math.abs(n.z - zc) < hw && Math.abs(n.y - PH) < 0.3, { step, max });
+  return pathTo(sv, from, n => Math.abs(n.z - zc) < hw && Math.abs(n.y - PH) < 0.08, { step, max }); // 8.1: echt op het perron (niet bovenaan de trap)
 }
 // algemeen pad naar het eerste punt dat aan goal(n) voldoet (bv. het stationsplein om te vertrekken of over te stappen)
 export function pathTo(sv, from, goal, { step = 1.0, max = 60000 } = {}) {

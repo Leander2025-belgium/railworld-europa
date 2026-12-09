@@ -1,5 +1,36 @@
 # Changelog
 
+## 8.1.0 – Stability & Accessibility
+### P0 – tunnels
+* **Wit scherm in tunnels opgelost.** Oorzaak: lichte mistkleur met een mistafstand die tot 250 m kromp. Nu donkere tunnelmist (`src/world/tunnelLight.js`), mistafstand ≥ 600 m, vloeiende in- en uitrit (`tunnelBlend`), gedempte zon en warm omgevingslicht. Muren, gewelf, kabelgoot, tunnellampen en sporen blijven zichtbaar.
+* **Koplamp** zit nu aan de neus van de trein, schijnt in de rijrichting en wordt in de tunnel gedimd. Vroeger zat hij midden in het eerste rijtuig en verlichtte hij de cabine en de tunnelwanden wit.
+### P1 – centrale loop-engine voor stations (`src/stations/walk.js`)
+* **Maaiveldvloer** rond elk station: plein, ingang en straat zijn begaanbaar. Vroeger stonden sommige knooppunten buiten elke vloer.
+* **Trapgaten:** vloeren boven een trap of helling worden uitgespaard, en ook de vloer *onder* een trap. Zo kan men niet meer boven een trapgat blijven zweven of onder de treden door lopen.
+* **Zwevende botsblokken** boven trapgaten (automaten, wanden) worden verwijderd.
+* **Ruimtelijke index:** een raster van 8 m voor vloeren en blokken. Dat versnelt de botsingscontrole, ook in grote stations.
+* **Onzichtbare muren verwijderd:**
+  * de perronrandblokken reikten tot 2 m onder het perron en sloten zo de voetgangerstunnel af;
+  * de trapleuning stond dwars over de uitgang van de perrontrap en de roltrap;
+  * Hamburg: de voetbrug overspande niet alle sporen, de glazen wand was gesloten en er ontbrak een trap van de hal naar de Wandelhalle;
+  * kopstations (Frankfurt, Oostende): gesloten binnengevel, en het plein lag buiten de vloer.
+* **Loopparameters centraal** (`WALK` in `player.js`): stap 0,5 m, val max. 0,65 m, straal 0,28 m (in treinen 0,22 m), ooghoogte 1,65 m.
+* **Ontwikkelaarsmodus** (Instellingen → *botsingen en vloeren tonen*): toont botsblokken in rood, open deuren in geel, vloeren in groen, hellingen in blauw en trapgaten in magenta.
+### P2 – naadloze reizigerservaring
+* **Instappen vanaf het perron werkte niet.** De rijtuiginterieurs werden niet aangemaakt als men een open deur in liep, waardoor het instappen stil mislukte. Opgelost in `boardAt`. Instappen kan alleen bij een stilstaande trein met open deur.
+* **Dubbeldeksrijtuigen (M6/M7, Dosto, KISS, TGV Duplex):**
+  * gangpad benedendek: was 0,38 m, nu 0,58 m;
+  * doorgang van portaal naar benedendek: was 0,32 m, nu 0,69 m;
+  * geen zetels meer in de trap;
+  * trapgat in de bovenvloer (zowel botsing als model), zodat men de trap op én af kan;
+  * het oog blijft onder het plafond van het bovendek.
+* **Alle 65 rijtuigtypes** zijn van eind tot eind (of tot de cabine) te belopen. Het middenpad is minstens 0,62 m. In regionale motorwagens staan geen zitbanken meer in het toilet.
+* **Vloeiend lopen:** optrekken en natuurlijk uitlopen; instelbare wandelsnelheid en sprintfactor (Instellingen → *Lopen*). Muisgevoeligheid, loopbeweging (standaard uit) en de touch-joystick zijn ongewijzigd.
+* **Navigatie** (`src/stations/nav.js`): de knop *🧭 Naar perron* berekent een looproute over de echte loopgeometrie naar het perron van de eerstvolgende trein. Groene pijlen op de vloer, met richting, afstand en *trap op/af* in de HUD. Dezelfde code levert het bereikbaarheidsrapport.
+### P3 – stabiliteit
+* **⟲ Speler herstellen:** terug naar de laatst geldige plek. Lukt dat niet, dan naar het stationsplein of het middenpad van het rijtuig.
+* **Bereikbaarheidsrapport** `tools/stationcheck.mjs`: controleert alle 782 stations. Vanaf het plein moet elke plek bereikbaar zijn en loopt een gesimuleerde speler naar elk perron.
+
 ## 8.0.0 – Immersive Reality
 ### P0 – stabiliteit
 * **Geometrie:** 180°-haarspelden aan kopstations verwijderd (`Route._dropHairpins`, o.a. Blankenberge, München Hbf, Stuttgart Hbf, Helsingør, St. Moritz, Lille, Troisvierges, Köln). Nieuw meetscript `tools/geomcheck.mjs` (elk 10 m: hoogtesprong, hellingsverandering, koerswijziging, verkantingsverandering, minimale straal).

@@ -101,6 +101,11 @@
      -18.6,
      0.6,
      10.5
+    ],
+    [
+     -17.6,
+     0.8,
+     10.5
     ]
    ],
    "plat": "brugge:1:0"
@@ -111,11 +116,11 @@
   },
   {
    "k": "stairs",
-   "y": -0.7
+   "y": -0.68
   },
   {
    "k": "platform",
-   "y": 0.48,
+   "y": 0.76,
    "z": 10.5,
    "navDone": true,
    "txt": null
@@ -128,7 +133,7 @@
    "k": "train",
    "id": "IC 509",
    "state": "dwell",
-   "doors": 1,
+   "doors": 0.98,
    "v": 0,
    "dist": 999976087,
    "type": "NMBS M6 + HLE 18",
@@ -139,9 +144,9 @@
    "k": "board",
    "walk": {
     "ok": true,
-    "t": 31.40000000000072,
+    "t": 31.366666666667385,
     "until": true,
-    "maxJump": 0.048333333333334186
+    "maxJump": 0.04833333333333378
    },
    "inCar": true,
    "ci": 5,
@@ -162,33 +167,30 @@
     "y": 0.78
    },
    "along": {
-    "ok": false,
-    "t": 40.00000000000029,
-    "maxJump": 0.048193620621950074,
-    "p": {
-     "x": 6.9,
-     "y": 0.78,
-     "z": -0.07
-    }
+    "ok": true,
+    "t": 14.533333333333292,
+    "until": true,
+    "maxJump": 0.04833333333333386
    },
-   "ci1": 5,
+   "ci1": 4,
    "y": 0.78,
    "vEnd": 15
   },
   {
    "k": "upperDeck",
-   "ci": 5,
+   "ci": 4,
    "steps": [
     true,
     true,
     true,
-    false,
-    false
+    true,
+    true,
+    true
    ],
-   "y": 1.54,
+   "y": 2.83,
    "upperY": 2.83,
-   "onUpper": false,
-   "maxJump": 0.061547964357234475
+   "onUpper": true,
+   "maxJump": 0.10036197028610178
   },
   {
    "k": "alight",
@@ -197,10 +199,17 @@
    "y": 0.76
   },
   {
+   "k": "closedDoor",
+   "doors": 0.89,
+   "state": "dwell",
+   "boarded": false,
+   "near": 0.11
+  },
+  {
    "k": "exit",
    "ok": true,
-   "pts": 21,
-   "maxJump": 0.257,
+   "pts": 23,
+   "maxJump": 0.164,
    "y": -0.7
   }
  ],
@@ -219,14 +228,14 @@
  "checks": {
   "plazaToUnderpass": true,
   "stairs": true,
-  "platform": false,
+  "platform": true,
   "noTeleportWalking": true,
-  "closedDoorBlocks": "niet waargenomen",
+  "closedDoorBlocks": true,
   "boarded": true,
-  "walkMovingTrain": false,
-  "upperDeck": false,
+  "walkMovingTrain": true,
+  "upperDeck": true,
   "alighted": true,
   "exitToPlaza": true
  },
- "pass": false
+ "pass": true
 }

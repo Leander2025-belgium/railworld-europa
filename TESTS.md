@@ -1,8 +1,35 @@
-# Testoverzicht – RailWorld Europe 8.0 (oudere secties onderaan)
+# Testoverzicht – RailWorld Europe 8.1 (oudere secties onderaan)
 
 Alle resultaten hieronder zijn echt uitgevoerd in de ontwikkelomgeving: een Linux-container met Node 22 en Chromium met SwiftShader (software-rendering). Er is **niet** getest op echte GPU's, Windows, macOS of mobiele toestellen.
 
 
+
+## 8.1 – uitgevoerd op 9 december 2026
+Uitgevoerd in een Linux-container: Node 22 en Chromium met SwiftShader-softwarerendering (ongeveer 1–2 fps).
+* **Safari is niet getest.** In deze omgeving zijn geen macOS, Safari of WebKit beschikbaar.
+* **Niet getest op een echte GPU, op een M4-Mac of op een iPhone.**
+
+| Test | Resultaat |
+|---|---|
+| `npm test` (unit/integratie) | **155/155 geslaagd**. Nieuw: `tests/p81.test.mjs` (9 tests): tunnelovergang, bereikbaarheid van Brugge, Brussel-Zuid, Hamburg en Frankfurt, randblokken en trapgaten, navigatie, optrekken/uitlopen/noodknop, en alle 65 rijtuigtypes begaanbaar met de dubbeldekstrap op en af |
+| `tools/stationcheck.mjs --all` (bereikbaarheidsrapport) | **782/782 stations volledig bereikbaar**, inclusief een gesimuleerde wandeling (Player.update, 1/30 s) van het plein naar elk perron. Prioriteitsstations: zie `docs/tests-8.1/stationcheck_priority.json` |
+| e2e `journey81.cjs` (Brugge → Oostkamp, passagiersmodus, NMBS M6 + HLE 18) | **geslaagd, 10/10 controles**. Plein → hal → trap → voetgangerstunnel (y −3,11) → trap → perron (y 0,76). Gesloten deur (0,89) niet passeerbaar op 0,11 m afstand. Instappen bij open deur zonder springen. Door de rijdende trein (15–20 km/h) naar het volgende rijtuig. Trap naar het bovendek (y 2,83). Uitstappen in Oostkamp, dan naar het plein. Grootste verplaatsing per stap 0,20 m (geen teleport) |
+| e2e `tunnel81.cjs` Noord-Zuidverbinding (Brussel, NMBS) | **geslaagd** – gemiddelde schermhelderheid entry 0.29 / inside 0.27 / exit 0.49, 0 % uitgebrande pixels; koplamp aan in de tunnel |
+| e2e `tunnel81.cjs` Siegburg (ICE, Köln–Frankfurt) | **geslaagd** – entry 0.28 / inside 0.27 / exit 0.40, ≤ 0,1 % uitgebrand |
+| e2e `tunnel81.cjs` Anderlecht (Oostende–Brussel) | **niet afgerond**: binnen de tijdslimiet van 25 min haalde de trein onder SwiftShader de tunnel niet. Dit is geen fout, maar ook geen bewijs |
+| e2e `lift.cjs` (regressie 8.0, Brugge) | geslaagd – lift onderdoorgang ↔ perron, roltrap tot boven |
+| e2e `motion.cjs` (regressie 7.0/8.0) | geslaagd – Stable: cameratrilling 0, stapverhouding 1,0 |
+
+Door de tests gevonden en opgelost:
+* instappen vanaf het perron mislukte stil, omdat de interieurs niet werden aangemaakt;
+* gangpad en doorgang in dubbeldeksrijtuigen te smal;
+* het bovendek had geen trapgat in de vloer en het oog stak door het dak;
+* zitbanken in het toilet;
+* de koplamp stond midden in het rijtuig;
+* de navigatie sprong over leuningen van 0,1 m heen;
+* men kon onder een trap door lopen (Hamburg).
+
+Screenshots: `docs/tests-8.1/shots/`. Diashow van de echte reis-screenshots (geen video-opname): `docs/tests-8.1/journey_brugge_oostkamp.mp4`. Regressies: `docs/tests-8.1/regress/`.
 
 ## 8.0 – uitgevoerd op 8 december 2026
 Uitgevoerd op 8 december 2026 in een Linux-container (Node 22, Chromium met SwiftShader-softwarerendering; ~1–2 fps). Niet getest op echte GPU's, macOS, iPad of telefoons.

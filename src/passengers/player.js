@@ -21,7 +21,7 @@ export class Player {
   floorAt(x, z, y) { if (this.space.kind === 'car') return interiorFloor(this.space.I, x, z, y); let best = null; const H = this.space.sv.holes; for (const f of nearFloors(this.space.sv, x, z)) { if (x < f.x0 || x > f.x1 || z < f.z0 || z > f.z1) continue; if (f.cuts && inRects(f.cuts, x, z)) continue; /* 8.1: trapgat */ if (H && H.length && inHole(H, x, z, f)) continue; /* 8.0: liftschacht / vide */ let fy = f.y; if (f.ramp) { const r = f.ramp, t = clamp(((r.axis === 'x' ? x : z) - r.a) / (r.b - r.a), 0, 1); fy = r.ya + (r.yb - r.ya) * t; } if (fy <= y + STEP && (best === null || fy > best)) best = fy; } return best; }
   // wereldpositie van het oog
   eyeWorld(out = new THREE.Vector3()) {
-    const s = this.space; const ey = this.p.y + (this.sitting ? 1.15 : this.eye) + this.bob;
+    const s = this.space; let eye = this.sitting ? 1.15 : this.eye; if (s.kind === 'car' && s.I.decks) { let top = null; for (const d of s.I.decks) if (Math.abs(d.y - this.p.y) < 0.15 && d.top != null) top = d.top; if (top != null) eye = Math.min(eye, top - this.p.y - 0.14); } /* 8.1: oog onder het plafond (bovendek dubbeldeks) */ const ey = this.p.y + eye + this.bob;
     if (s.kind === 'station') { const w = s.sv.toWorld(this.p.x, ey, this.p.z); return out.set(w.x - ORIGIN.x, w.y, w.z - ORIGIN.z); }
     s.car.body.updateWorldMatrix(true, false); return out.set(this.p.x, ey, this.p.z).applyMatrix4(s.car.body.matrixWorld);
   }

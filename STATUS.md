@@ -1,7 +1,35 @@
-# STATUS – RailWorld Europe 8.0 „Immersive Reality" (voor de volgende ontwikkelsessie)
+# STATUS – RailWorld Europe 8.1 „Stability & Accessibility" (voor de volgende ontwikkelsessie)
 
-Start: `python3 -m http.server 8080` in deze map, open `http://localhost:8080`. Tests: `npm test`.
+Start: `python3 -m http.server 8080` in deze map, open `http://localhost:8080`. Tests: `npm test`. Bereikbaarheidsrapport: `node --import ./tests/three-loader.mjs tools/stationcheck.mjs --all`.
 
+## Voltooid in 8.1
+| Taak | Modules |
+|---|---|
+| Tunnels: geen wit scherm meer; donkere mist; vloeiende in- en uitrit; koplamp aan de neus, gedimd in de tunnel | `src/world/tunnelLight.js`, `src/gameplay/game.js` (`updateAtmosphere`, koplamp) |
+| Centrale loop-engine voor stations: maaiveld, trapgaten (boven en onder trappen), zwevende blokken, ruimtelijke index | `src/stations/walk.js` (`finalizeWalk`, `nearFloors`, `nearBlocks`) |
+| Onzichtbare muren weg: perronrandblokken, trapleuning, voetbrug en trap in Hamburg, binnengevel van kopstations | `src/stations/stations.js`, `src/stations/concourse.js` |
+| Loopparameters centraal (`WALK`); optrekken/uitlopen; wandelsnelheid en sprint instelbaar | `src/passengers/player.js`, `src/core/settings.js`, `src/ui/ui.js` |
+| Instappen vanaf het perron hersteld (interieurs aanmaken); alleen bij stilstand en open deur | `src/gameplay/passenger.js` (`boardAt`) |
+| Treininterieurs: gangpad ≥ 0,62 m; dubbeldeksdoorgang en trapgat; oog onder het plafond; geen zetels in het toilet of de trap | `src/trains/interior.js`, `src/passengers/player.js` (`eyeWorld`) |
+| Navigatie naar je perron (pijlen en HUD); bereikbaarheids- en wandelrapport van alle stations | `src/stations/nav.js`, `src/gameplay/assist.js`, `tools/stationcheck.mjs` |
+| Knop Speler herstellen; ontwikkelaarsmodus voor botsingen | `src/gameplay/assist.js`, `index.html`, `src/ui/ui.js` |
+
+## Teststatus 8.1
+Zie TESTS.md, sectie 8.1. In het kort:
+* `npm test`: 155/155 geslaagd;
+* stations: 782/782 bereikbaar en belopen;
+* e2e-reis Brugge → Oostkamp: 10/10 controles geslaagd;
+* tunnels: Noord-Zuid en ICE geslaagd, Anderlecht niet afgerond;
+* regressies lift en motion: geslaagd.
+
+Safari is niet getest.
+
+## Open voor 8.2
+* Safari/WebKit en echte toestellen testen (M4-Mac, iPhone).
+* NPC-reizigers volgen nog hun eigen knooppuntpaden (`crowd.js`), niet de nieuwe navigatie, en gebruiken geen liften.
+* Een tunnel-e2e voor Oostende–Brussel met een kortere aanloop.
+
+## Historie: status 8.0
 ## Voltooid per fase
 ### P0 – stabiliteit
 | Taak | Modules |

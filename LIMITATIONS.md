@@ -1,4 +1,15 @@
-# Bekende beperkingen – RailWorld Europe 8.0
+# Bekende beperkingen – RailWorld Europe 8.1
+
+## 8.1
+* **Safari** is niet getest: er zijn geen macOS, Safari of WebKit beschikbaar in de testomgeving. Getest is alleen Chromium met software-rendering (SwiftShader), zonder echte GPU, M4-Mac of iPhone. Prestaties op die toestellen zijn niet gemeten.
+* **Tunnels:** verlichting en overgang zijn gecontroleerd in twee tunnels (Noord-Zuidverbinding met NMBS, Siegburg met ICE). De test bij Anderlecht is niet afgerond. De tunnelbuis is één doorlopend model, zonder echte nissen of variatie in de wandtextuur.
+* **Instappen** gebeurt met een korte, vloeiende overgang van 0,5 s van het perron naar het portaal. Er is geen springen of teleport, maar ook geen fysieke tree. De perronspleet wordt dus niet gesimuleerd.
+* **Bovendek van dubbeldeksrijtuigen:** de modellen hebben ~1,5 m stahoogte, dus het oog staat daar lager (≈ 1,4 m). Aan de trapgaten staat geen leuning; men kan er niet in vallen, want de vloerrand houdt de speler tegen.
+* **Straal in treinen:** 0,22 m in plaats van 0,28 m, zodat smalle gangpaden en toiletdeuren passeerbaar zijn.
+* **Navigatie:** een looproute naar het perron van de eerstvolgende trein, of naar perron 1 als er geen trein bekend is. Er is nog geen keuzemenu per perron of trein. NPC-reizigers gebruiken de nieuwe navigatie niet; zij volgen hun eigen knooppuntpaden.
+* **Bereikbaarheidsrapport:** controleert het plein, de hal, de onderdoorgang en drie punten per perron. Winkels, toiletten en liftkooien in stations zijn geen apart doel (liften worden wel in de e2e-test gereden).
+* **Opname:** er is geen echte video-opname. SwiftShader haalt maar 1–2 fps. Wel meegeleverd: een diashow van de echte screenshots van de reis.
+
 
 ## 8.0
 * **Netwerk:** 42 speelbare routes, samen ongeveer 5.034 km. Het doel van 10.000 km en 70 routes is **niet** gehaald: er zijn geen nieuwe routes uit echte data toegevoegd in 8.0. Doorlopende reizen en de nieuwe reisplanner verbinden bestaande routes.

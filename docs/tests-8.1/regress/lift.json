@@ -1,0 +1,36 @@
+{
+ "info": {
+  "station": "Brugge",
+  "lifts": 4,
+  "escalators": 4,
+  "levels": [
+   -3.2,
+   0.76
+  ]
+ },
+ "enter": {
+  "ok": true,
+  "x": -35.7,
+  "inside": true
+ },
+ "ride": {
+  "y": 0.76,
+  "top": 0.76,
+  "doorOpen": true,
+  "midY": -2.7
+ },
+ "exit": {
+  "ok": true,
+  "y": 0.76,
+  "out": true
+ },
+ "esc": {
+  "x": -18.54,
+  "y": 0.57,
+  "xb": -18,
+  "yb": 0.76,
+  "s": 47.1
+ },
+ "errors": [],
+ "pass": true
+}
