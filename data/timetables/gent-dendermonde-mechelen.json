@@ -1,0 +1,165 @@
+{
+ "routeId": "gent-dendermonde-mechelen",
+ "note": "Gegenereerde dienstregeling naar het patroon van het werkelijke aanbod (geen officiële dienstregeling).",
+ "lines": [
+  {
+   "id": "IC",
+   "product": "IC",
+   "label": "IC",
+   "trains": [
+    "nmbs_am08",
+    "nmbs_m7",
+    "nmbs_i11"
+   ],
+   "every": 60,
+   "dwell": 60,
+   "freight": false,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "05:40",
+     "last": "22:10",
+     "stops": [
+      "gent-sint-pieters",
+      "merelbeke",
+      "melle",
+      "kwatrecht",
+      "wetteren",
+      "schellebelle",
+      "schoonaarde",
+      "dendermonde",
+      "baasrode-zuid",
+      "buggenhout",
+      "malderen",
+      "londerzeel",
+      "mechelen"
+     ],
+     "origin": "Gent-Sint-Pieters",
+     "dest": "Mechelen",
+     "num": 3501
+    },
+    {
+     "dir": -1,
+     "first": "05:40",
+     "last": "22:10",
+     "stops": [
+      "mechelen",
+      "londerzeel",
+      "malderen",
+      "buggenhout",
+      "baasrode-zuid",
+      "dendermonde",
+      "schoonaarde",
+      "schellebelle",
+      "wetteren",
+      "kwatrecht",
+      "melle",
+      "merelbeke",
+      "gent-sint-pieters"
+     ],
+     "origin": "Mechelen",
+     "dest": "Gent-Sint-Pieters",
+     "num": 3502
+    }
+   ]
+  },
+  {
+   "id": "R",
+   "product": "L",
+   "label": "Regionaal",
+   "trains": [
+    "nmbs_am96",
+    "nmbs_am80",
+    "nmbs_am08"
+   ],
+   "every": 60,
+   "dwell": 40,
+   "freight": false,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "05:20",
+     "last": "22:20",
+     "stops": [
+      "gent-sint-pieters",
+      "merelbeke",
+      "melle",
+      "kwatrecht",
+      "wetteren",
+      "schellebelle",
+      "schoonaarde",
+      "dendermonde",
+      "baasrode-zuid",
+      "buggenhout",
+      "malderen",
+      "londerzeel",
+      "mechelen"
+     ],
+     "origin": "Gent-Sint-Pieters",
+     "dest": "Mechelen",
+     "num": 3551
+    },
+    {
+     "dir": -1,
+     "first": "05:20",
+     "last": "22:20",
+     "stops": [
+      "mechelen",
+      "londerzeel",
+      "malderen",
+      "buggenhout",
+      "baasrode-zuid",
+      "dendermonde",
+      "schoonaarde",
+      "schellebelle",
+      "wetteren",
+      "kwatrecht",
+      "melle",
+      "merelbeke",
+      "gent-sint-pieters"
+     ],
+     "origin": "Mechelen",
+     "dest": "Gent-Sint-Pieters",
+     "num": 3552
+    }
+   ]
+  },
+  {
+   "id": "GZ",
+   "product": "GZ",
+   "label": "Goederentrein",
+   "trains": [
+    "lineas_hle13"
+   ],
+   "every": 120,
+   "dwell": 60,
+   "freight": true,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "05:10",
+     "last": "21:10",
+     "stops": [
+      "gent-sint-pieters",
+      "mechelen"
+     ],
+     "origin": "Gent-Sint-Pieters",
+     "dest": "Mechelen",
+     "num": 3581
+    },
+    {
+     "dir": -1,
+     "first": "05:10",
+     "last": "21:10",
+     "stops": [
+      "mechelen",
+      "gent-sint-pieters"
+     ],
+     "origin": "Mechelen",
+     "dest": "Gent-Sint-Pieters",
+     "num": 3582
+    }
+   ]
+  }
+ ]
+}

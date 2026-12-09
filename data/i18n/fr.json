@@ -86,11 +86,11 @@
  "set.invert": "Inverser Y",
  "set.saves": "Sauvegardes",
  "set.saved": "Paramètres enregistrés",
- "prof.low": "Bas",
- "prof.medium": "Moyen",
- "prof.high": "Élevé",
+ "prof.low": "Low",
+ "prof.medium": "Medium",
+ "prof.high": "High",
  "prof.ultra": "Ultra",
- "prof.cinematic": "Cinématique",
+ "prof.cinematic": "Cinematic",
  "prof.custom": "Personnalisé",
  "hud.full": "Complet",
  "hud.minimal": "Minimal",
@@ -390,7 +390,7 @@
  "compat.rack": "pas de crémaillère",
  "compat.length": "train de {tr} m plus long que le quai ({pl} m)",
  "compat.noWire": "ligne non électrifiée",
- "prof.battery": "Économie de batterie",
+ "prof.battery": "Battery Saver",
  "prof.verylow": "Très bas",
  "prof.photo": "Photoréaliste",
  "xfer.title": "Correspondance",
@@ -411,5 +411,6 @@
  "msg.sleep": "Vous dormez… le temps accélère jusqu’au prochain arrêt.",
  "msg.wake": "Bonjour ! Vous êtes réveillé.",
  "menu.planner": "Planificateur",
- "msg.start.free": "Mode libre à {st} : promenez-vous, prenez l'ascenseur ou l'escalator et explorez la gare."
+ "msg.start.free": "Mode libre à {st} : promenez-vous, prenez l'ascenseur ou l'escalator et explorez la gare.",
+ "prof.extreme": "Extreme Reality"
 }

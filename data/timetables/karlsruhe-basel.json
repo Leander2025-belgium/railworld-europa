@@ -1,0 +1,213 @@
+{
+ "routeId": "karlsruhe-basel",
+ "note": "Gegenereerde dienstregeling naar het patroon van het werkelijke aanbod (geen officiële dienstregeling).",
+ "lines": [
+  {
+   "id": "IC",
+   "product": "ICE",
+   "label": "ICE",
+   "trains": [
+    "ice4",
+    "ice1"
+   ],
+   "every": 60,
+   "dwell": 90,
+   "freight": false,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "05:40",
+     "last": "22:10",
+     "stops": [
+      "karlsruhe-hauptbahnhof",
+      "forchheim-b-karlsruhe",
+      "achern",
+      "appenweier",
+      "offenburg",
+      "friesenheim-baden",
+      "lahr-schwarzwald",
+      "orschweier",
+      "kenzingen",
+      "riegel-malterdingen-sweg",
+      "emmendingen",
+      "denzlingen",
+      "freiburg-breisgau-hauptbahnhof",
+      "bad-krozingen",
+      "heitersheim",
+      "mullheim-im-markgraflerland",
+      "schliengen",
+      "weil-am-rhein",
+      "basel-badischer-bahnhof"
+     ],
+     "origin": "Karlsruhe Hauptbahnhof",
+     "dest": "Basel Badischer Bahnhof",
+     "num": 4801
+    },
+    {
+     "dir": -1,
+     "first": "05:40",
+     "last": "22:10",
+     "stops": [
+      "basel-badischer-bahnhof",
+      "weil-am-rhein",
+      "schliengen",
+      "mullheim-im-markgraflerland",
+      "heitersheim",
+      "bad-krozingen",
+      "freiburg-breisgau-hauptbahnhof",
+      "denzlingen",
+      "emmendingen",
+      "riegel-malterdingen-sweg",
+      "kenzingen",
+      "orschweier",
+      "lahr-schwarzwald",
+      "friesenheim-baden",
+      "offenburg",
+      "appenweier",
+      "achern",
+      "forchheim-b-karlsruhe",
+      "karlsruhe-hauptbahnhof"
+     ],
+     "origin": "Basel Badischer Bahnhof",
+     "dest": "Karlsruhe Hauptbahnhof",
+     "num": 4802
+    }
+   ]
+  },
+  {
+   "id": "R",
+   "product": "RE",
+   "label": "Regional",
+   "trains": [
+    "talent2",
+    "kiss",
+    "desirohc",
+    "mireo"
+   ],
+   "every": 60,
+   "dwell": 40,
+   "freight": false,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "05:20",
+     "last": "22:20",
+     "stops": [
+      "karlsruhe-hauptbahnhof",
+      "forchheim-b-karlsruhe",
+      "baden-baden-haueneberstein",
+      "sinzheim",
+      "baden-baden-rebland",
+      "buhl-baden",
+      "achern",
+      "renchen",
+      "appenweier",
+      "offenburg",
+      "friesenheim-baden",
+      "lahr-schwarzwald",
+      "orschweier",
+      "ringsheim-europa-park",
+      "kenzingen",
+      "riegel-malterdingen-sweg",
+      "emmendingen",
+      "kollmarsreute",
+      "denzlingen",
+      "freiburg-breisgau-hauptbahnhof",
+      "ebringen",
+      "norsingen",
+      "bad-krozingen",
+      "heitersheim",
+      "buggingen",
+      "mullheim-im-markgraflerland",
+      "schliengen",
+      "eimeldingen",
+      "weil-am-rhein",
+      "basel-badischer-bahnhof"
+     ],
+     "origin": "Karlsruhe Hauptbahnhof",
+     "dest": "Basel Badischer Bahnhof",
+     "num": 4851
+    },
+    {
+     "dir": -1,
+     "first": "05:20",
+     "last": "22:20",
+     "stops": [
+      "basel-badischer-bahnhof",
+      "weil-am-rhein",
+      "eimeldingen",
+      "schliengen",
+      "mullheim-im-markgraflerland",
+      "buggingen",
+      "heitersheim",
+      "bad-krozingen",
+      "norsingen",
+      "ebringen",
+      "freiburg-breisgau-hauptbahnhof",
+      "denzlingen",
+      "kollmarsreute",
+      "emmendingen",
+      "riegel-malterdingen-sweg",
+      "kenzingen",
+      "ringsheim-europa-park",
+      "orschweier",
+      "lahr-schwarzwald",
+      "friesenheim-baden",
+      "offenburg",
+      "appenweier",
+      "renchen",
+      "achern",
+      "buhl-baden",
+      "baden-baden-rebland",
+      "sinzheim",
+      "baden-baden-haueneberstein",
+      "forchheim-b-karlsruhe",
+      "karlsruhe-hauptbahnhof"
+     ],
+     "origin": "Basel Badischer Bahnhof",
+     "dest": "Karlsruhe Hauptbahnhof",
+     "num": 4852
+    }
+   ]
+  },
+  {
+   "id": "GZ",
+   "product": "GZ",
+   "label": "Goederentrein",
+   "trains": [
+    "br185",
+    "br187",
+    "br193"
+   ],
+   "every": 120,
+   "dwell": 60,
+   "freight": true,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "05:10",
+     "last": "21:10",
+     "stops": [
+      "karlsruhe-hauptbahnhof",
+      "basel-badischer-bahnhof"
+     ],
+     "origin": "Karlsruhe Hauptbahnhof",
+     "dest": "Basel Badischer Bahnhof",
+     "num": 4881
+    },
+    {
+     "dir": -1,
+     "first": "05:10",
+     "last": "21:10",
+     "stops": [
+      "basel-badischer-bahnhof",
+      "karlsruhe-hauptbahnhof"
+     ],
+     "origin": "Basel Badischer Bahnhof",
+     "dest": "Karlsruhe Hauptbahnhof",
+     "num": 4882
+    }
+   ]
+  }
+ ]
+}

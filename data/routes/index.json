@@ -6530,6 +6530,4168 @@
      "cat": 3
     }
    ]
+  },
+  {
+   "id": "brussel-charleroi",
+   "name": "Brussel-Zuid – Nijvel – Charleroi-Centraal",
+   "country": "BE",
+   "electrification": "3 kV DC",
+   "minPlatform": 320,
+   "countries": [
+    "BE"
+   ],
+   "km": 54.4,
+   "stations": 14,
+   "tunnels": 2,
+   "bridges": 5,
+   "minElev": 21,
+   "maxElev": 160,
+   "from": "Brussel-Zuid",
+   "to": "Charleroi-Central",
+   "narrow": false,
+   "protection": "TBL1+ / ETCS",
+   "sizeKB": 741,
+   "tutorial": null,
+   "defaultTrain": "nmbs_am08",
+   "start": [
+    {
+     "id": "brussel-zuid",
+     "name": "Brussel-Zuid",
+     "lat": 50.835565,
+     "lon": 4.33634,
+     "cat": 3
+    },
+    {
+     "id": "forest-est-vorst-oost",
+     "name": "Forest-Est - Vorst-Oost",
+     "lat": 50.809668,
+     "lon": 4.320823,
+     "cat": 1
+    },
+    {
+     "id": "uccle-calevoet-ukkel-kalevoet",
+     "name": "Uccle-Calevoet - Ukkel-Kalevoet",
+     "lat": 50.79184,
+     "lon": 4.332027,
+     "cat": 1
+    },
+    {
+     "id": "linkebeek",
+     "name": "Linkebeek",
+     "lat": 50.7737,
+     "lon": 4.339434,
+     "cat": 1
+    },
+    {
+     "id": "sint-genesius-rode-rhode-saint-genese",
+     "name": "Sint-Genesius-Rode - Rhode-Saint-Genèse",
+     "lat": 50.748011,
+     "lon": 4.361942,
+     "cat": 1
+    },
+    {
+     "id": "waterloo",
+     "name": "Waterloo",
+     "lat": 50.716091,
+     "lon": 4.383484,
+     "cat": 2
+    },
+    {
+     "id": "braine-l-alleud",
+     "name": "Braine-l'Alleud",
+     "lat": 50.684137,
+     "lon": 4.37568,
+     "cat": 2
+    },
+    {
+     "id": "lillois",
+     "name": "Lillois",
+     "lat": 50.645008,
+     "lon": 4.365052,
+     "cat": 2
+    },
+    {
+     "id": "nivelles",
+     "name": "Nivelles",
+     "lat": 50.600966,
+     "lon": 4.335836,
+     "cat": 3
+    },
+    {
+     "id": "luttre",
+     "name": "Luttre",
+     "lat": 50.506079,
+     "lon": 4.383682,
+     "cat": 2
+    },
+    {
+     "id": "courcelles-motte",
+     "name": "Courcelles-Motte",
+     "lat": 50.462703,
+     "lon": 4.4005,
+     "cat": 1
+    },
+    {
+     "id": "roux",
+     "name": "Roux",
+     "lat": 50.442903,
+     "lon": 4.39381,
+     "cat": 2
+    },
+    {
+     "id": "marchienne-au-pont",
+     "name": "Marchienne-au-Pont",
+     "lat": 50.412324,
+     "lon": 4.394069,
+     "cat": 2
+    },
+    {
+     "id": "charleroi-central",
+     "name": "Charleroi-Central",
+     "lat": 50.404394,
+     "lon": 4.438565,
+     "cat": 3
+    }
+   ]
+  },
+  {
+   "id": "oostende-kortrijk",
+   "name": "Oostende – Brugge – Torhout – Lichtervelde – Roeselare – Kortrijk",
+   "country": "BE",
+   "electrification": "3 kV DC",
+   "minPlatform": 320,
+   "countries": [
+    "BE"
+   ],
+   "km": 72.2,
+   "stations": 8,
+   "tunnels": 0,
+   "bridges": 4,
+   "minElev": -1,
+   "maxElev": 33,
+   "from": "Oostende",
+   "to": "Kortrijk",
+   "narrow": false,
+   "protection": "TBL1+ / ETCS",
+   "sizeKB": 951,
+   "tutorial": null,
+   "defaultTrain": "nmbs_am08",
+   "start": [
+    {
+     "id": "oostende",
+     "name": "Oostende",
+     "lat": 51.228637,
+     "lon": 2.926747,
+     "cat": 3
+    },
+    {
+     "id": "brugge",
+     "name": "Brugge",
+     "lat": 51.196891,
+     "lon": 3.216845,
+     "cat": 2
+    },
+    {
+     "id": "torhout",
+     "name": "Torhout",
+     "lat": 51.064338,
+     "lon": 3.106896,
+     "cat": 3
+    },
+    {
+     "id": "lichtervelde",
+     "name": "Lichtervelde",
+     "lat": 51.025106,
+     "lon": 3.12679,
+     "cat": 3
+    },
+    {
+     "id": "roeselare",
+     "name": "Roeselare",
+     "lat": 50.9489,
+     "lon": 3.130532,
+     "cat": 3
+    },
+    {
+     "id": "izegem",
+     "name": "Izegem",
+     "lat": 50.921132,
+     "lon": 3.214519,
+     "cat": 2
+    },
+    {
+     "id": "ingelmunster",
+     "name": "Ingelmunster",
+     "lat": 50.913934,
+     "lon": 3.255402,
+     "cat": 2
+    },
+    {
+     "id": "kortrijk",
+     "name": "Kortrijk",
+     "lat": 50.824284,
+     "lon": 3.264439,
+     "cat": 3
+    }
+   ]
+  },
+  {
+   "id": "brugge-zeebrugge",
+   "name": "Brugge – Zeebrugge-Dorp – Zeebrugge-Strand",
+   "country": "BE",
+   "electrification": "3 kV DC",
+   "minPlatform": 320,
+   "countries": [
+    "BE"
+   ],
+   "km": 14.4,
+   "stations": 4,
+   "tunnels": 0,
+   "bridges": 1,
+   "minElev": 0,
+   "maxElev": 10,
+   "from": "Brugge",
+   "to": "Zeebrugge-Strand",
+   "narrow": false,
+   "protection": "TBL1+ / ETCS",
+   "sizeKB": 297,
+   "tutorial": null,
+   "defaultTrain": "nmbs_am08",
+   "start": [
+    {
+     "id": "brugge",
+     "name": "Brugge",
+     "lat": 51.19684,
+     "lon": 3.216958,
+     "cat": 3
+    },
+    {
+     "id": "brugge-sint-pieters",
+     "name": "Brugge-Sint-Pieters",
+     "lat": 51.223008,
+     "lon": 3.201846,
+     "cat": 2
+    },
+    {
+     "id": "lissewege",
+     "name": "Lissewege",
+     "lat": 51.294605,
+     "lon": 3.19445,
+     "cat": 2
+    },
+    {
+     "id": "zeebrugge-strand",
+     "name": "Zeebrugge-Strand",
+     "lat": 51.330319,
+     "lon": 3.185577,
+     "cat": 3
+    }
+   ]
+  },
+  {
+   "id": "antwerpen-gent",
+   "name": "Antwerpen-Centraal – Sint-Niklaas – Lokeren – Gent-Dampoort – Gent-Sint-Pieters",
+   "country": "BE",
+   "electrification": "3 kV DC",
+   "minPlatform": 320,
+   "countries": [
+    "BE"
+   ],
+   "km": 68.6,
+   "stations": 14,
+   "tunnels": 4,
+   "bridges": 8,
+   "minElev": -4,
+   "maxElev": 18,
+   "from": "Antwerpen-Centraal",
+   "to": "Gent-Sint-Pieters",
+   "narrow": false,
+   "protection": "TBL1+ / ETCS",
+   "sizeKB": 886,
+   "tutorial": null,
+   "defaultTrain": "nmbs_am08",
+   "start": [
+    {
+     "id": "antwerpen-centraal",
+     "name": "Antwerpen-Centraal",
+     "lat": 51.215938,
+     "lon": 4.421017,
+     "cat": 3
+    },
+    {
+     "id": "antwerpen-berchem",
+     "name": "Antwerpen-Berchem",
+     "lat": 51.199605,
+     "lon": 4.432251,
+     "cat": 2
+    },
+    {
+     "id": "antwerpen-zuid",
+     "name": "Antwerpen-Zuid",
+     "lat": 51.197521,
+     "lon": 4.390976,
+     "cat": 2
+    },
+    {
+     "id": "antwerpen-linkeroever",
+     "name": "Antwerpen-Linkeroever",
+     "lat": 51.215845,
+     "lon": 4.35928,
+     "cat": 1
+    },
+    {
+     "id": "melsele",
+     "name": "Melsele",
+     "lat": 51.210722,
+     "lon": 4.286715,
+     "cat": 2
+    },
+    {
+     "id": "beveren",
+     "name": "Beveren",
+     "lat": 51.208299,
+     "lon": 4.259774,
+     "cat": 2
+    },
+    {
+     "id": "sint-niklaas",
+     "name": "Sint-Niklaas",
+     "lat": 51.171938,
+     "lon": 4.14411,
+     "cat": 3
+    },
+    {
+     "id": "belsele",
+     "name": "Belsele",
+     "lat": 51.15065,
+     "lon": 4.087888,
+     "cat": 2
+    },
+    {
+     "id": "sinaai",
+     "name": "Sinaai",
+     "lat": 51.143237,
+     "lon": 4.06821,
+     "cat": 2
+    },
+    {
+     "id": "lokeren",
+     "name": "Lokeren",
+     "lat": 51.107596,
+     "lon": 3.98644,
+     "cat": 3
+    },
+    {
+     "id": "beervelde",
+     "name": "Beervelde",
+     "lat": 51.087149,
+     "lon": 3.879792,
+     "cat": 2
+    },
+    {
+     "id": "gent-dampoort",
+     "name": "Gent-Dampoort",
+     "lat": 51.055662,
+     "lon": 3.740696,
+     "cat": 3
+    },
+    {
+     "id": "gentbrugge",
+     "name": "Gentbrugge",
+     "lat": 51.038662,
+     "lon": 3.756206,
+     "cat": 2
+    },
+    {
+     "id": "gent-sint-pieters",
+     "name": "Gent-Sint-Pieters",
+     "lat": 51.035639,
+     "lon": 3.710728,
+     "cat": 3
+    }
+   ]
+  },
+  {
+   "id": "gent-dendermonde-mechelen",
+   "name": "Gent-Sint-Pieters – Dendermonde – Mechelen",
+   "country": "BE",
+   "electrification": "3 kV DC",
+   "minPlatform": 320,
+   "countries": [
+    "BE"
+   ],
+   "km": 59.6,
+   "stations": 13,
+   "tunnels": 0,
+   "bridges": 7,
+   "minElev": 1,
+   "maxElev": 18,
+   "from": "Gent-Sint-Pieters",
+   "to": "Mechelen",
+   "narrow": false,
+   "protection": "TBL1+ / ETCS",
+   "sizeKB": 798,
+   "tutorial": null,
+   "defaultTrain": "nmbs_am08",
+   "start": [
+    {
+     "id": "gent-sint-pieters",
+     "name": "Gent-Sint-Pieters",
+     "lat": 51.035624,
+     "lon": 3.710789,
+     "cat": 3
+    },
+    {
+     "id": "merelbeke",
+     "name": "Merelbeke",
+     "lat": 51.020173,
+     "lon": 3.76448,
+     "cat": 2
+    },
+    {
+     "id": "melle",
+     "name": "Melle",
+     "lat": 51.002553,
+     "lon": 3.797401,
+     "cat": 2
+    },
+    {
+     "id": "kwatrecht",
+     "name": "Kwatrecht",
+     "lat": 50.991742,
+     "lon": 3.828951,
+     "cat": 2
+    },
+    {
+     "id": "wetteren",
+     "name": "Wetteren",
+     "lat": 51.001628,
+     "lon": 3.882467,
+     "cat": 2
+    },
+    {
+     "id": "schellebelle",
+     "name": "Schellebelle",
+     "lat": 51.003119,
+     "lon": 3.921012,
+     "cat": 2
+    },
+    {
+     "id": "schoonaarde",
+     "name": "Schoonaarde",
+     "lat": 51.003135,
+     "lon": 4.011415,
+     "cat": 2
+    },
+    {
+     "id": "dendermonde",
+     "name": "Dendermonde",
+     "lat": 51.022898,
+     "lon": 4.1009,
+     "cat": 3
+    },
+    {
+     "id": "baasrode-zuid",
+     "name": "Baasrode-Zuid",
+     "lat": 51.019423,
+     "lon": 4.153997,
+     "cat": 2
+    },
+    {
+     "id": "buggenhout",
+     "name": "Buggenhout",
+     "lat": 51.016282,
+     "lon": 4.20114,
+     "cat": 2
+    },
+    {
+     "id": "malderen",
+     "name": "Malderen",
+     "lat": 51.014422,
+     "lon": 4.228681,
+     "cat": 2
+    },
+    {
+     "id": "londerzeel",
+     "name": "Londerzeel",
+     "lat": 51.009259,
+     "lon": 4.298041,
+     "cat": 2
+    },
+    {
+     "id": "mechelen",
+     "name": "Mechelen",
+     "lat": 51.017806,
+     "lon": 4.483687,
+     "cat": 3
+    }
+   ]
+  },
+  {
+   "id": "hasselt-antwerpen",
+   "name": "Hasselt – Mol – Herentals – Lier – Antwerpen-Centraal",
+   "country": "BE",
+   "electrification": "3 kV DC",
+   "minPlatform": 320,
+   "countries": [
+    "BE"
+   ],
+   "km": 100.1,
+   "stations": 13,
+   "tunnels": 1,
+   "bridges": 4,
+   "minElev": 4,
+   "maxElev": 50,
+   "from": "Hasselt",
+   "to": "Antwerpen-Centraal",
+   "narrow": false,
+   "protection": "TBL1+ / ETCS",
+   "sizeKB": 1264,
+   "tutorial": null,
+   "defaultTrain": "nmbs_am08",
+   "start": [
+    {
+     "id": "hasselt",
+     "name": "Hasselt",
+     "lat": 50.930219,
+     "lon": 5.327319,
+     "cat": 3
+    },
+    {
+     "id": "zolder",
+     "name": "Zolder",
+     "lat": 51.033766,
+     "lon": 5.329685,
+     "cat": 1
+    },
+    {
+     "id": "beringen",
+     "name": "Beringen",
+     "lat": 51.050377,
+     "lon": 5.236374,
+     "cat": 1
+    },
+    {
+     "id": "beverlo",
+     "name": "Beverlo",
+     "lat": 51.088573,
+     "lon": 5.234516,
+     "cat": 1
+    },
+    {
+     "id": "leopoldsburg",
+     "name": "Leopoldsburg",
+     "lat": 51.117289,
+     "lon": 5.257794,
+     "cat": 2
+    },
+    {
+     "id": "mol",
+     "name": "Mol",
+     "lat": 51.19071,
+     "lon": 5.1145,
+     "cat": 2
+    },
+    {
+     "id": "geel",
+     "name": "Geel",
+     "lat": 51.169044,
+     "lon": 4.989621,
+     "cat": 2
+    },
+    {
+     "id": "olen",
+     "name": "Olen",
+     "lat": 51.174087,
+     "lon": 4.901986,
+     "cat": 2
+    },
+    {
+     "id": "herentals",
+     "name": "Herentals",
+     "lat": 51.180711,
+     "lon": 4.827584,
+     "cat": 3
+    },
+    {
+     "id": "wolfstee",
+     "name": "Wolfstee",
+     "lat": 51.16855,
+     "lon": 4.785069,
+     "cat": 2
+    },
+    {
+     "id": "lier",
+     "name": "Lier",
+     "lat": 51.136125,
+     "lon": 4.562025,
+     "cat": 3
+    },
+    {
+     "id": "antwerpen-berchem",
+     "name": "Antwerpen-Berchem",
+     "lat": 51.199776,
+     "lon": 4.432333,
+     "cat": 2
+    },
+    {
+     "id": "antwerpen-centraal",
+     "name": "Antwerpen-Centraal",
+     "lat": 51.216052,
+     "lon": 4.421026,
+     "cat": 3
+    }
+   ]
+  },
+  {
+   "id": "hasselt-leuven",
+   "name": "Hasselt – Diest – Aarschot – Leuven",
+   "country": "BE",
+   "electrification": "3 kV DC",
+   "minPlatform": 320,
+   "countries": [
+    "BE"
+   ],
+   "km": 54.7,
+   "stations": 8,
+   "tunnels": 0,
+   "bridges": 1,
+   "minElev": 11,
+   "maxElev": 48,
+   "from": "Hasselt",
+   "to": "Leuven",
+   "narrow": false,
+   "protection": "TBL1+ / ETCS",
+   "sizeKB": 751,
+   "tutorial": null,
+   "defaultTrain": "nmbs_am08",
+   "start": [
+    {
+     "id": "hasselt",
+     "name": "Hasselt",
+     "lat": 50.930181,
+     "lon": 5.32731,
+     "cat": 3
+    },
+    {
+     "id": "schulen",
+     "name": "Schulen",
+     "lat": 50.964141,
+     "lon": 5.185583,
+     "cat": 2
+    },
+    {
+     "id": "diest",
+     "name": "Diest",
+     "lat": 50.993297,
+     "lon": 5.051214,
+     "cat": 3
+    },
+    {
+     "id": "zichem",
+     "name": "Zichem",
+     "lat": 51.006413,
+     "lon": 4.988277,
+     "cat": 2
+    },
+    {
+     "id": "testelt",
+     "name": "Testelt",
+     "lat": 51.009791,
+     "lon": 4.946837,
+     "cat": 2
+    },
+    {
+     "id": "aarschot",
+     "name": "Aarschot",
+     "lat": 50.984347,
+     "lon": 4.823369,
+     "cat": 3
+    },
+    {
+     "id": "wezemaal",
+     "name": "Wezemaal",
+     "lat": 50.956418,
+     "lon": 4.748173,
+     "cat": 2
+    },
+    {
+     "id": "leuven",
+     "name": "Leuven",
+     "lat": 50.88148,
+     "lon": 4.716849,
+     "cat": 3
+    }
+   ]
+  },
+  {
+   "id": "koeln-dortmund",
+   "name": "Köln Hbf – Düsseldorf – Duisburg – Essen – Bochum – Dortmund",
+   "country": "DE",
+   "electrification": "15 kV 16,7 Hz",
+   "minPlatform": 320,
+   "countries": [
+    "DE"
+   ],
+   "km": 116.7,
+   "stations": 29,
+   "tunnels": 2,
+   "bridges": 13,
+   "minElev": 29,
+   "maxElev": 120,
+   "from": "Köln Hauptbahnhof",
+   "to": "Dortmund Hbf",
+   "narrow": false,
+   "protection": "PZB / LZB",
+   "sizeKB": 1459,
+   "tutorial": null,
+   "defaultTrain": "ice3",
+   "start": [
+    {
+     "id": "koln-hauptbahnhof",
+     "name": "Köln Hauptbahnhof",
+     "lat": 50.942993,
+     "lon": 6.959544,
+     "cat": 3
+    },
+    {
+     "id": "koln-buchforst",
+     "name": "Köln-Buchforst",
+     "lat": 50.953797,
+     "lon": 7.004217,
+     "cat": 1
+    },
+    {
+     "id": "koln-stammheim",
+     "name": "Köln-Stammheim",
+     "lat": 50.99009,
+     "lon": 7.001924,
+     "cat": 1
+    },
+    {
+     "id": "leverkusen-chempark",
+     "name": "Leverkusen Chempark",
+     "lat": 51.011358,
+     "lon": 6.996634,
+     "cat": 2
+    },
+    {
+     "id": "leverkusen-mitte",
+     "name": "Leverkusen Mitte",
+     "lat": 51.03174,
+     "lon": 6.991657,
+     "cat": 1
+    },
+    {
+     "id": "leverkusen-rheindorf",
+     "name": "Leverkusen-Rheindorf",
+     "lat": 51.064355,
+     "lon": 6.963662,
+     "cat": 1
+    },
+    {
+     "id": "langenfeld-rheinland",
+     "name": "Langenfeld (Rheinland)",
+     "lat": 51.10282,
+     "lon": 6.938303,
+     "cat": 2
+    },
+    {
+     "id": "dusseldorf-hellerhof",
+     "name": "Düsseldorf-Hellerhof",
+     "lat": 51.133209,
+     "lon": 6.908314,
+     "cat": 1
+    },
+    {
+     "id": "dusseldorf-benrath",
+     "name": "Düsseldorf-Benrath",
+     "lat": 51.162391,
+     "lon": 6.879016,
+     "cat": 1
+    },
+    {
+     "id": "dusseldorf-reisholz",
+     "name": "Düsseldorf-Reisholz",
+     "lat": 51.181332,
+     "lon": 6.860519,
+     "cat": 1
+    },
+    {
+     "id": "dusseldorf-eller-sud",
+     "name": "Düsseldorf-Eller Süd",
+     "lat": 51.198037,
+     "lon": 6.83628,
+     "cat": 1
+    },
+    {
+     "id": "dusseldorf-oberbilk",
+     "name": "Düsseldorf-Oberbilk",
+     "lat": 51.20809,
+     "lon": 6.808765,
+     "cat": 1
+    },
+    {
+     "id": "dusseldorf-hauptbahnhof",
+     "name": "Düsseldorf Hauptbahnhof",
+     "lat": 51.21964,
+     "lon": 6.794501,
+     "cat": 3
+    },
+    {
+     "id": "dusseldorf-zoo",
+     "name": "Düsseldorf Zoo",
+     "lat": 51.237136,
+     "lon": 6.796858,
+     "cat": 1
+    },
+    {
+     "id": "dusseldorf-unterrath",
+     "name": "Düsseldorf-Unterrath",
+     "lat": 51.276517,
+     "lon": 6.788741,
+     "cat": 2
+    },
+    {
+     "id": "angermund",
+     "name": "Angermund",
+     "lat": 51.330609,
+     "lon": 6.781776,
+     "cat": 1
+    },
+    {
+     "id": "duisburg-grossenbaum",
+     "name": "Duisburg-Großenbaum",
+     "lat": 51.364689,
+     "lon": 6.7774,
+     "cat": 2
+    },
+    {
+     "id": "duisburg-buchholz",
+     "name": "Duisburg-Buchholz",
+     "lat": 51.382726,
+     "lon": 6.775322,
+     "cat": 1
+    },
+    {
+     "id": "duisburg-schlenk",
+     "name": "Duisburg-Schlenk",
+     "lat": 51.402211,
+     "lon": 6.7731,
+     "cat": 1
+    },
+    {
+     "id": "duisburg-hauptbahnhof",
+     "name": "Duisburg Hauptbahnhof",
+     "lat": 51.429684,
+     "lon": 6.775859,
+     "cat": 3
+    },
+    {
+     "id": "mulheim-ruhr-styrum",
+     "name": "Mülheim (Ruhr)-Styrum",
+     "lat": 51.449319,
+     "lon": 6.85282,
+     "cat": 2
+    },
+    {
+     "id": "mulheim-ruhr-hauptbahnhof",
+     "name": "Mülheim (Ruhr) Hauptbahnhof",
+     "lat": 51.431382,
+     "lon": 6.886485,
+     "cat": 1
+    },
+    {
+     "id": "essen-frohnhausen",
+     "name": "Essen-Frohnhausen",
+     "lat": 51.455272,
+     "lon": 6.965254,
+     "cat": 1
+    },
+    {
+     "id": "essen-hauptbahnhof",
+     "name": "Essen Hauptbahnhof",
+     "lat": 51.451383,
+     "lon": 7.014567,
+     "cat": 3
+    },
+    {
+     "id": "essen-kray-sud",
+     "name": "Essen-Kray Süd",
+     "lat": 51.458015,
+     "lon": 7.074583,
+     "cat": 1
+    },
+    {
+     "id": "wattenscheid",
+     "name": "Wattenscheid",
+     "lat": 51.473125,
+     "lon": 7.139447,
+     "cat": 1
+    },
+    {
+     "id": "bochum-hauptbahnhof",
+     "name": "Bochum Hauptbahnhof",
+     "lat": 51.478503,
+     "lon": 7.223368,
+     "cat": 3
+    },
+    {
+     "id": "dortmund-marten-sud",
+     "name": "Dortmund-Marten Süd",
+     "lat": 51.507913,
+     "lon": 7.387784,
+     "cat": 1
+    },
+    {
+     "id": "dortmund-hbf",
+     "name": "Dortmund Hbf",
+     "lat": 51.517782,
+     "lon": 7.459402,
+     "cat": 3
+    }
+   ]
+  },
+  {
+   "id": "frankfurt-fulda",
+   "name": "Frankfurt (Main) Hbf – Hanau – Fulda",
+   "country": "DE",
+   "electrification": "15 kV 16,7 Hz",
+   "minPlatform": 320,
+   "countries": [
+    "DE"
+   ],
+   "km": 110.9,
+   "stations": 20,
+   "tunnels": 2,
+   "bridges": 11,
+   "minElev": 93,
+   "maxElev": 327,
+   "from": "Frankfurt (Main) Hauptbahnhof",
+   "to": "Fulda",
+   "narrow": false,
+   "protection": "PZB / LZB",
+   "sizeKB": 1392,
+   "tutorial": null,
+   "defaultTrain": "ice3",
+   "start": [
+    {
+     "id": "frankfurt-main-hauptbahnhof",
+     "name": "Frankfurt (Main) Hauptbahnhof",
+     "lat": 50.106986,
+     "lon": 8.662365,
+     "cat": 3
+    },
+    {
+     "id": "frankfurt-niederrad",
+     "name": "Frankfurt-Niederrad",
+     "lat": 50.080844,
+     "lon": 8.637527,
+     "cat": 2
+    },
+    {
+     "id": "frankfurt-main-sud",
+     "name": "Frankfurt (Main) Süd",
+     "lat": 50.099257,
+     "lon": 8.686487,
+     "cat": 2
+    },
+    {
+     "id": "frankfurt-mainkur",
+     "name": "Frankfurt-Mainkur",
+     "lat": 50.134614,
+     "lon": 8.767384,
+     "cat": 2
+    },
+    {
+     "id": "maintal-ost",
+     "name": "Maintal Ost",
+     "lat": 50.142322,
+     "lon": 8.836209,
+     "cat": 2
+    },
+    {
+     "id": "hanau-wilhelmsbad",
+     "name": "Hanau-Wilhelmsbad",
+     "lat": 50.143838,
+     "lon": 8.883194,
+     "cat": 1
+    },
+    {
+     "id": "hanau-hbf",
+     "name": "Hanau Hbf",
+     "lat": 50.121115,
+     "lon": 8.929411,
+     "cat": 3
+    },
+    {
+     "id": "rodenbach",
+     "name": "Rodenbach",
+     "lat": 50.146689,
+     "lon": 9.011453,
+     "cat": 2
+    },
+    {
+     "id": "langenselbold",
+     "name": "Langenselbold",
+     "lat": 50.162124,
+     "lon": 9.058072,
+     "cat": 2
+    },
+    {
+     "id": "niedermittlau",
+     "name": "Niedermittlau",
+     "lat": 50.178664,
+     "lon": 9.109543,
+     "cat": 1
+    },
+    {
+     "id": "gelnhausen",
+     "name": "Gelnhausen",
+     "lat": 50.196274,
+     "lon": 9.189082,
+     "cat": 2
+    },
+    {
+     "id": "haitz-hochst",
+     "name": "Haitz-Höchst",
+     "lat": 50.209206,
+     "lon": 9.227671,
+     "cat": 1
+    },
+    {
+     "id": "wirtheim",
+     "name": "Wirtheim",
+     "lat": 50.225917,
+     "lon": 9.257541,
+     "cat": 2
+    },
+    {
+     "id": "wachtersbach-kleinbahnhof",
+     "name": "Wächtersbach Kleinbahnhof",
+     "lat": 50.253407,
+     "lon": 9.295254,
+     "cat": 2
+    },
+    {
+     "id": "bad-soden-salmunster",
+     "name": "Bad Soden-Salmünster",
+     "lat": 50.280781,
+     "lon": 9.372254,
+     "cat": 2
+    },
+    {
+     "id": "steinau-strasse",
+     "name": "Steinau(Straße)",
+     "lat": 50.314362,
+     "lon": 9.442369,
+     "cat": 2
+    },
+    {
+     "id": "schluchtern",
+     "name": "Schlüchtern",
+     "lat": 50.34155,
+     "lon": 9.50981,
+     "cat": 2
+    },
+    {
+     "id": "flieden",
+     "name": "Flieden",
+     "lat": 50.421364,
+     "lon": 9.576523,
+     "cat": 2
+    },
+    {
+     "id": "neuhof-kreis-fulda",
+     "name": "Neuhof (Kreis Fulda)",
+     "lat": 50.45358,
+     "lon": 9.620248,
+     "cat": 2
+    },
+    {
+     "id": "fulda",
+     "name": "Fulda",
+     "lat": 50.554942,
+     "lon": 9.684673,
+     "cat": 3
+    }
+   ]
+  },
+  {
+   "id": "fulda-hannover",
+   "name": "Fulda – Kassel-Wilhelmshöhe – Göttingen – Hannover Hbf",
+   "country": "DE",
+   "electrification": "15 kV 16,7 Hz",
+   "minPlatform": 320,
+   "countries": [
+    "DE"
+   ],
+   "km": 233.4,
+   "stations": 9,
+   "tunnels": 37,
+   "bridges": 33,
+   "minElev": 55,
+   "maxElev": 407,
+   "from": "Fulda",
+   "to": "Hannover Hauptbahnhof",
+   "narrow": false,
+   "protection": "PZB / LZB",
+   "sizeKB": 2861,
+   "tutorial": null,
+   "defaultTrain": "ice3",
+   "start": [
+    {
+     "id": "fulda",
+     "name": "Fulda",
+     "lat": 50.554965,
+     "lon": 9.684745,
+     "cat": 3
+    },
+    {
+     "id": "kassel-oberzwehren",
+     "name": "Kassel-Oberzwehren",
+     "lat": 51.276669,
+     "lon": 9.454154,
+     "cat": 1
+    },
+    {
+     "id": "kassel-wilhelmshohe",
+     "name": "Kassel-Wilhelmshöhe",
+     "lat": 51.311327,
+     "lon": 9.447544,
+     "cat": 3
+    },
+    {
+     "id": "vellmar-niedervellmar",
+     "name": "Vellmar-Niedervellmar",
+     "lat": 51.351298,
+     "lon": 9.477709,
+     "cat": 1
+    },
+    {
+     "id": "gottingen",
+     "name": "Göttingen",
+     "lat": 51.536712,
+     "lon": 9.925934,
+     "cat": 3
+    },
+    {
+     "id": "norten-hardenberg",
+     "name": "Nörten-Hardenberg",
+     "lat": 51.628149,
+     "lon": 9.933197,
+     "cat": 2
+    },
+    {
+     "id": "northeim-hannover",
+     "name": "Northeim (Hannover)",
+     "lat": 51.703368,
+     "lon": 9.986055,
+     "cat": 2
+    },
+    {
+     "id": "rethen-leine",
+     "name": "Rethen (Leine)",
+     "lat": 52.286042,
+     "lon": 9.819228,
+     "cat": 2
+    },
+    {
+     "id": "hannover-hauptbahnhof",
+     "name": "Hannover Hauptbahnhof",
+     "lat": 52.377119,
+     "lon": 9.741919,
+     "cat": 3
+    }
+   ]
+  },
+  {
+   "id": "frankfurt-nuernberg",
+   "name": "Frankfurt (Main) Hbf – Aschaffenburg – Würzburg – Nürnberg Hbf",
+   "country": "DE",
+   "electrification": "15 kV 16,7 Hz",
+   "minPlatform": 320,
+   "countries": [
+    "DE"
+   ],
+   "km": 234.8,
+   "stations": 32,
+   "tunnels": 10,
+   "bridges": 39,
+   "minElev": 93,
+   "maxElev": 389,
+   "from": "Frankfurt (Main) Hauptbahnhof",
+   "to": "Nürnberg Hauptbahnhof",
+   "narrow": false,
+   "protection": "PZB / LZB",
+   "sizeKB": 2930,
+   "tutorial": null,
+   "defaultTrain": "ice3",
+   "start": [
+    {
+     "id": "frankfurt-main-hauptbahnhof",
+     "name": "Frankfurt (Main) Hauptbahnhof",
+     "lat": 50.106986,
+     "lon": 8.662365,
+     "cat": 3
+    },
+    {
+     "id": "frankfurt-niederrad",
+     "name": "Frankfurt-Niederrad",
+     "lat": 50.080844,
+     "lon": 8.637527,
+     "cat": 2
+    },
+    {
+     "id": "frankfurt-main-sud",
+     "name": "Frankfurt (Main) Süd",
+     "lat": 50.099257,
+     "lon": 8.686487,
+     "cat": 2
+    },
+    {
+     "id": "frankfurt-mainkur",
+     "name": "Frankfurt-Mainkur",
+     "lat": 50.134614,
+     "lon": 8.767384,
+     "cat": 2
+    },
+    {
+     "id": "maintal-ost",
+     "name": "Maintal Ost",
+     "lat": 50.142322,
+     "lon": 8.836209,
+     "cat": 2
+    },
+    {
+     "id": "hanau-wilhelmsbad",
+     "name": "Hanau-Wilhelmsbad",
+     "lat": 50.143838,
+     "lon": 8.883194,
+     "cat": 1
+    },
+    {
+     "id": "hanau-hbf",
+     "name": "Hanau Hbf",
+     "lat": 50.120596,
+     "lon": 8.928716,
+     "cat": 2
+    },
+    {
+     "id": "kahl-main",
+     "name": "Kahl (Main)",
+     "lat": 50.076517,
+     "lon": 9.005326,
+     "cat": 2
+    },
+    {
+     "id": "dettingen-main",
+     "name": "Dettingen (Main)",
+     "lat": 50.04264,
+     "lon": 9.036837,
+     "cat": 2
+    },
+    {
+     "id": "kleinostheim",
+     "name": "Kleinostheim",
+     "lat": 50.002957,
+     "lon": 9.072098,
+     "cat": 2
+    },
+    {
+     "id": "aschaffenburg-hbf",
+     "name": "Aschaffenburg Hbf",
+     "lat": 49.980802,
+     "lon": 9.143752,
+     "cat": 3
+    },
+    {
+     "id": "hosbach",
+     "name": "Hösbach",
+     "lat": 49.999743,
+     "lon": 9.229108,
+     "cat": 1
+    },
+    {
+     "id": "laufach",
+     "name": "Laufach",
+     "lat": 50.010565,
+     "lon": 9.277763,
+     "cat": 2
+    },
+    {
+     "id": "heigenbrucken",
+     "name": "Heigenbrücken",
+     "lat": 50.022403,
+     "lon": 9.381154,
+     "cat": 1
+    },
+    {
+     "id": "wiesthal",
+     "name": "Wiesthal",
+     "lat": 50.016878,
+     "lon": 9.44108,
+     "cat": 2
+    },
+    {
+     "id": "partenstein",
+     "name": "Partenstein",
+     "lat": 50.038279,
+     "lon": 9.524104,
+     "cat": 1
+    },
+    {
+     "id": "lohr-bahnhof",
+     "name": "Lohr Bahnhof",
+     "lat": 50.004242,
+     "lon": 9.580723,
+     "cat": 2
+    },
+    {
+     "id": "wurzburg-hauptbahnhof",
+     "name": "Würzburg Hauptbahnhof",
+     "lat": 49.801881,
+     "lon": 9.935677,
+     "cat": 3
+    },
+    {
+     "id": "rottendorf",
+     "name": "Rottendorf",
+     "lat": 49.793267,
+     "lon": 10.029077,
+     "cat": 2
+    },
+    {
+     "id": "dettelbach-bahnhof",
+     "name": "Dettelbach Bahnhof",
+     "lat": 49.788014,
+     "lon": 10.09046,
+     "cat": 2
+    },
+    {
+     "id": "buchbrunn-mainstockheim",
+     "name": "Buchbrunn-Mainstockheim",
+     "lat": 49.762991,
+     "lon": 10.145364,
+     "cat": 1
+    },
+    {
+     "id": "kitzingen",
+     "name": "Kitzingen",
+     "lat": 49.732611,
+     "lon": 10.155417,
+     "cat": 2
+    },
+    {
+     "id": "iphofen",
+     "name": "Iphofen",
+     "lat": 49.696808,
+     "lon": 10.255163,
+     "cat": 2
+    },
+    {
+     "id": "markt-bibart",
+     "name": "Markt Bibart",
+     "lat": 49.646119,
+     "lon": 10.425391,
+     "cat": 2
+    },
+    {
+     "id": "neustadt-aisch-bahnhof",
+     "name": "Neustadt (Aisch) Bahnhof",
+     "lat": 49.576841,
+     "lon": 10.588277,
+     "cat": 2
+    },
+    {
+     "id": "emskirchen",
+     "name": "Emskirchen",
+     "lat": 49.555137,
+     "lon": 10.710008,
+     "cat": 2
+    },
+    {
+     "id": "hagenbuchach-hp",
+     "name": "Hagenbüchach Hp",
+     "lat": 49.536508,
+     "lon": 10.76756,
+     "cat": 1
+    },
+    {
+     "id": "puschendorf",
+     "name": "Puschendorf",
+     "lat": 49.520709,
+     "lon": 10.828548,
+     "cat": 1
+    },
+    {
+     "id": "siegelsdorf",
+     "name": "Siegelsdorf",
+     "lat": 49.506386,
+     "lon": 10.876019,
+     "cat": 2
+    },
+    {
+     "id": "furth-burgfarrnbach",
+     "name": "Fürth-Burgfarrnbach",
+     "lat": 49.490731,
+     "lon": 10.924441,
+     "cat": 2
+    },
+    {
+     "id": "furth-unterfurberg",
+     "name": "Fürth-Unterfürberg",
+     "lat": 49.475003,
+     "lon": 10.957129,
+     "cat": 1
+    },
+    {
+     "id": "nurnberg-hauptbahnhof",
+     "name": "Nürnberg Hauptbahnhof",
+     "lat": 49.445789,
+     "lon": 11.081888,
+     "cat": 3
+    }
+   ]
+  },
+  {
+   "id": "nuernberg-muenchen",
+   "name": "Nürnberg Hbf – Ingolstadt – München Hbf",
+   "country": "DE",
+   "electrification": "15 kV 16,7 Hz",
+   "minPlatform": 320,
+   "countries": [
+    "DE"
+   ],
+   "km": 167.2,
+   "stations": 16,
+   "tunnels": 8,
+   "bridges": 14,
+   "minElev": 308,
+   "maxElev": 526,
+   "from": "Nürnberg Hauptbahnhof",
+   "to": "München Hauptbahnhof",
+   "narrow": false,
+   "protection": "PZB / LZB",
+   "sizeKB": 2130,
+   "tutorial": null,
+   "defaultTrain": "ice3",
+   "start": [
+    {
+     "id": "nurnberg-hauptbahnhof",
+     "name": "Nürnberg Hauptbahnhof",
+     "lat": 49.445791,
+     "lon": 11.081901,
+     "cat": 3
+    },
+    {
+     "id": "nurnberg-frankenstadion",
+     "name": "Nürnberg Frankenstadion",
+     "lat": 49.430818,
+     "lon": 11.129798,
+     "cat": 2
+    },
+    {
+     "id": "allersberg-rothsee",
+     "name": "Allersberg (Rothsee)",
+     "lat": 49.261825,
+     "lon": 11.212687,
+     "cat": 2
+    },
+    {
+     "id": "kinding-altmuhltal",
+     "name": "Kinding (Altmühltal)",
+     "lat": 48.99153,
+     "lon": 11.378054,
+     "cat": 2
+    },
+    {
+     "id": "ingolstadt-hbf",
+     "name": "Ingolstadt Hbf",
+     "lat": 48.744476,
+     "lon": 11.437556,
+     "cat": 3
+    },
+    {
+     "id": "baar-ebenhausen",
+     "name": "Baar-Ebenhausen",
+     "lat": 48.674367,
+     "lon": 11.46018,
+     "cat": 2
+    },
+    {
+     "id": "rohrbach-ilm",
+     "name": "Rohrbach (Ilm)",
+     "lat": 48.606261,
+     "lon": 11.573367,
+     "cat": 2
+    },
+    {
+     "id": "pfaffenhofen-ilm",
+     "name": "Pfaffenhofen (Ilm)",
+     "lat": 48.521971,
+     "lon": 11.511823,
+     "cat": 2
+    },
+    {
+     "id": "reichertshausen-ilm",
+     "name": "Reichertshausen (Ilm)",
+     "lat": 48.471183,
+     "lon": 11.510167,
+     "cat": 2
+    },
+    {
+     "id": "petershausen-oberbay",
+     "name": "Petershausen (Oberbay)",
+     "lat": 48.41339,
+     "lon": 11.470114,
+     "cat": 2
+    },
+    {
+     "id": "vierkirchen-esterhofen",
+     "name": "Vierkirchen-Esterhofen",
+     "lat": 48.36133,
+     "lon": 11.445324,
+     "cat": 1
+    },
+    {
+     "id": "hebertshausen",
+     "name": "Hebertshausen",
+     "lat": 48.291057,
+     "lon": 11.455658,
+     "cat": 1
+    },
+    {
+     "id": "dachau-bahnhof",
+     "name": "Dachau Bahnhof",
+     "lat": 48.254697,
+     "lon": 11.444456,
+     "cat": 2
+    },
+    {
+     "id": "karlsfeld",
+     "name": "Karlsfeld",
+     "lat": 48.211257,
+     "lon": 11.4598,
+     "cat": 1
+    },
+    {
+     "id": "obermenzing",
+     "name": "Obermenzing",
+     "lat": 48.164187,
+     "lon": 11.478213,
+     "cat": 1
+    },
+    {
+     "id": "munchen-hauptbahnhof",
+     "name": "München Hauptbahnhof",
+     "lat": 48.141003,
+     "lon": 11.557054,
+     "cat": 3
+    }
+   ]
+  },
+  {
+   "id": "muenchen-salzburg",
+   "name": "München Hbf – Rosenheim – Salzburg Hbf",
+   "country": "DE",
+   "electrification": "15 kV 16,7 Hz",
+   "minPlatform": 320,
+   "countries": [
+    "DE",
+    "AT"
+   ],
+   "km": 148,
+   "stations": 22,
+   "tunnels": 1,
+   "bridges": 6,
+   "minElev": 418,
+   "maxElev": 624,
+   "from": "München Hauptbahnhof",
+   "to": "Salzburg Hauptbahnhof",
+   "narrow": false,
+   "protection": "PZB / LZB",
+   "sizeKB": 1825,
+   "tutorial": null,
+   "defaultTrain": "obb_railjet",
+   "start": [
+    {
+     "id": "munchen-hauptbahnhof",
+     "name": "München Hauptbahnhof",
+     "lat": 48.141842,
+     "lon": 11.55759,
+     "cat": 3
+    },
+    {
+     "id": "rosenheimer-platz",
+     "name": "Rosenheimer Platz",
+     "lat": 48.129199,
+     "lon": 11.593202,
+     "cat": 2
+    },
+    {
+     "id": "berg-am-laim",
+     "name": "Berg am Laim",
+     "lat": 48.133934,
+     "lon": 11.633624,
+     "cat": 2
+    },
+    {
+     "id": "gronsdorf",
+     "name": "Gronsdorf",
+     "lat": 48.118351,
+     "lon": 11.698718,
+     "cat": 1
+    },
+    {
+     "id": "vaterstetten",
+     "name": "Vaterstetten",
+     "lat": 48.104058,
+     "lon": 11.764521,
+     "cat": 1
+    },
+    {
+     "id": "zorneding",
+     "name": "Zorneding",
+     "lat": 48.089558,
+     "lon": 11.832464,
+     "cat": 2
+    },
+    {
+     "id": "kirchseeon",
+     "name": "Kirchseeon",
+     "lat": 48.070843,
+     "lon": 11.887187,
+     "cat": 2
+    },
+    {
+     "id": "grafing-bahnhof",
+     "name": "Grafing Bahnhof",
+     "lat": 48.043461,
+     "lon": 11.940081,
+     "cat": 2
+    },
+    {
+     "id": "assling-oberbayern",
+     "name": "Aßling (Oberbayern)",
+     "lat": 47.989609,
+     "lon": 11.993544,
+     "cat": 2
+    },
+    {
+     "id": "ostermunchen",
+     "name": "Ostermünchen",
+     "lat": 47.942136,
+     "lon": 12.041626,
+     "cat": 2
+    },
+    {
+     "id": "grosskarolinenfeld",
+     "name": "Großkarolinenfeld",
+     "lat": 47.888846,
+     "lon": 12.085015,
+     "cat": 2
+    },
+    {
+     "id": "rosenheim",
+     "name": "Rosenheim",
+     "lat": 47.850086,
+     "lon": 12.119255,
+     "cat": 3
+    },
+    {
+     "id": "bad-endorf-oberbay",
+     "name": "Bad Endorf (Oberbay)",
+     "lat": 47.904849,
+     "lon": 12.301759,
+     "cat": 2
+    },
+    {
+     "id": "prien-am-chiemsee",
+     "name": "Prien am Chiemsee",
+     "lat": 47.855074,
+     "lon": 12.346922,
+     "cat": 2
+    },
+    {
+     "id": "bernau-am-chiemsee",
+     "name": "Bernau am Chiemsee",
+     "lat": 47.816306,
+     "lon": 12.381321,
+     "cat": 1
+    },
+    {
+     "id": "ubersee",
+     "name": "Übersee",
+     "lat": 47.822076,
+     "lon": 12.487395,
+     "cat": 2
+    },
+    {
+     "id": "bergen-oberbayern",
+     "name": "Bergen (Oberbayern)",
+     "lat": 47.82552,
+     "lon": 12.594827,
+     "cat": 1
+    },
+    {
+     "id": "traunstein",
+     "name": "Traunstein",
+     "lat": 47.869674,
+     "lon": 12.638793,
+     "cat": 2
+    },
+    {
+     "id": "teisendorf",
+     "name": "Teisendorf",
+     "lat": 47.849133,
+     "lon": 12.834876,
+     "cat": 2
+    },
+    {
+     "id": "freilassing",
+     "name": "Freilassing",
+     "lat": 47.83691,
+     "lon": 12.976704,
+     "cat": 2
+    },
+    {
+     "id": "salzburg-taxham-europark",
+     "name": "Salzburg Taxham Europark",
+     "lat": 47.816097,
+     "lon": 13.010825,
+     "cat": 1
+    },
+    {
+     "id": "salzburg-hauptbahnhof",
+     "name": "Salzburg Hauptbahnhof",
+     "lat": 47.81316,
+     "lon": 13.045456,
+     "cat": 3
+    }
+   ]
+  },
+  {
+   "id": "mannheim-stuttgart",
+   "name": "Mannheim Hbf – Stuttgart Hbf",
+   "country": "DE",
+   "electrification": "15 kV 16,7 Hz",
+   "minPlatform": 320,
+   "countries": [
+    "DE"
+   ],
+   "km": 105.1,
+   "stations": 5,
+   "tunnels": 10,
+   "bridges": 9,
+   "minElev": 91,
+   "maxElev": 336,
+   "from": "Mannheim Hauptbahnhof",
+   "to": "Stuttgart Hauptbahnhof",
+   "narrow": false,
+   "protection": "PZB / LZB",
+   "sizeKB": 1381,
+   "tutorial": null,
+   "defaultTrain": "ice3",
+   "start": [
+    {
+     "id": "mannheim-hauptbahnhof",
+     "name": "Mannheim Hauptbahnhof",
+     "lat": 49.479441,
+     "lon": 8.469567,
+     "cat": 3
+    },
+    {
+     "id": "hockenheim",
+     "name": "Hockenheim",
+     "lat": 49.317482,
+     "lon": 8.537197,
+     "cat": 2
+    },
+    {
+     "id": "vaihingen-enz",
+     "name": "Vaihingen (Enz)",
+     "lat": 48.947854,
+     "lon": 8.958365,
+     "cat": 2
+    },
+    {
+     "id": "stuttgart-zuffenhausen",
+     "name": "Stuttgart-Zuffenhausen",
+     "lat": 48.829553,
+     "lon": 9.167319,
+     "cat": 2
+    },
+    {
+     "id": "stuttgart-hauptbahnhof",
+     "name": "Stuttgart Hauptbahnhof",
+     "lat": 48.78712,
+     "lon": 9.184465,
+     "cat": 3
+    }
+   ]
+  },
+  {
+   "id": "karlsruhe-basel",
+   "name": "Karlsruhe Hbf – Offenburg – Freiburg (Breisgau) – Basel Bad Bf",
+   "country": "DE",
+   "electrification": "15 kV 16,7 Hz",
+   "minPlatform": 320,
+   "countries": [
+    "DE",
+    "CH"
+   ],
+   "km": 189.2,
+   "stations": 30,
+   "tunnels": 2,
+   "bridges": 7,
+   "minElev": 111,
+   "maxElev": 270,
+   "from": "Karlsruhe Hauptbahnhof",
+   "to": "Basel Badischer Bahnhof",
+   "narrow": false,
+   "protection": "PZB / LZB",
+   "sizeKB": 2441,
+   "tutorial": null,
+   "defaultTrain": "ice4",
+   "start": [
+    {
+     "id": "karlsruhe-hauptbahnhof",
+     "name": "Karlsruhe Hauptbahnhof",
+     "lat": 48.993731,
+     "lon": 8.40186,
+     "cat": 3
+    },
+    {
+     "id": "forchheim-b-karlsruhe",
+     "name": "Forchheim (b Karlsruhe)",
+     "lat": 48.96467,
+     "lon": 8.33869,
+     "cat": 2
+    },
+    {
+     "id": "baden-baden-haueneberstein",
+     "name": "Baden-Baden Haueneberstein",
+     "lat": 48.811982,
+     "lon": 8.208907,
+     "cat": 1
+    },
+    {
+     "id": "sinzheim",
+     "name": "Sinzheim",
+     "lat": 48.759929,
+     "lon": 8.158309,
+     "cat": 1
+    },
+    {
+     "id": "baden-baden-rebland",
+     "name": "Baden-Baden Rebland",
+     "lat": 48.733743,
+     "lon": 8.146356,
+     "cat": 1
+    },
+    {
+     "id": "buhl-baden",
+     "name": "Bühl (Baden)",
+     "lat": 48.696624,
+     "lon": 8.129098,
+     "cat": 1
+    },
+    {
+     "id": "achern",
+     "name": "Achern",
+     "lat": 48.633976,
+     "lon": 8.065397,
+     "cat": 2
+    },
+    {
+     "id": "renchen",
+     "name": "Renchen",
+     "lat": 48.592477,
+     "lon": 8.006977,
+     "cat": 1
+    },
+    {
+     "id": "appenweier",
+     "name": "Appenweier",
+     "lat": 48.541563,
+     "lon": 7.973416,
+     "cat": 2
+    },
+    {
+     "id": "offenburg",
+     "name": "Offenburg",
+     "lat": 48.476347,
+     "lon": 7.947058,
+     "cat": 3
+    },
+    {
+     "id": "friesenheim-baden",
+     "name": "Friesenheim (Baden)",
+     "lat": 48.381895,
+     "lon": 7.863438,
+     "cat": 2
+    },
+    {
+     "id": "lahr-schwarzwald",
+     "name": "Lahr (Schwarzwald)",
+     "lat": 48.341876,
+     "lon": 7.836229,
+     "cat": 2
+    },
+    {
+     "id": "orschweier",
+     "name": "Orschweier",
+     "lat": 48.274173,
+     "lon": 7.790311,
+     "cat": 2
+    },
+    {
+     "id": "ringsheim-europa-park",
+     "name": "Ringsheim/Europa-Park",
+     "lat": 48.248622,
+     "lon": 7.773069,
+     "cat": 1
+    },
+    {
+     "id": "kenzingen",
+     "name": "Kenzingen",
+     "lat": 48.194807,
+     "lon": 7.764215,
+     "cat": 2
+    },
+    {
+     "id": "riegel-malterdingen-sweg",
+     "name": "Riegel-Malterdingen SWEG",
+     "lat": 48.15249,
+     "lon": 7.770181,
+     "cat": 2
+    },
+    {
+     "id": "emmendingen",
+     "name": "Emmendingen",
+     "lat": 48.119292,
+     "lon": 7.847881,
+     "cat": 2
+    },
+    {
+     "id": "kollmarsreute",
+     "name": "Kollmarsreute",
+     "lat": 48.098787,
+     "lon": 7.886656,
+     "cat": 1
+    },
+    {
+     "id": "denzlingen",
+     "name": "Denzlingen",
+     "lat": 48.068998,
+     "lon": 7.881781,
+     "cat": 2
+    },
+    {
+     "id": "freiburg-breisgau-hauptbahnhof",
+     "name": "Freiburg (Breisgau) Hauptbahnhof",
+     "lat": 47.997632,
+     "lon": 7.841474,
+     "cat": 3
+    },
+    {
+     "id": "ebringen",
+     "name": "Ebringen",
+     "lat": 47.960181,
+     "lon": 7.768033,
+     "cat": 1
+    },
+    {
+     "id": "norsingen",
+     "name": "Norsingen",
+     "lat": 47.939188,
+     "lon": 7.726235,
+     "cat": 1
+    },
+    {
+     "id": "bad-krozingen",
+     "name": "Bad Krozingen",
+     "lat": 47.91963,
+     "lon": 7.697584,
+     "cat": 2
+    },
+    {
+     "id": "heitersheim",
+     "name": "Heitersheim",
+     "lat": 47.880312,
+     "lon": 7.64651,
+     "cat": 2
+    },
+    {
+     "id": "buggingen",
+     "name": "Buggingen",
+     "lat": 47.855324,
+     "lon": 7.628318,
+     "cat": 1
+    },
+    {
+     "id": "mullheim-im-markgraflerland",
+     "name": "Müllheim im Markgräflerland",
+     "lat": 47.810163,
+     "lon": 7.599412,
+     "cat": 2
+    },
+    {
+     "id": "schliengen",
+     "name": "Schliengen",
+     "lat": 47.760874,
+     "lon": 7.568494,
+     "cat": 2
+    },
+    {
+     "id": "eimeldingen",
+     "name": "Eimeldingen",
+     "lat": 47.628051,
+     "lon": 7.595695,
+     "cat": 1
+    },
+    {
+     "id": "weil-am-rhein",
+     "name": "Weil am Rhein",
+     "lat": 47.593629,
+     "lon": 7.607743,
+     "cat": 2
+    },
+    {
+     "id": "basel-badischer-bahnhof",
+     "name": "Basel Badischer Bahnhof",
+     "lat": 47.567472,
+     "lon": 7.607484,
+     "cat": 3
+    }
+   ]
+  },
+  {
+   "id": "berlin-leipzig",
+   "name": "Berlin Hbf – Lutherstadt Wittenberg – Leipzig Hbf",
+   "country": "DE",
+   "electrification": "15 kV 16,7 Hz",
+   "minPlatform": 320,
+   "countries": [
+    "DE"
+   ],
+   "km": 168.2,
+   "stations": 24,
+   "tunnels": 1,
+   "bridges": 8,
+   "minElev": 30,
+   "maxElev": 130,
+   "from": "Berlin Hauptbahnhof",
+   "to": "Leipzig Hauptbahnhof",
+   "narrow": false,
+   "protection": "PZB / LZB",
+   "sizeKB": 2187,
+   "tutorial": null,
+   "defaultTrain": "ice3",
+   "start": [
+    {
+     "id": "berlin-hauptbahnhof",
+     "name": "Berlin Hauptbahnhof",
+     "lat": 52.524921,
+     "lon": 13.369888,
+     "cat": 3
+    },
+    {
+     "id": "berlin-sudkreuz",
+     "name": "Berlin Südkreuz",
+     "lat": 52.476575,
+     "lon": 13.365885,
+     "cat": 2
+    },
+    {
+     "id": "berlin-lichterfelde-ost",
+     "name": "Berlin-Lichterfelde Ost",
+     "lat": 52.429666,
+     "lon": 13.328901,
+     "cat": 1
+    },
+    {
+     "id": "teltow",
+     "name": "Teltow",
+     "lat": 52.388282,
+     "lon": 13.299832,
+     "cat": 2
+    },
+    {
+     "id": "grossbeeren",
+     "name": "Großbeeren",
+     "lat": 52.350881,
+     "lon": 13.28474,
+     "cat": 2
+    },
+    {
+     "id": "ludwigsfelde",
+     "name": "Ludwigsfelde",
+     "lat": 52.298438,
+     "lon": 13.267442,
+     "cat": 2
+    },
+    {
+     "id": "thyrow",
+     "name": "Thyrow",
+     "lat": 52.247048,
+     "lon": 13.25988,
+     "cat": 1
+    },
+    {
+     "id": "luckenwalde",
+     "name": "Luckenwalde",
+     "lat": 52.090468,
+     "lon": 13.160114,
+     "cat": 2
+    },
+    {
+     "id": "juterbog",
+     "name": "Jüterbog",
+     "lat": 51.997478,
+     "lon": 13.053863,
+     "cat": 2
+    },
+    {
+     "id": "niedergorsdorf",
+     "name": "Niedergörsdorf",
+     "lat": 51.967893,
+     "lon": 12.978737,
+     "cat": 2
+    },
+    {
+     "id": "zahna",
+     "name": "Zahna",
+     "lat": 51.919097,
+     "lon": 12.779875,
+     "cat": 2
+    },
+    {
+     "id": "zornigall",
+     "name": "Zörnigall",
+     "lat": 51.882998,
+     "lon": 12.731596,
+     "cat": 1
+    },
+    {
+     "id": "lutherstadt-wittenberg-hbf",
+     "name": "Lutherstadt Wittenberg Hbf",
+     "lat": 51.86766,
+     "lon": 12.661587,
+     "cat": 3
+    },
+    {
+     "id": "bergwitz",
+     "name": "Bergwitz",
+     "lat": 51.803745,
+     "lon": 12.576419,
+     "cat": 1
+    },
+    {
+     "id": "radis",
+     "name": "Radis",
+     "lat": 51.754752,
+     "lon": 12.504058,
+     "cat": 2
+    },
+    {
+     "id": "grafenhainichen",
+     "name": "Gräfenhainichen",
+     "lat": 51.724805,
+     "lon": 12.460273,
+     "cat": 2
+    },
+    {
+     "id": "burgkemnitz",
+     "name": "Burgkemnitz",
+     "lat": 51.689959,
+     "lon": 12.408779,
+     "cat": 2
+    },
+    {
+     "id": "muldenstein",
+     "name": "Muldenstein",
+     "lat": 51.667787,
+     "lon": 12.354481,
+     "cat": 2
+    },
+    {
+     "id": "bitterfeld",
+     "name": "Bitterfeld",
+     "lat": 51.622503,
+     "lon": 12.317108,
+     "cat": 2
+    },
+    {
+     "id": "petersroda",
+     "name": "Petersroda",
+     "lat": 51.57002,
+     "lon": 12.285414,
+     "cat": 1
+    },
+    {
+     "id": "delitzsch-unt-bf",
+     "name": "Delitzsch unt Bf",
+     "lat": 51.524773,
+     "lon": 12.345561,
+     "cat": 2
+    },
+    {
+     "id": "rackwitz-leipzig",
+     "name": "Rackwitz (Leipzig)",
+     "lat": 51.440723,
+     "lon": 12.374815,
+     "cat": 2
+    },
+    {
+     "id": "leipzig-messe",
+     "name": "Leipzig Messe",
+     "lat": 51.396061,
+     "lon": 12.389231,
+     "cat": 2
+    },
+    {
+     "id": "leipzig-hauptbahnhof",
+     "name": "Leipzig Hauptbahnhof",
+     "lat": 51.347962,
+     "lon": 12.383741,
+     "cat": 3
+    }
+   ]
+  },
+  {
+   "id": "leipzig-dresden",
+   "name": "Leipzig Hbf – Riesa – Dresden Hbf",
+   "country": "DE",
+   "electrification": "15 kV 16,7 Hz",
+   "minPlatform": 320,
+   "countries": [
+    "DE"
+   ],
+   "km": 114.5,
+   "stations": 18,
+   "tunnels": 0,
+   "bridges": 8,
+   "minElev": 94,
+   "maxElev": 161,
+   "from": "Leipzig Hauptbahnhof",
+   "to": "Dresden Hbf",
+   "narrow": false,
+   "protection": "PZB / LZB",
+   "sizeKB": 1494,
+   "tutorial": null,
+   "defaultTrain": "ice3",
+   "start": [
+    {
+     "id": "leipzig-hauptbahnhof",
+     "name": "Leipzig Hauptbahnhof",
+     "lat": 51.346188,
+     "lon": 12.38408,
+     "cat": 3
+    },
+    {
+     "id": "leipzig-sellerhausen",
+     "name": "Leipzig-Sellerhausen",
+     "lat": 51.345238,
+     "lon": 12.424389,
+     "cat": 1
+    },
+    {
+     "id": "leipzig-engelsdorf",
+     "name": "Leipzig-Engelsdorf",
+     "lat": 51.343897,
+     "lon": 12.477739,
+     "cat": 1
+    },
+    {
+     "id": "borsdorf-sachsen",
+     "name": "Borsdorf (Sachsen)",
+     "lat": 51.345737,
+     "lon": 12.541173,
+     "cat": 2
+    },
+    {
+     "id": "gerichshain",
+     "name": "Gerichshain",
+     "lat": 51.353917,
+     "lon": 12.587603,
+     "cat": 1
+    },
+    {
+     "id": "altenbach",
+     "name": "Altenbach",
+     "lat": 51.355845,
+     "lon": 12.682559,
+     "cat": 1
+    },
+    {
+     "id": "wurzen",
+     "name": "Wurzen",
+     "lat": 51.364397,
+     "lon": 12.738749,
+     "cat": 2
+    },
+    {
+     "id": "kuhren",
+     "name": "Kühren",
+     "lat": 51.3494,
+     "lon": 12.833673,
+     "cat": 1
+    },
+    {
+     "id": "dahlen-sachs",
+     "name": "Dahlen (Sachs)",
+     "lat": 51.350997,
+     "lon": 12.983823,
+     "cat": 2
+    },
+    {
+     "id": "oschatz",
+     "name": "Oschatz",
+     "lat": 51.311647,
+     "lon": 13.105729,
+     "cat": 2
+    },
+    {
+     "id": "riesa",
+     "name": "Riesa",
+     "lat": 51.309569,
+     "lon": 13.28734,
+     "cat": 3
+    },
+    {
+     "id": "priestewitz",
+     "name": "Priestewitz",
+     "lat": 51.250551,
+     "lon": 13.509179,
+     "cat": 2
+    },
+    {
+     "id": "niederau",
+     "name": "Niederau",
+     "lat": 51.176436,
+     "lon": 13.5604,
+     "cat": 2
+    },
+    {
+     "id": "coswig-b-dresden",
+     "name": "Coswig (b Dresden)",
+     "lat": 51.122671,
+     "lon": 13.57938,
+     "cat": 2
+    },
+    {
+     "id": "niederwartha",
+     "name": "Niederwartha",
+     "lat": 51.094258,
+     "lon": 13.606183,
+     "cat": 1
+    },
+    {
+     "id": "dresden-stetzsch",
+     "name": "Dresden-Stetzsch",
+     "lat": 51.080637,
+     "lon": 13.651509,
+     "cat": 1
+    },
+    {
+     "id": "dresden-cotta",
+     "name": "Dresden-Cotta",
+     "lat": 51.062181,
+     "lon": 13.683249,
+     "cat": 1
+    },
+    {
+     "id": "dresden-hbf",
+     "name": "Dresden Hbf",
+     "lat": 51.040713,
+     "lon": 13.732354,
+     "cat": 3
+    }
+   ]
+  },
+  {
+   "id": "berlin-hannover",
+   "name": "Berlin Hbf – Stendal – Wolfsburg – Hannover Hbf",
+   "country": "DE",
+   "electrification": "15 kV 16,7 Hz",
+   "minPlatform": 320,
+   "countries": [
+    "DE"
+   ],
+   "km": 255.5,
+   "stations": 29,
+   "tunnels": 3,
+   "bridges": 12,
+   "minElev": 25,
+   "maxElev": 89,
+   "from": "Berlin Hauptbahnhof",
+   "to": "Hannover Hauptbahnhof",
+   "narrow": false,
+   "protection": "PZB / LZB",
+   "sizeKB": 3079,
+   "tutorial": null,
+   "defaultTrain": "ice3",
+   "start": [
+    {
+     "id": "berlin-hauptbahnhof",
+     "name": "Berlin Hauptbahnhof",
+     "lat": 52.524753,
+     "lon": 13.36902,
+     "cat": 3
+    },
+    {
+     "id": "berlin-jungfernheide",
+     "name": "Berlin Jungfernheide",
+     "lat": 52.530332,
+     "lon": 13.299759,
+     "cat": 1
+    },
+    {
+     "id": "berlin-spandau",
+     "name": "Berlin-Spandau",
+     "lat": 52.534939,
+     "lon": 13.195658,
+     "cat": 2
+    },
+    {
+     "id": "dallgow-doberitz",
+     "name": "Dallgow-Döberitz",
+     "lat": 52.543715,
+     "lon": 13.059032,
+     "cat": 1
+    },
+    {
+     "id": "wustermark",
+     "name": "Wustermark",
+     "lat": 52.552115,
+     "lon": 12.938434,
+     "cat": 2
+    },
+    {
+     "id": "buschow",
+     "name": "Buschow",
+     "lat": 52.592173,
+     "lon": 12.629363,
+     "cat": 2
+    },
+    {
+     "id": "nennhausen",
+     "name": "Nennhausen",
+     "lat": 52.599884,
+     "lon": 12.502807,
+     "cat": 2
+    },
+    {
+     "id": "rathenow",
+     "name": "Rathenow",
+     "lat": 52.599702,
+     "lon": 12.35516,
+     "cat": 2
+    },
+    {
+     "id": "grosswudicke",
+     "name": "Großwudicke",
+     "lat": 52.590462,
+     "lon": 12.231042,
+     "cat": 2
+    },
+    {
+     "id": "schonhausen-elbe",
+     "name": "Schönhausen (Elbe)",
+     "lat": 52.590865,
+     "lon": 12.040643,
+     "cat": 2
+    },
+    {
+     "id": "stendal-hauptbahnhof",
+     "name": "Stendal Hauptbahnhof",
+     "lat": 52.594647,
+     "lon": 11.854967,
+     "cat": 3
+    },
+    {
+     "id": "moringen-altmark",
+     "name": "Möringen (Altmark)",
+     "lat": 52.581481,
+     "lon": 11.748077,
+     "cat": 1
+    },
+    {
+     "id": "vinzelberg",
+     "name": "Vinzelberg",
+     "lat": 52.568932,
+     "lon": 11.672183,
+     "cat": 2
+    },
+    {
+     "id": "uchtspringe",
+     "name": "Uchtspringe",
+     "lat": 52.543605,
+     "lon": 11.592239,
+     "cat": 2
+    },
+    {
+     "id": "javenitz",
+     "name": "Jävenitz",
+     "lat": 52.519417,
+     "lon": 11.49241,
+     "cat": 2
+    },
+    {
+     "id": "gardelegen",
+     "name": "Gardelegen",
+     "lat": 52.518283,
+     "lon": 11.404701,
+     "cat": 2
+    },
+    {
+     "id": "solpke",
+     "name": "Solpke",
+     "lat": 52.500206,
+     "lon": 11.294167,
+     "cat": 2
+    },
+    {
+     "id": "mieste",
+     "name": "Mieste",
+     "lat": 52.483745,
+     "lon": 11.204894,
+     "cat": 2
+    },
+    {
+     "id": "miesterhorst",
+     "name": "Miesterhorst",
+     "lat": 52.466039,
+     "lon": 11.120026,
+     "cat": 2
+    },
+    {
+     "id": "oebisfelde",
+     "name": "Oebisfelde",
+     "lat": 52.439614,
+     "lon": 10.983717,
+     "cat": 2
+    },
+    {
+     "id": "wolfsburg-hauptbahnhof",
+     "name": "Wolfsburg Hauptbahnhof",
+     "lat": 52.429251,
+     "lon": 10.787173,
+     "cat": 3
+    },
+    {
+     "id": "calberlah",
+     "name": "Calberlah",
+     "lat": 52.427531,
+     "lon": 10.62487,
+     "cat": 1
+    },
+    {
+     "id": "gifhorn",
+     "name": "Gifhorn",
+     "lat": 52.455958,
+     "lon": 10.54605,
+     "cat": 2
+    },
+    {
+     "id": "meinersen",
+     "name": "Meinersen",
+     "lat": 52.449297,
+     "lon": 10.321665,
+     "cat": 2
+    },
+    {
+     "id": "dedenhausen",
+     "name": "Dedenhausen",
+     "lat": 52.432219,
+     "lon": 10.238757,
+     "cat": 1
+    },
+    {
+     "id": "immensen-arpke",
+     "name": "Immensen-Arpke",
+     "lat": 52.391262,
+     "lon": 10.083716,
+     "cat": 2
+    },
+    {
+     "id": "lehrte",
+     "name": "Lehrte",
+     "lat": 52.376453,
+     "lon": 9.97408,
+     "cat": 2
+    },
+    {
+     "id": "hannover-anderten-misburg",
+     "name": "Hannover Anderten/Misburg",
+     "lat": 52.369089,
+     "lon": 9.860903,
+     "cat": 1
+    },
+    {
+     "id": "hannover-hauptbahnhof",
+     "name": "Hannover Hauptbahnhof",
+     "lat": 52.377121,
+     "lon": 9.741915,
+     "cat": 3
+    }
+   ]
+  },
+  {
+   "id": "hannover-osnabrueck",
+   "name": "Hannover Hbf – Osnabrück Hbf",
+   "country": "DE",
+   "electrification": "15 kV 16,7 Hz",
+   "minPlatform": 320,
+   "countries": [
+    "DE"
+   ],
+   "km": 134.8,
+   "stations": 21,
+   "tunnels": 2,
+   "bridges": 12,
+   "minElev": 41,
+   "maxElev": 83,
+   "from": "Hannover Hauptbahnhof",
+   "to": "Osnabrück Hauptbahnhof",
+   "narrow": false,
+   "protection": "PZB / LZB",
+   "sizeKB": 1681,
+   "tutorial": null,
+   "defaultTrain": "ice3",
+   "start": [
+    {
+     "id": "hannover-hauptbahnhof",
+     "name": "Hannover Hauptbahnhof",
+     "lat": 52.376601,
+     "lon": 9.741344,
+     "cat": 3
+    },
+    {
+     "id": "hannover-leinhausen",
+     "name": "Hannover-Leinhausen",
+     "lat": 52.396833,
+     "lon": 9.676596,
+     "cat": 1
+    },
+    {
+     "id": "seelze",
+     "name": "Seelze",
+     "lat": 52.391681,
+     "lon": 9.594439,
+     "cat": 2
+    },
+    {
+     "id": "dedensen-gummer",
+     "name": "Dedensen/Gümmer",
+     "lat": 52.407059,
+     "lon": 9.521206,
+     "cat": 1
+    },
+    {
+     "id": "wunstorf",
+     "name": "Wunstorf",
+     "lat": 52.42189,
+     "lon": 9.451337,
+     "cat": 2
+    },
+    {
+     "id": "haste",
+     "name": "Haste",
+     "lat": 52.37963,
+     "lon": 9.389099,
+     "cat": 2
+    },
+    {
+     "id": "lindhorst",
+     "name": "Lindhorst",
+     "lat": 52.354239,
+     "lon": 9.288541,
+     "cat": 2
+    },
+    {
+     "id": "stadthagen",
+     "name": "Stadthagen",
+     "lat": 52.332794,
+     "lon": 9.189287,
+     "cat": 2
+    },
+    {
+     "id": "kirchhorsten",
+     "name": "Kirchhorsten",
+     "lat": 52.307857,
+     "lon": 9.119753,
+     "cat": 2
+    },
+    {
+     "id": "buckeburg",
+     "name": "Bückeburg",
+     "lat": 52.267656,
+     "lon": 9.047449,
+     "cat": 2
+    },
+    {
+     "id": "minden-westf",
+     "name": "Minden (Westf)",
+     "lat": 52.290428,
+     "lon": 8.935027,
+     "cat": 2
+    },
+    {
+     "id": "porta-westfalica",
+     "name": "Porta Westfalica",
+     "lat": 52.243119,
+     "lon": 8.919908,
+     "cat": 1
+    },
+    {
+     "id": "bad-oeynhausen",
+     "name": "Bad Oeynhausen",
+     "lat": 52.205374,
+     "lon": 8.796491,
+     "cat": 1
+    },
+    {
+     "id": "lohne-westf",
+     "name": "Löhne (Westf)",
+     "lat": 52.196624,
+     "lon": 8.713891,
+     "cat": 2
+    },
+    {
+     "id": "kirchlengern",
+     "name": "Kirchlengern",
+     "lat": 52.196758,
+     "lon": 8.643937,
+     "cat": 2
+    },
+    {
+     "id": "bunde-westf",
+     "name": "Bünde (Westf)",
+     "lat": 52.202236,
+     "lon": 8.574425,
+     "cat": 2
+    },
+    {
+     "id": "bruchmuhlen",
+     "name": "Bruchmühlen",
+     "lat": 52.204485,
+     "lon": 8.448815,
+     "cat": 2
+    },
+    {
+     "id": "melle",
+     "name": "Melle",
+     "lat": 52.209451,
+     "lon": 8.342268,
+     "cat": 2
+    },
+    {
+     "id": "westerhausen",
+     "name": "Westerhausen",
+     "lat": 52.236183,
+     "lon": 8.279203,
+     "cat": 1
+    },
+    {
+     "id": "wissingen",
+     "name": "Wissingen",
+     "lat": 52.258628,
+     "lon": 8.203911,
+     "cat": 2
+    },
+    {
+     "id": "osnabruck-hauptbahnhof",
+     "name": "Osnabrück Hauptbahnhof",
+     "lat": 52.272816,
+     "lon": 8.06161,
+     "cat": 3
+    }
+   ]
+  },
+  {
+   "id": "osnabrueck-amersfoort",
+   "name": "Osnabrück Hbf – Bad Bentheim – Hengelo – Deventer – Amersfoort Centraal",
+   "country": "DE",
+   "electrification": "15 kV 16,7 Hz",
+   "minPlatform": 320,
+   "countries": [
+    "DE",
+    "NL"
+   ],
+   "km": 212.4,
+   "stations": 18,
+   "tunnels": 1,
+   "bridges": 6,
+   "minElev": -1,
+   "maxElev": 97,
+   "from": "Osnabrück Hauptbahnhof",
+   "to": "Amersfoort Centraal",
+   "narrow": false,
+   "protection": "PZB / LZB",
+   "sizeKB": 2568,
+   "tutorial": null,
+   "defaultTrain": "ice3",
+   "start": [
+    {
+     "id": "osnabruck-hauptbahnhof",
+     "name": "Osnabrück Hauptbahnhof",
+     "lat": 52.273101,
+     "lon": 8.061669,
+     "cat": 3
+    },
+    {
+     "id": "ibbenburen",
+     "name": "Ibbenbüren",
+     "lat": 52.276871,
+     "lon": 7.721527,
+     "cat": 2
+    },
+    {
+     "id": "ibbenburen-esch",
+     "name": "Ibbenbüren-Esch",
+     "lat": 52.299669,
+     "lon": 7.656318,
+     "cat": 2
+    },
+    {
+     "id": "horstel",
+     "name": "Hörstel",
+     "lat": 52.295637,
+     "lon": 7.591723,
+     "cat": 1
+    },
+    {
+     "id": "rheine",
+     "name": "Rheine",
+     "lat": 52.276326,
+     "lon": 7.434483,
+     "cat": 2
+    },
+    {
+     "id": "salzbergen",
+     "name": "Salzbergen",
+     "lat": 52.322901,
+     "lon": 7.350953,
+     "cat": 2
+    },
+    {
+     "id": "schuttorf",
+     "name": "Schüttorf",
+     "lat": 52.317042,
+     "lon": 7.222339,
+     "cat": 2
+    },
+    {
+     "id": "bad-bentheim",
+     "name": "Bad Bentheim",
+     "lat": 52.310009,
+     "lon": 7.158183,
+     "cat": 3
+    },
+    {
+     "id": "oldenzaal",
+     "name": "Oldenzaal",
+     "lat": 52.306265,
+     "lon": 6.934118,
+     "cat": 2
+    },
+    {
+     "id": "hengelo",
+     "name": "Hengelo",
+     "lat": 52.261866,
+     "lon": 6.794849,
+     "cat": 3
+    },
+    {
+     "id": "borne",
+     "name": "Borne",
+     "lat": 52.298643,
+     "lon": 6.748538,
+     "cat": 2
+    },
+    {
+     "id": "almelo-de-riet",
+     "name": "Almelo de Riet",
+     "lat": 52.342135,
+     "lon": 6.666649,
+     "cat": 2
+    },
+    {
+     "id": "wierden",
+     "name": "Wierden",
+     "lat": 52.361454,
+     "lon": 6.592024,
+     "cat": 2
+    },
+    {
+     "id": "rijssen",
+     "name": "Rijssen",
+     "lat": 52.311843,
+     "lon": 6.519284,
+     "cat": 2
+    },
+    {
+     "id": "deventer",
+     "name": "Deventer",
+     "lat": 52.257463,
+     "lon": 6.161145,
+     "cat": 3
+    },
+    {
+     "id": "twello",
+     "name": "Twello",
+     "lat": 52.238345,
+     "lon": 6.100674,
+     "cat": 2
+    },
+    {
+     "id": "apeldoorn",
+     "name": "Apeldoorn",
+     "lat": 52.209099,
+     "lon": 5.969654,
+     "cat": 2
+    },
+    {
+     "id": "amersfoort-centraal",
+     "name": "Amersfoort Centraal",
+     "lat": 52.153517,
+     "lon": 5.374273,
+     "cat": 3
+    }
+   ]
+  },
+  {
+   "id": "ulm-muenchen",
+   "name": "Ulm Hbf – Augsburg Hbf – München Hbf",
+   "country": "DE",
+   "electrification": "15 kV 16,7 Hz",
+   "minPlatform": 320,
+   "countries": [
+    "DE"
+   ],
+   "km": 143.6,
+   "stations": 26,
+   "tunnels": 1,
+   "bridges": 11,
+   "minElev": 436,
+   "maxElev": 547,
+   "from": "Ulm Hauptbahnhof",
+   "to": "München Hauptbahnhof",
+   "narrow": false,
+   "protection": "PZB / LZB",
+   "sizeKB": 1821,
+   "tutorial": null,
+   "defaultTrain": "ice3",
+   "start": [
+    {
+     "id": "ulm-hauptbahnhof",
+     "name": "Ulm Hauptbahnhof",
+     "lat": 48.399348,
+     "lon": 9.982636,
+     "cat": 3
+    },
+    {
+     "id": "nersingen",
+     "name": "Nersingen",
+     "lat": 48.430047,
+     "lon": 10.117848,
+     "cat": 2
+    },
+    {
+     "id": "leipheim",
+     "name": "Leipheim",
+     "lat": 48.450455,
+     "lon": 10.216007,
+     "cat": 1
+    },
+    {
+     "id": "gunzburg",
+     "name": "Günzburg",
+     "lat": 48.460398,
+     "lon": 10.278781,
+     "cat": 2
+    },
+    {
+     "id": "offingen",
+     "name": "Offingen",
+     "lat": 48.48179,
+     "lon": 10.376111,
+     "cat": 2
+    },
+    {
+     "id": "mindelaltheim",
+     "name": "Mindelaltheim",
+     "lat": 48.456202,
+     "lon": 10.40774,
+     "cat": 1
+    },
+    {
+     "id": "burgau-schwab",
+     "name": "Burgau (Schwab)",
+     "lat": 48.42507,
+     "lon": 10.426859,
+     "cat": 2
+    },
+    {
+     "id": "jettingen",
+     "name": "Jettingen",
+     "lat": 48.398931,
+     "lon": 10.445991,
+     "cat": 2
+    },
+    {
+     "id": "freihalden",
+     "name": "Freihalden",
+     "lat": 48.384422,
+     "lon": 10.502611,
+     "cat": 1
+    },
+    {
+     "id": "dinkelscherben",
+     "name": "Dinkelscherben",
+     "lat": 48.3422,
+     "lon": 10.588076,
+     "cat": 2
+    },
+    {
+     "id": "kutzenhausen",
+     "name": "Kutzenhausen",
+     "lat": 48.334722,
+     "lon": 10.697404,
+     "cat": 1
+    },
+    {
+     "id": "westheim-schwab",
+     "name": "Westheim (Schwab)",
+     "lat": 48.386063,
+     "lon": 10.818527,
+     "cat": 2
+    },
+    {
+     "id": "augsburg-hauptbahnhof",
+     "name": "Augsburg Hauptbahnhof",
+     "lat": 48.36551,
+     "lon": 10.885589,
+     "cat": 3
+    },
+    {
+     "id": "augsburg-hochzoll",
+     "name": "Augsburg-Hochzoll",
+     "lat": 48.35275,
+     "lon": 10.943467,
+     "cat": 1
+    },
+    {
+     "id": "kissing",
+     "name": "Kissing",
+     "lat": 48.300725,
+     "lon": 10.959783,
+     "cat": 2
+    },
+    {
+     "id": "mering-sankt-afra",
+     "name": "Mering-Sankt Afra",
+     "lat": 48.274938,
+     "lon": 10.970739,
+     "cat": 1
+    },
+    {
+     "id": "althegnenberg",
+     "name": "Althegnenberg",
+     "lat": 48.236927,
+     "lon": 11.061797,
+     "cat": 1
+    },
+    {
+     "id": "haspelmoor",
+     "name": "Haspelmoor",
+     "lat": 48.223402,
+     "lon": 11.098418,
+     "cat": 1
+    },
+    {
+     "id": "mammendorf",
+     "name": "Mammendorf",
+     "lat": 48.217094,
+     "lon": 11.176204,
+     "cat": 2
+    },
+    {
+     "id": "maisach",
+     "name": "Maisach",
+     "lat": 48.214406,
+     "lon": 11.255643,
+     "cat": 2
+    },
+    {
+     "id": "gernlinden",
+     "name": "Gernlinden",
+     "lat": 48.212961,
+     "lon": 11.300615,
+     "cat": 1
+    },
+    {
+     "id": "grobenzell",
+     "name": "Gröbenzell",
+     "lat": 48.195494,
+     "lon": 11.373334,
+     "cat": 2
+    },
+    {
+     "id": "lochhausen",
+     "name": "Lochhausen",
+     "lat": 48.176099,
+     "lon": 11.40889,
+     "cat": 2
+    },
+    {
+     "id": "munchen-pasing",
+     "name": "München-Pasing",
+     "lat": 48.150275,
+     "lon": 11.46188,
+     "cat": 2
+    },
+    {
+     "id": "laim",
+     "name": "Laim",
+     "lat": 48.144084,
+     "lon": 11.502846,
+     "cat": 2
+    },
+    {
+     "id": "munchen-hauptbahnhof",
+     "name": "München Hauptbahnhof",
+     "lat": 48.141007,
+     "lon": 11.556955,
+     "cat": 3
+    }
+   ]
+  },
+  {
+   "id": "hamburg-bremen",
+   "name": "Hamburg Hbf – Bremen Hbf",
+   "country": "DE",
+   "electrification": "15 kV 16,7 Hz",
+   "minPlatform": 320,
+   "countries": [
+    "DE"
+   ],
+   "km": 114.3,
+   "stations": 15,
+   "tunnels": 0,
+   "bridges": 13,
+   "minElev": -1,
+   "maxElev": 75,
+   "from": "Hamburg Hauptbahnhof",
+   "to": "Bremen Hauptbahnhof",
+   "narrow": false,
+   "protection": "PZB / LZB",
+   "sizeKB": 1468,
+   "tutorial": null,
+   "defaultTrain": "ice3",
+   "start": [
+    {
+     "id": "hamburg-hauptbahnhof",
+     "name": "Hamburg Hauptbahnhof",
+     "lat": 53.55307,
+     "lon": 10.005807,
+     "cat": 3
+    },
+    {
+     "id": "hamburg-harburg",
+     "name": "Hamburg-Harburg",
+     "lat": 53.455887,
+     "lon": 9.992407,
+     "cat": 2
+    },
+    {
+     "id": "hittfeld",
+     "name": "Hittfeld",
+     "lat": 53.403556,
+     "lon": 9.974288,
+     "cat": 2
+    },
+    {
+     "id": "klecken",
+     "name": "Klecken",
+     "lat": 53.366253,
+     "lon": 9.928918,
+     "cat": 1
+    },
+    {
+     "id": "buchholz-nordheide",
+     "name": "Buchholz (Nordheide)",
+     "lat": 53.324686,
+     "lon": 9.874826,
+     "cat": 2
+    },
+    {
+     "id": "sprotze",
+     "name": "Sprötze",
+     "lat": 53.309166,
+     "lon": 9.811537,
+     "cat": 1
+    },
+    {
+     "id": "tostedt",
+     "name": "Tostedt",
+     "lat": 53.271714,
+     "lon": 9.731232,
+     "cat": 2
+    },
+    {
+     "id": "lauenbruck",
+     "name": "Lauenbrück",
+     "lat": 53.197164,
+     "lon": 9.564066,
+     "cat": 2
+    },
+    {
+     "id": "scheessel",
+     "name": "Scheeßel",
+     "lat": 53.165781,
+     "lon": 9.496807,
+     "cat": 2
+    },
+    {
+     "id": "rotenburg-wumme",
+     "name": "Rotenburg (Wümme)",
+     "lat": 53.112736,
+     "lon": 9.390761,
+     "cat": 2
+    },
+    {
+     "id": "sottrum",
+     "name": "Sottrum",
+     "lat": 53.101332,
+     "lon": 9.250082,
+     "cat": 2
+    },
+    {
+     "id": "ottersberg",
+     "name": "Ottersberg",
+     "lat": 53.096934,
+     "lon": 9.133663,
+     "cat": 2
+    },
+    {
+     "id": "sagehorn-hp",
+     "name": "Sagehorn Hp",
+     "lat": 53.082549,
+     "lon": 9.009869,
+     "cat": 1
+    },
+    {
+     "id": "bremen-oberneuland",
+     "name": "Bremen-Oberneuland",
+     "lat": 53.086921,
+     "lon": 8.939076,
+     "cat": 2
+    },
+    {
+     "id": "bremen-hauptbahnhof",
+     "name": "Bremen Hauptbahnhof",
+     "lat": 53.083667,
+     "lon": 8.814207,
+     "cat": 3
+    }
+   ]
+  },
+  {
+   "id": "saarbruecken-mannheim",
+   "name": "Saarbrücken Hbf – Kaiserslautern – Mannheim Hbf",
+   "country": "DE",
+   "electrification": "15 kV 16,7 Hz",
+   "minPlatform": 320,
+   "countries": [
+    "DE"
+   ],
+   "km": 129.8,
+   "stations": 22,
+   "tunnels": 3,
+   "bridges": 10,
+   "minElev": 90,
+   "maxElev": 301,
+   "from": "Saarbrücken Hauptbahnhof",
+   "to": "Mannheim Hauptbahnhof",
+   "narrow": false,
+   "protection": "PZB / LZB",
+   "sizeKB": 1626,
+   "tutorial": null,
+   "defaultTrain": "ice3",
+   "start": [
+    {
+     "id": "saarbrucken-hauptbahnhof",
+     "name": "Saarbrücken Hauptbahnhof",
+     "lat": 49.241034,
+     "lon": 6.990815,
+     "cat": 3
+    },
+    {
+     "id": "saarbrucken-schafbrucke",
+     "name": "Saarbrücken-Schafbrücke",
+     "lat": 49.227971,
+     "lon": 7.049315,
+     "cat": 1
+    },
+    {
+     "id": "rentrisch",
+     "name": "Rentrisch",
+     "lat": 49.259479,
+     "lon": 7.078653,
+     "cat": 1
+    },
+    {
+     "id": "st-ingbert",
+     "name": "St. Ingbert",
+     "lat": 49.274619,
+     "lon": 7.110677,
+     "cat": 2
+    },
+    {
+     "id": "rohrbach-saar",
+     "name": "Rohrbach (Saar)",
+     "lat": 49.276619,
+     "lon": 7.157744,
+     "cat": 2
+    },
+    {
+     "id": "kirkel",
+     "name": "Kirkel",
+     "lat": 49.286071,
+     "lon": 7.225798,
+     "cat": 1
+    },
+    {
+     "id": "limbach-b-homburg-saar",
+     "name": "Limbach (b Homburg,Saar)",
+     "lat": 49.312526,
+     "lon": 7.280073,
+     "cat": 1
+    },
+    {
+     "id": "homburg-saar-hauptbahnhof",
+     "name": "Homburg (Saar) Hauptbahnhof",
+     "lat": 49.327712,
+     "lon": 7.33663,
+     "cat": 2
+    },
+    {
+     "id": "bruchmuhlbach-miesau",
+     "name": "Bruchmühlbach-Miesau",
+     "lat": 49.385348,
+     "lon": 7.44445,
+     "cat": 1
+    },
+    {
+     "id": "landstuhl",
+     "name": "Landstuhl",
+     "lat": 49.416277,
+     "lon": 7.566499,
+     "cat": 2
+    },
+    {
+     "id": "kindsbach",
+     "name": "Kindsbach",
+     "lat": 49.419562,
+     "lon": 7.61383,
+     "cat": 2
+    },
+    {
+     "id": "einsiedlerhof",
+     "name": "Einsiedlerhof",
+     "lat": 49.430944,
+     "lon": 7.662079,
+     "cat": 2
+    },
+    {
+     "id": "vogelweh",
+     "name": "Vogelweh",
+     "lat": 49.438544,
+     "lon": 7.706038,
+     "cat": 1
+    },
+    {
+     "id": "kaiserslautern-hauptbahnhof",
+     "name": "Kaiserslautern Hauptbahnhof",
+     "lat": 49.436089,
+     "lon": 7.769015,
+     "cat": 3
+    },
+    {
+     "id": "hochspeyer",
+     "name": "Hochspeyer",
+     "lat": 49.444013,
+     "lon": 7.903281,
+     "cat": 2
+    },
+    {
+     "id": "frankenstein-pfalz",
+     "name": "Frankenstein (Pfalz)",
+     "lat": 49.438939,
+     "lon": 7.97029,
+     "cat": 1
+    },
+    {
+     "id": "weidenthal",
+     "name": "Weidenthal",
+     "lat": 49.417617,
+     "lon": 7.994536,
+     "cat": 2
+    },
+    {
+     "id": "neidenfels",
+     "name": "Neidenfels",
+     "lat": 49.386444,
+     "lon": 8.045231,
+     "cat": 1
+    },
+    {
+     "id": "neustadt-weinstrasse-hauptbahnhof",
+     "name": "Neustadt (Weinstraße) Hauptbahnhof",
+     "lat": 49.349731,
+     "lon": 8.140349,
+     "cat": 2
+    },
+    {
+     "id": "hassloch-pfalz",
+     "name": "Haßloch (Pfalz)",
+     "lat": 49.371923,
+     "lon": 8.252522,
+     "cat": 2
+    },
+    {
+     "id": "ludwigshafen-rheingonheim",
+     "name": "Ludwigshafen-Rheingönheim",
+     "lat": 49.447091,
+     "lon": 8.40922,
+     "cat": 2
+    },
+    {
+     "id": "mannheim-hauptbahnhof",
+     "name": "Mannheim Hauptbahnhof",
+     "lat": 49.47924,
+     "lon": 8.46953,
+     "cat": 3
+    }
+   ]
+  },
+  {
+   "id": "utrecht-eindhoven",
+   "name": "Utrecht Centraal – 's-Hertogenbosch – Eindhoven Centraal",
+   "country": "NL",
+   "electrification": "1,5 kV DC",
+   "minPlatform": 320,
+   "countries": [
+    "NL"
+   ],
+   "km": 81.8,
+   "stations": 13,
+   "tunnels": 2,
+   "bridges": 1,
+   "minElev": -1,
+   "maxElev": 26,
+   "from": "Utrecht Centraal",
+   "to": "Eindhoven Centraal",
+   "narrow": false,
+   "protection": "ATB-EG",
+   "sizeKB": 1104,
+   "tutorial": null,
+   "defaultTrain": "ns_virm",
+   "start": [
+    {
+     "id": "utrecht-centraal",
+     "name": "Utrecht Centraal",
+     "lat": 52.089579,
+     "lon": 5.110439,
+     "cat": 3
+    },
+    {
+     "id": "utrecht-lunetten",
+     "name": "Utrecht Lunetten",
+     "lat": 52.066467,
+     "lon": 5.143399,
+     "cat": 2
+    },
+    {
+     "id": "houten",
+     "name": "Houten",
+     "lat": 52.034001,
+     "lon": 5.168224,
+     "cat": 2
+    },
+    {
+     "id": "houten-castellum",
+     "name": "Houten Castellum",
+     "lat": 52.016928,
+     "lon": 5.179526,
+     "cat": 2
+    },
+    {
+     "id": "culemborg",
+     "name": "Culemborg",
+     "lat": 51.946952,
+     "lon": 5.226625,
+     "cat": 2
+    },
+    {
+     "id": "geldermalsen",
+     "name": "Geldermalsen",
+     "lat": 51.882584,
+     "lon": 5.271294,
+     "cat": 2
+    },
+    {
+     "id": "zaltbommel",
+     "name": "Zaltbommel",
+     "lat": 51.807823,
+     "lon": 5.263414,
+     "cat": 2
+    },
+    {
+     "id": "s-hertogenbosch",
+     "name": "'s-Hertogenbosch",
+     "lat": 51.690564,
+     "lon": 5.293463,
+     "cat": 3
+    },
+    {
+     "id": "vught",
+     "name": "Vught",
+     "lat": 51.649907,
+     "lon": 5.292752,
+     "cat": 2
+    },
+    {
+     "id": "boxtel",
+     "name": "Boxtel",
+     "lat": 51.58464,
+     "lon": 5.319281,
+     "cat": 2
+    },
+    {
+     "id": "best",
+     "name": "Best",
+     "lat": 51.509782,
+     "lon": 5.389361,
+     "cat": 2
+    },
+    {
+     "id": "eindhoven-strijp-s",
+     "name": "Eindhoven Strijp-S",
+     "lat": 51.450387,
+     "lon": 5.457028,
+     "cat": 2
+    },
+    {
+     "id": "eindhoven-centraal",
+     "name": "Eindhoven Centraal",
+     "lat": 51.443022,
+     "lon": 5.479414,
+     "cat": 3
+    }
+   ]
+  },
+  {
+   "id": "brussel-lille",
+   "name": "Brussel-Zuid – LGV 1 – Lille-Europe",
+   "country": "BE",
+   "electrification": "25 kV 50 Hz",
+   "minPlatform": 320,
+   "countries": [
+    "BE",
+    "FR"
+   ],
+   "km": 106.1,
+   "stations": 4,
+   "tunnels": 3,
+   "bridges": 10,
+   "minElev": 18,
+   "maxElev": 76,
+   "from": "Brussel-Zuid",
+   "to": "Lille-Europe",
+   "narrow": false,
+   "protection": "TBL2 / TVM 430",
+   "sizeKB": 1366,
+   "tutorial": null,
+   "defaultTrain": "eurostar",
+   "start": [
+    {
+     "id": "brussel-zuid",
+     "name": "Brussel-Zuid",
+     "lat": 50.835565,
+     "lon": 4.33634,
+     "cat": 3
+    },
+    {
+     "id": "ruisbroek",
+     "name": "Ruisbroek",
+     "lat": 50.79112,
+     "lon": 4.294822,
+     "cat": 2
+    },
+    {
+     "id": "buizingen",
+     "name": "Buizingen",
+     "lat": 50.751265,
+     "lon": 4.258501,
+     "cat": 1
+    },
+    {
+     "id": "lille-europe",
+     "name": "Lille-Europe",
+     "lat": 50.639004,
+     "lon": 3.075791,
+     "cat": 3
+    }
+   ]
+  },
+  {
+   "id": "paris-lyon",
+   "name": "Paris Gare de Lyon – LGV Sud-Est – Lyon Part-Dieu",
+   "country": "FR",
+   "electrification": "25 kV 50 Hz",
+   "minPlatform": 320,
+   "countries": [
+    "FR"
+   ],
+   "km": 425.1,
+   "stations": 9,
+   "tunnels": 5,
+   "bridges": 17,
+   "minElev": 33,
+   "maxElev": 486,
+   "from": "Gare de Lyon",
+   "to": "Lyon Part-Dieu",
+   "narrow": false,
+   "protection": "TVM 430 / KVB",
+   "sizeKB": 5995,
+   "tutorial": null,
+   "defaultTrain": "tgv_duplex",
+   "start": [
+    {
+     "id": "gare-de-lyon",
+     "name": "Gare de Lyon",
+     "lat": 48.8444,
+     "lon": 2.374137,
+     "cat": 3
+    },
+    {
+     "id": "maisons-alfort-alfortville",
+     "name": "Maisons-Alfort - Alfortville",
+     "lat": 48.80227,
+     "lon": 2.426333,
+     "cat": 2
+    },
+    {
+     "id": "villeneuve-saint-georges",
+     "name": "Villeneuve-Saint-Georges",
+     "lat": 48.730033,
+     "lon": 2.446524,
+     "cat": 2
+    },
+    {
+     "id": "brunoy",
+     "name": "Brunoy",
+     "lat": 48.69933,
+     "lon": 2.506725,
+     "cat": 2
+    },
+    {
+     "id": "lieusaint-moissy",
+     "name": "Lieusaint - Moissy",
+     "lat": 48.628335,
+     "lon": 2.569888,
+     "cat": 2
+    },
+    {
+     "id": "le-creusot-tgv-montceau-montchanin",
+     "name": "Le Creusot TGV (Montceau - Montchanin)",
+     "lat": 46.765282,
+     "lon": 4.499931,
+     "cat": 2
+    },
+    {
+     "id": "macon-loche-tgv",
+     "name": "Mâcon-Loché-TGV",
+     "lat": 46.282805,
+     "lon": 4.778363,
+     "cat": 2
+    },
+    {
+     "id": "sathonay-rillieux",
+     "name": "Sathonay-Rillieux",
+     "lat": 45.820119,
+     "lon": 4.875568,
+     "cat": 2
+    },
+    {
+     "id": "lyon-part-dieu",
+     "name": "Lyon Part-Dieu",
+     "lat": 45.760588,
+     "lon": 4.86016,
+     "cat": 3
+    }
+   ]
+  },
+  {
+   "id": "basel-zuerich",
+   "name": "Basel SBB – Zürich HB",
+   "country": "CH",
+   "electrification": "15 kV 16,7 Hz",
+   "minPlatform": 320,
+   "countries": [
+    "CH"
+   ],
+   "km": 88.1,
+   "stations": 18,
+   "tunnels": 4,
+   "bridges": 9,
+   "minElev": 263,
+   "maxElev": 476,
+   "from": "Basel SBB",
+   "to": "Zürich Hauptbahnhof",
+   "narrow": false,
+   "protection": "ZUB / ETCS",
+   "sizeKB": 1116,
+   "tutorial": null,
+   "defaultTrain": "sbb_re460",
+   "start": [
+    {
+     "id": "basel-sbb",
+     "name": "Basel SBB",
+     "lat": 47.546842,
+     "lon": 7.589018,
+     "cat": 3
+    },
+    {
+     "id": "muttenz",
+     "name": "Muttenz",
+     "lat": 47.533858,
+     "lon": 7.647999,
+     "cat": 2
+    },
+    {
+     "id": "pratteln",
+     "name": "Pratteln",
+     "lat": 47.522886,
+     "lon": 7.690773,
+     "cat": 2
+    },
+    {
+     "id": "kaiseraugst",
+     "name": "Kaiseraugst",
+     "lat": 47.538632,
+     "lon": 7.724112,
+     "cat": 2
+    },
+    {
+     "id": "rheinfelden",
+     "name": "Rheinfelden",
+     "lat": 47.551142,
+     "lon": 7.792362,
+     "cat": 2
+    },
+    {
+     "id": "mohlin",
+     "name": "Möhlin",
+     "lat": 47.561898,
+     "lon": 7.833238,
+     "cat": 2
+    },
+    {
+     "id": "mumpf",
+     "name": "Mumpf",
+     "lat": 47.547515,
+     "lon": 7.909678,
+     "cat": 2
+    },
+    {
+     "id": "stein-sackingen",
+     "name": "Stein-Säckingen",
+     "lat": 47.54135,
+     "lon": 7.948666,
+     "cat": 2
+    },
+    {
+     "id": "eiken",
+     "name": "Eiken",
+     "lat": 47.533099,
+     "lon": 7.98984,
+     "cat": 2
+    },
+    {
+     "id": "frick",
+     "name": "Frick",
+     "lat": 47.507331,
+     "lon": 8.012888,
+     "cat": 2
+    },
+    {
+     "id": "brugg",
+     "name": "Brugg",
+     "lat": 47.480677,
+     "lon": 8.209388,
+     "cat": 2
+    },
+    {
+     "id": "turgi",
+     "name": "Turgi",
+     "lat": 47.491951,
+     "lon": 8.252654,
+     "cat": 2
+    },
+    {
+     "id": "baden",
+     "name": "Baden",
+     "lat": 47.476489,
+     "lon": 8.307283,
+     "cat": 2
+    },
+    {
+     "id": "neuenhof",
+     "name": "Neuenhof",
+     "lat": 47.450739,
+     "lon": 8.331201,
+     "cat": 2
+    },
+    {
+     "id": "dietikon",
+     "name": "Dietikon",
+     "lat": 47.405822,
+     "lon": 8.405263,
+     "cat": 2
+    },
+    {
+     "id": "schlieren",
+     "name": "Schlieren",
+     "lat": 47.399231,
+     "lon": 8.44734,
+     "cat": 2
+    },
+    {
+     "id": "zurich-altstetten",
+     "name": "Zürich Altstetten",
+     "lat": 47.391432,
+     "lon": 8.489525,
+     "cat": 2
+    },
+    {
+     "id": "zurich-hauptbahnhof",
+     "name": "Zürich Hauptbahnhof",
+     "lat": 47.377805,
+     "lon": 8.539137,
+     "cat": 3
+    }
+   ]
+  },
+  {
+   "id": "salzburg-wien",
+   "name": "Salzburg Hbf – Linz Hbf – St. Pölten Hbf – Wien Hbf",
+   "country": "AT",
+   "electrification": "15 kV 16,7 Hz",
+   "minPlatform": 320,
+   "countries": [
+    "AT"
+   ],
+   "km": 310.7,
+   "stations": 40,
+   "tunnels": 20,
+   "bridges": 25,
+   "minElev": 180,
+   "maxElev": 605,
+   "from": "Salzburg Hauptbahnhof",
+   "to": "Wien Hauptbahnhof",
+   "narrow": false,
+   "protection": "PZB / ETCS",
+   "sizeKB": 3811,
+   "tutorial": null,
+   "defaultTrain": "obb_railjet",
+   "start": [
+    {
+     "id": "salzburg-hauptbahnhof",
+     "name": "Salzburg Hauptbahnhof",
+     "lat": 47.812802,
+     "lon": 13.046439,
+     "cat": 3
+    },
+    {
+     "id": "hallwang-elixhausen",
+     "name": "Hallwang-Elixhausen",
+     "lat": 47.857927,
+     "lon": 13.091797,
+     "cat": 2
+    },
+    {
+     "id": "seekirchen-stadt",
+     "name": "Seekirchen Stadt",
+     "lat": 47.891198,
+     "lon": 13.120095,
+     "cat": 1
+    },
+    {
+     "id": "wallersee",
+     "name": "Wallersee",
+     "lat": 47.919252,
+     "lon": 13.159312,
+     "cat": 1
+    },
+    {
+     "id": "neumarkt-am-wallersee",
+     "name": "Neumarkt am Wallersee",
+     "lat": 47.955772,
+     "lon": 13.225922,
+     "cat": 2
+    },
+    {
+     "id": "oberhofen-zell-am-moos",
+     "name": "Oberhofen-Zell am Moos",
+     "lat": 47.959054,
+     "lon": 13.301927,
+     "cat": 1
+    },
+    {
+     "id": "pondorf",
+     "name": "Pöndorf",
+     "lat": 47.986604,
+     "lon": 13.355904,
+     "cat": 1
+    },
+    {
+     "id": "frankenmarkt",
+     "name": "Frankenmarkt",
+     "lat": 47.982902,
+     "lon": 13.431966,
+     "cat": 2
+    },
+    {
+     "id": "vocklamarkt",
+     "name": "Vöcklamarkt",
+     "lat": 47.99799,
+     "lon": 13.489461,
+     "cat": 2
+    },
+    {
+     "id": "redl-zipf",
+     "name": "Redl-Zipf",
+     "lat": 48.026218,
+     "lon": 13.515035,
+     "cat": 2
+    },
+    {
+     "id": "timelkam-energie-ag",
+     "name": "Timelkam Energie-AG",
+     "lat": 48.00898,
+     "lon": 13.590809,
+     "cat": 1
+    },
+    {
+     "id": "vocklabruck",
+     "name": "Vöcklabruck",
+     "lat": 48.010067,
+     "lon": 13.663727,
+     "cat": 2
+    },
+    {
+     "id": "attnang-puchheim",
+     "name": "Attnang-Puchheim",
+     "lat": 48.012636,
+     "lon": 13.72067,
+     "cat": 2
+    },
+    {
+     "id": "schwanenstadt",
+     "name": "Schwanenstadt",
+     "lat": 48.053485,
+     "lon": 13.767164,
+     "cat": 2
+    },
+    {
+     "id": "neukirchen-bei-lambach",
+     "name": "Neukirchen bei Lambach",
+     "lat": 48.095116,
+     "lon": 13.832327,
+     "cat": 1
+    },
+    {
+     "id": "gunskirchen",
+     "name": "Gunskirchen",
+     "lat": 48.132681,
+     "lon": 13.946111,
+     "cat": 2
+    },
+    {
+     "id": "wels-hauptbahnhof",
+     "name": "Wels Hauptbahnhof",
+     "lat": 48.165841,
+     "lon": 14.026533,
+     "cat": 2
+    },
+    {
+     "id": "marchtrenk",
+     "name": "Marchtrenk",
+     "lat": 48.201302,
+     "lon": 14.09998,
+     "cat": 2
+    },
+    {
+     "id": "horsching",
+     "name": "Hörsching",
+     "lat": 48.245549,
+     "lon": 14.186021,
+     "cat": 2
+    },
+    {
+     "id": "linz-hauptbahnhof",
+     "name": "Linz Hauptbahnhof",
+     "lat": 48.290429,
+     "lon": 14.291494,
+     "cat": 3
+    },
+    {
+     "id": "linz-ebelsberg",
+     "name": "Linz Ebelsberg",
+     "lat": 48.252005,
+     "lon": 14.347204,
+     "cat": 1
+    },
+    {
+     "id": "asten-fisching",
+     "name": "Asten-Fisching",
+     "lat": 48.227286,
+     "lon": 14.427725,
+     "cat": 1
+    },
+    {
+     "id": "ennsdorf",
+     "name": "Ennsdorf",
+     "lat": 48.216487,
+     "lon": 14.496166,
+     "cat": 1
+    },
+    {
+     "id": "st-valentin",
+     "name": "St. Valentin",
+     "lat": 48.178698,
+     "lon": 14.521231,
+     "cat": 2
+    },
+    {
+     "id": "st-johann-weistrach",
+     "name": "St. Johann-Weistrach",
+     "lat": 48.075359,
+     "lon": 14.613067,
+     "cat": 1
+    },
+    {
+     "id": "krenstetten-biberbach",
+     "name": "Krenstetten-Biberbach",
+     "lat": 48.055098,
+     "lon": 14.69849,
+     "cat": 1
+    },
+    {
+     "id": "aschbach",
+     "name": "Aschbach",
+     "lat": 48.069718,
+     "lon": 14.756071,
+     "cat": 1
+    },
+    {
+     "id": "amstetten",
+     "name": "Amstetten",
+     "lat": 48.121519,
+     "lon": 14.878592,
+     "cat": 2
+    },
+    {
+     "id": "blindenmarkt",
+     "name": "Blindenmarkt",
+     "lat": 48.125174,
+     "lon": 14.979911,
+     "cat": 2
+    },
+    {
+     "id": "neumarkt-an-der-ybbs-karlsbach",
+     "name": "Neumarkt an der Ybbs-Karlsbach",
+     "lat": 48.14198,
+     "lon": 15.05054,
+     "cat": 1
+    },
+    {
+     "id": "ybbs-an-der-donau",
+     "name": "Ybbs an der Donau",
+     "lat": 48.15885,
+     "lon": 15.099765,
+     "cat": 2
+    },
+    {
+     "id": "pochlarn",
+     "name": "Pöchlarn",
+     "lat": 48.207992,
+     "lon": 15.216368,
+     "cat": 2
+    },
+    {
+     "id": "gross-sierning",
+     "name": "Groß Sierning",
+     "lat": 48.187995,
+     "lon": 15.458243,
+     "cat": 1
+    },
+    {
+     "id": "prinzersdorf",
+     "name": "Prinzersdorf",
+     "lat": 48.203059,
+     "lon": 15.526138,
+     "cat": 2
+    },
+    {
+     "id": "st-polten-hauptbahnhof",
+     "name": "St. Pölten Hauptbahnhof",
+     "lat": 48.208545,
+     "lon": 15.624751,
+     "cat": 3
+    },
+    {
+     "id": "michelhausen",
+     "name": "Michelhausen",
+     "lat": 48.296361,
+     "lon": 15.933984,
+     "cat": 1
+    },
+    {
+     "id": "tullnerfeld",
+     "name": "Tullnerfeld",
+     "lat": 48.295162,
+     "lon": 15.996531,
+     "cat": 2
+    },
+    {
+     "id": "wien-hadersdorf",
+     "name": "Wien Hadersdorf",
+     "lat": 48.210581,
+     "lon": 16.222858,
+     "cat": 1
+    },
+    {
+     "id": "wien-speising",
+     "name": "Wien Speising",
+     "lat": 48.173878,
+     "lon": 16.283935,
+     "cat": 1
+    },
+    {
+     "id": "wien-hauptbahnhof",
+     "name": "Wien Hauptbahnhof",
+     "lat": 48.184645,
+     "lon": 16.377842,
+     "cat": 3
+    }
+   ]
   }
  ]
 }

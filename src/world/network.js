@@ -49,11 +49,11 @@ export class RailNetwork {
     return [...best.values()].sort((x, y) => x.d - y.d).slice(0, 24);
   }
   // randgebaseerde Dijkstra met meerdere starten en doelen. from/to: {edge, pi} of lijsten daarvan; dirs: toegestane vertrekrichtingen (+1 = richting b)
-  route(from, to, { classes = null, startDirs = [1, -1], maxTurnDeg = 65, maxCost = 3e6 } = {}) {
+  route(from, to, { classes = null, startDirs = [1, -1], maxTurnDeg = 65, maxCost = 3e6, exclude = null } = {}) {
     const cosMax = Math.cos(maxTurnDeg / R2D);
     const posLen = (e, pi) => { let s = 0; for (let i = 0; i < pi; i++) s += llDist(e.g[i], e.g[i + 1]); return s; };
     const froms = Array.isArray(from) ? from : [from], tos = Array.isArray(to) ? to : [to];
-    const ok = (e) => !classes || classes.includes(e.c);
+    const ok = (e) => (!classes || classes.includes(e.c)) && !(exclude && exclude.has(e.i)); // 9.0: exclude = uitgesloten randen (bv. stedelijke S-Bahntunnels)
     const tgt = new Map(); for (const t of tos) { const e = this.edges[t.edge]; tgt.set(t.edge, { pi: t.pi, s: posLen(e, t.pi) }); }
     const dist = new Map(), prev = new Map(), H = new Heap(); let goal = null;
     for (const f of froms) { const fe = this.edges[f.edge]; const fs = posLen(fe, f.pi); const dirs = f.dirs || startDirs;

@@ -390,7 +390,7 @@
  "compat.rack": "no rack drive",
  "compat.length": "train {tr} m longer than platform {pl} m",
  "compat.noWire": "line not electrified",
- "prof.battery": "Battery saver",
+ "prof.battery": "Battery Saver",
  "prof.verylow": "Very low",
  "prof.photo": "Photorealistic",
  "xfer.title": "Change trains",
@@ -456,5 +456,6 @@
  "msg.sleep": "You are asleep… time runs faster until the next stop.",
  "msg.wake": "Good morning! You are awake.",
  "menu.planner": "Journey planner",
- "msg.start.free": "Free mode at {st}: walk around, take the lift or escalator and explore the station."
+ "msg.start.free": "Free mode at {st}: walk around, take the lift or escalator and explore the station.",
+ "prof.extreme": "Extreme Reality"
 }

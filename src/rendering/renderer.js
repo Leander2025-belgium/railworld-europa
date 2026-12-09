@@ -8,7 +8,8 @@ import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
 import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { BokehPass } from 'three/addons/postprocessing/BokehPass.js';
-import { gfx } from '../core/settings.js';
+import { gfx, settings } from '../core/settings.js';
+import { EyeAdapt } from './eyeAdapt.js';
 import { clamp, lerp } from '../core/util.js';
 
 const SKY_VS = `varying vec3 vDir; void main(){ vDir = normalize(position); vec4 p = modelViewMatrix*vec4(position,1.0); gl_Position = projectionMatrix*p; gl_Position.z = gl_Position.w; }`;
@@ -157,7 +158,11 @@ export class Renderer {
   render() {
     this.sky.position.copy(this.camera.position);
     if (this.dof) { const D = this.dofComposer(), u = D.bokeh.uniforms; u.focus.value = this.dof.focus; u.aperture.value = this.dof.aperture; u.maxblur.value = this.dof.maxblur; D.c.render(); return; }
+    // 9.0: automatische oogaanpassing (gemeten op het echte beeld, centrumgewogen); vermenigvuldigt de belichting van de scène
+    const ea = this.eye || (this.eye = new EyeAdapt()), base = this.renderer.toneMappingExposure, on = settings.autoExposure !== false && !this.photoLock;
+    if (on) this.renderer.toneMappingExposure = base * ea.k;
     if (this.composer) this.composer.render(); else this.renderer.render(this.scene, this.camera);
+    if (on) ea.meter(this.renderer); this.renderer.toneMappingExposure = base;
   }
   info() { return this.renderer.info; }
 }

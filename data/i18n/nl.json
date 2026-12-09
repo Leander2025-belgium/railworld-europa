@@ -86,11 +86,11 @@
  "set.invert": "Y-as omkeren",
  "set.saves": "Savegames",
  "set.saved": "Instellingen opgeslagen",
- "prof.low": "Laag",
- "prof.medium": "Gemiddeld",
- "prof.high": "Hoog",
+ "prof.low": "Low",
+ "prof.medium": "Medium",
+ "prof.high": "High",
  "prof.ultra": "Ultra",
- "prof.cinematic": "Cinematisch",
+ "prof.cinematic": "Cinematic",
  "prof.custom": "Aangepast",
  "hud.full": "Volledig",
  "hud.minimal": "Minimaal",
@@ -390,7 +390,7 @@
  "compat.rack": "geen tandradaandrijving",
  "compat.length": "trein {tr} m langer dan perron {pl} m",
  "compat.noWire": "lijn niet geëlektrificeerd",
- "prof.battery": "Batterijbesparing",
+ "prof.battery": "Battery Saver (batterijbesparing)",
  "prof.verylow": "Zeer laag",
  "prof.photo": "Fotorealistisch",
  "xfer.title": "Overstappen",
@@ -456,5 +456,6 @@
  "msg.sleep": "Je slaapt… de tijd gaat sneller tot de volgende halte.",
  "msg.wake": "Goedemorgen! Je bent wakker.",
  "menu.planner": "Reisplanner",
- "msg.start.free": "Vrije modus in {st}: loop rond, neem de lift of roltrap en ontdek het station."
+ "msg.start.free": "Vrije modus in {st}: loop rond, neem de lift of roltrap en ontdek het station.",
+ "prof.extreme": "Extreme Reality"
 }

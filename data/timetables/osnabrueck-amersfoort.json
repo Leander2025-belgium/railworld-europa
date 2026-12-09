@@ -1,0 +1,186 @@
+{
+ "routeId": "osnabrueck-amersfoort",
+ "note": "Gegenereerde dienstregeling naar het patroon van het werkelijke aanbod (geen officiële dienstregeling).",
+ "lines": [
+  {
+   "id": "IC",
+   "product": "IC",
+   "label": "IC Berlin",
+   "trains": [
+    "ice3",
+    "ice4",
+    "ice1"
+   ],
+   "every": 120,
+   "dwell": 60,
+   "freight": false,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "05:40",
+     "last": "22:10",
+     "stops": [
+      "osnabruck-hauptbahnhof",
+      "ibbenburen",
+      "ibbenburen-esch",
+      "rheine",
+      "salzbergen",
+      "schuttorf",
+      "bad-bentheim",
+      "oldenzaal",
+      "hengelo",
+      "borne",
+      "almelo-de-riet",
+      "wierden",
+      "rijssen",
+      "deventer",
+      "twello",
+      "apeldoorn",
+      "amersfoort-centraal"
+     ],
+     "origin": "Osnabrück Hauptbahnhof",
+     "dest": "Amersfoort Centraal",
+     "num": 5301
+    },
+    {
+     "dir": -1,
+     "first": "05:40",
+     "last": "22:10",
+     "stops": [
+      "amersfoort-centraal",
+      "apeldoorn",
+      "twello",
+      "deventer",
+      "rijssen",
+      "wierden",
+      "almelo-de-riet",
+      "borne",
+      "hengelo",
+      "oldenzaal",
+      "bad-bentheim",
+      "schuttorf",
+      "salzbergen",
+      "rheine",
+      "ibbenburen-esch",
+      "ibbenburen",
+      "osnabruck-hauptbahnhof"
+     ],
+     "origin": "Amersfoort Centraal",
+     "dest": "Osnabrück Hauptbahnhof",
+     "num": 5302
+    }
+   ]
+  },
+  {
+   "id": "R",
+   "product": "RE",
+   "label": "Regional",
+   "trains": [
+    "talent2",
+    "kiss",
+    "desirohc",
+    "mireo"
+   ],
+   "every": 60,
+   "dwell": 40,
+   "freight": false,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "05:20",
+     "last": "22:20",
+     "stops": [
+      "osnabruck-hauptbahnhof",
+      "ibbenburen",
+      "ibbenburen-esch",
+      "horstel",
+      "rheine",
+      "salzbergen",
+      "schuttorf",
+      "bad-bentheim",
+      "oldenzaal",
+      "hengelo",
+      "borne",
+      "almelo-de-riet",
+      "wierden",
+      "rijssen",
+      "deventer",
+      "twello",
+      "apeldoorn",
+      "amersfoort-centraal"
+     ],
+     "origin": "Osnabrück Hauptbahnhof",
+     "dest": "Amersfoort Centraal",
+     "num": 5351
+    },
+    {
+     "dir": -1,
+     "first": "05:20",
+     "last": "22:20",
+     "stops": [
+      "amersfoort-centraal",
+      "apeldoorn",
+      "twello",
+      "deventer",
+      "rijssen",
+      "wierden",
+      "almelo-de-riet",
+      "borne",
+      "hengelo",
+      "oldenzaal",
+      "bad-bentheim",
+      "schuttorf",
+      "salzbergen",
+      "rheine",
+      "horstel",
+      "ibbenburen-esch",
+      "ibbenburen",
+      "osnabruck-hauptbahnhof"
+     ],
+     "origin": "Amersfoort Centraal",
+     "dest": "Osnabrück Hauptbahnhof",
+     "num": 5352
+    }
+   ]
+  },
+  {
+   "id": "GZ",
+   "product": "GZ",
+   "label": "Goederentrein",
+   "trains": [
+    "br185",
+    "br187",
+    "br193"
+   ],
+   "every": 120,
+   "dwell": 60,
+   "freight": true,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "05:10",
+     "last": "21:10",
+     "stops": [
+      "osnabruck-hauptbahnhof",
+      "amersfoort-centraal"
+     ],
+     "origin": "Osnabrück Hauptbahnhof",
+     "dest": "Amersfoort Centraal",
+     "num": 5381
+    },
+    {
+     "dir": -1,
+     "first": "05:10",
+     "last": "21:10",
+     "stops": [
+      "amersfoort-centraal",
+      "osnabruck-hauptbahnhof"
+     ],
+     "origin": "Amersfoort Centraal",
+     "dest": "Osnabrück Hauptbahnhof",
+     "num": 5382
+    }
+   ]
+  }
+ ]
+}

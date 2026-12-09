@@ -1,0 +1,145 @@
+{
+ "routeId": "hasselt-leuven",
+ "note": "Gegenereerde dienstregeling naar het patroon van het werkelijke aanbod (geen officiële dienstregeling).",
+ "lines": [
+  {
+   "id": "IC",
+   "product": "IC",
+   "label": "IC",
+   "trains": [
+    "nmbs_am08",
+    "nmbs_m7",
+    "nmbs_i11"
+   ],
+   "every": 60,
+   "dwell": 60,
+   "freight": false,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "05:40",
+     "last": "22:10",
+     "stops": [
+      "hasselt",
+      "schulen",
+      "diest",
+      "zichem",
+      "testelt",
+      "aarschot",
+      "wezemaal",
+      "leuven"
+     ],
+     "origin": "Hasselt",
+     "dest": "Leuven",
+     "num": 3701
+    },
+    {
+     "dir": -1,
+     "first": "05:40",
+     "last": "22:10",
+     "stops": [
+      "leuven",
+      "wezemaal",
+      "aarschot",
+      "testelt",
+      "zichem",
+      "diest",
+      "schulen",
+      "hasselt"
+     ],
+     "origin": "Leuven",
+     "dest": "Hasselt",
+     "num": 3702
+    }
+   ]
+  },
+  {
+   "id": "R",
+   "product": "L",
+   "label": "Regionaal",
+   "trains": [
+    "nmbs_am96",
+    "nmbs_am80",
+    "nmbs_am08"
+   ],
+   "every": 60,
+   "dwell": 40,
+   "freight": false,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "05:20",
+     "last": "22:20",
+     "stops": [
+      "hasselt",
+      "schulen",
+      "diest",
+      "zichem",
+      "testelt",
+      "aarschot",
+      "wezemaal",
+      "leuven"
+     ],
+     "origin": "Hasselt",
+     "dest": "Leuven",
+     "num": 3751
+    },
+    {
+     "dir": -1,
+     "first": "05:20",
+     "last": "22:20",
+     "stops": [
+      "leuven",
+      "wezemaal",
+      "aarschot",
+      "testelt",
+      "zichem",
+      "diest",
+      "schulen",
+      "hasselt"
+     ],
+     "origin": "Leuven",
+     "dest": "Hasselt",
+     "num": 3752
+    }
+   ]
+  },
+  {
+   "id": "GZ",
+   "product": "GZ",
+   "label": "Goederentrein",
+   "trains": [
+    "lineas_hle13"
+   ],
+   "every": 120,
+   "dwell": 60,
+   "freight": true,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "05:10",
+     "last": "21:10",
+     "stops": [
+      "hasselt",
+      "leuven"
+     ],
+     "origin": "Hasselt",
+     "dest": "Leuven",
+     "num": 3781
+    },
+    {
+     "dir": -1,
+     "first": "05:10",
+     "last": "21:10",
+     "stops": [
+      "leuven",
+      "hasselt"
+     ],
+     "origin": "Leuven",
+     "dest": "Hasselt",
+     "num": 3782
+    }
+   ]
+  }
+ ]
+}

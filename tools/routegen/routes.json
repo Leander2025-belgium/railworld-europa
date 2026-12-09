@@ -3801,6 +3801,2259 @@
     }
    ],
    "v7": true
+  },
+  {
+   "id": "brussel-charleroi",
+   "name": "Brussel-Zuid – Nijvel – Charleroi-Centraal",
+   "line": "Lijn 124",
+   "country": "BE",
+   "classes": [
+    "standard_gauge",
+    "unknown"
+   ],
+   "via": [
+    "Bruxelles-Midi - Brussel-Zuid",
+    "Nivelles",
+    "Charleroi-Central"
+   ],
+   "majors": [
+    "Bruxelles-Midi - Brussel-Zuid",
+    "Nivelles",
+    "Charleroi-Central"
+   ],
+   "vmax": 120,
+   "sections": [],
+   "electrification": "3 kV DC",
+   "protection": "TBL1+ / ETCS",
+   "defaultTrain": "nmbs_am08",
+   "maxGrade": 0.016,
+   "minSpacing": 1500,
+   "lines": [
+    {
+     "id": "IC",
+     "product": "IC",
+     "label": "IC",
+     "trains": [
+      "nmbs_am08",
+      "nmbs_m7",
+      "nmbs_i11"
+     ],
+     "every": 60,
+     "first": "05:40",
+     "last": "22:10",
+     "stops": "major",
+     "num": 3101,
+     "dwell": 60
+    },
+    {
+     "id": "R",
+     "product": "L",
+     "label": "Regionaal",
+     "trains": [
+      "nmbs_am96",
+      "nmbs_am80",
+      "nmbs_am08"
+     ],
+     "every": 60,
+     "first": "05:20",
+     "last": "22:20",
+     "stops": "all",
+     "num": 3151,
+     "dwell": 40
+    },
+    {
+     "id": "GZ",
+     "product": "GZ",
+     "label": "Goederentrein",
+     "trains": [
+      "lineas_hle13"
+     ],
+     "every": 120,
+     "first": "05:10",
+     "last": "21:10",
+     "stops": [
+      "Bruxelles-Midi - Brussel-Zuid",
+      "Charleroi-Central"
+     ],
+     "freight": true,
+     "num": 3181,
+     "dwell": 0
+    }
+   ],
+   "v90": true,
+   "rename": {
+    "Bruxelles-Midi - Brussel-Zuid": "Brussel-Zuid"
+   }
+  },
+  {
+   "id": "oostende-kortrijk",
+   "name": "Oostende – Brugge – Torhout – Lichtervelde – Roeselare – Kortrijk",
+   "line": "Lijn 62 / 66",
+   "country": "BE",
+   "classes": [
+    "standard_gauge",
+    "unknown"
+   ],
+   "via": [
+    "Oostende",
+    "Brugge",
+    "Torhout",
+    "Lichtervelde",
+    "Roeselare",
+    "Kortrijk"
+   ],
+   "majors": [
+    "Oostende",
+    "Torhout",
+    "Lichtervelde",
+    "Roeselare",
+    "Kortrijk"
+   ],
+   "vmax": 120,
+   "sections": [],
+   "electrification": "3 kV DC",
+   "protection": "TBL1+ / ETCS",
+   "defaultTrain": "nmbs_am08",
+   "maxGrade": 0.012,
+   "minSpacing": 1500,
+   "lines": [
+    {
+     "id": "IC",
+     "product": "IC",
+     "label": "IC",
+     "trains": [
+      "nmbs_am08",
+      "nmbs_m7",
+      "nmbs_i11"
+     ],
+     "every": 60,
+     "first": "05:40",
+     "last": "22:10",
+     "stops": "major",
+     "num": 3201,
+     "dwell": 60
+    },
+    {
+     "id": "R",
+     "product": "L",
+     "label": "Regionaal",
+     "trains": [
+      "nmbs_am96",
+      "nmbs_am80",
+      "nmbs_am08"
+     ],
+     "every": 60,
+     "first": "05:20",
+     "last": "22:20",
+     "stops": "all",
+     "num": 3251,
+     "dwell": 40
+    },
+    {
+     "id": "GZ",
+     "product": "GZ",
+     "label": "Goederentrein",
+     "trains": [
+      "lineas_hle13"
+     ],
+     "every": 120,
+     "first": "05:10",
+     "last": "21:10",
+     "stops": [
+      "Oostende",
+      "Kortrijk"
+     ],
+     "freight": true,
+     "num": 3281,
+     "dwell": 0
+    }
+   ],
+   "v90": true
+  },
+  {
+   "id": "brugge-zeebrugge",
+   "name": "Brugge – Zeebrugge-Dorp – Zeebrugge-Strand",
+   "line": "Lijn 51A",
+   "country": "BE",
+   "classes": [
+    "standard_gauge",
+    "unknown"
+   ],
+   "via": [
+    "Brugge",
+    "Zeebrugge-Strand"
+   ],
+   "majors": [
+    "Brugge",
+    "Zeebrugge-Dorp",
+    "Zeebrugge-Strand"
+   ],
+   "vmax": 120,
+   "sections": [],
+   "electrification": "3 kV DC",
+   "protection": "TBL1+ / ETCS",
+   "defaultTrain": "nmbs_am08",
+   "maxGrade": 0.01,
+   "minSpacing": 1500,
+   "lines": [
+    {
+     "id": "IC",
+     "product": "IC",
+     "label": "IC",
+     "trains": [
+      "nmbs_am08",
+      "nmbs_m7",
+      "nmbs_i11"
+     ],
+     "every": 60,
+     "first": "05:40",
+     "last": "22:10",
+     "stops": "major",
+     "num": 3301,
+     "dwell": 60
+    },
+    {
+     "id": "R",
+     "product": "L",
+     "label": "Regionaal",
+     "trains": [
+      "nmbs_am96",
+      "nmbs_am80",
+      "nmbs_am08"
+     ],
+     "every": 60,
+     "first": "05:20",
+     "last": "22:20",
+     "stops": "all",
+     "num": 3351,
+     "dwell": 40
+    },
+    {
+     "id": "GZ",
+     "product": "GZ",
+     "label": "Goederentrein",
+     "trains": [
+      "lineas_hle13"
+     ],
+     "every": 120,
+     "first": "05:10",
+     "last": "21:10",
+     "stops": [
+      "Brugge",
+      "Zeebrugge-Strand"
+     ],
+     "freight": true,
+     "num": 3381,
+     "dwell": 0
+    }
+   ],
+   "v90": true
+  },
+  {
+   "id": "antwerpen-gent",
+   "name": "Antwerpen-Centraal – Sint-Niklaas – Lokeren – Gent-Dampoort – Gent-Sint-Pieters",
+   "line": "Lijn 59",
+   "country": "BE",
+   "classes": [
+    "standard_gauge",
+    "unknown"
+   ],
+   "via": [
+    "Antwerpen-Centraal",
+    "Sint-Niklaas",
+    "Lokeren",
+    "Gent-Dampoort",
+    "Gent-Sint-Pieters"
+   ],
+   "majors": [
+    "Antwerpen-Centraal",
+    "Sint-Niklaas",
+    "Lokeren",
+    "Gent-Dampoort",
+    "Gent-Sint-Pieters"
+   ],
+   "vmax": 140,
+   "sections": [],
+   "electrification": "3 kV DC",
+   "protection": "TBL1+ / ETCS",
+   "defaultTrain": "nmbs_am08",
+   "maxGrade": 0.012,
+   "minSpacing": 1500,
+   "lines": [
+    {
+     "id": "IC",
+     "product": "IC",
+     "label": "IC",
+     "trains": [
+      "nmbs_am08",
+      "nmbs_m7",
+      "nmbs_i11"
+     ],
+     "every": 60,
+     "first": "05:40",
+     "last": "22:10",
+     "stops": "major",
+     "num": 3401,
+     "dwell": 60
+    },
+    {
+     "id": "R",
+     "product": "L",
+     "label": "Regionaal",
+     "trains": [
+      "nmbs_am96",
+      "nmbs_am80",
+      "nmbs_am08"
+     ],
+     "every": 60,
+     "first": "05:20",
+     "last": "22:20",
+     "stops": "all",
+     "num": 3451,
+     "dwell": 40
+    },
+    {
+     "id": "GZ",
+     "product": "GZ",
+     "label": "Goederentrein",
+     "trains": [
+      "lineas_hle13"
+     ],
+     "every": 120,
+     "first": "05:10",
+     "last": "21:10",
+     "stops": [
+      "Antwerpen-Centraal",
+      "Gent-Sint-Pieters"
+     ],
+     "freight": true,
+     "num": 3481,
+     "dwell": 0
+    }
+   ],
+   "v90": true
+  },
+  {
+   "id": "gent-dendermonde-mechelen",
+   "name": "Gent-Sint-Pieters – Dendermonde – Mechelen",
+   "line": "Lijn 53 / 57 / 53",
+   "country": "BE",
+   "classes": [
+    "standard_gauge",
+    "unknown"
+   ],
+   "via": [
+    "Gent-Sint-Pieters",
+    "Dendermonde",
+    "Mechelen"
+   ],
+   "majors": [
+    "Gent-Sint-Pieters",
+    "Dendermonde",
+    "Mechelen"
+   ],
+   "vmax": 120,
+   "sections": [],
+   "electrification": "3 kV DC",
+   "protection": "TBL1+ / ETCS",
+   "defaultTrain": "nmbs_am08",
+   "maxGrade": 0.012,
+   "minSpacing": 1500,
+   "lines": [
+    {
+     "id": "IC",
+     "product": "IC",
+     "label": "IC",
+     "trains": [
+      "nmbs_am08",
+      "nmbs_m7",
+      "nmbs_i11"
+     ],
+     "every": 60,
+     "first": "05:40",
+     "last": "22:10",
+     "stops": "major",
+     "num": 3501,
+     "dwell": 60
+    },
+    {
+     "id": "R",
+     "product": "L",
+     "label": "Regionaal",
+     "trains": [
+      "nmbs_am96",
+      "nmbs_am80",
+      "nmbs_am08"
+     ],
+     "every": 60,
+     "first": "05:20",
+     "last": "22:20",
+     "stops": "all",
+     "num": 3551,
+     "dwell": 40
+    },
+    {
+     "id": "GZ",
+     "product": "GZ",
+     "label": "Goederentrein",
+     "trains": [
+      "lineas_hle13"
+     ],
+     "every": 120,
+     "first": "05:10",
+     "last": "21:10",
+     "stops": [
+      "Gent-Sint-Pieters",
+      "Mechelen"
+     ],
+     "freight": true,
+     "num": 3581,
+     "dwell": 0
+    }
+   ],
+   "v90": true
+  },
+  {
+   "id": "hasselt-antwerpen",
+   "name": "Hasselt – Mol – Herentals – Lier – Antwerpen-Centraal",
+   "line": "Lijn 15 / 16",
+   "country": "BE",
+   "classes": [
+    "standard_gauge",
+    "unknown"
+   ],
+   "via": [
+    "Hasselt",
+    "Mol",
+    "Herentals",
+    "Lier",
+    "Antwerpen-Centraal"
+   ],
+   "majors": [
+    "Hasselt",
+    "Herentals",
+    "Lier",
+    "Antwerpen-Centraal"
+   ],
+   "vmax": 120,
+   "sections": [],
+   "electrification": "3 kV DC",
+   "protection": "TBL1+ / ETCS",
+   "defaultTrain": "nmbs_am08",
+   "maxGrade": 0.012,
+   "minSpacing": 1500,
+   "lines": [
+    {
+     "id": "IC",
+     "product": "IC",
+     "label": "IC",
+     "trains": [
+      "nmbs_am08",
+      "nmbs_m7",
+      "nmbs_i11"
+     ],
+     "every": 60,
+     "first": "05:40",
+     "last": "22:10",
+     "stops": "major",
+     "num": 3601,
+     "dwell": 60
+    },
+    {
+     "id": "R",
+     "product": "L",
+     "label": "Regionaal",
+     "trains": [
+      "nmbs_am96",
+      "nmbs_am80",
+      "nmbs_am08"
+     ],
+     "every": 60,
+     "first": "05:20",
+     "last": "22:20",
+     "stops": "all",
+     "num": 3651,
+     "dwell": 40
+    },
+    {
+     "id": "GZ",
+     "product": "GZ",
+     "label": "Goederentrein",
+     "trains": [
+      "lineas_hle13"
+     ],
+     "every": 120,
+     "first": "05:10",
+     "last": "21:10",
+     "stops": [
+      "Hasselt",
+      "Antwerpen-Centraal"
+     ],
+     "freight": true,
+     "num": 3681,
+     "dwell": 0
+    }
+   ],
+   "v90": true
+  },
+  {
+   "id": "hasselt-leuven",
+   "name": "Hasselt – Diest – Aarschot – Leuven",
+   "line": "Lijn 35",
+   "country": "BE",
+   "classes": [
+    "standard_gauge",
+    "unknown"
+   ],
+   "via": [
+    "Hasselt",
+    "Diest",
+    "Aarschot",
+    "Leuven"
+   ],
+   "majors": [
+    "Hasselt",
+    "Diest",
+    "Aarschot",
+    "Leuven"
+   ],
+   "vmax": 120,
+   "sections": [],
+   "electrification": "3 kV DC",
+   "protection": "TBL1+ / ETCS",
+   "defaultTrain": "nmbs_am08",
+   "maxGrade": 0.012,
+   "minSpacing": 1500,
+   "lines": [
+    {
+     "id": "IC",
+     "product": "IC",
+     "label": "IC",
+     "trains": [
+      "nmbs_am08",
+      "nmbs_m7",
+      "nmbs_i11"
+     ],
+     "every": 60,
+     "first": "05:40",
+     "last": "22:10",
+     "stops": "major",
+     "num": 3701,
+     "dwell": 60
+    },
+    {
+     "id": "R",
+     "product": "L",
+     "label": "Regionaal",
+     "trains": [
+      "nmbs_am96",
+      "nmbs_am80",
+      "nmbs_am08"
+     ],
+     "every": 60,
+     "first": "05:20",
+     "last": "22:20",
+     "stops": "all",
+     "num": 3751,
+     "dwell": 40
+    },
+    {
+     "id": "GZ",
+     "product": "GZ",
+     "label": "Goederentrein",
+     "trains": [
+      "lineas_hle13"
+     ],
+     "every": 120,
+     "first": "05:10",
+     "last": "21:10",
+     "stops": [
+      "Hasselt",
+      "Leuven"
+     ],
+     "freight": true,
+     "num": 3781,
+     "dwell": 0
+    }
+   ],
+   "v90": true
+  },
+  {
+   "id": "koeln-dortmund",
+   "name": "Köln Hbf – Düsseldorf – Duisburg – Essen – Bochum – Dortmund",
+   "line": "KBS 415 · Strecke 2650",
+   "country": "DE",
+   "classes": [
+    "standard_gauge",
+    "unknown"
+   ],
+   "via": [
+    "Köln Hauptbahnhof",
+    "Düsseldorf Hauptbahnhof",
+    "Duisburg Hauptbahnhof",
+    "Essen Hauptbahnhof",
+    "Bochum Hauptbahnhof",
+    "Dortmund Hbf"
+   ],
+   "majors": [
+    "Köln Hauptbahnhof",
+    "Düsseldorf Hauptbahnhof",
+    "Duisburg Hauptbahnhof",
+    "Essen Hauptbahnhof",
+    "Bochum Hauptbahnhof",
+    "Dortmund Hbf"
+   ],
+   "vmax": 160,
+   "sections": [],
+   "electrification": "15 kV 16,7 Hz",
+   "protection": "PZB / LZB",
+   "defaultTrain": "ice3",
+   "maxGrade": 0.012,
+   "minSpacing": 2000,
+   "lines": [
+    {
+     "id": "IC",
+     "product": "ICE",
+     "label": "ICE / IC",
+     "trains": [
+      "ice3",
+      "ice4",
+      "ice1"
+     ],
+     "every": 30,
+     "first": "05:40",
+     "last": "22:10",
+     "stops": "major",
+     "num": 4101,
+     "dwell": 90
+    },
+    {
+     "id": "R",
+     "product": "RE",
+     "label": "Regional",
+     "trains": [
+      "talent2",
+      "kiss",
+      "desirohc",
+      "mireo"
+     ],
+     "every": 60,
+     "first": "05:20",
+     "last": "22:20",
+     "stops": "all",
+     "num": 4151,
+     "dwell": 40
+    },
+    {
+     "id": "GZ",
+     "product": "GZ",
+     "label": "Goederentrein",
+     "trains": [
+      "br185",
+      "br187",
+      "br193"
+     ],
+     "every": 120,
+     "first": "05:10",
+     "last": "21:10",
+     "stops": [
+      "Köln Hauptbahnhof",
+      "Dortmund Hbf"
+     ],
+     "freight": true,
+     "num": 4181,
+     "dwell": 0
+    }
+   ],
+   "v90": true
+  },
+  {
+   "id": "frankfurt-fulda",
+   "name": "Frankfurt (Main) Hbf – Hanau – Fulda",
+   "line": "KBS 615 · Kinzigtalbahn",
+   "country": "DE",
+   "classes": [
+    "standard_gauge",
+    "unknown"
+   ],
+   "via": [
+    "Frankfurt (Main) Hauptbahnhof",
+    "Maintal Ost",
+    "Langenselbold",
+    "Gelnhausen",
+    "Fulda"
+   ],
+   "majors": [
+    "Frankfurt (Main) Hauptbahnhof",
+    "Hanau Hbf",
+    "Fulda"
+   ],
+   "vmax": 200,
+   "sections": [],
+   "electrification": "15 kV 16,7 Hz",
+   "protection": "PZB / LZB",
+   "defaultTrain": "ice3",
+   "maxGrade": 0.015,
+   "minSpacing": 3000,
+   "lines": [
+    {
+     "id": "IC",
+     "product": "ICE",
+     "label": "ICE",
+     "trains": [
+      "ice3",
+      "ice4",
+      "ice1"
+     ],
+     "every": 30,
+     "first": "05:40",
+     "last": "22:10",
+     "stops": "major",
+     "num": 4201,
+     "dwell": 90
+    },
+    {
+     "id": "R",
+     "product": "RE",
+     "label": "Regional",
+     "trains": [
+      "talent2",
+      "kiss",
+      "desirohc",
+      "mireo"
+     ],
+     "every": 60,
+     "first": "05:20",
+     "last": "22:20",
+     "stops": "all",
+     "num": 4251,
+     "dwell": 40
+    },
+    {
+     "id": "GZ",
+     "product": "GZ",
+     "label": "Goederentrein",
+     "trains": [
+      "br185",
+      "br187",
+      "br193"
+     ],
+     "every": 120,
+     "first": "05:10",
+     "last": "21:10",
+     "stops": [
+      "Frankfurt (Main) Hauptbahnhof",
+      "Fulda"
+     ],
+     "freight": true,
+     "num": 4281,
+     "dwell": 0
+    }
+   ],
+   "v90": true,
+   "surface": [
+    "Frankfurt (Main) Hauptbahnhof"
+   ]
+  },
+  {
+   "id": "fulda-hannover",
+   "name": "Fulda – Kassel-Wilhelmshöhe – Göttingen – Hannover Hbf",
+   "line": "SFS Hannover–Würzburg",
+   "country": "DE",
+   "classes": [
+    "standard_gauge",
+    "unknown"
+   ],
+   "via": [
+    "Fulda",
+    "Kassel-Wilhelmshöhe",
+    "Göttingen",
+    "Hannover Hauptbahnhof"
+   ],
+   "majors": [
+    "Fulda",
+    "Kassel-Wilhelmshöhe",
+    "Göttingen",
+    "Hannover Hauptbahnhof"
+   ],
+   "vmax": 250,
+   "sections": [],
+   "electrification": "15 kV 16,7 Hz",
+   "protection": "PZB / LZB",
+   "defaultTrain": "ice3",
+   "maxGrade": 0.0125,
+   "minSpacing": 4000,
+   "lines": [
+    {
+     "id": "IC",
+     "product": "ICE",
+     "label": "ICE",
+     "trains": [
+      "ice3",
+      "ice4",
+      "ice1"
+     ],
+     "every": 30,
+     "first": "05:40",
+     "last": "22:10",
+     "stops": "major",
+     "num": 4301,
+     "dwell": 90
+    },
+    {
+     "id": "GZ",
+     "product": "GZ",
+     "label": "Goederentrein",
+     "trains": [
+      "br185",
+      "br187",
+      "br193"
+     ],
+     "every": 120,
+     "first": "05:10",
+     "last": "21:10",
+     "stops": [
+      "Fulda",
+      "Hannover Hauptbahnhof"
+     ],
+     "freight": true,
+     "num": 4381,
+     "dwell": 0
+    }
+   ],
+   "v90": true
+  },
+  {
+   "id": "frankfurt-nuernberg",
+   "name": "Frankfurt (Main) Hbf – Aschaffenburg – Würzburg – Nürnberg Hbf",
+   "line": "KBS 800 / 805",
+   "country": "DE",
+   "classes": [
+    "standard_gauge",
+    "unknown"
+   ],
+   "via": [
+    "Frankfurt (Main) Hauptbahnhof",
+    "Maintal Ost",
+    "Kahl (Main)",
+    "Aschaffenburg Hbf",
+    "Würzburg Hauptbahnhof",
+    "Nürnberg Hauptbahnhof"
+   ],
+   "majors": [
+    "Frankfurt (Main) Hauptbahnhof",
+    "Aschaffenburg Hbf",
+    "Würzburg Hauptbahnhof",
+    "Nürnberg Hauptbahnhof"
+   ],
+   "vmax": 200,
+   "sections": [],
+   "electrification": "15 kV 16,7 Hz",
+   "protection": "PZB / LZB",
+   "defaultTrain": "ice3",
+   "maxGrade": 0.02,
+   "minSpacing": 3000,
+   "lines": [
+    {
+     "id": "IC",
+     "product": "ICE",
+     "label": "ICE",
+     "trains": [
+      "ice3",
+      "ice4",
+      "ice1"
+     ],
+     "every": 60,
+     "first": "05:40",
+     "last": "22:10",
+     "stops": "major",
+     "num": 4401,
+     "dwell": 90
+    },
+    {
+     "id": "R",
+     "product": "RE",
+     "label": "Regional",
+     "trains": [
+      "talent2",
+      "kiss",
+      "desirohc",
+      "mireo"
+     ],
+     "every": 60,
+     "first": "05:20",
+     "last": "22:20",
+     "stops": "all",
+     "num": 4451,
+     "dwell": 40
+    },
+    {
+     "id": "GZ",
+     "product": "GZ",
+     "label": "Goederentrein",
+     "trains": [
+      "br185",
+      "br187",
+      "br193"
+     ],
+     "every": 120,
+     "first": "05:10",
+     "last": "21:10",
+     "stops": [
+      "Frankfurt (Main) Hauptbahnhof",
+      "Nürnberg Hauptbahnhof"
+     ],
+     "freight": true,
+     "num": 4481,
+     "dwell": 0
+    }
+   ],
+   "v90": true,
+   "surface": [
+    "Frankfurt (Main) Hauptbahnhof"
+   ]
+  },
+  {
+   "id": "nuernberg-muenchen",
+   "name": "Nürnberg Hbf – Ingolstadt – München Hbf",
+   "line": "SFS Nürnberg–Ingolstadt",
+   "country": "DE",
+   "classes": [
+    "standard_gauge",
+    "unknown"
+   ],
+   "via": [
+    "Nürnberg Hauptbahnhof",
+    "Ingolstadt Hbf",
+    "München Hauptbahnhof"
+   ],
+   "majors": [
+    "Nürnberg Hauptbahnhof",
+    "Ingolstadt Hbf",
+    "München Hauptbahnhof"
+   ],
+   "vmax": 300,
+   "sections": [],
+   "electrification": "15 kV 16,7 Hz",
+   "protection": "PZB / LZB",
+   "defaultTrain": "ice3",
+   "maxGrade": 0.02,
+   "minSpacing": 4000,
+   "lines": [
+    {
+     "id": "IC",
+     "product": "ICE",
+     "label": "ICE",
+     "trains": [
+      "ice3",
+      "ice4",
+      "ice1"
+     ],
+     "every": 60,
+     "first": "05:40",
+     "last": "22:10",
+     "stops": "major",
+     "num": 4501,
+     "dwell": 90
+    },
+    {
+     "id": "R",
+     "product": "RE",
+     "label": "Regional",
+     "trains": [
+      "talent2",
+      "kiss",
+      "desirohc",
+      "mireo"
+     ],
+     "every": 60,
+     "first": "05:20",
+     "last": "22:20",
+     "stops": "all",
+     "num": 4551,
+     "dwell": 40
+    },
+    {
+     "id": "GZ",
+     "product": "GZ",
+     "label": "Goederentrein",
+     "trains": [
+      "br185",
+      "br187",
+      "br193"
+     ],
+     "every": 120,
+     "first": "05:10",
+     "last": "21:10",
+     "stops": [
+      "Nürnberg Hauptbahnhof",
+      "München Hauptbahnhof"
+     ],
+     "freight": true,
+     "num": 4581,
+     "dwell": 0
+    }
+   ],
+   "v90": true
+  },
+  {
+   "id": "muenchen-salzburg",
+   "name": "München Hbf – Rosenheim – Salzburg Hbf",
+   "line": "KBS 950 / 951",
+   "country": "DE",
+   "classes": [
+    "standard_gauge",
+    "unknown"
+   ],
+   "via": [
+    "München Hauptbahnhof",
+    "Rosenheim",
+    "Salzburg Hauptbahnhof"
+   ],
+   "majors": [
+    "München Hauptbahnhof",
+    "Rosenheim",
+    "Salzburg Hauptbahnhof"
+   ],
+   "vmax": 160,
+   "sections": [],
+   "electrification": "15 kV 16,7 Hz",
+   "protection": "PZB / LZB",
+   "defaultTrain": "obb_railjet",
+   "maxGrade": 0.012,
+   "minSpacing": 3000,
+   "lines": [
+    {
+     "id": "IC",
+     "product": "RJ",
+     "label": "Railjet / EC",
+     "trains": [
+      "obb_railjet"
+     ],
+     "every": 60,
+     "first": "05:40",
+     "last": "22:10",
+     "stops": "major",
+     "num": 4601,
+     "dwell": 60
+    },
+    {
+     "id": "R",
+     "product": "RE",
+     "label": "Regional",
+     "trains": [
+      "talent2",
+      "kiss",
+      "desirohc",
+      "mireo"
+     ],
+     "every": 60,
+     "first": "05:20",
+     "last": "22:20",
+     "stops": "all",
+     "num": 4651,
+     "dwell": 40
+    },
+    {
+     "id": "GZ",
+     "product": "GZ",
+     "label": "Goederentrein",
+     "trains": [
+      "br185",
+      "br187",
+      "br193"
+     ],
+     "every": 120,
+     "first": "05:10",
+     "last": "21:10",
+     "stops": [
+      "München Hauptbahnhof",
+      "Salzburg Hauptbahnhof"
+     ],
+     "freight": true,
+     "num": 4681,
+     "dwell": 0
+    }
+   ],
+   "v90": true
+  },
+  {
+   "id": "mannheim-stuttgart",
+   "name": "Mannheim Hbf – Stuttgart Hbf",
+   "line": "SFS Mannheim–Stuttgart",
+   "country": "DE",
+   "classes": [
+    "standard_gauge",
+    "unknown"
+   ],
+   "via": [
+    "Mannheim Hauptbahnhof",
+    "Stuttgart Hauptbahnhof"
+   ],
+   "majors": [
+    "Mannheim Hauptbahnhof",
+    "Stuttgart Hauptbahnhof"
+   ],
+   "vmax": 280,
+   "sections": [],
+   "electrification": "15 kV 16,7 Hz",
+   "protection": "PZB / LZB",
+   "defaultTrain": "ice3",
+   "maxGrade": 0.0125,
+   "minSpacing": 5000,
+   "lines": [
+    {
+     "id": "IC",
+     "product": "ICE",
+     "label": "ICE",
+     "trains": [
+      "ice3",
+      "ice4",
+      "ice1"
+     ],
+     "every": 30,
+     "first": "05:40",
+     "last": "22:10",
+     "stops": "major",
+     "num": 4701,
+     "dwell": 90
+    },
+    {
+     "id": "GZ",
+     "product": "GZ",
+     "label": "Goederentrein",
+     "trains": [
+      "br185",
+      "br187",
+      "br193"
+     ],
+     "every": 120,
+     "first": "05:10",
+     "last": "21:10",
+     "stops": [
+      "Mannheim Hauptbahnhof",
+      "Stuttgart Hauptbahnhof"
+     ],
+     "freight": true,
+     "num": 4781,
+     "dwell": 0
+    }
+   ],
+   "v90": true
+  },
+  {
+   "id": "karlsruhe-basel",
+   "name": "Karlsruhe Hbf – Offenburg – Freiburg (Breisgau) – Basel Bad Bf",
+   "line": "Rheintalbahn · KBS 702",
+   "country": "DE",
+   "classes": [
+    "standard_gauge",
+    "unknown"
+   ],
+   "via": [
+    "Karlsruhe Hauptbahnhof",
+    "Offenburg",
+    "Freiburg-Herdern",
+    "Bad Krozingen",
+    "Müllheim im Markgräflerland",
+    "Basel Badischer Bahnhof"
+   ],
+   "majors": [
+    "Karlsruhe Hauptbahnhof",
+    "Offenburg",
+    "Freiburg (Breisgau) Hauptbahnhof",
+    "Basel Badischer Bahnhof"
+   ],
+   "vmax": 250,
+   "sections": [],
+   "electrification": "15 kV 16,7 Hz",
+   "protection": "PZB / LZB",
+   "defaultTrain": "ice4",
+   "maxGrade": 0.01,
+   "minSpacing": 3000,
+   "lines": [
+    {
+     "id": "IC",
+     "product": "ICE",
+     "label": "ICE",
+     "trains": [
+      "ice4",
+      "ice1"
+     ],
+     "every": 60,
+     "first": "05:40",
+     "last": "22:10",
+     "stops": "major",
+     "num": 4801,
+     "dwell": 90
+    },
+    {
+     "id": "R",
+     "product": "RE",
+     "label": "Regional",
+     "trains": [
+      "talent2",
+      "kiss",
+      "desirohc",
+      "mireo"
+     ],
+     "every": 60,
+     "first": "05:20",
+     "last": "22:20",
+     "stops": "all",
+     "num": 4851,
+     "dwell": 40
+    },
+    {
+     "id": "GZ",
+     "product": "GZ",
+     "label": "Goederentrein",
+     "trains": [
+      "br185",
+      "br187",
+      "br193"
+     ],
+     "every": 120,
+     "first": "05:10",
+     "last": "21:10",
+     "stops": [
+      "Karlsruhe Hauptbahnhof",
+      "Basel Badischer Bahnhof"
+     ],
+     "freight": true,
+     "num": 4881,
+     "dwell": 0
+    }
+   ],
+   "v90": true,
+   "skipStations": [
+    "Freiburg-Herdern"
+   ]
+  },
+  {
+   "id": "berlin-leipzig",
+   "name": "Berlin Hbf – Lutherstadt Wittenberg – Leipzig Hbf",
+   "line": "VDE 8.3 · Anhalter Bahn",
+   "country": "DE",
+   "classes": [
+    "standard_gauge",
+    "unknown"
+   ],
+   "via": [
+    "Berlin Hauptbahnhof",
+    "Gräfenhainichen",
+    "Bitterfeld",
+    "Leipzig Hauptbahnhof"
+   ],
+   "majors": [
+    "Berlin Hauptbahnhof",
+    "Lutherstadt Wittenberg Hbf",
+    "Leipzig Hauptbahnhof"
+   ],
+   "vmax": 200,
+   "sections": [],
+   "electrification": "15 kV 16,7 Hz",
+   "protection": "PZB / LZB",
+   "defaultTrain": "ice3",
+   "maxGrade": 0.0125,
+   "minSpacing": 4000,
+   "lines": [
+    {
+     "id": "IC",
+     "product": "ICE",
+     "label": "ICE",
+     "trains": [
+      "ice3",
+      "ice4",
+      "ice1"
+     ],
+     "every": 60,
+     "first": "05:40",
+     "last": "22:10",
+     "stops": "major",
+     "num": 4901,
+     "dwell": 90
+    },
+    {
+     "id": "R",
+     "product": "RE",
+     "label": "Regional",
+     "trains": [
+      "talent2",
+      "kiss",
+      "desirohc",
+      "mireo"
+     ],
+     "every": 60,
+     "first": "05:20",
+     "last": "22:20",
+     "stops": "all",
+     "num": 4951,
+     "dwell": 40
+    },
+    {
+     "id": "GZ",
+     "product": "GZ",
+     "label": "Goederentrein",
+     "trains": [
+      "br185",
+      "br187",
+      "br193"
+     ],
+     "every": 120,
+     "first": "05:10",
+     "last": "21:10",
+     "stops": [
+      "Berlin Hauptbahnhof",
+      "Leipzig Hauptbahnhof"
+     ],
+     "freight": true,
+     "num": 4981,
+     "dwell": 0
+    }
+   ],
+   "v90": true
+  },
+  {
+   "id": "leipzig-dresden",
+   "name": "Leipzig Hbf – Riesa – Dresden Hbf",
+   "line": "KBS 500",
+   "country": "DE",
+   "classes": [
+    "standard_gauge",
+    "unknown"
+   ],
+   "via": [
+    "Leipzig Hauptbahnhof",
+    "Riesa",
+    "Dresden Hbf"
+   ],
+   "majors": [
+    "Leipzig Hauptbahnhof",
+    "Riesa",
+    "Dresden Hbf"
+   ],
+   "vmax": 200,
+   "sections": [],
+   "electrification": "15 kV 16,7 Hz",
+   "protection": "PZB / LZB",
+   "defaultTrain": "ice3",
+   "maxGrade": 0.012,
+   "minSpacing": 3000,
+   "lines": [
+    {
+     "id": "IC",
+     "product": "ICE",
+     "label": "ICE / IC",
+     "trains": [
+      "ice3",
+      "ice4",
+      "ice1"
+     ],
+     "every": 60,
+     "first": "05:40",
+     "last": "22:10",
+     "stops": "major",
+     "num": 5001,
+     "dwell": 90
+    },
+    {
+     "id": "R",
+     "product": "RE",
+     "label": "Regional",
+     "trains": [
+      "talent2",
+      "kiss",
+      "desirohc",
+      "mireo"
+     ],
+     "every": 60,
+     "first": "05:20",
+     "last": "22:20",
+     "stops": "all",
+     "num": 5051,
+     "dwell": 40
+    },
+    {
+     "id": "GZ",
+     "product": "GZ",
+     "label": "Goederentrein",
+     "trains": [
+      "br185",
+      "br187",
+      "br193"
+     ],
+     "every": 120,
+     "first": "05:10",
+     "last": "21:10",
+     "stops": [
+      "Leipzig Hauptbahnhof",
+      "Dresden Hbf"
+     ],
+     "freight": true,
+     "num": 5081,
+     "dwell": 0
+    }
+   ],
+   "v90": true
+  },
+  {
+   "id": "berlin-hannover",
+   "name": "Berlin Hbf – Stendal – Wolfsburg – Hannover Hbf",
+   "line": "SFS Hannover–Berlin",
+   "country": "DE",
+   "classes": [
+    "standard_gauge",
+    "unknown"
+   ],
+   "via": [
+    "Berlin Hauptbahnhof",
+    "Stendal Hauptbahnhof",
+    "Wolfsburg Hauptbahnhof",
+    "Hannover Hauptbahnhof"
+   ],
+   "majors": [
+    "Berlin Hauptbahnhof",
+    "Stendal Hauptbahnhof",
+    "Wolfsburg Hauptbahnhof",
+    "Hannover Hauptbahnhof"
+   ],
+   "vmax": 250,
+   "sections": [],
+   "electrification": "15 kV 16,7 Hz",
+   "protection": "PZB / LZB",
+   "defaultTrain": "ice3",
+   "maxGrade": 0.0125,
+   "minSpacing": 5000,
+   "lines": [
+    {
+     "id": "IC",
+     "product": "ICE",
+     "label": "ICE",
+     "trains": [
+      "ice3",
+      "ice4",
+      "ice1"
+     ],
+     "every": 30,
+     "first": "05:40",
+     "last": "22:10",
+     "stops": "major",
+     "num": 5101,
+     "dwell": 90
+    },
+    {
+     "id": "R",
+     "product": "RE",
+     "label": "Regional",
+     "trains": [
+      "talent2",
+      "kiss",
+      "desirohc",
+      "mireo"
+     ],
+     "every": 60,
+     "first": "05:20",
+     "last": "22:20",
+     "stops": "all",
+     "num": 5151,
+     "dwell": 40
+    },
+    {
+     "id": "GZ",
+     "product": "GZ",
+     "label": "Goederentrein",
+     "trains": [
+      "br185",
+      "br187",
+      "br193"
+     ],
+     "every": 120,
+     "first": "05:10",
+     "last": "21:10",
+     "stops": [
+      "Berlin Hauptbahnhof",
+      "Hannover Hauptbahnhof"
+     ],
+     "freight": true,
+     "num": 5181,
+     "dwell": 0
+    }
+   ],
+   "v90": true
+  },
+  {
+   "id": "hannover-osnabrueck",
+   "name": "Hannover Hbf – Osnabrück Hbf",
+   "line": "KBS 370",
+   "country": "DE",
+   "classes": [
+    "standard_gauge",
+    "unknown"
+   ],
+   "via": [
+    "Hannover Hauptbahnhof",
+    "Osnabrück Hauptbahnhof"
+   ],
+   "majors": [
+    "Hannover Hauptbahnhof",
+    "Osnabrück Hauptbahnhof"
+   ],
+   "vmax": 200,
+   "sections": [],
+   "electrification": "15 kV 16,7 Hz",
+   "protection": "PZB / LZB",
+   "defaultTrain": "ice3",
+   "maxGrade": 0.012,
+   "minSpacing": 4000,
+   "lines": [
+    {
+     "id": "IC",
+     "product": "IC",
+     "label": "IC",
+     "trains": [
+      "ice3",
+      "ice4",
+      "ice1"
+     ],
+     "every": 120,
+     "first": "05:40",
+     "last": "22:10",
+     "stops": "major",
+     "num": 5201,
+     "dwell": 60
+    },
+    {
+     "id": "R",
+     "product": "RE",
+     "label": "Regional",
+     "trains": [
+      "talent2",
+      "kiss",
+      "desirohc",
+      "mireo"
+     ],
+     "every": 60,
+     "first": "05:20",
+     "last": "22:20",
+     "stops": "all",
+     "num": 5251,
+     "dwell": 40
+    },
+    {
+     "id": "GZ",
+     "product": "GZ",
+     "label": "Goederentrein",
+     "trains": [
+      "br185",
+      "br187",
+      "br193"
+     ],
+     "every": 120,
+     "first": "05:10",
+     "last": "21:10",
+     "stops": [
+      "Hannover Hauptbahnhof",
+      "Osnabrück Hauptbahnhof"
+     ],
+     "freight": true,
+     "num": 5281,
+     "dwell": 0
+    }
+   ],
+   "v90": true
+  },
+  {
+   "id": "osnabrueck-amersfoort",
+   "name": "Osnabrück Hbf – Bad Bentheim – Hengelo – Deventer – Amersfoort Centraal",
+   "line": "IC Berlijn",
+   "country": "DE",
+   "classes": [
+    "standard_gauge",
+    "unknown"
+   ],
+   "via": [
+    "Osnabrück Hauptbahnhof",
+    "Bad Bentheim",
+    "Hengelo",
+    "Deventer",
+    "Amersfoort Centraal"
+   ],
+   "majors": [
+    "Osnabrück Hauptbahnhof",
+    "Bad Bentheim",
+    "Hengelo",
+    "Deventer",
+    "Amersfoort Centraal"
+   ],
+   "vmax": 160,
+   "sections": [],
+   "electrification": "15 kV 16,7 Hz",
+   "protection": "PZB / LZB",
+   "defaultTrain": "ice3",
+   "maxGrade": 0.012,
+   "minSpacing": 3000,
+   "lines": [
+    {
+     "id": "IC",
+     "product": "IC",
+     "label": "IC Berlin",
+     "trains": [
+      "ice3",
+      "ice4",
+      "ice1"
+     ],
+     "every": 120,
+     "first": "05:40",
+     "last": "22:10",
+     "stops": "major",
+     "num": 5301,
+     "dwell": 60
+    },
+    {
+     "id": "R",
+     "product": "RE",
+     "label": "Regional",
+     "trains": [
+      "talent2",
+      "kiss",
+      "desirohc",
+      "mireo"
+     ],
+     "every": 60,
+     "first": "05:20",
+     "last": "22:20",
+     "stops": "all",
+     "num": 5351,
+     "dwell": 40
+    },
+    {
+     "id": "GZ",
+     "product": "GZ",
+     "label": "Goederentrein",
+     "trains": [
+      "br185",
+      "br187",
+      "br193"
+     ],
+     "every": 120,
+     "first": "05:10",
+     "last": "21:10",
+     "stops": [
+      "Osnabrück Hauptbahnhof",
+      "Amersfoort Centraal"
+     ],
+     "freight": true,
+     "num": 5381,
+     "dwell": 0
+    }
+   ],
+   "v90": true
+  },
+  {
+   "id": "ulm-muenchen",
+   "name": "Ulm Hbf – Augsburg Hbf – München Hbf",
+   "line": "KBS 980",
+   "country": "DE",
+   "classes": [
+    "standard_gauge",
+    "unknown"
+   ],
+   "via": [
+    "Ulm Hauptbahnhof",
+    "Augsburg Hauptbahnhof",
+    "München Hauptbahnhof"
+   ],
+   "majors": [
+    "Ulm Hauptbahnhof",
+    "Augsburg Hauptbahnhof",
+    "München Hauptbahnhof"
+   ],
+   "vmax": 230,
+   "sections": [],
+   "electrification": "15 kV 16,7 Hz",
+   "protection": "PZB / LZB",
+   "defaultTrain": "ice3",
+   "maxGrade": 0.012,
+   "minSpacing": 3000,
+   "lines": [
+    {
+     "id": "IC",
+     "product": "ICE",
+     "label": "ICE",
+     "trains": [
+      "ice3",
+      "ice4",
+      "ice1"
+     ],
+     "every": 60,
+     "first": "05:40",
+     "last": "22:10",
+     "stops": "major",
+     "num": 5401,
+     "dwell": 90
+    },
+    {
+     "id": "R",
+     "product": "RE",
+     "label": "Regional",
+     "trains": [
+      "talent2",
+      "kiss",
+      "desirohc",
+      "mireo"
+     ],
+     "every": 60,
+     "first": "05:20",
+     "last": "22:20",
+     "stops": "all",
+     "num": 5451,
+     "dwell": 40
+    },
+    {
+     "id": "GZ",
+     "product": "GZ",
+     "label": "Goederentrein",
+     "trains": [
+      "br185",
+      "br187",
+      "br193"
+     ],
+     "every": 120,
+     "first": "05:10",
+     "last": "21:10",
+     "stops": [
+      "Ulm Hauptbahnhof",
+      "München Hauptbahnhof"
+     ],
+     "freight": true,
+     "num": 5481,
+     "dwell": 0
+    }
+   ],
+   "v90": true
+  },
+  {
+   "id": "hamburg-bremen",
+   "name": "Hamburg Hbf – Bremen Hbf",
+   "line": "KBS 120 · Rollbahn",
+   "country": "DE",
+   "classes": [
+    "standard_gauge",
+    "unknown"
+   ],
+   "via": [
+    "Hamburg Hauptbahnhof",
+    "Bremen Hauptbahnhof"
+   ],
+   "majors": [
+    "Hamburg Hauptbahnhof",
+    "Bremen Hauptbahnhof"
+   ],
+   "vmax": 200,
+   "sections": [],
+   "electrification": "15 kV 16,7 Hz",
+   "protection": "PZB / LZB",
+   "defaultTrain": "ice3",
+   "maxGrade": 0.01,
+   "minSpacing": 3000,
+   "lines": [
+    {
+     "id": "IC",
+     "product": "ICE",
+     "label": "IC / ICE",
+     "trains": [
+      "ice3",
+      "ice4",
+      "ice1"
+     ],
+     "every": 60,
+     "first": "05:40",
+     "last": "22:10",
+     "stops": "major",
+     "num": 5501,
+     "dwell": 90
+    },
+    {
+     "id": "R",
+     "product": "RE",
+     "label": "Regional",
+     "trains": [
+      "talent2",
+      "kiss",
+      "desirohc",
+      "mireo"
+     ],
+     "every": 60,
+     "first": "05:20",
+     "last": "22:20",
+     "stops": "all",
+     "num": 5551,
+     "dwell": 40
+    },
+    {
+     "id": "GZ",
+     "product": "GZ",
+     "label": "Goederentrein",
+     "trains": [
+      "br185",
+      "br187",
+      "br193"
+     ],
+     "every": 120,
+     "first": "05:10",
+     "last": "21:10",
+     "stops": [
+      "Hamburg Hauptbahnhof",
+      "Bremen Hauptbahnhof"
+     ],
+     "freight": true,
+     "num": 5581,
+     "dwell": 0
+    }
+   ],
+   "v90": true
+  },
+  {
+   "id": "saarbruecken-mannheim",
+   "name": "Saarbrücken Hbf – Kaiserslautern – Mannheim Hbf",
+   "line": "KBS 670 · POS Est",
+   "country": "DE",
+   "classes": [
+    "standard_gauge",
+    "unknown"
+   ],
+   "via": [
+    "Saarbrücken Hauptbahnhof",
+    "Kaiserslautern Hauptbahnhof",
+    "Mannheim Hauptbahnhof"
+   ],
+   "majors": [
+    "Saarbrücken Hauptbahnhof",
+    "Kaiserslautern Hauptbahnhof",
+    "Mannheim Hauptbahnhof"
+   ],
+   "vmax": 200,
+   "sections": [],
+   "electrification": "15 kV 16,7 Hz",
+   "protection": "PZB / LZB",
+   "defaultTrain": "ice3",
+   "maxGrade": 0.015,
+   "minSpacing": 3000,
+   "lines": [
+    {
+     "id": "IC",
+     "product": "ICE",
+     "label": "ICE / TGV",
+     "trains": [
+      "ice3",
+      "ice4",
+      "ice1"
+     ],
+     "every": 120,
+     "first": "05:40",
+     "last": "22:10",
+     "stops": "major",
+     "num": 5601,
+     "dwell": 90
+    },
+    {
+     "id": "R",
+     "product": "RE",
+     "label": "Regional",
+     "trains": [
+      "talent2",
+      "kiss",
+      "desirohc",
+      "mireo"
+     ],
+     "every": 60,
+     "first": "05:20",
+     "last": "22:20",
+     "stops": "all",
+     "num": 5651,
+     "dwell": 40
+    },
+    {
+     "id": "GZ",
+     "product": "GZ",
+     "label": "Goederentrein",
+     "trains": [
+      "br185",
+      "br187",
+      "br193"
+     ],
+     "every": 120,
+     "first": "05:10",
+     "last": "21:10",
+     "stops": [
+      "Saarbrücken Hauptbahnhof",
+      "Mannheim Hauptbahnhof"
+     ],
+     "freight": true,
+     "num": 5681,
+     "dwell": 0
+    }
+   ],
+   "v90": true
+  },
+  {
+   "id": "utrecht-eindhoven",
+   "name": "Utrecht Centraal – 's-Hertogenbosch – Eindhoven Centraal",
+   "line": "Staatslijn H / E",
+   "country": "NL",
+   "classes": [
+    "standard_gauge",
+    "unknown"
+   ],
+   "via": [
+    "Utrecht Centraal",
+    "'s-Hertogenbosch",
+    "Eindhoven Centraal"
+   ],
+   "majors": [
+    "Utrecht Centraal",
+    "'s-Hertogenbosch",
+    "Eindhoven Centraal"
+   ],
+   "vmax": 140,
+   "sections": [],
+   "electrification": "1,5 kV DC",
+   "protection": "ATB-EG",
+   "defaultTrain": "ns_virm",
+   "maxGrade": 0.01,
+   "minSpacing": 1500,
+   "lines": [
+    {
+     "id": "IC",
+     "product": "IC",
+     "label": "Intercity",
+     "trains": [
+      "ns_virm",
+      "ns_icng",
+      "ns_icm"
+     ],
+     "every": 15,
+     "first": "05:40",
+     "last": "22:10",
+     "stops": "major",
+     "num": 6101,
+     "dwell": 60
+    },
+    {
+     "id": "R",
+     "product": "SPR",
+     "label": "Regionaal",
+     "trains": [
+      "ns_sng",
+      "ns_slt"
+     ],
+     "every": 60,
+     "first": "05:20",
+     "last": "22:20",
+     "stops": "all",
+     "num": 6151,
+     "dwell": 40
+    },
+    {
+     "id": "GZ",
+     "product": "GZ",
+     "label": "Goederentrein",
+     "trains": [
+      "br189"
+     ],
+     "every": 120,
+     "first": "05:10",
+     "last": "21:10",
+     "stops": [
+      "Utrecht Centraal",
+      "Eindhoven Centraal"
+     ],
+     "freight": true,
+     "num": 6181,
+     "dwell": 0
+    }
+   ],
+   "v90": true
+  },
+  {
+   "id": "brussel-lille",
+   "name": "Brussel-Zuid – LGV 1 – Lille-Europe",
+   "line": "HSL 1 / LGV Nord",
+   "country": "BE",
+   "classes": [
+    "standard_gauge",
+    "unknown"
+   ],
+   "via": [
+    "Bruxelles-Midi - Brussel-Zuid",
+    "Lille-Europe"
+   ],
+   "majors": [
+    "Bruxelles-Midi - Brussel-Zuid",
+    "Lille-Europe"
+   ],
+   "vmax": 300,
+   "sections": [],
+   "electrification": "25 kV 50 Hz",
+   "protection": "TBL2 / TVM 430",
+   "defaultTrain": "eurostar",
+   "maxGrade": 0.025,
+   "minSpacing": 5000,
+   "lines": [
+    {
+     "id": "IC",
+     "product": "IC",
+     "label": "Eurostar / TGV",
+     "trains": [
+      "eurostar",
+      "tgv_duplex"
+     ],
+     "every": 60,
+     "first": "05:40",
+     "last": "22:10",
+     "stops": "major",
+     "num": 6201,
+     "dwell": 90
+    },
+    {
+     "id": "GZ",
+     "product": "GZ",
+     "label": "Goederentrein",
+     "trains": [
+      "lineas_hle13"
+     ],
+     "every": 120,
+     "first": "05:10",
+     "last": "21:10",
+     "stops": [
+      "Bruxelles-Midi - Brussel-Zuid",
+      "Lille-Europe"
+     ],
+     "freight": true,
+     "num": 6281,
+     "dwell": 0
+    }
+   ],
+   "v90": true,
+   "rename": {
+    "Bruxelles-Midi - Brussel-Zuid": "Brussel-Zuid"
+   }
+  },
+  {
+   "id": "paris-lyon",
+   "name": "Paris Gare de Lyon – LGV Sud-Est – Lyon Part-Dieu",
+   "line": "LGV Sud-Est",
+   "country": "FR",
+   "classes": [
+    "standard_gauge",
+    "unknown"
+   ],
+   "via": [
+    "Gare de Lyon",
+    "Lyon Part-Dieu"
+   ],
+   "majors": [
+    "Gare de Lyon",
+    "Lyon Part-Dieu"
+   ],
+   "vmax": 300,
+   "sections": [],
+   "electrification": "25 kV 50 Hz",
+   "protection": "TVM 430 / KVB",
+   "defaultTrain": "tgv_duplex",
+   "maxGrade": 0.035,
+   "minSpacing": 6000,
+   "lines": [
+    {
+     "id": "IC",
+     "product": "TGV",
+     "label": "TGV inOui",
+     "trains": [
+      "tgv_duplex",
+      "tgv_pos",
+      "ouigo"
+     ],
+     "every": 60,
+     "first": "05:40",
+     "last": "22:10",
+     "stops": "major",
+     "num": 7101,
+     "dwell": 90
+    },
+    {
+     "id": "GZ",
+     "product": "GZ",
+     "label": "Goederentrein",
+     "trains": [
+      "sncf_bb26000"
+     ],
+     "every": 120,
+     "first": "05:10",
+     "last": "21:10",
+     "stops": [
+      "Gare de Lyon",
+      "Lyon Part-Dieu"
+     ],
+     "freight": true,
+     "num": 7181,
+     "dwell": 0
+    }
+   ],
+   "v90": true
+  },
+  {
+   "id": "basel-zuerich",
+   "name": "Basel SBB – Zürich HB",
+   "line": "Bözberglinie",
+   "country": "CH",
+   "classes": [
+    "standard_gauge",
+    "unknown"
+   ],
+   "via": [
+    "Basel SBB",
+    "Zürich Hauptbahnhof"
+   ],
+   "majors": [
+    "Basel SBB",
+    "Zürich Hauptbahnhof"
+   ],
+   "vmax": 160,
+   "sections": [],
+   "electrification": "15 kV 16,7 Hz",
+   "protection": "ZUB / ETCS",
+   "defaultTrain": "sbb_re460",
+   "maxGrade": 0.015,
+   "minSpacing": 3000,
+   "lines": [
+    {
+     "id": "IC",
+     "product": "IC",
+     "label": "IC 3",
+     "trains": [
+      "sbb_re460"
+     ],
+     "every": 30,
+     "first": "05:40",
+     "last": "22:10",
+     "stops": "major",
+     "num": 8101,
+     "dwell": 60
+    },
+    {
+     "id": "R",
+     "product": "R",
+     "label": "Regional",
+     "trains": [
+      "flirt"
+     ],
+     "every": 60,
+     "first": "05:20",
+     "last": "22:20",
+     "stops": "all",
+     "num": 8151,
+     "dwell": 40
+    },
+    {
+     "id": "GZ",
+     "product": "GZ",
+     "label": "Goederentrein",
+     "trains": [
+      "br185"
+     ],
+     "every": 120,
+     "first": "05:10",
+     "last": "21:10",
+     "stops": [
+      "Basel SBB",
+      "Zürich Hauptbahnhof"
+     ],
+     "freight": true,
+     "num": 8181,
+     "dwell": 0
+    }
+   ],
+   "v90": true
+  },
+  {
+   "id": "salzburg-wien",
+   "name": "Salzburg Hbf – Linz Hbf – St. Pölten Hbf – Wien Hbf",
+   "line": "Westbahn",
+   "country": "AT",
+   "classes": [
+    "standard_gauge",
+    "unknown"
+   ],
+   "via": [
+    "Salzburg Hauptbahnhof",
+    "Linz Hauptbahnhof",
+    "St. Pölten Hauptbahnhof",
+    "Wien Hauptbahnhof"
+   ],
+   "majors": [
+    "Salzburg Hauptbahnhof",
+    "Linz Hauptbahnhof",
+    "St. Pölten Hauptbahnhof",
+    "Wien Hauptbahnhof"
+   ],
+   "vmax": 230,
+   "sections": [],
+   "electrification": "15 kV 16,7 Hz",
+   "protection": "PZB / ETCS",
+   "defaultTrain": "obb_railjet",
+   "maxGrade": 0.012,
+   "minSpacing": 4000,
+   "lines": [
+    {
+     "id": "IC",
+     "product": "IC",
+     "label": "Railjet",
+     "trains": [
+      "obb_railjet"
+     ],
+     "every": 30,
+     "first": "05:40",
+     "last": "22:10",
+     "stops": "major",
+     "num": 8201,
+     "dwell": 60
+    },
+    {
+     "id": "R",
+     "product": "RE",
+     "label": "Regional",
+     "trains": [
+      "obb_cityjet",
+      "obb_talent"
+     ],
+     "every": 60,
+     "first": "05:20",
+     "last": "22:20",
+     "stops": "all",
+     "num": 8251,
+     "dwell": 40
+    },
+    {
+     "id": "GZ",
+     "product": "GZ",
+     "label": "Goederentrein",
+     "trains": [
+      "br193"
+     ],
+     "every": 120,
+     "first": "05:10",
+     "last": "21:10",
+     "stops": [
+      "Salzburg Hauptbahnhof",
+      "Wien Hauptbahnhof"
+     ],
+     "freight": true,
+     "num": 8281,
+     "dwell": 0
+    }
+   ],
+   "v90": true
   }
  ]
 }

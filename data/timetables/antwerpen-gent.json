@@ -1,0 +1,167 @@
+{
+ "routeId": "antwerpen-gent",
+ "note": "Gegenereerde dienstregeling naar het patroon van het werkelijke aanbod (geen officiële dienstregeling).",
+ "lines": [
+  {
+   "id": "IC",
+   "product": "IC",
+   "label": "IC",
+   "trains": [
+    "nmbs_am08",
+    "nmbs_m7",
+    "nmbs_i11"
+   ],
+   "every": 60,
+   "dwell": 60,
+   "freight": false,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "05:40",
+     "last": "22:10",
+     "stops": [
+      "antwerpen-centraal",
+      "antwerpen-berchem",
+      "antwerpen-zuid",
+      "melsele",
+      "beveren",
+      "sint-niklaas",
+      "belsele",
+      "sinaai",
+      "lokeren",
+      "beervelde",
+      "gent-dampoort",
+      "gentbrugge",
+      "gent-sint-pieters"
+     ],
+     "origin": "Antwerpen-Centraal",
+     "dest": "Gent-Sint-Pieters",
+     "num": 3401
+    },
+    {
+     "dir": -1,
+     "first": "05:40",
+     "last": "22:10",
+     "stops": [
+      "gent-sint-pieters",
+      "gentbrugge",
+      "gent-dampoort",
+      "beervelde",
+      "lokeren",
+      "sinaai",
+      "belsele",
+      "sint-niklaas",
+      "beveren",
+      "melsele",
+      "antwerpen-zuid",
+      "antwerpen-berchem",
+      "antwerpen-centraal"
+     ],
+     "origin": "Gent-Sint-Pieters",
+     "dest": "Antwerpen-Centraal",
+     "num": 3402
+    }
+   ]
+  },
+  {
+   "id": "R",
+   "product": "L",
+   "label": "Regionaal",
+   "trains": [
+    "nmbs_am96",
+    "nmbs_am80",
+    "nmbs_am08"
+   ],
+   "every": 60,
+   "dwell": 40,
+   "freight": false,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "05:20",
+     "last": "22:20",
+     "stops": [
+      "antwerpen-centraal",
+      "antwerpen-berchem",
+      "antwerpen-zuid",
+      "antwerpen-linkeroever",
+      "melsele",
+      "beveren",
+      "sint-niklaas",
+      "belsele",
+      "sinaai",
+      "lokeren",
+      "beervelde",
+      "gent-dampoort",
+      "gentbrugge",
+      "gent-sint-pieters"
+     ],
+     "origin": "Antwerpen-Centraal",
+     "dest": "Gent-Sint-Pieters",
+     "num": 3451
+    },
+    {
+     "dir": -1,
+     "first": "05:20",
+     "last": "22:20",
+     "stops": [
+      "gent-sint-pieters",
+      "gentbrugge",
+      "gent-dampoort",
+      "beervelde",
+      "lokeren",
+      "sinaai",
+      "belsele",
+      "sint-niklaas",
+      "beveren",
+      "melsele",
+      "antwerpen-linkeroever",
+      "antwerpen-zuid",
+      "antwerpen-berchem",
+      "antwerpen-centraal"
+     ],
+     "origin": "Gent-Sint-Pieters",
+     "dest": "Antwerpen-Centraal",
+     "num": 3452
+    }
+   ]
+  },
+  {
+   "id": "GZ",
+   "product": "GZ",
+   "label": "Goederentrein",
+   "trains": [
+    "lineas_hle13"
+   ],
+   "every": 120,
+   "dwell": 60,
+   "freight": true,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "05:10",
+     "last": "21:10",
+     "stops": [
+      "antwerpen-centraal",
+      "gent-sint-pieters"
+     ],
+     "origin": "Antwerpen-Centraal",
+     "dest": "Gent-Sint-Pieters",
+     "num": 3481
+    },
+    {
+     "dir": -1,
+     "first": "05:10",
+     "last": "21:10",
+     "stops": [
+      "gent-sint-pieters",
+      "antwerpen-centraal"
+     ],
+     "origin": "Gent-Sint-Pieters",
+     "dest": "Antwerpen-Centraal",
+     "num": 3482
+    }
+   ]
+  }
+ ]
+}

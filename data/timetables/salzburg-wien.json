@@ -1,0 +1,236 @@
+{
+ "routeId": "salzburg-wien",
+ "note": "Gegenereerde dienstregeling naar het patroon van het werkelijke aanbod (geen officiële dienstregeling).",
+ "lines": [
+  {
+   "id": "IC",
+   "product": "IC",
+   "label": "Railjet",
+   "trains": [
+    "obb_railjet"
+   ],
+   "every": 30,
+   "dwell": 60,
+   "freight": false,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "05:40",
+     "last": "22:10",
+     "stops": [
+      "salzburg-hauptbahnhof",
+      "hallwang-elixhausen",
+      "neumarkt-am-wallersee",
+      "frankenmarkt",
+      "vocklamarkt",
+      "redl-zipf",
+      "vocklabruck",
+      "attnang-puchheim",
+      "schwanenstadt",
+      "gunskirchen",
+      "wels-hauptbahnhof",
+      "marchtrenk",
+      "horsching",
+      "linz-hauptbahnhof",
+      "st-valentin",
+      "amstetten",
+      "blindenmarkt",
+      "ybbs-an-der-donau",
+      "pochlarn",
+      "prinzersdorf",
+      "st-polten-hauptbahnhof",
+      "tullnerfeld",
+      "wien-hauptbahnhof"
+     ],
+     "origin": "Salzburg Hauptbahnhof",
+     "dest": "Wien Hauptbahnhof",
+     "num": 8201
+    },
+    {
+     "dir": -1,
+     "first": "05:40",
+     "last": "22:10",
+     "stops": [
+      "wien-hauptbahnhof",
+      "tullnerfeld",
+      "st-polten-hauptbahnhof",
+      "prinzersdorf",
+      "pochlarn",
+      "ybbs-an-der-donau",
+      "blindenmarkt",
+      "amstetten",
+      "st-valentin",
+      "linz-hauptbahnhof",
+      "horsching",
+      "marchtrenk",
+      "wels-hauptbahnhof",
+      "gunskirchen",
+      "schwanenstadt",
+      "attnang-puchheim",
+      "vocklabruck",
+      "redl-zipf",
+      "vocklamarkt",
+      "frankenmarkt",
+      "neumarkt-am-wallersee",
+      "hallwang-elixhausen",
+      "salzburg-hauptbahnhof"
+     ],
+     "origin": "Wien Hauptbahnhof",
+     "dest": "Salzburg Hauptbahnhof",
+     "num": 8202
+    }
+   ]
+  },
+  {
+   "id": "R",
+   "product": "RE",
+   "label": "Regional",
+   "trains": [
+    "obb_cityjet",
+    "obb_talent"
+   ],
+   "every": 60,
+   "dwell": 40,
+   "freight": false,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "05:20",
+     "last": "22:20",
+     "stops": [
+      "salzburg-hauptbahnhof",
+      "hallwang-elixhausen",
+      "seekirchen-stadt",
+      "wallersee",
+      "neumarkt-am-wallersee",
+      "oberhofen-zell-am-moos",
+      "pondorf",
+      "frankenmarkt",
+      "vocklamarkt",
+      "redl-zipf",
+      "timelkam-energie-ag",
+      "vocklabruck",
+      "attnang-puchheim",
+      "schwanenstadt",
+      "neukirchen-bei-lambach",
+      "gunskirchen",
+      "wels-hauptbahnhof",
+      "marchtrenk",
+      "horsching",
+      "linz-hauptbahnhof",
+      "linz-ebelsberg",
+      "asten-fisching",
+      "ennsdorf",
+      "st-valentin",
+      "st-johann-weistrach",
+      "krenstetten-biberbach",
+      "aschbach",
+      "amstetten",
+      "blindenmarkt",
+      "neumarkt-an-der-ybbs-karlsbach",
+      "ybbs-an-der-donau",
+      "pochlarn",
+      "gross-sierning",
+      "prinzersdorf",
+      "st-polten-hauptbahnhof",
+      "michelhausen",
+      "tullnerfeld",
+      "wien-hadersdorf",
+      "wien-speising",
+      "wien-hauptbahnhof"
+     ],
+     "origin": "Salzburg Hauptbahnhof",
+     "dest": "Wien Hauptbahnhof",
+     "num": 8251
+    },
+    {
+     "dir": -1,
+     "first": "05:20",
+     "last": "22:20",
+     "stops": [
+      "wien-hauptbahnhof",
+      "wien-speising",
+      "wien-hadersdorf",
+      "tullnerfeld",
+      "michelhausen",
+      "st-polten-hauptbahnhof",
+      "prinzersdorf",
+      "gross-sierning",
+      "pochlarn",
+      "ybbs-an-der-donau",
+      "neumarkt-an-der-ybbs-karlsbach",
+      "blindenmarkt",
+      "amstetten",
+      "aschbach",
+      "krenstetten-biberbach",
+      "st-johann-weistrach",
+      "st-valentin",
+      "ennsdorf",
+      "asten-fisching",
+      "linz-ebelsberg",
+      "linz-hauptbahnhof",
+      "horsching",
+      "marchtrenk",
+      "wels-hauptbahnhof",
+      "gunskirchen",
+      "neukirchen-bei-lambach",
+      "schwanenstadt",
+      "attnang-puchheim",
+      "vocklabruck",
+      "timelkam-energie-ag",
+      "redl-zipf",
+      "vocklamarkt",
+      "frankenmarkt",
+      "pondorf",
+      "oberhofen-zell-am-moos",
+      "neumarkt-am-wallersee",
+      "wallersee",
+      "seekirchen-stadt",
+      "hallwang-elixhausen",
+      "salzburg-hauptbahnhof"
+     ],
+     "origin": "Wien Hauptbahnhof",
+     "dest": "Salzburg Hauptbahnhof",
+     "num": 8252
+    }
+   ]
+  },
+  {
+   "id": "GZ",
+   "product": "GZ",
+   "label": "Goederentrein",
+   "trains": [
+    "br193"
+   ],
+   "every": 120,
+   "dwell": 60,
+   "freight": true,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "05:10",
+     "last": "21:10",
+     "stops": [
+      "salzburg-hauptbahnhof",
+      "wien-hauptbahnhof"
+     ],
+     "origin": "Salzburg Hauptbahnhof",
+     "dest": "Wien Hauptbahnhof",
+     "num": 8281
+    },
+    {
+     "dir": -1,
+     "first": "05:10",
+     "last": "21:10",
+     "stops": [
+      "wien-hauptbahnhof",
+      "salzburg-hauptbahnhof"
+     ],
+     "origin": "Wien Hauptbahnhof",
+     "dest": "Salzburg Hauptbahnhof",
+     "num": 8282
+    }
+   ]
+  }
+ ]
+}

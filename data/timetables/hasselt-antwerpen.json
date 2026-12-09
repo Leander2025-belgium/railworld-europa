@@ -1,0 +1,159 @@
+{
+ "routeId": "hasselt-antwerpen",
+ "note": "Gegenereerde dienstregeling naar het patroon van het werkelijke aanbod (geen officiële dienstregeling).",
+ "lines": [
+  {
+   "id": "IC",
+   "product": "IC",
+   "label": "IC",
+   "trains": [
+    "nmbs_am08",
+    "nmbs_m7",
+    "nmbs_i11"
+   ],
+   "every": 60,
+   "dwell": 60,
+   "freight": false,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "05:40",
+     "last": "22:10",
+     "stops": [
+      "hasselt",
+      "leopoldsburg",
+      "mol",
+      "geel",
+      "olen",
+      "herentals",
+      "wolfstee",
+      "lier",
+      "antwerpen-berchem",
+      "antwerpen-centraal"
+     ],
+     "origin": "Hasselt",
+     "dest": "Antwerpen-Centraal",
+     "num": 3601
+    },
+    {
+     "dir": -1,
+     "first": "05:40",
+     "last": "22:10",
+     "stops": [
+      "antwerpen-centraal",
+      "antwerpen-berchem",
+      "lier",
+      "wolfstee",
+      "herentals",
+      "olen",
+      "geel",
+      "mol",
+      "leopoldsburg",
+      "hasselt"
+     ],
+     "origin": "Antwerpen-Centraal",
+     "dest": "Hasselt",
+     "num": 3602
+    }
+   ]
+  },
+  {
+   "id": "R",
+   "product": "L",
+   "label": "Regionaal",
+   "trains": [
+    "nmbs_am96",
+    "nmbs_am80",
+    "nmbs_am08"
+   ],
+   "every": 60,
+   "dwell": 40,
+   "freight": false,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "05:20",
+     "last": "22:20",
+     "stops": [
+      "hasselt",
+      "zolder",
+      "beringen",
+      "beverlo",
+      "leopoldsburg",
+      "mol",
+      "geel",
+      "olen",
+      "herentals",
+      "wolfstee",
+      "lier",
+      "antwerpen-berchem",
+      "antwerpen-centraal"
+     ],
+     "origin": "Hasselt",
+     "dest": "Antwerpen-Centraal",
+     "num": 3651
+    },
+    {
+     "dir": -1,
+     "first": "05:20",
+     "last": "22:20",
+     "stops": [
+      "antwerpen-centraal",
+      "antwerpen-berchem",
+      "lier",
+      "wolfstee",
+      "herentals",
+      "olen",
+      "geel",
+      "mol",
+      "leopoldsburg",
+      "beverlo",
+      "beringen",
+      "zolder",
+      "hasselt"
+     ],
+     "origin": "Antwerpen-Centraal",
+     "dest": "Hasselt",
+     "num": 3652
+    }
+   ]
+  },
+  {
+   "id": "GZ",
+   "product": "GZ",
+   "label": "Goederentrein",
+   "trains": [
+    "lineas_hle13"
+   ],
+   "every": 120,
+   "dwell": 60,
+   "freight": true,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "05:10",
+     "last": "21:10",
+     "stops": [
+      "hasselt",
+      "antwerpen-centraal"
+     ],
+     "origin": "Hasselt",
+     "dest": "Antwerpen-Centraal",
+     "num": 3681
+    },
+    {
+     "dir": -1,
+     "first": "05:10",
+     "last": "21:10",
+     "stops": [
+      "antwerpen-centraal",
+      "hasselt"
+     ],
+     "origin": "Antwerpen-Centraal",
+     "dest": "Hasselt",
+     "num": 3682
+    }
+   ]
+  }
+ ]
+}

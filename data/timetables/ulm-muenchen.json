@@ -1,0 +1,202 @@
+{
+ "routeId": "ulm-muenchen",
+ "note": "Gegenereerde dienstregeling naar het patroon van het werkelijke aanbod (geen officiële dienstregeling).",
+ "lines": [
+  {
+   "id": "IC",
+   "product": "ICE",
+   "label": "ICE",
+   "trains": [
+    "ice3",
+    "ice4",
+    "ice1"
+   ],
+   "every": 60,
+   "dwell": 90,
+   "freight": false,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "05:40",
+     "last": "22:10",
+     "stops": [
+      "ulm-hauptbahnhof",
+      "nersingen",
+      "gunzburg",
+      "offingen",
+      "burgau-schwab",
+      "jettingen",
+      "dinkelscherben",
+      "westheim-schwab",
+      "augsburg-hauptbahnhof",
+      "kissing",
+      "mammendorf",
+      "maisach",
+      "grobenzell",
+      "lochhausen",
+      "munchen-pasing",
+      "laim",
+      "munchen-hauptbahnhof"
+     ],
+     "origin": "Ulm Hauptbahnhof",
+     "dest": "München Hauptbahnhof",
+     "num": 5401
+    },
+    {
+     "dir": -1,
+     "first": "05:40",
+     "last": "22:10",
+     "stops": [
+      "munchen-hauptbahnhof",
+      "laim",
+      "munchen-pasing",
+      "lochhausen",
+      "grobenzell",
+      "maisach",
+      "mammendorf",
+      "kissing",
+      "augsburg-hauptbahnhof",
+      "westheim-schwab",
+      "dinkelscherben",
+      "jettingen",
+      "burgau-schwab",
+      "offingen",
+      "gunzburg",
+      "nersingen",
+      "ulm-hauptbahnhof"
+     ],
+     "origin": "München Hauptbahnhof",
+     "dest": "Ulm Hauptbahnhof",
+     "num": 5402
+    }
+   ]
+  },
+  {
+   "id": "R",
+   "product": "RE",
+   "label": "Regional",
+   "trains": [
+    "talent2",
+    "kiss",
+    "desirohc",
+    "mireo"
+   ],
+   "every": 60,
+   "dwell": 40,
+   "freight": false,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "05:20",
+     "last": "22:20",
+     "stops": [
+      "ulm-hauptbahnhof",
+      "nersingen",
+      "leipheim",
+      "gunzburg",
+      "offingen",
+      "mindelaltheim",
+      "burgau-schwab",
+      "jettingen",
+      "freihalden",
+      "dinkelscherben",
+      "kutzenhausen",
+      "westheim-schwab",
+      "augsburg-hauptbahnhof",
+      "augsburg-hochzoll",
+      "kissing",
+      "mering-sankt-afra",
+      "althegnenberg",
+      "haspelmoor",
+      "mammendorf",
+      "maisach",
+      "gernlinden",
+      "grobenzell",
+      "lochhausen",
+      "munchen-pasing",
+      "laim",
+      "munchen-hauptbahnhof"
+     ],
+     "origin": "Ulm Hauptbahnhof",
+     "dest": "München Hauptbahnhof",
+     "num": 5451
+    },
+    {
+     "dir": -1,
+     "first": "05:20",
+     "last": "22:20",
+     "stops": [
+      "munchen-hauptbahnhof",
+      "laim",
+      "munchen-pasing",
+      "lochhausen",
+      "grobenzell",
+      "gernlinden",
+      "maisach",
+      "mammendorf",
+      "haspelmoor",
+      "althegnenberg",
+      "mering-sankt-afra",
+      "kissing",
+      "augsburg-hochzoll",
+      "augsburg-hauptbahnhof",
+      "westheim-schwab",
+      "kutzenhausen",
+      "dinkelscherben",
+      "freihalden",
+      "jettingen",
+      "burgau-schwab",
+      "mindelaltheim",
+      "offingen",
+      "gunzburg",
+      "leipheim",
+      "nersingen",
+      "ulm-hauptbahnhof"
+     ],
+     "origin": "München Hauptbahnhof",
+     "dest": "Ulm Hauptbahnhof",
+     "num": 5452
+    }
+   ]
+  },
+  {
+   "id": "GZ",
+   "product": "GZ",
+   "label": "Goederentrein",
+   "trains": [
+    "br185",
+    "br187",
+    "br193"
+   ],
+   "every": 120,
+   "dwell": 60,
+   "freight": true,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "05:10",
+     "last": "21:10",
+     "stops": [
+      "ulm-hauptbahnhof",
+      "munchen-hauptbahnhof"
+     ],
+     "origin": "Ulm Hauptbahnhof",
+     "dest": "München Hauptbahnhof",
+     "num": 5481
+    },
+    {
+     "dir": -1,
+     "first": "05:10",
+     "last": "21:10",
+     "stops": [
+      "munchen-hauptbahnhof",
+      "ulm-hauptbahnhof"
+     ],
+     "origin": "München Hauptbahnhof",
+     "dest": "Ulm Hauptbahnhof",
+     "num": 5482
+    }
+   ]
+  }
+ ]
+}

@@ -86,11 +86,11 @@
  "set.invert": "Y-Achse umkehren",
  "set.saves": "Spielstände",
  "set.saved": "Gespeichert",
- "prof.low": "Niedrig",
- "prof.medium": "Mittel",
- "prof.high": "Hoch",
+ "prof.low": "Low",
+ "prof.medium": "Medium",
+ "prof.high": "High",
  "prof.ultra": "Ultra",
- "prof.cinematic": "Kino",
+ "prof.cinematic": "Cinematic",
  "prof.custom": "Benutzerdefiniert",
  "hud.full": "Voll",
  "hud.minimal": "Minimal",
@@ -390,7 +390,7 @@
  "compat.rack": "kein Zahnradantrieb",
  "compat.length": "Zug {tr} m länger als Bahnsteig {pl} m",
  "compat.noWire": "Strecke nicht elektrifiziert",
- "prof.battery": "Akkusparmodus",
+ "prof.battery": "Battery Saver",
  "prof.verylow": "Sehr niedrig",
  "prof.photo": "Fotorealistisch",
  "xfer.title": "Umsteigen",
@@ -411,5 +411,6 @@
  "msg.sleep": "Du schläfst… die Zeit läuft schneller bis zum nächsten Halt.",
  "msg.wake": "Guten Morgen! Du bist wach.",
  "menu.planner": "Reiseplaner",
- "msg.start.free": "Freier Modus in {st}: herumlaufen, Aufzug oder Rolltreppe nehmen und den Bahnhof erkunden."
+ "msg.start.free": "Freier Modus in {st}: herumlaufen, Aufzug oder Rolltreppe nehmen und den Bahnhof erkunden.",
+ "prof.extreme": "Extreme Reality"
 }

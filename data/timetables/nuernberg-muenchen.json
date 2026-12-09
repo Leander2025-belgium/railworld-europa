@@ -1,0 +1,172 @@
+{
+ "routeId": "nuernberg-muenchen",
+ "note": "Gegenereerde dienstregeling naar het patroon van het werkelijke aanbod (geen officiële dienstregeling).",
+ "lines": [
+  {
+   "id": "IC",
+   "product": "ICE",
+   "label": "ICE",
+   "trains": [
+    "ice3",
+    "ice4",
+    "ice1"
+   ],
+   "every": 60,
+   "dwell": 90,
+   "freight": false,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "05:40",
+     "last": "22:10",
+     "stops": [
+      "nurnberg-hauptbahnhof",
+      "nurnberg-frankenstadion",
+      "allersberg-rothsee",
+      "kinding-altmuhltal",
+      "ingolstadt-hbf",
+      "baar-ebenhausen",
+      "rohrbach-ilm",
+      "pfaffenhofen-ilm",
+      "reichertshausen-ilm",
+      "petershausen-oberbay",
+      "dachau-bahnhof",
+      "munchen-hauptbahnhof"
+     ],
+     "origin": "Nürnberg Hauptbahnhof",
+     "dest": "München Hauptbahnhof",
+     "num": 4501
+    },
+    {
+     "dir": -1,
+     "first": "05:40",
+     "last": "22:10",
+     "stops": [
+      "munchen-hauptbahnhof",
+      "dachau-bahnhof",
+      "petershausen-oberbay",
+      "reichertshausen-ilm",
+      "pfaffenhofen-ilm",
+      "rohrbach-ilm",
+      "baar-ebenhausen",
+      "ingolstadt-hbf",
+      "kinding-altmuhltal",
+      "allersberg-rothsee",
+      "nurnberg-frankenstadion",
+      "nurnberg-hauptbahnhof"
+     ],
+     "origin": "München Hauptbahnhof",
+     "dest": "Nürnberg Hauptbahnhof",
+     "num": 4502
+    }
+   ]
+  },
+  {
+   "id": "R",
+   "product": "RE",
+   "label": "Regional",
+   "trains": [
+    "talent2",
+    "kiss",
+    "desirohc",
+    "mireo"
+   ],
+   "every": 60,
+   "dwell": 40,
+   "freight": false,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "05:20",
+     "last": "22:20",
+     "stops": [
+      "nurnberg-hauptbahnhof",
+      "nurnberg-frankenstadion",
+      "allersberg-rothsee",
+      "kinding-altmuhltal",
+      "ingolstadt-hbf",
+      "baar-ebenhausen",
+      "rohrbach-ilm",
+      "pfaffenhofen-ilm",
+      "reichertshausen-ilm",
+      "petershausen-oberbay",
+      "vierkirchen-esterhofen",
+      "hebertshausen",
+      "dachau-bahnhof",
+      "karlsfeld",
+      "obermenzing",
+      "munchen-hauptbahnhof"
+     ],
+     "origin": "Nürnberg Hauptbahnhof",
+     "dest": "München Hauptbahnhof",
+     "num": 4551
+    },
+    {
+     "dir": -1,
+     "first": "05:20",
+     "last": "22:20",
+     "stops": [
+      "munchen-hauptbahnhof",
+      "obermenzing",
+      "karlsfeld",
+      "dachau-bahnhof",
+      "hebertshausen",
+      "vierkirchen-esterhofen",
+      "petershausen-oberbay",
+      "reichertshausen-ilm",
+      "pfaffenhofen-ilm",
+      "rohrbach-ilm",
+      "baar-ebenhausen",
+      "ingolstadt-hbf",
+      "kinding-altmuhltal",
+      "allersberg-rothsee",
+      "nurnberg-frankenstadion",
+      "nurnberg-hauptbahnhof"
+     ],
+     "origin": "München Hauptbahnhof",
+     "dest": "Nürnberg Hauptbahnhof",
+     "num": 4552
+    }
+   ]
+  },
+  {
+   "id": "GZ",
+   "product": "GZ",
+   "label": "Goederentrein",
+   "trains": [
+    "br185",
+    "br187",
+    "br193"
+   ],
+   "every": 120,
+   "dwell": 60,
+   "freight": true,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "05:10",
+     "last": "21:10",
+     "stops": [
+      "nurnberg-hauptbahnhof",
+      "munchen-hauptbahnhof"
+     ],
+     "origin": "Nürnberg Hauptbahnhof",
+     "dest": "München Hauptbahnhof",
+     "num": 4581
+    },
+    {
+     "dir": -1,
+     "first": "05:10",
+     "last": "21:10",
+     "stops": [
+      "munchen-hauptbahnhof",
+      "nurnberg-hauptbahnhof"
+     ],
+     "origin": "München Hauptbahnhof",
+     "dest": "Nürnberg Hauptbahnhof",
+     "num": 4582
+    }
+   ]
+  }
+ ]
+}

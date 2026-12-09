@@ -1,0 +1,181 @@
+{
+ "routeId": "basel-zuerich",
+ "note": "Gegenereerde dienstregeling naar het patroon van het werkelijke aanbod (geen officiële dienstregeling).",
+ "lines": [
+  {
+   "id": "IC",
+   "product": "IC",
+   "label": "IC 3",
+   "trains": [
+    "sbb_re460"
+   ],
+   "every": 30,
+   "dwell": 60,
+   "freight": false,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "05:40",
+     "last": "22:10",
+     "stops": [
+      "basel-sbb",
+      "muttenz",
+      "pratteln",
+      "kaiseraugst",
+      "rheinfelden",
+      "mohlin",
+      "mumpf",
+      "stein-sackingen",
+      "eiken",
+      "frick",
+      "brugg",
+      "turgi",
+      "baden",
+      "neuenhof",
+      "dietikon",
+      "schlieren",
+      "zurich-altstetten",
+      "zurich-hauptbahnhof"
+     ],
+     "origin": "Basel SBB",
+     "dest": "Zürich Hauptbahnhof",
+     "num": 8101
+    },
+    {
+     "dir": -1,
+     "first": "05:40",
+     "last": "22:10",
+     "stops": [
+      "zurich-hauptbahnhof",
+      "zurich-altstetten",
+      "schlieren",
+      "dietikon",
+      "neuenhof",
+      "baden",
+      "turgi",
+      "brugg",
+      "frick",
+      "eiken",
+      "stein-sackingen",
+      "mumpf",
+      "mohlin",
+      "rheinfelden",
+      "kaiseraugst",
+      "pratteln",
+      "muttenz",
+      "basel-sbb"
+     ],
+     "origin": "Zürich Hauptbahnhof",
+     "dest": "Basel SBB",
+     "num": 8102
+    }
+   ]
+  },
+  {
+   "id": "R",
+   "product": "R",
+   "label": "Regional",
+   "trains": [
+    "flirt"
+   ],
+   "every": 60,
+   "dwell": 40,
+   "freight": false,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "05:20",
+     "last": "22:20",
+     "stops": [
+      "basel-sbb",
+      "muttenz",
+      "pratteln",
+      "kaiseraugst",
+      "rheinfelden",
+      "mohlin",
+      "mumpf",
+      "stein-sackingen",
+      "eiken",
+      "frick",
+      "brugg",
+      "turgi",
+      "baden",
+      "neuenhof",
+      "dietikon",
+      "schlieren",
+      "zurich-altstetten",
+      "zurich-hauptbahnhof"
+     ],
+     "origin": "Basel SBB",
+     "dest": "Zürich Hauptbahnhof",
+     "num": 8151
+    },
+    {
+     "dir": -1,
+     "first": "05:20",
+     "last": "22:20",
+     "stops": [
+      "zurich-hauptbahnhof",
+      "zurich-altstetten",
+      "schlieren",
+      "dietikon",
+      "neuenhof",
+      "baden",
+      "turgi",
+      "brugg",
+      "frick",
+      "eiken",
+      "stein-sackingen",
+      "mumpf",
+      "mohlin",
+      "rheinfelden",
+      "kaiseraugst",
+      "pratteln",
+      "muttenz",
+      "basel-sbb"
+     ],
+     "origin": "Zürich Hauptbahnhof",
+     "dest": "Basel SBB",
+     "num": 8152
+    }
+   ]
+  },
+  {
+   "id": "GZ",
+   "product": "GZ",
+   "label": "Goederentrein",
+   "trains": [
+    "br185"
+   ],
+   "every": 120,
+   "dwell": 60,
+   "freight": true,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "05:10",
+     "last": "21:10",
+     "stops": [
+      "basel-sbb",
+      "zurich-hauptbahnhof"
+     ],
+     "origin": "Basel SBB",
+     "dest": "Zürich Hauptbahnhof",
+     "num": 8181
+    },
+    {
+     "dir": -1,
+     "first": "05:10",
+     "last": "21:10",
+     "stops": [
+      "zurich-hauptbahnhof",
+      "basel-sbb"
+     ],
+     "origin": "Zürich Hauptbahnhof",
+     "dest": "Basel SBB",
+     "num": 8182
+    }
+   ]
+  }
+ ]
+}

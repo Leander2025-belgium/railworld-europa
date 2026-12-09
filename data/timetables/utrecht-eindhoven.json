@@ -1,0 +1,164 @@
+{
+ "routeId": "utrecht-eindhoven",
+ "note": "Gegenereerde dienstregeling naar het patroon van het werkelijke aanbod (geen officiële dienstregeling).",
+ "lines": [
+  {
+   "id": "IC",
+   "product": "IC",
+   "label": "Intercity",
+   "trains": [
+    "ns_virm",
+    "ns_icng",
+    "ns_icm"
+   ],
+   "every": 15,
+   "dwell": 60,
+   "freight": false,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "05:40",
+     "last": "22:10",
+     "stops": [
+      "utrecht-centraal",
+      "utrecht-lunetten",
+      "houten",
+      "houten-castellum",
+      "culemborg",
+      "geldermalsen",
+      "zaltbommel",
+      "s-hertogenbosch",
+      "vught",
+      "boxtel",
+      "best",
+      "eindhoven-strijp-s",
+      "eindhoven-centraal"
+     ],
+     "origin": "Utrecht Centraal",
+     "dest": "Eindhoven Centraal",
+     "num": 6101
+    },
+    {
+     "dir": -1,
+     "first": "05:40",
+     "last": "22:10",
+     "stops": [
+      "eindhoven-centraal",
+      "eindhoven-strijp-s",
+      "best",
+      "boxtel",
+      "vught",
+      "s-hertogenbosch",
+      "zaltbommel",
+      "geldermalsen",
+      "culemborg",
+      "houten-castellum",
+      "houten",
+      "utrecht-lunetten",
+      "utrecht-centraal"
+     ],
+     "origin": "Eindhoven Centraal",
+     "dest": "Utrecht Centraal",
+     "num": 6102
+    }
+   ]
+  },
+  {
+   "id": "R",
+   "product": "SPR",
+   "label": "Regionaal",
+   "trains": [
+    "ns_sng",
+    "ns_slt"
+   ],
+   "every": 60,
+   "dwell": 40,
+   "freight": false,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "05:20",
+     "last": "22:20",
+     "stops": [
+      "utrecht-centraal",
+      "utrecht-lunetten",
+      "houten",
+      "houten-castellum",
+      "culemborg",
+      "geldermalsen",
+      "zaltbommel",
+      "s-hertogenbosch",
+      "vught",
+      "boxtel",
+      "best",
+      "eindhoven-strijp-s",
+      "eindhoven-centraal"
+     ],
+     "origin": "Utrecht Centraal",
+     "dest": "Eindhoven Centraal",
+     "num": 6151
+    },
+    {
+     "dir": -1,
+     "first": "05:20",
+     "last": "22:20",
+     "stops": [
+      "eindhoven-centraal",
+      "eindhoven-strijp-s",
+      "best",
+      "boxtel",
+      "vught",
+      "s-hertogenbosch",
+      "zaltbommel",
+      "geldermalsen",
+      "culemborg",
+      "houten-castellum",
+      "houten",
+      "utrecht-lunetten",
+      "utrecht-centraal"
+     ],
+     "origin": "Eindhoven Centraal",
+     "dest": "Utrecht Centraal",
+     "num": 6152
+    }
+   ]
+  },
+  {
+   "id": "GZ",
+   "product": "GZ",
+   "label": "Goederentrein",
+   "trains": [
+    "br189"
+   ],
+   "every": 120,
+   "dwell": 60,
+   "freight": true,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "05:10",
+     "last": "21:10",
+     "stops": [
+      "utrecht-centraal",
+      "eindhoven-centraal"
+     ],
+     "origin": "Utrecht Centraal",
+     "dest": "Eindhoven Centraal",
+     "num": 6181
+    },
+    {
+     "dir": -1,
+     "first": "05:10",
+     "last": "21:10",
+     "stops": [
+      "eindhoven-centraal",
+      "utrecht-centraal"
+     ],
+     "origin": "Eindhoven Centraal",
+     "dest": "Utrecht Centraal",
+     "num": 6182
+    }
+   ]
+  }
+ ]
+}

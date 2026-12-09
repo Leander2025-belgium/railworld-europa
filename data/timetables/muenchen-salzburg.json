@@ -1,0 +1,192 @@
+{
+ "routeId": "muenchen-salzburg",
+ "note": "Gegenereerde dienstregeling naar het patroon van het werkelijke aanbod (geen officiële dienstregeling).",
+ "lines": [
+  {
+   "id": "IC",
+   "product": "RJ",
+   "label": "Railjet / EC",
+   "trains": [
+    "obb_railjet"
+   ],
+   "every": 60,
+   "dwell": 60,
+   "freight": false,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "05:40",
+     "last": "22:10",
+     "stops": [
+      "munchen-hauptbahnhof",
+      "rosenheimer-platz",
+      "berg-am-laim",
+      "zorneding",
+      "kirchseeon",
+      "grafing-bahnhof",
+      "assling-oberbayern",
+      "ostermunchen",
+      "grosskarolinenfeld",
+      "rosenheim",
+      "bad-endorf-oberbay",
+      "prien-am-chiemsee",
+      "ubersee",
+      "traunstein",
+      "teisendorf",
+      "freilassing",
+      "salzburg-hauptbahnhof"
+     ],
+     "origin": "München Hauptbahnhof",
+     "dest": "Salzburg Hauptbahnhof",
+     "num": 4601
+    },
+    {
+     "dir": -1,
+     "first": "05:40",
+     "last": "22:10",
+     "stops": [
+      "salzburg-hauptbahnhof",
+      "freilassing",
+      "teisendorf",
+      "traunstein",
+      "ubersee",
+      "prien-am-chiemsee",
+      "bad-endorf-oberbay",
+      "rosenheim",
+      "grosskarolinenfeld",
+      "ostermunchen",
+      "assling-oberbayern",
+      "grafing-bahnhof",
+      "kirchseeon",
+      "zorneding",
+      "berg-am-laim",
+      "rosenheimer-platz",
+      "munchen-hauptbahnhof"
+     ],
+     "origin": "Salzburg Hauptbahnhof",
+     "dest": "München Hauptbahnhof",
+     "num": 4602
+    }
+   ]
+  },
+  {
+   "id": "R",
+   "product": "RE",
+   "label": "Regional",
+   "trains": [
+    "talent2",
+    "kiss",
+    "desirohc",
+    "mireo"
+   ],
+   "every": 60,
+   "dwell": 40,
+   "freight": false,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "05:20",
+     "last": "22:20",
+     "stops": [
+      "munchen-hauptbahnhof",
+      "rosenheimer-platz",
+      "berg-am-laim",
+      "gronsdorf",
+      "vaterstetten",
+      "zorneding",
+      "kirchseeon",
+      "grafing-bahnhof",
+      "assling-oberbayern",
+      "ostermunchen",
+      "grosskarolinenfeld",
+      "rosenheim",
+      "bad-endorf-oberbay",
+      "prien-am-chiemsee",
+      "bernau-am-chiemsee",
+      "ubersee",
+      "bergen-oberbayern",
+      "traunstein",
+      "teisendorf",
+      "freilassing",
+      "salzburg-taxham-europark",
+      "salzburg-hauptbahnhof"
+     ],
+     "origin": "München Hauptbahnhof",
+     "dest": "Salzburg Hauptbahnhof",
+     "num": 4651
+    },
+    {
+     "dir": -1,
+     "first": "05:20",
+     "last": "22:20",
+     "stops": [
+      "salzburg-hauptbahnhof",
+      "salzburg-taxham-europark",
+      "freilassing",
+      "teisendorf",
+      "traunstein",
+      "bergen-oberbayern",
+      "ubersee",
+      "bernau-am-chiemsee",
+      "prien-am-chiemsee",
+      "bad-endorf-oberbay",
+      "rosenheim",
+      "grosskarolinenfeld",
+      "ostermunchen",
+      "assling-oberbayern",
+      "grafing-bahnhof",
+      "kirchseeon",
+      "zorneding",
+      "vaterstetten",
+      "gronsdorf",
+      "berg-am-laim",
+      "rosenheimer-platz",
+      "munchen-hauptbahnhof"
+     ],
+     "origin": "Salzburg Hauptbahnhof",
+     "dest": "München Hauptbahnhof",
+     "num": 4652
+    }
+   ]
+  },
+  {
+   "id": "GZ",
+   "product": "GZ",
+   "label": "Goederentrein",
+   "trains": [
+    "br185",
+    "br187",
+    "br193"
+   ],
+   "every": 120,
+   "dwell": 60,
+   "freight": true,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "05:10",
+     "last": "21:10",
+     "stops": [
+      "munchen-hauptbahnhof",
+      "salzburg-hauptbahnhof"
+     ],
+     "origin": "München Hauptbahnhof",
+     "dest": "Salzburg Hauptbahnhof",
+     "num": 4681
+    },
+    {
+     "dir": -1,
+     "first": "05:10",
+     "last": "21:10",
+     "stops": [
+      "salzburg-hauptbahnhof",
+      "munchen-hauptbahnhof"
+     ],
+     "origin": "Salzburg Hauptbahnhof",
+     "dest": "München Hauptbahnhof",
+     "num": 4682
+    }
+   ]
+  }
+ ]
+}
