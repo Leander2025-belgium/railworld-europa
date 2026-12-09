@@ -17,6 +17,7 @@ Uitgevoerd in een Linux-container: Node 22 en Chromium met SwiftShader-softwarer
 | e2e `tunnel81.cjs` Noord-Zuidverbinding (Brussel, NMBS) | **geslaagd** – gemiddelde schermhelderheid entry 0.29 / inside 0.27 / exit 0.49, 0 % uitgebrande pixels; koplamp aan in de tunnel |
 | e2e `tunnel81.cjs` Siegburg (ICE, Köln–Frankfurt) | **geslaagd** – entry 0.28 / inside 0.27 / exit 0.40, ≤ 0,1 % uitgebrand |
 | e2e `tunnel81.cjs` Anderlecht (Oostende–Brussel) | **niet afgerond**: binnen de tijdslimiet van 25 min haalde de trein onder SwiftShader de tunnel niet. Dit is geen fout, maar ook geen bewijs |
+| e2e `assist81.cjs` (Brugge) | geslaagd – botsingsweergave (164 volumes) aan/uit; Speler herstellen (functie en knop) zet terug op de laatst geldige plek |
 | e2e `lift.cjs` (regressie 8.0, Brugge) | geslaagd – lift onderdoorgang ↔ perron, roltrap tot boven |
 | e2e `motion.cjs` (regressie 7.0/8.0) | geslaagd – Stable: cameratrilling 0, stapverhouding 1,0 |
 
