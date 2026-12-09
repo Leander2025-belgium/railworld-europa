@@ -6,6 +6,8 @@ table{width:100%;border-collapse:collapse}td,th{padding:6px 8px;border-bottom:1p
 section{margin-top:16px}.bar{height:6px;background:var(--line);border-radius:4px;overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;background:var(--ok)}button,select{background:#1c2a3a;color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:6px 10px}pre{white-space:pre-wrap;background:#081018;padding:8px;border-radius:8px;max-height:220px;overflow:auto;font-size:12px}
 .wrap{overflow-x:auto}</style></head><body><main>
 <h1>RailWorld Europe · Control Center</h1><div id="err" class="mut"></div>
+<section><h2>Live prestaties (spel in ander tabblad)</h2><div class="grid" id="live"><div class="card mut">Start het spel in een ander tabblad van dezelfde server; FPS, frametijd, draw calls, chunks en geheugen verschijnen hier elke 2 s.</div></div></section>
+<section><h2>Dekking & datakwaliteit (9.0)</h2><div class="grid" id="cov"></div><div class="card wrap" style="margin-top:10px"><table id="qa"></table></div></section>
 <section><h2>Server</h2><div class="grid" id="sys"></div></section>
 <section><h2>Regio's</h2><div class="card wrap"><table id="cc"></table></div></section>
 <section><h2>Speelbare routes</h2><div class="card wrap"><table id="routes"></table></div></section>
@@ -35,4 +37,23 @@ async function loadRegions() {
 }
 $('#jobGo').onclick = async () => { $('#jobMsg').textContent = ''; try { const r = await j('/api/jobs', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ type: 'routegen', id: $('#jobRoute').value }) }); $('#jobMsg').textContent = 'Taak #' + r.id + ' gestart'; tick(); } catch (e) { $('#jobMsg').textContent = 'Fout: ' + e.message; } };
 loadRegions().catch(e => $('#err').textContent = e.message); tick(); setInterval(tick, 3000);
+// 9.0: live prestaties via BroadcastChannel (geen server nodig)
+try { new BroadcastChannel('rw-metrics').onmessage = (e) => { const X = e.data; $('#live').innerHTML = card('FPS', X.fps, (X.profile || '') + (X.fpsLimit ? ' · limiet ' + X.fpsLimit : ''), Math.min(100, X.fps / 60 * 100))
+  + card('Frametijd', (X.frameMs?.p50 ?? '–') + ' ms', 'p95 ' + (X.frameMs?.p95 ?? '–') + ' · max ' + (X.frameMs?.max ?? '–') + ' · CPU ' + X.cpuMs + ' ms') + card('Draw calls', X.drawCalls, (X.triangles / 1e6).toFixed(2) + ' M driehoeken')
+  + card('Chunks', X.chunks ?? '–', 'treinen ' + X.trainsSim + ' (getekend ' + X.trainsRendered + ') · stations ' + X.stations) + card('Geheugen', X.heapMB != null ? X.heapMB + ' MB JS-heap' : 'n.v.t. (alleen Chromium)', X.geometries + ' geometrieën · ' + X.textures + ' texturen')
+  + card('GPU', esc(X.gpu || '?'), 'resolutie ×' + X.resScale + ' · zicht ' + X.viewDist + ' m · ' + esc(X.route || '') + ' · ' + esc(X.mode || '')); }; } catch { }
+// 9.0: dekking, bronnen, ontbrekende assets en importfouten, berekend uit de statische bestanden (werkt ook met python3 -m http.server)
+async function coverage() {
+  const idx = (await j('/data/routes/index.json')).routes, st = (await j('/data/world/stations.json')).stations, trains = await j('/data/trains.json'), man = await j('/assets/manifest.json').catch(() => ({ assets: [] })), packs = await j('/data/packs/manifest.json').catch(() => null);
+  const T = Array.isArray(trains) ? trains : trains.trains; const km = idx.reduce((a, r) => a + (r.km || 0), 0), ccs = new Set(idx.flatMap(r => r.countries || [r.country]));
+  const lcSet = new Set((packs?.packs || []).flatMap(p => p.files.map(f => f.p))); const glb = new Set((man.assets || []).map(a => a.id || a.name || a.file));
+  const rows = idx.map(r => { const lc = lcSet.size ? lcSet.has('data/world/lc/' + r.id + '.lc.gz') : null, tt = lcSet.size ? lcSet.has('data/timetables/' + r.id + '.json') : null;
+    const issues = [lc === false && 'geen landgebruik (procedureel)', tt === false && 'geen dienstregeling', !r.electrification && 'elektrificatie onbekend'].filter(Boolean); return { r, issues }; });
+  const playStations = idx.reduce((a, r) => a + (r.stations || 0), 0);
+  $('#cov').innerHTML = card('Speelbare routes', idx.length, ccs.size + ' landen: ' + [...ccs].sort().join(' '), idx.length / 150 * 100) + card('Routekilometers', Math.round(km).toLocaleString('nl') + ' km', 'som van routes (overlap mogelijk) · doel 25.000', km / 25000 * 100)
+    + card('Stations', playStations.toLocaleString('nl') + ' op routes', st.length.toLocaleString('nl') + ' in de OSM-stationslijst', playStations / 3000 * 100) + card('Treintypes', T.length, 'doel 150 unieke modellen', T.length / 150 * 100)
+    + card('Datakwaliteit', rows.filter(x => !x.issues.length).length + ' / ' + rows.length + ' routes volledig', rows.filter(x => x.issues.length).length + ' met waarschuwingen') + card('Bronnen', 'OSM · Overture · Terrarium-DEM', 'ODbL / open data · Open-Meteo (optioneel, live weer)');
+  $('#qa').innerHTML = '<tr><th>Route</th><th>Land</th><th>km</th><th>Stations</th><th>Status</th></tr>' + rows.map(({ r, issues }) => `<tr><td>${esc(r.name)}</td><td>${esc((r.countries || [r.country]).join(' '))}</td><td>${r.km}</td><td>${r.stations}</td><td>${issues.length ? '<span class="st imported">' + esc(issues.join(' · ')) + '</span>' : '<span class="st playable">volledig</span>'}</td></tr>`).join('');
+}
+coverage().catch(e => $('#err').textContent = 'Dekking: ' + e.message);
 </script></body></html>

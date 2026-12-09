@@ -125,7 +125,7 @@ export function installPassenger(game) {
     const I = game.input; if (!P.space) return;
     const fw = (I.down('KeyW') || I.down('ArrowUp') ? 1 : 0) - (I.down('KeyS') || I.down('ArrowDown') ? 1 : 0) + (I.axes ? -I.axes.ly : 0) + (game.touchMove?.y || 0);
     const st = (I.down('KeyD') || I.down('ArrowRight') ? 1 : 0) - (I.down('KeyA') || I.down('ArrowLeft') ? 1 : 0) + (I.axes ? I.axes.lx : 0) + (game.touchMove?.x || 0);
-    if (game.camMode === 'fp' || game.camMode === 'seat') P.update(dt, { fw: clamp(fw, -1, 1), st: clamp(st, -1, 1), run: I.down('ShiftLeft') }, { portals: game.portals, ignore: (b) => b.tag && b.tag.startsWith('edge:') && false });
+    if (game.camMode === 'fp' || game.camMode === 'tp' || game.camMode === 'seat') P.update(dt, { fw: clamp(fw, -1, 1), st: clamp(st, -1, 1), run: I.down('ShiftLeft') }, { portals: game.portals, ignore: (b) => b.tag && b.tag.startsWith('edge:') && false });
     game.assistFrame(); game.navText = game.navUpdate();
     if (I.hit('KeyE') || I.hit('PadA')) { if (!(conductor && game.clearObstruction())) game.interact(); }
     if (conductor) { if (I.hit('KeyT')) game.conductorAction('close'); if (I.hit('KeyG')) game.conductorAction('depart'); if (I.hit('KeyJ')) bus.emit('ui:announce', game.announcements()); if (I.hit('KeyR') && game.conductorState.incident) game.conductorAction('report'); }

@@ -25,6 +25,15 @@ export class Player {
     if (s.kind === 'station') { const w = s.sv.toWorld(this.p.x, ey, this.p.z); return out.set(w.x - ORIGIN.x, w.y, w.z - ORIGIN.z); }
     s.car.body.updateWorldMatrix(true, false); return out.set(this.p.x, ey, this.p.z).applyMatrix4(s.car.body.matrixWorld);
   }
+  // 9.0: lokaal punt (ruimte van station/rijtuig) → wereld (zelfde transformatie als eyeWorld)
+  localToWorld(x, y, z, out = new THREE.Vector3()) { const s = this.space; if (s.kind === 'station') { const w = s.sv.toWorld(x, y, z); return out.set(w.x - ORIGIN.x, w.y, w.z - ORIGIN.z); }
+    s.car.body.updateWorldMatrix(true, false); return out.set(x, y, z).applyMatrix4(s.car.body.matrixWorld); }
+  // 9.0: derdepersoonscamera: achter en iets boven de speler, ingekort tegen muren/obstakels van de huidige ruimte (geen camera door wanden)
+  thirdPerson(dist = 2.8, out = new THREE.Vector3()) { const s = this.space, blocks = s.kind === 'station' ? s.sv.blocks : (s.I.col || []); const hy = this.p.y + Math.min(this.eye, 1.6) + 0.25;
+    const bx = -Math.cos(this.yaw), bz = -Math.sin(this.yaw), hit = (x, y, z) => blocks.some(b => !b.open && x > b.x0 - 0.12 && x < b.x1 + 0.12 && z > b.z0 - 0.12 && z < b.z1 + 0.12 && y > b.y0 && y < b.y1);
+    let d = 0.3; for (; d < dist; d += 0.1) { const y = hy + d * 0.12 - Math.sin(this.pitch) * d * 0.5; if (hit(this.p.x + bx * d, y, this.p.z + bz * d)) { d -= 0.25; break; } }
+    d = Math.max(0.35, Math.min(dist, d)); if (s.kind === 'car') d = Math.min(d, (s.I.hw || 1.4) * 2); this.tpDist = d;
+    return this.localToWorld(this.p.x + bx * d, hy + d * 0.12 - Math.sin(this.pitch) * d * 0.5, this.p.z + bz * d, out); }
   lookDirWorld(out = new THREE.Vector3()) {
     const d = new THREE.Vector3(Math.cos(this.yaw) * Math.cos(this.pitch), Math.sin(this.pitch), Math.sin(this.yaw) * Math.cos(this.pitch));
     const s = this.space;

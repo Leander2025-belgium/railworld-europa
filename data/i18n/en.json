@@ -460,5 +460,6 @@
  "prof.extreme": "Extreme Reality",
  "weather.drizzle": "Drizzle",
  "weather.hail": "Hail",
- "weather.frost": "Frost / rime"
+ "weather.frost": "Frost / rime",
+ "cam.tp": "Third person"
 }

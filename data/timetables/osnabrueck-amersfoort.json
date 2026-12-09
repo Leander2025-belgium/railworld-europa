@@ -4,12 +4,10 @@
  "lines": [
   {
    "id": "IC",
-   "product": "IC",
-   "label": "IC Berlin",
+   "product": "ICE",
+   "label": "ICE (vervangt IC Berlijn–Amsterdam)",
    "trains": [
-    "ice3",
-    "ice4",
-    "ice1"
+    "ice406"
    ],
    "every": 120,
    "dwell": 60,

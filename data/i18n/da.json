@@ -414,5 +414,6 @@
  "msg.start.free": "Fri tilstand i {st}: gå rundt, tag elevatoren eller rulletrappen og udforsk stationen.",
  "weather.drizzle": "Støvregn",
  "weather.hail": "Hagl",
- "weather.frost": "Rimfrost"
+ "weather.frost": "Rimfrost",
+ "cam.tp": "Tredjeperson"
 }

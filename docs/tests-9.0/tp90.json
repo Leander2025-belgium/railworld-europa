@@ -1,0 +1,20 @@
+{
+ "cam": "tp",
+ "avatar": true,
+ "behind": 2.8,
+ "walked": 2.74,
+ "from": [
+  10,
+  0.76,
+  8.9
+ ],
+ "to": [
+  12.62,
+  0.76,
+  9.71
+ ],
+ "sp0": "station",
+ "wallDist": 0.35,
+ "errors": [],
+ "pass": true
+}

@@ -8350,7 +8350,7 @@
    "from": "Karlsruhe Hauptbahnhof",
    "to": "Basel Badischer Bahnhof",
    "narrow": false,
-   "protection": "PZB / LZB",
+   "protection": "PZB / LZB · ETCS L1 LS (CH-deel Basel Bad Bf)",
    "sizeKB": 2441,
    "tutorial": null,
    "defaultTrain": "ice4",
@@ -9330,10 +9330,10 @@
    "from": "Osnabrück Hauptbahnhof",
    "to": "Amersfoort Centraal",
    "narrow": false,
-   "protection": "PZB / LZB",
+   "protection": "PZB / LZB · ATB (NL-deel)",
    "sizeKB": 2568,
    "tutorial": null,
-   "defaultTrain": "ice3",
+   "defaultTrain": "ice406",
    "start": [
     {
      "id": "osnabruck-hauptbahnhof",

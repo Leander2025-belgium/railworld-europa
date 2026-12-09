@@ -205,7 +205,7 @@ export class Game {
   cameraWorld() {
     if (this.camWorldOverride && !this.player?.space && this.camMode !== 'free') return this.camWorldOverride;
     if (this.camMode === 'free' || this.camMode === 'photo') return this.cam.free;
-    if (this.player?.space && (this.camMode === 'fp' || this.camMode === 'seat')) { const e = this.player.eyeWorld(); return { x: e.x + ORIGIN.x, y: e.y, z: e.z + ORIGIN.z }; }
+    if (this.player?.space && (this.camMode === 'fp' || this.camMode === 'tp' || this.camMode === 'seat')) { const e = this.player.eyeWorld(); return { x: e.x + ORIGIN.x, y: e.y, z: e.z + ORIGIN.z }; }
     const tr = this.focusTrain(); if (tr) { const p = this.route.pos(tr.sFront, this.infra.latAt(tr.sFront, tr.dir, tr.assign), 3); return p; }
     return this.camWorldOverride || this.route.pos(this.world?.camS || 3000, 0, 3, {});
   }
@@ -319,7 +319,7 @@ export class Game {
   // ---------------- camera ----------------
   updateCamera(dt) {
     const cam = this.camera, look = this.input.consumeLook(), sens = 0.0028 * settings.sensitivity * (settings.invertY ? -1 : 1);
-    const inside = this.camMode === 'cab' || this.camMode === 'fp' || this.camMode === 'seat';
+    const inside = this.camMode === 'cab' || this.camMode === 'fp' || this.camMode === 'tp' || this.camMode === 'seat';
     const C = this.cam; if (C._ay !== C.yaw || C.ty == null) C.ty = C.yaw; if (C._ap !== C.pitch || C.tp == null) C.tp = C.pitch; // extern gezet -> doel volgt
     if (!this.cabDrag) { C.ty += look.dx * 0.0028 * settings.sensitivity; C.tp = clamp(C.tp + look.dy * sens * (inside ? -1 : 1), inside ? -1.3 : -0.2, inside ? 1.3 : 1.5); }
     const sm = camVal('camSmooth'); if (sm <= 0.01) { C.yaw = C.ty; C.pitch = C.tp; } else { const k = 4 + (1 - sm) * 60; C.yaw = damp(C.yaw, C.ty, k, dt); C.pitch = damp(C.pitch, C.tp, k, dt); } C._ay = C.yaw; C._ap = C.pitch; // 7.0: instelbare cameravloeiendheid
@@ -329,7 +329,7 @@ export class Game {
     const orbit = (target, dist, yaw, pitch, q) => { const o = new THREE.Vector3(-Math.cos(yaw) * Math.cos(pitch) * dist, Math.sin(pitch) * dist + 1, Math.sin(yaw) * Math.cos(pitch) * dist);
       // 8.0: externe camera's volgen alleen de koers van de trein (geen verkanting/helling: die gaf meters zwaai op afstand), framerate-onafhankelijk gedempt
       if (q) { const f = _orbF.set(1, 0, 0).applyQuaternion(q); const hd = Math.atan2(-f.z, f.x); if (this._orbHd == null || Math.abs(angDiff(hd, this._orbHd)) > 1.2) this._orbHd = hd; else this._orbHd += angDiff(hd, this._orbHd) * (1 - Math.exp(-6 * dt)); o.applyAxisAngle(_orbUp, this._orbHd); } const p = target.clone().add(o); const g = this.groundY(p.x + ORIGIN.x, p.z + ORIGIN.z) + 1.0; if (p.y < g) p.y = g; this.occludeCam(target, p, v); this.smoothCam(p, target, dt); };
-    switch (this.camMode) {
+    if (this.avatar && this.camMode !== 'tp') this.avatar.visible = false; switch (this.camMode) {
       case 'cab': { if (!lead) break; const cabEye = this.cabEye ? this.cabEye() : null; if (cabEye) {
         // 7.0: camera vast aan de (geïnterpoleerde) cabine. Alle kunstmatige effecten zijn instelbaar (0 = echt uit).
         lead.body.updateWorldMatrix(true, false); const e = _ce.copy(cabEye); e.y += settings.camHeight || 0; e.applyMatrix4(lead.body.matrixWorld);
@@ -347,6 +347,12 @@ export class Game {
       case 'drone': { const target = lead ? lead.g.position.clone() : this.camTargetPoint(); orbit(target, 160 * this.cam.dist, this.cam.yaw, this.cam.pitch, lead ? lead.g.quaternion : null); break; }
       case 'trackside': case 'platform': case 'cinematic': this.tracksideCam(dt, ft, v); break;
       case 'free': case 'photo': { const f = this.cam.free; const k = this.input; if (this.camMode === 'photo') { const pk = pathStep(dt); if (pk) { f.x = pk.x; f.y = pk.y; f.z = pk.z; this.cam.yaw = pk.yaw; this.cam.pitch = pk.pitch; } if (Math.abs(cam.fov - photo.fov) > 0.01) { cam.fov = photo.fov; cam.updateProjectionMatrix(); } } const sp = (k.down('ShiftLeft') ? 60 : 15) * dt; const fw = (k.down('KeyW') || k.down('ArrowUp') ? 1 : 0) - (k.down('KeyS') || k.down('ArrowDown') ? 1 : 0), st = (k.down('KeyD') ? 1 : 0) - (k.down('KeyA') ? 1 : 0), up = (k.down('KeyE') ? 1 : 0) - (k.down('KeyQ') ? 1 : 0); f.yaw = this.cam.yaw; f.pitch = this.cam.pitch; const d = new THREE.Vector3(Math.cos(f.yaw) * Math.cos(f.pitch), Math.sin(f.pitch), Math.sin(f.yaw) * Math.cos(f.pitch)); const r = new THREE.Vector3(-Math.sin(f.yaw), 0, Math.cos(f.yaw)); f.x += (d.x * fw + r.x * st) * sp; f.z += (d.z * fw + r.z * st) * sp; f.y += (d.y * fw + up) * sp; const g = this.groundY(f.x, f.z) + 0.8; if (f.y < g) f.y = g; cam.position.set(f.x - ORIGIN.x, f.y, f.z - ORIGIN.z); cam.lookAt(cam.position.clone().add(d)); break; }
+      case 'tp': { if (!this.player.space) break; const P = this.player; P.yaw = this.cam.yaw; P.pitch = this.cam.pitch; // 9.0 derdepersoonscamera met eenvoudige avatar
+        const av = this.avatar || (this.avatar = (() => { const g = new THREE.Group(), m = new THREE.MeshStandardMaterial({ color: 0x2c5d8f, roughness: 0.7 }), sk = new THREE.MeshStandardMaterial({ color: 0xd9b08c, roughness: 0.6 });
+          const body = new THREE.Mesh(new THREE.CapsuleGeometry(0.22, 0.95, 4, 10), m); body.position.y = 0.95; const head = new THREE.Mesh(new THREE.SphereGeometry(0.12, 12, 10), sk); head.position.y = 1.6; const pack = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.4, 0.16), new THREE.MeshStandardMaterial({ color: 0x333333 })); pack.position.set(-0.2, 1.15, 0); pack.rotation.y = Math.PI / 2;
+          g.add(body, head, pack); g.traverse(o => { o.castShadow = true; }); this.r.scene.add(g); return g; })());
+        av.visible = true; P.localToWorld(P.p.x, P.p.y + (P.sitting ? -0.45 : 0), P.p.z, av.position); const f = P.lookDirWorld(); av.rotation.set(0, Math.atan2(-f.z, f.x), 0); /* lokale +x = kijkrichting, rugzak achteraan */
+        P.thirdPerson(2.8, cam.position); const tgt = P.localToWorld(P.p.x, P.p.y + 1.45, P.p.z); tgt.addScaledVector(f, 1.2); cam.lookAt(tgt); break; }
       case 'fp': case 'seat': { if (!this.player.space) break; this.player.yaw = this.cam.yaw; this.player.pitch = this.cam.pitch; const e = this.player.eyeWorld(); cam.position.copy(e); cam.lookAt(e.clone().add(this.player.lookDirWorld())); break; }
     }
     // 7.0: vloeiende overgang tussen cameramodi (0,35 s, ease-in-out); corrigeert voor een tussentijdse origin-verschuiving

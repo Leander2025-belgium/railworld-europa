@@ -16,7 +16,7 @@ import { SaveStore } from './save/save.js';
 import { audio } from './audio/audio.js';
 import { bus } from './core/util.js';
 
-const CAMS = { driver: ['cab', 'chase', 'side', 'drone', 'trackside', 'platform', 'cinematic', 'free', 'photo'], passenger: ['fp', 'chase', 'side', 'drone', 'trackside', 'platform', 'cinematic', 'free', 'photo'], conductor: ['fp', 'chase', 'side', 'drone', 'trackside', 'cinematic', 'free', 'photo'], dispatcher: ['drone', 'free', 'trackside'] };
+const CAMS = { driver: ['cab', 'chase', 'side', 'drone', 'trackside', 'platform', 'cinematic', 'free', 'photo'], passenger: ['fp', 'tp', 'chase', 'side', 'drone', 'trackside', 'platform', 'cinematic', 'free', 'photo'], conductor: ['fp', 'tp', 'chase', 'side', 'drone', 'trackside', 'cinematic', 'free', 'photo'], dispatcher: ['drone', 'free', 'trackside'] };
 class App {
   async init() {
     await loadLang(settings.lang); applyI18n();
@@ -75,7 +75,7 @@ class App {
     const I = this.input;
     if (I.hit('Escape') || I.hit('PadStart')) { if (!document.getElementById('modal').hidden) { this.ui.closeModal(); g.paused = false; } else this.ui.pauseMenu(); }
     if (!document.getElementById('modal').hidden) return;
-    if (I.hit('KeyC') || I.hit('PadBack')) { const L = CAMS[g.mode].filter(c => c !== 'fp' || g.player.space); const i = L.indexOf(g.camMode); g.setCam(L[(i + 1) % L.length]); if (g.updateInsideVisibility) g.updateInsideVisibility(); this.ui.toast('🎥 ' + t('cam.' + g.camMode)); }
+    if (I.hit('KeyC') || I.hit('PadBack')) { const L = CAMS[g.mode].filter(c => (c !== 'fp' && c !== 'tp') || g.player.space); const i = L.indexOf(g.camMode); g.setCam(L[(i + 1) % L.length]); if (g.updateInsideVisibility) g.updateInsideVisibility(); this.ui.toast('🎥 ' + t('cam.' + g.camMode)); }
     for (let k = 1; k <= 9; k++) if (I.hit('Digit' + k) && g.mode !== 'driver' && g.camMode !== 'photo') { const L = CAMS[g.mode]; if (L[k - 1]) { g.setCam(L[k - 1]); g.updateInsideVisibility?.(); } }
     if (I.hit('KeyZ') || I.hit('PadRight')) { g.timeScale = g.timeScale >= 16 ? 1 : g.timeScale * 2; this.ui.toast('⏩ x' + g.timeScale); }
     if (I.hit('KeyP') && g.mode !== 'driver') { g.paused = !g.paused; }
@@ -97,7 +97,7 @@ class App {
     document.body.classList.toggle('photo', inPhoto); document.body.classList.toggle('driving', !!g.running && g.mode === 'driver' && !document.querySelector('.screen:not([hidden])'));
     if (g.mode === 'dispatcher' && I.hit('Tab')) { const d = document.getElementById('dispatch'); d.hidden = !d.hidden; }
     // pointer lock voor rondkijken te voet
-    if ((g.camMode === 'fp') && I.mouse.clicked && !document.pointerLockElement && !('ontouchstart' in window)) document.getElementById('gl').requestPointerLock?.();
+    if ((g.camMode === 'fp' || g.camMode === 'tp') && I.mouse.clicked && !document.pointerLockElement && !('ontouchstart' in window)) document.getElementById('gl').requestPointerLock?.();
   }
   saveTo(slot, quiet) { if (!this.game) return; const ok = this.saves.save(slot, this.game.serialize()); if (!quiet) this.ui.toast(ok ? t('save.done') : t('save.fail'), ok ? 'good' : 'bad'); }
   loadSave(slot) { const d = this.saves.load(slot); if (!d) return this.ui.toast(t('save.fail'), 'bad'); const cfg = { ...d.cfg, time: d.time, season: d.weather?.season, weather: d.weather?.type, dynamicWeather: d.weather?.dynamic, restore: d }; if (d.playerTrain?.run && cfg.mode !== 'passenger') { cfg.from = d.playerTrain.run.stops[0]?.station || cfg.from; } this.start(cfg); }

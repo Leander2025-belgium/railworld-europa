@@ -4967,7 +4967,7 @@
    "vmax": 250,
    "sections": [],
    "electrification": "15 kV 16,7 Hz",
-   "protection": "PZB / LZB",
+   "protection": "PZB / LZB · ETCS L1 LS (CH-deel Basel Bad Bf)",
    "defaultTrain": "ice4",
    "maxGrade": 0.01,
    "minSpacing": 3000,
@@ -5389,19 +5389,17 @@
    "vmax": 160,
    "sections": [],
    "electrification": "15 kV 16,7 Hz",
-   "protection": "PZB / LZB",
-   "defaultTrain": "ice3",
+   "protection": "PZB / LZB · ATB (NL-deel)",
+   "defaultTrain": "ice406",
    "maxGrade": 0.012,
    "minSpacing": 3000,
    "lines": [
     {
      "id": "IC",
-     "product": "IC",
-     "label": "IC Berlin",
+     "product": "ICE",
+     "label": "ICE (vervangt IC Berlijn–Amsterdam)",
      "trains": [
-      "ice3",
-      "ice4",
-      "ice1"
+      "ice406"
      ],
      "every": 120,
      "first": "05:40",
@@ -5448,7 +5446,8 @@
      "dwell": 0
     }
    ],
-   "v90": true
+   "v90": true,
+   "note": "Echte dienst: IC Berlijn–Amsterdam (Vectron BR 193 + IC-rijtuigen); die samenstelling zit niet in de treincatalogus, daarom ICE 3M als vervanging. Geschatte dienstregeling."
   },
   {
    "id": "ulm-muenchen",
