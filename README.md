@@ -1,4 +1,34 @@
-# RailWorld Europe 8.1 – Stability & Accessibility
+# RAILWORLD EUROPE 9.0 — BEYOND REALITY
+
+**Starten:** in deze map `python3 -m http.server 8080`, daarna http://localhost:8080/ openen. Met het Control Center: `node server.mjs 8080` en http://localhost:8080/tools/control/.
+
+9.0 bouwt verder op 8.1. Er is geen functionaliteit verwijderd: alle modi (machinist, passagier, conducteur, dispatcher, carrière, tutorial, foto, museum/collectie, scenario-editor) en alle 42 bestaande routes blijven.
+
+### Wat is er echt nieuw in 9.0
+* **28 nieuwe echte routes.** Ze komen uit de OSM-spoorgeometrie via Overture, met Terrarium-DEM-hoogtes, OSM-gebouwen en OSM-landgebruik: 4.014 routekm en ±445 nieuwe stations (494 stationsvermeldingen). Totaal: **70 routes, ±9.000 km unieke routegeometrie, 8 landen** (AT, BE, CH, DE, DK, FR, LU, NL). De lijst staat in `CHANGELOG.md`.
+* **Motor:**
+  * automatische oogaanpassing (auto-exposure, gemeten op het echte beeld);
+  * het profiel *Extreme Reality*, naast Battery Saver, Low, Medium, High, Ultra, Cinematic en de M4-profielen;
+  * geen rendering en geen simulatie in een verborgen tabblad.
+* **Weer:**
+  * motregen, hagel en rijp/vorst, met effect op de adhesie;
+  * optioneel live weer (Open-Meteo), dat tijdens de reis elke 10 spelminuten wordt bijgewerkt op de positie van de trein. Offline blijft het gekozen weer actief.
+* **Voetgangers:**
+  * navigatie naar een gekozen doel: elk perron, winkel/kiosk, ticketautomaat of uitgang, met pijlen op de vloer;
+  * optionele derdepersoonscamera (eenvoudige avatar; de camera wordt ingekort tegen muren).
+* **Wereldpakketten:**
+  * een downloadbeheer per land, plus de treinmodellen en het basisspel;
+  * voortgang, benodigde ruimte, pauzeren/hervatten, SHA-256-controle, bijwerken en verwijderen;
+  * offline spelen via een service worker.
+* **Control Center 3.0:** live FPS, frametijd, draw calls, chunks, geheugen en GPU uit het spel, plus dekking, datakwaliteit, bronnen en waarschuwingen per route.
+
+### Wat 9.0 níet haalt
+De opdracht vroeg veel meer: WebGPU, 25.000–50.000 km, 150 routes, 3.000 stations, 15 landen, 150 treintypes, 60 cabines, 100 individueel gebouwde stations, gelicentieerde audio, en meer. Dat is niet gehaald. Zie `LIMITATIONS.md` voor de echte stand per onderdeel.
+
+---
+
+## Eerder: RailWorld Europe 8.1 – Stability & Accessibility
+
 
 **Starten:**
 - macOS: `cd` naar deze map en voer `python3 -m http.server 8080` uit. Open daarna http://localhost:8080/.

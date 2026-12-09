@@ -1,4 +1,26 @@
-# STATUS – RailWorld Europe 8.1 „Stability & Accessibility" (voor de volgende ontwikkelsessie)
+# STATUS – RAILWORLD EUROPE 9.0 — BEYOND REALITY (voor de volgende ontwikkelsessie)
+
+Start: `python3 -m http.server 8080`. Tests: `npm test`, e2e in `tests/e2e/*90.cjs` (zie TESTS.md).
+
+## Voltooid in 9.0 (per fase)
+| Fase | Taak | Modules |
+|---|---|---|
+| 1 Motor | auto-exposure, profiel Extreme Reality, geen rendering in een verborgen tabblad, test framerate-onafhankelijkheid | `src/rendering/eyeAdapt.js`, `src/core/settings.js`, `src/main.js`, `tests/p90.test.mjs` |
+| 2 Netwerk | 28 nieuwe routes en landgebruik, omwegcontrole, uitsluiting van stedelijke tunnels | `tools/routegen/routes90.py`, `routes.json`, `src/world/network.js` |
+| 3 Stations/voetgangers | navigatiedoelen, derdepersoonscamera, bereikbaarheidsrapport voor alle 70 routes | `src/gameplay/assist.js`, `src/passengers/player.js`, `tools/stationcheck.mjs` |
+| 5 Weer | motregen, hagel, rijp; geografisch live weer | `src/weather/weather.js`, `src/weather/surfaceFx.js` |
+| 7 Prestaties | wereldpakketten en offline spelen | `src/world/packs.js`, `sw.js`, `tools/worldpacks/build.mjs` |
+| 8 QA/docs | Control Center 3.0, e2e-tests, documentatie | `tools/control/index.html`, `tests/e2e/*90.cjs` |
+
+## Volgende stappen (prioriteit)
+1. Meer routes met de bestaande pipeline: `tools/routegen/routes90.py` toont het patroon. Controleer altijd het routelog op omwegen (km-kosten tegenover vogelvlucht).
+2. Nieuwe landen (IT, CZ, PL): `tools/import/overture_rail.py` en `build_network.py` per land. Vraagt veel schijf en tijd.
+3. Een WebGPU-renderer, alleen met echte GPU-hardware om te testen.
+4. Meting op een MacBook Air M4 en in Safari.
+
+---
+
+# Eerder: STATUS 8.1
 
 Start: `python3 -m http.server 8080` in deze map, open `http://localhost:8080`. Tests: `npm test`. Bereikbaarheidsrapport: `node --import ./tests/three-loader.mjs tools/stationcheck.mjs --all`.
 

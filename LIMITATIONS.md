@@ -1,4 +1,42 @@
-# Bekende beperkingen – RailWorld Europe 8.1
+# Bekende beperkingen – RAILWORLD EUROPE 9.0 — BEYOND REALITY
+
+## 9.0: doelen uit de opdracht en de echte stand
+| # | Doel | Echte stand | Reden |
+|---|---|---|---|
+| 1 | WebGPU met WebGL2-terugval | ❌ alleen WebGL2 | Three.js r160 zonder build-stap. Een WebGPU-pad vraagt een nieuwe renderer en nieuwe shaders voor alle eigen materialen; daarvoor ontbreekt een GPU om te testen. |
+| 1 | PBR, schaduwen, AO, bloom, SMAA, mist, HDR-tonemapping | ✅ bestond al (GTAO, ACES) | — |
+| 1 | Automatische oogaanpassing | ✅ nieuw in 9.0 | — |
+| 1 | Volumetrische wolken/mist, atmosferische scattering, contactschaduwen, 4K/8K-texturen, wind in vegetatie | ❌ | niet gebouwd |
+| 2 | ≥ 25.000 km (doel 50.000) | ❌ **±9.000 km** unieke routegeometrie | Elke route vraagt routering, DEM, corridorimport en controle. Gehaald in deze sessie: +3.900 km. |
+| 2 | ≥ 150 routes | ❌ **70** (42 + 28) | idem |
+| 2 | ≥ 3.000 stations | ❌ **1.276** stationsvermeldingen op routes (±1.200 unieke; sommige stations liggen op meerdere routes); 14.571 in de OSM-stationslijst (niet speelbaar) | — |
+| 2 | ≥ 15 landen | ❌ **8** (AT BE CH DE DK FR LU NL) | IT, CZ, PL, … zijn niet geïmporteerd: de Overture-import per land is groot (tientallen GB) en was in deze omgeving niet mogelijk. |
+| 2 | Pipeline met cache/hervatten/versies/licenties | ⚠ gedeeltelijk | DEM-cache en Overture-importscripts zijn reproduceerbaar; de pakketversie is de SHA-256 over alle bestanden. Er is geen automatische licentiecontrole per bron. |
+| 3 | Netwerkengine (wissels, emplacementen, …) | ⚠ zoals in 8.x | Geen uitbreiding in 9.0. |
+| 4 | Gevraagde lijnen | ⚠ 28 gemaakt | **Niet gemaakt:** Paris–Strasbourg (station ontbreekt), Milaan (IT niet geïmporteerd), Brussel–Amsterdam via HSL 4 (bestond al als Antwerpen–Rotterdam), diverse kleinere Belgische lijnen. |
+| 5 | 100 individueel gebouwde grote stations | ❌ | ongewijzigd t.o.v. 8.1 (landmarkstations: Frankfurt, Oostende, Antwerpen-C, Brussel, Hamburg, …) |
+| 6 | Navigatie naar perron, trein, winkel of uitgang; derdepersoonscamera | ✅ perron, winkel, automaat, uitgang ⚠ naar een specifieke trein: via "Naar perron" (perron van de volgende trein) | De avatar is een eenvoudige capsule, geen personagemodel. |
+| 7 | 150 unieke treintypes | ❌ **60** | Geen nieuwe modellen. Treinen dupliceren om het doel te halen is uitdrukkelijk niet gedaan. |
+| 8 | 60 interactieve cabines | ❌ | ongewijzigd |
+| 9 | Interieurs 3.0 (restaurant- en slaaprijtuig) | ⚠ zoals 8.1 | — |
+| 10 | Live weer, geografisch, motregen/hagel/rijp | ✅ | Open-Meteo is in de testomgeving **niet bereikbaar**. Getest zijn de offline-terugval en de WMO-mapping, niet een echte API-respons. |
+| 11 | Gedocumenteerde fysica, framerate-onafhankelijk | ✅ test toegevoegd | Waarden per treintype zoals in 8.x |
+| 12 | Levend Europa (schepen, vliegtuigen, dieren) | ❌ | Wegverkeer, trams en reizigers bestonden al |
+| 15 | Gelicentieerde audio-opnames | ❌ | Geen opnames met geschikte licentie beschikbaar; het geluid blijft synthetisch |
+| 16 | KTX2/Draco/meshopt, workers | ⚠ | Streaming, LOD, pooling bestonden al; KTX2/Draco niet toegevoegd |
+| 17 | 30 FPS op MacBook Air M4 | ❓ **niet gemeten** | Geen M4-hardware beschikbaar. Er is geen claim. |
+| 17 | Safari | ❓ niet getest | Geen macOS/WebKit in de testomgeving. De code gebruikt geen Chromium-only API's, behalve `performance.memory`, dat optioneel is. |
+| 18 | Wereldpakketten | ✅ downloadbeheer en offline | "Ultra HD"-textuurpakketten en audiopakketten bestaan niet: er is geen bronmateriaal. |
+| 19 | Route-, station- en netwerkeditor, assetmanager | ❌ | Het Control Center toont status. Bewerken kan alleen in `tools/routegen/routes.json`. |
+| 20 | Echte GPU-metingen | ❌ | Alle metingen zijn met SwiftShader (software). De FPS-cijfers in de tests zeggen dus niets over echte hardware. |
+
+## 9.0: overige kanttekeningen
+* **Dienstregelingen** van de nieuwe routes zijn gegenereerd volgens het patroon van het echte aanbod. Het zijn geen officiële GTFS-dienstregelingen.
+* **Osnabrück–Amersfoort.** De echte dienst is de IC Berlijn–Amsterdam (Vectron BR 193 + IC-rijtuigen). Die samenstelling zit niet in de catalogus; de ICE 3M is gebruikt als gemarkeerde vervanging.
+* **Karlsruhe–Basel Bad Bf.** Freiburg-Herdern is alleen een routeringspunt en wordt niet als halte getoond.
+* **Live weer** is alleen beschikbaar als je de modus "live" kiest. Het is nooit verplicht.
+* **Service worker.** Code wordt altijd eerst van het netwerk geladen; de cache is alleen terugval. Uitschakelen kan met `?nosw` in de URL.
+
 
 ## 8.1
 * **Safari** is niet getest: er zijn geen macOS, Safari of WebKit beschikbaar in de testomgeving. Getest is alleen Chromium met software-rendering (SwiftShader), zonder echte GPU, M4-Mac of iPhone. Prestaties op die toestellen zijn niet gemeten.

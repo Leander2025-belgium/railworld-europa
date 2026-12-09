@@ -1,5 +1,44 @@
 # Changelog
 
+## 9.0.0 – BEYOND REALITY
+### Spoorwegnetwerk (echte data, geen verzonnen verbindingen)
+* **28 nieuwe routes** (4.014 km), gegenereerd met `tools/routegen` uit de echte OSM-spoorgraaf (Overture) en Terrarium-DEM:
+  * **België:** Brussel-Zuid–Nijvel–Charleroi, Oostende–Brugge–Torhout–Roeselare–Kortrijk, Brugge–Zeebrugge, Antwerpen–Sint-Niklaas–Gent, Gent–Dendermonde–Mechelen, Hasselt–Mol–Herentals–Lier–Antwerpen, Hasselt–Diest–Aarschot–Leuven.
+  * **Duitsland:** Köln–Düsseldorf–Duisburg–Essen–Bochum–Dortmund, Frankfurt–Hanau–Fulda, Fulda–Kassel–Göttingen–Hannover, Frankfurt–Aschaffenburg–Würzburg–Nürnberg, Nürnberg–Ingolstadt–München, München–Rosenheim–Salzburg, Mannheim–Stuttgart, Karlsruhe–Offenburg–Freiburg–Basel Bad Bf, Berlin–Wittenberg–Leipzig, Leipzig–Riesa–Dresden, Berlin–Stendal–Wolfsburg–Hannover, Hannover–Osnabrück, Osnabrück–Bad Bentheim–Hengelo–Amersfoort, Ulm–Augsburg–München, Hamburg–Bremen, Saarbrücken–Kaiserslautern–Mannheim.
+  * **Nederland:** Utrecht–'s-Hertogenbosch–Eindhoven.
+  * **Internationaal en overig:** Brussel-Zuid–Lille-Europe (LGV 1), Paris Gare de Lyon–Lyon Part-Dieu (LGV Sud-Est), Basel SBB–Zürich HB, Salzburg–Linz–St. Pölten–Wien Hbf.
+* Per route: landgebruik en gebouwen uit Overture/OSM, een dienstregeling volgens het patroon van het echte aanbod (gegenereerd, niet officieel), en compatibele standaardtreinen (spanning, beveiliging, toelating).
+* **Omwegcontrole.** Elke etappe is vergeleken met de afstand in vogelvlucht. Vijf omwegen door gaten in de graaf of de rijrichtingsvergrendeling zijn gecorrigeerd met echte tussenstations.
+* **routegen:**
+  * `surface`-stations sluiten stedelijke tunnelranden van meer dan 400 m binnen 3 km uit, zodat ICE's bij Frankfurt niet door de S-Bahn-tunnel rijden;
+  * nieuwe optie `exclude` in `RailNetwork.route`.
+* Niet gemaakt, omdat de data ontbreekt:
+  * Paris–Strasbourg: Strasbourg-Ville staat niet in de stationsdata;
+  * routes naar Italië (Milaan), Tsjechië en Polen: die landen zijn niet geïmporteerd.
+### Motor en prestaties
+* Auto-exposure (`src/rendering/eyeAdapt.js`):
+  * één `readPixels` van 64×36 px per 0,5 s;
+  * licht → donker in ±2,5 s, donker → licht in ±0,6 s;
+  * begrensd op ×0,7–1,7; uit te schakelen in de instellingen.
+* Profiel *Extreme Reality* (`extreme`) en namen van de profielen (Battery Saver … Extreme Reality).
+* Een verborgen tabblad rendert en simuleert niets meer. Voorheen draaide het op 10 fps.
+* Test die bewijst dat de fysica framerate-onafhankelijk is: 30/60/144 fps en haperende frames geven hetzelfde resultaat.
+### Weer
+* Nieuwe types: motregen, hagel (snelle korrels, bliksem) en rijp/vorst (bouwt op, wit waas, adhesie tot −30 %).
+* WMO-codes 51–55 → motregen, 96/99 → hagel, helder en < −1 °C → vorst.
+* Het live weer wordt tijdens de reis elke 10 spelminuten opnieuw opgehaald bij het station dat het dichtst bij de trein ligt.
+### Voetgangers
+* `game.navTargets()`/`navTo()` en een keuzelijst in de HUD: elk perron, winkels, ticketautomaat en uitgang.
+* Derdepersoonscamera `tp` in passagiers- en conducteursmodus.
+### Wereldpakketten en offline
+* `tools/worldpacks/build.mjs` maakt `data/packs/manifest.json`: 10 pakketten met SHA-256 per bestand.
+* `src/world/packs.js` is de downloadbeheerder. `sw.js` maakt offline spelen mogelijk.
+### Control Center 3.0
+* Live prestaties via BroadcastChannel.
+* Dekking met doelen (25.000 km, 150 routes, 3.000 stations, 150 treinen) en datakwaliteit per route.
+### Titel
+* Het spel start als **RAILWORLD EUROPE 9.0 — BEYOND REALITY**. De oude titel "Treinsimulator Deutschland 2.0" in de HTML is vervangen.
+
 ## 8.1.0 – Stability & Accessibility
 ### P0 – tunnels
 * **Wit scherm in tunnels opgelost.** Oorzaak: lichte mistkleur met een mistafstand die tot 250 m kromp. Nu donkere tunnelmist (`src/world/tunnelLight.js`), mistafstand ≥ 600 m, vloeiende in- en uitrit (`tunnelBlend`), gedempte zon en warm omgevingslicht. Muren, gewelf, kabelgoot, tunnellampen en sporen blijven zichtbaar.

@@ -32,3 +32,9 @@
 
 ## Projectcode
 Eigen code van de repository-eigenaar. De licentie staat nog niet vast; voeg een licentie toe als je het project publiek deelt.
+
+## 9.0
+* **Nieuwe routedata, landgebruik en gebouwen** (28 routes): © OpenStreetMap-bijdragers, via Overture Maps (release 2026-11-18.0), **ODbL 1.0**. Hoogtes: AWS Terrain Tiles (Terrarium). Bronnen: o.a. SRTM, GMTED, ETOPO1, EU-DEM (Copernicus) en nationale DEM's. Naamsvermelding staat in het spel en in het Control Center.
+* **Live weer (optioneel):** Open-Meteo (https://open-meteo.com), data onder **CC BY 4.0**, gratis voor niet-commercieel gebruik. Er wordt geen sleutel gebruikt en het weer wordt alleen opgehaald als de speler "live" kiest.
+* **Nieuwe code in 9.0** (auto-exposure, wereldpakketten, service worker, navigatie, derdepersoonscamera): eigen werk, dezelfde licentie als de rest van het project.
+* Er zijn **geen** nieuwe audio-opnames, texturen of 3D-modellen van derden toegevoegd.

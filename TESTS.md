@@ -1,4 +1,23 @@
-# Testoverzicht – RailWorld Europe 8.1 (oudere secties onderaan)
+# Testoverzicht – RAILWORLD EUROPE 9.0 — BEYOND REALITY (oudere secties onderaan)
+
+Alle resultaten zijn echt uitgevoerd in de ontwikkelomgeving: Linux-container, Node 22, Chromium met **SwiftShader (software-rendering)**. Er is geen echte GPU, geen Safari, geen macOS/M4, geen Windows en geen smartphone gebruikt. FPS-waarden uit deze omgeving zeggen niets over echte hardware.
+
+## 9.0
+| Test | Resultaat |
+|---|---|
+| `npm test` (unit- en integratietests, inclusief nieuwe `tests/p90.test.mjs`) | **183/183** geslaagd. Daarin: geometrie (geen keerlussen of sprongen) op alle 70 routes, landgebruik op alle 70 routes, compatibele standaardtrein per route, weer, profielen, auto-exposure, framerate-onafhankelijke fysica (30/60/144 fps en haperend). |
+| `tools/stationcheck.mjs --all` (bereikbaarheid) | **1276/1276 stations** volledig bereikbaar, waarvan 494 op de nieuwe routes. Elk perron is bewandeld met Player.update (1/30 s). Rapport: `docs/tests-9.0/stationcheck.json`. |
+| `tests/e2e/routes90.cjs` (8 nieuwe routes in de echte game, machinist, 20 s rijden) | **8/8**: Köln–Dortmund, Brussel–Charleroi, Paris–Lyon, Salzburg–Wien, Basel–Zürich, Utrecht–Eindhoven, Frankfurt–Fulda, Karlsruhe–Basel. Geen JS-fouten, landgebruik geladen, verkeer actief. Screenshots: `docs/tests-9.0/route_*.png`. |
+| `tests/e2e/nav90.cjs` (navigatie naar elk doel, echte beweging) | Brugge: **7/7** doelen bereikt (4 perrons, winkel, ticketautomaat, uitgang). |
+| `tests/e2e/tp90.cjs` (derdepersoonscamera) | Geslaagd. De camera staat 2,8 m achter de speler en wordt bij een muur ingekort tot 0,35 m; lopen werkt. Screenshot: `thirdperson_brugge.png`. |
+| `tests/e2e/packs90.cjs` (wereldpakketten via `python3 -m http.server`) | Geslaagd: pauzeren na 2 bestanden, hervatten, SHA-256-controle, een bewust beschadigd bestand gedetecteerd en hersteld, verwijderen, en **offline laden via de service worker** met het netwerk uit. |
+| `tests/e2e/tunnel81.cjs` (regressie, nu met auto-exposure) | Geslaagd: inrit 0,24, in de tunnel 0,22, uitrit 0,42 gemiddelde helderheid. Geen wit scherm (≤ 0,1 % uitgebrande pixels) en niet zwart. |
+| `tests/e2e/journey81.cjs` (regressie: plein → onderdoorgang → trap → perron → instappen → lopen in rijdende trein → bovendek → uitstappen → plein) | **10/10** |
+| `tests/e2e/assist81.cjs` (regressie: botsingsweergave, speler herstellen) | Geslaagd |
+| `tests/e2e/cc90.cjs` (Control Center onder `python3 -m http.server`, spel in tweede tabblad) | Geslaagd: 70 routes in de kwaliteitstabel, dekkingskaarten en live prestaties (draw calls, chunks, geheugen) uit het spel |
+| Live weer (Open-Meteo) | **Niet echt getest**: de API is niet bereikbaar vanuit de testomgeving. De WMO-mapping en de offline-terugval zijn getest. |
+| Safari / M4 / echte GPU | **Niet getest** |
+
 
 Alle resultaten hieronder zijn echt uitgevoerd in de ontwikkelomgeving: een Linux-container met Node 22 en Chromium met SwiftShader (software-rendering). Er is **niet** getest op echte GPU's, Windows, macOS of mobiele toestellen.
 

@@ -2,6 +2,19 @@
 
 | Onderdeel | Status | Waar |
 |---|---|---|
+| 9.0 28 nieuwe echte routes (70 in totaal, 8 landen) | ✅ | `tools/routegen/routes.json` (`v90`), `data/routes/` |
+| 9.0 Landgebruik en gebouwen (OSM/Overture) voor alle nieuwe routes | ✅ | `data/world/lc/` |
+| 9.0 Auto-exposure (oogaanpassing) | ✅ | `src/rendering/eyeAdapt.js` |
+| 9.0 Profielen Battery Saver … Extreme Reality | ✅ | `src/core/settings.js` |
+| 9.0 Geen rendering in een verborgen tabblad | ✅ | `src/main.js` |
+| 9.0 Motregen, hagel, rijp/vorst (met adhesie) | ✅ | `src/weather/weather.js` |
+| 9.0 Live weer geografisch tijdens de reis (optioneel, offline-terugval) | ✅ | `src/gameplay/game.js` |
+| 9.0 Navigatie naar perron, winkel, automaat of uitgang | ✅ | `src/gameplay/assist.js` |
+| 9.0 Derdepersoonscamera (eenvoudige avatar) | ✅ | `src/gameplay/game.js`, `src/passengers/player.js` |
+| 9.0 Wereldpakketten (downloadbeheer, SHA-256, offline) | ✅ | `src/world/packs.js`, `sw.js`, `tools/worldpacks/` |
+| 9.0 Control Center: live prestaties, dekking en datakwaliteit | ✅ | `tools/control/index.html` |
+| 9.0 WebGPU-renderer | ❌ niet gebouwd | (WebGL2) |
+| 9.0 150 treintypes / 60 cabines / 100 handgebouwde stations | ❌ niet gehaald | zie LIMITATIONS |
 | 8.0 Grand Station (galerij, roltrappen, lift, winkels) | ✅ | `src/stations/concourse.js`, `src/stations/vertical.js` |
 | 8.0 Winkels met openingsuren en portemonnee | ✅ | `src/gameplay/shops.js` |
 | 8.0 Slapen in de nachttrein, nieuwe interieurs | ✅ | `src/gameplay/passenger.js`, `src/trains/interior.js` |

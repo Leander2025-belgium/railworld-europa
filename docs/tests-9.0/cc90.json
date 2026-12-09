@@ -1,0 +1,14 @@
+{
+ "cards": [
+  "Speelbare routes | 70 | 8 landen: AT BE CH DE DK FR LU NL",
+  "Routekilometers | 9.048 km | som van routes (overlap mogelijk) · doel 25.000",
+  "Stations | 1.276 op routes | 14.571 in de OSM-stationslijst",
+  "Treintypes | 60 | doel 150 unieke modellen",
+  "Datakwaliteit | 70 / 70 routes volledig | 0 met waarschuwingen",
+  "Bronnen | OSM · Overture · Terrarium-DEM | ODbL / open data · Open-Meteo (optioneel, live weer)"
+ ],
+ "qaRows": 70,
+ "live": "FPS | 0 | low | Frametijd | – ms | p95 – · max – · CPU 126.22 ms | Draw calls | 490 | 1.19 M driehoeken | Chunks | 7 | treinen 11 (getekend 1) · stations 1 | Geheugen | 215 MB JS-heap | 371 geometrieën · 87 texturen | GPU | ? | resolutie ×1 · zicht 3200 m · koeln-dortmund · driver",
+ "errors": [],
+ "pass": true
+}
