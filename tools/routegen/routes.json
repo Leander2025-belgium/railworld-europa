@@ -2089,7 +2089,7 @@
   },
   {
    "id": "innsbruck-brenner",
-   "name": "Innsbruck – Patsch – Matrei – Steinach – Gries am Brenner",
+   "name": "Innsbruck – Patsch – Matrei – Steinach – Gries am Brenner – Brenner/Brennero",
    "line": "Brennerbahn",
    "country": "AT",
    "classes": [
@@ -2101,13 +2101,28 @@
     "Patsch",
     "Matrei am Brenner",
     "Steinach am Brenner",
-    "St. Jodok am Brenner",
-    "Gries am Brenner"
+    {
+     "wp": [
+      11.504267,
+      47.063842
+     ],
+     "label": "St. Jodok"
+    },
+    {
+     "wp": [
+      11.492562,
+      47.061444
+     ],
+     "label": "Schmirntal-lus"
+    },
+    "Gries am Brenner",
+    "Brenner - Brennero"
    ],
    "majors": [
     "Innsbruck Hauptbahnhof",
     "Steinach am Brenner",
-    "Gries am Brenner"
+    "Gries am Brenner",
+    "Brenner - Brennero"
    ],
    "vmax": 100,
    "sections": [],
@@ -2171,7 +2186,8 @@
      "num": 43001,
      "freight": true
     }
-   ]
+   ],
+   "cc": "AT,IT"
   },
   {
    "id": "gouvy-liege",
@@ -13482,6 +13498,458 @@
      ],
      "freight": true,
      "num": 34181,
+     "dwell": 0
+    }
+   ],
+   "v90": true,
+   "v90b": true
+  },
+  {
+   "id": "kobenhavn-malmo",
+   "name": "København H – Ørestad – Københavns Lufthavn – Hyllie – Malmö C",
+   "line": "Øresundsbanen",
+   "country": "SE",
+   "cc": "DK,SE",
+   "classes": [
+    "standard_gauge",
+    "unknown"
+   ],
+   "via": [
+    "Københavns Hovedbanegård",
+    {
+     "n": "Københavns Lufthavn Kastrup",
+     "cc": "DK"
+    },
+    "Hyllie",
+    "Malmö central"
+   ],
+   "majors": [
+    "Københavns Hovedbanegård",
+    "Hyllie",
+    "Malmö central"
+   ],
+   "vmax": 200,
+   "sections": [],
+   "electrification": "25 kV 50 Hz / 15 kV 16,7 Hz",
+   "protection": "ATC / ETCS",
+   "defaultTrain": "sj_x2000",
+   "maxGrade": 0.015,
+   "minSpacing": 1200,
+   "lines": [
+    {
+     "id": "IC",
+     "product": "IC",
+     "label": "X2000 / Øresund",
+     "trains": [
+      "sj_x2000"
+     ],
+     "every": 60,
+     "first": "05:40",
+     "last": "22:10",
+     "stops": "major",
+     "num": 34101,
+     "dwell": 60
+    },
+    {
+     "id": "GZ",
+     "product": "GZ",
+     "label": "Goederentrein",
+     "trains": [
+      "br193"
+     ],
+     "every": 120,
+     "first": "05:10",
+     "last": "21:10",
+     "stops": [
+      "Københavns Hovedbanegård",
+      "Malmö central"
+     ],
+     "freight": true,
+     "num": 34181,
+     "dwell": 0
+    }
+   ],
+   "v90": true,
+   "v90b": true
+  },
+  {
+   "id": "fredericia-odense",
+   "name": "Fredericia – Middelfart – Odense",
+   "line": "Den fynske hovedbane",
+   "country": "DK",
+   "cc": "DK",
+   "classes": [
+    "standard_gauge",
+    "unknown"
+   ],
+   "via": [
+    "Fredericia",
+    "Middelfart",
+    "Odense"
+   ],
+   "majors": [
+    "Fredericia",
+    "Middelfart",
+    "Odense"
+   ],
+   "vmax": 180,
+   "sections": [],
+   "electrification": "25 kV 50 Hz",
+   "protection": "ATC / ETCS",
+   "defaultTrain": "dsb_ic3",
+   "maxGrade": 0.012,
+   "minSpacing": 1200,
+   "lines": [
+    {
+     "id": "IC",
+     "product": "IC",
+     "label": "InterCity",
+     "trains": [
+      "dsb_ic3",
+      "dsb_vectron"
+     ],
+     "every": 30,
+     "first": "05:40",
+     "last": "22:10",
+     "stops": "major",
+     "num": 34201,
+     "dwell": 60
+    },
+    {
+     "id": "R",
+     "product": "RE",
+     "label": "Regionaltog",
+     "trains": [
+      "dsb_ir4"
+     ],
+     "every": 60,
+     "first": "05:20",
+     "last": "22:20",
+     "stops": "all",
+     "num": 34251,
+     "dwell": 40
+    },
+    {
+     "id": "GZ",
+     "product": "GZ",
+     "label": "Goederentrein",
+     "trains": [
+      "br189"
+     ],
+     "every": 120,
+     "first": "05:10",
+     "last": "21:10",
+     "stops": [
+      "Fredericia",
+      "Odense"
+     ],
+     "freight": true,
+     "num": 34281,
+     "dwell": 0
+    }
+   ],
+   "v90": true,
+   "v90b": true
+  },
+  {
+   "id": "leiden-rotterdam",
+   "name": "Leiden Centraal – Den Haag HS – Delft – Rotterdam Centraal",
+   "line": "Oude Lijn",
+   "country": "NL",
+   "cc": "NL",
+   "classes": [
+    "standard_gauge",
+    "unknown"
+   ],
+   "via": [
+    "Leiden Centraal",
+    "Den Haag HS",
+    "Delft",
+    "Rotterdam Centraal"
+   ],
+   "majors": [
+    "Leiden Centraal",
+    "Den Haag HS",
+    "Delft",
+    "Rotterdam Centraal"
+   ],
+   "vmax": 140,
+   "sections": [],
+   "electrification": "1,5 kV DC",
+   "protection": "ATB-EG",
+   "defaultTrain": "ns_icng",
+   "maxGrade": 0.01,
+   "minSpacing": 1200,
+   "lines": [
+    {
+     "id": "IC",
+     "product": "IC",
+     "label": "Intercity",
+     "trains": [
+      "ns_icng",
+      "ns_virm"
+     ],
+     "every": 15,
+     "first": "05:40",
+     "last": "22:10",
+     "stops": "major",
+     "num": 34301,
+     "dwell": 60
+    },
+    {
+     "id": "R",
+     "product": "SPR",
+     "label": "Sprinter",
+     "trains": [
+      "ns_sng"
+     ],
+     "every": 60,
+     "first": "05:20",
+     "last": "22:20",
+     "stops": "all",
+     "num": 34351,
+     "dwell": 40
+    },
+    {
+     "id": "GZ",
+     "product": "GZ",
+     "label": "Goederentrein",
+     "trains": [
+      "br189"
+     ],
+     "every": 120,
+     "first": "05:10",
+     "last": "21:10",
+     "stops": [
+      "Leiden Centraal",
+      "Rotterdam Centraal"
+     ],
+     "freight": true,
+     "num": 34381,
+     "dwell": 0
+    }
+   ],
+   "v90": true,
+   "v90b": true
+  },
+  {
+   "id": "salzburg-schwarzach",
+   "name": "Salzburg Hbf – Hallein – Golling – Bischofshofen – Schwarzach-St. Veit",
+   "line": "Salzburg-Tiroler-Bahn",
+   "country": "AT",
+   "cc": "AT",
+   "classes": [
+    "standard_gauge",
+    "unknown"
+   ],
+   "via": [
+    "Salzburg Hauptbahnhof",
+    "Hallein",
+    "Golling-Abtenau",
+    "Bischofshofen",
+    "Schwarzach-St. Veit"
+   ],
+   "majors": [
+    "Salzburg Hauptbahnhof",
+    "Hallein",
+    "Golling-Abtenau",
+    "Bischofshofen",
+    "Schwarzach-St. Veit"
+   ],
+   "vmax": 140,
+   "sections": [],
+   "electrification": "15 kV 16,7 Hz",
+   "protection": "PZB / ETCS",
+   "defaultTrain": "obb_railjet",
+   "maxGrade": 0.015,
+   "minSpacing": 1200,
+   "lines": [
+    {
+     "id": "IC",
+     "product": "IC",
+     "label": "Railjet / IC",
+     "trains": [
+      "obb_railjet"
+     ],
+     "every": 60,
+     "first": "05:40",
+     "last": "22:10",
+     "stops": "major",
+     "num": 35101,
+     "dwell": 60
+    },
+    {
+     "id": "R",
+     "product": "REX",
+     "label": "Regionalexpress",
+     "trains": [
+      "obb_cityjet"
+     ],
+     "every": 60,
+     "first": "05:20",
+     "last": "22:20",
+     "stops": "all",
+     "num": 35151,
+     "dwell": 40
+    },
+    {
+     "id": "GZ",
+     "product": "GZ",
+     "label": "Goederentrein",
+     "trains": [
+      "br193"
+     ],
+     "every": 120,
+     "first": "05:10",
+     "last": "21:10",
+     "stops": [
+      "Salzburg Hauptbahnhof",
+      "Schwarzach-St. Veit"
+     ],
+     "freight": true,
+     "num": 35181,
+     "dwell": 0
+    }
+   ],
+   "v90": true,
+   "v90b": true
+  },
+  {
+   "id": "zuerich-arth-goldau",
+   "name": "Zürich HB – Thalwil – Zug – Arth-Goldau",
+   "line": "Zimmerberg / Zug–Arth-Goldau",
+   "country": "CH",
+   "cc": "CH",
+   "classes": [
+    "standard_gauge",
+    "unknown"
+   ],
+   "via": [
+    "Zürich Hauptbahnhof",
+    "Thalwil",
+    "Arth-Goldau"
+   ],
+   "majors": [
+    "Zürich Hauptbahnhof",
+    "Thalwil",
+    "Zug",
+    "Arth-Goldau"
+   ],
+   "vmax": 160,
+   "sections": [],
+   "electrification": "15 kV 16,7 Hz",
+   "protection": "ZUB / ETCS",
+   "defaultTrain": "sbb_re460",
+   "maxGrade": 0.02,
+   "minSpacing": 1200,
+   "lines": [
+    {
+     "id": "IC",
+     "product": "IC",
+     "label": "IC 2 / EC",
+     "trains": [
+      "sbb_re460"
+     ],
+     "every": 60,
+     "first": "05:40",
+     "last": "22:10",
+     "stops": "major",
+     "num": 35201,
+     "dwell": 60
+    },
+    {
+     "id": "R",
+     "product": "RE",
+     "label": "RegioExpress",
+     "trains": [
+      "flirt"
+     ],
+     "every": 60,
+     "first": "05:20",
+     "last": "22:20",
+     "stops": "all",
+     "num": 35251,
+     "dwell": 40
+    },
+    {
+     "id": "GZ",
+     "product": "GZ",
+     "label": "Goederentrein",
+     "trains": [
+      "br185"
+     ],
+     "every": 120,
+     "first": "05:10",
+     "last": "21:10",
+     "stops": [
+      "Zürich Hauptbahnhof",
+      "Arth-Goldau"
+     ],
+     "freight": true,
+     "num": 35281,
+     "dwell": 0
+    }
+   ],
+   "v90": true,
+   "v90b": true
+  },
+  {
+   "id": "saint-louis-basel",
+   "name": "Saint-Louis (Haut-Rhin) – Basel SBB",
+   "line": "Ligne Strasbourg–Bâle",
+   "country": "FR",
+   "cc": "FR,CH",
+   "classes": [
+    "standard_gauge",
+    "unknown"
+   ],
+   "via": [
+    "Saint-Louis (Haut-Rhin)",
+    "Basel SBB"
+   ],
+   "majors": [
+    "Saint-Louis (Haut-Rhin)",
+    "Basel SBB"
+   ],
+   "vmax": 140,
+   "sections": [],
+   "electrification": "25 kV 50 Hz / 15 kV 16,7 Hz",
+   "protection": "TVM 430 / KVB",
+   "defaultTrain": "tgv_duplex",
+   "maxGrade": 0.01,
+   "minSpacing": 3000,
+   "lines": [
+    {
+     "id": "IC",
+     "product": "IC",
+     "label": "TER 200",
+     "trains": [
+      "tgv_duplex",
+      "tgv_pos"
+     ],
+     "every": 60,
+     "first": "05:40",
+     "last": "22:10",
+     "stops": "major",
+     "num": 35301,
+     "dwell": 60
+    },
+    {
+     "id": "GZ",
+     "product": "GZ",
+     "label": "Goederentrein",
+     "trains": [
+      "sncf_bb26000"
+     ],
+     "every": 120,
+     "first": "05:10",
+     "last": "21:10",
+     "stops": [
+      "Saint-Louis (Haut-Rhin)",
+      "Basel SBB"
+     ],
+     "freight": true,
+     "num": 35381,
      "dwell": 0
     }
    ],

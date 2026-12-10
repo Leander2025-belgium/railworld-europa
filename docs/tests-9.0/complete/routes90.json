@@ -1,0 +1,47 @@
+[
+ {
+  "id": "london-birmingham",
+  "loadS": 8,
+  "report": false,
+  "sFront": 582,
+  "train": "avanti_390",
+  "km": 183.1,
+  "stations": 21,
+  "lc": 2721,
+  "chunks": 9,
+  "calls": 1108,
+  "simTrains": 14,
+  "errors": [],
+  "pass": true
+ },
+ {
+  "id": "wien-budapest",
+  "loadS": 8,
+  "report": false,
+  "sFront": 2324,
+  "train": "obb_railjet",
+  "km": 248.6,
+  "stations": 34,
+  "lc": 3688,
+  "chunks": 11,
+  "calls": 965,
+  "simTrains": 12,
+  "errors": [],
+  "pass": true
+ },
+ {
+  "id": "warszawa-krakow",
+  "loadS": 8,
+  "report": false,
+  "sFront": 2210,
+  "train": "pkp_ed250",
+  "km": 296.4,
+  "stations": 22,
+  "lc": 4343,
+  "chunks": 11,
+  "calls": 856,
+  "simTrains": 20,
+  "errors": [],
+  "pass": true
+ }
+]

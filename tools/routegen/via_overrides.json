@@ -737,5 +737,18 @@
  "verona-venezia": {
   "keepLoops": true,
   "noSmooth": true
+ },
+ "zuerich-arth-goldau": {
+  "via": [
+   "Zürich Hauptbahnhof",
+   "Thalwil",
+   "Arth-Goldau"
+  ],
+  "majors": [
+   "Zürich Hauptbahnhof",
+   "Thalwil",
+   "Zug",
+   "Arth-Goldau"
+  ]
  }
 }

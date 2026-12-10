@@ -775,6 +775,18 @@
     ],
     "first": "Rotterdam Centraal",
     "last": "Amsterdam Centraal"
+   },
+   {
+    "route": "leiden-rotterdam",
+    "routeName": "Leiden Centraal – Den Haag HS – Delft – Rotterdam Centraal",
+    "station": "rotterdam-centraal",
+    "name": "Rotterdam Centraal",
+    "pos": "end",
+    "dirs": [
+     -1
+    ],
+    "first": "Leiden Centraal",
+    "last": "Rotterdam Centraal"
    }
   ],
   "uic:8200100": [
@@ -839,6 +851,18 @@
     ],
     "first": "København H",
     "last": "Helsingør"
+   },
+   {
+    "route": "kobenhavn-malmo",
+    "routeName": "København H – Ørestad – Københavns Lufthavn – Hyllie – Malmö C",
+    "station": "k-benhavns-hovedbanegard",
+    "name": "Københavns Hovedbanegård",
+    "pos": "start",
+    "dirs": [
+     1
+    ],
+    "first": "Københavns Hovedbanegård",
+    "last": "Malmö central"
    }
   ],
   "wd:Q2203165": [
@@ -864,6 +888,18 @@
      -1
     ],
     "first": "Hamburg Hbf",
+    "last": "Odense"
+   },
+   {
+    "route": "fredericia-odense",
+    "routeName": "Fredericia – Middelfart – Odense",
+    "station": "odense",
+    "name": "Odense",
+    "pos": "end",
+    "dirs": [
+     -1
+    ],
+    "first": "Fredericia",
     "last": "Odense"
    }
   ],
@@ -936,7 +972,7 @@
    },
    {
     "route": "innsbruck-brenner",
-    "routeName": "Innsbruck – Patsch – Matrei – Steinach – Gries am Brenner",
+    "routeName": "Innsbruck – Patsch – Matrei – Steinach – Gries am Brenner – Brenner/Brennero",
     "station": "innsbruck-hauptbahnhof",
     "name": "Innsbruck Hauptbahnhof",
     "pos": "start",
@@ -944,7 +980,7 @@
      1
     ],
     "first": "Innsbruck Hauptbahnhof",
-    "last": "Gries am Brenner"
+    "last": "Brenner - Brennero"
    },
    {
     "route": "arlberg",
@@ -1531,6 +1567,258 @@
     "last": "Nürnberg Hauptbahnhof"
    }
   ],
+  "wd:Q2303504": [
+   {
+    "route": "hamburg-odense",
+    "routeName": "Hamburg – Neumünster – Rendsburg – Flensburg – Padborg – Odense",
+    "station": "middelfart",
+    "name": "Middelfart",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Hamburg Hbf",
+    "last": "Odense"
+   },
+   {
+    "route": "fredericia-odense",
+    "routeName": "Fredericia – Middelfart – Odense",
+    "station": "middelfart",
+    "name": "Middelfart",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Fredericia",
+    "last": "Odense"
+   }
+  ],
+  "wd:Q12321605": [
+   {
+    "route": "hamburg-odense",
+    "routeName": "Hamburg – Neumünster – Rendsburg – Flensburg – Padborg – Odense",
+    "station": "kavslunde",
+    "name": "Kavslunde",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Hamburg Hbf",
+    "last": "Odense"
+   },
+   {
+    "route": "fredericia-odense",
+    "routeName": "Fredericia – Middelfart – Odense",
+    "station": "kavslunde",
+    "name": "Kavslunde",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Fredericia",
+    "last": "Odense"
+   }
+  ],
+  "wd:Q12329690": [
+   {
+    "route": "hamburg-odense",
+    "routeName": "Hamburg – Neumünster – Rendsburg – Flensburg – Padborg – Odense",
+    "station": "n-rre-aaby",
+    "name": "Nørre Aaby",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Hamburg Hbf",
+    "last": "Odense"
+   },
+   {
+    "route": "fredericia-odense",
+    "routeName": "Fredericia – Middelfart – Odense",
+    "station": "n-rre-aaby",
+    "name": "Nørre Aaby",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Fredericia",
+    "last": "Odense"
+   }
+  ],
+  "wd:Q12309587": [
+   {
+    "route": "hamburg-odense",
+    "routeName": "Hamburg – Neumünster – Rendsburg – Flensburg – Padborg – Odense",
+    "station": "ejby",
+    "name": "Ejby",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Hamburg Hbf",
+    "last": "Odense"
+   },
+   {
+    "route": "fredericia-odense",
+    "routeName": "Fredericia – Middelfart – Odense",
+    "station": "ejby",
+    "name": "Ejby",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Fredericia",
+    "last": "Odense"
+   }
+  ],
+  "wd:Q12313592": [
+   {
+    "route": "hamburg-odense",
+    "routeName": "Hamburg – Neumünster – Rendsburg – Flensburg – Padborg – Odense",
+    "station": "gelsted",
+    "name": "Gelsted",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Hamburg Hbf",
+    "last": "Odense"
+   },
+   {
+    "route": "fredericia-odense",
+    "routeName": "Fredericia – Middelfart – Odense",
+    "station": "gelsted",
+    "name": "Gelsted",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Fredericia",
+    "last": "Odense"
+   }
+  ],
+  "wd:Q12300360": [
+   {
+    "route": "hamburg-odense",
+    "routeName": "Hamburg – Neumünster – Rendsburg – Flensburg – Padborg – Odense",
+    "station": "aarup",
+    "name": "Aarup",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Hamburg Hbf",
+    "last": "Odense"
+   },
+   {
+    "route": "fredericia-odense",
+    "routeName": "Fredericia – Middelfart – Odense",
+    "station": "aarup",
+    "name": "Aarup",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Fredericia",
+    "last": "Odense"
+   }
+  ],
+  "wd:Q12304298": [
+   {
+    "route": "hamburg-odense",
+    "routeName": "Hamburg – Neumünster – Rendsburg – Flensburg – Padborg – Odense",
+    "station": "bred",
+    "name": "Bred",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Hamburg Hbf",
+    "last": "Odense"
+   },
+   {
+    "route": "fredericia-odense",
+    "routeName": "Fredericia – Middelfart – Odense",
+    "station": "bred",
+    "name": "Bred",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Fredericia",
+    "last": "Odense"
+   }
+  ],
+  "wd:Q673732": [
+   {
+    "route": "hamburg-odense",
+    "routeName": "Hamburg – Neumünster – Rendsburg – Flensburg – Padborg – Odense",
+    "station": "tommerup",
+    "name": "Tommerup",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Hamburg Hbf",
+    "last": "Odense"
+   },
+   {
+    "route": "fredericia-odense",
+    "routeName": "Fredericia – Middelfart – Odense",
+    "station": "tommerup",
+    "name": "Tommerup",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Fredericia",
+    "last": "Odense"
+   }
+  ],
+  "wd:Q9293367": [
+   {
+    "route": "hamburg-odense",
+    "routeName": "Hamburg – Neumünster – Rendsburg – Flensburg – Padborg – Odense",
+    "station": "holmstrup",
+    "name": "Holmstrup",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Hamburg Hbf",
+    "last": "Odense"
+   },
+   {
+    "route": "fredericia-odense",
+    "routeName": "Fredericia – Middelfart – Odense",
+    "station": "holmstrup",
+    "name": "Holmstrup",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Fredericia",
+    "last": "Odense"
+   }
+  ],
   "uic:8863008": [
    {
     "route": "brussel-namen-luxembourg",
@@ -1559,6 +1847,146 @@
     "last": "Mons"
    }
   ],
+  "wd:Q2096609": [
+   {
+    "route": "rotterdam-amsterdam",
+    "routeName": "Rotterdam Centraal – Den Haag HS – Leiden Centraal – Schiphol – Amsterdam Centraal",
+    "station": "delft-campus",
+    "name": "Delft Campus",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Rotterdam Centraal",
+    "last": "Amsterdam Centraal"
+   },
+   {
+    "route": "leiden-rotterdam",
+    "routeName": "Leiden Centraal – Den Haag HS – Delft – Rotterdam Centraal",
+    "station": "delft-campus",
+    "name": "Delft Campus",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Leiden Centraal",
+    "last": "Rotterdam Centraal"
+   }
+  ],
+  "uic:8400280": [
+   {
+    "route": "rotterdam-amsterdam",
+    "routeName": "Rotterdam Centraal – Den Haag HS – Leiden Centraal – Schiphol – Amsterdam Centraal",
+    "station": "den-haag-hs",
+    "name": "Den Haag HS",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Rotterdam Centraal",
+    "last": "Amsterdam Centraal"
+   },
+   {
+    "route": "leiden-rotterdam",
+    "routeName": "Leiden Centraal – Den Haag HS – Delft – Rotterdam Centraal",
+    "station": "den-haag-hs",
+    "name": "Den Haag HS",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Leiden Centraal",
+    "last": "Rotterdam Centraal"
+   }
+  ],
+  "wd:Q3018599": [
+   {
+    "route": "rotterdam-amsterdam",
+    "routeName": "Rotterdam Centraal – Den Haag HS – Leiden Centraal – Schiphol – Amsterdam Centraal",
+    "station": "den-haag-mariahoeve",
+    "name": "Den Haag Mariahoeve",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Rotterdam Centraal",
+    "last": "Amsterdam Centraal"
+   },
+   {
+    "route": "leiden-rotterdam",
+    "routeName": "Leiden Centraal – Den Haag HS – Delft – Rotterdam Centraal",
+    "station": "den-haag-mariahoeve",
+    "name": "Den Haag Mariahoeve",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Leiden Centraal",
+    "last": "Rotterdam Centraal"
+   }
+  ],
+  "wd:Q2734929": [
+   {
+    "route": "rotterdam-amsterdam",
+    "routeName": "Rotterdam Centraal – Den Haag HS – Leiden Centraal – Schiphol – Amsterdam Centraal",
+    "station": "voorschoten",
+    "name": "Voorschoten",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Rotterdam Centraal",
+    "last": "Amsterdam Centraal"
+   },
+   {
+    "route": "leiden-rotterdam",
+    "routeName": "Leiden Centraal – Den Haag HS – Delft – Rotterdam Centraal",
+    "station": "voorschoten",
+    "name": "Voorschoten",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Leiden Centraal",
+    "last": "Rotterdam Centraal"
+   }
+  ],
+  "wd:Q5244819": [
+   {
+    "route": "rotterdam-amsterdam",
+    "routeName": "Rotterdam Centraal – Den Haag HS – Leiden Centraal – Schiphol – Amsterdam Centraal",
+    "station": "de-vink",
+    "name": "De Vink",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Rotterdam Centraal",
+    "last": "Amsterdam Centraal"
+   },
+   {
+    "route": "leiden-rotterdam",
+    "routeName": "Leiden Centraal – Den Haag HS – Delft – Rotterdam Centraal",
+    "station": "de-vink",
+    "name": "De Vink",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Leiden Centraal",
+    "last": "Rotterdam Centraal"
+   }
+  ],
   "wd:Q801075": [
    {
     "route": "rotterdam-amsterdam",
@@ -1584,6 +2012,18 @@
     ],
     "first": "Amsterdam Centraal",
     "last": "Leiden Centraal"
+   },
+   {
+    "route": "leiden-rotterdam",
+    "routeName": "Leiden Centraal – Den Haag HS – Delft – Rotterdam Centraal",
+    "station": "leiden-centraal",
+    "name": "Leiden Centraal",
+    "pos": "start",
+    "dirs": [
+     1
+    ],
+    "first": "Leiden Centraal",
+    "last": "Rotterdam Centraal"
    }
   ],
   "wd:Q2186815": [
@@ -1948,6 +2388,32 @@
     "last": "Lindau-Reutin"
    }
   ],
+  "uic:8300092": [
+   {
+    "route": "innsbruck-brenner",
+    "routeName": "Innsbruck – Patsch – Matrei – Steinach – Gries am Brenner – Brenner/Brennero",
+    "station": "brenner-brennero",
+    "name": "Brenner - Brennero",
+    "pos": "end",
+    "dirs": [
+     -1
+    ],
+    "first": "Innsbruck Hauptbahnhof",
+    "last": "Brenner - Brennero"
+   },
+   {
+    "route": "verona-brennero",
+    "routeName": "Verona Porta Nuova – Rovereto – Trento – Bolzano – Fortezza – Brennero",
+    "station": "brenner-brennero",
+    "name": "Brenner - Brennero",
+    "pos": "end",
+    "dirs": [
+     -1
+    ],
+    "first": "Verona Porta Nuova",
+    "last": "Brenner - Brennero"
+   }
+  ],
   "uic:8014008": [
    {
     "route": "frankfurt-mannheim",
@@ -1998,6 +2464,32 @@
     "last": "Karlsruhe Hauptbahnhof"
    }
   ],
+  "uic:8505004": [
+   {
+    "route": "gotthard",
+    "routeName": "Gotthard-Bergstrecke: Arth-Goldau – Erstfeld – Göschenen – Airolo – Bellinzona",
+    "station": "arth-goldau",
+    "name": "Arth-Goldau",
+    "pos": "start",
+    "dirs": [
+     1
+    ],
+    "first": "Arth-Goldau",
+    "last": "Bellinzona"
+   },
+   {
+    "route": "zuerich-arth-goldau",
+    "routeName": "Zürich HB – Thalwil – Zug – Arth-Goldau",
+    "station": "arth-goldau",
+    "name": "Arth-Goldau",
+    "pos": "end",
+    "dirs": [
+     -1
+    ],
+    "first": "Zürich Hauptbahnhof",
+    "last": "Arth-Goldau"
+   }
+  ],
   "uic:8101097": [
    {
     "route": "semmering",
@@ -2024,6 +2516,32 @@
     ],
     "first": "Salzburg Hauptbahnhof",
     "last": "Wien Hauptbahnhof"
+   }
+  ],
+  "uic:8100044": [
+   {
+    "route": "tauern",
+    "routeName": "Tauernbahn: Schwarzach-St. Veit – Bad Gastein – Mallnitz – Spittal – Villach",
+    "station": "schwarzach-st-veit",
+    "name": "Schwarzach-St. Veit",
+    "pos": "start",
+    "dirs": [
+     1
+    ],
+    "first": "Schwarzach-St. Veit",
+    "last": "Villach Hauptbahnhof"
+   },
+   {
+    "route": "salzburg-schwarzach",
+    "routeName": "Salzburg Hbf – Hallein – Golling – Bischofshofen – Schwarzach-St. Veit",
+    "station": "schwarzach-st-veit",
+    "name": "Schwarzach-St. Veit",
+    "pos": "end",
+    "dirs": [
+     -1
+    ],
+    "first": "Salzburg Hauptbahnhof",
+    "last": "Schwarzach-St. Veit"
    }
   ],
   "uic:8029034": [
@@ -2610,6 +3128,32 @@
     "last": "Rostock Hauptbahnhof"
    }
   ],
+  "uic:8718213": [
+   {
+    "route": "selestat-saint-louis",
+    "routeName": "Elzas: Sélestat – Colmar – Mulhouse – Saint-Louis",
+    "station": "saint-louis-haut-rhin",
+    "name": "Saint-Louis (Haut-Rhin)",
+    "pos": "end",
+    "dirs": [
+     -1
+    ],
+    "first": "Sélestat",
+    "last": "Saint-Louis (Haut-Rhin)"
+   },
+   {
+    "route": "saint-louis-basel",
+    "routeName": "Saint-Louis (Haut-Rhin) – Basel SBB",
+    "station": "saint-louis-haut-rhin",
+    "name": "Saint-Louis (Haut-Rhin)",
+    "pos": "start",
+    "dirs": [
+     1
+    ],
+    "first": "Saint-Louis (Haut-Rhin)",
+    "last": "Basel SBB"
+   }
+  ],
   "uic:8503000": [
    {
     "route": "zuerich-chur",
@@ -2646,6 +3190,156 @@
     ],
     "first": "Zürich Hauptbahnhof",
     "last": "St. Gallen"
+   },
+   {
+    "route": "zuerich-arth-goldau",
+    "routeName": "Zürich HB – Thalwil – Zug – Arth-Goldau",
+    "station": "zurich-hauptbahnhof",
+    "name": "Zürich Hauptbahnhof",
+    "pos": "start",
+    "dirs": [
+     1
+    ],
+    "first": "Zürich Hauptbahnhof",
+    "last": "Arth-Goldau"
+   }
+  ],
+  "uic:8503011": [
+   {
+    "route": "zuerich-chur",
+    "routeName": "Zürich HB – Thalwil – Ziegelbrücke – Sargans – Landquart – Chur",
+    "station": "zurich-wiedikon",
+    "name": "Zürich Wiedikon",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Zürich HB",
+    "last": "Chur"
+   },
+   {
+    "route": "zuerich-arth-goldau",
+    "routeName": "Zürich HB – Thalwil – Zug – Arth-Goldau",
+    "station": "zurich-wiedikon",
+    "name": "Zürich Wiedikon",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Zürich Hauptbahnhof",
+    "last": "Arth-Goldau"
+   }
+  ],
+  "uic:8503009": [
+   {
+    "route": "zuerich-chur",
+    "routeName": "Zürich HB – Thalwil – Ziegelbrücke – Sargans – Landquart – Chur",
+    "station": "zurich-wollishofen",
+    "name": "Zürich Wollishofen",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Zürich HB",
+    "last": "Chur"
+   },
+   {
+    "route": "zuerich-arth-goldau",
+    "routeName": "Zürich HB – Thalwil – Zug – Arth-Goldau",
+    "station": "zurich-wollishofen",
+    "name": "Zürich Wollishofen",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Zürich Hauptbahnhof",
+    "last": "Arth-Goldau"
+   }
+  ],
+  "uic:8503200": [
+   {
+    "route": "zuerich-chur",
+    "routeName": "Zürich HB – Thalwil – Ziegelbrücke – Sargans – Landquart – Chur",
+    "station": "kilchberg",
+    "name": "Kilchberg",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Zürich HB",
+    "last": "Chur"
+   },
+   {
+    "route": "zuerich-arth-goldau",
+    "routeName": "Zürich HB – Thalwil – Zug – Arth-Goldau",
+    "station": "kilchberg",
+    "name": "Kilchberg",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Zürich Hauptbahnhof",
+    "last": "Arth-Goldau"
+   }
+  ],
+  "uic:8503202": [
+   {
+    "route": "zuerich-chur",
+    "routeName": "Zürich HB – Thalwil – Ziegelbrücke – Sargans – Landquart – Chur",
+    "station": "thalwil",
+    "name": "Thalwil",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Zürich HB",
+    "last": "Chur"
+   },
+   {
+    "route": "zuerich-arth-goldau",
+    "routeName": "Zürich HB – Thalwil – Zug – Arth-Goldau",
+    "station": "thalwil",
+    "name": "Thalwil",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Zürich Hauptbahnhof",
+    "last": "Arth-Goldau"
+   }
+  ],
+  "wd:Q2883173": [
+   {
+    "route": "fredericia-aarhus",
+    "routeName": "Fredericia – Vejle – Horsens – Skanderborg – Aarhus H",
+    "station": "fredericia",
+    "name": "Fredericia",
+    "pos": "start",
+    "dirs": [
+     1
+    ],
+    "first": "Fredericia",
+    "last": "Aarhus H"
+   },
+   {
+    "route": "fredericia-odense",
+    "routeName": "Fredericia – Middelfart – Odense",
+    "station": "fredericia",
+    "name": "Fredericia",
+    "pos": "start",
+    "dirs": [
+     1
+    ],
+    "first": "Fredericia",
+    "last": "Odense"
    }
   ],
   "uic:8600087": [
@@ -2709,6 +3403,18 @@
      -1
     ],
     "first": "Basel Badischer Bahnhof",
+    "last": "Basel SBB"
+   },
+   {
+    "route": "saint-louis-basel",
+    "routeName": "Saint-Louis (Haut-Rhin) – Basel SBB",
+    "station": "basel-sbb",
+    "name": "Basel SBB",
+    "pos": "end",
+    "dirs": [
+     -1
+    ],
+    "first": "Saint-Louis (Haut-Rhin)",
     "last": "Basel SBB"
    }
   ],
@@ -3276,6 +3982,18 @@
     ],
     "first": "Salzburg Hauptbahnhof",
     "last": "Wien Hauptbahnhof"
+   },
+   {
+    "route": "salzburg-schwarzach",
+    "routeName": "Salzburg Hbf – Hallein – Golling – Bischofshofen – Schwarzach-St. Veit",
+    "station": "salzburg-hauptbahnhof",
+    "name": "Salzburg Hauptbahnhof",
+    "pos": "start",
+    "dirs": [
+     1
+    ],
+    "first": "Salzburg Hauptbahnhof",
+    "last": "Schwarzach-St. Veit"
    }
   ],
   "uic:8014063": [
@@ -5148,6 +5866,18 @@
      -1
     ],
     "first": "Göteborgs central",
+    "last": "Malmö central"
+   },
+   {
+    "route": "kobenhavn-malmo",
+    "routeName": "København H – Ørestad – Københavns Lufthavn – Hyllie – Malmö C",
+    "station": "malmo-central",
+    "name": "Malmö central",
+    "pos": "end",
+    "dirs": [
+     -1
+    ],
+    "first": "Københavns Hovedbanegård",
     "last": "Malmö central"
    }
   ],

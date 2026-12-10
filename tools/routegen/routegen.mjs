@@ -112,8 +112,8 @@ async function gen(spec, net, dem) {
   list.sort((a, b) => a.i - b.i);
   { const iA = spec.headTo ? 0 : nearestI(...proj([via[0].lon, via[0].lat]), 3)?.i ?? 0, iB = nearestI(...proj([via[via.length - 1].lon, via[via.length - 1].lat]), 3)?.i ?? N - 1; list = list.filter(s => s.req || (s.i >= iA - 5 && s.i <= iB + 5)); }
   // eindstations: perron volledig op het spoor (kopstation: midden van het perron een halve perronlengte vóór het eind)
-  const minSp = spec.minSpacing || 1800; const out = [];
-  for (const s of list) { const prev = out[out.length - 1]; if (prev && (s.i - prev.i) * STEP < minSp) { if (s.req && !prev.req) out[out.length - 1] = s; continue; } out.push(s); }
+  const minSp = spec.minSpacing || 1800; const out = []; const MJ = new Set(spec.majors || []); const rank = s => s.req ? 2 : MJ.has(s.osm) ? 1 : 0; // via > hoofdstation (majors) > overige halte
+  for (const s of list) { const prev = out[out.length - 1]; if (prev && (s.i - prev.i) * STEP < minSp) { if (rank(s) > rank(prev)) out[out.length - 1] = s; continue; } out.push(s); }
   const majors = new Set(spec.majors || []);
   const stations = out.map((s, k) => {
     const name = (spec.rename && spec.rename[s.osm]) || s.name || s.osm; const major = majors.has(s.osm) || s.layout === 'hbf';
@@ -179,6 +179,6 @@ log('netwerk laden…'); const net = new RailNetwork(ccs.map(cc => J('data/world
 log(`${net.edges.length} randen, ${net.nodeEdges.size} knooppunten`);
 const dem = new DEM(path.join(ROOT, 'tools/cache/dem'), 12);
 const idxFile = path.join(ROOT, 'data/routes/index.json'); const index = fs.existsSync(idxFile) ? JSON.parse(fs.readFileSync(idxFile, 'utf8')) : { routes: [] };
-for (const spec of todo) { try { const r = await gen(spec, net, dem); index.routes = index.routes.filter(x => x.id !== r.id).concat([r]); } catch (e) { console.error('MISLUKT', spec.id, e.message); process.exitCode = 1; } }
+for (const spec of todo) { try { const r = await gen(spec, net, dem); index.routes = index.routes.filter(x => x.id !== r.id).concat([r]); } catch (e) { console.error('MISLUKT', spec.id, e.message, process.env.RG_STACK ? e.stack : ''); process.exitCode = 1; } }
 index.routes.sort((a, b) => specs.findIndex(s => s.id === a.id) - specs.findIndex(s => s.id === b.id));
 fs.writeFileSync(idxFile, JSON.stringify(index, null, 1));

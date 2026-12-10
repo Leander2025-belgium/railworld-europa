@@ -1,26 +1,20 @@
 [
  {
-  "routes": 110,
-  "km": 13697,
+  "routes": 139,
+  "km": 17838,
   "countries": [
-   "DE",
-   "BE",
-   "NL",
-   "LU",
-   "DK",
    "AT",
+   "BE",
    "CH",
-   "FR",
    "CZ",
-   "HU"
-  ]
- },
- {
-  "routes": 11,
-  "km": 1769,
-  "countries": [
+   "DE",
+   "DK",
+   "FR",
+   "HU",
    "IT",
-   "AT"
+   "LU",
+   "NL",
+   "SE"
   ]
  },
  {
@@ -28,33 +22,16 @@
   "km": 1895,
   "countries": [
    "PL"
-  ]
- },
- {
-  "routes": 7,
-  "km": 1516,
-  "countries": [
-   "SE"
-  ]
- },
- {
-  "routes": 6,
-  "km": 773,
-  "countries": [
-   "GB"
-  ]
- },
- {
-  "routes": 4,
-  "km": 625,
-  "countries": [
-   "GB"
   ],
   "ids": [
-   "london-peterborough",
-   "peterborough-york",
-   "york-newcastle",
-   "newcastle-edinburgh"
+   "warszawa-krakow",
+   "warszawa-gdansk",
+   "warszawa-poznan",
+   "wroclaw-krakow",
+   "poznan-wroclaw",
+   "krakow-przemysl",
+   "rzepin-poznan",
+   "lodz-warszawa"
   ]
  },
  {
@@ -72,13 +49,28 @@
  },
  {
   "routes": 2,
-  "km": 249,
+  "km": 907,
   "countries": [
-   "DK"
+   "FR"
   ],
   "ids": [
-   "fredericia-aarhus",
-   "aarhus-aalborg"
+   "paris-bordeaux",
+   "paris-rennes"
+  ]
+ },
+ {
+  "routes": 6,
+  "km": 773,
+  "countries": [
+   "GB"
+  ],
+  "ids": [
+   "london-birmingham",
+   "rugby-crewe",
+   "stafford-manchester",
+   "crewe-preston",
+   "preston-carlisle",
+   "carlisle-glasgow"
   ]
  },
  {
@@ -93,6 +85,19 @@
   ]
  },
  {
+  "routes": 4,
+  "km": 625,
+  "countries": [
+   "GB"
+  ],
+  "ids": [
+   "london-peterborough",
+   "peterborough-york",
+   "york-newcastle",
+   "newcastle-edinburgh"
+  ]
+ },
+ {
   "routes": 2,
   "km": 408,
   "countries": [
@@ -104,76 +109,13 @@
   ]
  },
  {
-  "routes": 2,
-  "km": 907,
-  "countries": [
-   "FR"
-  ],
-  "ids": [
-   "paris-bordeaux",
-   "paris-rennes"
-  ]
- },
- {
-  "routes": 2,
-  "km": 190,
-  "countries": [
-   "FR",
-   "ES"
-  ],
-  "ids": [
-   "perpignan-figueres",
-   "sete-perpignan"
-  ]
- },
- {
   "routes": 1,
-  "km": 140,
+  "km": 332,
   "countries": [
-   "CH"
+   "IT"
   ],
   "ids": [
-   "gotthard"
-  ]
- },
- {
-  "routes": 1,
-  "km": 113,
-  "countries": [
-   "AT"
-  ],
-  "ids": [
-   "tauern"
-  ]
- },
- {
-  "routes": 1,
-  "km": 92,
-  "countries": [
-   "FR"
-  ],
-  "ids": [
-   "selestat-saint-louis"
-  ]
- },
- {
-  "routes": 1,
-  "km": 184,
-  "countries": [
-   "ES"
-  ],
-  "ids": [
-   "madrid-valladolid"
-  ]
- },
- {
-  "routes": 1,
-  "km": 181,
-  "countries": [
-   "HU"
-  ],
-  "ids": [
-   "budapest-miskolc"
+   "spezia-civitavecchia"
   ]
  },
  {
@@ -198,22 +140,44 @@
  },
  {
   "routes": 1,
-  "km": 332,
-  "countries": [
-   "IT"
-  ],
-  "ids": [
-   "spezia-civitavecchia"
-  ]
- },
- {
-  "routes": 1,
   "km": 219,
   "countries": [
    "GB"
   ],
   "ids": [
    "london-newport"
+  ]
+ },
+ {
+  "routes": 2,
+  "km": 190,
+  "countries": [
+   "ES",
+   "FR"
+  ],
+  "ids": [
+   "perpignan-figueres",
+   "sete-perpignan"
+  ]
+ },
+ {
+  "routes": 1,
+  "km": 184,
+  "countries": [
+   "ES"
+  ],
+  "ids": [
+   "madrid-valladolid"
+  ]
+ },
+ {
+  "routes": 1,
+  "km": 181,
+  "countries": [
+   "HU"
+  ],
+  "ids": [
+   "budapest-miskolc"
   ]
  }
 ]

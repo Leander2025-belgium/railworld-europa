@@ -1,8 +1,8 @@
 {
- "generated": "2026-12-10T10:26:56.079Z",
- "routes": 169,
- "km": 25889,
- "stations": 2977,
+ "generated": "2026-12-10T10:35:13.992Z",
+ "routes": 175,
+ "km": 26151,
+ "stations": 3009,
  "countries": [
   "AT",
   "BE",
@@ -24,11 +24,30 @@
  "trains": 76,
  "trainsVariantOnSharedShape": 16,
  "shapeFamilies": 25,
+ "components": 15,
+ "largestComponent": {
+  "routes": 139,
+  "km": 17838,
+  "countries": [
+   "AT",
+   "BE",
+   "CH",
+   "CZ",
+   "DE",
+   "DK",
+   "FR",
+   "HU",
+   "IT",
+   "LU",
+   "NL",
+   "SE"
+  ]
+ },
  "perCountry": {
   "AT": {
-   "routes": 11,
-   "km": 1049,
-   "stations": 160
+   "routes": 12,
+   "km": 1114,
+   "stations": 177
   },
   "BE": {
    "routes": 19,
@@ -36,9 +55,9 @@
    "stations": 207
   },
   "CH": {
-   "routes": 13,
-   "km": 1043,
-   "stations": 223
+   "routes": 15,
+   "km": 1092,
+   "stations": 231
   },
   "CZ": {
    "routes": 8,
@@ -51,9 +70,9 @@
    "stations": 1009
   },
   "DK": {
-   "routes": 5,
-   "km": 663,
-   "stations": 64
+   "routes": 7,
+   "km": 750,
+   "stations": 68
   },
   "ES": {
    "routes": 6,
@@ -61,8 +80,8 @@
    "stations": 20
   },
   "FR": {
-   "routes": 12,
-   "km": 2532,
+   "routes": 13,
+   "km": 2536,
    "stations": 99
   },
   "GB": {
@@ -86,9 +105,9 @@
    "stations": 24
   },
   "NL": {
-   "routes": 10,
-   "km": 825,
-   "stations": 88
+   "routes": 11,
+   "km": 863,
+   "stations": 89
   },
   "PL": {
    "routes": 8,
@@ -96,9 +115,9 @@
    "stations": 270
   },
   "SE": {
-   "routes": 7,
-   "km": 1516,
-   "stations": 118
+   "routes": 8,
+   "km": 1534,
+   "stations": 120
   }
  }
 }

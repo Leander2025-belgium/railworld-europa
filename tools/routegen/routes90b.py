@@ -18,6 +18,7 @@ C = {
  'AT': dict(el='15 kV 16,7 Hz', prot='PZB / ETCS', ic=['obb_railjet'], loc=['obb_cityjet'], fr=['br193'], rp='REX', rl='Regionalexpress'),
  'CH': dict(el='15 kV 16,7 Hz', prot='ZUB / ETCS', ic=['sbb_re460'], loc=['flirt'], fr=['br185'], rp='RE', rl='RegioExpress'),
  'NL': dict(el='1,5 kV DC', prot='ATB-EG', ic=['ns_icng', 'ns_virm'], loc=['ns_sng'], fr=['br189'], rp='SPR', rl='Sprinter'),
+ 'DK': dict(el='25 kV 50 Hz', prot='ATC / ETCS', ic=['dsb_ic3', 'dsb_vectron'], loc=['dsb_ir4'], fr=['br189'], rp='RE', rl='Regionaltog'),
  'BE': dict(el='3 kV DC', prot='TBL1+ / ETCS', ic=['nmbs_am08', 'nmbs_i11'], loc=['nmbs_am96', 'nmbs_am80'], fr=['lineas_hle13'], rp='L', rl='Lokale trein'),
 }
 def spec(id, name, line, cc, via, vmax, grade=0.02, spacing=3000, ic_label='IC', ic_every=60, loc=True, hs=False, num=1, ic=None, lc=None, el=None, prot=None, ccs=None, **kw):
@@ -167,6 +168,16 @@ NEW = [x for x in NEW if x['id'] not in ('zuerich-luzern', 'olten-luzern')]  # L
 
 NEW += [  # batch 8: koppeling Duits ↔ Zwitsers net (echte ICE-verbinding Basel Bad Bf – Basel SBB)
  spec('basel-verbindungsbahn', 'Basel Badischer Bahnhof – Rheinbrücke – Basel SBB', 'Basler Verbindungsbahn', 'CH', ['Basel Badischer Bahnhof', 'Basel SBB'], 80, 0.02, ic_label='ICE / IC', ic=['ice4'], ccs='DE,CH', el='15 kV 16,7 Hz', prot='PZB / ZUB / ETCS', num=341, loc=False),
+]
+NEW += [  # batch 9: echte koppelingen tussen netwerkdelen (Øresund, Lillebælt, Oude Lijn)
+ spec('kobenhavn-malmo', 'København H – Ørestad – Københavns Lufthavn – Hyllie – Malmö C', 'Øresundsbanen', 'SE', ['Københavns Hovedbanegård', {'n': 'Københavns Lufthavn Kastrup', 'cc': 'DK'}, 'Hyllie', 'Malmö central'], 200, 0.015, ic_label='X2000 / Øresund', ic=['sj_x2000'], loc=False, el='25 kV 50 Hz / 15 kV 16,7 Hz', prot='ATC / ETCS', ccs='DK,SE', num=341, minSpacing=1200),
+ spec('fredericia-odense', 'Fredericia – Middelfart – Odense', 'Den fynske hovedbane', 'DK', ['Fredericia', 'Middelfart', 'Odense'], 180, 0.012, ic_label='InterCity', ic_every=30, num=342, minSpacing=1200),
+ spec('leiden-rotterdam', 'Leiden Centraal – Den Haag HS – Delft – Rotterdam Centraal', 'Oude Lijn', 'NL', ['Leiden Centraal', 'Den Haag HS', 'Delft', 'Rotterdam Centraal'], 140, 0.01, ic_label='Intercity', ic_every=15, num=343, minSpacing=1200),
+]
+NEW += [  # batch 10: echte aansluitingen van losse routes op het hoofdnet
+ spec('salzburg-schwarzach', 'Salzburg Hbf – Hallein – Golling – Bischofshofen – Schwarzach-St. Veit', 'Salzburg-Tiroler-Bahn', 'AT', ['Salzburg Hauptbahnhof', 'Hallein', 'Golling-Abtenau', 'Bischofshofen', 'Schwarzach-St. Veit'], 140, 0.015, ic_label='Railjet / IC', ic_every=60, num=351, minSpacing=1200),
+ spec('zuerich-arth-goldau', 'Zürich HB – Thalwil – Zug – Arth-Goldau', 'Zimmerberg / Zug–Arth-Goldau', 'CH', ['Zürich Hauptbahnhof', 'Thalwil', 'Zug', 'Arth-Goldau'], 160, 0.02, ic_label='IC 2 / EC', ic_every=60, num=352, minSpacing=1200),
+ spec('saint-louis-basel', 'Saint-Louis (Haut-Rhin) – Basel SBB', 'Ligne Strasbourg–Bâle', 'FR', ['Saint-Louis (Haut-Rhin)', 'Basel SBB'], 140, 0.01, ic_label='TER 200', ic=['sncf_bb26000'] if False else None, loc=False, ccs='FR,CH', el='25 kV 50 Hz / 15 kV 16,7 Hz', num=353),
 ]
 import os
 if os.path.exists('tools/routegen/via_overrides.json'):

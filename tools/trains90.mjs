@@ -42,7 +42,7 @@ const N = [
  mk('ic101', { id: 'sj_x2000', name: 'SJ X 2000', model: 'X2 + 5 rijtuigen + stuurstandrijtuig, kantelbak', cat: 'hst', built: 1990, family: 'loco', loco: 'br101', tilt: true,
   livery: { body: '#a7aaad', stripe: '#1f2a44', window: '#141b24', loco: '#a7aaad', locoAccent: '#1f2a44' }, formation: ['br101', 'ic_a', 'ic_a', 'ic_b', 'ic_b', 'ic_b', 'ic_ctrlR'], carLen: { br101: 17.4, ic_a: 24.4, ic_b: 24.4 }, seats: 309,
   phys: { massT: 365, powerKW: 3260, tractiveKN: 160, vmax: 200 }, desc: 'Zweedse kantelbaktrein Stockholm–Göteborg/Malmö. Vorm: locomotief + IC-rijtuigen (generiek), eigen livery en lengtes.',
-  country: 'SE', volts: ['15kV'], protect: ['ATC', 'ETCS'], admit: ['SE', 'DK'] }),
+  country: 'SE', volts: ['15kV', '25kV'], protect: ['ATC', 'ETCS'], admit: ['SE', 'DK'] }),
  mk('coradia', { id: 'sj_x55', name: 'SJ X 55 (Regina)', model: 'Bombardier Regina X55, 4 rijtuigen', cat: 'ic', built: 2011, family: 'coradia', cab: 'emu', sound: 'emu',
   livery: { body: '#1f2a44', stripe: '#a7aaad', window: '#141b24', front: '#1f2a44' }, formation: ['core', 'corm', 'corm', 'coreR'], carLen: { core: 27.6, corm: 26.6, coreR: 27.6 }, seats: 230,
   phys: { massT: 225, powerKW: 2120, tractiveKN: 150, vmax: 200 }, desc: 'Snel breedbak-treinstel van SJ. Vorm: generiek treinstel (Coradia-familie), eigen livery en lengtes.',

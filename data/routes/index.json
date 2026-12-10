@@ -2710,74 +2710,74 @@
   },
   {
    "id": "innsbruck-brenner",
-   "name": "Innsbruck – Patsch – Matrei – Steinach – Gries am Brenner",
+   "name": "Innsbruck – Patsch – Matrei – Steinach – Gries am Brenner – Brenner/Brennero",
    "country": "AT",
    "electrification": "15 kV 16,7 Hz",
    "minPlatform": 320,
    "countries": [
     "AT"
    ],
-   "km": 33.6,
+   "km": 32.9,
    "stations": 7,
-   "tunnels": 11,
+   "tunnels": 8,
    "bridges": 4,
    "minElev": 572,
-   "maxElev": 1347,
+   "maxElev": 1379,
    "from": "Innsbruck Hauptbahnhof",
-   "to": "Gries am Brenner",
+   "to": "Brenner - Brennero",
    "narrow": false,
    "protection": "PZB",
-   "sizeKB": 484,
+   "sizeKB": 488,
    "tutorial": null,
    "defaultTrain": "obb_cityjet",
    "start": [
     {
      "id": "innsbruck-hauptbahnhof",
      "name": "Innsbruck Hauptbahnhof",
-     "lat": 47.263393,
-     "lon": 11.403332,
+     "lat": 47.263335,
+     "lon": 11.403319,
      "cat": 3
     },
     {
      "id": "unterberg-stefansbrucke",
      "name": "Unterberg-Stefansbrücke",
-     "lat": 47.214182,
-     "lon": 11.391838,
+     "lat": 47.214118,
+     "lon": 11.391956,
      "cat": 1
     },
     {
      "id": "patsch",
      "name": "Patsch",
-     "lat": 47.192997,
-     "lon": 11.416515,
+     "lat": 47.193012,
+     "lon": 11.416452,
      "cat": 1
     },
     {
      "id": "matrei-am-brenner",
      "name": "Matrei am Brenner",
-     "lat": 47.127215,
-     "lon": 11.452757,
+     "lat": 47.127198,
+     "lon": 11.452749,
      "cat": 2
     },
     {
      "id": "steinach-am-brenner",
      "name": "Steinach am Brenner",
-     "lat": 47.089441,
-     "lon": 11.469771,
+     "lat": 47.089424,
+     "lon": 11.469777,
      "cat": 3
-    },
-    {
-     "id": "st-jodok-am-brenner",
-     "name": "St. Jodok am Brenner",
-     "lat": 47.063742,
-     "lon": 11.499922,
-     "cat": 1
     },
     {
      "id": "gries-am-brenner",
      "name": "Gries am Brenner",
-     "lat": 47.041172,
-     "lon": 11.485169,
+     "lat": 47.041057,
+     "lon": 11.485316,
+     "cat": 3
+    },
+    {
+     "id": "brenner-brennero",
+     "name": "Brenner - Brennero",
+     "lat": 47.012732,
+     "lon": 11.507271,
      "cat": 3
     }
    ]
@@ -27115,6 +27115,606 @@
      "name": "Basel SBB",
      "lat": 47.546856,
      "lon": 7.588978,
+     "cat": 3
+    }
+   ]
+  },
+  {
+   "id": "kobenhavn-malmo",
+   "name": "København H – Ørestad – Københavns Lufthavn – Hyllie – Malmö C",
+   "country": "SE",
+   "electrification": "25 kV 50 Hz / 15 kV 16,7 Hz",
+   "minPlatform": 320,
+   "countries": [
+    "DK",
+    "SE"
+   ],
+   "km": 42.3,
+   "stations": 7,
+   "tunnels": 14,
+   "bridges": 3,
+   "minElev": -5,
+   "maxElev": 20,
+   "from": "Københavns Hovedbanegård",
+   "to": "Malmö central",
+   "narrow": false,
+   "protection": "ATC / ETCS",
+   "sizeKB": 585,
+   "tutorial": null,
+   "defaultTrain": "sj_x2000",
+   "start": [
+    {
+     "id": "k-benhavns-hovedbanegard",
+     "name": "Københavns Hovedbanegård",
+     "lat": 55.672308,
+     "lon": 12.564887,
+     "cat": 3
+    },
+    {
+     "id": "restad",
+     "name": "Ørestad",
+     "lat": 55.628409,
+     "lon": 12.580149,
+     "cat": 1
+    },
+    {
+     "id": "tarnby",
+     "name": "Tårnby",
+     "lat": 55.629854,
+     "lon": 12.601557,
+     "cat": 1
+    },
+    {
+     "id": "k-benhavns-lufthavn-kastrup",
+     "name": "Københavns Lufthavn Kastrup",
+     "lat": 55.629701,
+     "lon": 12.649436,
+     "cat": 2
+    },
+    {
+     "id": "hyllie",
+     "name": "Hyllie",
+     "lat": 55.562638,
+     "lon": 12.975913,
+     "cat": 3
+    },
+    {
+     "id": "triangeln",
+     "name": "Triangeln",
+     "lat": 55.593389,
+     "lon": 13.001059,
+     "cat": 2
+    },
+    {
+     "id": "malmo-central",
+     "name": "Malmö central",
+     "lat": 55.609549,
+     "lon": 13.000356,
+     "cat": 3
+    }
+   ]
+  },
+  {
+   "id": "fredericia-odense",
+   "name": "Fredericia – Middelfart – Odense",
+   "country": "DK",
+   "electrification": "25 kV 50 Hz",
+   "minPlatform": 320,
+   "countries": [
+    "DK"
+   ],
+   "km": 62.5,
+   "stations": 12,
+   "tunnels": 0,
+   "bridges": 4,
+   "minElev": 6,
+   "maxElev": 63,
+   "from": "Fredericia",
+   "to": "Odense",
+   "narrow": false,
+   "protection": "ATC / ETCS",
+   "sizeKB": 845,
+   "tutorial": null,
+   "defaultTrain": "dsb_ic3",
+   "start": [
+    {
+     "id": "fredericia",
+     "name": "Fredericia",
+     "lat": 55.568302,
+     "lon": 9.739971,
+     "cat": 3
+    },
+    {
+     "id": "middelfart",
+     "name": "Middelfart",
+     "lat": 55.501701,
+     "lon": 9.734342,
+     "cat": 3
+    },
+    {
+     "id": "kavslunde",
+     "name": "Kavslunde",
+     "lat": 55.475831,
+     "lon": 9.810768,
+     "cat": 2
+    },
+    {
+     "id": "n-rre-aaby",
+     "name": "Nørre Aaby",
+     "lat": 55.460165,
+     "lon": 9.870544,
+     "cat": 1
+    },
+    {
+     "id": "ejby",
+     "name": "Ejby",
+     "lat": 55.428736,
+     "lon": 9.930005,
+     "cat": 2
+    },
+    {
+     "id": "gelsted",
+     "name": "Gelsted",
+     "lat": 55.395991,
+     "lon": 9.974869,
+     "cat": 1
+    },
+    {
+     "id": "aarup",
+     "name": "Aarup",
+     "lat": 55.383046,
+     "lon": 10.051978,
+     "cat": 2
+    },
+    {
+     "id": "bred",
+     "name": "Bred",
+     "lat": 55.37324,
+     "lon": 10.105806,
+     "cat": 1
+    },
+    {
+     "id": "skalbjerg",
+     "name": "Skalbjerg",
+     "lat": 55.365901,
+     "lon": 10.141454,
+     "cat": 1
+    },
+    {
+     "id": "tommerup",
+     "name": "Tommerup",
+     "lat": 55.349556,
+     "lon": 10.182788,
+     "cat": 2
+    },
+    {
+     "id": "holmstrup",
+     "name": "Holmstrup",
+     "lat": 55.362011,
+     "lon": 10.271984,
+     "cat": 2
+    },
+    {
+     "id": "odense",
+     "name": "Odense",
+     "lat": 55.40189,
+     "lon": 10.386211,
+     "cat": 3
+    }
+   ]
+  },
+  {
+   "id": "leiden-rotterdam",
+   "name": "Leiden Centraal – Den Haag HS – Delft – Rotterdam Centraal",
+   "country": "NL",
+   "electrification": "1,5 kV DC",
+   "minPlatform": 320,
+   "countries": [
+    "NL"
+   ],
+   "km": 38.3,
+   "stations": 8,
+   "tunnels": 2,
+   "bridges": 3,
+   "minElev": -4,
+   "maxElev": 9,
+   "from": "Leiden Centraal",
+   "to": "Rotterdam Centraal",
+   "narrow": false,
+   "protection": "ATB-EG",
+   "sizeKB": 562,
+   "tutorial": null,
+   "defaultTrain": "ns_icng",
+   "start": [
+    {
+     "id": "leiden-centraal",
+     "name": "Leiden Centraal",
+     "lat": 52.166516,
+     "lon": 4.48184,
+     "cat": 3
+    },
+    {
+     "id": "de-vink",
+     "name": "De Vink",
+     "lat": 52.147251,
+     "lon": 4.45614,
+     "cat": 2
+    },
+    {
+     "id": "voorschoten",
+     "name": "Voorschoten",
+     "lat": 52.12634,
+     "lon": 4.433558,
+     "cat": 2
+    },
+    {
+     "id": "den-haag-mariahoeve",
+     "name": "Den Haag Mariahoeve",
+     "lat": 52.09101,
+     "lon": 4.369894,
+     "cat": 2
+    },
+    {
+     "id": "den-haag-hs",
+     "name": "Den Haag HS",
+     "lat": 52.069668,
+     "lon": 4.322696,
+     "cat": 3
+    },
+    {
+     "id": "delft",
+     "name": "Delft",
+     "lat": 52.006967,
+     "lon": 4.354508,
+     "cat": 3
+    },
+    {
+     "id": "delft-campus",
+     "name": "Delft Campus",
+     "lat": 51.991033,
+     "lon": 4.364756,
+     "cat": 2
+    },
+    {
+     "id": "rotterdam-centraal",
+     "name": "Rotterdam Centraal",
+     "lat": 51.925066,
+     "lon": 4.469175,
+     "cat": 3
+    }
+   ]
+  },
+  {
+   "id": "salzburg-schwarzach",
+   "name": "Salzburg Hbf – Hallein – Golling – Bischofshofen – Schwarzach-St. Veit",
+   "country": "AT",
+   "electrification": "15 kV 16,7 Hz",
+   "minPlatform": 320,
+   "countries": [
+    "AT"
+   ],
+   "km": 66.2,
+   "stations": 20,
+   "tunnels": 3,
+   "bridges": 12,
+   "minElev": 418,
+   "maxElev": 613,
+   "from": "Salzburg Hauptbahnhof",
+   "to": "Schwarzach-St. Veit",
+   "narrow": false,
+   "protection": "PZB / ETCS",
+   "sizeKB": 863,
+   "tutorial": null,
+   "defaultTrain": "obb_railjet",
+   "start": [
+    {
+     "id": "salzburg-hauptbahnhof",
+     "name": "Salzburg Hauptbahnhof",
+     "lat": 47.812809,
+     "lon": 13.046445,
+     "cat": 3
+    },
+    {
+     "id": "salzburg-sam",
+     "name": "Salzburg Sam",
+     "lat": 47.819662,
+     "lon": 13.063017,
+     "cat": 1
+    },
+    {
+     "id": "salzburg-parsch",
+     "name": "Salzburg Parsch",
+     "lat": 47.79914,
+     "lon": 13.073037,
+     "cat": 1
+    },
+    {
+     "id": "salzburg-aigen",
+     "name": "Salzburg Aigen",
+     "lat": 47.788602,
+     "lon": 13.07865,
+     "cat": 2
+    },
+    {
+     "id": "salzburg-sud",
+     "name": "Salzburg Süd",
+     "lat": 47.769974,
+     "lon": 13.078424,
+     "cat": 1
+    },
+    {
+     "id": "puch-urstein",
+     "name": "Puch Urstein",
+     "lat": 47.724097,
+     "lon": 13.088131,
+     "cat": 1
+    },
+    {
+     "id": "puch-bei-hallein",
+     "name": "Puch bei Hallein",
+     "lat": 47.712953,
+     "lon": 13.090577,
+     "cat": 1
+    },
+    {
+     "id": "hallein",
+     "name": "Hallein",
+     "lat": 47.685072,
+     "lon": 13.099606,
+     "cat": 3
+    },
+    {
+     "id": "hallein-burgfried",
+     "name": "Hallein Burgfried",
+     "lat": 47.675756,
+     "lon": 13.114478,
+     "cat": 1
+    },
+    {
+     "id": "bad-vigaun",
+     "name": "Bad Vigaun",
+     "lat": 47.66434,
+     "lon": 13.12414,
+     "cat": 1
+    },
+    {
+     "id": "kuchl-garnei",
+     "name": "Kuchl Garnei",
+     "lat": 47.651573,
+     "lon": 13.128272,
+     "cat": 1
+    },
+    {
+     "id": "kuchl",
+     "name": "Kuchl",
+     "lat": 47.62593,
+     "lon": 13.141454,
+     "cat": 1
+    },
+    {
+     "id": "golling-abtenau",
+     "name": "Golling-Abtenau",
+     "lat": 47.600831,
+     "lon": 13.163979,
+     "cat": 3
+    },
+    {
+     "id": "tenneck",
+     "name": "Tenneck",
+     "lat": 47.494376,
+     "lon": 13.178858,
+     "cat": 1
+    },
+    {
+     "id": "werfen",
+     "name": "Werfen",
+     "lat": 47.472865,
+     "lon": 13.195168,
+     "cat": 2
+    },
+    {
+     "id": "pfarrwerfen",
+     "name": "Pfarrwerfen",
+     "lat": 47.461462,
+     "lon": 13.199694,
+     "cat": 1
+    },
+    {
+     "id": "bischofshofen",
+     "name": "Bischofshofen",
+     "lat": 47.417911,
+     "lon": 13.220126,
+     "cat": 3
+    },
+    {
+     "id": "mitterberghutten",
+     "name": "Mitterberghütten",
+     "lat": 47.395328,
+     "lon": 13.222272,
+     "cat": 1
+    },
+    {
+     "id": "st-johann-im-pongau",
+     "name": "St. Johann im Pongau",
+     "lat": 47.348373,
+     "lon": 13.195076,
+     "cat": 2
+    },
+    {
+     "id": "schwarzach-st-veit",
+     "name": "Schwarzach-St. Veit",
+     "lat": 47.318542,
+     "lon": 13.154683,
+     "cat": 3
+    }
+   ]
+  },
+  {
+   "id": "zuerich-arth-goldau",
+   "name": "Zürich HB – Thalwil – Zug – Arth-Goldau",
+   "country": "CH",
+   "electrification": "15 kV 16,7 Hz",
+   "minPlatform": 320,
+   "countries": [
+    "CH"
+   ],
+   "km": 45.2,
+   "stations": 15,
+   "tunnels": 9,
+   "bridges": 11,
+   "minElev": 410,
+   "maxElev": 557,
+   "from": "Zürich Hauptbahnhof",
+   "to": "Arth-Goldau",
+   "narrow": false,
+   "protection": "ZUB / ETCS",
+   "sizeKB": 605,
+   "tutorial": null,
+   "defaultTrain": "sbb_re460",
+   "start": [
+    {
+     "id": "zurich-hauptbahnhof",
+     "name": "Zürich Hauptbahnhof",
+     "lat": 47.377831,
+     "lon": 8.539053,
+     "cat": 3
+    },
+    {
+     "id": "zurich-wiedikon",
+     "name": "Zürich Wiedikon",
+     "lat": 47.371738,
+     "lon": 8.523141,
+     "cat": 2
+    },
+    {
+     "id": "zurich-wollishofen",
+     "name": "Zürich Wollishofen",
+     "lat": 47.347765,
+     "lon": 8.533944,
+     "cat": 2
+    },
+    {
+     "id": "kilchberg",
+     "name": "Kilchberg",
+     "lat": 47.324467,
+     "lon": 8.547901,
+     "cat": 2
+    },
+    {
+     "id": "ruschlikon",
+     "name": "Rüschlikon",
+     "lat": 47.306932,
+     "lon": 8.555145,
+     "cat": 2
+    },
+    {
+     "id": "thalwil",
+     "name": "Thalwil",
+     "lat": 47.295958,
+     "lon": 8.564656,
+     "cat": 3
+    },
+    {
+     "id": "oberrieden-dorf",
+     "name": "Oberrieden Dorf",
+     "lat": 47.276856,
+     "lon": 8.577669,
+     "cat": 2
+    },
+    {
+     "id": "horgen-oberdorf",
+     "name": "Horgen Oberdorf",
+     "lat": 47.258647,
+     "lon": 8.589856,
+     "cat": 2
+    },
+    {
+     "id": "baar",
+     "name": "Baar",
+     "lat": 47.195299,
+     "lon": 8.522852,
+     "cat": 2
+    },
+    {
+     "id": "zug",
+     "name": "Zug",
+     "lat": 47.173663,
+     "lon": 8.515714,
+     "cat": 3
+    },
+    {
+     "id": "zug-casino",
+     "name": "Zug Casino",
+     "lat": 47.162301,
+     "lon": 8.515316,
+     "cat": 1
+    },
+    {
+     "id": "zug-oberwil",
+     "name": "Zug Oberwil",
+     "lat": 47.147661,
+     "lon": 8.509968,
+     "cat": 2
+    },
+    {
+     "id": "walchwil-horndli",
+     "name": "Walchwil Hörndli",
+     "lat": 47.108379,
+     "lon": 8.504954,
+     "cat": 1
+    },
+    {
+     "id": "walchwil",
+     "name": "Walchwil",
+     "lat": 47.098792,
+     "lon": 8.516987,
+     "cat": 2
+    },
+    {
+     "id": "arth-goldau",
+     "name": "Arth-Goldau",
+     "lat": 47.04943,
+     "lon": 8.550015,
+     "cat": 3
+    }
+   ]
+  },
+  {
+   "id": "saint-louis-basel",
+   "name": "Saint-Louis (Haut-Rhin) – Basel SBB",
+   "country": "FR",
+   "electrification": "25 kV 50 Hz / 15 kV 16,7 Hz",
+   "minPlatform": 400,
+   "countries": [
+    "FR",
+    "CH"
+   ],
+   "km": 7.8,
+   "stations": 2,
+   "tunnels": 2,
+   "bridges": 1,
+   "minElev": 249,
+   "maxElev": 282,
+   "from": "Saint-Louis (Haut-Rhin)",
+   "to": "Basel SBB",
+   "narrow": false,
+   "protection": "TVM 430 / KVB",
+   "sizeKB": 202,
+   "tutorial": null,
+   "defaultTrain": "tgv_duplex",
+   "start": [
+    {
+     "id": "saint-louis-haut-rhin",
+     "name": "Saint-Louis (Haut-Rhin)",
+     "lat": 47.590048,
+     "lon": 7.555055,
+     "cat": 3
+    },
+    {
+     "id": "basel-sbb",
+     "name": "Basel SBB",
+     "lat": 47.546838,
+     "lon": 7.589147,
      "cat": 3
     }
    ]

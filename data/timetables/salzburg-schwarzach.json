@@ -1,0 +1,165 @@
+{
+ "routeId": "salzburg-schwarzach",
+ "note": "Gegenereerde dienstregeling naar het patroon van het werkelijke aanbod (geen officiële dienstregeling).",
+ "lines": [
+  {
+   "id": "IC",
+   "product": "IC",
+   "label": "Railjet / IC",
+   "trains": [
+    "obb_railjet"
+   ],
+   "every": 60,
+   "dwell": 60,
+   "freight": false,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "05:40",
+     "last": "22:10",
+     "stops": [
+      "salzburg-hauptbahnhof",
+      "salzburg-aigen",
+      "hallein",
+      "golling-abtenau",
+      "werfen",
+      "bischofshofen",
+      "st-johann-im-pongau",
+      "schwarzach-st-veit"
+     ],
+     "origin": "Salzburg Hauptbahnhof",
+     "dest": "Schwarzach-St. Veit",
+     "num": 35101
+    },
+    {
+     "dir": -1,
+     "first": "05:40",
+     "last": "22:10",
+     "stops": [
+      "schwarzach-st-veit",
+      "st-johann-im-pongau",
+      "bischofshofen",
+      "werfen",
+      "golling-abtenau",
+      "hallein",
+      "salzburg-aigen",
+      "salzburg-hauptbahnhof"
+     ],
+     "origin": "Schwarzach-St. Veit",
+     "dest": "Salzburg Hauptbahnhof",
+     "num": 35102
+    }
+   ]
+  },
+  {
+   "id": "R",
+   "product": "REX",
+   "label": "Regionalexpress",
+   "trains": [
+    "obb_cityjet"
+   ],
+   "every": 60,
+   "dwell": 40,
+   "freight": false,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "05:20",
+     "last": "22:20",
+     "stops": [
+      "salzburg-hauptbahnhof",
+      "salzburg-sam",
+      "salzburg-parsch",
+      "salzburg-aigen",
+      "salzburg-sud",
+      "puch-urstein",
+      "puch-bei-hallein",
+      "hallein",
+      "hallein-burgfried",
+      "bad-vigaun",
+      "kuchl-garnei",
+      "kuchl",
+      "golling-abtenau",
+      "tenneck",
+      "werfen",
+      "pfarrwerfen",
+      "bischofshofen",
+      "mitterberghutten",
+      "st-johann-im-pongau",
+      "schwarzach-st-veit"
+     ],
+     "origin": "Salzburg Hauptbahnhof",
+     "dest": "Schwarzach-St. Veit",
+     "num": 35151
+    },
+    {
+     "dir": -1,
+     "first": "05:20",
+     "last": "22:20",
+     "stops": [
+      "schwarzach-st-veit",
+      "st-johann-im-pongau",
+      "mitterberghutten",
+      "bischofshofen",
+      "pfarrwerfen",
+      "werfen",
+      "tenneck",
+      "golling-abtenau",
+      "kuchl",
+      "kuchl-garnei",
+      "bad-vigaun",
+      "hallein-burgfried",
+      "hallein",
+      "puch-bei-hallein",
+      "puch-urstein",
+      "salzburg-sud",
+      "salzburg-aigen",
+      "salzburg-parsch",
+      "salzburg-sam",
+      "salzburg-hauptbahnhof"
+     ],
+     "origin": "Schwarzach-St. Veit",
+     "dest": "Salzburg Hauptbahnhof",
+     "num": 35152
+    }
+   ]
+  },
+  {
+   "id": "GZ",
+   "product": "GZ",
+   "label": "Goederentrein",
+   "trains": [
+    "br193"
+   ],
+   "every": 120,
+   "dwell": 60,
+   "freight": true,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "05:10",
+     "last": "21:10",
+     "stops": [
+      "salzburg-hauptbahnhof",
+      "schwarzach-st-veit"
+     ],
+     "origin": "Salzburg Hauptbahnhof",
+     "dest": "Schwarzach-St. Veit",
+     "num": 35181
+    },
+    {
+     "dir": -1,
+     "first": "05:10",
+     "last": "21:10",
+     "stops": [
+      "schwarzach-st-veit",
+      "salzburg-hauptbahnhof"
+     ],
+     "origin": "Schwarzach-St. Veit",
+     "dest": "Salzburg Hauptbahnhof",
+     "num": 35182
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,165 @@
+{
+ "routeId": "zuerich-arth-goldau",
+ "note": "Gegenereerde dienstregeling naar het patroon van het werkelijke aanbod (geen officiële dienstregeling).",
+ "lines": [
+  {
+   "id": "IC",
+   "product": "IC",
+   "label": "IC 2 / EC",
+   "trains": [
+    "sbb_re460"
+   ],
+   "every": 60,
+   "dwell": 60,
+   "freight": false,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "05:40",
+     "last": "22:10",
+     "stops": [
+      "zurich-hauptbahnhof",
+      "zurich-wiedikon",
+      "zurich-wollishofen",
+      "kilchberg",
+      "ruschlikon",
+      "thalwil",
+      "oberrieden-dorf",
+      "horgen-oberdorf",
+      "baar",
+      "zug",
+      "zug-oberwil",
+      "walchwil",
+      "arth-goldau"
+     ],
+     "origin": "Zürich Hauptbahnhof",
+     "dest": "Arth-Goldau",
+     "num": 35201
+    },
+    {
+     "dir": -1,
+     "first": "05:40",
+     "last": "22:10",
+     "stops": [
+      "arth-goldau",
+      "walchwil",
+      "zug-oberwil",
+      "zug",
+      "baar",
+      "horgen-oberdorf",
+      "oberrieden-dorf",
+      "thalwil",
+      "ruschlikon",
+      "kilchberg",
+      "zurich-wollishofen",
+      "zurich-wiedikon",
+      "zurich-hauptbahnhof"
+     ],
+     "origin": "Arth-Goldau",
+     "dest": "Zürich Hauptbahnhof",
+     "num": 35202
+    }
+   ]
+  },
+  {
+   "id": "R",
+   "product": "RE",
+   "label": "RegioExpress",
+   "trains": [
+    "flirt"
+   ],
+   "every": 60,
+   "dwell": 40,
+   "freight": false,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "05:20",
+     "last": "22:20",
+     "stops": [
+      "zurich-hauptbahnhof",
+      "zurich-wiedikon",
+      "zurich-wollishofen",
+      "kilchberg",
+      "ruschlikon",
+      "thalwil",
+      "oberrieden-dorf",
+      "horgen-oberdorf",
+      "baar",
+      "zug",
+      "zug-casino",
+      "zug-oberwil",
+      "walchwil-horndli",
+      "walchwil",
+      "arth-goldau"
+     ],
+     "origin": "Zürich Hauptbahnhof",
+     "dest": "Arth-Goldau",
+     "num": 35251
+    },
+    {
+     "dir": -1,
+     "first": "05:20",
+     "last": "22:20",
+     "stops": [
+      "arth-goldau",
+      "walchwil",
+      "walchwil-horndli",
+      "zug-oberwil",
+      "zug-casino",
+      "zug",
+      "baar",
+      "horgen-oberdorf",
+      "oberrieden-dorf",
+      "thalwil",
+      "ruschlikon",
+      "kilchberg",
+      "zurich-wollishofen",
+      "zurich-wiedikon",
+      "zurich-hauptbahnhof"
+     ],
+     "origin": "Arth-Goldau",
+     "dest": "Zürich Hauptbahnhof",
+     "num": 35252
+    }
+   ]
+  },
+  {
+   "id": "GZ",
+   "product": "GZ",
+   "label": "Goederentrein",
+   "trains": [
+    "br185"
+   ],
+   "every": 120,
+   "dwell": 60,
+   "freight": true,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "05:10",
+     "last": "21:10",
+     "stops": [
+      "zurich-hauptbahnhof",
+      "arth-goldau"
+     ],
+     "origin": "Zürich Hauptbahnhof",
+     "dest": "Arth-Goldau",
+     "num": 35281
+    },
+    {
+     "dir": -1,
+     "first": "05:10",
+     "last": "21:10",
+     "stops": [
+      "arth-goldau",
+      "zurich-hauptbahnhof"
+     ],
+     "origin": "Arth-Goldau",
+     "dest": "Zürich Hauptbahnhof",
+     "num": 35282
+    }
+   ]
+  }
+ ]
+}

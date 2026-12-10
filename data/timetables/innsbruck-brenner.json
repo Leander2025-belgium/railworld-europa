@@ -24,8 +24,8 @@
       "patsch",
       "matrei-am-brenner",
       "steinach-am-brenner",
-      "st-jodok-am-brenner",
-      "gries-am-brenner"
+      "gries-am-brenner",
+      "brenner-brennero"
      ],
      "origin": "Innsbruck Hbf",
      "dest": "Brennero/Brenner",
@@ -36,8 +36,8 @@
      "first": "05:40",
      "last": "21:40",
      "stops": [
+      "brenner-brennero",
       "gries-am-brenner",
-      "st-jodok-am-brenner",
       "steinach-am-brenner",
       "matrei-am-brenner",
       "patsch",
@@ -106,7 +106,7 @@
       "gries-am-brenner"
      ],
      "origin": "Innsbruck Hauptbahnhof",
-     "dest": "Gries am Brenner",
+     "dest": "Brenner - Brennero",
      "num": 43001
     },
     {
@@ -117,7 +117,7 @@
       "gries-am-brenner",
       "innsbruck-hauptbahnhof"
      ],
-     "origin": "Gries am Brenner",
+     "origin": "Brenner - Brennero",
      "dest": "Innsbruck Hauptbahnhof",
      "num": 43002
     }
