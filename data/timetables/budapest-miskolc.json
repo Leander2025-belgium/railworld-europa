@@ -1,0 +1,195 @@
+{
+ "routeId": "budapest-miskolc",
+ "note": "Gegenereerde dienstregeling naar het patroon van het werkelijke aanbod (geen officiële dienstregeling).",
+ "lines": [
+  {
+   "id": "IC",
+   "product": "IC",
+   "label": "IC",
+   "trains": [
+    "mav_flirt"
+   ],
+   "every": 60,
+   "dwell": 60,
+   "freight": false,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "05:40",
+     "last": "22:10",
+     "stops": [
+      "budapest-keleti",
+      "kobanya-felso",
+      "rakos",
+      "pecel",
+      "isaszeg",
+      "godollo",
+      "mariabesnyo",
+      "hatvan",
+      "vamosgyork",
+      "ludas",
+      "nagyut",
+      "kal-kapolna",
+      "fuzesabony",
+      "mezokovesd",
+      "mezokeresztes-mezonyarad",
+      "emod",
+      "nyekladhaza",
+      "miskolc-tiszai"
+     ],
+     "origin": "Budapest-Keleti",
+     "dest": "Miskolc-Tiszai",
+     "num": 17301
+    },
+    {
+     "dir": -1,
+     "first": "05:40",
+     "last": "22:10",
+     "stops": [
+      "miskolc-tiszai",
+      "nyekladhaza",
+      "emod",
+      "mezokeresztes-mezonyarad",
+      "mezokovesd",
+      "fuzesabony",
+      "kal-kapolna",
+      "nagyut",
+      "ludas",
+      "vamosgyork",
+      "hatvan",
+      "mariabesnyo",
+      "godollo",
+      "isaszeg",
+      "pecel",
+      "rakos",
+      "kobanya-felso",
+      "budapest-keleti"
+     ],
+     "origin": "Miskolc-Tiszai",
+     "dest": "Budapest-Keleti",
+     "num": 17302
+    }
+   ]
+  },
+  {
+   "id": "R",
+   "product": "Z",
+   "label": "Zónázó",
+   "trains": [
+    "mav_flirt"
+   ],
+   "every": 60,
+   "dwell": 40,
+   "freight": false,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "05:20",
+     "last": "22:20",
+     "stops": [
+      "budapest-keleti",
+      "kobanya-felso",
+      "rakos",
+      "akademiaujtelep",
+      "rakoscsaba-ujtelep",
+      "pecel",
+      "isaszeg",
+      "godollo-allami-telepek",
+      "godollo",
+      "mariabesnyo",
+      "bag",
+      "tura",
+      "hatvan",
+      "vamosgyork",
+      "karacsond",
+      "ludas",
+      "nagyut",
+      "kal-kapolna",
+      "fuzesabony",
+      "szihalom",
+      "mezokovesd",
+      "mezokeresztes-mezonyarad",
+      "emod",
+      "nyekladhaza",
+      "miskolc-tiszai"
+     ],
+     "origin": "Budapest-Keleti",
+     "dest": "Miskolc-Tiszai",
+     "num": 17351
+    },
+    {
+     "dir": -1,
+     "first": "05:20",
+     "last": "22:20",
+     "stops": [
+      "miskolc-tiszai",
+      "nyekladhaza",
+      "emod",
+      "mezokeresztes-mezonyarad",
+      "mezokovesd",
+      "szihalom",
+      "fuzesabony",
+      "kal-kapolna",
+      "nagyut",
+      "ludas",
+      "karacsond",
+      "vamosgyork",
+      "hatvan",
+      "tura",
+      "bag",
+      "mariabesnyo",
+      "godollo",
+      "godollo-allami-telepek",
+      "isaszeg",
+      "pecel",
+      "rakoscsaba-ujtelep",
+      "akademiaujtelep",
+      "rakos",
+      "kobanya-felso",
+      "budapest-keleti"
+     ],
+     "origin": "Miskolc-Tiszai",
+     "dest": "Budapest-Keleti",
+     "num": 17352
+    }
+   ]
+  },
+  {
+   "id": "GZ",
+   "product": "GZ",
+   "label": "Goederentrein",
+   "trains": [
+    "br193"
+   ],
+   "every": 120,
+   "dwell": 60,
+   "freight": true,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "05:10",
+     "last": "21:10",
+     "stops": [
+      "budapest-keleti",
+      "miskolc-tiszai"
+     ],
+     "origin": "Budapest-Keleti",
+     "dest": "Miskolc-Tiszai",
+     "num": 17381
+    },
+    {
+     "dir": -1,
+     "first": "05:10",
+     "last": "21:10",
+     "stops": [
+      "miskolc-tiszai",
+      "budapest-keleti"
+     ],
+     "origin": "Miskolc-Tiszai",
+     "dest": "Budapest-Keleti",
+     "num": 17382
+    }
+   ]
+  }
+ ]
+}

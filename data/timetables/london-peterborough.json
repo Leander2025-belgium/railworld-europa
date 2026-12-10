@@ -1,0 +1,75 @@
+{
+ "routeId": "london-peterborough",
+ "note": "Gegenereerde dienstregeling naar het patroon van het werkelijke aanbod (geen officiële dienstregeling).",
+ "lines": [
+  {
+   "id": "IC",
+   "product": "IC",
+   "label": "IC",
+   "trains": [
+    "lner_azuma"
+   ],
+   "every": 60,
+   "dwell": 60,
+   "freight": false,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "05:40",
+     "last": "22:10",
+     "stops": [
+      "london-king-s-cross",
+      "harringay",
+      "new-southgate",
+      "oakleigh-park",
+      "hadley-wood",
+      "potters-bar",
+      "welham-green",
+      "hatfield",
+      "welwyn-garden-city",
+      "knebworth",
+      "stevenage",
+      "hitchin",
+      "arlesey",
+      "biggleswade",
+      "sandy",
+      "st-neots",
+      "huntingdon",
+      "peterborough"
+     ],
+     "origin": "London King's Cross",
+     "dest": "Peterborough",
+     "num": 11101
+    },
+    {
+     "dir": -1,
+     "first": "05:40",
+     "last": "22:10",
+     "stops": [
+      "peterborough",
+      "huntingdon",
+      "st-neots",
+      "sandy",
+      "biggleswade",
+      "arlesey",
+      "hitchin",
+      "stevenage",
+      "knebworth",
+      "welwyn-garden-city",
+      "hatfield",
+      "welham-green",
+      "potters-bar",
+      "hadley-wood",
+      "oakleigh-park",
+      "new-southgate",
+      "harringay",
+      "london-king-s-cross"
+     ],
+     "origin": "Peterborough",
+     "dest": "London King's Cross",
+     "num": 11102
+    }
+   ]
+  }
+ ]
+}

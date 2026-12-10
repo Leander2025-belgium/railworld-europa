@@ -10692,6 +10692,6699 @@
      "cat": 3
     }
    ]
+  },
+  {
+   "id": "london-birmingham",
+   "name": "London Euston – Milton Keynes – Rugby – Coventry – Birmingham New Street",
+   "country": "GB",
+   "electrification": "25 kV 50 Hz",
+   "minPlatform": 320,
+   "countries": [
+    "GB"
+   ],
+   "km": 180.4,
+   "stations": 21,
+   "tunnels": 4,
+   "bridges": 14,
+   "minElev": 20,
+   "maxElev": 139,
+   "from": "London Euston",
+   "to": "Birmingham New Street",
+   "narrow": false,
+   "protection": "AWS / TPWS",
+   "sizeKB": 2380,
+   "tutorial": null,
+   "defaultTrain": "avanti_390",
+   "start": [
+    {
+     "id": "london-euston",
+     "name": "London Euston",
+     "lat": 51.530373,
+     "lon": -0.136676,
+     "cat": 3
+    },
+    {
+     "id": "south-hampstead",
+     "name": "South Hampstead",
+     "lat": 51.541257,
+     "lon": -0.178657,
+     "cat": 2
+    },
+    {
+     "id": "headstone-lane",
+     "name": "Headstone Lane",
+     "lat": 51.602701,
+     "lon": -0.356741,
+     "cat": 2
+    },
+    {
+     "id": "carpenders-park",
+     "name": "Carpenders Park",
+     "lat": 51.627995,
+     "lon": -0.385301,
+     "cat": 2
+    },
+    {
+     "id": "watford-junction",
+     "name": "Watford Junction",
+     "lat": 51.663827,
+     "lon": -0.396159,
+     "cat": 2
+    },
+    {
+     "id": "kings-langley",
+     "name": "Kings Langley",
+     "lat": 51.706292,
+     "lon": -0.438046,
+     "cat": 2
+    },
+    {
+     "id": "apsley",
+     "name": "Apsley",
+     "lat": 51.73223,
+     "lon": -0.463002,
+     "cat": 2
+    },
+    {
+     "id": "berkhamsted",
+     "name": "Berkhamsted",
+     "lat": 51.763673,
+     "lon": -0.562968,
+     "cat": 2
+    },
+    {
+     "id": "tring",
+     "name": "Tring",
+     "lat": 51.800716,
+     "lon": -0.622426,
+     "cat": 2
+    },
+    {
+     "id": "cheddington",
+     "name": "Cheddington",
+     "lat": 51.85826,
+     "lon": -0.661952,
+     "cat": 2
+    },
+    {
+     "id": "leighton-buzzard",
+     "name": "Leighton Buzzard",
+     "lat": 51.916283,
+     "lon": -0.677418,
+     "cat": 2
+    },
+    {
+     "id": "bletchley",
+     "name": "Bletchley",
+     "lat": 51.995472,
+     "lon": -0.7364,
+     "cat": 2
+    },
+    {
+     "id": "milton-keynes-central",
+     "name": "Milton Keynes Central",
+     "lat": 52.034113,
+     "lon": -0.774888,
+     "cat": 3
+    },
+    {
+     "id": "wolverton",
+     "name": "Wolverton",
+     "lat": 52.065942,
+     "lon": -0.804939,
+     "cat": 2
+    },
+    {
+     "id": "rugby",
+     "name": "Rugby",
+     "lat": 52.378703,
+     "lon": -1.250583,
+     "cat": 3
+    },
+    {
+     "id": "coventry",
+     "name": "Coventry",
+     "lat": 52.400667,
+     "lon": -1.513574,
+     "cat": 3
+    },
+    {
+     "id": "berkswell",
+     "name": "Berkswell",
+     "lat": 52.396092,
+     "lon": -1.641714,
+     "cat": 2
+    },
+    {
+     "id": "hampton-in-arden",
+     "name": "Hampton-in-Arden",
+     "lat": 52.428713,
+     "lon": -1.699766,
+     "cat": 2
+    },
+    {
+     "id": "birmingham-international",
+     "name": "Birmingham International",
+     "lat": 52.450792,
+     "lon": -1.725457,
+     "cat": 2
+    },
+    {
+     "id": "lea-hall",
+     "name": "Lea Hall",
+     "lat": 52.480481,
+     "lon": -1.786038,
+     "cat": 2
+    },
+    {
+     "id": "birmingham-new-street",
+     "name": "Birmingham New Street",
+     "lat": 52.477683,
+     "lon": -1.898825,
+     "cat": 3
+    }
+   ]
+  },
+  {
+   "id": "rugby-crewe",
+   "name": "Rugby – Nuneaton – Tamworth – Lichfield – Stafford – Crewe",
+   "country": "GB",
+   "electrification": "25 kV 50 Hz",
+   "minPlatform": 320,
+   "countries": [
+    "GB"
+   ],
+   "km": 116.3,
+   "stations": 9,
+   "tunnels": 1,
+   "bridges": 7,
+   "minElev": 53,
+   "maxElev": 119,
+   "from": "Rugby",
+   "to": "Crewe",
+   "narrow": false,
+   "protection": "AWS / TPWS",
+   "sizeKB": 1566,
+   "tutorial": null,
+   "defaultTrain": "avanti_390",
+   "start": [
+    {
+     "id": "rugby",
+     "name": "Rugby",
+     "lat": 52.379373,
+     "lon": -1.250108,
+     "cat": 3
+    },
+    {
+     "id": "nuneaton",
+     "name": "Nuneaton",
+     "lat": 52.526856,
+     "lon": -1.464146,
+     "cat": 3
+    },
+    {
+     "id": "atherstone",
+     "name": "Atherstone",
+     "lat": 52.578525,
+     "lon": -1.55225,
+     "cat": 2
+    },
+    {
+     "id": "polesworth",
+     "name": "Polesworth",
+     "lat": 52.625968,
+     "lon": -1.610603,
+     "cat": 2
+    },
+    {
+     "id": "tamworth",
+     "name": "Tamworth",
+     "lat": 52.642451,
+     "lon": -1.681496,
+     "cat": 3
+    },
+    {
+     "id": "lichfield-trent-valley",
+     "name": "Lichfield Trent Valley",
+     "lat": 52.687094,
+     "lon": -1.799645,
+     "cat": 3
+    },
+    {
+     "id": "rugeley-trent-valley",
+     "name": "Rugeley Trent Valley",
+     "lat": 52.76972,
+     "lon": -1.930009,
+     "cat": 2
+    },
+    {
+     "id": "stafford",
+     "name": "Stafford",
+     "lat": 52.803437,
+     "lon": -2.122898,
+     "cat": 3
+    },
+    {
+     "id": "crewe",
+     "name": "Crewe",
+     "lat": 53.087181,
+     "lon": -2.432802,
+     "cat": 3
+    }
+   ]
+  },
+  {
+   "id": "stafford-manchester",
+   "name": "Stafford – Stoke-on-Trent – Macclesfield – Stockport – Manchester Piccadilly",
+   "country": "GB",
+   "electrification": "25 kV 50 Hz",
+   "minPlatform": 320,
+   "countries": [
+    "GB"
+   ],
+   "km": 86.2,
+   "stations": 14,
+   "tunnels": 4,
+   "bridges": 9,
+   "minElev": 26,
+   "maxElev": 164,
+   "from": "Stafford",
+   "to": "Manchester Piccadilly",
+   "narrow": false,
+   "protection": "AWS / TPWS",
+   "sizeKB": 1092,
+   "tutorial": null,
+   "defaultTrain": "avanti_390",
+   "start": [
+    {
+     "id": "stafford",
+     "name": "Stafford",
+     "lat": 52.80374,
+     "lon": -2.12248,
+     "cat": 3
+    },
+    {
+     "id": "stone",
+     "name": "Stone",
+     "lat": 52.908506,
+     "lon": -2.155425,
+     "cat": 2
+    },
+    {
+     "id": "stoke-on-trent",
+     "name": "Stoke-on-Trent",
+     "lat": 53.007997,
+     "lon": -2.181174,
+     "cat": 3
+    },
+    {
+     "id": "longport",
+     "name": "Longport",
+     "lat": 53.042182,
+     "lon": -2.21674,
+     "cat": 2
+    },
+    {
+     "id": "kidsgrove",
+     "name": "Kidsgrove",
+     "lat": 53.08639,
+     "lon": -2.244709,
+     "cat": 2
+    },
+    {
+     "id": "congleton",
+     "name": "Congleton",
+     "lat": 53.157822,
+     "lon": -2.192442,
+     "cat": 2
+    },
+    {
+     "id": "macclesfield",
+     "name": "Macclesfield",
+     "lat": 53.259441,
+     "lon": -2.121922,
+     "cat": 3
+    },
+    {
+     "id": "prestbury",
+     "name": "Prestbury",
+     "lat": 53.293111,
+     "lon": -2.1453,
+     "cat": 2
+    },
+    {
+     "id": "adlington-cheshire",
+     "name": "Adlington (Cheshire)",
+     "lat": 53.319702,
+     "lon": -2.133696,
+     "cat": 2
+    },
+    {
+     "id": "poynton",
+     "name": "Poynton",
+     "lat": 53.350516,
+     "lon": -2.134814,
+     "cat": 2
+    },
+    {
+     "id": "cheadle-hulme",
+     "name": "Cheadle Hulme",
+     "lat": 53.375917,
+     "lon": -2.188049,
+     "cat": 2
+    },
+    {
+     "id": "stockport",
+     "name": "Stockport",
+     "lat": 53.405494,
+     "lon": -2.163509,
+     "cat": 3
+    },
+    {
+     "id": "levenshulme",
+     "name": "Levenshulme",
+     "lat": 53.444982,
+     "lon": -2.193034,
+     "cat": 2
+    },
+    {
+     "id": "manchester-piccadilly",
+     "name": "Manchester Piccadilly",
+     "lat": 53.47622,
+     "lon": -2.22969,
+     "cat": 3
+    }
+   ]
+  },
+  {
+   "id": "crewe-preston",
+   "name": "Crewe – Warrington Bank Quay – Wigan North Western – Preston",
+   "country": "GB",
+   "electrification": "25 kV 50 Hz",
+   "minPlatform": 320,
+   "countries": [
+    "GB"
+   ],
+   "km": 81.1,
+   "stations": 9,
+   "tunnels": 2,
+   "bridges": 8,
+   "minElev": 9,
+   "maxElev": 86,
+   "from": "Crewe",
+   "to": "Preston",
+   "narrow": false,
+   "protection": "AWS / TPWS",
+   "sizeKB": 1071,
+   "tutorial": null,
+   "defaultTrain": "avanti_390",
+   "start": [
+    {
+     "id": "crewe",
+     "name": "Crewe",
+     "lat": 53.088492,
+     "lon": -2.434872,
+     "cat": 3
+    },
+    {
+     "id": "winsford",
+     "name": "Winsford",
+     "lat": 53.190343,
+     "lon": -2.494238,
+     "cat": 2
+    },
+    {
+     "id": "hartford",
+     "name": "Hartford",
+     "lat": 53.241517,
+     "lon": -2.553494,
+     "cat": 2
+    },
+    {
+     "id": "acton-bridge",
+     "name": "Acton Bridge",
+     "lat": 53.26631,
+     "lon": -2.602856,
+     "cat": 2
+    },
+    {
+     "id": "warrington-bank-quay",
+     "name": "Warrington Bank Quay",
+     "lat": 53.386033,
+     "lon": -2.602981,
+     "cat": 3
+    },
+    {
+     "id": "wigan-north-western",
+     "name": "Wigan North Western",
+     "lat": 53.543303,
+     "lon": -2.633084,
+     "cat": 3
+    },
+    {
+     "id": "euxton-balshaw-lane",
+     "name": "Euxton Balshaw Lane",
+     "lat": 53.659895,
+     "lon": -2.671374,
+     "cat": 2
+    },
+    {
+     "id": "leyland",
+     "name": "Leyland",
+     "lat": 53.698615,
+     "lon": -2.686567,
+     "cat": 2
+    },
+    {
+     "id": "preston",
+     "name": "Preston",
+     "lat": 53.755246,
+     "lon": -2.706851,
+     "cat": 3
+    }
+   ]
+  },
+  {
+   "id": "preston-carlisle",
+   "name": "Preston – Lancaster – Oxenholme – Penrith – Carlisle (Shap)",
+   "country": "GB",
+   "electrification": "25 kV 50 Hz",
+   "minPlatform": 320,
+   "countries": [
+    "GB"
+   ],
+   "km": 144.1,
+   "stations": 6,
+   "tunnels": 0,
+   "bridges": 27,
+   "minElev": 6,
+   "maxElev": 285,
+   "from": "Preston",
+   "to": "Carlisle",
+   "narrow": false,
+   "protection": "AWS / TPWS",
+   "sizeKB": 1791,
+   "tutorial": null,
+   "defaultTrain": "avanti_390",
+   "start": [
+    {
+     "id": "preston",
+     "name": "Preston",
+     "lat": 53.755211,
+     "lon": -2.707734,
+     "cat": 3
+    },
+    {
+     "id": "lancaster",
+     "name": "Lancaster",
+     "lat": 54.048986,
+     "lon": -2.807488,
+     "cat": 3
+    },
+    {
+     "id": "carnforth",
+     "name": "Carnforth",
+     "lat": 54.129508,
+     "lon": -2.77117,
+     "cat": 2
+    },
+    {
+     "id": "oxenholme-lake-district",
+     "name": "Oxenholme Lake District",
+     "lat": 54.30505,
+     "lon": -2.721844,
+     "cat": 3
+    },
+    {
+     "id": "penrith-north-lakes",
+     "name": "Penrith (North Lakes)",
+     "lat": 54.662,
+     "lon": -2.759225,
+     "cat": 3
+    },
+    {
+     "id": "carlisle",
+     "name": "Carlisle",
+     "lat": 54.890447,
+     "lon": -2.932794,
+     "cat": 3
+    }
+   ]
+  },
+  {
+   "id": "carlisle-glasgow",
+   "name": "Carlisle – Lockerbie – Motherwell – Glasgow Central (Beattock)",
+   "country": "GB",
+   "electrification": "25 kV 50 Hz",
+   "minPlatform": 320,
+   "countries": [
+    "GB"
+   ],
+   "km": 164.8,
+   "stations": 9,
+   "tunnels": 7,
+   "bridges": 10,
+   "minElev": 6,
+   "maxElev": 313,
+   "from": "Carlisle",
+   "to": "Glasgow Central",
+   "narrow": false,
+   "protection": "AWS / TPWS",
+   "sizeKB": 2084,
+   "tutorial": null,
+   "defaultTrain": "avanti_390",
+   "start": [
+    {
+     "id": "carlisle",
+     "name": "Carlisle",
+     "lat": 54.890115,
+     "lon": -2.933392,
+     "cat": 3
+    },
+    {
+     "id": "lockerbie",
+     "name": "Lockerbie",
+     "lat": 55.122393,
+     "lon": -3.353842,
+     "cat": 3
+    },
+    {
+     "id": "carstairs",
+     "name": "Carstairs",
+     "lat": 55.691234,
+     "lon": -3.669493,
+     "cat": 2
+    },
+    {
+     "id": "carluke",
+     "name": "Carluke",
+     "lat": 55.731041,
+     "lon": -3.848867,
+     "cat": 2
+    },
+    {
+     "id": "motherwell",
+     "name": "Motherwell",
+     "lat": 55.792144,
+     "lon": -3.994307,
+     "cat": 3
+    },
+    {
+     "id": "uddingston",
+     "name": "Uddingston",
+     "lat": 55.8236,
+     "lon": -4.086904,
+     "cat": 2
+    },
+    {
+     "id": "newton",
+     "name": "Newton",
+     "lat": 55.819016,
+     "lon": -4.133529,
+     "cat": 2
+    },
+    {
+     "id": "rutherglen",
+     "name": "Rutherglen",
+     "lat": 55.830662,
+     "lon": -4.213034,
+     "cat": 2
+    },
+    {
+     "id": "glasgow-central",
+     "name": "Glasgow Central",
+     "lat": 55.858462,
+     "lon": -4.258472,
+     "cat": 3
+    }
+   ]
+  },
+  {
+   "id": "london-peterborough",
+   "name": "London King's Cross – Stevenage – Peterborough",
+   "country": "GB",
+   "electrification": "25 kV 50 Hz",
+   "minPlatform": 320,
+   "countries": [
+    "GB"
+   ],
+   "km": 119.5,
+   "stations": 18,
+   "tunnels": 4,
+   "bridges": 8,
+   "minElev": -1,
+   "maxElev": 106,
+   "from": "London King's Cross",
+   "to": "Peterborough",
+   "narrow": false,
+   "protection": "AWS / TPWS",
+   "sizeKB": 1514,
+   "tutorial": null,
+   "defaultTrain": "lner_azuma",
+   "start": [
+    {
+     "id": "london-king-s-cross",
+     "name": "London King's Cross",
+     "lat": 51.532473,
+     "lon": -0.12359,
+     "cat": 3
+    },
+    {
+     "id": "harringay",
+     "name": "Harringay",
+     "lat": 51.577642,
+     "lon": -0.10529,
+     "cat": 2
+    },
+    {
+     "id": "new-southgate",
+     "name": "New Southgate",
+     "lat": 51.613925,
+     "lon": -0.142681,
+     "cat": 2
+    },
+    {
+     "id": "oakleigh-park",
+     "name": "Oakleigh Park",
+     "lat": 51.637659,
+     "lon": -0.166019,
+     "cat": 2
+    },
+    {
+     "id": "hadley-wood",
+     "name": "Hadley Wood",
+     "lat": 51.668676,
+     "lon": -0.176004,
+     "cat": 2
+    },
+    {
+     "id": "potters-bar",
+     "name": "Potters Bar",
+     "lat": 51.69763,
+     "lon": -0.192974,
+     "cat": 2
+    },
+    {
+     "id": "welham-green",
+     "name": "Welham Green",
+     "lat": 51.736418,
+     "lon": -0.210534,
+     "cat": 2
+    },
+    {
+     "id": "hatfield",
+     "name": "Hatfield",
+     "lat": 51.765217,
+     "lon": -0.215634,
+     "cat": 2
+    },
+    {
+     "id": "welwyn-garden-city",
+     "name": "Welwyn Garden City",
+     "lat": 51.80086,
+     "lon": -0.203508,
+     "cat": 2
+    },
+    {
+     "id": "knebworth",
+     "name": "Knebworth",
+     "lat": 51.867069,
+     "lon": -0.187265,
+     "cat": 2
+    },
+    {
+     "id": "stevenage",
+     "name": "Stevenage",
+     "lat": 51.901862,
+     "lon": -0.207329,
+     "cat": 3
+    },
+    {
+     "id": "hitchin",
+     "name": "Hitchin",
+     "lat": 51.953091,
+     "lon": -0.263003,
+     "cat": 2
+    },
+    {
+     "id": "arlesey",
+     "name": "Arlesey",
+     "lat": 52.025761,
+     "lon": -0.26631,
+     "cat": 2
+    },
+    {
+     "id": "biggleswade",
+     "name": "Biggleswade",
+     "lat": 52.084952,
+     "lon": -0.2608,
+     "cat": 2
+    },
+    {
+     "id": "sandy",
+     "name": "Sandy",
+     "lat": 52.124893,
+     "lon": -0.280855,
+     "cat": 2
+    },
+    {
+     "id": "st-neots",
+     "name": "St Neots",
+     "lat": 52.231574,
+     "lon": -0.24708,
+     "cat": 2
+    },
+    {
+     "id": "huntingdon",
+     "name": "Huntingdon",
+     "lat": 52.32882,
+     "lon": -0.19246,
+     "cat": 2
+    },
+    {
+     "id": "peterborough",
+     "name": "Peterborough",
+     "lat": 52.574422,
+     "lon": -0.250675,
+     "cat": 3
+    }
+   ]
+  },
+  {
+   "id": "peterborough-york",
+   "name": "Peterborough – Grantham – Newark North Gate – Retford – Doncaster – York",
+   "country": "GB",
+   "electrification": "25 kV 50 Hz",
+   "minPlatform": 400,
+   "countries": [
+    "GB"
+   ],
+   "km": 181.6,
+   "stations": 6,
+   "tunnels": 0,
+   "bridges": 6,
+   "minElev": 4,
+   "maxElev": 120,
+   "from": "Peterborough",
+   "to": "York",
+   "narrow": false,
+   "protection": "AWS / TPWS",
+   "sizeKB": 2331,
+   "tutorial": null,
+   "defaultTrain": "lner_azuma",
+   "start": [
+    {
+     "id": "peterborough",
+     "name": "Peterborough",
+     "lat": 52.574652,
+     "lon": -0.250193,
+     "cat": 3
+    },
+    {
+     "id": "grantham",
+     "name": "Grantham",
+     "lat": 52.906411,
+     "lon": -0.643184,
+     "cat": 3
+    },
+    {
+     "id": "newark-northgate",
+     "name": "Newark Northgate",
+     "lat": 53.081304,
+     "lon": -0.799414,
+     "cat": 3
+    },
+    {
+     "id": "retford",
+     "name": "Retford",
+     "lat": 53.314064,
+     "lon": -0.945999,
+     "cat": 3
+    },
+    {
+     "id": "doncaster",
+     "name": "Doncaster",
+     "lat": 53.521958,
+     "lon": -1.139911,
+     "cat": 3
+    },
+    {
+     "id": "york",
+     "name": "York",
+     "lat": 53.957724,
+     "lon": -1.094163,
+     "cat": 3
+    }
+   ]
+  },
+  {
+   "id": "york-newcastle",
+   "name": "York – Darlington – Durham – Newcastle",
+   "country": "GB",
+   "electrification": "25 kV 50 Hz",
+   "minPlatform": 320,
+   "countries": [
+    "GB"
+   ],
+   "km": 125.1,
+   "stations": 7,
+   "tunnels": 0,
+   "bridges": 9,
+   "minElev": 11,
+   "maxElev": 91,
+   "from": "York",
+   "to": "Newcastle",
+   "narrow": false,
+   "protection": "AWS / TPWS",
+   "sizeKB": 1590,
+   "tutorial": null,
+   "defaultTrain": "lner_azuma",
+   "start": [
+    {
+     "id": "york",
+     "name": "York",
+     "lat": 53.957654,
+     "lon": -1.093575,
+     "cat": 3
+    },
+    {
+     "id": "thirsk",
+     "name": "Thirsk",
+     "lat": 54.228677,
+     "lon": -1.372976,
+     "cat": 2
+    },
+    {
+     "id": "northallerton",
+     "name": "Northallerton",
+     "lat": 54.332456,
+     "lon": -1.441375,
+     "cat": 2
+    },
+    {
+     "id": "darlington",
+     "name": "Darlington",
+     "lat": 54.520584,
+     "lon": -1.546765,
+     "cat": 3
+    },
+    {
+     "id": "durham",
+     "name": "Durham",
+     "lat": 54.780527,
+     "lon": -1.577299,
+     "cat": 3
+    },
+    {
+     "id": "chester-le-street",
+     "name": "Chester-le-Street",
+     "lat": 54.854547,
+     "lon": -1.578314,
+     "cat": 2
+    },
+    {
+     "id": "newcastle",
+     "name": "Newcastle",
+     "lat": 54.968044,
+     "lon": -1.615953,
+     "cat": 3
+    }
+   ]
+  },
+  {
+   "id": "newcastle-edinburgh",
+   "name": "Newcastle – Alnmouth – Berwick-upon-Tweed – Dunbar – Edinburgh Waverley",
+   "country": "GB",
+   "electrification": "25 kV 50 Hz",
+   "minPlatform": 320,
+   "countries": [
+    "GB"
+   ],
+   "km": 199.2,
+   "stations": 16,
+   "tunnels": 4,
+   "bridges": 22,
+   "minElev": 4,
+   "maxElev": 126,
+   "from": "Newcastle",
+   "to": "Edinburgh Waverley",
+   "narrow": false,
+   "protection": "AWS / TPWS",
+   "sizeKB": 2552,
+   "tutorial": null,
+   "defaultTrain": "lner_azuma",
+   "start": [
+    {
+     "id": "newcastle",
+     "name": "Newcastle",
+     "lat": 54.968214,
+     "lon": -1.616001,
+     "cat": 3
+    },
+    {
+     "id": "cramlington",
+     "name": "Cramlington",
+     "lat": 55.087803,
+     "lon": -1.598757,
+     "cat": 2
+    },
+    {
+     "id": "morpeth",
+     "name": "Morpeth",
+     "lat": 55.162358,
+     "lon": -1.683024,
+     "cat": 2
+    },
+    {
+     "id": "pegswood",
+     "name": "Pegswood",
+     "lat": 55.178392,
+     "lon": -1.643667,
+     "cat": 2
+    },
+    {
+     "id": "widdrington",
+     "name": "Widdrington",
+     "lat": 55.241085,
+     "lon": -1.616254,
+     "cat": 2
+    },
+    {
+     "id": "acklington",
+     "name": "Acklington",
+     "lat": 55.30722,
+     "lon": -1.651755,
+     "cat": 2
+    },
+    {
+     "id": "alnmouth",
+     "name": "Alnmouth",
+     "lat": 55.392798,
+     "lon": -1.63678,
+     "cat": 3
+    },
+    {
+     "id": "chathill",
+     "name": "Chathill",
+     "lat": 55.53673,
+     "lon": -1.706607,
+     "cat": 2
+    },
+    {
+     "id": "berwick-upon-tweed",
+     "name": "Berwick-upon-Tweed",
+     "lat": 55.774605,
+     "lon": -2.010755,
+     "cat": 3
+    },
+    {
+     "id": "dunbar",
+     "name": "Dunbar",
+     "lat": 55.998026,
+     "lon": -2.513782,
+     "cat": 3
+    },
+    {
+     "id": "east-linton",
+     "name": "East Linton",
+     "lat": 55.987186,
+     "lon": -2.662974,
+     "cat": 2
+    },
+    {
+     "id": "drem",
+     "name": "Drem",
+     "lat": 56.005105,
+     "lon": -2.785402,
+     "cat": 2
+    },
+    {
+     "id": "longniddry",
+     "name": "Longniddry",
+     "lat": 55.976204,
+     "lon": -2.888688,
+     "cat": 2
+    },
+    {
+     "id": "prestonpans",
+     "name": "Prestonpans",
+     "lat": 55.952765,
+     "lon": -2.975559,
+     "cat": 2
+    },
+    {
+     "id": "musselburgh",
+     "name": "Musselburgh",
+     "lat": 55.933403,
+     "lon": -3.072379,
+     "cat": 2
+    },
+    {
+     "id": "edinburgh-waverley",
+     "name": "Edinburgh Waverley",
+     "lat": 55.951516,
+     "lon": -3.190394,
+     "cat": 3
+    }
+   ]
+  },
+  {
+   "id": "milano-bologna",
+   "name": "Milano Centrale – Lodi – Piacenza – Parma – Reggio Emilia – Modena – Bologna Centrale",
+   "country": "IT",
+   "electrification": "3 kV DC",
+   "minPlatform": 320,
+   "countries": [
+    "IT"
+   ],
+   "km": 218.1,
+   "stations": 25,
+   "tunnels": 4,
+   "bridges": 10,
+   "minElev": 29,
+   "maxElev": 129,
+   "from": "Milano Centrale",
+   "to": "Bologna Centrale",
+   "narrow": false,
+   "protection": "SCMT / ETCS",
+   "sizeKB": 2884,
+   "tutorial": null,
+   "defaultTrain": "fs_etr1000",
+   "start": [
+    {
+     "id": "milano-centrale",
+     "name": "Milano Centrale",
+     "lat": 45.489299,
+     "lon": 9.207008,
+     "cat": 3
+    },
+    {
+     "id": "milano-lambrate",
+     "name": "Milano Lambrate",
+     "lat": 45.485233,
+     "lon": 9.237292,
+     "cat": 2
+    },
+    {
+     "id": "milano-rogoredo",
+     "name": "Milano Rogoredo",
+     "lat": 45.433681,
+     "lon": 9.238985,
+     "cat": 2
+    },
+    {
+     "id": "borgolombardo",
+     "name": "Borgolombardo",
+     "lat": 45.40306,
+     "lon": 9.27191,
+     "cat": 2
+    },
+    {
+     "id": "melegnano",
+     "name": "Melegnano",
+     "lat": 45.356503,
+     "lon": 9.319111,
+     "cat": 2
+    },
+    {
+     "id": "san-zenone-al-lambro",
+     "name": "San Zenone al Lambro",
+     "lat": 45.337793,
+     "lon": 9.361544,
+     "cat": 2
+    },
+    {
+     "id": "tavazzano",
+     "name": "Tavazzano",
+     "lat": 45.326314,
+     "lon": 9.402842,
+     "cat": 2
+    },
+    {
+     "id": "lodi",
+     "name": "Lodi",
+     "lat": 45.308941,
+     "lon": 9.497779,
+     "cat": 3
+    },
+    {
+     "id": "secugnago",
+     "name": "Secugnago",
+     "lat": 45.22329,
+     "lon": 9.586923,
+     "cat": 2
+    },
+    {
+     "id": "casalpusterlengo",
+     "name": "Casalpusterlengo",
+     "lat": 45.182506,
+     "lon": 9.653692,
+     "cat": 2
+    },
+    {
+     "id": "codogno",
+     "name": "Codogno",
+     "lat": 45.154852,
+     "lon": 9.70137,
+     "cat": 2
+    },
+    {
+     "id": "santo-stefano-lodigiano",
+     "name": "Santo Stefano Lodigiano",
+     "lat": 45.122052,
+     "lon": 9.723588,
+     "cat": 2
+    },
+    {
+     "id": "piacenza",
+     "name": "Piacenza",
+     "lat": 45.052262,
+     "lon": 9.706584,
+     "cat": 3
+    },
+    {
+     "id": "fiorenzuola",
+     "name": "Fiorenzuola",
+     "lat": 44.928779,
+     "lon": 9.91734,
+     "cat": 2
+    },
+    {
+     "id": "fidenza",
+     "name": "Fidenza",
+     "lat": 44.867826,
+     "lon": 10.063578,
+     "cat": 2
+    },
+    {
+     "id": "castelguelfo",
+     "name": "Castelguelfo",
+     "lat": 44.836537,
+     "lon": 10.176768,
+     "cat": 2
+    },
+    {
+     "id": "parma",
+     "name": "Parma",
+     "lat": 44.810337,
+     "lon": 10.328493,
+     "cat": 3
+    },
+    {
+     "id": "sant-ilario-d-enza",
+     "name": "Sant'Ilario d'Enza",
+     "lat": 44.765827,
+     "lon": 10.450465,
+     "cat": 2
+    },
+    {
+     "id": "reggio-emilia",
+     "name": "Reggio Emilia",
+     "lat": 44.698219,
+     "lon": 10.643675,
+     "cat": 3
+    },
+    {
+     "id": "rubiera",
+     "name": "Rubiera",
+     "lat": 44.656231,
+     "lon": 10.780121,
+     "cat": 2
+    },
+    {
+     "id": "modena",
+     "name": "Modena",
+     "lat": 44.654444,
+     "lon": 10.930633,
+     "cat": 3
+    },
+    {
+     "id": "castelfranco-emilia",
+     "name": "Castelfranco Emilia",
+     "lat": 44.597417,
+     "lon": 11.056493,
+     "cat": 2
+    },
+    {
+     "id": "samoggia",
+     "name": "Samoggia",
+     "lat": 44.567581,
+     "lon": 11.146349,
+     "cat": 2
+    },
+    {
+     "id": "anzola-dell-emilia",
+     "name": "Anzola dell’Emilia",
+     "lat": 44.551225,
+     "lon": 11.19692,
+     "cat": 2
+    },
+    {
+     "id": "bologna-centrale",
+     "name": "Bologna Centrale",
+     "lat": 44.505405,
+     "lon": 11.351416,
+     "cat": 3
+    }
+   ]
+  },
+  {
+   "id": "bologna-firenze",
+   "name": "Bologna Centrale – Firenze Santa Maria Novella",
+   "country": "IT",
+   "electrification": "25 kV 50 Hz",
+   "minPlatform": 320,
+   "countries": [
+    "IT"
+   ],
+   "km": 89,
+   "stations": 4,
+   "tunnels": 7,
+   "bridges": 2,
+   "minElev": 40,
+   "maxElev": 407,
+   "from": "Bologna Centrale",
+   "to": "Firenze Santa Maria Novella",
+   "narrow": false,
+   "protection": "ETCS L2",
+   "sizeKB": 1176,
+   "tutorial": null,
+   "defaultTrain": "fs_etr1000",
+   "start": [
+    {
+     "id": "bologna-centrale",
+     "name": "Bologna Centrale",
+     "lat": 44.506954,
+     "lon": 11.342804,
+     "cat": 3
+    },
+    {
+     "id": "bologna-mazzini",
+     "name": "Bologna Mazzini",
+     "lat": 44.482572,
+     "lon": 11.376153,
+     "cat": 2
+    },
+    {
+     "id": "firenze-castello",
+     "name": "Firenze Castello",
+     "lat": 43.819645,
+     "lon": 11.218601,
+     "cat": 2
+    },
+    {
+     "id": "firenze-santa-maria-novella",
+     "name": "Firenze Santa Maria Novella",
+     "lat": 43.777596,
+     "lon": 11.247315,
+     "cat": 3
+    }
+   ]
+  },
+  {
+   "id": "firenze-roma",
+   "name": "Firenze SMN – Arezzo – Orvieto – Roma Termini",
+   "country": "IT",
+   "electrification": "3 kV DC",
+   "minPlatform": 320,
+   "countries": [
+    "IT"
+   ],
+   "km": 261.8,
+   "stations": 9,
+   "tunnels": 27,
+   "bridges": 41,
+   "minElev": 19,
+   "maxElev": 283,
+   "from": "Firenze Santa Maria Novella",
+   "to": "Roma Termini",
+   "narrow": false,
+   "protection": "SCMT / ETCS",
+   "sizeKB": 3476,
+   "tutorial": null,
+   "defaultTrain": "fs_etr1000",
+   "start": [
+    {
+     "id": "firenze-santa-maria-novella",
+     "name": "Firenze Santa Maria Novella",
+     "lat": 43.777619,
+     "lon": 11.247304,
+     "cat": 3
+    },
+    {
+     "id": "firenze-campo-di-marte",
+     "name": "Firenze Campo di Marte",
+     "lat": 43.777552,
+     "lon": 11.276601,
+     "cat": 2
+    },
+    {
+     "id": "firenze-rovezzano",
+     "name": "Firenze Rovezzano",
+     "lat": 43.768762,
+     "lon": 11.308784,
+     "cat": 2
+    },
+    {
+     "id": "arezzo",
+     "name": "Arezzo",
+     "lat": 43.460822,
+     "lon": 11.875265,
+     "cat": 3
+    },
+    {
+     "id": "orvieto",
+     "name": "Orvieto",
+     "lat": 42.724125,
+     "lon": 12.126731,
+     "cat": 3
+    },
+    {
+     "id": "gallese-teverina",
+     "name": "Gallese Teverina",
+     "lat": 42.381286,
+     "lon": 12.440437,
+     "cat": 2
+    },
+    {
+     "id": "settebagni",
+     "name": "Settebagni",
+     "lat": 42.006303,
+     "lon": 12.519986,
+     "cat": 2
+    },
+    {
+     "id": "roma-nomentana",
+     "name": "Roma Nomentana",
+     "lat": 41.932802,
+     "lon": 12.523346,
+     "cat": 2
+    },
+    {
+     "id": "roma-termini",
+     "name": "Roma Termini",
+     "lat": 41.900323,
+     "lon": 12.502239,
+     "cat": 3
+    }
+   ]
+  },
+  {
+   "id": "roma-napoli",
+   "name": "Roma Termini – Napoli Afragola – Napoli Centrale",
+   "country": "IT",
+   "electrification": "25 kV 50 Hz",
+   "minPlatform": 320,
+   "countries": [
+    "IT"
+   ],
+   "km": 238.1,
+   "stations": 12,
+   "tunnels": 29,
+   "bridges": 51,
+   "minElev": 2,
+   "maxElev": 376,
+   "from": "Roma Termini",
+   "to": "Napoli Centrale",
+   "narrow": false,
+   "protection": "ETCS L2",
+   "sizeKB": 3096,
+   "tutorial": null,
+   "defaultTrain": "fs_etr1000",
+   "start": [
+    {
+     "id": "roma-termini",
+     "name": "Roma Termini",
+     "lat": 41.900316,
+     "lon": 12.50225,
+     "cat": 3
+    },
+    {
+     "id": "roma-prenestina",
+     "name": "Roma Prenestina",
+     "lat": 41.897741,
+     "lon": 12.54605,
+     "cat": 2
+    },
+    {
+     "id": "tor-sapienza",
+     "name": "Tor Sapienza",
+     "lat": 41.905738,
+     "lon": 12.587666,
+     "cat": 2
+    },
+    {
+     "id": "salone",
+     "name": "Salone",
+     "lat": 41.914749,
+     "lon": 12.636141,
+     "cat": 1
+    },
+    {
+     "id": "ceprano-falvaterra",
+     "name": "Ceprano-Falvaterra",
+     "lat": 41.523632,
+     "lon": 13.523481,
+     "cat": 2
+    },
+    {
+     "id": "capua",
+     "name": "Capua",
+     "lat": 41.101271,
+     "lon": 14.21024,
+     "cat": 2
+    },
+    {
+     "id": "santa-maria-capua-vetere",
+     "name": "Santa Maria Capua Vetere",
+     "lat": 41.073545,
+     "lon": 14.254101,
+     "cat": 2
+    },
+    {
+     "id": "caserta",
+     "name": "Caserta",
+     "lat": 41.068419,
+     "lon": 14.328139,
+     "cat": 2
+    },
+    {
+     "id": "cancello",
+     "name": "Cancello",
+     "lat": 40.994357,
+     "lon": 14.419262,
+     "cat": 2
+    },
+    {
+     "id": "acerra",
+     "name": "Acerra",
+     "lat": 40.940737,
+     "lon": 14.391974,
+     "cat": 2
+    },
+    {
+     "id": "napoli-afragola",
+     "name": "Napoli Afragola",
+     "lat": 40.930222,
+     "lon": 14.331724,
+     "cat": 3
+    },
+    {
+     "id": "napoli-centrale",
+     "name": "Napoli Centrale",
+     "lat": 40.852605,
+     "lon": 14.273077,
+     "cat": 3
+    }
+   ]
+  },
+  {
+   "id": "milano-torino",
+   "name": "Milano Centrale – Novara – Torino Porta Susa – Torino Porta Nuova",
+   "country": "IT",
+   "electrification": "25 kV 50 Hz",
+   "minPlatform": 320,
+   "countries": [
+    "IT"
+   ],
+   "km": 151.2,
+   "stations": 23,
+   "tunnels": 1,
+   "bridges": 8,
+   "minElev": 111,
+   "maxElev": 244,
+   "from": "Milano Centrale",
+   "to": "Torino Porta Nuova",
+   "narrow": false,
+   "protection": "ETCS L2",
+   "sizeKB": 1905,
+   "tutorial": null,
+   "defaultTrain": "fs_etr1000",
+   "start": [
+    {
+     "id": "milano-centrale",
+     "name": "Milano Centrale",
+     "lat": 45.489299,
+     "lon": 9.207008,
+     "cat": 3
+    },
+    {
+     "id": "milano-certosa",
+     "name": "Milano Certosa",
+     "lat": 45.506624,
+     "lon": 9.136139,
+     "cat": 2
+    },
+    {
+     "id": "rho-fiera",
+     "name": "Rho Fiera",
+     "lat": 45.521145,
+     "lon": 9.088456,
+     "cat": 2
+    },
+    {
+     "id": "rho",
+     "name": "Rho",
+     "lat": 45.52392,
+     "lon": 9.043702,
+     "cat": 2
+    },
+    {
+     "id": "pregnana-milanese",
+     "name": "Pregnana Milanese",
+     "lat": 45.510053,
+     "lon": 9.002811,
+     "cat": 2
+    },
+    {
+     "id": "vittuone-arluno",
+     "name": "Vittuone-Arluno",
+     "lat": 45.491021,
+     "lon": 8.947227,
+     "cat": 2
+    },
+    {
+     "id": "magenta",
+     "name": "Magenta",
+     "lat": 45.468188,
+     "lon": 8.880608,
+     "cat": 2
+    },
+    {
+     "id": "trecate",
+     "name": "Trecate",
+     "lat": 45.428565,
+     "lon": 8.739333,
+     "cat": 2
+    },
+    {
+     "id": "novara",
+     "name": "Novara",
+     "lat": 45.451372,
+     "lon": 8.62498,
+     "cat": 3
+    },
+    {
+     "id": "vercelli",
+     "name": "Vercelli",
+     "lat": 45.330044,
+     "lon": 8.416439,
+     "cat": 2
+    },
+    {
+     "id": "santhia",
+     "name": "Santhià",
+     "lat": 45.363539,
+     "lon": 8.180252,
+     "cat": 2
+    },
+    {
+     "id": "bianze",
+     "name": "Bianzè",
+     "lat": 45.309437,
+     "lon": 8.115465,
+     "cat": 1
+    },
+    {
+     "id": "livorno-ferraris",
+     "name": "Livorno Ferraris",
+     "lat": 45.283375,
+     "lon": 8.073477,
+     "cat": 2
+    },
+    {
+     "id": "saluggia",
+     "name": "Saluggia",
+     "lat": 45.234456,
+     "lon": 8.017162,
+     "cat": 1
+    },
+    {
+     "id": "torrazza-piemonte",
+     "name": "Torrazza Piemonte",
+     "lat": 45.211741,
+     "lon": 7.96998,
+     "cat": 2
+    },
+    {
+     "id": "castelrosso",
+     "name": "Castelrosso",
+     "lat": 45.201838,
+     "lon": 7.932813,
+     "cat": 1
+    },
+    {
+     "id": "chivasso",
+     "name": "Chivasso",
+     "lat": 45.193506,
+     "lon": 7.889742,
+     "cat": 2
+    },
+    {
+     "id": "brandizzo",
+     "name": "Brandizzo",
+     "lat": 45.178819,
+     "lon": 7.841163,
+     "cat": 2
+    },
+    {
+     "id": "settimo-torinese",
+     "name": "Settimo Torinese",
+     "lat": 45.139886,
+     "lon": 7.769435,
+     "cat": 2
+    },
+    {
+     "id": "torino-stura",
+     "name": "Torino Stura",
+     "lat": 45.122089,
+     "lon": 7.713707,
+     "cat": 2
+    },
+    {
+     "id": "torino-rebaudengo-fossata",
+     "name": "Torino Rebaudengo Fossata",
+     "lat": 45.099432,
+     "lon": 7.687283,
+     "cat": 2
+    },
+    {
+     "id": "torino-porta-susa",
+     "name": "Torino Porta Susa",
+     "lat": 45.07182,
+     "lon": 7.665381,
+     "cat": 3
+    },
+    {
+     "id": "torino-porta-nuova",
+     "name": "Torino Porta Nuova",
+     "lat": 45.058718,
+     "lon": 7.676772,
+     "cat": 3
+    }
+   ]
+  },
+  {
+   "id": "milano-verona",
+   "name": "Milano Centrale – Brescia – Desenzano – Verona Porta Nuova",
+   "country": "IT",
+   "electrification": "3 kV DC",
+   "minPlatform": 320,
+   "countries": [
+    "IT"
+   ],
+   "km": 147.5,
+   "stations": 20,
+   "tunnels": 1,
+   "bridges": 6,
+   "minElev": 52,
+   "maxElev": 163,
+   "from": "Milano Centrale",
+   "to": "Verona Porta Nuova",
+   "narrow": false,
+   "protection": "SCMT / ETCS",
+   "sizeKB": 1768,
+   "tutorial": null,
+   "defaultTrain": "fs_etr1000",
+   "start": [
+    {
+     "id": "milano-centrale",
+     "name": "Milano Centrale",
+     "lat": 45.489299,
+     "lon": 9.207008,
+     "cat": 3
+    },
+    {
+     "id": "milano-lambrate",
+     "name": "Milano Lambrate",
+     "lat": 45.485233,
+     "lon": 9.237292,
+     "cat": 2
+    },
+    {
+     "id": "segrate",
+     "name": "Segrate",
+     "lat": 45.480721,
+     "lon": 9.298613,
+     "cat": 2
+    },
+    {
+     "id": "vignate",
+     "name": "Vignate",
+     "lat": 45.494105,
+     "lon": 9.375478,
+     "cat": 2
+    },
+    {
+     "id": "melzo",
+     "name": "Melzo",
+     "lat": 45.501985,
+     "lon": 9.419177,
+     "cat": 2
+    },
+    {
+     "id": "pozzuolo-martesana",
+     "name": "Pozzuolo Martesana",
+     "lat": 45.50849,
+     "lon": 9.456508,
+     "cat": 2
+    },
+    {
+     "id": "cassano-d-adda",
+     "name": "Cassano d’Adda",
+     "lat": 45.514485,
+     "lon": 9.512183,
+     "cat": 2
+    },
+    {
+     "id": "treviglio",
+     "name": "Treviglio",
+     "lat": 45.515068,
+     "lon": 9.588741,
+     "cat": 2
+    },
+    {
+     "id": "vidalengo",
+     "name": "Vidalengo",
+     "lat": 45.517799,
+     "lon": 9.639618,
+     "cat": 2
+    },
+    {
+     "id": "romano",
+     "name": "Romano",
+     "lat": 45.523809,
+     "lon": 9.75364,
+     "cat": 2
+    },
+    {
+     "id": "chiari",
+     "name": "Chiari",
+     "lat": 45.540076,
+     "lon": 9.926553,
+     "cat": 2
+    },
+    {
+     "id": "rovato",
+     "name": "Rovato",
+     "lat": 45.55203,
+     "lon": 10.001311,
+     "cat": 2
+    },
+    {
+     "id": "ospitaletto-travagliato",
+     "name": "Ospitaletto-Travagliato",
+     "lat": 45.546,
+     "lon": 10.074504,
+     "cat": 2
+    },
+    {
+     "id": "brescia",
+     "name": "Brescia",
+     "lat": 45.532105,
+     "lon": 10.212751,
+     "cat": 3
+    },
+    {
+     "id": "lonato",
+     "name": "Lonato",
+     "lat": 45.457204,
+     "lon": 10.48684,
+     "cat": 2
+    },
+    {
+     "id": "desenzano-del-garda-sirmione",
+     "name": "Desenzano del Garda-Sirmione",
+     "lat": 45.462571,
+     "lon": 10.536447,
+     "cat": 3
+    },
+    {
+     "id": "peschiera-del-garda",
+     "name": "Peschiera del Garda",
+     "lat": 45.438377,
+     "lon": 10.702559,
+     "cat": 2
+    },
+    {
+     "id": "castelnuovo-del-garda",
+     "name": "Castelnuovo del Garda",
+     "lat": 45.430822,
+     "lon": 10.758411,
+     "cat": 2
+    },
+    {
+     "id": "sommacampagna-sona",
+     "name": "Sommacampagna-Sona",
+     "lat": 45.42626,
+     "lon": 10.844223,
+     "cat": 2
+    },
+    {
+     "id": "verona-porta-nuova",
+     "name": "Verona Porta Nuova",
+     "lat": 45.428049,
+     "lon": 10.983137,
+     "cat": 3
+    }
+   ]
+  },
+  {
+   "id": "verona-venezia",
+   "name": "Verona Porta Nuova – Vicenza – Padova – Venezia Mestre – Venezia Santa Lucia",
+   "country": "IT",
+   "electrification": "3 kV DC",
+   "minPlatform": 320,
+   "countries": [
+    "IT"
+   ],
+   "km": 120.7,
+   "stations": 16,
+   "tunnels": 1,
+   "bridges": 6,
+   "minElev": -1,
+   "maxElev": 64,
+   "from": "Verona Porta Nuova",
+   "to": "Venezia Santa Lucia",
+   "narrow": false,
+   "protection": "SCMT / ETCS",
+   "sizeKB": 1468,
+   "tutorial": null,
+   "defaultTrain": "fs_etr1000",
+   "start": [
+    {
+     "id": "verona-porta-nuova",
+     "name": "Verona Porta Nuova",
+     "lat": 45.428149,
+     "lon": 10.982915,
+     "cat": 3
+    },
+    {
+     "id": "verona-porta-vescovo",
+     "name": "Verona Porta Vescovo",
+     "lat": 45.435518,
+     "lon": 11.018693,
+     "cat": 2
+    },
+    {
+     "id": "caldiero",
+     "name": "Caldiero",
+     "lat": 45.414083,
+     "lon": 11.169665,
+     "cat": 1
+    },
+    {
+     "id": "san-bonifacio",
+     "name": "San Bonifacio",
+     "lat": 45.402746,
+     "lon": 11.274126,
+     "cat": 2
+    },
+    {
+     "id": "lonigo",
+     "name": "Lonigo",
+     "lat": 45.413274,
+     "lon": 11.345045,
+     "cat": 1
+    },
+    {
+     "id": "montebello",
+     "name": "Montebello",
+     "lat": 45.452474,
+     "lon": 11.390823,
+     "cat": 1
+    },
+    {
+     "id": "altavilla-tavernelle",
+     "name": "Altavilla - Tavernelle",
+     "lat": 45.511718,
+     "lon": 11.454609,
+     "cat": 2
+    },
+    {
+     "id": "vicenza",
+     "name": "Vicenza",
+     "lat": 45.541172,
+     "lon": 11.540718,
+     "cat": 3
+    },
+    {
+     "id": "grisignano-di-zocco",
+     "name": "Grisignano di Zocco",
+     "lat": 45.486442,
+     "lon": 11.710676,
+     "cat": 2
+    },
+    {
+     "id": "mestrino",
+     "name": "Mestrino",
+     "lat": 45.457882,
+     "lon": 11.773849,
+     "cat": 1
+    },
+    {
+     "id": "padova",
+     "name": "Padova",
+     "lat": 45.41796,
+     "lon": 11.880609,
+     "cat": 3
+    },
+    {
+     "id": "busa-di-vigonza",
+     "name": "Busa di Vigonza",
+     "lat": 45.429957,
+     "lon": 11.951597,
+     "cat": 1
+    },
+    {
+     "id": "dolo",
+     "name": "Dolo",
+     "lat": 45.453495,
+     "lon": 12.071765,
+     "cat": 2
+    },
+    {
+     "id": "mira-mirano",
+     "name": "Mira-Mirano",
+     "lat": 45.462952,
+     "lon": 12.118819,
+     "cat": 1
+    },
+    {
+     "id": "venezia-mestre",
+     "name": "Venezia Mestre",
+     "lat": 45.481921,
+     "lon": 12.231542,
+     "cat": 3
+    },
+    {
+     "id": "venezia-santa-lucia",
+     "name": "Venezia Santa Lucia",
+     "lat": 45.441797,
+     "lon": 12.319836,
+     "cat": 3
+    }
+   ]
+  },
+  {
+   "id": "verona-brennero",
+   "name": "Verona Porta Nuova – Rovereto – Trento – Bolzano – Fortezza – Brennero",
+   "country": "IT",
+   "electrification": "3 kV DC",
+   "minPlatform": 320,
+   "countries": [
+    "IT",
+    "AT",
+    "IT"
+   ],
+   "km": 234.1,
+   "stations": 28,
+   "tunnels": 12,
+   "bridges": 19,
+   "minElev": 51,
+   "maxElev": 1376,
+   "from": "Verona Porta Nuova",
+   "to": "Brenner - Brennero",
+   "narrow": false,
+   "protection": "SCMT / ETCS",
+   "sizeKB": 2906,
+   "tutorial": null,
+   "defaultTrain": "fs_etr1000",
+   "start": [
+    {
+     "id": "verona-porta-nuova",
+     "name": "Verona Porta Nuova",
+     "lat": 45.428024,
+     "lon": 10.983049,
+     "cat": 3
+    },
+    {
+     "id": "domegliara-sant-ambrogio",
+     "name": "Domegliara - Sant'Ambrogio",
+     "lat": 45.522347,
+     "lon": 10.820508,
+     "cat": 2
+    },
+    {
+     "id": "dolce",
+     "name": "Dolcè",
+     "lat": 45.601655,
+     "lon": 10.850812,
+     "cat": 1
+    },
+    {
+     "id": "peri",
+     "name": "Peri",
+     "lat": 45.658244,
+     "lon": 10.900359,
+     "cat": 2
+    },
+    {
+     "id": "borghetto-sull-adige",
+     "name": "Borghetto sull'Adige",
+     "lat": 45.696818,
+     "lon": 10.927187,
+     "cat": 2
+    },
+    {
+     "id": "avio",
+     "name": "Avio",
+     "lat": 45.733872,
+     "lon": 10.956015,
+     "cat": 2
+    },
+    {
+     "id": "ala",
+     "name": "Ala",
+     "lat": 45.759159,
+     "lon": 10.996094,
+     "cat": 2
+    },
+    {
+     "id": "serravalle-all-adige",
+     "name": "Serravalle all'Adige",
+     "lat": 45.808145,
+     "lon": 11.015112,
+     "cat": 2
+    },
+    {
+     "id": "mori",
+     "name": "Mori",
+     "lat": 45.861268,
+     "lon": 11.002836,
+     "cat": 2
+    },
+    {
+     "id": "rovereto",
+     "name": "Rovereto",
+     "lat": 45.890825,
+     "lon": 11.03363,
+     "cat": 3
+    },
+    {
+     "id": "calliano",
+     "name": "Calliano",
+     "lat": 45.937068,
+     "lon": 11.094752,
+     "cat": 2
+    },
+    {
+     "id": "trento",
+     "name": "Trento",
+     "lat": 46.0724,
+     "lon": 11.119117,
+     "cat": 3
+    },
+    {
+     "id": "lavis",
+     "name": "Lavis",
+     "lat": 46.148295,
+     "lon": 11.096077,
+     "cat": 2
+    },
+    {
+     "id": "mezzocorona-ferrovia",
+     "name": "Mezzocorona Ferrovia",
+     "lat": 46.20605,
+     "lon": 11.127943,
+     "cat": 2
+    },
+    {
+     "id": "salorno-salurn",
+     "name": "Salorno - Salurn",
+     "lat": 46.245785,
+     "lon": 11.202689,
+     "cat": 2
+    },
+    {
+     "id": "margreid-kurtatsch-magre-cortaccia",
+     "name": "Margreid-Kurtatsch - Magrè-Cortaccia",
+     "lat": 46.287988,
+     "lon": 11.232752,
+     "cat": 2
+    },
+    {
+     "id": "neumarkt-tramin-egna-termeno",
+     "name": "Neumarkt-Tramin - Egna-Termeno",
+     "lat": 46.31946,
+     "lon": 11.257296,
+     "cat": 2
+    },
+    {
+     "id": "auer-ora",
+     "name": "Auer - Ora",
+     "lat": 46.360935,
+     "lon": 11.296931,
+     "cat": 2
+    },
+    {
+     "id": "bronzolo-branzoll",
+     "name": "Bronzolo - Branzoll",
+     "lat": 46.405061,
+     "lon": 11.315941,
+     "cat": 2
+    },
+    {
+     "id": "bolzano-bozen",
+     "name": "Bolzano - Bozen",
+     "lat": 46.496403,
+     "lon": 11.358822,
+     "cat": 3
+    },
+    {
+     "id": "waidbruck-lajen-ponte-gardena-laion",
+     "name": "Waidbruck-Lajen - Ponte Gardena-Laion",
+     "lat": 46.601312,
+     "lon": 11.532565,
+     "cat": 2
+    },
+    {
+     "id": "klausen-chiusa",
+     "name": "Klausen - Chiusa",
+     "lat": 46.642622,
+     "lon": 11.572803,
+     "cat": 2
+    },
+    {
+     "id": "brixen-bressanone",
+     "name": "Brixen - Bressanone",
+     "lat": 46.710063,
+     "lon": 11.649706,
+     "cat": 2
+    },
+    {
+     "id": "franzensfeste-fortezza",
+     "name": "Franzensfeste - Fortezza",
+     "lat": 46.788731,
+     "lon": 11.610011,
+     "cat": 3
+    },
+    {
+     "id": "freienfeld-campo-di-trens",
+     "name": "Freienfeld - Campo di Trens",
+     "lat": 46.869026,
+     "lon": 11.488357,
+     "cat": 2
+    },
+    {
+     "id": "sterzing-pfitsch-vipiteno-val-di-vizze",
+     "name": "Sterzing-Pfitsch - Vipiteno-Val di Vizze",
+     "lat": 46.895706,
+     "lon": 11.440262,
+     "cat": 2
+    },
+    {
+     "id": "gossensass-colle-isarco",
+     "name": "Gossensaß - Colle Isarco",
+     "lat": 46.937987,
+     "lon": 11.441286,
+     "cat": 2
+    },
+    {
+     "id": "brenner-brennero",
+     "name": "Brenner - Brennero",
+     "lat": 47.007488,
+     "lon": 11.507906,
+     "cat": 3
+    }
+   ]
+  },
+  {
+   "id": "madrid-zaragoza",
+   "name": "Madrid Puerta de Atocha – Guadalajara-Yebes – Calatayud – Zaragoza-Delicias",
+   "country": "ES",
+   "electrification": "25 kV 50 Hz",
+   "minPlatform": 400,
+   "countries": [
+    "ES"
+   ],
+   "km": 304.5,
+   "stations": 4,
+   "tunnels": 20,
+   "bridges": 21,
+   "minElev": 197,
+   "maxElev": 1227,
+   "from": "Madrid-Puerta de Atocha-Almudena Grandes",
+   "to": "Zaragoza-Delicias",
+   "narrow": false,
+   "protection": "LZB / ETCS / ASFA",
+   "sizeKB": 4214,
+   "tutorial": null,
+   "defaultTrain": "renfe_s103",
+   "start": [
+    {
+     "id": "madrid-puerta-de-atocha-almudena-grandes",
+     "name": "Madrid-Puerta de Atocha-Almudena Grandes",
+     "lat": 40.405857,
+     "lon": -3.689828,
+     "cat": 3
+    },
+    {
+     "id": "guadalajara-yebes",
+     "name": "Guadalajara - Yebes",
+     "lat": 40.586315,
+     "lon": -3.126267,
+     "cat": 3
+    },
+    {
+     "id": "calatayud",
+     "name": "Calatayud",
+     "lat": 41.346362,
+     "lon": -1.638466,
+     "cat": 3
+    },
+    {
+     "id": "zaragoza-delicias",
+     "name": "Zaragoza-Delicias",
+     "lat": 41.658511,
+     "lon": -0.911311,
+     "cat": 3
+    }
+   ]
+  },
+  {
+   "id": "madrid-valencia",
+   "name": "Madrid Puerta de Atocha – Cuenca – València Joaquín Sorolla",
+   "country": "ES",
+   "electrification": "25 kV 50 Hz",
+   "minPlatform": 320,
+   "countries": [
+    "ES"
+   ],
+   "km": 387.8,
+   "stations": 4,
+   "tunnels": 31,
+   "bridges": 45,
+   "minElev": 11,
+   "maxElev": 1148,
+   "from": "Madrid-Puerta de Atocha-Almudena Grandes",
+   "to": "València Joaquín Sorolla",
+   "narrow": false,
+   "protection": "LZB / ETCS / ASFA",
+   "sizeKB": 4984,
+   "tutorial": null,
+   "defaultTrain": "renfe_s103",
+   "start": [
+    {
+     "id": "madrid-puerta-de-atocha-almudena-grandes",
+     "name": "Madrid-Puerta de Atocha-Almudena Grandes",
+     "lat": 40.405857,
+     "lon": -3.689828,
+     "cat": 3
+    },
+    {
+     "id": "cuenca-fernando-zobel",
+     "name": "Cuenca-Fernando Zóbel",
+     "lat": 40.033884,
+     "lon": -2.143853,
+     "cat": 3
+    },
+    {
+     "id": "requena-utiel",
+     "name": "Requena - Utiel",
+     "lat": 39.521906,
+     "lon": -1.134563,
+     "cat": 2
+    },
+    {
+     "id": "valencia-joaquin-sorolla",
+     "name": "València Joaquín Sorolla",
+     "lat": 39.458242,
+     "lon": -0.380975,
+     "cat": 3
+    }
+   ]
+  },
+  {
+   "id": "madrid-valladolid",
+   "name": "Madrid-Chamartín – Segovia-Guiomar – Valladolid-Campo Grande",
+   "country": "ES",
+   "electrification": "25 kV 50 Hz",
+   "minPlatform": 320,
+   "countries": [
+    "ES"
+   ],
+   "km": 183.8,
+   "stations": 4,
+   "tunnels": 9,
+   "bridges": 10,
+   "minElev": 687,
+   "maxElev": 1223,
+   "from": "Madrid-Chamartín-Clara Campoamor",
+   "to": "Valladolid - Campo Grande",
+   "narrow": false,
+   "protection": "LZB / ETCS / ASFA",
+   "sizeKB": 2433,
+   "tutorial": null,
+   "defaultTrain": "renfe_s103",
+   "start": [
+    {
+     "id": "madrid-chamartin-clara-campoamor",
+     "name": "Madrid-Chamartín-Clara Campoamor",
+     "lat": 40.471905,
+     "lon": -3.681875,
+     "cat": 3
+    },
+    {
+     "id": "el-goloso",
+     "name": "El Goloso",
+     "lat": 40.558493,
+     "lon": -3.714068,
+     "cat": 2
+    },
+    {
+     "id": "estacion-de-segovia-guiomar",
+     "name": "Estación de Segovia-Guiomar",
+     "lat": 40.910058,
+     "lon": -4.094789,
+     "cat": 3
+    },
+    {
+     "id": "valladolid-campo-grande",
+     "name": "Valladolid - Campo Grande",
+     "lat": 41.641887,
+     "lon": -4.726921,
+     "cat": 3
+    }
+   ]
+  },
+  {
+   "id": "stockholm-hallsberg",
+   "name": "Stockholm C – Södertälje Syd – Katrineholm – Hallsberg",
+   "country": "SE",
+   "electrification": "15 kV 16,7 Hz",
+   "minPlatform": 320,
+   "countries": [
+    "SE"
+   ],
+   "km": 196.3,
+   "stations": 12,
+   "tunnels": 12,
+   "bridges": 12,
+   "minElev": 10,
+   "maxElev": 106,
+   "from": "Stockholm Central",
+   "to": "Hallsberg",
+   "narrow": false,
+   "protection": "ATC2 / ETCS",
+   "sizeKB": 2427,
+   "tutorial": null,
+   "defaultTrain": "sj_x2000",
+   "start": [
+    {
+     "id": "stockholm-central",
+     "name": "Stockholm Central",
+     "lat": 59.329892,
+     "lon": 18.057658,
+     "cat": 3
+    },
+    {
+     "id": "arstaberg",
+     "name": "Årstaberg",
+     "lat": 59.299507,
+     "lon": 18.028085,
+     "cat": 2
+    },
+    {
+     "id": "stuvsta",
+     "name": "Stuvsta",
+     "lat": 59.254156,
+     "lon": 17.996903,
+     "cat": 2
+    },
+    {
+     "id": "flemingsberg",
+     "name": "Flemingsberg",
+     "lat": 59.218546,
+     "lon": 17.946696,
+     "cat": 3
+    },
+    {
+     "id": "sodertalje-syd",
+     "name": "Södertälje Syd",
+     "lat": 59.162418,
+     "lon": 17.645958,
+     "cat": 3
+    },
+    {
+     "id": "jarna",
+     "name": "Järna",
+     "lat": 59.093614,
+     "lon": 17.567717,
+     "cat": 2
+    },
+    {
+     "id": "molnbo",
+     "name": "Mölnbo",
+     "lat": 59.047443,
+     "lon": 17.418278,
+     "cat": 2
+    },
+    {
+     "id": "gnesta",
+     "name": "Gnesta",
+     "lat": 59.048707,
+     "lon": 17.312317,
+     "cat": 2
+    },
+    {
+     "id": "flen",
+     "name": "Flen",
+     "lat": 59.057341,
+     "lon": 16.587811,
+     "cat": 2
+    },
+    {
+     "id": "katrineholm-c",
+     "name": "Katrineholm C",
+     "lat": 58.997054,
+     "lon": 16.208282,
+     "cat": 3
+    },
+    {
+     "id": "vingaker",
+     "name": "Vingåker",
+     "lat": 59.041916,
+     "lon": 15.873428,
+     "cat": 2
+    },
+    {
+     "id": "hallsberg",
+     "name": "Hallsberg",
+     "lat": 59.067043,
+     "lon": 15.110685,
+     "cat": 3
+    }
+   ]
+  },
+  {
+   "id": "hallsberg-goteborg",
+   "name": "Hallsberg – Skövde – Herrljunga – Alingsås – Göteborg C",
+   "country": "SE",
+   "electrification": "15 kV 16,7 Hz",
+   "minPlatform": 320,
+   "countries": [
+    "SE"
+   ],
+   "km": 256.7,
+   "stations": 20,
+   "tunnels": 3,
+   "bridges": 10,
+   "minElev": 3,
+   "maxElev": 223,
+   "from": "Hallsberg",
+   "to": "Göteborgs central",
+   "narrow": false,
+   "protection": "ATC2 / ETCS",
+   "sizeKB": 3517,
+   "tutorial": null,
+   "defaultTrain": "sj_x2000",
+   "start": [
+    {
+     "id": "hallsberg",
+     "name": "Hallsberg",
+     "lat": 59.067079,
+     "lon": 15.110906,
+     "cat": 3
+    },
+    {
+     "id": "laxa",
+     "name": "Laxå",
+     "lat": 58.989239,
+     "lon": 14.616346,
+     "cat": 2
+    },
+    {
+     "id": "gardsjo",
+     "name": "Gårdsjö",
+     "lat": 58.872139,
+     "lon": 14.333827,
+     "cat": 2
+    },
+    {
+     "id": "toreboda",
+     "name": "Töreboda",
+     "lat": 58.705473,
+     "lon": 14.128008,
+     "cat": 2
+    },
+    {
+     "id": "skovde",
+     "name": "Skövde",
+     "lat": 58.389599,
+     "lon": 13.852643,
+     "cat": 3
+    },
+    {
+     "id": "stenstorp",
+     "name": "Stenstorp",
+     "lat": 58.273848,
+     "lon": 13.714812,
+     "cat": 2
+    },
+    {
+     "id": "falkoping",
+     "name": "Falköping",
+     "lat": 58.175943,
+     "lon": 13.55222,
+     "cat": 2
+    },
+    {
+     "id": "floby",
+     "name": "Floby",
+     "lat": 58.139148,
+     "lon": 13.334885,
+     "cat": 2
+    },
+    {
+     "id": "herrljunga",
+     "name": "Herrljunga",
+     "lat": 58.079044,
+     "lon": 13.020808,
+     "cat": 3
+    },
+    {
+     "id": "vargarda",
+     "name": "Vårgårda",
+     "lat": 58.031214,
+     "lon": 12.810168,
+     "cat": 2
+    },
+    {
+     "id": "alingsas",
+     "name": "Alingsås",
+     "lat": 57.927103,
+     "lon": 12.532155,
+     "cat": 3
+    },
+    {
+     "id": "vastra-bodarna",
+     "name": "Västra bodarna",
+     "lat": 57.887683,
+     "lon": 12.474339,
+     "cat": 1
+    },
+    {
+     "id": "norsesund",
+     "name": "Norsesund",
+     "lat": 57.861665,
+     "lon": 12.439343,
+     "cat": 1
+    },
+    {
+     "id": "floda",
+     "name": "Floda",
+     "lat": 57.810145,
+     "lon": 12.361699,
+     "cat": 2
+    },
+    {
+     "id": "stenkullen",
+     "name": "Stenkullen",
+     "lat": 57.791547,
+     "lon": 12.314231,
+     "cat": 2
+    },
+    {
+     "id": "lerum",
+     "name": "Lerum",
+     "lat": 57.769155,
+     "lon": 12.271667,
+     "cat": 2
+    },
+    {
+     "id": "jonsered",
+     "name": "Jonsered",
+     "lat": 57.749932,
+     "lon": 12.173785,
+     "cat": 2
+    },
+    {
+     "id": "partille",
+     "name": "Partille",
+     "lat": 57.740942,
+     "lon": 12.103467,
+     "cat": 2
+    },
+    {
+     "id": "savenas",
+     "name": "Sävenäs",
+     "lat": 57.724864,
+     "lon": 12.025433,
+     "cat": 2
+    },
+    {
+     "id": "goteborgs-central",
+     "name": "Göteborgs central",
+     "lat": 57.70977,
+     "lon": 11.979492,
+     "cat": 3
+    }
+   ]
+  },
+  {
+   "id": "katrineholm-nassjo",
+   "name": "Katrineholm – Norrköping – Linköping – Mjölby – Nässjö",
+   "country": "SE",
+   "electrification": "15 kV 16,7 Hz",
+   "minPlatform": 320,
+   "countries": [
+    "SE"
+   ],
+   "km": 219.3,
+   "stations": 12,
+   "tunnels": 2,
+   "bridges": 4,
+   "minElev": 4,
+   "maxElev": 322,
+   "from": "Katrineholm C",
+   "to": "Nässjö C",
+   "narrow": false,
+   "protection": "ATC2 / ETCS",
+   "sizeKB": 2777,
+   "tutorial": null,
+   "defaultTrain": "sj_x2000",
+   "start": [
+    {
+     "id": "katrineholm-c",
+     "name": "Katrineholm C",
+     "lat": 58.996637,
+     "lon": 16.207975,
+     "cat": 3
+    },
+    {
+     "id": "norrkoping-c",
+     "name": "Norrköping C",
+     "lat": 58.596514,
+     "lon": 16.183226,
+     "cat": 3
+    },
+    {
+     "id": "kimstad",
+     "name": "Kimstad",
+     "lat": 58.546135,
+     "lon": 15.972019,
+     "cat": 2
+    },
+    {
+     "id": "linghem",
+     "name": "Linghem",
+     "lat": 58.436423,
+     "lon": 15.7858,
+     "cat": 2
+    },
+    {
+     "id": "linkoping-c",
+     "name": "Linköping C",
+     "lat": 58.416541,
+     "lon": 15.625788,
+     "cat": 3
+    },
+    {
+     "id": "vikingstad",
+     "name": "Vikingstad",
+     "lat": 58.383479,
+     "lon": 15.432854,
+     "cat": 2
+    },
+    {
+     "id": "mantorp",
+     "name": "Mantorp",
+     "lat": 58.347929,
+     "lon": 15.287697,
+     "cat": 2
+    },
+    {
+     "id": "mjolby",
+     "name": "Mjölby",
+     "lat": 58.322839,
+     "lon": 15.131924,
+     "cat": 3
+    },
+    {
+     "id": "boxholm",
+     "name": "Boxholm",
+     "lat": 58.194255,
+     "lon": 15.054776,
+     "cat": 2
+    },
+    {
+     "id": "tranas",
+     "name": "Tranås",
+     "lat": 58.038149,
+     "lon": 14.975175,
+     "cat": 2
+    },
+    {
+     "id": "aneby",
+     "name": "Aneby",
+     "lat": 57.83766,
+     "lon": 14.811953,
+     "cat": 2
+    },
+    {
+     "id": "nassjo-c",
+     "name": "Nässjö C",
+     "lat": 57.65211,
+     "lon": 14.694151,
+     "cat": 3
+    }
+   ]
+  },
+  {
+   "id": "nassjo-malmo",
+   "name": "Nässjö – Alvesta – Hässleholm – Lund – Malmö C",
+   "country": "SE",
+   "electrification": "15 kV 16,7 Hz",
+   "minPlatform": 320,
+   "countries": [
+    "SE"
+   ],
+   "km": 266.9,
+   "stations": 25,
+   "tunnels": 1,
+   "bridges": 4,
+   "minElev": 1,
+   "maxElev": 322,
+   "from": "Nässjö C",
+   "to": "Malmö central",
+   "narrow": false,
+   "protection": "ATC2 / ETCS",
+   "sizeKB": 3558,
+   "tutorial": null,
+   "defaultTrain": "sj_x2000",
+   "start": [
+    {
+     "id": "nassjo-c",
+     "name": "Nässjö C",
+     "lat": 57.651884,
+     "lon": 14.69375,
+     "cat": 3
+    },
+    {
+     "id": "bodafors",
+     "name": "Bodafors",
+     "lat": 57.506086,
+     "lon": 14.694631,
+     "cat": 2
+    },
+    {
+     "id": "savsjo",
+     "name": "Sävsjö",
+     "lat": 57.40282,
+     "lon": 14.665521,
+     "cat": 2
+    },
+    {
+     "id": "stockaryd",
+     "name": "Stockaryd",
+     "lat": 57.316418,
+     "lon": 14.591633,
+     "cat": 2
+    },
+    {
+     "id": "lammhult",
+     "name": "Lammhult",
+     "lat": 57.1716,
+     "lon": 14.585484,
+     "cat": 2
+    },
+    {
+     "id": "moheda",
+     "name": "Moheda",
+     "lat": 57.002517,
+     "lon": 14.576558,
+     "cat": 2
+    },
+    {
+     "id": "alvesta",
+     "name": "Alvesta",
+     "lat": 56.89891,
+     "lon": 14.557163,
+     "cat": 3
+    },
+    {
+     "id": "vislanda",
+     "name": "Vislanda",
+     "lat": 56.786779,
+     "lon": 14.454587,
+     "cat": 2
+    },
+    {
+     "id": "dio",
+     "name": "Diö",
+     "lat": 56.633258,
+     "lon": 14.21438,
+     "cat": 2
+    },
+    {
+     "id": "almhult",
+     "name": "Älmhult",
+     "lat": 56.550879,
+     "lon": 14.13688,
+     "cat": 2
+    },
+    {
+     "id": "killeberg",
+     "name": "Killeberg",
+     "lat": 56.474634,
+     "lon": 14.098133,
+     "cat": 1
+    },
+    {
+     "id": "osby",
+     "name": "Osby",
+     "lat": 56.381143,
+     "lon": 13.995593,
+     "cat": 2
+    },
+    {
+     "id": "hastveda",
+     "name": "Hästveda",
+     "lat": 56.287822,
+     "lon": 13.934364,
+     "cat": 2
+    },
+    {
+     "id": "ballingslov",
+     "name": "Ballingslöv",
+     "lat": 56.214605,
+     "lon": 13.848917,
+     "cat": 1
+    },
+    {
+     "id": "hassleholm-c",
+     "name": "Hässleholm C",
+     "lat": 56.158171,
+     "lon": 13.76338,
+     "cat": 3
+    },
+    {
+     "id": "sosdala",
+     "name": "Sösdala",
+     "lat": 56.036452,
+     "lon": 13.68076,
+     "cat": 2
+    },
+    {
+     "id": "tjornarp",
+     "name": "Tjörnarp",
+     "lat": 56.0005,
+     "lon": 13.630028,
+     "cat": 2
+    },
+    {
+     "id": "hoor",
+     "name": "Höör",
+     "lat": 55.936867,
+     "lon": 13.541504,
+     "cat": 2
+    },
+    {
+     "id": "stehag",
+     "name": "Stehag",
+     "lat": 55.900236,
+     "lon": 13.392993,
+     "cat": 2
+    },
+    {
+     "id": "eslov",
+     "name": "Eslöv",
+     "lat": 55.837692,
+     "lon": 13.305308,
+     "cat": 2
+    },
+    {
+     "id": "ortofta",
+     "name": "Örtofta",
+     "lat": 55.778894,
+     "lon": 13.243997,
+     "cat": 2
+    },
+    {
+     "id": "lund-centralstation",
+     "name": "Lund centralstation",
+     "lat": 55.706751,
+     "lon": 13.186678,
+     "cat": 3
+    },
+    {
+     "id": "hjarup",
+     "name": "Hjärup",
+     "lat": 55.673252,
+     "lon": 13.135163,
+     "cat": 2
+    },
+    {
+     "id": "burlov",
+     "name": "Burlöv",
+     "lat": 55.640491,
+     "lon": 13.07935,
+     "cat": 2
+    },
+    {
+     "id": "malmo-central",
+     "name": "Malmö central",
+     "lat": 55.609774,
+     "lon": 13.000361,
+     "cat": 3
+    }
+   ]
+  },
+  {
+   "id": "stockholm-gavle",
+   "name": "Stockholm C – Uppsala – Gävle",
+   "country": "SE",
+   "electrification": "15 kV 16,7 Hz",
+   "minPlatform": 320,
+   "countries": [
+    "SE"
+   ],
+   "km": 176.1,
+   "stations": 20,
+   "tunnels": 6,
+   "bridges": 9,
+   "minElev": 8,
+   "maxElev": 83,
+   "from": "Stockholm Central",
+   "to": "Gävle",
+   "narrow": false,
+   "protection": "ATC2 / ETCS",
+   "sizeKB": 2253,
+   "tutorial": null,
+   "defaultTrain": "sj_x2000",
+   "start": [
+    {
+     "id": "stockholm-central",
+     "name": "Stockholm Central",
+     "lat": 59.32995,
+     "lon": 18.057675,
+     "cat": 3
+    },
+    {
+     "id": "solna",
+     "name": "Solna",
+     "lat": 59.366518,
+     "lon": 18.009847,
+     "cat": 2
+    },
+    {
+     "id": "helenelund",
+     "name": "Helenelund",
+     "lat": 59.409176,
+     "lon": 17.962524,
+     "cat": 2
+    },
+    {
+     "id": "haggvik",
+     "name": "Häggvik",
+     "lat": 59.443888,
+     "lon": 17.932998,
+     "cat": 2
+    },
+    {
+     "id": "rotebro",
+     "name": "Rotebro",
+     "lat": 59.475863,
+     "lon": 17.914871,
+     "cat": 2
+    },
+    {
+     "id": "upplands-vasby",
+     "name": "Upplands Väsby",
+     "lat": 59.521119,
+     "lon": 17.899579,
+     "cat": 2
+    },
+    {
+     "id": "rosersberg",
+     "name": "Rosersberg",
+     "lat": 59.583844,
+     "lon": 17.880059,
+     "cat": 2
+    },
+    {
+     "id": "marsta",
+     "name": "Märsta",
+     "lat": 59.62814,
+     "lon": 17.86137,
+     "cat": 2
+    },
+    {
+     "id": "knivsta",
+     "name": "Knivsta",
+     "lat": 59.725392,
+     "lon": 17.787161,
+     "cat": 2
+    },
+    {
+     "id": "uppsala-central",
+     "name": "Uppsala central",
+     "lat": 59.858332,
+     "lon": 17.646902,
+     "cat": 3
+    },
+    {
+     "id": "storvreta",
+     "name": "Storvreta",
+     "lat": 59.956381,
+     "lon": 17.706318,
+     "cat": 2
+    },
+    {
+     "id": "vattholma",
+     "name": "Vattholma",
+     "lat": 60.025324,
+     "lon": 17.730926,
+     "cat": 1
+    },
+    {
+     "id": "orbyhus",
+     "name": "Örbyhus",
+     "lat": 60.229156,
+     "lon": 17.70387,
+     "cat": 2
+    },
+    {
+     "id": "tobo",
+     "name": "Tobo",
+     "lat": 60.258858,
+     "lon": 17.634098,
+     "cat": 2
+    },
+    {
+     "id": "tierp",
+     "name": "Tierp",
+     "lat": 60.345317,
+     "lon": 17.51421,
+     "cat": 2
+    },
+    {
+     "id": "marma",
+     "name": "Marma",
+     "lat": 60.4915,
+     "lon": 17.430739,
+     "cat": 1
+    },
+    {
+     "id": "alvkarleby",
+     "name": "Älvkarleby",
+     "lat": 60.555379,
+     "lon": 17.428101,
+     "cat": 2
+    },
+    {
+     "id": "skutskar",
+     "name": "Skutskär",
+     "lat": 60.623021,
+     "lon": 17.405604,
+     "cat": 2
+    },
+    {
+     "id": "furuvik",
+     "name": "Furuvik",
+     "lat": 60.651325,
+     "lon": 17.330353,
+     "cat": 1
+    },
+    {
+     "id": "gavle",
+     "name": "Gävle",
+     "lat": 60.676057,
+     "lon": 17.151093,
+     "cat": 3
+    }
+   ]
+  },
+  {
+   "id": "warszawa-krakow",
+   "name": "Warszawa Centralna – Włoszczowa Północ – Kraków Główny",
+   "country": "PL",
+   "electrification": "3 kV DC",
+   "minPlatform": 320,
+   "countries": [
+    "PL"
+   ],
+   "km": 292.8,
+   "stations": 22,
+   "tunnels": 2,
+   "bridges": 9,
+   "minElev": 88,
+   "maxElev": 350,
+   "from": "Warszawa Centralna",
+   "to": "Kraków Główny",
+   "narrow": false,
+   "protection": "SHP / ETCS L1",
+   "sizeKB": 3758,
+   "tutorial": null,
+   "defaultTrain": "pkp_ed250",
+   "start": [
+    {
+     "id": "warszawa-centralna",
+     "name": "Warszawa Centralna",
+     "lat": 52.228851,
+     "lon": 21.003212,
+     "cat": 3
+    },
+    {
+     "id": "warszawa-w-ochy",
+     "name": "Warszawa Włochy",
+     "lat": 52.206077,
+     "lon": 20.914421,
+     "cat": 1
+    },
+    {
+     "id": "warszawa-ursus-niedzwiadek",
+     "name": "Warszawa Ursus Niedźwiadek",
+     "lat": 52.191487,
+     "lon": 20.869896,
+     "cat": 1
+    },
+    {
+     "id": "pruszkow",
+     "name": "Pruszków",
+     "lat": 52.168318,
+     "lon": 20.798923,
+     "cat": 2
+    },
+    {
+     "id": "brwinow",
+     "name": "Brwinów",
+     "lat": 52.142073,
+     "lon": 20.719037,
+     "cat": 1
+    },
+    {
+     "id": "milanowek",
+     "name": "Milanówek",
+     "lat": 52.125298,
+     "lon": 20.668163,
+     "cat": 1
+    },
+    {
+     "id": "grodzisk-mazowiecki",
+     "name": "Grodzisk Mazowiecki",
+     "lat": 52.110562,
+     "lon": 20.623167,
+     "cat": 2
+    },
+    {
+     "id": "jaktorow",
+     "name": "Jaktorów",
+     "lat": 52.086834,
+     "lon": 20.551813,
+     "cat": 1
+    },
+    {
+     "id": "opoczno-po-udnie",
+     "name": "Opoczno Południe",
+     "lat": 51.359138,
+     "lon": 20.232347,
+     "cat": 2
+    },
+    {
+     "id": "w-oszczowa-po-noc",
+     "name": "Włoszczowa Północ",
+     "lat": 50.856377,
+     "lon": 19.945789,
+     "cat": 3
+    },
+    {
+     "id": "koz-ow",
+     "name": "Kozłów",
+     "lat": 50.475394,
+     "lon": 20.012298,
+     "cat": 2
+    },
+    {
+     "id": "tunel",
+     "name": "Tunel",
+     "lat": 50.433685,
+     "lon": 19.991235,
+     "cat": 2
+    },
+    {
+     "id": "pstroszyce",
+     "name": "Pstroszyce",
+     "lat": 50.399197,
+     "lon": 20.00844,
+     "cat": 1
+    },
+    {
+     "id": "miechow",
+     "name": "Miechów",
+     "lat": 50.353571,
+     "lon": 20.010788,
+     "cat": 2
+    },
+    {
+     "id": "kamienczyce",
+     "name": "Kamieńczyce",
+     "lat": 50.327395,
+     "lon": 20.005756,
+     "cat": 1
+    },
+    {
+     "id": "szczepanowice",
+     "name": "Szczepanowice",
+     "lat": 50.293556,
+     "lon": 20.032657,
+     "cat": 1
+    },
+    {
+     "id": "s-omniki",
+     "name": "Słomniki",
+     "lat": 50.249382,
+     "lon": 20.063774,
+     "cat": 2
+    },
+    {
+     "id": "niedzwiedz",
+     "name": "Niedźwiedź",
+     "lat": 50.204315,
+     "lon": 20.080664,
+     "cat": 2
+    },
+    {
+     "id": "uczyce",
+     "name": "Łuczyce",
+     "lat": 50.162637,
+     "lon": 20.074521,
+     "cat": 1
+    },
+    {
+     "id": "zastow",
+     "name": "Zastów",
+     "lat": 50.123836,
+     "lon": 20.069168,
+     "cat": 2
+    },
+    {
+     "id": "krakow-piastow",
+     "name": "Kraków Piastów",
+     "lat": 50.107048,
+     "lon": 20.01411,
+     "cat": 1
+    },
+    {
+     "id": "krakow-g-owny",
+     "name": "Kraków Główny",
+     "lat": 50.068412,
+     "lon": 19.947441,
+     "cat": 3
+    }
+   ]
+  },
+  {
+   "id": "warszawa-gdansk",
+   "name": "Warszawa Centralna – Działdowo – Iława – Malbork – Gdańsk Główny – Gdynia Główna",
+   "country": "PL",
+   "electrification": "3 kV DC",
+   "minPlatform": 320,
+   "countries": [
+    "PL"
+   ],
+   "km": 349.3,
+   "stations": 55,
+   "tunnels": 3,
+   "bridges": 4,
+   "minElev": -1,
+   "maxElev": 179,
+   "from": "Warszawa Centralna",
+   "to": "Gdynia Główna",
+   "narrow": false,
+   "protection": "SHP / ETCS L1",
+   "sizeKB": 4761,
+   "tutorial": null,
+   "defaultTrain": "pkp_ed250",
+   "start": [
+    {
+     "id": "warszawa-centralna",
+     "name": "Warszawa Centralna",
+     "lat": 52.228417,
+     "lon": 21.00331,
+     "cat": 3
+    },
+    {
+     "id": "warszawa-stadion",
+     "name": "Warszawa Stadion",
+     "lat": 52.24484,
+     "lon": 21.043878,
+     "cat": 1
+    },
+    {
+     "id": "warszawa-targowek",
+     "name": "Warszawa Targówek",
+     "lat": 52.264235,
+     "lon": 21.051707,
+     "cat": 1
+    },
+    {
+     "id": "warszawa-p-udy",
+     "name": "Warszawa Płudy",
+     "lat": 52.333975,
+     "lon": 20.985861,
+     "cat": 1
+    },
+    {
+     "id": "legionowo",
+     "name": "Legionowo",
+     "lat": 52.401842,
+     "lon": 20.94069,
+     "cat": 2
+    },
+    {
+     "id": "chotomow",
+     "name": "Chotomów",
+     "lat": 52.415639,
+     "lon": 20.884711,
+     "cat": 1
+    },
+    {
+     "id": "nowy-dwor-mazowiecki",
+     "name": "Nowy Dwór Mazowiecki",
+     "lat": 52.425297,
+     "lon": 20.723949,
+     "cat": 2
+    },
+    {
+     "id": "modlin",
+     "name": "Modlin",
+     "lat": 52.444099,
+     "lon": 20.704956,
+     "cat": 2
+    },
+    {
+     "id": "pomiechowek",
+     "name": "Pomiechówek",
+     "lat": 52.473346,
+     "lon": 20.743354,
+     "cat": 1
+    },
+    {
+     "id": "brody-warszawskie",
+     "name": "Brody Warszawskie",
+     "lat": 52.51384,
+     "lon": 20.748019,
+     "cat": 1
+    },
+    {
+     "id": "nasielsk",
+     "name": "Nasielsk",
+     "lat": 52.572262,
+     "lon": 20.767728,
+     "cat": 2
+    },
+    {
+     "id": "katne",
+     "name": "Kątne",
+     "lat": 52.606698,
+     "lon": 20.762244,
+     "cat": 1
+    },
+    {
+     "id": "swiercze",
+     "name": "Świercze",
+     "lat": 52.670425,
+     "lon": 20.762776,
+     "cat": 1
+    },
+    {
+     "id": "ka-eczyn",
+     "name": "Kałęczyn",
+     "lat": 52.707422,
+     "lon": 20.747322,
+     "cat": 1
+    },
+    {
+     "id": "gasocin",
+     "name": "Gąsocin",
+     "lat": 52.738531,
+     "lon": 20.720463,
+     "cat": 2
+    },
+    {
+     "id": "go-otczyzna",
+     "name": "Gołotczyzna",
+     "lat": 52.784638,
+     "lon": 20.681742,
+     "cat": 1
+    },
+    {
+     "id": "ciechanow-przemys-owy",
+     "name": "Ciechanów Przemysłowy",
+     "lat": 52.864703,
+     "lon": 20.615276,
+     "cat": 1
+    },
+    {
+     "id": "krosnice-mazowieckie",
+     "name": "Krośnice Mazowieckie",
+     "lat": 52.968026,
+     "lon": 20.490757,
+     "cat": 1
+    },
+    {
+     "id": "konopki",
+     "name": "Konopki",
+     "lat": 52.996755,
+     "lon": 20.459652,
+     "cat": 2
+    },
+    {
+     "id": "wyszyny",
+     "name": "Wyszyny",
+     "lat": 53.061192,
+     "lon": 20.392146,
+     "cat": 1
+    },
+    {
+     "id": "m-awa-miasto",
+     "name": "Mława Miasto",
+     "lat": 53.109023,
+     "lon": 20.36392,
+     "cat": 1
+    },
+    {
+     "id": "i-owo",
+     "name": "Iłowo",
+     "lat": 53.165811,
+     "lon": 20.29331,
+     "cat": 2
+    },
+    {
+     "id": "narzym",
+     "name": "Narzym",
+     "lat": 53.189891,
+     "lon": 20.253695,
+     "cat": 1
+    },
+    {
+     "id": "dzia-dowo",
+     "name": "Działdowo",
+     "lat": 53.238891,
+     "lon": 20.167497,
+     "cat": 3
+    },
+    {
+     "id": "turza-wielka",
+     "name": "Turza Wielka",
+     "lat": 53.307281,
+     "lon": 20.083952,
+     "cat": 1
+    },
+    {
+     "id": "gralewo",
+     "name": "Gralewo",
+     "lat": 53.3201,
+     "lon": 20.035111,
+     "cat": 2
+    },
+    {
+     "id": "zabiny",
+     "name": "Żabiny",
+     "lat": 53.342142,
+     "lon": 19.983081,
+     "cat": 1
+    },
+    {
+     "id": "rybno-pomorskie",
+     "name": "Rybno Pomorskie",
+     "lat": 53.380972,
+     "lon": 19.91309,
+     "cat": 2
+    },
+    {
+     "id": "hartowiec",
+     "name": "Hartowiec",
+     "lat": 53.396115,
+     "lon": 19.8452,
+     "cat": 1
+    },
+    {
+     "id": "montowo",
+     "name": "Montowo",
+     "lat": 53.41594,
+     "lon": 19.780428,
+     "cat": 1
+    },
+    {
+     "id": "zajaczkowo-lubawskie",
+     "name": "Zajączkowo Lubawskie",
+     "lat": 53.444397,
+     "lon": 19.712777,
+     "cat": 1
+    },
+    {
+     "id": "rakowice",
+     "name": "Rakowice",
+     "lat": 53.47812,
+     "lon": 19.641603,
+     "cat": 2
+    },
+    {
+     "id": "smolniki",
+     "name": "Smolniki",
+     "lat": 53.540477,
+     "lon": 19.604197,
+     "cat": 1
+    },
+    {
+     "id": "i-awa-g-owna",
+     "name": "Iława Główna",
+     "lat": 53.581097,
+     "lon": 19.572912,
+     "cat": 3
+    },
+    {
+     "id": "i-awa-miasto",
+     "name": "Iława Miasto",
+     "lat": 53.595564,
+     "lon": 19.548704,
+     "cat": 1
+    },
+    {
+     "id": "zabrowo",
+     "name": "Ząbrowo",
+     "lat": 53.637304,
+     "lon": 19.460799,
+     "cat": 1
+    },
+    {
+     "id": "redaki",
+     "name": "Redaki",
+     "lat": 53.671095,
+     "lon": 19.408172,
+     "cat": 2
+    },
+    {
+     "id": "susz",
+     "name": "Susz",
+     "lat": 53.711154,
+     "lon": 19.329087,
+     "cat": 2
+    },
+    {
+     "id": "prabuty",
+     "name": "Prabuty",
+     "lat": 53.757247,
+     "lon": 19.21088,
+     "cat": 2
+    },
+    {
+     "id": "miko-ajki-pomorskie",
+     "name": "Mikołajki Pomorskie",
+     "lat": 53.849756,
+     "lon": 19.158422,
+     "cat": 1
+    },
+    {
+     "id": "mleczewo",
+     "name": "Mleczewo",
+     "lat": 53.913705,
+     "lon": 19.122985,
+     "cat": 2
+    },
+    {
+     "id": "dabrowka-malborska",
+     "name": "Dąbrówka Malborska",
+     "lat": 53.977474,
+     "lon": 19.087148,
+     "cat": 1
+    },
+    {
+     "id": "malbork",
+     "name": "Malbork",
+     "lat": 54.035979,
+     "lon": 19.043239,
+     "cat": 3
+    },
+    {
+     "id": "szymankowo",
+     "name": "Szymankowo",
+     "lat": 54.072661,
+     "lon": 18.927445,
+     "cat": 2
+    },
+    {
+     "id": "lisewo",
+     "name": "Lisewo",
+     "lat": 54.092889,
+     "lon": 18.825712,
+     "cat": 1
+    },
+    {
+     "id": "mi-obadz",
+     "name": "Miłobądz",
+     "lat": 54.147127,
+     "lon": 18.740293,
+     "cat": 1
+    },
+    {
+     "id": "pszczo-ki",
+     "name": "Pszczółki",
+     "lat": 54.174589,
+     "lon": 18.70168,
+     "cat": 2
+    },
+    {
+     "id": "cieplewo",
+     "name": "Cieplewo",
+     "lat": 54.23369,
+     "lon": 18.647656,
+     "cat": 1
+    },
+    {
+     "id": "gdansk-lipce",
+     "name": "Gdańsk Lipce",
+     "lat": 54.30154,
+     "lon": 18.635852,
+     "cat": 1
+    },
+    {
+     "id": "gdansk-g-owny",
+     "name": "Gdańsk Główny",
+     "lat": 54.356423,
+     "lon": 18.644144,
+     "cat": 3
+    },
+    {
+     "id": "gdansk-wrzeszcz",
+     "name": "Gdańsk Wrzeszcz",
+     "lat": 54.381947,
+     "lon": 18.605804,
+     "cat": 2
+    },
+    {
+     "id": "gdansk-oliwa",
+     "name": "Gdańsk Oliwa",
+     "lat": 54.40956,
+     "lon": 18.572212,
+     "cat": 1
+    },
+    {
+     "id": "sopot",
+     "name": "Sopot",
+     "lat": 54.440142,
+     "lon": 18.56249,
+     "cat": 2
+    },
+    {
+     "id": "gdynia-or-owo",
+     "name": "Gdynia Orłowo",
+     "lat": 54.476684,
+     "lon": 18.548843,
+     "cat": 2
+    },
+    {
+     "id": "gdynia-g-owna",
+     "name": "Gdynia Główna",
+     "lat": 54.52214,
+     "lon": 18.527265,
+     "cat": 3
+    }
+   ]
+  },
+  {
+   "id": "warszawa-poznan",
+   "name": "Warszawa Centralna – Kutno – Konin – Poznań Główny",
+   "country": "PL",
+   "electrification": "3 kV DC",
+   "minPlatform": 320,
+   "countries": [
+    "PL"
+   ],
+   "km": 301.4,
+   "stations": 40,
+   "tunnels": 1,
+   "bridges": 5,
+   "minElev": 57,
+   "maxElev": 128,
+   "from": "Warszawa Centralna",
+   "to": "Poznań Główny",
+   "narrow": false,
+   "protection": "SHP / ETCS L1",
+   "sizeKB": 3661,
+   "tutorial": null,
+   "defaultTrain": "pkp_ed250",
+   "start": [
+    {
+     "id": "warszawa-centralna",
+     "name": "Warszawa Centralna",
+     "lat": 52.228851,
+     "lon": 21.003212,
+     "cat": 3
+    },
+    {
+     "id": "warszawa-w-ochy",
+     "name": "Warszawa Włochy",
+     "lat": 52.206182,
+     "lon": 20.914345,
+     "cat": 1
+    },
+    {
+     "id": "warszawa-go-abki",
+     "name": "Warszawa Gołąbki",
+     "lat": 52.208453,
+     "lon": 20.863951,
+     "cat": 1
+    },
+    {
+     "id": "ozarow-mazowiecki",
+     "name": "Ożarów Mazowiecki",
+     "lat": 52.207478,
+     "lon": 20.795774,
+     "cat": 2
+    },
+    {
+     "id": "b-onie-rokitno",
+     "name": "Błonie Rokitno",
+     "lat": 52.188968,
+     "lon": 20.640119,
+     "cat": 1
+    },
+    {
+     "id": "witanow",
+     "name": "Witanów",
+     "lat": 52.185953,
+     "lon": 20.574014,
+     "cat": 1
+    },
+    {
+     "id": "teresin-niepokalanow",
+     "name": "Teresin Niepokalanów",
+     "lat": 52.202154,
+     "lon": 20.416337,
+     "cat": 2
+    },
+    {
+     "id": "piasecznica",
+     "name": "Piasecznica",
+     "lat": 52.209984,
+     "lon": 20.344453,
+     "cat": 1
+    },
+    {
+     "id": "sochaczew",
+     "name": "Sochaczew",
+     "lat": 52.215058,
+     "lon": 20.238789,
+     "cat": 2
+    },
+    {
+     "id": "kornelin",
+     "name": "Kornelin",
+     "lat": 52.183154,
+     "lon": 20.206172,
+     "cat": 1
+    },
+    {
+     "id": "keszyce",
+     "name": "Kęszyce",
+     "lat": 52.138242,
+     "lon": 20.147919,
+     "cat": 1
+    },
+    {
+     "id": "bednary",
+     "name": "Bednary",
+     "lat": 52.105513,
+     "lon": 20.064645,
+     "cat": 2
+    },
+    {
+     "id": "mys-akow",
+     "name": "Mysłaków",
+     "lat": 52.092426,
+     "lon": 20.016137,
+     "cat": 1
+    },
+    {
+     "id": "owicz-g-owny",
+     "name": "Łowicz Główny",
+     "lat": 52.104797,
+     "lon": 19.955886,
+     "cat": 2
+    },
+    {
+     "id": "niedzwiada-owicka",
+     "name": "Niedźwiada Łowicka",
+     "lat": 52.140265,
+     "lon": 19.884225,
+     "cat": 1
+    },
+    {
+     "id": "jackowice",
+     "name": "Jackowice",
+     "lat": 52.156907,
+     "lon": 19.795842,
+     "cat": 2
+    },
+    {
+     "id": "zychlin",
+     "name": "Żychlin",
+     "lat": 52.213086,
+     "lon": 19.618989,
+     "cat": 2
+    },
+    {
+     "id": "kutno",
+     "name": "Kutno",
+     "lat": 52.226991,
+     "lon": 19.347989,
+     "cat": 3
+    },
+    {
+     "id": "kutno-azory",
+     "name": "Kutno Azory",
+     "lat": 52.239438,
+     "lon": 19.304393,
+     "cat": 1
+    },
+    {
+     "id": "krzewie",
+     "name": "Krzewie",
+     "lat": 52.235444,
+     "lon": 19.167048,
+     "cat": 2
+    },
+    {
+     "id": "k-odawa",
+     "name": "Kłodawa",
+     "lat": 52.227404,
+     "lon": 18.890549,
+     "cat": 2
+    },
+    {
+     "id": "bar-ogi",
+     "name": "Barłogi",
+     "lat": 52.215929,
+     "lon": 18.767864,
+     "cat": 2
+    },
+    {
+     "id": "ko-o",
+     "name": "Koło",
+     "lat": 52.211031,
+     "lon": 18.63236,
+     "cat": 2
+    },
+    {
+     "id": "kramsk",
+     "name": "Kramsk",
+     "lat": 52.245158,
+     "lon": 18.476764,
+     "cat": 2
+    },
+    {
+     "id": "konin",
+     "name": "Konin",
+     "lat": 52.231235,
+     "lon": 18.254123,
+     "cat": 3
+    },
+    {
+     "id": "kawnice",
+     "name": "Kawnice",
+     "lat": 52.249815,
+     "lon": 18.150953,
+     "cat": 1
+    },
+    {
+     "id": "cienin-koscielny",
+     "name": "Cienin Kościelny",
+     "lat": 52.270038,
+     "lon": 18.009548,
+     "cat": 1
+    },
+    {
+     "id": "s-upca",
+     "name": "Słupca",
+     "lat": 52.287329,
+     "lon": 17.852147,
+     "cat": 1
+    },
+    {
+     "id": "strza-kowo",
+     "name": "Strzałkowo",
+     "lat": 52.310687,
+     "lon": 17.805902,
+     "cat": 2
+    },
+    {
+     "id": "wolka",
+     "name": "Wólka",
+     "lat": 52.321698,
+     "lon": 17.753377,
+     "cat": 1
+    },
+    {
+     "id": "otoczna",
+     "name": "Otoczna",
+     "lat": 52.325355,
+     "lon": 17.691391,
+     "cat": 1
+    },
+    {
+     "id": "gutowo-wielkopolskie",
+     "name": "Gutowo Wielkopolskie",
+     "lat": 52.332433,
+     "lon": 17.643662,
+     "cat": 1
+    },
+    {
+     "id": "podstolice",
+     "name": "Podstolice",
+     "lat": 52.341404,
+     "lon": 17.481618,
+     "cat": 2
+    },
+    {
+     "id": "nekla",
+     "name": "Nekla",
+     "lat": 52.354334,
+     "lon": 17.401904,
+     "cat": 1
+    },
+    {
+     "id": "kostrzyn-wielkopolski",
+     "name": "Kostrzyn Wielkopolski",
+     "lat": 52.393226,
+     "lon": 17.225585,
+     "cat": 2
+    },
+    {
+     "id": "paczkowo",
+     "name": "Paczkowo",
+     "lat": 52.396919,
+     "lon": 17.158826,
+     "cat": 1
+    },
+    {
+     "id": "swarzedz",
+     "name": "Swarzędz",
+     "lat": 52.404087,
+     "lon": 17.074493,
+     "cat": 2
+    },
+    {
+     "id": "poznan-antoninek",
+     "name": "Poznań Antoninek",
+     "lat": 52.409678,
+     "lon": 17.028032,
+     "cat": 1
+    },
+    {
+     "id": "poznan-wschod",
+     "name": "Poznań Wschód",
+     "lat": 52.418069,
+     "lon": 16.971714,
+     "cat": 2
+    },
+    {
+     "id": "poznan-g-owny",
+     "name": "Poznań Główny",
+     "lat": 52.40179,
+     "lon": 16.910577,
+     "cat": 3
+    }
+   ]
+  },
+  {
+   "id": "wroclaw-krakow",
+   "name": "Wrocław Główny – Opole Główne – Gliwice – Katowice – Kraków Główny",
+   "country": "PL",
+   "electrification": "3 kV DC",
+   "minPlatform": 320,
+   "countries": [
+    "PL"
+   ],
+   "km": 265,
+   "stations": 40,
+   "tunnels": 0,
+   "bridges": 7,
+   "minElev": 118,
+   "maxElev": 319,
+   "from": "Wrocław Główny",
+   "to": "Kraków Główny",
+   "narrow": false,
+   "protection": "SHP / ETCS L1",
+   "sizeKB": 3542,
+   "tutorial": null,
+   "defaultTrain": "pkp_ed250",
+   "start": [
+    {
+     "id": "wroc-aw-g-owny",
+     "name": "Wrocław Główny",
+     "lat": 51.097861,
+     "lon": 17.03783,
+     "cat": 3
+    },
+    {
+     "id": "swieta-katarzyna",
+     "name": "Święta Katarzyna",
+     "lat": 51.029591,
+     "lon": 17.123078,
+     "cat": 2
+    },
+    {
+     "id": "lizawice",
+     "name": "Lizawice",
+     "lat": 50.972194,
+     "lon": 17.214473,
+     "cat": 1
+    },
+    {
+     "id": "o-awa",
+     "name": "Oława",
+     "lat": 50.93054,
+     "lon": 17.297787,
+     "cat": 2
+    },
+    {
+     "id": "brzeg",
+     "name": "Brzeg",
+     "lat": 50.852811,
+     "lon": 17.470785,
+     "cat": 2
+    },
+    {
+     "id": "lewin-brzeski",
+     "name": "Lewin Brzeski",
+     "lat": 50.758178,
+     "lon": 17.615335,
+     "cat": 2
+    },
+    {
+     "id": "dabrowa-niemodlinska",
+     "name": "Dąbrowa Niemodlińska",
+     "lat": 50.691635,
+     "lon": 17.7538,
+     "cat": 1
+    },
+    {
+     "id": "chroscina-opolska",
+     "name": "Chróścina Opolska",
+     "lat": 50.66986,
+     "lon": 17.818141,
+     "cat": 1
+    },
+    {
+     "id": "opole-g-owne",
+     "name": "Opole Główne",
+     "lat": 50.662036,
+     "lon": 17.927301,
+     "cat": 3
+    },
+    {
+     "id": "opole-groszowice",
+     "name": "Opole Groszowice",
+     "lat": 50.636621,
+     "lon": 17.954736,
+     "cat": 2
+    },
+    {
+     "id": "opole-grotowice",
+     "name": "Opole Grotowice",
+     "lat": 50.609784,
+     "lon": 17.975913,
+     "cat": 1
+    },
+    {
+     "id": "przywory-opolskie",
+     "name": "Przywory Opolskie",
+     "lat": 50.581603,
+     "lon": 17.989042,
+     "cat": 2
+    },
+    {
+     "id": "gorazdze",
+     "name": "Górażdże",
+     "lat": 50.529195,
+     "lon": 18.003279,
+     "cat": 2
+    },
+    {
+     "id": "gogolin",
+     "name": "Gogolin",
+     "lat": 50.493209,
+     "lon": 18.018599,
+     "cat": 2
+    },
+    {
+     "id": "zdzieszowice",
+     "name": "Zdzieszowice",
+     "lat": 50.42173,
+     "lon": 18.126502,
+     "cat": 2
+    },
+    {
+     "id": "raszowa",
+     "name": "Raszowa",
+     "lat": 50.388449,
+     "lon": 18.160514,
+     "cat": 1
+    },
+    {
+     "id": "kedzierzyn-kozle",
+     "name": "Kędzierzyn-Koźle",
+     "lat": 50.345197,
+     "lon": 18.204731,
+     "cat": 2
+    },
+    {
+     "id": "s-awiecice",
+     "name": "Sławięcice",
+     "lat": 50.351325,
+     "lon": 18.313929,
+     "cat": 2
+    },
+    {
+     "id": "rudziniec-gliwicki",
+     "name": "Rudziniec Gliwicki",
+     "lat": 50.366428,
+     "lon": 18.404129,
+     "cat": 2
+    },
+    {
+     "id": "taciszow",
+     "name": "Taciszów",
+     "lat": 50.358021,
+     "lon": 18.507775,
+     "cat": 2
+    },
+    {
+     "id": "rzeczyce-slaskie",
+     "name": "Rzeczyce Śląskie",
+     "lat": 50.35662,
+     "lon": 18.567655,
+     "cat": 1
+    },
+    {
+     "id": "gliwice-abedy",
+     "name": "Gliwice Łabędy",
+     "lat": 50.340113,
+     "lon": 18.622012,
+     "cat": 2
+    },
+    {
+     "id": "gliwice",
+     "name": "Gliwice",
+     "lat": 50.301078,
+     "lon": 18.676909,
+     "cat": 3
+    },
+    {
+     "id": "zabrze",
+     "name": "Zabrze",
+     "lat": 50.30524,
+     "lon": 18.787038,
+     "cat": 2
+    },
+    {
+     "id": "ruda-slaska",
+     "name": "Ruda Śląska",
+     "lat": 50.315841,
+     "lon": 18.850895,
+     "cat": 1
+    },
+    {
+     "id": "swietoch-owice",
+     "name": "Świętochłowice",
+     "lat": 50.28896,
+     "lon": 18.918524,
+     "cat": 1
+    },
+    {
+     "id": "katowice",
+     "name": "Katowice",
+     "lat": 50.257749,
+     "lon": 19.017041,
+     "cat": 3
+    },
+    {
+     "id": "katowice-szopienice-po-udniowe",
+     "name": "Katowice Szopienice Południowe",
+     "lat": 50.258801,
+     "lon": 19.092437,
+     "cat": 1
+    },
+    {
+     "id": "mys-owice",
+     "name": "Mysłowice",
+     "lat": 50.237756,
+     "lon": 19.141629,
+     "cat": 2
+    },
+    {
+     "id": "jaworzno-szczakowa",
+     "name": "Jaworzno Szczakowa",
+     "lat": 50.246125,
+     "lon": 19.297597,
+     "cat": 2
+    },
+    {
+     "id": "jaworzno-ciezkowice",
+     "name": "Jaworzno Ciężkowice",
+     "lat": 50.213021,
+     "lon": 19.337009,
+     "cat": 1
+    },
+    {
+     "id": "balin",
+     "name": "Balin",
+     "lat": 50.17903,
+     "lon": 19.383453,
+     "cat": 1
+    },
+    {
+     "id": "trzebinia",
+     "name": "Trzebinia",
+     "lat": 50.154149,
+     "lon": 19.453112,
+     "cat": 2
+    },
+    {
+     "id": "dulowa",
+     "name": "Dulowa",
+     "lat": 50.140489,
+     "lon": 19.520566,
+     "cat": 1
+    },
+    {
+     "id": "wola-filipowska",
+     "name": "Wola Filipowska",
+     "lat": 50.130876,
+     "lon": 19.577145,
+     "cat": 1
+    },
+    {
+     "id": "krzeszowice",
+     "name": "Krzeszowice",
+     "lat": 50.130871,
+     "lon": 19.635043,
+     "cat": 2
+    },
+    {
+     "id": "pisary",
+     "name": "Pisary",
+     "lat": 50.128523,
+     "lon": 19.683224,
+     "cat": 1
+    },
+    {
+     "id": "zabierzow",
+     "name": "Zabierzów",
+     "lat": 50.118038,
+     "lon": 19.79829,
+     "cat": 2
+    },
+    {
+     "id": "krakow-mydlniki",
+     "name": "Kraków Mydlniki",
+     "lat": 50.08377,
+     "lon": 19.859768,
+     "cat": 2
+    },
+    {
+     "id": "krakow-g-owny",
+     "name": "Kraków Główny",
+     "lat": 50.068458,
+     "lon": 19.947438,
+     "cat": 3
+    }
+   ]
+  },
+  {
+   "id": "poznan-wroclaw",
+   "name": "Poznań Główny – Leszno – Rawicz – Wrocław Główny",
+   "country": "PL",
+   "electrification": "3 kV DC",
+   "minPlatform": 320,
+   "countries": [
+    "PL"
+   ],
+   "km": 164.4,
+   "stations": 22,
+   "tunnels": 1,
+   "bridges": 4,
+   "minElev": 59,
+   "maxElev": 168,
+   "from": "Poznań Główny",
+   "to": "Wrocław Główny",
+   "narrow": false,
+   "protection": "SHP / ETCS L1",
+   "sizeKB": 2044,
+   "tutorial": null,
+   "defaultTrain": "pkp_ed250",
+   "start": [
+    {
+     "id": "poznan-g-owny",
+     "name": "Poznań Główny",
+     "lat": 52.400167,
+     "lon": 16.91078,
+     "cat": 3
+    },
+    {
+     "id": "poznan-debiec",
+     "name": "Poznań Dębiec",
+     "lat": 52.368244,
+     "lon": 16.901131,
+     "cat": 1
+    },
+    {
+     "id": "puszczykowo",
+     "name": "Puszczykowo",
+     "lat": 52.29563,
+     "lon": 16.871094,
+     "cat": 1
+    },
+    {
+     "id": "mosina",
+     "name": "Mosina",
+     "lat": 52.24031,
+     "lon": 16.851524,
+     "cat": 2
+    },
+    {
+     "id": "czempin",
+     "name": "Czempiń",
+     "lat": 52.138501,
+     "lon": 16.751868,
+     "cat": 2
+    },
+    {
+     "id": "koscian",
+     "name": "Kościan",
+     "lat": 52.077841,
+     "lon": 16.640657,
+     "cat": 2
+    },
+    {
+     "id": "przysieka-stara",
+     "name": "Przysieka Stara",
+     "lat": 52.036262,
+     "lon": 16.604412,
+     "cat": 1
+    },
+    {
+     "id": "stare-bojanowo",
+     "name": "Stare Bojanowo",
+     "lat": 51.996024,
+     "lon": 16.585018,
+     "cat": 2
+    },
+    {
+     "id": "leszno",
+     "name": "Leszno",
+     "lat": 51.845962,
+     "lon": 16.565842,
+     "cat": 3
+    },
+    {
+     "id": "rydzyna",
+     "name": "Rydzyna",
+     "lat": 51.77129,
+     "lon": 16.64634,
+     "cat": 1
+    },
+    {
+     "id": "kaczkowo",
+     "name": "Kaczkowo",
+     "lat": 51.742558,
+     "lon": 16.681086,
+     "cat": 1
+    },
+    {
+     "id": "bojanowo",
+     "name": "Bojanowo",
+     "lat": 51.700691,
+     "lon": 16.743924,
+     "cat": 2
+    },
+    {
+     "id": "rawicz",
+     "name": "Rawicz",
+     "lat": 51.609192,
+     "lon": 16.839435,
+     "cat": 3
+    },
+    {
+     "id": "korzensko",
+     "name": "Korzeńsko",
+     "lat": 51.544667,
+     "lon": 16.87227,
+     "cat": 1
+    },
+    {
+     "id": "zmigrod",
+     "name": "Żmigród",
+     "lat": 51.475404,
+     "lon": 16.901857,
+     "cat": 2
+    },
+    {
+     "id": "skokowa",
+     "name": "Skokowa",
+     "lat": 51.387092,
+     "lon": 16.848974,
+     "cat": 2
+    },
+    {
+     "id": "osola",
+     "name": "Osola",
+     "lat": 51.338278,
+     "lon": 16.865713,
+     "cat": 1
+    },
+    {
+     "id": "oborniki-slaskie",
+     "name": "Oborniki Śląskie",
+     "lat": 51.299542,
+     "lon": 16.907169,
+     "cat": 2
+    },
+    {
+     "id": "pegow",
+     "name": "Pęgów",
+     "lat": 51.247139,
+     "lon": 16.927197,
+     "cat": 1
+    },
+    {
+     "id": "wroc-aw-osobowice",
+     "name": "Wrocław Osobowice",
+     "lat": 51.16715,
+     "lon": 16.996595,
+     "cat": 2
+    },
+    {
+     "id": "wroc-aw-rozanka",
+     "name": "Wrocław Różanka",
+     "lat": 51.138027,
+     "lon": 17.003663,
+     "cat": 1
+    },
+    {
+     "id": "wroc-aw-g-owny",
+     "name": "Wrocław Główny",
+     "lat": 51.098139,
+     "lon": 17.038158,
+     "cat": 3
+    }
+   ]
+  },
+  {
+   "id": "praha-ceska-trebova",
+   "name": "Praha hl.n. – Kolín – Pardubice – Česká Třebová",
+   "country": "CZ",
+   "electrification": "3 kV DC",
+   "minPlatform": 320,
+   "countries": [
+    "CZ"
+   ],
+   "km": 164.6,
+   "stations": 31,
+   "tunnels": 2,
+   "bridges": 16,
+   "minElev": 191,
+   "maxElev": 403,
+   "from": "Praha hlavní nádraží",
+   "to": "Česká Třebová",
+   "narrow": false,
+   "protection": "LS / ETCS",
+   "sizeKB": 2012,
+   "tutorial": null,
+   "defaultTrain": "cd_railjet",
+   "start": [
+    {
+     "id": "praha-hlavni-nadrazi",
+     "name": "Praha hlavní nádraží",
+     "lat": 50.082797,
+     "lon": 14.436774,
+     "cat": 3
+    },
+    {
+     "id": "praha-liben",
+     "name": "Praha-Libeň",
+     "lat": 50.100729,
+     "lon": 14.50174,
+     "cat": 2
+    },
+    {
+     "id": "praha-kyje",
+     "name": "Praha-Kyje",
+     "lat": 50.097173,
+     "lon": 14.544295,
+     "cat": 1
+    },
+    {
+     "id": "praha-bechovice",
+     "name": "Praha-Běchovice",
+     "lat": 50.082212,
+     "lon": 14.597905,
+     "cat": 2
+    },
+    {
+     "id": "praha-klanovice",
+     "name": "Praha-Klánovice",
+     "lat": 50.087097,
+     "lon": 14.663546,
+     "cat": 1
+    },
+    {
+     "id": "uvaly",
+     "name": "Úvaly",
+     "lat": 50.075064,
+     "lon": 14.722489,
+     "cat": 2
+    },
+    {
+     "id": "cesky-brod",
+     "name": "Český Brod",
+     "lat": 50.076694,
+     "lon": 14.866529,
+     "cat": 2
+    },
+    {
+     "id": "klucov",
+     "name": "Klučov",
+     "lat": 50.094215,
+     "lon": 14.903788,
+     "cat": 1
+    },
+    {
+     "id": "tatce",
+     "name": "Tatce",
+     "lat": 50.099333,
+     "lon": 14.985076,
+     "cat": 1
+    },
+    {
+     "id": "pecky",
+     "name": "Pečky",
+     "lat": 50.089683,
+     "lon": 15.027619,
+     "cat": 2
+    },
+    {
+     "id": "cerhenice",
+     "name": "Cerhenice",
+     "lat": 50.078227,
+     "lon": 15.078073,
+     "cat": 1
+    },
+    {
+     "id": "velim",
+     "name": "Velim",
+     "lat": 50.067587,
+     "lon": 15.124807,
+     "cat": 2
+    },
+    {
+     "id": "kolin",
+     "name": "Kolín",
+     "lat": 50.025201,
+     "lon": 15.214153,
+     "cat": 3
+    },
+    {
+     "id": "stary-kolin",
+     "name": "Starý Kolín",
+     "lat": 50.011046,
+     "lon": 15.296006,
+     "cat": 1
+    },
+    {
+     "id": "zabori-nad-labem",
+     "name": "Záboří nad Labem",
+     "lat": 50.030939,
+     "lon": 15.348944,
+     "cat": 2
+    },
+    {
+     "id": "kojice",
+     "name": "Kojice",
+     "lat": 50.040546,
+     "lon": 15.397863,
+     "cat": 1
+    },
+    {
+     "id": "recany-nad-labem",
+     "name": "Řečany nad Labem",
+     "lat": 50.031712,
+     "lon": 15.478428,
+     "cat": 2
+    },
+    {
+     "id": "lhota-pod-prelouci",
+     "name": "Lhota pod Přeloučí",
+     "lat": 50.036309,
+     "lon": 15.525647,
+     "cat": 1
+    },
+    {
+     "id": "prelouc",
+     "name": "Přelouč",
+     "lat": 50.039612,
+     "lon": 15.574589,
+     "cat": 2
+    },
+    {
+     "id": "pardubice-opocinek",
+     "name": "Pardubice-Opočínek",
+     "lat": 50.030502,
+     "lon": 15.669328,
+     "cat": 1
+    },
+    {
+     "id": "pardubice-hlavni-nadrazi",
+     "name": "Pardubice hlavní nádraží",
+     "lat": 50.031611,
+     "lon": 15.756105,
+     "cat": 3
+    },
+    {
+     "id": "pardubice-cerna-za-bory",
+     "name": "Pardubice-Černá za Bory",
+     "lat": 50.027363,
+     "lon": 15.830784,
+     "cat": 1
+    },
+    {
+     "id": "kostenice",
+     "name": "Kostěnice",
+     "lat": 50.012848,
+     "lon": 15.897584,
+     "cat": 2
+    },
+    {
+     "id": "moravany",
+     "name": "Moravany",
+     "lat": 50.002224,
+     "lon": 15.946332,
+     "cat": 2
+    },
+    {
+     "id": "uhersko",
+     "name": "Uhersko",
+     "lat": 49.987399,
+     "lon": 16.014698,
+     "cat": 2
+    },
+    {
+     "id": "zamrsk",
+     "name": "Zámrsk",
+     "lat": 49.994933,
+     "lon": 16.108452,
+     "cat": 2
+    },
+    {
+     "id": "chocen",
+     "name": "Choceň",
+     "lat": 49.993717,
+     "lon": 16.223225,
+     "cat": 2
+    },
+    {
+     "id": "brandys-nad-orlici",
+     "name": "Brandýs nad Orlicí",
+     "lat": 50.000175,
+     "lon": 16.284152,
+     "cat": 2
+    },
+    {
+     "id": "usti-nad-orlici",
+     "name": "Ústí nad Orlicí",
+     "lat": 49.971177,
+     "lon": 16.377948,
+     "cat": 2
+    },
+    {
+     "id": "dlouha-trebova",
+     "name": "Dlouhá Třebová",
+     "lat": 49.935491,
+     "lon": 16.422755,
+     "cat": 2
+    },
+    {
+     "id": "ceska-trebova",
+     "name": "Česká Třebová",
+     "lat": 49.897255,
+     "lon": 16.446705,
+     "cat": 3
+    }
+   ]
+  },
+  {
+   "id": "ceska-trebova-brno",
+   "name": "Česká Třebová – Svitavy – Blansko – Brno hl.n.",
+   "country": "CZ",
+   "electrification": "3 kV DC",
+   "minPlatform": 320,
+   "countries": [
+    "CZ"
+   ],
+   "km": 89.9,
+   "stations": 17,
+   "tunnels": 6,
+   "bridges": 26,
+   "minElev": 201,
+   "maxElev": 456,
+   "from": "Česká Třebová",
+   "to": "Brno hlavní nádraží",
+   "narrow": false,
+   "protection": "LS / ETCS",
+   "sizeKB": 1141,
+   "tutorial": null,
+   "defaultTrain": "cd_railjet",
+   "start": [
+    {
+     "id": "ceska-trebova",
+     "name": "Česká Třebová",
+     "lat": 49.897263,
+     "lon": 16.44682,
+     "cat": 3
+    },
+    {
+     "id": "semanin",
+     "name": "Semanín",
+     "lat": 49.847705,
+     "lon": 16.474157,
+     "cat": 1
+    },
+    {
+     "id": "opatov",
+     "name": "Opatov",
+     "lat": 49.815034,
+     "lon": 16.486006,
+     "cat": 2
+    },
+    {
+     "id": "svitavy",
+     "name": "Svitavy",
+     "lat": 49.759422,
+     "lon": 16.479633,
+     "cat": 3
+    },
+    {
+     "id": "hradec-nad-svitavou",
+     "name": "Hradec nad Svitavou",
+     "lat": 49.701139,
+     "lon": 16.48476,
+     "cat": 1
+    },
+    {
+     "id": "brezova-nad-svitavou-dlouha",
+     "name": "Březová nad Svitavou-Dlouhá",
+     "lat": 49.655569,
+     "lon": 16.508154,
+     "cat": 1
+    },
+    {
+     "id": "moravska-chrastova",
+     "name": "Moravská Chrastová",
+     "lat": 49.623203,
+     "lon": 16.524555,
+     "cat": 1
+    },
+    {
+     "id": "letovice",
+     "name": "Letovice",
+     "lat": 49.556398,
+     "lon": 16.570799,
+     "cat": 2
+    },
+    {
+     "id": "zbonek",
+     "name": "Zboněk",
+     "lat": 49.521116,
+     "lon": 16.583936,
+     "cat": 1
+    },
+    {
+     "id": "skalice-nad-svitavou",
+     "name": "Skalice nad Svitavou",
+     "lat": 49.47999,
+     "lon": 16.610101,
+     "cat": 2
+    },
+    {
+     "id": "doubravice-nad-svitavou",
+     "name": "Doubravice nad Svitavou",
+     "lat": 49.4394,
+     "lon": 16.621525,
+     "cat": 1
+    },
+    {
+     "id": "rajec-jestrebi",
+     "name": "Rájec-Jestřebí",
+     "lat": 49.408082,
+     "lon": 16.627796,
+     "cat": 2
+    },
+    {
+     "id": "blansko",
+     "name": "Blansko",
+     "lat": 49.352651,
+     "lon": 16.647335,
+     "cat": 3
+    },
+    {
+     "id": "adamov-zastavka",
+     "name": "Adamov zastávka",
+     "lat": 49.300793,
+     "lon": 16.650539,
+     "cat": 1
+    },
+    {
+     "id": "babice-nad-svitavou",
+     "name": "Babice nad Svitavou",
+     "lat": 49.276677,
+     "lon": 16.673031,
+     "cat": 1
+    },
+    {
+     "id": "bilovice-nad-svitavou",
+     "name": "Bílovice nad Svitavou",
+     "lat": 49.242738,
+     "lon": 16.673671,
+     "cat": 1
+    },
+    {
+     "id": "brno-hlavni-nadrazi",
+     "name": "Brno hlavní nádraží",
+     "lat": 49.190804,
+     "lon": 16.613061,
+     "cat": 3
+    }
+   ]
+  },
+  {
+   "id": "ceska-trebova-ostrava",
+   "name": "Česká Třebová – Zábřeh – Olomouc – Přerov – Hranice – Ostrava-Svinov – Bohumín",
+   "country": "CZ",
+   "electrification": "3 kV DC",
+   "minPlatform": 320,
+   "countries": [
+    "CZ"
+   ],
+   "km": 196.8,
+   "stations": 28,
+   "tunnels": 3,
+   "bridges": 22,
+   "minElev": 196,
+   "maxElev": 438,
+   "from": "Česká Třebová",
+   "to": "Bohumín",
+   "narrow": false,
+   "protection": "LS / ETCS",
+   "sizeKB": 2456,
+   "tutorial": null,
+   "defaultTrain": "cd_railjet",
+   "start": [
+    {
+     "id": "ceska-trebova",
+     "name": "Česká Třebová",
+     "lat": 49.897263,
+     "lon": 16.44682,
+     "cat": 3
+    },
+    {
+     "id": "trebovice-v-cechach",
+     "name": "Třebovice v Čechách",
+     "lat": 49.858177,
+     "lon": 16.497456,
+     "cat": 2
+    },
+    {
+     "id": "rudoltice-v-cechach",
+     "name": "Rudoltice v Čechách",
+     "lat": 49.89262,
+     "lon": 16.572,
+     "cat": 2
+    },
+    {
+     "id": "krasikov",
+     "name": "Krasíkov",
+     "lat": 49.849437,
+     "lon": 16.693381,
+     "cat": 1
+    },
+    {
+     "id": "hostejn",
+     "name": "Hoštejn",
+     "lat": 49.872928,
+     "lon": 16.773985,
+     "cat": 1
+    },
+    {
+     "id": "zabreh-na-morave",
+     "name": "Zábřeh na Moravě",
+     "lat": 49.872221,
+     "lon": 16.886997,
+     "cat": 3
+    },
+    {
+     "id": "lukavice-na-morave",
+     "name": "Lukavice na Moravě",
+     "lat": 49.825344,
+     "lon": 16.916849,
+     "cat": 2
+    },
+    {
+     "id": "mohelnice",
+     "name": "Mohelnice",
+     "lat": 49.7769,
+     "lon": 16.942821,
+     "cat": 2
+    },
+    {
+     "id": "cervenka",
+     "name": "Červenka",
+     "lat": 49.724031,
+     "lon": 17.091206,
+     "cat": 2
+    },
+    {
+     "id": "stepanov",
+     "name": "Štěpánov",
+     "lat": 49.671028,
+     "lon": 17.221156,
+     "cat": 2
+    },
+    {
+     "id": "olomouc-hlavni-nadrazi",
+     "name": "Olomouc hlavní nádraží",
+     "lat": 49.59294,
+     "lon": 17.27841,
+     "cat": 3
+    },
+    {
+     "id": "grygov",
+     "name": "Grygov",
+     "lat": 49.533989,
+     "lon": 17.30529,
+     "cat": 2
+    },
+    {
+     "id": "brodek-u-prerova",
+     "name": "Brodek u Přerova",
+     "lat": 49.482076,
+     "lon": 17.337333,
+     "cat": 2
+    },
+    {
+     "id": "rokytnice-u-prerova",
+     "name": "Rokytnice u Přerova",
+     "lat": 49.460811,
+     "lon": 17.373873,
+     "cat": 1
+    },
+    {
+     "id": "prosenice",
+     "name": "Prosenice",
+     "lat": 49.503093,
+     "lon": 17.484739,
+     "cat": 2
+    },
+    {
+     "id": "osek-nad-becvou",
+     "name": "Osek nad Bečvou",
+     "lat": 49.517053,
+     "lon": 17.522515,
+     "cat": 1
+    },
+    {
+     "id": "lipnik-nad-becvou",
+     "name": "Lipník nad Bečvou",
+     "lat": 49.529192,
+     "lon": 17.572777,
+     "cat": 2
+    },
+    {
+     "id": "drahotuse",
+     "name": "Drahotuše",
+     "lat": 49.552398,
+     "lon": 17.682107,
+     "cat": 2
+    },
+    {
+     "id": "hranice-na-morave",
+     "name": "Hranice na Moravě",
+     "lat": 49.565757,
+     "lon": 17.74177,
+     "cat": 3
+    },
+    {
+     "id": "belotin",
+     "name": "Bělotín",
+     "lat": 49.583638,
+     "lon": 17.800119,
+     "cat": 1
+    },
+    {
+     "id": "polom",
+     "name": "Polom",
+     "lat": 49.57436,
+     "lon": 17.85548,
+     "cat": 2
+    },
+    {
+     "id": "suchdol-nad-odrou",
+     "name": "Suchdol nad Odrou",
+     "lat": 49.64239,
+     "lon": 17.939046,
+     "cat": 2
+    },
+    {
+     "id": "hladke-zivotice",
+     "name": "Hladké Životice",
+     "lat": 49.677682,
+     "lon": 17.984498,
+     "cat": 1
+    },
+    {
+     "id": "studenka",
+     "name": "Studénka",
+     "lat": 49.707582,
+     "lon": 18.0665,
+     "cat": 2
+    },
+    {
+     "id": "jistebnik",
+     "name": "Jistebník",
+     "lat": 49.748958,
+     "lon": 18.150813,
+     "cat": 2
+    },
+    {
+     "id": "polanka-nad-odrou",
+     "name": "Polanka nad Odrou",
+     "lat": 49.779028,
+     "lon": 18.190025,
+     "cat": 1
+    },
+    {
+     "id": "ostrava-svinov",
+     "name": "Ostrava-Svinov",
+     "lat": 49.820988,
+     "lon": 18.2102,
+     "cat": 3
+    },
+    {
+     "id": "bohumin",
+     "name": "Bohumín",
+     "lat": 49.900351,
+     "lon": 18.360012,
+     "cat": 3
+    }
+   ]
+  },
+  {
+   "id": "praha-decin",
+   "name": "Praha hl.n. – Kralupy nad Vltavou – Ústí nad Labem – Děčín hl.n.",
+   "country": "CZ",
+   "electrification": "3 kV DC",
+   "minPlatform": 320,
+   "countries": [
+    "CZ"
+   ],
+   "km": 134.8,
+   "stations": 28,
+   "tunnels": 4,
+   "bridges": 27,
+   "minElev": 131,
+   "maxElev": 218,
+   "from": "Praha hlavní nádraží",
+   "to": "Děčín hlavní nádraží",
+   "narrow": false,
+   "protection": "LS / ETCS",
+   "sizeKB": 1573,
+   "tutorial": null,
+   "defaultTrain": "cd_railjet",
+   "start": [
+    {
+     "id": "praha-hlavni-nadrazi",
+     "name": "Praha hlavní nádraží",
+     "lat": 50.082797,
+     "lon": 14.436774,
+     "cat": 3
+    },
+    {
+     "id": "praha-holesovice",
+     "name": "Praha-Holešovice",
+     "lat": 50.110639,
+     "lon": 14.439728,
+     "cat": 2
+    },
+    {
+     "id": "praha-podbaba",
+     "name": "Praha-Podbaba",
+     "lat": 50.112313,
+     "lon": 14.395589,
+     "cat": 1
+    },
+    {
+     "id": "roztoky-u-prahy",
+     "name": "Roztoky u Prahy",
+     "lat": 50.159669,
+     "lon": 14.398455,
+     "cat": 2
+    },
+    {
+     "id": "roztoky-zalov",
+     "name": "Roztoky-Žalov",
+     "lat": 50.167998,
+     "lon": 14.364757,
+     "cat": 1
+    },
+    {
+     "id": "libcice-nad-vltavou-letky",
+     "name": "Libčice nad Vltavou-Letky",
+     "lat": 50.189499,
+     "lon": 14.3727,
+     "cat": 1
+    },
+    {
+     "id": "kralupy-nad-vltavou",
+     "name": "Kralupy nad Vltavou",
+     "lat": 50.238341,
+     "lon": 14.313415,
+     "cat": 3
+    },
+    {
+     "id": "nelahozeves-zamek",
+     "name": "Nelahozeves zámek",
+     "lat": 50.262984,
+     "lon": 14.302502,
+     "cat": 1
+    },
+    {
+     "id": "nove-ouholice",
+     "name": "Nové Ouholice",
+     "lat": 50.302215,
+     "lon": 14.316855,
+     "cat": 1
+    },
+    {
+     "id": "mlcechvosty",
+     "name": "Mlčechvosty",
+     "lat": 50.319436,
+     "lon": 14.348039,
+     "cat": 1
+    },
+    {
+     "id": "dolni-berkovice",
+     "name": "Dolní Beřkovice",
+     "lat": 50.389653,
+     "lon": 14.435788,
+     "cat": 2
+    },
+    {
+     "id": "horni-pocaply",
+     "name": "Horní Počaply",
+     "lat": 50.422754,
+     "lon": 14.386355,
+     "cat": 1
+    },
+    {
+     "id": "hnevice",
+     "name": "Hněvice",
+     "lat": 50.453297,
+     "lon": 14.361286,
+     "cat": 2
+    },
+    {
+     "id": "zaluzi",
+     "name": "Záluží",
+     "lat": 50.456442,
+     "lon": 14.325026,
+     "cat": 1
+    },
+    {
+     "id": "roudnice-nad-labem-bezdekov",
+     "name": "Roudnice nad Labem-Bezděkov",
+     "lat": 50.428677,
+     "lon": 14.282016,
+     "cat": 1
+    },
+    {
+     "id": "hrobce",
+     "name": "Hrobce",
+     "lat": 50.458072,
+     "lon": 14.229803,
+     "cat": 2
+    },
+    {
+     "id": "hrdly",
+     "name": "Hrdly",
+     "lat": 50.485207,
+     "lon": 14.174094,
+     "cat": 1
+    },
+    {
+     "id": "lukavec",
+     "name": "Lukavec",
+     "lat": 50.503056,
+     "lon": 14.09213,
+     "cat": 1
+    },
+    {
+     "id": "lovosice-mesto",
+     "name": "Lovosice město",
+     "lat": 50.521553,
+     "lon": 14.045354,
+     "cat": 1
+    },
+    {
+     "id": "litochovice-nad-labem",
+     "name": "Litochovice nad Labem",
+     "lat": 50.558826,
+     "lon": 14.033388,
+     "cat": 1
+    },
+    {
+     "id": "dolni-zalezly",
+     "name": "Dolní Zálezly",
+     "lat": 50.596805,
+     "lon": 14.048359,
+     "cat": 1
+    },
+    {
+     "id": "usti-nad-labem-hlavni-nadrazi",
+     "name": "Ústí nad Labem hlavní nádraží",
+     "lat": 50.65918,
+     "lon": 14.04504,
+     "cat": 3
+    },
+    {
+     "id": "nestemice",
+     "name": "Neštěmice",
+     "lat": 50.672153,
+     "lon": 14.106402,
+     "cat": 1
+    },
+    {
+     "id": "nestedice",
+     "name": "Neštědice",
+     "lat": 50.670164,
+     "lon": 14.140058,
+     "cat": 1
+    },
+    {
+     "id": "povrly-roztoky",
+     "name": "Povrly-Roztoky",
+     "lat": 50.687446,
+     "lon": 14.187337,
+     "cat": 1
+    },
+    {
+     "id": "dobkovice",
+     "name": "Dobkovice",
+     "lat": 50.716238,
+     "lon": 14.191287,
+     "cat": 1
+    },
+    {
+     "id": "vilsnice",
+     "name": "Vilsnice",
+     "lat": 50.747019,
+     "lon": 14.18092,
+     "cat": 1
+    },
+    {
+     "id": "decin-hlavni-nadrazi",
+     "name": "Děčín hlavní nádraží",
+     "lat": 50.7734,
+     "lon": 14.20162,
+     "cat": 3
+    }
+   ]
+  },
+  {
+   "id": "brno-wien",
+   "name": "Brno hl.n. – Břeclav – Hohenau – Wien Hbf",
+   "country": "CZ",
+   "electrification": "25 kV 50 Hz / 15 kV 16,7 Hz",
+   "minPlatform": 320,
+   "countries": [
+    "CZ",
+    "AT"
+   ],
+   "km": 163.1,
+   "stations": 25,
+   "tunnels": 1,
+   "bridges": 17,
+   "minElev": 154,
+   "maxElev": 257,
+   "from": "Brno hlavní nádraží",
+   "to": "Wien Hauptbahnhof",
+   "narrow": false,
+   "protection": "LS / PZB / ETCS",
+   "sizeKB": 1987,
+   "tutorial": null,
+   "defaultTrain": "cd_railjet",
+   "start": [
+    {
+     "id": "brno-hlavni-nadrazi",
+     "name": "Brno hlavní nádraží",
+     "lat": 49.190614,
+     "lon": 16.613497,
+     "cat": 3
+    },
+    {
+     "id": "modrice",
+     "name": "Modřice",
+     "lat": 49.133824,
+     "lon": 16.606248,
+     "cat": 2
+    },
+    {
+     "id": "popovice-u-rajhradu",
+     "name": "Popovice u Rajhradu",
+     "lat": 49.10325,
+     "lon": 16.605661,
+     "cat": 1
+    },
+    {
+     "id": "hrusovany-u-brna",
+     "name": "Hrušovany u Brna",
+     "lat": 49.034392,
+     "lon": 16.591373,
+     "cat": 2
+    },
+    {
+     "id": "vranovice",
+     "name": "Vranovice",
+     "lat": 48.963679,
+     "lon": 16.604891,
+     "cat": 2
+    },
+    {
+     "id": "pouzdrany",
+     "name": "Pouzdřany",
+     "lat": 48.942053,
+     "lon": 16.630507,
+     "cat": 1
+    },
+    {
+     "id": "popice",
+     "name": "Popice",
+     "lat": 48.924342,
+     "lon": 16.66805,
+     "cat": 1
+    },
+    {
+     "id": "sakvice",
+     "name": "Šakvice",
+     "lat": 48.912568,
+     "lon": 16.706512,
+     "cat": 2
+    },
+    {
+     "id": "zajeci",
+     "name": "Zaječí",
+     "lat": 48.889641,
+     "lon": 16.781434,
+     "cat": 2
+    },
+    {
+     "id": "rakvice",
+     "name": "Rakvice",
+     "lat": 48.866921,
+     "lon": 16.821434,
+     "cat": 1
+    },
+    {
+     "id": "podivin",
+     "name": "Podivín",
+     "lat": 48.837477,
+     "lon": 16.854109,
+     "cat": 2
+    },
+    {
+     "id": "breclav",
+     "name": "Břeclav",
+     "lat": 48.753958,
+     "lon": 16.89307,
+     "cat": 3
+    },
+    {
+     "id": "bernhardsthal",
+     "name": "Bernhardsthal",
+     "lat": 48.687988,
+     "lon": 16.879018,
+     "cat": 1
+    },
+    {
+     "id": "hohenau",
+     "name": "Hohenau",
+     "lat": 48.598192,
+     "lon": 16.900783,
+     "cat": 2
+    },
+    {
+     "id": "paasdorf",
+     "name": "Paasdorf",
+     "lat": 48.546665,
+     "lon": 16.535137,
+     "cat": 1
+    },
+    {
+     "id": "neubau-kreuzstetten",
+     "name": "Neubau-Kreuzstetten",
+     "lat": 48.497376,
+     "lon": 16.500772,
+     "cat": 2
+    },
+    {
+     "id": "hautzendorf",
+     "name": "Hautzendorf",
+     "lat": 48.450784,
+     "lon": 16.492788,
+     "cat": 1
+    },
+    {
+     "id": "schleinbach",
+     "name": "Schleinbach",
+     "lat": 48.422096,
+     "lon": 16.48993,
+     "cat": 2
+    },
+    {
+     "id": "wolkersdorf",
+     "name": "Wolkersdorf",
+     "lat": 48.378344,
+     "lon": 16.512685,
+     "cat": 2
+    },
+    {
+     "id": "seyring",
+     "name": "Seyring",
+     "lat": 48.330531,
+     "lon": 16.501684,
+     "cat": 1
+    },
+    {
+     "id": "gerasdorf",
+     "name": "Gerasdorf",
+     "lat": 48.293699,
+     "lon": 16.483858,
+     "cat": 2
+    },
+    {
+     "id": "wien-erzherzog-karl-strasse",
+     "name": "Wien Erzherzog-Karl-Straße",
+     "lat": 48.229847,
+     "lon": 16.45299,
+     "cat": 1
+    },
+    {
+     "id": "wien-praterkai",
+     "name": "Wien Praterkai",
+     "lat": 48.199682,
+     "lon": 16.441258,
+     "cat": 1
+    },
+    {
+     "id": "wien-simmering",
+     "name": "Wien Simmering",
+     "lat": 48.170127,
+     "lon": 16.419517,
+     "cat": 1
+    },
+    {
+     "id": "wien-hauptbahnhof",
+     "name": "Wien Hauptbahnhof",
+     "lat": 48.184472,
+     "lon": 16.377644,
+     "cat": 3
+    }
+   ]
+  },
+  {
+   "id": "wien-budapest",
+   "name": "Wien Hbf – Hegyeshalom – Győr – Tatabánya – Budapest-Kelenföld",
+   "country": "HU",
+   "electrification": "15 kV 16,7 Hz / 25 kV 50 Hz",
+   "minPlatform": 320,
+   "countries": [
+    "AT",
+    "HU"
+   ],
+   "km": 244.6,
+   "stations": 34,
+   "tunnels": 0,
+   "bridges": 10,
+   "minElev": 105,
+   "maxElev": 231,
+   "from": "Wien Hauptbahnhof",
+   "to": "Budapest-Kelenföld",
+   "narrow": false,
+   "protection": "PZB / EVM / ETCS",
+   "sizeKB": 3156,
+   "tutorial": null,
+   "defaultTrain": "obb_railjet",
+   "start": [
+    {
+     "id": "wien-hauptbahnhof",
+     "name": "Wien Hauptbahnhof",
+     "lat": 48.184438,
+     "lon": 16.377881,
+     "cat": 3
+    },
+    {
+     "id": "kledering",
+     "name": "Kledering",
+     "lat": 48.133611,
+     "lon": 16.43893,
+     "cat": 1
+    },
+    {
+     "id": "himberg",
+     "name": "Himberg",
+     "lat": 48.081931,
+     "lon": 16.445173,
+     "cat": 2
+    },
+    {
+     "id": "gramatneusiedl",
+     "name": "Gramatneusiedl",
+     "lat": 48.03633,
+     "lon": 16.488362,
+     "cat": 2
+    },
+    {
+     "id": "gotzendorf-an-der-leitha",
+     "name": "Götzendorf an der Leitha",
+     "lat": 48.025738,
+     "lon": 16.586222,
+     "cat": 2
+    },
+    {
+     "id": "trautmannsdorf-an-der-leitha",
+     "name": "Trautmannsdorf an der Leitha",
+     "lat": 48.024236,
+     "lon": 16.642321,
+     "cat": 1
+    },
+    {
+     "id": "bruck-an-der-leitha",
+     "name": "Bruck an der Leitha",
+     "lat": 48.019032,
+     "lon": 16.78094,
+     "cat": 2
+    },
+    {
+     "id": "parndorf-ort-pandrof-mjesto",
+     "name": "Parndorf Ort / Pandrof mjesto",
+     "lat": 47.992022,
+     "lon": 16.852081,
+     "cat": 1
+    },
+    {
+     "id": "zurndorf",
+     "name": "Zurndorf",
+     "lat": 47.968118,
+     "lon": 17.023999,
+     "cat": 2
+    },
+    {
+     "id": "nickelsdorf",
+     "name": "Nickelsdorf",
+     "lat": 47.942848,
+     "lon": 17.086255,
+     "cat": 2
+    },
+    {
+     "id": "hegyeshalom",
+     "name": "Hegyeshalom",
+     "lat": 47.91308,
+     "lon": 17.146545,
+     "cat": 3
+    },
+    {
+     "id": "mosonmagyarovar",
+     "name": "Mosonmagyaróvár",
+     "lat": 47.84942,
+     "lon": 17.267562,
+     "cat": 2
+    },
+    {
+     "id": "kimle-karolyhaza",
+     "name": "Kimle-Károlyháza",
+     "lat": 47.804244,
+     "lon": 17.341967,
+     "cat": 2
+    },
+    {
+     "id": "lebeny-mosonszentmiklos",
+     "name": "Lébény-Mosonszentmiklós",
+     "lat": 47.755874,
+     "lon": 17.42543,
+     "cat": 2
+    },
+    {
+     "id": "otteveny",
+     "name": "Öttevény",
+     "lat": 47.71961,
+     "lon": 17.489303,
+     "cat": 2
+    },
+    {
+     "id": "gyor",
+     "name": "Győr",
+     "lat": 47.681876,
+     "lon": 17.634881,
+     "cat": 3
+    },
+    {
+     "id": "gyorszentivan",
+     "name": "Győrszentiván",
+     "lat": 47.688572,
+     "lon": 17.746011,
+     "cat": 2
+    },
+    {
+     "id": "nagyszentjanos",
+     "name": "Nagyszentjános",
+     "lat": 47.705516,
+     "lon": 17.87195,
+     "cat": 2
+    },
+    {
+     "id": "acs",
+     "name": "Ács",
+     "lat": 47.717006,
+     "lon": 18.004513,
+     "cat": 2
+    },
+    {
+     "id": "komarom",
+     "name": "Komárom",
+     "lat": 47.749457,
+     "lon": 18.113875,
+     "cat": 2
+    },
+    {
+     "id": "szony",
+     "name": "Szőny",
+     "lat": 47.735684,
+     "lon": 18.177243,
+     "cat": 1
+    },
+    {
+     "id": "almasfuzito",
+     "name": "Almásfüzitő",
+     "lat": 47.724818,
+     "lon": 18.26156,
+     "cat": 2
+    },
+    {
+     "id": "tata",
+     "name": "Tata",
+     "lat": 47.66392,
+     "lon": 18.327856,
+     "cat": 2
+    },
+    {
+     "id": "vertesszolos",
+     "name": "Vértesszőlős",
+     "lat": 47.619234,
+     "lon": 18.375258,
+     "cat": 1
+    },
+    {
+     "id": "tatabanya",
+     "name": "Tatabánya",
+     "lat": 47.585171,
+     "lon": 18.392436,
+     "cat": 3
+    },
+    {
+     "id": "alsogalla",
+     "name": "Alsógalla",
+     "lat": 47.563324,
+     "lon": 18.42432,
+     "cat": 1
+    },
+    {
+     "id": "szarliget",
+     "name": "Szárliget",
+     "lat": 47.51903,
+     "lon": 18.495275,
+     "cat": 2
+    },
+    {
+     "id": "szar",
+     "name": "Szár",
+     "lat": 47.484976,
+     "lon": 18.527873,
+     "cat": 1
+    },
+    {
+     "id": "bicske",
+     "name": "Bicske",
+     "lat": 47.484093,
+     "lon": 18.618417,
+     "cat": 2
+    },
+    {
+     "id": "herceghalom",
+     "name": "Herceghalom",
+     "lat": 47.493669,
+     "lon": 18.745832,
+     "cat": 2
+    },
+    {
+     "id": "biatorbagy",
+     "name": "Biatorbágy",
+     "lat": 47.480289,
+     "lon": 18.8345,
+     "cat": 2
+    },
+    {
+     "id": "torokbalint",
+     "name": "Törökbálint",
+     "lat": 47.450028,
+     "lon": 18.90829,
+     "cat": 1
+    },
+    {
+     "id": "budaors",
+     "name": "Budaörs",
+     "lat": 47.447599,
+     "lon": 18.964982,
+     "cat": 2
+    },
+    {
+     "id": "budapest-kelenfold",
+     "name": "Budapest-Kelenföld",
+     "lat": 47.464361,
+     "lon": 19.020963,
+     "cat": 3
+    }
+   ]
+  },
+  {
+   "id": "budapest-debrecen",
+   "name": "Budapest-Nyugati – Cegléd – Szolnok – Debrecen",
+   "country": "HU",
+   "electrification": "25 kV 50 Hz",
+   "minPlatform": 320,
+   "countries": [
+    "HU"
+   ],
+   "km": 223.3,
+   "stations": 26,
+   "tunnels": 0,
+   "bridges": 2,
+   "minElev": 81,
+   "maxElev": 143,
+   "from": "Budapest-Nyugati",
+   "to": "Debrecen",
+   "narrow": false,
+   "protection": "EVM / ETCS",
+   "sizeKB": 2813,
+   "tutorial": null,
+   "defaultTrain": "mav_flirt",
+   "start": [
+    {
+     "id": "budapest-nyugati",
+     "name": "Budapest-Nyugati",
+     "lat": 47.510656,
+     "lon": 19.057698,
+     "cat": 3
+    },
+    {
+     "id": "zuglo",
+     "name": "Zugló",
+     "lat": 47.511684,
+     "lon": 19.10094,
+     "cat": 1
+    },
+    {
+     "id": "kobanya-also",
+     "name": "Kőbánya alsó",
+     "lat": 47.483169,
+     "lon": 19.127004,
+     "cat": 1
+    },
+    {
+     "id": "pestszentlorinc",
+     "name": "Pestszentlőrinc",
+     "lat": 47.454932,
+     "lon": 19.182759,
+     "cat": 2
+    },
+    {
+     "id": "ferihegy",
+     "name": "Ferihegy",
+     "lat": 47.437197,
+     "lon": 19.223885,
+     "cat": 1
+    },
+    {
+     "id": "vecses",
+     "name": "Vecsés",
+     "lat": 47.408628,
+     "lon": 19.256026,
+     "cat": 2
+    },
+    {
+     "id": "ullo",
+     "name": "Üllő",
+     "lat": 47.390832,
+     "lon": 19.350838,
+     "cat": 2
+    },
+    {
+     "id": "monor",
+     "name": "Monor",
+     "lat": 47.345447,
+     "lon": 19.436912,
+     "cat": 2
+    },
+    {
+     "id": "monorierdo",
+     "name": "Monorierdő",
+     "lat": 47.309205,
+     "lon": 19.498919,
+     "cat": 1
+    },
+    {
+     "id": "pilis",
+     "name": "Pilis",
+     "lat": 47.279525,
+     "lon": 19.536859,
+     "cat": 2
+    },
+    {
+     "id": "albertirsa",
+     "name": "Albertirsa",
+     "lat": 47.240241,
+     "lon": 19.606478,
+     "cat": 2
+    },
+    {
+     "id": "cegledbercel",
+     "name": "Ceglédbercel",
+     "lat": 47.216473,
+     "lon": 19.657211,
+     "cat": 1
+    },
+    {
+     "id": "budai-ut",
+     "name": "Budai út",
+     "lat": 47.208442,
+     "lon": 19.731511,
+     "cat": 1
+    },
+    {
+     "id": "cegled",
+     "name": "Cegléd",
+     "lat": 47.182745,
+     "lon": 19.807516,
+     "cat": 3
+    },
+    {
+     "id": "abony",
+     "name": "Abony",
+     "lat": 47.173246,
+     "lon": 20.017484,
+     "cat": 2
+    },
+    {
+     "id": "szolnok",
+     "name": "Szolnok",
+     "lat": 47.17954,
+     "lon": 20.174744,
+     "cat": 3
+    },
+    {
+     "id": "szajol",
+     "name": "Szajol",
+     "lat": 47.170462,
+     "lon": 20.295282,
+     "cat": 2
+    },
+    {
+     "id": "torokszentmiklos",
+     "name": "Törökszentmiklós",
+     "lat": 47.169788,
+     "lon": 20.41236,
+     "cat": 2
+    },
+    {
+     "id": "fegyvernek-ormenyes",
+     "name": "Fegyvernek-Örményes",
+     "lat": 47.194352,
+     "lon": 20.557607,
+     "cat": 2
+    },
+    {
+     "id": "kisujszallas",
+     "name": "Kisújszállás",
+     "lat": 47.224048,
+     "lon": 20.7514,
+     "cat": 2
+    },
+    {
+     "id": "karcag",
+     "name": "Karcag",
+     "lat": 47.303412,
+     "lon": 20.929589,
+     "cat": 2
+    },
+    {
+     "id": "puspokladany",
+     "name": "Püspökladány",
+     "lat": 47.328013,
+     "lon": 21.128556,
+     "cat": 2
+    },
+    {
+     "id": "kaba",
+     "name": "Kaba",
+     "lat": 47.369025,
+     "lon": 21.25961,
+     "cat": 2
+    },
+    {
+     "id": "hajduszoboszlo",
+     "name": "Hajdúszoboszló",
+     "lat": 47.429289,
+     "lon": 21.407143,
+     "cat": 2
+    },
+    {
+     "id": "ebes",
+     "name": "Ebes",
+     "lat": 47.462676,
+     "lon": 21.488642,
+     "cat": 2
+    },
+    {
+     "id": "debrecen",
+     "name": "Debrecen",
+     "lat": 47.519722,
+     "lon": 21.629027,
+     "cat": 3
+    }
+   ]
+  },
+  {
+   "id": "budapest-miskolc",
+   "name": "Budapest-Keleti – Hatvan – Füzesabony – Miskolc-Tiszai",
+   "country": "HU",
+   "electrification": "25 kV 50 Hz",
+   "minPlatform": 320,
+   "countries": [
+    "HU"
+   ],
+   "km": 181.3,
+   "stations": 25,
+   "tunnels": 0,
+   "bridges": 4,
+   "minElev": 101,
+   "maxElev": 217,
+   "from": "Budapest-Keleti",
+   "to": "Miskolc-Tiszai",
+   "narrow": false,
+   "protection": "EVM / ETCS",
+   "sizeKB": 2253,
+   "tutorial": null,
+   "defaultTrain": "mav_flirt",
+   "start": [
+    {
+     "id": "budapest-keleti",
+     "name": "Budapest-Keleti",
+     "lat": 47.500071,
+     "lon": 19.089378,
+     "cat": 3
+    },
+    {
+     "id": "kobanya-felso",
+     "name": "Kőbánya felső",
+     "lat": 47.492164,
+     "lon": 19.13376,
+     "cat": 2
+    },
+    {
+     "id": "rakos",
+     "name": "Rákos",
+     "lat": 47.488783,
+     "lon": 19.173458,
+     "cat": 2
+    },
+    {
+     "id": "akademiaujtelep",
+     "name": "Akadémiaújtelep",
+     "lat": 47.485784,
+     "lon": 19.222808,
+     "cat": 1
+    },
+    {
+     "id": "rakoscsaba-ujtelep",
+     "name": "Rákoscsaba-Újtelep",
+     "lat": 47.487493,
+     "lon": 19.271903,
+     "cat": 1
+    },
+    {
+     "id": "pecel",
+     "name": "Pécel",
+     "lat": 47.493708,
+     "lon": 19.33822,
+     "cat": 2
+    },
+    {
+     "id": "isaszeg",
+     "name": "Isaszeg",
+     "lat": 47.537493,
+     "lon": 19.389043,
+     "cat": 2
+    },
+    {
+     "id": "godollo-allami-telepek",
+     "name": "Gödöllő-Állami telepek",
+     "lat": 47.564025,
+     "lon": 19.37579,
+     "cat": 1
+    },
+    {
+     "id": "godollo",
+     "name": "Gödöllő",
+     "lat": 47.592754,
+     "lon": 19.358723,
+     "cat": 2
+    },
+    {
+     "id": "mariabesnyo",
+     "name": "Máriabesnyő",
+     "lat": 47.595799,
+     "lon": 19.389141,
+     "cat": 2
+    },
+    {
+     "id": "bag",
+     "name": "Bag",
+     "lat": 47.640544,
+     "lon": 19.471039,
+     "cat": 1
+    },
+    {
+     "id": "tura",
+     "name": "Tura",
+     "lat": 47.626398,
+     "lon": 19.597297,
+     "cat": 1
+    },
+    {
+     "id": "hatvan",
+     "name": "Hatvan",
+     "lat": 47.663141,
+     "lon": 19.671077,
+     "cat": 3
+    },
+    {
+     "id": "vamosgyork",
+     "name": "Vámosgyörk",
+     "lat": 47.686034,
+     "lon": 19.927815,
+     "cat": 2
+    },
+    {
+     "id": "karacsond",
+     "name": "Karácsond",
+     "lat": 47.717078,
+     "lon": 20.044927,
+     "cat": 1
+    },
+    {
+     "id": "ludas",
+     "name": "Ludas",
+     "lat": 47.723962,
+     "lon": 20.095594,
+     "cat": 2
+    },
+    {
+     "id": "nagyut",
+     "name": "Nagyút",
+     "lat": 47.72663,
+     "lon": 20.161981,
+     "cat": 2
+    },
+    {
+     "id": "kal-kapolna",
+     "name": "Kál-Kápolna",
+     "lat": 47.733927,
+     "lon": 20.253934,
+     "cat": 2
+    },
+    {
+     "id": "fuzesabony",
+     "name": "Füzesabony",
+     "lat": 47.751202,
+     "lon": 20.414485,
+     "cat": 3
+    },
+    {
+     "id": "szihalom",
+     "name": "Szihalom",
+     "lat": 47.767174,
+     "lon": 20.492763,
+     "cat": 1
+    },
+    {
+     "id": "mezokovesd",
+     "name": "Mezőkövesd",
+     "lat": 47.79735,
+     "lon": 20.567936,
+     "cat": 2
+    },
+    {
+     "id": "mezokeresztes-mezonyarad",
+     "name": "Mezőkeresztes-Mezőnyárád",
+     "lat": 47.845137,
+     "lon": 20.669611,
+     "cat": 2
+    },
+    {
+     "id": "emod",
+     "name": "Emőd",
+     "lat": 47.930667,
+     "lon": 20.822673,
+     "cat": 2
+    },
+    {
+     "id": "nyekladhaza",
+     "name": "Nyékládháza",
+     "lat": 47.992531,
+     "lon": 20.8405,
+     "cat": 2
+    },
+    {
+     "id": "miskolc-tiszai",
+     "name": "Miskolc-Tiszai",
+     "lat": 48.098512,
+     "lon": 20.810881,
+     "cat": 3
+    }
+   ]
+  },
+  {
+   "id": "budapest-szeged",
+   "name": "Budapest-Nyugati – Cegléd – Kecskemét – Szeged",
+   "country": "HU",
+   "electrification": "25 kV 50 Hz",
+   "minPlatform": 320,
+   "countries": [
+    "HU"
+   ],
+   "km": 184.4,
+   "stations": 28,
+   "tunnels": 0,
+   "bridges": 2,
+   "minElev": 76,
+   "maxElev": 143,
+   "from": "Budapest-Nyugati",
+   "to": "Szeged",
+   "narrow": false,
+   "protection": "EVM / ETCS",
+   "sizeKB": 2470,
+   "tutorial": null,
+   "defaultTrain": "mav_flirt",
+   "start": [
+    {
+     "id": "budapest-nyugati",
+     "name": "Budapest-Nyugati",
+     "lat": 47.510656,
+     "lon": 19.057698,
+     "cat": 3
+    },
+    {
+     "id": "zuglo",
+     "name": "Zugló",
+     "lat": 47.511684,
+     "lon": 19.10094,
+     "cat": 1
+    },
+    {
+     "id": "kobanya-also",
+     "name": "Kőbánya alsó",
+     "lat": 47.483169,
+     "lon": 19.127004,
+     "cat": 1
+    },
+    {
+     "id": "pestszentlorinc",
+     "name": "Pestszentlőrinc",
+     "lat": 47.454932,
+     "lon": 19.182759,
+     "cat": 2
+    },
+    {
+     "id": "ferihegy",
+     "name": "Ferihegy",
+     "lat": 47.437197,
+     "lon": 19.223885,
+     "cat": 1
+    },
+    {
+     "id": "vecses",
+     "name": "Vecsés",
+     "lat": 47.408628,
+     "lon": 19.256026,
+     "cat": 2
+    },
+    {
+     "id": "ullo",
+     "name": "Üllő",
+     "lat": 47.390832,
+     "lon": 19.350838,
+     "cat": 2
+    },
+    {
+     "id": "monor",
+     "name": "Monor",
+     "lat": 47.345447,
+     "lon": 19.436912,
+     "cat": 2
+    },
+    {
+     "id": "monorierdo",
+     "name": "Monorierdő",
+     "lat": 47.309205,
+     "lon": 19.498919,
+     "cat": 1
+    },
+    {
+     "id": "pilis",
+     "name": "Pilis",
+     "lat": 47.279525,
+     "lon": 19.536859,
+     "cat": 2
+    },
+    {
+     "id": "albertirsa",
+     "name": "Albertirsa",
+     "lat": 47.240241,
+     "lon": 19.606478,
+     "cat": 2
+    },
+    {
+     "id": "cegledbercel",
+     "name": "Ceglédbercel",
+     "lat": 47.216473,
+     "lon": 19.657211,
+     "cat": 1
+    },
+    {
+     "id": "budai-ut",
+     "name": "Budai út",
+     "lat": 47.208442,
+     "lon": 19.731511,
+     "cat": 1
+    },
+    {
+     "id": "cegled",
+     "name": "Cegléd",
+     "lat": 47.182745,
+     "lon": 19.807516,
+     "cat": 3
+    },
+    {
+     "id": "nyarsapat",
+     "name": "Nyársapát",
+     "lat": 47.100357,
+     "lon": 19.792416,
+     "cat": 2
+    },
+    {
+     "id": "nagykoros",
+     "name": "Nagykőrös",
+     "lat": 47.038501,
+     "lon": 19.760233,
+     "cat": 2
+    },
+    {
+     "id": "katonatelep",
+     "name": "Katonatelep",
+     "lat": 46.963163,
+     "lon": 19.718894,
+     "cat": 2
+    },
+    {
+     "id": "kecskemet",
+     "name": "Kecskemét",
+     "lat": 46.913856,
+     "lon": 19.700904,
+     "cat": 3
+    },
+    {
+     "id": "varosfold",
+     "name": "Városföld",
+     "lat": 46.815865,
+     "lon": 19.753449,
+     "cat": 2
+    },
+    {
+     "id": "kunszallas",
+     "name": "Kunszállás",
+     "lat": 46.781033,
+     "lon": 19.768614,
+     "cat": 1
+    },
+    {
+     "id": "kiskunfelegyhaza",
+     "name": "Kiskunfélegyháza",
+     "lat": 46.707035,
+     "lon": 19.834156,
+     "cat": 2
+    },
+    {
+     "id": "petofiszallas",
+     "name": "Petőfiszállás",
+     "lat": 46.617442,
+     "lon": 19.865297,
+     "cat": 2
+    },
+    {
+     "id": "csengele",
+     "name": "Csengele",
+     "lat": 46.538389,
+     "lon": 19.909093,
+     "cat": 2
+    },
+    {
+     "id": "kistelek",
+     "name": "Kistelek",
+     "lat": 46.467203,
+     "lon": 19.966632,
+     "cat": 2
+    },
+    {
+     "id": "balastya",
+     "name": "Balástya",
+     "lat": 46.41323,
+     "lon": 20.001477,
+     "cat": 2
+    },
+    {
+     "id": "vilmaszallas",
+     "name": "Vilmaszállás",
+     "lat": 46.366651,
+     "lon": 20.030815,
+     "cat": 1
+    },
+    {
+     "id": "kiskundorozsma",
+     "name": "Kiskundorozsma",
+     "lat": 46.271583,
+     "lon": 20.090913,
+     "cat": 2
+    },
+    {
+     "id": "szeged",
+     "name": "Szeged",
+     "lat": 46.239581,
+     "lon": 20.143665,
+     "cat": 3
+    }
+   ]
+  },
+  {
+   "id": "budapest-siofok",
+   "name": "Budapest-Kelenföld – Székesfehérvár – Siófok",
+   "country": "HU",
+   "electrification": "25 kV 50 Hz",
+   "minPlatform": 320,
+   "countries": [
+    "HU"
+   ],
+   "km": 115,
+   "stations": 18,
+   "tunnels": 0,
+   "bridges": 2,
+   "minElev": 97,
+   "maxElev": 150,
+   "from": "Budapest-Kelenföld",
+   "to": "Siófok",
+   "narrow": false,
+   "protection": "EVM / ETCS",
+   "sizeKB": 1511,
+   "tutorial": null,
+   "defaultTrain": "mav_flirt",
+   "start": [
+    {
+     "id": "budapest-kelenfold",
+     "name": "Budapest-Kelenföld",
+     "lat": 47.464227,
+     "lon": 19.021012,
+     "cat": 3
+    },
+    {
+     "id": "budafok",
+     "name": "Budafok",
+     "lat": 47.426022,
+     "lon": 19.04149,
+     "cat": 1
+    },
+    {
+     "id": "kastelypark",
+     "name": "Kastélypark",
+     "lat": 47.391131,
+     "lon": 18.990982,
+     "cat": 1
+    },
+    {
+     "id": "erd-also",
+     "name": "Érd alsó",
+     "lat": 47.380086,
+     "lon": 18.924822,
+     "cat": 1
+    },
+    {
+     "id": "tarnok",
+     "name": "Tárnok",
+     "lat": 47.365326,
+     "lon": 18.873536,
+     "cat": 2
+    },
+    {
+     "id": "martonvasar",
+     "name": "Martonvásár",
+     "lat": 47.320439,
+     "lon": 18.780945,
+     "cat": 2
+    },
+    {
+     "id": "pettend",
+     "name": "Pettend",
+     "lat": 47.263019,
+     "lon": 18.71345,
+     "cat": 1
+    },
+    {
+     "id": "velence",
+     "name": "Velence",
+     "lat": 47.226329,
+     "lon": 18.662668,
+     "cat": 1
+    },
+    {
+     "id": "gardony",
+     "name": "Gárdony",
+     "lat": 47.206129,
+     "lon": 18.624653,
+     "cat": 2
+    },
+    {
+     "id": "dinnyes",
+     "name": "Dinnyés",
+     "lat": 47.180811,
+     "lon": 18.563632,
+     "cat": 1
+    },
+    {
+     "id": "szekesfehervar",
+     "name": "Székesfehérvár",
+     "lat": 47.183191,
+     "lon": 18.424746,
+     "cat": 3
+    },
+    {
+     "id": "maroshegy",
+     "name": "Maroshegy",
+     "lat": 47.160229,
+     "lon": 18.406406,
+     "cat": 1
+    },
+    {
+     "id": "szabadbattyan",
+     "name": "Szabadbattyán",
+     "lat": 47.105385,
+     "lon": 18.388228,
+     "cat": 2
+    },
+    {
+     "id": "kiscseripuszta",
+     "name": "Kiscséripuszta",
+     "lat": 47.048015,
+     "lon": 18.354938,
+     "cat": 2
+    },
+    {
+     "id": "lepseny",
+     "name": "Lepsény",
+     "lat": 46.987226,
+     "lon": 18.247605,
+     "cat": 2
+    },
+    {
+     "id": "balatonaliga",
+     "name": "Balatonaliga",
+     "lat": 46.984298,
+     "lon": 18.170704,
+     "cat": 2
+    },
+    {
+     "id": "szabadisosto",
+     "name": "Szabadisóstó",
+     "lat": 46.934885,
+     "lon": 18.120193,
+     "cat": 2
+    },
+    {
+     "id": "siofok",
+     "name": "Siófok",
+     "lat": 46.908096,
+     "lon": 18.053717,
+     "cat": 3
+    }
+   ]
+  },
+  {
+   "id": "madrid-cordoba",
+   "name": "Madrid Puerta de Atocha – Ciudad Real – Puertollano – Córdoba",
+   "country": "ES",
+   "electrification": "25 kV 50 Hz",
+   "minPlatform": 320,
+   "countries": [
+    "ES"
+   ],
+   "km": 339,
+   "stations": 6,
+   "tunnels": 18,
+   "bridges": 18,
+   "minElev": 110,
+   "maxElev": 810,
+   "from": "Madrid-Puerta de Atocha-Almudena Grandes",
+   "to": "Córdoba Julio Anguita",
+   "narrow": false,
+   "protection": "LZB / ETCS / ASFA",
+   "sizeKB": 4442,
+   "tutorial": null,
+   "defaultTrain": "renfe_s103",
+   "start": [
+    {
+     "id": "madrid-puerta-de-atocha-almudena-grandes",
+     "name": "Madrid-Puerta de Atocha-Almudena Grandes",
+     "lat": 40.405857,
+     "lon": -3.689828,
+     "cat": 3
+    },
+    {
+     "id": "ciudad-real",
+     "name": "Ciudad Real",
+     "lat": 38.98495,
+     "lon": -3.913017,
+     "cat": 3
+    },
+    {
+     "id": "puertollano",
+     "name": "Puertollano",
+     "lat": 38.691155,
+     "lon": -4.11145,
+     "cat": 3
+    },
+    {
+     "id": "brazatortas-veredas",
+     "name": "Brazatortas - Veredas",
+     "lat": 38.668925,
+     "lon": -4.316679,
+     "cat": 2
+    },
+    {
+     "id": "villanueva-de-cordoba-los-pedroches",
+     "name": "Villanueva de Córdoba-Los Pedroches",
+     "lat": 38.255221,
+     "lon": -4.571443,
+     "cat": 2
+    },
+    {
+     "id": "cordoba-julio-anguita",
+     "name": "Córdoba Julio Anguita",
+     "lat": 37.88834,
+     "lon": -4.789319,
+     "cat": 3
+    }
+   ]
+  },
+  {
+   "id": "zaragoza-tarragona",
+   "name": "Zaragoza-Delicias – Lleida-Pirineus – Camp de Tarragona",
+   "country": "ES",
+   "electrification": "25 kV 50 Hz",
+   "minPlatform": 320,
+   "countries": [
+    "ES"
+   ],
+   "km": 221.9,
+   "stations": 4,
+   "tunnels": 8,
+   "bridges": 21,
+   "minElev": 83,
+   "maxElev": 576,
+   "from": "Zaragoza-Delicias",
+   "to": "Camp de Tarragona",
+   "narrow": false,
+   "protection": "LZB / ETCS / ASFA",
+   "sizeKB": 2786,
+   "tutorial": null,
+   "defaultTrain": "renfe_s103",
+   "start": [
+    {
+     "id": "zaragoza-delicias",
+     "name": "Zaragoza-Delicias",
+     "lat": 41.658557,
+     "lon": -0.911474,
+     "cat": 3
+    },
+    {
+     "id": "zaragoza-miraflores",
+     "name": "Zaragoza-Miraflores",
+     "lat": 41.633079,
+     "lon": -0.868502,
+     "cat": 2
+    },
+    {
+     "id": "lleida-pirineus",
+     "name": "Lleida-Pirineus",
+     "lat": 41.62076,
+     "lon": 0.633145,
+     "cat": 3
+    },
+    {
+     "id": "camp-de-tarragona",
+     "name": "Camp de Tarragona",
+     "lat": 41.191466,
+     "lon": 1.273299,
+     "cat": 3
+    }
+   ]
   }
  ]
 }

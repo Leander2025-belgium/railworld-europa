@@ -1,0 +1,157 @@
+{
+ "routeId": "stockholm-hallsberg",
+ "note": "Gegenereerde dienstregeling naar het patroon van het werkelijke aanbod (geen officiële dienstregeling).",
+ "lines": [
+  {
+   "id": "IC",
+   "product": "IC",
+   "label": "IC",
+   "trains": [
+    "sj_x2000"
+   ],
+   "every": 60,
+   "dwell": 60,
+   "freight": false,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "05:40",
+     "last": "22:10",
+     "stops": [
+      "stockholm-central",
+      "arstaberg",
+      "stuvsta",
+      "flemingsberg",
+      "sodertalje-syd",
+      "jarna",
+      "molnbo",
+      "gnesta",
+      "flen",
+      "katrineholm-c",
+      "vingaker",
+      "hallsberg"
+     ],
+     "origin": "Stockholm Central",
+     "dest": "Hallsberg",
+     "num": 14101
+    },
+    {
+     "dir": -1,
+     "first": "05:40",
+     "last": "22:10",
+     "stops": [
+      "hallsberg",
+      "vingaker",
+      "katrineholm-c",
+      "flen",
+      "gnesta",
+      "molnbo",
+      "jarna",
+      "sodertalje-syd",
+      "flemingsberg",
+      "stuvsta",
+      "arstaberg",
+      "stockholm-central"
+     ],
+     "origin": "Hallsberg",
+     "dest": "Stockholm Central",
+     "num": 14102
+    }
+   ]
+  },
+  {
+   "id": "R",
+   "product": "R",
+   "label": "Regionaltåg",
+   "trains": [
+    "sj_x55"
+   ],
+   "every": 60,
+   "dwell": 40,
+   "freight": false,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "05:20",
+     "last": "22:20",
+     "stops": [
+      "stockholm-central",
+      "arstaberg",
+      "stuvsta",
+      "flemingsberg",
+      "sodertalje-syd",
+      "jarna",
+      "molnbo",
+      "gnesta",
+      "flen",
+      "katrineholm-c",
+      "vingaker",
+      "hallsberg"
+     ],
+     "origin": "Stockholm Central",
+     "dest": "Hallsberg",
+     "num": 14151
+    },
+    {
+     "dir": -1,
+     "first": "05:20",
+     "last": "22:20",
+     "stops": [
+      "hallsberg",
+      "vingaker",
+      "katrineholm-c",
+      "flen",
+      "gnesta",
+      "molnbo",
+      "jarna",
+      "sodertalje-syd",
+      "flemingsberg",
+      "stuvsta",
+      "arstaberg",
+      "stockholm-central"
+     ],
+     "origin": "Hallsberg",
+     "dest": "Stockholm Central",
+     "num": 14152
+    }
+   ]
+  },
+  {
+   "id": "GZ",
+   "product": "GZ",
+   "label": "Goederentrein",
+   "trains": [
+    "br193"
+   ],
+   "every": 120,
+   "dwell": 60,
+   "freight": true,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "05:10",
+     "last": "21:10",
+     "stops": [
+      "stockholm-central",
+      "hallsberg"
+     ],
+     "origin": "Stockholm Central",
+     "dest": "Hallsberg",
+     "num": 14181
+    },
+    {
+     "dir": -1,
+     "first": "05:10",
+     "last": "21:10",
+     "stops": [
+      "hallsberg",
+      "stockholm-central"
+     ],
+     "origin": "Hallsberg",
+     "dest": "Stockholm Central",
+     "num": 14182
+    }
+   ]
+  }
+ ]
+}

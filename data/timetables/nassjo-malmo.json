@@ -1,0 +1,205 @@
+{
+ "routeId": "nassjo-malmo",
+ "note": "Gegenereerde dienstregeling naar het patroon van het werkelijke aanbod (geen officiële dienstregeling).",
+ "lines": [
+  {
+   "id": "IC",
+   "product": "IC",
+   "label": "IC",
+   "trains": [
+    "sj_x2000"
+   ],
+   "every": 60,
+   "dwell": 60,
+   "freight": false,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "05:40",
+     "last": "22:10",
+     "stops": [
+      "nassjo-c",
+      "bodafors",
+      "savsjo",
+      "stockaryd",
+      "lammhult",
+      "moheda",
+      "alvesta",
+      "vislanda",
+      "dio",
+      "almhult",
+      "osby",
+      "hastveda",
+      "hassleholm-c",
+      "sosdala",
+      "tjornarp",
+      "hoor",
+      "stehag",
+      "eslov",
+      "ortofta",
+      "lund-centralstation",
+      "hjarup",
+      "burlov",
+      "malmo-central"
+     ],
+     "origin": "Nässjö C",
+     "dest": "Malmö central",
+     "num": 14401
+    },
+    {
+     "dir": -1,
+     "first": "05:40",
+     "last": "22:10",
+     "stops": [
+      "malmo-central",
+      "burlov",
+      "hjarup",
+      "lund-centralstation",
+      "ortofta",
+      "eslov",
+      "stehag",
+      "hoor",
+      "tjornarp",
+      "sosdala",
+      "hassleholm-c",
+      "hastveda",
+      "osby",
+      "almhult",
+      "dio",
+      "vislanda",
+      "alvesta",
+      "moheda",
+      "lammhult",
+      "stockaryd",
+      "savsjo",
+      "bodafors",
+      "nassjo-c"
+     ],
+     "origin": "Malmö central",
+     "dest": "Nässjö C",
+     "num": 14402
+    }
+   ]
+  },
+  {
+   "id": "R",
+   "product": "R",
+   "label": "Regionaltåg",
+   "trains": [
+    "sj_x55"
+   ],
+   "every": 60,
+   "dwell": 40,
+   "freight": false,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "05:20",
+     "last": "22:20",
+     "stops": [
+      "nassjo-c",
+      "bodafors",
+      "savsjo",
+      "stockaryd",
+      "lammhult",
+      "moheda",
+      "alvesta",
+      "vislanda",
+      "dio",
+      "almhult",
+      "killeberg",
+      "osby",
+      "hastveda",
+      "ballingslov",
+      "hassleholm-c",
+      "sosdala",
+      "tjornarp",
+      "hoor",
+      "stehag",
+      "eslov",
+      "ortofta",
+      "lund-centralstation",
+      "hjarup",
+      "burlov",
+      "malmo-central"
+     ],
+     "origin": "Nässjö C",
+     "dest": "Malmö central",
+     "num": 14451
+    },
+    {
+     "dir": -1,
+     "first": "05:20",
+     "last": "22:20",
+     "stops": [
+      "malmo-central",
+      "burlov",
+      "hjarup",
+      "lund-centralstation",
+      "ortofta",
+      "eslov",
+      "stehag",
+      "hoor",
+      "tjornarp",
+      "sosdala",
+      "hassleholm-c",
+      "ballingslov",
+      "hastveda",
+      "osby",
+      "killeberg",
+      "almhult",
+      "dio",
+      "vislanda",
+      "alvesta",
+      "moheda",
+      "lammhult",
+      "stockaryd",
+      "savsjo",
+      "bodafors",
+      "nassjo-c"
+     ],
+     "origin": "Malmö central",
+     "dest": "Nässjö C",
+     "num": 14452
+    }
+   ]
+  },
+  {
+   "id": "GZ",
+   "product": "GZ",
+   "label": "Goederentrein",
+   "trains": [
+    "br193"
+   ],
+   "every": 120,
+   "dwell": 60,
+   "freight": true,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "05:10",
+     "last": "21:10",
+     "stops": [
+      "nassjo-c",
+      "malmo-central"
+     ],
+     "origin": "Nässjö C",
+     "dest": "Malmö central",
+     "num": 14481
+    },
+    {
+     "dir": -1,
+     "first": "05:10",
+     "last": "21:10",
+     "stops": [
+      "malmo-central",
+      "nassjo-c"
+     ],
+     "origin": "Malmö central",
+     "dest": "Nässjö C",
+     "num": 14482
+    }
+   ]
+  }
+ ]
+}

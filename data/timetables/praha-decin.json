@@ -1,0 +1,183 @@
+{
+ "routeId": "praha-decin",
+ "note": "Gegenereerde dienstregeling naar het patroon van het werkelijke aanbod (geen officiële dienstregeling).",
+ "lines": [
+  {
+   "id": "IC",
+   "product": "IC",
+   "label": "EC",
+   "trains": [
+    "cd_railjet"
+   ],
+   "every": 60,
+   "dwell": 60,
+   "freight": false,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "05:40",
+     "last": "22:10",
+     "stops": [
+      "praha-hlavni-nadrazi",
+      "praha-holesovice",
+      "roztoky-u-prahy",
+      "kralupy-nad-vltavou",
+      "dolni-berkovice",
+      "hnevice",
+      "hrobce",
+      "usti-nad-labem-hlavni-nadrazi",
+      "decin-hlavni-nadrazi"
+     ],
+     "origin": "Praha hlavní nádraží",
+     "dest": "Děčín hlavní nádraží",
+     "num": 16401
+    },
+    {
+     "dir": -1,
+     "first": "05:40",
+     "last": "22:10",
+     "stops": [
+      "decin-hlavni-nadrazi",
+      "usti-nad-labem-hlavni-nadrazi",
+      "hrobce",
+      "hnevice",
+      "dolni-berkovice",
+      "kralupy-nad-vltavou",
+      "roztoky-u-prahy",
+      "praha-holesovice",
+      "praha-hlavni-nadrazi"
+     ],
+     "origin": "Děčín hlavní nádraží",
+     "dest": "Praha hlavní nádraží",
+     "num": 16402
+    }
+   ]
+  },
+  {
+   "id": "R",
+   "product": "R",
+   "label": "Rychlík",
+   "trains": [
+    "cd_regiopanter"
+   ],
+   "every": 60,
+   "dwell": 40,
+   "freight": false,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "05:20",
+     "last": "22:20",
+     "stops": [
+      "praha-hlavni-nadrazi",
+      "praha-holesovice",
+      "praha-podbaba",
+      "roztoky-u-prahy",
+      "roztoky-zalov",
+      "libcice-nad-vltavou-letky",
+      "kralupy-nad-vltavou",
+      "nelahozeves-zamek",
+      "nove-ouholice",
+      "mlcechvosty",
+      "dolni-berkovice",
+      "horni-pocaply",
+      "hnevice",
+      "zaluzi",
+      "roudnice-nad-labem-bezdekov",
+      "hrobce",
+      "hrdly",
+      "lukavec",
+      "lovosice-mesto",
+      "litochovice-nad-labem",
+      "dolni-zalezly",
+      "usti-nad-labem-hlavni-nadrazi",
+      "nestemice",
+      "nestedice",
+      "povrly-roztoky",
+      "dobkovice",
+      "vilsnice",
+      "decin-hlavni-nadrazi"
+     ],
+     "origin": "Praha hlavní nádraží",
+     "dest": "Děčín hlavní nádraží",
+     "num": 16451
+    },
+    {
+     "dir": -1,
+     "first": "05:20",
+     "last": "22:20",
+     "stops": [
+      "decin-hlavni-nadrazi",
+      "vilsnice",
+      "dobkovice",
+      "povrly-roztoky",
+      "nestedice",
+      "nestemice",
+      "usti-nad-labem-hlavni-nadrazi",
+      "dolni-zalezly",
+      "litochovice-nad-labem",
+      "lovosice-mesto",
+      "lukavec",
+      "hrdly",
+      "hrobce",
+      "roudnice-nad-labem-bezdekov",
+      "zaluzi",
+      "hnevice",
+      "horni-pocaply",
+      "dolni-berkovice",
+      "mlcechvosty",
+      "nove-ouholice",
+      "nelahozeves-zamek",
+      "kralupy-nad-vltavou",
+      "libcice-nad-vltavou-letky",
+      "roztoky-zalov",
+      "roztoky-u-prahy",
+      "praha-podbaba",
+      "praha-holesovice",
+      "praha-hlavni-nadrazi"
+     ],
+     "origin": "Děčín hlavní nádraží",
+     "dest": "Praha hlavní nádraží",
+     "num": 16452
+    }
+   ]
+  },
+  {
+   "id": "GZ",
+   "product": "GZ",
+   "label": "Goederentrein",
+   "trains": [
+    "br193"
+   ],
+   "every": 120,
+   "dwell": 60,
+   "freight": true,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "05:10",
+     "last": "21:10",
+     "stops": [
+      "praha-hlavni-nadrazi",
+      "decin-hlavni-nadrazi"
+     ],
+     "origin": "Praha hlavní nádraží",
+     "dest": "Děčín hlavní nádraží",
+     "num": 16481
+    },
+    {
+     "dir": -1,
+     "first": "05:10",
+     "last": "21:10",
+     "stops": [
+      "decin-hlavni-nadrazi",
+      "praha-hlavni-nadrazi"
+     ],
+     "origin": "Děčín hlavní nádraží",
+     "dest": "Praha hlavní nádraží",
+     "num": 16482
+    }
+   ]
+  }
+ ]
+}

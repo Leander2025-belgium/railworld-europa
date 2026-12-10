@@ -1,0 +1,71 @@
+{
+ "routeId": "newcastle-edinburgh",
+ "note": "Gegenereerde dienstregeling naar het patroon van het werkelijke aanbod (geen officiële dienstregeling).",
+ "lines": [
+  {
+   "id": "IC",
+   "product": "IC",
+   "label": "IC",
+   "trains": [
+    "lner_azuma"
+   ],
+   "every": 60,
+   "dwell": 60,
+   "freight": false,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "05:40",
+     "last": "22:10",
+     "stops": [
+      "newcastle",
+      "cramlington",
+      "morpeth",
+      "pegswood",
+      "widdrington",
+      "acklington",
+      "alnmouth",
+      "chathill",
+      "berwick-upon-tweed",
+      "dunbar",
+      "east-linton",
+      "drem",
+      "longniddry",
+      "prestonpans",
+      "musselburgh",
+      "edinburgh-waverley"
+     ],
+     "origin": "Newcastle",
+     "dest": "Edinburgh Waverley",
+     "num": 11401
+    },
+    {
+     "dir": -1,
+     "first": "05:40",
+     "last": "22:10",
+     "stops": [
+      "edinburgh-waverley",
+      "musselburgh",
+      "prestonpans",
+      "longniddry",
+      "drem",
+      "east-linton",
+      "dunbar",
+      "berwick-upon-tweed",
+      "chathill",
+      "alnmouth",
+      "acklington",
+      "widdrington",
+      "pegswood",
+      "morpeth",
+      "cramlington",
+      "newcastle"
+     ],
+     "origin": "Edinburgh Waverley",
+     "dest": "Newcastle",
+     "num": 11402
+    }
+   ]
+  }
+ ]
+}

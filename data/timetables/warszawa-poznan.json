@@ -1,0 +1,231 @@
+{
+ "routeId": "warszawa-poznan",
+ "note": "Gegenereerde dienstregeling naar het patroon van het werkelijke aanbod (geen officiële dienstregeling).",
+ "lines": [
+  {
+   "id": "IC",
+   "product": "IC",
+   "label": "EIC",
+   "trains": [
+    "pkp_ed250"
+   ],
+   "every": 60,
+   "dwell": 60,
+   "freight": false,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "05:40",
+     "last": "22:10",
+     "stops": [
+      "warszawa-centralna",
+      "ozarow-mazowiecki",
+      "teresin-niepokalanow",
+      "sochaczew",
+      "bednary",
+      "owicz-g-owny",
+      "jackowice",
+      "zychlin",
+      "kutno",
+      "krzewie",
+      "k-odawa",
+      "bar-ogi",
+      "ko-o",
+      "kramsk",
+      "konin",
+      "strza-kowo",
+      "podstolice",
+      "kostrzyn-wielkopolski",
+      "swarzedz",
+      "poznan-wschod",
+      "poznan-g-owny"
+     ],
+     "origin": "Warszawa Centralna",
+     "dest": "Poznań Główny",
+     "num": 15301
+    },
+    {
+     "dir": -1,
+     "first": "05:40",
+     "last": "22:10",
+     "stops": [
+      "poznan-g-owny",
+      "poznan-wschod",
+      "swarzedz",
+      "kostrzyn-wielkopolski",
+      "podstolice",
+      "strza-kowo",
+      "konin",
+      "kramsk",
+      "ko-o",
+      "bar-ogi",
+      "k-odawa",
+      "krzewie",
+      "kutno",
+      "zychlin",
+      "jackowice",
+      "owicz-g-owny",
+      "bednary",
+      "sochaczew",
+      "teresin-niepokalanow",
+      "ozarow-mazowiecki",
+      "warszawa-centralna"
+     ],
+     "origin": "Poznań Główny",
+     "dest": "Warszawa Centralna",
+     "num": 15302
+    }
+   ]
+  },
+  {
+   "id": "R",
+   "product": "TLK",
+   "label": "TLK / IC",
+   "trains": [
+    "pkp_ed160"
+   ],
+   "every": 60,
+   "dwell": 40,
+   "freight": false,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "05:20",
+     "last": "22:20",
+     "stops": [
+      "warszawa-centralna",
+      "warszawa-w-ochy",
+      "warszawa-go-abki",
+      "ozarow-mazowiecki",
+      "b-onie-rokitno",
+      "witanow",
+      "teresin-niepokalanow",
+      "piasecznica",
+      "sochaczew",
+      "kornelin",
+      "keszyce",
+      "bednary",
+      "mys-akow",
+      "owicz-g-owny",
+      "niedzwiada-owicka",
+      "jackowice",
+      "zychlin",
+      "kutno",
+      "kutno-azory",
+      "krzewie",
+      "k-odawa",
+      "bar-ogi",
+      "ko-o",
+      "kramsk",
+      "konin",
+      "kawnice",
+      "cienin-koscielny",
+      "s-upca",
+      "strza-kowo",
+      "wolka",
+      "otoczna",
+      "gutowo-wielkopolskie",
+      "podstolice",
+      "nekla",
+      "kostrzyn-wielkopolski",
+      "paczkowo",
+      "swarzedz",
+      "poznan-antoninek",
+      "poznan-wschod",
+      "poznan-g-owny"
+     ],
+     "origin": "Warszawa Centralna",
+     "dest": "Poznań Główny",
+     "num": 15351
+    },
+    {
+     "dir": -1,
+     "first": "05:20",
+     "last": "22:20",
+     "stops": [
+      "poznan-g-owny",
+      "poznan-wschod",
+      "poznan-antoninek",
+      "swarzedz",
+      "paczkowo",
+      "kostrzyn-wielkopolski",
+      "nekla",
+      "podstolice",
+      "gutowo-wielkopolskie",
+      "otoczna",
+      "wolka",
+      "strza-kowo",
+      "s-upca",
+      "cienin-koscielny",
+      "kawnice",
+      "konin",
+      "kramsk",
+      "ko-o",
+      "bar-ogi",
+      "k-odawa",
+      "krzewie",
+      "kutno-azory",
+      "kutno",
+      "zychlin",
+      "jackowice",
+      "niedzwiada-owicka",
+      "owicz-g-owny",
+      "mys-akow",
+      "bednary",
+      "keszyce",
+      "kornelin",
+      "sochaczew",
+      "piasecznica",
+      "teresin-niepokalanow",
+      "witanow",
+      "b-onie-rokitno",
+      "ozarow-mazowiecki",
+      "warszawa-go-abki",
+      "warszawa-w-ochy",
+      "warszawa-centralna"
+     ],
+     "origin": "Poznań Główny",
+     "dest": "Warszawa Centralna",
+     "num": 15352
+    }
+   ]
+  },
+  {
+   "id": "GZ",
+   "product": "GZ",
+   "label": "Goederentrein",
+   "trains": [
+    "br193"
+   ],
+   "every": 120,
+   "dwell": 60,
+   "freight": true,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "05:10",
+     "last": "21:10",
+     "stops": [
+      "warszawa-centralna",
+      "poznan-g-owny"
+     ],
+     "origin": "Warszawa Centralna",
+     "dest": "Poznań Główny",
+     "num": 15381
+    },
+    {
+     "dir": -1,
+     "first": "05:10",
+     "last": "21:10",
+     "stops": [
+      "poznan-g-owny",
+      "warszawa-centralna"
+     ],
+     "origin": "Poznań Główny",
+     "dest": "Warszawa Centralna",
+     "num": 15382
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,96 @@
+{
+ "routeId": "preston-carlisle",
+ "note": "Gegenereerde dienstregeling naar het patroon van het werkelijke aanbod (geen officiële dienstregeling).",
+ "lines": [
+  {
+   "id": "IC",
+   "product": "IC",
+   "label": "IC",
+   "trains": [
+    "avanti_390"
+   ],
+   "every": 60,
+   "dwell": 60,
+   "freight": false,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "05:40",
+     "last": "22:10",
+     "stops": [
+      "preston",
+      "lancaster",
+      "carnforth",
+      "oxenholme-lake-district",
+      "penrith-north-lakes",
+      "carlisle"
+     ],
+     "origin": "Preston",
+     "dest": "Carlisle",
+     "num": 10501
+    },
+    {
+     "dir": -1,
+     "first": "05:40",
+     "last": "22:10",
+     "stops": [
+      "carlisle",
+      "penrith-north-lakes",
+      "oxenholme-lake-district",
+      "carnforth",
+      "lancaster",
+      "preston"
+     ],
+     "origin": "Carlisle",
+     "dest": "Preston",
+     "num": 10502
+    }
+   ]
+  },
+  {
+   "id": "R",
+   "product": "R",
+   "label": "Regional",
+   "trains": [
+    "gb_class350"
+   ],
+   "every": 60,
+   "dwell": 40,
+   "freight": false,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "05:20",
+     "last": "22:20",
+     "stops": [
+      "preston",
+      "lancaster",
+      "carnforth",
+      "oxenholme-lake-district",
+      "penrith-north-lakes",
+      "carlisle"
+     ],
+     "origin": "Preston",
+     "dest": "Carlisle",
+     "num": 10551
+    },
+    {
+     "dir": -1,
+     "first": "05:20",
+     "last": "22:20",
+     "stops": [
+      "carlisle",
+      "penrith-north-lakes",
+      "oxenholme-lake-district",
+      "carnforth",
+      "lancaster",
+      "preston"
+     ],
+     "origin": "Carlisle",
+     "dest": "Preston",
+     "num": 10552
+    }
+   ]
+  }
+ ]
+}

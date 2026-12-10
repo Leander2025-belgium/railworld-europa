@@ -1,0 +1,54 @@
+{
+ "poznan-wroclaw": {
+  "via": [
+   "Poznań Główny",
+   "Wrocław Główny"
+  ],
+  "majors": [
+   "Poznań Główny",
+   "Leszno",
+   "Rawicz",
+   "Wrocław Główny"
+  ]
+ },
+ "ceska-trebova-ostrava": {
+  "via": [
+   "Česká Třebová",
+   "Olomouc hlavní nádraží",
+   "Bohumín"
+  ],
+  "majors": [
+   "Česká Třebová",
+   "Zábřeh na Moravě",
+   "Olomouc hlavní nádraží",
+   "Přerov",
+   "Hranice na Moravě",
+   "Ostrava-Svinov",
+   "Bohumín"
+  ]
+ },
+ "madrid-zaragoza": {
+  "via": [
+   "Madrid-Puerta de Atocha-Almudena Grandes",
+   "Zaragoza-Delicias"
+  ],
+  "majors": [
+   "Madrid-Puerta de Atocha-Almudena Grandes",
+   "Guadalajara - Yebes",
+   "Calatayud",
+   "Zaragoza-Delicias"
+  ]
+ },
+ "budapest-miskolc": {
+  "via": [
+   "Budapest-Keleti",
+   "Miskolc-Tiszai"
+  ],
+  "majors": [
+   "Budapest-Keleti",
+   "Hatvan",
+   "Füzesabony",
+   "Miskolc-Tiszai"
+  ]
+ }
+}

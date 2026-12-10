@@ -1,0 +1,159 @@
+{
+ "routeId": "ceska-trebova-brno",
+ "note": "Gegenereerde dienstregeling naar het patroon van het werkelijke aanbod (geen officiële dienstregeling).",
+ "lines": [
+  {
+   "id": "IC",
+   "product": "IC",
+   "label": "railjet",
+   "trains": [
+    "cd_railjet"
+   ],
+   "every": 60,
+   "dwell": 60,
+   "freight": false,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "05:40",
+     "last": "22:10",
+     "stops": [
+      "ceska-trebova",
+      "opatov",
+      "svitavy",
+      "letovice",
+      "skalice-nad-svitavou",
+      "rajec-jestrebi",
+      "blansko",
+      "brno-hlavni-nadrazi"
+     ],
+     "origin": "Česká Třebová",
+     "dest": "Brno hlavní nádraží",
+     "num": 16201
+    },
+    {
+     "dir": -1,
+     "first": "05:40",
+     "last": "22:10",
+     "stops": [
+      "brno-hlavni-nadrazi",
+      "blansko",
+      "rajec-jestrebi",
+      "skalice-nad-svitavou",
+      "letovice",
+      "svitavy",
+      "opatov",
+      "ceska-trebova"
+     ],
+     "origin": "Brno hlavní nádraží",
+     "dest": "Česká Třebová",
+     "num": 16202
+    }
+   ]
+  },
+  {
+   "id": "R",
+   "product": "R",
+   "label": "Rychlík",
+   "trains": [
+    "cd_regiopanter"
+   ],
+   "every": 60,
+   "dwell": 40,
+   "freight": false,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "05:20",
+     "last": "22:20",
+     "stops": [
+      "ceska-trebova",
+      "semanin",
+      "opatov",
+      "svitavy",
+      "hradec-nad-svitavou",
+      "brezova-nad-svitavou-dlouha",
+      "moravska-chrastova",
+      "letovice",
+      "zbonek",
+      "skalice-nad-svitavou",
+      "doubravice-nad-svitavou",
+      "rajec-jestrebi",
+      "blansko",
+      "adamov-zastavka",
+      "babice-nad-svitavou",
+      "bilovice-nad-svitavou",
+      "brno-hlavni-nadrazi"
+     ],
+     "origin": "Česká Třebová",
+     "dest": "Brno hlavní nádraží",
+     "num": 16251
+    },
+    {
+     "dir": -1,
+     "first": "05:20",
+     "last": "22:20",
+     "stops": [
+      "brno-hlavni-nadrazi",
+      "bilovice-nad-svitavou",
+      "babice-nad-svitavou",
+      "adamov-zastavka",
+      "blansko",
+      "rajec-jestrebi",
+      "doubravice-nad-svitavou",
+      "skalice-nad-svitavou",
+      "zbonek",
+      "letovice",
+      "moravska-chrastova",
+      "brezova-nad-svitavou-dlouha",
+      "hradec-nad-svitavou",
+      "svitavy",
+      "opatov",
+      "semanin",
+      "ceska-trebova"
+     ],
+     "origin": "Brno hlavní nádraží",
+     "dest": "Česká Třebová",
+     "num": 16252
+    }
+   ]
+  },
+  {
+   "id": "GZ",
+   "product": "GZ",
+   "label": "Goederentrein",
+   "trains": [
+    "br193"
+   ],
+   "every": 120,
+   "dwell": 60,
+   "freight": true,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "05:10",
+     "last": "21:10",
+     "stops": [
+      "ceska-trebova",
+      "brno-hlavni-nadrazi"
+     ],
+     "origin": "Česká Třebová",
+     "dest": "Brno hlavní nádraží",
+     "num": 16281
+    },
+    {
+     "dir": -1,
+     "first": "05:10",
+     "last": "21:10",
+     "stops": [
+      "brno-hlavni-nadrazi",
+      "ceska-trebova"
+     ],
+     "origin": "Brno hlavní nádraží",
+     "dest": "Česká Třebová",
+     "num": 16282
+    }
+   ]
+  }
+ ]
+}

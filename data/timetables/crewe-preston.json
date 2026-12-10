@@ -1,0 +1,108 @@
+{
+ "routeId": "crewe-preston",
+ "note": "Gegenereerde dienstregeling naar het patroon van het werkelijke aanbod (geen officiële dienstregeling).",
+ "lines": [
+  {
+   "id": "IC",
+   "product": "IC",
+   "label": "IC",
+   "trains": [
+    "avanti_390"
+   ],
+   "every": 60,
+   "dwell": 60,
+   "freight": false,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "05:40",
+     "last": "22:10",
+     "stops": [
+      "crewe",
+      "winsford",
+      "hartford",
+      "acton-bridge",
+      "warrington-bank-quay",
+      "wigan-north-western",
+      "euxton-balshaw-lane",
+      "leyland",
+      "preston"
+     ],
+     "origin": "Crewe",
+     "dest": "Preston",
+     "num": 10401
+    },
+    {
+     "dir": -1,
+     "first": "05:40",
+     "last": "22:10",
+     "stops": [
+      "preston",
+      "leyland",
+      "euxton-balshaw-lane",
+      "wigan-north-western",
+      "warrington-bank-quay",
+      "acton-bridge",
+      "hartford",
+      "winsford",
+      "crewe"
+     ],
+     "origin": "Preston",
+     "dest": "Crewe",
+     "num": 10402
+    }
+   ]
+  },
+  {
+   "id": "R",
+   "product": "R",
+   "label": "Regional",
+   "trains": [
+    "gb_class350"
+   ],
+   "every": 60,
+   "dwell": 40,
+   "freight": false,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "05:20",
+     "last": "22:20",
+     "stops": [
+      "crewe",
+      "winsford",
+      "hartford",
+      "acton-bridge",
+      "warrington-bank-quay",
+      "wigan-north-western",
+      "euxton-balshaw-lane",
+      "leyland",
+      "preston"
+     ],
+     "origin": "Crewe",
+     "dest": "Preston",
+     "num": 10451
+    },
+    {
+     "dir": -1,
+     "first": "05:20",
+     "last": "22:20",
+     "stops": [
+      "preston",
+      "leyland",
+      "euxton-balshaw-lane",
+      "wigan-north-western",
+      "warrington-bank-quay",
+      "acton-bridge",
+      "hartford",
+      "winsford",
+      "crewe"
+     ],
+     "origin": "Preston",
+     "dest": "Crewe",
+     "num": 10452
+    }
+   ]
+  }
+ ]
+}

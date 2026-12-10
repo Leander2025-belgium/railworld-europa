@@ -1,0 +1,128 @@
+{
+ "routeId": "wien-budapest",
+ "note": "Gegenereerde dienstregeling naar het patroon van het werkelijke aanbod (geen officiële dienstregeling).",
+ "lines": [
+  {
+   "id": "IC",
+   "product": "IC",
+   "label": "railjet",
+   "trains": [
+    "obb_railjet"
+   ],
+   "every": 60,
+   "dwell": 60,
+   "freight": false,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "05:40",
+     "last": "22:10",
+     "stops": [
+      "wien-hauptbahnhof",
+      "himberg",
+      "gramatneusiedl",
+      "gotzendorf-an-der-leitha",
+      "bruck-an-der-leitha",
+      "zurndorf",
+      "nickelsdorf",
+      "hegyeshalom",
+      "mosonmagyarovar",
+      "kimle-karolyhaza",
+      "lebeny-mosonszentmiklos",
+      "otteveny",
+      "gyor",
+      "gyorszentivan",
+      "nagyszentjanos",
+      "acs",
+      "komarom",
+      "almasfuzito",
+      "tata",
+      "tatabanya",
+      "szarliget",
+      "bicske",
+      "herceghalom",
+      "biatorbagy",
+      "budaors",
+      "budapest-kelenfold"
+     ],
+     "origin": "Wien Hauptbahnhof",
+     "dest": "Budapest-Kelenföld",
+     "num": 17101
+    },
+    {
+     "dir": -1,
+     "first": "05:40",
+     "last": "22:10",
+     "stops": [
+      "budapest-kelenfold",
+      "budaors",
+      "biatorbagy",
+      "herceghalom",
+      "bicske",
+      "szarliget",
+      "tatabanya",
+      "tata",
+      "almasfuzito",
+      "komarom",
+      "acs",
+      "nagyszentjanos",
+      "gyorszentivan",
+      "gyor",
+      "otteveny",
+      "lebeny-mosonszentmiklos",
+      "kimle-karolyhaza",
+      "mosonmagyarovar",
+      "hegyeshalom",
+      "nickelsdorf",
+      "zurndorf",
+      "bruck-an-der-leitha",
+      "gotzendorf-an-der-leitha",
+      "gramatneusiedl",
+      "himberg",
+      "wien-hauptbahnhof"
+     ],
+     "origin": "Budapest-Kelenföld",
+     "dest": "Wien Hauptbahnhof",
+     "num": 17102
+    }
+   ]
+  },
+  {
+   "id": "GZ",
+   "product": "GZ",
+   "label": "Goederentrein",
+   "trains": [
+    "br193"
+   ],
+   "every": 120,
+   "dwell": 60,
+   "freight": true,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "05:10",
+     "last": "21:10",
+     "stops": [
+      "wien-hauptbahnhof",
+      "budapest-kelenfold"
+     ],
+     "origin": "Wien Hauptbahnhof",
+     "dest": "Budapest-Kelenföld",
+     "num": 17181
+    },
+    {
+     "dir": -1,
+     "first": "05:10",
+     "last": "21:10",
+     "stops": [
+      "budapest-kelenfold",
+      "wien-hauptbahnhof"
+     ],
+     "origin": "Budapest-Kelenföld",
+     "dest": "Wien Hauptbahnhof",
+     "num": 17182
+    }
+   ]
+  }
+ ]
+}

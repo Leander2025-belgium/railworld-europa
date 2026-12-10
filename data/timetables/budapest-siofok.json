@@ -1,0 +1,167 @@
+{
+ "routeId": "budapest-siofok",
+ "note": "Gegenereerde dienstregeling naar het patroon van het werkelijke aanbod (geen officiële dienstregeling).",
+ "lines": [
+  {
+   "id": "IC",
+   "product": "IC",
+   "label": "IC",
+   "trains": [
+    "mav_flirt"
+   ],
+   "every": 60,
+   "dwell": 60,
+   "freight": false,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "05:40",
+     "last": "22:10",
+     "stops": [
+      "budapest-kelenfold",
+      "tarnok",
+      "martonvasar",
+      "gardony",
+      "szekesfehervar",
+      "szabadbattyan",
+      "kiscseripuszta",
+      "lepseny",
+      "balatonaliga",
+      "szabadisosto",
+      "siofok"
+     ],
+     "origin": "Budapest-Kelenföld",
+     "dest": "Siófok",
+     "num": 17501
+    },
+    {
+     "dir": -1,
+     "first": "05:40",
+     "last": "22:10",
+     "stops": [
+      "siofok",
+      "szabadisosto",
+      "balatonaliga",
+      "lepseny",
+      "kiscseripuszta",
+      "szabadbattyan",
+      "szekesfehervar",
+      "gardony",
+      "martonvasar",
+      "tarnok",
+      "budapest-kelenfold"
+     ],
+     "origin": "Siófok",
+     "dest": "Budapest-Kelenföld",
+     "num": 17502
+    }
+   ]
+  },
+  {
+   "id": "R",
+   "product": "Z",
+   "label": "Zónázó",
+   "trains": [
+    "mav_flirt"
+   ],
+   "every": 60,
+   "dwell": 40,
+   "freight": false,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "05:20",
+     "last": "22:20",
+     "stops": [
+      "budapest-kelenfold",
+      "budafok",
+      "kastelypark",
+      "erd-also",
+      "tarnok",
+      "martonvasar",
+      "pettend",
+      "velence",
+      "gardony",
+      "dinnyes",
+      "szekesfehervar",
+      "maroshegy",
+      "szabadbattyan",
+      "kiscseripuszta",
+      "lepseny",
+      "balatonaliga",
+      "szabadisosto",
+      "siofok"
+     ],
+     "origin": "Budapest-Kelenföld",
+     "dest": "Siófok",
+     "num": 17551
+    },
+    {
+     "dir": -1,
+     "first": "05:20",
+     "last": "22:20",
+     "stops": [
+      "siofok",
+      "szabadisosto",
+      "balatonaliga",
+      "lepseny",
+      "kiscseripuszta",
+      "szabadbattyan",
+      "maroshegy",
+      "szekesfehervar",
+      "dinnyes",
+      "gardony",
+      "velence",
+      "pettend",
+      "martonvasar",
+      "tarnok",
+      "erd-also",
+      "kastelypark",
+      "budafok",
+      "budapest-kelenfold"
+     ],
+     "origin": "Siófok",
+     "dest": "Budapest-Kelenföld",
+     "num": 17552
+    }
+   ]
+  },
+  {
+   "id": "GZ",
+   "product": "GZ",
+   "label": "Goederentrein",
+   "trains": [
+    "br193"
+   ],
+   "every": 120,
+   "dwell": 60,
+   "freight": true,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "05:10",
+     "last": "21:10",
+     "stops": [
+      "budapest-kelenfold",
+      "siofok"
+     ],
+     "origin": "Budapest-Kelenföld",
+     "dest": "Siófok",
+     "num": 17581
+    },
+    {
+     "dir": -1,
+     "first": "05:10",
+     "last": "21:10",
+     "stops": [
+      "siofok",
+      "budapest-kelenfold"
+     ],
+     "origin": "Siófok",
+     "dest": "Budapest-Kelenföld",
+     "num": 17582
+    }
+   ]
+  }
+ ]
+}

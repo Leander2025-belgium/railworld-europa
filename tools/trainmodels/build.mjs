@@ -5,7 +5,11 @@ import fs from 'node:fs'; import path from 'node:path'; import crypto from 'node
 import { carDef, carLen } from '../../src/trains/builder.js';
 import { buildCar, wheelset, LOD, srgb } from './car.mjs'; import { DESIGNS as D6, MATS } from './designs.mjs'; import { DESIGNS7 } from './designs7.mjs';
 const lite = (D) => ({ ...D, fn: (...a) => ({ ...D.fn(...a), lite: true }) }); // 7.x: zelfde ontwerp, lichtere LOD-reeks
-const DESIGNS = { ...D6, ...DESIGNS7, eurostar: lite({ ...D6.ice3, also: [], name: 'Eurostar (e320-achtig, ICE 3-vorm)' }), ouigo: lite({ ...D6.tgv_duplex, alias: {}, codes: ['tgvpc', 'tgvdd'], name: 'Ouigo (TGV Duplex)' }) }; const ONLY = process.argv[2] ? new Set(process.argv[2].split(',')) : null;
+const DESIGNS = { ...D6, ...DESIGNS7, eurostar: lite({ ...D6.ice3, also: [], name: 'Eurostar (e320-achtig, ICE 3-vorm)' }), ouigo: lite({ ...D6.tgv_duplex, alias: {}, codes: ['tgvpc', 'tgvdd'], name: 'Ouigo (TGV Duplex)' })};
+// 9.0: varianten op bestaande vormfamilies (eigen livery + lengtes, GEEN unieke geometrie)
+const V90 = { lner_azuma: 'coradia', avanti_390: 'ice411', gb_class350: 'mireo', fs_etr1000: 'ice3', tn_pop: 'coradia', renfe_s103: 'ice3', renfe_s114: 'ice411', sj_x2000: 'ic101', sj_x55: 'coradia', pkp_ed250: 'ice411', pkp_ed160: 'flirt', cd_railjet: 'obb_railjet', cd_regiopanter: 'talent2', mav_flirt: 'flirt' };
+const CAT0 = JSON.parse(fs.readFileSync(new URL('../../data/trains.json', import.meta.url), 'utf8'));
+for (const [id, src] of Object.entries(V90)) { const S = D6[src] || DESIGNS7[src]; DESIGNS[id] = lite({ ...S, also: [], alias: {}, codes: S.codes.filter(c => CAT0.trains.find(t => t.id === id).formation.some(f => f.replace(/R$/, '') === c)), name: CAT0.trains.find(t => t.id === id)?.name + ' (variant op ' + src + '-vorm)', variantOf: src }); } const ONLY = process.argv[2] ? new Set(process.argv[2].split(',')) : null;
 import { writeGLB, tris, Model, box, rrect, patch, band } from './lib.mjs';
 import * as THREE from 'three';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..'); const CAT = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/trains.json'), 'utf8'));

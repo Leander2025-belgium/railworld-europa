@@ -1,0 +1,88 @@
+{
+ "routeId": "madrid-valladolid",
+ "note": "Gegenereerde dienstregeling naar het patroon van het werkelijke aanbod (geen officiële dienstregeling).",
+ "lines": [
+  {
+   "id": "IC",
+   "product": "IC",
+   "label": "AVE",
+   "trains": [
+    "renfe_s103"
+   ],
+   "every": 60,
+   "dwell": 90,
+   "freight": false,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "05:40",
+     "last": "22:10",
+     "stops": [
+      "madrid-chamartin-clara-campoamor",
+      "el-goloso",
+      "estacion-de-segovia-guiomar",
+      "valladolid-campo-grande"
+     ],
+     "origin": "Madrid-Chamartín-Clara Campoamor",
+     "dest": "Valladolid - Campo Grande",
+     "num": 13501
+    },
+    {
+     "dir": -1,
+     "first": "05:40",
+     "last": "22:10",
+     "stops": [
+      "valladolid-campo-grande",
+      "estacion-de-segovia-guiomar",
+      "el-goloso",
+      "madrid-chamartin-clara-campoamor"
+     ],
+     "origin": "Valladolid - Campo Grande",
+     "dest": "Madrid-Chamartín-Clara Campoamor",
+     "num": 13502
+    }
+   ]
+  },
+  {
+   "id": "R",
+   "product": "Avant",
+   "label": "Avant",
+   "trains": [
+    "renfe_s114"
+   ],
+   "every": 60,
+   "dwell": 40,
+   "freight": false,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "05:20",
+     "last": "22:20",
+     "stops": [
+      "madrid-chamartin-clara-campoamor",
+      "el-goloso",
+      "estacion-de-segovia-guiomar",
+      "valladolid-campo-grande"
+     ],
+     "origin": "Madrid-Chamartín-Clara Campoamor",
+     "dest": "Valladolid - Campo Grande",
+     "num": 13551
+    },
+    {
+     "dir": -1,
+     "first": "05:20",
+     "last": "22:20",
+     "stops": [
+      "valladolid-campo-grande",
+      "estacion-de-segovia-guiomar",
+      "el-goloso",
+      "madrid-chamartin-clara-campoamor"
+     ],
+     "origin": "Valladolid - Campo Grande",
+     "dest": "Madrid-Chamartín-Clara Campoamor",
+     "num": 13552
+    }
+   ]
+  }
+ ]
+}

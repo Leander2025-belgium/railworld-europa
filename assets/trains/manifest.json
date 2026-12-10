@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-08T09:00:25.698Z",
+ "generated": "2026-12-10T10:00:10.786Z",
  "license": "CC0-1.0",
  "note": "Eigen modellen, gegenereerd door tools/trainmodels (geen externe 3D-bronnen).",
  "models": [
@@ -1101,6 +1101,461 @@
     2556
    ],
    "lengthM": 18.7,
+   "alsoFor": []
+  },
+  {
+   "key": "lner_azuma:core",
+   "file": "lner_azuma/core.glb",
+   "bytes": 1244192,
+   "sha256": "c31b684a0cd8b0f8759db33536e7d9d48724dcc2325d8c88e8ad6affefb2fd9f",
+   "triangles": [
+    33064,
+    7756,
+    4828
+   ],
+   "lengthM": 26,
+   "alsoFor": []
+  },
+  {
+   "key": "lner_azuma:corm",
+   "file": "lner_azuma/corm.glb",
+   "bytes": 995856,
+   "sha256": "a1519f146421e4254e5e6360ffd91415bf81326b6d5f8d1f30b66b92b2e5fd9e",
+   "triangles": [
+    24520,
+    5048,
+    3248
+   ],
+   "lengthM": 26,
+   "alsoFor": []
+  },
+  {
+   "key": "avanti_390:icete",
+   "file": "avanti_390/icete.glb",
+   "bytes": 1205336,
+   "sha256": "0414cb2f69db1ff269d8b7116dca395234de29f57f9211ce32d092a2275d0b32",
+   "triangles": [
+    33060,
+    6456,
+    3816
+   ],
+   "lengthM": 25.1,
+   "alsoFor": []
+  },
+  {
+   "key": "avanti_390:icetm",
+   "file": "avanti_390/icetm.glb",
+   "bytes": 1009572,
+   "sha256": "27a0b6862a9305e96937b0030f57f449a583aa53e35951d096fb2867d22fbb93",
+   "triangles": [
+    24512,
+    4976,
+    3224
+   ],
+   "lengthM": 23.9,
+   "alsoFor": []
+  },
+  {
+   "key": "gb_class350:mire",
+   "file": "gb_class350/mire.glb",
+   "bytes": 1191100,
+   "sha256": "c0b27bae6baf5d3d85a0270ab4a8bea3b25528793c9afc6e00fb565773f638d7",
+   "triangles": [
+    30824,
+    6908,
+    4508
+   ],
+   "lengthM": 20.4,
+   "alsoFor": []
+  },
+  {
+   "key": "gb_class350:mirm",
+   "file": "gb_class350/mirm.glb",
+   "bytes": 933432,
+   "sha256": "9757b9f3caf323e2a6a437d865da89626993bc3117047883bac65b44755cfc3e",
+   "triangles": [
+    21960,
+    4232,
+    2864
+   ],
+   "lengthM": 20,
+   "alsoFor": []
+  },
+  {
+   "key": "fs_etr1000:ice3e",
+   "file": "fs_etr1000/ice3e.glb",
+   "bytes": 1085680,
+   "sha256": "1348125f7be4028c1bde7be29657823119d86fe7de6de602ce7499ee4a5045ad",
+   "triangles": [
+    30712,
+    5896,
+    3496
+   ],
+   "lengthM": 26.8,
+   "alsoFor": []
+  },
+  {
+   "key": "fs_etr1000:ice3m",
+   "file": "fs_etr1000/ice3m.glb",
+   "bytes": 1029152,
+   "sha256": "0f40fbaf5672d576e17ff3adbd33baf6ddcbb93c28f260528d06b57dbc39e3d9",
+   "triangles": [
+    24940,
+    4992,
+    3288
+   ],
+   "lengthM": 24.8,
+   "alsoFor": []
+  },
+  {
+   "key": "fs_etr1000:ice3b",
+   "file": "fs_etr1000/ice3b.glb",
+   "bytes": 971304,
+   "sha256": "fa904f1e3ad288ef4502bf265aa95dcad52feadae03049dd0d270d3b87792001",
+   "triangles": [
+    22828,
+    4200,
+    2784
+   ],
+   "lengthM": 24.8,
+   "alsoFor": []
+  },
+  {
+   "key": "tn_pop:core",
+   "file": "tn_pop/core.glb",
+   "bytes": 1175540,
+   "sha256": "5ecb24baf891e132e965d144141a0ee6fefb60df0c080918115479779f88ef36",
+   "triangles": [
+    30376,
+    6868,
+    4324
+   ],
+   "lengthM": 22.6,
+   "alsoFor": []
+  },
+  {
+   "key": "tn_pop:corm",
+   "file": "tn_pop/corm.glb",
+   "bytes": 938100,
+   "sha256": "84d7ba646e7234532d8b60b98d3f4ab702239d4a8bd681c5be3564fd30699a82",
+   "triangles": [
+    22152,
+    4328,
+    2864
+   ],
+   "lengthM": 20.4,
+   "alsoFor": []
+  },
+  {
+   "key": "renfe_s103:ice3e",
+   "file": "renfe_s103/ice3e.glb",
+   "bytes": 1072604,
+   "sha256": "1ead591476db8ad19b7299d76af61074ef13b5e610de41722145b9c2a8976fd3",
+   "triangles": [
+    30136,
+    5704,
+    3448
+   ],
+   "lengthM": 25.5,
+   "alsoFor": []
+  },
+  {
+   "key": "renfe_s103:ice3m",
+   "file": "renfe_s103/ice3m.glb",
+   "bytes": 1026032,
+   "sha256": "0c5a5208ffb30b981dfa8be6f28e9bb0185ca7fade4ebc65fd20679e930814f1",
+   "triangles": [
+    24748,
+    4992,
+    3288
+   ],
+   "lengthM": 24.2,
+   "alsoFor": []
+  },
+  {
+   "key": "renfe_s103:ice3b",
+   "file": "renfe_s103/ice3b.glb",
+   "bytes": 971260,
+   "sha256": "0c19bc9f5d822158e1ed1b9bdb6776e13965ee40a6761eb34b2a028e34e184a2",
+   "triangles": [
+    22828,
+    4200,
+    2784
+   ],
+   "lengthM": 24.2,
+   "alsoFor": []
+  },
+  {
+   "key": "renfe_s114:icete",
+   "file": "renfe_s114/icete.glb",
+   "bytes": 1232068,
+   "sha256": "31cb246fc7c79302e8621c86edf6cb0028508fb445368bcd2403775398f50f17",
+   "triangles": [
+    34148,
+    6816,
+    3984
+   ],
+   "lengthM": 28,
+   "alsoFor": []
+  },
+  {
+   "key": "renfe_s114:icetm",
+   "file": "renfe_s114/icetm.glb",
+   "bytes": 1017976,
+   "sha256": "686446a7c5cf6e765f109b59617101895fa6b842001ae2f849688e2ad36726bc",
+   "triangles": [
+    24896,
+    5072,
+    3272
+   ],
+   "lengthM": 25.5,
+   "alsoFor": []
+  },
+  {
+   "key": "sj_x55:core",
+   "file": "sj_x55/core.glb",
+   "bytes": 1252632,
+   "sha256": "1da3ba1a63ee139adfb20202d6ffd95f4bf33b3ea07657d4fbca60f3d6d3d10c",
+   "triangles": [
+    33448,
+    7852,
+    4876
+   ],
+   "lengthM": 27.6,
+   "alsoFor": []
+  },
+  {
+   "key": "sj_x55:corm",
+   "file": "sj_x55/corm.glb",
+   "bytes": 999032,
+   "sha256": "69b29b9b1a86ecd9c10853b94e32c9c3659397ce33afd98f3611677948659efa",
+   "triangles": [
+    24712,
+    5048,
+    3248
+   ],
+   "lengthM": 26.6,
+   "alsoFor": []
+  },
+  {
+   "key": "pkp_ed250:icete",
+   "file": "pkp_ed250/icete.glb",
+   "bytes": 1235276,
+   "sha256": "83ec63ba44750b6ed458eb11866b2d6d45f32c1312e917690bac62c94c016e2b",
+   "triangles": [
+    34340,
+    6816,
+    3984
+   ],
+   "lengthM": 28.2,
+   "alsoFor": []
+  },
+  {
+   "key": "pkp_ed250:icetm",
+   "file": "pkp_ed250/icetm.glb",
+   "bytes": 1040376,
+   "sha256": "431d3299bec6adbe1ce4e99e61ee2132c29808358aa972fade7e9f50692e9c5c",
+   "triangles": [
+    25792,
+    5336,
+    3440
+   ],
+   "lengthM": 26.2,
+   "alsoFor": []
+  },
+  {
+   "key": "pkp_ed160:flre",
+   "file": "pkp_ed160/flre.glb",
+   "bytes": 1302048,
+   "sha256": "495d07ae54cac934360a184059ea090860134307242f8ce033687a738a2939b9",
+   "triangles": [
+    35432,
+    8476,
+    5212
+   ],
+   "lengthM": 31.2,
+   "alsoFor": []
+  },
+  {
+   "key": "pkp_ed160:flrm",
+   "file": "pkp_ed160/flrm.glb",
+   "bytes": 945764,
+   "sha256": "bfaa670238b3690e272e0136804f4e92f384967d07a3249c8bad097f48bbcd16",
+   "triangles": [
+    23304,
+    4816,
+    3016
+   ],
+   "lengthM": 25,
+   "alsoFor": []
+  },
+  {
+   "key": "cd_railjet:taurus",
+   "file": "cd_railjet/taurus.glb",
+   "bytes": 1242120,
+   "sha256": "46c7c99034a0604352476aa42b4ce3ca00e045f0ebe1a0f5e13295b4161cc04b",
+   "triangles": [
+    32648,
+    7356,
+    4476
+   ],
+   "lengthM": 20.9,
+   "alsoFor": []
+  },
+  {
+   "key": "cd_railjet:ec_a",
+   "file": "cd_railjet/ec_a.glb",
+   "bytes": 999988,
+   "sha256": "ef25c5a023fc84e383c64fe60fce001a0fe4f6c028f03296e624919d093a7af4",
+   "triangles": [
+    24320,
+    4936,
+    3040
+   ],
+   "lengthM": 26.4,
+   "alsoFor": []
+  },
+  {
+   "key": "cd_railjet:ec_b",
+   "file": "cd_railjet/ec_b.glb",
+   "bytes": 999988,
+   "sha256": "6ca53bed598c74661ff11eb8b718e5080792a89d52ae9e93dfe82f298984cc2c",
+   "triangles": [
+    24320,
+    4936,
+    3040
+   ],
+   "lengthM": 26.4,
+   "alsoFor": []
+  },
+  {
+   "key": "cd_railjet:ec_bistro",
+   "file": "cd_railjet/ec_bistro.glb",
+   "bytes": 942108,
+   "sha256": "299643d7a7d892bad33ccaf6e3b599edf9f872bdb8989607836b67b4b3ee6a39",
+   "triangles": [
+    22208,
+    4144,
+    2536
+   ],
+   "lengthM": 26.4,
+   "alsoFor": []
+  },
+  {
+   "key": "cd_railjet:ic_ctrl",
+   "file": "cd_railjet/ic_ctrl.glb",
+   "bytes": 1288916,
+   "sha256": "9f39b538c583a56c5030a91f5b727445e5a9cb0f0f4c0d2bd0a53084bd0ea8ea",
+   "triangles": [
+    34356,
+    8112,
+    5136
+   ],
+   "lengthM": 26.8,
+   "alsoFor": []
+  },
+  {
+   "key": "cd_regiopanter:tl2e",
+   "file": "cd_regiopanter/tl2e.glb",
+   "bytes": 1214284,
+   "sha256": "34b7302daf5de99fb7042a083370074d4fac479513584836507653c48731aa94",
+   "triangles": [
+    34484,
+    7032,
+    4152
+   ],
+   "lengthM": 27.5,
+   "alsoFor": []
+  },
+  {
+   "key": "cd_regiopanter:tl2m",
+   "file": "cd_regiopanter/tl2m.glb",
+   "bytes": 991308,
+   "sha256": "b8440c36e97e9fd134bbc2258c151f1bc500f29cfdae8a990028976929296a7f",
+   "triangles": [
+    24328,
+    4952,
+    3248
+   ],
+   "lengthM": 24.3,
+   "alsoFor": []
+  },
+  {
+   "key": "mav_flirt:flre",
+   "file": "mav_flirt/flre.glb",
+   "bytes": 1167964,
+   "sha256": "e4a58594c713244167e964e1e1faaffc8dc192c824c178d20248c7cee6131cd8",
+   "triangles": [
+    29992,
+    6772,
+    4324
+   ],
+   "lengthM": 21.6,
+   "alsoFor": []
+  },
+  {
+   "key": "mav_flirt:flrm",
+   "file": "mav_flirt/flrm.glb",
+   "bytes": 834768,
+   "sha256": "a67d775aaa97f60242b392bd41fa44311f4934b14e6c625831b21a5eeefce233",
+   "triangles": [
+    18760,
+    3472,
+    2248
+   ],
+   "lengthM": 15.8,
+   "alsoFor": []
+  },
+  {
+   "key": "sj_x2000:br101",
+   "file": "sj_x2000/br101.glb",
+   "bytes": 1242208,
+   "sha256": "67f768b143c636d67a0037c3c6f29c422195390c18989c6c9f0a5583cb9eb3af",
+   "triangles": [
+    32260,
+    7272,
+    4488
+   ],
+   "lengthM": 17.4,
+   "alsoFor": []
+  },
+  {
+   "key": "sj_x2000:ic_a",
+   "file": "sj_x2000/ic_a.glb",
+   "bytes": 972980,
+   "sha256": "f3e840303bac354738b978b39bc047d88aa528d69608c92e40d735a21426dd73",
+   "triangles": [
+    23232,
+    4576,
+    2872
+   ],
+   "lengthM": 24.4,
+   "alsoFor": []
+  },
+  {
+   "key": "sj_x2000:ic_b",
+   "file": "sj_x2000/ic_b.glb",
+   "bytes": 972980,
+   "sha256": "cec57d6756cf5cef6a58b62b80049d88e5d878d2d7768430af1a097756876ad7",
+   "triangles": [
+    23232,
+    4576,
+    2872
+   ],
+   "lengthM": 24.4,
+   "alsoFor": []
+  },
+  {
+   "key": "sj_x2000:ic_ctrl",
+   "file": "sj_x2000/ic_ctrl.glb",
+   "bytes": 1288884,
+   "sha256": "fb019ea8300db032640135996263a747d0491a23bd583c282180976dcfd0b5c2",
+   "triangles": [
+    34356,
+    8112,
+    5136
+   ],
+   "lengthM": 26.8,
    "alsoFor": []
   }
  ]

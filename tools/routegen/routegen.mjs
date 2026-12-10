@@ -49,14 +49,14 @@ async function gen(spec, net, dem) {
   const tailRest = last.dir > 0 ? llDist(le.g[last.to], le.g[le.g.length - 1]) : llDist(le.g[last.to], le.g[0]);
   // 6.0: doorloop binnen een lange rand afknippen op RUN meter (anders telde een rand van 7 km volledig mee, bv. Gouvy -> grens LU)
   const clip = (g, i, step, m) => { let acc = 0; while (i + step >= 0 && i + step < g.length && acc < m) { acc += llDist(g[i], g[i + step]); i += step; } return { i, acc, end: i === 0 || i === g.length - 1 }; };
-  const ct = clip(le.g, last.to, last.dir > 0 ? 1 : -1, RUN); last.to = ct.i; const tail = ct.end && ct.acc < RUN ? walk(last.e, last.dir, RUN - tailRest) : { legs: [], acc: 0 }; legsAll.push(...tail.legs);
+  const ct = clip(le.g, last.to, last.dir > 0 ? 1 : -1, RUN); last.to = ct.i; const tail = ct.end && ct.acc < RUN && !spec.straightTail ? walk(last.e, last.dir, RUN - tailRest) : { legs: [], acc: 0 }; legsAll.push(...tail.legs);
   const first = legsAll[0]; const fe = net.edges[first.e];
   const headRest = first.dir > 0 ? llDist(fe.g[0], fe.g[first.from]) : llDist(fe.g[fe.g.length - 1], fe.g[first.from]);
   const ch = clip(fe.g, first.from, first.dir > 0 ? -1 : 1, RUN); if (process.env.RG_DEBUG) log("  kop:", first, fe.g.length, fe.len, ch, legsAll.length); first.from = ch.i; const head = spec.headTo || !(ch.end && ch.acc < RUN) ? { legs: [], acc: 0 } : walk(first.e, -first.dir, RUN - headRest); // headTo: kopstation ontbreekt in de graaf -> procedureel naar het echte stationspunt
   const headLegs = head.legs.reverse().map(L => ({ e: L.e, dir: -L.dir, from: L.to, to: L.from })); legsAll.unshift(...headLegs);
   const A = net.assemble(legsAll); let pts = A.pts, cum = A.cum;
   // verlengen indien doodlopend (kopstation): recht doorgetrokken, gemarkeerd als procedureel
-  const extend = (atEnd, meters) => { if (meters <= 50) return 0; const p = atEnd ? pts[pts.length - 1] : pts[0], q = atEnd ? pts[pts.length - 2] : pts[1]; const dx = p[0] - q[0], dy = p[1] - q[1], l = llDist(p, q) || 1; const n = Math.ceil(meters / 50), add = [];
+  const extend = (atEnd, meters) => { if (meters <= 50) return 0; const p = atEnd ? pts[pts.length - 1] : pts[0]; let q = atEnd ? pts[pts.length - 2] : pts[1]; /* 9.0: richting over >=40 m meten (bijna samenvallende eindpunten gaven een knik) */ for (let k = 1; k < 40 && k < pts.length && llDist(p, q) < 40; k++) q = atEnd ? pts[pts.length - 1 - k] : pts[k]; const dx = p[0] - q[0], dy = p[1] - q[1], l = llDist(p, q) || 1; const n = Math.ceil(meters / 50), add = [];
     for (let k = 1; k <= n; k++) add.push([p[0] + dx / l * 50 * k, p[1] + dy / l * 50 * k]); if (atEnd) pts = pts.concat(add); else pts = add.reverse().concat(pts); return n * 50; };
   const extendTo = (to, past) => { const p = pts[0], d = llDist(p, to), n = Math.ceil((d + past) / 50), dx = (to[0] - p[0]) / d, dy = (to[1] - p[1]) / d, add = []; for (let k = 1; k <= n; k++) add.push([p[0] + dx * 50 * k, p[1] + dy * 50 * k]); pts = add.reverse().concat(pts); return n * 50; };
   const extHead = spec.headTo ? extendTo(spec.headTo, spec.headPast ?? 250) : extend(false, RUN - headRest - head.acc), extTail = extend(true, RUN - tailRest - tail.acc);

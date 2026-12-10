@@ -1,0 +1,205 @@
+{
+ "routeId": "budapest-szeged",
+ "note": "Gegenereerde dienstregeling naar het patroon van het werkelijke aanbod (geen officiële dienstregeling).",
+ "lines": [
+  {
+   "id": "IC",
+   "product": "IC",
+   "label": "IC",
+   "trains": [
+    "mav_flirt"
+   ],
+   "every": 60,
+   "dwell": 60,
+   "freight": false,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "05:40",
+     "last": "22:10",
+     "stops": [
+      "budapest-nyugati",
+      "pestszentlorinc",
+      "vecses",
+      "ullo",
+      "monor",
+      "pilis",
+      "albertirsa",
+      "cegled",
+      "nyarsapat",
+      "nagykoros",
+      "katonatelep",
+      "kecskemet",
+      "varosfold",
+      "kiskunfelegyhaza",
+      "petofiszallas",
+      "csengele",
+      "kistelek",
+      "balastya",
+      "kiskundorozsma",
+      "szeged"
+     ],
+     "origin": "Budapest-Nyugati",
+     "dest": "Szeged",
+     "num": 17401
+    },
+    {
+     "dir": -1,
+     "first": "05:40",
+     "last": "22:10",
+     "stops": [
+      "szeged",
+      "kiskundorozsma",
+      "balastya",
+      "kistelek",
+      "csengele",
+      "petofiszallas",
+      "kiskunfelegyhaza",
+      "varosfold",
+      "kecskemet",
+      "katonatelep",
+      "nagykoros",
+      "nyarsapat",
+      "cegled",
+      "albertirsa",
+      "pilis",
+      "monor",
+      "ullo",
+      "vecses",
+      "pestszentlorinc",
+      "budapest-nyugati"
+     ],
+     "origin": "Szeged",
+     "dest": "Budapest-Nyugati",
+     "num": 17402
+    }
+   ]
+  },
+  {
+   "id": "R",
+   "product": "Z",
+   "label": "Zónázó",
+   "trains": [
+    "mav_flirt"
+   ],
+   "every": 60,
+   "dwell": 40,
+   "freight": false,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "05:20",
+     "last": "22:20",
+     "stops": [
+      "budapest-nyugati",
+      "zuglo",
+      "kobanya-also",
+      "pestszentlorinc",
+      "ferihegy",
+      "vecses",
+      "ullo",
+      "monor",
+      "monorierdo",
+      "pilis",
+      "albertirsa",
+      "cegledbercel",
+      "budai-ut",
+      "cegled",
+      "nyarsapat",
+      "nagykoros",
+      "katonatelep",
+      "kecskemet",
+      "varosfold",
+      "kunszallas",
+      "kiskunfelegyhaza",
+      "petofiszallas",
+      "csengele",
+      "kistelek",
+      "balastya",
+      "vilmaszallas",
+      "kiskundorozsma",
+      "szeged"
+     ],
+     "origin": "Budapest-Nyugati",
+     "dest": "Szeged",
+     "num": 17451
+    },
+    {
+     "dir": -1,
+     "first": "05:20",
+     "last": "22:20",
+     "stops": [
+      "szeged",
+      "kiskundorozsma",
+      "vilmaszallas",
+      "balastya",
+      "kistelek",
+      "csengele",
+      "petofiszallas",
+      "kiskunfelegyhaza",
+      "kunszallas",
+      "varosfold",
+      "kecskemet",
+      "katonatelep",
+      "nagykoros",
+      "nyarsapat",
+      "cegled",
+      "budai-ut",
+      "cegledbercel",
+      "albertirsa",
+      "pilis",
+      "monorierdo",
+      "monor",
+      "ullo",
+      "vecses",
+      "ferihegy",
+      "pestszentlorinc",
+      "kobanya-also",
+      "zuglo",
+      "budapest-nyugati"
+     ],
+     "origin": "Szeged",
+     "dest": "Budapest-Nyugati",
+     "num": 17452
+    }
+   ]
+  },
+  {
+   "id": "GZ",
+   "product": "GZ",
+   "label": "Goederentrein",
+   "trains": [
+    "br193"
+   ],
+   "every": 120,
+   "dwell": 60,
+   "freight": true,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "05:10",
+     "last": "21:10",
+     "stops": [
+      "budapest-nyugati",
+      "szeged"
+     ],
+     "origin": "Budapest-Nyugati",
+     "dest": "Szeged",
+     "num": 17481
+    },
+    {
+     "dir": -1,
+     "first": "05:10",
+     "last": "21:10",
+     "stops": [
+      "szeged",
+      "budapest-nyugati"
+     ],
+     "origin": "Szeged",
+     "dest": "Budapest-Nyugati",
+     "num": 17482
+    }
+   ]
+  }
+ ]
+}

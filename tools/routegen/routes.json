@@ -6053,6 +6053,3053 @@
     }
    ],
    "v90": true
+  },
+  {
+   "id": "london-birmingham",
+   "name": "London Euston – Milton Keynes – Rugby – Coventry – Birmingham New Street",
+   "line": "West Coast Main Line",
+   "country": "GB",
+   "cc": "GB",
+   "classes": [
+    "standard_gauge",
+    "unknown"
+   ],
+   "via": [
+    "London Euston",
+    "Milton Keynes Central",
+    "Rugby",
+    "Coventry",
+    "Birmingham New Street"
+   ],
+   "majors": [
+    "London Euston",
+    "Milton Keynes Central",
+    "Rugby",
+    "Coventry",
+    "Birmingham New Street"
+   ],
+   "vmax": 200,
+   "sections": [],
+   "electrification": "25 kV 50 Hz",
+   "protection": "AWS / TPWS",
+   "defaultTrain": "avanti_390",
+   "maxGrade": 0.012,
+   "minSpacing": 3000,
+   "lines": [
+    {
+     "id": "IC",
+     "product": "IC",
+     "label": "IC",
+     "trains": [
+      "avanti_390"
+     ],
+     "every": 60,
+     "first": "05:40",
+     "last": "22:10",
+     "stops": "major",
+     "num": 10101,
+     "dwell": 60
+    },
+    {
+     "id": "R",
+     "product": "R",
+     "label": "Regional",
+     "trains": [
+      "gb_class350"
+     ],
+     "every": 60,
+     "first": "05:20",
+     "last": "22:20",
+     "stops": "all",
+     "num": 10151,
+     "dwell": 40
+    }
+   ],
+   "v90": true,
+   "v90b": true
+  },
+  {
+   "id": "rugby-crewe",
+   "name": "Rugby – Nuneaton – Tamworth – Lichfield – Stafford – Crewe",
+   "line": "WCML · Trent Valley",
+   "country": "GB",
+   "cc": "GB",
+   "classes": [
+    "standard_gauge",
+    "unknown"
+   ],
+   "via": [
+    "Rugby",
+    "Nuneaton",
+    "Tamworth",
+    "Lichfield Trent Valley",
+    "Stafford",
+    "Crewe"
+   ],
+   "majors": [
+    "Rugby",
+    "Nuneaton",
+    "Tamworth",
+    "Lichfield Trent Valley",
+    "Stafford",
+    "Crewe"
+   ],
+   "vmax": 200,
+   "sections": [],
+   "electrification": "25 kV 50 Hz",
+   "protection": "AWS / TPWS",
+   "defaultTrain": "avanti_390",
+   "maxGrade": 0.01,
+   "minSpacing": 3000,
+   "lines": [
+    {
+     "id": "IC",
+     "product": "IC",
+     "label": "IC",
+     "trains": [
+      "avanti_390"
+     ],
+     "every": 60,
+     "first": "05:40",
+     "last": "22:10",
+     "stops": "major",
+     "num": 10201,
+     "dwell": 60
+    },
+    {
+     "id": "R",
+     "product": "R",
+     "label": "Regional",
+     "trains": [
+      "gb_class350"
+     ],
+     "every": 60,
+     "first": "05:20",
+     "last": "22:20",
+     "stops": "all",
+     "num": 10251,
+     "dwell": 40
+    }
+   ],
+   "v90": true,
+   "v90b": true
+  },
+  {
+   "id": "stafford-manchester",
+   "name": "Stafford – Stoke-on-Trent – Macclesfield – Stockport – Manchester Piccadilly",
+   "line": "WCML · Stoke-tak",
+   "country": "GB",
+   "cc": "GB",
+   "classes": [
+    "standard_gauge",
+    "unknown"
+   ],
+   "via": [
+    "Stafford",
+    "Stoke-on-Trent",
+    "Macclesfield",
+    "Stockport",
+    "Manchester Piccadilly"
+   ],
+   "majors": [
+    "Stafford",
+    "Stoke-on-Trent",
+    "Macclesfield",
+    "Stockport",
+    "Manchester Piccadilly"
+   ],
+   "vmax": 200,
+   "sections": [],
+   "electrification": "25 kV 50 Hz",
+   "protection": "AWS / TPWS",
+   "defaultTrain": "avanti_390",
+   "maxGrade": 0.012,
+   "minSpacing": 3000,
+   "lines": [
+    {
+     "id": "IC",
+     "product": "IC",
+     "label": "IC",
+     "trains": [
+      "avanti_390"
+     ],
+     "every": 60,
+     "first": "05:40",
+     "last": "22:10",
+     "stops": "major",
+     "num": 10301,
+     "dwell": 60
+    },
+    {
+     "id": "R",
+     "product": "R",
+     "label": "Regional",
+     "trains": [
+      "gb_class350"
+     ],
+     "every": 60,
+     "first": "05:20",
+     "last": "22:20",
+     "stops": "all",
+     "num": 10351,
+     "dwell": 40
+    }
+   ],
+   "v90": true,
+   "v90b": true
+  },
+  {
+   "id": "crewe-preston",
+   "name": "Crewe – Warrington Bank Quay – Wigan North Western – Preston",
+   "line": "West Coast Main Line",
+   "country": "GB",
+   "cc": "GB",
+   "classes": [
+    "standard_gauge",
+    "unknown"
+   ],
+   "via": [
+    "Crewe",
+    "Warrington Bank Quay",
+    "Wigan North Western",
+    "Preston"
+   ],
+   "majors": [
+    "Crewe",
+    "Warrington Bank Quay",
+    "Wigan North Western",
+    "Preston"
+   ],
+   "vmax": 200,
+   "sections": [],
+   "electrification": "25 kV 50 Hz",
+   "protection": "AWS / TPWS",
+   "defaultTrain": "avanti_390",
+   "maxGrade": 0.012,
+   "minSpacing": 3000,
+   "lines": [
+    {
+     "id": "IC",
+     "product": "IC",
+     "label": "IC",
+     "trains": [
+      "avanti_390"
+     ],
+     "every": 60,
+     "first": "05:40",
+     "last": "22:10",
+     "stops": "major",
+     "num": 10401,
+     "dwell": 60
+    },
+    {
+     "id": "R",
+     "product": "R",
+     "label": "Regional",
+     "trains": [
+      "gb_class350"
+     ],
+     "every": 60,
+     "first": "05:20",
+     "last": "22:20",
+     "stops": "all",
+     "num": 10451,
+     "dwell": 40
+    }
+   ],
+   "v90": true,
+   "v90b": true
+  },
+  {
+   "id": "preston-carlisle",
+   "name": "Preston – Lancaster – Oxenholme – Penrith – Carlisle (Shap)",
+   "line": "WCML · Shap",
+   "country": "GB",
+   "cc": "GB",
+   "classes": [
+    "standard_gauge",
+    "unknown"
+   ],
+   "via": [
+    "Preston",
+    "Lancaster",
+    "Oxenholme Lake District",
+    "Penrith (North Lakes)",
+    "Carlisle"
+   ],
+   "majors": [
+    "Preston",
+    "Lancaster",
+    "Oxenholme Lake District",
+    "Penrith (North Lakes)",
+    "Carlisle"
+   ],
+   "vmax": 200,
+   "sections": [],
+   "electrification": "25 kV 50 Hz",
+   "protection": "AWS / TPWS",
+   "defaultTrain": "avanti_390",
+   "maxGrade": 0.014,
+   "minSpacing": 3000,
+   "lines": [
+    {
+     "id": "IC",
+     "product": "IC",
+     "label": "IC",
+     "trains": [
+      "avanti_390"
+     ],
+     "every": 60,
+     "first": "05:40",
+     "last": "22:10",
+     "stops": "major",
+     "num": 10501,
+     "dwell": 60
+    },
+    {
+     "id": "R",
+     "product": "R",
+     "label": "Regional",
+     "trains": [
+      "gb_class350"
+     ],
+     "every": 60,
+     "first": "05:20",
+     "last": "22:20",
+     "stops": "all",
+     "num": 10551,
+     "dwell": 40
+    }
+   ],
+   "v90": true,
+   "v90b": true
+  },
+  {
+   "id": "carlisle-glasgow",
+   "name": "Carlisle – Lockerbie – Motherwell – Glasgow Central (Beattock)",
+   "line": "WCML · Beattock",
+   "country": "GB",
+   "cc": "GB",
+   "classes": [
+    "standard_gauge",
+    "unknown"
+   ],
+   "via": [
+    "Carlisle",
+    "Lockerbie",
+    "Motherwell",
+    "Glasgow Central"
+   ],
+   "majors": [
+    "Carlisle",
+    "Lockerbie",
+    "Motherwell",
+    "Glasgow Central"
+   ],
+   "vmax": 200,
+   "sections": [],
+   "electrification": "25 kV 50 Hz",
+   "protection": "AWS / TPWS",
+   "defaultTrain": "avanti_390",
+   "maxGrade": 0.013,
+   "minSpacing": 3000,
+   "lines": [
+    {
+     "id": "IC",
+     "product": "IC",
+     "label": "IC",
+     "trains": [
+      "avanti_390"
+     ],
+     "every": 60,
+     "first": "05:40",
+     "last": "22:10",
+     "stops": "major",
+     "num": 10601,
+     "dwell": 60
+    },
+    {
+     "id": "R",
+     "product": "R",
+     "label": "Regional",
+     "trains": [
+      "gb_class350"
+     ],
+     "every": 60,
+     "first": "05:20",
+     "last": "22:20",
+     "stops": "all",
+     "num": 10651,
+     "dwell": 40
+    }
+   ],
+   "v90": true,
+   "v90b": true
+  },
+  {
+   "id": "london-peterborough",
+   "name": "London King's Cross – Stevenage – Peterborough",
+   "line": "East Coast Main Line",
+   "country": "GB",
+   "cc": "GB",
+   "classes": [
+    "standard_gauge",
+    "unknown"
+   ],
+   "via": [
+    "London King's Cross",
+    "Stevenage",
+    "Peterborough"
+   ],
+   "majors": [
+    "London King's Cross",
+    "Stevenage",
+    "Peterborough"
+   ],
+   "vmax": 200,
+   "sections": [],
+   "electrification": "25 kV 50 Hz",
+   "protection": "AWS / TPWS",
+   "defaultTrain": "lner_azuma",
+   "maxGrade": 0.01,
+   "minSpacing": 3000,
+   "lines": [
+    {
+     "id": "IC",
+     "product": "IC",
+     "label": "IC",
+     "trains": [
+      "lner_azuma"
+     ],
+     "every": 60,
+     "first": "05:40",
+     "last": "22:10",
+     "stops": "major",
+     "num": 11101,
+     "dwell": 60
+    }
+   ],
+   "v90": true,
+   "v90b": true
+  },
+  {
+   "id": "peterborough-york",
+   "name": "Peterborough – Grantham – Newark North Gate – Retford – Doncaster – York",
+   "line": "East Coast Main Line",
+   "country": "GB",
+   "cc": "GB",
+   "classes": [
+    "standard_gauge",
+    "unknown"
+   ],
+   "via": [
+    "Peterborough",
+    "Grantham",
+    "Newark Northgate",
+    "Retford",
+    "Doncaster",
+    "York"
+   ],
+   "majors": [
+    "Peterborough",
+    "Grantham",
+    "Newark Northgate",
+    "Retford",
+    "Doncaster",
+    "York"
+   ],
+   "vmax": 200,
+   "sections": [],
+   "electrification": "25 kV 50 Hz",
+   "protection": "AWS / TPWS",
+   "defaultTrain": "lner_azuma",
+   "maxGrade": 0.01,
+   "minSpacing": 3000,
+   "lines": [
+    {
+     "id": "IC",
+     "product": "IC",
+     "label": "IC",
+     "trains": [
+      "lner_azuma"
+     ],
+     "every": 60,
+     "first": "05:40",
+     "last": "22:10",
+     "stops": "major",
+     "num": 11201,
+     "dwell": 60
+    }
+   ],
+   "v90": true,
+   "v90b": true
+  },
+  {
+   "id": "york-newcastle",
+   "name": "York – Darlington – Durham – Newcastle",
+   "line": "East Coast Main Line",
+   "country": "GB",
+   "cc": "GB",
+   "classes": [
+    "standard_gauge",
+    "unknown"
+   ],
+   "via": [
+    "York",
+    "Darlington",
+    "Durham",
+    "Newcastle"
+   ],
+   "majors": [
+    "York",
+    "Darlington",
+    "Durham",
+    "Newcastle"
+   ],
+   "vmax": 200,
+   "sections": [],
+   "electrification": "25 kV 50 Hz",
+   "protection": "AWS / TPWS",
+   "defaultTrain": "lner_azuma",
+   "maxGrade": 0.01,
+   "minSpacing": 3000,
+   "lines": [
+    {
+     "id": "IC",
+     "product": "IC",
+     "label": "IC",
+     "trains": [
+      "lner_azuma"
+     ],
+     "every": 60,
+     "first": "05:40",
+     "last": "22:10",
+     "stops": "major",
+     "num": 11301,
+     "dwell": 60
+    }
+   ],
+   "v90": true,
+   "v90b": true
+  },
+  {
+   "id": "newcastle-edinburgh",
+   "name": "Newcastle – Alnmouth – Berwick-upon-Tweed – Dunbar – Edinburgh Waverley",
+   "line": "East Coast Main Line",
+   "country": "GB",
+   "cc": "GB",
+   "classes": [
+    "standard_gauge",
+    "unknown"
+   ],
+   "via": [
+    "Newcastle",
+    "Alnmouth",
+    "Berwick-upon-Tweed",
+    "Dunbar",
+    "Edinburgh Waverley"
+   ],
+   "majors": [
+    "Newcastle",
+    "Alnmouth",
+    "Berwick-upon-Tweed",
+    "Dunbar",
+    "Edinburgh Waverley"
+   ],
+   "vmax": 200,
+   "sections": [],
+   "electrification": "25 kV 50 Hz",
+   "protection": "AWS / TPWS",
+   "defaultTrain": "lner_azuma",
+   "maxGrade": 0.01,
+   "minSpacing": 3000,
+   "lines": [
+    {
+     "id": "IC",
+     "product": "IC",
+     "label": "IC",
+     "trains": [
+      "lner_azuma"
+     ],
+     "every": 60,
+     "first": "05:40",
+     "last": "22:10",
+     "stops": "major",
+     "num": 11401,
+     "dwell": 60
+    }
+   ],
+   "v90": true,
+   "v90b": true
+  },
+  {
+   "id": "milano-bologna",
+   "name": "Milano Centrale – Lodi – Piacenza – Parma – Reggio Emilia – Modena – Bologna Centrale",
+   "line": "Linea Milano–Bologna (Via Emilia)",
+   "country": "IT",
+   "cc": "IT",
+   "classes": [
+    "standard_gauge",
+    "unknown"
+   ],
+   "via": [
+    "Milano Centrale",
+    "Lodi",
+    "Piacenza",
+    "Parma",
+    "Reggio Emilia",
+    "Modena",
+    "Bologna Centrale"
+   ],
+   "majors": [
+    "Milano Centrale",
+    "Lodi",
+    "Piacenza",
+    "Parma",
+    "Reggio Emilia",
+    "Modena",
+    "Bologna Centrale"
+   ],
+   "vmax": 200,
+   "sections": [],
+   "electrification": "3 kV DC",
+   "protection": "SCMT / ETCS",
+   "defaultTrain": "fs_etr1000",
+   "maxGrade": 0.018,
+   "minSpacing": 3000,
+   "lines": [
+    {
+     "id": "IC",
+     "product": "IC",
+     "label": "Frecciarossa",
+     "trains": [
+      "fs_etr1000"
+     ],
+     "every": 60,
+     "first": "05:40",
+     "last": "22:10",
+     "stops": "major",
+     "num": 12101,
+     "dwell": 90
+    },
+    {
+     "id": "R",
+     "product": "R",
+     "label": "Regionale",
+     "trains": [
+      "tn_pop"
+     ],
+     "every": 60,
+     "first": "05:20",
+     "last": "22:20",
+     "stops": "all",
+     "num": 12151,
+     "dwell": 40
+    },
+    {
+     "id": "GZ",
+     "product": "GZ",
+     "label": "Goederentrein",
+     "trains": [
+      "br193"
+     ],
+     "every": 120,
+     "first": "05:10",
+     "last": "21:10",
+     "stops": [
+      "Milano Centrale",
+      "Bologna Centrale"
+     ],
+     "freight": true,
+     "num": 12181,
+     "dwell": 0
+    }
+   ],
+   "v90": true,
+   "v90b": true
+  },
+  {
+   "id": "bologna-firenze",
+   "name": "Bologna Centrale – Firenze Santa Maria Novella",
+   "line": "AV/AC Bologna–Firenze",
+   "country": "IT",
+   "cc": "IT",
+   "classes": [
+    "standard_gauge",
+    "unknown"
+   ],
+   "via": [
+    "Bologna Centrale",
+    "Firenze Santa Maria Novella"
+   ],
+   "majors": [
+    "Bologna Centrale",
+    "Firenze Santa Maria Novella"
+   ],
+   "vmax": 300,
+   "sections": [],
+   "electrification": "25 kV 50 Hz",
+   "protection": "ETCS L2",
+   "defaultTrain": "fs_etr1000",
+   "maxGrade": 0.015,
+   "minSpacing": 3000,
+   "lines": [
+    {
+     "id": "IC",
+     "product": "IC",
+     "label": "Frecciarossa",
+     "trains": [
+      "fs_etr1000"
+     ],
+     "every": 60,
+     "first": "05:40",
+     "last": "22:10",
+     "stops": "major",
+     "num": 12201,
+     "dwell": 90
+    },
+    {
+     "id": "GZ",
+     "product": "GZ",
+     "label": "Goederentrein",
+     "trains": [
+      "br193"
+     ],
+     "every": 120,
+     "first": "05:10",
+     "last": "21:10",
+     "stops": [
+      "Bologna Centrale",
+      "Firenze Santa Maria Novella"
+     ],
+     "freight": true,
+     "num": 12281,
+     "dwell": 0
+    }
+   ],
+   "v90": true,
+   "v90b": true
+  },
+  {
+   "id": "firenze-roma",
+   "name": "Firenze SMN – Arezzo – Orvieto – Roma Termini",
+   "line": "Direttissima Firenze–Roma",
+   "country": "IT",
+   "cc": "IT",
+   "classes": [
+    "standard_gauge",
+    "unknown"
+   ],
+   "via": [
+    "Firenze Santa Maria Novella",
+    "Arezzo",
+    "Orvieto",
+    "Roma Termini"
+   ],
+   "majors": [
+    "Firenze Santa Maria Novella",
+    "Arezzo",
+    "Orvieto",
+    "Roma Termini"
+   ],
+   "vmax": 250,
+   "sections": [],
+   "electrification": "3 kV DC",
+   "protection": "SCMT / ETCS",
+   "defaultTrain": "fs_etr1000",
+   "maxGrade": 0.0085,
+   "minSpacing": 3000,
+   "lines": [
+    {
+     "id": "IC",
+     "product": "IC",
+     "label": "Frecciarossa",
+     "trains": [
+      "fs_etr1000"
+     ],
+     "every": 60,
+     "first": "05:40",
+     "last": "22:10",
+     "stops": "major",
+     "num": 12301,
+     "dwell": 90
+    },
+    {
+     "id": "GZ",
+     "product": "GZ",
+     "label": "Goederentrein",
+     "trains": [
+      "br193"
+     ],
+     "every": 120,
+     "first": "05:10",
+     "last": "21:10",
+     "stops": [
+      "Firenze Santa Maria Novella",
+      "Roma Termini"
+     ],
+     "freight": true,
+     "num": 12381,
+     "dwell": 0
+    }
+   ],
+   "v90": true,
+   "v90b": true
+  },
+  {
+   "id": "roma-napoli",
+   "name": "Roma Termini – Napoli Afragola – Napoli Centrale",
+   "line": "AV/AC Roma–Napoli",
+   "country": "IT",
+   "cc": "IT",
+   "classes": [
+    "standard_gauge",
+    "unknown"
+   ],
+   "via": [
+    "Roma Termini",
+    "Napoli Afragola",
+    "Napoli Centrale"
+   ],
+   "majors": [
+    "Roma Termini",
+    "Napoli Afragola",
+    "Napoli Centrale"
+   ],
+   "vmax": 300,
+   "sections": [],
+   "electrification": "25 kV 50 Hz",
+   "protection": "ETCS L2",
+   "defaultTrain": "fs_etr1000",
+   "maxGrade": 0.021,
+   "minSpacing": 3000,
+   "lines": [
+    {
+     "id": "IC",
+     "product": "IC",
+     "label": "Frecciarossa",
+     "trains": [
+      "fs_etr1000"
+     ],
+     "every": 60,
+     "first": "05:40",
+     "last": "22:10",
+     "stops": "major",
+     "num": 12401,
+     "dwell": 90
+    },
+    {
+     "id": "GZ",
+     "product": "GZ",
+     "label": "Goederentrein",
+     "trains": [
+      "br193"
+     ],
+     "every": 120,
+     "first": "05:10",
+     "last": "21:10",
+     "stops": [
+      "Roma Termini",
+      "Napoli Centrale"
+     ],
+     "freight": true,
+     "num": 12481,
+     "dwell": 0
+    }
+   ],
+   "v90": true,
+   "v90b": true
+  },
+  {
+   "id": "milano-torino",
+   "name": "Milano Centrale – Novara – Torino Porta Susa – Torino Porta Nuova",
+   "line": "AV/AC Torino–Milano",
+   "country": "IT",
+   "cc": "IT",
+   "classes": [
+    "standard_gauge",
+    "unknown"
+   ],
+   "via": [
+    "Milano Centrale",
+    "Novara",
+    "Torino Porta Susa",
+    "Torino Porta Nuova"
+   ],
+   "majors": [
+    "Milano Centrale",
+    "Novara",
+    "Torino Porta Susa",
+    "Torino Porta Nuova"
+   ],
+   "vmax": 300,
+   "sections": [],
+   "electrification": "25 kV 50 Hz",
+   "protection": "ETCS L2",
+   "defaultTrain": "fs_etr1000",
+   "maxGrade": 0.015,
+   "minSpacing": 3000,
+   "lines": [
+    {
+     "id": "IC",
+     "product": "IC",
+     "label": "Frecciarossa",
+     "trains": [
+      "fs_etr1000"
+     ],
+     "every": 60,
+     "first": "05:40",
+     "last": "22:10",
+     "stops": "major",
+     "num": 12501,
+     "dwell": 90
+    },
+    {
+     "id": "GZ",
+     "product": "GZ",
+     "label": "Goederentrein",
+     "trains": [
+      "br193"
+     ],
+     "every": 120,
+     "first": "05:10",
+     "last": "21:10",
+     "stops": [
+      "Milano Centrale",
+      "Torino Porta Nuova"
+     ],
+     "freight": true,
+     "num": 12581,
+     "dwell": 0
+    }
+   ],
+   "v90": true,
+   "v90b": true
+  },
+  {
+   "id": "milano-verona",
+   "name": "Milano Centrale – Brescia – Desenzano – Verona Porta Nuova",
+   "line": "Milano–Venezia",
+   "country": "IT",
+   "cc": "IT",
+   "classes": [
+    "standard_gauge",
+    "unknown"
+   ],
+   "via": [
+    "Milano Centrale",
+    "Brescia",
+    "Desenzano del Garda-Sirmione",
+    "Verona Porta Nuova"
+   ],
+   "majors": [
+    "Milano Centrale",
+    "Brescia",
+    "Desenzano del Garda-Sirmione",
+    "Verona Porta Nuova"
+   ],
+   "vmax": 250,
+   "sections": [],
+   "electrification": "3 kV DC",
+   "protection": "SCMT / ETCS",
+   "defaultTrain": "fs_etr1000",
+   "maxGrade": 0.012,
+   "minSpacing": 3000,
+   "lines": [
+    {
+     "id": "IC",
+     "product": "IC",
+     "label": "Frecciarossa",
+     "trains": [
+      "fs_etr1000"
+     ],
+     "every": 60,
+     "first": "05:40",
+     "last": "22:10",
+     "stops": "major",
+     "num": 12601,
+     "dwell": 60
+    },
+    {
+     "id": "R",
+     "product": "R",
+     "label": "Regionale",
+     "trains": [
+      "tn_pop"
+     ],
+     "every": 60,
+     "first": "05:20",
+     "last": "22:20",
+     "stops": "all",
+     "num": 12651,
+     "dwell": 40
+    },
+    {
+     "id": "GZ",
+     "product": "GZ",
+     "label": "Goederentrein",
+     "trains": [
+      "br193"
+     ],
+     "every": 120,
+     "first": "05:10",
+     "last": "21:10",
+     "stops": [
+      "Milano Centrale",
+      "Verona Porta Nuova"
+     ],
+     "freight": true,
+     "num": 12681,
+     "dwell": 0
+    }
+   ],
+   "v90": true,
+   "v90b": true
+  },
+  {
+   "id": "verona-venezia",
+   "name": "Verona Porta Nuova – Vicenza – Padova – Venezia Mestre – Venezia Santa Lucia",
+   "line": "Milano–Venezia",
+   "country": "IT",
+   "cc": "IT",
+   "classes": [
+    "standard_gauge",
+    "unknown"
+   ],
+   "via": [
+    "Verona Porta Nuova",
+    "Vicenza",
+    "Padova",
+    "Venezia Mestre",
+    "Venezia Santa Lucia"
+   ],
+   "majors": [
+    "Verona Porta Nuova",
+    "Vicenza",
+    "Padova",
+    "Venezia Mestre",
+    "Venezia Santa Lucia"
+   ],
+   "vmax": 200,
+   "sections": [],
+   "electrification": "3 kV DC",
+   "protection": "SCMT / ETCS",
+   "defaultTrain": "fs_etr1000",
+   "maxGrade": 0.01,
+   "minSpacing": 3000,
+   "lines": [
+    {
+     "id": "IC",
+     "product": "IC",
+     "label": "Frecciarossa",
+     "trains": [
+      "fs_etr1000"
+     ],
+     "every": 60,
+     "first": "05:40",
+     "last": "22:10",
+     "stops": "major",
+     "num": 12701,
+     "dwell": 60
+    },
+    {
+     "id": "R",
+     "product": "R",
+     "label": "Regionale",
+     "trains": [
+      "tn_pop"
+     ],
+     "every": 60,
+     "first": "05:20",
+     "last": "22:20",
+     "stops": "all",
+     "num": 12751,
+     "dwell": 40
+    },
+    {
+     "id": "GZ",
+     "product": "GZ",
+     "label": "Goederentrein",
+     "trains": [
+      "br193"
+     ],
+     "every": 120,
+     "first": "05:10",
+     "last": "21:10",
+     "stops": [
+      "Verona Porta Nuova",
+      "Venezia Santa Lucia"
+     ],
+     "freight": true,
+     "num": 12781,
+     "dwell": 0
+    }
+   ],
+   "v90": true,
+   "v90b": true
+  },
+  {
+   "id": "verona-brennero",
+   "name": "Verona Porta Nuova – Rovereto – Trento – Bolzano – Fortezza – Brennero",
+   "line": "Brennerbahn",
+   "country": "IT",
+   "cc": "IT",
+   "classes": [
+    "standard_gauge",
+    "unknown"
+   ],
+   "via": [
+    "Verona Porta Nuova",
+    "Rovereto",
+    "Trento",
+    "Brenner - Brennero"
+   ],
+   "majors": [
+    "Verona Porta Nuova",
+    "Rovereto",
+    "Trento",
+    "Bolzano - Bozen",
+    "Franzensfeste - Fortezza",
+    "Brenner - Brennero"
+   ],
+   "vmax": 160,
+   "sections": [],
+   "electrification": "3 kV DC",
+   "protection": "SCMT / ETCS",
+   "defaultTrain": "fs_etr1000",
+   "maxGrade": 0.025,
+   "minSpacing": 3000,
+   "lines": [
+    {
+     "id": "IC",
+     "product": "IC",
+     "label": "EC",
+     "trains": [
+      "fs_etr1000"
+     ],
+     "every": 60,
+     "first": "05:40",
+     "last": "22:10",
+     "stops": "major",
+     "num": 12801,
+     "dwell": 60
+    },
+    {
+     "id": "R",
+     "product": "R",
+     "label": "Regionale",
+     "trains": [
+      "tn_pop"
+     ],
+     "every": 60,
+     "first": "05:20",
+     "last": "22:20",
+     "stops": "all",
+     "num": 12851,
+     "dwell": 40
+    },
+    {
+     "id": "GZ",
+     "product": "GZ",
+     "label": "Goederentrein",
+     "trains": [
+      "br193"
+     ],
+     "every": 120,
+     "first": "05:10",
+     "last": "21:10",
+     "stops": [
+      "Verona Porta Nuova",
+      "Brenner - Brennero"
+     ],
+     "freight": true,
+     "num": 12881,
+     "dwell": 0
+    }
+   ],
+   "v90": true,
+   "v90b": true
+  },
+  {
+   "id": "madrid-zaragoza",
+   "name": "Madrid Puerta de Atocha – Guadalajara-Yebes – Calatayud – Zaragoza-Delicias",
+   "line": "LAV Madrid–Barcelona",
+   "country": "ES",
+   "cc": "ES",
+   "classes": [
+    "standard_gauge",
+    "unknown"
+   ],
+   "via": [
+    "Madrid-Puerta de Atocha-Almudena Grandes",
+    "Zaragoza-Delicias"
+   ],
+   "majors": [
+    "Madrid-Puerta de Atocha-Almudena Grandes",
+    "Guadalajara - Yebes",
+    "Calatayud",
+    "Zaragoza-Delicias"
+   ],
+   "vmax": 300,
+   "sections": [],
+   "electrification": "25 kV 50 Hz",
+   "protection": "LZB / ETCS / ASFA",
+   "defaultTrain": "renfe_s103",
+   "maxGrade": 0.025,
+   "minSpacing": 3000,
+   "lines": [
+    {
+     "id": "IC",
+     "product": "IC",
+     "label": "AVE",
+     "trains": [
+      "renfe_s103"
+     ],
+     "every": 60,
+     "first": "05:40",
+     "last": "22:10",
+     "stops": "major",
+     "num": 13101,
+     "dwell": 90
+    },
+    {
+     "id": "R",
+     "product": "Avant",
+     "label": "Avant",
+     "trains": [
+      "renfe_s114"
+     ],
+     "every": 60,
+     "first": "05:20",
+     "last": "22:20",
+     "stops": "all",
+     "num": 13151,
+     "dwell": 40
+    }
+   ],
+   "v90": true,
+   "v90b": true
+  },
+  {
+   "id": "madrid-valencia",
+   "name": "Madrid Puerta de Atocha – Cuenca – València Joaquín Sorolla",
+   "line": "LAV Madrid–Levante",
+   "country": "ES",
+   "cc": "ES",
+   "classes": [
+    "standard_gauge",
+    "unknown"
+   ],
+   "via": [
+    "Madrid-Puerta de Atocha-Almudena Grandes",
+    "Cuenca-Fernando Zóbel",
+    "València Joaquín Sorolla"
+   ],
+   "majors": [
+    "Madrid-Puerta de Atocha-Almudena Grandes",
+    "Cuenca-Fernando Zóbel",
+    "València Joaquín Sorolla"
+   ],
+   "vmax": 300,
+   "sections": [],
+   "electrification": "25 kV 50 Hz",
+   "protection": "LZB / ETCS / ASFA",
+   "defaultTrain": "renfe_s103",
+   "maxGrade": 0.025,
+   "minSpacing": 3000,
+   "lines": [
+    {
+     "id": "IC",
+     "product": "IC",
+     "label": "AVE",
+     "trains": [
+      "renfe_s103"
+     ],
+     "every": 60,
+     "first": "05:40",
+     "last": "22:10",
+     "stops": "major",
+     "num": 13401,
+     "dwell": 90
+    },
+    {
+     "id": "R",
+     "product": "Avant",
+     "label": "Avant",
+     "trains": [
+      "renfe_s114"
+     ],
+     "every": 60,
+     "first": "05:20",
+     "last": "22:20",
+     "stops": "all",
+     "num": 13451,
+     "dwell": 40
+    }
+   ],
+   "v90": true,
+   "v90b": true
+  },
+  {
+   "id": "madrid-valladolid",
+   "name": "Madrid-Chamartín – Segovia-Guiomar – Valladolid-Campo Grande",
+   "line": "LAV Madrid–Valladolid",
+   "country": "ES",
+   "cc": "ES",
+   "classes": [
+    "standard_gauge",
+    "unknown"
+   ],
+   "via": [
+    "Madrid-Chamartín-Clara Campoamor",
+    "Estación de Segovia-Guiomar",
+    "Valladolid - Campo Grande"
+   ],
+   "majors": [
+    "Madrid-Chamartín-Clara Campoamor",
+    "Estación de Segovia-Guiomar",
+    "Valladolid - Campo Grande"
+   ],
+   "vmax": 300,
+   "sections": [],
+   "electrification": "25 kV 50 Hz",
+   "protection": "LZB / ETCS / ASFA",
+   "defaultTrain": "renfe_s103",
+   "maxGrade": 0.025,
+   "minSpacing": 3000,
+   "lines": [
+    {
+     "id": "IC",
+     "product": "IC",
+     "label": "AVE",
+     "trains": [
+      "renfe_s103"
+     ],
+     "every": 60,
+     "first": "05:40",
+     "last": "22:10",
+     "stops": "major",
+     "num": 13501,
+     "dwell": 90
+    },
+    {
+     "id": "R",
+     "product": "Avant",
+     "label": "Avant",
+     "trains": [
+      "renfe_s114"
+     ],
+     "every": 60,
+     "first": "05:20",
+     "last": "22:20",
+     "stops": "all",
+     "num": 13551,
+     "dwell": 40
+    }
+   ],
+   "v90": true,
+   "v90b": true
+  },
+  {
+   "id": "stockholm-hallsberg",
+   "name": "Stockholm C – Södertälje Syd – Katrineholm – Hallsberg",
+   "line": "Västra stambanan",
+   "country": "SE",
+   "cc": "SE",
+   "classes": [
+    "standard_gauge",
+    "unknown"
+   ],
+   "via": [
+    "Stockholm Central",
+    "Flemingsberg",
+    "Södertälje Syd",
+    "Katrineholm C",
+    "Hallsberg"
+   ],
+   "majors": [
+    "Stockholm Central",
+    "Flemingsberg",
+    "Södertälje Syd",
+    "Katrineholm C",
+    "Hallsberg"
+   ],
+   "vmax": 200,
+   "sections": [],
+   "electrification": "15 kV 16,7 Hz",
+   "protection": "ATC2 / ETCS",
+   "defaultTrain": "sj_x2000",
+   "maxGrade": 0.01,
+   "minSpacing": 3000,
+   "lines": [
+    {
+     "id": "IC",
+     "product": "IC",
+     "label": "IC",
+     "trains": [
+      "sj_x2000"
+     ],
+     "every": 60,
+     "first": "05:40",
+     "last": "22:10",
+     "stops": "major",
+     "num": 14101,
+     "dwell": 60
+    },
+    {
+     "id": "R",
+     "product": "R",
+     "label": "Regionaltåg",
+     "trains": [
+      "sj_x55"
+     ],
+     "every": 60,
+     "first": "05:20",
+     "last": "22:20",
+     "stops": "all",
+     "num": 14151,
+     "dwell": 40
+    },
+    {
+     "id": "GZ",
+     "product": "GZ",
+     "label": "Goederentrein",
+     "trains": [
+      "br193"
+     ],
+     "every": 120,
+     "first": "05:10",
+     "last": "21:10",
+     "stops": [
+      "Stockholm Central",
+      "Hallsberg"
+     ],
+     "freight": true,
+     "num": 14181,
+     "dwell": 0
+    }
+   ],
+   "v90": true,
+   "v90b": true
+  },
+  {
+   "id": "hallsberg-goteborg",
+   "name": "Hallsberg – Skövde – Herrljunga – Alingsås – Göteborg C",
+   "line": "Västra stambanan",
+   "country": "SE",
+   "cc": "SE",
+   "classes": [
+    "standard_gauge",
+    "unknown"
+   ],
+   "via": [
+    "Hallsberg",
+    "Skövde",
+    "Herrljunga",
+    "Alingsås",
+    "Göteborgs central"
+   ],
+   "majors": [
+    "Hallsberg",
+    "Skövde",
+    "Herrljunga",
+    "Alingsås",
+    "Göteborgs central"
+   ],
+   "vmax": 200,
+   "sections": [],
+   "electrification": "15 kV 16,7 Hz",
+   "protection": "ATC2 / ETCS",
+   "defaultTrain": "sj_x2000",
+   "maxGrade": 0.01,
+   "minSpacing": 3000,
+   "lines": [
+    {
+     "id": "IC",
+     "product": "IC",
+     "label": "IC",
+     "trains": [
+      "sj_x2000"
+     ],
+     "every": 60,
+     "first": "05:40",
+     "last": "22:10",
+     "stops": "major",
+     "num": 14201,
+     "dwell": 60
+    },
+    {
+     "id": "R",
+     "product": "R",
+     "label": "Regionaltåg",
+     "trains": [
+      "sj_x55"
+     ],
+     "every": 60,
+     "first": "05:20",
+     "last": "22:20",
+     "stops": "all",
+     "num": 14251,
+     "dwell": 40
+    },
+    {
+     "id": "GZ",
+     "product": "GZ",
+     "label": "Goederentrein",
+     "trains": [
+      "br193"
+     ],
+     "every": 120,
+     "first": "05:10",
+     "last": "21:10",
+     "stops": [
+      "Hallsberg",
+      "Göteborgs central"
+     ],
+     "freight": true,
+     "num": 14281,
+     "dwell": 0
+    }
+   ],
+   "v90": true,
+   "v90b": true
+  },
+  {
+   "id": "katrineholm-nassjo",
+   "name": "Katrineholm – Norrköping – Linköping – Mjölby – Nässjö",
+   "line": "Södra stambanan",
+   "country": "SE",
+   "cc": "SE",
+   "classes": [
+    "standard_gauge",
+    "unknown"
+   ],
+   "via": [
+    "Katrineholm C",
+    "Norrköping C",
+    "Linköping C",
+    "Mjölby",
+    "Nässjö C"
+   ],
+   "majors": [
+    "Katrineholm C",
+    "Norrköping C",
+    "Linköping C",
+    "Mjölby",
+    "Nässjö C"
+   ],
+   "vmax": 200,
+   "sections": [],
+   "electrification": "15 kV 16,7 Hz",
+   "protection": "ATC2 / ETCS",
+   "defaultTrain": "sj_x2000",
+   "maxGrade": 0.012,
+   "minSpacing": 3000,
+   "lines": [
+    {
+     "id": "IC",
+     "product": "IC",
+     "label": "IC",
+     "trains": [
+      "sj_x2000"
+     ],
+     "every": 60,
+     "first": "05:40",
+     "last": "22:10",
+     "stops": "major",
+     "num": 14301,
+     "dwell": 60
+    },
+    {
+     "id": "R",
+     "product": "R",
+     "label": "Regionaltåg",
+     "trains": [
+      "sj_x55"
+     ],
+     "every": 60,
+     "first": "05:20",
+     "last": "22:20",
+     "stops": "all",
+     "num": 14351,
+     "dwell": 40
+    },
+    {
+     "id": "GZ",
+     "product": "GZ",
+     "label": "Goederentrein",
+     "trains": [
+      "br193"
+     ],
+     "every": 120,
+     "first": "05:10",
+     "last": "21:10",
+     "stops": [
+      "Katrineholm C",
+      "Nässjö C"
+     ],
+     "freight": true,
+     "num": 14381,
+     "dwell": 0
+    }
+   ],
+   "v90": true,
+   "v90b": true
+  },
+  {
+   "id": "nassjo-malmo",
+   "name": "Nässjö – Alvesta – Hässleholm – Lund – Malmö C",
+   "line": "Södra stambanan",
+   "country": "SE",
+   "cc": "SE",
+   "classes": [
+    "standard_gauge",
+    "unknown"
+   ],
+   "via": [
+    "Nässjö C",
+    "Alvesta",
+    "Hässleholm C",
+    "Lund centralstation",
+    "Malmö central"
+   ],
+   "majors": [
+    "Nässjö C",
+    "Alvesta",
+    "Hässleholm C",
+    "Lund centralstation",
+    "Malmö central"
+   ],
+   "vmax": 200,
+   "sections": [],
+   "electrification": "15 kV 16,7 Hz",
+   "protection": "ATC2 / ETCS",
+   "defaultTrain": "sj_x2000",
+   "maxGrade": 0.01,
+   "minSpacing": 3000,
+   "lines": [
+    {
+     "id": "IC",
+     "product": "IC",
+     "label": "IC",
+     "trains": [
+      "sj_x2000"
+     ],
+     "every": 60,
+     "first": "05:40",
+     "last": "22:10",
+     "stops": "major",
+     "num": 14401,
+     "dwell": 60
+    },
+    {
+     "id": "R",
+     "product": "R",
+     "label": "Regionaltåg",
+     "trains": [
+      "sj_x55"
+     ],
+     "every": 60,
+     "first": "05:20",
+     "last": "22:20",
+     "stops": "all",
+     "num": 14451,
+     "dwell": 40
+    },
+    {
+     "id": "GZ",
+     "product": "GZ",
+     "label": "Goederentrein",
+     "trains": [
+      "br193"
+     ],
+     "every": 120,
+     "first": "05:10",
+     "last": "21:10",
+     "stops": [
+      "Nässjö C",
+      "Malmö central"
+     ],
+     "freight": true,
+     "num": 14481,
+     "dwell": 0
+    }
+   ],
+   "v90": true,
+   "v90b": true
+  },
+  {
+   "id": "stockholm-gavle",
+   "name": "Stockholm C – Uppsala – Gävle",
+   "line": "Ostkustbanan",
+   "country": "SE",
+   "cc": "SE",
+   "classes": [
+    "standard_gauge",
+    "unknown"
+   ],
+   "via": [
+    "Stockholm Central",
+    "Uppsala central",
+    "Gävle"
+   ],
+   "majors": [
+    "Stockholm Central",
+    "Uppsala central",
+    "Gävle"
+   ],
+   "vmax": 200,
+   "sections": [],
+   "electrification": "15 kV 16,7 Hz",
+   "protection": "ATC2 / ETCS",
+   "defaultTrain": "sj_x2000",
+   "maxGrade": 0.01,
+   "minSpacing": 3000,
+   "lines": [
+    {
+     "id": "IC",
+     "product": "IC",
+     "label": "IC",
+     "trains": [
+      "sj_x2000"
+     ],
+     "every": 60,
+     "first": "05:40",
+     "last": "22:10",
+     "stops": "major",
+     "num": 14501,
+     "dwell": 60
+    },
+    {
+     "id": "R",
+     "product": "R",
+     "label": "Regionaltåg",
+     "trains": [
+      "sj_x55"
+     ],
+     "every": 60,
+     "first": "05:20",
+     "last": "22:20",
+     "stops": "all",
+     "num": 14551,
+     "dwell": 40
+    },
+    {
+     "id": "GZ",
+     "product": "GZ",
+     "label": "Goederentrein",
+     "trains": [
+      "br193"
+     ],
+     "every": 120,
+     "first": "05:10",
+     "last": "21:10",
+     "stops": [
+      "Stockholm Central",
+      "Gävle"
+     ],
+     "freight": true,
+     "num": 14581,
+     "dwell": 0
+    }
+   ],
+   "v90": true,
+   "v90b": true
+  },
+  {
+   "id": "warszawa-krakow",
+   "name": "Warszawa Centralna – Włoszczowa Północ – Kraków Główny",
+   "line": "CMK (linia 4) · E65",
+   "country": "PL",
+   "cc": "PL",
+   "classes": [
+    "standard_gauge",
+    "unknown"
+   ],
+   "via": [
+    "Warszawa Centralna",
+    "Włoszczowa Północ",
+    "Kraków Główny"
+   ],
+   "majors": [
+    "Warszawa Centralna",
+    "Włoszczowa Północ",
+    "Kraków Główny"
+   ],
+   "vmax": 200,
+   "sections": [],
+   "electrification": "3 kV DC",
+   "protection": "SHP / ETCS L1",
+   "defaultTrain": "pkp_ed250",
+   "maxGrade": 0.008,
+   "minSpacing": 3000,
+   "lines": [
+    {
+     "id": "IC",
+     "product": "IC",
+     "label": "EIP",
+     "trains": [
+      "pkp_ed250"
+     ],
+     "every": 60,
+     "first": "05:40",
+     "last": "22:10",
+     "stops": "major",
+     "num": 15101,
+     "dwell": 90
+    },
+    {
+     "id": "R",
+     "product": "TLK",
+     "label": "TLK / IC",
+     "trains": [
+      "pkp_ed160"
+     ],
+     "every": 60,
+     "first": "05:20",
+     "last": "22:20",
+     "stops": "all",
+     "num": 15151,
+     "dwell": 40
+    },
+    {
+     "id": "GZ",
+     "product": "GZ",
+     "label": "Goederentrein",
+     "trains": [
+      "br193"
+     ],
+     "every": 120,
+     "first": "05:10",
+     "last": "21:10",
+     "stops": [
+      "Warszawa Centralna",
+      "Kraków Główny"
+     ],
+     "freight": true,
+     "num": 15181,
+     "dwell": 0
+    }
+   ],
+   "v90": true,
+   "v90b": true
+  },
+  {
+   "id": "warszawa-gdansk",
+   "name": "Warszawa Centralna – Działdowo – Iława – Malbork – Gdańsk Główny – Gdynia Główna",
+   "line": "E65 (linia 9)",
+   "country": "PL",
+   "cc": "PL",
+   "classes": [
+    "standard_gauge",
+    "unknown"
+   ],
+   "via": [
+    "Warszawa Centralna",
+    "Działdowo",
+    "Iława Główna",
+    "Malbork",
+    "Gdańsk Główny",
+    "Gdynia Główna"
+   ],
+   "majors": [
+    "Warszawa Centralna",
+    "Działdowo",
+    "Iława Główna",
+    "Malbork",
+    "Gdańsk Główny",
+    "Gdynia Główna"
+   ],
+   "vmax": 200,
+   "sections": [],
+   "electrification": "3 kV DC",
+   "protection": "SHP / ETCS L1",
+   "defaultTrain": "pkp_ed250",
+   "maxGrade": 0.008,
+   "minSpacing": 3000,
+   "lines": [
+    {
+     "id": "IC",
+     "product": "IC",
+     "label": "EIP",
+     "trains": [
+      "pkp_ed250"
+     ],
+     "every": 60,
+     "first": "05:40",
+     "last": "22:10",
+     "stops": "major",
+     "num": 15201,
+     "dwell": 90
+    },
+    {
+     "id": "R",
+     "product": "TLK",
+     "label": "TLK / IC",
+     "trains": [
+      "pkp_ed160"
+     ],
+     "every": 60,
+     "first": "05:20",
+     "last": "22:20",
+     "stops": "all",
+     "num": 15251,
+     "dwell": 40
+    },
+    {
+     "id": "GZ",
+     "product": "GZ",
+     "label": "Goederentrein",
+     "trains": [
+      "br193"
+     ],
+     "every": 120,
+     "first": "05:10",
+     "last": "21:10",
+     "stops": [
+      "Warszawa Centralna",
+      "Gdynia Główna"
+     ],
+     "freight": true,
+     "num": 15281,
+     "dwell": 0
+    }
+   ],
+   "v90": true,
+   "v90b": true
+  },
+  {
+   "id": "warszawa-poznan",
+   "name": "Warszawa Centralna – Kutno – Konin – Poznań Główny",
+   "line": "E20 (linia 3)",
+   "country": "PL",
+   "cc": "PL",
+   "classes": [
+    "standard_gauge",
+    "unknown"
+   ],
+   "via": [
+    "Warszawa Centralna",
+    "Kutno",
+    "Konin",
+    "Poznań Główny"
+   ],
+   "majors": [
+    "Warszawa Centralna",
+    "Kutno",
+    "Konin",
+    "Poznań Główny"
+   ],
+   "vmax": 160,
+   "sections": [],
+   "electrification": "3 kV DC",
+   "protection": "SHP / ETCS L1",
+   "defaultTrain": "pkp_ed250",
+   "maxGrade": 0.006,
+   "minSpacing": 3000,
+   "lines": [
+    {
+     "id": "IC",
+     "product": "IC",
+     "label": "EIC",
+     "trains": [
+      "pkp_ed250"
+     ],
+     "every": 60,
+     "first": "05:40",
+     "last": "22:10",
+     "stops": "major",
+     "num": 15301,
+     "dwell": 60
+    },
+    {
+     "id": "R",
+     "product": "TLK",
+     "label": "TLK / IC",
+     "trains": [
+      "pkp_ed160"
+     ],
+     "every": 60,
+     "first": "05:20",
+     "last": "22:20",
+     "stops": "all",
+     "num": 15351,
+     "dwell": 40
+    },
+    {
+     "id": "GZ",
+     "product": "GZ",
+     "label": "Goederentrein",
+     "trains": [
+      "br193"
+     ],
+     "every": 120,
+     "first": "05:10",
+     "last": "21:10",
+     "stops": [
+      "Warszawa Centralna",
+      "Poznań Główny"
+     ],
+     "freight": true,
+     "num": 15381,
+     "dwell": 0
+    }
+   ],
+   "v90": true,
+   "v90b": true
+  },
+  {
+   "id": "wroclaw-krakow",
+   "name": "Wrocław Główny – Opole Główne – Gliwice – Katowice – Kraków Główny",
+   "line": "E30",
+   "country": "PL",
+   "cc": "PL",
+   "classes": [
+    "standard_gauge",
+    "unknown"
+   ],
+   "via": [
+    "Wrocław Główny",
+    "Opole Główne",
+    "Gliwice",
+    "Katowice",
+    "Kraków Główny"
+   ],
+   "majors": [
+    "Wrocław Główny",
+    "Opole Główne",
+    "Gliwice",
+    "Katowice",
+    "Kraków Główny"
+   ],
+   "vmax": 160,
+   "sections": [],
+   "electrification": "3 kV DC",
+   "protection": "SHP / ETCS L1",
+   "defaultTrain": "pkp_ed250",
+   "maxGrade": 0.01,
+   "minSpacing": 3000,
+   "lines": [
+    {
+     "id": "IC",
+     "product": "IC",
+     "label": "IC",
+     "trains": [
+      "pkp_ed250"
+     ],
+     "every": 60,
+     "first": "05:40",
+     "last": "22:10",
+     "stops": "major",
+     "num": 15401,
+     "dwell": 60
+    },
+    {
+     "id": "R",
+     "product": "TLK",
+     "label": "TLK / IC",
+     "trains": [
+      "pkp_ed160"
+     ],
+     "every": 60,
+     "first": "05:20",
+     "last": "22:20",
+     "stops": "all",
+     "num": 15451,
+     "dwell": 40
+    },
+    {
+     "id": "GZ",
+     "product": "GZ",
+     "label": "Goederentrein",
+     "trains": [
+      "br193"
+     ],
+     "every": 120,
+     "first": "05:10",
+     "last": "21:10",
+     "stops": [
+      "Wrocław Główny",
+      "Kraków Główny"
+     ],
+     "freight": true,
+     "num": 15481,
+     "dwell": 0
+    }
+   ],
+   "v90": true,
+   "v90b": true
+  },
+  {
+   "id": "poznan-wroclaw",
+   "name": "Poznań Główny – Leszno – Rawicz – Wrocław Główny",
+   "line": "E59 (linia 271)",
+   "country": "PL",
+   "cc": "PL",
+   "classes": [
+    "standard_gauge",
+    "unknown"
+   ],
+   "via": [
+    "Poznań Główny",
+    "Wrocław Główny"
+   ],
+   "majors": [
+    "Poznań Główny",
+    "Leszno",
+    "Rawicz",
+    "Wrocław Główny"
+   ],
+   "vmax": 160,
+   "sections": [],
+   "electrification": "3 kV DC",
+   "protection": "SHP / ETCS L1",
+   "defaultTrain": "pkp_ed250",
+   "maxGrade": 0.006,
+   "minSpacing": 3000,
+   "lines": [
+    {
+     "id": "IC",
+     "product": "IC",
+     "label": "IC",
+     "trains": [
+      "pkp_ed250"
+     ],
+     "every": 60,
+     "first": "05:40",
+     "last": "22:10",
+     "stops": "major",
+     "num": 15501,
+     "dwell": 60
+    },
+    {
+     "id": "R",
+     "product": "TLK",
+     "label": "TLK / IC",
+     "trains": [
+      "pkp_ed160"
+     ],
+     "every": 60,
+     "first": "05:20",
+     "last": "22:20",
+     "stops": "all",
+     "num": 15551,
+     "dwell": 40
+    },
+    {
+     "id": "GZ",
+     "product": "GZ",
+     "label": "Goederentrein",
+     "trains": [
+      "br193"
+     ],
+     "every": 120,
+     "first": "05:10",
+     "last": "21:10",
+     "stops": [
+      "Poznań Główny",
+      "Wrocław Główny"
+     ],
+     "freight": true,
+     "num": 15581,
+     "dwell": 0
+    }
+   ],
+   "v90": true,
+   "v90b": true
+  },
+  {
+   "id": "praha-ceska-trebova",
+   "name": "Praha hl.n. – Kolín – Pardubice – Česká Třebová",
+   "line": "1. koridor (trať 010)",
+   "country": "CZ",
+   "cc": "CZ",
+   "classes": [
+    "standard_gauge",
+    "unknown"
+   ],
+   "via": [
+    "Praha hlavní nádraží",
+    "Kolín",
+    "Pardubice hlavní nádraží",
+    "Česká Třebová"
+   ],
+   "majors": [
+    "Praha hlavní nádraží",
+    "Kolín",
+    "Pardubice hlavní nádraží",
+    "Česká Třebová"
+   ],
+   "vmax": 160,
+   "sections": [],
+   "electrification": "3 kV DC",
+   "protection": "LS / ETCS",
+   "defaultTrain": "cd_railjet",
+   "maxGrade": 0.01,
+   "minSpacing": 3000,
+   "lines": [
+    {
+     "id": "IC",
+     "product": "IC",
+     "label": "railjet",
+     "trains": [
+      "cd_railjet"
+     ],
+     "every": 60,
+     "first": "05:40",
+     "last": "22:10",
+     "stops": "major",
+     "num": 16101,
+     "dwell": 60
+    },
+    {
+     "id": "R",
+     "product": "R",
+     "label": "Rychlík",
+     "trains": [
+      "cd_regiopanter"
+     ],
+     "every": 60,
+     "first": "05:20",
+     "last": "22:20",
+     "stops": "all",
+     "num": 16151,
+     "dwell": 40
+    },
+    {
+     "id": "GZ",
+     "product": "GZ",
+     "label": "Goederentrein",
+     "trains": [
+      "br193"
+     ],
+     "every": 120,
+     "first": "05:10",
+     "last": "21:10",
+     "stops": [
+      "Praha hlavní nádraží",
+      "Česká Třebová"
+     ],
+     "freight": true,
+     "num": 16181,
+     "dwell": 0
+    }
+   ],
+   "v90": true,
+   "v90b": true
+  },
+  {
+   "id": "ceska-trebova-brno",
+   "name": "Česká Třebová – Svitavy – Blansko – Brno hl.n.",
+   "line": "Trať 260",
+   "country": "CZ",
+   "cc": "CZ",
+   "classes": [
+    "standard_gauge",
+    "unknown"
+   ],
+   "via": [
+    "Česká Třebová",
+    "Svitavy",
+    "Blansko",
+    "Brno hlavní nádraží"
+   ],
+   "majors": [
+    "Česká Třebová",
+    "Svitavy",
+    "Blansko",
+    "Brno hlavní nádraží"
+   ],
+   "vmax": 160,
+   "sections": [],
+   "electrification": "3 kV DC",
+   "protection": "LS / ETCS",
+   "defaultTrain": "cd_railjet",
+   "maxGrade": 0.012,
+   "minSpacing": 3000,
+   "lines": [
+    {
+     "id": "IC",
+     "product": "IC",
+     "label": "railjet",
+     "trains": [
+      "cd_railjet"
+     ],
+     "every": 60,
+     "first": "05:40",
+     "last": "22:10",
+     "stops": "major",
+     "num": 16201,
+     "dwell": 60
+    },
+    {
+     "id": "R",
+     "product": "R",
+     "label": "Rychlík",
+     "trains": [
+      "cd_regiopanter"
+     ],
+     "every": 60,
+     "first": "05:20",
+     "last": "22:20",
+     "stops": "all",
+     "num": 16251,
+     "dwell": 40
+    },
+    {
+     "id": "GZ",
+     "product": "GZ",
+     "label": "Goederentrein",
+     "trains": [
+      "br193"
+     ],
+     "every": 120,
+     "first": "05:10",
+     "last": "21:10",
+     "stops": [
+      "Česká Třebová",
+      "Brno hlavní nádraží"
+     ],
+     "freight": true,
+     "num": 16281,
+     "dwell": 0
+    }
+   ],
+   "v90": true,
+   "v90b": true
+  },
+  {
+   "id": "ceska-trebova-ostrava",
+   "name": "Česká Třebová – Zábřeh – Olomouc – Přerov – Hranice – Ostrava-Svinov – Bohumín",
+   "line": "2./3. koridor (trať 270)",
+   "country": "CZ",
+   "cc": "CZ",
+   "classes": [
+    "standard_gauge",
+    "unknown"
+   ],
+   "via": [
+    "Česká Třebová",
+    "Olomouc hlavní nádraží",
+    "Bohumín"
+   ],
+   "majors": [
+    "Česká Třebová",
+    "Zábřeh na Moravě",
+    "Olomouc hlavní nádraží",
+    "Přerov",
+    "Hranice na Moravě",
+    "Ostrava-Svinov",
+    "Bohumín"
+   ],
+   "vmax": 160,
+   "sections": [],
+   "electrification": "3 kV DC",
+   "protection": "LS / ETCS",
+   "defaultTrain": "cd_railjet",
+   "maxGrade": 0.01,
+   "minSpacing": 3000,
+   "lines": [
+    {
+     "id": "IC",
+     "product": "IC",
+     "label": "railjet",
+     "trains": [
+      "cd_railjet"
+     ],
+     "every": 60,
+     "first": "05:40",
+     "last": "22:10",
+     "stops": "major",
+     "num": 16301,
+     "dwell": 60
+    },
+    {
+     "id": "R",
+     "product": "R",
+     "label": "Rychlík",
+     "trains": [
+      "cd_regiopanter"
+     ],
+     "every": 60,
+     "first": "05:20",
+     "last": "22:20",
+     "stops": "all",
+     "num": 16351,
+     "dwell": 40
+    },
+    {
+     "id": "GZ",
+     "product": "GZ",
+     "label": "Goederentrein",
+     "trains": [
+      "br193"
+     ],
+     "every": 120,
+     "first": "05:10",
+     "last": "21:10",
+     "stops": [
+      "Česká Třebová",
+      "Bohumín"
+     ],
+     "freight": true,
+     "num": 16381,
+     "dwell": 0
+    }
+   ],
+   "v90": true,
+   "v90b": true
+  },
+  {
+   "id": "praha-decin",
+   "name": "Praha hl.n. – Kralupy nad Vltavou – Ústí nad Labem – Děčín hl.n.",
+   "line": "1. koridor (trať 090)",
+   "country": "CZ",
+   "cc": "CZ",
+   "classes": [
+    "standard_gauge",
+    "unknown"
+   ],
+   "via": [
+    "Praha hlavní nádraží",
+    "Kralupy nad Vltavou",
+    "Ústí nad Labem hlavní nádraží",
+    "Děčín hlavní nádraží"
+   ],
+   "majors": [
+    "Praha hlavní nádraží",
+    "Kralupy nad Vltavou",
+    "Ústí nad Labem hlavní nádraží",
+    "Děčín hlavní nádraží"
+   ],
+   "vmax": 140,
+   "sections": [],
+   "electrification": "3 kV DC",
+   "protection": "LS / ETCS",
+   "defaultTrain": "cd_railjet",
+   "maxGrade": 0.01,
+   "minSpacing": 3000,
+   "lines": [
+    {
+     "id": "IC",
+     "product": "IC",
+     "label": "EC",
+     "trains": [
+      "cd_railjet"
+     ],
+     "every": 60,
+     "first": "05:40",
+     "last": "22:10",
+     "stops": "major",
+     "num": 16401,
+     "dwell": 60
+    },
+    {
+     "id": "R",
+     "product": "R",
+     "label": "Rychlík",
+     "trains": [
+      "cd_regiopanter"
+     ],
+     "every": 60,
+     "first": "05:20",
+     "last": "22:20",
+     "stops": "all",
+     "num": 16451,
+     "dwell": 40
+    },
+    {
+     "id": "GZ",
+     "product": "GZ",
+     "label": "Goederentrein",
+     "trains": [
+      "br193"
+     ],
+     "every": 120,
+     "first": "05:10",
+     "last": "21:10",
+     "stops": [
+      "Praha hlavní nádraží",
+      "Děčín hlavní nádraží"
+     ],
+     "freight": true,
+     "num": 16481,
+     "dwell": 0
+    }
+   ],
+   "v90": true,
+   "v90b": true
+  },
+  {
+   "id": "brno-wien",
+   "name": "Brno hl.n. – Břeclav – Hohenau – Wien Hbf",
+   "line": "2. koridor · Nordbahn",
+   "country": "CZ",
+   "cc": "CZ,AT",
+   "classes": [
+    "standard_gauge",
+    "unknown"
+   ],
+   "via": [
+    "Brno hlavní nádraží",
+    "Břeclav",
+    "Wien Hauptbahnhof"
+   ],
+   "majors": [
+    "Brno hlavní nádraží",
+    "Břeclav",
+    "Wien Hauptbahnhof"
+   ],
+   "vmax": 160,
+   "sections": [],
+   "electrification": "25 kV 50 Hz / 15 kV 16,7 Hz",
+   "protection": "LS / PZB / ETCS",
+   "defaultTrain": "cd_railjet",
+   "maxGrade": 0.01,
+   "minSpacing": 3000,
+   "lines": [
+    {
+     "id": "IC",
+     "product": "IC",
+     "label": "railjet",
+     "trains": [
+      "cd_railjet"
+     ],
+     "every": 60,
+     "first": "05:40",
+     "last": "22:10",
+     "stops": "major",
+     "num": 16501,
+     "dwell": 60
+    },
+    {
+     "id": "GZ",
+     "product": "GZ",
+     "label": "Goederentrein",
+     "trains": [
+      "br193"
+     ],
+     "every": 120,
+     "first": "05:10",
+     "last": "21:10",
+     "stops": [
+      "Brno hlavní nádraží",
+      "Wien Hauptbahnhof"
+     ],
+     "freight": true,
+     "num": 16581,
+     "dwell": 0
+    }
+   ],
+   "v90": true,
+   "v90b": true
+  },
+  {
+   "id": "wien-budapest",
+   "name": "Wien Hbf – Hegyeshalom – Győr – Tatabánya – Budapest-Kelenföld",
+   "line": "Ostbahn · MÁV 1",
+   "country": "HU",
+   "cc": "AT,HU",
+   "classes": [
+    "standard_gauge",
+    "unknown"
+   ],
+   "via": [
+    "Wien Hauptbahnhof",
+    "Hegyeshalom",
+    "Győr",
+    "Tatabánya",
+    "Budapest-Kelenföld"
+   ],
+   "majors": [
+    "Wien Hauptbahnhof",
+    "Hegyeshalom",
+    "Győr",
+    "Tatabánya",
+    "Budapest-Kelenföld"
+   ],
+   "vmax": 160,
+   "sections": [],
+   "electrification": "15 kV 16,7 Hz / 25 kV 50 Hz",
+   "protection": "PZB / EVM / ETCS",
+   "defaultTrain": "obb_railjet",
+   "maxGrade": 0.01,
+   "minSpacing": 3000,
+   "lines": [
+    {
+     "id": "IC",
+     "product": "IC",
+     "label": "railjet",
+     "trains": [
+      "obb_railjet"
+     ],
+     "every": 60,
+     "first": "05:40",
+     "last": "22:10",
+     "stops": "major",
+     "num": 17101,
+     "dwell": 60
+    },
+    {
+     "id": "GZ",
+     "product": "GZ",
+     "label": "Goederentrein",
+     "trains": [
+      "br193"
+     ],
+     "every": 120,
+     "first": "05:10",
+     "last": "21:10",
+     "stops": [
+      "Wien Hauptbahnhof",
+      "Budapest-Kelenföld"
+     ],
+     "freight": true,
+     "num": 17181,
+     "dwell": 0
+    }
+   ],
+   "v90": true,
+   "v90b": true
+  },
+  {
+   "id": "budapest-debrecen",
+   "name": "Budapest-Nyugati – Cegléd – Szolnok – Debrecen",
+   "line": "MÁV 100a / 100",
+   "country": "HU",
+   "cc": "HU",
+   "classes": [
+    "standard_gauge",
+    "unknown"
+   ],
+   "via": [
+    "Budapest-Nyugati",
+    "Cegléd",
+    "Szolnok",
+    "Debrecen"
+   ],
+   "majors": [
+    "Budapest-Nyugati",
+    "Cegléd",
+    "Szolnok",
+    "Debrecen"
+   ],
+   "vmax": 160,
+   "sections": [],
+   "electrification": "25 kV 50 Hz",
+   "protection": "EVM / ETCS",
+   "defaultTrain": "mav_flirt",
+   "maxGrade": 0.006,
+   "minSpacing": 3000,
+   "lines": [
+    {
+     "id": "IC",
+     "product": "IC",
+     "label": "IC",
+     "trains": [
+      "mav_flirt"
+     ],
+     "every": 60,
+     "first": "05:40",
+     "last": "22:10",
+     "stops": "major",
+     "num": 17201,
+     "dwell": 60
+    },
+    {
+     "id": "R",
+     "product": "Z",
+     "label": "Zónázó",
+     "trains": [
+      "mav_flirt"
+     ],
+     "every": 60,
+     "first": "05:20",
+     "last": "22:20",
+     "stops": "all",
+     "num": 17251,
+     "dwell": 40
+    },
+    {
+     "id": "GZ",
+     "product": "GZ",
+     "label": "Goederentrein",
+     "trains": [
+      "br193"
+     ],
+     "every": 120,
+     "first": "05:10",
+     "last": "21:10",
+     "stops": [
+      "Budapest-Nyugati",
+      "Debrecen"
+     ],
+     "freight": true,
+     "num": 17281,
+     "dwell": 0
+    }
+   ],
+   "v90": true,
+   "v90b": true
+  },
+  {
+   "id": "budapest-miskolc",
+   "name": "Budapest-Keleti – Hatvan – Füzesabony – Miskolc-Tiszai",
+   "line": "MÁV 80",
+   "country": "HU",
+   "cc": "HU",
+   "classes": [
+    "standard_gauge",
+    "unknown"
+   ],
+   "via": [
+    "Budapest-Keleti",
+    "Miskolc-Tiszai"
+   ],
+   "majors": [
+    "Budapest-Keleti",
+    "Hatvan",
+    "Füzesabony",
+    "Miskolc-Tiszai"
+   ],
+   "vmax": 160,
+   "sections": [],
+   "electrification": "25 kV 50 Hz",
+   "protection": "EVM / ETCS",
+   "defaultTrain": "mav_flirt",
+   "maxGrade": 0.008,
+   "minSpacing": 3000,
+   "lines": [
+    {
+     "id": "IC",
+     "product": "IC",
+     "label": "IC",
+     "trains": [
+      "mav_flirt"
+     ],
+     "every": 60,
+     "first": "05:40",
+     "last": "22:10",
+     "stops": "major",
+     "num": 17301,
+     "dwell": 60
+    },
+    {
+     "id": "R",
+     "product": "Z",
+     "label": "Zónázó",
+     "trains": [
+      "mav_flirt"
+     ],
+     "every": 60,
+     "first": "05:20",
+     "last": "22:20",
+     "stops": "all",
+     "num": 17351,
+     "dwell": 40
+    },
+    {
+     "id": "GZ",
+     "product": "GZ",
+     "label": "Goederentrein",
+     "trains": [
+      "br193"
+     ],
+     "every": 120,
+     "first": "05:10",
+     "last": "21:10",
+     "stops": [
+      "Budapest-Keleti",
+      "Miskolc-Tiszai"
+     ],
+     "freight": true,
+     "num": 17381,
+     "dwell": 0
+    }
+   ],
+   "v90": true,
+   "v90b": true
+  },
+  {
+   "id": "budapest-szeged",
+   "name": "Budapest-Nyugati – Cegléd – Kecskemét – Szeged",
+   "line": "MÁV 140",
+   "country": "HU",
+   "cc": "HU",
+   "classes": [
+    "standard_gauge",
+    "unknown"
+   ],
+   "via": [
+    "Budapest-Nyugati",
+    "Cegléd",
+    "Kecskemét",
+    "Szeged"
+   ],
+   "majors": [
+    "Budapest-Nyugati",
+    "Cegléd",
+    "Kecskemét",
+    "Szeged"
+   ],
+   "vmax": 160,
+   "sections": [],
+   "electrification": "25 kV 50 Hz",
+   "protection": "EVM / ETCS",
+   "defaultTrain": "mav_flirt",
+   "maxGrade": 0.006,
+   "minSpacing": 3000,
+   "lines": [
+    {
+     "id": "IC",
+     "product": "IC",
+     "label": "IC",
+     "trains": [
+      "mav_flirt"
+     ],
+     "every": 60,
+     "first": "05:40",
+     "last": "22:10",
+     "stops": "major",
+     "num": 17401,
+     "dwell": 60
+    },
+    {
+     "id": "R",
+     "product": "Z",
+     "label": "Zónázó",
+     "trains": [
+      "mav_flirt"
+     ],
+     "every": 60,
+     "first": "05:20",
+     "last": "22:20",
+     "stops": "all",
+     "num": 17451,
+     "dwell": 40
+    },
+    {
+     "id": "GZ",
+     "product": "GZ",
+     "label": "Goederentrein",
+     "trains": [
+      "br193"
+     ],
+     "every": 120,
+     "first": "05:10",
+     "last": "21:10",
+     "stops": [
+      "Budapest-Nyugati",
+      "Szeged"
+     ],
+     "freight": true,
+     "num": 17481,
+     "dwell": 0
+    }
+   ],
+   "v90": true,
+   "v90b": true,
+   "straightTail": true
+  },
+  {
+   "id": "budapest-siofok",
+   "name": "Budapest-Kelenföld – Székesfehérvár – Siófok",
+   "line": "MÁV 30",
+   "country": "HU",
+   "cc": "HU",
+   "classes": [
+    "standard_gauge",
+    "unknown"
+   ],
+   "via": [
+    "Budapest-Kelenföld",
+    "Székesfehérvár",
+    "Siófok"
+   ],
+   "majors": [
+    "Budapest-Kelenföld",
+    "Székesfehérvár",
+    "Siófok"
+   ],
+   "vmax": 160,
+   "sections": [],
+   "electrification": "25 kV 50 Hz",
+   "protection": "EVM / ETCS",
+   "defaultTrain": "mav_flirt",
+   "maxGrade": 0.01,
+   "minSpacing": 3000,
+   "lines": [
+    {
+     "id": "IC",
+     "product": "IC",
+     "label": "IC",
+     "trains": [
+      "mav_flirt"
+     ],
+     "every": 60,
+     "first": "05:40",
+     "last": "22:10",
+     "stops": "major",
+     "num": 17501,
+     "dwell": 60
+    },
+    {
+     "id": "R",
+     "product": "Z",
+     "label": "Zónázó",
+     "trains": [
+      "mav_flirt"
+     ],
+     "every": 60,
+     "first": "05:20",
+     "last": "22:20",
+     "stops": "all",
+     "num": 17551,
+     "dwell": 40
+    },
+    {
+     "id": "GZ",
+     "product": "GZ",
+     "label": "Goederentrein",
+     "trains": [
+      "br193"
+     ],
+     "every": 120,
+     "first": "05:10",
+     "last": "21:10",
+     "stops": [
+      "Budapest-Kelenföld",
+      "Siófok"
+     ],
+     "freight": true,
+     "num": 17581,
+     "dwell": 0
+    }
+   ],
+   "v90": true,
+   "v90b": true
+  },
+  {
+   "id": "madrid-cordoba",
+   "name": "Madrid Puerta de Atocha – Ciudad Real – Puertollano – Córdoba",
+   "line": "LAV Madrid–Sevilla",
+   "country": "ES",
+   "cc": "ES",
+   "classes": [
+    "standard_gauge",
+    "unknown"
+   ],
+   "via": [
+    "Madrid-Puerta de Atocha-Almudena Grandes",
+    "Ciudad Real",
+    "Puertollano",
+    "Córdoba Julio Anguita"
+   ],
+   "majors": [
+    "Madrid-Puerta de Atocha-Almudena Grandes",
+    "Ciudad Real",
+    "Puertollano",
+    "Córdoba Julio Anguita"
+   ],
+   "vmax": 300,
+   "sections": [],
+   "electrification": "25 kV 50 Hz",
+   "protection": "LZB / ETCS / ASFA",
+   "defaultTrain": "renfe_s103",
+   "maxGrade": 0.0125,
+   "minSpacing": 3000,
+   "lines": [
+    {
+     "id": "IC",
+     "product": "IC",
+     "label": "AVE",
+     "trains": [
+      "renfe_s103"
+     ],
+     "every": 60,
+     "first": "05:40",
+     "last": "22:10",
+     "stops": "major",
+     "num": 13301,
+     "dwell": 90
+    },
+    {
+     "id": "R",
+     "product": "Avant",
+     "label": "Avant",
+     "trains": [
+      "renfe_s114"
+     ],
+     "every": 60,
+     "first": "05:20",
+     "last": "22:20",
+     "stops": "all",
+     "num": 13351,
+     "dwell": 40
+    }
+   ],
+   "v90": true,
+   "v90b": true
+  },
+  {
+   "id": "zaragoza-tarragona",
+   "name": "Zaragoza-Delicias – Lleida-Pirineus – Camp de Tarragona",
+   "line": "LAV Madrid–Barcelona",
+   "country": "ES",
+   "cc": "ES",
+   "classes": [
+    "standard_gauge",
+    "unknown"
+   ],
+   "via": [
+    "Zaragoza-Delicias",
+    "Lleida-Pirineus",
+    "Camp de Tarragona"
+   ],
+   "majors": [
+    "Zaragoza-Delicias",
+    "Lleida-Pirineus",
+    "Camp de Tarragona"
+   ],
+   "vmax": 300,
+   "sections": [],
+   "electrification": "25 kV 50 Hz",
+   "protection": "LZB / ETCS / ASFA",
+   "defaultTrain": "renfe_s103",
+   "maxGrade": 0.03,
+   "minSpacing": 3000,
+   "lines": [
+    {
+     "id": "IC",
+     "product": "IC",
+     "label": "AVE",
+     "trains": [
+      "renfe_s103"
+     ],
+     "every": 60,
+     "first": "05:40",
+     "last": "22:10",
+     "stops": "major",
+     "num": 13201,
+     "dwell": 90
+    },
+    {
+     "id": "R",
+     "product": "Avant",
+     "label": "Avant",
+     "trains": [
+      "renfe_s114"
+     ],
+     "every": 60,
+     "first": "05:20",
+     "last": "22:20",
+     "stops": "all",
+     "num": 13251,
+     "dwell": 40
+    }
+   ],
+   "v90": true,
+   "v90b": true
   }
  ]
 }

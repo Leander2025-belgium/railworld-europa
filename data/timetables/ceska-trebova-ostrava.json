@@ -1,0 +1,207 @@
+{
+ "routeId": "ceska-trebova-ostrava",
+ "note": "Gegenereerde dienstregeling naar het patroon van het werkelijke aanbod (geen officiële dienstregeling).",
+ "lines": [
+  {
+   "id": "IC",
+   "product": "IC",
+   "label": "railjet",
+   "trains": [
+    "cd_railjet"
+   ],
+   "every": 60,
+   "dwell": 60,
+   "freight": false,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "05:40",
+     "last": "22:10",
+     "stops": [
+      "ceska-trebova",
+      "trebovice-v-cechach",
+      "rudoltice-v-cechach",
+      "zabreh-na-morave",
+      "lukavice-na-morave",
+      "mohelnice",
+      "cervenka",
+      "stepanov",
+      "olomouc-hlavni-nadrazi",
+      "grygov",
+      "brodek-u-prerova",
+      "prosenice",
+      "lipnik-nad-becvou",
+      "drahotuse",
+      "hranice-na-morave",
+      "polom",
+      "suchdol-nad-odrou",
+      "studenka",
+      "jistebnik",
+      "ostrava-svinov",
+      "bohumin"
+     ],
+     "origin": "Česká Třebová",
+     "dest": "Bohumín",
+     "num": 16301
+    },
+    {
+     "dir": -1,
+     "first": "05:40",
+     "last": "22:10",
+     "stops": [
+      "bohumin",
+      "ostrava-svinov",
+      "jistebnik",
+      "studenka",
+      "suchdol-nad-odrou",
+      "polom",
+      "hranice-na-morave",
+      "drahotuse",
+      "lipnik-nad-becvou",
+      "prosenice",
+      "brodek-u-prerova",
+      "grygov",
+      "olomouc-hlavni-nadrazi",
+      "stepanov",
+      "cervenka",
+      "mohelnice",
+      "lukavice-na-morave",
+      "zabreh-na-morave",
+      "rudoltice-v-cechach",
+      "trebovice-v-cechach",
+      "ceska-trebova"
+     ],
+     "origin": "Bohumín",
+     "dest": "Česká Třebová",
+     "num": 16302
+    }
+   ]
+  },
+  {
+   "id": "R",
+   "product": "R",
+   "label": "Rychlík",
+   "trains": [
+    "cd_regiopanter"
+   ],
+   "every": 60,
+   "dwell": 40,
+   "freight": false,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "05:20",
+     "last": "22:20",
+     "stops": [
+      "ceska-trebova",
+      "trebovice-v-cechach",
+      "rudoltice-v-cechach",
+      "krasikov",
+      "hostejn",
+      "zabreh-na-morave",
+      "lukavice-na-morave",
+      "mohelnice",
+      "cervenka",
+      "stepanov",
+      "olomouc-hlavni-nadrazi",
+      "grygov",
+      "brodek-u-prerova",
+      "rokytnice-u-prerova",
+      "prosenice",
+      "osek-nad-becvou",
+      "lipnik-nad-becvou",
+      "drahotuse",
+      "hranice-na-morave",
+      "belotin",
+      "polom",
+      "suchdol-nad-odrou",
+      "hladke-zivotice",
+      "studenka",
+      "jistebnik",
+      "polanka-nad-odrou",
+      "ostrava-svinov",
+      "bohumin"
+     ],
+     "origin": "Česká Třebová",
+     "dest": "Bohumín",
+     "num": 16351
+    },
+    {
+     "dir": -1,
+     "first": "05:20",
+     "last": "22:20",
+     "stops": [
+      "bohumin",
+      "ostrava-svinov",
+      "polanka-nad-odrou",
+      "jistebnik",
+      "studenka",
+      "hladke-zivotice",
+      "suchdol-nad-odrou",
+      "polom",
+      "belotin",
+      "hranice-na-morave",
+      "drahotuse",
+      "lipnik-nad-becvou",
+      "osek-nad-becvou",
+      "prosenice",
+      "rokytnice-u-prerova",
+      "brodek-u-prerova",
+      "grygov",
+      "olomouc-hlavni-nadrazi",
+      "stepanov",
+      "cervenka",
+      "mohelnice",
+      "lukavice-na-morave",
+      "zabreh-na-morave",
+      "hostejn",
+      "krasikov",
+      "rudoltice-v-cechach",
+      "trebovice-v-cechach",
+      "ceska-trebova"
+     ],
+     "origin": "Bohumín",
+     "dest": "Česká Třebová",
+     "num": 16352
+    }
+   ]
+  },
+  {
+   "id": "GZ",
+   "product": "GZ",
+   "label": "Goederentrein",
+   "trains": [
+    "br193"
+   ],
+   "every": 120,
+   "dwell": 60,
+   "freight": true,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "05:10",
+     "last": "21:10",
+     "stops": [
+      "ceska-trebova",
+      "bohumin"
+     ],
+     "origin": "Česká Třebová",
+     "dest": "Bohumín",
+     "num": 16381
+    },
+    {
+     "dir": -1,
+     "first": "05:10",
+     "last": "21:10",
+     "stops": [
+      "bohumin",
+      "ceska-trebova"
+     ],
+     "origin": "Bohumín",
+     "dest": "Česká Třebová",
+     "num": 16382
+    }
+   ]
+  }
+ ]
+}

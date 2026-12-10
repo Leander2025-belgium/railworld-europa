@@ -1,0 +1,161 @@
+{
+ "routeId": "verona-venezia",
+ "note": "Gegenereerde dienstregeling naar het patroon van het werkelijke aanbod (geen officiële dienstregeling).",
+ "lines": [
+  {
+   "id": "IC",
+   "product": "IC",
+   "label": "Frecciarossa",
+   "trains": [
+    "fs_etr1000"
+   ],
+   "every": 60,
+   "dwell": 60,
+   "freight": false,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "05:40",
+     "last": "22:10",
+     "stops": [
+      "verona-porta-nuova",
+      "verona-porta-vescovo",
+      "san-bonifacio",
+      "altavilla-tavernelle",
+      "vicenza",
+      "grisignano-di-zocco",
+      "padova",
+      "dolo",
+      "venezia-mestre",
+      "venezia-santa-lucia"
+     ],
+     "origin": "Verona Porta Nuova",
+     "dest": "Venezia Santa Lucia",
+     "num": 12701
+    },
+    {
+     "dir": -1,
+     "first": "05:40",
+     "last": "22:10",
+     "stops": [
+      "venezia-santa-lucia",
+      "venezia-mestre",
+      "dolo",
+      "padova",
+      "grisignano-di-zocco",
+      "vicenza",
+      "altavilla-tavernelle",
+      "san-bonifacio",
+      "verona-porta-vescovo",
+      "verona-porta-nuova"
+     ],
+     "origin": "Venezia Santa Lucia",
+     "dest": "Verona Porta Nuova",
+     "num": 12702
+    }
+   ]
+  },
+  {
+   "id": "R",
+   "product": "R",
+   "label": "Regionale",
+   "trains": [
+    "tn_pop"
+   ],
+   "every": 60,
+   "dwell": 40,
+   "freight": false,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "05:20",
+     "last": "22:20",
+     "stops": [
+      "verona-porta-nuova",
+      "verona-porta-vescovo",
+      "caldiero",
+      "san-bonifacio",
+      "lonigo",
+      "montebello",
+      "altavilla-tavernelle",
+      "vicenza",
+      "grisignano-di-zocco",
+      "mestrino",
+      "padova",
+      "busa-di-vigonza",
+      "dolo",
+      "mira-mirano",
+      "venezia-mestre",
+      "venezia-santa-lucia"
+     ],
+     "origin": "Verona Porta Nuova",
+     "dest": "Venezia Santa Lucia",
+     "num": 12751
+    },
+    {
+     "dir": -1,
+     "first": "05:20",
+     "last": "22:20",
+     "stops": [
+      "venezia-santa-lucia",
+      "venezia-mestre",
+      "mira-mirano",
+      "dolo",
+      "busa-di-vigonza",
+      "padova",
+      "mestrino",
+      "grisignano-di-zocco",
+      "vicenza",
+      "altavilla-tavernelle",
+      "montebello",
+      "lonigo",
+      "san-bonifacio",
+      "caldiero",
+      "verona-porta-vescovo",
+      "verona-porta-nuova"
+     ],
+     "origin": "Venezia Santa Lucia",
+     "dest": "Verona Porta Nuova",
+     "num": 12752
+    }
+   ]
+  },
+  {
+   "id": "GZ",
+   "product": "GZ",
+   "label": "Goederentrein",
+   "trains": [
+    "br193"
+   ],
+   "every": 120,
+   "dwell": 60,
+   "freight": true,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "05:10",
+     "last": "21:10",
+     "stops": [
+      "verona-porta-nuova",
+      "venezia-santa-lucia"
+     ],
+     "origin": "Verona Porta Nuova",
+     "dest": "Venezia Santa Lucia",
+     "num": 12781
+    },
+    {
+     "dir": -1,
+     "first": "05:10",
+     "last": "21:10",
+     "stops": [
+      "venezia-santa-lucia",
+      "verona-porta-nuova"
+     ],
+     "origin": "Venezia Santa Lucia",
+     "dest": "Verona Porta Nuova",
+     "num": 12782
+    }
+   ]
+  }
+ ]
+}

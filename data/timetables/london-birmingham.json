@@ -1,0 +1,156 @@
+{
+ "routeId": "london-birmingham",
+ "note": "Gegenereerde dienstregeling naar het patroon van het werkelijke aanbod (geen officiële dienstregeling).",
+ "lines": [
+  {
+   "id": "IC",
+   "product": "IC",
+   "label": "IC",
+   "trains": [
+    "avanti_390"
+   ],
+   "every": 60,
+   "dwell": 60,
+   "freight": false,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "05:40",
+     "last": "22:10",
+     "stops": [
+      "london-euston",
+      "south-hampstead",
+      "headstone-lane",
+      "carpenders-park",
+      "watford-junction",
+      "kings-langley",
+      "apsley",
+      "berkhamsted",
+      "tring",
+      "cheddington",
+      "leighton-buzzard",
+      "bletchley",
+      "milton-keynes-central",
+      "wolverton",
+      "rugby",
+      "coventry",
+      "berkswell",
+      "hampton-in-arden",
+      "birmingham-international",
+      "lea-hall",
+      "birmingham-new-street"
+     ],
+     "origin": "London Euston",
+     "dest": "Birmingham New Street",
+     "num": 10101
+    },
+    {
+     "dir": -1,
+     "first": "05:40",
+     "last": "22:10",
+     "stops": [
+      "birmingham-new-street",
+      "lea-hall",
+      "birmingham-international",
+      "hampton-in-arden",
+      "berkswell",
+      "coventry",
+      "rugby",
+      "wolverton",
+      "milton-keynes-central",
+      "bletchley",
+      "leighton-buzzard",
+      "cheddington",
+      "tring",
+      "berkhamsted",
+      "apsley",
+      "kings-langley",
+      "watford-junction",
+      "carpenders-park",
+      "headstone-lane",
+      "south-hampstead",
+      "london-euston"
+     ],
+     "origin": "Birmingham New Street",
+     "dest": "London Euston",
+     "num": 10102
+    }
+   ]
+  },
+  {
+   "id": "R",
+   "product": "R",
+   "label": "Regional",
+   "trains": [
+    "gb_class350"
+   ],
+   "every": 60,
+   "dwell": 40,
+   "freight": false,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "05:20",
+     "last": "22:20",
+     "stops": [
+      "london-euston",
+      "south-hampstead",
+      "headstone-lane",
+      "carpenders-park",
+      "watford-junction",
+      "kings-langley",
+      "apsley",
+      "berkhamsted",
+      "tring",
+      "cheddington",
+      "leighton-buzzard",
+      "bletchley",
+      "milton-keynes-central",
+      "wolverton",
+      "rugby",
+      "coventry",
+      "berkswell",
+      "hampton-in-arden",
+      "birmingham-international",
+      "lea-hall",
+      "birmingham-new-street"
+     ],
+     "origin": "London Euston",
+     "dest": "Birmingham New Street",
+     "num": 10151
+    },
+    {
+     "dir": -1,
+     "first": "05:20",
+     "last": "22:20",
+     "stops": [
+      "birmingham-new-street",
+      "lea-hall",
+      "birmingham-international",
+      "hampton-in-arden",
+      "berkswell",
+      "coventry",
+      "rugby",
+      "wolverton",
+      "milton-keynes-central",
+      "bletchley",
+      "leighton-buzzard",
+      "cheddington",
+      "tring",
+      "berkhamsted",
+      "apsley",
+      "kings-langley",
+      "watford-junction",
+      "carpenders-park",
+      "headstone-lane",
+      "south-hampstead",
+      "london-euston"
+     ],
+     "origin": "Birmingham New Street",
+     "dest": "London Euston",
+     "num": 10152
+    }
+   ]
+  }
+ ]
+}
