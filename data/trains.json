@@ -8202,6 +8202,2541 @@
      "lampY": 0.85
     }
    }
+  },
+  {
+   "id": "ns_flirt",
+   "name": "NS Flirt",
+   "model": "Stadler FLIRT 3 (NS)",
+   "cat": "sbahn",
+   "built": 2016,
+   "family": "emu",
+   "traction": "electric",
+   "cab": "emu",
+   "sound": "sbahn",
+   "livery": {
+    "body": "#ffc917",
+    "stripe": "#003082",
+    "window": "#141b24",
+    "front": "#ffc917"
+   },
+   "formation": [
+    "flre",
+    "flrm",
+    "flrm",
+    "flreR"
+   ],
+   "seats": 200,
+   "phys": {
+    "massT": 130,
+    "powerKW": 2000,
+    "tractiveKN": 180,
+    "vmax": 160,
+    "davis": [
+     2,
+     0.025,
+     0.0004
+    ],
+    "serviceDecel": 1.05,
+    "pnDecel": 0.95,
+    "emDecel": 1.25,
+    "brakeSystem": "ep",
+    "edKN": 160,
+    "edKW": 2000,
+    "adhesionRatio": 0.6,
+    "antiSlip": true,
+    "mgBrake": false,
+    "regen": true,
+    "rotFactor": 1.06,
+    "tracTau": 0.4,
+    "payloadT": 25,
+    "auxKW": 80,
+    "wsp": true
+   },
+   "desc": "Gelede Sprinter van NS (FLIRT 3, 3- en 4-delig).",
+   "lengthM": 69.8,
+   "country": "NL",
+   "carLen": {
+    "flre": 19.9,
+    "flreR": 19.9,
+    "flrm": 15.0
+   },
+   "protect": [
+    "ATB"
+   ],
+   "volts": [
+    "1.5kV"
+   ],
+   "admit": [
+    "NL"
+   ],
+   "v90": true,
+   "shape": {
+    "nose": {
+     "len": 2.3,
+     "k": 0.45,
+     "drop": 0.46,
+     "wt": 0.18,
+     "ws": 0.86,
+     "round": 0.28
+    },
+    "head": {
+     "lampStyle": "band",
+     "lampY": 0.78
+    }
+   }
+  },
+  {
+   "id": "ns_slt6",
+   "name": "NS SLT (6-delig)",
+   "model": "Bombardier/Siemens Sprinter Lighttrain SLT-6",
+   "cat": "sbahn",
+   "built": 2009,
+   "family": "emu",
+   "traction": "electric",
+   "cab": "emu",
+   "sound": "sbahn",
+   "livery": {
+    "body": "#ffc917",
+    "stripe": "#003082",
+    "window": "#141b24",
+    "front": "#ffc917"
+   },
+   "formation": [
+    "core",
+    "corm",
+    "corm",
+    "corm",
+    "corm",
+    "coreR"
+   ],
+   "seats": 254,
+   "phys": {
+    "massT": 160,
+    "powerKW": 1700,
+    "tractiveKN": 160,
+    "vmax": 160,
+    "davis": [
+     2,
+     0.025,
+     0.0004
+    ],
+    "serviceDecel": 1.05,
+    "pnDecel": 0.95,
+    "emDecel": 1.25,
+    "brakeSystem": "ep",
+    "edKN": 160,
+    "edKW": 1700,
+    "adhesionRatio": 0.6,
+    "antiSlip": true,
+    "mgBrake": false,
+    "regen": true,
+    "rotFactor": 1.06,
+    "tracTau": 0.4,
+    "payloadT": 25,
+    "auxKW": 80,
+    "wsp": true
+   },
+   "desc": "Sprinter Lighttrain met gelede rijtuigen.",
+   "lengthM": 98.4,
+   "country": "NL",
+   "carLen": {
+    "core": 16.8,
+    "coreR": 16.8,
+    "corm": 16.2
+   },
+   "protect": [
+    "ATB"
+   ],
+   "volts": [
+    "1.5kV"
+   ],
+   "admit": [
+    "NL"
+   ],
+   "v90": true,
+   "shape": {
+    "nose": {
+     "len": 1.9,
+     "k": 0.52,
+     "drop": 0.34,
+     "wt": 0.12,
+     "ws": 0.88,
+     "round": 0.25
+    },
+    "head": {
+     "lampStyle": "pair",
+     "lampY": 0.8,
+     "frontDoor": false
+    }
+   }
+  },
+  {
+   "id": "keolis_flirt_dd",
+   "name": "Keolis FLIRT",
+   "model": "Stadler FLIRT 3 (Keolis/Blauwnet)",
+   "cat": "regional",
+   "built": 2017,
+   "family": "emu",
+   "traction": "electric",
+   "cab": "emu",
+   "sound": "emu",
+   "livery": {
+    "body": "#e6f0f8",
+    "stripe": "#0072bb",
+    "window": "#141b24",
+    "front": "#0072bb"
+   },
+   "formation": [
+    "flre",
+    "flrm",
+    "flreR"
+   ],
+   "seats": 160,
+   "phys": {
+    "massT": 110,
+    "powerKW": 2000,
+    "tractiveKN": 170,
+    "vmax": 160,
+    "davis": [
+     2,
+     0.025,
+     0.0004
+    ],
+    "serviceDecel": 1.05,
+    "pnDecel": 0.95,
+    "emDecel": 1.25,
+    "brakeSystem": "ep",
+    "edKN": 160,
+    "edKW": 2000,
+    "adhesionRatio": 0.6,
+    "antiSlip": true,
+    "mgBrake": false,
+    "regen": true,
+    "rotFactor": 1.06,
+    "tracTau": 0.4,
+    "payloadT": 25,
+    "auxKW": 80,
+    "wsp": true
+   },
+   "desc": "Regionaal treinstel in Overijssel/Gelderland (Blauwnet).",
+   "lengthM": 55.6,
+   "country": "NL",
+   "carLen": {
+    "flre": 20.3,
+    "flreR": 20.3,
+    "flrm": 15.0
+   },
+   "protect": [
+    "ATB"
+   ],
+   "volts": [
+    "1.5kV"
+   ],
+   "admit": [
+    "NL"
+   ],
+   "v90": true,
+   "shape": {
+    "nose": {
+     "len": 2.5,
+     "k": 0.43,
+     "drop": 0.5,
+     "wt": 0.2,
+     "ws": 0.84,
+     "round": 0.32
+    },
+    "head": {
+     "lampStyle": "quad",
+     "lampY": 0.82
+    }
+   }
+  },
+  {
+   "id": "nmbs_am75",
+   "name": "NMBS AM75",
+   "model": "AM75 Brel (vierdelig)",
+   "cat": "regional",
+   "built": 1975,
+   "family": "emu",
+   "traction": "electric",
+   "cab": "emu",
+   "sound": "emu",
+   "livery": {
+    "body": "#2b3f6f",
+    "stripe": "#f6c400",
+    "window": "#141b24",
+    "front": "#f6c400"
+   },
+   "formation": [
+    "mire",
+    "mirm",
+    "mirm",
+    "mireR"
+   ],
+   "seats": 300,
+   "phys": {
+    "massT": 210,
+    "powerKW": 1240,
+    "tractiveKN": 140,
+    "vmax": 140,
+    "davis": [
+     2,
+     0.025,
+     0.0004
+    ],
+    "serviceDecel": 1.05,
+    "pnDecel": 0.95,
+    "emDecel": 1.25,
+    "brakeSystem": "ep",
+    "edKN": 160,
+    "edKW": 1240,
+    "adhesionRatio": 0.6,
+    "antiSlip": true,
+    "mgBrake": false,
+    "regen": true,
+    "rotFactor": 1.06,
+    "tracTau": 0.4,
+    "payloadT": 25,
+    "auxKW": 80,
+    "wsp": true
+   },
+   "desc": "Vierdelig klassiek treinstel uit de jaren 1970.",
+   "lengthM": 94.0,
+   "country": "BE",
+   "carLen": {
+    "mire": 24.0,
+    "mireR": 24.0,
+    "mirm": 23.0
+   },
+   "protect": [
+    "TBL1+",
+    "Memor"
+   ],
+   "volts": [
+    "3kV"
+   ],
+   "admit": [
+    "BE"
+   ],
+   "v90": true,
+   "shape": {
+    "nose": {
+     "len": 0.9,
+     "k": 0.76,
+     "drop": 0.1,
+     "wt": 0.04,
+     "ws": 0.8,
+     "round": 0.06
+    },
+    "head": {
+     "lampStyle": "pair",
+     "lampY": 0.8,
+     "frontDoor": true,
+     "faceGlass": {
+      "y0": 0.57,
+      "y1": 0.84,
+      "w": 0.86
+     }
+    }
+   }
+  },
+  {
+   "id": "nmbs_am62",
+   "name": "NMBS AM62-79",
+   "model": "AM66 \"Bec de canard\"",
+   "cat": "regional",
+   "built": 1966,
+   "family": "emu",
+   "traction": "electric",
+   "cab": "emu",
+   "sound": "emu",
+   "livery": {
+    "body": "#2b5c2e",
+    "stripe": "#f6c400",
+    "window": "#141b24",
+    "front": "#2b5c2e"
+   },
+   "formation": [
+    "mire",
+    "mireR"
+   ],
+   "seats": 150,
+   "phys": {
+    "massT": 98,
+    "powerKW": 620,
+    "tractiveKN": 90,
+    "vmax": 130,
+    "davis": [
+     2,
+     0.025,
+     0.0004
+    ],
+    "serviceDecel": 1.05,
+    "pnDecel": 0.95,
+    "emDecel": 1.25,
+    "brakeSystem": "ep",
+    "edKN": 160,
+    "edKW": 620,
+    "adhesionRatio": 0.6,
+    "antiSlip": true,
+    "mgBrake": false,
+    "regen": true,
+    "rotFactor": 1.06,
+    "tracTau": 0.4,
+    "payloadT": 25,
+    "auxKW": 80,
+    "wsp": true
+   },
+   "desc": "Klassiek tweedelig treinstel (\"klassiekers\") met vooruitstekende neus.",
+   "lengthM": 46.0,
+   "country": "BE",
+   "carLen": {
+    "mire": 23.0,
+    "mireR": 23.0,
+    "mirm": 23.0
+   },
+   "protect": [
+    "TBL1+",
+    "Memor"
+   ],
+   "volts": [
+    "3kV"
+   ],
+   "admit": [
+    "BE"
+   ],
+   "v90": true,
+   "shape": {
+    "nose": {
+     "len": 1.4,
+     "k": 0.55,
+     "drop": 0.3,
+     "wt": 0.08,
+     "ws": 0.72,
+     "round": 0.05
+    },
+    "head": {
+     "lampStyle": "quad",
+     "lampY": 0.6,
+     "frontDoor": true
+    }
+   }
+  },
+  {
+   "id": "cfl_4000",
+   "name": "CFL 4000 + Wendezug",
+   "model": "Alstom Prima CFL 4000 + Dosto",
+   "cat": "regional",
+   "built": 1998,
+   "family": "loco",
+   "traction": "electric",
+   "cab": "loco",
+   "sound": "loco",
+   "livery": {
+    "body": "#e6e6e6",
+    "stripe": "#d4021d",
+    "window": "#141b24",
+    "loco": "#d4021d",
+    "locoAccent": "#e6e6e6"
+   },
+   "formation": [
+    "br146",
+    "dosto",
+    "dosto",
+    "dosto_ctrlR"
+   ],
+   "seats": 360,
+   "phys": {
+    "massT": 250,
+    "powerKW": 5000,
+    "tractiveKN": 290,
+    "vmax": 140,
+    "davis": [
+     5,
+     0.04,
+     0.0008
+    ],
+    "serviceDecel": 0.9,
+    "pnDecel": 0.85,
+    "emDecel": 1.25,
+    "brakeSystem": "P",
+    "edKN": 150,
+    "edKW": 5000,
+    "adhesionRatio": 0.185,
+    "antiSlip": true,
+    "mgBrake": true,
+    "regen": true,
+    "rotFactor": 1.07,
+    "tracTau": 1.5,
+    "payloadT": 40,
+    "auxKW": 250,
+    "wsp": true
+   },
+   "desc": "Luxemburgse tweespanningslocomotief met dubbeldeks-trekduwtrein.",
+   "lengthM": 100.1,
+   "country": "LU",
+   "carLen": {
+    "br146": 19.2
+   },
+   "protect": [
+    "ETCS",
+    "Memor",
+    "TBL1+"
+   ],
+   "volts": [
+    "25kV",
+    "3kV"
+   ],
+   "admit": [
+    "LU",
+    "BE",
+    "FR"
+   ],
+   "v90": true,
+   "shape": {
+    "nose": {
+     "len": 1.3,
+     "k": 0.64,
+     "drop": 0.25,
+     "wt": 0.06,
+     "ws": 0.88,
+     "round": 0.08
+    },
+    "head": {
+     "lampStyle": "band",
+     "lampY": 1.0
+    }
+   }
+  },
+  {
+   "id": "db_br218_ic",
+   "name": "DB BR 218 + IC (Marschbahn)",
+   "model": "BR 218 (Krupp/Henschel) + IC-rijtuigen",
+   "cat": "ic",
+   "built": 1971,
+   "family": "loco",
+   "traction": "diesel",
+   "cab": "loco",
+   "sound": "diesel",
+   "livery": {
+    "body": "#c8102e",
+    "stripe": "#ffffff",
+    "window": "#141b24",
+    "loco": "#c8102e",
+    "locoAccent": "#ffffff"
+   },
+   "formation": [
+    "br101",
+    "ic_b",
+    "ic_b",
+    "ic_b",
+    "ic_b",
+    "ic_b"
+   ],
+   "seats": 400,
+   "phys": {
+    "massT": 360,
+    "powerKW": 1840,
+    "tractiveKN": 245,
+    "vmax": 140,
+    "davis": [
+     5,
+     0.04,
+     0.0008
+    ],
+    "serviceDecel": 0.9,
+    "pnDecel": 0.85,
+    "emDecel": 1.25,
+    "brakeSystem": "P",
+    "edKN": 150,
+    "adhesionRatio": 0.185,
+    "antiSlip": true,
+    "mgBrake": true,
+    "regen": false,
+    "rotFactor": 1.07,
+    "tracTau": 1.5,
+    "payloadT": 40,
+    "auxKW": 250,
+    "wsp": true
+   },
+   "desc": "Diesel-hydraulische locomotief met IC-rijtuigen (Hamburg–Westerland).",
+   "lengthM": 148.4,
+   "country": "DE",
+   "carLen": {
+    "br101": 16.4
+   },
+   "protect": [
+    "PZB"
+   ],
+   "volts": [],
+   "admit": [
+    "DE"
+   ],
+   "v90": true,
+   "shape": {
+    "nose": {
+     "len": 1.0,
+     "k": 0.7,
+     "drop": 0.18,
+     "wt": 0.06,
+     "ws": 0.82,
+     "round": 0.06
+    },
+    "head": {
+     "lampStyle": "pair",
+     "lampY": 1.0,
+     "topLamp": true
+    }
+   }
+  },
+  {
+   "id": "db_br440",
+   "name": "DB BR 440 Coradia Continental",
+   "model": "Alstom Coradia Continental (BR 440)",
+   "cat": "regional",
+   "built": 2008,
+   "family": "emu",
+   "traction": "electric",
+   "cab": "emu",
+   "sound": "emu",
+   "livery": {
+    "body": "#f0f0f0",
+    "stripe": "#ec0016",
+    "window": "#141b24",
+    "front": "#ec0016"
+   },
+   "formation": [
+    "core",
+    "corm",
+    "corm",
+    "corm",
+    "coreR"
+   ],
+   "seats": 250,
+   "phys": {
+    "massT": 180,
+    "powerKW": 2900,
+    "tractiveKN": 200,
+    "vmax": 160,
+    "davis": [
+     2,
+     0.025,
+     0.0004
+    ],
+    "serviceDecel": 1.05,
+    "pnDecel": 0.95,
+    "emDecel": 1.25,
+    "brakeSystem": "ep",
+    "edKN": 160,
+    "edKW": 2900,
+    "adhesionRatio": 0.6,
+    "antiSlip": true,
+    "mgBrake": false,
+    "regen": true,
+    "rotFactor": 1.06,
+    "tracTau": 0.4,
+    "payloadT": 25,
+    "auxKW": 80,
+    "wsp": true
+   },
+   "desc": "Regionaal treinstel van DB Regio (o.a. Main-Spessart, Ostbayern).",
+   "lengthM": 88.5,
+   "country": "DE",
+   "carLen": {
+    "core": 18.0,
+    "coreR": 18.0,
+    "corm": 17.5
+   },
+   "protect": [
+    "PZB",
+    "LZB"
+   ],
+   "volts": [
+    "15kV"
+   ],
+   "admit": [
+    "DE"
+   ],
+   "v90": true,
+   "shape": {
+    "nose": {
+     "len": 2.3,
+     "k": 0.5,
+     "drop": 0.36,
+     "wt": 0.12,
+     "ws": 0.86,
+     "round": 0.18
+    },
+    "head": {
+     "lampStyle": "triple",
+     "lampY": 0.84
+    }
+   }
+  },
+  {
+   "id": "db_br481",
+   "name": "S-Bahn Berlin BR 481",
+   "model": "BR 481 (Adtranz/Siemens)",
+   "cat": "sbahn",
+   "built": 1996,
+   "family": "emu",
+   "traction": "electric",
+   "cab": "emu",
+   "sound": "sbahn",
+   "livery": {
+    "body": "#8b1a1a",
+    "stripe": "#f6c400",
+    "window": "#141b24",
+    "front": "#f6c400"
+   },
+   "formation": [
+    "sbe",
+    "sbeR"
+   ],
+   "seats": 94,
+   "phys": {
+    "massT": 66,
+    "powerKW": 594,
+    "tractiveKN": 90,
+    "vmax": 100,
+    "davis": [
+     2,
+     0.025,
+     0.0004
+    ],
+    "serviceDecel": 1.05,
+    "pnDecel": 0.95,
+    "emDecel": 1.25,
+    "brakeSystem": "ep",
+    "edKN": 160,
+    "edKW": 594,
+    "adhesionRatio": 0.6,
+    "antiSlip": true,
+    "mgBrake": false,
+    "regen": true,
+    "rotFactor": 1.06,
+    "tracTau": 0.4,
+    "payloadT": 25,
+    "auxKW": 80,
+    "wsp": true
+   },
+   "desc": "Berlijnse S-Bahn (750 V gelijkstroom via derde rail in werkelijkheid; hier vereenvoudigd).",
+   "lengthM": 36.8,
+   "country": "DE",
+   "carLen": {
+    "sbe": 18.4,
+    "sbeR": 18.4,
+    "sbm": 17.6
+   },
+   "protect": [
+    "PZB"
+   ],
+   "volts": [
+    "15kV"
+   ],
+   "admit": [
+    "DE"
+   ],
+   "v90": true,
+   "shape": {
+    "nose": {
+     "len": 1.0,
+     "k": 0.68,
+     "drop": 0.2,
+     "wt": 0.05,
+     "ws": 0.86,
+     "round": 0.18
+    },
+    "head": {
+     "lampStyle": "pair",
+     "lampY": 0.7
+    }
+   }
+  },
+  {
+   "id": "db_br1462",
+   "name": "DB BR 1462 Talent 3",
+   "model": "Bombardier Talent 3 (BR 1462)",
+   "cat": "regional",
+   "built": 2019,
+   "family": "emu",
+   "traction": "electric",
+   "cab": "emu",
+   "sound": "emu",
+   "livery": {
+    "body": "#f0f0f0",
+    "stripe": "#ec0016",
+    "window": "#141b24",
+    "front": "#ec0016"
+   },
+   "formation": [
+    "tl2e",
+    "tl2m",
+    "tl2m",
+    "tl2eR"
+   ],
+   "seats": 220,
+   "phys": {
+    "massT": 150,
+    "powerKW": 2700,
+    "tractiveKN": 200,
+    "vmax": 160,
+    "davis": [
+     2,
+     0.025,
+     0.0004
+    ],
+    "serviceDecel": 1.05,
+    "pnDecel": 0.95,
+    "emDecel": 1.25,
+    "brakeSystem": "ep",
+    "edKN": 160,
+    "edKW": 2700,
+    "adhesionRatio": 0.6,
+    "antiSlip": true,
+    "mgBrake": false,
+    "regen": true,
+    "rotFactor": 1.06,
+    "tracTau": 0.4,
+    "payloadT": 25,
+    "auxKW": 80,
+    "wsp": true
+   },
+   "desc": "Regionaal treinstel van de laatste Bombardier-generatie.",
+   "lengthM": 72.0,
+   "country": "DE",
+   "carLen": {
+    "tl2e": 21.0,
+    "tl2eR": 21.0,
+    "tl2m": 15.0
+   },
+   "protect": [
+    "PZB",
+    "LZB",
+    "ETCS"
+   ],
+   "volts": [
+    "15kV"
+   ],
+   "admit": [
+    "DE"
+   ],
+   "v90": true,
+   "shape": {
+    "nose": {
+     "len": 2.7,
+     "k": 0.44,
+     "drop": 0.48,
+     "wt": 0.17,
+     "ws": 0.88,
+     "round": 0.25
+    },
+    "head": {
+     "lampStyle": "band",
+     "lampY": 0.82
+    }
+   }
+  },
+  {
+   "id": "db_br4110",
+   "name": "Flixtrain/Abellio Coradia LINT 54",
+   "model": "Alstom Coradia LINT 54 (diesel)",
+   "cat": "regional",
+   "built": 2014,
+   "family": "emu",
+   "traction": "diesel",
+   "cab": "emu",
+   "sound": "diesel",
+   "livery": {
+    "body": "#f0f0f0",
+    "stripe": "#e8592b",
+    "window": "#141b24",
+    "front": "#e8592b"
+   },
+   "formation": [
+    "linte",
+    "linteR"
+   ],
+   "seats": 170,
+   "phys": {
+    "massT": 100,
+    "powerKW": 780,
+    "tractiveKN": 90,
+    "vmax": 140,
+    "davis": [
+     1.6,
+     0.02,
+     0.00035
+    ],
+    "serviceDecel": 0.95,
+    "pnDecel": 0.95,
+    "emDecel": 1.25,
+    "brakeSystem": "ep",
+    "edKN": 0,
+    "adhesionRatio": 0.5,
+    "antiSlip": true,
+    "mgBrake": false,
+    "regen": false,
+    "rotFactor": 1.08,
+    "tracTau": 2.5,
+    "payloadT": 12,
+    "auxKW": 30,
+    "wsp": true
+   },
+   "desc": "Tweedelig dieseltreinstel (LINT 54).",
+   "lengthM": 54.0,
+   "country": "DE",
+   "carLen": {
+    "linte": 27.0,
+    "linteR": 27.0
+   },
+   "protect": [
+    "PZB"
+   ],
+   "volts": [],
+   "admit": [
+    "DE"
+   ],
+   "v90": true,
+   "shape": {
+    "nose": {
+     "len": 2.0,
+     "k": 0.48,
+     "drop": 0.44,
+     "wt": 0.16,
+     "ws": 0.8,
+     "round": 0.32
+    },
+    "head": {
+     "lampStyle": "pair",
+     "lampY": 0.92
+    }
+   }
+  },
+  {
+   "id": "sbb_rabe514",
+   "name": "SBB RABe 514",
+   "model": "Siemens Desiro Double Deck (RABe 514)",
+   "cat": "sbahn",
+   "built": 2006,
+   "family": "emu",
+   "traction": "electric",
+   "cab": "emu",
+   "sound": "sbahn",
+   "livery": {
+    "body": "#f0f0f0",
+    "stripe": "#0050a0",
+    "window": "#141b24",
+    "front": "#eb0000"
+   },
+   "formation": [
+    "dhce",
+    "dhcm",
+    "dhcm",
+    "dhceR"
+   ],
+   "seats": 380,
+   "phys": {
+    "massT": 220,
+    "powerKW": 3200,
+    "tractiveKN": 240,
+    "vmax": 140,
+    "davis": [
+     2,
+     0.025,
+     0.0004
+    ],
+    "serviceDecel": 1.05,
+    "pnDecel": 0.95,
+    "emDecel": 1.25,
+    "brakeSystem": "ep",
+    "edKN": 160,
+    "edKW": 3200,
+    "adhesionRatio": 0.6,
+    "antiSlip": true,
+    "mgBrake": false,
+    "regen": true,
+    "rotFactor": 1.06,
+    "tracTau": 0.4,
+    "payloadT": 25,
+    "auxKW": 80,
+    "wsp": true
+   },
+   "desc": "Dubbeldeks-treinstel van de S-Bahn Zürich.",
+   "lengthM": 102.2,
+   "country": "CH",
+   "carLen": {
+    "dhce": 26.1,
+    "dhceR": 26.1,
+    "dhcm": 25.0
+   },
+   "protect": [
+    "ZUB",
+    "ETCS"
+   ],
+   "volts": [
+    "15kV"
+   ],
+   "admit": [
+    "CH"
+   ],
+   "v90": true,
+   "shape": {
+    "nose": {
+     "len": 1.8,
+     "k": 0.56,
+     "drop": 0.3,
+     "wt": 0.1,
+     "ws": 0.84,
+     "round": 0.16
+    },
+    "head": {
+     "lampStyle": "quad",
+     "lampY": 0.76
+    }
+   }
+  },
+  {
+   "id": "sbb_re450",
+   "name": "SBB Re 450 + DPZ",
+   "model": "Re 450 (SLM/ABB) + dubbeldeks-pendeltrein",
+   "cat": "sbahn",
+   "built": 1989,
+   "family": "loco",
+   "traction": "electric",
+   "cab": "loco",
+   "sound": "loco",
+   "livery": {
+    "body": "#f0f0f0",
+    "stripe": "#0050a0",
+    "window": "#141b24",
+    "loco": "#0050a0",
+    "locoAccent": "#f0f0f0"
+   },
+   "formation": [
+    "br146",
+    "dosto",
+    "dosto",
+    "dosto_ctrlR"
+   ],
+   "seats": 380,
+   "phys": {
+    "massT": 250,
+    "powerKW": 3200,
+    "tractiveKN": 240,
+    "vmax": 130,
+    "davis": [
+     5,
+     0.04,
+     0.0008
+    ],
+    "serviceDecel": 0.9,
+    "pnDecel": 0.85,
+    "emDecel": 1.25,
+    "brakeSystem": "P",
+    "edKN": 150,
+    "edKW": 3200,
+    "adhesionRatio": 0.185,
+    "antiSlip": true,
+    "mgBrake": true,
+    "regen": true,
+    "rotFactor": 1.07,
+    "tracTau": 1.5,
+    "payloadT": 40,
+    "auxKW": 250,
+    "wsp": true
+   },
+   "desc": "Eencabine-locomotief van de S-Bahn Zürich (DPZ).",
+   "lengthM": 99.3,
+   "country": "CH",
+   "carLen": {
+    "br146": 18.4
+   },
+   "protect": [
+    "ZUB",
+    "ETCS"
+   ],
+   "volts": [
+    "15kV"
+   ],
+   "admit": [
+    "CH"
+   ],
+   "v90": true,
+   "shape": {
+    "nose": {
+     "len": 1.4,
+     "k": 0.6,
+     "drop": 0.32,
+     "wt": 0.1,
+     "ws": 0.82,
+     "round": 0.12
+    },
+    "head": {
+     "lampStyle": "pair",
+     "lampY": 1.0
+    }
+   }
+  },
+  {
+   "id": "sob_traverso",
+   "name": "SOB Traverso",
+   "model": "Stadler FLIRT 3 \"Traverso\" (RABe 526)",
+   "cat": "ic",
+   "built": 2019,
+   "family": "emu",
+   "traction": "electric",
+   "cab": "emu",
+   "sound": "emu",
+   "livery": {
+    "body": "#4f6b3a",
+    "stripe": "#c0a060",
+    "window": "#141b24",
+    "front": "#4f6b3a"
+   },
+   "formation": [
+    "flre",
+    "flrm",
+    "flrm",
+    "flrm",
+    "flrm",
+    "flrm",
+    "flrm",
+    "flreR"
+   ],
+   "seats": 375,
+   "phys": {
+    "massT": 290,
+    "powerKW": 6000,
+    "tractiveKN": 300,
+    "vmax": 160,
+    "davis": [
+     2,
+     0.025,
+     0.0004
+    ],
+    "serviceDecel": 1.05,
+    "pnDecel": 0.95,
+    "emDecel": 1.25,
+    "brakeSystem": "ep",
+    "edKN": 160,
+    "edKW": 6000,
+    "adhesionRatio": 0.6,
+    "antiSlip": true,
+    "mgBrake": false,
+    "regen": true,
+    "rotFactor": 1.06,
+    "tracTau": 0.4,
+    "payloadT": 25,
+    "auxKW": 80,
+    "wsp": true
+   },
+   "desc": "Groen-koperen treinstel van de Südostbahn (Voralpen-Express, Gotthard-Panorama).",
+   "lengthM": 130.0,
+   "country": "CH",
+   "carLen": {
+    "flre": 20.0,
+    "flreR": 20.0,
+    "flrm": 15.0
+   },
+   "protect": [
+    "ZUB",
+    "ETCS"
+   ],
+   "volts": [
+    "15kV"
+   ],
+   "admit": [
+    "CH"
+   ],
+   "v90": true,
+   "shape": {
+    "nose": {
+     "len": 2.6,
+     "k": 0.4,
+     "drop": 0.52,
+     "wt": 0.2,
+     "ws": 0.82,
+     "round": 0.36
+    },
+    "head": {
+     "lampStyle": "quad",
+     "lampY": 0.86
+    }
+   }
+  },
+  {
+   "id": "obb_1216",
+   "name": "ÖBB 1216 Taurus III + EC",
+   "model": "Siemens ES64U4 (1216) + EC-rijtuigen",
+   "cat": "ic",
+   "built": 2006,
+   "family": "loco",
+   "traction": "electric",
+   "cab": "loco",
+   "sound": "loco",
+   "livery": {
+    "body": "#e3e3e3",
+    "stripe": "#e2002a",
+    "window": "#141b24",
+    "loco": "#e2002a",
+    "locoAccent": "#e3e3e3"
+   },
+   "formation": [
+    "taurus",
+    "ec_a",
+    "ec_b",
+    "ec_b",
+    "ec_bistro",
+    "ec_b"
+   ],
+   "seats": 400,
+   "phys": {
+    "massT": 360,
+    "powerKW": 6400,
+    "tractiveKN": 300,
+    "vmax": 230,
+    "davis": [
+     5,
+     0.04,
+     0.0008
+    ],
+    "serviceDecel": 0.9,
+    "pnDecel": 0.85,
+    "emDecel": 1.25,
+    "brakeSystem": "P",
+    "edKN": 150,
+    "edKW": 6400,
+    "adhesionRatio": 0.185,
+    "antiSlip": true,
+    "mgBrake": true,
+    "regen": true,
+    "rotFactor": 1.07,
+    "tracTau": 1.5,
+    "payloadT": 40,
+    "auxKW": 250,
+    "wsp": true
+   },
+   "desc": "Viersysteem-Taurus (wereldrecord 357 km/h) met EC-rijtuigen naar Italië en Slovenië.",
+   "lengthM": 151.6,
+   "country": "AT",
+   "carLen": {
+    "taurus": 19.58
+   },
+   "protect": [
+    "PZB",
+    "LZB",
+    "ETCS"
+   ],
+   "volts": [
+    "15kV",
+    "25kV",
+    "3kV"
+   ],
+   "admit": [
+    "AT",
+    "DE",
+    "IT"
+   ],
+   "v90": true,
+   "shape": {
+    "nose": {
+     "len": 2.0,
+     "k": 0.48,
+     "drop": 0.44,
+     "wt": 0.12,
+     "ws": 0.84,
+     "round": 0.24
+    },
+    "head": {
+     "lampStyle": "quad",
+     "lampY": 1.0
+    }
+   }
+  },
+  {
+   "id": "sncf_bb7200",
+   "name": "SNCF BB 7200 + Corail",
+   "model": "BB 7200 (Alsthom, \"nez cassé\") + Corail",
+   "cat": "ic",
+   "built": 1976,
+   "family": "loco",
+   "traction": "electric",
+   "cab": "loco",
+   "sound": "loco",
+   "livery": {
+    "body": "#5a6b86",
+    "stripe": "#ff6600",
+    "window": "#141b24",
+    "loco": "#d4d6d8",
+    "locoAccent": "#ff6600"
+   },
+   "formation": [
+    "br101",
+    "ic_a",
+    "ic_b",
+    "ic_b",
+    "ic_b"
+   ],
+   "seats": 300,
+   "phys": {
+    "massT": 300,
+    "powerKW": 4360,
+    "tractiveKN": 290,
+    "vmax": 160,
+    "davis": [
+     5,
+     0.04,
+     0.0008
+    ],
+    "serviceDecel": 0.9,
+    "pnDecel": 0.85,
+    "emDecel": 1.25,
+    "brakeSystem": "P",
+    "edKN": 150,
+    "edKW": 4360,
+    "adhesionRatio": 0.185,
+    "antiSlip": true,
+    "mgBrake": true,
+    "regen": true,
+    "rotFactor": 1.07,
+    "tracTau": 1.5,
+    "payloadT": 40,
+    "auxKW": 250,
+    "wsp": true
+   },
+   "desc": "Locomotief met de \"nez cassé\" (gebroken neus, ontwerp Paul Arzens).",
+   "lengthM": 123.1,
+   "country": "FR",
+   "carLen": {
+    "br101": 17.48
+   },
+   "protect": [
+    "KVB"
+   ],
+   "volts": [
+    "1.5kV"
+   ],
+   "admit": [
+    "FR"
+   ],
+   "v90": true,
+   "shape": {
+    "nose": {
+     "len": 1.6,
+     "k": 0.25,
+     "drop": 0.62,
+     "wt": 0.05,
+     "ws": 0.84,
+     "round": 0.0
+    },
+    "head": {
+     "lampStyle": "pair",
+     "lampY": 0.9
+    }
+   }
+  },
+  {
+   "id": "sncf_regiolis",
+   "name": "SNCF Régiolis",
+   "model": "Alstom Coradia Polyvalent (Z 51500)",
+   "cat": "regional",
+   "built": 2013,
+   "family": "emu",
+   "traction": "electric",
+   "cab": "emu",
+   "sound": "emu",
+   "livery": {
+    "body": "#e8e8e8",
+    "stripe": "#d8232a",
+    "window": "#141b24",
+    "front": "#1a1a1a"
+   },
+   "formation": [
+    "core",
+    "corm",
+    "corm",
+    "corm",
+    "corm",
+    "coreR"
+   ],
+   "seats": 300,
+   "phys": {
+    "massT": 200,
+    "powerKW": 2700,
+    "tractiveKN": 200,
+    "vmax": 160,
+    "davis": [
+     2,
+     0.025,
+     0.0004
+    ],
+    "serviceDecel": 1.05,
+    "pnDecel": 0.95,
+    "emDecel": 1.25,
+    "brakeSystem": "ep",
+    "edKN": 160,
+    "edKW": 2700,
+    "adhesionRatio": 0.6,
+    "antiSlip": true,
+    "mgBrake": false,
+    "regen": true,
+    "rotFactor": 1.06,
+    "tracTau": 0.4,
+    "payloadT": 25,
+    "auxKW": 80,
+    "wsp": true
+   },
+   "desc": "Lagevloer-treinstel van TER met de \"eenden\"-kop.",
+   "lengthM": 108.0,
+   "country": "FR",
+   "carLen": {
+    "core": 20.0,
+    "coreR": 20.0,
+    "corm": 17.0
+   },
+   "protect": [
+    "KVB"
+   ],
+   "volts": [
+    "25kV",
+    "1.5kV"
+   ],
+   "admit": [
+    "FR"
+   ],
+   "v90": true,
+   "shape": {
+    "nose": {
+     "len": 3.1,
+     "k": 0.4,
+     "drop": 0.52,
+     "wt": 0.24,
+     "ws": 0.84,
+     "round": 0.36
+    },
+    "head": {
+     "lampStyle": "band",
+     "lampY": 0.78
+    }
+   }
+  },
+  {
+   "id": "fs_jazz",
+   "name": "Trenitalia Jazz",
+   "model": "Alstom Coradia Meridian ETR 425",
+   "cat": "regional",
+   "built": 2014,
+   "family": "emu",
+   "traction": "electric",
+   "cab": "emu",
+   "sound": "emu",
+   "livery": {
+    "body": "#e8e8e8",
+    "stripe": "#008c45",
+    "window": "#141b24",
+    "front": "#1a1a1a"
+   },
+   "formation": [
+    "core",
+    "corm",
+    "corm",
+    "corm",
+    "coreR"
+   ],
+   "seats": 300,
+   "phys": {
+    "massT": 160,
+    "powerKW": 2600,
+    "tractiveKN": 180,
+    "vmax": 160,
+    "davis": [
+     2,
+     0.025,
+     0.0004
+    ],
+    "serviceDecel": 1.05,
+    "pnDecel": 0.95,
+    "emDecel": 1.25,
+    "brakeSystem": "ep",
+    "edKN": 160,
+    "edKW": 2600,
+    "adhesionRatio": 0.6,
+    "antiSlip": true,
+    "mgBrake": false,
+    "regen": true,
+    "rotFactor": 1.06,
+    "tracTau": 0.4,
+    "payloadT": 25,
+    "auxKW": 80,
+    "wsp": true
+   },
+   "desc": "Regionaal treinstel van Trenitalia (Meridian).",
+   "lengthM": 88.8,
+   "country": "IT",
+   "carLen": {
+    "core": 19.8,
+    "coreR": 19.8,
+    "corm": 16.4
+   },
+   "protect": [
+    "SCMT"
+   ],
+   "volts": [
+    "3kV"
+   ],
+   "admit": [
+    "IT"
+   ],
+   "v90": true,
+   "shape": {
+    "nose": {
+     "len": 2.7,
+     "k": 0.48,
+     "drop": 0.46,
+     "wt": 0.2,
+     "ws": 0.86,
+     "round": 0.24
+    },
+    "head": {
+     "lampStyle": "band",
+     "lampY": 0.76
+    }
+   }
+  },
+  {
+   "id": "fs_e464",
+   "name": "Trenitalia E.464 + Vivalto",
+   "model": "Bombardier E.464 + Vivalto (eencabine-loc)",
+   "cat": "regional",
+   "built": 1999,
+   "family": "loco",
+   "traction": "electric",
+   "cab": "loco",
+   "sound": "loco",
+   "livery": {
+    "body": "#e8e8e8",
+    "stripe": "#008c45",
+    "window": "#141b24",
+    "loco": "#e8e8e8",
+    "locoAccent": "#008c45"
+   },
+   "formation": [
+    "br146",
+    "dosto",
+    "dosto",
+    "dosto",
+    "dosto_ctrlR"
+   ],
+   "seats": 520,
+   "phys": {
+    "massT": 330,
+    "powerKW": 3500,
+    "tractiveKN": 200,
+    "vmax": 160,
+    "davis": [
+     5,
+     0.04,
+     0.0008
+    ],
+    "serviceDecel": 0.9,
+    "pnDecel": 0.85,
+    "emDecel": 1.25,
+    "brakeSystem": "P",
+    "edKN": 150,
+    "edKW": 3500,
+    "adhesionRatio": 0.185,
+    "antiSlip": true,
+    "mgBrake": true,
+    "regen": true,
+    "rotFactor": 1.07,
+    "tracTau": 1.5,
+    "payloadT": 40,
+    "auxKW": 250,
+    "wsp": true
+   },
+   "desc": "Meest gebouwde Italiaanse locomotief (één cabine) met Vivalto-dubbeldekkers.",
+   "lengthM": 123.5,
+   "country": "IT",
+   "carLen": {
+    "br146": 15.75
+   },
+   "protect": [
+    "SCMT"
+   ],
+   "volts": [
+    "3kV"
+   ],
+   "admit": [
+    "IT"
+   ],
+   "v90": true,
+   "shape": {
+    "nose": {
+     "len": 1.5,
+     "k": 0.55,
+     "drop": 0.36,
+     "wt": 0.1,
+     "ws": 0.84,
+     "round": 0.18
+    },
+    "head": {
+     "lampStyle": "pair",
+     "lampY": 0.95
+    }
+   }
+  },
+  {
+   "id": "fs_etr500",
+   "name": "Trenitalia ETR 500",
+   "model": "ETR 500 (motorkoppen + rijtuigen)",
+   "cat": "hst",
+   "built": 2000,
+   "family": "hs",
+   "traction": "electric",
+   "cab": "ice",
+   "sound": "ice3",
+   "livery": {
+    "body": "#e8e8e8",
+    "stripe": "#c8102e",
+    "window": "#141b24",
+    "front": "#c8102e"
+   },
+   "formation": [
+    "ice3e",
+    "ice3m",
+    "ice3m",
+    "ice3m",
+    "ice3m",
+    "ice3m",
+    "ice3m",
+    "ice3m",
+    "ice3m",
+    "ice3m",
+    "ice3m",
+    "ice3eR"
+   ],
+   "seats": 590,
+   "phys": {
+    "massT": 640,
+    "powerKW": 8800,
+    "tractiveKN": 370,
+    "vmax": 300,
+    "davis": [
+     3.4,
+     0.03,
+     0.00058
+    ],
+    "serviceDecel": 1.05,
+    "pnDecel": 0.9,
+    "emDecel": 1.35,
+    "brakeSystem": "ep",
+    "edKN": 300,
+    "edKW": 8800,
+    "adhesionRatio": 0.5,
+    "antiSlip": true,
+    "mgBrake": false,
+    "regen": true,
+    "rotFactor": 1.05,
+    "tracTau": 0.5,
+    "payloadT": 35,
+    "auxKW": 200,
+    "wsp": true
+   },
+   "desc": "Italiaanse hogesnelheidstrein met twee motorkoppen (Frecciarossa vóór de ETR 1000).",
+   "lengthM": 301.0,
+   "country": "IT",
+   "carLen": {
+    "ice3e": 20.0,
+    "ice3eR": 20.0,
+    "ice3m": 26.1
+   },
+   "protect": [
+    "SCMT",
+    "ETCS"
+   ],
+   "volts": [
+    "3kV",
+    "25kV"
+   ],
+   "admit": [
+    "IT"
+   ],
+   "v90": true,
+   "shape": {
+    "nose": {
+     "hs": true,
+     "len": 5.4,
+     "tip": 0.24,
+     "wE": 2.0,
+     "wP": 0.62,
+     "tE": 1.15,
+     "tP": 0.72,
+     "ws": [
+      0.3,
+      0.64,
+      1.06
+     ]
+    }
+   }
+  },
+  {
+   "id": "renfe_s112",
+   "name": "Renfe S-112",
+   "model": "Talgo 350 (S-112)",
+   "cat": "hst",
+   "built": 2010,
+   "family": "hs",
+   "traction": "electric",
+   "cab": "ice",
+   "sound": "ice3",
+   "livery": {
+    "body": "#f0f0f0",
+    "stripe": "#6e2c87",
+    "window": "#141b24",
+    "front": "#f0f0f0"
+   },
+   "formation": [
+    "ice3e",
+    "ice3m",
+    "ice3m",
+    "ice3m",
+    "ice3m",
+    "ice3m",
+    "ice3m",
+    "ice3m",
+    "ice3m",
+    "ice3m",
+    "ice3m",
+    "ice3m",
+    "ice3m",
+    "ice3eR"
+   ],
+   "seats": 365,
+   "phys": {
+    "massT": 320,
+    "powerKW": 8000,
+    "tractiveKN": 220,
+    "vmax": 330,
+    "davis": [
+     3.4,
+     0.03,
+     0.00058
+    ],
+    "serviceDecel": 1.05,
+    "pnDecel": 0.9,
+    "emDecel": 1.35,
+    "brakeSystem": "ep",
+    "edKN": 300,
+    "edKW": 8000,
+    "adhesionRatio": 0.5,
+    "antiSlip": true,
+    "mgBrake": false,
+    "regen": true,
+    "rotFactor": 1.05,
+    "tracTau": 0.5,
+    "payloadT": 35,
+    "auxKW": 200,
+    "wsp": true
+   },
+   "desc": "Talgo-hogesnelheidstrein met de lange \"pato\"-neus (Madrid–Barcelona/Valladolid).",
+   "lengthM": 197.7,
+   "country": "ES",
+   "carLen": {
+    "ice3e": 20.0,
+    "ice3eR": 20.0,
+    "ice3m": 13.14
+   },
+   "protect": [
+    "ASFA",
+    "LZB",
+    "ETCS"
+   ],
+   "volts": [
+    "25kV"
+   ],
+   "admit": [
+    "ES"
+   ],
+   "v90": true,
+   "shape": {
+    "nose": {
+     "hs": true,
+     "len": 7.5,
+     "tip": 0.18,
+     "wE": 2.6,
+     "wP": 0.42,
+     "tE": 1.1,
+     "tP": 0.8,
+     "ws": [
+      0.36,
+      0.7,
+      1.0
+     ]
+    }
+   }
+  },
+  {
+   "id": "sj_rc6",
+   "name": "SJ Rc6 + rijtuigen",
+   "model": "ASEA Rc6 + SJ-rijtuigen",
+   "cat": "ic",
+   "built": 1985,
+   "family": "loco",
+   "traction": "electric",
+   "cab": "loco",
+   "sound": "loco",
+   "livery": {
+    "body": "#2b3a4f",
+    "stripe": "#e0e0e0",
+    "window": "#141b24",
+    "loco": "#2b3a4f",
+    "locoAccent": "#e0e0e0"
+   },
+   "formation": [
+    "br101",
+    "ic_a",
+    "ic_b",
+    "ic_b",
+    "ic_b"
+   ],
+   "seats": 300,
+   "phys": {
+    "massT": 290,
+    "powerKW": 3600,
+    "tractiveKN": 275,
+    "vmax": 160,
+    "davis": [
+     5,
+     0.04,
+     0.0008
+    ],
+    "serviceDecel": 0.9,
+    "pnDecel": 0.85,
+    "emDecel": 1.25,
+    "brakeSystem": "P",
+    "edKN": 150,
+    "edKW": 3600,
+    "adhesionRatio": 0.185,
+    "antiSlip": true,
+    "mgBrake": true,
+    "regen": true,
+    "rotFactor": 1.07,
+    "tracTau": 1.5,
+    "payloadT": 40,
+    "auxKW": 250,
+    "wsp": true
+   },
+   "desc": "Zweedse standaardlocomotief (Rc-familie) met getrokken rijtuigen.",
+   "lengthM": 121.1,
+   "country": "SE",
+   "carLen": {
+    "br101": 15.52
+   },
+   "protect": [
+    "ATC"
+   ],
+   "volts": [
+    "15kV"
+   ],
+   "admit": [
+    "SE"
+   ],
+   "v90": true,
+   "shape": {
+    "nose": {
+     "len": 0.75,
+     "k": 0.8,
+     "drop": 0.08,
+     "wt": 0.03,
+     "ws": 0.86,
+     "round": 0.04
+    },
+    "head": {
+     "lampStyle": "pair",
+     "lampY": 0.95,
+     "topLamp": true
+    }
+   }
+  },
+  {
+   "id": "dsb_me_dd",
+   "name": "DSB Kystbanen ET",
+   "model": "Siemens/ADtranz ET (Øresundståg)",
+   "cat": "regional",
+   "built": 2000,
+   "family": "emu",
+   "traction": "electric",
+   "cab": "emu",
+   "sound": "emu",
+   "livery": {
+    "body": "#c8c8c8",
+    "stripe": "#1a1a1a",
+    "window": "#141b24",
+    "front": "#1a1a1a"
+   },
+   "formation": [
+    "core",
+    "corm",
+    "coreR"
+   ],
+   "seats": 230,
+   "phys": {
+    "massT": 155,
+    "powerKW": 2300,
+    "tractiveKN": 170,
+    "vmax": 180,
+    "davis": [
+     2,
+     0.025,
+     0.0004
+    ],
+    "serviceDecel": 1.05,
+    "pnDecel": 0.95,
+    "emDecel": 1.25,
+    "brakeSystem": "ep",
+    "edKN": 160,
+    "edKW": 2300,
+    "adhesionRatio": 0.6,
+    "antiSlip": true,
+    "mgBrake": false,
+    "regen": true,
+    "rotFactor": 1.06,
+    "tracTau": 0.4,
+    "payloadT": 25,
+    "auxKW": 80,
+    "wsp": true
+   },
+   "desc": "Øresundstreinstel (Kopenhagen–Malmö) met koppelbare kop.",
+   "lengthM": 78.0,
+   "country": "DK",
+   "carLen": {
+    "core": 26.0,
+    "coreR": 26.0,
+    "corm": 26.0
+   },
+   "protect": [
+    "ATC"
+   ],
+   "volts": [
+    "25kV",
+    "15kV"
+   ],
+   "admit": [
+    "DK",
+    "SE"
+   ],
+   "v90": true,
+   "shape": {
+    "nose": {
+     "len": 2.2,
+     "k": 0.45,
+     "drop": 0.5,
+     "wt": 0.16,
+     "ws": 0.84,
+     "round": 0.24
+    },
+    "head": {
+     "lampStyle": "pair",
+     "lampY": 0.72,
+     "frontDoor": true
+    }
+   }
+  },
+  {
+   "id": "pkp_elf",
+   "name": "PKP Impuls",
+   "model": "Newag Impuls 45WE",
+   "cat": "regional",
+   "built": 2015,
+   "family": "emu",
+   "traction": "electric",
+   "cab": "emu",
+   "sound": "emu",
+   "livery": {
+    "body": "#f0f0f0",
+    "stripe": "#e2001a",
+    "window": "#141b24",
+    "front": "#e2001a"
+   },
+   "formation": [
+    "mire",
+    "mirm",
+    "mirm",
+    "mirm",
+    "mireR"
+   ],
+   "seats": 260,
+   "phys": {
+    "massT": 180,
+    "powerKW": 2400,
+    "tractiveKN": 200,
+    "vmax": 160,
+    "davis": [
+     2,
+     0.025,
+     0.0004
+    ],
+    "serviceDecel": 1.05,
+    "pnDecel": 0.95,
+    "emDecel": 1.25,
+    "brakeSystem": "ep",
+    "edKN": 160,
+    "edKW": 2400,
+    "adhesionRatio": 0.6,
+    "antiSlip": true,
+    "mgBrake": false,
+    "regen": true,
+    "rotFactor": 1.06,
+    "tracTau": 0.4,
+    "payloadT": 25,
+    "auxKW": 80,
+    "wsp": true
+   },
+   "desc": "Pools regionaal treinstel van Newag.",
+   "lengthM": 87.0,
+   "country": "PL",
+   "carLen": {
+    "mire": 19.5,
+    "mireR": 19.5,
+    "mirm": 16.0
+   },
+   "protect": [
+    "SHP"
+   ],
+   "volts": [
+    "3kV"
+   ],
+   "admit": [
+    "PL"
+   ],
+   "v90": true,
+   "shape": {
+    "nose": {
+     "len": 2.4,
+     "k": 0.46,
+     "drop": 0.44,
+     "wt": 0.16,
+     "ws": 0.88,
+     "round": 0.28
+    },
+    "head": {
+     "lampStyle": "band",
+     "lampY": 0.8
+    }
+   }
+  },
+  {
+   "id": "cd_660",
+   "name": "ČD 660 InterPanter",
+   "model": "Škoda 660 InterPanter",
+   "cat": "ic",
+   "built": 2013,
+   "family": "emu",
+   "traction": "electric",
+   "cab": "emu",
+   "sound": "emu",
+   "livery": {
+    "body": "#e3e3e3",
+    "stripe": "#0a6ab0",
+    "window": "#141b24",
+    "front": "#0a6ab0"
+   },
+   "formation": [
+    "kisse",
+    "kissm",
+    "kissm",
+    "kissm",
+    "kisseR"
+   ],
+   "seats": 500,
+   "phys": {
+    "massT": 260,
+    "powerKW": 4000,
+    "tractiveKN": 240,
+    "vmax": 160,
+    "davis": [
+     3.6,
+     0.035,
+     0.0007
+    ],
+    "serviceDecel": 1,
+    "pnDecel": 0.9,
+    "emDecel": 1.25,
+    "brakeSystem": "ep",
+    "edKN": 200,
+    "edKW": 4000,
+    "adhesionRatio": 0.55,
+    "antiSlip": true,
+    "mgBrake": false,
+    "regen": true,
+    "rotFactor": 1.06,
+    "tracTau": 0.6,
+    "payloadT": 40,
+    "auxKW": 180,
+    "wsp": true
+   },
+   "desc": "Dubbeldeks-intercitytreinstel van ČD.",
+   "lengthM": 132.0,
+   "country": "CZ",
+   "carLen": {
+    "kisse": 26.4,
+    "kisseR": 26.4,
+    "kissm": 26.4
+   },
+   "protect": [
+    "LS"
+   ],
+   "volts": [
+    "3kV",
+    "25kV"
+   ],
+   "admit": [
+    "CZ"
+   ],
+   "v90": true,
+   "shape": {
+    "nose": {
+     "len": 2.6,
+     "k": 0.46,
+     "drop": 0.44,
+     "wt": 0.16,
+     "ws": 0.88,
+     "round": 0.24
+    },
+    "head": {
+     "lampStyle": "band",
+     "lampY": 0.72
+    }
+   }
+  },
+  {
+   "id": "mav_kiss",
+   "name": "MÁV KISS",
+   "model": "Stadler KISS (MÁV 815)",
+   "cat": "sbahn",
+   "built": 2020,
+   "family": "emu",
+   "traction": "electric",
+   "cab": "emu",
+   "sound": "sbahn",
+   "livery": {
+    "body": "#2a5ba8",
+    "stripe": "#f2f2f2",
+    "window": "#141b24",
+    "front": "#2a5ba8"
+   },
+   "formation": [
+    "kisse",
+    "kissm",
+    "kissm",
+    "kissm",
+    "kissm",
+    "kisseR"
+   ],
+   "seats": 600,
+   "phys": {
+    "massT": 300,
+    "powerKW": 6000,
+    "tractiveKN": 300,
+    "vmax": 160,
+    "davis": [
+     3.6,
+     0.035,
+     0.0007
+    ],
+    "serviceDecel": 1,
+    "pnDecel": 0.9,
+    "emDecel": 1.25,
+    "brakeSystem": "ep",
+    "edKN": 200,
+    "edKW": 6000,
+    "adhesionRatio": 0.55,
+    "antiSlip": true,
+    "mgBrake": false,
+    "regen": true,
+    "rotFactor": 1.06,
+    "tracTau": 0.6,
+    "payloadT": 40,
+    "auxKW": 180,
+    "wsp": true
+   },
+   "desc": "Dubbeldeks-voorstadtrein rond Boedapest.",
+   "lengthM": 156.0,
+   "country": "HU",
+   "carLen": {
+    "kisse": 26.0,
+    "kisseR": 26.0,
+    "kissm": 26.0
+   },
+   "protect": [
+    "EVM"
+   ],
+   "volts": [
+    "25kV"
+   ],
+   "admit": [
+    "HU"
+   ],
+   "v90": true,
+   "shape": {
+    "nose": {
+     "len": 3.0,
+     "k": 0.5,
+     "drop": 0.4,
+     "wt": 0.14,
+     "ws": 0.86,
+     "round": 0.3
+    },
+    "head": {
+     "lampStyle": "quad",
+     "lampY": 0.7
+    }
+   }
+  },
+  {
+   "id": "gb_class158",
+   "name": "Class 158 Express Sprinter",
+   "model": "BREL Class 158 (diesel)",
+   "cat": "regional",
+   "built": 1990,
+   "family": "emu",
+   "traction": "diesel",
+   "cab": "emu",
+   "sound": "diesel",
+   "livery": {
+    "body": "#e6e6e6",
+    "stripe": "#6e2c87",
+    "window": "#141b24",
+    "front": "#f6c400"
+   },
+   "formation": [
+    "linte",
+    "linteR"
+   ],
+   "seats": 140,
+   "phys": {
+    "massT": 77,
+    "powerKW": 520,
+    "tractiveKN": 60,
+    "vmax": 140,
+    "davis": [
+     1.6,
+     0.02,
+     0.00035
+    ],
+    "serviceDecel": 0.95,
+    "pnDecel": 0.95,
+    "emDecel": 1.25,
+    "brakeSystem": "ep",
+    "edKN": 0,
+    "adhesionRatio": 0.5,
+    "antiSlip": true,
+    "mgBrake": false,
+    "regen": false,
+    "rotFactor": 1.08,
+    "tracTau": 2.5,
+    "payloadT": 12,
+    "auxKW": 30,
+    "wsp": true
+   },
+   "desc": "Tweedelig diesel-treinstel met kopdoorgang.",
+   "lengthM": 45.2,
+   "country": "GB",
+   "carLen": {
+    "linte": 22.6,
+    "linteR": 22.6
+   },
+   "protect": [
+    "AWS",
+    "TPWS"
+   ],
+   "volts": [],
+   "admit": [
+    "GB"
+   ],
+   "v90": true,
+   "shape": {
+    "nose": {
+     "len": 1.2,
+     "k": 0.62,
+     "drop": 0.24,
+     "wt": 0.06,
+     "ws": 0.82,
+     "round": 0.1
+    },
+    "head": {
+     "frontDoor": true,
+     "lampStyle": "pair",
+     "lampY": 0.75
+    }
+   }
+  },
+  {
+   "id": "gb_class66",
+   "name": "Class 66 + goederen",
+   "model": "EMD JT42CWR Class 66",
+   "cat": "freight",
+   "built": 1998,
+   "family": "loco",
+   "traction": "diesel",
+   "cab": "loco",
+   "sound": "diesel",
+   "livery": {
+    "body": "#555b60",
+    "stripe": "#f6c400",
+    "window": "#141b24",
+    "loco": "#7a1f2b",
+    "locoAccent": "#f6c400"
+   },
+   "formation": [
+    "br185",
+    "wag_container",
+    "wag_container",
+    "wag_container",
+    "wag_container",
+    "wag_container",
+    "wag_container",
+    "wag_container",
+    "wag_container",
+    "wag_container",
+    "wag_container"
+   ],
+   "seats": 0,
+   "phys": {
+    "massT": 1500,
+    "powerKW": 2385,
+    "tractiveKN": 409,
+    "vmax": 120,
+    "davis": [
+     12,
+     0.1,
+     0.0055
+    ],
+    "serviceDecel": 0.5,
+    "pnDecel": 0.5,
+    "emDecel": 0.62,
+    "brakeSystem": "G",
+    "edKN": 150,
+    "adhesionRatio": 0.06154960173787111,
+    "antiSlip": true,
+    "mgBrake": false,
+    "regen": false,
+    "rotFactor": 1.06,
+    "tracTau": 2,
+    "payloadT": 0,
+    "auxKW": 40,
+    "wsp": true
+   },
+   "desc": "Diesel-goederenlocomotief, ook in Duitsland en Nederland actief.",
+   "lengthM": 218.3,
+   "country": "GB",
+   "carLen": {
+    "br185": 21.35
+   },
+   "protect": [
+    "AWS",
+    "TPWS"
+   ],
+   "volts": [],
+   "admit": [
+    "GB",
+    "NL",
+    "DE"
+   ],
+   "v90": true,
+   "shape": {
+    "nose": {
+     "len": 0.9,
+     "k": 0.74,
+     "drop": 0.14,
+     "wt": 0.04,
+     "ws": 0.76,
+     "round": 0.03
+    },
+    "head": {
+     "lampStyle": "pair",
+     "lampY": 0.75,
+     "topLamp": true
+    }
+   }
+  },
+  {
+   "id": "gb_class700",
+   "name": "Class 700 Desiro City",
+   "model": "Siemens Desiro City (Thameslink)",
+   "cat": "sbahn",
+   "built": 2016,
+   "family": "emu",
+   "traction": "electric",
+   "cab": "emu",
+   "sound": "sbahn",
+   "livery": {
+    "body": "#e6e6e6",
+    "stripe": "#d6007e",
+    "window": "#141b24",
+    "front": "#1a1a1a"
+   },
+   "formation": [
+    "mire",
+    "mirm",
+    "mirm",
+    "mirm",
+    "mirm",
+    "mirm",
+    "mirm",
+    "mireR"
+   ],
+   "seats": 427,
+   "phys": {
+    "massT": 280,
+    "powerKW": 3300,
+    "tractiveKN": 200,
+    "vmax": 160,
+    "davis": [
+     2,
+     0.025,
+     0.0004
+    ],
+    "serviceDecel": 1.05,
+    "pnDecel": 0.95,
+    "emDecel": 1.25,
+    "brakeSystem": "ep",
+    "edKN": 160,
+    "edKW": 3300,
+    "adhesionRatio": 0.6,
+    "antiSlip": true,
+    "mgBrake": false,
+    "regen": true,
+    "rotFactor": 1.06,
+    "tracTau": 0.4,
+    "payloadT": 25,
+    "auxKW": 80,
+    "wsp": true
+   },
+   "desc": "Thameslink-treinstel dwars door Londen.",
+   "lengthM": 162.2,
+   "country": "GB",
+   "carLen": {
+    "mire": 20.5,
+    "mireR": 20.5,
+    "mirm": 20.2
+   },
+   "protect": [
+    "AWS",
+    "TPWS",
+    "ETCS"
+   ],
+   "volts": [
+    "25kV"
+   ],
+   "admit": [
+    "GB"
+   ],
+   "v90": true,
+   "shape": {
+    "nose": {
+     "len": 2.2,
+     "k": 0.5,
+     "drop": 0.4,
+     "wt": 0.14,
+     "ws": 0.9,
+     "round": 0.22
+    },
+    "head": {
+     "lampStyle": "band",
+     "lampY": 0.8,
+     "winStyle": "band"
+    },
+    "mid": {
+     "winStyle": "band"
+    }
+   }
+  },
+  {
+   "id": "renfe_s120",
+   "name": "Renfe S-120 Alvia",
+   "model": "CAF S-120 (Alvia, spoorwijdtewissel)",
+   "cat": "hst",
+   "built": 2006,
+   "family": "emu",
+   "traction": "electric",
+   "cab": "emu",
+   "sound": "emu",
+   "livery": {
+    "body": "#f0f0f0",
+    "stripe": "#6e2c87",
+    "window": "#141b24",
+    "front": "#f0f0f0"
+   },
+   "formation": [
+    "mire",
+    "mirm",
+    "mirm",
+    "mireR"
+   ],
+   "seats": 238,
+   "phys": {
+    "massT": 230,
+    "powerKW": 4000,
+    "tractiveKN": 220,
+    "vmax": 250,
+    "davis": [
+     2,
+     0.025,
+     0.0004
+    ],
+    "serviceDecel": 1.05,
+    "pnDecel": 0.95,
+    "emDecel": 1.25,
+    "brakeSystem": "ep",
+    "edKN": 160,
+    "edKW": 4000,
+    "adhesionRatio": 0.6,
+    "antiSlip": true,
+    "mgBrake": false,
+    "regen": true,
+    "rotFactor": 1.06,
+    "tracTau": 0.4,
+    "payloadT": 25,
+    "auxKW": 80,
+    "wsp": true
+   },
+   "desc": "Alvia-treinstel dat zowel op hogesnelheidslijnen als op breedspoor rijdt (hier normaalspoor).",
+   "lengthM": 104.8,
+   "country": "ES",
+   "carLen": {
+    "mire": 27.0,
+    "mireR": 27.0,
+    "mirm": 25.4
+   },
+   "protect": [
+    "ASFA",
+    "LZB",
+    "ETCS"
+   ],
+   "volts": [
+    "25kV",
+    "3kV"
+   ],
+   "admit": [
+    "ES"
+   ],
+   "v90": true,
+   "shape": {
+    "nose": {
+     "len": 3.4,
+     "k": 0.4,
+     "drop": 0.55,
+     "wt": 0.24,
+     "ws": 0.82,
+     "round": 0.4
+    },
+    "head": {
+     "lampStyle": "pair",
+     "lampY": 0.78
+    }
+   }
   }
  ]
 }
