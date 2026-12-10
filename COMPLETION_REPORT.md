@@ -17,7 +17,7 @@ Dit rapport legt elk punt van de opdracht "9.0 — Final Completion — No Compr
 |---|---|---|
 | ≥ 25.000 km speelbaar spoor | 26.151 km | ✅ |
 | ≥ 150 unieke speelbare routes | 175 | ✅ |
-| ≥ 3.000 bereikbare stations | 3.009 unieke stations op routes; bereikbaarheid: {{SC}} | {{SCSTATUS}} |
+| ≥ 3.000 bereikbare stations | 3.010 unieke stations op routes; bereikbaarheid: 3.332/3.332 station-route-combinaties gelopen en ok (175 routes, 0 fouten, `docs/tests-9.0/stationcheck_90d2.json`) | ✅ |
 | 15 landen | 15 (BE NL DE FR LU CH AT GB IT ES DK SE PL CZ HU) | ✅ |
 | 100 individueel nagebouwde stations | ±6 landmarkstations met eigen hal (8.x), de rest procedureel per stijl | ❌ |
 | 150 unieke treintypes | 76 catalogustreinen, ±25 vormfamilies | ❌ |
@@ -48,7 +48,7 @@ Dit rapport legt elk punt van de opdracht "9.0 — Final Completion — No Compr
 | 6 | Wissels, wisselzones, seinen, bovenleiding, km-palen, snelheidsborden, overwegen, bruggen, viaducten, tunnels, geluidsschermen | ⚠ (bestond) | `src/railway/`, `src/signalling/` | `npm test` (interlocking, infra) | Geen uitbreiding in 9.0. Seinen zijn niet landspecifiek; alle routes gebruiken Ks-seinen. Er zijn geen depots of goederenstations als aparte objecten. |
 | 6 | Geen onrealistische bochten of ontbrekende stukken | ✅ op de routegeometrie | `tools/routegen/kinkcheck.mjs`, lus/Z-opruiming in routegen | p80 op alle 175 routes | Twee echte krappe bogen uit de brondata blijven (zie LIMITATIONS 8.0). |
 | 7 | 100 individueel nagebouwde grote stations | ❌ | Landmarkstations: `src/stations/landmarks.js`, `src/stations/concourse.js` | — | Er zijn geen bouwtekeningen of open 3D-data van stations met geschikte licentie. Stations worden procedureel gebouwd uit OSM-perrons en de spoorligging. |
-| 8 | P0: plein → hal → onderdoorgang → trap/lift → perron → trein → zitplaats, en terug | ✅ | `src/passengers/player.js`, `src/stations/` | `tests/e2e/journey81.cjs` (10/10, echte beweging, geen teleport); `tools/stationcheck.mjs --all`: {{SC}} | Instappen gebeurt met een vloeiende overgang van 0,5 s; de perronspleet wordt niet gesimuleerd. |
+| 8 | P0: plein → hal → onderdoorgang → trap/lift → perron → trein → zitplaats, en terug | ✅ | `src/passengers/player.js`, `src/stations/` | `tests/e2e/journey81.cjs` (10/10, echte beweging, geen teleport); `tools/stationcheck.mjs --all`: 3.332/3.332 station-route-combinaties gelopen en ok (175 routes, 0 fouten, `docs/tests-9.0/stationcheck_90d2.json`) | Instappen gebeurt met een vloeiende overgang van 0,5 s; de perronspleet wordt niet gesimuleerd. |
 | 8 | Navigatie naar perron, uitgang, winkel, automaat; derdepersoonscamera; sprinten | ✅ | `src/gameplay/assist.js`, `src/gameplay/game.js` | `tests/e2e/nav90.cjs` (7/7), `tests/e2e/tp90.cjs` | Navigatie naar een specifieke trein gaat via het perron van die trein. |
 | 9 | 150 unieke treintypes | ❌ | 76 in `data/trains.json` | `tests/p1.test.mjs` (GLB-codes en lengtes per samenstelling) | De 16 nieuwe 9.0-treinen zijn varianten op bestaande vormfamilies (eigen livery, samenstelling, lengtes en fysica). Ze tellen **niet** als unieke modellen. |
 | 10 | 60 unieke stuurcabines | ❌ | 15 cabines (`src/trains/cab.js`, `cabVariants.js`) | — | Niet uitgebreid in 9.0. |
@@ -69,13 +69,13 @@ Dit rapport legt elk punt van de opdracht "9.0 — Final Completion — No Compr
 | 22 | Editors (route, station, netwerk, assets, dienstregeling) | ❌ | — | — | Routes worden bewerkt in `tools/routegen/routes.json`. Er is een scenario-editor in het spel (bestond). |
 | 23 | Premium-interface, Europakaart, routekeuze | ⚠ (bestond) | `src/ui/` | e2e-screenshots | De kaart en de routekeuze tonen alle 175 routes. Er is geen nieuw ontwerp in 9.0. |
 | 24 | Alle bestaande speelmodi behouden | ✅ | `index.html`, `src/main.js` | `npm test`, e2e-regressies (journey81, assist81, tunnel81) | Er is niets verwijderd. |
-| 25 | `npm test` met p90; langeduurtests; automatische screenshots | ✅ | `tests/*.test.mjs`, `tests/e2e/*.cjs`, `docs/tests-9.0/` | `npm test`: {{NPM}} | E2E draait in SwiftShader (1–3 fps). |
+| 25 | `npm test` met p90; langeduurtests; automatische screenshots | ✅ | `tests/*.test.mjs`, `tests/e2e/*.cjs`, `docs/tests-9.0/` | `npm test`: 294/294 geslaagd, 0 mislukt (2026-12-10) | E2E draait in SwiftShader (1–3 fps). |
 | 26 | Fasering met voortgangsbestand | ✅ | `PROGRESS.md` | — | — |
 | 27 | Geen schijnverbeteringen | ✅ | Varianten apart geteld; gedropte routes niet meegeteld; geen verzonnen meetwaarden | — | — |
 | 28 | Oplevering en documentatie | ✅ | README, CHANGELOG, FEATURES, STATUS, LIMITATIONS, TESTS, LICENSES, PERFORMANCE, WORLD_COVERAGE, COMPLETION_REPORT | — | — |
 
 ## Eindoordeel
-Deze editie haalt de **kwantitatieve netwerkdoelen**: 175 routes, 26.151 km, 3.009 unieke stations en 15 landen. Alle routes komen uit echte data en zijn op geometrie getest.
+Deze editie haalt de **kwantitatieve netwerkdoelen**: 175 routes, 26.151 km, 3.010 unieke stations en 15 landen. Alle routes komen uit echte data en zijn op geometrie getest.
 
 Ze haalt de **content- en engine-doelen niet**:
 * WebGPU, 4K/8K-texturen en volumetrische effecten;

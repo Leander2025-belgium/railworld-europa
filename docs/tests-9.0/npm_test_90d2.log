@@ -1,0 +1,1786 @@
+
+> railworld-europe@9.0.0 test
+> node --import ./tests/three-loader.mjs --test tests/core.test.mjs tests/world.test.mjs tests/server.test.mjs tests/v4.test.mjs tests/v5.test.mjs tests/v6.test.mjs tests/v7.test.mjs tests/p1.test.mjs tests/p2.test.mjs tests/p3.test.mjs tests/p80.test.mjs tests/p81.test.mjs tests/p90.test.mjs
+
+TAP version 13
+# Subtest: route uit OSM-geometrie (~180 km incl. uitloop) met 16 stations/haltes + Maschen
+ok 1 - route uit OSM-geometrie (~180 km incl. uitloop) met 16 stations/haltes + Maschen
+  ---
+  duration_ms: 0.719167
+  type: 'test'
+  ...
+# Subtest: hellingen blijven realistisch (< 1,35 % na DEM-glad)
+ok 2 - hellingen blijven realistisch (< 1,35 % na DEM-glad)
+  ---
+  duration_ms: 3.209247
+  type: 'test'
+  ...
+# Subtest: S-Bahn trekt sneller op dan een goederentrein
+ok 3 - S-Bahn trekt sneller op dan een goederentrein
+  ---
+  duration_ms: 1.415287
+  type: 'test'
+  ...
+# Subtest: ICE 3 haalt > 250 km/h op vlak spoor binnen 8 minuten
+ok 4 - ICE 3 haalt > 250 km/h op vlak spoor binnen 8 minuten
+  ---
+  duration_ms: 6.36023
+  type: 'test'
+  ...
+# Subtest: remweg goederentrein (G) veel langer dan ICE
+ok 5 - remweg goederentrein (G) veel langer dan ICE
+  ---
+  duration_ms: 3.845454
+  type: 'test'
+  ...
+# Subtest: noodremming korter dan bedrijfsremming
+ok 6 - noodremming korter dan bedrijfsremming
+  ---
+  duration_ms: 2.713212
+  type: 'test'
+  ...
+# Subtest: lage adhesie veroorzaakt wielslip bij loc zonder slipbeveiliging
+ok 7 - lage adhesie veroorzaakt wielslip bij loc zonder slipbeveiliging
+  ---
+  duration_ms: 0.549001
+  type: 'test'
+  ...
+# Subtest: helling vertraagt een zware trein
+ok 8 - helling vertraagt een zware trein
+  ---
+  duration_ms: 3.580171
+  type: 'test'
+  ...
+# Subtest: ED-rem levert energie terug (recuperatie)
+ok 9 - ED-rem levert energie terug (recuperatie)
+  ---
+  duration_ms: 0.618116
+  type: 'test'
+  ...
+# Subtest: stoomketel: druk zakt bij volle regulateur zonder stoken
+ok 10 - stoomketel: druk zakt bij volle regulateur zonder stoken
+  ---
+  duration_ms: 0.667255
+  type: 'test'
+  ...
+# Subtest: PZB: geen Wachsam binnen 4 s → dwangremming
+ok 11 - PZB: geen Wachsam binnen 4 s → dwangremming
+  ---
+  duration_ms: 0.328073
+  type: 'test'
+  ...
+# Subtest: PZB: 1000 Hz bewaking 85 km/h na 23 s
+ok 12 - PZB: 1000 Hz bewaking 85 km/h na 23 s
+  ---
+  duration_ms: 0.137627
+  type: 'test'
+  ...
+# Subtest: PZB: 2000 Hz bij rood → direct remmen
+ok 13 - PZB: 2000 Hz bij rood → direct remmen
+  ---
+  duration_ms: 0.051508
+  type: 'test'
+  ...
+# Subtest: SIFA remt na 35 s zonder bevestiging
+ok 14 - SIFA remt na 35 s zonder bevestiging
+  ---
+  duration_ms: 0.095326
+  type: 'test'
+  ...
+# Subtest: LZB: remcurve naar rood sein
+ok 15 - LZB: remcurve naar rood sein
+  ---
+  duration_ms: 0.105405
+  type: 'test'
+  ...
+# Subtest: interlocking: rijweg geweigerd op bezet spoor
+ok 16 - interlocking: rijweg geweigerd op bezet spoor
+  ---
+  duration_ms: 0.410292
+  type: 'test'
+  ...
+# Subtest: dienstregeling: honderden ritten met oplopende tijden
+ok 17 - dienstregeling: honderden ritten met oplopende tijden
+  ---
+  duration_ms: 518.989827
+  type: 'test'
+  ...
+# Subtest: verkeer: 2 uur simulatie zonder roodseinpassage of botsing
+ok 18 - verkeer: 2 uur simulatie zonder roodseinpassage of botsing
+  ---
+  duration_ms: 9833.450851
+  type: 'test'
+  ...
+# Subtest: opslag: slots, autosave en migratie van v1-records
+ok 19 - opslag: slots, autosave en migratie van v1-records
+  ---
+  duration_ms: 0.501174
+  type: 'test'
+  ...
+# Subtest: weer beïnvloedt adhesie
+ok 20 - weer beïnvloedt adhesie
+  ---
+  duration_ms: 0.809202
+  type: 'test'
+  ...
+# Subtest: 15+ GLB-treinfamilies met geldige bestanden, LOD-reeks en CC0-licentie
+ok 21 - 15+ GLB-treinfamilies met geldige bestanden, LOD-reeks en CC0-licentie
+  ---
+  duration_ms: 1562.176419
+  type: 'test'
+  ...
+# Subtest: elk GLB-rijtuig past bij een echte rijtuigcode van die trein en heeft de spellengte
+ok 22 - elk GLB-rijtuig past bij een echte rijtuigcode van die trein en heeft de spellengte
+  ---
+  duration_ms: 0.819636
+  type: 'test'
+  ...
+# Subtest: locomotief-GLB heeft aan beide kanten een kop (geen balg achteraan)
+ok 23 - locomotief-GLB heeft aan beide kanten een kop (geen balg achteraan)
+  ---
+  duration_ms: 19.123627
+  type: 'test'
+  ...
+# Subtest: 15 individuele stations bouwen zonder fouten (doorgaand en als kopstation)
+ok 24 - 15 individuele stations bouwen zonder fouten (doorgaand en als kopstation)
+  ---
+  duration_ms: 736.77769
+  type: 'test'
+  ...
+# Subtest: netwerk: minstens 40 routes en 5000 km
+ok 25 - netwerk: minstens 40 routes en 5000 km
+  ---
+  duration_ms: 0.612631
+  type: 'test'
+  ...
+# Subtest: nieuwe routes: data, dienstregeling, landgebruik en alleen toegelaten treinen
+ok 26 - nieuwe routes: data, dienstregeling, landgebruik en alleen toegelaten treinen
+  ---
+  duration_ms: 107.293597
+  type: 'test'
+  ...
+# Subtest: weer: onbekende of korte namen geven nooit een NaN-toestand
+ok 27 - weer: onbekende of korte namen geven nooit een NaN-toestand
+  ---
+  duration_ms: 0.68114
+  type: 'test'
+  ...
+# Subtest: oppervlakte-effecten: uniforms volgen weer en oorsprong; shader-injectie compileert als string
+ok 28 - oppervlakte-effecten: uniforms volgen weer en oorsprong; shader-injectie compileert als string
+  ---
+  duration_ms: 0.471377
+  type: 'test'
+  ...
+# Subtest: wegverkeer: meerdere voertuigtypes (lengte), allemaal met lichten en zonder NaN
+ok 29 - wegverkeer: meerdere voertuigtypes (lengte), allemaal met lichten en zonder NaN
+  ---
+  duration_ms: 14.866288
+  type: 'test'
+  ...
+# Subtest: uitdagingen: bestaande route, stations in rijrichting, toegelaten trein, minstens één doel
+ok 30 - uitdagingen: bestaande route, stations in rijrichting, toegelaten trein, minstens één doel
+  ---
+  duration_ms: 81.343415
+  type: 'test'
+  ...
+# Subtest: doelen: evaluatie op het ritrapport
+ok 31 - doelen: evaluatie op het ritrapport
+  ---
+  duration_ms: 0.426833
+  type: 'test'
+  ...
+# Subtest: scenario: validatie, export/import, opslag en beste score
+ok 32 - scenario: validatie, export/import, opslag en beste score
+  ---
+  duration_ms: 0.887919
+  type: 'test'
+  ...
+# Subtest: willekeurige dienst: altijd een toegelaten personentrein op een bestaande route
+ok 33 - willekeurige dienst: altijd een toegelaten personentrein op een bestaande route
+  ---
+  duration_ms: 31.84177
+  type: 'test'
+  ...
+# Subtest: livreien: opslaan, toepassen en terugzetten; eigen sleutel (8.0: GLB wordt herkleurd, zie p80)
+ok 34 - livreien: opslaan, toepassen en terugzetten; eigen sleutel (8.0: GLB wordt herkleurd, zie p80)
+  ---
+  duration_ms: 0.595729
+  type: 'test'
+  ...
+# Subtest: 8.0 geometrie: geen 180°-keerlussen, hoogte- en hellingsprongen binnen grenzen op alle routes
+ok 35 - 8.0 geometrie: geen 180°-keerlussen, hoogte- en hellingsprongen binnen grenzen op alle routes
+  ---
+  duration_ms: 12897.043329
+  type: 'test'
+  ...
+# Subtest: 8.0 adaptief: hogere niveaus verlagen schaduw, bomen, zicht en drukte monotoon
+ok 36 - 8.0 adaptief: hogere niveaus verlagen schaduw, bomen, zicht en drukte monotoon
+  ---
+  duration_ms: 0.435821
+  type: 'test'
+  ...
+# Subtest: 8.0 invoer: releaseAll wist ingedrukte toetsen, virtuele knoppen en touch
+ok 37 - 8.0 invoer: releaseAll wist ingedrukte toetsen, virtuele knoppen en touch
+  ---
+  duration_ms: 0.123005
+  type: 'test'
+  ...
+# Subtest: 8.0 livrei op GLB: romp- en streepkleur van het echte ICE 3-model worden vervangen, onderbouw/ruiten blijven
+ok 38 - 8.0 livrei op GLB: romp- en streepkleur van het echte ICE 3-model worden vervangen, onderbouw/ruiten blijven
+  ---
+  duration_ms: 84.374269
+  type: 'test'
+  ...
+# Subtest: 8.0 verticaal transport: lift rijdt met speler van onderdoorgang naar perron, deuren openen/sluiten; roltrap neemt speler mee
+ok 39 - 8.0 verticaal transport: lift rijdt met speler van onderdoorgang naar perron, deuren openen/sluiten; roltrap neemt speler mee
+  ---
+  duration_ms: 33.048126
+  type: 'test'
+  ...
+# Subtest: 8.0 winkels: type uit naam, openingsuren, aankoop met spelgeld, gesloten winkel en onvoldoende saldo
+ok 40 - 8.0 winkels: type uit naam, openingsuren, aankoop met spelgeld, gesloten winkel en onvoldoende saldo
+  ---
+  duration_ms: 6.537543
+  type: 'test'
+  ...
+# Subtest: 8.0 Grand Station: kopse hal + galerij (Antwerpen, Frankfurt, Oostende, Luik) - roltrap op en af, lift, winkels, geen val in de vide
+ok 41 - 8.0 Grand Station: kopse hal + galerij (Antwerpen, Frankfurt, Oostende, Luik) - roltrap op en af, lift, winkels, geen val in de vide
+  ---
+  duration_ms: 58.035467
+  type: 'test'
+  ...
+# Subtest: 8.0 bergen: rots op steile hellingen, sneeuwgrens per seizoen, boomgrens (Bernina)
+ok 42 - 8.0 bergen: rots op steile hellingen, sneeuwgrens per seizoen, boomgrens (Bernina)
+  ---
+  duration_ms: 3.782846
+  type: 'test'
+  ...
+# Subtest: 8.0 reisplanner: doorgaande reizen over echte overstapstations, gecontroleerde overgangen, toegelaten trein
+ok 43 - 8.0 reisplanner: doorgaande reizen over echte overstapstations, gecontroleerde overgangen, toegelaten trein
+  ---
+  duration_ms: 724.834963
+  type: 'test'
+  ...
+# Subtest: 8.0 P3 fotomodus: brandpuntsafstand, camerapad en scherptediepte-parameters
+ok 44 - 8.0 P3 fotomodus: brandpuntsafstand, camerapad en scherptediepte-parameters
+  ---
+  duration_ms: 5.822105
+  type: 'test'
+  ...
+# Subtest: 8.0 P3 loopbaan-opdrachten en nieuwe uitdagingen
+ok 45 - 8.0 P3 loopbaan-opdrachten en nieuwe uitdagingen
+  ---
+  duration_ms: 33.38275
+  type: 'test'
+  ...
+# Subtest: 8.0 Grand Station: kopstation herkend op de echte routes (uitloopspoor voorbij het station)
+ok 46 - 8.0 Grand Station: kopstation herkend op de echte routes (uitloopspoor voorbij het station)
+  ---
+  duration_ms: 300.711581
+  type: 'test'
+  ...
+# Subtest: 8.1 tunnel: donkere mist en vloeiende overgang zonder sprongen
+ok 47 - 8.1 tunnel: donkere mist en vloeiende overgang zonder sprongen
+  ---
+  duration_ms: 0.660828
+  type: 'test'
+  ...
+# Subtest: 8.1 bereikbaarheid brugge: plein, hal, onderdoorgang en elk perron te voet
+ok 48 - 8.1 bereikbaarheid brugge: plein, hal, onderdoorgang en elk perron te voet
+  ---
+  duration_ms: 2933.93814
+  type: 'test'
+  ...
+# Subtest: 8.1 bereikbaarheid brussel-zuid: plein, hal, onderdoorgang en elk perron te voet
+ok 49 - 8.1 bereikbaarheid brussel-zuid: plein, hal, onderdoorgang en elk perron te voet
+  ---
+  duration_ms: 2126.044705
+  type: 'test'
+  ...
+# Subtest: 8.1 bereikbaarheid hamburg-hbf: plein, hal, onderdoorgang en elk perron te voet
+ok 50 - 8.1 bereikbaarheid hamburg-hbf: plein, hal, onderdoorgang en elk perron te voet
+  ---
+  duration_ms: 3476.303058
+  type: 'test'
+  ...
+# Subtest: 8.1 bereikbaarheid frankfurt-main-hbf: plein, hal, onderdoorgang en elk perron te voet
+ok 51 - 8.1 bereikbaarheid frankfurt-main-hbf: plein, hal, onderdoorgang en elk perron te voet
+  ---
+  duration_ms: 3624.374418
+  type: 'test'
+  ...
+# Subtest: 8.1 stations: perronrandblokken sluiten de onderdoorgang niet af; trapgaten zijn uitgespaard
+ok 52 - 8.1 stations: perronrandblokken sluiten de onderdoorgang niet af; trapgaten zijn uitgespaard
+  ---
+  duration_ms: 94.49381
+  type: 'test'
+  ...
+# Subtest: 8.1 navigatie: route van het plein naar elk perron daalt via de trap en eindigt op perronhoogte
+ok 53 - 8.1 navigatie: route van het plein naar elk perron daalt via de trap en eindigt op perronhoogte
+  ---
+  duration_ms: 749.297155
+  type: 'test'
+  ...
+# Subtest: 8.1 speler: optrekken/uitlopen, geen stap hoger dan STEP, niet van het perron vallen, noodknop
+ok 54 - 8.1 speler: optrekken/uitlopen, geen stap hoger dan STEP, niet van het perron vallen, noodknop
+  ---
+  duration_ms: 20.10221
+  type: 'test'
+  ...
+# Subtest: 8.1 interieurs: gangpad van alle rijtuigtypes begaanbaar; dubbeldeks trap op én af
+ok 55 - 8.1 interieurs: gangpad van alle rijtuigtypes begaanbaar; dubbeldeks trap op én af
+  ---
+  duration_ms: 703.421493
+  type: 'test'
+  ...
+# Subtest: 9.0 weer: motregen, hagel en rijp bestaan en beïnvloeden adhesie
+ok 56 - 9.0 weer: motregen, hagel en rijp bestaan en beïnvloeden adhesie
+  ---
+  duration_ms: 3.612794
+  type: 'test'
+  ...
+# Subtest: 9.0 live weer: WMO-codes → motregen, hagel, vorst; offline-terugval blijft null
+ok 57 - 9.0 live weer: WMO-codes → motregen, hagel, vorst; offline-terugval blijft null
+  ---
+  duration_ms: 0.159281
+  type: 'test'
+  ...
+# Subtest: 9.0 profielen: Battery Saver … Extreme Reality aanwezig met labels
+ok 58 - 9.0 profielen: Battery Saver … Extreme Reality aanwezig met labels
+  ---
+  duration_ms: 0.421559
+  type: 'test'
+  ...
+# Subtest: 9.0 auto-exposure: helder beeld verlaagt, donker beeld verhoogt de belichting (begrensd)
+ok 59 - 9.0 auto-exposure: helder beeld verlaagt, donker beeld verhoogt de belichting (begrensd)
+  ---
+  duration_ms: 11.656266
+  type: 'test'
+  ...
+# Subtest: 9.0 routes: ≥ 70 routes, nieuwe routes gemarkeerd, geen dubbele id's
+ok 60 - 9.0 routes: ≥ 70 routes, nieuwe routes gemarkeerd, geen dubbele id's
+  ---
+  duration_ms: 3.707887
+  type: 'test'
+  ...
+# Subtest: 9.0 fysica framerate-onafhankelijk: 30, 60, 144 fps en haperende frames geven hetzelfde resultaat (vaste stap 1/30 s + accumulator)
+ok 61 - 9.0 fysica framerate-onafhankelijk: 30, 60, 144 fps en haperende frames geven hetzelfde resultaat (vaste stap 1/30 s + accumulator)
+  ---
+  duration_ms: 220.464676
+  type: 'test'
+  ...
+# Subtest: server: spel en Control Center worden geserveerd
+ok 62 - server: spel en Control Center worden geserveerd
+  ---
+  duration_ms: 18.293496
+  type: 'test'
+  ...
+# Subtest: server: pad-traversal en cache geblokkeerd
+ok 63 - server: pad-traversal en cache geblokkeerd
+  ---
+  duration_ms: 1.290637
+  type: 'test'
+  ...
+# Subtest: server: status en regio’s bevatten echte meetwaarden
+ok 64 - server: status en regio’s bevatten echte meetwaarden
+  ---
+  duration_ms: 41.160807
+  type: 'test'
+  ...
+# Subtest: server: importtaken gevalideerd (alleen localhost, bekende route)
+ok 65 - server: importtaken gevalideerd (alleen localhost, bekende route)
+  ---
+  duration_ms: 7.462504
+  type: 'test'
+  ...
+# Subtest: landgebruik hamburg-hannover: raster dekt de corridor
+ok 66 - landgebruik hamburg-hannover: raster dekt de corridor
+  ---
+  duration_ms: 225.873678
+  type: 'test'
+  ...
+# Subtest: landgebruik oostende-brussel: raster dekt de corridor
+ok 67 - landgebruik oostende-brussel: raster dekt de corridor
+  ---
+  duration_ms: 109.86821
+  type: 'test'
+  ...
+# Subtest: landgebruik brussel-koeln: raster dekt de corridor
+ok 68 - landgebruik brussel-koeln: raster dekt de corridor
+  ---
+  duration_ms: 202.01232
+  type: 'test'
+  ...
+# Subtest: landgebruik antwerpen-rotterdam: raster dekt de corridor
+ok 69 - landgebruik antwerpen-rotterdam: raster dekt de corridor
+  ---
+  duration_ms: 112.716328
+  type: 'test'
+  ...
+# Subtest: landgebruik luxembourg-troisvierges: raster dekt de corridor
+ok 70 - landgebruik luxembourg-troisvierges: raster dekt de corridor
+  ---
+  duration_ms: 70.650739
+  type: 'test'
+  ...
+# Subtest: landgebruik kobenhavn-odense: raster dekt de corridor
+ok 71 - landgebruik kobenhavn-odense: raster dekt de corridor
+  ---
+  duration_ms: 114.323848
+  type: 'test'
+  ...
+# Subtest: landgebruik garmisch-innsbruck: raster dekt de corridor
+ok 72 - landgebruik garmisch-innsbruck: raster dekt de corridor
+  ---
+  duration_ms: 64.776923
+  type: 'test'
+  ...
+# Subtest: landgebruik albula: raster dekt de corridor
+ok 73 - landgebruik albula: raster dekt de corridor
+  ---
+  duration_ms: 70.336628
+  type: 'test'
+  ...
+# Subtest: landgebruik paris-lille: raster dekt de corridor
+ok 74 - landgebruik paris-lille: raster dekt de corridor
+  ---
+  duration_ms: 185.752078
+  type: 'test'
+  ...
+# Subtest: landgebruik koeln-frankfurt: raster dekt de corridor
+ok 75 - landgebruik koeln-frankfurt: raster dekt de corridor
+  ---
+  duration_ms: 139.010437
+  type: 'test'
+  ...
+# Subtest: landgebruik brussel-antwerpen: raster dekt de corridor
+ok 76 - landgebruik brussel-antwerpen: raster dekt de corridor
+  ---
+  duration_ms: 32.342413
+  type: 'test'
+  ...
+# Subtest: landgebruik gent-kortrijk-lille: raster dekt de corridor
+ok 77 - landgebruik gent-kortrijk-lille: raster dekt de corridor
+  ---
+  duration_ms: 55.72372
+  type: 'test'
+  ...
+# Subtest: landgebruik brugge-knokke: raster dekt de corridor
+ok 78 - landgebruik brugge-knokke: raster dekt de corridor
+  ---
+  duration_ms: 17.033135
+  type: 'test'
+  ...
+# Subtest: landgebruik brugge-blankenberge: raster dekt de corridor
+ok 79 - landgebruik brugge-blankenberge: raster dekt de corridor
+  ---
+  duration_ms: 10.952333
+  type: 'test'
+  ...
+# Subtest: landgebruik hamburg-odense: raster dekt de corridor
+ok 80 - landgebruik hamburg-odense: raster dekt de corridor
+  ---
+  duration_ms: 254.764193
+  type: 'test'
+  ...
+# Subtest: landgebruik luxembourg-metz: raster dekt de corridor
+ok 81 - landgebruik luxembourg-metz: raster dekt de corridor
+  ---
+  duration_ms: 41.394507
+  type: 'test'
+  ...
+# Subtest: landgebruik brussel-namen-luxembourg: raster dekt de corridor
+ok 82 - landgebruik brussel-namen-luxembourg: raster dekt de corridor
+  ---
+  duration_ms: 166.232895
+  type: 'test'
+  ...
+# Subtest: landgebruik rotterdam-amsterdam: raster dekt de corridor
+ok 83 - landgebruik rotterdam-amsterdam: raster dekt de corridor
+  ---
+  duration_ms: 63.47088
+  type: 'test'
+  ...
+# Subtest: landgebruik munchen-garmisch: raster dekt de corridor
+ok 84 - landgebruik munchen-garmisch: raster dekt de corridor
+  ---
+  duration_ms: 76.17381
+  type: 'test'
+  ...
+# Subtest: landgebruik innsbruck-brenner: raster dekt de corridor
+ok 85 - landgebruik innsbruck-brenner: raster dekt de corridor
+  ---
+  duration_ms: 31.766201
+  type: 'test'
+  ...
+# Subtest: landgebruik gouvy-liege: raster dekt de corridor
+ok 86 - landgebruik gouvy-liege: raster dekt de corridor
+  ---
+  duration_ms: 55.942371
+  type: 'test'
+  ...
+# Subtest: landgebruik frankfurt-mannheim: raster dekt de corridor
+ok 87 - landgebruik frankfurt-mannheim: raster dekt de corridor
+  ---
+  duration_ms: 60.788463
+  type: 'test'
+  ...
+# Subtest: landgebruik gotthard: raster dekt de corridor
+ok 88 - landgebruik gotthard: raster dekt de corridor
+  ---
+  duration_ms: 110.5093
+  type: 'test'
+  ...
+# Subtest: landgebruik bernina: raster dekt de corridor
+ok 89 - landgebruik bernina: raster dekt de corridor
+  ---
+  duration_ms: 32.776364
+  type: 'test'
+  ...
+# Subtest: landgebruik semmering: raster dekt de corridor
+ok 90 - landgebruik semmering: raster dekt de corridor
+  ---
+  duration_ms: 85.929779
+  type: 'test'
+  ...
+# Subtest: landgebruik arlberg: raster dekt de corridor
+ok 91 - landgebruik arlberg: raster dekt de corridor
+  ---
+  duration_ms: 116.772362
+  type: 'test'
+  ...
+# Subtest: landgebruik tauern: raster dekt de corridor
+ok 92 - landgebruik tauern: raster dekt de corridor
+  ---
+  duration_ms: 80.118484
+  type: 'test'
+  ...
+# Subtest: landgebruik stuttgart-ulm: raster dekt de corridor
+ok 93 - landgebruik stuttgart-ulm: raster dekt de corridor
+  ---
+  duration_ms: 79.050176
+  type: 'test'
+  ...
+# Subtest: landgebruik koeln-mainz: raster dekt de corridor
+ok 94 - landgebruik koeln-mainz: raster dekt de corridor
+  ---
+  duration_ms: 141.738906
+  type: 'test'
+  ...
+# Subtest: landgebruik mosel: raster dekt de corridor
+ok 95 - landgebruik mosel: raster dekt de corridor
+  ---
+  duration_ms: 83.114917
+  type: 'test'
+  ...
+# Subtest: landgebruik schwarzwald: raster dekt de corridor
+ok 96 - landgebruik schwarzwald: raster dekt de corridor
+  ---
+  duration_ms: 130.893763
+  type: 'test'
+  ...
+# Subtest: landgebruik amsterdam-arnhem: raster dekt de corridor
+ok 97 - landgebruik amsterdam-arnhem: raster dekt de corridor
+  ---
+  duration_ms: 77.119979
+  type: 'test'
+  ...
+# Subtest: landgebruik zwolle-groningen: raster dekt de corridor
+ok 98 - landgebruik zwolle-groningen: raster dekt de corridor
+  ---
+  duration_ms: 88.172981
+  type: 'test'
+  ...
+# Subtest: landgebruik namur-mons: raster dekt de corridor
+ok 99 - landgebruik namur-mons: raster dekt de corridor
+  ---
+  duration_ms: 107.386172
+  type: 'test'
+  ...
+# Subtest: landgebruik hamburg-berlin: raster dekt de corridor
+ok 100 - landgebruik hamburg-berlin: raster dekt de corridor
+  ---
+  duration_ms: 194.036554
+  type: 'test'
+  ...
+# Subtest: landgebruik selestat-saint-louis: raster dekt de corridor
+ok 101 - landgebruik selestat-saint-louis: raster dekt de corridor
+  ---
+  duration_ms: 63.377117
+  type: 'test'
+  ...
+# Subtest: landgebruik kystbanen: raster dekt de corridor
+ok 102 - landgebruik kystbanen: raster dekt de corridor
+  ---
+  duration_ms: 29.235641
+  type: 'test'
+  ...
+# Subtest: landgebruik zuerich-chur: raster dekt de corridor
+ok 103 - landgebruik zuerich-chur: raster dekt de corridor
+  ---
+  duration_ms: 85.348076
+  type: 'test'
+  ...
+# Subtest: landgebruik fredericia-aarhus: raster dekt de corridor
+ok 104 - landgebruik fredericia-aarhus: raster dekt de corridor
+  ---
+  duration_ms: 84.343571
+  type: 'test'
+  ...
+# Subtest: landgebruik aarhus-aalborg: raster dekt de corridor
+ok 105 - landgebruik aarhus-aalborg: raster dekt de corridor
+  ---
+  duration_ms: 93.404836
+  type: 'test'
+  ...
+# Subtest: landgebruik basel-bern: raster dekt de corridor
+ok 106 - landgebruik basel-bern: raster dekt de corridor
+  ---
+  duration_ms: 62.269877
+  type: 'test'
+  ...
+# Subtest: landgebruik bern-interlaken: raster dekt de corridor
+ok 107 - landgebruik bern-interlaken: raster dekt de corridor
+  ---
+  duration_ms: 34.724564
+  type: 'test'
+  ...
+# Subtest: landgebruik brussel-charleroi: raster dekt de corridor
+ok 108 - landgebruik brussel-charleroi: raster dekt de corridor
+  ---
+  duration_ms: 31.458975
+  type: 'test'
+  ...
+# Subtest: landgebruik oostende-kortrijk: raster dekt de corridor
+ok 109 - landgebruik oostende-kortrijk: raster dekt de corridor
+  ---
+  duration_ms: 47.328781
+  type: 'test'
+  ...
+# Subtest: landgebruik brugge-zeebrugge: raster dekt de corridor
+ok 110 - landgebruik brugge-zeebrugge: raster dekt de corridor
+  ---
+  duration_ms: 20.181981
+  type: 'test'
+  ...
+# Subtest: landgebruik antwerpen-gent: raster dekt de corridor
+ok 111 - landgebruik antwerpen-gent: raster dekt de corridor
+  ---
+  duration_ms: 42.899907
+  type: 'test'
+  ...
+# Subtest: landgebruik gent-dendermonde-mechelen: raster dekt de corridor
+ok 112 - landgebruik gent-dendermonde-mechelen: raster dekt de corridor
+  ---
+  duration_ms: 36.320552
+  type: 'test'
+  ...
+# Subtest: landgebruik hasselt-antwerpen: raster dekt de corridor
+ok 113 - landgebruik hasselt-antwerpen: raster dekt de corridor
+  ---
+  duration_ms: 59.521444
+  type: 'test'
+  ...
+# Subtest: landgebruik hasselt-leuven: raster dekt de corridor
+ok 114 - landgebruik hasselt-leuven: raster dekt de corridor
+  ---
+  duration_ms: 53.456272
+  type: 'test'
+  ...
+# Subtest: landgebruik koeln-dortmund: raster dekt de corridor
+ok 115 - landgebruik koeln-dortmund: raster dekt de corridor
+  ---
+  duration_ms: 105.817736
+  type: 'test'
+  ...
+# Subtest: landgebruik frankfurt-fulda: raster dekt de corridor
+ok 116 - landgebruik frankfurt-fulda: raster dekt de corridor
+  ---
+  duration_ms: 85.876932
+  type: 'test'
+  ...
+# Subtest: landgebruik fulda-hannover: raster dekt de corridor
+ok 117 - landgebruik fulda-hannover: raster dekt de corridor
+  ---
+  duration_ms: 204.514676
+  type: 'test'
+  ...
+# Subtest: landgebruik frankfurt-nuernberg: raster dekt de corridor
+ok 118 - landgebruik frankfurt-nuernberg: raster dekt de corridor
+  ---
+  duration_ms: 182.731929
+  type: 'test'
+  ...
+# Subtest: landgebruik nuernberg-muenchen: raster dekt de corridor
+ok 119 - landgebruik nuernberg-muenchen: raster dekt de corridor
+  ---
+  duration_ms: 128.318873
+  type: 'test'
+  ...
+# Subtest: landgebruik muenchen-salzburg: raster dekt de corridor
+ok 120 - landgebruik muenchen-salzburg: raster dekt de corridor
+  ---
+  duration_ms: 116.717256
+  type: 'test'
+  ...
+# Subtest: landgebruik mannheim-stuttgart: raster dekt de corridor
+ok 121 - landgebruik mannheim-stuttgart: raster dekt de corridor
+  ---
+  duration_ms: 71.681539
+  type: 'test'
+  ...
+# Subtest: landgebruik karlsruhe-basel: raster dekt de corridor
+ok 122 - landgebruik karlsruhe-basel: raster dekt de corridor
+  ---
+  duration_ms: 169.440236
+  type: 'test'
+  ...
+# Subtest: landgebruik berlin-leipzig: raster dekt de corridor
+ok 123 - landgebruik berlin-leipzig: raster dekt de corridor
+  ---
+  duration_ms: 132.427066
+  type: 'test'
+  ...
+# Subtest: landgebruik leipzig-dresden: raster dekt de corridor
+ok 124 - landgebruik leipzig-dresden: raster dekt de corridor
+  ---
+  duration_ms: 75.143364
+  type: 'test'
+  ...
+# Subtest: landgebruik berlin-hannover: raster dekt de corridor
+ok 125 - landgebruik berlin-hannover: raster dekt de corridor
+  ---
+  duration_ms: 199.427727
+  type: 'test'
+  ...
+# Subtest: landgebruik hannover-osnabrueck: raster dekt de corridor
+ok 126 - landgebruik hannover-osnabrueck: raster dekt de corridor
+  ---
+  duration_ms: 126.313322
+  type: 'test'
+  ...
+# Subtest: landgebruik osnabrueck-amersfoort: raster dekt de corridor
+ok 127 - landgebruik osnabrueck-amersfoort: raster dekt de corridor
+  ---
+  duration_ms: 175.41881
+  type: 'test'
+  ...
+# Subtest: landgebruik ulm-muenchen: raster dekt de corridor
+ok 128 - landgebruik ulm-muenchen: raster dekt de corridor
+  ---
+  duration_ms: 103.688558
+  type: 'test'
+  ...
+# Subtest: landgebruik hamburg-bremen: raster dekt de corridor
+ok 129 - landgebruik hamburg-bremen: raster dekt de corridor
+  ---
+  duration_ms: 77.952799
+  type: 'test'
+  ...
+# Subtest: landgebruik saarbruecken-mannheim: raster dekt de corridor
+ok 130 - landgebruik saarbruecken-mannheim: raster dekt de corridor
+  ---
+  duration_ms: 98.782147
+  type: 'test'
+  ...
+# Subtest: landgebruik utrecht-eindhoven: raster dekt de corridor
+ok 131 - landgebruik utrecht-eindhoven: raster dekt de corridor
+  ---
+  duration_ms: 69.166247
+  type: 'test'
+  ...
+# Subtest: landgebruik brussel-lille: raster dekt de corridor
+ok 132 - landgebruik brussel-lille: raster dekt de corridor
+  ---
+  duration_ms: 65.171249
+  type: 'test'
+  ...
+# Subtest: landgebruik paris-lyon: raster dekt de corridor
+ok 133 - landgebruik paris-lyon: raster dekt de corridor
+  ---
+  duration_ms: 302.039678
+  type: 'test'
+  ...
+# Subtest: landgebruik basel-zuerich: raster dekt de corridor
+ok 134 - landgebruik basel-zuerich: raster dekt de corridor
+  ---
+  duration_ms: 53.920624
+  type: 'test'
+  ...
+# Subtest: landgebruik salzburg-wien: raster dekt de corridor
+ok 135 - landgebruik salzburg-wien: raster dekt de corridor
+  ---
+  duration_ms: 216.035012
+  type: 'test'
+  ...
+# Subtest: landgebruik london-birmingham: raster dekt de corridor
+ok 136 - landgebruik london-birmingham: raster dekt de corridor
+  ---
+  duration_ms: 146.573803
+  type: 'test'
+  ...
+# Subtest: landgebruik rugby-crewe: raster dekt de corridor
+ok 137 - landgebruik rugby-crewe: raster dekt de corridor
+  ---
+  duration_ms: 82.892237
+  type: 'test'
+  ...
+# Subtest: landgebruik stafford-manchester: raster dekt de corridor
+ok 138 - landgebruik stafford-manchester: raster dekt de corridor
+  ---
+  duration_ms: 75.867465
+  type: 'test'
+  ...
+# Subtest: landgebruik crewe-preston: raster dekt de corridor
+ok 139 - landgebruik crewe-preston: raster dekt de corridor
+  ---
+  duration_ms: 69.59287
+  type: 'test'
+  ...
+# Subtest: landgebruik preston-carlisle: raster dekt de corridor
+ok 140 - landgebruik preston-carlisle: raster dekt de corridor
+  ---
+  duration_ms: 109.727695
+  type: 'test'
+  ...
+# Subtest: landgebruik carlisle-glasgow: raster dekt de corridor
+ok 141 - landgebruik carlisle-glasgow: raster dekt de corridor
+  ---
+  duration_ms: 125.296502
+  type: 'test'
+  ...
+# Subtest: landgebruik london-peterborough: raster dekt de corridor
+ok 142 - landgebruik london-peterborough: raster dekt de corridor
+  ---
+  duration_ms: 86.32475
+  type: 'test'
+  ...
+# Subtest: landgebruik peterborough-york: raster dekt de corridor
+ok 143 - landgebruik peterborough-york: raster dekt de corridor
+  ---
+  duration_ms: 110.819494
+  type: 'test'
+  ...
+# Subtest: landgebruik york-newcastle: raster dekt de corridor
+ok 144 - landgebruik york-newcastle: raster dekt de corridor
+  ---
+  duration_ms: 74.407315
+  type: 'test'
+  ...
+# Subtest: landgebruik newcastle-edinburgh: raster dekt de corridor
+ok 145 - landgebruik newcastle-edinburgh: raster dekt de corridor
+  ---
+  duration_ms: 123.319863
+  type: 'test'
+  ...
+# Subtest: landgebruik milano-bologna: raster dekt de corridor
+ok 146 - landgebruik milano-bologna: raster dekt de corridor
+  ---
+  duration_ms: 170.691615
+  type: 'test'
+  ...
+# Subtest: landgebruik bologna-firenze: raster dekt de corridor
+ok 147 - landgebruik bologna-firenze: raster dekt de corridor
+  ---
+  duration_ms: 54.97809
+  type: 'test'
+  ...
+# Subtest: landgebruik firenze-roma: raster dekt de corridor
+ok 148 - landgebruik firenze-roma: raster dekt de corridor
+  ---
+  duration_ms: 200.666371
+  type: 'test'
+  ...
+# Subtest: landgebruik roma-napoli: raster dekt de corridor
+ok 149 - landgebruik roma-napoli: raster dekt de corridor
+  ---
+  duration_ms: 161.931193
+  type: 'test'
+  ...
+# Subtest: landgebruik milano-torino: raster dekt de corridor
+ok 150 - landgebruik milano-torino: raster dekt de corridor
+  ---
+  duration_ms: 121.18247
+  type: 'test'
+  ...
+# Subtest: landgebruik milano-verona: raster dekt de corridor
+ok 151 - landgebruik milano-verona: raster dekt de corridor
+  ---
+  duration_ms: 130.399122
+  type: 'test'
+  ...
+# Subtest: landgebruik verona-venezia: raster dekt de corridor
+ok 152 - landgebruik verona-venezia: raster dekt de corridor
+  ---
+  duration_ms: 94.075472
+  type: 'test'
+  ...
+# Subtest: landgebruik verona-brennero: raster dekt de corridor
+ok 153 - landgebruik verona-brennero: raster dekt de corridor
+  ---
+  duration_ms: 189.213575
+  type: 'test'
+  ...
+# Subtest: landgebruik madrid-zaragoza: raster dekt de corridor
+ok 154 - landgebruik madrid-zaragoza: raster dekt de corridor
+  ---
+  duration_ms: 299.622349
+  type: 'test'
+  ...
+# Subtest: landgebruik madrid-valencia: raster dekt de corridor
+ok 155 - landgebruik madrid-valencia: raster dekt de corridor
+  ---
+  duration_ms: 290.614322
+  type: 'test'
+  ...
+# Subtest: landgebruik madrid-valladolid: raster dekt de corridor
+ok 156 - landgebruik madrid-valladolid: raster dekt de corridor
+  ---
+  duration_ms: 140.867263
+  type: 'test'
+  ...
+# Subtest: landgebruik stockholm-hallsberg: raster dekt de corridor
+ok 157 - landgebruik stockholm-hallsberg: raster dekt de corridor
+  ---
+  duration_ms: 149.67279
+  type: 'test'
+  ...
+# Subtest: landgebruik hallsberg-goteborg: raster dekt de corridor
+ok 158 - landgebruik hallsberg-goteborg: raster dekt de corridor
+  ---
+  duration_ms: 154.969244
+  type: 'test'
+  ...
+# Subtest: landgebruik katrineholm-nassjo: raster dekt de corridor
+ok 159 - landgebruik katrineholm-nassjo: raster dekt de corridor
+  ---
+  duration_ms: 131.952285
+  type: 'test'
+  ...
+# Subtest: landgebruik nassjo-malmo: raster dekt de corridor
+ok 160 - landgebruik nassjo-malmo: raster dekt de corridor
+  ---
+  duration_ms: 175.671839
+  type: 'test'
+  ...
+# Subtest: landgebruik stockholm-gavle: raster dekt de corridor
+ok 161 - landgebruik stockholm-gavle: raster dekt de corridor
+  ---
+  duration_ms: 132.312894
+  type: 'test'
+  ...
+# Subtest: landgebruik warszawa-krakow: raster dekt de corridor
+ok 162 - landgebruik warszawa-krakow: raster dekt de corridor
+  ---
+  duration_ms: 195.377203
+  type: 'test'
+  ...
+# Subtest: landgebruik warszawa-gdansk: raster dekt de corridor
+ok 163 - landgebruik warszawa-gdansk: raster dekt de corridor
+  ---
+  duration_ms: 225.891271
+  type: 'test'
+  ...
+# Subtest: landgebruik warszawa-poznan: raster dekt de corridor
+ok 164 - landgebruik warszawa-poznan: raster dekt de corridor
+  ---
+  duration_ms: 175.540138
+  type: 'test'
+  ...
+# Subtest: landgebruik wroclaw-krakow: raster dekt de corridor
+ok 165 - landgebruik wroclaw-krakow: raster dekt de corridor
+  ---
+  duration_ms: 161.01861
+  type: 'test'
+  ...
+# Subtest: landgebruik poznan-wroclaw: raster dekt de corridor
+ok 166 - landgebruik poznan-wroclaw: raster dekt de corridor
+  ---
+  duration_ms: 94.91658
+  type: 'test'
+  ...
+# Subtest: landgebruik praha-ceska-trebova: raster dekt de corridor
+ok 167 - landgebruik praha-ceska-trebova: raster dekt de corridor
+  ---
+  duration_ms: 102.186613
+  type: 'test'
+  ...
+# Subtest: landgebruik ceska-trebova-brno: raster dekt de corridor
+ok 168 - landgebruik ceska-trebova-brno: raster dekt de corridor
+  ---
+  duration_ms: 47.816691
+  type: 'test'
+  ...
+# Subtest: landgebruik ceska-trebova-ostrava: raster dekt de corridor
+ok 169 - landgebruik ceska-trebova-ostrava: raster dekt de corridor
+  ---
+  duration_ms: 116.92154
+  type: 'test'
+  ...
+# Subtest: landgebruik praha-decin: raster dekt de corridor
+ok 170 - landgebruik praha-decin: raster dekt de corridor
+  ---
+  duration_ms: 109.246394
+  type: 'test'
+  ...
+# Subtest: landgebruik brno-wien: raster dekt de corridor
+ok 171 - landgebruik brno-wien: raster dekt de corridor
+  ---
+  duration_ms: 109.946263
+  type: 'test'
+  ...
+# Subtest: landgebruik wien-budapest: raster dekt de corridor
+ok 172 - landgebruik wien-budapest: raster dekt de corridor
+  ---
+  duration_ms: 141.280956
+  type: 'test'
+  ...
+# Subtest: landgebruik budapest-debrecen: raster dekt de corridor
+ok 173 - landgebruik budapest-debrecen: raster dekt de corridor
+  ---
+  duration_ms: 123.38392
+  type: 'test'
+  ...
+# Subtest: landgebruik budapest-miskolc: raster dekt de corridor
+ok 174 - landgebruik budapest-miskolc: raster dekt de corridor
+  ---
+  duration_ms: 97.688403
+  type: 'test'
+  ...
+# Subtest: landgebruik budapest-szeged: raster dekt de corridor
+ok 175 - landgebruik budapest-szeged: raster dekt de corridor
+  ---
+  duration_ms: 104.978064
+  type: 'test'
+  ...
+# Subtest: landgebruik budapest-siofok: raster dekt de corridor
+ok 176 - landgebruik budapest-siofok: raster dekt de corridor
+  ---
+  duration_ms: 65.642806
+  type: 'test'
+  ...
+# Subtest: landgebruik madrid-cordoba: raster dekt de corridor
+ok 177 - landgebruik madrid-cordoba: raster dekt de corridor
+  ---
+  duration_ms: 163.407273
+  type: 'test'
+  ...
+# Subtest: landgebruik zaragoza-tarragona: raster dekt de corridor
+ok 178 - landgebruik zaragoza-tarragona: raster dekt de corridor
+  ---
+  duration_ms: 123.019528
+  type: 'test'
+  ...
+# Subtest: landgebruik paris-lorraine: raster dekt de corridor
+ok 179 - landgebruik paris-lorraine: raster dekt de corridor
+  ---
+  duration_ms: 168.922812
+  type: 'test'
+  ...
+# Subtest: landgebruik paris-bordeaux: raster dekt de corridor
+ok 180 - landgebruik paris-bordeaux: raster dekt de corridor
+  ---
+  duration_ms: 361.166901
+  type: 'test'
+  ...
+# Subtest: landgebruik paris-rennes: raster dekt de corridor
+ok 181 - landgebruik paris-rennes: raster dekt de corridor
+  ---
+  duration_ms: 189.799362
+  type: 'test'
+  ...
+# Subtest: landgebruik lyon-marseille: raster dekt de corridor
+ok 182 - landgebruik lyon-marseille: raster dekt de corridor
+  ---
+  duration_ms: 235.161863
+  type: 'test'
+  ...
+# Subtest: landgebruik perpignan-figueres: raster dekt de corridor
+ok 183 - landgebruik perpignan-figueres: raster dekt de corridor
+  ---
+  duration_ms: 42.749447
+  type: 'test'
+  ...
+# Subtest: landgebruik hamburg-kiel: raster dekt de corridor
+ok 184 - landgebruik hamburg-kiel: raster dekt de corridor
+  ---
+  duration_ms: 79.903258
+  type: 'test'
+  ...
+# Subtest: landgebruik hamburg-luebeck: raster dekt de corridor
+ok 185 - landgebruik hamburg-luebeck: raster dekt de corridor
+  ---
+  duration_ms: 43.257529
+  type: 'test'
+  ...
+# Subtest: landgebruik dortmund-hannover: raster dekt de corridor
+ok 186 - landgebruik dortmund-hannover: raster dekt de corridor
+  ---
+  duration_ms: 127.164902
+  type: 'test'
+  ...
+# Subtest: landgebruik nuernberg-erfurt: raster dekt de corridor
+ok 187 - landgebruik nuernberg-erfurt: raster dekt de corridor
+  ---
+  duration_ms: 113.335324
+  type: 'test'
+  ...
+# Subtest: landgebruik erfurt-leipzig: raster dekt de corridor
+ok 188 - landgebruik erfurt-leipzig: raster dekt de corridor
+  ---
+  duration_ms: 65.105607
+  type: 'test'
+  ...
+# Subtest: landgebruik stuttgart-singen: raster dekt de corridor
+ok 189 - landgebruik stuttgart-singen: raster dekt de corridor
+  ---
+  duration_ms: 102.535933
+  type: 'test'
+  ...
+# Subtest: landgebruik muenchen-regensburg: raster dekt de corridor
+ok 190 - landgebruik muenchen-regensburg: raster dekt de corridor
+  ---
+  duration_ms: 77.780058
+  type: 'test'
+  ...
+# Subtest: landgebruik regensburg-passau: raster dekt de corridor
+ok 191 - landgebruik regensburg-passau: raster dekt de corridor
+  ---
+  duration_ms: 75.239036
+  type: 'test'
+  ...
+# Subtest: landgebruik muenchen-lindau: raster dekt de corridor
+ok 192 - landgebruik muenchen-lindau: raster dekt de corridor
+  ---
+  duration_ms: 116.747305
+  type: 'test'
+  ...
+# Subtest: landgebruik wuerzburg-stuttgart: raster dekt de corridor
+ok 193 - landgebruik wuerzburg-stuttgart: raster dekt de corridor
+  ---
+  duration_ms: 105.831161
+  type: 'test'
+  ...
+# Subtest: landgebruik dresden-decin: raster dekt de corridor
+ok 194 - landgebruik dresden-decin: raster dekt de corridor
+  ---
+  duration_ms: 37.382147
+  type: 'test'
+  ...
+# Subtest: landgebruik linz-passau: raster dekt de corridor
+ok 195 - landgebruik linz-passau: raster dekt de corridor
+  ---
+  duration_ms: 63.717539
+  type: 'test'
+  ...
+# Subtest: landgebruik bern-lausanne: raster dekt de corridor
+ok 196 - landgebruik bern-lausanne: raster dekt de corridor
+  ---
+  duration_ms: 60.110059
+  type: 'test'
+  ...
+# Subtest: landgebruik lausanne-geneve: raster dekt de corridor
+ok 197 - landgebruik lausanne-geneve: raster dekt de corridor
+  ---
+  duration_ms: 35.596936
+  type: 'test'
+  ...
+# Subtest: landgebruik utrecht-zwolle: raster dekt de corridor
+ok 198 - landgebruik utrecht-zwolle: raster dekt de corridor
+  ---
+  duration_ms: 49.407491
+  type: 'test'
+  ...
+# Subtest: landgebruik milano-genova: raster dekt de corridor
+ok 199 - landgebruik milano-genova: raster dekt de corridor
+  ---
+  duration_ms: 80.531916
+  type: 'test'
+  ...
+# Subtest: landgebruik napoli-salerno: raster dekt de corridor
+ok 200 - landgebruik napoli-salerno: raster dekt de corridor
+  ---
+  duration_ms: 35.23712
+  type: 'test'
+  ...
+# Subtest: landgebruik goteborg-malmo: raster dekt de corridor
+ok 201 - landgebruik goteborg-malmo: raster dekt de corridor
+  ---
+  duration_ms: 183.951949
+  type: 'test'
+  ...
+# Subtest: landgebruik krakow-przemysl: raster dekt de corridor
+ok 202 - landgebruik krakow-przemysl: raster dekt de corridor
+  ---
+  duration_ms: 163.632698
+  type: 'test'
+  ...
+# Subtest: landgebruik praha-plzen: raster dekt de corridor
+ok 203 - landgebruik praha-plzen: raster dekt de corridor
+  ---
+  duration_ms: 62.066125
+  type: 'test'
+  ...
+# Subtest: landgebruik budapest-pecs: raster dekt de corridor
+ok 204 - landgebruik budapest-pecs: raster dekt de corridor
+  ---
+  duration_ms: 134.072199
+  type: 'test'
+  ...
+# Subtest: landgebruik sete-perpignan: raster dekt de corridor
+ok 205 - landgebruik sete-perpignan: raster dekt de corridor
+  ---
+  duration_ms: 77.467228
+  type: 'test'
+  ...
+# Subtest: landgebruik erkner-frankfurt-oder: raster dekt de corridor
+ok 206 - landgebruik erkner-frankfurt-oder: raster dekt de corridor
+  ---
+  duration_ms: 28.92007
+  type: 'test'
+  ...
+# Subtest: landgebruik rzepin-poznan: raster dekt de corridor
+ok 207 - landgebruik rzepin-poznan: raster dekt de corridor
+  ---
+  duration_ms: 98.07605
+  type: 'test'
+  ...
+# Subtest: landgebruik bologna-rimini: raster dekt de corridor
+ok 208 - landgebruik bologna-rimini: raster dekt de corridor
+  ---
+  duration_ms: 68.261051
+  type: 'test'
+  ...
+# Subtest: landgebruik pescara-bari: raster dekt de corridor
+ok 209 - landgebruik pescara-bari: raster dekt de corridor
+  ---
+  duration_ms: 220.93011
+  type: 'test'
+  ...
+# Subtest: landgebruik spezia-civitavecchia: raster dekt de corridor
+ok 210 - landgebruik spezia-civitavecchia: raster dekt de corridor
+  ---
+  duration_ms: 210.709144
+  type: 'test'
+  ...
+# Subtest: landgebruik london-newport: raster dekt de corridor
+ok 211 - landgebruik london-newport: raster dekt de corridor
+  ---
+  duration_ms: 157.782532
+  type: 'test'
+  ...
+# Subtest: landgebruik amsterdam-leiden: raster dekt de corridor
+ok 212 - landgebruik amsterdam-leiden: raster dekt de corridor
+  ---
+  duration_ms: 29.768386
+  type: 'test'
+  ...
+# Subtest: landgebruik kassel-frankfurt: raster dekt de corridor
+ok 213 - landgebruik kassel-frankfurt: raster dekt de corridor
+  ---
+  duration_ms: 145.960177
+  type: 'test'
+  ...
+# Subtest: landgebruik leipzig-hof: raster dekt de corridor
+ok 214 - landgebruik leipzig-hof: raster dekt de corridor
+  ---
+  duration_ms: 106.332963
+  type: 'test'
+  ...
+# Subtest: landgebruik magdeburg-berlin: raster dekt de corridor
+ok 215 - landgebruik magdeburg-berlin: raster dekt de corridor
+  ---
+  duration_ms: 81.422988
+  type: 'test'
+  ...
+# Subtest: landgebruik berlin-rostock: raster dekt de corridor
+ok 216 - landgebruik berlin-rostock: raster dekt de corridor
+  ---
+  duration_ms: 138.184218
+  type: 'test'
+  ...
+# Subtest: landgebruik koeln-au: raster dekt de corridor
+ok 217 - landgebruik koeln-au: raster dekt de corridor
+  ---
+  duration_ms: 40.44183
+  type: 'test'
+  ...
+# Subtest: landgebruik bremen-osnabrueck: raster dekt de corridor
+ok 218 - landgebruik bremen-osnabrueck: raster dekt de corridor
+  ---
+  duration_ms: 75.231202
+  type: 'test'
+  ...
+# Subtest: landgebruik lodz-warszawa: raster dekt de corridor
+ok 219 - landgebruik lodz-warszawa: raster dekt de corridor
+  ---
+  duration_ms: 85.450277
+  type: 'test'
+  ...
+# Subtest: landgebruik praha-ceske-budejovice: raster dekt de corridor
+ok 220 - landgebruik praha-ceske-budejovice: raster dekt de corridor
+  ---
+  duration_ms: 106.092857
+  type: 'test'
+  ...
+# Subtest: landgebruik stockholm-vasteras: raster dekt de corridor
+ok 221 - landgebruik stockholm-vasteras: raster dekt de corridor
+  ---
+  duration_ms: 58.566681
+  type: 'test'
+  ...
+# Subtest: landgebruik hannover-magdeburg: raster dekt de corridor
+ok 222 - landgebruik hannover-magdeburg: raster dekt de corridor
+  ---
+  duration_ms: 94.757755
+  type: 'test'
+  ...
+# Subtest: landgebruik augsburg-nuernberg: raster dekt de corridor
+ok 223 - landgebruik augsburg-nuernberg: raster dekt de corridor
+  ---
+  duration_ms: 89.415126
+  type: 'test'
+  ...
+# Subtest: landgebruik karlsruhe-stuttgart: raster dekt de corridor
+ok 224 - landgebruik karlsruhe-stuttgart: raster dekt de corridor
+  ---
+  duration_ms: 54.832569
+  type: 'test'
+  ...
+# Subtest: landgebruik nuernberg-regensburg: raster dekt de corridor
+ok 225 - landgebruik nuernberg-regensburg: raster dekt de corridor
+  ---
+  duration_ms: 67.011882
+  type: 'test'
+  ...
+# Subtest: landgebruik zuerich-st-gallen: raster dekt de corridor
+ok 226 - landgebruik zuerich-st-gallen: raster dekt de corridor
+  ---
+  duration_ms: 52.725477
+  type: 'test'
+  ...
+# Subtest: landgebruik leuven-liege: raster dekt de corridor
+ok 227 - landgebruik leuven-liege: raster dekt de corridor
+  ---
+  duration_ms: 43.486403
+  type: 'test'
+  ...
+# Subtest: landgebruik ulm-friedrichshafen: raster dekt de corridor
+ok 228 - landgebruik ulm-friedrichshafen: raster dekt de corridor
+  ---
+  duration_ms: 68.031693
+  type: 'test'
+  ...
+# Subtest: landgebruik mannheim-karlsruhe: raster dekt de corridor
+ok 229 - landgebruik mannheim-karlsruhe: raster dekt de corridor
+  ---
+  duration_ms: 39.102961
+  type: 'test'
+  ...
+# Subtest: landgebruik zwolle-leeuwarden: raster dekt de corridor
+ok 230 - landgebruik zwolle-leeuwarden: raster dekt de corridor
+  ---
+  duration_ms: 63.601111
+  type: 'test'
+  ...
+# Subtest: landgebruik breda-eindhoven: raster dekt de corridor
+ok 231 - landgebruik breda-eindhoven: raster dekt de corridor
+  ---
+  duration_ms: 43.012668
+  type: 'test'
+  ...
+# Subtest: landgebruik lausanne-brig: raster dekt de corridor
+ok 232 - landgebruik lausanne-brig: raster dekt de corridor
+  ---
+  duration_ms: 88.988341
+  type: 'test'
+  ...
+# Subtest: landgebruik halle-magdeburg: raster dekt de corridor
+ok 233 - landgebruik halle-magdeburg: raster dekt de corridor
+  ---
+  duration_ms: 45.174171
+  type: 'test'
+  ...
+# Subtest: landgebruik basel-verbindungsbahn: raster dekt de corridor
+ok 234 - landgebruik basel-verbindungsbahn: raster dekt de corridor
+  ---
+  duration_ms: 5.712939
+  type: 'test'
+  ...
+# Subtest: landgebruik kobenhavn-malmo: raster dekt de corridor
+ok 235 - landgebruik kobenhavn-malmo: raster dekt de corridor
+  ---
+  duration_ms: 22.784174
+  type: 'test'
+  ...
+# Subtest: landgebruik fredericia-odense: raster dekt de corridor
+ok 236 - landgebruik fredericia-odense: raster dekt de corridor
+  ---
+  duration_ms: 37.514119
+  type: 'test'
+  ...
+# Subtest: landgebruik leiden-rotterdam: raster dekt de corridor
+ok 237 - landgebruik leiden-rotterdam: raster dekt de corridor
+  ---
+  duration_ms: 25.048328
+  type: 'test'
+  ...
+# Subtest: landgebruik salzburg-schwarzach: raster dekt de corridor
+ok 238 - landgebruik salzburg-schwarzach: raster dekt de corridor
+  ---
+  duration_ms: 38.096144
+  type: 'test'
+  ...
+# Subtest: landgebruik zuerich-arth-goldau: raster dekt de corridor
+ok 239 - landgebruik zuerich-arth-goldau: raster dekt de corridor
+  ---
+  duration_ms: 28.929891
+  type: 'test'
+  ...
+# Subtest: landgebruik saint-louis-basel: raster dekt de corridor
+ok 240 - landgebruik saint-louis-basel: raster dekt de corridor
+  ---
+  duration_ms: 6.432818
+  type: 'test'
+  ...
+# Subtest: Oostende–Brugge: polderlandschap (akkers/weiden) en water (kanaal/sloten) aanwezig
+ok 241 - Oostende–Brugge: polderlandschap (akkers/weiden) en water (kanaal/sloten) aanwezig
+  ---
+  duration_ms: 73.802403
+  type: 'test'
+  ...
+# Subtest: terrein: watercellen worden verlaagd, kleuren eindig
+ok 242 - terrein: watercellen worden verlaagd, kleuren eindig
+  ---
+  duration_ms: 72.31539
+  type: 'test'
+  ...
+# Subtest: OSM-objecten: gebouwen, wegen en waterlopen per tegel
+ok 243 - OSM-objecten: gebouwen, wegen en waterlopen per tegel
+  ---
+  duration_ms: 104.79202
+  type: 'test'
+  ...
+# Subtest: boomsoorten: 9 soorten met eigen vorm
+ok 244 - boomsoorten: 9 soorten met eigen vorm
+  ---
+  duration_ms: 0.238945
+  type: 'test'
+  ...
+# Subtest: beveiliging per land: geen PZB buiten DE/AT
+ok 245 - beveiliging per land: geen PZB buiten DE/AT
+  ---
+  duration_ms: 0.141258
+  type: 'test'
+  ...
+# Subtest: Open-Meteo WMO-codes → speltype
+ok 246 - Open-Meteo WMO-codes → speltype
+  ---
+  duration_ms: 0.094659
+  type: 'test'
+  ...
+# Subtest: compat: ICE 3 (1-systeem, 15 kV) mag niet naar Brussel; ICE 406 (4-systeem) wel
+ok 247 - compat: ICE 3 (1-systeem, 15 kV) mag niet naar Brussel; ICE 406 (4-systeem) wel
+  ---
+  duration_ms: 1.140445
+  type: 'test'
+  ...
+# Subtest: compat: normaalspoor op de Albulalijn geblokkeerd (spoorwijdte), RhB-trein toegelaten; sandbox heft blokkade op
+ok 248 - compat: normaalspoor op de Albulalijn geblokkeerd (spoorwijdte), RhB-trein toegelaten; sandbox heft blokkade op
+  ---
+  duration_ms: 0.94843
+  type: 'test'
+  ...
+# Subtest: compat: TGV Duplex op de LGV Nord toegelaten, NMBS AM96 niet op Albula
+ok 249 - compat: TGV Duplex op de LGV Nord toegelaten, NMBS AM96 niet op Albula
+  ---
+  duration_ms: 0.211937
+  type: 'test'
+  ...
+# Subtest: compat: elke route heeft een toegelaten standaardtrein
+ok 250 - compat: elke route heeft een toegelaten standaardtrein
+  ---
+  duration_ms: 1.480892
+  type: 'test'
+  ...
+# Subtest: compat: spanningsherkenning
+ok 251 - compat: spanningsherkenning
+  ---
+  duration_ms: 0.507991
+  type: 'test'
+  ...
+# Subtest: alle treinen: elk rijtuig en interieur bouwt zonder NaN (regressie ICE-restaurant/coupé)
+ok 252 - alle treinen: elk rijtuig en interieur bouwt zonder NaN (regressie ICE-restaurant/coupé)
+  ---
+  duration_ms: 2672.861408
+  type: 'test'
+  ...
+# Subtest: nieuwe treinen 5.0 aanwezig met eigen cabinetype
+ok 253 - nieuwe treinen 5.0 aanwezig met eigen cabinetype
+  ---
+  duration_ms: 1.479586
+  type: 'test'
+  ...
+# Subtest: assets: manifest, bestanden, SHA-256 en geldige GLB-kop
+ok 254 - assets: manifest, bestanden, SHA-256 en geldige GLB-kop
+  ---
+  duration_ms: 9.262298
+  type: 'test'
+  ...
+# Subtest: assets: elke licentie is CC0/CC-BY 4.0/MIT, aan de bron gecontroleerd en vermeld in LICENSES.md
+ok 255 - assets: elke licentie is CC0/CC-BY 4.0/MIT, aan de bron gecontroleerd en vermeld in LICENSES.md
+  ---
+  duration_ms: 0.602448
+  type: 'test'
+  ...
+# Subtest: assets: geanimeerde reiziger en vos hebben skelet + animatie
+ok 256 - assets: geanimeerde reiziger en vos hebben skelet + animatie
+  ---
+  duration_ms: 0.244546
+  type: 'test'
+  ...
+# Subtest: overstapgraaf: Oostende -> Brussel-Zuid -> Keulen -> Frankfurt aaneengesloten
+ok 257 - overstapgraaf: Oostende -> Brussel-Zuid -> Keulen -> Frankfurt aaneengesloten
+  ---
+  duration_ms: 3111.923602
+  type: 'test'
+  ...
+# Subtest: routes 5.0: minstens 19 speelbare routes, Frankrijk speelbaar via de LGV Nord
+ok 258 - routes 5.0: minstens 19 speelbare routes, Frankrijk speelbaar via de LGV Nord
+  ---
+  duration_ms: 156.968038
+  type: 'test'
+  ...
+# Subtest: routes: elke route heeft stations, waypoints en totaallengte uit echte geometrie
+ok 259 - routes: elke route heeft stations, waypoints en totaallengte uit echte geometrie
+  ---
+  duration_ms: 985.362482
+  type: 'test'
+  ...
+# Subtest: grafische profielen: Batterijbesparing (FPS-limiet), Zeer laag (geen assets), Fotorealistisch
+ok 260 - grafische profielen: Batterijbesparing (FPS-limiet), Zeer laag (geen assets), Fotorealistisch
+  ---
+  duration_ms: 0.290848
+  type: 'test'
+  ...
+# Subtest: affine: heen en terug projecteren is de identiteit (< 1 cm)
+ok 261 - affine: heen en terug projecteren is de identiteit (< 1 cm)
+  ---
+  duration_ms: 22.681107
+  type: 'test'
+  ...
+# Subtest: reizen: minstens 5 doorlopende reizen, elk met overgang zonder sprong, knik of kopmaken
+ok 262 - reizen: minstens 5 doorlopende reizen, elk met overgang zonder sprong, knik of kopmaken
+  ---
+  duration_ms: 0.183242
+  type: 'test'
+  ...
+# Subtest: reizen: standaardtrein is toegelaten op elk segment
+ok 263 - reizen: standaardtrein is toegelaten op elk segment
+  ---
+  duration_ms: 1.000872
+  type: 'test'
+  ...
+# Subtest: samengestelde reis verwijst naar de DEM-objecten van de bronroutes (geen kopie)
+ok 264 - samengestelde reis verwijst naar de DEM-objecten van de bronroutes (geen kopie)
+  ---
+  duration_ms: 39.339501
+  type: 'test'
+  ...
+# Subtest: Oostende–Keulen: één tracé, stations in volgorde, landen BE → DE, overgangsstation één keer
+ok 265 - Oostende–Keulen: één tracé, stations in volgorde, landen BE → DE, overgangsstation één keer
+  ---
+  duration_ms: 256.371925
+  type: 'test'
+  ...
+# Subtest: samengestelde hoogte en landgebruik = bronroute (geen gedupliceerde data, enkel herprojectie)
+ok 266 - samengestelde hoogte en landgebruik = bronroute (geen gedupliceerde data, enkel herprojectie)
+  ---
+  duration_ms: 700.365718
+  type: 'test'
+  ...
+# Subtest: nationale regels: elk land heeft eigen beveiliging, dodemansinrichting, seinvorm en seinbeeldnamen
+ok 267 - nationale regels: elk land heeft eigen beveiliging, dodemansinrichting, seinvorm en seinbeeldnamen
+  ---
+  duration_ms: 0.656573
+  type: 'test'
+  ...
+# Subtest: dodemansinrichting volgt het land: VACMA (FR) remt pas na 60 s, SIFA (DE) na 35 s
+ok 268 - dodemansinrichting volgt het land: VACMA (FR) remt pas na 60 s, SIFA (DE) na 35 s
+  ---
+  duration_ms: 0.3803
+  type: 'test'
+  ...
+# Subtest: GLB-manifest: bestanden bestaan, sha256 klopt, CC0, drie LOD-niveaus met dalend aantal driehoeken
+ok 269 - GLB-manifest: bestanden bestaan, sha256 klopt, CC0, drie LOD-niveaus met dalend aantal driehoeken
+  ---
+  duration_ms: 156.3241
+  type: 'test'
+  ...
+# Subtest: GLB-structuur: LOD0/1/2-meshes, wielstel- en deurknopen, extras (lichten, draaistellen, cabine-oog op stuurrijtuigen)
+ok 270 - GLB-structuur: LOD0/1/2-meshes, wielstel- en deurknopen, extras (lichten, draaistellen, cabine-oog op stuurrijtuigen)
+  ---
+  duration_ms: 63.97241
+  type: 'test'
+  ...
+# Subtest: wagenkanteling uit continue kromming: geen sprongen (oud: getrapte radiusAt-buckets)
+ok 271 - wagenkanteling uit continue kromming: geen sprongen (oud: getrapte radiusAt-buckets)
+  ---
+  duration_ms: 274.562361
+  type: 'test'
+  ...
+# Subtest: renderS: interpolatie tussen fysicastappen; geen interpolatie bij sprong of richtingswissel
+ok 272 - renderS: interpolatie tussen fysicastappen; geen interpolatie bij sprong of richtingswissel
+  ---
+  duration_ms: 0.195042
+  type: 'test'
+  ...
+# Subtest: vaste stap + accumulator: identieke rit bij 30, 60, 144 FPS en onregelmatige frames
+ok 273 - vaste stap + accumulator: identieke rit bij 30, 60, 144 FPS en onregelmatige frames
+  ---
+  duration_ms: 10.971204
+  type: 'test'
+  ...
+# Subtest: demping is framerate-onafhankelijk
+ok 274 - demping is framerate-onafhankelijk
+  ---
+  duration_ms: 0.140585
+  type: 'test'
+  ...
+# Subtest: camerapresets: Stable heeft geen kunstmatige beweging; alle presets binnen 0..1
+ok 275 - camerapresets: Stable heeft geen kunstmatige beweging; alle presets binnen 0..1
+  ---
+  duration_ms: 0.145442
+  type: 'test'
+  ...
+# Subtest: toetsen: pijltjes ongewijzigd, functiebalk leest echte bindingen, geen dubbele toewijzing
+ok 276 - toetsen: pijltjes ongewijzigd, functiebalk leest echte bindingen, geen dubbele toewijzing
+  ---
+  duration_ms: 0.655662
+  type: 'test'
+  ...
+# \# oostende-brussel: 39 aankomsten, 0 SPAD, 0 overlap
+# \# brussel-koeln: 19 aankomsten, 0 SPAD, 0 overlap
+# \# antwerpen-rotterdam: 82 aankomsten, 0 SPAD, 0 overlap
+# \# luxembourg-troisvierges: 35 aankomsten, 0 SPAD, 0 overlap
+# \# kobenhavn-odense: 70 aankomsten, 0 SPAD, 0 overlap
+# \# garmisch-innsbruck: 31 aankomsten, 0 SPAD, 0 overlap
+# \# albula: 73 aankomsten, 0 SPAD, 0 overlap
+# Subtest: route-index: 8 speelbare routes, alle bestanden aanwezig
+ok 277 - route-index: 8 speelbare routes, alle bestanden aanwezig
+  ---
+  duration_ms: 2.501803
+  type: 'test'
+  ...
+# Subtest: route albula: exacte geometrie, hellingen, stations
+ok 278 - route albula: exacte geometrie, hellingen, stations
+  ---
+  duration_ms: 110.620917
+  type: 'test'
+  ...
+# Subtest: route brussel-koeln: exacte geometrie, hellingen, stations
+ok 279 - route brussel-koeln: exacte geometrie, hellingen, stations
+  ---
+  duration_ms: 135.913547
+  type: 'test'
+  ...
+# Subtest: route garmisch-innsbruck: exacte geometrie, hellingen, stations
+ok 280 - route garmisch-innsbruck: exacte geometrie, hellingen, stations
+  ---
+  duration_ms: 26.224246
+  type: 'test'
+  ...
+# Subtest: Albula: echte hoogtes en kunstwerken
+ok 281 - Albula: echte hoogtes en kunstwerken
+  ---
+  duration_ms: 43.844887
+  type: 'test'
+  ...
+# Subtest: Brussel–Keulen: landsgrens BE→DE
+ok 282 - Brussel–Keulen: landsgrens BE→DE
+  ---
+  duration_ms: 188.176783
+  type: 'test'
+  ...
+# Subtest: netwerkgraaf: routering Luxemburg-net (echte OSM-data)
+ok 283 - netwerkgraaf: routering Luxemburg-net (echte OSM-data)
+  ---
+  duration_ms: 18.368299
+  type: 'test'
+  ...
+# Subtest: beveiliging per land: keuze
+ok 284 - beveiliging per land: keuze
+  ---
+  duration_ms: 0.18668
+  type: 'test'
+  ...
+# Subtest: TBL1+: geen bevestiging na geel → noodrem; rood gepasseerd → noodrem
+ok 285 - TBL1+: geen bevestiging na geel → noodrem; rood gepasseerd → noodrem
+  ---
+  duration_ms: 0.766409
+  type: 'test'
+  ...
+# Subtest: ATB-EG: snelheidscode overschreden zonder remmen → ingreep
+ok 286 - ATB-EG: snelheidscode overschreden zonder remmen → ingreep
+  ---
+  duration_ms: 0.513795
+  type: 'test'
+  ...
+# Subtest: ETCS/ATC: remcurve naar rood sein
+ok 287 - ETCS/ATC: remcurve naar rood sein
+  ---
+  duration_ms: 0.365681
+  type: 'test'
+  ...
+# Subtest: verkeer oostende-brussel: 1 uur zonder roodseinpassage of botsing
+ok 288 - verkeer oostende-brussel: 1 uur zonder roodseinpassage of botsing
+  ---
+  duration_ms: 2368.394025
+  type: 'test'
+  ...
+# Subtest: verkeer brussel-koeln: 1 uur zonder roodseinpassage of botsing
+ok 289 - verkeer brussel-koeln: 1 uur zonder roodseinpassage of botsing
+  ---
+  duration_ms: 5262.582896
+  type: 'test'
+  ...
+# Subtest: verkeer antwerpen-rotterdam: 1 uur zonder roodseinpassage of botsing
+ok 290 - verkeer antwerpen-rotterdam: 1 uur zonder roodseinpassage of botsing
+  ---
+  duration_ms: 2334.150377
+  type: 'test'
+  ...
+# Subtest: verkeer luxembourg-troisvierges: 1 uur zonder roodseinpassage of botsing
+ok 291 - verkeer luxembourg-troisvierges: 1 uur zonder roodseinpassage of botsing
+  ---
+  duration_ms: 1568.629873
+  type: 'test'
+  ...
+# Subtest: verkeer kobenhavn-odense: 1 uur zonder roodseinpassage of botsing
+ok 292 - verkeer kobenhavn-odense: 1 uur zonder roodseinpassage of botsing
+  ---
+  duration_ms: 2249.521566
+  type: 'test'
+  ...
+# Subtest: verkeer garmisch-innsbruck: 1 uur zonder roodseinpassage of botsing
+ok 293 - verkeer garmisch-innsbruck: 1 uur zonder roodseinpassage of botsing
+  ---
+  duration_ms: 909.091967
+  type: 'test'
+  ...
+# Subtest: verkeer albula: 1 uur zonder roodseinpassage of botsing
+ok 294 - verkeer albula: 1 uur zonder roodseinpassage of botsing
+  ---
+  duration_ms: 2307.263508
+  type: 'test'
+  ...
+1..294
+# tests 294
+# suites 0
+# pass 294
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 35711.660437
+exit 0

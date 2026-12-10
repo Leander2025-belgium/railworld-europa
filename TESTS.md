@@ -2,7 +2,14 @@
 
 Alle resultaten zijn echt uitgevoerd in de ontwikkelomgeving: Linux-container, Node 22, Chromium met **SwiftShader (software-rendering)**. Er is geen echte GPU, geen Safari, geen macOS/M4, geen Windows en geen smartphone gebruikt. FPS-waarden uit deze omgeving zeggen niets over echte hardware.
 
-## 9.0
+## 9.0 deel 2 + fase 3 (2026-12-10)
+| Test | Resultaat |
+|---|---|
+| `npm test` | **294/294** geslaagd, 0 mislukt. Geometrie, landgebruik en compatibiliteit gecontroleerd op alle 175 routes. Log: `docs/tests-9.0/npm_test_90d2.log`. |
+| `tools/stationcheck.mjs --all` (3 shards) | **3332/3332** station-route-combinaties volledig bewandeld (3.010 unieke stations, 175 routes), 0 fouten. Rapport: `docs/tests-9.0/stationcheck_90d2.json`. |
+| e2e `tests/e2e/look90.cjs` (fase 3 grafiek) | gent-kortrijk-lille, profiel medium: 11 u (cabine en achtervolgcamera) en 20,6 u, geen JS- of shaderfouten. 20 gescande PBR-sets geladen, terreinlagen actief. Screenshots: `docs/tests-9.0/phase3/`. |
+
+## 9.0 (deel 1)
 | Test | Resultaat |
 |---|---|
 | `npm test` (unit- en integratietests, inclusief nieuwe `tests/p90.test.mjs`) | **183/183** geslaagd. Daarin: geometrie (geen keerlussen of sprongen) op alle 70 routes, landgebruik op alle 70 routes, compatibele standaardtrein per route, weer, profielen, auto-exposure, framerate-onafhankelijke fysica (30/60/144 fps en haperend). |
