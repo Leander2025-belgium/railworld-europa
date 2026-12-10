@@ -85,7 +85,41 @@ function mats() {
   MATS.water = waterMat();
   return MATS;
 }
-export function setOsmNight(f) { OSM_NIGHT.f = f; if (MATS) for (const k in MATS.wall) MATS.wall[k].emissiveIntensity = f; }
+export function setOsmNight(f) { OSM_NIGHT.f = f; if (MATS) for (const k in MATS.wall) MATS.wall[k].emissiveIntensity = f; if (LAMP.head) { const k = Math.min(1, f / 0.6); LAMP.head.emissiveIntensity = 3 * k; LAMP.pool.opacity = 0.38 * k; LAMP.pool.visible = k > 0.03; } }
+// 9.0: straatverlichting langs echte OSM-straten (bebouwde kom): mast + armatuur + lichtvlek op straat (additief, alleen 's nachts zichtbaar)
+const LAMP = {};
+function lampAssets() {
+  if (LAMP.pole) return LAMP;
+  LAMP.pole = new THREE.CylinderGeometry(0.06, 0.09, 6.2, 6); LAMP.pole.translate(0, 3.1, 0);
+  LAMP.arm = new THREE.BoxGeometry(1.3, 0.08, 0.08); LAMP.arm.translate(0.6, 6.1, 0);
+  LAMP.lum = new THREE.BoxGeometry(0.55, 0.12, 0.26); LAMP.lum.translate(1.15, 6.0, 0);
+  LAMP.disc = new THREE.PlaneGeometry(11, 11); LAMP.disc.rotateX(-Math.PI / 2);
+  LAMP.poleM = new THREE.MeshStandardMaterial({ color: 0x4a4f55, roughness: 0.6, metalness: 0.5 });
+  LAMP.head = new THREE.MeshStandardMaterial({ color: 0xfff1d0, emissive: 0xffd9a0, emissiveIntensity: OSM_NIGHT.f * 3 });
+  const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d'); const gr = g.createRadialGradient(32, 32, 0, 32, 32, 32); gr.addColorStop(0, 'rgba(255,214,150,1)'); gr.addColorStop(0.45, 'rgba(255,200,130,0.35)'); gr.addColorStop(1, 'rgba(255,190,120,0)'); g.fillStyle = gr; g.fillRect(0, 0, 64, 64);
+  const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace;
+  LAMP.pool = new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: Math.min(0.55, OSM_NIGHT.f * 0.6), polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -8 }); LAMP.pool.visible = OSM_NIGHT.f > 0.02;
+  return LAMP;
+}
+const LIT = { primary: 34, secondary: 32, tertiary: 30, residential: 30, living_street: 26, pedestrian: 24 };
+function streetLamps(R, P, w, cls, groundH, acc) {
+  const step = LIT[cls]; if (!step || acc.length > 420) return; let carry = step * 0.5, side = 1;
+  for (let i = 0; i + 1 < P.length; i++) { const [ax, az] = P[i], [bx, bz] = P[i + 1], L = Math.hypot(bx - ax, bz - az); if (L < 0.1) continue; const tx = (bx - ax) / L, tz = (bz - az) / L;
+    for (let d = carry; d < L; d += step) { const x = ax + tx * d - tz * side * (w / 2 + 0.7), z = az + tz * d + tx * side * (w / 2 + 0.7);
+      const nr = R.nearest(x, z, 2); if (nr && nr.dist < 9) continue; // niet op het spoor
+      const y = groundH(x, z); if (!Number.isFinite(y)) continue; acc.push([x, y, z, 0, side, tx, tz]); side = -side; if (acc.length > 420) return; carry = 0; }
+    carry = Math.max(0, carry + step * Math.ceil((L - carry) / step) - L); }
+}
+function addLamps(group, acc, bx, bz) {
+  if (!acc.length) return; const A = lampAssets(), n = acc.length, M4 = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(), one = new THREE.Vector3(1, 1, 1), v = new THREE.Vector3();
+  const mk = (geo, mat) => { const im = new THREE.InstancedMesh(geo, mat, n); im.name = 'streetlamps'; return im; };
+  const pole = mk(A.pole, A.poleM), arm = mk(A.arm, A.poleM), lum = mk(A.lum, A.head), pool = mk(A.disc, A.pool); pool.renderOrder = 2; pool.frustumCulled = true;
+  acc.forEach(([x, y, z, , side, tx, tz], i) => { const yaw = Math.atan2(side * tx, side * tz); // lokale +x (arm) wijst naar de straat
+    e.set(0, yaw, 0); q.setFromEuler(e); M4.compose(v.set(x - bx, y, z - bz), q, one); pole.setMatrixAt(i, M4); arm.setMatrixAt(i, M4); lum.setMatrixAt(i, M4);
+    M4.compose(v.set(x - bx + tz * side * 1.4, y + 0.08, z - bz - tx * side * 1.4), q, one); pool.setMatrixAt(i, M4); });
+  for (const m of [pole, arm, lum, pool]) { m.instanceMatrix.needsUpdate = true; m.computeBoundingSphere?.(); group.add(m); }
+}
+
 function roadTex(major) { // u: dwars (0..1), v: langs (per 12 m)
   const c = cv(128, 256), g = c.getContext('2d'), r = mulberry(major ? 5 : 9); g.fillStyle = '#3a3b3d'; g.fillRect(0, 0, 128, 256);
   for (let i = 0; i < 3000; i++) { const v = 40 + r() * 50; g.fillStyle = `rgba(${v},${v},${v + 3},0.5)`; g.fillRect(r() * 128, r() * 256, 1.5, 1.5); }
@@ -158,7 +192,7 @@ export function buildOsmChunk(W, ch, group, dyn, opts = {}) {
   const M = mats(), u = W.feat.unit, R = W.route, region = regionOf(...regionAtS(R, (ch.s0 + ch.s1) / 2)), sty = REGION_STY[region] || REGION_STY.flanders, pitch = (PITCH[region] || 40) * Math.PI / 180;
   const bx = ch.bx, bz = ch.bz, T = W.terrain; const acc = new Map(); const A = (mat) => { if (!acc.has(mat)) acc.set(mat, { p: [], n: [], uv: [] }); return acc.get(mat); };
   const groundH = (x, z) => { const nr = R.nearest(x, z, 8); if (nr && ch.sample) { const q = ch.sample(nr.s, nr.lat); if (q) return q.y; } return T.height(x, z); };
-  const density = opts.density ?? 1;
+  const density = opts.density ?? 1; const lamps = [];
   for (const k of tilesFor(W, ch)) {
     const t = indexTile(W, k); if (!t) continue;
     // gebouwen
@@ -175,10 +209,12 @@ export function buildOsmChunk(W, ch, group, dyn, opts = {}) {
       const mat = cls === 'track' ? M.track : cls === 'cycleway' ? M.cycle : ['motorway', 'trunk', 'primary', 'secondary'].includes(cls) ? M.road : M.roadMinor;
       const p = r[r.length - 1]; const P = []; for (let i = 0; i < p.length; i += 2) P.push([p[i] * u, p[i + 1] * u]);
       if (ribbon(W, ch, A(mat), P, w, br ? null : groundH, 0.07, true)) out.roads++;
+      if (!br && opts.lamps !== false) streetLamps(R, P, w, cls, groundH, lamps);
     }
     // waterlopen (lijnen)
     for (const r of t.w) { const c = r._c; if (!c || c.i !== ch.i) continue; const p = r[r.length - 1]; const P = []; for (let i = 0; i < p.length; i += 2) P.push([p[i] * u, p[i + 1] * u]); if (ribbon(W, ch, A(M.water), P, Math.max(1.4, r[0] * 0.85), (x, z) => waterLevel(T, x, z), 0, true)) out.water++; }
   }
+  addLamps(group, lamps, bx, bz); out.lamps = lamps.length;
   // watervlakken uit het raster (cellen van deze chunk, één cel verbreed; oever volgt het verlaagde terrein)
   out.water += waterCells(W, ch, A(M.water));
   for (const [mat, a] of acc) { dropNaN(a); if (!a.p.length) continue; const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(a.p, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(a.n, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(a.uv, 2)); g.computeBoundingSphere();

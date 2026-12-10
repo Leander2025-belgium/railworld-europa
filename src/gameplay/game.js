@@ -28,6 +28,7 @@ import { Weather, Precip, sunDirection, SEASON_DAY, liveWeather } from '../weath
 import { audio } from '../audio/audio.js';
 import { gfx, settings, scanRes } from '../core/settings.js';
 import { setNightWindows } from '../world/buildings.js';
+import { setOsmNight } from '../world/osmFeatures.js';
 import { setTextureSize } from '../rendering/textures.js';
 import { loadScanned } from '../rendering/scanned.js';
 import { mat } from '../rendering/materials.js';
@@ -293,7 +294,7 @@ export class Game {
       this.r.scene.fog.color.lerp(TUNNEL_FOG, Math.min(1, td * 1.15)); this.r.scene.fog.far = Math.max(600, this.r.scene.fog.far * (1 - td * 0.8)); this.r.scene.fog.near = Math.min(this.r.scene.fog.near, this.r.scene.fog.far * 0.3); this.r.renderer.toneMappingExposure = lerp(this.r.renderer.toneMappingExposure, 1.15, td); } // v4-fout: near > far maakte alles mistig in/bij tunnels
     const camW = this.cameraWorld(); this.r.followSun(new THREE.Vector3(camW.x - ORIGIN.x, camW.y, camW.z - ORIGIN.z));
     this.r.updateEnv(); if (this.r.scene.environment) this.r.scene.environmentIntensity = 1 - (this.tunnelF || 0) * 0.9; const night = Math.max(this.r.nightF, this.tunnelF || 0);
-    setNightWindows(Math.max(0, night * 1.3 - 0.1) + (atm.darkness > 0.4 ? 0.3 : 0)); TRAIN_GLASS.emissiveIntensity = night * 0.5 + atm.darkness * 0.2;
+    setNightWindows(Math.max(0, night * 1.3 - 0.1) + (atm.darkness > 0.4 ? 0.3 : 0)); setOsmNight(Math.min(0.7, Math.max(0, this.r.nightF * 0.9 - 0.05) + (atm.darkness > 0.4 ? 0.2 : 0))); /* 9.0: ook de echte OSM-gebouwen (werd nooit aangeroepen) */ TRAIN_GLASS.emissiveIntensity = night * 0.5 + atm.darkness * 0.2;
     mat('lampWarm').emissiveIntensity = night * 2.5;
     // natheid: wegen/perrons glanzender
     const wet = this.weather.wet; for (const k of ['paving', 'asphalt', 'concrete']) { const m = mat(k); m.roughness = 1 - wet * 0.55; }

@@ -38,6 +38,7 @@
 * Onderdoorgangen hebben trapwangen; de looptest schaalt de tijdslimiet met de afstand.
 * **Echte zij-, opstel- en emplacementsporen:** `tools/routegen/sidings.mjs` haalt uit de spoorweggraaf (OSM via Overture, ODbL) elk echt spoor dat 6,8–45 m naast een route ligt, buiten stationszones, tunnels, bruggen en overwegen. 22.795 sporen, 6.076 km over alle routes. Waar het echte spoor het hoofdspoor raakt, komt een wissel(aandrijving). Sporen tot 14 m van de hartlijn krijgen bovenleiding met portalen over alle sporen; het terrein eronder wordt vlak. Ook in doorlopende reizen (geografisch opgeslagen).
 * **Wisselgeometrie** voor alle stationswissels en zijsporen (`turnout` in `src/railway/trackMesh.js`): wisselliggers die meegroeien tot voorbij het puntstuk, wisselstangen, taps toelopende tongen, een V-vormig puntstuk en geleiderails.
+* **Nacht in de stad:** de echte OSM-gebouwen kregen 's nachts nooit verlichte ramen (`setOsmNight` werd niet aangeroepen); nu wel, gedimd. **Straatverlichting** langs echte OSM-straten (primary t/m residential/voetgangersgebied, om de 24–34 m, afwisselend links/rechts, niet bij het spoor): mast, armatuur en een lichtvlek op straat die alleen 's nachts zichtbaar is. Vanaf profiel medium. E2E: `tests/e2e/night90.cjs`.
 * Kopstations zonder eigen kophal gebruiken weer de geometrische kopzijde (regressie uit de Frankfurt-fix: 46 kopstations waren onbereikbaar).
 
 ### Treinen en compatibiliteit
