@@ -2,7 +2,18 @@
 
 | Onderdeel | Status | Waar |
 |---|---|---|
-| 9.0 28 nieuwe echte routes (70 in totaal, 8 landen) | ✅ | `tools/routegen/routes.json` (`v90`), `data/routes/` |
+| 9.0 CE: 175 speelbare routes, 26.151 km, 3.009 unieke stations, 15 landen | ✅ gemeten met `tools/coverage.mjs` | `tools/routegen/routes.json`, `data/routes/`, `WORLD_COVERAGE.md` |
+| 9.0 CE: spoorweggrafen GB, IT, ES, SE, PL, CZ, HU (Overture/OSM) | ✅ | `data/world/network/`, `data/world/stations.json` |
+| 9.0 CE: koppelroutes (Øresund, Lillebælt, Brenner, Tauern, Gotthard, Basel, Oude Lijn) | ✅ hoofdnet 139 routes / 12 landen | `tools/routegen/routes90b.py` |
+| 9.0 CE: volledig verbonden Europees net | ⚠ 15 netwerkdelen | `docs/network_components.json` |
+| 9.0 CE: 16 treintypes voor de nieuwe landen (varianten op bestaande vormfamilies) | ✅ als variant, ❌ niet als unieke 3D-vorm | `tools/trains90.mjs`, `assets/trains/` |
+| 9.0 CE: compatibiliteit stroom/beveiliging GB, IT, ES, SE, PL, CZ, HU | ✅ | `src/core/compat.js` |
+| 9.0 CE: routegen lus/Z-opruiming, hoekafronding, tussenpunten, voorrang hoofdstations | ✅ | `tools/routegen/routegen.mjs` |
+| 9.0 CE: dekkings- en componentenanalyse | ✅ | `tools/coverage.mjs` |
+| 9.0 CE: streaming bij 316 km/h (SwiftShader-meting) | ✅ | `tests/e2e/speed90.cjs`, `PERFORMANCE.md` |
+| 9.0 CE: doorlopende reis over meerdere routes zonder hoofdmenu | ✅ | `tests/e2e/xfer90.cjs` |
+| 9.0 CE: echte GTFS-dienstregelingen, gelicentieerde audio, route-/stationseditors | ❌ | zie LIMITATIONS |
+| 9.0 28 nieuwe echte routes (deel 1; toen 70 in totaal, 8 landen) | ✅ | `tools/routegen/routes.json` (`v90`), `data/routes/` |
 | 9.0 Landgebruik en gebouwen (OSM/Overture) voor alle nieuwe routes | ✅ | `data/world/lc/` |
 | 9.0 Auto-exposure (oogaanpassing) | ✅ | `src/rendering/eyeAdapt.js` |
 | 9.0 Profielen Battery Saver … Extreme Reality | ✅ | `src/core/settings.js` |

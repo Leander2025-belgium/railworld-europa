@@ -7,16 +7,16 @@
 | 1 | PBR, schaduwen, AO, bloom, SMAA, mist, HDR-tonemapping | ✅ bestond al (GTAO, ACES) | — |
 | 1 | Automatische oogaanpassing | ✅ nieuw in 9.0 | — |
 | 1 | Volumetrische wolken/mist, atmosferische scattering, contactschaduwen, 4K/8K-texturen, wind in vegetatie | ❌ | niet gebouwd |
-| 2 | ≥ 25.000 km (doel 50.000) | ❌ **±9.000 km** unieke routegeometrie | Elke route vraagt routering, DEM, corridorimport en controle. Gehaald in deze sessie: +3.900 km. |
-| 2 | ≥ 150 routes | ❌ **70** (42 + 28) | idem |
-| 2 | ≥ 3.000 stations | ❌ **1.276** stationsvermeldingen op routes (±1.200 unieke; sommige stations liggen op meerdere routes); 14.571 in de OSM-stationslijst (niet speelbaar) | — |
-| 2 | ≥ 15 landen | ❌ **8** (AT BE CH DE DK FR LU NL) | IT, CZ, PL, … zijn niet geïmporteerd: de Overture-import per land is groot (tientallen GB) en was in deze omgeving niet mogelijk. |
+| 2 | ≥ 25.000 km (doel 50.000) | ✅ **26.151 km** speelbare routegeometrie (som van de routelengtes, incl. ±2 km uitloop per kopstation). 50.000 km is niet gehaald. | Elke route is gegenereerd uit de OSM-spoorgraaf (Overture) en gecontroleerd op omwegen en knikken. |
+| 2 | ≥ 150 routes | ✅ **175** speelbare routes (42 uit 8.x, 28 uit 9.0 deel 1, 105 uit 9.0 deel 2). Geen dubbele routes: vervangen of gedropte routes zijn niet meegeteld. | — |
+| 2 | ≥ 3.000 stations | ✅ **3.009** unieke stations op speelbare routes (uniek op Wikidata/UIC/naam + land). Bereikbaarheid: zie TESTS.md (`stationcheck --all`). | — |
+| 2 | ≥ 15 landen | ✅ **15**: AT BE CH CZ DE DK ES FR GB HU IT LU NL PL SE | Spanje: alleen de normaalspoor-LAV (de graaf onderscheidt Iberisch breedspoor niet; alleen gecontroleerde LAV-trajecten zijn speelbaar). |
 | 2 | Pipeline met cache/hervatten/versies/licenties | ⚠ gedeeltelijk | DEM-cache en Overture-importscripts zijn reproduceerbaar; de pakketversie is de SHA-256 over alle bestanden. Er is geen automatische licentiecontrole per bron. |
 | 3 | Netwerkengine (wissels, emplacementen, …) | ⚠ zoals in 8.x | Geen uitbreiding in 9.0. |
-| 4 | Gevraagde lijnen | ⚠ 28 gemaakt | **Niet gemaakt:** Paris–Strasbourg (station ontbreekt), Milaan (IT niet geïmporteerd), Brussel–Amsterdam via HSL 4 (bestond al als Antwerpen–Rotterdam), diverse kleinere Belgische lijnen. |
+| 4 | Gevraagde lijnen | ⚠ 133 nieuwe routes in 9.0 | **Niet gemaakt of ingekort (data ontbreekt of is onbetrouwbaar):** Paris–Strasbourg (station ontbreekt in de graaf), Barcelona–Figueres en Córdoba–Málaga (breedspoor niet te onderscheiden), Valladolid–León (breedspoorstations), Zürich/Olten–Luzern (kopstation Luzern onbereikbaar in de graaf), Berlin–Poznań (grensbrug ontbreekt; vervangen door Erkner–Frankfurt (Oder) en Rzepin–Poznań), Ancona (gaten Rimini–Ancona–Pescara), Genova–La Spezia en Civitavecchia–Roma (gaten), Cardiff (gat Newport–Cardiff), Montpellier–Sète (gat). |
 | 5 | 100 individueel gebouwde grote stations | ❌ | ongewijzigd t.o.v. 8.1 (landmarkstations: Frankfurt, Oostende, Antwerpen-C, Brussel, Hamburg, …) |
 | 6 | Navigatie naar perron, trein, winkel of uitgang; derdepersoonscamera | ✅ perron, winkel, automaat, uitgang ⚠ naar een specifieke trein: via "Naar perron" (perron van de volgende trein) | De avatar is een eenvoudige capsule, geen personagemodel. |
-| 7 | 150 unieke treintypes | ❌ **60** | Geen nieuwe modellen. Treinen dupliceren om het doel te halen is uitdrukkelijk niet gedaan. |
+| 7 | 150 unieke treintypes | ❌ **76** catalogustreinen, waarvan 16 nieuwe 9.0-varianten op een gedeelde vormfamilie (eigen livery, samenstelling, lengtes en fysica; **geen** eigen 3D-vorm). ±25 echte vormfamilies. | Treinen dupliceren of hertinten om het doel te halen is uitdrukkelijk niet gedaan. |
 | 8 | 60 interactieve cabines | ❌ | ongewijzigd |
 | 9 | Interieurs 3.0 (restaurant- en slaaprijtuig) | ⚠ zoals 8.1 | — |
 | 10 | Live weer, geografisch, motregen/hagel/rijp | ✅ | Open-Meteo is in de testomgeving **niet bereikbaar**. Getest zijn de offline-terugval en de WMO-mapping, niet een echte API-respons. |
@@ -29,6 +29,8 @@
 | 18 | Wereldpakketten | ✅ downloadbeheer en offline | "Ultra HD"-textuurpakketten en audiopakketten bestaan niet: er is geen bronmateriaal. |
 | 19 | Route-, station- en netwerkeditor, assetmanager | ❌ | Het Control Center toont status. Bewerken kan alleen in `tools/routegen/routes.json`. |
 | 20 | Echte GPU-metingen | ❌ | Alle metingen zijn met SwiftShader (software). De FPS-cijfers in de tests zeggen dus niets over echte hardware. |
+
+| 2 | Verbonden Europees net | ⚠ **15 netwerkdelen.** Het hoofdnet telt 139 routes, 17.838 km en 12 landen (AT BE CH CZ DE DK FR HU IT LU NL SE), verbonden via 241 overstapstations. Los: Polen (8 routes; de grensbrug Frankfurt (Oder)–Słubice ontbreekt in de graaf), Spanje (LAV-net), Groot-Brittannië (West Coast en East Coast apart: Euston en King's Cross zijn verschillende kopstations), Parijse kopstations (Est, Lyon, Montparnasse) en enkele Hongaarse lijnen (Keleti/Nyugati). Zie `WORLD_COVERAGE.md`. | Geen verzonnen verbindingen: waar de echte koppellijn niet als route bestaat of de graaf een gat heeft, blijft het deel los. |
 
 ## 9.0: overige kanttekeningen
 * **Dienstregelingen** van de nieuwe routes zijn gegenereerd volgens het patroon van het echte aanbod. Het zijn geen officiële GTFS-dienstregelingen.

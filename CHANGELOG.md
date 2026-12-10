@@ -1,5 +1,45 @@
 # Changelog
 
+## 9.0 – BEYOND REALITY – COMPLETE EDITION
+### Netwerk: 175 routes, 26.151 km, 3.009 stations, 15 landen
+* **105 nieuwe echte routes** (`tools/routegen/routes90b.py`, gegenereerd met `bash tools/routegen/gen90b.sh`).
+  * **Nieuwe landen:**
+    * GB: West Coast Main Line London–Glasgow en East Coast Main Line London–Edinburgh (beide in etappes), plus London–Newport;
+    * IT: Milano–Bologna–Firenze–Roma–Napoli–Salerno, Torino, Verona–Venezia, Verona–Brennero, Genova, Rimini, Pescara–Bari, La Spezia–Civitavecchia;
+    * ES: alleen de normaalspoor-LAV (Madrid–Zaragoza–Tarragona, Valencia, Córdoba, Valladolid, Perpignan–Figueres);
+    * SE: Västra en Södra stambanan, Västkustbanan, Mälarbanan, Ostkustbanan;
+    * PL: Warszawa–Kraków/Gdańsk/Poznań/Łódź, Wrocław, Przemyśl, Rzepin;
+    * CZ: Praha–Česká Třebová–Brno/Ostrava, Praha–Děčín, Plzeň, České Budějovice, Brno–Wien;
+    * HU: Wien–Budapest, Debrecen, Miskolc, Szeged, Siófok, Pécs.
+  * **Bestaande landen:** tientallen extra hoofd- en regionale lijnen in DE, FR, CH, AT, NL, BE en DK. De regionale lijnen hebben alle echte haltes (min. 1,2 km uit elkaar).
+  * **Koppelroutes:**
+    * Øresund (DK ↔ SE);
+    * Fredericia–Odense (Jutland ↔ Funen/Seeland);
+    * Leiden–Rotterdam;
+    * Innsbruck–Brenner/Brennero (AT ↔ IT, met de echte Schmirntal-lus);
+    * Salzburg–Schwarzach-St. Veit (Tauernbahn);
+    * Zürich–Zug–Arth-Goldau (Gotthard);
+    * Saint-Louis–Basel en de Basler Verbindungsbahn (DE ↔ CH).
+* **Niet gemaakt of ingekort**, omdat de data niet klopt: zie LIMITATIONS.md. Er zijn geen verbindingen verzonnen.
+* **Spoorweggrafen** voor GB, IT, ES, SE, PL, CZ en HU geïmporteerd (Overture/OSM). Stations zijn samengevoegd in `data/world/stations.json`.
+* **Landgebruik en gebouwen** (Overture/OSM) voor alle nieuwe routes (`tools/import/overture_corridor.py`, `landcover_raster.mjs`).
+### routegen
+* Hoofd- en staartverlenging gemeten over minstens 40 m.
+* Lussen en Z-overgangen opgeruimd, hoeken afgerond (Chaikin). Per route uit te schakelen met `keepLoops` of `noSmooth`.
+* Optie `straightTail` en tussenpunten op het spoor (`{wp:[lon,lat]}`).
+* Hoofdstations (majors) krijgen voorrang op halten bij de minimale stationsafstand.
+* `RW_CC` kiest welke landengrafen geladen worden.
+* Nieuwe hulpmiddelen: `segcheck.mjs` (vrije kortste route tegenover vogelvlucht), `kinkcheck.mjs` (zelfde controle als test p80) en `setvia.py`.
+* `connections.mjs` voegt overstapstations samen op afstand (< 120 m) of op naam (< 1 km): 241 overstapstations.
+### Treinen en compatibiliteit
+* `tools/trains90.mjs` voegt **16 treintypes** toe voor de nieuwe landen. Het zijn varianten op bestaande vormfamilies, geen nieuwe 3D-vormen.
+* De GLB-modellen worden met `tools/trainmodels/build.mjs` gebouwd.
+* Railjet, Vectron, EC en TGV Duplex krijgen toelating voor de nieuwe landen. De X2000 is tweespanningsuitvoering voor de Øresund.
+* `src/core/compat.js`: stroomsystemen en treinbeveiliging voor GB (AWS/TPWS), IT (SCMT), ES (ASFA/LZB), SE (ATC), PL (SHP), CZ (LS) en HU (EVM).
+### Documentatie en hulpmiddelen
+* `tools/coverage.mjs` schrijft `docs/coverage.json`, `docs/network_components.json` en `WORLD_COVERAGE.md`.
+* Nieuwe documenten: `PERFORMANCE.md`, `WORLD_COVERAGE.md`, `COMPLETION_REPORT.md` en `PROGRESS.md`.
+
 ## 9.0.0 – BEYOND REALITY
 ### Spoorwegnetwerk (echte data, geen verzonnen verbindingen)
 * **28 nieuwe routes** (4.014 km), gegenereerd met `tools/routegen` uit de echte OSM-spoorgraaf (Overture) en Terrarium-DEM:

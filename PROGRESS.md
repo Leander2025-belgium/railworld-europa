@@ -9,13 +9,17 @@ Hervatbaar voortgangsbestand. Elke stap noemt het commando waarmee hij opnieuw k
 - [x] 45 routespecificaties (`python3 tools/routegen/routes90b.py`), genereren met `bash tools/routegen/gen90b.sh [ids]`.
 - [x] Doorlopende reis Oostende → Frankfurt → München zonder hoofdmenu (`tests/e2e/xfer90.cjs`).
 - [x] Streaming bij ~320 km/h (`tests/e2e/speed90.cjs`).
+- [x] 105 routes in 9.0 deel 2 (routes90b.py, batches 1–10), waaronder 7 koppelroutes. Elke route is gecontroleerd op omwegen en knikken (kinkcheck: alle routes ok).
+- [x] Landgebruik voor alle routes (`overture_corridor.py` + `landcover_raster.mjs`).
+- [x] Overstapstations (241), reizen (11), dekking (`tools/coverage.mjs --md`), netwerkdelen (15).
+- [x] Bereikbaarheidscontrole van alle stations (`SHARD=k/3 … tools/stationcheck.mjs --all`).
+- [x] Documentatie, COMPLETION_REPORT.md en zips.
 
-## Openstaand / hervatten
-1. Routes controleren op omwegen (km vs. echte lengte) → zie log van `gen90b.sh`.
-2. Landgebruik per nieuwe route: `python3 tools/import/overture_corridor.py --routes <ids>` en `node tools/import/landcover_raster.mjs <ids>`.
-3. `node tools/routegen/connections.mjs`, `node tools/routegen/journeys.mjs`, `node tools/worldpacks/build.mjs` (na `git add`).
-4. `npm test`, e2e-steekproef op een nieuwe route.
-5. Documentatie + COMPLETION_REPORT.md bijwerken, zips bouwen.
+## Hervatten (als een stap opnieuw moet)
+1. `bash tools/routegen/gen90b.sh <id>`, daarna `node --import ./tests/three-loader.mjs tools/routegen/kinkcheck.mjs <id>`.
+2. `python3 tools/import/overture_corridor.py --routes <ids>`, daarna `node tools/import/landcover_raster.mjs <ids>`.
+3. `git add -A`, daarna `node tools/routegen/connections.mjs`, `node tools/routegen/journeys.mjs`, `node tools/worldpacks/build.mjs` en `node tools/coverage.mjs --md`.
+4. `npm test`.
 
 ## Niet haalbaar binnen deze omgeving (eerlijk)
 Zie COMPLETION_REPORT.md: WebGPU-renderer, 150 unieke handgemodelleerde treinen, 60 unieke cabines, 100 handgebouwde stations,

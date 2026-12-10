@@ -1,4 +1,44 @@
-# STATUS – RAILWORLD EUROPE 9.0 — BEYOND REALITY (voor de volgende ontwikkelsessie)
+# STATUS – RAILWORLD EUROPE 9.0 — BEYOND REALITY — COMPLETE EDITION (voor de volgende ontwikkelsessie)
+
+Start: `python3 -m http.server 8080`. Tests: `npm test`, e2e in `tests/e2e/*90.cjs` (zie TESTS.md). Telling: `node tools/coverage.mjs --md`.
+
+## Stand Complete Edition
+| Grootheid | Waarde |
+|---|---|
+| Speelbare routes | 175 |
+| Spoor-km | 26.151 |
+| Unieke stations | 3.009 |
+| Landen | 15 |
+| Netwerkdelen | 15 (hoofdnet: 139 routes, 17.838 km, 12 landen) |
+| Overstapstations | 241 |
+| Treinen | 76 catalogustreinen, ±25 vormfamilies |
+
+## Route toevoegen (pipeline)
+1. Zet de specificatie in `tools/routegen/routes90b.py` (`spec(...)`), en voer daarna `python3 tools/routegen/routes90b.py` uit.
+2. Genereer met `bash tools/routegen/gen90b.sh <id>`. Controleer daarbij:
+   * het log op omwegen (km-kosten tegenover vogelvlucht; `segcheck.mjs` vergelijkt met de vrije kortste route);
+   * de geometrie met `node --import ./tests/three-loader.mjs tools/routegen/kinkcheck.mjs <id>`.
+3. Bij een omweg: zet de vias anders met `python3 tools/routegen/setvia.py <id> 'A|B' ['majors']` of gebruik een spoortussenpunt `{wp:[lon,lat]}`. Bij knikken: `keepLoops` / `noSmooth` in `via_overrides.json`.
+4. Landgebruik: `python3 tools/import/overture_corridor.py --routes <ids>`, daarna `node tools/import/landcover_raster.mjs <ids>`.
+5. Voer `git add` uit, daarna:
+   * `node tools/routegen/connections.mjs`
+   * `node tools/routegen/journeys.mjs`
+   * `node tools/worldpacks/build.mjs`
+   * `node tools/coverage.mjs --md`
+   * `npm test`
+
+## Volgende stappen (prioriteit)
+1. Verbinden van de losse delen:
+   * Polen: de grensbrug Frankfurt (Oder)–Słubice ontbreekt in de graaf. Herstel ze in de import of voeg het stuk handmatig toe uit OSM.
+   * Groot-Brittannië: een route Euston ↔ King's Cross bestaat niet als spoorlijn. Een koppeling via Peterborough–Nuneaton of Doncaster–Manchester is wel mogelijk.
+   * Parijs: de kopstations zijn in werkelijkheid niet met elkaar verbonden; een koppeling kan via de LGV Interconnexion (Marne-la-Vallée).
+2. Een WebGPU-renderer, alleen met echte GPU-hardware om te testen.
+3. Meting op een MacBook Air M4 en in Safari.
+4. Echte GTFS-feeds (bijvoorbeeld NMBS, NS, DB, SBB) in plaats van patroondienstregelingen.
+
+---
+
+# Eerder: STATUS 9.0 deel 1
 
 Start: `python3 -m http.server 8080`. Tests: `npm test`, e2e in `tests/e2e/*90.cjs` (zie TESTS.md).
 

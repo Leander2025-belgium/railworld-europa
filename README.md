@@ -1,10 +1,60 @@
-# RAILWORLD EUROPE 9.0 — BEYOND REALITY
+# RAILWORLD EUROPE 9.0 — BEYOND REALITY — COMPLETE EDITION
 
-**Starten:** in deze map `python3 -m http.server 8080`, daarna http://localhost:8080/ openen. Met het Control Center: `node server.mjs 8080` en http://localhost:8080/tools/control/.
+## Installatie en starten
+1. Pak `RAILWORLD-EUROPE-9.0-deel1-spel.zip` uit. Pak daarna `RAILWORLD-EUROPE-9.0-deel2-landgebruik.zip` uit **in dezelfde map**; dat vult `data/world/lc/`. Zonder deel 2 werkt het spel ook, maar dan zonder OSM-landgebruik en -gebouwen langs de routes.
+2. Open een terminal in de map `treinsimulator` en start `python3 -m http.server 8080`.
+3. Open http://localhost:8080/ in een recente Chromium-, Firefox- of Safari-browser. Safari is niet getest.
+4. Optioneel: het Control Center met de live-API start je met `node server.mjs 8080` (Node 18+), daarna http://localhost:8080/tools/control/.
+5. Tests: `npm test` (Node 22). Voor de e2e-tests in `tests/e2e/` heb je Playwright + Chromium nodig (zie TESTS.md).
 
-9.0 bouwt verder op 8.1. Er is geen functionaliteit verwijderd: alle modi (machinist, passagier, conducteur, dispatcher, carrière, tutorial, foto, museum/collectie, scenario-editor) en alle 42 bestaande routes blijven.
+9.0 bouwt verder op 8.1. Er is geen functionaliteit verwijderd: alle modi en alle bestaande routes blijven. De modi zijn machinist, passagier, conducteur, dispatcher, carrière, tutorial, foto, museum/collectie en scenario-editor.
 
-### Wat is er echt nieuw in 9.0
+### Wat de Complete Edition echt bevat (gemeten met `node tools/coverage.mjs`)
+| | Doel | Gehaald |
+|---|---|---|
+| Speelbare routes | 150 | ✅ **175** (133 nieuw in 9.0) |
+| Spoor-km | 25.000 | ✅ **26.151 km** |
+| Unieke stations op speelbare routes | 3.000 | ✅ **3.009** |
+| Landen | 15 | ✅ **15**: BE NL DE FR LU CH AT GB IT ES DK SE PL CZ HU |
+| Verbonden net | één net | ⚠ hoofdnet van 139 routes / 17.838 km / 12 landen; daarnaast 14 losse delen (PL, ES, GB, Parijse kopstations, …) |
+| Doorlopende reizen zonder hoofdmenu | — | 11, waaronder Oostende → Brussel → Keulen → Frankfurt → München |
+| Treintypes | 150 uniek | ❌ 76 in de catalogus, ±25 echte vormfamilies |
+| Stuurcabines | 60 | ❌ 15 (6 basis + 9 varianten) |
+| Individueel nagebouwde stations | 100 | ❌ niet gehaald |
+| WebGPU, 4K/8K-texturen, volumetrische effecten | — | ❌ niet gebouwd (WebGL2-renderer met PBR, GTAO, ACES, auto-exposure) |
+| Gelicentieerde audio-opnames, GTFS-dienstregelingen | — | ❌ geluid blijft synthetisch; dienstregelingen volgen het patroon van het echte aanbod |
+| Meting op MacBook Air M4 / Safari | — | ❓ niet gemeten (geen hardware); zie PERFORMANCE.md |
+
+Het volledige overzicht per punt van de opdracht staat in **COMPLETION_REPORT.md**. De dekking per land en per route staat in **WORLD_COVERAGE.md**, de prestatiemetingen in **PERFORMANCE.md** en alle beperkingen in **LIMITATIONS.md**.
+
+### Nieuw in de Complete Edition (bovenop 9.0 deel 1)
+* **105 extra echte routes** in 15 landen, gegenereerd uit de OSM-spoorgraaf (Overture) met Terrarium-DEM, OSM-gebouwen en -landgebruik. Dat zijn 7 nieuwe landen: GB, IT, ES, SE, PL, CZ en HU.
+  * Elke etappe is gecontroleerd op omwegen (km tegenover vogelvlucht).
+  * Elke route is gecontroleerd op knikken, keerlussen en hoogtesprongen.
+  * Routes waarvan de data niet klopt (gaten in de graaf, Spaans breedspoor) zijn ingekort of weggelaten. Er is niets verzonnen.
+* **Koppelroutes** die losse delen echt verbinden:
+  * Øresund (København–Malmö) en Fredericia–Odense;
+  * Leiden–Den Haag–Rotterdam en Innsbruck–Brenner/Brennero (Italiaans net ↔ Oostenrijk);
+  * Salzburg–Schwarzach-St. Veit (Tauernbahn), Zürich–Zug–Arth-Goldau (Gotthard) en Saint-Louis–Basel (Elzas).
+* **16 treintypes voor de nieuwe landen**, plus stroomsystemen en treinbeveiliging voor GB, IT, ES, SE, PL, CZ en HU in de compatibiliteitscontrole:
+  * GB: Azuma, Pendolino, Class 350 en Class 800;
+  * IT: Frecciarossa 1000 en Pop;
+  * ES: AVE S-103 en S-114;
+  * SE: X2000 en X55;
+  * PL: ED250, ED160 en EU44;
+  * CZ: Railjet ČD en RegioPanter;
+  * HU: FLIRT.
+
+  Het zijn varianten op bestaande vormfamilies: eigen livery, samenstelling, lengtes en fysica, maar géén eigen 3D-vorm.
+* **routegen:**
+  * opruimen van lussen en Z-overgangen, en afronden van hoeken;
+  * tussenpunten op het spoor;
+  * hoofdstations krijgen voorrang op halten;
+  * overstapstations worden gevonden op naam + afstand;
+  * een dekkingstool met analyse van de netwerkcomponenten (`tools/coverage.mjs`).
+* **Streaming bij 316 km/h** gemeten (SwiftShader), plus een doorlopende reis over meerdere routes (zie TESTS.md).
+
+### 9.0 deel 1 (eerdere levering)
 * **28 nieuwe echte routes.** Ze komen uit de OSM-spoorgeometrie via Overture, met Terrarium-DEM-hoogtes, OSM-gebouwen en OSM-landgebruik: 4.014 routekm en ±445 nieuwe stations (494 stationsvermeldingen). Totaal: **70 routes, ±9.000 km unieke routegeometrie, 8 landen** (AT, BE, CH, DE, DK, FR, LU, NL). De lijst staat in `CHANGELOG.md`.
 * **Motor:**
   * automatische oogaanpassing (auto-exposure, gemeten op het echte beeld);
@@ -21,9 +71,6 @@
   * voortgang, benodigde ruimte, pauzeren/hervatten, SHA-256-controle, bijwerken en verwijderen;
   * offline spelen via een service worker.
 * **Control Center 3.0:** live FPS, frametijd, draw calls, chunks, geheugen en GPU uit het spel, plus dekking, datakwaliteit, bronnen en waarschuwingen per route.
-
-### Wat 9.0 níet haalt
-De opdracht vroeg veel meer: WebGPU, 25.000–50.000 km, 150 routes, 3.000 stations, 15 landen, 150 treintypes, 60 cabines, 100 individueel gebouwde stations, gelicentieerde audio, en meer. Dat is niet gehaald. Zie `LIMITATIONS.md` voor de echte stand per onderdeel.
 
 ---
 

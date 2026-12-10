@@ -7,7 +7,7 @@ import fs from 'node:fs'; import path from 'node:path'; import crypto from 'node
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const files = execSync('git ls-files', { cwd: ROOT }).toString().split('\n').filter(Boolean).filter(f => fs.existsSync(path.join(ROOT, f)));
 const idx = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/routes/index.json'), 'utf8')).routes; const ccOf = new Map(idx.map(r => [r.id, r.country]));
-const NAMES = { AT: 'Oostenrijk', BE: 'België', CH: 'Zwitserland', DE: 'Duitsland', DK: 'Denemarken', FR: 'Frankrijk', LU: 'Luxemburg', NL: 'Nederland' };
+const NAMES = { AT: 'Oostenrijk', BE: 'België', CH: 'Zwitserland', DE: 'Duitsland', DK: 'Denemarken', FR: 'Frankrijk', LU: 'Luxemburg', NL: 'Nederland', GB: 'Verenigd Koninkrijk', IT: 'Italië', ES: 'Spanje', SE: 'Zweden', PL: 'Polen', CZ: 'Tsjechië', HU: 'Hongarije' };
 const packs = { core: { id: 'core', name: 'Basisspel (code, interface, gedeelde data)', files: [] }, trains: { id: 'trains', name: 'Treinmodellen (GLB)', files: [] } };
 const pack = (cc) => packs[cc] || (packs[cc] = { id: cc, name: 'Land: ' + (NAMES[cc] || cc), country: cc, files: [] });
 for (const f of files) {

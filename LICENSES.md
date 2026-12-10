@@ -38,3 +38,13 @@ Eigen code van de repository-eigenaar. De licentie staat nog niet vast; voeg een
 * **Live weer (optioneel):** Open-Meteo (https://open-meteo.com), data onder **CC BY 4.0**, gratis voor niet-commercieel gebruik. Er wordt geen sleutel gebruikt en het weer wordt alleen opgehaald als de speler "live" kiest.
 * **Nieuwe code in 9.0** (auto-exposure, wereldpakketten, service worker, navigatie, derdepersoonscamera): eigen werk, dezelfde licentie als de rest van het project.
 * Er zijn **geen** nieuwe audio-opnames, texturen of 3D-modellen van derden toegevoegd.
+
+## 9.0 Complete Edition
+* **Spoorweggrafen, stations, routetracés, landgebruik en gebouwen voor GB, IT, ES, SE, PL, CZ en HU** (`data/world/network/*.json`, `data/world/stations.json`, `data/routes/*`, `data/world/lc/*`):
+  * afgeleid uit **© OpenStreetMap-bijdragers**, via **Overture Maps Foundation** (release 2026-11-18.0, thema's `transportation`, `base` en `buildings`), onder de **ODbL 1.0**;
+  * de afgeleide databases vallen onder dezelfde ODbL-voorwaarden als hierboven beschreven;
+  * Het Overture-thema `buildings` staat als geheel onder de ODbL. Naast OSM bevat het ook andere open bronnen, onder meer Esri Community Maps en gebouwcontouren van Microsoft en Google; Overture verspreidt die onder dezelfde licentie. De import filtert niet op bron. De attributie in het spel en in het Control Center blijft "© OpenStreetMap-bijdragers (ODbL), via Overture Maps".
+* **Hoogtes** voor de nieuwe landen: AWS Terrain Tiles (Terrarium), zoals hierboven beschreven.
+* **Treinmodellen voor de nieuwe landen** (`assets/trains/<id>/`): gebouwd door de eigen pipeline `tools/trainmodels/` uit bestaande eigen vormfamilies, zonder externe 3D-bronnen, foto's of texturen. De liveries zijn vereenvoudigde kleurschema's zonder logo's.
+* **Merken:** de namen van treintypes (Azuma, Pendolino, Frecciarossa, AVE, X2000, Pendolino ED250, Railjet, …) en van vervoerders (LNER, Avanti, GWR, Trenitalia, Renfe, SJ, PKP, ČD, MÁV) beschrijven het echte net. Het project is niet verbonden aan of goedgekeurd door deze vervoerders.
+* Er zijn **geen** audio-opnames, fototexturen of 3D-modellen van derden toegevoegd.

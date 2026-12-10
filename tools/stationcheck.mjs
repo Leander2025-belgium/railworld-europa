@@ -41,7 +41,7 @@ export function checkStation(routeId, stId) {
 }
 if (import.meta.url === 'file://' + process.argv[1]) {
   let args = process.argv.slice(2); const out = [];
-  if (args[0] === '--all') { const ids = fs.readdirSync('data/routes').filter(f => f.endsWith('.json') && !['index.json', 'connections.json', 'journeys.json'].includes(f)).map(f => f.slice(0, -5)); args = ids.flatMap(r => stationIds(r).map(s => r + ':' + s)); }
+  if (args[0] === '--all') { const ids = fs.readdirSync('data/routes').filter(f => f.endsWith('.json') && !['index.json', 'connections.json', 'journeys.json'].includes(f)).map(f => f.slice(0, -5)).filter((f, i) => { const m = /^(\d+)\/(\d+)$/.exec(process.env.SHARD || ''); return !m || i % +m[2] === +m[1]; }); /* SHARD=k/n: deel k van n */ args = ids.flatMap(r => stationIds(r).map(s => r + ':' + s)); }
   for (const a of args) { const [r, s] = a.split(':'); let res; try { res = checkStation(r, s); } catch (e) { res = { route: r, station: s, error: String(e.message || e).slice(0, 200) }; } delete res.nodes; out.push(res); console.error(JSON.stringify(res)); }
   console.log(JSON.stringify(out, null, 1));
 }
