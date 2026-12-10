@@ -1,0 +1,4 @@
+usage: overture_stations.py [-h] [--bbox BBOX] --out OUT [--borders BORDERS]
+                            [--release RELEASE] [--skip-stations]
+overture_stations.py: error: argument --bbox: expected one argument
+KLAAR

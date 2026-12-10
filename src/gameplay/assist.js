@@ -34,11 +34,15 @@ export function installAssist(game) {
   // 9.0: navigatie naar een gekozen doel: elk perron, winkel/kiosk, ticketautomaat of uitgang (stationsplein)
   game.navTargets = () => { const s = P.space; if (s?.kind !== 'station') return []; const sv = s.sv, out = [];
     sv.st.platforms.forEach((pl, i) => out.push({ id: 'pl:' + i, kind: 'platform', label: `Perron ${i + 1}`, pl }));
+    // 9.0: navigatie naar een specifieke trein: de eerstvolgende vertrekken (ook treinen die nog niet getekend worden)
+    const hm = (t) => { const m = Math.floor(((t % 86400) + 86400) % 86400 / 60); return String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0'); };
+    const deps = []; for (const sim of game.traffic?.trains || []) { const tr = sim.assign?.[sv.st.id]; if (!tr?.platform) continue; const stop = sim.run?.stops?.find(x => x.station === sv.st.id); const tt = stop?.dep ?? stop?.arr; if (tt == null || tt < game.time - 60 || tt > game.time + 3 * 3600) continue; deps.push({ tt, pl: tr.platform, sim }); }
+    deps.sort((x, y) => x.tt - y.tt).slice(0, 5).forEach((d, k) => { const n = sv.st.platforms.indexOf(d.pl) + 1; out.push({ id: 'tr:' + k, kind: 'train', label: `🚆 ${d.sim.run?.line || d.sim.id} → ${d.sim.run?.dest || '?'} ${hm(d.tt)} · perron ${n}`, pl: d.pl, train: d.sim }); });
     const seen = new Set(); for (const it of sv.inter || []) { if (it.kind !== 'shop' && it.kind !== 'ticket') continue; const key = it.kind + (it.name || '') + Math.round(it.x / 20); if (seen.has(key)) continue; seen.add(key);
       out.push({ id: 'it:' + out.length, kind: it.kind, label: it.kind === 'ticket' ? 'Ticketautomaat' : `Winkel: ${it.name || 'kiosk'}`, pt: it.door ? { x: it.door.x, y: it.y, z: it.door.z } : it }); }
     const ex = sv.nodes?.plaza || sv.nodes?.plazaFront || sv.nodes?.entrance; if (ex) out.push({ id: 'exit', kind: 'exit', label: 'Uitgang / stationsplein', pt: ex });
     return out; };
-  game.navTo = (id) => { const T = game.navTargets().find(t => t.id === id); if (!T) return null; if (T.kind === 'platform') return game.navToPlatform(T.pl);
+  game.navTo = (id) => { const T = game.navTargets().find(t => t.id === id); if (!T) return null; if (T.kind === 'platform') return game.navToPlatform(T.pl); if (T.kind === 'train') { const N = game.navToPlatform(T.pl); if (N) N.label = T.label.replace(/^🚆 /, ''); return N; }
     const sv = P.space.sv, q = T.pt, R = T.kind === 'exit' ? 4 : 2.6, near = (n) => Math.hypot(n.x - q.x, n.z - q.z) < R && Math.abs(n.y - q.y) < 0.7;
     const path = pathTo(sv, { ...P.p }, near); if (!path) { game.nav = null; navMarkers(); toast('Geen looproute gevonden naar ' + T.label, 'bad'); return null; }
     game.nav = { sv, path, i: 1, label: T.label, done: (p) => Math.hypot(p.x - q.x, p.z - q.z) < R + 0.8 && Math.abs(p.y - q.y) < 0.8 }; navMarkers(); return game.nav; };

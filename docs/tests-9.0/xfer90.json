@@ -1,0 +1,26 @@
+{
+ "first": {
+  "route": "reis:oostende-frankfurt",
+  "st": "Frankfurt (Main) Hbf",
+  "km": 525
+ },
+ "options": [
+  "→ Köln Hbf Köln – Siegburg/Bonn – Montabaur – Frankfurt Flughafen – Frankfurt (Main) Hbf",
+  "→ Fulda Frankfurt (Main) Hbf – Hanau – Fulda",
+  "→ Nürnberg Hauptbahnhof Frankfurt (Main) Hbf – Aschaffenburg – Würzburg – Nürnberg Hbf",
+  "→ München Hauptbahnhof Frankfurt – Würzburg – Nürnberg – München",
+  "→ Hannover Hauptbahnhof Frankfurt – Fulda – Kassel – Hannover"
+ ],
+ "second": {
+  "route": "reis:frankfurt-muenchen",
+  "st": "Frankfurt (Main) Hauptbahnhof",
+  "to": "München Hauptbahnhof",
+  "km": 408,
+  "chain": [
+   "reis:oostende-frankfurt",
+   "reis:frankfurt-muenchen"
+  ]
+ },
+ "errors": [],
+ "pass": true
+}

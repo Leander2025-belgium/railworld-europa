@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-08",
+ "generated": "2026-12-10",
  "note": "Overstapstations tussen speelbare routes (automatisch uit de routebestanden).",
  "stations": {
   "uic:8001071": [
@@ -38,6 +38,122 @@
     ],
     "first": "Hamburg Hauptbahnhof",
     "last": "Berlin Hauptbahnhof"
+   },
+   {
+    "route": "hamburg-bremen",
+    "routeName": "Hamburg Hbf – Bremen Hbf",
+    "station": "hamburg-hauptbahnhof",
+    "name": "Hamburg Hauptbahnhof",
+    "pos": "start",
+    "dirs": [
+     1
+    ],
+    "first": "Hamburg Hauptbahnhof",
+    "last": "Bremen Hauptbahnhof"
+   }
+  ],
+  "uic:8001134": [
+   {
+    "route": "hamburg-hannover",
+    "routeName": "Hamburg – Lüneburg – Uelzen – Celle – Hannover",
+    "station": "hamburg-harburg",
+    "name": "Hamburg-Harburg",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Hamburg Hbf",
+    "last": "Hannover Hbf"
+   },
+   {
+    "route": "hamburg-bremen",
+    "routeName": "Hamburg Hbf – Bremen Hbf",
+    "station": "hamburg-harburg",
+    "name": "Hamburg-Harburg",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Hamburg Hauptbahnhof",
+    "last": "Bremen Hauptbahnhof"
+   }
+  ],
+  "uic:8000152": [
+   {
+    "route": "hamburg-hannover",
+    "routeName": "Hamburg – Lüneburg – Uelzen – Celle – Hannover",
+    "station": "hannover-hbf",
+    "name": "Hannover Hbf",
+    "pos": "end",
+    "dirs": [
+     -1
+    ],
+    "first": "Hamburg Hbf",
+    "last": "Hannover Hbf"
+   },
+   {
+    "route": "fulda-hannover",
+    "routeName": "Fulda – Kassel-Wilhelmshöhe – Göttingen – Hannover Hbf",
+    "station": "hannover-hauptbahnhof",
+    "name": "Hannover Hauptbahnhof",
+    "pos": "end",
+    "dirs": [
+     -1
+    ],
+    "first": "Fulda",
+    "last": "Hannover Hauptbahnhof"
+   },
+   {
+    "route": "berlin-hannover",
+    "routeName": "Berlin Hbf – Stendal – Wolfsburg – Hannover Hbf",
+    "station": "hannover-hauptbahnhof",
+    "name": "Hannover Hauptbahnhof",
+    "pos": "end",
+    "dirs": [
+     -1
+    ],
+    "first": "Berlin Hauptbahnhof",
+    "last": "Hannover Hauptbahnhof"
+   },
+   {
+    "route": "hannover-osnabrueck",
+    "routeName": "Hannover Hbf – Osnabrück Hbf",
+    "station": "hannover-hauptbahnhof",
+    "name": "Hannover Hauptbahnhof",
+    "pos": "start",
+    "dirs": [
+     1
+    ],
+    "first": "Hannover Hauptbahnhof",
+    "last": "Osnabrück Hauptbahnhof"
+   }
+  ],
+  "uic:8891702": [
+   {
+    "route": "oostende-brussel",
+    "routeName": "Oostende – Brugge – Gent – Brussel",
+    "station": "oostende",
+    "name": "Oostende",
+    "pos": "start",
+    "dirs": [
+     1
+    ],
+    "first": "Oostende",
+    "last": "Brussel-Zuid"
+   },
+   {
+    "route": "oostende-kortrijk",
+    "routeName": "Oostende – Brugge – Torhout – Lichtervelde – Roeselare – Kortrijk",
+    "station": "oostende",
+    "name": "Oostende",
+    "pos": "start",
+    "dirs": [
+     1
+    ],
+    "first": "Oostende",
+    "last": "Kortrijk"
    }
   ],
   "uic:8891009": [
@@ -77,6 +193,31 @@
     ],
     "first": "Brugge",
     "last": "Blankenberge"
+   },
+   {
+    "route": "oostende-kortrijk",
+    "routeName": "Oostende – Brugge – Torhout – Lichtervelde – Roeselare – Kortrijk",
+    "station": "brugge",
+    "name": "Brugge",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Oostende",
+    "last": "Kortrijk"
+   },
+   {
+    "route": "brugge-zeebrugge",
+    "routeName": "Brugge – Zeebrugge-Dorp – Zeebrugge-Strand",
+    "station": "brugge",
+    "name": "Brugge",
+    "pos": "start",
+    "dirs": [
+     1
+    ],
+    "first": "Brugge",
+    "last": "Zeebrugge-Strand"
    }
   ],
   "uic:8892007": [
@@ -104,6 +245,30 @@
     ],
     "first": "Gent-Sint-Pieters",
     "last": "Lille-Flandres"
+   },
+   {
+    "route": "antwerpen-gent",
+    "routeName": "Antwerpen-Centraal – Sint-Niklaas – Lokeren – Gent-Dampoort – Gent-Sint-Pieters",
+    "station": "gent-sint-pieters",
+    "name": "Gent-Sint-Pieters",
+    "pos": "end",
+    "dirs": [
+     -1
+    ],
+    "first": "Antwerpen-Centraal",
+    "last": "Gent-Sint-Pieters"
+   },
+   {
+    "route": "gent-dendermonde-mechelen",
+    "routeName": "Gent-Sint-Pieters – Dendermonde – Mechelen",
+    "station": "gent-sint-pieters",
+    "name": "Gent-Sint-Pieters",
+    "pos": "start",
+    "dirs": [
+     1
+    ],
+    "first": "Gent-Sint-Pieters",
+    "last": "Mechelen"
    }
   ],
   "uic:8814001": [
@@ -142,6 +307,30 @@
     ],
     "first": "Brussel-Zuid",
     "last": "Antwerpen-Centraal"
+   },
+   {
+    "route": "brussel-charleroi",
+    "routeName": "Brussel-Zuid – Nijvel – Charleroi-Centraal",
+    "station": "brussel-zuid",
+    "name": "Brussel-Zuid",
+    "pos": "start",
+    "dirs": [
+     1
+    ],
+    "first": "Brussel-Zuid",
+    "last": "Charleroi-Central"
+   },
+   {
+    "route": "brussel-lille",
+    "routeName": "Brussel-Zuid – LGV 1 – Lille-Europe",
+    "station": "brussel-zuid",
+    "name": "Brussel-Zuid",
+    "pos": "start",
+    "dirs": [
+     1
+    ],
+    "first": "Brussel-Zuid",
+    "last": "Lille-Europe"
    }
   ],
   "uic:8813003": [
@@ -226,6 +415,33 @@
     ],
     "first": "Brussel-Zuid",
     "last": "Antwerpen-Centraal"
+   }
+  ],
+  "uic:8833001": [
+   {
+    "route": "brussel-koeln",
+    "routeName": "Brussel – Leuven – Luik – Aken – Keulen",
+    "station": "leuven",
+    "name": "Leuven",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Brussel-Zuid",
+    "last": "Köln Hauptbahnhof"
+   },
+   {
+    "route": "hasselt-leuven",
+    "routeName": "Hasselt – Diest – Aarschot – Leuven",
+    "station": "leuven",
+    "name": "Leuven",
+    "pos": "end",
+    "dirs": [
+     -1
+    ],
+    "first": "Hasselt",
+    "last": "Leuven"
    }
   ],
   "uic:8841004": [
@@ -331,6 +547,18 @@
     ],
     "first": "Köln Hauptbahnhof",
     "last": "Mainz Hauptbahnhof"
+   },
+   {
+    "route": "koeln-dortmund",
+    "routeName": "Köln Hbf – Düsseldorf – Duisburg – Essen – Bochum – Dortmund",
+    "station": "koln-hauptbahnhof",
+    "name": "Köln Hauptbahnhof",
+    "pos": "start",
+    "dirs": [
+     1
+    ],
+    "first": "Köln Hauptbahnhof",
+    "last": "Dortmund Hbf"
    }
   ],
   "uic:8821006": [
@@ -356,6 +584,30 @@
      -1
     ],
     "first": "Brussel-Zuid",
+    "last": "Antwerpen-Centraal"
+   },
+   {
+    "route": "antwerpen-gent",
+    "routeName": "Antwerpen-Centraal – Sint-Niklaas – Lokeren – Gent-Dampoort – Gent-Sint-Pieters",
+    "station": "antwerpen-centraal",
+    "name": "Antwerpen-Centraal",
+    "pos": "start",
+    "dirs": [
+     1
+    ],
+    "first": "Antwerpen-Centraal",
+    "last": "Gent-Sint-Pieters"
+   },
+   {
+    "route": "hasselt-antwerpen",
+    "routeName": "Hasselt – Mol – Herentals – Lier – Antwerpen-Centraal",
+    "station": "antwerpen-centraal",
+    "name": "Antwerpen-Centraal",
+    "pos": "end",
+    "dirs": [
+     -1
+    ],
+    "first": "Hasselt",
     "last": "Antwerpen-Centraal"
    }
   ],
@@ -619,6 +871,165 @@
     "last": "Campocologno"
    }
   ],
+  "uic:8722326": [
+   {
+    "route": "paris-lille",
+    "routeName": "Paris Nord – LGV Nord – TGV Haute-Picardie – Lille-Europe",
+    "station": "lille-europe",
+    "name": "Lille-Europe",
+    "pos": "end",
+    "dirs": [
+     -1
+    ],
+    "first": "Paris Nord",
+    "last": "Lille-Europe"
+   },
+   {
+    "route": "brussel-lille",
+    "routeName": "Brussel-Zuid – LGV 1 – Lille-Europe",
+    "station": "lille-europe",
+    "name": "Lille-Europe",
+    "pos": "end",
+    "dirs": [
+     -1
+    ],
+    "first": "Brussel-Zuid",
+    "last": "Lille-Europe"
+   }
+  ],
+  "uic:8011068": [
+   {
+    "route": "koeln-frankfurt",
+    "routeName": "Köln – Siegburg/Bonn – Montabaur – Frankfurt Flughafen – Frankfurt (Main) Hbf",
+    "station": "frankfurt-main-hbf",
+    "name": "Frankfurt (Main) Hbf",
+    "pos": "end",
+    "dirs": [
+     -1
+    ],
+    "first": "Köln Hbf",
+    "last": "Frankfurt (Main) Hbf"
+   },
+   {
+    "route": "frankfurt-fulda",
+    "routeName": "Frankfurt (Main) Hbf – Hanau – Fulda",
+    "station": "frankfurt-main-hauptbahnhof",
+    "name": "Frankfurt (Main) Hauptbahnhof",
+    "pos": "start",
+    "dirs": [
+     1
+    ],
+    "first": "Frankfurt (Main) Hauptbahnhof",
+    "last": "Fulda"
+   },
+   {
+    "route": "frankfurt-nuernberg",
+    "routeName": "Frankfurt (Main) Hbf – Aschaffenburg – Würzburg – Nürnberg Hbf",
+    "station": "frankfurt-main-hauptbahnhof",
+    "name": "Frankfurt (Main) Hauptbahnhof",
+    "pos": "start",
+    "dirs": [
+     1
+    ],
+    "first": "Frankfurt (Main) Hauptbahnhof",
+    "last": "Nürnberg Hauptbahnhof"
+   }
+  ],
+  "uic:8822004": [
+   {
+    "route": "brussel-antwerpen",
+    "routeName": "Brussel-Zuid – Brussel-Centraal – Brussel-Noord – Mechelen – Antwerpen-Centraal",
+    "station": "mechelen",
+    "name": "Mechelen",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Brussel-Zuid",
+    "last": "Antwerpen-Centraal"
+   },
+   {
+    "route": "gent-dendermonde-mechelen",
+    "routeName": "Gent-Sint-Pieters – Dendermonde – Mechelen",
+    "station": "mechelen",
+    "name": "Mechelen",
+    "pos": "end",
+    "dirs": [
+     -1
+    ],
+    "first": "Gent-Sint-Pieters",
+    "last": "Mechelen"
+   }
+  ],
+  "uic:8821121": [
+   {
+    "route": "brussel-antwerpen",
+    "routeName": "Brussel-Zuid – Brussel-Centraal – Brussel-Noord – Mechelen – Antwerpen-Centraal",
+    "station": "antwerpen-berchem",
+    "name": "Antwerpen-Berchem",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Brussel-Zuid",
+    "last": "Antwerpen-Centraal"
+   },
+   {
+    "route": "antwerpen-gent",
+    "routeName": "Antwerpen-Centraal – Sint-Niklaas – Lokeren – Gent-Dampoort – Gent-Sint-Pieters",
+    "station": "antwerpen-berchem",
+    "name": "Antwerpen-Berchem",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Antwerpen-Centraal",
+    "last": "Gent-Sint-Pieters"
+   },
+   {
+    "route": "hasselt-antwerpen",
+    "routeName": "Hasselt – Mol – Herentals – Lier – Antwerpen-Centraal",
+    "station": "antwerpen-berchem",
+    "name": "Antwerpen-Berchem",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Hasselt",
+    "last": "Antwerpen-Centraal"
+   }
+  ],
+  "uic:8896008": [
+   {
+    "route": "gent-kortrijk-lille",
+    "routeName": "Gent-Sint-Pieters – Kortrijk – Moeskroen – Lille-Flandres",
+    "station": "kortrijk",
+    "name": "Kortrijk",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Gent-Sint-Pieters",
+    "last": "Lille-Flandres"
+   },
+   {
+    "route": "oostende-kortrijk",
+    "routeName": "Oostende – Brugge – Torhout – Lichtervelde – Roeselare – Kortrijk",
+    "station": "kortrijk",
+    "name": "Kortrijk",
+    "pos": "end",
+    "dirs": [
+     -1
+    ],
+    "first": "Oostende",
+    "last": "Kortrijk"
+   }
+  ],
   "uic:8891033": [
    {
     "route": "brugge-knokke",
@@ -645,6 +1056,47 @@
     ],
     "first": "Brugge",
     "last": "Blankenberge"
+   },
+   {
+    "route": "brugge-zeebrugge",
+    "routeName": "Brugge – Zeebrugge-Dorp – Zeebrugge-Strand",
+    "station": "brugge-sint-pieters",
+    "name": "Brugge-Sint-Pieters",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Brugge",
+    "last": "Zeebrugge-Strand"
+   }
+  ],
+  "uic:8001427": [
+   {
+    "route": "hamburg-odense",
+    "routeName": "Hamburg – Neumünster – Rendsburg – Flensburg – Padborg – Odense",
+    "station": "flensburg",
+    "name": "Flensburg",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Hamburg Hbf",
+    "last": "Odense"
+   },
+   {
+    "route": "frankfurt-nuernberg",
+    "routeName": "Frankfurt (Main) Hbf – Aschaffenburg – Würzburg – Nürnberg Hbf",
+    "station": "dettingen-main",
+    "name": "Dettingen (Main)",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Frankfurt (Main) Hauptbahnhof",
+    "last": "Nürnberg Hauptbahnhof"
    }
   ],
   "uic:8863008": [
@@ -701,6 +1153,174 @@
     "last": "Arnhem Centraal"
    }
   ],
+  "uic:8020347": [
+   {
+    "route": "munchen-garmisch",
+    "routeName": "München Hbf – Weilheim – Murnau – Garmisch-Partenkirchen",
+    "station": "munchen-hbf",
+    "name": "München Hbf",
+    "pos": "start",
+    "dirs": [
+     1
+    ],
+    "first": "München Hbf",
+    "last": "Garmisch-Partenkirchen"
+   },
+   {
+    "route": "nuernberg-muenchen",
+    "routeName": "Nürnberg Hbf – Ingolstadt – München Hbf",
+    "station": "munchen-hauptbahnhof",
+    "name": "München Hauptbahnhof",
+    "pos": "end",
+    "dirs": [
+     -1
+    ],
+    "first": "Nürnberg Hauptbahnhof",
+    "last": "München Hauptbahnhof"
+   },
+   {
+    "route": "muenchen-salzburg",
+    "routeName": "München Hbf – Rosenheim – Salzburg Hbf",
+    "station": "munchen-hauptbahnhof",
+    "name": "München Hauptbahnhof",
+    "pos": "start",
+    "dirs": [
+     1
+    ],
+    "first": "München Hauptbahnhof",
+    "last": "Salzburg Hauptbahnhof"
+   },
+   {
+    "route": "ulm-muenchen",
+    "routeName": "Ulm Hbf – Augsburg Hbf – München Hbf",
+    "station": "munchen-hauptbahnhof",
+    "name": "München Hauptbahnhof",
+    "pos": "end",
+    "dirs": [
+     -1
+    ],
+    "first": "Ulm Hauptbahnhof",
+    "last": "München Hauptbahnhof"
+   }
+  ],
+  "uic:8004158": [
+   {
+    "route": "munchen-garmisch",
+    "routeName": "München Hbf – Weilheim – Murnau – Garmisch-Partenkirchen",
+    "station": "munchen-pasing",
+    "name": "München-Pasing",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "München Hbf",
+    "last": "Garmisch-Partenkirchen"
+   },
+   {
+    "route": "ulm-muenchen",
+    "routeName": "Ulm Hbf – Augsburg Hbf – München Hbf",
+    "station": "munchen-pasing",
+    "name": "München-Pasing",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Ulm Hauptbahnhof",
+    "last": "München Hauptbahnhof"
+   }
+  ],
+  "uic:8014008": [
+   {
+    "route": "frankfurt-mannheim",
+    "routeName": "Frankfurt-Louisa – Darmstadt – Bensheim – Weinheim – Mannheim Hbf",
+    "station": "mannheim-hbf",
+    "name": "Mannheim Hbf",
+    "pos": "end",
+    "dirs": [
+     -1
+    ],
+    "first": "Frankfurt-Louisa",
+    "last": "Mannheim Hbf"
+   },
+   {
+    "route": "mannheim-stuttgart",
+    "routeName": "Mannheim Hbf – Stuttgart Hbf",
+    "station": "mannheim-hauptbahnhof",
+    "name": "Mannheim Hauptbahnhof",
+    "pos": "start",
+    "dirs": [
+     1
+    ],
+    "first": "Mannheim Hauptbahnhof",
+    "last": "Stuttgart Hauptbahnhof"
+   },
+   {
+    "route": "saarbruecken-mannheim",
+    "routeName": "Saarbrücken Hbf – Kaiserslautern – Mannheim Hbf",
+    "station": "mannheim-hauptbahnhof",
+    "name": "Mannheim Hauptbahnhof",
+    "pos": "end",
+    "dirs": [
+     -1
+    ],
+    "first": "Saarbrücken Hauptbahnhof",
+    "last": "Mannheim Hauptbahnhof"
+   }
+  ],
+  "uic:8029034": [
+   {
+    "route": "stuttgart-ulm",
+    "routeName": "Filstalbahn / Geislinger Steige: Stuttgart – Plochingen – Göppingen – Geislingen – Ulm",
+    "station": "stuttgart-hauptbahnhof",
+    "name": "Stuttgart Hauptbahnhof",
+    "pos": "start",
+    "dirs": [
+     1
+    ],
+    "first": "Stuttgart Hauptbahnhof",
+    "last": "Ulm Hauptbahnhof"
+   },
+   {
+    "route": "mannheim-stuttgart",
+    "routeName": "Mannheim Hbf – Stuttgart Hbf",
+    "station": "stuttgart-hauptbahnhof",
+    "name": "Stuttgart Hauptbahnhof",
+    "pos": "end",
+    "dirs": [
+     -1
+    ],
+    "first": "Mannheim Hauptbahnhof",
+    "last": "Stuttgart Hauptbahnhof"
+   }
+  ],
+  "uic:8029103": [
+   {
+    "route": "stuttgart-ulm",
+    "routeName": "Filstalbahn / Geislinger Steige: Stuttgart – Plochingen – Göppingen – Geislingen – Ulm",
+    "station": "ulm-hauptbahnhof",
+    "name": "Ulm Hauptbahnhof",
+    "pos": "end",
+    "dirs": [
+     -1
+    ],
+    "first": "Stuttgart Hauptbahnhof",
+    "last": "Ulm Hauptbahnhof"
+   },
+   {
+    "route": "ulm-muenchen",
+    "routeName": "Ulm Hbf – Augsburg Hbf – München Hbf",
+    "station": "ulm-hauptbahnhof",
+    "name": "Ulm Hauptbahnhof",
+    "pos": "start",
+    "dirs": [
+     1
+    ],
+    "first": "Ulm Hauptbahnhof",
+    "last": "München Hauptbahnhof"
+   }
+  ],
   "uic:8019021": [
    {
     "route": "koeln-mainz",
@@ -726,6 +1346,207 @@
     ],
     "first": "Koblenz Hbf",
     "last": "Trier Hbf"
+   }
+  ],
+  "uic:8014309": [
+   {
+    "route": "schwarzwald",
+    "routeName": "Schwarzwaldbahn: Offenburg – Hausach – Triberg – St. Georgen – Villingen – Singen – Konstanz",
+    "station": "offenburg",
+    "name": "Offenburg",
+    "pos": "start",
+    "dirs": [
+     1
+    ],
+    "first": "Offenburg",
+    "last": "Konstanz"
+   },
+   {
+    "route": "karlsruhe-basel",
+    "routeName": "Karlsruhe Hbf – Offenburg – Freiburg (Breisgau) – Basel Bad Bf",
+    "station": "offenburg",
+    "name": "Offenburg",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Karlsruhe Hauptbahnhof",
+    "last": "Basel Badischer Bahnhof"
+   }
+  ],
+  "uic:8400621": [
+   {
+    "route": "amsterdam-arnhem",
+    "routeName": "Rhijnspoorweg: Amsterdam Centraal – Utrecht Centraal – Ede-Wageningen – Arnhem Centraal",
+    "station": "utrecht-centraal",
+    "name": "Utrecht Centraal",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Amsterdam Centraal",
+    "last": "Arnhem Centraal"
+   },
+   {
+    "route": "utrecht-eindhoven",
+    "routeName": "Utrecht Centraal – 's-Hertogenbosch – Eindhoven Centraal",
+    "station": "utrecht-centraal",
+    "name": "Utrecht Centraal",
+    "pos": "start",
+    "dirs": [
+     1
+    ],
+    "first": "Utrecht Centraal",
+    "last": "Eindhoven Centraal"
+   }
+  ],
+  "uic:8872009": [
+   {
+    "route": "namur-mons",
+    "routeName": "Sambre-Maas-as: Liège-Guillemins – Huy – Namur – Charleroi – Mons",
+    "station": "charleroi-central",
+    "name": "Charleroi-Central",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Liège-Guillemins",
+    "last": "Mons"
+   },
+   {
+    "route": "brussel-charleroi",
+    "routeName": "Brussel-Zuid – Nijvel – Charleroi-Centraal",
+    "station": "charleroi-central",
+    "name": "Charleroi-Central",
+    "pos": "end",
+    "dirs": [
+     -1
+    ],
+    "first": "Brussel-Zuid",
+    "last": "Charleroi-Central"
+   }
+  ],
+  "uic:8871100": [
+   {
+    "route": "namur-mons",
+    "routeName": "Sambre-Maas-as: Liège-Guillemins – Huy – Namur – Charleroi – Mons",
+    "station": "marchienne-au-pont",
+    "name": "Marchienne-au-Pont",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Liège-Guillemins",
+    "last": "Mons"
+   },
+   {
+    "route": "brussel-charleroi",
+    "routeName": "Brussel-Zuid – Nijvel – Charleroi-Centraal",
+    "station": "marchienne-au-pont",
+    "name": "Marchienne-au-Pont",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Brussel-Zuid",
+    "last": "Charleroi-Central"
+   }
+  ],
+  "uic:8003025": [
+   {
+    "route": "hamburg-berlin",
+    "routeName": "Hamburg – Ludwigslust – Wittenberge – Berlin-Spandau – Berlin Hbf",
+    "station": "berlin-spandau",
+    "name": "Berlin-Spandau",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Hamburg Hauptbahnhof",
+    "last": "Berlin Hauptbahnhof"
+   },
+   {
+    "route": "berlin-hannover",
+    "routeName": "Berlin Hbf – Stendal – Wolfsburg – Hannover Hbf",
+    "station": "berlin-spandau",
+    "name": "Berlin-Spandau",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Berlin Hauptbahnhof",
+    "last": "Hannover Hauptbahnhof"
+   }
+  ],
+  "uic:8065969": [
+   {
+    "route": "hamburg-berlin",
+    "routeName": "Hamburg – Ludwigslust – Wittenberge – Berlin-Spandau – Berlin Hbf",
+    "station": "berlin-hauptbahnhof",
+    "name": "Berlin Hauptbahnhof",
+    "pos": "end",
+    "dirs": [
+     -1
+    ],
+    "first": "Hamburg Hauptbahnhof",
+    "last": "Berlin Hauptbahnhof"
+   },
+   {
+    "route": "berlin-leipzig",
+    "routeName": "Berlin Hbf – Lutherstadt Wittenberg – Leipzig Hbf",
+    "station": "berlin-hauptbahnhof",
+    "name": "Berlin Hauptbahnhof",
+    "pos": "start",
+    "dirs": [
+     1
+    ],
+    "first": "Berlin Hauptbahnhof",
+    "last": "Leipzig Hauptbahnhof"
+   },
+   {
+    "route": "berlin-hannover",
+    "routeName": "Berlin Hbf – Stendal – Wolfsburg – Hannover Hbf",
+    "station": "berlin-hauptbahnhof",
+    "name": "Berlin Hauptbahnhof",
+    "pos": "start",
+    "dirs": [
+     1
+    ],
+    "first": "Berlin Hauptbahnhof",
+    "last": "Hannover Hauptbahnhof"
+   }
+  ],
+  "uic:8503000": [
+   {
+    "route": "zuerich-chur",
+    "routeName": "Zürich HB – Thalwil – Ziegelbrücke – Sargans – Landquart – Chur",
+    "station": "zurich-hb",
+    "name": "Zürich HB",
+    "pos": "start",
+    "dirs": [
+     1
+    ],
+    "first": "Zürich HB",
+    "last": "Chur"
+   },
+   {
+    "route": "basel-zuerich",
+    "routeName": "Basel SBB – Zürich HB",
+    "station": "zurich-hauptbahnhof",
+    "name": "Zürich Hauptbahnhof",
+    "pos": "end",
+    "dirs": [
+     -1
+    ],
+    "first": "Basel SBB",
+    "last": "Zürich Hauptbahnhof"
    }
   ],
   "uic:8600087": [
@@ -754,6 +1575,60 @@
     "last": "Aalborg"
    }
   ],
+  "uic:8500010": [
+   {
+    "route": "basel-bern",
+    "routeName": "Basel SBB – Liestal – Olten – Langenthal – Burgdorf – Bern",
+    "station": "basel-sbb",
+    "name": "Basel SBB",
+    "pos": "start",
+    "dirs": [
+     1
+    ],
+    "first": "Basel SBB",
+    "last": "Bern"
+   },
+   {
+    "route": "basel-zuerich",
+    "routeName": "Basel SBB – Zürich HB",
+    "station": "basel-sbb",
+    "name": "Basel SBB",
+    "pos": "start",
+    "dirs": [
+     1
+    ],
+    "first": "Basel SBB",
+    "last": "Zürich Hauptbahnhof"
+   }
+  ],
+  "uic:8500020": [
+   {
+    "route": "basel-bern",
+    "routeName": "Basel SBB – Liestal – Olten – Langenthal – Burgdorf – Bern",
+    "station": "muttenz",
+    "name": "Muttenz",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Basel SBB",
+    "last": "Bern"
+   },
+   {
+    "route": "basel-zuerich",
+    "routeName": "Basel SBB – Zürich HB",
+    "station": "muttenz",
+    "name": "Muttenz",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Basel SBB",
+    "last": "Zürich Hauptbahnhof"
+   }
+  ],
   "uic:8507000": [
    {
     "route": "basel-bern",
@@ -778,6 +1653,302 @@
     ],
     "first": "Bern",
     "last": "Interlaken Ost"
+   }
+  ],
+  "uic:8831005": [
+   {
+    "route": "hasselt-antwerpen",
+    "routeName": "Hasselt – Mol – Herentals – Lier – Antwerpen-Centraal",
+    "station": "hasselt",
+    "name": "Hasselt",
+    "pos": "start",
+    "dirs": [
+     1
+    ],
+    "first": "Hasselt",
+    "last": "Antwerpen-Centraal"
+   },
+   {
+    "route": "hasselt-leuven",
+    "routeName": "Hasselt – Diest – Aarschot – Leuven",
+    "station": "hasselt",
+    "name": "Hasselt",
+    "pos": "start",
+    "dirs": [
+     1
+    ],
+    "first": "Hasselt",
+    "last": "Leuven"
+   }
+  ],
+  "uic:8002050": [
+   {
+    "route": "frankfurt-fulda",
+    "routeName": "Frankfurt (Main) Hbf – Hanau – Fulda",
+    "station": "frankfurt-niederrad",
+    "name": "Frankfurt-Niederrad",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Frankfurt (Main) Hauptbahnhof",
+    "last": "Fulda"
+   },
+   {
+    "route": "frankfurt-nuernberg",
+    "routeName": "Frankfurt (Main) Hbf – Aschaffenburg – Würzburg – Nürnberg Hbf",
+    "station": "frankfurt-niederrad",
+    "name": "Frankfurt-Niederrad",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Frankfurt (Main) Hauptbahnhof",
+    "last": "Nürnberg Hauptbahnhof"
+   }
+  ],
+  "uic:8011065": [
+   {
+    "route": "frankfurt-fulda",
+    "routeName": "Frankfurt (Main) Hbf – Hanau – Fulda",
+    "station": "frankfurt-main-sud",
+    "name": "Frankfurt (Main) Süd",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Frankfurt (Main) Hauptbahnhof",
+    "last": "Fulda"
+   },
+   {
+    "route": "frankfurt-nuernberg",
+    "routeName": "Frankfurt (Main) Hbf – Aschaffenburg – Würzburg – Nürnberg Hbf",
+    "station": "frankfurt-main-sud",
+    "name": "Frankfurt (Main) Süd",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Frankfurt (Main) Hauptbahnhof",
+    "last": "Nürnberg Hauptbahnhof"
+   }
+  ],
+  "uic:8002048": [
+   {
+    "route": "frankfurt-fulda",
+    "routeName": "Frankfurt (Main) Hbf – Hanau – Fulda",
+    "station": "frankfurt-mainkur",
+    "name": "Frankfurt-Mainkur",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Frankfurt (Main) Hauptbahnhof",
+    "last": "Fulda"
+   },
+   {
+    "route": "frankfurt-nuernberg",
+    "routeName": "Frankfurt (Main) Hbf – Aschaffenburg – Würzburg – Nürnberg Hbf",
+    "station": "frankfurt-mainkur",
+    "name": "Frankfurt-Mainkur",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Frankfurt (Main) Hauptbahnhof",
+    "last": "Nürnberg Hauptbahnhof"
+   }
+  ],
+  "uic:8002877": [
+   {
+    "route": "frankfurt-fulda",
+    "routeName": "Frankfurt (Main) Hbf – Hanau – Fulda",
+    "station": "maintal-ost",
+    "name": "Maintal Ost",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Frankfurt (Main) Hauptbahnhof",
+    "last": "Fulda"
+   },
+   {
+    "route": "frankfurt-nuernberg",
+    "routeName": "Frankfurt (Main) Hbf – Aschaffenburg – Würzburg – Nürnberg Hbf",
+    "station": "maintal-ost",
+    "name": "Maintal Ost",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Frankfurt (Main) Hauptbahnhof",
+    "last": "Nürnberg Hauptbahnhof"
+   }
+  ],
+  "uic:8000150": [
+   {
+    "route": "frankfurt-fulda",
+    "routeName": "Frankfurt (Main) Hbf – Hanau – Fulda",
+    "station": "hanau-hbf",
+    "name": "Hanau Hbf",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Frankfurt (Main) Hauptbahnhof",
+    "last": "Fulda"
+   },
+   {
+    "route": "frankfurt-nuernberg",
+    "routeName": "Frankfurt (Main) Hbf – Aschaffenburg – Würzburg – Nürnberg Hbf",
+    "station": "hanau-hbf",
+    "name": "Hanau Hbf",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Frankfurt (Main) Hauptbahnhof",
+    "last": "Nürnberg Hauptbahnhof"
+   }
+  ],
+  "uic:8000115": [
+   {
+    "route": "frankfurt-fulda",
+    "routeName": "Frankfurt (Main) Hbf – Hanau – Fulda",
+    "station": "fulda",
+    "name": "Fulda",
+    "pos": "end",
+    "dirs": [
+     -1
+    ],
+    "first": "Frankfurt (Main) Hauptbahnhof",
+    "last": "Fulda"
+   },
+   {
+    "route": "fulda-hannover",
+    "routeName": "Fulda – Kassel-Wilhelmshöhe – Göttingen – Hannover Hbf",
+    "station": "fulda",
+    "name": "Fulda",
+    "pos": "start",
+    "dirs": [
+     1
+    ],
+    "first": "Fulda",
+    "last": "Hannover Hauptbahnhof"
+   }
+  ],
+  "uic:8000284": [
+   {
+    "route": "frankfurt-nuernberg",
+    "routeName": "Frankfurt (Main) Hbf – Aschaffenburg – Würzburg – Nürnberg Hbf",
+    "station": "nurnberg-hauptbahnhof",
+    "name": "Nürnberg Hauptbahnhof",
+    "pos": "end",
+    "dirs": [
+     -1
+    ],
+    "first": "Frankfurt (Main) Hauptbahnhof",
+    "last": "Nürnberg Hauptbahnhof"
+   },
+   {
+    "route": "nuernberg-muenchen",
+    "routeName": "Nürnberg Hbf – Ingolstadt – München Hbf",
+    "station": "nurnberg-hauptbahnhof",
+    "name": "Nürnberg Hauptbahnhof",
+    "pos": "start",
+    "dirs": [
+     1
+    ],
+    "first": "Nürnberg Hauptbahnhof",
+    "last": "München Hauptbahnhof"
+   }
+  ],
+  "uic:8101114": [
+   {
+    "route": "muenchen-salzburg",
+    "routeName": "München Hbf – Rosenheim – Salzburg Hbf",
+    "station": "salzburg-hauptbahnhof",
+    "name": "Salzburg Hauptbahnhof",
+    "pos": "end",
+    "dirs": [
+     -1
+    ],
+    "first": "München Hauptbahnhof",
+    "last": "Salzburg Hauptbahnhof"
+   },
+   {
+    "route": "salzburg-wien",
+    "routeName": "Salzburg Hbf – Linz Hbf – St. Pölten Hbf – Wien Hbf",
+    "station": "salzburg-hauptbahnhof",
+    "name": "Salzburg Hauptbahnhof",
+    "pos": "start",
+    "dirs": [
+     1
+    ],
+    "first": "Salzburg Hauptbahnhof",
+    "last": "Wien Hauptbahnhof"
+   }
+  ],
+  "uic:8023179": [
+   {
+    "route": "berlin-leipzig",
+    "routeName": "Berlin Hbf – Lutherstadt Wittenberg – Leipzig Hbf",
+    "station": "leipzig-hauptbahnhof",
+    "name": "Leipzig Hauptbahnhof",
+    "pos": "end",
+    "dirs": [
+     -1
+    ],
+    "first": "Berlin Hauptbahnhof",
+    "last": "Leipzig Hauptbahnhof"
+   },
+   {
+    "route": "leipzig-dresden",
+    "routeName": "Leipzig Hbf – Riesa – Dresden Hbf",
+    "station": "leipzig-hauptbahnhof",
+    "name": "Leipzig Hauptbahnhof",
+    "pos": "start",
+    "dirs": [
+     1
+    ],
+    "first": "Leipzig Hauptbahnhof",
+    "last": "Dresden Hbf"
+   }
+  ],
+  "uic:8000294": [
+   {
+    "route": "hannover-osnabrueck",
+    "routeName": "Hannover Hbf – Osnabrück Hbf",
+    "station": "osnabruck-hauptbahnhof",
+    "name": "Osnabrück Hauptbahnhof",
+    "pos": "end",
+    "dirs": [
+     -1
+    ],
+    "first": "Hannover Hauptbahnhof",
+    "last": "Osnabrück Hauptbahnhof"
+   },
+   {
+    "route": "osnabrueck-amersfoort",
+    "routeName": "Osnabrück Hbf – Bad Bentheim – Hengelo – Deventer – Amersfoort Centraal",
+    "station": "osnabruck-hauptbahnhof",
+    "name": "Osnabrück Hauptbahnhof",
+    "pos": "start",
+    "dirs": [
+     1
+    ],
+    "first": "Osnabrück Hauptbahnhof",
+    "last": "Amersfoort Centraal"
    }
   ]
  }

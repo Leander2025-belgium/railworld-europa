@@ -28,6 +28,15 @@ const PRESETS = [
   // beide lijnen vertrekken westwaarts), Luxemburg – Troisvierges – Luik (bestaande route komt Troisvierges van de verkeerde kant binnen),
   // Gouvy – Luik – Brussel (compatibiliteit wordt per volledig routebestand bepaald; brussel-koeln eist 15 kV, dus enkel een ICE zou passen).
   ['hamburg-kobenhavn', 'Hamburg – Flensburg – Odense – København', [['hamburg-odense', null, 'odense'], ['kobenhavn-odense', 'odense', null]]],
+  // 9.0: lange internationale reizen met de nieuwe routes (alleen opgenomen als alle controles slagen)
+  ['oostende-muenchen', 'Oostende – Brussel – Keulen – Frankfurt – Würzburg – Nürnberg – München', [['oostende-brussel', null, 'brussel-zuid'], ['brussel-koeln', 'brussel-zuid', 'koln-hauptbahnhof'], ['koeln-frankfurt', 'koln-hbf', 'frankfurt-main-hbf'], ['frankfurt-nuernberg', 'frankfurt-main-hauptbahnhof', 'nurnberg-hauptbahnhof'], ['nuernberg-muenchen', 'nurnberg-hauptbahnhof', null]]],
+  ['frankfurt-muenchen', 'Frankfurt – Würzburg – Nürnberg – München', [['frankfurt-nuernberg', null, 'nurnberg-hauptbahnhof'], ['nuernberg-muenchen', 'nurnberg-hauptbahnhof', null]]],
+  ['muenchen-wien', 'München – Salzburg – Linz – Wien', [['muenchen-salzburg', null, 'salzburg-hauptbahnhof'], ['salzburg-wien', 'salzburg-hauptbahnhof', null]]],
+  ['mannheim-wien', 'Mannheim – Stuttgart – Ulm – München – Salzburg – Wien', [['mannheim-stuttgart', null, 'stuttgart-hauptbahnhof'], ['stuttgart-ulm', 'stuttgart-hauptbahnhof', 'ulm-hauptbahnhof'], ['ulm-muenchen', 'ulm-hauptbahnhof', 'munchen-hauptbahnhof'], ['muenchen-salzburg', 'munchen-hauptbahnhof', 'salzburg-hauptbahnhof'], ['salzburg-wien', 'salzburg-hauptbahnhof', null]]],
+  ['frankfurt-hannover', 'Frankfurt – Fulda – Kassel – Hannover', [['frankfurt-fulda', null, 'fulda'], ['fulda-hannover', 'fulda', null]]],
+  ['berlin-dresden', 'Berlin – Leipzig – Dresden', [['berlin-leipzig', null, 'leipzig-hauptbahnhof'], ['leipzig-dresden', 'leipzig-hauptbahnhof', null]]],
+  ['berlin-amersfoort', 'Berlin – Hannover – Osnabrück – Amersfoort', [['berlin-hannover', null, 'hannover-hauptbahnhof'], ['hannover-osnabrueck', 'hannover-hauptbahnhof', 'osnabruck-hauptbahnhof'], ['osnabrueck-amersfoort', 'osnabruck-hauptbahnhof', null]]],
+  ['basel-chur', 'Basel – Zürich – Chur', [['basel-zuerich', null, 'zurich-hauptbahnhof'], ['zuerich-chur', 'zurich-hb', null]]],
 ];
 const out = [], rejected = [];
 for (const [id, name, segs] of PRESETS) {

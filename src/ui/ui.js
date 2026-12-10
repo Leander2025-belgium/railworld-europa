@@ -324,8 +324,12 @@ export class UI {
     const g = this.g; if (!g || g.mode === 'dispatcher') return []; if (!this.conn) { try { this.conn = await (await fetch('data/routes/connections.json')).json(); } catch (e) { this.conn = { stations: {} }; } }
     const tr = g.playerTrain || g.passengerTrain; if (!tr || Math.abs(tr.phys?.v || 0) > 0.3) return []; const rid = g.route?.data?.id;
     const st = g.infra.stations.find(x => Math.abs(x.s - tr.sFront) < x.platLen / 2 + 120) ; if (!st) return [];
-    const out = []; for (const list of Object.values(this.conn.stations)) { if (!list.some(e => e.route === rid && e.station === st.id)) continue;
+    // 9.0: ook vanuit en naar doorlopende reizen (reis:…): stations worden herkend op routestation-id of naam
+    if (!this.jrn) { try { this.jrn = (await (await fetch('data/routes/journeys.json')).json()).journeys || []; } catch (e) { this.jrn = []; } }
+    const nm = (x) => String(x || '').toLowerCase().replace(/hauptbahnhof/g, 'hbf').replace(/[^a-z0-9]/g, ''), here = nm(st.name);
+    const out = []; for (const list of Object.values(this.conn.stations)) { if (!list.some(e => (e.route === rid && e.station === st.id) || (rid?.startsWith('reis:') && nm(e.name) === here))) continue;
       for (const e of list) { if (e.route === rid) continue; for (const d of e.dirs) out.push({ route: e.route, routeName: e.routeName, station: e.station, name: e.name, dir: d, dest: d > 0 ? e.last : e.first }); } }
+    for (const j of this.jrn) { if (j.id === rid || nm(j.start?.[0]?.name) !== here) continue; out.push({ route: j.id, routeName: j.name, station: j.start[0].id, name: j.start[0].name, dir: 1, dest: j.to, journey: true }); }
     return out;
   }
   async transferMenu() {

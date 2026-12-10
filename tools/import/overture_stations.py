@@ -7,7 +7,8 @@ import argparse, json, re, sys, time, threading, struct
 from concurrent.futures import ThreadPoolExecutor
 import requests, fsspec, pyarrow.parquet as pq, pyarrow.compute as pc
 B = 'https://overturemaps-us-west-2.s3.us-west-2.amazonaws.com/'
-COUNTRIES = ['DE', 'BE', 'NL', 'LU', 'DK', 'FR', 'CH', 'AT']
+import os
+COUNTRIES = os.environ.get('RW_COUNTRIES', 'DE,BE,NL,LU,DK,FR,CH,AT').split(',')  # 9.0: configureerbaar (RW_COUNTRIES=GB,IT,...)
 
 def keys_for(rel, theme, typ):
     r = requests.get(B + f'?list-type=2&prefix=release/{rel}/theme={theme}/type={typ}/', timeout=30).text
