@@ -35,8 +35,12 @@ function carProf(t, code) {
   const T = carTemplate(code, { ...t, carLengths: CAT.carLengths }); return { src: 'proc', p: profile(T.parts.map(p => p.geo.attributes.position.array)) };
 }
 const rows = []; for (const t of CAT.trains) { const head = carProf(t, t.formation[0]); rows.push({ id: t.id, name: t.name, src: head.src, p: head.p }); }
-const groups = []; for (const r of rows) { const g = groups.find(g => same(g[0].p, r.p)); if (g) g.push(r); else groups.push([r]); }
+// 1) zelfde invoer = zelfde vorm: zelfde kopcode + identieke shape (of geen shape = standaardvorm van die code)
+const keyOf = (t) => { const hc = t.formation[0].replace(/R$/, ''); return t.shape ? hc + '|' + JSON.stringify({ n: t.shape.nose, h: t.shape.head }) : hc + '|default|' + (t.variant || '') + '|' + JSON.stringify(t.body || {}); }; // variant (S-Bahn-koppen) en body (meterspoor) veranderen de standaardvorm
+const KEY = Object.fromEntries(CAT.trains.map(t => [t.id, keyOf(t)]));
+// 2) daarna samenvoegen op geometrie (profiel binnen TOL)
+const groups = []; for (const r of rows) { const g = groups.find(g => g.some(x => KEY[x.id] === KEY[r.id]) || same(g[0].p, r.p)); if (g) g.push(r); else groups.push([r]); }
 const res = { trains: rows.length, tolerance: TOL, uniqueHeadShapes: groups.length, sharedHead: groups.filter(g => g.length > 1).map(g => g.map(r => r.id)), rows: rows.map(({ p, ...r }) => r) };
 if (process.argv.includes('--json')) console.log(JSON.stringify(res, null, 1));
 else { console.log(`treinen ${res.trains} · unieke kopvormen (geometrie, tolerantie ${TOL} m) ${res.uniqueHeadShapes}`); for (const g of res.sharedHead) console.log('  zelfde kopvorm:', g.join(' ')); }
-if (process.argv.includes('--near')) { const R = Object.fromEntries(rows.map(r => [r.id, r.p])); for (const [a, b] of [['ice3', 'fs_etr1000'], ['ice3', 'eurostar'], ['coradia', 'lner_azuma'], ['tgv_duplex', 'ouigo'], ['ice411', 'avanti_390']]) { const d = R[a].map((v, i) => Math.abs(v - R[b][i])); const top = d.map((v, i) => [v, i]).sort((x, y) => y[0] - x[0]).slice(0, 6).map(([v, i]) => (i < 18 ? "w" : i < 36 ? "yt" : "WH") + (i % 18) + ":" + R[a][i].toFixed(2) + "/" + R[b][i].toFixed(2)); console.log(a, b, top.join(" ")); } }
+if (process.argv.includes('--near')) { const R = Object.fromEntries(rows.map(r => [r.id, r.p])); for (const [a, b] of [['cd_380', 'cd_railjet'], ['ns_flirt', 'flirt'], ['cfl_4000', 'lineas_hle13'], ['sncf_regiolis', 'cfl_coradia'], ['mav_kiss', 'kiss']]) { const d = R[a].map((v, i) => Math.abs(v - R[b][i])); const top = d.map((v, i) => [v, i]).sort((x, y) => y[0] - x[0]).slice(0, 6).map(([v, i]) => (i < 18 ? "w" : i < 36 ? "yt" : "WH") + (i % 18) + ":" + R[a][i].toFixed(2) + "/" + R[b][i].toFixed(2)); console.log(a, b, top.join(" ")); } }
