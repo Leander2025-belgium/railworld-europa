@@ -148,7 +148,7 @@ async function gen(spec, net, dem) {
   return { id: spec.id, name: spec.name, country: spec.country, electrification: spec.electrification, minPlatform: Math.min(...stations.filter(x => (x.cat || 0) >= 2 && x.platformLen).map(x => x.platformLen).concat([9999])),  countries: countries.map(c => c.cc), km: Math.round((L - extHead - extTail - 2 * RUN + headRest + tailRest) / 100) / 10, stations: stations.length, tunnels: tunOut.length, bridges: briOut.length, minElev: Math.round(Math.min(...Hs)), maxElev: Math.round(Math.max(...Hs)), from: stations[0].name, to: stations[stations.length - 1].name, narrow: !!spec.narrow, protection: spec.protection, sizeKB: kb, tutorial: spec.tutorial || null, defaultTrain: spec.defaultTrain, start: stations.map(s => ({ id: s.id, name: s.name, lat: s.lat, lon: s.lon, cat: s.cat })) };
 }
 
-const ccs = ['DE', 'BE', 'NL', 'LU', 'DK', 'FR', 'CH', 'AT'];
+const ccs = (process.env.RW_CC || 'DE,BE,NL,LU,DK,FR,CH,AT').split(','); // 9.0: landen te laden (bv. RW_CC=GB of RW_CC=IT,CH,AT)
 log('netwerk laden…'); const net = new RailNetwork(ccs.map(cc => J('data/world/network/' + cc + '.json')));
 log(`${net.edges.length} randen, ${net.nodeEdges.size} knooppunten`);
 const dem = new DEM(path.join(ROOT, 'tools/cache/dem'), 12);
