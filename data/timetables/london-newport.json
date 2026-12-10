@@ -1,0 +1,81 @@
+{
+ "routeId": "london-newport",
+ "note": "Gegenereerde dienstregeling naar het patroon van het werkelijke aanbod (geen officiële dienstregeling).",
+ "lines": [
+  {
+   "id": "IC",
+   "product": "IC",
+   "label": "GWR",
+   "trains": [
+    "gwr_800"
+   ],
+   "every": 60,
+   "dwell": 60,
+   "freight": false,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "05:40",
+     "last": "22:10",
+     "stops": [
+      "london-paddington",
+      "acton-main-line",
+      "west-ealing",
+      "southall",
+      "west-drayton",
+      "langley",
+      "slough",
+      "burnham",
+      "maidenhead",
+      "twyford",
+      "reading",
+      "tilehurst",
+      "pangbourne",
+      "goring-streatley",
+      "cholsey",
+      "didcot-parkway",
+      "swindon",
+      "bristol-parkway",
+      "pilning",
+      "caldicot",
+      "newport"
+     ],
+     "origin": "London Paddington",
+     "dest": "Newport",
+     "num": 25101
+    },
+    {
+     "dir": -1,
+     "first": "05:40",
+     "last": "22:10",
+     "stops": [
+      "newport",
+      "caldicot",
+      "pilning",
+      "bristol-parkway",
+      "swindon",
+      "didcot-parkway",
+      "cholsey",
+      "goring-streatley",
+      "pangbourne",
+      "tilehurst",
+      "reading",
+      "twyford",
+      "maidenhead",
+      "burnham",
+      "slough",
+      "langley",
+      "west-drayton",
+      "southall",
+      "west-ealing",
+      "acton-main-line",
+      "london-paddington"
+     ],
+     "origin": "Newport",
+     "dest": "London Paddington",
+     "num": 25102
+    }
+   ]
+  }
+ ]
+}

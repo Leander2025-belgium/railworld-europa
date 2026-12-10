@@ -1,0 +1,163 @@
+{
+ "routeId": "halle-magdeburg",
+ "note": "Gegenereerde dienstregeling naar het patroon van het werkelijke aanbod (geen officiële dienstregeling).",
+ "lines": [
+  {
+   "id": "IC",
+   "product": "IC",
+   "label": "IC / RE",
+   "trains": [
+    "ice4",
+    "ice3"
+   ],
+   "every": 60,
+   "dwell": 60,
+   "freight": false,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "05:40",
+     "last": "22:10",
+     "stops": [
+      "halle-saale-hauptbahnhof",
+      "niemberg",
+      "stumsdorf",
+      "kothen",
+      "sachsendorf-bei-calbe",
+      "calbe-saale-ost",
+      "schonebeck-elbe",
+      "magdeburg-sudost",
+      "magdeburg-buckau",
+      "magdeburg-hauptbahnhof"
+     ],
+     "origin": "Halle (Saale) Hauptbahnhof",
+     "dest": "Magdeburg Hauptbahnhof",
+     "num": 33201
+    },
+    {
+     "dir": -1,
+     "first": "05:40",
+     "last": "22:10",
+     "stops": [
+      "magdeburg-hauptbahnhof",
+      "magdeburg-buckau",
+      "magdeburg-sudost",
+      "schonebeck-elbe",
+      "calbe-saale-ost",
+      "sachsendorf-bei-calbe",
+      "kothen",
+      "stumsdorf",
+      "niemberg",
+      "halle-saale-hauptbahnhof"
+     ],
+     "origin": "Magdeburg Hauptbahnhof",
+     "dest": "Halle (Saale) Hauptbahnhof",
+     "num": 33202
+    }
+   ]
+  },
+  {
+   "id": "R",
+   "product": "RE",
+   "label": "Regional-Express",
+   "trains": [
+    "talent2",
+    "kiss",
+    "mireo"
+   ],
+   "every": 60,
+   "dwell": 40,
+   "freight": false,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "05:20",
+     "last": "22:20",
+     "stops": [
+      "halle-saale-hauptbahnhof",
+      "zoberitz",
+      "niemberg",
+      "stumsdorf",
+      "kothen",
+      "sachsendorf-bei-calbe",
+      "calbe-saale-ost",
+      "gnadau",
+      "schonebeck-elbe",
+      "schonebeck-frohse",
+      "magdeburg-sudost",
+      "magdeburg-salbke",
+      "magdeburg-sket-industriepark",
+      "magdeburg-buckau",
+      "magdeburg-hauptbahnhof"
+     ],
+     "origin": "Halle (Saale) Hauptbahnhof",
+     "dest": "Magdeburg Hauptbahnhof",
+     "num": 33251
+    },
+    {
+     "dir": -1,
+     "first": "05:20",
+     "last": "22:20",
+     "stops": [
+      "magdeburg-hauptbahnhof",
+      "magdeburg-buckau",
+      "magdeburg-sket-industriepark",
+      "magdeburg-salbke",
+      "magdeburg-sudost",
+      "schonebeck-frohse",
+      "schonebeck-elbe",
+      "gnadau",
+      "calbe-saale-ost",
+      "sachsendorf-bei-calbe",
+      "kothen",
+      "stumsdorf",
+      "niemberg",
+      "zoberitz",
+      "halle-saale-hauptbahnhof"
+     ],
+     "origin": "Magdeburg Hauptbahnhof",
+     "dest": "Halle (Saale) Hauptbahnhof",
+     "num": 33252
+    }
+   ]
+  },
+  {
+   "id": "GZ",
+   "product": "GZ",
+   "label": "Goederentrein",
+   "trains": [
+    "br185",
+    "br193"
+   ],
+   "every": 120,
+   "dwell": 60,
+   "freight": true,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "05:10",
+     "last": "21:10",
+     "stops": [
+      "halle-saale-hauptbahnhof",
+      "magdeburg-hauptbahnhof"
+     ],
+     "origin": "Halle (Saale) Hauptbahnhof",
+     "dest": "Magdeburg Hauptbahnhof",
+     "num": 33281
+    },
+    {
+     "dir": -1,
+     "first": "05:10",
+     "last": "21:10",
+     "stops": [
+      "magdeburg-hauptbahnhof",
+      "halle-saale-hauptbahnhof"
+     ],
+     "origin": "Magdeburg Hauptbahnhof",
+     "dest": "Halle (Saale) Hauptbahnhof",
+     "num": 33282
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,219 @@
+[
+ {
+  "routes": 110,
+  "km": 13697,
+  "countries": [
+   "DE",
+   "BE",
+   "NL",
+   "LU",
+   "DK",
+   "AT",
+   "CH",
+   "FR",
+   "CZ",
+   "HU"
+  ]
+ },
+ {
+  "routes": 11,
+  "km": 1769,
+  "countries": [
+   "IT",
+   "AT"
+  ]
+ },
+ {
+  "routes": 8,
+  "km": 1895,
+  "countries": [
+   "PL"
+  ]
+ },
+ {
+  "routes": 7,
+  "km": 1516,
+  "countries": [
+   "SE"
+  ]
+ },
+ {
+  "routes": 6,
+  "km": 773,
+  "countries": [
+   "GB"
+  ]
+ },
+ {
+  "routes": 4,
+  "km": 625,
+  "countries": [
+   "GB"
+  ],
+  "ids": [
+   "london-peterborough",
+   "peterborough-york",
+   "york-newcastle",
+   "newcastle-edinburgh"
+  ]
+ },
+ {
+  "routes": 4,
+  "km": 1253,
+  "countries": [
+   "ES"
+  ],
+  "ids": [
+   "madrid-zaragoza",
+   "madrid-valencia",
+   "madrid-cordoba",
+   "zaragoza-tarragona"
+  ]
+ },
+ {
+  "routes": 2,
+  "km": 249,
+  "countries": [
+   "DK"
+  ],
+  "ids": [
+   "fredericia-aarhus",
+   "aarhus-aalborg"
+  ]
+ },
+ {
+  "routes": 2,
+  "km": 747,
+  "countries": [
+   "FR"
+  ],
+  "ids": [
+   "paris-lyon",
+   "lyon-marseille"
+  ]
+ },
+ {
+  "routes": 2,
+  "km": 408,
+  "countries": [
+   "HU"
+  ],
+  "ids": [
+   "budapest-debrecen",
+   "budapest-szeged"
+  ]
+ },
+ {
+  "routes": 2,
+  "km": 907,
+  "countries": [
+   "FR"
+  ],
+  "ids": [
+   "paris-bordeaux",
+   "paris-rennes"
+  ]
+ },
+ {
+  "routes": 2,
+  "km": 190,
+  "countries": [
+   "FR",
+   "ES"
+  ],
+  "ids": [
+   "perpignan-figueres",
+   "sete-perpignan"
+  ]
+ },
+ {
+  "routes": 1,
+  "km": 140,
+  "countries": [
+   "CH"
+  ],
+  "ids": [
+   "gotthard"
+  ]
+ },
+ {
+  "routes": 1,
+  "km": 113,
+  "countries": [
+   "AT"
+  ],
+  "ids": [
+   "tauern"
+  ]
+ },
+ {
+  "routes": 1,
+  "km": 92,
+  "countries": [
+   "FR"
+  ],
+  "ids": [
+   "selestat-saint-louis"
+  ]
+ },
+ {
+  "routes": 1,
+  "km": 184,
+  "countries": [
+   "ES"
+  ],
+  "ids": [
+   "madrid-valladolid"
+  ]
+ },
+ {
+  "routes": 1,
+  "km": 181,
+  "countries": [
+   "HU"
+  ],
+  "ids": [
+   "budapest-miskolc"
+  ]
+ },
+ {
+  "routes": 1,
+  "km": 304,
+  "countries": [
+   "FR"
+  ],
+  "ids": [
+   "paris-lorraine"
+  ]
+ },
+ {
+  "routes": 1,
+  "km": 295,
+  "countries": [
+   "IT"
+  ],
+  "ids": [
+   "pescara-bari"
+  ]
+ },
+ {
+  "routes": 1,
+  "km": 332,
+  "countries": [
+   "IT"
+  ],
+  "ids": [
+   "spezia-civitavecchia"
+  ]
+ },
+ {
+  "routes": 1,
+  "km": 219,
+  "countries": [
+   "GB"
+  ],
+  "ids": [
+   "london-newport"
+  ]
+ }
+]

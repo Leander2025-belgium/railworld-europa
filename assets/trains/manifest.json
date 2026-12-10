@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-10T10:00:10.786Z",
+ "generated": "2026-12-10T10:10:37.034Z",
  "license": "CC0-1.0",
  "note": "Eigen modellen, gegenereerd door tools/trainmodels (geen externe 3D-bronnen).",
  "models": [
@@ -1556,6 +1556,84 @@
     5136
    ],
    "lengthM": 26.8,
+   "alsoFor": []
+  },
+  {
+   "key": "gwr_800:core",
+   "file": "gwr_800/core.glb",
+   "bytes": 1244200,
+   "sha256": "22ce63db7ad7d8b8168357d24f5f8d7b882bb2eb4e561f0313e64123afa8838a",
+   "triangles": [
+    33064,
+    7756,
+    4828
+   ],
+   "lengthM": 26,
+   "alsoFor": []
+  },
+  {
+   "key": "gwr_800:corm",
+   "file": "gwr_800/corm.glb",
+   "bytes": 995864,
+   "sha256": "a0935d66c97c930b768d1554f45443c3b9b9104f2d1c92645dc58b63dcd496bc",
+   "triangles": [
+    24520,
+    5048,
+    3248
+   ],
+   "lengthM": 26,
+   "alsoFor": []
+  },
+  {
+   "key": "pkp_eu44:taurus",
+   "file": "pkp_eu44/taurus.glb",
+   "bytes": 1234428,
+   "sha256": "1ffe87d7322cfeb32bfaa504408a9983fdeb87beaa52337dc263e8c0d53448b1",
+   "triangles": [
+    32264,
+    7260,
+    4476
+   ],
+   "lengthM": 19.28,
+   "alsoFor": []
+  },
+  {
+   "key": "pkp_eu44:ec_a",
+   "file": "pkp_eu44/ec_a.glb",
+   "bytes": 999984,
+   "sha256": "aeab47a422ebaf1269661bb8ae2a4d5beeb3ea08c27d47b920f095a82a3cd4a3",
+   "triangles": [
+    24320,
+    4936,
+    3040
+   ],
+   "lengthM": 26.4,
+   "alsoFor": []
+  },
+  {
+   "key": "pkp_eu44:ec_b",
+   "file": "pkp_eu44/ec_b.glb",
+   "bytes": 999984,
+   "sha256": "59c9234f796a8c3d9144f948d5eb86dc9f0ecdb318abc2d79f18780d21739863",
+   "triangles": [
+    24320,
+    4936,
+    3040
+   ],
+   "lengthM": 26.4,
+   "alsoFor": []
+  },
+  {
+   "key": "pkp_eu44:ec_bistro",
+   "file": "pkp_eu44/ec_bistro.glb",
+   "bytes": 942104,
+   "sha256": "a926516348206b1473c623fd54defa4b32a4d63d14ea12fff814cb1e7465fa3c",
+   "triangles": [
+    22208,
+    4144,
+    2536
+   ],
+   "lengthM": 26.4,
    "alsoFor": []
   }
  ]

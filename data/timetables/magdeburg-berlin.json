@@ -1,0 +1,197 @@
+{
+ "routeId": "magdeburg-berlin",
+ "note": "Gegenereerde dienstregeling naar het patroon van het werkelijke aanbod (geen officiële dienstregeling).",
+ "lines": [
+  {
+   "id": "IC",
+   "product": "IC",
+   "label": "IC / RE",
+   "trains": [
+    "ice4",
+    "ice3"
+   ],
+   "every": 60,
+   "dwell": 60,
+   "freight": false,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "05:40",
+     "last": "22:10",
+     "stops": [
+      "magdeburg-hauptbahnhof",
+      "magdeburg-neustadt",
+      "biederitz",
+      "gerwisch",
+      "moser",
+      "burg-b-magdeburg",
+      "gusen-b-genthin",
+      "genthin",
+      "wusterwitz",
+      "kirchmoser",
+      "brandenburg-hauptbahnhof",
+      "gross-kreutz",
+      "werder-havel",
+      "potsdam-park-sanssouci",
+      "potsdam-hauptbahnhof",
+      "griebnitzsee",
+      "berlin-wannsee",
+      "berlin-charlottenburg",
+      "berlin-zoologischer-garten",
+      "berlin-hauptbahnhof"
+     ],
+     "origin": "Magdeburg Hauptbahnhof",
+     "dest": "Berlin Hauptbahnhof",
+     "num": 30301
+    },
+    {
+     "dir": -1,
+     "first": "05:40",
+     "last": "22:10",
+     "stops": [
+      "berlin-hauptbahnhof",
+      "berlin-zoologischer-garten",
+      "berlin-charlottenburg",
+      "berlin-wannsee",
+      "griebnitzsee",
+      "potsdam-hauptbahnhof",
+      "potsdam-park-sanssouci",
+      "werder-havel",
+      "gross-kreutz",
+      "brandenburg-hauptbahnhof",
+      "kirchmoser",
+      "wusterwitz",
+      "genthin",
+      "gusen-b-genthin",
+      "burg-b-magdeburg",
+      "moser",
+      "gerwisch",
+      "biederitz",
+      "magdeburg-neustadt",
+      "magdeburg-hauptbahnhof"
+     ],
+     "origin": "Berlin Hauptbahnhof",
+     "dest": "Magdeburg Hauptbahnhof",
+     "num": 30302
+    }
+   ]
+  },
+  {
+   "id": "R",
+   "product": "RE",
+   "label": "Regional-Express",
+   "trains": [
+    "talent2",
+    "kiss",
+    "mireo"
+   ],
+   "every": 60,
+   "dwell": 40,
+   "freight": false,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "05:20",
+     "last": "22:20",
+     "stops": [
+      "magdeburg-hauptbahnhof",
+      "magdeburg-neustadt",
+      "magdeburg-herrenkrug",
+      "biederitz",
+      "gerwisch",
+      "moser",
+      "burg-b-magdeburg",
+      "gusen-b-genthin",
+      "genthin",
+      "wusterwitz",
+      "kirchmoser",
+      "brandenburg-hauptbahnhof",
+      "gross-kreutz",
+      "werder-havel",
+      "potsdam-park-sanssouci",
+      "potsdam-charlottenhof",
+      "potsdam-hauptbahnhof",
+      "griebnitzsee",
+      "berlin-wannsee",
+      "berlin-charlottenburg",
+      "berlin-zoologischer-garten",
+      "berlin-hauptbahnhof"
+     ],
+     "origin": "Magdeburg Hauptbahnhof",
+     "dest": "Berlin Hauptbahnhof",
+     "num": 30351
+    },
+    {
+     "dir": -1,
+     "first": "05:20",
+     "last": "22:20",
+     "stops": [
+      "berlin-hauptbahnhof",
+      "berlin-zoologischer-garten",
+      "berlin-charlottenburg",
+      "berlin-wannsee",
+      "griebnitzsee",
+      "potsdam-hauptbahnhof",
+      "potsdam-charlottenhof",
+      "potsdam-park-sanssouci",
+      "werder-havel",
+      "gross-kreutz",
+      "brandenburg-hauptbahnhof",
+      "kirchmoser",
+      "wusterwitz",
+      "genthin",
+      "gusen-b-genthin",
+      "burg-b-magdeburg",
+      "moser",
+      "gerwisch",
+      "biederitz",
+      "magdeburg-herrenkrug",
+      "magdeburg-neustadt",
+      "magdeburg-hauptbahnhof"
+     ],
+     "origin": "Berlin Hauptbahnhof",
+     "dest": "Magdeburg Hauptbahnhof",
+     "num": 30352
+    }
+   ]
+  },
+  {
+   "id": "GZ",
+   "product": "GZ",
+   "label": "Goederentrein",
+   "trains": [
+    "br185",
+    "br193"
+   ],
+   "every": 120,
+   "dwell": 60,
+   "freight": true,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "05:10",
+     "last": "21:10",
+     "stops": [
+      "magdeburg-hauptbahnhof",
+      "berlin-hauptbahnhof"
+     ],
+     "origin": "Magdeburg Hauptbahnhof",
+     "dest": "Berlin Hauptbahnhof",
+     "num": 30381
+    },
+    {
+     "dir": -1,
+     "first": "05:10",
+     "last": "21:10",
+     "stops": [
+      "berlin-hauptbahnhof",
+      "magdeburg-hauptbahnhof"
+     ],
+     "origin": "Berlin Hauptbahnhof",
+     "dest": "Magdeburg Hauptbahnhof",
+     "num": 30382
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,155 @@
+{
+ "routeId": "lausanne-geneve",
+ "note": "Gegenereerde dienstregeling naar het patroon van het werkelijke aanbod (geen officiële dienstregeling).",
+ "lines": [
+  {
+   "id": "IC",
+   "product": "IC",
+   "label": "IC 1 / IR",
+   "trains": [
+    "sbb_re460"
+   ],
+   "every": 60,
+   "dwell": 60,
+   "freight": false,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "05:40",
+     "last": "22:10",
+     "stops": [
+      "lausanne",
+      "renens",
+      "morges",
+      "st-prex",
+      "allaman",
+      "rolle",
+      "gland",
+      "nyon",
+      "coppet",
+      "geneve"
+     ],
+     "origin": "Lausanne",
+     "dest": "Genève",
+     "num": 23301
+    },
+    {
+     "dir": -1,
+     "first": "05:40",
+     "last": "22:10",
+     "stops": [
+      "geneve",
+      "coppet",
+      "nyon",
+      "gland",
+      "rolle",
+      "allaman",
+      "st-prex",
+      "morges",
+      "renens",
+      "lausanne"
+     ],
+     "origin": "Genève",
+     "dest": "Lausanne",
+     "num": 23302
+    }
+   ]
+  },
+  {
+   "id": "R",
+   "product": "RE",
+   "label": "RegioExpress",
+   "trains": [
+    "flirt"
+   ],
+   "every": 60,
+   "dwell": 40,
+   "freight": false,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "05:20",
+     "last": "22:20",
+     "stops": [
+      "lausanne",
+      "renens",
+      "denges-echandens",
+      "morges",
+      "st-prex",
+      "allaman",
+      "rolle",
+      "gland",
+      "nyon",
+      "coppet",
+      "pont-ceard",
+      "genthod-bellevue",
+      "geneve"
+     ],
+     "origin": "Lausanne",
+     "dest": "Genève",
+     "num": 23351
+    },
+    {
+     "dir": -1,
+     "first": "05:20",
+     "last": "22:20",
+     "stops": [
+      "geneve",
+      "genthod-bellevue",
+      "pont-ceard",
+      "coppet",
+      "nyon",
+      "gland",
+      "rolle",
+      "allaman",
+      "st-prex",
+      "morges",
+      "denges-echandens",
+      "renens",
+      "lausanne"
+     ],
+     "origin": "Genève",
+     "dest": "Lausanne",
+     "num": 23352
+    }
+   ]
+  },
+  {
+   "id": "GZ",
+   "product": "GZ",
+   "label": "Goederentrein",
+   "trains": [
+    "br185"
+   ],
+   "every": 120,
+   "dwell": 60,
+   "freight": true,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "05:10",
+     "last": "21:10",
+     "stops": [
+      "lausanne",
+      "geneve"
+     ],
+     "origin": "Lausanne",
+     "dest": "Genève",
+     "num": 23381
+    },
+    {
+     "dir": -1,
+     "first": "05:10",
+     "last": "21:10",
+     "stops": [
+      "geneve",
+      "lausanne"
+     ],
+     "origin": "Genève",
+     "dest": "Lausanne",
+     "num": 23382
+    }
+   ]
+  }
+ ]
+}

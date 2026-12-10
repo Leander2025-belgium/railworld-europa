@@ -833,19 +833,22 @@
    "country": "DE",
    "volts": [
     "15kV",
-    "25kV"
+    "25kV",
+    "3kV"
    ],
    "protect": [
     "PZB",
     "LZB",
     "ATC",
-    "ETCS"
+    "ETCS",
+    "LS"
    ],
    "admit": [
     "DE",
     "AT",
     "CH",
-    "DK"
+    "DK",
+    "CZ"
    ]
   },
   {
@@ -3665,7 +3668,8 @@
     "FR",
     "LU",
     "CH",
-    "DE"
+    "DE",
+    "ES"
    ]
   },
   {
@@ -5116,6 +5120,162 @@
    ],
    "protect": [
     "EVM"
+   ],
+   "v90": true
+  },
+  {
+   "id": "gwr_800",
+   "name": "GWR Intercity Express Train (Class 800)",
+   "model": "Hitachi AT300 Class 800/3, 9 rijtuigen (bimodus; hier elektrisch)",
+   "cat": "hst",
+   "built": 2017,
+   "family": "coradia",
+   "traction": "electric",
+   "lzb": false,
+   "etcs": true,
+   "cab": "emu",
+   "sound": "emu",
+   "livery": {
+    "body": "#0b4d3b",
+    "stripe": "#c9a227",
+    "window": "#1a1f27",
+    "front": "#f4c300"
+   },
+   "formation": [
+    "core",
+    "corm",
+    "corm",
+    "corm",
+    "corm",
+    "corm",
+    "corm",
+    "corm",
+    "coreR"
+   ],
+   "seats": 647,
+   "phys": {
+    "massT": 438,
+    "powerKW": 5600,
+    "tractiveKN": 260,
+    "vmax": 200,
+    "davis": [
+     4.2,
+     0.035,
+     0.0007
+    ],
+    "serviceDecel": 1,
+    "pnDecel": 0.9,
+    "emDecel": 1.25,
+    "brakeSystem": "ep",
+    "edKN": 360,
+    "edKW": 5600,
+    "adhesionRatio": 0.061,
+    "antiSlip": true,
+    "mgBrake": false,
+    "regen": true,
+    "rotFactor": 1.05,
+    "tracTau": 0.6,
+    "payloadT": 70,
+    "auxKW": 350,
+    "wsp": true
+   },
+   "desc": "Hitachi-treinstel van GWR op de Great Western Main Line (Paddington–Bristol–Cardiff). Vorm: generiek treinstel (Coradia-familie), eigen livery.",
+   "lengthM": 234,
+   "country": "GB",
+   "volts": [
+    "25kV"
+   ],
+   "protect": [
+    "AWS",
+    "TPWS",
+    "ETCS"
+   ],
+   "admit": [
+    "GB"
+   ],
+   "carLen": {
+    "core": 26,
+    "coreR": 26,
+    "corm": 26
+   },
+   "v90": true
+  },
+  {
+   "id": "pkp_eu44",
+   "name": "PKP IC EU44 Husarz + rijtuigen",
+   "model": "Siemens ES64U4 (EU44) + 6 IC-rijtuigen",
+   "cat": "ic",
+   "built": 2008,
+   "family": "loco",
+   "loco": "taurus",
+   "traction": "electric",
+   "lzb": true,
+   "etcs": true,
+   "cab": "loco",
+   "sound": "loco",
+   "livery": {
+    "body": "#1d3a6e",
+    "stripe": "#e9ecee",
+    "window": "#141b24",
+    "loco": "#1d3a6e",
+    "locoAccent": "#e9ecee"
+   },
+   "formation": [
+    "taurus",
+    "ec_a",
+    "ec_b",
+    "ec_bistro",
+    "ec_b",
+    "ec_b",
+    "ec_b"
+   ],
+   "seats": 408,
+   "phys": {
+    "massT": 410,
+    "powerKW": 6400,
+    "tractiveKN": 300,
+    "vmax": 200,
+    "davis": [
+     4.6,
+     0.04,
+     0.0008
+    ],
+    "serviceDecel": 0.9,
+    "pnDecel": 0.85,
+    "emDecel": 1.25,
+    "brakeSystem": "P",
+    "edKN": 150,
+    "edKW": 6400,
+    "adhesionRatio": 0.075,
+    "antiSlip": true,
+    "mgBrake": true,
+    "regen": true,
+    "rotFactor": 1.07,
+    "tracTau": 1.2,
+    "payloadT": 35,
+    "auxKW": 250,
+    "wsp": true
+   },
+   "desc": "Meersysteemlocomotief (Taurus-familie) van PKP Intercity met getrokken rijtuigen, ook naar Berlijn. Vorm: Taurus + EC-rijtuigen (generiek), eigen livery.",
+   "lengthM": 177.7,
+   "country": "PL",
+   "protect": [
+    "SHP",
+    "PZB",
+    "LZB",
+    "ETCS"
+   ],
+   "v3": true,
+   "volts": [
+    "3kV",
+    "15kV",
+    "25kV"
+   ],
+   "admit": [
+    "PL",
+    "DE",
+    "AT",
+    "CZ"
    ],
    "v90": true
   }

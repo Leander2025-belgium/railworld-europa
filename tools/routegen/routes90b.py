@@ -13,6 +13,12 @@ C = {
  'PL': dict(el='3 kV DC', prot='SHP / ETCS L1', ic=['pkp_ed250'], loc=['pkp_ed160'], fr=['br193'], rp='TLK', rl='TLK / IC'),
  'CZ': dict(el='3 kV DC', prot='LS / ETCS', ic=['cd_railjet'], loc=['cd_regiopanter'], fr=['br193'], rp='R', rl='Rychlík'),
  'HU': dict(el='25 kV 50 Hz', prot='EVM / ETCS', ic=['obb_railjet'], loc=['mav_flirt'], fr=['br193'], rp='Z', rl='Zónázó'),
+ 'DE': dict(el='15 kV 16,7 Hz', prot='PZB / LZB', ic=['ice4', 'ice3'], loc=['talent2', 'kiss', 'mireo'], fr=['br185', 'br193'], rp='RE', rl='Regional-Express'),
+ 'FR': dict(el='25 kV 50 Hz', prot='TVM 430 / KVB', ic=['tgv_duplex', 'tgv_pos'], loc=['tgv_duplex'], fr=['sncf_bb26000'], rp='TGV', rl='TGV'),
+ 'AT': dict(el='15 kV 16,7 Hz', prot='PZB / ETCS', ic=['obb_railjet'], loc=['obb_cityjet'], fr=['br193'], rp='REX', rl='Regionalexpress'),
+ 'CH': dict(el='15 kV 16,7 Hz', prot='ZUB / ETCS', ic=['sbb_re460'], loc=['flirt'], fr=['br185'], rp='RE', rl='RegioExpress'),
+ 'NL': dict(el='1,5 kV DC', prot='ATB-EG', ic=['ns_icng', 'ns_virm'], loc=['ns_sng'], fr=['br189'], rp='SPR', rl='Sprinter'),
+ 'BE': dict(el='3 kV DC', prot='TBL1+ / ETCS', ic=['nmbs_am08', 'nmbs_i11'], loc=['nmbs_am96', 'nmbs_am80'], fr=['lineas_hle13'], rp='L', rl='Lokale trein'),
 }
 def spec(id, name, line, cc, via, vmax, grade=0.02, spacing=3000, ic_label='IC', ic_every=60, loc=True, hs=False, num=1, ic=None, lc=None, el=None, prot=None, ccs=None, **kw):
     c = C[cc]; ic = ic or c['ic']; lc = lc or c['loc']
@@ -44,7 +50,7 @@ NEW = [
  spec('milano-torino', 'Milano Centrale – Novara – Torino Porta Susa – Torino Porta Nuova', 'AV/AC Torino–Milano', 'IT', ['Milano Centrale', 'Novara', 'Torino Porta Susa', 'Torino Porta Nuova'], 300, 0.015, ic_label='Frecciarossa', num=125, **AV),
  spec('milano-verona', 'Milano Centrale – Brescia – Desenzano – Verona Porta Nuova', 'Milano–Venezia', 'IT', ['Milano Centrale', 'Brescia', 'Desenzano del Garda-Sirmione', 'Verona Porta Nuova'], 250, 0.012, ic_label='Frecciarossa', num=126),
  spec('verona-venezia', 'Verona Porta Nuova – Vicenza – Padova – Venezia Mestre – Venezia Santa Lucia', 'Milano–Venezia', 'IT', ['Verona Porta Nuova', 'Vicenza', 'Padova', 'Venezia Mestre', 'Venezia Santa Lucia'], 200, 0.01, ic_label='Frecciarossa', num=127),
- spec('verona-brennero', 'Verona Porta Nuova – Rovereto – Trento – Bolzano – Fortezza – Brennero', 'Brennerbahn', 'IT', ['Verona Porta Nuova', 'Rovereto', 'Trento', 'Brenner - Brennero'], majors=['Verona Porta Nuova', 'Rovereto', 'Trento', 'Bolzano - Bozen', 'Franzensfeste - Fortezza', 'Brenner - Brennero'], 160, 0.025, ic_label='EC', num=128),
+ spec('verona-brennero', 'Verona Porta Nuova – Rovereto – Trento – Bolzano – Fortezza – Brennero', 'Brennerbahn', 'IT', ['Verona Porta Nuova', 'Rovereto', 'Trento', 'Brenner - Brennero'], 160, 0.025, ic_label='EC', num=128, majors=['Verona Porta Nuova', 'Rovereto', 'Trento', 'Bolzano - Bozen', 'Franzensfeste - Fortezza', 'Brenner - Brennero']),
  # Spanje (normaalspoor-AVE)
  spec('madrid-zaragoza', 'Madrid Puerta de Atocha – Guadalajara-Yebes – Calatayud – Zaragoza-Delicias', 'LAV Madrid–Barcelona', 'ES', ['Madrid-Puerta de Atocha-Almudena Grandes', 'Guadalajara - Yebes', 'Calatayud', 'Zaragoza-Delicias'], 300, 0.025, ic_label='AVE', num=131, hs=True),
  spec('zaragoza-barcelona', 'Zaragoza-Delicias – Lleida-Pirineus – Camp de Tarragona – Barcelona-Sants', 'LAV Madrid–Barcelona', 'ES', ['Zaragoza-Delicias', 'Lleida-Pirineus', 'Camp de Tarragona', 'Barcelona - Sants'], 300, 0.03, ic_label='AVE', num=132, hs=True),
@@ -78,11 +84,101 @@ NEW = [
  spec('budapest-szeged', 'Budapest-Nyugati – Cegléd – Kecskemét – Szeged', 'MÁV 140', 'HU', ['Budapest-Nyugati', 'Cegléd', 'Kecskemét', 'Szeged'], 160, 0.006, ic_label='IC', ic=['mav_flirt'], num=174, straightTail=True),
  spec('budapest-siofok', 'Budapest-Kelenföld – Székesfehérvár – Siófok', 'MÁV 30', 'HU', ['Budapest-Kelenföld', 'Székesfehérvár', 'Siófok'], 160, 0.01, ic_label='IC', ic=['mav_flirt'], num=175),
 ]
+
+HS = dict(loc=False, hs=True)
+NEW += [
+ # Frankrijk
+ spec('paris-lorraine', "Paris-Est – Champagne-Ardenne TGV – Meuse TGV – Lorraine TGV", 'LGV Est européenne', 'FR', ["Paris Gare de l'Est", 'Champagne-Ardenne TGV', 'Meuse TGV', 'Lorraine TGV'], 320, 0.035, ic_label='TGV inOui', num=201, **HS),
+ spec('paris-bordeaux', 'Paris-Montparnasse – Poitiers – Angoulême – Bordeaux-Saint-Jean', 'LGV Atlantique / LGV SEA', 'FR', ['Gare Montparnasse', 'Poitiers', 'Angoulême', 'Bordeaux-Saint-Jean'], 300, 0.025, ic_label='TGV inOui', num=202, **HS),
+ spec('paris-rennes', 'Paris-Montparnasse – Le Mans – Rennes', 'LGV Atlantique / LGV BPL', 'FR', ['Gare Montparnasse', 'Le Mans', 'Rennes'], 300, 0.025, ic_label='TGV inOui', num=203, **HS),
+ spec('lyon-marseille', 'Lyon Part-Dieu – Valence TGV – Avignon TGV – Aix-en-Provence TGV – Marseille Saint-Charles', 'LGV Rhône-Alpes / Méditerranée', 'FR', ['Lyon Part-Dieu', 'Valence TGV Sud Rhône-Alpes', 'Avignon TGV', 'Aix-en-Provence TGV', 'Marseille Saint-Charles'], 300, 0.035, ic_label='TGV inOui', num=204, **HS),
+ spec('montpellier-perpignan', 'Montpellier Saint-Roch – Sète – Béziers – Narbonne – Perpignan', 'Ligne Tarascon–Sète / Narbonne–Port-Bou', 'FR', ['Montpellier Saint-Roch', 'Sète', 'Béziers', 'Narbonne', 'Gare de Perpignan'], 160, 0.01, ic_label='TGV / Intercités', el='1,5 kV DC', prot='KVB', num=205, loc=False),
+ spec('perpignan-figueres', 'Perpignan – Tunnel du Perthus – Figueres Vilafant', 'LGV Perpignan–Figueres', 'FR', ['Gare de Perpignan', 'Figueres Vilafant'], 300, 0.02, ic_label='TGV / AVE', el='25 kV 50 Hz', prot='ETCS L1', ccs='FR,ES', num=206, **HS),
+ # Duitsland
+ spec('hamburg-kiel', 'Hamburg Hbf – Neumünster – Kiel Hbf', 'KBS 130', 'DE', ['Hamburg Hauptbahnhof', 'Neumünster', 'Kiel Hauptbahnhof'], 160, 0.01, ic_label='IC / RE', num=211),
+ spec('hamburg-luebeck', 'Hamburg Hbf – Bad Oldesloe – Lübeck Hbf', 'KBS 140', 'DE', ['Hamburg Hauptbahnhof', 'Bad Oldesloe', 'Lübeck Hauptbahnhof'], 160, 0.01, ic_label='RE', num=212),
+ spec('dortmund-hannover', 'Dortmund Hbf – Hamm – Gütersloh – Bielefeld – Minden – Hannover Hbf', 'KBS 400 · Köln-Mindener Bahn', 'DE', ['Dortmund Hbf', 'Hamm (Westf) Hbf', 'Gütersloh Hbf', 'Bielefeld Hauptbahnhof', 'Minden (Westf)', 'Hannover Hauptbahnhof'], 200, 0.01, ic_label='ICE / IC', num=213, hs=True),
+ spec('nuernberg-erfurt', 'Nürnberg Hbf – Bamberg – Erfurt Hbf', 'VDE 8.1 · SFS Ebensfeld–Erfurt', 'DE', ['Nürnberg Hauptbahnhof', 'Bamberg', 'Erfurt Hauptbahnhof'], 300, 0.0125, ic_label='ICE', num=214, **HS),
+ spec('erfurt-leipzig', 'Erfurt Hbf – Leipzig Hbf', 'VDE 8.2 · SFS Erfurt–Leipzig/Halle', 'DE', ['Erfurt Hauptbahnhof', 'Leipzig Hauptbahnhof'], 300, 0.0125, ic_label='ICE', num=215, **HS),
+ spec('stuttgart-singen', 'Stuttgart Hbf – Horb – Rottweil – Tuttlingen – Singen (Hohentwiel)', 'Gäubahn · KBS 740', 'DE', ['Stuttgart Hauptbahnhof', 'Horb', 'Rottweil', 'Tuttlingen', 'Singen (Hohentwiel)'], 160, 0.0125, ic_label='IC', num=216),
+ spec('muenchen-regensburg', 'München Hbf – Landshut – Regensburg Hbf', 'KBS 930', 'DE', ['München Hauptbahnhof', 'Landshut (Bay) Hbf', 'Regensburg Hauptbahnhof'], 160, 0.01, ic_label='RE / IC', num=217),
+ spec('regensburg-passau', 'Regensburg Hbf – Plattling – Passau Hbf', 'KBS 880', 'DE', ['Regensburg Hauptbahnhof', 'Plattling', 'Passau Hbf'], 160, 0.01, ic_label='ICE', num=218),
+ spec('muenchen-lindau', 'München Hbf – Buchloe – Memmingen – Lindau-Reutin', 'KBS 970 · ABS 48', 'DE', ['München Hauptbahnhof', 'Buchloe', 'Memmingen', 'Lindau-Reutin'], 160, 0.0125, ic_label='EC', num=219),
+ spec('wuerzburg-stuttgart', 'Würzburg Hbf – Lauda – Osterburken – Heilbronn – Stuttgart Hbf', 'Frankenbahn · KBS 780', 'DE', ['Würzburg Hauptbahnhof', 'Lauda', 'Osterburken', 'Heilbronn Hauptbahnhof', 'Stuttgart Hauptbahnhof'], 160, 0.015, ic_label='RE / IC', num=220),
+ spec('berlin-poznan', 'Berlin Ostbahnhof – Fürstenwalde – Frankfurt (Oder) – Rzepin – Poznań Główny', 'Berlin–Warszawa-Express · E20', 'DE', ['Berlin Ostbahnhof', 'Fürstenwalde (Spree)', 'Frankfurt (Oder)', 'Rzepin', 'Poznań Główny'], 160, 0.008, ic_label='EC', ic=['pkp_eu44'], loc=False, ccs='DE,PL', el='15 kV 16,7 Hz / 3 kV DC', prot='PZB / SHP / ETCS', num=221),
+ spec('dresden-decin', 'Dresden Hbf – Pirna – Bad Schandau – Děčín hl.n.', 'Elbtalbahn · KBS 241', 'DE', ['Dresden Hbf', 'Pirna', 'Bad Schandau', 'Děčín hlavní nádraží'], 120, 0.01, ic_label='EC', ic=['ec'], loc=False, ccs='DE,CZ', el='15 kV 16,7 Hz / 3 kV DC', prot='PZB / LS', num=222),
+ # Oostenrijk, Zwitserland, Nederland
+ spec('linz-passau', 'Linz Hbf – Wels – Schärding – Passau Hbf', 'Westbahn / Passauer Bahn', 'AT', ['Linz Hauptbahnhof', 'Wels Hauptbahnhof', 'Passau Hbf'], 160, 0.012, ic_label='ICE / RJ', ccs='AT,DE', num=231),
+ spec('bern-lausanne', 'Bern – Fribourg/Freiburg – Lausanne', 'Ligne Lausanne–Berne', 'CH', ['Bern', 'Fribourg/Freiburg', 'Lausanne'], 160, 0.02, ic_label='IC 1', num=232),
+ spec('lausanne-geneve', 'Lausanne – Morges – Nyon – Genève', 'Ligne Lausanne–Genève', 'CH', ['Lausanne', 'Morges', 'Nyon', 'Genève'], 160, 0.01, ic_label='IC 1 / IR', num=233),
+ spec('amsterdam-den-haag', 'Amsterdam Centraal – Schiphol – Leiden – Den Haag Centraal', 'Schiphollijn / Oude Lijn', 'NL', ['Amsterdam Centraal', 'Schiphol Airport', 'Leiden Centraal', 'Den Haag Centraal'], 140, 0.025, ic_label='Intercity', ic_every=15, num=234),
+ spec('utrecht-zwolle', 'Utrecht Centraal – Amersfoort Centraal – Zwolle', 'Centraalspoorweg / Utrecht–Kampen', 'NL', ['Utrecht Centraal', 'Amersfoort Centraal', 'Zwolle'], 140, 0.01, ic_label='Intercity', ic_every=15, num=235),
+ # Italië
+ spec('bologna-ancona', 'Bologna Centrale – Rimini – Ancona', 'Linea Adriatica', 'IT', ['Bologna Centrale', 'Rimini', 'Ancona'], 200, 0.01, ic_label='Frecciarossa', num=241),
+ spec('ancona-bari', 'Ancona – Pescara Centrale – Foggia – Bari Centrale', 'Linea Adriatica', 'IT', ['Ancona', 'Pescara Centrale', 'Foggia', 'Bari Centrale'], 200, 0.01, ic_label='Frecciarossa', num=242),
+ spec('milano-genova', 'Milano Centrale – Pavia – Voghera – Tortona – Genova Piazza Principe', 'Milano–Genova (Giovi)', 'IT', ['Milano Centrale', 'Pavia', 'Voghera', 'Tortona', 'Genova Piazza Principe'], 160, 0.035, ic_label='Intercity', num=243),
+ spec('genova-pisa', 'Genova Brignole – La Spezia Centrale – Pisa Centrale', 'Linea Tirrenica', 'IT', ['Genova Brignole', 'La Spezia Centrale', 'Pisa Centrale'], 160, 0.012, ic_label='Intercity', num=244),
+ spec('pisa-roma', 'Pisa Centrale – Livorno – Grosseto – Civitavecchia – Roma Termini', 'Linea Tirrenica', 'IT', ['Pisa Centrale', 'Livorno Centrale', 'Grosseto', 'Civitavecchia', 'Roma Termini'], 200, 0.01, ic_label='Frecciabianca / IC', num=245),
+ spec('napoli-salerno', 'Napoli Centrale – Salerno', 'Linea Napoli–Salerno', 'IT', ['Napoli Centrale', 'Salerno'], 160, 0.012, ic_label='Frecciarossa', num=246),
+ # Verenigd Koninkrijk, Zweden, Polen, Tsjechië, Hongarije, Spanje
+ spec('london-cardiff', 'London Paddington – Reading – Didcot – Swindon – Bristol Parkway – Newport – Cardiff Central', 'Great Western Main Line', 'GB', ['London Paddington', 'Reading', 'Didcot Parkway', 'Swindon', 'Bristol Parkway', 'Newport', 'Cardiff Central'], 200, 0.01, ic_label='GWR', ic=['gwr_800'], loc=False, num=251),
+ spec('goteborg-malmo', 'Göteborg C – Kungsbacka – Varberg – Halmstad – Helsingborg – Lund – Malmö C', 'Västkustbanan', 'SE', ['Göteborgs central', 'Kungsbacka', 'Varberg', 'Halmstad C', {'n': 'Helsingborg C', 'cc': 'SE'}, 'Lund centralstation', 'Malmö central'], 200, 0.012, num=252),
+ spec('krakow-przemysl', 'Kraków Główny – Tarnów – Rzeszów Główny – Przemyśl Główny', 'E30 (linia 91)', 'PL', ['Kraków Główny', 'Tarnów', 'Rzeszów Główny', 'Przemyśl Główny'], 160, 0.01, ic_label='IC', num=253),
+ spec('praha-plzen', 'Praha hl.n. – Beroun – Rokycany – Plzeň hl.n.', '3. koridor (trať 170)', 'CZ', ['Praha hlavní nádraží', 'Beroun', 'Rokycany', 'Plzeň hlavní nádraží'], 160, 0.015, ic_label='R', ic=['cd_regiopanter'], num=254),
+ spec('budapest-pecs', 'Budapest-Kelenföld – Pusztaszabolcs – Dombóvár – Pécs', 'MÁV 40', 'HU', ['Budapest-Kelenföld', 'Pusztaszabolcs', 'Dombóvár', 'Pécs'], 120, 0.012, ic_label='IC', ic=['mav_flirt'], num=255),
+ spec('valladolid-leon', 'Valladolid-Campo Grande – Palencia – León', 'LAV Valladolid–León', 'ES', ['Valladolid - Campo Grande', 'Palencia', 'León'], 300, 0.02, ic_label='AVE / Alvia', num=256, hs=True),
+]
+
+NEW += [  # batch 4: regionale hoofdlijnen (veel stations)
+ spec('kassel-frankfurt', 'Kassel-Wilhelmshöhe – Treysa – Marburg – Gießen – Friedberg – Frankfurt (Main) Hbf', 'Main-Weser-Bahn · KBS 630', 'DE', ['Kassel-Wilhelmshöhe', 'Treysa', 'Marburg (Lahn)', 'Gießen', 'Friedberg (Hess)', 'Frankfurt (Main) Hauptbahnhof'], 160, 0.0125, ic_label='IC / RE', num=301),
+ spec('leipzig-hof', 'Leipzig Hbf – Altenburg – Werdau – Reichenbach – Plauen – Hof Hbf', 'Sachsen-Franken-Magistrale · KBS 530/540', 'DE', ['Leipzig Hauptbahnhof', 'Altenburg', 'Zwickau (Sachsen) Hauptbahnhof', 'Plauen (Vogtl) ob Bf', 'Hof Hauptbahnhof'], 160, 0.02, ic_label='RE', num=302),
+ spec('magdeburg-berlin', 'Magdeburg Hbf – Brandenburg – Potsdam – Berlin Hbf', 'RE1 · KBS 201', 'DE', ['Magdeburg Hauptbahnhof', 'Brandenburg Hauptbahnhof', 'Potsdam Hauptbahnhof', 'Berlin Hauptbahnhof'], 160, 0.01, ic_label='IC / RE', num=303),
+ spec('berlin-rostock', 'Berlin Hbf – Oranienburg – Neustrelitz – Waren (Müritz) – Rostock Hbf', 'Berliner Nordbahn · KBS 205', 'DE', ['Berlin Hauptbahnhof', 'Oranienburg', 'Neustrelitz Hauptbahnhof', 'Waren (Müritz)', 'Rostock Hauptbahnhof'], 160, 0.01, ic_label='IC / RE', num=304),
+ spec('koeln-au', 'Köln Hbf – Siegburg/Bonn – Hennef – Eitorf – Au (Sieg)', 'Siegstrecke · KBS 460', 'DE', ['Köln Hauptbahnhof', 'Siegburg/Bonn', 'Au (Sieg)'], 120, 0.015, ic_label='RE', num=305),
+ spec('bremen-osnabrueck', 'Bremen Hbf – Diepholz – Osnabrück Hbf', 'Rollbahn · KBS 385', 'DE', ['Bremen Hauptbahnhof', 'Diepholz', 'Osnabrück Hauptbahnhof'], 200, 0.01, ic_label='IC', num=306),
+ spec('lodz-warszawa', 'Łódź Fabryczna – Koluszki – Skierniewice – Warszawa Zachodnia', 'Linia 17 / 1', 'PL', ['Łódź Fabryczna', 'Koluszki', 'Skierniewice', 'Warszawa Zachodnia'], 160, 0.01, ic_label='IC', ic=['pkp_ed160'], num=307),
+ spec('praha-ceske-budejovice', 'Praha hl.n. – Benešov – Tábor – České Budějovice', '4. koridor (trať 220)', 'CZ', ['Praha hlavní nádraží', 'Benešov u Prahy', 'Tábor', 'České Budějovice'], 160, 0.017, ic_label='R', ic=['cd_regiopanter'], el='3 kV DC / 25 kV 50 Hz', num=308),
+ spec('stockholm-vasteras', 'Stockholm C – Sundbyberg – Bålsta – Enköping – Västerås C', 'Mälarbanan', 'SE', ['Stockholm Central', 'Sundbyberg', 'Bålsta', 'Enköping', 'Västerås Central'], 200, 0.01, ic_label='Regional', ic=['sj_x55'], num=309),
+]
+
+NEW += [  # batch 5
+ spec('hannover-magdeburg', 'Hannover Hbf – Braunschweig – Helmstedt – Magdeburg Hbf', 'KBS 310 / 320', 'DE', ['Hannover Hauptbahnhof', 'Braunschweig Hauptbahnhof', 'Helmstedt', 'Magdeburg Hauptbahnhof'], 160, 0.0125, ic_label='IC / RE', num=311),
+ spec('augsburg-nuernberg', 'Augsburg Hbf – Donauwörth – Treuchtlingen – Nürnberg Hbf', 'KBS 900 / 910', 'DE', ['Augsburg Hauptbahnhof', 'Donauwörth', 'Treuchtlingen', 'Nürnberg Hauptbahnhof'], 160, 0.0125, ic_label='IC / RE', num=312),
+ spec('karlsruhe-stuttgart', 'Karlsruhe Hbf – Pforzheim – Mühlacker – Vaihingen (Enz) – Stuttgart Hbf', 'KBS 770 / Residenzbahn', 'DE', ['Karlsruhe Hauptbahnhof', 'Pforzheim Hauptbahnhof', 'Mühlacker', 'Vaihingen (Enz)', 'Stuttgart Hauptbahnhof'], 160, 0.0125, ic_label='IC / RE', num=313),
+ spec('nuernberg-regensburg', 'Nürnberg Hbf – Neumarkt (Oberpf) – Regensburg Hbf', 'KBS 880', 'DE', ['Nürnberg Hauptbahnhof', 'Neumarkt (Oberpf)', 'Regensburg Hauptbahnhof'], 160, 0.015, ic_label='ICE / RE', num=314),
+ spec('zuerich-st-gallen', 'Zürich HB – Winterthur – St. Gallen', 'Linie Zürich–Winterthur–St. Gallen', 'CH', ['Zürich Hauptbahnhof', 'Winterthur', 'St. Gallen'], 160, 0.02, ic_label='IC 1', num=315),
+ spec('leuven-liege', 'Leuven – Tienen – Landen – Liège-Guillemins', 'Lijn 36 / HSL 2', 'BE', ['Leuven', 'Tienen', 'Landen', 'Liège-Guillemins'], 160, 0.02, ic_label='IC', num=316),
+]
+
+NEW += [  # batch 6: regionale lijnen met veel haltes
+ spec('ulm-friedrichshafen', 'Ulm Hbf – Biberach (Riß) – Ravensburg – Friedrichshafen Stadt', 'Südbahn · KBS 751', 'DE', ['Ulm Hauptbahnhof', 'Biberach (Riß)', 'Ravensburg', 'Friedrichshafen Stadt'], 160, 0.01, ic_label='IC / RE', num=321),
+ spec('mannheim-karlsruhe', 'Mannheim Hbf – Schwetzingen – Hockenheim – Graben-Neudorf – Karlsruhe Hbf', 'Rheinbahn · KBS 700', 'DE', ['Mannheim Hauptbahnhof', 'Schwetzingen', 'Hockenheim', 'Graben-Neudorf', 'Karlsruhe Hauptbahnhof'], 160, 0.01, ic_label='RE', num=322),
+ spec('zwolle-leeuwarden', 'Zwolle – Meppel – Heerenveen – Leeuwarden', 'Staatslijn A', 'NL', ['Zwolle', 'Meppel', 'Heerenveen', 'Leeuwarden'], 140, 0.01, ic_label='Intercity', ic_every=30, num=323),
+ spec('breda-eindhoven', 'Breda – Tilburg – Eindhoven Centraal', 'Staatslijn E', 'NL', ['Breda', 'Tilburg', 'Eindhoven Centraal'], 140, 0.01, ic_label='Intercity', ic_every=30, num=324),
+ spec('lausanne-brig', 'Lausanne – Montreux – Martigny – Sion – Brig', 'Simplonlinie', 'CH', ['Lausanne', 'Montreux', 'Martigny', 'Sion', 'Brig'], 160, 0.015, ic_label='IR 90 / IC', num=325),
+ spec('zuerich-luzern', 'Zürich HB – Thalwil – Zug – Luzern', 'Zimmerberg / Zug–Luzern', 'CH', ['Zürich Hauptbahnhof', 'Thalwil', 'Zug', 'Luzern'], 160, 0.02, ic_label='IR / IC', num=326),
+]
+
+NEW += [  # batch 7
+ spec('olten-luzern', 'Olten – Zofingen – Sursee – Luzern', 'Linie Olten–Luzern', 'CH', ['Olten', 'Zofingen', 'Sursee', 'Luzern'], 140, 0.015, ic_label='IR / IC', num=331, minSpacing=1200),
+ spec('halle-magdeburg', 'Halle (Saale) Hbf – Köthen – Schönebeck (Elbe) – Magdeburg Hbf', 'KBS 340', 'DE', ['Halle (Saale) Hauptbahnhof', 'Köthen', 'Schönebeck (Elbe)', 'Magdeburg Hauptbahnhof'], 160, 0.01, ic_label='IC / RE', num=332, minSpacing=1200),
+]
+NEW = [x for x in NEW if x['id'] not in ('zuerich-luzern', 'olten-luzern')]  # Luzern: kopstation niet bereikbaar in de graaf  # Zug–Luzern: geen doorgaande route in de graaf (richtingsvergrendeling), niet speelbaar
+
+NEW += [  # batch 8: koppeling Duits ↔ Zwitsers net (echte ICE-verbinding Basel Bad Bf – Basel SBB)
+ spec('basel-verbindungsbahn', 'Basel Badischer Bahnhof – Rheinbrücke – Basel SBB', 'Basler Verbindungsbahn', 'CH', ['Basel Badischer Bahnhof', 'Basel SBB'], 80, 0.02, ic_label='ICE / IC', ic=['ice4'], ccs='DE,CH', el='15 kV 16,7 Hz', prot='PZB / ZUB / ETCS', num=341, loc=False),
+]
 import os
 if os.path.exists('tools/routegen/via_overrides.json'):
     O = json.load(open('tools/routegen/via_overrides.json'))
+    MS = set(O.pop('__minSpacing1200__', []))  # regionale lijnen: alle echte haltes (min. 1,2 km uit elkaar)
+    REP = O.pop('__replace__', {})  # vervangen routes (ontbrekende grensbrug Frankfurt (Oder)–Słubice; gat bij Montpellier)
     for s_ in NEW:
         if s_['id'] in O: s_.update(O[s_['id']])
+    for k, v in REP.items():
+        NEW = [x for x in NEW if x['id'] != k] + (v if isinstance(v, list) else [v])
+    for s_ in NEW:
+        if s_['id'] in MS: s_['minSpacing'] = 1200
 # Spanje: de OSM/Overture-graaf onderscheidt Iberisch breedspoor niet van normaalspoor. Alleen trajecten waarvan
 # gecontroleerd is dat ze uitsluitend over de normaalspoor-LAV lopen (alleen LAV-stations op de route) blijven over.
 ES_DROP = {'barcelona-figueres', 'cordoba-malaga'}

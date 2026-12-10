@@ -1,0 +1,209 @@
+{
+ "routeId": "karlsruhe-stuttgart",
+ "note": "Gegenereerde dienstregeling naar het patroon van het werkelijke aanbod (geen officiële dienstregeling).",
+ "lines": [
+  {
+   "id": "IC",
+   "product": "IC",
+   "label": "IC / RE",
+   "trains": [
+    "ice4",
+    "ice3"
+   ],
+   "every": 60,
+   "dwell": 60,
+   "freight": false,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "05:40",
+     "last": "22:10",
+     "stops": [
+      "karlsruhe-hauptbahnhof",
+      "karlsruhe-durlach",
+      "grotzingen",
+      "grotzingen-krappmuhlenweg",
+      "berghausen-baden",
+      "wilferdingen-singen",
+      "pforzheim-hauptbahnhof",
+      "muhlacker",
+      "illingen-wurttemberg",
+      "vaihingen-enz",
+      "sachsenheim",
+      "bietigheim-bissingen",
+      "tamm-wurttemberg",
+      "asperg",
+      "ludwigsburg",
+      "kornwestheim-personenbahnhof",
+      "stuttgart-zuffenhausen",
+      "stuttgart-hauptbahnhof"
+     ],
+     "origin": "Karlsruhe Hauptbahnhof",
+     "dest": "Stuttgart Hauptbahnhof",
+     "num": 31301
+    },
+    {
+     "dir": -1,
+     "first": "05:40",
+     "last": "22:10",
+     "stops": [
+      "stuttgart-hauptbahnhof",
+      "stuttgart-zuffenhausen",
+      "kornwestheim-personenbahnhof",
+      "ludwigsburg",
+      "asperg",
+      "tamm-wurttemberg",
+      "bietigheim-bissingen",
+      "sachsenheim",
+      "vaihingen-enz",
+      "illingen-wurttemberg",
+      "muhlacker",
+      "pforzheim-hauptbahnhof",
+      "wilferdingen-singen",
+      "berghausen-baden",
+      "grotzingen-krappmuhlenweg",
+      "grotzingen",
+      "karlsruhe-durlach",
+      "karlsruhe-hauptbahnhof"
+     ],
+     "origin": "Stuttgart Hauptbahnhof",
+     "dest": "Karlsruhe Hauptbahnhof",
+     "num": 31302
+    }
+   ]
+  },
+  {
+   "id": "R",
+   "product": "RE",
+   "label": "Regional-Express",
+   "trains": [
+    "talent2",
+    "kiss",
+    "mireo"
+   ],
+   "every": 60,
+   "dwell": 40,
+   "freight": false,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "05:20",
+     "last": "22:20",
+     "stops": [
+      "karlsruhe-hauptbahnhof",
+      "karlsruhe-durlach",
+      "grotzingen",
+      "grotzingen-krappmuhlenweg",
+      "berghausen-baden",
+      "sollingen-reetzstrasse",
+      "kleinsteinbach",
+      "wilferdingen-singen",
+      "konigsbach-baden",
+      "bilfingen",
+      "ersingen-west",
+      "ispringen",
+      "pforzheim-hauptbahnhof",
+      "eutingen-baden",
+      "niefern",
+      "enzberg",
+      "muhlacker",
+      "illingen-wurttemberg",
+      "vaihingen-enz",
+      "sersheim",
+      "sachsenheim",
+      "bietigheim-bissingen",
+      "tamm-wurttemberg",
+      "asperg",
+      "ludwigsburg",
+      "kornwestheim-personenbahnhof",
+      "stuttgart-zuffenhausen",
+      "stuttgart-feuerbach",
+      "stuttgart-nordbahnhof",
+      "stuttgart-hauptbahnhof"
+     ],
+     "origin": "Karlsruhe Hauptbahnhof",
+     "dest": "Stuttgart Hauptbahnhof",
+     "num": 31351
+    },
+    {
+     "dir": -1,
+     "first": "05:20",
+     "last": "22:20",
+     "stops": [
+      "stuttgart-hauptbahnhof",
+      "stuttgart-nordbahnhof",
+      "stuttgart-feuerbach",
+      "stuttgart-zuffenhausen",
+      "kornwestheim-personenbahnhof",
+      "ludwigsburg",
+      "asperg",
+      "tamm-wurttemberg",
+      "bietigheim-bissingen",
+      "sachsenheim",
+      "sersheim",
+      "vaihingen-enz",
+      "illingen-wurttemberg",
+      "muhlacker",
+      "enzberg",
+      "niefern",
+      "eutingen-baden",
+      "pforzheim-hauptbahnhof",
+      "ispringen",
+      "ersingen-west",
+      "bilfingen",
+      "konigsbach-baden",
+      "wilferdingen-singen",
+      "kleinsteinbach",
+      "sollingen-reetzstrasse",
+      "berghausen-baden",
+      "grotzingen-krappmuhlenweg",
+      "grotzingen",
+      "karlsruhe-durlach",
+      "karlsruhe-hauptbahnhof"
+     ],
+     "origin": "Stuttgart Hauptbahnhof",
+     "dest": "Karlsruhe Hauptbahnhof",
+     "num": 31352
+    }
+   ]
+  },
+  {
+   "id": "GZ",
+   "product": "GZ",
+   "label": "Goederentrein",
+   "trains": [
+    "br185",
+    "br193"
+   ],
+   "every": 120,
+   "dwell": 60,
+   "freight": true,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "05:10",
+     "last": "21:10",
+     "stops": [
+      "karlsruhe-hauptbahnhof",
+      "stuttgart-hauptbahnhof"
+     ],
+     "origin": "Karlsruhe Hauptbahnhof",
+     "dest": "Stuttgart Hauptbahnhof",
+     "num": 31381
+    },
+    {
+     "dir": -1,
+     "first": "05:10",
+     "last": "21:10",
+     "stops": [
+      "stuttgart-hauptbahnhof",
+      "karlsruhe-hauptbahnhof"
+     ],
+     "origin": "Stuttgart Hauptbahnhof",
+     "dest": "Karlsruhe Hauptbahnhof",
+     "num": 31382
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,233 @@
+{
+ "routeId": "leipzig-hof",
+ "note": "Gegenereerde dienstregeling naar het patroon van het werkelijke aanbod (geen officiële dienstregeling).",
+ "lines": [
+  {
+   "id": "IC",
+   "product": "IC",
+   "label": "RE",
+   "trains": [
+    "ice4",
+    "ice3"
+   ],
+   "every": 60,
+   "dwell": 60,
+   "freight": false,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "05:40",
+     "last": "22:10",
+     "stops": [
+      "leipzig-hauptbahnhof",
+      "leipzig-wilhelm-leuschner-platz",
+      "leipzig-connewitz",
+      "markkleeberg-gaschwitz",
+      "bohlen-b-leipzig",
+      "neukieritzsch",
+      "regis-breitingen",
+      "altenburg",
+      "lehndorf-kr-altenburg",
+      "gossnitz",
+      "werdau",
+      "neumark-sachs",
+      "reichenbach-vogtl-ob-bf",
+      "herlasgrun",
+      "plauen-vogtl-ob-bf",
+      "mehltheuer",
+      "schonberg-vogtl",
+      "reuth-b-plauen-vogtl",
+      "gutenfurst",
+      "hof-neuhof",
+      "hof-hauptbahnhof"
+     ],
+     "origin": "Leipzig Hauptbahnhof",
+     "dest": "Hof Hauptbahnhof",
+     "num": 30201
+    },
+    {
+     "dir": -1,
+     "first": "05:40",
+     "last": "22:10",
+     "stops": [
+      "hof-hauptbahnhof",
+      "hof-neuhof",
+      "gutenfurst",
+      "reuth-b-plauen-vogtl",
+      "schonberg-vogtl",
+      "mehltheuer",
+      "plauen-vogtl-ob-bf",
+      "herlasgrun",
+      "reichenbach-vogtl-ob-bf",
+      "neumark-sachs",
+      "werdau",
+      "gossnitz",
+      "lehndorf-kr-altenburg",
+      "altenburg",
+      "regis-breitingen",
+      "neukieritzsch",
+      "bohlen-b-leipzig",
+      "markkleeberg-gaschwitz",
+      "leipzig-connewitz",
+      "leipzig-wilhelm-leuschner-platz",
+      "leipzig-hauptbahnhof"
+     ],
+     "origin": "Hof Hauptbahnhof",
+     "dest": "Leipzig Hauptbahnhof",
+     "num": 30202
+    }
+   ]
+  },
+  {
+   "id": "R",
+   "product": "RE",
+   "label": "Regional-Express",
+   "trains": [
+    "talent2",
+    "kiss",
+    "mireo"
+   ],
+   "every": 60,
+   "dwell": 40,
+   "freight": false,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "05:20",
+     "last": "22:20",
+     "stops": [
+      "leipzig-hauptbahnhof",
+      "leipzig-wilhelm-leuschner-platz",
+      "leipzig-mdr",
+      "leipzig-connewitz",
+      "markkleeberg-nord",
+      "markkleeberg-grossstadteln",
+      "markkleeberg-gaschwitz",
+      "grossdeuben",
+      "bohlen-b-leipzig",
+      "bohlen-werke",
+      "neukieritzsch",
+      "regis-breitingen",
+      "treben-lehma",
+      "altenburg",
+      "lehndorf-kr-altenburg",
+      "gossnitz",
+      "ponitz",
+      "crimmitschau",
+      "schweinsburg-culten",
+      "werdau-nord",
+      "werdau",
+      "neumark-sachs",
+      "reichenbach-vogtl-ob-bf",
+      "netzschkau",
+      "limbach-vogtl",
+      "herlasgrun",
+      "ruppertsgrun",
+      "jocketa",
+      "jossnitz",
+      "plauen-vogtl-ob-bf",
+      "syrau",
+      "mehltheuer",
+      "schonberg-vogtl",
+      "reuth-b-plauen-vogtl",
+      "grobau",
+      "gutenfurst",
+      "feilitzsch",
+      "hof-neuhof",
+      "hof-hauptbahnhof"
+     ],
+     "origin": "Leipzig Hauptbahnhof",
+     "dest": "Hof Hauptbahnhof",
+     "num": 30251
+    },
+    {
+     "dir": -1,
+     "first": "05:20",
+     "last": "22:20",
+     "stops": [
+      "hof-hauptbahnhof",
+      "hof-neuhof",
+      "feilitzsch",
+      "gutenfurst",
+      "grobau",
+      "reuth-b-plauen-vogtl",
+      "schonberg-vogtl",
+      "mehltheuer",
+      "syrau",
+      "plauen-vogtl-ob-bf",
+      "jossnitz",
+      "jocketa",
+      "ruppertsgrun",
+      "herlasgrun",
+      "limbach-vogtl",
+      "netzschkau",
+      "reichenbach-vogtl-ob-bf",
+      "neumark-sachs",
+      "werdau",
+      "werdau-nord",
+      "schweinsburg-culten",
+      "crimmitschau",
+      "ponitz",
+      "gossnitz",
+      "lehndorf-kr-altenburg",
+      "altenburg",
+      "treben-lehma",
+      "regis-breitingen",
+      "neukieritzsch",
+      "bohlen-werke",
+      "bohlen-b-leipzig",
+      "grossdeuben",
+      "markkleeberg-gaschwitz",
+      "markkleeberg-grossstadteln",
+      "markkleeberg-nord",
+      "leipzig-connewitz",
+      "leipzig-mdr",
+      "leipzig-wilhelm-leuschner-platz",
+      "leipzig-hauptbahnhof"
+     ],
+     "origin": "Hof Hauptbahnhof",
+     "dest": "Leipzig Hauptbahnhof",
+     "num": 30252
+    }
+   ]
+  },
+  {
+   "id": "GZ",
+   "product": "GZ",
+   "label": "Goederentrein",
+   "trains": [
+    "br185",
+    "br193"
+   ],
+   "every": 120,
+   "dwell": 60,
+   "freight": true,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "05:10",
+     "last": "21:10",
+     "stops": [
+      "leipzig-hauptbahnhof",
+      "hof-hauptbahnhof"
+     ],
+     "origin": "Leipzig Hauptbahnhof",
+     "dest": "Hof Hauptbahnhof",
+     "num": 30281
+    },
+    {
+     "dir": -1,
+     "first": "05:10",
+     "last": "21:10",
+     "stops": [
+      "hof-hauptbahnhof",
+      "leipzig-hauptbahnhof"
+     ],
+     "origin": "Hof Hauptbahnhof",
+     "dest": "Leipzig Hauptbahnhof",
+     "num": 30282
+    }
+   ]
+  }
+ ]
+}

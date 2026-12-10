@@ -50,6 +50,30 @@
     ],
     "first": "Hamburg Hauptbahnhof",
     "last": "Bremen Hauptbahnhof"
+   },
+   {
+    "route": "hamburg-kiel",
+    "routeName": "Hamburg Hbf – Neumünster – Kiel Hbf",
+    "station": "hamburg-hauptbahnhof",
+    "name": "Hamburg Hauptbahnhof",
+    "pos": "start",
+    "dirs": [
+     1
+    ],
+    "first": "Hamburg Hauptbahnhof",
+    "last": "Kiel Hauptbahnhof"
+   },
+   {
+    "route": "hamburg-luebeck",
+    "routeName": "Hamburg Hbf – Bad Oldesloe – Lübeck Hbf",
+    "station": "hamburg-hauptbahnhof",
+    "name": "Hamburg Hauptbahnhof",
+    "pos": "start",
+    "dirs": [
+     1
+    ],
+    "first": "Hamburg Hauptbahnhof",
+    "last": "Lübeck Hauptbahnhof"
    }
   ],
   "uic:8001134": [
@@ -128,6 +152,30 @@
     ],
     "first": "Hannover Hauptbahnhof",
     "last": "Osnabrück Hauptbahnhof"
+   },
+   {
+    "route": "dortmund-hannover",
+    "routeName": "Dortmund Hbf – Hamm – Gütersloh – Bielefeld – Minden – Hannover Hbf",
+    "station": "hannover-hauptbahnhof",
+    "name": "Hannover Hauptbahnhof",
+    "pos": "end",
+    "dirs": [
+     -1
+    ],
+    "first": "Dortmund Hbf",
+    "last": "Hannover Hauptbahnhof"
+   },
+   {
+    "route": "hannover-magdeburg",
+    "routeName": "Hannover Hbf – Braunschweig – Helmstedt – Magdeburg Hbf",
+    "station": "hannover-hauptbahnhof",
+    "name": "Hannover Hauptbahnhof",
+    "pos": "start",
+    "dirs": [
+     1
+    ],
+    "first": "Hannover Hauptbahnhof",
+    "last": "Magdeburg Hauptbahnhof"
    }
   ],
   "uic:8891702": [
@@ -442,6 +490,74 @@
     ],
     "first": "Hasselt",
     "last": "Leuven"
+   },
+   {
+    "route": "leuven-liege",
+    "routeName": "Leuven – Tienen – Landen – Liège-Guillemins",
+    "station": "leuven",
+    "name": "Leuven",
+    "pos": "start",
+    "dirs": [
+     1
+    ],
+    "first": "Leuven",
+    "last": "Liège-Guillemins"
+   }
+  ],
+  "uic:8841319": [
+   {
+    "route": "brussel-koeln",
+    "routeName": "Brussel – Leuven – Luik – Aken – Keulen",
+    "station": "bierset-awans",
+    "name": "Bierset-Awans",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Brussel-Zuid",
+    "last": "Köln Hauptbahnhof"
+   },
+   {
+    "route": "leuven-liege",
+    "routeName": "Leuven – Tienen – Landen – Liège-Guillemins",
+    "station": "bierset-awans",
+    "name": "Bierset-Awans",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Leuven",
+    "last": "Liège-Guillemins"
+   }
+  ],
+  "uic:8841202": [
+   {
+    "route": "brussel-koeln",
+    "routeName": "Brussel – Leuven – Luik – Aken – Keulen",
+    "station": "ans",
+    "name": "Ans",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Brussel-Zuid",
+    "last": "Köln Hauptbahnhof"
+   },
+   {
+    "route": "leuven-liege",
+    "routeName": "Leuven – Tienen – Landen – Liège-Guillemins",
+    "station": "ans",
+    "name": "Ans",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Leuven",
+    "last": "Liège-Guillemins"
    }
   ],
   "uic:8841004": [
@@ -481,6 +597,18 @@
     ],
     "first": "Liège-Guillemins",
     "last": "Mons"
+   },
+   {
+    "route": "leuven-liege",
+    "routeName": "Leuven – Tienen – Landen – Liège-Guillemins",
+    "station": "liege-guillemins",
+    "name": "Liège-Guillemins",
+    "pos": "end",
+    "dirs": [
+     -1
+    ],
+    "first": "Leuven",
+    "last": "Liège-Guillemins"
    }
   ],
   "uic:8842002": [
@@ -559,6 +687,18 @@
     ],
     "first": "Köln Hauptbahnhof",
     "last": "Dortmund Hbf"
+   },
+   {
+    "route": "koeln-au",
+    "routeName": "Köln Hbf – Siegburg/Bonn – Hennef – Eitorf – Au (Sieg)",
+    "station": "koln-hauptbahnhof",
+    "name": "Köln Hauptbahnhof",
+    "pos": "start",
+    "dirs": [
+     1
+    ],
+    "first": "Köln Hauptbahnhof",
+    "last": "Au (Sieg)"
    }
   ],
   "uic:8821006": [
@@ -897,6 +1037,118 @@
     "last": "Lille-Europe"
    }
   ],
+  "uic:8003370": [
+   {
+    "route": "koeln-frankfurt",
+    "routeName": "Köln – Siegburg/Bonn – Montabaur – Frankfurt Flughafen – Frankfurt (Main) Hbf",
+    "station": "koln-airport-businesspark",
+    "name": "Köln Airport-Businesspark",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Köln Hbf",
+    "last": "Frankfurt (Main) Hbf"
+   },
+   {
+    "route": "koeln-au",
+    "routeName": "Köln Hbf – Siegburg/Bonn – Hennef – Eitorf – Au (Sieg)",
+    "station": "koln-airport-businesspark",
+    "name": "Köln Airport-Businesspark",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Köln Hauptbahnhof",
+    "last": "Au (Sieg)"
+   }
+  ],
+  "uic:8004869": [
+   {
+    "route": "koeln-frankfurt",
+    "routeName": "Köln – Siegburg/Bonn – Montabaur – Frankfurt Flughafen – Frankfurt (Main) Hbf",
+    "station": "porz-rhein",
+    "name": "Porz (Rhein)",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Köln Hbf",
+    "last": "Frankfurt (Main) Hbf"
+   },
+   {
+    "route": "koeln-au",
+    "routeName": "Köln Hbf – Siegburg/Bonn – Hennef – Eitorf – Au (Sieg)",
+    "station": "porz-rhein",
+    "name": "Porz (Rhein)",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Köln Hauptbahnhof",
+    "last": "Au (Sieg)"
+   }
+  ],
+  "uic:8005629": [
+   {
+    "route": "koeln-frankfurt",
+    "routeName": "Köln – Siegburg/Bonn – Montabaur – Frankfurt Flughafen – Frankfurt (Main) Hbf",
+    "station": "spich",
+    "name": "Spich",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Köln Hbf",
+    "last": "Frankfurt (Main) Hbf"
+   },
+   {
+    "route": "koeln-au",
+    "routeName": "Köln Hbf – Siegburg/Bonn – Hennef – Eitorf – Au (Sieg)",
+    "station": "spich",
+    "name": "Spich",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Köln Hauptbahnhof",
+    "last": "Au (Sieg)"
+   }
+  ],
+  "uic:8005556": [
+   {
+    "route": "koeln-frankfurt",
+    "routeName": "Köln – Siegburg/Bonn – Montabaur – Frankfurt Flughafen – Frankfurt (Main) Hbf",
+    "station": "siegburg-bonn",
+    "name": "Siegburg/Bonn",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Köln Hbf",
+    "last": "Frankfurt (Main) Hbf"
+   },
+   {
+    "route": "koeln-au",
+    "routeName": "Köln Hbf – Siegburg/Bonn – Hennef – Eitorf – Au (Sieg)",
+    "station": "siegburg-bonn",
+    "name": "Siegburg/Bonn",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Köln Hauptbahnhof",
+    "last": "Au (Sieg)"
+   }
+  ],
   "uic:8011068": [
    {
     "route": "koeln-frankfurt",
@@ -933,6 +1185,18 @@
     ],
     "first": "Frankfurt (Main) Hauptbahnhof",
     "last": "Nürnberg Hauptbahnhof"
+   },
+   {
+    "route": "kassel-frankfurt",
+    "routeName": "Kassel-Wilhelmshöhe – Treysa – Marburg – Gießen – Friedberg – Frankfurt (Main) Hbf",
+    "station": "frankfurt-main-hauptbahnhof",
+    "name": "Frankfurt (Main) Hauptbahnhof",
+    "pos": "end",
+    "dirs": [
+     -1
+    ],
+    "first": "Kassel-Wilhelmshöhe",
+    "last": "Frankfurt (Main) Hauptbahnhof"
    }
   ],
   "uic:8822004": [
@@ -1071,6 +1335,174 @@
     "last": "Zeebrugge-Strand"
    }
   ],
+  "uic:8005887": [
+   {
+    "route": "hamburg-odense",
+    "routeName": "Hamburg – Neumünster – Rendsburg – Flensburg – Padborg – Odense",
+    "station": "tornesch",
+    "name": "Tornesch",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Hamburg Hbf",
+    "last": "Odense"
+   },
+   {
+    "route": "hamburg-kiel",
+    "routeName": "Hamburg Hbf – Neumünster – Kiel Hbf",
+    "station": "tornesch",
+    "name": "Tornesch",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Hamburg Hauptbahnhof",
+    "last": "Kiel Hauptbahnhof"
+   }
+  ],
+  "uic:8000092": [
+   {
+    "route": "hamburg-odense",
+    "routeName": "Hamburg – Neumünster – Rendsburg – Flensburg – Padborg – Odense",
+    "station": "elmshorn",
+    "name": "Elmshorn",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Hamburg Hbf",
+    "last": "Odense"
+   },
+   {
+    "route": "hamburg-kiel",
+    "routeName": "Hamburg Hbf – Neumünster – Kiel Hbf",
+    "station": "elmshorn",
+    "name": "Elmshorn",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Hamburg Hauptbahnhof",
+    "last": "Kiel Hauptbahnhof"
+   }
+  ],
+  "uic:8001387": [
+   {
+    "route": "hamburg-odense",
+    "routeName": "Hamburg – Neumünster – Rendsburg – Flensburg – Padborg – Odense",
+    "station": "dauenhof",
+    "name": "Dauenhof",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Hamburg Hbf",
+    "last": "Odense"
+   },
+   {
+    "route": "hamburg-kiel",
+    "routeName": "Hamburg Hbf – Neumünster – Kiel Hbf",
+    "station": "dauenhof",
+    "name": "Dauenhof",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Hamburg Hauptbahnhof",
+    "last": "Kiel Hauptbahnhof"
+   }
+  ],
+  "uic:8006572": [
+   {
+    "route": "hamburg-odense",
+    "routeName": "Hamburg – Neumünster – Rendsburg – Flensburg – Padborg – Odense",
+    "station": "wrist",
+    "name": "Wrist",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Hamburg Hbf",
+    "last": "Odense"
+   },
+   {
+    "route": "hamburg-kiel",
+    "routeName": "Hamburg Hbf – Neumünster – Kiel Hbf",
+    "station": "wrist",
+    "name": "Wrist",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Hamburg Hauptbahnhof",
+    "last": "Kiel Hauptbahnhof"
+   }
+  ],
+  "uic:8001190": [
+   {
+    "route": "hamburg-odense",
+    "routeName": "Hamburg – Neumünster – Rendsburg – Flensburg – Padborg – Odense",
+    "station": "brokstedt",
+    "name": "Brokstedt",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Hamburg Hbf",
+    "last": "Odense"
+   },
+   {
+    "route": "hamburg-kiel",
+    "routeName": "Hamburg Hbf – Neumünster – Kiel Hbf",
+    "station": "brokstedt",
+    "name": "Brokstedt",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Hamburg Hauptbahnhof",
+    "last": "Kiel Hauptbahnhof"
+   }
+  ],
+  "uic:8000271": [
+   {
+    "route": "hamburg-odense",
+    "routeName": "Hamburg – Neumünster – Rendsburg – Flensburg – Padborg – Odense",
+    "station": "neumunster",
+    "name": "Neumünster",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Hamburg Hbf",
+    "last": "Odense"
+   },
+   {
+    "route": "hamburg-kiel",
+    "routeName": "Hamburg Hbf – Neumünster – Kiel Hbf",
+    "station": "neumunster",
+    "name": "Neumünster",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Hamburg Hauptbahnhof",
+    "last": "Kiel Hauptbahnhof"
+   }
+  ],
   "uic:8001427": [
    {
     "route": "hamburg-odense",
@@ -1127,6 +1559,201 @@
     "last": "Mons"
    }
   ],
+  "wd:Q801075": [
+   {
+    "route": "rotterdam-amsterdam",
+    "routeName": "Rotterdam Centraal – Den Haag HS – Leiden Centraal – Schiphol – Amsterdam Centraal",
+    "station": "leiden-centraal",
+    "name": "Leiden Centraal",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Rotterdam Centraal",
+    "last": "Amsterdam Centraal"
+   },
+   {
+    "route": "amsterdam-leiden",
+    "routeName": "Amsterdam Centraal – Schiphol Airport – Leiden Centraal",
+    "station": "leiden-centraal",
+    "name": "Leiden Centraal",
+    "pos": "end",
+    "dirs": [
+     -1
+    ],
+    "first": "Amsterdam Centraal",
+    "last": "Leiden Centraal"
+   }
+  ],
+  "wd:Q2186815": [
+   {
+    "route": "rotterdam-amsterdam",
+    "routeName": "Rotterdam Centraal – Den Haag HS – Leiden Centraal – Schiphol – Amsterdam Centraal",
+    "station": "sassenheim",
+    "name": "Sassenheim",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Rotterdam Centraal",
+    "last": "Amsterdam Centraal"
+   },
+   {
+    "route": "amsterdam-leiden",
+    "routeName": "Amsterdam Centraal – Schiphol Airport – Leiden Centraal",
+    "station": "sassenheim",
+    "name": "Sassenheim",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Amsterdam Centraal",
+    "last": "Leiden Centraal"
+   }
+  ],
+  "wd:Q2470891": [
+   {
+    "route": "rotterdam-amsterdam",
+    "routeName": "Rotterdam Centraal – Den Haag HS – Leiden Centraal – Schiphol – Amsterdam Centraal",
+    "station": "nieuw-vennep",
+    "name": "Nieuw Vennep",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Rotterdam Centraal",
+    "last": "Amsterdam Centraal"
+   },
+   {
+    "route": "amsterdam-leiden",
+    "routeName": "Amsterdam Centraal – Schiphol Airport – Leiden Centraal",
+    "station": "nieuw-vennep",
+    "name": "Nieuw Vennep",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Amsterdam Centraal",
+    "last": "Leiden Centraal"
+   }
+  ],
+  "wd:Q800931": [
+   {
+    "route": "rotterdam-amsterdam",
+    "routeName": "Rotterdam Centraal – Den Haag HS – Leiden Centraal – Schiphol – Amsterdam Centraal",
+    "station": "hoofddorp",
+    "name": "Hoofddorp",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Rotterdam Centraal",
+    "last": "Amsterdam Centraal"
+   },
+   {
+    "route": "amsterdam-leiden",
+    "routeName": "Amsterdam Centraal – Schiphol Airport – Leiden Centraal",
+    "station": "hoofddorp",
+    "name": "Hoofddorp",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Amsterdam Centraal",
+    "last": "Leiden Centraal"
+   }
+  ],
+  "uic:8400561": [
+   {
+    "route": "rotterdam-amsterdam",
+    "routeName": "Rotterdam Centraal – Den Haag HS – Leiden Centraal – Schiphol – Amsterdam Centraal",
+    "station": "schiphol-airport",
+    "name": "Schiphol Airport",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Rotterdam Centraal",
+    "last": "Amsterdam Centraal"
+   },
+   {
+    "route": "amsterdam-leiden",
+    "routeName": "Amsterdam Centraal – Schiphol Airport – Leiden Centraal",
+    "station": "schiphol-airport",
+    "name": "Schiphol Airport",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Amsterdam Centraal",
+    "last": "Leiden Centraal"
+   }
+  ],
+  "wd:Q50722": [
+   {
+    "route": "rotterdam-amsterdam",
+    "routeName": "Rotterdam Centraal – Den Haag HS – Leiden Centraal – Schiphol – Amsterdam Centraal",
+    "station": "amsterdam-lelylaan",
+    "name": "Amsterdam Lelylaan",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Rotterdam Centraal",
+    "last": "Amsterdam Centraal"
+   },
+   {
+    "route": "amsterdam-leiden",
+    "routeName": "Amsterdam Centraal – Schiphol Airport – Leiden Centraal",
+    "station": "amsterdam-lelylaan",
+    "name": "Amsterdam Lelylaan",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Amsterdam Centraal",
+    "last": "Leiden Centraal"
+   }
+  ],
+  "wd:Q50721": [
+   {
+    "route": "rotterdam-amsterdam",
+    "routeName": "Rotterdam Centraal – Den Haag HS – Leiden Centraal – Schiphol – Amsterdam Centraal",
+    "station": "amsterdam-sloterdijk",
+    "name": "Amsterdam Sloterdijk",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Rotterdam Centraal",
+    "last": "Amsterdam Centraal"
+   },
+   {
+    "route": "amsterdam-leiden",
+    "routeName": "Amsterdam Centraal – Schiphol Airport – Leiden Centraal",
+    "station": "amsterdam-sloterdijk",
+    "name": "Amsterdam Sloterdijk",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Amsterdam Centraal",
+    "last": "Leiden Centraal"
+   }
+  ],
   "uic:8400058": [
    {
     "route": "rotterdam-amsterdam",
@@ -1151,6 +1778,18 @@
     ],
     "first": "Amsterdam Centraal",
     "last": "Arnhem Centraal"
+   },
+   {
+    "route": "amsterdam-leiden",
+    "routeName": "Amsterdam Centraal – Schiphol Airport – Leiden Centraal",
+    "station": "amsterdam-centraal",
+    "name": "Amsterdam Centraal",
+    "pos": "start",
+    "dirs": [
+     1
+    ],
+    "first": "Amsterdam Centraal",
+    "last": "Leiden Centraal"
    }
   ],
   "uic:8020347": [
@@ -1201,6 +1840,71 @@
     ],
     "first": "Ulm Hauptbahnhof",
     "last": "München Hauptbahnhof"
+   },
+   {
+    "route": "muenchen-regensburg",
+    "routeName": "München Hbf – Landshut – Regensburg Hbf",
+    "station": "munchen-hauptbahnhof",
+    "name": "München Hauptbahnhof",
+    "pos": "start",
+    "dirs": [
+     1
+    ],
+    "first": "München Hauptbahnhof",
+    "last": "Regensburg Hauptbahnhof"
+   },
+   {
+    "route": "muenchen-lindau",
+    "routeName": "München Hbf – Buchloe – Memmingen – Lindau-Reutin",
+    "station": "munchen-hauptbahnhof",
+    "name": "München Hauptbahnhof",
+    "pos": "start",
+    "dirs": [
+     1
+    ],
+    "first": "München Hauptbahnhof",
+    "last": "Lindau-Reutin"
+   }
+  ],
+  "uic:8004179": [
+   {
+    "route": "munchen-garmisch",
+    "routeName": "München Hbf – Weilheim – Murnau – Garmisch-Partenkirchen",
+    "station": "hirschgarten",
+    "name": "Hirschgarten",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "München Hbf",
+    "last": "Garmisch-Partenkirchen"
+   },
+   {
+    "route": "muenchen-regensburg",
+    "routeName": "München Hbf – Landshut – Regensburg Hbf",
+    "station": "hirschgarten",
+    "name": "Hirschgarten",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "München Hauptbahnhof",
+    "last": "Regensburg Hauptbahnhof"
+   },
+   {
+    "route": "muenchen-lindau",
+    "routeName": "München Hbf – Buchloe – Memmingen – Lindau-Reutin",
+    "station": "hirschgarten",
+    "name": "Hirschgarten",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "München Hauptbahnhof",
+    "last": "Lindau-Reutin"
    }
   ],
   "uic:8004158": [
@@ -1229,6 +1933,19 @@
     ],
     "first": "Ulm Hauptbahnhof",
     "last": "München Hauptbahnhof"
+   },
+   {
+    "route": "muenchen-lindau",
+    "routeName": "München Hbf – Buchloe – Memmingen – Lindau-Reutin",
+    "station": "munchen-pasing",
+    "name": "München-Pasing",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "München Hauptbahnhof",
+    "last": "Lindau-Reutin"
    }
   ],
   "uic:8014008": [
@@ -1267,6 +1984,46 @@
     ],
     "first": "Saarbrücken Hauptbahnhof",
     "last": "Mannheim Hauptbahnhof"
+   },
+   {
+    "route": "mannheim-karlsruhe",
+    "routeName": "Mannheim Hbf – Schwetzingen – Hockenheim – Graben-Neudorf – Karlsruhe Hbf",
+    "station": "mannheim-hauptbahnhof",
+    "name": "Mannheim Hauptbahnhof",
+    "pos": "start",
+    "dirs": [
+     1
+    ],
+    "first": "Mannheim Hauptbahnhof",
+    "last": "Karlsruhe Hauptbahnhof"
+   }
+  ],
+  "uic:8101097": [
+   {
+    "route": "semmering",
+    "routeName": "Semmeringbahn: Wien Meidling – Wiener Neustadt – Gloggnitz – Semmering – Mürzzuschlag",
+    "station": "kub",
+    "name": "Küb",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Wien Meidling",
+    "last": "Mürzzuschlag"
+   },
+   {
+    "route": "salzburg-wien",
+    "routeName": "Salzburg Hbf – Linz Hbf – St. Pölten Hbf – Wien Hbf",
+    "station": "redl-zipf",
+    "name": "Redl-Zipf",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Salzburg Hauptbahnhof",
+    "last": "Wien Hauptbahnhof"
    }
   ],
   "uic:8029034": [
@@ -1292,6 +2049,42 @@
      -1
     ],
     "first": "Mannheim Hauptbahnhof",
+    "last": "Stuttgart Hauptbahnhof"
+   },
+   {
+    "route": "stuttgart-singen",
+    "routeName": "Stuttgart Hbf – Horb – Rottweil – Tuttlingen – Singen (Hohentwiel)",
+    "station": "stuttgart-hauptbahnhof",
+    "name": "Stuttgart Hauptbahnhof",
+    "pos": "start",
+    "dirs": [
+     1
+    ],
+    "first": "Stuttgart Hauptbahnhof",
+    "last": "Singen (Hohentwiel)"
+   },
+   {
+    "route": "wuerzburg-stuttgart",
+    "routeName": "Würzburg Hbf – Lauda – Osterburken – Heilbronn – Stuttgart Hbf",
+    "station": "stuttgart-hauptbahnhof",
+    "name": "Stuttgart Hauptbahnhof",
+    "pos": "end",
+    "dirs": [
+     -1
+    ],
+    "first": "Würzburg Hauptbahnhof",
+    "last": "Stuttgart Hauptbahnhof"
+   },
+   {
+    "route": "karlsruhe-stuttgart",
+    "routeName": "Karlsruhe Hbf – Pforzheim – Mühlacker – Vaihingen (Enz) – Stuttgart Hbf",
+    "station": "stuttgart-hauptbahnhof",
+    "name": "Stuttgart Hauptbahnhof",
+    "pos": "end",
+    "dirs": [
+     -1
+    ],
+    "first": "Karlsruhe Hauptbahnhof",
     "last": "Stuttgart Hauptbahnhof"
    }
   ],
@@ -1319,6 +2112,18 @@
     ],
     "first": "Ulm Hauptbahnhof",
     "last": "München Hauptbahnhof"
+   },
+   {
+    "route": "ulm-friedrichshafen",
+    "routeName": "Ulm Hbf – Biberach (Riß) – Ravensburg – Friedrichshafen Stadt",
+    "station": "ulm-hauptbahnhof",
+    "name": "Ulm Hauptbahnhof",
+    "pos": "start",
+    "dirs": [
+     1
+    ],
+    "first": "Ulm Hauptbahnhof",
+    "last": "Friedrichshafen Stadt"
    }
   ],
   "uic:8019021": [
@@ -1375,6 +2180,145 @@
     "last": "Basel Badischer Bahnhof"
    }
   ],
+  "uic:8014554": [
+   {
+    "route": "schwarzwald",
+    "routeName": "Schwarzwaldbahn: Offenburg – Hausach – Triberg – St. Georgen – Villingen – Singen – Konstanz",
+    "station": "engen",
+    "name": "Engen",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Offenburg",
+    "last": "Konstanz"
+   },
+   {
+    "route": "stuttgart-singen",
+    "routeName": "Stuttgart Hbf – Horb – Rottweil – Tuttlingen – Singen (Hohentwiel)",
+    "station": "engen",
+    "name": "Engen",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Stuttgart Hauptbahnhof",
+    "last": "Singen (Hohentwiel)"
+   }
+  ],
+  "uic:8014555": [
+   {
+    "route": "schwarzwald",
+    "routeName": "Schwarzwaldbahn: Offenburg – Hausach – Triberg – St. Georgen – Villingen – Singen – Konstanz",
+    "station": "welschingen-neuhausen",
+    "name": "Welschingen-Neuhausen",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Offenburg",
+    "last": "Konstanz"
+   },
+   {
+    "route": "stuttgart-singen",
+    "routeName": "Stuttgart Hbf – Horb – Rottweil – Tuttlingen – Singen (Hohentwiel)",
+    "station": "welschingen-neuhausen",
+    "name": "Welschingen-Neuhausen",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Stuttgart Hauptbahnhof",
+    "last": "Singen (Hohentwiel)"
+   }
+  ],
+  "uic:8014556": [
+   {
+    "route": "schwarzwald",
+    "routeName": "Schwarzwaldbahn: Offenburg – Hausach – Triberg – St. Georgen – Villingen – Singen – Konstanz",
+    "station": "muhlhausen-bei-engen",
+    "name": "Mühlhausen (bei Engen)",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Offenburg",
+    "last": "Konstanz"
+   },
+   {
+    "route": "stuttgart-singen",
+    "routeName": "Stuttgart Hbf – Horb – Rottweil – Tuttlingen – Singen (Hohentwiel)",
+    "station": "muhlhausen-bei-engen",
+    "name": "Mühlhausen (bei Engen)",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Stuttgart Hauptbahnhof",
+    "last": "Singen (Hohentwiel)"
+   }
+  ],
+  "uic:8063365": [
+   {
+    "route": "schwarzwald",
+    "routeName": "Schwarzwaldbahn: Offenburg – Hausach – Triberg – St. Georgen – Villingen – Singen – Konstanz",
+    "station": "singen-landesgartenschau",
+    "name": "Singen Landesgartenschau",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Offenburg",
+    "last": "Konstanz"
+   },
+   {
+    "route": "stuttgart-singen",
+    "routeName": "Stuttgart Hbf – Horb – Rottweil – Tuttlingen – Singen (Hohentwiel)",
+    "station": "singen-landesgartenschau",
+    "name": "Singen Landesgartenschau",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Stuttgart Hauptbahnhof",
+    "last": "Singen (Hohentwiel)"
+   }
+  ],
+  "uic:8000494": [
+   {
+    "route": "schwarzwald",
+    "routeName": "Schwarzwaldbahn: Offenburg – Hausach – Triberg – St. Georgen – Villingen – Singen – Konstanz",
+    "station": "singen-hohentwiel",
+    "name": "Singen (Hohentwiel)",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Offenburg",
+    "last": "Konstanz"
+   },
+   {
+    "route": "stuttgart-singen",
+    "routeName": "Stuttgart Hbf – Horb – Rottweil – Tuttlingen – Singen (Hohentwiel)",
+    "station": "singen-hohentwiel",
+    "name": "Singen (Hohentwiel)",
+    "pos": "end",
+    "dirs": [
+     -1
+    ],
+    "first": "Stuttgart Hauptbahnhof",
+    "last": "Singen (Hohentwiel)"
+   }
+  ],
   "uic:8400621": [
    {
     "route": "amsterdam-arnhem",
@@ -1400,6 +2344,84 @@
     ],
     "first": "Utrecht Centraal",
     "last": "Eindhoven Centraal"
+   },
+   {
+    "route": "utrecht-zwolle",
+    "routeName": "Utrecht Centraal – Amersfoort Centraal – Zwolle",
+    "station": "utrecht-centraal",
+    "name": "Utrecht Centraal",
+    "pos": "start",
+    "dirs": [
+     1
+    ],
+    "first": "Utrecht Centraal",
+    "last": "Zwolle"
+   }
+  ],
+  "wd:Q47350": [
+   {
+    "route": "zwolle-groningen",
+    "routeName": "Zwolle – Meppel – Assen – Groningen",
+    "station": "zwolle",
+    "name": "Zwolle",
+    "pos": "start",
+    "dirs": [
+     1
+    ],
+    "first": "Zwolle",
+    "last": "Groningen"
+   },
+   {
+    "route": "utrecht-zwolle",
+    "routeName": "Utrecht Centraal – Amersfoort Centraal – Zwolle",
+    "station": "zwolle",
+    "name": "Zwolle",
+    "pos": "end",
+    "dirs": [
+     -1
+    ],
+    "first": "Utrecht Centraal",
+    "last": "Zwolle"
+   },
+   {
+    "route": "zwolle-leeuwarden",
+    "routeName": "Zwolle – Meppel – Heerenveen – Leeuwarden",
+    "station": "zwolle",
+    "name": "Zwolle",
+    "pos": "start",
+    "dirs": [
+     1
+    ],
+    "first": "Zwolle",
+    "last": "Leeuwarden"
+   }
+  ],
+  "wd:Q47343": [
+   {
+    "route": "zwolle-groningen",
+    "routeName": "Zwolle – Meppel – Assen – Groningen",
+    "station": "meppel",
+    "name": "Meppel",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Zwolle",
+    "last": "Groningen"
+   },
+   {
+    "route": "zwolle-leeuwarden",
+    "routeName": "Zwolle – Meppel – Heerenveen – Leeuwarden",
+    "station": "meppel",
+    "name": "Meppel",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Zwolle",
+    "last": "Leeuwarden"
    }
   ],
   "uic:8872009": [
@@ -1485,6 +2507,47 @@
     "last": "Hannover Hauptbahnhof"
    }
   ],
+  "uic:8003064": [
+   {
+    "route": "hamburg-berlin",
+    "routeName": "Hamburg – Ludwigslust – Wittenberge – Berlin-Spandau – Berlin Hbf",
+    "station": "berlin-jungfernheide",
+    "name": "Berlin Jungfernheide",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Hamburg Hauptbahnhof",
+    "last": "Berlin Hauptbahnhof"
+   },
+   {
+    "route": "berlin-hannover",
+    "routeName": "Berlin Hbf – Stendal – Wolfsburg – Hannover Hbf",
+    "station": "berlin-jungfernheide",
+    "name": "Berlin Jungfernheide",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Berlin Hauptbahnhof",
+    "last": "Hannover Hauptbahnhof"
+   },
+   {
+    "route": "berlin-hannover",
+    "routeName": "Berlin Hbf – Stendal – Wolfsburg – Hannover Hbf",
+    "station": "immensen-arpke",
+    "name": "Immensen-Arpke",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Berlin Hauptbahnhof",
+    "last": "Hannover Hauptbahnhof"
+   }
+  ],
   "uic:8065969": [
    {
     "route": "hamburg-berlin",
@@ -1521,6 +2584,30 @@
     ],
     "first": "Berlin Hauptbahnhof",
     "last": "Hannover Hauptbahnhof"
+   },
+   {
+    "route": "magdeburg-berlin",
+    "routeName": "Magdeburg Hbf – Brandenburg – Potsdam – Berlin Hbf",
+    "station": "berlin-hauptbahnhof",
+    "name": "Berlin Hauptbahnhof",
+    "pos": "end",
+    "dirs": [
+     -1
+    ],
+    "first": "Magdeburg Hauptbahnhof",
+    "last": "Berlin Hauptbahnhof"
+   },
+   {
+    "route": "berlin-rostock",
+    "routeName": "Berlin Hbf – Oranienburg – Neustrelitz – Waren (Müritz) – Rostock Hbf",
+    "station": "berlin-hauptbahnhof",
+    "name": "Berlin Hauptbahnhof",
+    "pos": "start",
+    "dirs": [
+     1
+    ],
+    "first": "Berlin Hauptbahnhof",
+    "last": "Rostock Hauptbahnhof"
    }
   ],
   "uic:8503000": [
@@ -1547,6 +2634,18 @@
     ],
     "first": "Basel SBB",
     "last": "Zürich Hauptbahnhof"
+   },
+   {
+    "route": "zuerich-st-gallen",
+    "routeName": "Zürich HB – Winterthur – St. Gallen",
+    "station": "zurich-hauptbahnhof",
+    "name": "Zürich Hauptbahnhof",
+    "pos": "start",
+    "dirs": [
+     1
+    ],
+    "first": "Zürich Hauptbahnhof",
+    "last": "St. Gallen"
    }
   ],
   "uic:8600087": [
@@ -1599,6 +2698,18 @@
     ],
     "first": "Basel SBB",
     "last": "Zürich Hauptbahnhof"
+   },
+   {
+    "route": "basel-verbindungsbahn",
+    "routeName": "Basel Badischer Bahnhof – Rheinbrücke – Basel SBB",
+    "station": "basel-sbb",
+    "name": "Basel SBB",
+    "pos": "end",
+    "dirs": [
+     -1
+    ],
+    "first": "Basel Badischer Bahnhof",
+    "last": "Basel SBB"
    }
   ],
   "uic:8500020": [
@@ -1653,6 +2764,18 @@
     ],
     "first": "Bern",
     "last": "Interlaken Ost"
+   },
+   {
+    "route": "bern-lausanne",
+    "routeName": "Bern – Fribourg/Freiburg – Lausanne",
+    "station": "bern",
+    "name": "Bern",
+    "pos": "start",
+    "dirs": [
+     1
+    ],
+    "first": "Bern",
+    "last": "Lausanne"
    }
   ],
   "uic:8831005": [
@@ -1679,6 +2802,88 @@
     ],
     "first": "Hasselt",
     "last": "Leuven"
+   }
+  ],
+  "uic:8006713": [
+   {
+    "route": "koeln-dortmund",
+    "routeName": "Köln Hbf – Düsseldorf – Duisburg – Essen – Bochum – Dortmund",
+    "station": "leverkusen-mitte",
+    "name": "Leverkusen Mitte",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Köln Hauptbahnhof",
+    "last": "Dortmund Hbf"
+   },
+   {
+    "route": "leipzig-hof",
+    "routeName": "Leipzig Hbf – Altenburg – Werdau – Reichenbach – Plauen – Hof Hbf",
+    "station": "syrau",
+    "name": "Syrau",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Leipzig Hauptbahnhof",
+    "last": "Hof Hauptbahnhof"
+   }
+  ],
+  "uic:8006226": [
+   {
+    "route": "koeln-dortmund",
+    "routeName": "Köln Hbf – Düsseldorf – Duisburg – Essen – Bochum – Dortmund",
+    "station": "wattenscheid",
+    "name": "Wattenscheid",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Köln Hauptbahnhof",
+    "last": "Dortmund Hbf"
+   },
+   {
+    "route": "leipzig-dresden",
+    "routeName": "Leipzig Hbf – Riesa – Dresden Hbf",
+    "station": "coswig-b-dresden",
+    "name": "Coswig (b Dresden)",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Leipzig Hauptbahnhof",
+    "last": "Dresden Hbf"
+   }
+  ],
+  "uic:8010053": [
+   {
+    "route": "koeln-dortmund",
+    "routeName": "Köln Hbf – Düsseldorf – Duisburg – Essen – Bochum – Dortmund",
+    "station": "dortmund-hbf",
+    "name": "Dortmund Hbf",
+    "pos": "end",
+    "dirs": [
+     -1
+    ],
+    "first": "Köln Hauptbahnhof",
+    "last": "Dortmund Hbf"
+   },
+   {
+    "route": "dortmund-hannover",
+    "routeName": "Dortmund Hbf – Hamm – Gütersloh – Bielefeld – Minden – Hannover Hbf",
+    "station": "dortmund-hbf",
+    "name": "Dortmund Hbf",
+    "pos": "start",
+    "dirs": [
+     1
+    ],
+    "first": "Dortmund Hbf",
+    "last": "Hannover Hauptbahnhof"
    }
   ],
   "uic:8002050": [
@@ -1793,6 +2998,34 @@
     "last": "Nürnberg Hauptbahnhof"
    }
   ],
+  "uic:8002574": [
+   {
+    "route": "frankfurt-fulda",
+    "routeName": "Frankfurt (Main) Hbf – Hanau – Fulda",
+    "station": "hanau-wilhelmsbad",
+    "name": "Hanau-Wilhelmsbad",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Frankfurt (Main) Hauptbahnhof",
+    "last": "Fulda"
+   },
+   {
+    "route": "frankfurt-nuernberg",
+    "routeName": "Frankfurt (Main) Hbf – Aschaffenburg – Würzburg – Nürnberg Hbf",
+    "station": "hanau-wilhelmsbad",
+    "name": "Hanau-Wilhelmsbad",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Frankfurt (Main) Hauptbahnhof",
+    "last": "Nürnberg Hauptbahnhof"
+   }
+  ],
   "uic:8000150": [
    {
     "route": "frankfurt-fulda",
@@ -1847,6 +3080,88 @@
     "last": "Hannover Hauptbahnhof"
    }
   ],
+  "uic:8003199": [
+   {
+    "route": "fulda-hannover",
+    "routeName": "Fulda – Kassel-Wilhelmshöhe – Göttingen – Hannover Hbf",
+    "station": "kassel-oberzwehren",
+    "name": "Kassel-Oberzwehren",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Fulda",
+    "last": "Hannover Hauptbahnhof"
+   },
+   {
+    "route": "kassel-frankfurt",
+    "routeName": "Kassel-Wilhelmshöhe – Treysa – Marburg – Gießen – Friedberg – Frankfurt (Main) Hbf",
+    "station": "kassel-oberzwehren",
+    "name": "Kassel-Oberzwehren",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Kassel-Wilhelmshöhe",
+    "last": "Frankfurt (Main) Hauptbahnhof"
+   }
+  ],
+  "uic:8005365": [
+   {
+    "route": "fulda-hannover",
+    "routeName": "Fulda – Kassel-Wilhelmshöhe – Göttingen – Hannover Hbf",
+    "station": "kassel-wilhelmshohe",
+    "name": "Kassel-Wilhelmshöhe",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Fulda",
+    "last": "Hannover Hauptbahnhof"
+   },
+   {
+    "route": "kassel-frankfurt",
+    "routeName": "Kassel-Wilhelmshöhe – Treysa – Marburg – Gießen – Friedberg – Frankfurt (Main) Hbf",
+    "station": "kassel-wilhelmshohe",
+    "name": "Kassel-Wilhelmshöhe",
+    "pos": "start",
+    "dirs": [
+     1
+    ],
+    "first": "Kassel-Wilhelmshöhe",
+    "last": "Frankfurt (Main) Hauptbahnhof"
+   }
+  ],
+  "uic:8000260": [
+   {
+    "route": "frankfurt-nuernberg",
+    "routeName": "Frankfurt (Main) Hbf – Aschaffenburg – Würzburg – Nürnberg Hbf",
+    "station": "wurzburg-hauptbahnhof",
+    "name": "Würzburg Hauptbahnhof",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Frankfurt (Main) Hauptbahnhof",
+    "last": "Nürnberg Hauptbahnhof"
+   },
+   {
+    "route": "wuerzburg-stuttgart",
+    "routeName": "Würzburg Hbf – Lauda – Osterburken – Heilbronn – Stuttgart Hbf",
+    "station": "wurzburg-hauptbahnhof",
+    "name": "Würzburg Hauptbahnhof",
+    "pos": "start",
+    "dirs": [
+     1
+    ],
+    "first": "Würzburg Hauptbahnhof",
+    "last": "Stuttgart Hauptbahnhof"
+   }
+  ],
   "uic:8000284": [
    {
     "route": "frankfurt-nuernberg",
@@ -1871,6 +3186,70 @@
     ],
     "first": "Nürnberg Hauptbahnhof",
     "last": "München Hauptbahnhof"
+   },
+   {
+    "route": "nuernberg-erfurt",
+    "routeName": "Nürnberg Hbf – Bamberg – Erfurt Hbf",
+    "station": "nurnberg-hauptbahnhof",
+    "name": "Nürnberg Hauptbahnhof",
+    "pos": "start",
+    "dirs": [
+     1
+    ],
+    "first": "Nürnberg Hauptbahnhof",
+    "last": "Erfurt Hauptbahnhof"
+   },
+   {
+    "route": "augsburg-nuernberg",
+    "routeName": "Augsburg Hbf – Donauwörth – Treuchtlingen – Nürnberg Hbf",
+    "station": "nurnberg-hauptbahnhof",
+    "name": "Nürnberg Hauptbahnhof",
+    "pos": "end",
+    "dirs": [
+     -1
+    ],
+    "first": "Augsburg Hauptbahnhof",
+    "last": "Nürnberg Hauptbahnhof"
+   },
+   {
+    "route": "nuernberg-regensburg",
+    "routeName": "Nürnberg Hbf – Neumarkt (Oberpf) – Regensburg Hbf",
+    "station": "nurnberg-hauptbahnhof",
+    "name": "Nürnberg Hauptbahnhof",
+    "pos": "start",
+    "dirs": [
+     1
+    ],
+    "first": "Nürnberg Hauptbahnhof",
+    "last": "Regensburg Hauptbahnhof"
+   }
+  ],
+  "uic:8004493": [
+   {
+    "route": "nuernberg-muenchen",
+    "routeName": "Nürnberg Hbf – Ingolstadt – München Hbf",
+    "station": "nurnberg-frankenstadion",
+    "name": "Nürnberg Frankenstadion",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Nürnberg Hauptbahnhof",
+    "last": "München Hauptbahnhof"
+   },
+   {
+    "route": "nuernberg-regensburg",
+    "routeName": "Nürnberg Hbf – Neumarkt (Oberpf) – Regensburg Hbf",
+    "station": "nurnberg-frankenstadion",
+    "name": "Nürnberg Frankenstadion",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Nürnberg Hauptbahnhof",
+    "last": "Regensburg Hauptbahnhof"
    }
   ],
   "uic:8101114": [
@@ -1899,6 +3278,167 @@
     "last": "Wien Hauptbahnhof"
    }
   ],
+  "uic:8014063": [
+   {
+    "route": "mannheim-stuttgart",
+    "routeName": "Mannheim Hbf – Stuttgart Hbf",
+    "station": "hockenheim",
+    "name": "Hockenheim",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Mannheim Hauptbahnhof",
+    "last": "Stuttgart Hauptbahnhof"
+   },
+   {
+    "route": "mannheim-karlsruhe",
+    "routeName": "Mannheim Hbf – Schwetzingen – Hockenheim – Graben-Neudorf – Karlsruhe Hbf",
+    "station": "hockenheim",
+    "name": "Hockenheim",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Mannheim Hauptbahnhof",
+    "last": "Karlsruhe Hauptbahnhof"
+   }
+  ],
+  "wd:Q324238": [
+   {
+    "route": "mannheim-stuttgart",
+    "routeName": "Mannheim Hbf – Stuttgart Hbf",
+    "station": "vaihingen-enz",
+    "name": "Vaihingen (Enz)",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Mannheim Hauptbahnhof",
+    "last": "Stuttgart Hauptbahnhof"
+   },
+   {
+    "route": "karlsruhe-stuttgart",
+    "routeName": "Karlsruhe Hbf – Pforzheim – Mühlacker – Vaihingen (Enz) – Stuttgart Hbf",
+    "station": "vaihingen-enz",
+    "name": "Vaihingen (Enz)",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Karlsruhe Hauptbahnhof",
+    "last": "Stuttgart Hauptbahnhof"
+   }
+  ],
+  "uic:8029038": [
+   {
+    "route": "mannheim-stuttgart",
+    "routeName": "Mannheim Hbf – Stuttgart Hbf",
+    "station": "stuttgart-zuffenhausen",
+    "name": "Stuttgart-Zuffenhausen",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Mannheim Hauptbahnhof",
+    "last": "Stuttgart Hauptbahnhof"
+   },
+   {
+    "route": "wuerzburg-stuttgart",
+    "routeName": "Würzburg Hbf – Lauda – Osterburken – Heilbronn – Stuttgart Hbf",
+    "station": "stuttgart-zuffenhausen",
+    "name": "Stuttgart-Zuffenhausen",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Würzburg Hauptbahnhof",
+    "last": "Stuttgart Hauptbahnhof"
+   },
+   {
+    "route": "karlsruhe-stuttgart",
+    "routeName": "Karlsruhe Hbf – Pforzheim – Mühlacker – Vaihingen (Enz) – Stuttgart Hbf",
+    "station": "stuttgart-zuffenhausen",
+    "name": "Stuttgart-Zuffenhausen",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Karlsruhe Hauptbahnhof",
+    "last": "Stuttgart Hauptbahnhof"
+   }
+  ],
+  "uic:8014228": [
+   {
+    "route": "karlsruhe-basel",
+    "routeName": "Karlsruhe Hbf – Offenburg – Freiburg (Breisgau) – Basel Bad Bf",
+    "station": "karlsruhe-hauptbahnhof",
+    "name": "Karlsruhe Hauptbahnhof",
+    "pos": "start",
+    "dirs": [
+     1
+    ],
+    "first": "Karlsruhe Hauptbahnhof",
+    "last": "Basel Badischer Bahnhof"
+   },
+   {
+    "route": "karlsruhe-stuttgart",
+    "routeName": "Karlsruhe Hbf – Pforzheim – Mühlacker – Vaihingen (Enz) – Stuttgart Hbf",
+    "station": "karlsruhe-hauptbahnhof",
+    "name": "Karlsruhe Hauptbahnhof",
+    "pos": "start",
+    "dirs": [
+     1
+    ],
+    "first": "Karlsruhe Hauptbahnhof",
+    "last": "Stuttgart Hauptbahnhof"
+   },
+   {
+    "route": "mannheim-karlsruhe",
+    "routeName": "Mannheim Hbf – Schwetzingen – Hockenheim – Graben-Neudorf – Karlsruhe Hbf",
+    "station": "karlsruhe-hauptbahnhof",
+    "name": "Karlsruhe Hauptbahnhof",
+    "pos": "end",
+    "dirs": [
+     -1
+    ],
+    "first": "Mannheim Hauptbahnhof",
+    "last": "Karlsruhe Hauptbahnhof"
+   }
+  ],
+  "uic:8500090": [
+   {
+    "route": "karlsruhe-basel",
+    "routeName": "Karlsruhe Hbf – Offenburg – Freiburg (Breisgau) – Basel Bad Bf",
+    "station": "basel-badischer-bahnhof",
+    "name": "Basel Badischer Bahnhof",
+    "pos": "end",
+    "dirs": [
+     -1
+    ],
+    "first": "Karlsruhe Hauptbahnhof",
+    "last": "Basel Badischer Bahnhof"
+   },
+   {
+    "route": "basel-verbindungsbahn",
+    "routeName": "Basel Badischer Bahnhof – Rheinbrücke – Basel SBB",
+    "station": "basel-badischer-bahnhof",
+    "name": "Basel Badischer Bahnhof",
+    "pos": "start",
+    "dirs": [
+     1
+    ],
+    "first": "Basel Badischer Bahnhof",
+    "last": "Basel SBB"
+   }
+  ],
   "uic:8023179": [
    {
     "route": "berlin-leipzig",
@@ -1923,6 +3463,448 @@
     ],
     "first": "Leipzig Hauptbahnhof",
     "last": "Dresden Hbf"
+   },
+   {
+    "route": "erfurt-leipzig",
+    "routeName": "Erfurt Hbf – Leipzig Hbf",
+    "station": "leipzig-hauptbahnhof",
+    "name": "Leipzig Hauptbahnhof",
+    "pos": "end",
+    "dirs": [
+     -1
+    ],
+    "first": "Erfurt Hauptbahnhof",
+    "last": "Leipzig Hauptbahnhof"
+   },
+   {
+    "route": "leipzig-hof",
+    "routeName": "Leipzig Hbf – Altenburg – Werdau – Reichenbach – Plauen – Hof Hbf",
+    "station": "leipzig-hauptbahnhof",
+    "name": "Leipzig Hauptbahnhof",
+    "pos": "start",
+    "dirs": [
+     1
+    ],
+    "first": "Leipzig Hauptbahnhof",
+    "last": "Hof Hauptbahnhof"
+   }
+  ],
+  "uic:8006050": [
+   {
+    "route": "leipzig-dresden",
+    "routeName": "Leipzig Hbf – Riesa – Dresden Hbf",
+    "station": "dresden-hbf",
+    "name": "Dresden Hbf",
+    "pos": "end",
+    "dirs": [
+     -1
+    ],
+    "first": "Leipzig Hauptbahnhof",
+    "last": "Dresden Hbf"
+   },
+   {
+    "route": "dresden-decin",
+    "routeName": "Dresden Hbf – Pirna – Bad Schandau – Děčín hl.n.",
+    "station": "dresden-hbf",
+    "name": "Dresden Hbf",
+    "pos": "start",
+    "dirs": [
+     1
+    ],
+    "first": "Dresden Hbf",
+    "last": "Děčín hlavní nádraží"
+   }
+  ],
+  "uic:8013540": [
+   {
+    "route": "berlin-hannover",
+    "routeName": "Berlin Hbf – Stendal – Wolfsburg – Hannover Hbf",
+    "station": "lehrte",
+    "name": "Lehrte",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Berlin Hauptbahnhof",
+    "last": "Hannover Hauptbahnhof"
+   },
+   {
+    "route": "hannover-magdeburg",
+    "routeName": "Hannover Hbf – Braunschweig – Helmstedt – Magdeburg Hbf",
+    "station": "lehrte",
+    "name": "Lehrte",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Hannover Hauptbahnhof",
+    "last": "Magdeburg Hauptbahnhof"
+   }
+  ],
+  "uic:8000578": [
+   {
+    "route": "berlin-hannover",
+    "routeName": "Berlin Hbf – Stendal – Wolfsburg – Hannover Hbf",
+    "station": "hannover-anderten-misburg",
+    "name": "Hannover Anderten/Misburg",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Berlin Hauptbahnhof",
+    "last": "Hannover Hauptbahnhof"
+   },
+   {
+    "route": "hannover-magdeburg",
+    "routeName": "Hannover Hbf – Braunschweig – Helmstedt – Magdeburg Hbf",
+    "station": "hannover-anderten-misburg",
+    "name": "Hannover Anderten/Misburg",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Hannover Hauptbahnhof",
+    "last": "Magdeburg Hauptbahnhof"
+   }
+  ],
+  "uic:8002585": [
+   {
+    "route": "hannover-osnabrueck",
+    "routeName": "Hannover Hbf – Osnabrück Hbf",
+    "station": "hannover-leinhausen",
+    "name": "Hannover-Leinhausen",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Hannover Hauptbahnhof",
+    "last": "Osnabrück Hauptbahnhof"
+   },
+   {
+    "route": "dortmund-hannover",
+    "routeName": "Dortmund Hbf – Hamm – Gütersloh – Bielefeld – Minden – Hannover Hbf",
+    "station": "hannover-leinhausen",
+    "name": "Hannover-Leinhausen",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Dortmund Hbf",
+    "last": "Hannover Hauptbahnhof"
+   }
+  ],
+  "uic:8005507": [
+   {
+    "route": "hannover-osnabrueck",
+    "routeName": "Hannover Hbf – Osnabrück Hbf",
+    "station": "seelze",
+    "name": "Seelze",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Hannover Hauptbahnhof",
+    "last": "Osnabrück Hauptbahnhof"
+   },
+   {
+    "route": "dortmund-hannover",
+    "routeName": "Dortmund Hbf – Hamm – Gütersloh – Bielefeld – Minden – Hannover Hbf",
+    "station": "seelze",
+    "name": "Seelze",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Dortmund Hbf",
+    "last": "Hannover Hauptbahnhof"
+   }
+  ],
+  "uic:8001393": [
+   {
+    "route": "hannover-osnabrueck",
+    "routeName": "Hannover Hbf – Osnabrück Hbf",
+    "station": "dedensen-gummer",
+    "name": "Dedensen/Gümmer",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Hannover Hauptbahnhof",
+    "last": "Osnabrück Hauptbahnhof"
+   },
+   {
+    "route": "dortmund-hannover",
+    "routeName": "Dortmund Hbf – Hamm – Gütersloh – Bielefeld – Minden – Hannover Hbf",
+    "station": "dedensen-gummer",
+    "name": "Dedensen/Gümmer",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Dortmund Hbf",
+    "last": "Hannover Hauptbahnhof"
+   }
+  ],
+  "uic:8000268": [
+   {
+    "route": "hannover-osnabrueck",
+    "routeName": "Hannover Hbf – Osnabrück Hbf",
+    "station": "wunstorf",
+    "name": "Wunstorf",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Hannover Hauptbahnhof",
+    "last": "Osnabrück Hauptbahnhof"
+   },
+   {
+    "route": "dortmund-hannover",
+    "routeName": "Dortmund Hbf – Hamm – Gütersloh – Bielefeld – Minden – Hannover Hbf",
+    "station": "wunstorf",
+    "name": "Wunstorf",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Dortmund Hbf",
+    "last": "Hannover Hauptbahnhof"
+   }
+  ],
+  "uic:8002634": [
+   {
+    "route": "hannover-osnabrueck",
+    "routeName": "Hannover Hbf – Osnabrück Hbf",
+    "station": "haste",
+    "name": "Haste",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Hannover Hauptbahnhof",
+    "last": "Osnabrück Hauptbahnhof"
+   },
+   {
+    "route": "dortmund-hannover",
+    "routeName": "Dortmund Hbf – Hamm – Gütersloh – Bielefeld – Minden – Hannover Hbf",
+    "station": "haste",
+    "name": "Haste",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Dortmund Hbf",
+    "last": "Hannover Hauptbahnhof"
+   }
+  ],
+  "uic:8003699": [
+   {
+    "route": "hannover-osnabrueck",
+    "routeName": "Hannover Hbf – Osnabrück Hbf",
+    "station": "lindhorst",
+    "name": "Lindhorst",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Hannover Hauptbahnhof",
+    "last": "Osnabrück Hauptbahnhof"
+   },
+   {
+    "route": "dortmund-hannover",
+    "routeName": "Dortmund Hbf – Hamm – Gütersloh – Bielefeld – Minden – Hannover Hbf",
+    "station": "lindhorst",
+    "name": "Lindhorst",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Dortmund Hbf",
+    "last": "Hannover Hauptbahnhof"
+   }
+  ],
+  "uic:8003286": [
+   {
+    "route": "hannover-osnabrueck",
+    "routeName": "Hannover Hbf – Osnabrück Hbf",
+    "station": "kirchhorsten",
+    "name": "Kirchhorsten",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Hannover Hauptbahnhof",
+    "last": "Osnabrück Hauptbahnhof"
+   },
+   {
+    "route": "dortmund-hannover",
+    "routeName": "Dortmund Hbf – Hamm – Gütersloh – Bielefeld – Minden – Hannover Hbf",
+    "station": "kirchhorsten",
+    "name": "Kirchhorsten",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Dortmund Hbf",
+    "last": "Hannover Hauptbahnhof"
+   }
+  ],
+  "uic:8001245": [
+   {
+    "route": "hannover-osnabrueck",
+    "routeName": "Hannover Hbf – Osnabrück Hbf",
+    "station": "buckeburg",
+    "name": "Bückeburg",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Hannover Hauptbahnhof",
+    "last": "Osnabrück Hauptbahnhof"
+   },
+   {
+    "route": "dortmund-hannover",
+    "routeName": "Dortmund Hbf – Hamm – Gütersloh – Bielefeld – Minden – Hannover Hbf",
+    "station": "buckeburg",
+    "name": "Bückeburg",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Dortmund Hbf",
+    "last": "Hannover Hauptbahnhof"
+   }
+  ],
+  "uic:8000252": [
+   {
+    "route": "hannover-osnabrueck",
+    "routeName": "Hannover Hbf – Osnabrück Hbf",
+    "station": "minden-westf",
+    "name": "Minden (Westf)",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Hannover Hauptbahnhof",
+    "last": "Osnabrück Hauptbahnhof"
+   },
+   {
+    "route": "dortmund-hannover",
+    "routeName": "Dortmund Hbf – Hamm – Gütersloh – Bielefeld – Minden – Hannover Hbf",
+    "station": "minden-westf",
+    "name": "Minden (Westf)",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Dortmund Hbf",
+    "last": "Hannover Hauptbahnhof"
+   }
+  ],
+  "uic:8004868": [
+   {
+    "route": "hannover-osnabrueck",
+    "routeName": "Hannover Hbf – Osnabrück Hbf",
+    "station": "porta-westfalica",
+    "name": "Porta Westfalica",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Hannover Hauptbahnhof",
+    "last": "Osnabrück Hauptbahnhof"
+   },
+   {
+    "route": "dortmund-hannover",
+    "routeName": "Dortmund Hbf – Hamm – Gütersloh – Bielefeld – Minden – Hannover Hbf",
+    "station": "porta-westfalica",
+    "name": "Porta Westfalica",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Dortmund Hbf",
+    "last": "Hannover Hauptbahnhof"
+   }
+  ],
+  "uic:8000732": [
+   {
+    "route": "hannover-osnabrueck",
+    "routeName": "Hannover Hbf – Osnabrück Hbf",
+    "station": "bad-oeynhausen",
+    "name": "Bad Oeynhausen",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Hannover Hauptbahnhof",
+    "last": "Osnabrück Hauptbahnhof"
+   },
+   {
+    "route": "dortmund-hannover",
+    "routeName": "Dortmund Hbf – Hamm – Gütersloh – Bielefeld – Minden – Hannover Hbf",
+    "station": "bad-oeynhausen",
+    "name": "Bad Oeynhausen",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Dortmund Hbf",
+    "last": "Hannover Hauptbahnhof"
+   }
+  ],
+  "uic:8000233": [
+   {
+    "route": "hannover-osnabrueck",
+    "routeName": "Hannover Hbf – Osnabrück Hbf",
+    "station": "lohne-westf",
+    "name": "Löhne (Westf)",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Hannover Hauptbahnhof",
+    "last": "Osnabrück Hauptbahnhof"
+   },
+   {
+    "route": "dortmund-hannover",
+    "routeName": "Dortmund Hbf – Hamm – Gütersloh – Bielefeld – Minden – Hannover Hbf",
+    "station": "lohne-westf",
+    "name": "Löhne (Westf)",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Dortmund Hbf",
+    "last": "Hannover Hauptbahnhof"
    }
   ],
   "uic:8000294": [
@@ -1949,6 +3931,2974 @@
     ],
     "first": "Osnabrück Hauptbahnhof",
     "last": "Amersfoort Centraal"
+   },
+   {
+    "route": "bremen-osnabrueck",
+    "routeName": "Bremen Hbf – Diepholz – Osnabrück Hbf",
+    "station": "osnabruck-hauptbahnhof",
+    "name": "Osnabrück Hauptbahnhof",
+    "pos": "end",
+    "dirs": [
+     -1
+    ],
+    "first": "Bremen Hauptbahnhof",
+    "last": "Osnabrück Hauptbahnhof"
+   }
+  ],
+  "uic:8400055": [
+   {
+    "route": "osnabrueck-amersfoort",
+    "routeName": "Osnabrück Hbf – Bad Bentheim – Hengelo – Deventer – Amersfoort Centraal",
+    "station": "amersfoort-centraal",
+    "name": "Amersfoort Centraal",
+    "pos": "end",
+    "dirs": [
+     -1
+    ],
+    "first": "Osnabrück Hauptbahnhof",
+    "last": "Amersfoort Centraal"
+   },
+   {
+    "route": "utrecht-zwolle",
+    "routeName": "Utrecht Centraal – Amersfoort Centraal – Zwolle",
+    "station": "amersfoort-centraal",
+    "name": "Amersfoort Centraal",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Utrecht Centraal",
+    "last": "Zwolle"
+   }
+  ],
+  "uic:8002140": [
+   {
+    "route": "ulm-muenchen",
+    "routeName": "Ulm Hbf – Augsburg Hbf – München Hbf",
+    "station": "augsburg-hauptbahnhof",
+    "name": "Augsburg Hauptbahnhof",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Ulm Hauptbahnhof",
+    "last": "München Hauptbahnhof"
+   },
+   {
+    "route": "augsburg-nuernberg",
+    "routeName": "Augsburg Hbf – Donauwörth – Treuchtlingen – Nürnberg Hbf",
+    "station": "augsburg-hauptbahnhof",
+    "name": "Augsburg Hauptbahnhof",
+    "pos": "start",
+    "dirs": [
+     1
+    ],
+    "first": "Augsburg Hauptbahnhof",
+    "last": "Nürnberg Hauptbahnhof"
+   }
+  ],
+  "uic:8020345": [
+   {
+    "route": "ulm-muenchen",
+    "routeName": "Ulm Hbf – Augsburg Hbf – München Hbf",
+    "station": "laim",
+    "name": "Laim",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Ulm Hauptbahnhof",
+    "last": "München Hauptbahnhof"
+   },
+   {
+    "route": "muenchen-regensburg",
+    "routeName": "München Hbf – Landshut – Regensburg Hbf",
+    "station": "laim",
+    "name": "Laim",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "München Hauptbahnhof",
+    "last": "Regensburg Hauptbahnhof"
+   },
+   {
+    "route": "muenchen-lindau",
+    "routeName": "München Hbf – Buchloe – Memmingen – Lindau-Reutin",
+    "station": "laim",
+    "name": "Laim",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "München Hauptbahnhof",
+    "last": "Lindau-Reutin"
+   }
+  ],
+  "uic:8013751": [
+   {
+    "route": "hamburg-bremen",
+    "routeName": "Hamburg Hbf – Bremen Hbf",
+    "station": "bremen-hauptbahnhof",
+    "name": "Bremen Hauptbahnhof",
+    "pos": "end",
+    "dirs": [
+     -1
+    ],
+    "first": "Hamburg Hauptbahnhof",
+    "last": "Bremen Hauptbahnhof"
+   },
+   {
+    "route": "bremen-osnabrueck",
+    "routeName": "Bremen Hbf – Diepholz – Osnabrück Hbf",
+    "station": "bremen-hauptbahnhof",
+    "name": "Bremen Hauptbahnhof",
+    "pos": "start",
+    "dirs": [
+     1
+    ],
+    "first": "Bremen Hauptbahnhof",
+    "last": "Osnabrück Hauptbahnhof"
+   }
+  ],
+  "wd:Q2481512": [
+   {
+    "route": "utrecht-eindhoven",
+    "routeName": "Utrecht Centraal – 's-Hertogenbosch – Eindhoven Centraal",
+    "station": "boxtel",
+    "name": "Boxtel",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Utrecht Centraal",
+    "last": "Eindhoven Centraal"
+   },
+   {
+    "route": "breda-eindhoven",
+    "routeName": "Breda – Tilburg – Eindhoven Centraal",
+    "station": "boxtel",
+    "name": "Boxtel",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Breda",
+    "last": "Eindhoven Centraal"
+   }
+  ],
+  "wd:Q2670554": [
+   {
+    "route": "utrecht-eindhoven",
+    "routeName": "Utrecht Centraal – 's-Hertogenbosch – Eindhoven Centraal",
+    "station": "best",
+    "name": "Best",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Utrecht Centraal",
+    "last": "Eindhoven Centraal"
+   },
+   {
+    "route": "breda-eindhoven",
+    "routeName": "Breda – Tilburg – Eindhoven Centraal",
+    "station": "best",
+    "name": "Best",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Breda",
+    "last": "Eindhoven Centraal"
+   }
+  ],
+  "wd:Q5317675": [
+   {
+    "route": "utrecht-eindhoven",
+    "routeName": "Utrecht Centraal – 's-Hertogenbosch – Eindhoven Centraal",
+    "station": "eindhoven-strijp-s",
+    "name": "Eindhoven Strijp-S",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Utrecht Centraal",
+    "last": "Eindhoven Centraal"
+   },
+   {
+    "route": "breda-eindhoven",
+    "routeName": "Breda – Tilburg – Eindhoven Centraal",
+    "station": "eindhoven-strijp-s",
+    "name": "Eindhoven Strijp-S",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Breda",
+    "last": "Eindhoven Centraal"
+   }
+  ],
+  "uic:8400206": [
+   {
+    "route": "utrecht-eindhoven",
+    "routeName": "Utrecht Centraal – 's-Hertogenbosch – Eindhoven Centraal",
+    "station": "eindhoven-centraal",
+    "name": "Eindhoven Centraal",
+    "pos": "end",
+    "dirs": [
+     -1
+    ],
+    "first": "Utrecht Centraal",
+    "last": "Eindhoven Centraal"
+   },
+   {
+    "route": "breda-eindhoven",
+    "routeName": "Breda – Tilburg – Eindhoven Centraal",
+    "station": "eindhoven-centraal",
+    "name": "Eindhoven Centraal",
+    "pos": "end",
+    "dirs": [
+     -1
+    ],
+    "first": "Breda",
+    "last": "Eindhoven Centraal"
+   }
+  ],
+  "uic:8772319": [
+   {
+    "route": "paris-lyon",
+    "routeName": "Paris Gare de Lyon – LGV Sud-Est – Lyon Part-Dieu",
+    "station": "lyon-part-dieu",
+    "name": "Lyon Part-Dieu",
+    "pos": "end",
+    "dirs": [
+     -1
+    ],
+    "first": "Gare de Lyon",
+    "last": "Lyon Part-Dieu"
+   },
+   {
+    "route": "lyon-marseille",
+    "routeName": "Lyon Part-Dieu – Valence TGV – Avignon TGV – Aix-en-Provence TGV – Marseille Saint-Charles",
+    "station": "lyon-part-dieu",
+    "name": "Lyon Part-Dieu",
+    "pos": "start",
+    "dirs": [
+     1
+    ],
+    "first": "Lyon Part-Dieu",
+    "last": "Marseille Saint-Charles"
+   }
+  ],
+  "uic:8101081": [
+   {
+    "route": "salzburg-wien",
+    "routeName": "Salzburg Hbf – Linz Hbf – St. Pölten Hbf – Wien Hbf",
+    "station": "wels-hauptbahnhof",
+    "name": "Wels Hauptbahnhof",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Salzburg Hauptbahnhof",
+    "last": "Wien Hauptbahnhof"
+   },
+   {
+    "route": "linz-passau",
+    "routeName": "Linz Hbf – Wels – Schärding – Passau Hbf",
+    "station": "wels-hauptbahnhof",
+    "name": "Wels Hauptbahnhof",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Linz Hauptbahnhof",
+    "last": "Passau Hbf"
+   }
+  ],
+  "uic:8101079": [
+   {
+    "route": "salzburg-wien",
+    "routeName": "Salzburg Hbf – Linz Hbf – St. Pölten Hbf – Wien Hbf",
+    "station": "marchtrenk",
+    "name": "Marchtrenk",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Salzburg Hauptbahnhof",
+    "last": "Wien Hauptbahnhof"
+   },
+   {
+    "route": "linz-passau",
+    "routeName": "Linz Hbf – Wels – Schärding – Passau Hbf",
+    "station": "marchtrenk",
+    "name": "Marchtrenk",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Linz Hauptbahnhof",
+    "last": "Passau Hbf"
+   }
+  ],
+  "uic:8101077": [
+   {
+    "route": "salzburg-wien",
+    "routeName": "Salzburg Hbf – Linz Hbf – St. Pölten Hbf – Wien Hbf",
+    "station": "horsching",
+    "name": "Hörsching",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Salzburg Hauptbahnhof",
+    "last": "Wien Hauptbahnhof"
+   },
+   {
+    "route": "linz-passau",
+    "routeName": "Linz Hbf – Wels – Schärding – Passau Hbf",
+    "station": "horsching",
+    "name": "Hörsching",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Linz Hauptbahnhof",
+    "last": "Passau Hbf"
+   }
+  ],
+  "uic:8101073": [
+   {
+    "route": "salzburg-wien",
+    "routeName": "Salzburg Hbf – Linz Hbf – St. Pölten Hbf – Wien Hbf",
+    "station": "linz-hauptbahnhof",
+    "name": "Linz Hauptbahnhof",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Salzburg Hauptbahnhof",
+    "last": "Wien Hauptbahnhof"
+   },
+   {
+    "route": "linz-passau",
+    "routeName": "Linz Hbf – Wels – Schärding – Passau Hbf",
+    "station": "linz-hauptbahnhof",
+    "name": "Linz Hauptbahnhof",
+    "pos": "start",
+    "dirs": [
+     1
+    ],
+    "first": "Linz Hauptbahnhof",
+    "last": "Passau Hbf"
+   }
+  ],
+  "uic:8101003": [
+   {
+    "route": "salzburg-wien",
+    "routeName": "Salzburg Hbf – Linz Hbf – St. Pölten Hbf – Wien Hbf",
+    "station": "wien-hauptbahnhof",
+    "name": "Wien Hauptbahnhof",
+    "pos": "end",
+    "dirs": [
+     -1
+    ],
+    "first": "Salzburg Hauptbahnhof",
+    "last": "Wien Hauptbahnhof"
+   },
+   {
+    "route": "brno-wien",
+    "routeName": "Brno hl.n. – Břeclav – Hohenau – Wien Hbf",
+    "station": "wien-hauptbahnhof",
+    "name": "Wien Hauptbahnhof",
+    "pos": "end",
+    "dirs": [
+     -1
+    ],
+    "first": "Brno hlavní nádraží",
+    "last": "Wien Hauptbahnhof"
+   },
+   {
+    "route": "wien-budapest",
+    "routeName": "Wien Hbf – Hegyeshalom – Győr – Tatabánya – Budapest-Kelenföld",
+    "station": "wien-hauptbahnhof",
+    "name": "Wien Hauptbahnhof",
+    "pos": "start",
+    "dirs": [
+     1
+    ],
+    "first": "Wien Hauptbahnhof",
+    "last": "Budapest-Kelenföld"
+   }
+  ],
+  "wd:Q3250380": [
+   {
+    "route": "london-birmingham",
+    "routeName": "London Euston – Milton Keynes – Rugby – Coventry – Birmingham New Street",
+    "station": "rugby",
+    "name": "Rugby",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "London Euston",
+    "last": "Birmingham New Street"
+   },
+   {
+    "route": "rugby-crewe",
+    "routeName": "Rugby – Nuneaton – Tamworth – Lichfield – Stafford – Crewe",
+    "station": "rugby",
+    "name": "Rugby",
+    "pos": "start",
+    "dirs": [
+     1
+    ],
+    "first": "Rugby",
+    "last": "Crewe"
+   }
+  ],
+  "wd:Q2393603": [
+   {
+    "route": "rugby-crewe",
+    "routeName": "Rugby – Nuneaton – Tamworth – Lichfield – Stafford – Crewe",
+    "station": "stafford",
+    "name": "Stafford",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Rugby",
+    "last": "Crewe"
+   },
+   {
+    "route": "stafford-manchester",
+    "routeName": "Stafford – Stoke-on-Trent – Macclesfield – Stockport – Manchester Piccadilly",
+    "station": "stafford",
+    "name": "Stafford",
+    "pos": "start",
+    "dirs": [
+     1
+    ],
+    "first": "Stafford",
+    "last": "Manchester Piccadilly"
+   }
+  ],
+  "wd:Q3397336": [
+   {
+    "route": "rugby-crewe",
+    "routeName": "Rugby – Nuneaton – Tamworth – Lichfield – Stafford – Crewe",
+    "station": "crewe",
+    "name": "Crewe",
+    "pos": "end",
+    "dirs": [
+     -1
+    ],
+    "first": "Rugby",
+    "last": "Crewe"
+   },
+   {
+    "route": "crewe-preston",
+    "routeName": "Crewe – Warrington Bank Quay – Wigan North Western – Preston",
+    "station": "crewe",
+    "name": "Crewe",
+    "pos": "start",
+    "dirs": [
+     1
+    ],
+    "first": "Crewe",
+    "last": "Preston"
+   }
+  ],
+  "wd:Q2441793": [
+   {
+    "route": "crewe-preston",
+    "routeName": "Crewe – Warrington Bank Quay – Wigan North Western – Preston",
+    "station": "preston",
+    "name": "Preston",
+    "pos": "end",
+    "dirs": [
+     -1
+    ],
+    "first": "Crewe",
+    "last": "Preston"
+   },
+   {
+    "route": "preston-carlisle",
+    "routeName": "Preston – Lancaster – Oxenholme – Penrith – Carlisle (Shap)",
+    "station": "preston",
+    "name": "Preston",
+    "pos": "start",
+    "dirs": [
+     1
+    ],
+    "first": "Preston",
+    "last": "Carlisle"
+   }
+  ],
+  "wd:Q2792535": [
+   {
+    "route": "preston-carlisle",
+    "routeName": "Preston – Lancaster – Oxenholme – Penrith – Carlisle (Shap)",
+    "station": "carlisle",
+    "name": "Carlisle",
+    "pos": "end",
+    "dirs": [
+     -1
+    ],
+    "first": "Preston",
+    "last": "Carlisle"
+   },
+   {
+    "route": "carlisle-glasgow",
+    "routeName": "Carlisle – Lockerbie – Motherwell – Glasgow Central (Beattock)",
+    "station": "carlisle",
+    "name": "Carlisle",
+    "pos": "start",
+    "dirs": [
+     1
+    ],
+    "first": "Carlisle",
+    "last": "Glasgow Central"
+   }
+  ],
+  "wd:Q2206677": [
+   {
+    "route": "london-peterborough",
+    "routeName": "London King's Cross – Stevenage – Peterborough",
+    "station": "peterborough",
+    "name": "Peterborough",
+    "pos": "end",
+    "dirs": [
+     -1
+    ],
+    "first": "London King's Cross",
+    "last": "Peterborough"
+   },
+   {
+    "route": "peterborough-york",
+    "routeName": "Peterborough – Grantham – Newark North Gate – Retford – Doncaster – York",
+    "station": "peterborough",
+    "name": "Peterborough",
+    "pos": "start",
+    "dirs": [
+     1
+    ],
+    "first": "Peterborough",
+    "last": "York"
+   }
+  ],
+  "wd:Q2269429": [
+   {
+    "route": "peterborough-york",
+    "routeName": "Peterborough – Grantham – Newark North Gate – Retford – Doncaster – York",
+    "station": "york",
+    "name": "York",
+    "pos": "end",
+    "dirs": [
+     -1
+    ],
+    "first": "Peterborough",
+    "last": "York"
+   },
+   {
+    "route": "york-newcastle",
+    "routeName": "York – Darlington – Durham – Newcastle",
+    "station": "york",
+    "name": "York",
+    "pos": "start",
+    "dirs": [
+     1
+    ],
+    "first": "York",
+    "last": "Newcastle"
+   }
+  ],
+  "wd:Q2047417": [
+   {
+    "route": "york-newcastle",
+    "routeName": "York – Darlington – Durham – Newcastle",
+    "station": "newcastle",
+    "name": "Newcastle",
+    "pos": "end",
+    "dirs": [
+     -1
+    ],
+    "first": "York",
+    "last": "Newcastle"
+   },
+   {
+    "route": "newcastle-edinburgh",
+    "routeName": "Newcastle – Alnmouth – Berwick-upon-Tweed – Dunbar – Edinburgh Waverley",
+    "station": "newcastle",
+    "name": "Newcastle",
+    "pos": "start",
+    "dirs": [
+     1
+    ],
+    "first": "Newcastle",
+    "last": "Edinburgh Waverley"
+   }
+  ],
+  "uic:8301700": [
+   {
+    "route": "milano-bologna",
+    "routeName": "Milano Centrale – Lodi – Piacenza – Parma – Reggio Emilia – Modena – Bologna Centrale",
+    "station": "milano-centrale",
+    "name": "Milano Centrale",
+    "pos": "start",
+    "dirs": [
+     1
+    ],
+    "first": "Milano Centrale",
+    "last": "Bologna Centrale"
+   },
+   {
+    "route": "milano-torino",
+    "routeName": "Milano Centrale – Novara – Torino Porta Susa – Torino Porta Nuova",
+    "station": "milano-centrale",
+    "name": "Milano Centrale",
+    "pos": "start",
+    "dirs": [
+     1
+    ],
+    "first": "Milano Centrale",
+    "last": "Torino Porta Nuova"
+   },
+   {
+    "route": "milano-verona",
+    "routeName": "Milano Centrale – Brescia – Desenzano – Verona Porta Nuova",
+    "station": "milano-centrale",
+    "name": "Milano Centrale",
+    "pos": "start",
+    "dirs": [
+     1
+    ],
+    "first": "Milano Centrale",
+    "last": "Verona Porta Nuova"
+   },
+   {
+    "route": "milano-genova",
+    "routeName": "Milano Centrale – Pavia – Voghera – Tortona – Genova Piazza Principe",
+    "station": "milano-centrale",
+    "name": "Milano Centrale",
+    "pos": "start",
+    "dirs": [
+     1
+    ],
+    "first": "Milano Centrale",
+    "last": "Genova Piazza Principe"
+   }
+  ],
+  "wd:Q801184": [
+   {
+    "route": "milano-bologna",
+    "routeName": "Milano Centrale – Lodi – Piacenza – Parma – Reggio Emilia – Modena – Bologna Centrale",
+    "station": "milano-lambrate",
+    "name": "Milano Lambrate",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Milano Centrale",
+    "last": "Bologna Centrale"
+   },
+   {
+    "route": "milano-verona",
+    "routeName": "Milano Centrale – Brescia – Desenzano – Verona Porta Nuova",
+    "station": "milano-lambrate",
+    "name": "Milano Lambrate",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Milano Centrale",
+    "last": "Verona Porta Nuova"
+   },
+   {
+    "route": "milano-genova",
+    "routeName": "Milano Centrale – Pavia – Voghera – Tortona – Genova Piazza Principe",
+    "station": "milano-lambrate",
+    "name": "Milano Lambrate",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Milano Centrale",
+    "last": "Genova Piazza Principe"
+   }
+  ],
+  "wd:Q801189": [
+   {
+    "route": "milano-bologna",
+    "routeName": "Milano Centrale – Lodi – Piacenza – Parma – Reggio Emilia – Modena – Bologna Centrale",
+    "station": "milano-rogoredo",
+    "name": "Milano Rogoredo",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Milano Centrale",
+    "last": "Bologna Centrale"
+   },
+   {
+    "route": "milano-genova",
+    "routeName": "Milano Centrale – Pavia – Voghera – Tortona – Genova Piazza Principe",
+    "station": "milano-rogoredo",
+    "name": "Milano Rogoredo",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Milano Centrale",
+    "last": "Genova Piazza Principe"
+   }
+  ],
+  "osm:Bologna Centrale": [
+   {
+    "route": "milano-bologna",
+    "routeName": "Milano Centrale – Lodi – Piacenza – Parma – Reggio Emilia – Modena – Bologna Centrale",
+    "station": "bologna-centrale",
+    "name": "Bologna Centrale",
+    "pos": "end",
+    "dirs": [
+     -1
+    ],
+    "first": "Milano Centrale",
+    "last": "Bologna Centrale"
+   },
+   {
+    "route": "bologna-firenze",
+    "routeName": "Bologna Centrale – Firenze Santa Maria Novella",
+    "station": "bologna-centrale",
+    "name": "Bologna Centrale",
+    "pos": "start",
+    "dirs": [
+     1
+    ],
+    "first": "Bologna Centrale",
+    "last": "Firenze Santa Maria Novella"
+   },
+   {
+    "route": "bologna-rimini",
+    "routeName": "Bologna Centrale – Imola – Faenza – Forlì – Cesena – Rimini",
+    "station": "bologna-centrale",
+    "name": "Bologna Centrale",
+    "pos": "start",
+    "dirs": [
+     1
+    ],
+    "first": "Bologna Centrale",
+    "last": "Rimini"
+   }
+  ],
+  "uic:8306421": [
+   {
+    "route": "bologna-firenze",
+    "routeName": "Bologna Centrale – Firenze Santa Maria Novella",
+    "station": "firenze-santa-maria-novella",
+    "name": "Firenze Santa Maria Novella",
+    "pos": "end",
+    "dirs": [
+     -1
+    ],
+    "first": "Bologna Centrale",
+    "last": "Firenze Santa Maria Novella"
+   },
+   {
+    "route": "firenze-roma",
+    "routeName": "Firenze SMN – Arezzo – Orvieto – Roma Termini",
+    "station": "firenze-santa-maria-novella",
+    "name": "Firenze Santa Maria Novella",
+    "pos": "start",
+    "dirs": [
+     1
+    ],
+    "first": "Firenze Santa Maria Novella",
+    "last": "Roma Termini"
+   }
+  ],
+  "uic:8308409": [
+   {
+    "route": "firenze-roma",
+    "routeName": "Firenze SMN – Arezzo – Orvieto – Roma Termini",
+    "station": "roma-termini",
+    "name": "Roma Termini",
+    "pos": "end",
+    "dirs": [
+     -1
+    ],
+    "first": "Firenze Santa Maria Novella",
+    "last": "Roma Termini"
+   },
+   {
+    "route": "roma-napoli",
+    "routeName": "Roma Termini – Napoli Afragola – Napoli Centrale",
+    "station": "roma-termini",
+    "name": "Roma Termini",
+    "pos": "start",
+    "dirs": [
+     1
+    ],
+    "first": "Roma Termini",
+    "last": "Napoli Centrale"
+   }
+  ],
+  "uic:8309218": [
+   {
+    "route": "roma-napoli",
+    "routeName": "Roma Termini – Napoli Afragola – Napoli Centrale",
+    "station": "napoli-centrale",
+    "name": "Napoli Centrale",
+    "pos": "end",
+    "dirs": [
+     -1
+    ],
+    "first": "Roma Termini",
+    "last": "Napoli Centrale"
+   },
+   {
+    "route": "napoli-salerno",
+    "routeName": "Napoli Centrale – Salerno",
+    "station": "napoli-centrale",
+    "name": "Napoli Centrale",
+    "pos": "start",
+    "dirs": [
+     1
+    ],
+    "first": "Napoli Centrale",
+    "last": "Salerno"
+   }
+  ],
+  "uic:8302430": [
+   {
+    "route": "milano-verona",
+    "routeName": "Milano Centrale – Brescia – Desenzano – Verona Porta Nuova",
+    "station": "verona-porta-nuova",
+    "name": "Verona Porta Nuova",
+    "pos": "end",
+    "dirs": [
+     -1
+    ],
+    "first": "Milano Centrale",
+    "last": "Verona Porta Nuova"
+   },
+   {
+    "route": "verona-venezia",
+    "routeName": "Verona Porta Nuova – Vicenza – Padova – Venezia Mestre – Venezia Santa Lucia",
+    "station": "verona-porta-nuova",
+    "name": "Verona Porta Nuova",
+    "pos": "start",
+    "dirs": [
+     1
+    ],
+    "first": "Verona Porta Nuova",
+    "last": "Venezia Santa Lucia"
+   },
+   {
+    "route": "verona-brennero",
+    "routeName": "Verona Porta Nuova – Rovereto – Trento – Bolzano – Fortezza – Brennero",
+    "station": "verona-porta-nuova",
+    "name": "Verona Porta Nuova",
+    "pos": "start",
+    "dirs": [
+     1
+    ],
+    "first": "Verona Porta Nuova",
+    "last": "Brenner - Brennero"
+   }
+  ],
+  "uic:7160000": [
+   {
+    "route": "madrid-zaragoza",
+    "routeName": "Madrid Puerta de Atocha – Guadalajara-Yebes – Calatayud – Zaragoza-Delicias",
+    "station": "madrid-puerta-de-atocha-almudena-grandes",
+    "name": "Madrid-Puerta de Atocha-Almudena Grandes",
+    "pos": "start",
+    "dirs": [
+     1
+    ],
+    "first": "Madrid-Puerta de Atocha-Almudena Grandes",
+    "last": "Zaragoza-Delicias"
+   },
+   {
+    "route": "madrid-valencia",
+    "routeName": "Madrid Puerta de Atocha – Cuenca – València Joaquín Sorolla",
+    "station": "madrid-puerta-de-atocha-almudena-grandes",
+    "name": "Madrid-Puerta de Atocha-Almudena Grandes",
+    "pos": "start",
+    "dirs": [
+     1
+    ],
+    "first": "Madrid-Puerta de Atocha-Almudena Grandes",
+    "last": "València Joaquín Sorolla"
+   },
+   {
+    "route": "madrid-cordoba",
+    "routeName": "Madrid Puerta de Atocha – Ciudad Real – Puertollano – Córdoba",
+    "station": "madrid-puerta-de-atocha-almudena-grandes",
+    "name": "Madrid-Puerta de Atocha-Almudena Grandes",
+    "pos": "start",
+    "dirs": [
+     1
+    ],
+    "first": "Madrid-Puerta de Atocha-Almudena Grandes",
+    "last": "Córdoba Julio Anguita"
+   }
+  ],
+  "uic:7104040": [
+   {
+    "route": "madrid-zaragoza",
+    "routeName": "Madrid Puerta de Atocha – Guadalajara-Yebes – Calatayud – Zaragoza-Delicias",
+    "station": "zaragoza-delicias",
+    "name": "Zaragoza-Delicias",
+    "pos": "end",
+    "dirs": [
+     -1
+    ],
+    "first": "Madrid-Puerta de Atocha-Almudena Grandes",
+    "last": "Zaragoza-Delicias"
+   },
+   {
+    "route": "zaragoza-tarragona",
+    "routeName": "Zaragoza-Delicias – Lleida-Pirineus – Camp de Tarragona",
+    "station": "zaragoza-delicias",
+    "name": "Zaragoza-Delicias",
+    "pos": "start",
+    "dirs": [
+     1
+    ],
+    "first": "Zaragoza-Delicias",
+    "last": "Camp de Tarragona"
+   }
+  ],
+  "wd:Q54315": [
+   {
+    "route": "stockholm-hallsberg",
+    "routeName": "Stockholm C – Södertälje Syd – Katrineholm – Hallsberg",
+    "station": "stockholm-central",
+    "name": "Stockholm Central",
+    "pos": "start",
+    "dirs": [
+     1
+    ],
+    "first": "Stockholm Central",
+    "last": "Hallsberg"
+   },
+   {
+    "route": "stockholm-gavle",
+    "routeName": "Stockholm C – Uppsala – Gävle",
+    "station": "stockholm-central",
+    "name": "Stockholm Central",
+    "pos": "start",
+    "dirs": [
+     1
+    ],
+    "first": "Stockholm Central",
+    "last": "Gävle"
+   },
+   {
+    "route": "stockholm-vasteras",
+    "routeName": "Stockholm C – Sundbyberg – Bålsta – Enköping – Västerås C",
+    "station": "stockholm-central",
+    "name": "Stockholm Central",
+    "pos": "start",
+    "dirs": [
+     1
+    ],
+    "first": "Stockholm Central",
+    "last": "Västerås Central"
+   }
+  ],
+  "wd:Q11980424": [
+   {
+    "route": "stockholm-hallsberg",
+    "routeName": "Stockholm C – Södertälje Syd – Katrineholm – Hallsberg",
+    "station": "katrineholm-c",
+    "name": "Katrineholm C",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Stockholm Central",
+    "last": "Hallsberg"
+   },
+   {
+    "route": "katrineholm-nassjo",
+    "routeName": "Katrineholm – Norrköping – Linköping – Mjölby – Nässjö",
+    "station": "katrineholm-c",
+    "name": "Katrineholm C",
+    "pos": "start",
+    "dirs": [
+     1
+    ],
+    "first": "Katrineholm C",
+    "last": "Nässjö C"
+   }
+  ],
+  "wd:Q54324": [
+   {
+    "route": "stockholm-hallsberg",
+    "routeName": "Stockholm C – Södertälje Syd – Katrineholm – Hallsberg",
+    "station": "hallsberg",
+    "name": "Hallsberg",
+    "pos": "end",
+    "dirs": [
+     -1
+    ],
+    "first": "Stockholm Central",
+    "last": "Hallsberg"
+   },
+   {
+    "route": "hallsberg-goteborg",
+    "routeName": "Hallsberg – Skövde – Herrljunga – Alingsås – Göteborg C",
+    "station": "hallsberg",
+    "name": "Hallsberg",
+    "pos": "start",
+    "dirs": [
+     1
+    ],
+    "first": "Hallsberg",
+    "last": "Göteborgs central"
+   }
+  ],
+  "wd:Q54326": [
+   {
+    "route": "hallsberg-goteborg",
+    "routeName": "Hallsberg – Skövde – Herrljunga – Alingsås – Göteborg C",
+    "station": "goteborgs-central",
+    "name": "Göteborgs central",
+    "pos": "end",
+    "dirs": [
+     -1
+    ],
+    "first": "Hallsberg",
+    "last": "Göteborgs central"
+   },
+   {
+    "route": "goteborg-malmo",
+    "routeName": "Göteborg C – Kungsbacka – Varberg – Halmstad – Helsingborg – Lund – Malmö C",
+    "station": "goteborgs-central",
+    "name": "Göteborgs central",
+    "pos": "start",
+    "dirs": [
+     1
+    ],
+    "first": "Göteborgs central",
+    "last": "Malmö central"
+   }
+  ],
+  "wd:Q11992879": [
+   {
+    "route": "katrineholm-nassjo",
+    "routeName": "Katrineholm – Norrköping – Linköping – Mjölby – Nässjö",
+    "station": "nassjo-c",
+    "name": "Nässjö C",
+    "pos": "end",
+    "dirs": [
+     -1
+    ],
+    "first": "Katrineholm C",
+    "last": "Nässjö C"
+   },
+   {
+    "route": "nassjo-malmo",
+    "routeName": "Nässjö – Alvesta – Hässleholm – Lund – Malmö C",
+    "station": "nassjo-c",
+    "name": "Nässjö C",
+    "pos": "start",
+    "dirs": [
+     1
+    ],
+    "first": "Nässjö C",
+    "last": "Malmö central"
+   }
+  ],
+  "wd:Q766707": [
+   {
+    "route": "nassjo-malmo",
+    "routeName": "Nässjö – Alvesta – Hässleholm – Lund – Malmö C",
+    "station": "lund-centralstation",
+    "name": "Lund centralstation",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Nässjö C",
+    "last": "Malmö central"
+   },
+   {
+    "route": "goteborg-malmo",
+    "routeName": "Göteborg C – Kungsbacka – Varberg – Halmstad – Helsingborg – Lund – Malmö C",
+    "station": "lund-centralstation",
+    "name": "Lund centralstation",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Göteborgs central",
+    "last": "Malmö central"
+   }
+  ],
+  "wd:Q108319395": [
+   {
+    "route": "nassjo-malmo",
+    "routeName": "Nässjö – Alvesta – Hässleholm – Lund – Malmö C",
+    "station": "hjarup",
+    "name": "Hjärup",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Nässjö C",
+    "last": "Malmö central"
+   },
+   {
+    "route": "goteborg-malmo",
+    "routeName": "Göteborg C – Kungsbacka – Varberg – Halmstad – Helsingborg – Lund – Malmö C",
+    "station": "hjarup",
+    "name": "Hjärup",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Göteborgs central",
+    "last": "Malmö central"
+   }
+  ],
+  "wd:Q92592470": [
+   {
+    "route": "nassjo-malmo",
+    "routeName": "Nässjö – Alvesta – Hässleholm – Lund – Malmö C",
+    "station": "burlov",
+    "name": "Burlöv",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Nässjö C",
+    "last": "Malmö central"
+   },
+   {
+    "route": "goteborg-malmo",
+    "routeName": "Göteborg C – Kungsbacka – Varberg – Halmstad – Helsingborg – Lund – Malmö C",
+    "station": "burlov",
+    "name": "Burlöv",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Göteborgs central",
+    "last": "Malmö central"
+   }
+  ],
+  "wd:Q575797": [
+   {
+    "route": "nassjo-malmo",
+    "routeName": "Nässjö – Alvesta – Hässleholm – Lund – Malmö C",
+    "station": "malmo-central",
+    "name": "Malmö central",
+    "pos": "end",
+    "dirs": [
+     -1
+    ],
+    "first": "Nässjö C",
+    "last": "Malmö central"
+   },
+   {
+    "route": "goteborg-malmo",
+    "routeName": "Göteborg C – Kungsbacka – Varberg – Halmstad – Helsingborg – Lund – Malmö C",
+    "station": "malmo-central",
+    "name": "Malmö central",
+    "pos": "end",
+    "dirs": [
+     -1
+    ],
+    "first": "Göteborgs central",
+    "last": "Malmö central"
+   }
+  ],
+  "uic:5100065": [
+   {
+    "route": "warszawa-krakow",
+    "routeName": "Warszawa Centralna – Włoszczowa Północ – Kraków Główny",
+    "station": "warszawa-centralna",
+    "name": "Warszawa Centralna",
+    "pos": "start",
+    "dirs": [
+     1
+    ],
+    "first": "Warszawa Centralna",
+    "last": "Kraków Główny"
+   },
+   {
+    "route": "warszawa-gdansk",
+    "routeName": "Warszawa Centralna – Działdowo – Iława – Malbork – Gdańsk Główny – Gdynia Główna",
+    "station": "warszawa-centralna",
+    "name": "Warszawa Centralna",
+    "pos": "start",
+    "dirs": [
+     1
+    ],
+    "first": "Warszawa Centralna",
+    "last": "Gdynia Główna"
+   },
+   {
+    "route": "warszawa-poznan",
+    "routeName": "Warszawa Centralna – Kutno – Konin – Poznań Główny",
+    "station": "warszawa-centralna",
+    "name": "Warszawa Centralna",
+    "pos": "start",
+    "dirs": [
+     1
+    ],
+    "first": "Warszawa Centralna",
+    "last": "Poznań Główny"
+   }
+  ],
+  "wd:Q4399801": [
+   {
+    "route": "warszawa-krakow",
+    "routeName": "Warszawa Centralna – Włoszczowa Północ – Kraków Główny",
+    "station": "warszawa-w-ochy",
+    "name": "Warszawa Włochy",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Warszawa Centralna",
+    "last": "Kraków Główny"
+   },
+   {
+    "route": "warszawa-poznan",
+    "routeName": "Warszawa Centralna – Kutno – Konin – Poznań Główny",
+    "station": "warszawa-w-ochy",
+    "name": "Warszawa Włochy",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Warszawa Centralna",
+    "last": "Poznań Główny"
+   },
+   {
+    "route": "lodz-warszawa",
+    "routeName": "Łódź Fabryczna – Koluszki – Skierniewice – Warszawa Zachodnia",
+    "station": "warszawa-w-ochy",
+    "name": "Warszawa Włochy",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Łódź Fabryczna",
+    "last": "Warszawa Zachodnia"
+   }
+  ],
+  "wd:Q16614279": [
+   {
+    "route": "warszawa-krakow",
+    "routeName": "Warszawa Centralna – Włoszczowa Północ – Kraków Główny",
+    "station": "warszawa-ursus-niedzwiadek",
+    "name": "Warszawa Ursus Niedźwiadek",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Warszawa Centralna",
+    "last": "Kraków Główny"
+   },
+   {
+    "route": "lodz-warszawa",
+    "routeName": "Łódź Fabryczna – Koluszki – Skierniewice – Warszawa Zachodnia",
+    "station": "warszawa-ursus-niedzwiadek",
+    "name": "Warszawa Ursus Niedźwiadek",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Łódź Fabryczna",
+    "last": "Warszawa Zachodnia"
+   }
+  ],
+  "wd:Q2047364": [
+   {
+    "route": "warszawa-krakow",
+    "routeName": "Warszawa Centralna – Włoszczowa Północ – Kraków Główny",
+    "station": "pruszkow",
+    "name": "Pruszków",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Warszawa Centralna",
+    "last": "Kraków Główny"
+   },
+   {
+    "route": "lodz-warszawa",
+    "routeName": "Łódź Fabryczna – Koluszki – Skierniewice – Warszawa Zachodnia",
+    "station": "pruszkow",
+    "name": "Pruszków",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Łódź Fabryczna",
+    "last": "Warszawa Zachodnia"
+   }
+  ],
+  "wd:Q2912986": [
+   {
+    "route": "warszawa-krakow",
+    "routeName": "Warszawa Centralna – Włoszczowa Północ – Kraków Główny",
+    "station": "brwinow",
+    "name": "Brwinów",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Warszawa Centralna",
+    "last": "Kraków Główny"
+   },
+   {
+    "route": "lodz-warszawa",
+    "routeName": "Łódź Fabryczna – Koluszki – Skierniewice – Warszawa Zachodnia",
+    "station": "brwinow",
+    "name": "Brwinów",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Łódź Fabryczna",
+    "last": "Warszawa Zachodnia"
+   }
+  ],
+  "wd:Q2677852": [
+   {
+    "route": "warszawa-krakow",
+    "routeName": "Warszawa Centralna – Włoszczowa Północ – Kraków Główny",
+    "station": "milanowek",
+    "name": "Milanówek",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Warszawa Centralna",
+    "last": "Kraków Główny"
+   },
+   {
+    "route": "lodz-warszawa",
+    "routeName": "Łódź Fabryczna – Koluszki – Skierniewice – Warszawa Zachodnia",
+    "station": "milanowek",
+    "name": "Milanówek",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Łódź Fabryczna",
+    "last": "Warszawa Zachodnia"
+   }
+  ],
+  "wd:Q2673866": [
+   {
+    "route": "warszawa-krakow",
+    "routeName": "Warszawa Centralna – Włoszczowa Północ – Kraków Główny",
+    "station": "grodzisk-mazowiecki",
+    "name": "Grodzisk Mazowiecki",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Warszawa Centralna",
+    "last": "Kraków Główny"
+   },
+   {
+    "route": "lodz-warszawa",
+    "routeName": "Łódź Fabryczna – Koluszki – Skierniewice – Warszawa Zachodnia",
+    "station": "grodzisk-mazowiecki",
+    "name": "Grodzisk Mazowiecki",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Łódź Fabryczna",
+    "last": "Warszawa Zachodnia"
+   }
+  ],
+  "wd:Q2486481": [
+   {
+    "route": "warszawa-krakow",
+    "routeName": "Warszawa Centralna – Włoszczowa Północ – Kraków Główny",
+    "station": "jaktorow",
+    "name": "Jaktorów",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Warszawa Centralna",
+    "last": "Kraków Główny"
+   },
+   {
+    "route": "lodz-warszawa",
+    "routeName": "Łódź Fabryczna – Koluszki – Skierniewice – Warszawa Zachodnia",
+    "station": "jaktorow",
+    "name": "Jaktorów",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Łódź Fabryczna",
+    "last": "Warszawa Zachodnia"
+   }
+  ],
+  "uic:5100028": [
+   {
+    "route": "warszawa-krakow",
+    "routeName": "Warszawa Centralna – Włoszczowa Północ – Kraków Główny",
+    "station": "krakow-g-owny",
+    "name": "Kraków Główny",
+    "pos": "end",
+    "dirs": [
+     -1
+    ],
+    "first": "Warszawa Centralna",
+    "last": "Kraków Główny"
+   },
+   {
+    "route": "wroclaw-krakow",
+    "routeName": "Wrocław Główny – Opole Główne – Gliwice – Katowice – Kraków Główny",
+    "station": "krakow-g-owny",
+    "name": "Kraków Główny",
+    "pos": "end",
+    "dirs": [
+     -1
+    ],
+    "first": "Wrocław Główny",
+    "last": "Kraków Główny"
+   },
+   {
+    "route": "krakow-przemysl",
+    "routeName": "Kraków Główny – Tarnów – Rzeszów Główny – Przemyśl Główny",
+    "station": "krakow-g-owny",
+    "name": "Kraków Główny",
+    "pos": "start",
+    "dirs": [
+     1
+    ],
+    "first": "Kraków Główny",
+    "last": "Przemyśl Główny"
+   }
+  ],
+  "wd:Q2328552": [
+   {
+    "route": "warszawa-poznan",
+    "routeName": "Warszawa Centralna – Kutno – Konin – Poznań Główny",
+    "station": "warszawa-zachodnia-wkd",
+    "name": "Warszawa Zachodnia WKD",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Warszawa Centralna",
+    "last": "Poznań Główny"
+   },
+   {
+    "route": "lodz-warszawa",
+    "routeName": "Łódź Fabryczna – Koluszki – Skierniewice – Warszawa Zachodnia",
+    "station": "warszawa-zachodnia",
+    "name": "Warszawa Zachodnia",
+    "pos": "end",
+    "dirs": [
+     -1
+    ],
+    "first": "Łódź Fabryczna",
+    "last": "Warszawa Zachodnia"
+   }
+  ],
+  "uic:5100081": [
+   {
+    "route": "warszawa-poznan",
+    "routeName": "Warszawa Centralna – Kutno – Konin – Poznań Główny",
+    "station": "poznan-g-owny",
+    "name": "Poznań Główny",
+    "pos": "end",
+    "dirs": [
+     -1
+    ],
+    "first": "Warszawa Centralna",
+    "last": "Poznań Główny"
+   },
+   {
+    "route": "poznan-wroclaw",
+    "routeName": "Poznań Główny – Leszno – Rawicz – Wrocław Główny",
+    "station": "poznan-g-owny",
+    "name": "Poznań Główny",
+    "pos": "start",
+    "dirs": [
+     1
+    ],
+    "first": "Poznań Główny",
+    "last": "Wrocław Główny"
+   },
+   {
+    "route": "rzepin-poznan",
+    "routeName": "Rzepin – Świebodzin – Zbąszyń – Poznań Główny",
+    "station": "poznan-g-owny",
+    "name": "Poznań Główny",
+    "pos": "end",
+    "dirs": [
+     -1
+    ],
+    "first": "Rzepin",
+    "last": "Poznań Główny"
+   }
+  ],
+  "uic:5100069": [
+   {
+    "route": "wroclaw-krakow",
+    "routeName": "Wrocław Główny – Opole Główne – Gliwice – Katowice – Kraków Główny",
+    "station": "wroc-aw-g-owny",
+    "name": "Wrocław Główny",
+    "pos": "start",
+    "dirs": [
+     1
+    ],
+    "first": "Wrocław Główny",
+    "last": "Kraków Główny"
+   },
+   {
+    "route": "poznan-wroclaw",
+    "routeName": "Poznań Główny – Leszno – Rawicz – Wrocław Główny",
+    "station": "wroc-aw-g-owny",
+    "name": "Wrocław Główny",
+    "pos": "end",
+    "dirs": [
+     -1
+    ],
+    "first": "Poznań Główny",
+    "last": "Wrocław Główny"
+   }
+  ],
+  "uic:5457076": [
+   {
+    "route": "praha-ceska-trebova",
+    "routeName": "Praha hl.n. – Kolín – Pardubice – Česká Třebová",
+    "station": "praha-hlavni-nadrazi",
+    "name": "Praha hlavní nádraží",
+    "pos": "start",
+    "dirs": [
+     1
+    ],
+    "first": "Praha hlavní nádraží",
+    "last": "Česká Třebová"
+   },
+   {
+    "route": "praha-decin",
+    "routeName": "Praha hl.n. – Kralupy nad Vltavou – Ústí nad Labem – Děčín hl.n.",
+    "station": "praha-hlavni-nadrazi",
+    "name": "Praha hlavní nádraží",
+    "pos": "start",
+    "dirs": [
+     1
+    ],
+    "first": "Praha hlavní nádraží",
+    "last": "Děčín hlavní nádraží"
+   },
+   {
+    "route": "praha-plzen",
+    "routeName": "Praha hl.n. – Beroun – Rokycany – Plzeň hl.n.",
+    "station": "praha-hlavni-nadrazi",
+    "name": "Praha hlavní nádraží",
+    "pos": "start",
+    "dirs": [
+     1
+    ],
+    "first": "Praha hlavní nádraží",
+    "last": "Plzeň hlavní nádraží"
+   },
+   {
+    "route": "praha-ceske-budejovice",
+    "routeName": "Praha hl.n. – Benešov – Tábor – České Budějovice",
+    "station": "praha-hlavni-nadrazi",
+    "name": "Praha hlavní nádraží",
+    "pos": "start",
+    "dirs": [
+     1
+    ],
+    "first": "Praha hlavní nádraží",
+    "last": "České Budějovice"
+   }
+  ],
+  "uic:5453913": [
+   {
+    "route": "praha-ceska-trebova",
+    "routeName": "Praha hl.n. – Kolín – Pardubice – Česká Třebová",
+    "station": "ceska-trebova",
+    "name": "Česká Třebová",
+    "pos": "end",
+    "dirs": [
+     -1
+    ],
+    "first": "Praha hlavní nádraží",
+    "last": "Česká Třebová"
+   },
+   {
+    "route": "ceska-trebova-brno",
+    "routeName": "Česká Třebová – Svitavy – Blansko – Brno hl.n.",
+    "station": "ceska-trebova",
+    "name": "Česká Třebová",
+    "pos": "start",
+    "dirs": [
+     1
+    ],
+    "first": "Česká Třebová",
+    "last": "Brno hlavní nádraží"
+   },
+   {
+    "route": "ceska-trebova-ostrava",
+    "routeName": "Česká Třebová – Zábřeh – Olomouc – Přerov – Hranice – Ostrava-Svinov – Bohumín",
+    "station": "ceska-trebova",
+    "name": "Česká Třebová",
+    "pos": "start",
+    "dirs": [
+     1
+    ],
+    "first": "Česká Třebová",
+    "last": "Bohumín"
+   }
+  ],
+  "uic:5433295": [
+   {
+    "route": "ceska-trebova-brno",
+    "routeName": "Česká Třebová – Svitavy – Blansko – Brno hl.n.",
+    "station": "brno-hlavni-nadrazi",
+    "name": "Brno hlavní nádraží",
+    "pos": "end",
+    "dirs": [
+     -1
+    ],
+    "first": "Česká Třebová",
+    "last": "Brno hlavní nádraží"
+   },
+   {
+    "route": "brno-wien",
+    "routeName": "Brno hl.n. – Břeclav – Hohenau – Wien Hbf",
+    "station": "brno-hlavni-nadrazi",
+    "name": "Brno hlavní nádraží",
+    "pos": "start",
+    "dirs": [
+     1
+    ],
+    "first": "Brno hlavní nádraží",
+    "last": "Wien Hauptbahnhof"
+   }
+  ],
+  "uic:5455659": [
+   {
+    "route": "praha-decin",
+    "routeName": "Praha hl.n. – Kralupy nad Vltavou – Ústí nad Labem – Děčín hl.n.",
+    "station": "decin-hlavni-nadrazi",
+    "name": "Děčín hlavní nádraží",
+    "pos": "end",
+    "dirs": [
+     -1
+    ],
+    "first": "Praha hlavní nádraží",
+    "last": "Děčín hlavní nádraží"
+   },
+   {
+    "route": "dresden-decin",
+    "routeName": "Dresden Hbf – Pirna – Bad Schandau – Děčín hl.n.",
+    "station": "decin-hlavni-nadrazi",
+    "name": "Děčín hlavní nádraží",
+    "pos": "end",
+    "dirs": [
+     -1
+    ],
+    "first": "Dresden Hbf",
+    "last": "Děčín hlavní nádraží"
+   }
+  ],
+  "uic:5501024": [
+   {
+    "route": "wien-budapest",
+    "routeName": "Wien Hbf – Hegyeshalom – Győr – Tatabánya – Budapest-Kelenföld",
+    "station": "budapest-kelenfold",
+    "name": "Budapest-Kelenföld",
+    "pos": "end",
+    "dirs": [
+     -1
+    ],
+    "first": "Wien Hauptbahnhof",
+    "last": "Budapest-Kelenföld"
+   },
+   {
+    "route": "budapest-siofok",
+    "routeName": "Budapest-Kelenföld – Székesfehérvár – Siófok",
+    "station": "budapest-kelenfold",
+    "name": "Budapest-Kelenföld",
+    "pos": "start",
+    "dirs": [
+     1
+    ],
+    "first": "Budapest-Kelenföld",
+    "last": "Siófok"
+   },
+   {
+    "route": "budapest-pecs",
+    "routeName": "Budapest-Kelenföld – Pusztaszabolcs – Dombóvár – Pécs",
+    "station": "budapest-kelenfold",
+    "name": "Budapest-Kelenföld",
+    "pos": "start",
+    "dirs": [
+     1
+    ],
+    "first": "Budapest-Kelenföld",
+    "last": "Pécs"
+   }
+  ],
+  "uic:5510033": [
+   {
+    "route": "budapest-debrecen",
+    "routeName": "Budapest-Nyugati – Cegléd – Szolnok – Debrecen",
+    "station": "budapest-nyugati",
+    "name": "Budapest-Nyugati",
+    "pos": "start",
+    "dirs": [
+     1
+    ],
+    "first": "Budapest-Nyugati",
+    "last": "Debrecen"
+   },
+   {
+    "route": "budapest-szeged",
+    "routeName": "Budapest-Nyugati – Cegléd – Kecskemét – Szeged",
+    "station": "budapest-nyugati",
+    "name": "Budapest-Nyugati",
+    "pos": "start",
+    "dirs": [
+     1
+    ],
+    "first": "Budapest-Nyugati",
+    "last": "Szeged"
+   }
+  ],
+  "uic:5510090": [
+   {
+    "route": "budapest-debrecen",
+    "routeName": "Budapest-Nyugati – Cegléd – Szolnok – Debrecen",
+    "station": "zuglo",
+    "name": "Zugló",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Budapest-Nyugati",
+    "last": "Debrecen"
+   },
+   {
+    "route": "budapest-szeged",
+    "routeName": "Budapest-Nyugati – Cegléd – Kecskemét – Szeged",
+    "station": "zuglo",
+    "name": "Zugló",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Budapest-Nyugati",
+    "last": "Szeged"
+   }
+  ],
+  "uic:5510157": [
+   {
+    "route": "budapest-debrecen",
+    "routeName": "Budapest-Nyugati – Cegléd – Szolnok – Debrecen",
+    "station": "kobanya-also",
+    "name": "Kőbánya alsó",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Budapest-Nyugati",
+    "last": "Debrecen"
+   },
+   {
+    "route": "budapest-szeged",
+    "routeName": "Budapest-Nyugati – Cegléd – Kecskemét – Szeged",
+    "station": "kobanya-also",
+    "name": "Kőbánya alsó",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Budapest-Nyugati",
+    "last": "Szeged"
+   }
+  ],
+  "uic:5510173": [
+   {
+    "route": "budapest-debrecen",
+    "routeName": "Budapest-Nyugati – Cegléd – Szolnok – Debrecen",
+    "station": "kobanya-kispest",
+    "name": "Kőbánya-Kispest",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Budapest-Nyugati",
+    "last": "Debrecen"
+   },
+   {
+    "route": "budapest-szeged",
+    "routeName": "Budapest-Nyugati – Cegléd – Kecskemét – Szeged",
+    "station": "kobanya-kispest",
+    "name": "Kőbánya-Kispest",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Budapest-Nyugati",
+    "last": "Szeged"
+   }
+  ],
+  "uic:5510181": [
+   {
+    "route": "budapest-debrecen",
+    "routeName": "Budapest-Nyugati – Cegléd – Szolnok – Debrecen",
+    "station": "pestszentlorinc",
+    "name": "Pestszentlőrinc",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Budapest-Nyugati",
+    "last": "Debrecen"
+   },
+   {
+    "route": "budapest-szeged",
+    "routeName": "Budapest-Nyugati – Cegléd – Kecskemét – Szeged",
+    "station": "pestszentlorinc",
+    "name": "Pestszentlőrinc",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Budapest-Nyugati",
+    "last": "Szeged"
+   }
+  ],
+  "uic:5513003": [
+   {
+    "route": "budapest-debrecen",
+    "routeName": "Budapest-Nyugati – Cegléd – Szolnok – Debrecen",
+    "station": "szemeretelep",
+    "name": "Szemeretelep",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Budapest-Nyugati",
+    "last": "Debrecen"
+   },
+   {
+    "route": "budapest-szeged",
+    "routeName": "Budapest-Nyugati – Cegléd – Kecskemét – Szeged",
+    "station": "szemeretelep",
+    "name": "Szemeretelep",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Budapest-Nyugati",
+    "last": "Szeged"
+   }
+  ],
+  "uic:5513623": [
+   {
+    "route": "budapest-debrecen",
+    "routeName": "Budapest-Nyugati – Cegléd – Szolnok – Debrecen",
+    "station": "vecses",
+    "name": "Vecsés",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Budapest-Nyugati",
+    "last": "Debrecen"
+   },
+   {
+    "route": "budapest-szeged",
+    "routeName": "Budapest-Nyugati – Cegléd – Kecskemét – Szeged",
+    "station": "vecses",
+    "name": "Vecsés",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Budapest-Nyugati",
+    "last": "Szeged"
+   }
+  ],
+  "uic:5513631": [
+   {
+    "route": "budapest-debrecen",
+    "routeName": "Budapest-Nyugati – Cegléd – Szolnok – Debrecen",
+    "station": "vecses-kertekalja",
+    "name": "Vecsés-Kertekalja",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Budapest-Nyugati",
+    "last": "Debrecen"
+   },
+   {
+    "route": "budapest-szeged",
+    "routeName": "Budapest-Nyugati – Cegléd – Kecskemét – Szeged",
+    "station": "vecses-kertekalja",
+    "name": "Vecsés-Kertekalja",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Budapest-Nyugati",
+    "last": "Szeged"
+   }
+  ],
+  "uic:5513649": [
+   {
+    "route": "budapest-debrecen",
+    "routeName": "Budapest-Nyugati – Cegléd – Szolnok – Debrecen",
+    "station": "ullo",
+    "name": "Üllő",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Budapest-Nyugati",
+    "last": "Debrecen"
+   },
+   {
+    "route": "budapest-szeged",
+    "routeName": "Budapest-Nyugati – Cegléd – Kecskemét – Szeged",
+    "station": "ullo",
+    "name": "Üllő",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Budapest-Nyugati",
+    "last": "Szeged"
+   }
+  ],
+  "uic:5513664": [
+   {
+    "route": "budapest-debrecen",
+    "routeName": "Budapest-Nyugati – Cegléd – Szolnok – Debrecen",
+    "station": "monor",
+    "name": "Monor",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Budapest-Nyugati",
+    "last": "Debrecen"
+   },
+   {
+    "route": "budapest-szeged",
+    "routeName": "Budapest-Nyugati – Cegléd – Kecskemét – Szeged",
+    "station": "monor",
+    "name": "Monor",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Budapest-Nyugati",
+    "last": "Szeged"
+   }
+  ],
+  "uic:5541277": [
+   {
+    "route": "budapest-debrecen",
+    "routeName": "Budapest-Nyugati – Cegléd – Szolnok – Debrecen",
+    "station": "monorierdo",
+    "name": "Monorierdő",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Budapest-Nyugati",
+    "last": "Debrecen"
+   },
+   {
+    "route": "budapest-szeged",
+    "routeName": "Budapest-Nyugati – Cegléd – Kecskemét – Szeged",
+    "station": "monorierdo",
+    "name": "Monorierdő",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Budapest-Nyugati",
+    "last": "Szeged"
+   }
+  ],
+  "uic:5513680": [
+   {
+    "route": "budapest-debrecen",
+    "routeName": "Budapest-Nyugati – Cegléd – Szolnok – Debrecen",
+    "station": "pilis",
+    "name": "Pilis",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Budapest-Nyugati",
+    "last": "Debrecen"
+   },
+   {
+    "route": "budapest-szeged",
+    "routeName": "Budapest-Nyugati – Cegléd – Kecskemét – Szeged",
+    "station": "pilis",
+    "name": "Pilis",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Budapest-Nyugati",
+    "last": "Szeged"
+   }
+  ],
+  "uic:5513698": [
+   {
+    "route": "budapest-debrecen",
+    "routeName": "Budapest-Nyugati – Cegléd – Szolnok – Debrecen",
+    "station": "albertirsa",
+    "name": "Albertirsa",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Budapest-Nyugati",
+    "last": "Debrecen"
+   },
+   {
+    "route": "budapest-szeged",
+    "routeName": "Budapest-Nyugati – Cegléd – Kecskemét – Szeged",
+    "station": "albertirsa",
+    "name": "Albertirsa",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Budapest-Nyugati",
+    "last": "Szeged"
+   }
+  ],
+  "uic:5541384": [
+   {
+    "route": "budapest-debrecen",
+    "routeName": "Budapest-Nyugati – Cegléd – Szolnok – Debrecen",
+    "station": "cegledbercel",
+    "name": "Ceglédbercel",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Budapest-Nyugati",
+    "last": "Debrecen"
+   },
+   {
+    "route": "budapest-szeged",
+    "routeName": "Budapest-Nyugati – Cegléd – Kecskemét – Szeged",
+    "station": "cegledbercel",
+    "name": "Ceglédbercel",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Budapest-Nyugati",
+    "last": "Szeged"
+   }
+  ],
+  "uic:5513714": [
+   {
+    "route": "budapest-debrecen",
+    "routeName": "Budapest-Nyugati – Cegléd – Szolnok – Debrecen",
+    "station": "cegledbercel-csero",
+    "name": "Ceglédbercel-Cserő",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Budapest-Nyugati",
+    "last": "Debrecen"
+   },
+   {
+    "route": "budapest-szeged",
+    "routeName": "Budapest-Nyugati – Cegléd – Kecskemét – Szeged",
+    "station": "cegledbercel-csero",
+    "name": "Ceglédbercel-Cserő",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Budapest-Nyugati",
+    "last": "Szeged"
+   }
+  ],
+  "uic:5541418": [
+   {
+    "route": "budapest-debrecen",
+    "routeName": "Budapest-Nyugati – Cegléd – Szolnok – Debrecen",
+    "station": "budai-ut",
+    "name": "Budai út",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Budapest-Nyugati",
+    "last": "Debrecen"
+   },
+   {
+    "route": "budapest-szeged",
+    "routeName": "Budapest-Nyugati – Cegléd – Kecskemét – Szeged",
+    "station": "budai-ut",
+    "name": "Budai út",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Budapest-Nyugati",
+    "last": "Szeged"
+   }
+  ],
+  "uic:5513722": [
+   {
+    "route": "budapest-debrecen",
+    "routeName": "Budapest-Nyugati – Cegléd – Szolnok – Debrecen",
+    "station": "cegled",
+    "name": "Cegléd",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Budapest-Nyugati",
+    "last": "Debrecen"
+   },
+   {
+    "route": "budapest-szeged",
+    "routeName": "Budapest-Nyugati – Cegléd – Kecskemét – Szeged",
+    "station": "cegled",
+    "name": "Cegléd",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Budapest-Nyugati",
+    "last": "Szeged"
+   }
+  ],
+  "uic:5503111": [
+   {
+    "route": "budapest-siofok",
+    "routeName": "Budapest-Kelenföld – Székesfehérvár – Siófok",
+    "station": "albertfalva",
+    "name": "Albertfalva",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Budapest-Kelenföld",
+    "last": "Siófok"
+   },
+   {
+    "route": "budapest-pecs",
+    "routeName": "Budapest-Kelenföld – Pusztaszabolcs – Dombóvár – Pécs",
+    "station": "albertfalva",
+    "name": "Albertfalva",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Budapest-Kelenföld",
+    "last": "Pécs"
+   }
+  ],
+  "uic:5503129": [
+   {
+    "route": "budapest-siofok",
+    "routeName": "Budapest-Kelenföld – Székesfehérvár – Siófok",
+    "station": "budafok",
+    "name": "Budafok",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Budapest-Kelenföld",
+    "last": "Siófok"
+   },
+   {
+    "route": "budapest-pecs",
+    "routeName": "Budapest-Kelenföld – Pusztaszabolcs – Dombóvár – Pécs",
+    "station": "budafok",
+    "name": "Budafok",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Budapest-Kelenföld",
+    "last": "Pécs"
+   }
+  ],
+  "uic:5505785": [
+   {
+    "route": "budapest-siofok",
+    "routeName": "Budapest-Kelenföld – Székesfehérvár – Siófok",
+    "station": "haros",
+    "name": "Háros",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Budapest-Kelenföld",
+    "last": "Siófok"
+   },
+   {
+    "route": "budapest-pecs",
+    "routeName": "Budapest-Kelenföld – Pusztaszabolcs – Dombóvár – Pécs",
+    "station": "haros",
+    "name": "Háros",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Budapest-Kelenföld",
+    "last": "Pécs"
+   }
+  ],
+  "uic:5503135": [
+   {
+    "route": "budapest-siofok",
+    "routeName": "Budapest-Kelenföld – Székesfehérvár – Siófok",
+    "station": "kastelypark",
+    "name": "Kastélypark",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Budapest-Kelenföld",
+    "last": "Siófok"
+   },
+   {
+    "route": "budapest-pecs",
+    "routeName": "Budapest-Kelenföld – Pusztaszabolcs – Dombóvár – Pécs",
+    "station": "kastelypark",
+    "name": "Kastélypark",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Budapest-Kelenföld",
+    "last": "Pécs"
+   }
+  ],
+  "uic:5503137": [
+   {
+    "route": "budapest-siofok",
+    "routeName": "Budapest-Kelenföld – Székesfehérvár – Siófok",
+    "station": "nagyteteny",
+    "name": "Nagytétény",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Budapest-Kelenföld",
+    "last": "Siófok"
+   },
+   {
+    "route": "budapest-pecs",
+    "routeName": "Budapest-Kelenföld – Pusztaszabolcs – Dombóvár – Pécs",
+    "station": "nagyteteny",
+    "name": "Nagytétény",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Budapest-Kelenföld",
+    "last": "Pécs"
+   }
+  ],
+  "uic:5503145": [
+   {
+    "route": "budapest-siofok",
+    "routeName": "Budapest-Kelenföld – Székesfehérvár – Siófok",
+    "station": "tetenyliget",
+    "name": "Tétényliget",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Budapest-Kelenföld",
+    "last": "Siófok"
+   },
+   {
+    "route": "budapest-pecs",
+    "routeName": "Budapest-Kelenföld – Pusztaszabolcs – Dombóvár – Pécs",
+    "station": "tetenyliget",
+    "name": "Tétényliget",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Budapest-Kelenföld",
+    "last": "Pécs"
+   }
+  ],
+  "uic:5503152": [
+   {
+    "route": "budapest-siofok",
+    "routeName": "Budapest-Kelenföld – Székesfehérvár – Siófok",
+    "station": "erd-also",
+    "name": "Érd alsó",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Budapest-Kelenföld",
+    "last": "Siófok"
+   },
+   {
+    "route": "budapest-pecs",
+    "routeName": "Budapest-Kelenföld – Pusztaszabolcs – Dombóvár – Pécs",
+    "station": "erd-also",
+    "name": "Érd alsó",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Budapest-Kelenföld",
+    "last": "Pécs"
+   }
+  ],
+  "uic:8739100": [
+   {
+    "route": "paris-bordeaux",
+    "routeName": "Paris-Montparnasse – Poitiers – Angoulême – Bordeaux-Saint-Jean",
+    "station": "gare-montparnasse",
+    "name": "Gare Montparnasse",
+    "pos": "start",
+    "dirs": [
+     1
+    ],
+    "first": "Gare Montparnasse",
+    "last": "Bordeaux-Saint-Jean"
+   },
+   {
+    "route": "paris-rennes",
+    "routeName": "Paris-Montparnasse – Le Mans – Rennes",
+    "station": "gare-montparnasse",
+    "name": "Gare Montparnasse",
+    "pos": "start",
+    "dirs": [
+     1
+    ],
+    "first": "Gare Montparnasse",
+    "last": "Rennes"
+   }
+  ],
+  "uic:8739370": [
+   {
+    "route": "paris-bordeaux",
+    "routeName": "Paris-Montparnasse – Poitiers – Angoulême – Bordeaux-Saint-Jean",
+    "station": "massy-tgv",
+    "name": "Massy-TGV",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Gare Montparnasse",
+    "last": "Bordeaux-Saint-Jean"
+   },
+   {
+    "route": "paris-rennes",
+    "routeName": "Paris-Montparnasse – Le Mans – Rennes",
+    "station": "massy-tgv",
+    "name": "Massy-TGV",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Gare Montparnasse",
+    "last": "Rennes"
+   }
+  ],
+  "uic:8778400": [
+   {
+    "route": "perpignan-figueres",
+    "routeName": "Perpignan – Tunnel du Perthus – Figueres Vilafant",
+    "station": "gare-de-perpignan",
+    "name": "Gare de Perpignan",
+    "pos": "start",
+    "dirs": [
+     1
+    ],
+    "first": "Gare de Perpignan",
+    "last": "Figueres Vilafant"
+   },
+   {
+    "route": "sete-perpignan",
+    "routeName": "Sète – Béziers – Narbonne – Perpignan",
+    "station": "gare-de-perpignan",
+    "name": "Gare de Perpignan",
+    "pos": "end",
+    "dirs": [
+     -1
+    ],
+    "first": "Sète",
+    "last": "Gare de Perpignan"
+   }
+  ],
+  "uic:8003168": [
+   {
+    "route": "dortmund-hannover",
+    "routeName": "Dortmund Hbf – Hamm – Gütersloh – Bielefeld – Minden – Hannover Hbf",
+    "station": "kamen",
+    "name": "Kamen",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Dortmund Hbf",
+    "last": "Hannover Hauptbahnhof"
+   },
+   {
+    "route": "erkner-frankfurt-oder",
+    "routeName": "Erkner – Fangschleuse – Fürstenwalde – Briesen – Frankfurt (Oder)",
+    "station": "frankfurt-oder-rosengarten",
+    "name": "Frankfurt(Oder)-Rosengarten",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Erkner",
+    "last": "Frankfurt (Oder)"
+   }
+  ],
+  "uic:8016043": [
+   {
+    "route": "nuernberg-erfurt",
+    "routeName": "Nürnberg Hbf – Bamberg – Erfurt Hbf",
+    "station": "erfurt-hauptbahnhof",
+    "name": "Erfurt Hauptbahnhof",
+    "pos": "end",
+    "dirs": [
+     -1
+    ],
+    "first": "Nürnberg Hauptbahnhof",
+    "last": "Erfurt Hauptbahnhof"
+   },
+   {
+    "route": "erfurt-leipzig",
+    "routeName": "Erfurt Hbf – Leipzig Hbf",
+    "station": "erfurt-hauptbahnhof",
+    "name": "Erfurt Hauptbahnhof",
+    "pos": "start",
+    "dirs": [
+     1
+    ],
+    "first": "Erfurt Hauptbahnhof",
+    "last": "Leipzig Hauptbahnhof"
+   }
+  ],
+  "uic:8004592": [
+   {
+    "route": "muenchen-regensburg",
+    "routeName": "München Hbf – Landshut – Regensburg Hbf",
+    "station": "obertraubling",
+    "name": "Obertraubling",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "München Hauptbahnhof",
+    "last": "Regensburg Hauptbahnhof"
+   },
+   {
+    "route": "regensburg-passau",
+    "routeName": "Regensburg Hbf – Plattling – Passau Hbf",
+    "station": "obertraubling",
+    "name": "Obertraubling",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Regensburg Hauptbahnhof",
+    "last": "Passau Hbf"
+   }
+  ],
+  "uic:80852343": [
+   {
+    "route": "muenchen-regensburg",
+    "routeName": "München Hbf – Landshut – Regensburg Hbf",
+    "station": "regensburg-burgweinting",
+    "name": "Regensburg-Burgweinting",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "München Hauptbahnhof",
+    "last": "Regensburg Hauptbahnhof"
+   },
+   {
+    "route": "regensburg-passau",
+    "routeName": "Regensburg Hbf – Plattling – Passau Hbf",
+    "station": "regensburg-burgweinting",
+    "name": "Regensburg-Burgweinting",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Regensburg Hauptbahnhof",
+    "last": "Passau Hbf"
+   }
+  ],
+  "uic:8000309": [
+   {
+    "route": "muenchen-regensburg",
+    "routeName": "München Hbf – Landshut – Regensburg Hbf",
+    "station": "regensburg-hauptbahnhof",
+    "name": "Regensburg Hauptbahnhof",
+    "pos": "end",
+    "dirs": [
+     -1
+    ],
+    "first": "München Hauptbahnhof",
+    "last": "Regensburg Hauptbahnhof"
+   },
+   {
+    "route": "regensburg-passau",
+    "routeName": "Regensburg Hbf – Plattling – Passau Hbf",
+    "station": "regensburg-hauptbahnhof",
+    "name": "Regensburg Hauptbahnhof",
+    "pos": "start",
+    "dirs": [
+     1
+    ],
+    "first": "Regensburg Hauptbahnhof",
+    "last": "Passau Hbf"
+   },
+   {
+    "route": "nuernberg-regensburg",
+    "routeName": "Nürnberg Hbf – Neumarkt (Oberpf) – Regensburg Hbf",
+    "station": "regensburg-hauptbahnhof",
+    "name": "Regensburg Hauptbahnhof",
+    "pos": "end",
+    "dirs": [
+     -1
+    ],
+    "first": "Nürnberg Hauptbahnhof",
+    "last": "Regensburg Hauptbahnhof"
+   }
+  ],
+  "uic:8000460": [
+   {
+    "route": "regensburg-passau",
+    "routeName": "Regensburg Hbf – Plattling – Passau Hbf",
+    "station": "passau-hbf",
+    "name": "Passau Hbf",
+    "pos": "end",
+    "dirs": [
+     -1
+    ],
+    "first": "Regensburg Hauptbahnhof",
+    "last": "Passau Hbf"
+   },
+   {
+    "route": "linz-passau",
+    "routeName": "Linz Hbf – Wels – Schärding – Passau Hbf",
+    "station": "passau-hbf",
+    "name": "Passau Hbf",
+    "pos": "end",
+    "dirs": [
+     -1
+    ],
+    "first": "Linz Hauptbahnhof",
+    "last": "Passau Hbf"
+   }
+  ],
+  "uic:8029014": [
+   {
+    "route": "wuerzburg-stuttgart",
+    "routeName": "Würzburg Hbf – Lauda – Osterburken – Heilbronn – Stuttgart Hbf",
+    "station": "bietigheim-bissingen",
+    "name": "Bietigheim-Bissingen",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Würzburg Hauptbahnhof",
+    "last": "Stuttgart Hauptbahnhof"
+   },
+   {
+    "route": "karlsruhe-stuttgart",
+    "routeName": "Karlsruhe Hbf – Pforzheim – Mühlacker – Vaihingen (Enz) – Stuttgart Hbf",
+    "station": "bietigheim-bissingen",
+    "name": "Bietigheim-Bissingen",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Karlsruhe Hauptbahnhof",
+    "last": "Stuttgart Hauptbahnhof"
+   }
+  ],
+  "uic:8029015": [
+   {
+    "route": "wuerzburg-stuttgart",
+    "routeName": "Würzburg Hbf – Lauda – Osterburken – Heilbronn – Stuttgart Hbf",
+    "station": "tamm-wurttemberg",
+    "name": "Tamm (Württemberg)",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Würzburg Hauptbahnhof",
+    "last": "Stuttgart Hauptbahnhof"
+   },
+   {
+    "route": "karlsruhe-stuttgart",
+    "routeName": "Karlsruhe Hbf – Pforzheim – Mühlacker – Vaihingen (Enz) – Stuttgart Hbf",
+    "station": "tamm-wurttemberg",
+    "name": "Tamm (Württemberg)",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Karlsruhe Hauptbahnhof",
+    "last": "Stuttgart Hauptbahnhof"
+   }
+  ],
+  "uic:8029016": [
+   {
+    "route": "wuerzburg-stuttgart",
+    "routeName": "Würzburg Hbf – Lauda – Osterburken – Heilbronn – Stuttgart Hbf",
+    "station": "asperg",
+    "name": "Asperg",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Würzburg Hauptbahnhof",
+    "last": "Stuttgart Hauptbahnhof"
+   },
+   {
+    "route": "karlsruhe-stuttgart",
+    "routeName": "Karlsruhe Hbf – Pforzheim – Mühlacker – Vaihingen (Enz) – Stuttgart Hbf",
+    "station": "asperg",
+    "name": "Asperg",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Karlsruhe Hauptbahnhof",
+    "last": "Stuttgart Hauptbahnhof"
+   }
+  ],
+  "uic:8029017": [
+   {
+    "route": "wuerzburg-stuttgart",
+    "routeName": "Würzburg Hbf – Lauda – Osterburken – Heilbronn – Stuttgart Hbf",
+    "station": "ludwigsburg",
+    "name": "Ludwigsburg",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Würzburg Hauptbahnhof",
+    "last": "Stuttgart Hauptbahnhof"
+   },
+   {
+    "route": "karlsruhe-stuttgart",
+    "routeName": "Karlsruhe Hbf – Pforzheim – Mühlacker – Vaihingen (Enz) – Stuttgart Hbf",
+    "station": "ludwigsburg",
+    "name": "Ludwigsburg",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Karlsruhe Hauptbahnhof",
+    "last": "Stuttgart Hauptbahnhof"
+   }
+  ],
+  "uic:8029026": [
+   {
+    "route": "wuerzburg-stuttgart",
+    "routeName": "Würzburg Hbf – Lauda – Osterburken – Heilbronn – Stuttgart Hbf",
+    "station": "kornwestheim-personenbahnhof",
+    "name": "Kornwestheim Personenbahnhof",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Würzburg Hauptbahnhof",
+    "last": "Stuttgart Hauptbahnhof"
+   },
+   {
+    "route": "karlsruhe-stuttgart",
+    "routeName": "Karlsruhe Hbf – Pforzheim – Mühlacker – Vaihingen (Enz) – Stuttgart Hbf",
+    "station": "kornwestheim-personenbahnhof",
+    "name": "Kornwestheim Personenbahnhof",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Karlsruhe Hauptbahnhof",
+    "last": "Stuttgart Hauptbahnhof"
+   }
+  ],
+  "uic:8029031": [
+   {
+    "route": "wuerzburg-stuttgart",
+    "routeName": "Würzburg Hbf – Lauda – Osterburken – Heilbronn – Stuttgart Hbf",
+    "station": "stuttgart-feuerbach",
+    "name": "Stuttgart-Feuerbach",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Würzburg Hauptbahnhof",
+    "last": "Stuttgart Hauptbahnhof"
+   },
+   {
+    "route": "karlsruhe-stuttgart",
+    "routeName": "Karlsruhe Hbf – Pforzheim – Mühlacker – Vaihingen (Enz) – Stuttgart Hbf",
+    "station": "stuttgart-feuerbach",
+    "name": "Stuttgart-Feuerbach",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Karlsruhe Hauptbahnhof",
+    "last": "Stuttgart Hauptbahnhof"
+   }
+  ],
+  "uic:8029033": [
+   {
+    "route": "wuerzburg-stuttgart",
+    "routeName": "Würzburg Hbf – Lauda – Osterburken – Heilbronn – Stuttgart Hbf",
+    "station": "stuttgart-nordbahnhof",
+    "name": "Stuttgart Nordbahnhof",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Würzburg Hauptbahnhof",
+    "last": "Stuttgart Hauptbahnhof"
+   },
+   {
+    "route": "karlsruhe-stuttgart",
+    "routeName": "Karlsruhe Hbf – Pforzheim – Mühlacker – Vaihingen (Enz) – Stuttgart Hbf",
+    "station": "stuttgart-nordbahnhof",
+    "name": "Stuttgart Nordbahnhof",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Karlsruhe Hauptbahnhof",
+    "last": "Stuttgart Hauptbahnhof"
+   }
+  ],
+  "uic:8501120": [
+   {
+    "route": "bern-lausanne",
+    "routeName": "Bern – Fribourg/Freiburg – Lausanne",
+    "station": "lausanne",
+    "name": "Lausanne",
+    "pos": "end",
+    "dirs": [
+     -1
+    ],
+    "first": "Bern",
+    "last": "Lausanne"
+   },
+   {
+    "route": "lausanne-geneve",
+    "routeName": "Lausanne – Morges – Nyon – Genève",
+    "station": "lausanne",
+    "name": "Lausanne",
+    "pos": "start",
+    "dirs": [
+     1
+    ],
+    "first": "Lausanne",
+    "last": "Genève"
+   },
+   {
+    "route": "lausanne-brig",
+    "routeName": "Lausanne – Montreux – Martigny – Sion – Brig",
+    "station": "lausanne",
+    "name": "Lausanne",
+    "pos": "start",
+    "dirs": [
+     1
+    ],
+    "first": "Lausanne",
+    "last": "Brig"
+   }
+  ],
+  "uic:8024001": [
+   {
+    "route": "magdeburg-berlin",
+    "routeName": "Magdeburg Hbf – Brandenburg – Potsdam – Berlin Hbf",
+    "station": "magdeburg-hauptbahnhof",
+    "name": "Magdeburg Hauptbahnhof",
+    "pos": "start",
+    "dirs": [
+     1
+    ],
+    "first": "Magdeburg Hauptbahnhof",
+    "last": "Berlin Hauptbahnhof"
+   },
+   {
+    "route": "hannover-magdeburg",
+    "routeName": "Hannover Hbf – Braunschweig – Helmstedt – Magdeburg Hbf",
+    "station": "magdeburg-hauptbahnhof",
+    "name": "Magdeburg Hauptbahnhof",
+    "pos": "end",
+    "dirs": [
+     -1
+    ],
+    "first": "Hannover Hauptbahnhof",
+    "last": "Magdeburg Hauptbahnhof"
+   },
+   {
+    "route": "halle-magdeburg",
+    "routeName": "Halle (Saale) Hbf – Köthen – Schönebeck (Elbe) – Magdeburg Hbf",
+    "station": "magdeburg-hauptbahnhof",
+    "name": "Magdeburg Hauptbahnhof",
+    "pos": "end",
+    "dirs": [
+     -1
+    ],
+    "first": "Halle (Saale) Hauptbahnhof",
+    "last": "Magdeburg Hauptbahnhof"
    }
   ]
  }

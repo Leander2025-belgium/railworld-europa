@@ -1,0 +1,187 @@
+{
+ "routeId": "lodz-warszawa",
+ "note": "Gegenereerde dienstregeling naar het patroon van het werkelijke aanbod (geen officiële dienstregeling).",
+ "lines": [
+  {
+   "id": "IC",
+   "product": "IC",
+   "label": "IC",
+   "trains": [
+    "pkp_ed160"
+   ],
+   "every": 60,
+   "dwell": 60,
+   "freight": false,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "05:40",
+     "last": "22:10",
+     "stops": [
+      "odz-fabryczna",
+      "odz-widzew",
+      "ga-kowek",
+      "koluszki",
+      "p-ycwia",
+      "skierniewice",
+      "zyrardow",
+      "grodzisk-mazowiecki",
+      "pruszkow",
+      "warszawa-zachodnia"
+     ],
+     "origin": "Łódź Fabryczna",
+     "dest": "Warszawa Zachodnia",
+     "num": 30701
+    },
+    {
+     "dir": -1,
+     "first": "05:40",
+     "last": "22:10",
+     "stops": [
+      "warszawa-zachodnia",
+      "pruszkow",
+      "grodzisk-mazowiecki",
+      "zyrardow",
+      "skierniewice",
+      "p-ycwia",
+      "koluszki",
+      "ga-kowek",
+      "odz-widzew",
+      "odz-fabryczna"
+     ],
+     "origin": "Warszawa Zachodnia",
+     "dest": "Łódź Fabryczna",
+     "num": 30702
+    }
+   ]
+  },
+  {
+   "id": "R",
+   "product": "TLK",
+   "label": "TLK / IC",
+   "trains": [
+    "pkp_ed160"
+   ],
+   "every": 60,
+   "dwell": 40,
+   "freight": false,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "05:20",
+     "last": "22:20",
+     "stops": [
+      "odz-fabryczna",
+      "odz-niciarniana",
+      "odz-widzew",
+      "odz-andrzejow",
+      "bedon",
+      "justynow",
+      "ga-kowek",
+      "zakowice",
+      "koluszki",
+      "wagry",
+      "rogow-osobowy-waskotorowy",
+      "przy-ek-duzy",
+      "lipce-reymontowskie",
+      "p-ycwia",
+      "dabrowice-skierniewickie",
+      "skierniewice",
+      "skierniewice-rawka",
+      "radziwi-ow-mazowiecki",
+      "zyrardow",
+      "jaktorow",
+      "grodzisk-mazowiecki",
+      "milanowek",
+      "brwinow",
+      "parzniew",
+      "pruszkow",
+      "piastow",
+      "warszawa-ursus-niedzwiadek",
+      "warszawa-w-ochy",
+      "warszawa-zachodnia"
+     ],
+     "origin": "Łódź Fabryczna",
+     "dest": "Warszawa Zachodnia",
+     "num": 30751
+    },
+    {
+     "dir": -1,
+     "first": "05:20",
+     "last": "22:20",
+     "stops": [
+      "warszawa-zachodnia",
+      "warszawa-w-ochy",
+      "warszawa-ursus-niedzwiadek",
+      "piastow",
+      "pruszkow",
+      "parzniew",
+      "brwinow",
+      "milanowek",
+      "grodzisk-mazowiecki",
+      "jaktorow",
+      "zyrardow",
+      "radziwi-ow-mazowiecki",
+      "skierniewice-rawka",
+      "skierniewice",
+      "dabrowice-skierniewickie",
+      "p-ycwia",
+      "lipce-reymontowskie",
+      "przy-ek-duzy",
+      "rogow-osobowy-waskotorowy",
+      "wagry",
+      "koluszki",
+      "zakowice",
+      "ga-kowek",
+      "justynow",
+      "bedon",
+      "odz-andrzejow",
+      "odz-widzew",
+      "odz-niciarniana",
+      "odz-fabryczna"
+     ],
+     "origin": "Warszawa Zachodnia",
+     "dest": "Łódź Fabryczna",
+     "num": 30752
+    }
+   ]
+  },
+  {
+   "id": "GZ",
+   "product": "GZ",
+   "label": "Goederentrein",
+   "trains": [
+    "br193"
+   ],
+   "every": 120,
+   "dwell": 60,
+   "freight": true,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "05:10",
+     "last": "21:10",
+     "stops": [
+      "odz-fabryczna",
+      "warszawa-zachodnia"
+     ],
+     "origin": "Łódź Fabryczna",
+     "dest": "Warszawa Zachodnia",
+     "num": 30781
+    },
+    {
+     "dir": -1,
+     "first": "05:10",
+     "last": "21:10",
+     "stops": [
+      "warszawa-zachodnia",
+      "odz-fabryczna"
+     ],
+     "origin": "Warszawa Zachodnia",
+     "dest": "Łódź Fabryczna",
+     "num": 30782
+    }
+   ]
+  }
+ ]
+}

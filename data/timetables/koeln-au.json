@@ -1,0 +1,171 @@
+{
+ "routeId": "koeln-au",
+ "note": "Gegenereerde dienstregeling naar het patroon van het werkelijke aanbod (geen officiële dienstregeling).",
+ "lines": [
+  {
+   "id": "IC",
+   "product": "IC",
+   "label": "RE",
+   "trains": [
+    "ice4",
+    "ice3"
+   ],
+   "every": 60,
+   "dwell": 60,
+   "freight": false,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "05:40",
+     "last": "22:10",
+     "stops": [
+      "koln-hauptbahnhof",
+      "porz-wahn",
+      "troisdorf",
+      "siegburg-bonn",
+      "hennef-sieg",
+      "blankenberg-sieg",
+      "eitorf",
+      "herchen",
+      "schladern-sieg",
+      "au-sieg"
+     ],
+     "origin": "Köln Hauptbahnhof",
+     "dest": "Au (Sieg)",
+     "num": 30501
+    },
+    {
+     "dir": -1,
+     "first": "05:40",
+     "last": "22:10",
+     "stops": [
+      "au-sieg",
+      "schladern-sieg",
+      "herchen",
+      "eitorf",
+      "blankenberg-sieg",
+      "hennef-sieg",
+      "siegburg-bonn",
+      "troisdorf",
+      "porz-wahn",
+      "koln-hauptbahnhof"
+     ],
+     "origin": "Au (Sieg)",
+     "dest": "Köln Hauptbahnhof",
+     "num": 30502
+    }
+   ]
+  },
+  {
+   "id": "R",
+   "product": "RE",
+   "label": "Regional-Express",
+   "trains": [
+    "talent2",
+    "kiss",
+    "mireo"
+   ],
+   "every": 60,
+   "dwell": 40,
+   "freight": false,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "05:20",
+     "last": "22:20",
+     "stops": [
+      "koln-hauptbahnhof",
+      "koln-trimbornstrasse",
+      "koln-airport-businesspark",
+      "koln-steinstrasse",
+      "porz-rhein",
+      "porz-wahn",
+      "spich",
+      "troisdorf",
+      "siegburg-bonn",
+      "hennef-sieg",
+      "hennef-im-siegbogen",
+      "blankenberg-sieg",
+      "merten-sieg",
+      "eitorf",
+      "herchen",
+      "dattenfeld-sieg",
+      "schladern-sieg",
+      "rosbach-sieg",
+      "au-sieg"
+     ],
+     "origin": "Köln Hauptbahnhof",
+     "dest": "Au (Sieg)",
+     "num": 30551
+    },
+    {
+     "dir": -1,
+     "first": "05:20",
+     "last": "22:20",
+     "stops": [
+      "au-sieg",
+      "rosbach-sieg",
+      "schladern-sieg",
+      "dattenfeld-sieg",
+      "herchen",
+      "eitorf",
+      "merten-sieg",
+      "blankenberg-sieg",
+      "hennef-im-siegbogen",
+      "hennef-sieg",
+      "siegburg-bonn",
+      "troisdorf",
+      "spich",
+      "porz-wahn",
+      "porz-rhein",
+      "koln-steinstrasse",
+      "koln-airport-businesspark",
+      "koln-trimbornstrasse",
+      "koln-hauptbahnhof"
+     ],
+     "origin": "Au (Sieg)",
+     "dest": "Köln Hauptbahnhof",
+     "num": 30552
+    }
+   ]
+  },
+  {
+   "id": "GZ",
+   "product": "GZ",
+   "label": "Goederentrein",
+   "trains": [
+    "br185",
+    "br193"
+   ],
+   "every": 120,
+   "dwell": 60,
+   "freight": true,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "05:10",
+     "last": "21:10",
+     "stops": [
+      "koln-hauptbahnhof",
+      "au-sieg"
+     ],
+     "origin": "Köln Hauptbahnhof",
+     "dest": "Au (Sieg)",
+     "num": 30581
+    },
+    {
+     "dir": -1,
+     "first": "05:10",
+     "last": "21:10",
+     "stops": [
+      "au-sieg",
+      "koln-hauptbahnhof"
+     ],
+     "origin": "Au (Sieg)",
+     "dest": "Köln Hauptbahnhof",
+     "num": 30582
+    }
+   ]
+  }
+ ]
+}

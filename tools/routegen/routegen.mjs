@@ -55,6 +55,32 @@ async function gen(spec, net, dem) {
   const ch = clip(fe.g, first.from, first.dir > 0 ? -1 : 1, RUN); if (process.env.RG_DEBUG) log("  kop:", first, fe.g.length, fe.len, ch, legsAll.length); first.from = ch.i; const head = spec.headTo || !(ch.end && ch.acc < RUN) ? { legs: [], acc: 0 } : walk(first.e, -first.dir, RUN - headRest); // headTo: kopstation ontbreekt in de graaf -> procedureel naar het echte stationspunt
   const headLegs = head.legs.reverse().map(L => ({ e: L.e, dir: -L.dir, from: L.to, to: L.from })); legsAll.unshift(...headLegs);
   const A = net.assemble(legsAll); let pts = A.pts, cum = A.cum;
+  // 9.0: uitstapjes heen-en-terug (keerlus op een zijtak/stationsspoor in de graaf) wegknippen: komt het pad binnen 25 m
+  // terug op een eerder punt na >150 m omweg, dan worden de punten ertussen verwijderd; tunnels/bruggen worden herberekend.
+  if (!spec.keepLoops) { let cuts = 0; for (let i = 0; i < pts.length - 2; i++) { let best = -1;
+      for (let j = i + 2; j < pts.length && cum[j] - cum[i] < 12000; j++) { const dp = cum[j] - cum[i], dd = llDist(pts[i], pts[j]); if ((dp > 150 && dd < 25 && dd < dp / 20) || (dp > 12 && dd < 15 && dd < dp / 3)) best = j; }
+      if (best > 0) { const cut = cum[best] - cum[i], s0 = cum[i], s1 = cum[best]; const m = (x) => x <= s0 ? x : x >= s1 ? x - cut : s0;
+        A.tunnels = A.tunnels.map(([a, b]) => [m(a), m(b)]).filter(([a, b]) => b - a > 5); A.bridges = A.bridges.map(([a, b]) => [m(a), m(b)]).filter(([a, b]) => b - a > 5);
+        pts = pts.slice(0, i + 1).concat(pts.slice(best)); cum = [0]; for (let k = 1; k < pts.length; k++) cum.push(cum[k - 1] + llDist(pts[k - 1], pts[k])); cuts++; } }
+    if (cuts) log(`  ${cuts} heen-en-terug-uitstap(pen) weggeknipt`); }
+  // 9.0: Z-vormige overloop tussen parallelle sporen (pad keert >120° om over <150 m en gaat dan verder): vervangen door de koorde.
+  if (!spec.noSmooth) { const cosl = Math.cos(pts[0][1] * Math.PI / 180), XY = (p) => [p[0] * 111320 * cosl, p[1] * 110540]; let zc = 0;
+    for (let k = 1; k < pts.length - 1; k++) { let u = k - 1, v = k + 1; while (u > 0 && llDist(pts[u], pts[k]) < 12) u--; while (v < pts.length - 1 && llDist(pts[v], pts[k]) < 12) v++;
+      const [ax, ay] = XY(pts[u]), [kx, ky] = XY(pts[k]), [bx, by] = XY(pts[v]); const d1 = [kx - ax, ky - ay], d2 = [bx - kx, by - ky]; const c = (d1[0] * d2[0] + d1[1] * d2[1]) / (Math.hypot(...d1) * Math.hypot(...d2) || 1); if (c > -0.5) continue;
+      let a = k; while (a > 0 && cum[k] - cum[a] < 60) a--; const [px, py] = XY(pts[a]); const h = [kx - px, ky - py], hl = Math.hypot(...h) || 1; const pr = (q) => { const [x, y] = XY(q); return ((x - px) * h[0] + (y - py) * h[1]) / hl; };
+      const pk = pr(pts[k]); let b = -1; for (let j = k + 1; j < pts.length && cum[j] - cum[k] < 400; j++) if (pr(pts[j]) > pk + 40) { b = j; break; } if (b < 0) continue;
+      const cut = (cum[b] - cum[a]) - llDist(pts[a], pts[b]), s0 = cum[a], s1 = cum[b]; const m = (x) => x <= s0 ? x : x >= s1 ? x - cut : s0 + (x - s0) * (s1 - s0 - cut) / (s1 - s0);
+      A.tunnels = A.tunnels.map(([x, y]) => [m(x), m(y)]); A.bridges = A.bridges.map(([x, y]) => [m(x), m(y)]);
+      pts = pts.slice(0, a + 1).concat(pts.slice(b)); cum = [0]; for (let q = 1; q < pts.length; q++) cum.push(cum[q - 1] + llDist(pts[q - 1], pts[q])); k = a; zc++; }
+    if (zc) log(`  ${zc} Z-overloop/overlopen rechtgetrokken`); }
+  // 9.0: scherpe hoeken (V-vormige aansluiting in de graaf, bv. driehoeksaansluiting) afronden met Chaikin binnen ±90 m.
+  if (!spec.noSmooth) { const turn = (a, b, c) => { const h1 = Math.atan2(b[1] - a[1], (b[0] - a[0]) * Math.cos(b[1] * Math.PI / 180)), h2 = Math.atan2(c[1] - b[1], (c[0] - b[0]) * Math.cos(b[1] * Math.PI / 180)); let d = Math.abs(h2 - h1); if (d > Math.PI) d = 2 * Math.PI - d; return d * 180 / Math.PI; };
+    let sm = 0; for (let i = 1; i < pts.length - 1; i++) { let u = i - 1, v = i + 1; while (u > 0 && llDist(pts[u], pts[i]) < 15) u--; while (v < pts.length - 1 && llDist(pts[v], pts[i]) < 15) v++; if (llDist(pts[u], pts[i]) < 1 || llDist(pts[i], pts[v]) < 1 || turn(pts[u], pts[i], pts[v]) < 12) continue;
+      let a = i, b = i; while (a > 0 && llDist(pts[a], pts[i]) < 90) a--; while (b < pts.length - 1 && llDist(pts[b], pts[i]) < 90) b++;
+      let w = pts.slice(a, b + 1); for (let it = 0; it < 4; it++) { const o = [w[0]]; for (let k = 0; k < w.length - 1; k++) { const p = w[k], q = w[k + 1]; o.push([p[0] * 0.75 + q[0] * 0.25, p[1] * 0.75 + q[1] * 0.25], [p[0] * 0.25 + q[0] * 0.75, p[1] * 0.25 + q[1] * 0.75]); } o.push(w[w.length - 1]); w = o; }
+      pts = pts.slice(0, a).concat(w, pts.slice(b + 1)); i = a + w.length; sm++; }
+    if (sm) { const L0 = cum[cum.length - 1]; cum = [0]; for (let k = 1; k < pts.length; k++) cum.push(cum[k - 1] + llDist(pts[k - 1], pts[k])); const f = cum[cum.length - 1] / L0; A.tunnels = A.tunnels.map(([x, y]) => [x * f, y * f]); A.bridges = A.bridges.map(([x, y]) => [x * f, y * f]); log(`  ${sm} scherpe hoek(en) afgerond`); } }
+  if (process.env.RG_PT) { const [x, y] = process.env.RG_PT.split(',').map(Number); pts.forEach((p, i) => { if (llDist(p, [x, y]) < 60) log('  pt', i, p[0].toFixed(6), p[1].toFixed(6), cum[i]?.toFixed(1)); }); }
   // verlengen indien doodlopend (kopstation): recht doorgetrokken, gemarkeerd als procedureel
   const extend = (atEnd, meters) => { if (meters <= 50) return 0; const p = atEnd ? pts[pts.length - 1] : pts[0]; let q = atEnd ? pts[pts.length - 2] : pts[1]; /* 9.0: richting over >=40 m meten (bijna samenvallende eindpunten gaven een knik) */ for (let k = 1; k < 40 && k < pts.length && llDist(p, q) < 40; k++) q = atEnd ? pts[pts.length - 1 - k] : pts[k]; const dx = p[0] - q[0], dy = p[1] - q[1], l = llDist(p, q) || 1; const n = Math.ceil(meters / 50), add = [];
     for (let k = 1; k <= n; k++) add.push([p[0] + dx / l * 50 * k, p[1] + dy / l * 50 * k]); if (atEnd) pts = pts.concat(add); else pts = add.reverse().concat(pts); return n * 50; };

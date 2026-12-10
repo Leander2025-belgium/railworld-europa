@@ -67,9 +67,19 @@ const N = [
   livery: { body: '#1d4f9c', stripe: '#f4c300', window: '#141b24', front: '#f4c300' }, formation: ['flre', 'flrm', 'flrm', 'flreR'], seats: 200,
   phys: { massT: 132, powerKW: 2600, tractiveKN: 200, vmax: 160 }, desc: 'Regionaal treinstel van MÁV-START. Vorm: FLIRT-familie (dezelfde fabrikantfamilie), eigen livery.',
   country: 'HU', volts: ['25kV'], protect: ['EVM'], admit: ['HU', 'AT'] }),
+ mk('ice4', { id: 'gwr_800', name: 'GWR Intercity Express Train (Class 800)', model: 'Hitachi AT300 Class 800/3, 9 rijtuigen (bimodus; hier elektrisch)', cat: 'hst', built: 2017, family: 'coradia', cab: 'emu', sound: 'emu', lzb: false,
+  livery: { body: '#0b4d3b', stripe: '#c9a227', window: '#1a1f27', front: '#f4c300' }, formation: ['core', ...rep('corm', 7), 'coreR'], carLen: { core: 26, coreR: 26, corm: 26 }, seats: 647,
+  phys: { massT: 438, powerKW: 5600, tractiveKN: 260, vmax: 200, davis: [4.2, 0.035, 0.0007] }, desc: 'Hitachi-treinstel van GWR op de Great Western Main Line (Paddington–Bristol–Cardiff). Vorm: generiek treinstel (Coradia-familie), eigen livery.',
+  country: 'GB', volts: ['25kV'], protect: ['AWS', 'TPWS', 'ETCS'], admit: ['GB'] }),
+ mk('obb_railjet', { id: 'pkp_eu44', name: 'PKP IC EU44 Husarz + rijtuigen', model: 'Siemens ES64U4 (EU44) + 6 IC-rijtuigen', cat: 'ic', built: 2008, loco: 'taurus',
+  livery: { body: '#1d3a6e', stripe: '#e9ecee', window: '#141b24', loco: '#1d3a6e', locoAccent: '#e9ecee' }, formation: ['taurus', 'ec_a', 'ec_b', 'ec_bistro', 'ec_b', 'ec_b', 'ec_b'],
+  phys: { massT: 410, powerKW: 6400, tractiveKN: 300, vmax: 200 }, desc: 'Meersysteemlocomotief (Taurus-familie) van PKP Intercity met getrokken rijtuigen, ook naar Berlijn. Vorm: Taurus + EC-rijtuigen (generiek), eigen livery.',
+  country: 'PL', volts: ['3kV', '15kV', '25kV'], protect: ['SHP', 'PZB', 'LZB', 'ETCS'], admit: ['PL', 'DE', 'AT', 'CZ'] }),
 ];
 for (const t of N) { const i = D.trains.findIndex(x => x.id === t.id); if (i >= 0) D.trains[i] = t; else D.trains.push(t); }
 // ÖBB Railjets rijden echt Wien–Budapest; de Vectron (BR 193) is ook in IT/PL/CZ/HU/SE toegelaten
 const rj = get('obb_railjet'); rj.admit = [...new Set([...rj.admit, 'HU', 'CZ'])]; rj.protect = [...new Set([...rj.protect, 'EVM', 'LS'])];
+const ec = get('ec'); ec.volts = [...new Set([...ec.volts, '3kV'])]; ec.admit = [...new Set([...ec.admit, 'CZ'])]; ec.protect = [...new Set([...ec.protect, 'LS'])]; // Vectron-MS: EC Hamburg/Berlin–Praha
+const tg = get('tgv_duplex'); tg.admit = [...new Set([...tg.admit, 'ES'])]; // Euroduplex Paris/Perpignan–Barcelona (LFP, ETCS)
 const v = get('br193'); v.admit = [...new Set([...v.admit, 'IT', 'PL', 'CZ', 'HU', 'SE'])]; v.protect = [...new Set([...v.protect, 'SCMT', 'SHP', 'LS', 'EVM', 'ATC'])];
 fs.writeFileSync(P, JSON.stringify(D, null, 1)); console.log(D.trains.length, 'treinen;', N.map(t => t.id + ' ' + t.lengthM + 'm').join(', '));

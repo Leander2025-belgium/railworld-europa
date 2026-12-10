@@ -1,0 +1,175 @@
+{
+ "routeId": "milano-genova",
+ "note": "Gegenereerde dienstregeling naar het patroon van het werkelijke aanbod (geen officiële dienstregeling).",
+ "lines": [
+  {
+   "id": "IC",
+   "product": "IC",
+   "label": "Intercity",
+   "trains": [
+    "fs_etr1000"
+   ],
+   "every": 60,
+   "dwell": 60,
+   "freight": false,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "05:40",
+     "last": "22:10",
+     "stops": [
+      "milano-centrale",
+      "milano-lambrate",
+      "milano-rogoredo",
+      "locate-triulzi",
+      "villamaggiore",
+      "certosa-di-pavia",
+      "pavia",
+      "san-martino-siccomario-cava-manara",
+      "bressana-bottarone",
+      "pizzale-lungavilla",
+      "voghera",
+      "tortona",
+      "arquata-scrivia",
+      "ronco-scrivia",
+      "mignanego",
+      "genova-piazza-principe"
+     ],
+     "origin": "Milano Centrale",
+     "dest": "Genova Piazza Principe",
+     "num": 24301
+    },
+    {
+     "dir": -1,
+     "first": "05:40",
+     "last": "22:10",
+     "stops": [
+      "genova-piazza-principe",
+      "mignanego",
+      "ronco-scrivia",
+      "arquata-scrivia",
+      "tortona",
+      "voghera",
+      "pizzale-lungavilla",
+      "bressana-bottarone",
+      "san-martino-siccomario-cava-manara",
+      "pavia",
+      "certosa-di-pavia",
+      "villamaggiore",
+      "locate-triulzi",
+      "milano-rogoredo",
+      "milano-lambrate",
+      "milano-centrale"
+     ],
+     "origin": "Genova Piazza Principe",
+     "dest": "Milano Centrale",
+     "num": 24302
+    }
+   ]
+  },
+  {
+   "id": "R",
+   "product": "R",
+   "label": "Regionale",
+   "trains": [
+    "tn_pop"
+   ],
+   "every": 60,
+   "dwell": 40,
+   "freight": false,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "05:20",
+     "last": "22:20",
+     "stops": [
+      "milano-centrale",
+      "milano-lambrate",
+      "milano-rogoredo",
+      "locate-triulzi",
+      "villamaggiore",
+      "certosa-di-pavia",
+      "pavia",
+      "san-martino-siccomario-cava-manara",
+      "bressana-bottarone",
+      "pizzale-lungavilla",
+      "voghera",
+      "pontecurone",
+      "tortona",
+      "arquata-scrivia",
+      "ronco-scrivia",
+      "mignanego",
+      "genova-piazza-principe"
+     ],
+     "origin": "Milano Centrale",
+     "dest": "Genova Piazza Principe",
+     "num": 24351
+    },
+    {
+     "dir": -1,
+     "first": "05:20",
+     "last": "22:20",
+     "stops": [
+      "genova-piazza-principe",
+      "mignanego",
+      "ronco-scrivia",
+      "arquata-scrivia",
+      "tortona",
+      "pontecurone",
+      "voghera",
+      "pizzale-lungavilla",
+      "bressana-bottarone",
+      "san-martino-siccomario-cava-manara",
+      "pavia",
+      "certosa-di-pavia",
+      "villamaggiore",
+      "locate-triulzi",
+      "milano-rogoredo",
+      "milano-lambrate",
+      "milano-centrale"
+     ],
+     "origin": "Genova Piazza Principe",
+     "dest": "Milano Centrale",
+     "num": 24352
+    }
+   ]
+  },
+  {
+   "id": "GZ",
+   "product": "GZ",
+   "label": "Goederentrein",
+   "trains": [
+    "br193"
+   ],
+   "every": 120,
+   "dwell": 60,
+   "freight": true,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "05:10",
+     "last": "21:10",
+     "stops": [
+      "milano-centrale",
+      "genova-piazza-principe"
+     ],
+     "origin": "Milano Centrale",
+     "dest": "Genova Piazza Principe",
+     "num": 24381
+    },
+    {
+     "dir": -1,
+     "first": "05:10",
+     "last": "21:10",
+     "stops": [
+      "genova-piazza-principe",
+      "milano-centrale"
+     ],
+     "origin": "Genova Piazza Principe",
+     "dest": "Milano Centrale",
+     "num": 24382
+    }
+   ]
+  }
+ ]
+}

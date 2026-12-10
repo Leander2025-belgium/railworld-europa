@@ -1,0 +1,105 @@
+{
+ "routeId": "paris-rennes",
+ "note": "Gegenereerde dienstregeling naar het patroon van het werkelijke aanbod (geen officiële dienstregeling).",
+ "lines": [
+  {
+   "id": "IC",
+   "product": "IC",
+   "label": "TGV inOui",
+   "trains": [
+    "tgv_duplex",
+    "tgv_pos"
+   ],
+   "every": 60,
+   "dwell": 90,
+   "freight": false,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "05:40",
+     "last": "22:10",
+     "stops": [
+      "gare-montparnasse",
+      "massy-tgv",
+      "champagne",
+      "le-mans",
+      "crisse",
+      "sille-le-guillaume",
+      "rouesse-vasse",
+      "evron",
+      "neau",
+      "laval",
+      "port-brillet",
+      "vitre",
+      "chateaubourg",
+      "rennes"
+     ],
+     "origin": "Gare Montparnasse",
+     "dest": "Rennes",
+     "num": 20301
+    },
+    {
+     "dir": -1,
+     "first": "05:40",
+     "last": "22:10",
+     "stops": [
+      "rennes",
+      "chateaubourg",
+      "vitre",
+      "port-brillet",
+      "laval",
+      "neau",
+      "evron",
+      "rouesse-vasse",
+      "sille-le-guillaume",
+      "crisse",
+      "le-mans",
+      "champagne",
+      "massy-tgv",
+      "gare-montparnasse"
+     ],
+     "origin": "Rennes",
+     "dest": "Gare Montparnasse",
+     "num": 20302
+    }
+   ]
+  },
+  {
+   "id": "GZ",
+   "product": "GZ",
+   "label": "Goederentrein",
+   "trains": [
+    "sncf_bb26000"
+   ],
+   "every": 120,
+   "dwell": 60,
+   "freight": true,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "05:10",
+     "last": "21:10",
+     "stops": [
+      "gare-montparnasse",
+      "rennes"
+     ],
+     "origin": "Gare Montparnasse",
+     "dest": "Rennes",
+     "num": 20381
+    },
+    {
+     "dir": -1,
+     "first": "05:10",
+     "last": "21:10",
+     "stops": [
+      "rennes",
+      "gare-montparnasse"
+     ],
+     "origin": "Rennes",
+     "dest": "Gare Montparnasse",
+     "num": 20382
+    }
+   ]
+  }
+ ]
+}

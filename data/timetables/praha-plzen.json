@@ -1,0 +1,175 @@
+{
+ "routeId": "praha-plzen",
+ "note": "Gegenereerde dienstregeling naar het patroon van het werkelijke aanbod (geen officiële dienstregeling).",
+ "lines": [
+  {
+   "id": "IC",
+   "product": "IC",
+   "label": "R",
+   "trains": [
+    "cd_regiopanter"
+   ],
+   "every": 60,
+   "dwell": 60,
+   "freight": false,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "05:40",
+     "last": "22:10",
+     "stops": [
+      "praha-hlavni-nadrazi",
+      "praha-smichov",
+      "rudna-u-prahy",
+      "lodenice",
+      "vraz-u-berouna",
+      "beroun",
+      "zdice",
+      "horovice",
+      "karizek",
+      "holoubkov",
+      "rokycany",
+      "plzen-hlavni-nadrazi"
+     ],
+     "origin": "Praha hlavní nádraží",
+     "dest": "Plzeň hlavní nádraží",
+     "num": 25401
+    },
+    {
+     "dir": -1,
+     "first": "05:40",
+     "last": "22:10",
+     "stops": [
+      "plzen-hlavni-nadrazi",
+      "rokycany",
+      "holoubkov",
+      "karizek",
+      "horovice",
+      "zdice",
+      "beroun",
+      "vraz-u-berouna",
+      "lodenice",
+      "rudna-u-prahy",
+      "praha-smichov",
+      "praha-hlavni-nadrazi"
+     ],
+     "origin": "Plzeň hlavní nádraží",
+     "dest": "Praha hlavní nádraží",
+     "num": 25402
+    }
+   ]
+  },
+  {
+   "id": "R",
+   "product": "R",
+   "label": "Rychlík",
+   "trains": [
+    "cd_regiopanter"
+   ],
+   "every": 60,
+   "dwell": 40,
+   "freight": false,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "05:20",
+     "last": "22:20",
+     "stops": [
+      "praha-hlavni-nadrazi",
+      "praha-smichov",
+      "praha-hlubocepy",
+      "praha-holyne",
+      "zbuzany",
+      "rudna-u-prahy",
+      "nucice-zastavka",
+      "lodenice",
+      "vraz-u-berouna",
+      "beroun",
+      "kraluv-dvur",
+      "zdice",
+      "stasov",
+      "horovice",
+      "cerhovice",
+      "karizek",
+      "holoubkov",
+      "svojkovice",
+      "rokycany",
+      "klabava",
+      "plzen-hlavni-nadrazi"
+     ],
+     "origin": "Praha hlavní nádraží",
+     "dest": "Plzeň hlavní nádraží",
+     "num": 25451
+    },
+    {
+     "dir": -1,
+     "first": "05:20",
+     "last": "22:20",
+     "stops": [
+      "plzen-hlavni-nadrazi",
+      "klabava",
+      "rokycany",
+      "svojkovice",
+      "holoubkov",
+      "karizek",
+      "cerhovice",
+      "horovice",
+      "stasov",
+      "zdice",
+      "kraluv-dvur",
+      "beroun",
+      "vraz-u-berouna",
+      "lodenice",
+      "nucice-zastavka",
+      "rudna-u-prahy",
+      "zbuzany",
+      "praha-holyne",
+      "praha-hlubocepy",
+      "praha-smichov",
+      "praha-hlavni-nadrazi"
+     ],
+     "origin": "Plzeň hlavní nádraží",
+     "dest": "Praha hlavní nádraží",
+     "num": 25452
+    }
+   ]
+  },
+  {
+   "id": "GZ",
+   "product": "GZ",
+   "label": "Goederentrein",
+   "trains": [
+    "br193"
+   ],
+   "every": 120,
+   "dwell": 60,
+   "freight": true,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "05:10",
+     "last": "21:10",
+     "stops": [
+      "praha-hlavni-nadrazi",
+      "plzen-hlavni-nadrazi"
+     ],
+     "origin": "Praha hlavní nádraží",
+     "dest": "Plzeň hlavní nádraží",
+     "num": 25481
+    },
+    {
+     "dir": -1,
+     "first": "05:10",
+     "last": "21:10",
+     "stops": [
+      "plzen-hlavni-nadrazi",
+      "praha-hlavni-nadrazi"
+     ],
+     "origin": "Plzeň hlavní nádraží",
+     "dest": "Praha hlavní nádraží",
+     "num": 25482
+    }
+   ]
+  }
+ ]
+}

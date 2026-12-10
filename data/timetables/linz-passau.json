@@ -1,0 +1,171 @@
+{
+ "routeId": "linz-passau",
+ "note": "Gegenereerde dienstregeling naar het patroon van het werkelijke aanbod (geen officiële dienstregeling).",
+ "lines": [
+  {
+   "id": "IC",
+   "product": "IC",
+   "label": "ICE / RJ",
+   "trains": [
+    "obb_railjet"
+   ],
+   "every": 60,
+   "dwell": 60,
+   "freight": false,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "05:40",
+     "last": "22:10",
+     "stops": [
+      "linz-hauptbahnhof",
+      "leonding-lokalbahn",
+      "horsching",
+      "marchtrenk",
+      "wels-hauptbahnhof",
+      "haiding",
+      "bad-schallerbach-wallern",
+      "grieskirchen-gallspach",
+      "neumarkt-kallham",
+      "riedau",
+      "andorf",
+      "taufkirchen-an-der-pram",
+      "passau-hbf"
+     ],
+     "origin": "Linz Hauptbahnhof",
+     "dest": "Passau Hbf",
+     "num": 23101
+    },
+    {
+     "dir": -1,
+     "first": "05:40",
+     "last": "22:10",
+     "stops": [
+      "passau-hbf",
+      "taufkirchen-an-der-pram",
+      "andorf",
+      "riedau",
+      "neumarkt-kallham",
+      "grieskirchen-gallspach",
+      "bad-schallerbach-wallern",
+      "haiding",
+      "wels-hauptbahnhof",
+      "marchtrenk",
+      "horsching",
+      "leonding-lokalbahn",
+      "linz-hauptbahnhof"
+     ],
+     "origin": "Passau Hbf",
+     "dest": "Linz Hauptbahnhof",
+     "num": 23102
+    }
+   ]
+  },
+  {
+   "id": "R",
+   "product": "REX",
+   "label": "Regionalexpress",
+   "trains": [
+    "obb_cityjet"
+   ],
+   "every": 60,
+   "dwell": 40,
+   "freight": false,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "05:20",
+     "last": "22:20",
+     "stops": [
+      "linz-hauptbahnhof",
+      "leonding-lokalbahn",
+      "horsching",
+      "marchtrenk",
+      "wels-hauptbahnhof",
+      "haiding",
+      "bad-schallerbach-wallern",
+      "grieskirchen-gallspach",
+      "obertrattnach-markt-hofkirchen",
+      "neumarkt-kallham",
+      "kimpling",
+      "kumpfmuhl",
+      "riedau",
+      "andorf",
+      "taufkirchen-an-der-pram",
+      "gopperding",
+      "wernstein",
+      "passau-hbf"
+     ],
+     "origin": "Linz Hauptbahnhof",
+     "dest": "Passau Hbf",
+     "num": 23151
+    },
+    {
+     "dir": -1,
+     "first": "05:20",
+     "last": "22:20",
+     "stops": [
+      "passau-hbf",
+      "wernstein",
+      "gopperding",
+      "taufkirchen-an-der-pram",
+      "andorf",
+      "riedau",
+      "kumpfmuhl",
+      "kimpling",
+      "neumarkt-kallham",
+      "obertrattnach-markt-hofkirchen",
+      "grieskirchen-gallspach",
+      "bad-schallerbach-wallern",
+      "haiding",
+      "wels-hauptbahnhof",
+      "marchtrenk",
+      "horsching",
+      "leonding-lokalbahn",
+      "linz-hauptbahnhof"
+     ],
+     "origin": "Passau Hbf",
+     "dest": "Linz Hauptbahnhof",
+     "num": 23152
+    }
+   ]
+  },
+  {
+   "id": "GZ",
+   "product": "GZ",
+   "label": "Goederentrein",
+   "trains": [
+    "br193"
+   ],
+   "every": 120,
+   "dwell": 60,
+   "freight": true,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "05:10",
+     "last": "21:10",
+     "stops": [
+      "linz-hauptbahnhof",
+      "passau-hbf"
+     ],
+     "origin": "Linz Hauptbahnhof",
+     "dest": "Passau Hbf",
+     "num": 23181
+    },
+    {
+     "dir": -1,
+     "first": "05:10",
+     "last": "21:10",
+     "stops": [
+      "passau-hbf",
+      "linz-hauptbahnhof"
+     ],
+     "origin": "Passau Hbf",
+     "dest": "Linz Hauptbahnhof",
+     "num": 23182
+    }
+   ]
+  }
+ ]
+}

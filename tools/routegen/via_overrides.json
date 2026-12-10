@@ -50,5 +50,692 @@
    "Füzesabony",
    "Miskolc-Tiszai"
   ]
+ },
+ "__replace__": {
+  "montpellier-perpignan": {
+   "id": "sete-perpignan",
+   "name": "Sète – Béziers – Narbonne – Perpignan",
+   "line": "Ligne Tarascon–Sète / Narbonne–Port-Bou",
+   "country": "FR",
+   "cc": "FR",
+   "classes": [
+    "standard_gauge",
+    "unknown"
+   ],
+   "via": [
+    "Sète",
+    "Béziers",
+    "Narbonne",
+    "Gare de Perpignan"
+   ],
+   "majors": [
+    "Sète",
+    "Béziers",
+    "Narbonne",
+    "Gare de Perpignan"
+   ],
+   "vmax": 160,
+   "sections": [],
+   "electrification": "1,5 kV DC",
+   "protection": "KVB",
+   "defaultTrain": "tgv_duplex",
+   "maxGrade": 0.01,
+   "minSpacing": 3000,
+   "lines": [
+    {
+     "id": "IC",
+     "product": "IC",
+     "label": "TGV / Intercités",
+     "trains": [
+      "tgv_duplex",
+      "tgv_pos"
+     ],
+     "every": 60,
+     "first": "05:40",
+     "last": "22:10",
+     "stops": "major",
+     "num": 20501,
+     "dwell": 60
+    },
+    {
+     "id": "GZ",
+     "product": "GZ",
+     "label": "Goederentrein",
+     "trains": [
+      "sncf_bb26000"
+     ],
+     "every": 120,
+     "first": "05:10",
+     "last": "21:10",
+     "stops": [
+      "Sète",
+      "Gare de Perpignan"
+     ],
+     "freight": true,
+     "num": 20581,
+     "dwell": 0
+    }
+   ],
+   "v90": true,
+   "v90b": true
+  },
+  "berlin-poznan": [
+   {
+    "id": "erkner-frankfurt-oder",
+    "name": "Erkner – Fangschleuse – Fürstenwalde – Briesen – Frankfurt (Oder)",
+    "line": "KBS 200 · Preußische Ostbahn / RE1",
+    "country": "DE",
+    "cc": "DE",
+    "classes": [
+     "standard_gauge",
+     "unknown"
+    ],
+    "via": [
+     "Erkner",
+     "Fürstenwalde (Spree)",
+     "Frankfurt (Oder)"
+    ],
+    "majors": [
+     "Erkner",
+     "Fürstenwalde (Spree)",
+     "Frankfurt (Oder)"
+    ],
+    "vmax": 160,
+    "sections": [],
+    "electrification": "15 kV 16,7 Hz",
+    "protection": "PZB / LZB",
+    "defaultTrain": "kiss",
+    "maxGrade": 0.008,
+    "minSpacing": 3000,
+    "lines": [
+     {
+      "id": "R",
+      "product": "RE",
+      "label": "RE1",
+      "trains": [
+       "kiss"
+      ],
+      "every": 20,
+      "first": "05:20",
+      "last": "22:20",
+      "stops": "all",
+      "num": 22151,
+      "dwell": 40
+     },
+     {
+      "id": "IC",
+      "product": "EC",
+      "label": "EC Berlin–Warszawa",
+      "trains": [
+       "pkp_eu44"
+      ],
+      "every": 120,
+      "first": "06:40",
+      "last": "20:40",
+      "stops": "major",
+      "num": 22101,
+      "dwell": 60
+     }
+    ],
+    "v90": true,
+    "v90b": true
+   },
+   {
+    "id": "rzepin-poznan",
+    "name": "Rzepin – Świebodzin – Zbąszyń – Poznań Główny",
+    "line": "E20 (linia 3)",
+    "country": "PL",
+    "cc": "PL",
+    "classes": [
+     "standard_gauge",
+     "unknown"
+    ],
+    "via": [
+     "Rzepin",
+     "Świebodzin",
+     "Zbąszyń",
+     "Poznań Główny"
+    ],
+    "majors": [
+     "Rzepin",
+     "Świebodzin",
+     "Zbąszyń",
+     "Poznań Główny"
+    ],
+    "vmax": 160,
+    "sections": [],
+    "electrification": "3 kV DC",
+    "protection": "SHP / ETCS L1",
+    "defaultTrain": "pkp_eu44",
+    "maxGrade": 0.008,
+    "minSpacing": 3000,
+    "lines": [
+     {
+      "id": "IC",
+      "product": "EC",
+      "label": "EC / IC",
+      "trains": [
+       "pkp_eu44",
+       "pkp_ed160"
+      ],
+      "every": 120,
+      "first": "05:40",
+      "last": "22:10",
+      "stops": "major",
+      "num": 22201,
+      "dwell": 60
+     },
+     {
+      "id": "R",
+      "product": "R",
+      "label": "Regio",
+      "trains": [
+       "pkp_ed160"
+      ],
+      "every": 60,
+      "first": "05:20",
+      "last": "22:20",
+      "stops": "all",
+      "num": 22251,
+      "dwell": 40
+     },
+     {
+      "id": "GZ",
+      "product": "GZ",
+      "label": "Goederentrein",
+      "trains": [
+       "br193"
+      ],
+      "every": 120,
+      "first": "05:10",
+      "last": "21:10",
+      "stops": [
+       "Rzepin",
+       "Poznań Główny"
+      ],
+      "freight": true,
+      "num": 22281,
+      "dwell": 0
+     }
+    ],
+    "v90": true,
+    "v90b": true
+   }
+  ],
+  "bologna-ancona": {
+   "id": "bologna-rimini",
+   "name": "Bologna Centrale – Imola – Faenza – Forlì – Cesena – Rimini",
+   "line": "Linea Adriatica",
+   "country": "IT",
+   "cc": "IT",
+   "classes": [
+    "standard_gauge",
+    "unknown"
+   ],
+   "via": [
+    "Bologna Centrale",
+    "Rimini"
+   ],
+   "majors": [
+    "Bologna Centrale",
+    "Rimini"
+   ],
+   "vmax": 200,
+   "sections": [],
+   "electrification": "3 kV DC",
+   "protection": "SCMT / ETCS",
+   "defaultTrain": "fs_etr1000",
+   "maxGrade": 0.01,
+   "minSpacing": 3000,
+   "lines": [
+    {
+     "id": "IC",
+     "product": "IC",
+     "label": "Frecciarossa",
+     "trains": [
+      "fs_etr1000"
+     ],
+     "every": 60,
+     "first": "05:40",
+     "last": "22:10",
+     "stops": "major",
+     "num": 24101,
+     "dwell": 60
+    },
+    {
+     "id": "R",
+     "product": "R",
+     "label": "Regionale",
+     "trains": [
+      "tn_pop"
+     ],
+     "every": 60,
+     "first": "05:20",
+     "last": "22:20",
+     "stops": "all",
+     "num": 24151,
+     "dwell": 40
+    },
+    {
+     "id": "GZ",
+     "product": "GZ",
+     "label": "Goederentrein",
+     "trains": [
+      "br193"
+     ],
+     "every": 120,
+     "first": "05:10",
+     "last": "21:10",
+     "stops": [
+      "Bologna Centrale",
+      "Rimini"
+     ],
+     "freight": true,
+     "num": 24181,
+     "dwell": 0
+    }
+   ],
+   "v90": true,
+   "v90b": true
+  },
+  "ancona-bari": {
+   "id": "pescara-bari",
+   "name": "Pescara Centrale – Termoli – Foggia – Barletta – Bari Centrale",
+   "line": "Linea Adriatica",
+   "country": "IT",
+   "cc": "IT",
+   "classes": [
+    "standard_gauge",
+    "unknown"
+   ],
+   "via": [
+    "Pescara Centrale",
+    "Foggia",
+    "Bari Centrale"
+   ],
+   "majors": [
+    "Pescara Centrale",
+    "Foggia",
+    "Bari Centrale"
+   ],
+   "vmax": 200,
+   "sections": [],
+   "electrification": "3 kV DC",
+   "protection": "SCMT / ETCS",
+   "defaultTrain": "fs_etr1000",
+   "maxGrade": 0.01,
+   "minSpacing": 3000,
+   "lines": [
+    {
+     "id": "IC",
+     "product": "IC",
+     "label": "Frecciarossa",
+     "trains": [
+      "fs_etr1000"
+     ],
+     "every": 60,
+     "first": "05:40",
+     "last": "22:10",
+     "stops": "major",
+     "num": 24201,
+     "dwell": 60
+    },
+    {
+     "id": "R",
+     "product": "R",
+     "label": "Regionale",
+     "trains": [
+      "tn_pop"
+     ],
+     "every": 60,
+     "first": "05:20",
+     "last": "22:20",
+     "stops": "all",
+     "num": 24251,
+     "dwell": 40
+    },
+    {
+     "id": "GZ",
+     "product": "GZ",
+     "label": "Goederentrein",
+     "trains": [
+      "br193"
+     ],
+     "every": 120,
+     "first": "05:10",
+     "last": "21:10",
+     "stops": [
+      "Pescara Centrale",
+      "Bari Centrale"
+     ],
+     "freight": true,
+     "num": 24281,
+     "dwell": 0
+    }
+   ],
+   "v90": true,
+   "v90b": true
+  },
+  "pisa-roma": {
+   "id": "spezia-civitavecchia",
+   "name": "La Spezia Centrale – Pisa Centrale – Livorno – Grosseto – Civitavecchia",
+   "line": "Linea Tirrenica",
+   "country": "IT",
+   "cc": "IT",
+   "classes": [
+    "standard_gauge",
+    "unknown"
+   ],
+   "via": [
+    "La Spezia Centrale",
+    "Pisa Centrale",
+    "Livorno Centrale",
+    "Grosseto",
+    "Civitavecchia"
+   ],
+   "majors": [
+    "La Spezia Centrale",
+    "Pisa Centrale",
+    "Livorno Centrale",
+    "Grosseto",
+    "Civitavecchia"
+   ],
+   "vmax": 200,
+   "sections": [],
+   "electrification": "3 kV DC",
+   "protection": "SCMT / ETCS",
+   "defaultTrain": "fs_etr1000",
+   "maxGrade": 0.01,
+   "minSpacing": 3000,
+   "lines": [
+    {
+     "id": "IC",
+     "product": "IC",
+     "label": "Frecciabianca / IC",
+     "trains": [
+      "fs_etr1000"
+     ],
+     "every": 60,
+     "first": "05:40",
+     "last": "22:10",
+     "stops": "major",
+     "num": 24501,
+     "dwell": 60
+    },
+    {
+     "id": "R",
+     "product": "R",
+     "label": "Regionale",
+     "trains": [
+      "tn_pop"
+     ],
+     "every": 60,
+     "first": "05:20",
+     "last": "22:20",
+     "stops": "all",
+     "num": 24551,
+     "dwell": 40
+    },
+    {
+     "id": "GZ",
+     "product": "GZ",
+     "label": "Goederentrein",
+     "trains": [
+      "br193"
+     ],
+     "every": 120,
+     "first": "05:10",
+     "last": "21:10",
+     "stops": [
+      "La Spezia Centrale",
+      "Civitavecchia"
+     ],
+     "freight": true,
+     "num": 24581,
+     "dwell": 0
+    }
+   ],
+   "v90": true,
+   "v90b": true
+  },
+  "genova-pisa": [],
+  "london-cardiff": {
+   "id": "london-newport",
+   "name": "London Paddington – Reading – Didcot – Swindon – Bristol Parkway – Severn Tunnel – Newport",
+   "line": "Great Western Main Line",
+   "country": "GB",
+   "cc": "GB",
+   "classes": [
+    "standard_gauge",
+    "unknown"
+   ],
+   "via": [
+    "London Paddington",
+    "Reading",
+    "Swindon",
+    "Bristol Parkway",
+    "Newport"
+   ],
+   "majors": [
+    "London Paddington",
+    "Reading",
+    "Didcot Parkway",
+    "Swindon",
+    "Bristol Parkway",
+    "Newport"
+   ],
+   "vmax": 200,
+   "sections": [],
+   "electrification": "25 kV 50 Hz",
+   "protection": "AWS / TPWS",
+   "defaultTrain": "gwr_800",
+   "maxGrade": 0.01,
+   "minSpacing": 3000,
+   "lines": [
+    {
+     "id": "IC",
+     "product": "IC",
+     "label": "GWR",
+     "trains": [
+      "gwr_800"
+     ],
+     "every": 60,
+     "first": "05:40",
+     "last": "22:10",
+     "stops": "major",
+     "num": 25101,
+     "dwell": 60
+    }
+   ],
+   "v90": true,
+   "v90b": true
+  },
+  "amsterdam-den-haag": {
+   "id": "amsterdam-leiden",
+   "name": "Amsterdam Centraal – Schiphol Airport – Leiden Centraal",
+   "line": "Schiphollijn / Oude Lijn",
+   "country": "NL",
+   "cc": "NL",
+   "classes": [
+    "standard_gauge",
+    "unknown"
+   ],
+   "via": [
+    "Amsterdam Centraal",
+    "Schiphol Airport",
+    "Leiden Centraal"
+   ],
+   "majors": [
+    "Amsterdam Centraal",
+    "Schiphol Airport",
+    "Leiden Centraal"
+   ],
+   "vmax": 140,
+   "sections": [],
+   "electrification": "1,5 kV DC",
+   "protection": "ATB-EG",
+   "defaultTrain": "ns_icng",
+   "maxGrade": 0.025,
+   "minSpacing": 3000,
+   "lines": [
+    {
+     "id": "IC",
+     "product": "IC",
+     "label": "Intercity",
+     "trains": [
+      "ns_icng",
+      "ns_virm"
+     ],
+     "every": 15,
+     "first": "05:40",
+     "last": "22:10",
+     "stops": "major",
+     "num": 23401,
+     "dwell": 60
+    },
+    {
+     "id": "R",
+     "product": "SPR",
+     "label": "Sprinter",
+     "trains": [
+      "ns_sng"
+     ],
+     "every": 60,
+     "first": "05:20",
+     "last": "22:20",
+     "stops": "all",
+     "num": 23451,
+     "dwell": 40
+    },
+    {
+     "id": "GZ",
+     "product": "GZ",
+     "label": "Goederentrein",
+     "trains": [
+      "br189"
+     ],
+     "every": 120,
+     "first": "05:10",
+     "last": "21:10",
+     "stops": [
+      "Amsterdam Centraal",
+      "Leiden Centraal"
+     ],
+     "freight": true,
+     "num": 23481,
+     "dwell": 0
+    }
+   ],
+   "v90": true,
+   "v90b": true
+  },
+  "valladolid-leon": []
+ },
+ "leipzig-hof": {
+  "via": [
+   "Leipzig Hauptbahnhof",
+   "Altenburg",
+   "Werdau",
+   "Reichenbach (Vogtl) ob Bf",
+   "Plauen (Vogtl) ob Bf",
+   "Hof Hauptbahnhof"
+  ],
+  "majors": [
+   "Leipzig Hauptbahnhof",
+   "Altenburg",
+   "Werdau",
+   "Reichenbach (Vogtl) ob Bf",
+   "Plauen (Vogtl) ob Bf",
+   "Hof Hauptbahnhof"
+  ]
+ },
+ "koeln-au": {
+  "via": [
+   "Köln Hauptbahnhof",
+   "Au (Sieg)"
+  ],
+  "majors": [
+   "Köln Hauptbahnhof",
+   "Siegburg/Bonn",
+   "Hennef (Sieg)",
+   "Eitorf",
+   "Au (Sieg)"
+  ]
+ },
+ "hannover-magdeburg": {
+  "via": [
+   "Hannover Hauptbahnhof",
+   "Braunschweig Hauptbahnhof",
+   "Magdeburg Hauptbahnhof"
+  ],
+  "majors": [
+   "Hannover Hauptbahnhof",
+   "Braunschweig Hauptbahnhof",
+   "Helmstedt",
+   "Magdeburg Hauptbahnhof"
+  ]
+ },
+ "zuerich-luzern": {
+  "via": [
+   "Zürich Hauptbahnhof",
+   "Thalwil",
+   "Luzern"
+  ],
+  "majors": [
+   "Zürich Hauptbahnhof",
+   "Thalwil",
+   "Zug",
+   "Luzern"
+  ]
+ },
+ "__minSpacing1200__": [
+  "kassel-frankfurt",
+  "leipzig-hof",
+  "magdeburg-berlin",
+  "berlin-rostock",
+  "koeln-au",
+  "bremen-osnabrueck",
+  "lodz-warszawa",
+  "praha-ceske-budejovice",
+  "stockholm-vasteras",
+  "hannover-magdeburg",
+  "augsburg-nuernberg",
+  "karlsruhe-stuttgart",
+  "nuernberg-regensburg",
+  "zuerich-st-gallen",
+  "leuven-liege",
+  "ulm-friedrichshafen",
+  "mannheim-karlsruhe",
+  "zwolle-leeuwarden",
+  "breda-eindhoven",
+  "lausanne-brig",
+  "hamburg-kiel",
+  "hamburg-luebeck",
+  "dortmund-hannover",
+  "stuttgart-singen",
+  "muenchen-regensburg",
+  "regensburg-passau",
+  "muenchen-lindau",
+  "wuerzburg-stuttgart",
+  "milano-verona",
+  "praha-ceska-trebova",
+  "budapest-debrecen",
+  "budapest-szeged",
+  "budapest-siofok",
+  "budapest-pecs",
+  "warszawa-poznan",
+  "krakow-przemysl"
+ ],
+ "bremen-osnabrueck": {
+  "keepLoops": true,
+  "noSmooth": true
+ },
+ "milano-verona": {
+  "keepLoops": true,
+  "noSmooth": true
+ },
+ "verona-venezia": {
+  "keepLoops": true,
+  "noSmooth": true
  }
 }

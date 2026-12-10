@@ -1,0 +1,95 @@
+{
+ "routeId": "paris-lorraine",
+ "note": "Gegenereerde dienstregeling naar het patroon van het werkelijke aanbod (geen officiële dienstregeling).",
+ "lines": [
+  {
+   "id": "IC",
+   "product": "IC",
+   "label": "TGV inOui",
+   "trains": [
+    "tgv_duplex",
+    "tgv_pos"
+   ],
+   "every": 60,
+   "dwell": 90,
+   "freight": false,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "05:40",
+     "last": "22:10",
+     "stops": [
+      "paris-gare-de-l-est",
+      "pantin",
+      "noisy-le-sec",
+      "le-raincy-villemomble-montfermeil",
+      "le-chenay-gagny",
+      "vaires-torcy",
+      "champagne-ardenne-tgv",
+      "meuse-tgv",
+      "lorraine-tgv"
+     ],
+     "origin": "Paris Gare de l'Est",
+     "dest": "Lorraine TGV",
+     "num": 20101
+    },
+    {
+     "dir": -1,
+     "first": "05:40",
+     "last": "22:10",
+     "stops": [
+      "lorraine-tgv",
+      "meuse-tgv",
+      "champagne-ardenne-tgv",
+      "vaires-torcy",
+      "le-chenay-gagny",
+      "le-raincy-villemomble-montfermeil",
+      "noisy-le-sec",
+      "pantin",
+      "paris-gare-de-l-est"
+     ],
+     "origin": "Lorraine TGV",
+     "dest": "Paris Gare de l'Est",
+     "num": 20102
+    }
+   ]
+  },
+  {
+   "id": "GZ",
+   "product": "GZ",
+   "label": "Goederentrein",
+   "trains": [
+    "sncf_bb26000"
+   ],
+   "every": 120,
+   "dwell": 60,
+   "freight": true,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "05:10",
+     "last": "21:10",
+     "stops": [
+      "paris-gare-de-l-est",
+      "lorraine-tgv"
+     ],
+     "origin": "Paris Gare de l'Est",
+     "dest": "Lorraine TGV",
+     "num": 20181
+    },
+    {
+     "dir": -1,
+     "first": "05:10",
+     "last": "21:10",
+     "stops": [
+      "lorraine-tgv",
+      "paris-gare-de-l-est"
+     ],
+     "origin": "Lorraine TGV",
+     "dest": "Paris Gare de l'Est",
+     "num": 20182
+    }
+   ]
+  }
+ ]
+}

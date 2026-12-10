@@ -1,0 +1,201 @@
+{
+ "routeId": "augsburg-nuernberg",
+ "note": "Gegenereerde dienstregeling naar het patroon van het werkelijke aanbod (geen officiële dienstregeling).",
+ "lines": [
+  {
+   "id": "IC",
+   "product": "IC",
+   "label": "IC / RE",
+   "trains": [
+    "ice4",
+    "ice3"
+   ],
+   "every": 60,
+   "dwell": 60,
+   "freight": false,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "05:40",
+     "last": "22:10",
+     "stops": [
+      "augsburg-hauptbahnhof",
+      "augsburg-oberhausen",
+      "gersthofen",
+      "gablingen",
+      "meitingen",
+      "mertingen-bahnhof",
+      "donauworth",
+      "otting-weilheim",
+      "treuchtlingen",
+      "weissenburg-bay",
+      "pleinfeld",
+      "georgensgmund",
+      "roth",
+      "schwabach",
+      "nurnberg-sandreuth",
+      "nurnberg-hauptbahnhof"
+     ],
+     "origin": "Augsburg Hauptbahnhof",
+     "dest": "Nürnberg Hauptbahnhof",
+     "num": 31201
+    },
+    {
+     "dir": -1,
+     "first": "05:40",
+     "last": "22:10",
+     "stops": [
+      "nurnberg-hauptbahnhof",
+      "nurnberg-sandreuth",
+      "schwabach",
+      "roth",
+      "georgensgmund",
+      "pleinfeld",
+      "weissenburg-bay",
+      "treuchtlingen",
+      "otting-weilheim",
+      "donauworth",
+      "mertingen-bahnhof",
+      "meitingen",
+      "gablingen",
+      "gersthofen",
+      "augsburg-oberhausen",
+      "augsburg-hauptbahnhof"
+     ],
+     "origin": "Nürnberg Hauptbahnhof",
+     "dest": "Augsburg Hauptbahnhof",
+     "num": 31202
+    }
+   ]
+  },
+  {
+   "id": "R",
+   "product": "RE",
+   "label": "Regional-Express",
+   "trains": [
+    "talent2",
+    "kiss",
+    "mireo"
+   ],
+   "every": 60,
+   "dwell": 40,
+   "freight": false,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "05:20",
+     "last": "22:20",
+     "stops": [
+      "augsburg-hauptbahnhof",
+      "augsburg-oberhausen",
+      "gersthofen",
+      "gablingen",
+      "meitingen",
+      "westendorf",
+      "nordendorf",
+      "mertingen-bahnhof",
+      "donauworth",
+      "otting-weilheim",
+      "treuchtlingen",
+      "weissenburg-bay",
+      "ellingen-bay",
+      "pleinfeld",
+      "muhlstetten",
+      "georgensgmund",
+      "unterheckenhofen",
+      "roth",
+      "buchenbach",
+      "rednitzhembach",
+      "schwabach",
+      "schwabach-limbach",
+      "katzwang",
+      "reichelsdorfer-keller",
+      "nurnberg-reichelsdorf",
+      "nurnberg-eibach",
+      "nurnberg-sandreuth",
+      "nurnberg-hauptbahnhof"
+     ],
+     "origin": "Augsburg Hauptbahnhof",
+     "dest": "Nürnberg Hauptbahnhof",
+     "num": 31251
+    },
+    {
+     "dir": -1,
+     "first": "05:20",
+     "last": "22:20",
+     "stops": [
+      "nurnberg-hauptbahnhof",
+      "nurnberg-sandreuth",
+      "nurnberg-eibach",
+      "nurnberg-reichelsdorf",
+      "reichelsdorfer-keller",
+      "katzwang",
+      "schwabach-limbach",
+      "schwabach",
+      "rednitzhembach",
+      "buchenbach",
+      "roth",
+      "unterheckenhofen",
+      "georgensgmund",
+      "muhlstetten",
+      "pleinfeld",
+      "ellingen-bay",
+      "weissenburg-bay",
+      "treuchtlingen",
+      "otting-weilheim",
+      "donauworth",
+      "mertingen-bahnhof",
+      "nordendorf",
+      "westendorf",
+      "meitingen",
+      "gablingen",
+      "gersthofen",
+      "augsburg-oberhausen",
+      "augsburg-hauptbahnhof"
+     ],
+     "origin": "Nürnberg Hauptbahnhof",
+     "dest": "Augsburg Hauptbahnhof",
+     "num": 31252
+    }
+   ]
+  },
+  {
+   "id": "GZ",
+   "product": "GZ",
+   "label": "Goederentrein",
+   "trains": [
+    "br185",
+    "br193"
+   ],
+   "every": 120,
+   "dwell": 60,
+   "freight": true,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "05:10",
+     "last": "21:10",
+     "stops": [
+      "augsburg-hauptbahnhof",
+      "nurnberg-hauptbahnhof"
+     ],
+     "origin": "Augsburg Hauptbahnhof",
+     "dest": "Nürnberg Hauptbahnhof",
+     "num": 31281
+    },
+    {
+     "dir": -1,
+     "first": "05:10",
+     "last": "21:10",
+     "stops": [
+      "nurnberg-hauptbahnhof",
+      "augsburg-hauptbahnhof"
+     ],
+     "origin": "Nürnberg Hauptbahnhof",
+     "dest": "Augsburg Hauptbahnhof",
+     "num": 31282
+    }
+   ]
+  }
+ ]
+}

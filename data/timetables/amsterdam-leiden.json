@@ -1,0 +1,142 @@
+{
+ "routeId": "amsterdam-leiden",
+ "note": "Gegenereerde dienstregeling naar het patroon van het werkelijke aanbod (geen officiële dienstregeling).",
+ "lines": [
+  {
+   "id": "IC",
+   "product": "IC",
+   "label": "Intercity",
+   "trains": [
+    "ns_icng",
+    "ns_virm"
+   ],
+   "every": 15,
+   "dwell": 60,
+   "freight": false,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "05:40",
+     "last": "22:10",
+     "stops": [
+      "amsterdam-centraal",
+      "amsterdam-sloterdijk",
+      "amsterdam-lelylaan",
+      "schiphol-airport",
+      "hoofddorp",
+      "nieuw-vennep",
+      "sassenheim",
+      "leiden-centraal"
+     ],
+     "origin": "Amsterdam Centraal",
+     "dest": "Leiden Centraal",
+     "num": 23401
+    },
+    {
+     "dir": -1,
+     "first": "05:40",
+     "last": "22:10",
+     "stops": [
+      "leiden-centraal",
+      "sassenheim",
+      "nieuw-vennep",
+      "hoofddorp",
+      "schiphol-airport",
+      "amsterdam-lelylaan",
+      "amsterdam-sloterdijk",
+      "amsterdam-centraal"
+     ],
+     "origin": "Leiden Centraal",
+     "dest": "Amsterdam Centraal",
+     "num": 23402
+    }
+   ]
+  },
+  {
+   "id": "R",
+   "product": "SPR",
+   "label": "Sprinter",
+   "trains": [
+    "ns_sng"
+   ],
+   "every": 60,
+   "dwell": 40,
+   "freight": false,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "05:20",
+     "last": "22:20",
+     "stops": [
+      "amsterdam-centraal",
+      "amsterdam-sloterdijk",
+      "amsterdam-lelylaan",
+      "schiphol-airport",
+      "hoofddorp",
+      "nieuw-vennep",
+      "sassenheim",
+      "leiden-centraal"
+     ],
+     "origin": "Amsterdam Centraal",
+     "dest": "Leiden Centraal",
+     "num": 23451
+    },
+    {
+     "dir": -1,
+     "first": "05:20",
+     "last": "22:20",
+     "stops": [
+      "leiden-centraal",
+      "sassenheim",
+      "nieuw-vennep",
+      "hoofddorp",
+      "schiphol-airport",
+      "amsterdam-lelylaan",
+      "amsterdam-sloterdijk",
+      "amsterdam-centraal"
+     ],
+     "origin": "Leiden Centraal",
+     "dest": "Amsterdam Centraal",
+     "num": 23452
+    }
+   ]
+  },
+  {
+   "id": "GZ",
+   "product": "GZ",
+   "label": "Goederentrein",
+   "trains": [
+    "br189"
+   ],
+   "every": 120,
+   "dwell": 60,
+   "freight": true,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "05:10",
+     "last": "21:10",
+     "stops": [
+      "amsterdam-centraal",
+      "leiden-centraal"
+     ],
+     "origin": "Amsterdam Centraal",
+     "dest": "Leiden Centraal",
+     "num": 23481
+    },
+    {
+     "dir": -1,
+     "first": "05:10",
+     "last": "21:10",
+     "stops": [
+      "leiden-centraal",
+      "amsterdam-centraal"
+     ],
+     "origin": "Leiden Centraal",
+     "dest": "Amsterdam Centraal",
+     "num": 23482
+    }
+   ]
+  }
+ ]
+}

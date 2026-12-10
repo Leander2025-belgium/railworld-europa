@@ -1,0 +1,227 @@
+{
+ "routeId": "pescara-bari",
+ "note": "Gegenereerde dienstregeling naar het patroon van het werkelijke aanbod (geen officiële dienstregeling).",
+ "lines": [
+  {
+   "id": "IC",
+   "product": "IC",
+   "label": "Frecciarossa",
+   "trains": [
+    "fs_etr1000"
+   ],
+   "every": 60,
+   "dwell": 60,
+   "freight": false,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "05:40",
+     "last": "22:10",
+     "stops": [
+      "pescara-centrale",
+      "francavilla-al-mare",
+      "ortona",
+      "san-vito-lanciano",
+      "fossacesia-torino-di-sangro",
+      "porto-di-vasto",
+      "vasto-san-salvo",
+      "montenero-petacciato",
+      "termoli",
+      "campomarino",
+      "chieuti-serracapriola",
+      "stazione-di-lesina",
+      "poggio-imperiale",
+      "apricena",
+      "san-severo",
+      "foggia",
+      "incoronata",
+      "ortanova",
+      "cerignola-campagna",
+      "candida",
+      "trinitapoli-s-ferdinando-di-puglia",
+      "barletta-centrale-fnb",
+      "trani",
+      "bisceglie",
+      "molfetta",
+      "giovinazzo",
+      "bari-santo-spirito",
+      "fesca-san-girolamo",
+      "bari-centrale"
+     ],
+     "origin": "Pescara Centrale",
+     "dest": "Bari Centrale",
+     "num": 24201
+    },
+    {
+     "dir": -1,
+     "first": "05:40",
+     "last": "22:10",
+     "stops": [
+      "bari-centrale",
+      "fesca-san-girolamo",
+      "bari-santo-spirito",
+      "giovinazzo",
+      "molfetta",
+      "bisceglie",
+      "trani",
+      "barletta-centrale-fnb",
+      "trinitapoli-s-ferdinando-di-puglia",
+      "candida",
+      "cerignola-campagna",
+      "ortanova",
+      "incoronata",
+      "foggia",
+      "san-severo",
+      "apricena",
+      "poggio-imperiale",
+      "stazione-di-lesina",
+      "chieuti-serracapriola",
+      "campomarino",
+      "termoli",
+      "montenero-petacciato",
+      "vasto-san-salvo",
+      "porto-di-vasto",
+      "fossacesia-torino-di-sangro",
+      "san-vito-lanciano",
+      "ortona",
+      "francavilla-al-mare",
+      "pescara-centrale"
+     ],
+     "origin": "Bari Centrale",
+     "dest": "Pescara Centrale",
+     "num": 24202
+    }
+   ]
+  },
+  {
+   "id": "R",
+   "product": "R",
+   "label": "Regionale",
+   "trains": [
+    "tn_pop"
+   ],
+   "every": 60,
+   "dwell": 40,
+   "freight": false,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "05:20",
+     "last": "22:20",
+     "stops": [
+      "pescara-centrale",
+      "francavilla-al-mare",
+      "tollo-canosa-sannita",
+      "ortona",
+      "san-vito-lanciano",
+      "fossacesia-torino-di-sangro",
+      "porto-di-vasto",
+      "vasto-san-salvo",
+      "montenero-petacciato",
+      "termoli",
+      "campomarino",
+      "chieuti-serracapriola",
+      "stazione-di-lesina",
+      "poggio-imperiale",
+      "apricena",
+      "san-severo",
+      "foggia",
+      "incoronata",
+      "ortanova",
+      "cerignola-campagna",
+      "candida",
+      "trinitapoli-s-ferdinando-di-puglia",
+      "barletta-centrale-fnb",
+      "trani",
+      "bisceglie",
+      "molfetta",
+      "giovinazzo",
+      "bari-santo-spirito",
+      "fesca-san-girolamo",
+      "bari-centrale"
+     ],
+     "origin": "Pescara Centrale",
+     "dest": "Bari Centrale",
+     "num": 24251
+    },
+    {
+     "dir": -1,
+     "first": "05:20",
+     "last": "22:20",
+     "stops": [
+      "bari-centrale",
+      "fesca-san-girolamo",
+      "bari-santo-spirito",
+      "giovinazzo",
+      "molfetta",
+      "bisceglie",
+      "trani",
+      "barletta-centrale-fnb",
+      "trinitapoli-s-ferdinando-di-puglia",
+      "candida",
+      "cerignola-campagna",
+      "ortanova",
+      "incoronata",
+      "foggia",
+      "san-severo",
+      "apricena",
+      "poggio-imperiale",
+      "stazione-di-lesina",
+      "chieuti-serracapriola",
+      "campomarino",
+      "termoli",
+      "montenero-petacciato",
+      "vasto-san-salvo",
+      "porto-di-vasto",
+      "fossacesia-torino-di-sangro",
+      "san-vito-lanciano",
+      "ortona",
+      "tollo-canosa-sannita",
+      "francavilla-al-mare",
+      "pescara-centrale"
+     ],
+     "origin": "Bari Centrale",
+     "dest": "Pescara Centrale",
+     "num": 24252
+    }
+   ]
+  },
+  {
+   "id": "GZ",
+   "product": "GZ",
+   "label": "Goederentrein",
+   "trains": [
+    "br193"
+   ],
+   "every": 120,
+   "dwell": 60,
+   "freight": true,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "05:10",
+     "last": "21:10",
+     "stops": [
+      "pescara-centrale",
+      "bari-centrale"
+     ],
+     "origin": "Pescara Centrale",
+     "dest": "Bari Centrale",
+     "num": 24281
+    },
+    {
+     "dir": -1,
+     "first": "05:10",
+     "last": "21:10",
+     "stops": [
+      "bari-centrale",
+      "pescara-centrale"
+     ],
+     "origin": "Bari Centrale",
+     "dest": "Pescara Centrale",
+     "num": 24282
+    }
+   ]
+  }
+ ]
+}
