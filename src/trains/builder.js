@@ -20,8 +20,19 @@ const hex = (s) => typeof s === 'string' ? parseInt(s.replace('#', ''), 16) : s;
 export const carLen = (train, code) => (train.carLen && train.carLen[code]) || train.carLengths[code];
 export function carDef(code, train) { return def(code, train); }
 function def(code, train) { // per-trein maataanpassing (bv. meterspoor RhB: smaller en lager)
-  const d = def0(code, train), b = train.body; if (!b || !d) return d;
+  const d = def0(code, train), b = train.body; if (d && train.shape) applyShape(d, code, train);
+  if (!b || !d) return d;
   if (b.W) { const k = b.W / 2.92; d.W *= k; } if (b.H) { d.H *= b.H; } d.gaugeHalf = train.narrow ? 0.5 : 0.7175; return d;
+}
+// 9.0: per-trein vorm (data/trains.json → shape): eigen neusparameters, ramen, deuren, dak, lampen.
+// shape = { nose:{...}, all:{...}, head:{...}, mid:{...}, codes:{<code>:{...}} }; doorsRel/bogiesRel = fracties van de rijtuiglengte.
+// Treinen die dezelfde rijtuigcodes delen, krijgen zo een eigen geometrie (niet alleen een andere kleur).
+function applyShape(d, code, train) {
+  const sh = train.shape, base = code.replace(/R$/, ''), Lc = carLen(train, code); const head = base === String(train.formation?.[0] || '').replace(/R$/, ''); // kopvoertuig = eerste rijtuig van de formatie
+  const o = { ...(sh.all || {}), ...((head ? sh.head : sh.mid) || {}), ...((sh.codes || {})[base] || {}) };
+  if (o.doorsRel) { o.doors = o.doorsRel.map(f => f * Lc); delete o.doorsRel; } if (o.bogiesRel) { o.bogies = o.bogiesRel.map(f => f * Lc); delete o.bogiesRel; }
+  if (o.stripesHex) { o.stripes = o.stripesHex.map(s => ({ ...s, c: hex(s.c) })); delete o.stripesHex; }
+  Object.assign(d, o); if (d.noseF && sh.nose && head && !o.noseP) d.noseP = sh.nose; d.shapeId = train.id;
 }
 function def0(code, train) {
   const lv = train.livery, Lc = carLen(train, code);

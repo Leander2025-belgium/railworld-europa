@@ -102,6 +102,8 @@ export class StationView {
         const sz0 = zc - sw / 2, sz1 = esc ? zc + sw / 2 - 1.3 : zc + sw / 2, szc = (sz0 + sz1) / 2;
         const n = 20; for (let k = 0; k < n; k++) { const x = stairX + 6 - (k + 0.5) * 12 / n; const y = PH + (UND - PH) * (k + 1) / n; B.box(mat('concrete'), x, y - 0.1, szc, 12 / n, 0.2, sz1 - sz0); }
         this.ramp(stairX + 6, stairX - 6, sz0, sz1, PH, UND);
+        // 9.0: trapwangen in de onderdoorgang (laatste 2 m van de trap): niet zijdelings op de schuine trap stappen
+        for (const zw of [sz0 - 0.12, zc + sw / 2]) { B.box(colorMat(0xb8b2a6, 0.8), stairX - 5, UND + 0.6, zw + 0.06, 2, 1.2, 0.12); this.block(stairX - 6, stairX - 4, zw, zw + 0.12, UND, UND + 1.2, 'wall'); }
         if (esc) { B.box(colorMat(0x8d959c, 0.4, 0.7), stairX, (PH + UND) / 2 + 0.6, sz1 + 0.05, 12.4, 0.08, 0.08); this.block(stairX - 6, stairX + 6, sz1, sz1 + 0.1, UND, PH + 1.2, 'rail');
           this.vert.addEscalator({ x0: stairX - 6, x1: stairX + 6, z0: sz1 + 0.1, z1: zc + sw / 2, ya: UND, yb: PH, dir: 1, group: this.group }); }
         // 8.0: echte lift (rijdende kooi) boven de onderdoorgang; botst hij met de winkel, dan de oude lift (overgang)

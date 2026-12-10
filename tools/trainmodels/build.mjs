@@ -10,6 +10,10 @@ const DESIGNS = { ...D6, ...DESIGNS7, eurostar: lite({ ...D6.ice3, also: [], nam
 const V90 = { lner_azuma: 'coradia', avanti_390: 'ice411', gb_class350: 'mireo', fs_etr1000: 'ice3', tn_pop: 'coradia', renfe_s103: 'ice3', renfe_s114: 'ice411', sj_x2000: 'ic101', sj_x55: 'coradia', pkp_ed250: 'ice411', pkp_ed160: 'flirt', cd_railjet: 'obb_railjet', cd_regiopanter: 'talent2', mav_flirt: 'flirt', gwr_800: 'coradia', pkp_eu44: 'obb_railjet' };
 const CAT0 = JSON.parse(fs.readFileSync(new URL('../../data/trains.json', import.meta.url), 'utf8'));
 for (const [id, src] of Object.entries(V90)) { const S = D6[src] || DESIGNS7[src]; DESIGNS[id] = lite({ ...S, also: [], alias: {}, codes: S.codes.filter(c => CAT0.trains.find(t => t.id === id).formation.some(f => f.replace(/R$/, '') === c)), name: CAT0.trains.find(t => t.id === id)?.name + ' (variant op ' + src + '-vorm)', variantOf: src }); } const ONLY = process.argv[2] ? new Set(process.argv[2].split(',')) : null;
+// 9.0: treinen met een eigen vorm (data/trains.json → shape) krijgen een eigen model op basis van het parametrische ontwerp (vervangt V90-varianten)
+import { generic } from './designs7.mjs';
+for (const t of CAT0.trains) if (t.shape) { const t2 = { ...t, carLengths: CAT0.carLengths }; const codes = [...new Set(t.formation.map(f => f.replace(/R$/, '')))].filter(c => { const cc = carLen(t2, c) ? c : c + 'R'; const d = carDef(cc, t2); return d && !['steam', 'tender', 'hood', 'wagon'].includes(d.kind); });
+  DESIGNS[t.id] = { codes, fn: generic, name: t.name + ' (eigen vorm)', also: [], alias: {}, lite: true }; delete DESIGNS[t.id].variantOf; }
 import { writeGLB, tris, Model, box, rrect, patch, band } from './lib.mjs';
 import * as THREE from 'three';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..'); const CAT = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/trains.json'), 'utf8'));
@@ -29,9 +33,9 @@ for (const [tid, D] of Object.entries(DESIGNS)) { if (ONLY && !ONLY.has(tid)) co
       license: 'CC0-1.0', copyright: 'RailWorld Europe – eigen model (CC0)', provenance: 'Procedureel gemodelleerd met tools/trainmodels; vorm gereconstrueerd uit openbare foto\'s/maattekeningen; maten uit data/trains.json.' };
     const buf = writeGLB(lods, MATS, extras, [{ name: 'WHEELSET', meshes: ws }, ...(door ? [{ name: 'DOOR', meshes: door }] : [])]);
     const file = `${tid}/${code}.glb`; fs.writeFileSync(path.join(OUT, file), buf);
-    man.models.push({ key: tid + ':' + code, file, bytes: buf.length, sha256: crypto.createHash('sha256').update(buf).digest('hex'), triangles: extras.lods.map(l => l.triangles), lengthM: L });
+    man.models.push({ key: tid + ':' + code, file, lite: !!des.lite, bytes: buf.length, sha256: crypto.createHash('sha256').update(buf).digest('hex'), triangles: extras.lods.map(l => l.triangles), lengthM: L });
     console.log(file.padEnd(28), (buf.length / 1024).toFixed(0).padStart(6), 'KiB', extras.lods.map(l => l.triangles).join(' / '), 'driehoeken');
   }
   for (const [a, b] of Object.entries(D.alias || {})) { const src = man.models.find(m => m.key === tid + ':' + b); man.models.push({ ...src, key: tid + ':' + a, aliasOf: src.key }); fs.rmSync(path.join(OUT, tid, a + '.glb'), { force: true }); } }
-for (const m of man.models) m.alsoFor = (DESIGNS[m.key.split(':')[0]]?.also || []);
+for (const m of man.models) m.alsoFor = (DESIGNS[m.key.split(':')[0]]?.also || []).filter(a => !CAT0.trains.find(t => t.id === a)?.shape); // 9.0: eigen vorm wint
 fs.writeFileSync(path.join(OUT, 'manifest.json'), JSON.stringify(man, null, 1)); console.log(man.models.length, 'modellen');

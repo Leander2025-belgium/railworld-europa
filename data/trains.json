@@ -1685,7 +1685,20 @@
    },
    "desc": "Zware goederentrein (~1400 t, G-rem): lange remwegen en langzaam optrekken.",
    "lengthM": 389.7,
-   "country": "DE"
+   "country": "DE",
+   "shape": {
+    "nose": {
+     "len": 1.25,
+     "k": 0.6,
+     "drop": 0.22,
+     "wt": 0.08,
+     "ws": 0.86,
+     "round": 0.06
+    },
+    "head": {
+     "lampStyle": "band"
+    }
+   }
   },
   {
    "id": "br193",
@@ -2123,7 +2136,49 @@
    "admit": [
     "BE",
     "LU"
-   ]
+   ],
+   "shape": {
+    "nose": {
+     "len": 1.6,
+     "k": 0.55,
+     "drop": 0.32,
+     "wt": 0.1,
+     "ws": 0.86,
+     "round": 0.1
+    },
+    "head": {
+     "lampStyle": "band",
+     "roofKit": [
+      {
+       "kind": "box",
+       "f": 0,
+       "len": 7.5,
+       "w": 1.6,
+       "h": 0.22,
+       "mat": "roofgrey"
+      },
+      {
+       "kind": "insulator",
+       "f": -0.24,
+       "z": 0.4,
+       "detail": 1
+      },
+      {
+       "kind": "insulator",
+       "f": 0.24,
+       "z": -0.4,
+       "detail": 1
+      },
+      {
+       "kind": "grille",
+       "f": 0.0,
+       "len": 3.2,
+       "w": 1.1,
+       "detail": 1
+      }
+     ]
+    }
+   }
   },
   {
    "id": "nmbs_m7",
@@ -2264,7 +2319,49 @@
    "admit": [
     "BE",
     "LU"
-   ]
+   ],
+   "shape": {
+    "nose": {
+     "len": 1.6,
+     "k": 0.55,
+     "drop": 0.32,
+     "wt": 0.1,
+     "ws": 0.86,
+     "round": 0.1
+    },
+    "head": {
+     "lampStyle": "band",
+     "roofKit": [
+      {
+       "kind": "box",
+       "f": 0,
+       "len": 7.5,
+       "w": 1.6,
+       "h": 0.22,
+       "mat": "roofgrey"
+      },
+      {
+       "kind": "insulator",
+       "f": -0.24,
+       "z": 0.4,
+       "detail": 1
+      },
+      {
+       "kind": "insulator",
+       "f": 0.24,
+       "z": -0.4,
+       "detail": 1
+      },
+      {
+       "kind": "grille",
+       "f": 0.0,
+       "len": 3.2,
+       "w": 1.1,
+       "detail": 1
+      }
+     ]
+    }
+   }
   },
   {
    "id": "nmbs_am08",
@@ -2330,7 +2427,40 @@
    "admit": [
     "BE",
     "FR"
-   ]
+   ],
+   "shape": {
+    "nose": {
+     "len": 2.2,
+     "k": 0.5,
+     "drop": 0.38,
+     "wt": 0.14,
+     "ws": 0.84,
+     "round": 0.22
+    },
+    "mid": {
+     "H": 3.05,
+     "by": 1.0,
+     "deck2": false,
+     "win": [
+      {
+       "y": 1.0,
+       "h": 0.95
+      }
+     ],
+     "doorsRel": [
+      -0.3,
+      0.3
+     ],
+     "interior": "regio",
+     "bogiesRel": [
+      0.5,
+      -0.5
+     ]
+    },
+    "head": {
+     "lampStyle": "band"
+    }
+   }
   },
   {
    "id": "nmbs_am96",
@@ -2396,7 +2526,27 @@
    "admit": [
     "BE",
     "FR"
-   ]
+   ],
+   "shape": {
+    "nose": {
+     "len": 0.9,
+     "k": 0.75,
+     "drop": 0.08,
+     "wt": 0.02,
+     "ws": 0.78,
+     "round": 0.05
+    },
+    "head": {
+     "frontDoor": true,
+     "lampStyle": "quad",
+     "lampY": 0.8,
+     "faceGlass": {
+      "y0": 0.56,
+      "y1": 0.86,
+      "w": 0.9
+     }
+    }
+   }
   },
   {
    "id": "nmbs_am80",
@@ -2454,7 +2604,26 @@
    "v3": true,
    "volts": [
     "3kV"
-   ]
+   ],
+   "shape": {
+    "nose": {
+     "len": 0.8,
+     "k": 0.8,
+     "drop": 0.05,
+     "wt": 0.03,
+     "ws": 0.75,
+     "round": 0.04
+    },
+    "head": {
+     "frontDoor": true,
+     "lampY": 0.7,
+     "faceGlass": {
+      "y0": 0.55,
+      "y1": 0.85,
+      "w": 0.86
+     }
+    }
+   }
   },
   {
    "id": "lineas_hle13",
@@ -2534,7 +2703,42 @@
    "admit": [
     "BE",
     "LU"
-   ]
+   ],
+   "shape": {
+    "nose": {
+     "len": 1.0,
+     "k": 0.7,
+     "drop": 0.18,
+     "wt": 0.03,
+     "ws": 0.86,
+     "round": 0.04
+    },
+    "head": {
+     "lampStyle": "quad",
+     "roofKit": [
+      {
+       "kind": "box",
+       "f": 0,
+       "len": 9,
+       "w": 1.7,
+       "h": 0.26,
+       "mat": "roofgrey"
+      },
+      {
+       "kind": "insulator",
+       "f": -0.3,
+       "z": 0.4,
+       "detail": 1
+      },
+      {
+       "kind": "insulator",
+       "f": 0.3,
+       "z": -0.4,
+       "detail": 1
+      }
+     ]
+    }
+   }
   },
   {
    "id": "ns_icng",
@@ -2604,7 +2808,25 @@
    "admit": [
     "NL",
     "BE"
-   ]
+   ],
+   "shape": {
+    "nose": {
+     "len": 3.4,
+     "k": 0.42,
+     "drop": 0.5,
+     "wt": 0.22,
+     "ws": 0.86,
+     "round": 0.25
+    },
+    "head": {
+     "lampStyle": "band",
+     "winStyle": "band",
+     "front": "#1a1a1a"
+    },
+    "mid": {
+     "winStyle": "band"
+    }
+   }
   },
   {
    "id": "ns_virm",
@@ -2668,7 +2890,28 @@
    "v3": true,
    "volts": [
     "1.5kV"
-   ]
+   ],
+   "shape": {
+    "nose": {
+     "len": 1.0,
+     "k": 0.75,
+     "drop": 0.06,
+     "wt": 0.05,
+     "ws": 0.8,
+     "round": 0.08
+    },
+    "head": {
+     "lampY": 0.72,
+     "lampIn": 0.5,
+     "topLamp": false,
+     "faceGlass": {
+      "y0": 0.6,
+      "y1": 0.84,
+      "w": 0.8,
+      "split": 2
+     }
+    }
+   }
   },
   {
    "id": "ns_icm",
@@ -2790,7 +3033,24 @@
    "v3": true,
    "volts": [
     "1.5kV"
-   ]
+   ],
+   "shape": {
+    "nose": {
+     "len": 2.0,
+     "k": 0.5,
+     "drop": 0.3,
+     "wt": 0.1,
+     "ws": 0.88,
+     "round": 0.15
+    },
+    "head": {
+     "lampStyle": "band",
+     "winStyle": "band"
+    },
+    "mid": {
+     "winStyle": "band"
+    }
+   }
   },
   {
    "id": "ns_slt",
@@ -2986,7 +3246,20 @@
     "LU",
     "BE",
     "FR"
-   ]
+   ],
+   "shape": {
+    "nose": {
+     "len": 2.8,
+     "k": 0.45,
+     "drop": 0.45,
+     "wt": 0.2,
+     "ws": 0.86,
+     "round": 0.3
+    },
+    "head": {
+     "lampStyle": "band"
+    }
+   }
   },
   {
    "id": "dsb_ic3",
@@ -3048,7 +3321,27 @@
    "admit": [
     "DK",
     "DE"
-   ]
+   ],
+   "shape": {
+    "nose": {
+     "len": 1.6,
+     "k": 0.35,
+     "drop": 0.45,
+     "wt": 0.3,
+     "ws": 0.8,
+     "round": 0.5
+    },
+    "head": {
+     "front": "#141414",
+     "lampStyle": "quad",
+     "lampY": 0.7,
+     "topLamp": false,
+     "winStyle": "band"
+    },
+    "mid": {
+     "winStyle": "band"
+    }
+   }
   },
   {
    "id": "dsb_ir4",
@@ -3109,7 +3402,27 @@
    "v3": true,
    "volts": [
     "25kV"
-   ]
+   ],
+   "shape": {
+    "nose": {
+     "len": 1.6,
+     "k": 0.35,
+     "drop": 0.45,
+     "wt": 0.3,
+     "ws": 0.8,
+     "round": 0.5
+    },
+    "head": {
+     "front": "#141414",
+     "lampStyle": "quad",
+     "lampY": 0.7,
+     "topLamp": false,
+     "winStyle": "band"
+    },
+    "mid": {
+     "winStyle": "band"
+    }
+   }
   },
   {
    "id": "dsb_vectron",
@@ -3324,7 +3637,40 @@
    "volts": [
     "15kV",
     "25kV"
-   ]
+   ],
+   "shape": {
+    "nose": {
+     "len": 2.2,
+     "k": 0.5,
+     "drop": 0.38,
+     "wt": 0.14,
+     "ws": 0.84,
+     "round": 0.22
+    },
+    "mid": {
+     "H": 3.05,
+     "by": 1.0,
+     "deck2": false,
+     "win": [
+      {
+       "y": 1.0,
+       "h": 0.95
+      }
+     ],
+     "doorsRel": [
+      -0.3,
+      0.3
+     ],
+     "interior": "regio",
+     "bogiesRel": [
+      0.5,
+      -0.5
+     ]
+    },
+    "head": {
+     "lampStyle": "band"
+    }
+   }
   },
   {
    "id": "obb_talent",
@@ -3900,7 +4246,23 @@
     "BE",
     "NL",
     "DE"
-   ]
+   ],
+   "shape": {
+    "nose": {
+     "hs": true,
+     "len": 5.8,
+     "tip": 0.26,
+     "wE": 2.6,
+     "wP": 0.5,
+     "tE": 1.35,
+     "tP": 0.62,
+     "ws": [
+      0.3,
+      0.66,
+      1.15
+     ]
+    }
+   }
   },
   {
    "id": "nmbs_hle18",
@@ -3971,7 +4333,49 @@
     "BE",
     "LU",
     "NL"
-   ]
+   ],
+   "shape": {
+    "nose": {
+     "len": 1.6,
+     "k": 0.55,
+     "drop": 0.32,
+     "wt": 0.1,
+     "ws": 0.86,
+     "round": 0.1
+    },
+    "head": {
+     "lampStyle": "band",
+     "roofKit": [
+      {
+       "kind": "box",
+       "f": 0,
+       "len": 7.5,
+       "w": 1.6,
+       "h": 0.22,
+       "mat": "roofgrey"
+      },
+      {
+       "kind": "insulator",
+       "f": -0.24,
+       "z": 0.4,
+       "detail": 1
+      },
+      {
+       "kind": "insulator",
+       "f": 0.24,
+       "z": -0.4,
+       "detail": 1
+      },
+      {
+       "kind": "grille",
+       "f": 0.0,
+       "len": 3.2,
+       "w": 1.1,
+       "detail": 1
+      }
+     ]
+    }
+   }
   },
   {
    "id": "sbb_re460",
@@ -4039,7 +4443,20 @@
    ],
    "admit": [
     "CH"
-   ]
+   ],
+   "shape": {
+    "nose": {
+     "len": 2.4,
+     "k": 0.4,
+     "drop": 0.55,
+     "wt": 0.18,
+     "ws": 0.82,
+     "round": 0.35
+    },
+    "head": {
+     "topLamp": true
+    }
+   }
   },
   {
    "id": "sncf_bb26000",
@@ -4108,7 +4525,20 @@
    ],
    "admit": [
     "FR"
-   ]
+   ],
+   "shape": {
+    "nose": {
+     "len": 1.4,
+     "k": 0.6,
+     "drop": 0.28,
+     "wt": 0.06,
+     "ws": 0.8,
+     "round": 0.08
+    },
+    "head": {
+     "lampY": 1.05
+    }
+   }
   },
   {
    "id": "lner_azuma",
@@ -4262,7 +4692,23 @@
     "icete": 25.1,
     "icetm": 23.9
    },
-   "v90": true
+   "v90": true,
+   "shape": {
+    "nose": {
+     "hs": true,
+     "len": 4.2,
+     "tip": 0.42,
+     "wE": 1.8,
+     "wP": 0.6,
+     "tE": 1.5,
+     "tP": 0.6,
+     "ws": [
+      0.22,
+      0.62,
+      1.1
+     ]
+    }
+   }
   },
   {
    "id": "gb_class350",
@@ -4330,7 +4776,20 @@
    "admit": [
     "GB"
    ],
-   "v90": true
+   "v90": true,
+   "shape": {
+    "nose": {
+     "len": 2.0,
+     "k": 0.55,
+     "drop": 0.3,
+     "wt": 0.12,
+     "ws": 0.8,
+     "round": 0.18
+    },
+    "head": {
+     "frontDoor": true
+    }
+   }
   },
   {
    "id": "fs_etr1000",
@@ -4408,7 +4867,23 @@
     "ice3m": 24.8,
     "ice3b": 24.8
    },
-   "v90": true
+   "v90": true,
+   "shape": {
+    "nose": {
+     "hs": true,
+     "len": 6.5,
+     "tip": 0.22,
+     "wE": 2.2,
+     "wP": 0.6,
+     "tE": 1.2,
+     "tP": 0.7,
+     "ws": [
+      0.32,
+      0.68,
+      1.1
+     ]
+    }
+   }
   },
   {
    "id": "tn_pop",
@@ -4476,7 +4951,24 @@
    "admit": [
     "IT"
    ],
-   "v90": true
+   "v90": true,
+   "shape": {
+    "nose": {
+     "len": 3.4,
+     "k": 0.42,
+     "drop": 0.5,
+     "wt": 0.22,
+     "ws": 0.86,
+     "round": 0.25
+    },
+    "head": {
+     "lampStyle": "band",
+     "winStyle": "band"
+    },
+    "mid": {
+     "winStyle": "band"
+    }
+   }
   },
   {
    "id": "renfe_s103",
@@ -4620,7 +5112,23 @@
     "icete": 28,
     "icetm": 25.5
    },
-   "v90": true
+   "v90": true,
+   "shape": {
+    "nose": {
+     "hs": true,
+     "len": 4.6,
+     "tip": 0.36,
+     "wE": 2.1,
+     "wP": 0.55,
+     "tE": 1.4,
+     "tP": 0.6,
+     "ws": [
+      0.25,
+      0.64,
+      1.1
+     ]
+    }
+   }
   },
   {
    "id": "sj_x2000",
@@ -4698,7 +5206,20 @@
     "SE",
     "DK"
    ],
-   "v90": true
+   "v90": true,
+   "shape": {
+    "nose": {
+     "len": 2.8,
+     "k": 0.35,
+     "drop": 0.6,
+     "wt": 0.2,
+     "ws": 0.8,
+     "round": 0.15
+    },
+    "head": {
+     "lampStyle": "band"
+    }
+   }
   },
   {
    "id": "sj_x55",
@@ -4766,7 +5287,18 @@
    "admit": [
     "SE"
    ],
-   "v90": true
+   "v90": true,
+   "shape": {
+    "nose": {
+     "len": 3.0,
+     "k": 0.38,
+     "drop": 0.42,
+     "wt": 0.26,
+     "ws": 0.88,
+     "round": 0.45
+    },
+    "head": {}
+   }
   },
   {
    "id": "pkp_ed250",
@@ -4841,7 +5373,23 @@
     "icete": 28.2,
     "icetm": 26.2
    },
-   "v90": true
+   "v90": true,
+   "shape": {
+    "nose": {
+     "hs": true,
+     "len": 5.0,
+     "tip": 0.3,
+     "wE": 2.4,
+     "wP": 0.5,
+     "tE": 1.3,
+     "tP": 0.65,
+     "ws": [
+      0.28,
+      0.66,
+      1.12
+     ]
+    }
+   }
   },
   {
    "id": "pkp_ed160",
@@ -4994,7 +5542,20 @@
    "carLen": {
     "taurus": 20.9
    },
-   "v90": true
+   "v90": true,
+   "shape": {
+    "nose": {
+     "len": 1.9,
+     "k": 0.5,
+     "drop": 0.4,
+     "wt": 0.12,
+     "ws": 0.84,
+     "round": 0.15
+    },
+    "head": {
+     "lampStyle": "quad"
+    }
+   }
   },
   {
    "id": "cd_regiopanter",
@@ -5061,7 +5622,18 @@
    "protect": [
     "LS"
    ],
-   "v90": true
+   "v90": true,
+   "shape": {
+    "nose": {
+     "len": 2.5,
+     "k": 0.5,
+     "drop": 0.42,
+     "wt": 0.16,
+     "ws": 0.86,
+     "round": 0.2
+    },
+    "head": {}
+   }
   },
   {
    "id": "mav_flirt",
@@ -5125,7 +5697,20 @@
    "protect": [
     "EVM"
    ],
-   "v90": true
+   "v90": true,
+   "shape": {
+    "nose": {
+     "len": 2.2,
+     "k": 0.4,
+     "drop": 0.55,
+     "wt": 0.2,
+     "ws": 0.82,
+     "round": 0.4
+    },
+    "head": {
+     "lampY": 0.85
+    }
+   }
   },
   {
    "id": "gwr_800",

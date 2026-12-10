@@ -44,3 +44,11 @@ test('9.0 geluid: manifest met vrije licenties en bronvermelding voor elk fragme
     assert.ok(fs.existsSync(new URL('../assets/audio/' + s.file, import.meta.url)), s.id + ': bestand'); }
   const cr = fs.readFileSync(new URL('../assets/audio/CREDITS.md', import.meta.url), 'utf8'); for (const s of m.sounds) assert.ok(cr.includes('`' + s.id + '`'), s.id + ' in CREDITS.md');
 });
+test('9.0: unieke treinvormen gemeten op geometrie (kleurvarianten tellen niet)', async () => {
+  const { execFileSync } = await import('node:child_process');
+  const out = JSON.parse(execFileSync(process.execPath, ['--import', './tests/three-loader.mjs', 'tools/trainmodels/uniq.mjs', '--json'], { cwd: new URL('..', import.meta.url).pathname, maxBuffer: 1 << 26 }).toString());
+  assert.ok(out.uniqueHeadShapes >= 63, 'unieke kopvormen ' + out.uniqueHeadShapes);
+  // treinen met een eigen vorm mogen niet samenvallen met hun vroegere basisfamilie
+  const grp = id => out.sharedHead.find(g => g.includes(id)) || [id];
+  for (const [a, b] of [['ns_virm', 'kiss'], ['nmbs_am96', 'coradia'], ['ns_icng', 'coradia'], ['lineas_hle13', 'br185'], ['sbb_re460', 'obb_railjet'], ['fs_etr1000', 'ice3'], ['avanti_390', 'ice411'], ['sj_x55', 'flirt']]) assert.ok(!grp(a).includes(b), a + ' valt samen met ' + b);
+});
