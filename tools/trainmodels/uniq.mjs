@@ -44,3 +44,14 @@ const res = { trains: rows.length, tolerance: TOL, uniqueHeadShapes: groups.leng
 if (process.argv.includes('--json')) console.log(JSON.stringify(res, null, 1));
 else { console.log(`treinen ${res.trains} · unieke kopvormen (geometrie, tolerantie ${TOL} m) ${res.uniqueHeadShapes}`); for (const g of res.sharedHead) console.log('  zelfde kopvorm:', g.join(' ')); }
 if (process.argv.includes('--near')) { const R = Object.fromEntries(rows.map(r => [r.id, r.p])); for (const [a, b] of [['cd_380', 'cd_railjet'], ['ns_flirt', 'flirt'], ['cfl_4000', 'lineas_hle13'], ['sncf_regiolis', 'cfl_coradia'], ['mav_kiss', 'kiss']]) { const d = R[a].map((v, i) => Math.abs(v - R[b][i])); const top = d.map((v, i) => [v, i]).sort((x, y) => y[0] - x[0]).slice(0, 6).map(([v, i]) => (i < 18 ? "w" : i < 36 ? "yt" : "WH") + (i % 18) + ":" + R[a][i].toFixed(2) + "/" + R[b][i].toFixed(2)); console.log(a, b, top.join(" ")); } }
+// ---- 9.0: cabines. Een cabine = cabineschil (uit de voorruit van het eigen model, afgerond op 10 cm) + indeling (bedieningselementen,
+// schermen, schakelaars, lessenaar) + basistype. Zelfde invoer = zelfde cabine; kleuraccent telt NIET mee.
+{ const { CAB_VARIANTS, deriveCab, cabSignature } = await import('../../src/trains/cabVariants.js');
+  const eyeOf = (t) => { const hc = t.formation[0].replace(/R$/, ''); const m = own.get(t.id + ':' + hc) || also.get(t.id + ':' + hc); if (!m) return null; const src = m.aliasOf ? MAN.models.find(x => x.key === m.aliasOf) : m;
+    const b = fs.readFileSync(path.join(ROOT, 'assets/trains', src.file)); const jl = b.readUInt32LE(12); const J = JSON.parse(b.slice(20, 20 + jl).toString('utf8')); const n = J.nodes.find(n => n.extras && 'cabEye' in n.extras); return n?.extras?.cabEye || null; };
+  const cabs = new Map(); for (const t of CAT.trains) { if (t.traction === 'steam') continue; const V = CAB_VARIANTS[t.id] || deriveCab(t); const { accent, ...lay } = V || {}; const e = eyeOf(t);
+    const phys = { ...lay, consoles: (lay.consoles || []).map(c => ({ z: c.z, n: c.screens.length })), panel: undefined }; /* conservatief: schermteksten en kleuren tellen niet */
+    const k = (t.cab || 'loco') + '|' + cabSignature(phys) + '|' + (e ? e.map(v => Math.round(v * 10)).join(',') : 'generiek'); (cabs.get(k) || cabs.set(k, []).get(k)).push(t.id); }
+  res.cabs = { withCab: [...cabs.values()].flat().length, uniqueCabs: cabs.size, shared: [...cabs.values()].filter(v => v.length > 1) };
+  if (process.argv.includes('--json')) { /* al uitgegeven hierboven: opnieuw met cabines */ } else console.log(`cabines: ${res.cabs.withCab} treinen met cabine · unieke cabines ${res.cabs.uniqueCabs}`); }
+if (process.argv.includes('--json')) console.log(JSON.stringify({ cabs: res.cabs }));

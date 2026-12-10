@@ -78,6 +78,7 @@ export function buildCar(D, d, L, lodIx) {
   else if (nose && D.lamps) for (const lp of D.lamps) for (const sd of [1, -1]) lp.lenses.forEach((k, i) => { const q = S.at(lerp(lp.x0, lp.x1, k), 0.5 + sd * lp.du); const p = [q.p.x + q.n.x * 0.04, q.p.y + q.n.y * 0.04, q.p.z + q.n.z * 0.04].map(v => +v.toFixed(3)); (lp.tail && i === lp.lenses.length - 1 ? lights.r : lights.w).push(p); });
   // oogpunt van de machinist (cabine sluit aan op de echte voorruit van het model)
   let cabEye = null; const ws0 = (D.windscreen || [])[0]; if (nose && ws0) { const top = S.at(ws0.x0, 0.5).p.y, bot = S.at(ws0.x1, 0.5).p.y; cabEye = [+(ws0.x0 - (D.eyeBack ?? 0.35)).toFixed(3), +Math.min(top - 0.35, lerp(bot, top, 0.62)).toFixed(3), +(ws0.x1 - ws0.x0).toFixed(3), +bot.toFixed(3), +top.toFixed(3)]; }
+  if (!cabEye && D.cabEye) cabEye = D.cabEye; // 9.0: vlakke frontruit (faceGlass) levert zelf het oogpunt
   return { meshes: M.meshes(), lights, xn, cabEye };
 }
 

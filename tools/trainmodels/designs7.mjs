@@ -51,7 +51,7 @@ export function generic(code, d, L, tr) {
         else M.add('steel', cyl(0.16, 0.16, 0.2, x + s * 0.1, by + 0.05, 0, 'x', 16)); } };
     lampsGameAbs = { w: [[L / 2 + 0.09, ly + 0.02, lz - 0.12], [L / 2 + 0.09, ly + 0.02, -(lz - 0.12)]], r: [[L / 2 + 0.09, ty, lz + 0.16], [L / 2 + 0.09, ty, -(lz + 0.16)]] };
   }
-  if (d.faceGlass) { windscreen = []; wipers = []; }
+  let cabEye = null; if (d.faceGlass) { windscreen = []; wipers = []; const bot = by + H * d.faceGlass.y0, top = by + H * d.faceGlass.y1; cabEye = [+(L / 2 - 0.95).toFixed(3), +Math.min(top - 0.35, bot + (top - bot) * 0.62).toFixed(3), 0.12, +bot.toFixed(3), +top.toFixed(3)]; }
   if (loco && nt && !nt.hs) windscreen = [...windscreen, ...windscreen.map(w => ({ ...w, x0: -w.x1, x1: -w.x0 }))];
   const doors = d.doors || []; const xEnd = nose ? xn - 0.3 : L / 2 - 0.6, xStart = xb + (loco ? 0.3 : 0.6);
   // ruiten uit de ruitrijen van het spel
@@ -70,7 +70,7 @@ export function generic(code, d, L, tr) {
   const grilles = loco && d.grille !== false ? [{ x0: -L * 0.22, x1: L * 0.22, y0: by + H * 0.42, y1: by + H * 0.72, pitch: 0.16 }] : [];
   return { lite: true, nose, noseRear: loco && !!nose, r: d.rG ?? 0.24, tumble: d.tumble ?? 0.06, shoulder: d.shoulderG ?? (d.deck2 ? 0.82 : 0.74), skirtDrop: d.skirtDrop ?? (nt?.hs ? 0.45 : 0.1), noseRegions,
     windows, stripes, doorFrames: doors.map(x => ({ x, w: 1.3, y0: by + (d.doorY ?? 0.12), h: d.doorH || 2.0 })), livery, windscreen, wipers, lamps, extra, lampsGameAbs, grilles,
-    skirt: d.skirtG ? { h: d.skirtG } : nt?.hs ? { h: 0.3 } : null, bogie: { wb: loco ? 2.6 : 2.5, skirt: nt?.hs ? 0.18 : 0 }, roof, coupler: null, lampsGame: null };
+    skirt: d.skirtG ? { h: d.skirtG } : nt?.hs ? { h: 0.3 } : null, cabEye, bogie: { wb: loco ? 2.6 : 2.5, skirt: nt?.hs ? 0.18 : 0 }, roof, coupler: null, lampsGame: null };
 }
 
 const fam = (codes, name) => ({ codes, fn: generic, name });
