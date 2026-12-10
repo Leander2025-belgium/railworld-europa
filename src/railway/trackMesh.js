@@ -14,6 +14,28 @@ export function trackLatFn(tr) {
   const d = tr.dir, m = d * MAIN_LAT;
   return (s) => { const u = d * s, a = d * tr.sA, b = d * tr.sB, c = d * tr.sC, e = d * tr.sD; const k = u < b ? smooth(a, b, u) : u > c ? 1 - smooth(c, e, u) : 1; return m + (tr.lat - m) * k; };
 }
+// 9.0: wisselgeometrie: wisselliggers van de tong tot voorbij het puntstuk, wisselstangen, puntstuk (hartstuk) en geleiderails.
+// lf = laterale ligging van het afbuigende spoor, m = ligging van het hoofdspoor, sw = wisselbegin (tong), dirn = richting naar het afbuigende spoor.
+const _T = {};
+export function turnout(B, R, base, lf, m, sw, dirn) {
+  const hg = R.halfGauge, sg = Math.sign(lf(sw + dirn * 40) - m) || 1, steel = mat('rail'), bearer = colorMat(0x8f8a82, 0.92), dark = colorMat(0x3a3b3e, 0.5, 0.7);
+  let sF = null, sE = sw; for (let d = 0.5; d < 120; d += 0.5) { const s = sw + dirn * d, off = Math.abs(lf(s) - m); if (sF === null && off >= 2 * hg) sF = s; if (off >= 2 * hg + 2.2) { sE = s; break; } sE = s; }
+  if (sF === null) return 0;
+  const yaw = R.heading(sw);
+  // wisselliggers (lang, over beide sporen), elke 0,62 m
+  for (let d = -1.2; d <= Math.abs(sE - sw); d += 0.62) { const s = sw + dirn * d, l = lf(s), c = (m + l) / 2, w = Math.abs(l - m) + 2.7; R.pos(s, c, -0.215, _T); B.box(bearer, _T.x - base.x, _T.y, _T.z - base.z, 0.26, 0.13, w, R.heading(s)); }
+  // wisselstangen bij de tongpunt
+  for (const d of [0.5, 1.3]) { R.pos(sw + dirn * d, m, -0.11, _T); B.box(dark, _T.x - base.x, _T.y, _T.z - base.z, 0.07, 0.05, 2 * hg + 0.3, yaw); }
+  // tongen: smalle, taps toelopende rails tegen de hoofdspoorstaaf (12 m)
+  for (const side of [1, -1]) { const lr = m + side * hg; for (let k = 0; k < 6; k++) { const a = sw + dirn * k * 2, b = sw + dirn * (k + 1) * 2, la = lf(a) + side * hg, lb = lf(b) + side * hg; const pa = R.pos(a, la, -0.07, {}), pb = R.pos(b, lb, -0.07, {}); B.beam(steel, [pa.x - base.x, pa.y, pa.z - base.z], [pb.x - base.x, pb.y, pb.z - base.z], 0.12, 0.03 + 0.012 * k); if (Math.abs(lb - lr) > 0.2) break; } }
+  // puntstuk: V-vormig hartstuk waar de binnenste afbuigende staaf de hoofdspoorstaaf kruist
+  const pf = R.pos(sF, m + sg * hg, -0.06, {}), pa = R.pos(sF - dirn * 2.2, m + sg * hg, -0.06, {}), pb = R.pos(sF + dirn * 1.4, lf(sF + dirn * 1.4) - sg * hg, -0.06, {});
+  B.beam(dark, [pa.x - base.x, pa.y, pa.z - base.z], [pf.x - base.x, pf.y, pf.z - base.z], 0.16, 0.12); B.beam(dark, [pf.x - base.x, pf.y, pf.z - base.z], [pb.x - base.x, pb.y, pb.z - base.z], 0.16, 0.12);
+  R.pos(sF, m + sg * hg, -0.13, _T); B.box(bearer, _T.x - base.x, _T.y, _T.z - base.z, 3.6, 0.06, 0.5, yaw);
+  // geleiderails tegenover het puntstuk (aan de binnenkant van de tegenoverliggende staven)
+  for (const [l, a] of [[m - sg * (hg - 0.07), sF], [lf(sF) + sg * (hg - 0.07), sF]]) { const p0 = R.pos(a - dirn * 2.4, l, -0.06, {}), p1 = R.pos(a + dirn * 2.4, l, -0.06, {}); B.beam(steel, [p0.x - base.x, p0.y, p0.z - base.z], [p1.x - base.x, p1.y, p1.z - base.z], 0.11, 0.05); }
+  return 1;
+}
 const LAMP = {
   red: [emissiveMat(0xff2010, 6), colorMat(0x2a0605, 0.3)], green: [emissiveMat(0x20ff70, 5), colorMat(0x05200c, 0.3)],
   yellow: [emissiveMat(0xffc010, 6), colorMat(0x2a2005, 0.3)], white: [emissiveMat(0xffffff, 5), colorMat(0x222222, 0.3)]
@@ -65,6 +87,7 @@ export function buildTrackChunk(W, ch, group, dyn) {
       for (const o of [-R.halfGauge, R.halfGauge]) { B.add(mat('rail'), sweep(R, base, PROFILE.rail, s => lf(s) + o, lo, hi, 4, 10)); B.add(mat('railHead'), sweep(R, base, PROFILE.railHead, s => lf(s) + o, lo, hi, 4, 10)); }
       electrified.push({ lat: lf, from: lo, to: hi, station: true });
       // wisselaandrijving + puntstuk
+      for (const [sw, to] of [[tr.sA, tr.sB], [tr.sD, tr.sC]]) if (sw >= s0 && sw < s1) turnout(B, R, base, lf, tr.dir * MAIN_LAT, sw, Math.sign(to - sw));
       for (const sw of [tr.sA, tr.sD]) if (ins(sw)) { R.pos(sw, tr.dir * (MAIN_LAT + 1.6), 0, F); const yaw = R.heading(sw); B.box(colorMat(0x5c6066, 0.6, 0.5), F.x - base.x, F.y - 0.05, F.z - base.z, 1.4, 0.35, 0.5, yaw); }
     }
   }
@@ -87,6 +110,7 @@ export function buildTrackChunk(W, ch, group, dyn) {
     B.add(mat('ballast'), sweep(R, base, PROFILE.ballastSingle, lf, lo, hi, 5, 1.6, { uScale: 3 }));
     B.add(mat('sleepers'), sweep(R, base, PROFILE.sleepers, lf, lo, hi, 5, 0.6));
     for (const o of [-R.halfGauge, R.halfGauge]) { B.add(mat('rail'), sweep(R, base, PROFILE.rail, s => lf(s) + o, lo, hi, 5, 10)); B.add(mat('railHead'), sweep(R, base, PROFILE.railHead, s => lf(s) + o, lo, hi, 5, 10)); }
+    for (const [k, sw] of [[0, sd.s0], [1, sd.s1]]) if (sd.sw[k] && sw >= s0 && sw < s1) turnout(B, R, base, lf, sd.side * MAIN_LAT, sw, k ? -1 : 1);
     for (const [k, sw] of [[0, sd.s0], [1, sd.s1]]) if (sd.sw[k] && sw >= s0 && sw < s1) { R.pos(sw, sd.side * (MAIN_LAT + 1.7), 0, F); B.box(colorMat(0x5c6066, 0.6, 0.5), F.x - base.x, F.y - 0.05, F.z - base.z, 1.4, 0.35, 0.5, R.heading(sw)); } // wisselaandrijving
     if (Math.max(Math.abs(sidingLat(sd, lo)), Math.abs(sidingLat(sd, hi))) < 14) electrified.push({ lat: lf, from: lo, to: hi, station: true, siding: true });
   }

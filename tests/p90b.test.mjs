@@ -72,3 +72,13 @@ test('9.0 zijsporen: echte OSM-sporen naast de route, buiten stations, aansluite
   }
   assert.ok(tot > 300 && km > 60, `te weinig zijsporen: ${tot} / ${km.toFixed(1)} km`);
 });
+
+test('9.0 wissels: elke stationswissel krijgt wisselliggers, tongen, puntstuk en geleiderails', async () => {
+  const { turnout, trackLatFn } = await import('../src/railway/trackMesh.js'); const { MAIN_LAT } = await import('../src/world/routeCore.js');
+  const W = await buildWorld('hamburg-hannover'); const R = W.route; let n = 0;
+  for (const st of W.infra.stations.slice(0, 6)) for (const tr of st.tracks.filter(t => !t.main)) {
+    const calls = { box: 0, beam: 0 }; const B = { box: () => calls.box++, beam: () => calls.beam++, add: () => {} };
+    const ok = turnout(B, R, { x: 0, z: 0 }, trackLatFn(tr), tr.dir * MAIN_LAT, tr.sA, Math.sign(tr.sB - tr.sA));
+    assert.equal(ok, 1, tr.id + ': geen puntstuk gevonden'); assert.ok(calls.box > 20 && calls.beam >= 6, tr.id + ' ' + JSON.stringify(calls)); n++; }
+  assert.ok(n >= 4, 'te weinig wissels getest: ' + n);
+});
