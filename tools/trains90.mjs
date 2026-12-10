@@ -79,7 +79,8 @@ const N = [
 for (const t of N) { const i = D.trains.findIndex(x => x.id === t.id); if (i >= 0) D.trains[i] = t; else D.trains.push(t); }
 // ÖBB Railjets rijden echt Wien–Budapest; de Vectron (BR 193) is ook in IT/PL/CZ/HU/SE toegelaten
 const rj = get('obb_railjet'); rj.admit = [...new Set([...rj.admit, 'HU', 'CZ'])]; rj.protect = [...new Set([...rj.protect, 'EVM', 'LS'])];
-const ec = get('ec'); ec.volts = [...new Set([...ec.volts, '3kV'])]; ec.admit = [...new Set([...ec.admit, 'CZ'])]; ec.protect = [...new Set([...ec.protect, 'LS'])]; // Vectron-MS: EC Hamburg/Berlin–Praha
+const ec = get('ec'); ec.volts = [...new Set([...ec.volts, '3kV'])]; ec.admit = [...new Set([...ec.admit, 'CZ', 'IT'])]; ec.protect = [...new Set([...ec.protect, 'LS', 'SCMT'])]; // Vectron-MS: EC Hamburg/Berlin–Praha // + IT/SCMT: EC München–Verona over de Brenner
+const tpos = get('tgv_pos'); tpos.admit = [...new Set([...(tpos.admit || []), 'CH'])]; tpos.protect = [...new Set([...tpos.protect, 'ZUB'])]; // TGV Lyria (POS) Paris–Basel/Zürich: Zwitserse ZUB/Signum aan boord
 const tg = get('tgv_duplex'); tg.admit = [...new Set([...tg.admit, 'ES'])]; // Euroduplex Paris/Perpignan–Barcelona (LFP, ETCS)
 const v = get('br193'); v.admit = [...new Set([...v.admit, 'IT', 'PL', 'CZ', 'HU', 'SE'])]; v.protect = [...new Set([...v.protect, 'SCMT', 'SHP', 'LS', 'EVM', 'ATC'])];
 fs.writeFileSync(P, JSON.stringify(D, null, 1)); console.log(D.trains.length, 'treinen;', N.map(t => t.id + ' ' + t.lengthM + 'm').join(', '));

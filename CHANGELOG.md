@@ -1,6 +1,6 @@
 # Changelog
 
-## 9.0 – BEYOND REALITY – COMPLETE EDITION
+## 9.0 – BEYOND REALITY (tussenstand, in ontwikkeling)
 ### Netwerk: 175 routes, 26.151 km, 3.009 stations, 15 landen
 * **105 nieuwe echte routes** (`tools/routegen/routes90b.py`, gegenereerd met `bash tools/routegen/gen90b.sh`).
   * **Nieuwe landen:**

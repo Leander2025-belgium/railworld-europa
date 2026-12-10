@@ -1,4 +1,4 @@
-# PERFORMANCE — RailWorld Europe 9.0 — Complete Edition
+# PERFORMANCE — RailWorld Europe 9.0 (in ontwikkeling)
 
 **Belangrijk:** alle cijfers hieronder zijn echt gemeten, maar uitsluitend in de ontwikkelcontainer:
 Linux, Node 22, Chromium met **SwiftShader (software-rendering, geen GPU)**. Ze zeggen iets over geheugen, streaming en

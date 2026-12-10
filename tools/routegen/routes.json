@@ -7186,15 +7186,16 @@
    "sections": [],
    "electrification": "3 kV DC",
    "protection": "SCMT / ETCS",
-   "defaultTrain": "fs_etr1000",
+   "defaultTrain": "ec",
    "maxGrade": 0.025,
    "minSpacing": 3000,
    "lines": [
     {
      "id": "IC",
      "product": "IC",
-     "label": "EC",
+     "label": "EC / Frecciarossa",
      "trains": [
+      "ec",
       "fs_etr1000"
      ],
      "every": 60,
@@ -13915,16 +13916,15 @@
    "sections": [],
    "electrification": "25 kV 50 Hz / 15 kV 16,7 Hz",
    "protection": "TVM 430 / KVB",
-   "defaultTrain": "tgv_duplex",
+   "defaultTrain": "tgv_pos",
    "maxGrade": 0.01,
    "minSpacing": 3000,
    "lines": [
     {
      "id": "IC",
      "product": "IC",
-     "label": "TER 200",
+     "label": "TGV Lyria",
      "trains": [
-      "tgv_duplex",
       "tgv_pos"
      ],
      "every": 60,

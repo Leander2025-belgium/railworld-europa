@@ -1,8 +1,8 @@
 {
- "generated": "2026-12-10T10:35:13.992Z",
+ "generated": "2026-12-10T15:20:36.388Z",
  "routes": 175,
- "km": 26151,
- "stations": 3009,
+ "km": 26148,
+ "stations": 3010,
  "countries": [
   "AT",
   "BE",
@@ -27,7 +27,7 @@
  "components": 15,
  "largestComponent": {
   "routes": 139,
-  "km": 17838,
+  "km": 17836,
   "countries": [
    "AT",
    "BE",
@@ -45,8 +45,8 @@
  },
  "perCountry": {
   "AT": {
-   "routes": 12,
-   "km": 1114,
+   "routes": 11,
+   "km": 1106,
    "stations": 177
   },
   "BE": {
@@ -96,8 +96,8 @@
   },
   "IT": {
    "routes": 13,
-   "km": 2387,
-   "stations": 219
+   "km": 2393,
+   "stations": 220
   },
   "LU": {
    "routes": 3,

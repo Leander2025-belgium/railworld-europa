@@ -1,4 +1,4 @@
-# WORLD COVERAGE — RailWorld Europe 9.0 — Complete Edition
+# WORLD COVERAGE — RailWorld Europe 9.0 (in ontwikkeling)
 
 Automatisch gegenereerd met `node tools/coverage.mjs --md` uit de echte routebestanden (2026-12-10).
 Alleen **speelbare** routes tellen (gegenereerd, met dienstregeling en standaardtrein). Routeringsgrafen zonder route tellen niet.
@@ -6,33 +6,55 @@ Alleen **speelbare** routes tellen (gegenereerd, met dienstregeling en standaard
 ## Totaal
 | Grootheid | Waarde |
 |---|---|
-| Speelbare routes | 169 |
-| Spoor-km (som van routelengtes, incl. ±2 km uitloop per kopstation) | 25.889 |
-| Unieke stations op speelbare routes | 2.977 |
+| Speelbare routes | 175 |
+| Spoor-km (som van routelengtes, incl. ±2 km uitloop per kopstation) | 26.148 |
+| Unieke stations op speelbare routes | 3.010 |
 | Landen met speelbare routes | 15 (AT, BE, CH, CZ, DE, DK, ES, FR, GB, HU, IT, LU, NL, PL, SE) |
 | Doorlopende reizen (meerdere routes zonder hoofdmenu) | 11 |
 | Treintypes in de catalogus | 76 (waarvan 16 9.0-varianten op een gedeelde vormfamilie) |
+| Netwerkcomponenten (routes verbonden via overstapstations) | 15; grootste: 139 routes, 17.836 km, 12 landen |
+
+## Netwerkcomponenten
+Het net is **niet** volledig samenhangend. Losse delen ontstaan waar de echte verbindingslijn (nog) geen speelbare route is of de OSM-graaf een gat heeft.
+
+| Routes | km | Landen | Routes (kleine delen) |
+|---|---|---|---|
+| 139 | 17.836 | AT, BE, CH, CZ, DE, DK, FR, HU, IT, LU, NL, SE |  |
+| 8 | 1.895 | PL | warszawa-krakow, warszawa-gdansk, warszawa-poznan, wroclaw-krakow, poznan-wroclaw, krakow-przemysl, rzepin-poznan, lodz-warszawa |
+| 4 | 1.253 | ES | madrid-zaragoza, madrid-valencia, madrid-cordoba, zaragoza-tarragona |
+| 2 | 907 | FR | paris-bordeaux, paris-rennes |
+| 6 | 773 | GB | london-birmingham, rugby-crewe, stafford-manchester, crewe-preston, preston-carlisle, carlisle-glasgow |
+| 2 | 747 | FR | paris-lyon, lyon-marseille |
+| 4 | 625 | GB | london-peterborough, peterborough-york, york-newcastle, newcastle-edinburgh |
+| 2 | 408 | HU | budapest-debrecen, budapest-szeged |
+| 1 | 332 | IT | spezia-civitavecchia |
+| 1 | 304 | FR | paris-lorraine |
+| 1 | 295 | IT | pescara-bari |
+| 1 | 219 | GB | london-newport |
+| 2 | 190 | ES, FR | perpignan-figueres, sete-perpignan |
+| 1 | 184 | ES | madrid-valladolid |
+| 1 | 181 | HU | budapest-miskolc |
 
 ## Per land
 Km van grensroutes is verdeeld naar het aandeel stations per land.
 
 | Code | Land | Routes (incl. grensroutes) | km | Stations |
 |---|---|---|---|---|
-| AT | Oostenrijk | 11 | 1.049 | 160 |
+| AT | Oostenrijk | 11 | 1.106 | 177 |
 | BE | België | 19 | 1.417 | 207 |
-| CH | Zwitserland | 13 | 1.043 | 223 |
+| CH | Zwitserland | 15 | 1.092 | 231 |
 | CZ | Tsjechië | 8 | 943 | 194 |
 | DE | Duitsland | 54 | 7.320 | 1009 |
-| DK | Denemarken | 5 | 663 | 64 |
+| DK | Denemarken | 7 | 750 | 68 |
 | ES | Spanje | 6 | 1.464 | 20 |
-| FR | Frankrijk | 12 | 2.532 | 99 |
+| FR | Frankrijk | 13 | 2.536 | 99 |
 | GB | Verenigd Koninkrijk | 11 | 1.617 | 128 |
 | HU | Hongarije | 6 | 1.099 | 154 |
-| IT | Italië | 13 | 2.387 | 219 |
+| IT | Italië | 13 | 2.393 | 220 |
 | LU | Luxemburg | 3 | 120 | 24 |
-| NL | Nederland | 10 | 825 | 88 |
+| NL | Nederland | 11 | 863 | 89 |
 | PL | Polen | 8 | 1.895 | 270 |
-| SE | Zweden | 7 | 1.516 | 118 |
+| SE | Zweden | 8 | 1.534 | 120 |
 
 ## Alle routes
 | id | Naam | Landen | km | Stations | Standaardtrein |
@@ -56,7 +78,7 @@ Km van grensroutes is verdeeld naar het aandeel stations per land.
 | brussel-namen-luxembourg | Brussel-Luxemburg – Namen – Ciney – Libramont – Aarlen – Luxembourg | BE, LU | 220.8 | 35 | nmbs_i11 |
 | rotterdam-amsterdam | Rotterdam Centraal – Den Haag HS – Leiden Centraal – Schiphol – Amsterdam Centraal | NL | 84.8 | 16 | ns_virm |
 | munchen-garmisch | München Hbf – Weilheim – Murnau – Garmisch-Partenkirchen | DE | 105.2 | 18 | talent2 |
-| innsbruck-brenner | Innsbruck – Patsch – Matrei – Steinach – Gries am Brenner | AT | 33.6 | 7 | obb_cityjet |
+| innsbruck-brenner | Innsbruck – Patsch – Matrei – Steinach – Gries am Brenner – Brenner/Brennero | AT | 32.9 | 7 | obb_cityjet |
 | gouvy-liege | Gouvy – Vielsalm – Trois-Ponts – Aywaille – Liège-Guillemins | BE | 78 | 12 | nmbs_am96 |
 | frankfurt-mannheim | Frankfurt-Louisa – Darmstadt – Bensheim – Weinheim – Mannheim Hbf | DE | 85.5 | 19 | re146 |
 | gotthard | Gotthard-Bergstrecke: Arth-Goldau – Erstfeld – Göschenen – Airolo – Bellinzona | CH | 140.4 | 17 | sbb_re460 |
@@ -124,7 +146,7 @@ Km van grensroutes is verdeeld naar het aandeel stations per land.
 | milano-torino | Milano Centrale – Novara – Torino Porta Susa – Torino Porta Nuova | IT | 151.2 | 23 | fs_etr1000 |
 | milano-verona | Milano Centrale – Brescia – Desenzano – Verona Porta Nuova | IT | 147.5 | 21 | fs_etr1000 |
 | verona-venezia | Verona Porta Nuova – Vicenza – Padova – Venezia Mestre – Venezia Santa Lucia | IT | 120.7 | 16 | fs_etr1000 |
-| verona-brennero | Verona Porta Nuova – Rovereto – Trento – Bolzano – Fortezza – Brennero | IT, AT, IT | 234.1 | 28 | fs_etr1000 |
+| verona-brennero | Verona Porta Nuova – Rovereto – Trento – Bolzano – Fortezza – Brennero | IT | 231.9 | 28 | ec |
 | madrid-zaragoza | Madrid Puerta de Atocha – Guadalajara-Yebes – Calatayud – Zaragoza-Delicias | ES | 304.5 | 4 | renfe_s103 |
 | madrid-valencia | Madrid Puerta de Atocha – Cuenca – València Joaquín Sorolla | ES | 387.8 | 4 | renfe_s103 |
 | madrid-valladolid | Madrid-Chamartín – Segovia-Guiomar – Valladolid-Campo Grande | ES | 183.8 | 4 | renfe_s103 |
@@ -206,3 +228,9 @@ Km van grensroutes is verdeeld naar het aandeel stations per land.
 | lausanne-brig | Lausanne – Montreux – Martigny – Sion – Brig | CH | 143.1 | 34 | sbb_re460 |
 | halle-magdeburg | Halle (Saale) Hbf – Köthen – Schönebeck (Elbe) – Magdeburg Hbf | DE | 82.1 | 15 | ice4 |
 | basel-verbindungsbahn | Basel Badischer Bahnhof – Rheinbrücke – Basel SBB | CH | 4.1 | 2 | ice4 |
+| kobenhavn-malmo | København H – Ørestad – Københavns Lufthavn – Hyllie – Malmö C | DK, SE | 42.3 | 7 | sj_x2000 |
+| fredericia-odense | Fredericia – Middelfart – Odense | DK | 62.5 | 12 | dsb_ic3 |
+| leiden-rotterdam | Leiden Centraal – Den Haag HS – Delft – Rotterdam Centraal | NL | 38.3 | 8 | ns_icng |
+| salzburg-schwarzach | Salzburg Hbf – Hallein – Golling – Bischofshofen – Schwarzach-St. Veit | AT | 66.2 | 20 | obb_railjet |
+| zuerich-arth-goldau | Zürich HB – Thalwil – Zug – Arth-Goldau | CH | 45.2 | 15 | sbb_re460 |
+| saint-louis-basel | Saint-Louis (Haut-Rhin) – Basel SBB | FR, CH | 7.8 | 2 | tgv_pos |

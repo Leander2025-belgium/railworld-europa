@@ -1,4 +1,4 @@
-# COMPLETION REPORT — RAILWORLD EUROPE 9.0 — BEYOND REALITY — COMPLETE EDITION
+# COMPLETION REPORT — RAILWORLD EUROPE 9.0 — BEYOND REALITY (tussenstand; nog niet "Complete Edition")
 
 Dit rapport legt elk punt van de opdracht "9.0 — Final Completion — No Compromise" naast wat er echt is opgeleverd.
 
@@ -83,4 +83,4 @@ Ze haalt de **content- en engine-doelen niet**:
 * gelicentieerde audio, GTFS en editors;
 * hardware-metingen op M4 en Safari.
 
-Het net is niet volledig samenhangend: er zijn 15 netwerkdelen. Deze update is dus **niet** in alle opzichten "volledig afgewerkt". De Complete Edition is de volledigste versie die binnen deze omgeving eerlijk te bouwen en te testen was.
+Het net is niet volledig samenhangend: er zijn 15 netwerkdelen. Deze update is dus **niet** in alle opzichten "volledig afgewerkt". De naam "Complete Edition" wordt pas gebruikt als alle doelen echt gehaald en gecontroleerd zijn. De ontwikkeling gaat verder met kwaliteit en realisme (zie PROGRESS.md, fase 3 en later).

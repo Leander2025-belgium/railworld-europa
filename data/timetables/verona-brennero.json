@@ -5,8 +5,9 @@
   {
    "id": "IC",
    "product": "IC",
-   "label": "EC",
+   "label": "EC / Frecciarossa",
    "trains": [
+    "ec",
     "fs_etr1000"
    ],
    "every": 60,

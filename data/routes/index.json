@@ -12700,23 +12700,21 @@
    "electrification": "3 kV DC",
    "minPlatform": 320,
    "countries": [
-    "IT",
-    "AT",
     "IT"
    ],
-   "km": 234.1,
+   "km": 231.9,
    "stations": 28,
    "tunnels": 12,
    "bridges": 19,
    "minElev": 51,
-   "maxElev": 1376,
+   "maxElev": 1370,
    "from": "Verona Porta Nuova",
    "to": "Brenner - Brennero",
    "narrow": false,
    "protection": "SCMT / ETCS",
-   "sizeKB": 2906,
+   "sizeKB": 2867,
    "tutorial": null,
-   "defaultTrain": "fs_etr1000",
+   "defaultTrain": "ec",
    "start": [
     {
      "id": "verona-porta-nuova",
@@ -12728,190 +12726,190 @@
     {
      "id": "domegliara-sant-ambrogio",
      "name": "Domegliara - Sant'Ambrogio",
-     "lat": 45.522347,
-     "lon": 10.820508,
+     "lat": 45.522368,
+     "lon": 10.82051,
      "cat": 2
     },
     {
      "id": "dolce",
      "name": "Dolcè",
-     "lat": 45.601655,
-     "lon": 10.850812,
+     "lat": 45.601506,
+     "lon": 10.85073,
      "cat": 1
     },
     {
      "id": "peri",
      "name": "Peri",
-     "lat": 45.658244,
-     "lon": 10.900359,
+     "lat": 45.658276,
+     "lon": 10.900368,
      "cat": 2
     },
     {
      "id": "borghetto-sull-adige",
      "name": "Borghetto sull'Adige",
-     "lat": 45.696818,
-     "lon": 10.927187,
+     "lat": 45.696855,
+     "lon": 10.927209,
      "cat": 2
     },
     {
      "id": "avio",
      "name": "Avio",
-     "lat": 45.733872,
-     "lon": 10.956015,
+     "lat": 45.733799,
+     "lon": 10.955844,
      "cat": 2
     },
     {
      "id": "ala",
      "name": "Ala",
-     "lat": 45.759159,
-     "lon": 10.996094,
+     "lat": 45.759202,
+     "lon": 10.996129,
      "cat": 2
     },
     {
      "id": "serravalle-all-adige",
      "name": "Serravalle all'Adige",
-     "lat": 45.808145,
-     "lon": 11.015112,
+     "lat": 45.808191,
+     "lon": 11.015085,
      "cat": 2
     },
     {
      "id": "mori",
      "name": "Mori",
-     "lat": 45.861268,
-     "lon": 11.002836,
+     "lat": 45.861317,
+     "lon": 11.002846,
      "cat": 2
     },
     {
      "id": "rovereto",
      "name": "Rovereto",
-     "lat": 45.890825,
-     "lon": 11.03363,
+     "lat": 45.890875,
+     "lon": 11.033639,
      "cat": 3
     },
     {
      "id": "calliano",
      "name": "Calliano",
-     "lat": 45.937068,
-     "lon": 11.094752,
+     "lat": 45.937103,
+     "lon": 11.094802,
      "cat": 2
     },
     {
      "id": "trento",
      "name": "Trento",
-     "lat": 46.0724,
-     "lon": 11.119117,
+     "lat": 46.072282,
+     "lon": 11.119035,
      "cat": 3
     },
     {
      "id": "lavis",
      "name": "Lavis",
-     "lat": 46.148295,
-     "lon": 11.096077,
+     "lat": 46.148343,
+     "lon": 11.096123,
      "cat": 2
     },
     {
      "id": "mezzocorona-ferrovia",
      "name": "Mezzocorona Ferrovia",
-     "lat": 46.20605,
-     "lon": 11.127943,
+     "lat": 46.206102,
+     "lon": 11.12798,
      "cat": 2
     },
     {
      "id": "salorno-salurn",
      "name": "Salorno - Salurn",
-     "lat": 46.245785,
-     "lon": 11.202689,
+     "lat": 46.245813,
+     "lon": 11.202763,
      "cat": 2
     },
     {
      "id": "margreid-kurtatsch-magre-cortaccia",
      "name": "Margreid-Kurtatsch - Magrè-Cortaccia",
-     "lat": 46.287988,
-     "lon": 11.232752,
+     "lat": 46.288044,
+     "lon": 11.232777,
      "cat": 2
     },
     {
      "id": "neumarkt-tramin-egna-termeno",
      "name": "Neumarkt-Tramin - Egna-Termeno",
-     "lat": 46.31946,
-     "lon": 11.257296,
+     "lat": 46.319353,
+     "lon": 11.257211,
      "cat": 2
     },
     {
      "id": "auer-ora",
      "name": "Auer - Ora",
-     "lat": 46.360935,
-     "lon": 11.296931,
+     "lat": 46.36099,
+     "lon": 11.296957,
      "cat": 2
     },
     {
      "id": "bronzolo-branzoll",
      "name": "Bronzolo - Branzoll",
-     "lat": 46.405061,
-     "lon": 11.315941,
+     "lat": 46.405118,
+     "lon": 11.315955,
      "cat": 2
     },
     {
      "id": "bolzano-bozen",
      "name": "Bolzano - Bozen",
-     "lat": 46.496403,
-     "lon": 11.358822,
+     "lat": 46.496439,
+     "lon": 11.358888,
      "cat": 3
     },
     {
      "id": "waidbruck-lajen-ponte-gardena-laion",
      "name": "Waidbruck-Lajen - Ponte Gardena-Laion",
-     "lat": 46.601312,
-     "lon": 11.532565,
+     "lat": 46.601289,
+     "lon": 11.532551,
      "cat": 2
     },
     {
      "id": "klausen-chiusa",
      "name": "Klausen - Chiusa",
-     "lat": 46.642622,
-     "lon": 11.572803,
+     "lat": 46.64263,
+     "lon": 11.572818,
      "cat": 2
     },
     {
      "id": "brixen-bressanone",
      "name": "Brixen - Bressanone",
-     "lat": 46.710063,
-     "lon": 11.649706,
+     "lat": 46.710083,
+     "lon": 11.649707,
      "cat": 2
     },
     {
      "id": "franzensfeste-fortezza",
      "name": "Franzensfeste - Fortezza",
-     "lat": 46.788731,
-     "lon": 11.610011,
+     "lat": 46.788778,
+     "lon": 11.609982,
      "cat": 3
     },
     {
      "id": "freienfeld-campo-di-trens",
      "name": "Freienfeld - Campo di Trens",
-     "lat": 46.869026,
-     "lon": 11.488357,
+     "lat": 46.869083,
+     "lon": 11.488231,
      "cat": 2
     },
     {
      "id": "sterzing-pfitsch-vipiteno-val-di-vizze",
      "name": "Sterzing-Pfitsch - Vipiteno-Val di Vizze",
-     "lat": 46.895706,
-     "lon": 11.440262,
+     "lat": 46.895777,
+     "lon": 11.440151,
      "cat": 2
     },
     {
      "id": "gossensass-colle-isarco",
      "name": "Gossensaß - Colle Isarco",
-     "lat": 46.937987,
-     "lon": 11.441286,
+     "lat": 46.937974,
+     "lon": 11.441299,
      "cat": 2
     },
     {
      "id": "brenner-brennero",
      "name": "Brenner - Brennero",
-     "lat": 47.007488,
-     "lon": 11.507906,
+     "lat": 46.989168,
+     "lon": 11.496209,
      "cat": 3
     }
    ]
@@ -27701,7 +27699,7 @@
    "protection": "TVM 430 / KVB",
    "sizeKB": 202,
    "tutorial": null,
-   "defaultTrain": "tgv_duplex",
+   "defaultTrain": "tgv_pos",
    "start": [
     {
      "id": "saint-louis-haut-rhin",

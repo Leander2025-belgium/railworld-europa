@@ -1,4 +1,4 @@
-# RAILWORLD EUROPE 9.0 — BEYOND REALITY — COMPLETE EDITION
+# RAILWORLD EUROPE 9.0 — BEYOND REALITY (in ontwikkeling)
 
 ## Installatie en starten
 1. Pak `RAILWORLD-EUROPE-9.0-deel1-spel.zip` uit. Pak daarna `RAILWORLD-EUROPE-9.0-deel2-landgebruik.zip` uit **in dezelfde map**; dat vult `data/world/lc/`. Zonder deel 2 werkt het spel ook, maar dan zonder OSM-landgebruik en -gebouwen langs de routes.
@@ -9,7 +9,7 @@
 
 9.0 bouwt verder op 8.1. Er is geen functionaliteit verwijderd: alle modi en alle bestaande routes blijven. De modi zijn machinist, passagier, conducteur, dispatcher, carrière, tutorial, foto, museum/collectie en scenario-editor.
 
-### Wat de Complete Edition echt bevat (gemeten met `node tools/coverage.mjs`)
+### Wat de 9.0-tussenstand echt bevat (gemeten met `node tools/coverage.mjs`)
 | | Doel | Gehaald |
 |---|---|---|
 | Speelbare routes | 150 | ✅ **175** (133 nieuw in 9.0) |
@@ -27,7 +27,7 @@
 
 Het volledige overzicht per punt van de opdracht staat in **COMPLETION_REPORT.md**. De dekking per land en per route staat in **WORLD_COVERAGE.md**, de prestatiemetingen in **PERFORMANCE.md** en alle beperkingen in **LIMITATIONS.md**.
 
-### Nieuw in de Complete Edition (bovenop 9.0 deel 1)
+### Nieuw in de 9.0-tussenstand (bovenop 9.0 deel 1)
 * **105 extra echte routes** in 15 landen, gegenereerd uit de OSM-spoorgraaf (Overture) met Terrarium-DEM, OSM-gebouwen en -landgebruik. Dat zijn 7 nieuwe landen: GB, IT, ES, SE, PL, CZ en HU.
   * Elke etappe is gecontroleerd op omwegen (km tegenover vogelvlucht).
   * Elke route is gecontroleerd op knikken, keerlussen en hoogtesprongen.

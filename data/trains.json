@@ -841,14 +841,16 @@
     "LZB",
     "ATC",
     "ETCS",
-    "LS"
+    "LS",
+    "SCMT"
    ],
    "admit": [
     "DE",
     "AT",
     "CH",
     "DK",
-    "CZ"
+    "CZ",
+    "IT"
    ]
   },
   {
@@ -3742,7 +3744,8 @@
     "KVB",
     "PZB",
     "LZB",
-    "ETCS"
+    "ETCS",
+    "ZUB"
    ],
    "admit": [
     "FR",

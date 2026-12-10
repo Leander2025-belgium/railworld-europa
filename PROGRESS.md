@@ -1,4 +1,4 @@
-# PROGRESS — RailWorld Europe 9.0 (Complete Edition)
+# PROGRESS — RailWorld Europe 9.0 (9.0-tussenstand)
 
 Hervatbaar voortgangsbestand. Elke stap noemt het commando waarmee hij opnieuw kan worden uitgevoerd.
 

@@ -5,9 +5,8 @@
   {
    "id": "IC",
    "product": "IC",
-   "label": "TER 200",
+   "label": "TGV Lyria",
    "trains": [
-    "tgv_duplex",
     "tgv_pos"
    ],
    "every": 60,

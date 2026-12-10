@@ -750,5 +750,8 @@
    "Zug",
    "Arth-Goldau"
   ]
+ },
+ "verona-brennero": {
+  "defaultTrain": "ec"
  }
 }

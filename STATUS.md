@@ -1,8 +1,8 @@
-# STATUS – RAILWORLD EUROPE 9.0 — BEYOND REALITY — COMPLETE EDITION (voor de volgende ontwikkelsessie)
+# STATUS – RAILWORLD EUROPE 9.0 — BEYOND REALITY (in ontwikkeling) (voor de volgende ontwikkelsessie)
 
 Start: `python3 -m http.server 8080`. Tests: `npm test`, e2e in `tests/e2e/*90.cjs` (zie TESTS.md). Telling: `node tools/coverage.mjs --md`.
 
-## Stand Complete Edition
+## Stand 9.0-tussenstand
 | Grootheid | Waarde |
 |---|---|
 | Speelbare routes | 175 |

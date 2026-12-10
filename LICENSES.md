@@ -39,7 +39,7 @@ Eigen code van de repository-eigenaar. De licentie staat nog niet vast; voeg een
 * **Nieuwe code in 9.0** (auto-exposure, wereldpakketten, service worker, navigatie, derdepersoonscamera): eigen werk, dezelfde licentie als de rest van het project.
 * Er zijn **geen** nieuwe audio-opnames, texturen of 3D-modellen van derden toegevoegd.
 
-## 9.0 Complete Edition
+## 9.0 deel 2
 * **Spoorweggrafen, stations, routetracés, landgebruik en gebouwen voor GB, IT, ES, SE, PL, CZ en HU** (`data/world/network/*.json`, `data/world/stations.json`, `data/routes/*`, `data/world/lc/*`):
   * afgeleid uit **© OpenStreetMap-bijdragers**, via **Overture Maps Foundation** (release 2026-11-18.0, thema's `transportation`, `base` en `buildings`), onder de **ODbL 1.0**;
   * de afgeleide databases vallen onder dezelfde ODbL-voorwaarden als hierboven beschreven;

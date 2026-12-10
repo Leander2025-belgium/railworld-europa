@@ -177,7 +177,7 @@ NEW += [  # batch 9: echte koppelingen tussen netwerkdelen (Øresund, Lillebælt
 NEW += [  # batch 10: echte aansluitingen van losse routes op het hoofdnet
  spec('salzburg-schwarzach', 'Salzburg Hbf – Hallein – Golling – Bischofshofen – Schwarzach-St. Veit', 'Salzburg-Tiroler-Bahn', 'AT', ['Salzburg Hauptbahnhof', 'Hallein', 'Golling-Abtenau', 'Bischofshofen', 'Schwarzach-St. Veit'], 140, 0.015, ic_label='Railjet / IC', ic_every=60, num=351, minSpacing=1200),
  spec('zuerich-arth-goldau', 'Zürich HB – Thalwil – Zug – Arth-Goldau', 'Zimmerberg / Zug–Arth-Goldau', 'CH', ['Zürich Hauptbahnhof', 'Thalwil', 'Zug', 'Arth-Goldau'], 160, 0.02, ic_label='IC 2 / EC', ic_every=60, num=352, minSpacing=1200),
- spec('saint-louis-basel', 'Saint-Louis (Haut-Rhin) – Basel SBB', 'Ligne Strasbourg–Bâle', 'FR', ['Saint-Louis (Haut-Rhin)', 'Basel SBB'], 140, 0.01, ic_label='TER 200', ic=['sncf_bb26000'] if False else None, loc=False, ccs='FR,CH', el='25 kV 50 Hz / 15 kV 16,7 Hz', num=353),
+ spec('saint-louis-basel', 'Saint-Louis (Haut-Rhin) – Basel SBB', 'Ligne Strasbourg–Bâle', 'FR', ['Saint-Louis (Haut-Rhin)', 'Basel SBB'], 140, 0.01, ic_label='TGV Lyria', ic=['tgv_pos'], loc=False, ccs='FR,CH', el='25 kV 50 Hz / 15 kV 16,7 Hz', num=353),
 ]
 import os
 if os.path.exists('tools/routegen/via_overrides.json'):
