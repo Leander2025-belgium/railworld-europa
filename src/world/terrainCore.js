@@ -40,10 +40,11 @@ export class TerrainCore {
       const k = 1 - smooth(st.len / 2 + 120, st.len / 2 + 450, d);
       h = Math.max(h, lerp(6.9, st.half, k));
       if (st.yard && st.yard.side === side && d < st.yard.len / 2) h = Math.max(h, st.yard.lat1 * (1 - smooth(st.yard.len / 2 - 300, st.yard.len / 2, d)) + 6.9);
+      if (st.sid && st.sid.side === side && d < st.sid.len / 2 + 30) h = Math.max(h, st.sid.lat1 * (1 - smooth(st.sid.len / 2, st.sid.len / 2 + 30, d)) + 1); // 9.0: echte zijsporen
     }
     return h;
   }
-  amp(s) { const km = s / 1000; let a = 7; if (km > 88 && km < 135) a = 16; if (km < 16 || km > 165) a = 2.5; for (const st of this.st) if (Math.abs(st.s - s) < 2500) a = Math.min(a, st.layout === 'hbf' ? 1 : 4); return a; }
+  amp(s) { const km = s / 1000; let a = 7; if (km > 88 && km < 135) a = 16; if (km < 16 || km > 165) a = 2.5; for (const st of this.st) if (st.layout !== 'siding' && Math.abs(st.s - s) < 2500) a = Math.min(a, st.layout === 'hbf' ? 1 : 4); return a; }
   river(x, z) {
     let best = null;
     for (const rv of this.rivers) for (const g of rv.seg) {

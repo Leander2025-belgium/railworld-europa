@@ -7,7 +7,7 @@ import { mat, colorMat, emissiveMat } from '../rendering/materials.js';
 import { canvasTexture, textTexture } from '../rendering/textures.js';
 import { smooth, clamp } from '../core/util.js';
 import { nationalRules } from '../signalling/protection.js';
-import { MAIN_LAT } from '../world/routeCore.js';
+import { MAIN_LAT, sidingLat } from '../world/routeCore.js';
 
 const F = {};
 export function trackLatFn(tr) {
@@ -79,6 +79,16 @@ export function buildTrackChunk(W, ch, group, dyn) {
       for (const o of [-R.halfGauge, R.halfGauge]) B.add(mat('rail'), sweep(R, base, PROFILE.rail, lat + o, lo, hi, 10, 10));
       dyn.yardTracks.push({ lat, lo, hi, kind: y.kind, i });
     }
+  }
+  // --- 9.0: echte zij-, opstel- en emplacementsporen (OSM via Overture; tools/routegen/sidings.mjs) ---
+  for (const sd of R.sidings || []) {
+    if (sd.s1 < s0 || sd.s0 > s1) continue; const lo = Math.max(sd.s0, s0), hi = Math.min(sd.s1, s1); if (hi - lo < 1) continue;
+    const lf = s => sidingLat(sd, s);
+    B.add(mat('ballast'), sweep(R, base, PROFILE.ballastSingle, lf, lo, hi, 5, 1.6, { uScale: 3 }));
+    B.add(mat('sleepers'), sweep(R, base, PROFILE.sleepers, lf, lo, hi, 5, 0.6));
+    for (const o of [-R.halfGauge, R.halfGauge]) { B.add(mat('rail'), sweep(R, base, PROFILE.rail, s => lf(s) + o, lo, hi, 5, 10)); B.add(mat('railHead'), sweep(R, base, PROFILE.railHead, s => lf(s) + o, lo, hi, 5, 10)); }
+    for (const [k, sw] of [[0, sd.s0], [1, sd.s1]]) if (sd.sw[k] && sw >= s0 && sw < s1) { R.pos(sw, sd.side * (MAIN_LAT + 1.7), 0, F); B.box(colorMat(0x5c6066, 0.6, 0.5), F.x - base.x, F.y - 0.05, F.z - base.z, 1.4, 0.35, 0.5, R.heading(sw)); } // wisselaandrijving
+    if (Math.max(Math.abs(sidingLat(sd, lo)), Math.abs(sidingLat(sd, hi))) < 14) electrified.push({ lat: lf, from: lo, to: hi, station: true, siding: true });
   }
   // --- bovenleiding ---
   const span = 55, first = Math.ceil(s0 / span) * span;

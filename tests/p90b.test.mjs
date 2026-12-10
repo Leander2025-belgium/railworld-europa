@@ -59,3 +59,16 @@ test('9.0: cabines – elke trein (behalve stoom) een indeling; ≥ 60 fysiek ve
   const { deriveCab } = await import('../src/trains/cabVariants.js'); const C = rd('data/trains.json');
   for (const t of C.trains) if (t.traction !== 'steam') { const V = deriveCab(t); assert.ok(V && V.consoles.length >= 1 && V.switches.length >= 4, t.id); }
 });
+
+test('9.0 zijsporen: echte OSM-sporen naast de route, buiten stations, aansluitend op het hoofdspoor alleen via een wissel', async () => {
+  const { Route } = await import('../src/world/routeCore.js'); let tot = 0, km = 0;
+  for (const id of ['hamburg-hannover', 'amsterdam-leiden', 'koeln-frankfurt', 'basel-zuerich', 'paris-lyon']) {
+    const d = rd(`data/routes/${id}.json`); assert.ok(Array.isArray(d.sidings) && /Overture/.test(d.sidingsSource), id + ': bron');
+    const R = new Route(d); assert.ok(R.sidings.length > 0, id + ': geen zijsporen');
+    for (const sd of R.sidings) { tot++; km += (sd.s1 - sd.s0) / 1000;
+      for (let i = 0; i < sd.S.length; i++) { const a = Math.abs(sd.Lt[i]), end = i === 0 || i === sd.S.length - 1;
+        assert.ok(a > 2.0 && a < 50, `${id} @${sd.S[i]}: lat ${sd.Lt[i]}`); if (i > 0) assert.ok(sd.S[i] > sd.S[i - 1], id + ': s niet stijgend'); if (!end && a < 4.5) assert.ok(sd.S[i] - sd.s0 < 95 || sd.s1 - sd.S[i] < 95, `${id} @${sd.S[i]}: binnen het hoofdspoor`); }
+      for (const st of R.stations) assert.ok(sd.s1 < st.s - 380 || sd.s0 > st.s + 380, `${id}: zijspoor in stationszone ${st.id}`); }
+  }
+  assert.ok(tot > 300 && km > 60, `te weinig zijsporen: ${tot} / ${km.toFixed(1)} km`);
+});

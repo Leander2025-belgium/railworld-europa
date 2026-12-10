@@ -82,13 +82,14 @@ export class World {
       for (const p of due) { if (p.ch.dead) continue; const id = 'c' + p.ch.i + '_r' + p.tries + '_' + Math.random().toString(36).slice(2, 6); const np = { ...p, id, t0: performance.now(), msg: { ...p.msg, id } }; this.pending.set(id, np); if (!this.post(np.msg)) this.failPending(id, 'post'); }
     }
   }
+  // 9.0: zijsporen per kant samenvoegen tot vlakke stroken (gat < 80 m), zodat het terrein eronder vlak ligt
   terrainStations() {
     return this.W.infra.stations.map(st => {
       const maxLat = Math.max(...st.tracks.map(t => Math.abs(t.lat))), plats = st.platforms.map(p => Math.max(Math.abs(p.lat0), Math.abs(p.lat1)));
       const half = Math.max(maxLat + 4.5, ...(plats.length ? plats.map(x => x + 3) : [0]), st.layout === 'hbf' ? 48 : 0) + (st.passenger ? 14 : 0);
       const y = this.W.route.yards.find(y => y.id === st.id || (st.id === 'maschen' && y.id === 'maschen'));
       return { s: st.s, half, len: st.platLen + 2 * st.maxTrans, layout: st.layout, yard: null };
-    }).concat(this.W.route.yards.map(y => ({ s: y.s, half: 6.9, len: y.length, layout: 'yard', yard: { side: y.side, lat0: 20, lat1: 24 + y.tracks * 5 + 6, len: y.length } })));
+    }).concat(this.W.route.yards.map(y => ({ s: y.s, half: 6.9, len: y.length, layout: 'yard', yard: { side: y.side, lat0: 20, lat1: 24 + y.tracks * 5 + 6, len: y.length } })).concat(sidingFootprints(this.W.route)));
   }
   onMsg(m) {
     if (m.type === 'ready') { this.workerReady = true; this._res(); return; }
@@ -217,3 +218,11 @@ export class World {
   }
 }
 function pointInPoly(x, z, P) { let ins = false; for (let i = 0, j = P.length - 1; i < P.length; j = i++) { const [xi, zi] = P[i], [xj, zj] = P[j]; if ((zi > z) !== (zj > z) && x < (xj - xi) * (z - zi) / (zj - zi) + xi) ins = !ins; } return ins; }
+export function sidingFootprints(R) {
+  const out = [];
+  for (const side of [1, -1]) { let c = null;
+    for (const sd of (R.sidings || []).filter(x => x.side === side)) { const m = Math.max(...sd.Lt.map(Math.abs));
+      if (c && sd.s0 < c.b + 80) { c.b = Math.max(c.b, sd.s1); c.m = Math.max(c.m, m); } else { if (c) out.push(c); c = { a: sd.s0, b: sd.s1, m, side }; } }
+    if (c) out.push(c); }
+  return out.map(c => ({ s: (c.a + c.b) / 2, half: 6.9, len: c.b - c.a, layout: 'siding', sid: { side: c.side, lat1: c.m + 3.5, len: c.b - c.a } }));
+}

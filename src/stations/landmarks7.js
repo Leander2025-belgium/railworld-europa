@@ -4,7 +4,7 @@
 import * as THREE from 'three';
 import { Batch } from '../rendering/geo.js';
 import { mat, colorMat, emissiveMat } from '../rendering/materials.js';
-import { PH, extent, gridGeo, finish, terminusSide, endSide } from './landmarks.js';
+import { PH, extent, gridGeo, finish, terminusSide, headSide } from './landmarks.js';
 
 // ---------- bouwstenen ----------
 // tongewelfhallen over alle sporen (n naast elkaar), vakwerkspanten, glazen lichtstraat, optionele kopschermen
@@ -41,7 +41,7 @@ export function mansard(x, y, z, dx, dz, h, top = 0.62) { const g = new THREE.Cy
 export function pitched(x, y, z, dx, dz, h) { const s = new THREE.Shape(); s.moveTo(-dx / 2, 0); s.lineTo(0, h); s.lineTo(dx / 2, 0); s.lineTo(-dx / 2, 0); const g = new THREE.ExtrudeGeometry(s, { depth: dz, bevelEnabled: false }); g.translate(0, 0, -dz / 2); g.translate(x, y, z); return g; }
 // stationsgebouw: langs het spoor (doorgaand station) of dwars achter de stootjukken (kopstation)
 export function building(B, sv, o) {
-  const st = sv.st, R = sv.W.route, { z0, z1 } = extent(st), gy = -0.7, side = o.terminus ? (endSide(st, R) || 0) : 0;
+  const st = sv.st, R = sv.W.route, { z0, z1 } = extent(st), gy = -0.7, side = o.terminus ? (headSide(st, R) || 0) : 0;
   const wall = o.brick ? mat('brick') : colorMat(o.wall ?? 0xd9cdb2, 0.85), trim = colorMat(o.trim ?? 0xefe8d8, 0.7), roofM = colorMat(o.roofC ?? 0x48525c, 0.55, 0.15), dark = mat('glassDark'), accent = colorMat(o.accent ?? 0x6f9c8a, 0.5, 0.5);
   const len = o.len ?? 120, dep = o.dep ?? 22, H = o.h ?? 14;
   // ankerpunt: midden van de gevel, 'out' = richting weg van de sporen, 'al' = as langs de gevel

@@ -26,6 +26,21 @@ function segIntersect(a, b, c, d) {
   return t >= 0 && t <= 1 && u >= 0 && u <= 1 ? t : null;
 }
 
+// 9.0: geografisch opgeslagen zijsporen op dit tracé projecteren: [{ side, sw:[0|1,0|1], S:[s...], Lt:[lat...], s0, s1 }]
+export function decodeSidings(list, R) {
+  const out = []; if (!Array.isArray(list)) return out;
+  for (const sd of list) { const g = sd.g || []; let a = 0, b = 0; const P = [];
+    for (let i = 0; i + 1 < g.length; i += 2) { a += g[i]; b += g[i + 1]; const [x, z] = R.project(a / 1e6, b / 1e6); const r = R.nearest(x, z, 4); P.push(r && r.dist < 50 && r.dist > 2.0 ? [r.s, r.lat] : null); }
+    let cur = [], first = true; const flush = (atEnd) => { if (cur.length >= 2) { let S = cur.map(p => p[0]), Lt = cur.map(p => p[1]), sw = [first && sd.sw?.[0] ? 1 : 0, atEnd && sd.sw?.[1] ? 1 : 0];
+        if (S[0] > S[S.length - 1]) { S = S.reverse(); Lt = Lt.reverse(); sw = sw.reverse(); }
+        if (S[S.length - 1] - S[0] >= 40) out.push({ side: Math.sign(Lt[Lt.length >> 1]), sw, S, Lt, s0: S[0], s1: S[S.length - 1] }); }
+      cur = []; first = false; };
+    for (const p of P) { if (!p) { flush(false); continue; } if (cur.length) { const l = cur[cur.length - 1], dir = cur.length > 1 ? Math.sign(cur[1][0] - cur[0][0]) : 0; if (Math.sign(p[1]) !== Math.sign(l[1]) || Math.abs(p[0] - l[0]) > 40 || Math.abs(p[0] - l[0]) < 0.3 || (dir && Math.sign(p[0] - l[0]) !== dir)) flush(false); } cur.push(p); }
+    flush(true); }
+  out.sort((x, y) => x.s0 - y.s0); return out;
+}
+export function sidingLat(sd, s) { const S = sd.S; let lo = 0, hi = S.length - 1; if (s <= S[0]) return sd.Lt[0]; if (s >= S[hi]) return sd.Lt[hi]; while (hi - lo > 1) { const m = (lo + hi) >> 1; if (S[m] <= s) lo = m; else hi = m; } const t = (s - S[lo]) / ((S[hi] - S[lo]) || 1); return sd.Lt[lo] + (sd.Lt[hi] - sd.Lt[lo]) * t; }
+
 export class Route {
   constructor(data) {
     this.data = data; this.id = data.id;
@@ -139,6 +154,7 @@ export class Route {
     const nearOk = (la, lo) => !data.composite || (this.nearest(...this.project(la, lo), 40)?.dist ?? 1e9) < 120;
     this.yards = (data.yards || []).filter(y => nearOk(y.nearLat, y.nearLon)).map(y => ({ ...y, s: this.nearestS(...this.project(y.nearLat, y.nearLon), true) }));
     this.levelCrossings = (data.levelCrossings || []).filter(c => nearOk(c.lat, c.lon)).map(c => ({ ...c, s: this.nearestS(...this.project(c.lat, c.lon), true) }));
+    this.sidings = decodeSidings(data.sidings, this); // 9.0: echte zij- en emplacementsporen (OSM via Overture, tools/routegen/sidings.mjs)
   }
   _buildElevation() {
     const N = this.N, keys = [];

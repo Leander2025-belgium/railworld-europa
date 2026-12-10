@@ -26,7 +26,7 @@ export function composeJourney(segs, meta = {}) {
   const gauge = segs[0].data.gauge || 1.435;
   for (const g of segs) { if (Math.abs((g.data.gauge || 1.435) - gauge) > 0.01) throw new Error('spoorwijdte verschilt: ' + g.data.id); if (!g.data.exact) throw new Error('alleen OSM-tracés (exact) zijn samenstelbaar: ' + g.data.id); }
   const refLat = segs.reduce((a, g) => a + g.data.refLat, 0) / segs.length, refLon = segs.reduce((a, g) => a + g.data.refLon, 0) / segs.length;
-  const wps = [], stations = [], stIds = new Map(), speed = [], tunnels = [], bridges = [], countries = [], rivers = [], yards = [], lcs = [], villages = [], parts = [], segments = [];
+  const wps = [], stations = [], stIds = new Map(), speed = [], tunnels = [], bridges = [], countries = [], rivers = [], yards = [], sidings = [], lcs = [], villages = [], parts = [], segments = [];
   let prevJunction = null, trimCount = 0; // { id in gecombineerde lijst }
   segs.forEach((g, k) => {
     const d = g.data, W = d.waypoints, idx = (sid) => { const i = W.findIndex(w => w.station === sid); if (i < 0) throw new Error(`station ${sid} ligt niet op ${d.id}`); return i; };
@@ -56,7 +56,7 @@ export function composeJourney(segs, meta = {}) {
     const C0 = (d.countries || []).map(strip), start = slice.find(w => w.lat != null) || slice[0], first = { lat: start.lat ?? sById[start.station]?.lat, lon: start.lon ?? sById[start.station]?.lon };
     if (fwd) { const c = C0.map((c, i) => i === 0 ? { ...c, ...first, keep: true } : c); if (!c.length) c.push({ cc: d.country, ...first, keep: true, seg: k }); countries.push(...c); }
     else { const c = [{ cc: C0.length ? C0[C0.length - 1].cc : d.country, ...first, keep: true, seg: k }]; for (let i = C0.length - 1; i >= 1; i--) c.push({ ...C0[i], cc: C0[i - 1].cc }); countries.push(...c); }
-    rivers.push(...(d.rivers || [])); yards.push(...(d.yards || [])); lcs.push(...(d.levelCrossings || [])); villages.push(...(d.villages || []));
+    rivers.push(...(d.rivers || [])); yards.push(...(d.yards || [])); sidings.push(...(d.sidings || [])); lcs.push(...(d.levelCrossings || [])); villages.push(...(d.villages || []));
     parts.push({ id: d.id, refLat: d.refLat, refLon: d.refLon, dem: d.dem || null });
   });
   const ids = segs.map(g => g.data.id), uniq = (a) => [...new Set(a.filter(Boolean))];
@@ -67,7 +67,7 @@ export function composeJourney(segs, meta = {}) {
     refLat, refLon, composite: true, segments,
     note: 'Doorlopende reis samengesteld uit ' + ids.join(', ') + ' (Continental World Engine 6.0). ' + (segs[0].data.note || ''),
     provenance: { composedFrom: ids, junctionBlendM: meta.trim ?? 400, junctionPointsInterpolated: trimCount, sources: segs.map(g => g.data.provenance || null) },
-    waypoints: wps, stations, speedProfile: speed, rivers, yards, levelCrossings: lcs, villages: uniq(villages), tunnels, bridges,
+    waypoints: wps, stations, speedProfile: speed, rivers, yards, sidings, levelCrossings: lcs, villages: uniq(villages), tunnels, bridges,
     dem: { composite: true, parts },
   };
 }

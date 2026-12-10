@@ -8,7 +8,7 @@ import { textTexture, canvasTexture, pbr } from '../rendering/textures.js';
 import { anchor, unanchor } from '../world/origin.js';
 import { mulberry } from '../core/util.js';
 import { stationFootprints } from '../world/osmFeatures.js';
-import { landmarkFor, terminusSide, endSide } from './landmarks.js';
+import { landmarkFor, terminusSide, headSide } from './landmarks.js';
 import { finalizeWalk } from './walk.js';
 import { Vertical } from './vertical.js';
 import { buildConcourse } from './concourse.js';
@@ -28,7 +28,7 @@ export class StationView {
     this.W = W; this.st = st; this.scene = scene; const R = W.route;
     const p = R.pos(st.s, 0, 0, {}); this.yaw = R.heading(st.s); this.oy = p.y; this.ox = p.x; this.oz = p.z;
     this.group = new THREE.Group(); this.group.rotation.y = this.yaw; this.group.position.y = p.y; scene.add(this.group); anchor(this.group, p.x, p.z);
-    this.style = STYLE[st.style] || STYLE.halt; this.landmark = landmarkFor(st); if (this.landmark) this.style = { ...this.style, canopy: this.landmark.canopy, building: this.landmark.noBuilding || (this.landmark.terminus && endSide(st, R)) ? 'none' : this.style.building }; this.side = st.buildingSide || 1; this.cc = st.cc || R.countryAt?.(st.s) || 'DE';
+    this.style = STYLE[st.style] || STYLE.halt; this.landmark = landmarkFor(st); if (this.landmark) this.style = { ...this.style, canopy: this.landmark.canopy, building: this.landmark.noBuilding || (this.landmark.terminus && headSide(st, R)) ? 'none' : this.style.building }; this.side = st.buildingSide || 1; this.cc = st.cc || R.countryAt?.(st.s) || 'DE';
     // echt OSM-stationsgebouw naast het spoor? Dan dat gebruiken en GEEN generiek gebouw erbij (v4: dubbele stations)
     this.osmHall = null; if (W.feat && this.style.building !== 'none' && !this.landmark) { for (const f of stationFootprints(W, p.x, p.z, 260)) { const n = R.nearest(f.cx, f.cz, 8); if (!n || Math.abs(n.s - st.s) > st.platLen / 2 + 120) continue; const side = Math.sign(n.lat) || 1; let far = 0, near = Infinity; const q = {}; for (const [x, z] of f.P) { this.toLocal(x, 0, z, q); far = Math.max(far, side * q.z); near = Math.min(near, side * q.z); } if (near > 2) { this.osmHall = { side, near, far, cx: 0 }; this.side = side; break; } } }
     this.floors = []; this.blocks = []; this.nodes = {}; this.inter = []; this.displays = []; this.textures = [];
@@ -127,7 +127,7 @@ export class StationView {
       for (const tr of pl.tracks) { const ez = Math.abs(tr.lat - z0) < Math.abs(tr.lat - z1) ? z0 : z1; const sg = ez === z0 ? 1 : -1; this.node('wait:' + tr.id, 0, PH, ez + sg * 2.4); }
       // perronrand tegen vallen: blokkade aan de spoorzijde (wordt bij open deuren tijdelijk genegeerd)
       for (const tr of pl.tracks) { const ez = Math.abs(tr.lat - z0) < Math.abs(tr.lat - z1) ? z0 : z1, sg = ez === z0 ? 1 : -1; this.block(-L / 2, L / 2, ez - sg * 0.5, ez + sg * 0.05, PH - 0.3, 4, 'edge:' + tr.id); /* 8.1: niet meer tot -2 m (sloot de voetgangerstunnel af) */ }
-      const tSide = this.landmark?.terminus ? (endSide(st, this.W.route) || 0) : 0; // 9.0: kopstation: perron loopt door naar de kophal
+      const tSide = this.landmark?.terminus ? (headSide(st, this.W.route) || 0) : 0; // 9.0: kopstation: perron loopt door naar de kophal
       for (const xe of [-L / 2, L / 2]) if (!tSide || Math.sign(xe) !== tSide) this.block(xe - 0.5, xe + 0.02, z0, z1, -2, 4, 'end');
     }
   }

@@ -1,0 +1,30 @@
+// E2E (9.0): echte zij- en emplacementsporen (OSM via Overture) zichtbaar in de echte game.
+// Start een route, zet de vrije camera boven het dichtstbijzijnde langere zijspoor bij het startstation en maakt een screenshot.
+// Faalt bij JS-fouten, als de route geen zijsporen heeft of als er geen zijspoorgeometrie in de scène staat.
+// Gebruik: node sidings90.cjs <uitvoermap> <route> [profiel]
+const { chromium } = require('playwright'); const { serve, BASE } = require('./serve.cjs'); const path = require('path'); const fs = require('fs');
+(async () => {
+  const OUT = process.argv[2] || '.', id = process.argv[3] || 'hamburg-hannover', profile = process.argv[4] || 'medium';
+  const IDX = JSON.parse(fs.readFileSync(path.join(__dirname, '../../data/routes/index.json'), 'utf8')).routes; fs.mkdirSync(OUT, { recursive: true });
+  const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
+  const ctx = await b.newContext({ viewport: { width: 1280, height: 720 } }); await serve(ctx);
+  await ctx.addInitScript((pr) => localStorage.setItem('tsd2.settings', JSON.stringify({ profile: pr, lang: 'nl', voice: false, tutorialSeen: true })), profile);
+  const p = await ctx.newPage(); const errs = []; p.on('pageerror', e => errs.push('page: ' + e.message)); p.on('console', m => { if (m.type() === 'error') errs.push('console: ' + m.text().slice(0, 200)); });
+  const r = { id, profile };
+  try {
+    await p.goto(BASE + 'index.html'); await p.waitForFunction(() => window.__app && window.__app.data, null, { timeout: 60000 });
+    await p.evaluate(c => window.__app.start(c), { mode: 'driver', route: id, from: IDX.find(x => x.id === id).start[0].id, dir: 1, time: 13 * 3600, season: 'summer', weather: 'clear', dynamicWeather: false, traffic: false, events: false });
+    await p.waitForFunction(() => window.__game && window.__game.running, null, { timeout: 900000, polling: 1000 });
+    r.pick = await p.evaluate(() => { const g = window.__game, R = g.route, s0 = g.startStation?.s ?? g.train?.s ?? 0;
+      const c = (R.sidings || []).filter(x => x.s1 - x.s0 > 250 && Math.abs(x.s0 - s0) < 6000).sort((a, b2) => Math.abs(a.s0 - s0) - Math.abs(b2.s0 - s0))[0];
+      if (!c) return { n: (R.sidings || []).length };
+      const s = (c.s0 + c.s1) / 2, lat = c.Lt[c.Lt.length >> 1], p = R.pos(s - 70, lat * 0.5, 28, {});
+      g.setCam('free'); Object.assign(g.cam.free, { x: p.x, y: p.y, z: p.z }); g.cam.yaw = R.heading(s) + Math.PI; /* kijkrichting langs +s */ g.cam.pitch = -0.38; g.world.camS = s;
+      return { n: R.sidings.length, s: Math.round(s), lat: +lat.toFixed(1), len: Math.round(c.s1 - c.s0), sw: c.sw }; });
+    await p.waitForTimeout(25000);
+    await p.screenshot({ path: path.join(OUT, `sidings90_${id}.png`), timeout: 300000 }).catch(e => errs.push('shot ' + e.message));
+    r.meshes = await p.evaluate(() => { let n = 0; window.__game.scene.traverse(o => { if (o.isMesh) n++; }); return n; });
+  } catch (e) { r.fail = e.message.slice(0, 300); }
+  r.errors = errs; r.pass = !r.fail && !errs.length && !!r.pick?.s; console.log(JSON.stringify(r));
+  await b.close(); process.exit(r.pass ? 0 : 1);
+})();

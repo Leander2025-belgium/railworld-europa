@@ -17,13 +17,13 @@ Dit rapport legt elk punt van de opdracht "9.0 — Final Completion — No Compr
 |---|---|---|
 | ≥ 25.000 km speelbaar spoor | 26.151 km | ✅ |
 | ≥ 150 unieke speelbare routes | 175 | ✅ |
-| ≥ 3.000 bereikbare stations | 3.010 unieke stations op routes; bereikbaarheid: 3.332/3.332 station-route-combinaties gelopen en ok (175 routes, 0 fouten, `docs/tests-9.0/stationcheck_90d2.json`) | ✅ |
+| ≥ 3.000 bereikbare stations | 3.010 unieke stations op routes; bereikbaarheid: 3.332/3.332 station-route-combinaties gelopen en ok (175 routes, 0 fouten, `docs/tests-9.0/stationcheck_90e.json`) | ✅ |
 | 15 landen | 15 (BE NL DE FR LU CH AT GB IT ES DK SE PL CZ HU) | ✅ |
 | 100 individueel nagebouwde stations | 150 stations met een eigen reconstructie (hal, kappen, gebouw, echte perronsporen voor 50 grote stations) uit parametrische bouwstenen; geloofwaardig, niet maatvast uit bouwtekeningen | ⚠ |
 | 150 unieke treintypes | 196 speelbare treintypes; **156 verschillende kopvormen** gemeten met `tools/trainmodels/uniq.mjs` (zelfde echte type of identieke vorminvoer telt één keer). Parametrische benaderingen van de echte vorm, niet maatvast | ✅ (met voorbehoud: benaderingen) |
 | 60 unieke stuurcabines | **185 fysiek verschillende cabines** (conservatieve meting); indeling per trein afgeleid uit echte kenmerken (beveiligingssystemen, bouwjaar, tractie, land), interactieve plafondschakelaars; niet knop-voor-knop nagebouwd | ✅ (met voorbehoud) |
 | Betreedbare interieurs | ja, sinds 8.x (1e/2e klas, restaurant, bistro, dubbeldeks, slaap/lig) | ⚠ |
-| Realistische infrastructuur | zoals 8.x | ⚠ |
+| Realistische infrastructuur | zoals 8.x + 22.795 echte zij- en emplacementsporen (6.076 km, OSM) als decor | ⚠ |
 | Moderne grafische engine | WebGL2 + PBR; geen WebGPU | ⚠ |
 | Dynamisch en geografisch live weer | gebouwd; API niet bereikbaar in de testomgeving | ⚠ |
 | Verbonden Europese open wereld | hoofdnet van 139 routes / 17.838 km / 12 landen; 15 netwerkdelen in totaal | ⚠ |
@@ -48,7 +48,7 @@ Dit rapport legt elk punt van de opdracht "9.0 — Final Completion — No Compr
 | 6 | Wissels, wisselzones, seinen, bovenleiding, km-palen, snelheidsborden, overwegen, bruggen, viaducten, tunnels, geluidsschermen | ⚠ (bestond) | `src/railway/`, `src/signalling/` | `npm test` (interlocking, infra) | Geen uitbreiding in 9.0. Seinen zijn niet landspecifiek; alle routes gebruiken Ks-seinen. Er zijn geen depots of goederenstations als aparte objecten. |
 | 6 | Geen onrealistische bochten of ontbrekende stukken | ✅ op de routegeometrie | `tools/routegen/kinkcheck.mjs`, lus/Z-opruiming in routegen | p80 op alle 175 routes | Twee echte krappe bogen uit de brondata blijven (zie LIMITATIONS 8.0). |
 | 7 | 100 individueel nagebouwde grote stations | ❌ | Landmarkstations: `src/stations/landmarks.js`, `src/stations/concourse.js` | — | Er zijn geen bouwtekeningen of open 3D-data van stations met geschikte licentie. Stations worden procedureel gebouwd uit OSM-perrons en de spoorligging. |
-| 8 | P0: plein → hal → onderdoorgang → trap/lift → perron → trein → zitplaats, en terug | ✅ | `src/passengers/player.js`, `src/stations/` | `tests/e2e/journey81.cjs` (10/10, echte beweging, geen teleport); `tools/stationcheck.mjs --all`: 3.332/3.332 station-route-combinaties gelopen en ok (175 routes, 0 fouten, `docs/tests-9.0/stationcheck_90d2.json`) | Instappen gebeurt met een vloeiende overgang van 0,5 s; de perronspleet wordt niet gesimuleerd. |
+| 8 | P0: plein → hal → onderdoorgang → trap/lift → perron → trein → zitplaats, en terug | ✅ | `src/passengers/player.js`, `src/stations/` | `tests/e2e/journey81.cjs` (10/10, echte beweging, geen teleport); `tools/stationcheck.mjs --all`: 3.332/3.332 station-route-combinaties gelopen en ok (175 routes, 0 fouten, `docs/tests-9.0/stationcheck_90e.json`) | Instappen gebeurt met een vloeiende overgang van 0,5 s; de perronspleet wordt niet gesimuleerd. |
 | 8 | Navigatie naar perron, uitgang, winkel, automaat; derdepersoonscamera; sprinten | ✅ | `src/gameplay/assist.js`, `src/gameplay/game.js` | `tests/e2e/nav90.cjs` (7/7), `tests/e2e/tp90.cjs` | Navigatie naar een specifieke trein gaat via het perron van die trein. |
 | 9 | 150 unieke treintypes | ✅ 156 kopvormen | 196 in `data/trains.json`, vorm per trein (`shape`), `tools/trainmodels/designs7.mjs`, `tools/trainmodels/catalog90.py` | `tests/p90b.test.mjs` (≥150 unieke kopvormen, paren die niet mogen samenvallen), `tests/p1.test.mjs` | Gemeten op het kopprofiel (eerste 4,5 m, breedte en hoogte, tolerantie 6 cm). Hetzelfde echte type met andere livery telt één keer. Vormen zijn parametrische benaderingen; BB 7200 (nez cassé) en S-130 (pato) zijn ruw. |
 | 10 | 60 unieke stuurcabines | ✅ 185 | `src/trains/cabVariants.js` (`deriveCab`, `cabSignature`) | `tests/p90b.test.mjs` (≥60 unieke, elke trein ≥1 console en ≥4 schakelaars), `tests/e2e/cabs.cjs` | Indelingen zijn afgeleid (schermen, meters, lessenaar, schakelaars), niet knop-voor-knop nagebouwd. |
