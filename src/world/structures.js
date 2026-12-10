@@ -6,7 +6,19 @@ import { mat, colorMat, emissiveMat } from '../rendering/materials.js';
 import { clamp, hash2 } from '../core/util.js';
 
 const P = (R, s, lat, dy, base) => { const p = R.pos(s, lat, dy, {}); return [p.x - base.x, p.y, p.z - base.z]; };
-const TUBE_MAT = () => colorMat(0x6b6760, 0.92);
+// 9.0: tunnelwand met textuur (betonnoise, ringvoegen om de 10 m, vochtstrepen) en roet naar de kruin toe (vertexkleuren)
+let _tubeMat = null;
+const TUBE_MAT = () => { if (_tubeMat) return _tubeMat; if (typeof document === 'undefined') return (_tubeMat = colorMat(0x6b6760, 0.92));
+  const W = 256, c = document.createElement('canvas'); c.width = c.height = W; const g = c.getContext('2d'); g.fillStyle = '#8a857c'; g.fillRect(0, 0, W, W);
+  let r = 12345; const rnd = () => (r = (r * 16807) % 2147483647) / 2147483647;
+  for (let i = 0; i < 4000; i++) { const k = 0.82 + rnd() * 0.3; g.fillStyle = `rgba(${Math.round(120 * k)},${Math.round(116 * k)},${Math.round(108 * k)},0.35)`; g.fillRect(rnd() * W, rnd() * W, 2 + rnd() * 5, 2 + rnd() * 5); }
+  for (let i = 0; i < 14; i++) { const x = rnd() * W; const gr = g.createLinearGradient(0, 0, 0, W); gr.addColorStop(0, 'rgba(40,38,34,0.0)'); gr.addColorStop(0.5, 'rgba(40,38,34,0.22)'); gr.addColorStop(1, 'rgba(40,38,34,0)'); g.fillStyle = gr; g.fillRect(x, rnd() * W * 0.5, 2 + rnd() * 4, W * (0.3 + rnd() * 0.5)); }
+  g.fillStyle = 'rgba(25,24,22,0.85)'; g.fillRect(0, 0, W, 3); g.fillStyle = 'rgba(255,255,255,0.08)'; g.fillRect(0, 3, W, 2); // ringvoeg
+  const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4;
+  return (_tubeMat = new THREE.MeshStandardMaterial({ map: t, vertexColors: true, roughness: 0.94, metalness: 0 })); };
+let _glowMat = null;
+const GLOW_MAT = () => { if (_glowMat) return _glowMat; const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d'); const gr = g.createRadialGradient(32, 32, 0, 32, 32, 32); gr.addColorStop(0, 'rgba(255,236,190,0.9)'); gr.addColorStop(0.3, 'rgba(255,220,160,0.3)'); gr.addColorStop(1, 'rgba(255,210,150,0)'); g.fillStyle = gr; g.fillRect(0, 0, 64, 64);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return (_glowMat = new THREE.MeshBasicMaterial({ map: t, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -4 })); };
 const LIGHT_MAT = () => emissiveMat(0xfff0c8, 2.2);
 
 // tunnelbuis als één doorlopende geometrie (normaal naar binnen) voor het deel [a,b] van de tunnel binnen deze chunk
@@ -16,11 +28,11 @@ function tubeGeo(R, a, b, base, half, H) {
   prof.push([-half, -0.6], [-half, ws]);
   for (let i = 1; i < 10; i++) { const t = Math.PI - i / 10 * Math.PI; prof.push([Math.cos(t) * half, ws + Math.sin(t) * (H - ws)]); }
   prof.push([half, ws], [half, -0.6]);
-  const step = 6, n = Math.max(2, Math.ceil((b - a) / step) + 1), P2 = prof.length, pos = [], idx = [], uv = [];
+  const step = 6, n = Math.max(2, Math.ceil((b - a) / step) + 1), P2 = prof.length, pos = [], idx = [], uv = [], col = [];
   const F = {};
-  for (let k = 0; k < n; k++) { const s = a + (b - a) * k / (n - 1); R.frame(s, F); for (let j = 0; j < P2; j++) { const [lat, y] = prof[j]; pos.push(F.x - F.tz * lat - base.x, F.y + y, F.z + F.tx * lat - base.z); uv.push(j / (P2 - 1) * 4, s / 4); } }
+  for (let k = 0; k < n; k++) { const s = a + (b - a) * k / (n - 1); R.frame(s, F); for (let j = 0; j < P2; j++) { const [lat, y] = prof[j]; pos.push(F.x - F.tz * lat - base.x, F.y + y, F.z + F.tx * lat - base.z); uv.push(j / (P2 - 1) * 6, s / 10); const h = clamp((y - 1) / (H - 1), 0, 1), k = 1 - 0.55 * h * h - (y < 0.8 ? 0.25 : 0); col.push(k, k * 0.98, k * 0.95); } }
   for (let k = 0; k < n - 1; k++) for (let j = 0; j < P2 - 1; j++) { const p = k * P2 + j, q = p + P2; idx.push(p, p + 1, q, q, p + 1, q + 1); }
-  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx); g.computeVertexNormals(); return g;
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); g.setIndex(idx); g.computeVertexNormals(); return g;
 }
 function portal(R, s, dir, base, B, half, H, name) {
   const yaw = R.heading(s), F = R.frame(s, {}); const w = half * 2 + 7;
@@ -41,13 +53,18 @@ export function buildTunnels(W, ch, group, dyn) {
     const single = R.gauge < 1.2 || (t.len < 0 ? false : false); const half = R.gauge < 1.2 ? 2.9 : 5.4, H = R.gauge < 1.2 ? 5.6 : 7.4;
     tubes.push(tubeGeo(R, a, b, base, half, H));
     // tunnelverlichting en nisjes om de 25 m, nooduitgangsbord om de 500 m
-    for (let s = Math.ceil(a / 25) * 25; s < b; s += 25) { const p = P(R, s, -half + 0.15, 3.0, base); lights.push(p); if (Math.round(s) % 500 === 0) { const q = P(R, s, half - 0.1, 2.2, base); B.box(emissiveMat(0x18c060, 1.6), q[0], q[1], q[2], 0.05, 0.3, 0.6, R.heading(s)); } }
+    for (let s = Math.ceil(a / 25) * 25; s < b; s += 25) { const p = P(R, s, -half + 0.15, 3.0, base); p[3] = R.heading(s); lights.push(p); if (Math.round(s) % 500 === 0) { const q = P(R, s, half - 0.1, 2.2, base); B.box(emissiveMat(0x18c060, 1.6), q[0], q[1], q[2], 0.05, 0.3, 0.6, R.heading(s)); } }
+    // 9.0: dienstpaden met leuning aan beide kanten, vluchtnissen om de 50 m (afwisselend links/rechts)
+    for (const sg of [-1, 1]) { const lw = sg * (half - 0.55); for (let x = a; x < b; x += 12) { const e = Math.min(b, x + 12); B.beam(mat('concrete'), P(R, x, lw, 0.05, base), P(R, e, lw, 0.05, base), 0.7, 1.0); B.beam(mat('galv'), P(R, x, sg * (half - 0.15), 1.45, base), P(R, e, sg * (half - 0.15), 1.45, base), 0.05, 0.05); } }
+    for (let s = Math.ceil(a / 50) * 50; s < b; s += 50) { const sg = Math.round(s / 50) % 2 ? 1 : -1, q = P(R, s, sg * (half - 0.02), 1.6, base); B.box(colorMat(0x1c1b19, 0.95), q[0], q[1], q[2], 1.6, 2.2, 0.08, R.heading(s)); if (Math.round(s) % 250 === 0) { const w = P(R, s + 1.4, sg * (half - 0.05), 2.9, base); B.box(emissiveMat(0xf2f2f2, 1.2), w[0], w[1], w[2], 0.5, 0.35, 0.04, R.heading(s)); } }
     // kabelgoot
     B.beam(mat('dark'), P(R, a, -half + 0.3, 0.6, base), P(R, b, -half + 0.3, 0.6, base), 0.35, 0.25);
     if (t.s0 >= ch.s0 && t.s0 < ch.s1) portal(R, t.s0, 1, base, B, half, H, t.name);
     if (t.s1 >= ch.s0 && t.s1 < ch.s1) portal(R, t.s1, -1, base, B, half, H, t.name);
   }
   if (tubes.length) { const tm = TUBE_MAT(); tm.side = THREE.DoubleSide; for (const g of tubes) { const m = new THREE.Mesh(g, tm); m.receiveShadow = false; group.add(m); dyn.disposables.push(g); } }
+  if (lights.length && typeof document !== 'undefined') { const geo = new THREE.PlaneGeometry(3.2, 2.2); const im = new THREE.InstancedMesh(geo, GLOW_MAT(), lights.length); const M = new THREE.Matrix4(), q = new THREE.Quaternion(), one = new THREE.Vector3(1, 1, 1), v = new THREE.Vector3();
+    lights.forEach((p, i) => { q.setFromEuler(new THREE.Euler(0, p[3] ?? 0, 0)); M.compose(v.set(p[0], p[1], p[2]), q, one); im.setMatrixAt(i, M); }); im.name = 'tunnelGlow'; group.add(im); dyn.disposables.push(geo); }
   if (lights.length) { const geo = new THREE.BoxGeometry(0.12, 0.12, 1.2); const im = new THREE.InstancedMesh(geo, LIGHT_MAT(), lights.length); const M = new THREE.Matrix4(); lights.forEach((p, i) => { M.makeTranslation(p[0], p[1], p[2]); im.setMatrixAt(i, M); }); group.add(im); dyn.disposables.push(geo); }
 }
 // ---- bruggen ----

@@ -82,3 +82,16 @@ test('9.0 wissels: elke stationswissel krijgt wisselliggers, tongen, puntstuk en
     assert.equal(ok, 1, tr.id + ': geen puntstuk gevonden'); assert.ok(calls.box > 20 && calls.beam >= 6, tr.id + ' ' + JSON.stringify(calls)); n++; }
   assert.ok(n >= 4, 'te weinig wissels getest: ' + n);
 });
+
+test('9.0 tunnels: buis met textuurcoördinaten en roetkleuren, dienstpaden, nissen en verlichting worden gebouwd', async () => {
+  const ctx = new Proxy(function () {}, { get: (t, k) => k === 'data' ? new Uint8ClampedArray(4 * 256 * 256) : ctx, apply: () => ctx, set: () => true });
+  globalThis.document ??= { createElement: () => ({ getContext: () => ctx, width: 0, height: 0, style: {} }) };
+  const THREE = await import('three'); const { buildTunnels } = await import('../src/world/structures.js');
+  const W = await buildWorld('koeln-frankfurt'); const R = W.route; assert.ok(R.tunnels.length > 5, 'tunnels');
+  const t = R.tunnels.find(x => x.s1 - x.s0 > 400); const calls = { box: 0, beam: 0 }; const B = { box: () => calls.box++, beam: () => calls.beam++, add: () => {} };
+  const group = new THREE.Group(), dyn = { _B: B, disposables: [] }; buildTunnels(W, { s0: t.s0 - 50, s1: t.s0 + 600, bx: 0, bz: 0 }, group, dyn);
+  const tube = group.children.find(m => m.isMesh && !m.isInstancedMesh); assert.ok(tube, 'buis'); const g = tube.geometry;
+  assert.ok(g.getAttribute('color') && g.getAttribute('uv'), 'kleur + uv'); assert.equal(g.getAttribute('color').count, g.getAttribute('position').count);
+  for (const v of g.getAttribute('position').array) assert.ok(Number.isFinite(v));
+  assert.ok(calls.beam > 40 && calls.box > 5, JSON.stringify(calls)); assert.ok(group.children.some(m => m.isInstancedMesh), 'lampen');
+});
