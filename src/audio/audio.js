@@ -1,7 +1,9 @@
-// Geluid: volledig synthetisch (geen externe bestanden) met WebAudio. Ruimtelijke 3D-bronnen voor AI-treinen (HRTF),
+// Geluid: synthetische geluidsmotor met WebAudio, aangevuld (9.0) met echte opnames met vrije licentie (samples.js, assets/audio/).
+// Valt een opname weg (niet geladen, profiel zonder samples), dan blijft de synthetische klank actief. Ruimtelijke 3D-bronnen voor AI-treinen (HRTF),
 // Doppler via toonhoogteverschuiving, aparte mixen voor cabine / reizigersruimte / buiten / station.
 import { clamp } from '../core/util.js';
 import { settings } from '../core/settings.js';
+import { samples } from './samples.js';
 
 export class Audio {
   constructor() { this.ctx = null; this.on = true; this.sources = new Map(); this.space = 'outside'; }
@@ -29,6 +31,8 @@ export class Audio {
     this.p.chuffF = c.createBiquadFilter(); this.p.chuffF.type = 'bandpass'; this.p.chuffF.frequency.value = 650; this.p.chuffG = g(0); src(this.noise).connect(this.p.chuffF); this.p.chuffF.connect(this.p.chuffG); this.p.chuffG.connect(this.trainBus);
     this.p.station = chain(src(this.brown), 'bandpass', 500, 0.6, 0, this.envBus);
     this.compT = 0; this.jointAcc = 0; this.chuffAcc = 0;
+    this.trainBus.__id = 'train'; this.envBus.__id = 'env'; this.voiceBus.__id = 'voice';
+    this.sampleLoad = settings.samples === false ? Promise.resolve(false) : samples.load(c).then(ok => { this.S = ok ? samples : null; return ok; });
   }
   resume() { if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume(); }
   setVolumes() { if (!this.ctx) return; const v = settings.volume; this.master.gain.value = this.on ? v.master : 0; this.trainBus.gain.value = v.train; this.envBus.gain.value = v.env; this.voiceBus.gain.value = v.voice; }
@@ -62,13 +66,35 @@ export class Audio {
     const inside = this.space === 'cab' || this.space === 'interior';
     P.wind.g.gain.setTargetAtTime((inside ? Math.min(0.08, kmh / 2500) : Math.min(0.3, (kmh / 280) ** 2 * 0.35)) + (st.windWeather || 0) * 0.05, t, 0.3);
     P.rain.g.gain.setTargetAtTime((st.rain || 0) * (inside ? 0.04 : 0.12), t, 0.5);
-    P.station.g.gain.setTargetAtTime((st.stationNear || 0) * 0.05, t, 0.8);
+    P.station.g.gain.setTargetAtTime((st.stationNear || 0) * (this.S ? 0.015 : 0.05), t, 0.8);
+    if (this.S) this.updateSamples(dt, st, kmh, prof, inside, near, t);
   }
+  // 9.0: echte opnames. Rolgeluid binnen (wielslag op voegen), reizigersruimte (rijgeluid), stationshal, dieselstationair.
+  updateSamples(dt, st, kmh, prof, inside, near, t) {
+    const S = this.S, sp = this.space, mv = kmh > 1 ? 1 : 0;
+    const L = (id, bus) => (S.has(id) ? S.loop(id, bus) : null);
+    const roll = L('roll_interior', this.trainBus), ride = L('ride_emu', this.trainBus), hall = L('station_hall', this.envBus), dsl = L('diesel_idle', this.trainBus);
+    // wielslag: toonhoogte/tempo volgen de snelheid (opname bij ca. 90 km/u), vooral hoorbaar binnen
+    S.set(roll, mv * Math.min(1, kmh / 60) * (sp === 'interior' ? 0.55 : sp === 'cab' ? 0.35 : 0.12 * near), clamp(kmh / 90, 0.55, 1.5), t, 0.3);
+    S.set(ride, mv * Math.min(1, kmh / 40) * (sp === 'interior' ? 0.45 : sp === 'cab' ? 0.25 : 0), clamp(0.8 + kmh / 400, 0.8, 1.3), t, 0.4);
+    S.set(hall, (st.stationNear || 0) * (sp === 'station' ? 0.5 : 0.15), 1, t, 1.0);
+    const isD = prof === 'diesel' || prof === 'diesel218'; S.set(dsl, isD ? (0.25 + (st.trac || 0) * 0.35) * near : 0, isD ? 1 + (st.trac || 0) * 0.45 : 1, t, 0.3);
+  }
+  // overwegen in de buurt: land-specifiek waarschuwingssignaal, ruimtelijk geplaatst (HRTF)
+  crossing(c, rel) {
+    if (!this.S || !this.ctx) return; const id = { BE: 'crossing_be', NL: 'crossing_be', LU: 'crossing_be', FR: 'crossing_be', IT: 'crossing_it' }[c.cc] || 'crossing_de';
+    const sid = S_ID(id, this.S); if (!sid) return; this.lc = this.lc || new Map(); let n = this.lc.get(c.id);
+    if (!n) { const p = this.ctx.createPanner(); p.panningModel = 'HRTF'; p.distanceModel = 'inverse'; p.refDistance = 12; p.maxDistance = 900; p.rolloffFactor = 1.1; p.connect(this.envBus); p.__id = c.id; n = { p, L: this.S.loop(sid, p) }; this.lc.set(c.id, n); }
+    const t = this.ctx.currentTime; n.p.positionX.setTargetAtTime(rel.x, t, 0.05); n.p.positionY.setTargetAtTime(rel.y + 3, t, 0.05); n.p.positionZ.setTargetAtTime(rel.z, t, 0.05); this.S.set(n.L, c.ring ? 1 : 0, 1, t, 0.08); n.seen = performance.now();
+  }
+  pruneCrossings() { if (!this.lc) return; const now = performance.now(); for (const [k, n] of this.lc) if (now - n.seen > 3000) { try { n.L.src.stop(); n.p.disconnect(); } catch (e) { } this.S.loops.delete([...this.S.loops].find(([, v]) => v === n.L)?.[0]); this.lc.delete(k); } }
   click(vol, n = 1) { if (!this.ctx) return; const c = this.ctx, t = c.currentTime; for (let i = 0; i < n; i++) { const s = c.createBufferSource(); s.buffer = this.noise; const f = c.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = 900 + Math.random() * 400; f.Q.value = 1.2; const g = c.createGain(); g.gain.setValueAtTime(vol, t + i * 0.12); g.gain.exponentialRampToValueAtTime(0.0001, t + i * 0.12 + 0.09); s.connect(f); f.connect(g); g.connect(this.trainBus); s.start(t + i * 0.12, Math.random()); s.stop(t + i * 0.12 + 0.12); } }
   tone(freqs, dur, type = 'square', vol = 0.15, lp = 2200, bus) { if (!this.ctx) return; const c = this.ctx, t = c.currentTime; const g = c.createGain(), f = c.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = lp; f.connect(g); g.connect(bus || this.trainBus); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.04); g.gain.setValueAtTime(vol, t + Math.max(0.05, dur - 0.08)); g.gain.exponentialRampToValueAtTime(0.0001, t + dur); for (const fr of freqs) { const o = c.createOscillator(); o.type = type; o.frequency.value = fr; o.connect(f); o.start(t); o.stop(t + dur + 0.05); } }
-  horn(spec, high = false) { const h = spec.hornHz || [370, 466]; if (spec.traction === 'steam') this.tone([740, 880, 1110], 1.3, 'sine', 0.18, 4000); else if (high) this.tone([h[1]], 0.6); else { this.tone([h[0]], 0.5); setTimeout(() => this.tone([h[1]], 0.7), 520); } }
+  horn(spec, high = false) { if (this.S && !high && spec.traction !== 'steam') { const id = spec.cc === 'NL' || /^ns_/.test(spec.id || '') ? 'horn_ns' : (spec.traction === 'diesel' ? 'horn_db_dmu' : 'horn_db_dmu'); if (this.S.has(id) && this.S.play(id, this.trainBus, 0.9)) return; } const h = spec.hornHz || [370, 466]; if (spec.traction === 'steam') this.tone([740, 880, 1110], 1.3, 'sine', 0.18, 4000); else if (high) this.tone([h[1]], 0.6); else { this.tone([h[0]], 0.5); setTimeout(() => this.tone([h[1]], 0.7), 520); } }
   doorBeep(n = 3) { for (let i = 0; i < n; i++) setTimeout(() => this.tone([1300], 0.16, 'sine', 0.1, 6000), i * 320); }
-  doorHiss() { if (!this.ctx) return; const c = this.ctx, t = c.currentTime, s = c.createBufferSource(); s.buffer = this.noise; const f = c.createBiquadFilter(); f.type = 'highpass'; f.frequency.value = 2000; const g = c.createGain(); g.gain.setValueAtTime(0.05, t); g.gain.exponentialRampToValueAtTime(0.001, t + 1.2); s.connect(f); f.connect(g); g.connect(this.trainBus); s.start(t); s.stop(t + 1.3); }
+  doorHiss() { if (!this.ctx) return; if (this.S?.has('doors_open') && this.S.play('doors_open', this.trainBus, 0.7)) return; const c = this.ctx, t = c.currentTime, s = c.createBufferSource(); s.buffer = this.noise; const f = c.createBiquadFilter(); f.type = 'highpass'; f.frequency.value = 2000; const g = c.createGain(); g.gain.setValueAtTime(0.05, t); g.gain.exponentialRampToValueAtTime(0.001, t + 1.2); s.connect(f); f.connect(g); g.connect(this.trainBus); s.start(t); s.stop(t + 1.3); }
+  doorClose() { if (this.S?.has('doors_close')) this.S.play('doors_close', this.trainBus, 0.6); }
+  mainSwitchOn() { if (this.S?.has('loco_startup')) this.S.play('loco_startup', this.trainBus, 0.6); }
   pantoUp() { this.click(0.15, 1); this.tone([50, 100], 1.5, 'sine', 0.05, 300); }
   warn() { this.tone([1000, 1200], 0.3, 'square', 0.08, 4000); }
   pzbBuzz() { this.tone([880], 0.25, 'square', 0.1, 3000); }
@@ -99,4 +125,5 @@ export class Audio {
     setTimeout(() => { try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(textDe); u.lang = 'de-DE'; const vo = speechSynthesis.getVoices().find(v => v.lang && v.lang.startsWith('de')); if (vo) u.voice = vo; u.rate = 0.95; u.volume = settings.volume.voice; speechSynthesis.speak(u); } catch (e) { } }, 1300);
   }
 }
+const S_ID = (id, S) => (S.has(id) ? id : S.has('crossing_de') ? 'crossing_de' : null);
 export const audio = new Audio();

@@ -1,6 +1,7 @@
 // Spoorinfrastructuur (puur): stationssporen, perrons, wisselzones, seinen, blokken, PZB-magneten.
 import { MAIN_LAT } from '../world/routeCore.js';
 import { smooth } from '../core/util.js';
+import { tracksPerSide } from './stationTracks.js';
 
 export const DIRS = [1, -1];
 const LAYOUTS = {
@@ -10,6 +11,12 @@ const LAYOUTS = {
   yard: { w: 0, tracks: (d) => [{ lat: d * MAIN_LAT, main: true, plat: -1 }, { lat: d * 7.25, plat: -1 }, { lat: d * 11.75, plat: -1 }], plats: () => [] }
 };
 
+// 9.0: sporenveld met n sporen per richting (echte grote stations, zie stationTracks.js). Zelfde maatvoering als 'hbf':
+// eilandperrons van 10 m met aan beide zijden een spoor, 4,50 m tussen sporen van naburige eilanden.
+function bigLayout(n) {
+  const isl = Math.ceil(n / 2), P = 17.8; const tr = []; for (let j = 0; j < n; j++) { const k = j >> 1, left = (j & 1) === 0; tr.push({ lat: left ? 3.9 + P * k - 1.65 : 3.9 + P * k + 10 + 1.65, main: j === 0, plat: k }); }
+  return { w: 10, tracks: (d) => tr.map(t => ({ ...t, lat: d * (t.main ? MAIN_LAT : t.lat) })), plats: () => Array.from({ length: isl }, (_, k) => ({ lat0: 3.9 + P * k, lat1: 3.9 + P * k + 10 })) };
+}
 export class Infra {
   constructor(route) {
     this.route = route; const L = route.L;
@@ -20,12 +27,12 @@ export class Infra {
     list.sort((a, b) => a.s - b.s);
     this.platforms = [];
     for (const st of list) {
-      const lay = LAYOUTS[st.layout]; st.tracks = []; st.platforms = [];
+      const nReal = st.layout === 'hbf' ? tracksPerSide(st.id) : 0; const lay = nReal ? bigLayout(nReal) : LAYOUTS[st.layout]; st.tracks = []; st.platforms = []; st.realTracks = nReal ? nReal * 2 : 0;
       for (const d of DIRS) {
         const plats = lay.plats(d).map((p, i) => { const lat0 = d > 0 ? p.lat0 : -p.lat1, lat1 = d > 0 ? p.lat1 : -p.lat0; const pl = { id: st.id + ':' + d + ':' + i, station: st, lat0, lat1, s0: st.s - st.platLen / 2, s1: st.s + st.platLen / 2, h: 0.76, tracks: [] }; this.platforms.push(pl); st.platforms.push(pl); return pl; });
         lay.tracks(d).forEach((t, i) => {
-          const no = st.trackNumbers ? String(st.trackNumbers[String(d)][i]) : (st.layout === 'yard' ? (d > 0 ? 'A' : 'B') + (i + 1) : String(d > 0 ? 2 * i + 1 : 2 * i + 2)); // zonder opgave: oneven sporen richting +1, even richting −1 (unieke ids per station)
-          const dl = Math.abs(t.lat - d * MAIN_LAT), trans = Math.max(160, dl * 13);
+          const no = st.trackNumbers && st.trackNumbers[String(d)]?.[i] != null && !st.realTracks ? String(st.trackNumbers[String(d)][i]) : (st.layout === 'yard' ? (d > 0 ? 'A' : 'B') + (i + 1) : String(d > 0 ? 2 * i + 1 : 2 * i + 2)); // zonder opgave: oneven sporen richting +1, even richting −1 (unieke ids per station)
+          const dl = Math.abs(t.lat - d * MAIN_LAT); let trans = Math.max(160, Math.min(dl * 13, 650)); { const room = Math.min(st.s - st.platLen / 2 - 30, L - (st.s + st.platLen / 2 + 30)) - 40; if (st.realTracks && room > 60) trans = Math.min(trans, room); } // 9.0: waaier van grote stations binnen de route houden (seinen nodig)
           const sB = st.s - d * (st.platLen / 2 + 30), sA = sB - d * trans, sC = st.s + d * (st.platLen / 2 + 30), sD = sC + d * trans;
           const pl = t.plat >= 0 ? plats[t.plat] : null;
           const tr = { id: st.id + ':' + no, no, station: st, dir: d, lat: t.lat, main: !!t.main, platform: pl, sA, sB, sC, sD, stopS: st.s + d * (st.platLen / 2 - 18), doorSide: pl ? Math.sign((pl.lat0 + pl.lat1) / 2 - t.lat) * d : 0 };
@@ -34,6 +41,7 @@ export class Infra {
         });
       }
       st.maxTrans = Math.max(...st.tracks.map(t => Math.abs(t.sB - t.sA)));
+      st.halfW = Math.max(...st.tracks.map(t => Math.abs(t.lat)), ...st.platforms.map(p => Math.max(Math.abs(p.lat0), Math.abs(p.lat1)))) + 6; // halve breedte van het sporenveld
     }
     this.stations = list; this.stationById = Object.fromEntries(list.map(s => [s.id, s]));
     this._buildSignals();

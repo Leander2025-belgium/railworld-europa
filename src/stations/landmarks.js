@@ -10,6 +10,7 @@ import * as THREE from 'three';
 import { Batch } from '../rendering/geo.js';
 import { mat, colorMat, emissiveMat } from '../rendering/materials.js';
 import { LANDMARKS7 } from './landmarks7.js';
+import { LANDMARKS90, ALIAS90 } from './landmarks90.js';
 
 export const PH = 0.76;
 export const LANDMARKS = {
@@ -18,7 +19,9 @@ export const LANDMARKS = {
   'oostende': { canopy: 'modern', terminus: true, reach: 70, lat: 80, build: buildOostende }
 };
 Object.assign(LANDMARKS, LANDMARKS7); // 7.0: twaalf extra stations
-export const landmarkFor = (st) => (st && st.id && LANDMARKS[String(st.id).split(':').pop()]) || null;
+Object.assign(LANDMARKS, LANDMARKS90); // 9.0: tweede reeks echte stations
+export const LANDMARK_ALIAS = ALIAS90;
+export const landmarkFor = (st) => { if (!st || !st.id) return null; const k = String(st.id).split(':').pop(); return LANDMARKS[k] || LANDMARKS[LANDMARK_ALIAS[k]] || null; };
 
 // kopzijde van een kopstation: +1 als de route hier eindigt, -1 als ze hier begint, 0 bij een doorgaand station
 // 8.0: eindpunt volgens de stationsvolgorde (routes hebben vaak een uitloopspoor van enkele km voorbij het kopstation)

@@ -113,7 +113,7 @@ export class World {
     if (al < W.terrain.corridorHalf(s, Math.sign(lat) || 1) + (grass ? 1.5 : 10)) return true;
     const R = W.route; if (al < 40 && (R.tunnelAt?.(s) || R.bridgeAt?.(s, 15))) return true; // geen bomen/huizen in tunnels of op bruggen
     if (R.tunnelAt?.(s - 40) && R.tunnelAt?.(s + 40) && al < 120) return true;
-    for (const st of W.infra.stations) { const d = Math.abs(s - st.s); if (d < st.platLen / 2 + st.maxTrans + 60 && al < (st.layout === 'hbf' ? 110 : st.passenger ? 70 : 30) && (!grass || al < 45)) return true; }
+    for (const st of W.infra.stations) { const d = Math.abs(s - st.s); if (d < st.platLen / 2 + st.maxTrans + 60 && al < (st.layout === 'hbf' ? Math.max(110, (st.halfW || 0) + 60) : st.passenger ? 70 : 30) && (!grass || al < 45)) return true; }
     const rv = W.terrain.river(wx, wz); if (rv && rv.d < rv.rv.width / 2 + 18) return true;
     for (const o of W.overpasses) if (Math.abs(o.s - s) < 14) return true;
     for (const c of W.route.levelCrossings) if (Math.abs(c.s - s) < 14) return true;
@@ -130,9 +130,9 @@ export class World {
   osmBlocked(P, c, cls) { // echte gebouwen niet op het spoor/perron of in stationszones waar het station zelf gebouwd wordt
     const W = this.W, R = W.route; if (c.d > 650) return true;
     if (this.coversTrack(P, c)) return true;
-    for (const st of W.infra.stations) { const lm = landmarkFor(st); if (lm && Math.abs(c.s - st.s) < st.platLen / 2 + lm.reach && Math.abs(c.lat) < lm.lat) return true; } // eigen herbouwd megastation (6.0) // voetafdruk die het spoor zelf omsluit (bv. hal Paris-Nord): nooit als massief blok over de trein (v4-fout)
+    for (const st of W.infra.stations) { const lm = landmarkFor(st); if (lm && Math.abs(c.s - st.s) < st.platLen / 2 + lm.reach && Math.abs(c.lat) < Math.max(lm.lat, (st.halfW || 0) + 30)) return true; } // eigen herbouwd megastation (6.0) // voetafdruk die het spoor zelf omsluit (bv. hal Paris-Nord): nooit als massief blok over de trein (v4-fout)
     if (cls === 'train_station') { for (const p of P) { const n = R.nearest(p[0], p[1], 8); if (n && Math.abs(n.lat) < W.terrain.corridorHalf(n.s, Math.sign(n.lat) || 1) + 2) return true; } return false; } // echt stationsgebouw (OSM-voetafdruk)
-    for (const st of W.infra.stations) if (Math.abs(c.s - st.s) < st.platLen / 2 + 30 && Math.abs(c.lat) < (st.layout === 'hbf' ? 75 : st.passenger ? 40 : 22)) return true;
+    for (const st of W.infra.stations) if (Math.abs(c.s - st.s) < st.platLen / 2 + 30 && Math.abs(c.lat) < (st.layout === 'hbf' ? Math.max(75, (st.halfW || 0) + 20) : st.passenger ? 40 : 22)) return true;
     for (const p of P) { const n = R.nearest(p[0], p[1], 8); if (n && Math.abs(n.lat) < W.terrain.corridorHalf(n.s, Math.sign(n.lat) || 1) + 4) return true; }
     if (Math.abs(c.lat) < 40 && (R.tunnelAt?.(c.s) || R.bridgeAt?.(c.s, 15))) return true;
     return false;

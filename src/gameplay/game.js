@@ -187,7 +187,7 @@ export class Game {
   onTraffic(type, d) {
     if (type === 'platformChange') { this.platformChanges.set(d.st.id + '|' + d.train.id, d.to.id); if (this.nearStation(d.st)) this.announceStation(d.st, `Achtung an Gleis ${d.from.no}: Der ${d.train.run.line || d.train.run.id} nach ${d.train.run.dest} fährt heute von Gleis ${d.to.no}.`, t('ann.platformChange', { train: d.train.id, track: d.to.no })); }
     if (type === 'doorsOpen') { const v = this.views.get(d.id); const sv = this.stationAt(d); if (v && sv && d.state === 'dwell') { const n = Math.round(Math.min(30, (d.passengers || 20) * 0.25 * Math.random() + 2)); this.crowds.spawnAlighting(sv, v, d, n); } if (d === this.playerTrain || (this.passengerTrain && d === this.passengerTrain)) audio.doorHiss(); }
-    if (type === 'doorsClosed' && (d === this.playerTrain || d === this.passengerTrain)) audio.doorBeep(1);
+    if (type === 'doorsClosed' && (d === this.playerTrain || d === this.passengerTrain)) { audio.doorBeep(1); audio.doorClose(); }
     if (type === 'arrive' && d.train === this.passengerTrain) this.onPassengerArrive && this.onPassengerArrive(d);
     if (type === 'spawn' || type === 'despawn') bus.emit('traffic:' + type, d);
     bus.emit('traffic', { type, d });
@@ -316,6 +316,8 @@ export class Game {
     // ruimtelijke AI-treinen
     const camW = this.cameraWorld(); let n = 0; const fwd = new THREE.Vector3(); this.camera.getWorldDirection(fwd); audio.listener(null, fwd, this.camera.up);
     for (const [id, v] of this.views) { if (v.sim === ft) continue; if (n++ > 5) break; const c = v.cars[Math.floor(v.cars.length / 2)].g.position; const rel = c.clone().sub(this.camera.position); const vel = new THREE.Vector3(1, 0, 0).applyQuaternion(v.cars[0].g.quaternion).multiplyScalar(v.sim.phys.v * v.sim.dir * (v.cars[0].g.quaternion ? 1 : 1)); const radial = -vel.dot(rel.clone().normalize()) * Math.sign(v.sim.dir); audio.updateAI(id, rel, v.sim.phys.v, radial, v.sim.run.freight ? 'freight' : 'pax'); }
+    // 9.0: overwegsignalen in de buurt (echte opnames, ruimtelijk)
+    if (audio.S) { const cp = this.camera.position, wp = new THREE.Vector3(); for (const ch of this.world.chunks.values()) if (ch.ready && ch.dyn) for (const c of ch.dyn.crossings) { c.g.getWorldPosition(wp); const rel = wp.sub(cp); if (rel.lengthSq() < 700 * 700) audio.crossing(c, rel); } audio.pruneCrossings(); }
     this.lastDt = dt;
   }
   // ---------------- camera ----------------

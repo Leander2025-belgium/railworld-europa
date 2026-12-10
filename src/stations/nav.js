@@ -5,7 +5,10 @@ import { Player } from '../passengers/player.js';
 const DIRS = [[1, 0], [-1, 0], [0, 1], [0, -1], [0.7071, 0.7071], [-0.7071, 0.7071], [0.7071, -0.7071], [-0.7071, -0.7071]];
 // Breedte-eerst over een raster van `step` m; elke stap is een echte Player.tryMove (geen teleport, geen val > 0,65 m).
 // goal(n) → true stopt vroeg; resultaat bevat de bezochte cellen met ouderverwijzing (voor het pad).
-export function reach(sv, start, { step = 0.5, max = 400000, goal = null } = {}) {
+// 9.0: zoekbudget schaalt met de oppervlakte van het station (grote kopstations met 20-30 sporen zijn 3x breder dan vroeger)
+export function navBudget(sv, step, base) { const e = sv.extent || { minZ: -40, maxZ: 40 }; const L = (sv.st?.platLen || 300) + 260, W = (e.maxZ - e.minZ) + 120; return Math.max(base, Math.round(L * W / (step * step) * 2.2)); }
+export function reach(sv, start, { step = 0.5, max = null, goal = null } = {}) {
+  max = max ?? navBudget(sv, step, 400000);
   const P = new Player(); P.enterStation(sv, start.x, start.y, start.z); const fy = P.floorAt(start.x, start.z, start.y + 0.3);
   if (fy == null) return { seen: new Map(), startOk: false, hit: null };
   const key = (x, y, z) => Math.round(x / step) + ',' + Math.round(z / step) + ',' + Math.round(y * 2);
@@ -18,12 +21,14 @@ export function reach(sv, start, { step = 0.5, max = 400000, goal = null } = {})
 }
 export function canReach(R, pt, tol = 0.8) { for (const n of R.seen.values()) if (Math.abs(n.x - pt.x) < tol && Math.abs(n.z - pt.z) < tol && Math.abs(n.y - pt.y) < 0.6) return true; return false; }
 // pad van start naar een perron (z-band van het perron, op perronhoogte); vereenvoudigd tot knikpunten
-export function pathToPlatform(sv, from, pl, { step = 1.0, max = 60000 } = {}) {
+export function pathToPlatform(sv, from, pl, { step = 1.0, max = null } = {}) {
+  max = max ?? navBudget(sv, step, 60000);
   const zc = (pl.lat0 + pl.lat1) / 2, hw = Math.max(0.6, Math.abs(pl.lat1 - pl.lat0) / 2 - 0.6), PH = 0.76;
   return pathTo(sv, from, n => Math.abs(n.z - zc) < hw && Math.abs(n.y - PH) < 0.08, { step, max }); // 8.1: echt op het perron (niet bovenaan de trap)
 }
 // algemeen pad naar het eerste punt dat aan goal(n) voldoet (bv. het stationsplein om te vertrekken of over te stappen)
-export function pathTo(sv, from, goal, { step = 1.0, max = 60000 } = {}) {
+export function pathTo(sv, from, goal, { step = 1.0, max = null } = {}) {
+  max = max ?? navBudget(sv, step, 60000);
   const R = reach(sv, from, { step, max, goal });
   if (!R.hit) return null;
   const pts = []; for (let n = R.hit; n; n = n.par) pts.push({ x: n.x, y: n.y, z: n.z }); pts.reverse();

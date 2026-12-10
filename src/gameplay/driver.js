@@ -34,7 +34,7 @@ export function installDriver(game) {
   const act = {
     master: (dv) => { D.master = clamp(D.master + dv, -1, 1); }, traction: (dv) => { D.traction = clamp(D.traction + dv, 0, 1); }, brake: (dv) => { D.brake = clamp(D.brake + dv, 0, 1); }, edbrake: (dv) => { D.ed = clamp(D.ed + dv, 0, 1); },
     reverser: () => { if (Math.abs(sim.phys.v) > 0.2) return say('msg.reverserMoving', null, 'bad'); D.reverser = D.reverser === 1 ? 0 : D.reverser === 0 ? -1 : 1; say('msg.reverser', { v: D.reverser > 0 ? 'V' : D.reverser < 0 ? 'R' : '0' }); },
-    mainSwitch: () => { if (spec.traction === 'electric' && !D.panto && !D.mainSwitch) return say('msg.pantoFirst', null, 'bad'); D.mainSwitch = !D.mainSwitch; audio.click(0.2, 1); say(D.mainSwitch ? 'msg.mainOn' : 'msg.mainOff'); },
+    mainSwitch: () => { if (spec.traction === 'electric' && !D.panto && !D.mainSwitch) return say('msg.pantoFirst', null, 'bad'); D.mainSwitch = !D.mainSwitch; audio.click(0.2, 1); if (D.mainSwitch && spec.traction === 'electric') audio.mainSwitchOn(); say(D.mainSwitch ? 'msg.mainOn' : 'msg.mainOff'); },
     panto: () => { if (spec.traction !== 'electric') return; D.panto = !D.panto; if (!D.panto) D.mainSwitch = false; sim.pantoUp = D.panto; audio.pantoUp(); say(D.panto ? 'msg.pantoUp' : 'msg.pantoDown'); },
     lights: () => { D.lights = (D.lights + 1) % 3; }, wipers: () => { D.wipers = (D.wipers + 1) % 3; },
     horn: () => audio.horn({ ...spec, hornHz: spec.horn || [370, 466] }),

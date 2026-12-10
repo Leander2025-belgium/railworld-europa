@@ -1,0 +1,46 @@
+// 9.0 kwaliteitsfase: echte dienstregeling (GTFS), echte sporenaantallen grote stations, herbouwde stations, geluidsbank.
+import test from 'node:test'; import assert from 'node:assert/strict'; import fs from 'node:fs';
+import { buildWorld } from './simHarness.mjs';
+import { generateTimetable, profilePos } from '../src/traffic/timetable.js';
+import { STATION_TRACKS } from '../src/railway/stationTracks.js';
+import { LANDMARKS, LANDMARK_ALIAS, landmarkFor } from '../src/stations/landmarks.js';
+const rd = p => JSON.parse(fs.readFileSync(new URL('../' + p, import.meta.url)));
+
+test('9.0 GTFS: Nederlandse routes hebben echte ritten met bron en echte tijden', () => {
+  const nl = ['amsterdam-arnhem', 'rotterdam-amsterdam', 'utrecht-zwolle', 'zwolle-groningen'];
+  for (const id of nl) { const tt = rd(`data/timetables/${id}.json`); assert.ok(tt.source && /OVapi/.test(tt.source.name), id + ': bronvermelding');
+    const real = tt.lines.filter(l => l.source === 'gtfs-ovapi'); assert.ok(real.length >= 5, id + ': lijnen ' + real.length);
+    const trips = real.flatMap(l => l.dirs.flatMap(d => d.trips)); assert.ok(trips.length >= 100, id + ': ritten ' + trips.length);
+    for (const t of trips) { assert.ok(t.num > 0); for (let k = 1; k < t.t.length; k++) assert.ok((t.t[k][0] ?? t.t[k][1]) >= (t.t[k - 1][1] ?? t.t[k - 1][0]), id + ' ' + t.num + ': tijden oplopend'); } }
+});
+test('9.0 GTFS: gegenereerde ritten houden de echte aankomst- en vertrektijden aan (fysica-profiel per traject uitgerekt)', () => {
+  const w = buildWorld('amsterdam-arnhem'); const tt = rd('data/timetables/amsterdam-arnhem.json');
+  const runs = generateTimetable(w.ctx, tt, w.catalog, { seed: 7 }); const real = runs.filter(r => r.real); assert.ok(real.length > 100, 'echte ritten ' + real.length);
+  const src = new Map(); for (const l of tt.lines) for (const d of l.dirs) for (const t of d.trips || []) src.set(l.product + ' ' + t.num + '@' + t.t[0][1], t);
+  let checked = 0;
+  for (const r of real.slice(0, 200)) { const t = src.get(r.id + '@' + r.stops[0].dep); if (!t) continue; checked++;
+    for (let k = 1; k < r.stops.length; k++) { assert.equal(r.stops[k].arr, t.t[k][0] ?? t.t[k][1], r.id + ' aankomst');
+      const p = profilePos(r, r.stops[k].arr - 0.5); assert.ok(p && Math.abs(p.s - r.stops[k].s) < 60, `${r.id}: op ${r.stops[k].name} bij aankomst (afwijking ${p && Math.round(p.s - r.stops[k].s)} m)`); } }
+  assert.ok(checked > 50, 'gecontroleerde ritten ' + checked);
+});
+test('9.0 sporenplan: grote stations krijgen het echte aantal perronsporen', () => {
+  const w = buildWorld('milano-bologna'); const mc = w.infra.stationById['milano-centrale']; assert.equal(mc.tracks.length, STATION_TRACKS['milano-centrale']);
+  const nums = new Set(mc.tracks.map(t => t.no)); assert.equal(nums.size, mc.tracks.length, 'unieke spoornummers');
+  for (const t of mc.tracks) { assert.ok(t.sA >= 0 && t.sD <= w.route.L || t.sD >= 0, 'waaier binnen de route'); if (t.platform) assert.ok(Math.abs(Math.abs(t.lat) - Math.abs(t.platform.lat0 + t.platform.lat1) / 2) < 7, 'spoor naast zijn perron'); }
+  const pn = buildWorld('paris-lille').infra.stationById['paris-nord']; assert.equal(pn.tracks.length, 30);
+});
+test('9.0 stations: ≥ 100 individueel herbouwde echte stations, allemaal op het netwerk, geen dubbele tellingen', () => {
+  const ids = new Set(); for (const f of fs.readdirSync(new URL('../data/routes/', import.meta.url))) { if (!f.endsWith('.json') || ['index.json', 'connections.json', 'journeys.json'].includes(f)) continue; const r = rd('data/routes/' + f); for (const s of r.stations || []) ids.add(String(s.id).split(':').pop()); }
+  const keys = Object.keys(LANDMARKS); assert.ok(keys.length >= 100, 'stations ' + keys.length);
+  for (const k of keys) assert.ok(ids.has(k) || Object.entries(LANDMARK_ALIAS).some(([a, b]) => b === k && ids.has(a)), k + ' ligt niet op het netwerk');
+  for (const a of Object.keys(LANDMARK_ALIAS)) assert.ok(!LANDMARKS[a], a + ' is alias en mag niet apart geteld worden');
+  assert.equal(landmarkFor({ id: 'koln-hbf' }), LANDMARKS['koln-hauptbahnhof'], 'alias wijst naar hetzelfde gebouw');
+  // geen twee stations met exact dezelfde bouwbeschrijving (geen kopieën)
+  const sig = new Map(); for (const k of keys) { const s = LANDMARKS[k].build.toString() === LANDMARKS[keys[0]].build.toString() && LANDMARKS[k].real ? LANDMARKS[k].real : null; if (s) { assert.ok(!sig.has(s), `${k} en ${sig.get(s)} hebben dezelfde beschrijving`); sig.set(s, k); } }
+});
+test('9.0 geluid: manifest met vrije licenties en bronvermelding voor elk fragment', { skip: !(fs.existsSync(new URL('../assets/audio/manifest.json', import.meta.url)) && rd('assets/audio/manifest.json').sounds.length) && 'nog geen geluidsfragmenten' }, () => {
+  const m = rd('assets/audio/manifest.json'); assert.ok(m.sounds.length >= 8, 'geluiden ' + m.sounds.length);
+  for (const s of m.sounds) { assert.ok(/^(CC0|Public domain|CC BY(-SA)? [34]\.0)$/.test(s.license), s.id + ': licentie ' + s.license); assert.ok(/^https:\/\/commons\.wikimedia\.org\//.test(s.source), s.id + ': bron'); assert.ok(s.author, s.id + ': auteur');
+    assert.ok(fs.existsSync(new URL('../assets/audio/' + s.file, import.meta.url)), s.id + ': bestand'); }
+  const cr = fs.readFileSync(new URL('../assets/audio/CREDITS.md', import.meta.url), 'utf8'); for (const s of m.sounds) assert.ok(cr.includes('`' + s.id + '`'), s.id + ' in CREDITS.md');
+});

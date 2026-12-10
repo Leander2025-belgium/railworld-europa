@@ -8,7 +8,7 @@ import { PH, extent, gridGeo, finish, terminusSide } from './landmarks.js';
 
 // ---------- bouwstenen ----------
 // tongewelfhallen over alle sporen (n naast elkaar), vakwerkspanten, glazen lichtstraat, optionele kopschermen
-function halls(B, st, o) {
+export function halls(B, st, o) {
   const { z0, z1 } = extent(st), Wd = z1 - z0 + 12, n = o.n ?? Math.max(1, Math.min(5, Math.round(Wd / (o.span ?? 40)))), w = Wd / n;
   const iron = colorMat(o.iron ?? 0x3d4a45, 0.55, 0.5), roofM = colorMat(o.roof ?? 0x5b6266, 0.6, 0.35), glass = mat('glass');
   const spring = PH + (o.spring ?? 9), rise = Math.min(o.riseMax ?? 22, w * (o.rise ?? 0.4)), NS = 14, [xa, xb] = o.x;
@@ -23,7 +23,7 @@ function halls(B, st, o) {
       B.add(glass, gridGeo([fan.map(f => f[0]), fan.map(f => f[1])])); B.beam(iron, [x, spring - 1.5, zm - w / 2], [x, spring - 1.5, zm + w / 2], 0.4); } }
 }
 // luifels per perron: flat | butterfly (V) | wave | arch | umbrella
-function canopies(B, st, o) {
+export function canopies(B, st, o) {
   const L = (o.len ?? 0.7) * st.platLen, roofM = colorMat(o.color ?? 0x6b7480, 0.5, 0.35), col = colorMat(o.colColor ?? o.color ?? 0x7b828a, 0.5, 0.6), glass = mat('glass'), y = PH + (o.h ?? 4.4), xo = o.x ?? 0;
   for (const pl of st.platforms) { const zc = (pl.lat0 + pl.lat1) / 2, w = Math.abs(pl.lat1 - pl.lat0) - 0.5;
     if (o.type === 'butterfly') { for (const sg of [-1, 1]) B.box(roofM, xo, y + 0.35, zc + sg * w / 4, L, 0.18, w / 2 + 0.2, 0, sg * 0.14); B.box(colorMat(0x30343a, 0.5, 0.5), xo, y, zc, L, 0.3, 0.4); }
@@ -37,10 +37,10 @@ function canopies(B, st, o) {
     for (let x = xo - L / 2 + 10; x < xo + L / 2; x += 20) B.box(emissiveMat(0xfff4dc, 1.4), x, y - 0.2, zc, 4, 0.05, 0.25); }
 }
 // mansardedak (afgeknotte piramide)
-function mansard(x, y, z, dx, dz, h, top = 0.62) { const g = new THREE.CylinderGeometry(top, 1, 1, 4, 1); g.rotateY(Math.PI / 4); g.scale(dx / 1.414, h, dz / 1.414); g.translate(x, y + h / 2, z); return g; }
-function pitched(x, y, z, dx, dz, h) { const s = new THREE.Shape(); s.moveTo(-dx / 2, 0); s.lineTo(0, h); s.lineTo(dx / 2, 0); s.lineTo(-dx / 2, 0); const g = new THREE.ExtrudeGeometry(s, { depth: dz, bevelEnabled: false }); g.translate(0, 0, -dz / 2); g.translate(x, y, z); return g; }
+export function mansard(x, y, z, dx, dz, h, top = 0.62) { const g = new THREE.CylinderGeometry(top, 1, 1, 4, 1); g.rotateY(Math.PI / 4); g.scale(dx / 1.414, h, dz / 1.414); g.translate(x, y + h / 2, z); return g; }
+export function pitched(x, y, z, dx, dz, h) { const s = new THREE.Shape(); s.moveTo(-dx / 2, 0); s.lineTo(0, h); s.lineTo(dx / 2, 0); s.lineTo(-dx / 2, 0); const g = new THREE.ExtrudeGeometry(s, { depth: dz, bevelEnabled: false }); g.translate(0, 0, -dz / 2); g.translate(x, y, z); return g; }
 // stationsgebouw: langs het spoor (doorgaand station) of dwars achter de stootjukken (kopstation)
-function building(B, sv, o) {
+export function building(B, sv, o) {
   const st = sv.st, R = sv.W.route, { z0, z1 } = extent(st), gy = -0.7, side = o.terminus ? (terminusSide(st, R) || 0) : 0;
   const wall = o.brick ? mat('brick') : colorMat(o.wall ?? 0xd9cdb2, 0.85), trim = colorMat(o.trim ?? 0xefe8d8, 0.7), roofM = colorMat(o.roofC ?? 0x48525c, 0.55, 0.15), dark = mat('glassDark'), accent = colorMat(o.accent ?? 0x6f9c8a, 0.5, 0.5);
   const len = o.len ?? 120, dep = o.dep ?? 22, H = o.h ?? 14;
@@ -70,15 +70,15 @@ function building(B, sv, o) {
   return { side, cx, cz };
 }
 // over de sporen hellend puntdak (Rotterdam-type) + doorlopende glazen perronkap
-function pointedRoof(B, st, sv, o) { const { z0, z1 } = extent(st), s = sv.side || 1, zf = s > 0 ? z1 + 6 : z0 - 6, steel = colorMat(o.color ?? 0x9aa1a6, 0.45, 0.7), wood = colorMat(0x8a6a4a, 0.8);
+export function pointedRoof(B, st, sv, o) { const { z0, z1 } = extent(st), s = sv.side || 1, zf = s > 0 ? z1 + 6 : z0 - 6, steel = colorMat(o.color ?? 0x9aa1a6, 0.45, 0.7), wood = colorMat(0x8a6a4a, 0.8);
   const tip = [0, PH + (o.h ?? 30), zf + s * 28], back = zf - s * 14, hw = o.hw ?? 40; const pts = [[-hw, PH + 10, back], [hw, PH + 10, back], tip];
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pts.flat(), 3)); g.setIndex([0, 1, 2, 2, 1, 0]); g.computeVertexNormals(); B.add(steel, g);
   const g2 = g.clone(); g2.translate(0, -0.5, 0); B.add(wood, g2); for (const sg of [-1, 1]) B.beam(steel, [sg * hw * 0.6, PH - 0.5, zf + s * 6], [sg * hw * 0.6, PH + 14, zf + s * 6], 0.6);
   B.box(mat('glass'), 0, PH + 6, zf + s * 4, hw * 1.6, 12, 0.2); }
 
 // ---------- stations ----------
-function std(sv, name, f) { const B = new Batch(); f(B, sv.st, sv); return finish(B, sv, 'landmark:' + name); }
-const hallX = (st, sv, k) => { const side = terminusSide(st, sv.W.route), L = st.platLen * k; return side ? [side > 0 ? st.platLen / 2 - L : -st.platLen / 2, side > 0 ? st.platLen / 2 : -st.platLen / 2 + L] : [-L / 2, L / 2]; };
+export function std(sv, name, f) { const B = new Batch(); f(B, sv.st, sv); return finish(B, sv, 'landmark:' + name); }
+export const hallX = (st, sv, k) => { const side = terminusSide(st, sv.W.route), L = st.platLen * k; return side ? [side > 0 ? st.platLen / 2 - L : -st.platLen / 2, side > 0 ? st.platLen / 2 : -st.platLen / 2 + L] : [-L / 2, L / 2]; };
 export const LANDMARKS7 = {
   // Antwerpen-Centraal: ijzeren/glazen overkapping (één brede boog) + stenen stationsgebouw met hoge koepel
   'antwerpen-centraal': { canopy: 'hall', terminus: true, noBuilding: true, reach: 120, lat: 100, build: (sv) => std(sv, 'antwerpen-centraal', (B, st) => {

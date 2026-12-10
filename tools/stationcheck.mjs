@@ -21,9 +21,9 @@ export function buildStation(routeId, stId) {
 export function stationIds(routeId) { const { infra } = routeCtx(routeId); return infra.stations.filter(s => s.passenger !== false && s.platforms && s.platforms.length && s.layout !== false).map(s => s.id); }
 // rasterbereikbaarheid vanaf een startknoop; stappen van 0,35 m in 8 richtingen via Player.tryMove (inclusief trappen/hellingen)
 export { reach, canReach } from '../src/stations/nav.js'; // 8.1: gedeeld met de navigatie in het spel
-import { reach, canReach, pathToPlatform } from '../src/stations/nav.js';
+import { reach, canReach, pathToPlatform, navBudget } from '../src/stations/nav.js';
 // 8.1: loop het navigatiepad écht af met Player.update (1/30 s), zoals in het spel; geeft per perron ok/vast
-export function walkPlatforms(sv, start) { const out = []; for (const pl of sv.st.platforms) { const path = pathToPlatform(sv, start, pl, { max: 120000 }); if (!path) { out.push({ id: pl.id, ok: false, why: 'geen pad' }); continue; }
+export function walkPlatforms(sv, start) { const out = []; for (const pl of sv.st.platforms) { const path = pathToPlatform(sv, start, pl, { max: navBudget(sv, 1.0, 120000) }); if (!path) { out.push({ id: pl.id, ok: false, why: 'geen pad' }); continue; }
   const P = new Player(); P.enterStation(sv, start.x, start.y, start.z); let ok = true, mj = 0; for (const w of path.slice(1)) { let t = 0; while (Math.hypot(w.x - P.p.x, w.z - P.p.z) > 0.35 && t < 120) { P.yaw = Math.atan2(w.z - P.p.z, w.x - P.p.x); const q = { ...P.p }; P.update(1 / 30, { fw: 1, st: 0 }, null); mj = Math.max(mj, Math.hypot(P.p.x - q.x, P.p.z - q.z)); t += 1 / 30; } if (t >= 120 || Math.abs(P.p.y - w.y) > 0.8) { ok = false; break; } }
   out.push({ id: pl.id, ok, maxStep: +mj.toFixed(3) }); } return out; }
 // doelen: elk perron (midden en bij de trap), onderdoorgang, plein/ingang

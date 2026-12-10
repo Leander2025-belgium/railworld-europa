@@ -99,7 +99,7 @@ function buildLevelCrossing(W, ch, lc, base, B, group) {
   }
   const cars = []; const rnd = mulberry(Math.floor(s));
   for (const lane of [1, -1]) for (let i = 0; i < 3; i++) { const m = carMesh(rnd); m.rotation.y = lane > 0 ? 0 : Math.PI; g.add(m); cars.push({ m, lane, z: -lane * (25 + i * 120 + rnd() * 90), v: m.userData.vmax, vmax: m.userData.vmax, len: m.userData.len }); }
-  return { s, g, arms, lights, cars, k: 0 };
+  return { s, g, arms, lights, cars, k: 0, cc: (R.countryAt && R.countryAt(s)) || 'DE', id: 'lc' + Math.round(s) };
 }
 const CARCOL = [0x1d1d1d, 0xe8e8e8, 0x8a1a1a, 0x24467a, 0x6b6e72, 0x2d6a3e, 0xd9b23a, 0x9aa4ad];
 // 7.1: meerdere voertuigtypes (hatchback, sedan, stationwagen, bestelwagen, vrachtwagen, bus) met koplampen en achterlichten - geen merken
@@ -136,7 +136,7 @@ export function updateCrossing(c, trains, dt, R, t) {
   for (const tr of trains) { const d = tr.dir * (c.s - tr.sFront); if (d > -(tr.len + 20) && d < Math.max(700, Math.abs(tr.phys.v) * 32)) want = true; }
   c.k = clamp(c.k + (want ? 0.33 : -0.28) * dt, 0, 1);
   for (const a of c.arms) a.pv.rotation.z = -a.sd * Math.PI / 2 * (1 - clamp((c.k - 0.15) / 0.85, 0, 1));
-  const on = want || c.k > 0.02; c.lights.forEach((m, i) => m.emissiveIntensity = on && ((Math.floor(t * 1.6) + i) % 2) ? 4 : 0);
+  const on = want || c.k > 0.02; c.ring = want && c.k < 0.985; /* 9.0: bel/waarschuwingssignaal tijdens het sluiten (audio) */ c.lights.forEach((m, i) => m.emissiveIntensity = on && ((Math.floor(t * 1.6) + i) % 2) ? 4 : 0);
   for (const car of c.cars) {
     const vmax = car.vmax || 13, half = (car.len || 4.3) / 2, pz = car.lane * car.z;
     const dsl = -13 - pz - half; let tv = vmax; if (on && dsl > -1) tv = dsl > 0 ? Math.min(vmax, Math.sqrt(2 * 3 * Math.max(0, dsl - 1))) : 0;

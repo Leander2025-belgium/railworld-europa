@@ -1,0 +1,100 @@
+[
+ {
+  "route": "amsterdam-arnhem",
+  "station": "utrecht-centraal",
+  "profile": "medium",
+  "hour": 11,
+  "landmark": {
+   "s": 41550,
+   "landmark": "landmark:utrecht-centraal",
+   "view": true,
+   "tracks": 8,
+   "platforms": 4
+  },
+  "errors": [],
+  "pass": true
+ },
+ {
+  "route": "berlin-hannover",
+  "station": "berlin-hauptbahnhof",
+  "profile": "medium",
+  "hour": 11,
+  "landmark": {
+   "s": 2388,
+   "landmark": "landmark:berlin-hauptbahnhof",
+   "view": true,
+   "tracks": 8,
+   "platforms": 4
+  },
+  "errors": [],
+  "pass": true
+ },
+ {
+  "route": "brno-wien",
+  "station": "wien-hauptbahnhof",
+  "profile": "medium",
+  "hour": 11,
+  "landmark": {
+   "s": 165308,
+   "landmark": "landmark:wien-hauptbahnhof",
+   "view": true,
+   "tracks": 8,
+   "platforms": 4
+  },
+  "errors": [
+   "console: Failed to load resource: the server responded with a status of 404 (Not Found)"
+  ],
+  "pass": false
+ },
+ {
+  "route": "milano-bologna",
+  "station": "milano-centrale",
+  "profile": "medium",
+  "hour": 11,
+  "landmark": {
+   "s": 400,
+   "landmark": "landmark:milano-centrale",
+   "view": true,
+   "tracks": 8,
+   "platforms": 4
+  },
+  "errors": [
+   "console: Failed to load resource: the server responded with a status of 404 (Not Found)"
+  ],
+  "pass": false
+ },
+ {
+  "route": "praha-ceska-trebova",
+  "station": "praha-hlavni-nadrazi",
+  "profile": "medium",
+  "hour": 11,
+  "landmark": {
+   "s": 2146,
+   "landmark": "landmark:praha-hlavni-nadrazi",
+   "view": true,
+   "tracks": 8,
+   "platforms": 4
+  },
+  "errors": [
+   "console: Failed to load resource: the server responded with a status of 404 (Not Found)"
+  ],
+  "pass": false
+ },
+ {
+  "route": "kobenhavn-odense",
+  "station": "k-benhavn-h",
+  "profile": "medium",
+  "hour": 11,
+  "landmark": {
+   "s": 2290,
+   "landmark": "landmark:k-benhavn-h",
+   "view": true,
+   "tracks": 8,
+   "platforms": 4
+  },
+  "errors": [
+   "console: Failed to load resource: the server responded with a status of 404 (Not Found)"
+  ],
+  "pass": false
+ }
+]

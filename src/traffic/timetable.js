@@ -58,6 +58,9 @@ export function generateTimetable(ctx, ttJson, catalog, opts = {}) {
       const key = line.id + dir;
       if (!cache.has(key)) cache.set(key, simulateRun(ctx, slow, dir, sList, { dwell: line.dwell }));
       const prof = cache.get(key);
+      // 9.0: echte dienstregeling (GTFS) – expliciete ritten met echte tijden per halte; de fysica-rit wordt per traject
+      // in de tijd uitgerekt/ingekort zodat de AI-trein op de echte tijden aankomt en vertrekt.
+      if (dl.trips) { for (const tr of dl.trips) runs.push(realRun(line, dl, tr, stops, prof, types, rng, startEdge, contEnd, edgeStart, edgeEnd)); continue; }
       let tDep = parseTime(dl.first); const last = parseTime(dl.last); let n = 0;
       while (tDep <= last + 1) {
         const type = types[(n + rng.int(0, 9)) % types.length];
@@ -84,6 +87,20 @@ export function generateTimetable(ctx, ttJson, catalog, opts = {}) {
   }
   runs.sort((a, b) => a.spawnTime - b.spawnTime);
   return runs;
+}
+// rit uit een echte dienstregeling: tr = { num, origin, dest, t: [[arr|null, dep|null], ...] } (seconden na middernacht, per halte van dl.stops)
+export function realRun(line, dl, tr, stops, prof, types, rng, startEdge, contEnd, edgeStart, edgeEnd) {
+  const type = types[(tr.num + rng.int(0, 9)) % types.length], o = startEdge ? 1 : 0, P = prof.arr, dw = line.dwell ?? 60, nS = stops.length;
+  const R = tr.t.map(([a, d], k) => [a ?? d, d ?? a]); // [aankomst, vertrek] echt
+  // ankerpunten (fysicatijd -> echte tijd): per halte aankomst en vertrek
+  const anc = []; for (let k = 0; k < nS; k++) { const pa = P[k + o], pd = k === nS - 1 ? pa : pa + (k === 0 ? 0 : dw); if (k > 0) anc.push([pa, R[k][0]]); anc.push([pd, R[k][1]]); }
+  if (startEdge) anc.unshift([0, R[0][1] - P[1]]);
+  const warp = (tt) => { if (tt <= anc[0][0]) return anc[0][1] + (tt - anc[0][0]); for (let i = 1; i < anc.length; i++) if (tt <= anc[i][0]) { const a = anc[i - 1], b = anc[i]; return a[1] + (b[1] - a[1]) * (tt - a[0]) / Math.max(1e-6, b[0] - a[0]); } const z = anc[anc.length - 1]; return z[1] + (tt - z[0]); };
+  const st = stops.map((x, k) => ({ station: x.st.id, name: x.st.name, arr: k === 0 ? null : R[k][0], dep: k === nS - 1 && !contEnd ? null : R[k][1], track: x.tr.no, trackId: x.tr.id, s: x.s }));
+  const base = R[0][1];
+  return { id: line.product + ' ' + tr.num, num: tr.num, product: line.product, line: line.label, lineId: line.id, typeId: type.id, baseTypeId: type.baseId || type.id, dir: dl.dir,
+    origin: tr.origin || dl.origin, dest: tr.dest || dl.dest, stops: st, startEdge, endEdge: contEnd, freight: !!line.freight, loopPref: !!line.loop, real: true,
+    spawnTime: startEdge ? warp(0) - 5 : base - (line.freight ? 120 : 300), edgeStart, edgeEnd, profile: prof.prof.map(([tt, s]) => [warp(tt), s]), cancelled: false };
 }
 // positie volgens dienstregelingprofiel op tijd T
 export function profilePos(run, T) { const p = run.profile; if (T <= p[0][0]) return { s: p[0][1], v: 0 }; for (let i = 1; i < p.length; i++) if (p[i][0] >= T) { const a = p[i - 1], b = p[i]; const f = (T - a[0]) / Math.max(1e-6, b[0] - a[0]); return { s: a[1] + (b[1] - a[1]) * f, v: Math.abs(b[1] - a[1]) / Math.max(1e-6, b[0] - a[0]) }; } return null; }
