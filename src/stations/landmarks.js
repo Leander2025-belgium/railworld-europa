@@ -61,7 +61,7 @@ function buildGuillemins(sv) {
 // ---------------------------------------------------------------- Frankfurt (Main) Hbf
 function buildFrankfurt(sv) {
   const st = sv.st, R = sv.W.route, B = new Batch(), { z0, z1 } = extent(st), Wd = z1 - z0 + 16, n = Math.max(3, Math.min(5, Math.round(Wd / 42))), w = Wd / n, Lh = Math.min(186, st.platLen * 0.6);
-  const side = terminusSide(st, R) || 1, xh0 = side * (st.platLen / 2 - Lh), xh1 = side * st.platLen / 2, xa = Math.min(xh0, xh1), xb = Math.max(xh0, xh1);
+  const side = endSide(st, R) || 1, /* 9.0: ook als de route nog een aanloopstuk achter het kopstation heeft */ xh0 = side * (st.platLen / 2 - Lh), xh1 = side * st.platLen / 2, xa = Math.min(xh0, xh1), xb = Math.max(xh0, xh1);
   const iron = colorMat(0x3d4a45, 0.55, 0.5), roofM = colorMat(0x5b6266, 0.6, 0.35), glass = mat('glass'), stone = colorMat(0xc7ab82, 0.85), slate = colorMat(0x3f454c, 0.6, 0.1), dark = mat('glassDark');
   const spring = PH + 10, rise = Math.min(18, w * 0.4), NS = 14;
   for (let h = 0; h < n; h++) { const zm = z0 - 8 + w * (h + 0.5), arc = (t, r = 0) => { const a = Math.PI * t; return [Math.cos(a) * (w / 2 - r), spring + Math.sin(a) * (rise - r)]; };
@@ -98,7 +98,7 @@ function buildFrankfurt(sv) {
 
 // ---------------------------------------------------------------- Oostende
 function buildOostende(sv) {
-  const st = sv.st, R = sv.W.route, B = new Batch(), { z0, z1 } = extent(st), side = terminusSide(st, R) || -1;
+  const st = sv.st, R = sv.W.route, B = new Batch(), { z0, z1 } = extent(st), side = endSide(st, R) || -1;
   const stone = colorMat(0xd9cdb2, 0.85), trim = colorMat(0xefe8d8, 0.7), slate = colorMat(0x48525c, 0.55, 0.15), copper = colorMat(0x6f9c8a, 0.6, 0.5), dark = mat('glassDark'), gy = -0.7;
   const xK = side * (st.platLen / 2 + 12), dK = 24, zA = Math.min(z0 - 30, -60), zB = Math.max(z1 + 30, 60), Lk = zB - zA, zc = (zA + zB) / 2, xm = xK + side * dK / 2, fx = xK + side * (dK + 0.05);
   // vleugels (2 bouwlagen) met mansardedak

@@ -2,7 +2,7 @@
 // (Antwerpen-Centraal, Frankfurt (Main) Hbf, Oostende, Luik-Guillemins als eindpunt). Twee roltrappen (op/af), een glazen lift, winkelbalies met
 // openingsuren (gameplay/shops.js), banken en een groot vertrekbord. Lokaal stelsel van StationView: x langs het spoor.
 import { mat, colorMat, emissiveMat } from '../rendering/materials.js';
-import { extent, endSide } from './landmarks.js';
+import { extent, endSide, LANDMARK_ALIAS } from './landmarks.js';
 
 const PH = 0.76;
 export const CONCOURSE = {
@@ -12,7 +12,7 @@ export const CONCOURSE = {
   'oostende': { gy: 4.2, shops: ['Bakkerij', 'Koffiebar', 'Krantenwinkel'], floor: 0xd2ccbe, rail: 0x2c5a6e },
 };
 export function buildConcourse(sv) {
-  const id = String(sv.st.id || '').split(':').pop(), C = CONCOURSE[id]; if (!C) return null;
+  const id = String(sv.st.id || '').split(':').pop(), C = CONCOURSE[id] || CONCOURSE[LANDMARK_ALIAS[id]]; if (!C) return null; // 9.0: ook via alias (frankfurt-main-hauptbahnhof)
   const st = sv.st, R = sv.W.route, side = endSide(st, R); if (!side) return null;
   const B = sv.B, L = st.platLen, { z0, z1 } = extent(st), zA = z0 - 2, zB = z1 + 2, zc = (zA + zB) / 2, GY = PH + C.gy;
   const X = (d) => side * (L / 2 + d); const xr = (a, b) => [Math.min(X(a), X(b)), Math.max(X(a), X(b))];
