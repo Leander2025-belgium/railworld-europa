@@ -70,7 +70,7 @@ export function generic(code, d, L, tr) {
   const grilles = loco && d.grille !== false ? [{ x0: -L * 0.22, x1: L * 0.22, y0: by + H * 0.42, y1: by + H * 0.72, pitch: 0.16 }] : [];
   return { lite: true, nose, noseRear: loco && !!nose, r: d.rG ?? 0.24, tumble: d.tumble ?? 0.06, shoulder: d.shoulderG ?? (d.deck2 ? 0.82 : 0.74), skirtDrop: d.skirtDrop ?? (nt?.hs ? 0.45 : 0.1), noseRegions,
     windows, stripes, doorFrames: doors.map(x => ({ x, w: 1.3, y0: by + (d.doorY ?? 0.12), h: d.doorH || 2.0 })), livery, windscreen, wipers, lamps, extra, lampsGameAbs, grilles,
-    skirt: d.skirtG ? { h: d.skirtG } : nt?.hs ? { h: 0.3 } : null, cabEye, bogie: { wb: loco ? 2.6 : 2.5, skirt: nt?.hs ? 0.18 : 0 }, roof, coupler: null, lampsGame: null };
+    skirt: d.skirtG ? { h: d.skirtG } : nt?.hs ? { h: 0.3 } : null, cabEye, bogie: { wb: d.bogieWb ?? (loco ? 2.6 : 2.5), skirt: nt?.hs ? 0.18 : 0 }, roof, coupler: null, lampsGame: null };
 }
 
 const fam = (codes, name) => ({ codes, fn: generic, name });

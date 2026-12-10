@@ -31,6 +31,12 @@
 * `RW_CC` kiest welke landengrafen geladen worden.
 * Nieuwe hulpmiddelen: `segcheck.mjs` (vrije kortste route tegenover vogelvlucht), `kinkcheck.mjs` (zelfde controle als test p80) en `setvia.py`.
 * `connections.mjs` voegt overstapstations samen op afstand (< 120 m) of op naam (< 1 km): 241 overstapstations.
+### Kwaliteitsfase: treinen, cabines, stations
+* **196 treintypes, 156 verschillende kopvormen.** Elke trein met `shape` in `data/trains.json` krijgt een eigen parametrisch model (neusprofiel, front, lampen, frontdeur, ramen, dakuitrusting). Meting: `node tools/trainmodels/uniq.mjs` (kopprofiel eerste 4,5 m, tolerantie 6 cm; identieke vorminvoer en hetzelfde echte type tellen één keer). Benaderingen, niet maatvast.
+* **185 fysiek verschillende cabines.** `deriveCab` in `src/trains/cabVariants.js` leidt schermen (ETCS/PZB/KVB/TBL/ATB/GSM-R …), meters, lessenaar, pedaal, handrem en schakelaars af uit de echte kenmerken van elke trein. Plafondschakelaars (cabinelicht, koplampen, wissers, pantograaf, hoofdschakelaar, zand, deuren) zijn bedienbaar.
+* **150 stations** met eigen parametrische reconstructie; kopstations gebruiken de echte eindzijde van de route (Frankfurt stond verkeerd op routes met een aanloopstuk).
+* Onderdoorgangen hebben trapwangen; de looptest schaalt de tijdslimiet met de afstand.
+
 ### Treinen en compatibiliteit
 * `tools/trains90.mjs` voegt **16 treintypes** toe voor de nieuwe landen. Het zijn varianten op bestaande vormfamilies, geen nieuwe 3D-vormen.
 * De GLB-modellen worden met `tools/trainmodels/build.mjs` gebouwd.

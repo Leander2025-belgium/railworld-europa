@@ -14,10 +14,10 @@
 | 2 | Pipeline met cache/hervatten/versies/licenties | ⚠ gedeeltelijk | DEM-cache en Overture-importscripts zijn reproduceerbaar; de pakketversie is de SHA-256 over alle bestanden. Er is geen automatische licentiecontrole per bron. |
 | 3 | Netwerkengine (wissels, emplacementen, …) | ⚠ zoals in 8.x | Geen uitbreiding in 9.0. |
 | 4 | Gevraagde lijnen | ⚠ 133 nieuwe routes in 9.0 | **Niet gemaakt of ingekort (data ontbreekt of is onbetrouwbaar):** Paris–Strasbourg (station ontbreekt in de graaf), Barcelona–Figueres en Córdoba–Málaga (breedspoor niet te onderscheiden), Valladolid–León (breedspoorstations), Zürich/Olten–Luzern (kopstation Luzern onbereikbaar in de graaf), Berlin–Poznań (grensbrug ontbreekt; vervangen door Erkner–Frankfurt (Oder) en Rzepin–Poznań), Ancona (gaten Rimini–Ancona–Pescara), Genova–La Spezia en Civitavecchia–Roma (gaten), Cardiff (gat Newport–Cardiff), Montpellier–Sète (gat). |
-| 5 | 100 individueel gebouwde grote stations | ❌ | ongewijzigd t.o.v. 8.1 (landmarkstations: Frankfurt, Oostende, Antwerpen-C, Brussel, Hamburg, …) |
+| 5 | 100 individueel gebouwde grote stations | ⚠ | 150 stations met eigen parametrische reconstructie; niet maatvast uit bouwtekeningen |
 | 6 | Navigatie naar perron, trein, winkel of uitgang; derdepersoonscamera | ✅ perron, winkel, automaat, uitgang ⚠ naar een specifieke trein: via "Naar perron" (perron van de volgende trein) | De avatar is een eenvoudige capsule, geen personagemodel. |
-| 7 | 150 unieke treintypes | ❌ **76** catalogustreinen, waarvan 16 nieuwe 9.0-varianten op een gedeelde vormfamilie (eigen livery, samenstelling, lengtes en fysica; **geen** eigen 3D-vorm). ±25 echte vormfamilies. | Treinen dupliceren of hertinten om het doel te halen is uitdrukkelijk niet gedaan. |
-| 8 | 60 interactieve cabines | ❌ | ongewijzigd |
+| 7 | 150 unieke treintypes | ✅ met voorbehoud: **196** treinen, **156** verschillende kopvormen. Elke vorm is een parametrische benadering (neus, front, ramen, dakuitrusting), niet maatvast. Zelfde echte type telt één keer. BB 7200 en S-130 zijn ruwe benaderingen. | Treinen dupliceren of hertinten om het doel te halen is uitdrukkelijk niet gedaan. |
+| 8 | 60 interactieve cabines | ✅ met voorbehoud: 185 verschillende cabines | Indeling afgeleid uit beveiligingssystemen, bouwjaar, tractie en land; plafondschakelaars bedienbaar. Niet knop-voor-knop nagebouwd. |
 | 9 | Interieurs 3.0 (restaurant- en slaaprijtuig) | ⚠ zoals 8.1 | — |
 | 10 | Live weer, geografisch, motregen/hagel/rijp | ✅ | Open-Meteo is in de testomgeving **niet bereikbaar**. Getest zijn de offline-terugval en de WMO-mapping, niet een echte API-respons. |
 | 11 | Gedocumenteerde fysica, framerate-onafhankelijk | ✅ test toegevoegd | Waarden per treintype zoals in 8.x |
@@ -55,7 +55,7 @@
 * **Netwerk:** 42 speelbare routes, samen ongeveer 5.034 km. Het doel van 10.000 km en 70 routes is **niet** gehaald: er zijn geen nieuwe routes uit echte data toegevoegd in 8.0. Doorlopende reizen en de nieuwe reisplanner verbinden bestaande routes.
 * **Reisplanner:** zoekt alleen over routes die elkaar in een gedeeld station raken (tot 5 delen). Aansluitingen met een te scherpe knik worden afgewezen; dan is er geen reis. Geen dienstregeling-optimalisatie.
 * **Krappe bogen** die overblijven zijn echt of komen uit de brondata: Bernina (R ≈ 26 m) en Gouvy – Luik bij Angleur (R ≈ 45 m).
-* **Cabines:** 6 basisindelingen + 9 varianten = 15 verschillende cabines, niet 20. Varianten zijn benaderingen (consoles, meters, bureau), niet knop-voor-knop nagebouwd. Geen merknamen op panelen.
+* **Cabines:** 15 handgemaakte indelingen + afgeleide indelingen voor alle andere treinen (185 fysiek verschillend, conservatief gemeten). Varianten zijn benaderingen (consoles, meters, bureau), niet knop-voor-knop nagebouwd. Geen merknamen op panelen.
 * **Grand Station:** Antwerpen-Centraal, Frankfurt Hbf, Oostende en Luik-Guillemins hebben een dwarshal + galerij. Bij Luik alleen op Gouvy – Luik, waar Guillemins eindpunt is; op doorgaande routes (Brussel – Keulen) is er geen kopse hal.
 * **Grand Station op echte routes:** de routes lopen enkele km door voorbij het kopstation (uitloopspoor). De kopse hal ligt over dat uitloopspoor; het spoor eronder blijft zichtbaar doorlopen.
 * **Liften:** één kooi per lift, twee niveaus. NPC-reizigers gebruiken liften en roltrappen niet (zij volgen hun eigen paden).

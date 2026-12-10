@@ -25,7 +25,8 @@
 | 9.0 Wereldpakketten (downloadbeheer, SHA-256, offline) | ✅ | `src/world/packs.js`, `sw.js`, `tools/worldpacks/` |
 | 9.0 Control Center: live prestaties, dekking en datakwaliteit | ✅ | `tools/control/index.html` |
 | 9.0 WebGPU-renderer | ❌ niet gebouwd | (WebGL2) |
-| 9.0 150 treintypes / 60 cabines / 100 handgebouwde stations | ❌ niet gehaald | zie LIMITATIONS |
+| 9.0 150 treintypes / 60 cabines | ✅ 156 kopvormen (196 treinen), 185 cabines | `tools/trainmodels/uniq.mjs`, `src/trains/cabVariants.js` |
+| 9.0 100 handgebouwde stations | ⚠ 150 parametrische reconstructies, niet maatvast | `src/stations/landmarks*.js` |
 | 8.0 Grand Station (galerij, roltrappen, lift, winkels) | ✅ | `src/stations/concourse.js`, `src/stations/vertical.js` |
 | 8.0 Winkels met openingsuren en portemonnee | ✅ | `src/gameplay/shops.js` |
 | 8.0 Slapen in de nachttrein, nieuwe interieurs | ✅ | `src/gameplay/passenger.js`, `src/trains/interior.js` |

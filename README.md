@@ -18,9 +18,9 @@
 | Landen | 15 | ✅ **15**: BE NL DE FR LU CH AT GB IT ES DK SE PL CZ HU |
 | Verbonden net | één net | ⚠ hoofdnet van 139 routes / 17.838 km / 12 landen; daarnaast 14 losse delen (PL, ES, GB, Parijse kopstations, …) |
 | Doorlopende reizen zonder hoofdmenu | — | 11, waaronder Oostende → Brussel → Keulen → Frankfurt → München |
-| Treintypes | 150 uniek | ❌ 76 in de catalogus, ±25 echte vormfamilies |
-| Stuurcabines | 60 | ❌ 15 (6 basis + 9 varianten) |
-| Individueel nagebouwde stations | 100 | ❌ niet gehaald |
+| Treintypes | 150 uniek | ✅ 196 treintypes, **156 verschillende kopvormen** (gemeten, `tools/trainmodels/uniq.mjs`); parametrische benaderingen |
+| Stuurcabines | 60 | ✅ **185** fysiek verschillende cabines (afgeleide indelingen, interactieve schakelaars) |
+| Individueel nagebouwde stations | 100 | ⚠ 150 parametrische reconstructies, niet maatvast |
 | WebGPU, 4K/8K-texturen, volumetrische effecten | — | ❌ niet gebouwd (WebGL2-renderer met PBR, GTAO, ACES, auto-exposure) |
 | Gelicentieerde audio-opnames, GTFS-dienstregelingen | — | ❌ geluid blijft synthetisch; dienstregelingen volgen het patroon van het echte aanbod |
 | Meting op MacBook Air M4 / Safari | — | ❓ niet gemeten (geen hardware); zie PERFORMANCE.md |

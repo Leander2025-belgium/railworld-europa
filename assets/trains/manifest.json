@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-10T20:35:02.335Z",
+ "generated": "2026-12-10T20:45:50.023Z",
  "license": "CC0-1.0",
  "note": "Eigen modellen, gegenereerd door tools/trainmodels (geen externe 3D-bronnen).",
  "models": [
@@ -3097,48 +3097,6 @@
    "alsoFor": []
   },
   {
-   "key": "sbb_ae66:br103",
-   "file": "sbb_ae66/br103.glb",
-   "lite": true,
-   "bytes": 1387168,
-   "sha256": "1d63765f0e538723bfc35df32c759f0aaf21876c5e9d7438f4501784d877f033",
-   "triangles": [
-    34136,
-    7172,
-    4292
-   ],
-   "lengthM": 18.4,
-   "alsoFor": []
-  },
-  {
-   "key": "sbb_ae66:ic_a",
-   "file": "sbb_ae66/ic_a.glb",
-   "lite": true,
-   "bytes": 999960,
-   "sha256": "8190984def7109d107574282010ae8645d891b4ee885a4b59ec99c9078c3a0aa",
-   "triangles": [
-    24320,
-    4936,
-    3040
-   ],
-   "lengthM": 26.4,
-   "alsoFor": []
-  },
-  {
-   "key": "sbb_ae66:ic_b",
-   "file": "sbb_ae66/ic_b.glb",
-   "lite": true,
-   "bytes": 999960,
-   "sha256": "6e16fdbc93dc08e3bbfb3cf2ff2df8583e7111b112433179553b31b5b1563420",
-   "triangles": [
-    24320,
-    4936,
-    3040
-   ],
-   "lengthM": 26.4,
-   "alsoFor": []
-  },
-  {
    "key": "obb_2016:br193",
    "file": "obb_2016/br193.glb",
    "lite": true,
@@ -4998,6 +4956,48 @@
     4760
    ],
    "lengthM": 18.5,
+   "alsoFor": []
+  },
+  {
+   "key": "sbb_ae66:br103",
+   "file": "sbb_ae66/br103.glb",
+   "lite": true,
+   "bytes": 1194760,
+   "sha256": "b4c2e4aa4413e671b32f9ab70f8d5fb2e7a14126147dece81a534c4bd02e4a39",
+   "triangles": [
+    30840,
+    6956,
+    4076
+   ],
+   "lengthM": 18.4,
+   "alsoFor": []
+  },
+  {
+   "key": "sbb_ae66:ic_a",
+   "file": "sbb_ae66/ic_a.glb",
+   "lite": true,
+   "bytes": 999960,
+   "sha256": "8190984def7109d107574282010ae8645d891b4ee885a4b59ec99c9078c3a0aa",
+   "triangles": [
+    24320,
+    4936,
+    3040
+   ],
+   "lengthM": 26.4,
+   "alsoFor": []
+  },
+  {
+   "key": "sbb_ae66:ic_b",
+   "file": "sbb_ae66/ic_b.glb",
+   "lite": true,
+   "bytes": 999960,
+   "sha256": "6e16fdbc93dc08e3bbfb3cf2ff2df8583e7111b112433179553b31b5b1563420",
+   "triangles": [
+    24320,
+    4936,
+    3040
+   ],
+   "lengthM": 26.4,
    "alsoFor": []
   }
  ]

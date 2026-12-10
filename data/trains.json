@@ -11477,7 +11477,12 @@
     "head": {
      "lampStyle": "pair",
      "lampY": 0.85,
-     "topLamp": true
+     "topLamp": true,
+     "bogiesRel": [
+      0.27,
+      -0.27
+     ],
+     "bogieWb": 3.4
     }
    }
   },
