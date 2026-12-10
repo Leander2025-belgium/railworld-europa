@@ -1,6 +1,7 @@
 // Gedeelde materialenbibliotheek (lazy).
 import * as THREE from 'three';
 import { pbr, canvasTexture } from './textures.js';
+import { scannedMaterial } from './scanned.js';
 const M = {};
 const std = (o) => new THREE.MeshStandardMaterial(o);
 const defs = {
@@ -36,7 +37,14 @@ const defs = {
   lampWarm: () => std({ color: 0xfff1c8, emissive: 0xffe0a0, emissiveIntensity: 0.0 }),
   grassBlade: () => null,
 };
-export function mat(name) { if (!M[name]) { if (!defs[name]) throw new Error('mat ' + name); M[name] = defs[name](); } return M[name]; }
+// 9.0 fase 3: bibliotheekmateriaal → gescande CC0-set (triplanair, echte tegelmaat). Ontbreekt de scan, dan het procedurele materiaal.
+const SCAN = {
+  ballast: ['ballast', { tint: 0xd8d4cc, scale: 0.5, normalScale: 1.2 }], concrete: ['concrete', {}], concreteDark: ['concrete', { tint: 0x9a9a94 }],
+  paving: ['paving', {}], asphalt: ['asphalt', { tint: 0xc8c8c8 }], brick: ['brick', {}], plaster: ['plaster', { tint: 0xf4efe6 }],
+  roofTiles: ['roofTiles', { side: THREE.DoubleSide }], metal: ['metal', { tint: 0xb8bcc0 }], wood: ['wood', {}], noiseWall: ['concrete', { tint: 0x8c998c }],
+};
+export function mat(name) { if (!M[name]) { if (!defs[name]) throw new Error('mat ' + name); const sc = SCAN[name]; M[name] = (sc && scannedMaterial(sc[0], sc[1])) || defs[name](); } return M[name]; }
+export function scanMat(set, opts = {}) { const k = 'scan:' + set + JSON.stringify(opts); if (!(k in M)) M[k] = scannedMaterial(set, opts); return M[k]; }
 export function colorMat(hex, rough = 0.7, metal = 0.05, extra) { const k = 'c' + hex + '_' + rough + '_' + metal + (extra ? JSON.stringify(extra) : ''); if (!M[k]) M[k] = new THREE.MeshStandardMaterial({ color: hex, roughness: rough, metalness: metal, ...(extra || {}) }); return M[k]; }
 export function emissiveMat(hex, intensity = 2) { const k = 'e' + hex + '_' + intensity; if (!M[k]) M[k] = new THREE.MeshStandardMaterial({ color: hex, emissive: hex, emissiveIntensity: intensity, roughness: 0.4, toneMapped: true }); return M[k]; }
 export function allMats() { return M; }

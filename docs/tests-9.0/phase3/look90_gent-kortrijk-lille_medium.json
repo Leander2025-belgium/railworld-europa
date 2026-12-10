@@ -1,0 +1,19 @@
+{
+ "id": "gent-kortrijk-lille",
+ "profile": "medium",
+ "hour": 20.6,
+ "loadS": 12,
+ "scan": {
+  "res": "1k",
+  "sets": 20,
+  "terrain": true
+ },
+ "info": {
+  "calls": 1,
+  "tris": 1,
+  "programs": 75,
+  "textures": 125
+ },
+ "errors": [],
+ "pass": true
+}

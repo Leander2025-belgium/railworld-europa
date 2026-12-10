@@ -3,7 +3,7 @@
 // Lokaal stelsel: x langs het spoor (+s), z = zijrichting (lat), y = hoogte t.o.v. spoorstaaf.
 import * as THREE from 'three';
 import { Batch } from '../rendering/geo.js';
-import { mat, colorMat, emissiveMat } from '../rendering/materials.js';
+import { mat, colorMat, emissiveMat, scanMat } from '../rendering/materials.js';
 import { textTexture, canvasTexture, pbr } from '../rendering/textures.js';
 import { anchor, unanchor } from '../world/origin.js';
 import { mulberry } from '../core/util.js';
@@ -333,7 +333,7 @@ export class StationView {
       if (style === 'hall') { }
       else if (style === 'big' || style === 'historic' || style === 'modern' || style === 'hundertwasser') {
         const cl = style === 'big' ? L * 0.9 : L * 0.55; const roofY = PH + (style === 'historic' ? 4.4 : 4.2);
-        const roofM = style === 'hundertwasser' ? colorMat(0x4f8a3a, 0.9) : style === 'historic' ? colorMat(0x5d4a3a, 0.8) : colorMat(0x6b7480, 0.5, 0.4);
+        const roofM = style === 'hundertwasser' ? colorMat(0x4f8a3a, 0.9) : style === 'historic' ? (scanMat('wood', { tint: 0x8a6a50 }) || colorMat(0x5d4a3a, 0.8)) : (scanMat('metal', { tint: 0x9aa2ac }) || colorMat(0x6b7480, 0.5, 0.4)); // 9.0: gescand golfplaat/hout (CC0)
         B.box(roofM, 0, roofY, zc, cl, 0.25, w - 0.6); if (style === 'modern' || style === 'big') B.box(mat('glass'), 0, roofY + 0.2, zc, cl, 0.05, w * 0.35);
         for (let x = -cl / 2 + 6; x <= cl / 2 - 6; x += 12) { const col = style === 'hundertwasser' ? colorMat([0xd9483b, 0xf0c419, 0x3c9a5f, 0x2f6fb5][Math.floor((x + 300) / 12) % 4], 0.5) : style === 'historic' ? colorMat(0x3d5b52, 0.5, 0.5) : mat('galv'); B.cyl(col, x, (PH + roofY) / 2, zc, 0.14, 0.17, roofY - PH, 10); this.block(x - 0.2, x + 0.2, zc - 0.2, zc + 0.2, PH, roofY, 'col'); if (style === 'historic') { B.beam(col, [x, roofY - 0.1, zc], [x, roofY - 1.4, zc - w * 0.35], 0.12); B.beam(col, [x, roofY - 0.1, zc], [x, roofY - 1.4, zc + w * 0.35], 0.12); } }
         for (let x = -cl / 2 + 10; x < cl / 2; x += 20) B.box(emissiveMat(0xfff4dc, 1.4), x, roofY - 0.14, zc, 4, 0.05, 0.25);

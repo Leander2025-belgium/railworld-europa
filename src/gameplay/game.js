@@ -26,9 +26,10 @@ import { Player } from '../passengers/player.js';
 import { damp, renderS, camVal } from '../core/motion.js';
 import { Weather, Precip, sunDirection, SEASON_DAY, liveWeather } from '../weather/weather.js';
 import { audio } from '../audio/audio.js';
-import { gfx, settings } from '../core/settings.js';
+import { gfx, settings, scanRes } from '../core/settings.js';
 import { setNightWindows } from '../world/buildings.js';
 import { setTextureSize } from '../rendering/textures.js';
+import { loadScanned } from '../rendering/scanned.js';
 import { mat } from '../rendering/materials.js';
 import { clamp, lerp, fmtTime, bus, Rng } from '../core/util.js';
 import { t } from '../core/i18n.js';
@@ -69,6 +70,7 @@ export class Game {
   async start(cfg, progress = () => { }) {
     this.cfg = cfg; this.mode = cfg.mode; await loadData(); const D = await loadRoute(cfg.route || DATA.routeId); progress(0.05, t('load.data'));
     setTextureSize(gfx().texSize);
+    try { await Promise.race([loadScanned(scanRes()), new Promise(r => setTimeout(r, 20000))]); } catch (e) { } // 9.0: gescande CC0-materialen (terugval: procedureel)
     this.route = new Route(D.route); this.infra = new Infra(this.route); this.ilk = new Interlocking(this.infra);
     this.ctx = { route: this.route, infra: this.infra, ilk: this.ilk, drops: buildDrops(this.route), tsr: [], adhesion: 1 };
     this.catalog = makeCatalog(D.trains); progress(0.15, t('load.timetable'));

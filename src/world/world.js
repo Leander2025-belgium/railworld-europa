@@ -1,5 +1,6 @@
 // Wereldbeheer: chunk-streaming langs de route, ver-terrein, floating origin, tijdgebudgetteerd opbouwen.
 import * as THREE from 'three';
+import { buildTerrainDetail, applyTerrainDetail } from '../rendering/terrainDetail.js';
 import { ORIGIN, anchor, unanchor, maybeShift } from './origin.js';
 import { TerrainCore, chunkCols, computeChunk, computeFar } from './terrainCore.js';
 import { buildTrackChunk, prepareStatic, updateSignalVisual } from '../railway/trackMesh.js';
@@ -25,7 +26,8 @@ export class World {
     const grass = getSet('grass');
     this.terrainMat = new THREE.MeshStandardMaterial({ vertexColors: true, map: grass.map, normalMap: grass.normalMap, roughness: 0.95, metalness: 0 });
     this.terrainMat.normalScale.set(0.6, 0.6);
-    this.farMat = this.terrainMat.clone(); this.farMat.polygonOffset = true; this.farMat.polygonOffsetFactor = 2; this.farMat.polygonOffsetUnits = 8;
+    if (buildTerrainDetail()) applyTerrainDetail(this.terrainMat); // 9.0: gescande bodemlagen (CC0)
+    this.farMat = this.terrainMat.clone(); delete this.farMat.userData.td; if (this.terrainMat.userData.td) applyTerrainDetail(this.farMat); this.farMat.polygonOffset = true; this.farMat.polygonOffsetFactor = 2; this.farMat.polygonOffsetUnits = 8;
     this.ready = new Promise(res => { this._res = res; });
     this.health = { timeouts: 0, retries: 0, fallbacks: 0, restarts: 0, errors: 0 };
     // echt landgebruik (OSM) laden vóór de terreinworker start; zonder data blijft het procedurele terrein werken

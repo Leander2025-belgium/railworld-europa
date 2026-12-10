@@ -11,6 +11,7 @@ import { BokehPass } from 'three/addons/postprocessing/BokehPass.js';
 import { gfx, settings } from '../core/settings.js';
 import { EyeAdapt } from './eyeAdapt.js';
 import { clamp, lerp } from '../core/util.js';
+import { SKYPASS_FS, ATMO_GLSL, atmosphereJS, sunTransmitJS, FOGH, installHeightFog } from './atmosphere.js';
 
 const SKY_VS = `varying vec3 vDir; void main(){ vDir = normalize(position); vec4 p = modelViewMatrix*vec4(position,1.0); gl_Position = projectionMatrix*p; gl_Position.z = gl_Position.w; }`;
 const SKY_FS = `
@@ -57,6 +58,35 @@ void main(){
   #include <tonemapping_fragment>
   #include <colorspace_fragment>
 }`;
+
+// 9.0 fase 3: hemelkoepel voor de fysieke lucht: neemt de lage-resolutiepass (atmosfeer + volumetrische wolken) over en tekent
+// zon, maan en sterren op volle resolutie, gedempt met de wolkentransmissie (alfa). DIRECT: zelf rekenen (voor de omgevingskaart).
+const SKY2_FS = `
+uniform sampler2D tSky; uniform vec2 uRes; uniform vec3 sunDir, sunColor; uniform float night, time, sunSize, camH, skyExp, turb, overcast; uniform vec3 cloudTint;
+varying vec3 vDir;
+#ifdef DIRECT
+${ATMO_GLSL}
+#endif
+float h1(vec2 p){ return fract(sin(dot(p, vec2(127.1,311.7)))*43758.5453); }
+void main(){
+  vec3 d = normalize(vDir); vec3 col; float T;
+#ifdef DIRECT
+  vec3 sd = normalize(sunDir); vec3 rdA = normalize(vec3(d.x, max(d.y, 0.0005), d.z)); col = atmosphere(rdA, sd, camH, turb) * 22.0 * skyExp * (1.0 - night * 0.97) + vec3(0.002, 0.003, 0.006) * night;
+  col = mix(col, vec3(dot(col, vec3(0.3, 0.59, 0.11))) * cloudTint * 1.1, overcast * 0.85);
+  vec3 amb = atmosphere(vec3(0.0, 1.0, 0.0), sd, camH, turb) * 22.0 * skyExp * 1.6; vec4 c = clouds(vec3(0.0, camH, 0.0), d, sd, sunColor * skyExp * (1.0 - night), amb * cloudTint, 0.5);
+  col = col * c.a + c.rgb * cloudTint; T = c.a; if (d.y < 0.0) col *= mix(1.0, 0.5, clamp(-d.y * 8.0, 0.0, 1.0));
+#else
+  vec4 s = texture2D(tSky, gl_FragCoord.xy / uRes); col = s.rgb; T = s.a;
+#endif
+  float sd2 = max(dot(d, normalize(sunDir)), 0.0);
+  float disk = smoothstep(1.0 - sunSize, 1.0 - sunSize * 0.6, sd2); col += sunColor * disk * 40.0 * T * smoothstep(-0.01, 0.01, d.y);
+  if (night > 0.01 && d.y > 0.0) { vec2 g = floor(d.xz / (d.y + 0.15) * 240.0); float s1 = h1(g); float star = step(0.9965, s1) * (0.5 + 0.5 * sin(time * 2.0 + s1 * 90.0)); col += vec3(star) * night * T * 0.6; }
+  vec3 md = normalize(vec3(-sunDir.x, max(0.25, -sunDir.y), -sunDir.z)); col += vec3(0.9, 0.92, 1.0) * smoothstep(0.9993, 0.9996, dot(d, md)) * night * 1.5 * T;
+  gl_FragColor = vec4(col, 1.0);
+  #include <tonemapping_fragment>
+  #include <colorspace_fragment>
+}`;
+const QUAD_VS = 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }';
 const GRADE = { uniforms: { tDiffuse: { value: null }, sat: { value: 1.05 }, contrast: { value: 1.04 }, vignette: { value: 0.25 }, lift: { value: new THREE.Vector3(0, 0, 0) } },
   vertexShader: 'varying vec2 vUv; void main(){ vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0); }',
   fragmentShader: 'uniform sampler2D tDiffuse; uniform float sat, contrast, vignette; uniform vec3 lift; varying vec2 vUv; void main(){ vec4 c=texture2D(tDiffuse,vUv); float l=dot(c.rgb,vec3(0.2126,0.7152,0.0722)); c.rgb=mix(vec3(l),c.rgb,sat); c.rgb=(c.rgb-0.18)*contrast+0.18+lift; float v=1.0-vignette*pow(length(vUv-0.5)*1.25,2.2); c.rgb*=v; gl_FragColor=c; }' };
@@ -65,6 +95,7 @@ export class Renderer {
   constructor(canvas) {
     this.canvas = canvas;
     const g = gfx();
+    installHeightFog(); // 9.0: hoogtemist met zonnestrooiing voor alle materialen
     this.renderer = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance', stencil: false });
     const r = this.renderer;
     r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 1.0; r.outputColorSpace = THREE.SRGBColorSpace;
@@ -92,6 +123,7 @@ export class Renderer {
     r.shadowMap.enabled = g.shadows > 0; this.sun.castShadow = g.shadows > 0;
     if (g.shadows) { this.sun.shadow.mapSize.set(g.shadows, g.shadows); if (this.sun.shadow.map) { this.sun.shadow.map.dispose(); this.sun.shadow.map = null; } const ext = g.shadows >= 4096 ? 160 : g.shadows >= 2048 ? 120 : 80; Object.assign(this.sun.shadow.camera, { left: -ext, right: ext, top: ext, bottom: -ext, near: 1, far: 1500 }); this.sun.shadow.camera.updateProjectionMatrix(); }
     this.camera.far = g.view + 3000; this.camera.updateProjectionMatrix();
+    this.setupPhysSky(g);
     if (this.composer) { this.composer.renderTarget1.dispose(); this.composer.renderTarget2.dispose(); this.composer = null; }
     if (g.pixelRatio >= 1 || g.smaa) {
       const size = r.getDrawingBufferSize(new THREE.Vector2());
@@ -106,9 +138,36 @@ export class Renderer {
       this.composer = c;
     }
   }
+  // 9.0 fase 3: fysieke lucht + volumetrische wolken (profielen met clouds > 0); anders blijft de 8.x-lucht (goedkoop) actief
+  setupPhysSky(g) {
+    const steps = g.clouds ?? 0;
+    if (!steps) { if (this.phys) { this.sky.material = this.skyMat; this.envSky.material = this.skyMat; this.phys.rt.dispose(); this.phys.rt2.dispose(); this.phys = null; } return; }
+    if (!this.phys) {
+      const U = { sunDir: this.skyU.sunDir, sunColor: { value: new THREE.Color(1, 0.95, 0.85) }, night: this.skyU.night, time: this.skyU.time, overcast: { value: 0 }, camH: { value: 50 }, skyExp: { value: 1 }, turb: { value: 1 }, cloudTint: { value: new THREE.Color(1, 1, 1) },
+        cBase: { value: 1400 }, cTop: { value: 3600 }, cCover: { value: 0.4 }, cDens: { value: 1 }, cSteps: { value: steps }, cTime: { value: 0 }, cWind: { value: new THREE.Vector2(7, 2.5) }, tPrev: { value: null }, uBlend: { value: 1 }, uInvProj: { value: new THREE.Matrix4() }, uCamW: { value: new THREE.Matrix4() }, frame: { value: 0 } };
+      const passMat = new THREE.ShaderMaterial({ uniforms: U, vertexShader: QUAD_VS, fragmentShader: SKYPASS_FS, depthTest: false, depthWrite: false });
+      const scene = new THREE.Scene(); const quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), passMat); quad.frustumCulled = false; scene.add(quad);
+      const domeU = { ...U, tSky: { value: null }, uRes: { value: new THREE.Vector2(1, 1) }, sunSize: this.skyU.sunSize };
+      const dome = new THREE.ShaderMaterial({ uniforms: domeU, vertexShader: SKY_VS, fragmentShader: SKY2_FS, side: THREE.BackSide, depthWrite: false, depthTest: true, fog: false });
+      const envU = { ...domeU, cSteps: { value: 6 } };
+      const env = new THREE.ShaderMaterial({ uniforms: envU, defines: { DIRECT: 1 }, vertexShader: SKY_VS, fragmentShader: SKY2_FS, side: THREE.BackSide, depthWrite: false, fog: false });
+      const rt = new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType, depthBuffer: false }), rt2 = rt.clone();
+      this.phys = { U, domeU, envU, passMat, scene, cam: new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1), dome, env, rt, rt2, frame: 0, prevQ: new THREE.Quaternion(), fresh: true };
+    }
+    this.phys.U.cSteps.value = steps; this.sky.material = this.phys.dome; this.envSky.material = this.phys.env; this.resizePhys();
+  }
+  resizePhys() { if (!this.phys) return; const s = this.renderer.getDrawingBufferSize(new THREE.Vector2()); this.phys.domeU.uRes.value.copy(s); const w = Math.max(4, Math.ceil(s.x / 3)), h = Math.max(4, Math.ceil(s.y / 3)); this.phys.rt.setSize(w, h); this.phys.rt2.setSize(w, h); this.phys.fresh = true; }
+  renderSkyPass() {
+    const P = this.phys, r = this.renderer, cam = this.camera; P.U.uInvProj.value.copy(cam.projectionMatrixInverse); P.U.uCamW.value.copy(cam.matrixWorld); P.U.camH.value = Math.max(2, cam.position.y);
+    P.U.frame.value = (P.frame = (P.frame + 1) % 64); FOGH.h.z = cam.position.y - 40;
+    // accumulatie alleen als de camera nauwelijks draaide (anders sporen); bij een sprong of resize: vers beeld
+    const turn = P.prevQ.angleTo(cam.quaternion); P.prevQ.copy(cam.quaternion); P.U.uBlend.value = P.fresh || turn > 0.02 ? 1 : turn > 0.004 ? 0.6 : 0.3; P.fresh = false;
+    const tmp = P.rt; P.rt = P.rt2; P.rt2 = tmp; P.U.tPrev.value = P.rt2.texture;
+    const prev = r.getRenderTarget(), tm = r.toneMapping; r.toneMapping = THREE.NoToneMapping; r.setRenderTarget(P.rt); r.render(P.scene, P.cam); r.setRenderTarget(prev); r.toneMapping = tm; P.domeU.tSky.value = P.rt.texture;
+  }
   // 7.0: dynamische resolutie: schaal 0,5–1 op de pixelverhouding van het profiel (zonder de postprocessing opnieuw op te bouwen)
   setResScale(f) { f = Math.max(0.5, Math.min(1, f)); if (Math.abs(f - (this.resScale || 1)) < 0.02) return; this.resScale = f; this.renderer.setPixelRatio(Math.min(devicePixelRatio || 1, this.g.pixelRatio) * f); this.resize(); }
-  resize() { this.camera.aspect = innerWidth / innerHeight; this.camera.updateProjectionMatrix(); this.renderer.setSize(innerWidth, innerHeight, false); if (this.composer) { const s = this.renderer.getDrawingBufferSize(new THREE.Vector2()); this.composer.setSize(s.x, s.y); if (this.gtao) this.gtao.setSize(s.x, s.y); } }
+  resize() { this.resizePhys(); this.camera.aspect = innerWidth / innerHeight; this.camera.updateProjectionMatrix(); this.renderer.setSize(innerWidth, innerHeight, false); if (this.composer) { const s = this.renderer.getDrawingBufferSize(new THREE.Vector2()); this.composer.setSize(s.x, s.y); if (this.gtao) this.gtao.setSize(s.x, s.y); } }
   // atmosfeer bijwerken vanuit zonnestand + weer
   setAtmosphere(sunDir, w, gameTime) {
     const el = sunDir.y; const day = clamp(el * 4 + 0.25, 0, 1), sunset = clamp(1 - Math.abs(el - 0.05) * 6, 0, 1), night = clamp(-el * 6, 0, 1);
@@ -134,6 +193,19 @@ export class Renderer {
     this.scene.fog.color.copy(fogCol);
     const vis = w.visibility ?? 20000; const view = this.g.view;
     this.scene.fog.near = Math.min(view * 0.15, vis * 0.08); this.scene.fog.far = Math.min(view * this.g.fog, vis);
+    if (this.phys) { // 9.0: kleuren uit hetzelfde atmosfeermodel als de lucht (mist, zon, wolken)
+      const P = this.phys, sd = [sunDir.x, sunDir.y, sunDir.z], turb = 1 + (w.fog ?? 0) * 2.5 + ov * 0.5, camH = Math.max(2, this.camera.position.y);
+      const tr = sunTransmitJS(sd, camH, turb); const sc = new THREE.Color(tr[0], tr[1], tr[2]); const scN = sc.clone().multiplyScalar(1 / Math.max(1e-3, Math.max(tr[0], tr[1], tr[2])));
+      let hz = [0, 0, 0]; for (const a of [0, 1.57, 3.14, 4.71]) { const c = atmosphereJS([Math.cos(a) * 0.9995, 0.03, Math.sin(a) * 0.9995], sd, camH, turb); hz = hz.map((v, k) => v + c[k] * 22 / 4); }
+      const grey = (hz[0] * 0.3 + hz[1] * 0.59 + hz[2] * 0.11); const ovm = ov * 0.85;
+      const fc = new THREE.Color(hz[0] * (1 - ovm) + grey * ovm, hz[1] * (1 - ovm) + grey * ovm, hz[2] * (1 - ovm) + grey * ovm).multiplyScalar((1 - night * 0.97) * (1 - dark * 0.5)); fc.r += 0.004 * night; fc.g += 0.006 * night; fc.b += 0.012 * night;
+      this.scene.fog.color.copy(fc);
+      P.U.sunColor.value.copy(sc).multiplyScalar(night > 0.5 ? 0 : 1); P.U.overcast.value = ov; P.U.turb.value = turb; P.U.cCover.value = 0.22 + ov * 0.72; P.U.cDens.value = 1 + ov * 1.6 + dark * 1.5; P.U.cTime.value = gameTime;
+      P.U.cloudTint.value.setRGB(1, 1, 1).lerp(new THREE.Color(0.55, 0.57, 0.6), ov * 0.5 + dark * 0.4);
+      if (el > 0) this.sun.color.copy(scN);
+      FOGH.h.x = 0.000035 + (w.fog ?? 0) * 0.0035 + ov * 0.00003; FOGH.h.y = 1 / 650; FOGH.sun.x = sd[0]; FOGH.sun.y = sd[1]; FOGH.sun.z = sd[2]; FOGH.sun.w = 0.55 * (1 - ov) * clamp(el * 6, 0, 1);
+      FOGH.sunCol.x = scN.r * 0.6; FOGH.sunCol.y = scN.g * 0.6; FOGH.sunCol.z = scN.b * 0.6;
+    } else { FOGH.h.x = 0; FOGH.sun.w = 0; }
     this.sunDirV = sunDir; this.nightF = night; this.dayF = day;
   }
   updateEnv(force) {
@@ -157,6 +229,7 @@ export class Renderer {
   }
   render() {
     this.sky.position.copy(this.camera.position);
+    if (this.phys) { this.camera.updateMatrixWorld(); this.renderSkyPass(); }
     if (this.dof) { const D = this.dofComposer(), u = D.bokeh.uniforms; u.focus.value = this.dof.focus; u.aperture.value = this.dof.aperture; u.maxblur.value = this.dof.maxblur; D.c.render(); return; }
     // 9.0: automatische oogaanpassing (gemeten op het echte beeld, centrumgewogen); vermenigvuldigt de belichting van de scène
     const ea = this.eye || (this.eye = new EyeAdapt()), base = this.renderer.toneMappingExposure, on = settings.autoExposure !== false && !this.photoLock;

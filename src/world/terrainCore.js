@@ -89,13 +89,13 @@ export class TerrainCore {
   }
   // OSM-water (raster): verlaging van het maaiveld zodat er een wateroppervlak in past (sloten ondieper)
   waterDepth(x, z) { const lc = this.lc; if (!lc.has(x, z)) return 0; let n = 0, dsum = 0; for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) { const X = x + i * 5, Z = z + j * 5; if (lc.at(X, Z) === LC.water) { n++; dsum += lc.variant(X, Z) === 1 ? 1.1 : 1.9; } } return n ? dsum / 9 : 0; }
-  // kleur + materiaal per landgebruikklasse (lineair RGB, materiaal: 1 gras, 2 bodem/verhard, 3 water, 4 akker met rijen)
+  // kleur + materiaal per landgebruikklasse (lineair RGB, materiaal: 1 gras, 2 bodem/verhard, 3 water, 4 akker met rijen, 5 bos, 6 kale akker/zand, 7 rots)
   lcColor(cls, v, season, out) {
     const P = SEASON[season] || SEASON.summer, S = LCS[season] || LCS.summer; let c, m = 1;
     switch (cls) {
-      case LC.farmland: { const k = v % S.crop.length; c = S.crop[k]; m = S.rows[k] ? 4 : 2; break; }
+      case LC.farmland: { const k = v % S.crop.length; c = S.crop[k]; m = S.rows[k] ? 4 : 6; break; }
       case LC.meadow: c = v & 1 ? P.grass : S.hay; break;
-      case LC.forest: c = S.floor; m = 2; break;
+      case LC.forest: c = S.floor; m = 5; break;
       case LC.residential: c = [0.34, 0.40, 0.27]; break;
       case LC.garden: case LC.park: case LC.cemetery: c = S.lawn; break;
       case LC.sport: c = v & 2 ? [0.48, 0.30, 0.22] : S.lawn2; m = v & 2 ? 2 : 1; break;
@@ -108,8 +108,8 @@ export class TerrainCore {
       case LC.wetland: c = S.reed; break;
       case LC.orchard: case LC.vineyard: c = S.orchard; m = 4; break;
       case LC.scrub: c = S.scrub; break;
-      case LC.sand: c = [0.78, 0.72, 0.56]; m = 2; break;
-      case LC.rock: c = [0.50, 0.48, 0.45]; m = 2; break;
+      case LC.sand: c = [0.78, 0.72, 0.56]; m = 6; break;
+      case LC.rock: c = [0.50, 0.48, 0.45]; m = 7; break;
       case LC.moss: c = S.alp; break;
       case LC.snow: c = [0.92, 0.93, 0.95]; m = 2; break;
       case LC.road: c = [0.31, 0.43, 0.19]; m = 1; break; // weg zelf = lint (osmFeatures); raster toont berm

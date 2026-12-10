@@ -3,6 +3,7 @@
 // Hoogtes, dakvormen en gevelmaterialen zijn – waar OSM ze niet geeft – afgeleid (gemarkeerd in LIMITATIONS.md).
 import { applySurfaceFx } from '../weather/surfaceFx.js';
 import * as THREE from 'three';
+import { applyTerrainDetail } from '../rendering/terrainDetail.js';
 import { mulberry, clamp } from '../core/util.js';
 import { getSet } from '../rendering/textures.js';
 import { LC, regionOf } from './landcover.js';
@@ -117,26 +118,26 @@ export function landTexture(W, ch, season) {
 }
 // terreinmateriaal met landgebruiktextuur (één programma voor alle chunks; uniforms per chunk)
 export function landMaterial(baseMat, lt) {
-  const m = baseMat.clone(); m.userData.chunkOwned = true;
+  const m = baseMat.clone(); m.userData.chunkOwned = true; const hadTd = !!baseMat.userData.td; delete m.userData.td; delete m.userData.fx;
   const U = { uLc: { value: lt.tex }, uLcBox: { value: new THREE.Vector4(lt.x0, lt.z0, lt.w, lt.h) }, uLcN: { value: new THREE.Vector2(lt.n[0], lt.n[1]) }, uBase: { value: new THREE.Vector2(lt.base[0], lt.base[1]) } };
   m.onBeforeCompile = (sh) => {
     Object.assign(sh.uniforms, U);
     sh.vertexShader = 'varying vec2 vLcP;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvLcP = position.xz;');
-    sh.fragmentShader = 'uniform sampler2D uLc; uniform vec4 uLcBox; uniform vec2 uLcN; uniform vec2 uBase; varying vec2 vLcP;\n' + sh.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>
+    sh.fragmentShader = 'uniform sampler2D uLc; uniform vec4 uLcBox; uniform vec2 uLcN; uniform vec2 uBase; varying vec2 vLcP;\n#ifndef TD_DECL\n#define TD_DECL\nfloat tdMt = 0.0, tdVar = 0.0;\n#endif\n' + sh.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>
       vec2 luv = (vLcP - uLcBox.xy) / uLcBox.zw;
       if (luv.x > 0.0 && luv.y > 0.0 && luv.x < 1.0 && luv.y < 1.0) {
         vec4 lcs = texture2D(uLc, luv); float a = texelFetch(uLc, ivec2(luv * uLcN), 0).a * 255.0;
         float w = smoothstep(0.0, 0.03, lcs.a);
-        float mt = floor(a / 32.0 + 0.01); float ang = mod(a, 32.0) / 32.0 * 3.14159;
+        float mt = floor(a / 32.0 + 0.01); float ang = mod(a, 32.0) / 32.0 * 3.14159; tdMt = mt * step(0.5, w); tdVar = mod(a, 32.0);
         vec3 col = lcs.rgb;
         vec2 wp = vLcP + uBase;
-        if (mt > 3.5) { float rows = 0.78 + 0.22 * sin(dot(wp, vec2(cos(ang), sin(ang))) * 8.37); col *= rows; }
+        if (mt > 3.5 && mt < 4.5) { float rows = 0.78 + 0.22 * sin(dot(wp, vec2(cos(ang), sin(ang))) * 8.37); col *= rows; }
         vec3 det = diffuseColor.rgb / max(vColor.rgb, vec3(0.02)); float lum = dot(det, vec3(0.3, 0.59, 0.11));
         vec3 res = mt < 1.5 ? det / max(lum, 0.05) * col * clamp(lum * 2.4, 0.7, 1.25) : col * clamp(lum * 2.4, 0.75, 1.25); // gras: grastextuur; anders alleen helderheidsdetail
         diffuseColor.rgb = mix(diffuseColor.rgb, res, w);
-      }`);
+      }/*lcEnd*/`);
   };
-  m.customProgramCacheKey = () => 'terrainLC'; m.userData.lt = lt; applySurfaceFx(m, { puddle: true }); return m;
+  m.customProgramCacheKey = () => 'terrainLC'; m.userData.lt = lt; if (hadTd) applyTerrainDetail(m, true); applySurfaceFx(m, { puddle: true }); return m;
 }
 // ---------------------------------------------------------------- per-chunk index (gebouwen/wegen/water die bij deze chunk horen)
 function tilesFor(W, ch) {
