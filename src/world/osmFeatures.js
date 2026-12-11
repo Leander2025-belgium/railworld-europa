@@ -173,7 +173,7 @@ export function dilateRgb(data, nx, nz, passes = 3) {
 export function corridorMask(W, ch, x0, z0, nx, nz, C) {
   const M = new Uint8Array(nx * nz), R = W.route, T = W.terrain, F = {}, st = C * 0.4, L = R.L ?? Infinity;
   for (let s = Math.max(0, ch.s0 - 150); s <= Math.min(L, ch.s1 + 150); s += st) { R.frame(s, F);
-    for (const side of [-1, 1]) { const half = T.corridorHalf(s, side) + 1.5 - C * 0.5;
+    for (const side of [-1, 1]) { const half = (T.ballastHalf ? T.ballastHalf(s, side) : T.corridorHalf(s, side)) + 1.5 - C * 0.5;
       for (let l = 0; l <= half; l += st) { const lat = l * side, x = F.x - F.tz * lat, z = F.z + F.tx * lat; const i = Math.floor((x - x0) / C), j = Math.floor((z - z0) / C); if (i >= 0 && j >= 0 && i < nx && j < nz) M[j * nx + i] = 1; } } }
   return M;
 }

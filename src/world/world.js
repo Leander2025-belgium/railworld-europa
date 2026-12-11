@@ -90,7 +90,8 @@ export class World {
       const maxLat = Math.max(...st.tracks.map(t => Math.abs(t.lat))), plats = st.platforms.map(p => Math.max(Math.abs(p.lat0), Math.abs(p.lat1)));
       const half = Math.max(maxLat + 4.5, ...(plats.length ? plats.map(x => x + 3) : [0]), st.layout === 'hbf' ? 48 : 0) + (st.passenger ? 14 : 0);
       const y = this.W.route.yards.find(y => y.id === st.id || (st.id === 'maschen' && y.id === 'maschen'));
-      return { s: st.s, half, len: st.platLen + 2 * st.maxTrans, layout: st.layout, yard: null };
+      const sideMax = (sg) => Math.max(0, ...st.tracks.filter(t => t.lat * sg > 0).map(t => Math.abs(t.lat) + 3.2), ...st.platforms.filter(p => (p.lat0 + p.lat1) * sg > 0).map(p => Math.max(Math.abs(p.lat0), Math.abs(p.lat1)) + 0.5));
+      return { s: st.s, half, len: st.platLen + 2 * st.maxTrans, layout: st.layout, yard: null, bal: [sideMax(-1), sideMax(1)] }; // bal: werkelijke spoor-/perronbreedte per kant (grind)
     }).concat(this.W.route.yards.map(y => ({ s: y.s, half: 6.9, len: y.length, layout: 'yard', yard: { side: y.side, lat0: 20, lat1: 24 + y.tracks * 5 + 6, len: y.length } })).concat(sidingFootprints(this.W.route)));
   }
   onMsg(m) {

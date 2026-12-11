@@ -45,6 +45,18 @@ export class TerrainCore {
     }
     return h;
   }
+  // 9.0: breedte van het grind (alleen echte sporen en perrons, per kant) – smaller dan corridorHalf, dat ook de vlakke stationszone omvat
+  ballastHalf(s, side) {
+    let h = 6.9;
+    for (const st of this.st) {
+      const d = Math.abs(s - st.s); if (d > st.len / 2 + 450) continue;
+      const k = 1 - smooth(st.len / 2 + 60, st.len / 2 + 300, d), b = st.bal ? st.bal[side > 0 ? 1 : 0] : st.half;
+      h = Math.max(h, lerp(6.9, Math.max(6.9, b), k));
+      if (st.yard && st.yard.side === side && d < st.yard.len / 2) h = Math.max(h, st.yard.lat1 * (1 - smooth(st.yard.len / 2 - 300, st.yard.len / 2, d)) + 6.9);
+      if (st.sid && st.sid.side === side && d < st.sid.len / 2 + 30) h = Math.max(h, st.sid.lat1 * (1 - smooth(st.sid.len / 2, st.sid.len / 2 + 30, d)) + 1);
+    }
+    return h;
+  }
   amp(s) { const km = s / 1000; let a = 7; if (km > 88 && km < 135) a = 16; if (km < 16 || km > 165) a = 2.5; for (const st of this.st) if (st.layout !== 'siding' && Math.abs(st.s - s) < 2500) a = Math.min(a, st.layout === 'hbf' ? 1 : 4); return a; }
   river(x, z) {
     let best = null;
