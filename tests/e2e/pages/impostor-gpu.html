@@ -1,0 +1,19 @@
+<!doctype html><html><head><meta charset="utf-8">
+<script type="importmap">{"imports":{"three":"../../../vendor/three/three.module.js","three/webgpu":"../../../vendor/three/three.webgpu.js","three/tsl":"../../../vendor/three/three.tsl.js","three/addons/":"../../../vendor/three/addons/"}}</script></head>
+<body><script type="module">
+// 9.0 test: impostor-atlas van de bomen in WebGPU (offscreen, geen canvaspresentatie) teruglezen
+import * as THREE from 'three/webgpu';
+import { treeLibrary } from '../../../src/world/trees.js';
+const out = window.__out = {};
+try {
+  const GL = new URLSearchParams(location.search).has('gl'); let r;
+  if (GL) { const T = await import('three'); r = new T.WebGLRenderer(); out.backend = 'webgl2'; } else { r = new THREE.WebGPURenderer(); await r.init(); out.backend = r.backend.isWebGPUBackend ? 'webgpu' : 'webgl'; }
+  const lib = treeLibrary(r, 'summer'); const rt = lib.impostorRT; out.size = [rt.width, rt.height];
+  let px; if (GL) { px = new Uint8Array(rt.width * rt.height * 4); r.readRenderTargetPixels(rt, 0, 0, rt.width, rt.height, px); const f = new Uint8Array(px.length), w4 = rt.width * 4; for (let y = 0; y < rt.height; y++) f.set(px.subarray((rt.height - 1 - y) * w4, (rt.height - y) * w4), y * w4); px = f; } else px = await r.readRenderTargetPixelsAsync(rt, 0, 0, rt.width, rt.height); const row = px.length / rt.height;
+  const c = document.createElement('canvas'); c.width = rt.width; c.height = rt.height; const ctx = c.getContext('2d'); const id = ctx.createImageData(rt.width, rt.height);
+  let opaque = 0; for (let y = 0; y < rt.height; y++) for (let x = 0; x < rt.width; x++) { const i = y * row + x * 4, o = (y * rt.width + x) * 4; for (let k = 0; k < 4; k++) id.data[o + k] = px[i + k]; if (px[i + 3] > 128) opaque++; }
+  const TW = 128, nT = Math.floor(rt.width / TW); out.tiles = []; for (let t = 0; t < nT; t++) { let n = 0; for (let y = 0; y < rt.height; y++) for (let x = t * TW; x < (t + 1) * TW; x++) if (id.data[(y * rt.width + x) * 4 + 3] > 128) n++; out.tiles.push(+(n / (TW * rt.height)).toFixed(3)); }
+  ctx.putImageData(id, 0, 0); out.opaqueFrac = opaque / (rt.width * rt.height); out.url = c.toDataURL('image/png');
+} catch (e) { out.err = e.message + ' ' + e.stack; }
+out.done = true;
+</script></body></html>

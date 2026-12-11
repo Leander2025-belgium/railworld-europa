@@ -200,7 +200,7 @@ function makeImpostors(renderer, lib) {
   SPECIES_LIST.forEach((kind, i) => {
     const K = lib.kinds[kind], v = K.variants[0].lod0, H = v.H * 1.05; const cam = new THREE.OrthographicCamera(-H / 4, H / 4, H, 0, -100, 100); cam.position.set(0, 0, 10); cam.lookAt(0, 0, 0);
     const grp = new THREE.Group(); grp.add(new THREE.Mesh(v.wood, K.wood)); if (!K.bare) grp.add(new THREE.Mesh(v.leaves, K.leaf)); scene.add(grp);
-    renderer.setViewport(i * TW, 0, TW, TH); renderer.setScissor(i * TW, 0, TW, TH); renderer.render(scene, cam); scene.remove(grp);
+    renderer.setViewport(i * TW, 0, TW, TH); renderer.setScissor(i * TW, 0, TW, TH); if (renderer.isWebGPURenderer) { rt.viewport.set(i * TW, 0, TW, TH); rt.scissor.set(i * TW, 0, TW, TH); rt.scissorTest = true; } renderer.render(scene, cam); // WebGPU: viewport/scissor van het render target scene.remove(grp);
     K.impostorH = H; K.impostorW = H / 2;
   });
   renderer.autoClear = ac; renderer.setScissorTest(prev.st); renderer.setRenderTarget(prev.rt); renderer.setClearColor(prev.col, prev.a); renderer.setViewport(prev.vp); renderer.setScissor(prev.sc);

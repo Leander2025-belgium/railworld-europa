@@ -7,7 +7,7 @@
 - Instellingen → Renderer: **Automatisch / WebGPU / WebGL2** (geldt vanaf de volgende rit). Automatisch kiest WebGPU wanneer de browser het aanbiedt; lukt de start niet, of verliest WebGPU het apparaat, dan volgt automatisch WebGL2 met een melding.
 - De actieve renderer, GPU en eventuele terugvalreden staan in het Control Center, het diagnosescherm en het diagnoserapport.
 - Prestatietest: nieuwe knop **WebGPU vs WebGL2 vergelijken** – zelfde route, camerarit en profielen per renderer, met een vergelijkingstabel en JSON-rapport. Bedoeld voor echte hardware (MacBook Air M4, HP ProBook 455 G8); in de ontwikkelomgeving zijn geen FPS gemeten.
-- Bomen op afstand (impostors) werden in WebGPU bij elke soort gewist; opgelost.
+- Bomen op afstand (impostors) waren in WebGPU donkere blokken: WebGPU negeert `setViewport` op een render target, waardoor elke soort over de hele atlas werd getekend. Opgelost; regressietest `tests/e2e/impostor90.cjs` vergelijkt de atlas per boomsoort met WebGL2.
 
 ### Next Generation Overhaul – fase 1 (stabiliteit) en fase 2 stap 1 (terrein)
 - Wereldpakketten: het pakketmanifest was verouderd (143 van 614 hashes klopten niet → elke download faalde met "hash klopt niet"). Het manifest wordt nu bij elke volledige build opnieuw gegenereerd (`tools/package_full.py`) en een test bewaakt de hashes. Het pakketscherm herkent dat alle gegevens al in de installatie staan ("geen download nodig"); een offline kopie maken is optioneel.
