@@ -1,3 +1,15 @@
+*.zip
+*.zip.part
+*.zip.sha256
+node_modules/
+tools/cache/
+data/world/corridor/
+st.log
+.DS_Store
+Thumbs.db
+*.before-*
+.env
+.env.*
 tools/assets/node_modules/
 tools/assets/cache/
 __pycache__/

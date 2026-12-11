@@ -1,0 +1,42 @@
+# Bouwt RAILWORLD-EUROPE-<versie>-FULL.zip (één volledig, zelfstandig speelbaar ZIP) en publiceert het als GitHub Release.
+# Start: Actions → "Release: full ZIP" → Run workflow. Na afloop staat het bestand op
+#   https://github.com/Leander2025-belgium/railworld-europa/releases/latest/download/RAILWORLD-EUROPE-<versie>-FULL.zip
+name: "Release: full ZIP"
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Versienummer in de bestandsnaam
+        default: '9.0'
+        required: true
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Unittests
+        run: npm test
+      - name: ZIP bouwen en volledig verifiëren
+        run: python3 tools/package_full.py "$RUNNER_TEMP/RAILWORLD-EUROPE-${{ inputs.version }}-FULL.zip" --version "${{ inputs.version }}" | tee "$RUNNER_TEMP/info.json"
+      - name: Opstarttest vanuit het uitgepakte ZIP
+        run: |
+          cd "$RUNNER_TEMP" && unzip -q "RAILWORLD-EUROPE-${{ inputs.version }}-FULL.zip" && cd "RAILWORLD-EUROPE-${{ inputs.version }}"
+          sha256sum -c MANIFEST-SHA256.txt --quiet
+          node server.mjs 8099 & sleep 3
+          for u in index.html data/routes/index.json data/trains.json assets/trains/manifest.json data/routes/koeln-frankfurt.json; do curl -fsS -o /dev/null "http://localhost:8099/$u" && echo "ok $u"; done
+      - name: Release publiceren
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          V="${{ inputs.version }}"; TAG="v$V-full-$(date -u +%Y%m%d-%H%M)"; F="$RUNNER_TEMP/RAILWORLD-EUROPE-$V-FULL.zip"
+          { echo "Volledige, zelfstandig speelbare build van RAILWORLD EUROPE $V (commit ${GITHUB_SHA})."; echo;
+            echo "Eén bestand: **RAILWORLD-EUROPE-$V-FULL.zip**. macOS: uitpakken, rechtsklik start-macos.command → Open (zie INSTALL-macOS.md)."; echo;
+            echo "Directe link (altijd de nieuwste): https://github.com/${GITHUB_REPOSITORY}/releases/latest/download/RAILWORLD-EUROPE-$V-FULL.zip"; echo;
+            echo '```'; cat "$RUNNER_TEMP/info.json"; echo '```'; } > "$RUNNER_TEMP/notes.md"
+          gh release create "$TAG" "$F" "$F.sha256" --target "$GITHUB_SHA" --latest --title "RAILWORLD EUROPE $V — FULL ($(date -u +%Y-%m-%d))" --notes-file "$RUNNER_TEMP/notes.md"

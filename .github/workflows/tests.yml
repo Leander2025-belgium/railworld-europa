@@ -1,0 +1,16 @@
+# Automatische tests bij elke push en pull request: alle unittests (npm test, Node 22, geen installatie nodig: three.js is meegeleverd).
+name: Tests
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+jobs:
+  unit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm test
