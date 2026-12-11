@@ -1,3 +1,4 @@
+import { WIND, windFromWeather } from '../world/vegetation.js';
 // Spelsessie: verbindt simulatie (verkeer, beveiliging, weer) met weergave (wereld, treinen, stations, mensen),
 // camera's, geluid en de speelmodi. Simulatie draait op vaste stap (30 Hz) los van de renderfrequentie.
 import { tunnelBlend, TUNNEL_FOG, TUNNEL_AMB } from '../world/tunnelLight.js';
@@ -242,7 +243,7 @@ export class Game {
     this.modeStep && this.modeStep(h);
     this.traffic.step(h);
     this.disruptions.update(h, this.weather);
-    this.weather.update(h);
+    this.weather.update(h); windFromWeather(WIND, this.weather.s); // 9.0: bomen/gras bewegen met de windsterkte van het weer (windstil bij mist, hevig bij storm)
     // 9.0: live weer verandert geografisch tijdens de reis: elke 10 spelminuten opnieuw op de positie van de trein (offline → huidig weer blijft)
     if (this.liveRoute && (this.liveT = (this.liveT || 0) + h) > 600 && !this.liveBusy) { this.liveT = 0; const tr = this.focusTrain && this.focusTrain(); const near = tr && this.liveRoute.reduce((b, st) => { const v = this.infra.stationById[st.id]; const d = v ? Math.abs(v.s - tr.sFront) : 1e12; return d < b.d ? { d, st } : b; }, { d: 1e12, st: null }).st;
       if (near) { this.liveBusy = true; liveWeather(near.lat, near.lon).then(v => { this.liveBusy = false; if (!v || !v.type) return; this.liveWx = v; if (v.type !== this.weather.type) { this.weather.set(v.type); bus.emit('toast', { text: `${t('weather.live')} ${near.name}: ${t('weather.' + v.type)} · ${Math.round(v.temp)} °C`, kind: 'info' }); } }); } }

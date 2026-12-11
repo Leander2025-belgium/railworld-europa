@@ -38,3 +38,12 @@ test('energiebesparing: aan/uit/automatisch op batterij', async () => {
   assert.equal(await watchBattery({ getBattery: async () => ({ charging: false, level: 0.2, addEventListener() { } }) }), true);
   assert.deepEqual({ ...BATT }, { known: true, charging: false, level: 0.2 });
 });
+
+test('wind in vegetatie volgt het weer: mist bijna windstil, helder ≈ vroeger vaste waarde, storm sterk', async () => {
+  const { windFromWeather } = await import('../src/world/vegetation.js'); const { WEATHER_TYPES } = await import('../src/weather/weather.js').catch(() => ({}));
+  const W = { time: { value: 0 }, strength: { value: 0 } };
+  const fog = windFromWeather(W, { wind: 0.05 }), clear = windFromWeather(W, { wind: 0.25 }), storm = windFromWeather(W, { wind: 1.3 });
+  assert.ok(fog < 0.2 && Math.abs(clear - 0.4) < 0.05 && storm > 1.4, `${fog} ${clear} ${storm}`); void WEATHER_TYPES;
+  let max = 0; for (let t = 0; t < 120; t += 0.5) max = Math.max(max, windFromWeather({ time: { value: t }, strength: { value: 0 } }, { wind: 1.3 }));
+  assert.ok(max > storm * 1.1 && max <= storm * 1.26, 'vlagen ' + max);
+});

@@ -1,6 +1,14 @@
 # Changelog
 
 ## 9.0 – BEYOND REALITY (tussenstand, in ontwikkeling)
+### Ultimate Realism Update – deel 1 (M4-prioriteit)
+* **Ingebouwde prestatietest** (Instellingen → Prestaties): vaste camerarit van 40 s over Köln–Frankfurt per profiel (`m4battery`, `m4balanced`, `m4quality`);
+  gemiddelde FPS, 1%-low, frametijd p50/p95/p99, CPU-tijd, draw calls, heap; profieladvies en JSON-rapport. Eigen instellingen worden na de test hersteld.
+* **Energiebesparing**: uit / altijd aan / automatisch op batterij (< 50 %, Battery Status API; niet in Safari). Max. 30 FPS en resolutie ≤ 85 %.
+* Diagnose: draw calls en driehoeken tellen nu alle renderpasses van een frame (voorheen alleen de laatste post-processingpass).
+* **Omlopende stationswissels**: tongen draaien om de hiel en lopen in ±3 s om volgens rijweg en spoorbezetting van de beveiliging.
+* **Wind in vegetatie volgt het weer** (was vast): mist bijna windstil, storm sterk, met vlagen.
+
 ### Netwerk: 175 routes, 26.151 km, 3.009 stations, 15 landen
 * **105 nieuwe echte routes** (`tools/routegen/routes90b.py`, gegenereerd met `bash tools/routegen/gen90b.sh`).
   * **Nieuwe landen:**

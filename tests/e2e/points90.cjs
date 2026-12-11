@@ -23,7 +23,7 @@ const { chromium } = require('playwright'); const { serve, BASE } = require('./s
     r.straight = await rot(); await p.screenshot({ path: path.join(OUT, 'points90_1_straight.png') });
     // spoor bezet melden in de echte beveiliging → wissel loopt om (±3 s)
     await p.evaluate(() => { const g = window.__game, ilk = g.traffic.ilk, occ = ilk.trackOcc; const orig = ilk.updateOccupancy.bind(ilk); ilk.updateOccupancy = (t) => { orig(t); occ.set(window.__pt.id, new Set(['test'])); }; occ.set(window.__pt.id, new Set(['test'])); });
-    await p.waitForFunction(() => { const P = [...window.__game.world.chunks.values()].flatMap(c => c.dyn?.points || []).find(x => x.tr.id === window.__pt.id); return P && P.k >= 1; }, null, { timeout: 120000, polling: 500 });
+    await p.waitForFunction(() => { const P = [...window.__game.world.chunks.values()].flatMap(c => c.dyn?.points || []).find(x => x.tr.id === window.__pt.id && Math.abs(x.sw - window.__pt.sA) < 1); return P && P.k >= 1; }, null, { timeout: 120000, polling: 500 });
     await p.waitForTimeout(3000); r.thrown = await rot(); await p.screenshot({ path: path.join(OUT, 'points90_2_thrown.png') });
   } catch (e) { r.fail = e.message.slice(0, 300); }
   r.errors = errs; r.pass = !r.fail && !errs.length && r.straight?.rot?.length === 2 && r.thrown?.k === 1 && r.straight.rot.some((v, i) => Math.abs(v - r.thrown.rot[i]) > 0.005);
