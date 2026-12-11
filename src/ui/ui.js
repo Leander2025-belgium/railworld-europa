@@ -258,9 +258,13 @@ export class UI {
   }
   // 9.0 Wereldpakketten: downloadbeheer (voortgang, benodigde ruimte, pauzeren/hervatten, integriteit, updates, verwijderen)
   async packsScreen() { this.show('packsScreen'); const body = $('#packsBody'); const PM = this.packs || (this.packs = new (await import('../world/packs.js')).PackManager());
-    if (!PM.supported) { body.innerHTML = '<p class="bad">Cache Storage of WebCrypto is niet beschikbaar (open het spel via http://localhost of https). Online spelen werkt gewoon.</p>'; return; }
     let M; try { M = await PM.load(); } catch (e) { body.innerHTML = '<p class="bad">Pakketlijst niet geladen: ' + e.message + '</p>'; return; }
-    body.innerHTML = '<p>Installatie controleren…</p>'; const LOC = new Map(); for (const pk of M.packs) LOC.set(pk.id, await PM.local(pk)); // 9.0: lokale volledige installatie herkennen
+    const LOC = new Map(); { let d = 0; const n = M.packs.reduce((a, p) => a + p.files.length, 0); // 9.0: lokale volledige installatie herkennen (ook zonder Cache Storage)
+      for (const pk of M.packs) LOC.set(pk.id, await PM.local(pk, (k) => { body.innerHTML = `<p>Installatie controleren… ${Math.round(100 * (d + k) / n)} %</p>`; })), d += pk.files.length; }
+    if (!PM.supported) { const all = [...LOC.values()].every(x => x.complete), miss = [...LOC.values()].reduce((a, x) => a + x.missing.length, 0);
+      body.innerHTML = (all ? '<p class="good">✅ Alle wereldgegevens staan in deze installatie en worden automatisch gebruikt. Downloaden is niet nodig.</p>' : `<p class="bad">⚠ ${miss} bestanden ontbreken in deze installatie. Pak de volledige ZIP opnieuw uit of open 🩺 Diagnose.</p>`)
+        + M.packs.map(pk => `<div class="packRow"><div><b>${pk.name}</b> <span class="small">${LOC.get(pk.id).complete ? '✅ aanwezig in deze installatie' : '⚠ ' + LOC.get(pk.id).missing.length + ' ontbreken'}</span></div></div>`).join('')
+        + '<p class="small muted">Een offline kopie maken kan alleen via http://localhost of https.</p>'; return; }
     const mb = (b) => (b / 1e6).toFixed(1) + ' MB'; const est = await PM.space();
     const draw = async () => { const rows = [];
       for (const pk of M.packs) { const st = await PM.status(pk); const pct = Math.round(100 * st.have / st.total);

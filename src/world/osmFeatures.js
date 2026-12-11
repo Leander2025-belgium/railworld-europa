@@ -7,6 +7,7 @@ import { spawnShips } from './ships.js';
 import { applyTerrainDetail } from '../rendering/terrainDetail.js';
 import { mulberry, clamp } from '../core/util.js';
 import { getSet } from '../rendering/textures.js';
+import { scannedMaterial } from '../rendering/scanned.js';
 import { LC, regionOf } from './landcover.js';
 import { regionAtS } from './continental.js';
 
@@ -78,7 +79,10 @@ export const OSM_NIGHT = { f: 0 };
 function mats() {
   if (MATS) return MATS; MATS = { wall: {}, roof: {} };
   for (const k in STY) { const [t, te] = facade(k); MATS.wall[k] = new THREE.MeshStandardMaterial({ map: t, emissiveMap: te, emissive: 0xffffff, emissiveIntensity: OSM_NIGHT.f, roughness: 0.88, side: THREE.DoubleSide }); }
-  for (const k of ['tileRed', 'tileDark', 'tileBlack', 'slate', 'flat']) MATS.roof[k] = new THREE.MeshStandardMaterial({ map: roofTex(k), roughness: k === 'slate' ? 0.6 : 0.85, side: THREE.DoubleSide });
+  // 9.0: daken met CC0-fotoscans (dakpannen/leisteen/beton: kleur, normal, ruwheid; triplanair) – canvas-textuur blijft de terugval
+  const RS = { tileRed: ['roofTiles', 0xffffff, 1], tileDark: ['roofSlate', 0x8a8580, 1], tileBlack: ['roofSlate', 0x6a6a6e, 1], slate: ['roofSlate', 0xb4b8be, 1], flat: ['concrete', 0x8c8b86, 1.6] };
+  for (const k of ['tileRed', 'tileDark', 'tileBlack', 'slate', 'flat']) MATS.roof[k] = scannedMaterial(RS[k][0], { tint: RS[k][1], scale: RS[k][2], side: THREE.DoubleSide, normalScale: 1.3 })
+    || new THREE.MeshStandardMaterial({ map: roofTex(k), roughness: k === 'slate' ? 0.6 : 0.85, side: THREE.DoubleSide });
   const asp = getSet('asphalt'); MATS.road = new THREE.MeshStandardMaterial({ map: roadTex(true), roughness: 0.9, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -4 });
   MATS.roadMinor = new THREE.MeshStandardMaterial({ map: roadTex(false), roughness: 0.92, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -4 });
   MATS.track = new THREE.MeshStandardMaterial({ color: 0x8a7a62, map: asp.map, roughness: 1, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -4 });
@@ -158,7 +162,7 @@ export function landMaterial(baseMat, lt) {
   m.onBeforeCompile = (sh) => {
     Object.assign(sh.uniforms, U);
     sh.vertexShader = 'varying vec2 vLcP;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvLcP = position.xz;');
-    sh.fragmentShader = 'uniform sampler2D uLc; uniform vec4 uLcBox; uniform vec2 uLcN; uniform vec2 uBase; varying vec2 vLcP;\n#ifndef TD_DECL\n#define TD_DECL\nfloat tdMt = 0.0, tdVar = 0.0;\n#endif\n' + sh.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>
+    sh.fragmentShader = 'uniform sampler2D uLc; uniform vec4 uLcBox; uniform vec2 uLcN; uniform vec2 uBase; varying vec2 vLcP;\nfloat tdHash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }\nfloat tdNoise(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(tdHash(i), tdHash(i + vec2(1, 0)), f.x), mix(tdHash(i + vec2(0, 1)), tdHash(i + vec2(1, 1)), f.x), f.y); }\nfloat tdVarK(float a) { return mod(a, 32.0); }\n#ifndef TD_DECL\n#define TD_DECL\nfloat tdMt = 0.0, tdVar = 0.0;\n#endif\n' + sh.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>
       vec2 luv = (vLcP - uLcBox.xy) / uLcBox.zw;
       if (luv.x > 0.0 && luv.y > 0.0 && luv.x < 1.0 && luv.y < 1.0) {
         vec4 lcs = texture2D(uLc, luv); float a = texelFetch(uLc, ivec2(luv * uLcN), 0).a * 255.0;
@@ -166,7 +170,11 @@ export function landMaterial(baseMat, lt) {
         float mt = floor(a / 32.0 + 0.01); float ang = mod(a, 32.0) / 32.0 * 3.14159; tdMt = mt * step(0.5, w); tdVar = mod(a, 32.0);
         vec3 col = lcs.rgb;
         vec2 wp = vLcP + uBase;
-        if (mt > 3.5 && mt < 4.5) { float rows = 0.78 + 0.22 * sin(dot(wp, vec2(cos(ang), sin(ang))) * 8.37); col *= rows; }
+        // 9.0: variatie binnen elk perceel (bodemvocht, groeiverschillen) + kleurverschil per perceel; rijen vervagen met de afstand (geen moiré)
+        float vn = tdNoise(wp * 0.021) * 0.6 + tdNoise(wp * 0.11 + 7.3) * 0.4; float pj = fract(sin(tdVarK(a) * 12.9898) * 43758.5453);
+        col *= 0.86 + 0.24 * vn; col *= mix(vec3(0.94, 1.0, 0.96), vec3(1.05, 0.99, 0.93), pj);
+        float fw = length(fwidth(wp));
+        if (mt > 3.5 && mt < 4.5) { float amp = 0.2 * (1.0 - smoothstep(0.08, 0.35, fw)); float rows = 1.0 - amp + amp * sin(dot(wp, vec2(cos(ang), sin(ang))) * 8.37); col *= rows; }
         vec3 det = diffuseColor.rgb / max(vColor.rgb, vec3(0.02)); float lum = dot(det, vec3(0.3, 0.59, 0.11));
         vec3 res = mt < 1.5 ? det / max(lum, 0.05) * col * clamp(lum * 2.4, 0.7, 1.25) : col * clamp(lum * 2.4, 0.75, 1.25); // gras: grastextuur; anders alleen helderheidsdetail
         diffuseColor.rgb = mix(diffuseColor.rgb, res, w);
