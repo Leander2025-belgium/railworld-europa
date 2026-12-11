@@ -10,6 +10,7 @@ import { FX } from '../weather/surfaceFx.js';
 const LAYERS = ['grass', 'meadow', 'forest', 'farmland', 'rock', 'platform', 'sand', 'snow', 'ballast'];
 // tegelmaten die 900 m (het chunkraster van de terreintextuur) exact delen, zodat er geen naden tussen chunks ontstaan
 const TILE = [2, 2, 3, 2, 2.5, 2.5, 15, 2, 1.5];
+export const TD_TILE = TILE;
 const T = { albedo: null, normal: null, ready: false };
 export const terrainDetail = T;
 const srgbToLin = (c) => (c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4));

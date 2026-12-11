@@ -92,14 +92,15 @@ const GRADE = { uniforms: { tDiffuse: { value: null }, sat: { value: 1.05 }, con
   fragmentShader: 'uniform sampler2D tDiffuse; uniform float sat, contrast, vignette; uniform vec3 lift; varying vec2 vUv; void main(){ vec4 c=texture2D(tDiffuse,vUv); float l=dot(c.rgb,vec3(0.2126,0.7152,0.0722)); c.rgb=mix(vec3(l),c.rgb,sat); c.rgb=(c.rgb-0.18)*contrast+0.18+lift; float v=1.0-vignette*pow(length(vUv-0.5)*1.25,2.2); c.rgb*=v; gl_FragColor=c; }' };
 
 export class Renderer {
-  constructor(canvas) {
-    this.canvas = canvas;
+  // core: een al geïnitialiseerde WebGPURenderer (rendererGPU.js); zonder core: de klassieke WebGL2-renderer
+  constructor(canvas, core = null) {
+    this.canvas = canvas; this.backend = core ? 'webgpu' : 'webgl2';
     const g = gfx();
-    installHeightFog(); // 9.0: hoogtemist met zonnestrooiing voor alle materialen
-    this.renderer = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance', stencil: false });
+    if (!core) installHeightFog(); // 9.0: hoogtemist met zonnestrooiing voor alle materialen (WebGL: ShaderChunk)
+    this.renderer = core || new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance', stencil: false });
     const r = this.renderer;
     r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 1.0; r.outputColorSpace = THREE.SRGBColorSpace;
-    r.shadowMap.type = THREE.PCFSoftShadowMap;
+    r.shadowMap.type = THREE.PCFShadowMap; // r187: PCFSoftShadowMap is verwijderd (PCF is nu zacht)
     this.scene = new THREE.Scene();
     this.camera = new THREE.PerspectiveCamera(60, innerWidth / innerHeight, 0.06, 12000);
     this.scene.add(this.camera);
@@ -109,14 +110,16 @@ export class Renderer {
     this.sun.shadow.bias = -0.0003; this.sun.shadow.normalBias = 0.04;
     // lucht
     this.skyU = { sunDir: { value: new THREE.Vector3(0.3, 0.6, 0.2) }, sunColor: { value: new THREE.Color(1, 0.95, 0.85) }, zenith: { value: new THREE.Color() }, horizon: { value: new THREE.Color() }, groundCol: { value: new THREE.Color(0x404535) }, cloudCol: { value: new THREE.Color(1, 1, 1) }, cloudCover: { value: 0.35 }, time: { value: 0 }, night: { value: 0 }, moonPhase: { value: 0.5 }, sunSize: { value: 0.00025 }, haze: { value: 0.3 } };
-    this.skyMat = new THREE.ShaderMaterial({ uniforms: this.skyU, vertexShader: SKY_VS, fragmentShader: SKY_FS, side: THREE.BackSide, depthWrite: false, depthTest: true, fog: false });
+    this.skyMat = this.makeSkyMaterial();
     this.sky = new THREE.Mesh(new THREE.SphereGeometry(10, 48, 24), this.skyMat); this.sky.frustumCulled = false; this.sky.renderOrder = -10; this.scene.add(this.sky);
     this.envScene = new THREE.Scene(); this.envSky = new THREE.Mesh(new THREE.SphereGeometry(10, 32, 16), this.skyMat); this.envScene.add(this.envSky);
-    this.pmrem = new THREE.PMREMGenerator(r); this.envTime = -999;
+    this.pmrem = this.makePMREM(r); this.envTime = -999;
     this.scene.fog = new THREE.Fog(0xcfe2f3, 400, 6000);
     this.applyProfile();
     addEventListener('resize', () => this.resize());
   }
+  makeSkyMaterial() { return new THREE.ShaderMaterial({ uniforms: this.skyU, vertexShader: SKY_VS, fragmentShader: SKY_FS, side: THREE.BackSide, depthWrite: false, depthTest: true, fog: false }); }
+  makePMREM(r) { return new THREE.PMREMGenerator(r); }
   applyProfile() {
     const g = gfx(), r = this.renderer; this.g = g;
     this.resScale = this.resScale || 1; r.setPixelRatio(Math.min(devicePixelRatio || 1, g.pixelRatio) * this.resScale); r.setSize(innerWidth, innerHeight, false);
@@ -239,4 +242,8 @@ export class Renderer {
     if (on) ea.meter(this.renderer); this.renderer.toneMappingExposure = base;
   }
   info() { return this.renderer.info; }
+  // 9.0: rendererneutrale tellers (WebGL: render.calls, WebGPU: render.drawCalls)
+  stats() { const i = this.renderer.info, R = i.render || {}; return { calls: R.calls ?? R.drawCalls ?? 0, triangles: R.triangles ?? 0, geometries: i.memory?.geometries ?? 0, textures: i.memory?.textures ?? 0 }; }
+  gpuName() { try { const gl = this.renderer.getContext(), e = gl.getExtension('WEBGL_debug_renderer_info'); return e ? gl.getParameter(e.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER); } catch (e) { return '?'; } }
+  maxTextureSize() { return this.renderer.capabilities?.maxTextureSize || 4096; }
 }

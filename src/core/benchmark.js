@@ -60,10 +60,10 @@ export async function runBenchmark(app, opt = {}) {
       await new Promise(done => {
         let prev = performance.now(); // echte tijd tussen frames (de spellus kapt dt af op 100 ms)
         app.onFrame = (dt) => { const now = performance.now(), raw = now - prev; prev = now; t += dt; put(t); if (t < o.warmup) return; ft.push(raw); cpu.push(g.cpuMs || 0);
-          if ((ft.length & 15) === 0) { const I = g.r.info(); calls += I.render.calls; tris += I.render.triangles; nInfo++; }
+          if ((ft.length & 15) === 0) { const I = g.r.stats(); calls += I.calls; tris += I.triangles; nInfo++; }
           if (t >= o.warmup + o.seconds) { app.onFrame = null; done(); } else prog((i + Math.min(1, (t - o.warmup) / o.seconds)) / o.profiles.length, `Profiel ${prof}: ${Math.ceil(o.warmup + o.seconds - t)} s`); };
       });
-      if (!out.gpu) try { const gl = g.r.renderer.getContext(), e = gl.getExtension('WEBGL_debug_renderer_info'); out.gpu = e ? gl.getParameter(e.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER); } catch (e) { /* onbekend */ }
+      if (!out.gpu) { out.gpu = g.r.gpuName(); out.renderer = g.r.backend; }
       const cs = frameStats(cpu), heap1 = performance.memory?.usedJSHeapSize || null;
       out.results.push({ profile: prof, stats: frameStats(ft), cpuMs: { p50: cs.p50 ?? null, p95: cs.p95 ?? null }, drawCalls: nInfo ? Math.round(calls / nInfo) : null, triangles: nInfo ? Math.round(tris / nInfo) : null,
         heapMB: heap1 ? Math.round(heap1 / 1048576) : null, heapGrowMB: heap0 && heap1 ? Math.round((heap1 - heap0) / 1048576) : null, chunks: g.world?.chunks?.size ?? null, pixelRatio: +g.r.renderer.getPixelRatio().toFixed(2), distanceKm: +((o.speed * o.seconds) / 1000).toFixed(1) });

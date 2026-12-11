@@ -1,0 +1,24 @@
+<!doctype html><html><head><meta charset="utf-8">
+<script type="importmap">{"imports":{"three":"../../../vendor/three/three.module.js","three/webgpu":"../../../vendor/three/three.webgpu.js","three/tsl":"../../../vendor/three/three.tsl.js","three/addons/":"../../../vendor/three/addons/"}}</script></head>
+<body style="margin:0"><canvas id="c" style="width:640px;height:360px"></canvas>
+<script type="module">
+// minimale WebGPU-scène (test: kan deze omgeving/dit apparaat WebGPU renderen?)
+import * as THREE from 'three/webgpu';
+const out = window.__out = { log: [] };
+if (new URLSearchParams(location.search).get('keep')) { const ra = navigator.gpu.requestAdapter.bind(navigator.gpu); window.__ad = []; navigator.gpu.requestAdapter = async (o) => { const a = await ra(o); window.__ad.push(a); return a; }; }
+try {
+  const r = new THREE.WebGPURenderer({ canvas: document.getElementById('c') }); await r.init(); out.backend = r.backend.isWebGPUBackend ? 'webgpu' : 'webgl';
+  r.onDeviceLost = (i) => out.log.push('lost: ' + i.message);
+  r.setSize(640, 360, false); const s = new THREE.Scene(); s.background = new THREE.Color(0x88aacc); const cam = new THREE.PerspectiveCamera(60, 16 / 9, 0.1, 100); cam.position.set(0, 1.5, 4);
+  s.add(new THREE.HemisphereLight(0xffffff, 0x444444, 2)); const sun = new THREE.DirectionalLight(0xffffff, 2); sun.position.set(3, 5, 2); sun.castShadow = true; s.add(sun); r.shadowMap.enabled = true;
+  const box = new THREE.Mesh(new THREE.BoxGeometry(), new THREE.MeshStandardMaterial({ color: 0xc03030 })); box.castShadow = true; box.position.y = 0.6; s.add(box);
+  const fl = new THREE.Mesh(new THREE.PlaneGeometry(10, 10), new THREE.MeshStandardMaterial({ color: 0x77aa55 })); fl.rotation.x = -Math.PI / 2; fl.receiveShadow = true; s.add(fl); cam.lookAt(0, 0.5, 0);
+  if (new URLSearchParams(location.search).get('gl')) { const { WebGLRenderer } = await import('three'); const c2 = document.createElement('canvas'); document.body.appendChild(c2); const gr = new WebGLRenderer({ canvas: c2 }); const s2 = new THREE.Scene(); s2.add(new THREE.Mesh(new THREE.BoxGeometry(), new THREE.MeshStandardMaterial())); const c2c = new THREE.PerspectiveCamera(); const iv = setInterval(() => gr.render(s2, c2c), 16); if (new URLSearchParams(location.search).get('lose')) setTimeout(() => { clearInterval(iv); gr.forceContextLoss(); gr.dispose(); out.lost = 'gl'; }, 2000); }
+  const HOLD = +(new URLSearchParams(location.search).get('hold') || 0); window.__hold = []; for (let i = 0; i < HOLD; i++) window.__hold.push(new Float32Array(256 * 1024)); out.holdMB = HOLD;
+  const NB = +(new URLSearchParams(location.search).get('n') || 0); out.nb = NB; for (let i = 0; i < NB; i++) { const g = new THREE.SphereGeometry(0.05, 128, 64); const m = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ color: 0x3366cc })); m.position.set((i % 40) * 0.2 - 4, 0.1, -Math.floor(i / 40) * 0.2); s.add(m); }
+  const PF = +(new URLSearchParams(location.search).get('pf') || 0); let made = 0;
+  const OFF = new URLSearchParams(location.search).get('off'); let rt = null; if (OFF) { rt = new THREE.RenderTarget(640, 360); r.setOutputRenderTarget(rt); }
+  window.__cap = async () => { const px = await r.readRenderTargetPixelsAsync(rt, 0, 0, 640, 360); let sum = 0; for (let i = 0; i < px.length; i += 4) sum += px[i]; return { len: px.length, meanR: sum / (px.length / 4), at: [px[0], px[1], px[2]], mid: [...px.slice((180 * 640 + 320) * 4, (180 * 640 + 320) * 4 + 3)] }; };
+  let n = 0; r.setAnimationLoop(() => { for (let k = 0; k < PF && made < 4000; k++, made++) { const g = new THREE.BoxGeometry(0.05, 0.05, 0.05, 8, 8, 8); const m = new THREE.Mesh(g, box.material); m.position.set((made % 60) * 0.1 - 3, 0.3, -Math.floor(made / 60) * 0.1); s.add(m); } out.made = made; box.rotation.y += 0.02; if (rt) r.setRenderTarget(rt); r.render(s, cam); if (rt) r.setRenderTarget(null); out.frames = ++n; out.calls = r.info.render.drawCalls; if (n === 60) { out.url = document.getElementById('c').toDataURL('image/png'); } });
+} catch (e) { out.err = e.message; }
+</script></body></html>

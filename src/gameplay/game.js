@@ -14,7 +14,7 @@ import { buildDrops, targetsAhead, currentLimit } from '../traffic/driverAI.js';
 import { generateTimetable, makeCatalog, simulateRun } from '../traffic/timetable.js';
 import { TrafficSim } from '../traffic/traffic.js';
 import { Disruptions } from '../traffic/events.js';
-import { Renderer } from '../rendering/renderer.js';
+import { createRenderer } from '../rendering/backend.js';
 import { World } from '../world/world.js';
 import { ORIGIN, setOrigin } from '../world/origin.js';
 import { TrainView } from '../trains/view.js';
@@ -99,7 +99,7 @@ export class Game {
     if (this.playerRun) this.spawnPlayerTrain(cfg);
     if (cfg.restore) this.restore(cfg.restore);
     // weergave
-    this.r = new Renderer(this.canvas); this.scene = this.r.scene; this.camera = this.r.camera;
+    this.r = await createRenderer(this.canvas, this.input); this.canvas = this.r.canvas; this.scene = this.r.scene; this.camera = this.r.camera; // 9.0: WebGPU of WebGL2 (automatische terugval)
     this.world = new World({ ...this.ctx, season: this.weather.season }, this.r); this.world.snow = this.weather.snowCover > 0.4 ? this.weather.snowCover : 0;
     await this.world.ready; progress(0.35, t('load.world'));
     // 5.0: assetpipeline (GLB, gecontroleerde licenties). Uit bij profiel 'Zeer laag'; mislukt laden -> procedurele objecten blijven.

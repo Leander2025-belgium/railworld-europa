@@ -20,7 +20,8 @@ import { ecoActive, watchBattery } from './core/energy.js';
 const CAMS = { driver: ['cab', 'chase', 'side', 'drone', 'trackside', 'platform', 'cinematic', 'free', 'photo'], passenger: ['fp', 'tp', 'chase', 'side', 'drone', 'trackside', 'platform', 'cinematic', 'free', 'photo'], conductor: ['fp', 'tp', 'chase', 'side', 'drone', 'trackside', 'cinematic', 'free', 'photo'], dispatcher: ['drone', 'free', 'trackside'] };
 // 9.0 diagnose: laatste 50 fouten bijhouden (zichtbaar in het diagnosescherm)
 export const ERRORS = []; const pushErr = (m) => { ERRORS.push({ t: new Date().toISOString().slice(11, 19), m: String(m).slice(0, 300) }); if (ERRORS.length > 50) ERRORS.shift(); };
-addEventListener('error', e => pushErr(e.message + (e.filename ? ' @ ' + e.filename.split('/').pop() + ':' + e.lineno : ''))); addEventListener('unhandledrejection', e => pushErr('Promise: ' + (e.reason?.message || e.reason)));
+addEventListener('error', e => pushErr(e.message + (e.filename ? ' @ ' + e.filename.split('/').pop() + ':' + e.lineno : ''))); export const WGPU_NOISE = { n: 0 }; window.__wgpuNoise = WGPU_NOISE;
+addEventListener('unhandledrejection', e => { const m = String(e.reason?.message || e.reason); if (/Instance dropped in popErrorScope/.test(m)) { e.preventDefault(); WGPU_NOISE.n++; return; } pushErr('Promise: ' + m); }); // 9.0: three.js (WebGPU) vangt een afgebroken foutbereik niet af; onschadelijk, wel geteld
 { const ce = console.error.bind(console); console.error = (...a) => { pushErr(a.map(x => x?.message || x).join(' ')); ce(...a); }; }
 class App {
   async init() {
@@ -115,12 +116,12 @@ class App {
     { const ct = this.game?.cfg?.contract; if (ct) { const res = contractResult(ct, report); if (applyContract(C, ct, res)) this.ui.toast('📋 Opdracht voltooid: +€ ' + res.bonus + ' / +' + res.xp + ' XP', 'good'); else if (!res.ok) this.ui.toast('📋 Opdracht niet gehaald (' + ({ spad: 'STS-passage', stars: 'te weinig sterren', late: 'niet stipt genoeg' })[res.why] + ')', 'bad'); } } // 8.0
     this.saves.saveCareer(C); this.ui.report(report, exam, passed); if (this.game?.cfg?.scenario) scenarioResult(this.ui, this.game.cfg.scenario, report);
   }
-  savePhoto() { // 7.2: filter, vignet en bijschrift worden in de PNG meegenomen; 8.0: tot 3x resolutie (begrensd op de GPU-limiet)
-    const g = this.game, R = g.r.renderer, pr0 = R.getPixelRatio(), maxT = Math.min(R.capabilities.maxTextureSize || 4096, 8192);
+  async savePhoto() { // 7.2: filter, vignet en bijschrift worden in de PNG meegenomen; 8.0: tot 3x resolutie (begrensd op de GPU-limiet)
+    const g = this.game, R = g.r.renderer, pr0 = R.getPixelRatio(), maxT = Math.min(g.r.maxTextureSize(), 8192);
     const k = Math.max(1, Math.min(photo.hires || 1, maxT / Math.max(1, innerWidth * pr0), maxT / Math.max(1, innerHeight * pr0)));
     if (k > 1.01) { R.setPixelRatio(pr0 * k); g.r.resize(); } g.r.render(); const fmt = (x) => String(Math.floor(x)).padStart(2, '0'); const tt = ((g.time % 86400) + 86400) % 86400;
     const cap = [g.route?.data?.name, g.playerTrain?.spec?.name, fmt(tt / 3600) + ':' + fmt(tt / 60 % 60)].filter(Boolean).join(' · ');
-    const c = composePhoto(g.r.renderer.domElement, cap); const a = document.createElement('a'); a.download = 'railworld-' + Date.now() + '.png'; a.href = c.toDataURL('image/png'); a.click(); this.lastPhoto = { w: c.width, h: c.height }; if (k > 1.01) { R.setPixelRatio(pr0); g.r.resize(); } this.ui.toast('📷 ' + t('msg.photo'), 'good'); }
+    const src = g.r.capture ? await g.r.capture() : g.r.renderer.domElement; const c = composePhoto(src, cap); /* 9.0: WebGPU via capture() */ const a = document.createElement('a'); a.download = 'railworld-' + Date.now() + '.png'; a.href = c.toDataURL('image/png'); a.click(); this.lastPhoto = { w: c.width, h: c.height }; if (k > 1.01) { R.setPixelRatio(pr0); g.r.resize(); } this.ui.toast('📷 ' + t('msg.photo'), 'good'); }
   tutorial(g) {
     const steps = [['tut.1', () => g.D.panto], ['tut.2', () => g.D.mainSwitch], ['tut.3', () => g.D.reverser === 1], ['tut.4', () => g.playerTrain.doors === 0 && g.playerTrain.state === 'run'], ['tut.5', () => Math.abs(g.playerTrain.phys.v) > 5], ['tut.6', () => g.protection.sifa.t < 2 && Math.abs(g.playerTrain.phys.v) > 5 && g.t > 40], ['tut.7', () => g.playerTrain.state === 'dwell' || g.playerTrain.stopIdx > 1], ['tut.8', () => true]];
     g.D.panto = false; g.D.mainSwitch = false; g.D.reverser = 0; let i = 0; const show = () => this.ui.toast('🎓 ' + t(steps[i][0]), 'info');

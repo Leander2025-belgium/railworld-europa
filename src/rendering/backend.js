@@ -1,0 +1,61 @@
+// 9.0: keuze van de renderer: Automatisch, WebGPU of WebGL2.
+// - WebGPU vraagt een beveiligde context (https of localhost) en een browser met navigator.gpu.
+// - Lukt de WebGPU-start niet (geen adapter, apparaatfout, fout bij init), dan valt het spel automatisch terug op WebGL2.
+// - Een canvas dat al een WebGL-context had, kan geen WebGPU-context meer krijgen (en omgekeerd): dan wordt het canvas
+//   vervangen door een kopie en wordt de invoer opnieuw gekoppeld.
+// - Verliest WebGPU tijdens het spelen het apparaat, dan start de volgende rit met WebGL2 (sessievlag) en krijgt de speler een melding.
+import { Renderer } from './renderer.js';
+import { settings } from '../core/settings.js';
+import { bus } from '../core/util.js';
+
+export const RENDERERS = ['auto', 'webgpu', 'webgl2'];
+// Automatisch kiest WebGPU wanneer de browser het aanbiedt (zie LIMITATIONS voor de effecten die per renderer verschillen).
+export const AUTO_PREFERS_WEBGPU = true;
+export const BACKEND = { requested: 'auto', active: null, reason: '', adapter: null, fallback: null, lost: null, initMs: 0 };
+if (typeof window !== 'undefined') window.__backend = BACKEND;
+const LOST_KEY = 'rw.webgpuLost';
+
+export async function probeWebGPU() {
+  if (typeof navigator === 'undefined' || !navigator.gpu) return { ok: false, reason: typeof isSecureContext !== 'undefined' && !isSecureContext ? 'geen beveiligde context (WebGPU vraagt https of localhost)' : 'deze browser biedt geen WebGPU aan' };
+  try {
+    const a = await navigator.gpu.requestAdapter({ powerPreference: 'high-performance' });
+    if (!a) return { ok: false, reason: 'geen WebGPU-adapter beschikbaar' };
+    const i = a.info || {}; return { ok: true, info: { vendor: i.vendor || '', architecture: i.architecture || '', description: i.description || '', fallbackAdapter: !!(a.isFallbackAdapter || i.isFallbackAdapter) } };
+  } catch (e) { return { ok: false, reason: 'adapterfout: ' + e.message }; }
+}
+
+// welke renderer deze start moet proberen (zonder te starten)
+export function plannedBackend(want = settings.renderer || 'auto') {
+  let lost = null; try { lost = sessionStorage.getItem(LOST_KEY); } catch (e) { /* geen opslag */ }
+  if (want === 'webgl2') return { gpu: false, why: 'gekozen in de instellingen' };
+  if (lost && want === 'auto') return { gpu: false, why: 'WebGPU verloor eerder in deze sessie het apparaat' };
+  if (want === 'webgpu') return { gpu: true, why: 'gekozen in de instellingen' };
+  return AUTO_PREFERS_WEBGPU ? { gpu: true, why: 'automatisch' } : { gpu: false, why: 'automatisch' };
+}
+
+function freshCanvas(canvas, kind, input) {
+  if (!canvas.__rwCtx || canvas.__rwCtx === kind) { canvas.__rwCtx = kind; return canvas; }
+  const c = canvas.cloneNode(false); canvas.replaceWith(c); c.__rwCtx = kind; input?.attach?.(c); return c;
+}
+
+export async function createRenderer(canvas, input) {
+  const want = RENDERERS.includes(settings.renderer) ? settings.renderer : 'auto'; const plan = plannedBackend(want);
+  Object.assign(BACKEND, { requested: want, active: null, reason: plan.why, adapter: null, fallback: null, lost: null });
+  const t0 = performance.now();
+  if (plan.gpu) {
+    const pr = await probeWebGPU();
+    if (!pr.ok) BACKEND.fallback = pr.reason;
+    else {
+      BACKEND.adapter = pr.info;
+      try {
+        const c = freshCanvas(canvas, 'webgpu', input); const { RendererGPU } = await import('./rendererGPU.js');
+        const r = await RendererGPU.create(c);
+        r.renderer.onDeviceLost = (info) => { BACKEND.lost = info?.message || 'apparaat verloren'; BACKEND.lostAt = Math.round(performance.now()); window.__lostAt?.(BACKEND.lost + ' @' + BACKEND.lostAt + 'ms'); try { sessionStorage.setItem(LOST_KEY, '1'); } catch (e) { /* */ } bus.emit('toast', { text: 'WebGPU-apparaat verloren – de volgende rit start met WebGL2.', kind: 'warn' }); };
+        BACKEND.active = 'webgpu'; BACKEND.initMs = Math.round(performance.now() - t0); return r;
+      } catch (e) { console.warn('WebGPU kon niet starten, terugval naar WebGL2:', e); BACKEND.fallback = 'WebGPU-start mislukt: ' + (e.message || e); }
+    }
+    if (want === 'webgpu') bus.emit('toast', { text: 'WebGPU niet beschikbaar (' + BACKEND.fallback + ') – WebGL2 wordt gebruikt.', kind: 'warn' });
+  }
+  const c = freshCanvas(canvas, 'webgl2', input); const r = new Renderer(c);
+  BACKEND.active = 'webgl2'; BACKEND.initMs = Math.round(performance.now() - t0); return r;
+}

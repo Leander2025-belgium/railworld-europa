@@ -1,0 +1,8 @@
+<!doctype html><html><body><script type="module">
+// kale WebGPU-API: 40 gemapte buffers per frame (zoals streaming) – om omgevingsproblemen te scheiden van three.js
+const out = window.__out = { made: 0, err: null, frames: 0 };
+const a = await navigator.gpu.requestAdapter(); const d = await a.requestDevice(); const keep = []; let ctx = null; if (new URLSearchParams(location.search).get('canvas')) { const c = document.createElement('canvas'); c.width = 640; c.height = 360; document.body.appendChild(c); ctx = c.getContext('webgpu'); ctx.configure({ device: d, format: navigator.gpu.getPreferredCanvasFormat(), alphaMode: 'premultiplied' }); }
+function frame() { try { for (let k = 0; k < 40; k++) { const b = d.createBuffer({ size: 5832, usage: GPUBufferUsage.VERTEX | GPUBufferUsage.COPY_DST, mappedAtCreation: true }); new Uint8Array(b.getMappedRange()).fill(1); b.unmap(); keep.push(b); out.made++; }
+  const e = d.createCommandEncoder(); if (ctx) { const p = e.beginRenderPass({ colorAttachments: [{ view: ctx.getCurrentTexture().createView(), loadOp: 'clear', storeOp: 'store', clearValue: { r: 0.2, g: 0.5, b: 0.8, a: 1 } }] }); p.end(); } d.queue.submit([e.finish()]); out.frames++; } catch (e) { out.err = out.err || (e.message.slice(0, 120) + ' @' + out.made); } if (out.made < 8000) requestAnimationFrame(frame); }
+requestAnimationFrame(frame);
+</script></body></html>

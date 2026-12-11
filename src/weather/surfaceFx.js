@@ -14,7 +14,7 @@ float fxN(vec2 p){ vec2 i = floor(p), f = fract(p); vec2 u = f * f * (3.0 - 2.0 
 float fxF(vec2 p){ return fxN(p) * 0.55 + fxN(p * 2.07 + 13.1) * 0.3 + fxN(p * 4.3 + 7.7) * 0.15; }`;
 
 export function applySurfaceFx(m, o = {}) {
-  if (!m || m.userData.fx) return m; const puddle = !!o.puddle, snow = o.snow !== false; m.userData.fx = true;
+  if (!m || m.userData.fx) return m; const puddle = !!o.puddle, snow = o.snow !== false; m.userData.fx = { puddle, snow };
   const prev = m.onBeforeCompile; const key = 'fx' + (puddle ? 'p' : '') + (snow ? 's' : '');
   const prevKey = m.customProgramCacheKey?.bind(m);
   m.customProgramCacheKey = () => (prevKey ? prevKey() : '') + key;

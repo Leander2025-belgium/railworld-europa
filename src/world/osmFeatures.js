@@ -137,6 +137,7 @@ export const WATER_T = { value: 0 };
 function waterMat() {
   const m = new THREE.MeshStandardMaterial({ color: 0x2a3d3c, roughness: 0.06, metalness: 0.0, transparent: true, opacity: 0.92, envMapIntensity: 1.4 });
   const nm = getSet('concrete').normalMap; m.normalMap = nm; m.normalScale.set(0.12, 0.12);
+  m.userData.water = true; // 9.0: WebGPU-omzetting (nodeMats)
   m.onBeforeCompile = (sh) => { sh.uniforms.uT = WATER_T; sh.fragmentShader = 'uniform float uT;\n' + sh.fragmentShader; sh.vertexShader = sh.vertexShader.replace('#include <uv_vertex>', '#include <uv_vertex>\n#ifdef USE_NORMALMAP\nvNormalMapUv = (position.xz) * 0.08;\n#endif'); };
   return m;
 }

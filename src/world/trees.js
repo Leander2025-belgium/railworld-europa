@@ -149,6 +149,7 @@ function buildTree(kind, seed, lod) {
 }
 // ---------------------------------------------------------------- materialen met wind
 function windMat(m, amp, leafy) {
+  m.userData.wind = amp; m.userData.windLeafy = !!leafy; // 9.0: WebGPU-omzetting (nodeMats)
   m.onBeforeCompile = (sh) => {
     sh.uniforms.uTime = WIND.time; sh.uniforms.uWind = WIND.strength;
     sh.vertexShader = 'uniform float uTime; uniform float uWind;\n' + sh.vertexShader.replace('#include <begin_vertex>', `#include <begin_vertex>
@@ -192,7 +193,7 @@ export function treeLibrary(renderer, season = 'summer') {
 }
 // impostors: elk soort (variant 0) van opzij gerenderd in een atlas, getoond als twee gekruiste vlakken
 function makeImpostors(renderer, lib) {
-  const N = SPECIES_LIST.length, TW = 128, TH = 256; const rt = new THREE.WebGLRenderTarget(TW * N, TH, { samples: 4 });
+  const N = SPECIES_LIST.length, TW = 128, TH = 256; const rt = new (renderer.isWebGPURenderer ? THREE.RenderTarget : THREE.WebGLRenderTarget)(TW * N, TH, { samples: 4 }); // 9.0: ook voor WebGPU
   const scene = new THREE.Scene(); scene.add(new THREE.HemisphereLight(0xdfe8ff, 0x4a4030, 1.6)); const sun = new THREE.DirectionalLight(0xffffff, 2.2); sun.position.set(0.4, 1, 0.8); scene.add(sun);
   const prev = { rt: renderer.getRenderTarget(), col: renderer.getClearColor(new THREE.Color()), a: renderer.getClearAlpha(), vp: renderer.getViewport(new THREE.Vector4()), sc: renderer.getScissor(new THREE.Vector4()), st: renderer.getScissorTest() };
   renderer.setRenderTarget(rt); renderer.setClearColor(0x3a4a2a, 0); renderer.clear(); renderer.setScissorTest(true);

@@ -46,10 +46,10 @@ export function worldInfo(g) {
   for (const ch of W.chunks.values()) { if (!ch.ready) continue; C.ready++; const o = ch.osm || {}; C.buildings += o.buildings || 0; C.roads += o.roads || 0; C.water += o.water || 0; C.lamps += o.lamps || 0; C.ships += o.ships || 0;
     let t = 0; ch.group?.traverse(m => { if (m.isMesh) C.meshes++; if (m.name === 'trees') t += m.count; if (m.name === 'grass') C.grass += m.count; }); C.trees += t;
     if (!o.buildings && !t) C.emptyChunks.push(Math.round(ch.s0 / 100) / 10 + '–' + Math.round(ch.s1 / 100) / 10 + ' km'); }
-  const i = g.r?.renderer?.info, sc = scanInfo();
+  const st = g.r?.stats?.() || {}, sc = scanInfo();
   return { route: g.route?.data?.id, landuse: !!W.W?.lc, osmObjects: !!W.W?.feat, ...C, stationsBuilt: g.stationViews?.size ?? 0, stationsOnRoute: g.infra?.stations?.length ?? 0, trainsSim: g.traffic?.trains?.length ?? 0, trainsDrawn: g.views?.size ?? 0,
-    textures: { photoRes: sc.res || 'procedureel', photoLoaded: sc.loaded.length, photoAvailable: sc.available.length, photoFailed: sc.failed, gpuTextures: i?.memory?.textures, geometries: i?.memory?.geometries },
-    drawCalls: i?.render?.calls, triangles: i?.render?.triangles, droppedNaNGeometry: NAN_DROPPED.n, heapMB: performance.memory ? Math.round(performance.memory.usedJSHeapSize / 1048576) : null, resScale: g.r?.resScale ?? 1 };
+    textures: { photoRes: sc.res || 'procedureel', photoLoaded: sc.loaded.length, photoAvailable: sc.available.length, photoFailed: sc.failed, gpuTextures: st.textures, geometries: st.geometries },
+    renderer: g.r?.backend, drawCalls: st.calls, triangles: st.triangles, droppedNaNGeometry: NAN_DROPPED.n, heapMB: performance.memory ? Math.round(performance.memory.usedJSHeapSize / 1048576) : null, resScale: g.r?.resScale ?? 1 };
 }
 
 // ---------- scherm ----------

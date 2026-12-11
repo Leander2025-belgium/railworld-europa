@@ -34,6 +34,7 @@ function facadeTex(kind) {
 }
 // UV-schaling vanuit de instance-schaal (traveebreedte bay, verdiepinghoogte floor)
 function scaledUV(m, bay, floor) {
+  m.userData.uvScale = [bay, floor]; // 9.0: WebGPU-omzetting (nodeMats)
   m.onBeforeCompile = (sh) => {
     sh.vertexShader = sh.vertexShader.replace('#include <uv_vertex>', `#include <uv_vertex>
     #ifdef USE_INSTANCING

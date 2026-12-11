@@ -11,6 +11,7 @@ export const WIND = { time: { value: 0 }, strength: { value: 0.4 } };
 // windsterkte in de shader (0 = windstil … ±1,6 = storm), met vlagen; volgt het weer (weer.s.wind, zelf al traag geïnterpoleerd)
 export function windFromWeather(W, s, t = W.time.value) { const w = Math.max(0, s?.wind ?? 0.25), gust = 1 + 0.25 * Math.max(0, Math.sin(t * 0.21) * Math.sin(t * 0.53 + 1.3)) * Math.min(1, w * 1.5); W.strength.value = (0.08 + w * 1.15) * gust; return W.strength.value; }
 function windify(m, amp = 1) {
+  m.userData.wind = amp; // 9.0: WebGPU-omzetting (nodeMats)
   m.onBeforeCompile = (sh) => {
     sh.uniforms.uTime = WIND.time; sh.uniforms.uWind = WIND.strength;
     sh.vertexShader = 'uniform float uTime; uniform float uWind;\n' + sh.vertexShader.replace('#include <begin_vertex>', `#include <begin_vertex>
