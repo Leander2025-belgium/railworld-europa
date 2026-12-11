@@ -23,7 +23,7 @@
 | 9 | Interieurs 3.0 (restaurant- en slaaprijtuig) | ⚠ zoals 8.1 | — |
 | 10 | Live weer, geografisch, motregen/hagel/rijp | ✅ | Open-Meteo is in de testomgeving **niet bereikbaar**. Getest zijn de offline-terugval en de WMO-mapping, niet een echte API-respons. |
 | 11 | Gedocumenteerde fysica, framerate-onafhankelijk | ✅ test toegevoegd | Waarden per treintype zoals in 8.x |
-| 12 | Levend Europa (schepen, vliegtuigen, dieren) | ❌ | Wegverkeer, trams en reizigers bestonden al |
+| 12 | Levend Europa (schepen, vliegtuigen, dieren) | ⚠ **binnenvaart ✅** (vrachtschepen op echte OSM-rivieren/-kanalen, alleen waar het water ≥ ±40 m breed is; getest op de Rijn bij Boppard). Vliegtuigen en dieren ❌ | Vliegtuigen: er zitten geen luchthaven- of vliegroutegegevens in het pakket, en verzonnen routes zijn niet toegestaan. Schepen keren aan het einde van een vaarbaan en varen niet onder spoorbruggen door (de corridor heeft geen wateroppervlak). |
 | 15 | Gelicentieerde audio-opnames | ❌ | Geen opnames met geschikte licentie beschikbaar; het geluid blijft synthetisch |
 | 16 | KTX2/Draco/meshopt, workers | ⚠ | Streaming, LOD, pooling bestonden al; KTX2/Draco niet toegevoegd |
 | 17 | 30/60 FPS op MacBook Air M4 | ❓ **niet gemeten** | Geen M4-hardware beschikbaar. Er is geen claim. Nieuw: ingebouwde **prestatietest** (Instellingen → Prestaties) die je zelf op de MacBook kunt draaien; het JSON-rapport levert de echte cijfers. Zie PERFORMANCE.md. |

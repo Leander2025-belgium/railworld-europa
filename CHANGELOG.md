@@ -8,6 +8,9 @@
 * Diagnose: draw calls en driehoeken tellen nu alle renderpasses van een frame (voorheen alleen de laatste post-processingpass).
 * **Omlopende stationswissels**: tongen draaien om de hiel en lopen in ±3 s om volgens rijweg en spoorbezetting van de beveiliging.
 * **Wind in vegetatie volgt het weer** (was vast): mist bijna windstil, storm sterk, met vlagen.
+* **Binnenvaart**: droge-lading-, container-, tank- en duwschepen varen over echte OSM-rivieren en -kanalen, alleen waar het landgebruiksraster breed water toont.
+* Rivieren en meren: het wateroppervlak had een dambordpatroon met gaten (schuine rasterbemonstering sloeg cellen over); opgelost.
+* Wissels: een volledig omgelopen wissel trilde (liep elk frame een stukje terug); opgelost.
 
 ### Netwerk: 175 routes, 26.151 km, 3.009 stations, 15 landen
 * **105 nieuwe echte routes** (`tools/routegen/routes90b.py`, gegenereerd met `bash tools/routegen/gen90b.sh`).
