@@ -147,13 +147,23 @@ export function landTexture(W, ch, season) {
   const C = lc.C; x0 = Math.floor(x0 / C) * C; z0 = Math.floor(z0 / C) * C; const nx = Math.ceil((x1 - x0) / C) + 1, nz = Math.ceil((z1 - z0) / C) + 1;
   const data = new Uint8Array(nx * nz * 4), o = [0, 0, 0, 0], T = W.terrain; let any = 0;
   const g = c => Math.round(255 * Math.pow(clamp(c, 0, 1), 1)); // waarden zijn al "sRGB-achtig" (lineair → sRGB gebeurt via colorSpace)
+  const cor = corridorMask(W, ch, x0, z0, nx, nz, C);
   for (let j = 0; j < nz; j++) for (let i = 0; i < nx; i++) {
+    if (cor[j * nx + i]) continue; // 9.0: spoorcorridor (ook stationssporen en bundels) blijft grind – geen gras tussen de sporen
     const x = x0 + (i + 0.5) * C, z = z0 + (j + 0.5) * C; const cls = lc.at(x, z); if (!cls) continue; const v = lc.variant(x, z); if (!T.lcColor(cls, v, season, o)) continue;
     const k = (j * nx + i) * 4; data[k] = g(o[0]); data[k + 1] = g(o[1]); data[k + 2] = g(o[2]); data[k + 3] = o[3] * 32 + (v % 32); any++;
   }
   if (!any) return null;
   const tex = new THREE.DataTexture(data, nx, nz, THREE.RGBAFormat); tex.colorSpace = THREE.SRGBColorSpace; tex.magFilter = THREE.LinearFilter; tex.minFilter = THREE.LinearFilter; tex.generateMipmaps = false; tex.needsUpdate = true;
   return { tex, x0: x0 - ch.bx, z0: z0 - ch.bz, w: nx * C, h: nz * C, n: [nx, nz], base: [((ch.bx % 900) + 900) % 900, ((ch.bz % 900) + 900) % 900] };
+}
+// 9.0: cellen waarvan het midden binnen de spoorcorridor (corridorHalf, incl. stations, bundels en zijsporen) ligt
+export function corridorMask(W, ch, x0, z0, nx, nz, C) {
+  const M = new Uint8Array(nx * nz), R = W.route, T = W.terrain, F = {}, st = C * 0.4, L = R.L ?? Infinity;
+  for (let s = Math.max(0, ch.s0 - 150); s <= Math.min(L, ch.s1 + 150); s += st) { R.frame(s, F);
+    for (const side of [-1, 1]) { const half = T.corridorHalf(s, side) + 1.5 - C * 0.5;
+      for (let l = 0; l <= half; l += st) { const lat = l * side, x = F.x - F.tz * lat, z = F.z + F.tx * lat; const i = Math.floor((x - x0) / C), j = Math.floor((z - z0) / C); if (i >= 0 && j >= 0 && i < nx && j < nz) M[j * nx + i] = 1; } } }
+  return M;
 }
 // terreinmateriaal met landgebruiktextuur (één programma voor alle chunks; uniforms per chunk)
 export function landMaterial(baseMat, lt) {
