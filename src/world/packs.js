@@ -11,6 +11,11 @@ export class PackManager {
   async status(pk) { const c = await caches.open(CACHE); let have = 0, bytes = 0, stale = 0;
     for (const f of pk.files) { const r = await c.match(this.url(f)); if (!r) continue; if (r.headers.get('x-sha256') === f.h) { have++; bytes += f.b; } else stale++; }
     return { have, total: pk.files.length, bytes, need: pk.bytes - bytes, stale, installed: have === pk.files.length, running: this.jobs.has(pk.id) }; }
+  // 9.0: staan de bestanden al in deze installatie (volledige release, lokale server)? Dan is downloaden nooit nodig.
+  async local(pk, onProgress = () => { }) { if (this._local?.has(pk.id)) return this._local.get(pk.id); let ok = 0, i = 0; const miss = []; const list = pk.files;
+    const one = async (f) => { try { const r = await fetch(this.url(f), { method: 'HEAD', cache: 'no-store' }); if (r.ok) ok++; else miss.push(f.p); } catch { miss.push(f.p); } };
+    while (i < list.length) { await Promise.all(list.slice(i, i + 12).map(one)); i += 12; onProgress(Math.min(i, list.length), list.length); }
+    const res = { ok, total: list.length, missing: miss, complete: ok === list.length }; (this._local || (this._local = new Map())).set(pk.id, res); return res; }
   async space() { try { return await navigator.storage.estimate(); } catch { return null; } }
   // install of update: onProgress({ done, total, bytes, file }); pauzeren = pause(id); hervatten = opnieuw install()
   async install(pk, onProgress = () => { }) {

@@ -134,7 +134,7 @@ export function buildVegetation(ctx, ch, group, opts) {
       const tint = reed ? [0.95, 0.9, 0.62] : season === 'autumn' ? [0.95, 0.8, 0.5] : [0.85 + rnd() * 0.2, 0.9 + rnd() * 0.15, 0.7 + rnd() * 0.2];
       if (!reed && S.flowers && rnd() < (season === 'spring' ? 0.18 : 0.08)) fm.push([tmp.matrix.clone(), new THREE.Color(...(rnd() < 0.5 ? S.flowers : [0.9, 0.3, 0.35]))]); else gm.push([tmp.matrix.clone(), new THREE.Color(...tint)]);
     }
-    for (const [L, m] of [[gm, M.grass], [fm, M.flowers]]) { if (!L.length) continue; const im = new THREE.InstancedMesh(grassGeo(), m, L.length); L.forEach(([mm, c], i) => { im.setMatrixAt(i, mm); im.setColorAt(i, c); }); im.receiveShadow = true; im.computeBoundingSphere(); group.add(im); meshes.push(im); }
+    for (const [L, m] of [[gm, M.grass], [fm, M.flowers]]) { if (!L.length) continue; const im = new THREE.InstancedMesh(grassGeo(), m, L.length); im.name = m === M.grass ? 'grass' : 'flowers'; L.forEach(([mm, c], i) => { im.setMatrixAt(i, mm); im.setColorAt(i, c); }); im.receiveShadow = true; im.computeBoundingSphere(); group.add(im); meshes.push(im); }
   }
   return meshes;
 }

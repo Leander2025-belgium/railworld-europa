@@ -219,7 +219,7 @@ export function buildTreeInstances(lib, list, lod, group, disposables) {
     if (lod >= 2) { if (!K.impostor) continue; parts.push([K.impostor, lib.impostorMat]); }
     else { const geo = K.variants[+v][lod ? 'lod1' : 'lod0']; parts.push([geo.wood, K.wood]); if (!K.bare) parts.push([geo.leaves, K.leaf]); }
     for (const [geo, mat] of parts) {
-      const im = new THREE.InstancedMesh(geo, mat, L.length); L.forEach((t, i) => { Q.setFromAxisAngle(THREE.Object3D.DEFAULT_UP, t.rot); S.set(t.scale, t.scale * t.sy, t.scale); P.set(t.x, t.y, t.z); M.compose(P, Q, S); im.setMatrixAt(i, M); if (mat !== K.wood) im.setColorAt(i, C.setRGB(t.col[0], t.col[1], t.col[2])); });
+      const im = new THREE.InstancedMesh(geo, mat, L.length); im.name = 'trees'; L.forEach((t, i) => { Q.setFromAxisAngle(THREE.Object3D.DEFAULT_UP, t.rot); S.set(t.scale, t.scale * t.sy, t.scale); P.set(t.x, t.y, t.z); M.compose(P, Q, S); im.setMatrixAt(i, M); if (mat !== K.wood) im.setColorAt(i, C.setRGB(t.col[0], t.col[1], t.col[2])); });
       im.castShadow = lod < 2; im.receiveShadow = true; im.computeBoundingSphere(); group.add(im); out.push(im);
     }
   }

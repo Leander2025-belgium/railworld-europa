@@ -11,6 +11,8 @@ const DIM_FALLBACK = { ballast: 2, concrete: 2, paving: 2, asphalt: 3, brick: 1,
 export function scanDim(name) { const d = state.manifest?.materials?.[name]?.dimensionsMM; return d ? d[0] / 1000 : (DIM_FALLBACK[name] || 2); }
 
 const loader = new THREE.TextureLoader();
+export const SCAN_FAIL = []; // 9.0 diagnose: fototexturen die niet geladen konden worden
+export function scanInfo() { return { res: state.res, loaded: [...state.sets.keys()], failed: [...SCAN_FAIL], available: Object.keys(state.manifest?.materials || {}) }; }
 function load(url, srgb) { return new Promise((res, rej) => loader.load(url, t => { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8; if (srgb) t.colorSpace = THREE.SRGBColorSpace; res(t); }, undefined, rej)); }
 
 // Laadt de gescande sets voor de gevraagde resolutie. Fouten (offline, pakket niet geïnstalleerd) → procedurele terugval.
@@ -20,7 +22,7 @@ export async function loadScanned(res, names, base = new URL('../../', import.me
   const want = names || Object.keys(state.manifest.materials);
   const pick = (n) => { const f = state.manifest.materials[n]?.files || {}; for (const r of [res, '2k', '1k']) if (f[r + '/diff'] && f[r + '/nor'] && f[r + '/arm']) return r; return null; };
   await Promise.all(want.map(async n => { const r = pick(n); if (!r) return; const p = (k) => new URL(`assets/pbr/${r}/${n}_${k}.jpg`, base).href;
-    try { const [diff, nor, arm] = await Promise.all([load(p('diff'), true), load(p('nor'), false), load(p('arm'), false)]); state.sets.set(n, { diff, nor, arm, res: r, dim: scanDim(n) }); } catch (e) { /* 4k-pakket niet geïnstalleerd of offline */ } }));
+    try { const [diff, nor, arm] = await Promise.all([load(p('diff'), true), load(p('nor'), false), load(p('arm'), false)]); state.sets.set(n, { diff, nor, arm, res: r, dim: scanDim(n) }); } catch (e) { SCAN_FAIL.push(n + ' (' + r + ')'); /* 4k-pakket niet geïnstalleerd of offline */ } }));
   state.ready = state.sets.size > 0; return state.ready;
 }
 export function hasScan(name) { return state.sets.has(name); }

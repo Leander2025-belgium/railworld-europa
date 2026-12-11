@@ -18,6 +18,10 @@ import { bus } from './core/util.js';
 import { ecoActive, watchBattery } from './core/energy.js';
 
 const CAMS = { driver: ['cab', 'chase', 'side', 'drone', 'trackside', 'platform', 'cinematic', 'free', 'photo'], passenger: ['fp', 'tp', 'chase', 'side', 'drone', 'trackside', 'platform', 'cinematic', 'free', 'photo'], conductor: ['fp', 'tp', 'chase', 'side', 'drone', 'trackside', 'cinematic', 'free', 'photo'], dispatcher: ['drone', 'free', 'trackside'] };
+// 9.0 diagnose: laatste 50 fouten bijhouden (zichtbaar in het diagnosescherm)
+export const ERRORS = []; const pushErr = (m) => { ERRORS.push({ t: new Date().toISOString().slice(11, 19), m: String(m).slice(0, 300) }); if (ERRORS.length > 50) ERRORS.shift(); };
+addEventListener('error', e => pushErr(e.message + (e.filename ? ' @ ' + e.filename.split('/').pop() + ':' + e.lineno : ''))); addEventListener('unhandledrejection', e => pushErr('Promise: ' + (e.reason?.message || e.reason)));
+{ const ce = console.error.bind(console); console.error = (...a) => { pushErr(a.map(x => x?.message || x).join(' ')); ce(...a); }; }
 class App {
   async init() {
     await loadLang(settings.lang); applyI18n();
@@ -26,7 +30,7 @@ class App {
     const on = (id, f) => document.getElementById(id).onclick = f;
     on('btnContinue', () => this.loadSave(this.saves.latest().id)); on('btnNew', () => this.ui.newRide()); on('btnFree', () => { this.freeMode = true; this.ui.newRide('passenger'); });
     on('btnDriver', () => this.ui.newRide('driver')); on('btnPassenger', () => this.ui.newRide('passenger')); on('btnConductor', () => this.ui.newRide('conductor')); on('btnDispatcher', () => this.ui.newRide('dispatcher'));
-    on('btnCareer', () => this.ui.career()); on('btnCollection', () => this.ui.collection()); on('btnMap', () => this.ui.worldMap()); on('btnSettings', () => this.ui.settingsScreen()); on('btnPacks', () => this.ui.packsScreen()); // 9.0
+    on('btnCareer', () => this.ui.career()); on('btnCollection', () => this.ui.collection()); on('btnMap', () => this.ui.worldMap()); on('btnSettings', () => this.ui.settingsScreen()); on('btnPacks', () => this.ui.packsScreen()); on('btnDiag', () => import('./ui/diagnostics.js').then(m => m.diagnosticsScreen(this.ui))); // 9.0 // 9.0
     on('btnChallenges', () => challengesScreen(this.ui)); on('btnRandom', () => randomRide(this)); on('btnPlanner', () => journeyPlanner(this.ui)); on('btnScenEd', () => scenarioEditor(this.ui)); on('btnLivEd', () => liveryEditor(this.ui)); // 7.2 (P3)
     on('btnTutorial', () => this.start({ route: DEFAULT_ROUTE, mode: 'driver', trainId: 'br430', dir: 1, from: 'celle', to: 'isernhagen', time: 10 * 3600 + 600, season: 'spring', weather: 'clear', dynamicWeather: false, difficulty: 'advanced', traffic: true, events: false, tutorial: true }));
     document.querySelectorAll('[data-back]').forEach(b => b.onclick = () => this.ui.menu());
@@ -35,7 +39,7 @@ class App {
     bus.on('autosave', () => this.saveTo('auto', true)); bus.on('drive:finished', d => this.finishDrive(d)); bus.on('journey:done', d => this.ui.toast(t('msg.arrivedDest', { st: d.st.name }), 'good'));
     bus.on('disruption', ({ e, what }) => { if (what === 'start') this.ui.toast('⚠ ' + t('ev.' + e.kind) + (e.train ? ' · ' + e.train : '') + (e.v ? ' · ' + e.v + ' km/h' : ''), 'info'); });
     addEventListener('pointerdown', () => audio.resume(), { once: false });
-    window.__app = this; watchBattery();
+    window.__app = this; window.__errors = ERRORS; watchBattery();
   }
   async selectRoute(id) { this.data = await loadRoute(id); return this.data; }
   async start(cfg) {
@@ -83,6 +87,7 @@ class App {
     if (I.hit('KeyN')) { const el = document.getElementById('phone'); if (el.hidden) this.ui.phone(); else el.hidden = true; }
     if (I.hit('F3')) { settings.showDiag = !settings.showDiag; }
     if (I.hit('F4')) this.ui.exportDiag();
+    if (I.hit('F6')) import('./ui/diagnostics.js').then(m => m.diagnosticsScreen(this.ui)); // 9.0 uitgebreide diagnose
     if (I.hit('F1')) { g.paused = true; this.ui.help(); }
     if (I.hit('F5')) this.saveTo('1');
     if (I.hit('KeyM')) { audio.on = !audio.on; audio.setVolumes(); }

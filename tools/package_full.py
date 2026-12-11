@@ -21,6 +21,8 @@ OUT = os.path.abspath(args[0] if args else f'RAILWORLD-EUROPE-{VERSION}-FULL.zip
 TOP = f'RAILWORLD-EUROPE-{VERSION}'
 STORE = ('.gz', '.png', '.jpg', '.jpeg', '.webp', '.ogg', '.mp3', '.m4a', '.zip', '.ktx2', '.woff2')
 
+# 9.0: pakketmanifest (SHA-256 per bestand) altijd vlak voor het inpakken opnieuw bouwen, anders mislukken pakketcontroles in de game
+subprocess.run(['node', 'tools/worldpacks/build.mjs'], cwd=ROOT, check=True, stdout=subprocess.DEVNULL)
 files = subprocess.run(['git', 'ls-files', '-z'], cwd=ROOT, capture_output=True, check=True).stdout.decode().split('\0')
 files = sorted(f for f in files if f and os.path.isfile(os.path.join(ROOT, f)))
 missing = [f for f in subprocess.run(['git', 'ls-files', '-z'], cwd=ROOT, capture_output=True).stdout.decode().split('\0') if f and not os.path.exists(os.path.join(ROOT, f))]
