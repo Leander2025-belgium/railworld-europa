@@ -5,6 +5,7 @@ import { ORIGIN, anchor, unanchor, maybeShift } from './origin.js';
 import { TerrainCore, chunkCols, computeChunk, computeFar } from './terrainCore.js';
 import { buildTrackChunk, prepareStatic, updateSignalVisual } from '../railway/trackMesh.js';
 import { buildScenery, overpassList, buildRivers, updateCrossing } from './scenery.js';
+import { updatePoints } from '../railway/points.js';
 import { buildVegetation, WIND } from './vegetation.js';
 import { buildBuildings } from './buildings.js';
 import { loadLandCover, LandCover } from './landcover.js';
@@ -152,7 +153,7 @@ export class World {
         let tm = this.terrainMat; if (W.lc && ch.lod === 0) { const lt = landTexture(W, ch, this.season); if (lt) { tm = landMaterial(this.terrainMat, lt); ch.dyn0 = lt; } }
         const m = new THREE.Mesh(geo, tm); m.receiveShadow = true; ch.group.add(m); ch.terrain = m; break;
       }
-      case 1: ch.dyn = { signals: [], crossings: [], turbines: [], yardTracks: [], disposables: [] }; buildTrackChunk(W, ch, ch.group, ch.dyn); break;
+      case 1: ch.dyn = { signals: [], crossings: [], turbines: [], yardTracks: [], disposables: [], points: [] }; buildTrackChunk(W, ch, ch.group, ch.dyn); break;
       case 2: buildScenery(W, ch, ch.group, ch.dyn); break;
       case 3: buildVegetation(W, ch, ch.group, { renderer: this.r.renderer, season: this.season, snow: this.snow, density: g.trees, grass: ch.lod === 0 ? g.grass : 0, blocked: (x, z, s, l, gr) => this.blocked(x, z, s, l, gr) }); scatterChunkAssets(W, ch, (x, z, s, l, gr) => this.blocked(x, z, s, l, gr), this.assetDensity ?? 1); break;
       case 4: if (W.feat) { ch.osm = buildOsmChunk(W, ch, ch.group, ch.dyn, { density: Math.min(1, g.buildings * 1.6 + 0.2), lamps: g.buildings >= 0.7, /* 9.0: straatverlichting vanaf medium */ blocked: (P, c, cls) => this.osmBlocked(P, c, cls) }); if (!ch.osm.buildings && !W.lc.has(ch.group ? ch.bx : 0, ch.bz)) buildBuildings(W, ch, ch.group, { density: g.buildings, snow: this.snow, blocked: (x, z, s, l) => this.blocked(x, z, s, l) }); }
@@ -208,6 +209,8 @@ export class World {
       if (near2) for (const e of ch.dyn.signals) updateSignalVisual(e, t);
       for (const tb of ch.dyn.turbines) tb.rot.rotation.x += tb.sp * dt; }
   }
+  // 9.0 omlopende wissels: stationswissel ligt afbuigend als een trein op/naar dat stationsspoor is toegewezen of de beveiliging er een rijweg naar heeft ingesteld
+  updatePoints(trains, ilk, dt) { for (const ch of this.chunks.values()) if (ch.ready && ch.dyn?.points?.length && Math.abs((ch.s0 + ch.s1) / 2 - this.camS) < 3000) for (const P of ch.dyn.points) updatePoints(P, trains, ilk, dt); }
   updateCrossings(trains, dt, t) { for (const ch of this.chunks.values()) if (ch.ready && ch.dyn) for (const c of ch.dyn.crossings) updateCrossing(c, trains, dt, this.W.route, t); }
   readyAround(s, range = 1500) { for (let i = Math.max(0, Math.floor((s - range) / CH)); i <= Math.floor((s + range) / CH); i++) { if (i * CH >= this.W.route.L) break; const c = this.chunks.get(i); if (!c || !c.ready) return false; } return true; }
   loadedRange() { const r = [...this.chunks.values()].filter(c => c.ready); return { n: r.length, total: this.chunks.size, queue: this.queue.length + this.pending.size }; }

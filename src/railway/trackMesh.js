@@ -17,7 +17,7 @@ export function trackLatFn(tr) {
 // 9.0: wisselgeometrie: wisselliggers van de tong tot voorbij het puntstuk, wisselstangen, puntstuk (hartstuk) en geleiderails.
 // lf = laterale ligging van het afbuigende spoor, m = ligging van het hoofdspoor, sw = wisselbegin (tong), dirn = richting naar het afbuigende spoor.
 const _T = {};
-export function turnout(B, R, base, lf, m, sw, dirn) {
+export function turnout(B, R, base, lf, m, sw, dirn, blades = null) {
   const hg = R.halfGauge, sg = Math.sign(lf(sw + dirn * 40) - m) || 1, steel = mat('rail'), bearer = colorMat(0x8f8a82, 0.92), dark = colorMat(0x3a3b3e, 0.5, 0.7);
   let sF = null, sE = sw; for (let d = 0.5; d < 120; d += 0.5) { const s = sw + dirn * d, off = Math.abs(lf(s) - m); if (sF === null && off >= 2 * hg) sF = s; if (off >= 2 * hg + 2.2) { sE = s; break; } sE = s; }
   if (sF === null) return 0;
@@ -27,7 +27,21 @@ export function turnout(B, R, base, lf, m, sw, dirn) {
   // wisselstangen bij de tongpunt
   for (const d of [0.5, 1.3]) { R.pos(sw + dirn * d, m, -0.11, _T); B.box(dark, _T.x - base.x, _T.y, _T.z - base.z, 0.07, 0.05, 2 * hg + 0.3, yaw); }
   // tongen: smalle, taps toelopende rails tegen de hoofdspoorstaaf (12 m)
-  for (const side of [1, -1]) { const lr = m + side * hg; for (let k = 0; k < 6; k++) { const a = sw + dirn * k * 2, b = sw + dirn * (k + 1) * 2, la = lf(a) + side * hg, lb = lf(b) + side * hg; const pa = R.pos(a, la, -0.07, {}), pb = R.pos(b, lb, -0.07, {}); B.beam(steel, [pa.x - base.x, pa.y, pa.z - base.z], [pb.x - base.x, pb.y, pb.z - base.z], 0.12, 0.03 + 0.012 * k); if (Math.abs(lb - lr) > 0.2) break; } }
+  // 9.0 tongen: rechte tong (kant sg, tegen de rechte buitenstaaf) en gebogen tong (kant -sg, volgt het afbuigende spoor), 12 m, taps.
+  // Met `blades` (stationswissels) worden het aparte meshes die om de hiel draaien (omlopen); anders vast in de rechtdoorstand (zijsporen).
+  const TH = 0.115, LEN = 12, tipLat = (curved, s) => curved ? lf(s) - sg * (hg - 0.04) : m + sg * (hg - 0.04);
+  for (const curved of [false, true]) {
+    const heel = R.pos(sw + dirn * LEN, tipLat(curved, sw + dirn * LEN), -0.07, {}), Bb = blades ? new Batch() : B, ox = blades ? heel.x : base.x, oz = blades ? heel.z : base.z, oy = blades ? heel.y : 0;
+    const fixedOpen = !blades && curved ? TH : 0; // rechtdoor: gebogen tong ligt open (naar sg)
+    for (let k = 0; k < 6; k++) { const a = sw + dirn * k * 2, b = sw + dirn * (k + 1) * 2, oa = fixedOpen * (1 - k / 6), ob = fixedOpen * (1 - (k + 1) / 6);
+      const pa = R.pos(a, tipLat(curved, a) + sg * oa, -0.07, {}), pb = R.pos(b, tipLat(curved, b) + sg * ob, -0.07, {}); Bb.beam(steel, [pa.x - ox, pa.y - oy, pa.z - oz], [pb.x - ox, pb.y - oy, pb.z - oz], 0.12, 0.03 + 0.012 * k); }
+    if (blades) { const piv = new THREE.Group(); piv.position.set(heel.x - base.x, heel.y, heel.z - base.z); Bb.build(piv); blades.group.add(piv);
+      // draaihoek waarbij de tongpunt TH zijwaarts beweegt: punt r t.o.v. de hiel verplaatst bij rotatie a over (r.z, -r.x)·a
+      const tip = R.pos(sw, tipLat(curved, sw), -0.07, {}), rx = tip.x - heel.x, rz = tip.z - heel.z;
+      const r2 = rx * rx + rz * rz, dir = curved ? sg : -sg; /* open richting: gebogen tong opent naar sg, rechte naar -sg */
+      const LATV = R.pos(sw, 1, 0, {}), L0 = R.pos(sw, 0, 0, {}), lx = LATV.x - L0.x, lz = LATV.z - L0.z; // echte +lat-richting uit de route
+      piv.userData.aOpen = TH * dir * (rz * lx - rx * lz) / r2; piv.userData.curved = curved; blades.list.push(piv); }
+  }
   // puntstuk: V-vormig hartstuk waar de binnenste afbuigende staaf de hoofdspoorstaaf kruist
   const pf = R.pos(sF, m + sg * hg, -0.06, {}), pa = R.pos(sF - dirn * 2.2, m + sg * hg, -0.06, {}), pb = R.pos(sF + dirn * 1.4, lf(sF + dirn * 1.4) - sg * hg, -0.06, {});
   B.beam(dark, [pa.x - base.x, pa.y, pa.z - base.z], [pf.x - base.x, pf.y, pf.z - base.z], 0.16, 0.12); B.beam(dark, [pf.x - base.x, pf.y, pf.z - base.z], [pb.x - base.x, pb.y, pb.z - base.z], 0.16, 0.12);
@@ -87,7 +101,7 @@ export function buildTrackChunk(W, ch, group, dyn) {
       for (const o of [-R.halfGauge, R.halfGauge]) { B.add(mat('rail'), sweep(R, base, PROFILE.rail, s => lf(s) + o, lo, hi, 4, 10)); B.add(mat('railHead'), sweep(R, base, PROFILE.railHead, s => lf(s) + o, lo, hi, 4, 10)); }
       electrified.push({ lat: lf, from: lo, to: hi, station: true });
       // wisselaandrijving + puntstuk
-      for (const [sw, to] of [[tr.sA, tr.sB], [tr.sD, tr.sC]]) if (sw >= s0 && sw < s1) turnout(B, R, base, lf, tr.dir * MAIN_LAT, sw, Math.sign(to - sw));
+      for (const [sw, to] of [[tr.sA, tr.sB], [tr.sD, tr.sC]]) if (sw >= s0 && sw < s1) { const bl = { group: new THREE.Group(), list: [] }; if (turnout(B, R, base, lf, tr.dir * MAIN_LAT, sw, Math.sign(to - sw), bl)) { group.add(bl.group); dyn.points?.push({ st, tr, sw, k: 0, blades: bl.list }); } }
       for (const sw of [tr.sA, tr.sD]) if (ins(sw)) { R.pos(sw, tr.dir * (MAIN_LAT + 1.6), 0, F); const yaw = R.heading(sw); B.box(colorMat(0x5c6066, 0.6, 0.5), F.x - base.x, F.y - 0.05, F.z - base.z, 1.4, 0.35, 0.5, yaw); }
     }
   }

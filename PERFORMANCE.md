@@ -25,6 +25,23 @@ De profielen bestaan in `src/core/settings.js`: `battery`, `verylow`, `low`, `me
 - VRAM-gebruik (niet uitleesbaar onder SwiftShader).
 - Langeduurstabiliteit > 1 uur op echte hardware.
 
+## Ingebouwde prestatietest (voor je eigen MacBook)
+Instellingen → **Prestaties** → **⏱ Prestatietest starten**. De test:
+- rijdt met een vaste camera (55 m/s, 14 m boven het spoor) 40 s over **Köln – Frankfurt** (stad, stations, tunnels, snelle lijn), na 6 s opwarmen;
+- doet dat achtereenvolgens met `m4battery`, `m4balanced` en `m4quality`; dynamische resolutie, adaptieve kwaliteit en FPS-limiet staan tijdens de test uit
+  (daarna worden je eigen instellingen hersteld);
+- toont per profiel gemiddelde FPS, 1%-low, frametijd p50/p95/p99, CPU-tijd per frame, draw calls en JS-heap, plus een **advies** (zwaarste profiel dat
+  stabiel 60 FPS haalt, anders 30 FPS);
+- kan het rapport als JSON downloaden. Stuur dat bestand mee, dan komen de echte M4-cijfers in deze tabel.
+
+Beperkingen: de browser begrenst frames op de verversingsfrequentie van het scherm (60 of 120 Hz), dus meer dan dat wordt niet gemeten; GPU-tijd,
+temperatuur en stroomverbruik zijn in de browser niet betrouwbaar uitleesbaar en worden niet gerapporteerd.
+
+## Energiebesparing
+Instellingen → Prestaties → **Energiebesparing**: *Uit*, *Altijd aan* of *Automatisch op batterij* (< 50 % en niet aan de lader).
+Actief = max. 30 FPS en renderresolutie ≤ 85 %. *Automatisch* gebruikt de Battery Status API, die Safari niet aanbiedt: kies in Safari *Altijd aan*.
+Bestond al: geen rendering in een verborgen tabblad, max. 10 FPS in pauze, dynamische resolutie en adaptieve kwaliteitstrappen (automatische lastverlaging).
+
 ## Hoe zelf meten
 1. `python3 -m http.server 8080` en open `http://localhost:8080`.
 2. Control Center: `http://localhost:8080/tools/control/` toont live FPS, frametijd, heap en actieve chunks van een spel dat in een ander tabblad van dezelfde server draait.

@@ -83,6 +83,27 @@ test('9.0 wissels: elke stationswissel krijgt wisselliggers, tongen, puntstuk en
   assert.ok(n >= 4, 'te weinig wissels getest: ' + n);
 });
 
+test('9.0 omlopende wissels: tongpunten bewegen 11,5 cm zijwaarts, de juiste kant op, volgens rijweg/bezetting', async () => {
+  const THREE = await import('three'); const { turnout, trackLatFn } = await import('../src/railway/trackMesh.js'); const { MAIN_LAT } = await import('../src/world/routeCore.js');
+  const { updatePoints, THROW_S } = await import('../src/railway/points.js'); const { Batch } = await import('../src/rendering/geo.js');
+  const W = await buildWorld('hamburg-hannover'); const R = W.route; let n = 0;
+  for (const st of W.infra.stations.slice(0, 5)) for (const tr of st.tracks.filter(t => !t.main)) {
+    const m = tr.dir * MAIN_LAT, lf = trackLatFn(tr), sw = tr.sA, dirn = Math.sign(tr.sB - tr.sA), sg = Math.sign(lf(sw + dirn * 40) - m);
+    const bl = { group: new THREE.Group(), list: [] }; assert.equal(turnout(new Batch(), R, { x: 0, z: 0 }, lf, m, sw, dirn, bl), 1);
+    assert.equal(bl.list.length, 2); const P = { st, tr, k: 0, blades: bl.list };
+    const tipLat = (piv) => { piv.updateMatrixWorld(true); let sum = 0, n = 0; const v = new THREE.Vector3(); // gemiddelde dwarspositie van alle hoekpunten van de tongpunt
+      piv.traverse(o => { if (!o.isMesh) return; const a = o.geometry.attributes.position; for (let i = 0; i < a.count; i++) { v.fromBufferAttribute(a, i).applyMatrix4(o.matrixWorld); const q = R.nearest(v.x, v.z, 30); if (q && Math.abs(q.s - sw) < 0.6) { sum += q.lat; n++; } } }); return sum / n; };
+    const ilk = { rt: () => null, trackOcc: new Map() }; updatePoints(P, [], ilk, 0.01);
+    const c0 = tipLat(bl.list.find(b => b.userData.curved)), s0 = tipLat(bl.list.find(b => !b.userData.curved));
+    ilk.trackOcc.set(tr.id, new Set(['x'])); for (let i = 0; i < 10; i++) updatePoints(P, [], ilk, THROW_S / 5); assert.equal(P.k, 1);
+    const c1 = tipLat(bl.list.find(b => b.userData.curved)), s1 = tipLat(bl.list.find(b => !b.userData.curved));
+    // afbuigend: gebogen tong sluit (beweegt -sg), rechte tong opent (beweegt -sg)
+    assert.ok(Math.abs(Math.abs(c1 - c0) - 0.115) < 0.012 && Math.sign(c1 - c0) === -sg, tr.id + ' gebogen ' + (c1 - c0) + ' sg ' + sg);
+    assert.ok(Math.abs(Math.abs(s1 - s0) - 0.115) < 0.012 && Math.sign(s1 - s0) === -sg, tr.id + ' recht ' + (s1 - s0));
+    n++; }
+  assert.ok(n >= 3, 'te weinig wissels: ' + n);
+});
+
 test('9.0 tunnels: buis met textuurcoördinaten en roetkleuren, dienstpaden, nissen en verlichting worden gebouwd', async () => {
   const ctx = new Proxy(function () {}, { get: (t, k) => k === 'data' ? new Uint8ClampedArray(4 * 256 * 256) : ctx, apply: () => ctx, set: () => true });
   globalThis.document ??= { createElement: () => ({ getContext: () => ctx, width: 0, height: 0, style: {} }) };

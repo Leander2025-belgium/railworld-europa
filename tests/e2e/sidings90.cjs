@@ -28,7 +28,8 @@ const { chromium } = require('playwright'); const { serve, BASE } = require('./s
     await p.waitForTimeout(25000);
     await p.screenshot({ path: path.join(OUT, `sidings90_${id}_${what}.png`), timeout: 300000 }).catch(e => errs.push('shot ' + e.message));
     r.meshes = await p.evaluate(() => { let n = 0; window.__game.scene.traverse(o => { if (o.isMesh) n++; }); return n; });
+    r.points = await p.evaluate(() => { const P = [...window.__game.world.chunks.values()].flatMap(c => c.dyn?.points || []); return { n: P.length, thrown: P.filter(x => x.k > 0.99).length, moving: P.filter(x => x.k > 0 && x.k < 1).length, blades: P.reduce((a, x) => a + x.blades.length, 0) }; });
   } catch (e) { r.fail = e.message.slice(0, 300); }
-  r.errors = errs; r.pass = !r.fail && !errs.length && !!r.pick?.s; console.log(JSON.stringify(r));
+  r.errors = errs; r.pass = !r.fail && !errs.length && !!r.pick?.s && (what !== 'switch' || (r.points?.n > 0 && r.points.blades === 2 * r.points.n)); console.log(JSON.stringify(r));
   await b.close(); process.exit(r.pass ? 0 : 1);
 })();

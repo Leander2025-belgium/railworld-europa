@@ -15,6 +15,7 @@ import { settings, gfx } from './core/settings.js';
 import { SaveStore } from './save/save.js';
 import { audio } from './audio/audio.js';
 import { bus } from './core/util.js';
+import { ecoActive, watchBattery } from './core/energy.js';
 
 const CAMS = { driver: ['cab', 'chase', 'side', 'drone', 'trackside', 'platform', 'cinematic', 'free', 'photo'], passenger: ['fp', 'tp', 'chase', 'side', 'drone', 'trackside', 'platform', 'cinematic', 'free', 'photo'], conductor: ['fp', 'tp', 'chase', 'side', 'drone', 'trackside', 'cinematic', 'free', 'photo'], dispatcher: ['drone', 'free', 'trackside'] };
 class App {
@@ -34,7 +35,7 @@ class App {
     bus.on('autosave', () => this.saveTo('auto', true)); bus.on('drive:finished', d => this.finishDrive(d)); bus.on('journey:done', d => this.ui.toast(t('msg.arrivedDest', { st: d.st.name }), 'good'));
     bus.on('disruption', ({ e, what }) => { if (what === 'start') this.ui.toast('⚠ ' + t('ev.' + e.kind) + (e.train ? ' · ' + e.train : '') + (e.v ? ' · ' + e.v + ' km/h' : ''), 'info'); });
     addEventListener('pointerdown', () => audio.resume(), { once: false });
-    window.__app = this;
+    window.__app = this; watchBattery();
   }
   async selectRoute(id) { this.data = await loadRoute(id); return this.data; }
   async start(cfg) {
@@ -58,7 +59,7 @@ class App {
   }
   loop() {
     if (this._looping) return; this._looping = true; let last = performance.now(); // één lus; leest altijd het actuele spel (nodig voor overstappen)
-    const f = (now) => { requestAnimationFrame(f); const g = this.game; if (!g || !g.running || document.hidden) { last = now; return; } /* 9.0: verborgen tabblad: niets renderen of simuleren */ const cap = g.paused || document.hidden ? 10 : (settings.fpsLimit || gfx().fpsCap); /* 8.0: pauze/achtergrond: max. 10 FPS */ if (cap && now - last < 1000 / cap - 1.5) return; const dt = Math.min(0.1, (now - last) / 1000); last = now; /* FPS-limiet: handmatig of uit het profiel */ this.dynRes(g, dt, cap); this.input.pollPad(); this.keys(g); const c0 = performance.now(); try { g.frame(dt); } catch (e) { console.error(e); } g.cpuMs = (g.cpuMs || 0) * 0.9 + (performance.now() - c0) * 0.1; this.ui.hudFrame(dt); this.ui.frameStats(dt); this.input.endFrame(); };
+    const f = (now) => { requestAnimationFrame(f); const g = this.game; if (!g || !g.running || document.hidden) { last = now; return; } /* 9.0: verborgen tabblad: niets renderen of simuleren */ const cap = g.paused || document.hidden ? 10 : (settings.fpsLimit || gfx().fpsCap); /* 8.0: pauze/achtergrond: max. 10 FPS */ const eco = !g.paused && ecoActive(); const capE = eco ? Math.min(cap || 30, 30) : cap; /* 9.0 energiebesparing: max. 30 FPS */ if (capE && now - last < 1000 / capE - 1.5) return; const dt = Math.min(0.1, (now - last) / 1000); last = now; /* FPS-limiet: handmatig of uit het profiel */ this.dynRes(g, dt, capE); if (eco && (g.r.resScale || 1) > 0.85) g.r.setResScale?.(0.85); this.input.pollPad(); this.keys(g); const c0 = performance.now(); try { g.frame(dt); } catch (e) { console.error(e); } g.cpuMs = (g.cpuMs || 0) * 0.9 + (performance.now() - c0) * 0.1; this.ui.hudFrame(dt); this.ui.frameStats(dt); this.onFrame?.(dt); this.input.endFrame(); };
     requestAnimationFrame(f);
   }
   // 7.0: dynamische resolutie op basis van gemeten frametijden (geen temperatuur: die is in de browser niet betrouwbaar leesbaar)

@@ -228,6 +228,7 @@ export class Renderer {
     this._dofC = { c, bokeh, w: s.x, h: s.y }; return this._dofC;
   }
   render() {
+    { const I = this.renderer.info; I.autoReset = false; I.reset(); } // 9.0: draw calls/driehoeken over het hele frame (alle passes), niet alleen de laatste
     this.sky.position.copy(this.camera.position);
     if (this.phys) { this.camera.updateMatrixWorld(); this.renderSkyPass(); }
     if (this.dof) { const D = this.dofComposer(), u = D.bokeh.uniforms; u.focus.value = this.dof.focus; u.aperture.value = this.dof.aperture; u.maxblur.value = this.dof.maxblur; D.c.render(); return; }

@@ -110,3 +110,7 @@ body.photo #photoBar{display:flex}#photoBar button{padding:6px 9px;font-size:12p
 
 /* 9.0 wereldpakketten */
 .packRow{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid #ffffff1a;flex-wrap:wrap}.packRow>div:first-child{flex:1;min-width:220px}.packRow .bar{height:6px;margin:6px 0}.row2{display:flex;gap:8px}.row2>button{flex:1}#packsBody{max-height:60vh;overflow:auto}
+/* 9.0 prestatietest */
+table.bench { width: 100%; border-collapse: collapse; font-size: 13px; margin: 8px 0; font-variant-numeric: tabular-nums; }
+table.bench th, table.bench td { padding: 4px 6px; border-bottom: 1px solid rgba(255,255,255,.12); text-align: right; }
+table.bench th:first-child, table.bench td:first-child { text-align: left; }

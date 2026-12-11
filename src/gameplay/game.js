@@ -252,6 +252,7 @@ export class Game {
     this.world.update(dt, { x: cw.x, z: cw.z }, dir, this.t);
     if (this.assets) this.assets.update(dt, new THREE.Vector3(cw.x - ORIGIN.x, cw.y, cw.z - ORIGIN.z));
     if (this.traffic) this.world.updateCrossings(this.traffic.trains, dt, this.t);
+    if (this.traffic) this.world.updatePoints(this.traffic.trains, this.traffic.ilk, dt);
   }
   // stations rond de camera laden/opruimen
   ensureStations(force) {

@@ -17,7 +17,7 @@ export const PROFILES = {
   extreme:     { clouds: 40, scan: '4k', pixelRatio: 2.0,  shadows: 4096, smaa: true,  bloom: true,  gtao: true,  view: 14000, ahead: 13000, behind: 4000, lateral: 1800, trees: 1.0, grass: 1.0, buildings: 1.0, texSize: 1024, fog: 1.4, rainDrops: 9000, aiRender: 24, grade: true, assets: 1 }
 };
 const KEY = 'tsd2.settings';
-const DEFAULTS = { cabFov: 62, cabPitch: -5, camMotion: 0.5, camPreset: 'stable', camShake: 0, camSway: 0, camVert: 0, camTilt: 0, camSmooth: 0.3, camHeight: 0, camDist: 1, walkBob: 0, autoExposure: true, walkSpeed: 1.45, runMul: 2.3, devCollision: false, fpsLimit: 0, dynRes: true, hudMode: 'realistic', lang: 'nl', profile: 'high', custom: null, hud: 'full', difficulty: 'beginner', volume: { master: 0.8, train: 0.9, env: 0.7, voice: 0.9 }, voice: true, subtitles: true, sensitivity: 1, invertY: false, showDiag: false, traffic: true, events: true, eventRate: 1, autoSave: true };
+const DEFAULTS = { cabFov: 62, cabPitch: -5, camMotion: 0.5, camPreset: 'stable', camShake: 0, camSway: 0, camVert: 0, camTilt: 0, camSmooth: 0.3, camHeight: 0, camDist: 1, walkBob: 0, autoExposure: true, walkSpeed: 1.45, runMul: 2.3, devCollision: false, fpsLimit: 0, dynRes: true, energySaver: 'off', hudMode: 'realistic', lang: 'nl', profile: 'high', custom: null, hud: 'full', difficulty: 'beginner', volume: { master: 0.8, train: 0.9, env: 0.7, voice: 0.9 }, voice: true, subtitles: true, sensitivity: 1, invertY: false, showDiag: false, traffic: true, events: true, eventRate: 1, autoSave: true };
 export const settings = load();
 function load() {
   let s = {}; try { s = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { s = {}; }
