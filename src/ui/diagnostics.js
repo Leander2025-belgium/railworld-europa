@@ -49,7 +49,7 @@ export function worldInfo(g) {
   const st = g.r?.stats?.() || {}, sc = scanInfo();
   return { route: g.route?.data?.id, landuse: !!W.W?.lc, osmObjects: !!W.W?.feat, ...C, stationsBuilt: g.stationViews?.size ?? 0, stationsOnRoute: g.infra?.stations?.length ?? 0, trainsSim: g.traffic?.trains?.length ?? 0, trainsDrawn: g.views?.size ?? 0,
     textures: { photoRes: sc.res || 'procedureel', photoLoaded: sc.loaded.length, photoAvailable: sc.available.length, photoFailed: sc.failed, gpuTextures: st.textures, geometries: st.geometries },
-    renderer: g.r?.backend, drawCalls: st.calls, triangles: st.triangles, droppedNaNGeometry: NAN_DROPPED.n, heapMB: performance.memory ? Math.round(performance.memory.usedJSHeapSize / 1048576) : null, resScale: g.r?.resScale ?? 1 };
+    renderer: g.r?.backend, rendererRequested: window.__backend?.requested, rendererFallback: window.__backend?.fallback || null, rendererLost: window.__backend?.lost || null, drawCalls: st.calls, triangles: st.triangles, droppedNaNGeometry: NAN_DROPPED.n, heapMB: performance.memory ? Math.round(performance.memory.usedJSHeapSize / 1048576) : null, resScale: g.r?.resScale ?? 1 };
 }
 
 // ---------- scherm ----------

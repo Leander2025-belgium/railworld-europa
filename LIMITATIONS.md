@@ -34,6 +34,12 @@
 
 | 2 | Verbonden Europees net | ⚠ **15 netwerkdelen.** Het hoofdnet telt 139 routes, 17.838 km en 12 landen (AT BE CH CZ DE DK FR HU IT LU NL SE), verbonden via 241 overstapstations. Los: Polen (8 routes; de grensbrug Frankfurt (Oder)–Słubice ontbreekt in de graaf), Spanje (LAV-net), Groot-Brittannië (West Coast en East Coast apart: Euston en King's Cross zijn verschillende kopstations), Parijse kopstations (Est, Lyon, Montparnasse) en enkele Hongaarse lijnen (Keleti/Nyugati). Zie `WORLD_COVERAGE.md`. | Geen verzonnen verbindingen: waar de echte koppellijn niet als route bestaat of de graaf een gat heeft, blijft het deel los. |
 
+## 9.0 WebGPU: eerlijke stand
+- Getest met Chromium headless en SwiftShader (software-WebGPU) – alleen functioneel, **niet** voor prestaties. Er zijn **geen FPS-cijfers** van WebGPU of WebGL2 op echte hardware; gebruik de knop *WebGPU vs WebGL2 vergelijken* in Instellingen → Prestaties op je eigen laptop.
+- In deze headless omgeving breekt het tonen op een WebGPU-canvas de GPU-instantie af (ook zonder three.js aangetoond). De tests renderen daarom met `?gpuOffscreen` naar een render target. Op echte hardware is dit pad niet nodig en niet actief.
+- Alleen in WebGL2: volumetrische wolkenlaag, scherptediepte (fotomodus), automatische belichting, hoogtemist met zonnestrooiing, SMAA. WebGPU toont de wolken uit de hemelshader (dunner) en een iets lichtere horizon.
+- Safari: WebGPU vraagt Safari 26 of nieuwer; anders kiest Automatisch WebGL2. WebGPU werkt alleen via `localhost` of https (de meegeleverde server gebruikt localhost).
+
 ## 9.0 Next Generation Overhaul: eerlijke stand
 * **Volledig werkend en getest (e2e):** pakketscherm zonder verplichte downloads, installatiecontrole (alle 45 modellen, 361 treinmodellen, 120 fototexturen, 175 routes aanwezig), diagnosescherm, terreincorrecties (geel → realistisch, grind in stations). Getest met software-rendering (swiftshader), niet op echte GPU's.
 * **Nog niet gedaan:** WebGPU-renderer, nieuwe stationsmodellen voor de zeven Belgische stations (de bestaande reconstructies blijven), verbeterde treinexteriors/-interieurs, voetgangers/verkeer/betreedbare gebouwen buiten stations, smartphone, editors en import (GLB/OBJ/fotogrammetrie). Prestaties op Windows-laptops en MacBook Air M4 zijn niet gemeten: er is geen echte hardware beschikbaar.

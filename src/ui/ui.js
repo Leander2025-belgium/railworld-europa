@@ -178,7 +178,7 @@ export class UI {
       <label class="chk"><input id="xDyn" type="checkbox" ${S.dynRes !== false ? 'checked' : ''}> Dynamische resolutie (houdt de framerate stabiel)</label>
       <label>Energiebesparing (max. 30 FPS, resolutie ≤ 85 %)<select id="xEco">${opts([['off', 'Uit'], ['auto', 'Automatisch op batterij (< 50 %)'], ['on', 'Altijd aan']], S.energySaver === true ? 'on' : (S.energySaver || 'off'))}</select></label>
       <p class="mut small">‘Automatisch’ werkt alleen in browsers die de batterijstatus doorgeven (Chrome/Edge); in Safari kies je ‘Altijd aan’.</p>
-      <button id="btnBench" type="button">⏱ Prestatietest starten (±3 min)</button>
+      <button id="btnBench" type="button">⏱ Prestatietest starten (±3 min)</button> <button id="btnBenchCmp" type="button" title="Zelfde route, camerarit en profielen; eerst WebGPU, dan WebGL2">⚖ WebGPU vs WebGL2 vergelijken (±6 min)</button>
       <label>${t('set.difficulty')}<select id="xDiff">${opts(['beginner', 'advanced', 'expert'].map(x => [x, t('diff.' + x)]), S.difficulty)}</select></label>
       ${['master', 'train', 'env', 'voice'].map(k => `<label>${t('vol.' + k)}<input type="range" min="0" max="1" step="0.05" value="${S.volume[k]}" data-vol="${k}"></label>`).join('')}
       <label class="chk"><input id="xVoice" type="checkbox" ${S.voice ? 'checked' : ''}> ${t('set.voice')}</label><label class="chk"><input id="xSubs" type="checkbox" ${S.subtitles ? 'checked' : ''}> ${t('set.subs')}</label>
@@ -189,7 +189,7 @@ export class UI {
     wireKeySettings($('#settingsBody'));
     $('#xCamP').onchange = e => { const p = CAM_PRESETS[e.target.value]; if (p) document.querySelectorAll('.xCam').forEach(i => { if (i.dataset.k in p) { i.value = p[i.dataset.k]; i.previousElementSibling.value = Math.round(p[i.dataset.k] * 100) + '%'; } }); };
     $('#xProf').onchange = e => { $('#xCustom').hidden = e.target.value !== 'custom'; };
-    $('#btnBench').onclick = () => this.benchmark();
+    $('#btnBench').onclick = () => this.benchmark(); const bc = $('#btnBenchCmp'); if (bc) bc.onclick = () => this.benchmark({ renderers: ['webgpu', 'webgl2'] });
     const slots = $('#slots'); for (const s of this.app.saves.list()) { const row = h('div', { class: 'slot' }, `<span>${s.id === 'auto' ? t('save.auto') : t('save.slot') + ' ' + s.id}: ${s.meta ? new Date(s.meta.time).toLocaleString() + ' · ' + (s.meta.train || s.meta.mode) : '—'}</span>`); if (s.meta) { const b = h('button', {}, t('save.load')); b.onclick = () => this.app.loadSave(s.id); const d = h('button', {}, '🗑'); d.onclick = () => { this.app.saves.remove(s.id); this.settingsScreen(); }; row.append(b, d); } slots.appendChild(row); }
     $('#btnSettingsSave').onclick = async () => { S.lang = $('#xLang').value; S.profile = $('#xProf').value; if (S.profile === 'custom') S.custom = { ...PROFILES.high, view: +$('#cView').value, ahead: +$('#cView').value, shadows: +$('#cSh').value, trees: +$('#cTrees').value, grass: +$('#cGrass').value, pixelRatio: +$('#cPx').value, bloom: $('#cBloom').checked, gtao: $('#cAo').checked };
       S.hud = $('#xHud').value; S.hudMode = $('#xHudM').value; S.sandbox = $('#xSandbox').checked; S.cabFov = +$('#xFov').value; S.cabPitch = +$('#xPitch').value; document.querySelectorAll('.xCam').forEach(i => S[i.dataset.k] = +i.value); S.camHeight = +$('#xCamH').value; S.camDist = +$('#xCamD').value; S.walkSpeed = +$('#xWalk').value; S.runMul = +$('#xRun').value; S.devCollision = $('#xDevCol').checked; S.autoExposure = $('#xAutoExp').checked; if (!S.devCollision) this.g?.collisionDebug?.(false); S.fpsLimit = +$('#xFps').value; S.energySaver = $('#xEco').value; S.renderer = $('#xRenderer').value; S.dynRes = $('#xDyn').checked; S.btnScale = +$('#xBtn').value; document.documentElement.style.setProperty('--btnScale', S.btnScale); S.dynRes = $('#xDyn').checked; { const pr = $('#xCamP').value, P = CAM_PRESETS[pr]; S.camPreset = P && CAM_KEYS.every(k => Math.abs(S[k] - P[k]) < 1e-6) ? pr : 'custom'; } S.difficulty = $('#xDiff').value; document.querySelectorAll('[data-vol]').forEach(i => S.volume[i.dataset.vol] = +i.value); S.voice = $('#xVoice').checked; S.subtitles = $('#xSubs').checked; S.autoSave = $('#xAuto').checked; S.showDiag = $('#xDiag').checked; S.sensitivity = +$('#xSens').value; S.invertY = $('#xInv').checked;
@@ -285,16 +285,16 @@ export class UI {
       await draw(); };
     await draw(); }
   // 9.0 ingebouwde prestatietest: vaste camerarit, drie M4-profielen, rapport + advies, JSON downloaden
-  async benchmark() {
+  async benchmark(extra = {}) {
     const B = await import('../core/benchmark.js'); let rep;
-    try { rep = await B.runBenchmark(this.app, { onProgress: (p, txt) => this.loading(p, '⏱ Prestatietest – ' + txt) }); }
+    try { rep = await B.runBenchmark(this.app, { ...extra, onProgress: (p, txt) => this.loading(p, '⏱ Prestatietest – ' + txt) }); }
     catch (e) { this.toast('Prestatietest mislukt: ' + e.message, 'bad'); this.menu(); return null; }
     try { this.app.game?.dispose(); } catch (e) { /* al gestopt */ } this.app.game = null; this.lastBench = rep; window.__bench = rep;
     try { localStorage.setItem('rw.bench.last', JSON.stringify(rep)); } catch (e) { /* geen opslag */ }
     this.menu(); const rec = rep.recommend60?.fps ? rep.recommend60 : rep.recommend30;
     this.modal(`<h2>⏱ Prestatietest</h2>${B.benchTable(rep)}<div class="row">${rec?.profile ? `<button id="bApply">Profiel ${rec.profile} gebruiken</button>` : ''}<button id="bJson">Rapport downloaden (JSON)</button></div>`);
-    const ap = document.getElementById('bApply'); if (ap) ap.onclick = () => { settings.profile = rec.profile; saveSettings(); this.toast('Profiel ' + rec.profile + ' ingesteld', 'good'); this.closeModal(); };
-    document.getElementById('bJson').onclick = () => { const a = document.createElement('a'); a.download = 'railworld-prestatietest-' + Date.now() + '.json'; a.href = URL.createObjectURL(new Blob([JSON.stringify(rep, null, 1)], { type: 'application/json' })); a.click(); };
+    const ap = document.getElementById('bApply'); if (ap) ap.onclick = () => { settings.profile = rec.profile; if (rep.compare && rec.renderer) settings.renderer = rec.renderer; saveSettings(); this.toast('Profiel ' + rec.profile + ' ingesteld', 'good'); this.closeModal(); };
+    document.getElementById('bJson').onclick = () => { const a = document.createElement('a'); a.download = 'railworld-prestatietest-' + (rep.compare ? 'renderers-' : '') + Date.now() + '.json'; a.href = URL.createObjectURL(new Blob([JSON.stringify(rep, null, 1)], { type: 'application/json' })); a.click(); };
     return rep; }
   exportDiag() { const r = this.diagReport(); const a = document.createElement('a'); a.download = 'railworld-diagnose-' + Date.now() + '.json'; a.href = URL.createObjectURL(new Blob([JSON.stringify(r, null, 1)], { type: 'application/json' })); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); this.toast('Diagnoserapport opgeslagen', 'good'); return r; }
   diag() {

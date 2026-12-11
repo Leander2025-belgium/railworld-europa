@@ -1,6 +1,14 @@
 # Changelog
 
 ## 9.0 – BEYOND REALITY (tussenstand, in ontwikkeling)
+### WebGPU-renderer (branch `webgpu-renderer`)
+- Three.js r160 → r187 (lokaal meegeleverd in `vendor/three`, geen CDN). WebGL2-pad visueel gelijk aan r160 (zelfde camerastandpunten vergeleken) en de volledige e2e-regressieset slaagt.
+- Nieuwe renderer op basis van `WebGPURenderer` met TSL-node-materialen: hemel (wolken, sterren, maan), triplanaire scans, terreindetail (9 lagen incl. spoorgrind), landgebruik, plassen/sneeuw, wind in bomen en gras, gevels met ramen, water. Post-processing via `RenderPipeline` (bloom, GTAO op ultra/cinematic, kleurcorrectie, vignet).
+- Instellingen → Renderer: **Automatisch / WebGPU / WebGL2** (geldt vanaf de volgende rit). Automatisch kiest WebGPU wanneer de browser het aanbiedt; lukt de start niet, of verliest WebGPU het apparaat, dan volgt automatisch WebGL2 met een melding.
+- De actieve renderer, GPU en eventuele terugvalreden staan in het Control Center, het diagnosescherm en het diagnoserapport.
+- Prestatietest: nieuwe knop **WebGPU vs WebGL2 vergelijken** – zelfde route, camerarit en profielen per renderer, met een vergelijkingstabel en JSON-rapport. Bedoeld voor echte hardware (MacBook Air M4, HP ProBook 455 G8); in de ontwikkelomgeving zijn geen FPS gemeten.
+- Bomen op afstand (impostors) werden in WebGPU bij elke soort gewist; opgelost.
+
 ### Next Generation Overhaul – fase 1 (stabiliteit) en fase 2 stap 1 (terrein)
 - Wereldpakketten: het pakketmanifest was verouderd (143 van 614 hashes klopten niet → elke download faalde met "hash klopt niet"). Het manifest wordt nu bij elke volledige build opnieuw gegenereerd (`tools/package_full.py`) en een test bewaakt de hashes. Het pakketscherm herkent dat alle gegevens al in de installatie staan ("geen download nodig"); een offline kopie maken is optioneel.
 - Nieuw diagnosescherm (🩺 in het menu, F6 in het spel): systeem/GPU/WebGPU-beschikbaarheid, controle van elk bestand van de installatie per categorie, wereldtellers (chunks, gebouwen, bomen, gras, stations, treinen, fototexturen, draw calls, geheugen), laatste fouten, JSON-export.

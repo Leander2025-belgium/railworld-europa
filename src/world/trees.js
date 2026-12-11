@@ -196,14 +196,14 @@ function makeImpostors(renderer, lib) {
   const N = SPECIES_LIST.length, TW = 128, TH = 256; const rt = new (renderer.isWebGPURenderer ? THREE.RenderTarget : THREE.WebGLRenderTarget)(TW * N, TH, { samples: 4 }); // 9.0: ook voor WebGPU
   const scene = new THREE.Scene(); scene.add(new THREE.HemisphereLight(0xdfe8ff, 0x4a4030, 1.6)); const sun = new THREE.DirectionalLight(0xffffff, 2.2); sun.position.set(0.4, 1, 0.8); scene.add(sun);
   const prev = { rt: renderer.getRenderTarget(), col: renderer.getClearColor(new THREE.Color()), a: renderer.getClearAlpha(), vp: renderer.getViewport(new THREE.Vector4()), sc: renderer.getScissor(new THREE.Vector4()), st: renderer.getScissorTest() };
-  renderer.setRenderTarget(rt); renderer.setClearColor(0x3a4a2a, 0); renderer.clear(); renderer.setScissorTest(true);
+  renderer.setRenderTarget(rt); renderer.setClearColor(0x3a4a2a, 0); renderer.clear(); renderer.setScissorTest(true); const ac = renderer.autoClear; renderer.autoClear = false; // WebGPU wist anders bij elke pass het hele doel (scissor geldt niet voor clear)
   SPECIES_LIST.forEach((kind, i) => {
     const K = lib.kinds[kind], v = K.variants[0].lod0, H = v.H * 1.05; const cam = new THREE.OrthographicCamera(-H / 4, H / 4, H, 0, -100, 100); cam.position.set(0, 0, 10); cam.lookAt(0, 0, 0);
     const grp = new THREE.Group(); grp.add(new THREE.Mesh(v.wood, K.wood)); if (!K.bare) grp.add(new THREE.Mesh(v.leaves, K.leaf)); scene.add(grp);
     renderer.setViewport(i * TW, 0, TW, TH); renderer.setScissor(i * TW, 0, TW, TH); renderer.render(scene, cam); scene.remove(grp);
     K.impostorH = H; K.impostorW = H / 2;
   });
-  renderer.setScissorTest(prev.st); renderer.setRenderTarget(prev.rt); renderer.setClearColor(prev.col, prev.a); renderer.setViewport(prev.vp); renderer.setScissor(prev.sc);
+  renderer.autoClear = ac; renderer.setScissorTest(prev.st); renderer.setRenderTarget(prev.rt); renderer.setClearColor(prev.col, prev.a); renderer.setViewport(prev.vp); renderer.setScissor(prev.sc);
   const mat = new THREE.MeshStandardMaterial({ map: rt.texture, alphaTest: 0.35, side: THREE.DoubleSide, roughness: 0.9 }); mat.onBeforeCompile = alphaMip; rt.texture.generateMipmaps = true; rt.texture.minFilter = THREE.LinearMipmapLinearFilter; lib.impostorMat = mat; lib.impostorRT = rt;
   for (const [i, kind] of SPECIES_LIST.entries()) { // kruisvlakken met de juiste uitsnede van de atlas
     const K = lib.kinds[kind]; const a = new THREE.PlaneGeometry(K.impostorW, K.impostorH); a.translate(0, K.impostorH / 2, 0); const b = a.clone().rotateY(Math.PI / 2); const g = mergeGeometries([a, b]);

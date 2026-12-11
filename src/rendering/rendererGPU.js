@@ -33,6 +33,10 @@ export class RendererGPU extends Renderer {
   // beeld teruglezen (fotomodus, tests): rendert één frame in een render target en geeft een 2D-canvas terug
   async capture() {
     const r = this.renderer, s = r.getDrawingBufferSize(new THREE.Vector2()); let rt = this.offRT, temp = false;
+    if (rt) { // offscreen: altijd een vers frame met de huidige camera (het laatst gerenderde frame kan ouder zijn)
+      for (let i = 0; this._busy && i < 200; i++) await new Promise(f => setTimeout(f, 25));
+      this.sky.position.copy(this.camera.position); this.conv.sweep(this.scene); this.conv.update(); r.setRenderTarget(rt); this.renderFrame(); r.setRenderTarget(null);
+    }
     if (!rt) { rt = new THREE.RenderTarget(s.x, s.y); temp = true; r.setOutputRenderTarget(rt); r.setRenderTarget(rt); this.renderFrame(); r.setRenderTarget(null); r.setOutputRenderTarget(null); }
     const w = rt.width, h = rt.height; const px = await r.readRenderTargetPixelsAsync(rt, 0, 0, w, h); if (temp) rt.dispose();
     const c = document.createElement('canvas'); c.width = w; c.height = h; const ctx = c.getContext('2d'); const id = ctx.createImageData(w, h);
