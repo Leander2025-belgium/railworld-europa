@@ -4,6 +4,7 @@
 //            /control        → Control Center (status, regio's, importtaken)
 //            /api/status     → CPU, RAM, opslag, uptime, verzoeken, fouten
 //            /api/regions    → speelbare routes + geïmporteerde landen (km, bestandsgroottes)
+//            /api/assets     → ontbrekende assets en licentiecontrole (tools/assetcheck.mjs)
 //            /api/jobs       → GET: takenlijst · POST {type:'routegen', id} start route-generatie (alleen vanaf localhost)
 import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path'; import os from 'node:os'; import zlib from 'node:zlib';
 import { spawn } from 'node:child_process'; import { fileURLToPath } from 'node:url';
@@ -54,6 +55,7 @@ export async function handle(req, res) {
     const u = new URL(req.url, 'http://x'); let p = decodeURIComponent(u.pathname);
     if (p === '/api/status') return send(req, res, 200, status());
     if (p === '/api/regions') return send(req, res, 200, regions());
+    if (p === '/api/assets') { const { checkAssets } = await import('./tools/assetcheck.mjs'); return send(req, res, 200, checkAssets(ROOT)); }
     if (p === '/api/jobs' && req.method === 'GET') return send(req, res, 200, jobs.map(j => ({ ...j, log: u.searchParams.get('log') ? j.log : j.log.slice(-8) })));
     if (p === '/api/jobs' && req.method === 'POST') { let raw = ''; for await (const c of req) { raw += c; if (raw.length > 4096) return send(req, res, 413, { error: 'te groot' }); } let b = null; try { b = JSON.parse(raw); } catch { } const r = startJob(b, req.socket?.remoteAddress); return send(req, res, r.code, r.body); }
     if (p === '/control' || p === '/control/') p = '/tools/control/index.html';

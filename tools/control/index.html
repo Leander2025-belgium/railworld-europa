@@ -11,6 +11,7 @@ section{margin-top:16px}.bar{height:6px;background:var(--line);border-radius:4px
 <section><h2>Server</h2><div class="grid" id="sys"></div></section>
 <section><h2>Regio's</h2><div class="card wrap"><table id="cc"></table></div></section>
 <section><h2>Speelbare routes</h2><div class="card wrap"><table id="routes"></table></div></section>
+<section><h2>Assets & licenties (9.0)</h2><div class="card" id="assets"><p class="mut">Wordt geladen… (alleen via <code>node server.mjs</code>)</p></div></section>
 <section><h2>Importtaken</h2><div class="card"><p class="mut">Hergenereert een route uit het lokale netwerk (data/world/network) en DEM-tegels. Ontbrekende DEM-tegels worden gedownload (internet nodig).</p>
 <select id="jobRoute"></select> <button id="jobGo">Route genereren</button> <span id="jobMsg" class="mut"></span><div id="jobs"></div></div></section>
 <p class="mut">Bronnen: OpenStreetMap-bijdragers via Overture Maps (ODbL) · hoogtes: AWS Terrain Tiles (Terrarium). <a style="color:#7fb4ff" href="/">Naar het spel →</a></p>
@@ -56,4 +57,10 @@ async function coverage() {
   $('#qa').innerHTML = '<tr><th>Route</th><th>Land</th><th>km</th><th>Stations</th><th>Status</th></tr>' + rows.map(({ r, issues }) => `<tr><td>${esc(r.name)}</td><td>${esc((r.countries || [r.country]).join(' '))}</td><td>${r.km}</td><td>${r.stations}</td><td>${issues.length ? '<span class="st imported">' + esc(issues.join(' · ')) + '</span>' : '<span class="st playable">volledig</span>'}</td></tr>`).join('');
 }
 coverage().catch(e => $('#err').textContent = 'Dekking: ' + e.message);
+// 9.0: ontbrekende assets + licenties (server: tools/assetcheck.mjs)
+j('/api/assets').then(A => { $('#assets').innerHTML = `<div class="big">${A.ok ? '✅ compleet' : '⚠ problemen'}</div><div class="mut">${Object.entries(A.counts).map(([k, v]) => esc(k) + ' ' + v).join(' · ')}</div>`
+  + (A.missing.length ? '<h4>Ontbrekend</h4><ul>' + A.missing.slice(0, 100).map(m => `<li>${esc(m.what)} → <code>${esc(m.file)}</code></li>`).join('') + '</ul>' : '<p>Geen ontbrekende bestanden.</p>')
+  + (A.licence.length ? '<h4>Licentie ontbreekt of niet toegestaan</h4><ul>' + A.licence.map(l => `<li>${esc(l.what)}: ${esc(l.licence ?? '—')}</li>`).join('') + '</ul>' : '<p>Alle externe assets hebben een toegestane licentie (details: assets/LICENSES.md).</p>')
+  + (A.unused.length ? `<p class="mut">${A.unused.length} modelbestanden worden nergens gebruikt.</p>` : '') + [...new Set(A.notes)].slice(0, 12).map(n => `<p class="mut">ℹ ${esc(n)}</p>`).join(''); })
+  .catch(() => { $('#assets').innerHTML = '<p class="mut">Niet beschikbaar: start de game met <code>node server.mjs</code> voor deze controle.</p>'; });
 </script></body></html>
