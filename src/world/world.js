@@ -6,6 +6,7 @@ import { TerrainCore, chunkCols, computeChunk, computeFar } from './terrainCore.
 import { buildTrackChunk, prepareStatic, updateSignalVisual } from '../railway/trackMesh.js';
 import { buildScenery, overpassList, buildRivers, updateCrossing } from './scenery.js';
 import { updatePoints } from '../railway/points.js';
+import { updateShip } from './ships.js';
 import { buildVegetation, WIND } from './vegetation.js';
 import { buildBuildings } from './buildings.js';
 import { loadLandCover, LandCover } from './landcover.js';
@@ -207,7 +208,8 @@ export class World {
     WIND.time.value = t;
     for (const ch of this.chunks.values()) { if (!ch.ready || !ch.dyn) continue; const near2 = Math.abs((ch.s0 + ch.s1) / 2 - this.camS) < 3500;
       if (near2) for (const e of ch.dyn.signals) updateSignalVisual(e, t);
-      for (const tb of ch.dyn.turbines) tb.rot.rotation.x += tb.sp * dt; }
+      for (const tb of ch.dyn.turbines) tb.rot.rotation.x += tb.sp * dt;
+      if (ch.dyn.ships) for (const sh of ch.dyn.ships) updateShip(sh, dt); }
   }
   // 9.0 omlopende wissels: stationswissel ligt afbuigend als een trein op/naar dat stationsspoor is toegewezen of de beveiliging er een rijweg naar heeft ingesteld
   updatePoints(trains, ilk, dt) { for (const ch of this.chunks.values()) if (ch.ready && ch.dyn?.points?.length && Math.abs((ch.s0 + ch.s1) / 2 - this.camS) < 3000) for (const P of ch.dyn.points) updatePoints(P, trains, ilk, dt); }

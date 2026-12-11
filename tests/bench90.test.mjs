@@ -47,3 +47,26 @@ test('wind in vegetatie volgt het weer: mist bijna windstil, helder ≈ vroeger 
   let max = 0; for (let t = 0; t < 120; t += 0.5) max = Math.max(max, windFromWeather({ time: { value: t }, strength: { value: 0 } }, { wind: 1.3 }));
   assert.ok(max > storm * 1.1 && max <= storm * 1.26, 'vlagen ' + max);
 });
+
+test('binnenvaart: alleen vaarbanen in breed water, schepen volgen de baan en keren aan het einde', async () => {
+  const { wideLanes, laneAt, updateShip } = await import('../src/world/ships.js');
+  // rivier langs x-as van 0..3000 m; breed water alleen tussen x=500 en 2500 (|z| < 60), daarbuiten smalle beek (|z| < 5)
+  const isW = (x, z) => (x > 500 && x < 2500) ? Math.abs(z) < 60 : Math.abs(z) < 5;
+  const L = wideLanes([[0, 0], [1500, 0], [3000, 0]], isW); assert.equal(L.length, 1);
+  assert.ok(L[0].pts[0][0] >= 500 && L[0].pts[0][0] < 560 && L[0].len > 1850 && L[0].len < 2001, JSON.stringify([L[0].pts[0], L[0].len]));
+  assert.equal(wideLanes([[0, 0], [3000, 0]], (x, z) => Math.abs(z) < 5).length, 0, 'beek: geen schepen');
+  const o = laneAt(L[0], 100); assert.ok(Math.abs(o.x - (L[0].pts[0][0] + 100)) < 1e-6 && o.h === 0);
+  const mesh = { position: { set(x, y, z) { this.x = x; this.y = y; this.z = z; } }, rotation: {} };
+  const S = { mesh, lane: L[0], d: L[0].len - 60, dir: 1, v: 4, half: 50, wait: 0, bx: 0, bz: 0, T: null, o: {} };
+  updateShip(S, 5); assert.equal(S.d, L[0].len - 50); assert.ok(S.wait > 0); updateShip(S, 41); assert.equal(S.dir, -1);
+  const d0 = S.d; updateShip(S, 10); assert.ok(Math.abs(S.d - (d0 - 40)) < 1e-6); assert.ok(Math.abs(S.mesh.rotation.y - Math.PI) < 1e-9, 'achteruit = 180° gedraaid');
+});
+
+test('binnenvaart: spawnShips bouwt schepen in een chunk (brede waterloop) en geen in een beek', async () => {
+  const THREE = await import('three'); const { spawnShips } = await import('../src/world/ships.js'); const { LC } = await import('../src/world/landcover.js');
+  const mk = (wide) => ({ lc: { at: (x, z) => (Math.abs(z) < (wide ? 80 : 4) ? LC.water : 0) }, terrain: { natural: () => 3, near: () => 0, corridorHalf: () => 12 }, route: { nearest: () => null } });
+  const g = new THREE.Group(), dyn = {}; const n = spawnShips(mk(true), { i: 3, bx: 100, bz: 0 }, g, dyn, [[[0, 0], [6000, 0]]]);
+  assert.ok(n >= 1 && dyn.ships.length === n && g.children.length === n, 'schepen ' + n);
+  for (const S of dyn.ships) { assert.ok(Math.abs(S.mesh.position.y - 2.45) < 1e-6); assert.ok(S.mesh.position.x + 100 >= 0 && S.mesh.position.x + 100 <= 6000); assert.ok(S.mesh.geometry.userData.shared); }
+  assert.equal(spawnShips(mk(false), { i: 3, bx: 0, bz: 0 }, new THREE.Group(), {}, [[[0, 0], [6000, 0]]]), 0);
+});

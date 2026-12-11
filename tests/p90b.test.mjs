@@ -95,7 +95,7 @@ test('9.0 omlopende wissels: tongpunten bewegen 11,5 cm zijwaarts, de juiste kan
       piv.traverse(o => { if (!o.isMesh) return; const a = o.geometry.attributes.position; for (let i = 0; i < a.count; i++) { v.fromBufferAttribute(a, i).applyMatrix4(o.matrixWorld); const q = R.nearest(v.x, v.z, 30); if (q && Math.abs(q.s - sw) < 0.6) { sum += q.lat; n++; } } }); return sum / n; };
     const ilk = { rt: () => null, trackOcc: new Map() }; updatePoints(P, [], ilk, 0.01);
     const c0 = tipLat(bl.list.find(b => b.userData.curved)), s0 = tipLat(bl.list.find(b => !b.userData.curved));
-    ilk.trackOcc.set(tr.id, new Set(['x'])); for (let i = 0; i < 10; i++) updatePoints(P, [], ilk, THROW_S / 5); assert.equal(P.k, 1);
+    ilk.trackOcc.set(tr.id, new Set(['x'])); for (let i = 0; i < 11; i++) { updatePoints(P, [], ilk, THROW_S / 5); if (i >= 5) assert.equal(P.k, 1, 'blijft om liggen (stap ' + i + ')'); }
     const c1 = tipLat(bl.list.find(b => b.userData.curved)), s1 = tipLat(bl.list.find(b => !b.userData.curved));
     // afbuigend: gebogen tong sluit (beweegt -sg), rechte tong opent (beweegt -sg)
     assert.ok(Math.abs(Math.abs(c1 - c0) - 0.115) < 0.012 && Math.sign(c1 - c0) === -sg, tr.id + ' gebogen ' + (c1 - c0) + ' sg ' + sg);

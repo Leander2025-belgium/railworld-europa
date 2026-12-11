@@ -8,7 +8,7 @@ export function pointsWanted(P, ilk) {
 }
 export function updatePoints(P, trains, ilk, dt) {
   const want = pointsWanted(P, ilk) ? 1 : 0, k0 = P.k;
-  P.k = want > P.k ? Math.min(1, P.k + dt / THROW_S) : Math.max(0, P.k - dt / THROW_S);
+  P.k = want ? Math.min(1, P.k + dt / THROW_S) : Math.max(0, P.k - dt / THROW_S);
   if (P.k === k0 && P._set) return; P._set = true;
   const e = P.k * P.k * (3 - 2 * P.k); // zacht aanlopen/afremmen
   // rechtdoor (k=0): gebogen tong open, rechte tong aanliggend; afbuigend (k=1): omgekeerd

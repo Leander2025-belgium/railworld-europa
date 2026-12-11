@@ -3,6 +3,7 @@
 // Hoogtes, dakvormen en gevelmaterialen zijn – waar OSM ze niet geeft – afgeleid (gemarkeerd in LIMITATIONS.md).
 import { applySurfaceFx } from '../weather/surfaceFx.js';
 import * as THREE from 'three';
+import { spawnShips } from './ships.js';
 import { applyTerrainDetail } from '../rendering/terrainDetail.js';
 import { mulberry, clamp } from '../core/util.js';
 import { getSet } from '../rendering/textures.js';
@@ -192,7 +193,7 @@ export function buildOsmChunk(W, ch, group, dyn, opts = {}) {
   const M = mats(), u = W.feat.unit, R = W.route, region = regionOf(...regionAtS(R, (ch.s0 + ch.s1) / 2)), sty = REGION_STY[region] || REGION_STY.flanders, pitch = (PITCH[region] || 40) * Math.PI / 180;
   const bx = ch.bx, bz = ch.bz, T = W.terrain; const acc = new Map(); const A = (mat) => { if (!acc.has(mat)) acc.set(mat, { p: [], n: [], uv: [] }); return acc.get(mat); };
   const groundH = (x, z) => { const nr = R.nearest(x, z, 8); if (nr && ch.sample) { const q = ch.sample(nr.s, nr.lat); if (q) return q.y; } return T.height(x, z); };
-  const density = opts.density ?? 1; const lamps = [];
+  const density = opts.density ?? 1; const lamps = [], shipLines = [];
   for (const k of tilesFor(W, ch)) {
     const t = indexTile(W, k); if (!t) continue;
     // gebouwen
@@ -212,9 +213,10 @@ export function buildOsmChunk(W, ch, group, dyn, opts = {}) {
       if (!br && opts.lamps !== false) streetLamps(R, P, w, cls, groundH, lamps);
     }
     // waterlopen (lijnen)
-    for (const r of t.w) { const c = r._c; if (!c || c.i !== ch.i) continue; const p = r[r.length - 1]; const P = []; for (let i = 0; i < p.length; i += 2) P.push([p[i] * u, p[i + 1] * u]); if (ribbon(W, ch, A(M.water), P, Math.max(1.4, r[0] * 0.85), (x, z) => waterLevel(T, x, z), 0, true)) out.water++; }
+    for (const r of t.w) { const c = r._c; if (!c || c.i !== ch.i) continue; const p = r[r.length - 1]; const P = []; for (let i = 0; i < p.length; i += 2) P.push([p[i] * u, p[i + 1] * u]); if (ribbon(W, ch, A(M.water), P, Math.max(1.4, r[0] * 0.85), (x, z) => waterLevel(T, x, z), 0, true)) out.water++; if ((r[1] === 'river' || r[1] === 'canal') && opts.ships !== false) shipLines.push(P); }
   }
   addLamps(group, lamps, bx, bz); out.lamps = lamps.length;
+  out.ships = spawnShips(W, ch, group, dyn, shipLines); // 9.0 binnenvaart op echte brede waterlopen
   // watervlakken uit het raster (cellen van deze chunk, één cel verbreed; oever volgt het verlaagde terrein)
   out.water += waterCells(W, ch, A(M.water));
   for (const [mat, a] of acc) { dropNaN(a); if (!a.p.length) continue; const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(a.p, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(a.n, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(a.uv, 2)); g.computeBoundingSphere();
@@ -224,7 +226,7 @@ export function buildOsmChunk(W, ch, group, dyn, opts = {}) {
 function waterLevel(T, x, z) { const n = T.near(x, z); return T.natural(x, z, n) - 0.55; }
 function waterCells(W, ch, a) {
   const lc = W.lc; if (!lc) return 0; const R = W.route, C = lc.C, F = {}; let n = 0; const seen = new Set();
-  for (let s = ch.s0; s < ch.s1; s += C) { R.frame(s, F); for (let lat = -900; lat <= 900; lat += C) { const x = F.x - F.tz * lat, z = F.z + F.tx * lat; const gx = Math.floor(x / C), gz = Math.floor(z / C); const key = gx * 1e6 + gz; if (seen.has(key)) continue; seen.add(key);
+  const st = C * 0.65; /* 9.0: < C/√2, anders slaat de schuine bemonstering rastercellen over (dambordgaten in rivieren) */ for (let s = ch.s0; s < ch.s1; s += st) { R.frame(s, F); for (let lat = -900; lat <= 900; lat += st) { const x = F.x - F.tz * lat, z = F.z + F.tx * lat; const gx = Math.floor(x / C), gz = Math.floor(z / C); const key = gx * 1e6 + gz; if (seen.has(key)) continue; seen.add(key);
     let wet = false; for (let i = -1; i <= 1 && !wet; i++) for (let j = -1; j <= 1 && !wet; j++) if (lc.at((gx + i + 0.5) * C, (gz + j + 0.5) * C) === LC.water && lc.variant((gx + i + 0.5) * C, (gz + j + 0.5) * C) === 0) wet = true; if (!wet) continue;
     const nr = R.nearest((gx + 0.5) * C, (gz + 0.5) * C, 8); if (!nr || nr.s < ch.s0 || nr.s >= ch.s1 || Math.abs(nr.lat) < W.terrain.corridorHalf(nr.s, Math.sign(nr.lat) || 1) + 6) continue;
     const X0 = gx * C, Z0 = gz * C, X1 = X0 + C, Z1 = Z0 + C; const h = [[X0, Z0], [X1, Z0], [X1, Z1], [X0, Z1]].map(([x, z]) => waterLevel(W.terrain, x, z));
