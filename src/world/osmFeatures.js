@@ -188,7 +188,7 @@ export function landMaterial(baseMat, lt) {
       vec2 luv = (vLcP - uLcBox.xy) / uLcBox.zw;
       if (luv.x > 0.0 && luv.y > 0.0 && luv.x < 1.0 && luv.y < 1.0) {
         vec4 lcs = texture2D(uLc, luv); float a = texelFetch(uLc, ivec2(luv * uLcN), 0).a * 255.0;
-        float w = smoothstep(0.0, 0.03, lcs.a);
+        float w = smoothstep(0.0, 0.12, lcs.a); // 9.0: overgang over een hele cel (geen zaagtand op 8 m-cellen)
         float mt = floor(a / 32.0 + 0.01); float ang = mod(a, 32.0) / 32.0 * 3.14159; tdMt = mt * step(0.5, w); tdVar = mod(a, 32.0);
         vec3 col = lcs.rgb;
         vec2 wp = vLcP + uBase;

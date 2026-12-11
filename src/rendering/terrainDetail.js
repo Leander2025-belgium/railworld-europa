@@ -1,15 +1,15 @@
 // 9.0 fase 3: gescande bodemtexturen (CC0) op het terrein.
 // Acht lagen in twee DataArrayTextures (albedo per kanaal genormaliseerd op het laaggemiddelde, en normal maps):
-//   0 gras · 1 weide · 2 bosbodem · 3 akkergrond · 4 rots · 5 verharding · 6 zand · 7 sneeuw
+//   0 gras · 1 weide · 2 bosbodem · 3 akkergrond · 4 rots · 5 verharding · 6 zand · 7 sneeuw · 8 spoorgrind (corridor)
 // De kleur blijft van het landgebruik (OSM-klasse, seizoen); de scan levert het detail (helderheid, structuur, reliëf).
 // Anti-tiling: tweede monster op 9 m (90° gedraaid), detail en reliëf vervagen met de afstand. Steile hellingen → rots (biplanair).
 import * as THREE from 'three';
 import { scanState } from './scanned.js';
 import { FX } from '../weather/surfaceFx.js';
 
-const LAYERS = ['grass', 'meadow', 'forest', 'farmland', 'rock', 'platform', 'sand', 'snow'];
+const LAYERS = ['grass', 'meadow', 'forest', 'farmland', 'rock', 'platform', 'sand', 'snow', 'ballast'];
 // tegelmaten die 900 m (het chunkraster van de terreintextuur) exact delen, zodat er geen naden tussen chunks ontstaan
-const TILE = [2, 2, 3, 2, 2.5, 2.5, 15, 2];
+const TILE = [2, 2, 3, 2, 2.5, 2.5, 15, 2, 1.5];
 const T = { albedo: null, normal: null, ready: false };
 export const terrainDetail = T;
 const srgbToLin = (c) => (c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4));
@@ -42,7 +42,7 @@ export function buildTerrainDetail() {
 const U = () => ({ tdA: { value: T.albedo }, tdN: { value: T.normal }, tdTile: { value: TILE.map(x => 1 / x) }, tdO: FX.uFxO });
 // GLSL: gedeeld door het basisterrein (laag uit helling/kleur) en het OSM-landgebruik (laag uit de klasse)
 const GLSL = `
-uniform highp sampler2DArray tdA, tdN; uniform float tdTile[8]; uniform vec2 tdO; varying vec3 vTdW; varying vec3 vTdN;
+uniform highp sampler2DArray tdA, tdN; uniform float tdTile[9]; uniform vec2 tdO; varying vec3 vTdW; varying vec3 vTdN;
 vec3 tdAlb(float l, vec2 p) { float t = tdTile[int(l)]; vec3 a = texture(tdA, vec3(p * t, l)).rgb; vec3 b = texture(tdA, vec3(vec2(p.y, -p.x) / 9.0, l)).rgb; return a * mix(vec3(1.0), b * 2.0, 0.45) * 2.0; }
 vec3 tdNor(float l, vec2 p) { float t = tdTile[int(l)]; return texture(tdN, vec3(p * t, l)).xyz * 2.0 - 1.0; }
 `;
@@ -50,7 +50,7 @@ vec3 tdNor(float l, vec2 p) { float t = tdTile[int(l)]; return texture(tdN, vec3
 const FRAG = `
   { vec2 tp = vTdW.xz + tdO; vec3 nW = normalize(vTdN); float dist = length(vTdW - cameraPosition); float fade = 1.0 - smoothstep(60.0, 900.0, dist);
     vec3 vc = diffuseColor.rgb; float lum = dot(vc, vec3(0.3, 0.59, 0.11)); float sat = max(vc.r, max(vc.g, vc.b)) - min(vc.r, min(vc.g, vc.b));
-    float L0 = tdMt < 0.5 ? (lum > 0.55 && sat < 0.08 ? 7.0 : vc.g > vc.r * 1.05 ? (lum < 0.09 ? 2.0 : (fract(tdVar * 0.37) > 0.5 ? 1.0 : 0.0)) : sat < 0.06 ? 4.0 : 3.0)
+    float L0 = tdMt < 0.5 ? (lum > 0.55 && sat < 0.08 ? 7.0 : vc.g > vc.r * 1.05 ? (lum < 0.09 ? 2.0 : (fract(tdVar * 0.37) > 0.5 ? 1.0 : 0.0)) : sat < 0.06 ? (lum < 0.13 ? 8.0 : 4.0) : 3.0)
       : tdMt < 1.5 ? (fract(tdVar * 0.5) > 0.4 ? 1.0 : 0.0) : tdMt < 2.5 ? 5.0 : tdMt < 4.5 ? 3.0 : tdMt < 5.5 ? 2.0 : tdMt < 6.5 ? (lum > 0.45 ? 6.0 : 3.0) : 4.0;
     float steep = 1.0 - smoothstep(0.62, 0.8, nW.y); // steile helling → rots (biplanair)
     vec2 sp = abs(nW.x) > abs(nW.z) ? vec2(tp.y, vTdW.y) : vec2(tp.x, vTdW.y);
