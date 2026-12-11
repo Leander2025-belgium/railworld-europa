@@ -9,3 +9,8 @@ test('corridormasker: stationssporen grind, open land niet', () => {
   assert.equal(at(100, 0), 1); assert.equal(at(500, 14), 1); assert.equal(at(500, -14), 1);
   assert.equal(at(100, 14), 0); assert.equal(at(500, 40), 0); assert.equal(at(100, -60), 0);
 });
+import { dilateRgb } from '../src/world/osmFeatures.js';
+test('dilateRgb: lege randcellen krijgen buurkleur, alfa blijft 0', () => {
+  const nx = 4, nz = 1, d = new Uint8Array(16); d.filled = new Uint8Array([1, 0, 0, 0]); d.set([80, 120, 40, 40], 0);
+  dilateRgb(d, nx, nz, 2); assert.deepEqual([...d.slice(4, 8)], [80, 120, 40, 0]); assert.deepEqual([...d.slice(8, 12)], [80, 120, 40, 0]); assert.deepEqual([...d.slice(12, 16)], [0, 0, 0, 0]);
+});

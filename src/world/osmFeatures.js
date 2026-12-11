@@ -147,15 +147,27 @@ export function landTexture(W, ch, season) {
   const C = lc.C; x0 = Math.floor(x0 / C) * C; z0 = Math.floor(z0 / C) * C; const nx = Math.ceil((x1 - x0) / C) + 1, nz = Math.ceil((z1 - z0) / C) + 1;
   const data = new Uint8Array(nx * nz * 4), o = [0, 0, 0, 0], T = W.terrain; let any = 0;
   const g = c => Math.round(255 * Math.pow(clamp(c, 0, 1), 1)); // waarden zijn al "sRGB-achtig" (lineair → sRGB gebeurt via colorSpace)
-  const cor = corridorMask(W, ch, x0, z0, nx, nz, C);
+  const cor = corridorMask(W, ch, x0, z0, nx, nz, C), filled = new Uint8Array(nx * nz); data.filled = filled;
   for (let j = 0; j < nz; j++) for (let i = 0; i < nx; i++) {
     if (cor[j * nx + i]) continue; // 9.0: spoorcorridor (ook stationssporen en bundels) blijft grind – geen gras tussen de sporen
     const x = x0 + (i + 0.5) * C, z = z0 + (j + 0.5) * C; const cls = lc.at(x, z); if (!cls) continue; const v = lc.variant(x, z); if (!T.lcColor(cls, v, season, o)) continue;
-    const k = (j * nx + i) * 4; data[k] = g(o[0]); data[k + 1] = g(o[1]); data[k + 2] = g(o[2]); data[k + 3] = o[3] * 32 + (v % 32); any++;
+    const k = (j * nx + i) * 4; filled[j * nx + i] = 1; data[k] = g(o[0]); data[k + 1] = g(o[1]); data[k + 2] = g(o[2]); data[k + 3] = o[3] * 32 + (v % 32); any++;
   }
   if (!any) return null;
+  dilateRgb(data, nx, nz, 3);
   const tex = new THREE.DataTexture(data, nx, nz, THREE.RGBAFormat); tex.colorSpace = THREE.SRGBColorSpace; tex.magFilter = THREE.LinearFilter; tex.minFilter = THREE.LinearFilter; tex.generateMipmaps = false; tex.needsUpdate = true;
   return { tex, x0: x0 - ch.bx, z0: z0 - ch.bz, w: nx * C, h: nz * C, n: [nx, nz], base: [((ch.bx % 900) + 900) % 900, ((ch.bz % 900) + 900) % 900] };
+}
+// 9.0: lege cellen (alfa 0) krijgen de RGB van een gevulde buur, zodat bilineaire filtering aan de rand van de corridor of
+// van ontbrekend landgebruik niet naar zwart mengt (dat gaf een donkere golvende band op de grens)
+export function dilateRgb(data, nx, nz, passes = 3) {
+  const F = data.filled; if (!F) return data; const f = F.slice();
+  for (let p = 0; p < passes; p++) { const add = [];
+    for (let j = 0; j < nz; j++) for (let i = 0; i < nx; i++) { const c = j * nx + i; if (f[c]) continue; let r = 0, g = 0, b = 0, n = 0;
+      for (const [di, dj] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const a = i + di, bb = j + dj; if (a < 0 || bb < 0 || a >= nx || bb >= nz) continue; const q = bb * nx + a; if (!f[q]) continue; r += data[q * 4]; g += data[q * 4 + 1]; b += data[q * 4 + 2]; n++; }
+      if (n) { data[c * 4] = Math.round(r / n); data[c * 4 + 1] = Math.round(g / n); data[c * 4 + 2] = Math.round(b / n); add.push(c); } }
+    if (!add.length) break; for (const c of add) f[c] = 1; }
+  return data;
 }
 // 9.0: cellen waarvan het midden binnen de spoorcorridor (corridorHalf, incl. stations, bundels en zijsporen) ligt
 export function corridorMask(W, ch, x0, z0, nx, nz, C) {
