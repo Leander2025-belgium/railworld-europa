@@ -34,6 +34,11 @@
 
 | 2 | Verbonden Europees net | ⚠ **15 netwerkdelen.** Het hoofdnet telt 139 routes, 17.838 km en 12 landen (AT BE CH CZ DE DK FR HU IT LU NL SE), verbonden via 241 overstapstations. Los: Polen (8 routes; de grensbrug Frankfurt (Oder)–Słubice ontbreekt in de graaf), Spanje (LAV-net), Groot-Brittannië (West Coast en East Coast apart: Euston en King's Cross zijn verschillende kopstations), Parijse kopstations (Est, Lyon, Montparnasse) en enkele Hongaarse lijnen (Keleti/Nyugati). Zie `WORLD_COVERAGE.md`. | Geen verzonnen verbindingen: waar de echte koppellijn niet als route bestaat of de graaf een gat heeft, blijft het deel los. |
 
+## 9.0 Next Generation Overhaul: eerlijke stand
+* **Volledig werkend en getest (e2e):** pakketscherm zonder verplichte downloads, installatiecontrole (alle 45 modellen, 361 treinmodellen, 120 fototexturen, 175 routes aanwezig), diagnosescherm, terreincorrecties (geel → realistisch, grind in stations). Getest met software-rendering (swiftshader), niet op echte GPU's.
+* **Nog niet gedaan:** WebGPU-renderer, nieuwe stationsmodellen voor de zeven Belgische stations (de bestaande reconstructies blijven), verbeterde treinexteriors/-interieurs, voetgangers/verkeer/betreedbare gebouwen buiten stations, smartphone, editors en import (GLB/OBJ/fotogrammetrie). Prestaties op Windows-laptops en MacBook Air M4 zijn niet gemeten: er is geen echte hardware beschikbaar.
+* **Grind in de corridor** volgt het sporenplan per station. Waar het OSM-sporenplan onvolledig is, kan er gras tot dicht bij een niet-gemodelleerd spoor lopen.
+
 ## 9.0: overige kanttekeningen
 * **Dienstregelingen** van de nieuwe routes zijn gegenereerd volgens het patroon van het echte aanbod. Het zijn geen officiële GTFS-dienstregelingen.
 * **Osnabrück–Amersfoort.** De echte dienst is de IC Berlijn–Amsterdam (Vectron BR 193 + IC-rijtuigen). Die samenstelling zit niet in de catalogus; de ICE 3M is gebruikt als gemarkeerde vervanging.

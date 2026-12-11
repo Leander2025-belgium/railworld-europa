@@ -1,6 +1,14 @@
 # Changelog
 
 ## 9.0 – BEYOND REALITY (tussenstand, in ontwikkeling)
+### Next Generation Overhaul – fase 1 (stabiliteit) en fase 2 stap 1 (terrein)
+- Wereldpakketten: het pakketmanifest was verouderd (143 van 614 hashes klopten niet → elke download faalde met "hash klopt niet"). Het manifest wordt nu bij elke volledige build opnieuw gegenereerd (`tools/package_full.py`) en een test bewaakt de hashes. Het pakketscherm herkent dat alle gegevens al in de installatie staan ("geen download nodig"); een offline kopie maken is optioneel.
+- Nieuw diagnosescherm (🩺 in het menu, F6 in het spel): systeem/GPU/WebGPU-beschikbaarheid, controle van elk bestand van de installatie per categorie, wereldtellers (chunks, gebouwen, bomen, gras, stations, treinen, fototexturen, draw calls, geheugen), laatste fouten, JSON-export.
+- Terrein: de tint van de gescande bodemtexturen (droog geelbruin gras) kleurde alle weiden en akkers verzadigd geel. Scanlagen worden nu per kleurkanaal genormaliseerd; de kleur komt uit het echte landgebruik, de scan levert alleen detail. Realistischer palet en variatie per perceel.
+- Spoorcorridor: gras liep door tot tussen de stationssporen. Het landgebruik wordt nu gemaskeerd waar echte sporen en perrons liggen (per kant berekend uit het sporenplan) en daar ligt spoorgrind met een eigen CC0-scanlaag. Geen donkere golvende band meer aan de rand van het landgebruik.
+- Daken: fotoscan-dakpannen/leien (CC0) in plaats van effen kleur.
+- Voor/na-beelden (zelfde camerastandpunten, 10:30, zomer, swiftshader-software-rendering): `docs/compare/9.0-terrein/`.
+
 ### Ultimate Realism Update – deel 1 (M4-prioriteit)
 * **Ingebouwde prestatietest** (Instellingen → Prestaties): vaste camerarit van 40 s over Köln–Frankfurt per profiel (`m4battery`, `m4balanced`, `m4quality`);
   gemiddelde FPS, 1%-low, frametijd p50/p95/p99, CPU-tijd, draw calls, heap; profieladvies en JSON-rapport. Eigen instellingen worden na de test hersteld.
