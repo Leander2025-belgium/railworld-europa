@@ -176,7 +176,7 @@ export function landMaterial(baseMat, lt) {
         float fw = length(fwidth(wp));
         if (mt > 3.5 && mt < 4.5) { float amp = 0.2 * (1.0 - smoothstep(0.08, 0.35, fw)); float rows = 1.0 - amp + amp * sin(dot(wp, vec2(cos(ang), sin(ang))) * 8.37); col *= rows; }
         vec3 det = diffuseColor.rgb / max(vColor.rgb, vec3(0.02)); float lum = dot(det, vec3(0.3, 0.59, 0.11));
-        vec3 res = mt < 1.5 ? det / max(lum, 0.05) * col * clamp(lum * 2.4, 0.7, 1.25) : col * clamp(lum * 2.4, 0.75, 1.25); // gras: grastextuur; anders alleen helderheidsdetail
+        vec3 res = col * clamp(lum * 2.4, 0.72, 1.25); // 9.0: alleen helderheidsdetail – de tint van de (droge, geelbruine) grasscan kleurde voorheen alle weiden geel
         diffuseColor.rgb = mix(diffuseColor.rgb, res, w);
       }/*lcEnd*/`);
   };
