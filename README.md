@@ -1,8 +1,8 @@
 # RAILWORLD EUROPE 9.0 — BEYOND REALITY (in ontwikkeling)
 
 ## Installatie en starten
-1. Pak `RAILWORLD-EUROPE-9.0-deel1-spel.zip` uit. Pak daarna `RAILWORLD-EUROPE-9.0-deel2-landgebruik.zip` uit **in dezelfde map**; dat vult `data/world/lc/`. Zonder deel 2 werkt het spel ook, maar dan zonder OSM-landgebruik en -gebouwen langs de routes.
-2. Open een terminal in de map `treinsimulator` en start `python3 -m http.server 8080`.
+1. Pak **`RAILWORLD-EUROPE-9.0-FULL.zip`** uit (één bestand, het volledige spel met alle routes, stations, treinen, texturen, geluiden en wereldpakketten). macOS: zie **INSTALL-macOS.md** (dubbelklik daarna `start-macos.command`).
+2. Of handmatig: open een terminal in de uitgepakte map en start `python3 -m http.server 8080`.
 3. Open http://localhost:8080/ in een recente Chromium-, Firefox- of Safari-browser. Safari is niet getest.
 4. Optioneel: het Control Center met de live-API start je met `node server.mjs 8080` (Node 18+), daarna http://localhost:8080/tools/control/.
 5. Tests: `npm test` (Node 22). Voor de e2e-tests in `tests/e2e/` heb je Playwright + Chromium nodig (zie TESTS.md).
