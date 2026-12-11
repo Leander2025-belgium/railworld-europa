@@ -48,7 +48,7 @@ os.replace(tmp, OUT)
 
 # ---- verificatie: archief volledig teruglezen ----
 need = ['index.html', 'server.mjs', 'start-macos.command', 'INSTALL-macOS.md', 'README.md', 'data/trains.json', 'data/routes/index.json',
-        'assets/trains/manifest.json', 'vendor', 'src/main.js']
+        'assets/trains/manifest.json', 'vendor', 'src/main.js', 'vendor/three/three.core.js', 'vendor/three/three.module.js', 'vendor/three/three.webgpu.js', 'vendor/three/three.tsl.js', 'src/rendering/rendererGPU.js', 'src/rendering/nodeMats.js']
 with zipfile.ZipFile(OUT) as z:
     bad = z.testzip()
     if bad: sys.exit('FOUT: CRC klopt niet voor ' + bad)
