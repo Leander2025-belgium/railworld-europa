@@ -1,5 +1,10 @@
 # RAILWORLD EUROPE 9.0 — BEYOND REALITY (in ontwikkeling)
 
+## Download
+**Officiële repository:** https://github.com/Leander2025-belgium/railworld-europa
+**Volledige game (één bestand):** https://github.com/Leander2025-belgium/railworld-europa/releases/latest/download/RAILWORLD-EUROPE-9.0-FULL.zip
+(Gebouwd en geverifieerd door de workflow "Release: full ZIP"; zie `DEVELOPMENT.md`.) macOS-installatie: `INSTALL-macOS.md`.
+
 ## Installatie en starten
 1. Pak **`RAILWORLD-EUROPE-9.0-FULL.zip`** uit (één bestand, het volledige spel met alle routes, stations, treinen, texturen, geluiden en wereldpakketten). macOS: zie **INSTALL-macOS.md** (dubbelklik daarna `start-macos.command`).
 2. Of handmatig: open een terminal in de uitgepakte map en start `python3 -m http.server 8080`.
