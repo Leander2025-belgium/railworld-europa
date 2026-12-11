@@ -85,13 +85,15 @@ export class RendererGPU extends Renderer {
     this.conv.update();
     if (this.offRT) { // offscreen geen presentatie → zelf tempo houden: pas een nieuw frame als de GPU het vorige af heeft
       if (this._busy) { this.skipped = (this.skipped || 0) + 1; return; }
-      this.renderer.setRenderTarget(this.offRT); this.renderFrame(); this.renderer.setRenderTarget(null);
+      this.renderer.setRenderTarget(this.offRT); this.renderFrame(); this.renderer.setRenderTarget(null); this.keepStats();
       const q = this.renderer.backend.device?.queue; if (q) { this._busy = true; q.onSubmittedWorkDone().then(() => { this._busy = false; }, () => { this._busy = false; }); }
       return;
     }
-    this.renderFrame();
+    this.renderFrame(); this.keepStats();
   }
-  stats() { const i = this.renderer.info, R = i.render || {}; return { calls: R.drawCalls ?? R.calls ?? 0, triangles: R.triangles ?? 0, geometries: i.memory?.geometries ?? 0, textures: i.memory?.textures ?? 0 }; }
+  // info.render wordt per render()-aanroep gereset (ook door een readback of een overgeslagen offscreen-frame) → laatste volledige frame bewaren
+  keepStats() { const R = this.renderer.info.render || {}; this._last = { calls: R.drawCalls ?? R.calls ?? 0, triangles: R.triangles ?? 0 }; }
+  stats() { const i = this.renderer.info, R = this._last || i.render || {}; return { calls: R.calls ?? R.drawCalls ?? 0, triangles: R.triangles ?? 0, skipped: this.skipped || 0, geometries: i.memory?.geometries ?? 0, textures: i.memory?.textures ?? 0 }; }
   gpuName() { const a = this.adapterInfo; return a ? [a.vendor, a.architecture, a.description].filter(Boolean).join(' ') || 'WebGPU-adapter' : 'WebGPU-adapter'; }
   maxTextureSize() { return this.renderer.backend.device?.limits?.maxTextureDimension2D || 8192; }
 }
