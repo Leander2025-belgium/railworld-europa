@@ -1,5 +1,5 @@
 // 9.0 fase 3: gescande bodemtexturen (CC0) op het terrein.
-// Acht lagen in twee DataArrayTextures (albedo genormaliseerd op het laaggemiddelde, en normal maps):
+// Acht lagen in twee DataArrayTextures (albedo per kanaal genormaliseerd op het laaggemiddelde, en normal maps):
 //   0 gras · 1 weide · 2 bosbodem · 3 akkergrond · 4 rots · 5 verharding · 6 zand · 7 sneeuw
 // De kleur blijft van het landgebruik (OSM-klasse, seizoen); de scan levert het detail (helderheid, structuur, reliëf).
 // Anti-tiling: tweede monster op 9 m (90° gedraaid), detail en reliëf vervagen met de afstand. Steile hellingen → rots (biplanair).
@@ -30,8 +30,8 @@ export function buildTerrainDetail() {
     const mean = [0, 0, 0]; const lut = new Float32Array(256); for (let i = 0; i < 256; i++) lut[i] = srgbToLin(i / 255);
     for (let i = 0; i < S * S; i++) for (let c = 0; c < 3; c++) mean[c] += lut[pa[i * 4 + c]];
     for (let c = 0; c < 3; c++) mean[c] /= S * S;
-    const lum = 0.3 * mean[0] + 0.59 * mean[1] + 0.11 * mean[2];
-    for (let i = 0; i < S * S; i++) { for (let c = 0; c < 3; c++) A[oa + i * 4 + c] = Math.min(255, Math.round(lut[pa[i * 4 + c]] / Math.max(1e-4, lum) * 0.5 * 255)); A[oa + i * 4 + 3] = 255;
+    // per kanaal genormaliseerd: de gemiddelde tint van de scan (bv. droog geelbruin gras) verdwijnt, alleen lokale helderheids- en kleurvariatie blijft
+    for (let i = 0; i < S * S; i++) { for (let c = 0; c < 3; c++) A[oa + i * 4 + c] = Math.min(255, Math.round(lut[pa[i * 4 + c]] / Math.max(1e-3, mean[c]) * 0.5 * 255)); A[oa + i * 4 + 3] = 255;
       N[oa + i * 4] = pn[i * 4]; N[oa + i * 4 + 1] = pn[i * 4 + 1]; N[oa + i * 4 + 2] = pn[i * 4 + 2]; N[oa + i * 4 + 3] = 255; }
   });
   if (!any) return false;
