@@ -11,7 +11,7 @@ import { aspectLabel } from '../signalling/protection.js';
 
 export const HUD_MODES = ['extended', 'compact', 'cab'];
 const legacy = { full: 'extended', minimal: 'compact' };
-export const hudModeOf = (v) => HUD_MODES.includes(v) ? v : v === 'off' ? 'off' : (legacy[v] || 'extended');
+export const hudModeOf = (v) => HUD_MODES.includes(v) ? v : (v === 'off' || v === false) ? 'off' : (legacy[v] || 'extended');
 const ASP_COL = { Hp0: '#ff3b30', Ks1: '#34d058', Ks2: '#ffcc00', Zs1: '#ffffff' };
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const tt = (k, nl, vars) => { const s = t(k, vars); return s === k ? nl : s; }; // vertaling met Nederlandse terugval

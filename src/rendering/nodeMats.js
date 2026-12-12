@@ -191,3 +191,17 @@ function addInstanceScale(o) {
   for (let i = 0; i < n; i++) { o.getMatrixAt(i, M); a[i * 3] = Math.hypot(e[0], e[1], e[2]); a[i * 3 + 1] = Math.hypot(e[4], e[5], e[6]); a[i * 3 + 2] = Math.hypot(e[8], e[9], e[10]); }
   g.setAttribute('iScale', new THREE.InstancedBufferAttribute(a, 3)); o.geometry = g;
 }
+
+// ---------------------------------------------------------------- neerslag (9.0): TSL-versie van PRECIP_GLSL (weather.js), zelfde uniforms
+export function precipMaterial(U) {
+  const u = (k) => uniform(U[k].value).onRenderUpdate(() => U[k].value);
+  const uR = u('uR'), uA = u('uA'), uYo = u('uYo'), uCol = u('uCol'), uOp = u('uOp'), uRound = u('uRound');
+  const corner = T.attribute('corner', 'vec2'), offs = T.attribute('offs', 'vec3');
+  const m = new THREE.MeshBasicNodeMaterial({ transparent: true, depthWrite: false, side: THREE.DoubleSide });
+  m.vertexNode = T.cameraProjectionMatrix.mul(T.cameraViewMatrix).mul(vec4(offs.add(uR.mul(corner.x)).add(uA.mul(corner.y.add(uYo))), 1));
+  const c = T.varying(corner, 'vC');
+  const rain = float(1).sub(smoothstep(0.15, 0.5, abs(c.x))).mul(sin(clamp(c.y, 0, 1).mul(3.14159)));
+  const flake = float(1).sub(smoothstep(0.18, 0.5, length(vec2(c.x, c.y.sub(0.5)))));
+  m.colorNode = vec4(uCol, mix(rain, flake, uRound).mul(uOp)); m.alphaTest = 0.01; m.fog = false; m.toneMapped = true;
+  return m;
+}

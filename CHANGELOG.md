@@ -1,6 +1,12 @@
 # Changelog
 
 ## 9.0 – BEYOND REALITY (tussenstand, in ontwikkeling)
+### Grafische effecten (branch `gfx-9`)
+- **WebGPU: fysieke lucht en volumetrische wolken** – de atmosfeer- en wolkenshader van WebGL2 is naar WGSL overgezet (zelfde parameters, halve-resolutie-pass met tijdelijke menging); hoogtemist (`scene.fogNode`) en automatische belichting (asynchrone HDR-meting) werken nu ook in WebGPU.
+- **Lichtstralen (god rays)** in beide renderers met hetzelfde algoritme: 40 stappen naar de zon op het scherm; alleen de onbedekte zonnekern is bron (drempel relatief t.o.v. de zonhelderheid, dus renderer-onafhankelijk), zodat masten, bomen, gebouwen en bovenleiding het licht blokkeren. Volgt zonnestand, bewolking, mist en nacht; uit te zetten met `godrays: false`.
+- **Neerslag**: regen en sneeuw/hagel zijn camera-gerichte billboards met echte afmetingen (regenstrepen in de valrichting incl. wind en eigen snelheid, zachte ronde vlokken), 's nachts gedimd. Voorheen lijnen en punten – in WebGPU zijn punten altijd 1 pixel groot, waardoor sneeuw daar nauwelijks zichtbaar was.
+- Tests: `tests/e2e/godrays90.cjs` (aan/uit/aan met vaste belichting en driftcontrole) en `tests/e2e/precip90.cjs` (zichtbaarheid en deeltjesgrootte), telkens apart voor WebGL2 en WebGPU.
+
 ### Professionele rij-HUD
 - **Oorzaak van de ontbrekende/half verborgen HUD**: de toetsenbalk onderaan (vast gepositioneerd, loopt op 1366 px breed over 2–3 rijen) werd maar met een vaste 132 px ontweken, waardoor snelheidsmeter en panelen eronder verdwenen; daarnaast was de oude HUD versleepbaar en werd een opgeslagen positie niet binnen het scherm gehouden.
 - Nieuwe rij-HUD (`src/ui/drivingHud.js`): grote snelheidsmeter met limietboog, overschrijdingsboog en toegestane snelheid van de treinbeveiliging; actuele maximumsnelheid; doelsnelheid en -afstand; volgende snelheidsbeperking, sein (beeld + afstand) en halte (afstand, spoor, geplande en verwachte aankomst, vertraging); bestemming en volledige lijst van volgende haltes; tractie- en rempercentage; helling; deuren, pantograaf, hoofdschakelaar, rijrichting; lampen van de actieve beveiligingssystemen (ETCS, TBL1+, PZB/LZB, KVB/TVM, … volgens de route) en dodemansknop; waarschuwing bij snelheidsoverschrijding; routeprofiel (8 km) met seinen, haltes, beperkingen en helling.

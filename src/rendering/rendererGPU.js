@@ -12,7 +12,7 @@ import { Renderer } from './renderer.js';
 import { gfx, settings } from '../core/settings.js';
 import { EyeAdapt } from './eyeAdapt.js';
 import { GODRAY_STEPS, GR, godrayParams } from './godrays.js';
-import { skyMaterial, MatConverter } from './nodeMats.js';
+import { skyMaterial, MatConverter, precipMaterial } from './nodeMats.js';
 import { createPhysGPU, heightFogNode } from './physSkyGPU.js';
 import { FOGH } from './atmosphere.js';
 
@@ -124,6 +124,7 @@ export class RendererGPU extends Renderer {
   }
   setResScale(f) { f = Math.max(0.5, Math.min(1, f)); if (Math.abs(f - (this.resScale || 1)) < 0.02) return; this.resScale = f; this.renderer.setPixelRatio(Math.min(devicePixelRatio || 1, this.g.pixelRatio) * f); this.resize(); }
   resize() { this.camera.aspect = innerWidth / innerHeight; this.camera.updateProjectionMatrix(); this.renderer.setSize(innerWidth, innerHeight, false); if (this.offRT) this.setOffscreen(true); }
+  precipMaterial(U) { return precipMaterial(U); } // 9.0 neerslag als TSL-billboards (zie weather.js)
   dofComposer() { return null; }
   setDof(o) { this.dof = null; } // scherptediepte: alleen WebGL2
   render() {

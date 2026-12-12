@@ -34,6 +34,12 @@
 
 | 2 | Verbonden Europees net | ⚠ **15 netwerkdelen.** Het hoofdnet telt 139 routes, 17.838 km en 12 landen (AT BE CH CZ DE DK FR HU IT LU NL SE), verbonden via 241 overstapstations. Los: Polen (8 routes; de grensbrug Frankfurt (Oder)–Słubice ontbreekt in de graaf), Spanje (LAV-net), Groot-Brittannië (West Coast en East Coast apart: Euston en King's Cross zijn verschillende kopstations), Parijse kopstations (Est, Lyon, Montparnasse) en enkele Hongaarse lijnen (Keleti/Nyugati). Zie `WORLD_COVERAGE.md`. | Geen verzonnen verbindingen: waar de echte koppellijn niet als route bestaat of de graaf een gat heeft, blijft het deel los. |
 
+## 9.0 Grafische effecten: eerlijke stand
+- "Volumetrische mist" is hoogtemist (dichtheid neemt af met de hoogte) plus de bestaande weermist; er is geen volledig volumetrische lichtverstrooiing in de mist. De wolken zijn wel volumetrisch (raymarching).
+- Lichtstralen zijn een schermruimte-effect: ze verdwijnen als de zon buiten beeld is, en bij een sterk overstraalde zon (heiige ochtend) zijn ze subtiel.
+- Neerslag wordt nog op de CPU bewogen (posities per frame), getekend als GPU-billboards; geen spatten op de grond of druppels op de voorruit.
+- Alles getest met software-rendering (SwiftShader) in headless Chromium, apart voor WebGL2 en WebGPU; geen FPS-metingen op echte hardware.
+
 ## 9.0 Rij-HUD: eerlijke stand
 - In fotomodus is de HUD bewust verborgen.
 - Beveiligingslampen tonen alleen de systemen die de route werkelijk gebruikt (bv. ETCS alleen op ETCS-trajecten).

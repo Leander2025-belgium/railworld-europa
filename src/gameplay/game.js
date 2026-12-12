@@ -106,7 +106,7 @@ export class Game {
     this.assets = null; if ((gfx().assets ?? 1) > 0) { try { this.assets = await new AssetManager().init(); } catch (e) { console.warn('assets niet geladen:', e.message); this.assets = null; } }
     this.world.W.assets = this.assets; this.world.assetDensity = gfx().assets ?? 1;
     this.crowd = new Crowd(this.scene, 900); this.crowds = new StationCrowds(this.crowd, this);
-    this.player = new Player(); this.precip = new Precip(this.scene, gfx().rainDrops);
+    this.player = new Player(); this.precip = new Precip(this.scene, gfx().rainDrops, this.r.precipMaterial ? (U) => this.r.precipMaterial(U) : null);
     this.headSpot = new THREE.SpotLight(0xfff1d0, 0, 400, 0.33, 0.6, 1.6); this.scene.add(this.headSpot); this.scene.add(this.headSpot.target);
     this.flashLight = new THREE.AmbientLight(0xccddff, 0); this.scene.add(this.flashLight);
     // startpositie / camera
@@ -306,7 +306,7 @@ export class Game {
     const ft = this.focusTrain(); const v = ft && this.views.get(ft.id);
     if (v && night > 0.2) { const front = (this.playerTrain?.dir ?? 1) < 0 ? v.cars[v.cars.length - 1] : v.cars[0]; const c = front.g; const fwd = new THREE.Vector3((this.playerTrain?.dir ?? 1) < 0 ? -1 : 1, 0, 0).applyQuaternion(c.quaternion); /* 8.1: koplamp in rijrichting, aan de neus (niet midden in het rijtuig: dat verlichtte de cabine en de tunnelwanden fel) */ this.headSpot.position.copy(c.position).addScaledVector(fwd, (front.L || 20) / 2 + 0.6).add(new THREE.Vector3(0, 1.6, 0)); this.headSpot.target.position.copy(this.headSpot.position).addScaledVector(fwd, 80).add(new THREE.Vector3(0, -1.6, 0)); this.headSpot.intensity = 40000 * night * (1 - 0.97 * (this.tunnelF || 0)); /* tunnelwanden liggen op enkele meters: veel minder licht nodig */ } else this.headSpot.intensity = 0;
     // neerslag
-    const cp = this.camera.position; this.precip.update(dt, cp, this.weather, ft ? { x: 0, z: 0 } : null);
+    this.precip.update(dt, this.camera, this.weather, ft ? { x: 0, z: 0 } : null, 1 - (this.r.nightF || 0) * 0.85);
     // seizoen/sneeuw veranderd -> wereld herbouwen (zelden)
     const snowNow = this.weather.snowCover > 0.45 ? 1 : 0; if (snowNow !== (this.snowState ?? snowNow)) { this.world.setSeason(this.weather.season, snowNow ? this.weather.snowCover : 0); }
     this.snowState = snowNow;
