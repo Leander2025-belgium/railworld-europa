@@ -11,6 +11,7 @@ import { BokehPass } from 'three/addons/postprocessing/BokehPass.js';
 import { gfx, settings } from '../core/settings.js';
 import { EyeAdapt } from './eyeAdapt.js';
 import { clamp, lerp } from '../core/util.js';
+import { GODRAY_GLSL, godrayParams } from './godrays.js';
 import { SKYPASS_FS, ATMO_GLSL, atmosphereJS, sunTransmitJS, FOGH, installHeightFog } from './atmosphere.js';
 
 const SKY_VS = `varying vec3 vDir; void main(){ vDir = normalize(position); vec4 p = modelViewMatrix*vec4(position,1.0); gl_Position = projectionMatrix*p; gl_Position.z = gl_Position.w; }`;
@@ -130,10 +131,11 @@ export class Renderer {
     if (this.composer) { this.composer.renderTarget1.dispose(); this.composer.renderTarget2.dispose(); this.composer = null; }
     if (g.pixelRatio >= 1 || g.smaa) {
       const size = r.getDrawingBufferSize(new THREE.Vector2());
-      const rt = new THREE.WebGLRenderTarget(size.x, size.y, { type: THREE.HalfFloatType, samples: r.capabilities.isWebGL2 ? 4 : 0 });
+      const gr = !!(g.godrays ?? g.bloom); const rt = new THREE.WebGLRenderTarget(size.x, size.y, { type: THREE.HalfFloatType, samples: r.capabilities.isWebGL2 ? 4 : 0, ...(gr ? { depthTexture: new THREE.DepthTexture(size.x, size.y) } : {}) });
       const c = new EffectComposer(r, rt); c.setPixelRatio(1); c.setSize(size.x, size.y);
       c.addPass(new RenderPass(this.scene, this.camera));
       if (g.gtao) { try { this.gtao = new GTAOPass(this.scene, this.camera, size.x, size.y); this.gtao.output = GTAOPass.OUTPUT.Default; this.gtao.blendIntensity = 0.85; this.gtao.updateGtaoMaterial({ radius: 0.9, distanceExponent: 1.5, thickness: 1.0, scale: 1.0 }); c.addPass(this.gtao); } catch (e) { console.warn('GTAO niet beschikbaar', e); } }
+      if (gr) { const gp = new ShaderPass(GODRAY_GLSL); const rd = gp.render.bind(gp); gp.render = (ren, wb, rb, dt, mask) => { gp.uniforms.tDepth.value = rb.depthTexture; rd(ren, wb, rb, dt, mask); }; this.godray = gp; c.addPass(gp); } else this.godray = null; // 9.0 lichtstralen
       if (g.bloom) { this.bloom = new UnrealBloomPass(new THREE.Vector2(size.x / 2, size.y / 2), 0.22, 0.45, 0.93); c.addPass(this.bloom); } else this.bloom = null;
       c.addPass(new OutputPass());
       if (g.grade) { this.gradePass = new ShaderPass(GRADE); c.addPass(this.gradePass); }
@@ -209,7 +211,7 @@ export class Renderer {
       FOGH.h.x = 0.000035 + (w.fog ?? 0) * 0.0035 + ov * 0.00003; FOGH.h.y = 1 / 650; FOGH.sun.x = sd[0]; FOGH.sun.y = sd[1]; FOGH.sun.z = sd[2]; FOGH.sun.w = 0.55 * (1 - ov) * clamp(el * 6, 0, 1);
       FOGH.sunCol.x = scN.r * 0.6; FOGH.sunCol.y = scN.g * 0.6; FOGH.sunCol.z = scN.b * 0.6;
     } else { FOGH.h.x = 0; FOGH.sun.w = 0; }
-    this.sunDirV = sunDir; this.nightF = night; this.dayF = day;
+    this.sunDirV = sunDir; this.nightF = night; this.dayF = day; this.weatherFog = w.fog ?? 0;
   }
   updateEnv(force) {
     const sig = (this.nightF || 0) * 4 + (this.dayF || 0) * 2 + (this.skyU.cloudCover.value || 0); // licht-'handtekening'
@@ -238,6 +240,7 @@ export class Renderer {
     // 9.0: automatische oogaanpassing (gemeten op het echte beeld, centrumgewogen); vermenigvuldigt de belichting van de scène
     const ea = this.eye || (this.eye = new EyeAdapt()), base = this.renderer.toneMappingExposure, on = settings.autoExposure !== false && !this.photoLock;
     if (on) this.renderer.toneMappingExposure = base * ea.k;
+    if (this.godray && this.composer) { const P = this._gp = godrayParams(this, this._gp); const u = this.godray.uniforms; u.sunUV.value.copy(P.uv); u.vis.value = P.vis * (settings.godrays === false ? 0 : 1); u.aspect.value = P.aspect; u.sunCol.value.copy(P.col); }
     if (this.composer) this.composer.render(); else this.renderer.render(this.scene, this.camera);
     if (on) ea.meter(this.renderer); this.renderer.toneMappingExposure = base;
   }

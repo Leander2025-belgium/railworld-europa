@@ -9,8 +9,12 @@
 import * as THREE from 'three/webgpu';
 import * as TSL from 'three/tsl';
 import { Renderer } from './renderer.js';
-import { gfx } from '../core/settings.js';
+import { gfx, settings } from '../core/settings.js';
+import { EyeAdapt } from './eyeAdapt.js';
+import { GODRAY_STEPS, godrayParams } from './godrays.js';
 import { skyMaterial, MatConverter } from './nodeMats.js';
+import { createPhysGPU, heightFogNode } from './physSkyGPU.js';
+import { FOGH } from './atmosphere.js';
 
 export class RendererGPU extends Renderer {
   static async create(canvas) {
@@ -21,6 +25,7 @@ export class RendererGPU extends Renderer {
   }
   constructor(canvas, core) {
     super(canvas, core); this.conv = new MatConverter(this); this.frameN = 0;
+    this.scene.fogNode = heightFogNode(this.scene.fog); // hoogtemist met zonnestrooiing (zelfde formule als WebGL2)
     this.adapterInfo = core.backend.device?.adapterInfo || null;
     // ?gpuOffscreen: niet naar het canvas presenteren maar naar een render target (headless tests: SwiftShader breekt bij canvaspresentatie)
     try { if (new URLSearchParams(location.search).has('gpuOffscreen')) this.setOffscreen(true); } catch (e) { /* geen location */ }
@@ -29,13 +34,20 @@ export class RendererGPU extends Renderer {
     const r = this.renderer; if (this.offRT) { this.offRT.dispose(); this.offRT = null; }
     if (on) { const s = r.getDrawingBufferSize(new THREE.Vector2()); this.offRT = new THREE.RenderTarget(Math.max(1, s.x), Math.max(1, s.y)); r.setOutputRenderTarget(this.offRT); } else r.setOutputRenderTarget(null);
   }
-  renderFrame() { if (this.pipe) this.pipe.render(); else this.renderer.render(this.scene, this.camera); }
+  renderFrame() {
+    const r = this.renderer, base = r.toneMappingExposure, sp = this.post?.scenePass, on = !!sp && settings.autoExposure !== false && !this.photoLock;
+    const ea = this.eye || (this.eye = new EyeAdapt());
+    if (this.godU) { const P = this._gp = godrayParams(this, this._gp), u = this.godU; u.uv.value.copy(P.uv); u.vis.value = P.vis * (settings.godrays === false ? 0 : 1); u.aspect.value = P.aspect; u.col.value.copy(P.col); }
+    if (on) r.toneMappingExposure = base * ea.k; // automatische oogaanpassing (meting op de HDR-scènepass, asynchroon)
+    if (this.pipe) this.pipe.render(); else r.render(this.scene, this.camera);
+    if (on) ea.meterGPU(r, sp.renderTarget, r.toneMappingExposure, THREE.DataUtils); r.toneMappingExposure = base;
+  }
   // beeld teruglezen (fotomodus, tests): rendert één frame in een render target en geeft een 2D-canvas terug
   async capture() {
     const r = this.renderer, s = r.getDrawingBufferSize(new THREE.Vector2()); let rt = this.offRT, temp = false;
     if (rt) { // offscreen: altijd een vers frame met de huidige camera (het laatst gerenderde frame kan ouder zijn)
       for (let i = 0; this._busy && i < 200; i++) await new Promise(f => setTimeout(f, 25));
-      this.sky.position.copy(this.camera.position); this.conv.sweep(this.scene); this.conv.update(); r.setRenderTarget(rt); this.renderFrame(); r.setRenderTarget(null);
+      this.sky.position.copy(this.camera.position); if (this.phys) { this.camera.updateMatrixWorld(); this.renderSkyPass(); } this.conv.sweep(this.scene); this.conv.update(); r.setRenderTarget(rt); this.renderFrame(); r.setRenderTarget(null);
     }
     if (!rt) { rt = new THREE.RenderTarget(s.x, s.y); temp = true; r.setOutputRenderTarget(rt); r.setRenderTarget(rt); this.renderFrame(); r.setRenderTarget(null); r.setOutputRenderTarget(null); }
     const w = rt.width, h = rt.height; const px = await r.readRenderTargetPixelsAsync(rt, 0, 0, w, h); if (temp) rt.dispose();
@@ -45,15 +57,28 @@ export class RendererGPU extends Renderer {
   }
   makeSkyMaterial() { return skyMaterial(this.skyU); }
   makePMREM(r) { return new THREE.PMREMGenerator(r); }
-  setupPhysSky() { this.phys = null; } // volumetrische wolkenpass: alleen WebGL2 (zie LIMITATIONS)
-  resizePhys() { }
+  // fysieke lucht + volumetrische wolken (WGSL-port, physSkyGPU.js); profielen zonder wolken houden de goedkope 8.x-lucht
+  setupPhysSky(g) {
+    const steps = g.clouds ?? 0;
+    if (!steps) { if (this.phys) { this.sky.material = this.skyMat; this.phys.rt.dispose(); this.phys.rt2.dispose(); this.phys = null; } return; }
+    if (!this.phys) this.phys = createPhysGPU(this.renderer, this.skyU, steps);
+    this.phys.U.cSteps.value = steps; this.sky.material = this.phys.dome; this.resizePhys();
+  }
+  resizePhys() { const P = this.phys; if (!P) return; const s = this.renderer.getDrawingBufferSize(new THREE.Vector2()); const w = Math.max(4, Math.ceil(s.x / 3)), h = Math.max(4, Math.ceil(s.y / 3)); P.rt.setSize(w, h); P.rt2.setSize(w, h); P.fresh = true; }
+  renderSkyPass() {
+    const P = this.phys, r = this.renderer, cam = this.camera; P.U.uInvProj.value.copy(cam.projectionMatrixInverse); P.U.uCamW.value.copy(cam.matrixWorld); P.U.camH.value = Math.max(2, cam.position.y);
+    P.U.frame.value = (P.frame = (P.frame + 1) % 64); FOGH.h.z = cam.position.y - 40;
+    const turn = P.prevQ.angleTo(cam.quaternion); P.prevQ.copy(cam.quaternion); P.U.uBlend.value = P.fresh || turn > 0.02 ? 1 : turn > 0.004 ? 0.6 : 0.3; P.fresh = false;
+    const tmp = P.rt; P.rt = P.rt2; P.rt2 = tmp; P.prevNode.value = P.rt2.texture;
+    const prev = r.getRenderTarget(); r.setRenderTarget(P.rt); P.quad.render(r); r.setRenderTarget(prev); P.domeNode.value = P.rt.texture;
+  }
   applyProfile() {
     const g = gfx(), r = this.renderer; this.g = g;
     this.resScale = this.resScale || 1; r.setPixelRatio(Math.min(devicePixelRatio || 1, g.pixelRatio) * this.resScale); r.setSize(innerWidth, innerHeight, false);
     r.shadowMap.enabled = g.shadows > 0; this.sun.castShadow = g.shadows > 0;
     if (g.shadows) { this.sun.shadow.mapSize.set(g.shadows, g.shadows); if (this.sun.shadow.map) { this.sun.shadow.map.dispose(); this.sun.shadow.map = null; } const ext = g.shadows >= 4096 ? 160 : g.shadows >= 2048 ? 120 : 80; Object.assign(this.sun.shadow.camera, { left: -ext, right: ext, top: ext, bottom: -ext, near: 1, far: 1500 }); this.sun.shadow.camera.updateProjectionMatrix(); }
     this.camera.far = g.view + 3000; this.camera.updateProjectionMatrix();
-    this.buildPipeline(g);
+    this.setupPhysSky(g); this.buildPipeline(g);
   }
   buildPipeline(g) {
     if (this.pipe) { this.pipe.dispose?.(); this.pipe = null; }
@@ -61,11 +86,31 @@ export class RendererGPU extends Renderer {
     if (!(g.pixelRatio >= 1 || g.smaa || g.bloom || g.gtao || g.grade)) return; // 'zeer laag': rechtstreeks renderen
     const scenePass = pass(this.scene, this.camera);
     let col = scenePass.getTextureNode('output');
-    this.post = { gtao: null, bloom: null };
+    this.post = { gtao: null, bloom: null, scenePass };
     // GTAO (ambient occlusion) vraagt normalen uit dezelfde pass (MRT)
     if (g.gtao && this.addons?.ao) {
       try { scenePass.setMRT(mrt({ output, normal: normalView })); const aoN = this.addons.ao(scenePass.getTextureNode('depth'), scenePass.getTextureNode('normal'), this.camera); aoN.radius.value = 0.9; aoN.thickness.value = 1.0; aoN.distanceExponent.value = 1.5;
         this.post.gtao = aoN; col = vec4(col.rgb.mul(mix(float(1), aoN.getTextureNode().r, float(0.85))), col.a); } catch (e) { console.warn('GTAO (WebGPU) niet beschikbaar', e); }
+    }
+    this.godU = null;
+    if (g.godrays ?? g.bloom) { // 9.0 lichtstralen: zelfde algoritme als GODRAY_GLSL (godrays.js)
+      const { Fn, Loop, vec2, step, smoothstep, fract, sin, screenCoordinate } = TSL; const N = GODRAY_STEPS;
+      const depthT = scenePass.getTextureNode('depth'), colT = scenePass.getTextureNode('output');
+      const gu = this.godU = { uv: uniform(new THREE.Vector2(0.5, 0.5)), vis: uniform(0), aspect: uniform(1), col: uniform(new THREE.Color(1, 0.9, 0.75)), strength: uniform(0.55) };
+      const rays = Fn(() => {
+        const sun = vec2(gu.uv.x, gu.uv.y.oneMinus()); // zonpositie met y omhoog (WebGL) → WebGPU-schermcoördinaten
+        const delta = screenUV.sub(sun).mul(0.85 / N), j = fract(sin(dot(screenCoordinate.xy, vec2(12.9898, 78.233))).mul(43758.5453));
+        const uv = screenUV.sub(delta.mul(j)).toVar(), illum = float(1).toVar(), acc = float(0).toVar();
+        Loop(N, () => {
+          const inb = step(0, uv.x).mul(step(0, uv.y)).mul(step(uv.x, 1)).mul(step(uv.y, 1)), uc = clamp(uv, 0, 1);
+          const sky = step(0.99995, depthT.sample(uc).level(0).r), l = dot(colT.sample(uc).level(0).rgb, vec3(0.2126, 0.7152, 0.0722));
+          const dd = uc.sub(sun).mul(vec2(gu.aspect, 1));
+          acc.addAssign(inb.mul(sky).mul(smoothstep(0.9, 3.0, l)).mul(smoothstep(0, 0.55, length(dd)).oneMinus()).mul(illum));
+          illum.mulAssign(0.955); uv.subAssign(delta);
+        });
+        return gu.col.mul(acc.div(N)).mul(gu.strength).mul(gu.vis).mul(6);
+      })();
+      col = vec4(col.rgb.add(rays), col.a);
     }
     if (g.bloom && this.addons?.bloom) { const b = this.addons.bloom(col, 0.22, 0.45, 0.93); this.post.bloom = b; col = col.add(b); }
     if (g.grade) { // zelfde kleurcorrectie als de WebGL-GRADE-pass (verzadiging, contrast, vignet) – vóór tonemapping toegepast
@@ -83,13 +128,14 @@ export class RendererGPU extends Renderer {
     this.sky.position.copy(this.camera.position);
     if ((this.frameN++ & 7) === 0 || this.conv.dirty) this.conv.sweep(this.scene); // eigen shaders → node materials (nieuwe chunks)
     this.conv.update();
+    const sky = () => { if (this.phys) { this.camera.updateMatrixWorld(); this.renderSkyPass(); } };
     if (this.offRT) { // offscreen geen presentatie → zelf tempo houden: pas een nieuw frame als de GPU het vorige af heeft
       if (this._busy) { this.skipped = (this.skipped || 0) + 1; return; }
-      this.renderer.setRenderTarget(this.offRT); this.renderFrame(); this.renderer.setRenderTarget(null); this.keepStats();
+      sky(); this.renderer.setRenderTarget(this.offRT); this.renderFrame(); this.renderer.setRenderTarget(null); this.keepStats();
       const q = this.renderer.backend.device?.queue; if (q) { this._busy = true; q.onSubmittedWorkDone().then(() => { this._busy = false; }, () => { this._busy = false; }); }
       return;
     }
-    this.renderFrame(); this.keepStats();
+    sky(); this.renderFrame(); this.keepStats();
   }
   // info.render wordt per render()-aanroep gereset (ook door een readback of een overgeslagen offscreen-frame) → laatste volledige frame bewaren
   keepStats() { const R = this.renderer.info.render || {}; this._last = { calls: R.drawCalls ?? R.calls ?? 0, triangles: R.triangles ?? 0 }; }
