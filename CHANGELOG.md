@@ -1,6 +1,14 @@
 # Changelog
 
 ## 9.0 – BEYOND REALITY (tussenstand, in ontwikkeling)
+### Professionele rij-HUD
+- **Oorzaak van de ontbrekende/half verborgen HUD**: de toetsenbalk onderaan (vast gepositioneerd, loopt op 1366 px breed over 2–3 rijen) werd maar met een vaste 132 px ontweken, waardoor snelheidsmeter en panelen eronder verdwenen; daarnaast was de oude HUD versleepbaar en werd een opgeslagen positie niet binnen het scherm gehouden.
+- Nieuwe rij-HUD (`src/ui/drivingHud.js`): grote snelheidsmeter met limietboog, overschrijdingsboog en toegestane snelheid van de treinbeveiliging; actuele maximumsnelheid; doelsnelheid en -afstand; volgende snelheidsbeperking, sein (beeld + afstand) en halte (afstand, spoor, geplande en verwachte aankomst, vertraging); bestemming en volledige lijst van volgende haltes; tractie- en rempercentage; helling; deuren, pantograaf, hoofdschakelaar, rijrichting; lampen van de actieve beveiligingssystemen (ETCS, TBL1+, PZB/LZB, KVB/TVM, … volgens de route) en dodemansknop; waarschuwing bij snelheidsoverschrijding; routeprofiel (8 km) met seinen, haltes, beperkingen en helling.
+- Alle waarden komen rechtstreeks uit de simulatie (dienstregeling, seinen, `limitAt`, hellingsprofiel van de route); niets is vast ingevuld.
+- Drie modi: **Uitgebreid**, **Compact**, **Realistische cabine** (DMI-stijl, verticaal planningsgebied) en Uit – knop ⇄ in de HUD of Instellingen → HUD.
+- De HUD staat bovenaan en meet de werkelijke hoogte van de toetsenbalk/aanraakbediening (`--kbH`), zodat de bediening de meter nooit meer bedekt. Zichtbaar in alle camerastanden behalve fotomodus (bewust leeg beeld).
+- Responsief: getest op 1366×768, 1920×1080, 1280×800, 1024×768 en 844×390 (smartphone liggend) in alle drie de modi – `tests/e2e/hud90.cjs` controleert zichtbaarheid, gelijkheid met de simulatiewaarden en geen overlap met de bediening.
+
 ### WebGPU-renderer (branch `webgpu-renderer`)
 - Three.js r160 → r187 (lokaal meegeleverd in `vendor/three`, geen CDN). WebGL2-pad visueel gelijk aan r160 (zelfde camerastandpunten vergeleken) en de volledige e2e-regressieset slaagt.
 - Nieuwe renderer op basis van `WebGPURenderer` met TSL-node-materialen: hemel (wolken, sterren, maan), triplanaire scans, terreindetail (9 lagen incl. spoorgrind), landgebruik, plassen/sneeuw, wind in bomen en gras, gevels met ramen, water. Post-processing via `RenderPipeline` (bloom, GTAO op ultra/cinematic, kleurcorrectie, vignet).

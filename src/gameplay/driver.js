@@ -4,7 +4,7 @@ import { curvature, damp } from '../core/motion.js';
 import * as THREE from 'three';
 import { Cab } from '../trains/cab.js';
 import { PZB, LZB, SIFA, NationalATP, atpFor } from '../signalling/protection.js';
-import { targetsAhead, currentLimit, aiControl } from '../traffic/driverAI.js';
+import { targetsAhead, currentLimit, aiControl, limitAt } from '../traffic/driverAI.js';
 import { DriveReport } from './scoring.js';
 import { audio } from '../audio/audio.js';
 import { clamp, fmtTime, bus } from '../core/util.js';
@@ -183,12 +183,27 @@ export function installDriver(game) {
     for (const p of game.ctx.drops[d + ':' + (sim.lzbActive ? 1 : 0)]) { const dist = d * (p.s - s0); if (dist > 0 && dist < 15000) rows.push({ km: (p.s / 1000).toFixed(1), v: Math.min(p.v, spec.phys.vmax), name: '', s: p.s }); }
     return rows.sort((a, b) => d * (a.s - b.s)).slice(0, 9);
   }
+  // 9.0 Driving HUD: ritgegevens uit de simulatie (haltes, seinen, snelheidsprofiel). Profiel/lijsten 2× per seconde (spel-tijd).
+  let tripCache = null, tripT = -1;
+  function tripData(tg) {
+    if (tripCache && Math.abs(game.t - tripT) < 0.5) return tripCache; tripT = game.t;
+    const s0 = sim.sFront, d = sim.dir, R = game.route, L = R.length || R.L || 1e9, range = 8000, dly = sim.delay || 0;
+    const stops = []; for (let i = sim.stopIdx; i < sim.run.stops.length; i++) { if (sim.served.has(i)) continue; const x = sim.run.stops[i]; const dist = d * (x.s - s0); if (dist < -400) continue;
+      stops.push({ name: x.name, id: x.station, dist, arr: x.arr ?? null, dep: x.dep ?? null, track: (sim.assign[x.station] || {}).no || x.track || '', eta: x.arr != null ? x.arr + dly : (x.dep != null ? x.dep + dly : null) }); }
+    const passing = game.infra.stations.filter(st => { const dd = d * (st.s - s0); return dd > 0 && dd < range && !sim.run.stops.some(x => x.station === st.id); }).map(st => ({ name: st.name, dist: d * (st.s - s0) }));
+    const sigs = game.infra.mainSignalsAhead(s0, d, sim.assign, range).slice(0, 6).map(x => ({ aspect: x.sg.aspect, dist: x.dist, speed: x.sg.speed ?? null, kind: x.sg.kind, name: x.sg.name || x.sg.label || '' }));
+    const limits = tg.filter(g => g.kind === 'limit' || g.kind === 'tsr' || g.kind === 'switch').sort((a, b) => a.dist - b.dist).slice(0, 6).map(g => ({ v: Math.round(g.v), dist: g.dist, kind: g.kind }));
+    const prof = []; for (let x = 0; x <= range; x += 50) { const sx = s0 + d * x; if (sx < 0 || sx > L) break; prof.push(Math.round(limitAt(game.ctx, sim, sx))); } // werkelijke beperkende snelheid per 50 m
+    const gr = []; for (let x = 0; x <= range; x += 200) { const sx = s0 + d * x; if (sx < 0 || sx > L) break; gr.push(+(R.grade(sx) * d * 1000).toFixed(1)); } // helling in ‰ per 200 m
+    tripCache = { id: sim.id, dest: sim.run.dest || stops[stops.length - 1]?.name || '', type: spec.name || spec.id || '', vmax: spec.phys.vmax, stops, passing, sigs, limits, prof, profStep: 50, gr, grStep: 200, range };
+    return tripCache;
+  }
   function hudData() {
     const ph = sim.phys, vk = Math.abs(ph.v) * 3.6; const tg = targetsAhead(game.ctx, sim, 6000);
     const sig = game.infra.mainSignalsAhead(sim.sFront, sim.dir, sim.assign, 4000)[0];
     let nextLim = null; for (const g of tg) if (g.kind === 'limit' || g.kind === 'tsr' || g.kind === 'switch') { if (g.v < (game.limitNow || 999) - 1 && (!nextLim || g.dist < nextLim.dist)) nextLim = g; }
     const stop = sim.nextStop; const w = stopWindow();
-    return { v: vk, limit: game.limitNow || 0, nextLim, sig: sig ? { aspect: sig.sg.aspect, dist: sig.dist, speed: sig.sg.speed, kind: sig.sg.kind } : null, stop: stop ? { name: stop.name, arr: stop.arr, dep: stop.dep, dist: w ? -w.err : 0, track: (sim.assign[stop.station] || {}).no || stop.track } : null, delay: sim.delay, D, pzb: pzb.lamps(), nat: nat ? nat.lamps() : null, atp: atpSys, pzbWait: nat ? nat.waitAck : pzb.waitAck, lzb: { active: lzb.active, vPerm: lzb.vPerm, target: lzb.target }, sifa: sifa.state, phys: { hl: ph.hl, c: ph.c, trac: ph.F.trac, ed: ph.F.ed, pn: ph.F.pn, slip: ph.slip, asr: ph.asr, wsp: ph.wsp, kwh: ph.energyIn - ph.energyRegen, grade: game.route.grade(sim.sFront) * sim.dir }, doors: sim.doors, state: sim.state, emergency: ph.ctl.emergency, boiler: sim.boiler, adhesion: game.ctx.adhesion, autopilot: sim.autopilot, report };
+    return { v: vk, limit: game.limitNow || 0, nextLim, sig: sig ? { aspect: sig.sg.aspect, dist: sig.dist, speed: sig.sg.speed, kind: sig.sg.kind } : null, stop: stop ? { name: stop.name, arr: stop.arr, dep: stop.dep, dist: w ? -w.err : 0, track: (sim.assign[stop.station] || {}).no || stop.track } : null, delay: sim.delay, D, pzb: pzb.lamps(), nat: nat ? nat.lamps() : null, atp: atpSys, pzbWait: nat ? nat.waitAck : pzb.waitAck, lzb: { active: lzb.active, vPerm: lzb.vPerm, target: lzb.target }, sifa: sifa.state, phys: { hl: ph.hl, c: ph.c, trac: ph.F.trac, ed: ph.F.ed, pn: ph.F.pn, slip: ph.slip, asr: ph.asr, wsp: ph.wsp, kwh: ph.energyIn - ph.energyRegen, grade: game.route.grade(sim.sFront) * sim.dir }, doors: sim.doors, state: sim.state, emergency: ph.ctl.emergency, boiler: sim.boiler, adhesion: game.ctx.adhesion, autopilot: sim.autopilot, report, trip: tripData(tg), systems: { atp: atpSys, nat: nat ? nat.sys : null, lzb: !!lzb.active, vig: game.vigName || 'SIFA' }, time: game.time, electric: spec.traction === 'electric', ctlPct: game.ctlPct || null };
   }
   // opgeslagen toestand herstellen
   if (game.cfg.restore?.playerTrain) { const p = game.cfg.restore.playerTrain; sim.sFront = p.s; sim.phys.restore(p.phys); if (p.boiler) sim.boiler?.restore(p.boiler); sim.stopIdx = p.stopIdx; sim.served = new Set(p.served); sim.state = p.state; sim.doors = p.doors; sim.doorTarget = p.doors > 0 ? 1 : 0; for (const [k, id] of Object.entries(p.assign || {})) { const st = game.infra.stationById[k]; const tr = st && st.tracks.find(x => x.id === id); if (tr) sim.assign[k] = tr; } D.reverser = 1; D.panto = true; D.mainSwitch = true; }
