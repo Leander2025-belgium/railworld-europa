@@ -11,7 +11,7 @@ import * as TSL from 'three/tsl';
 import { Renderer } from './renderer.js';
 import { gfx, settings } from '../core/settings.js';
 import { EyeAdapt } from './eyeAdapt.js';
-import { GODRAY_STEPS, godrayParams } from './godrays.js';
+import { GODRAY_STEPS, GR, godrayParams } from './godrays.js';
 import { skyMaterial, MatConverter } from './nodeMats.js';
 import { createPhysGPU, heightFogNode } from './physSkyGPU.js';
 import { FOGH } from './atmosphere.js';
@@ -94,21 +94,23 @@ export class RendererGPU extends Renderer {
     }
     this.godU = null;
     if (g.godrays ?? g.bloom) { // 9.0 lichtstralen: zelfde algoritme als GODRAY_GLSL (godrays.js)
-      const { Fn, Loop, vec2, step, smoothstep, fract, sin, screenCoordinate } = TSL; const N = GODRAY_STEPS;
+      const { Fn, Loop, vec2, step, smoothstep, fract, sin, max, screenCoordinate } = TSL; const N = GODRAY_STEPS;
       const depthT = scenePass.getTextureNode('depth'), colT = scenePass.getTextureNode('output');
       const gu = this.godU = { uv: uniform(new THREE.Vector2(0.5, 0.5)), vis: uniform(0), aspect: uniform(1), col: uniform(new THREE.Color(1, 0.9, 0.75)), strength: uniform(0.55) };
       const rays = Fn(() => {
         const sun = vec2(gu.uv.x, gu.uv.y.oneMinus()); // zonpositie met y omhoog (WebGL) → WebGPU-schermcoördinaten
         const delta = screenUV.sub(sun).mul(0.85 / N), j = fract(sin(dot(screenCoordinate.xy, vec2(12.9898, 78.233))).mul(43758.5453));
         const uv = screenUV.sub(delta.mul(j)).toVar(), illum = float(1).toVar(), acc = float(0).toVar();
+        const lumAt = (q) => dot(colT.sample(clamp(q, 0, 1)).level(0).rgb, vec3(0.2126, 0.7152, 0.0722)), o = GR.off;
+        const ls = max(max(max(lumAt(sun), lumAt(sun.add(vec2(o, 0)))), max(lumAt(sun.sub(vec2(o, 0))), lumAt(sun.add(vec2(0, o))))), 1e-3);
         Loop(N, () => {
           const inb = step(0, uv.x).mul(step(0, uv.y)).mul(step(uv.x, 1)).mul(step(uv.y, 1)), uc = clamp(uv, 0, 1);
           const sky = step(0.99995, depthT.sample(uc).level(0).r), l = dot(colT.sample(uc).level(0).rgb, vec3(0.2126, 0.7152, 0.0722));
           const dd = uc.sub(sun).mul(vec2(gu.aspect, 1));
-          acc.addAssign(inb.mul(sky).mul(smoothstep(0.9, 3.0, l)).mul(smoothstep(0, 0.55, length(dd)).oneMinus()).mul(illum));
-          illum.mulAssign(0.955); uv.subAssign(delta);
+          acc.addAssign(inb.mul(sky).mul(smoothstep(ls.mul(GR.t0), ls.mul(GR.t1), l)).mul(smoothstep(0, GR.rad, length(dd)).oneMinus()).mul(illum));
+          illum.mulAssign(GR.decay); uv.subAssign(delta);
         });
-        return gu.col.mul(acc.div(N)).mul(gu.strength).mul(gu.vis).mul(6);
+        return gu.col.mul(acc.div(N)).mul(gu.strength).mul(gu.vis).mul(GR.gain);
       })();
       col = vec4(col.rgb.add(rays), col.a);
     }
