@@ -34,6 +34,11 @@
 
 | 2 | Verbonden Europees net | ⚠ **15 netwerkdelen.** Het hoofdnet telt 139 routes, 17.838 km en 12 landen (AT BE CH CZ DE DK FR HU IT LU NL SE), verbonden via 241 overstapstations. Los: Polen (8 routes; de grensbrug Frankfurt (Oder)–Słubice ontbreekt in de graaf), Spanje (LAV-net), Groot-Brittannië (West Coast en East Coast apart: Euston en King's Cross zijn verschillende kopstations), Parijse kopstations (Est, Lyon, Montparnasse) en enkele Hongaarse lijnen (Keleti/Nyugati). Zie `WORLD_COVERAGE.md`. | Geen verzonnen verbindingen: waar de echte koppellijn niet als route bestaat of de graaf een gat heeft, blijft het deel los. |
 
+## 9.0 Rij-HUD: eerlijke stand
+- In fotomodus is de HUD bewust verborgen.
+- Beveiligingslampen tonen alleen de systemen die de route werkelijk gebruikt (bv. ETCS alleen op ETCS-trajecten).
+- Getest in headless Chromium (WebGL2, SwiftShader) op vijf resoluties; niet op echte tablets/smartphones of in Safari. De HUD is HTML/CSS en hangt niet af van de renderer, maar een aparte WebGPU-run van `hud90.cjs` is niet gedaan.
+
 ## 9.0 WebGPU: eerlijke stand
 - Getest met Chromium headless en SwiftShader (software-WebGPU) – alleen functioneel, **niet** voor prestaties. Er zijn **geen FPS-cijfers** van WebGPU of WebGL2 op echte hardware; gebruik de knop *WebGPU vs WebGL2 vergelijken* in Instellingen → Prestaties op je eigen laptop.
 - In deze headless omgeving breekt het tonen op een WebGPU-canvas de GPU-instantie af (ook zonder three.js aangetoond). De tests renderen daarom met `?gpuOffscreen` naar een render target. Op echte hardware is dit pad niet nodig en niet actief.
