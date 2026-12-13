@@ -87,6 +87,12 @@ test('9.3 M7: trap naar het bovendek begaanbaar (op en af)', async () => {
       { const a = walk(xt, zc), b = a && walk(vx, zc), c = b && walk(vx, 0.25); assert.ok(c, `trap af ${a}/${b}/${c} x=${P.p.x.toFixed(2)} z=${P.p.z.toFixed(2)} y=${P.p.y.toFixed(2)}`); } assert.ok(Math.abs(P.p.y - I.decks[0].y) < 0.05, 'terug beneden: y=' + P.p.y);
       // benedendek: onder de trap blijft afgesloten
       const Q = new Player(); Q.enterCar({ cars: [{}] }, 0, I, 0, I.decks[0].y, -0.3, 0); const w2 = (x, z) => { for (let t = 0; t < 20; t += 1 / 30) { Q.yaw = Math.atan2(z - Q.p.z, x - Q.p.x); Q.update(1 / 30, { fw: 1, st: 0 }, null); } };
-      w2(e * (ramp.ramp.b - e * 0.5), -0.3); w2(e * (ramp.ramp.b - e * 0.5) + e * 1.5, 0.6); assert.ok(!(Math.abs(Q.p.x) > Math.abs(ramp.ramp.b) + 0.3 && Q.p.z > 0.3 && Q.p.y < I.decks[0].y + 0.1), `onder de trap gelopen: ${Q.p.x.toFixed(2)},${Q.p.z.toFixed(2)}`); } }
+      w2(e * (ramp.ramp.b - e * 0.5), -0.3); w2(e * (ramp.ramp.b - e * 0.5) + e * 1.5, 0.6); assert.ok(!(Math.abs(Q.p.x) > Math.abs(ramp.ramp.b) + 0.3 && Q.p.z > 0.3 && Q.p.y < I.decks[0].y + 0.1), `onder de trap gelopen: ${Q.p.x.toFixed(2)},${Q.p.z.toFixed(2)}`); }
+    // elke stoel van elk dek bereikbaar vanaf het gangpad (binnen 1,2 m van de stoel kunnen staan; E werkt tot 1,6 m)
+    for (const d of I.decks.slice(0, 2)) { const far = []; for (const q of I.seats.filter(q => Math.abs(q.y - d.y) < 0.05)) { const P = new Player(); P.enterCar({ cars: [{}] }, 0, I, 0, d.y, 0, 0); if (P.floorAt(0, 0, d.y) == null) P.p.x = (I.decks.length > 1 ? 1 : 0);
+        const wk = (x, z) => { let t = 0; while (Math.hypot(x - P.p.x, z - P.p.z) > 0.1 && t < 25) { P.yaw = Math.atan2(z - P.p.z, x - P.p.x); P.update(1 / 30, { fw: 1, st: 0 }, null); t += 1 / 30; } };
+        wk(q.x, 0); wk(q.x, Math.sign(q.z) * 0.22); const dd = Math.hypot(q.x - P.p.x, q.z - P.p.z); if (dd > 1.2 || Math.abs(P.p.y - d.y) > 0.05) /* interactiestraal is 1,6 m */ far.push(`${q.no}@${q.x.toFixed(1)},${q.z.toFixed(2)}:${dd.toFixed(2)}`); }
+      assert.deepEqual(far, [], `wagen ${i} dek y=${d.y}: onbereikbare stoelen`); }
+  }
   assert.ok(tested >= 1, 'M7-rijtuigen getest: ' + tested);
 });

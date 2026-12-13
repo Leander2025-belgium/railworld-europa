@@ -102,7 +102,7 @@ export function buildM7Interior(T, train, carIndex) {
   floor(-lx, lx, yU, floorM, -hw + 0.08, hw - 0.08, 1); for (const e of [1, -1]) floor(Math.min(e * lx, e * vest0), Math.max(e * lx, e * vest0), yU, floorM, -hw + 0.08, 0.1, 1);
   for (const sd of [1, -1]) wall(-vest0, vest0, yU, topU, sd, hw - 0.05, wallM, 0.12);
   B.box(ceilM, 0, topU + 0.03, 0, vest0 * 2, 0.05, hw * 1.2); for (const sd of [1, -1]) { const p = new THREE.Mesh(new THREE.BoxGeometry(vest0 * 2, 0.04, 0.5), ceilM); p.position.set(0, topU - 0.1, sd * (hw - 0.3)); p.rotation.x = sd * 0.45; g.add(p); B.box(lightM, 0, topU - 0.005, sd * 0.42, vest0 * 2 - 0.4, 0.012, 0.07); }
-  rows(-lx + 0.2, lx - 0.2, yU, -hw, hw); for (const e of [1, -1]) rows(Math.min(e * lx, e * (vest0 - 0.2)), Math.max(e * lx, e * (vest0 - 0.2)), yU, -hw, 0, undefined, undefined, true, false);
+  rows(-lx + 0.2, lx - 0.2, yU, -hw, hw); for (const e of [1, -1]) rows(Math.min(e * lx, e * (vest0 - 0.2)), Math.max(e * lx, e * (vest0 - 0.2)), yU, -hw, 0, undefined, [1, 1], true, false); /* 9.3: naast het trapgat één zitplaats aan het raam → gangpad 0,84 m tot de balustrade (met de dubbele rij was het 0,37 m: onbereikbaar) */
   for (const e of [1, -1]) { // balustrade rond het trapgat op het bovendek
     B.box(glassP, e * (lx + 1.3), yU + 0.5, 0.15, 2.6, 1.0, 0.02); block(Math.min(e * lx, e * vest0), Math.max(e * lx, e * vest0), 0.1, 0.2, yU, yU + 1.0, 'rail');
     const rail = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, 2.6, 8), steel); rail.rotation.z = Math.PI / 2; rail.position.set(e * (lx + 1.3), yU + 1.02, 0.15); g.add(rail); }
