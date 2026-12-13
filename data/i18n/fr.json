@@ -203,6 +203,7 @@
  "msg.spad": "SIGNAL FRANCHI",
  "msg.lzbTrip": "Freinage LZB",
  "msg.sifaTrip": "Freinage d'urgence {n}",
+ "msg.couplerBreak": "Attelage surchargé – rupture d'attelage, freinage d'urgence",
  "msg.missed": "Arrêt {name} manqué",
  "msg.boarded": "Monté dans {train} pour {dest}",
  "msg.alighted": "Descendu à {st}",

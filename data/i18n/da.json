@@ -203,6 +203,7 @@
  "msg.spad": "STOPSIGNAL PASSERET",
  "msg.lzbTrip": "LZB-tvangsbremsning",
  "msg.sifaTrip": "Tvangsbremsning ({n})",
+ "msg.couplerBreak": "Kobling overbelastet – togadskillelse, nødbremsning",
  "msg.missed": "Stop sprunget over: {name}",
  "msg.boarded": "Steget på {train} mod {dest}",
  "msg.alighted": "Steget af i {st}",

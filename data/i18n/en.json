@@ -203,6 +203,7 @@
  "msg.spad": "SIGNAL PASSED AT DANGER",
  "msg.lzbTrip": "LZB forced braking",
  "msg.sifaTrip": "{n} forced braking",
+ "msg.couplerBreak": "Coupler overloaded – train divided, emergency braking",
  "msg.missed": "Missed stop {name}",
  "msg.boarded": "Boarded {train} to {dest}",
  "msg.alighted": "Alighted at {st}",

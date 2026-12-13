@@ -2,6 +2,7 @@
 // wachten voor rode seinen; een automatische treindienstleider stelt rijwegen in en regelt inhalingen.
 import { clamp, Rng } from '../core/util.js';
 import { TrainPhysics, SteamBoiler } from '../physics/trainPhysics.js';
+import { SUPPLY } from '../physics/consist.js';
 import { aiControl, currentLimit } from './driverAI.js';
 import { trainSpec, profilePos } from './timetable.js';
 import { Interlocking } from '../signalling/interlocking.js';
@@ -129,7 +130,7 @@ export class TrafficSim {
     const locked = t.doors > 0 || t.doorTarget > 0;
     if (locked) { t.phys.ctl.power = 0; if (Math.abs(t.phys.v) < 0.5) t.phys.ctl.brake = Math.max(t.phys.ctl.brake, 0.4); }
     // fysica
-    const env = { grade: t.gradeNow, radius: r.radiusAt(t.sFront), adhesion: ctx.adhesion ?? 1 };
+    const env = { grade: t.gradeNow, radius: r.radiusAt(t.sFront), adhesion: (ctx.adhesion ?? 1) * (ctx.adhesionAt ? ctx.adhesionAt(t.sFront) : 1), supply: t.player ? (SUPPLY[r.countryAt ? r.countryAt(t.sFront) : 'DE'] || 'AC15') : undefined }; // 9.2: lokale adhesie (gebeurtenissen), voedingssysteem
     if (t.boiler) { t.boiler.step(dt, t.phys.v, 0); env.steamForce = t.boiler.force(t.phys.v, t.spec.phys.tractiveKN * 1000); env.tractionOverride = t.boiler.regulator; }
     const prevS = t.sFront; const dd = t.phys.step(dt, env); t.sFront += t.dir * dd;
     t.odometer = (t.odometer || 0) + Math.abs(dd);

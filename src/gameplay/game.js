@@ -27,6 +27,7 @@ import { Player } from '../passengers/player.js';
 import { damp, renderS, camVal } from '../core/motion.js';
 import { Weather, Precip, sunDirection, SEASON_DAY, liveWeather } from '../weather/weather.js';
 import { LiveWorld } from '../live/liveWorld.js'; import { worldMode, localSecondsNow } from '../live/liveClient.js';
+import { adhesionState } from '../physics/consist.js';
 import { audio } from '../audio/audio.js';
 import { gfx, settings, scanRes } from '../core/settings.js';
 import { setNightWindows } from '../world/buildings.js';
@@ -247,7 +248,7 @@ export class Game {
   }
   simStep(h) {
     this.time = this.traffic.time + h;
-    this.ctx.adhesion = this.weather.adhesion();
+    { const A = adhesionState(this.weather); this.ctx.adhState = A.state; this.ctx.adhesion = Math.min(A.factor, this.weather.adhesion() + 0.1); } // 9.2: adhesietoestand (droog/nat/sneeuw/blad/ijs)
     this.modeStep && this.modeStep(h);
     this.traffic.step(h);
     this.disruptions.update(h, this.weather);
@@ -353,7 +354,7 @@ export class Game {
         const vf = Math.min(1, Math.abs(ft.phys.v) / 40);
         const vib = shk > 0 && ft.phys.v > 1 ? (Math.sin(this.t * 31) * 0.6 + Math.sin(this.t * 13.7) * 0.4) * 0.0025 * shk * vf : 0;
         const vy = vib + (M.vert || 0) * vert, vx = (M.lat || 0) * sway;
-        _cr.set(0, 0, 1).applyQuaternion(q); cam.position.set(e.x + _cr.x * vx, e.y + vy, e.z + _cr.z * vx);
+        _cr.set(0, 0, 1).applyQuaternion(q); cam.position.set(e.x + _cr.x * vx, e.y + vy, e.z + _cr.z * vx); if (M.surge && vert) { _cr.set(1, 0, 0).applyQuaternion(q); cam.position.addScaledVector(_cr, -M.surge * vert); } // 9.2: oploop/uitloop koppelingen
         const d = _cd.set(Math.cos(this.cam.yaw) * Math.cos(this.cam.pitch), Math.sin(this.cam.pitch), Math.sin(this.cam.yaw) * Math.cos(this.cam.pitch)).applyQuaternion(q);
         const roll = (M.roll || 0) * tilt; cam.up.set(0, 1, 0); if (roll) cam.up.applyAxisAngle(_cu.copy(d).normalize(), roll);
         cam.lookAt(_cl.copy(cam.position).add(d)); cam.up.set(0, 1, 0); } break; }

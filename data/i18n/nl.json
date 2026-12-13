@@ -203,6 +203,7 @@
  "msg.spad": "ROOD SEIN GEPASSEERD",
  "msg.lzbTrip": "LZB-dwangremming",
  "msg.sifaTrip": "{n}-dwangremming – bevestig vaker (F)",
+ "msg.couplerBreak": "Koppeling overbelast – trein gescheiden, noodremming",
  "msg.missed": "Halte {name} gemist",
  "msg.boarded": "Ingestapt in {train} naar {dest}",
  "msg.alighted": "Uitgestapt in {st}",

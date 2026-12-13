@@ -6,6 +6,7 @@ import { Cab } from '../trains/cab.js';
 import { PZB, LZB, SIFA, NationalATP, atpFor } from '../signalling/protection.js';
 import { targetsAhead, currentLimit, aiControl, limitAt } from '../traffic/driverAI.js';
 import { DriveReport } from './scoring.js';
+import { buildConsist, CouplerChain, trackIrregularity, switchShock } from '../physics/consist.js';
 import { audio } from '../audio/audio.js';
 import { clamp, fmtTime, bus } from '../core/util.js';
 import { t } from '../core/i18n.js';
@@ -21,6 +22,13 @@ export function installDriver(game) {
   const pzb = new PZB(), lzb = new LZB(), sifa = new SIFA(); sifa.enabled = diff !== 'beginner';
   const report = new DriveReport(sim, 'driver'); game.report = report; game.protection = { pzb, lzb, sifa }; let nat = null, atpSys = null; // nationaal systeem volgt het land waarin de kop van de trein zich bevindt
   let cab = null, emergencyLatch = false, msgT = 0, boardingDone = 0, finished = false;
+  // 9.2 Physics 3.0: koppelkrachten in de eigen trein (multi-massamodel) en wisselposities voor schokken in de cabine
+  const consist = buildConsist(spec, sim.load ?? 0.5), chain = new CouplerChain(consist, spec.phys.brakeSystem || 'P'); game.consist = consist; game.chain = chain;
+  const switchPts = { 1: [], [-1]: [] };
+  for (const st of game.infra.stations) for (const tr of st.tracks) if (!tr.main) for (const s of [tr.sA, tr.sD]) switchPts[tr.dir].push({ s, st, tr });
+  for (const sd of game.route.sidings || []) for (const [k, s] of [[0, sd.s0], [1, sd.s1]]) if (sd.sw?.[k]) for (const d of [1, -1]) if (Math.sign(sd.side) === d) switchPts[d].push({ s, siding: sd });
+  for (const d of [1, -1]) switchPts[d].sort((a, b) => d * (a.s - b.s));
+  let lastSwS = sim.sFront, shock = { lat: 0, vert: 0 };
   const say = (k, vars, kind = 'info') => bus.emit('toast', { text: t(k, vars), kind });
   // ---- cabine ----
   game.cabEye = () => { if (!cab) return null; const e = cab.eye.clone(); e.y += cab.seatH; return e; };
@@ -105,6 +113,11 @@ export function installDriver(game) {
     ph.ctl.emergency = emergencyLatch || pzb.emergency || !!nat?.emergency || D.emergencyLever;
     if (emergencyLatch && Math.abs(ph.v) < 0.05 && !pzb.emergency) { if (lzb.emergency) lzb.reset(); if (sifa.state === 'brake') sifa.release(ph.v); }
     if (emergencyLatch && Math.abs(ph.v) < 0.05 && !pzb.emergency && !nat?.emergency && sifa.state !== 'brake' && !lzb.emergency && game.input.hit('PadStart')) emergencyLatch = false;
+    // 9.2 koppelkrachten; een gebroken koppeling (trein gescheiden) geeft automatisch een noodremming
+    chain.step(h, ph.F, ph.v, ph.ctl.emergency ? 1 : clamp(ph.ctl.brake, 0, 1));
+    if (chain.broken && !emergencyLatch) { emergencyLatch = true; chain.broken = false; report.ev('coupler', 'Koppeling overbelast (trein gescheiden)'); say('msg.couplerBreak', null, 'bad'); }
+    // wisselschokken: kop van de trein passeert een wissel (afbuigend als de rijweg naar dat spoor ligt)
+    { const d = sim.dir, a = lastSwS, b = sim.sFront; if (d * (b - a) > 0 && d * (b - a) < 60) for (const P of switchPts[d]) { const u = d * (P.s - a), w = d * (P.s - b); if (u > 0 && w <= 0) { const div = P.tr ? sim.assign[P.st.id] === P.tr : !!(sim.siding && sim.siding.sd === P.siding); const k = switchShock(ph.v, div); shock.lat += k.lat * (Math.random() < 0.5 ? -1 : 1); shock.vert += k.vert; } else if (u > 80) break; } lastSwS = b; }
     // overschrijding
     const lim = currentLimit(game.ctx, sim); const vk = Math.abs(ph.v) * 3.6; game.limitNow = lim; if (vk > lim + 3) report.overspeed += h;
     if (Math.abs(ph.a) > 1.3 && ph.ctl.emergency === false) report.hardBrake += h * 0.2;
@@ -173,7 +186,12 @@ export function installDriver(game) {
     // cabinebeweging (dwarsversnelling, schokken)
     // 7.0: bewegingssignalen voor de camera (gedempt, framerate-onafhankelijk); de camera schaalt ze met de instellingen (Stable = 0)
     { const k = curvature(game.route, sim.sFront); const lat = clamp(ph.v * ph.v * k * sim.dir, -2, 2); const M = game.motion || (game.motion = { roll: 0, lat: 0, vert: 0 });
-      M.roll = damp(M.roll, clamp(-lat * 0.012, -0.04, 0.04), 3, dt); M.lat = damp(M.lat, clamp(-lat * 0.012, -0.03, 0.03), 2.5, dt); M.vert = damp(M.vert, clamp(-ph.a * 0.004, -0.01, 0.01), 4, dt); game.roll = M.roll; }
+      M.roll = damp(M.roll, clamp(-lat * 0.012, -0.04, 0.04), 3, dt); M.lb = damp(M.lb || 0, clamp(-lat * 0.012, -0.03, 0.03), 2.5, dt); M.vb = damp(M.vb || 0, clamp(-ph.a * 0.004, -0.01, 0.01), 4, dt); game.roll = M.roll;
+      // 9.2: plaatsvaste spoorligging (sterker op zijsporen), wisselschokken en oploop/uitloop van de koppelingen
+      const vf = clamp(Math.abs(ph.v) / 30, 0, 1), ir = trackIrregularity(sim.sFront, sim.siding ? 'yard' : spec.phys.vmax >= 250 ? 'hsl' : 'main');
+      shock.lat *= Math.exp(-dt * 9); shock.vert *= Math.exp(-dt * 12);
+      M.vert = M.vb + ir.vert * 4 * vf + shock.vert * Math.sin(game.t * 40); M.lat = M.lb + ir.lat * 3 * vf + shock.lat * Math.sin(game.t * 23);
+      M.surge = damp(M.surge || 0, clamp(chain.leadRelA * 0.01, -0.02, 0.02), 6, dt); }
     // HUD-gegevens
     game.hud = hudData();
   };
@@ -203,7 +221,7 @@ export function installDriver(game) {
     const sig = game.infra.mainSignalsAhead(sim.sFront, sim.dir, sim.assign, 4000)[0];
     let nextLim = null; for (const g of tg) if (g.kind === 'limit' || g.kind === 'tsr' || g.kind === 'switch') { if (g.v < (game.limitNow || 999) - 1 && (!nextLim || g.dist < nextLim.dist)) nextLim = g; }
     const stop = sim.nextStop; const w = stopWindow();
-    return { v: vk, limit: game.limitNow || 0, nextLim, sig: sig ? { aspect: sig.sg.aspect, dist: sig.dist, speed: sig.sg.speed, kind: sig.sg.kind } : null, stop: stop ? { name: stop.name, arr: stop.arr, dep: stop.dep, dist: w ? -w.err : 0, track: (sim.assign[stop.station] || {}).no || stop.track } : null, delay: sim.delay, D, pzb: pzb.lamps(), nat: nat ? nat.lamps() : null, atp: atpSys, pzbWait: nat ? nat.waitAck : pzb.waitAck, lzb: { active: lzb.active, vPerm: lzb.vPerm, target: lzb.target }, sifa: sifa.state, phys: { hl: ph.hl, c: ph.c, trac: ph.F.trac, ed: ph.F.ed, pn: ph.F.pn, slip: ph.slip, asr: ph.asr, wsp: ph.wsp, kwh: ph.energyIn - ph.energyRegen, grade: game.route.grade(sim.sFront) * sim.dir }, doors: sim.doors, state: sim.state, emergency: ph.ctl.emergency, boiler: sim.boiler, adhesion: game.ctx.adhesion, autopilot: sim.autopilot, report, trip: tripData(tg), systems: { atp: atpSys, nat: nat ? nat.sys : null, lzb: !!lzb.active, vig: game.vigName || 'SIFA' }, time: game.time, electric: spec.traction === 'electric', ctlPct: game.ctlPct || null };
+    return { v: vk, limit: game.limitNow || 0, nextLim, sig: sig ? { aspect: sig.sg.aspect, dist: sig.dist, speed: sig.sg.speed, kind: sig.sg.kind } : null, stop: stop ? { name: stop.name, arr: stop.arr, dep: stop.dep, dist: w ? -w.err : 0, track: (sim.assign[stop.station] || {}).no || stop.track } : null, delay: sim.delay, D, pzb: pzb.lamps(), nat: nat ? nat.lamps() : null, atp: atpSys, pzbWait: nat ? nat.waitAck : pzb.waitAck, lzb: { active: lzb.active, vPerm: lzb.vPerm, target: lzb.target }, sifa: sifa.state, phys: { hl: ph.hl, c: ph.c, trac: ph.F.trac, ed: ph.F.ed, pn: ph.F.pn, slip: ph.slip, asr: ph.asr, wsp: ph.wsp, kwh: ph.energyIn - ph.energyRegen, grade: game.route.grade(sim.sFront) * sim.dir, adh: game.ctx.adhState || 'dry', adhF: ph.adhFactor, sand: ph.sander.pct, sanding: ph.sander.active, cplT: chain.maxT / 1000, cplC: chain.maxC / 1000, kw: ph.meter.kw, draw: ph.meter.drawKWh, regen: ph.meter.regenKWh, fuel: ph.meter.fuelL, stopDist: ph.stopDistance(0, game.route.grade(sim.sFront) * sim.dir), emDist: ph.stopDistance(0, game.route.grade(sim.sFront) * sim.dir, true) }, consist: { massT: consist.mass / 1000, payloadT: consist.payloadT, lengthM: spec.lengthM, cars: consist.cars.length, powered: consist.poweredIdx.length, couplers: chain.forcesKN() }, doors: sim.doors, state: sim.state, emergency: ph.ctl.emergency, boiler: sim.boiler, adhesion: game.ctx.adhesion, autopilot: sim.autopilot, report, trip: tripData(tg), systems: { atp: atpSys, nat: nat ? nat.sys : null, lzb: !!lzb.active, vig: game.vigName || 'SIFA' }, time: game.time, electric: spec.traction === 'electric', ctlPct: game.ctlPct || null };
   }
   // opgeslagen toestand herstellen
   if (game.cfg.restore?.playerTrain) { const p = game.cfg.restore.playerTrain; sim.sFront = p.s; sim.phys.restore(p.phys); if (p.boiler) sim.boiler?.restore(p.boiler); sim.stopIdx = p.stopIdx; sim.served = new Set(p.served); sim.state = p.state; sim.doors = p.doors; sim.doorTarget = p.doors > 0 ? 1 : 0; for (const [k, id] of Object.entries(p.assign || {})) { const st = game.infra.stationById[k]; const tr = st && st.tracks.find(x => x.id === id); if (tr) sim.assign[k] = tr; } D.reverser = 1; D.panto = true; D.mainSwitch = true; }

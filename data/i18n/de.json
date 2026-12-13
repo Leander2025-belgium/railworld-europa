@@ -203,6 +203,7 @@
  "msg.spad": "HALT ZEIGENDES SIGNAL ÜBERFAHREN",
  "msg.lzbTrip": "LZB-Zwangsbremsung",
  "msg.sifaTrip": "{n}-Zwangsbremsung",
+ "msg.couplerBreak": "Kupplung überlastet – Zugtrennung, Zwangsbremsung",
  "msg.missed": "Halt {name} verpasst",
  "msg.boarded": "Eingestiegen: {train} nach {dest}",
  "msg.alighted": "Ausgestiegen in {st}",
