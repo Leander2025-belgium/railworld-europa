@@ -44,7 +44,7 @@
 | België op de kaart | Alleen treinen uit 6 knooppunten (max. 36 ritten) om de fair-use-grens van iRail te respecteren; de eerste opbouw duurt ±20 s. |
 | Reizigersdrukte | Er bestaan geen open realtime-reizigersaantallen. Drukte is **afgeleid** uit het aantal echte vertrekken en de bezettingsgraad van iRail. |
 | Omroepen | Gegenereerde Nederlandse tekst met de spraaksynthese van de browser; geen echte stationsomroepen. |
-| Docker | ✅ Het `hub`-image is in de ontwikkelomgeving gebouwd en draaide `(healthy)`. Het `full`-image (≈ 2,3 GB aan spelbestanden) is op dezelfde manier opgebouwd maar hier niet volledig getest (zie TESTS). Niet getest op de HP EliteDesk zelf. |
+| Docker | ✅ Beide images zijn in de ontwikkelomgeving gebouwd en draaiden `(healthy)`: `hub` (239 MB) en `full` (4,4 GB; spel vanuit de container geladen en gespeeld in Live World). **Niet getest op de HP EliteDesk zelf.** |
 | Commerciële rechten | Open-Meteo: betaald. iRail: **onzeker**. OVapi realtime: waarschijnlijk, bevestigen. gtfs.de: CC BY 4.0 (nalezen op de website). Zie `docs/LIVE.md`. |
 | "OVFlow" | Geen bron met deze naam gevonden. |
 | Online webversie, accounts, licenties | Ongewijzigd: voorbereid, niet actief. |
