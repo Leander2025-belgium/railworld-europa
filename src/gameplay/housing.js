@@ -59,7 +59,7 @@ export function checkOut() { const s = read(); if (!s.hotel || !s.hotel.inn) ret
 export function sleepPlan(game, where) {
   if (game.worldMode === 'live') return { ok: false, why: 'live' };
   const s = read(); if (where === 'hotel' && !(s.hotel?.inn)) return { ok: false, why: 'checkin' }; if (where === 'home' && !s.home) return { ok: false, why: 'nohome' };
-  const day = 86400, t = game.time, wake = Math.floor(t / day) * day + 7 * 3600; const until = wake > t + 1800 ? wake : wake + day;
+  const day = 86400, t = game.time, wake = Math.floor(t / day) * day + 7 * 3600; const until = wake > t + 1800 ? wake : wake + day; // until > 1 dag = volgende dienstdag (tijdsprong)
   if (where === 'hotel') { s.hotel.left = Math.max(0, s.hotel.left - 1); write(s); }
   return { ok: true, until, hours: +((until - t) / 3600).toFixed(1) };
 }

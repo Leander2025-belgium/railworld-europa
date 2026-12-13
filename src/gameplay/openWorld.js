@@ -27,8 +27,14 @@ export function installOpenWorld(game) {
   // slapen: alleen bij de deur van de eigen woning of het hotel (na inchecken)
   game.sleepAt = (where) => { const S = H.state(), door = where === 'hotel' ? S.hotel?.door : S.home?.door; if (!near(door, 8)) return { ok: false, why: 'far' };
     const r = H.sleepPlan(game, where); if (!r.ok) { if (r.why === 'live') toast('Live-modus: de tijd volgt de echte klok – slapen versnelt de tijd niet', 'bad'); return r; }
-    game.citySleep = { until: r.until, prev: game.timeScale, where }; game.timeScale = Math.max(game.timeScale, 900); toast(`😴 Slapen tot 07:00 (${r.hours} u)`, 'info'); return r; };
-  game.openWorldTick = () => { const s = game.citySleep; if (!s) return; if (game.time >= s.until) { game.timeScale = s.prev; game.citySleep = null; toast('☀ Goedemorgen – 07:00', 'good'); if (s.where === 'hotel' && (H.state().hotel?.left ?? 0) <= 0) phoneMessage('Hotel', 'Je verblijf is voorbij: check uit via RailPhone → Hotels.', game.time); } };
+    // slapen = korte versnelling (beeld dooft uit), daarna een echte tijdsprong naar 07:00: de dienstregeling wordt op dat tijdstip
+    // opnieuw opgewarmd (ook over middernacht: nieuwe dienstdag). Werkt even snel op trage en snelle hardware.
+    game.citySleep = { until: r.until, prev: game.timeScale, where, t0: performance.now() }; game.timeScale = Math.max(game.timeScale, 60); toast(`😴 Slapen tot 07:00 (${r.hours} u)`, 'info'); return r; };
+  game.wakeAt = (until) => { const day = 86400, T = until % day; game.daysPassed = (game.daysPassed || 0) + Math.floor(until / day) - Math.floor(game.time / day);
+    const nd = Math.floor(until / day) - Math.floor(game.time / day); if (nd > 0 && typeof game.day === 'number') game.day = (game.day + nd - 1) % 365 + 1; // zonnestand: volgende dag
+    game.traffic.resetDay(T); game.time = T; game.accum = 0; };
+  game.openWorldTick = () => { const s = game.citySleep; if (!s) return; if (!s.done && game.time < s.until && performance.now() - s.t0 > 2500) { game.wakeAt(s.until); s.done = true; }
+    if (s.done || game.time >= s.until) { game.timeScale = s.prev; game.citySleep = null; toast('☀ Goedemorgen – 07:00', 'good'); if (s.where === 'hotel' && (H.state().hotel?.left ?? 0) <= 0) phoneMessage('Hotel', 'Je verblijf is voorbij: check uit via RailPhone → Hotels.', game.time); } };
   // starten vanuit de eigen woning (cfg.startAt === 'home'): voor de voordeur op de echte stoep
   game.startAtHome = () => { const S = H.state(); if (!S.home?.door || !game.enterCity) return false; return game.enterCity(S.home.door.x, S.home.door.z, S.home.door.yaw); };
 }
