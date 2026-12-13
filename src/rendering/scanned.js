@@ -3,6 +3,8 @@
 // uitgerekt worden, ook niet op boxen met UV 0..1 per vlak. Albedo (sRGB), normal (OpenGL) en ARM (AO/ruwheid/metaal).
 // Profielen: Low/Battery = procedureel (geen download), Medium = 1k, High/Ultra = 2k, Cinematic/Extreme/Foto = 4k (indien geïnstalleerd, anders 2k).
 import * as THREE from 'three';
+import { KTX2Loader } from 'three/addons/loaders/KTX2Loader.js';
+import { settings } from '../core/settings.js';
 
 const state = { res: 0, sets: new Map(), manifest: null, ready: false };
 export const scanState = state;
@@ -11,18 +13,36 @@ const DIM_FALLBACK = { ballast: 2, concrete: 2, paving: 2, asphalt: 3, brick: 1,
 export function scanDim(name) { const d = state.manifest?.materials?.[name]?.dimensionsMM; return d ? d[0] / 1000 : (DIM_FALLBACK[name] || 2); }
 
 const loader = new THREE.TextureLoader();
+// 9.0 KTX2 (UASTC, zie tools/assets/build_ktx2.mjs): de transcoder kiest per GPU BC7, ASTC of ETC2 → ~4× minder videogeheugen dan JPG.
+// Geen renderer, geen ondersteuning of een fout → JPG. settings.ktx2 === false zet het uit.
+let ktx = null; export const KTX_STATE = { on: false, used: 0, fallback: 0, format: null, error: null };
+function ktxLoader(renderer) {
+  if (ktx || !renderer) return ktx;
+  try { ktx = new KTX2Loader().setTranscoderPath(new URL('../../vendor/three/addons/libs/basis/', import.meta.url).href).setWorkerLimit(2).detectSupport(renderer); KTX_STATE.on = true; }
+  catch (e) { KTX_STATE.error = e.message; ktx = null; } return ktx;
+}
+// lagen die terrainDetail.js op de CPU uitleest (moet overeenkomen met LAYERS daar)
+export const CPU_LAYERS = new Set(['grass', 'meadow', 'forest', 'farmland', 'rock', 'platform', 'sand', 'snow', 'ballast']);
+export function disposeKtx() { ktx?.dispose(); ktx = null; KTX_STATE.on = false; }
 export const SCAN_FAIL = []; // 9.0 diagnose: fototexturen die niet geladen konden worden
-export function scanInfo() { return { res: state.res, loaded: [...state.sets.keys()], failed: [...SCAN_FAIL], available: Object.keys(state.manifest?.materials || {}) }; }
+export function scanInfo() { return { ktx2: { ...KTX_STATE }, res: state.res, loaded: [...state.sets.keys()], failed: [...SCAN_FAIL], available: Object.keys(state.manifest?.materials || {}) }; }
 function load(url, srgb) { return new Promise((res, rej) => loader.load(url, t => { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8; if (srgb) t.colorSpace = THREE.SRGBColorSpace; res(t); }, undefined, rej)); }
+async function loadKtx(url, srgb) { const t = await ktx.loadAsync(url); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8; t.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace;
+  KTX_STATE.used++; KTX_STATE.format ??= t.format; return t; }
+// KTX2 als het manifest er een heeft en de loader werkt; anders (of bij fout) de JPG
+async function loadMap(rel, f, srgb, base) { if (ktx && f?.ktx2) { try { return await loadKtx(new URL(f.ktx2.path, base).href, srgb); } catch (e) { KTX_STATE.fallback++; KTX_STATE.error ??= e.message; } } return load(new URL(rel, base).href, srgb); }
 
 // Laadt de gescande sets voor de gevraagde resolutie. Fouten (offline, pakket niet geïnstalleerd) → procedurele terugval.
-export async function loadScanned(res, names, base = new URL('../../', import.meta.url)) {
-  state.res = res || 0; if (!res) return false;
+export async function loadScanned(res, names, base = new URL('../../', import.meta.url), renderer = null) {
+  state.res = res || 0; if (!res) return false; if (renderer && settings.ktx2 !== false) ktxLoader(renderer);
   try { state.manifest = await (await fetch(new URL('assets/pbr/manifest.json', base))).json(); } catch (e) { state.res = 0; return false; }
   const want = names || Object.keys(state.manifest.materials);
   const pick = (n) => { const f = state.manifest.materials[n]?.files || {}; for (const r of [res, '2k', '1k']) if (f[r + '/diff'] && f[r + '/nor'] && f[r + '/arm']) return r; return null; };
-  await Promise.all(want.map(async n => { const r = pick(n); if (!r) return; const p = (k) => new URL(`assets/pbr/${r}/${n}_${k}.jpg`, base).href;
-    try { const [diff, nor, arm] = await Promise.all([load(p('diff'), true), load(p('nor'), false), load(p('arm'), false)]); state.sets.set(n, { diff, nor, arm, res: r, dim: scanDim(n) }); } catch (e) { SCAN_FAIL.push(n + ' (' + r + ')'); /* 4k-pakket niet geïnstalleerd of offline */ } }));
+  await Promise.all(want.map(async n => { const r = pick(n); if (!r) return; const F = state.manifest.materials[n].files, p = (k) => loadMap(`assets/pbr/${r}/${n}_${k}.jpg`, F[r + '/' + k], k === 'diff', base);
+    try { const [diff, nor, arm] = await Promise.all([p('diff'), p('nor'), p('arm')]); const set = { diff, nor, arm, res: r, dim: scanDim(n) };
+      // terrainDetail leest pixels op de CPU; een KTX2-textuur is GPU-gecomprimeerd en niet tekenbaar → daarvoor tijdelijk de JPG (vrijgegeven na het bouwen)
+      if (CPU_LAYERS.has(n) && (diff.isCompressedTexture || nor.isCompressedTexture)) set.src = await Promise.all(['diff', 'nor'].map(k => load(new URL(`assets/pbr/${r}/${n}_${k}.jpg`, base).href, false).then(t => t.image)));
+      state.sets.set(n, set); } catch (e) { SCAN_FAIL.push(n + ' (' + r + ')'); /* 4k-pakket niet geïnstalleerd of offline */ } }));
   state.ready = state.sets.size > 0; return state.ready;
 }
 export function hasScan(name) { return state.sets.has(name); }

@@ -416,5 +416,12 @@
  "weather.drizzle": "Nieselregen",
  "weather.hail": "Hagel",
  "weather.frost": "Raureif / Frost",
- "cam.tp": "Third-Person"
+ "cam.tp": "Third-Person",
+ "menu.sec.play": "Spielmodi",
+ "menu.sec.explore": "Entdecken",
+ "menu.sec.create": "Erstellen",
+ "mode.driver.d": "Fahre den Zug aus dem Führerstand",
+ "mode.passenger.d": "Mitfahren, umsteigen, Bahnhöfe erkunden",
+ "mode.conductor.d": "Fahrkarten, Türen und Abfahrt",
+ "mode.dispatcher.d": "Fahrstraßen stellen, Verkehr regeln"
 }

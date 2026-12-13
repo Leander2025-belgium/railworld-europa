@@ -6,6 +6,8 @@
 import { scanInfo } from '../rendering/scanned.js';
 import { NAN_DROPPED } from '../rendering/geo.js';
 import { settings, gfx } from '../core/settings.js';
+import { PLATFORM } from '../platform/platform.js';
+import { licenseStatus } from '../platform/license.js';
 
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const BASE = new URL('../../', import.meta.url).href;
@@ -20,7 +22,7 @@ export async function systemInfo() {
     gl.getExtension('WEBGL_lose_context')?.loseContext(); }
   if (navigator.gpu) { try { const a = await navigator.gpu.requestAdapter(); I.webgpuAdapter = a ? (a.info?.description || a.info?.architecture || a.info?.vendor || 'ja') : 'geen adapter'; } catch (e) { I.webgpuAdapter = 'fout: ' + e.message; } }
   try { const est = await navigator.storage?.estimate?.(); if (est) I.storage = { usedMB: Math.round(est.usage / 1e6), quotaMB: Math.round(est.quota / 1e6) }; } catch { }
-  I.profile = settings.profile; I.view = gfx().view; return I;
+  I.profile = settings.profile; I.view = gfx().view; I.platform = { kind: PLATFORM.kind, os: PLATFORM.os, mobile: PLATFORM.mobile, origin: PLATFORM.origin }; I.licensing = licenseStatus().enabled ? 'actief' : 'niet actief (9.0)'; return I;
 }
 
 // Lijst van alle bestanden waarnaar de game verwijst, per categorie (zelfde bronnen als tools/assetcheck.mjs).

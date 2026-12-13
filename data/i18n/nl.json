@@ -461,5 +461,12 @@
  "weather.drizzle": "Motregen",
  "weather.hail": "Hagel",
  "weather.frost": "Rijp / vorst",
- "cam.tp": "Derde persoon"
+ "cam.tp": "Derde persoon",
+ "menu.sec.play": "Speelmodi",
+ "menu.sec.explore": "Ontdekken",
+ "menu.sec.create": "Zelf maken",
+ "mode.driver.d": "Bestuur de trein vanuit de cabine",
+ "mode.passenger.d": "Reis mee, stap over, verken stations",
+ "mode.conductor.d": "Kaartcontrole, deuren en vertrek",
+ "mode.dispatcher.d": "Stel rijwegen in en regel het verkeer"
 }

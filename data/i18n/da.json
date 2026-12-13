@@ -415,5 +415,12 @@
  "weather.drizzle": "Støvregn",
  "weather.hail": "Hagl",
  "weather.frost": "Rimfrost",
- "cam.tp": "Tredjeperson"
+ "cam.tp": "Tredjeperson",
+ "menu.sec.play": "Spiltilstande",
+ "menu.sec.explore": "Udforsk",
+ "menu.sec.create": "Skab selv",
+ "mode.driver.d": "Kør toget fra førerrummet",
+ "mode.passenger.d": "Rejs med, skift tog, udforsk stationer",
+ "mode.conductor.d": "Billetter, døre og afgang",
+ "mode.dispatcher.d": "Indstil togveje og styr trafikken"
 }

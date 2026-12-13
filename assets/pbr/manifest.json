@@ -18,37 +18,85 @@
      "path": "assets/pbr/1k/ballast_diff.jpg",
      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/gravel/gravel_diff_1k.jpg",
      "bytes": 925640,
-     "sha256": "9f668e7926d2e8347eddc9090360da26848b55a12ba306e332cd08ac98c534cf"
+     "sha256": "9f668e7926d2e8347eddc9090360da26848b55a12ba306e332cd08ac98c534cf",
+     "ktx2": {
+      "path": "assets/pbr/1k/ballast_diff.ktx2",
+      "bytes": 1215652,
+      "sha256": "63c71112106eef9bb41f44e39740366a4c52916fb7255a79f72e1b6c4a561e97",
+      "fromSha256": "9f668e7926d2e8347eddc9090360da26848b55a12ba306e332cd08ac98c534cf",
+      "codec": "UASTC+zstd",
+      "tool": "KTX-Software 4.4.2"
+     }
     },
     "1k/nor": {
      "path": "assets/pbr/1k/ballast_nor.jpg",
      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/gravel/gravel_nor_gl_1k.jpg",
      "bytes": 1527382,
-     "sha256": "c991b6a99a0f29c5096d2d502b33a8bd98ff643c536987427ef31276c6183f04"
+     "sha256": "c991b6a99a0f29c5096d2d502b33a8bd98ff643c536987427ef31276c6183f04",
+     "ktx2": {
+      "path": "assets/pbr/1k/ballast_nor.ktx2",
+      "bytes": 1303353,
+      "sha256": "f9a61658b07c20f05000c0dff5430c15ce06790acfdc536f7ac2788c75691cdb",
+      "fromSha256": "c991b6a99a0f29c5096d2d502b33a8bd98ff643c536987427ef31276c6183f04",
+      "codec": "UASTC+zstd",
+      "tool": "KTX-Software 4.4.2"
+     }
     },
     "1k/arm": {
      "path": "assets/pbr/1k/ballast_arm.jpg",
      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/gravel/gravel_arm_1k.jpg",
      "bytes": 969636,
-     "sha256": "d22d09af12ba48d3d2ec7d055e85e1ac733647cf224ec1c46880d3a1114c1f87"
+     "sha256": "d22d09af12ba48d3d2ec7d055e85e1ac733647cf224ec1c46880d3a1114c1f87",
+     "ktx2": {
+      "path": "assets/pbr/1k/ballast_arm.ktx2",
+      "bytes": 1020888,
+      "sha256": "9ae4ef7906be8321776fbdcae39825e652f7a40953ce6b3ad70b32fd701a984b",
+      "fromSha256": "d22d09af12ba48d3d2ec7d055e85e1ac733647cf224ec1c46880d3a1114c1f87",
+      "codec": "UASTC+zstd",
+      "tool": "KTX-Software 4.4.2"
+     }
     },
     "2k/diff": {
      "path": "assets/pbr/2k/ballast_diff.jpg",
      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/gravel/gravel_diff_2k.jpg",
      "bytes": 3449100,
-     "sha256": "5eb5eec5af1fb33aa572279ad2aafb4ac31f15bd8222b4e2b1361bd9a1007d76"
+     "sha256": "5eb5eec5af1fb33aa572279ad2aafb4ac31f15bd8222b4e2b1361bd9a1007d76",
+     "ktx2": {
+      "path": "assets/pbr/2k/ballast_diff.ktx2",
+      "bytes": 4663354,
+      "sha256": "f87df20b4ac8af6d91293b905967c30c17dc4b17944a0cbd23bed43c2dd631f8",
+      "fromSha256": "5eb5eec5af1fb33aa572279ad2aafb4ac31f15bd8222b4e2b1361bd9a1007d76",
+      "codec": "UASTC+zstd",
+      "tool": "KTX-Software 4.4.2"
+     }
     },
     "2k/nor": {
      "path": "assets/pbr/2k/ballast_nor.jpg",
      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/gravel/gravel_nor_gl_2k.jpg",
      "bytes": 5709278,
-     "sha256": "a6d6155ed388c45833c021f91c59b05c2a1364d195f619263c4561d71e03fb98"
+     "sha256": "a6d6155ed388c45833c021f91c59b05c2a1364d195f619263c4561d71e03fb98",
+     "ktx2": {
+      "path": "assets/pbr/2k/ballast_nor.ktx2",
+      "bytes": 5087994,
+      "sha256": "ea9187b5c3e018687f3f063f01d70486a6892595ac795ef2d44174edda0c695e",
+      "fromSha256": "a6d6155ed388c45833c021f91c59b05c2a1364d195f619263c4561d71e03fb98",
+      "codec": "UASTC+zstd",
+      "tool": "KTX-Software 4.4.2"
+     }
     },
     "2k/arm": {
      "path": "assets/pbr/2k/ballast_arm.jpg",
      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/gravel/gravel_arm_2k.jpg",
      "bytes": 3589193,
-     "sha256": "e36d64a14975250ec258f529b2aac5bdcfe6a481109b3eb212973735b717f822"
+     "sha256": "e36d64a14975250ec258f529b2aac5bdcfe6a481109b3eb212973735b717f822",
+     "ktx2": {
+      "path": "assets/pbr/2k/ballast_arm.ktx2",
+      "bytes": 3495573,
+      "sha256": "6cfbe433c6388cc9d23394b338853a1ab6953d5477052681b12decc9f29fb7f7",
+      "fromSha256": "e36d64a14975250ec258f529b2aac5bdcfe6a481109b3eb212973735b717f822",
+      "codec": "UASTC+zstd",
+      "tool": "KTX-Software 4.4.2"
+     }
     }
    }
   },
@@ -69,37 +117,85 @@
      "path": "assets/pbr/1k/concrete_diff.jpg",
      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/concrete_floor_02/concrete_floor_02_diff_1k.jpg",
      "bytes": 776097,
-     "sha256": "6db84a6d87dc50508b9d134d6fbd2b7e876b8081a5f43a118a249ca18de73af5"
+     "sha256": "6db84a6d87dc50508b9d134d6fbd2b7e876b8081a5f43a118a249ca18de73af5",
+     "ktx2": {
+      "path": "assets/pbr/1k/concrete_diff.ktx2",
+      "bytes": 1250276,
+      "sha256": "abbdb41aa617050b886cc869350ce16db0ac3166606e345a2fe9e9687878f88f",
+      "fromSha256": "6db84a6d87dc50508b9d134d6fbd2b7e876b8081a5f43a118a249ca18de73af5",
+      "codec": "UASTC+zstd",
+      "tool": "KTX-Software 4.4.2"
+     }
     },
     "1k/nor": {
      "path": "assets/pbr/1k/concrete_nor.jpg",
      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/concrete_floor_02/concrete_floor_02_nor_gl_1k.jpg",
      "bytes": 192757,
-     "sha256": "fcda391b57a816d646ae15544688be53790478da5cd48dbe514b3c6901415e61"
+     "sha256": "fcda391b57a816d646ae15544688be53790478da5cd48dbe514b3c6901415e61",
+     "ktx2": {
+      "path": "assets/pbr/1k/concrete_nor.ktx2",
+      "bytes": 894098,
+      "sha256": "6c9e4a7b62408eeb9e775d31e33659d0668cc528a1dae293f68088d837ca0afa",
+      "fromSha256": "fcda391b57a816d646ae15544688be53790478da5cd48dbe514b3c6901415e61",
+      "codec": "UASTC+zstd",
+      "tool": "KTX-Software 4.4.2"
+     }
     },
     "1k/arm": {
      "path": "assets/pbr/1k/concrete_arm.jpg",
      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/concrete_floor_02/concrete_floor_02_arm_1k.jpg",
      "bytes": 146483,
-     "sha256": "01d80e4cb4eb4605902d1c1362da1c309fdba5907039acddd9226d893bbd8946"
+     "sha256": "01d80e4cb4eb4605902d1c1362da1c309fdba5907039acddd9226d893bbd8946",
+     "ktx2": {
+      "path": "assets/pbr/1k/concrete_arm.ktx2",
+      "bytes": 715101,
+      "sha256": "66d23065e2f687efb26eb086abb5c23d65c4de27f4b81a08eea8498cc91afee1",
+      "fromSha256": "01d80e4cb4eb4605902d1c1362da1c309fdba5907039acddd9226d893bbd8946",
+      "codec": "UASTC+zstd",
+      "tool": "KTX-Software 4.4.2"
+     }
     },
     "2k/diff": {
      "path": "assets/pbr/2k/concrete_diff.jpg",
      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/concrete_floor_02/concrete_floor_02_diff_2k.jpg",
      "bytes": 3310792,
-     "sha256": "b08a20dcb306d08ee7f4a05ec216b19b7fd37e95745998ec5f81ecedaac1f0e9"
+     "sha256": "b08a20dcb306d08ee7f4a05ec216b19b7fd37e95745998ec5f81ecedaac1f0e9",
+     "ktx2": {
+      "path": "assets/pbr/2k/concrete_diff.ktx2",
+      "bytes": 5010771,
+      "sha256": "8c9ce117264ce11bd578b1a01c681400399c1f39315365edd96f74f481dbbd77",
+      "fromSha256": "b08a20dcb306d08ee7f4a05ec216b19b7fd37e95745998ec5f81ecedaac1f0e9",
+      "codec": "UASTC+zstd",
+      "tool": "KTX-Software 4.4.2"
+     }
     },
     "2k/nor": {
      "path": "assets/pbr/2k/concrete_nor.jpg",
      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/concrete_floor_02/concrete_floor_02_nor_gl_2k.jpg",
      "bytes": 935810,
-     "sha256": "ce12d18f283f884f4be6f6c110f81582376049caada1e226958659d3d5fbaae1"
+     "sha256": "ce12d18f283f884f4be6f6c110f81582376049caada1e226958659d3d5fbaae1",
+     "ktx2": {
+      "path": "assets/pbr/2k/concrete_nor.ktx2",
+      "bytes": 4288072,
+      "sha256": "ba389a30a8c6277b159c981b5d1ea71e891f9d6b53161d914fa9540495af939f",
+      "fromSha256": "ce12d18f283f884f4be6f6c110f81582376049caada1e226958659d3d5fbaae1",
+      "codec": "UASTC+zstd",
+      "tool": "KTX-Software 4.4.2"
+     }
     },
     "2k/arm": {
      "path": "assets/pbr/2k/concrete_arm.jpg",
      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/concrete_floor_02/concrete_floor_02_arm_2k.jpg",
      "bytes": 702807,
-     "sha256": "bea1da529cfaf1dba9d127b8ae89793530d261f199409cdebb23abf750306c74"
+     "sha256": "bea1da529cfaf1dba9d127b8ae89793530d261f199409cdebb23abf750306c74",
+     "ktx2": {
+      "path": "assets/pbr/2k/concrete_arm.ktx2",
+      "bytes": 3443432,
+      "sha256": "dbebfcf10f559eab2d8ccfadb1e992ec548887755a9431f3d69e78ce9586bd70",
+      "fromSha256": "bea1da529cfaf1dba9d127b8ae89793530d261f199409cdebb23abf750306c74",
+      "codec": "UASTC+zstd",
+      "tool": "KTX-Software 4.4.2"
+     }
     }
    }
   },
@@ -120,37 +216,85 @@
      "path": "assets/pbr/1k/paving_diff.jpg",
      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rectangular_paving/rectangular_paving_diff_1k.jpg",
      "bytes": 649580,
-     "sha256": "23f3da5644a95fbcc1916165c8b03ac74d0836ce4b6f5bf2a28b0266dcdf84c5"
+     "sha256": "23f3da5644a95fbcc1916165c8b03ac74d0836ce4b6f5bf2a28b0266dcdf84c5",
+     "ktx2": {
+      "path": "assets/pbr/1k/paving_diff.ktx2",
+      "bytes": 929259,
+      "sha256": "c76ac462c5937a185e4ba10856032b2e516eadd18b93a9d38587db010f5e3e94",
+      "fromSha256": "23f3da5644a95fbcc1916165c8b03ac74d0836ce4b6f5bf2a28b0266dcdf84c5",
+      "codec": "UASTC+zstd",
+      "tool": "KTX-Software 4.4.2"
+     }
     },
     "1k/nor": {
      "path": "assets/pbr/1k/paving_nor.jpg",
      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rectangular_paving/rectangular_paving_nor_gl_1k.jpg",
      "bytes": 637525,
-     "sha256": "0c3a0b827ce1e240ae52f447b773d52d9712730c8b81a6aa323a4df4c84f1108"
+     "sha256": "0c3a0b827ce1e240ae52f447b773d52d9712730c8b81a6aa323a4df4c84f1108",
+     "ktx2": {
+      "path": "assets/pbr/1k/paving_nor.ktx2",
+      "bytes": 629999,
+      "sha256": "09f69269c5cace496193c46c611d568a95e785e8645d5d2326372ad31bd3e4fa",
+      "fromSha256": "0c3a0b827ce1e240ae52f447b773d52d9712730c8b81a6aa323a4df4c84f1108",
+      "codec": "UASTC+zstd",
+      "tool": "KTX-Software 4.4.2"
+     }
     },
     "1k/arm": {
      "path": "assets/pbr/1k/paving_arm.jpg",
      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rectangular_paving/rectangular_paving_arm_1k.jpg",
      "bytes": 670798,
-     "sha256": "3d08e42a6c743c1c9c0e288cdf662f9462e412225fef0b622f703063d7c49f2c"
+     "sha256": "3d08e42a6c743c1c9c0e288cdf662f9462e412225fef0b622f703063d7c49f2c",
+     "ktx2": {
+      "path": "assets/pbr/1k/paving_arm.ktx2",
+      "bytes": 697809,
+      "sha256": "d58252bd28dbf6516070a278c5ed6dcf84678366b2bb99a6b96098b4e0af3fc1",
+      "fromSha256": "3d08e42a6c743c1c9c0e288cdf662f9462e412225fef0b622f703063d7c49f2c",
+      "codec": "UASTC+zstd",
+      "tool": "KTX-Software 4.4.2"
+     }
     },
     "2k/diff": {
      "path": "assets/pbr/2k/paving_diff.jpg",
      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rectangular_paving/rectangular_paving_diff_2k.jpg",
      "bytes": 2899518,
-     "sha256": "8b53fa4454f561e6578e6322f69b426f6beaa832aa4eec341785534c6af24c90"
+     "sha256": "8b53fa4454f561e6578e6322f69b426f6beaa832aa4eec341785534c6af24c90",
+     "ktx2": {
+      "path": "assets/pbr/2k/paving_diff.ktx2",
+      "bytes": 4081951,
+      "sha256": "4b6799ee5567ecad9de4a1a898134b71edfb3aa9184e1239c28184c15ce54cc5",
+      "fromSha256": "8b53fa4454f561e6578e6322f69b426f6beaa832aa4eec341785534c6af24c90",
+      "codec": "UASTC+zstd",
+      "tool": "KTX-Software 4.4.2"
+     }
     },
     "2k/nor": {
      "path": "assets/pbr/2k/paving_nor.jpg",
      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rectangular_paving/rectangular_paving_nor_gl_2k.jpg",
      "bytes": 3059539,
-     "sha256": "f5248ba369183c22c75ad5ded7af22a3541ad799acc026ce11185fdf81432470"
+     "sha256": "f5248ba369183c22c75ad5ded7af22a3541ad799acc026ce11185fdf81432470",
+     "ktx2": {
+      "path": "assets/pbr/2k/paving_nor.ktx2",
+      "bytes": 3358133,
+      "sha256": "784df0b05549facd39f56d803f86542b1151015aa8dcba09259a8a35307fb3cb",
+      "fromSha256": "f5248ba369183c22c75ad5ded7af22a3541ad799acc026ce11185fdf81432470",
+      "codec": "UASTC+zstd",
+      "tool": "KTX-Software 4.4.2"
+     }
     },
     "2k/arm": {
      "path": "assets/pbr/2k/paving_arm.jpg",
      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rectangular_paving/rectangular_paving_arm_2k.jpg",
      "bytes": 3008463,
-     "sha256": "69cf4f6641dfd0331414a2f65f85653ec8f136b9e757e23379f2aa8c19d4d220"
+     "sha256": "69cf4f6641dfd0331414a2f65f85653ec8f136b9e757e23379f2aa8c19d4d220",
+     "ktx2": {
+      "path": "assets/pbr/2k/paving_arm.ktx2",
+      "bytes": 3329542,
+      "sha256": "b67cfa4860ad3333e20ebf2df81a90dd3dd11994ef976b71b9dc87d9d2515e12",
+      "fromSha256": "69cf4f6641dfd0331414a2f65f85653ec8f136b9e757e23379f2aa8c19d4d220",
+      "codec": "UASTC+zstd",
+      "tool": "KTX-Software 4.4.2"
+     }
     }
    }
   },
@@ -171,37 +315,85 @@
      "path": "assets/pbr/1k/asphalt_diff.jpg",
      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/asphalt_02/asphalt_02_diff_1k.jpg",
      "bytes": 731707,
-     "sha256": "1aa5ce99f58a625c71d48cfc3e68b65ca85ccb00f39e045c0a928608a0ea25ed"
+     "sha256": "1aa5ce99f58a625c71d48cfc3e68b65ca85ccb00f39e045c0a928608a0ea25ed",
+     "ktx2": {
+      "path": "assets/pbr/1k/asphalt_diff.ktx2",
+      "bytes": 1206438,
+      "sha256": "bb95e9824c069fd0970714e31eed87a8df3b7b898c5aae2a560bfc7798f0fffa",
+      "fromSha256": "1aa5ce99f58a625c71d48cfc3e68b65ca85ccb00f39e045c0a928608a0ea25ed",
+      "codec": "UASTC+zstd",
+      "tool": "KTX-Software 4.4.2"
+     }
     },
     "1k/nor": {
      "path": "assets/pbr/1k/asphalt_nor.jpg",
      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/asphalt_02/asphalt_02_nor_gl_1k.jpg",
      "bytes": 1240122,
-     "sha256": "42a1c381b53204e83a982db2864479a30bc127bbdeebb1006f8ee51bff099df3"
+     "sha256": "42a1c381b53204e83a982db2864479a30bc127bbdeebb1006f8ee51bff099df3",
+     "ktx2": {
+      "path": "assets/pbr/1k/asphalt_nor.ktx2",
+      "bytes": 1274308,
+      "sha256": "b15a9490a1b21a70b6fbfa812a1fd4f5242ff4b373a797ffd58b9229000fb849",
+      "fromSha256": "42a1c381b53204e83a982db2864479a30bc127bbdeebb1006f8ee51bff099df3",
+      "codec": "UASTC+zstd",
+      "tool": "KTX-Software 4.4.2"
+     }
     },
     "1k/arm": {
      "path": "assets/pbr/1k/asphalt_arm.jpg",
      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/asphalt_02/asphalt_02_arm_1k.jpg",
      "bytes": 296770,
-     "sha256": "56bd8e591a3db579846fcb5185f60b0651e0bd4ea85c3529c339e6746243c9cf"
+     "sha256": "56bd8e591a3db579846fcb5185f60b0651e0bd4ea85c3529c339e6746243c9cf",
+     "ktx2": {
+      "path": "assets/pbr/1k/asphalt_arm.ktx2",
+      "bytes": 1203790,
+      "sha256": "e3c5498a3adc637401e1e9fe206f0b3d8b6ea4209532d46bac675daadd4f663d",
+      "fromSha256": "56bd8e591a3db579846fcb5185f60b0651e0bd4ea85c3529c339e6746243c9cf",
+      "codec": "UASTC+zstd",
+      "tool": "KTX-Software 4.4.2"
+     }
     },
     "2k/diff": {
      "path": "assets/pbr/2k/asphalt_diff.jpg",
      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/asphalt_02/asphalt_02_diff_2k.jpg",
      "bytes": 3075676,
-     "sha256": "28f5ba8690553f192c0e5e1a5ff40f34765b4b93f4cc7059b1a3e9c795b6c28c"
+     "sha256": "28f5ba8690553f192c0e5e1a5ff40f34765b4b93f4cc7059b1a3e9c795b6c28c",
+     "ktx2": {
+      "path": "assets/pbr/2k/asphalt_diff.ktx2",
+      "bytes": 4834254,
+      "sha256": "86a2ba89b12cbd28f37f27bf0cbf691a26454517ae5c56989107275f4ebd04a1",
+      "fromSha256": "28f5ba8690553f192c0e5e1a5ff40f34765b4b93f4cc7059b1a3e9c795b6c28c",
+      "codec": "UASTC+zstd",
+      "tool": "KTX-Software 4.4.2"
+     }
     },
     "2k/nor": {
      "path": "assets/pbr/2k/asphalt_nor.jpg",
      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/asphalt_02/asphalt_02_nor_gl_2k.jpg",
      "bytes": 4943950,
-     "sha256": "ffe49db71a0fd34c1e259625df66a302a237597d6ef655307987ec4e45bc6f21"
+     "sha256": "ffe49db71a0fd34c1e259625df66a302a237597d6ef655307987ec4e45bc6f21",
+     "ktx2": {
+      "path": "assets/pbr/2k/asphalt_nor.ktx2",
+      "bytes": 5144112,
+      "sha256": "7ccafa7ac12ada1db977e345d8b803a1b32f648e742719e4ce36438309b4a895",
+      "fromSha256": "ffe49db71a0fd34c1e259625df66a302a237597d6ef655307987ec4e45bc6f21",
+      "codec": "UASTC+zstd",
+      "tool": "KTX-Software 4.4.2"
+     }
     },
     "2k/arm": {
      "path": "assets/pbr/2k/asphalt_arm.jpg",
      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/asphalt_02/asphalt_02_arm_2k.jpg",
      "bytes": 1299186,
-     "sha256": "ed70e88640e4ed51cf1c3e57cb20db26983599b20b867c2526439e3a2c849fea"
+     "sha256": "ed70e88640e4ed51cf1c3e57cb20db26983599b20b867c2526439e3a2c849fea",
+     "ktx2": {
+      "path": "assets/pbr/2k/asphalt_arm.ktx2",
+      "bytes": 4755757,
+      "sha256": "906eb1ca057da708c67582c5627865e7abb6ee0466565b32a1a8430c23bf41cf",
+      "fromSha256": "ed70e88640e4ed51cf1c3e57cb20db26983599b20b867c2526439e3a2c849fea",
+      "codec": "UASTC+zstd",
+      "tool": "KTX-Software 4.4.2"
+     }
     }
    }
   },
@@ -222,37 +414,85 @@
      "path": "assets/pbr/1k/brick_diff.jpg",
      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/red_brick_03/red_brick_03_diff_1k.jpg",
      "bytes": 694500,
-     "sha256": "9c58254c099b2d211478f50a427fcdde622af24249ff2e94da41fb836f8c857f"
+     "sha256": "9c58254c099b2d211478f50a427fcdde622af24249ff2e94da41fb836f8c857f",
+     "ktx2": {
+      "path": "assets/pbr/1k/brick_diff.ktx2",
+      "bytes": 1269309,
+      "sha256": "1440d9153a5fd905b1564f71b7aeb239d80c766fe31d03a25331ab873050b71e",
+      "fromSha256": "9c58254c099b2d211478f50a427fcdde622af24249ff2e94da41fb836f8c857f",
+      "codec": "UASTC+zstd",
+      "tool": "KTX-Software 4.4.2"
+     }
     },
     "1k/nor": {
      "path": "assets/pbr/1k/brick_nor.jpg",
      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/red_brick_03/red_brick_03_nor_gl_1k.jpg",
      "bytes": 955430,
-     "sha256": "9bfd45e24720d851017c1e1678b70219c72239b2ac6b25e11d57d458bdab8503"
+     "sha256": "9bfd45e24720d851017c1e1678b70219c72239b2ac6b25e11d57d458bdab8503",
+     "ktx2": {
+      "path": "assets/pbr/1k/brick_nor.ktx2",
+      "bytes": 1247799,
+      "sha256": "a915013bb4bd324c1bff0c9a5e1ff1dd9cac4fc75a86ef440b26b0c552b52115",
+      "fromSha256": "9bfd45e24720d851017c1e1678b70219c72239b2ac6b25e11d57d458bdab8503",
+      "codec": "UASTC+zstd",
+      "tool": "KTX-Software 4.4.2"
+     }
     },
     "1k/arm": {
      "path": "assets/pbr/1k/brick_arm.jpg",
      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/red_brick_03/red_brick_03_arm_1k.jpg",
      "bytes": 162734,
-     "sha256": "31d8d33a9c44af49cd082eae8f49016aaca6d55f2fd80be2183e2ba9185bd8cf"
+     "sha256": "31d8d33a9c44af49cd082eae8f49016aaca6d55f2fd80be2183e2ba9185bd8cf",
+     "ktx2": {
+      "path": "assets/pbr/1k/brick_arm.ktx2",
+      "bytes": 772849,
+      "sha256": "22f3a23f74fa90cfaff8bb9c604dd9b9c4681e24b33f69b20ced0ed84fb1b2f0",
+      "fromSha256": "31d8d33a9c44af49cd082eae8f49016aaca6d55f2fd80be2183e2ba9185bd8cf",
+      "codec": "UASTC+zstd",
+      "tool": "KTX-Software 4.4.2"
+     }
     },
     "2k/diff": {
      "path": "assets/pbr/2k/brick_diff.jpg",
      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/red_brick_03/red_brick_03_diff_2k.jpg",
      "bytes": 2969950,
-     "sha256": "c37ef11bb94a533d1c758c5c7d7199264e90f19b23946766c7c59aa189c11ff6"
+     "sha256": "c37ef11bb94a533d1c758c5c7d7199264e90f19b23946766c7c59aa189c11ff6",
+     "ktx2": {
+      "path": "assets/pbr/2k/brick_diff.ktx2",
+      "bytes": 5049079,
+      "sha256": "fcb3361fb70462d352f190678df77e5474d8b850960a3c5cb44c79142fa17cd5",
+      "fromSha256": "c37ef11bb94a533d1c758c5c7d7199264e90f19b23946766c7c59aa189c11ff6",
+      "codec": "UASTC+zstd",
+      "tool": "KTX-Software 4.4.2"
+     }
     },
     "2k/nor": {
      "path": "assets/pbr/2k/brick_nor.jpg",
      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/red_brick_03/red_brick_03_nor_gl_2k.jpg",
      "bytes": 3684630,
-     "sha256": "3bcb8714c450369915a9608a9e5318433a5e5df932184519bdbfd993dec16a9f"
+     "sha256": "3bcb8714c450369915a9608a9e5318433a5e5df932184519bdbfd993dec16a9f",
+     "ktx2": {
+      "path": "assets/pbr/2k/brick_nor.ktx2",
+      "bytes": 5047762,
+      "sha256": "57e4d17c417e6c1343ab301f7e2e397e7b5325fb63f34d9e0a3ccf3ba921e19e",
+      "fromSha256": "3bcb8714c450369915a9608a9e5318433a5e5df932184519bdbfd993dec16a9f",
+      "codec": "UASTC+zstd",
+      "tool": "KTX-Software 4.4.2"
+     }
     },
     "2k/arm": {
      "path": "assets/pbr/2k/brick_arm.jpg",
      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/red_brick_03/red_brick_03_arm_2k.jpg",
      "bytes": 697262,
-     "sha256": "8866779a31fdda349433ed749b299bf0b4bb7c56b1ca12637ca3d17642a07982"
+     "sha256": "8866779a31fdda349433ed749b299bf0b4bb7c56b1ca12637ca3d17642a07982",
+     "ktx2": {
+      "path": "assets/pbr/2k/brick_arm.ktx2",
+      "bytes": 3349655,
+      "sha256": "2b7cb0153b90c834f5656e94dbc6c0a6783c867051524f89dae7edeecbe4cb62",
+      "fromSha256": "8866779a31fdda349433ed749b299bf0b4bb7c56b1ca12637ca3d17642a07982",
+      "codec": "UASTC+zstd",
+      "tool": "KTX-Software 4.4.2"
+     }
     }
    }
   },
@@ -273,37 +513,85 @@
      "path": "assets/pbr/1k/plaster_diff.jpg",
      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/painted_plaster_wall/painted_plaster_wall_diff_1k.jpg",
      "bytes": 686726,
-     "sha256": "440310f05af089f2c93353167573403cbc3f805948203237b5d26431eeb9e19c"
+     "sha256": "440310f05af089f2c93353167573403cbc3f805948203237b5d26431eeb9e19c",
+     "ktx2": {
+      "path": "assets/pbr/1k/plaster_diff.ktx2",
+      "bytes": 928995,
+      "sha256": "b5f5c88b9c01ef481e02852522f756d2e3d405c94c74fcff2324e59c018cec0a",
+      "fromSha256": "440310f05af089f2c93353167573403cbc3f805948203237b5d26431eeb9e19c",
+      "codec": "UASTC+zstd",
+      "tool": "KTX-Software 4.4.2"
+     }
     },
     "1k/nor": {
      "path": "assets/pbr/1k/plaster_nor.jpg",
      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/painted_plaster_wall/painted_plaster_wall_nor_gl_1k.jpg",
      "bytes": 900461,
-     "sha256": "8eb01647d126eb5341e2c325821ad48c8ca11349dbef53447c95422c5d91cc9d"
+     "sha256": "8eb01647d126eb5341e2c325821ad48c8ca11349dbef53447c95422c5d91cc9d",
+     "ktx2": {
+      "path": "assets/pbr/1k/plaster_nor.ktx2",
+      "bytes": 1058833,
+      "sha256": "4881b6d0806048d0b502888945292bb71cd7270612612c9e56d5fe3fb8ad0a94",
+      "fromSha256": "8eb01647d126eb5341e2c325821ad48c8ca11349dbef53447c95422c5d91cc9d",
+      "codec": "UASTC+zstd",
+      "tool": "KTX-Software 4.4.2"
+     }
     },
     "1k/arm": {
      "path": "assets/pbr/1k/plaster_arm.jpg",
      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/painted_plaster_wall/painted_plaster_wall_arm_1k.jpg",
      "bytes": 511105,
-     "sha256": "2f13ed444e3e8f13087bca0890969d30795ed074bcfb11737d1ad6f5f0b53992"
+     "sha256": "2f13ed444e3e8f13087bca0890969d30795ed074bcfb11737d1ad6f5f0b53992",
+     "ktx2": {
+      "path": "assets/pbr/1k/plaster_arm.ktx2",
+      "bytes": 487165,
+      "sha256": "735c161ec6dce33107c7e50e71a557b32621a74ec7447046984b7835eba2224d",
+      "fromSha256": "2f13ed444e3e8f13087bca0890969d30795ed074bcfb11737d1ad6f5f0b53992",
+      "codec": "UASTC+zstd",
+      "tool": "KTX-Software 4.4.2"
+     }
     },
     "2k/diff": {
      "path": "assets/pbr/2k/plaster_diff.jpg",
      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/painted_plaster_wall/painted_plaster_wall_diff_2k.jpg",
      "bytes": 3132937,
-     "sha256": "6fd812ed8dd5be1873c29aeef38ce9bf1fb30a22c6d4b3a12db725e98c26a1be"
+     "sha256": "6fd812ed8dd5be1873c29aeef38ce9bf1fb30a22c6d4b3a12db725e98c26a1be",
+     "ktx2": {
+      "path": "assets/pbr/2k/plaster_diff.ktx2",
+      "bytes": 3999351,
+      "sha256": "c89f583567cf1046baef8b6a03c31960eec9e81c75f55383b2bee1c1b739bb56",
+      "fromSha256": "6fd812ed8dd5be1873c29aeef38ce9bf1fb30a22c6d4b3a12db725e98c26a1be",
+      "codec": "UASTC+zstd",
+      "tool": "KTX-Software 4.4.2"
+     }
     },
     "2k/nor": {
      "path": "assets/pbr/2k/plaster_nor.jpg",
      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/painted_plaster_wall/painted_plaster_wall_nor_gl_2k.jpg",
      "bytes": 4048392,
-     "sha256": "2d601a46ed5ce2af866741c53cafa3cba472620c272e633b6484d4de16a80eb1"
+     "sha256": "2d601a46ed5ce2af866741c53cafa3cba472620c272e633b6484d4de16a80eb1",
+     "ktx2": {
+      "path": "assets/pbr/2k/plaster_nor.ktx2",
+      "bytes": 4585641,
+      "sha256": "40363d5809efb4d6b7f8f61bda686f42d4886bafca47e753fec8546bfe301eef",
+      "fromSha256": "2d601a46ed5ce2af866741c53cafa3cba472620c272e633b6484d4de16a80eb1",
+      "codec": "UASTC+zstd",
+      "tool": "KTX-Software 4.4.2"
+     }
     },
     "2k/arm": {
      "path": "assets/pbr/2k/plaster_arm.jpg",
      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/painted_plaster_wall/painted_plaster_wall_arm_2k.jpg",
      "bytes": 2159906,
-     "sha256": "8d6a2e391e87130aabb1dc6fea23e6ebcc80aca6559a0aa82e57b75729055be5"
+     "sha256": "8d6a2e391e87130aabb1dc6fea23e6ebcc80aca6559a0aa82e57b75729055be5",
+     "ktx2": {
+      "path": "assets/pbr/2k/plaster_arm.ktx2",
+      "bytes": 2066115,
+      "sha256": "f41947f270fb0ce8eeb2ddbaf06c3369bcb16b42d1f17c36fbbd4091e33c1ee7",
+      "fromSha256": "8d6a2e391e87130aabb1dc6fea23e6ebcc80aca6559a0aa82e57b75729055be5",
+      "codec": "UASTC+zstd",
+      "tool": "KTX-Software 4.4.2"
+     }
     }
    }
   },
@@ -324,37 +612,85 @@
      "path": "assets/pbr/1k/roofTiles_diff.jpg",
      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/clay_roof_tiles_02/clay_roof_tiles_02_diff_1k.jpg",
      "bytes": 903929,
-     "sha256": "227a062b38b170e02c27eaa513dae45dc8bc893a62cbd8d0c08e2c32b381fc25"
+     "sha256": "227a062b38b170e02c27eaa513dae45dc8bc893a62cbd8d0c08e2c32b381fc25",
+     "ktx2": {
+      "path": "assets/pbr/1k/roofTiles_diff.ktx2",
+      "bytes": 1192675,
+      "sha256": "d26de04ce6c67164e0f06162e1bca0f06ac8c970f2ae0ae3ae1c10be4b48ede7",
+      "fromSha256": "227a062b38b170e02c27eaa513dae45dc8bc893a62cbd8d0c08e2c32b381fc25",
+      "codec": "UASTC+zstd",
+      "tool": "KTX-Software 4.4.2"
+     }
     },
     "1k/nor": {
      "path": "assets/pbr/1k/roofTiles_nor.jpg",
      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/clay_roof_tiles_02/clay_roof_tiles_02_nor_gl_1k.jpg",
      "bytes": 990101,
-     "sha256": "1548d3ebce335a4590d9e421556c4189a7b63852c793a568c71b9e533f8b62d5"
+     "sha256": "1548d3ebce335a4590d9e421556c4189a7b63852c793a568c71b9e533f8b62d5",
+     "ktx2": {
+      "path": "assets/pbr/1k/roofTiles_nor.ktx2",
+      "bytes": 1097270,
+      "sha256": "e1d6f6bee6e640a02b2f61b382bab0d16bf9fdbd53c1e18dfc20a4f2c29e01d2",
+      "fromSha256": "1548d3ebce335a4590d9e421556c4189a7b63852c793a568c71b9e533f8b62d5",
+      "codec": "UASTC+zstd",
+      "tool": "KTX-Software 4.4.2"
+     }
     },
     "1k/arm": {
      "path": "assets/pbr/1k/roofTiles_arm.jpg",
      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/clay_roof_tiles_02/clay_roof_tiles_02_arm_1k.jpg",
      "bytes": 564611,
-     "sha256": "da94d4ce78607c4cb0450c669e8ca5d18852eb284def75445663f959cc1af63b"
+     "sha256": "da94d4ce78607c4cb0450c669e8ca5d18852eb284def75445663f959cc1af63b",
+     "ktx2": {
+      "path": "assets/pbr/1k/roofTiles_arm.ktx2",
+      "bytes": 610419,
+      "sha256": "1cbcbe63b4c500a245a53bf86b5b6328439c355475f6c17cc7f58175312d4f3c",
+      "fromSha256": "da94d4ce78607c4cb0450c669e8ca5d18852eb284def75445663f959cc1af63b",
+      "codec": "UASTC+zstd",
+      "tool": "KTX-Software 4.4.2"
+     }
     },
     "2k/diff": {
      "path": "assets/pbr/2k/roofTiles_diff.jpg",
      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/clay_roof_tiles_02/clay_roof_tiles_02_diff_2k.jpg",
      "bytes": 3459427,
-     "sha256": "570e1878985993bf81433d785b4fa2d4ab9f6d32447706193089b11ff0851731"
+     "sha256": "570e1878985993bf81433d785b4fa2d4ab9f6d32447706193089b11ff0851731",
+     "ktx2": {
+      "path": "assets/pbr/2k/roofTiles_diff.ktx2",
+      "bytes": 4702370,
+      "sha256": "debabb564827adea706b5b0bff8a3d45288e381a989bc0df10cf8e3dc3d2813a",
+      "fromSha256": "570e1878985993bf81433d785b4fa2d4ab9f6d32447706193089b11ff0851731",
+      "codec": "UASTC+zstd",
+      "tool": "KTX-Software 4.4.2"
+     }
     },
     "2k/nor": {
      "path": "assets/pbr/2k/roofTiles_nor.jpg",
      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/clay_roof_tiles_02/clay_roof_tiles_02_nor_gl_2k.jpg",
      "bytes": 3526539,
-     "sha256": "762e2f18ba063fe3c587955be9f8a0a6e8e75cee4057e188970d1ec70a880194"
+     "sha256": "762e2f18ba063fe3c587955be9f8a0a6e8e75cee4057e188970d1ec70a880194",
+     "ktx2": {
+      "path": "assets/pbr/2k/roofTiles_nor.ktx2",
+      "bytes": 4433998,
+      "sha256": "7c1b59bf00113c6da670b9c48655e60436a4f55472b0e1f6eeb1c6695d46d922",
+      "fromSha256": "762e2f18ba063fe3c587955be9f8a0a6e8e75cee4057e188970d1ec70a880194",
+      "codec": "UASTC+zstd",
+      "tool": "KTX-Software 4.4.2"
+     }
     },
     "2k/arm": {
      "path": "assets/pbr/2k/roofTiles_arm.jpg",
      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/clay_roof_tiles_02/clay_roof_tiles_02_arm_2k.jpg",
      "bytes": 2014906,
-     "sha256": "8e7cb954ebff60591bb19fb950f6e85727793caca16077bc2b42222e050efbb7"
+     "sha256": "8e7cb954ebff60591bb19fb950f6e85727793caca16077bc2b42222e050efbb7",
+     "ktx2": {
+      "path": "assets/pbr/2k/roofTiles_arm.ktx2",
+      "bytes": 2291645,
+      "sha256": "9ba2aada5aff01335abb61bcb791144a6f4b6b6d7515733e518fd1dd7b19099e",
+      "fromSha256": "8e7cb954ebff60591bb19fb950f6e85727793caca16077bc2b42222e050efbb7",
+      "codec": "UASTC+zstd",
+      "tool": "KTX-Software 4.4.2"
+     }
     }
    }
   },
@@ -375,37 +711,85 @@
      "path": "assets/pbr/1k/roofSlate_diff.jpg",
      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/grey_roof_tiles/grey_roof_tiles_diff_1k.jpg",
      "bytes": 596156,
-     "sha256": "f61107b70cf56074c9db09384a332620c94c678ed2baabfae78029a8242e49a3"
+     "sha256": "f61107b70cf56074c9db09384a332620c94c678ed2baabfae78029a8242e49a3",
+     "ktx2": {
+      "path": "assets/pbr/1k/roofSlate_diff.ktx2",
+      "bytes": 1220280,
+      "sha256": "d77cc72e9bc8f500763c0b0dddae8b67c997abb1de67d19de454e388e5667f12",
+      "fromSha256": "f61107b70cf56074c9db09384a332620c94c678ed2baabfae78029a8242e49a3",
+      "codec": "UASTC+zstd",
+      "tool": "KTX-Software 4.4.2"
+     }
     },
     "1k/nor": {
      "path": "assets/pbr/1k/roofSlate_nor.jpg",
      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/grey_roof_tiles/grey_roof_tiles_nor_gl_1k.jpg",
      "bytes": 522186,
-     "sha256": "99546fdc2978d0950a2c61fe94dbd4230bb7825944bb4e4e7ad586839fdc721d"
+     "sha256": "99546fdc2978d0950a2c61fe94dbd4230bb7825944bb4e4e7ad586839fdc721d",
+     "ktx2": {
+      "path": "assets/pbr/1k/roofSlate_nor.ktx2",
+      "bytes": 921579,
+      "sha256": "a20f6e99f1a82079767f3a62c01ffad0d8509bc7b43f2606ba48e977524e93ca",
+      "fromSha256": "99546fdc2978d0950a2c61fe94dbd4230bb7825944bb4e4e7ad586839fdc721d",
+      "codec": "UASTC+zstd",
+      "tool": "KTX-Software 4.4.2"
+     }
     },
     "1k/arm": {
      "path": "assets/pbr/1k/roofSlate_arm.jpg",
      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/grey_roof_tiles/grey_roof_tiles_arm_1k.jpg",
      "bytes": 138201,
-     "sha256": "cd00bc65d20defa8560adbe908bf9027e0e39b8ccf954eeab9fca7a3c5674281"
+     "sha256": "cd00bc65d20defa8560adbe908bf9027e0e39b8ccf954eeab9fca7a3c5674281",
+     "ktx2": {
+      "path": "assets/pbr/1k/roofSlate_arm.ktx2",
+      "bytes": 693953,
+      "sha256": "faece9268880b1b828011d46f193b21ed9c6cc30386541d5094a423ec790c1d3",
+      "fromSha256": "cd00bc65d20defa8560adbe908bf9027e0e39b8ccf954eeab9fca7a3c5674281",
+      "codec": "UASTC+zstd",
+      "tool": "KTX-Software 4.4.2"
+     }
     },
     "2k/diff": {
      "path": "assets/pbr/2k/roofSlate_diff.jpg",
      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/grey_roof_tiles/grey_roof_tiles_diff_2k.jpg",
      "bytes": 2039152,
-     "sha256": "f0ccddb07c8b21cd7825fd2c4cdf04cff23ec9fc52a92578122036ccf22a8a90"
+     "sha256": "f0ccddb07c8b21cd7825fd2c4cdf04cff23ec9fc52a92578122036ccf22a8a90",
+     "ktx2": {
+      "path": "assets/pbr/2k/roofSlate_diff.ktx2",
+      "bytes": 4601830,
+      "sha256": "ff8e4037d8b14733583b87c74fc45d4c78d8d461fdb156475cff630135d99f0c",
+      "fromSha256": "f0ccddb07c8b21cd7825fd2c4cdf04cff23ec9fc52a92578122036ccf22a8a90",
+      "codec": "UASTC+zstd",
+      "tool": "KTX-Software 4.4.2"
+     }
     },
     "2k/nor": {
      "path": "assets/pbr/2k/roofSlate_nor.jpg",
      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/grey_roof_tiles/grey_roof_tiles_nor_gl_2k.jpg",
      "bytes": 1504796,
-     "sha256": "e91134466a2aec440eae42ccef20f7055d87bf8caac208555eb1f069578eb29a"
+     "sha256": "e91134466a2aec440eae42ccef20f7055d87bf8caac208555eb1f069578eb29a",
+     "ktx2": {
+      "path": "assets/pbr/2k/roofSlate_nor.ktx2",
+      "bytes": 3154458,
+      "sha256": "f67a8f9997df8d36797cbb43da43d58199a61e0ff8f32da1a7ae3cbdd59e9cea",
+      "fromSha256": "e91134466a2aec440eae42ccef20f7055d87bf8caac208555eb1f069578eb29a",
+      "codec": "UASTC+zstd",
+      "tool": "KTX-Software 4.4.2"
+     }
     },
     "2k/arm": {
      "path": "assets/pbr/2k/roofSlate_arm.jpg",
      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/grey_roof_tiles/grey_roof_tiles_arm_2k.jpg",
      "bytes": 519862,
-     "sha256": "b13bc276160a321102626406b8404966aac81dacf3d6ecb775b1bd91bd4887a8"
+     "sha256": "b13bc276160a321102626406b8404966aac81dacf3d6ecb775b1bd91bd4887a8",
+     "ktx2": {
+      "path": "assets/pbr/2k/roofSlate_arm.ktx2",
+      "bytes": 2679070,
+      "sha256": "b3b084ade08e8a85df562a47ca9254f3c06987355937f6cdf8fcd352a046aa38",
+      "fromSha256": "b13bc276160a321102626406b8404966aac81dacf3d6ecb775b1bd91bd4887a8",
+      "codec": "UASTC+zstd",
+      "tool": "KTX-Software 4.4.2"
+     }
     }
    }
   },
@@ -427,37 +811,85 @@
      "path": "assets/pbr/1k/metal_diff.jpg",
      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/corrugated_iron/corrugated_iron_diff_1k.jpg",
      "bytes": 719557,
-     "sha256": "7f3649dd0d056a55a910146f09b1d5298370696a90f511a255fb4c5715bb4b58"
+     "sha256": "7f3649dd0d056a55a910146f09b1d5298370696a90f511a255fb4c5715bb4b58",
+     "ktx2": {
+      "path": "assets/pbr/1k/metal_diff.ktx2",
+      "bytes": 1071298,
+      "sha256": "658e6e9b37f6753447d6bee664e3bdbf7321c161d92520f5cb0e7faab40ef7fa",
+      "fromSha256": "7f3649dd0d056a55a910146f09b1d5298370696a90f511a255fb4c5715bb4b58",
+      "codec": "UASTC+zstd",
+      "tool": "KTX-Software 4.4.2"
+     }
     },
     "1k/nor": {
      "path": "assets/pbr/1k/metal_nor.jpg",
      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/corrugated_iron/corrugated_iron_nor_gl_1k.jpg",
      "bytes": 755185,
-     "sha256": "e98b839ae681ba929eb80f07348c70d0731b48239abe69268effab18420cd271"
+     "sha256": "e98b839ae681ba929eb80f07348c70d0731b48239abe69268effab18420cd271",
+     "ktx2": {
+      "path": "assets/pbr/1k/metal_nor.ktx2",
+      "bytes": 897669,
+      "sha256": "d0703798c50acb829c76b09ac63d989255babfdcceac9ca157346a6b27050fe0",
+      "fromSha256": "e98b839ae681ba929eb80f07348c70d0731b48239abe69268effab18420cd271",
+      "codec": "UASTC+zstd",
+      "tool": "KTX-Software 4.4.2"
+     }
     },
     "1k/arm": {
      "path": "assets/pbr/1k/metal_arm.jpg",
      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/corrugated_iron/corrugated_iron_arm_1k.jpg",
      "bytes": 513485,
-     "sha256": "5502fae08a0b530cff8608951dc180d45c06b2f2f92f2f893c894710b7ee1792"
+     "sha256": "5502fae08a0b530cff8608951dc180d45c06b2f2f92f2f893c894710b7ee1792",
+     "ktx2": {
+      "path": "assets/pbr/1k/metal_arm.ktx2",
+      "bytes": 529935,
+      "sha256": "13e8121240d167a791f722c55ce6ea593c8bbd52fae50ae8a9451a1ba39a7c01",
+      "fromSha256": "5502fae08a0b530cff8608951dc180d45c06b2f2f92f2f893c894710b7ee1792",
+      "codec": "UASTC+zstd",
+      "tool": "KTX-Software 4.4.2"
+     }
     },
     "2k/diff": {
      "path": "assets/pbr/2k/metal_diff.jpg",
      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/corrugated_iron/corrugated_iron_diff_2k.jpg",
      "bytes": 2605861,
-     "sha256": "d904c2f294c0c8f0f198e115517fcdd6fc3a314d28c10e69881eac2890f028df"
+     "sha256": "d904c2f294c0c8f0f198e115517fcdd6fc3a314d28c10e69881eac2890f028df",
+     "ktx2": {
+      "path": "assets/pbr/2k/metal_diff.ktx2",
+      "bytes": 3864137,
+      "sha256": "58e8ebb68491a33c78c493bcc3d102999c9be7597bd81b7738f46dce3edd0c2c",
+      "fromSha256": "d904c2f294c0c8f0f198e115517fcdd6fc3a314d28c10e69881eac2890f028df",
+      "codec": "UASTC+zstd",
+      "tool": "KTX-Software 4.4.2"
+     }
     },
     "2k/nor": {
      "path": "assets/pbr/2k/metal_nor.jpg",
      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/corrugated_iron/corrugated_iron_nor_gl_2k.jpg",
      "bytes": 3453777,
-     "sha256": "86a2c9e5111ef0354961c355f863868e9705f4ff2f5e3e46220ac1e1425fd892"
+     "sha256": "86a2c9e5111ef0354961c355f863868e9705f4ff2f5e3e46220ac1e1425fd892",
+     "ktx2": {
+      "path": "assets/pbr/2k/metal_nor.ktx2",
+      "bytes": 4339594,
+      "sha256": "f8b48e0bacb519ab00853f74881d51cea3ee7b92a18070a754164896b4a7dfed",
+      "fromSha256": "86a2c9e5111ef0354961c355f863868e9705f4ff2f5e3e46220ac1e1425fd892",
+      "codec": "UASTC+zstd",
+      "tool": "KTX-Software 4.4.2"
+     }
     },
     "2k/arm": {
      "path": "assets/pbr/2k/metal_arm.jpg",
      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/corrugated_iron/corrugated_iron_arm_2k.jpg",
      "bytes": 1862024,
-     "sha256": "d4b47e0b74a05ad82cfd939f0a7e660aab2a7f736f25eb8af48000d57a89ec9f"
+     "sha256": "d4b47e0b74a05ad82cfd939f0a7e660aab2a7f736f25eb8af48000d57a89ec9f",
+     "ktx2": {
+      "path": "assets/pbr/2k/metal_arm.ktx2",
+      "bytes": 1950523,
+      "sha256": "0c16f93a049026c670004b790606b73c453083c1768a232448fc3000639ba233",
+      "fromSha256": "d4b47e0b74a05ad82cfd939f0a7e660aab2a7f736f25eb8af48000d57a89ec9f",
+      "codec": "UASTC+zstd",
+      "tool": "KTX-Software 4.4.2"
+     }
     }
    }
   },
@@ -478,37 +910,85 @@
      "path": "assets/pbr/1k/wood_diff.jpg",
      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/brown_planks_03/brown_planks_03_diff_1k.jpg",
      "bytes": 570668,
-     "sha256": "8dfae22286fa9bb0ed62ce7326e8bc14c284e567d38fd64b5a453838080ecf19"
+     "sha256": "8dfae22286fa9bb0ed62ce7326e8bc14c284e567d38fd64b5a453838080ecf19",
+     "ktx2": {
+      "path": "assets/pbr/1k/wood_diff.ktx2",
+      "bytes": 1195349,
+      "sha256": "0597770f7bc54b837272743ceed290e1a344b2fa17e36dc3bd7b9b68e8159d7b",
+      "fromSha256": "8dfae22286fa9bb0ed62ce7326e8bc14c284e567d38fd64b5a453838080ecf19",
+      "codec": "UASTC+zstd",
+      "tool": "KTX-Software 4.4.2"
+     }
     },
     "1k/nor": {
      "path": "assets/pbr/1k/wood_nor.jpg",
      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/brown_planks_03/brown_planks_03_nor_gl_1k.jpg",
      "bytes": 516860,
-     "sha256": "868c153165ecaa7dd7259cb58214f06f6f86c80ac71fc92a827dff07708be077"
+     "sha256": "868c153165ecaa7dd7259cb58214f06f6f86c80ac71fc92a827dff07708be077",
+     "ktx2": {
+      "path": "assets/pbr/1k/wood_nor.ktx2",
+      "bytes": 877793,
+      "sha256": "c0d3cee7e7e0e4de896a96471ab5d095b622f8db8ac4f1a4bf4d05646130b8c2",
+      "fromSha256": "868c153165ecaa7dd7259cb58214f06f6f86c80ac71fc92a827dff07708be077",
+      "codec": "UASTC+zstd",
+      "tool": "KTX-Software 4.4.2"
+     }
     },
     "1k/arm": {
      "path": "assets/pbr/1k/wood_arm.jpg",
      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/brown_planks_03/brown_planks_03_arm_1k.jpg",
      "bytes": 126038,
-     "sha256": "2be4c94cc58a0f4ea2120a1004aab5ff1baf720809c321f4fa398cdb31fd3756"
+     "sha256": "2be4c94cc58a0f4ea2120a1004aab5ff1baf720809c321f4fa398cdb31fd3756",
+     "ktx2": {
+      "path": "assets/pbr/1k/wood_arm.ktx2",
+      "bytes": 626159,
+      "sha256": "df9eb02a5d24fee770286b260b2c3dd6405515f0cbf15334994aad9aa40dd2c6",
+      "fromSha256": "2be4c94cc58a0f4ea2120a1004aab5ff1baf720809c321f4fa398cdb31fd3756",
+      "codec": "UASTC+zstd",
+      "tool": "KTX-Software 4.4.2"
+     }
     },
     "2k/diff": {
      "path": "assets/pbr/2k/wood_diff.jpg",
      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/brown_planks_03/brown_planks_03_diff_2k.jpg",
      "bytes": 2411538,
-     "sha256": "1140ceac531c2dfe2e714357e34cd81cce62878ced24fa711b87c4ca24416058"
+     "sha256": "1140ceac531c2dfe2e714357e34cd81cce62878ced24fa711b87c4ca24416058",
+     "ktx2": {
+      "path": "assets/pbr/2k/wood_diff.ktx2",
+      "bytes": 4763171,
+      "sha256": "5dc0ee50023c6e2fd7113e1e1bcbea6a7eb422d6898214316d28dd9948ca8ca1",
+      "fromSha256": "1140ceac531c2dfe2e714357e34cd81cce62878ced24fa711b87c4ca24416058",
+      "codec": "UASTC+zstd",
+      "tool": "KTX-Software 4.4.2"
+     }
     },
     "2k/nor": {
      "path": "assets/pbr/2k/wood_nor.jpg",
      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/brown_planks_03/brown_planks_03_nor_gl_2k.jpg",
      "bytes": 2425492,
-     "sha256": "4aa94e511dda5ed998194debaf6049806f44a0afd3b750168efcd7a35bc0ff4a"
+     "sha256": "4aa94e511dda5ed998194debaf6049806f44a0afd3b750168efcd7a35bc0ff4a",
+     "ktx2": {
+      "path": "assets/pbr/2k/wood_nor.ktx2",
+      "bytes": 4057645,
+      "sha256": "844ac5e208c3d2b8811d122490dab6ae87680e6e0d83c1f511df6461ed7c50bd",
+      "fromSha256": "4aa94e511dda5ed998194debaf6049806f44a0afd3b750168efcd7a35bc0ff4a",
+      "codec": "UASTC+zstd",
+      "tool": "KTX-Software 4.4.2"
+     }
     },
     "2k/arm": {
      "path": "assets/pbr/2k/wood_arm.jpg",
      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/brown_planks_03/brown_planks_03_arm_2k.jpg",
      "bytes": 600422,
-     "sha256": "ee1e6f626913af7b56268ac396d887b941f27efc85006f0ec22b416e5d50e570"
+     "sha256": "ee1e6f626913af7b56268ac396d887b941f27efc85006f0ec22b416e5d50e570",
+     "ktx2": {
+      "path": "assets/pbr/2k/wood_arm.ktx2",
+      "bytes": 2834208,
+      "sha256": "2247553a7b0c7577f1fe469ddffafa0dbf88fc786c60a4b0bbbb04110339445a",
+      "fromSha256": "ee1e6f626913af7b56268ac396d887b941f27efc85006f0ec22b416e5d50e570",
+      "codec": "UASTC+zstd",
+      "tool": "KTX-Software 4.4.2"
+     }
     }
    }
   },
@@ -529,37 +1009,85 @@
      "path": "assets/pbr/1k/grass_diff.jpg",
      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/sparse_grass/sparse_grass_diff_1k.jpg",
      "bytes": 955945,
-     "sha256": "ae94f2b34597b9108eefd88217f55eccaec6d6b382e858a478ee92df90e66617"
+     "sha256": "ae94f2b34597b9108eefd88217f55eccaec6d6b382e858a478ee92df90e66617",
+     "ktx2": {
+      "path": "assets/pbr/1k/grass_diff.ktx2",
+      "bytes": 1227467,
+      "sha256": "e4b3982067f423f3d3a4fbe00509f7e7dfd4c813766b952263cf57a265efe30a",
+      "fromSha256": "ae94f2b34597b9108eefd88217f55eccaec6d6b382e858a478ee92df90e66617",
+      "codec": "UASTC+zstd",
+      "tool": "KTX-Software 4.4.2"
+     }
     },
     "1k/nor": {
      "path": "assets/pbr/1k/grass_nor.jpg",
      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/sparse_grass/sparse_grass_nor_gl_1k.jpg",
      "bytes": 1440314,
-     "sha256": "1c840a24807346ddaaf94a5057aee4078fcec3a4cd84bfe45da7d3b480ef460b"
+     "sha256": "1c840a24807346ddaaf94a5057aee4078fcec3a4cd84bfe45da7d3b480ef460b",
+     "ktx2": {
+      "path": "assets/pbr/1k/grass_nor.ktx2",
+      "bytes": 1295904,
+      "sha256": "8bb2753c5e00101742135d17faae4a810b659d772e9f8c71bd58b1dda2f91483",
+      "fromSha256": "1c840a24807346ddaaf94a5057aee4078fcec3a4cd84bfe45da7d3b480ef460b",
+      "codec": "UASTC+zstd",
+      "tool": "KTX-Software 4.4.2"
+     }
     },
     "1k/arm": {
      "path": "assets/pbr/1k/grass_arm.jpg",
      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/sparse_grass/sparse_grass_arm_1k.jpg",
      "bytes": 978007,
-     "sha256": "209f6793060a176272ace42cabab21fdf21fe963f79267988320614b374414a8"
+     "sha256": "209f6793060a176272ace42cabab21fdf21fe963f79267988320614b374414a8",
+     "ktx2": {
+      "path": "assets/pbr/1k/grass_arm.ktx2",
+      "bytes": 1038522,
+      "sha256": "be9ae93f5bb0594a393d49c86c534490a3c33b7059b66fdf10aef3e159eb73be",
+      "fromSha256": "209f6793060a176272ace42cabab21fdf21fe963f79267988320614b374414a8",
+      "codec": "UASTC+zstd",
+      "tool": "KTX-Software 4.4.2"
+     }
     },
     "2k/diff": {
      "path": "assets/pbr/2k/grass_diff.jpg",
      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/sparse_grass/sparse_grass_diff_2k.jpg",
      "bytes": 3733797,
-     "sha256": "3b655de96161164bf2324e136b3409ad8417c9f94750bc008e9c93ee507c2fac"
+     "sha256": "3b655de96161164bf2324e136b3409ad8417c9f94750bc008e9c93ee507c2fac",
+     "ktx2": {
+      "path": "assets/pbr/2k/grass_diff.ktx2",
+      "bytes": 4808997,
+      "sha256": "d81b315a0d3e1d73adeaeea3e663da4fee713f03efa54efc1daf68573b7534bf",
+      "fromSha256": "3b655de96161164bf2324e136b3409ad8417c9f94750bc008e9c93ee507c2fac",
+      "codec": "UASTC+zstd",
+      "tool": "KTX-Software 4.4.2"
+     }
     },
     "2k/nor": {
      "path": "assets/pbr/2k/grass_nor.jpg",
      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/sparse_grass/sparse_grass_nor_gl_2k.jpg",
      "bytes": 5892473,
-     "sha256": "5539a5913653a106a4e8a699a1d288f0b41907775b5fb36156ef5be2e937718b"
+     "sha256": "5539a5913653a106a4e8a699a1d288f0b41907775b5fb36156ef5be2e937718b",
+     "ktx2": {
+      "path": "assets/pbr/2k/grass_nor.ktx2",
+      "bytes": 5092939,
+      "sha256": "5aa7ba3a30d0e39a027c6cba59812effd6b6b23030c302a3ab62d315ec2a607c",
+      "fromSha256": "5539a5913653a106a4e8a699a1d288f0b41907775b5fb36156ef5be2e937718b",
+      "codec": "UASTC+zstd",
+      "tool": "KTX-Software 4.4.2"
+     }
     },
     "2k/arm": {
      "path": "assets/pbr/2k/grass_arm.jpg",
      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/sparse_grass/sparse_grass_arm_2k.jpg",
      "bytes": 3835537,
-     "sha256": "f498dcdbfd1c29b6c36232fc56e69d467be7d6d1d180d2a294138d9c725d6b66"
+     "sha256": "f498dcdbfd1c29b6c36232fc56e69d467be7d6d1d180d2a294138d9c725d6b66",
+     "ktx2": {
+      "path": "assets/pbr/2k/grass_arm.ktx2",
+      "bytes": 3853897,
+      "sha256": "550b8b312c4ee56c4cc0cec26af574c63fa17b3fb45bfe671c00d29262da1be9",
+      "fromSha256": "f498dcdbfd1c29b6c36232fc56e69d467be7d6d1d180d2a294138d9c725d6b66",
+      "codec": "UASTC+zstd",
+      "tool": "KTX-Software 4.4.2"
+     }
     }
    }
   },
@@ -580,37 +1108,85 @@
      "path": "assets/pbr/1k/meadow_diff.jpg",
      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/leafy_grass/leafy_grass_diff_1k.jpg",
      "bytes": 1195394,
-     "sha256": "cfa40bc9d9417d1852db8753a8d5917f110c40101179f63543c382e39bc05e4a"
+     "sha256": "cfa40bc9d9417d1852db8753a8d5917f110c40101179f63543c382e39bc05e4a",
+     "ktx2": {
+      "path": "assets/pbr/1k/meadow_diff.ktx2",
+      "bytes": 1318364,
+      "sha256": "46371a6e9222c006d20dd0ba14264f9d0b9c5ec56fd0961d40b0064cc9e2b851",
+      "fromSha256": "cfa40bc9d9417d1852db8753a8d5917f110c40101179f63543c382e39bc05e4a",
+      "codec": "UASTC+zstd",
+      "tool": "KTX-Software 4.4.2"
+     }
     },
     "1k/nor": {
      "path": "assets/pbr/1k/meadow_nor.jpg",
      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/leafy_grass/leafy_grass_nor_gl_1k.jpg",
      "bytes": 1466049,
-     "sha256": "832328216adc0a7e1f70a31d5ee48c9ab7f2152d83816122736cf42ac4b2ebd6"
+     "sha256": "832328216adc0a7e1f70a31d5ee48c9ab7f2152d83816122736cf42ac4b2ebd6",
+     "ktx2": {
+      "path": "assets/pbr/1k/meadow_nor.ktx2",
+      "bytes": 1297863,
+      "sha256": "4619b4286e86937131a45dd31a5831b7151f2ff728bc89d96a0f712c0b75f1c7",
+      "fromSha256": "832328216adc0a7e1f70a31d5ee48c9ab7f2152d83816122736cf42ac4b2ebd6",
+      "codec": "UASTC+zstd",
+      "tool": "KTX-Software 4.4.2"
+     }
     },
     "1k/arm": {
      "path": "assets/pbr/1k/meadow_arm.jpg",
      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/leafy_grass/leafy_grass_arm_1k.jpg",
      "bytes": 1010081,
-     "sha256": "95432451cb2693794459fe7ea339ea9ffdb5959c40373740f80a4aa1703f089d"
+     "sha256": "95432451cb2693794459fe7ea339ea9ffdb5959c40373740f80a4aa1703f089d",
+     "ktx2": {
+      "path": "assets/pbr/1k/meadow_arm.ktx2",
+      "bytes": 1081648,
+      "sha256": "8b36d557ad1ece7a2a1673d5c4e1e0525cdc308834f7cb87dc947fc783a99bf8",
+      "fromSha256": "95432451cb2693794459fe7ea339ea9ffdb5959c40373740f80a4aa1703f089d",
+      "codec": "UASTC+zstd",
+      "tool": "KTX-Software 4.4.2"
+     }
     },
     "2k/diff": {
      "path": "assets/pbr/2k/meadow_diff.jpg",
      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/leafy_grass/leafy_grass_diff_2k.jpg",
      "bytes": 4766204,
-     "sha256": "8e1c6d21365d4b89bc5a35ab664da98a78dbc3ab9ba6100474881c8619a5b113"
+     "sha256": "8e1c6d21365d4b89bc5a35ab664da98a78dbc3ab9ba6100474881c8619a5b113",
+     "ktx2": {
+      "path": "assets/pbr/2k/meadow_diff.ktx2",
+      "bytes": 5129076,
+      "sha256": "c65c3896c4655ab6b76f3d2bfcc3056cf83f9e337d683ac29b41a24b96141552",
+      "fromSha256": "8e1c6d21365d4b89bc5a35ab664da98a78dbc3ab9ba6100474881c8619a5b113",
+      "codec": "UASTC+zstd",
+      "tool": "KTX-Software 4.4.2"
+     }
     },
     "2k/nor": {
      "path": "assets/pbr/2k/meadow_nor.jpg",
      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/leafy_grass/leafy_grass_nor_gl_2k.jpg",
      "bytes": 6047262,
-     "sha256": "df0cf0ce96e653f033e5b934d5b12995464bda027aa53bd12e329be889aa9f45"
+     "sha256": "df0cf0ce96e653f033e5b934d5b12995464bda027aa53bd12e329be889aa9f45",
+     "ktx2": {
+      "path": "assets/pbr/2k/meadow_nor.ktx2",
+      "bytes": 5076632,
+      "sha256": "053a5f9502c1c39287f7bc75b9ae191d00f34563faa6c0512027b4fa04bb7e93",
+      "fromSha256": "df0cf0ce96e653f033e5b934d5b12995464bda027aa53bd12e329be889aa9f45",
+      "codec": "UASTC+zstd",
+      "tool": "KTX-Software 4.4.2"
+     }
     },
     "2k/arm": {
      "path": "assets/pbr/2k/meadow_arm.jpg",
      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/leafy_grass/leafy_grass_arm_2k.jpg",
      "bytes": 4116600,
-     "sha256": "70d61c669fe9d186a84f5bb50e8a337083014d7e46534306a89d47d48fd5eb0e"
+     "sha256": "70d61c669fe9d186a84f5bb50e8a337083014d7e46534306a89d47d48fd5eb0e",
+     "ktx2": {
+      "path": "assets/pbr/2k/meadow_arm.ktx2",
+      "bytes": 4154734,
+      "sha256": "e6c8e88fb051a49e4ad92607f7381a477abf29fd582f293d4267704926b931a2",
+      "fromSha256": "70d61c669fe9d186a84f5bb50e8a337083014d7e46534306a89d47d48fd5eb0e",
+      "codec": "UASTC+zstd",
+      "tool": "KTX-Software 4.4.2"
+     }
     }
    }
   },
@@ -632,37 +1208,85 @@
      "path": "assets/pbr/1k/forest_diff.jpg",
      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/forest_ground_04/forest_ground_04_diff_1k.jpg",
      "bytes": 1113899,
-     "sha256": "50a4dda30875020c64385261aa7e00e2155b592302fa6794165f58fae73cbd2c"
+     "sha256": "50a4dda30875020c64385261aa7e00e2155b592302fa6794165f58fae73cbd2c",
+     "ktx2": {
+      "path": "assets/pbr/1k/forest_diff.ktx2",
+      "bytes": 1239005,
+      "sha256": "34864f69198eae5204c6a115041e03618a83ec879d075051f2ca4e646d20910d",
+      "fromSha256": "50a4dda30875020c64385261aa7e00e2155b592302fa6794165f58fae73cbd2c",
+      "codec": "UASTC+zstd",
+      "tool": "KTX-Software 4.4.2"
+     }
     },
     "1k/nor": {
      "path": "assets/pbr/1k/forest_nor.jpg",
      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/forest_ground_04/forest_ground_04_nor_gl_1k.jpg",
      "bytes": 1326812,
-     "sha256": "9c3a0200e02ce40edffbbf9f5f623ef08ea9b1b7812b556182ec978f88887151"
+     "sha256": "9c3a0200e02ce40edffbbf9f5f623ef08ea9b1b7812b556182ec978f88887151",
+     "ktx2": {
+      "path": "assets/pbr/1k/forest_nor.ktx2",
+      "bytes": 1298776,
+      "sha256": "e67ad4b71e59b8b28c50ac17c24ce1c6232aaa5046591a67ed8c7bf2aa020be7",
+      "fromSha256": "9c3a0200e02ce40edffbbf9f5f623ef08ea9b1b7812b556182ec978f88887151",
+      "codec": "UASTC+zstd",
+      "tool": "KTX-Software 4.4.2"
+     }
     },
     "1k/arm": {
      "path": "assets/pbr/1k/forest_arm.jpg",
      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/forest_ground_04/forest_ground_04_arm_1k.jpg",
      "bytes": 882694,
-     "sha256": "1dea651a5626530a08544804a616847bfb47b97bb93ecb8c84f13c4f1d498d83"
+     "sha256": "1dea651a5626530a08544804a616847bfb47b97bb93ecb8c84f13c4f1d498d83",
+     "ktx2": {
+      "path": "assets/pbr/1k/forest_arm.ktx2",
+      "bytes": 1068775,
+      "sha256": "9b8ac53ff44d3ff48e80f71587f80b8be4b75b6c8179f6df7dc0d24d9b29185e",
+      "fromSha256": "1dea651a5626530a08544804a616847bfb47b97bb93ecb8c84f13c4f1d498d83",
+      "codec": "UASTC+zstd",
+      "tool": "KTX-Software 4.4.2"
+     }
     },
     "2k/diff": {
      "path": "assets/pbr/2k/forest_diff.jpg",
      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/forest_ground_04/forest_ground_04_diff_2k.jpg",
      "bytes": 4529321,
-     "sha256": "24b8aaf4c8547305d80b0e029ec365219ab1b90748d4ca5651bdc9e75bfde5e6"
+     "sha256": "24b8aaf4c8547305d80b0e029ec365219ab1b90748d4ca5651bdc9e75bfde5e6",
+     "ktx2": {
+      "path": "assets/pbr/2k/forest_diff.ktx2",
+      "bytes": 4786151,
+      "sha256": "fbd35ce66177673140bfbdb089543a471b95183910936f6aacdb93d195ccee92",
+      "fromSha256": "24b8aaf4c8547305d80b0e029ec365219ab1b90748d4ca5651bdc9e75bfde5e6",
+      "codec": "UASTC+zstd",
+      "tool": "KTX-Software 4.4.2"
+     }
     },
     "2k/nor": {
      "path": "assets/pbr/2k/forest_nor.jpg",
      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/forest_ground_04/forest_ground_04_nor_gl_2k.jpg",
      "bytes": 5288849,
-     "sha256": "b37ac799ed410976541e0011c246fca254e74eaa3f096ae7a7d74178db5a6d9b"
+     "sha256": "b37ac799ed410976541e0011c246fca254e74eaa3f096ae7a7d74178db5a6d9b",
+     "ktx2": {
+      "path": "assets/pbr/2k/forest_nor.ktx2",
+      "bytes": 4991423,
+      "sha256": "d4d17d6fa02b08e1e7d7f4c55e0e66a107f6c4e76178e242f5ee4dac542386df",
+      "fromSha256": "b37ac799ed410976541e0011c246fca254e74eaa3f096ae7a7d74178db5a6d9b",
+      "codec": "UASTC+zstd",
+      "tool": "KTX-Software 4.4.2"
+     }
     },
     "2k/arm": {
      "path": "assets/pbr/2k/forest_arm.jpg",
      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/forest_ground_04/forest_ground_04_arm_2k.jpg",
      "bytes": 3418726,
-     "sha256": "a6086cb5611fabcc3dd4c9ac74bcf6cf8ed5d07e136ebe51255a5a3bea9e42c6"
+     "sha256": "a6086cb5611fabcc3dd4c9ac74bcf6cf8ed5d07e136ebe51255a5a3bea9e42c6",
+     "ktx2": {
+      "path": "assets/pbr/2k/forest_arm.ktx2",
+      "bytes": 4085192,
+      "sha256": "a72fc211cf01bd4e6045aeadb80775bf5ddc5598d51b1a82b6575293e49e997f",
+      "fromSha256": "a6086cb5611fabcc3dd4c9ac74bcf6cf8ed5d07e136ebe51255a5a3bea9e42c6",
+      "codec": "UASTC+zstd",
+      "tool": "KTX-Software 4.4.2"
+     }
     }
    }
   },
@@ -684,37 +1308,85 @@
      "path": "assets/pbr/1k/rock_diff.jpg",
      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rock_face/rock_face_diff_1k.jpg",
      "bytes": 732721,
-     "sha256": "cce4b50517161264bdef196f5e247e328ca3739083cd6044ad3cc54d88cb82e2"
+     "sha256": "cce4b50517161264bdef196f5e247e328ca3739083cd6044ad3cc54d88cb82e2",
+     "ktx2": {
+      "path": "assets/pbr/1k/rock_diff.ktx2",
+      "bytes": 1041910,
+      "sha256": "da4ab3892ca3f7eecb7cdae62fb6f12552f158912d991984ea3a15fcb9f0e42b",
+      "fromSha256": "cce4b50517161264bdef196f5e247e328ca3739083cd6044ad3cc54d88cb82e2",
+      "codec": "UASTC+zstd",
+      "tool": "KTX-Software 4.4.2"
+     }
     },
     "1k/nor": {
      "path": "assets/pbr/1k/rock_nor.jpg",
      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rock_face/rock_face_nor_gl_1k.jpg",
      "bytes": 1139857,
-     "sha256": "e2682e1286c8b6aca7e01ba7b8fe1726cb6606042b9ee70d097aa67470d410ef"
+     "sha256": "e2682e1286c8b6aca7e01ba7b8fe1726cb6606042b9ee70d097aa67470d410ef",
+     "ktx2": {
+      "path": "assets/pbr/1k/rock_nor.ktx2",
+      "bytes": 1260044,
+      "sha256": "3247507531b4e9d35a6bf560e622585a20bee680c557afcedf621751318db1c4",
+      "fromSha256": "e2682e1286c8b6aca7e01ba7b8fe1726cb6606042b9ee70d097aa67470d410ef",
+      "codec": "UASTC+zstd",
+      "tool": "KTX-Software 4.4.2"
+     }
     },
     "1k/arm": {
      "path": "assets/pbr/1k/rock_arm.jpg",
      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rock_face/rock_face_arm_1k.jpg",
      "bytes": 458661,
-     "sha256": "3a0fce8658ba2bac6690f68e79630c16e004f1676c1588ef4d54906fc3907616"
+     "sha256": "3a0fce8658ba2bac6690f68e79630c16e004f1676c1588ef4d54906fc3907616",
+     "ktx2": {
+      "path": "assets/pbr/1k/rock_arm.ktx2",
+      "bytes": 524835,
+      "sha256": "7f397c1e525cf005ccf14db45c22ff17edbf819d5fb04891bdf9376cda620c24",
+      "fromSha256": "3a0fce8658ba2bac6690f68e79630c16e004f1676c1588ef4d54906fc3907616",
+      "codec": "UASTC+zstd",
+      "tool": "KTX-Software 4.4.2"
+     }
     },
     "2k/diff": {
      "path": "assets/pbr/2k/rock_diff.jpg",
      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rock_face/rock_face_diff_2k.jpg",
      "bytes": 2971109,
-     "sha256": "b989c832327538a9e546cca359417acb9a657d041f300407e8398daaf743f5bc"
+     "sha256": "b989c832327538a9e546cca359417acb9a657d041f300407e8398daaf743f5bc",
+     "ktx2": {
+      "path": "assets/pbr/2k/rock_diff.ktx2",
+      "bytes": 4123898,
+      "sha256": "23187228b331567e79cd9145a3c4125ef763000899b108b73e130b275af6eaf8",
+      "fromSha256": "b989c832327538a9e546cca359417acb9a657d041f300407e8398daaf743f5bc",
+      "codec": "UASTC+zstd",
+      "tool": "KTX-Software 4.4.2"
+     }
     },
     "2k/nor": {
      "path": "assets/pbr/2k/rock_nor.jpg",
      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rock_face/rock_face_nor_gl_2k.jpg",
      "bytes": 4158538,
-     "sha256": "352b87db2502d54487b0ed8abdfb621fae2abf7d360a281b419f567346178cf0"
+     "sha256": "352b87db2502d54487b0ed8abdfb621fae2abf7d360a281b419f567346178cf0",
+     "ktx2": {
+      "path": "assets/pbr/2k/rock_nor.ktx2",
+      "bytes": 4769545,
+      "sha256": "c012dd1814359a4deec41013a590861dff76feb78949492db6fa0add7f9cb28a",
+      "fromSha256": "352b87db2502d54487b0ed8abdfb621fae2abf7d360a281b419f567346178cf0",
+      "codec": "UASTC+zstd",
+      "tool": "KTX-Software 4.4.2"
+     }
     },
     "2k/arm": {
      "path": "assets/pbr/2k/rock_arm.jpg",
      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rock_face/rock_face_arm_2k.jpg",
      "bytes": 1596456,
-     "sha256": "7cb37a227ba58b0048289a9032e386656d10190cdf89d90e57625b3ef75a8c7a"
+     "sha256": "7cb37a227ba58b0048289a9032e386656d10190cdf89d90e57625b3ef75a8c7a",
+     "ktx2": {
+      "path": "assets/pbr/2k/rock_arm.ktx2",
+      "bytes": 1857210,
+      "sha256": "c1e19b13e10749308556c9365b454db54adca2ce15e6a5a72feda35c20007ba9",
+      "fromSha256": "7cb37a227ba58b0048289a9032e386656d10190cdf89d90e57625b3ef75a8c7a",
+      "codec": "UASTC+zstd",
+      "tool": "KTX-Software 4.4.2"
+     }
     }
    }
   },
@@ -735,37 +1407,85 @@
      "path": "assets/pbr/1k/snow_diff.jpg",
      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/snow_02/snow_02_diff_1k.jpg",
      "bytes": 325497,
-     "sha256": "523a4e69c90b96d787dd69b897f29a2b3761a017024405c60aa630d1e8e9009a"
+     "sha256": "523a4e69c90b96d787dd69b897f29a2b3761a017024405c60aa630d1e8e9009a",
+     "ktx2": {
+      "path": "assets/pbr/1k/snow_diff.ktx2",
+      "bytes": 814300,
+      "sha256": "030cb6c1ee121927128b923acb6433bb80553585d018961d83fcd39c228b4c7f",
+      "fromSha256": "523a4e69c90b96d787dd69b897f29a2b3761a017024405c60aa630d1e8e9009a",
+      "codec": "UASTC+zstd",
+      "tool": "KTX-Software 4.4.2"
+     }
     },
     "1k/nor": {
      "path": "assets/pbr/1k/snow_nor.jpg",
      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/snow_02/snow_02_nor_gl_1k.jpg",
      "bytes": 1081858,
-     "sha256": "9495ec680616b8340e2cbecbd151bff84c690cfad4209e90cc98d2d0ba81f810"
+     "sha256": "9495ec680616b8340e2cbecbd151bff84c690cfad4209e90cc98d2d0ba81f810",
+     "ktx2": {
+      "path": "assets/pbr/1k/snow_nor.ktx2",
+      "bytes": 1246941,
+      "sha256": "386c53e6bac32ed76b5d950e10509c0a05216ae3283f8ba3ca26e608fbbde91f",
+      "fromSha256": "9495ec680616b8340e2cbecbd151bff84c690cfad4209e90cc98d2d0ba81f810",
+      "codec": "UASTC+zstd",
+      "tool": "KTX-Software 4.4.2"
+     }
     },
     "1k/arm": {
      "path": "assets/pbr/1k/snow_arm.jpg",
      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/snow_02/snow_02_arm_1k.jpg",
      "bytes": 88100,
-     "sha256": "1bf5380767702c1ea758f60585c1db1d655d99a2468d359b55d654e6272cc633"
+     "sha256": "1bf5380767702c1ea758f60585c1db1d655d99a2468d359b55d654e6272cc633",
+     "ktx2": {
+      "path": "assets/pbr/1k/snow_arm.ktx2",
+      "bytes": 520591,
+      "sha256": "af980ead7d38c1a550758d228a3b4805114c311ac5819a9c3c43e7ae9faeb021",
+      "fromSha256": "1bf5380767702c1ea758f60585c1db1d655d99a2468d359b55d654e6272cc633",
+      "codec": "UASTC+zstd",
+      "tool": "KTX-Software 4.4.2"
+     }
     },
     "2k/diff": {
      "path": "assets/pbr/2k/snow_diff.jpg",
      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/snow_02/snow_02_diff_2k.jpg",
      "bytes": 1314409,
-     "sha256": "d185c2853c7e674161789db4eed1c5708d85e4f6e3dcb5698209568adf02aa98"
+     "sha256": "d185c2853c7e674161789db4eed1c5708d85e4f6e3dcb5698209568adf02aa98",
+     "ktx2": {
+      "path": "assets/pbr/2k/snow_diff.ktx2",
+      "bytes": 3193855,
+      "sha256": "452b2b9201eae632267b965866232385b4c55e8b910d8d6fdac0ddb9761ca3b6",
+      "fromSha256": "d185c2853c7e674161789db4eed1c5708d85e4f6e3dcb5698209568adf02aa98",
+      "codec": "UASTC+zstd",
+      "tool": "KTX-Software 4.4.2"
+     }
     },
     "2k/nor": {
      "path": "assets/pbr/2k/snow_nor.jpg",
      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/snow_02/snow_02_nor_gl_2k.jpg",
      "bytes": 4761595,
-     "sha256": "288539ee33387e91035be4dc8d10da574bf6a95c8374d33b6b1dc465c6949e8f"
+     "sha256": "288539ee33387e91035be4dc8d10da574bf6a95c8374d33b6b1dc465c6949e8f",
+     "ktx2": {
+      "path": "assets/pbr/2k/snow_nor.ktx2",
+      "bytes": 5103978,
+      "sha256": "da5d2a957c207b547c663edf5212ff774f33800ef83c5758c631727f16f53cb5",
+      "fromSha256": "288539ee33387e91035be4dc8d10da574bf6a95c8374d33b6b1dc465c6949e8f",
+      "codec": "UASTC+zstd",
+      "tool": "KTX-Software 4.4.2"
+     }
     },
     "2k/arm": {
      "path": "assets/pbr/2k/snow_arm.jpg",
      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/snow_02/snow_02_arm_2k.jpg",
      "bytes": 390341,
-     "sha256": "b17b8e2f1be87aa72e024993b4353a897af041fb76e6a9b31887fb0c09eac2d2"
+     "sha256": "b17b8e2f1be87aa72e024993b4353a897af041fb76e6a9b31887fb0c09eac2d2",
+     "ktx2": {
+      "path": "assets/pbr/2k/snow_arm.ktx2",
+      "bytes": 2072700,
+      "sha256": "4d1c3ff7f14d9a0c4acd3b36fc6cdfa1e8b9b328570c51594f7e52132d6ec10b",
+      "fromSha256": "b17b8e2f1be87aa72e024993b4353a897af041fb76e6a9b31887fb0c09eac2d2",
+      "codec": "UASTC+zstd",
+      "tool": "KTX-Software 4.4.2"
+     }
     }
    }
   },
@@ -786,37 +1506,85 @@
      "path": "assets/pbr/1k/sand_diff.jpg",
      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/coast_sand_01/coast_sand_01_diff_1k.jpg",
      "bytes": 960614,
-     "sha256": "58af2e40100f7f405703a86d593af64379f822c4786850def23ecfc921450d54"
+     "sha256": "58af2e40100f7f405703a86d593af64379f822c4786850def23ecfc921450d54",
+     "ktx2": {
+      "path": "assets/pbr/1k/sand_diff.ktx2",
+      "bytes": 1219774,
+      "sha256": "8c21b7e5844e0035c666e4f2c8df0f4d8b153890039eb531deac7ced42f40bc5",
+      "fromSha256": "58af2e40100f7f405703a86d593af64379f822c4786850def23ecfc921450d54",
+      "codec": "UASTC+zstd",
+      "tool": "KTX-Software 4.4.2"
+     }
     },
     "1k/nor": {
      "path": "assets/pbr/1k/sand_nor.jpg",
      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/coast_sand_01/coast_sand_01_nor_gl_1k.jpg",
      "bytes": 1146826,
-     "sha256": "fe4d045aec99e71e80f682fcf0ad958d2dff1fe614b73178b304d1bac047b54a"
+     "sha256": "fe4d045aec99e71e80f682fcf0ad958d2dff1fe614b73178b304d1bac047b54a",
+     "ktx2": {
+      "path": "assets/pbr/1k/sand_nor.ktx2",
+      "bytes": 1251239,
+      "sha256": "9b0ac1848495ce61b2612f4e57c786624187ef435e49971af33510896086438a",
+      "fromSha256": "fe4d045aec99e71e80f682fcf0ad958d2dff1fe614b73178b304d1bac047b54a",
+      "codec": "UASTC+zstd",
+      "tool": "KTX-Software 4.4.2"
+     }
     },
     "1k/arm": {
      "path": "assets/pbr/1k/sand_arm.jpg",
      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/coast_sand_01/coast_sand_01_arm_1k.jpg",
      "bytes": 662421,
-     "sha256": "eeb552fb26de45ae5c52d3db6f96f8f0414fdbfa335c1d27ef5f59b6ef01a5c8"
+     "sha256": "eeb552fb26de45ae5c52d3db6f96f8f0414fdbfa335c1d27ef5f59b6ef01a5c8",
+     "ktx2": {
+      "path": "assets/pbr/1k/sand_arm.ktx2",
+      "bytes": 717757,
+      "sha256": "698a99234cfd7331954787ef917b1f4a0b653aebc58985d2c09f094c3ad2f5d6",
+      "fromSha256": "eeb552fb26de45ae5c52d3db6f96f8f0414fdbfa335c1d27ef5f59b6ef01a5c8",
+      "codec": "UASTC+zstd",
+      "tool": "KTX-Software 4.4.2"
+     }
     },
     "2k/diff": {
      "path": "assets/pbr/2k/sand_diff.jpg",
      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/coast_sand_01/coast_sand_01_diff_2k.jpg",
      "bytes": 3552676,
-     "sha256": "e1c37ea8b4282fda612b0584d864ca4eef2da28c2fa9f3930cad9209414eb979"
+     "sha256": "e1c37ea8b4282fda612b0584d864ca4eef2da28c2fa9f3930cad9209414eb979",
+     "ktx2": {
+      "path": "assets/pbr/2k/sand_diff.ktx2",
+      "bytes": 4779164,
+      "sha256": "f61886e3be3ccb741ad3f142a9a2062ffb913e08f6638aca284715aa2f519ddb",
+      "fromSha256": "e1c37ea8b4282fda612b0584d864ca4eef2da28c2fa9f3930cad9209414eb979",
+      "codec": "UASTC+zstd",
+      "tool": "KTX-Software 4.4.2"
+     }
     },
     "2k/nor": {
      "path": "assets/pbr/2k/sand_nor.jpg",
      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/coast_sand_01/coast_sand_01_nor_gl_2k.jpg",
      "bytes": 4630126,
-     "sha256": "e5b1430c751727c8ab0332adfd8960c48342936146de258aa9b7736630cdbb62"
+     "sha256": "e5b1430c751727c8ab0332adfd8960c48342936146de258aa9b7736630cdbb62",
+     "ktx2": {
+      "path": "assets/pbr/2k/sand_nor.ktx2",
+      "bytes": 4931348,
+      "sha256": "a15916d1bb8b9d5ebade1243d752386c7b900784cd387b69b84ab6e49e797e7d",
+      "fromSha256": "e5b1430c751727c8ab0332adfd8960c48342936146de258aa9b7736630cdbb62",
+      "codec": "UASTC+zstd",
+      "tool": "KTX-Software 4.4.2"
+     }
     },
     "2k/arm": {
      "path": "assets/pbr/2k/sand_arm.jpg",
      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/coast_sand_01/coast_sand_01_arm_2k.jpg",
      "bytes": 2698547,
-     "sha256": "0e1cc154bc6163f1f7f48aa4839876f6cae84b5b53f9ac3c2bf4c54057373e00"
+     "sha256": "0e1cc154bc6163f1f7f48aa4839876f6cae84b5b53f9ac3c2bf4c54057373e00",
+     "ktx2": {
+      "path": "assets/pbr/2k/sand_arm.ktx2",
+      "bytes": 2929215,
+      "sha256": "1b1243fb580d0eaf5a6a8bff8c8dba83e94e5e2fdb959d0165156adeeb9f82bb",
+      "fromSha256": "0e1cc154bc6163f1f7f48aa4839876f6cae84b5b53f9ac3c2bf4c54057373e00",
+      "codec": "UASTC+zstd",
+      "tool": "KTX-Software 4.4.2"
+     }
     }
    }
   },
@@ -837,37 +1605,85 @@
      "path": "assets/pbr/1k/farmland_diff.jpg",
      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/farm_soil/farm_soil_diff_1k.jpg",
      "bytes": 735837,
-     "sha256": "bfa2850109d1018ecb25342d9f17a5a81e826f7c67edfcaa7c878b60e62cc010"
+     "sha256": "bfa2850109d1018ecb25342d9f17a5a81e826f7c67edfcaa7c878b60e62cc010",
+     "ktx2": {
+      "path": "assets/pbr/1k/farmland_diff.ktx2",
+      "bytes": 1035662,
+      "sha256": "abb2e3727c7136e8999eb76554c05223a0b9ede2d3836cd5eeb4ed7ebedbd19f",
+      "fromSha256": "bfa2850109d1018ecb25342d9f17a5a81e826f7c67edfcaa7c878b60e62cc010",
+      "codec": "UASTC+zstd",
+      "tool": "KTX-Software 4.4.2"
+     }
     },
     "1k/nor": {
      "path": "assets/pbr/1k/farmland_nor.jpg",
      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/farm_soil/farm_soil_nor_gl_1k.jpg",
      "bytes": 1541114,
-     "sha256": "d67b68bf19c1176af28b19cbc55e13365ef4653faa7a00650fe9ffed5e03b35a"
+     "sha256": "d67b68bf19c1176af28b19cbc55e13365ef4653faa7a00650fe9ffed5e03b35a",
+     "ktx2": {
+      "path": "assets/pbr/1k/farmland_nor.ktx2",
+      "bytes": 1304155,
+      "sha256": "e38c47b1120d95dfa35ebcecbab43a52c88ed6cf1ef6847053ab0b3bf950631d",
+      "fromSha256": "d67b68bf19c1176af28b19cbc55e13365ef4653faa7a00650fe9ffed5e03b35a",
+      "codec": "UASTC+zstd",
+      "tool": "KTX-Software 4.4.2"
+     }
     },
     "1k/arm": {
      "path": "assets/pbr/1k/farmland_arm.jpg",
      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/farm_soil/farm_soil_arm_1k.jpg",
      "bytes": 1008744,
-     "sha256": "77612d6d3ebd9229843d1e277c87a5f63583d5cbfa9e92a79f39730b8ac468a5"
+     "sha256": "77612d6d3ebd9229843d1e277c87a5f63583d5cbfa9e92a79f39730b8ac468a5",
+     "ktx2": {
+      "path": "assets/pbr/1k/farmland_arm.ktx2",
+      "bytes": 1024046,
+      "sha256": "69d2a8873ee264d221fc0a6e7e082250d9c690cd485c13dd65d83897e16eb422",
+      "fromSha256": "77612d6d3ebd9229843d1e277c87a5f63583d5cbfa9e92a79f39730b8ac468a5",
+      "codec": "UASTC+zstd",
+      "tool": "KTX-Software 4.4.2"
+     }
     },
     "2k/diff": {
      "path": "assets/pbr/2k/farmland_diff.jpg",
      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/farm_soil/farm_soil_diff_2k.jpg",
      "bytes": 2841569,
-     "sha256": "c86b4e3e86218fb06efb69691a7fe25a61dab82fb0967542b33fbd5cacc5ddc0"
+     "sha256": "c86b4e3e86218fb06efb69691a7fe25a61dab82fb0967542b33fbd5cacc5ddc0",
+     "ktx2": {
+      "path": "assets/pbr/2k/farmland_diff.ktx2",
+      "bytes": 3878729,
+      "sha256": "c399de682a5c46f57d0a08664ad0dacaf0f97ed7dcc6d812910fee17cc436f3a",
+      "fromSha256": "c86b4e3e86218fb06efb69691a7fe25a61dab82fb0967542b33fbd5cacc5ddc0",
+      "codec": "UASTC+zstd",
+      "tool": "KTX-Software 4.4.2"
+     }
     },
     "2k/nor": {
      "path": "assets/pbr/2k/farmland_nor.jpg",
      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/farm_soil/farm_soil_nor_gl_2k.jpg",
      "bytes": 5895886,
-     "sha256": "cfbf20c26de00d3e09a1546803b4f0a71a4d78938e4f1e1eeb37c049249e1240"
+     "sha256": "cfbf20c26de00d3e09a1546803b4f0a71a4d78938e4f1e1eeb37c049249e1240",
+     "ktx2": {
+      "path": "assets/pbr/2k/farmland_nor.ktx2",
+      "bytes": 5166204,
+      "sha256": "7136ffe315f30c9979dbfe181a424ed1d117458406c2b8184956b56e03c39b9d",
+      "fromSha256": "cfbf20c26de00d3e09a1546803b4f0a71a4d78938e4f1e1eeb37c049249e1240",
+      "codec": "UASTC+zstd",
+      "tool": "KTX-Software 4.4.2"
+     }
     },
     "2k/arm": {
      "path": "assets/pbr/2k/farmland_arm.jpg",
      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/farm_soil/farm_soil_arm_2k.jpg",
      "bytes": 3820624,
-     "sha256": "5e721aa1dfd392df9142fa6910e8ca00469b203d4116a433ba9b747a6a1dc0ad"
+     "sha256": "5e721aa1dfd392df9142fa6910e8ca00469b203d4116a433ba9b747a6a1dc0ad",
+     "ktx2": {
+      "path": "assets/pbr/2k/farmland_arm.ktx2",
+      "bytes": 3754931,
+      "sha256": "4250604e48d11b94e881aefea017794e4d0e1e152bd68dabebd2018216fc1c21",
+      "fromSha256": "5e721aa1dfd392df9142fa6910e8ca00469b203d4116a433ba9b747a6a1dc0ad",
+      "codec": "UASTC+zstd",
+      "tool": "KTX-Software 4.4.2"
+     }
     }
    }
   },
@@ -889,37 +1705,85 @@
      "path": "assets/pbr/1k/rust_diff.jpg",
      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rust_coarse_01/rust_coarse_01_diff_1k.jpg",
      "bytes": 845196,
-     "sha256": "369f69eb86a7dcc4e5b6e30b1f3a4da5ce6ba50cf417de937efb4f09101f88d4"
+     "sha256": "369f69eb86a7dcc4e5b6e30b1f3a4da5ce6ba50cf417de937efb4f09101f88d4",
+     "ktx2": {
+      "path": "assets/pbr/1k/rust_diff.ktx2",
+      "bytes": 1180775,
+      "sha256": "17b12a06cc426e559da8c8b4f0ff9915078dca7a2cb726ca33857fda20e7d778",
+      "fromSha256": "369f69eb86a7dcc4e5b6e30b1f3a4da5ce6ba50cf417de937efb4f09101f88d4",
+      "codec": "UASTC+zstd",
+      "tool": "KTX-Software 4.4.2"
+     }
     },
     "1k/nor": {
      "path": "assets/pbr/1k/rust_nor.jpg",
      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rust_coarse_01/rust_coarse_01_nor_gl_1k.jpg",
      "bytes": 763053,
-     "sha256": "08ae69576b453b0970f5982d359897f09aae41c7cb18c19c02de37324160625c"
+     "sha256": "08ae69576b453b0970f5982d359897f09aae41c7cb18c19c02de37324160625c",
+     "ktx2": {
+      "path": "assets/pbr/1k/rust_nor.ktx2",
+      "bytes": 897559,
+      "sha256": "06e4c4ac90fb134f8ebddaab8f160ff3a41c67aef514b9af4cf8c77a94a16bdb",
+      "fromSha256": "08ae69576b453b0970f5982d359897f09aae41c7cb18c19c02de37324160625c",
+      "codec": "UASTC+zstd",
+      "tool": "KTX-Software 4.4.2"
+     }
     },
     "1k/arm": {
      "path": "assets/pbr/1k/rust_arm.jpg",
      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rust_coarse_01/rust_coarse_01_arm_1k.jpg",
      "bytes": 833378,
-     "sha256": "a1843634545090d8b89052f0369a7d015d18758ff3e133d1b52487b4c5344dab"
+     "sha256": "a1843634545090d8b89052f0369a7d015d18758ff3e133d1b52487b4c5344dab",
+     "ktx2": {
+      "path": "assets/pbr/1k/rust_arm.ktx2",
+      "bytes": 1068341,
+      "sha256": "cd8d663f4e815a69b5627af15a703c59711da1351f180615036e6f711984d4a8",
+      "fromSha256": "a1843634545090d8b89052f0369a7d015d18758ff3e133d1b52487b4c5344dab",
+      "codec": "UASTC+zstd",
+      "tool": "KTX-Software 4.4.2"
+     }
     },
     "2k/diff": {
      "path": "assets/pbr/2k/rust_diff.jpg",
      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rust_coarse_01/rust_coarse_01_diff_2k.jpg",
      "bytes": 3519719,
-     "sha256": "5b8801674fa53ff1b6f7853300f50aa7a1b31e69278554803bd957fe9fa7e392"
+     "sha256": "5b8801674fa53ff1b6f7853300f50aa7a1b31e69278554803bd957fe9fa7e392",
+     "ktx2": {
+      "path": "assets/pbr/2k/rust_diff.ktx2",
+      "bytes": 4732843,
+      "sha256": "529d98f58ca4cb4c38f5fa284a8e114b831aa763aaa2147775096d0cad441ae0",
+      "fromSha256": "5b8801674fa53ff1b6f7853300f50aa7a1b31e69278554803bd957fe9fa7e392",
+      "codec": "UASTC+zstd",
+      "tool": "KTX-Software 4.4.2"
+     }
     },
     "2k/nor": {
      "path": "assets/pbr/2k/rust_nor.jpg",
      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rust_coarse_01/rust_coarse_01_nor_gl_2k.jpg",
      "bytes": 3685688,
-     "sha256": "495d3c87da059827ffaf49dae59f967cb3e0b187f4426ab0a47088c3fa83e50b"
+     "sha256": "495d3c87da059827ffaf49dae59f967cb3e0b187f4426ab0a47088c3fa83e50b",
+     "ktx2": {
+      "path": "assets/pbr/2k/rust_nor.ktx2",
+      "bytes": 4286966,
+      "sha256": "945aab01ca289abb08aa82b1705ab2b241a9dd4adce9bdf14acb04a7acb24b73",
+      "fromSha256": "495d3c87da059827ffaf49dae59f967cb3e0b187f4426ab0a47088c3fa83e50b",
+      "codec": "UASTC+zstd",
+      "tool": "KTX-Software 4.4.2"
+     }
     },
     "2k/arm": {
      "path": "assets/pbr/2k/rust_arm.jpg",
      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rust_coarse_01/rust_coarse_01_arm_2k.jpg",
      "bytes": 3527204,
-     "sha256": "22f10597662e8d5268f79960d23c4a03790a2083f9f05d0680c3535152b26843"
+     "sha256": "22f10597662e8d5268f79960d23c4a03790a2083f9f05d0680c3535152b26843",
+     "ktx2": {
+      "path": "assets/pbr/2k/rust_arm.ktx2",
+      "bytes": 4354297,
+      "sha256": "448701a82ec3e3159a0c753f995bcf08d6afea1285c52b5fcbc6c1e3b79683e1",
+      "fromSha256": "22f10597662e8d5268f79960d23c4a03790a2083f9f05d0680c3535152b26843",
+      "codec": "UASTC+zstd",
+      "tool": "KTX-Software 4.4.2"
+     }
     }
    }
   },
@@ -940,37 +1804,85 @@
      "path": "assets/pbr/1k/cobble_diff.jpg",
      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/cobblestone_floor_01/cobblestone_floor_01_diff_1k.jpg",
      "bytes": 459525,
-     "sha256": "7630d6a59501cab4d2295b2be47bad892b8dae49895b4bee6bc26fd45c423e05"
+     "sha256": "7630d6a59501cab4d2295b2be47bad892b8dae49895b4bee6bc26fd45c423e05",
+     "ktx2": {
+      "path": "assets/pbr/1k/cobble_diff.ktx2",
+      "bytes": 1094332,
+      "sha256": "f9f83164a0887e5f401ae38a2ded27e57886c4a2c443b44757be1b6e74635901",
+      "fromSha256": "7630d6a59501cab4d2295b2be47bad892b8dae49895b4bee6bc26fd45c423e05",
+      "codec": "UASTC+zstd",
+      "tool": "KTX-Software 4.4.2"
+     }
     },
     "1k/nor": {
      "path": "assets/pbr/1k/cobble_nor.jpg",
      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/cobblestone_floor_01/cobblestone_floor_01_nor_gl_1k.jpg",
      "bytes": 785399,
-     "sha256": "e8a07bd38fdaeb92a419bc4829631847df7c03fd657dd32b44f19e2550a4fb35"
+     "sha256": "e8a07bd38fdaeb92a419bc4829631847df7c03fd657dd32b44f19e2550a4fb35",
+     "ktx2": {
+      "path": "assets/pbr/1k/cobble_nor.ktx2",
+      "bytes": 1152054,
+      "sha256": "11491221b8b8235167afd20710aeb141e33dc1f7d2b236b4eeae4d684b2606cc",
+      "fromSha256": "e8a07bd38fdaeb92a419bc4829631847df7c03fd657dd32b44f19e2550a4fb35",
+      "codec": "UASTC+zstd",
+      "tool": "KTX-Software 4.4.2"
+     }
     },
     "1k/arm": {
      "path": "assets/pbr/1k/cobble_arm.jpg",
      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/cobblestone_floor_01/cobblestone_floor_01_arm_1k.jpg",
      "bytes": 169480,
-     "sha256": "bc90fd0bd5cc268501874bcf287314c869512e820085d82be9e994d4788be53d"
+     "sha256": "bc90fd0bd5cc268501874bcf287314c869512e820085d82be9e994d4788be53d",
+     "ktx2": {
+      "path": "assets/pbr/1k/cobble_arm.ktx2",
+      "bytes": 888602,
+      "sha256": "77ff01a8ee8ea54f9b67cdca0b676684f7334c5a8e6ced1420a4d641cf316645",
+      "fromSha256": "bc90fd0bd5cc268501874bcf287314c869512e820085d82be9e994d4788be53d",
+      "codec": "UASTC+zstd",
+      "tool": "KTX-Software 4.4.2"
+     }
     },
     "2k/diff": {
      "path": "assets/pbr/2k/cobble_diff.jpg",
      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/cobblestone_floor_01/cobblestone_floor_01_diff_2k.jpg",
      "bytes": 1911840,
-     "sha256": "c0e10581fa805b3fb316c26082e534e8aa6f8f5dd74c28a6b838659f37194d1a"
+     "sha256": "c0e10581fa805b3fb316c26082e534e8aa6f8f5dd74c28a6b838659f37194d1a",
+     "ktx2": {
+      "path": "assets/pbr/2k/cobble_diff.ktx2",
+      "bytes": 4389634,
+      "sha256": "d8e8c7b24ebe28e17d0d21afb21857fdf357c98eba6ebf7218b0d81a95d8b1cb",
+      "fromSha256": "c0e10581fa805b3fb316c26082e534e8aa6f8f5dd74c28a6b838659f37194d1a",
+      "codec": "UASTC+zstd",
+      "tool": "KTX-Software 4.4.2"
+     }
     },
     "2k/nor": {
      "path": "assets/pbr/2k/cobble_nor.jpg",
      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/cobblestone_floor_01/cobblestone_floor_01_nor_gl_2k.jpg",
      "bytes": 3169257,
-     "sha256": "2a40f79ce71d39834aace659313e691230744985ec677ee367d35d0bafb200bf"
+     "sha256": "2a40f79ce71d39834aace659313e691230744985ec677ee367d35d0bafb200bf",
+     "ktx2": {
+      "path": "assets/pbr/2k/cobble_nor.ktx2",
+      "bytes": 4695223,
+      "sha256": "b2e8cb2c93a9aabf7a8324177cbbee647801f33575f84a3a42f1e820502d508d",
+      "fromSha256": "2a40f79ce71d39834aace659313e691230744985ec677ee367d35d0bafb200bf",
+      "codec": "UASTC+zstd",
+      "tool": "KTX-Software 4.4.2"
+     }
     },
     "2k/arm": {
      "path": "assets/pbr/2k/cobble_arm.jpg",
      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/cobblestone_floor_01/cobblestone_floor_01_arm_2k.jpg",
      "bytes": 714005,
-     "sha256": "a8e2aa807967f6c51f03e95c13eeed5e1c6b63cbf5b56a0372ac6fff756bd228"
+     "sha256": "a8e2aa807967f6c51f03e95c13eeed5e1c6b63cbf5b56a0372ac6fff756bd228",
+     "ktx2": {
+      "path": "assets/pbr/2k/cobble_arm.ktx2",
+      "bytes": 3627452,
+      "sha256": "d64ed2cf2987b2532de08293354e0210b66e66c5453195fe750e1593e1265e0c",
+      "fromSha256": "a8e2aa807967f6c51f03e95c13eeed5e1c6b63cbf5b56a0372ac6fff756bd228",
+      "codec": "UASTC+zstd",
+      "tool": "KTX-Software 4.4.2"
+     }
     }
    }
   },
@@ -992,37 +1904,481 @@
      "path": "assets/pbr/1k/platform_diff.jpg",
      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/brushed_concrete/brushed_concrete_diff_1k.jpg",
      "bytes": 847278,
-     "sha256": "4054ed6eb65cd063356ffb4a88706b7d7b78c5435051c48bf0ee64290f04bc8c"
+     "sha256": "4054ed6eb65cd063356ffb4a88706b7d7b78c5435051c48bf0ee64290f04bc8c",
+     "ktx2": {
+      "path": "assets/pbr/1k/platform_diff.ktx2",
+      "bytes": 1105381,
+      "sha256": "a9c432010e1c50c1468c6d9bd69b02b0a048b2ca3fe09983a2d120618dc8092d",
+      "fromSha256": "4054ed6eb65cd063356ffb4a88706b7d7b78c5435051c48bf0ee64290f04bc8c",
+      "codec": "UASTC+zstd",
+      "tool": "KTX-Software 4.4.2"
+     }
     },
     "1k/nor": {
      "path": "assets/pbr/1k/platform_nor.jpg",
      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/brushed_concrete/brushed_concrete_nor_gl_1k.jpg",
      "bytes": 849228,
-     "sha256": "f4953a881f34627cefcc22f780d392314635e31bb41f75cf3888a5af55c21820"
+     "sha256": "f4953a881f34627cefcc22f780d392314635e31bb41f75cf3888a5af55c21820",
+     "ktx2": {
+      "path": "assets/pbr/1k/platform_nor.ktx2",
+      "bytes": 1035789,
+      "sha256": "e81fd50a6b66326758924dfd4029b61a3caa14cbf2923e013a8f21ff17fa540d",
+      "fromSha256": "f4953a881f34627cefcc22f780d392314635e31bb41f75cf3888a5af55c21820",
+      "codec": "UASTC+zstd",
+      "tool": "KTX-Software 4.4.2"
+     }
     },
     "1k/arm": {
      "path": "assets/pbr/1k/platform_arm.jpg",
      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/brushed_concrete/brushed_concrete_arm_1k.jpg",
      "bytes": 783702,
-     "sha256": "374e4408acfb0bb4512f904f6fd3ae1006195ed12f2e258625b5b8b3a91f6528"
+     "sha256": "374e4408acfb0bb4512f904f6fd3ae1006195ed12f2e258625b5b8b3a91f6528",
+     "ktx2": {
+      "path": "assets/pbr/1k/platform_arm.ktx2",
+      "bytes": 1005641,
+      "sha256": "30db744ac2c07bb5ddc8484f9c4daa654a5731a3204bf3e96f383d637a4607e2",
+      "fromSha256": "374e4408acfb0bb4512f904f6fd3ae1006195ed12f2e258625b5b8b3a91f6528",
+      "codec": "UASTC+zstd",
+      "tool": "KTX-Software 4.4.2"
+     }
     },
     "2k/diff": {
      "path": "assets/pbr/2k/platform_diff.jpg",
      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/brushed_concrete/brushed_concrete_diff_2k.jpg",
      "bytes": 3590812,
-     "sha256": "5af96604b20e29862b449d86981b196b18ba5cbcb8659c451dd8976411a36130"
+     "sha256": "5af96604b20e29862b449d86981b196b18ba5cbcb8659c451dd8976411a36130",
+     "ktx2": {
+      "path": "assets/pbr/2k/platform_diff.ktx2",
+      "bytes": 4406755,
+      "sha256": "90359029aead0c8c074707853f09791437fce4aaf2a1e3cef9767d44b7fb3c19",
+      "fromSha256": "5af96604b20e29862b449d86981b196b18ba5cbcb8659c451dd8976411a36130",
+      "codec": "UASTC+zstd",
+      "tool": "KTX-Software 4.4.2"
+     }
     },
     "2k/nor": {
      "path": "assets/pbr/2k/platform_nor.jpg",
      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/brushed_concrete/brushed_concrete_nor_gl_2k.jpg",
      "bytes": 3524683,
-     "sha256": "3d1f1c7a5f20a5f7a15f3bc5c5f58c0fdcaf49e71e65a5f17e086b551895c00c"
+     "sha256": "3d1f1c7a5f20a5f7a15f3bc5c5f58c0fdcaf49e71e65a5f17e086b551895c00c",
+     "ktx2": {
+      "path": "assets/pbr/2k/platform_nor.ktx2",
+      "bytes": 4234486,
+      "sha256": "7c0f1864624613eedfa70ef4882290d5f1f8342c607aa8af6526cf77d743349f",
+      "fromSha256": "3d1f1c7a5f20a5f7a15f3bc5c5f58c0fdcaf49e71e65a5f17e086b551895c00c",
+      "codec": "UASTC+zstd",
+      "tool": "KTX-Software 4.4.2"
+     }
     },
     "2k/arm": {
      "path": "assets/pbr/2k/platform_arm.jpg",
      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/brushed_concrete/brushed_concrete_arm_2k.jpg",
      "bytes": 3636383,
-     "sha256": "87e7ee823a78d6d85dc98cd5d1b5a7d4e694429ef4a01f3947b7e4b8a8d284b2"
+     "sha256": "87e7ee823a78d6d85dc98cd5d1b5a7d4e694429ef4a01f3947b7e4b8a8d284b2",
+     "ktx2": {
+      "path": "assets/pbr/2k/platform_arm.ktx2",
+      "bytes": 4368764,
+      "sha256": "9d0b0f87f04422de7945a380a7cf2477e52ecb31cbd0fd0efcd1cb984c061a2a",
+      "fromSha256": "87e7ee823a78d6d85dc98cd5d1b5a7d4e694429ef4a01f3947b7e4b8a8d284b2",
+      "codec": "UASTC+zstd",
+      "tool": "KTX-Software 4.4.2"
+     }
+    }
+   }
+  },
+  "tactile": {
+   "asset": "anti_skid_tiles",
+   "title": "Anti Skid Tiles",
+   "authors": [
+    "Amal Kumar"
+   ],
+   "source": "https://polyhaven.com/a/anti_skid_tiles",
+   "license": "CC0 1.0",
+   "dimensionsMM": [
+    1800.0000715255737,
+    1800.0000715255737
+   ],
+   "files": {
+    "1k/diff": {
+     "path": "assets/pbr/1k/tactile_diff.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/anti_skid_tiles/anti_skid_tiles_diff_1k.jpg",
+     "bytes": 575833,
+     "sha256": "c46ec19caf6c82d70b96603de7ff5ad7c244cf6df3bc178f320ed493e61ee752",
+     "ktx2": {
+      "path": "assets/pbr/1k/tactile_diff.ktx2",
+      "bytes": 665361,
+      "sha256": "18fdc3731fc2f445035ee2dd97278e1d9178e455acca7869ce661795355d4aa0",
+      "fromSha256": "c46ec19caf6c82d70b96603de7ff5ad7c244cf6df3bc178f320ed493e61ee752",
+      "codec": "UASTC+zstd",
+      "tool": "KTX-Software 4.4.2"
+     }
+    },
+    "1k/nor": {
+     "path": "assets/pbr/1k/tactile_nor.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/anti_skid_tiles/anti_skid_tiles_nor_gl_1k.jpg",
+     "bytes": 652260,
+     "sha256": "e8f6c249e532cea8e68dd7838f8575252057a64a127baad7b915a318e2c98b7d",
+     "ktx2": {
+      "path": "assets/pbr/1k/tactile_nor.ktx2",
+      "bytes": 537387,
+      "sha256": "6f7ada42dd7de778e180f462b9b52f493e349bb304eea228a5ea1f0c14e5f580",
+      "fromSha256": "e8f6c249e532cea8e68dd7838f8575252057a64a127baad7b915a318e2c98b7d",
+      "codec": "UASTC+zstd",
+      "tool": "KTX-Software 4.4.2"
+     }
+    },
+    "1k/arm": {
+     "path": "assets/pbr/1k/tactile_arm.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/anti_skid_tiles/anti_skid_tiles_arm_1k.jpg",
+     "bytes": 775618,
+     "sha256": "7bc72c3733ea4aecd57e78fb4befcfd9c1ee1fc9b490fc9bc852c9731faf0f11",
+     "ktx2": {
+      "path": "assets/pbr/1k/tactile_arm.ktx2",
+      "bytes": 726730,
+      "sha256": "e2f65c518d6e58b0b4fa73c22d2b122275637ab8d0664b548062e53cda8f9a97",
+      "fromSha256": "7bc72c3733ea4aecd57e78fb4befcfd9c1ee1fc9b490fc9bc852c9731faf0f11",
+      "codec": "UASTC+zstd",
+      "tool": "KTX-Software 4.4.2"
+     }
+    },
+    "2k/diff": {
+     "path": "assets/pbr/2k/tactile_diff.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/anti_skid_tiles/anti_skid_tiles_diff_2k.jpg",
+     "bytes": 2540461,
+     "sha256": "943ebd59ed15115640db045203d2e618cc8764615cf60fe211f196f4d3a8f0a6",
+     "ktx2": {
+      "path": "assets/pbr/2k/tactile_diff.ktx2",
+      "bytes": 3050349,
+      "sha256": "50bdc7e60e64176f7d15760811d2aaf9ba60187d70c1c7bee1635293523955da",
+      "fromSha256": "943ebd59ed15115640db045203d2e618cc8764615cf60fe211f196f4d3a8f0a6",
+      "codec": "UASTC+zstd",
+      "tool": "KTX-Software 4.4.2"
+     }
+    },
+    "2k/nor": {
+     "path": "assets/pbr/2k/tactile_nor.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/anti_skid_tiles/anti_skid_tiles_nor_gl_2k.jpg",
+     "bytes": 2511144,
+     "sha256": "b721935f53249bf84c9b6d1bade82d9ca4a79abfb53b97e4d80a1156ed86f5f2",
+     "ktx2": {
+      "path": "assets/pbr/2k/tactile_nor.ktx2",
+      "bytes": 2228894,
+      "sha256": "5bcb890ed3741bc29397c5e9de693fff0d727dca8e8ee81a51e28cf163162304",
+      "fromSha256": "b721935f53249bf84c9b6d1bade82d9ca4a79abfb53b97e4d80a1156ed86f5f2",
+      "codec": "UASTC+zstd",
+      "tool": "KTX-Software 4.4.2"
+     }
+    },
+    "2k/arm": {
+     "path": "assets/pbr/2k/tactile_arm.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/anti_skid_tiles/anti_skid_tiles_arm_2k.jpg",
+     "bytes": 3173385,
+     "sha256": "9a3cffa6a4207759b233b04643b9bf09feffb20e87f185065e57eb503e32c852",
+     "ktx2": {
+      "path": "assets/pbr/2k/tactile_arm.ktx2",
+      "bytes": 3083819,
+      "sha256": "7f9a2d42810db7250bd6919915ee34f1318cb6df10618dfa0650d65d63d49636",
+      "fromSha256": "9a3cffa6a4207759b233b04643b9bf09feffb20e87f185065e57eb503e32c852",
+      "codec": "UASTC+zstd",
+      "tool": "KTX-Software 4.4.2"
+     }
+    }
+   }
+  },
+  "steel": {
+   "asset": "metal_plate_02",
+   "title": "Metal Plate 02",
+   "authors": [
+    "Rob Tuytel"
+   ],
+   "source": "https://polyhaven.com/a/metal_plate_02",
+   "license": "CC0 1.0",
+   "dimensionsMM": [
+    2000,
+    2000
+   ],
+   "files": {
+    "1k/diff": {
+     "path": "assets/pbr/1k/steel_diff.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/metal_plate_02/metal_plate_02_diff_1k.jpg",
+     "bytes": 625917,
+     "sha256": "6e80877d0e9d5973d96298c6091df7ace906b0a6760afc4f3592e4855f3f1d4c",
+     "ktx2": {
+      "path": "assets/pbr/1k/steel_diff.ktx2",
+      "bytes": 944440,
+      "sha256": "531f5c200f9f26c8ddfabcda86279dbee50e16b5791ae529f13558f01d1de056",
+      "fromSha256": "6e80877d0e9d5973d96298c6091df7ace906b0a6760afc4f3592e4855f3f1d4c",
+      "codec": "UASTC+zstd",
+      "tool": "KTX-Software 4.4.2"
+     }
+    },
+    "1k/nor": {
+     "path": "assets/pbr/1k/steel_nor.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/metal_plate_02/metal_plate_02_nor_gl_1k.jpg",
+     "bytes": 183264,
+     "sha256": "58736fbb8aa4fc6690cf8152b174db65caf22a766375b625fb0087e1bc955bc7",
+     "ktx2": {
+      "path": "assets/pbr/1k/steel_nor.ktx2",
+      "bytes": 356920,
+      "sha256": "55920b57a74aa77a664bd7b2bf07884655461ef086985431ad77ff950da23924",
+      "fromSha256": "58736fbb8aa4fc6690cf8152b174db65caf22a766375b625fb0087e1bc955bc7",
+      "codec": "UASTC+zstd",
+      "tool": "KTX-Software 4.4.2"
+     }
+    },
+    "1k/arm": {
+     "path": "assets/pbr/1k/steel_arm.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/metal_plate_02/metal_plate_02_arm_1k.jpg",
+     "bytes": 1075839,
+     "sha256": "e099a8385d53f4a515b7e0ce94f85d88657fcac49c23979474f5394b22dd550b",
+     "ktx2": {
+      "path": "assets/pbr/1k/steel_arm.ktx2",
+      "bytes": 1215862,
+      "sha256": "cd741399512535b9d1bb6bbe1cf1ce034fe20907814014dc4e1c2ceea7d567c7",
+      "fromSha256": "e099a8385d53f4a515b7e0ce94f85d88657fcac49c23979474f5394b22dd550b",
+      "codec": "UASTC+zstd",
+      "tool": "KTX-Software 4.4.2"
+     }
+    },
+    "2k/diff": {
+     "path": "assets/pbr/2k/steel_diff.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/metal_plate_02/metal_plate_02_diff_2k.jpg",
+     "bytes": 2604239,
+     "sha256": "2bf77bbcf18c862bf1e1501d1953ce9d511e80df6305b46e2f38b788bd37b581",
+     "ktx2": {
+      "path": "assets/pbr/2k/steel_diff.ktx2",
+      "bytes": 3743048,
+      "sha256": "87254c713c789ad41f3744e3802a34b9f35fffa268fa2128ceedaea106d2581b",
+      "fromSha256": "2bf77bbcf18c862bf1e1501d1953ce9d511e80df6305b46e2f38b788bd37b581",
+      "codec": "UASTC+zstd",
+      "tool": "KTX-Software 4.4.2"
+     }
+    },
+    "2k/nor": {
+     "path": "assets/pbr/2k/steel_nor.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/metal_plate_02/metal_plate_02_nor_gl_2k.jpg",
+     "bytes": 565185,
+     "sha256": "1da6ddb0f455d53636754b3b629942e6aec2f77fafaf6a53cee102ec107854c1",
+     "ktx2": {
+      "path": "assets/pbr/2k/steel_nor.ktx2",
+      "bytes": 1104000,
+      "sha256": "c9173bdb39bad9ad2f4f44ba7ca088f52fe45f84df8655dadf52b2fd804b59fe",
+      "fromSha256": "1da6ddb0f455d53636754b3b629942e6aec2f77fafaf6a53cee102ec107854c1",
+      "codec": "UASTC+zstd",
+      "tool": "KTX-Software 4.4.2"
+     }
+    },
+    "2k/arm": {
+     "path": "assets/pbr/2k/steel_arm.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/metal_plate_02/metal_plate_02_arm_2k.jpg",
+     "bytes": 4445975,
+     "sha256": "7224eb8f7563ba0822fc882dff8d287049929a5cb17299f08004b1a3c3fe9e55",
+     "ktx2": {
+      "path": "assets/pbr/2k/steel_arm.ktx2",
+      "bytes": 4840573,
+      "sha256": "097727d70b283845a53131929ef934e5426715e226f0fdc085c8bf5e13c0f6d3",
+      "fromSha256": "7224eb8f7563ba0822fc882dff8d287049929a5cb17299f08004b1a3c3fe9e55",
+      "codec": "UASTC+zstd",
+      "tool": "KTX-Software 4.4.2"
+     }
+    }
+   }
+  },
+  "galv": {
+   "asset": "metal_plate",
+   "title": "Metal Plate",
+   "authors": [
+    "Rob Tuytel"
+   ],
+   "source": "https://polyhaven.com/a/metal_plate",
+   "license": "CC0 1.0",
+   "dimensionsMM": [
+    500,
+    500
+   ],
+   "files": {
+    "1k/diff": {
+     "path": "assets/pbr/1k/galv_diff.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/metal_plate/metal_plate_diff_1k.jpg",
+     "bytes": 692234,
+     "sha256": "c6b6739eac2c75ccc898e753d7833df24eafbdb9aa92fb6eabfb92abd1a680a5",
+     "ktx2": {
+      "path": "assets/pbr/1k/galv_diff.ktx2",
+      "bytes": 991719,
+      "sha256": "7e6b96e8ee3541d87f0eb987a784c53005a49743f581683841e8771e0e6a30a3",
+      "fromSha256": "c6b6739eac2c75ccc898e753d7833df24eafbdb9aa92fb6eabfb92abd1a680a5",
+      "codec": "UASTC+zstd",
+      "tool": "KTX-Software 4.4.2"
+     }
+    },
+    "1k/nor": {
+     "path": "assets/pbr/1k/galv_nor.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/metal_plate/metal_plate_nor_gl_1k.jpg",
+     "bytes": 770307,
+     "sha256": "994f851a84d52b51e97906021a1b7070ee6eac9a789fef041132268de47d8e6b",
+     "ktx2": {
+      "path": "assets/pbr/1k/galv_nor.ktx2",
+      "bytes": 899733,
+      "sha256": "c730c1f8678dcbc4bcc57e0e602510178d7cd22667a483097fed4d868768988f",
+      "fromSha256": "994f851a84d52b51e97906021a1b7070ee6eac9a789fef041132268de47d8e6b",
+      "codec": "UASTC+zstd",
+      "tool": "KTX-Software 4.4.2"
+     }
+    },
+    "1k/arm": {
+     "path": "assets/pbr/1k/galv_arm.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/metal_plate/metal_plate_arm_1k.jpg",
+     "bytes": 1004043,
+     "sha256": "fc4708b6700a2cc387654b693091dd0ac0cd1797ae803d75c894e62554fbef07",
+     "ktx2": {
+      "path": "assets/pbr/1k/galv_arm.ktx2",
+      "bytes": 1204052,
+      "sha256": "81ad92829acd6dbfa3957c89f38a0034d5854e18baa65f55b877253fe32d28a1",
+      "fromSha256": "fc4708b6700a2cc387654b693091dd0ac0cd1797ae803d75c894e62554fbef07",
+      "codec": "UASTC+zstd",
+      "tool": "KTX-Software 4.4.2"
+     }
+    },
+    "2k/diff": {
+     "path": "assets/pbr/2k/galv_diff.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/metal_plate/metal_plate_diff_2k.jpg",
+     "bytes": 2670774,
+     "sha256": "864c9a653acd1f5034c9bbe7f955b18cc9687a81bbdfa805e7a2319939676910",
+     "ktx2": {
+      "path": "assets/pbr/2k/galv_diff.ktx2",
+      "bytes": 3831052,
+      "sha256": "20691fbfb83b44b52898db78523c1baef61a8d06fb8743c09302e8c8d31ae227",
+      "fromSha256": "864c9a653acd1f5034c9bbe7f955b18cc9687a81bbdfa805e7a2319939676910",
+      "codec": "UASTC+zstd",
+      "tool": "KTX-Software 4.4.2"
+     }
+    },
+    "2k/nor": {
+     "path": "assets/pbr/2k/galv_nor.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/metal_plate/metal_plate_nor_gl_2k.jpg",
+     "bytes": 2516654,
+     "sha256": "146f8c00874a584bcc4a184643e72f160da2a7568d469198e02b26c9ff93cf43",
+     "ktx2": {
+      "path": "assets/pbr/2k/galv_nor.ktx2",
+      "bytes": 3154704,
+      "sha256": "b13f89dfea6bc2156d10355971e72b6ea19819dc2f6ba2795553070ee2fcc178",
+      "fromSha256": "146f8c00874a584bcc4a184643e72f160da2a7568d469198e02b26c9ff93cf43",
+      "codec": "UASTC+zstd",
+      "tool": "KTX-Software 4.4.2"
+     }
+    },
+    "2k/arm": {
+     "path": "assets/pbr/2k/galv_arm.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/metal_plate/metal_plate_arm_2k.jpg",
+     "bytes": 3926194,
+     "sha256": "3b944444e12815f96c6850b385ba0e8f2f805338d8ad9e750907474b494f1ebe",
+     "ktx2": {
+      "path": "assets/pbr/2k/galv_arm.ktx2",
+      "bytes": 4812701,
+      "sha256": "b85c91eec381744a27a8f309e1d2e1e677aced225f49604abcdbbd3df5b91aae",
+      "fromSha256": "3b944444e12815f96c6850b385ba0e8f2f805338d8ad9e750907474b494f1ebe",
+      "codec": "UASTC+zstd",
+      "tool": "KTX-Software 4.4.2"
+     }
+    }
+   }
+  },
+  "steelGreen": {
+   "asset": "green_metal_rust",
+   "title": "Green Metal Rust",
+   "authors": [
+    "Rob Tuytel"
+   ],
+   "source": "https://polyhaven.com/a/green_metal_rust",
+   "license": "CC0 1.0",
+   "dimensionsMM": [
+    1000,
+    1000
+   ],
+   "files": {
+    "1k/diff": {
+     "path": "assets/pbr/1k/steelGreen_diff.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/green_metal_rust/green_metal_rust_diff_1k.jpg",
+     "bytes": 212088,
+     "sha256": "4509ab0cb1cf6bf9b9f970450a41f83ebd9bff178006deae568ff34b404856fc",
+     "ktx2": {
+      "path": "assets/pbr/1k/steelGreen_diff.ktx2",
+      "bytes": 546490,
+      "sha256": "86540179bf0bbe17b9238c9c1613bcabc845085d3ae66e320326b4f2bfab22d3",
+      "fromSha256": "4509ab0cb1cf6bf9b9f970450a41f83ebd9bff178006deae568ff34b404856fc",
+      "codec": "UASTC+zstd",
+      "tool": "KTX-Software 4.4.2"
+     }
+    },
+    "1k/nor": {
+     "path": "assets/pbr/1k/steelGreen_nor.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/green_metal_rust/green_metal_rust_nor_gl_1k.jpg",
+     "bytes": 121379,
+     "sha256": "8ecb28b0ea4026b740ce492e3f606f61a76bdce1f78cb2e29287bf9a56c54a80",
+     "ktx2": {
+      "path": "assets/pbr/1k/steelGreen_nor.ktx2",
+      "bytes": 338674,
+      "sha256": "1997e3eadf0edfbe7c7910e7c758481178021d21cc5c74d1fcb1be4947d6a2d2",
+      "fromSha256": "8ecb28b0ea4026b740ce492e3f606f61a76bdce1f78cb2e29287bf9a56c54a80",
+      "codec": "UASTC+zstd",
+      "tool": "KTX-Software 4.4.2"
+     }
+    },
+    "1k/arm": {
+     "path": "assets/pbr/1k/steelGreen_arm.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/green_metal_rust/green_metal_rust_arm_1k.jpg",
+     "bytes": 108674,
+     "sha256": "c1a48da0c5bba8f490497bbedadf4cb21d5387de8b3d49988c065e4b16805434",
+     "ktx2": {
+      "path": "assets/pbr/1k/steelGreen_arm.ktx2",
+      "bytes": 551677,
+      "sha256": "e74d03ddd672bfb628c857778b285549013381725a2de4e8cbef6537703b9d3b",
+      "fromSha256": "c1a48da0c5bba8f490497bbedadf4cb21d5387de8b3d49988c065e4b16805434",
+      "codec": "UASTC+zstd",
+      "tool": "KTX-Software 4.4.2"
+     }
+    },
+    "2k/diff": {
+     "path": "assets/pbr/2k/steelGreen_diff.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/green_metal_rust/green_metal_rust_diff_2k.jpg",
+     "bytes": 787402,
+     "sha256": "727515554ffb6410be82d3625a2837fe46612cb186ec391f77c50bd52c4d7ab2",
+     "ktx2": {
+      "path": "assets/pbr/2k/steelGreen_diff.ktx2",
+      "bytes": 1979300,
+      "sha256": "72a0d069519b6b8d665780147f96c6a06c1c7e1274619822f70894bc28e500ec",
+      "fromSha256": "727515554ffb6410be82d3625a2837fe46612cb186ec391f77c50bd52c4d7ab2",
+      "codec": "UASTC+zstd",
+      "tool": "KTX-Software 4.4.2"
+     }
+    },
+    "2k/nor": {
+     "path": "assets/pbr/2k/steelGreen_nor.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/green_metal_rust/green_metal_rust_nor_gl_2k.jpg",
+     "bytes": 357436,
+     "sha256": "45ec5d256c91ccf4a87dd4c4a90f6c58b460f3862287f014bfde432055ece239",
+     "ktx2": {
+      "path": "assets/pbr/2k/steelGreen_nor.ktx2",
+      "bytes": 1074133,
+      "sha256": "e7b4d178eb2334316dc45409ae0fddb61f3f0fadc4316d2b1bbb18c5d8fe1f17",
+      "fromSha256": "45ec5d256c91ccf4a87dd4c4a90f6c58b460f3862287f014bfde432055ece239",
+      "codec": "UASTC+zstd",
+      "tool": "KTX-Software 4.4.2"
+     }
+    },
+    "2k/arm": {
+     "path": "assets/pbr/2k/steelGreen_arm.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/green_metal_rust/green_metal_rust_arm_2k.jpg",
+     "bytes": 477556,
+     "sha256": "5e6592a800b82bff8cd24fa0ceb84588c1396ee56992ab8c85fd44f607f4de46",
+     "ktx2": {
+      "path": "assets/pbr/2k/steelGreen_arm.ktx2",
+      "bytes": 2333640,
+      "sha256": "df36b46b9d27b3722b9c94fb6090bdeb68493a4419377a7928ab72cade33f53c",
+      "fromSha256": "5e6592a800b82bff8cd24fa0ceb84588c1396ee56992ab8c85fd44f607f4de46",
+      "codec": "UASTC+zstd",
+      "tool": "KTX-Software 4.4.2"
+     }
     }
    }
   }

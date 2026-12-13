@@ -3,12 +3,12 @@
 ## 9.0: doelen uit de opdracht en de echte stand
 | # | Doel | Echte stand | Reden |
 |---|---|---|---|
-| 1 | WebGPU met WebGL2-terugval | ❌ alleen WebGL2 | Three.js r160 zonder build-stap. Een WebGPU-pad vraagt een nieuwe renderer en nieuwe shaders voor alle eigen materialen; daarvoor ontbreekt een GPU om te testen. |
+| 1 | WebGPU met WebGL2-terugval | ✅ sinds de WebGPU-update (Three.js r187, automatische terugval) | Getest met SwiftShader (software), niet op echte GPU's; zie "9.0 WebGPU: eerlijke stand". |
 | 1 | PBR, schaduwen, AO, bloom, SMAA, mist, HDR-tonemapping | ✅ bestond al (GTAO, ACES) | — |
 | 1 | Automatische oogaanpassing | ✅ nieuw in 9.0 | — |
 | 1 | Wind in vegetatie | ✅ bomen (stam + bladkaarten) en gras bewegen in de vertexshader; sinds deze update volgt de sterkte het weer (mist ≈ windstil, storm sterk, met vlagen). Eerder stond hier ten onrechte ❌. | — |
 | 1 | Plassen en sneeuw op oppervlakken | ✅ bestond al (`src/weather/surfaceFx.js`: plassen op verharding vanaf ±25 % natheid, sneeuwlaag in de kou) | — |
-| 1 | Volumetrische wolken/mist, atmosferische scattering, contactschaduwen, 4K/8K-texturen | ❌ | niet gebouwd |
+| 1 | Volumetrische wolken/mist, atmosferische scattering, contactschaduwen, 4K/8K-texturen | ⚠ volumetrische wolken, fysieke lucht en hoogtemist ✅ (beide renderers); contactschaduwen en 4K/8K-texturen ❌ | zie "Grafische effecten" |
 | 2 | ≥ 25.000 km (doel 50.000) | ✅ **26.151 km** speelbare routegeometrie (som van de routelengtes, incl. ±2 km uitloop per kopstation). 50.000 km is niet gehaald. | Elke route is gegenereerd uit de OSM-spoorgraaf (Overture) en gecontroleerd op omwegen en knikken. |
 | 2 | ≥ 150 routes | ✅ **175** speelbare routes (42 uit 8.x, 28 uit 9.0 deel 1, 105 uit 9.0 deel 2). Geen dubbele routes: vervangen of gedropte routes zijn niet meegeteld. | — |
 | 2 | ≥ 3.000 stations | ✅ **3.009** unieke stations op speelbare routes (uniek op Wikidata/UIC/naam + land). Bereikbaarheid: zie TESTS.md (`stationcheck --all`). | — |
@@ -24,8 +24,8 @@
 | 10 | Live weer, geografisch, motregen/hagel/rijp | ✅ | Open-Meteo is in de testomgeving **niet bereikbaar**. Getest zijn de offline-terugval en de WMO-mapping, niet een echte API-respons. |
 | 11 | Gedocumenteerde fysica, framerate-onafhankelijk | ✅ test toegevoegd | Waarden per treintype zoals in 8.x |
 | 12 | Levend Europa (schepen, vliegtuigen, dieren) | ⚠ **binnenvaart ✅** (vrachtschepen op echte OSM-rivieren/-kanalen, alleen waar het water ≥ ±40 m breed is; getest op de Rijn bij Boppard). Vliegtuigen en dieren ❌ | Vliegtuigen: er zitten geen luchthaven- of vliegroutegegevens in het pakket, en verzonnen routes zijn niet toegestaan. Schepen keren aan het einde van een vaarbaan en varen niet onder spoorbruggen door (de corridor heeft geen wateroppervlak). |
-| 15 | Gelicentieerde audio-opnames | ❌ | Geen opnames met geschikte licentie beschikbaar; het geluid blijft synthetisch |
-| 16 | KTX2/Draco/meshopt, workers | ⚠ | Streaming, LOD, pooling bestonden al; KTX2/Draco niet toegevoegd |
+| 15 | Gelicentieerde audio-opnames | ❌ | 19 kandidaten met commercieel bruikbare licentie (CC0/PD/CC BY) zijn geselecteerd, maar konden in de ontwikkelomgeving niet worden gedownload (Wikimedia antwoordt met HTTP 429, Freesound is niet bereikbaar). Het geluid blijft synthetisch. |
+| 16 | KTX2/Draco/meshopt, workers | ⚠ KTX2 ✅ voor alle gescande PBR-texturen (transcoder in workers); Draco/meshopt ❌ | Streaming, LOD, pooling bestonden al. Procedurele canvastexturen (gevels, treinen) zijn niet gecomprimeerd. |
 | 17 | 30/60 FPS op MacBook Air M4 | ❓ **niet gemeten** | Geen M4-hardware beschikbaar. Er is geen claim. Nieuw: ingebouwde **prestatietest** (Instellingen → Prestaties) die je zelf op de MacBook kunt draaien; het JSON-rapport levert de echte cijfers. Zie PERFORMANCE.md. |
 | 17 | Safari | ❓ niet getest | Geen macOS/WebKit in de testomgeving. De code gebruikt geen Chromium-only API's, behalve `performance.memory`, dat optioneel is. |
 | 18 | Wereldpakketten | ✅ downloadbeheer en offline | "Ultra HD"-textuurpakketten en audiopakketten bestaan niet: er is geen bronmateriaal. |
@@ -34,10 +34,26 @@
 
 | 2 | Verbonden Europees net | ⚠ **15 netwerkdelen.** Het hoofdnet telt 139 routes, 17.838 km en 12 landen (AT BE CH CZ DE DK FR HU IT LU NL SE), verbonden via 241 overstapstations. Los: Polen (8 routes; de grensbrug Frankfurt (Oder)–Słubice ontbreekt in de graaf), Spanje (LAV-net), Groot-Brittannië (West Coast en East Coast apart: Euston en King's Cross zijn verschillende kopstations), Parijse kopstations (Est, Lyon, Montparnasse) en enkele Hongaarse lijnen (Keleti/Nyugati). Zie `WORLD_COVERAGE.md`. | Geen verzonnen verbindingen: waar de echte koppellijn niet als route bestaat of de graaf een gat heeft, blijft het deel los. |
 
+## 9.0 Real World Quality Expansion: eerlijke stand
+| Doel | Stand |
+|---|---|
+| PBR-materialen en KTX2 | ✅ 24 CC0-scansets als KTX2 (UASTC/zstd), terugval naar JPG; getest in WebGL2 en WebGPU (SwiftShader). Winst in videogeheugen (±4×) is berekend uit het formaat, niet op echte hardware gemeten. Op schijf zijn de KTX2-bestanden groter dan de JPG's. |
+| Assetpipeline Poly Haven / ambientCG / Freesound | ⚠ Poly Haven ✅ (`fetch_pbr.mjs`, met licentie en SHA-256 in het manifest). ambientCG: script `fetch_ambientcg.mjs` bestaat, maar de downloadserver is in de ontwikkelomgeving geblokkeerd → niet getest met echte downloads. Freesound: ❌ niet bereikbaar; bovendien vereist de API een sleutel en zijn veel geluiden CC BY-NC (niet commercieel). |
+| Gedetailleerde architectuur | ❌ niet gedaan in deze update. Gebouwen blijven OSM-contouren met procedurele gevels. Nieuwe metaal- en tegelmaterialen staan klaar, maar zijn nog niet op gebouwen toegepast. |
+| Herkenbare stations met voetgangerstunnels, winkels, reizigers | ❌ geen nieuw werk in deze update (de bestaande 9.0-stations met winkels, automaten en reizigers blijven). |
+| Treinmodellen, cabines, interieurs | ❌ niet verbeterd in deze update; alleen de voorruit (regen en wissers) is nieuw. |
+| Echte treingeluiden | ❌ zie regel 15 hierboven. |
+| Levende steden | ⚠ wegverkeer (auto's, bestelwagens, vrachtwagens, bussen) op echte OSM-wegen ✅. Trams ❌ (de wereldpakketten bevatten geen tramsporen; verzonnen tramlijnen zijn niet toegestaan). Voetgangers op straat ❌ (alleen in stations). Voertuigen zijn generieke vormen, zonder verkeerslichten of kruispuntlogica; ze rijden niet door elkaar heen op dezelfde weg, maar kunnen elkaar op kruispunten kruisen. |
+| Voorruitregen, wissers, plassen, spatten | ✅ (plassen bestonden al). |
+| Hoofdmenu en UI | ✅ nieuw hoofdmenu; de schermen in het spel zelf zijn niet herontworpen. |
+| Geheugen en streaming | ⚠ alleen KTX2; geen verdere optimalisatie van de wereldstreaming in deze update. |
+| Web/EXE/AppImage/mobiel/accounts/licenties | ⚠ architectuur voorbereid (`src/platform`, `platform/desktop`), Electron-schil getest onder Linux (xvfb). Er is **geen** EXE of AppImage gebouwd, er is geen accountserver en het licentiesysteem staat uit. |
+| Grootte 10–15 GB | De speelbare map (zonder ontwikkelcaches) is nu ongeveer 2,3 GB. Er zijn geen bestanden toegevoegd om een grootte te halen. |
+
 ## 9.0 Grafische effecten: eerlijke stand
 - "Volumetrische mist" is hoogtemist (dichtheid neemt af met de hoogte) plus de bestaande weermist; er is geen volledig volumetrische lichtverstrooiing in de mist. De wolken zijn wel volumetrisch (raymarching).
 - Lichtstralen zijn een schermruimte-effect: ze verdwijnen als de zon buiten beeld is, en bij een sterk overstraalde zon (heiige ochtend) zijn ze subtiel.
-- Neerslag wordt nog op de CPU bewogen (posities per frame), getekend als GPU-billboards; geen spatten op de grond of druppels op de voorruit.
+- Neerslag wordt nog op de CPU bewogen (posities per frame), getekend als GPU-billboards. Spatten op de grond en druppels op de voorruit bestaan sinds de Real World Quality-update.
 - Alles getest met software-rendering (SwiftShader) in headless Chromium, apart voor WebGL2 en WebGPU; geen FPS-metingen op echte hardware.
 
 ## 9.0 Rij-HUD: eerlijke stand

@@ -181,3 +181,44 @@ table.bench th:first-child, table.bench td:first-child { text-align: left; }
 @media (max-width: 760px){#dhud{--dhs:.8}#dhud .dh-right{width:min(46vw, 300px)}#dhud .dh-stops th:nth-child(4),#dhud .dh-stops td:nth-child(4){display:none}#dhud .dh-left{width:min(44vw, 210px)}}
 @media (max-width: 520px){#dhud .dh-right{display:none}#dhud .dh-left .dh-compact{display:block}#dhud .dh-left{width:min(62vw, 220px)}}
 @media (max-height: 520px){#dhud{--dhs:.7}#dhud .dh-left,#dhud .dh-right{top:44px}#dhud .dh-warn{top:46px}}
+
+/* ===== 9.0 Real World Quality: hoofdmenu (hiërarchie: actie → speelmodi → ontdekken → zelf maken → systeem) ===== */
+#menu{background:radial-gradient(120% 90% at 80% 20%,#1b2c3f 0%,#0b1118 55%,#06090d 100%)}
+#menu::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(6,9,13,.92) 0%,rgba(6,9,13,.55) 34%,rgba(6,9,13,0) 60%)}
+.menuPanel{z-index:1;left:clamp(16px,4vw,64px);width:min(480px,calc(100vw - 32px));max-height:calc(100vh - 32px);overflow:auto;overscroll-behavior:contain;
+  gap:10px;padding:24px 24px 18px;border-radius:20px;background:linear-gradient(180deg,rgba(16,22,31,.92),rgba(10,14,20,.94));border:1px solid rgba(120,150,190,.18);
+  box-shadow:0 30px 80px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.05);backdrop-filter:blur(14px);scrollbar-width:thin}
+.menuPanel .brand{gap:16px;margin:0 0 8px}
+.menuPanel .logo{width:56px;height:56px;flex:none;border-radius:16px;color:#fff;background:linear-gradient(145deg,#ff2436,#b80012);box-shadow:0 8px 22px rgba(236,0,22,.35)}
+.menuPanel .logo svg{width:40px;height:40px}
+.menuPanel h1{font-size:25px;letter-spacing:.2px;font-weight:750;line-height:1.1;margin:0}
+.menuPanel .ver{display:flex;align-items:center;gap:8px;margin:4px 0 2px;color:#ff5a66;font-weight:650;font-size:13px;letter-spacing:.6px;text-transform:uppercase}
+.menuPanel .pill{background:#ec0016;color:#fff;border-radius:999px;padding:1px 9px;font-size:12px;letter-spacing:.3px}
+.menuPanel .brand p{margin:4px 0 0;color:var(--mut);font-size:12.5px;line-height:1.35}
+.menuPanel .cta{display:grid;gap:8px}
+.menuPanel .cta .big{padding:13px 16px;font-size:16px;font-weight:650;border-radius:12px}
+.menuPanel .cta .primary{background:linear-gradient(180deg,#ff1f33,#d10014);border-color:#ff4655;color:#fff;box-shadow:0 6px 18px rgba(236,0,22,.28)}
+.menuPanel .cta .primary:hover{filter:brightness(1.07)}
+.menuPanel .sec{margin:10px 2px 0;font-size:11.5px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:#7f91a8}
+.menuPanel .modes{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.menuPanel .mode{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:10px;text-align:left;padding:10px 12px;border-radius:12px;background:#141c27;min-width:0}
+.menuPanel .mode i{grid-row:1/3;font-style:normal;font-size:22px;align-self:center}
+.menuPanel .mode b{font-weight:650;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.menuPanel .mode small{color:var(--mut);font-size:11.5px;line-height:1.25}
+.menuPanel .mode:hover,.menuPanel .tiles button:hover,.menuPanel .sysBtns button:hover{background:#1b2533;border-color:#4b6283}
+.menuPanel .tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.menuPanel .tiles.two{grid-template-columns:1fr 1fr}
+.menuPanel .tiles button{padding:10px 8px;font-size:13.5px;border-radius:11px;background:#121923;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.menuPanel .sys{margin-top:8px;padding-top:12px;border-top:1px solid rgba(120,150,190,.14);display:grid;gap:8px}
+.menuPanel .sysBtns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.menuPanel .sysBtns button{font-size:13px;padding:8px 6px;background:transparent;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.menuPanel #menuCareer{font-size:12px}
+.menuPanel button:focus-visible{outline:2px solid #ff4655;outline-offset:2px}
+@media(max-width:700px){#menu::after{background:linear-gradient(180deg,rgba(6,9,13,.55),rgba(6,9,13,.85))}
+  .menuPanel{left:50%;top:16px;transform:translateX(-50%);max-height:calc(100vh - 32px);padding:18px 16px 14px}
+  .menuPanel h1{font-size:21px}.menuPanel .tiles{grid-template-columns:1fr 1fr}.menuPanel .mode small{display:none}}
+@media(max-height:560px) and (min-width:701px){.menuPanel{top:16px;transform:none}.menuPanel .mode small{display:none}}
+.menuPanel{gap:8px;padding:20px 22px 14px}.menuPanel .brand{margin-bottom:4px}.menuPanel .cta .big{padding:11px 16px}.menuPanel .sec{margin-top:6px}
+.menuPanel .mode{padding:8px 12px}.menuPanel .tiles button{padding:8px 8px}.menuPanel .sys{margin-top:4px;padding-top:10px}
+@media(max-width:700px){.menuPanel .mode b{white-space:normal;line-height:1.15}.menuPanel .sysBtns button{white-space:normal;font-size:12px;line-height:1.2}}
+@media(max-width:440px){.menuPanel .sysBtns{grid-template-columns:1fr 1.3fr 1fr}.menuPanel .mode{grid-template-columns:1fr;text-align:center}.menuPanel .mode i{display:none}.menuPanel .sysBtns button{padding:8px 3px;font-size:11.5px}}

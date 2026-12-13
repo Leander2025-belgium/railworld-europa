@@ -168,7 +168,7 @@ export function installDriver(game) {
       if (I.mouse.clicked && ctl && ctl.type === 'button') game.driverAction(ctl.id);
       if (!I.mouse.down) game.cabDrag = null;
       const info = { phys: ph, pzb: { lamps: pzb.lamps(), waitAck: pzb.waitAck, befehlHeld: pzb.befehlHeld }, nat: nat ? nat.lamps() : null, atp: atpSys, lzb, sifa, limit: game.limitNow || 0, doors: sim.doors, t: game.t, trainId: sim.id, clock: fmtTime(game.time), ebula: ebula(), boiler: sim.boiler, target: nat ? game.atpTarget : null };
-      cab.speedFac = Math.abs(ph.v) / 40; cab.update(dt, D, info, { rain: game.weather.s.rain, snow: game.weather.s.snow });
+      cab.speedFac = Math.abs(ph.v) / 40; cab.update(dt, D, info, { rain: game.weather.s.rain, snow: game.weather.s.snow, shelter: game.tunnelF || 0, light: 1 - (game.r.nightF || 0) * 0.6 });
     }
     // cabinebeweging (dwarsversnelling, schokken)
     // 7.0: bewegingssignalen voor de camera (gedempt, framerate-onafhankelijk); de camera schaalt ze met de instellingen (Stable = 0)

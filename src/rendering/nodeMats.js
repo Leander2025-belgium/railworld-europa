@@ -195,13 +195,14 @@ function addInstanceScale(o) {
 // ---------------------------------------------------------------- neerslag (9.0): TSL-versie van PRECIP_GLSL (weather.js), zelfde uniforms
 export function precipMaterial(U) {
   const u = (k) => uniform(U[k].value).onRenderUpdate(() => U[k].value);
-  const uR = u('uR'), uA = u('uA'), uYo = u('uYo'), uCol = u('uCol'), uOp = u('uOp'), uRound = u('uRound');
+  const uR = u('uR'), uA = u('uA'), uYo = u('uYo'), uCol = u('uCol'), uOp = u('uOp'), uRound = u('uRound'), uRing = u('uRing');
   const corner = T.attribute('corner', 'vec2'), offs = T.attribute('offs', 'vec3');
   const m = new THREE.MeshBasicNodeMaterial({ transparent: true, depthWrite: false, side: THREE.DoubleSide });
   m.vertexNode = T.cameraProjectionMatrix.mul(T.cameraViewMatrix).mul(vec4(offs.add(uR.mul(corner.x)).add(uA.mul(corner.y.add(uYo))), 1));
   const c = T.varying(corner, 'vC');
   const rain = float(1).sub(smoothstep(0.15, 0.5, abs(c.x))).mul(sin(clamp(c.y, 0, 1).mul(3.14159)));
   const flake = float(1).sub(smoothstep(0.18, 0.5, length(vec2(c.x, c.y.sub(0.5)))));
-  m.colorNode = vec4(uCol, mix(rain, flake, uRound).mul(uOp)); m.alphaTest = 0.01; m.fog = false; m.toneMapped = true;
+  const rl = length(vec2(c.x, c.y.sub(0.5))), ring = float(1).sub(smoothstep(0.04, 0.12, abs(rl.sub(0.36)))).mul(step(rl, 0.5));
+  m.colorNode = vec4(uCol, mix(mix(rain, flake, uRound), ring, uRing).mul(uOp)); m.alphaTest = 0.01; m.fog = false; m.toneMapped = true;
   return m;
 }

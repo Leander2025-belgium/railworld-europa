@@ -1,7 +1,7 @@
 # Licenties en bronnen
 
 ## Externe software
-* **three.js r160** (`vendor/three/`): MIT-licentie, © 2010–2023 three.js authors. De licentietekst staat in `vendor/three/LICENSE`. Er worden alleen de kernbibliotheek en enkele addons (postprocessing, shaders, utils, math, environments en sinds 5.0 `loaders/GLTFLoader.js`, uit het npm-pakket three@0.160.0) gebruikt.
+* **three.js r187** (`vendor/three/`, sinds 9.0; daarvoor r160): MIT-licentie, © 2010–2025 three.js authors. De licentietekst staat in `vendor/three/LICENSE`. Er worden alleen de kernbibliotheek en enkele addons (postprocessing, shaders, utils, math, environments en sinds 5.0 `loaders/GLTFLoader.js`, uit het npm-pakket three@0.160.0) gebruikt.
 
 ## Assets
 * **Eigen treinmodellen (6.0)** in `assets/trains/` (ICE 3, TGV Duplex, NMBS M7; 9 GLB-bestanden): gemaakt door de eigen pipeline `tools/trainmodels/`, **zonder externe 3D-bronnen, foto's of texturen**. Uitgegeven onder **CC0 1.0**. SHA-256 per bestand in `assets/trains/manifest.json`. Er staan **geen merknamen of logo's** op de modellen. Echte typenamen (ICE, TGV, M7) worden alleen beschrijvend gebruikt.
@@ -53,3 +53,9 @@ Eigen code van de repository-eigenaar. De licentie staat nog niet vast; voeg een
 * **Gescande PBR-texturen** (`assets/pbr/1k`, `assets/pbr/2k`, optioneel `assets/pbr/4k`): van **Poly Haven** (https://polyhaven.com), alle onder **CC0 1.0** (publiek domein, geen naamsvermelding vereist). We vermelden ze toch. Per set staan de naam, auteurs, bron-URL, afmetingen en sha256 in `assets/pbr/manifest.json`. Ze zijn gedownload met `tools/assets/fetch_pbr.mjs` via de officiële API.
 * **Geluidsopnames** (`assets/audio/*.m4a`): van **Wikimedia Commons**, onder **CC0**, publiek domein, **CC BY** (3.0/4.0) of **CC BY-SA** (3.0/4.0). Per fragment staan bron, auteur, licentie en bewerking in `assets/audio/CREDITS.md` en `assets/audio/manifest.json`. De bewerkingen (knippen, mono, luidheidsnormalisatie, loop-crossfade) gebeuren met `tools/assets/audio_build.py`. CC BY-SA-fragmenten blijven onder CC BY-SA.
 * De gebouwvormen van de herbouwde stations (`src/stations/landmarks90.js`) zijn eigen parametrische reconstructies van publiek bekende hoofdkenmerken. Er worden geen plannen, foto's of logo's van derden gebruikt.
+  Sinds 9.0 (Real World Quality) worden deze texturen ook als **KTX2** (Basis Universal UASTC + Zstandard) meegeleverd, gemaakt met `tools/assets/build_ktx2.mjs`; dat is een toegestane bewerking onder CC0. De JPG's blijven als terugval aanwezig. Nieuwe sets in 9.0: `tactile` (anti_skid_tiles), `steel` (metal_plate_02), `galv` (metal_plate), `steelGreen` (green_metal_rust) – eveneens Poly Haven, CC0 1.0.
+* **KTX2-decodering in de browser** (`vendor/three/addons/libs/`): `basis/basis_transcoder.{js,wasm}` (Basis Universal, © Binomial LLC, **Apache-2.0**), `zstddec.module.js` (Don McCurdy, **MIT**), `ktx-parse.module.js` (Don McCurdy, **MIT**), meegeleverd in het npm-pakket three@0.187.0.
+* **KTX-Software** (Khronos Group, **Apache-2.0**) wordt alleen tijdens het bouwen gebruikt (`tools/assets/build_ktx2.mjs` haalt een vastgepinde versie met SHA-256-controle op) en wordt niet met de game meegeleverd.
+* **Desktop-schil** (`platform/desktop/`, voorbereiding, nog niet gebouwd of meegeleverd): Electron (**MIT**). Bij een toekomstige EXE/AppImage horen de licenties van Electron en Chromium (`LICENSES.chromium.html`) in het pakket.
+* **Commercieel gebruik**: vanaf 10.0 wordt RailWorld Europe commercieel. Alle meegeleverde assets zijn daarvoor geschikt (CC0, publiek domein, CC BY 4.0 met naamsvermelding, MIT, Apache-2.0). Er worden geen -NC- of -ND-licenties gebruikt; CC BY-SA wordt voor nieuwe assets vermeden.
+
