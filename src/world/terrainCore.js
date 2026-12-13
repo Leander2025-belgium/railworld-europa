@@ -28,6 +28,14 @@ export class TerrainCore {
     this.rivers = route.rivers.map(rv => ({ ...rv, seg: rv.P.slice(0, -1).map((p, i) => { const q = rv.P[i + 1]; return { ax: p[0], az: p[1], bx: q[0], bz: q[1], minx: Math.min(p[0], q[0]) - rv.width, maxx: Math.max(p[0], q[0]) + rv.width, minz: Math.min(p[1], q[1]) - rv.width, maxz: Math.max(p[1], q[1]) + rv.width }; }) }));
     this.coarse = new Map();
   }
+  // 9.3: binnen een showcasestad ligt het routeterrein iets lager; de stadslaag tekent er een eigen, exacte bodem over
+  // (straten, voetpaden en pleinen liggen zo nooit onder het grovere terreinnet). Niet in de spoorcorridor of stationszones.
+  cityDip(x, z) {
+    const R = this.cityRects; if (!R || !R.length) return 0; let edge = 0; for (const b of R) if (x > b[0] && x < b[2] && z > b[1] && z < b[3]) edge = Math.max(edge, Math.min(1, Math.min(x - b[0], b[2] - x, z - b[1], b[3] - z) / 80)); if (!edge) return 0;
+    const n = this.r.nearest(x, z, 3); if (!n) return edge; const al = Math.abs(n.lat), ch = this.corridorHalf(n.s, Math.sign(n.lat) || 1);
+    for (const st of this.st) if (st.layout && st.layout !== 'yard' && st.layout !== 'siding' && Math.abs(n.s - st.s) < st.len / 2 + 80 && al < st.half + 90) return 0;
+    return edge * Math.max(0, Math.min(1, (al - ch - 12) / 18));
+  }
   near(x, z) {
     const r = this.r.nearest(x, z, 7); if (r) return r;
     const C = 600, k = Math.floor(x / C) + ',' + Math.floor(z / C);
@@ -195,14 +203,14 @@ export function computeChunk(route, core, m) {
       const f0 = route.frame(s0), bx = f0.x, bz = f0.z;
       const pos = new Float32Array(rows * nc * 3), col = new Float32Array(rows * nc * 3), F = {};
       for (let r = 0; r < rows; r++) { const s = s0 + (s1 - s0) * r / (rows - 1); route.frame(s, F);
-        for (let c = 0; c < nc; c++) { const lat = cols[c]; const x = F.x - F.tz * lat, z = F.z + F.tx * lat; const h = core.height(x, z); const k = (r * nc + c) * 3; pos[k] = x - bx; pos[k + 1] = h; pos[k + 2] = z - bz; const cc = core.color(x, z, h, season, snow); col[k] = cc[0]; col[k + 1] = cc[1]; col[k + 2] = cc[2]; } }
+        for (let c = 0; c < nc; c++) { const lat = cols[c]; const x = F.x - F.tz * lat, z = F.z + F.tx * lat; const h = core.height(x, z); const k = (r * nc + c) * 3; pos[k] = x - bx; pos[k + 1] = h - 2.2 * core.cityDip(x, z); pos[k + 2] = z - bz; const cc = core.color(x, z, h, season, snow); col[k] = cc[0]; col[k + 1] = cc[1]; col[k + 2] = cc[2]; } }
   return { type: 'chunk', id, rows, cols: nc, pos, col, bx, bz, covL, covR };
 }
 export function computeFar(route, core, m) {
       const { cx, cz, size, n, season, snow, id, cover } = m; const N = n + 1, pos = new Float32Array(N * N * 3), col = new Float32Array(N * N * 3);
       for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) {
         const x = cx - size / 2 + size * i / n, z = cz - size / 2 + size * j / n; let h = core.height(x, z); const nr = core.near(x, z);
-        if (Math.abs(nr.lat) < cover - 40 && nr.dist < 9000) h -= 8;
+        if (Math.abs(nr.lat) < cover - 40 && nr.dist < 9000) h -= 8; else h -= 4 * core.cityDip(x, z);
         const k = (j * N + i) * 3; pos[k] = x - cx; pos[k + 1] = h; pos[k + 2] = z - cz; const cc = core.color(x, z, h, season, snow); col[k] = cc[0]; col[k + 1] = cc[1]; col[k + 2] = cc[2];
       }
   return { type: 'far', id, n, pos, col, cx, cz };

@@ -14,6 +14,7 @@ for (const f of files) {
   let p = null, m;
   if (/^(src|vendor)\//.test(f) || /^index\.html$|^sw\.js$/.test(f) || /^data\/(i18n\/|[^/]+\.json$)/.test(f) || f === 'data/routes/index.json' || /^data\/world\/[^/]+\.json$/.test(f) || /^assets\/(models\/|manifest\.json)/.test(f)) p = 'core';
   else if (/^assets\/trains\//.test(f)) p = 'trains';
+  else if (/^data\/world\/city\/[^/]+\.json$/.test(f)) p = 'BE'; // 9.3 showcasesteden (Overture/OSM), allemaal in België
   else if ((m = f.match(/^data\/(?:routes|timetables)\/([^/]+)\.json$/)) || (m = f.match(/^data\/world\/lc\/([^/.]+)\.(?:lc|feat)\.gz$/))) { const cc = ccOf.get(m[1]); if (cc) p = cc; }
   if (!p) continue; const buf = fs.readFileSync(path.join(ROOT, f));
   (packs[p] || pack(p)).files.push({ p: f, b: buf.length, h: crypto.createHash('sha256').update(buf).digest('hex') });
