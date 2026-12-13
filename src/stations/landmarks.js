@@ -10,6 +10,7 @@ import * as THREE from 'three';
 import { Batch } from '../rendering/geo.js';
 import { mat, colorMat, emissiveMat } from '../rendering/materials.js';
 import { LANDMARKS7 } from './landmarks7.js';
+import { buildOostende40 } from './oostende40.js';
 import { LANDMARKS90, ALIAS90 } from './landmarks90.js';
 
 export const PH = 0.76;
@@ -101,23 +102,10 @@ function buildFrankfurt(sv) {
 }
 
 // ---------------------------------------------------------------- Oostende
-function buildOostende(sv) {
-  const st = sv.st, R = sv.W.route, B = new Batch(), { z0, z1 } = extent(st), side = endSide(st, R) || -1;
-  const stone = colorMat(0xd9cdb2, 0.85), trim = colorMat(0xefe8d8, 0.7), slate = colorMat(0x48525c, 0.55, 0.15), copper = colorMat(0x6f9c8a, 0.6, 0.5), dark = mat('glassDark'), gy = -0.7;
-  const xK = side * (st.platLen / 2 + 12), dK = 24, zA = Math.min(z0 - 30, -60), zB = Math.max(z1 + 30, 60), Lk = zB - zA, zc = (zA + zB) / 2, xm = xK + side * dK / 2, fx = xK + side * (dK + 0.05);
-  // vleugels (2 bouwlagen) met mansardedak
-  B.box(stone, xm, gy + 7.5, zc, dK, 15, Lk); B.box(trim, xm, gy + 15.2, zc, dK + 0.6, 0.6, Lk + 0.6);
-  const mans = (x, z, d, l, y, h) => { const g = new THREE.CylinderGeometry(0.62, 1, 1, 4, 1); g.rotateY(Math.PI / 4); g.scale(d / 1.414, h, l / 1.414); g.translate(x, y + h / 2, z); return g; };
-  B.add(slate, mans(xm, zc, dK - 0.4, Lk - 0.4, gy + 15.5, 5));
-  // middenpaviljoen: hoge hal met groot boogvenster, hoog leien dak en koperen lantaarn
-  B.box(stone, xm, gy + 12, zc, dK + 3, 24, 34); B.box(trim, xm, gy + 24.3, zc, dK + 3.6, 0.7, 34.6); B.add(slate, mans(xm, zc, dK + 2, 33, gy + 24.6, 11));
-  B.cyl(copper, xm, gy + 37, zc, 2.2, 3.0, 4, 8); B.cyl(copper, xm, gy + 40, zc, 0.2, 2.2, 2.4, 8);
-  const arch = new THREE.CylinderGeometry(9, 9, 0.3, 24, 1, false, 0, Math.PI); arch.rotateZ(Math.PI / 2); arch.rotateY(Math.PI / 2); arch.translate(fx + side * 1.5, gy + 12, zc); B.add(dark, arch); B.box(dark, fx + side * 1.5, gy + 6, zc, 0.3, 12, 18);
-  B.cyl(colorMat(0xf4f1e6, 0.5), fx + side * 1.65, gy + 21.5, zc, 1.5, 1.5, 0.3, 24, 'x');
-  // hoekpaviljoens met koepeldak
-  for (const sg of [-1, 1]) { const zr = zc + sg * (Lk / 2 - 7); B.box(stone, xm, gy + 9, zr, dK + 2, 18, 14); B.add(slate, mans(xm, zr, dK + 1, 13, gy + 18, 6)); B.cyl(copper, xm, gy + 25, zr, 0.15, 1.4, 2.4, 8);
-    // ramen: twee rijen op de vleugels
-    for (let z = zc + sg * 22; Math.abs(z - zc) < Lk / 2 - 16; z += sg * 5) { for (const [yy, hh] of [[4, 4.6], [10.5, 3.2]]) { B.box(dark, fx + side * 0.05, gy + yy, z, 0.3, hh, 2.2); B.box(trim, fx + side * 0.12, gy + yy + hh / 2 + 0.3, z, 0.3, 0.5, 2.8); } } }
+function buildOostende(sv) { // 9.3: Stations 4.0 – nieuw gebouwmodel (oostende40.js); kophal, vloer en knopen ongewijzigd (looproutes)
+  const st = sv.st, R = sv.W.route, { z0, z1 } = extent(st), side = endSide(st, R) || -1, gy = -0.7;
+  const xK = side * (st.platLen / 2 + 12), dK = 24, zA = Math.min(z0 - 30, -60), zB = Math.max(z1 + 30, 60), zc = (zA + zB) / 2;
+  const B = buildOostende40(sv, { xK, dK, zA, zB, side, gy, PH });
   // perronoverkapping aan de kopzijde (hal tussen gebouw en perrons) en beloopbaar kopperron
   const xq0 = side * st.platLen / 2, xq1 = xK; B.box(mat('paving'), (xq0 + xq1) / 2, PH - 0.05, zc, Math.abs(xq1 - xq0), 0.1, z1 - z0 + 8); sv.floor(xq0, xq1, z0 - 4, z1 + 4, PH);
   B.box(colorMat(0x6b7480, 0.5, 0.4), (xq0 + xq1) / 2, PH + 7, (z0 + z1) / 2, Math.abs(xq1 - xq0) + 2, 0.3, z1 - z0 + 8);

@@ -1,3 +1,5 @@
+import { CityLife } from '../city/cityLife.js';
+import { setStationNight } from '../stations/oostende40.js';
 import { WIND, windFromWeather } from '../world/vegetation.js';
 // Spelsessie: verbindt simulatie (verkeer, beveiliging, weer) met weergave (wereld, treinen, stations, mensen),
 // camera's, geluid en de speelmodi. Simulatie draait op vaste stap (30 Hz) los van de renderfrequentie.
@@ -265,7 +267,10 @@ export class Game {
   }
   updateWorld(dt) {
     const cw = this.cameraWorld(); const dir = new THREE.Vector3(); this.camera.getWorldDirection(dir);
-    this.world.update(dt, { x: cw.x, z: cw.z }, dir, this.t); for (const k of this.world.city?.trams || []) k.update(this.time, this.tramExtra ? this.tramExtra(k) : []); // 9.3: Kusttram
+    this.world.update(dt, { x: cw.x, z: cw.z }, dir, this.t); for (const k of this.world.city?.trams || []) k.update(this.time, this.tramExtra ? this.tramExtra(k) : []);
+    // 9.3: levende stad – wegverkeer over het echte wegennet en voetgangers met dagroutines rond de speler
+    if (this.world.city && !this.cityLife && this.cfg.cityLife !== false) { const g = gfx(); this.cityLife = new CityLife(this.world.city, this.scene, { crowd: this.crowd, cars: Math.round(40 + 110 * (g.buildings ?? 0.6)), peds: Math.round(60 + 180 * (g.buildings ?? 0.6)) }); }
+    if (this.cityLife && this.player?.space) { const P = this.player, pw = P.space.kind === 'city' ? P.p : P.space.kind === 'station' ? P.space.sv.toWorld(P.p.x, P.p.y, P.p.z) : cw; this.cityLife.update(this.paused ? 0 : dt * Math.min(this.timeScale, 4), P, (this.time % 86400) / 3600, 1, pw); } // 9.3: Kusttram
     if (this.assets) this.assets.update(dt, new THREE.Vector3(cw.x - ORIGIN.x, cw.y, cw.z - ORIGIN.z));
     if (this.traffic) this.world.updateCrossings(this.traffic.trains, dt, this.t);
     if (this.traffic) this.world.updatePoints(this.traffic.trains, this.traffic.ilk, dt);
@@ -319,7 +324,7 @@ export class Game {
       this.r.scene.fog.color.lerp(TUNNEL_FOG, Math.min(1, td * 1.15)); this.r.scene.fog.far = Math.max(600, this.r.scene.fog.far * (1 - td * 0.8)); this.r.scene.fog.near = Math.min(this.r.scene.fog.near, this.r.scene.fog.far * 0.3); this.r.renderer.toneMappingExposure = lerp(this.r.renderer.toneMappingExposure, 1.15, td); } // v4-fout: near > far maakte alles mistig in/bij tunnels
     const camW = this.cameraWorld(); this.r.followSun(new THREE.Vector3(camW.x - ORIGIN.x, camW.y, camW.z - ORIGIN.z));
     this.r.updateEnv(); if (this.r.scene.environment) this.r.scene.environmentIntensity = 1 - (this.tunnelF || 0) * 0.9; const night = Math.max(this.r.nightF, this.tunnelF || 0);
-    setNightWindows(Math.max(0, night * 1.3 - 0.1) + (atm.darkness > 0.4 ? 0.3 : 0)); setOsmNight(Math.min(0.7, Math.max(0, this.r.nightF * 0.9 - 0.05) + (atm.darkness > 0.4 ? 0.2 : 0))); { const cf = Math.min(1, Math.max(0, this.r.nightF * 1.1 - 0.05) + (atm.darkness > 0.4 ? 0.25 : 0)); setCityNight(cf); setLod1Night(cf); } /* 9.3 stadslaag */ /* 9.0: ook de echte OSM-gebouwen (werd nooit aangeroepen) */ TRAIN_GLASS.emissiveIntensity = night * 0.5 + atm.darkness * 0.2;
+    setNightWindows(Math.max(0, night * 1.3 - 0.1) + (atm.darkness > 0.4 ? 0.3 : 0)); setStationNight(Math.min(1, Math.max(0, night * 1.3 - 0.1) + (atm.darkness > 0.4 ? 0.3 : 0))); setOsmNight(Math.min(0.7, Math.max(0, this.r.nightF * 0.9 - 0.05) + (atm.darkness > 0.4 ? 0.2 : 0))); { const cf = Math.min(1, Math.max(0, this.r.nightF * 1.1 - 0.05) + (atm.darkness > 0.4 ? 0.25 : 0)); setCityNight(cf); setLod1Night(cf); } /* 9.3 stadslaag */ /* 9.0: ook de echte OSM-gebouwen (werd nooit aangeroepen) */ TRAIN_GLASS.emissiveIntensity = night * 0.5 + atm.darkness * 0.2;
     mat('lampWarm').emissiveIntensity = night * 2.5;
     // natheid: wegen/perrons glanzender
     const wet = this.weather.wet; for (const k of ['paving', 'asphalt', 'concrete']) { const m = mat(k); m.roughness = 1 - wet * 0.55; }
