@@ -47,7 +47,7 @@ export class TrainView {
     for (const c of this.cars) {
       const Lc = c.L, sc = sim.sFront - d * (off + Lc / 2);
       const sa = sc + d * Lc * 0.36, sb = sc - d * Lc * 0.36;
-      const LA = (x) => (sim.siding && infra.net ? infra.net.latFor(sim, x) : null) ?? infra.latAt(x, d, sim.assign); // 9.2: zijsporen volgen de echte geometrie
+      const LA = (x) => (infra.net && (sim.siding || sim.lane) ? infra.net.latFor(sim, x) : null) ?? infra.latAt(x, d, sim.assign); // 9.2: ook overloopwissels/tegenspoor // 9.2: zijsporen volgen de echte geometrie
       route.pos(sa, LA(sa), 0, P1); route.pos(sb, LA(sb), 0, P2);
       _a.set(P1.x - ORIGIN.x, P1.y, P1.z - ORIGIN.z); _b.set(P2.x - ORIGIN.x, P2.y, P2.z - ORIGIN.z);
       c.g.position.copy(_a).add(_b).multiplyScalar(0.5);

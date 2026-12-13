@@ -7,7 +7,7 @@ import { mat, colorMat, emissiveMat } from '../rendering/materials.js';
 import { canvasTexture, textTexture } from '../rendering/textures.js';
 import { smooth, clamp } from '../core/util.js';
 import { nationalRules } from '../signalling/protection.js';
-import { MAIN_LAT, sidingLat } from '../world/routeCore.js';
+import { MAIN_LAT, sidingLat, crossoverLat } from '../world/routeCore.js';
 
 const F = {};
 export function trackLatFn(tr) {
@@ -127,6 +127,16 @@ export function buildTrackChunk(W, ch, group, dyn) {
     for (const [k, sw] of [[0, sd.s0], [1, sd.s1]]) if (sd.sw[k] && sw >= s0 && sw < s1) turnout(B, R, base, lf, sd.side * MAIN_LAT, sw, k ? -1 : 1);
     for (const [k, sw] of [[0, sd.s0], [1, sd.s1]]) if (sd.sw[k] && sw >= s0 && sw < s1) { R.pos(sw, sd.side * (MAIN_LAT + 1.7), 0, F); B.box(colorMat(0x5c6066, 0.6, 0.5), F.x - base.x, F.y - 0.05, F.z - base.z, 1.4, 0.35, 0.5, R.heading(sw)); } // wisselaandrijving
     if (Math.max(Math.abs(sidingLat(sd, lo)), Math.abs(sidingLat(sd, hi))) < 14) electrified.push({ lat: lf, from: lo, to: hi, station: true, siding: true });
+  }
+  // --- 9.2: echte overloopwissels tussen de hoofdsporen (tools/routegen/crossovers.mjs) ---
+  for (const x of R.crossovers || []) {
+    if (x.s1 < s0 || x.s0 > s1) continue; const lo = Math.max(x.s0, s0), hi = Math.min(x.s1, s1); if (hi - lo < 1) continue;
+    const lf = s => crossoverLat(x, s);
+    for (const o of [-R.halfGauge, R.halfGauge]) { B.add(mat('rail'), sweep(R, base, PROFILE.rail, s => lf(s) + o, lo, hi, 2.5, 10)); B.add(mat('railHead'), sweep(R, base, PROFILE.railHead, s => lf(s) + o, lo, hi, 2.5, 10)); }
+    const dn = Math.sign(x.sB - x.sA);
+    if (x.sA >= s0 && x.sA < s1) turnout(B, R, base, lf, x.sideA * MAIN_LAT, x.sA, dn);
+    if (x.sB >= s0 && x.sB < s1) turnout(B, R, base, lf, x.sideB * MAIN_LAT, x.sB, -dn);
+    for (const [ss, sd] of [[x.sA, x.sideA], [x.sB, x.sideB]]) if (ss >= s0 && ss < s1) { R.pos(ss, sd * (MAIN_LAT + 1.7), 0, F); B.box(colorMat(0x5c6066, 0.6, 0.5), F.x - base.x, F.y - 0.05, F.z - base.z, 1.4, 0.35, 0.5, R.heading(ss)); } // wisselaandrijvingen
   }
   // --- bovenleiding ---
   const span = 55, first = Math.ceil(s0 / span) * span;

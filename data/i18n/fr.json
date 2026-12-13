@@ -495,5 +495,17 @@
  "ev.sev.hard": "Difficile",
  "msg.doorFault": "Dérangement de portes : fermeture impossible – encore {s} s",
  "msg.doorFixed": "Dérangement de portes résolu",
- "msg.evacDone": "{name} : train évacué, tous les voyageurs sont descendus"
+ "msg.evacDone": "{name} : train évacué, tous les voyageurs sont descendus",
+ "msg.xoWrong": "Communication {id} : circulation à contre-voie – sur ordre, max. 40 km/h, les signaux de la voie normale ne s'appliquent pas",
+ "msg.xoBack": "Communication {id} : retour sur la voie normale",
+ "msg.resSet": "Contre-voie réservée du km {a} au km {b} ; retour par {back}. Les trains en sens inverse sont retenus.",
+ "msg.resFree": "Section à contre-voie libérée",
+ "dh.wrongLine": "Contre-voie · max. 40",
+ "dh.back": "retour",
+ "msg.walkBrake": "Serrer le frein avant de quitter la cabine",
+ "msg.walkNoPath": "Pas de passage dans le train (véhicules sans intérieur) – changement de cabine avec la touche 6",
+ "msg.walkStart": "Clé retirée : traversez le train ({n} voitures) jusqu'à l'autre cabine (W/S marcher, Y retour)",
+ "msg.walkCancel": "Retour en cabine",
+ "msg.walkAtCab": "Autre cabine atteinte – E : prendre la cabine",
+ "msg.walkNotYet": "Marchez d'abord jusqu'à l'autre cabine"
 }

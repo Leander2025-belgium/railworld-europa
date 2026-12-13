@@ -540,5 +540,17 @@
  "ev.sev.hard": "Hard",
  "msg.doorFault": "Door fault: doors will not close – {s} s left",
  "msg.doorFixed": "Door fault cleared",
- "msg.evacDone": "{name}: train evacuated, all passengers have left"
+ "msg.evacDone": "{name}: train evacuated, all passengers have left",
+ "msg.xoWrong": "Crossover {id}: now running on the wrong line – by written order, max 40 km/h, own-line signals do not apply",
+ "msg.xoBack": "Crossover {id}: back on the right line",
+ "msg.resSet": "Wrong-line section reserved from km {a} to km {b}; return via {back}. Opposing trains are held.",
+ "msg.resFree": "Wrong-line section released",
+ "dh.wrongLine": "Wrong line · max 40",
+ "dh.back": "back",
+ "msg.walkBrake": "Apply the brake before leaving the cab",
+ "msg.walkNoPath": "No walkway through the train (vehicles without interior) – change ends with key 6",
+ "msg.walkStart": "Key removed: walk through the train ({n} cars) to the other cab (W/S walk, Y back)",
+ "msg.walkCancel": "Back in the cab",
+ "msg.walkAtCab": "Other cab reached – E: take the cab",
+ "msg.walkNotYet": "Walk to the other cab first"
 }

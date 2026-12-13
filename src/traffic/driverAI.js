@@ -28,6 +28,7 @@ export function limitAt(ctx, t, s) {
   return v;
 }
 export function currentLimit(ctx, t) { let v = t.siding || t.shunting ? 40 : 999; // 9.2: zijspoor/rangeerbeweging max. 40 km/h
+  if (ctx.net && ctx.net.wrongLine(t)) v = Math.min(v, 40); // 9.2: overloopwissel / tegenspoor op bevel (WRONG_KMH)
   const n = Math.ceil(t.len / LB); for (let k = 0; k <= n; k++) v = Math.min(v, limitAt(ctx, t, t.sFront - t.dir * Math.min(k * LB, t.len))); return v; }
 
 // doelen vooruit: [{dist, v(km/h), kind}]

@@ -3,6 +3,7 @@ import { KEY_ACTIONS, keysFor, virtualCode, DRIVER_KEYS } from '../ui/keyControl
 import { curvature, damp } from '../core/motion.js';
 import * as THREE from 'three';
 import { Cab } from '../trains/cab.js';
+import { buildInterior } from '../trains/interior.js';
 import { PZB, LZB, SIFA, NationalATP, atpFor } from '../signalling/protection.js';
 import { atpForPosition, ATP92, NEW_SYSTEMS } from '../signalling/systems.js';
 import { targetsAhead, currentLimit, aiControl, limitAt } from '../traffic/driverAI.js';
@@ -60,7 +61,7 @@ export function installDriver(game) {
   const netAct = {
     // volgende wissel vóór de trein (of de wissel van het zijspoor waarin hij staat) omleggen
     switchNext: () => { if (!net) return; const mv = (Math.sign(sim.phys.v) || D.reverser || 1) * (sim.cabEnd === 'rear' ? -1 : 1); const sw = net.nextSwitch(sim, 800, mv); if (!sw) return say('msg.noSwitch', null, 'bad');
-      const why = net.throwSwitch(sw, game.traffic.trains, sim.id); if (why) return say('msg.switchLocked', { id: sw.id, r: why }, 'bad'); audio.click(0.3, 0.6); say('msg.switchThrown', { id: sw.id, to: t(sw.target ? 'net.diverging' : 'net.straight'), sp: sw.siding.name }); report.ev('switch', `${sw.id} → ${sw.target ? 'afbuigend' : 'rechtdoor'}`); },
+      const why = net.throwSwitch(sw, game.traffic.trains, sim.id, mv); if (why) return say('msg.switchLocked', { id: sw.id, r: why }, 'bad'); audio.click(0.3, 0.6); say('msg.switchThrown', { id: sw.id, to: t(sw.target ? 'net.diverging' : 'net.straight'), sp: sw.siding ? sw.siding.name : sw.name }); if (sw.kind === 'xo' && sw.target && net.res && net.res.by === sim.id && net.res.xin === sw) say('msg.resSet', { a: (net.res.lo / 1000).toFixed(1), b: (net.res.hi / 1000).toFixed(1), back: net.res.xout.id }); report.ev('switch', `${sw.id} → ${sw.target ? 'afbuigend' : 'rechtdoor'}`); },
     couple: () => { if (!net) return; const hit = net.couplable(sim, sim.phys.v); if (!hit) return say('msg.noCouple', null, 'bad');
       const r = net.couple(sim, spec.formation, hit); if (hit.end === 'front') sim.extraFront += r.n; else sim.extraRear += r.n;
       rebuild(r.formation, r.massT, r.addLen, r.frontShift); audio.click(0.5, 0.4); say('msg.coupled', { n: r.n, t: Math.round(sim.phys.mass / 1000) }); report.ev('couple', `${r.n} wagens gekoppeld`); },
@@ -75,8 +76,44 @@ export function installDriver(game) {
       const v = game.views.get(sim.id); const idx = sim.cabEnd === 'front' ? Math.min((v?.cars.length || 1) - 1, sim.extraFront + origCars - 1) : sim.extraFront; const car = v?.cars[idx];
       if (!car || !(car.T.cab || origCars === 1)) return say('msg.noCab', null, 'bad');
       sim.cabEnd = sim.cabEnd === 'front' ? 'rear' : 'front'; sim.shunting = sim.cabEnd === 'rear' || !!sim.siding; game.cabFlip = sim.cabEnd === 'rear' && !car.flip; // achterste stuurrijtuig dat (nog) vooruit kijkt → cabine 180° draaien
-      if (cab && cab.group.parent) cab.group.parent.remove(cab.group); ensureCab(); say('msg.cabChanged', { e: t(sim.cabEnd === 'rear' ? 'net.rearCab' : 'net.frontCab') }); report.ev('cab', 'Kopmaken'); }
+      if (cab && cab.group.parent) cab.group.parent.remove(cab.group); ensureCab(); say('msg.cabChanged', { e: t(sim.cabEnd === 'rear' ? 'net.rearCab' : 'net.frontCab') }); report.ev('cab', 'Kopmaken'); },
+    // 9.2: kopmaken te voet — de machinist neemt de sleutel mee (rijrichting 0, rem aan) en loopt door de trein naar de
+    // andere stuurpost; daar 'E' = cabine innemen (zelfde cabinewissel als toets 6). Alleen met een doorgaande binnenruimte.
+    walk: () => { if (game.walking) return endWalk(false); const why = walkBlocked(); if (why) return say(why, null, 'bad'); startWalk(); }
   };
+  // ---- lopen door de trein ----
+  game.buildInteriorFor = game.buildInteriorFor || ((c, view, i) => buildInterior(c.T, view.sim.spec, i)); game.populateCar = game.populateCar || (() => {});
+  const otherCabIdx = (v) => { const n = v.cars.length; return sim.cabEnd === 'front' ? Math.min(n - 1, sim.extraFront + origCars - 1) : sim.extraFront; };
+  // binnenruimte-pad tussen de huidige en de andere stuurpost (locomotieven zonder interieur aan de uiteinden worden overgeslagen)
+  function walkPath(v) { const a = cabIndex(v), b = otherCabIdx(v); if (a === b) return null; const st = Math.sign(b - a); let i0 = a, i1 = b;
+    while (i0 !== i1 && !v.cars[i0].T.interior) i0 += st; while (i1 !== i0 && !v.cars[i1].T.interior) i1 -= st;
+    for (let i = i0; i !== i1 + st; i += st) if (!v.cars[i].T.interior) return null; return v.cars[i0].T.interior ? { from: i0, to: i1, cab: b } : null; }
+  function walkBlocked() { if (Math.abs(sim.phys.v) > 0.05) return 'msg.reverserMoving'; if (D.reverser !== 0) return 'msg.reverserZero'; if (D.brake < 0.3 && !sim.phys.ctl.emergency) return 'msg.walkBrake';
+    const v = game.views.get(sim.id); if (!v || !walkPath(v)) return 'msg.walkNoPath'; return null; }
+  // uiteinde (lokale x) van rijtuig ci dat van de buur nb af ligt
+  function outerX(v, ci, nb) { const c = v.cars[ci], I = c.I, n = v.cars[nb]; if (!n) return I.x1; n.body.updateWorldMatrix(true, false); c.body.updateWorldMatrix(true, false); const loc = c.body.worldToLocal(n.body.getWorldPosition(new THREE.Vector3())); return loc.x > 0 ? I.x0 : I.x1; }
+  function startWalk() { const v = game.views.get(sim.id), path = walkPath(v); game.ensureInteriors(v); const st = Math.sign(path.to - path.from) || 1;
+    const c = v.cars[path.from], I = c.I; if (!I) return say('msg.walkNoPath', null, 'bad'); const ox = outerX(v, path.from, path.from + st), inward = ox === I.x1 ? -1 : 1;
+    game.player.enterCar(v, path.from, I, ox + inward * 1.2, I.decks[0].y, 0, inward > 0 ? 0 : Math.PI); game.cam.yaw = game.player.yaw; game.cam.pitch = 0;
+    game.walking = { path, t0: game.time, promptShown: false }; game.setCam('fp'); game.updateInsideVisibility(); say('msg.walkStart', { n: Math.abs(path.to - path.from) + 1 }); }
+  function endWalk(change) { const w = game.walking; if (!w) return; game.walking = null; game.walkAtCab = false; game.player.space = null; game.player.sitting = null; game.setCam('cab'); game.updateInsideVisibility();
+    if (change) { act.cabChange(); report.ev('walk', `Te voet gekopmaakt (${Math.round(game.time - w.t0)} s)`); } else say('msg.walkCancel'); }
+  // lopen: alleen tussen rijtuigen (doorgangen), niet naar buiten (de deuren blijven dicht)
+  game.portals = (pl, input) => { const sp = pl.space; if (!sp || sp.kind !== 'car' || !(input.fw > 0.1)) return; const I = sp.I, c = sp.car, v = sp.view, ci = sp.ci; const fwdOut = pl.p.x > I.x1 - 0.1 ? 1 : pl.p.x < I.x0 + 0.1 ? -1 : 0;
+    if (!fwdOut || Math.abs(pl.p.z) > 0.6) return; c.body.updateWorldMatrix(true, false); const w = new THREE.Vector3(pl.p.x + fwdOut * 1.8, pl.p.y + 0.5, pl.p.z).applyMatrix4(c.body.matrixWorld);
+    for (const nj of [ci - 1, ci + 1]) { const n = v.cars[nj]; if (!n || !n.I) continue; n.body.updateWorldMatrix(true, false); const loc = n.body.worldToLocal(w.clone()); if (loc.x > n.I.x0 - 0.3 && loc.x < n.I.x1 + 0.3 && Math.abs(loc.z) < 1) {
+      pl.enterCar(v, nj, n.I, clamp(loc.x, n.I.x0 + 0.5, n.I.x1 - 0.5), n.I.decks[0].y, 0, pl.yaw + (n.flip !== c.flip ? Math.PI : 0)); game.cam.yaw = pl.yaw; game.updateInsideVisibility(); return; } } };
+  // staat de speler aan het buiteneinde van het laatste rijtuig van het pad (bij de andere stuurpost)?
+  game.walkAtEnd = () => { const w = game.walking, P = game.player; if (!w || !P.space || P.space.kind !== 'car') return false; const v = P.space.view; const st = Math.sign(w.path.to - w.path.from) || 1;
+    return P.space.ci === w.path.to && Math.abs(P.p.x - outerX(v, w.path.to, w.path.to - st)) < 2.6; };
+  game.walkTakeCab = () => { if (game.walkAtEnd()) { endWalk(true); return true; } say('msg.walkNotYet', null, 'bad'); return false; };
+  function walkFrame(dt) { const I = game.input, P = game.player, w = game.walking; if (!P.space) return endWalk(false);
+    const fw = (I.down('KeyW') || I.down('ArrowUp') ? 1 : 0) - (I.down('KeyS') || I.down('ArrowDown') ? 1 : 0) + (I.axes ? -I.axes.ly : 0) + (game.touchMove?.y || 0);
+    const stf = (I.down('KeyD') || I.down('ArrowRight') ? 1 : 0) - (I.down('KeyA') || I.down('ArrowLeft') ? 1 : 0) + (I.axes ? I.axes.lx : 0) + (game.touchMove?.x || 0);
+    P.update(dt, { fw: clamp(fw, -1, 1), st: clamp(stf, -1, 1), run: I.down('ShiftLeft') }, { portals: game.portals });
+    const at = game.walkAtEnd(); game.walkAtCab = at; if (at && !w.promptShown) { w.promptShown = true; say('msg.walkAtCab'); }
+    if (I.hit('KeyE') || I.hit('PadA')) game.walkTakeCab();
+    if (I.hit('KeyY')) endWalk(false); }
   // ---- acties ----
   const act = {
     master: (dv) => { D.master = clamp(D.master + dv, -1, 1); }, traction: (dv) => { D.traction = clamp(D.traction + dv, 0, 1); }, brake: (dv) => { D.brake = clamp(D.brake + dv, 0, 1); }, edbrake: (dv) => { D.ed = clamp(D.ed + dv, 0, 1); },
@@ -135,6 +172,8 @@ export function installDriver(game) {
     if (type === 'net' && d.train === sim) {
       if (d.type === 'enter') { sim.shunting = true; say('msg.enterSiding', { sp: d.sp.name }); report.ev('siding', d.sp.name); }
       else if (d.type === 'exit') { sim.shunting = sim.cabEnd === 'rear'; say('msg.exitSiding'); }
+      else if (d.type === 'xoEnter') { say(d.wrong ? 'msg.xoWrong' : 'msg.xoBack', { id: d.x.id }, d.wrong ? 'info' : 'good'); report.ev('xo', `${d.x.id} → ${d.wrong ? 'tegenspoor' : 'eigen spoor'}`); }
+      else if (d.type === 'resReleased') say('msg.resFree', null, 'good');
       else if (d.type === 'trailedThrough') { if (!emergencyLatch) { emergencyLatch = true; report.ev('trailed', t('msg.trailed', { id: d.sw.id })); say('msg.trailed', { id: d.sw.id }, 'bad'); } }
       else if ((d.type === 'buffer' || d.type === 'cut') && d.v > 0.3 && game.time - (game._bumpT || -99) > 3) { game._bumpT = game.time; const kmh = d.v * 3.6; audio.click(Math.min(1, 0.4 + kmh / 15), 0.25); if (kmh > 7) { report.ev('bump', t('msg.hardBump', { v: kmh.toFixed(0) })); say('msg.hardBump', { v: kmh.toFixed(0) }, 'bad'); } else say(d.type === 'cut' ? 'msg.touchCut' : 'msg.buffer'); }
       return; }
@@ -196,6 +235,7 @@ export function installDriver(game) {
   function finish() { if (finished) return; finished = true; const r = report.compute(); bus.emit('drive:finished', { report: r, sim, exam: game.cfg.exam }); }
   // ---- per frame invoer ----
   game.modeFrame = (dt) => {
+    if (game.walking) return walkFrame(dt); // 9.2: lopen door de trein (rijbediening uit, trein blijft geremd)
     ensureCab(); const I = game.input, ph = sim.phys;
     const nowMs = performance.now(), rdt = Math.min(0.25, Math.max(0, (nowMs - (game._ctlT || nowMs)) / 1000)); game._ctlT = nowMs; /* echte tijd: geleidelijk, ook bij lage fps */
     const rate = rdt * (I.down('ShiftLeft') ? 1.2 : 0.55); let any = false;
@@ -277,10 +317,10 @@ export function installDriver(game) {
   }
   function hudData() {
     const ph = sim.phys, vk = Math.abs(ph.v) * 3.6; const tg = targetsAhead(game.ctx, sim, 6000);
-    const sig = game.infra.mainSignalsAhead(sim.sFront, sim.dir, sim.assign, 4000)[0];
+    const wrong = !!(net && net.wrongLine(sim)), sig = wrong ? null : game.infra.mainSignalsAhead(sim.sFront, sim.dir, sim.assign, 4000)[0]; // 9.2: op tegenspoor geen seinen van het eigen spoor
     let nextLim = null; for (const g of tg) if (g.kind === 'limit' || g.kind === 'tsr' || g.kind === 'switch') { if (g.v < (game.limitNow || 999) - 1 && (!nextLim || g.dist < nextLim.dist)) nextLim = g; }
     const stop = sim.nextStop; const w = stopWindow();
-    return { v: vk, limit: game.limitNow || 0, nextLim, sig: sig ? { aspect: sig.sg.aspect, dist: sig.dist, speed: sig.sg.speed, kind: sig.sg.kind } : null, stop: stop ? { name: stop.name, arr: stop.arr, dep: stop.dep, dist: w ? -w.err : 0, track: (sim.assign[stop.station] || {}).no || stop.track } : null, delay: sim.delay, D, pzb: pzb.lamps(), nat: nat ? nat.lamps() : null, atp: atpSys, pzbWait: nat ? nat.waitAck : pzb.waitAck, lzb: { active: lzb.active, vPerm: lzb.vPerm, target: lzb.target }, sifa: sifa.state, phys: { hl: ph.hl, c: ph.c, trac: ph.F.trac, ed: ph.F.ed, pn: ph.F.pn, slip: ph.slip, asr: ph.asr, wsp: ph.wsp, kwh: ph.energyIn - ph.energyRegen, grade: game.route.grade(sim.sFront) * sim.dir, adh: game.ctx.adhState || 'dry', adhF: ph.adhFactor, sand: ph.sander.pct, sanding: ph.sander.active, cplT: chain.maxT / 1000, cplC: chain.maxC / 1000, kw: ph.meter.kw, draw: ph.meter.drawKWh, regen: ph.meter.regenKWh, fuel: ph.meter.fuelL, stopDist: ph.stopDistance(0, game.route.grade(sim.sFront) * sim.dir), emDist: ph.stopDistance(0, game.route.grade(sim.sFront) * sim.dir, true) }, consist: { massT: consist.mass / 1000, payloadT: consist.payloadT, lengthM: spec.lengthM, cars: consist.cars.length, powered: consist.poweredIdx.length, couplers: chain.forcesKN() }, doors: sim.doors, state: sim.state, emergency: ph.ctl.emergency, boiler: sim.boiler, adhesion: game.ctx.adhesion, autopilot: sim.autopilot, report, trip: tripData(tg), systems: { atp: atpSys, nat: nat ? nat.sys : null, lzb: !!lzb.active, vig: game.vigName || 'SIFA' }, time: game.time, electric: spec.traction === 'electric', ctlPct: game.ctlPct || null, level, startup: { steps: startup.steps(D), mr: startup.mr, bp: startup.bp, pantoRes: startup.pantoRes, comp: startup.comp, aux: startup.aux, brakeTest: startup.brakeTest, powered: startup.powered, ready: startup.ready(D), manual: startup.manual }, shunting: !!sim.shunting, siding: sim.siding ? sim.siding.name : null, cabEnd: sim.cabEnd, dmi: nat?.lamps?.().dmi || null };
+    return { v: vk, limit: game.limitNow || 0, nextLim, sig: sig ? { aspect: sig.sg.aspect, dist: sig.dist, speed: sig.sg.speed, kind: sig.sg.kind } : null, stop: stop ? { name: stop.name, arr: stop.arr, dep: stop.dep, dist: w ? -w.err : 0, track: (sim.assign[stop.station] || {}).no || stop.track } : null, delay: sim.delay, D, pzb: pzb.lamps(), nat: nat ? nat.lamps() : null, atp: atpSys, pzbWait: nat ? nat.waitAck : pzb.waitAck, lzb: { active: lzb.active, vPerm: lzb.vPerm, target: lzb.target }, sifa: sifa.state, phys: { hl: ph.hl, c: ph.c, trac: ph.F.trac, ed: ph.F.ed, pn: ph.F.pn, slip: ph.slip, asr: ph.asr, wsp: ph.wsp, kwh: ph.energyIn - ph.energyRegen, grade: game.route.grade(sim.sFront) * sim.dir, adh: game.ctx.adhState || 'dry', adhF: ph.adhFactor, sand: ph.sander.pct, sanding: ph.sander.active, cplT: chain.maxT / 1000, cplC: chain.maxC / 1000, kw: ph.meter.kw, draw: ph.meter.drawKWh, regen: ph.meter.regenKWh, fuel: ph.meter.fuelL, stopDist: ph.stopDistance(0, game.route.grade(sim.sFront) * sim.dir), emDist: ph.stopDistance(0, game.route.grade(sim.sFront) * sim.dir, true) }, consist: { massT: consist.mass / 1000, payloadT: consist.payloadT, lengthM: spec.lengthM, cars: consist.cars.length, powered: consist.poweredIdx.length, couplers: chain.forcesKN() }, doors: sim.doors, state: sim.state, emergency: ph.ctl.emergency, boiler: sim.boiler, adhesion: game.ctx.adhesion, autopilot: sim.autopilot, report, trip: tripData(tg), systems: { atp: atpSys, nat: nat ? nat.sys : null, lzb: !!lzb.active, vig: game.vigName || 'SIFA' }, time: game.time, electric: spec.traction === 'electric', ctlPct: game.ctlPct || null, level, startup: { steps: startup.steps(D), mr: startup.mr, bp: startup.bp, pantoRes: startup.pantoRes, comp: startup.comp, aux: startup.aux, brakeTest: startup.brakeTest, powered: startup.powered, ready: startup.ready(D), manual: startup.manual }, shunting: !!sim.shunting, siding: sim.siding ? sim.siding.name : null, wrongLine: wrong, xoRes: net && net.res && net.res.by === sim.id ? { lo: net.res.lo, hi: net.res.hi, back: net.res.xout.id } : null, cabEnd: sim.cabEnd, dmi: nat?.lamps?.().dmi || null };
   }
   // opgeslagen toestand herstellen
   if (game.cfg.restore?.playerTrain) { const p = game.cfg.restore.playerTrain; sim.sFront = p.s; sim.phys.restore(p.phys); if (p.boiler) sim.boiler?.restore(p.boiler); sim.stopIdx = p.stopIdx; sim.served = new Set(p.served); sim.state = p.state; sim.doors = p.doors; sim.doorTarget = p.doors > 0 ? 1 : 0; for (const [k, id] of Object.entries(p.assign || {})) { const st = game.infra.stationById[k]; const tr = st && st.tracks.find(x => x.id === id); if (tr) sim.assign[k] = tr; } D.reverser = 1; D.panto = true; D.mainSwitch = true; }
