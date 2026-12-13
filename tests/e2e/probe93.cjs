@@ -9,8 +9,8 @@ const { serve, BASE: BASE0, SECURE_BASE } = require('./serve.cjs'); const RND = 
   await ctx.addInitScript((r) => localStorage.setItem('tsd2.settings', JSON.stringify({ profile: 'low', lang: 'nl', voice: false, renderer: r, tutorialSeen: true })), RND);
   const p = await ctx.newPage(); p.on('pageerror', e => console.log('PAGEERROR', e.message));
   await p.goto(BASE + 'index.html'); await p.waitForFunction(() => window.__app && window.__app.data, null, { timeout: 90000 });
-  await p.evaluate(c => window.__app.start(c), { mode: 'passenger', route: 'oostende-brussel', from: 'oostende', dir: 1, time: 13 * 3600, season: 'summer', weather: 'clear', dynamicWeather: false, traffic: false, events: false });
-  await p.waitForFunction(() => window.__game && window.__game.running && window.__game.player?.space, null, { timeout: 600000, polling: 1000 });
+  await p.evaluate(c => window.__app.start(c), { mode: 'passenger', route: 'oostende-brussel', from: 'oostende', dir: 1, time: 13 * 3600, season: 'summer', weather: 'clear', dynamicWeather: false, traffic: !!process.env.TRAFFIC, events: false, ...(process.env.START ? JSON.parse(process.env.START) : {}) });
+  await p.waitForFunction(() => window.__game && window.__game.running && (window.__game.player?.space || window.__game.mode === 'driver'), null, { timeout: 600000, polling: 1000 });
   const r = await p.evaluate(new Function('return (async () => {' + code + '})()'));
-  console.log(JSON.stringify(r, null, 1)); await b.close();
+  console.log(JSON.stringify(r, null, 1)); if (process.env.SHOT) { await p.waitForTimeout(3000); await p.screenshot({ path: process.env.SHOT, timeout: 300000 }); } await b.close();
 })();
