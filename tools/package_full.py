@@ -15,7 +15,7 @@ import hashlib, os, subprocess, sys, zipfile, json, time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 args = [a for a in sys.argv[1:] if not a.startswith('--')]
-VERSION = sys.argv[sys.argv.index('--version') + 1] if '--version' in sys.argv else '9.2'
+VERSION = sys.argv[sys.argv.index('--version') + 1] if '--version' in sys.argv else '9.3'
 if '--version' in sys.argv: args.remove(VERSION)
 OUT = os.path.abspath(args[0] if args else f'RAILWORLD-EUROPE-{VERSION}-FULL.zip')
 TOP = f'RAILWORLD-EUROPE-{VERSION}'
@@ -48,7 +48,7 @@ os.replace(tmp, OUT)
 
 # ---- verificatie: archief volledig teruglezen ----
 need = ['index.html', 'server.mjs', 'start-macos.command', 'INSTALL-macOS.md', 'README.md', 'data/trains.json', 'data/routes/index.json',
-        'assets/trains/manifest.json', 'vendor', 'src/main.js', 'vendor/three/three.core.js', 'vendor/three/three.module.js', 'vendor/three/three.webgpu.js', 'vendor/three/three.tsl.js', 'src/rendering/rendererGPU.js', 'src/rendering/nodeMats.js']
+        'assets/trains/manifest.json', 'vendor', 'src/main.js', 'vendor/three/three.core.js', 'vendor/three/three.module.js', 'vendor/three/three.webgpu.js', 'vendor/three/three.tsl.js', 'src/rendering/rendererGPU.js', 'src/rendering/nodeMats.js', 'src/city/cityLayer.js', 'src/city/cityLife.js', 'src/stations/oostende40.js', 'src/ui/railphone.js'] + [f'data/world/city/{c}.json' for c in ('oostende', 'brugge', 'gent', 'brussel', 'antwerpen', 'luik')]  # 9.3: open wereld
 with zipfile.ZipFile(OUT) as z:
     bad = z.testzip()
     if bad: sys.exit('FOUT: CRC klopt niet voor ' + bad)

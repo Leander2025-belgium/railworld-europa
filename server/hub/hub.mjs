@@ -5,7 +5,7 @@ import { Cache } from './cache.mjs'; import { SOURCES, RESEARCHED, keyStatus } f
 import { openMeteo } from './providers/openmeteo.mjs'; import { iRail } from './providers/irail.mjs'; import { ovapi } from './providers/ovapi.mjs';
 import { gtfsDe } from './providers/gtfsde.mjs'; import { weatherFlow } from './providers/weatherflow.mjs';
 import { ownProject } from './providers/ownProjects.mjs';
-export const HUB_VERSION = '9.2';
+export const HUB_VERSION = '9.3';
 export function createHub({ dataDir = process.env.RW_DATA_DIR || null, fetchImpl = null, live = process.env.RW_LIVE !== 'off' } = {}) {
   const hub = { cache: new Cache({ dir: dataDir }), fetchImpl, live, started: Date.now(), status: {} };
   for (const id of Object.keys(SOURCES)) hub.status[id] = { calls: 0, ok: 0, errors: 0, lastOk: null, lastError: null, lastErrorAt: null, lastMs: null };
