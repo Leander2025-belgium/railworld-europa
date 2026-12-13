@@ -72,7 +72,6 @@ export class Game {
   async start(cfg, progress = () => { }) {
     this.cfg = cfg; this.mode = cfg.mode; await loadData(); const D = await loadRoute(cfg.route || DATA.routeId); progress(0.05, t('load.data'));
     setTextureSize(gfx().texSize);
-    try { await Promise.race([loadScanned(scanRes()), new Promise(r => setTimeout(r, 20000))]); } catch (e) { } // 9.0: gescande CC0-materialen (terugval: procedureel)
     this.route = new Route(D.route); this.infra = new Infra(this.route); this.ilk = new Interlocking(this.infra);
     this.ctx = { route: this.route, infra: this.infra, ilk: this.ilk, drops: buildDrops(this.route), tsr: [], adhesion: 1 };
     this.catalog = makeCatalog(D.trains); progress(0.15, t('load.timetable'));
@@ -100,6 +99,8 @@ export class Game {
     if (cfg.restore) this.restore(cfg.restore);
     // weergave
     this.r = await createRenderer(this.canvas, this.input); this.canvas = this.r.canvas; this.scene = this.r.scene; this.camera = this.r.camera; // 9.0: WebGPU of WebGL2 (automatische terugval)
+    // 9.0: gescande CC0-materialen (terugval: procedureel); na de renderer, zodat KTX2 het juiste GPU-formaat kiest (BC7/ASTC/ETC2)
+    try { await Promise.race([loadScanned(scanRes(), null, undefined, this.r.renderer), new Promise(r => setTimeout(r, 20000))]); } catch (e) { }
     this.world = new World({ ...this.ctx, season: this.weather.season }, this.r); this.world.snow = this.weather.snowCover > 0.4 ? this.weather.snowCover : 0;
     await this.world.ready; progress(0.35, t('load.world'));
     // 5.0: assetpipeline (GLB, gecontroleerde licenties). Uit bij profiel 'Zeer laag'; mislukt laden -> procedurele objecten blijven.
@@ -306,7 +307,7 @@ export class Game {
     const ft = this.focusTrain(); const v = ft && this.views.get(ft.id);
     if (v && night > 0.2) { const front = (this.playerTrain?.dir ?? 1) < 0 ? v.cars[v.cars.length - 1] : v.cars[0]; const c = front.g; const fwd = new THREE.Vector3((this.playerTrain?.dir ?? 1) < 0 ? -1 : 1, 0, 0).applyQuaternion(c.quaternion); /* 8.1: koplamp in rijrichting, aan de neus (niet midden in het rijtuig: dat verlichtte de cabine en de tunnelwanden fel) */ this.headSpot.position.copy(c.position).addScaledVector(fwd, (front.L || 20) / 2 + 0.6).add(new THREE.Vector3(0, 1.6, 0)); this.headSpot.target.position.copy(this.headSpot.position).addScaledVector(fwd, 80).add(new THREE.Vector3(0, -1.6, 0)); this.headSpot.intensity = 40000 * night * (1 - 0.97 * (this.tunnelF || 0)); /* tunnelwanden liggen op enkele meters: veel minder licht nodig */ } else this.headSpot.intensity = 0;
     // neerslag
-    this.precip.update(dt, this.camera, this.weather, ft ? { x: 0, z: 0 } : null, 1 - (this.r.nightF || 0) * 0.85);
+    this.precip.update(dt, this.camera, this.weather, ft ? { x: 0, z: 0 } : null, 1 - (this.r.nightF || 0) * 0.85, { shelter: this.tunnelF || 0, clear: this.camMode === 'cab' ? 2.2 : 0, ground: (x, z) => this.world.groundAt(x + ORIGIN.x, z + ORIGIN.z) });
     // seizoen/sneeuw veranderd -> wereld herbouwen (zelden)
     const snowNow = this.weather.snowCover > 0.45 ? 1 : 0; if (snowNow !== (this.snowState ?? snowNow)) { this.world.setSeason(this.weather.season, snowNow ? this.weather.snowCover : 0); }
     this.snowState = snowNow;
