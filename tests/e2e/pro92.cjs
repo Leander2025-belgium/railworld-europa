@@ -3,7 +3,9 @@
 //  ride : volledige rit Oostende → Brugge (NMBS M7, autopiloot = rijden + halteren volgens de simulatie), aankomst in Brugge
 //  cold : Expert-koude start in de cabine (batterij, stuurpost, hulpcompressor, pantograaf, hoofdschakelaar, compressor,
 //         hoofdleiding, remproef, rijrichting), daarna optrekken tot 40 km/h en remmen tot stilstand
-//  red  : vertrek vóór de vertrektijd tegen een rood uitrijsein in → automatische ingreep van de beveiliging (TBL1+), geen STS
+//  red  : vertrek vóór de vertrektijd tegen een rood uitrijsein in → automatische ingreep van de beveiliging (TBL1+).
+//         TBL1+ grijpt zoals in werkelijkheid pas AAN het rode sein in (noodrem); de trein moet binnen de doorschietlengte
+//         (≤ 50 m) stilstaan. De STS wordt wel geregistreerd. (ETCS zou vóór het sein stoppen.)
 //  res  : HUD op 1920×1080, 1280×720, 1024×768 (tablet), 390×844 (telefoon) – screenshots + geen horizontale overloop
 const { chromium } = require('playwright'); const path = require('path'); const fs = require('fs');
 const { serve, SECURE_BASE: BASE } = require('./serve.cjs');
@@ -59,11 +61,12 @@ const { serve, SECURE_BASE: BASE } = require('./serve.cjs');
     if (only.includes('red')) {
       const { ctx, p, errs, backend } = await open(rnd, { trainId: 'nmbs_m7', difficulty: 'advanced', traffic: false, time: 13 * 3600 - 600 }); const r = R.red = { backend };
       const sig = await p.evaluate(() => { const g = window.__game, s = g.playerTrain, st = g.startStation, tr = s.assign[st.id] || g.infra.mainTrack(st, s.dir); const sg = tr.exitSignal; return { id: sg.id, aspect: sg.aspect, dist: Math.round(s.dir * (sg.s - s.sFront)), dep: s.dwellUntil - g.time }; });
-      r.signal = sig; await p.evaluate(() => { const g = window.__game, s = g.playerTrain; s.doorTarget = 0; s.doors = 0; s.state = 'run'; g.D.master = 1; g.setCam('cab'); });
-      r.intervened = await until(p, "(() => { const g = window.__game, h = g.hud; return !!(h && (h.emergency || h.nat?.service || h.nat?.emergency || h.pzb?.emergency)); })()", 600000);
-      await p.evaluate(() => { window.__game.D.master = 0; }); await until(p, 'Math.abs(window.__game.playerTrain.phys.v) < 0.05', 600000); await shot(p, `${rnd}_red_stop`);
-      Object.assign(r, await p.evaluate((id) => { const g = window.__game, s = g.playerTrain, sg = g.infra.signals.find(x => x.id === id); return { aspectNow: sg.aspect, distToSignal: +(s.dir * (sg.s - s.sFront)).toFixed(1), spad: (g.report.events || []).some(e => (e.kind || e.type) === 'spad'), atp: g.atpSys, events: (g.report.events || []).map(e => e.kind || e.type) }; }, sig.id));
-      r.errors = errs.slice(0, 5); if (r.spad || r.distToSignal < 0 && r.aspectNow === 'Hp0' || errs.length) fail++;
+      r.signal = sig; await p.evaluate(() => { const g = window.__game, s = g.playerTrain; s.doorTarget = 0; s.doors = 0; s.state = 'run'; s.dwellUntil = g.time; g.D.brake = 0; g.D.reverser = 1; g.D.master = 1; g.D.traction = 1; g.setCam('cab'); });
+      r.moved = await until(p, 'window.__game.playerTrain.phys.v > 1', 300000); r.vMax = 0;
+      r.intervened = await until(p, "(() => { const g = window.__game, h = g.hud; if (h) window.__vMax = Math.max(window.__vMax || 0, g.playerTrain.phys.v * 3.6); return !!(h && (h.emergency || h.nat?.service || h.nat?.emergency || h.pzb?.emergency)); })()", 600000); r.hudAtIntervention = await p.evaluate(() => { const h = window.__game.hud || {}; return { emergency: h.emergency, nat: h.nat ? { service: h.nat.service, emergency: h.nat.emergency } : null, pzb: h.pzb ? { emergency: h.pzb.emergency } : null }; });
+      await p.evaluate(() => { window.__game.D.master = 0; window.__game.D.traction = 0; }); await until(p, 'Math.abs(window.__game.playerTrain.phys.v) < 0.05', 600000); await shot(p, `${rnd}_red_stop`);
+      Object.assign(r, await p.evaluate((id) => { const g = window.__game, s = g.playerTrain, sg = g.infra.signals.find(x => x.id === id); return { aspectNow: sg.aspect, distToSignal: +(s.dir * (sg.s - s.sFront)).toFixed(1), spad: (g.report.events || []).some(e => (e.kind || e.type) === 'spad'), atp: g.atpSys, vMax: +(window.__vMax || 0).toFixed(1), events: (g.report.events || []).map(e => e.kind || e.type) }; }, sig.id));
+      r.errors = errs.slice(0, 5); r.overrunM = Math.max(0, -r.distToSignal); if (!r.moved || !r.intervened || r.overrunM > 50 || errs.length) fail++;
       console.log(rnd, 'red', JSON.stringify(r)); await ctx.close();
     }
     if (only.includes('res')) {

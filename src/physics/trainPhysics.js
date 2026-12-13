@@ -92,9 +92,10 @@ export class TrainPhysics {
     // energie (kWh)
     const vv = Math.abs(this.v);
     if (Ftr > 0) this.energyIn += Ftr * vv * dt / (p.efficiency ?? 0.86) / 3.6e6;
-    this.energyIn += (p.auxKW ?? 80) * dt / 3600;
+    const auxKW = this.auxOn === false ? 0 : (p.auxKW ?? 80); // hulpbedrijven alleen met hoofdschakelaar in
+    this.energyIn += auxKW * dt / 3600;
     if (Fed > 0 && p.regen) this.energyRegen += Fed * vv * dt * 0.82 / 3.6e6;
-    this.meter.step(dt, Math.max(0, Ftr) * vv, Fed * vv, p.auxKW ?? 80, { eff: p.efficiency ?? 0.86, traction: sp.traction, supply: env.supply || 'AC15', regen: !!p.regen });
+    this.meter.step(dt, Math.max(0, Ftr) * vv, Fed * vv, auxKW, { eff: p.efficiency ?? 0.86, traction: sp.traction, supply: env.supply || 'AC15', regen: !!p.regen });
     this.F = { trac: Ftr, ed: Fed, pn: Fpn, res: Fres, grade: Fgrade, curve: Fcurve, adh: Fadh };
     return this.v * dt;
   }

@@ -141,7 +141,7 @@ export class DrivingHud {
     const el = this.el, S = H.startup, P = H.phys || {}, C = H.consist || {};
     const showCs = !!S && S.manual && !S.ready; el.cs.hidden = !showCs;
     if (showCs) { const lab = { battery: tt('cs.battery', 'Batterij (1)'), control: tt('cs.control', 'Stuurpost (2)'), panto: tt('cs.panto', 'Pantograaf (P)'), mainSwitch: tt('cs.main', 'Hoofdschakelaar (O)'), mr: tt('cs.mr', 'Hoofdreservoir ≥ 8,5 bar (5)'), bp: tt('cs.bp', 'Hoofdleiding 5 bar'), brakeTest: tt('cs.bt', 'Remproef (4)'), reverser: tt('cs.rev', 'Rijrichting (V)') };
-      el.cs.innerHTML = `<b>${tt('cs.title', 'Opstarten')}</b> <small>HR ${S.mr.toFixed(1)} · HL ${S.bp.toFixed(1)} bar${S.comp ? ' · ' + tt('cs.comp', 'compressor') : ''}${S.aux ? ' · ' + tt('cs.aux', 'hulpcompr.') : ''}</small>` + S.steps.map(x => `<div class="${x.ok ? 'ok' : ''}">${x.ok ? '✔' : '○'} ${esc(lab[x.k] || x.k)}</div>`).join(''); }
+      el.cs.innerHTML = `<b>${tt('cs.title', 'Opstarten')}</b> <small>HR ${S.mr.toFixed(1)} · HL ${S.bp.toFixed(1)} bar${S.comp ? ' · ' + tt('cs.comp', 'compressor') : ''}${S.aux ? ' · ' + tt('cs.aux', 'hulpcompr.') : ''}</small>` + (() => { const done = S.steps.filter(x => x.ok).length, open = S.steps.filter(x => !x.ok).slice(0, 3); return `<div class="ok">✔ ${done}/${S.steps.length}</div>` + open.map((x, i) => `<div class="${i ? '' : 'nx'}">${i ? '○' : '▶'} ${esc(lab[x.k] || x.k)}</div>`).join(''); })(); }
     const M = H.dmi; el.dmi.hidden = !M;
     if (M) { const fmt = v => v == null || !Number.isFinite(v) ? '–' : Math.round(v);
       el.dmi.innerHTML = `<div class="dh-dmih"><b>ETCS L${M.level ?? 2}</b> <span>${esc(M.mode || 'FS')}</span> <span class="st-${esc((M.status || 'CSM').toLowerCase())}">${esc(M.status || 'CSM')}</span></div>` +
