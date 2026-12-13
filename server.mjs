@@ -6,7 +6,7 @@
 //            /api/regions    → speelbare routes + geïmporteerde landen (km, bestandsgroottes)
 //            /api/assets     → ontbrekende assets en licentiecontrole (tools/assetcheck.mjs)
 //            /api/jobs       → GET: takenlijst · POST {type:'routegen', id} start route-generatie (alleen vanaf localhost)
-//            /api/v1/*       → RailWorld API Hub 9.1 (live weer, vertrekborden, voertuigposities, bronnen) – zie server/hub en docs/LIVE.md
+//            /api/v1/*       → RailWorld API Hub 9.2 (live weer, vertrekborden, voertuigposities, bronnen) – zie server/hub en docs/LIVE.md
 import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path'; import os from 'node:os'; import zlib from 'node:zlib';
 import { spawn } from 'node:child_process'; import { fileURLToPath } from 'node:url';
 export const ROOT = path.dirname(fileURLToPath(import.meta.url));
@@ -75,5 +75,5 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   const port = +process.argv[2] || +process.env.PORT || 8080, host = process.env.HOST || '127.0.0.1';
   const srv = http.createServer(handle); srv.requestTimeout = 30000;
   srv.on('error', e => { console.error(e.code === 'EADDRINUSE' ? `Poort ${port} is al in gebruik – start met: node server.mjs <andere poort>` : e.message); process.exit(1); });
-  srv.listen(port, host, () => console.log(`RailWorld Europe 9.1 → http://localhost:${port}/   ·   Control Center → http://localhost:${port}/control   (Ctrl+C om te stoppen)`));
+  srv.listen(port, host, () => console.log(`RailWorld Europe 9.2 → http://localhost:${port}/   ·   Control Center → http://localhost:${port}/control   (Ctrl+C om te stoppen)`));
 }

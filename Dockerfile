@@ -1,4 +1,4 @@
-# RailWorld Europe 9.1 – wereldserver + Control Center + RailWorld API Hub (/api/v1)
+# RailWorld Europe 9.2 – wereldserver + Control Center + RailWorld API Hub (/api/v1)
 # Doelen:  docker build -t railworld .                 → volledig: spel + hub (standaard)
 #          docker build --target hub -t railworld-hub . → alleen de API Hub (klein image, spel elders gehost)
 FROM node:22-alpine AS base

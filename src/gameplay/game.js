@@ -80,7 +80,7 @@ export class Game {
     this.ctx = { route: this.route, infra: this.infra, ilk: this.ilk, drops: buildDrops(this.route), tsr: [], adhesion: 1 };
     this.catalog = makeCatalog(D.trains); progress(0.15, t('load.timetable'));
     // 9.2 Network 3.0: berijdbare zijsporen (alleen met echte wisselaansluiting), wissels, opgestelde wagens
-    this.net = new SidingNet(this.route); this.net.placeCuts(); this.ctx.net = this.net; this.infra.net = this.net; this.cutViews = new Map();
+    this.net = new SidingNet(this.route); this.net.placeCuts(undefined, (c) => this.catalog.carLengths?.[c]); this.ctx.net = this.net; this.infra.net = this.net; this.cutViews = new Map();
     await new Promise(r => setTimeout(r, 20));
     this.runs = generateTimetable(this.ctx, D.tt, this.catalog, { seed: cfg.seed || 7 });
     // 6.0: GLB-treinmodellen laden voor de treinen in deze rit (speler + dienstregeling); procedureel als ze ontbreken
@@ -335,7 +335,7 @@ export class Game {
   updateAudio(dt) {
     const ft = this.focusTrain(); const inside = this.camMode === 'cab' ? 'cab' : (this.player?.space?.kind === 'car' ? 'interior' : this.player?.space?.kind === 'station' ? 'station' : 'outside');
     audio.setSpace(inside);
-    if (ft) { const ph = ft.phys; const near = inside === 'outside' ? clamp(80 / Math.max(10, this.camera.position.distanceTo(this.views.get(ft.id)?.cars[0].g.position || this.camera.position)), 0.05, 1) : 1; const stn = this.infra.stations.find(s => Math.abs(s.s - ft.sFront) < s.platLen / 2 + s.maxTrans); audio.update(dt, { v: ph.v, trac: ph.trac, brake: ph.ctl.brake, ed: ph.F.ed, sound: ft.spec.sound, radius: this.route.radiusAt(ft.sFront), inSwitch: !!(stn && Object.values(ft.assign).some(tr => !tr.main && Math.abs(ft.sFront - tr.sA) < 60)), releasing: ph.c > 0.3 && ph.ctl.brake < 0.05, near, rain: this.weather.s.rain, windWeather: this.weather.s.wind, stationNear: this.player?.space?.kind === 'station' ? 1 : 0, safety: ft.boiler?.safety }); }
+    if (ft) { const ph = ft.phys; const near = inside === 'outside' ? clamp(80 / Math.max(10, this.camera.position.distanceTo(this.views.get(ft.id)?.cars[0].g.position || this.camera.position)), 0.05, 1) : 1; const stn = this.infra.stations.find(s => Math.abs(s.s - ft.sFront) < s.platLen / 2 + s.maxTrans); audio.update(dt, { v: ph.v, trac: ph.trac, brake: ph.ctl.brake, ed: ph.F.ed, sound: ft.spec.sound, radius: this.route.radiusAt(ft.sFront), inSwitch: !!(stn && Object.values(ft.assign).some(tr => !tr.main && Math.abs(ft.sFront - tr.sA) < 60)), releasing: ph.c > 0.3 && ph.ctl.brake < 0.05, near, rain: this.weather.s.rain, windWeather: this.weather.s.wind, stationNear: this.player?.space?.kind === 'station' ? 1 : 0, safety: ft.boiler?.safety, compressor: ft === this.playerTrain && !!this.startup?.comp, tunnel: this.route.tunnelDepth ? this.route.tunnelDepth(ft.sFront) : 0 }); }
     else audio.update(dt, { v: 0, trac: 0, brake: 0, sound: 'emu', near: 0, rain: this.weather.s.rain, windWeather: this.weather.s.wind, stationNear: this.player?.space?.kind === 'station' ? 1 : 0 });
     // ruimtelijke AI-treinen
     const camW = this.cameraWorld(); let n = 0; const fwd = new THREE.Vector3(); this.camera.getWorldDirection(fwd); audio.listener(null, fwd, this.camera.up);

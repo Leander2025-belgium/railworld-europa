@@ -1,7 +1,7 @@
 // HTTP-ophaler voor de API Hub: time-out, herhaalpogingen met exponentiële wachttijd (respecteert Retry-After),
 // een minimale tijd tussen verzoeken per host (fair use), ETag/If-Modified-Since en Range.
 // Er wordt een generieke User-Agent gebruikt; een contactadres kan de beheerder zelf instellen (RW_HUB_CONTACT).
-const UA = `RailWorldEurope-Hub/9.1${process.env.RW_HUB_CONTACT ? ' (+' + process.env.RW_HUB_CONTACT + ')' : ''}`;
+const UA = `RailWorldEurope-Hub/9.2${process.env.RW_HUB_CONTACT ? ' (+' + process.env.RW_HUB_CONTACT + ')' : ''}`;
 const lastAt = new Map(); // host → tijdstip van het laatste verzoek
 const gaps = new Map();   // host → minimale tussenpoos (ms)
 export function setHostGap(host, ms) { gaps.set(host, ms); }

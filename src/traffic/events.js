@@ -65,6 +65,6 @@ export class Disruptions {
     if (e.kind === 'evacuation') { const t = this.tr.byId.get(e.train); if (t) t.evacuateAt = null; }
     this.emit(e, 'end');
   }
-  forceStart(kind) { this.next = 0; const r = this.rng.pick; this.rng.pick = () => kind; this.update(0); this.rng.pick = r; }
+  forceStart(kind) { this.next = 0; const r = this.rng.pick; let first = true; this.rng.pick = (a) => { if (first) { first = false; return kind; } return r.call(this.rng, a); }; const en = this.enabled; this.enabled = true; try { this.update(0); } finally { this.rng.pick = r; this.enabled = en; } }
   snapshot() { return this.active.map(e => ({ ...e, zone: undefined })); }
 }

@@ -81,7 +81,9 @@ Achter een proxy zet je `HTTPS_PROXY` en `NODE_USE_ENV_PROXY=1`.
 | Variabele | Nodig voor | Status in deze versie |
 |---|---|---|
 | `RW_OPENMETEO_KEY` | **commercieel** gebruik van het weer (betaald Open-Meteo-abonnement) | ontbreekt – gratis API wordt gebruikt (alleen niet-commercieel) |
-| `RW_WEATHERFLOW_TOKEN` + `RW_WEATHERFLOW_STATION` | eigen WeatherFlow Tempest-weerstation | ontbreekt – niet getest |
+| `RW_WEATHERFLOW_TOKEN` + `RW_WEATHERFLOW_STATION` | publiek WeatherFlow Tempest-weerstation (los van Wheaterflow) | ontbreekt – niet getest |
+| `RW_OVFLOW_URL`/`RW_OVFLOW_CONFIG` + `RW_OVFLOW_TOKEN` | OVFlow (eigen project) | wacht op API-documentatie – adapter getest met nep-API |
+| `RW_WHEATERFLOW_URL`/`RW_WHEATERFLOW_CONFIG` + `RW_WHEATERFLOW_TOKEN` | Wheaterflow (eigen project) | wacht op API-documentatie – adapter getest met nep-API |
 | NMBS GTFS-RT, NS API, DB API Marketplace, opentransportdata.swiss | officiële realtime-bronnen | niet geïntegreerd (sleutel/registratie nodig) |
 
 ## Commerciële gebruiksrechten (voorbereiding 10.0)
@@ -96,7 +98,7 @@ Zie `/api/v1/sources` of `node tools/live/hubcheck.mjs`. Samengevat:
 | gtfs.de | CC BY 4.0 volgens gtfs.de (niet in de feed vermeld) | ja, met naamsvermelding | licentietekst op gtfs.de nalezen |
 | WeatherFlow | persoonlijk token | nee | overeenkomst nodig |
 
-"OVFlow" is als bron niet gevonden. Waarschijnlijk is OVapi of NDOV bedoeld; die zijn verwerkt via OVapi.
+**Correctie (9.2):** OVFlow en Wheaterflow zijn eigen projecten van de eigenaar, geen publieke aanbieders. De 9.1-uitspraak "OVFlow niet gevonden" was fout, net als het gelijkstellen van Wheaterflow aan WeatherFlow Tempest. Er zijn nu configureerbare adapters (`RW_OVFLOW_*`, `RW_WHEATERFLOW_*`); zie `docs/OWN-APIS.md`. De echte endpoints ontbreken nog: daarvoor is de API-documentatie van de eigenaar nodig.
 
 ## Getest
 - **Echte bronnen:** `node tools/live/hubcheck.mjs` slaagde op 13-12-2026 voor alle 9 controles. Resultaten:

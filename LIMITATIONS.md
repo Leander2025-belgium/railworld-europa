@@ -37,7 +37,7 @@
 ## 9.1 Live Europe: eerlijke stand
 | Doel | Stand |
 |---|---|
-| Echt weer | ✅ Open-Meteo via de hub, getest. De gratis API is **niet** voor commercieel gebruik; voor 10.0 is een betaald abonnement nodig (`RW_OPENMETEO_KEY` ontbreekt). WeatherFlow: voorbereid, **niet getest** (geen token, host niet toegelaten in de ontwikkelomgeving). |
+| Echt weer | ✅ Open-Meteo via de hub, getest. De gratis API is **niet** voor commercieel gebruik; voor 10.0 is een betaald abonnement nodig (`RW_OPENMETEO_KEY` ontbreekt). WeatherFlow Tempest (publiek weerstation, los van Wheaterflow): voorbereid, **niet getest** (geen token, host niet toegelaten in de ontwikkelomgeving). |
 | Echte dienstregelingen en vertragingen | ⚠ België en Nederland realtime, Duitsland alleen gepland (langeafstand), andere landen niet. NMBS-, NS-, DB- en SBB-API's vereisen een sleutel of registratie en zijn niet geïntegreerd. |
 | Treinen in de 3D-wereld | De gesimuleerde treinen volgen **niet** de echte treinen. Alleen borden, omroepen, drukte, weer en storingsniveau reageren op live gegevens. |
 | Echte voertuigposities | ⚠ Echte GPS alleen voor Nederlandse bus, tram, metro en veer. Treinposities in NL en BE zijn **geschat** (lineair tussen haltecoördinaten uit realtime-tijden, niet over het spoor). In DE alleen **gepland**. Op de kaart zijn de vier soorten duidelijk verschillend getekend. |
@@ -46,7 +46,7 @@
 | Omroepen | Gegenereerde Nederlandse tekst met de spraaksynthese van de browser; geen echte stationsomroepen. |
 | Docker | ✅ Beide images zijn in de ontwikkelomgeving gebouwd en draaiden `(healthy)`: `hub` (239 MB) en `full` (4,4 GB; spel vanuit de container geladen en gespeeld in Live World). **Niet getest op de HP EliteDesk zelf.** |
 | Commerciële rechten | Open-Meteo: betaald. iRail: **onzeker**. OVapi realtime: waarschijnlijk, bevestigen. gtfs.de: CC BY 4.0 (nalezen op de website). Zie `docs/LIVE.md`. |
-| "OVFlow" | Geen bron met deze naam gevonden. |
+| OVFlow / Wheaterflow | Eigen projecten van de eigenaar (correctie op 9.1). Configureerbare adapters aanwezig en getest met een nep-API; echte endpoints ontbreken tot de API-documentatie er is (`docs/OWN-APIS.md`). |
 | Online webversie, accounts, licenties | Ongewijzigd: voorbereid, niet actief. |
 
 ## 9.0 Real World Quality Expansion: eerlijke stand

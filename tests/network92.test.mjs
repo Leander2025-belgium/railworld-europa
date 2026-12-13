@@ -73,10 +73,10 @@ test('koppelen aan opgestelde wagens en weer ontkoppelen', () => {
   assert.equal(n.couplable(t, 2), null, 'te snel');
   const hit = n.couplable(t, 0.3); assert.ok(hit && hit.end === 'front');
   const r = n.couple(t, ['loco'], hit); assert.equal(r.formation.length, 1 + c.formation.length); assert.equal(r.n, c.formation.length);
-  assert.ok(Math.abs(r.frontShift - (c.len + 0.9)) < 1e-9); assert.equal(n.cuts.includes(c), false);
+  assert.ok(Math.abs(r.frontShift - (c.len + 1)) < 1e-6); assert.equal(r.addLen, r.frontShift); assert.equal(n.cuts.includes(c), false);
   t.len += r.addLen; t.sFront += t.dir * r.frontShift;
-  const u = n.uncouple(t, r.formation, 2, () => 19.5, 'front'); assert.equal(u.formation.length, r.formation.length - 2); assert.equal(u.cut.formation.length, 2);
-  assert.ok(Math.abs(u.cut.sFar - c.sFar) < 0.5, 'ontkoppelde wagens staan waar ze stonden'); assert.equal(n.uncouple({ ...t, siding: null }, r.formation, 1, () => 19.5), null, 'niet op het hoofdspoor');
+  const u = n.uncouple(t, r.formation, 7 - 0 > 0 ? c.formation.length : 2, () => 19.5, 'front'); assert.ok(Math.abs(u.removeLen - c.len) < 1e-6, 'ontkoppelde lengte = lengte van de wagens'); assert.equal(u.formation.length, 1); assert.equal(u.cut.formation.length, c.formation.length);
+  assert.ok(Math.abs(u.cut.sFar - c.sFar) < 1e-6, 'ontkoppelde wagens staan waar ze stonden'); assert.equal(n.uncouple({ ...t, siding: null }, r.formation, 1, () => 19.5), null, 'niet op het hoofdspoor');
   assert.ok(n.cuts.includes(u.cut));
 });
 

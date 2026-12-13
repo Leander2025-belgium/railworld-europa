@@ -104,13 +104,13 @@ export class SidingNet {
   }
   // ---- opgestelde wagens ----
   // Plaatst op een deel van de lange zijsporen een rij opgestelde wagens tegen het stootjuk (deterministisch per route).
-  placeCuts(wagonTypes = ['wag_container', 'wag_cover', 'wag_tank', 'wag_coal'], wagonL = 19.5) {
+  placeCuts(wagonTypes = ['wag_container', 'wag_cover', 'wag_tank', 'wag_coal'], carL = () => 19.5) { // carL(code) = echte voertuiglengte uit de catalogus
     this.cuts = []; let n = 0;
     for (const sp of this.sidings) {
       if (sp.len < 220 || (hash(sp.id + this.route.id) % 3) !== 0) continue;
       const cnt = 3 + hash(sp.id) % 5, into = Math.sign(sp.stubS - sp.swS);
       const formation = Array.from({ length: cnt }, (_, i) => wagonTypes[(hash(sp.id) + i) % wagonTypes.length]);
-      const len = cnt * (wagonL + 0.9);
+      const len = formation.reduce((a, x) => a + (carL(x) || 19.5) + 0.9, 0); // incl. 0,9 m buffer/koppeling per wagen
       // de 'kop' van de cut ligt aan de wisselzijde; de cut staat 8 m van het stootjuk
       const far = sp.stubS - into * 8, near = far - into * len;
       this.cuts.push({ id: 'CUT' + (++n), siding: sp, formation, len, sNear: near, sFar: far, into, massT: cnt * 24 });
@@ -133,9 +133,10 @@ export class SidingNet {
     const nearFirst = Math.abs((hit.end === 'front' ? t.sFront : t.sFront - t.dir * t.len) - c.sNear) <= Math.abs((hit.end === 'front' ? t.sFront : t.sFront - t.dir * t.len) - c.sFar);
     const seq = nearFirst ? wagons : wagons.slice().reverse(); // seq[0] = wagen tegen de trein
     const newF = hit.end === 'rear' ? formation.concat(seq) : seq.slice().reverse().concat(formation);
-    const frontShift = hit.end === 'front' ? c.len + 0.9 : 0; // kop van de trein schuift naar de kop van de cut
+    const endS = hit.end === 'front' ? t.sFront : t.sFront - t.dir * t.len, add = Math.abs(c.sFar - endS); // de wagens blijven staan waar ze stonden; de speling (≤ 1,5 m) wordt opgeschoven
+    const frontShift = hit.end === 'front' ? add : 0; // kop van de trein schuift naar de kop van de cut
     this.log.push({ couple: c.id, n: wagons.length, end: hit.end });
-    return { formation: newF, addLen: c.len + 0.9, frontShift, massT: c.massT, n: wagons.length };
+    return { formation: newF, addLen: add, frontShift, massT: c.massT, n: wagons.length };
   }
   // Ontkoppelen (alleen in een zijspoor): n voertuigen aan de kop ('front') of de staart ('rear') worden een nieuwe cut
   // op de plek waar ze staan. carL(code) = lengte van een voertuig.
