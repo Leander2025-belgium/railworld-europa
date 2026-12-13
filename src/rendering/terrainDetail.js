@@ -4,10 +4,10 @@
 // De kleur blijft van het landgebruik (OSM-klasse, seizoen); de scan levert het detail (helderheid, structuur, reliëf).
 // Anti-tiling: tweede monster op 9 m (90° gedraaid), detail en reliëf vervagen met de afstand. Steile hellingen → rots (biplanair).
 import * as THREE from 'three';
-import { scanState } from './scanned.js';
+import { scanState, CPU_LAYERS } from './scanned.js';
 import { FX } from '../weather/surfaceFx.js';
 
-const LAYERS = ['grass', 'meadow', 'forest', 'farmland', 'rock', 'platform', 'sand', 'snow', 'ballast'];
+const LAYERS = [...CPU_LAYERS];
 // tegelmaten die 900 m (het chunkraster van de terreintextuur) exact delen, zodat er geen naden tussen chunks ontstaan
 const TILE = [2, 2, 3, 2, 2.5, 2.5, 15, 2, 1.5];
 export const TD_TILE = TILE;
@@ -26,7 +26,9 @@ export function buildTerrainDetail() {
   LAYERS.forEach((name, li) => {
     const s = scanState.sets.get(name); const oa = li * S * S * 4;
     if (!s) { A.fill(128, oa, oa + S * S * 4); for (let i = 0; i < S * S; i++) { N[oa + i * 4] = 128; N[oa + i * 4 + 1] = 128; N[oa + i * 4 + 2] = 255; N[oa + i * 4 + 3] = 255; } return; }
-    any++; const pa = pixels(s.diff.image, S), pn = pixels(s.nor.image, S);
+    // KTX2-sets hebben s.src (JPG-beelden) voor deze CPU-stap; mislukt het uitlezen, dan een neutrale laag i.p.v. een vastgelopen start
+    let pa, pn; try { pa = pixels(s.src ? s.src[0] : s.diff.image, S); pn = pixels(s.src ? s.src[1] : s.nor.image, S); } catch (e) { console.warn('terrainDetail', name, e.message); s.src = null; A.fill(128, oa, oa + S * S * 4); for (let i = 0; i < S * S; i++) { N[oa + i * 4] = 128; N[oa + i * 4 + 1] = 128; N[oa + i * 4 + 2] = 255; N[oa + i * 4 + 3] = 255; } return; }
+    s.src = null; any++;
     // lineair gemiddelde per kanaal → laag genormaliseerd zodat het gemiddelde 0,5 wordt (shader: ×2)
     const mean = [0, 0, 0]; const lut = new Float32Array(256); for (let i = 0; i < 256; i++) lut[i] = srgbToLin(i / 255);
     for (let i = 0; i < S * S; i++) for (let c = 0; c < 3; c++) mean[c] += lut[pa[i * 4 + c]];

@@ -21,6 +21,8 @@ function ktxLoader(renderer) {
   try { ktx = new KTX2Loader().setTranscoderPath(new URL('../../vendor/three/addons/libs/basis/', import.meta.url).href).setWorkerLimit(2).detectSupport(renderer); KTX_STATE.on = true; }
   catch (e) { KTX_STATE.error = e.message; ktx = null; } return ktx;
 }
+// lagen die terrainDetail.js op de CPU uitleest (moet overeenkomen met LAYERS daar)
+export const CPU_LAYERS = new Set(['grass', 'meadow', 'forest', 'farmland', 'rock', 'platform', 'sand', 'snow', 'ballast']);
 export function disposeKtx() { ktx?.dispose(); ktx = null; KTX_STATE.on = false; }
 export const SCAN_FAIL = []; // 9.0 diagnose: fototexturen die niet geladen konden worden
 export function scanInfo() { return { ktx2: { ...KTX_STATE }, res: state.res, loaded: [...state.sets.keys()], failed: [...SCAN_FAIL], available: Object.keys(state.manifest?.materials || {}) }; }
@@ -37,7 +39,10 @@ export async function loadScanned(res, names, base = new URL('../../', import.me
   const want = names || Object.keys(state.manifest.materials);
   const pick = (n) => { const f = state.manifest.materials[n]?.files || {}; for (const r of [res, '2k', '1k']) if (f[r + '/diff'] && f[r + '/nor'] && f[r + '/arm']) return r; return null; };
   await Promise.all(want.map(async n => { const r = pick(n); if (!r) return; const F = state.manifest.materials[n].files, p = (k) => loadMap(`assets/pbr/${r}/${n}_${k}.jpg`, F[r + '/' + k], k === 'diff', base);
-    try { const [diff, nor, arm] = await Promise.all([p('diff'), p('nor'), p('arm')]); state.sets.set(n, { diff, nor, arm, res: r, dim: scanDim(n) }); } catch (e) { SCAN_FAIL.push(n + ' (' + r + ')'); /* 4k-pakket niet geïnstalleerd of offline */ } }));
+    try { const [diff, nor, arm] = await Promise.all([p('diff'), p('nor'), p('arm')]); const set = { diff, nor, arm, res: r, dim: scanDim(n) };
+      // terrainDetail leest pixels op de CPU; een KTX2-textuur is GPU-gecomprimeerd en niet tekenbaar → daarvoor tijdelijk de JPG (vrijgegeven na het bouwen)
+      if (CPU_LAYERS.has(n) && (diff.isCompressedTexture || nor.isCompressedTexture)) set.src = await Promise.all(['diff', 'nor'].map(k => load(new URL(`assets/pbr/${r}/${n}_${k}.jpg`, base).href, false).then(t => t.image)));
+      state.sets.set(n, set); } catch (e) { SCAN_FAIL.push(n + ' (' + r + ')'); /* 4k-pakket niet geïnstalleerd of offline */ } }));
   state.ready = state.sets.size > 0; return state.ready;
 }
 export function hasScan(name) { return state.sets.has(name); }
