@@ -3,6 +3,7 @@
 // helling, boogweerstand (Röckl), pneumatische rem (HL/C-druk met P/G/ep-karakteristiek),
 // elektrodynamische rem (met recuperatie), magneetrem bij noodremming, wielslip en glijbeveiliging.
 import { clamp } from '../core/util.js';
+import { Sander, EnergyMeter, stoppingDistance } from './consist.js';
 const g = 9.81;
 const BRAKE_TAU = { ep: [1.2, 2.0], P: [3.5, 16], G: [20, 45], R: [3.0, 14] }; // [vullen, lossen] in s
 
@@ -18,6 +19,7 @@ export class TrainPhysics {
     this.slip = false; this.slipT = 0; this.asr = false; this.wsp = false;
     this.energyIn = 0; this.energyRegen = 0; this.jerk = 0; this.lastA = 0; this.comfortPenalty = 0;
     this.wheelOmegaFactor = 1;
+    this.sander = new Sander(spec); this.meter = new EnergyMeter(); this.adhFactor = 1; // 9.2
   }
   get vkmh() { return this.v * 3.6; }
   edMax(v) { const p = this.spec.phys; if (!p.edKN) return 0; const vv = Math.abs(v); const fade = clamp((vv * 3.6 - 3) / 7, 0, 1); return Math.min(p.edKN * 1000, (p.edKW || p.powerKW) * 1000 / Math.max(vv, 0.5)) * fade; }
@@ -31,13 +33,17 @@ export class TrainPhysics {
     if (sp.traction === 'diesel') powerAvail = c.mainSwitch;
     const wantDir = c.reverser;
     let demand = (powerAvail && wantDir !== 0 && !c.emergency && c.brake < 0.02) ? c.power : 0;
+    if (this.powerCap != null) demand = Math.min(demand, this.powerCap); // 9.2: defecte tractie-eenheid (gebeurtenis)
     if (env.tractionOverride != null) demand = env.tractionOverride; // stoom
     const tracTau = p.tracTau ?? 0.8;
     this.trac += (demand - this.trac) * clamp(dt / tracTau, 0, 1);
     let Ftr = this.trac * (env.steamForce != null ? env.steamForce : this.tracMax(this.v));
     if (this.v * wantDir < -0.3) Ftr = 0; // geen tractie tegen de rijrichting in
     // adhesie (Curtius-Kniffler)
-    const mu = (0.161 + 7.5 / (vk + 44)) * (env.adhesion ?? 1) * (c.sanding ? 1.15 : 1);
+    // 9.2: zandstrooiers met voorraad (handmatig of automatisch bij ASR/WSP); factor uit het weer en lokale toestand
+    this.sander.step(dt, c.sanding, this.asr || this.slip || this.wsp, this.v, c.power);
+    this.adhFactor = this.sander.factor(env.adhesion ?? 1);
+    const mu = (0.161 + 7.5 / (vk + 44)) * this.adhFactor;
     const Fadh = mu * this.massDrv * g;
     this.asr = false;
     if (Ftr > Fadh) {
@@ -86,14 +92,18 @@ export class TrainPhysics {
     // energie (kWh)
     const vv = Math.abs(this.v);
     if (Ftr > 0) this.energyIn += Ftr * vv * dt / (p.efficiency ?? 0.86) / 3.6e6;
-    this.energyIn += (p.auxKW ?? 80) * dt / 3600;
+    const auxKW = this.auxOn === false ? 0 : (p.auxKW ?? 80); // hulpbedrijven alleen met hoofdschakelaar in
+    this.energyIn += auxKW * dt / 3600;
     if (Fed > 0 && p.regen) this.energyRegen += Fed * vv * dt * 0.82 / 3.6e6;
+    this.meter.step(dt, Math.max(0, Ftr) * vv, Fed * vv, auxKW, { eff: p.efficiency ?? 0.86, traction: sp.traction, supply: env.supply || 'AC15', regen: !!p.regen });
     this.F = { trac: Ftr, ed: Fed, pn: Fpn, res: Fres, grade: Fgrade, curve: Fcurve, adh: Fadh };
     return this.v * dt;
   }
   brakingDistance(vTo = 0, decel = null) { const d = decel ?? this.spec.phys.serviceDecel * 0.85; return Math.max(0, (this.v * this.v - vTo * vTo / 12.96) / (2 * d)); }
-  snapshot() { return { v: this.v, hl: this.hl, c: this.c, trac: this.trac, eIn: this.energyIn, eR: this.energyRegen, ctl: { ...this.ctl } }; }
-  restore(o) { if (!o) return; this.v = o.v; this.hl = o.hl; this.c = o.c; this.trac = o.trac; this.energyIn = o.eIn || 0; this.energyRegen = o.eR || 0; Object.assign(this.ctl, o.ctl || {}); }
+  // 9.2: remweg met remopbouwtijd (remsysteem, treinlengte), actuele adhesie en helling; vToKmh = doelsnelheid
+  stopDistance(vToKmh = 0, grade = 0, emergency = false) { const p = this.spec.phys; let d = emergency ? p.emDecel : p.serviceDecel; d = Math.min(d, (0.161 + 7.5 / (Math.abs(this.v) * 3.6 + 44)) * this.adhFactor * 9.81 * 0.95); return stoppingDistance(this.v, vToKmh / 3.6, d, p.brakeSystem || 'P', this.spec.lengthM || 200, grade); }
+  snapshot() { return { v: this.v, hl: this.hl, c: this.c, trac: this.trac, eIn: this.energyIn, eR: this.energyRegen, ctl: { ...this.ctl }, sand: this.sander.kg, em: this.meter.snapshot() }; }
+  restore(o) { if (!o) return; this.v = o.v; this.hl = o.hl; this.c = o.c; this.trac = o.trac; this.energyIn = o.eIn || 0; this.energyRegen = o.eR || 0; Object.assign(this.ctl, o.ctl || {}); if (o.sand != null) this.sander.kg = o.sand; this.meter.restore(o.em); }
 }
 
 // Stoomlocomotief: ketel, water, kolen, temperatuur (BR 01 benadering)

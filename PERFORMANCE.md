@@ -1,4 +1,18 @@
-# PERFORMANCE — RailWorld Europe 9.0 (in ontwikkeling)
+# PERFORMANCE — RailWorld Europe 9.2 — Railway Simulation Pro
+
+## 9.2
+- **Doelen** (geen claims): 60 FPS op een MacBook Air M4 en 30 FPS op oudere laptops. Ze zijn **niet gemeten**, want er is hier geen echte hardware; alleen SwiftShader. Meet zelf met de ingebouwde prestatietest (zie hieronder) en stuur het JSON-rapport.
+- **GLB-compressie:**
+  - De lader (`src/rendering/gltf.js`) ondersteunt **meshopt** (`EXT_meshopt_compression`) en **Draco** (`KHR_draco_mesh_compression`, lui geladen) naast KTX2. Beide renderers (WebGPU en WebGL2) blijven ondersteund.
+  - Test `tests/perf92.test.mjs`: een met meshopt gecomprimeerde br187 laadt met dezelfde structuur.
+  - Tool: `node tools/assets/compress_glb.mjs <bestand.glb>` doet standaard een droge run; met `--write` of `--out` schrijft hij. Voorbeeld br187: 1,43 → 0,30 MB.
+  - **Niet** toegepast op de game-assets: kwantisatie (16-bit posities) verandert de geometrie licht, en kwaliteit gaat voor bestandsgrootte. Bestandsgrootte is geen beperking.
+- **Nieuwe simulatielast:**
+  - per frame het multi-massa-koppelmodel van de eigen trein (één massa per voertuig);
+  - zijspoorlogica (O(aantal wissels) per trein);
+  - modellen van opgestelde wagens binnen 2,5 km.
+  - Niet apart gemeten op echte hardware.
+
 
 **Belangrijk:** alle cijfers hieronder zijn echt gemeten, maar uitsluitend in de ontwikkelcontainer:
 Linux, Node 22, Chromium met **SwiftShader (software-rendering, geen GPU)**. Ze zeggen iets over geheugen, streaming en

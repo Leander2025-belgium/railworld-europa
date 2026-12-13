@@ -1,0 +1,68 @@
+[
+ {
+  "route": "oostende-brussel",
+  "station": "oostende",
+  "name": "Oostende",
+  "access": "under",
+  "start": "plaza",
+  "cells": 390140,
+  "walked": "4/4",
+  "ok": true,
+  "fail": []
+ },
+ {
+  "route": "oostende-brussel",
+  "station": "brugge",
+  "name": "Brugge",
+  "access": "under",
+  "start": "plaza",
+  "cells": 206355,
+  "walked": "4/4",
+  "ok": true,
+  "fail": []
+ },
+ {
+  "route": "oostende-brussel",
+  "station": "gent-sint-pieters",
+  "name": "Gent-Sint-Pieters",
+  "access": "under",
+  "start": "plaza",
+  "cells": 216720,
+  "walked": "6/6",
+  "ok": true,
+  "fail": []
+ },
+ {
+  "route": "oostende-brussel",
+  "station": "brussel-zuid",
+  "name": "Brussel-Zuid",
+  "access": "under",
+  "start": "plaza",
+  "cells": 345686,
+  "walked": "12/12",
+  "ok": true,
+  "fail": []
+ },
+ {
+  "route": "brussel-antwerpen",
+  "station": "antwerpen-centraal",
+  "name": "Antwerpen-Centraal",
+  "access": "under",
+  "start": "plaza",
+  "cells": 391419,
+  "walked": "4/4",
+  "ok": true,
+  "fail": []
+ },
+ {
+  "route": "brussel-koeln",
+  "station": "liege-guillemins",
+  "name": "Liège-Guillemins",
+  "access": "under",
+  "start": "plaza",
+  "cells": 206389,
+  "walked": "4/4",
+  "ok": true,
+  "fail": []
+ }
+]

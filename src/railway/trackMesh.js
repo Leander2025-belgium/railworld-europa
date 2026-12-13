@@ -242,6 +242,19 @@ function buildSignal(W, sg, base, B, group, dyn) {
     add(new THREE.BoxGeometry(0.12, main ? 1.3 : 0.8, 0.36), mat('black'), -0.12, H - 0.2, 0); add(new THREE.BoxGeometry(0.02, 0.06, 0.6), colorMat(0xf2f2f2, 0.6), -0.1, H - 0.2 + (main ? 0.7 : 0.45), 0);
     if (main) { L('red', 0.42); L('green', 0.14); L('yellow', -0.14); L('green', -0.42); } else { L('yellow', 0.14); L('green', -0.14); }
     const id = add(new THREE.PlaneGeometry(0.3, 0.2), new THREE.MeshStandardMaterial({ map: idTex(sg, cc) }), -0.11, H - 1.2, 0); id.rotation.y = -Math.PI / 2;
+  } else if (style === 'gb') { // 9.2 Groot-Brittannië: 4-standen kleurlichtsein (van boven: geel, groen, geel, rood) met hoge zwarte achterplaat
+    add(new THREE.BoxGeometry(0.12, 1.3, 0.42), mat('black'), -0.12, H - 0.25, 0); add(new THREE.BoxGeometry(0.02, 1.42, 0.62), colorMat(0x111111, 0.7), -0.06, H - 0.25, 0);
+    if (main) { L('yellow', 0.39); L('green', 0.13); L('yellow', -0.13); L('red', -0.39); } else { L('yellow', 0.13); L('green', -0.13); }
+    const id = add(new THREE.PlaneGeometry(0.3, 0.2), new THREE.MeshStandardMaterial({ map: idTex(sg, cc) }), -0.11, H - 1.2, 0); id.rotation.y = -Math.PI / 2;
+  } else if (style === 'osjd') { // 9.2 Polen/Tsjechië/Hongarije (vereenvoudigd): verticaal groen – geel – rood – geel – wit op zwart scherm
+    add(new THREE.BoxGeometry(0.12, 1.45, 0.4), mat('black'), -0.12, H - 0.3, 0); add(new THREE.BoxGeometry(0.02, 1.55, 0.56), colorMat(0xf2f2f2, 0.6), -0.06, H - 0.3, 0);
+    if (main) { L('green', 0.52); L('yellow', 0.26); L('red', 0.0); L('yellow', -0.26); L('white', -0.52); } else { L('green', 0.13); L('yellow', -0.13); }
+    const id = add(new THREE.PlaneGeometry(0.3, 0.2), new THREE.MeshStandardMaterial({ map: idTex(sg, cc) }), -0.11, H - 1.35, 0); id.rotation.y = -Math.PI / 2;
+  } else if (style === 'it' || style === 'se') { // 9.2 Italië/Spanje/Zweden (vereenvoudigd): verticale lampen op rechthoekig zwart scherm met witte rand
+    add(new THREE.BoxGeometry(0.1, 1.15, 0.6), colorMat(0xf2f2f2, 0.6), -0.11, H - 0.2, 0); add(new THREE.BoxGeometry(0.11, 1.05, 0.5), mat('black'), -0.12, H - 0.2, 0);
+    if (style === 'se') { if (main) { L('green', 0.33); L('red', 0.1); L('green', -0.13); L('white', -0.36); } else { L('green', 0.13); L('white', -0.13); } }
+    else if (main) { L('green', 0.3); L('yellow', 0.02); L('red', -0.28); } else { L('green', 0.13); L('yellow', -0.13); }
+    const id = add(new THREE.PlaneGeometry(0.3, 0.2), new THREE.MeshStandardMaterial({ map: idTex(sg, cc) }), -0.11, H - 1.1, 0); id.rotation.y = -Math.PI / 2;
   } else { // Zwitserland (Signal L): zwart scherm met witte omranding; tweede groen = Fahrbegriff (snelheid)
     add(new THREE.BoxGeometry(0.1, 1.3, 0.66), colorMat(0xf2f2f2, 0.6), -0.11, H - 0.2, 0); add(new THREE.BoxGeometry(0.11, 1.2, 0.56), mat('black'), -0.12, H - 0.2, 0);
     L('green', 0.4); L('red', 0.12); L('yellow', -0.16); L('green', -0.44);
@@ -264,10 +277,14 @@ export function updateSignalVisual(e, t) {
   const a = sg.aspect;
   if (sg.kind === 'distant') { if (a === 'Ks2') on.yellow = true; else on.green = !sg.speed || blink; }
   else if (a === 'Hp0') on.red = true; else if (a === 'Zs1') { on.red = e.style !== 'fr' || blink; on.white = blink; on.permissive = true; } else if (a === 'Ks2') on.yellow = true; else on.green = true;
-  const key = JSON.stringify(on) + (sg.speed || 0);
+  if (e.style === 'se' && sg.kind === 'distant') { on.white = on.yellow; on.yellow = false; } // SE-voorsein: knipperend wit = verwacht stop (benaderd: wit)
+  const key = JSON.stringify(on) + (sg.speed || 0) + (sg.pre ? 'p' : '');
   if (key === e.state) return; e.state = key;
   for (const n in e.lamps) e.lamps[n].forEach((m, i) => { let lit = on[n];
     if ((e.style === 'ch' || e.style === 'dk') && n === 'green' && i === 1) lit = on.green && !!sg.speed; // tweede groen = snelheidsbeeld
+    if (e.style === 'se' && n === 'green' && i === 1 && sg.kind !== 'distant') lit = on.green && !!sg.speed; // SE: twee groen = 'kör 40'
+    if (e.style === 'gb' && sg.kind !== 'distant') { if (n === 'yellow') lit = (a === 'Ks2' && i === 1) || (a === 'Ks1' && !!sg.pre); if (n === 'green') lit = on.green && !sg.pre; } // GB: Y = onderste geel, YY = beide
+    if (e.style === 'osjd' && n === 'yellow') lit = on.yellow && i === 0;
     if (e.style === 'at' && n === 'yellow' && on.green && sg.speed) lit = true; // 'Frei mit …': groen + geel
     if (e.style === 'fr' && n === 'red' && sg.kind !== 'distant') lit = on.red && (i < 2 ? e.carre && !on.permissive : !e.carre || on.permissive); // carré (2×rood) of sémaphore (1×rood)
     m.material = LAMP[n][lit ? 0 : 1]; });

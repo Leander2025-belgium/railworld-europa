@@ -38,7 +38,7 @@ class App {
     this.ui.menu();
     bus.on('ui:ticket', d => this.ui.ticketMachine(d.station)); bus.on('ui:board', d => this.ui.board(d.station)); bus.on('ui:shop', d => this.ui.shop(d.name, d)); bus.on('ui:question', q => this.ui.question(q)); bus.on('ui:ticketCheck', d => this.ui.ticketCheck(d)); bus.on('ui:controlPlayer', d => this.ui.controlPlayer(d)); bus.on('ui:announce', l => this.ui.announceMenu(l)); bus.on('ui:info', d => this.ui.board(d.station.id));
     bus.on('autosave', () => this.saveTo('auto', true)); bus.on('drive:finished', d => this.finishDrive(d)); bus.on('journey:done', d => this.ui.toast(t('msg.arrivedDest', { st: d.st.name }), 'good'));
-    bus.on('disruption', ({ e, what }) => { if (what === 'start') this.ui.toast('⚠ ' + t('ev.' + e.kind) + (e.train ? ' · ' + e.train : '') + (e.v ? ' · ' + e.v + ' km/h' : ''), 'info'); });
+    bus.on('disruption', ({ e, what }) => { if (what === 'start') this.ui.toast('⚠ ' + t('ev.' + (e.reason || e.kind)) + (e.train ? ' · ' + e.train : '') + (e.v ? ' · ' + e.v + ' km/h' : ''), 'info'); });
     addEventListener('pointerdown', () => audio.resume(), { once: false });
     window.__app = this; window.__errors = ERRORS; watchBattery();
   }

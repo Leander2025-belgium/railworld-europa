@@ -1,5 +1,52 @@
 # Changelog
 
+## 9.2 – RAILWAY SIMULATION PRO (branch `railway-pro-92`)
+Details en de herkomst van alle waarden: `docs/PHYSICS-9.2.md`. Eigen API's: `docs/OWN-APIS.md`.
+- **Fysica 3.0:**
+  - tractiekrommen en vermogensgrens;
+  - Davis-weerstand met helling en bogen;
+  - massa inclusief reizigers en lading;
+  - Curtius-Kniffler-adhesie met toestandsfactoren (nat, sneeuw, bladeren, ijzel), zandstrooiers (toets 0), ASR/WSP;
+  - pneumatische, ep- en elektrodynamische rem met remopbouwtijd en noodrem; remwegvoorspelling in de HUD;
+  - multi-massa-koppelkrachten (koppelingsbreuk mogelijk);
+  - energiemeter met terugvoeding;
+  - cabinebeweging en wisselschokken;
+  - geen stroom in spanningsloze secties (bovenleidingsstoring).
+- **Beveiliging 3.0:**
+  - niveau per systeem (`SYSTEM_INFO`: uitgebreid of vereenvoudigd);
+  - ETCS-DMI (toegestane, waarschuwings-, SBI- en EBI-snelheid, doel, releasesnelheid);
+  - PZB, TBL1+, ATB, TVM, KVB, AWS/TPWS, ZUB en andere systemen; zie de tabel in `docs/PHYSICS-9.2.md`.
+- **Netwerk 3.0 (`src/railway/network.js`):**
+  - berijdbare zijsporen, alleen met een echte OSM-aansluiting (7 van 79 op Oostende–Brussel);
+  - omlegbare, vergrendelde wissels (toets 7); openrijden geeft een noodremming;
+  - conflictdetectie voor AI-treinen, dwergsein bij het uitrijden, stootjukken;
+  - opgestelde wagens met echte voertuiglengtes; koppelen (8), ontkoppelen (9) en kopmaken (6).
+  - Er zijn geen verbindingen verzonnen.
+- **Cabine:**
+  - koude start met een volledige opstartvolgorde: batterij, stuurpost, hulpcompressor, pantograaf, hoofdschakelaar, compressor, hoofdleiding, remproef;
+  - moeilijkheidsgraden Beginner, Normaal, **Realistisch** (nieuw) en Expert;
+  - checklist, DMI en extra meters in de HUD.
+- **Gebeurtenissen:**
+  - nieuw: lage adhesie (bladeren of ijzel), bovenleidingsstoring, deurstoring, defect aan de eigen trein, perronwijziging, vertraging en evacuatie (zonder slachtoffers);
+  - frequentie en zwaarte instelbaar in de instellingen.
+- **Geluid:**
+  - `tools/assets/import_sounds.py`: import van WAV/FLAC/MP3/M4A met licentiecontrole (geen NC/ND; SA alleen expliciet), normalisatie, lus, SHA-256-manifest en CREDITS;
+  - nieuwe geluidsrollen in de motor, elk met synthetische terugval.
+- **Live 2.0:**
+  - echte vertrekken sturen AI-treinen: vertraging, afschaffing (alleen nog niet vertrokken treinen) en perronwijziging;
+  - voertuigposities worden op het spoor gelegd (≤ 80 m), met het type gps, geschat of gepland.
+- **OVFlow en Wheaterflow:**
+  - de 9.1-tekst die ze als niet-gevonden publieke API behandelde, is gecorrigeerd: het zijn eigen projecten van de eigenaar;
+  - configureerbare adapters (`server/hub/providers/ownProjects.mjs`, `config/*.example.json`); het token staat alleen in een omgevingsvariabele;
+  - de endpoints zijn nog niet bekend.
+- **Prestaties:**
+  - GLB-lader met meshopt en Draco (decoders van three r187);
+  - optionele compressietool `tools/assets/compress_glb.mjs`, niet toegepast op de game-assets.
+- **Tests:**
+  - 7 nieuwe unit-testbestanden (29 tests);
+  - e2e `shunt92.cjs` en `pro92.cjs`;
+  - stationscheck voor 6 Belgische stations.
+
 ## 9.1 – LIVE EUROPE (branch `live-91`)
 - **Drie wereldmodi** in het ritscherm: **Live World** (echte klok, echt weer, echte vertrekken), **Simulatie** (zoals voorheen) en **Offline** (geen enkel netwerkverzoek; live weer uitgeschakeld). Zie `docs/LIVE.md`.
 - **RailWorld API Hub** (`/api/v1`, in `server.mjs`, map `server/hub/`): één toegangspunt voor alle live bronnen, zonder externe pakketten:

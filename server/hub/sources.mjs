@@ -41,8 +41,26 @@ export const SOURCES = {
     attribution: 'Duitse dienstregeling: gtfs.de, gegevens DELFI e.V. (CC BY 4.0)', key: { required: false },
     verified: 'Feed gedownload; attributions.txt: DELFI e.V., GTFS.de, OpenStreetMap',
   },
+  // 9.2: eigen projecten van de eigenaar (geen publieke aanbieders). Licentie en voorwaarden bepaalt de eigenaar zelf.
+  ovflow: {
+    name: 'OVFlow (eigen project)', kind: 'realtime-dienstregeling / voertuigposities', countries: ['configureerbaar'], url: null,
+    endpoint: 'RW_OVFLOW_URL of RW_OVFLOW_CONFIG (zie docs/OWN-APIS.md)',
+    license: 'Eigen project van de eigenaar – voorwaarden door de eigenaar te bevestigen',
+    commercial: 'door de eigenaar te bepalen', commercialNote: 'Eigen project; bij gebruik van externe brongegevens binnen OVFlow gelden ook de licenties van die bronnen.',
+    attribution: 'Gegevens: OVFlow', key: { env: 'RW_OVFLOW_TOKEN', required: false },
+    verified: 'Adapter met nep-API getest (tests/ownapis92.test.mjs). Echte endpoints: wacht op API-documentatie van de eigenaar.',
+  },
+  wheaterflow: {
+    name: 'Wheaterflow (eigen project)', kind: 'weer', countries: ['configureerbaar'], url: null,
+    endpoint: 'RW_WHEATERFLOW_URL of RW_WHEATERFLOW_CONFIG (zie docs/OWN-APIS.md)',
+    license: 'Eigen project van de eigenaar – voorwaarden door de eigenaar te bevestigen',
+    commercial: 'door de eigenaar te bepalen', commercialNote: 'Eigen project; bij gebruik van externe weerbronnen binnen Wheaterflow gelden ook de licenties van die bronnen.',
+    attribution: 'Weer: Wheaterflow', key: { env: 'RW_WHEATERFLOW_TOKEN', required: false },
+    verified: 'Adapter met nep-API getest (tests/ownapis92.test.mjs). Echte endpoints: wacht op API-documentatie van de eigenaar.',
+  },
+  // Los van Wheaterflow: het publieke WeatherFlow-Tempest-weerstation (optioneel, ongewijzigd sinds 9.1)
   weatherflow: {
-    name: 'WeatherFlow Tempest', kind: 'weer (eigen weerstation)', countries: ['*'], url: 'https://weatherflow.github.io/Tempest/api/',
+    name: 'WeatherFlow Tempest (los van Wheaterflow)', kind: 'weer (eigen weerstation)', countries: ['*'], url: 'https://weatherflow.github.io/Tempest/api/',
     endpoint: 'https://swd.weatherflow.com/swd/rest/observations/station/{id}',
     license: 'Persoonlijk token voor het eigen station; voorwaarden van WeatherFlow',
     commercial: 'nee (persoonlijk)', commercialNote: 'Een persoonlijk token is bedoeld voor je eigen station; voor een commercieel product is een aparte overeenkomst met WeatherFlow nodig.',
@@ -57,7 +75,6 @@ export const RESEARCHED = [
   { name: 'DB API Marketplace (Timetables/RIS)', countries: ['DE'], status: 'niet geïntegreerd', why: 'Vereist client-id en sleutel; de host is in de ontwikkelomgeving niet toegelaten.' },
   { name: 'opentransportdata.swiss (GTFS-RT)', countries: ['CH'], status: 'niet geïntegreerd', why: 'Vereist een API-sleutel; host niet toegelaten.' },
   { name: 'Entur (NO)', countries: ['NO'], status: 'niet geïntegreerd', why: 'Geen speelbaar land; host niet toegelaten.' },
-  { name: '"OVFlow"', countries: [], status: 'niet gevonden', why: 'Geen databron met deze naam gevonden; mogelijk wordt OVapi of NDOV bedoeld (beide verwerkt via OVapi).' },
 ];
 export function keyStatus() {
   return Object.fromEntries(Object.entries(SOURCES).map(([id, s]) => [id, { needsKey: !!s.key?.required, env: s.key?.env || null, present: s.key?.env ? !!process.env[s.key.env] : null, requiredForCommercial: !!s.key?.requiredForCommercial }]));

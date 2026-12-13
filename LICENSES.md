@@ -67,6 +67,15 @@ Er worden **geen** live gegevens in het pakket meegeleverd. De API Hub haalt ze 
 * **OVapi GTFS-Realtime** (Nederland, bron NDOV Loket): geen licentie in de realtime-feed zelf vermeld; de NDOV-brongegevens zijn open data. Vóór 10.0 bevestigen.
 * **OVapi GTFS statisch**: CC0-1.0 volgens `licenses.txt` in de feed (gelezen op 13-12-2026); `shapes.txt` ODbL (niet gebruikt); `ticketing_*` CC BY-NC-ND 4.0 (**bewust niet gebruikt**).
 * **gtfs.de Fernverkehr** (Duitsland, gegevens DELFI e.V.): CC BY 4.0 volgens gtfs.de; de feed noemt DELFI e.V., GTFS.de en OpenStreetMap in `attributions.txt`. De licentietekst op de website kon vanuit de ontwikkelomgeving niet gelezen worden.
-* **WeatherFlow Tempest** (optioneel): persoonlijk token, voorwaarden van WeatherFlow; niet geschikt voor commercieel gebruik zonder overeenkomst.
+* **OVFlow** en **Wheaterflow** (eigen projecten van de eigenaar, 9.2): voorwaarden en licentie bepaalt de eigenaar; vóór 10.0 vastleggen, inclusief de licenties van de bronnen die deze projecten zelf gebruiken.
+* **WeatherFlow Tempest** (optioneel, los van Wheaterflow): persoonlijk token, voorwaarden van WeatherFlow; niet geschikt voor commercieel gebruik zonder overeenkomst.
 * **GTFS-realtime.proto**: Apache-2.0 (Google), alleen als specificatie gebruikt. De decoder is eigen code zonder externe pakketten.
 * **Nieuwe code in 9.1** (API Hub, protobuf-/ZIP-lezer, Live World, live-kaart): eigen werk.
+
+## 9.2 Railway Simulation Pro
+- `vendor/three/addons/libs/meshopt_decoder.module.js`: meshoptimizer-decoder, © Arseny Kapoulkine, **MIT**. Overgenomen uit three.js r187 (npm-pakket `three`).
+- `vendor/three/addons/libs/draco/gltf/*` (Draco-decoder): © Google, **Apache-2.0**. Ook uit three.js r187.
+- `vendor/three/addons/loaders/DRACOLoader.js`: three.js, **MIT**.
+- `tools/assets/compress_glb.mjs` gebruikt `@gltf-transform` en `meshoptimizer` (**MIT**). Dat zijn alleen ontwikkelhulpmiddelen en ze worden niet met het spel meegeleverd.
+- **Geluiden:** `tools/assets/import_sounds.py` accepteert alleen CC0, publiek domein, CC BY 3.0/4.0 en eigen opnames. NC en ND worden geweigerd; SA alleen met `--allow-sa`. Per bestand worden een SHA-256-checksum, de bron, de auteur en de bewerkingen vastgelegd in `assets/audio/manifest.json` en `assets/audio/CREDITS.md`. In 9.2 zijn er nog geen externe geluiden toegevoegd.
+- **OVFlow en Wheaterflow** zijn eigen projecten van de eigenaar. Hun gebruiksvoorwaarden gelden zoals de eigenaar ze bepaalt. Het spel bevat alleen adaptercode en geen gegevens van die projecten.

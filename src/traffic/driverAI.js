@@ -27,7 +27,8 @@ export function limitAt(ctx, t, s) {
   if (t.zs1Until != null && t.dir * (t.zs1Until - s) > -5) v = Math.min(v, 40);
   return v;
 }
-export function currentLimit(ctx, t) { let v = 999; const n = Math.ceil(t.len / LB); for (let k = 0; k <= n; k++) v = Math.min(v, limitAt(ctx, t, t.sFront - t.dir * Math.min(k * LB, t.len))); return v; }
+export function currentLimit(ctx, t) { let v = t.siding || t.shunting ? 40 : 999; // 9.2: zijspoor/rangeerbeweging max. 40 km/h
+  const n = Math.ceil(t.len / LB); for (let k = 0; k <= n; k++) v = Math.min(v, limitAt(ctx, t, t.sFront - t.dir * Math.min(k * LB, t.len))); return v; }
 
 // doelen vooruit: [{dist, v(km/h), kind}]
 export function targetsAhead(ctx, t, range = 7000) {
@@ -43,6 +44,13 @@ export function targetsAhead(ctx, t, range = 7000) {
     }
   }
   if (t.endS != null) { const dist = d * (t.endS - s0); if (dist < range + 2000) out.push({ dist: dist + 400, v: 0, kind: 'end' }); }
+  // 9.2 netwerk: AI-treinen stoppen vóór een afbuigend liggende zijspoorwissel of een voertuig dat het profiel raakt;
+  // in een zijspoor: stootjuk als doel (eind van het spoor)
+  if (ctx.net) { if (!t.player) { for (const x of ctx.net.targetsFor(t, ctx.allTrains ? ctx.allTrains() : [])) out.push(x); }
+    else if (t.siding) { const sp = t.siding, into = Math.sign(sp.stubS - sp.swS), mv = (Math.sign(t.phys?.v || 0) || (t.phys?.ctl?.reverser ?? 1) || 1) * d, lead = mv === d ? s0 : s0 - d * t.len;
+      if (mv === into) { out.push({ dist: Math.abs(sp.stubS - lead) - 3, v: 0, kind: 'end' });
+        for (const c of ctx.net.cuts) if (c.siding === sp) { const e = into * (c.sNear - lead); if (e > -0.5) out.push({ dist: Math.max(0, e - 1), v: 3, kind: 'cut' }); } } // koppelsnelheid ≤ 3 km/h
+      else if (!ctx.net.exitClear(sp, ctx.allTrains ? ctx.allTrains() : [], t)) out.push({ dist: Math.max(0, Math.abs(sp.swS - lead) - 20), v: 0, kind: 'signal', why: 'dwergsein' }); } }
   return out;
 }
 

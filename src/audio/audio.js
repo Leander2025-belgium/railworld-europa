@@ -79,6 +79,16 @@ export class Audio {
     S.set(ride, mv * Math.min(1, kmh / 40) * (sp === 'interior' ? 0.45 : sp === 'cab' ? 0.25 : 0), clamp(0.8 + kmh / 400, 0.8, 1.3), t, 0.4);
     S.set(hall, (st.stationNear || 0) * (sp === 'station' ? 0.5 : 0.15), 1, t, 1.0);
     const isD = prof === 'diesel' || prof === 'diesel218'; S.set(dsl, isD ? (0.25 + (st.trac || 0) * 0.35) * near : 0, isD ? 1 + (st.trac || 0) * 0.45 : 1, t, 0.3);
+    // 9.2: extra rollen voor eigen/geïmporteerde opnames (tools/assets/import_sounds.py). Ontbreekt een opname, dan blijft de synthetische klank.
+    const inC = sp === 'cab' ? 1 : sp === 'interior' ? 0.6 : 0.35 * near, trac = Math.abs(st.trac || 0), brk = st.brake || 0;
+    const mot = L('traction_motor', this.trainBus); S.set(mot, !isD ? trac * inC * Math.min(1, kmh / 8 + 0.2) : 0, clamp(0.5 + kmh / 140, 0.5, 2), t, 0.25);       // tractiemotoren/omvormer: toonhoogte volgt toerental
+    const cmp = L('compressor', this.trainBus); S.set(cmp, st.compressor ? 0.5 * inC : 0, 1, t, 0.4);
+    const fan = L('cooling_fans', this.trainBus); S.set(fan, (trac > 0.05 || (st.ed || 0) > 1000 ? 0.35 : 0.12) * inC * (st.powered === false ? 0 : 1), 1, t, 1.2);
+    const squeal = L('brake_squeal', this.trainBus); S.set(squeal, brk > 0.15 && kmh > 1 && kmh < 25 ? brk * (1 - kmh / 25) * 0.6 * (sp === 'outside' ? near : 0.5) : 0, 1, t, 0.15);
+    const flange = L('flange_squeal', this.trainBus); S.set(flange, st.radius && Math.abs(st.radius) < 400 && kmh > 10 ? Math.min(1, 300 / Math.abs(st.radius)) * 0.4 * (sp === 'outside' ? near : 0.3) : 0, 1, t, 0.3);
+    const wind = L('wind_train', this.envBus); S.set(wind, mv * Math.min(1, kmh / 250) * (sp === 'outside' ? 0.6 * near : sp === 'cab' ? 0.35 : 0.15), clamp(0.7 + kmh / 400, 0.7, 1.4), t, 0.5);
+    const rain = L('rain_roof', this.envBus); S.set(rain, (st.rain || 0) * (sp === 'cab' || sp === 'interior' ? 0.6 : 0.35), 1, t, 1.5);
+    const tun = L('tunnel_roar', this.trainBus); S.set(tun, (st.tunnel || 0) * mv * Math.min(1, kmh / 80) * 0.6, clamp(kmh / 100, 0.6, 1.4), t, 0.3);
   }
   // overwegen in de buurt: land-specifiek waarschuwingssignaal, ruimtelijk geplaatst (HRTF)
   crossing(c, rel) {
@@ -98,6 +108,8 @@ export class Audio {
   pantoUp() { this.click(0.15, 1); this.tone([50, 100], 1.5, 'sine', 0.05, 300); }
   warn() { this.tone([1000, 1200], 0.3, 'square', 0.08, 4000); }
   pzbBuzz() { this.tone([880], 0.25, 'square', 0.1, 3000); }
+  // 9.2 cabinesignalen van de treinbeïnvloeding (synthetisch; eigen opnames via de geluidsimport)
+  atpSound(kind) { if (kind === 'bell') { this.tone([1760, 2637], 0.5, 'sine', 0.12, 8000); } else if (kind === 'horn') { this.tone([620, 740], 1.2, 'sawtooth', 0.09, 2500); } else if (kind === 'beep') { this.tone([1200], 0.18, 'sine', 0.1, 6000); } else if (kind === 'trip') { this.tone([440, 330], 0.8, 'square', 0.1, 2000); } }
   thunder(dist = 1) { if (!this.ctx) return; const c = this.ctx, t = c.currentTime, s = c.createBufferSource(); s.buffer = this.brown; const f = c.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 220; const g = c.createGain(); g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(0.6 / dist, t + 0.2); g.gain.exponentialRampToValueAtTime(0.001, t + 4.5); s.connect(f); f.connect(g); g.connect(this.envBus); s.start(t); s.stop(t + 4.6); }
   chime() { if (!this.ctx) return; [784, 659, 523].forEach((f, i) => setTimeout(() => this.tone([f], 0.7, 'sine', 0.14, 5000, this.voiceBus), i * 380)); }
   // ruimtelijke AI-trein (positie relatief aan de luisteraar)

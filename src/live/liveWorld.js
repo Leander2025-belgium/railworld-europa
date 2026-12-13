@@ -6,9 +6,10 @@
 // - Storingen in de gesimuleerde dienst komen vaker voor naarmate het echte net vertraagd is (aandeel ≥ 5 min).
 // Zonder hub: alleen live weer (rechtstreeks), de rest blijft gesimuleerd – het spel meldt dat één keer.
 import { live, BOARD_COVERAGE, epochToGameTime } from './liveClient.js';
-const REFRESH = 60, STATS_EVERY = 300, MAX_STATIONS = 3;
+import { matchDepartures, applyLive, snapVehicle } from './liveSync.js';
+const REFRESH = 60, STATS_EVERY = 300, MAX_STATIONS = 3, VEH_EVERY = 90;
 export class LiveWorld {
-  constructor(game, route, client = live, toast = () => { }) { this.g = game; this.route = route; this.toast = toast; this.c = client; this.boards = new Map(); this.t = REFRESH; this.ts = 0; this.announced = new Set(); this.queue = []; this.annT = 0; this.stats = null; this.ok = null; this.busy = false; this.log = []; this.baseRate = game.disruptions?.rate ?? 1; }
+  constructor(game, route, client = live, toast = () => { }) { this.g = game; this.route = route; this.toast = toast; this.c = client; this.boards = new Map(); this.t = REFRESH; this.ts = 0; this.announced = new Set(); this.queue = []; this.annT = 0; this.stats = null; this.ok = null; this.busy = false; this.log = []; this.baseRate = game.disruptions?.rate ?? 1; this.matched = new Set(); this.syncLog = []; this.vehicles = []; this.tv = VEH_EVERY - 10; }
   async start() {
     this.ok = await this.c.probe(true);
     this.toast(this.ok ? `🌍 Live World · Live Hub ${this.c.state.version || ''} verbonden` : `🌍 Live World · Live Hub niet bereikbaar (${this.c.state.error || '?'}) – alleen live weer; dienstregeling gesimuleerd`, this.ok ? 'good' : 'info');
@@ -24,15 +25,31 @@ export class LiveWorld {
     if (!this.ok) return; this.t += dtReal; this.ts += dtReal; this.annT -= dtReal;
     if (this.t >= REFRESH && !this.busy) { this.t = 0; this.refresh(); }
     if (this.ts >= STATS_EVERY) { this.ts = 0; this.refreshStats(); }
+    this.tv += dtReal; if (this.tv >= VEH_EVERY && !this.vbusy) { this.tv = 0; this.refreshVehicles(); }
     if (this.queue.length && this.annT <= 0) { const a = this.queue.shift(); this.annT = 40; this.g.announceStation(a.st, a.text, a.text, a.lang); }
   }
   async refresh() {
     this.busy = true;
     try { await Promise.all(this.stationsOfInterest().map(async st => {
-      try { const b = await this.c.board(st); this.boards.set(st.id, { at: Date.now(), raw: b }); this.react(st, b); }
+      try { const b = await this.c.board(st); this.boards.set(st.id, { at: Date.now(), raw: b }); this.react(st, b); this.sync(st, b); }
       catch (e) { this.log.push({ st: st.id, error: e.message, at: Date.now() }); if (this.log.length > 20) this.log.shift(); } }));
       this.crowd();
     } finally { this.busy = false; }
+  }
+  // 9.2 Live 2.0: echte vertragingen/afschaffingen/perronwijzigingen sturen de gesimuleerde AI-treinen (alleen realtime-bronnen)
+  sync(st, b) {
+    if (b.kind !== 'realtime' || !this.g.runs || !this.g.traffic) return; const items = this.boardFor(st.id); if (!items) return;
+    const sv = this.g.infra?.stationById[st.id]; const ms = matchDepartures(this.g.runs, st.id, items.filter(d => d.time >= this.g.time - 120), this.matched);
+    for (const m of ms) { const r = applyLive(m, this.g.traffic, sv, this.g.platformChanges); if (r.changes.length) { this.syncLog.push({ st: st.id, ...r, at: Date.now() }); if (this.syncLog.length > 40) this.syncLog.shift(); } }
+  }
+  // 9.2 Live 2.0: echte voertuigposities binnen het gebied van de route, geprojecteerd op het tracé (GPS / geschat / gepland)
+  async refreshVehicles() {
+    const R = this.route?.stations || []; if (!R.length || !this.g.route) return; this.vbusy = true;
+    try { const lat = R.map(s => s.lat), lon = R.map(s => s.lon), pad = 0.05;
+      const bbox = [Math.min(...lon) - pad, Math.min(...lat) - pad, Math.max(...lon) + pad, Math.max(...lat) + pad];
+      const r = await this.c.vehicles(bbox, [...new Set(R.map(s => s.cc))].join(','));
+      this.vehicles = (r.items || []).map(v => snapVehicle(this.g.route, v)).filter(v => v && v.onRoute); this.vehAt = Date.now();
+    } catch (e) { this.log.push({ vehicles: true, error: e.message, at: Date.now() }); } finally { this.vbusy = false; }
   }
   async refreshStats() { try { this.stats = await this.c.stats(); const cc = this.route?.country; const s = this.stats.countries?.find(x => x.cc === cc) || this.stats.countries?.[0];
     if (s && this.g.disruptions) this.g.disruptions.rate = this.baseRate * Math.max(0.5, Math.min(3, 0.6 + s.lateShare * 8)); } catch { } }
@@ -64,5 +81,5 @@ export class LiveWorld {
     // stationsgrootte zit al in de basis (StationCrowds.target)
     this.crowdInfo = { station: st.id, departures30: soon.length, occupancy: +o.toFixed(2), factor: +this.g.crowdFactor.toFixed(2) };
   }
-  info() { return { ok: this.ok, hub: this.c.state, boards: [...this.boards].map(([id, b]) => ({ id, at: new Date(b.at).toISOString(), n: b.raw.items.length, kind: b.raw.kind, source: b.raw.meta?.source })), crowd: this.crowdInfo || null, stats: this.stats, rate: this.g.disruptions?.rate, queued: this.queue.length, announced: this.announced.size, errors: this.log.slice(-5) }; }
+  info() { return { ok: this.ok, hub: this.c.state, boards: [...this.boards].map(([id, b]) => ({ id, at: new Date(b.at).toISOString(), n: b.raw.items.length, kind: b.raw.kind, source: b.raw.meta?.source })), crowd: this.crowdInfo || null, stats: this.stats, rate: this.g.disruptions?.rate, queued: this.queue.length, announced: this.announced.size, errors: this.log.slice(-5), sync: this.syncLog.slice(-10), vehicles: { n: this.vehicles.length, byKind: this.vehicles.reduce((a, v) => (a[v.kind] = (a[v.kind] || 0) + 1, a), {}), at: this.vehAt ? new Date(this.vehAt).toISOString() : null } }; }
 }

@@ -4,7 +4,8 @@
 import { Cache } from './cache.mjs'; import { SOURCES, RESEARCHED, keyStatus } from './sources.mjs';
 import { openMeteo } from './providers/openmeteo.mjs'; import { iRail } from './providers/irail.mjs'; import { ovapi } from './providers/ovapi.mjs';
 import { gtfsDe } from './providers/gtfsde.mjs'; import { weatherFlow } from './providers/weatherflow.mjs';
-export const HUB_VERSION = '9.1';
+import { ownProject } from './providers/ownProjects.mjs';
+export const HUB_VERSION = '9.2';
 export function createHub({ dataDir = process.env.RW_DATA_DIR || null, fetchImpl = null, live = process.env.RW_LIVE !== 'off' } = {}) {
   const hub = { cache: new Cache({ dir: dataDir }), fetchImpl, live, started: Date.now(), status: {} };
   for (const id of Object.keys(SOURCES)) hub.status[id] = { calls: 0, ok: 0, errors: 0, lastOk: null, lastError: null, lastErrorAt: null, lastMs: null };
@@ -14,7 +15,7 @@ export function createHub({ dataDir = process.env.RW_DATA_DIR || null, fetchImpl
     try { const r = await fn(); s.ok++; s.lastOk = new Date().toISOString(); s.lastMs = Date.now() - t0; return r; }
     catch (e) { s.errors++; s.lastError = e.message; s.lastErrorAt = new Date().toISOString(); throw e; }
   };
-  const P = { meteo: openMeteo(hub), irail: iRail(hub), ovapi: ovapi(hub), de: gtfsDe(hub), wf: weatherFlow(hub) };
+  const P = { meteo: openMeteo(hub), irail: iRail(hub), ovapi: ovapi(hub), de: gtfsDe(hub), wf: weatherFlow(hub), ovflow: ownProject(hub, 'ovflow'), wxflow: ownProject(hub, 'wheaterflow') };
   hub.providers = P;
   const num = (u, k) => { const v = u.searchParams.get(k); return v == null || v === '' ? NaN : +v; };
   const bboxOf = (u) => { const b = (u.searchParams.get('bbox') || '').split(',').map(Number); return b.length === 4 && b.every(Number.isFinite) ? b : null; };
@@ -24,14 +25,19 @@ export function createHub({ dataDir = process.env.RW_DATA_DIR || null, fetchImpl
   // Geeft { code, body } terug; de aanroeper (server.mjs) verstuurt het.
   hub.route = async (path, u) => {
     if (path === '/api/v1/health') return { code: 200, body: { ok: true, version: HUB_VERSION, live: hub.live, uptimeS: Math.round((Date.now() - hub.started) / 1000), cache: hub.cache.stats } };
-    if (path === '/api/v1/sources') return { code: 200, body: { sources: Object.entries(SOURCES).map(([id, s]) => ({ id, ...s, status: hub.status[id], key: keyStatus()[id] })), researched: RESEARCHED } };
+    if (path === '/api/v1/sources') return { code: 200, body: { sources: Object.entries(SOURCES).map(([id, s]) => ({ id, ...s, status: hub.status[id], key: keyStatus()[id], ...(id === 'ovflow' || id === 'wheaterflow' ? { adapter: { state: P[id === 'ovflow' ? 'ovflow' : 'wxflow'].status, config: P[id === 'ovflow' ? 'ovflow' : 'wxflow'].config } } : {}) })), researched: RESEARCHED } };
     if (path === '/api/v1/weather') {
-      const lat = num(u, 'lat'), lon = num(u, 'lon'); const r = await P.meteo.weather(lat, lon);
+      const lat = num(u, 'lat'), lon = num(u, 'lon');
+      // 9.2: Wheaterflow (eigen project) als primaire bron of op verzoek (?source=wheaterflow); bij een fout terug naar Open-Meteo
+      if (P.wxflow.enabled && Number.isFinite(lat) && Number.isFinite(lon) && (P.wxflow.priority() === 'primary' || u.searchParams.get('source') === 'wheaterflow')) { const w = await settled(P.wxflow.weather(lat, lon)); if (w.ok) return { code: 200, body: { ...w.v.value, station: null, meta: meta(w.v, 'wheaterflow') } }; }
+      const r = await P.meteo.weather(lat, lon);
       let station = null; if (P.wf.enabled && u.searchParams.get('station') === '1') { const w = await settled(P.wf.observation()); if (w.ok) station = { ...w.v.value, ...meta(w.v, 'weatherflow') }; }
       return { code: 200, body: { ...r.value, station, meta: meta(r, 'open-meteo') } };
     }
     if (path === '/api/v1/board') {
       const cc = (u.searchParams.get('cc') || '').toUpperCase(), lat = num(u, 'lat'), lon = num(u, 'lon'), uic = u.searchParams.get('uic');
+      // 9.2: OVFlow (eigen project): primair, op verzoek (?source=ovflow) of als terugval voor landen zonder andere bron
+      if (P.ovflow.covers(cc) && (P.ovflow.priority() === 'primary' || u.searchParams.get('source') === 'ovflow' || !['BE', 'NL', 'DE'].includes(cc))) { const r = await settled(P.ovflow.board({ cc, uic, lat, lon })); if (r.ok) return { code: 200, body: { ...r.v.value, meta: meta(r.v, 'ovflow') } }; }
       if (cc === 'BE') { const r = await P.irail.board(uic); return { code: 200, body: { ...r.value, meta: meta(r, 'irail') } }; }
       if (cc === 'NL') { const r = await P.ovapi.board(lat, lon); return { code: 200, body: { ...r.value, meta: meta(r, 'ovapi-gtfs-rt') } }; }
       if (cc === 'DE') { const r = await P.de.board(lat, lon); return { code: 200, body: { ...r.value, meta: meta(r, 'gtfs-de', { note: 'geplande tijden, geen realtime' }) } }; }
@@ -45,6 +51,7 @@ export function createHub({ dataDir = process.env.RW_DATA_DIR || null, fetchImpl
       if (want.has('NL') && over(3.2, 50.7, 7.3, 53.7)) jobs.push(['ovapi-gtfs-rt', P.ovapi.vehicles(bbox)]);
       if (want.has('DE') && over(5.8, 47.2, 15.1, 55.1)) jobs.push(['gtfs-de', P.de.vehicles(bbox)]);
       if (want.has('BE') && over(2.5, 49.4, 6.5, 51.6)) jobs.push(['irail', P.irail.vehicles(bbox)]);
+      if (P.ovflow.enabled && [...want].some(c => P.ovflow.covers(c))) jobs.push(['ovflow', P.ovflow.vehicles(bbox)]);
       const items = [], sources = [];
       // tijdbudget per bron: een trage bron (bv. koude iRail-opbouw) blokkeert de rest niet; ze laadt op de achtergrond verder (gedeelde cache)
       const budget = +(process.env.RW_HUB_BUDGET_MS || 12000); const late = Symbol('late');

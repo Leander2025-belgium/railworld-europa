@@ -70,9 +70,17 @@ export const NATIONAL = {
   NL: { vig: { name: 'Dodeman', t1: 60, t2: 62.5, t3: 65 }, style: 'nl', speedAtSignal: 'number', aspects: { Hp0: 'Rood', Ks1: 'Groen', Ks2: 'Geel', Zs1: 'Wit (op zicht)' } },
   FR: { vig: { name: 'VACMA', t1: 55, t2: 57.5, t3: 60 }, style: 'fr', speedAtSignal: 'none', aspects: { Hp0: 'Carré / sémaphore', Ks1: 'Voie libre', Ks2: 'Avertissement', Zs1: 'Rouge clignotant (marche à vue)' } },
   DK: { vig: { name: 'Dødmand', t1: 60, t2: 62.5, t3: 65 }, style: 'dk', speedAtSignal: 'aspect', aspects: { Hp0: 'Stop', Ks1: 'Kør', Ks2: 'Kør med forsigtighed', Zs1: 'Hvidt blink (forbikørsel)' }, speedAspect: 'Kør' },
+  // 9.2: overige landen (seinvorm vereenvoudigd, zie SYSTEM_INFO in systems.js)
+  GB: { vig: { name: 'DSD/DRA', t1: 60, t2: 62.5, t3: 65 }, style: 'gb', speedAtSignal: 'none', aspects: { Hp0: 'Danger (red)', Ks1: 'Clear (green)', Ks2: 'Caution (single yellow)', Zs1: 'Position light (proceed on sight)', YY: 'Preliminary caution (double yellow)' } },
+  IT: { vig: { name: 'VACMA', t1: 55, t2: 57.5, t3: 60 }, style: 'it', speedAtSignal: 'none', aspects: { Hp0: 'Via impedita (rosso)', Ks1: 'Via libera (verde)', Ks2: 'Avviso (giallo)', Zs1: 'Avanzamento (bianco)' } },
+  ES: { vig: { name: 'Hombre muerto', t1: 55, t2: 57.5, t3: 60 }, style: 'it', speedAtSignal: 'none', aspects: { Hp0: 'Parada', Ks1: 'Vía libre', Ks2: 'Anuncio de parada', Zs1: 'Rebase autorizado' } },
+  SE: { vig: { name: 'Förarkontroll', t1: 60, t2: 62.5, t3: 65 }, style: 'se', speedAtSignal: 'none', aspects: { Hp0: 'Stopp', Ks1: 'Kör 80/fri', Ks2: 'Vänta stopp', Zs1: 'Rangering tillåten' } },
+  PL: { vig: { name: 'Czuwak', t1: 60, t2: 62.5, t3: 65 }, style: 'osjd', speedAtSignal: 'none', aspects: { Hp0: 'S1 Stój', Ks1: 'S2 Jazda z największą dozwoloną prędkością', Ks2: 'S5 Następny semafor wskazuje Stój', Zs1: 'Sz sygnał zastępczy' } },
+  CZ: { vig: { name: 'Živák', t1: 60, t2: 62.5, t3: 65 }, style: 'osjd', speedAtSignal: 'none', aspects: { Hp0: 'Stůj', Ks1: 'Volno', Ks2: 'Výstraha', Zs1: 'Přivolávací návěst' } },
+  HU: { vig: { name: 'Éberségi', t1: 60, t2: 62.5, t3: 65 }, style: 'osjd', speedAtSignal: 'none', aspects: { Hp0: 'Megállj', Ks1: 'Szabad', Ks2: 'Megállj várható', Zs1: 'Hívójelzés' } },
 };
 export function nationalRules(cc) { return NATIONAL[cc] || NATIONAL.DE; }
-export function aspectLabel(aspect, cc, speed) { const N = nationalRules(cc), base = N.aspects[aspect] || aspect; if (!speed || aspect === 'Hp0') return base;
+export function aspectLabel(aspect, cc, speed, pre) { const N = nationalRules(cc); if (pre && aspect === 'Ks1' && N.aspects.YY) aspect = 'YY'; const base = N.aspects[aspect] || aspect; if (!speed || aspect === 'Hp0') return base;
   if (N.speedAtSignal === 'Zs3') return base + ' · Zs 3 ' + speed; if (N.speedAspect && aspect === 'Ks1') return N.speedAspect + ' ' + speed; return base + ' · ' + speed; }
 
 // ---------------- SIFA / dodemansinrichting ----------------

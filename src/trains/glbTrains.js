@@ -2,10 +2,10 @@
 // Laadt alleen de modellen van treinen die in de rit voorkomen. Elk model levert drie LOD's, een wielstel en een deurblad;
 // builder.carTemplate gebruikt ze in plaats van de procedurele carrosserie. Mislukt het laden, dan blijft de procedurele trein.
 import * as THREE from 'three';
-import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { makeGLTFLoader } from '../rendering/gltf.js';
 import { TRAIN_GLASS, LAMP, clearTemplateCache } from './builder.js';
 
-export const MODELS = new Map(); let manifest = null; const loader = new GLTFLoader(); const MATS = new Map();
+export const MODELS = new Map(); let manifest = null; const loader = makeGLTFLoader(); const MATS = new Map();
 export const glbEnabled = { on: true };
 function partsOf(node) { const out = []; node.updateMatrixWorld(true); node.traverse(o => { if (!o.isMesh) return; const g = o.geometry.clone(); g.applyMatrix4(o.matrixWorld); out.push({ geo: g, mat: mapMat(o.material) }); }); return out; }
 function mapMat(m) { // glas en lampen delen het spelmateriaal (nachtverlichting, koplampen aan/uit)

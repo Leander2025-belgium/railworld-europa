@@ -71,7 +71,7 @@ test('cache: vers, verlopen → herladen, fout → oude waarde als "stale", geli
 const res = (status, body, headers = {}) => ({ ok: status >= 200 && status < 300, status, headers: { get: (k) => headers[k.toLowerCase()] ?? null }, arrayBuffer: async () => Buffer.from(typeof body === 'string' ? body : JSON.stringify(body)) });
 test('ophalen: herhaalt bij 503/429 (Retry-After), niet bij 404; generieke User-Agent', async () => {
   let calls = 0, ua = null; const f = async (u, o) => { calls++; ua = o.headers['User-Agent']; return calls < 3 ? res(calls === 1 ? 503 : 429, '', { 'retry-after': '0' }) : res(200, 'ok'); };
-  const r = await httpGet('https://a.test/x', { fetchImpl: f, retries: 3 }); assert.equal(r.body.toString(), 'ok'); assert.equal(calls, 3); assert.match(ua, /^RailWorldEurope-Hub\/9\.1/); assert.doesNotMatch(ua, /@/);
+  const r = await httpGet('https://a.test/x', { fetchImpl: f, retries: 3 }); assert.equal(r.body.toString(), 'ok'); assert.equal(calls, 3); assert.match(ua, /^RailWorldEurope-Hub\/9\.2/); assert.doesNotMatch(ua, /@/);
   calls = 0; await assert.rejects(httpGet('https://a.test/y', { fetchImpl: async () => { calls++; return res(404, ''); }, retries: 3 }), /HTTP 404/); assert.equal(calls, 1);
 });
 test('hub: weer (WMO → speltype), Belgisch bord genormaliseerd, foutmeldingen en offline-stand', async () => {

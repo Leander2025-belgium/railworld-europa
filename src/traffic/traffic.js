@@ -2,6 +2,7 @@
 // wachten voor rode seinen; een automatische treindienstleider stelt rijwegen in en regelt inhalingen.
 import { clamp, Rng } from '../core/util.js';
 import { TrainPhysics, SteamBoiler } from '../physics/trainPhysics.js';
+import { SUPPLY } from '../physics/consist.js';
 import { aiControl, currentLimit } from './driverAI.js';
 import { trainSpec, profilePos } from './timetable.js';
 import { Interlocking } from '../signalling/interlocking.js';
@@ -27,7 +28,7 @@ export class TrafficSim {
   constructor(ctx, runs, catalog, opts = {}) {
     this.ctx = ctx; this.runs = runs; this.catalog = catalog; this.trains = []; this.byId = new Map();
     this.ilk = ctx.ilk || new Interlocking(ctx.infra); ctx.ilk = this.ilk;
-    this.ctx.tsr = this.ctx.tsr || []; this.ctx.adhesion = 1;
+    this.ctx.tsr = this.ctx.tsr || []; this.ctx.adhesion = 1; this.ctx.allTrains = () => this.trains; // 9.2: voor conflictdetectie in het netwerk
     this.manual = new Set(); this.holds = new Map(); this.listeners = []; this.time = 0; this.runIdx = 0; this.rng = new Rng(opts.seed ?? 11);
     this.maxTrains = opts.maxTrains ?? 70; this.log = [];
     for (const d of [1, -1]) ctx.infra['sig' + d] = ctx.infra.signals.filter(s => s.dir === d && s.kind !== 'distant').sort((a, b) => d * (a.s - b.s));
@@ -96,6 +97,7 @@ export class TrafficSim {
   }
   // ---------- hoofdstap ----------
   step(dt) {
+    this.ctx.net?.step(dt); // 9.2: wisselomloop zijsporen
     this.time += dt; const T = this.time, ctx = this.ctx, inf = ctx.infra;
     // spawnen volgens dienstregeling
     while (this.runIdx < this.runs.length && this.runs[this.runIdx].spawnTime <= T) {
@@ -129,9 +131,10 @@ export class TrafficSim {
     const locked = t.doors > 0 || t.doorTarget > 0;
     if (locked) { t.phys.ctl.power = 0; if (Math.abs(t.phys.v) < 0.5) t.phys.ctl.brake = Math.max(t.phys.ctl.brake, 0.4); }
     // fysica
-    const env = { grade: t.gradeNow, radius: r.radiusAt(t.sFront), adhesion: ctx.adhesion ?? 1 };
+    const env = { noCatenary: ctx.noPowerAt ? ctx.noPowerAt(t.sFront - t.dir * t.len / 2) : false, grade: t.gradeNow, radius: r.radiusAt(t.sFront), adhesion: (ctx.adhesion ?? 1) * (ctx.adhesionAt ? ctx.adhesionAt(t.sFront) : 1), supply: t.player ? (SUPPLY[r.countryAt ? r.countryAt(t.sFront) : 'DE'] || 'AC15') : undefined }; // 9.2: lokale adhesie (gebeurtenissen), voedingssysteem
     if (t.boiler) { t.boiler.step(dt, t.phys.v, 0); env.steamForce = t.boiler.force(t.phys.v, t.spec.phys.tractiveKN * 1000); env.tractionOverride = t.boiler.regulator; }
     const prevS = t.sFront; const dd = t.phys.step(dt, env); t.sFront += t.dir * dd;
+    if (ctx.net && t.player) { for (const e of ctx.net.updateTrain(t, prevS)) { if (e.type === 'buffer' || e.type === 'cut') { e.v = Math.abs(t.phys.v); t.sFront = prevS; t.phys.v = 0; } this.emit('net', { train: t, ...e }); } t.offMain = !!t.siding && !ctx.net.fouls(t); } // 9.2 zijsporen
     t.odometer = (t.odometer || 0) + Math.abs(dd);
     // magneten / seinpassage
     const ms = inf.magnets[t.dir];
@@ -172,6 +175,7 @@ export class TrafficSim {
     t.delay = stop.arr != null ? Math.max(0, this.time - stop.arr) : 0;
     const minDwell = t.run.freight ? 30 : 25;
     t.dwellUntil = stop.dep != null ? Math.max(stop.dep, this.time + minDwell) : this.time + 75;
+    if (t.extraDwell) { t.dwellUntil += t.extraDwell; t.extraDwell = 0; } // 9.2: vertraging door een gebeurtenis
     if (!t.run.freight) t.doorTarget = 1; else if (stop.dep == null) { t.doorTarget = 0; }
     this.emit('arrive', { train: t, stop, idx: t.stopIdx });
   }

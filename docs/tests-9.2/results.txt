@@ -1,0 +1,39 @@
+# pro92 WebGL2
+webgl2 ride {"backend":"webgl2","t0":46800.1,"arrived":true,"gameMin":794.7,"s":23913,"stops":[],"events":["pzb"],"spad":false,"delay":0,"energyKWh":450.9,"minutes":14.7,"errors":[]}
+webgl2 cold {"backend":"webgl2","initial":{"level":"expert","powered":false,"mr":2,"bp":0,"panto":false,"main":false,"ready":false},"pantoRefused":true,"brakeTest":true,"ready":true,"reached40":true,"stopped":true,"steps":["battery","control","brakeTest","brakeTestOk"],"errors":[]}
+webgl2 red {"backend":"webgl2","signal":{"id":"S2","aspect":"Hp0","dist":40,"dep":149.96666666666715},"intervened":false,"aspectNow":"Hp0","distToSignal":40,"spad":false,"atp":"TBL1+","events":[],"errors":[]}
+webgl2 res [{"vp":"1920x1080","backend":"webgl2","overflowX":false,"panels":[[12,300],[1494,1908]],"inView":true,"errors":[]},{"vp":"1280x720","backend":"webgl2","overflowX":false,"panels":[[12,232],[952,1268]],"inView":true,"errors":[]},{"vp":"1024x768","backend":"webgl2","overflowX":false,"panels":[[12,246],[722,1012]],"inView":true,"errors":[]},{"vp":"390x844","backend":"webgl2","overflowX":false,"panels":[[12,232],[0,0]],"inView":true,"errors":[]}]
+ALLES GESLAAGD
+# pro92 WebGL2 red (herhaald na scenariofix)
+webgl2 red {"backend":"webgl2","signal":{"id":"S2","aspect":"Hp0","dist":40,"dep":149.96666666666715},"moved":true,"vMax":23.7,"intervened":true,"hudAtIntervention":{"emergency":true,"nat":{"service":false,"emergency":true},"pzb":{"emergency":false}},"aspectNow":"Hp0","distToSignal":-36.2,"spad":true,"atp":"TBL1+","events":["pzb","spad","missed"],"errors":[]}
+# pro92 WebGPU
+webgpu ride {"backend":"webgpu","t0":46800.1,"arrived":true,"gameMin":794.7,"s":23913,"stops":[],"events":["pzb"],"spad":false,"delay":0,"energyKWh":451,"minutes":14.7,"errors":[]}
+webgpu cold {"backend":"webgpu","initial":{"level":"expert","powered":false,"mr":2,"bp":0,"panto":false,"main":false,"ready":false},"pantoRefused":true,"brakeTest":true,"ready":true,"reached40":true,"stopped":true,"steps":["battery","control","brakeTest","brakeTestOk"],"errors":[]}
+webgpu red {"backend":"webgpu","signal":{"id":"S2","aspect":"Hp0","dist":40,"dep":150},"moved":true,"vMax":24.4,"intervened":true,"hudAtIntervention":{"emergency":true,"nat":{"service":false,"emergency":true},"pzb":{"emergency":false}},"aspectNow":"Hp0","distToSignal":-36.3,"spad":true,"atp":"TBL1+","events":["pzb","spad","missed"],"errors":[],"overrunM":36.3}
+webgpu res [{"vp":"1920x1080","backend":"webgpu","overflowX":false,"panels":[[12,300],[1494,1908]],"inView":true,"errors":[]},{"vp":"1280x720","backend":"webgpu","overflowX":false,"panels":[[12,232],[952,1268]],"inView":true,"errors":[]},{"vp":"1024x768","backend":"webgpu","overflowX":false,"panels":[[12,246],[722,1012]],"inView":true,"errors":[]},{"vp":"390x844","backend":"webgpu","overflowX":false,"panels":[[12,232],[0,0]],"inView":true,"errors":[]}]
+ALLES GESLAAGD
+# shunt92 WebGL2
+net {"sidings":7,"switches":7,"cuts":[["CUT1","ZS3",7]],"target":{"cut":"CUT1","sp":"ZS3","swS":4492.525476302155,"stubS":4206.723760145457,"sNear":4340.3237601454575,"into":-1},"len":153.1,"dir":1}
+positie "ok"
+wissel {"id":"W3","target":1}
+inrijden {"ok":true,"s":4643.7,"v":-2.61,"siding":"ZS3","state":"run","doors":0,"ctl":{"p":0,"b":0,"e":false,"r":-1},"maxKmh":9.5,"off":false}
+tot wagens {"ok":true,"s":4493.8,"v":-1.12,"siding":"ZS3","state":"run","doors":0,"ctl":{"p":0,"b":0,"e":false,"r":-1},"maxKmh":4.6,"off":false}
+koppelen {"cars":[6,13],"massT":[440,608],"len":278.7,"cuts":0,"extraRear":7,"chainCars":13}
+uittrekken {"ok":true,"s":4536.2,"v":2.48,"siding":"ZS3","state":"run","doors":0,"ctl":{"p":0.25,"b":0,"e":false,"r":1},"maxKmh":8.9,"off":false}
+ontkoppelen {"cars":6,"cuts":1,"siding":"ZS3","len":153.1,"massT":440}
+kopmaken {"cabEnd":"rear","flip":false,"shunting":true}
+rapport ["missed","pzb","switch","siding","couple","uncouple","cab","cab"]
+GEEN JS-FOUTEN
+# shunt92 WebGPU
+net {"sidings":7,"switches":7,"cuts":[["CUT1","ZS3",7]],"target":{"cut":"CUT1","sp":"ZS3","swS":4492.525476302155,"stubS":4206.723760145457,"sNear":4340.3237601454575,"into":-1},"len":153.1,"dir":1}
+positie "ok"
+wissel {"id":"W3","target":1}
+inrijden {"ok":true,"s":4643.5,"v":-2.53,"siding":"ZS3","state":"run","doors":0,"ctl":{"p":0,"b":0,"e":false,"r":-1},"maxKmh":9.2,"off":false}
+tot wagens {"ok":true,"s":4494.9,"v":-1.05,"siding":"ZS3","state":"run","doors":0,"ctl":{"p":0,"b":0,"e":false,"r":-1},"maxKmh":8.4,"off":false}
+koppelen {"cars":[6,13],"massT":[440,608],"len":278.7,"cuts":0,"extraRear":7,"chainCars":13}
+uittrekken {"ok":true,"s":4533.7,"v":2.4,"siding":"ZS3","state":"run","doors":0,"ctl":{"p":0.25,"b":0,"e":false,"r":1},"maxKmh":8.6,"off":false}
+ontkoppelen {"cars":6,"cuts":1,"siding":"ZS3","len":153.1,"massT":440}
+kopmaken {"cabEnd":"rear","flip":false,"shunting":true}
+rapport ["missed","pzb","switch","siding","couple","uncouple","cab","cab"]
+backend "webgpu"
+GEEN JS-FOUTEN

@@ -4,13 +4,13 @@
 // - statische assets: InstancedMesh per onderdeel, met LOD0/LOD1 (THREE.LOD, wisselt automatisch op afstand)
 // - geanimeerde assets (skelet): SkeletonUtils.clone + AnimationMixer, alleen bijgewerkt binnen bereik
 import * as THREE from 'three';
-import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { makeGLTFLoader } from '../rendering/gltf.js';
 import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
 
 const _m = new THREE.Matrix4(), _v = new THREE.Vector3(), _q = new THREE.Quaternion(), _s = new THREE.Vector3(), _e = new THREE.Euler();
 
 export class AssetManager {
-  constructor(base = 'assets/') { this.base = base; this.loader = new GLTFLoader(); this.byId = new Map(); this.cache = new Map(); this.mixers = new Set(); this.stats = { loaded: 0, failed: 0, instances: 0, animated: 0, bytes: 0, errors: [] }; this.ready = false; }
+  constructor(base = 'assets/') { this.base = base; this.loader = makeGLTFLoader(); this.byId = new Map(); this.cache = new Map(); this.mixers = new Set(); this.stats = { loaded: 0, failed: 0, instances: 0, animated: 0, bytes: 0, errors: [] }; this.ready = false; }
   async init() {
     const r = await fetch(this.base + 'manifest.json'); if (!r.ok) throw new Error('assets/manifest.json ontbreekt (' + r.status + ')');
     const man = await r.json(); for (const a of man.assets) this.byId.set(a.id, a); this.manifest = man; this.ready = true; return this;

@@ -41,17 +41,20 @@ export class DrivingHud {
         <div class="dh-chips dh-status"></div>
         <div class="dh-chips dh-prot"></div>
         <div class="dh-compact"></div>
+        <div class="dh-cs" hidden></div>
+        <div class="dh-dmi" hidden></div>
       </div>
       <div class="dh-right dh-panel">
         <div class="dh-train"></div>
         <div class="dh-next"></div>
         <div class="dh-ahead"></div>
+        <div class="dh-x"></div>
         <canvas class="dh-profile" width="640" height="200"></canvas>
         <div class="dh-legend">${tt('dh.legend', 'Routeprofiel 0–8 km: lijn = toegestane snelheid, ● sein, ▲ halte, △ doorrijden, onder: helling')}</div>
         <table class="dh-stops"><thead><tr><th>${tt('dh.stop', 'Halte')}</th><th>${tt('hud.track', 'Spoor')}</th><th>${tt('dh.sched', 'Gepland')}</th><th>${tt('dh.exp', 'Verwacht')}</th><th>${tt('dh.dist', 'Afstand')}</th></tr></thead><tbody></tbody></table>
       </div>`;
     parent.appendChild(this.root);
-    this.q = (s) => this.root.querySelector(s); this.el = {}; for (const k of ['warn', 'sys', 'mode', 'v', 'lim', 'target', 'tr', 'trp', 'br', 'brp', 'grade', 'air', 'status', 'prot', 'compact', 'train', 'next', 'ahead', 'profile', 'needle', 'limarc', 'overarc', 'perm', 'scale']) this.el[k] = this.q('.dh-' + k);
+    this.q = (s) => this.root.querySelector(s); this.el = {}; for (const k of ['warn', 'sys', 'mode', 'v', 'lim', 'target', 'tr', 'trp', 'br', 'brp', 'grade', 'air', 'status', 'prot', 'compact', 'train', 'next', 'ahead', 'profile', 'cs', 'dmi', 'x', 'needle', 'limarc', 'overarc', 'perm', 'scale']) this.el[k] = this.q('.dh-' + k);
     this.el.stops = this.q('.dh-stops tbody'); this.el.left = this.q('.dh-left'); this.el.right = this.q('.dh-right');
     this.onMode = null; this.el.mode.addEventListener('click', () => this.onMode?.());
     this.watchKeyBar();
@@ -106,7 +109,10 @@ export class DrivingHud {
     if (H.emergency) st.push(chip('⛔ ' + tt('hud.emergency', 'Noodrem'), 'bad'));
     if (H.adhesion < 0.8) st.push(chip('❄ ' + tt('hud.lowAdh', 'Weinig adhesie'), 'warn'));
     if (H.boiler) st.push(chip(`♨ ${H.boiler.p.toFixed(1)} bar · ${Math.round(H.boiler.water * 100)}%`, ''));
+    if (H.shunting) st.push(chip('↔ ' + tt('dh.shunting', 'Rangeren') + (H.siding ? ' · ' + esc(H.siding) : ''), 'warn'));
+    if (H.cabEnd === 'rear') st.push(chip('⇆ ' + tt('dh.rearCab', 'Achterste cabine'), 'warn'));
     el.status.innerHTML = st.join('');
+    this.extras(H, D);
     // beveiliging: systeemnaam + lampen
     const S = H.systems || {}; const sysName = S.nat || S.atp || 'PZB'; el.sys.textContent = [sysName, S.lzb ? 'LZB' : '', S.vig].filter(Boolean).join(' · ');
     let lamps;
@@ -129,6 +135,23 @@ export class DrivingHud {
     const rows = (T.stops || []).map((x, i) => `<tr class="${i === 0 ? 'cur' : ''}"><td>${esc(x.name)}</td><td>${esc(x.track)}</td><td>${fmtClock(x.arr ?? x.dep)}</td><td class="${(H.delay || 0) >= 60 ? 'bad' : ''}">${fmtClock(x.eta)}</td><td>${fmtDist(Math.max(0, x.dist))}</td></tr>`).join('');
     if (rows !== this._rows) { this.el.stops.innerHTML = rows || `<tr><td colspan="5">${tt('hud.noStop', 'Geen halte meer')}</td></tr>`; this._rows = rows; }
     this.drawProfile(g, m === 'cab');
+  }
+  // 9.2: opstartlijst, ETCS-DMI en simulatiewaarden (remweg, energie, samenstelling, adhesie, koppelkrachten) – alles rechtstreeks uit de simulatie
+  extras(H, D) {
+    const el = this.el, S = H.startup, P = H.phys || {}, C = H.consist || {};
+    const showCs = !!S && S.manual && !S.ready; el.cs.hidden = !showCs;
+    if (showCs) { const lab = { battery: tt('cs.battery', 'Batterij (1)'), control: tt('cs.control', 'Stuurpost (2)'), panto: tt('cs.panto', 'Pantograaf (P)'), mainSwitch: tt('cs.main', 'Hoofdschakelaar (O)'), mr: tt('cs.mr', 'Hoofdreservoir ≥ 8,5 bar (5)'), bp: tt('cs.bp', 'Hoofdleiding 5 bar'), brakeTest: tt('cs.bt', 'Remproef (4)'), reverser: tt('cs.rev', 'Rijrichting (V)') };
+      el.cs.innerHTML = `<b>${tt('cs.title', 'Opstarten')}</b> <small>HR ${S.mr.toFixed(1)} · HL ${S.bp.toFixed(1)} bar${S.comp ? ' · ' + tt('cs.comp', 'compressor') : ''}${S.aux ? ' · ' + tt('cs.aux', 'hulpcompr.') : ''}</small>` + (() => { const done = S.steps.filter(x => x.ok).length, open = S.steps.filter(x => !x.ok).slice(0, 3); return `<div class="ok">✔ ${done}/${S.steps.length}</div>` + open.map((x, i) => `<div class="${i ? '' : 'nx'}">${i ? '○' : '▶'} ${esc(lab[x.k] || x.k)}</div>`).join(''); })(); }
+    const M = H.dmi; el.dmi.hidden = !M;
+    if (M) { const fmt = v => v == null || !Number.isFinite(v) ? '–' : Math.round(v);
+      el.dmi.innerHTML = `<div class="dh-dmih"><b>ETCS L${M.level ?? 2}</b> <span>${esc(M.mode || 'FS')}</span> <span class="st-${esc((M.status || 'CSM').toLowerCase())}">${esc(M.status || 'CSM')}</span></div>` +
+        `<div class="dh-grid"><span>V perm</span><b>${fmt(M.vPerm)}</b><span>V warn</span><b>${fmt(M.vWarn)}</b><span>SBI</span><b>${fmt(M.vSbi)}</b><span>EBI</span><b>${fmt(M.vEbi)}</b>` +
+        (M.vTarget != null ? `<span>${tt('dh.target', 'Doel')}</span><b>${fmt(M.vTarget)} km/h · ${fmtDist(M.distTarget || 0)}</b>` : '') + (M.release ? `<span>Release</span><b>${fmt(M.release)}</b>` : '') + `</div>`; }
+    const kn = (x) => Number.isFinite(x) ? Math.round(x) : '–';
+    el.x.innerHTML = `<div><span>${tt('dh.stopDist', 'Remweg (bedrijf / snel)')}</span> <b>${fmtDist(P.stopDist || 0)} / ${fmtDist(P.emDist || 0)}</b></div>` +
+      `<div><span>${tt('dh.power', 'Vermogen')}</span> <b>${kn(P.kw)} kW</b> · <span>${tt('dh.energy', 'net')}</span> <b>${(P.draw || 0).toFixed(1)} kWh</b> · <span>${tt('dh.regen', 'terug')}</span> <b>${(P.regen || 0).toFixed(1)} kWh</b>${P.fuel ? ` · <b>${P.fuel.toFixed(0)} l</b>` : ''}</div>` +
+      `<div><span>${tt('dh.consist', 'Trein')}</span> <b>${kn(C.lengthM)} m · ${kn(C.massT)} t</b> <small>(${C.cars || 0} ${tt('dh.cars', 'voertuigen')}, ${C.powered || 0} ${tt('dh.powered', 'aangedreven')}${C.payloadT ? ', ' + kn(C.payloadT) + ' t ' + tt('dh.payload', 'lading') : ''})</small></div>` +
+      `<div><span>${tt('dh.adh', 'Adhesie')}</span> <b>${esc(P.adh || 'dry')} ${P.adhF != null ? '×' + P.adhF.toFixed(2) : ''}</b>${P.sand != null ? ` · <span>${tt('dh.sand', 'zand')}</span> <b>${Math.round(P.sand)}%${P.sanding ? ' ●' : ''}</b>` : ''} · <span>${tt('dh.coupler', 'koppeling')}</span> <b>${kn(P.cplT)} / ${kn(P.cplC)} kN</b></div>`;
   }
   // routeprofiel: toegestane snelheid (werkelijk, per 50 m), seinen met seinbeeld, haltes, helling. Cabine: verticaal (planning).
   drawProfile(g, vertical) {

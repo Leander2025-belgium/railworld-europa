@@ -27,6 +27,7 @@ import { Player } from '../passengers/player.js';
 import { damp, renderS, camVal } from '../core/motion.js';
 import { Weather, Precip, sunDirection, SEASON_DAY, liveWeather } from '../weather/weather.js';
 import { LiveWorld } from '../live/liveWorld.js'; import { worldMode, localSecondsNow } from '../live/liveClient.js';
+import { adhesionState } from '../physics/consist.js';
 import { audio } from '../audio/audio.js';
 import { gfx, settings, scanRes } from '../core/settings.js';
 import { setNightWindows } from '../world/buildings.js';
@@ -37,6 +38,7 @@ import { mat } from '../rendering/materials.js';
 import { clamp, lerp, fmtTime, bus, Rng } from '../core/util.js';
 import { t } from '../core/i18n.js';
 import { applyLiveries } from '../trains/liveries.js';
+import { SidingNet } from '../railway/network.js';
 const _ov = new THREE.Vector3(), _od = new THREE.Vector3(), _ol = new THREE.Vector3(), _ol2 = new THREE.Vector3(), _on = new THREE.Vector3(), _op = new THREE.Vector3();
 
 let DATA = null;
@@ -67,6 +69,7 @@ export async function loadRoute(id) {
 }
 const SIM_DT = 1 / 30;
 const _ce = new THREE.Vector3(), _cq = new THREE.Quaternion(), _cr = new THREE.Vector3(), _cd = new THREE.Vector3(), _cu = new THREE.Vector3(), _cl = new THREE.Vector3(); // 7.0: geen allocaties per frame in de cabinecamera
+const _flipQ = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), Math.PI); // 9.2: kopmaken
 const _orbF = new THREE.Vector3(), _orbUp = new THREE.Vector3(0, 1, 0); const angDiff = (a, b) => { let d = a - b; while (d > Math.PI) d -= 2 * Math.PI; while (d < -Math.PI) d += 2 * Math.PI; return d; };
 export class Game {
   constructor(canvas, input) { this.canvas = canvas; this.input = input; this.views = new Map(); this.stationViews = new Map(); this.timeScale = 1; this.paused = false; this.camMode = 'cab'; this.cam = { yaw: 0, pitch: 0, dist: 1, free: null }; this.accum = 0; this.t = 0; this.tickets = []; this.platformChanges = new Map(); this.toastLog = []; }
@@ -76,6 +79,8 @@ export class Game {
     this.route = new Route(D.route); this.infra = new Infra(this.route); this.ilk = new Interlocking(this.infra);
     this.ctx = { route: this.route, infra: this.infra, ilk: this.ilk, drops: buildDrops(this.route), tsr: [], adhesion: 1 };
     this.catalog = makeCatalog(D.trains); progress(0.15, t('load.timetable'));
+    // 9.2 Network 3.0: berijdbare zijsporen (alleen met echte wisselaansluiting), wissels, opgestelde wagens
+    this.net = new SidingNet(this.route); this.net.placeCuts(undefined, (c) => this.catalog.carLengths?.[c]); this.ctx.net = this.net; this.infra.net = this.net; this.cutViews = new Map();
     await new Promise(r => setTimeout(r, 20));
     this.runs = generateTimetable(this.ctx, D.tt, this.catalog, { seed: cfg.seed || 7 });
     // 6.0: GLB-treinmodellen laden voor de treinen in deze rit (speler + dienstregeling); procedureel als ze ontbreken
@@ -96,7 +101,7 @@ export class Game {
     if (cfg.traffic === false) for (const r of this.runs) if (r !== this.playerRun) r.cancelled = true;
     progress(0.25, t('load.traffic'));
     this.traffic.warmStart(this.time);
-    this.disruptions = new Disruptions(this.traffic, { enabled: cfg.events ?? settings.events, rate: settings.eventRate, seed: (cfg.seed || 1) * 3 });
+    this.disruptions = new Disruptions(this.traffic, { enabled: (cfg.events ?? settings.events) && (settings.eventRate ?? 1) > 0, rate: settings.eventRate || 1, severity: cfg.eventSeverity || settings.eventSeverity, seed: (cfg.seed || 1) * 3 });
     this.disruptions.on((e, what) => this.onDisruption(e, what));
     this.traffic.on((type, d) => this.onTraffic(type, d));
     if (this.playerRun) this.spawnPlayerTrain(cfg);
@@ -247,7 +252,7 @@ export class Game {
   }
   simStep(h) {
     this.time = this.traffic.time + h;
-    this.ctx.adhesion = this.weather.adhesion();
+    { const A = adhesionState(this.weather); this.ctx.adhState = A.state; this.ctx.adhesion = Math.min(A.factor, this.weather.adhesion() + 0.1); } // 9.2: adhesietoestand (droog/nat/sneeuw/blad/ijs)
     this.modeStep && this.modeStep(h);
     this.traffic.step(h);
     this.disruptions.update(h, this.weather);
@@ -283,7 +288,15 @@ export class Game {
     for (const [tr] of want.slice(0, max + 1)) { if (!this.views.has(tr.id)) { const v = new TrainView(tr, this.catalog, this.scene); this.views.set(tr.id, v); } }
     const night = this.r.nightF || 0;
     const al = this.simAlpha ?? 1;
+    this.updateCutViews(s);
     for (const [id, v] of this.views) { const sim = v.sim; const sNow = sim.sFront, sR = renderS(sim, al); const prev = v.prevS ?? sR; sim.sFront = sR; try { v.place(this.route, this.infra); } finally { sim.sFront = sNow; } v.animate(this.lastDt || 0.016, Math.abs(sR - prev), this.t); v.prevS = sR; v.sRender = sR; sim.doorSide = this.doorSideFor(sim); }
+  }
+  // 9.2: opgestelde wagens in zijsporen (stilstaande pseudo-treinen; alleen binnen 2,5 km van de camera)
+  cutSim(c) { const base = this.catalog.byId.br187 || this.catalog.trains.find(x => (x.formation || []).some(f => f.startsWith('wag_'))); return { id: c.id, dir: c.into, sFront: c.sFar, len: c.len, siding: c.siding, assign: {}, spec: { ...base, formation: c.formation, lengthM: c.len }, run: { dest: '', line: '' }, phys: { v: 0 }, doors: 0, pantoUp: false }; }
+  updateCutViews(s) {
+    if (!this.net || !this.cutViews) return; const live = new Set(this.net.cuts);
+    for (const [c, v] of this.cutViews) if (!live.has(c) || Math.abs(c.sFar - s) > 2800) { v.dispose(); this.cutViews.delete(c); }
+    for (const c of this.net.cuts) if (!this.cutViews.has(c) && Math.abs(c.sFar - s) < 2500) { try { const v = new TrainView(this.cutSim(c), this.catalog, this.scene); v.place(this.route, this.infra); this.cutViews.set(c, v); } catch (e) { console.warn('cut', e.message); } }
   }
   doorSideFor(sim) { const stop = sim.nextStop; const st = stop && this.infra.stationById[stop.station]; const tr = st && (sim.assign[st.id] || st.tracks.find(x => x.id === stop.trackId)); if (sim.state === 'dwell') { const prevStop = sim.run.stops[sim.stopIdx]; const st2 = prevStop && this.infra.stationById[prevStop.station]; const tr2 = st2 && sim.assign[st2.id]; if (tr2) return tr2.doorSide || 1; } return tr?.doorSide || 1; }
   updateStationsAndPeople(dt) {
@@ -322,7 +335,7 @@ export class Game {
   updateAudio(dt) {
     const ft = this.focusTrain(); const inside = this.camMode === 'cab' ? 'cab' : (this.player?.space?.kind === 'car' ? 'interior' : this.player?.space?.kind === 'station' ? 'station' : 'outside');
     audio.setSpace(inside);
-    if (ft) { const ph = ft.phys; const near = inside === 'outside' ? clamp(80 / Math.max(10, this.camera.position.distanceTo(this.views.get(ft.id)?.cars[0].g.position || this.camera.position)), 0.05, 1) : 1; const stn = this.infra.stations.find(s => Math.abs(s.s - ft.sFront) < s.platLen / 2 + s.maxTrans); audio.update(dt, { v: ph.v, trac: ph.trac, brake: ph.ctl.brake, ed: ph.F.ed, sound: ft.spec.sound, radius: this.route.radiusAt(ft.sFront), inSwitch: !!(stn && Object.values(ft.assign).some(tr => !tr.main && Math.abs(ft.sFront - tr.sA) < 60)), releasing: ph.c > 0.3 && ph.ctl.brake < 0.05, near, rain: this.weather.s.rain, windWeather: this.weather.s.wind, stationNear: this.player?.space?.kind === 'station' ? 1 : 0, safety: ft.boiler?.safety }); }
+    if (ft) { const ph = ft.phys; const near = inside === 'outside' ? clamp(80 / Math.max(10, this.camera.position.distanceTo(this.views.get(ft.id)?.cars[0].g.position || this.camera.position)), 0.05, 1) : 1; const stn = this.infra.stations.find(s => Math.abs(s.s - ft.sFront) < s.platLen / 2 + s.maxTrans); audio.update(dt, { v: ph.v, trac: ph.trac, brake: ph.ctl.brake, ed: ph.F.ed, sound: ft.spec.sound, radius: this.route.radiusAt(ft.sFront), inSwitch: !!(stn && Object.values(ft.assign).some(tr => !tr.main && Math.abs(ft.sFront - tr.sA) < 60)), releasing: ph.c > 0.3 && ph.ctl.brake < 0.05, near, rain: this.weather.s.rain, windWeather: this.weather.s.wind, stationNear: this.player?.space?.kind === 'station' ? 1 : 0, safety: ft.boiler?.safety, compressor: ft === this.playerTrain && !!this.startup?.comp, tunnel: this.route.tunnelDepth ? this.route.tunnelDepth(ft.sFront) : 0 }); }
     else audio.update(dt, { v: 0, trac: 0, brake: 0, sound: 'emu', near: 0, rain: this.weather.s.rain, windWeather: this.weather.s.wind, stationNear: this.player?.space?.kind === 'station' ? 1 : 0 });
     // ruimtelijke AI-treinen
     const camW = this.cameraWorld(); let n = 0; const fwd = new THREE.Vector3(); this.camera.getWorldDirection(fwd); audio.listener(null, fwd, this.camera.up);
@@ -340,20 +353,20 @@ export class Game {
     const sm = camVal('camSmooth'); if (sm <= 0.01) { C.yaw = C.ty; C.pitch = C.tp; } else { const k = 4 + (1 - sm) * 60; C.yaw = damp(C.yaw, C.ty, k, dt); C.pitch = damp(C.pitch, C.tp, k, dt); } C._ay = C.yaw; C._ap = C.pitch; // 7.0: instelbare cameravloeiendheid
     if (this.input.wheel) { if (inside) { cam.fov = clamp(cam.fov + this.input.wheel * 3, 30, 85); cam.updateProjectionMatrix(); } else this.cam.dist = clamp(this.cam.dist * (1 + this.input.wheel * 0.1), 0.25, 4); }
     const ft = this.focusTrain(); const v = ft && this.views.get(ft.id);
-    const lead = v && v.cars[0];
+    const lead = v && (ft === this.playerTrain && this.cabIndex ? v.cars[this.cabIndex(v)] || v.cars[0] : v.cars[0]); const flipCab = ft === this.playerTrain && this.cabFlip;
     const orbit = (target, dist, yaw, pitch, q) => { const o = new THREE.Vector3(-Math.cos(yaw) * Math.cos(pitch) * dist, Math.sin(pitch) * dist + 1, Math.sin(yaw) * Math.cos(pitch) * dist);
       // 8.0: externe camera's volgen alleen de koers van de trein (geen verkanting/helling: die gaf meters zwaai op afstand), framerate-onafhankelijk gedempt
       if (q) { const f = _orbF.set(1, 0, 0).applyQuaternion(q); const hd = Math.atan2(-f.z, f.x); if (this._orbHd == null || Math.abs(angDiff(hd, this._orbHd)) > 1.2) this._orbHd = hd; else this._orbHd += angDiff(hd, this._orbHd) * (1 - Math.exp(-6 * dt)); o.applyAxisAngle(_orbUp, this._orbHd); } const p = target.clone().add(o); const g = this.groundY(p.x + ORIGIN.x, p.z + ORIGIN.z) + 1.0; if (p.y < g) p.y = g; this.occludeCam(target, p, v); this.smoothCam(p, target, dt); };
     if (this.avatar && this.camMode !== 'tp') this.avatar.visible = false; switch (this.camMode) {
       case 'cab': { if (!lead) break; const cabEye = this.cabEye ? this.cabEye() : null; if (cabEye) {
         // 7.0: camera vast aan de (geïnterpoleerde) cabine. Alle kunstmatige effecten zijn instelbaar (0 = echt uit).
-        lead.body.updateWorldMatrix(true, false); const e = _ce.copy(cabEye); e.y += settings.camHeight || 0; e.applyMatrix4(lead.body.matrixWorld);
-        const q = _cq; lead.body.getWorldQuaternion(q); const M = this.motion || {};
+        lead.body.updateWorldMatrix(true, false); const e = _ce.copy(cabEye); e.y += settings.camHeight || 0; if (flipCab) { e.x = -e.x; e.z = -e.z; } e.applyMatrix4(lead.body.matrixWorld);
+        const q = _cq; lead.body.getWorldQuaternion(q); if (flipCab) q.multiply(_flipQ); const M = this.motion || {};
         const shk = camVal('camShake'), vert = camVal('camVert'), sway = camVal('camSway'), tilt = camVal('camTilt');
         const vf = Math.min(1, Math.abs(ft.phys.v) / 40);
         const vib = shk > 0 && ft.phys.v > 1 ? (Math.sin(this.t * 31) * 0.6 + Math.sin(this.t * 13.7) * 0.4) * 0.0025 * shk * vf : 0;
         const vy = vib + (M.vert || 0) * vert, vx = (M.lat || 0) * sway;
-        _cr.set(0, 0, 1).applyQuaternion(q); cam.position.set(e.x + _cr.x * vx, e.y + vy, e.z + _cr.z * vx);
+        _cr.set(0, 0, 1).applyQuaternion(q); cam.position.set(e.x + _cr.x * vx, e.y + vy, e.z + _cr.z * vx); if (M.surge && vert) { _cr.set(1, 0, 0).applyQuaternion(q); cam.position.addScaledVector(_cr, -M.surge * vert); } // 9.2: oploop/uitloop koppelingen
         const d = _cd.set(Math.cos(this.cam.yaw) * Math.cos(this.cam.pitch), Math.sin(this.cam.pitch), Math.sin(this.cam.yaw) * Math.cos(this.cam.pitch)).applyQuaternion(q);
         const roll = (M.roll || 0) * tilt; cam.up.set(0, 1, 0); if (roll) cam.up.applyAxisAngle(_cu.copy(d).normalize(), roll);
         cam.lookAt(_cl.copy(cam.position).add(d)); cam.up.set(0, 1, 0); } break; }
@@ -428,5 +441,5 @@ export class Game {
   serialize() {
     const p = this.playerTrain; return { v: 2, mode: this.mode, cfg: { ...this.cfg, restore: null, time: this.time }, time: this.time, weather: this.weather.snapshot(), day: this.day, player: this.player.snapshot(), playerTrain: p ? { id: p.id, run: this.playerRun ? { ...this.playerRun, profile: [] } : null, s: p.sFront, phys: p.phys.snapshot(), boiler: p.boiler?.snapshot(), stopIdx: p.stopIdx, served: [...p.served], state: p.state, doors: p.doors, assign: Object.fromEntries(Object.entries(p.assign).map(([k, v]) => [k, v.id])) } : null, tickets: this.tickets, events: this.disruptions.snapshot(), traffic: { manual: [...this.traffic.manual] }, label: this.playerTrain?.id || this.mode, trainName: this.playerTrain?.spec.name, gameTime: this.time };
   }
-  dispose() { this.running = false; for (const [, v] of this.views) v.dispose(); for (const [, s] of this.stationViews) s.dispose(); this.world?.worker?.terminate(); }
+  dispose() { this.running = false; for (const [, v] of this.views) v.dispose(); for (const [, v] of this.cutViews || []) v.dispose(); for (const [, s] of this.stationViews) s.dispose(); this.world?.worker?.terminate(); }
 }
