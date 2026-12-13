@@ -10,7 +10,7 @@ Zelfde omgeving (Chromium + SwiftShader, geen echte GPU). WebGL2 en WebGPU apart
 | `npm test` (unit) | **394 geslaagd, 0 mislukt**. Nieuw: `crossover92` (5: data, overlopen met traject en vrijgave in beide richtingen, openrijden, flankbescherming en 'wissel bezet', weigering bij halte), `atp92ext` (5: TBL1+, ATB-EG + Vv, KVB, ZUB) | — |
 | `xo92`: overloopwissel X3 op Oostende–Brussel omleggen, tegenspoor op, terug via X4 | ✅ traject vastgelegd; tegenspoor max. 39,2 km/h (grens 40), HUD-chip, lat −2,25 m; terug via X4, traject vrijgegeven, grens weer 110; 0 tegentreinen in het traject, geen JS-fouten | ✅ max. 39,4 km/h, verder identiek |
 | `walk92`: kopmaken te voet in een NMBS M7 (6 voertuigen) | ✅ geweigerd met rijrichting ≠ 0; door 5 rijtuigen gelopen (82 s speltijd, doorgangen, trappen M7) zonder teleport; achterste stuurpost ingenomen; 25 m teruggereden | ✅ identiek |
-| `pro92` (regressie na de ATP-uitbreiding) | PRO92_RESULT | — |
+| `pro92` (regressie na de ATP-uitbreiding) | ✅ alle 4: rit aangekomen (14,7 spelminuten, 451 kWh, geen STS); koude start OK; rood: 23,8 km/h, TBL1+-noodrem, 36,2 m voorbij het sein; 4 viewports OK. De rit bevat net als vóór de uitbreiding één 'pzb'-gebeurtenis; de oorzaak daarvan is niet onderzocht. | — |
 
 **Gevonden en opgelost:**
 - Na het starten van het lopen keek de speler naar de cabinewand: `setCam('fp')` zette de kijkrichting terug op 0.
