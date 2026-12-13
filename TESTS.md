@@ -13,6 +13,9 @@ Alle tests zijn uitgevoerd in de container met Chromium en SwiftShader. Er is ge
 | `pro92 red`: vertrek tegen een rood uitrijsein (TBL1+) | ✅ trein rijdt weg (max. 23,7 km/h); TBL1+ geeft **noodrem aan het sein**; stilstand 36,2 m voorbij het sein, binnen de doorschietlengte; de STS is geregistreerd | ✅ 24,4 km/h, 36,3 m |
 | `pro92 res`: HUD op 1920×1080, 1280×720, 1024×768 en 390×844 | ✅ geen horizontale overloop; panelen in beeld | ✅ |
 | `shunt92`: wissel omleggen, zijspoor in, koppelen, uittrekken, ontkoppelen, kopmaken | ✅ W3 omgelegd; ZS3 ingereden (max. 9,5 km/h); 6 → 13 voertuigen (440 → 608 t); ≥ 40 m uitgetrokken; terug naar 6; cabine achter | ✅ alle stappen, max. 9,2 km/h; geen JS-fouten |
+| Regressie `live91` (Live, Offline, Simulatie, zonder hub, live-kaart) tegen een echte hub | ✅ **10/10** | ✅ **10/10** |
+| Regressie `packs90` (wereldpakket LU: installeren, pauzeren, hervatten, SHA-256-controle, herstel, verwijderen, offline laden) | ✅ geslaagd | — |
+| Regressie `desktop90` (Electron-schil onder xvfb: rw://-protocol, platformdetectie, rit starten) | ✅ geslaagd (webgl2) | — |
 | `tools/stationcheck.mjs`: looproutes van plein naar perron | ✅ Oostende 4/4, Brugge 4/4, Gent-Sint-Pieters 6/6, Brussel-Zuid 12/12, Antwerpen-Centraal 4/4, Luik-Guillemins 4/4 (geen blokkades of onoverbrugbare hoogteverschillen) | n.v.t. (geen rendering) |
 
 **Gevonden en opgelost tijdens deze tests:**
