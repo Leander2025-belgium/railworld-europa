@@ -461,5 +461,12 @@
  "weather.drizzle": "Drizzle",
  "weather.hail": "Hail",
  "weather.frost": "Frost / rime",
- "cam.tp": "Third person"
+ "cam.tp": "Third person",
+ "menu.sec.play": "Game modes",
+ "menu.sec.explore": "Explore",
+ "menu.sec.create": "Create",
+ "mode.driver.d": "Drive the train from the cab",
+ "mode.passenger.d": "Ride along, change trains, explore stations",
+ "mode.conductor.d": "Tickets, doors and departure",
+ "mode.dispatcher.d": "Set routes and manage traffic"
 }

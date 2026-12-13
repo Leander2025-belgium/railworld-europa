@@ -14,15 +14,32 @@
  <section id="menu" class="screen">
   <canvas id="showroom"></canvas>
   <div class="menuPanel">
-   <div class="brand"><div class="logo">🚆</div><div><h1>RAILWORLD EUROPE <span>9.0 — BEYOND REALITY</span></h1><p data-i18n="menu.sub"></p></div></div>
-   <button id="btnContinue" class="big primary" data-i18n="menu.continue" hidden></button>
-   <button id="btnNew" class="big" data-i18n="menu.new"></button>
-   <button id="btnFree" class="big" data-i18n="menu.free"></button>
-   <div class="row4"><button id="btnDriver" data-i18n="mode.driver"></button><button id="btnPassenger" data-i18n="mode.passenger"></button><button id="btnConductor" data-i18n="mode.conductor"></button><button id="btnDispatcher" data-i18n="mode.dispatcher"></button></div>
-   <div class="row4"><button id="btnCareer" data-i18n="menu.career"></button><button id="btnTutorial" data-i18n="menu.tutorial"></button><button id="btnCollection" data-i18n="menu.collection"></button><button id="btnMap" data-i18n="menu.map"></button></div>
-   <div class="row4"><button id="btnChallenges" data-i18n="menu.challenges"></button><button id="btnRandom" data-i18n="menu.random"></button><button id="btnPlanner" data-i18n="menu.planner"></button><button id="btnScenEd" data-i18n="menu.scenEditor"></button><button id="btnLivEd" data-i18n="menu.livEditor"></button></div>
-   <div class="row2"><button id="btnSettings" data-i18n="menu.settings"></button><button id="btnPacks">📦 Wereldpakketten</button><button id="btnDiag">🩺 Diagnose</button></div>
-   <div id="menuCareer" class="muted"></div>
+   <header class="brand"><div class="logo" aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="9" y="6" width="30" height="30" rx="8" fill="currentColor"/><rect x="14" y="11" width="20" height="10" rx="2" fill="#0b1118"/><circle cx="17" cy="28" r="2.6" fill="#0b1118"/><circle cx="31" cy="28" r="2.6" fill="#0b1118"/><path d="M13 36 7 44M35 36l6 8M10 41h28" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></div>
+    <div><h1>RailWorld Europe</h1><div class="ver"><span class="pill">9.0</span>Beyond Reality</div><p data-i18n="menu.sub"></p></div></header>
+   <div class="cta">
+    <button id="btnContinue" class="big primary" data-i18n="menu.continue" hidden></button>
+    <button id="btnNew" class="big primary" data-i18n="menu.new"></button>
+    <button id="btnFree" class="big" data-i18n="menu.free"></button>
+   </div>
+   <h3 class="sec" data-i18n="menu.sec.play"></h3>
+   <div class="modes">
+    <button id="btnDriver" class="mode"><i aria-hidden="true">🚆</i><b data-i18n="mode.driver"></b><small data-i18n="mode.driver.d"></small></button>
+    <button id="btnPassenger" class="mode"><i aria-hidden="true">🧳</i><b data-i18n="mode.passenger"></b><small data-i18n="mode.passenger.d"></small></button>
+    <button id="btnConductor" class="mode"><i aria-hidden="true">🎫</i><b data-i18n="mode.conductor"></b><small data-i18n="mode.conductor.d"></small></button>
+    <button id="btnDispatcher" class="mode"><i aria-hidden="true">🗺</i><b data-i18n="mode.dispatcher"></b><small data-i18n="mode.dispatcher.d"></small></button>
+   </div>
+   <h3 class="sec" data-i18n="menu.sec.explore"></h3>
+   <div class="tiles">
+    <button id="btnCareer" data-i18n="menu.career"></button><button id="btnChallenges" data-i18n="menu.challenges"></button><button id="btnRandom" data-i18n="menu.random"></button>
+    <button id="btnPlanner" data-i18n="menu.planner"></button><button id="btnMap" data-i18n="menu.map"></button><button id="btnCollection" data-i18n="menu.collection"></button>
+    <button id="btnTutorial" data-i18n="menu.tutorial"></button>
+   </div>
+   <h3 class="sec" data-i18n="menu.sec.create"></h3>
+   <div class="tiles two"><button id="btnScenEd" data-i18n="menu.scenEditor"></button><button id="btnLivEd" data-i18n="menu.livEditor"></button></div>
+   <footer class="sys">
+    <div class="sysBtns"><button id="btnSettings" data-i18n="menu.settings"></button><button id="btnPacks">📦 Wereldpakketten</button><button id="btnDiag">🩺 Diagnose</button></div>
+    <div id="menuCareer" class="muted"></div>
+   </footer>
   </div>
  </section>
  <section id="setup" class="screen panel" hidden><h2 data-i18n="menu.new"></h2><div id="setupBody"></div><div class="row"><button class="primary big" id="btnGo" data-i18n="setup.go"></button><button data-back data-i18n="ui.back"></button></div></section>

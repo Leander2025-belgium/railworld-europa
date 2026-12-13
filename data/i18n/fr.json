@@ -416,5 +416,12 @@
  "weather.drizzle": "Bruine",
  "weather.hail": "Grêle",
  "weather.frost": "Givre / gel",
- "cam.tp": "Troisième personne"
+ "cam.tp": "Troisième personne",
+ "menu.sec.play": "Modes de jeu",
+ "menu.sec.explore": "Découvrir",
+ "menu.sec.create": "Créer",
+ "mode.driver.d": "Conduisez le train depuis la cabine",
+ "mode.passenger.d": "Voyagez, changez de train, explorez les gares",
+ "mode.conductor.d": "Contrôle, portes et départ",
+ "mode.dispatcher.d": "Tracez les itinéraires, régulez le trafic"
 }
