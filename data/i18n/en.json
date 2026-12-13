@@ -468,5 +468,19 @@
  "mode.driver.d": "Drive the train from the cab",
  "mode.passenger.d": "Ride along, change trains, explore stations",
  "mode.conductor.d": "Tickets, doors and departure",
- "mode.dispatcher.d": "Set routes and manage traffic"
+ "mode.dispatcher.d": "Set routes and manage traffic",
+ "world.title": "World",
+ "world.live": "Live World",
+ "world.sim": "Simulation",
+ "world.offline": "Offline",
+ "world.live.d": "Real clock, real weather and real departures where available (BE, NL real-time; DE scheduled). Trains in the 3D world remain simulated.",
+ "world.sim.d": "Choose your own time, weather and timetable.",
+ "world.offline.d": "Fully playable without internet: no data is fetched.",
+ "world.now": "now (real clock)",
+ "map.live": "Live positions",
+ "map.gps": "real (GPS)",
+ "map.est": "estimated from real-time data",
+ "map.sched": "per timetable",
+ "map.sim": "simulated (game)",
+ "map.noHub": "Live Hub not reachable – start the game with the server (node server.mjs or Docker) for live positions."
 }

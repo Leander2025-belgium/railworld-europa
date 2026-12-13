@@ -422,5 +422,19 @@
  "mode.driver.d": "Kør toget fra førerrummet",
  "mode.passenger.d": "Rejs med, skift tog, udforsk stationer",
  "mode.conductor.d": "Billetter, døre og afgang",
- "mode.dispatcher.d": "Indstil togveje og styr trafikken"
+ "mode.dispatcher.d": "Indstil togveje og styr trafikken",
+ "world.title": "Verden",
+ "world.live": "Live World",
+ "world.sim": "Simulation",
+ "world.offline": "Offline",
+ "world.live.d": "Rigtigt ur, rigtigt vejr og rigtige afgange hvor muligt (BE, NL realtid; DE køreplan). Togene i 3D-verdenen forbliver simulerede.",
+ "world.sim.d": "Vælg selv tid, vejr og køreplan.",
+ "world.offline.d": "Fuldt spilbar uden internet: der hentes ingen data.",
+ "world.now": "nu (rigtigt ur)",
+ "map.live": "Live-positioner",
+ "map.gps": "rigtig (GPS)",
+ "map.est": "anslået ud fra realtidsdata",
+ "map.sched": "ifølge køreplan",
+ "map.sim": "simuleret (spil)",
+ "map.noHub": "Live Hub kan ikke nås – start spillet med serveren (node server.mjs eller Docker) for live-positioner."
 }

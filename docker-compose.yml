@@ -1,7 +1,15 @@
+# RailWorld Europe 9.1 op een thuisserver (bv. HP EliteDesk): spel + API Hub op poort 8080.
+#   docker compose up -d --build        → starten (ook na herstart van de pc, door restart: unless-stopped)
+#   docker compose logs -f              → logboek
+# Instellingen en API-sleutels in .env (kopieer .env.example). Zie docs/LIVE.md.
 services:
   railworld:
-    build: .
-    ports: ["127.0.0.1:8080:8080"]
+    build: { context: ., target: full }
+    ports: ["${RW_BIND:-127.0.0.1}:${RW_PORT:-8080}:8080"]
+    env_file: [{ path: .env, required: false }]
     volumes:
-      - ./tools/cache:/app/tools/cache   # DEM-tegelcache blijft bewaard
+      - hubdata:/data                       # cache van de API Hub (laatst bekende live gegevens, haltes)
+      - ./tools/cache:/app/tools/cache      # DEM-tegelcache blijft bewaard
     restart: unless-stopped
+volumes:
+  hubdata:

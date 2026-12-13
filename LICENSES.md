@@ -59,3 +59,14 @@ Eigen code van de repository-eigenaar. De licentie staat nog niet vast; voeg een
 * **Desktop-schil** (`platform/desktop/`, voorbereiding, nog niet gebouwd of meegeleverd): Electron (**MIT**). Bij een toekomstige EXE/AppImage horen de licenties van Electron en Chromium (`LICENSES.chromium.html`) in het pakket.
 * **Commercieel gebruik**: vanaf 10.0 wordt RailWorld Europe commercieel. Alle meegeleverde assets zijn daarvoor geschikt (CC0, publiek domein, CC BY 4.0 met naamsvermelding, MIT, Apache-2.0). Er worden geen -NC- of -ND-licenties gebruikt; CC BY-SA wordt voor nieuwe assets vermeden.
 
+
+## 9.1 Live Europe – live databronnen
+Er worden **geen** live gegevens in het pakket meegeleverd. De API Hub haalt ze op het moment van gebruik op bij de bron en bewaart ze alleen tijdelijk in een cache. Volledige matrix met de status per bron: `docs/LIVE.md`, `/api/v1/sources`.
+* **Open-Meteo** (weer): gegevens CC BY 4.0. De gratis API is **alleen voor niet-commercieel gebruik**; voor 10.0 is een betaald abonnement nodig (`RW_OPENMETEO_KEY`). Naamsvermelding: "Weergegevens: Open-Meteo.com".
+* **iRail** (België, bron NMBS/SNCB): gratis open API, fair use (≤ 3 verzoeken/s). Er staat geen uitdrukkelijke licentie voor commercieel hergebruik in de API; **commercieel gebruik is onzeker** en moet vóór 10.0 bevestigd worden.
+* **OVapi GTFS-Realtime** (Nederland, bron NDOV Loket): geen licentie in de realtime-feed zelf vermeld; de NDOV-brongegevens zijn open data. Vóór 10.0 bevestigen.
+* **OVapi GTFS statisch**: CC0-1.0 volgens `licenses.txt` in de feed (gelezen op 13-12-2026); `shapes.txt` ODbL (niet gebruikt); `ticketing_*` CC BY-NC-ND 4.0 (**bewust niet gebruikt**).
+* **gtfs.de Fernverkehr** (Duitsland, gegevens DELFI e.V.): CC BY 4.0 volgens gtfs.de; de feed noemt DELFI e.V., GTFS.de en OpenStreetMap in `attributions.txt`. De licentietekst op de website kon vanuit de ontwikkelomgeving niet gelezen worden.
+* **WeatherFlow Tempest** (optioneel): persoonlijk token, voorwaarden van WeatherFlow; niet geschikt voor commercieel gebruik zonder overeenkomst.
+* **GTFS-realtime.proto**: Apache-2.0 (Google), alleen als specificatie gebruikt. De decoder is eigen code zonder externe pakketten.
+* **Nieuwe code in 9.1** (API Hub, protobuf-/ZIP-lezer, Live World, live-kaart): eigen werk.

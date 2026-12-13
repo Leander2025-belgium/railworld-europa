@@ -1,5 +1,34 @@
 # Changelog
 
+## 9.1 – LIVE EUROPE (branch `live-91`)
+- **Drie wereldmodi** in het ritscherm: **Live World** (echte klok, echt weer, echte vertrekken), **Simulatie** (zoals voorheen) en **Offline** (geen enkel netwerkverzoek; live weer uitgeschakeld). Zie `docs/LIVE.md`.
+- **RailWorld API Hub** (`/api/v1`, in `server.mjs`, map `server/hub/`): één toegangspunt voor alle live bronnen, zonder externe pakketten:
+  - cache in geheugen en op schijf; laatst bekende gegevens bij uitval (`stale`);
+  - herhaalpogingen met Retry-After, fair-use-tempo per host, ETag en HTTP-Range;
+  - foutstatus per bron; `RW_LIVE=off`.
+  - Eigen GTFS-Realtime-decoder (protobuf, incl. OVapi-uitbreidingen), ZIP-lezer die via HTTP-Range alleen de nodige bestanden uit een GTFS-archief van 240 MB haalt, GTFS-tijdzonelogica.
+- **Bronnen, echt getest:**
+  - Open-Meteo: weer;
+  - iRail: België, vertrekken met vertraging, perron, afschaffing en bezetting, plus ritten;
+  - OVapi GTFS-RT: Nederland, treinupdates, GPS-posities van bus/tram/metro/veer, meldingen;
+  - OVapi GTFS: haltes, CC0;
+  - gtfs.de: Duitse langeafstandsdienstregeling, gepland;
+  - WeatherFlow is voorbereid (token nodig, niet getest).
+- **Live World in het spel:**
+  - vertrekborden (3D-bord, perronschermen, bordvenster) met echte vertrekken, een LIVE- of GEPLAND-label en bronvermelding;
+  - omroepen bij echte vertragingen ≥ 5 min, afschaffingen en perronwijzigingen;
+  - reizigersdrukte afgeleid uit echte vertrekken en bezetting;
+  - storingskans in de gesimuleerde dienst volgt het echte vertragingsniveau;
+  - live weer via de hub.
+  - De treinen in de 3D-wereld blijven gesimuleerd en dat staat erbij.
+- **Live-kaart** (Europakaart → Live-posities): echte GPS-posities, geschatte posities uit realtime-tijden, geplande posities en gesimuleerde treinen, elk met een eigen symbool en een teller. Klik voor details.
+- **Docker** voor de thuisserver (HP EliteDesk): `docker compose up -d --build`, doel `full` (spel + hub) of `hub` (±240 MB), gezondheidscontrole, data-volume, `.env.example`.
+- **Licentiecontrole** van alle databronnen voor 10.0 (`/api/v1/sources`, `LICENSES.md`, `docs/LIVE.md`).
+- Tests:
+  - `tests/hub91.test.mjs` (unit);
+  - `tools/live/hubcheck.mjs` (echte bronnen);
+  - `tests/e2e/live91.cjs` (WebGL2 en WebGPU apart: Live, Offline, Simulatie, zonder hub, live-kaart).
+
 ## 9.0 – BEYOND REALITY (tussenstand, in ontwikkeling)
 ### Real World Quality Expansion (branch `quality-9`)
 - **KTX2-textuurcompressie**: alle 24 gescande PBR-sets (Poly Haven, CC0) bestaan nu ook als KTX2 (Basis UASTC + zstd, met mipmaps; 144 bestanden in 1k en 2k), gebouwd met `tools/assets/build_ktx2.mjs` (KTX-Software 4.4.2, SHA-256 vastgepind). De transcoder kiest per GPU een gecomprimeerd formaat (BC7, ASTC of ETC2), wat ongeveer 4× minder videogeheugen per textuur kost dan uitgepakte JPG's. Zonder ondersteuning of bij een fout wordt per textuur teruggevallen op de JPG; Instellingen-sleutel `ktx2: false` zet het uit. De KTX2-bestanden zijn op schijf groter dan de JPG's (352 MB tegenover 266 MB): de winst zit in GPU-geheugen en laadtijd op de GPU, niet in downloadgrootte.

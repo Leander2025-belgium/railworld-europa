@@ -423,5 +423,19 @@
  "mode.driver.d": "Conduisez le train depuis la cabine",
  "mode.passenger.d": "Voyagez, changez de train, explorez les gares",
  "mode.conductor.d": "Contrôle, portes et départ",
- "mode.dispatcher.d": "Tracez les itinéraires, régulez le trafic"
+ "mode.dispatcher.d": "Tracez les itinéraires, régulez le trafic",
+ "world.title": "Monde",
+ "world.live": "Live World",
+ "world.sim": "Simulation",
+ "world.offline": "Hors ligne",
+ "world.live.d": "Heure réelle, météo réelle et départs réels si disponibles (BE, NL temps réel ; DE horaire prévu). Les trains du monde 3D restent simulés.",
+ "world.sim.d": "Heure, météo et horaire au choix.",
+ "world.offline.d": "Entièrement jouable sans internet : aucune donnée n'est téléchargée.",
+ "world.now": "maintenant (heure réelle)",
+ "map.live": "Positions en direct",
+ "map.gps": "réelle (GPS)",
+ "map.est": "estimée à partir du temps réel",
+ "map.sched": "selon l'horaire",
+ "map.sim": "simulée (jeu)",
+ "map.noHub": "Live Hub injoignable – lancez le jeu avec le serveur (node server.mjs ou Docker) pour les positions en direct."
 }

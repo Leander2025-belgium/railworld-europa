@@ -423,5 +423,19 @@
  "mode.driver.d": "Fahre den Zug aus dem Führerstand",
  "mode.passenger.d": "Mitfahren, umsteigen, Bahnhöfe erkunden",
  "mode.conductor.d": "Fahrkarten, Türen und Abfahrt",
- "mode.dispatcher.d": "Fahrstraßen stellen, Verkehr regeln"
+ "mode.dispatcher.d": "Fahrstraßen stellen, Verkehr regeln",
+ "world.title": "Welt",
+ "world.live": "Live World",
+ "world.sim": "Simulation",
+ "world.offline": "Offline",
+ "world.live.d": "Echte Uhrzeit, echtes Wetter und echte Abfahrten, wo verfügbar (BE, NL Echtzeit; DE Fahrplan). Die Züge in der 3D-Welt bleiben simuliert.",
+ "world.sim.d": "Uhrzeit, Wetter und Fahrplan frei wählbar.",
+ "world.offline.d": "Vollständig ohne Internet spielbar: es werden keine Daten abgerufen.",
+ "world.now": "jetzt (echte Uhr)",
+ "map.live": "Live-Positionen",
+ "map.gps": "echt (GPS)",
+ "map.est": "geschätzt aus Echtzeitdaten",
+ "map.sched": "laut Fahrplan",
+ "map.sim": "simuliert (Spiel)",
+ "map.noHub": "Live Hub nicht erreichbar – starte das Spiel mit dem Server (node server.mjs oder Docker) für Live-Positionen."
 }

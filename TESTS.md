@@ -1,6 +1,20 @@
-# Testoverzicht – RAILWORLD EUROPE 9.0 — BEYOND REALITY (oudere secties onderaan)
+# Testoverzicht – RAILWORLD EUROPE 9.1 — LIVE EUROPE (oudere secties onderaan)
 
 Alle resultaten zijn echt uitgevoerd in de ontwikkelomgeving: Linux-container, Node 22, Chromium met **SwiftShader (software-rendering)**. Er is geen echte GPU, geen Safari, geen macOS/M4, geen Windows en geen smartphone gebruikt. FPS-waarden uit deze omgeving zeggen niets over echte hardware.
+
+## 9.1 Live Europe (2026-12-13)
+Alle live-tests gebruiken **echte** internetbronnen via de RailWorld API Hub. De resultaten hangen af van het moment: aantallen en vertragingen zijn momentopnamen.
+
+| Test | Resultaat |
+|---|---|
+| `npm test` | **340 geslaagd, 1 overgeslagen, 0 mislukt**. Nieuw: `tests/hub91.test.mjs` (11 tests: protobuf/GTFS-RT, ZIP via Range, CSV, zomertijd, interpolatie, cache, fetcher, hub-endpoints, bronnen). |
+| `node tools/live/hubcheck.mjs` (echte bronnen) | **9/9 geslaagd**: Open-Meteo, iRail-bord Brussel-Zuid (echte vertragingen en perrons), OVapi-borden Amsterdam C. en Utrecht, gtfs.de-bord Köln Hbf, voertuigen NL/BE/DE, meldingen, statistiek. Ontbrekende sleutels: `RW_OPENMETEO_KEY` (nodig voor commercieel gebruik), `RW_WEATHERFLOW_TOKEN` + `RW_WEATHERFLOW_STATION`. |
+| Voertuigen (koude cache) | NL ±2.030–2.040 GPS-posities (bus/tram/metro/veer) + ±380–390 geschatte treinen, DE ±230 geplande, BE 23–25 geschatte. iRail heeft koud ±20 s nodig. De hub geeft na 12 s de bronnen die al klaar zijn en meldt iRail als "wordt geladen"; de volgende aanvraag (±10 s later) bevat België binnen 1 s. |
+| e2e `live91.cjs` **WebGPU** | **10/10**: actieve backend webgpu, echte klok (afwijking < 10 s), weer via de hub, 12 echte iRail-vertrekken op het bord met LIVE-label, drukte uit live gegevens (factor 1,11, 19 vertrekken binnen 30 min), kaart met alle vier soorten (GPS 2.034, geschat 391, gepland 235, gesimuleerd 9), Offline zonder één netwerkverzoek, Simulatie zonder bordaanvragen, zonder hub nette melding, geen JS-fouten. |
+| e2e `live91.cjs` **WebGL2** | 9/10 in dezelfde run. Alleen `liveWeatherViaHub` faalde: Open-Meteo antwoordde op dat moment pas na 60,7 s (gelijktijdige Docker-build), waardoor ook de directe terugval binnen 6 s mislukte. Het spel viel netjes terug op standaardweer met een melding. Daarna is de weertime-out van de hub verkort (6 s, 1 herhaling). **Herhaling met koude hub-cache: 10/10** (GPS 2.040, geschat 382, gepland 223, gesimuleerd 6; BE 30). |
+| Regressie (na de 9.1-wijzigingen, per renderer apart) | `smoke` geslaagd, geen JS-fouten · `webgpu90` WebGPU (actief: webgpu) **geslaagd** en WebGL2 (actief: webgl2) **geslaagd** · `hud90` WebGL2 en WebGPU geslaagd, geen mislukte controles · `windshield90` beide geslaagd · `journey81` **10/10** (instappen gebruikt de gesimuleerde dienst, onveranderd) · `motion` Stable + Realistic geslaagd. Niet opnieuw gedraaid: impostor90, godrays90, precip90, night90, look90, tunnel81, keyboard, quality90 (deze code is in 9.1 niet gewijzigd). |
+| Docker `hub` | Image gebouwd (239 MB), container `(healthy)`, weer 8/8 HTTP 200, BE-bord OK, cache op het volume `/data` geschreven. |
+| Docker `full` (spel + hub) | Image gebouwd (4,43 GB, /app 2,2 GB), container `(healthy)`. Spel geladen **vanuit de container**: Oostende–Brussel in Live World (WebGL2), 12 echte iRail-vertrekken, weer via de hub, geen JS-fouten. Niet getest op de HP EliteDesk zelf. |
 
 ## 9.0 deel 2 + fase 3 (2026-12-10)
 | Test | Resultaat |

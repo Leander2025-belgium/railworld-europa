@@ -468,5 +468,19 @@
  "mode.driver.d": "Bestuur de trein vanuit de cabine",
  "mode.passenger.d": "Reis mee, stap over, verken stations",
  "mode.conductor.d": "Kaartcontrole, deuren en vertrek",
- "mode.dispatcher.d": "Stel rijwegen in en regel het verkeer"
+ "mode.dispatcher.d": "Stel rijwegen in en regel het verkeer",
+ "world.title": "Wereld",
+ "world.live": "Live World",
+ "world.sim": "Simulatie",
+ "world.offline": "Offline",
+ "world.live.d": "Echte klok, echt weer en echte vertrektijden waar beschikbaar (BE, NL realtime; DE gepland). De treinen in de 3D-wereld blijven gesimuleerd.",
+ "world.sim.d": "Zelfgekozen tijd, weer en dienstregeling.",
+ "world.offline.d": "Volledig speelbaar zonder internet: er worden geen gegevens opgehaald.",
+ "world.now": "nu (echte klok)",
+ "map.live": "Live-posities",
+ "map.gps": "echt (GPS)",
+ "map.est": "geschat uit realtime-tijden",
+ "map.sched": "volgens dienstregeling",
+ "map.sim": "gesimuleerd (spel)",
+ "map.noHub": "Live Hub niet bereikbaar – start het spel met de server (node server.mjs of Docker) voor live posities."
 }

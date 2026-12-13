@@ -1,4 +1,4 @@
-# Bekende beperkingen – RAILWORLD EUROPE 9.0 — BEYOND REALITY
+# Bekende beperkingen – RAILWORLD EUROPE 9.1 — LIVE EUROPE
 
 ## 9.0: doelen uit de opdracht en de echte stand
 | # | Doel | Echte stand | Reden |
@@ -33,6 +33,21 @@
 | 20 | Echte GPU-metingen | ❌ | Alle metingen zijn met SwiftShader (software). De FPS-cijfers in de tests zeggen dus niets over echte hardware. |
 
 | 2 | Verbonden Europees net | ⚠ **15 netwerkdelen.** Het hoofdnet telt 139 routes, 17.838 km en 12 landen (AT BE CH CZ DE DK FR HU IT LU NL SE), verbonden via 241 overstapstations. Los: Polen (8 routes; de grensbrug Frankfurt (Oder)–Słubice ontbreekt in de graaf), Spanje (LAV-net), Groot-Brittannië (West Coast en East Coast apart: Euston en King's Cross zijn verschillende kopstations), Parijse kopstations (Est, Lyon, Montparnasse) en enkele Hongaarse lijnen (Keleti/Nyugati). Zie `WORLD_COVERAGE.md`. | Geen verzonnen verbindingen: waar de echte koppellijn niet als route bestaat of de graaf een gat heeft, blijft het deel los. |
+
+## 9.1 Live Europe: eerlijke stand
+| Doel | Stand |
+|---|---|
+| Echt weer | ✅ Open-Meteo via de hub, getest. De gratis API is **niet** voor commercieel gebruik; voor 10.0 is een betaald abonnement nodig (`RW_OPENMETEO_KEY` ontbreekt). WeatherFlow: voorbereid, **niet getest** (geen token, host niet toegelaten in de ontwikkelomgeving). |
+| Echte dienstregelingen en vertragingen | ⚠ België en Nederland realtime, Duitsland alleen gepland (langeafstand), andere landen niet. NMBS-, NS-, DB- en SBB-API's vereisen een sleutel of registratie en zijn niet geïntegreerd. |
+| Treinen in de 3D-wereld | De gesimuleerde treinen volgen **niet** de echte treinen. Alleen borden, omroepen, drukte, weer en storingsniveau reageren op live gegevens. |
+| Echte voertuigposities | ⚠ Echte GPS alleen voor Nederlandse bus, tram, metro en veer. Treinposities in NL en BE zijn **geschat** (lineair tussen haltecoördinaten uit realtime-tijden, niet over het spoor). In DE alleen **gepland**. Op de kaart zijn de vier soorten duidelijk verschillend getekend. |
+| België op de kaart | Alleen treinen uit 6 knooppunten (max. 36 ritten) om de fair-use-grens van iRail te respecteren; de eerste opbouw duurt ±20 s. |
+| Reizigersdrukte | Er bestaan geen open realtime-reizigersaantallen. Drukte is **afgeleid** uit het aantal echte vertrekken en de bezettingsgraad van iRail. |
+| Omroepen | Gegenereerde Nederlandse tekst met de spraaksynthese van de browser; geen echte stationsomroepen. |
+| Docker | ✅ Beide images zijn in de ontwikkelomgeving gebouwd en draaiden `(healthy)`: `hub` (239 MB) en `full` (4,4 GB; spel vanuit de container geladen en gespeeld in Live World). **Niet getest op de HP EliteDesk zelf.** |
+| Commerciële rechten | Open-Meteo: betaald. iRail: **onzeker**. OVapi realtime: waarschijnlijk, bevestigen. gtfs.de: CC BY 4.0 (nalezen op de website). Zie `docs/LIVE.md`. |
+| "OVFlow" | Geen bron met deze naam gevonden. |
+| Online webversie, accounts, licenties | Ongewijzigd: voorbereid, niet actief. |
 
 ## 9.0 Real World Quality Expansion: eerlijke stand
 | Doel | Stand |

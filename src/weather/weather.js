@@ -2,6 +2,7 @@
 // zonnestand op basis van datum/tijd (≈53° N) en effecten op adhesie en zicht.
 import * as THREE from 'three';
 import { clamp, lerp, mulberry } from '../core/util.js';
+import { wmoToType } from '../live/wmo.js'; import { live } from '../live/liveClient.js';
 
 export const WEATHER_TYPES = {
   clear: { cloud: 0.3, rain: 0, snow: 0, fog: 0, wind: 0.25, vis: 25000, dark: 0 },
@@ -128,16 +129,13 @@ export class Precip {
 }
 
 // Optioneel echt weer (Open-Meteo, geen sleutel nodig). Cache 1 uur in localStorage; offline → null (gekozen weer blijft).
-// WMO-weercode → speltype.
-export function wmoToType(code, wind = 0, temp = null) {
-  if (code == null) return null; if (wind > 60) return 'storm'; if (code <= 3 && temp != null && temp < -1) return 'frost';
-  if (code === 96 || code === 99) return 'hail'; if (code >= 95) return 'thunder'; if (code === 56 || code === 57 || code === 66 || code === 67) return 'freezingRain';
-  if ((code >= 71 && code <= 77) || code === 85 || code === 86) return 'snow'; if (code >= 63 && code <= 65 || code === 81 || code === 82) return 'heavyRain';
-  if (code >= 51 && code <= 55) return 'drizzle'; if (code === 61 || code === 80) return 'lightRain'; if (code === 45 || code === 48) return 'fog'; if (code >= 2) return 'cloudy'; return 'clear';
-}
+// WMO-weercode → speltype (gedeeld met de API Hub).
+export { wmoToType };
 export async function liveWeather(lat, lon) {
   const key = 'rw.wx.' + lat.toFixed(1) + ',' + lon.toFixed(1);
   try { const c = JSON.parse(localStorage.getItem(key) || 'null'); if (c && Date.now() - c.t < 3600e3) return c.v; } catch { }
+  // 9.1: eerst via de RailWorld Live Hub (cache, commerciële sleutel mogelijk); geen hub → rechtstreeks naar Open-Meteo
+  try { if (await live.probe()) { const h = await live.weather(lat, lon); if (h?.type) { const v = { type: h.type, temp: h.temp, wind: h.wind, code: h.code, source: 'Open-Meteo via Live Hub' }; try { localStorage.setItem(key, JSON.stringify({ t: Date.now(), v })); } catch { } return v; } } } catch { }
   const ac = new AbortController(); const to = setTimeout(() => ac.abort(), 6000);
   try {
     const r = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat.toFixed(3)}&longitude=${lon.toFixed(3)}&current=weather_code,temperature_2m,wind_speed_10m,precipitation`, { signal: ac.signal });
