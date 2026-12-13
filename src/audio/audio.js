@@ -119,10 +119,10 @@ export class Audio {
   dropAI(id) { const s = this.sources.get(id); if (!s) return; try { s.s.stop(); s.o.stop(); s.p.disconnect(); } catch (e) { } this.sources.delete(id); }
   listener(pos, fwd, up) { if (!this.ctx) return; const L = this.ctx.listener, t = this.ctx.currentTime; if (L.positionX) { L.positionX.setTargetAtTime(0, t, 0.02); L.positionY.setTargetAtTime(0, t, 0.02); L.positionZ.setTargetAtTime(0, t, 0.02); L.forwardX.setTargetAtTime(fwd.x, t, 0.05); L.forwardY.setTargetAtTime(fwd.y, t, 0.05); L.forwardZ.setTargetAtTime(fwd.z, t, 0.05); L.upX.setTargetAtTime(up.x, t, 0.05); L.upY.setTargetAtTime(up.y, t, 0.05); L.upZ.setTargetAtTime(up.z, t, 0.05); } }
   // Duitse omroep (spraaksynthese + gong)
-  announce(textDe, onText) {
+  announce(textDe, onText, lang = 'de-DE') { // 9.1: lang (bv. nl-BE) voor live omroepen
     this.chime(); onText && onText();
     if (!settings.voice || !('speechSynthesis' in window)) return;
-    setTimeout(() => { try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(textDe); u.lang = 'de-DE'; const vo = speechSynthesis.getVoices().find(v => v.lang && v.lang.startsWith('de')); if (vo) u.voice = vo; u.rate = 0.95; u.volume = settings.volume.voice; speechSynthesis.speak(u); } catch (e) { } }, 1300);
+    setTimeout(() => { try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(textDe); u.lang = lang; const vo = speechSynthesis.getVoices().find(v => v.lang === lang) || speechSynthesis.getVoices().find(v => v.lang && v.lang.startsWith(lang.slice(0, 2))); if (vo) u.voice = vo; u.rate = 0.95; u.volume = settings.volume.voice; speechSynthesis.speak(u); } catch (e) { } }, 1300);
   }
 }
 const S_ID = (id, S) => (S.has(id) ? id : S.has('crossing_de') ? 'crossing_de' : null);

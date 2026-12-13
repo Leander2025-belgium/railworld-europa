@@ -26,6 +26,7 @@ import { StationCrowds } from '../passengers/crowd.js';
 import { Player } from '../passengers/player.js';
 import { damp, renderS, camVal } from '../core/motion.js';
 import { Weather, Precip, sunDirection, SEASON_DAY, liveWeather } from '../weather/weather.js';
+import { LiveWorld } from '../live/liveWorld.js'; import { worldMode, localSecondsNow } from '../live/liveClient.js';
 import { audio } from '../audio/audio.js';
 import { gfx, settings, scanRes } from '../core/settings.js';
 import { setNightWindows } from '../world/buildings.js';
@@ -79,11 +80,14 @@ export class Game {
     this.runs = generateTimetable(this.ctx, D.tt, this.catalog, { seed: cfg.seed || 7 });
     // 6.0: GLB-treinmodellen laden voor de treinen in deze rit (speler + dienstregeling); procedureel als ze ontbreken
     if ((gfx().trainGlb ?? 1) > 0) { const ids = new Set([cfg.trainId, ...this.runs.map(r => r.baseTypeId || r.typeId)].filter(Boolean)); try { this.glbTrains = await loadTrainModels(ids); } catch (e) { console.warn('GLB-treinen', e.message); } }
+    // 9.1 wereldmodi: Live = echte klok en echt weer; Offline = geen enkel netwerkverzoek (live weer → helder)
+    this.worldMode = worldMode(cfg); if (this.worldMode === 'live') { cfg.time = localSecondsNow(); cfg.weather = 'live'; } else if (this.worldMode === 'offline' && cfg.weather === 'live') cfg.weather = 'clear';
     this.time = cfg.time ?? 8 * 3600;
     // weer
     let wtype = cfg.weather || 'clear'; this.liveWx = null;
-    if (wtype === 'live') { const mid = D.route.stations[Math.floor(D.route.stations.length / 2)] || D.route.stations[0]; this.liveWx = mid ? await liveWeather(mid.lat, mid.lon) : null; wtype = this.liveWx?.type || 'clear'; if (!this.liveWx) bus.emit('toast', { text: t('weather.liveFail'), kind: 'info' }); else bus.emit('toast', { text: `${t('weather.live')}: ${t('weather.' + wtype)} · ${Math.round(this.liveWx.temp)} °C (Open-Meteo)`, kind: 'info' }); }
+    if (wtype === 'live') { const mid = D.route.stations[Math.floor(D.route.stations.length / 2)] || D.route.stations[0]; this.liveWx = mid ? await liveWeather(mid.lat, mid.lon) : null; wtype = this.liveWx?.type || 'clear'; if (!this.liveWx) bus.emit('toast', { text: t('weather.liveFail'), kind: 'info' }); else bus.emit('toast', { text: `${t('weather.live')}: ${t('weather.' + wtype)} · ${Math.round(this.liveWx.temp)} °C (${this.liveWx.source || 'Open-Meteo'})`, kind: 'info' }); }
     this.liveRoute = cfg.weather === 'live' ? D.route.stations : null; this.liveT = 0;
+    this.liveWorld = this.worldMode === 'live' ? new LiveWorld(this, D.route, undefined, (text, kind) => bus.emit('toast', { text, kind })) : null; if (this.liveWorld) this.liveWorld.start();
     this.weather = new Weather({ season: cfg.season || 'summer', type: wtype, dynamic: cfg.weather === 'live' ? false : (cfg.dynamicWeather ?? true) });
     this.day = cfg.dayOfYear ?? SEASON_DAY[this.weather.season];
     // spelertrein voorbereiden (machinist/conducteur/carrière)
@@ -184,6 +188,8 @@ export class Game {
     }
     return out.sort((a, b) => a.time - b.time).slice(0, n);
   }
+  // 9.1: wat de borden tonen – in Live World de echte vertrekken (indien beschikbaar), anders de gesimuleerde dienstregeling
+  boardDepartures(stationId, window = 3600, n = 12) { const L = this.liveWorld?.boardFor(stationId); if (L && L.length) { const r = L.filter(d => d.time <= this.time + window).slice(0, n); r.live = L.live; return r; } return this.departures(stationId, window, n); }
   trainById(id) { return this.traffic.byId.get(id) || null; }
   platformChanged(stId, trainId, trackId) { const p = this.platformChanges.get(stId + '|' + trainId); return p && p !== trackId ? p : null; }
   // ---------------- gebeurtenissen ----------------
@@ -198,7 +204,7 @@ export class Game {
   onDisruption(e, what) { bus.emit('disruption', { e, what }); }
   stationAt(sim) { const stop = sim.nextStop; if (!stop) return null; return this.stationViews.get(stop.station) || null; }
   nearStation(st) { return this.stationViews.has(st.id); }
-  announceStation(st, de, txt) { audio.announce(de, () => bus.emit('announce', { de, txt })); }
+  announceStation(st, de, txt, lang) { audio.announce(de, () => bus.emit('announce', { de, txt }), lang); }
   // ---------------- camera ----------------
   initCameraFor(cfg) {
     if (this.mode === 'driver') this.setCam(settings.hud === 'off' ? 'cab' : 'cab');
@@ -232,6 +238,7 @@ export class Game {
     this.updateWorld(realDt);
     this.ensureStations(); this.updateViews();
     this.updateCamera(realDt);
+    this.liveWorld?.update(realDt);
     this.updateStationsAndPeople(realDt);
     this.updateAtmosphere(realDt);
     this.updateAudio(realDt);
@@ -282,7 +289,7 @@ export class Game {
   updateStationsAndPeople(dt) {
     const svs = [...this.stationViews.values()]; const camW = this.cameraWorld();
     for (const sv of svs) if (sv.vert) sv.vert.update(this.paused ? 0 : dt, this.player); // 8.0: liften en roltrappen
-    for (const sv of svs) { sv.dispT -= dt; if (sv.dispT <= 0) { sv.dispT = 4; sv.updateDisplays(this.departures(sv.st.id, 7200, 12), this.time); } }
+    for (const sv of svs) { sv.dispT -= dt; if (sv.dispT <= 0) { sv.dispT = 4; sv.updateDisplays(this.boardDepartures(sv.st.id, 7200, 12), this.time); } }
     this.crowds.update(this.paused ? 0 : dt * Math.min(this.timeScale, 4), svs.filter(sv => Math.abs(sv.st.s - this.world.camS) < 1500), this.views);
     this.crowd.update(dt * Math.min(this.timeScale, 4), { x: camW.x - ORIGIN.x, z: camW.z - ORIGIN.z }, 260);
   }

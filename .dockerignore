@@ -1,3 +1,6 @@
 .git
 tests/e2e/*.png
 *.zip
+.env
+tools/assets/cache
+node_modules

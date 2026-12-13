@@ -361,7 +361,7 @@ export class StationView {
     for (const d of this.displays) {
       const c = d.ctx, W = d.cv.width, H = d.cv.height;
       if (d.kind === 'board') {
-        c.fillStyle = '#0a2a5c'; c.fillRect(0, 0, W, H); c.fillStyle = '#fff'; c.font = 'bold 38px Arial'; c.fillText('Abfahrt / Departure', 24, 50); c.textAlign = 'right'; c.fillText(fmtHM(now), W - 24, 50); c.textAlign = 'left';
+        c.fillStyle = '#0a2a5c'; c.fillRect(0, 0, W, H); c.fillStyle = '#fff'; c.font = 'bold 38px Arial'; c.fillText('Abfahrt / Departure', 24, 50); c.textAlign = 'right'; c.fillText(fmtHM(now), W - 24, 50); if (deps.live) { c.font = 'bold 20px Arial'; c.fillStyle = deps.live.kind === 'realtime' ? '#ffd54a' : '#9fc0ff'; c.fillText((deps.live.kind === 'realtime' ? '● LIVE ' : '○ GEPLAND ') + (deps.live.source || ''), W - 190, 50); c.fillStyle = '#fff'; } c.textAlign = 'left';
         c.font = '22px Arial'; c.fillStyle = '#9fc0ff'; c.fillText('Zeit      Zug            Ziel                                   Gleis', 24, 86);
         deps.slice(0, 9).forEach((dp, i) => { const y = 124 + i * 42; c.fillStyle = i % 2 ? '#0d3270' : '#0a2a5c'; c.fillRect(0, y - 30, W, 42); c.fillStyle = '#fff'; c.font = 'bold 26px Arial'; c.fillText(fmtHM(dp.time), 24, y); c.fillText(dp.train, 140, y); c.fillText(dp.dest.slice(0, 24), 330, y); c.textAlign = 'right'; c.fillText(dp.track || '', W - 30, y); c.textAlign = 'left'; if (dp.delay > 60) { c.fillStyle = '#ffd400'; c.font = 'bold 22px Arial'; c.fillText('+' + Math.round(dp.delay / 60), 95, y - 2); } if (dp.note) { c.fillStyle = '#ffd400'; c.font = '20px Arial'; c.fillText(dp.note, 680, y); } });
       } else if (d.kind === 'dsa') {

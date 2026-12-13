@@ -6,6 +6,7 @@
 //            /api/regions    → speelbare routes + geïmporteerde landen (km, bestandsgroottes)
 //            /api/assets     → ontbrekende assets en licentiecontrole (tools/assetcheck.mjs)
 //            /api/jobs       → GET: takenlijst · POST {type:'routegen', id} start route-generatie (alleen vanaf localhost)
+//            /api/v1/*       → RailWorld API Hub 9.1 (live weer, vertrekborden, voertuigposities, bronnen) – zie server/hub en docs/LIVE.md
 import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path'; import os from 'node:os'; import zlib from 'node:zlib';
 import { spawn } from 'node:child_process'; import { fileURLToPath } from 'node:url';
 export const ROOT = path.dirname(fileURLToPath(import.meta.url));
@@ -49,10 +50,14 @@ function send(req, res, code, body, type = 'application/json') {
   if (data.length > 2048 && /\bgzip\b/.test(req.headers['accept-encoding'] || '') && /json|javascript|html|css/.test(type)) { data = zlib.gzipSync(data, { level: 5 }); h['Content-Encoding'] = 'gzip'; }
   h['Content-Length'] = data.length; res.writeHead(code, h); res.end(req.method === 'HEAD' ? undefined : data); stats.bytes += data.length;
 }
+let hubP = null; const getHub = () => hubP || (hubP = import('./server/hub/hub.mjs').then(m => m.createHub()));
+const cors = () => ({ 'Access-Control-Allow-Origin': process.env.RW_HUB_CORS || '*', 'Access-Control-Allow-Methods': 'GET, HEAD, OPTIONS', 'Access-Control-Max-Age': '600' });
 export async function handle(req, res) {
   stats.requests++;
   try {
     const u = new URL(req.url, 'http://x'); let p = decodeURIComponent(u.pathname);
+    if (p.startsWith('/api/v1/')) { if (req.method === 'OPTIONS') { res.writeHead(204, cors()); return res.end(); } if (req.method !== 'GET' && req.method !== 'HEAD') return send(req, res, 405, { error: 'alleen GET' });
+      const hub = await getHub(); const r = await hub.handle(p, u); for (const [k, v] of Object.entries(cors())) res.setHeader(k, v); return send(req, res, r.code, r.body); }
     if (p === '/api/status') return send(req, res, 200, status());
     if (p === '/api/regions') return send(req, res, 200, regions());
     if (p === '/api/assets') { const { checkAssets } = await import('./tools/assetcheck.mjs'); return send(req, res, 200, checkAssets(ROOT)); }
@@ -70,5 +75,5 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   const port = +process.argv[2] || +process.env.PORT || 8080, host = process.env.HOST || '127.0.0.1';
   const srv = http.createServer(handle); srv.requestTimeout = 30000;
   srv.on('error', e => { console.error(e.code === 'EADDRINUSE' ? `Poort ${port} is al in gebruik – start met: node server.mjs <andere poort>` : e.message); process.exit(1); });
-  srv.listen(port, host, () => console.log(`RailWorld Europe 3.0 → http://localhost:${port}/   ·   Control Center → http://localhost:${port}/control   (Ctrl+C om te stoppen)`));
+  srv.listen(port, host, () => console.log(`RailWorld Europe 9.1 → http://localhost:${port}/   ·   Control Center → http://localhost:${port}/control   (Ctrl+C om te stoppen)`));
 }

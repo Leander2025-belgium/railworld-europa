@@ -9,6 +9,7 @@ import { DrivingHud, hudModeOf, HUD_MODES } from './drivingHud.js';
 import * as THREE from 'three';
 import { t, applyI18n, LANGS, loadLang } from '../core/i18n.js';
 import { settings, saveSettings, PROFILES, gfx } from '../core/settings.js';
+import { live } from '../live/liveClient.js';
 import { fmtTime, fmtDur, fmtDist, bus, clamp, parseTime } from '../core/util.js';
 import { carTemplate } from '../trains/builder.js';
 import { loadTrainModels } from '../trains/glbTrains.js';
@@ -63,6 +64,7 @@ export class UI {
     $('#setupBody').innerHTML = `
       <label class="routepick">${t('setup.route')}<select id="sRoute"><optgroup label="${t('setup.routes')}">${D.index.filter(r => !r.journey).map(r => `<option value="${r.id}" ${r.id === D.routeId ? 'selected' : ''}>${r.name} · ${r.km} km · ${(r.countries || [r.country]).join('/')}</option>`).join('')}</optgroup><optgroup label="${t('setup.journeys')}">${D.index.filter(r => r.journey).map(r => `<option value="${r.id}" ${r.id === D.routeId ? 'selected' : ''}>⇢ ${r.name} · ${r.km} km · ${(r.countries || [r.country]).join('→')}</option>`).join('')}</optgroup></select></label>
       <div class="muted small" id="sRouteInfo">${RI.km ? `${RI.from} → ${RI.to} · ${RI.stations} ${t('setup.stations')} · ${RI.tunnels} ${t('setup.tunnels')} · ${RI.bridges} ${t('setup.bridges')} · ${RI.minElev}–${RI.maxElev} m · ${RI.protection || ''}${RI.narrow ? ' · 1000 mm' : ''}` : ''}</div>
+      <div class="world"><span class="muted small">${t('world.title')}</span><div class="seg" id="sWorld">${['live', 'sim', 'offline'].map(m => `<button data-v="${m}" class="${m === (cfg.world || settings.worldMode || 'sim') ? 'on' : ''}">${m === 'live' ? '🌍 ' : m === 'offline' ? '📴 ' : '🎛 '}${t('world.' + m)}</button>`).join('')}</div><div class="muted small" id="sWorldD"></div></div>
       <div class="seg" id="sMode">${['driver', 'passenger', 'conductor', 'dispatcher'].map(m => `<button data-v="${m}" class="${m === cfg.mode ? 'on' : ''}">${t('mode.' + m)}</button>`).join('')}</div>
       <div class="grid2"><div id="trainPick" class="trainlist"></div><div>
       <label>${t('setup.from')}<select id="sFrom">${opts(stations, cfg.from)}</select></label>
@@ -80,8 +82,13 @@ export class UI {
     const sorted = [...D.trains.trains].map(tr => [tr, cmp(tr)]).sort((a, b) => (a[1].hard - b[1].hard) || a[0].name.localeCompare(b[0].name));
     if (!cmp(D.trains.trains.find(x => x.id === cfg.trainId) || {}).ok) { const f = sorted.find(([, c]) => c.ok); if (f) cfg.trainId = f[0].id; }
     for (const [tr, c] of sorted) { const lock = !c.ok; const b = h('button', { class: 'trainbtn' + (tr.id === cfg.trainId ? ' on' : '') + (lock ? ' locked' : ''), 'data-id': tr.id, title: c.problems.length ? why(c) : '' }, `<b>${tr.name}</b><small>${tr.model} · ${tr.phys.vmax} km/h</small>${c.problems.length ? '<em>' + (lock ? '🔒 ' : '⚠ ') + why(c) + '</em>' : ''}`); b.onclick = () => { if (lock) { this.toast(t('compat.blocked') + ': ' + why(c), 'bad'); return; } if (c.problems.length) this.toast(why(c), 'info'); cfg.trainId = tr.id; tp.querySelectorAll('.trainbtn').forEach(x => x.classList.toggle('on', x === b)); }; tp.appendChild(b); }
+    // 9.1 wereldmodus: Live = echte klok en live weer (velden vergrendeld); Offline = geen live weer
+    const setWorld = (m) => { cfg.world = m; $('#sWorld').querySelectorAll('button').forEach(x => x.classList.toggle('on', x.dataset.v === m)); $('#sWorldD').textContent = t('world.' + m + '.d');
+      const live = m === 'live'; $('#sTime').disabled = live; $('#sWeather').disabled = live; $('#sDyn').disabled = live; if (live) { $('#sWeather').value = 'live'; const d = new Date(); $('#sTime').value = String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); $('#sTime').title = t('world.now'); }
+      const lo = $('#sWeather').querySelector('option[value="live"]'); if (lo) { lo.disabled = m === 'offline'; if (m === 'offline' && $('#sWeather').value === 'live') $('#sWeather').value = 'clear'; } };
+    $('#sWorld').querySelectorAll('button').forEach(b => b.onclick = () => setWorld(b.dataset.v)); setWorld(cfg.world || settings.worldMode || 'sim');
     $('#sMode').querySelectorAll('button').forEach(b => b.onclick = () => { cfg.mode = b.dataset.v; $('#sMode').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); $('#trainPick').style.display = cfg.mode === 'passenger' || cfg.mode === 'dispatcher' ? 'none' : ''; });
-    $('#btnGo').onclick = () => { Object.assign(cfg, { from: $('#sFrom').value, to: $('#sTo').value || null, dir: +$('#sDir').value, time: parseTime($('#sTime').value + ':00'), season: $('#sSeason').value, weather: $('#sWeather').value, dynamicWeather: $('#sDyn').checked, difficulty: $('#sDiff').value, traffic: $('#sTraffic').checked, events: $('#sEvents').checked });
+    $('#btnGo').onclick = () => { Object.assign(cfg, { from: $('#sFrom').value, to: $('#sTo').value || null, dir: +$('#sDir').value, time: parseTime($('#sTime').value + ':00'), season: $('#sSeason').value, weather: $('#sWeather').value, dynamicWeather: $('#sDyn').checked, difficulty: $('#sDiff').value, traffic: $('#sTraffic').checked, events: $('#sEvents').checked, world: cfg.world || 'sim' }); settings.worldMode = cfg.world || 'sim'; saveSettings();
       const sfrom = D.route.stations.find(s => s.id === cfg.from), sto = cfg.to && D.route.stations.find(s => s.id === cfg.to); if (sto) { const order = D.route.stations.map(s => s.id); cfg.dir = D.route.waypoints.findIndex(w => w.station === sto.id) > D.route.waypoints.findIndex(w => w.station === sfrom.id) ? 1 : -1; }
       if (cfg.mode === 'passenger') cfg.dest = cfg.to; this.app.start(cfg); };
   }
@@ -116,12 +123,37 @@ export class UI {
       for (const r of m.routes) { const on = r.id === D.routeId; c.strokeStyle = on ? '#ff3344' : '#e0102a'; c.lineWidth = on ? 4 : 3; c.beginPath(); r.line.forEach(([lo, la], i) => i ? c.lineTo(X(lo), Y(la)) : c.moveTo(X(lo), Y(la))); c.stroke();
         for (const s of r.stations) { const x = X(s.lon), y = Y(s.lat); const big = s.cat >= 3; if (!big && V.z < 2.5) continue; c.fillStyle = '#fff'; c.beginPath(); c.arc(x, y, big ? 4 : 2.5, 0, 7); c.fill(); if (big || V.z > 5) { c.fillStyle = '#e8f0f8'; c.font = (big ? 'bold 12px' : '10px') + ' system-ui'; c.fillText(s.n, x + 6, y + 4); } if (x > 0 && y > 0 && x < w && y < hh) this.mapHits.push({ r, s, x, y }); } }
     };
-    draw(); this.mapRedraw = draw;
+    // 9.1 live-kaart: echte en gesimuleerde posities met verschillende symbolen (zie legende)
+    const drawLive = () => { const L = this.mapLive; if (!L?.on) return; const w = cv.clientWidth, hh = cv.clientHeight; const sc = Math.min(w / (14 * K), hh / 12) * V.z; const X = lon => (lon - V.lon) * K * sc + w / 2, Y = lat => (V.lat - lat) * sc + hh / 2;
+      const r = V.z > 6 ? 4 : V.z > 2.5 ? 3 : 2; L.hits = [];
+      for (const v of L.items) { const x = X(v.lon), y = Y(v.lat); if (x < -5 || y < -5 || x > w + 5 || y > hh + 5) continue; c.beginPath();
+        if (v.kind === 'gps') { c.fillStyle = v.mode === 'rail' ? '#30d158' : 'rgba(48,209,88,0.55)'; c.arc(x, y, v.mode === 'rail' ? r + 1 : r * 0.7, 0, 7); c.fill(); }
+        else if (v.kind === 'estimated') { c.fillStyle = (v.delay ?? 0) >= 300 ? '#ff9f0a' : '#ffd54a'; c.arc(x, y, r + 1, 0, 7); c.fill(); c.strokeStyle = '#000'; c.lineWidth = 0.6; c.stroke(); }
+        else if (v.kind === 'scheduled') { c.strokeStyle = '#64a0ff'; c.lineWidth = 1.6; c.arc(x, y, r + 1, 0, 7); c.stroke(); }
+        else { c.fillStyle = '#ff4060'; c.fillRect(x - r - 1, y - r - 1, 2 * r + 2, 2 * r + 2); }
+        L.hits.push({ x, y, v }); } };
+    const fullDraw = () => { draw(); drawLive(); };
+    fullDraw(); this.mapRedraw = fullDraw;
+    this.mapLive = this.mapLive || { on: false, items: [], t: 0 };
+    const simItems = () => { const g = this.g; if (!g?.running || !g.route?.unproject) return []; const out = []; for (const tr of g.traffic?.byId?.values?.() || []) { try { const p = g.route.pos(tr.sFront, 0, 0, {}); const [lat, lon] = g.route.unproject(p.x, p.z); if (Number.isFinite(lat)) out.push({ id: 'sim:' + tr.id, kind: 'sim', mode: 'rail', lat, lon, line: tr.run?.line || tr.id, dest: tr.run?.dest, delay: tr.delay || 0 }); } catch { } } return out; };
+    const refreshLive = async () => { const L = this.mapLive; if (!L.on) return; const w = cv.clientWidth, hh = cv.clientHeight; const sc = Math.min(w / (14 * K), hh / 12) * V.z;
+      const bbox = [V.lon - w / (2 * K * sc), V.lat - hh / (2 * sc), V.lon + w / (2 * K * sc), V.lat + hh / (2 * sc)].map((x, i) => i % 2 ? Math.max(34, Math.min(72, x)) : Math.max(-25, Math.min(45, x)));
+      let real = []; let msg = '';
+      if (settings.worldMode === 'offline') msg = t('world.offline.d');
+      else if (!(await live.probe())) msg = t('map.noHub') + (live.state.error ? ` (${live.state.error})` : '');
+      else { try { const area = (bbox[2] - bbox[0]) * (bbox[3] - bbox[1]); const b = area > 1100 ? [V.lon - 15, V.lat - 9, V.lon + 15, V.lat + 9] : bbox; const r = await live.vehicles(b); real = r.items; if (r.sources.some(s => s.pending)) { clearTimeout(this.mapLivePend); this.mapLivePend = setTimeout(refreshLive, 8000); } msg = r.sources.map(s => s.pending ? `⏳ ${s.id}: wordt geladen` : s.error ? `⚠ ${s.id}: ${s.error}` : `${s.attribution}${s.stale ? ' (verouderd)' : ''} · ${s.count}`).join(' · '); } catch (e) { msg = '⚠ ' + e.message; } }
+      L.items = [...real, ...simItems()]; const n = (k) => L.items.filter(v => v.kind === k).length; $('#nGps').textContent = n('gps'); $('#nEst').textContent = n('estimated'); $('#nSched').textContent = n('scheduled'); $('#nSim').textContent = n('sim');
+      $('#mapInfo').textContent = msg; if (this.mapRedraw === fullDraw) fullDraw(); };
+    $('#mapLive').checked = this.mapLive.on; $('#mapLive').onchange = (e) => { this.mapLive.on = e.target.checked; if (!this.mapLive.on) { this.mapLive.items = []; $('#mapInfo').textContent = ''; fullDraw(); } else refreshLive(); };
+    clearInterval(this.mapLiveTimer); this.mapLiveTimer = setInterval(() => { if (!$('#map') || $('#map').hidden) return clearInterval(this.mapLiveTimer); refreshLive(); }, 30000); if (this.mapLive.on) refreshLive();
+    let liveDeb = null; const liveSoon = () => { clearTimeout(liveDeb); liveDeb = setTimeout(refreshLive, 700); };
     let drag = null; cv.onpointerdown = e => { drag = { x: e.clientX, y: e.clientY, lon: V.lon, lat: V.lat, moved: false }; cv.setPointerCapture(e.pointerId); };
-    cv.onpointermove = e => { if (!drag) return; const w = cv.clientWidth, hh = cv.clientHeight; const sc = Math.min(w / (14 * K), hh / 12) * V.z; const dx = e.clientX - drag.x, dy = e.clientY - drag.y; if (Math.abs(dx) + Math.abs(dy) > 4) drag.moved = true; V.lon = drag.lon - dx / (K * sc); V.lat = drag.lat + dy / sc; draw(); };
+    cv.onpointermove = e => { if (!drag) return; const w = cv.clientWidth, hh = cv.clientHeight; const sc = Math.min(w / (14 * K), hh / 12) * V.z; const dx = e.clientX - drag.x, dy = e.clientY - drag.y; if (Math.abs(dx) + Math.abs(dy) > 4) drag.moved = true; V.lon = drag.lon - dx / (K * sc); V.lat = drag.lat + dy / sc; fullDraw(); liveSoon(); };
     cv.onpointerup = async e => { const d = drag; drag = null; if (!d || d.moved) return; const r = cv.getBoundingClientRect(); const x = e.clientX - r.left, y = e.clientY - r.top; const hit = this.mapHits.reduce((b, m2) => { const dd = Math.hypot(m2.x - x, m2.y - y); return dd < 12 && (!b || dd < b.d) ? { ...m2, d: dd } : b; }, null);
+      const lv = (this.mapLive?.hits || []).reduce((b, m2) => { const dd = Math.hypot(m2.x - x, m2.y - y); return dd < 9 && (!b || dd < b.d) ? { ...m2, d: dd } : b; }, null);
+      if (lv) { const v = lv.v; $('#mapInfo').textContent = `${({ gps: '● ' + t('map.gps'), estimated: '◐ ' + t('map.est'), scheduled: '○ ' + t('map.sched'), sim: '■ ' + t('map.sim') })[v.kind]} · ${v.mode !== 'rail' ? v.mode + ' ' : ''}${v.line || ''}${v.dest ? ' → ' + v.dest : ''}${v.delay != null ? ' · ' + (v.delay >= 60 ? '+' + Math.round(v.delay / 60) + ' min' : v.delay <= -60 ? Math.round(v.delay / 60) + ' min' : 'op tijd') : ''}${v.next ? ' · volgende: ' + v.next : ''}${v.source ? ' · ' + v.source : ''}`; return; }
       if (hit) { try { await this.app.selectRoute(hit.r.id); this.setup = { ...(this.setup || {}), trainId: null }; this.newRide(this.setup?.mode || 'passenger'); $('#sFrom').value = hit.s.id; } catch (err) { this.toast(t('err.route') + ': ' + err.message, 'bad'); } } };
-    cv.onwheel = e => { e.preventDefault(); V.z = Math.max(0.8, Math.min(60, V.z * (e.deltaY < 0 ? 1.25 : 0.8))); draw(); };
+    cv.onwheel = e => { e.preventDefault(); V.z = Math.max(0.8, Math.min(60, V.z * (e.deltaY < 0 ? 1.25 : 0.8))); fullDraw(); liveSoon(); };
   }
   // ---------------- carrière ----------------
   career() {
@@ -330,7 +362,7 @@ export class UI {
   ticketCheck(d) { const tk = d.ticket; this.modal(`<h3>🎫 ${t('cond.ticket')}</h3>${tk.none ? `<p>${t('cond.noTicket')}</p>` : `<div class="ticket"><b>${tk.from} → ${tk.to}</b><br>${tk.cls}. Klasse · ${tk.date}</div>`}<p class="muted">${t('cond.sits', { c: tk.inFirst ? '1.' : '2.' })}</p>${['ok', 'upgrade', 'fine'].map(c => `<button class="answer" data-c="${c}">${t('cond.' + c)}</button>`).join('')}`); document.querySelectorAll('.answer').forEach(b => b.onclick = () => { this.closeModal(); d.done(b.dataset.c); }); }
   controlPlayer(d) { const g = this.g; const tr = d.train; const valid = d.tickets.find(k => k.valid && tr.run.stops.some(s => s.station === k.to)); this.modal(`<h3>🎫 Fahrkartenkontrolle</h3><p>${t('ctrl.ask')}</p><button class="primary" id="cShow">${t('ctrl.show')}</button>`); $('#cShow').onclick = () => { this.closeModal(); if (valid) this.toast(t('ctrl.ok'), 'good'); else { this.toast(t('ctrl.fine'), 'bad'); g.fines = (g.fines || 0) + 60; } }; }
   announceMenu(list) { this.modal(`<h3>🔊 ${t('cond.annTitle')}</h3>${list.map((a, i) => `<button class="answer" data-i="${i}">${a.de}</button>`).join('')}<button id="aX">${t('ui.close')}</button>`); document.querySelectorAll('.answer').forEach(b => b.onclick = () => { this.closeModal(); this.g.doAnnouncement(list[+b.dataset.i]); }); $('#aX').onclick = () => this.closeModal(); }
-  board(stId) { const deps = this.g.departures(stId, 7200, 14); this.modal(`<h3>${this.g.infra.stationById[stId].name} · Abfahrt</h3><table class="board">${deps.map(d => `<tr><td>${fmtTime(d.time, false)}</td><td>${d.train}</td><td>${d.dest}</td><td>${d.track}</td><td class="bad">${d.delay > 60 ? '+' + Math.round(d.delay / 60) : ''} ${d.note}</td></tr>`).join('')}</table><button id="bX">${t('ui.close')}</button>`, 'wide'); $('#bX').onclick = () => this.closeModal(); }
+  board(stId) { const deps = this.g.boardDepartures(stId, 7200, 14), L = deps.live; this.modal(`<h3>${this.g.infra.stationById[stId].name} · Abfahrt${L ? ` <span class="pill live ${L.kind}">${L.kind === 'realtime' ? '● LIVE' : '○ GEPLAND'}</span>` : ''}</h3>${L ? `<p class="muted small">${L.kind === 'realtime' ? 'Echte vertrektijden, vertragingen en perrons' : 'Officiële geplande tijden (geen realtime)'} · ${L.attribution || L.source}${L.stale ? ' · ⚠ verouderd' : ''} · de treinen in de 3D-wereld zijn gesimuleerd</p>` : ''}<table class="board">${deps.map(d => `<tr><td>${fmtTime(d.time, false)}</td><td>${d.train}</td><td>${d.dest}</td><td>${d.track}</td><td class="bad">${d.delay > 60 ? '+' + Math.round(d.delay / 60) : ''} ${d.note}</td><td title="bezetting (iRail)">${d.occupancy ? ({ low: '👤', medium: '👤👤', high: '👤👤👤' })[d.occupancy] || '' : ''}</td></tr>`).join('')}</table><button id="bX">${t('ui.close')}</button>`, 'wide'); $('#bX').onclick = () => this.closeModal(); }
   // overstapmogelijkheden op het station waar de speler nu stilstaat (data/routes/connections.json)
   async transferOptions() {
     const g = this.g; if (!g || g.mode === 'dispatcher') return []; if (!this.conn) { try { this.conn = await (await fetch('data/routes/connections.json')).json(); } catch (e) { this.conn = { stations: {} }; } }
