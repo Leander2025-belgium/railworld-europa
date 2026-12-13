@@ -79,7 +79,7 @@ export class Player {
     let x = nx, z = nz;
     const y0 = this.p.y + 0.3, y1 = this.p.y + 1.7; const RAD = this.space.kind === 'car' ? WALK.RAD_CAR : WALK.RAD; // 8.1: in de trein schouders iets in (smalle gangpaden)
     for (let it = 0; it < 3; it++) for (const b of this.blocks()) {
-      if (b.y1 < y0 || b.y0 > y1) continue; if (b.open) continue; if (ctx && ctx.ignore && ctx.ignore(b)) continue;
+      if (b.y1 < y0 || b.y0 > y1) continue; if (b.open) continue; if (b.skip && b.skip(this.p)) continue; if (ctx && ctx.ignore && ctx.ignore(b)) continue;
       const cx = clamp(x, b.x0, b.x1), cz = clamp(z, b.z0, b.z1); const ddx = x - cx, ddz = z - cz; const d2 = ddx * ddx + ddz * ddz;
       if (d2 < RAD * RAD) { if (d2 > 1e-8) { const d = Math.sqrt(d2); x = cx + ddx / d * RAD; z = cz + ddz / d * RAD; } else { // binnenin: duw naar dichtstbijzijnde rand
         const opts = [[b.x0 - RAD, z, x - b.x0], [b.x1 + RAD, z, b.x1 - x], [x, b.z0 - RAD, z - b.z0], [x, b.z1 + RAD, b.z1 - z]].sort((a, c) => a[2] - c[2])[0]; x = opts[0]; z = opts[1]; } }

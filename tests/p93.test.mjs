@@ -72,3 +72,21 @@ test('9.3 levende stad: verkeer over het echte wegennet (kruispunten, eenrichtin
   const [x, z, h] = at(c.e, tgt); const lane = c.dir * 1.25; P.p = { x: x - Math.sin(h) * lane, y: 1.2, z: z + Math.cos(h) * lane };
   const d0 = c.d; for (let i = 0; i < 100; i++) L.stepCars(0.1, P); assert.ok(Math.abs(c.d - d0) < 18 && c.v < 0.5, 'auto stopt voor de speler: ' + (c.d - d0).toFixed(1) + ' m, v ' + c.v.toFixed(2));
 });
+
+// ---- 9.3 M7: vanuit het instapportaal de trap op naar het bovendek, gaan zitten en weer naar beneden ----
+test('9.3 M7: trap naar het bovendek begaanbaar (op en af)', async () => {
+  globalThis.document ??= { createElement: () => ({ getContext: () => new Proxy({}, { get: () => () => ({}) }), width: 0, height: 0, style: {} }) };
+  const fs = await import('node:fs'); const { carTemplate } = await import('../src/trains/builder.js'); const { buildInterior } = await import('../src/trains/interior.js'); const { Player } = await import('../src/passengers/player.js');
+  const TR = JSON.parse(fs.readFileSync('data/trains.json', 'utf8')); const tr = TR.trains.find(t => t.id === 'nmbs_m7'); assert.ok(tr, 'M7 in trains.json'); tr.carLengths = TR.carLengths;
+  let tested = 0;
+  for (const [i, code] of tr.formation.entries()) { let I; try { const T = carTemplate(code, tr); T.glb ??= { windows: [] }; /* GLB-extras (ramen) laden pas in de browser; voor de looptest volstaan dichte wanden */ I = buildInterior(T, tr, i); } catch { continue; } if (!I || I.type !== 'm7') continue; tested++;
+    for (const e of [1, -1]) { const ramp = I.floors.find(f => f.ramp && f.deck === 1 && Math.sign(f.ramp.a) === e); assert.ok(ramp, 'trap naar bovendek');
+      const P = new Player(); const vx = ramp.ramp.a + e * 1.0, zc = (ramp.z0 + ramp.z1) / 2, xt = ramp.ramp.b - e * 0.6; P.enterCar({ cars: [{}] }, 0, I, vx, I.decks[0].y, -0.1, 0);
+      const walk = (x, z) => { let t = 0; while (Math.hypot(x - P.p.x, z - P.p.z) > 0.2 && t < 30) { P.yaw = Math.atan2(z - P.p.z, x - P.p.x); P.update(1 / 30, { fw: 1, st: 0 }, null); t += 1 / 30; } return t < 30; };
+      assert.ok(walk(vx, zc) && walk(xt, zc) && walk(xt, 0), `wagen ${i} kant ${e}: trap op (x=${P.p.x.toFixed(2)}, y=${P.p.y.toFixed(2)})`); assert.ok(Math.abs(P.p.y - I.decks[1].y) < 0.05, 'bovendek: y=' + P.p.y);
+      { const a = walk(xt, zc), b = a && walk(vx, zc), c = b && walk(vx, 0.25); assert.ok(c, `trap af ${a}/${b}/${c} x=${P.p.x.toFixed(2)} z=${P.p.z.toFixed(2)} y=${P.p.y.toFixed(2)}`); } assert.ok(Math.abs(P.p.y - I.decks[0].y) < 0.05, 'terug beneden: y=' + P.p.y);
+      // benedendek: onder de trap blijft afgesloten
+      const Q = new Player(); Q.enterCar({ cars: [{}] }, 0, I, 0, I.decks[0].y, -0.3, 0); const w2 = (x, z) => { for (let t = 0; t < 20; t += 1 / 30) { Q.yaw = Math.atan2(z - Q.p.z, x - Q.p.x); Q.update(1 / 30, { fw: 1, st: 0 }, null); } };
+      w2(e * (ramp.ramp.b - e * 0.5), -0.3); w2(e * (ramp.ramp.b - e * 0.5) + e * 1.5, 0.6); assert.ok(!(Math.abs(Q.p.x) > Math.abs(ramp.ramp.b) + 0.3 && Q.p.z > 0.3 && Q.p.y < I.decks[0].y + 0.1), `onder de trap gelopen: ${Q.p.x.toFixed(2)},${Q.p.z.toFixed(2)}`); } }
+  assert.ok(tested >= 1, 'M7-rijtuigen getest: ' + tested);
+});

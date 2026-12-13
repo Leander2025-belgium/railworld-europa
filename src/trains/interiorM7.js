@@ -94,7 +94,10 @@ export function buildM7Interior(T, train, carIndex) {
   const lx = vest0 - 2.6; floor(-vest0, vest0, yL, floorM, -hw, hw, 0); ceiling(-vest0, vest0, topL);
   for (const sd of [1, -1]) wall(-vest0, vest0, yL, topL, sd, hw);
   rows(-lx + 0.2, lx - 0.2, yL, -hw, hw); for (const e of [1, -1]) rows(Math.min(e * lx, e * (vest0 - 0.2)), Math.max(e * lx, e * (vest0 - 0.2)), yL, -hw, 0, undefined, [1, 1], true, false); /* 9.2: onder de trap één zitplaats aan het raam → gangpad 0,7 m (was 0,3 m: onbegaanbaar) */
-  for (const e of [1, -1]) block(Math.min(e * lx, e * vest0), Math.max(e * lx, e * vest0), 0.13, hw, yL, topL - 0.05, 'stair-under');
+  for (const e of [1, -1]) { block(Math.min(e * lx, e * vest0), Math.max(e * lx, e * vest0), 0.13, hw, yL, topL - 0.05, 'stair-under');
+    // 9.3: de ruimte onder de trap blokkeert alleen wie op het benedendek loopt; wie vanuit het portaal de trap opgaat
+    // (of al op de trap/het bovendek staat) mag erdoor — anders was het bovendek onbereikbaar
+    col[col.length - 1].skip = p => Math.abs(p.x) >= vest0 - 0.3 || p.y > yL + 0.05; }
   // bovendek: wanden hellen naar binnen (dakwelving), trapgaten aan +z
   floor(-lx, lx, yU, floorM, -hw + 0.08, hw - 0.08, 1); for (const e of [1, -1]) floor(Math.min(e * lx, e * vest0), Math.max(e * lx, e * vest0), yU, floorM, -hw + 0.08, 0.1, 1);
   for (const sd of [1, -1]) wall(-vest0, vest0, yU, topU, sd, hw - 0.05, wallM, 0.12);
