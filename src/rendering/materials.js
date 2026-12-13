@@ -42,9 +42,9 @@ const SCAN = {
   ballast: ['ballast', { tint: 0xd8d4cc, scale: 0.5, normalScale: 1.2 }], concrete: ['concrete', {}], concreteDark: ['concrete', { tint: 0x9a9a94 }],
   paving: ['paving', {}], asphalt: ['asphalt', { tint: 0xc8c8c8 }], brick: ['brick', {}], plaster: ['plaster', { tint: 0xf4efe6 }],
   roofTiles: ['roofTiles', { side: THREE.DoubleSide }], metal: ['metal', { tint: 0xb8bcc0 }], wood: ['wood', {}], noiseWall: ['concrete', { tint: 0x8c998c }],
-  // 9.0 Real World Quality (ambientCG, CC0): geleidetegels, staal, gegalvaniseerd staal, groen gelakt staal, roestige spoorstaven
+  // 9.0 Real World Quality (Poly Haven, CC0): geleidetegels, staal, gegalvaniseerd staal, groen gelakt staal, roestige spoorstaven
   tactile: ['tactile', {}], steel: ['steel', { tint: 0x8a969b, metal: true }], galv: ['galv', { tint: 0xe4e8ea, metal: true }],
-  steelGreen: ['steelGreen', {}], rail: ['railRust', { tint: 0xc0b8b0, scale: 0.5 }],
+  steelGreen: ['steelGreen', {}], rail: ['rust', { tint: 0xc0b8b0, scale: 0.5 }],
 };
 export function mat(name) { if (!M[name]) { if (!defs[name]) throw new Error('mat ' + name); const sc = SCAN[name]; M[name] = (sc && scannedMaterial(sc[0], sc[1])) || defs[name](); } return M[name]; }
 export function scanMat(set, opts = {}) { const k = 'scan:' + set + JSON.stringify(opts); if (!(k in M)) M[k] = scannedMaterial(set, opts); return M[k]; }

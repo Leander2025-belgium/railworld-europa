@@ -12,6 +12,8 @@ export const SET = {
   plaster: 'painted_plaster_wall', roofTiles: 'clay_roof_tiles_02', roofSlate: 'grey_roof_tiles', metal: 'corrugated_iron', wood: 'brown_planks_03',
   grass: 'sparse_grass', meadow: 'leafy_grass', forest: 'forest_ground_04', rock: 'rock_face', snow: 'snow_02', sand: 'coast_sand_01',
   farmland: 'farm_soil', rust: 'rust_coarse_01', cobble: 'cobblestone_floor_01', platform: 'brushed_concrete',
+  // 9.0 Real World Quality: ribbeltegels langs de perronrand, staal, gegalvaniseerd staal, groen gelakt staal
+  tactile: 'anti_skid_tiles', steel: 'metal_plate_02', galv: 'metal_plate', steelGreen: 'green_metal_rust',
 };
 const MAPS = { diff: 'Diffuse', nor: 'nor_gl', arm: 'arm' };
 const args = process.argv.slice(2); let res = ['1k', '2k']; const ri = args.indexOf('--res'); if (ri >= 0) { res = args[ri + 1].split(','); args.splice(ri, 2); }

@@ -7,12 +7,13 @@ import { buildTrackChunk, prepareStatic, updateSignalVisual } from '../railway/t
 import { buildScenery, overpassList, buildRivers, updateCrossing } from './scenery.js';
 import { updatePoints } from '../railway/points.js';
 import { updateShip } from './ships.js';
+import { updateRoadTraffic } from './roadTraffic.js';
 import { buildVegetation, WIND } from './vegetation.js';
 import { buildBuildings } from './buildings.js';
 import { loadLandCover, LandCover } from './landcover.js';
 import { CompositeLandCover, compositeFeatures } from './continental.js';
 import { buildOsmChunk, landTexture, landMaterial } from './osmFeatures.js';
-import { gfx } from '../core/settings.js';
+import { gfx, settings } from '../core/settings.js';
 import { scatterChunkAssets } from '../assets/scatter.js';
 import { getSet } from '../rendering/textures.js';
 import { clamp, lowerBound } from '../core/util.js';
@@ -158,7 +159,7 @@ export class World {
       case 1: ch.dyn = { signals: [], crossings: [], turbines: [], yardTracks: [], disposables: [], points: [] }; buildTrackChunk(W, ch, ch.group, ch.dyn); break;
       case 2: buildScenery(W, ch, ch.group, ch.dyn); break;
       case 3: buildVegetation(W, ch, ch.group, { renderer: this.r.renderer, season: this.season, snow: this.snow, density: g.trees, grass: ch.lod === 0 ? g.grass : 0, blocked: (x, z, s, l, gr) => this.blocked(x, z, s, l, gr) }); scatterChunkAssets(W, ch, (x, z, s, l, gr) => this.blocked(x, z, s, l, gr), this.assetDensity ?? 1); break;
-      case 4: if (W.feat) { ch.osm = buildOsmChunk(W, ch, ch.group, ch.dyn, { density: Math.min(1, g.buildings * 1.6 + 0.2), lamps: g.buildings >= 0.7, /* 9.0: straatverlichting vanaf medium */ blocked: (P, c, cls) => this.osmBlocked(P, c, cls) }); if (!ch.osm.buildings && !W.lc.has(ch.group ? ch.bx : 0, ch.bz)) buildBuildings(W, ch, ch.group, { density: g.buildings, snow: this.snow, blocked: (x, z, s, l) => this.blocked(x, z, s, l) }); }
+      case 4: if (W.feat) { ch.osm = buildOsmChunk(W, ch, ch.group, ch.dyn, { density: Math.min(1, g.buildings * 1.6 + 0.2), lamps: g.buildings >= 0.7, traffic: settings.roadTraffic === false ? 0 : Math.min(1, g.buildings * 1.4), /* 9.0 wegverkeer */ /* 9.0: straatverlichting vanaf medium */ blocked: (P, c, cls) => this.osmBlocked(P, c, cls) }); if (!ch.osm.buildings && !W.lc.has(ch.group ? ch.bx : 0, ch.bz)) buildBuildings(W, ch, ch.group, { density: g.buildings, snow: this.snow, blocked: (x, z, s, l) => this.blocked(x, z, s, l) }); }
         else buildBuildings(W, ch, ch.group, { density: g.buildings, snow: this.snow, blocked: (x, z, s, l) => this.blocked(x, z, s, l) }); break;
       case 5: ch.ready = true; this.stats.built++; if (this.onChunkReady) this.onChunkReady(ch); ch.pos = ch.pos; return true;
     }
@@ -210,7 +211,8 @@ export class World {
     for (const ch of this.chunks.values()) { if (!ch.ready || !ch.dyn) continue; const near2 = Math.abs((ch.s0 + ch.s1) / 2 - this.camS) < 3500;
       if (near2) for (const e of ch.dyn.signals) updateSignalVisual(e, t);
       for (const tb of ch.dyn.turbines) tb.rot.rotation.x += tb.sp * dt;
-      if (ch.dyn.ships) for (const sh of ch.dyn.ships) updateShip(sh, dt); }
+      if (ch.dyn.ships) for (const sh of ch.dyn.ships) updateShip(sh, dt);
+      if (ch.dyn.road && Math.abs((ch.s0 + ch.s1) / 2 - this.camS) < 2500) updateRoadTraffic(ch.dyn.road, dt); }
   }
   // 9.0 omlopende wissels: stationswissel ligt afbuigend als een trein op/naar dat stationsspoor is toegewezen of de beveiliging er een rijweg naar heeft ingesteld
   updatePoints(trains, ilk, dt) { for (const ch of this.chunks.values()) if (ch.ready && ch.dyn?.points?.length && Math.abs((ch.s0 + ch.s1) / 2 - this.camS) < 3000) for (const P of ch.dyn.points) updatePoints(P, trains, ilk, dt); }

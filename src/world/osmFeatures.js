@@ -8,6 +8,7 @@ import { applyTerrainDetail } from '../rendering/terrainDetail.js';
 import { mulberry, clamp } from '../core/util.js';
 import { getSet } from '../rendering/textures.js';
 import { scannedMaterial } from '../rendering/scanned.js';
+import { spawnRoadTraffic, ROAD_CLASS } from './roadTraffic.js';
 import { LC, regionOf } from './landcover.js';
 import { regionAtS } from './continental.js';
 
@@ -224,7 +225,7 @@ export function buildOsmChunk(W, ch, group, dyn, opts = {}) {
   const M = mats(), u = W.feat.unit, R = W.route, region = regionOf(...regionAtS(R, (ch.s0 + ch.s1) / 2)), sty = REGION_STY[region] || REGION_STY.flanders, pitch = (PITCH[region] || 40) * Math.PI / 180;
   const bx = ch.bx, bz = ch.bz, T = W.terrain; const acc = new Map(); const A = (mat) => { if (!acc.has(mat)) acc.set(mat, { p: [], n: [], uv: [] }); return acc.get(mat); };
   const groundH = (x, z) => { const nr = R.nearest(x, z, 8); if (nr && ch.sample) { const q = ch.sample(nr.s, nr.lat); if (q) return q.y; } return T.height(x, z); };
-  const density = opts.density ?? 1; const lamps = [], shipLines = [];
+  const density = opts.density ?? 1; const lamps = [], shipLines = [], roadLines = [];
   for (const k of tilesFor(W, ch)) {
     const t = indexTile(W, k); if (!t) continue;
     // gebouwen
@@ -242,12 +243,14 @@ export function buildOsmChunk(W, ch, group, dyn, opts = {}) {
       const p = r[r.length - 1]; const P = []; for (let i = 0; i < p.length; i += 2) P.push([p[i] * u, p[i + 1] * u]);
       if (ribbon(W, ch, A(mat), P, w, br ? null : groundH, 0.07, true)) out.roads++;
       if (!br && opts.lamps !== false) streetLamps(R, P, w, cls, groundH, lamps);
+      if (!br && opts.traffic > 0 && ROAD_CLASS[cls]) roadLines.push({ P, cls, hts: P.map(([x, z]) => groundH(x, z)) }); // 9.0 wegverkeer
     }
     // waterlopen (lijnen)
     for (const r of t.w) { const c = r._c; if (!c || c.i !== ch.i) continue; const p = r[r.length - 1]; const P = []; for (let i = 0; i < p.length; i += 2) P.push([p[i] * u, p[i + 1] * u]); if (ribbon(W, ch, A(M.water), P, Math.max(1.4, r[0] * 0.85), (x, z) => waterLevel(T, x, z), 0, true)) out.water++; if ((r[1] === 'river' || r[1] === 'canal') && opts.ships !== false) shipLines.push(P); }
   }
   addLamps(group, lamps, bx, bz); out.lamps = lamps.length;
   out.ships = spawnShips(W, ch, group, dyn, shipLines); // 9.0 binnenvaart op echte brede waterlopen
+  out.cars = opts.traffic > 0 ? spawnRoadTraffic(W, ch, group, dyn, roadLines, opts.traffic) : 0; // 9.0 wegverkeer op echte OSM-wegen
   // watervlakken uit het raster (cellen van deze chunk, één cel verbreed; oever volgt het verlaagde terrein)
   out.water += waterCells(W, ch, A(M.water));
   for (const [mat, a] of acc) { dropNaN(a); if (!a.p.length) continue; const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(a.p, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(a.n, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(a.uv, 2)); g.computeBoundingSphere();
