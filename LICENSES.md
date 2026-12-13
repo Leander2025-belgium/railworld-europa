@@ -71,3 +71,11 @@ Er worden **geen** live gegevens in het pakket meegeleverd. De API Hub haalt ze 
 * **WeatherFlow Tempest** (optioneel, los van Wheaterflow): persoonlijk token, voorwaarden van WeatherFlow; niet geschikt voor commercieel gebruik zonder overeenkomst.
 * **GTFS-realtime.proto**: Apache-2.0 (Google), alleen als specificatie gebruikt. De decoder is eigen code zonder externe pakketten.
 * **Nieuwe code in 9.1** (API Hub, protobuf-/ZIP-lezer, Live World, live-kaart): eigen werk.
+
+## 9.2 Railway Simulation Pro
+- `vendor/three/addons/libs/meshopt_decoder.module.js`: meshoptimizer-decoder, © Arseny Kapoulkine, **MIT**. Overgenomen uit three.js r187 (npm-pakket `three`).
+- `vendor/three/addons/libs/draco/gltf/*` (Draco-decoder): © Google, **Apache-2.0**. Ook uit three.js r187.
+- `vendor/three/addons/loaders/DRACOLoader.js`: three.js, **MIT**.
+- `tools/assets/compress_glb.mjs` gebruikt `@gltf-transform` en `meshoptimizer` (**MIT**). Dat zijn alleen ontwikkelhulpmiddelen en ze worden niet met het spel meegeleverd.
+- **Geluiden:** `tools/assets/import_sounds.py` accepteert alleen CC0, publiek domein, CC BY 3.0/4.0 en eigen opnames. NC en ND worden geweigerd; SA alleen met `--allow-sa`. Per bestand worden een SHA-256-checksum, de bron, de auteur en de bewerkingen vastgelegd in `assets/audio/manifest.json` en `assets/audio/CREDITS.md`. In 9.2 zijn er nog geen externe geluiden toegevoegd.
+- **OVFlow en Wheaterflow** zijn eigen projecten van de eigenaar. Hun gebruiksvoorwaarden gelden zoals de eigenaar ze bepaalt. Het spel bevat alleen adaptercode en geen gegevens van die projecten.

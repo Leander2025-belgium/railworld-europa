@@ -1,4 +1,35 @@
-# Bekende beperkingen – RAILWORLD EUROPE 9.1 — LIVE EUROPE
+# Bekende beperkingen – RAILWORLD EUROPE 9.2 — RAILWAY SIMULATION PRO
+
+## 9.2: wat werkt, wat getest is en wat ontbreekt
+| # | Onderdeel | Stand | Beperking / reden |
+|---|---|---|---|
+| 1 | Fysica 3.0 | ✅ geïmplementeerd en unit-getest | Coëfficiënten (Davis, adhesiefactoren, remopbouw, koppelveren) zijn **schattingen** binnen ordegroottes uit de literatuur; zie `docs/PHYSICS-9.2.md`. Vermogen, massa en vmax komen uit openbare specificaties. Geen gevalideerd model per echt voertuig. |
+| 2 | Beveiliging 3.0 | ✅ alle genoemde systemen aanwezig | **Uitgebreid:** PZB, ETCS L2 (DMI), TVM, AWS/TPWS. **Vereenvoudigd:** TBL1+, ATB, LZB, KVB, ZUB/Signum en andere systemen. Er is geen echte rijwegtabel per emplacement. Belgische seinen zijn het NMBS-seinbeeld in het algemene blokmodel. |
+| 3 | Netwerk 3.0 | ✅ zijsporen, wissels, koppelen, ontkoppelen en kopmaken; e2e getest (`shunt92`) | Alleen zijsporen met een echte OSM-aansluiting zijn berijdbaar (7 van 79 op Oostende–Brussel). De 22.795 decoratieve sporen blijven decor; er worden **geen verbindingen verzonnen**. **Ontbreekt:** overloopwissels naar het andere hoofdspoor, omleidingen via andere lijnen en volledige emplacementen met rijwegtabellen. Kopmaken is vereenvoudigd: de cabine wisselt zonder dat je fysiek door de trein loopt. |
+| 4 | Ultra-realistische treinen | ❌ **geen nieuwe modellen in 9.2** | Er zijn geen nieuwe, unieke treinmodellen gemaakt. De bestaande catalogus blijft, met dezelfde eerlijkheidsnoten: VIRM gebruikt KISS-rijtuigen en Eurostar gebruikt ICE3-geometrie. Kleurvarianten tellen niet als nieuwe modellen. |
+| 5 | Professionele cabine | ✅ koude start, 4 niveaus, DMI en checklist; e2e-scenario `cold` | De meters zitten in de HUD, niet als werkende 3D-knoppen in elke cabine. Vulsnelheden en zelftestduur zijn geschat. |
+| 6 | Stations 3.0 | ⚠ bestaande stations, looproutes gecontroleerd | De 6 Belgische stations zijn niet opnieuw gemodelleerd. `tools/stationcheck.mjs` liep voor alle 6 van plein naar elk perron zonder blokkade (Oostende 4/4, Brugge 4/4, Gent-Sint-Pieters 6/6, Brussel-Zuid 12/12, Antwerpen-Centraal 4/4, Luik-Guillemins 4/4). Reizigersstromen zijn zoals in 9.0/9.1. |
+| 7 | Geluid 3.0 | ⚠ importprocedure en geluidsrollen klaar, **geen nieuwe opnames** | Wikimedia Commons antwoordde met HTTP 429; dat is niet omzeild. Freesound vereist een account en API-sleutel voor downloads. Het manifest `assets/audio/manifest.json` is leeg en elke rol gebruikt de synthetische terugval. Zie de lijst hieronder. |
+| 8 | Live 2.0 | ✅ AI-treinen volgen echte vertragingen, afschaffingen en perronwijzigingen; posities op het spoor met type | Werkt alleen waar de hub realtime-vertrekken heeft (BE via iRail, NL via OVapi). DE is gepland. **OVFlow en Wheaterflow:** adapters klaar, maar zonder endpoints en documentatie van de eigenaar niet getest tegen een echte server. |
+| 9 | Gebeurtenissen | ✅ 7 nieuwe soorten, frequentie en zwaarte instelbaar; unit-getest | Een evacuatie is een stilstand met deuren open en een melding; er lopen geen reizigers-NPC's over de baan. |
+| 10 | HUD | ✅ nieuwe panelen; responsive gecontroleerd met het e2e-scenario `res` (1920×1080, 1280×720, 390×844) | — |
+| 11 | Prestaties | ⚠ meshopt en Draco worden ondersteund; compressietool aanwezig | De game-GLB's zijn **niet** gecomprimeerd: kwantisatie verandert de geometrie licht en "verlaag nooit kwaliteit" heeft voorrang. **De doelen van 60 FPS op een M4 en 30 FPS op oudere laptops zijn niet gemeten**; er is geen echte hardware beschikbaar (SwiftShader). |
+| 12 | Assets | ✅ herkomst en checksums via de manifesten | — |
+
+### Geluiden die je zelf moet downloaden
+Zoek per rol een opname met licentie **CC0**, **CC BY 3.0/4.0** of eigen opname. Gebruik Freesound met de licentiefilter "Creative Commons 0" of "Attribution", of Wikimedia Commons. Importeer daarna met `python3 tools/assets/import_sounds.py import.json`. De rollen zijn:
+
+- `traction_motor`: tractiemotorgezoem of choppergeluid van een elektrische trein, liefst opgenomen in de cabine;
+- `compressor`: hoofdluchtcompressor in bedrijf, als lus;
+- `cooling_fans`: koelventilatoren van een locomotief;
+- `brake_squeal`: piepende remmen bij lage snelheid;
+- `flange_squeal`: flenzengepiep in een krappe boog;
+- `wind_train`: windgeruis bij hoge snelheid, in de cabine;
+- `rain_roof`: regen op een metalen dak;
+- `tunnel_roar`: rijgeluid in een tunnel.
+
+Geen NC- of ND-bestanden. CC BY-SA alleen met `--allow-sa`, en dat wordt afgeraden.
+
 
 ## 9.0: doelen uit de opdracht en de echte stand
 | # | Doel | Echte stand | Reden |

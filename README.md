@@ -1,18 +1,38 @@
-# RAILWORLD EUROPE 9.0 — BEYOND REALITY (in ontwikkeling)
+# RAILWORLD EUROPE 9.2 — RAILWAY SIMULATION PRO
 
 ## Download
 **Officiële repository:** https://github.com/Leander2025-belgium/railworld-europa
-**Volledige game (één bestand):** https://github.com/Leander2025-belgium/railworld-europa/releases/latest/download/RAILWORLD-EUROPE-9.0-FULL.zip
+**Volledige game (één bestand):** https://github.com/Leander2025-belgium/railworld-europa/releases/latest/download/RAILWORLD-EUROPE-9.2-FULL.zip
 (Gebouwd en geverifieerd door de workflow "Release: full ZIP"; zie `DEVELOPMENT.md`.) macOS-installatie: `INSTALL-macOS.md`.
 
 ## Installatie en starten
-1. Pak **`RAILWORLD-EUROPE-9.0-FULL.zip`** uit (één bestand, het volledige spel met alle routes, stations, treinen, texturen, geluiden en wereldpakketten). macOS: zie **INSTALL-macOS.md** (dubbelklik daarna `start-macos.command`).
+1. Pak **`RAILWORLD-EUROPE-9.2-FULL.zip`** uit (één bestand, het volledige spel met alle routes, stations, treinen, texturen, geluiden en wereldpakketten). macOS: zie **INSTALL-macOS.md** (dubbelklik daarna `start-macos.command`).
 2. Of handmatig: open een terminal in de uitgepakte map en start `python3 -m http.server 8080`.
 3. Open http://localhost:8080/ in een recente Chromium-, Firefox- of Safari-browser. Safari is niet getest.
 4. Optioneel: het Control Center met de live-API start je met `node server.mjs 8080` (Node 18+), daarna http://localhost:8080/tools/control/.
 5. Tests: `npm test` (Node 22). Voor de e2e-tests in `tests/e2e/` heb je Playwright + Chromium nodig (zie TESTS.md).
 
-9.0 bouwt verder op 8.1. Er is geen functionaliteit verwijderd: alle modi en alle bestaande routes blijven. De modi zijn machinist, passagier, conducteur, dispatcher, carrière, tutorial, foto, museum/collectie en scenario-editor.
+## Nieuw in 9.2 — Railway Simulation Pro
+De details staan in `CHANGELOG.md`, `docs/PHYSICS-9.2.md` en `LIMITATIONS.md`. Dat laatste document zegt eerlijk wat ontbreekt.
+- **Fysica 3.0:**
+  - tractiekrommen, Davis-weerstand, massa inclusief reizigers;
+  - adhesie bij regen, sneeuw, bladeren en ijzel;
+  - zandstrooiers (toets **0**);
+  - pneumatische, ep- en elektrodynamische rem;
+  - koppelkrachten, energiemeter en cabinebeweging.
+- **Beveiliging 3.0:** het niveau per systeem staat in de code en in de documentatie. ETCS heeft een DMI met remcurven.
+- **Netwerk 3.0:**
+  - berijdbare zijsporen met een echte aansluiting;
+  - wissel omleggen (**7**), koppelen (**8**), ontkoppelen (**9**) en kopmaken (**6**).
+- **Koude start:**
+  - batterij (**1**), stuurpost (**2**), hulpcompressor (**3**), remproef (**4**) en compressor (**5**), daarna pantograaf (**P**) en hoofdschakelaar (**O**);
+  - moeilijkheidsgraden: Beginner, Normaal, Realistisch en Expert.
+- **Gebeurtenissen:** lage adhesie, bovenleidingsstoring, deurstoring, defect, perronwijziging, vertraging en evacuatie. Frequentie en zwaarte stel je in bij de instellingen.
+- **Live 2.0:**
+  - echte vertragingen, afschaffingen en perronwijzigingen sturen de AI-treinen;
+  - adapters voor de eigen projecten OVFlow en Wheaterflow (`docs/OWN-APIS.md`).
+
+9.2 bouwt verder op 9.1, 9.0 en 8.1. Er is geen functionaliteit verwijderd: alle modi en alle bestaande routes blijven. De modi zijn machinist, passagier, conducteur, dispatcher, carrière, tutorial, foto, museum/collectie en scenario-editor.
 
 ### Wat de 9.0-tussenstand echt bevat (gemeten met `node tools/coverage.mjs`)
 | | Doel | Gehaald |
