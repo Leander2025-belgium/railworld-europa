@@ -2,6 +2,23 @@
 
 Alle resultaten zijn echt uitgevoerd in de ontwikkelomgeving: Linux-container, Node 22, Chromium met **SwiftShader (software-rendering)**. Er is geen echte GPU, geen Safari, geen macOS/M4, geen Windows en geen smartphone gebruikt. FPS-waarden uit deze omgeving zeggen niets over echte hardware.
 
+## 9.2 vervolg – ontbrekende onderdelen (2026-12-13)
+Zelfde omgeving (Chromium + SwiftShader, geen echte GPU). WebGL2 en WebGPU apart getest.
+
+| Test | WebGL2 | WebGPU |
+|---|---|---|
+| `npm test` (unit) | **394 geslaagd, 0 mislukt**. Nieuw: `crossover92` (5: data, overlopen met traject en vrijgave in beide richtingen, openrijden, flankbescherming en 'wissel bezet', weigering bij halte), `atp92ext` (5: TBL1+, ATB-EG + Vv, KVB, ZUB) | — |
+| `xo92`: overloopwissel X3 op Oostende–Brussel omleggen, tegenspoor op, terug via X4 | ✅ traject vastgelegd; tegenspoor max. 39,2 km/h (grens 40), HUD-chip, lat −2,25 m; terug via X4, traject vrijgegeven, grens weer 110; 0 tegentreinen in het traject, geen JS-fouten | ✅ max. 39,4 km/h, verder identiek |
+| `walk92`: kopmaken te voet in een NMBS M7 (6 voertuigen) | ✅ geweigerd met rijrichting ≠ 0; door 5 rijtuigen gelopen (82 s speltijd, doorgangen, trappen M7) zonder teleport; achterste stuurpost ingenomen; 25 m teruggereden | ✅ identiek |
+| `pro92` (regressie na de ATP-uitbreiding) | PRO92_RESULT | — |
+
+**Gevonden en opgelost:**
+- Na het starten van het lopen keek de speler naar de cabinewand: `setCam('fp')` zette de kijkrichting terug op 0.
+- M7-dubbeldekker onbegaanbaar: onder de trap was het gangpad 0,30 m (dubbele zitrij), de stoelbotsing stak in het gangpad (0,34 m vrij) en na een doorgang kwam de speler op het verkeerde niveau. Dat gold ook in de passagiersmodus. Nu: één zitplaats onder de trap, de botsing aan de gangpadzijde begint op 0,27 m, en het niveau wordt overgenomen.
+- `xo92` vond eerst geen haalbaar traject: doorrijden door stations werd geweigerd, en haltes achter de trein telden mee. Nu worden alleen haltes vóór de uitrit geweigerd.
+
+**Opmerking:** in `xo92` staat in het rapport één TBL1+-ingreep "rood sein gepasseerd". Die komt van de test zelf: die verplaatst de trein in één keer voorbij het rode uitrijsein van Oostende en wist de ingreep daarna. Het gaat niet om een fout in de overloopwissels.
+
 ## 9.2 Railway Simulation Pro (2026-12-13)
 Alle tests zijn uitgevoerd in de container met Chromium en SwiftShader. Er is geen echte GPU gebruikt. Onder SwiftShader loopt de speltijd ongeveer 0,3× zo snel als de echte tijd; de tests versnellen de tijd waar dat nodig is. WebGPU en WebGL2 zijn **apart** getest. Resultaten en screenshots: `docs/tests-9.2/`.
 

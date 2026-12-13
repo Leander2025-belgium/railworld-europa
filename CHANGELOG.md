@@ -47,6 +47,15 @@ Details en de herkomst van alle waarden: `docs/PHYSICS-9.2.md`. Eigen API's: `do
   - e2e `shunt92.cjs` en `pro92.cjs`;
   - stationscheck voor 6 Belgische stations.
 
+### 9.2 vervolg – ontbrekende onderdelen
+- **Overloopwissels (echt, uit de spoorweggraaf):** 4.873 op 173 routes via `tools/routegen/crossovers.mjs`; zichtbaar in het spoor (wissels, aandrijvingen) en bedienbaar met **7**.
+  - Tegenspoor met vastgelegd traject tot de overloop terug (≤ 20 km); geweigerd bij een halte op het traject, een tegentrein binnen 3 km of een bezette of vergrendelde wissel.
+  - Tegentreinen worden vastgehouden, AI-treinen krijgen flankbescherming; max. 40 km/h op tegenspoor; openrijden van een omgelegde overloopwissel geeft een noodremming.
+- **Kopmaken te voet (Y / E):** door de trein lopen via de doorgangen tot de andere stuurpost.
+  - Opgelost: M7-dubbeldekker was onbegaanbaar (gangpad onder de trap 0,30 m, botsing van de stoelen in het gangpad, verkeerd niveau na een doorgang). Dit gold ook voor reizigers in de passagiersmodus.
+- **Beveiliging:** TBL1+, ATB-EG (met Vv), KVB en ZUB/Signum zijn nu uitgebreid (geheugenlamp, remcriterium, remingreep met opheffen, remcurven met vrijgavesnelheden, VISU 000/00/b/FU, gong/bel).
+- Tests: `crossover92` (5), `atp92ext` (5), e2e `xo92` en `walk92` (WebGL2 en WebGPU).
+
 ## 9.1 – LIVE EUROPE (branch `live-91`)
 - **Drie wereldmodi** in het ritscherm: **Live World** (echte klok, echt weer, echte vertrekken), **Simulatie** (zoals voorheen) en **Offline** (geen enkel netwerkverzoek; live weer uitgeschakeld). Zie `docs/LIVE.md`.
 - **RailWorld API Hub** (`/api/v1`, in `server.mjs`, map `server/hub/`): één toegangspunt voor alle live bronnen, zonder externe pakketten:

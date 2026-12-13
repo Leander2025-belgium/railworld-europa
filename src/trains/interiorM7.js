@@ -93,7 +93,7 @@ export function buildM7Interior(T, train, carIndex) {
   // benedendek: vloer op deurhoogte; onder de trappen (+z, |x| > vest0-2.6) alleen de -z-zijde
   const lx = vest0 - 2.6; floor(-vest0, vest0, yL, floorM, -hw, hw, 0); ceiling(-vest0, vest0, topL);
   for (const sd of [1, -1]) wall(-vest0, vest0, yL, topL, sd, hw);
-  rows(-lx + 0.2, lx - 0.2, yL, -hw, hw); for (const e of [1, -1]) rows(Math.min(e * lx, e * (vest0 - 0.2)), Math.max(e * lx, e * (vest0 - 0.2)), yL, -hw, 0, undefined, undefined, true, false);
+  rows(-lx + 0.2, lx - 0.2, yL, -hw, hw); for (const e of [1, -1]) rows(Math.min(e * lx, e * (vest0 - 0.2)), Math.max(e * lx, e * (vest0 - 0.2)), yL, -hw, 0, undefined, [1, 1], true, false); /* 9.2: onder de trap één zitplaats aan het raam → gangpad 0,7 m (was 0,3 m: onbegaanbaar) */
   for (const e of [1, -1]) block(Math.min(e * lx, e * vest0), Math.max(e * lx, e * vest0), 0.13, hw, yL, topL - 0.05, 'stair-under');
   // bovendek: wanden hellen naar binnen (dakwelving), trapgaten aan +z
   floor(-lx, lx, yU, floorM, -hw + 0.08, hw - 0.08, 1); for (const e of [1, -1]) floor(Math.min(e * lx, e * vest0), Math.max(e * lx, e * vest0), yU, floorM, -hw + 0.08, 0.1, 1);
@@ -126,5 +126,6 @@ export function buildM7Interior(T, train, carIndex) {
   for (const [x, y, ry] of [[-lx + 0.05, topL - 0.2, Math.PI / 2], [lx - 0.05, topL - 0.2, -Math.PI / 2], [-lx + 0.05, topU - 0.25, Math.PI / 2], [lx - 0.05, topU - 0.25, -Math.PI / 2]]) { const p = new THREE.Mesh(new THREE.PlaneGeometry(1.2, 0.2), scrM); p.position.set(x, y, -0.4); p.rotation.y = ry; g.add(p); }
   B.build(g, { cast: false, receive: true }); g.traverse(o => { if (o.isMesh) o.castShadow = false; });
   const decks = [{ y: yL, top: topL, lo: true }, { y: yU, top: topU, lo: false }, { y: yM, top: topM, lo: false, mid: true }];
+  { const AH = 0.27; for (const c of col) if (c.tag === 'seat' && c.z1 > -AH && c.z0 < AH) { if ((c.z0 + c.z1) / 2 > 0) c.z0 = Math.max(c.z0, AH); else c.z1 = Math.min(c.z1, -AH); } } // 9.2: botsing armleuning gangpadzijde iets in (zoals interior.js) → gangpad 0,54 m begaanbaar
   return { group: g, col, floors, seats, inter, zones, endDoors, screen: { cv, ctx: cv.getContext('2d'), tex: st }, x0, x1, hw, fy: yL, ceil: topU, decks, isLead, cabX, type: 'm7', m7: true };
 }

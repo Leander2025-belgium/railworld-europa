@@ -3,7 +3,7 @@ import { KEY_ACTIONS, keysFor, virtualCode, DRIVER_KEYS } from '../ui/keyControl
 import { curvature, damp } from '../core/motion.js';
 import * as THREE from 'three';
 import { Cab } from '../trains/cab.js';
-import { buildInterior } from '../trains/interior.js';
+import { buildInterior, floorAt as interiorFloorAt } from '../trains/interior.js';
 import { PZB, LZB, SIFA, NationalATP, atpFor } from '../signalling/protection.js';
 import { atpForPosition, ATP92, NEW_SYSTEMS } from '../signalling/systems.js';
 import { targetsAhead, currentLimit, aiControl, limitAt } from '../traffic/driverAI.js';
@@ -94,15 +94,15 @@ export function installDriver(game) {
   function outerX(v, ci, nb) { const c = v.cars[ci], I = c.I, n = v.cars[nb]; if (!n) return I.x1; n.body.updateWorldMatrix(true, false); c.body.updateWorldMatrix(true, false); const loc = c.body.worldToLocal(n.body.getWorldPosition(new THREE.Vector3())); return loc.x > 0 ? I.x0 : I.x1; }
   function startWalk() { const v = game.views.get(sim.id), path = walkPath(v); game.ensureInteriors(v); const st = Math.sign(path.to - path.from) || 1;
     const c = v.cars[path.from], I = c.I; if (!I) return say('msg.walkNoPath', null, 'bad'); const ox = outerX(v, path.from, path.from + st), inward = ox === I.x1 ? -1 : 1;
-    game.player.enterCar(v, path.from, I, ox + inward * 1.2, I.decks[0].y, 0, inward > 0 ? 0 : Math.PI); game.cam.yaw = game.player.yaw; game.cam.pitch = 0;
-    game.walking = { path, t0: game.time, promptShown: false }; game.setCam('fp'); game.updateInsideVisibility(); say('msg.walkStart', { n: Math.abs(path.to - path.from) + 1 }); }
+    game.player.enterCar(v, path.from, I, ox + inward * 1.2, interiorFloorAt(I, ox + inward * 1.2, 0, I.decks[0].y + 0.3) ?? I.decks[0].y, 0, inward > 0 ? 0 : Math.PI);
+    game.walking = { path, t0: game.time, promptShown: false }; game.setCam('fp'); game.cam.yaw = game.player.yaw; game.cam.pitch = 0; /* na setCam: die zet de kijkrichting op 0 */ game.updateInsideVisibility(); say('msg.walkStart', { n: Math.abs(path.to - path.from) + 1 }); }
   function endWalk(change) { const w = game.walking; if (!w) return; game.walking = null; game.walkAtCab = false; game.player.space = null; game.player.sitting = null; game.setCam('cab'); game.updateInsideVisibility();
     if (change) { act.cabChange(); report.ev('walk', `Te voet gekopmaakt (${Math.round(game.time - w.t0)} s)`); } else say('msg.walkCancel'); }
   // lopen: alleen tussen rijtuigen (doorgangen), niet naar buiten (de deuren blijven dicht)
   game.portals = (pl, input) => { const sp = pl.space; if (!sp || sp.kind !== 'car' || !(input.fw > 0.1)) return; const I = sp.I, c = sp.car, v = sp.view, ci = sp.ci; const fwdOut = pl.p.x > I.x1 - 0.1 ? 1 : pl.p.x < I.x0 + 0.1 ? -1 : 0;
     if (!fwdOut || Math.abs(pl.p.z) > 0.6) return; c.body.updateWorldMatrix(true, false); const w = new THREE.Vector3(pl.p.x + fwdOut * 1.8, pl.p.y + 0.5, pl.p.z).applyMatrix4(c.body.matrixWorld);
     for (const nj of [ci - 1, ci + 1]) { const n = v.cars[nj]; if (!n || !n.I) continue; n.body.updateWorldMatrix(true, false); const loc = n.body.worldToLocal(w.clone()); if (loc.x > n.I.x0 - 0.3 && loc.x < n.I.x1 + 0.3 && Math.abs(loc.z) < 1) {
-      pl.enterCar(v, nj, n.I, clamp(loc.x, n.I.x0 + 0.5, n.I.x1 - 0.5), n.I.decks[0].y, 0, pl.yaw + (n.flip !== c.flip ? Math.PI : 0)); game.cam.yaw = pl.yaw; game.updateInsideVisibility(); return; } } };
+      const ex = clamp(loc.x, n.I.x0 + 0.5, n.I.x1 - 0.5); pl.enterCar(v, nj, n.I, ex, interiorFloorAt(n.I, ex, 0, pl.p.y + 0.3) ?? n.I.decks[0].y, 0, /* 9.2: zelfde niveau als de doorgang (M7: tussenverdieping) */ pl.yaw + (n.flip !== c.flip ? Math.PI : 0)); game.cam.yaw = pl.yaw; game.updateInsideVisibility(); return; } } };
   // staat de speler aan het buiteneinde van het laatste rijtuig van het pad (bij de andere stuurpost)?
   game.walkAtEnd = () => { const w = game.walking, P = game.player; if (!w || !P.space || P.space.kind !== 'car') return false; const v = P.space.view; const st = Math.sign(w.path.to - w.path.from) || 1;
     return P.space.ci === w.path.to && Math.abs(P.p.x - outerX(v, w.path.to, w.path.to - st)) < 2.6; };

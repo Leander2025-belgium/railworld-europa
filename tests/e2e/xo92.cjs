@@ -39,7 +39,7 @@ const { serve, BASE: BASE0, SECURE_BASE, shot: shot3d } = require('./serve.cjs')
   await p.waitForFunction(() => { const g = window.__game, x = g.net.res?.xout; return !x || x.set === 'diverging'; }, null, { timeout: 60000, polling: 200 }).catch(() => { fail++; });
   const c = await drive("return !n.wrongLine(sim) && !n.res", 600000, 10.5); step('terug op eigen spoor', c); if (!c.ok || c.wrong || c.emergency) fail++;
   await p.waitForTimeout(2000); await p.screenshot({ path: path.join(OUT, `xo_terug_${RND}.png`), timeout: 180000 });
-  step('rapport', await p.evaluate(() => (window.__game.report?.events || []).slice(-10).map(e => e.kind || e.type)));
+  step('rapport', await p.evaluate(() => (window.__game.report?.events || []).slice(-10).map(e => [e.kind || e.type, e.txt || ""].join(": "))));
   res.errors = errs; console.log(errs.length ? errs.slice(0, 10).join('\n') : 'GEEN JS-FOUTEN'); if (errs.length) fail++;
   fs.writeFileSync(path.join(OUT, `xo92_${RND}.json`), JSON.stringify(res, null, 1)); console.log(fail ? 'MISLUKT: ' + fail : 'ALLES GESLAAGD');
   await b.close(); process.exit(fail ? 1 : 0);
