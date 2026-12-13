@@ -555,5 +555,8 @@
  "msg.walkNotYet": "Loop eerst tot bij de andere stuurpost",
  "int.hotelDesk": "Inchecken: {name}",
  "int.hotelRoom": "Naar je kamer – slapen ({name})",
- "int.home": "Thuis – slapen ({name})"
+ "int.home": "Thuis – slapen ({name})",
+ "int.tramBoard": "Instappen Kusttram: {name}",
+ "int.tramInfo": "Tramhalte {name}: vertrekken",
+ "int.tramDrive": "Kusttram besturen → {name}"
 }

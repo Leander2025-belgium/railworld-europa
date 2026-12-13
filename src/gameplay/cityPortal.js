@@ -43,6 +43,9 @@ export function installCityPortal(game) {
       if (hit) { const w = sv.toWorld(lx, l.y, lz); x = w.x; z = w.z; } }
     return [x, z];
   };
+  // voor de stadsnavigatie: ligt (x,z) in een stationsgebouw/-object (niet de pleinafsluiting)?
+  game.cityStationBlocked = (x, z, y) => { for (const [, sv] of game.stationViews || []) { if (Math.hypot(sv.ox - x, sv.oz - z) > 600) continue; const l = sv.toLocal(x, y, z);
+    for (const b of nearBlocks(sv, l.x, l.z)) { if (b.tag === 'boundary' || b.open || b.y1 < l.y + 0.3 || b.y0 > l.y + 1.7) continue; if (l.x > b.x0 - 0.4 && l.x < b.x1 + 0.4 && l.z > b.z0 - 0.4 && l.z < b.z1 + 0.4) return true; } } return false; };
   // speler in de stad zetten (start, laden van een opgeslagen positie)
   game.enterCity = (x, z, yaw = 0) => { const L = layer(); if (!L) return false; const fy = cityFloor(L, x, z); if (fy == null) return false; game.player.enterCity(L, x, fy, z, yaw); game.cam.yaw = yaw; game.camWorldOverride = null; return true; };
   game.spaceLog = [];

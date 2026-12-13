@@ -34,3 +34,21 @@ test('9.3 station↔stad: kernafstand (open plein telt niet), hysterese 3 m / 6 
   const sv = { floors: [{ x0: 0, x1: 10, z0: 0, z1: 10, y: 0.76 }, { x0: 10, x1: 60, z0: 0, z1: 10, y: -0.7, plaza: true }] };
   assert.equal(coreDist(sv, 5, 5, 0.76, 6), 0); assert.equal(coreDist(sv, 14, 5, -0.7, 6), 4); assert.equal(coreDist(sv, 40, 5, -0.7, 6), Infinity);
 });
+
+test('9.3 Kusttram: echte sporen en haltes van Oostende, rijprofiel, frequentie als benadering gelabeld', async () => {
+  const fs = await import('fs'); const { Route } = await import('../src/world/routeCore.js'); const { CityData } = await import('../src/city/cityData.js'); const { Kusttram, TRAM_FREQ_NOTE } = await import('../src/city/kusttram.js'); const THREE = await import('three');
+  const R = new Route(JSON.parse(fs.readFileSync('data/routes/oostende-brussel.json', 'utf8'))); const C = new CityData('oostende', JSON.parse(fs.readFileSync('data/world/city/oostende.json', 'utf8')), R); C.ctx = { H: () => 0 };
+  const k = new Kusttram(C, new THREE.Scene(), 'summer'); const I = k.info();
+  // twee stukken spoor in de Overture-data (west: Mariakerke–Station, oost: Vismijn–Oosteroever; ±245 m ontbreekt bij het station), elk heen en terug
+  assert.equal(I.lines.length, 4, 'vier ketens: ' + JSON.stringify(I.lines.map(l => [l.dest, l.km])));
+  const west = I.lines.filter(l => l.stops.includes('Mariakerke Bad')), oost = I.lines.filter(l => l.stops.includes('Oostende Vismijn'));
+  assert.equal(west.length, 2); assert.equal(oost.length, 2); assert.deepEqual(west.map(l => l.dest).sort(), ['De Panne', 'Knokke']);
+  for (const l of west) { assert.ok(l.km > 4 && l.km < 5.5, 'kustlijn ' + l.km + ' km (geen omweg)'); assert.ok(l.stops.includes('Oostende Station') && l.stops.length >= 6, l.stops.join(',')); assert.ok(l.runMin > 8 && l.runMin < 25, 'rittijd ' + l.runMin); }
+  for (const l of oost) assert.ok(l.stops.includes('Oostende Oosteroever'));
+  const wE = west.find(l => l.dest === 'Knokke'); assert.equal(wE.stops[0], 'Mariakerke Bad'); assert.equal(wE.stops[wE.stops.length - 1], 'Oostende Station');
+  assert.match(TRAM_FREQ_NOTE, /Benadering/); assert.equal(k.headway, 600);
+  const V = k.vehicles(14 * 3600); assert.ok(V.length >= 4, 'trams onderweg om 14 u: ' + V.length); assert.equal(k.vehicles(3 * 3600).length, 0, 'geen dienst om 3 u');
+  const dw = []; for (let t = 14 * 3600; t < 14 * 3600 + 900; t += 5) for (const v of k.vehicles(t)) if (v.dwell && v.stop) dw.push(v.stop.name); assert.ok(new Set(dw).size >= 4, 'trams halteren aan echte haltes');
+  const dep = k.departures('Oostende Station', 14 * 3600, 2); assert.ok(dep.length >= 2 && dep.every(d => d.time >= 14 * 3600 && d.time < 15 * 3600));
+  assert.ok(k.update(14 * 3600) > 0 && k.mBody.count >= 5);
+});

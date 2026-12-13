@@ -17,6 +17,8 @@ export class CityLayer {
   constructor(world, ids) { this.world = world; this.W = world.W; this.ids = ids; this.cities = []; this.cells = new Map(); this.queue = []; this.stats = { built: 0, disposed: 0, ms: 0, cells0: 0, cells1: 0, buildings: 0 }; this.enabled = true; }
   async load(base) {
     for (const id of this.ids) { try { const c = await loadCity(id, this.W.route, base); this.prepare(c); this.cities.push(c); } catch (e) { console.warn('stad niet geladen', id, e.message || e); } }
+    // 9.3: Kusttram (echte sporen en haltes; frequentie benaderd, zie kusttram.js)
+    this.trams = []; for (const c of this.cities) { if (!c.roads.some(r => r.t === 'rail' && r.cls === 'tram')) continue; try { const { Kusttram } = await import('./kusttram.js'); const k = new Kusttram(c, this.world.scene, this.world.season); if (k.lines.length) { c.tram = k; this.trams.push(k); } else k.dispose(); } catch (e) { console.warn('Kusttram niet geladen', e.message || e); } }
     return this.cities.length;
   }
   // per stad: kustlijn-raster, bbox per gebouw, centrum, zeeniveau, geblokkeerde gebouwen (spoor/station)
@@ -34,7 +36,9 @@ export class CityLayer {
   }
   makeCtx(city) {
     const W = this.W, R = W.route, T = W.terrain, world = this.world; const hCache = new Map();
-    const H = (x, z) => { const k = Math.round(x) + ',' + Math.round(z); let h = hCache.get(k); if (h === undefined) { h = T.height(x, z); if (hCache.size > 400000) hCache.clear(); hCache.set(k, h); } return h; };
+    // 9.3: hoogte op een 1 m-raster gecachet, daartussen bilineair (vroeger: per afgeronde meter → traptreden op hellingen)
+    const Hg = (i, j) => { const k = i * 1048576 + j; let h = hCache.get(k); if (h === undefined) { h = T.height(i, j); if (hCache.size > 600000) hCache.clear(); hCache.set(k, h); } return h; };
+    const H = (x, z) => { const i = Math.floor(x), j = Math.floor(z), u = x - i, v = z - j; return (Hg(i, j) * (1 - u) + Hg(i + 1, j) * u) * (1 - v) + (Hg(i, j + 1) * (1 - u) + Hg(i + 1, j + 1) * u) * v; };
     // snelle uitsluiting per 160 m-cel: ver van het spoor (> 220 m) hoeft niets per punt berekend te worden
     const railC = new Map(); const nearRail = (x, z, r = 0) => { const k = Math.floor(x / CELL) + ',' + Math.floor(z / CELL); let d = railC.get(k); if (d === undefined) { const n = R.nearest((Math.floor(x / CELL) + 0.5) * CELL, (Math.floor(z / CELL) + 0.5) * CELL, 6); d = n ? n.dist : 1e9; railC.set(k, d); } return d < 220 + r + 600; };
     const corr = (x, z, pad) => { if (!nearRail(x, z)) return false; const n = R.nearest(x, z, 2); if (!n) return false; return Math.abs(n.lat) < T.corridorHalf(n.s, Math.sign(n.lat) || 1) + pad; };

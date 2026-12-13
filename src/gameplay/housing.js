@@ -4,6 +4,7 @@
 // localStorage 'rw.housing' en in savegames. Slapen versnelt de tijd, behalve in Live-modus (echte klok).
 import { pay, fmtEur } from './economy.js';
 import { profile } from '../city/architecture.js';
+import { okAt } from '../city/cityNav.js';
 
 const KEY = 'rw.housing';
 const HOTEL_NAMES = ['Hotel Zeezicht', 'Hotel Ensorhof', 'Hotel De Pier', 'Hotel Branding', 'Hotel Duinenhof', 'Hotel Kaai', 'Hotel Noorderlicht', 'Hotel Golfslag'];
@@ -22,21 +23,25 @@ export function doorOf(city, b) {
     const r = city.ctx?.nearestRoad(mx + nx * 3, mz + nz * 3, 60); const d = r ? r.d : 99;
     if (!best || d < best.d) best = { d, x: mx + nx * 1.1, z: mz + nz * 1.1, yaw: Math.atan2(nz, nx), street: r?.r?.name || '' };
   }
+  if (best) { const nx = Math.cos(best.yaw), nz = Math.sin(best.yaw); let ok = null; // eerste beloopbare plek vóór de deur (stoep), zelfde eis als de padzoeker
+    for (let d = 0; d <= 6 && !ok; d += 0.5) for (const sd of [0, 0.7, -0.7, 1.4, -1.4]) { const x = best.x + nx * d - nz * sd, z = best.z + nz * d + nx * sd; if (okAt(L0(city), x, z) != null) { ok = { x, z }; break; } }
+    if (ok) { best.x = ok.x; best.z = ok.z; } else best.unwalkable = true; }
   return best;
 }
+const L0 = (city) => ({ cities: [city] }); // minimale laag voor cityFloor/okAt
 // hotels: gebouwen met een hotel-POI; fictieve naam per gebouw
 export function hotels(layer, x, z, max = 8) {
   const out = []; if (!layer) return out;
   for (const city of layer.cities) for (const b of city.buildings) { if (b.blocked || !b.shops?.some(s => s.kind === 'hotel')) continue; const d = Math.hypot(b.cx - x, b.cz - z); out.push({ city, b, d }); }
-  return out.sort((a, b) => a.d - b.d).slice(0, max).map(({ city, b, d }) => { const k = h32(b.id) % HOTEL_NAMES.length, door = doorOf(city, b); return { id: city.id + ':' + b.id, city: city.id, bId: b.id, name: HOTEL_NAMES[k], night: HOTEL_NIGHT[k], d: Math.round(d), door, street: door?.street || '' }; });
+  return out.sort((a, b) => a.d - b.d).slice(0, max * 2).map(({ city, b, d }) => { const k = h32(b.id) % HOTEL_NAMES.length, door = doorOf(city, b); if (!door || door.unwalkable) return null; return { id: city.id + ':' + b.id, city: city.id, bId: b.id, name: HOTEL_NAMES[k], night: HOTEL_NIGHT[k], d: Math.round(d), door, street: door?.street || '' }; }).filter(Boolean).slice(0, max);
 }
 // woningen: appartementsgebouwen (profiel 'apt') binnen 2 km van het centrum; deterministische aanbiedingen
 export function properties(layer, x, z, max = 8) {
   const out = []; if (!layer) return out;
   for (const city of layer.cities) for (const b of city.buildings) { if (b.blocked || b.area < 120 || b.shops?.some(s => s.kind === 'hotel')) continue; const d = Math.hypot(b.cx - x, b.cz - z); if (d > 1600 || h32(b.id * 7) % 9) continue;
     let pr; try { pr = profile(b, city, city.ctx); } catch (e) { continue; } if (pr.kind !== 'apt') continue; out.push({ city, b, d, pr }); }
-  return out.sort((a, b) => a.d - b.d).slice(0, max).map(({ city, b, d, pr }) => { const r = h32(b.id * 13), door = doorOf(city, b); const m2 = 55 + r % 60, sea = pr.seaD < 200;
-    return { id: city.id + ':' + b.id, city: city.id, bId: b.id, floor: 1 + r % Math.max(1, pr.floors - 1), m2, rooms: m2 > 85 ? 2 : 1, sea, rent: Math.round((540 + m2 * 7.5 + (sea ? 180 : 0)) / 10) * 10, buy: Math.round((140000 + m2 * 2900 + (sea ? 60000 : 0)) / 1000) * 1000, d: Math.round(d), door, street: door?.street || '' }; });
+  return out.sort((a, b) => a.d - b.d).slice(0, max * 2).map(({ city, b, d, pr }) => { const r = h32(b.id * 13), door = doorOf(city, b); if (!door || door.unwalkable) return null; const m2 = 55 + r % 60, sea = pr.seaD < 200;
+    return { id: city.id + ':' + b.id, city: city.id, bId: b.id, floor: 1 + r % Math.max(1, pr.floors - 1), m2, rooms: m2 > 85 ? 2 : 1, sea, rent: Math.round((540 + m2 * 7.5 + (sea ? 180 : 0)) / 10) * 10, buy: Math.round((140000 + m2 * 2900 + (sea ? 60000 : 0)) / 1000) * 1000, d: Math.round(d), door, street: door?.street || '' }; }).filter(Boolean).slice(0, max);
 }
 // huren (eerste maand) of kopen; één woning tegelijk
 export function takeHome(p, how, time) {

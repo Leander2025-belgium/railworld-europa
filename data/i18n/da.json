@@ -509,5 +509,8 @@
  "msg.walkNotYet": "Gå først hen til det andet førerrum",
  "int.hotelDesk": "Check ind: {name}",
  "int.hotelRoom": "Til værelset – sov ({name})",
- "int.home": "Hjem – sov ({name})"
+ "int.home": "Hjem – sov ({name})",
+ "int.tramBoard": "Stig på kystsporvognen: {name}",
+ "int.tramInfo": "Stoppested {name}: afgange",
+ "int.tramDrive": "Kør kystsporvognen → {name}"
 }

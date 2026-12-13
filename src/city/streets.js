@@ -4,7 +4,7 @@
 //   tramsporen (meterspoor Kusttram) in de straat, gras/strand/pleinen/sportvelden als echte vlakken, en de Noordzee.
 import * as THREE from 'three';
 import { cityAssets } from './cityAssets.js';
-import { CELL, CAR_ROADS, SIDEWALK, distToSeg, pointInPoly as pip } from './cityData.js';
+import { CELL, CAR_ROADS, SIDEWALK, distToSeg, pointInPoly as pip, bridgeDeckY } from './cityData.js';
 
 const Y = { ground: 0.05, poly: 0.07, foot: 0.09, bike: 0.1, road: 0.11, mark: 0.125, walk: 0.25, rail: 0.13 };
 let SEA = null; export const SEA_T = { value: 0 };
@@ -76,7 +76,7 @@ export function buildStreets(acc, city, cell, ctx, lod) {
     if (r.tunnel) continue; const keep = (p) => !ctx.inCorridor(p.x, p.z, r.w / 2 + 2);
     if (r.t === 'rail') { if (r.cls === 'tram') { tramTrack(acc, A, r, H, keep); out.roads++; } continue; }
     if (r.t !== 'road') continue; const R = resample(r.P, lod ? 16 : 6); if (R.length < 2) continue;
-    let yOf = (p, x, z) => H(x, z); if (r.bridge) { const ya = H(r.P[0][0], r.P[0][1]), yb = H(r.P[r.P.length - 1][0], r.P[r.P.length - 1][1]); yOf = (p) => ya + (yb - ya) * p.s / R.L + 0.6; }
+    let yOf = (p, x, z) => H(x, z); if (r.bridge) yOf = (p) => bridgeDeckY(r, p.s * (r._bL || R.L) / R.L, H) - Y.road; /* 9.3: zelfde dek als de loopvloer */
     const car = CAR_ROADS.has(r.cls) && r.cls !== 'unknown', w = r.w;
     if (r.cls === 'cycleway') { strip(acc, A.bike, R, -w / 2, w / 2, (p, x, z) => yOf(p, x, z) + Y.bike, keep); out.roads++; continue; }
     if (!car) { strip(acc, r.cls === 'pedestrian' ? A.cobble : A.paving, R, -w / 2, w / 2, (p, x, z) => yOf(p, x, z) + Y.foot, keep); out.roads++; continue; }

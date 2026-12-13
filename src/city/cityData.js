@@ -14,6 +14,11 @@ export function polyArea(P) { let a = 0; for (let i = 0, j = P.length - 1; i < P
 export function pointInPoly(x, z, P) { let ins = false; for (let i = 0, j = P.length - 1; i < P.length; j = i++) { const [xi, zi] = P[i], [xj, zj] = P[j]; if ((zi > z) !== (zj > z) && x < (xj - xi) * (z - zi) / (zj - zi) + xi) ins = !ins; } return ins; }
 export function distToSeg(px, pz, ax, az, bx, bz) { const dx = bx - ax, dz = bz - az, L2 = dx * dx + dz * dz; let t = L2 > 0 ? ((px - ax) * dx + (pz - az) * dz) / L2 : 0; t = Math.max(0, Math.min(1, t)); const x = ax + dx * t, z = az + dz * t; return { d: Math.hypot(px - x, pz - z), t, x, z }; }
 
+// 9.3: brugdek – lineair tussen de hoogten aan beide uiteinden, met een aanloop van 8 m (geen trede aan de brugkop).
+// Gedeeld door de weergave (streets.js) en de loopvloer (cityWalk.js), zodat wat je ziet en waar je loopt gelijk is.
+export function bridgeDeckY(r, s, H) { if (!r._bL) { let L = 0; for (let i = 1; i < r.P.length; i++) L += Math.hypot(r.P[i][0] - r.P[i - 1][0], r.P[i][1] - r.P[i - 1][1]); r._bL = L || 1; r._ya = H(r.P[0][0], r.P[0][1]); r._yb = H(r.P[r.P.length - 1][0], r.P[r.P.length - 1][1]); }
+  const L = r._bL, u = Math.max(0, Math.min(1, s / L)), ramp = Math.min(1, s / 8, (L - s) / 8); return r._ya + (r._yb - r._ya) * u + 0.11 + 0.49 * Math.max(0, ramp); }
+export function alongRoad(r, x, z) { let best = null, acc = 0; for (let i = 0; i + 1 < r.P.length; i++) { const a = r.P[i], b = r.P[i + 1], dx = b[0] - a[0], dz = b[1] - a[1], L = Math.hypot(dx, dz) || 1e-6; let t = ((x - a[0]) * dx + (z - a[1]) * dz) / (L * L); t = Math.max(0, Math.min(1, t)); const d = Math.hypot(x - a[0] - dx * t, z - a[1] - dz * t); if (!best || d < best.d) best = { d, s: acc + L * t }; acc += L; } return best ? best.s : 0; }
 // rijbaanbreedte (m) per wegklasse; voetpaden apart
 export const ROAD_W = { motorway: 11, trunk: 9, primary: 8, secondary: 7, tertiary: 6.4, residential: 5.6, living_street: 5, unclassified: 5, service: 3.6, pedestrian: 6, footway: 2, path: 1.8, cycleway: 2, steps: 2.2, track: 3, unknown: 4, bridleway: 2 };
 export const CAR_ROADS = new Set(['motorway', 'trunk', 'primary', 'secondary', 'tertiary', 'residential', 'living_street', 'unclassified', 'service', 'unknown']);

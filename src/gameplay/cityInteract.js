@@ -2,10 +2,10 @@
 // (architecture.js → b.entr); hier worden ze in de buurt van de speler aangeboden als interactie (E / tik).
 // Winkels gebruiken het bestaande virtuele aankoopsysteem (gameplay/shops.js: spelgeld, openingsuren, geen echte betalingen).
 // Namen op uithangborden en in het menu zijn fictief: echte zaaknamen uit Overture worden niet als merk getoond.
-import { cityFloor } from '../city/cityWalk.js';
+import { okAt } from '../city/cityNav.js';
 // beloopbaar punt voor de ingang (stoep vóór de gevel); eenmalig gezocht en bewaard
 export function entrySpot(layer, e) { if (e.walk !== undefined) return e.walk; const nx = Math.cos(e.yaw + Math.PI), nz = Math.sin(e.yaw + Math.PI); let best = null;
-  for (let d = 0; d <= 4.5 && !best; d += 0.5) for (const s of [0, 0.6, -0.6, 1.2, -1.2]) { const x = e.x + nx * d - nz * s, z = e.z + nz * d + nx * s; const y = cityFloor(layer, x, z); if (y != null && [[0.35, 0], [-0.35, 0], [0, 0.35], [0, -0.35]].every(([a, b]) => cityFloor(layer, x + a, z + b) != null)) { best = { x, z, y }; break; } }
+  for (let d = 0; d <= 6 && !best; d += 0.5) for (const s of [0, 0.6, -0.6, 1.2, -1.2, 1.8, -1.8]) { const x = e.x + nx * d - nz * s, z = e.z + nz * d + nx * s; const y = okAt(layer, x, z); if (y != null) { best = { x, z, y }; break; } }
   return e.walk = best; }
 export const CITY_SHOP_TYPE = { bakery: 'bakery', cafe: 'coffee', grocery: 'market', pharmacy: 'pharmacy', shop: 'gifts', fashion: 'fashion', electronics: 'electronics', bar: 'bar', restaurant: 'eatery' };
 export function cityInteractables(layer, P, r = 12) {

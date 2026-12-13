@@ -5,12 +5,15 @@
 import { cityFloor } from './cityWalk.js';
 
 const G = 1.5, CLR = 0.45, MAXSTEP = 0.55;
-function okAt(L, x, z) { const y = cityFloor(L, x, z); if (y == null) return null; for (const [dx, dz] of [[CLR, 0], [-CLR, 0], [0, CLR], [0, -CLR]]) { const q = cityFloor(L, x + dx, z + dz); if (q == null || Math.abs(q - y) > MAXSTEP) return null; } return y; }
+let BLOCK = null; // optioneel: extra obstakels (stationsgebouwen in de stad)
+export function okAt(L, x, z) { const y = cityFloor(L, x, z); if (y == null || (BLOCK && BLOCK(x, z, y))) return null; for (const [dx, dz] of [[CLR, 0], [-CLR, 0], [0, CLR], [0, -CLR]]) { const q = cityFloor(L, x + dx, z + dz); if (q == null || Math.abs(q - y) > MAXSTEP) return null; } return y; }
 class Heap { constructor() { this.a = []; } push(n, f) { const a = this.a; a.push([f, n]); let i = a.length - 1; while (i > 0) { const p = (i - 1) >> 1; if (a[p][0] <= a[i][0]) break; [a[p], a[i]] = [a[i], a[p]]; i = p; } }
   pop() { const a = this.a, top = a[0], last = a.pop(); if (a.length) { a[0] = last; let i = 0; for (;;) { const l = 2 * i + 1, r = l + 1; let m = i; if (l < a.length && a[l][0] < a[m][0]) m = l; if (r < a.length && a[r][0] < a[m][0]) m = r; if (m === i) break; [a[m], a[i]] = [a[i], a[m]]; i = m; } } return top[1]; }
   get size() { return this.a.length; } }
 // pad van (x0,z0) naar (x1,z1); null als onbereikbaar binnen het budget. opts.margin: extra zoekgebied rond de rechte lijn (m)
 export function cityPath(L, x0, z0, x1, z1, opts = {}) {
+  BLOCK = opts.block || null; try { return search(L, x0, z0, x1, z1, opts); } finally { BLOCK = null; } }
+function search(L, x0, z0, x1, z1, opts) {
   const margin = opts.margin ?? 150, maxN = opts.max ?? 120000, tol = opts.tol ?? 1.2;
   const bx0 = Math.min(x0, x1) - margin, bz0 = Math.min(z0, z1) - margin, W = Math.ceil((Math.abs(x1 - x0) + 2 * margin) / G) + 1, Hh = Math.ceil((Math.abs(z1 - z0) + 2 * margin) / G) + 1;
   const idx = (i, j) => j * W + i, cx = (i) => bx0 + (i + 0.5) * G, cz = (j) => bz0 + (j + 0.5) * G;

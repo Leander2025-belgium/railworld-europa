@@ -510,5 +510,8 @@
  "msg.walkNotYet": "Erst zum anderen Führerstand gehen",
  "int.hotelDesk": "Einchecken: {name}",
  "int.hotelRoom": "Aufs Zimmer – schlafen ({name})",
- "int.home": "Zuhause – schlafen ({name})"
+ "int.home": "Zuhause – schlafen ({name})",
+ "int.tramBoard": "Küstentram einsteigen: {name}",
+ "int.tramInfo": "Haltestelle {name}: Abfahrten",
+ "int.tramDrive": "Küstentram fahren → {name}"
 }

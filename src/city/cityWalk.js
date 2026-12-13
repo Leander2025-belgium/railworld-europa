@@ -2,7 +2,7 @@
 // Vloer = exacte stadsbodem (TerrainCore.height) + het oppervlak dat er echt getekend is: rijbaan (+0,11), voetpad (+0,25),
 // bodem (+0,02). Botsingen tegen echte gebouwvoetafdrukken (cirkel tegen veelhoekranden), lantaarnpalen en meubilair.
 // Overgangen: station ↔ stad zonder teleport (het stationsplein en de stadsbodem raken elkaar; zie game.js leave/enter).
-import { CAR_ROADS, SIDEWALK, distToSeg, pointInPoly } from './cityData.js';
+import { CAR_ROADS, SIDEWALK, distToSeg, pointInPoly, bridgeDeckY, alongRoad } from './cityData.js';
 import { nearestRoadIn } from './streets.js';
 
 export function cityAt(layer, x, z) { for (const c of layer.cities) if (c.contains(x, z, 60)) return c; return null; }
@@ -13,7 +13,7 @@ export function cityFloor(layer, x, z) {
   const H = ctx.H(x, z); if (H < city.seaY + 0.3 && seaAt(city, x, z)) return null; // niet de zee in
   const r = nearestRoadIn(city, x, z, 14); let off = 0.02;
   if (r && !r.r.bridge) { const half = r.r.w / 2, sw = SIDEWALK[r.r.cls] || 0; if (r.d <= half) off = 0.11; else if (sw && r.d <= half + sw) off = 0.25; }
-  if (r?.r.bridge) { const P = r.r.P, ya = ctx.H(P[0][0], P[0][1]), yb = ctx.H(P[P.length - 1][0], P[P.length - 1][1]); if (r.d <= r.r.w / 2) return Math.max(ya, yb) + 0.6; }
+  if (r?.r.bridge && r.d <= r.r.w / 2) return bridgeDeckY(r.r, alongRoad(r.r, x, z), ctx.H);
   return H + off;
 }
 function seaAt(city, x, z) { for (const c of city.cellsAround(x, z, 0)) for (const p of c.poly) if ((p.kind === 'sea') && x >= p.bb[0] && x <= p.bb[2] && z >= p.bb[1] && z <= p.bb[3] && pointInPoly(x, z, p.P)) return true; return false; }

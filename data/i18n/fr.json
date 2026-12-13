@@ -510,5 +510,8 @@
  "msg.walkNotYet": "Marchez d'abord jusqu'à l'autre cabine",
  "int.hotelDesk": "Enregistrement : {name}",
  "int.hotelRoom": "Aller à la chambre – dormir ({name})",
- "int.home": "Maison – dormir ({name})"
+ "int.home": "Maison – dormir ({name})",
+ "int.tramBoard": "Monter dans le tram de la côte : {name}",
+ "int.tramInfo": "Arrêt {name} : départs",
+ "int.tramDrive": "Conduire le tram → {name}"
 }
