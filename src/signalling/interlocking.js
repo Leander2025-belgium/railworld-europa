@@ -81,6 +81,8 @@ export class Interlocking {
       sg.aspect = nx && !nx.go ? 'Ks2' : 'Ks1';
     }
     for (const sg of inf.signals) if (sg.kind === 'distant') { sg.aspect = sg.main.go ? 'Ks1' : 'Ks2'; sg.speed = sg.main.speed; }
+    // 9.2: vooraankondiging twee seinen vooruit (GB dubbelgeel, voorseinherhaling): volgend hoofdsein toont 'verwacht stop'
+    for (const sg of inf.signals) if (sg.kind !== 'distant') sg.pre = sg.aspect === 'Ks1' && !!sg.nextMain && sg.nextMain.aspect === 'Ks2';
   }
   nextMain(sg) {
     const inf = this.infra, d = sg.dir;

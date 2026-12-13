@@ -98,6 +98,8 @@ export class Audio {
   pantoUp() { this.click(0.15, 1); this.tone([50, 100], 1.5, 'sine', 0.05, 300); }
   warn() { this.tone([1000, 1200], 0.3, 'square', 0.08, 4000); }
   pzbBuzz() { this.tone([880], 0.25, 'square', 0.1, 3000); }
+  // 9.2 cabinesignalen van de treinbeïnvloeding (synthetisch; eigen opnames via de geluidsimport)
+  atpSound(kind) { if (kind === 'bell') { this.tone([1760, 2637], 0.5, 'sine', 0.12, 8000); } else if (kind === 'horn') { this.tone([620, 740], 1.2, 'sawtooth', 0.09, 2500); } else if (kind === 'beep') { this.tone([1200], 0.18, 'sine', 0.1, 6000); } else if (kind === 'trip') { this.tone([440, 330], 0.8, 'square', 0.1, 2000); } }
   thunder(dist = 1) { if (!this.ctx) return; const c = this.ctx, t = c.currentTime, s = c.createBufferSource(); s.buffer = this.brown; const f = c.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 220; const g = c.createGain(); g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(0.6 / dist, t + 0.2); g.gain.exponentialRampToValueAtTime(0.001, t + 4.5); s.connect(f); f.connect(g); g.connect(this.envBus); s.start(t); s.stop(t + 4.6); }
   chime() { if (!this.ctx) return; [784, 659, 523].forEach((f, i) => setTimeout(() => this.tone([f], 0.7, 'sine', 0.14, 5000, this.voiceBus), i * 380)); }
   // ruimtelijke AI-trein (positie relatief aan de luisteraar)

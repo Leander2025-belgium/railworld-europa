@@ -4,6 +4,7 @@ import { curvature, damp } from '../core/motion.js';
 import * as THREE from 'three';
 import { Cab } from '../trains/cab.js';
 import { PZB, LZB, SIFA, NationalATP, atpFor } from '../signalling/protection.js';
+import { atpForPosition, ATP92, NEW_SYSTEMS } from '../signalling/systems.js';
 import { targetsAhead, currentLimit, aiControl, limitAt } from '../traffic/driverAI.js';
 import { DriveReport } from './scoring.js';
 import { buildConsist, CouplerChain, trackIrregularity, switchShock } from '../physics/consist.js';
@@ -79,7 +80,7 @@ export function installDriver(game) {
   }
   game.on && 0;
   const offTraffic = (type, d) => {
-    if (type === 'magnet' && d.train === sim && nat) { nat.magnet(d.m.hz, d.active, sim.phys, pzb.befehlHeld); if (nat.emergency && !emergencyLatch) { emergencyLatch = true; report.ev('pzb', nat.reason); say('msg.atpTrip', { r: nat.reason }, 'bad'); } return; }
+    if (type === 'magnet' && d.train === sim && nat) { const sgR = d.m.signal || (d.m.exitGroup ? (sim.assign[d.m.station.id] || game.infra.mainTrack(d.m.station, sim.dir)).exitSignal : null); nat.magnet(d.m.hz, d.active, sim.phys, pzb.befehlHeld, sgR); if (nat.emergency && !emergencyLatch) { emergencyLatch = true; report.ev('pzb', nat.reason); say('msg.atpTrip', { r: nat.reason }, 'bad'); } return; }
     if (type === 'magnet' && d.train === sim) { pzb.magnet(d.m.hz, d.active, sim.phys); if (d.active && d.m.hz === 1000 && diff !== 'beginner') audio.pzbBuzz(); if (pzb.emergency && !emergencyLatch) { emergencyLatch = true; report.ev('pzb', pzb.reason); say('msg.pzbTrip', { r: pzb.reason }, 'bad'); } }
     if (type === 'spad' && d.train === sim) { report.ev('spad', t('rep.spad', { n: d.sg.id })); say('msg.spad', null, 'bad'); }
   };
@@ -98,12 +99,13 @@ export function installDriver(game) {
       if (sim.boiler) { sim.boiler.regulator = D.traction; sim.boiler.cutoff = D.cutoff * (D.reverser || 1); ph.ctl.mainSwitch = true; }
     }
     // beveiliging
-    const cc = game.route.countryAt ? game.route.countryAt(sim.sFront) : 'DE', sys = atpFor(cc, game.route.gauge < 1.2);
+    const cc = game.route.countryAt ? game.route.countryAt(sim.sFront) : 'DE', sys = atpForPosition(cc, { narrow: game.route.gauge < 1.2, protection: game.route.data?.protection, lineKmh: game.route.lineLimit ? game.route.lineLimit(sim.sFront) : 0, trainEtcs: !!spec.etcs || (spec.protect || []).some(x => /ETCS/.test(x)) }); // 9.2: per positie (HSL: TVM/ETCS)
     if (cc !== sifa.cc) { sifa.configure(cc); game.vigName = sifa.name; }
-    game.country = cc; if (sys !== atpSys) { const old = atpSys; atpSys = sys; nat = sys === 'PZB' ? null : new NationalATP(sys); pzb.reset(); game.atpSys = sys; game.country = cc; if (old) bus.emit('atpChange', { from: old, to: sys, cc }); else if (sys !== 'PZB') bus.emit('toast', { text: t('spec.protect') + ': ' + sys, kind: 'info' }); }
+    game.country = cc; if (sys !== atpSys) { const old = atpSys; atpSys = sys; nat = sys === 'PZB' ? null : NEW_SYSTEMS.has(sys) ? new ATP92(sys) : new NationalATP(sys); pzb.reset(); game.atpSys = sys; game.country = cc; if (old) bus.emit('atpChange', { from: old, to: sys, cc }); else if (sys !== 'PZB') bus.emit('toast', { text: t('spec.protect') + ': ' + sys, kind: 'info' }); }
     if (nat) {
       const lim0 = currentLimit(game.ctx, sim); const tg = targetsAhead(game.ctx, sim, 6000).filter(x => x.kind !== 'stop');
       nat.step(h, ph, lim0, tg, diff === 'beginner' || sim.autopilot); game.atpTarget = tg.filter(x => x.v < lim0).sort((a, b) => a.dist - b.dist)[0] || null;
+      if (nat.takeSounds && diff !== 'beginner') for (const k of nat.takeSounds()) audio.atpSound(k); else nat.takeSounds?.();
       if (nat.service) ph.ctl.brake = Math.max(ph.ctl.brake, 0.65);
       if (nat.emergency && !emergencyLatch) { emergencyLatch = true; report.ev('pzb', nat.reason); say('msg.pzbTrip', { r: nat.reason }, 'bad'); }
     } else pzb.step(h, ph, diff === 'beginner');
