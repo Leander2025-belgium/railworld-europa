@@ -1,16 +1,26 @@
-# RAILWORLD EUROPE 9.2 — RAILWAY SIMULATION PRO
+# RAILWORLD EUROPE 9.3 — OPEN WORLD LIFE
 
 ## Download
 **Officiële repository:** https://github.com/Leander2025-belgium/railworld-europa
-**Volledige game (één bestand):** https://github.com/Leander2025-belgium/railworld-europa/releases/latest/download/RAILWORLD-EUROPE-9.2-FULL.zip
+**Volledige game (één bestand):** https://github.com/Leander2025-belgium/railworld-europa/releases/latest/download/RAILWORLD-EUROPE-9.3-FULL.zip
 (Gebouwd en geverifieerd door de workflow "Release: full ZIP"; zie `DEVELOPMENT.md`.) macOS-installatie: `INSTALL-macOS.md`.
 
 ## Installatie en starten
-1. Pak **`RAILWORLD-EUROPE-9.2-FULL.zip`** uit (één bestand, het volledige spel met alle routes, stations, treinen, texturen, geluiden en wereldpakketten). macOS: zie **INSTALL-macOS.md** (dubbelklik daarna `start-macos.command`).
+1. Pak **`RAILWORLD-EUROPE-9.3-FULL.zip`** uit (één bestand, het volledige spel met alle routes, stations, treinen, texturen, geluiden en wereldpakketten). macOS: zie **INSTALL-macOS.md** (dubbelklik daarna `start-macos.command`).
 2. Of handmatig: open een terminal in de uitgepakte map en start `python3 -m http.server 8080`.
 3. Open http://localhost:8080/ in een recente Chromium-, Firefox- of Safari-browser. Safari is niet getest.
 4. Optioneel: het Control Center met de live-API start je met `node server.mjs 8080` (Node 18+), daarna http://localhost:8080/tools/control/.
 5. Tests: `npm test` (Node 22). Voor de e2e-tests in `tests/e2e/` heb je Playwright + Chromium nodig (zie TESTS.md).
+
+## Nieuw in 9.3 — Open World Life
+Details: `CHANGELOG.md`, `docs/PLAN-9.3.md`. Wat ontbreekt of benaderd is, staat eerlijk in `LIMITATIONS.md`.
+- **Open wereld in zes Belgische steden** met echte Overture/OSM-data: Oostende (referentie), Brugge, Gent, Brussel, Antwerpen en Luik. Gevels met ramen en interieurs, straten met voetpaden en fietspaden, straatmeubilair, zee en Zeedijk.
+- **Station Oostende 4.0:** een nieuw gebouwmodel. Je loopt van de straat naar het perron en de trein zonder teleport.
+- **Te voet:** **W/A/S/D** lopen, **Shift** rennen, **E** gebruiken (deuren, winkels, zitplaatsen, tram), **C** wisselt de camera (onder meer 1e en 3e persoon), **N** opent de RailPhone. In de M7 neem je de trap naar het bovendek.
+- **Levende stad:** auto's en bussen over het echte wegennet (kruispunten, eenrichting) en voetgangers met dagroutines.
+- **Kusttram in Oostende:** meerijden met een ticket of zelf besturen (**B**, **T** deuren, **W/S**).
+- **RailPhone 1.0** (12 apps): tickets, kaart, vervoer, weer, bank, hotels, woningen en meer.
+- **Winkels, hotel en appartement:** alleen met spelgeld. Slapen springt naar 07:00, behalve in de Live-modus.
 
 ## Nieuw in 9.2 — Railway Simulation Pro
 De details staan in `CHANGELOG.md`, `docs/PHYSICS-9.2.md` en `LIMITATIONS.md`. Dat laatste document zegt eerlijk wat ontbreekt.
