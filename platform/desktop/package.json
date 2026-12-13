@@ -1,0 +1,20 @@
+{
+  "name": "railworld-europe-desktop",
+  "private": true,
+  "version": "9.0.0",
+  "description": "Desktop-schil (voorbereiding) voor RailWorld Europe: Windows-EXE en Linux-AppImage",
+  "main": "main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "dist:win": "electron-builder --win nsis",
+    "dist:linux": "electron-builder --linux AppImage"
+  },
+  "build": {
+    "appId": "eu.railworld.europe",
+    "productName": "RailWorld Europe",
+    "files": ["main.cjs", "preload.cjs"],
+    "extraResources": [{ "from": "../..", "to": "game", "filter": ["index.html", "sw.js", "src/**", "vendor/**", "assets/**", "data/**", "LICENSES.md", "assets/LICENSES.md"] }],
+    "linux": { "target": "AppImage", "category": "Game" },
+    "win": { "target": "nsis" }
+  }
+}
