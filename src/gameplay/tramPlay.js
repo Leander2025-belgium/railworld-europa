@@ -12,9 +12,9 @@ export function installTramPlay(game) {
   const trams = () => game.world?.city?.trams || [];
   // halte-interacties in de buurt
   game.tramInteractables = () => { const out = []; if (P.space?.kind !== 'city' || game.tramRide || game.tramDrive) return out;
-    for (const k of trams()) { const near = k.stopNear(P.p.x, P.p.z, 14); if (!near) continue; const v = (k.last || []).find(q => q.dwell && q.L === near.L && q.stop === near.st);
-      if (v) out.push({ kind: 'tramBoard', name: `${near.st.name} → ${near.L.dest}`, x: P.p.x, z: P.p.z, y: P.p.y, k, v, stop: near });
-      out.push({ kind: 'tramInfo', name: near.st.name, x: near.x, z: near.z, y: P.p.y, k, stop: near, d: near.d });
+    for (const k of trams()) { const all = k.stopsNear(P.p.x, P.p.z, 14); if (!all.length) continue; // alle haltes hier (beide richtingen/lijnen)
+      for (const near of all) { const v = (k.last || []).find(q => q.dwell && q.L === near.L && q.stop === near.st && q.id !== 'speler'); if (v) out.push({ kind: 'tramBoard', name: `${near.st.name} → ${near.L.dest}`, x: P.p.x, z: P.p.z, y: P.p.y, k, v, stop: near }); }
+      const near = all[0]; out.push({ kind: 'tramInfo', name: near.st.name, x: near.x, z: near.z, y: P.p.y, k, stop: near, d: near.d });
     }
     return out; };
   game.tramInteract = (it) => {
@@ -32,7 +32,7 @@ export function installTramPlay(game) {
   // per frame (voor P.update): meerijden of besturen
   game.tramFrame = (dt, I) => {
     const R = game.tramRide, D = game.tramDrive;
-    if (!R && !D) { if (I.hit('KeyB') && P.space?.kind === 'city') { for (const k of trams()) { const near = k.stopNear(P.p.x, P.p.z, 14); if (near) { game.tramInteract({ kind: 'tramDrive', k, stop: near }); break; } } } return false; }
+    if (!R && !D) { if (I.hit('KeyB') && P.space?.kind === 'city') { for (const k of trams()) { const all = k.stopsNear(P.p.x, P.p.z, 14); const near = all.filter(n => n.L.stops.indexOf(n.st) < n.L.stops.length - 1).sort((a, b) => a.d - b.d)[0] || all[0]; /* een lijn die hier niet eindigt */ if (near) { game.tramInteract({ kind: 'tramDrive', k, stop: near }); break; } } } return false; }
     if (R) { const v = (R.k.last || []).find(q => q.id === R.id); if (!v) { const ok = alight(R.k, { L: R.k.lines[0], s: 0 }, null); P.eye = R.eye; game.tramRide = null; toast(ok ? 'Eindpunt in dit gebied – uitgestapt' : 'Uitgestapt', 'info'); return true; }
       const q = R.k.pose(v, 12, 0.55, 0); P.p.x = q.x; P.p.z = q.z; P.p.y = q.y; if (v.dwell && v.stop && R.stops[R.stops.length - 1] !== v.stop.name) R.stops.push(v.stop.name);
       game.navText = v.dwell && v.stop ? `🚋 ${v.stop.name} – E: uitstappen` : `🚋 Kusttram → ${v.L.dest} · volgende halte: ${(v.L.stops.find(x => x.s > v.s + 1) || { name: 'eindpunt' }).name}`;

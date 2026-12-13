@@ -109,6 +109,7 @@ export class Kusttram {
   // wereldpositie/-richting van een punt in tram v (lokale u langs de tram vanaf de neus, zijdelings w, hoogte h boven de vloer)
   pose(v, u = 10, w = 0, h = 1.6) { const c = v.L.at(v.s - u, {}); const nx = -c.tz, nz = c.tx; return { x: c.x + nx * w, z: c.z + nz * w, y: this.H(c.x, c.z) + 0.13 + 0.42 + h, yaw: Math.atan2(c.tz, c.tx) }; }
   // dichtstbijzijnde halte (en spoor) bij een wereldpunt
+  stopsNear(x, z, r = 25) { const out = []; for (const L of this.lines) for (const st of L.stops) { const c = L.at(st.s, {}); const d = Math.hypot(c.x - x, c.z - z); if (d < r) out.push({ L, st, d, x: c.x, z: c.z }); } return out.sort((a, b) => a.d - b.d); }
   stopNear(x, z, r = 25) { let best = null; for (const L of this.lines) for (const st of L.stops) { const c = L.at(st.s, {}); const d = Math.hypot(c.x - x, c.z - z); if (d < r && (!best || d < best.d)) best = { L, st, d, x: c.x, z: c.z }; } return best; }
   dispose() { for (const m of this.meshes) { m.parent?.remove(m); m.geometry.dispose(); } for (const m of this.mats) m.dispose(); }
 }
