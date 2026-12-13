@@ -29,7 +29,7 @@ export class CityLayer {
     for (const b of city.buildings) { let x0 = Infinity, z0 = Infinity, x1 = -Infinity, z1 = -Infinity; for (const [x, z] of b.P) { x0 = Math.min(x0, x); x1 = Math.max(x1, x); z0 = Math.min(z0, z); z1 = Math.max(z1, z); } b.bb = [x0, z0, x1, z1]; }
     city.ctx = this.makeCtx(city);
     // zee als één mesh (eenmalig, ±40 m-driehoeken met golven); zandstrand en dokken per cel
-    const sb = city.groundRect(), acc = new Acc(sb[0], sb[1]), g = new THREE.Group(); g.name = 'city:' + city.id + ':zee'; buildSea(acc, city); acc.build(g); for (const m of g.children) { m.castShadow = false; m.frustumCulled = true; }
+    const sb = city.groundRect(), acc = new Acc(sb[0], sb[1]), g = new THREE.Group(); g.name = 'city:' + city.id + ':zee'; buildSea(acc, city, city.ctx.H); acc.build(g); for (const m of g.children) { m.castShadow = false; m.frustumCulled = true; }
     this.world.scene.add(g); anchor(g, sb[0], sb[1]); city.seaGroup = g;
   }
   makeCtx(city) {

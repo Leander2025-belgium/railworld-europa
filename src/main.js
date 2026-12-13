@@ -1,3 +1,4 @@
+import { installRailPhone } from './ui/railphone.js';
 import { contractResult, applyContract } from './gameplay/contracts.js';
 import { challengesScreen, randomRide, journeyPlanner, scenarioEditor, liveryEditor, scenarioResult } from './ui/p3.js';
 import { ADAPT } from './core/settings.js';
@@ -26,7 +27,7 @@ addEventListener('unhandledrejection', e => { const m = String(e.reason?.message
 class App {
   async init() {
     await loadLang(settings.lang); applyI18n();
-    this.saves = new SaveStore(); this.data = await loadData(); this.ui = new UI(this); this.input = new Input(document.getElementById('gl'));
+    this.saves = new SaveStore(); this.data = await loadData(); this.ui = new UI(this); installRailPhone(this.ui); this.input = new Input(document.getElementById('gl'));
     this.freeMode = false;
     const on = (id, f) => document.getElementById(id).onclick = f;
     on('btnContinue', () => this.loadSave(this.saves.latest().id)); on('btnNew', () => this.ui.newRide()); on('btnFree', () => { this.freeMode = true; this.ui.newRide('passenger'); });

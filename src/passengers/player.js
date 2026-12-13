@@ -84,7 +84,7 @@ export class Player {
       if (d2 < RAD * RAD) { if (d2 > 1e-8) { const d = Math.sqrt(d2); x = cx + ddx / d * RAD; z = cz + ddz / d * RAD; } else { // binnenin: duw naar dichtstbijzijnde rand
         const opts = [[b.x0 - RAD, z, x - b.x0], [b.x1 + RAD, z, b.x1 - x], [x, b.z0 - RAD, z - b.z0], [x, b.z1 + RAD, b.z1 - z]].sort((a, c) => a[2] - c[2])[0]; x = opts[0]; z = opts[1]; } }
     }
-    if (this.space.kind === 'city') [x, z] = cityCollide(this.space.layer, x, z, RAD);
+    if (this.space.kind === 'city') { [x, z] = cityCollide(this.space.layer, x, z, RAD); if (ctx && ctx.cityExtra) [x, z] = ctx.cityExtra(this, x, z, RAD); }
     const fy = this.floorAt(x, z, this.p.y);
     if ((fy === null || fy < this.p.y - WALK.DROP) && ctx && ctx.leave && ctx.leave(this, x, z)) return true; // 9.3: rand van station → stad (of omgekeerd), zonder teleport
     if (fy === null || fy < this.p.y - WALK.DROP) return false; // geen vloer: niet verder (geen val van perron)

@@ -106,8 +106,9 @@ export function buildDetailed(acc, b, city, ctx) {
     if (!blank) {
       // begane grond
       const shops = b.shops && isFront ? b.shops : null; const gTop = y0 + pr.gH;
-      if (shops && pr.kind !== 'ind') { const nS = Math.max(1, Math.floor((f.L - 0.6) / 3.1)), sp = f.L / nS; const kindS = shops[0].kind || 'shop'; const ki = SHOP_KINDS.indexOf(kindS); const name = (b.id + n) % 3;
+      if (shops && pr.kind !== 'ind') { const nS = Math.max(1, Math.floor((f.L - 0.6) / 3.1)), sp = f.L / nS; const kindS = shops[0].kind || 'shop'; const ki = SHOP_KINDS.indexOf(kindS); const name = b.id % 3; /* 9.3: vast per gebouw (zelfde fictieve naam in RailPhone) */
         for (let k = 0; k < nS; k++) { const u = (k + 0.5) * sp; if (nS > 1 && k === nS - 1 && pr.floors > 1) { door(acc, A, f, u, y0, openings, frameM); continue; } shopfront(acc, A, f, u, y0 + 0.12, openings, ki < 0 ? 8 : ki, frameM); }
+        if (!b.entr) { const u = 0.5 * sp; b.entr = [{ kind: kindS, name: A.signNames?.[kindS]?.[name] || A.signNames?.shop?.[0] || 'Winkel', place: shops[0].n || null, x: f.ax + f.tx * u + f.nx * 0.8, z: f.az + f.tz * u + f.nz * 0.8, y: y0, yaw: Math.atan2(-f.nz, -f.nx) }]; } // 9.3: ingang voor interactie (fictieve naam op het uithangbord)
         acc.put('signBack', A.mods.signBack, trim, f, Math.min(f.L / 2, 1.5 + 0.2), gTop - 0.75, 0); acc.put('sign' + kindS + name, A.mods.signs[kindS]?.[name] || A.mods.signs.shop[0], A.signM, f, Math.min(f.L / 2, 1.7), gTop - 0.75, 0.0);
         if (/bakery|cafe|restaurant|bar|fashion|grocery/.test(kindS)) for (let k = 0; k < nS; k++) { if (nS > 1 && k === nS - 1 && pr.floors > 1) continue; acc.put('awning', A.mods.awning, A.awning, f, (k + 0.5) * sp, y0 + 3.15, 0, AWN[(b.id + k) % AWN.length]); }
       } else if (pr.kind === 'ind') { if (isFront) { const u = f.L / 2; if (f.L > 6) { acc.quad(A.dark, P3(f, u - 2, y0, 0.03), P3(f, u + 2, y0, 0.03), P3(f, u + 2, y0 + 4.2, 0.03), P3(f, u - 2, y0 + 4.2, 0.03)); } } }

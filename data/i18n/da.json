@@ -506,5 +506,8 @@
  "msg.walkStart": "Nøglen taget: gå gennem toget ({n} vogne) til det andet førerrum (W/S gå, Y tilbage)",
  "msg.walkCancel": "Tilbage i førerrummet",
  "msg.walkAtCab": "Andet førerrum nået – E: overtag førerrummet",
- "msg.walkNotYet": "Gå først hen til det andet førerrum"
+ "msg.walkNotYet": "Gå først hen til det andet førerrum",
+ "int.hotelDesk": "Check ind: {name}",
+ "int.hotelRoom": "Til værelset – sov ({name})",
+ "int.home": "Hjem – sov ({name})"
 }

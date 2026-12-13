@@ -239,3 +239,13 @@ table.bench th:first-child, table.bench td:first-child { text-align: left; }
 #dhud .dh-x{font-size:12px;margin:4px 0}#dhud .dh-x>div{margin:2px 0}#dhud .dh-x span{opacity:.72}
 #dhud.dh-cab .dh-right .dh-x{display:none}
 @media (max-width:700px){#dhud .dh-x{font-size:11px}#dhud .dh-cs,#dhud .dh-dmi{font-size:11px}}
+
+/* 9.3 RailPhone */
+.rpLock{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:linear-gradient(160deg,#1b3550,#0b1118);border-radius:20px;text-align:center;padding:12px}
+.rpClock{font-size:54px;font-weight:200;letter-spacing:1px}.rpDate{font-size:15px;opacity:.85}.rpNote{font-size:12px;opacity:.75;min-height:2em}
+.rpGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:10px 4px;overflow:auto}
+.rpApp{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 2px;font-size:11px;background:#18202b;border-radius:14px}.rpApp span{font-size:26px}
+.rpBar{display:flex;align-items:center;gap:8px;margin:6px 0}.rpBar button{padding:3px 10px}
+.rpBig{font-size:34px;font-weight:300;margin:6px 0}.rpGal{display:grid;grid-template-columns:1fr 1fr;gap:6px}.rpGal img{width:100%;border-radius:6px}
+.rpHomeBtn{position:absolute;bottom:-14px;left:50%;transform:translateX(-50%);border-radius:50%;padding:4px 10px}
+#rpMap{width:100%;border-radius:10px}

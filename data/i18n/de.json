@@ -507,5 +507,8 @@
  "msg.walkStart": "Schlüssel abgezogen: durch den Zug ({n} Wagen) zum anderen Führerstand gehen (W/S gehen, Y zurück)",
  "msg.walkCancel": "Zurück im Führerstand",
  "msg.walkAtCab": "Anderer Führerstand erreicht – E: Führerstand besetzen",
- "msg.walkNotYet": "Erst zum anderen Führerstand gehen"
+ "msg.walkNotYet": "Erst zum anderen Führerstand gehen",
+ "int.hotelDesk": "Einchecken: {name}",
+ "int.hotelRoom": "Aufs Zimmer – schlafen ({name})",
+ "int.home": "Zuhause – schlafen ({name})"
 }

@@ -507,5 +507,8 @@
  "msg.walkStart": "Clé retirée : traversez le train ({n} voitures) jusqu'à l'autre cabine (W/S marcher, Y retour)",
  "msg.walkCancel": "Retour en cabine",
  "msg.walkAtCab": "Autre cabine atteinte – E : prendre la cabine",
- "msg.walkNotYet": "Marchez d'abord jusqu'à l'autre cabine"
+ "msg.walkNotYet": "Marchez d'abord jusqu'à l'autre cabine",
+ "int.hotelDesk": "Enregistrement : {name}",
+ "int.hotelRoom": "Aller à la chambre – dormir ({name})",
+ "int.home": "Maison – dormir ({name})"
 }

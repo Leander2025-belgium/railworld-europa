@@ -66,7 +66,7 @@ export function buildStreets(acc, city, cell, ctx, lod) {
   const A = cityAssets(), H = ctx.H, x0 = cell.gx * CELL, z0 = cell.gz * CELL; const out = { roads: 0, polys: 0, sea: 0 };
   // vlakken: zee, strand, gras, pleinen, sportvelden
   for (const poly of cell.poly) {
-    if (poly.kind === 'sea') continue; // zee: één mesh voor de hele kust (buildSea)
+    if (poly.kind === 'sea' || poly.kind === 'sand') continue; // zee en strand: globale mesh voor de hele kust (buildSea)
     if (poly.kind === 'water') { out.polys += drapePoly(acc, seaMat(), poly, x0, z0, (x, z) => H(x, z) - 0.35, 0, 20); continue; }
     if (poly.kind === 'land') continue; const lift = poly.kind === 'plaza' ? Y.foot : poly.kind === 'sand' ? Y.ground : Y.poly;
     out.polys += drapePoly(acc, gmat(poly.kind), poly, x0, z0, (x, z) => Math.max(H(x, z), ctx.seaY + 0.25), lift, lod ? 40 : 20);
@@ -122,14 +122,16 @@ export function buildGround(acc, city, cell, ctx, lod, lc, T) {
   return n;
 }
 // ---------------------------------------------------------------- zee: één mesh over alle zeevlakken van de stad (ook buiten het cellenbereik zichtbaar)
-export function buildSea(acc, city) { let n = 0; const S = 320;
+export function buildSea(acc, city, H) { let n = 0; const S = 320;
+  // strand: ook globaal (anders ligt er buiten het cellenbereik een strook verlaagd routeterrein tussen dijk en zee)
+  if (H) { const sy = (x, z) => Math.max(H(x, z), city.seaY + 0.25) + Y.ground; for (const poly of city.polys) { if (poly.kind !== 'sand') continue; for (let x = Math.floor(poly.bb[0] / S) * S; x < poly.bb[2]; x += S) for (let z = Math.floor(poly.bb[1] / S) * S; z < poly.bb[3]; z += S) n += drapePolyRect(acc, gmat('sand'), poly, x, z, S, sy); } }
   for (const poly of city.polys) { if (poly.kind !== 'sea') continue; for (let x = Math.floor(poly.bb[0] / S) * S; x < poly.bb[2]; x += S) for (let z = Math.floor(poly.bb[1] / S) * S; z < poly.bb[3]; z += S) n += drapePolyRect(acc, seaMat(), poly, x, z, S, city.seaY); }
   return n; }
 function drapePolyRect(acc, mat, poly, x, z, S, y) { const o = clip(poly.P, x, z, x + S, z + S); if (o.length < 3 || Math.abs(area2(o)) < 1) return 0; const holes = (poly.holes || []).map(h => clip(h, x, z, x + S, z + S)).filter(h => h.length >= 3);
   // in stukken van 40 m (golven per hoekpunt in de vertexshader)
   let n = 0; for (let a = x; a < x + S; a += 40) for (let b = z; b < z + S; b += 40) { const q = clip(o, a, b, a + 40, b + 40); if (q.length < 3 || Math.abs(area2(q)) < 0.05) continue; const hs = holes.map(h => clip(h, a, b, a + 40, b + 40)).filter(h => h.length >= 3 && Math.abs(area2(h)) > 0.05);
     const v2 = q.map(p => new THREE.Vector2(p[0], p[1])), h2 = hs.map(h => h.map(p => new THREE.Vector2(p[0], p[1]))); let tris; try { tris = THREE.ShapeUtils.triangulateShape(v2, h2); } catch (e) { continue; } const all = v2.concat(...h2);
-    for (const [i, j, k] of tris) { acc.triO(mat, [all[i].x, y, all[i].y], [all[j].x, y, all[j].y], [all[k].x, y, all[k].y], [0, 1, 0]); n++; } }
+    const Y_ = typeof y === 'function' ? y : () => y; for (const [i, j, k] of tris) { acc.triO(mat, [all[i].x, Y_(all[i].x, all[i].y), all[i].y], [all[j].x, Y_(all[j].x, all[j].y), all[j].y], [all[k].x, Y_(all[k].x, all[k].y), all[k].y], [0, 1, 0]); n++; } }
   return n; }
 // ---------------------------------------------------------------- dichtstbijzijnde rijbaan (voor zebra's, lantaarns, verkeerslichten)
 export function nearestRoadIn(city, x, z, maxD) {

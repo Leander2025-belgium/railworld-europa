@@ -552,5 +552,8 @@
  "msg.walkStart": "Sleutel mee: loop door de trein ({n} rijtuigen) naar de andere stuurpost (W/S lopen, Y terug)",
  "msg.walkCancel": "Terug in de cabine",
  "msg.walkAtCab": "Andere stuurpost bereikt – E: cabine innemen",
- "msg.walkNotYet": "Loop eerst tot bij de andere stuurpost"
+ "msg.walkNotYet": "Loop eerst tot bij de andere stuurpost",
+ "int.hotelDesk": "Inchecken: {name}",
+ "int.hotelRoom": "Naar je kamer – slapen ({name})",
+ "int.home": "Thuis – slapen ({name})"
 }
