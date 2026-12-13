@@ -1,6 +1,29 @@
-# Testoverzicht – RAILWORLD EUROPE 9.1 — LIVE EUROPE (oudere secties onderaan)
+# Testoverzicht – RAILWORLD EUROPE 9.2 — RAILWAY SIMULATION PRO (oudere secties onderaan)
 
 Alle resultaten zijn echt uitgevoerd in de ontwikkelomgeving: Linux-container, Node 22, Chromium met **SwiftShader (software-rendering)**. Er is geen echte GPU, geen Safari, geen macOS/M4, geen Windows en geen smartphone gebruikt. FPS-waarden uit deze omgeving zeggen niets over echte hardware.
+
+## 9.2 Railway Simulation Pro (2026-12-13)
+Alle tests zijn uitgevoerd in de container met Chromium en SwiftShader. Er is geen echte GPU gebruikt. Onder SwiftShader loopt de speltijd ongeveer 0,3× zo snel als de echte tijd; de tests versnellen de tijd waar dat nodig is. WebGPU en WebGL2 zijn **apart** getest. Resultaten en screenshots: `docs/tests-9.2/`.
+
+| Test | WebGL2 | WebGPU |
+|---|---|---|
+| `npm test` (unit) | **384 geslaagd, 1 overgeslagen, 0 mislukt**. Nieuw: `physics92`, `signalling92`, `network92` (8), `cab92` (4), `ownapis92` (5), `events92` (5), `sound92`, `live92` (3), `perf92` | — |
+| `pro92 ride`: volledige rit Oostende → Brugge, NMBS M7, autopiloot | ✅ aangekomen; 14,7 spelminuten, geen STS, 0 min vertraging, 451 kWh netto, geen JS-fouten | ✅ identiek (451 kWh) |
+| `pro92 cold`: Expert-koude start vanaf een uitgeschakelde trein (hoofdreservoir 2 bar) | ✅ pantograaf geweigerd zolang niet klaar; batterij → stuurpost → … → remproef OK → klaar; 40 km/h bereikt en gestopt | ✅ identiek |
+| `pro92 red`: vertrek tegen een rood uitrijsein (TBL1+) | ✅ trein rijdt weg (max. 23,7 km/h); TBL1+ geeft **noodrem aan het sein**; stilstand 36,2 m voorbij het sein, binnen de doorschietlengte; de STS is geregistreerd | ✅ 24,4 km/h, 36,3 m |
+| `pro92 res`: HUD op 1920×1080, 1280×720, 1024×768 en 390×844 | ✅ geen horizontale overloop; panelen in beeld | ✅ |
+| `shunt92`: wissel omleggen, zijspoor in, koppelen, uittrekken, ontkoppelen, kopmaken | ✅ W3 omgelegd; ZS3 ingereden (max. 9,5 km/h); 6 → 13 voertuigen (440 → 608 t); ≥ 40 m uitgetrokken; terug naar 6; cabine achter | ✅ alle stappen, max. 9,2 km/h; geen JS-fouten |
+| `tools/stationcheck.mjs`: looproutes van plein naar perron | ✅ Oostende 4/4, Brugge 4/4, Gent-Sint-Pieters 6/6, Brussel-Zuid 12/12, Antwerpen-Centraal 4/4, Luik-Guillemins 4/4 (geen blokkades of onoverbrugbare hoogteverschillen) | n.v.t. (geen rendering) |
+
+**Gevonden en opgelost tijdens deze tests:**
+- Het eerste `red`-scenario slaagde ten onrechte: de trein bewoog niet, omdat de M7 via de tractiehendel rijdt. Het scenario eist nu dat de trein rijdt én dat de beveiliging ingrijpt.
+- Een uitgeschakelde trein toonde 80 kW hulpbedrijven. Die zijn nu 0 kW zonder hoofdschakelaar.
+- De opstartchecklist werd afgeknipt. Ze toont nu de voortgang en de volgende 3 stappen.
+- WebGPU-screenshots in offscreen-modus tonen alleen de HUD. De 3D-scène wordt daarom apart uitgelezen (`*_3d.png`).
+
+**Niet uitgevoerd in 9.2:**
+- FPS-metingen op echte hardware (M4, Windows-GPU, Safari).
+- Live-tests tegen OVFlow- en Wheaterflow-servers: de endpoints zijn onbekend. De adapters zijn alleen getest met een nagebootste server (`ownapis92`).
 
 ## 9.1 Live Europe (2026-12-13)
 Alle live-tests gebruiken **echte** internetbronnen via de RailWorld API Hub. De resultaten hangen af van het moment: aantallen en vertragingen zijn momentopnamen.

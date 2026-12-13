@@ -8,7 +8,7 @@
 //         (≤ 50 m) stilstaan. De STS wordt wel geregistreerd. (ETCS zou vóór het sein stoppen.)
 //  res  : HUD op 1920×1080, 1280×720, 1024×768 (tablet), 390×844 (telefoon) – screenshots + geen horizontale overloop
 const { chromium } = require('playwright'); const path = require('path'); const fs = require('fs');
-const { serve, SECURE_BASE: BASE } = require('./serve.cjs');
+const { serve, SECURE_BASE: BASE, shot: shot3d } = require('./serve.cjs');
 (async () => {
   const OUT = process.argv[2] || '.', which = process.argv[3] || 'beide', only = (process.argv[4] || 'ride,cold,red,res').split(','); fs.mkdirSync(OUT, { recursive: true });
   const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--enable-unsafe-webgpu', '--use-webgpu-adapter=swiftshader'] });
@@ -23,7 +23,8 @@ const { serve, SECURE_BASE: BASE } = require('./serve.cjs');
     const backend = await p.evaluate(() => window.__game.r.backend);
     return { ctx, p, errs, backend };
   };
-  const shot = (p, n) => p.screenshot({ path: path.join(OUT, n + '.png'), timeout: 240000 }).catch(e => console.log('screenshot', n, e.message));
+  // WebGPU (offscreen): paginascreenshot = HUD; de 3D-scène wordt apart uitgelezen via renderer.capture() → <naam>_3d.png
+  const shot = async (p, n) => { await p.screenshot({ path: path.join(OUT, n + '.png'), timeout: 240000 }).catch(e => console.log('screenshot', n, e.message)); if (n.startsWith('webgpu')) await shot3d(p, path.join(OUT, n + '_3d.png')).catch(e => console.log('capture', n, e.message)); };
   const until = (p, js, ms) => p.waitForFunction(new Function('return (' + js + ')'), null, { timeout: ms, polling: 1000 }).then(() => true, () => false);
   for (const rnd of which === 'beide' ? ['webgl2', 'webgpu'] : [which]) {
     const R = res[rnd] = {};
