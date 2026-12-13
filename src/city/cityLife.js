@@ -48,11 +48,13 @@ function nexts(G, e, dir, ok) { const n = dir > 0 ? e.v : e.u, hin = headAt(e, d
 export class CityLife {
   constructor(layer, scene, opts = {}) {
     this.layer = layer; this.scene = scene; this.rnd = mulberry(9301); this.R = opts.radius || 450; this.carsMax = opts.cars ?? 90; this.pedMax = opts.peds ?? 140; this.crowd = opts.crowd || null;
-    this.cities = layer.cities.map(c => ({ c, H: c.ctx.H,
-      road: roadGraph(c, r => r.t === 'road' && CAR_ROADS.has(r.cls) && !r.tunnel && DRIVE[r.cls]),
-      walk: roadGraph(c, r => r.t === 'road' && !r.tunnel && (WALK_CLS.has(r.cls) || (CAR_ROADS.has(r.cls) && SIDEWALK[r.cls]))) }));
+    // grafen pas opbouwen wanneer de speler in die stad komt (zes steden met elk duizenden wegen)
+    this.cities = layer.cities.map(c => { const C = { c, H: c.ctx.H }; let road = null, walk = null;
+      Object.defineProperty(C, 'road', { get: () => road || (road = roadGraph(c, r => r.t === 'road' && CAR_ROADS.has(r.cls) && !r.tunnel && DRIVE[r.cls])) });
+      Object.defineProperty(C, 'walk', { get: () => walk || (walk = roadGraph(c, r => r.t === 'road' && !r.tunnel && (WALK_CLS.has(r.cls) || (CAR_ROADS.has(r.cls) && SIDEWALK[r.cls])))) });
+      Object.defineProperty(C, 'built', { get: () => !!road }); return C; });
     this.cars = []; this.peds = []; this.meshes = new Map(); this.mat = vehicleMaterial(); this.o = {}; this.m = new THREE.Matrix4(); this.q = new THREE.Quaternion(); this.p = new THREE.Vector3(); this.s = new THREE.Vector3(1, 1, 1);
-    this.goals = this.cities.map(C => this.goalsOf(C.c)); this.t = 0; this.stats = { spawnedCars: 0, spawnedPeds: 0, junctions: 0, arrived: 0, playerStops: 0 };
+    this.goals = this.cities.map(C => this.goalsOf(C.c)); this.cityList = this.cities; this.t = 0; this.stats = { spawnedCars: 0, spawnedPeds: 0, junctions: 0, arrived: 0, playerStops: 0 };
   }
   goalsOf(city) { const out = { shop: [], food: [], station: [], any: [] };
     for (const p of city.places) { const k = p.kind; const g = { x: p.x, z: p.z, n: p.name }; if (k === 'cafe' || k === 'restaurant' || k === 'bar') out.food.push(g); else if (k) out.shop.push(g); out.any.push(g); }
@@ -69,7 +71,7 @@ export class CityLife {
   chooseNext(car) { const G = car.C.road; const opts = nexts(G, car.e, car.dir, allowed).filter(o => o.turn < 2.6); if (!opts.length) return null;
     const w = opts.map(o => (o.turn < 0.5 ? 4 : o.turn < 1.9 ? 1.4 : 0.3) * (DRIVE[o.e.cls].v / 10)); let r = this.rnd() * w.reduce((a, b) => a + b, 0); for (let i = 0; i < opts.length; i++) { if ((r -= w[i]) <= 0) return opts[i]; } return opts[0]; }
   stepCars(dt, P) {
-    for (const C of this.cities) for (const e of C.road.E) { e.cars[0].length = 0; e.cars[1].length = 0; }
+    for (const C of this.cities) if (C.built) for (const e of C.road.E) { e.cars[0].length = 0; e.cars[1].length = 0; }
     for (const c of this.cars) c.e.cars[c.dir > 0 ? 0 : 1].push(c);
     const o = this.o, pl = P && P.space?.kind === 'city' ? P.p : null;
     for (const c of this.cars) { const e = c.e, lane = e.cars[c.dir > 0 ? 0 : 1], K = DRIVE[e.cls]; let tv = c.vmax;
@@ -130,7 +132,7 @@ export class CityLife {
       a.p.rx = x - ORIGIN.x; a.p.ry = y; a.p.rz = z - ORIGIN.z; a.p.yaw = Math.PI / 2 - (o.h + (a.dir < 0 ? Math.PI : 0)); a.p.pose = 'walk'; a.p.speed = a.v; a.wx = x; a.wz = z; a.wy = y; }
   }
   hide() { for (const im of this.meshes.values()) im.count = 0; for (const a of this.peds) this.crowd?.remove(a.p); this.peds = []; this.cars = []; }
-  info() { return { cars: this.cars.length, peds: this.peds.length, ...this.stats, graphs: this.cities.map(C => ({ city: C.c.id, roadEdges: C.road.E.length, walkEdges: C.walk.E.length })) }; }
+  info() { return { cars: this.cars.length, peds: this.peds.length, ...this.stats, graphs: this.cities.map(C => ({ city: C.c.id, roadEdges: C.road.E.length, walkEdges: C.walk.E.length, built: C.built })) }; }
   dispose() { this.hide(); for (const im of this.meshes.values()) { im.parent?.remove(im); im.dispose(); } this.meshes.clear(); }
 }
 const UP = new THREE.Vector3(0, 1, 0);

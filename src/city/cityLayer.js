@@ -18,7 +18,7 @@ export class CityLayer {
   async load(base) {
     for (const id of this.ids) { try { const c = await loadCity(id, this.W.route, base); this.prepare(c); this.cities.push(c); } catch (e) { console.warn('stad niet geladen', id, e.message || e); } }
     // 9.3: Kusttram (echte sporen en haltes; frequentie benaderd, zie kusttram.js)
-    this.trams = []; for (const c of this.cities) { if (!c.roads.some(r => r.t === 'rail' && r.cls === 'tram')) continue; try { const { Kusttram } = await import('./kusttram.js'); const k = new Kusttram(c, this.world.scene, this.world.season); if (k.lines.length) { c.tram = k; this.trams.push(k); } else k.dispose(); } catch (e) { console.warn('Kusttram niet geladen', e.message || e); } }
+    this.trams = []; for (const c of this.cities) { if (c.id !== 'oostende' || !c.roads.some(r => r.t === 'rail' && r.cls === 'tram')) continue; /* alleen de Kusttram; trams van andere steden worden niet als lijnen verzonnen */ try { const { Kusttram } = await import('./kusttram.js'); const k = new Kusttram(c, this.world.scene, this.world.season); if (k.lines.length) { c.tram = k; this.trams.push(k); } else k.dispose(); } catch (e) { console.warn('Kusttram niet geladen', e.message || e); } }
     return this.cities.length;
   }
   // per stad: kustlijn-raster, bbox per gebouw, centrum, zeeniveau, geblokkeerde gebouwen (spoor/station)
