@@ -14,7 +14,7 @@ export class Interlocking {
     this.secOcc.clear(); this.trackOcc.clear(); this.zoneOcc.clear();
     const add = (m, k, id) => { if (!m.has(k)) m.set(k, new Set()); m.get(k).add(id); };
     for (const t of trains) {
-      if (t.inactive) continue;
+      if (t.inactive || t.offMain) continue; // 9.2: trein volledig in een zijspoor (buiten het profiel van het hoofdspoor)
       const [lo, hi] = Interlocking.span(t);
       for (const sec of this.infra.sections[t.dir]) {
         const a = Math.min(sec.s0, sec.s1), b = Math.max(sec.s0, sec.s1);

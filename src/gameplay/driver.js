@@ -7,6 +7,7 @@ import { PZB, LZB, SIFA, NationalATP, atpFor } from '../signalling/protection.js
 import { atpForPosition, ATP92, NEW_SYSTEMS } from '../signalling/systems.js';
 import { targetsAhead, currentLimit, aiControl, limitAt } from '../traffic/driverAI.js';
 import { DriveReport } from './scoring.js';
+import { Startup, levelOf } from './coldStart.js';
 import { buildConsist, CouplerChain, trackIrregularity, switchShock } from '../physics/consist.js';
 import { audio } from '../audio/audio.js';
 import { clamp, fmtTime, bus } from '../core/util.js';
@@ -14,9 +15,11 @@ import { t } from '../core/i18n.js';
 import { settings } from '../core/settings.js';
 
 export function installDriver(game) {
-  const sim = game.playerTrain, spec = sim.spec; const diff = game.cfg.difficulty || settings.difficulty;
+  const sim = game.playerTrain; let spec = sim.spec; const diff = game.cfg.difficulty || settings.difficulty;
   const loco = ['loco', 'tgv'].includes(game.views.get(sim.id)?.cars[0].T.cab) || spec.cab === 'loco' || spec.cab === 'tgv';
-  const cold = diff === 'expert';
+  // 9.2: moeilijkheidsgraad Beginner / Normaal / Realistisch / Expert; Realistisch en Expert starten vanuit standby / koud
+  const level = levelOf(diff), startup = new Startup(level, spec.traction); game.startup = startup;
+  const cold = startup.manual;
   const D = game.D = { master: 0, traction: 0, brake: cold ? 0.6 : 0.3, ed: 0, reverser: cold ? 0 : 1, mainSwitch: !cold, panto: !cold, lights: 1, wipers: 0, doorRelease: 0, afb: false, afbSet: 80, cabLight: false, cutoff: 0.6, emergencyLever: false, sanding: false };
   if (spec.traction !== 'electric') { D.panto = false; D.mainSwitch = spec.traction === 'diesel' ? !cold : true; }
   sim.pantoUp = D.panto;
@@ -24,7 +27,7 @@ export function installDriver(game) {
   const report = new DriveReport(sim, 'driver'); game.report = report; game.protection = { pzb, lzb, sifa }; let nat = null, atpSys = null; // nationaal systeem volgt het land waarin de kop van de trein zich bevindt
   let cab = null, emergencyLatch = false, msgT = 0, boardingDone = 0, finished = false;
   // 9.2 Physics 3.0: koppelkrachten in de eigen trein (multi-massamodel) en wisselposities voor schokken in de cabine
-  const consist = buildConsist(spec, sim.load ?? 0.5), chain = new CouplerChain(consist, spec.phys.brakeSystem || 'P'); game.consist = consist; game.chain = chain;
+  let consist = buildConsist(spec, sim.load ?? 0.5), chain = new CouplerChain(consist, spec.phys.brakeSystem || 'P'); game.consist = consist; game.chain = chain;
   const switchPts = { 1: [], [-1]: [] };
   for (const st of game.infra.stations) for (const tr of st.tracks) if (!tr.main) for (const s of [tr.sA, tr.sD]) switchPts[tr.dir].push({ s, st, tr });
   for (const sd of game.route.sidings || []) for (const [k, s] of [[0, sd.s0], [1, sd.s1]]) if (sd.sw?.[k]) for (const d of [1, -1]) if (Math.sign(sd.side) === d) switchPts[d].push({ s, siding: sd });
@@ -34,17 +37,52 @@ export function installDriver(game) {
   // ---- cabine ----
   game.cabEye = () => { if (!cab) return null; const e = cab.eye.clone(); e.y += cab.seatH; return e; };
   function ensureCab() {
-    const v = game.views.get(sim.id); if (!v) return; const lead = v.cars[0];
+    const v = game.views.get(sim.id); if (!v) return; const lead = v.cars[cabIndex(v)] || v.cars[0];
     if (!cab || cab.group.parent !== lead.body) { if (cab && cab.group.parent) cab.group.parent.remove(cab.group); cab = cab && cab.T === lead.T ? cab : new Cab(lead.T, spec); cab.group.name = 'cab'; lead.body.add(cab.group); game.cab = cab; }
+    cab.group.rotation.y = game.cabFlip ? Math.PI : 0;
     cab.group.visible = game.camMode === 'cab';
     for (const ch of lead.body.children) if (ch !== cab.group) ch.visible = game.camMode !== 'cab';
   }
+  // ---- 9.2 Network 3.0: wissels, koppelen, ontkoppelen, kopmaken ----
+  // sim.extraFront/extraRear = aangekoppelde wagens aan kop/staart; de cabine blijft in het eigen (oorspronkelijke) stuurrijtuig.
+  const net = game.net, origCars = spec.formation.length; sim.extraFront = 0; sim.extraRear = 0; sim.cabEnd = 'front'; game.cabFlip = false;
+  function cabIndex(v) { const n = v ? v.cars.length : spec.formation.length; return sim.cabEnd === 'rear' ? Math.min(n - 1, sim.extraFront + origCars - 1) : Math.min(n - 1, sim.extraFront); }
+  game.cabIndex = cabIndex;
+  const carL = c => game.catalog.carLengths?.[c] || 20;
+  function rebuild(formation, dMassT, dLen, frontShift) {
+    sim.len += dLen; sim.sFront += sim.dir * frontShift;
+    spec = { ...spec, formation, lengthM: sim.len, phys: { ...spec.phys, massT: spec.phys.massT + dMassT } };
+    sim.spec = spec; sim.phys.spec = spec; sim.phys.mass += dMassT * 1000;
+    consist = buildConsist(spec, sim.load ?? 0.5); chain = new CouplerChain(consist, spec.phys.brakeSystem || 'P'); game.consist = consist; game.chain = chain;
+    const v = game.views.get(sim.id); if (v) { if (cab && cab.group.parent) cab.group.parent.remove(cab.group); v.dispose(); game.views.delete(sim.id); }
+    if (game.scene) game.updateViews(true);
+  }
+  const netAct = {
+    // volgende wissel vóór de trein (of de wissel van het zijspoor waarin hij staat) omleggen
+    switchNext: () => { if (!net) return; const mv = (Math.sign(sim.phys.v) || D.reverser || 1) * (sim.cabEnd === 'rear' ? -1 : 1); const sw = net.nextSwitch(sim, 800, mv); if (!sw) return say('msg.noSwitch', null, 'bad');
+      const why = net.throwSwitch(sw, game.traffic.trains, sim.id); if (why) return say('msg.switchLocked', { id: sw.id, r: why }, 'bad'); audio.click(0.3, 0.6); say('msg.switchThrown', { id: sw.id, to: t(sw.target ? 'net.diverging' : 'net.straight'), sp: sw.siding.name }); report.ev('switch', `${sw.id} → ${sw.target ? 'afbuigend' : 'rechtdoor'}`); },
+    couple: () => { if (!net) return; const hit = net.couplable(sim, sim.phys.v); if (!hit) return say('msg.noCouple', null, 'bad');
+      const r = net.couple(sim, spec.formation, hit); if (hit.end === 'front') sim.extraFront += r.n; else sim.extraRear += r.n;
+      rebuild(r.formation, r.massT, r.addLen, r.frontShift); audio.click(0.5, 0.4); say('msg.coupled', { n: r.n, t: Math.round(sim.phys.mass / 1000) }); report.ev('couple', `${r.n} wagens gekoppeld`); },
+    uncouple: () => { if (!net) return; if (Math.abs(sim.phys.v) > 0.05) return say('msg.doorsMoving', null, 'bad'); if (!sim.siding) return say('msg.uncoupleSiding', null, 'bad');
+      const end = sim.extraRear > 0 ? 'rear' : sim.extraFront > 0 ? 'front' : null; if (!end) return say('msg.noUncouple', null, 'bad');
+      const n = end === 'rear' ? sim.extraRear : sim.extraFront; const r = net.uncouple(sim, spec.formation, n, carL, end); if (!r) return;
+      if (end === 'rear') sim.extraRear = 0; else sim.extraFront = 0;
+      rebuild(r.formation, -r.cut.massT, -r.removeLen, -r.frontShift); say('msg.uncoupled', { n }); report.ev('uncouple', `${n} wagens afgekoppeld`); },
+    // kopmaken: de machinist wisselt van cabine (stilstand, rijrichtingschakelaar op 0). De trein blijft op hetzelfde spoor;
+    // vanuit de andere cabine rijdt hij terug als rangeerbeweging (max. 40 km/h).
+    cabChange: () => { if (Math.abs(sim.phys.v) > 0.05) return say('msg.reverserMoving', null, 'bad'); if (D.reverser !== 0) return say('msg.reverserZero', null, 'bad');
+      const v = game.views.get(sim.id); const idx = sim.cabEnd === 'front' ? Math.min((v?.cars.length || 1) - 1, sim.extraFront + origCars - 1) : sim.extraFront; const car = v?.cars[idx];
+      if (!car || !(car.T.cab || origCars === 1)) return say('msg.noCab', null, 'bad');
+      sim.cabEnd = sim.cabEnd === 'front' ? 'rear' : 'front'; sim.shunting = sim.cabEnd === 'rear' || !!sim.siding; game.cabFlip = sim.cabEnd === 'rear' && !car.flip; // achterste stuurrijtuig dat (nog) vooruit kijkt → cabine 180° draaien
+      if (cab && cab.group.parent) cab.group.parent.remove(cab.group); ensureCab(); say('msg.cabChanged', { e: t(sim.cabEnd === 'rear' ? 'net.rearCab' : 'net.frontCab') }); report.ev('cab', 'Kopmaken'); }
+  };
   // ---- acties ----
   const act = {
     master: (dv) => { D.master = clamp(D.master + dv, -1, 1); }, traction: (dv) => { D.traction = clamp(D.traction + dv, 0, 1); }, brake: (dv) => { D.brake = clamp(D.brake + dv, 0, 1); }, edbrake: (dv) => { D.ed = clamp(D.ed + dv, 0, 1); },
     reverser: () => { if (Math.abs(sim.phys.v) > 0.2) return say('msg.reverserMoving', null, 'bad'); D.reverser = D.reverser === 1 ? 0 : D.reverser === 0 ? -1 : 1; say('msg.reverser', { v: D.reverser > 0 ? 'V' : D.reverser < 0 ? 'R' : '0' }); },
-    mainSwitch: () => { if (spec.traction === 'electric' && !D.panto && !D.mainSwitch) return say('msg.pantoFirst', null, 'bad'); D.mainSwitch = !D.mainSwitch; audio.click(0.2, 1); if (D.mainSwitch && spec.traction === 'electric') audio.mainSwitchOn(); say(D.mainSwitch ? 'msg.mainOn' : 'msg.mainOff'); },
-    panto: () => { if (spec.traction !== 'electric') return; D.panto = !D.panto; if (!D.panto) D.mainSwitch = false; sim.pantoUp = D.panto; audio.pantoUp(); say(D.panto ? 'msg.pantoUp' : 'msg.pantoDown'); },
+    mainSwitch: () => { if (!D.mainSwitch) { const w = startup.canMain(D); if (w) return say(w, null, 'bad'); } if (spec.traction === 'electric' && !D.panto && !D.mainSwitch) return say('msg.pantoFirst', null, 'bad'); D.mainSwitch = !D.mainSwitch; audio.click(0.2, 1); if (D.mainSwitch && spec.traction === 'electric') audio.mainSwitchOn(); say(D.mainSwitch ? 'msg.mainOn' : 'msg.mainOff'); },
+    panto: () => { if (spec.traction !== 'electric') return; if (!D.panto) { const w = startup.canPanto(); if (w) return say(w, null, 'bad'); } D.panto = !D.panto; if (!D.panto) D.mainSwitch = false; sim.pantoUp = D.panto; audio.pantoUp(); say(D.panto ? 'msg.pantoUp' : 'msg.pantoDown'); },
     lights: () => { D.lights = (D.lights + 1) % 3; }, wipers: () => { D.wipers = (D.wipers + 1) % 3; },
     horn: () => audio.horn({ ...spec, hornHz: spec.horn || [370, 466] }),
     sifa: () => { sifa.ack(); }, pzbWachsam: () => { if (nat) { if (nat.ack()) audio.click(0.1); return; } if (pzb.wachsam()) audio.click(0.1); }, pzbFrei: () => { if (nat) { if (nat.release(sim.phys.v)) { say('msg.pzbFrei'); emergencyLatch = false; sim.phys.ctl.emergency = false; } return; } const r = pzb.frei(sim.phys.v); if (r) say('msg.pzbFrei'); if (r === 'reset') { emergencyLatch = false; sim.phys.ctl.emergency = false; } }, pzbBefehl: () => { pzb.befehlHeld = true; setTimeout(() => pzb.befehlHeld = false, 3000); },
@@ -61,6 +99,15 @@ export function installDriver(game) {
     regulator: (dv) => { D.traction = clamp(D.traction + dv, 0, 1); }, cutoff: (dv) => { D.cutoff = clamp(D.cutoff + dv, -1, 1); },
     sanding: () => { D.sanding = !D.sanding; }
   };
+  // sandbox/tests: beveiliging en noodrem terugzetten na een verplaatsing (teleport) van de trein
+  game.clearTrip = () => { emergencyLatch = false; pzb.reset(); nat?.reset?.(); sim.phys.ctl.emergency = false; };
+  Object.assign(act, netAct, {
+    battery: () => { const k = startup.toggleBattery(D); say(k, null, /Off|First/.test(k) ? 'info' : 'info'); audio.click(0.3, 0.8); },
+    cabActivate: () => { say(startup.toggleControl()); audio.click(0.3, 1.2); },
+    auxCompressor: () => say(startup.toggleAux()),
+    brakeTest: () => { const k = startup.startBrakeTest(sim.phys.v); say(k, null, k === 'msg.csBtStart' ? 'info' : 'bad'); },
+    compressor: () => say(startup.toggleCompressor()),
+  });
   game.driverAction = (id, dv) => { sifa.activity(); if (act[id]) act[id](dv); };
   // ---- deuren en haltes ----
   function curStop() { return sim.nextStop; }
@@ -73,15 +120,24 @@ export function installDriver(game) {
     if (s !== need) { report.ev('wrongSide', t('rep.wrongSide')); return say('msg.wrongSide', null, 'bad'); }
     if (sim.state !== 'dwell') { game.traffic.arrive(sim, w.stop); const delay = w.stop.arr != null ? game.time - w.stop.arr : 0; report.stop(w.stop.name, delay, w.err); say(delay <= 60 ? 'msg.onTime' : 'msg.late', { name: w.stop.name, d: Math.round(delay / 60), err: w.err.toFixed(1) }, delay <= 60 ? 'good' : 'info'); }
     sim.doorTarget = 1; audio.doorBeep(1); boardingDone = game.time + 18 + Math.random() * 18;
+    if (sim.evacuateAt && sim.evacuateAt === w.stop.station) { sim.evacuateAt = null; boardingDone = game.time + 90; game.traffic.emit('doorsOpen', { ...sim, id: sim.id, state: 'dwell', passengers: 400 }); report.ev('evacuation', t('msg.evacDone', { name: w.stop.name })); say('msg.evacDone', { name: w.stop.name }); }
   }
   function doorsClose() {
     if (sim.doorTarget === 0) return; if (game.time < boardingDone) return say('msg.boarding', null, 'bad');
+    if (sim.doorFaultUntil) { if (sim.doorFaultUntil === Infinity) { sim.doorFaultUntil = game.time + (sim.doorFaultT || 60); report.ev('doorFault', t('msg.doorFault', { s: Math.ceil(sim.doorFaultT || 60) })); }
+      if (game.time < sim.doorFaultUntil) return say('msg.doorFault', { s: Math.ceil(sim.doorFaultUntil - game.time) }, 'bad'); sim.doorFaultUntil = 0; say('msg.doorFixed'); }
     sim.doorTarget = 0; audio.doorBeep(4);
   }
   game.on && 0;
   const offTraffic = (type, d) => {
     if (type === 'magnet' && d.train === sim && nat) { const sgR = d.m.signal || (d.m.exitGroup ? (sim.assign[d.m.station.id] || game.infra.mainTrack(d.m.station, sim.dir)).exitSignal : null); nat.magnet(d.m.hz, d.active, sim.phys, pzb.befehlHeld, sgR); if (nat.emergency && !emergencyLatch) { emergencyLatch = true; report.ev('pzb', nat.reason); say('msg.atpTrip', { r: nat.reason }, 'bad'); } return; }
     if (type === 'magnet' && d.train === sim) { pzb.magnet(d.m.hz, d.active, sim.phys); if (d.active && d.m.hz === 1000 && diff !== 'beginner') audio.pzbBuzz(); if (pzb.emergency && !emergencyLatch) { emergencyLatch = true; report.ev('pzb', pzb.reason); say('msg.pzbTrip', { r: pzb.reason }, 'bad'); } }
+    if (type === 'net' && d.train === sim) {
+      if (d.type === 'enter') { sim.shunting = true; say('msg.enterSiding', { sp: d.sp.name }); report.ev('siding', d.sp.name); }
+      else if (d.type === 'exit') { sim.shunting = sim.cabEnd === 'rear'; say('msg.exitSiding'); }
+      else if (d.type === 'trailedThrough') { if (!emergencyLatch) { emergencyLatch = true; report.ev('trailed', t('msg.trailed', { id: d.sw.id })); say('msg.trailed', { id: d.sw.id }, 'bad'); } }
+      else if ((d.type === 'buffer' || d.type === 'cut') && d.v > 0.3 && game.time - (game._bumpT || -99) > 3) { game._bumpT = game.time; const kmh = d.v * 3.6; audio.click(Math.min(1, 0.4 + kmh / 15), 0.25); if (kmh > 7) { report.ev('bump', t('msg.hardBump', { v: kmh.toFixed(0) })); say('msg.hardBump', { v: kmh.toFixed(0) }, 'bad'); } else say(d.type === 'cut' ? 'msg.touchCut' : 'msg.buffer'); }
+      return; }
     if (type === 'spad' && d.train === sim) { report.ev('spad', t('rep.spad', { n: d.sg.id })); say('msg.spad', null, 'bad'); }
   };
   game.traffic.on(offTraffic);
@@ -94,8 +150,9 @@ export function installDriver(game) {
       if (loco || spec.traction === 'steam') { power = D.traction; brake = Math.max(D.brake, D.ed * 0.7); ph.ctl.edEnabled = D.ed > 0.02 || D.brake > 0.02; }
       else { power = Math.max(0, D.master); brake = Math.max(D.brake, -Math.min(0, D.master)); ph.ctl.edEnabled = true; }
       if (D.afb && !emergencyLatch) { const c = aiControl(game.ctx, sim, { vCap: D.afbSet, range: 3000 }); const hold = D.master < -0.01 || D.brake > 0.05; if (!hold) { const cap = loco ? (D.traction > 0.01 ? D.traction : 1) : (D.master > 0.01 ? D.master : 1); power = Math.min(c.power, cap); brake = Math.max(brake, c.brake); } }
+      { const k = startup.step(h, D); if (k) say(k, null, 'good'); if (!startup.tractionAllowed(D)) power = 0; brake = Math.max(brake, startup.airBrake()); if (!startup.powered) { D.mainSwitch = false; if (spec.traction === 'electric' && D.panto && startup.pantoRes < 3) { D.panto = false; sim.pantoUp = false; } } }
       if (sim.doors > 0.01 || sim.doorTarget > 0) power = 0; // 7.0: tractievergrendeling zolang deuren open zijn (zoals in echte treinen)
-      ph.ctl.power = power; ph.ctl.brake = brake; ph.ctl.reverser = D.reverser; ph.ctl.mainSwitch = D.mainSwitch; ph.ctl.panto = D.panto; ph.ctl.sanding = D.sanding;
+      ph.ctl.power = power; ph.ctl.brake = brake; ph.ctl.reverser = sim.cabEnd === 'rear' ? -D.reverser : D.reverser; ph.ctl.mainSwitch = D.mainSwitch; ph.ctl.panto = D.panto; ph.ctl.sanding = D.sanding;
       if (sim.boiler) { sim.boiler.regulator = D.traction; sim.boiler.cutoff = D.cutoff * (D.reverser || 1); ph.ctl.mainSwitch = true; }
     }
     // beveiliging
@@ -223,7 +280,7 @@ export function installDriver(game) {
     const sig = game.infra.mainSignalsAhead(sim.sFront, sim.dir, sim.assign, 4000)[0];
     let nextLim = null; for (const g of tg) if (g.kind === 'limit' || g.kind === 'tsr' || g.kind === 'switch') { if (g.v < (game.limitNow || 999) - 1 && (!nextLim || g.dist < nextLim.dist)) nextLim = g; }
     const stop = sim.nextStop; const w = stopWindow();
-    return { v: vk, limit: game.limitNow || 0, nextLim, sig: sig ? { aspect: sig.sg.aspect, dist: sig.dist, speed: sig.sg.speed, kind: sig.sg.kind } : null, stop: stop ? { name: stop.name, arr: stop.arr, dep: stop.dep, dist: w ? -w.err : 0, track: (sim.assign[stop.station] || {}).no || stop.track } : null, delay: sim.delay, D, pzb: pzb.lamps(), nat: nat ? nat.lamps() : null, atp: atpSys, pzbWait: nat ? nat.waitAck : pzb.waitAck, lzb: { active: lzb.active, vPerm: lzb.vPerm, target: lzb.target }, sifa: sifa.state, phys: { hl: ph.hl, c: ph.c, trac: ph.F.trac, ed: ph.F.ed, pn: ph.F.pn, slip: ph.slip, asr: ph.asr, wsp: ph.wsp, kwh: ph.energyIn - ph.energyRegen, grade: game.route.grade(sim.sFront) * sim.dir, adh: game.ctx.adhState || 'dry', adhF: ph.adhFactor, sand: ph.sander.pct, sanding: ph.sander.active, cplT: chain.maxT / 1000, cplC: chain.maxC / 1000, kw: ph.meter.kw, draw: ph.meter.drawKWh, regen: ph.meter.regenKWh, fuel: ph.meter.fuelL, stopDist: ph.stopDistance(0, game.route.grade(sim.sFront) * sim.dir), emDist: ph.stopDistance(0, game.route.grade(sim.sFront) * sim.dir, true) }, consist: { massT: consist.mass / 1000, payloadT: consist.payloadT, lengthM: spec.lengthM, cars: consist.cars.length, powered: consist.poweredIdx.length, couplers: chain.forcesKN() }, doors: sim.doors, state: sim.state, emergency: ph.ctl.emergency, boiler: sim.boiler, adhesion: game.ctx.adhesion, autopilot: sim.autopilot, report, trip: tripData(tg), systems: { atp: atpSys, nat: nat ? nat.sys : null, lzb: !!lzb.active, vig: game.vigName || 'SIFA' }, time: game.time, electric: spec.traction === 'electric', ctlPct: game.ctlPct || null };
+    return { v: vk, limit: game.limitNow || 0, nextLim, sig: sig ? { aspect: sig.sg.aspect, dist: sig.dist, speed: sig.sg.speed, kind: sig.sg.kind } : null, stop: stop ? { name: stop.name, arr: stop.arr, dep: stop.dep, dist: w ? -w.err : 0, track: (sim.assign[stop.station] || {}).no || stop.track } : null, delay: sim.delay, D, pzb: pzb.lamps(), nat: nat ? nat.lamps() : null, atp: atpSys, pzbWait: nat ? nat.waitAck : pzb.waitAck, lzb: { active: lzb.active, vPerm: lzb.vPerm, target: lzb.target }, sifa: sifa.state, phys: { hl: ph.hl, c: ph.c, trac: ph.F.trac, ed: ph.F.ed, pn: ph.F.pn, slip: ph.slip, asr: ph.asr, wsp: ph.wsp, kwh: ph.energyIn - ph.energyRegen, grade: game.route.grade(sim.sFront) * sim.dir, adh: game.ctx.adhState || 'dry', adhF: ph.adhFactor, sand: ph.sander.pct, sanding: ph.sander.active, cplT: chain.maxT / 1000, cplC: chain.maxC / 1000, kw: ph.meter.kw, draw: ph.meter.drawKWh, regen: ph.meter.regenKWh, fuel: ph.meter.fuelL, stopDist: ph.stopDistance(0, game.route.grade(sim.sFront) * sim.dir), emDist: ph.stopDistance(0, game.route.grade(sim.sFront) * sim.dir, true) }, consist: { massT: consist.mass / 1000, payloadT: consist.payloadT, lengthM: spec.lengthM, cars: consist.cars.length, powered: consist.poweredIdx.length, couplers: chain.forcesKN() }, doors: sim.doors, state: sim.state, emergency: ph.ctl.emergency, boiler: sim.boiler, adhesion: game.ctx.adhesion, autopilot: sim.autopilot, report, trip: tripData(tg), systems: { atp: atpSys, nat: nat ? nat.sys : null, lzb: !!lzb.active, vig: game.vigName || 'SIFA' }, time: game.time, electric: spec.traction === 'electric', ctlPct: game.ctlPct || null, level, startup: { steps: startup.steps(D), mr: startup.mr, bp: startup.bp, pantoRes: startup.pantoRes, comp: startup.comp, aux: startup.aux, brakeTest: startup.brakeTest, powered: startup.powered, ready: startup.ready(D), manual: startup.manual }, shunting: !!sim.shunting, siding: sim.siding ? sim.siding.name : null, cabEnd: sim.cabEnd, dmi: nat?.lamps?.().dmi || null };
   }
   // opgeslagen toestand herstellen
   if (game.cfg.restore?.playerTrain) { const p = game.cfg.restore.playerTrain; sim.sFront = p.s; sim.phys.restore(p.phys); if (p.boiler) sim.boiler?.restore(p.boiler); sim.stopIdx = p.stopIdx; sim.served = new Set(p.served); sim.state = p.state; sim.doors = p.doors; sim.doorTarget = p.doors > 0 ? 1 : 0; for (const [k, id] of Object.entries(p.assign || {})) { const st = game.infra.stationById[k]; const tr = st && st.tracks.find(x => x.id === id); if (tr) sim.assign[k] = tr; } D.reverser = 1; D.panto = true; D.mainSwitch = true; }

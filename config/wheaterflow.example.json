@@ -1,0 +1,12 @@
+{
+  "_uitleg": "Voorbeeld voor RW_WHEATERFLOW_CONFIG. Paden en veldnamen zijn PLAATSHOUDERS: vervang ze door die uit de Wheaterflow-API-documentatie. Zet de sleutel in RW_WHEATERFLOW_TOKEN.",
+  "name": "Wheaterflow",
+  "baseUrl": "https://wheaterflow.example.invalid/api",
+  "priority": "primary",
+  "ttlMs": 300000,
+  "auth": { "type": "header", "header": "X-Api-Key", "env": "RW_WHEATERFLOW_TOKEN" },
+  "endpoints": {
+    "weather": { "path": "/weather?lat={lat}&lon={lon}", "items": null,
+      "map": { "temp": "temp", "wind": "wind", "gusts": "gusts", "windDir": "windDir", "precipRate": "precipRate", "cloud": "cloud", "visibility": "visibility", "snowDepth": "snowDepth", "code": "code", "type": "type" } }
+  }
+}

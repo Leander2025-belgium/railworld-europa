@@ -1,0 +1,15 @@
+{
+  "_uitleg": "Voorbeeld voor RW_OVFLOW_CONFIG. Paden en veldnamen zijn PLAATSHOUDERS: vervang ze door die uit de OVFlow-API-documentatie. Zet de sleutel in RW_OVFLOW_TOKEN, niet in dit bestand.",
+  "name": "OVFlow",
+  "baseUrl": "https://ovflow.example.invalid/api",
+  "countries": ["BE", "NL"],
+  "priority": "fallback",
+  "ttlMs": 30000,
+  "auth": { "type": "bearer", "env": "RW_OVFLOW_TOKEN" },
+  "endpoints": {
+    "board": { "path": "/board?uic={uic}&lat={lat}&lon={lon}&cc={cc}", "items": "departures", "time": "iso",
+      "map": { "time": "time", "delay": "delay", "dest": "destination", "platform": "platform", "train": "train", "canceled": "cancelled", "platformChanged": "platformChanged" } },
+    "vehicles": { "path": "/vehicles?bbox={w},{s},{e},{n}", "items": "vehicles",
+      "map": { "id": "id", "lat": "lat", "lon": "lon", "kind": "positionType", "delay": "delay", "speed": "speed", "bearing": "bearing", "line": "line", "dest": "destination" } }
+  }
+}

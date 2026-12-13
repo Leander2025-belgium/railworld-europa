@@ -71,7 +71,7 @@ export async function scenarioEditor(ui, base) {
     <label>${t('setup.time')}<input id="eTime" type="time" value="${fmtTime(s.time).slice(0, 5)}"></label>
     <label>${t('setup.season')}<select id="eSeason">${opt(SEASONS.map(x => [x, t('season.' + x)]), s.season)}</select></label>
     <label>${t('setup.weather')}<select id="eWeather">${opt(WEATHERS.map(x => [x, t('weather.' + x)]), s.weather)}</select></label>
-    <label>${t('setup.difficulty')}<select id="eDiff">${opt(['beginner', 'advanced', 'expert'].map(x => [x, t('diff.' + x)]), s.difficulty)}</select></label>
+    <label>${t('setup.difficulty')}<select id="eDiff">${opt(['beginner', 'advanced', 'realistic', 'expert'].map(x => [x, t('diff.' + x)]), s.difficulty)}</select></label>
     <label class="chk"><input id="eDyn" type="checkbox" ${s.dynamicWeather ? 'checked' : ''}> ${t('setup.dynamic')}</label><label class="chk"><input id="eTraffic" type="checkbox" ${s.traffic ? 'checked' : ''}> ${t('setup.traffic')}</label><label class="chk"><input id="eEvents" type="checkbox" ${s.events ? 'checked' : ''}> ${t('setup.events')}</label>
     </div><div><h3>🎯 ${t('p3.goals')}</h3><p class="muted small">${t('p3.goalHint')}</p>${Object.keys(GOALS).map(k => `<label>${t('goal.' + k, { v: '…' })}<input type="number" min="0" max="100" data-goal="${k}" value="${s.goals?.[k] ?? ''}"></label>`).join('')}</div></div>
     <div class="row"><button class="primary" id="eSave">💾 ${t('p3.save')}</button><button id="ePlay">▶ ${t('p3.saveplay')}</button><button id="eExp">⤓ JSON</button><button id="eList">🏁 ${t('menu.challenges')}</button></div>`;

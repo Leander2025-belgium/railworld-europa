@@ -230,3 +230,12 @@ table.bench th:first-child, table.bench td:first-child { text-align: left; }
 .livebar .k{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:3px;vertical-align:-1px}
 .livebar .k.gps{background:#30d158}.livebar .k.est{background:#ffd54a}.livebar .k.sched{background:transparent;border:2px solid #64a0ff;width:8px;height:8px}.livebar .k.sim{background:#ff4060;border-radius:2px}
 #mapInfo{font-size:12px;min-height:1.3em}
+
+/* 9.2: opstartlijst, ETCS-DMI, simulatiewaarden */
+#dhud .dh-cs{margin-top:6px;padding:6px 8px;border:1px solid rgba(255,190,60,.45);border-radius:8px;background:rgba(40,28,0,.35);font-size:12px;line-height:1.45}
+#dhud .dh-cs div{opacity:.75}#dhud .dh-cs div.ok{opacity:1;color:#7fe08a}
+#dhud .dh-dmi{margin-top:6px;padding:6px 8px;border-radius:8px;background:#0b1a33;border:1px solid #3d5f99;font-size:12px}
+#dhud .dh-dmih{display:flex;gap:8px;align-items:center;margin-bottom:4px}#dhud .dh-dmih .st-csm{color:#ccc}#dhud .dh-dmih .st-tsm{color:#ffd24a}#dhud .dh-dmih .st-rsm{color:#ff9a3d}
+#dhud .dh-x{font-size:12px;margin:4px 0}#dhud .dh-x>div{margin:2px 0}#dhud .dh-x span{opacity:.72}
+#dhud.dh-cab .dh-right .dh-x{display:none}
+@media (max-width:700px){#dhud .dh-x{font-size:11px}#dhud .dh-cs,#dhud .dh-dmi{font-size:11px}}

@@ -33,6 +33,7 @@ export class TrainPhysics {
     if (sp.traction === 'diesel') powerAvail = c.mainSwitch;
     const wantDir = c.reverser;
     let demand = (powerAvail && wantDir !== 0 && !c.emergency && c.brake < 0.02) ? c.power : 0;
+    if (this.powerCap != null) demand = Math.min(demand, this.powerCap); // 9.2: defecte tractie-eenheid (gebeurtenis)
     if (env.tractionOverride != null) demand = env.tractionOverride; // stoom
     const tracTau = p.tracTau ?? 0.8;
     this.trac += (demand - this.trac) * clamp(dt / tracTau, 0, 1);
