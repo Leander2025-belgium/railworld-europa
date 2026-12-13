@@ -31,18 +31,18 @@ Elk systeem heeft een niveau:
 - **uitgebreid**: de belangrijkste functies werken zoals in het echte systeem;
 - **vereenvoudigd**: alleen het principe.
 
-Het niveau staat ook in de code (`SYSTEM_INFO`).
+Het niveau staat ook in de code (`SYSTEM_INFO`). "Uitgebreid" betekent niet gecertificeerd: tijden, vertragingen en afstanden zijn gedocumenteerde, plausibele benaderingen, geen officiële parameters. Tests: `tests/atp92ext.test.mjs`.
 
 | Land | Systeem | Niveau | Wat werkt |
 |---|---|---|---|
 | DE/AT | PZB 90 | uitgebreid | 1000/500/2000 Hz, Wachsam, Frei, Befehl, bewaakte snelheden, restriktiv |
 | DE | LZB | vereenvoudigd | remcurve naar doelen tot 9 km |
-| BE | TBL1+ | vereenvoudigd | bevestigen bij beperkend voorsein, 40 km/h-bewaking vóór rood, stop bij rood |
+| BE | TBL1+ | uitgebreid | bevestigen binnen 3 s bij beperkend voorsein, geheugenlamp (geel) tot het hoofdsein, waarschuwing > 40 km/h binnen 320 m van rood, 40 km/h-controle bij het baken vóór rood, noodrem bij rood (toelating ≤ 40 km/h toegestaan), herbewapenen pas bij stilstand |
 | BE/NL/CH/EU | ETCS L2 (HSL) | uitgebreid | Movement Authority tot het volgende rode sein, P/W/SBI/EBI-curves (8/6/4/2 s), releasesnelheid 40 km/h, DMI (CSM/TSM/RSM), bedrijfs- en noodremming |
-| NL | ATB-EG | vereenvoudigd | snelheidscodes, bel, remmen binnen 2 s |
+| NL | ATB-EG | uitgebreid | codes 40/60/80/130/140; gong bij hogere code, bel bij lagere; remcriterium binnen 2 s (vertraging ≥ 0,35 m/s² of remkraan ≥ 30 %); anders remingreep met de bedrijfsrem tot onder de code, op te heffen met bevestigen; ATB-Vv: remcurve vóór rood (0,5 m/s²), noodrem bij overschrijding; zonder Vv grijpt ATB-EG ≤ 40 km/h bij rood niet in, zoals het echte systeem |
 | FR, BE-HSL | TVM 430 | uitgebreid | bloksnelheden 300/270/230/170/80/000, aankondiging, bewaking |
-| FR | KVB | vereenvoudigd | remcurve naar doelen |
-| CH | ZUB/Signum | vereenvoudigd | stop bij Halt |
+| FR | KVB | uitgebreid | remcurven (0,6 m/s²) naar snelheidsdalingen en gesloten seinen; vrijgavesnelheid 30 km/h, laatste 150 m 10 km/h; VISU 000/00/b/FU; survitesse +5 km/h alarm, +10 km/h noodrem (FU); herbewapenen bij stilstand |
+| CH | ZUB/Signum | uitgebreid | Signum-Warnung met bevestiging binnen 4 s; ZUB-remcurve (0,55 m/s²) naar Halt met vrijgavesnelheid 40 km/h en 25 km/h in de laatste 120 m; +5 waarschuwing, +10 noodrem; Signum-Haltstopp |
 | GB | AWS/TPWS | uitgebreid | bel en hoorn met bevestiging binnen 2,7 s; TPWS OSS en TSS |
 | IT | SCMT | vereenvoudigd | remcurve na beperkende balise |
 | SE | ATC-2 | vereenvoudigd | remcurve |
@@ -87,8 +87,20 @@ Het niveau staat ook in de code (`SYSTEM_INFO`).
 
 **Vereenvoudigd.**
 
-- Het routemodel is één dubbelspoor met stationssporen. Een trein blijft op zijn kant van de lijn; er zijn geen overloopwissels naar het andere hoofdspoor.
-- Omleidingen via andere lijnen bestaan daarom niet.
+- Het routemodel is één dubbelspoor met stationssporen. Omleidingen via andere lijnen bestaan niet.
+
+**Overloopwissels en tegenspoor (9.2, vervolg).**
+
+- Herkomst: `tools/routegen/crossovers.mjs` zoekt in de spoorweggraaf (`data/world/network/<land>.json`) naar korte verbindingen (25–180 m) tussen twee doorgaande sporen, met 3,3–5,8 m dwarsafstand, buiten stationszones, tunnels, bruggen en overwegen. Resultaat: **4.873 overloopwissels op 173 routes** (Oostende–Brussel: 19). Waar de graaf er geen heeft, is er geen; **er worden geen verbindingen verzonnen**.
+- Bediening: toets **7** bedient de eerstvolgende wissel, ook een overloopwissel. Omleggen naar afbuigend legt meteen een **traject op tegenspoor** vast tot de eerstvolgende overloopwissel terug (≤ 20 km). Dat wordt geweigerd als er een halte van de trein op dat traject ligt, als er een tegentrein binnen 3 km zit, of als de wissel bezet of door een naderende trein vergrendeld is.
+- Tegentreinen op het vastgelegde traject worden vóór de grens vastgehouden (100 m). AI-treinen stoppen 60 m vóór een afbuigend liggende overloopwissel (flankbescherming).
+- Op tegenspoor: max. **40 km/h** (rijden op bevel), de seinen van het eigen spoor gelden niet; de HUD toont `⇄ Tegenspoor · max. 40 · terug X…`. Na het terugkeren wordt het traject vrijgegeven.
+- **Vereenvoudigd:** er zijn geen banalisatieseinen of tegenspoorseinen (rijden op bevel); het eigen spoor blijft bezet gemeld zolang de speler daar ook staat; de vrije baan op tegenspoor wordt per traject vastgelegd, niet per blok.
+
+**Kopmaken te voet (9.2, vervolg).**
+
+- Toets **Y** (rijrichting op 0, stilstand, rem ≥ 30 %): de machinist neemt de sleutel mee en loopt in eerste persoon door de trein (W/S/A/D) via de doorgangen tussen de rijtuigen, zonder teleport. Aan het einde neemt **E** de andere stuurpost in; **Y** breekt af.
+- Alleen door rijtuigen met een interieur. Een locomotief zonder interieur aan het einde wordt overgeslagen: de machinist neemt die cabine in vanaf het laatste rijtuig. Er wordt niet buiten langs de trein gelopen.
 
 ## 4. Cabine en koude start
 

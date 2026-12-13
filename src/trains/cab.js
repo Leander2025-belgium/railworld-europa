@@ -310,8 +310,8 @@ export class Cab {
     const N = info.nat, sys = info.atp || 'PZB', blink = Math.floor((info.t || 0) * 2) % 2 === 0; let items;
     const common = [[info.sifa.name || 'SIFA', info.sifa.state !== 'ok', '#ffffff'], ['HS', !D.mainSwitch, '#ffffff'], [this.spec.country === 'BE' || this.spec.country === 'NL' ? 'Deur' : 'Tür', info.doors > 0, '#ffd000']];
     if (!N) { const L = info.pzb.lamps; const lz = info.lzb || {}; items = [['85', L.l85, '#3a7bff'], ['70', L.l70, '#3a7bff'], ['55', L.l55, '#3a7bff'], ['1000', L.h1000, '#ffd000'], ['500', L.h500, '#ff3030'], ['Befehl', L.befehl, '#ffffff'], ['Ü', lz.active, '#3a7bff'], ['G', lz.service, '#ffd000'], ['Ende', lz.end, '#ffd000'], ...common, ['PZB', L.emergency, '#ff3030']]; }
-    else if (sys === 'TBL1+') items = [['TBL1+', true, '#e8e8e8'], ['Bevestig', N.ack, '#ffd000'], ['Waarsch.', N.warn, '#ffd000'], ['Rem', N.service || N.emergency, '#ff3030'], ...common, ['Noodrem', N.emergency, '#ff3030']];
-    else if (sys === 'ATB-EG') { const codes = [40, 60, 80, 130, 140]; items = [...codes.map(k => [String(k), N.code === k, '#ffffff']), ['Bel', N.warn && blink, '#ffd000'], ...common, ['Rem', N.emergency, '#ff3030']]; }
+    else if (sys === 'TBL1+') items = [['TBL1+', true, '#e8e8e8'], ['Bevestig', N.ack, '#ffd000'], ['Geel', !!N.mem, '#ffd000'], ['Waarsch.', N.warn, '#ffd000'], ['Rem', N.service || N.emergency, '#ff3030'], ...common, ['Noodrem', N.emergency, '#ff3030']];
+    else if (sys === 'ATB-EG') { const codes = [40, 60, 80, 130, 140]; items = [...codes.map(k => [String(k), N.code === k, '#ffffff']), ['Bel', N.warn && blink, '#ffd000'], ...common, ['Rem', N.emergency || !!N.latch, '#ff3030']]; }
     else items = [[sys, true, '#e8e8e8'], ['Ind.', N.warn, '#ffd000'], ['SB', N.service, '#ffd000'], ['EB', N.emergency, '#ff3030'], ['Ack', N.ack, '#ffd000'], ...common];
     const w = W / items.length; items.forEach(([t, on, col], i) => { const x = i * w + w / 2; c.fillStyle = on ? col : '#2a2d33'; c.beginPath(); c.roundRect(x - w * 0.44, H * 0.12, w * 0.88, H * 0.76, 10); c.fill(); c.fillStyle = on ? '#111' : '#8a8d93'; c.font = `bold ${Math.min(H * 0.36, w * 0.2)}px Arial`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(t, x, H * 0.5); });
     s.t.needsUpdate = true;
@@ -349,12 +349,12 @@ export class Cab {
   drawKVB(v, info) {
     const s = this.kvb, c = s.ctx, W = s.cv.width, H = s.cv.height, N = info.nat || {}; c.fillStyle = '#101010'; c.fillRect(0, 0, W, H);
     const seg = (t, x, col) => { c.fillStyle = col; c.font = `bold ${H * 0.5}px monospace`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(t, x, H / 2); };
-    seg('KVB', W * 0.14, '#9aa0a6'); seg(N.emergency ? 'FU' : N.service ? 'b' : '---', W * 0.42, N.emergency || N.service ? '#ff3030' : '#30ff60');
+    seg('KVB', W * 0.14, '#9aa0a6'); seg(N.kvb || (N.emergency ? 'FU' : N.service ? 'b' : '---'), W * 0.42, N.emergency || N.service ? '#ff3030' : '#30ff60');
     seg(String(Math.round(N.vPerm ?? info.limit ?? 0)).padStart(3, '0'), W * 0.78, '#ffb000'); s.t.needsUpdate = true;
   }
   drawTBL(info) {
     const s = this.tbl, c = s.ctx, W = s.cv.width, H = s.cv.height, N = info.nat || {}; c.fillStyle = '#20242a'; c.fillRect(0, 0, W, H);
-    const blink = Math.floor((info.t || 0) * 2) % 2 === 0, lamps = [['TBL1+', true, '#d8d8d8'], ['!', N.warn && blink, '#ffd000'], ['ACK', N.ack, '#ffd000'], ['REM', N.service || N.emergency, '#ff3030']];
+    const blink = Math.floor((info.t || 0) * 2) % 2 === 0, lamps = [['TBL1+', true, '#d8d8d8'], ['!', N.warn && blink, '#ffd000'], ['ACK', N.ack, '#ffd000'], ['GEEL', !!N.mem, '#ffb000'], ['REM', N.service || N.emergency, '#ff3030']];
     const w = W / lamps.length; lamps.forEach(([t, on, col], i) => { c.fillStyle = on ? col : '#3a3f46'; c.beginPath(); c.arc(i * w + w / 2, H * 0.42, H * 0.26, 0, 7); c.fill(); c.fillStyle = '#c8ccd0'; c.font = `${H * 0.17}px Arial`; c.textAlign = 'center'; c.fillText(t, i * w + w / 2, H * 0.9); });
     s.t.needsUpdate = true;
   }

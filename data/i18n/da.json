@@ -494,5 +494,17 @@
  "ev.sev.hard": "Svær",
  "msg.doorFault": "Dørfejl: dørene lukker ikke – {s} s tilbage",
  "msg.doorFixed": "Dørfejl udbedret",
- "msg.evacDone": "{name}: toget evakueret, alle passagerer er stået af"
+ "msg.evacDone": "{name}: toget evakueret, alle passagerer er stået af",
+ "msg.xoWrong": "Sporskift {id}: kører nu i venstre spor – på ordre, maks. 40 km/t, signalerne for eget spor gælder ikke",
+ "msg.xoBack": "Sporskift {id}: tilbage i eget spor",
+ "msg.resSet": "Venstre spor reserveret fra km {a} til km {b}; tilbage via {back}. Modkørende tog holdes tilbage.",
+ "msg.resFree": "Venstresporsstrækning frigivet",
+ "dh.wrongLine": "Venstre spor · maks. 40",
+ "dh.back": "tilbage",
+ "msg.walkBrake": "Træk bremsen før du forlader førerrummet",
+ "msg.walkNoPath": "Ingen gennemgang i toget (køretøjer uden kabine) – skift førerrum med tast 6",
+ "msg.walkStart": "Nøglen taget: gå gennem toget ({n} vogne) til det andet førerrum (W/S gå, Y tilbage)",
+ "msg.walkCancel": "Tilbage i førerrummet",
+ "msg.walkAtCab": "Andet førerrum nået – E: overtag førerrummet",
+ "msg.walkNotYet": "Gå først hen til det andet førerrum"
 }

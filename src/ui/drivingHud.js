@@ -110,6 +110,7 @@ export class DrivingHud {
     if (H.adhesion < 0.8) st.push(chip('❄ ' + tt('hud.lowAdh', 'Weinig adhesie'), 'warn'));
     if (H.boiler) st.push(chip(`♨ ${H.boiler.p.toFixed(1)} bar · ${Math.round(H.boiler.water * 100)}%`, ''));
     if (H.shunting) st.push(chip('↔ ' + tt('dh.shunting', 'Rangeren') + (H.siding ? ' · ' + esc(H.siding) : ''), 'warn'));
+    if (H.wrongLine) st.push(chip('⇄ ' + tt('dh.wrongLine', 'Tegenspoor · max. 40') + (H.xoRes ? ' · ' + tt('dh.back', 'terug') + ' ' + esc(H.xoRes.back) : ''), 'warn'));
     if (H.cabEnd === 'rear') st.push(chip('⇆ ' + tt('dh.rearCab', 'Achterste cabine'), 'warn'));
     el.status.innerHTML = st.join('');
     this.extras(H, D);

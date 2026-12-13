@@ -1,7 +1,7 @@
 // Passagiers- en conducteurmodus: lopen, in/uitstappen, rijtuigen wisselen, zitten, interacties, tickets,
 // en (conducteur) kaartcontrole, vertrekprocedure, omroepen, reizigershulp en incidenten.
 import * as THREE from 'three';
-import { buildInterior, drawInteriorScreen } from '../trains/interior.js';
+import { buildInterior, drawInteriorScreen, floorAt as interiorFloor } from '../trains/interior.js';
 import { ORIGIN } from '../world/origin.js';
 import { audio } from '../audio/audio.js';
 import { clamp, fmtTime, bus, mulberry } from '../core/util.js';
@@ -39,7 +39,7 @@ export function installPassenger(game) {
       // naar volgend rijtuig
       const ci = sp.ci; const fwdOut = pl.p.x > I.x1 - 0.1 ? 1 : pl.p.x < I.x0 + 0.1 ? -1 : 0;
       if (fwdOut && fw && Math.abs(pl.p.z) < 0.5) { c.body.updateWorldMatrix(true, false); tmp.set(pl.p.x + fwdOut * 1.8, pl.p.y + 0.5, pl.p.z).applyMatrix4(c.body.matrixWorld);
-        for (const nj of [ci - 1, ci + 1]) { const n = v.cars[nj]; if (!n || !n.I) continue; n.body.updateWorldMatrix(true, false); const loc = n.body.worldToLocal(tmp.clone()); if (loc.x > n.I.x0 - 0.3 && loc.x < n.I.x1 + 0.3 && Math.abs(loc.z) < 1) { const fy = n.I.decks[0].y; pl.enterCar(v, nj, n.I, clamp(loc.x, n.I.x0 + 0.5, n.I.x1 - 0.5), n.I.type === 'dosto' ? n.I.fy : fy, 0, pl.yaw + (n.flip !== c.flip ? Math.PI : 0)); game.cam.yaw = pl.yaw; game.updateInsideVisibility(); return; } } }
+        for (const nj of [ci - 1, ci + 1]) { const n = v.cars[nj]; if (!n || !n.I) continue; n.body.updateWorldMatrix(true, false); const loc = n.body.worldToLocal(tmp.clone()); if (loc.x > n.I.x0 - 0.3 && loc.x < n.I.x1 + 0.3 && Math.abs(loc.z) < 1) { const ex = clamp(loc.x, n.I.x0 + 0.5, n.I.x1 - 0.5), fy = interiorFloor(n.I, ex, 0, pl.p.y + 0.3) ?? (n.I.type === 'dosto' ? n.I.fy : n.I.decks[0].y); /* 9.2: niveau van de doorgang */ pl.enterCar(v, nj, n.I, ex, fy, 0, pl.yaw + (n.flip !== c.flip ? Math.PI : 0)); game.cam.yaw = pl.yaw; game.updateInsideVisibility(); return; } } }
     }
   };
   function boardAt(v, d) {

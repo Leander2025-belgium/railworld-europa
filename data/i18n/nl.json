@@ -540,5 +540,17 @@
  "ev.sev.hard": "Zwaar",
  "msg.doorFault": "Deurstoring: deuren sluiten niet – nog {s} s",
  "msg.doorFixed": "Deurstoring verholpen",
- "msg.evacDone": "{name}: trein ontruimd, alle reizigers zijn uitgestapt"
+ "msg.evacDone": "{name}: trein ontruimd, alle reizigers zijn uitgestapt",
+ "msg.xoWrong": "Overloopwissel {id}: je rijdt nu op tegenspoor – op bevel, max. 40 km/h, seinen van het eigen spoor gelden niet",
+ "msg.xoBack": "Overloopwissel {id}: terug op het eigen spoor",
+ "msg.resSet": "Tegenspoor vastgelegd van km {a} tot km {b}; terug via {back}. Tegentreinen worden vastgehouden.",
+ "msg.resFree": "Tegenspoortraject vrijgegeven",
+ "dh.wrongLine": "Tegenspoor · max. 40",
+ "dh.back": "terug",
+ "msg.walkBrake": "Eerst de rem aanzetten voor je de cabine verlaat",
+ "msg.walkNoPath": "Geen doorgang door de trein (voertuigen zonder binnenruimte) – kopmaken met toets 6",
+ "msg.walkStart": "Sleutel mee: loop door de trein ({n} rijtuigen) naar de andere stuurpost (W/S lopen, Y terug)",
+ "msg.walkCancel": "Terug in de cabine",
+ "msg.walkAtCab": "Andere stuurpost bereikt – E: cabine innemen",
+ "msg.walkNotYet": "Loop eerst tot bij de andere stuurpost"
 }

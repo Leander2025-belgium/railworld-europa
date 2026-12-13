@@ -20,10 +20,11 @@ De details staan in `CHANGELOG.md`, `docs/PHYSICS-9.2.md` en `LIMITATIONS.md`. D
   - zandstrooiers (toets **0**);
   - pneumatische, ep- en elektrodynamische rem;
   - koppelkrachten, energiemeter en cabinebeweging.
-- **Beveiliging 3.0:** het niveau per systeem staat in de code en in de documentatie. ETCS heeft een DMI met remcurven.
+- **Beveiliging 3.0:** het niveau per systeem staat in de code en in de documentatie. ETCS heeft een DMI met remcurven. TBL1+, ATB-EG (met Vv), KVB en ZUB/Signum zijn uitgebreid (geheugen, remcriterium, remingreep, remcurven, vrijgavesnelheden).
 - **Netwerk 3.0:**
   - berijdbare zijsporen met een echte aansluiting;
-  - wissel omleggen (**7**), koppelen (**8**), ontkoppelen (**9**) en kopmaken (**6**).
+  - wissel omleggen (**7**, ook echte overloopwissels naar het tegenspoor, max. 40 km/h), koppelen (**8**), ontkoppelen (**9**) en kopmaken (**6**);
+  - kopmaken te voet: door de trein lopen (**Y**, W/A/S/D) en de andere stuurpost innemen (**E**).
 - **Koude start:**
   - batterij (**1**), stuurpost (**2**), hulpcompressor (**3**), remproef (**4**) en compressor (**5**), daarna pantograaf (**P**) en hoofdschakelaar (**O**);
   - moeilijkheidsgraden: Beginner, Normaal, Realistisch en Expert.

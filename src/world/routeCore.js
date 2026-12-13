@@ -39,6 +39,17 @@ export function decodeSidings(list, R) {
     flush(true); }
   out.sort((x, y) => x.s0 - y.s0); return out;
 }
+// 9.2: echte overloopwissels tussen de twee hoofdsporen (OSM via Overture; tools/routegen/crossovers.mjs).
+// Elk element: { id, sA, sB, sideA, sideB, s0, s1 } — van het hoofdspoor sideA bij sA naar het hoofdspoor sideB bij sB.
+export function decodeCrossovers(list, R) {
+  const out = []; if (!Array.isArray(list)) return out;
+  for (const x of list) { const P = [x.a, x.b].map(([la, lo]) => { const [px, pz] = R.project(la / 1e6, lo / 1e6); const r = R.nearest(px, pz, 4); return r && r.dist < 15 ? [r.s, r.lat] : null; });
+    if (!P[0] || !P[1] || Math.abs(P[1][1] - P[0][1]) < 3 || Math.abs(P[1][0] - P[0][0]) < 15) continue;
+    const sideA = P[0][1] > P[1][1] ? 1 : -1; out.push({ sA: P[0][0], sB: P[1][0], sideA, sideB: -sideA, s0: Math.min(P[0][0], P[1][0]), s1: Math.max(P[0][0], P[1][0]) }); }
+  out.sort((a, b) => a.s0 - b.s0); out.forEach((x, i) => { x.id = 'X' + (i + 1); }); return out;
+}
+// laterale ligging op een overloopwissel (vloeiende S-bocht van sideA·MAIN_LAT bij sA naar sideB·MAIN_LAT bij sB)
+export function crossoverLat(x, s) { const u = Math.max(0, Math.min(1, (s - x.sA) / (x.sB - x.sA))); const k = u * u * (3 - 2 * u); return (x.sideA + (x.sideB - x.sideA) * k) * MAIN_LAT; }
 export function sidingLat(sd, s) { const S = sd.S; let lo = 0, hi = S.length - 1; if (s <= S[0]) return sd.Lt[0]; if (s >= S[hi]) return sd.Lt[hi]; while (hi - lo > 1) { const m = (lo + hi) >> 1; if (S[m] <= s) lo = m; else hi = m; } const t = (s - S[lo]) / ((S[hi] - S[lo]) || 1); return sd.Lt[lo] + (sd.Lt[hi] - sd.Lt[lo]) * t; }
 
 export class Route {
@@ -154,6 +165,7 @@ export class Route {
     const nearOk = (la, lo) => !data.composite || (this.nearest(...this.project(la, lo), 40)?.dist ?? 1e9) < 120;
     this.yards = (data.yards || []).filter(y => nearOk(y.nearLat, y.nearLon)).map(y => ({ ...y, s: this.nearestS(...this.project(y.nearLat, y.nearLon), true) }));
     this.levelCrossings = (data.levelCrossings || []).filter(c => nearOk(c.lat, c.lon)).map(c => ({ ...c, s: this.nearestS(...this.project(c.lat, c.lon), true) }));
+    this.crossovers = decodeCrossovers(data.crossovers, this); // 9.2: echte overloopwissels
     this.sidings = decodeSidings(data.sidings, this); // 9.0: echte zij- en emplacementsporen (OSM via Overture, tools/routegen/sidings.mjs)
   }
   _buildElevation() {

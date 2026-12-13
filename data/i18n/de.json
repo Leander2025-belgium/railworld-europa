@@ -495,5 +495,17 @@
  "ev.sev.hard": "Schwer",
  "msg.doorFault": "Türstörung: Türen schließen nicht – noch {s} s",
  "msg.doorFixed": "Türstörung behoben",
- "msg.evacDone": "{name}: Zug geräumt, alle Reisenden ausgestiegen"
+ "msg.evacDone": "{name}: Zug geräumt, alle Reisenden ausgestiegen",
+ "msg.xoWrong": "Gleiswechsel {id}: Fahrt auf dem Gegengleis – auf Befehl, max. 40 km/h, Signale des Regelgleises gelten nicht",
+ "msg.xoBack": "Gleiswechsel {id}: zurück auf dem Regelgleis",
+ "msg.resSet": "Gegengleis gesichert von km {a} bis km {b}; zurück über {back}. Gegenzüge werden zurückgehalten.",
+ "msg.resFree": "Gegengleisabschnitt freigegeben",
+ "dh.wrongLine": "Gegengleis · max. 40",
+ "dh.back": "zurück",
+ "msg.walkBrake": "Vor dem Verlassen des Führerstands bremsen",
+ "msg.walkNoPath": "Kein Durchgang durch den Zug (Fahrzeuge ohne Innenraum) – Führerstandswechsel mit Taste 6",
+ "msg.walkStart": "Schlüssel abgezogen: durch den Zug ({n} Wagen) zum anderen Führerstand gehen (W/S gehen, Y zurück)",
+ "msg.walkCancel": "Zurück im Führerstand",
+ "msg.walkAtCab": "Anderer Führerstand erreicht – E: Führerstand besetzen",
+ "msg.walkNotYet": "Erst zum anderen Führerstand gehen"
 }

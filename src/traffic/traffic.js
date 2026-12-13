@@ -38,6 +38,7 @@ export class TrafficSim {
   // ---------- spawnen ----------
   createTrain(run) { const spec = trainSpec(this.catalog, run.typeId); const hour = Math.floor((this.time % 86400) / 3600); run.load = run.freight ? 1 : (hour >= 6 && hour < 9) || (hour >= 16 && hour < 19) ? 0.85 : 0.45 + this.rng.range(-0.15, 0.15); const t = new TrainSim(run, spec); return t; }
   intervalFree(dir, s, len, margin = 400, except = null) {
+    if (this.ctx.net?.blocks?.(dir, Math.min(s, s - dir * len) - margin, Math.max(s, s - dir * len) + margin)) return false; // 9.2: vastgelegd tegenspoortraject
     for (const o of this.trains) { if (o.dir !== dir || o === except || o.inactive) continue; const a0 = Math.min(o.sFront, o.rearS) - margin, a1 = Math.max(o.sFront, o.rearS) + margin; const b0 = Math.min(s, s - dir * len), b1 = Math.max(s, s - dir * len); if (!(b1 < a0 || b0 > a1)) return false; }
     return true;
   }
@@ -137,9 +138,9 @@ export class TrafficSim {
     if (ctx.net && t.player) { for (const e of ctx.net.updateTrain(t, prevS)) { if (e.type === 'buffer' || e.type === 'cut') { e.v = Math.abs(t.phys.v); t.sFront = prevS; t.phys.v = 0; } this.emit('net', { train: t, ...e }); } t.offMain = !!t.siding && !ctx.net.fouls(t); } // 9.2 zijsporen
     t.odometer = (t.odometer || 0) + Math.abs(dd);
     // magneten / seinpassage
-    const ms = inf.magnets[t.dir];
-    while (t.magIdx < ms.length && t.dir * (ms[t.magIdx].s - t.sFront) <= 0) { const m = ms[t.magIdx++]; const act = this.magActive(t, m); if (act !== null) this.emit('magnet', { train: t, m, active: act }); }
-    if (t.dir * (t.sFront - prevS) > 0) for (const sg of inf['sig' + t.dir]) { const a = t.dir * (sg.s - prevS), b = t.dir * (sg.s - t.sFront); if (a > 0 && b <= 0) { if (sg.kind === 'exit') { const tr = t.assign[sg.station.id] || inf.mainTrack(sg.station, t.dir); if (tr !== sg.track) continue; } this.passSignal(t, sg); } else if (a > 4000) break; }
+    const ms = inf.magnets[t.dir], own = !(t.player && ctx.net && ctx.net.wrongLine(t)) || ctx.net.leadOnOwn(t); // 9.2: op tegenspoor gelden de seinen/magneten van het eigen spoor niet
+    while (t.magIdx < ms.length && t.dir * (ms[t.magIdx].s - t.sFront) <= 0) { const m = ms[t.magIdx++]; if (!own) continue; const act = this.magActive(t, m); if (act !== null) this.emit('magnet', { train: t, m, active: act }); }
+    if (own && t.dir * (t.sFront - prevS) > 0) for (const sg of inf['sig' + t.dir]) { const a = t.dir * (sg.s - prevS), b = t.dir * (sg.s - t.sFront); if (a > 0 && b <= 0) { if (sg.kind === 'exit') { const tr = t.assign[sg.station.id] || inf.mainTrack(sg.station, t.dir); if (tr !== sg.track) continue; } this.passSignal(t, sg); } else if (a > 4000) break; }
     // aankomst
     if (stop && !t.served.has(t.stopIdx) && t.state === 'run' && t.stopTarget != null && Math.abs(t.phys.v) < 0.05) {
       const err = t.dir * (t.sFront - t.stopTarget);
