@@ -6,6 +6,7 @@ import { ORIGIN } from '../world/origin.js';
 import { audio } from '../audio/audio.js';
 import { clamp, fmtTime, bus, mulberry } from '../core/util.js';
 import { t } from '../core/i18n.js';
+import { installCityPortal } from './cityPortal.js';
 import { installAssist } from './assist.js';
 
 export function ticketPrice(game, from, to, cls) { const a = game.infra.stationById[from], b = game.infra.stationById[to]; const km = Math.abs(a.s - b.s) / 1000; return Math.round((4 + km * (cls === 1 ? 0.33 : 0.2)) * 10) / 10; }
@@ -23,6 +24,7 @@ export function installPassenger(game) {
   game.releaseTrainNPCs = (view) => { for (const c of view.cars) for (const p of c.npcs || []) game.crowd.remove(p); };
   bus.on('traffic:despawn', ({ train }) => { const v = game.views.get(train.id); if (v) game.releaseTrainNPCs(v); });
   installAssist(game); // 8.1: noodknop, navigatie, botsingsweergave
+  installCityPortal(game); // 9.3: station ↔ stad
   // ---- portalen: in/uitstappen, rijtuig wisselen ----
   const tmp = new THREE.Vector3();
   game.portals = (pl, input) => {
@@ -64,6 +66,7 @@ export function installPassenger(game) {
   function interactables() {
     const sp = P.space; if (!sp) return [];
     if (sp.kind === 'station') return sp.sv.inter;
+    if (sp.kind === 'city') return game.cityInteractables ? game.cityInteractables(P) : [];
     const I = sp.I, list = [...I.inter];
     for (const s of I.seats) if (!s.occupied && Math.abs(s.y - P.p.y) < 1) list.push({ kind: 'seat', x: s.x, z: s.z, y: s.y, seat: s });
     for (const p of sp.car.npcs || []) list.push({ kind: 'npc', x: p.lx, z: p.lz, y: p.ly, npc: p });
@@ -125,7 +128,7 @@ export function installPassenger(game) {
     const I = game.input; if (!P.space) return;
     const fw = (I.down('KeyW') || I.down('ArrowUp') ? 1 : 0) - (I.down('KeyS') || I.down('ArrowDown') ? 1 : 0) + (I.axes ? -I.axes.ly : 0) + (game.touchMove?.y || 0);
     const st = (I.down('KeyD') || I.down('ArrowRight') ? 1 : 0) - (I.down('KeyA') || I.down('ArrowLeft') ? 1 : 0) + (I.axes ? I.axes.lx : 0) + (game.touchMove?.x || 0);
-    if (game.camMode === 'fp' || game.camMode === 'tp' || game.camMode === 'seat') P.update(dt, { fw: clamp(fw, -1, 1), st: clamp(st, -1, 1), run: I.down('ShiftLeft') }, { portals: game.portals, ignore: (b) => b.tag && b.tag.startsWith('edge:') && false });
+    if (game.camMode === 'fp' || game.camMode === 'tp' || game.camMode === 'seat') { P.update(dt, { fw: clamp(fw, -1, 1), st: clamp(st, -1, 1), run: I.down('ShiftLeft') }, { portals: game.portals, leave: game.leaveSpace, ignore: (b) => b.tag && b.tag.startsWith('edge:') && false }); game.cityStationSwitch?.(P); }
     game.assistFrame(); game.navText = game.navUpdate();
     if (I.hit('KeyE') || I.hit('PadA')) { if (!(conductor && game.clearObstruction())) game.interact(); }
     if (conductor) { if (I.hit('KeyT')) game.conductorAction('close'); if (I.hit('KeyG')) game.conductorAction('depart'); if (I.hit('KeyJ')) bus.emit('ui:announce', game.announcements()); if (I.hit('KeyR') && game.conductorState.incident) game.conductorAction('report'); }

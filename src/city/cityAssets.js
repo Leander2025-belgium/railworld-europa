@@ -37,16 +37,16 @@ export function cityAssets() {
   for (const [k, s] of Object.entries(WALL_STYLES)) A.wall[k] = scan(s.mat[0], { tint: s.mat[1], scale: s.mat[0] === 'brick' ? 0.9 : 1, metal: s.metal }, { color: s.mat[1] });
   const L1W = { plasterWhite: 0xe9e5dc, plasterCream: 0xe0d2b0, plasterGrey: 0xbdbab2, plasterBlue: 0xbccad0, plasterRose: 0xd9c0b4, brickRed: 0x9a5a44, brickBrown: 0x7c6256, brickYellow: 0xc8ad7c, brickDark: 0x5e504a, stone: 0xcbc2b0, modern: 0xa9adb0, metal: 0x959ca2 };
   for (const k in A.wall) A.wall[k].userData.l1 = L1W[k];
-  A.trimMat = (hex) => (A.trim[hex] ||= scan('concrete', { tint: hex, scale: 0.6 }, { color: hex, rough: 0.7 }));
-  A.plinth = scan('concrete', { tint: 0x6f6a62 }, { color: 0x6f6a62 });
+  A.trimMat = (hex) => (A.trim[hex] ||= scan('plaster', { tint: hex, scale: 0.6 }, { color: hex, rough: 0.7 }));
+  A.plinth = scan('plaster', { tint: 0x6f6a62 }, { color: 0x6f6a62 });
   A.roofTiles = scan('roofTiles', { tint: 0xffffff }, { color: 0x8a3b2a });
   A.roofTilesDark = scan('roofTiles', { tint: 0x5a5a5e }, { color: 0x3d3d40 });
   A.roofSlate = scan('roofSlate', { tint: 0xffffff }, { color: 0x3a3f46 });
-  A.roofFlat = scan('concrete', { tint: 0x5a5a58 }, { color: 0x5a5a58 });
+  A.roofFlat = scan('asphalt', { tint: 0x8a8a86 }, { color: 0x5a5a58 });
   A.asphalt = scan('asphalt', { tint: 0xffffff }, { color: 0x3c3d3f, rough: 0.92 });
   A.paving = scan('paving', { tint: 0xd8d4cc, scale: 0.7 }, { color: 0xb8b4ac });
   A.cobble = scan('cobble', { tint: 0xffffff }, { color: 0x8a847a });
-  A.curb = scan('concrete', { tint: 0xb4b0a8, scale: 0.5 }, { color: 0xa9a59c });
+  A.curb = scan('plaster', { tint: 0xb4b0a8, scale: 0.5 }, { color: 0xa9a59c });
   A.bike = scan('asphalt', { tint: 0xc0503c }, { color: 0x9c3f30, rough: 0.9 }); // Belgisch rood fietspad
   A.sand = scan('sand', { tint: 0xf2e2bf }, { color: 0xdcc89c });
   A.grass = scan('grass', { tint: 0xffffff }, { color: 0x5c7c3a });

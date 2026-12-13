@@ -6,7 +6,7 @@
 import * as THREE from 'three';
 import { CELL, loadCity, pointInPoly, distToSeg, CAR_ROADS } from './cityData.js';
 import { Acc, buildDetailed, buildSimple, profile, CITY_STYLE, setLod1Night, l1Remap, setSubVisible } from './architecture.js';
-import { buildStreets, buildGround, nearestRoadIn, SEA_T } from './streets.js';
+import { buildStreets, buildGround, buildSea, nearestRoadIn, SEA_T } from './streets.js';
 import { buildFurniture, cityTrees, setSignals } from './furniture.js';
 import { cityAssets, setCityNight } from './cityAssets.js';
 import { treeLibrary, buildTreeInstances } from '../world/trees.js';
@@ -28,14 +28,19 @@ export class CityLayer {
     seaH.sort((a, b) => a - b); city.seaY = seaH.length ? Math.min(0.5, seaH[Math.floor(seaH.length / 2)]) - 0.2 : -1;
     for (const b of city.buildings) { let x0 = Infinity, z0 = Infinity, x1 = -Infinity, z1 = -Infinity; for (const [x, z] of b.P) { x0 = Math.min(x0, x); x1 = Math.max(x1, x); z0 = Math.min(z0, z); z1 = Math.max(z1, z); } b.bb = [x0, z0, x1, z1]; }
     city.ctx = this.makeCtx(city);
+    // zee als één mesh (eenmalig, ±40 m-driehoeken met golven); zandstrand en dokken per cel
+    const sb = city.groundRect(), acc = new Acc(sb[0], sb[1]), g = new THREE.Group(); g.name = 'city:' + city.id + ':zee'; buildSea(acc, city); acc.build(g); for (const m of g.children) { m.castShadow = false; m.frustumCulled = true; }
+    this.world.scene.add(g); anchor(g, sb[0], sb[1]); city.seaGroup = g;
   }
   makeCtx(city) {
     const W = this.W, R = W.route, T = W.terrain, world = this.world; const hCache = new Map();
     const H = (x, z) => { const k = Math.round(x) + ',' + Math.round(z); let h = hCache.get(k); if (h === undefined) { h = T.height(x, z); if (hCache.size > 400000) hCache.clear(); hCache.set(k, h); } return h; };
-    const corr = (x, z, pad) => { const n = R.nearest(x, z, 2); if (!n) return false; return Math.abs(n.lat) < T.corridorHalf(n.s, Math.sign(n.lat) || 1) + pad; };
+    // snelle uitsluiting per 160 m-cel: ver van het spoor (> 220 m) hoeft niets per punt berekend te worden
+    const railC = new Map(); const nearRail = (x, z, r = 0) => { const k = Math.floor(x / CELL) + ',' + Math.floor(z / CELL); let d = railC.get(k); if (d === undefined) { const n = R.nearest((Math.floor(x / CELL) + 0.5) * CELL, (Math.floor(z / CELL) + 0.5) * CELL, 6); d = n ? n.dist : 1e9; railC.set(k, d); } return d < 220 + r + 600; };
+    const corr = (x, z, pad) => { if (!nearRail(x, z)) return false; const n = R.nearest(x, z, 2); if (!n) return false; return Math.abs(n.lat) < T.corridorHalf(n.s, Math.sign(n.lat) || 1) + pad; };
     const near = (x, z, r = 1) => city.cellsAround(x, z, r);
     const ctx = {
-      H, seaY: city.seaY,
+      H, seaY: city.seaY, coastal: city.polys.some(p => p.kind === 'sea'), nearRail,
       inCorridor: corr,
       inBuilding: (x, z) => { for (const c of near(x, z)) for (const b of c.b) { if (b.blocked || x < b.bb[0] || x > b.bb[2] || z < b.bb[1] || z > b.bb[3]) continue; if (pointInPoly(x, z, b.P)) return true; } return false; },
       oldTown: (x, z) => Math.hypot(x - city.center[0], z - city.center[1]) < 900,

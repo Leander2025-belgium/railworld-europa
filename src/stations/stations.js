@@ -258,7 +258,7 @@ export class StationView {
     this.node('hall', cx, gy, iz); this.node('entrance', cx, gy, zOut + sd * 4); this.node('machines', cx + 10, gy, inner + sd * 1.4); this.node('boardSpot', cx, gy, outerZ - sd * 5);
     this.node('plaza', cx, gy, zOut + sd * 16);
     // voorplein
-    B.box(mat('paving'), cx, gy - 0.06, zOut + sd * 22, len + 40, 0.1, 40); this.floor(cx - len / 2 - 20, cx + len / 2 + 20, zOut, zOut + sd * 42, gy);
+    B.box(mat('paving'), cx, gy - 0.06, zOut + sd * 22, len + 40, 0.1, 40); this.floor(cx - len / 2 - 20, cx + len / 2 + 20, zOut, zOut + sd * 42, gy, { plaza: true });
     B.box(mat('asphalt'), cx, gy - 0.04, zOut + sd * 48, len + 120, 0.1, 12);
     this.block(cx - len / 2 - 22, cx + len / 2 + 22, zOut + sd * 42, zOut + sd * 43, gy, gy + 3, 'boundary');
     for (const sgn of [-1, 1]) this.block(cx + sgn * (len / 2 + 20), cx + sgn * (len / 2 + 21), zOut, zOut + sd * 43, gy, gy + 3, 'boundary');
@@ -272,7 +272,7 @@ export class StationView {
   }
   buildHaltAccess() { // halte: kleine trap naar het maaiveld + abri
     const sd = this.side, x = -24 - 8.5; this.node('hall', x, -0.7, this.bz + sd * 3); this.node('entrance', x, -0.7, this.bz + sd * 12); this.node('plaza', x, -0.7, this.bz + sd * 18); this.node('machines', x + 3, -0.7, this.bz + sd * 2); this.node('boardSpot', x, -0.7, this.bz + sd * 4);
-    this.B.box(mat('paving'), x, -0.75, this.bz + sd * 10, 30, 0.1, 22); this.floor(x - 15, x + 15, this.bz - sd * 1, this.bz + sd * 21, -0.7);
+    this.B.box(mat('paving'), x, -0.75, this.bz + sd * 10, 30, 0.1, 22); this.floor(x - 15, x + 15, this.bz - sd * 1, this.bz + sd * 21, -0.7, { plaza: true });
     this.ticketMachine(x + 3, -0.7, this.bz + sd * 1.5, sd > 0 ? 0 : Math.PI);
     this.block(x - 16, x + 16, this.bz + sd * 21, this.bz + sd * 22, -1, 3, 'boundary');
   }

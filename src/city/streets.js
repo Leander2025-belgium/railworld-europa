@@ -66,7 +66,7 @@ export function buildStreets(acc, city, cell, ctx, lod) {
   const A = cityAssets(), H = ctx.H, x0 = cell.gx * CELL, z0 = cell.gz * CELL; const out = { roads: 0, polys: 0, sea: 0 };
   // vlakken: zee, strand, gras, pleinen, sportvelden
   for (const poly of cell.poly) {
-    if (poly.kind === 'sea') { out.sea += drapePoly(acc, seaMat(), poly, x0, z0, () => ctx.seaY, 0, 40); continue; }
+    if (poly.kind === 'sea') continue; // zee: één mesh voor de hele kust (buildSea)
     if (poly.kind === 'water') { out.polys += drapePoly(acc, seaMat(), poly, x0, z0, (x, z) => H(x, z) - 0.35, 0, 20); continue; }
     if (poly.kind === 'land') continue; const lift = poly.kind === 'plaza' ? Y.foot : poly.kind === 'sand' ? Y.ground : Y.poly;
     out.polys += drapePoly(acc, gmat(poly.kind), poly, x0, z0, (x, z) => Math.max(H(x, z), ctx.seaY + 0.25), lift, lod ? 40 : 20);
@@ -113,13 +113,24 @@ const LCP = new Set([7, 15, 16, 20, 25]), LCG = new Set([1, 2, 3, 9, 10, 11, 14,
 export function buildGround(acc, city, cell, ctx, lod, lc, T) {
   const A = cityAssets(), H = ctx.H, x0 = cell.gx * CELL, z0 = cell.gz * CELL, st = lod ? 20 : 8; let n = 0;
   const sea = cell.poly.filter(p => p.kind === 'sea' || p.kind === 'water').map(p => clip(p.P, x0 - 1, z0 - 1, x0 + CELL + 1, z0 + CELL + 1)).filter(P => P.length >= 3);
-  const inSea = (x, z) => sea.some(P => pip(x, z, P));
+  const inSea = (x, z) => sea.some(P => pip(x, z, P)); const nearRail = ctx.nearRail(x0 + CELL / 2, z0 + CELL / 2, CELL); // spoorcorridor/station: alleen dan per vak de terreindaling nagaan
   for (let x = x0; x < x0 + CELL - 1e-6; x += st) for (let z = z0; z < z0 + CELL - 1e-6; z += st) {
-    const cx = x + st / 2, cz = z + st / 2; if (T.cityDip(cx, cz) < 0.35 || (sea.length && inSea(cx, cz))) continue; const k = lc && lc.has(cx, cz) ? lc.at(cx, cz) : 0; if (k === 8) { if (H(cx, cz) < ctx.seaY + 0.6) continue; }
+    const cx = x + st / 2, cz = z + st / 2; if ((nearRail ? T.cityDip(cx, cz) : 1) < 0.35 || (sea.length && inSea(cx, cz))) continue; const k = lc && lc.has(cx, cz) ? lc.at(cx, cz) : 0;
+    if (k === 8) { const lowW = ctx.coastal && H(cx, cz) < ctx.seaY + 3.5, P = (a, b) => [a, lowW ? ctx.seaY : H(a, b) - 0.3, b]; acc.quadO(seaMat(), P(x, z), P(x + st, z), P(x + st, z + st), P(x, z + st), [0, 1, 0]); continue; } // water volgens landgebruik (zee buiten het zeevlak, havendokken)
     const mat = k === 12 ? A.sand : LCP.has(k) || (k === 6 && ctx.oldTown(cx, cz)) || k === 0 ? A.ground : LCG.has(k) ? A.grass : A.garden;
     const P = (a, b) => [a, H(a, b) + 0.02, b]; acc.quadO(mat, P(x, z), P(x + st, z), P(x + st, z + st), P(x, z + st), [0, 1, 0]); n++; }
   return n;
 }
+// ---------------------------------------------------------------- zee: één mesh over alle zeevlakken van de stad (ook buiten het cellenbereik zichtbaar)
+export function buildSea(acc, city) { let n = 0; const S = 320;
+  for (const poly of city.polys) { if (poly.kind !== 'sea') continue; for (let x = Math.floor(poly.bb[0] / S) * S; x < poly.bb[2]; x += S) for (let z = Math.floor(poly.bb[1] / S) * S; z < poly.bb[3]; z += S) n += drapePolyRect(acc, seaMat(), poly, x, z, S, city.seaY); }
+  return n; }
+function drapePolyRect(acc, mat, poly, x, z, S, y) { const o = clip(poly.P, x, z, x + S, z + S); if (o.length < 3 || Math.abs(area2(o)) < 1) return 0; const holes = (poly.holes || []).map(h => clip(h, x, z, x + S, z + S)).filter(h => h.length >= 3);
+  // in stukken van 40 m (golven per hoekpunt in de vertexshader)
+  let n = 0; for (let a = x; a < x + S; a += 40) for (let b = z; b < z + S; b += 40) { const q = clip(o, a, b, a + 40, b + 40); if (q.length < 3 || Math.abs(area2(q)) < 0.05) continue; const hs = holes.map(h => clip(h, a, b, a + 40, b + 40)).filter(h => h.length >= 3 && Math.abs(area2(h)) > 0.05);
+    const v2 = q.map(p => new THREE.Vector2(p[0], p[1])), h2 = hs.map(h => h.map(p => new THREE.Vector2(p[0], p[1]))); let tris; try { tris = THREE.ShapeUtils.triangulateShape(v2, h2); } catch (e) { continue; } const all = v2.concat(...h2);
+    for (const [i, j, k] of tris) { acc.triO(mat, [all[i].x, y, all[i].y], [all[j].x, y, all[j].y], [all[k].x, y, all[k].y], [0, 1, 0]); n++; } }
+  return n; }
 // ---------------------------------------------------------------- dichtstbijzijnde rijbaan (voor zebra's, lantaarns, verkeerslichten)
 export function nearestRoadIn(city, x, z, maxD) {
   let best = null, bd = maxD; for (const c of city.cellsAround(x, z, 1)) for (const r of c.r) { if (r.t !== 'road' || !CAR_ROADS.has(r.cls)) continue;
