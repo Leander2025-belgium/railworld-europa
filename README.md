@@ -15,7 +15,7 @@
 ## Nieuw in 9.3 — Open World Life
 Details: `CHANGELOG.md`, `docs/PLAN-9.3.md`. Wat ontbreekt of benaderd is, staat eerlijk in `LIMITATIONS.md`.
 - **Open wereld in zes Belgische steden** met echte Overture/OSM-data: Oostende (referentie), Brugge, Gent, Brussel, Antwerpen en Luik. Gevels met ramen en interieurs, straten met voetpaden en fietspaden, straatmeubilair, zee en Zeedijk.
-- **Station Oostende 4.0:** een nieuw gebouwmodel. Je loopt van de straat naar het perron en de trein zonder teleport.
+- **Stations 4.0:** nieuwe gebouwmodellen voor Oostende, Brugge, Gent-Sint-Pieters, Antwerpen-Centraal en Brussel-Zuid (Luik-Guillemins behoudt het 6.0-model). Je loopt van de straat naar het perron en de trein zonder teleport.
 - **Te voet:** **W/A/S/D** lopen, **Shift** rennen, **E** gebruiken (deuren, winkels, zitplaatsen, tram), **C** wisselt de camera (onder meer 1e en 3e persoon), **N** opent de RailPhone. In de M7 neem je de trap naar het bovendek.
 - **Levende stad:** auto's en bussen over het echte wegennet (kruispunten, eenrichting) en voetgangers met dagroutines.
 - **Kusttram in Oostende:** meerijden met een ticket of zelf besturen (**B**, **T** deuren, **W/S**).

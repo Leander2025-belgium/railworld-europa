@@ -7,6 +7,7 @@ Plan en architectuur: `docs/PLAN-9.3.md`. Wat ontbreekt of benaderd is: `LIMITAT
   - zes steden: Oostende (referentie), Brugge, Gent, Brussel, Antwerpen en Luik (32 000–64 000 gebouwen per stad); ze laden automatisch op elke route die door hun bbox loopt;
   - gevels met verdiepingsbanden, kroonlijsten, ramen met diepte en interieurkaart, winkelpuien, balkons, deuren; straten met voetpad (stoeprand), fietspad en zebrapaden; straatmeubilair op echte OSM-posities; zee, strand en Zeedijk (Oostende); LOD-streaming per cel; nachtverlichting.
 - **Station Oostende 4.0 (`src/stations/oostende40.js`):** volledig nieuw gebouwmodel (≈ 22 650 driehoeken): blauwsteensokkel, vleugels met pilasters, boogramen met zichtbare interieurs, balkons, mansardedak met dakkapellen, hoekpaviljoens met koepels, middenpaviljoen met thermenraam, klok, opschrift, glazen luifel, centrale koepel met lantaarn. 's Avonds verlichte ramen. Een reconstructie op basis van openbare beelden, geen bouwtekening.
+- **Stations 4.0 — andere steden:** nieuwe gebouwmodellen voor Brugge (`brugge40.js`: modernistische vleugels met lintramen, 30 m glazen hal, fietsenstallingen), Gent-Sint-Pieters en Antwerpen-Centraal (`historic40.js`: vleugels met mansardedaken, boogramen met interieurs, torens met klokken, koepel met lantaarn) en Brussel-Zuid (`buildModern40`: kantoorblok met rastergevel, glazen inkomhal, tweetalig opschrift). Navigatieknopen ongewijzigd; alle knopen bereikbaar (node-controle). Luik-Guillemins behoudt het 6.0-model.
 - **Lopen zonder teleport:** straat → stationsplein → hal → perron → trein, met hysterese op de grens station/stad; A*-navigatie in de stad (`cityNav.js`); stationsnavigatie naar perron of deur.
 - **M7:** het bovendek is nu echt bereikbaar via de trap in het instapportaal. Voorheen blokkeerde de ruimte onder de trap de trap zelf (gevonden door de nieuwe praktijktest; unit-test toegevoegd).
 - **Speler:** zichtbaar geanimeerd personage (1e/3e persoon), zitten/opstaan in de trein, lopen in een rijdende trein (lokale treincoördinaten).
@@ -14,13 +15,14 @@ Plan en architectuur: `docs/PLAN-9.3.md`. Wat ontbreekt of benaderd is: `LIMITAT
   - auto's en (generieke) bussen rijden over de echte wegengraaf: kiezen aan kruispunten, respecteren eenrichtingsstraten, remmen voor bochten, houden afstand tot hun voorligger en stoppen voor de speler;
   - voetgangers lopen over voetpaden en trottoirs naar een doel dat van het uur afhangt (spits → station/haltes, overdag → winkels, avond → horeca); 's nachts minder volk.
 - **Kusttram (alleen Oostende):** sporen en haltes uit de Overture-data, met lijnen in beide richtingen (De Panne / Knokke). Meerijden met ticket (€ 2,50 spelgeld) of zelf besturen (B, T = deuren, W/S). Andere steden krijgen géén verzonnen tramlijnen.
+- **Bedieningsfixes:** de zitcamera behoudt de kijkrichting (keek voorheen in de eigen rugleuning); Escape sluit eerst de RailPhone; zetels naast het trapgat van de M7 zijn enkelzits aan het raam (het gangpad was 0,37 m en onbereikbaar). Nieuwe e2e-test `controls93` (toetsenbord en mobiele touch met echte invoer).
 - **RailPhone 1.0 (`src/ui/railphone.js`):** 12 apps: Kaart, Vervoer, Tickets, Weer, Bank, Camera, Galerij, Hotels, Woningen, Jobs, Berichten, Instellingen.
 - **Interactieve gebouwen:** winkels met soort uit de Overture-categorie, openingsuren en assortiment, met **fictieve namen**; producten bekijken en kopen met spelgeld.
 - **Woning en hotel:** appartement huren, hotel boeken en inchecken, slapen = echte tijdsprong naar 07:00 (dienstregeling opnieuw opgewarmd). In de Live-modus wordt slapen geweigerd (echte klok).
 - **Economie:** alleen spelgeld; geen echte betalingen, geen gokmechanismen en geen microtransacties. Klaargezet voor Career 9.4.
 - **Savegame:** open-wereldtoestand (positie, ruimte, portemonnee, woning, hotel) wordt mee opgeslagen; oude saves blijven laden.
 - **Behouden uit 9.2:** alle routes, treinen, beveiliging, fysica, Live/Simulatie/Offline, WebGPU/WebGL2 en platformen.
-- **Niet in 9.3** (eerlijk, zie LIMITATIONS): nieuwe stationsgebouwen voor Brugge, Gent-Sint-Pieters, Brussel-Zuid, Antwerpen-Centraal en Luik-Guillemins; nieuwe treininterieurs voor Desiro/ICE 4/Eurostar/TGV; nieuwe geluidsopnames; busdienstregelingen; FPS-metingen op echte hardware.
+- **Niet in 9.3** (eerlijk, zie LIMITATIONS): een nieuw stationsgebouw voor Luik-Guillemins; nieuwe treininterieurs voor Desiro/ICE 4/Eurostar/TGV; nieuwe geluidsopnames; busdienstregelingen; FPS-metingen op echte hardware.
 
 ## 9.2 – RAILWAY SIMULATION PRO (branch `railway-pro-92`)
 Details en de herkomst van alle waarden: `docs/PHYSICS-9.2.md`. Eigen API's: `docs/OWN-APIS.md`.
