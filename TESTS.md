@@ -17,7 +17,7 @@ Alle resultaten zijn echt uitgevoerd in de ontwikkelomgeving: Linux-container, N
 | **Build Factory run 2:** tests; Windows EXE stil installeren → starttest standalone en met server → verwijderen → map en Startmenu-snelkoppeling weg; Linux AppImage-start, DEB install/start/purge; checksums + manifest | `.github/workflows/build-factory.yml` | **echte** GitHub-runners | alle jobs geslaagd; niet ondertekend |
 | Eurostar 16 rijtuigen 389,5 m, NS VIRM 6 rijtuigen 162,2 m in het spel, 0 JS-fouten; beelden niet zwart | Playwright, `docs/tests-9.5/game-*.png` | sandbox | geslaagd |
 | Mobiel: aanraakbediening, rij-HUD binnen beeld, 0 overlap HUD ↔ knoppen, ℹ → routeprofiel 20 km zonder overlap, hendel met echte touch-events → tractie/rem, beeld niet zwart, 0 JS-fouten (iPhone 13, Pixel 7, iPad Pro 11, liggend) | `tests/e2e/mobile95.cjs` | **emulatie** | geslaagd |
-| Geheugen/texturen over een rit van 30 km (×16) | `tests/e2e/mem95.cjs`, `tests/e2e/texleak95.cjs` | sandbox | zie `PERFORMANCE.md` 9.5 |
+| Geheugen en texturen over een rit van 42,7 km (×16), plus classificatie van verweesde texturen vóór en na de fix | `tests/e2e/mem95.cjs`, `tests/e2e/texleak95.cjs` | sandbox | lek gevonden en opgelost; zie `PERFORMANCE.md` 9.5 |
 | Serverupdate 9.4.1 → 9.5 met `update.sh` (101 accounts, 101 licenties, 100 saves): back-up, migraties 004 + 005, hashes van gegevens en sleutel gelijk, winkel dicht; de eerste poging zonder proxy rolde automatisch terug | handmatig, `docs/UPDATE-95.md` | sandbox (Docker Compose) | geslaagd |
 | Store 3.0 in de browser: Control Center-kaart "Betaaltermijn" opslaan + "Nu controleren" | Playwright, `docs/tests-9.5/cc-store-terms.png` | sandbox | geslaagd |
 

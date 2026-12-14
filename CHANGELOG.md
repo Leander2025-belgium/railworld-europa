@@ -40,6 +40,11 @@ Bijwerken van de server: `docs/UPDATE-95.md`. Wat niet gedaan is: `LIMITATIONS.m
   - geen publieke release;
   - **niet ondertekend** (geen certificaat).
 
+- **§24 Textuurlek opgelost:**
+  - de skeletten van geanimeerde figuren worden nu vrijgegeven;
+  - de cache met nummerborden van seinen groeit niet meer mee met de route.
+  - Gemeten: op de lijn blijft het aantal texturen vlak (166 → 177 over 20 km, vroeger 170 → 209). Zie `PERFORMANCE.md`.
+
 **P1/P2 – gedeeltelijk**
 - **§4 Treinen:**
   - Eurostar heeft nu een eigen Velaro e320-geometrie (16 rijtuigen, 389,5 m) in plaats van ICE 3;

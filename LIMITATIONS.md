@@ -22,7 +22,7 @@ Alles is getest in de ontwikkel-sandbox (Linux-container, Chromium met SwiftShad
 | 21 | Build Factory | ✅ | **Geen codesignering** (geen certificaat): Windows toont SmartScreen "Onbekende uitgever". De starttests op de runners gebruiken software-rendering (geen GPU). |
 | 22 | Website | 🟡 | De downloadpagina (4 talen) is nieuw; de rest van de website is ongewijzigd. |
 | 23 | Store 3.0 | ✅ | Herinneringen en automatisch annuleren draaien elk uur in de API. Nog geen echte SMTP getest, geen facturen. |
-| 24 | Prestatieprofielen / textuurlek | 🟡 | Zie `PERFORMANCE.md` (9.5). Geen fps-claims. |
+| 24 | Prestatieprofielen / textuurlek | 🟡 | Textuurlek: ✅ gevonden en opgelost (twee oorzaken, gemeten vóór/na). Er zijn geen nieuwe prestatieprofielen gemaakt; de bestaande uit 9.4 blijven. Geen fps-claims, geen meting van het GPU-geheugen in bytes. |
 | 25 | Capaciteit | ❌ niet gemeten op de echte server | Geen spelerscapaciteit geclaimd. |
 | 26 | Studio | ❌ niet gedaan | |
 | 27 | Live Europe met Wheaterflow/OVFlow | ❌ niet gedaan | Er is geen documentatie van de endpoints, en die verzin ik niet. Stuur de API-documentatie als je dit wilt. |
