@@ -68,9 +68,11 @@ export function registerContentRoutes(app) {
   const entCache = new Map(); let flags = { at: 0, m: new Map() };
   const getFlags = async () => { if (Date.now() - flags.at < 30000) return flags.m; const rows = await db.all('SELECT kind, id, enabled, entitlement FROM content_flags'); flags = { at: Date.now(), m: new Map(rows.map(f => [`${f.kind}:${f.id}`, f])) }; return flags.m; };
   app.invalidateContent = () => { flags.at = 0; entCache.clear(); };
+  // licentiewijziging van één gebruiker (inwisselen, betaling, toekennen): diens sessies opnieuw laten berekenen
+  app.invalidateUser = (uid) => { for (const [k, v] of entCache) if (v.uid === uid) entCache.delete(k); };
   async function entFor(ctx) {
     if (!ctx.user || ctx.user.pending_mfa) return null; const k = ctx.user.id; const c = entCache.get(k); if (c && Date.now() - c.at < 30000) return c.e;
-    const e = await L.entitlements(ctx.user.user_id, ctx); if (entCache.size > 5000) entCache.clear(); entCache.set(k, { at: Date.now(), e }); return e;
+    const e = await L.entitlements(ctx.user.user_id, ctx); if (entCache.size > 5000) entCache.clear(); entCache.set(k, { at: Date.now(), e, uid: ctx.user.user_id }); return e;
   }
   app.entFor = entFor;
   // centrale beslissing voor één gamebestand

@@ -84,6 +84,7 @@ test('licentiecode activeren (demo), rechten per route en trein, apparaatlimiet'
   let r = await un.c.post('/api/licenses/redeem', { code }); assert.equal(r.status, 403, 'eerst e-mail bevestigen');
   const { c } = await registerVerified(srv, 'gerda');
   r = await c.post('/api/licenses/redeem', { code: 'RW-AAAAA-BBBBB-CCCCC-DDDDD' }); assert.equal(r.status, 400);
+  assert.equal((await c.get('/play/src/main.js')).status, 403, 'zonder licentie (zet de rechtencache voor deze sessie)');
   r = await c.post('/api/licenses/redeem', { code: code.toLowerCase().replace(/-/g, ' ') }); assert.equal(r.status, 200, JSON.stringify(r.data)); assert.equal(r.data.summary.type, 'demo');
   r = await c.post('/api/licenses/redeem', { code }); assert.equal(r.status, 400, 'code met max_uses 1 is op');
   r = await c.get('/api/licenses/check'); assert.equal(r.data.valid, true); assert.equal(r.data.device.activated, true);

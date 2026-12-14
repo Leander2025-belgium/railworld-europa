@@ -27,7 +27,7 @@ export function createLicenseService(app) {
           [userId, typeId, source, d ?? null, codeId, orderId, actorId]);
         await svc.history(t, l.id, userId, 'grant', { type: typeId, days: d ?? null, source, codeId, orderId }, actorId); return { id: l.id, expiresAt: l.expires_at };
       };
-      return t ? run(t) : db.tx(run);
+      const out = t ? await run(t) : await db.tx(run); app.invalidateUser?.(userId); return out;
     },
     async active(userId) { return db.all(`SELECT l.id, l.type_id, l.source, l.starts_at, l.expires_at, t.name, t.entitlements, t.device_limit, t.save_slots, t.rank FROM licenses l JOIN license_types t ON t.id = l.type_id WHERE l.user_id = $1 AND ${ACTIVE} AND t.active ORDER BY t.rank DESC`, [userId]); },
     // samengevoegde rechten + limieten. Ontwikkelmodus (alleen lokaal, nooit in productie) geeft alles.
@@ -100,7 +100,7 @@ export function registerLicenseRoutes(app) {
       if (await t.one('SELECT 1 FROM licenses WHERE user_id = $1 AND code_id = $2', [ctx.user.user_id, c.id])) throw new HttpError(409, 'code_already_redeemed', 'je hebt deze code al ingewisseld');
       return L.grant({ userId: ctx.user.user_id, typeId: c.type_id, days: c.days, source: 'code', actorId: ctx.user.user_id, codeId: c.id, t });
     });
-    await app.audit(ctx, 'license.redeem', 'license', res.id); return { ok: true, license: res, summary: await L.summary(ctx.user.user_id) };
+    app.invalidateUser?.(ctx.user.user_id); await app.audit(ctx, 'license.redeem', 'license', res.id); return { ok: true, license: res, summary: await L.summary(ctx.user.user_id) };
   }, { auth: true, verified: true, rate: { name: 'redeem', rps: 0.1, burst: 6 } });
 
   // controle door de game/desktopclient bij het starten: geldig? welke rechten? apparaat automatisch activeren

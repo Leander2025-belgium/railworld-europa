@@ -15,7 +15,7 @@ free=$(df -BG --output=avail "$RW_DIR" | tail -1 | tr -dc 0-9); [ "$free" -ge 3 
 log "update $PREV → $ID"
 DUMP="$RW_DIR/backups/pre-update-$PREV-$ID.dump"; db_dump "$DUMP"; ok "database-back-up: $DUMP"
 stage_release "$SRC" "$ID"; activate_release "$ID"
-if dc build api && dc up -d --force-recreate && wait_healthy 240; then
+if build_api && dc up -d --force-recreate && wait_healthy 240; then
   ok "update geslaagd: release $ID actief"
   ls -1d "$RW_DIR"/releases/20* | sort | head -n -"$KEEP" | while read -r old; do [ "$(basename "$old")" != "$ID" ] && [ "$(basename "$old")" != "$PREV" ] && rm -rf "$old" && log "oude release verwijderd: $(basename "$old")"; done
   exit 0

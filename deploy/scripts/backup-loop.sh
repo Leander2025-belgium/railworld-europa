@@ -2,6 +2,7 @@
 # Draait in de container "backup": elke dag om BACKUP_HOUR (UTC) een pg_dump (custom-formaat, gecomprimeerd) naar /backups,
 # oude dumps na BACKUP_KEEP_DAYS weg. Status voor het beheerpaneel in /logs/status/backup.json. Handmatig: zie scripts/backup.sh.
 set -u
+umask 077
 mkdir -p /backups /logs/status
 run() {
   ts=$(date -u +%Y%m%d-%H%M%S); f="/backups/railworld-$ts.dump"; t0=$(date +%s)

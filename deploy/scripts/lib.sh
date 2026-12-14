@@ -14,6 +14,14 @@ fail() { printf '%s\n' "  ${c_err}FOUT${c_off}  $*"; ERRORS=$((${ERRORS:-0}+1));
 die()  { printf '%s\n' "${c_err}[railworld] $*${c_off}" >&2; exit 1; }
 need_root() { [ "$(id -u)" -eq 0 ] || die "start dit script met sudo"; }
 dc() { docker compose -p "$PROJECT" --project-directory "$RW_DIR" -f "$RW_DIR/docker-compose.yml" --env-file "$RW_DIR/.env" "$@"; }
+# API-image bouwen voor de actieve release. Achter een bedrijfsproxy: RW_BUILD_PROXY=http://proxy:poort en
+# eventueel RW_BUILD_CA=/pad/naar/ca.pem (alleen tijdens het bouwen gebruikt, komt niet in de image).
+build_api() {
+  local id; id=$(envval RELEASE_ID); [ -n "$id" ] || die "RELEASE_ID ontbreekt in .env"
+  local a=(); [ -n "${RW_BUILD_PROXY:-}" ] && a+=(--network host --build-arg "HTTPS_PROXY=$RW_BUILD_PROXY" --build-arg "HTTP_PROXY=$RW_BUILD_PROXY")
+  [ -n "${RW_BUILD_CA:-}" ] && a+=(--secret "id=ca,src=$RW_BUILD_CA")
+  DOCKER_BUILDKIT=1 docker build "${a[@]}" -t "railworld-api:$id" "$RW_DIR/backend"
+}
 envval() { local k=$1 f=${2:-$RW_DIR/.env}; [ -f "$f" ] || return 0; grep -E "^${k}=" "$f" | tail -1 | cut -d= -f2- | sed -e 's/^"//' -e 's/"$//'; }
 port_in_use() { ss -ltnH "( sport = :$1 )" 2>/dev/null | grep -q . ; }
 
@@ -35,7 +43,7 @@ preflight() {
   local memt mema; memt=$(awk '/MemTotal/{print int($2/1024)}' /proc/meminfo); mema=$(awk '/MemAvailable/{print int($2/1024)}' /proc/meminfo)
   ok "RAM: totaal ${memt} MiB, beschikbaar ${mema} MiB"
   [ "$mema" -ge 1200 ] || warn "minder dan 1,2 GiB vrij RAM; RailWorld gebruikt standaard tot ~1,3 GiB (limieten in .env verlaagbaar)"
-  local parent; parent=$(dirname "$RW_DIR"); mkdir -p /tmp/rw-pf 2>/dev/null || true
+  local parent; parent=$(dirname "$RW_DIR")
   local freeg; freeg=$(df -BG --output=avail "$( [ -d "$RW_DIR" ] && echo "$RW_DIR" || echo "$parent")" | tail -1 | tr -dc 0-9)
   local needg=6; [ -n "$src" ] && needg=$(( $(du -s -BG "$src/data" "$src/assets" 2>/dev/null | awk '{s+=$1} END{print s+0}') * 2 + 3 ))
   [ "$freeg" -ge "$needg" ] && ok "schijf: ${freeg} GiB vrij op $(df --output=target "$( [ -d "$RW_DIR" ] && echo "$RW_DIR" || echo "$parent")" | tail -1) (nodig ~${needg} GiB incl. 1 vorige versie)" || fail "schijf: ${freeg} GiB vrij, nodig ~${needg} GiB"
@@ -51,7 +59,7 @@ preflight() {
   done
   if command -v docker >/dev/null; then
     local others; others=$(docker ps --format '{{.Names}} ({{.Label "com.docker.compose.project"}})' 2>/dev/null | grep -v "($PROJECT)" || true)
-    if [ -n "$others" ]; then ok "bestaande containers (worden NIET aangeraakt):"; printf '          %s\n' $others | sed 's/^/ /'; else ok "geen andere containers actief"; fi
+    if [ -n "$others" ]; then ok "bestaande containers (worden NIET aangeraakt):"; printf '%s\n' "$others" | sed 's/ ()$//; s/^/            /'; else ok "geen andere containers actief"; fi
     docker network ls --format '{{.Name}}' | grep -qx "${PROJECT}_internal" && ok "netwerk ${PROJECT}_internal bestaat al (eerdere installatie)" || true
   fi
   if systemctl is-active --quiet cloudflared 2>/dev/null; then ok "Cloudflare Tunnel (systemd-dienst cloudflared) actief – configuratie wordt niet gewijzigd"
@@ -73,6 +81,8 @@ stage_release() {
   rsync -a --delete "${ld[@]}" --include='/index.html' --include='/sw.js' --include='/src/***' --include='/vendor/***' --include='/data/***' --include='/assets/***' --exclude='*' "$src/" "$dst/game/"
   rsync -a --delete --exclude node_modules --exclude var --exclude test "$src/platform-server" "$dst/backend/"
   mkdir -p "$dst/backend/server"; rsync -a --delete "$src/server/hub" "$dst/backend/server/"
+  # de hub deelt één module met de game (WMO-weercodes); zelfde relatieve plek als in de broncode
+  mkdir -p "$dst/backend/src/live"; cp "$src/src/live/wmo.js" "$dst/backend/src/live/wmo.js"
   cp "$src/deploy/api.Dockerfile" "$dst/backend/Dockerfile"
   rsync -a --delete "$src/website/" "$dst/website/"
   rsync -a --delete "$src/deploy/" "$dst/deploy/"
@@ -90,4 +100,4 @@ activate_release() {
   for s in lib.sh update.sh rollback.sh backup.sh restore.sh backup-offsite.sh monitor.sh status.sh; do [ -f "$r/deploy/scripts/$s" ] && install -m 755 "$r/deploy/scripts/$s" "$RW_DIR/scripts/$s"; done
   sed -i "s/^RELEASE_ID=.*/RELEASE_ID=$id/" "$RW_DIR/.env"; grep -q '^RELEASE_ID=' "$RW_DIR/.env" || echo "RELEASE_ID=$id" >> "$RW_DIR/.env"
 }
-db_dump() { local out=$1; mkdir -p "$(dirname "$out")"; dc exec -T db pg_dump -U railworld -d railworld -Fc -Z 6 > "$out.part" && mv "$out.part" "$out"; }
+db_dump() { local out=$1; mkdir -p "$(dirname "$out")"; ( umask 077; dc exec -T db pg_dump -U railworld -d railworld -Fc -Z 6 > "$out.part" ) && mv "$out.part" "$out"; }

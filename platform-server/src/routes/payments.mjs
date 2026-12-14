@@ -52,15 +52,17 @@ export function registerPaymentRoutes(app, { fetchImpl } = {}) {
 
   // verwerking van een geverifieerde betaling – kan maar één keer slagen (statusovergang in één UPDATE)
   async function markPaid(orderId, source) {
-    return db.tx(async t => {
+    let uid = null;
+    const out = await db.tx(async t => {
       const o = await t.one(`UPDATE orders SET status = 'paid', paid_at = now() WHERE id = $1 AND status IN ('created','pending') RETURNING id, user_id, product_id, discount_code`, [orderId]);
       if (!o) return { already: true };
       const p = await t.one('SELECT license_type_id, days FROM products WHERE id = $1', [o.product_id]);
       if (o.discount_code) await t.q('UPDATE discount_codes SET uses = uses + 1 WHERE code = $1', [o.discount_code]);
       let lic = null; if (o.user_id) { lic = await L.grant({ userId: o.user_id, typeId: p.license_type_id, days: p.days, source: 'purchase', actorId: null, orderId: o.id, t }); await t.q('UPDATE orders SET license_id = $2 WHERE id = $1', [o.id, lic.id]); }
       await t.q(`INSERT INTO audit_log (action, target_type, target_id, data) VALUES ('payment.paid', 'order', $1, $2)`, [o.id, JSON.stringify({ source })]);
-      return { paid: true, license: lic };
+      uid = o.user_id; return { paid: true, license: lic };
     });
+    if (uid) app.invalidateUser?.(uid); return out;
   }
   const setStatus = (id, st) => db.q(`UPDATE orders SET status = $2 WHERE id = $1 AND status IN ('created','pending')`, [id, st]);
   app.payments = { markPaid };

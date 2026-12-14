@@ -42,6 +42,7 @@ services:
       USE_X_ACCEL: "1"
       TRUST_PROXY: "1"
       HEALTH_URLS: http://web:8080/healthz
+      MAIL_DIR: /srv/mail-outbox
     volumes:
       - ./game:/srv/game:ro
       - ./assets/downloads:/srv/downloads:ro
@@ -49,6 +50,7 @@ services:
       - ./backups:/srv/backups:ro
       - ./config/license_signing_key.pem:/run/secrets/license_signing_key:ro
       - hubcache:/var/lib/railworld/hub-cache
+      - ./mail-outbox:/srv/mail-outbox   # alleen gebruikt met MAIL_TRANSPORT=file (tijdelijk, zonder SMTP)
     networks: [internal, edge]
     extra_hosts: ["host.docker.internal:host-gateway"]   # voor Wheaterflow/OVFlow op dezelfde server (configureerbaar in .env)
     ports: ["${BIND_ADDR:-127.0.0.1}:${API_PORT:-8095}:8095"]
