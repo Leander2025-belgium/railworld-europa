@@ -54,7 +54,7 @@ test('migratie op een gewijzigde 9.4-database laat aangepaste producten met rust
   } finally { await pool.end(); await tdb.drop(); }
 });
 
-test('migratie 9.4.1 → 9.5 (Download Center) behoudt bestellingen, downloads en instellingen', async () => {
+test('migratie 9.4.1 → 9.5 (Download Center + Store 3.0) behoudt bestellingen, downloads en instellingen', async () => {
   const tdb = await withTempDb(); const pool = new pg.Pool({ connectionString: tdb.url });
   try {
     await pool.query('CREATE TABLE schema_migrations (id text PRIMARY KEY, applied_at timestamptz NOT NULL DEFAULT now())');
@@ -62,11 +62,12 @@ test('migratie 9.4.1 → 9.5 (Download Center) behoudt bestellingen, downloads e
     const u = (await pool.query(`INSERT INTO users (email, username, password_hash) VALUES ('a@example.test', 'speler1', '$argon2id$v=19$x') RETURNING id`)).rows[0].id;
     await pool.query(`INSERT INTO downloads (user_id, file) VALUES ($1, 'RailWorld-Setup-9.4.exe')`, [u]);
     await pool.query(`UPDATE settings SET value = '{"enabled":true}' WHERE key = 'shop'`);
-    const applied = await migrate({ pool }, () => { }); assert.deepEqual(applied, ['004_download_center.sql']);
+    const applied = await migrate({ pool }, () => { }); assert.deepEqual(applied, ['004_download_center.sql', '005_store_terms.sql']);
     assert.equal((await pool.query('SELECT count(*)::int n FROM downloads WHERE release_id IS NULL')).rows[0].n, 1, 'oude downloadlog behouden');
     assert.deepEqual((await pool.query(`SELECT value FROM settings WHERE key = 'shop'`)).rows[0].value, { enabled: true }, 'winkelstatus niet aangeraakt');
     assert.equal((await pool.query(`SELECT value->>'maxConcurrent' v FROM settings WHERE key = 'downloads'`)).rows[0].v, '12');
     assert.equal((await pool.query('SELECT count(*)::int n FROM releases')).rows[0].n, 0, 'geen fictieve releases');
+    assert.deepEqual((await pool.query(`SELECT value FROM settings WHERE key = 'store_terms'`)).rows[0].value, { reminderDays: [7], autoCancel: true, graceDays: 7 }, '005: standaardtermijnen');
     await assert.rejects(pool.query(`INSERT INTO releases (version, platform, file, size_bytes, sha256) VALUES ('9.5', 'windows-x64', '../x.exe', 1, '${'0'.repeat(64)}')`), 'geen padtekens');
     await assert.rejects(pool.query(`INSERT INTO releases (version, platform, file, size_bytes, sha256) VALUES ('9.5', 'macos', 'x.dmg', 1, '${'0'.repeat(64)}')`), 'onbekend platform');
     assert.deepEqual(await migrate({ pool }, () => { }), []);

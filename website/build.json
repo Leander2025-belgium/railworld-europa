@@ -1,10 +1,10 @@
 {
- "version": "9.4.1",
+ "version": "9.5",
  "facts": {
   "routes": 175,
   "trains": 196,
   "countries": 15
  },
  "screenshots": 9,
- "built": "2026-12-14T16:41:52.904Z"
+ "built": "2026-12-14T17:43:42.734Z"
 }
