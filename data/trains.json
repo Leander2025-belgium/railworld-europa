@@ -87,7 +87,14 @@
   "m7": 26.5,
   "m7a": 26.5,
   "hle18": 19.1,
-  "hle18R": 19.1
+  "hle18R": 19.1,
+  "e320e": 25.535,
+  "e320eR": 25.535,
+  "e320m": 24.175,
+  "e320b": 24.175,
+  "virme": 27.28,
+  "virmeR": 27.28,
+  "virmm": 26.9
  },
  "trains": [
   {
@@ -2171,7 +2178,7 @@
       },
       {
        "kind": "grille",
-       "f": 0.0,
+       "f": 0,
        "len": 3.2,
        "w": 1.1,
        "detail": 1
@@ -2354,7 +2361,7 @@
       },
       {
        "kind": "grille",
-       "f": 0.0,
+       "f": 0,
        "len": 3.2,
        "w": 1.1,
        "detail": 1
@@ -2439,11 +2446,11 @@
     },
     "mid": {
      "H": 3.05,
-     "by": 1.0,
+     "by": 1,
      "deck2": false,
      "win": [
       {
-       "y": 1.0,
+       "y": 1,
        "h": 0.95
       }
      ],
@@ -2706,7 +2713,7 @@
    ],
    "shape": {
     "nose": {
-     "len": 1.0,
+     "len": 1,
      "k": 0.7,
      "drop": 0.18,
      "wt": 0.03,
@@ -2834,7 +2841,7 @@
    "model": "VIRM (dubbeldeks)",
    "cat": "ic",
    "built": 1994,
-   "family": "kiss",
+   "family": "virm",
    "traction": "electric",
    "lzb": true,
    "etcs": true,
@@ -2847,12 +2854,12 @@
     "front": "#ffc917"
    },
    "formation": [
-    "kisse",
-    "kissm",
-    "kissm",
-    "kissm",
-    "kissm",
-    "kisseR"
+    "virme",
+    "virmm",
+    "virmm",
+    "virmm",
+    "virmm",
+    "virmeR"
    ],
    "seats": 570,
    "phys": {
@@ -2881,8 +2888,8 @@
     "auxKW": 180,
     "wsp": true
    },
-   "desc": "Dubbeldeks intercity – de meest voorkomende NS-trein.",
-   "lengthM": 161.6,
+   "desc": "Dubbeldeks intercity – de meest voorkomende NS-trein. 9.5: eigen rijtuigen (kop 27,3 m, tussen 26,9 m, deuren boven de draaistellen) en eigen kop – geen KISS-geometrie meer.",
+   "lengthM": 162.2,
    "country": "NL",
    "protect": [
     "ATB"
@@ -2893,22 +2900,23 @@
    ],
    "shape": {
     "nose": {
-     "len": 1.0,
-     "k": 0.75,
-     "drop": 0.06,
-     "wt": 0.05,
-     "ws": 0.8,
-     "round": 0.08
+     "len": 1.7,
+     "k": 0.78,
+     "drop": 0.26,
+     "wt": 0.04,
+     "ws": 0.93,
+     "round": 0.05
     },
     "head": {
-     "lampY": 0.72,
-     "lampIn": 0.5,
+     "lampY": 0.55,
+     "lampIn": 0.38,
+     "lampStyle": "band",
      "topLamp": false,
      "faceGlass": {
-      "y0": 0.6,
-      "y1": 0.84,
-      "w": 0.8,
-      "split": 2
+      "y0": 0.56,
+      "y1": 0.88,
+      "w": 0.88,
+      "split": 1
      }
     }
    }
@@ -3056,7 +3064,7 @@
    ],
    "shape": {
     "nose": {
-     "len": 2.0,
+     "len": 2,
      "k": 0.5,
      "drop": 0.3,
      "wt": 0.1,
@@ -3669,11 +3677,11 @@
     },
     "mid": {
      "H": 3.05,
-     "by": 1.0,
+     "by": 1,
      "deck2": false,
      "win": [
       {
-       "y": 1.0,
+       "y": 1,
        "h": 0.95
       }
      ],
@@ -4199,7 +4207,7 @@
    "model": "Velaro e320 (Siemens, Class 374)",
    "cat": "hst",
    "built": 2015,
-   "family": "ice3",
+   "family": "velaro_e320",
    "traction": "electric",
    "lzb": false,
    "cab": "ice",
@@ -4210,14 +4218,22 @@
     "window": "#0b0f16"
    },
    "formation": [
-    "ice3e",
-    "ice3m",
-    "ice3m",
-    "ice3m",
-    "ice3b",
-    "ice3m",
-    "ice3m",
-    "ice3eR"
+    "e320e",
+    "e320m",
+    "e320m",
+    "e320m",
+    "e320m",
+    "e320m",
+    "e320m",
+    "e320b",
+    "e320m",
+    "e320m",
+    "e320m",
+    "e320m",
+    "e320m",
+    "e320m",
+    "e320m",
+    "e320eR"
    ],
    "seats": 894,
    "phys": {
@@ -4246,8 +4262,8 @@
     "auxKW": 400,
     "wsp": true
    },
-   "desc": "Velaro e320 voor Londen–Parijs/Brussel/Amsterdam (hier als halve treinstam van 8 rijtuigen getoond).",
-   "lengthM": 200,
+   "desc": "Siemens Velaro e320 (Eurostar Class 374) voor Londen–Parijs/Brussel/Amsterdam: volledige treinstam van 16 rijtuigen (≈ 390 m). 9.5: eigen rijtuigmaten, ruitband, deurindeling en neus – geen ICE 3-geometrie meer.",
+   "lengthM": 389.5,
    "country": "FR",
    "volts": [
     "25kV",
@@ -4270,17 +4286,21 @@
    "shape": {
     "nose": {
      "hs": true,
-     "len": 5.8,
-     "tip": 0.26,
-     "wE": 2.6,
-     "wP": 0.5,
-     "tE": 1.35,
-     "tP": 0.62,
+     "len": 8,
+     "tip": 0.22,
+     "wE": 2.9,
+     "wP": 0.46,
+     "tE": 1.25,
+     "tP": 0.7,
      "ws": [
-      0.3,
-      0.66,
-      1.15
+      0.27,
+      0.64,
+      1.2
      ]
+    },
+    "head": {
+     "mask": "#0b0f16",
+     "maskPad": 0.18
     }
    }
   },
@@ -4388,7 +4408,7 @@
       },
       {
        "kind": "grille",
-       "f": 0.0,
+       "f": 0,
        "len": 3.2,
        "w": 1.1,
        "detail": 1
@@ -4641,7 +4661,7 @@
      "hs": true,
      "len": 3.6,
      "tip": 0.45,
-     "wE": 2.0,
+     "wE": 2,
      "wP": 0.5,
      "tE": 1.6,
      "tP": 0.55,
@@ -4821,7 +4841,7 @@
    "v90": true,
    "shape": {
     "nose": {
-     "len": 2.0,
+     "len": 2,
      "k": 0.55,
      "drop": 0.3,
      "wt": 0.12,
@@ -5332,7 +5352,7 @@
    "v90": true,
    "shape": {
     "nose": {
-     "len": 3.0,
+     "len": 3,
      "k": 0.38,
      "drop": 0.42,
      "wt": 0.26,
@@ -5419,7 +5439,7 @@
    "shape": {
     "nose": {
      "hs": true,
-     "len": 5.0,
+     "len": 5,
      "tip": 0.3,
      "wE": 2.4,
      "wP": 0.5,
@@ -5835,7 +5855,7 @@
      "hs": true,
      "len": 3.6,
      "tip": 0.45,
-     "wE": 2.0,
+     "wE": 2,
      "wP": 0.5,
      "tE": 1.6,
      "tP": 0.55,
@@ -6064,11 +6084,11 @@
     "wsp": true
    },
    "desc": "Dieseltreinstel van Arriva in Noord-Nederland en Limburg (GTW met aandrijfmodule).",
-   "lengthM": 36.0,
+   "lengthM": 36,
    "country": "NL",
    "carLen": {
-    "linte": 18.0,
-    "linteR": 18.0
+    "linte": 18,
+    "linteR": 18
    },
    "protect": [
     "ATB"
@@ -6173,7 +6193,7 @@
     },
     "head": {
      "lampStyle": "pair",
-     "lampY": 1.0,
+     "lampY": 1,
      "grille": true
     }
    }
@@ -6340,7 +6360,7 @@
     },
     "head": {
      "lampStyle": "pair",
-     "lampY": 1.0
+     "lampY": 1
     }
    }
   },
@@ -6397,8 +6417,8 @@
    "lengthM": 67.6,
    "country": "DE",
    "carLen": {
-    "mire": 17.0,
-    "mireR": 17.0,
+    "mire": 17,
+    "mireR": 17,
     "mirm": 16.8
    },
    "protect": [
@@ -6474,7 +6494,7 @@
     "wsp": true
    },
    "desc": "Tweedelig dieseltreinstel op niet-geëlektrificeerde lijnen.",
-   "lengthM": 45.0,
+   "lengthM": 45,
    "country": "DE",
    "carLen": {
     "linte": 22.5,
@@ -6893,8 +6913,8 @@
    "lengthM": 223.2,
    "country": "CH",
    "carLen": {
-    "ice3e": 27.0,
-    "ice3eR": 27.0,
+    "ice3e": 27,
+    "ice3eR": 27,
     "ice3m": 18.8
    },
    "protect": [
@@ -6913,7 +6933,7 @@
    "shape": {
     "nose": {
      "hs": true,
-     "len": 4.0,
+     "len": 4,
      "tip": 0.4,
      "wE": 1.8,
      "wP": 0.55,
@@ -7001,7 +7021,7 @@
    "shape": {
     "nose": {
      "hs": true,
-     "len": 3.0,
+     "len": 3,
      "tip": 0.48,
      "wE": 1.6,
      "wP": 0.6,
@@ -7067,7 +7087,7 @@
     "wsp": true
    },
    "desc": "Klassieke SBB-locomotief met EW IV-rijtuigen.",
-   "lengthM": 121.0,
+   "lengthM": 121,
    "country": "CH",
    "carLen": {
     "br101": 15.41
@@ -7233,10 +7253,10 @@
     "wsp": true
    },
    "desc": "Oostenrijkse locomotief met CityShuttle-rijtuigen en stuurstandrijtuig.",
-   "lengthM": 122.0,
+   "lengthM": 122,
    "country": "AT",
    "carLen": {
-    "br101": 16.0
+    "br101": 16
    },
    "protect": [
     "PZB"
@@ -7259,7 +7279,7 @@
     },
     "head": {
      "lampStyle": "pair",
-     "lampY": 1.0,
+     "lampY": 1,
      "topLamp": true
     }
    }
@@ -7319,8 +7339,8 @@
    "lengthM": 118.4,
    "country": "FR",
    "carLen": {
-    "dhce": 26.0,
-    "dhceR": 26.0,
+    "dhce": 26,
+    "dhceR": 26,
     "dhcm": 16.6
    },
    "protect": [
@@ -7403,12 +7423,12 @@
     "wsp": true
    },
    "desc": "Breed Transilien-treinstel met doorloop over de hele lengte (Paris-Nord/-Est).",
-   "lengthM": 121.0,
+   "lengthM": 121,
    "country": "FR",
    "carLen": {
     "core": 18.5,
     "coreR": 18.5,
-    "corm": 14.0
+    "corm": 14
    },
    "protect": [
     "KVB"
@@ -7593,7 +7613,7 @@
    "v90": true,
    "shape": {
     "nose": {
-     "len": 3.0,
+     "len": 3,
      "k": 0.48,
      "drop": 0.44,
      "wt": 0.16,
@@ -7685,7 +7705,7 @@
    "shape": {
     "nose": {
      "hs": true,
-     "len": 6.0,
+     "len": 6,
      "tip": 0.28,
      "wE": 2.8,
      "wP": 0.45,
@@ -7756,7 +7776,7 @@
    "lengthM": 98.8,
    "country": "ES",
    "carLen": {
-    "br101": 20.0,
+    "br101": 20,
     "ic_b": 13.14,
     "ic_a": 13.14
    },
@@ -7837,11 +7857,11 @@
     "wsp": true
    },
    "desc": "Viertelig diesel-intercitytreinstel van DSB.",
-   "lengthM": 84.0,
+   "lengthM": 84,
    "country": "DK",
    "carLen": {
-    "linte": 21.0,
-    "linteR": 21.0
+    "linte": 21,
+    "linteR": 21
    },
    "protect": [
     "ATC"
@@ -7920,7 +7940,7 @@
    "carLen": {
     "core": 21.6,
     "coreR": 21.6,
-    "corm": 21.0
+    "corm": 21
    },
    "protect": [
     "SHP"
@@ -8092,8 +8112,8 @@
    "country": "GB",
    "carLen": {
     "br101": 17.8,
-    "ic_b": 23.0,
-    "ic_a": 23.0
+    "ic_b": 23,
+    "ic_a": 23
    },
    "protect": [
     "AWS",
@@ -8174,7 +8194,7 @@
    "carLen": {
     "mire": 20.4,
     "mireR": 20.4,
-    "mirm": 20.0
+    "mirm": 20
    },
    "protect": [
     "AWS",
@@ -8258,7 +8278,7 @@
    "carLen": {
     "flre": 19.9,
     "flreR": 19.9,
-    "flrm": 15.0
+    "flrm": 15
    },
    "protect": [
     "ATB"
@@ -8325,7 +8345,7 @@
    "carLen": {
     "flre": 20.3,
     "flreR": 20.3,
-    "flrm": 15.0
+    "flrm": 15
    },
    "protect": [
     "ATB"
@@ -8388,12 +8408,12 @@
     "wsp": true
    },
    "desc": "Vierdelig klassiek treinstel uit de jaren 1970.",
-   "lengthM": 94.0,
+   "lengthM": 94,
    "country": "BE",
    "carLen": {
-    "mire": 24.0,
-    "mireR": 24.0,
-    "mirm": 23.0
+    "mire": 24,
+    "mireR": 24,
+    "mirm": 23
    },
    "protect": [
     "TBL1+",
@@ -8475,12 +8495,12 @@
     "wsp": true
    },
    "desc": "Klassiek tweedelig treinstel (\"klassiekers\") met vooruitstekende neus.",
-   "lengthM": 46.0,
+   "lengthM": 46,
    "country": "BE",
    "carLen": {
-    "mire": 23.0,
-    "mireR": 23.0,
-    "mirm": 23.0
+    "mire": 23,
+    "mireR": 23,
+    "mirm": 23
    },
    "protect": [
     "TBL1+",
@@ -8582,7 +8602,7 @@
    "v90": true,
    "shape": {
     "nose": {
-     "len": 1.0,
+     "len": 1,
      "k": 0.7,
      "drop": 0.18,
      "wt": 0.03,
@@ -8747,7 +8767,7 @@
    "v90": true,
    "shape": {
     "nose": {
-     "len": 1.0,
+     "len": 1,
      "k": 0.68,
      "drop": 0.2,
      "wt": 0.05,
@@ -8810,12 +8830,12 @@
     "wsp": true
    },
    "desc": "Regionaal treinstel van de laatste Bombardier-generatie.",
-   "lengthM": 72.0,
+   "lengthM": 72,
    "country": "DE",
    "carLen": {
-    "tl2e": 21.0,
-    "tl2eR": 21.0,
-    "tl2m": 15.0
+    "tl2e": 21,
+    "tl2eR": 21,
+    "tl2m": 15
    },
    "protect": [
     "PZB",
@@ -8891,11 +8911,11 @@
     "wsp": true
    },
    "desc": "Tweedelig dieseltreinstel (LINT 54).",
-   "lengthM": 54.0,
+   "lengthM": 54,
    "country": "DE",
    "carLen": {
-    "linte": 27.0,
-    "linteR": 27.0
+    "linte": 27,
+    "linteR": 27
    },
    "protect": [
     "PZB"
@@ -8961,7 +8981,7 @@
    "carLen": {
     "dhce": 26.1,
     "dhceR": 26.1,
-    "dhcm": 25.0
+    "dhcm": 25
    },
    "protect": [
     "ZUB",
@@ -9067,7 +9087,7 @@
     },
     "head": {
      "lampStyle": "pair",
-     "lampY": 1.0
+     "lampY": 1
     }
    }
   },
@@ -9125,12 +9145,12 @@
     "wsp": true
    },
    "desc": "Groen-koperen treinstel van de Südostbahn (Voralpen-Express, Gotthard-Panorama).",
-   "lengthM": 130.0,
+   "lengthM": 130,
    "country": "CH",
    "carLen": {
-    "flre": 20.0,
-    "flreR": 20.0,
-    "flrm": 15.0
+    "flre": 20,
+    "flreR": 20,
+    "flrm": 15
    },
    "protect": [
     "ZUB",
@@ -9293,7 +9313,7 @@
      "drop": 0.62,
      "wt": 0.05,
      "ws": 0.84,
-     "round": 0.0
+     "round": 0
     },
     "head": {
      "lampStyle": "pair",
@@ -9353,12 +9373,12 @@
     "wsp": true
    },
    "desc": "Lagevloer-treinstel van TER met de \"eenden\"-kop.",
-   "lengthM": 108.0,
+   "lengthM": 108,
    "country": "FR",
    "carLen": {
-    "core": 20.0,
-    "coreR": 20.0,
-    "corm": 17.0
+    "core": 20,
+    "coreR": 20,
+    "corm": 17
    },
    "protect": [
     "KVB"
@@ -9608,11 +9628,11 @@
     "wsp": true
    },
    "desc": "Italiaanse hogesnelheidstrein met twee motorkoppen (Frecciarossa vóór de ETR 1000).",
-   "lengthM": 301.0,
+   "lengthM": 301,
    "country": "IT",
    "carLen": {
-    "ice3e": 20.0,
-    "ice3eR": 20.0,
+    "ice3e": 20,
+    "ice3eR": 20,
     "ice3m": 26.1
    },
    "protect": [
@@ -9632,7 +9652,7 @@
      "hs": true,
      "len": 5.4,
      "tip": 0.24,
-     "wE": 2.0,
+     "wE": 2,
      "wP": 0.62,
      "tE": 1.15,
      "tP": 0.72,
@@ -9707,8 +9727,8 @@
    "lengthM": 197.7,
    "country": "ES",
    "carLen": {
-    "ice3e": 20.0,
-    "ice3eR": 20.0,
+    "ice3e": 20,
+    "ice3eR": 20,
     "ice3m": 13.14
    },
    "protect": [
@@ -9735,7 +9755,7 @@
      "ws": [
       0.36,
       0.7,
-      1.0
+      1
      ]
     }
    }
@@ -9872,12 +9892,12 @@
     "wsp": true
    },
    "desc": "Øresundstreinstel (Kopenhagen–Malmö) met koppelbare kop.",
-   "lengthM": 78.0,
+   "lengthM": 78,
    "country": "DK",
    "carLen": {
-    "core": 26.0,
-    "coreR": 26.0,
-    "corm": 26.0
+    "core": 26,
+    "coreR": 26,
+    "corm": 26
    },
    "protect": [
     "ATC"
@@ -9958,12 +9978,12 @@
     "wsp": true
    },
    "desc": "Pools regionaal treinstel van Newag.",
-   "lengthM": 87.0,
+   "lengthM": 87,
    "country": "PL",
    "carLen": {
     "mire": 19.5,
     "mireR": 19.5,
-    "mirm": 16.0
+    "mirm": 16
    },
    "protect": [
     "SHP"
@@ -10041,7 +10061,7 @@
     "wsp": true
    },
    "desc": "Dubbeldeks-intercitytreinstel van ČD.",
-   "lengthM": 132.0,
+   "lengthM": 132,
    "country": "CZ",
    "carLen": {
     "kisse": 26.4,
@@ -10123,12 +10143,12 @@
     "wsp": true
    },
    "desc": "Dubbeldeks-voorstadtrein rond Boedapest.",
-   "lengthM": 156.0,
+   "lengthM": 156,
    "country": "HU",
    "carLen": {
-    "kisse": 26.0,
-    "kisseR": 26.0,
-    "kissm": 26.0
+    "kisse": 26,
+    "kisseR": 26,
+    "kissm": 26
    },
    "protect": [
     "EVM"
@@ -10453,8 +10473,8 @@
    "lengthM": 104.8,
    "country": "ES",
    "carLen": {
-    "mire": 27.0,
-    "mireR": 27.0,
+    "mire": 27,
+    "mireR": 27,
     "mirm": 25.4
    },
    "protect": [
@@ -10642,7 +10662,7 @@
      "drop": 0.62,
      "wt": 0.05,
      "ws": 0.84,
-     "round": 0.0
+     "round": 0
     },
     "head": {
      "lampStyle": "pair",
@@ -10877,7 +10897,7 @@
     "wsp": true
    },
    "desc": "Eurosprinter-goederenlocomotief van DB Cargo.",
-   "lengthM": 256.0,
+   "lengthM": 256,
    "country": "DE",
    "carLen": {
     "br185": 19.58
@@ -10904,7 +10924,7 @@
     },
     "head": {
      "lampStyle": "pair",
-     "lampY": 1.0
+     "lampY": 1
     }
    }
   },
@@ -11099,12 +11119,12 @@
     "wsp": true
    },
    "desc": "Tweedelige versie van de 425-familie.",
-   "lengthM": 34.0,
+   "lengthM": 34,
    "country": "DE",
    "carLen": {
-    "mire": 17.0,
-    "mireR": 17.0,
-    "mirm": 17.0
+    "mire": 17,
+    "mireR": 17,
+    "mirm": 17
    },
    "protect": [
     "PZB"
@@ -11282,8 +11302,8 @@
    "lengthM": 221.4,
    "country": "DE",
    "carLen": {
-    "ice3e": 19.0,
-    "ice3eR": 19.0,
+    "ice3e": 19,
+    "ice3eR": 19,
     "ice3m": 13.1
    },
    "protect": [
@@ -11560,7 +11580,7 @@
     },
     "head": {
      "lampStyle": "pair",
-     "lampY": 1.0
+     "lampY": 1
     }
    }
   },
@@ -11619,12 +11639,12 @@
     "wsp": true
    },
    "desc": "Nieuwe dubbeldeks-TGV (in dienst sinds 2025).",
-   "lengthM": 182.0,
+   "lengthM": 182,
    "country": "FR",
    "carLen": {
-    "ice3e": 21.0,
-    "ice3eR": 21.0,
-    "ice3m": 20.0
+    "ice3e": 21,
+    "ice3eR": 21,
+    "ice3m": 20
    },
    "protect": [
     "TVM",
@@ -11642,9 +11662,9 @@
    "shape": {
     "nose": {
      "hs": true,
-     "len": 7.0,
+     "len": 7,
      "tip": 0.3,
-     "wE": 3.0,
+     "wE": 3,
      "wP": 0.4,
      "tE": 1.25,
      "tP": 0.7,
@@ -11794,12 +11814,12 @@
     "wsp": true
    },
    "desc": "Ex-Fyra V250, als Frecciargento ETR 700 in Italië.",
-   "lengthM": 204.0,
+   "lengthM": 204,
    "country": "IT",
    "carLen": {
-    "ice3e": 27.0,
-    "ice3eR": 27.0,
-    "ice3m": 25.0
+    "ice3e": 27,
+    "ice3eR": 27,
+    "ice3m": 25
    },
    "protect": [
     "SCMT",
@@ -11888,7 +11908,7 @@
    "carLen": {
     "icete": 27.2,
     "iceteR": 27.2,
-    "icetm": 25.0
+    "icetm": 25
    },
    "protect": [
     "SCMT",
@@ -11908,7 +11928,7 @@
    "shape": {
     "nose": {
      "hs": true,
-     "len": 5.0,
+     "len": 5,
      "tip": 0.3,
      "wE": 2.4,
      "wP": 0.5,
@@ -11976,12 +11996,12 @@
     "wsp": true
    },
    "desc": "Kopenhaagse S-tog (in werkelijkheid 1650 V DC; hier vereenvoudigd).",
-   "lengthM": 162.0,
+   "lengthM": 162,
    "country": "DK",
    "carLen": {
-    "mire": 21.0,
-    "mireR": 21.0,
-    "mirm": 20.0
+    "mire": 21,
+    "mireR": 21,
+    "mirm": 20
    },
    "protect": [
     "ATC"
@@ -12066,7 +12086,7 @@
    "carLen": {
     "kisse": 27.2,
     "kisseR": 27.2,
-    "kissm": 27.0
+    "kissm": 27
    },
    "protect": [
     "ATC"
@@ -12249,7 +12269,7 @@
    "v90": true,
    "shape": {
     "nose": {
-     "len": 3.0,
+     "len": 3,
      "k": 0.42,
      "drop": 0.52,
      "wt": 0.18,
@@ -12416,7 +12436,7 @@
    "v90": true,
    "shape": {
     "nose": {
-     "len": 1.0,
+     "len": 1,
      "k": 0.7,
      "drop": 0.18,
      "wt": 0.05,
@@ -12425,7 +12445,7 @@
     },
     "head": {
      "lampStyle": "quad",
-     "lampY": 1.0
+     "lampY": 1
     }
    }
   },
@@ -12484,7 +12504,7 @@
    "carLen": {
     "mire": 20.4,
     "mireR": 20.4,
-    "mirm": 20.0
+    "mirm": 20
    },
    "protect": [
     "AWS",
@@ -12729,12 +12749,12 @@
     "wsp": true
    },
    "desc": "Historisch treinstel met de beroemde ronde \"hondekop\" (museumrit).",
-   "lengthM": 52.0,
+   "lengthM": 52,
    "country": "NL",
    "carLen": {
-    "mire": 26.0,
-    "mireR": 26.0,
-    "mirm": 25.0
+    "mire": 26,
+    "mireR": 26,
+    "mirm": 25
    },
    "protect": [
     "ATB"
@@ -12993,7 +13013,7 @@
     "wsp": true
    },
    "desc": "De oorspronkelijke Eurostar door de Kanaaltunnel (TGV-afgeleid, langere neus).",
-   "lengthM": 194.0,
+   "lengthM": 194,
    "country": "GB",
    "carLen": {
     "ice3e": 22.2,
@@ -13082,7 +13102,7 @@
     "wsp": true
    },
    "desc": "Tweedelig dieseltreinstel op niet-geëlektrificeerde Belgische lijnen.",
-   "lengthM": 51.0,
+   "lengthM": 51,
    "country": "BE",
    "carLen": {
     "linte": 25.5,
@@ -13187,7 +13207,7 @@
      "drop": 0.3,
      "wt": 0.12,
      "ws": 0.78,
-     "round": 0.0
+     "round": 0
     },
     "head": {
      "lampStyle": "pair",
@@ -13425,7 +13445,7 @@
    "carLen": {
     "mire": 22.95,
     "mireR": 22.95,
-    "mirm": 22.0
+    "mirm": 22
    },
    "protect": [
     "PZB"
@@ -13583,7 +13603,7 @@
     "wsp": true
    },
    "desc": "Lagevloer-motorwagen RegioShuttle (enkelvoudig).",
-   "lengthM": 51.0,
+   "lengthM": 51,
    "country": "DE",
    "carLen": {
     "linte": 25.5,
@@ -13754,7 +13774,7 @@
    "carLen": {
     "mire": 25.2,
     "mireR": 25.2,
-    "mirm": 25.0
+    "mirm": 25
    },
    "protect": [
     "ZUB",
@@ -13837,12 +13857,12 @@
     "wsp": true
    },
    "desc": "Dubbeldeks-intercitytreinstel met wankelcompensatie.",
-   "lengthM": 208.0,
+   "lengthM": 208,
    "country": "CH",
    "carLen": {
-    "kisse": 26.0,
-    "kisseR": 26.0,
-    "kissm": 26.0
+    "kisse": 26,
+    "kisseR": 26,
+    "kissm": 26
    },
    "protect": [
     "ZUB",
@@ -14118,7 +14138,7 @@
      "ws": [
       0.26,
       0.6,
-      1.0
+      1
      ]
     }
    }
@@ -14170,11 +14190,11 @@
     "wsp": true
    },
    "desc": "Dieseltreinstel van de TER (X-TER).",
-   "lengthM": 50.0,
+   "lengthM": 50,
    "country": "FR",
    "carLen": {
-    "linte": 25.0,
-    "linteR": 25.0
+    "linte": 25,
+    "linteR": 25
    },
    "protect": [
     "KVB"
@@ -14248,12 +14268,12 @@
     "wsp": true
    },
    "desc": "Dubbeldeks-TER-treinstel van de nieuwe generatie.",
-   "lengthM": 77.0,
+   "lengthM": 77,
    "country": "FR",
    "carLen": {
-    "dhce": 26.0,
-    "dhceR": 26.0,
-    "dhcm": 25.0
+    "dhce": 26,
+    "dhceR": 26,
+    "dhcm": 25
    },
    "protect": [
     "KVB"
@@ -14268,7 +14288,7 @@
    "v90": true,
    "shape": {
     "nose": {
-     "len": 2.0,
+     "len": 2,
      "k": 0.5,
      "drop": 0.4,
      "wt": 0.12,
@@ -14366,7 +14386,7 @@
      "drop": 0.32,
      "wt": 0.05,
      "ws": 0.84,
-     "round": 0.0
+     "round": 0
     },
     "head": {
      "lampStyle": "pair",
@@ -14512,12 +14532,12 @@
     "wsp": true
    },
    "desc": "Driedelig regionaal treinstel (ontwerp Giugiaro).",
-   "lengthM": 51.0,
+   "lengthM": 51,
    "country": "IT",
    "carLen": {
     "core": 17.5,
     "coreR": 17.5,
-    "corm": 16.0
+    "corm": 16
    },
    "protect": [
     "SCMT"
@@ -14596,7 +14616,7 @@
     "wsp": true
    },
    "desc": "Intercity-locomotief van Trenitalia.",
-   "lengthM": 125.0,
+   "lengthM": 125,
    "country": "IT",
    "carLen": {
     "br101": 19.4
@@ -14679,7 +14699,7 @@
     "wsp": true
    },
    "desc": "Tweespanningslocomotief (Eurosprinter-voorloper) op de AVE-lijn.",
-   "lengthM": 126.0,
+   "lengthM": 126,
    "country": "ES",
    "carLen": {
     "br101": 20.38
@@ -14707,7 +14727,7 @@
     },
     "head": {
      "lampStyle": "pair",
-     "lampY": 1.0
+     "lampY": 1
     }
    }
   },
@@ -14762,12 +14782,12 @@
     "wsp": true
    },
    "desc": "Media Distancia-treinstel van CAF.",
-   "lengthM": 132.0,
+   "lengthM": 132,
    "country": "ES",
    "carLen": {
-    "mire": 27.0,
-    "mireR": 27.0,
-    "mirm": 26.0
+    "mire": 27,
+    "mireR": 27,
+    "mirm": 26
    },
    "protect": [
     "ASFA",
@@ -14850,7 +14870,7 @@
    "lengthM": 128.7,
    "country": "DK",
    "carLen": {
-    "br146": 21.0
+    "br146": 21
    },
    "protect": [
     "ATC"
@@ -15121,7 +15141,7 @@
    "v90": true,
    "shape": {
     "nose": {
-     "len": 1.0,
+     "len": 1,
      "k": 0.7,
      "drop": 0.2,
      "wt": 0.06,
@@ -15259,7 +15279,7 @@
     "wsp": true
    },
    "desc": "Tweeassige railbus, symbool van de Tsjechische lokaallijnen.",
-   "lengthM": 37.0,
+   "lengthM": 37,
    "country": "CZ",
    "carLen": {
     "linte": 18.5,
@@ -15505,7 +15525,7 @@
    "carLen": {
     "mire": 20.65,
     "mireR": 20.65,
-    "mirm": 20.0
+    "mirm": 20
    },
    "protect": [
     "AWS",
@@ -15522,7 +15542,7 @@
    "v90": true,
    "shape": {
     "nose": {
-     "len": 3.0,
+     "len": 3,
      "k": 0.4,
      "drop": 0.54,
      "wt": 0.18,
@@ -15767,7 +15787,7 @@
    "v90": true,
    "shape": {
     "nose": {
-     "len": 1.0,
+     "len": 1,
      "k": 0.72,
      "drop": 0.22,
      "wt": 0.04,

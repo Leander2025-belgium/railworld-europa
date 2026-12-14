@@ -51,6 +51,11 @@ function def0(code, train) {
     case 'ice3e': return ice({ noseF: 'ice3', doors: [-Lc / 2 + 2.4], bogies: [Lc / 2 - 9.0, -Lc / 2 + 3.2], interior: 'ice1st', cab: 'ice', winInsetF: 2.4, lounge: true });
     case 'ice3m': return ice({ doors: [-Lc / 2 + 2.4], interior: 'ice2nd', panto: train.variant === '406' && /m/.test(code) ? [] : [] });
     case 'ice3b': return ice({ doors: [-Lc / 2 + 2.4], interior: 'bistro' });
+    // 9.5: Siemens Velaro e320 (Eurostar Class 374) – eigen rijtuigen: 16 rijtuigen, kop 25,5 m, tussen 24,2 m, hoogte 3,89 m,
+    // één deur per zijde, doorlopende donkere ruitband, lagere en langere neus met donker masker (geen ICE 3-vorm meer).
+    case 'e320e': return ice({ noseF: 'e320', H: 2.91, doors: [-Lc / 2 + 2.6], bogies: [Lc / 2 - 9.4, -Lc / 2 + 3.0], interior: 'ice1st', cab: 'ice', winInsetF: 2.6, winStyle: 'band', win: [{ y: 1.02, h: 0.82 }], stripes: [{ y: 0.22, h: 0.1, c: hex(lv.stripe) }], mask: lv.window || '#0b0f16' });
+    case 'e320m': return ice({ H: 2.91, doors: [-Lc / 2 + 2.6], interior: 'ice2nd', winStyle: 'band', win: [{ y: 1.02, h: 0.82 }], stripes: [{ y: 0.22, h: 0.1, c: hex(lv.stripe) }] });
+    case 'e320b': return ice({ H: 2.91, doors: [-Lc / 2 + 2.6], interior: 'bistro', winStyle: 'band', win: [{ y: 1.02, h: 0.82 }], stripes: [{ y: 0.22, h: 0.1, c: hex(lv.stripe) }] });
     case 'icete': return ice({ noseF: 'iceT', doors: [-Lc / 2 + 2.6], bogies: [Lc / 2 - 7.6, -Lc / 2 + 3.2], interior: 'ice1st', cab: 'ice', winInsetF: 2.2 });
     case 'icetm': return ice({ interior: 'ice2nd' }); case 'icetb': return ice({ interior: 'bistro' });
     case 'ice4e': return ice({ H: 3.1, W: 2.85, noseF: 'ice4', doors: [-Lc / 2 + 2.8], bogies: [Lc / 2 - 7.6, -Lc / 2 + 3.4], interior: 'ice1st', cab: 'ice', winInsetF: 2.2, stripes: [{ y: 0.28, h: 0.32, c: hex(lv.stripe) }] });
@@ -82,6 +87,12 @@ function def0(code, train) {
     case 'dosto': case 'dosto_ic': return dostoB({ interior: 'dosto' });
     case 'dosto_ctrl': return dostoB({ noseF: 'dosto', interior: 'dosto', cab: 'loco', winInsetF: 2.2 });
     case 'kisse': return dostoB({ noseF: 'kiss', W: 2.8, by: 0.55, bogies: [Lc / 2 - 6, -Lc / 2 + 2.2], doors: [-Lc / 2 + 6.5], interior: 'dosto', cab: 'emu', winInsetF: 3.5, stripes: [{ y: 0.05, h: 0.3, c: hex(lv.stripe) }] });
+    // 9.5: NS VIRM (Bombardier/Talbot) – eigen rijtuigen: kop 27,3 m, tussen 26,9 m, twee deuren per zijde boven de draaistellen
+    // (instap op tussenniveau), extra ruiten op tussenniveau, stompe kop met grote schuine voorruit (geen KISS-vorm meer).
+    case 'virme': return dostoB({ noseF: 'virm', W: 2.81, by: 0.6, H: 4.1, bogies: [Lc / 2 - 4.4, -Lc / 2 + 2.4], doors: [Lc / 2 - 5.6, -Lc / 2 + 2.6], interior: 'dosto', cab: 'emu', winInsetF: 6.4,
+      win: [{ y: 0.72, h: 0.8, single: 1.55, pitch: 2.2 }, { y: 2.4, h: 0.85, single: 1.55, pitch: 2.2 }], stripes: [{ y: 0.0, h: 0.42, c: hex(lv.stripe) }] });
+    case 'virmm': return dostoB({ W: 2.81, by: 0.6, H: 4.1, bogies: [Lc / 2 - 2.4, -Lc / 2 + 2.4], doors: [Lc / 2 - 2.6, -Lc / 2 + 2.6], interior: 'dosto', panto: [],
+      win: [{ y: 0.72, h: 0.8, single: 1.55, pitch: 2.2 }, { y: 2.4, h: 0.85, single: 1.55, pitch: 2.2 }], stripes: [{ y: 0.0, h: 0.42, c: hex(lv.stripe) }] });
     case 'kissm': return dostoB({ bogies: [Lc / 2 - 2.2, -Lc / 2 + 2.2], doors: [-Lc / 2 + 6.5], interior: 'dosto', panto: [] });
     case 'dhce': return emu({ noseF: 'smooth', doors: [-Lc / 2 + 4.5, Lc / 2 - 7], interior: 'regio', cab: 'emu', winInsetF: 2.6 });
     case 'dhcm': return dostoB({ by: 0.55, doors: [-Lc / 2 + 6, Lc / 2 - 6], interior: 'dosto', stripes: [{ y: 0.05, h: 0.3, c: hex(lv.stripe) }] });

@@ -84,9 +84,14 @@ jobs:
           $s2 = Start-Process -FilePath "$dir\railworld-europe.exe" -ArgumentList "--smoke-test","--standalone","--smoke-out=$env:RUNNER_TEMP\smoke-windows-standalone.json" -Wait -PassThru
           Get-Content "$env:RUNNER_TEMP\smoke-windows-standalone.json"
           if ($s2.ExitCode -ne 0) { throw "starttest zonder server mislukt ($($s2.ExitCode))" }
-          $u = Start-Process -FilePath "$dir\Uninstall RailWorld Europe.exe" -ArgumentList "/S" -Wait -PassThru
-          Start-Sleep -Seconds 5
+          Get-ChildItem $dir | Select-Object -ExpandProperty Name | Out-String | Write-Host
+          $un = Get-ChildItem "$dir\Uninstall*.exe" | Select-Object -First 1
+          if (!$un) { throw "geen uninstaller gevonden in $dir" }
+          Start-Process -FilePath $un.FullName -ArgumentList "/S" -Wait | Out-Null
+          # de NSIS-uninstaller kopieert zichzelf naar %TEMP% en werkt daar verder: wachten tot de bestanden weg zijn
+          for ($i = 0; $i -lt 60 -and (Test-Path "$dir\railworld-europe.exe"); $i++) { Start-Sleep -Seconds 2 }
           if (Test-Path "$dir\railworld-europe.exe") { throw "verwijderen mislukt" }
+          if (Test-Path $lnk) { throw "snelkoppeling in het startmenu na verwijderen nog aanwezig" }
           "verwijderd: ok" | Tee-Object -Append -FilePath "$env:RUNNER_TEMP\shortcuts.txt"
           $sig = Get-AuthenticodeSignature $exe.FullName
           "authenticode: $($sig.Status)" | Tee-Object -FilePath "$env:RUNNER_TEMP\signature.txt"
