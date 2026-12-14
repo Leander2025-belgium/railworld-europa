@@ -80,7 +80,7 @@ class App {
   }
   keys(g) {
     const I = this.input;
-    if (I.hit('Escape') || I.hit('PadStart')) { if (!document.getElementById('modal').hidden) { this.ui.closeModal(); g.paused = false; } else this.ui.pauseMenu(); }
+    if (I.hit('Escape') || I.hit('PadStart')) { const ph = document.getElementById('phone'); if (ph && !ph.hidden && document.getElementById('modal').hidden) ph.hidden = true; /* 9.3: Escape sluit eerst de RailPhone */ else if (!document.getElementById('modal').hidden) { this.ui.closeModal(); g.paused = false; } else this.ui.pauseMenu(); }
     if (!document.getElementById('modal').hidden) return;
     if (I.hit('KeyC') || I.hit('PadBack')) { const L = CAMS[g.mode].filter(c => (c !== 'fp' && c !== 'tp') || g.player.space); const i = L.indexOf(g.camMode); g.setCam(L[(i + 1) % L.length]); if (g.updateInsideVisibility) g.updateInsideVisibility(); this.ui.toast('🎥 ' + t('cam.' + g.camMode)); }
     for (let k = 1; k <= 9; k++) if (I.hit('Digit' + k) && g.mode !== 'driver' && g.camMode !== 'photo') { const L = CAMS[g.mode]; if (L[k - 1]) { g.setCam(L[k - 1]); g.updateInsideVisibility?.(); } }
