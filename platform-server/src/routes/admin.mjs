@@ -45,10 +45,10 @@ export function registerAdminRoutes(app) {
       (SELECT count(*) FROM licenses WHERE revoked_at IS NULL AND (expires_at IS NULL OR expires_at > now()))::int licenses,
       (SELECT count(*) FROM downloads WHERE at > now() - interval '1 day')::int downloads24h,
       (SELECT count(*) FROM downloads WHERE at > now() - interval '7 days')::int downloads7d,
-      (SELECT count(*) FROM tickets WHERE status IN ('open','pending'))::int openTickets,
+      (SELECT count(*) FROM tickets WHERE status IN ('open','pending'))::int "openTickets",
       (SELECT count(*) FROM saves)::int saves,
-      pg_database_size(current_database())::bigint dbBytes,
-      (SELECT count(*) FROM pg_stat_activity WHERE datname = current_database())::int dbConnections`);
+      pg_database_size(current_database())::bigint "dbBytes",
+      (SELECT count(*) FROM pg_stat_activity WHERE datname = current_database())::int "dbConnections"`);
     const byType = await db.all(`SELECT type_id, count(*)::int n FROM licenses WHERE revoked_at IS NULL AND (expires_at IS NULL OR expires_at > now()) GROUP BY type_id ORDER BY n DESC`);
     const signups = await db.all(`SELECT date_trunc('day', created_at)::date d, count(*)::int n FROM users WHERE created_at > now() - interval '30 days' GROUP BY 1 ORDER BY 1`);
     return { counts: c, licensesByType: byType, signups30d: signups, api: app.metrics.summary(), db: { pingMs: await db.ping(), pool: db.stats() }, system: systemStats(cfg), version: cfg.version };

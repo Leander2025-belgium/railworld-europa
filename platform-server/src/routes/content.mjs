@@ -90,7 +90,7 @@ export function registerContentRoutes(app) {
   r.get('/api/internal/authz', async (ctx) => {
     const uri = String(ctx.req.headers['x-original-uri'] || ''); const p = uri.split('?')[0]; if (!p.startsWith('/play/')) return { status: 204, body: '' };
     let rel; try { rel = decodeURIComponent(p.slice(6)); } catch { return { status: 400, body: '' }; }
-    const d = await decide(ctx, rel); return { status: d.code === 200 ? 204 : d.code, body: '', headers: { 'X-RW-Reason': d.reason || '' } };
+    const d = await decide(ctx, rel); return { status: d.code === 200 ? 204 : d.code === 404 ? 403 : d.code, body: '', headers: { 'X-RW-Reason': d.reason || '' } };
   }, { public: true, duringMaintenance: true, noIpLimit: true });
 
   // Asset Streaming 2.0 – manifest gefilterd op de rechten van dit account. Bestanden zonder recht staan erin als 'locked'

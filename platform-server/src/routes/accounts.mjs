@@ -126,12 +126,15 @@ export function registerAccountRoutes(app) {
   }, { auth: true, rate: AUTH_RATE });
 
   // ------------------------------------------------------------ profiel
-  r.get('/api/me', async (ctx) => {
+  const meHandler = async (ctx) => {
     const u = await db.one(`SELECT id, email, username, role, locale, email_verified_at, totp_enabled_at, created_at, last_login_at, (avatar IS NOT NULL) AS has_avatar FROM users WHERE id = $1`, [ctx.user.user_id]);
     const lic = await app.licenses.summary(u.id);
     return { user: { id: u.id, email: u.email, username: u.username, role: u.role, locale: u.locale, emailVerified: !!u.email_verified_at, mfaEnabled: !!u.totp_enabled_at, createdAt: u.created_at, lastLoginAt: u.last_login_at, avatar: u.has_avatar ? '/api/me/avatar' : null },
       session: { kind: ctx.user.kind, csrf: ctx.user.csrf, mfaPending: ctx.user.pending_mfa }, license: lic };
-  }, { auth: true, allowPendingMfa: true, duringMaintenance: true });
+  };
+  r.get('/api/me', meHandler, { auth: true, allowPendingMfa: true, duringMaintenance: true });
+  // zelfde als /api/me, maar 200 met user:null als niemand ingelogd is (geen 401-ruis in de browserconsole)
+  r.get('/api/auth/session', async (ctx) => ctx.user ? meHandler(ctx) : { user: null }, { public: true, duringMaintenance: true });
   r.patch('/api/me', async (ctx) => {
     const { username, locale } = ctx.body; const sets = [], vals = [ctx.user.user_id];
     if (username !== undefined) { if (typeof username !== 'string' || !USER.test(username)) throw bad('invalid_username'); vals.push(username); sets.push(`username = $${vals.length}`); }

@@ -1,0 +1,3 @@
+/* Control Center: compactere tabellen en bredere weergave */
+body.admin main{max-width:1400px}body.admin table{font-size:.9rem}body.admin .card{margin-bottom:14px}body.admin details{border-bottom:1px solid var(--line);padding:6px 0}body.admin summary{cursor:pointer}
+body.admin .main-nav a{padding:4px 2px}body.admin form{max-width:640px}

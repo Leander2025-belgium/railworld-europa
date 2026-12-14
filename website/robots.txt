@@ -1,0 +1,5 @@
+User-agent: *
+Disallow: /admin/
+Disallow: /play/
+Disallow: /api/
+Disallow: /dl/
