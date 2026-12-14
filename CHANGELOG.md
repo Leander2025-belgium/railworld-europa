@@ -1,5 +1,23 @@
 # Changelog
 
+## 9.4 – ONLINE PLATFORM (branch `online-platform-94`)
+Installatie: `docs/DEPLOYMENT-94.md`. Wat ontbreekt of niet getest is: `LIMITATIONS.md` (sectie 9.4).
+- **Platformserver (`platform-server/`):** Node + PostgreSQL 16, zonder framework. Accounts (registratie, e-mailverificatie, wachtwoord vergeten/wijzigen, avatar, sessies, apparaten, login-geschiedenis, export, verwijdering), 2FA (TOTP) met herstelcodes, Argon2id, HttpOnly-cookies, CSRF-token, snelheidslimieten, accountvergrendeling, auditlog.
+- **Licenties:** zes types met rechten per route/land/trein, codes (alleen als hash bewaard), verlengen/upgraden/intrekken, apparaatlimieten, ondertekende offline licenties (Ed25519, privésleutel alleen op de server), tijdelijke downloadlinks (HMAC + nginx X-Accel, optioneel private R2).
+- **Beschermde game:** `/play/` controleert elk bestand via nginx `auth_request`; online-poort in de game (inloggen, 2FA, code inwisselen, 7 dagen offline-respijt). De ZIP/lokale versie blijft zonder account speelbaar.
+- **Cloud Save:** meerdere slots, versies, herstelpunten, conflictdetectie (baseVersion), offline saves die later synchroniseren.
+- **Asset Streaming 2.0:** per rit alleen route + trein ophalen, SHA-256, hervatten, reparatie, opslaglimiet; downloads met stilstand-bewaking en herhalen (lopen niet meer vast).
+- **Website** in NL/EN/FR/DE (home, over, spelen, downloads, nieuws, changelog, vereisten, screenshots, account, licenties, support, status, privacy, voorwaarden) en **Control Center 2.0** (`/admin/`, verplicht 2FA, zonder Docker-socket).
+- **Betalingen:** Mollie/Stripe alleen in testmodus; live geblokkeerd zonder expliciete toestemming.
+- **Mobile Edition:** rijhendel, knoppen, zwevende joystick, multi-touch, safe area, compacte HUD; profielen Mobile Battery Saver / Balanced / Quality / Tablet / Desktop Ultra.
+- **Docker-installatie (`deploy/`):** preflight (verandert niets), install, update met automatische rollback, rollback, dagelijkse en versleutelde back-ups, getest herstel, healthchecks, limieten, monitoring; raakt geen andere diensten of de Cloudflare-configuratie aan.
+- **Gamefixes (F15):**
+  - zwevende bovenleiding in Oostende: masten ontbraken onder een "hal" die er niet is, en dunne draden vielen zonder anti-aliasing uiteen in streepjes (nu ook 1-pixellijnen);
+  - spoor liep voorbij het kopgebouw van kopstations door (uitloop in de routedata); het eindigt nu aan stootjukken, en de passagiersstart staat op het plein in plaats van op het spoor;
+  - omroepen, vertrekborden, binnenschermen en conducteur in de taal van het station (Vlaanderen NL, Wallonië FR, Brussel FR+NL, Oostkantons DE, Zwitserland per taalgebied, andere landen de landstaal) in plaats van altijd Duits;
+  - versie en aantallen in het menu kloppen weer (175 routes, 15 landen, 196 treintypes).
+- **Belastingstest** (`platform-server/test/loadtest.mjs`, alleen lokaal in de sandbox; `docs/tests-9.4/loadtest.md`). Gevonden en opgelost: deadlock in de verbindingspool bij gelijktijdige eerste cloud saves (100 VU's: 98× HTTP 500 → 0). nginx antwoordt bij een snelheidslimiet nu met 429 in plaats van 503.
+
 ## 9.3 – OPEN WORLD LIFE (branch `open-world-93`)
 Plan en architectuur: `docs/PLAN-9.3.md`. Wat ontbreekt of benaderd is: `LIMITATIONS.md` (sectie 9.3).
 - **Stadslaag (Reality World Engine 3.0, `src/city/`):**

@@ -177,7 +177,7 @@ export class World {
     if (!this.post(msg)) this.failPending(id, 'post');
   }
   disposeChunk(ch) {
-    ch.dead = true; if (ch.anim) for (const i of ch.anim) this.W.assets?.release(i); if (ch.group) { unanchor(ch.group); this.scene.remove(ch.group); ch.group.traverse(o => { if (o.isInstancedMesh && o.userData.asset) { o.dispose(); return; } if (o.isMesh || o.isInstancedMesh) { if (o.geometry && !o.geometry.userData.shared) o.geometry.dispose(); if (o.material && o.material.userData && o.material.userData.chunkOwned) { o.material.userData.lt?.tex.dispose(); o.material.dispose(); } } }); }
+    ch.dead = true; if (ch.anim) for (const i of ch.anim) this.W.assets?.release(i); if (ch.group) { unanchor(ch.group); this.scene.remove(ch.group); ch.group.traverse(o => { if (o.isInstancedMesh && o.userData.asset) { o.dispose(); return; } if (o.isMesh || o.isInstancedMesh || o.isLine) { if (o.geometry && !o.geometry.userData.shared) o.geometry.dispose(); if (o.material && o.material.userData && o.material.userData.chunkOwned) { o.material.userData.lt?.tex.dispose(); o.material.dispose(); } } }); }
     if (ch.dyn) for (const d of ch.dyn.disposables) d.dispose?.();
     this.chunks.delete(ch.i); this.stats.disposed++; if (this.onChunkDispose) this.onChunkDispose(ch);
   }

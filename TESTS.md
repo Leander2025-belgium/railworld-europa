@@ -1,6 +1,36 @@
-# Testoverzicht – RAILWORLD EUROPE 9.3 — OPEN WORLD LIFE (oudere secties onderaan)
+# Testoverzicht – RAILWORLD EUROPE 9.4 — ONLINE PLATFORM (oudere secties onderaan)
 
 Alle resultaten zijn echt uitgevoerd in de ontwikkelomgeving: Linux-container, Node 22, Chromium met **SwiftShader (software-rendering)**. Er is geen echte GPU, geen Safari, geen macOS/M4, geen Windows en geen smartphone gebruikt. FPS-waarden uit deze omgeving zeggen niets over echte hardware.
+
+## 9.4 Online Platform (2026-12-14)
+
+**Omgeving:** de sandbox, met Chromium en SwiftShader (software-rendering, geen echte GPU). Telefoons zijn **emulaties** (Playwright-apparaatprofielen), geen echte toestellen. De server draaide als Docker Compose-installatie in de sandbox, niet op de echte Wheaterflow-server.
+
+| Test | Script | Resultaat |
+|---|---|---|
+| Unit- en integratietests game | `npm test` | 414 tests: 413 geslaagd, 0 mislukt, 1 overgeslagen |
+| Unit- en API-tests platform (echte PostgreSQL) | `cd platform-server && npm test` | 22/22 |
+| Stationstalen BE/CH, borden, alle sleutels per land | `tests/announce94.test.mjs` | 3/3 |
+| Downloads: stilstand → opnieuw, 403 niet herhaald, pauze | `tests/packs94.test.mjs` | 4/4 |
+| Docker: preflight, install, update, rollback, back-up, herstel, rooktest via nginx | `deploy/scripts/*`, `platform-server/test/deploy-smoke.mjs` | zie `docs/tests-9.4/server-deploy.md`; update + automatische rollback opnieuw getest na de pool-fix |
+| Belastingstest 1–100 VU's (lokaal) | `platform-server/test/loadtest.mjs` | 100 VU's: 0 % fouten na de fix. Zie `docs/tests-9.4/loadtest.md`. **Geen spelercapaciteit.** |
+| Website, account, 2FA, Control Center, online-poort, cloud-conflict pc ↔ iPhone-emulatie | browserscripts in de sandbox | schermafbeeldingen in `docs/screenshots-9.4/`; `main.js` laadt niet vóór het inloggen; vergrendelde route → 403 |
+
+| e2e (echte invoer, controle op zwart beeld en actieve renderer) | WebGL2 | WebGPU |
+|---|---|---|
+| `journey93`: Oostende stad → station → perron → M7 bovendek → Brugge → plein | ✅ | (9.3 ✅; niet herhaald in 9.4) |
+| `walk93`: plein → station → stad → winkel → aankoop → terug | ✅ | (9.3 ✅; niet herhaald in 9.4) |
+| `controls93`, bijgewerkt voor de Mobile Edition: desktop W/D/N/Escape; Pixel 7: joystickzone met echte touch, RailPhone 📱/✕, rijhendel omhoog → tractie 96 %, omlaag → rem 96 % | ✅ 17/17 | ✅ 17/17 |
+| `hud90`: 5 resoluties (1920×1080 tot 844×390) × 3 HUD-modi, overlapcontrole, overspeed-waarschuwing, alle camera's | ✅ | ✅ |
+| `mem94`: 15 min rijden met autopilot ×16 (27,5 km Oostende → Brugge → verder); geometrieën, texturen, scène-objecten en JS-heap (`docs/tests-9.4/mem94_webgl2.json`) | ✅ heap 538–714 MB, schommelt en zakt terug (eind 605 MB); geometrieën dalen op de open lijn (1500 → 1035) en stijgen in Brugge door de stadslaag. ⚠ Texturen 181 → 356, maar deels terug; een lek is niet uitgesloten (zie LIMITATIONS) | niet uitgevoerd |
+
+**Gevonden en opgelost in 9.4:**
+- deadlock in de verbindingspool bij gelijktijdige eerste cloud saves (belastingstest);
+- nginx gaf 503 in plaats van 429 bij een snelheidslimiet;
+- `controls93` zocht nog de oude 9.3-touchbediening (de test is bijgewerkt; de nieuwe bediening werkt);
+- de fouten in F15 (zie `CHANGELOG.md`).
+
+**Niet getest:** echte GPU's, Safari/iOS, echte telefoons, Windows/macOS-desktop, de echte server, Cloudflare Tunnel, echte SMTP, echte betalingen (bewust).
 
 ## 9.3 Open World Life (2026-12-14)
 Zelfde omgeving: Chromium met SwiftShader, geen echte GPU. WebGL2 en WebGPU zijn apart getest. Elke 9.3-e2e-test controleert nu ook:

@@ -21,3 +21,14 @@ test('account: lokaal gastprofiel, stabiele id, geen inloggen in 9.0', async () 
   assert.equal(a.kind, 'guest'); assert.equal(a.id, b.id); assert.equal(A.signedIn, false); assert.equal(ACCOUNTS_ENABLED, false); await assert.rejects(A.signIn());
 });
 test('licentie: uitgeschakeld, nooit beperkend', () => { assert.equal(LICENSING_ENABLED, false); const s = licenseStatus(); assert.equal(s.enabled, false); assert.equal(s.active, false); assert.equal(can('anything'), true); });
+test('9.4 licentie online: interface volgt de rechten van de server (controle zelf gebeurt op de server)', () => {
+  globalThis.__RW_ONLINE = { mode: 'online', user: { username: 'x' }, license: { valid: true, type: 'demo', entitlements: ['play', 'route:oostende-brussel', 'train:am96'] } };
+  try {
+    assert.equal(licenseStatus().active, true); assert.equal(licenseStatus().edition, 'demo');
+    assert.equal(can('route:oostende-brussel'), true); assert.equal(can('route:koeln-frankfurt'), false); assert.equal(can('train:am96'), true); assert.equal(can('premium'), false);
+    globalThis.__RW_ONLINE.license.entitlements = ['play', 'pack:*', 'train:*']; assert.equal(can('route:koeln-frankfurt'), true); assert.equal(can('pack:DE'), true);
+    globalThis.__RW_ONLINE.license.entitlements = []; assert.equal(can('play'), false);
+    assert.equal(new AccountService({ getItem: () => null, setItem() { } }).current().kind, 'account');
+  } finally { delete globalThis.__RW_ONLINE; }
+  assert.equal(can('anything'), true, 'lokaal weer vrij');
+});

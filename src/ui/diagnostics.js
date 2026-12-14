@@ -22,7 +22,7 @@ export async function systemInfo() {
     gl.getExtension('WEBGL_lose_context')?.loseContext(); }
   if (navigator.gpu) { try { const a = await navigator.gpu.requestAdapter(); I.webgpuAdapter = a ? (a.info?.description || a.info?.architecture || a.info?.vendor || 'ja') : 'geen adapter'; } catch (e) { I.webgpuAdapter = 'fout: ' + e.message; } }
   try { const est = await navigator.storage?.estimate?.(); if (est) I.storage = { usedMB: Math.round(est.usage / 1e6), quotaMB: Math.round(est.quota / 1e6) }; } catch { }
-  I.profile = settings.profile; I.view = gfx().view; I.platform = { kind: PLATFORM.kind, os: PLATFORM.os, mobile: PLATFORM.mobile, origin: PLATFORM.origin }; I.licensing = licenseStatus().enabled ? 'actief' : 'niet actief (9.0)'; return I;
+  I.profile = settings.profile; I.view = gfx().view; I.platform = { kind: PLATFORM.kind, os: PLATFORM.os, mobile: PLATFORM.mobile, origin: PLATFORM.origin }; { const ls = licenseStatus(); I.licensing = ls.enabled ? (ls.active ? `${ls.edition} (${ls.mode})` : 'geen geldige licentie') : 'lokale versie (geen controle)'; } return I;
 }
 
 // Lijst van alle bestanden waarnaar de game verwijst, per categorie (zelfde bronnen als tools/assetcheck.mjs).
@@ -56,7 +56,7 @@ export function worldInfo(g) {
 
 // ---------- scherm ----------
 export async function diagnosticsScreen(ui) {
-  const g = ui.app?.game?.running ? ui.app.game : null; const rep = { version: '9.0', time: new Date().toISOString() };
+  const g = ui.app?.game?.running ? ui.app.game : null; const rep = { version: '9.4', time: new Date().toISOString() };
   ui.modal(`<h2>🩺 Diagnose</h2><div id="dgBody"><p>Systeem controleren…</p></div><div class="row"><button id="dgFull">Volledige installatie controleren</button><button id="dgJson">Rapport downloaden (JSON)</button><button id="dgClose">Sluiten</button></div>`, 'wide');
   const B = document.getElementById('dgBody'); document.getElementById('dgClose').onclick = () => { ui.closeModal(); if (g) g.paused = false; };
   document.getElementById('dgJson').onclick = () => { const a = document.createElement('a'); a.download = 'railworld-diagnose-' + Date.now() + '.json'; a.href = URL.createObjectURL(new Blob([JSON.stringify(rep, null, 1)], { type: 'application/json' })); a.click(); };

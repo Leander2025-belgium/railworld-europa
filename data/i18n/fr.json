@@ -1,5 +1,5 @@
 {
- "menu.sub": "70 lignes réelles dans 8 pays à l'échelle · ±9 000 km · 60 types de trains",
+ "menu.sub": "175 lignes réelles dans 15 pays à l'échelle · ±26 000 km · 196 types de trains",
  "menu.continue": "Continuer",
  "menu.new": "Nouveau trajet",
  "menu.free": "Monde libre (tous les trains)",
@@ -89,7 +89,7 @@
  "prof.low": "Low",
  "prof.medium": "Medium",
  "prof.high": "High",
- "prof.ultra": "Ultra",
+ "prof.ultra": "Desktop Ultra",
  "prof.cinematic": "Cinematic",
  "prof.custom": "Personnalisé",
  "hud.full": "Complet",
@@ -404,7 +404,7 @@
  "prof.m4battery": "MacBook Air M4 – Économie de batterie",
  "prof.m4balanced": "MacBook Air M4 – Équilibré",
  "prof.m4quality": "MacBook Air M4 – Qualité",
- "prof.mobile": "Mobile (iPhone/iPad)",
+ "prof.mobile": "Mobile – Équilibré (iPhone/Android)",
  "int.liftcall": "Appeler l’ascenseur",
  "int.liftgo": "Ascenseur : autre niveau",
  "int.restaurant": "Voiture-restaurant – commander",
@@ -513,5 +513,10 @@
  "int.home": "Maison – dormir ({name})",
  "int.tramBoard": "Monter dans le tram de la côte : {name}",
  "int.tramInfo": "Arrêt {name} : départs",
- "int.tramDrive": "Conduire le tram → {name}"
+ "int.tramDrive": "Conduire le tram → {name}",
+ "prof.mobileSaver": "Mobile – Économie de batterie",
+ "prof.mobileQuality": "Mobile – Qualité",
+ "prof.tablet": "Tablette (iPad/Android)",
+ "compat.license": "Non inclus dans votre licence",
+ "ctrl.title": "Contrôle des billets"
 }

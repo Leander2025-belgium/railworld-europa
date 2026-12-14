@@ -14,3 +14,12 @@ tools/assets/node_modules/
 tools/assets/cache/
 __pycache__/
 assets/pbr/4k/
+# 9.4: nooit geheimen of gebruikersdata in Git
+*.pem
+*.key
+*.dump
+*.sql.gz
+*.enc
+loadtest-pool.json
+mail-outbox/
+backups/

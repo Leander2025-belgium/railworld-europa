@@ -249,6 +249,12 @@ export function installDriver(game) {
     else { if (held.tracUp) { const before = D.master; act.master(rate); if (before < 0 && D.master >= 0 && !hitA('tracUp')) D.master = 0; any = true; } if (held.tracDn && D.master > 0) { D.master = Math.max(0, D.master - rate); any = true; } }
     if (held.brakeUp) { act.brake(rate); any = true; }
     if (held.brakeDn) { act.brake(-rate); if (!loco && D.master < 0) D.master = Math.min(0, D.master + rate); any = true; }
+    // 9.4 Mobile Edition: aanraakhendel (-1 = volle rem … 0 … +1 = volle tractie). Stuurt geleidelijk naar de gekozen stand
+    // (zelfde snelheid als de toetsen), zodat de hendel nooit sprongen in de fysica veroorzaakt. Toetsen/gamepad blijven werken.
+    if (game.touchLever != null) { const v = clamp(game.touchLever, -1, 1), st = rate * 1.6, to = (c, x) => c + clamp(x - c, -st, st);
+      if (loco || spec.traction === 'steam') D.traction = to(D.traction, Math.max(0, v)); else D.master = to(D.master, Math.max(0, v));
+      D.brake = to(D.brake, Math.max(0, -v)); any = true;
+      const cur = loco || spec.traction === 'steam' ? D.traction : D.master; if (!game.touchLeverHeld && Math.abs(cur - Math.max(0, v)) < 0.01 && Math.abs(D.brake - Math.max(0, -v)) < 0.01) game.touchLever = null; }
     if (hitA('emergency')) { game.driverAction('emergency'); any = true; }
     // 7.0: waarom vertrekt de trein niet? (getoond bij stilstand als de machinist tractie vraagt)
     { const ph = sim.phys, why = []; const wants = held.tracUp || (loco ? D.traction : D.master) > 0.02;

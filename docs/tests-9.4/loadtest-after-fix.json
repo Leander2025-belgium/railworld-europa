@@ -1,0 +1,140 @@
+{
+ "base": "http://127.0.0.1:8094",
+ "at": "2026-12-14T12:14:22.931Z",
+ "results": [
+  {
+   "vus": 1,
+   "seconds": 20,
+   "requests": 5252,
+   "rps": 262.6,
+   "errorRate": 27.59,
+   "status": {
+    "200": 3803,
+    "429": 304,
+    "503": 1145
+   },
+   "p50": 2.3,
+   "p95": 10.8,
+   "p99": 13.4,
+   "api_p95": 2.9,
+   "play_p95": 11.3,
+   "save_p95": 5.9,
+   "containers": [
+    "railworld-web-1 0.00% 5.598MiB / 128MiB",
+    "railworld-api-1 0.00% 27.79MiB / 512MiB",
+    "railworld-db-1 0.02% 24.55MiB / 512MiB"
+   ]
+  },
+  {
+   "vus": 5,
+   "seconds": 20,
+   "requests": 11162,
+   "rps": 557.7,
+   "errorRate": 17.28,
+   "status": {
+    "200": 9233,
+    "429": 1444,
+    "503": 485
+   },
+   "p50": 5.6,
+   "p95": 20,
+   "p99": 28.4,
+   "api_p95": 15.2,
+   "play_p95": 21.6,
+   "save_p95": 19,
+   "containers": [
+    "railworld-web-1 0.00% 5.434MiB / 128MiB",
+    "railworld-api-1 0.00% 28.52MiB / 512MiB",
+    "railworld-db-1 0.03% 35.34MiB / 512MiB"
+   ]
+  },
+  {
+   "vus": 10,
+   "seconds": 20,
+   "requests": 12254,
+   "rps": 612.1,
+   "errorRate": 3.56,
+   "status": {
+    "200": 11818,
+    "429": 429,
+    "503": 7
+   },
+   "p50": 9.5,
+   "p95": 39.9,
+   "p99": 53.8,
+   "api_p95": 34.9,
+   "play_p95": 42.7,
+   "save_p95": 39.4,
+   "containers": [
+    "railworld-web-1 0.00% 5.836MiB / 128MiB",
+    "railworld-api-1 0.00% 31.8MiB / 512MiB",
+    "railworld-db-1 0.03% 46.16MiB / 512MiB"
+   ]
+  },
+  {
+   "vus": 25,
+   "seconds": 20,
+   "requests": 12363,
+   "rps": 617.1,
+   "errorRate": 0.53,
+   "status": {
+    "200": 12298,
+    "429": 65
+   },
+   "p50": 29.5,
+   "p95": 83.7,
+   "p99": 108.3,
+   "api_p95": 78.4,
+   "play_p95": 86.6,
+   "save_p95": 82.9,
+   "containers": [
+    "railworld-web-1 0.00% 5.793MiB / 128MiB",
+    "railworld-api-1 0.01% 35.76MiB / 512MiB",
+    "railworld-db-1 0.04% 46.97MiB / 512MiB"
+   ]
+  },
+  {
+   "vus": 50,
+   "seconds": 20.1,
+   "requests": 12747,
+   "rps": 635.1,
+   "errorRate": 0.01,
+   "status": {
+    "200": 12746,
+    "429": 1
+   },
+   "p50": 68.5,
+   "p95": 148.1,
+   "p99": 195.9,
+   "api_p95": 147.9,
+   "play_p95": 147.7,
+   "save_p95": 155.3,
+   "containers": [
+    "railworld-web-1 0.00% 5.914MiB / 128MiB",
+    "railworld-api-1 0.00% 36.81MiB / 512MiB",
+    "railworld-db-1 0.03% 46.87MiB / 512MiB"
+   ]
+  },
+  {
+   "vus": 100,
+   "seconds": 20.1,
+   "requests": 12667,
+   "rps": 629.1,
+   "errorRate": 0,
+   "status": {
+    "200": 12667
+   },
+   "p50": 131.6,
+   "p95": 276.4,
+   "p99": 466.4,
+   "api_p95": 277.9,
+   "play_p95": 271.7,
+   "save_p95": 298.6,
+   "containers": [
+    "railworld-web-1 0.00% 6.453MiB / 128MiB",
+    "railworld-api-1 0.01% 36.24MiB / 512MiB",
+    "railworld-db-1 0.02% 47.55MiB / 512MiB"
+   ]
+  }
+ ]
+}

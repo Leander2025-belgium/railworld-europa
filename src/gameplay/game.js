@@ -1,3 +1,4 @@
+import * as LIC from '../platform/license.js';
 import { CityLife } from '../city/cityLife.js';
 import { setStationNight } from '../stations/oostende40.js';
 import { WIND, windFromWeather } from '../world/vegetation.js';
@@ -43,6 +44,7 @@ import { clamp, lerp, fmtTime, bus, Rng } from '../core/util.js';
 import { t } from '../core/i18n.js';
 import { applyLiveries } from '../trains/liveries.js';
 import { SidingNet } from '../railway/network.js';
+import { stationText, joinText, noteText } from './announce.js';
 const _ov = new THREE.Vector3(), _od = new THREE.Vector3(), _ol = new THREE.Vector3(), _ol2 = new THREE.Vector3(), _on = new THREE.Vector3(), _op = new THREE.Vector3();
 
 let DATA = null;
@@ -56,8 +58,11 @@ export async function loadData() {
   const [trains, career, index, jn] = await Promise.all([jget('data/trains.json'), jget('data/career.json'), jget('data/routes/index.json').catch(() => ({ routes: [{ id: DEFAULT_ROUTE, name: 'Hamburg – Hannover' }] })), jget('data/routes/journeys.json').catch(() => ({ journeys: [] }))]);
   applyLiveries(trains.trains); // 7.2: eigen livreien uit de livrei-editor
   DATA = { trains, career, index: index.routes.concat(jn.journeys || []), journeys: jn.journeys || [], route: null, tt: null, routeId: null }; // 6.0: doorlopende reizen staan als 'reis:...' in de index
+  // 9.4 online: alleen routes/reizen uit de licentie aanbieden (de server weigert de rest toch); volledige lijst blijft in allIndex
+  if (LIC.LICENSING_ENABLED) { DATA.allIndex = DATA.index; DATA.index = DATA.index.filter((r) => LIC.canRoute(r, DATA.allIndex)); DATA.journeys = DATA.journeys.filter((j) => LIC.canRoute(j, DATA.allIndex)); }
   let id = DEFAULT_ROUTE; try { id = localStorage.getItem('rw.route') || id; } catch { }
-  if (!DATA.index.some(r => r.id === id)) id = DEFAULT_ROUTE;
+  if (!DATA.index.some(r => r.id === id)) id = DATA.index.some(r => r.id === DEFAULT_ROUTE) ? DEFAULT_ROUTE : (DATA.index.find(r => !r.journey) || DATA.index[0])?.id;
+  if (!id) throw new Error('Geen enkele route in je licentie');
   await loadRoute(id); return DATA;
 }
 export async function loadRoute(id) {
@@ -193,7 +198,7 @@ export class Game {
       if (sim && sim.stopIdx > k) continue; if (sp.dep + delay < T - 30 || sp.dep > T + window) continue;
       const pc = this.platformChanges.get(stationId + '|' + r.id); const trackId = pc || sp.trackId; const tr = this.infra.stationById[stationId].tracks.find(x => x.id === trackId);
       const via = r.stops.slice(k + 1, k + 3).map(s => s.name.replace(' Hbf', '')).join(' – ');
-      out.push({ time: sp.dep, delay, train: r.id, trainId: r.id, dest: r.dest, track: tr ? tr.no : sp.track, trackId, via, note: r.cancelled ? 'Fällt aus' : pc ? 'Gleiswechsel' : '', run: r, cancelled: r.cancelled });
+      out.push({ time: sp.dep, delay, train: r.id, trainId: r.id, dest: r.dest, track: tr ? tr.no : sp.track, trackId, via, note: r.cancelled ? noteText(this.infra.stationById[stationId], 'cancelled') : pc ? noteText(this.infra.stationById[stationId], 'change') : '', run: r, cancelled: r.cancelled });
     }
     return out.sort((a, b) => a.time - b.time).slice(0, n);
   }
@@ -203,7 +208,7 @@ export class Game {
   platformChanged(stId, trainId, trackId) { const p = this.platformChanges.get(stId + '|' + trainId); return p && p !== trackId ? p : null; }
   // ---------------- gebeurtenissen ----------------
   onTraffic(type, d) {
-    if (type === 'platformChange') { this.platformChanges.set(d.st.id + '|' + d.train.id, d.to.id); if (this.nearStation(d.st)) this.announceStation(d.st, `Achtung an Gleis ${d.from.no}: Der ${d.train.run.line || d.train.run.id} nach ${d.train.run.dest} fährt heute von Gleis ${d.to.no}.`, t('ann.platformChange', { train: d.train.id, track: d.to.no })); }
+    if (type === 'platformChange') { this.platformChanges.set(d.st.id + '|' + d.train.id, d.to.id); if (this.nearStation(d.st)) { const parts = stationText('platformChange', d.st, { from: d.from.no, to: d.to.no, train: d.train.run.line || d.train.run.id, dest: d.train.run.dest }); audio.announceParts(parts, () => bus.emit('announce', { de: joinText(parts), txt: t('ann.platformChange', { train: d.train.id, track: d.to.no }) })); } }
     if (type === 'doorsOpen') { const v = this.views.get(d.id); const sv = this.stationAt(d); if (v && sv && d.state === 'dwell') { const n = Math.round(Math.min(30, (d.passengers || 20) * 0.25 * Math.random() + 2)); this.crowds.spawnAlighting(sv, v, d, n); } if (d === this.playerTrain || (this.passengerTrain && d === this.passengerTrain)) audio.doorHiss(); }
     if (type === 'doorsClosed' && (d === this.playerTrain || d === this.passengerTrain)) { audio.doorBeep(1); audio.doorClose(); }
     if (type === 'arrive' && d.train === this.passengerTrain) this.onPassengerArrive && this.onPassengerArrive(d);

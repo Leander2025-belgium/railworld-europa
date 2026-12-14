@@ -15,7 +15,7 @@ import hashlib, os, subprocess, sys, zipfile, json, time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 args = [a for a in sys.argv[1:] if not a.startswith('--')]
-VERSION = sys.argv[sys.argv.index('--version') + 1] if '--version' in sys.argv else '9.3'
+VERSION = sys.argv[sys.argv.index('--version') + 1] if '--version' in sys.argv else '9.4'
 if '--version' in sys.argv: args.remove(VERSION)
 OUT = os.path.abspath(args[0] if args else f'RAILWORLD-EUROPE-{VERSION}-FULL.zip')
 TOP = f'RAILWORLD-EUROPE-{VERSION}'

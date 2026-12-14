@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>RAILWORLD EUROPE 9.3 — OPEN WORLD LIFE</title>
+<title>RAILWORLD EUROPE 9.4 — ONLINE PLATFORM</title>
 <meta name="description" content="Duitse spoorwegsimulator: Hamburg – Hannover op ware schaal, 30 treinen, machinist, passagier, conducteur en treindienstleider.">
 <script type="importmap">{"imports":{"three":"./vendor/three/three.module.js","three/webgpu":"./vendor/three/three.webgpu.js","three/tsl":"./vendor/three/three.tsl.js","three/addons/":"./vendor/three/addons/"}}</script>
-<link rel="stylesheet" href="src/ui/style.css">
+<!-- src/ui/style.css wordt door de poort hieronder geladen (online pas na inloggen: het is een beveiligd gamebestand) -->
 </head>
 <body>
 <canvas id="gl"></canvas>
@@ -15,7 +15,7 @@
   <canvas id="showroom"></canvas>
   <div class="menuPanel">
    <header class="brand"><div class="logo" aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="9" y="6" width="30" height="30" rx="8" fill="currentColor"/><rect x="14" y="11" width="20" height="10" rx="2" fill="#0b1118"/><circle cx="17" cy="28" r="2.6" fill="#0b1118"/><circle cx="31" cy="28" r="2.6" fill="#0b1118"/><path d="M13 36 7 44M35 36l6 8M10 41h28" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></div>
-    <div><h1>RailWorld Europe</h1><div class="ver"><span class="pill">9.3</span>Open World Life</div><p data-i18n="menu.sub"></p></div></header>
+    <div><h1>RailWorld Europe</h1><div class="ver"><span class="pill">9.4</span>Online Platform</div><p data-i18n="menu.sub"></p></div></header>
    <div class="cta">
     <button id="btnContinue" class="big primary" data-i18n="menu.continue" hidden></button>
     <button id="btnNew" class="big primary" data-i18n="menu.new"></button>
@@ -49,7 +49,7 @@
  <section id="careerScreen" class="screen panel" hidden><h2 data-i18n="menu.career"></h2><div id="careerBody"></div><button data-back data-i18n="ui.back"></button></section>
  <section id="settingsScreen" class="screen panel" hidden><h2 data-i18n="menu.settings"></h2><div id="settingsBody"></div><div class="row"><button class="primary" id="btnSettingsSave" data-i18n="ui.save"></button><button data-back data-i18n="ui.back"></button></div></section>
  <section id="packsScreen" class="screen panel" hidden><h2>📦 Wereldpakketten</h2><p class="muted small">Download per land de routes, dienstregelingen en het landgebruik, plus de treinmodellen, om offline te spelen. Elk bestand wordt met SHA-256 gecontroleerd. Pauzeren en hervatten slaat reeds gecontroleerde bestanden over.</p><div id="packsBody"></div><button data-back data-i18n="ui.back"></button></section>
- <section id="loading" class="screen" hidden><div class="loadBox"><h2>RAILWORLD EUROPE 9.2</h2><div class="bar"><i id="loadBar"></i></div><div id="loadTxt"></div><div id="loadTip" class="muted"></div></div></section>
+ <section id="loading" class="screen" hidden><div class="loadBox"><h2>RAILWORLD EUROPE 9.4</h2><div class="bar"><i id="loadBar"></i></div><div id="loadTxt"></div><div id="loadTip" class="muted"></div></div></section>
  <section id="hud" class="screen" hidden>
   <button id="btnTransfer" class="xfer" hidden>🔁</button>
   <div id="hudTop"><span id="clock"></span></div>
@@ -70,6 +70,117 @@
  <div id="modal" hidden></div>
 </div>
 <noscript>Deze game heeft JavaScript nodig.</noscript>
-<script type="module" src="src/main.js"></script>
+<!-- 9.4 Online-poort: draait vóór de beveiligde gamecode. Op het online platform (/play/) eerst inloggen + geldige licentie;
+     lokaal (ZIP, eigen server) of als desktopschil start de game meteen. Bewust inline: alles behalve index.html/sw.js
+     vraagt online een licentie. De echte controle gebeurt op de server (elk bestand), deze poort is alleen de interface. -->
+<style>
+#rwGate{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:radial-gradient(circle at 30% 20%,#1b2a3a,#0b1118 70%);color:#e8eef5;font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+#rwGate[hidden]{display:none}
+#rwGate .box{width:min(420px,100%);background:#121c27;border:1px solid #263646;border-radius:16px;padding:24px;box-shadow:0 20px 60px #0008}
+#rwGate h1{font-size:22px;margin:0 0 4px}#rwGate p{margin:8px 0;color:#b8c6d4}#rwGate .muted{color:#8aa0b4;font-size:14px}
+#rwGate label{display:block;margin:12px 0 4px;font-size:14px;color:#b8c6d4}
+#rwGate input{width:100%;box-sizing:border-box;font-size:17px;padding:12px;border-radius:10px;border:1px solid #33475b;background:#0b1118;color:#fff}
+#rwGate button{width:100%;margin-top:14px;min-height:48px;font-size:17px;font-weight:600;border-radius:10px;border:0;background:#3aa0ff;color:#06121e;cursor:pointer}
+#rwGate button.ghost{background:transparent;border:1px solid #33475b;color:#e8eef5;font-weight:500}
+#rwGate .err{color:#ff8a80;min-height:1.4em;margin-top:8px;font-size:15px}#rwGate a{color:#7cc4ff}
+#rwGate .row{display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between;margin-top:14px;font-size:14px}
+#rwGate .spin{width:28px;height:28px;border:3px solid #33475b;border-top-color:#3aa0ff;border-radius:50%;animation:rwspin 1s linear infinite;margin:12px auto}
+@keyframes rwspin{to{transform:rotate(360deg)}}
+</style>
+<div id="rwGate" hidden role="dialog" aria-modal="true" aria-labelledby="rwGateT"><div class="box" id="rwGateBox"><div class="spin"></div></div></div>
+<script>
+(function () {
+  'use strict';
+  var T = {
+    nl: { t: 'RailWorld Europe', login: 'Inloggen om te spelen', user: 'E-mailadres of gebruikersnaam', pw: 'Wachtwoord', go: 'Inloggen', reg: 'Account aanmaken', forgot: 'Wachtwoord vergeten?', code: 'Code uit je authenticator-app', rec: 'of een herstelcode', verify: 'Bevestigen', nolic: 'Je account heeft nog geen geldige licentie.', redeem: 'Licentiecode', redeemGo: 'Code activeren', shop: 'Licenties en account', unverified: 'Bevestig eerst je e-mailadres via de link in je mailbox.', resend: 'Mail opnieuw sturen', sent: 'Verstuurd.', logout: 'Uitloggen', maint: 'Onderhoud – probeer het straks opnieuw.', devlimit: 'Apparaatlimiet bereikt. Verwijder een ander apparaat in je account.', offline: 'Geen verbinding met de server. Offline spelen met je laatst gecontroleerde licentie tot ', noconn: 'Geen verbinding met de server en geen offline licentie op dit apparaat.', retry: 'Opnieuw proberen', start: 'Spelen', hi: 'Ingelogd als ', until: 'geldig tot ', forever: 'onbeperkt', fail: 'Er ging iets mis: ' },
+    en: { t: 'RailWorld Europe', login: 'Sign in to play', user: 'Email or username', pw: 'Password', go: 'Sign in', reg: 'Create account', forgot: 'Forgot password?', code: 'Code from your authenticator app', rec: 'or a recovery code', verify: 'Confirm', nolic: 'Your account does not have a valid licence yet.', redeem: 'Licence code', redeemGo: 'Activate code', shop: 'Licences and account', unverified: 'Please confirm your email address using the link in your mailbox first.', resend: 'Resend email', sent: 'Sent.', logout: 'Sign out', maint: 'Maintenance – please try again later.', devlimit: 'Device limit reached. Remove another device in your account.', offline: 'No connection to the server. Playing offline with your last verified licence until ', noconn: 'No connection to the server and no offline licence on this device.', retry: 'Try again', start: 'Play', hi: 'Signed in as ', until: 'valid until ', forever: 'unlimited', fail: 'Something went wrong: ' },
+    fr: { t: 'RailWorld Europe', login: 'Connectez-vous pour jouer', user: 'E-mail ou nom d’utilisateur', pw: 'Mot de passe', go: 'Se connecter', reg: 'Créer un compte', forgot: 'Mot de passe oublié ?', code: 'Code de votre application d’authentification', rec: 'ou un code de récupération', verify: 'Confirmer', nolic: 'Votre compte n’a pas encore de licence valide.', redeem: 'Code de licence', redeemGo: 'Activer le code', shop: 'Licences et compte', unverified: 'Confirmez d’abord votre adresse e-mail via le lien reçu.', resend: 'Renvoyer l’e-mail', sent: 'Envoyé.', logout: 'Se déconnecter', maint: 'Maintenance – réessayez plus tard.', devlimit: 'Limite d’appareils atteinte. Supprimez un autre appareil dans votre compte.', offline: 'Pas de connexion au serveur. Jeu hors ligne avec votre dernière licence vérifiée jusqu’au ', noconn: 'Pas de connexion au serveur et aucune licence hors ligne sur cet appareil.', retry: 'Réessayer', start: 'Jouer', hi: 'Connecté en tant que ', until: 'valable jusqu’au ', forever: 'illimitée', fail: 'Une erreur est survenue : ' },
+    de: { t: 'RailWorld Europe', login: 'Zum Spielen anmelden', user: 'E-Mail oder Benutzername', pw: 'Passwort', go: 'Anmelden', reg: 'Konto erstellen', forgot: 'Passwort vergessen?', code: 'Code aus deiner Authenticator-App', rec: 'oder ein Wiederherstellungscode', verify: 'Bestätigen', nolic: 'Dein Konto hat noch keine gültige Lizenz.', redeem: 'Lizenzcode', redeemGo: 'Code aktivieren', shop: 'Lizenzen und Konto', unverified: 'Bitte bestätige zuerst deine E-Mail-Adresse über den Link in deinem Postfach.', resend: 'E-Mail erneut senden', sent: 'Gesendet.', logout: 'Abmelden', maint: 'Wartung – bitte später erneut versuchen.', devlimit: 'Gerätelimit erreicht. Entferne ein anderes Gerät in deinem Konto.', offline: 'Keine Verbindung zum Server. Offline spielen mit deiner zuletzt geprüften Lizenz bis ', noconn: 'Keine Verbindung zum Server und keine Offline-Lizenz auf diesem Gerät.', retry: 'Erneut versuchen', start: 'Spielen', hi: 'Angemeldet als ', until: 'gültig bis ', forever: 'unbegrenzt', fail: 'Etwas ist schiefgelaufen: ' }
+  };
+  var lang = 'nl'; try { var s = JSON.parse(localStorage.getItem('tsd2.settings') || '{}'); lang = s.lang || (navigator.language || 'nl').slice(0, 2); } catch (e) { }
+  if (!T[lang]) lang = 'en'; var L = T[lang];
+  var GRACE_KEY = 'rw.online.grace', GRACE_DAYS = 7;
+  var gate = document.getElementById('rwGate'), box = document.getElementById('rwGateBox');
+  var started = false;
+  function start(info) {
+    if (started) return; started = true; window.__RW_ONLINE = info || { mode: 'standalone' }; gate.hidden = true;
+    var css = document.createElement('link'); css.rel = 'stylesheet'; css.href = 'src/ui/style.css'; document.head.appendChild(css);
+    var sc = document.createElement('script'); sc.type = 'module'; sc.src = 'src/main.js'; document.body.appendChild(sc);
+  }
+  // lokaal (bestand, eigen server uit de ZIP) of desktopschil: geen poort
+  var onPlatform = /^https?:$/.test(location.protocol) && /^\/play(\/|$)/.test(location.pathname) && !window.__RW_HOST;
+  if (!onPlatform) { start({ mode: 'standalone' }); return; }
+  var csrf = null;
+  function api(method, path, body) {
+    var h = { accept: 'application/json' }; if (body !== undefined) h['content-type'] = 'application/json'; if (csrf && method !== 'GET') h['x-csrf-token'] = csrf;
+    return fetch('/api' + path, { method: method, headers: h, credentials: 'same-origin', cache: 'no-store', body: body === undefined ? undefined : JSON.stringify(body) })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { if (d && d.csrf) csrf = d.csrf; if (d && d.session && d.session.csrf) csrf = d.session.csrf; return { status: r.status, data: d }; }); });
+  }
+  function el(tag, attrs, kids) { var e = document.createElement(tag); for (var k in attrs || {}) { if (k === 'text') e.textContent = attrs[k]; else if (k.slice(0, 2) === 'on') e.addEventListener(k.slice(2), attrs[k]); else e.setAttribute(k, attrs[k]); } (kids || []).forEach(function (c) { if (c) e.appendChild(c); }); return e; }
+  function show(kids) { box.textContent = ''; kids.forEach(function (k) { if (k) box.appendChild(k); }); gate.hidden = false; var f = box.querySelector('input'); if (f) setTimeout(function () { f.focus(); }, 30); }
+  function errBox() { return el('div', { class: 'err', role: 'alert' }); }
+  function acct(hash) { return '/' + lang + '/account/' + (hash || ''); }
+  function fmtDate(d) { try { return new Date(d).toLocaleDateString(lang); } catch (e) { return String(d); } }
+  function saveGrace(sess, lic) {
+    var until = Date.now() + GRACE_DAYS * 864e5; if (lic.expiresAt) until = Math.min(until, new Date(lic.expiresAt).getTime());
+    try { localStorage.setItem(GRACE_KEY, JSON.stringify({ until: until, user: sess.user.username, type: lic.type, entitlements: lic.entitlements || [] })); } catch (e) { }
+  }
+  function clearOffline() { try { localStorage.removeItem(GRACE_KEY); } catch (e) { } try { if (window.caches) caches.keys().then(function (ks) { ks.forEach(function (k) { if (/^rw-/.test(k)) caches.delete(k); }); }); } catch (e) { } }
+  function loginView(msg) {
+    var e = errBox(); if (msg) e.textContent = msg;
+    var u = el('input', { name: 'login', autocomplete: 'username', autocapitalize: 'none', spellcheck: 'false', required: '' }), p = el('input', { name: 'password', type: 'password', autocomplete: 'current-password', required: '' });
+    var f = el('form', { onsubmit: function (ev) { ev.preventDefault(); e.textContent = ''; api('POST', '/auth/login', { login: u.value, password: p.value }).then(function (r) {
+      if (r.status === 200 && r.data.mfaRequired) return mfaView(); if (r.status === 200) return check(); e.textContent = (r.data && r.data.message) || L.fail + r.status; }).catch(function (x) { e.textContent = L.fail + x.message; }); } },
+      [el('label', { text: L.user }), u, el('label', { text: L.pw }), p, e, el('button', { type: 'submit', text: L.go })]);
+    show([el('h1', { id: 'rwGateT', text: L.t }), el('p', { text: L.login }), f, el('div', { class: 'row' }, [el('a', { href: acct('#register'), text: L.reg }), el('a', { href: acct('#forgot'), text: L.forgot })])]);
+  }
+  function mfaView() {
+    var e = errBox(), c = el('input', { inputmode: 'numeric', autocomplete: 'one-time-code', maxlength: '6', pattern: '[0-9]*' }), rc = el('input', { autocomplete: 'off', placeholder: 'xxxxx-xxxxx' });
+    var f = el('form', { onsubmit: function (ev) { ev.preventDefault(); e.textContent = ''; api('POST', '/auth/mfa', c.value ? { code: c.value } : { recoveryCode: rc.value }).then(function (r) { if (r.status === 200) return check(); e.textContent = (r.data && r.data.message) || L.fail + r.status; }); } },
+      [el('label', { text: L.code }), c, el('label', { text: L.rec }), rc, e, el('button', { type: 'submit', text: L.verify })]);
+    show([el('h1', { id: 'rwGateT', text: L.t }), f]);
+  }
+  function logoutBtn() { return el('button', { class: 'ghost', type: 'button', text: L.logout, onclick: function () { api('POST', '/auth/logout', {}).then(function () { clearOffline(); loginView(); }); } }); }
+  function noLicView(sess, reason) {
+    var e = errBox(); if (reason === 'device_limit') e.textContent = L.devlimit;
+    var c = el('input', { autocapitalize: 'characters', autocomplete: 'off', spellcheck: 'false', placeholder: 'RW-XXXXX-XXXXX-XXXXX-XXXXX' });
+    var f = el('form', { onsubmit: function (ev) { ev.preventDefault(); e.textContent = ''; api('POST', '/licenses/redeem', { code: c.value }).then(function (r) { if (r.status === 200) return check(); e.textContent = (r.data && r.data.message) || L.fail + r.status; }); } },
+      [el('label', { text: L.redeem }), c, e, el('button', { type: 'submit', text: L.redeemGo })]);
+    show([el('h1', { id: 'rwGateT', text: L.t }), el('p', { class: 'muted', text: L.hi + sess.user.username }), el('p', { text: reason === 'device_limit' ? '' : L.nolic }), f,
+      el('div', { class: 'row' }, [el('a', { href: acct('#licenses'), text: L.shop })]), logoutBtn()]);
+  }
+  function unverifiedView(sess) {
+    var e = errBox();
+    show([el('h1', { id: 'rwGateT', text: L.t }), el('p', { class: 'muted', text: L.hi + sess.user.username }), el('p', { text: L.unverified }), e,
+      el('button', { type: 'button', text: L.resend, onclick: function () { api('POST', '/auth/resend-verification', {}).then(function () { e.textContent = L.sent; }); } }),
+      el('button', { class: 'ghost', type: 'button', text: L.retry, onclick: check }), logoutBtn()]);
+  }
+  function offlineView() {
+    var g = null; try { g = JSON.parse(localStorage.getItem(GRACE_KEY) || 'null'); } catch (e) { }
+    if (g && g.until > Date.now()) {
+      show([el('h1', { id: 'rwGateT', text: L.t }), el('p', { text: L.offline + fmtDate(g.until) + '.' }),
+        el('button', { type: 'button', text: L.start, onclick: function () { start({ mode: 'offline', user: { username: g.user }, license: { valid: true, type: g.type, entitlements: g.entitlements, offlineUntil: g.until } }); } }),
+        el('button', { class: 'ghost', type: 'button', text: L.retry, onclick: check })]);
+    } else show([el('h1', { id: 'rwGateT', text: L.t }), el('p', { text: L.noconn }), el('button', { type: 'button', text: L.retry, onclick: check })]);
+  }
+  function check() {
+    show([el('div', { class: 'spin' })]);
+    var to = new Promise(function (_, no) { setTimeout(function () { no(new Error('timeout')); }, 8000); });
+    Promise.race([api('GET', '/auth/session'), to]).then(function (r) {
+      if (r.status === 503) return show([el('h1', { text: L.t }), el('p', { text: (r.data && r.data.message) || L.maint }), el('button', { type: 'button', text: L.retry, onclick: check })]);
+      if (r.status !== 200) return offlineView();
+      var sess = r.data; if (!sess.user) return loginView();
+      if (sess.session && sess.session.mfaPending) return mfaView();
+      if (!sess.user.emailVerified) return unverifiedView(sess);
+      return api('GET', '/licenses/check').then(function (c) {
+        if (c.status === 503) return offlineView();
+        if (c.status !== 200 || !c.data.valid) { if (c.data && c.data.reason !== 'device_limit') clearOffline(); return noLicView(sess, c.data && c.data.reason); }
+        saveGrace(sess, c.data); start({ mode: 'online', user: sess.user, license: c.data, csrf: csrf });
+      });
+    }).catch(offlineView);
+  }
+  check();
+})();
+</script>
 </body>
 </html>

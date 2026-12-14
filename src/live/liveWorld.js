@@ -7,6 +7,7 @@
 // Zonder hub: alleen live weer (rechtstreeks), de rest blijft gesimuleerd – het spel meldt dat één keer.
 import { live, BOARD_COVERAGE, epochToGameTime } from './liveClient.js';
 import { matchDepartures, applyLive, snapVehicle } from './liveSync.js';
+import { noteText } from '../gameplay/announce.js';
 const REFRESH = 60, STATS_EVERY = 300, MAX_STATIONS = 3, VEH_EVERY = 90;
 export class LiveWorld {
   constructor(game, route, client = live, toast = () => { }) { this.g = game; this.route = route; this.toast = toast; this.c = client; this.boards = new Map(); this.t = REFRESH; this.ts = 0; this.announced = new Set(); this.queue = []; this.annT = 0; this.stats = null; this.ok = null; this.busy = false; this.log = []; this.baseRate = game.disruptions?.rate ?? 1; this.matched = new Set(); this.syncLog = []; this.vehicles = []; this.tv = VEH_EVERY - 10; }
@@ -57,7 +58,7 @@ export class LiveWorld {
   boardFor(stId) {
     const b = this.boards.get(stId); if (!b || Date.now() - b.at > 10 * 60e3) return null; const g = this.g, sv = g.infra?.stationById[stId];
     const items = b.raw.items.map(d => { const tr = sv?.tracks?.find(x => String(x.no) === String(d.platform)); const time = epochToGameTime(d.time, g.time);
-      return { time, delay: d.delay ?? 0, train: d.train, trainId: null, dest: d.dest || '', track: d.platform || '', trackId: tr?.id || null, via: '', note: d.canceled ? 'Fällt aus' : d.platformChanged ? 'Gleiswechsel' : '', cancelled: d.canceled, real: true, kind: b.raw.kind, occupancy: d.occupancy }; })
+      return { time, delay: d.delay ?? 0, train: d.train, trainId: null, dest: d.dest || '', track: d.platform || '', trackId: tr?.id || null, via: '', note: d.canceled ? noteText(sv, 'cancelled') : d.platformChanged ? noteText(sv, 'change') : '', cancelled: d.canceled, real: true, kind: b.raw.kind, occupancy: d.occupancy }; })
       .filter(d => d.time + (d.delay || 0) >= g.time - 60);
     items.live = { kind: b.raw.kind, source: b.raw.meta?.source, attribution: b.raw.meta?.attribution, station: b.raw.station, stale: b.raw.meta?.stale, at: b.at };
     return items;

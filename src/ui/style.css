@@ -249,3 +249,47 @@ table.bench th:first-child, table.bench td:first-child { text-align: left; }
 .rpBig{font-size:34px;font-weight:300;margin:6px 0}.rpGal{display:grid;grid-template-columns:1fr 1fr;gap:6px}.rpGal img{width:100%;border-radius:6px}
 .rpHomeBtn{position:absolute;bottom:-14px;left:50%;transform:translateX(-50%);border-radius:50%;padding:4px 10px}
 #rpMap{width:100%;border-radius:10px}
+
+/* ---------- 9.4 Mobile Edition (aanraakbediening, liggend, safe area) ---------- */
+body.mobileUI #keyBar, body.mobileUI #funcRow, body.mobileUI #touch { display: none !important; }
+#mobileUI { position: absolute; inset: 0; pointer-events: none; z-index: 30; --sl: max(10px, env(safe-area-inset-left)); --sr: max(10px, env(safe-area-inset-right)); --sb: max(10px, env(safe-area-inset-bottom)); --st: max(8px, env(safe-area-inset-top)); }
+#mobileUI .mLeft, #mobileUI .mRight, #mobileUI .mTop { position: absolute; pointer-events: none; }
+#mobileUI .mLeft { left: var(--sl); bottom: var(--sb); }
+#mobileUI.walk .mLeft { left: 0; bottom: 0; width: 45%; height: 60%; }
+#mobileUI .mRight { right: var(--sr); bottom: var(--sb); display: grid; grid-template-columns: repeat(2, 64px); gap: 10px; justify-items: center; align-items: end; }
+#mobileUI .mTop { right: var(--sr); top: var(--st); display: flex; gap: 8px; }
+#mobileUI .mBtn { pointer-events: auto; width: 64px; height: 64px; border-radius: 50%; border: 2px solid #ffffff40; background: #0b1118b0; color: #fff; font: 600 18px/1 system-ui, sans-serif; touch-action: none; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; backdrop-filter: blur(6px); display: grid; place-items: center; padding: 0; }
+#mobileUI .mBtn small { display: block; font-size: 11px; opacity: .8; }
+#mobileUI .mTop .mBtn { width: 48px; height: 48px; font-size: 20px; }
+#mobileUI .mBtn.on, #mobileUI .mBtn.lock { background: #3aa0ffd0; border-color: #fff; }
+#mobileUI .mBtn.em { background: #c62828e0; border-color: #ffcdd2; width: 76px; height: 76px; font-size: 28px; grid-column: span 2; }
+#mobileUI .mBtn.big { width: 84px; height: 84px; font-size: 32px; grid-column: span 2; }
+#mobileUI .mLever { pointer-events: auto; width: 84px; height: min(62vh, 300px); display: grid; grid-template-rows: auto 1fr auto auto; justify-items: center; gap: 4px; background: #0b1118a0; border: 2px solid #ffffff30; border-radius: 18px; padding: 8px 6px; touch-action: none; backdrop-filter: blur(6px); color: #fff; font: 700 14px system-ui, sans-serif; }
+#mobileUI .mLvTrack { position: relative; width: 38px; height: 100%; border-radius: 19px; background: linear-gradient(#2e7d32 0, #2e7d3255 48%, #ffffff30 50%, #c6282855 52%, #c62828 100%); touch-action: none; }
+#mobileUI .mLvZero { position: absolute; left: -8px; right: -8px; top: 50%; height: 2px; background: #fff; }
+#mobileUI .mLvKnob { position: absolute; left: 50%; top: 50%; width: 60px; height: 30px; margin: -15px 0 0 -30px; border-radius: 10px; background: #e8eef5; box-shadow: 0 2px 8px #000a; transition: top .08s linear; }
+#mobileUI .mLever.trac .mLvKnob { background: #a5d6a7; } #mobileUI .mLever.brake .mLvKnob { background: #ef9a9a; }
+#mobileUI .mLvVal { font-size: 12px; font-weight: 600; }
+#mobileUI .mStickZone { position: absolute; inset: 0; pointer-events: auto; touch-action: none; }
+#mobileUI .mStick { position: absolute; width: 120px; height: 120px; margin: -60px 0 0 -60px; border-radius: 50%; background: #ffffff18; border: 2px solid #ffffff50; }
+#mobileUI .mStick i { position: absolute; left: 35px; top: 35px; width: 50px; height: 50px; border-radius: 50%; background: #ffffffc0; }
+body.mobileUI #hudDriver { left: calc(var(--sl, 10px) + 100px); }
+@media (orientation: landscape) and (max-height: 430px) { #mobileUI .mRight { grid-template-columns: repeat(3, 56px); gap: 8px; } #mobileUI .mBtn { width: 56px; height: 56px; font-size: 16px; } #mobileUI .mBtn.em { width: 64px; height: 64px; grid-column: span 3; } #mobileUI .mBtn.big { grid-column: span 3; } #mobileUI .mLever { height: min(70vh, 260px); width: 76px; } }
+/* 9.4 Mobile Edition: HUD naast de bediening (geen overlapping). Tablet: beide panelen, links naast de hendel.
+   Telefoon (liggend, lage hoogte): compacte snelheidsmeter; het infopaneel opent met de ℹ-knop. */
+body.mobileUI #dhud .dh-left { left: calc(var(--sl, 10px) + 104px); }
+body.mobileUI #dhud .dh-right { right: calc(var(--sr, 10px) + 160px); top: 60px; }
+body.mobileUI #btnTransfer.xfer { top: auto; bottom: max(10px, env(safe-area-inset-bottom)); }
+@media (max-height: 500px) {
+  body.mobileUI #dhud { --dhs: .78; }
+  body.mobileUI #dhud .dh-left { top: max(6px, env(safe-area-inset-top)); width: 150px; padding: 4px 6px; max-height: calc(100vh - 16px); }
+  body.mobileUI #dhud .dh-left .dh-gauge { max-width: 112px; }
+  body.mobileUI #dhud .dh-left :is(.dh-gradrow, .dh-chips, .dh-compact, .dh-cs) { display: none; }
+  body.mobileUI #dhud .dh-right { display: none; }
+  body.mobileUI.mInfo #dhud .dh-right { display: block; left: calc(var(--sl, 10px) + 268px); right: calc(var(--sr, 10px) + 140px); width: auto; top: 58px; max-height: calc(100vh - 70px); }
+  body.mobileUI #hudTop { transform: scale(.75); transform-origin: top center; }
+  body.mobileUI #whyBox { top: 46px; left: calc(var(--sl, 10px) + 268px); right: calc(var(--sr, 10px) + 140px); transform: none; font-size: 11px; padding: 4px 8px; max-height: 30vh; overflow: auto; }
+  body.mobileUI #toasts { left: calc(var(--sl, 10px) + 268px); right: calc(var(--sr, 10px) + 140px); width: auto; }
+}
+body.mobileUI { --sl: max(10px, env(safe-area-inset-left)); --sr: max(10px, env(safe-area-inset-right)); --sb: max(10px, env(safe-area-inset-bottom)); --st: max(8px, env(safe-area-inset-top)); }
+body.mobileUI #hudWalk { top: var(--st, 8px); bottom: auto; left: var(--sl, 10px); max-width: 45vw; font-size: 12px; } /* 9.4: niet onder de joystick */

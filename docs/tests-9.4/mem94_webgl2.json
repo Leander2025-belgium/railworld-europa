@@ -1,0 +1,486 @@
+{
+ "renderer": "webgl2",
+ "minutes": 15,
+ "km": 27.5,
+ "first": {
+  "geo": 920,
+  "tex": 176,
+  "calls": 1430,
+  "objs": 3048,
+  "heapMB": 612.7,
+  "s": 1932,
+  "state": "dwell",
+  "t": 24
+ },
+ "last": {
+  "geo": 1864,
+  "tex": 356,
+  "calls": 2397,
+  "objs": 4867,
+  "heapMB": 605.4,
+  "s": 29475,
+  "state": "dwell",
+  "t": 896
+ },
+ "secondHalf": {
+  "geo": [
+   1126,
+   2095
+  ],
+  "tex": [
+   210,
+   356
+  ],
+  "heapMB": [
+   542.3,
+   696.2
+  ],
+  "objs": [
+   3514,
+   5089
+  ]
+ },
+ "errors": [],
+ "rows": [
+  {
+   "geo": 619,
+   "tex": 142,
+   "calls": 836,
+   "objs": 2115,
+   "heapMB": 584.2,
+   "s": 1932,
+   "state": "dwell",
+   "t": 2
+  },
+  {
+   "geo": 920,
+   "tex": 176,
+   "calls": 1430,
+   "objs": 3048,
+   "heapMB": 612.7,
+   "s": 1932,
+   "state": "dwell",
+   "t": 24
+  },
+  {
+   "geo": 1135,
+   "tex": 189,
+   "calls": 2135,
+   "objs": 3745,
+   "heapMB": 642.1,
+   "s": 1932,
+   "state": "dwell",
+   "t": 44
+  },
+  {
+   "geo": 1217,
+   "tex": 194,
+   "calls": 2504,
+   "objs": 4136,
+   "heapMB": 647.8,
+   "s": 1932,
+   "state": "dwell",
+   "t": 66
+  },
+  {
+   "geo": 1217,
+   "tex": 194,
+   "calls": 2504,
+   "objs": 4145,
+   "heapMB": 651.8,
+   "s": 1932,
+   "state": "dwell",
+   "t": 86
+  },
+  {
+   "geo": 1217,
+   "tex": 194,
+   "calls": 2504,
+   "objs": 4145,
+   "heapMB": 665.4,
+   "s": 1932,
+   "state": "dwell",
+   "t": 107
+  },
+  {
+   "geo": 1224,
+   "tex": 194,
+   "calls": 2525,
+   "objs": 4192,
+   "heapMB": 657.9,
+   "s": 1932,
+   "state": "dwell",
+   "t": 128
+  },
+  {
+   "geo": 1224,
+   "tex": 194,
+   "calls": 2525,
+   "objs": 4199,
+   "heapMB": 663.5,
+   "s": 1932,
+   "state": "dwell",
+   "t": 149
+  },
+  {
+   "geo": 1227,
+   "tex": 181,
+   "calls": 2391,
+   "objs": 4216,
+   "heapMB": 668.3,
+   "s": 1932,
+   "state": "dwell",
+   "t": 169
+  },
+  {
+   "geo": 1232,
+   "tex": 181,
+   "calls": 2401,
+   "objs": 4232,
+   "heapMB": 674.4,
+   "s": 1932,
+   "state": "run",
+   "t": 190
+  },
+  {
+   "geo": 1301,
+   "tex": 181,
+   "calls": 2099,
+   "objs": 4268,
+   "heapMB": 688.6,
+   "s": 2005,
+   "state": "run",
+   "t": 211
+  },
+  {
+   "geo": 1501,
+   "tex": 185,
+   "calls": 2197,
+   "objs": 4706,
+   "heapMB": 703.8,
+   "s": 2333,
+   "state": "run",
+   "t": 232
+  },
+  {
+   "geo": 1539,
+   "tex": 188,
+   "calls": 1844,
+   "objs": 4786,
+   "heapMB": 714.9,
+   "s": 2842,
+   "state": "run",
+   "t": 253
+  },
+  {
+   "geo": 1426,
+   "tex": 194,
+   "calls": 1923,
+   "objs": 4798,
+   "heapMB": 620.5,
+   "s": 3718,
+   "state": "run",
+   "t": 273
+  },
+  {
+   "geo": 1342,
+   "tex": 196,
+   "calls": 2009,
+   "objs": 4304,
+   "heapMB": 624,
+   "s": 4531,
+   "state": "run",
+   "t": 294
+  },
+  {
+   "geo": 1277,
+   "tex": 198,
+   "calls": 2100,
+   "objs": 4223,
+   "heapMB": 595.3,
+   "s": 5183,
+   "state": "run",
+   "t": 314
+  },
+  {
+   "geo": 1117,
+   "tex": 199,
+   "calls": 2107,
+   "objs": 3530,
+   "heapMB": 566.7,
+   "s": 6136,
+   "state": "run",
+   "t": 335
+  },
+  {
+   "geo": 1114,
+   "tex": 201,
+   "calls": 1935,
+   "objs": 3610,
+   "heapMB": 556.1,
+   "s": 7460,
+   "state": "run",
+   "t": 356
+  },
+  {
+   "geo": 1035,
+   "tex": 200,
+   "calls": 1811,
+   "objs": 3450,
+   "heapMB": 549.7,
+   "s": 9054,
+   "state": "run",
+   "t": 376
+  },
+  {
+   "geo": 1080,
+   "tex": 207,
+   "calls": 2059,
+   "objs": 3677,
+   "heapMB": 538.5,
+   "s": 10710,
+   "state": "run",
+   "t": 397
+  },
+  {
+   "geo": 1105,
+   "tex": 207,
+   "calls": 2078,
+   "objs": 3711,
+   "heapMB": 539.1,
+   "s": 12160,
+   "state": "run",
+   "t": 418
+  },
+  {
+   "geo": 1153,
+   "tex": 212,
+   "calls": 2329,
+   "objs": 4116,
+   "heapMB": 541.4,
+   "s": 13626,
+   "state": "run",
+   "t": 438
+  },
+  {
+   "geo": 1137,
+   "tex": 210,
+   "calls": 2222,
+   "objs": 3977,
+   "heapMB": 542.3,
+   "s": 15050,
+   "state": "run",
+   "t": 459
+  },
+  {
+   "geo": 1126,
+   "tex": 213,
+   "calls": 2001,
+   "objs": 3514,
+   "heapMB": 558.5,
+   "s": 16616,
+   "state": "run",
+   "t": 480
+  },
+  {
+   "geo": 1198,
+   "tex": 222,
+   "calls": 1999,
+   "objs": 3515,
+   "heapMB": 565.9,
+   "s": 18120,
+   "state": "run",
+   "t": 501
+  },
+  {
+   "geo": 1216,
+   "tex": 224,
+   "calls": 1837,
+   "objs": 3587,
+   "heapMB": 573.2,
+   "s": 19683,
+   "state": "run",
+   "t": 521
+  },
+  {
+   "geo": 1128,
+   "tex": 219,
+   "calls": 956,
+   "objs": 3667,
+   "heapMB": 584.4,
+   "s": 21135,
+   "state": "run",
+   "t": 542
+  },
+  {
+   "geo": 1858,
+   "tex": 316,
+   "calls": 2902,
+   "objs": 4539,
+   "heapMB": 631.8,
+   "s": 22246,
+   "state": "run",
+   "t": 562
+  },
+  {
+   "geo": 1795,
+   "tex": 320,
+   "calls": 3036,
+   "objs": 4416,
+   "heapMB": 694.2,
+   "s": 23050,
+   "state": "run",
+   "t": 583
+  },
+  {
+   "geo": 1885,
+   "tex": 321,
+   "calls": 3182,
+   "objs": 4802,
+   "heapMB": 670.6,
+   "s": 23566,
+   "state": "run",
+   "t": 604
+  },
+  {
+   "geo": 1909,
+   "tex": 323,
+   "calls": 2293,
+   "objs": 4867,
+   "heapMB": 661.4,
+   "s": 23894,
+   "state": "run",
+   "t": 625
+  },
+  {
+   "geo": 1983,
+   "tex": 323,
+   "calls": 2380,
+   "objs": 4896,
+   "heapMB": 629.2,
+   "s": 23913,
+   "state": "dwell",
+   "t": 646
+  },
+  {
+   "geo": 1990,
+   "tex": 323,
+   "calls": 2390,
+   "objs": 4947,
+   "heapMB": 636,
+   "s": 23913,
+   "state": "dwell",
+   "t": 666
+  },
+  {
+   "geo": 1992,
+   "tex": 323,
+   "calls": 2392,
+   "objs": 4976,
+   "heapMB": 641,
+   "s": 23913,
+   "state": "dwell",
+   "t": 687
+  },
+  {
+   "geo": 2000,
+   "tex": 323,
+   "calls": 2409,
+   "objs": 5019,
+   "heapMB": 646.6,
+   "s": 23913,
+   "state": "dwell",
+   "t": 707
+  },
+  {
+   "geo": 2002,
+   "tex": 323,
+   "calls": 2344,
+   "objs": 5030,
+   "heapMB": 655.1,
+   "s": 23940,
+   "state": "run",
+   "t": 728
+  },
+  {
+   "geo": 2095,
+   "tex": 324,
+   "calls": 2303,
+   "objs": 5025,
+   "heapMB": 679.2,
+   "s": 24268,
+   "state": "run",
+   "t": 749
+  },
+  {
+   "geo": 2013,
+   "tex": 325,
+   "calls": 2267,
+   "objs": 5089,
+   "heapMB": 696.2,
+   "s": 24884,
+   "state": "run",
+   "t": 769
+  },
+  {
+   "geo": 1810,
+   "tex": 326,
+   "calls": 2241,
+   "objs": 4842,
+   "heapMB": 679.5,
+   "s": 25921,
+   "state": "run",
+   "t": 790
+  },
+  {
+   "geo": 1713,
+   "tex": 328,
+   "calls": 2215,
+   "objs": 4800,
+   "heapMB": 628,
+   "s": 27125,
+   "state": "run",
+   "t": 810
+  },
+  {
+   "geo": 1599,
+   "tex": 301,
+   "calls": 2845,
+   "objs": 4501,
+   "heapMB": 619,
+   "s": 28458,
+   "state": "run",
+   "t": 831
+  },
+  {
+   "geo": 1687,
+   "tex": 328,
+   "calls": 5938,
+   "objs": 4649,
+   "heapMB": 612.4,
+   "s": 29023,
+   "state": "run",
+   "t": 854
+  },
+  {
+   "geo": 1864,
+   "tex": 356,
+   "calls": 5645,
+   "objs": 4867,
+   "heapMB": 605.5,
+   "s": 29295,
+   "state": "run",
+   "t": 875
+  },
+  {
+   "geo": 1864,
+   "tex": 356,
+   "calls": 2397,
+   "objs": 4867,
+   "heapMB": 605.4,
+   "s": 29475,
+   "state": "dwell",
+   "t": 896
+  }
+ ]
+}
