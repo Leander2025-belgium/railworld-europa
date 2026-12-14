@@ -19,7 +19,7 @@ const L = () => TXT[settings.lang] || TXT.en;
 export async function installCloud(app) {
   const O = globalThis.__RW_ONLINE; if (!O || (O.mode !== 'online' && O.mode !== 'offline')) return null;
   const ui = app.ui, acc = new AccountService(), lic = licenseStatus();
-  const cloud = new CloudSave({ api: (m, p, b, o) => platformApi(m, p, b, o), gameVersion: '9.4' });
+  const cloud = new CloudSave({ api: (m, p, b, o) => platformApi(m, p, b, o), gameVersion: '9.5' });
   const bar = document.querySelector('.sysBtns'); const btn = document.createElement('button'); btn.id = 'btnCloud'; bar?.prepend(btn);
   const label = () => { const i = cloud.info(); btn.textContent = O.mode === 'offline' ? '☁ offline' : i.state === 'conflict' ? '☁ ⚠ conflict' : i.state === 'syncing' ? '☁ …' : i.dirty ? '☁ ●' : '☁ ✓'; btn.title = 'Account en Cloud Save'; };
   cloud.on(label); label();

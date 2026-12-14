@@ -1,4 +1,6 @@
-// Vertelt de game dat ze in de desktop-schil draait (src/platform/platform.js leest globalThis.__RW_HOST). Geen extra rechten.
+// Vertelt de game dat ze in de desktopapp draait (src/platform/platform.js en de poort in index.html lezen globalThis.__RW_HOST).
+// Geen extra rechten: het sessietoken blijft in het hoofdproces.
 const { contextBridge } = require('electron');
+const arg = (k) => (process.argv.find(a => a.startsWith('--' + k + '=')) || '').slice(k.length + 3);
 const os = process.platform === 'win32' ? 'windows' : process.platform === 'darwin' ? 'macos' : 'linux';
-contextBridge.exposeInMainWorld('__RW_HOST', { kind: 'electron', os, version: process.versions.electron, appVersion: process.env.RW_APP_VERSION || '9.0' });
+contextBridge.exposeInMainWorld('__RW_HOST', { kind: 'electron', os, version: process.versions.electron, appVersion: arg('rw-version') || null, server: arg('rw-server') || '' });

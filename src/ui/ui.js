@@ -280,7 +280,7 @@ export class UI {
   diagReport() {
     const g = this.g, st = g.r.stats(), m = performance.memory, R = this.ftRing, arr = R ? [...R.a.slice(0, R.n)].sort((a, b) => a - b) : [];
     const pct = (q) => arr.length ? +arr[Math.min(arr.length - 1, Math.floor(arr.length * q))].toFixed(1) : null;
-    return { version: '9.4', time: new Date().toISOString(), ua: navigator.userAgent, gpu: this.gpuInfo || null, profile: settings.profile, fpsLimit: settings.fpsLimit || gfx().fpsCap || null,
+    return { version: '9.5', time: new Date().toISOString(), ua: navigator.userAgent, gpu: this.gpuInfo || null, profile: settings.profile, fpsLimit: settings.fpsLimit || gfx().fpsCap || null,
       resScale: +(g.r.resScale || 1).toFixed(2), pixelRatio: +g.r.renderer.getPixelRatio().toFixed(2), viewDist: gfx().view, fps: +(this.fps?.v || 0).toFixed(1),
       frameMs: { avg: +(this.fps?.ft || 0).toFixed(1), p50: pct(0.5), p95: pct(0.95), max: arr.length ? +arr[arr.length - 1].toFixed(1) : null }, cpuMs: +(g.cpuMs || 0).toFixed(2),
       renderer: g.r.backend, gpu: g.r.gpuName(), rendererInfo: { requested: window.__backend?.requested, reason: window.__backend?.reason, fallback: window.__backend?.fallback, lost: window.__backend?.lost }, drawCalls: st.calls, triangles: st.triangles, geometries: st.geometries, textures: st.textures, heapMB: m ? Math.round(m.usedJSHeapSize / 1048576) : null,

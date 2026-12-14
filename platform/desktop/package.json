@@ -1,20 +1,101 @@
 {
-  "name": "railworld-europe-desktop",
+  "name": "railworld-europe",
   "private": true,
-  "version": "9.0.0",
-  "description": "Desktop-schil (voorbereiding) voor RailWorld Europe: Windows-EXE en Linux-AppImage",
+  "version": "9.5.0",
+  "description": "RailWorld Europe – treinsimulator voor Europa (desktopapp)",
+  "homepage": "https://github.com/Leander2025-belgium/railworld-europa",
+  "author": {
+    "name": "RailWorld Europe"
+  },
+  "license": "UNLICENSED",
   "main": "main.cjs",
   "scripts": {
+    "stage": "node ../../tools/desktop/stage-game.mjs game-core",
     "start": "electron .",
-    "dist:win": "electron-builder --win nsis",
-    "dist:linux": "electron-builder --linux AppImage"
+    "dist:win": "electron-builder --win nsis --x64 --publish never",
+    "dist:linux": "electron-builder --linux AppImage deb --x64 --publish never"
+  },
+  "devDependencies": {
+    "electron": "44.11.6",
+    "electron-builder": "26.18.0"
   },
   "build": {
     "appId": "eu.railworld.europe",
     "productName": "RailWorld Europe",
-    "files": ["main.cjs", "preload.cjs"],
-    "extraResources": [{ "from": "../..", "to": "game", "filter": ["index.html", "sw.js", "src/**", "vendor/**", "assets/**", "data/**", "LICENSES.md", "assets/LICENSES.md"] }],
-    "linux": { "target": "AppImage", "category": "Game" },
-    "win": { "target": "nsis" }
-  }
+    "executableName": "railworld-europe",
+    "copyright": "RailWorld Europe",
+    "artifactName": "RailWorld-Europe-${version}-${os}-${arch}.${ext}",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "main.cjs",
+      "preload.cjs",
+      "lib/**",
+      "build/icon.png",
+      "app-config.json",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "game-core",
+        "to": "game"
+      }
+    ],
+    "compression": "normal",
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.png",
+      "artifactName": "RailWorld-Europe-${version}-Setup-x64.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowElevation": true,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "RailWorld Europe",
+      "uninstallDisplayName": "RailWorld Europe ${version}",
+      "deleteAppDataOnUninstall": false,
+      "runAfterFinish": true,
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico"
+    },
+    "linux": {
+      "target": [
+        "AppImage",
+        "deb"
+      ],
+      "category": "Game",
+      "icon": "build/icon.png",
+      "maintainer": "RailWorld Europe",
+      "synopsis": "Treinsimulator voor Europa",
+      "artifactName": "RailWorld-Europe-${version}-${arch}.${ext}",
+      "syncDesktopName": true
+    },
+    "deb": {
+      "depends": [
+        "libgtk-3-0",
+        "libnotify4",
+        "libnss3",
+        "libxss1",
+        "libxtst6",
+        "xdg-utils",
+        "libatspi2.0-0",
+        "libuuid1",
+        "libsecret-1-0"
+      ]
+    },
+    "publish": null
+  },
+  "desktopName": "railworld-europe.desktop"
 }
