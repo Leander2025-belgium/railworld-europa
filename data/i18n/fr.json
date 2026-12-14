@@ -1,5 +1,5 @@
 {
- "menu.sub": "70 lignes réelles dans 8 pays à l'échelle · ±9 000 km · 60 types de trains",
+ "menu.sub": "175 lignes réelles dans 15 pays à l'échelle · ±26 000 km · 196 types de trains",
  "menu.continue": "Continuer",
  "menu.new": "Nouveau trajet",
  "menu.free": "Monde libre (tous les trains)",
@@ -517,5 +517,6 @@
  "prof.mobileSaver": "Mobile – Économie de batterie",
  "prof.mobileQuality": "Mobile – Qualité",
  "prof.tablet": "Tablette (iPad/Android)",
- "compat.license": "Non inclus dans votre licence"
+ "compat.license": "Non inclus dans votre licence",
+ "ctrl.title": "Contrôle des billets"
 }

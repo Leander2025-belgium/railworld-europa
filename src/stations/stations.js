@@ -11,6 +11,7 @@ import { stationFootprints } from '../world/osmFeatures.js';
 import { landmarkFor, terminusSide, headSide } from './landmarks.js';
 import { finalizeWalk } from './walk.js';
 import { Vertical } from './vertical.js';
+import { boardLabels } from '../gameplay/announce.js';
 import { buildConcourse } from './concourse.js';
 // loketten en winkels per land (5.0): geen DB-branding meer in België, Nederland, Frankrijk, ...
 const BRAND = { DE: ['DB Reisezentrum', '#ec0016', ['Bäckerei', 'Kiosk']], AT: ['ÖBB Reisezentrum', '#e2002a', ['Bäckerei', 'Trafik']], CH: ['SBB Reisezentrum', '#eb0000', ['Bäckerei', 'Kiosk']], BE: ['NMBS Tickets & Info', '#0069b4', ['Bakkerij', 'Dagbladhandel']], NL: ['NS Service', '#ffc917', ['Bakkerij', 'Kiosk']], FR: ['SNCF Boutique', '#82be00', ['Boulangerie', 'Presse']], LU: ['CFL Guichet', '#0099d8', ['Boulangerie', 'Presse']], DK: ['DSB Billetsalg', '#b41730', ['Bageri', 'Kiosk']] };
@@ -23,6 +24,9 @@ const STYLE = {
   winsen: { canopy: 'modern', access: 'under', building: 'small' },
   city: { canopy: 'big', access: 'under', building: 'station' }, town: { canopy: 'modern', access: 'under', building: 'small' }, halt: { canopy: 'shelter', access: 'under', building: 'none' }
 };
+// 9.4: overkapping zoals StationView ze bouwt (landmark gaat voor de stijl); trackMesh gebruikt dit om alleen onder een echte hal masten weg te laten
+export function canopyOf(st) { const lm = landmarkFor(st); return lm ? lm.canopy : (STYLE[st.style] || STYLE.halt).canopy; }
+
 export class StationView {
   constructor(W, st, scene) {
     this.W = W; this.st = st; this.scene = scene; const R = W.route;
@@ -361,14 +365,14 @@ export class StationView {
     for (const d of this.displays) {
       const c = d.ctx, W = d.cv.width, H = d.cv.height;
       if (d.kind === 'board') {
-        c.fillStyle = '#0a2a5c'; c.fillRect(0, 0, W, H); c.fillStyle = '#fff'; c.font = 'bold 38px Arial'; c.fillText('Abfahrt / Departure', 24, 50); c.textAlign = 'right'; c.fillText(fmtHM(now), W - 24, 50); if (deps.live) { c.font = 'bold 20px Arial'; c.fillStyle = deps.live.kind === 'realtime' ? '#ffd54a' : '#9fc0ff'; c.fillText((deps.live.kind === 'realtime' ? '● LIVE ' : '○ GEPLAND ') + (deps.live.source || ''), W - 190, 50); c.fillStyle = '#fff'; } c.textAlign = 'left';
-        c.font = '22px Arial'; c.fillStyle = '#9fc0ff'; c.fillText('Zeit      Zug            Ziel                                   Gleis', 24, 86);
+        c.fillStyle = '#0a2a5c'; c.fillRect(0, 0, W, H); c.fillStyle = '#fff'; c.font = 'bold 38px Arial'; const BL = this._bl || (this._bl = boardLabels(this.st)); c.fillText(BL.title, 24, 50); c.textAlign = 'right'; c.fillText(fmtHM(now), W - 24, 50); if (deps.live) { c.font = 'bold 20px Arial'; c.fillStyle = deps.live.kind === 'realtime' ? '#ffd54a' : '#9fc0ff'; c.fillText((deps.live.kind === 'realtime' ? '● LIVE ' : '○ GEPLAND ') + (deps.live.source || ''), W - 190, 50); c.fillStyle = '#fff'; } c.textAlign = 'left';
+        c.font = '22px Arial'; c.fillStyle = '#9fc0ff'; c.fillText(BL.time, 24, 86); c.fillText(BL.train, 140, 86); c.fillText(BL.dest, 330, 86); c.textAlign = 'right'; c.fillText(BL.track, W - 24, 86); c.textAlign = 'left';
         deps.slice(0, 9).forEach((dp, i) => { const y = 124 + i * 42; c.fillStyle = i % 2 ? '#0d3270' : '#0a2a5c'; c.fillRect(0, y - 30, W, 42); c.fillStyle = '#fff'; c.font = 'bold 26px Arial'; c.fillText(fmtHM(dp.time), 24, y); c.fillText(dp.train, 140, y); c.fillText(dp.dest.slice(0, 24), 330, y); c.textAlign = 'right'; c.fillText(dp.track || '', W - 30, y); c.textAlign = 'left'; if (dp.delay > 60) { c.fillStyle = '#ffd400'; c.font = 'bold 22px Arial'; c.fillText('+' + Math.round(dp.delay / 60), 95, y - 2); } if (dp.note) { c.fillStyle = '#ffd400'; c.font = '20px Arial'; c.fillText(dp.note, 680, y); } });
       } else if (d.kind === 'dsa') {
         const dp = deps.find(x => x.trackId === d.tr.id);
         c.fillStyle = '#0a2a5c'; c.fillRect(0, 0, W, H); c.fillStyle = '#fff';
-        if (dp) { c.font = 'bold 56px Arial'; c.fillText(fmtHM(dp.time), 24, 72); c.font = 'bold 44px Arial'; c.fillText(dp.train, 210, 70); c.font = 'bold 60px Arial'; c.fillText(dp.dest.slice(0, 22), 210, 150); c.font = '26px Arial'; c.fillStyle = '#c6d6ff'; c.fillText(dp.via ? 'über ' + dp.via : '', 470, 66); if (dp.delay > 60 || dp.note) { c.fillStyle = '#ffd400'; c.fillRect(0, 168, W, 32); c.fillStyle = '#0a2a5c'; c.font = 'bold 26px Arial'; c.fillText(dp.note || ('ca. ' + Math.round(dp.delay / 60) + ' Minuten später'), 24, 194); } }
-        else { c.font = 'bold 44px Arial'; c.fillText('Gleis ' + d.tr.no, 24, 110); }
+        if (dp) { c.font = 'bold 56px Arial'; c.fillText(fmtHM(dp.time), 24, 72); c.font = 'bold 44px Arial'; c.fillText(dp.train, 210, 70); c.font = 'bold 60px Arial'; c.fillText(dp.dest.slice(0, 22), 210, 150); c.font = '26px Arial'; c.fillStyle = '#c6d6ff'; c.fillText(dp.via ? (this._bl || (this._bl = boardLabels(this.st))).via + ' ' + dp.via : '', 470, 66); if (dp.delay > 60 || dp.note) { c.fillStyle = '#ffd400'; c.fillRect(0, 168, W, 32); c.fillStyle = '#0a2a5c'; c.font = 'bold 26px Arial'; c.fillText(dp.note || ('ca. ' + Math.round(dp.delay / 60) + ' Minuten später'), 24, 194); } }
+        else { c.font = 'bold 44px Arial'; c.fillText((this._bl || (this._bl = boardLabels(this.st))).track + ' ' + d.tr.no, 24, 110); }
         c.textAlign = 'right'; c.font = 'bold 90px Arial'; c.fillStyle = '#fff'; c.fillText(d.tr.no, W - 20, 120); c.textAlign = 'left';
       }
       d.tex.needsUpdate = true;

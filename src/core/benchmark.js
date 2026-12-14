@@ -54,7 +54,7 @@ export async function runBenchmark(app, opt = {}) {
   const o = { ...BENCH, ...opt }, prog = opt.onProgress || (() => { }), keep = { profile: settings.profile, dynRes: settings.dynRes, adaptive: settings.adaptive, fpsLimit: settings.fpsLimit, energySaver: settings.energySaver, renderer: settings.renderer };
   const rends = o.renderers || [null], runs = rends.flatMap(rd => o.profiles.map(prof => ({ rd, prof }))); // 9.0: renderervergelijking = zelfde route, poses en profielen per renderer
   const IDX = app.data?.index || [], RI = IDX.find(r => r.id === o.route) || IDX[0]; if (!RI) throw new Error('geen routes geladen');
-  const out = { version: '9.0', kind: 'railworld-benchmark', time: new Date().toISOString(), ua: navigator.userAgent, screen: { w: innerWidth, h: innerHeight, dpr: devicePixelRatio || 1 },
+  const out = { version: '9.4', kind: 'railworld-benchmark', time: new Date().toISOString(), ua: navigator.userAgent, screen: { w: innerWidth, h: innerHeight, dpr: devicePixelRatio || 1 },
     route: RI.id, seconds: o.seconds, compare: !!o.renderers, speedKmh: Math.round(o.speed * 3.6), gpu: null, results: [], note: 'Gemeten in deze browser op dit apparaat; rAF is begrensd op de verversingsfrequentie van het scherm.' };
   try {
     for (let i = 0; i < runs.length; i++) {

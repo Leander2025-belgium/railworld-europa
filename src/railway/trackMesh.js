@@ -8,6 +8,8 @@ import { canvasTexture, textTexture } from '../rendering/textures.js';
 import { smooth, clamp } from '../core/util.js';
 import { nationalRules } from '../signalling/protection.js';
 import { MAIN_LAT, sidingLat, crossoverLat } from '../world/routeCore.js';
+import { canopyOf } from '../stations/stations.js';
+import { landmarkFor, headSide } from '../stations/landmarks.js';
 
 const F = {};
 export function trackLatFn(tr) {
@@ -60,6 +62,7 @@ const CAT = { DE: { mast: 0xa4aaad, metal: 0.45, ins: 'brown' }, AT: { mast: 0x9
   BE: { mast: 0x7f8788, metal: 0.35, ins: 'white', portal: 0.5 }, LU: { mast: 0x8c9396, metal: 0.4, ins: 'white' }, NL: { mast: 0x9ba3a5, metal: 0.4, ins: 'brown', portal: 1, tube: true }, DK: { mast: 0x6f7475, metal: 0.3, ins: 'grey' } };
 const DC = { BE: true, NL: true };
 const INS = { brown: colorMat(0x5a3420, 0.4), white: colorMat(0xe8e6df, 0.3), grey: colorMat(0x8a9094, 0.5) };
+let WLM = null; const wireLineMat = () => WLM || (WLM = new THREE.LineBasicMaterial({ color: 0x3b2f27 })); // gedeeld, nooit vrijgeven
 let zs3Tex = {};
 function zs3Texture(v) { if (!zs3Tex[v]) zs3Tex[v] = textTexture(String(v / 10), { w: 64, h: 64, bg: '#000', fg: '#fff', size: 52 }); return zs3Tex[v]; }
 
@@ -77,9 +80,26 @@ function sleepers3D(R, base, group, lats, s0, s1) {
   for (const lt of lats) for (let i = 0; i < n; i++) { const s = s0 + (i + 0.5) * 0.6; const q = R.pos(s, lt, -0.27, {}); P.set(q.x - base.x, q.y, q.z - base.z); Q.setFromAxisAngle(up, R.heading(s)); M.compose(P, Q, S); a.setMatrixAt(k, M); b.setMatrixAt(k, M); k++; }
   for (const m of [a, b]) { m.count = k; m.receiveShadow = true; m.castShadow = false; m.computeBoundingSphere(); group.add(m); }
 }
+// 9.4 F15: kopstations met een kopgebouw (Oostende, Antwerpen-Centraal, Frankfurt Hbf, ...): de routegeometrie loopt vaak nog
+// honderden meters door voorbij het kopgebouw (uitloop in de brongegevens). Daar ligt in werkelijkheid geen spoor: het spoor
+// eindigt aan stootjukken vóór het gebouw, en het stationsplein ligt erachter. Geeft het bebouwbare s-venster [m0, m1] terug.
+export function trackWindow(W) {
+  const R = W.route; if (R._trackWin) return R._trackWin; let m0 = -Infinity, m1 = Infinity;
+  for (const st of W.infra.stations) { const lm = landmarkFor(st); if (!lm || !lm.terminus) continue; const h = headSide(st, R); if (!h) continue;
+    if (h < 0) m0 = Math.max(m0, st.s - st.platLen / 2 - 6); else m1 = Math.min(m1, st.s + st.platLen / 2 + 6); }
+  return (R._trackWin = [m0, m1]);
+}
+function bufferStop(B, R, base, lat, s, dir) { // stootjuk: stalen bok met rood-wit bord, dir = richting waarin het spoor ophoudt
+  const yaw = R.heading(s), steel = colorMat(0x3d4246, 0.55, 0.6);
+  for (const o of [-R.halfGauge, R.halfGauge]) { const a = R.pos(s - dir * 2.2, lat + o, 0.05, {}), b = R.pos(s, lat + o, 1.0, {}); B.beam(steel, [a.x - base.x, a.y, a.z - base.z], [b.x - base.x, b.y, b.z - base.z], 0.14); }
+  const c = R.pos(s, lat, 0.95, {}); B.box(steel, c.x - base.x, c.y, c.z - base.z, 0.3, 0.35, 2.2, yaw);
+  for (let i = 0; i < 4; i++) { const q = R.pos(s + dir * 0.17, lat - 0.75 + i * 0.5, 0.95, {}); B.box(colorMat(i % 2 ? 0xf2f2f2 : 0xc8211b, 0.5), q.x - base.x, q.y, q.z - base.z, 0.03, 0.3, 0.5, yaw); }
+}
 export function buildTrackChunk(W, ch, group, dyn) {
   const R = W.route, inf = W.infra, base = { x: ch.bx, z: ch.bz };
-  const s0 = ch.s0, s1 = ch.s1, B = new Batch(), Bn = new Batch();
+  const [m0, m1] = trackWindow(W), s0 = Math.max(ch.s0, m0), s1 = Math.min(ch.s1, m1), B = new Batch(), Bn = new Batch();
+  if (s1 - s0 < 0.5) return;
+  for (const [cut, dir] of [[m0, -1], [m1, 1]]) if (cut >= ch.s0 && cut < ch.s1) { const lats = [2.25, -2.25]; for (const st of inf.stations) for (const tr of st.tracks || []) { if (tr.main) continue; const a = Math.min(tr.sA, tr.sD), b = Math.max(tr.sA, tr.sD); if (cut > a && cut < b) lats.push(trackLatFn(tr)(cut)); } for (const l of lats) bufferStop(B, R, base, l, cut, dir); }
   const ins = s => s >= s0 - 0.01 && s <= s1 + 0.01;
   // --- hoofdsporen ---
   B.add(mat('ballast'), sweep(R, base, PROFILE.ballastDouble, 0, s0, s1, 5, 1.6, { uScale: 8 }));
@@ -140,10 +160,10 @@ export function buildTrackChunk(W, ch, group, dyn) {
   }
   // --- bovenleiding ---
   const span = 55, first = Math.ceil(s0 / span) * span;
-  const wires = new Batch();
+  const wires = new Batch(), wireLines = [];
   const latsAt = (s) => { const L = [2.25, -2.25]; for (const e of electrified) if (e.station && s >= e.from && s <= e.to) L.push(e.lat(s)); return L; };
   for (let s = first; s < s1; s += span) {
-    const inHall = inf.stations.some(st => st.layout === 'hbf' && Math.abs(st.s - s) < 220);
+    const inHall = inf.stations.some(st => st.layout === 'hbf' && Math.abs(st.s - s) < 220 && canopyOf(st) === 'hall'); // 9.4 F15: Oostende (hbf zonder overkapte hal) kreeg anders draden zonder masten
     const lats = latsAt(s); const maxL = Math.max(...lats), minL = Math.min(...lats); R.frame(s, F); const yaw = R.heading(s);
     const wide = maxL - minL > 6;
     const cc = (R.countryAt && R.countryAt(s)) || 'DE', CS = CAT[cc] || CAT.DE; const mm = colorMat(CS.mast, 0.55, CS.metal);
@@ -179,8 +199,12 @@ export function buildTrackChunk(W, ch, group, dyn) {
     }
     for (let i = 1; i < pts.length; i++) { wires.beam(mat('wire'), pts[i - 1], pts[i], 0.014); wires.beam(mat('wire'), mes[i - 1], mes[i], 0.012); if (i % 2 === 0) wires.beam(mat('wire'), pts[i], mes[i], 0.006); }
     for (let i = 1; i < p2.length; i++) wires.beam(mat('wire'), p2[i - 1], p2[i], 0.013);
+    // 9.4 F15: dezelfde draden ook als 1-pixellijnen. Draden van 1-1,4 cm zijn op afstand dunner dan een pixel; zonder
+    // anti-aliasing (mobiele profielen, lage pixelRatio) vielen de balkjes uiteen in losse bruine streepjes die in de lucht leken te zweven.
+    for (let i = 1; i < pts.length; i++) wireLines.push(...pts[i - 1], ...pts[i], ...mes[i - 1], ...mes[i]);
   }
   wires.build(group, { cast: false, receive: false });
+  if (wireLines.length) { const lg = new THREE.BufferGeometry(); lg.setAttribute('position', new THREE.Float32BufferAttribute(wireLines, 3)); lg.computeBoundingSphere(); const ln = new THREE.LineSegments(lg, wireLineMat()); ln.name = 'catenaryLines'; ln.castShadow = ln.receiveShadow = false; group.add(ln); }
   // --- hectometerpaaltjes ---
   const posts = inf.kmPosts.filter(k => ins(k.s));
   if (posts.length) {

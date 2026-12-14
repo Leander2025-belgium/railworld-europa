@@ -1,5 +1,5 @@
 {
- "menu.sub": "70 real routes in 8 countries at true scale · ±9,000 route km · 60 train types",
+ "menu.sub": "175 real routes in 15 countries at true scale · ±26,000 route km · 196 train types",
  "menu.continue": "Continue",
  "menu.new": "New run",
  "menu.free": "Free world (all trains)",
@@ -562,5 +562,6 @@
  "prof.mobileSaver": "Mobile – Battery Saver",
  "prof.mobileQuality": "Mobile – Quality",
  "prof.tablet": "Tablet (iPad/Android)",
- "compat.license": "Not included in your licence"
+ "compat.license": "Not included in your licence",
+ "ctrl.title": "Ticket inspection"
 }

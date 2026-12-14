@@ -1,5 +1,5 @@
 {
- "menu.sub": "70 echte Strecken in 8 Ländern im Maßstab 1:1 · ±9.000 Streckenkm · 60 Zugtypen",
+ "menu.sub": "175 echte Strecken in 15 Ländern im Maßstab 1:1 · ±26.000 Streckenkm · 196 Zugtypen",
  "menu.continue": "Weiterspielen",
  "menu.new": "Neue Fahrt",
  "menu.free": "Freie Welt (alle Züge)",
@@ -517,5 +517,6 @@
  "prof.mobileSaver": "Mobil – Akkusparmodus",
  "prof.mobileQuality": "Mobil – Qualität",
  "prof.tablet": "Tablet (iPad/Android)",
- "compat.license": "Nicht in deiner Lizenz enthalten"
+ "compat.license": "Nicht in deiner Lizenz enthalten",
+ "ctrl.title": "Fahrkartenkontrolle"
 }

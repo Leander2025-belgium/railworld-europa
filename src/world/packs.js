@@ -8,6 +8,30 @@
 // updates (gewijzigde hashes), verwijderen en benodigde ruimte. Werkt alleen in een veilige context (https of localhost).
 export const CACHE = 'rw-packs-v1';
 const hex = (b) => [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('');
+// 9.4 F15 (vastlopende downloads): een verbinding die stilvalt bleef eeuwig hangen (geen time-out) en grote bestanden
+// toonden geen voortgang. Nu: lezen per blok met een stilstand-bewaking (geen bytes binnen stallMs = afbreken),
+// tot 3 pogingen met oplopende wachttijd, en voortgang per ontvangen blok. Een pauze (extern signaal) breekt meteen af.
+export async function fetchBytes(url, { signal, stallMs = 30000, tries = 3, onBytes, init = {} } = {}) {
+  let last;
+  for (let a = 0; a < tries; a++) {
+    if (signal?.aborted) throw new DOMException('Aborted', 'AbortError');
+    const ac = new AbortController(); const stop = () => ac.abort(); signal?.addEventListener('abort', stop, { once: true });
+    let timer = null; const arm = () => { clearTimeout(timer); timer = setTimeout(() => ac.abort(), stallMs); };
+    try {
+      arm(); const r = await fetch(url, { ...init, signal: ac.signal }); if (!r.ok) { const e = new Error('HTTP ' + r.status); e.status = r.status; throw e; }
+      if (!r.body?.getReader) { const b = await r.arrayBuffer(); onBytes?.(b.byteLength); return { buf: b, type: r.headers.get('content-type') }; }
+      const rd = r.body.getReader(), parts = []; let n = 0;
+      for (;;) { arm(); const { done, value } = await rd.read(); if (done) break; parts.push(value); n += value.byteLength; onBytes?.(n); }
+      const out = new Uint8Array(n); let o = 0; for (const p of parts) { out.set(p, o); o += p.byteLength; }
+      return { buf: out.buffer, type: r.headers.get('content-type') };
+    } catch (e) {
+      last = signal?.aborted ? e : (e.name === 'AbortError' ? new Error('verbinding stilgevallen (' + Math.round(stallMs / 1000) + ' s geen data)') : e);
+      if (signal?.aborted || (e.status && e.status < 500 && e.status !== 408 && e.status !== 429)) throw last; // 4xx (bv. 403 licentie) niet herhalen
+      if (a < tries - 1) await new Promise(r => setTimeout(r, 1000 * 2 ** a));
+    } finally { clearTimeout(timer); signal?.removeEventListener('abort', stop); }
+  }
+  throw last;
+}
 export class PackManager {
   constructor(base = new URL('../../', import.meta.url).href) { this.base = base; this.manifest = null; this.jobs = new Map(); }
   get supported() { return typeof caches !== 'undefined' && !!globalThis.crypto?.subtle; }
@@ -32,13 +56,14 @@ export class PackManager {
     if (this.jobs.has(pk.id)) return 'busy'; const ac = new AbortController(); this.jobs.set(pk.id, ac);
     try { try { await navigator.storage?.persist?.(); } catch { }
       const c = await caches.open(CACHE); let done = 0, bytes = 0, errors = [];
+      let lastP = 0; const tick = (force, extra) => { const now = Date.now(); if (force || now - lastP > 250) { lastP = now; onProgress({ done, total: pk.files.length, bytes, ...extra }); } };
       for (const f of pk.files) { if (ac.signal.aborted) return 'paused';
-        const old = await c.match(this.url(f)); if (old && old.headers.get('x-sha256') === f.h) { done++; bytes += f.b; continue; }
-        try { const r = await fetch(this.url(f), { signal: ac.signal, cache: 'no-cache' }); if (!r.ok) throw new Error('HTTP ' + r.status); const buf = await r.arrayBuffer();
+        const old = await c.match(this.url(f)); if (old && old.headers.get('x-sha256') === f.h) { done++; bytes += f.b; tick(false, { file: f.p, cached: true }); continue; }
+        try { const { buf, type } = await fetchBytes(this.url(f), { signal: ac.signal, init: { cache: 'no-cache' }, onBytes: (n) => tick(false, { file: f.p, partial: Math.min(n, f.b) }) });
           const h = hex(await crypto.subtle.digest('SHA-256', buf)); if (h !== f.h) throw new Error('hash klopt niet');
-          await c.put(this.url(f), new Response(buf, { headers: { 'content-type': r.headers.get('content-type') || 'application/octet-stream', 'x-sha256': h } })); done++; bytes += f.b;
+          await c.put(this.url(f), new Response(buf, { headers: { 'content-type': type || 'application/octet-stream', 'x-sha256': h } })); done++; bytes += f.b;
         } catch (e) { if (ac.signal.aborted) return 'paused'; errors.push(f.p + ': ' + e.message); }
-        onProgress({ done, total: pk.files.length, bytes, file: f.p }); }
+        tick(true, { file: f.p }); }
       return errors.length ? { errors } : 'ok';
     } finally { this.jobs.delete(pk.id); } }
   pause(id) { this.jobs.get(id)?.abort(); }
@@ -60,9 +85,9 @@ export class PackManager {
     const need = todo.reduce((a, f) => a + f.b, 0); if (need > Math.min(free, lim)) return { skipped: 'quota', need, free };
     let done = b.files.length - todo.length, bytes = have; const errors = []; const total = b.files.length, totalBytes = b.bytes; onProgress({ done, total, bytes, totalBytes });
     for (const f of todo) { if (signal?.aborted) return { paused: true, done, total };
-      try { const r = await fetch(this.url(f), { cache: 'no-cache', credentials: 'same-origin', signal }); if (!r.ok) throw new Error('HTTP ' + r.status); const buf = await r.arrayBuffer();
+      try { let lp = 0; const { buf, type } = await fetchBytes(this.url(f), { signal, init: { cache: 'no-cache', credentials: 'same-origin' }, onBytes: (n) => { const t = Date.now(); if (t - lp > 250) { lp = t; onProgress({ done, total, bytes: bytes + Math.min(n, f.b), totalBytes, file: f.p }); } } });
         const h = hex(await crypto.subtle.digest('SHA-256', buf)); if (h !== f.h) throw new Error('hash klopt niet');
-        await c.put(this.url(f), new Response(buf, { headers: { 'content-type': r.headers.get('content-type') || 'application/octet-stream', 'x-sha256': h } }));
+        await c.put(this.url(f), new Response(buf, { headers: { 'content-type': type || 'application/octet-stream', 'x-sha256': h } }));
       } catch (e) { if (signal?.aborted) return { paused: true, done, total }; errors.push(f.p + ': ' + e.message); }
       done++; bytes += f.b; onProgress({ done, total, bytes, totalBytes, file: f.p }); }
     return { ok: !errors.length, errors, files: total, downloaded: todo.length - errors.length, bytes: need };

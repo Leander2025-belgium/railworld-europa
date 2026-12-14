@@ -1,5 +1,5 @@
 {
- "menu.sub": "70 echte routes in 8 landen op ware schaal · ±9.000 routekm · 60 treintypes",
+ "menu.sub": "175 echte routes in 15 landen op ware schaal · ±26.000 routekm · 196 treintypes",
  "menu.continue": "Verder spelen",
  "menu.new": "Nieuwe rit",
  "menu.free": "Vrije wereld (alle treinen)",
@@ -562,5 +562,6 @@
  "prof.mobileSaver": "Mobiel – Batterijbesparing",
  "prof.mobileQuality": "Mobiel – Kwaliteit",
  "prof.tablet": "Tablet (iPad/Android)",
- "compat.license": "Niet in je licentie"
+ "compat.license": "Niet in je licentie",
+ "ctrl.title": "Kaartcontrole"
 }

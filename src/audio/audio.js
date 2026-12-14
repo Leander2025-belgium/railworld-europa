@@ -131,6 +131,11 @@ export class Audio {
   dropAI(id) { const s = this.sources.get(id); if (!s) return; try { s.s.stop(); s.o.stop(); s.p.disconnect(); } catch (e) { } this.sources.delete(id); }
   listener(pos, fwd, up) { if (!this.ctx) return; const L = this.ctx.listener, t = this.ctx.currentTime; if (L.positionX) { L.positionX.setTargetAtTime(0, t, 0.02); L.positionY.setTargetAtTime(0, t, 0.02); L.positionZ.setTargetAtTime(0, t, 0.02); L.forwardX.setTargetAtTime(fwd.x, t, 0.05); L.forwardY.setTargetAtTime(fwd.y, t, 0.05); L.forwardZ.setTargetAtTime(fwd.z, t, 0.05); L.upX.setTargetAtTime(up.x, t, 0.05); L.upY.setTargetAtTime(up.y, t, 0.05); L.upZ.setTargetAtTime(up.z, t, 0.05); } }
   // Duitse omroep (spraaksynthese + gong)
+  // 9.4: meertalige omroep (bv. Brussel FR + NL): één gong, daarna de delen na elkaar in hun eigen stem
+  announceParts(parts, onText) {
+    this.chime(); onText && onText(); if (!settings.voice || !('speechSynthesis' in window) || !parts?.length) return;
+    setTimeout(() => { try { speechSynthesis.cancel(); const V = speechSynthesis.getVoices(); for (const p of parts) { const u = new SpeechSynthesisUtterance(p.text); u.lang = p.voice; const vo = V.find(v => v.lang === p.voice) || V.find(v => v.lang && v.lang.startsWith(p.voice.slice(0, 2))); if (vo) u.voice = vo; u.rate = 0.95; u.volume = settings.volume.voice; speechSynthesis.speak(u); } } catch (e) { } }, 1300);
+  }
   announce(textDe, onText, lang = 'de-DE') { // 9.1: lang (bv. nl-BE) voor live omroepen
     this.chime(); onText && onText();
     if (!settings.voice || !('speechSynthesis' in window)) return;
