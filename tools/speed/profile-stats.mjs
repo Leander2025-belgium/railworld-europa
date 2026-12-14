@@ -15,7 +15,7 @@ for (const id of files) {
     if (b && L[b] !== L[b - 1]) { changes++; runs.push(runLen); runLen = 0; } runLen += LB; }
   runs.push(runLen); short = runs.filter(r => r < 1000).length;
   const km = R.L / 1000; let tmin = 0; for (let b = 0; b < L.length; b++) tmin += LB / (L[b] / 3.6); // ideale rijtijd bij de limiet (s)
-  res[id] = { km: +km.toFixed(1), changes, perHundredKm: +(changes / km * 100).toFixed(1), zonesUnder1km: short, belowNominalPct: +(below / L.length * 100).toFixed(1), idealMin: +(tmin / 60).toFixed(1), meanKmh: +(km / (tmin / 3600)).toFixed(0) };
+  res[id] = { km: +km.toFixed(1), changes, perHundredKm: +(changes / km * 100).toFixed(1), zonesUnder1km: short, belowNominalPct: +(below / L.length * 100).toFixed(1), idealMin: +(tmin / 60).toFixed(1), meanKmh: +(km / (tmin / 3600)).toFixed(0), osmPct: data.speedZonesSource?.coveragePct ?? 0 };
 }
 if (OUT) fs.writeFileSync(OUT, JSON.stringify(res, null, 1));
 const v = Object.values(res), sum = k => v.reduce((a, x) => a + x[k], 0);

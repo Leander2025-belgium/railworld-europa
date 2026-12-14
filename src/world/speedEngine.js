@@ -28,12 +28,12 @@ const CONF = { osm: 'high', editor: 'high', profile: 'low', curve: 'medium', sta
 export function buildSpeedProfile(R, o = {}) {
   const LB = o.LB || 25, mode = SPEED_MODES.includes(o.mode) ? o.mode : 'balanced';
   const nb = Math.ceil(R.L / LB) + 1;
-  const nominal = new Float32Array(nb), nomSrc = new Array(nb), lzbNom = new Float32Array(nb), radius = new Float32Array(nb), curveV = new Float32Array(nb).fill(999);
+  const nominal = new Float32Array(nb), nomSrc = new Array(nb), nomWhy = new Array(nb), lzbNom = new Float32Array(nb), radius = new Float32Array(nb), curveV = new Float32Array(nb).fill(999);
   // 1) nominale baanvaksnelheid: benaderd per stationsvak (oud), overschreven door OSM-zones en editorzones
   const segs = (R.data.speedProfile || []).map(p => ({ s0: Math.min(R.stationById[p.from]?.s ?? 0, R.stationById[p.to]?.s ?? 0), s1: Math.max(R.stationById[p.from]?.s ?? 0, R.stationById[p.to]?.s ?? 0), kmh: p.kmh, lzb: p.lzb || 0 }));
   for (let b = 0; b < nb; b++) { const s = b * LB; const g = segs.find(x => s >= x.s0 && s <= x.s1); nominal[b] = g ? g.kmh : (segs.length ? nearestSeg(segs, s).kmh : 80); lzbNom[b] = g ? g.lzb : 0; nomSrc[b] = g ? 'profile' : 'default'; }
   const ext = (list, src) => { for (const z of list) { const b0 = Math.max(0, Math.floor(Math.min(z.s0, z.s1) / LB)), b1 = Math.min(nb - 1, Math.ceil(Math.max(z.s0, z.s1) / LB));
-    for (let b = b0; b <= b1; b++) { nominal[b] = z.kmh; nomSrc[b] = src; if (z.lzb != null) lzbNom[b] = z.lzb; } } };
+    for (let b = b0; b <= b1; b++) { nominal[b] = z.kmh; nomSrc[b] = src; nomWhy[b] = z.why; if (z.lzb != null) lzbNom[b] = z.lzb; } } };
   ext(projectZones(R, R.data.speedZones), 'osm');
   ext(projectZones(R, R.data.speedOverrides), 'editor');
   if (o.overrides) ext(projectZones(R, o.overrides), 'editor');
@@ -56,7 +56,7 @@ export function buildSpeedProfile(R, o = {}) {
   const curveZones = merged.filter(z => { if (mode === 'realistic') return true; let nomMin = 999; for (let b = z.b0; b <= z.b1; b++) nomMin = Math.min(nomMin, nominal[b]); return !(nomMin - z.v <= 10 && (z.b1 - z.b0) * LB < 500); });
   // 4) samenstellen met bron per emmer
   const line = new Float32Array(nb), src = new Array(nb), why = new Array(nb);
-  for (let b = 0; b < nb; b++) { line[b] = nominal[b]; src[b] = nomSrc[b]; why[b] = nomSrc[b] === 'osm' ? 'baanvaksnelheid (OSM maxspeed)' : nomSrc[b] === 'editor' ? 'handmatig (Route Speed Editor)' : 'baanvaksnelheid (benaderd per stationsvak)'; }
+  for (let b = 0; b < nb; b++) { line[b] = nominal[b]; src[b] = nomSrc[b]; why[b] = nomSrc[b] === 'osm' ? 'baanvaksnelheid (OSM maxspeed)' : nomSrc[b] === 'editor' ? 'handmatig (Route Speed Editor)' + (nomWhy[b] ? ': ' + String(nomWhy[b]).slice(0, 120) : '') : 'baanvaksnelheid (benaderd per stationsvak)'; }
   for (const z of curveZones) for (let b = z.b0; b <= z.b1; b++) if (z.v < line[b] && src[b] !== 'editor') { line[b] = z.v; src[b] = 'curve'; why[b] = `boog R≈${Math.round(minR(radius, z.b0, z.b1))} m`; }
   for (let b = 0; b < nb; b++) { const s = b * LB;
     for (const st of R.stations) { if (st.layout !== 'hbf' || src[b] === 'editor') continue; const d = Math.abs(s - st.s);
@@ -79,8 +79,8 @@ function nearestSeg(segs, s) { let best = segs[0], d = 1e18; for (const g of seg
 export function projectZones(R, list) {
   if (!Array.isArray(list)) return [];
   const out = []; for (const z of list) {
-    if (z.s0 != null && z.s1 != null) { out.push({ s0: z.s0, s1: z.s1, kmh: z.kmh, lzb: z.lzb }); continue; }
+    if (z.s0 != null && z.s1 != null) { out.push({ s0: z.s0, s1: z.s1, kmh: z.kmh, lzb: z.lzb, why: z.why }); continue; }
     if (!z.a || !z.b) continue; const P = [z.a, z.b].map(([la, lo]) => { const [x, y] = R.project(la, lo); const n = R.nearest(x, y, 6); return n && n.dist < 60 ? n.s : null; });
-    if (P[0] == null || P[1] == null || Math.abs(P[1] - P[0]) < 20) continue; out.push({ s0: Math.min(P[0], P[1]), s1: Math.max(P[0], P[1]), kmh: z.kmh, lzb: z.lzb }); }
+    if (P[0] == null || P[1] == null || Math.abs(P[1] - P[0]) < 20) continue; out.push({ s0: Math.min(P[0], P[1]), s1: Math.max(P[0], P[1]), kmh: z.kmh, lzb: z.lzb, why: z.why }); }
   return out.sort((a, b) => a.s0 - b.s0);
 }

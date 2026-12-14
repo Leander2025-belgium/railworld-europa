@@ -1,0 +1,48 @@
+# Speed Engine 5.0: echte baanvaksnelheden (OSM maxspeed, ODbL) importeren via de Overpass API op een GitHub-runner
+# en het resultaat (data/routes + vergelijkingsrapport) als commit op de gekozen branch zetten.
+# Start: Actions → "Speed: OSM maxspeed import" → Run workflow (branch kiezen). Niets wordt verzonnen: stukken zonder
+# maxspeed in OSM houden de benaderde snelheid en blijven in de editor/HUD als "benaderd" gemarkeerd.
+name: "Speed: OSM maxspeed import"
+on:
+  workflow_dispatch:
+    inputs:
+      routes:
+        description: Route-id's gescheiden door spaties (leeg = alle routes)
+        default: ''
+        required: false
+  # ook te starten door het bestand tools/speed/import-request.txt te wijzigen (route-id's, leeg = alle) op een werkbranch
+  push:
+    paths: ['tools/speed/import-request.txt']
+permissions:
+  contents: write
+concurrency: speed-osm-import
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Statistiek vóór de import
+        run: node tools/speed/profile-stats.mjs --json "$RUNNER_TEMP/before.json"
+      - name: OSM maxspeed ophalen (Overpass, één verzoek tegelijk)
+        run: node tools/speed/osm-maxspeed.mjs ${{ inputs.routes }} $( [ "${{ github.event_name }}" = push ] && grep -v '^#' tools/speed/import-request.txt | tr '\n' ' ' )
+      - name: Statistiek na de import + rapport
+        run: |
+          node tools/speed/profile-stats.mjs --json docs/speed/stats-9.5-osm.json
+          node tools/speed/compare.mjs docs/speed/stats-9.4.json docs/speed/stats-9.5-osm.json "Speed Engine 5.0 met OSM maxspeed (9.4 → 9.5)" > docs/speed/compare-9.4-9.5-osm.md
+          cp tools/speed/.cache/report.json docs/speed/osm-import-report.json
+          head -12 docs/speed/compare-9.4-9.5-osm.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Unittests
+        run: npm test
+      - name: Commit naar de branch
+        run: |
+          git config user.name "railworld-speed-import[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/routes docs/speed
+          git diff --cached --quiet && echo "geen wijzigingen" && exit 0
+          git commit -m "Speed Engine 5.0: OSM maxspeed geïmporteerd (Overpass, ODbL)"
+          git pull --rebase origin ${{ github.ref_name }}
+          git push origin HEAD:${{ github.ref_name }}

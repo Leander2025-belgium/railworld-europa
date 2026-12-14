@@ -1,0 +1,1577 @@
+{
+ "aarhus-aalborg": {
+  "km": 142.8,
+  "changes": 472,
+  "perHundredKm": 330.5,
+  "zonesUnder1km": 444,
+  "belowNominalPct": 70.7,
+  "idealMin": 78,
+  "meanKmh": 110
+ },
+ "albula": {
+  "km": 90.4,
+  "changes": 136,
+  "perHundredKm": 150.5,
+  "zonesUnder1km": 114,
+  "belowNominalPct": 71.1,
+  "idealMin": 108,
+  "meanKmh": 50
+ },
+ "amsterdam-arnhem": {
+  "km": 101,
+  "changes": 99,
+  "perHundredKm": 98,
+  "zonesUnder1km": 79,
+  "belowNominalPct": 29.9,
+  "idealMin": 53.1,
+  "meanKmh": 114
+ },
+ "amsterdam-leiden": {
+  "km": 48.5,
+  "changes": 86,
+  "perHundredKm": 177.3,
+  "zonesUnder1km": 74,
+  "belowNominalPct": 56.7,
+  "idealMin": 29,
+  "meanKmh": 100
+ },
+ "antwerpen-gent": {
+  "km": 72.8,
+  "changes": 103,
+  "perHundredKm": 141.5,
+  "zonesUnder1km": 90,
+  "belowNominalPct": 39.3,
+  "idealMin": 43.7,
+  "meanKmh": 100
+ },
+ "antwerpen-rotterdam": {
+  "km": 98.9,
+  "changes": 125,
+  "perHundredKm": 126.4,
+  "zonesUnder1km": 104,
+  "belowNominalPct": 30.7,
+  "idealMin": 51.3,
+  "meanKmh": 116
+ },
+ "arlberg": {
+  "km": 160.2,
+  "changes": 388,
+  "perHundredKm": 242.1,
+  "zonesUnder1km": 355,
+  "belowNominalPct": 68.4,
+  "idealMin": 125.6,
+  "meanKmh": 77
+ },
+ "augsburg-nuernberg": {
+  "km": 142.2,
+  "changes": 354,
+  "perHundredKm": 249,
+  "zonesUnder1km": 329,
+  "belowNominalPct": 57.6,
+  "idealMin": 78.7,
+  "meanKmh": 108
+ },
+ "basel-bern": {
+  "km": 106.1,
+  "changes": 365,
+  "perHundredKm": 344,
+  "zonesUnder1km": 348,
+  "belowNominalPct": 72,
+  "idealMin": 68.6,
+  "meanKmh": 93
+ },
+ "basel-verbindungsbahn": {
+  "km": 8.5,
+  "changes": 20,
+  "perHundredKm": 236.3,
+  "zonesUnder1km": 18,
+  "belowNominalPct": 73.2,
+  "idealMin": 8.6,
+  "meanKmh": 59
+ },
+ "basel-zuerich": {
+  "km": 92.1,
+  "changes": 356,
+  "perHundredKm": 386.5,
+  "zonesUnder1km": 343,
+  "belowNominalPct": 75.3,
+  "idealMin": 61.9,
+  "meanKmh": 89
+ },
+ "berlin-hannover": {
+  "km": 259.6,
+  "changes": 521,
+  "perHundredKm": 200.7,
+  "zonesUnder1km": 477,
+  "belowNominalPct": 38.8,
+  "idealMin": 86.9,
+  "meanKmh": 179
+ },
+ "berlin-leipzig": {
+  "km": 170.4,
+  "changes": 367,
+  "perHundredKm": 215.3,
+  "zonesUnder1km": 335,
+  "belowNominalPct": 48.7,
+  "idealMin": 69.6,
+  "meanKmh": 147
+ },
+ "berlin-rostock": {
+  "km": 224,
+  "changes": 538,
+  "perHundredKm": 240.2,
+  "zonesUnder1km": 489,
+  "belowNominalPct": 50.9,
+  "idealMin": 110.9,
+  "meanKmh": 121
+ },
+ "bern-interlaken": {
+  "km": 63.4,
+  "changes": 180,
+  "perHundredKm": 283.8,
+  "zonesUnder1km": 169,
+  "belowNominalPct": 63.6,
+  "idealMin": 49.8,
+  "meanKmh": 76
+ },
+ "bern-lausanne": {
+  "km": 100.6,
+  "changes": 334,
+  "perHundredKm": 331.9,
+  "zonesUnder1km": 312,
+  "belowNominalPct": 84.6,
+  "idealMin": 75.3,
+  "meanKmh": 80
+ },
+ "bernina": {
+  "km": 56.3,
+  "changes": 33,
+  "perHundredKm": 58.6,
+  "zonesUnder1km": 20,
+  "belowNominalPct": 75.4,
+  "idealMin": 77.4,
+  "meanKmh": 44
+ },
+ "bologna-firenze": {
+  "km": 94.9,
+  "changes": 263,
+  "perHundredKm": 277.1,
+  "zonesUnder1km": 242,
+  "belowNominalPct": 60.2,
+  "idealMin": 34.9,
+  "meanKmh": 163
+ },
+ "bologna-rimini": {
+  "km": 115.3,
+  "changes": 42,
+  "perHundredKm": 36.4,
+  "zonesUnder1km": 33,
+  "belowNominalPct": 8.6,
+  "idealMin": 40,
+  "meanKmh": 173
+ },
+ "breda-eindhoven": {
+  "km": 62.3,
+  "changes": 37,
+  "perHundredKm": 59.4,
+  "zonesUnder1km": 27,
+  "belowNominalPct": 19.9,
+  "idealMin": 31.3,
+  "meanKmh": 119
+ },
+ "bremen-osnabrueck": {
+  "km": 124.5,
+  "changes": 270,
+  "perHundredKm": 216.9,
+  "zonesUnder1km": 245,
+  "belowNominalPct": 46.1,
+  "idealMin": 53.7,
+  "meanKmh": 139
+ },
+ "brno-wien": {
+  "km": 167.4,
+  "changes": 349,
+  "perHundredKm": 208.5,
+  "zonesUnder1km": 325,
+  "belowNominalPct": 44.6,
+  "idealMin": 99.8,
+  "meanKmh": 101
+ },
+ "brugge-blankenberge": {
+  "km": 18.5,
+  "changes": 28,
+  "perHundredKm": 151.4,
+  "zonesUnder1km": 24,
+  "belowNominalPct": 44.5,
+  "idealMin": 12,
+  "meanKmh": 92
+ },
+ "brugge-knokke": {
+  "km": 27.3,
+  "changes": 36,
+  "perHundredKm": 132.1,
+  "zonesUnder1km": 26,
+  "belowNominalPct": 45.2,
+  "idealMin": 17.9,
+  "meanKmh": 91
+ },
+ "brugge-zeebrugge": {
+  "km": 19.4,
+  "changes": 29,
+  "perHundredKm": 149.7,
+  "zonesUnder1km": 25,
+  "belowNominalPct": 40.3,
+  "idealMin": 12.9,
+  "meanKmh": 90
+ },
+ "brussel-antwerpen": {
+  "km": 54.6,
+  "changes": 106,
+  "perHundredKm": 194.3,
+  "zonesUnder1km": 95,
+  "belowNominalPct": 54.9,
+  "idealMin": 33.4,
+  "meanKmh": 98
+ },
+ "brussel-charleroi": {
+  "km": 58.8,
+  "changes": 129,
+  "perHundredKm": 219.6,
+  "zonesUnder1km": 117,
+  "belowNominalPct": 60.5,
+  "idealMin": 39.3,
+  "meanKmh": 90
+ },
+ "brussel-koeln": {
+  "km": 237.1,
+  "changes": 442,
+  "perHundredKm": 186.4,
+  "zonesUnder1km": 403,
+  "belowNominalPct": 49.9,
+  "idealMin": 123.5,
+  "meanKmh": 115
+ },
+ "brussel-lille": {
+  "km": 110.5,
+  "changes": 303,
+  "perHundredKm": 274.3,
+  "zonesUnder1km": 286,
+  "belowNominalPct": 61.6,
+  "idealMin": 39.6,
+  "meanKmh": 167
+ },
+ "brussel-namen-luxembourg": {
+  "km": 224.6,
+  "changes": 635,
+  "perHundredKm": 282.7,
+  "zonesUnder1km": 589,
+  "belowNominalPct": 62.4,
+  "idealMin": 123.5,
+  "meanKmh": 109
+ },
+ "budapest-debrecen": {
+  "km": 229.8,
+  "changes": 307,
+  "perHundredKm": 133.6,
+  "zonesUnder1km": 272,
+  "belowNominalPct": 27.1,
+  "idealMin": 103.8,
+  "meanKmh": 133
+ },
+ "budapest-miskolc": {
+  "km": 183.8,
+  "changes": 301,
+  "perHundredKm": 163.7,
+  "zonesUnder1km": 273,
+  "belowNominalPct": 32.8,
+  "idealMin": 88.6,
+  "meanKmh": 125
+ },
+ "budapest-pecs": {
+  "km": 225.7,
+  "changes": 353,
+  "perHundredKm": 156.4,
+  "zonesUnder1km": 300,
+  "belowNominalPct": 36.3,
+  "idealMin": 130.9,
+  "meanKmh": 103
+ },
+ "budapest-siofok": {
+  "km": 118.3,
+  "changes": 148,
+  "perHundredKm": 125.1,
+  "zonesUnder1km": 125,
+  "belowNominalPct": 30.1,
+  "idealMin": 56.4,
+  "meanKmh": 126
+ },
+ "budapest-szeged": {
+  "km": 193.3,
+  "changes": 265,
+  "perHundredKm": 137.1,
+  "zonesUnder1km": 240,
+  "belowNominalPct": 27,
+  "idealMin": 88.1,
+  "meanKmh": 132
+ },
+ "carlisle-glasgow": {
+  "km": 166,
+  "changes": 476,
+  "perHundredKm": 286.7,
+  "zonesUnder1km": 446,
+  "belowNominalPct": 72.8,
+  "idealMin": 87.8,
+  "meanKmh": 113
+ },
+ "ceska-trebova-brno": {
+  "km": 93.8,
+  "changes": 344,
+  "perHundredKm": 366.8,
+  "zonesUnder1km": 327,
+  "belowNominalPct": 70.3,
+  "idealMin": 67.4,
+  "meanKmh": 83
+ },
+ "ceska-trebova-ostrava": {
+  "km": 201.1,
+  "changes": 456,
+  "perHundredKm": 226.7,
+  "zonesUnder1km": 415,
+  "belowNominalPct": 46.5,
+  "idealMin": 102.3,
+  "meanKmh": 118
+ },
+ "crewe-preston": {
+  "km": 86,
+  "changes": 187,
+  "perHundredKm": 217.3,
+  "zonesUnder1km": 170,
+  "belowNominalPct": 49.3,
+  "idealMin": 38.4,
+  "meanKmh": 134
+ },
+ "dortmund-hannover": {
+  "km": 211.7,
+  "changes": 373,
+  "perHundredKm": 176.2,
+  "zonesUnder1km": 332,
+  "belowNominalPct": 37.3,
+  "idealMin": 86.2,
+  "meanKmh": 147
+ },
+ "dresden-decin": {
+  "km": 66,
+  "changes": 122,
+  "perHundredKm": 184.8,
+  "zonesUnder1km": 109,
+  "belowNominalPct": 59.5,
+  "idealMin": 42,
+  "meanKmh": 94
+ },
+ "erfurt-leipzig": {
+  "km": 118.7,
+  "changes": 349,
+  "perHundredKm": 293.9,
+  "zonesUnder1km": 329,
+  "belowNominalPct": 65.8,
+  "idealMin": 42.9,
+  "meanKmh": 166
+ },
+ "erkner-frankfurt-oder": {
+  "km": 58.4,
+  "changes": 63,
+  "perHundredKm": 107.8,
+  "zonesUnder1km": 53,
+  "belowNominalPct": 29.6,
+  "idealMin": 27.7,
+  "meanKmh": 127
+ },
+ "firenze-roma": {
+  "km": 270.7,
+  "changes": 883,
+  "perHundredKm": 326.2,
+  "zonesUnder1km": 837,
+  "belowNominalPct": 60.9,
+  "idealMin": 116.4,
+  "meanKmh": 140
+ },
+ "frankfurt-fulda": {
+  "km": 114.8,
+  "changes": 345,
+  "perHundredKm": 300.4,
+  "zonesUnder1km": 322,
+  "belowNominalPct": 58.2,
+  "idealMin": 61.2,
+  "meanKmh": 113
+ },
+ "frankfurt-mannheim": {
+  "km": 88,
+  "changes": 129,
+  "perHundredKm": 146.6,
+  "zonesUnder1km": 114,
+  "belowNominalPct": 32.6,
+  "idealMin": 43.2,
+  "meanKmh": 122
+ },
+ "frankfurt-nuernberg": {
+  "km": 238.5,
+  "changes": 864,
+  "perHundredKm": 362.3,
+  "zonesUnder1km": 827,
+  "belowNominalPct": 71.3,
+  "idealMin": 132.2,
+  "meanKmh": 108
+ },
+ "fredericia-aarhus": {
+  "km": 112.9,
+  "changes": 362,
+  "perHundredKm": 320.7,
+  "zonesUnder1km": 343,
+  "belowNominalPct": 81.3,
+  "idealMin": 68.4,
+  "meanKmh": 99
+ },
+ "fredericia-odense": {
+  "km": 66.8,
+  "changes": 228,
+  "perHundredKm": 341.2,
+  "zonesUnder1km": 220,
+  "belowNominalPct": 72.9,
+  "idealMin": 38.3,
+  "meanKmh": 105
+ },
+ "fulda-hannover": {
+  "km": 237.8,
+  "changes": 665,
+  "perHundredKm": 279.6,
+  "zonesUnder1km": 625,
+  "belowNominalPct": 61.6,
+  "idealMin": 90.9,
+  "meanKmh": 157
+ },
+ "garmisch-innsbruck": {
+  "km": 64.8,
+  "changes": 191,
+  "perHundredKm": 294.6,
+  "zonesUnder1km": 178,
+  "belowNominalPct": 87.4,
+  "idealMin": 71.7,
+  "meanKmh": 54
+ },
+ "gent-dendermonde-mechelen": {
+  "km": 63.9,
+  "changes": 41,
+  "perHundredKm": 64.1,
+  "zonesUnder1km": 30,
+  "belowNominalPct": 19,
+  "idealMin": 36.9,
+  "meanKmh": 104
+ },
+ "gent-kortrijk-lille": {
+  "km": 74,
+  "changes": 145,
+  "perHundredKm": 195.9,
+  "zonesUnder1km": 128,
+  "belowNominalPct": 48.2,
+  "idealMin": 39.2,
+  "meanKmh": 113
+ },
+ "goteborg-malmo": {
+  "km": 298.4,
+  "changes": 833,
+  "perHundredKm": 279.2,
+  "zonesUnder1km": 784,
+  "belowNominalPct": 64.3,
+  "idealMin": 138.6,
+  "meanKmh": 129
+ },
+ "gotthard": {
+  "km": 144.5,
+  "changes": 378,
+  "perHundredKm": 261.5,
+  "zonesUnder1km": 346,
+  "belowNominalPct": 76,
+  "idealMin": 128.6,
+  "meanKmh": 67
+ },
+ "gouvy-liege": {
+  "km": 82.3,
+  "changes": 234,
+  "perHundredKm": 284.4,
+  "zonesUnder1km": 215,
+  "belowNominalPct": 83.7,
+  "idealMin": 69.2,
+  "meanKmh": 71
+ },
+ "halle-magdeburg": {
+  "km": 85.8,
+  "changes": 128,
+  "perHundredKm": 149.2,
+  "zonesUnder1km": 112,
+  "belowNominalPct": 35.3,
+  "idealMin": 40.2,
+  "meanKmh": 128
+ },
+ "hallsberg-goteborg": {
+  "km": 259.7,
+  "changes": 656,
+  "perHundredKm": 252.6,
+  "zonesUnder1km": 618,
+  "belowNominalPct": 46.8,
+  "idealMin": 116.9,
+  "meanKmh": 133
+ },
+ "hamburg-berlin": {
+  "km": 289.9,
+  "changes": 425,
+  "perHundredKm": 146.6,
+  "zonesUnder1km": 385,
+  "belowNominalPct": 31.7,
+  "idealMin": 103.7,
+  "meanKmh": 168
+ },
+ "hamburg-bremen": {
+  "km": 118.5,
+  "changes": 284,
+  "perHundredKm": 239.7,
+  "zonesUnder1km": 265,
+  "belowNominalPct": 42.1,
+  "idealMin": 51.1,
+  "meanKmh": 139
+ },
+ "hamburg-hannover": {
+  "km": 183.2,
+  "changes": 329,
+  "perHundredKm": 179.6,
+  "zonesUnder1km": 297,
+  "belowNominalPct": 39.6,
+  "idealMin": 85.3,
+  "meanKmh": 129
+ },
+ "hamburg-kiel": {
+  "km": 110.1,
+  "changes": 207,
+  "perHundredKm": 188.1,
+  "zonesUnder1km": 191,
+  "belowNominalPct": 41.1,
+  "idealMin": 56.1,
+  "meanKmh": 118
+ },
+ "hamburg-luebeck": {
+  "km": 67.2,
+  "changes": 166,
+  "perHundredKm": 246.9,
+  "zonesUnder1km": 151,
+  "belowNominalPct": 50.6,
+  "idealMin": 37.1,
+  "meanKmh": 109
+ },
+ "hamburg-odense": {
+  "km": 364.3,
+  "changes": 785,
+  "perHundredKm": 215.5,
+  "zonesUnder1km": 728,
+  "belowNominalPct": 45.4,
+  "idealMin": 182.7,
+  "meanKmh": 120
+ },
+ "hannover-magdeburg": {
+  "km": 148.1,
+  "changes": 380,
+  "perHundredKm": 256.5,
+  "zonesUnder1km": 350,
+  "belowNominalPct": 52.7,
+  "idealMin": 75.3,
+  "meanKmh": 118
+ },
+ "hannover-osnabrueck": {
+  "km": 139.2,
+  "changes": 249,
+  "perHundredKm": 178.9,
+  "zonesUnder1km": 219,
+  "belowNominalPct": 36.4,
+  "idealMin": 57.2,
+  "meanKmh": 146
+ },
+ "hasselt-antwerpen": {
+  "km": 104.2,
+  "changes": 123,
+  "perHundredKm": 118.1,
+  "zonesUnder1km": 103,
+  "belowNominalPct": 27.2,
+  "idealMin": 61.7,
+  "meanKmh": 101
+ },
+ "hasselt-leuven": {
+  "km": 59,
+  "changes": 57,
+  "perHundredKm": 96.6,
+  "zonesUnder1km": 44,
+  "belowNominalPct": 28.4,
+  "idealMin": 35.1,
+  "meanKmh": 101
+ },
+ "innsbruck-brenner": {
+  "km": 36.8,
+  "changes": 84,
+  "perHundredKm": 228.1,
+  "zonesUnder1km": 74,
+  "belowNominalPct": 77.5,
+  "idealMin": 35.7,
+  "meanKmh": 62
+ },
+ "karlsruhe-basel": {
+  "km": 192.8,
+  "changes": 381,
+  "perHundredKm": 197.6,
+  "zonesUnder1km": 343,
+  "belowNominalPct": 40.7,
+  "idealMin": 69.8,
+  "meanKmh": 166
+ },
+ "karlsruhe-stuttgart": {
+  "km": 93.3,
+  "changes": 307,
+  "perHundredKm": 329,
+  "zonesUnder1km": 290,
+  "belowNominalPct": 75.3,
+  "idealMin": 59.7,
+  "meanKmh": 94
+ },
+ "kassel-frankfurt": {
+  "km": 198.8,
+  "changes": 571,
+  "perHundredKm": 287.3,
+  "zonesUnder1km": 521,
+  "belowNominalPct": 63.6,
+  "idealMin": 116.1,
+  "meanKmh": 103
+ },
+ "katrineholm-nassjo": {
+  "km": 223.6,
+  "changes": 876,
+  "perHundredKm": 391.8,
+  "zonesUnder1km": 850,
+  "belowNominalPct": 74.7,
+  "idealMin": 125.3,
+  "meanKmh": 107
+ },
+ "kobenhavn-malmo": {
+  "km": 45.7,
+  "changes": 131,
+  "perHundredKm": 286.6,
+  "zonesUnder1km": 123,
+  "belowNominalPct": 66.7,
+  "idealMin": 26.1,
+  "meanKmh": 105
+ },
+ "kobenhavn-odense": {
+  "km": 170.5,
+  "changes": 334,
+  "perHundredKm": 195.9,
+  "zonesUnder1km": 298,
+  "belowNominalPct": 42.6,
+  "idealMin": 75.8,
+  "meanKmh": 135
+ },
+ "koeln-au": {
+  "km": 68.2,
+  "changes": 116,
+  "perHundredKm": 170,
+  "zonesUnder1km": 96,
+  "belowNominalPct": 46.1,
+  "idealMin": 43.3,
+  "meanKmh": 95
+ },
+ "koeln-dortmund": {
+  "km": 120.2,
+  "changes": 289,
+  "perHundredKm": 240.5,
+  "zonesUnder1km": 265,
+  "belowNominalPct": 56.9,
+  "idealMin": 66,
+  "meanKmh": 109
+ },
+ "koeln-frankfurt": {
+  "km": 182.9,
+  "changes": 662,
+  "perHundredKm": 362,
+  "zonesUnder1km": 635,
+  "belowNominalPct": 78.9,
+  "idealMin": 79.6,
+  "meanKmh": 138
+ },
+ "koeln-mainz": {
+  "km": 187.7,
+  "changes": 515,
+  "perHundredKm": 274.3,
+  "zonesUnder1km": 483,
+  "belowNominalPct": 64.3,
+  "idealMin": 106.5,
+  "meanKmh": 106
+ },
+ "krakow-przemysl": {
+  "km": 247.7,
+  "changes": 448,
+  "perHundredKm": 180.9,
+  "zonesUnder1km": 404,
+  "belowNominalPct": 34.7,
+  "idealMin": 115,
+  "meanKmh": 129
+ },
+ "kystbanen": {
+  "km": 47.8,
+  "changes": 102,
+  "perHundredKm": 213.5,
+  "zonesUnder1km": 91,
+  "belowNominalPct": 53.6,
+  "idealMin": 31.3,
+  "meanKmh": 92
+ },
+ "lausanne-brig": {
+  "km": 147.7,
+  "changes": 398,
+  "perHundredKm": 269.4,
+  "zonesUnder1km": 373,
+  "belowNominalPct": 61.4,
+  "idealMin": 83,
+  "meanKmh": 107
+ },
+ "lausanne-geneve": {
+  "km": 65,
+  "changes": 199,
+  "perHundredKm": 306,
+  "zonesUnder1km": 185,
+  "belowNominalPct": 71.3,
+  "idealMin": 38.2,
+  "meanKmh": 102
+ },
+ "leiden-rotterdam": {
+  "km": 42.6,
+  "changes": 36,
+  "perHundredKm": 84.4,
+  "zonesUnder1km": 25,
+  "belowNominalPct": 31.5,
+  "idealMin": 24.6,
+  "meanKmh": 104
+ },
+ "leipzig-dresden": {
+  "km": 121,
+  "changes": 283,
+  "perHundredKm": 233.9,
+  "zonesUnder1km": 262,
+  "belowNominalPct": 47.4,
+  "idealMin": 55.1,
+  "meanKmh": 132
+ },
+ "leipzig-hof": {
+  "km": 169.9,
+  "changes": 473,
+  "perHundredKm": 278.3,
+  "zonesUnder1km": 436,
+  "belowNominalPct": 80.3,
+  "idealMin": 116.5,
+  "meanKmh": 88
+ },
+ "leuven-liege": {
+  "km": 74.1,
+  "changes": 142,
+  "perHundredKm": 191.7,
+  "zonesUnder1km": 128,
+  "belowNominalPct": 51.7,
+  "idealMin": 38.4,
+  "meanKmh": 116
+ },
+ "linz-passau": {
+  "km": 109.4,
+  "changes": 306,
+  "perHundredKm": 279.7,
+  "zonesUnder1km": 287,
+  "belowNominalPct": 53.3,
+  "idealMin": 62.5,
+  "meanKmh": 105
+ },
+ "lodz-warszawa": {
+  "km": 131.8,
+  "changes": 172,
+  "perHundredKm": 130.6,
+  "zonesUnder1km": 146,
+  "belowNominalPct": 30.3,
+  "idealMin": 60.7,
+  "meanKmh": 130
+ },
+ "london-birmingham": {
+  "km": 183.1,
+  "changes": 457,
+  "perHundredKm": 249.6,
+  "zonesUnder1km": 423,
+  "belowNominalPct": 63.4,
+  "idealMin": 81.1,
+  "meanKmh": 135
+ },
+ "london-newport": {
+  "km": 218.2,
+  "changes": 525,
+  "perHundredKm": 240.6,
+  "zonesUnder1km": 492,
+  "belowNominalPct": 63.3,
+  "idealMin": 93,
+  "meanKmh": 141
+ },
+ "london-peterborough": {
+  "km": 126,
+  "changes": 302,
+  "perHundredKm": 239.7,
+  "zonesUnder1km": 279,
+  "belowNominalPct": 50,
+  "idealMin": 54.4,
+  "meanKmh": 139
+ },
+ "luxembourg-metz": {
+  "km": 67.2,
+  "changes": 197,
+  "perHundredKm": 293.2,
+  "zonesUnder1km": 188,
+  "belowNominalPct": 64.4,
+  "idealMin": 42.3,
+  "meanKmh": 95
+ },
+ "luxembourg-troisvierges": {
+  "km": 71.2,
+  "changes": 211,
+  "perHundredKm": 296.2,
+  "zonesUnder1km": 200,
+  "belowNominalPct": 89.3,
+  "idealMin": 62.1,
+  "meanKmh": 69
+ },
+ "lyon-marseille": {
+  "km": 328.2,
+  "changes": 894,
+  "perHundredKm": 272.4,
+  "zonesUnder1km": 837,
+  "belowNominalPct": 67.7,
+  "idealMin": 117.6,
+  "meanKmh": 167
+ },
+ "madrid-cordoba": {
+  "km": 346,
+  "changes": 1036,
+  "perHundredKm": 299.4,
+  "zonesUnder1km": 983,
+  "belowNominalPct": 66,
+  "idealMin": 135.9,
+  "meanKmh": 153
+ },
+ "madrid-valencia": {
+  "km": 390.7,
+  "changes": 1185,
+  "perHundredKm": 303.3,
+  "zonesUnder1km": 1140,
+  "belowNominalPct": 77.9,
+  "idealMin": 143.5,
+  "meanKmh": 163
+ },
+ "madrid-valladolid": {
+  "km": 187.7,
+  "changes": 480,
+  "perHundredKm": 255.8,
+  "zonesUnder1km": 449,
+  "belowNominalPct": 59.7,
+  "idealMin": 65.8,
+  "meanKmh": 171
+ },
+ "madrid-zaragoza": {
+  "km": 310.1,
+  "changes": 759,
+  "perHundredKm": 244.8,
+  "zonesUnder1km": 708,
+  "belowNominalPct": 57.5,
+  "idealMin": 105.2,
+  "meanKmh": 177
+ },
+ "magdeburg-berlin": {
+  "km": 147,
+  "changes": 233,
+  "perHundredKm": 158.5,
+  "zonesUnder1km": 209,
+  "belowNominalPct": 36.4,
+  "idealMin": 70.9,
+  "meanKmh": 124
+ },
+ "mannheim-karlsruhe": {
+  "km": 65.3,
+  "changes": 75,
+  "perHundredKm": 114.9,
+  "zonesUnder1km": 61,
+  "belowNominalPct": 38.2,
+  "idealMin": 33.1,
+  "meanKmh": 118
+ },
+ "mannheim-stuttgart": {
+  "km": 108.6,
+  "changes": 326,
+  "perHundredKm": 300.1,
+  "zonesUnder1km": 316,
+  "belowNominalPct": 76.3,
+  "idealMin": 43.9,
+  "meanKmh": 149
+ },
+ "milano-bologna": {
+  "km": 219.6,
+  "changes": 396,
+  "perHundredKm": 180.3,
+  "zonesUnder1km": 353,
+  "belowNominalPct": 33.8,
+  "idealMin": 89.3,
+  "meanKmh": 147
+ },
+ "milano-genova": {
+  "km": 142,
+  "changes": 337,
+  "perHundredKm": 237.4,
+  "zonesUnder1km": 312,
+  "belowNominalPct": 47.7,
+  "idealMin": 76.9,
+  "meanKmh": 111
+ },
+ "milano-torino": {
+  "km": 151.6,
+  "changes": 352,
+  "perHundredKm": 232.1,
+  "zonesUnder1km": 332,
+  "belowNominalPct": 41.2,
+  "idealMin": 54.5,
+  "meanKmh": 167
+ },
+ "milano-verona": {
+  "km": 149.7,
+  "changes": 347,
+  "perHundredKm": 231.9,
+  "zonesUnder1km": 312,
+  "belowNominalPct": 42.4,
+  "idealMin": 57.5,
+  "meanKmh": 156
+ },
+ "mosel": {
+  "km": 115.3,
+  "changes": 441,
+  "perHundredKm": 382.5,
+  "zonesUnder1km": 427,
+  "belowNominalPct": 78.9,
+  "idealMin": 78.6,
+  "meanKmh": 88
+ },
+ "muenchen-lindau": {
+  "km": 200.5,
+  "changes": 545,
+  "perHundredKm": 271.8,
+  "zonesUnder1km": 507,
+  "belowNominalPct": 48.7,
+  "idealMin": 110.9,
+  "meanKmh": 108
+ },
+ "muenchen-regensburg": {
+  "km": 141.2,
+  "changes": 412,
+  "perHundredKm": 291.8,
+  "zonesUnder1km": 386,
+  "belowNominalPct": 54.4,
+  "idealMin": 75.6,
+  "meanKmh": 112
+ },
+ "muenchen-salzburg": {
+  "km": 151.6,
+  "changes": 461,
+  "perHundredKm": 304.1,
+  "zonesUnder1km": 433,
+  "belowNominalPct": 62.4,
+  "idealMin": 90.6,
+  "meanKmh": 100
+ },
+ "munchen-garmisch": {
+  "km": 106.5,
+  "changes": 346,
+  "perHundredKm": 325,
+  "zonesUnder1km": 324,
+  "belowNominalPct": 69.4,
+  "idealMin": 73.3,
+  "meanKmh": 87
+ },
+ "namur-mons": {
+  "km": 140.4,
+  "changes": 390,
+  "perHundredKm": 277.8,
+  "zonesUnder1km": 365,
+  "belowNominalPct": 76.8,
+  "idealMin": 88.9,
+  "meanKmh": 95
+ },
+ "napoli-salerno": {
+  "km": 56.7,
+  "changes": 95,
+  "perHundredKm": 167.7,
+  "zonesUnder1km": 88,
+  "belowNominalPct": 42.1,
+  "idealMin": 30,
+  "meanKmh": 113
+ },
+ "nassjo-malmo": {
+  "km": 270.7,
+  "changes": 686,
+  "perHundredKm": 253.4,
+  "zonesUnder1km": 631,
+  "belowNominalPct": 48.9,
+  "idealMin": 112.3,
+  "meanKmh": 145
+ },
+ "newcastle-edinburgh": {
+  "km": 203.6,
+  "changes": 599,
+  "perHundredKm": 294.2,
+  "zonesUnder1km": 555,
+  "belowNominalPct": 70.3,
+  "idealMin": 105,
+  "meanKmh": 116
+ },
+ "nuernberg-erfurt": {
+  "km": 195.9,
+  "changes": 627,
+  "perHundredKm": 320.1,
+  "zonesUnder1km": 589,
+  "belowNominalPct": 62,
+  "idealMin": 75.8,
+  "meanKmh": 155
+ },
+ "nuernberg-muenchen": {
+  "km": 173.8,
+  "changes": 672,
+  "perHundredKm": 386.7,
+  "zonesUnder1km": 640,
+  "belowNominalPct": 66.6,
+  "idealMin": 70.8,
+  "meanKmh": 147
+ },
+ "nuernberg-regensburg": {
+  "km": 104.4,
+  "changes": 376,
+  "perHundredKm": 360.3,
+  "zonesUnder1km": 358,
+  "belowNominalPct": 76.7,
+  "idealMin": 66.7,
+  "meanKmh": 94
+ },
+ "oostende-brussel": {
+  "km": 118.5,
+  "changes": 91,
+  "perHundredKm": 76.8,
+  "zonesUnder1km": 76,
+  "belowNominalPct": 27.4,
+  "idealMin": 52.8,
+  "meanKmh": 135
+ },
+ "oostende-kortrijk": {
+  "km": 78.3,
+  "changes": 86,
+  "perHundredKm": 109.8,
+  "zonesUnder1km": 71,
+  "belowNominalPct": 33.5,
+  "idealMin": 46.3,
+  "meanKmh": 101
+ },
+ "osnabrueck-amersfoort": {
+  "km": 216.3,
+  "changes": 407,
+  "perHundredKm": 188.2,
+  "zonesUnder1km": 360,
+  "belowNominalPct": 36.5,
+  "idealMin": 104.6,
+  "meanKmh": 124
+ },
+ "paris-bordeaux": {
+  "km": 547.1,
+  "changes": 1661,
+  "perHundredKm": 303.6,
+  "zonesUnder1km": 1568,
+  "belowNominalPct": 68.4,
+  "idealMin": 193.2,
+  "meanKmh": 170
+ },
+ "paris-lille": {
+  "km": 227.3,
+  "changes": 655,
+  "perHundredKm": 288.2,
+  "zonesUnder1km": 615,
+  "belowNominalPct": 66.8,
+  "idealMin": 80.2,
+  "meanKmh": 170
+ },
+ "paris-lorraine": {
+  "km": 305.8,
+  "changes": 692,
+  "perHundredKm": 226.3,
+  "zonesUnder1km": 628,
+  "belowNominalPct": 99.3,
+  "idealMin": 98,
+  "meanKmh": 187
+ },
+ "paris-lyon": {
+  "km": 428.7,
+  "changes": 1139,
+  "perHundredKm": 265.7,
+  "zonesUnder1km": 1061,
+  "belowNominalPct": 62.5,
+  "idealMin": 147.4,
+  "meanKmh": 175
+ },
+ "paris-rennes": {
+  "km": 365.4,
+  "changes": 1253,
+  "perHundredKm": 342.9,
+  "zonesUnder1km": 1197,
+  "belowNominalPct": 71,
+  "idealMin": 150.4,
+  "meanKmh": 146
+ },
+ "perpignan-figueres": {
+  "km": 58,
+  "changes": 165,
+  "perHundredKm": 284.5,
+  "zonesUnder1km": 150,
+  "belowNominalPct": 66.4,
+  "idealMin": 23.4,
+  "meanKmh": 149
+ },
+ "pescara-bari": {
+  "km": 299.3,
+  "changes": 605,
+  "perHundredKm": 202.2,
+  "zonesUnder1km": 548,
+  "belowNominalPct": 34.3,
+  "idealMin": 116.7,
+  "meanKmh": 154
+ },
+ "peterborough-york": {
+  "km": 185.2,
+  "changes": 432,
+  "perHundredKm": 233.3,
+  "zonesUnder1km": 389,
+  "belowNominalPct": 50.1,
+  "idealMin": 78.8,
+  "meanKmh": 141
+ },
+ "poznan-wroclaw": {
+  "km": 165.9,
+  "changes": 187,
+  "perHundredKm": 112.7,
+  "zonesUnder1km": 161,
+  "belowNominalPct": 24.9,
+  "idealMin": 72,
+  "meanKmh": 138
+ },
+ "praha-ceska-trebova": {
+  "km": 168.5,
+  "changes": 345,
+  "perHundredKm": 204.8,
+  "zonesUnder1km": 313,
+  "belowNominalPct": 44.4,
+  "idealMin": 88.1,
+  "meanKmh": 115
+ },
+ "praha-ceske-budejovice": {
+  "km": 167.7,
+  "changes": 598,
+  "perHundredKm": 356.6,
+  "zonesUnder1km": 578,
+  "belowNominalPct": 79,
+  "idealMin": 110.2,
+  "meanKmh": 91
+ },
+ "praha-decin": {
+  "km": 138.6,
+  "changes": 340,
+  "perHundredKm": 245.3,
+  "zonesUnder1km": 308,
+  "belowNominalPct": 64.3,
+  "idealMin": 91.1,
+  "meanKmh": 91
+ },
+ "praha-plzen": {
+  "km": 106.1,
+  "changes": 385,
+  "perHundredKm": 363,
+  "zonesUnder1km": 363,
+  "belowNominalPct": 84.9,
+  "idealMin": 85.5,
+  "meanKmh": 74
+ },
+ "preston-carlisle": {
+  "km": 148.5,
+  "changes": 424,
+  "perHundredKm": 285.5,
+  "zonesUnder1km": 396,
+  "belowNominalPct": 75.1,
+  "idealMin": 80.3,
+  "meanKmh": 111
+ },
+ "regensburg-passau": {
+  "km": 121.5,
+  "changes": 322,
+  "perHundredKm": 265.1,
+  "zonesUnder1km": 303,
+  "belowNominalPct": 50.6,
+  "idealMin": 63.6,
+  "meanKmh": 115
+ },
+ "roma-napoli": {
+  "km": 238,
+  "changes": 775,
+  "perHundredKm": 325.6,
+  "zonesUnder1km": 734,
+  "belowNominalPct": 67.6,
+  "idealMin": 94.3,
+  "meanKmh": 151
+ },
+ "rotterdam-amsterdam": {
+  "km": 89.2,
+  "changes": 156,
+  "perHundredKm": 175,
+  "zonesUnder1km": 141,
+  "belowNominalPct": 49.8,
+  "idealMin": 50.4,
+  "meanKmh": 106
+ },
+ "rugby-crewe": {
+  "km": 121,
+  "changes": 302,
+  "perHundredKm": 249.5,
+  "zonesUnder1km": 271,
+  "belowNominalPct": 66.2,
+  "idealMin": 59.4,
+  "meanKmh": 122
+ },
+ "rzepin-poznan": {
+  "km": 156.9,
+  "changes": 223,
+  "perHundredKm": 142.1,
+  "zonesUnder1km": 201,
+  "belowNominalPct": 32.1,
+  "idealMin": 73,
+  "meanKmh": 129
+ },
+ "saarbruecken-mannheim": {
+  "km": 134,
+  "changes": 414,
+  "perHundredKm": 309,
+  "zonesUnder1km": 391,
+  "belowNominalPct": 62.5,
+  "idealMin": 73.6,
+  "meanKmh": 109
+ },
+ "saint-louis-basel": {
+  "km": 11.3,
+  "changes": 30,
+  "perHundredKm": 265.3,
+  "zonesUnder1km": 27,
+  "belowNominalPct": 72.2,
+  "idealMin": 9.5,
+  "meanKmh": 72
+ },
+ "salzburg-schwarzach": {
+  "km": 70,
+  "changes": 248,
+  "perHundredKm": 354.3,
+  "zonesUnder1km": 234,
+  "belowNominalPct": 88.6,
+  "idealMin": 58,
+  "meanKmh": 72
+ },
+ "salzburg-wien": {
+  "km": 315.1,
+  "changes": 894,
+  "perHundredKm": 283.8,
+  "zonesUnder1km": 838,
+  "belowNominalPct": 59.8,
+  "idealMin": 141.7,
+  "meanKmh": 133
+ },
+ "schwarzwald": {
+  "km": 183.8,
+  "changes": 438,
+  "perHundredKm": 238.3,
+  "zonesUnder1km": 399,
+  "belowNominalPct": 62.9,
+  "idealMin": 135.8,
+  "meanKmh": 81
+ },
+ "selestat-saint-louis": {
+  "km": 95.8,
+  "changes": 121,
+  "perHundredKm": 126.3,
+  "zonesUnder1km": 103,
+  "belowNominalPct": 32.2,
+  "idealMin": 44.2,
+  "meanKmh": 130
+ },
+ "semmering": {
+  "km": 114.6,
+  "changes": 118,
+  "perHundredKm": 103,
+  "zonesUnder1km": 98,
+  "belowNominalPct": 44.7,
+  "idealMin": 87.1,
+  "meanKmh": 79
+ },
+ "sete-perpignan": {
+  "km": 138.7,
+  "changes": 314,
+  "perHundredKm": 226.4,
+  "zonesUnder1km": 283,
+  "belowNominalPct": 53.5,
+  "idealMin": 72.3,
+  "meanKmh": 115
+ },
+ "spezia-civitavecchia": {
+  "km": 336.4,
+  "changes": 751,
+  "perHundredKm": 223.2,
+  "zonesUnder1km": 695,
+  "belowNominalPct": 42.2,
+  "idealMin": 151,
+  "meanKmh": 134
+ },
+ "stafford-manchester": {
+  "km": 90.5,
+  "changes": 284,
+  "perHundredKm": 313.8,
+  "zonesUnder1km": 269,
+  "belowNominalPct": 74.8,
+  "idealMin": 49,
+  "meanKmh": 111
+ },
+ "stockholm-gavle": {
+  "km": 180.7,
+  "changes": 576,
+  "perHundredKm": 318.8,
+  "zonesUnder1km": 545,
+  "belowNominalPct": 61.5,
+  "idealMin": 80.8,
+  "meanKmh": 134
+ },
+ "stockholm-hallsberg": {
+  "km": 200.7,
+  "changes": 689,
+  "perHundredKm": 343.3,
+  "zonesUnder1km": 657,
+  "belowNominalPct": 71.3,
+  "idealMin": 102.6,
+  "meanKmh": 117
+ },
+ "stockholm-vasteras": {
+  "km": 108.7,
+  "changes": 292,
+  "perHundredKm": 268.7,
+  "zonesUnder1km": 272,
+  "belowNominalPct": 60.2,
+  "idealMin": 52.6,
+  "meanKmh": 124
+ },
+ "stuttgart-singen": {
+  "km": 169.8,
+  "changes": 616,
+  "perHundredKm": 362.7,
+  "zonesUnder1km": 585,
+  "belowNominalPct": 81.4,
+  "idealMin": 120.1,
+  "meanKmh": 85
+ },
+ "stuttgart-ulm": {
+  "km": 94.9,
+  "changes": 302,
+  "perHundredKm": 318.1,
+  "zonesUnder1km": 286,
+  "belowNominalPct": 75.9,
+  "idealMin": 63.1,
+  "meanKmh": 90
+ },
+ "tauern": {
+  "km": 118.4,
+  "changes": 354,
+  "perHundredKm": 298.9,
+  "zonesUnder1km": 335,
+  "belowNominalPct": 73.1,
+  "idealMin": 82.5,
+  "meanKmh": 86
+ },
+ "ulm-friedrichshafen": {
+  "km": 107.2,
+  "changes": 205,
+  "perHundredKm": 191.2,
+  "zonesUnder1km": 189,
+  "belowNominalPct": 43.3,
+  "idealMin": 56.4,
+  "meanKmh": 114
+ },
+ "ulm-muenchen": {
+  "km": 149.7,
+  "changes": 399,
+  "perHundredKm": 266.5,
+  "zonesUnder1km": 371,
+  "belowNominalPct": 49.7,
+  "idealMin": 65.8,
+  "meanKmh": 137
+ },
+ "utrecht-eindhoven": {
+  "km": 86.6,
+  "changes": 85,
+  "perHundredKm": 98.2,
+  "zonesUnder1km": 67,
+  "belowNominalPct": 24.9,
+  "idealMin": 44.2,
+  "meanKmh": 117
+ },
+ "utrecht-zwolle": {
+  "km": 91.7,
+  "changes": 113,
+  "perHundredKm": 123.3,
+  "zonesUnder1km": 97,
+  "belowNominalPct": 30.8,
+  "idealMin": 46.6,
+  "meanKmh": 118
+ },
+ "verona-brennero": {
+  "km": 236.2,
+  "changes": 751,
+  "perHundredKm": 317.9,
+  "zonesUnder1km": 708,
+  "belowNominalPct": 59.7,
+  "idealMin": 142.1,
+  "meanKmh": 100
+ },
+ "verona-venezia": {
+  "km": 121,
+  "changes": 203,
+  "perHundredKm": 167.8,
+  "zonesUnder1km": 181,
+  "belowNominalPct": 32.6,
+  "idealMin": 50.8,
+  "meanKmh": 143
+ },
+ "warszawa-gdansk": {
+  "km": 351.3,
+  "changes": 1134,
+  "perHundredKm": 322.8,
+  "zonesUnder1km": 1068,
+  "belowNominalPct": 57.7,
+  "idealMin": 167.9,
+  "meanKmh": 126
+ },
+ "warszawa-krakow": {
+  "km": 296.4,
+  "changes": 644,
+  "perHundredKm": 217.3,
+  "zonesUnder1km": 595,
+  "belowNominalPct": 40.7,
+  "idealMin": 123,
+  "meanKmh": 145
+ },
+ "warszawa-poznan": {
+  "km": 305.3,
+  "changes": 617,
+  "perHundredKm": 202.1,
+  "zonesUnder1km": 555,
+  "belowNominalPct": 35.8,
+  "idealMin": 139.4,
+  "meanKmh": 131
+ },
+ "wien-budapest": {
+  "km": 248.6,
+  "changes": 428,
+  "perHundredKm": 172.2,
+  "zonesUnder1km": 386,
+  "belowNominalPct": 37,
+  "idealMin": 117,
+  "meanKmh": 127
+ },
+ "wroclaw-krakow": {
+  "km": 269.2,
+  "changes": 592,
+  "perHundredKm": 219.9,
+  "zonesUnder1km": 544,
+  "belowNominalPct": 46.6,
+  "idealMin": 127.8,
+  "meanKmh": 126
+ },
+ "wuerzburg-stuttgart": {
+  "km": 180.6,
+  "changes": 752,
+  "perHundredKm": 416.4,
+  "zonesUnder1km": 720,
+  "belowNominalPct": 82.6,
+  "idealMin": 127.1,
+  "meanKmh": 85
+ },
+ "york-newcastle": {
+  "km": 129.4,
+  "changes": 256,
+  "perHundredKm": 197.9,
+  "zonesUnder1km": 231,
+  "belowNominalPct": 42.4,
+  "idealMin": 57.9,
+  "meanKmh": 134
+ },
+ "zaragoza-tarragona": {
+  "km": 225.5,
+  "changes": 548,
+  "perHundredKm": 243,
+  "zonesUnder1km": 505,
+  "belowNominalPct": 57.4,
+  "idealMin": 76.2,
+  "meanKmh": 178
+ },
+ "zuerich-arth-goldau": {
+  "km": 48.8,
+  "changes": 141,
+  "perHundredKm": 289.1,
+  "zonesUnder1km": 129,
+  "belowNominalPct": 89.6,
+  "idealMin": 43.5,
+  "meanKmh": 67
+ },
+ "zuerich-chur": {
+  "km": 119.7,
+  "changes": 370,
+  "perHundredKm": 309.1,
+  "zonesUnder1km": 349,
+  "belowNominalPct": 70,
+  "idealMin": 75.6,
+  "meanKmh": 95
+ },
+ "zuerich-st-gallen": {
+  "km": 86.2,
+  "changes": 304,
+  "perHundredKm": 352.6,
+  "zonesUnder1km": 289,
+  "belowNominalPct": 75.8,
+  "idealMin": 57.8,
+  "meanKmh": 89
+ },
+ "zwolle-groningen": {
+  "km": 108.2,
+  "changes": 121,
+  "perHundredKm": 111.8,
+  "zonesUnder1km": 107,
+  "belowNominalPct": 27.8,
+  "idealMin": 56.7,
+  "meanKmh": 115
+ },
+ "zwolle-leeuwarden": {
+  "km": 102.8,
+  "changes": 105,
+  "perHundredKm": 102.2,
+  "zonesUnder1km": 89,
+  "belowNominalPct": 24.4,
+  "idealMin": 54.2,
+  "meanKmh": 114
+ }
+}
