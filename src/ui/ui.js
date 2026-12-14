@@ -1,3 +1,4 @@
+import * as LIC from '../platform/license.js';
 // Gebruikersinterface: hoofdmenu (met live 3D-trein), nieuwe rit, treinencollectie, wereldkaart, carrière,
 // instellingen, HUD, smartphone, dialogen, laadscherm en diagnose.
 import { CAM_PRESETS, CAM_KEYS } from '../core/motion.js';
@@ -43,7 +44,7 @@ export class UI {
     this.showroom = { r, sc, cam, train, on: true, id: null, mood: 1, cars: 2 }; buildHall(this.showroom); applyMood(this.showroom, 1); /* 8.0: museumhal */
     const loop = () => { requestAnimationFrame(loop); const s = this.showroom; if (!s.on) return; const w = cv.clientWidth, hh = cv.clientHeight; if (cv.width !== Math.floor(w * r.getPixelRatio())) { r.setSize(w, hh, false); cam.aspect = w / hh; cam.updateProjectionMatrix(); } s.ang = (s.ang ?? 0.6) + (s.drag || s.spin === false ? 0 : 0.003); cam.position.set(Math.cos(s.ang) * s.dist, 4.2, Math.sin(s.ang) * s.dist); cam.lookAt(s.look || new THREE.Vector3(0, 1.8, 0)); r.render(sc, cam); };
     let dx = null; cv.addEventListener('pointerdown', e => { dx = e.clientX; this.showroom.drag = true; }); addEventListener('pointerup', () => { dx = null; this.showroom.drag = false; }); cv.addEventListener('pointermove', e => { if (dx == null) return; this.showroom.ang += (e.clientX - dx) * 0.01; dx = e.clientX; }); cv.addEventListener('wheel', e => { this.showroom.dist = clamp(this.showroom.dist * (e.deltaY > 0 ? 1.1 : 0.9), 8, 60); }, { passive: true });
-    this.showTrain(this.app.data.trains.trains[2].id); loop();
+    { const T = this.app.data.trains.trains; const ok = (x) => LIC.can('train:' + x.id); this.showTrain((T.slice(2).find(ok) || T.find(ok) || T[2]).id); } loop(); // 9.4: showroom met een trein uit de licentie
   }
   showTrain(id) {
     const s = this.showroom; if (!s) return; const spec = this.app.data.trains.trains.find(x => x.id === id); s.id = id; s.train.clear();
@@ -285,17 +286,19 @@ export class UI {
   async packsScreen() { this.show('packsScreen'); const body = $('#packsBody'); const PM = this.packs || (this.packs = new (await import('../world/packs.js')).PackManager());
     let M; try { M = await PM.load(); } catch (e) { body.innerHTML = '<p class="bad">Pakketlijst niet geladen: ' + e.message + '</p>'; return; }
     const LOC = new Map(); { let d = 0; const n = M.packs.reduce((a, p) => a + p.files.length, 0); // 9.0: lokale volledige installatie herkennen (ook zonder Cache Storage)
-      for (const pk of M.packs) LOC.set(pk.id, await PM.local(pk, (k) => { body.innerHTML = `<p>Installatie controleren… ${Math.round(100 * (d + k) / n)} %</p>`; })), d += pk.files.length; }
+      if (PM.online) for (const pk of M.packs) LOC.set(pk.id, { complete: false, missing: [], online: true }); // 9.4 online: geen bestandscontrole per HEAD (elk bestand = licentiecontrole)
+      else for (const pk of M.packs) LOC.set(pk.id, await PM.local(pk, (k) => { body.innerHTML = `<p>Installatie controleren… ${Math.round(100 * (d + k) / n)} %</p>`; })), d += pk.files.length; }
     if (!PM.supported) { const all = [...LOC.values()].every(x => x.complete), miss = [...LOC.values()].reduce((a, x) => a + x.missing.length, 0);
       body.innerHTML = (all ? '<p class="good">✅ Alle wereldgegevens staan in deze installatie en worden automatisch gebruikt. Downloaden is niet nodig.</p>' : `<p class="bad">⚠ ${miss} bestanden ontbreken in deze installatie. Pak de volledige ZIP opnieuw uit of open 🩺 Diagnose.</p>`)
         + M.packs.map(pk => `<div class="packRow"><div><b>${pk.name}</b> <span class="small">${LOC.get(pk.id).complete ? '✅ aanwezig in deze installatie' : '⚠ ' + LOC.get(pk.id).missing.length + ' ontbreken'}</span></div></div>`).join('')
         + '<p class="small muted">Een offline kopie maken kan alleen via http://localhost of https.</p>'; return; }
     const mb = (b) => (b / 1e6).toFixed(1) + ' MB'; const est = await PM.space();
     const draw = async () => { const rows = [];
-      for (const pk of M.packs) { const st = await PM.status(pk); const pct = Math.round(100 * st.have / st.total);
+      for (const pk of M.packs) { if (pk.locked) { rows.push(`<div class="packRow" data-id="${pk.id}"><div><b>${pk.name}</b> <span class="muted small">v${pk.version} · ${pk.count} bestanden · ${mb(pk.bytes)}</span><div class="small">🔒 Niet in je licentie</div></div></div>`); continue; }
+        const st = await PM.status(pk); const pct = Math.round(100 * st.have / Math.max(1, st.total));
         rows.push(`<div class="packRow" data-id="${pk.id}"><div><b>${pk.name}</b> <span class="muted small">v${pk.version} · ${pk.files.length} bestanden · ${mb(pk.bytes)}${pk.routes ? ' · ' + pk.routes.length + ' routes' : ''}</span>
           <div class="bar"><i style="width:${pct}%"></i></div><span class="small">${LOC.get(pk.id)?.complete ? '✅ aanwezig in deze installatie – geen download nodig' + (st.installed ? ' · offline kopie ✅' : '') + ' · ' : (LOC.get(pk.id)?.missing.length ? '⚠ ' + LOC.get(pk.id).missing.length + ' bestanden ontbreken in de installatie · ' : '')}${st.installed ? '✅ geïnstalleerd' : st.running ? '⏬ bezig…' : st.have ? `⏸ ${pct}% (nog ${mb(st.need)})` : `nodig: ${mb(st.need)}`}${st.stale ? ` · ⚠ ${st.stale} verouderd → bijwerken` : ''}</span></div>
-          <div class="row">${st.running ? '<button data-a="pause">Pauzeren</button>' : `<button data-a="install">${LOC.get(pk.id)?.complete && !st.have ? 'Offline kopie maken (optioneel)' : st.have ? (st.installed ? (st.stale ? 'Bijwerken' : 'Opnieuw') : 'Hervatten') : 'Downloaden'}</button>`}${st.have ? '<button data-a="verify">Controleren</button><button data-a="remove">Verwijderen</button>' : ''}</div></div>`); }
+          <div class="row">${st.running ? '<button data-a="pause">Pauzeren</button>' : `<button data-a="install">${LOC.get(pk.id)?.complete && !st.have ? 'Offline kopie maken (optioneel)' : st.have ? (st.installed ? (st.stale ? 'Bijwerken' : 'Opnieuw') : 'Hervatten') : 'Downloaden'}</button>`}${st.have ? '<button data-a="verify">Controleren</button><button data-a="repair">Repareren</button><button data-a="remove">Verwijderen</button>' : ''}</div></div>`); }
       const allLocal = [...LOC.values()].every(x => x.complete);
       body.innerHTML = (allLocal ? '<p class="good">✅ Alle wereldgegevens staan in deze installatie en worden automatisch gebruikt. Downloaden is niet nodig; een offline kopie is alleen handig als je het spel via internet host.</p>' : '<p class="bad">⚠ Niet alle bestanden zijn aanwezig in deze installatie. Pak de volledige ZIP opnieuw uit of gebruik Diagnose.</p>') + (est ? `<p class="small muted">Opslag: ${mb(est.usage || 0)} gebruikt van ${mb(est.quota || 0)} beschikbaar.</p>` : '') + rows.join(''); };
     body.onclick = async (e) => { const a = e.target.dataset?.a; if (!a) return; const pk = M.packs.find(p => p.id === e.target.closest('.packRow').dataset.id); const info = (t) => this.toast(t, "info");
@@ -304,6 +307,7 @@ export class UI {
         await draw(); const r = await pr; info(r === 'ok' ? pk.name + ': geïnstalleerd en gecontroleerd' : r === 'paused' ? pk.name + ': gepauzeerd' : pk.name + ': ' + (r.errors?.length || 0) + ' fouten'); }
       else if (a === 'pause') PM.pause(pk.id);
       else if (a === 'verify') { const v = await PM.verify(pk); info(`${pk.name}: ${v.ok} bestanden in orde${v.bad.length ? ', ' + v.bad.length + ' beschadigd (opnieuw downloaden)' : ''}`); }
+      else if (a === 'repair') { const r = await PM.repair(pk); info(`${pk.name}: ${r.repaired} bestanden hersteld${r.result === 'ok' ? ', alles in orde' : r.result?.errors ? ', ' + r.result.errors.length + ' fouten' : ''}`); }
       else if (a === 'remove') { const n = await PM.remove(pk); info(`${pk.name}: ${n} bestanden verwijderd`); }
       await draw(); };
     await draw(); }

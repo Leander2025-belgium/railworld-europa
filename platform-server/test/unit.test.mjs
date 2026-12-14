@@ -1,6 +1,6 @@
 // Eenheidstests zonder database: handtekeningen, configuratieregels, rechtenlogica, TOTP.
 import { test } from 'node:test'; import assert from 'node:assert/strict'; import crypto from 'node:crypto';
-import { presignS3, safeJoin } from '../src/routes/content.mjs';
+import { presignS3, safeJoin, BLOCK } from '../src/routes/content.mjs';
 import { verifyStripeSignature } from '../src/routes/payments.mjs';
 import { createContentIndex, allowed, newLicenseCode, normCode } from '../src/routes/licenses.mjs';
 import { totp, verifyTotp, base32, unbase32 } from '../src/auth.mjs';
@@ -47,4 +47,12 @@ test('TOTP (RFC 6238-testvector, SHA-1)', () => {
   const key = Buffer.from('12345678901234567890'); assert.equal(totp(key, 59000), '287082'); assert.equal(totp(key, 1111111109000), '081804');
   assert.equal(verifyTotp(key, '287082', 59000 + 25000), true); assert.equal(verifyTotp(key, '287082', 59000 + 95000), false);
   assert.deepEqual(unbase32(base32(key)), key);
+});
+test('blokkeerfilter: alle gamecode (src/, vendor/) is bereikbaar, servercode en geheimen niet', async () => {
+  const fs = await import('node:fs'); const path = await import('node:path'); const root = new URL('../../', import.meta.url).pathname;
+  const walk = (d) => fs.readdirSync(path.join(root, d), { withFileTypes: true }).flatMap((e) => e.isDirectory() ? walk(d + '/' + e.name) : [d + '/' + e.name]);
+  const game = [...walk('src'), ...walk('vendor')]; assert.ok(game.length > 100);
+  const blocked = game.filter((f) => BLOCK.test(f)); assert.deepEqual(blocked, [], 'gamebestanden mogen niet geblokkeerd zijn');
+  for (const f of ['platform-server/src/config.mjs', 'server/hub/hub.mjs', 'platform/desktop/main.js', 'tools/x.py', 'deploy/.env.example', '.env', 'src/.secret', 'a/node_modules/x.js', 'config/key.pem', 'docs/x.md', 'server.mjs', 'package.json', 'tests/a.test.mjs'])
+    assert.ok(BLOCK.test(f), 'moet geblokkeerd zijn: ' + f);
 });

@@ -1,3 +1,4 @@
+import * as LIC from '../platform/license.js';
 import { CityLife } from '../city/cityLife.js';
 import { setStationNight } from '../stations/oostende40.js';
 import { WIND, windFromWeather } from '../world/vegetation.js';
@@ -56,8 +57,11 @@ export async function loadData() {
   const [trains, career, index, jn] = await Promise.all([jget('data/trains.json'), jget('data/career.json'), jget('data/routes/index.json').catch(() => ({ routes: [{ id: DEFAULT_ROUTE, name: 'Hamburg – Hannover' }] })), jget('data/routes/journeys.json').catch(() => ({ journeys: [] }))]);
   applyLiveries(trains.trains); // 7.2: eigen livreien uit de livrei-editor
   DATA = { trains, career, index: index.routes.concat(jn.journeys || []), journeys: jn.journeys || [], route: null, tt: null, routeId: null }; // 6.0: doorlopende reizen staan als 'reis:...' in de index
+  // 9.4 online: alleen routes/reizen uit de licentie aanbieden (de server weigert de rest toch); volledige lijst blijft in allIndex
+  if (LIC.LICENSING_ENABLED) { DATA.allIndex = DATA.index; DATA.index = DATA.index.filter((r) => LIC.canRoute(r, DATA.allIndex)); DATA.journeys = DATA.journeys.filter((j) => LIC.canRoute(j, DATA.allIndex)); }
   let id = DEFAULT_ROUTE; try { id = localStorage.getItem('rw.route') || id; } catch { }
-  if (!DATA.index.some(r => r.id === id)) id = DEFAULT_ROUTE;
+  if (!DATA.index.some(r => r.id === id)) id = DATA.index.some(r => r.id === DEFAULT_ROUTE) ? DEFAULT_ROUTE : (DATA.index.find(r => !r.journey) || DATA.index[0])?.id;
+  if (!id) throw new Error('Geen enkele route in je licentie');
   await loadRoute(id); return DATA;
 }
 export async function loadRoute(id) {

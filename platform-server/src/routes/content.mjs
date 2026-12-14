@@ -14,7 +14,8 @@ export const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascri
   '.ktx2': 'image/ktx2', '.bin': 'application/octet-stream', '.ogg': 'audio/ogg', '.mp3': 'audio/mpeg', '.wav': 'audio/wav', '.m4a': 'audio/mp4', '.flac': 'audio/flac', '.txt': 'text/plain; charset=utf-8', '.md': 'text/plain; charset=utf-8',
   '.webmanifest': 'application/manifest+json', '.woff2': 'font/woff2', '.zip': 'application/zip', '.exe': 'application/vnd.microsoft.portable-executable', '.appimage': 'application/octet-stream', '.deb': 'application/vnd.debian.binary-package', '.gz': 'application/gzip', '.pbf': 'application/x-protobuf' };
 // bestanden die nooit uit de gamemap geserveerd worden (servercode, tools, tests, geheimen)
-const BLOCK = /(^|\/)(\.|node_modules\/|platform-server\/|server\/|tools\/|tests\/|deploy\/|legacy\/|platform\/|website\/|docs\/)|\.(mjs|cjs|py|sh|env|pem|key|sql|log|zip)$|^(server\.mjs|Dockerfile|docker-compose\.yml|package(-lock)?\.json)$/i;
+// mappen van de projectwortel (niet dieper: src/platform/ is gewone gamecode); verborgen bestanden en node_modules overal
+export const BLOCK = /(^|\/)(\.|node_modules\/)|^(platform-server|server|tools|tests|deploy|legacy|platform|website|website-src|docs)\/|\.(mjs|cjs|py|sh|env|pem|key|sql|log|zip)$|^(server\.mjs|Dockerfile|docker-compose\.yml|package(-lock)?\.json)$/i;
 export const GAME_CSP = "default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://api.open-meteo.com; worker-src 'self' blob:; frame-ancestors 'none'; base-uri 'self'; form-action 'self'";
 
 // pad veilig binnen een basismap oplossen (geen ../, geen symlink-uitbraak via realpath-controle)
