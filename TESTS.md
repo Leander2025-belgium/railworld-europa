@@ -3,7 +3,7 @@
 Alle resultaten zijn echt uitgevoerd in de ontwikkelomgeving: Linux-container, Node 22, Chromium met **SwiftShader (software-rendering)**. Er is geen echte GPU, geen Safari, geen macOS/M4, geen Windows en geen smartphone gebruikt. FPS-waarden uit deze omgeving zeggen niets over echte hardware.
 
 ## 9.5 Ultimate Realism & Platform (2026-12-14)
-**Omgeving:** tenzij anders vermeld, de ontwikkel-sandbox (Linux-container, Node 22, Chromium met **SwiftShader**: software-rendering, geen echte GPU). Telefoons en tablets zijn **emulaties** (Playwright-apparaatprofielen). De desktopbuilds zijn getest op **echte GitHub-runners** (Windows Server en Ubuntu, zonder GPU). Niets is getest op Wheaterflow, op een echte telefoon of op macOS. WebGPU is in 9.5 **niet** apart getest; alle 9.5-browsertests hieronder liepen met WebGL2.
+**Omgeving:** tenzij anders vermeld, de ontwikkel-sandbox (Linux-container, Node 22, Chromium met **SwiftShader**: software-rendering, geen echte GPU). Telefoons en tablets zijn **emulaties** (Playwright-apparaatprofielen). De desktopbuilds zijn getest op **echte GitHub-runners** (Windows Server en Ubuntu, zonder GPU). Niets is getest op Wheaterflow, op een echte telefoon of op macOS. WebGPU en WebGL2 zijn voor de mobiele test **apart** uitgevoerd (allebei met SwiftShader). De andere 9.5-browsertests liepen alleen met WebGL2.
 
 | Test | Script | Omgeving | Resultaat |
 |---|---|---|---|
@@ -16,12 +16,12 @@ Alle resultaten zijn echt uitgevoerd in de ontwikkelomgeving: Linux-container, N
 | Linux AppImage + DEB lokaal: starttest standalone en met server; DEB installeren, `.desktop`, verwijderen zonder resten | `npm run dist:linux` + `--smoke-test` | sandbox | geslaagd |
 | **Build Factory run 2:** tests; Windows EXE stil installeren → starttest standalone en met server → verwijderen → map en Startmenu-snelkoppeling weg; Linux AppImage-start, DEB install/start/purge; checksums + manifest | `.github/workflows/build-factory.yml` | **echte** GitHub-runners | alle jobs geslaagd; niet ondertekend |
 | Eurostar 16 rijtuigen 389,5 m, NS VIRM 6 rijtuigen 162,2 m in het spel, 0 JS-fouten; beelden niet zwart | Playwright, `docs/tests-9.5/game-*.png` | sandbox | geslaagd |
-| Mobiel: aanraakbediening, rij-HUD binnen beeld, 0 overlap HUD ↔ knoppen, ℹ → routeprofiel 20 km zonder overlap, hendel met echte touch-events → tractie/rem, beeld niet zwart, 0 JS-fouten (iPhone 13, Pixel 7, iPad Pro 11, liggend) | `tests/e2e/mobile95.cjs` | **emulatie** | geslaagd |
+| Mobiel: aanraakbediening, rij-HUD binnen beeld, 0 overlap HUD ↔ knoppen, ℹ → routeprofiel 20 km zonder overlap, hendel met echte touch-events → tractie/rem, beeld niet zwart, 0 JS-fouten (iPhone 13, Pixel 7, iPad Pro 11, liggend) | `tests/e2e/mobile95.cjs` (WebGL2 en WebGPU apart) | **emulatie** | geslaagd met WebGL2 én WebGPU; na het oplossen van een overlap op telefoons (zie CHANGELOG) |
 | Geheugen en texturen over een rit van 42,7 km (×16), plus classificatie van verweesde texturen vóór en na de fix | `tests/e2e/mem95.cjs`, `tests/e2e/texleak95.cjs` | sandbox | lek gevonden en opgelost; zie `PERFORMANCE.md` 9.5 |
 | Serverupdate 9.4.1 → 9.5 met `update.sh` (101 accounts, 101 licenties, 100 saves): back-up, migraties 004 + 005, hashes van gegevens en sleutel gelijk, winkel dicht; de eerste poging zonder proxy rolde automatisch terug | handmatig, `docs/UPDATE-95.md` | sandbox (Docker Compose) | geslaagd |
 | Store 3.0 in de browser: Control Center-kaart "Betaaltermijn" opslaan + "Nu controleren" | Playwright, `docs/tests-9.5/cc-store-terms.png` | sandbox | geslaagd |
 
-**Niet uitgevoerd:** de volledige lijst van 28 praktijktests uit de opdracht (alleen de hierboven genoemde zijn gedaan), WebGPU apart, echte telefoons, macOS, echte GPU, de echte server en echte SMTP.
+**Niet uitgevoerd:** de volledige lijst van 28 praktijktests uit de opdracht (alleen de hierboven genoemde zijn gedaan), WebGPU voor de overige tests, echte telefoons, macOS, echte GPU, de echte server en echte SMTP.
 
 ## 9.4.1 Store & bankoverschrijving (2026-12-14)
 | Test | Script | Resultaat |
