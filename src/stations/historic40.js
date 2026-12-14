@@ -100,3 +100,40 @@ function hallMat(tint = '#d9c9a6') { if (HALLS.has(tint)) return HALLS.get(tint)
     g.fillStyle = '#1b2f45'; g.fillRect(84, 130, 88, 30); g.fillStyle = '#ffd35a'; for (let r = 0; r < 4; r++) g.fillRect(90, 135 + r * 6, 60 + (r % 2) * 16, 3);
     g.fillStyle = '#4a3624'; for (let i = 0; i < 6; i++) g.fillRect(12 + i * 40, 196, 30, 12); });
   const m = nightMat(new THREE.MeshStandardMaterial({ map: tex, emissiveMap: tex, emissive: 0xffffff, emissiveIntensity: 0.4, roughness: 0.85 }), 0.06, 1.3); HALLS.set(tint, m); return m; }
+
+// ---- Brussel-Zuid (modern): lang, vlak kantoor-/stationsblok met rastergevel, beglaasde inkomhal, luifel, tweetalig naambord ----
+// Reconstructie op basis van publiek bekende hoofdkenmerken (naoorlogs stationsgebouw met kantoorverdiepingen boven de hal,
+// lange rastergevel, vlak dak met technische opbouw). Geen bouwtekeningen.
+export function buildModern40(B, sv, o) {
+  const a0 = building(new Batch(), sv, o.anchor); const side = a0.side, cx = a0.cx, cz = a0.cz, s = sv.side || 1; const out = side ? [side, 0] : [0, s], al = side ? [0, 1] : [1, 0];
+  const len = o.anchor.len, dep = o.anchor.dep, H = o.h ?? 22, gy = -0.7;
+  const P = (a, d) => [cx + al[0] * a + out[0] * d, cz + al[1] * a + out[1] * d];
+  const bx = (m, a, d, y, la, dd, h) => { const [x, z] = P(a, d); if (al[0]) B.box(m, x, y, z, la, h, dd); else B.box(m, x, y, z, dd, h, la); };
+  const conc = colorMat(o.wall ?? 0xbdbab2, 0.8), band = colorMat(0x8d8f90, 0.7, 0.2), frame = colorMat(0x2a2e33, 0.5, 0.5), roofM = colorMat(0x5d6165, 0.9), steel = colorMat(0x9aa1a6, 0.45, 0.7);
+  const IM = interiorMats(), hall = hallMat('#cfcac0'), glaze = colorMat(0x6f8796, 0.15, 0.5);
+  const hallW = o.hallW ?? 46, hallH = 8.5;
+  bx(conc, 0, 0, gy + hallH + (H - hallH) / 2, len, dep, H - hallH); // kantoorverdiepingen boven de hal
+  for (const e of [1, -1]) bx(conc, e * (hallW / 2 + (len / 2 - hallW / 2) / 2), 0, gy + hallH / 2, len / 2 - hallW / 2, dep, hallH); // gesloten plint naast de hal
+  bx(roofM, 0, 0, gy + H + 0.15, len - 1, dep - 1, 0.3); bx(band, 0, 0, gy + H + 0.5, len + 0.4, dep + 0.4, 0.6); bx(band, 0, 0, gy + hallH + 0.2, len + 0.6, dep + 0.6, 0.5);
+  bx(colorMat(0x777c80, 0.7), -len * 0.2, 0, gy + H + 2, len * 0.25, dep * 0.4, 3); bx(colorMat(0x777c80, 0.7), len * 0.25, 0, gy + H + 1.6, len * 0.15, dep * 0.35, 2.2);
+  // rastergevel: verdiepingen à 3,4 m, traveeën à 3,0 m, venster met interieur, lisenen en borstweringen
+  for (const dsg of [1, -1]) { const dF = dsg * (dep / 2); let k = 0;
+    for (let y = hallH + 0.9; y + 2 < H; y += 3.4) for (let a = -len / 2 + 2; a <= len / 2 - 2; a += 3.0, k++) { bx(IM[(k * 7 + Math.round(y)) % 3], a, dF + dsg * 0.04, gy + y + 1.0, 2.3, 0.04, 1.9); }
+    for (let a = -len / 2 + 0.5; a <= len / 2; a += 3.0) bx(band, a, dF + dsg * 0.2, gy + hallH + (H - hallH) / 2, 0.35, 0.4, H - hallH - 0.6);
+    for (let y = hallH + 0.9; y + 2 < H; y += 3.4) bx(band, 0, dF + dsg * 0.12, gy + y - 0.2, len, 0.25, 0.5);
+    // beglaasde inkomhal met hal erachter, stijlen en luifel
+    bx(hall, 0, dF - dsg * 0.6, gy + hallH / 2, hallW - 1, 0.05, hallH - 0.6); bx(glaze, 0, dF, gy + hallH / 2, hallW, 0.04, hallH - 0.4);
+    for (let a = -hallW / 2; a <= hallW / 2 + 1e-6; a += hallW / 12) bx(frame, a, dF + dsg * 0.06, gy + hallH / 2, 0.14, 0.14, hallH - 0.4);
+    bx(frame, 0, dF + dsg * 0.06, gy + 3.0, hallW, 0.14, 0.12);
+    bx(colorMat(0xe1e2e2, 0.6), 0, dF + dsg * 3.5, gy + 4.6, hallW + 12, 7, 0.4); bx(steel, 0, dF + dsg * 7, gy + 4.45, hallW + 12.2, 0.12, 0.6);
+    for (const a of [-hallW / 2 - 4, -hallW / 6, hallW / 6, hallW / 2 + 4]) { const [x, z] = P(a, dF + dsg * 6.4); B.cyl(steel, x, gy + 2.3, z, 0.15, 0.15, 4.6, 10); }
+    // tweetalig naambord (alleen plaatsnamen) en uurwerk
+    { const [x, z] = P(0, dF + dsg * 0.3); const g = new THREE.PlaneGeometry(26, 2.0); g.rotateY(Math.atan2(out[0] * dsg, out[1] * dsg)); g.translate(x, gy + hallH + 1.6, z); B.add(nameSign(o.sign, '#20262c', '#ffffff', 'bold 30px Helvetica, Arial, sans-serif'), g); }
+    { const [x, z] = P(hallW / 2 + 6, dF + dsg * 0.3); const cg = new THREE.CircleGeometry(1.4, 32); cg.rotateY(Math.atan2(out[0] * dsg, out[1] * dsg)); cg.translate(x, gy + hallH + 1.6, z); B.add(clockMat(), cg); }
+  }
+  // kopgevels: blinde betonwand met verticale lichtstrook
+  for (const e of [1, -1]) bx(IM[2], e * (len / 2 + 0.05), 0, gy + H / 2, 0.04, 2.2, H - 3);
+  const dk = colorMat(0x26292c, 0.6, 0.4), lamp = lampMat();
+  for (let a = -len / 2 + 10; a <= len / 2 - 10; a += 20) { const [x, z] = P(a, dep / 2 + 14); B.cyl(dk, x, gy + 3, z, 0.08, 0.12, 6, 8); B.box(lamp, x, gy + 6.1, z, 1.0, 0.18, 0.35); }
+  return a0;
+}

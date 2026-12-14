@@ -2,7 +2,7 @@
 // GELOOFWAARDIGE RECONSTRUCTIES van publiek bekende hoofdkenmerken (vorm, materiaal, orde van grootte, torens, kappen);
 // niet maatvast uit bouwtekeningen, geen logo's. Lokaal stelsel van StationView: x langs het spoor, z zijwaarts, y t.o.v. spoorstaaf.
 import { buildBrugge40 } from './brugge40.js';
-import { buildHistoric40 } from './historic40.js';
+import { buildHistoric40, buildModern40 } from './historic40.js';
 import * as THREE from 'three';
 import { Batch } from '../rendering/geo.js';
 import { mat, colorMat, emissiveMat } from '../rendering/materials.js';
@@ -91,7 +91,7 @@ export const LANDMARKS7 = {
   // Brussel-Zuid: lange vlakke luifels over alle perrons, modern stationsgebouw
   'brussel-zuid': { canopy: 'hall', reach: 110, lat: 90, noBuilding: true, build: (sv) => std(sv, 'brussel-zuid', (B, st) => {
     canopies(B, st, { type: 'flat', len: 0.9, h: 5.2, color: 0x5e656c, glassStrip: true, pitch: 14, under: 0xd8d8d8 });
-    building(B, sv, { len: 220, dep: 34, h: 22, wall: 0xb9bcbf, trim: 0x8e9398, flat: true, winPitch: 3.2 }); }) },
+    buildModern40(B, sv, { anchor: { len: 220, dep: 34, h: 22, flat: true }, sign: 'BRUSSEL-ZUID  ·  BRUXELLES-MIDI', h: 22 }); /* 9.3 Stations 4.0 (anker en knopen ongewijzigd) */ }) },
   // Gent-Sint-Pieters: eclectisch gebouw met middentoren en uurwerk; golvende perronkap (stalen spanten)
   'gent-sint-pieters': { canopy: 'hall', reach: 110, lat: 90, noBuilding: true, build: (sv) => std(sv, 'gent-sint-pieters', (B, st) => {
     canopies(B, st, { type: 'wave', len: 0.85, h: 5.4, color: 0x7d858c, colColor: 0x5a6166, pitch: 16 });
