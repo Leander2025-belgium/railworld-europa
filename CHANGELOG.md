@@ -1,5 +1,66 @@
 # Changelog
 
+## 9.5 – THE ULTIMATE REALISM & PLATFORM UPDATE (branch `ultimate-95`)
+Bijwerken van de server: `docs/UPDATE-95.md`. Wat niet gedaan is: `LIMITATIONS.md` (sectie 9.5). Tests: `TESTS.md` (sectie 9.5).
+
+**P0 – uitgevoerd en getest**
+- **§2 Speed Engine 5.0** (`docs/SPEED-ENGINE-95.md`):
+  - boogstraal over 60 en 180 m in plaats van losse knikken, en de gangbare boogformule (h+I = 250 mm, HSL 280 mm);
+  - samengevoegde zones, elk met bron, betrouwbaarheid en reden;
+  - modi Realistisch, Balanced (standaard) en Free Drive (met waarschuwing "ontsporingsrisico");
+  - Route Speed Editor (`/tools/speed-editor/`).
+  - Gemeten over 175 routes (zonder OSM-import):
+    - snelheidswisselingen van 246 naar 36 per 100 km;
+    - zones korter dan 1 km van 61.201 naar 4.078;
+    - afstand onder de baanvaksnelheid van 55 % naar 25 %.
+  - OSM-`maxspeed`-import als GitHub-workflow. Overpass is vanuit de ontwikkelomgeving niet bereikbaar.
+- **§15 HUD:** routeprofiel van 0–20 km vooruit (toegestane snelheid, seinen, haltes, helling), plus de huidige en volgende zone met bron en reden.
+- **§16 Mobiel:** controle in emulatie (iPhone 13, Pixel 7, iPad Pro 11):
+  - aanraakbediening en de rij-HUD overlappen niet;
+  - het routeprofiel is bereikbaar via ℹ;
+  - de hendel werkt met echte touch-events.
+  - **Bug opgelost:** het infopaneel (ℹ) overlapte op telefoons de knoppen "Deuren" en "Dodemansknop" en viel op de iPhone buiten beeld. Het staat nu links van de knoppen; bij lage hoogte zijn de details verborgen, zodat halte, vooruitblik en routeprofiel passen.
+  - Er zijn geen metingen op echte toestellen gedaan.
+- **§17–18 Desktopapp** (Electron) voor Windows 64-bit (NSIS-installatie) en Linux (AppImage, DEB) (`docs/DESKTOP-95.md`):
+  - inloggen, licentie, betaalde inhoud per bestand van de server, cloud saves, update-melding;
+  - offline licentie (Ed25519, publieke sleutel vastgepind; de privésleutel staat alleen op de server).
+- **§19–20 Download Center:**
+  - releases, hervatbare uploads (32 MB-stukken, SHA-256 op de server), publiceren en intrekken;
+  - tijdelijke HMAC-links via nginx `X-Accel-Redirect` met Range;
+  - limieten per download, gebruiker en server; controle van de schijfruimte;
+  - opslag in `/srv/railworld/downloads`;
+  - Control Center-tab Downloads;
+  - downloadpagina in 4 talen met OS-detectie en alleen echte bestandsgegevens.
+- **§19 Beveiligingsaudit** (`docs/SECURITY-AUDIT-95.md`):
+  - de publieke repository en 3 publieke releases bevatten de volledige game;
+  - migratievoorstel ter beslissing van de eigenaar (niets gewijzigd).
+- **§21 Build Factory** (`.github/workflows/build-factory.yml`):
+  - bouwt de EXE, AppImage en DEB, plus `SHA256SUMS` en een manifest;
+  - **installeert, start en verwijdert** ze op echte Windows- en Ubuntu-runners van GitHub;
+  - geen publieke release;
+  - **niet ondertekend** (geen certificaat).
+
+- **§24 Textuurlek opgelost:**
+  - de skeletten van geanimeerde figuren worden nu vrijgegeven;
+  - de cache met nummerborden van seinen groeit niet meer mee met de route.
+  - Gemeten: op de lijn blijft het aantal texturen vlak (166 → 177 over 20 km, vroeger 170 → 209). Zie `PERFORMANCE.md`.
+
+**P1/P2 – gedeeltelijk**
+- **§4 Treinen:**
+  - Eurostar heeft nu een eigen Velaro e320-geometrie (16 rijtuigen, 389,5 m) in plaats van ICE 3;
+  - NS VIRM heeft een eigen dubbeldekker (6 rijtuigen, 162,2 m) in plaats van de KISS-geometrie;
+  - getest met unittests en in het spel.
+  - PBR, LODs en glTF-import zijn **niet** gedaan.
+- **§23 Store 3.0:**
+  - HTML-e-mails (4 talen);
+  - betalingsherinneringen en automatisch annuleren na de betaaltermijn plus een respijtperiode (instelbaar, standaard 7 + 7 dagen; migratie 005);
+  - beheerknop "Nu controleren".
+  - Een speler kan nooit zelf betalen of bevestigen, en echte verkoop blijft uit.
+
+**Niet in 9.5:** §3, §5–§14, §26 en §27, en grote delen van §4, §8 en §22. Zie `LIMITATIONS.md`.
+
+**Versie:** game, platformserver en desktopapp 9.5.0. Migraties 004 en 005 zijn alleen additief.
+
 ## 9.4.1 – STORE & BANK TRANSFER (branch `store-941`)
 Details: `docs/STORE-941.md`.
 - **Winkel** met Demo, Standard en Premium Edition. Naam, prijs, beschrijving, kenmerken, volgorde, looptijd en licentietype (toegangsrechten) zijn per editie aan te passen in het Control Center.

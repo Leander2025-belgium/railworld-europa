@@ -1,0 +1,2252 @@
+{
+ "renderer": "webgl2",
+ "minutes": 25,
+ "km": 42.7,
+ "first": {
+  "geo": 808,
+  "tex": 168,
+  "calls": 1110,
+  "objs": 2942,
+  "texUsed": 172,
+  "top": [
+   [
+    "map",
+    152
+   ],
+   [
+    "normalMap",
+    11
+   ],
+   [
+    "emissiveMap",
+    8
+   ]
+  ],
+  "heapMB": 608.8,
+  "s": 1932,
+  "state": "dwell",
+  "t": 24
+ },
+ "last": {
+  "geo": 1925,
+  "tex": 371,
+  "calls": 2665,
+  "objs": 5756,
+  "texUsed": 210,
+  "top": [
+   [
+    "map",
+    121
+   ],
+   [
+    "aoMap",
+    38
+   ],
+   [
+    "normalMap",
+    33
+   ],
+   [
+    "emissiveMap",
+    11
+   ],
+   [
+    "colormap",
+    2
+   ],
+   [
+    "roughnessMap",
+    2
+   ]
+  ],
+  "heapMB": 626.1,
+  "s": 44595,
+  "state": "run",
+  "t": 1492
+ },
+ "secondHalf": {
+  "geo": [
+   1485,
+   1925
+  ],
+  "tex": [
+   284,
+   371
+  ],
+  "heapMB": [
+   600.6,
+   638.7
+  ],
+  "objs": [
+   4213,
+   5756
+  ],
+  "texUsed": [
+   96,
+   245
+  ]
+ },
+ "errors": [],
+ "rows": [
+  {
+   "geo": 628,
+   "tex": 136,
+   "calls": 880,
+   "objs": 2513,
+   "texUsed": 149,
+   "top": [
+    [
+     "map",
+     135
+    ],
+    [
+     "normalMap",
+     11
+    ],
+    [
+     "emissiveMap",
+     2
+    ]
+   ],
+   "heapMB": 586,
+   "s": 1932,
+   "state": "dwell",
+   "t": 2
+  },
+  {
+   "geo": 808,
+   "tex": 168,
+   "calls": 1110,
+   "objs": 2942,
+   "texUsed": 172,
+   "top": [
+    [
+     "map",
+     152
+    ],
+    [
+     "normalMap",
+     11
+    ],
+    [
+     "emissiveMap",
+     8
+    ]
+   ],
+   "heapMB": 608.8,
+   "s": 1932,
+   "state": "dwell",
+   "t": 24
+  },
+  {
+   "geo": 1019,
+   "tex": 179,
+   "calls": 1749,
+   "objs": 3567,
+   "texUsed": 178,
+   "top": [
+    [
+     "map",
+     158
+    ],
+    [
+     "normalMap",
+     11
+    ],
+    [
+     "emissiveMap",
+     8
+    ]
+   ],
+   "heapMB": 632.5,
+   "s": 1932,
+   "state": "dwell",
+   "t": 44
+  },
+  {
+   "geo": 1115,
+   "tex": 184,
+   "calls": 2226,
+   "objs": 4045,
+   "texUsed": 180,
+   "top": [
+    [
+     "map",
+     160
+    ],
+    [
+     "normalMap",
+     11
+    ],
+    [
+     "emissiveMap",
+     8
+    ]
+   ],
+   "heapMB": 648,
+   "s": 1932,
+   "state": "dwell",
+   "t": 65
+  },
+  {
+   "geo": 1119,
+   "tex": 184,
+   "calls": 2231,
+   "objs": 4068,
+   "texUsed": 180,
+   "top": [
+    [
+     "map",
+     160
+    ],
+    [
+     "normalMap",
+     11
+    ],
+    [
+     "emissiveMap",
+     8
+    ]
+   ],
+   "heapMB": 648.1,
+   "s": 1932,
+   "state": "dwell",
+   "t": 87
+  },
+  {
+   "geo": 1119,
+   "tex": 184,
+   "calls": 2231,
+   "objs": 4077,
+   "texUsed": 180,
+   "top": [
+    [
+     "map",
+     160
+    ],
+    [
+     "normalMap",
+     11
+    ],
+    [
+     "emissiveMap",
+     8
+    ]
+   ],
+   "heapMB": 654.1,
+   "s": 1932,
+   "state": "dwell",
+   "t": 109
+  },
+  {
+   "geo": 1122,
+   "tex": 184,
+   "calls": 2240,
+   "objs": 4099,
+   "texUsed": 180,
+   "top": [
+    [
+     "map",
+     160
+    ],
+    [
+     "normalMap",
+     11
+    ],
+    [
+     "emissiveMap",
+     8
+    ]
+   ],
+   "heapMB": 656,
+   "s": 1932,
+   "state": "dwell",
+   "t": 130
+  },
+  {
+   "geo": 1126,
+   "tex": 184,
+   "calls": 2252,
+   "objs": 4124,
+   "texUsed": 180,
+   "top": [
+    [
+     "map",
+     160
+    ],
+    [
+     "normalMap",
+     11
+    ],
+    [
+     "emissiveMap",
+     8
+    ]
+   ],
+   "heapMB": 663.9,
+   "s": 1932,
+   "state": "dwell",
+   "t": 151
+  },
+  {
+   "geo": 1113,
+   "tex": 171,
+   "calls": 2115,
+   "objs": 3682,
+   "texUsed": 179,
+   "top": [
+    [
+     "map",
+     159
+    ],
+    [
+     "normalMap",
+     11
+    ],
+    [
+     "emissiveMap",
+     8
+    ]
+   ],
+   "heapMB": 665.7,
+   "s": 1932,
+   "state": "dwell",
+   "t": 171
+  },
+  {
+   "geo": 1121,
+   "tex": 171,
+   "calls": 2127,
+   "objs": 3707,
+   "texUsed": 179,
+   "top": [
+    [
+     "map",
+     159
+    ],
+    [
+     "normalMap",
+     11
+    ],
+    [
+     "emissiveMap",
+     8
+    ]
+   ],
+   "heapMB": 673.9,
+   "s": 1932,
+   "state": "run",
+   "t": 192
+  },
+  {
+   "geo": 1220,
+   "tex": 175,
+   "calls": 2240,
+   "objs": 3954,
+   "texUsed": 182,
+   "top": [
+    [
+     "map",
+     162
+    ],
+    [
+     "normalMap",
+     11
+    ],
+    [
+     "emissiveMap",
+     8
+    ]
+   ],
+   "heapMB": 686,
+   "s": 2026,
+   "state": "run",
+   "t": 213
+  },
+  {
+   "geo": 1333,
+   "tex": 175,
+   "calls": 2110,
+   "objs": 4159,
+   "texUsed": 182,
+   "top": [
+    [
+     "map",
+     162
+    ],
+    [
+     "normalMap",
+     11
+    ],
+    [
+     "emissiveMap",
+     8
+    ]
+   ],
+   "heapMB": 700.6,
+   "s": 2397,
+   "state": "run",
+   "t": 234
+  },
+  {
+   "geo": 1417,
+   "tex": 178,
+   "calls": 1792,
+   "objs": 4360,
+   "texUsed": 183,
+   "top": [
+    [
+     "map",
+     163
+    ],
+    [
+     "normalMap",
+     11
+    ],
+    [
+     "emissiveMap",
+     8
+    ]
+   ],
+   "heapMB": 718.1,
+   "s": 2980,
+   "state": "run",
+   "t": 255
+  },
+  {
+   "geo": 1212,
+   "tex": 184,
+   "calls": 1912,
+   "objs": 4298,
+   "texUsed": 186,
+   "top": [
+    [
+     "map",
+     166
+    ],
+    [
+     "normalMap",
+     11
+    ],
+    [
+     "emissiveMap",
+     8
+    ]
+   ],
+   "heapMB": 626.7,
+   "s": 4137,
+   "state": "run",
+   "t": 275
+  },
+  {
+   "geo": 1168,
+   "tex": 185,
+   "calls": 1871,
+   "objs": 4180,
+   "texUsed": 178,
+   "top": [
+    [
+     "map",
+     158
+    ],
+    [
+     "normalMap",
+     11
+    ],
+    [
+     "emissiveMap",
+     8
+    ]
+   ],
+   "heapMB": 613.1,
+   "s": 5500,
+   "state": "run",
+   "t": 297
+  },
+  {
+   "geo": 1064,
+   "tex": 189,
+   "calls": 1926,
+   "objs": 3450,
+   "texUsed": 93,
+   "top": [
+    [
+     "map",
+     74
+    ],
+    [
+     "normalMap",
+     11
+    ],
+    [
+     "emissiveMap",
+     7
+    ]
+   ],
+   "heapMB": 568.7,
+   "s": 7065,
+   "state": "run",
+   "t": 317
+  },
+  {
+   "geo": 1066,
+   "tex": 191,
+   "calls": 1932,
+   "objs": 3617,
+   "texUsed": 90,
+   "top": [
+    [
+     "map",
+     72
+    ],
+    [
+     "normalMap",
+     11
+    ],
+    [
+     "emissiveMap",
+     6
+    ]
+   ],
+   "heapMB": 551.3,
+   "s": 8686,
+   "state": "run",
+   "t": 338
+  },
+  {
+   "geo": 1079,
+   "tex": 196,
+   "calls": 2033,
+   "objs": 3740,
+   "texUsed": 91,
+   "top": [
+    [
+     "map",
+     73
+    ],
+    [
+     "normalMap",
+     11
+    ],
+    [
+     "emissiveMap",
+     6
+    ]
+   ],
+   "heapMB": 538.8,
+   "s": 10369,
+   "state": "run",
+   "t": 358
+  },
+  {
+   "geo": 1054,
+   "tex": 194,
+   "calls": 2049,
+   "objs": 3510,
+   "texUsed": 88,
+   "top": [
+    [
+     "map",
+     70
+    ],
+    [
+     "normalMap",
+     11
+    ],
+    [
+     "emissiveMap",
+     6
+    ]
+   ],
+   "heapMB": 537.6,
+   "s": 12051,
+   "state": "run",
+   "t": 380
+  },
+  {
+   "geo": 1140,
+   "tex": 201,
+   "calls": 2324,
+   "objs": 4109,
+   "texUsed": 94,
+   "top": [
+    [
+     "map",
+     75
+    ],
+    [
+     "normalMap",
+     11
+    ],
+    [
+     "emissiveMap",
+     7
+    ]
+   ],
+   "heapMB": 540.7,
+   "s": 13617,
+   "state": "run",
+   "t": 400
+  },
+  {
+   "geo": 1149,
+   "tex": 202,
+   "calls": 2267,
+   "objs": 4033,
+   "texUsed": 93,
+   "top": [
+    [
+     "map",
+     74
+    ],
+    [
+     "normalMap",
+     11
+    ],
+    [
+     "emissiveMap",
+     7
+    ]
+   ],
+   "heapMB": 541.8,
+   "s": 15125,
+   "state": "run",
+   "t": 420
+  },
+  {
+   "geo": 1100,
+   "tex": 202,
+   "calls": 1975,
+   "objs": 3496,
+   "texUsed": 97,
+   "top": [
+    [
+     "map",
+     78
+    ],
+    [
+     "normalMap",
+     11
+    ],
+    [
+     "emissiveMap",
+     7
+    ]
+   ],
+   "heapMB": 554.4,
+   "s": 16633,
+   "state": "run",
+   "t": 441
+  },
+  {
+   "geo": 1166,
+   "tex": 210,
+   "calls": 1938,
+   "objs": 3450,
+   "texUsed": 104,
+   "top": [
+    [
+     "map",
+     85
+    ],
+    [
+     "normalMap",
+     11
+    ],
+    [
+     "emissiveMap",
+     7
+    ]
+   ],
+   "heapMB": 568.2,
+   "s": 18195,
+   "state": "run",
+   "t": 462
+  },
+  {
+   "geo": 1170,
+   "tex": 212,
+   "calls": 1777,
+   "objs": 3503,
+   "texUsed": 105,
+   "top": [
+    [
+     "map",
+     86
+    ],
+    [
+     "normalMap",
+     11
+    ],
+    [
+     "emissiveMap",
+     7
+    ]
+   ],
+   "heapMB": 572,
+   "s": 19701,
+   "state": "run",
+   "t": 482
+  },
+  {
+   "geo": 1152,
+   "tex": 210,
+   "calls": 1362,
+   "objs": 3407,
+   "texUsed": 110,
+   "top": [
+    [
+     "map",
+     89
+    ],
+    [
+     "normalMap",
+     11
+    ],
+    [
+     "emissiveMap",
+     9
+    ]
+   ],
+   "heapMB": 591.8,
+   "s": 21553,
+   "state": "run",
+   "t": 502
+  },
+  {
+   "geo": 1794,
+   "tex": 306,
+   "calls": 3003,
+   "objs": 4514,
+   "texUsed": 193,
+   "top": [
+    [
+     "map",
+     172
+    ],
+    [
+     "normalMap",
+     11
+    ],
+    [
+     "emissiveMap",
+     9
+    ]
+   ],
+   "heapMB": 637.9,
+   "s": 22757,
+   "state": "run",
+   "t": 523
+  },
+  {
+   "geo": 1738,
+   "tex": 308,
+   "calls": 3087,
+   "objs": 4413,
+   "texUsed": 193,
+   "top": [
+    [
+     "map",
+     172
+    ],
+    [
+     "normalMap",
+     11
+    ],
+    [
+     "emissiveMap",
+     9
+    ]
+   ],
+   "heapMB": 646.4,
+   "s": 23405,
+   "state": "run",
+   "t": 544
+  },
+  {
+   "geo": 1831,
+   "tex": 311,
+   "calls": 2409,
+   "objs": 4649,
+   "texUsed": 194,
+   "top": [
+    [
+     "map",
+     173
+    ],
+    [
+     "normalMap",
+     11
+    ],
+    [
+     "emissiveMap",
+     9
+    ]
+   ],
+   "heapMB": 656.5,
+   "s": 23825,
+   "state": "run",
+   "t": 565
+  },
+  {
+   "geo": 1912,
+   "tex": 311,
+   "calls": 2355,
+   "objs": 4826,
+   "texUsed": 194,
+   "top": [
+    [
+     "map",
+     173
+    ],
+    [
+     "normalMap",
+     11
+    ],
+    [
+     "emissiveMap",
+     9
+    ]
+   ],
+   "heapMB": 671.1,
+   "s": 23913,
+   "state": "dwell",
+   "t": 586
+  },
+  {
+   "geo": 1920,
+   "tex": 311,
+   "calls": 2366,
+   "objs": 4850,
+   "texUsed": 194,
+   "top": [
+    [
+     "map",
+     173
+    ],
+    [
+     "normalMap",
+     11
+    ],
+    [
+     "emissiveMap",
+     9
+    ]
+   ],
+   "heapMB": 648.9,
+   "s": 23913,
+   "state": "dwell",
+   "t": 607
+  },
+  {
+   "geo": 1927,
+   "tex": 311,
+   "calls": 2375,
+   "objs": 4888,
+   "texUsed": 194,
+   "top": [
+    [
+     "map",
+     173
+    ],
+    [
+     "normalMap",
+     11
+    ],
+    [
+     "emissiveMap",
+     9
+    ]
+   ],
+   "heapMB": 641,
+   "s": 23913,
+   "state": "dwell",
+   "t": 628
+  },
+  {
+   "geo": 1932,
+   "tex": 311,
+   "calls": 2387,
+   "objs": 4925,
+   "texUsed": 194,
+   "top": [
+    [
+     "map",
+     173
+    ],
+    [
+     "normalMap",
+     11
+    ],
+    [
+     "emissiveMap",
+     9
+    ]
+   ],
+   "heapMB": 648,
+   "s": 23913,
+   "state": "dwell",
+   "t": 649
+  },
+  {
+   "geo": 1934,
+   "tex": 311,
+   "calls": 2270,
+   "objs": 4947,
+   "texUsed": 194,
+   "top": [
+    [
+     "map",
+     173
+    ],
+    [
+     "normalMap",
+     11
+    ],
+    [
+     "emissiveMap",
+     9
+    ]
+   ],
+   "heapMB": 660.9,
+   "s": 23964,
+   "state": "run",
+   "t": 669
+  },
+  {
+   "geo": 2011,
+   "tex": 312,
+   "calls": 2210,
+   "objs": 5109,
+   "texUsed": 196,
+   "top": [
+    [
+     "map",
+     175
+    ],
+    [
+     "normalMap",
+     11
+    ],
+    [
+     "emissiveMap",
+     9
+    ]
+   ],
+   "heapMB": 679.5,
+   "s": 24345,
+   "state": "run",
+   "t": 690
+  },
+  {
+   "geo": 1900,
+   "tex": 313,
+   "calls": 2211,
+   "objs": 4944,
+   "texUsed": 195,
+   "top": [
+    [
+     "map",
+     174
+    ],
+    [
+     "normalMap",
+     11
+    ],
+    [
+     "emissiveMap",
+     9
+    ]
+   ],
+   "heapMB": 688.3,
+   "s": 25047,
+   "state": "run",
+   "t": 711
+  },
+  {
+   "geo": 1732,
+   "tex": 314,
+   "calls": 2285,
+   "objs": 4812,
+   "texUsed": 191,
+   "top": [
+    [
+     "map",
+     171
+    ],
+    [
+     "normalMap",
+     11
+    ],
+    [
+     "emissiveMap",
+     8
+    ]
+   ],
+   "heapMB": 677.4,
+   "s": 26147,
+   "state": "run",
+   "t": 733
+  },
+  {
+   "geo": 1490,
+   "tex": 284,
+   "calls": 2742,
+   "objs": 4390,
+   "texUsed": 136,
+   "top": [
+    [
+     "map",
+     117
+    ],
+    [
+     "normalMap",
+     11
+    ],
+    [
+     "emissiveMap",
+     7
+    ]
+   ],
+   "heapMB": 638.7,
+   "s": 27640,
+   "state": "run",
+   "t": 753
+  },
+  {
+   "geo": 1693,
+   "tex": 318,
+   "calls": 6135,
+   "objs": 4819,
+   "texUsed": 243,
+   "top": [
+    [
+     "map",
+     131
+    ],
+    [
+     "aoMap",
+     48
+    ],
+    [
+     "normalMap",
+     39
+    ],
+    [
+     "emissiveMap",
+     13
+    ],
+    [
+     "roughnessMap",
+     4
+    ],
+    [
+     "colormap",
+     3
+    ]
+   ],
+   "heapMB": 611.2,
+   "s": 28605,
+   "state": "run",
+   "t": 775
+  },
+  {
+   "geo": 1689,
+   "tex": 318,
+   "calls": 5972,
+   "objs": 4669,
+   "texUsed": 243,
+   "top": [
+    [
+     "map",
+     131
+    ],
+    [
+     "aoMap",
+     48
+    ],
+    [
+     "normalMap",
+     39
+    ],
+    [
+     "emissiveMap",
+     13
+    ],
+    [
+     "roughnessMap",
+     4
+    ],
+    [
+     "colormap",
+     3
+    ]
+   ],
+   "heapMB": 610,
+   "s": 29038,
+   "state": "run",
+   "t": 796
+  },
+  {
+   "geo": 1830,
+   "tex": 344,
+   "calls": 5432,
+   "objs": 4836,
+   "texUsed": 243,
+   "top": [
+    [
+     "map",
+     131
+    ],
+    [
+     "aoMap",
+     48
+    ],
+    [
+     "normalMap",
+     39
+    ],
+    [
+     "emissiveMap",
+     13
+    ],
+    [
+     "roughnessMap",
+     4
+    ],
+    [
+     "colormap",
+     3
+    ]
+   ],
+   "heapMB": 604.5,
+   "s": 29305,
+   "state": "run",
+   "t": 818
+  },
+  {
+   "geo": 1830,
+   "tex": 344,
+   "calls": 2385,
+   "objs": 4836,
+   "texUsed": 243,
+   "top": [
+    [
+     "map",
+     131
+    ],
+    [
+     "aoMap",
+     48
+    ],
+    [
+     "normalMap",
+     39
+    ],
+    [
+     "emissiveMap",
+     13
+    ],
+    [
+     "roughnessMap",
+     4
+    ],
+    [
+     "colormap",
+     3
+    ]
+   ],
+   "heapMB": 604.5,
+   "s": 29475,
+   "state": "dwell",
+   "t": 839
+  },
+  {
+   "geo": 1830,
+   "tex": 344,
+   "calls": 2380,
+   "objs": 4836,
+   "texUsed": 243,
+   "top": [
+    [
+     "map",
+     131
+    ],
+    [
+     "aoMap",
+     48
+    ],
+    [
+     "normalMap",
+     39
+    ],
+    [
+     "emissiveMap",
+     13
+    ],
+    [
+     "roughnessMap",
+     4
+    ],
+    [
+     "colormap",
+     3
+    ]
+   ],
+   "heapMB": 604.6,
+   "s": 29475,
+   "state": "dwell",
+   "t": 860
+  },
+  {
+   "geo": 1830,
+   "tex": 344,
+   "calls": 2385,
+   "objs": 4836,
+   "texUsed": 243,
+   "top": [
+    [
+     "map",
+     131
+    ],
+    [
+     "aoMap",
+     48
+    ],
+    [
+     "normalMap",
+     39
+    ],
+    [
+     "emissiveMap",
+     13
+    ],
+    [
+     "roughnessMap",
+     4
+    ],
+    [
+     "colormap",
+     3
+    ]
+   ],
+   "heapMB": 604.7,
+   "s": 29475,
+   "state": "dwell",
+   "t": 880
+  },
+  {
+   "geo": 1830,
+   "tex": 344,
+   "calls": 2379,
+   "objs": 4836,
+   "texUsed": 244,
+   "top": [
+    [
+     "map",
+     132
+    ],
+    [
+     "aoMap",
+     48
+    ],
+    [
+     "normalMap",
+     39
+    ],
+    [
+     "emissiveMap",
+     13
+    ],
+    [
+     "roughnessMap",
+     4
+    ],
+    [
+     "colormap",
+     3
+    ]
+   ],
+   "heapMB": 604.8,
+   "s": 29475,
+   "state": "run",
+   "t": 902
+  },
+  {
+   "geo": 1830,
+   "tex": 344,
+   "calls": 2403,
+   "objs": 4793,
+   "texUsed": 244,
+   "top": [
+    [
+     "map",
+     132
+    ],
+    [
+     "aoMap",
+     48
+    ],
+    [
+     "normalMap",
+     39
+    ],
+    [
+     "emissiveMap",
+     13
+    ],
+    [
+     "roughnessMap",
+     4
+    ],
+    [
+     "colormap",
+     3
+    ]
+   ],
+   "heapMB": 608.3,
+   "s": 29647,
+   "state": "run",
+   "t": 923
+  },
+  {
+   "geo": 1838,
+   "tex": 345,
+   "calls": 2387,
+   "objs": 4851,
+   "texUsed": 245,
+   "top": [
+    [
+     "map",
+     133
+    ],
+    [
+     "aoMap",
+     48
+    ],
+    [
+     "normalMap",
+     39
+    ],
+    [
+     "emissiveMap",
+     13
+    ],
+    [
+     "roughnessMap",
+     4
+    ],
+    [
+     "colormap",
+     3
+    ]
+   ],
+   "heapMB": 609,
+   "s": 30219,
+   "state": "run",
+   "t": 944
+  },
+  {
+   "geo": 1824,
+   "tex": 346,
+   "calls": 2484,
+   "objs": 5144,
+   "texUsed": 245,
+   "top": [
+    [
+     "map",
+     133
+    ],
+    [
+     "aoMap",
+     48
+    ],
+    [
+     "normalMap",
+     39
+    ],
+    [
+     "emissiveMap",
+     13
+    ],
+    [
+     "roughnessMap",
+     4
+    ],
+    [
+     "colormap",
+     3
+    ]
+   ],
+   "heapMB": 611.6,
+   "s": 31192,
+   "state": "run",
+   "t": 964
+  },
+  {
+   "geo": 1801,
+   "tex": 347,
+   "calls": 2577,
+   "objs": 5220,
+   "texUsed": 243,
+   "top": [
+    [
+     "map",
+     131
+    ],
+    [
+     "aoMap",
+     48
+    ],
+    [
+     "normalMap",
+     39
+    ],
+    [
+     "emissiveMap",
+     13
+    ],
+    [
+     "roughnessMap",
+     4
+    ],
+    [
+     "colormap",
+     3
+    ]
+   ],
+   "heapMB": 610.3,
+   "s": 32330,
+   "state": "run",
+   "t": 985
+  },
+  {
+   "geo": 1485,
+   "tex": 313,
+   "calls": 2638,
+   "objs": 4213,
+   "texUsed": 97,
+   "top": [
+    [
+     "map",
+     78
+    ],
+    [
+     "normalMap",
+     11
+    ],
+    [
+     "emissiveMap",
+     7
+    ]
+   ],
+   "heapMB": 604.3,
+   "s": 33476,
+   "state": "run",
+   "t": 1006
+  },
+  {
+   "geo": 1758,
+   "tex": 352,
+   "calls": 6834,
+   "objs": 5054,
+   "texUsed": 238,
+   "top": [
+    [
+     "map",
+     127
+    ],
+    [
+     "aoMap",
+     48
+    ],
+    [
+     "normalMap",
+     39
+    ],
+    [
+     "emissiveMap",
+     13
+    ],
+    [
+     "roughnessMap",
+     4
+    ],
+    [
+     "colormap",
+     2
+    ]
+   ],
+   "heapMB": 605.9,
+   "s": 34188,
+   "state": "run",
+   "t": 1027
+  },
+  {
+   "geo": 1732,
+   "tex": 351,
+   "calls": 6600,
+   "objs": 4963,
+   "texUsed": 238,
+   "top": [
+    [
+     "map",
+     126
+    ],
+    [
+     "aoMap",
+     48
+    ],
+    [
+     "normalMap",
+     39
+    ],
+    [
+     "emissiveMap",
+     13
+    ],
+    [
+     "roughnessMap",
+     4
+    ],
+    [
+     "colormap",
+     3
+    ]
+   ],
+   "heapMB": 600.6,
+   "s": 34517,
+   "state": "run",
+   "t": 1048
+  },
+  {
+   "geo": 1774,
+   "tex": 353,
+   "calls": 6776,
+   "objs": 5174,
+   "texUsed": 239,
+   "top": [
+    [
+     "map",
+     127
+    ],
+    [
+     "aoMap",
+     48
+    ],
+    [
+     "normalMap",
+     39
+    ],
+    [
+     "emissiveMap",
+     13
+    ],
+    [
+     "roughnessMap",
+     4
+    ],
+    [
+     "colormap",
+     3
+    ]
+   ],
+   "heapMB": 601.5,
+   "s": 34818,
+   "state": "run",
+   "t": 1071
+  },
+  {
+   "geo": 1748,
+   "tex": 353,
+   "calls": 6414,
+   "objs": 5012,
+   "texUsed": 239,
+   "top": [
+    [
+     "map",
+     127
+    ],
+    [
+     "aoMap",
+     48
+    ],
+    [
+     "normalMap",
+     39
+    ],
+    [
+     "emissiveMap",
+     13
+    ],
+    [
+     "roughnessMap",
+     4
+    ],
+    [
+     "colormap",
+     3
+    ]
+   ],
+   "heapMB": 606.1,
+   "s": 35043,
+   "state": "run",
+   "t": 1094
+  },
+  {
+   "geo": 1760,
+   "tex": 353,
+   "calls": 2870,
+   "objs": 5183,
+   "texUsed": 240,
+   "top": [
+    [
+     "map",
+     128
+    ],
+    [
+     "aoMap",
+     48
+    ],
+    [
+     "normalMap",
+     39
+    ],
+    [
+     "emissiveMap",
+     13
+    ],
+    [
+     "roughnessMap",
+     4
+    ],
+    [
+     "colormap",
+     3
+    ]
+   ],
+   "heapMB": 602.1,
+   "s": 35213,
+   "state": "run",
+   "t": 1115
+  },
+  {
+   "geo": 1760,
+   "tex": 353,
+   "calls": 2735,
+   "objs": 5391,
+   "texUsed": 241,
+   "top": [
+    [
+     "map",
+     129
+    ],
+    [
+     "aoMap",
+     48
+    ],
+    [
+     "normalMap",
+     39
+    ],
+    [
+     "emissiveMap",
+     13
+    ],
+    [
+     "roughnessMap",
+     4
+    ],
+    [
+     "colormap",
+     3
+    ]
+   ],
+   "heapMB": 602.2,
+   "s": 35303,
+   "state": "dwell",
+   "t": 1136
+  },
+  {
+   "geo": 1760,
+   "tex": 353,
+   "calls": 2735,
+   "objs": 5391,
+   "texUsed": 241,
+   "top": [
+    [
+     "map",
+     129
+    ],
+    [
+     "aoMap",
+     48
+    ],
+    [
+     "normalMap",
+     39
+    ],
+    [
+     "emissiveMap",
+     13
+    ],
+    [
+     "roughnessMap",
+     4
+    ],
+    [
+     "colormap",
+     3
+    ]
+   ],
+   "heapMB": 602.2,
+   "s": 35303,
+   "state": "dwell",
+   "t": 1157
+  },
+  {
+   "geo": 1760,
+   "tex": 353,
+   "calls": 2735,
+   "objs": 5391,
+   "texUsed": 241,
+   "top": [
+    [
+     "map",
+     129
+    ],
+    [
+     "aoMap",
+     48
+    ],
+    [
+     "normalMap",
+     39
+    ],
+    [
+     "emissiveMap",
+     13
+    ],
+    [
+     "roughnessMap",
+     4
+    ],
+    [
+     "colormap",
+     3
+    ]
+   ],
+   "heapMB": 602.3,
+   "s": 35303,
+   "state": "dwell",
+   "t": 1178
+  },
+  {
+   "geo": 1760,
+   "tex": 353,
+   "calls": 2728,
+   "objs": 5391,
+   "texUsed": 241,
+   "top": [
+    [
+     "map",
+     129
+    ],
+    [
+     "aoMap",
+     48
+    ],
+    [
+     "normalMap",
+     39
+    ],
+    [
+     "emissiveMap",
+     13
+    ],
+    [
+     "roughnessMap",
+     4
+    ],
+    [
+     "colormap",
+     3
+    ]
+   ],
+   "heapMB": 602.3,
+   "s": 35311,
+   "state": "run",
+   "t": 1198
+  },
+  {
+   "geo": 1760,
+   "tex": 353,
+   "calls": 2657,
+   "objs": 5391,
+   "texUsed": 240,
+   "top": [
+    [
+     "map",
+     128
+    ],
+    [
+     "aoMap",
+     48
+    ],
+    [
+     "normalMap",
+     39
+    ],
+    [
+     "emissiveMap",
+     13
+    ],
+    [
+     "roughnessMap",
+     4
+    ],
+    [
+     "colormap",
+     3
+    ]
+   ],
+   "heapMB": 602.3,
+   "s": 35460,
+   "state": "run",
+   "t": 1219
+  },
+  {
+   "geo": 1769,
+   "tex": 354,
+   "calls": 2699,
+   "objs": 5457,
+   "texUsed": 241,
+   "top": [
+    [
+     "map",
+     129
+    ],
+    [
+     "aoMap",
+     48
+    ],
+    [
+     "normalMap",
+     39
+    ],
+    [
+     "emissiveMap",
+     13
+    ],
+    [
+     "roughnessMap",
+     4
+    ],
+    [
+     "colormap",
+     3
+    ]
+   ],
+   "heapMB": 606.3,
+   "s": 35819,
+   "state": "run",
+   "t": 1240
+  },
+  {
+   "geo": 1759,
+   "tex": 354,
+   "calls": 2666,
+   "objs": 5502,
+   "texUsed": 240,
+   "top": [
+    [
+     "map",
+     128
+    ],
+    [
+     "aoMap",
+     48
+    ],
+    [
+     "normalMap",
+     39
+    ],
+    [
+     "emissiveMap",
+     13
+    ],
+    [
+     "roughnessMap",
+     4
+    ],
+    [
+     "colormap",
+     3
+    ]
+   ],
+   "heapMB": 606.1,
+   "s": 36411,
+   "state": "run",
+   "t": 1260
+  },
+  {
+   "geo": 1762,
+   "tex": 355,
+   "calls": 2741,
+   "objs": 5502,
+   "texUsed": 240,
+   "top": [
+    [
+     "map",
+     128
+    ],
+    [
+     "aoMap",
+     48
+    ],
+    [
+     "normalMap",
+     39
+    ],
+    [
+     "emissiveMap",
+     13
+    ],
+    [
+     "roughnessMap",
+     4
+    ],
+    [
+     "colormap",
+     3
+    ]
+   ],
+   "heapMB": 613.9,
+   "s": 37168,
+   "state": "run",
+   "t": 1281
+  },
+  {
+   "geo": 1762,
+   "tex": 357,
+   "calls": 2695,
+   "objs": 5440,
+   "texUsed": 240,
+   "top": [
+    [
+     "map",
+     128
+    ],
+    [
+     "aoMap",
+     48
+    ],
+    [
+     "normalMap",
+     39
+    ],
+    [
+     "emissiveMap",
+     13
+    ],
+    [
+     "roughnessMap",
+     4
+    ],
+    [
+     "colormap",
+     3
+    ]
+   ],
+   "heapMB": 615.2,
+   "s": 37940,
+   "state": "run",
+   "t": 1302
+  },
+  {
+   "geo": 1488,
+   "tex": 324,
+   "calls": 2657,
+   "objs": 4419,
+   "texUsed": 96,
+   "top": [
+    [
+     "map",
+     77
+    ],
+    [
+     "normalMap",
+     11
+    ],
+    [
+     "emissiveMap",
+     7
+    ]
+   ],
+   "heapMB": 618.1,
+   "s": 38906,
+   "state": "run",
+   "t": 1323
+  },
+  {
+   "geo": 1490,
+   "tex": 327,
+   "calls": 2598,
+   "objs": 4412,
+   "texUsed": 97,
+   "top": [
+    [
+     "map",
+     78
+    ],
+    [
+     "normalMap",
+     11
+    ],
+    [
+     "emissiveMap",
+     7
+    ]
+   ],
+   "heapMB": 611.9,
+   "s": 39945,
+   "state": "run",
+   "t": 1343
+  },
+  {
+   "geo": 1532,
+   "tex": 331,
+   "calls": 2641,
+   "objs": 4404,
+   "texUsed": 100,
+   "top": [
+    [
+     "map",
+     81
+    ],
+    [
+     "normalMap",
+     11
+    ],
+    [
+     "emissiveMap",
+     7
+    ]
+   ],
+   "heapMB": 620.1,
+   "s": 41162,
+   "state": "run",
+   "t": 1365
+  },
+  {
+   "geo": 1612,
+   "tex": 334,
+   "calls": 2886,
+   "objs": 4913,
+   "texUsed": 101,
+   "top": [
+    [
+     "map",
+     82
+    ],
+    [
+     "normalMap",
+     11
+    ],
+    [
+     "emissiveMap",
+     7
+    ]
+   ],
+   "heapMB": 620.4,
+   "s": 42317,
+   "state": "run",
+   "t": 1386
+  },
+  {
+   "geo": 1882,
+   "tex": 370,
+   "calls": 6852,
+   "objs": 5591,
+   "texUsed": 207,
+   "top": [
+    [
+     "map",
+     118
+    ],
+    [
+     "aoMap",
+     38
+    ],
+    [
+     "normalMap",
+     33
+    ],
+    [
+     "emissiveMap",
+     11
+    ],
+    [
+     "colormap",
+     2
+    ],
+    [
+     "roughnessMap",
+     2
+    ]
+   ],
+   "heapMB": 624.6,
+   "s": 43294,
+   "state": "run",
+   "t": 1407
+  },
+  {
+   "geo": 1897,
+   "tex": 370,
+   "calls": 6887,
+   "objs": 5587,
+   "texUsed": 207,
+   "top": [
+    [
+     "map",
+     118
+    ],
+    [
+     "aoMap",
+     38
+    ],
+    [
+     "normalMap",
+     33
+    ],
+    [
+     "emissiveMap",
+     11
+    ],
+    [
+     "colormap",
+     2
+    ],
+    [
+     "roughnessMap",
+     2
+    ]
+   ],
+   "heapMB": 622,
+   "s": 43769,
+   "state": "run",
+   "t": 1428
+  },
+  {
+   "geo": 1899,
+   "tex": 370,
+   "calls": 6919,
+   "objs": 5537,
+   "texUsed": 207,
+   "top": [
+    [
+     "map",
+     118
+    ],
+    [
+     "aoMap",
+     38
+    ],
+    [
+     "normalMap",
+     33
+    ],
+    [
+     "emissiveMap",
+     11
+    ],
+    [
+     "colormap",
+     2
+    ],
+    [
+     "roughnessMap",
+     2
+    ]
+   ],
+   "heapMB": 624.1,
+   "s": 44137,
+   "state": "run",
+   "t": 1449
+  },
+  {
+   "geo": 1914,
+   "tex": 370,
+   "calls": 5995,
+   "objs": 5537,
+   "texUsed": 207,
+   "top": [
+    [
+     "map",
+     118
+    ],
+    [
+     "aoMap",
+     38
+    ],
+    [
+     "normalMap",
+     33
+    ],
+    [
+     "emissiveMap",
+     11
+    ],
+    [
+     "colormap",
+     2
+    ],
+    [
+     "roughnessMap",
+     2
+    ]
+   ],
+   "heapMB": 621.9,
+   "s": 44416,
+   "state": "run",
+   "t": 1471
+  },
+  {
+   "geo": 1925,
+   "tex": 371,
+   "calls": 2665,
+   "objs": 5756,
+   "texUsed": 210,
+   "top": [
+    [
+     "map",
+     121
+    ],
+    [
+     "aoMap",
+     38
+    ],
+    [
+     "normalMap",
+     33
+    ],
+    [
+     "emissiveMap",
+     11
+    ],
+    [
+     "colormap",
+     2
+    ],
+    [
+     "roughnessMap",
+     2
+    ]
+   ],
+   "heapMB": 626.1,
+   "s": 44595,
+   "state": "run",
+   "t": 1492
+  }
+ ]
+}

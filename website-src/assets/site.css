@@ -32,3 +32,8 @@ input,select,textarea{font:inherit;padding:10px;border-radius:8px;border:1px sol
 .instructions{border:1px dashed var(--acc);border-radius:var(--r);padding:12px;margin:10px 0}.instructions th{text-align:left;font-weight:normal;color:var(--muted);padding-right:10px}
 .order-head{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}.order-head h2{margin:0;font-size:1.15rem}
 @media print{.top,footer,.tabs,.btn,form{display:none!important}.instructions{border-color:#000}body{background:#fff;color:#000}}
+/* 9.5 Download Center */
+.dl-item h3 { margin: 0 0 .4rem; }
+.dl-item .kv { display: grid; grid-template-columns: max-content 1fr; gap: .2rem .8rem; margin: .4rem 0; }
+.dl-item .kv dt { opacity: .75; } .dl-item .kv dd { margin: 0; }
+code.sha { word-break: break-all; font-size: .8rem; }

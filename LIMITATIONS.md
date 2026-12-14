@@ -1,4 +1,32 @@
-# Bekende beperkingen – RAILWORLD EUROPE 9.4.1 (oudere secties onderaan)
+# Bekende beperkingen – RAILWORLD EUROPE 9.5 (oudere secties onderaan)
+
+## 9.5 ULTIMATE REALISM & PLATFORM: wat gedaan is en wat niet
+Alles is getest in de ontwikkel-sandbox (Linux-container, Chromium met SwiftShader, Docker) en, voor de desktopbuilds, op de echte Windows- en Ubuntu-runners van GitHub. **Niets** is getest op Wheaterflow zelf, op een echte GPU, op een echte telefoon of op macOS.
+
+| § | Onderdeel | Stand | Toelichting |
+|---|---|---|---|
+| 2 | Speed Engine 5.0 | ✅ | De OSM-`maxspeed`-import draait in GitHub Actions (Overpass is vanuit de ontwikkelomgeving niet bereikbaar). Waar OSM geen snelheid heeft, blijft het een benadering met lage betrouwbaarheid. Er is geen officiële infrastructuurdatabank (RINF) gebruikt. |
+| 3 | Network | ❌ niet gedaan | |
+| 4 | Treinen | 🟡 gedeeltelijk | Eurostar (Velaro e320) en NS VIRM hebben eigen geometrie. **Niet gedaan:** PBR-materialen, nieuwe LOD's en een glTF-importpipeline voor externe modellen. |
+| 5 | Cabine | ❌ niet gedaan | |
+| 6 | Passagiers | ❌ niet gedaan | |
+| 7 | Stations (Luik-Guillemins, lopen zonder teleport) | ❌ niet gedaan | |
+| 8 | Graphics | ❌ niet gedaan | Alleen het textuuronderzoek uit §24. |
+| 9 | Geluid | ❌ niet gedaan | Er zijn geen echte opnames met een licentie die commercieel gebruik toestaat, en er is niets verzonnen. Het geluid blijft gesynthetiseerd. Eigen opnames importeren (WAV/FLAC/MP3/M4A, sinds 9.2) werkt wel. |
+| 10–14 | Steden, OV, Carrière, Bedrijf, RailPhone 3.0 | ❌ niet gedaan | Wat er al was (9.3) werkt nog. |
+| 15 | HUD 5.0 | 🟡 | Routeprofiel 0–20 km, zones met bron en reden. Geen verdere HUD-vernieuwing. |
+| 16 | Mobiel | 🟡 alleen emulatie | Bediening en HUD zijn getest in Playwright-emulatie (iPhone 13, Pixel 7, iPad Pro 11). **Geen** echte toestellen, geen Safari/WebKit, geen fps-cijfers. Op telefoons staat het routeprofiel achter ℹ (te weinig ruimte). |
+| 17–18 | Download Center + desktop | ✅ Windows/Linux | Geen macOS- of mobiele app (alleen online, zoals gevraagd). Updates zijn een melding met download en installatie, geen stille achtergrondupdate. Er zijn nog **geen installers gepubliceerd**: dat doe jij in het Control Center na een build met je echte server-URL. |
+| 19 | Downloadbeveiliging | ✅ server; ⚠️ repository | Server: rechten per bestand, tijdelijke links, Ed25519. **Maar** de publieke repository en 3 publieke releases bevatten de hele game (zie `docs/SECURITY-AUDIT-95.md`). Dat is jouw beslissing; ik heb niets veranderd. Kopiëren is nooit volledig te voorkomen. |
+| 20 | Control Center Downloads | ✅ | Bandbreedtelimiet per download in de API. Geen grafieken van het bandbreedteverbruik over tijd. |
+| 21 | Build Factory | ✅ | **Geen codesignering** (geen certificaat): Windows toont SmartScreen "Onbekende uitgever". De starttests op de runners gebruiken software-rendering (geen GPU). |
+| 22 | Website | 🟡 | De downloadpagina (4 talen) is nieuw; de rest van de website is ongewijzigd. |
+| 23 | Store 3.0 | ✅ | Herinneringen en automatisch annuleren draaien elk uur in de API. Nog geen echte SMTP getest, geen facturen. |
+| 24 | Prestatieprofielen / textuurlek | 🟡 | Textuurlek: ✅ gevonden en opgelost (twee oorzaken, gemeten vóór/na). Er zijn geen nieuwe prestatieprofielen gemaakt; de bestaande uit 9.4 blijven. Geen fps-claims, geen meting van het GPU-geheugen in bytes. |
+| 25 | Capaciteit | ❌ niet gemeten op de echte server | Geen spelerscapaciteit geclaimd. |
+| 26 | Studio | ❌ niet gedaan | |
+| 27 | Live Europe met Wheaterflow/OVFlow | ❌ niet gedaan | Er is geen documentatie van de endpoints, en die verzin ik niet. Stuur de API-documentatie als je dit wilt. |
+| 28 | 28 praktijktests | 🟡 | Zie `TESTS.md` (9.5): de uitgevoerde tests staan er met omgeving (emulatie/SwiftShader of echte runner). Niet alle 28 zijn gedaan. |
 
 ## 9.4.1 STORE: wat werkt en wat ontbreekt
 - **Geen bankkoppeling.** Betalingen worden handmatig bevestigd na controle van het rekeninguittreksel. Er is geen automatische import (CODA/CAMT.053) en geen betaalprovider.

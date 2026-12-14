@@ -518,5 +518,6 @@
  "prof.mobileQuality": "Mobile – Qualité",
  "prof.tablet": "Tablette (iPad/Android)",
  "compat.license": "Non inclus dans votre licence",
- "ctrl.title": "Contrôle des billets"
+ "ctrl.title": "Contrôle des billets",
+ "msg.derailRisk": "Risque de déraillement : beaucoup trop vite dans la courbe – freinage d’urgence"
 }

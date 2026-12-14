@@ -96,6 +96,45 @@ const TABS = {
       return det; })); };
     sel.addEventListener('change', load); m.append(card('Tickets, fouten, feedback en meldingen', sel, res)); await load();
   }],
+  downloads: ['Downloads', async (m) => {
+    // 9.5 Download Center: installers uploaden (hervatbaar), publiceren/intrekken, statistiek, schijfruimte en limieten
+    const d = await api('GET', '/admin/downloads'); const owner = ME?.user?.role === 'owner'; const PL = { 'windows-x64': 'Windows x64 (.exe)', 'linux-appimage': 'Linux AppImage', 'linux-deb': 'Linux DEB', 'zip-full': 'Volledige ZIP' };
+    const gb = (b) => (b / 1e9).toFixed(2) + ' GB';
+    m.append(h('div', { class: 'grid2' },
+      card('Opslag', d.disk ? h('div', {}, h('p', {}, `${d.disk.path}: ${d.disk.freeGB} GB vrij van ${d.disk.totalGB} GB · installers ${d.disk.usedByDownloadsGB} GB`), bar(d.disk.totalGB - d.disk.freeGB, d.disk.totalGB)) : msg('Downloadmap niet gevonden.'),
+        d.writable ? null : msg('De downloadmap is niet beschrijfbaar voor de API. Voer de update uit (zet de rechten van /srv/railworld/downloads).'),
+        h('p', { class: 'small' }, d.active.mode === 'nginx' ? 'Downloads worden door nginx geserveerd (hervatbaar). Harde limieten in nginx: 3 gelijktijdige downloads per IP, 40 in totaal; bandbreedte per download volgens de instelling hieronder.' : `Downloads via de API: nu ${d.active.total} actief.`)),
+      card('Limieten', form([['perDownloadKBs', 'Bandbreedte per download (KiB/s, 0 = onbeperkt)', { type: 'number', min: 0, value: d.settings.perDownloadKBs }], ['maxConcurrent', 'Max. gelijktijdige downloads (API-modus)', { type: 'number', min: 1, value: d.settings.maxConcurrent }],
+        ['perUserConcurrent', 'Max. per account', { type: 'number', min: 1, max: 10, value: d.settings.perUserConcurrent }], ['linkMinutes', 'Geldigheid link (minuten)', { type: 'number', min: 2, max: 60, value: d.settings.linkMinutes }], ['minFreeGB', 'Minimale vrije schijfruimte na upload (GB)', { type: 'number', min: 1, value: d.settings.minFreeGB }]],
+        'Opslaan', async (v) => { for (const k in v) v[k] = Number(v[k]); await api('PUT', '/admin/downloads/settings', v); return 'Opgeslagen.'; }))));
+    // upload
+    const prog = h('div'), out = h('div'); const fileIn = h('input', { type: 'file', accept: '.exe,.AppImage,.deb,.zip' });
+    const f = form([['version', 'Versie (bv. 9.5)', { required: true, pattern: '[0-9.]+(-[A-Za-z0-9.]+)?' }], ['platform', 'Platform', { type: 'select', value: 'windows-x64', options: Object.entries(PL) }], ['channel', 'Kanaal', { type: 'select', value: 'stable', options: [['stable', 'stabiel'], ['beta', 'bèta (alleen bètatesters)']] }],
+      ['sha256', 'SHA-256 uit SHA256SUMS van de build (aanbevolen; de server controleert)', { pattern: '[0-9a-fA-F]{64}' }], ['codeSigned', 'Dit bestand is met een echt codesigning-certificaat ondertekend', { type: 'checkbox' }],
+      ['nl', 'Wijzigingen (NL)', { type: 'textarea' }], ['en', 'Changes (EN)', { type: 'textarea' }], ['fr', 'Modifications (FR)', { type: 'textarea' }], ['de', 'Änderungen (DE)', { type: 'textarea' }]], 'Uploaden als concept', async (v) => {
+      const file = fileIn.files[0]; if (!file) throw new Error('Kies eerst een bestand.');
+      const key = 'rw.upload.' + file.name + ':' + file.size; let id = null, off = 0; try { id = localStorage.getItem(key); } catch { }
+      if (id) { try { const u = await api('GET', '/admin/uploads/' + id); if (u.status === 'open' && u.size === file.size) off = u.offset; else id = null; } catch { id = null; } }
+      if (!id) { const u = await api('POST', '/admin/uploads', { file: file.name, size: file.size }); id = u.id; off = 0; try { localStorage.setItem(key, id); } catch { } }
+      const CH = 16 * 1024 * 1024; let fails = 0; const t0 = Date.now(), off0 = off;
+      while (off < file.size) {
+        try { const r = await fetch('/api/admin/uploads/' + id, { method: 'PUT', credentials: 'same-origin', headers: { 'Upload-Offset': String(off), 'X-CSRF-Token': CSRF, 'Content-Type': 'application/octet-stream' }, body: file.slice(off, off + CH) });
+          const j = await r.json().catch(() => ({})); if (r.status === 409 && j.offset != null) { off = j.offset; continue; } if (!r.ok) throw new Error(j.message || 'fout ' + r.status); off = j.offset; fails = 0; }
+        catch (e) { if (++fails > 8) throw new Error('Upload onderbroken (' + e.message + '). Kies hetzelfde bestand opnieuw om te hervatten.'); await new Promise(r => setTimeout(r, Math.min(30000, 1000 * 2 ** fails))); }
+        const sp = (off - off0) / Math.max(1, (Date.now() - t0) / 1000); prog.replaceChildren(h('p', { class: 'small' }, `${gb(off)} / ${gb(file.size)} · ${(sp / 1e6).toFixed(1)} MB/s`), bar(off, file.size)); }
+      prog.replaceChildren(h('p', { class: 'small' }, 'Controlesom berekenen op de server…'));
+      const r = await api('POST', `/admin/uploads/${id}/complete`, { version: v.version, platform: v.platform, channel: v.channel, sha256: v.sha256 || undefined, codeSigned: v.codeSigned, notes: { nl: v.nl, en: v.en, fr: v.fr, de: v.de } });
+      try { localStorage.removeItem(key); } catch { } prog.replaceChildren(); await show('downloads'); return `Concept ${r.release.version} aangemaakt (SHA-256 ${r.release.sha256}). Publiceer het hieronder.`; });
+    f.prepend(h('label', {}, 'Installatiebestand', fileIn));
+    m.append(card('Nieuwe versie uploaden', h('p', { class: 'small' }, 'Grote bestanden worden in stukken van 16 MB verstuurd; bij een onderbreking kies je hetzelfde bestand opnieuw en gaat de upload verder waar hij stopte. De server berekent zelf grootte en SHA-256 en controleert het bestandstype.'), f, prog, out));
+    if (d.uploads.length) m.append(card('Onvoltooide uploads', table(d.uploads, [['bestand', u => u.file], ['ontvangen', u => `${gb(u.received_bytes)} / ${gb(u.size_bytes)}`], ['laatst', u => dt(u.updated_at)], ['', u => act('Afbreken', () => confirm('Upload afbreken en deel verwijderen?') && api('DELETE', '/admin/uploads/' + u.id))]])));
+    const st = { draft: 'concept', published: 'gepubliceerd', revoked: 'ingetrokken' };
+    m.append(card('Versies', d.releases.length ? table(d.releases, [['versie', x => h('span', {}, x.version, x.channel === 'beta' ? h('small', {}, ' bèta') : '')], ['platform', x => PL[x.platform] || x.platform], ['bestand', x => h('span', {}, x.file, x.present ? '' : h('small', { style: 'color:var(--err)' }, ' ontbreekt!'))],
+      ['grootte', x => gb(x.size)], ['SHA-256', x => h('code', { title: x.sha256 }, x.sha256.slice(0, 12) + '…')], ['ondertekend', x => x.codeSigned ? 'ja' : 'nee'], ['status', x => h('span', { class: 'pill' }, st[x.status] || x.status)], ['downloads', x => `${x.downloadsTotal} (${x.downloads7d} in 7 d)`],
+      ['', x => h('span', {}, x.status !== 'published' ? act('Publiceren', () => confirm(`${x.version} (${PL[x.platform]}) publiceren? Spelers met een downloadlicentie kunnen het dan downloaden.`) && api('POST', `/admin/releases/${x.id}/publish`, {})) : act('Intrekken', async () => { const reason = prompt('Reden van intrekken (bestaande links werken meteen niet meer):'); if (reason) await api('POST', `/admin/releases/${x.id}/revoke`, { reason }); }, 'btn small danger'),
+        ' ', owner && x.status !== 'published' ? act('Verwijderen', async () => { const c = prompt(`Bestand definitief verwijderen? Typ de bestandsnaam ${x.file}:`); if (c) await api('DELETE', `/admin/releases/${x.id}`, { confirm: c }); }, 'btn small danger') : '')]]) : h('p', {}, 'Nog geen versies. Upload hierboven een installatiebestand uit de GitHub Build Factory.')));
+    if (d.perDay.length) { const mx = Math.max(...d.perDay.map(x => x.n)); m.append(card('Downloads per dag (30 dagen)', table(d.perDay, [['dag', x => x.day], ['aantal', x => String(x.n)], ['', x => bar(x.n, mx)]]))); }
+  }],
   store: ['Winkel', async (m) => {
     const owner = ME.user.role === 'owner', admin = owner || ME.user.role === 'admin';
     const d = await api('GET', '/admin/store');
@@ -161,6 +200,12 @@ const TABS = {
         ['companyNo', 'ondernemingsnummer', { value: d.seller.companyNo || '' }], ['vatNo', 'btw-nummer (optioneel)', { value: d.seller.vatNo || '' }], ['vatNote', 'btw-vermelding bij de prijzen (bv. "incl. 21 % btw" of "vrijgesteld – kleine onderneming")', { value: d.seller.vatNote || '' }],
         ['payWithinDays', 'betaaltermijn in dagen', { type: 'number', value: d.seller.payWithinDays || 14 }], ['termsUrl', 'link naar de verkoopvoorwaarden', { value: d.seller.termsUrl || '' }], ['extraInstructions', 'extra betaalinstructies (optioneel)', { type: 'textarea', value: d.seller.extraInstructions || '' }]], 'Opslaan',
         async (v) => { const r = await api('PUT', '/admin/store/seller', v); return r.complete ? 'Opgeslagen.' : 'Opgeslagen (nog onvolledig voor echte verkoop).'; }))));
+    // ---- 9.5 Store 3.0: herinneringen en automatisch annuleren (de termijn zelf staat bij de verkopergegevens)
+    try { const tm = (await api('GET', '/admin/store/terms')).terms;
+      m.append(card('Betaaltermijn: herinneringen en annuleren', h('p', { class: 'small' }, `Openstaande overschrijvingen krijgen een herinnering (HTML + tekst, in de taal van de speler) en worden na de betaaltermijn (${d.seller.payWithinDays || 14} dagen, zie verkopergegevens) + de extra dagen automatisch geannuleerd. Er wordt nooit automatisch iets op "betaald" gezet; een geannuleerde bestelling kun je heropenen. De controle loopt elk uur.`),
+        form([['reminderDays', 'herinneringen na … dagen (komma-gescheiden, max. 3)', { value: tm.reminderDays.join(', ') }], ['autoCancel', 'onbetaalde bestellingen automatisch annuleren', { type: 'checkbox', checked: !!tm.autoCancel }], ['graceDays', 'extra dagen na de betaaltermijn', { type: 'number', value: tm.graceDays }]], 'Opslaan',
+          async (v) => { await api('PUT', '/admin/store/terms', { reminderDays: String(v.reminderDays || '').split(/[ ,;]+/).filter(Boolean).map(Number), autoCancel: !!v.autoCancel, graceDays: Number(v.graceDays) }); return 'Opgeslagen.'; }),
+        h('button', { class: 'ghost', onclick: async (e) => { const r = await api('POST', '/admin/store/sweep', {}); e.target.textContent = `Nu gecontroleerd: ${r.reminded} herinnering(en), ${r.cancelled} geannuleerd`; } }, 'Nu controleren'))); } catch (e) { /* oudere server */ }
     // ---- commerciële checklist
     const groups = [...new Set(d.checklist.map(i => i.group))];
     const fields = d.checklist.flatMap(i => [[`done_${i.id}`, i.label, { type: 'checkbox', checked: !!i.state?.done }], [`note_${i.id}`, 'notitie / bewijs (waar vastgelegd)', { value: i.state?.note || '' }]]);

@@ -257,42 +257,42 @@ function buildSignal(W, sg, base, B, group, dyn) {
     add(new THREE.BoxGeometry(0.1, 1.15, 0.86), colorMat(0xf2f2f2, 0.6), -0.11, H - 0.2, 0); add(new THREE.BoxGeometry(0.11, 1.05, 0.76), mat('black'), -0.12, H - 0.2, 0);
     L('green', 0.3, -0.16); L('red', 0.02, 0); L('yellow', 0.3, 0.16); L('yellow', -0.3, -0.16); L('white', -0.3, 0.16);
     zs3 = add(new THREE.PlaneGeometry(0.34, 0.34), new THREE.MeshBasicMaterial({ color: 0x050505 }), -0.19, H + 0.58, 0); zs3.rotation.y = -Math.PI / 2; add(new THREE.BoxGeometry(0.1, 0.42, 0.42), mat('black'), -0.12, H + 0.58, 0);
-    const id = add(new THREE.PlaneGeometry(0.36, 0.22), new THREE.MeshStandardMaterial({ map: idTex(sg, cc) }), -0.11, H - 1.1, 0); id.rotation.y = -Math.PI / 2;
+    const id = add(new THREE.PlaneGeometry(0.36, 0.22), new THREE.MeshStandardMaterial({ map: idTex(sg, cc, dyn) }), -0.11, H - 1.1, 0); id.rotation.y = -Math.PI / 2;
   } else if (style === 'nl') { // Nederland: verticale lampen rood-geel-groen in zwart scherm, wit-rood nummerbord
     add(new THREE.BoxGeometry(0.12, 1.0, 0.36), mat('black'), -0.12, H - 0.25, 0); add(new THREE.BoxGeometry(0.02, 1.08, 0.5), colorMat(0x111111, 0.7), -0.06, H - 0.25, 0);
     L('red', 0.28); L('yellow', 0.0); L('green', -0.28); if (main) L('white', -0.52);
-    const id = add(new THREE.PlaneGeometry(0.3, 0.2), new THREE.MeshStandardMaterial({ map: idTex(sg, cc) }), -0.11, H - 1.15, 0); id.rotation.y = -Math.PI / 2;
+    const id = add(new THREE.PlaneGeometry(0.3, 0.2), new THREE.MeshStandardMaterial({ map: idTex(sg, cc, dyn) }), -0.11, H - 1.15, 0); id.rotation.y = -Math.PI / 2;
   } else if (style === 'fr') { // Frankrijk: hoge 'cible' (zwart, witte rand), twee rode lampen bovenaan = carré, onderste rode = sémaphore,
     // geel = avertissement, groen = voie libre; wit œilleton; onder het scherm een plaque (damier bij carré, wit met nummer bij sémaphore)
     const hh = main ? 1.55 : 0.95; add(new THREE.BoxGeometry(0.1, hh + 0.1, 0.62), colorMat(0xf2f2f2, 0.6), -0.11, H - 0.25, 0); add(new THREE.BoxGeometry(0.11, hh, 0.52), mat('black'), -0.12, H - 0.25, 0);
     if (main) { L('red', 0.45, -0.12); L('red', 0.45, 0.12); L('yellow', 0.15); L('green', -0.13); L('red', -0.41); const oe = add(new THREE.CircleGeometry(0.035, 10), colorMat(0xdedede, 0.4), -0.185, H - 0.2 - 0.66, 0); oe.rotation.y = -Math.PI / 2; }
     else { L('yellow', 0.18); L('green', -0.12); }
-    const carre = sg.kind === 'exit' || sg.kind === 'entry'; const pl = add(new THREE.PlaneGeometry(0.42, 0.42), new THREE.MeshStandardMaterial({ map: carre && main ? damierTex() : idTex(sg, cc) }), -0.11, H - 0.25 - hh / 2 - 0.35, 0); pl.rotation.y = -Math.PI / 2;
+    const carre = sg.kind === 'exit' || sg.kind === 'entry'; const pl = add(new THREE.PlaneGeometry(0.42, 0.42), new THREE.MeshStandardMaterial({ map: carre && main ? damierTex() : idTex(sg, cc, dyn) }), -0.11, H - 0.25 - hh / 2 - 0.35, 0); pl.rotation.y = -Math.PI / 2;
   } else if (style === 'at') { // Oostenrijk (ÖBB-lichtsein, vereenvoudigd): groen boven rood boven geel; 'Frei mit …' = groen + geel; geen Zs3
     add(new THREE.BoxGeometry(0.12, main ? 1.05 : 0.7, 0.44), mat('black'), -0.12, H - 0.2, 0); add(new THREE.BoxGeometry(0.02, main ? 1.13 : 0.78, 0.56), colorMat(0x111111, 0.7), -0.06, H - 0.2, 0);
     if (main) { L('green', 0.3); L('red', 0.02); L('yellow', -0.28); } else { L('yellow', 0.14, -0.1); L('green', -0.14, 0.1); }
-    const id = add(new THREE.PlaneGeometry(0.3, 0.2), new THREE.MeshStandardMaterial({ map: idTex(sg, cc) }), -0.11, H - 1.05, 0); id.rotation.y = -Math.PI / 2;
+    const id = add(new THREE.PlaneGeometry(0.3, 0.2), new THREE.MeshStandardMaterial({ map: idTex(sg, cc, dyn) }), -0.11, H - 1.05, 0); id.rotation.y = -Math.PI / 2;
   } else if (style === 'dk') { // Denemarken (vereenvoudigd): smal zwart scherm, rood – groen – geel – groen; twee groen = snelheidsbeperking
     add(new THREE.BoxGeometry(0.12, main ? 1.3 : 0.8, 0.36), mat('black'), -0.12, H - 0.2, 0); add(new THREE.BoxGeometry(0.02, 0.06, 0.6), colorMat(0xf2f2f2, 0.6), -0.1, H - 0.2 + (main ? 0.7 : 0.45), 0);
     if (main) { L('red', 0.42); L('green', 0.14); L('yellow', -0.14); L('green', -0.42); } else { L('yellow', 0.14); L('green', -0.14); }
-    const id = add(new THREE.PlaneGeometry(0.3, 0.2), new THREE.MeshStandardMaterial({ map: idTex(sg, cc) }), -0.11, H - 1.2, 0); id.rotation.y = -Math.PI / 2;
+    const id = add(new THREE.PlaneGeometry(0.3, 0.2), new THREE.MeshStandardMaterial({ map: idTex(sg, cc, dyn) }), -0.11, H - 1.2, 0); id.rotation.y = -Math.PI / 2;
   } else if (style === 'gb') { // 9.2 Groot-Brittannië: 4-standen kleurlichtsein (van boven: geel, groen, geel, rood) met hoge zwarte achterplaat
     add(new THREE.BoxGeometry(0.12, 1.3, 0.42), mat('black'), -0.12, H - 0.25, 0); add(new THREE.BoxGeometry(0.02, 1.42, 0.62), colorMat(0x111111, 0.7), -0.06, H - 0.25, 0);
     if (main) { L('yellow', 0.39); L('green', 0.13); L('yellow', -0.13); L('red', -0.39); } else { L('yellow', 0.13); L('green', -0.13); }
-    const id = add(new THREE.PlaneGeometry(0.3, 0.2), new THREE.MeshStandardMaterial({ map: idTex(sg, cc) }), -0.11, H - 1.2, 0); id.rotation.y = -Math.PI / 2;
+    const id = add(new THREE.PlaneGeometry(0.3, 0.2), new THREE.MeshStandardMaterial({ map: idTex(sg, cc, dyn) }), -0.11, H - 1.2, 0); id.rotation.y = -Math.PI / 2;
   } else if (style === 'osjd') { // 9.2 Polen/Tsjechië/Hongarije (vereenvoudigd): verticaal groen – geel – rood – geel – wit op zwart scherm
     add(new THREE.BoxGeometry(0.12, 1.45, 0.4), mat('black'), -0.12, H - 0.3, 0); add(new THREE.BoxGeometry(0.02, 1.55, 0.56), colorMat(0xf2f2f2, 0.6), -0.06, H - 0.3, 0);
     if (main) { L('green', 0.52); L('yellow', 0.26); L('red', 0.0); L('yellow', -0.26); L('white', -0.52); } else { L('green', 0.13); L('yellow', -0.13); }
-    const id = add(new THREE.PlaneGeometry(0.3, 0.2), new THREE.MeshStandardMaterial({ map: idTex(sg, cc) }), -0.11, H - 1.35, 0); id.rotation.y = -Math.PI / 2;
+    const id = add(new THREE.PlaneGeometry(0.3, 0.2), new THREE.MeshStandardMaterial({ map: idTex(sg, cc, dyn) }), -0.11, H - 1.35, 0); id.rotation.y = -Math.PI / 2;
   } else if (style === 'it' || style === 'se') { // 9.2 Italië/Spanje/Zweden (vereenvoudigd): verticale lampen op rechthoekig zwart scherm met witte rand
     add(new THREE.BoxGeometry(0.1, 1.15, 0.6), colorMat(0xf2f2f2, 0.6), -0.11, H - 0.2, 0); add(new THREE.BoxGeometry(0.11, 1.05, 0.5), mat('black'), -0.12, H - 0.2, 0);
     if (style === 'se') { if (main) { L('green', 0.33); L('red', 0.1); L('green', -0.13); L('white', -0.36); } else { L('green', 0.13); L('white', -0.13); } }
     else if (main) { L('green', 0.3); L('yellow', 0.02); L('red', -0.28); } else { L('green', 0.13); L('yellow', -0.13); }
-    const id = add(new THREE.PlaneGeometry(0.3, 0.2), new THREE.MeshStandardMaterial({ map: idTex(sg, cc) }), -0.11, H - 1.1, 0); id.rotation.y = -Math.PI / 2;
+    const id = add(new THREE.PlaneGeometry(0.3, 0.2), new THREE.MeshStandardMaterial({ map: idTex(sg, cc, dyn) }), -0.11, H - 1.1, 0); id.rotation.y = -Math.PI / 2;
   } else { // Zwitserland (Signal L): zwart scherm met witte omranding; tweede groen = Fahrbegriff (snelheid)
     add(new THREE.BoxGeometry(0.1, 1.3, 0.66), colorMat(0xf2f2f2, 0.6), -0.11, H - 0.2, 0); add(new THREE.BoxGeometry(0.11, 1.2, 0.56), mat('black'), -0.12, H - 0.2, 0);
     L('green', 0.4); L('red', 0.12); L('yellow', -0.16); L('green', -0.44);
-    const id = add(new THREE.PlaneGeometry(0.3, 0.2), new THREE.MeshStandardMaterial({ map: idTex(sg, cc) }), -0.11, H - 1.15, 0); id.rotation.y = -Math.PI / 2;
+    const id = add(new THREE.PlaneGeometry(0.3, 0.2), new THREE.MeshStandardMaterial({ map: idTex(sg, cc, dyn) }), -0.11, H - 1.15, 0); id.rotation.y = -Math.PI / 2;
   }
   // (2e groene lamp bij CH = snelheidsbeeld; bij BE: witte lamp = 'Zs1'-equivalent)
   const cs = style; if (style === 'fr') g.userData.carre = sg.kind === 'exit' || sg.kind === 'entry';
@@ -301,7 +301,9 @@ function buildSignal(W, sg, base, B, group, dyn) {
 }
 let _ms, _ne2; const _id = {};
 let _dam; function damierTex() { if (!_dam) _dam = canvasTexture(64, 64, (g) => { for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) { g.fillStyle = (i + j) % 2 ? '#111' : '#f4f4f4'; g.fillRect(i * 16, j * 16, 16, 16); } }); return _dam; }
-function idTex(sg, cc) { const k = cc + (sg.name || sg.id || ''); if (!_id[k]) { const lbl = String(sg.name || sg.id || '').replace(/[^A-Za-z0-9]/g, '').slice(-4).toUpperCase() || 'A'; _id[k] = canvasTexture(128, 80, (g) => { g.fillStyle = cc === 'NL' ? '#fff' : '#fff'; g.fillRect(0, 0, 128, 80); if (cc === 'NL') { g.fillStyle = '#c8102e'; g.fillRect(0, 0, 128, 10); g.fillRect(0, 70, 128, 10); } g.strokeStyle = '#111'; g.lineWidth = 5; g.strokeRect(2, 2, 124, 76); g.fillStyle = '#111'; g.font = 'bold 44px Arial'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(lbl, 64, 42); }); } return _id[k]; }
+// 9.5 §24: nummerbordtexturen per sein worden geteld per chunk en vrijgegeven als de laatste chunk die ze gebruikt verdwijnt
+// (voorheen bleef elke textuur voor altijd in de cache: één 128×80-textuur per sein langs de hele route)
+function idTex(sg, cc, dyn) { const k = cc + (sg.name || sg.id || ''); if (!_id[k]) { const lbl = String(sg.name || sg.id || '').replace(/[^A-Za-z0-9]/g, '').slice(-4).toUpperCase() || 'A'; _id[k] = { n: 0, t: canvasTexture(128, 80, (g) => { g.fillStyle = cc === 'NL' ? '#fff' : '#fff'; g.fillRect(0, 0, 128, 80); if (cc === 'NL') { g.fillStyle = '#c8102e'; g.fillRect(0, 0, 128, 10); g.fillRect(0, 70, 128, 10); } g.strokeStyle = '#111'; g.lineWidth = 5; g.strokeRect(2, 2, 124, 76); g.fillStyle = '#111'; g.font = 'bold 44px Arial'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(lbl, 64, 42); }) }; } const e = _id[k]; e.n++; if (dyn?.disposables) dyn.disposables.push({ dispose() { if (--e.n <= 0) { e.t.dispose(); if (_id[k] === e) delete _id[k]; } } }); return e.t; }
 function msTex() { if (!_ms) _ms = canvasTexture(32, 128, (g) => { g.fillStyle = '#fff'; g.fillRect(0, 0, 32, 128); g.fillStyle = '#c8102e'; g.fillRect(0, 43, 32, 42); }); return _ms; }
 function ne2Tex() { if (!_ne2) _ne2 = canvasTexture(96, 128, (g) => { g.fillStyle = '#fff'; g.fillRect(0, 0, 96, 128); g.fillStyle = '#111'; for (const y of [10, 66]) { g.beginPath(); g.moveTo(48, y); g.lineTo(88, y + 50); g.lineTo(8, y + 50); g.closePath(); g.fill(); } }); return _ne2; }
 // seinbeeld weergeven (aangeroepen elke frame voor zichtbare seinen)

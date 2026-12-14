@@ -1,4 +1,43 @@
-# PERFORMANCE — RailWorld Europe 9.4 — Online Platform (oudere secties onderaan)
+# PERFORMANCE — RailWorld Europe 9.5 (oudere secties onderaan)
+
+## 9.5
+**Geen fps-claims.** Alle metingen hieronder komen uit de sandbox met SwiftShader (software-rendering, geen GPU). Ze zeggen iets over het **verloop** van het geheugen, niet over de snelheid op echte hardware.
+
+### §24 Textuurlek: onderzocht, gevonden en opgelost
+**Meetmethode:**
+- `tests/e2e/mem95.cjs`: een rit Oostende → Brussel (×16), 25 min, 42,7 km.
+- Resultaat vóór de fix: het aantal texturen in de renderer steeg van 168 naar 371, terwijl de scène er aan het eind maar 210 gebruikte.
+- `tests/e2e/texleak95.cjs` volgt elke geüploade textuur tot ze wordt vrijgegeven en classificeert de texturen die niet meer in de scène zitten maar nooit vrijgegeven zijn.
+
+**Gevonden oorzaken:**
+1. **Bone-texturen van geanimeerde figuren** (`DataTexture` 12×12, één per skelet: reizigers op perrons en vossen op weides).
+   - `AssetManager.release()` stopte alleen de animatie; het gekloonde skelet werd nooit vrijgegeven.
+   - Fix: `skeleton.dispose()` en `mixer.uncacheRoot()` bij het vrijgeven.
+2. **Nummerbordtexturen van seinen** (`CanvasTexture` 128×80, één per sein).
+   - Ze bleven voor altijd in een cache, dus de cache groeide met elk sein langs de route.
+   - Fix: de texturen worden nu per chunk geteld en vrijgegeven als de laatste chunk die ze gebruikt verdwijnt.
+
+**Gemeten** (`docs/tests-9.5/texleak95-voor.json` en `texleak95-na.json`, dezelfde rit, 12 min):
+
+| punt van de rit | texturen in de renderer, vóór → na | verweesde texturen, vóór → na |
+|---|---|---|
+| 13,7–14,0 km | 201 → 179 | 30 → 15 |
+| 20,6–20,9 km | 209 → 177 | 34 → 8 |
+| 23,9 km (Brussel) | 311 → 277 | 47 → 19 |
+| einde rit, 26,6–26,8 km | 315 → 270 | 60 → 21 |
+
+- Op de lijn (0–20 km) blijft het aantal texturen nu vlak (166 → 177). Vóór de fix steeg het van 170 naar 209.
+- De stijging bij Brussel komt van de stad en het station zelf: die texturen worden gebruikt.
+- Wat in Brussel nog als "verweesd" telt (± 20), groeit niet verder tijdens het stilstaan. Het zijn vooral texturen van station en stad die buiten beeld klaar blijven staan.
+- **Grootte van het lek:** een bone-textuur is ± 2,3 kB en een nummerbord ± 40–55 kB op de GPU. Het lek was dus klein per stuk, maar groeide zonder grens met de rijafstand.
+- **Niet gemeten:** GPU-geheugen in bytes (SwiftShader rapporteert dat niet), lange ritten van meer dan 45 km, en WebGPU.
+
+### §16 Mobiel
+- `tests/e2e/mobile95.cjs` meet frametijden, maar alleen in **emulatie met SwiftShader** (iPhone 13: mediaan 183 ms; Pixel 7: 183 ms; iPad Pro 11: 1183 ms, door de hoge resolutie in software).
+- Dat zijn **geen telefoonprestaties** en ze worden niet als zodanig gebruikt. Echte metingen vragen een echt toestel; gebruik daarvoor de ingebouwde prestatietest.
+
+### §25 Capaciteit
+Er zijn geen nieuwe belastingstests op de echte server gedaan. Er wordt geen spelerscapaciteit geclaimd (zie 9.4 voor de lokale meting).
 
 ## 9.4
 - **Platform-belastingstest** (alleen lokaal in de sandbox, niet op de echte server): zie `docs/tests-9.4/loadtest.md`.

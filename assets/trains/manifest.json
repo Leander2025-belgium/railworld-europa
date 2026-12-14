@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-10T20:45:50.023Z",
+ "generated": "2026-12-14T17:25:02.421Z",
  "license": "CC0-1.0",
  "note": "Eigen modellen, gegenereerd door tools/trainmodels (geen externe 3D-bronnen).",
  "models": [
@@ -1148,48 +1148,6 @@
     5756
    ],
    "lengthM": 27.3,
-   "alsoFor": []
-  },
-  {
-   "key": "eurostar:ice3e",
-   "file": "eurostar/ice3e.glb",
-   "lite": true,
-   "bytes": 1211688,
-   "sha256": "308a76951a1ac68999b52b3a93ca717fea0678cb258de32c6aa843e153404b7a",
-   "triangles": [
-    33056,
-    6372,
-    3828
-   ],
-   "lengthM": 25.7,
-   "alsoFor": []
-  },
-  {
-   "key": "eurostar:ice3m",
-   "file": "eurostar/ice3m.glb",
-   "lite": true,
-   "bytes": 1013396,
-   "sha256": "0a0278d3637217f5db19c9b2d388eac59e984ff0bc74d225234c1e2b1c1a65c4",
-   "triangles": [
-    24704,
-    4976,
-    3272
-   ],
-   "lengthM": 24.8,
-   "alsoFor": []
-  },
-  {
-   "key": "eurostar:ice3b",
-   "file": "eurostar/ice3b.glb",
-   "lite": true,
-   "bytes": 1013396,
-   "sha256": "908df20a9a632a59b07b59d3471309a4db4eeb7c3c28fc4b4238c16948370971",
-   "triangles": [
-    24704,
-    4976,
-    3272
-   ],
-   "lengthM": 24.8,
    "alsoFor": []
   },
   {
@@ -4679,34 +4637,6 @@
    "alsoFor": []
   },
   {
-   "key": "ns_virm:kisse",
-   "file": "ns_virm/kisse.glb",
-   "lite": true,
-   "bytes": 1428700,
-   "sha256": "8ff1b1d7b82cb850e4c30ff1829afb6acbb26637c41769ab44d6b9365206e160",
-   "triangles": [
-    35876,
-    8992,
-    6016
-   ],
-   "lengthM": 26.5,
-   "alsoFor": []
-  },
-  {
-   "key": "ns_virm:kissm",
-   "file": "ns_virm/kissm.glb",
-   "lite": true,
-   "bytes": 1075132,
-   "sha256": "89fc209b07d083009c21051181908e353c0725b753d808ad6cdaf9be6b9fd70a",
-   "triangles": [
-    27336,
-    5768,
-    3968
-   ],
-   "lengthM": 25.8,
-   "alsoFor": []
-  },
-  {
    "key": "nmbs_am96:core",
    "file": "nmbs_am96/core.glb",
    "lite": true,
@@ -4998,6 +4928,76 @@
     3040
    ],
    "lengthM": 26.4,
+   "alsoFor": []
+  },
+  {
+   "key": "eurostar:e320e",
+   "file": "eurostar/e320e.glb",
+   "lite": true,
+   "bytes": 1076640,
+   "sha256": "86c357938a838b9c617079136b0c8f06a9eab6ede165d24061ad582624f0f54e",
+   "triangles": [
+    28620,
+    4968,
+    3048
+   ],
+   "lengthM": 25.535,
+   "alsoFor": []
+  },
+  {
+   "key": "eurostar:e320m",
+   "file": "eurostar/e320m.glb",
+   "lite": true,
+   "bytes": 839788,
+   "sha256": "b8880972c85e6da8cbcfc19e188fa03d4dd63333db1211568a69bc755343fb2e",
+   "triangles": [
+    18368,
+    2600,
+    1760
+   ],
+   "lengthM": 24.175,
+   "alsoFor": []
+  },
+  {
+   "key": "eurostar:e320b",
+   "file": "eurostar/e320b.glb",
+   "lite": true,
+   "bytes": 839788,
+   "sha256": "fb571e7d7ecda2db66c0df5152c2f7ef4e29707a6bd2f2681ccfa7eaa94d3c2f",
+   "triangles": [
+    18368,
+    2600,
+    1760
+   ],
+   "lengthM": 24.175,
+   "alsoFor": []
+  },
+  {
+   "key": "ns_virm:virme",
+   "file": "ns_virm/virme.glb",
+   "lite": true,
+   "bytes": 1431912,
+   "sha256": "cf5e5f6986ca39efee81d61dcc94777deb52a32fff7431ef85e32d283f63e47b",
+   "triangles": [
+    35004,
+    8472,
+    5784
+   ],
+   "lengthM": 27.28,
+   "alsoFor": []
+  },
+  {
+   "key": "ns_virm:virmm",
+   "file": "ns_virm/virmm.glb",
+   "lite": true,
+   "bytes": 1102792,
+   "sha256": "8967b3522c4cd10f23f025d3437aa19f112be377d0a30fcfd37ece353fff9cc8",
+   "triangles": [
+    28616,
+    5832,
+    4128
+   ],
+   "lengthM": 26.9,
    "alsoFor": []
   }
  ]

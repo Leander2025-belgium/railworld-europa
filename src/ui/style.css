@@ -140,6 +140,7 @@ table.bench th:first-child, table.bench td:first-child { text-align: left; }
 #dhud .dh-lim{display:inline-grid;place-items:center;min-width:2.6em;height:2.6em;border-radius:50%;background:#fff;color:#111;border:4px solid #d0101a;font:800 calc(13px * var(--dhs)) system-ui;font-style:normal}
 #dhud .dh-target{margin:4px 0 2px}#dhud .dh-target span{opacity:.75}#dhud .dh-target small{opacity:.7}
 #dhud .dh-target i{display:block;height:5px;background:#2b3440;border-radius:3px;margin-top:3px;overflow:hidden}#dhud .dh-target em{display:block;height:100%;background:#ffb000}
+#dhud .dh-speeds{font-size:.78rem;opacity:.9;margin:2px 0 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#dhud .dh-speeds small{opacity:.65}
 #dhud .dh-bars>div{display:grid;grid-template-columns:4.6em 1fr 3em;align-items:center;gap:6px;margin:3px 0}
 #dhud .dh-bars i{display:block;height:7px;background:#2b3440;border-radius:4px;overflow:hidden}#dhud .dh-bars em{display:block;height:100%;width:0;background:#20c060}#dhud .dh-bars em.dh-br{background:#e04040}
 #dhud .dh-bars b{text-align:right}
@@ -292,4 +293,9 @@ body.mobileUI #btnTransfer.xfer { top: auto; bottom: max(10px, env(safe-area-ins
   body.mobileUI #toasts { left: calc(var(--sl, 10px) + 268px); right: calc(var(--sr, 10px) + 140px); width: auto; }
 }
 body.mobileUI { --sl: max(10px, env(safe-area-inset-left)); --sr: max(10px, env(safe-area-inset-right)); --sb: max(10px, env(safe-area-inset-bottom)); --st: max(8px, env(safe-area-inset-top)); }
+/* 9.5: bij lage hoogte staan de knoppen rechts in 3 kolommen (3×56 px + 2×8 px = 184 px): het infopaneel (routeprofiel 20 km) en de meldingen moeten daar links van blijven */
+@media (orientation: landscape) and (max-height: 430px) {
+  body.mobileUI.mInfo #dhud .dh-right, body.mobileUI #whyBox, body.mobileUI #toasts { right: calc(var(--sr, 10px) + 196px); }
+  body.mobileUI.mInfo #dhud .dh-right :is(.dh-x, .dh-stops, .dh-legend) { display: none; } /* te weinig hoogte: halte, vooruitblik en routeprofiel gaan voor */
+}
 body.mobileUI #hudWalk { top: var(--st, 8px); bottom: auto; left: var(--sl, 10px); max-width: 45vw; font-size: 12px; } /* 9.4: niet onder de joystick */

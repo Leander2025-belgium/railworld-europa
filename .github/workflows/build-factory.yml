@@ -1,0 +1,208 @@
+# RailWorld Build Factory (9.5): Windows-installer (NSIS, x64), Linux AppImage + DEB, ontwikkelings-ZIP, controlesommen,
+# manifest en echte starttests (installeren → starten → controleren → verwijderen).
+#
+# Start: Actions → "Build Factory" → Run workflow. De bestanden komen als workflow-artefact (7 dagen); ze worden NIET als
+# publieke GitHub-release gepubliceerd: betaalde installatiebestanden horen in het Download Center van je eigen server
+# (Control Center → Downloads → uploaden; de server controleert de licentie bij elke download).
+# Let op: zolang deze repository publiek is, kan iedere GitHub-gebruiker de artefacten van een run downloaden. Zie docs/SECURITY-AUDIT-95.md.
+#
+# Codesigning: zonder de geheimen WIN_CSC_LINK / WIN_CSC_KEY_PASSWORD wordt de Windows-installer NIET ondertekend.
+# Dat staat dan uitdrukkelijk in de samenvatting en in manifest.json ("codeSigned": false). Er wordt niets nagebootst.
+name: "Build Factory"
+on:
+  workflow_dispatch:
+    inputs:
+      server:
+        description: Publieke URL van je RailWorld-server (voor inloggen, licenties, inhoud en updates)
+        required: true
+        default: ''
+      zip:
+        description: Ook de ontwikkelings-ZIP (volledige broncode + data) bouwen
+        type: boolean
+        default: false
+  # Zolang deze workflow nog niet op de standaardbranch staat, kan hij alleen zo gestart worden: dit bestand wijzigen en pushen.
+  # Server-URL dan uit de repositoryvariabele RW_SERVER; zonder die variabele is het een TESTBUILD (https://example.invalid), niet om te verspreiden.
+  push:
+    paths: [platform/desktop/build-request.txt]
+permissions:
+  contents: read
+concurrency: build-factory-${{ github.ref }}
+env:
+  RW_VERSION_FILE: platform/desktop/package.json
+  RW_SERVER_URL: ${{ inputs.server || vars.RW_SERVER || 'https://example.invalid' }}
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - name: Unittests (game + desktop)
+        run: npm test
+
+  windows:
+    needs: tests
+    runs-on: windows-latest
+    timeout-minutes: 90
+    defaults: { run: { shell: bash } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - name: Basisgame klaarzetten en configureren
+        working-directory: platform/desktop
+        run: |
+          node ../../tools/desktop/stage-game.mjs game-core
+          node -e "require('fs').writeFileSync('app-config.json', JSON.stringify({ server: process.env.RW_SERVER_URL }))"
+          npm ci --no-audit --no-fund || npm install --no-audit --no-fund
+      - name: Installer bouwen (NSIS)
+        working-directory: platform/desktop
+        env:
+          CSC_LINK: ${{ secrets.WIN_CSC_LINK }}
+          CSC_KEY_PASSWORD: ${{ secrets.WIN_CSC_KEY_PASSWORD }}
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+        run: npx electron-builder --win nsis --x64 --publish never
+      - name: Starttest – stil installeren, starten, controleren, verwijderen
+        shell: pwsh
+        working-directory: platform/desktop
+        run: |
+          $exe = Get-ChildItem dist\*.exe | Select-Object -First 1
+          $dir = "$env:RUNNER_TEMP\rw-install"
+          $p = Start-Process -FilePath $exe.FullName -ArgumentList "/S","/D=$dir" -Wait -PassThru
+          if ($p.ExitCode -ne 0) { throw "installer exitcode $($p.ExitCode)" }
+          if (!(Test-Path "$dir\railworld-europe.exe")) { throw "geïnstalleerde exe ontbreekt" }
+          $lnk = Join-Path ([Environment]::GetFolderPath('Programs')) 'RailWorld Europe.lnk'
+          $desk = Join-Path ([Environment]::GetFolderPath('Desktop')) 'RailWorld Europe.lnk'
+          "startmenu: $(Test-Path $lnk)  bureaublad: $(Test-Path $desk)" | Tee-Object -FilePath "$env:RUNNER_TEMP\shortcuts.txt"
+          if (!(Test-Path $lnk)) { throw "snelkoppeling in het startmenu ontbreekt" }
+          $env:RW_USER_DATA = "$env:RUNNER_TEMP\rw-ud"
+          $s = Start-Process -FilePath "$dir\railworld-europe.exe" -ArgumentList "--smoke-test","--smoke-out=$env:RUNNER_TEMP\smoke-windows.json" -Wait -PassThru
+          Get-Content "$env:RUNNER_TEMP\smoke-windows.json"
+          if ($s.ExitCode -ne 0) { throw "starttest mislukt ($($s.ExitCode))" }
+          $env:RW_SERVER = ""
+          $s2 = Start-Process -FilePath "$dir\railworld-europe.exe" -ArgumentList "--smoke-test","--standalone","--smoke-out=$env:RUNNER_TEMP\smoke-windows-standalone.json" -Wait -PassThru
+          Get-Content "$env:RUNNER_TEMP\smoke-windows-standalone.json"
+          if ($s2.ExitCode -ne 0) { throw "starttest zonder server mislukt ($($s2.ExitCode))" }
+          Get-ChildItem $dir | Select-Object -ExpandProperty Name | Out-String | Write-Host
+          $un = Get-ChildItem "$dir\Uninstall*.exe" | Select-Object -First 1
+          if (!$un) { throw "geen uninstaller gevonden in $dir" }
+          Start-Process -FilePath $un.FullName -ArgumentList "/S" -Wait | Out-Null
+          # de NSIS-uninstaller kopieert zichzelf naar %TEMP% en werkt daar verder: wachten tot de bestanden weg zijn
+          for ($i = 0; $i -lt 60 -and (Test-Path "$dir\railworld-europe.exe"); $i++) { Start-Sleep -Seconds 2 }
+          if (Test-Path "$dir\railworld-europe.exe") { throw "verwijderen mislukt" }
+          if (Test-Path $lnk) { throw "snelkoppeling in het startmenu na verwijderen nog aanwezig" }
+          "verwijderd: ok" | Tee-Object -Append -FilePath "$env:RUNNER_TEMP\shortcuts.txt"
+          $sig = Get-AuthenticodeSignature $exe.FullName
+          "authenticode: $($sig.Status)" | Tee-Object -FilePath "$env:RUNNER_TEMP\signature.txt"
+      - name: Artefact
+        uses: actions/upload-artifact@v4
+        with:
+          name: windows
+          retention-days: 7
+          path: |
+            platform/desktop/dist/*.exe
+            ${{ runner.temp }}/smoke-windows*.json
+            ${{ runner.temp }}/smoke-windows*.png
+            ${{ runner.temp }}/shortcuts.txt
+            ${{ runner.temp }}/signature.txt
+
+  linux:
+    needs: tests
+    runs-on: ubuntu-22.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - name: Hulpmiddelen
+        run: sudo apt-get update && sudo apt-get install -y xvfb libfuse2 rpm
+      - name: Basisgame klaarzetten en configureren
+        working-directory: platform/desktop
+        run: |
+          node ../../tools/desktop/stage-game.mjs game-core
+          node -e "require('fs').writeFileSync('app-config.json', JSON.stringify({ server: process.env.RW_SERVER_URL }))"
+          npm ci --no-audit --no-fund || npm install --no-audit --no-fund
+      - name: AppImage en DEB bouwen
+        working-directory: platform/desktop
+        run: npx electron-builder --linux AppImage deb --x64 --publish never
+      - name: Starttest AppImage
+        working-directory: platform/desktop
+        run: |
+          A=$(ls dist/*.AppImage | head -1); chmod +x "$A"
+          RW_USER_DATA=$RUNNER_TEMP/ud1 xvfb-run -a "$A" --no-sandbox --smoke-test --smoke-out=$RUNNER_TEMP/smoke-appimage.json
+          RW_SERVER= RW_USER_DATA=$RUNNER_TEMP/ud2 xvfb-run -a "$A" --no-sandbox --smoke-test --standalone --smoke-out=$RUNNER_TEMP/smoke-appimage-standalone.json
+          cat $RUNNER_TEMP/smoke-appimage*.json
+      - name: Starttest DEB – installeren, starten, verwijderen
+        working-directory: platform/desktop
+        run: |
+          D=$(ls dist/*.deb | head -1); sudo apt-get install -y "./$D"
+          BIN=$(dpkg -L railworld-europe | grep -E '^/opt/.*/railworld-europe$' | head -1); echo "binary: $BIN"
+          test -f /usr/share/applications/railworld-europe.desktop
+          RW_USER_DATA=$RUNNER_TEMP/ud3 xvfb-run -a "$BIN" --no-sandbox --smoke-test --smoke-out=$RUNNER_TEMP/smoke-deb.json
+          cat $RUNNER_TEMP/smoke-deb.json
+          sudo apt-get purge -y railworld-europe && ! dpkg -s railworld-europe 2>/dev/null && test ! -e "/opt/RailWorld Europe" && test ! -e /usr/share/applications/railworld-europe.desktop
+      - name: Artefact
+        uses: actions/upload-artifact@v4
+        with:
+          name: linux
+          retention-days: 7
+          path: |
+            platform/desktop/dist/*.AppImage
+            platform/desktop/dist/*.deb
+            platform/desktop/stage-report.json
+            ${{ runner.temp }}/smoke-*.json
+            ${{ runner.temp }}/smoke-*.png
+
+  dev-zip:
+    if: ${{ inputs.zip }}
+    needs: tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Ontwikkelings-ZIP (één bestand, niet gesplitst)
+        run: |
+          V=$(node -p "require('./$RW_VERSION_FILE').version")
+          git archive --format=zip -o "$RUNNER_TEMP/RailWorld-Europe-$V-dev.zip" HEAD
+          ls -l "$RUNNER_TEMP"/*.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dev-zip
+          retention-days: 7
+          path: ${{ runner.temp }}/*.zip
+
+  manifest:
+    needs: [windows, linux]
+    if: ${{ always() && needs.windows.result == 'success' && needs.linux.result == 'success' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { path: out }
+      - name: SHA256SUMS + manifest.json + samenvatting
+        run: |
+          cd out; find . -type f \( -name '*.exe' -o -name '*.AppImage' -o -name '*.deb' -o -name '*.zip' \) -exec mv {} . \;
+          sha256sum *.exe *.AppImage *.deb $(ls *.zip 2>/dev/null) > SHA256SUMS
+          export SIG=$(cat windows/signature.txt 2>/dev/null || echo "authenticode: onbekend")
+          node - <<'EOF' > manifest.json
+          const fs = require('fs'); const sums = fs.readFileSync('SHA256SUMS', 'utf8').trim().split('\n').map(l => l.split(/\s+\*?/));
+          const sig = (process.env.SIG || ''); const signed = /Valid/.test(sig);
+          const smoke = {}; for (const d of ['windows', 'linux']) for (const f of fs.readdirSync(d).filter(f => f.endsWith('.json'))) smoke[f] = JSON.parse(fs.readFileSync(`${d}/${f}`, 'utf8'));
+          console.log(JSON.stringify({ version: require('../platform/desktop/package.json').version, commit: process.env.GITHUB_SHA, builtAt: new Date().toISOString(),
+            files: sums.map(([sha, f]) => ({ file: f, sha256: sha, size: fs.statSync(f).size, codeSigned: f.endsWith('.exe') ? signed : false })), smokeTests: smoke }, null, 1));
+          EOF
+          {
+            echo "## RailWorld Build Factory"; echo; if [ "$RW_SERVER_URL" = "https://example.invalid" ]; then echo "> ⚠ **TESTBUILD** zonder echte server-URL (example.invalid): alleen voor de starttests, niet verspreiden."; echo; fi; echo '| bestand | grootte | SHA-256 |'; echo '|---|---:|---|'
+            for f in *.exe *.AppImage *.deb $(ls *.zip 2>/dev/null); do echo "| $f | $(numfmt --to=iec --suffix=B $(stat -c %s "$f")) | \`$(sha256sum "$f" | cut -c1-16)…\` |"; done
+            echo; echo "**Windows-codesigning:** $SIG"
+            if ! echo "$SIG" | grep -q Valid; then echo; echo "> ⚠ De Windows-installer is **niet digitaal ondertekend**. SmartScreen kan waarschuwen. Voeg een codesigning-certificaat toe (geheimen WIN_CSC_LINK en WIN_CSC_KEY_PASSWORD) om dit op te lossen."; fi
+            echo; echo "**Starttests:**"; for j in windows/*.json linux/*.json; do echo "- $(basename $j): $(node -p "const r=require('./$j'); (r.ok?'✅ geslaagd':'❌ mislukt')+' – '+r.steps.map(s=>(s.ok?'✓ ':'✗ ')+s.name).join(', ')")"; done
+          } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: checksums-and-manifest
+          retention-days: 7
+          path: |
+            out/SHA256SUMS
+            out/manifest.json

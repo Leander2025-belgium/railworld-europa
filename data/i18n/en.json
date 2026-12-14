@@ -563,5 +563,6 @@
  "prof.mobileQuality": "Mobile – Quality",
  "prof.tablet": "Tablet (iPad/Android)",
  "compat.license": "Not included in your licence",
- "ctrl.title": "Ticket inspection"
+ "ctrl.title": "Ticket inspection",
+ "msg.derailRisk": "Derailment risk: far too fast in the curve – emergency brake"
 }

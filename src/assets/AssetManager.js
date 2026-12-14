@@ -63,7 +63,12 @@ export class AssetManager {
     const inst = { object: obj, mixer, clips: clips.map(c => c.name), action: null, play(n, speed = 1) { const c = pick(n); if (!c) return; if (this.action) this.action.stop(); this.action = mixer.clipAction(c); this.action.timeScale = speed; this.action.play(); } };
     if (clips.length) inst.play(clip); this.mixers.add(inst); this.stats.animated++; obj.userData.assetInst = inst; return inst;
   }
-  release(inst) { this.mixers.delete(inst); inst.mixer.stopAllAction(); }
+  // 9.5 §24: ook het skelet vrijgeven. SkeletonUtils.clone maakt per instantie een nieuw Skeleton; de WebGL-renderer maakt daarvoor
+  // een bone-textuur (DataTexture) die alleen via skeleton.dispose() verdwijnt. Geometrie en materialen zijn gedeeld en blijven.
+  release(inst) {
+    if (!this.mixers.delete(inst)) return; inst.mixer.stopAllAction(); inst.mixer.uncacheRoot(inst.mixer.getRoot());
+    inst.object.traverse(o => { if (o.isSkinnedMesh) o.skeleton?.dispose(); });
+  }
   // per frame: mixers binnen bereik bijwerken
   update(dt, camWorld, range = 250) {
     for (const inst of this.mixers) { const o = inst.object; if (!o.parent) continue; if (camWorld) { o.getWorldPosition(_v); if (_v.distanceToSquared(camWorld) > range * range) continue; } inst.mixer.update(dt); if (inst.tick) inst.tick(dt); }

@@ -6,6 +6,7 @@ import { createMailer } from './mail.mjs'; import { createApp } from './app.mjs'
 import { registerAccountRoutes } from './routes/accounts.mjs';
 import { createLicenseService, registerLicenseRoutes } from './routes/licenses.mjs';
 import { registerContentRoutes } from './routes/content.mjs';
+import { registerDownloadRoutes } from './routes/downloads.mjs';
 import { registerSaveRoutes } from './routes/saves.mjs';
 import { registerAdminRoutes } from './routes/admin.mjs';
 import { registerPaymentRoutes } from './routes/payments.mjs';
@@ -34,6 +35,7 @@ export async function startServer({ cfg = loadConfig(), log = console.log, liste
   registerAccountRoutes(app);
   registerLicenseRoutes(app);
   registerContentRoutes(app);
+  registerDownloadRoutes(app);
   registerSaveRoutes(app);
   registerAdminRoutes(app);
   registerPaymentRoutes(app, { fetchImpl });

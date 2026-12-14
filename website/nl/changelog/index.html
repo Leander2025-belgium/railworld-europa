@@ -7,7 +7,39 @@
 <a class="skip" href="#main">↓</a>
 <header class="top"><a class="brand" href="/nl/"><img src="/assets/icon.svg" alt="" width="28" height="28"><span>RailWorld Europe</span></a>
 <nav class="main-nav" aria-label="menu"><a href="/nl/">Start</a><a href="/nl/play/">Online spelen</a><a href="/nl/screenshots/">Schermafbeeldingen</a><a href="/nl/downloads/">Downloads</a><a href="/nl/news/">Nieuws</a><a href="/nl/licenses/">Licenties</a><a href="/nl/support/">Support</a><a href="/nl/status/">Serverstatus</a></nav><div class="langs"><a href="/nl/changelog/" hreflang="nl" lang="nl" aria-current="true">NL</a><a href="/en/changelog/" hreflang="en" lang="en">EN</a><a href="/fr/changelog/" hreflang="fr" lang="fr">FR</a><a href="/de/changelog/" hreflang="de" lang="de">DE</a></div><a class="btn small account-link" href="/nl/account/">Account</a></header>
-<main id="main"><section class=""><h1>Wijzigingen</h1><p class="small">De wijzigingslijst wordt in het Nederlands bijgehouden.</p><div class="md" lang="nl"><h3>9.4 – ONLINE PLATFORM (branch <code>online-platform-94</code>)</h3>
+<main id="main"><section class=""><h1>Wijzigingen</h1><p class="small">De wijzigingslijst wordt in het Nederlands bijgehouden.</p><div class="md" lang="nl"><h3>9.4.1 – STORE &amp; BANK TRANSFER (branch <code>store-941</code>)</h3>
+<p>Details: <code>docs/STORE-941.md</code>.</p>
+<ul>
+<li><strong>Winkel</strong> met Demo, Standard en Premium Edition. Naam, prijs, beschrijving, kenmerken, volgorde, looptijd en licentietype (toegangsrechten) zijn per editie aan te passen in het Control Center.</li>
+<li><strong>Betaling via bankoverschrijving:</strong></li>
+<ul>
+<li>elke bestelling krijgt een uniek bestelnummer, een unieke gestructureerde mededeling, het exacte bedrag, begunstigde, IBAN, optioneel BIC, instructies, besteldatum en betaalstatus;</li>
+<li>statussen: Wacht op betaling, Betaling ontvangen, Licentie geactiveerd, Geannuleerd, Terugbetaald.</li>
+</ul>
+<li><strong>Handmatige bevestiging</strong> door een beheerder registreert in één transactie de betaling, koppelt de licentie aan het account (meteen toegang) en maakt een betalingsbevestiging aan. Daarna volgen een e-mail en een regel in het auditlog.</li>
+<ul>
+<li>Dubbele verwerking wordt geweigerd: de status wordt voorwaardelijk bijgewerkt en de databank heeft een unieke index.</li>
+<li>Spelers kunnen nooit zelf bevestigen.</li>
+</ul>
+<li><strong>Account → Mijn bestellingen:</strong> instructies met kopieerknoppen, status, aankoopgeschiedenis, betalingsbevestigingen en beschikbare licenties.</li>
+<li><strong>Control Center → Winkel:</strong></li>
+<ul>
+<li>winkel openen (eigenaar, 2FA) of sluiten;</li>
+<li>bankgegevens (eigenaar, 2FA, e-mailmelding);</li>
+<li>verkopergegevens, commerciële checklist en databronnen;</li>
+<li>openstaande bestellingen, bevestigen, annuleren, heropenen en terugbetaling registreren;</li>
+<li>omzet (echt/test gescheiden) en CSV-export.</li>
+</ul>
+<li><strong>Veilig standaard:</strong></li>
+<ul>
+<li>na de update is de winkel gesloten;</li>
+<li>echte verkoop vereist <code>PAYMENTS_ALLOW_LIVE</code>, bankgegevens, verkopergegevens en een volledige checklist;</li>
+<li>live databronnen zonder commerciële toestemming worden dan automatisch uitgeschakeld.</li>
+</ul>
+<li><strong>Migratie 003</strong> is alleen additief en laat accounts, licenties, cloud saves, oude bestellingen en zelf gewijzigde producten ongemoeid.</li>
+<li><strong>Tests:</strong> platformserver 34/34 (nieuw: <code>store</code>, <code>store-live</code>, <code>migrate</code>), game 413 geslaagd / 0 mislukt. Update met <code>update.sh</code> getest op de sandbox-installatie met 101 accounts en 100 saves: hashes van accounts en saves zijn ongewijzigd en de ondertekeningssleutel is ongewijzigd.</li>
+</ul>
+<h3>9.4 – ONLINE PLATFORM (branch <code>online-platform-94</code>)</h3>
 <p>Installatie: <code>docs/DEPLOYMENT-94.md</code>. Wat ontbreekt of niet getest is: <code>LIMITATIONS.md</code> (sectie 9.4).</p>
 <ul>
 <li><strong>Platformserver (<code>platform-server/</code>):</strong> Node + PostgreSQL 16, zonder framework. Accounts (registratie, e-mailverificatie, wachtwoord vergeten/wijzigen, avatar, sessies, apparaten, login-geschiedenis, export, verwijdering), 2FA (TOTP) met herstelcodes, Argon2id, HttpOnly-cookies, CSRF-token, snelheidslimieten, accountvergrendeling, auditlog.</li>
@@ -176,132 +208,7 @@
 <li><code>tools/live/hubcheck.mjs</code> (echte bronnen);</li>
 <li><code>tests/e2e/live91.cjs</code> (WebGL2 en WebGPU apart: Live, Offline, Simulatie, zonder hub, live-kaart).</li>
 </ul>
-</ul>
-<h3>9.0 – BEYOND REALITY (tussenstand, in ontwikkeling)</h3>
-<h4>Real World Quality Expansion (branch <code>quality-9</code>)</h4>
-<ul>
-<li><strong>KTX2-textuurcompressie</strong>: alle 24 gescande PBR-sets (Poly Haven, CC0) bestaan nu ook als KTX2 (Basis UASTC + zstd, met mipmaps; 144 bestanden in 1k en 2k), gebouwd met <code>tools/assets/build_ktx2.mjs</code> (KTX-Software 4.4.2, SHA-256 vastgepind). De transcoder kiest per GPU een gecomprimeerd formaat (BC7, ASTC of ETC2), wat ongeveer 4× minder videogeheugen per textuur kost dan uitgepakte JPG&#39;s. Zonder ondersteuning of bij een fout wordt per textuur teruggevallen op de JPG; Instellingen-sleutel <code>ktx2: false</code> zet het uit. De KTX2-bestanden zijn op schijf groter dan de JPG&#39;s (352 MB tegenover 266 MB): de winst zit in GPU-geheugen en laadtijd op de GPU, niet in downloadgrootte.</li>
-<li>Opgelost tijdens het testen: met KTX2 bleef de start hangen op &quot;Treinverkeer plaatsen…&quot; omdat de terreinmenging pixels van de textuur op de CPU uitleest, wat met een GPU-gecomprimeerde textuur niet kan. De 9 terreinlagen gebruiken daarvoor nu eenmalig de JPG (daarna vrijgegeven); een mislukte laag wordt neutraal in plaats van de start te blokkeren.</li>
-<li><strong>Nieuwe Poly Haven-materialen (CC0)</strong>: geleidetegels, staalplaat, gegalvaniseerd staal, groen geverfd staal (1k/2k + KTX2); materiaalsleutels <code>tactile</code>, <code>steel</code>, <code>galv</code>, <code>steelGreen</code> in <code>materials.js</code>.</li>
-<li><strong>Wegverkeer</strong>: auto&#39;s, bestelwagens, vrachtwagens en bussen rijden op de echte OSM-wegen in elke geladen wereldchunk (<code>src/world/roadTraffic.js</code>): rechts rijden, snelheid per wegklasse, volgafstand, keren aan doodlopende einden; één instanced mesh per voertuigtype per chunk. Dichtheid volgt het gebouwprofiel; <code>roadTraffic: false</code> zet het uit. Eenvoudige generieke voertuigvormen, geen merken.</li>
-<li><strong>Voorruitregen en ruitenwissers</strong> (<code>src/trains/windshield.js</code>): druppels in meters op het echte ruitvlak, groter en sneller bij hogere snelheid, luchtstroom duwt grote druppels omhoog; de wisser veegt exact de doorlopen sector; sneeuwvlokken; in tunnels droog. Regenspatten (ringen) op de grond rond de camera en geen regen binnen de cabine.</li>
-<li><strong>Nieuw hoofdmenu</strong>: merk met logo, primaire knoppen, spelmodi als kaarten met beschrijving, secties Spelen/Verkennen/Maken, systeembalk; responsief tot 390 px breed. Alle knoppen en sneltoetsen behouden.</li>
-<li><strong>Platformlaag</strong> (<code>src/platform/</code>): detectie van web/PWA/desktop, opslag-abstractie, voorbereide account- en licentiediensten die in 9.0 <strong>uitgeschakeld</strong> zijn (<code>ACCOUNTS_ENABLED=false</code>, <code>LICENSING_ENABLED=false</code>). Electron-desktopschil in <code>platform/desktop/</code> (eigen <code>rw://</code>-protocol; doelen Windows NSIS en Linux AppImage voorbereid, nog niet gebouwd). Zie <code>docs/PLATFORMS.md</code>.</li>
-<li><strong>Licenties</strong>: <code>LICENSES.md</code> vermeldt per bron of commercieel gebruik en verspreiding is toegestaan (CC0/PD/MIT/Apache-2.0/CC BY; geen NC/ND/SA).</li>
-<li>Tests: <code>tests/e2e/quality90.cjs</code> (KTX2 tegenover JPG op hetzelfde standpunt, wegverkeer), <code>windshield90.cjs</code>, <code>desktop90.cjs</code>, unit <code>roadtraffic90</code> en <code>platform90</code> – WebGL2 en WebGPU apart.</li>
-</ul>
-<h4>Grafische effecten (branch <code>gfx-9</code>)</h4>
-<ul>
-<li><strong>WebGPU: fysieke lucht en volumetrische wolken</strong> – de atmosfeer- en wolkenshader van WebGL2 is naar WGSL overgezet (zelfde parameters, halve-resolutie-pass met tijdelijke menging); hoogtemist (<code>scene.fogNode</code>) en automatische belichting (asynchrone HDR-meting) werken nu ook in WebGPU.</li>
-<li><strong>Lichtstralen (god rays)</strong> in beide renderers met hetzelfde algoritme: 40 stappen naar de zon op het scherm; alleen de onbedekte zonnekern is bron (drempel relatief t.o.v. de zonhelderheid, dus renderer-onafhankelijk), zodat masten, bomen, gebouwen en bovenleiding het licht blokkeren. Volgt zonnestand, bewolking, mist en nacht; uit te zetten met <code>godrays: false</code>.</li>
-<li><strong>Neerslag</strong>: regen en sneeuw/hagel zijn camera-gerichte billboards met echte afmetingen (regenstrepen in de valrichting incl. wind en eigen snelheid, zachte ronde vlokken), &#39;s nachts gedimd. Voorheen lijnen en punten – in WebGPU zijn punten altijd 1 pixel groot, waardoor sneeuw daar nauwelijks zichtbaar was.</li>
-<li>Tests: <code>tests/e2e/godrays90.cjs</code> (aan/uit/aan met vaste belichting en driftcontrole) en <code>tests/e2e/precip90.cjs</code> (zichtbaarheid en deeltjesgrootte), telkens apart voor WebGL2 en WebGPU.</li>
-</ul>
-<h4>Professionele rij-HUD</h4>
-<ul>
-<li><strong>Oorzaak van de ontbrekende/half verborgen HUD</strong>: de toetsenbalk onderaan (vast gepositioneerd, loopt op 1366 px breed over 2–3 rijen) werd maar met een vaste 132 px ontweken, waardoor snelheidsmeter en panelen eronder verdwenen; daarnaast was de oude HUD versleepbaar en werd een opgeslagen positie niet binnen het scherm gehouden.</li>
-<li>Nieuwe rij-HUD (<code>src/ui/drivingHud.js</code>): grote snelheidsmeter met limietboog, overschrijdingsboog en toegestane snelheid van de treinbeveiliging; actuele maximumsnelheid; doelsnelheid en -afstand; volgende snelheidsbeperking, sein (beeld + afstand) en halte (afstand, spoor, geplande en verwachte aankomst, vertraging); bestemming en volledige lijst van volgende haltes; tractie- en rempercentage; helling; deuren, pantograaf, hoofdschakelaar, rijrichting; lampen van de actieve beveiligingssystemen (ETCS, TBL1+, PZB/LZB, KVB/TVM, … volgens de route) en dodemansknop; waarschuwing bij snelheidsoverschrijding; routeprofiel (8 km) met seinen, haltes, beperkingen en helling.</li>
-<li>Alle waarden komen rechtstreeks uit de simulatie (dienstregeling, seinen, <code>limitAt</code>, hellingsprofiel van de route); niets is vast ingevuld.</li>
-<li>Drie modi: <strong>Uitgebreid</strong>, <strong>Compact</strong>, <strong>Realistische cabine</strong> (DMI-stijl, verticaal planningsgebied) en Uit – knop ⇄ in de HUD of Instellingen → HUD.</li>
-<li>De HUD staat bovenaan en meet de werkelijke hoogte van de toetsenbalk/aanraakbediening (<code>--kbH</code>), zodat de bediening de meter nooit meer bedekt. Zichtbaar in alle camerastanden behalve fotomodus (bewust leeg beeld).</li>
-<li>Responsief: getest op 1366×768, 1920×1080, 1280×800, 1024×768 en 844×390 (smartphone liggend) in alle drie de modi – <code>tests/e2e/hud90.cjs</code> controleert zichtbaarheid, gelijkheid met de simulatiewaarden en geen overlap met de bediening.</li>
-</ul>
-<h4>WebGPU-renderer (branch <code>webgpu-renderer</code>)</h4>
-<ul>
-<li>Three.js r160 → r187 (lokaal meegeleverd in <code>vendor/three</code>, geen CDN). WebGL2-pad visueel gelijk aan r160 (zelfde camerastandpunten vergeleken) en de volledige e2e-regressieset slaagt.</li>
-<li>Nieuwe renderer op basis van <code>WebGPURenderer</code> met TSL-node-materialen: hemel (wolken, sterren, maan), triplanaire scans, terreindetail (9 lagen incl. spoorgrind), landgebruik, plassen/sneeuw, wind in bomen en gras, gevels met ramen, water. Post-processing via <code>RenderPipeline</code> (bloom, GTAO op ultra/cinematic, kleurcorrectie, vignet).</li>
-<li>Instellingen → Renderer: <strong>Automatisch / WebGPU / WebGL2</strong> (geldt vanaf de volgende rit). Automatisch kiest WebGPU wanneer de browser het aanbiedt; lukt de start niet, of verliest WebGPU het apparaat, dan volgt automatisch WebGL2 met een melding.</li>
-<li>De actieve renderer, GPU en eventuele terugvalreden staan in het Control Center, het diagnosescherm en het diagnoserapport.</li>
-<li>Prestatietest: nieuwe knop <strong>WebGPU vs WebGL2 vergelijken</strong> – zelfde route, camerarit en profielen per renderer, met een vergelijkingstabel en JSON-rapport. Bedoeld voor echte hardware (MacBook Air M4, HP ProBook 455 G8); in de ontwikkelomgeving zijn geen FPS gemeten.</li>
-<li>Bomen op afstand (impostors) waren in WebGPU donkere blokken: WebGPU negeert <code>setViewport</code> op een render target, waardoor elke soort over de hele atlas werd getekend. Opgelost; regressietest <code>tests/e2e/impostor90.cjs</code> vergelijkt de atlas per boomsoort met WebGL2.</li>
-</ul>
-<h4>Next Generation Overhaul – fase 1 (stabiliteit) en fase 2 stap 1 (terrein)</h4>
-<ul>
-<li>Wereldpakketten: het pakketmanifest was verouderd (143 van 614 hashes klopten niet → elke download faalde met &quot;hash klopt niet&quot;). Het manifest wordt nu bij elke volledige build opnieuw gegenereerd (<code>tools/package_full.py</code>) en een test bewaakt de hashes. Het pakketscherm herkent dat alle gegevens al in de installatie staan (&quot;geen download nodig&quot;); een offline kopie maken is optioneel.</li>
-<li>Nieuw diagnosescherm (🩺 in het menu, F6 in het spel): systeem/GPU/WebGPU-beschikbaarheid, controle van elk bestand van de installatie per categorie, wereldtellers (chunks, gebouwen, bomen, gras, stations, treinen, fototexturen, draw calls, geheugen), laatste fouten, JSON-export.</li>
-<li>Terrein: de tint van de gescande bodemtexturen (droog geelbruin gras) kleurde alle weiden en akkers verzadigd geel. Scanlagen worden nu per kleurkanaal genormaliseerd; de kleur komt uit het echte landgebruik, de scan levert alleen detail. Realistischer palet en variatie per perceel.</li>
-<li>Spoorcorridor: gras liep door tot tussen de stationssporen. Het landgebruik wordt nu gemaskeerd waar echte sporen en perrons liggen (per kant berekend uit het sporenplan) en daar ligt spoorgrind met een eigen CC0-scanlaag. Geen donkere golvende band meer aan de rand van het landgebruik.</li>
-<li>Daken: fotoscan-dakpannen/leien (CC0) in plaats van effen kleur.</li>
-<li>Voor/na-beelden (zelfde camerastandpunten, 10:30, zomer, swiftshader-software-rendering): <code>docs/compare/9.0-terrein/</code>.</li>
-</ul>
-<h4>Ultimate Realism Update – deel 1 (M4-prioriteit)</h4>
-<ul>
-<li><strong>Ingebouwde prestatietest</strong> (Instellingen → Prestaties): vaste camerarit van 40 s over Köln–Frankfurt per profiel (<code>m4battery</code>, <code>m4balanced</code>, <code>m4quality</code>);</li>
-</ul>
-<p>  gemiddelde FPS, 1%-low, frametijd p50/p95/p99, CPU-tijd, draw calls, heap; profieladvies en JSON-rapport. Eigen instellingen worden na de test hersteld.</p>
-<ul>
-<li><strong>Energiebesparing</strong>: uit / altijd aan / automatisch op batterij (&lt; 50 %, Battery Status API; niet in Safari). Max. 30 FPS en resolutie ≤ 85 %.</li>
-<li>Diagnose: draw calls en driehoeken tellen nu alle renderpasses van een frame (voorheen alleen de laatste post-processingpass).</li>
-<li><strong>Omlopende stationswissels</strong>: tongen draaien om de hiel en lopen in ±3 s om volgens rijweg en spoorbezetting van de beveiliging.</li>
-<li><strong>Wind in vegetatie volgt het weer</strong> (was vast): mist bijna windstil, storm sterk, met vlagen.</li>
-<li><strong>Binnenvaart</strong>: droge-lading-, container-, tank- en duwschepen varen over echte OSM-rivieren en -kanalen, alleen waar het landgebruiksraster breed water toont.</li>
-<li>Rivieren en meren: het wateroppervlak had een dambordpatroon met gaten (schuine rasterbemonstering sloeg cellen over); opgelost.</li>
-<li>Wissels: een volledig omgelopen wissel trilde (liep elk frame een stukje terug); opgelost.</li>
-</ul>
-<h4>Netwerk: 175 routes, 26.151 km, 3.009 stations, 15 landen</h4>
-<ul>
-<li><strong>105 nieuwe echte routes</strong> (<code>tools/routegen/routes90b.py</code>, gegenereerd met <code>bash tools/routegen/gen90b.sh</code>).</li>
-<ul>
-<li><strong>Nieuwe landen:</strong></li>
-<ul>
-<li>GB: West Coast Main Line London–Glasgow en East Coast Main Line London–Edinburgh (beide in etappes), plus London–Newport;</li>
-<li>IT: Milano–Bologna–Firenze–Roma–Napoli–Salerno, Torino, Verona–Venezia, Verona–Brennero, Genova, Rimini, Pescara–Bari, La Spezia–Civitavecchia;</li>
-<li>ES: alleen de normaalspoor-LAV (Madrid–Zaragoza–Tarragona, Valencia, Córdoba, Valladolid, Perpignan–Figueres);</li>
-<li>SE: Västra en Södra stambanan, Västkustbanan, Mälarbanan, Ostkustbanan;</li>
-<li>PL: Warszawa–Kraków/Gdańsk/Poznań/Łódź, Wrocław, Przemyśl, Rzepin;</li>
-<li>CZ: Praha–Česká Třebová–Brno/Ostrava, Praha–Děčín, Plzeň, České Budějovice, Brno–Wien;</li>
-<li>HU: Wien–Budapest, Debrecen, Miskolc, Szeged, Siófok, Pécs.</li>
-</ul>
-<li><strong>Bestaande landen:</strong> tientallen extra hoofd- en regionale lijnen in DE, FR, CH, AT, NL, BE en DK. De regionale lijnen hebben alle echte haltes (min. 1,2 km uit elkaar).</li>
-<li><strong>Koppelroutes:</strong></li>
-<ul>
-<li>Øresund (DK ↔ SE);</li>
-<li>Fredericia–Odense (Jutland ↔ Funen/Seeland);</li>
-<li>Leiden–Rotterdam;</li>
-<li>Innsbruck–Brenner/Brennero (AT ↔ IT, met de echte Schmirntal-lus);</li>
-<li>Salzburg–Schwarzach-St. Veit (Tauernbahn);</li>
-<li>Zürich–Zug–Arth-Goldau (Gotthard);</li>
-<li>Saint-Louis–Basel en de Basler Verbindungsbahn (DE ↔ CH).</li>
-</ul>
-</ul>
-<li><strong>Niet gemaakt of ingekort</strong>, omdat de data niet klopt: zie LIMITATIONS.md. Er zijn geen verbindingen verzonnen.</li>
-<li><strong>Spoorweggrafen</strong> voor GB, IT, ES, SE, PL, CZ en HU geïmporteerd (Overture/OSM). Stations zijn samengevoegd in <code>data/world/stations.json</code>.</li>
-<li><strong>Landgebruik en gebouwen</strong> (Overture/OSM) voor alle nieuwe routes (<code>tools/import/overture_corridor.py</code>, <code>landcover_raster.mjs</code>).</li>
-</ul>
-<h4>routegen</h4>
-<ul>
-<li>Hoofd- en staartverlenging gemeten over minstens 40 m.</li>
-<li>Lussen en Z-overgangen opgeruimd, hoeken afgerond (Chaikin). Per route uit te schakelen met <code>keepLoops</code> of <code>noSmooth</code>.</li>
-<li>Optie <code>straightTail</code> en tussenpunten op het spoor (<code>{wp:[lon,lat]}</code>).</li>
-<li>Hoofdstations (majors) krijgen voorrang op halten bij de minimale stationsafstand.</li>
-<li><code>RW_CC</code> kiest welke landengrafen geladen worden.</li>
-<li>Nieuwe hulpmiddelen: <code>segcheck.mjs</code> (vrije kortste route tegenover vogelvlucht), <code>kinkcheck.mjs</code> (zelfde controle als test p80) en <code>setvia.py</code>.</li>
-<li><code>connections.mjs</code> voegt overstapstations samen op afstand (&lt; 120 m) of op naam (&lt; 1 km): 241 overstapstations.</li>
-</ul>
-<h4>Kwaliteitsfase: treinen, cabines, stations</h4>
-<ul>
-<li><strong>196 treintypes, 156 verschillende kopvormen.</strong> Elke trein met <code>shape</code> in <code>data/trains.json</code> krijgt een eigen parametrisch model (neusprofiel, front, lampen, frontdeur, ramen, dakuitrusting). Meting: <code>node tools/trainmodels/uniq.mjs</code> (kopprofiel eerste 4,5 m, tolerantie 6 cm; identieke vorminvoer en hetzelfde echte type tellen één keer). Benaderingen, niet maatvast.</li>
-<li><strong>185 fysiek verschillende cabines.</strong> <code>deriveCab</code> in <code>src/trains/cabVariants.js</code> leidt schermen (ETCS/PZB/KVB/TBL/ATB/GSM-R …), meters, lessenaar, pedaal, handrem en schakelaars af uit de echte kenmerken van elke trein. Plafondschakelaars (cabinelicht, koplampen, wissers, pantograaf, hoofdschakelaar, zand, deuren) zijn bedienbaar.</li>
-<li><strong>150 stations</strong> met eigen parametrische reconstructie; kopstations gebruiken de echte eindzijde van de route (Frankfurt stond verkeerd op routes met een aanloopstuk).</li>
-<li>Onderdoorgangen hebben trapwangen; de looptest schaalt de tijdslimiet met de afstand.</li>
-<li><strong>Echte zij-, opstel- en emplacementsporen:</strong> <code>tools/routegen/sidings.mjs</code> haalt uit de spoorweggraaf (OSM via Overture, ODbL) elk echt spoor dat 6,8–45 m naast een route ligt, buiten stationszones, tunnels, bruggen en overwegen. 22.795 sporen, 6.076 km over alle routes. Waar het echte spoor het hoofdspoor raakt, komt een wissel(aandrijving). Sporen tot 14 m van de hartlijn krijgen bovenleiding met portalen over alle sporen; het terrein eronder wordt vlak. Ook in doorlopende reizen (geografisch opgeslagen).</li>
-<li><strong>Wisselgeometrie</strong> voor alle stationswissels en zijsporen (<code>turnout</code> in <code>src/railway/trackMesh.js</code>): wisselliggers die meegroeien tot voorbij het puntstuk, wisselstangen, taps toelopende tongen, een V-vormig puntstuk en geleiderails.</li>
-<li><strong>Nacht in de stad:</strong> de echte OSM-gebouwen kregen &#39;s nachts nooit verlichte ramen (<code>setOsmNight</code> werd niet aangeroepen); nu wel, gedimd. <strong>Straatverlichting</strong> langs echte OSM-straten (primary t/m residential/voetgangersgebied, om de 24–34 m, afwisselend links/rechts, niet bij het spoor): mast, armatuur en een lichtvlek op straat die alleen &#39;s nachts zichtbaar is. Vanaf profiel medium. E2E: <code>tests/e2e/night90.cjs</code>.</li>
-<li><strong>Tunnels:</strong> wand met betontextuur, ringvoegen om de 10 m, vochtstrepen en roet naar de kruin; dienstpaden met leuning aan beide kanten; vluchtnissen om de 50 m met bord om de 250 m; lichtgloed rond de tunnellampen. Unittest bouwt een echte tunnel (<code>tests/p90b.test.mjs</code>); een fout in de tunnelbouw liet het laden eerder stil hangen.</li>
-<li>Kopstations zonder eigen kophal gebruiken weer de geometrische kopzijde (regressie uit de Frankfurt-fix: 46 kopstations waren onbereikbaar).</li>
-</ul>
-<h4>Treinen en compatibiliteit</h4>
-<ul>
-<li><code>tools/trains90.mjs</code> voegt <strong>16 treintypes</strong> toe voor de nieuwe landen. Het zijn varianten op bestaande vormfamilies, geen nieuwe 3D-vormen.</li>
-<li>De GLB-modellen worden met <code>tools/trainmodels/build.mjs</code> gebouwd.</li>
-<li>Railjet, Vectron, EC en TGV Duplex krijgen toelating voor de nieuwe landen. De X2000 is tweespanningsuitvoering voor de Øresund.</li>
-<li><code>src/core/compat.js</code>: stroomsystemen en treinbeveiliging voor GB (AWS/TPWS), IT (SCMT), ES (ASFA/LZB), SE (ATC), PL (SHP), CZ (LS) en HU (EVM).</li>
-</ul>
-<h4>Documentatie en hulpmiddelen</h4>
-<ul>
-<li><code>tools/coverage.mjs</code> schrijft <code>docs/coverage.json</code>, <code>docs/network_components.json</code> en <code>WORLD_COVERAGE.md</code>.</li>
-<li>Nieuwe documenten: <code>PERFORMANCE.md</code>, <code>WORLD_COVERAGE.md</code>, <code>COMPLETION_REPORT.md</code> en <code>PROGRESS.md</code>.</li>
 </ul></div></section></main>
 <footer><nav><a href="/nl/about/">Over het spel</a><a href="/nl/requirements/">Systeemvereisten</a><a href="/nl/changelog/">Wijzigingen</a><a href="/nl/licenses/">Licenties</a><a href="/nl/privacy/">Privacy</a><a href="/nl/terms/">Gebruiksvoorwaarden</a><a href="/nl/status/">Serverstatus</a><a href="/nl/shop/">Winkel</a></nav>
-<p>RailWorld Europe · gegevens © OpenStreetMap-bijdragers, Overture Maps Foundation en andere bronnen (zie licenties in het spel) · v9.4</p></footer>
+<p>RailWorld Europe · gegevens © OpenStreetMap-bijdragers, Overture Maps Foundation en andere bronnen (zie licenties in het spel) · v9.5</p></footer>
 </body></html>

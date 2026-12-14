@@ -1,0 +1,70 @@
+<!DOCTYPE html><html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Route Speed Editor – RailWorld</title>
+<style>
+:root{--bg:#0b1118;--panel:#121b26;--line:#243446;--fg:#e6eef6;--mut:#8ea3b8;--osm:#3ccf7a;--profile:#8ea3b8;--curve:#f0b400;--station:#ff8c42;--editor:#c58bff;--end:#ff4d5e}
+body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.45 system-ui,sans-serif}header{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:10px 14px;background:var(--panel);border-bottom:1px solid var(--line)}
+h1{font-size:1rem;margin:0 12px 0 0}select,input,button{font:inherit;background:#0e1620;color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:5px 8px}button{cursor:pointer}button.p{background:#1f5f7a}
+main{padding:12px 14px;display:grid;gap:12px}canvas{width:100%;height:300px;background:#0e1620;border:1px solid var(--line);border-radius:8px;display:block}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.mut{color:var(--mut);font-size:.85rem}table{border-collapse:collapse;width:100%;font-size:.85rem}td,th{padding:3px 6px;border-bottom:1px solid var(--line);text-align:left}
+.src{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:middle}.box{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px}
+.stats b{font-size:1.1rem}#zones{max-height:420px;overflow:auto}
+</style></head><body>
+<header><h1>Route Speed Editor</h1>
+<label>Route <select id="route"></select></label>
+<label>Modus <select id="mode"><option value="balanced">Balanced</option><option value="realistic">Realistic</option></select></label>
+<label>van <input id="km0" type="number" step="1" value="0" style="width:80px"> tot <input id="km1" type="number" step="1" value="0" style="width:80px"> km</label>
+<span class="mut" id="info"></span></header>
+<main>
+<div class="box stats" id="stats"></div>
+<canvas id="cv"></canvas>
+<div class="row mut"><span><i class="src" style="background:var(--osm)"></i>OSM maxspeed</span><span><i class="src" style="background:var(--profile)"></i>benaderd</span><span><i class="src" style="background:var(--curve)"></i>boog</span><span><i class="src" style="background:var(--station)"></i>station</span><span><i class="src" style="background:var(--editor)"></i>editor</span><span><i class="src" style="background:var(--end)"></i>einde</span><span>grijs = nominaal, oranje stippels = boogsnelheid. Klik in de grafiek om een positie te kiezen.</span></div>
+<div class="box"><b>Eigen snelheidszone</b> <span class="mut">(gaat vóór OSM en benadering; boog- en stationsbeperkingen blijven gelden tenzij je een editorzone legt)</span>
+<div class="row" style="margin-top:6px"><label>van km <input id="z0" type="number" step="0.01" style="width:90px"></label><label>tot km <input id="z1" type="number" step="0.01" style="width:90px"></label>
+<label>km/h <input id="zv" type="number" step="10" min="10" max="350" style="width:80px"></label><label>reden <input id="zw" placeholder="bv. bord 120 bij km 23,4 (eigen waarneming)" style="width:280px"></label>
+<button class="p" id="add">Toevoegen</button></div>
+<div id="ovl" class="mut" style="margin-top:6px"></div>
+<div class="row" style="margin-top:8px"><button id="saveLocal" class="p">In mijn spel gebruiken (deze browser)</button><button id="export">Exporteren (JSON voor data/routes)</button><label>Importeren <input id="imp" type="file" accept="application/json"></label><button id="clear">Alles wissen</button></div>
+<p class="mut">Wijzigingen blijven in deze browser (localStorage) tot je ze exporteert. De export bevat geografische ankers en kan door de eigenaar in <code>data/routes/&lt;id&gt;.json</code> als <code>speedOverrides</code> worden vastgelegd (versiebeheer via Git). Productiegegevens op de server worden hier nooit gewijzigd.</p></div>
+<div class="box" id="zones"></div>
+</main>
+<script type="module">
+import { Route } from '../../src/world/routeCore.js';
+const $ = (s) => document.querySelector(s); const COL = { osm: '#3ccf7a', profile: '#8ea3b8', default: '#8ea3b8', curve: '#f0b400', station: '#ff8c42', editor: '#c58bff', end: '#ff4d5e' };
+let data = null, R = null, ov = [], sel = null;
+const idx = await (await fetch('../../data/routes/index.json')).json(); const list = (idx.routes || idx).map(r => typeof r === 'string' ? { id: r, name: r } : r).sort((a, b) => (a.name || a.id).localeCompare(b.name || b.id));
+$('#route').innerHTML = list.map(r => `<option value="${r.id}">${(r.name || r.id).replace(/</g, '&lt;')}</option>`).join('');
+const want = new URLSearchParams(location.search).get('route'); if (want) $('#route').value = want;
+const key = () => 'rw.speedOverrides.' + data.id;
+async function load() { data = await (await fetch(`../../data/routes/${$('#route').value}.json`)).json(); try { ov = JSON.parse(localStorage.getItem(key()) || '[]') || []; } catch { ov = []; } build(); $('#km0').value = 0; $('#km1').value = Math.ceil(R.L / 1000); draw(); }
+function build() { Route.overridesFor = () => ov.map(z => ({ a: z.a, b: z.b, kmh: z.kmh, why: z.why })); Route.defaultSpeedMode = $('#mode').value; R = new Route(data); stats(); table(); listOv(); }
+function stats() { const z = R.speedZones; const km = R.L / 1000; let t = 0; for (const x of z) t += (x.s1 - x.s0) / (x.kmh / 3.6);
+  const by = {}; for (const x of z) by[x.src] = (by[x.src] || 0) + (x.s1 - x.s0) / 1000;
+  $('#stats').innerHTML = `<b>${km.toFixed(1)} km</b> · <b>${z.length}</b> zones (${(z.length / km * 100).toFixed(0)}/100 km) · korter dan 1 km: <b>${z.filter(x => x.s1 - x.s0 < 1000).length}</b> · ideale rijtijd <b>${(t / 60).toFixed(1)} min</b> (gem. ${Math.round(km / (t / 3600))} km/h)<br><span class="mut">bron: ${Object.entries(by).map(([k, v]) => `${k} ${v.toFixed(1)} km`).join(' · ')} · OSM-dekking: ${data.speedZonesSource ? data.speedZonesSource.coveragePct + ' % (' + data.speedZonesSource.fetched + ')' : 'nog niet geïmporteerd'}</span>`;
+  $('#info').textContent = `${data.name || data.id} · ${(data.provenance?.speeds) ? 'snelheden: ' + data.provenance.speeds : ''}`; }
+function table() { $('#zones').innerHTML = `<table><tr><th>van km</th><th>tot km</th><th>lengte</th><th>km/h</th><th>bron</th><th>betrouwbaarheid</th><th>reden</th></tr>${R.speedZones.map((z, i) => `<tr data-i="${i}"><td>${(z.s0 / 1000).toFixed(2)}</td><td>${(z.s1 / 1000).toFixed(2)}</td><td>${Math.round(z.s1 - z.s0)} m</td><td><b>${z.kmh}</b></td><td><i class="src" style="background:${COL[z.src]}"></i>${z.src}</td><td>${z.conf}</td><td>${(z.why || '').replace(/</g, '&lt;')}</td></tr>`).join('')}</table>`;
+  for (const tr of $('#zones').querySelectorAll('tr[data-i]')) tr.onclick = () => { const z = R.speedZones[+tr.dataset.i]; $('#z0').value = (z.s0 / 1000).toFixed(2); $('#z1').value = (z.s1 / 1000).toFixed(2); $('#zv').value = z.kmh; $('#km0').value = Math.max(0, Math.floor(z.s0 / 1000 - 2)); $('#km1').value = Math.ceil(z.s1 / 1000 + 2); draw(); }; }
+function listOv() { $('#ovl').innerHTML = ov.length ? ov.map((z, i) => `<div>${z.km0.toFixed(2)}–${z.km1.toFixed(2)} km: <b>${z.kmh} km/h</b> – ${(z.why || '').replace(/</g, '&lt;')} <button data-del="${i}">verwijderen</button></div>`).join('') : 'Geen eigen zones.';
+  for (const b of $('#ovl').querySelectorAll('[data-del]')) b.onclick = () => { ov.splice(+b.dataset.del, 1); build(); draw(); }; }
+function draw() { const c = $('#cv'), dpr = devicePixelRatio || 1, W = c.clientWidth, H = c.clientHeight; c.width = W * dpr; c.height = H * dpr; const x = c.getContext('2d'); x.setTransform(dpr, 0, 0, dpr, 0, 0); x.clearRect(0, 0, W, H);
+  const s0 = Math.max(0, +$('#km0').value * 1000), s1 = Math.min(R.L, Math.max(s0 + 500, +$('#km1').value * 1000)); let vmax = 0; for (const z of R.speedZones) vmax = Math.max(vmax, z.kmh); for (const v of R.limNominal) vmax = Math.max(vmax, v); vmax = Math.ceil((vmax + 20) / 40) * 40;
+  const X = (s) => 40 + (s - s0) / (s1 - s0) * (W - 50), Y = (v) => H - 22 - v / vmax * (H - 34);
+  x.strokeStyle = '#243446'; x.fillStyle = '#8ea3b8'; x.font = '11px system-ui'; for (let v = 0; v <= vmax; v += 40) { x.beginPath(); x.moveTo(40, Y(v)); x.lineTo(W - 10, Y(v)); x.stroke(); x.fillText(v, 6, Y(v) + 4); }
+  const stepKm = Math.max(1, Math.round((s1 - s0) / 1000 / 12)); for (let k = Math.ceil(s0 / 1000 / stepKm) * stepKm; k * 1000 <= s1; k += stepKm) x.fillText(k + ' km', X(k * 1000) - 10, H - 6);
+  for (const st of R.stations) if (st.s >= s0 && st.s <= s1) { x.fillStyle = '#e6eef6'; x.fillRect(X(st.s), 4, 1, H - 26); x.save(); x.translate(X(st.s) + 3, 14); x.fillText(st.name, 0, 0); x.restore(); }
+  const LB = 25, b0 = Math.floor(s0 / LB), b1 = Math.min(R.limNominal.length - 1, Math.ceil(s1 / LB));
+  x.strokeStyle = 'rgba(200,210,220,.45)'; x.lineWidth = 1; x.beginPath(); for (let b = b0; b <= b1; b++) { const px = X(b * LB), py = Y(R.limNominal[b]); b === b0 ? x.moveTo(px, py) : x.lineTo(px, py); } x.stroke();
+  x.setLineDash([2, 3]); x.strokeStyle = 'rgba(240,180,0,.6)'; x.beginPath(); for (let b = b0; b <= b1; b++) { const px = X(b * LB), py = Y(Math.min(vmax, R.limCurve[b])); b === b0 ? x.moveTo(px, py) : x.lineTo(px, py); } x.stroke(); x.setLineDash([]);
+  x.lineWidth = 3; for (const z of R.speedZones) { if (z.s1 < s0 || z.s0 > s1) continue; x.strokeStyle = COL[z.src] || '#fff'; x.beginPath(); x.moveTo(X(Math.max(s0, z.s0)), Y(z.kmh)); x.lineTo(X(Math.min(s1, z.s1)), Y(z.kmh)); x.stroke(); }
+  if (sel != null) { x.fillStyle = '#c58bff'; x.fillRect(X(sel), 4, 2, H - 26); }
+  c.onclick = (e) => { const r = c.getBoundingClientRect(); const s = s0 + (e.clientX - r.left - 40) / (W - 50) * (s1 - s0); sel = Math.max(0, Math.min(R.L, s)); const z = R.zoneAt(sel); if (!$('#z0').value || $('#z1').value) { $('#z0').value = (sel / 1000).toFixed(2); $('#z1').value = ''; } else $('#z1').value = (sel / 1000).toFixed(2);
+    $('#info').textContent = `km ${(sel / 1000).toFixed(2)}: ${z.kmh} km/h – ${z.src} (${z.conf}) – ${z.why} · R≈${Math.round(R.radiusAt(sel))} m`; draw(); }; }
+$('#add').onclick = () => { const k0 = +$('#z0').value, k1 = +$('#z1').value, v = +$('#zv').value; if (!(k1 > k0) || !(v >= 10)) return alert('Vul van/tot (km) en een snelheid in.');
+  const P = (s) => { const f = R.frame(s); return R.unproject(f.x, f.z).map(n => +n.toFixed(6)); }; ov.push({ km0: k0, km1: k1, kmh: v, why: $('#zw').value.trim() || 'handmatig', a: P(k0 * 1000), b: P(k1 * 1000) }); build(); draw(); };
+$('#saveLocal').onclick = () => { localStorage.setItem(key(), JSON.stringify(ov)); alert(`Opgeslagen: ${ov.length} eigen zone(s) worden gebruikt bij je volgende rit op ${data.name || data.id}.`); };
+$('#clear').onclick = () => { if (confirm('Alle eigen zones van deze route wissen?')) { ov = []; localStorage.removeItem(key()); build(); draw(); } };
+$('#export').onclick = () => { const out = { route: data.id, exported: new Date().toISOString(), speedOverrides: ov.map(z => ({ a: z.a, b: z.b, kmh: z.kmh, why: z.why })) }; const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(out, null, 1)], { type: 'application/json' })); a.download = `speed-overrides-${data.id}.json`; a.click(); };
+$('#imp').onchange = async (e) => { const f = e.target.files[0]; if (!f) return; const j = JSON.parse(await f.text()); if (j.route !== data.id && !confirm(`Bestand is voor ${j.route}, toch laden?`)) return; ov = (j.speedOverrides || []).map(z => ({ ...z, km0: 0, km1: 0 })); build();
+  for (const z of ov) { const [ax, az] = R.project(...z.a), [bx, bz] = R.project(...z.b); z.km0 = (R.nearest(ax, az, 6)?.s || 0) / 1000; z.km1 = (R.nearest(bx, bz, 6)?.s || 0) / 1000; } listOv(); draw(); };
+$('#route').onchange = load; $('#mode').onchange = () => { build(); draw(); }; $('#km0').onchange = draw; $('#km1').onchange = draw; addEventListener('resize', draw);
+await load();
+</script></body></html>

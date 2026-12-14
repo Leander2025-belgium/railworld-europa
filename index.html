@@ -15,7 +15,7 @@
   <canvas id="showroom"></canvas>
   <div class="menuPanel">
    <header class="brand"><div class="logo" aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="9" y="6" width="30" height="30" rx="8" fill="currentColor"/><rect x="14" y="11" width="20" height="10" rx="2" fill="#0b1118"/><circle cx="17" cy="28" r="2.6" fill="#0b1118"/><circle cx="31" cy="28" r="2.6" fill="#0b1118"/><path d="M13 36 7 44M35 36l6 8M10 41h28" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></div>
-    <div><h1>RailWorld Europe</h1><div class="ver"><span class="pill">9.4</span>Online Platform</div><p data-i18n="menu.sub"></p></div></header>
+    <div><h1>RailWorld Europe</h1><div class="ver"><span class="pill">9.5</span>Ultimate Realism &amp; Platform</div><p data-i18n="menu.sub"></p></div></header>
    <div class="cta">
     <button id="btnContinue" class="big primary" data-i18n="menu.continue" hidden></button>
     <button id="btnNew" class="big primary" data-i18n="menu.new"></button>
@@ -108,7 +108,9 @@
     var sc = document.createElement('script'); sc.type = 'module'; sc.src = 'src/main.js'; document.body.appendChild(sc);
   }
   // lokaal (bestand, eigen server uit de ZIP) of desktopschil: geen poort
-  var onPlatform = /^https?:$/.test(location.protocol) && /^\/play(\/|$)/.test(location.pathname) && !window.__RW_HOST;
+  // 9.5 desktopapp met server: dezelfde poort; /api gaat via het hoofdproces (token), betaalde inhoud wordt daar gecontroleerd
+  var DESK = window.__RW_HOST && window.__RW_HOST.kind === 'electron' && window.__RW_HOST.server ? window.__RW_HOST.server : '';
+  var onPlatform = !!DESK || (/^https?:$/.test(location.protocol) && /^\/play(\/|$)/.test(location.pathname) && !window.__RW_HOST);
   if (!onPlatform) { start({ mode: 'standalone' }); return; }
   var csrf = null;
   function api(method, path, body) {
@@ -119,7 +121,7 @@
   function el(tag, attrs, kids) { var e = document.createElement(tag); for (var k in attrs || {}) { if (k === 'text') e.textContent = attrs[k]; else if (k.slice(0, 2) === 'on') e.addEventListener(k.slice(2), attrs[k]); else e.setAttribute(k, attrs[k]); } (kids || []).forEach(function (c) { if (c) e.appendChild(c); }); return e; }
   function show(kids) { box.textContent = ''; kids.forEach(function (k) { if (k) box.appendChild(k); }); gate.hidden = false; var f = box.querySelector('input'); if (f) setTimeout(function () { f.focus(); }, 30); }
   function errBox() { return el('div', { class: 'err', role: 'alert' }); }
-  function acct(hash) { return '/' + lang + '/account/' + (hash || ''); }
+  function acct(hash) { return DESK + '/' + lang + '/account/' + (hash || ''); }
   function fmtDate(d) { try { return new Date(d).toLocaleDateString(lang); } catch (e) { return String(d); } }
   function saveGrace(sess, lic) {
     var until = Date.now() + GRACE_DAYS * 864e5; if (lic.expiresAt) until = Math.min(until, new Date(lic.expiresAt).getTime());
@@ -156,6 +158,15 @@
       el('button', { class: 'ghost', type: 'button', text: L.retry, onclick: check }), logoutBtn()]);
   }
   function offlineView() {
+    if (DESK && !offlineView.tried) { offlineView.tried = true; // desktop: ondertekende offline licentie (gecontroleerd in het hoofdproces)
+      fetch('/__rw_desktop/offline', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (j) {
+        if (!j.ok) { offlineView.tried = 'none'; return offlineView(); }
+        var until = j.payload.exp * 1000;
+        show([el('h1', { id: 'rwGateT', text: L.t }), el('p', { text: L.offline + fmtDate(until) + '.' }),
+          el('button', { type: 'button', text: L.start, onclick: function () { start({ mode: 'offline', user: { username: '' }, license: { valid: true, type: j.payload.typ, entitlements: j.payload.ent, offlineUntil: until } }); } }),
+          el('button', { class: 'ghost', type: 'button', text: L.retry, onclick: function () { offlineView.tried = false; check(); } })]);
+      }).catch(function () { offlineView.tried = 'none'; offlineView(); }); return; }
+    if (DESK) return show([el('h1', { id: 'rwGateT', text: L.t }), el('p', { text: L.noconn }), el('button', { type: 'button', text: L.retry, onclick: function () { offlineView.tried = false; check(); } })]);
     var g = null; try { g = JSON.parse(localStorage.getItem(GRACE_KEY) || 'null'); } catch (e) { }
     if (g && g.until > Date.now()) {
       show([el('h1', { id: 'rwGateT', text: L.t }), el('p', { text: L.offline + fmtDate(g.until) + '.' }),

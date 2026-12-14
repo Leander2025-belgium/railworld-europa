@@ -112,6 +112,31 @@ export function registerStoreRoutes(app, { sources = {} } = {}) {
     bic: i.bic || '–', reference: i.reference || '', days: String(i.payWithinDays || 14), confirmationNo: o.confirmation_no || '', link: `${cfg.publicUrl}/account/#orders`,
     test: i.test ? '\n\n*** TESTBESTELLING – NIET BETALEN / TEST ORDER – DO NOT PAY ***' : '', seller: [i.seller?.name, i.seller?.address, i.seller?.companyNo].filter(Boolean).join(' · ') }; };
 
+  // ================================================================ 9.5 Store 3.0: herinneringen en automatisch annuleren
+  // Alleen openstaande overschrijvingen (awaiting_payment). Dit zet NOOIT iets op betaald: betalingen bevestigt uitsluitend een beheerder.
+  // Elke stap is een voorwaardelijke UPDATE (… AND status/reminders_sent = verwacht), dus twee gelijktijdige sweeps sturen niets dubbel.
+  const TERMS0 = { reminderDays: [7], autoCancel: true, graceDays: 7 };
+  const terms = async () => { const s = (await app.settings()).store_terms || {}; return { ...TERMS0, ...s, reminderDays: (Array.isArray(s.reminderDays) ? s.reminderDays : TERMS0.reminderDays).map(Number).filter(d => d > 0 && d <= 60).sort((a, b) => a - b).slice(0, 3) }; };
+  const DAY = 86400000; const dueOf = (o) => new Date(new Date(o.created_at).getTime() + (+(o.instructions?.payWithinDays) || 14) * DAY);
+  async function sweep(now = new Date()) {
+    const T = await terms(); const out = { reminded: 0, cancelled: 0 };
+    const open = await db.all(`SELECT * FROM orders WHERE status = 'awaiting_payment' AND provider = 'bank_transfer' ORDER BY created_at LIMIT 500`);
+    for (const o of open) {
+      const due = dueOf(o), age = (now - new Date(o.created_at)) / DAY;
+      if (T.autoCancel && now.getTime() > due.getTime() + (+T.graceDays || 0) * DAY) {
+        const c = await db.one(`UPDATE orders SET status = 'cancelled', cancelled_at = now(), cancel_reason = 'automatisch: betaaltermijn verstreken', updated_at = now()
+          WHERE id = $1 AND status = 'awaiting_payment' RETURNING *`, [o.id]); if (!c) continue;
+        await db.q('INSERT INTO audit_log (actor_id, action, target_type, target_id, data) VALUES (NULL, $1, $2, $3, $4)', ['system.store.auto_cancel', 'order', o.id, JSON.stringify({ orderNo: o.order_no, due: due.toISOString() })]);
+        if (o.user_id) await mailUser(o.user_id, 'order_cancelled', mailVars(c)); out.cancelled++; continue; }
+      const k = o.reminders_sent || 0; if (k >= T.reminderDays.length || age < T.reminderDays[k] || now > due) continue;
+      const u = await db.one(`UPDATE orders SET reminders_sent = $2, last_reminder_at = now(), updated_at = now() WHERE id = $1 AND status = 'awaiting_payment' AND reminders_sent = $3 RETURNING *`, [o.id, k + 1, k]); if (!u) continue;
+      if (o.user_id) await mailUser(o.user_id, 'order_reminder', { ...mailVars(u), dueDate: due.toISOString().slice(0, 10), cancelNote: T.autoCancel ? ` (${T.graceDays} d)` : '' }); out.reminded++;
+    }
+    return out;
+  }
+  app.store.sweep = sweep; app.store.terms = terms;
+  if (process.env.NODE_ENV !== 'test') { const tm = setInterval(() => sweep().catch(e => app.metrics?.error?.(e, 'store:sweep')), 3600000); tm.unref?.(); }
+
   // ================================================================ publiek / speler
   const productRows = () => db.all(`SELECT p.id, p.name, p.description, p.price_cents, p.currency, p.days, p.features, p.sort, p.highlight, p.license_type_id,
       t.name AS license_name, t.entitlements, t.device_limit, t.save_slots, t.default_days
@@ -236,6 +261,13 @@ export function registerStoreRoutes(app, { sources = {} } = {}) {
     await saveSetting('commercial_sources', cur, ctx); await app.audit(ctx, 'admin.store.sources', 'setting', 'commercial_sources', cur); return { ok: true };
   }, O);
 
+  // 9.5: betaaltermijn-instellingen (herinneringen, automatisch annuleren); de termijn zelf staat bij de verkopergegevens (payWithinDays)
+  r.get('/api/admin/store/terms', async () => ({ terms: await terms() }), A);
+  r.put('/api/admin/store/terms', async (ctx) => { const b = ctx.body || {};
+    const rd = Array.isArray(b.reminderDays) ? b.reminderDays.map(Number) : null; if (!rd || rd.length > 3 || rd.some(d => !Number.isInteger(d) || d < 1 || d > 60)) throw new HttpError(400, 'invalid_terms', 'herinneringen: maximaal 3, elk 1–60 dagen');
+    const g = Number(b.graceDays); if (!Number.isInteger(g) || g < 0 || g > 60) throw new HttpError(400, 'invalid_terms', 'extra dagen: 0–60');
+    const v = { reminderDays: [...new Set(rd)].sort((a, c) => a - c), autoCancel: !!b.autoCancel, graceDays: g }; await saveSetting('store_terms', v, ctx); await app.audit(ctx, 'admin.store.terms', 'setting', 'store_terms', v); return { ok: true, terms: v }; }, A);
+  r.post('/api/admin/store/sweep', async (ctx) => { const r2 = await sweep(); await app.audit(ctx, 'admin.store.sweep', 'setting', 'store_terms', r2); return r2; }, A);
   r.post('/api/admin/store/open', async (ctx) => {
     await stepUp(ctx); const mode = ctx.body?.mode === 'live' ? 'live' : 'test'; const st = await state();
     if (!st.bank.iban || !st.bank.beneficiary) throw new HttpError(409, 'store_not_ready', 'stel eerst de bankgegevens in', { missing: ['bank'] });

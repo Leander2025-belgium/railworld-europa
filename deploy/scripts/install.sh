@@ -21,7 +21,7 @@ preflight "$SRC"
 if [ "$YES" != 1 ]; then read -r -p "RailWorld installeren in $RW_DIR (web :$WEB_PORT, api :$API_PORT)? [j/N] " a; [[ "$a" =~ ^[jJyY] ]] || die "afgebroken"; fi
 
 log "mappen aanmaken in $RW_DIR"
-mkdir -p "$RW_DIR"/{releases,config,database,backups,logs/status,scripts,assets/downloads}
+mkdir -p "$RW_DIR"/{releases,config,database,backups,logs/status,scripts,downloads}
 chmod 750 "$RW_DIR"; chmod 700 "$RW_DIR/config" "$RW_DIR/backups"
 # .env alleen aanmaken als die nog niet bestaat (een herinstallatie overschrijft nooit bestaande instellingen of geheimen)
 set_env() { sed -i "s#^$1=.*#$1=$2#" "$RW_DIR/.env"; }
@@ -49,7 +49,7 @@ fi
 if [ ! -f "$RW_DIR/config/license_signing_key.pem" ]; then
   openssl genpkey -algorithm ed25519 -out "$RW_DIR/config/license_signing_key.pem"; ok "Ed25519-ondertekeningssleutel voor offline licenties aangemaakt (blijft op de server)"; fi
 chown 1000:1000 "$RW_DIR/config/license_signing_key.pem"; chmod 400 "$RW_DIR/config/license_signing_key.pem"
-[ -f "$RW_DIR/assets/downloads/downloads.json" ] || echo '[]' > "$RW_DIR/assets/downloads/downloads.json"
+ensure_downloads_dir
 
 ID="$(date -u +%Y%m%d-%H%M%S)"
 stage_release "$SRC" "$ID"; activate_release "$ID"; ok "release $ID geactiveerd"
