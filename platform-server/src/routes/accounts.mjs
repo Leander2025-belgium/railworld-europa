@@ -215,7 +215,7 @@ export function registerAccountRoutes(app) {
       licenses: await q('SELECT l.id, l.type_id, l.source, l.starts_at, l.expires_at, l.revoked_at, l.revoke_reason, l.created_at FROM licenses l WHERE l.user_id = $1'),
       licenseHistory: await q('SELECT license_id, action, data, at FROM license_history WHERE user_id = $1 ORDER BY at'),
       saves: (await q(`SELECT slot, name, version, size, sha256, summary, updated_at, convert_from(data, 'UTF8') AS data FROM saves WHERE user_id = $1`)).map(s => ({ ...s, data: safeJson(s.data) })),
-      orders: await q('SELECT id, product_id, amount_cents, currency, status, test_mode, billing, created_at, paid_at, refunded_at FROM orders WHERE user_id = $1'),
+      orders: await q('SELECT id, order_no, product_id, product_snapshot, amount_cents, currency, status, test_mode, payment_ref, consent, billing, created_at, received_at, paid_at, activated_at, cancelled_at, refunded_at, confirmation_no FROM orders WHERE user_id = $1'),
       tickets: await q('SELECT t.id, t.kind, t.subject, t.status, t.created_at, (SELECT json_agg(json_build_object(\'staff\', m.staff, \'body\', m.body, \'at\', m.created_at) ORDER BY m.id) FROM ticket_messages m WHERE m.ticket_id = t.id) AS messages FROM tickets t WHERE t.user_id = $1'),
       playStats: (await q('SELECT seconds, km, sessions, last_play FROM play_stats WHERE user_id = $1'))[0] || null };
     await app.audit(ctx, 'account.export', 'user', id);

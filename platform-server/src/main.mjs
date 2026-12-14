@@ -10,6 +10,7 @@ import { registerSaveRoutes } from './routes/saves.mjs';
 import { registerAdminRoutes } from './routes/admin.mjs';
 import { registerPaymentRoutes } from './routes/payments.mjs';
 import { registerPublicRoutes } from './routes/public.mjs';
+import { registerStoreRoutes } from './routes/store.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 
@@ -36,8 +37,11 @@ export async function startServer({ cfg = loadConfig(), log = console.log, liste
   registerSaveRoutes(app);
   registerAdminRoutes(app);
   registerPaymentRoutes(app, { fetchImpl });
+  // 9.4.1 winkel (bankoverschrijving). Het bronnenregister bepaalt welke live bronnen bij echte verkoop uit moeten.
+  let SOURCES = {}; try { SOURCES = (await import(path.join(HERE, '..', '..', 'server', 'hub', 'sources.mjs'))).SOURCES; } catch (e) { log('[store] bronnenregister niet geladen: ' + e.message); }
+  registerStoreRoutes(app, { sources: SOURCES });
   if (hub) {
-    const hubRoute = async (ctx) => { const r = await hub.handle(ctx.url.pathname, ctx.url); return { status: r.code, body: r.body, headers: { 'Cache-Control': 'no-store' } }; };
+    const hubRoute = async (ctx) => { hub.blocked = await app.store.blockedSources(); const r = await hub.handle(ctx.url.pathname, ctx.url); return { status: r.code, body: r.body, headers: { 'Cache-Control': 'no-store' } }; };
     app.router.get('/api/v1/:rest*', hubRoute, { public: true, rate: { name: 'hub', rps: 10, burst: 40 } });
   }
 

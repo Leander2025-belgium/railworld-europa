@@ -148,7 +148,7 @@ export function registerAdminRoutes(app) {
   // ---------------------------------------------------------------- game: instellingen, versies, inhoud, nieuws, aankondigingen
   const SETTING_KEYS = { maintenance: v => ({ enabled: !!v.enabled, message: String(v.message || '').slice(0, 300) }), registration: v => ({ open: v.open !== false }),
     beta_features: v => Object.fromEntries(Object.entries(v || {}).filter(([k]) => /^[a-z0-9_]{1,40}$/.test(k)).slice(0, 50).map(([k, x]) => [k, !!x])),
-    shop: v => ({ enabled: !!v.enabled }),
+    // 'shop' (winkel openen/sluiten) gaat via /api/admin/store/open|close met extra controles (routes/store.mjs)
     free_license_on_signup: v => ({ type: v.type ? String(v.type) : null, days: v.days ? intIn(v.days, 1, 36500) : null }) };
   r.get('/api/admin/settings', async () => ({ settings: await app.settings() }), S);
   r.put('/api/admin/settings/:key', async (ctx) => {

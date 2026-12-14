@@ -29,7 +29,7 @@ export const T = {
     terms: ['Een licentie is persoonlijk en geeft gebruiksrecht, geen eigendom van de software of de assets.', 'Misbruik (delen van accounts boven de apparaatlimiet, omzeilen van de licentiecontrole) kan leiden tot blokkering.', 'Live gegevens komen van derden en kunnen ontbreken of fout zijn; het spel valt dan terug op simulatie.', 'Gedownloade browserbestanden kunnen technisch niet volledig tegen kopiëren beschermd worden; dat maakt kopiëren niet toegestaan.'],
     newsEmpty: 'Nog geen nieuws.', changelogNote: 'De wijzigingslijst wordt in het Nederlands bijgehouden.',
     footer: 'RailWorld Europe · gegevens © OpenStreetMap-bijdragers, Overture Maps Foundation en andere bronnen (zie licenties in het spel)',
-    shopText: 'De winkel is voorbereid maar werkt in deze versie alleen met testbetalingen. Licenties worden momenteel gratis uitgedeeld door de beheerder.',
+    shopText: 'Kies een editie: Demo, Standard of Premium. Je betaalt via bankoverschrijving met een unieke gestructureerde mededeling. Zodra wij de betaling op onze rekening hebben ontvangen en bevestigd, staat je licentie automatisch op je account – zonder code.',
   },
   en: {
     homeNav: 'Home',
@@ -55,7 +55,7 @@ export const T = {
     terms: ['A licence is personal and grants a right of use, not ownership of the software or assets.', 'Abuse (sharing accounts beyond the device limit, bypassing licence checks) may lead to blocking.', 'Live data comes from third parties and may be missing or wrong; the game then falls back to simulation.', 'Downloaded browser files cannot technically be fully protected against copying; that does not make copying permitted.'],
     newsEmpty: 'No news yet.', changelogNote: 'The changelog is maintained in Dutch.',
     footer: 'RailWorld Europe · data © OpenStreetMap contributors, Overture Maps Foundation and other sources (see licences in the game)',
-    shopText: 'The shop is prepared but only works with test payments in this version. Licences are currently handed out free of charge by the administrator.',
+    shopText: 'Choose an edition: Demo, Standard or Premium. You pay by bank transfer with a unique structured reference. As soon as we have received and confirmed the payment in our account, your licence appears on your account automatically – no code needed.',
   },
   fr: {
     homeNav: 'Accueil',
@@ -81,7 +81,7 @@ export const T = {
     terms: ['Une licence est personnelle et confère un droit d’utilisation, pas la propriété du logiciel ou des ressources.', 'Les abus (partage de compte au-delà de la limite d’appareils, contournement du contrôle de licence) peuvent entraîner un blocage.', 'Les données en direct proviennent de tiers et peuvent manquer ou être erronées ; le jeu passe alors en simulation.', 'Les fichiers téléchargés par le navigateur ne peuvent pas être entièrement protégés contre la copie ; cela n’autorise pas la copie.'],
     newsEmpty: 'Pas encore d’actualités.', changelogNote: 'La liste des modifications est tenue en néerlandais.',
     footer: 'RailWorld Europe · données © contributeurs OpenStreetMap, Overture Maps Foundation et autres sources (voir les licences dans le jeu)',
-    shopText: 'La boutique est préparée mais ne fonctionne qu’avec des paiements de test dans cette version. Les licences sont actuellement distribuées gratuitement par l’administrateur.',
+    shopText: 'Choisissez une édition : Demo, Standard ou Premium. Vous payez par virement avec une communication structurée unique. Dès que nous avons reçu et confirmé le paiement sur notre compte, votre licence apparaît automatiquement sur votre compte – sans code.',
   },
   de: {
     homeNav: 'Start',
@@ -107,6 +107,6 @@ export const T = {
     terms: ['Eine Lizenz ist persönlich und gewährt ein Nutzungsrecht, kein Eigentum an Software oder Assets.', 'Missbrauch (Kontoteilung über das Gerätelimit hinaus, Umgehen der Lizenzprüfung) kann zur Sperrung führen.', 'Live-Daten stammen von Dritten und können fehlen oder falsch sein; das Spiel wechselt dann zur Simulation.', 'Vom Browser geladene Dateien lassen sich technisch nicht vollständig gegen Kopieren schützen; Kopieren ist dadurch nicht erlaubt.'],
     newsEmpty: 'Noch keine Neuigkeiten.', changelogNote: 'Die Änderungsliste wird auf Niederländisch geführt.',
     footer: 'RailWorld Europe · Daten © OpenStreetMap-Mitwirkende, Overture Maps Foundation und weitere Quellen (siehe Lizenzen im Spiel)',
-    shopText: 'Der Shop ist vorbereitet, funktioniert in dieser Version aber nur mit Testzahlungen. Lizenzen werden derzeit kostenlos vom Administrator vergeben.',
+    shopText: 'Wähle eine Edition: Demo, Standard oder Premium. Du zahlst per Überweisung mit einer eindeutigen strukturierten Mitteilung. Sobald wir die Zahlung auf unserem Konto erhalten und bestätigt haben, erscheint deine Lizenz automatisch in deinem Konto – ohne Code.',
   },
 };

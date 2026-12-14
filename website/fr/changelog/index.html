@@ -7,7 +7,28 @@
 <a class="skip" href="#main">↓</a>
 <header class="top"><a class="brand" href="/fr/"><img src="/assets/icon.svg" alt="" width="28" height="28"><span>RailWorld Europe</span></a>
 <nav class="main-nav" aria-label="menu"><a href="/fr/">Accueil</a><a href="/fr/play/">Jouer en ligne</a><a href="/fr/screenshots/">Captures d’écran</a><a href="/fr/downloads/">Téléchargements</a><a href="/fr/news/">Actualités</a><a href="/fr/licenses/">Licences</a><a href="/fr/support/">Support</a><a href="/fr/status/">État des serveurs</a></nav><div class="langs"><a href="/nl/changelog/" hreflang="nl" lang="nl">NL</a><a href="/en/changelog/" hreflang="en" lang="en">EN</a><a href="/fr/changelog/" hreflang="fr" lang="fr" aria-current="true">FR</a><a href="/de/changelog/" hreflang="de" lang="de">DE</a></div><a class="btn small account-link" href="/fr/account/">Compte</a></header>
-<main id="main"><section class=""><h1>Modifications</h1><p class="small">La liste des modifications est tenue en néerlandais.</p><div class="md" lang="nl"><h3>9.3 – OPEN WORLD LIFE (branch <code>open-world-93</code>)</h3>
+<main id="main"><section class=""><h1>Modifications</h1><p class="small">La liste des modifications est tenue en néerlandais.</p><div class="md" lang="nl"><h3>9.4 – ONLINE PLATFORM (branch <code>online-platform-94</code>)</h3>
+<p>Installatie: <code>docs/DEPLOYMENT-94.md</code>. Wat ontbreekt of niet getest is: <code>LIMITATIONS.md</code> (sectie 9.4).</p>
+<ul>
+<li><strong>Platformserver (<code>platform-server/</code>):</strong> Node + PostgreSQL 16, zonder framework. Accounts (registratie, e-mailverificatie, wachtwoord vergeten/wijzigen, avatar, sessies, apparaten, login-geschiedenis, export, verwijdering), 2FA (TOTP) met herstelcodes, Argon2id, HttpOnly-cookies, CSRF-token, snelheidslimieten, accountvergrendeling, auditlog.</li>
+<li><strong>Licenties:</strong> zes types met rechten per route/land/trein, codes (alleen als hash bewaard), verlengen/upgraden/intrekken, apparaatlimieten, ondertekende offline licenties (Ed25519, privésleutel alleen op de server), tijdelijke downloadlinks (HMAC + nginx X-Accel, optioneel private R2).</li>
+<li><strong>Beschermde game:</strong> <code>/play/</code> controleert elk bestand via nginx <code>auth_request</code>; online-poort in de game (inloggen, 2FA, code inwisselen, 7 dagen offline-respijt). De ZIP/lokale versie blijft zonder account speelbaar.</li>
+<li><strong>Cloud Save:</strong> meerdere slots, versies, herstelpunten, conflictdetectie (baseVersion), offline saves die later synchroniseren.</li>
+<li><strong>Asset Streaming 2.0:</strong> per rit alleen route + trein ophalen, SHA-256, hervatten, reparatie, opslaglimiet; downloads met stilstand-bewaking en herhalen (lopen niet meer vast).</li>
+<li><strong>Website</strong> in NL/EN/FR/DE (home, over, spelen, downloads, nieuws, changelog, vereisten, screenshots, account, licenties, support, status, privacy, voorwaarden) en <strong>Control Center 2.0</strong> (<code>/admin/</code>, verplicht 2FA, zonder Docker-socket).</li>
+<li><strong>Betalingen:</strong> Mollie/Stripe alleen in testmodus; live geblokkeerd zonder expliciete toestemming.</li>
+<li><strong>Mobile Edition:</strong> rijhendel, knoppen, zwevende joystick, multi-touch, safe area, compacte HUD; profielen Mobile Battery Saver / Balanced / Quality / Tablet / Desktop Ultra.</li>
+<li><strong>Docker-installatie (<code>deploy/</code>):</strong> preflight (verandert niets), install, update met automatische rollback, rollback, dagelijkse en versleutelde back-ups, getest herstel, healthchecks, limieten, monitoring; raakt geen andere diensten of de Cloudflare-configuratie aan.</li>
+<li><strong>Gamefixes (F15):</strong></li>
+<ul>
+<li>zwevende bovenleiding in Oostende: masten ontbraken onder een &quot;hal&quot; die er niet is, en dunne draden vielen zonder anti-aliasing uiteen in streepjes (nu ook 1-pixellijnen);</li>
+<li>spoor liep voorbij het kopgebouw van kopstations door (uitloop in de routedata); het eindigt nu aan stootjukken, en de passagiersstart staat op het plein in plaats van op het spoor;</li>
+<li>omroepen, vertrekborden, binnenschermen en conducteur in de taal van het station (Vlaanderen NL, Wallonië FR, Brussel FR+NL, Oostkantons DE, Zwitserland per taalgebied, andere landen de landstaal) in plaats van altijd Duits;</li>
+<li>versie en aantallen in het menu kloppen weer (175 routes, 15 landen, 196 treintypes).</li>
+</ul>
+<li><strong>Belastingstest</strong> (<code>platform-server/test/loadtest.mjs</code>, alleen lokaal in de sandbox; <code>docs/tests-9.4/loadtest.md</code>). Gevonden en opgelost: deadlock in de verbindingspool bij gelijktijdige eerste cloud saves (100 VU&#39;s: 98× HTTP 500 → 0). nginx antwoordt bij een snelheidslimiet nu met 429 in plaats van 503.</li>
+</ul>
+<h3>9.3 – OPEN WORLD LIFE (branch <code>open-world-93</code>)</h3>
 <p>Plan en architectuur: <code>docs/PLAN-9.3.md</code>. Wat ontbreekt of benaderd is: <code>LIMITATIONS.md</code> (sectie 9.3).</p>
 <ul>
 <li><strong>Stadslaag (Reality World Engine 3.0, <code>src/city/</code>):</strong></li>
@@ -280,66 +301,6 @@
 <ul>
 <li><code>tools/coverage.mjs</code> schrijft <code>docs/coverage.json</code>, <code>docs/network_components.json</code> en <code>WORLD_COVERAGE.md</code>.</li>
 <li>Nieuwe documenten: <code>PERFORMANCE.md</code>, <code>WORLD_COVERAGE.md</code>, <code>COMPLETION_REPORT.md</code> en <code>PROGRESS.md</code>.</li>
-</ul>
-<h3>9.0.0 – BEYOND REALITY</h3>
-<h4>Spoorwegnetwerk (echte data, geen verzonnen verbindingen)</h4>
-<ul>
-<li><strong>28 nieuwe routes</strong> (4.014 km), gegenereerd met <code>tools/routegen</code> uit de echte OSM-spoorgraaf (Overture) en Terrarium-DEM:</li>
-<ul>
-<li><strong>België:</strong> Brussel-Zuid–Nijvel–Charleroi, Oostende–Brugge–Torhout–Roeselare–Kortrijk, Brugge–Zeebrugge, Antwerpen–Sint-Niklaas–Gent, Gent–Dendermonde–Mechelen, Hasselt–Mol–Herentals–Lier–Antwerpen, Hasselt–Diest–Aarschot–Leuven.</li>
-<li><strong>Duitsland:</strong> Köln–Düsseldorf–Duisburg–Essen–Bochum–Dortmund, Frankfurt–Hanau–Fulda, Fulda–Kassel–Göttingen–Hannover, Frankfurt–Aschaffenburg–Würzburg–Nürnberg, Nürnberg–Ingolstadt–München, München–Rosenheim–Salzburg, Mannheim–Stuttgart, Karlsruhe–Offenburg–Freiburg–Basel Bad Bf, Berlin–Wittenberg–Leipzig, Leipzig–Riesa–Dresden, Berlin–Stendal–Wolfsburg–Hannover, Hannover–Osnabrück, Osnabrück–Bad Bentheim–Hengelo–Amersfoort, Ulm–Augsburg–München, Hamburg–Bremen, Saarbrücken–Kaiserslautern–Mannheim.</li>
-<li><strong>Nederland:</strong> Utrecht–&#39;s-Hertogenbosch–Eindhoven.</li>
-<li><strong>Internationaal en overig:</strong> Brussel-Zuid–Lille-Europe (LGV 1), Paris Gare de Lyon–Lyon Part-Dieu (LGV Sud-Est), Basel SBB–Zürich HB, Salzburg–Linz–St. Pölten–Wien Hbf.</li>
-</ul>
-<li>Per route: landgebruik en gebouwen uit Overture/OSM, een dienstregeling volgens het patroon van het echte aanbod (gegenereerd, niet officieel), en compatibele standaardtreinen (spanning, beveiliging, toelating).</li>
-<li><strong>Omwegcontrole.</strong> Elke etappe is vergeleken met de afstand in vogelvlucht. Vijf omwegen door gaten in de graaf of de rijrichtingsvergrendeling zijn gecorrigeerd met echte tussenstations.</li>
-<li><strong>routegen:</strong></li>
-<ul>
-<li><code>surface</code>-stations sluiten stedelijke tunnelranden van meer dan 400 m binnen 3 km uit, zodat ICE&#39;s bij Frankfurt niet door de S-Bahn-tunnel rijden;</li>
-<li>nieuwe optie <code>exclude</code> in <code>RailNetwork.route</code>.</li>
-</ul>
-<li>Niet gemaakt, omdat de data ontbreekt:</li>
-<ul>
-<li>Paris–Strasbourg: Strasbourg-Ville staat niet in de stationsdata;</li>
-<li>routes naar Italië (Milaan), Tsjechië en Polen: die landen zijn niet geïmporteerd.</li>
-</ul>
-</ul>
-<h4>Motor en prestaties</h4>
-<ul>
-<li>Auto-exposure (<code>src/rendering/eyeAdapt.js</code>):</li>
-<ul>
-<li>één <code>readPixels</code> van 64×36 px per 0,5 s;</li>
-<li>licht → donker in ±2,5 s, donker → licht in ±0,6 s;</li>
-<li>begrensd op ×0,7–1,7; uit te schakelen in de instellingen.</li>
-</ul>
-<li>Profiel *Extreme Reality* (<code>extreme</code>) en namen van de profielen (Battery Saver … Extreme Reality).</li>
-<li>Een verborgen tabblad rendert en simuleert niets meer. Voorheen draaide het op 10 fps.</li>
-<li>Test die bewijst dat de fysica framerate-onafhankelijk is: 30/60/144 fps en haperende frames geven hetzelfde resultaat.</li>
-</ul>
-<h4>Weer</h4>
-<ul>
-<li>Nieuwe types: motregen, hagel (snelle korrels, bliksem) en rijp/vorst (bouwt op, wit waas, adhesie tot −30 %).</li>
-<li>WMO-codes 51–55 → motregen, 96/99 → hagel, helder en &lt; −1 °C → vorst.</li>
-<li>Het live weer wordt tijdens de reis elke 10 spelminuten opnieuw opgehaald bij het station dat het dichtst bij de trein ligt.</li>
-</ul>
-<h4>Voetgangers</h4>
-<ul>
-<li><code>game.navTargets()</code>/<code>navTo()</code> en een keuzelijst in de HUD: elk perron, winkels, ticketautomaat en uitgang.</li>
-<li>Derdepersoonscamera <code>tp</code> in passagiers- en conducteursmodus.</li>
-</ul>
-<h4>Wereldpakketten en offline</h4>
-<ul>
-<li><code>tools/worldpacks/build.mjs</code> maakt <code>data/packs/manifest.json</code>: 10 pakketten met SHA-256 per bestand.</li>
-<li><code>src/world/packs.js</code> is de downloadbeheerder. <code>sw.js</code> maakt offline spelen mogelijk.</li>
-</ul>
-<h4>Control Center 3.0</h4>
-<ul>
-<li>Live prestaties via BroadcastChannel.</li>
-<li>Dekking met doelen (25.000 km, 150 routes, 3.000 stations, 150 treinen) en datakwaliteit per route.</li>
-</ul>
-<h4>Titel</h4>
-<ul>
-<li>Het spel start als <strong>RAILWORLD EUROPE 9.0 — BEYOND REALITY</strong>. De oude titel &quot;Treinsimulator Deutschland 2.0&quot; in de HTML is vervangen.</li>
 </ul></div></section></main>
 <footer><nav><a href="/fr/about/">À propos</a><a href="/fr/requirements/">Configuration requise</a><a href="/fr/changelog/">Modifications</a><a href="/fr/licenses/">Licences</a><a href="/fr/privacy/">Confidentialité</a><a href="/fr/terms/">Conditions d’utilisation</a><a href="/fr/status/">État des serveurs</a><a href="/fr/shop/">Boutique</a></nav>
 <p>RailWorld Europe · données © contributeurs OpenStreetMap, Overture Maps Foundation et autres sources (voir les licences dans le jeu) · v9.4</p></footer>

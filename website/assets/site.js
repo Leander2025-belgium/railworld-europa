@@ -82,7 +82,7 @@ async function dashboard(root, m) {
   if (!u.emailVerified) root.append(msg([U.notVerified, ' '].join(''), 'err'), h('button', { class: 'btn small', onclick: async (e) => { await api('POST', '/auth/resend-verification', {}); e.target.textContent = U.sent; } }, U.resend));
   if (u.role !== 'player') root.append(h('p', {}, h('a', { class: 'btn', href: '/admin/' }, 'Control Center')));
   const tabs = h('div', { class: 'tabs', role: 'tablist' }); const body = h('div');
-  const T = { license: [U.license, () => licensePanel(body)], saves: [U.saves, () => savesPanel(body)], downloads: [U.downloads, () => downloadsPanel(body)], profile: [U.profile, () => profilePanel(body, u)], security: [U.security, () => securityPanel(body, u)], data: [U.data, () => dataPanel(body)] };
+  const T = { license: [U.license, () => licensePanel(body)], orders: [U.S.myOrders, () => ordersPanel(body)], saves: [U.saves, () => savesPanel(body)], downloads: [U.downloads, () => downloadsPanel(body)], profile: [U.profile, () => profilePanel(body, u)], security: [U.security, () => securityPanel(body, u)], data: [U.data, () => dataPanel(body)] };
   const show = async (k) => { for (const b of tabs.children) b.setAttribute('aria-selected', b.dataset.k === k); body.replaceChildren(h('p', {}, U.loading)); try { body.replaceChildren(); await T[k][1](); } catch (e) { body.replaceChildren(msg(e.message)); } };
   for (const [k, [l]] of Object.entries(T)) tabs.append(h('button', { role: 'tab', 'data-k': k, onclick: () => show(k) }, l));
   root.append(tabs, body); show(location.hash.slice(1) in T ? location.hash.slice(1) : 'license');
@@ -164,14 +164,71 @@ async function viewSupport(root) {
       if (t.status !== 'closed') det.append(form([h('label', {}, U.reply, h('textarea', { name: 'body', required: true }))], U.send, async (v) => { await api('POST', `/support/tickets/${t.id}/reply`, v); return '✓'; })); });
     list.append(det); }
 }
+// ---------------------------------------------------------------- winkel (9.4.1): bankoverschrijving, licentie pas na bevestiging door de beheerder
+const S = U.S || {};
+const money = (c, cur = 'EUR') => (c / 100).toLocaleString(LANG, { style: 'currency', currency: cur });
+const stLabel = (s) => S.statuses?.[s] || s;
+const stClass = (s) => s === 'license_active' || s === 'paid' ? 'ok' : s === 'awaiting_payment' || s === 'payment_received' ? 'warn' : 'bad';
+function copyBtn(text) { return h('button', { class: 'btn small', type: 'button', onclick: async (e) => { try { await navigator.clipboard.writeText(text); e.target.textContent = S.copied; } catch { } } }, S.copy); }
+// betaalinstructies (momentopname van de bestelling: bedrag, begunstigde, IBAN, BIC, mededeling)
+function instructionsBlock(o) {
+  const i = o.instructions || {}; const row = (k, v, copy) => h('tr', {}, h('th', {}, k), h('td', {}, h('b', { class: 'mono' }, v)), h('td', {}, copy ? copyBtn(copy) : ''));
+  return h('div', { class: 'instructions' },
+    i.test ? msg(S.testOrder, 'err') : null,
+    h('h3', {}, S.instrTitle), h('p', {}, S.instrText),
+    h('div', { class: 'table-wrap' }, h('table', {},
+      row(S.amount, money(i.amountCents ?? o.amountCents, i.currency || o.currency), ((i.amountCents ?? o.amountCents) / 100).toFixed(2)),
+      row(S.beneficiary, i.beneficiary || '–', i.beneficiary), row(S.iban, i.ibanFormatted || i.iban || '–', i.iban), i.bic ? row(S.bic, i.bic, i.bic) : null,
+      row(S.reference, i.reference || o.reference || '–', i.reference || o.reference),
+      row(S.orderNo, o.orderNo, null), row(S.orderDate, fmtDate(o.createdAt), null))),
+    h('p', { class: 'small' }, (S.payWithin || '').replace('{d}', i.payWithinDays || 14), ' ', S.proofNote),
+    i.extra ? h('p', { class: 'small', style: 'white-space:pre-wrap' }, i.extra) : null,
+    i.seller?.name ? h('p', { class: 'small' }, `${S.seller}: ${[i.seller.name, i.seller.address, i.seller.companyNo && `${S.company} ${i.seller.companyNo}`, i.seller.vatNo && `${S.vat} ${i.seller.vatNo}`].filter(Boolean).join(' · ')}`) : null,
+    i.vatNote ? h('p', { class: 'small' }, i.vatNote) : null);
+}
+function orderCard(o, reload) {
+  const c = h('article', { class: 'card order', id: 'order-' + o.id },
+    h('div', { class: 'order-head' }, h('h2', {}, `${o.product} – ${money(o.amountCents, o.currency)}`), h('span', { class: 'pill ' + stClass(o.status) }, stLabel(o.status))),
+    h('p', { class: 'small' }, `${S.orderNo} ${o.orderNo || '–'} · ${S.orderDate} ${fmtDate(o.createdAt)}`, o.reference ? ` · ${S.reference} ${o.reference}` : '', o.test ? ` · ${S.testOrder}` : ''));
+  if (o.status === 'awaiting_payment') {
+    c.append(instructionsBlock(o), h('p', {}, h('button', { class: 'btn small', onclick: () => print() }, S.print), ' ',
+      h('button', { class: 'btn small danger', onclick: async (e) => { if (!confirm(S.cancelConfirm)) return; e.target.disabled = true; try { await api('POST', `/shop/orders/${o.id}/cancel`, {}); reload(); } catch (err) { c.append(msg(err.message)); e.target.disabled = false; } } }, S.cancelOrder)));
+  }
+  if (o.confirmationNo) c.append(h('p', {}, h('span', { class: 'pill ok' }, `${S.confirmationNo} ${o.confirmationNo}`), ' ', h('small', {}, `${S.receivedAt} ${fmtDate(o.receivedAt)}`, o.activatedAt ? ` · ${S.activatedAt} ${fmtDate(o.activatedAt)}` : '')));
+  if (o.status === 'license_active' && !o.confirmationNo) c.append(h('p', { class: 'small' }, `${S.activatedAt} ${fmtDate(o.activatedAt)}`));
+  if (o.cancelledAt) c.append(h('p', { class: 'small' }, fmtDate(o.cancelledAt)));
+  if (o.refundedAt) c.append(h('p', { class: 'small' }, `${stLabel('refunded')}: ${fmtDate(o.refundedAt)}`));
+  return c;
+}
+async function ordersPanel(body) {
+  const [d, l] = await Promise.all([api('GET', '/shop/orders'), api('GET', '/licenses')]);
+  const reload = () => { body.replaceChildren(); ordersPanel(body).catch(e => body.append(msg(e.message))); };
+  const act = l.licenses.filter(x => x.active);
+  body.append(card(S.licenses, act.length ? h('ul', {}, ...act.map(x => h('li', {}, h('span', { class: 'pill ok' }, x.name), ' ', x.expires_at ? `${U.validUntil} ${fmtDay(x.expires_at)}` : U.permanent))) : h('p', {}, U.noLicense)));
+  if (!d.orders.length) return body.append(card(S.myOrders, h('p', {}, S.noOrders), h('a', { class: 'btn', href: `/${LANG}/shop/` }, U.products)));
+  body.append(h('h2', {}, S.myOrders)); for (const o of d.orders) body.append(orderCard(o, reload));
+  const hl = hashParams().get('order'); if (hl) document.getElementById('order-' + hl)?.scrollIntoView();
+}
 async function viewShop(root) {
-  const d = await api('GET', '/shop/products'); if (d.testMode) root.append(msg(U.testMode, 'err'));
-  if (!d.enabled) return root.append(h('p', {}, U.shopClosed));
-  const m = await me(); const p = hashParams();
-  if (p.get('order') && m) { try { const o = await api('GET', '/shop/orders/' + p.get('order')); root.append(msg(`${U.orders}: ${o.order.status}`, o.order.status === 'paid' ? 'ok' : 'err')); } catch { } }
-  if (p.get('test-checkout')) root.append(msg('Testkassa: een beheerder rondt deze testbestelling af in het Control Center (Betalingen).', 'ok'));
-  root.append(h('div', { class: 'features' }, ...d.products.map(x => h('article', {}, h('h2', {}, x.name), h('p', {}, x.description), h('p', {}, h('b', {}, (x.price_cents / 100).toLocaleString(LANG, { style: 'currency', currency: x.currency }))),
-    m ? form([field(U.discount, { name: 'discountCode', autocomplete: 'off' })], U.buy, async (v) => { const r = await api('POST', '/shop/orders', { productId: x.id, discountCode: v.discountCode || undefined, billing: {} }); if (r.checkoutUrl) location.href = r.checkoutUrl; return r.status; }) : h('a', { class: 'btn', href: `/${LANG}/account/` }, U.login)))));
+  const d = await api('GET', '/shop/products'); const m = await me();
+  if (d.mode === 'test' && d.canOrder) root.append(msg(S.staffTest, 'err'));
+  if (!d.canOrder) root.append(msg(S.closed, 'err'));
+  const result = h('div', { id: 'shop-result' });
+  root.append(h('div', { class: 'features editions' }, ...d.products.map(x => {
+    const free = x.price_cents === 0;
+    const art = h('article', { class: x.highlight ? 'highlight' : '' }, h('h2', {}, x.name), h('p', { class: 'price' }, h('b', {}, free ? S.free : money(x.price_cents, x.currency))), h('p', {}, x.description),
+      Array.isArray(x.features) && x.features.length ? h('ul', {}, ...x.features.map(f => h('li', {}, f))) : null);
+    if (!d.canOrder) return art;
+    if (!m) { art.append(h('a', { class: 'btn', href: `/${LANG}/account/?next=${encodeURIComponent(location.pathname)}` }, S.loginToOrder)); return art; }
+    const fields = [h('label', { class: 'check' }, h('input', { type: 'checkbox', name: 'terms', required: true }), h('span', {}, S.consentTerms, d.seller?.termsUrl ? [' ', h('a', { href: d.seller.termsUrl, target: '_blank', rel: 'noopener' }, '↗')] : ' ', !d.seller?.termsUrl ? h('a', { href: `/${LANG}/terms/` }, '↗') : null))];
+    if (!free) fields.push(h('label', { class: 'check' }, h('input', { type: 'checkbox', name: 'immediate', required: true }), h('span', {}, S.consentImmediate)), field(U.discount, { name: 'discountCode', autocomplete: 'off' }));
+    art.append(form(fields, free ? S.getFree : S.order, async (v) => {
+      const r = await api('POST', '/shop/orders', { productId: x.id, discountCode: v.discountCode || undefined, consent: { terms: v.terms === 'on', immediate: v.immediate === 'on' } });
+      const o = r.order; result.replaceChildren(msg(o.status === 'license_active' ? S.activated : S.placed, 'ok'), orderCard(o, () => location.reload()), h('p', {}, h('a', { class: 'btn', href: `/${LANG}/account/#orders` }, S.viewOrders)));
+      result.scrollIntoView({ behavior: 'smooth' }); return null; }));
+    return art; })), result);
+  if (d.seller?.name) root.append(h('p', { class: 'small' }, `${S.seller}: ${[d.seller.name, d.seller.address, d.seller.companyNo && `${S.company} ${d.seller.companyNo}`, d.seller.email].filter(Boolean).join(' · ')}`));
+  if (d.vatNote) root.append(h('p', { class: 'small' }, d.vatNote));
 }
 
 const VIEWS = { account: viewAccount, licenses: viewLicenses, downloads: viewDownloads, play: viewPlay, status: viewStatus, news: (r) => viewNews(r, false), 'news-mini': (r) => viewNews(r, true), support: viewSupport, shop: viewShop };

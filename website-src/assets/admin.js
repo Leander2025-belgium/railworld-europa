@@ -71,8 +71,8 @@ const TABS = {
     const st = (await api('GET', '/admin/settings')).settings;
     m.append(h('div', { class: 'grid2' },
       card('Onderhoudsmodus', form([['enabled', 'onderhoud aan (spelers geweigerd, beheer werkt)', { type: 'checkbox', checked: st.maintenance?.enabled }], ['message', 'bericht', { value: st.maintenance?.message || '' }]], 'Opslaan', (v) => api('PUT', '/admin/settings/maintenance', v).then(() => 'Opgeslagen.'))),
-      card('Registratie en winkel', form([['open', 'registratie open', { type: 'checkbox', checked: st.registration?.open !== false }]], 'Opslaan', (v) => api('PUT', '/admin/settings/registration', v).then(() => 'Opgeslagen.')),
-        form([['enabled', 'winkel open (alleen testbetalingen)', { type: 'checkbox', checked: st.shop?.enabled }]], 'Opslaan', (v) => api('PUT', '/admin/settings/shop', v).then(() => 'Opgeslagen.')),
+      card('Registratie', form([['open', 'registratie open', { type: 'checkbox', checked: st.registration?.open !== false }]], 'Opslaan', (v) => api('PUT', '/admin/settings/registration', v).then(() => 'Opgeslagen.')),
+        h('p', { class: 'small' }, 'De winkel opent en sluit je in het tabblad Winkel.'),
         form([['type', 'gratis licentie bij registratie', { type: 'select', value: st.free_license_on_signup?.type || '', options: [['', 'geen'], ...TYPES.map(t => [t.id, t.name])] }], ['days', 'dagen (leeg = standaard)', { type: 'number', value: st.free_license_on_signup?.days || '' }]], 'Opslaan', (v) => api('PUT', '/admin/settings/free_license_on_signup', { type: v.type || null, days: v.days || null }).then(() => 'Opgeslagen.'))),
       card('Bètafuncties', form([['flags', 'functies (komma-gescheiden namen die aan staan)', { value: Object.entries(st.beta_features || {}).filter(([, x]) => x).map(([k]) => k).join(', ') }]], 'Opslaan', (v) => api('PUT', '/admin/settings/beta_features', Object.fromEntries(v.flags.split(',').map(x => x.trim()).filter(Boolean).map(k => [k, true]))).then(() => 'Opgeslagen.'))),
       card('Aankondiging', form([['message', 'tekst', { required: true }], ['level', 'soort', { type: 'select', options: [['info', 'info'], ['warning', 'waarschuwing'], ['maintenance', 'onderhoud']] }], ['endsAt', 'eindigt op', { type: 'datetime-local' }]], 'Plaatsen', (v) => api('POST', '/admin/announcements', { ...v, endsAt: v.endsAt || null }).then(() => 'Geplaatst.')))));
@@ -96,12 +96,86 @@ const TABS = {
       return det; })); };
     sel.addEventListener('change', load); m.append(card('Tickets, fouten, feedback en meldingen', sel, res)); await load();
   }],
-  payments: ['Betalingen', async (m) => {
-    const [o, p, dc] = await Promise.all([api('GET', '/admin/orders'), api('GET', '/admin/products'), api('GET', '/admin/discounts')]);
-    m.append(msg('Alleen testmodus. Echte betalingen pas na expliciete toestemming van de eigenaar en controle van alle commerciële licenties (PAYMENTS_ALLOW_LIVE).'));
+  store: ['Winkel', async (m) => {
+    const owner = ME.user.role === 'owner', admin = owner || ME.user.role === 'admin';
+    const d = await api('GET', '/admin/store');
+    const MODE = { closed: ['Gesloten', 'bad'], test: ['Testmodus (alleen beheerders kunnen bestellen)', 'warn'], live: ['Echte verkoop', 'ok'] };
+    const MISS = { payments_allow_live: 'PAYMENTS_ALLOW_LIVE staat niet in /srv/railworld/.env (eigenaarsbevestiging dat alle commerciële licenties zijn nagekeken)', bank: 'bankgegevens ontbreken', seller: 'verkopergegevens onvolledig (naam, adres, e-mail, ondernemingsnummer, btw-vermelding)', checklist: 'commerciële checklist niet volledig afgevinkt: ' + d.openItems.join(', ') };
+    const eur = (c, cur = 'EUR') => (c / 100).toLocaleString('nl-BE', { style: 'currency', currency: cur });
+    const cents = (v) => { const n = Math.round(parseFloat(String(v).replace(/\s/g, '').replace(',', '.')) * 100); return Number.isFinite(n) ? n : NaN; };
+    const code = ['code', '2FA-code (verplicht, verse code uit je authenticator-app)', { inputmode: 'numeric', autocomplete: 'one-time-code', required: true, pattern: '[0-9]{6}' }];
+    const [mo, cl] = MODE[d.mode];
+    m.append(card('Status van de winkel', h('p', {}, h('span', { class: 'pill ' + cl }, mo), ' ', h('small', {}, `e-mail: ${d.mail}`)),
+      d.missing.length ? h('div', {}, h('p', {}, 'Nog nodig voor echte verkoop:'), h('ul', {}, ...d.missing.map(x => h('li', {}, MISS[x] || x)))) : h('p', {}, msg('Alle voorwaarden voor echte verkoop zijn vervuld.', 'ok')),
+      d.blocked.length ? h('p', { class: 'small' }, 'Uitgeschakeld voor commercieel gebruik: ' + d.blocked.join(', ')) : null,
+      owner ? form([['mode', 'openen als', { type: 'select', value: 'test', options: [['test', 'testmodus (alleen beheerders, niets betalen)'], ['live', 'echte verkoop']] }], code], 'Winkel openen', async (v) => { await api('POST', '/admin/store/open', v); await show('store'); }) : h('p', { class: 'small' }, 'Alleen de eigenaar kan de winkel openen.'),
+      d.mode !== 'closed' && admin ? h('p', {}, act('Winkel sluiten', () => confirm('Winkel sluiten? Openstaande bestellingen blijven bevestigbaar.') && api('POST', '/admin/store/close', {}), 'btn small danger')) : null));
+
+    // ---- openstaande bestellingen: betaling bevestigen
+    const open = (await api('GET', '/admin/store/orders?status=awaiting_payment')).orders;
+    m.append(card(`Openstaande bestellingen (${open.length})`, h('p', { class: 'small' }, 'Bevestig pas als het bedrag effectief op de bankrekening staat. Een betalingsbewijs of screenshot van de klant is geen bevestigde betaling. Bedrag en mededeling moeten overeenkomen.'),
+      ...open.map(o => h('details', {}, h('summary', {}, `${o.order_no} · ${eur(o.amount_cents, o.currency)} · ${o.reference} · ${o.email || '–'} · ${dt(o.created_at)}${o.test_mode ? ' · TEST' : ''}`),
+        h('p', {}, `${o.product_snapshot?.name || o.product_id} · account ${o.username || '–'} (${o.email || '–'})`),
+        admin ? form([['amount', `ontvangen bedrag in euro (verwacht ${eur(o.amount_cents, o.currency)})`, { required: true, inputmode: 'decimal' }], ['reference', `mededeling op het rekeninguittreksel (verwacht ${o.reference})`, { autocomplete: 'off' }], ['bankDate', 'datum op het rekeninguittreksel', { type: 'date' }], ['payerName', 'naam van de betaler'], ['refOverride', 'mededeling ontbreekt of wijkt af, maar ik heb de betaling handmatig gekoppeld', { type: 'checkbox' }], ['note', 'toelichting (verplicht bij handmatig koppelen)']], 'Betaling bevestigen en licentie activeren',
+          async (v) => { const amountCents = cents(v.amount); if (!confirm(`Bevestig je dat ${eur(amountCents)} voor ${o.order_no} op de rekening is ontvangen? De licentie wordt meteen geactiveerd.`)) return 'Niet bevestigd.';
+            const r = await api('POST', `/admin/store/orders/${o.id}/confirm`, { ...v, amountCents, bankDate: v.bankDate || null }); setTimeout(() => show('store'), 1500);
+            return `OK – status ${r.status}, bevestiging ${r.confirmationNo}${r.mailed ? ', e-mail verstuurd' : ', geen e-mail verstuurd'}${r.license ? '' : ' – LET OP: account inactief, licentie niet geactiveerd'}`; }) : null,
+        admin ? h('p', {}, act('Annuleren', async () => { const r = prompt('Reden van annulering'); if (r !== null) await api('POST', `/admin/store/orders/${o.id}/cancel`, { reason: r }); }, 'btn small danger')) : null))));
+
+    // ---- alle bestellingen
+    const ST = { awaiting_payment: 'Wacht op betaling', payment_received: 'Betaling ontvangen', license_active: 'Licentie geactiveerd', cancelled: 'Geannuleerd', refunded: 'Terugbetaald', paid: 'Betaald (9.4)', pending: 'In behandeling', created: 'Aangemaakt', failed: 'Mislukt', canceled: 'Geannuleerd', expired: 'Verlopen' };
+    const sel = h('select', {}, h('option', { value: '' }, 'alle statussen'), ...Object.entries(ST).slice(0, 5).map(([k, l]) => h('option', { value: k }, l))); const q = h('input', { placeholder: 'zoek bestelnummer, mededeling of e-mail' }); const res = h('div');
+    const load = async () => { const r = await api('GET', `/admin/store/orders?status=${sel.value}&q=${encodeURIComponent(q.value)}`);
+      res.replaceChildren(table(r.orders, [['nr.', x => x.order_no || '–'], ['datum', x => dt(x.created_at)], ['account', x => x.email || '–'], ['editie', x => x.product_snapshot?.name || x.product_id], ['bedrag', x => eur(x.amount_cents, x.currency)], ['mededeling', x => x.reference || '–'],
+        ['status', x => h('span', { class: 'pill ' + (x.status === 'license_active' ? 'ok' : x.status === 'awaiting_payment' || x.status === 'payment_received' ? 'warn' : 'bad') }, (ST[x.status] || x.status) + (x.test_mode ? ' (test)' : ''))],
+        ['betaling', x => x.payment ? `${eur(x.payment.amount_cents)} ${x.payment.bank_date ? dt(x.payment.bank_date) : ''} ${x.payment.ref_override ? '(handmatig)' : ''}` : x.confirmation_no || ''],
+        ['', x => !admin ? '' : x.status === 'payment_received' ? act('Licentie activeren', () => api('POST', `/admin/store/orders/${x.id}/activate`, {})) : x.status === 'cancelled' && x.provider === 'bank_transfer' ? act('Heropenen', () => api('POST', `/admin/store/orders/${x.id}/reopen`, {}))
+          : (x.status === 'license_active' || x.status === 'payment_received') && x.provider === 'bank_transfer' ? act('Terugbetaling registreren', async () => { const a = prompt(`Teruggestort bedrag in euro (max. ${eur(x.amount_cents)}). Stort eerst zelf terug via je bank; dit trekt de licentie in.`, (x.amount_cents / 100).toFixed(2)); if (a === null) return; const n = prompt('Notitie (bv. datum en reden)') || ''; if (prompt('Typ REFUND ter bevestiging') !== 'REFUND') return; await api('POST', `/admin/store/orders/${x.id}/refund`, { amountCents: cents(a), note: n, confirm: 'REFUND' }); }, 'btn small danger') : '']])); };
+    sel.addEventListener('change', load); q.addEventListener('change', load);
+    m.append(card('Alle bestellingen', h('div', { class: 'cta' }, sel, q, admin ? h('a', { class: 'btn small', href: '/api/admin/store/orders.csv', download: true }, 'Exporteren (CSV)') : null), res)); await load();
+
+    // ---- omzet
+    const rv = await api('GET', '/admin/store/revenue'), rt = await api('GET', '/admin/store/revenue?test=1');
+    const rev = (r) => h('div', {}, h('p', {}, `ontvangen ${eur(r.total.received)} · terugbetaald ${eur(r.total.refunded)} · netto ${eur(r.total.net)} · openstaand ${r.open.n} (${eur(r.open.cents)})`),
+      table(r.months, [['maand', x => x.month], ['bestellingen', x => x.orders], ['ontvangen', x => eur(x.received)], ['terugbetaald', x => eur(x.refunded)]]), table(r.products, [['editie', x => x.product_id], ['bestellingen', x => x.orders], ['ontvangen', x => eur(x.received)]]));
+    m.append(h('div', { class: 'grid2' }, card('Omzet (echte bestellingen)', rev(rv), h('p', { class: 'small' }, rv.note)), card('Testbestellingen', rev(rt))));
+
+    // ---- producten
+    const p = await api('GET', '/admin/products');
+    m.append(card('Edities (producten)', h('p', { class: 'small' }, 'Toegangsrechten komen van het licentietype (tabblad Licenties → Licentietypes). Een prijswijziging geldt niet voor al geplaatste bestellingen.'),
+      ...p.products.map(x => h('details', {}, h('summary', {}, `${x.name} – ${eur(x.price_cents, x.currency)} – ${x.license_type_id}${x.active ? '' : ' (inactief)'}`),
+        form([['name', 'naam', { value: x.name }], ['priceEur', 'prijs in euro (incl. btw)', { value: (x.price_cents / 100).toFixed(2), inputmode: 'decimal' }], ['licenseTypeId', 'licentietype (toegangsrechten)', { type: 'select', value: x.license_type_id, options: TYPES.map(t => [t.id, `${t.name} – ${t.entitlements.join(', ')}`]) }],
+          ['days', 'looptijd in dagen (leeg = permanent)', { type: 'number', value: x.days ?? '' }], ['description', 'omschrijving', { type: 'textarea', value: x.description }], ['features', 'kenmerken (één per regel)', { type: 'textarea', value: (x.features || []).join('\n') }],
+          ['sort', 'volgorde', { type: 'number', value: x.sort ?? 100 }], ['highlight', 'uitgelicht', { type: 'checkbox', checked: x.highlight }], ['active', 'te koop', { type: 'checkbox', checked: x.active }]], 'Opslaan',
+          (v) => api('PUT', '/admin/products/' + x.id, { ...v, priceCents: cents(v.priceEur), days: v.days || null, sort: +v.sort }).then(() => 'Opgeslagen.'))))));
+
+    if (!owner) return m.append(msg('Bankgegevens, verkopergegevens, checklist en databronnen kan alleen de eigenaar wijzigen.', 'ok'));
+    // ---- bankgegevens (alleen eigenaar, verse 2FA-code)
+    const b = d.bank || {};
+    m.append(h('div', { class: 'grid2' },
+      card('Bankgegevens', b.iban ? h('p', {}, `${b.beneficiary} · ${b.iban.replace(/(.{4})/g, '$1 ').trim()}${b.bic ? ' · ' + b.bic : ''}`, h('br'), h('small', {}, `gewijzigd ${dt(b.updatedAt)}`)) : msg('Nog geen bankgegevens. Zonder bankgegevens blijft de winkel gesloten.'),
+        h('p', { class: 'small' }, 'Wijzigingen worden gelogd en alle eigenaars krijgen een e-mail. Nieuwe gegevens gelden alleen voor nieuwe bestellingen.'),
+        form([['beneficiary', 'begunstigde (naam rekeninghouder)', { value: b.beneficiary || '', required: true }], ['iban', 'IBAN', { value: b.iban || '', required: true, autocomplete: 'off' }], ['bic', 'BIC (optioneel)', { value: b.bic || '' }], ['bankName', 'bank (optioneel)', { value: b.bankName || '' }], code], 'Bankgegevens opslaan',
+          async (v) => { await api('PUT', '/admin/store/bank', v); setTimeout(() => show('store'), 1200); return 'Opgeslagen.'; })),
+      card('Verkopergegevens', form([['name', 'naam / handelsnaam', { value: d.seller.name || '' }], ['address', 'adres', { value: d.seller.address || '' }], ['country', 'land (BE, NL …)', { value: d.seller.country || '' }], ['email', 'contact-e-mail', { type: 'email', value: d.seller.email || '' }],
+        ['companyNo', 'ondernemingsnummer', { value: d.seller.companyNo || '' }], ['vatNo', 'btw-nummer (optioneel)', { value: d.seller.vatNo || '' }], ['vatNote', 'btw-vermelding bij de prijzen (bv. "incl. 21 % btw" of "vrijgesteld – kleine onderneming")', { value: d.seller.vatNote || '' }],
+        ['payWithinDays', 'betaaltermijn in dagen', { type: 'number', value: d.seller.payWithinDays || 14 }], ['termsUrl', 'link naar de verkoopvoorwaarden', { value: d.seller.termsUrl || '' }], ['extraInstructions', 'extra betaalinstructies (optioneel)', { type: 'textarea', value: d.seller.extraInstructions || '' }]], 'Opslaan',
+        async (v) => { const r = await api('PUT', '/admin/store/seller', v); return r.complete ? 'Opgeslagen.' : 'Opgeslagen (nog onvolledig voor echte verkoop).'; }))));
+    // ---- commerciële checklist
+    const groups = [...new Set(d.checklist.map(i => i.group))];
+    const fields = d.checklist.flatMap(i => [[`done_${i.id}`, i.label, { type: 'checkbox', checked: !!i.state?.done }], [`note_${i.id}`, 'notitie / bewijs (waar vastgelegd)', { value: i.state?.note || '' }]]);
+    m.append(card('Commerciële checklist (vóór echte verkoop)', h('p', { class: 'small' }, `Rubrieken: ${groups.join(' · ')}. Zie docs/STORE-941.md. Afvinken is jouw verklaring; de server controleert alleen dat alles is afgevinkt.`),
+      form(fields, 'Checklist opslaan', (v) => api('PUT', '/admin/store/checklist', { items: Object.fromEntries(d.checklist.map(i => [i.id, { done: !!v['done_' + i.id], note: v['note_' + i.id] || '' }])) }).then(r => r.open.length ? 'Opgeslagen; nog open: ' + r.open.join(', ') : 'Opgeslagen; alles afgevinkt.'))));
+    // ---- databronnen
+    m.append(card('Databronnen en commercieel gebruik', h('p', { class: 'small' }, 'Bij echte verkoop schakelt de server elke live bron zonder commerciële toestemming uit. Vink een bron alleen aan als je schriftelijke toestemming of een betaald abonnement hebt.'),
+      table(d.sources, [['bron', x => `${x.name || x.id}`], ['licentie', x => x.license || ''], ['standaard', x => x.autoOk ? 'commercieel toegestaan' : 'geen toestemming'], ['toestemming', x => x.granted ? `✓ ${x.granted.note} (${dt(x.granted.at)})` : '–'],
+        ['', x => x.autoOk ? '' : x.granted ? act('Intrekken', () => api('PUT', '/admin/store/sources', { sources: { [x.id]: { granted: false } } }), 'btn small danger') : act('Toestemming vastleggen…', async () => { const n = prompt(`Toestemming voor ${x.id}: wie, wanneer, waar vastgelegd?`); if (n) await api('PUT', '/admin/store/sources', { sources: { [x.id]: { granted: true, note: n } } }); })]])));
+  }],
+  payments: ['Betalingen/korting', async (m) => {
+    const [o, dc] = await Promise.all([api('GET', '/admin/orders'), api('GET', '/admin/discounts')]);
+    m.append(msg('Bestellingen via bankoverschrijving, producten en bankgegevens staan in het tabblad Winkel. Hieronder: alle bestellingen (ook oude 9.4-testbetalingen) en kortingscodes.', 'ok'));
     m.append(card('Bestellingen', table(o.orders, [['datum', x => dt(x.created_at)], ['account', x => x.email || '–'], ['product', x => x.product_id], ['bedrag', x => (x.amount_cents / 100).toFixed(2) + ' ' + x.currency], ['provider', x => x.provider + (x.test_mode ? ' (test)' : '')], ['status', x => x.status],
       ['', x => x.status === 'pending' && x.provider === 'test' ? h('span', {}, act('Test: betaald', () => api('POST', `/payments/test/${x.id}/complete`, { outcome: 'paid' })), ' ', act('Test: mislukt', () => api('POST', `/payments/test/${x.id}/complete`, { outcome: 'failed' }))) : x.status === 'paid' ? act('Terugbetalen', () => confirm('Terugbetalen en licentie intrekken?') && api('POST', `/admin/orders/${x.id}/refund`, {}), 'btn small danger') : '']])));
-    m.append(card('Producten', ...p.products.map(x => h('details', {}, h('summary', {}, `${x.name} – ${(x.price_cents / 100).toFixed(2)} € ${x.active ? '' : '(inactief)'}`), form([['name', 'naam', { value: x.name }], ['licenseTypeId', 'licentietype', { type: 'select', value: x.license_type_id, options: TYPES.map(t => [t.id, t.name]) }], ['days', 'dagen (leeg = permanent)', { type: 'number', value: x.days ?? '' }], ['priceCents', 'prijs in cent', { type: 'number', value: x.price_cents }], ['description', 'omschrijving', { value: x.description }], ['active', 'actief', { type: 'checkbox', checked: x.active }]], 'Opslaan', (v) => api('PUT', '/admin/products/' + x.id, { ...v, priceCents: +v.priceCents, days: v.days || null }).then(() => 'Opgeslagen.'))))));
     m.append(card('Kortingscodes', table(dc.discounts, [['code', x => x.code], ['korting', x => x.percent ? x.percent + ' %' : (x.amount_cents / 100).toFixed(2) + ' €'], ['gebruik', x => `${x.uses}/${x.max_uses ?? '∞'}`], ['vervalt', x => dt(x.expires_at)], ['actief', x => x.active ? '✓' : '–']]),
       form([['code', 'code', { required: true }], ['percent', 'percentage', { type: 'number', min: 1, max: 100 }], ['amountCents', 'of vast bedrag (cent)', { type: 'number' }], ['maxUses', 'max. gebruik', { type: 'number' }], ['expiresAt', 'vervalt op', { type: 'date' }], ['active', 'actief', { type: 'checkbox', checked: true }]], 'Opslaan', (v) => api('PUT', '/admin/discounts/' + encodeURIComponent(v.code), v).then(() => 'Opgeslagen.'))));
   }],
@@ -121,10 +195,10 @@ const TABS = {
 function licActions(l) { if (l.revoked_at) return act('Herstellen', () => api('POST', `/admin/licenses/${l.id}/restore`, {}));
   return h('span', {}, act('+30 d', () => api('POST', `/admin/licenses/${l.id}/extend`, { days: 30 })), ' ', l.expires_at ? act('Permanent', () => api('POST', `/admin/licenses/${l.id}/permanent`, {})) : '', ' ', act('Upgrade…', async () => { const t = prompt('Nieuw type (' + TYPES.map(x => x.id).join(', ') + ')'); if (t) await api('POST', `/admin/licenses/${l.id}/upgrade`, { typeId: t }); }), ' ', act('Intrekken', async () => { const r = prompt('Reden'); if (r !== null) await api('POST', `/admin/licenses/${l.id}/revoke`, { reason: r }); }, 'btn small danger')); }
 
-let TYPES = []; let current = 'dashboard';
+let TYPES = []; let ME = null; let current = 'dashboard';
 async function show(k) { current = k; for (const b of $('#tabs').children) b.setAttribute('aria-current', b.dataset.k === k ? 'page' : null) || (b.dataset.k !== k && b.removeAttribute('aria-current')); const m = $('#admin'); m.replaceChildren(h('p', {}, 'Laden…')); try { const box = h('div'); await TABS[k][1](box); m.replaceChildren(box); } catch (e) { m.replaceChildren(msg(e.message)); } }
 (async () => {
-  let me; try { me = await api('GET', '/auth/session'); if (!me.user) throw 0; CSRF = me.session.csrf; } catch { $('#admin').replaceChildren(msg('Niet ingelogd.'), h('a', { class: 'btn primary', href: '/nl/account/?next=/admin/' }, 'Inloggen')); return; }
+  let me; try { me = await api('GET', '/auth/session'); if (!me.user) throw 0; CSRF = me.session.csrf; ME = me; } catch { $('#admin').replaceChildren(msg('Niet ingelogd.'), h('a', { class: 'btn primary', href: '/nl/account/?next=/admin/' }, 'Inloggen')); return; }
   if (me.user.role === 'player') { $('#admin').replaceChildren(msg('Geen beheerrechten.')); return; }
   if (!me.user.mfaEnabled) { $('#admin').replaceChildren(msg('Beheer vereist tweestapsverificatie. Schakel die eerst in bij Account → Beveiliging.'), h('a', { class: 'btn primary', href: '/nl/account/#security' }, 'Naar beveiliging')); return; }
   try { TYPES = (await api('GET', '/admin/license-types')).types; } catch (e) { $('#admin').replaceChildren(msg(e.message)); return; }

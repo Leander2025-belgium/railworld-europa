@@ -175,20 +175,13 @@ test('2FA voor spelers: inloggen vraagt tweede stap, herstelcode eenmalig', asyn
   const e = client(srv.url); await e.post('/api/auth/login', { login: 'olga', password: PW }); r = await e.post('/api/auth/mfa', { recoveryCode: rec[0] }); assert.equal(r.status, 401, 'herstelcode al gebruikt');
 });
 
-test('testbetaling: winkel dicht, bestelling, alleen beheerder rondt af, idempotent, terugbetaling trekt in', async () => {
+test('winkel 9.4.1: standaard dicht, oude winkelschakelaar en testcheckout werken niet voor overschrijvingen', async () => {
   const a = await makeAdmin(); const { c } = await registerVerified(srv, 'piet');
-  let r = await c.post('/api/shop/orders', { productId: 'premium' }); assert.equal(r.status, 403); assert.equal(r.data.error, 'shop_closed');
-  r = await a.c.put('/api/admin/settings/shop', { enabled: true }); assert.equal(r.status, 200);
-  r = await c.post('/api/shop/orders', { productId: 'premium', billing: { name: 'Piet', country: 'BE' } }); assert.equal(r.status, 200); assert.equal(r.data.testMode, true); const oid = r.data.orderId;
-  r = await c.post(`/api/payments/test/${oid}/complete`, { outcome: 'paid' }); assert.equal(r.status, 403, 'speler kan testbetaling niet zelf afronden');
-  r = await a.c.post(`/api/payments/test/${oid}/complete`, { outcome: 'paid' }); assert.equal(r.data.paid, true);
-  r = await a.c.post(`/api/payments/test/${oid}/complete`, { outcome: 'paid' }); assert.equal(r.data.already, true, 'tweede keer geen tweede licentie');
-  assert.equal((await srv.db.one(`SELECT count(*)::int n FROM licenses WHERE order_id = $1`, [oid])).n, 1);
-  r = await c.get('/api/licenses/check'); assert.equal(r.data.type, 'premium');
-  r = await a.c.post(`/api/admin/orders/${oid}/refund`); assert.equal(r.status, 200); srv.app.invalidateContent();
-  r = await c.get('/api/licenses/check'); assert.equal(r.data.valid, false, 'terugbetaling trekt licentie in');
+  let r = await c.get('/api/shop/products'); assert.equal(r.data.open, false); assert.ok(r.data.products.some(p => p.id === 'demo'));
+  r = await c.post('/api/shop/orders', { productId: 'premium', consent: { terms: true, immediate: true } }); assert.equal(r.status, 403); assert.equal(r.data.error, 'shop_closed');
+  r = await a.c.put('/api/admin/settings/shop', { enabled: true }); assert.notEqual(r.status, 200, 'algemene instellingen kunnen de winkel niet openen');
+  r = await c.get('/api/shop/products'); assert.equal(r.data.open, false);
   r = await c.req('POST', '/api/payments/webhook/stripe', '{"id":"evt_1"}', { headers: { 'content-type': 'application/json', 'stripe-signature': 't=1,v1=00' } }); assert.equal(r.status, 403);
-  await a.c.put('/api/admin/settings/shop', { enabled: false });
 });
 
 test('gegevensexport en account verwijderen', async () => {

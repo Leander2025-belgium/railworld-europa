@@ -26,3 +26,9 @@ input,select,textarea{font:inherit;padding:10px;border-radius:8px;border:1px sol
 .pill{display:inline-block;padding:2px 10px;border-radius:999px;font-size:.85rem;border:1px solid currentColor}.pill.ok{color:var(--ok)}.pill.bad{color:var(--bad)}.pill.warn{color:var(--warn)}
 .codes{font-family:ui-monospace,Menlo,monospace;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:4px}.qr svg{background:#fff;padding:8px;border-radius:8px;max-width:240px}
 .center{text-align:center;padding-top:15vh}.md h2{margin-top:1.4em}.md code{font-size:.9em}
+/* 9.4.1 winkel en bestellingen */
+.editions article{display:flex;flex-direction:column;gap:6px}.editions article.highlight{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc) inset}.editions .price{font-size:1.5rem;margin:0}.editions ul{padding-left:18px;margin:4px 0}
+.editions form{margin-top:auto}.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;word-break:break-all}
+.instructions{border:1px dashed var(--acc);border-radius:var(--r);padding:12px;margin:10px 0}.instructions th{text-align:left;font-weight:normal;color:var(--muted);padding-right:10px}
+.order-head{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}.order-head h2{margin:0;font-size:1.15rem}
+@media print{.top,footer,.tabs,.btn,form{display:none!important}.instructions{border-color:#000}body{background:#fff;color:#000}}
