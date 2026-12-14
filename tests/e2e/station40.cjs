@@ -3,6 +3,7 @@
 // Gebruik: NODE_PATH=... node tests/e2e/station40.cjs [uitvoermap] [webgl2|webgpu]
 const { chromium } = require('playwright'); const path = require('path'); const fs = require('fs');
 const { serve, BASE: BASE0, SECURE_BASE } = require('./serve.cjs'); const RND = process.argv[3] || 'webgl2'; const BASE = RND === 'webgpu' ? SECURE_BASE : BASE0;
+const ST = process.env.STATION || 'oostende'; // 9.3: STATION=brugge voor het tweede Stations 4.0-model
 (async () => {
   const OUT = process.argv[2] || '.'; fs.mkdirSync(OUT, { recursive: true });
   const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--enable-unsafe-webgpu', '--use-webgpu-adapter=swiftshader'] });
@@ -12,14 +13,14 @@ const { serve, BASE: BASE0, SECURE_BASE } = require('./serve.cjs'); const RND = 
   await p.goto(BASE + 'index.html' + (RND === 'webgpu' ? '?gpuOffscreen' : '')); await p.waitForFunction(() => window.__app && window.__app.data, null, { timeout: 90000 });
   const res = { renderer: RND, steps: [] }; let fail = 0; const step = (k, v, ok = true) => { res.steps.push([k, v, ok]); console.log(ok ? 'OK  ' : 'FOUT', k, JSON.stringify(v)); if (!ok) fail++; };
   for (const [name, hour] of [['dag', 11], ['avond', 21.75]]) {
-    await p.evaluate(c => window.__app.start(c), { mode: 'passenger', route: 'oostende-brussel', from: 'oostende', dir: 1, time: hour * 3600, season: 'summer', weather: 'clear', dynamicWeather: false, traffic: false, events: false, world: 'sim' });
+    await p.evaluate(c => window.__app.start(c), { mode: 'passenger', route: 'oostende-brussel', from: ST, dir: 1, time: hour * 3600, season: 'summer', weather: 'clear', dynamicWeather: false, traffic: false, events: false, world: 'sim' });
     await p.waitForFunction(() => window.__game && window.__game.running && window.__game.player?.space && window.__game.world?.city, null, { timeout: 600000, polling: 1000 });
-    const v = await p.evaluate(() => { const g = window.__game, sv = g.stationViews.get('oostende'), n = sv.nodes.plaza, e = sv.nodes.entrance; const a = sv.toWorld(n.x, n.y, n.z), c = sv.toWorld(e.x, e.y, e.z);
+    const v = await p.evaluate((ST) => { const g = window.__game, sv = g.stationViews.get(ST), n = sv.nodes.plaza, e = sv.nodes.entrance; const a = sv.toWorld(n.x, n.y, n.z), c = sv.toWorld(e.x, e.y, e.z);
       const dx = a.x - c.x, dz = a.z - c.z, L = Math.hypot(dx, dz); const x = a.x + dx / L * 38, z = a.z + dz / L * 38; const ok = g.enterCity(x, z, Math.atan2(-dz, -dx)); g.setCam('fp'); g.cam.yaw = g.player.yaw; g.cam.pitch = 0.16;
-      const grp = sv.group.getObjectByName('landmark:oostende'); let tris = 0; grp?.traverse(o => { if (o.isMesh) tris += (o.geometry.index ? o.geometry.index.count : o.geometry.attributes.position.count) / 3; }); return { ok, tris: Math.round(tris), space: g.player.space.kind }; });
+      const grp = sv.group.getObjectByName('landmark:' + ST); let tris = 0; grp?.traverse(o => { if (o.isMesh) tris += (o.geometry.index ? o.geometry.index.count : o.geometry.attributes.position.count) / 3; }); return { ok, tris: Math.round(tris), space: g.player.space.kind }; }, ST);
     step('standpunt ' + name, v, v.ok !== false && v.tris > 20000); await p.waitForTimeout(6000);
-    await p.screenshot({ path: path.join(OUT, `station40_oostende_${name}_${RND}.png`), timeout: 300000 }).catch(e => step('screenshot', e.message, false));
+    await p.screenshot({ path: path.join(OUT, `station40_${ST}_${name}_${RND}.png`), timeout: 300000 }).catch(e => step('screenshot', e.message, false));
   }
   step('JS-fouten', errs.slice(0, 5), errs.length === 0);
-  res.pass = !fail; console.log(res.pass ? 'ALLES GESLAAGD' : 'MISLUKT (' + fail + ')'); fs.writeFileSync(path.join(OUT, `station40_${RND}.json`), JSON.stringify(res, null, 1)); await b.close(); process.exit(res.pass ? 0 : 1);
+  res.pass = !fail; console.log(res.pass ? 'ALLES GESLAAGD' : 'MISLUKT (' + fail + ')'); fs.writeFileSync(path.join(OUT, `station40_${ST === 'oostende' ? '' : ST + '_'}${RND}.json`), JSON.stringify(res, null, 1)); await b.close(); process.exit(res.pass ? 0 : 1);
 })();

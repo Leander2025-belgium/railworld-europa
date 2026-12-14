@@ -12,7 +12,7 @@ import { mat, colorMat, emissiveMat } from '../rendering/materials.js';
 import { canvasTexture } from '../rendering/textures.js';
 
 let IMAT = null;
-function interiorMats() { // drie interieurs als textuur (getekend, geen externe assets)
+export function interiorMats() { // drie interieurs als textuur (getekend, geen externe assets)
   if (IMAT) return IMAT; const room = (wall, floor, draw) => canvasTexture(128, 128, (g, w, h) => {
     const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#2a241c'); gr.addColorStop(0.12, wall); gr.addColorStop(0.7, wall); gr.addColorStop(0.72, floor); gr.addColorStop(1, '#1c1814'); g.fillStyle = gr; g.fillRect(0, 0, w, h);
     g.fillStyle = 'rgba(255,236,190,.9)'; for (const x of [0.25, 0.75]) { g.beginPath(); g.arc(x * w, 0.1 * h, 6, 0, 7); g.fill(); } draw(g, w, h); });
@@ -29,12 +29,18 @@ function hallTex() { return HT || (HT = canvasTexture(256, 128, (g, w, h) => { c
   g.fillStyle = 'rgba(255,240,200,.95)'; for (let i = 0; i < 5; i++) { g.beginPath(); g.arc(25 + i * 52, 18, 7, 0, 7); g.fill(); } g.fillStyle = '#1d3a52'; g.fillRect(90, 40, 76, 26); g.fillStyle = '#ffd35a'; for (let r = 0; r < 4; r++) g.fillRect(95, 44 + r * 6, 50 + (r * 7) % 17, 2);
   g.fillStyle = '#3a2c20'; for (let i = 0; i < 6; i++) g.fillRect(10 + i * 42, 92, 30, 10); g.fillStyle = '#4b5560'; for (let i = 0; i < 9; i++) g.fillRect(14 + i * 27, 70 + (i % 3) * 3, 6, 20); })); }
 // 's avonds: interieurs, hal, naambord en uurwerk lichten op (aangeroepen vanuit game.updateAtmosphere)
-export function setStationNight(f) { if (IMAT) for (const m of IMAT) m.emissiveIntensity = 0.04 + f * 1.1; if (HALL) HALL.emissiveIntensity = 0.06 + f * 1.3; if (GLAZE) GLAZE.emissiveIntensity = f * 0.25; if (SIGN) SIGN.emissiveIntensity = 0.1 + f * 1.2; if (CLOCK) CLOCK.emissiveIntensity = 0.05 + f * 1.0; }
+export function setStationNight(f) { if (IMAT) for (const m of IMAT) m.emissiveIntensity = 0.04 + f * 1.1; if (HALL) HALL.emissiveIntensity = 0.06 + f * 1.3; if (GLAZE) GLAZE.emissiveIntensity = f * 0.25; if (SIGN) SIGN.emissiveIntensity = 0.1 + f * 1.2; if (CLOCK) CLOCK.emissiveIntensity = 0.05 + f * 1.0; for (const m of SIGNS.values()) m.emissiveIntensity = 0.1 + f * 1.2; for (const [m, b, k] of NIGHT) m.emissiveIntensity = b + f * k; }
+const NIGHT = []; export function nightMat(m, base = 0.05, k = 1.2) { NIGHT.push([m, base, k]); return m; } // 9.3: extra materialen die 's avonds oplichten
+// 9.3: naamborden voor andere Stations 4.0-modellen (zelfde nachtverlichting)
+const SIGNS = new Map();
+export function nameSign(text, bg = '#1f2a33', fg = '#f3e9cf', font = 'bold 44px Georgia, serif') { const k = text + bg + fg + font; if (SIGNS.has(k)) return SIGNS.get(k);
+  const t = canvasTexture(512, 64, (g, w, h) => { g.fillStyle = bg; g.fillRect(0, 0, w, h); g.fillStyle = fg; g.font = font; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(text, w / 2, h / 2 + 2); });
+  const m = new THREE.MeshStandardMaterial({ map: t, emissiveMap: t, emissive: 0xffffff, emissiveIntensity: 0.35, roughness: 0.6 }); SIGNS.set(k, m); return m; }
 let SIGN = null;
 function signMat() { if (SIGN) return SIGN; const t = canvasTexture(512, 64, (g, w, h) => { g.fillStyle = '#1f2a33'; g.fillRect(0, 0, w, h); g.fillStyle = '#f3e9cf'; g.font = 'bold 44px Georgia, serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('O O S T E N D E', w / 2, h / 2 + 2); });
   return SIGN = new THREE.MeshStandardMaterial({ map: t, emissiveMap: t, emissive: 0xffffff, emissiveIntensity: 0.35, roughness: 0.6 }); }
 let CLOCK = null;
-function clockMat() { if (CLOCK) return CLOCK; const t = canvasTexture(128, 128, (g, w) => { g.fillStyle = '#f6f2e6'; g.beginPath(); g.arc(64, 64, 62, 0, 7); g.fill(); g.strokeStyle = '#2b2b2b'; g.lineWidth = 4; g.stroke(); g.fillStyle = '#222';
+export function clockMat() { if (CLOCK) return CLOCK; const t = canvasTexture(128, 128, (g, w) => { g.fillStyle = '#f6f2e6'; g.beginPath(); g.arc(64, 64, 62, 0, 7); g.fill(); g.strokeStyle = '#2b2b2b'; g.lineWidth = 4; g.stroke(); g.fillStyle = '#222';
   for (let i = 0; i < 12; i++) { const a = i / 12 * Math.PI * 2; g.fillRect(64 + Math.sin(a) * 50 - 2, 64 - Math.cos(a) * 50 - 5, 4, 10); } g.lineWidth = 5; g.beginPath(); g.moveTo(64, 64); g.lineTo(64 + 28, 64 - 10); g.moveTo(64, 64); g.lineTo(60, 20); g.stroke(); });
   return CLOCK = new THREE.MeshStandardMaterial({ map: t, emissiveMap: t, emissive: 0xffffff, emissiveIntensity: 0.4, roughness: 0.5 }); }
 
