@@ -293,4 +293,9 @@ body.mobileUI #btnTransfer.xfer { top: auto; bottom: max(10px, env(safe-area-ins
   body.mobileUI #toasts { left: calc(var(--sl, 10px) + 268px); right: calc(var(--sr, 10px) + 140px); width: auto; }
 }
 body.mobileUI { --sl: max(10px, env(safe-area-inset-left)); --sr: max(10px, env(safe-area-inset-right)); --sb: max(10px, env(safe-area-inset-bottom)); --st: max(8px, env(safe-area-inset-top)); }
+/* 9.5: bij lage hoogte staan de knoppen rechts in 3 kolommen (3×56 px + 2×8 px = 184 px): het infopaneel (routeprofiel 20 km) en de meldingen moeten daar links van blijven */
+@media (orientation: landscape) and (max-height: 430px) {
+  body.mobileUI.mInfo #dhud .dh-right, body.mobileUI #whyBox, body.mobileUI #toasts { right: calc(var(--sr, 10px) + 196px); }
+  body.mobileUI.mInfo #dhud .dh-right :is(.dh-x, .dh-stops, .dh-legend) { display: none; } /* te weinig hoogte: halte, vooruitblik en routeprofiel gaan voor */
+}
 body.mobileUI #hudWalk { top: var(--st, 8px); bottom: auto; left: var(--sl, 10px); max-width: 45vw; font-size: 12px; } /* 9.4: niet onder de joystick */

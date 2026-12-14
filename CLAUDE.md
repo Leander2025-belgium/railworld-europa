@@ -3,7 +3,7 @@
 Dit is de enige, permanente repository voor RailWorld Europe (gemigreerd uit `files-17-/treinsimulator` met volledige geschiedenis). Ontwikkel uitsluitend hier.
 
 ## Permanente opleveringsregels (van de eigenaar)
-- Lever altijd **één** volledig ZIP-bestand: `RAILWORLD-EUROPE-<versie>-FULL.zip` (nu 9.4.1). Nooit meerdere ZIP's, nooit alleen patches.
+- Lever altijd **één** volledig ZIP-bestand: `RAILWORLD-EUROPE-<versie>-FULL.zip` (nu 9.5). Nooit meerdere ZIP's, nooit alleen patches.
 - Het ZIP bevat de volledige, zelfstandig speelbare game (routes, stations, treinen, interieurs, texturen, geluiden, geografische gegevens, wereldpakketten); geen bestanden uit eerdere versies nodig. macOS-instructies: `INSTALL-macOS.md`.
 - Bouwen + verifiëren: `python3 tools/package_full.py <uitvoer.zip> --version <versie>`; daarna uitgepakt opstarten en routes laden.
 - Publicatie **uitsluitend via GitHub Releases**: workflow `.github/workflows/release-full-zip.yml` (Actions → "Release: full ZIP" → Run workflow). Claude-sessies mogen geen Releases aanmaken: meld dat en laat de eigenaar de workflow starten. Directe link: `https://github.com/Leander2025-belgium/railworld-europa/releases/latest/download/RAILWORLD-EUROPE-9.0-FULL.zip` — geef die bij iedere afgeronde update.
@@ -19,3 +19,29 @@ Dit is de enige, permanente repository voor RailWorld Europe (gemigreerd uit `fi
 - Geen geheimen, gebruikersgegevens, privésleutels of dumps in Git. Echte betalingen pas na expliciete toestemming van de eigenaar.
 - Geen API-endpoints verzinnen (Wheaterflow/OVFlow: documentatie van de eigenaar vragen). Geen spelerscapaciteit of FPS claimen zonder meting.
 - Tests: `npm test` (game) en `cd platform-server && npm test` (server); servertests in `docs/tests-9.4/`.
+
+## 9.5 Ultimate Realism & Platform (aanvullende regels)
+- **Werkwijze:**
+  - ontwikkel op een eigen branch;
+  - merge pas naar `main` als het getest is;
+  - de server wordt bijgewerkt via `deploy/scripts/update.sh`: eerst een back-up, automatische rollback, geen herinstallatie (`docs/UPDATE-95.md`);
+  - migraties zijn alleen additief.
+- **Publiek ≠ beschermd.**
+  - Een publieke GitHub-release of een artefact is nooit een beveiligde betaalde download.
+  - Desktopinstallers worden alleen via het Download Center van de eigen server verspreid (`docs/DESKTOP-95.md`).
+  - Repo-zichtbaarheid en het verwijderen van releases beslist de eigenaar (`docs/SECURITY-AUDIT-95.md`).
+  - Beweer nooit dat kopiëren onmogelijk is.
+- **Desktop-builds:**
+  - Windows/Linux via `.github/workflows/build-factory.yml`, met starten, installeren en verwijderen getest;
+  - zonder certificaat zijn ze **niet ondertekend**: meld dat altijd;
+  - de private licentiesleutel komt nooit in de client;
+  - macOS en mobiel zijn alleen online (browser).
+- **Winkel:**
+  - een speler kan nooit zelf een betaling bevestigen;
+  - echte verkoop gaat nooit automatisch aan;
+  - herinneringen en annuleren staan in Control Center → Winkel.
+- **Snelheden:** Speed Engine 5.0 (`docs/SPEED-ENGINE-95.md`); elke zone heeft een bron, een betrouwbaarheid en een reden. Geen verzonnen snelheden.
+- **Tests:**
+  - `npm test`, `cd platform-server && npm test` en de e2e in `tests/e2e/*95.cjs` en `platform-server/test/e2e-desktop95.mjs`;
+  - vermeld altijd of iets op echte hardware of in emulatie/SwiftShader liep.
+- **Volledigheid:** markeer een onderdeel nooit als klaar als er alleen voorbereiding, placeholders of documentatie is. Wat niet gedaan is, staat in `LIMITATIONS.md`.

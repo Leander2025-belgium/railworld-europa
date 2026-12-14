@@ -64,6 +64,19 @@ Geen GPL/AGPL of andere copyleft.
 
 **Commercieel gebruik van de game-assets en databronnen**: niet automatisch toegestaan. Zie het overzicht per bron in `docs/LICENSING-94.md`. Controleer dit vóór je betaalde licenties verkoopt.
 
+## 9.5 Ultimate Realism & Platform – asset- en licentieregister (nieuw in 9.5)
+| Onderdeel | Bron | Licentie | Commercieel gebruik |
+|---|---|---|---|
+| Treinmodellen `assets/trains/eurostar/e320{e,m,b}.glb` en `assets/trains/ns_virm/virm{e,m}.glb` | eigen pipeline `tools/trainmodels/` (procedureel, geen externe modellen, foto's of bouwtekeningen); afmetingen uit openbare technische gegevens (lengtes per rijtuig) | CC0 1.0 (eigen werk) | ja. Geen logo's of merkbeelden; "Eurostar", "Velaro" en "VIRM" worden alleen beschrijvend gebruikt. |
+| Lijnsnelheden (`maxspeed`) uit de OSM-importworkflow `.github/workflows/speed-osm-import.yml` | © OpenStreetMap-bijdragers via de Overpass API | ODbL 1.0 (afgeleide database: attributie + share-alike voor de data) | ja, met naamsvermelding en ODbL voor de afgeleide data |
+| Desktopapp: Electron 44.11.6 | electron/electron | MIT. Het pakket bevat Chromium en zijn afhankelijkheden; hun licenties staan in `LICENSES.chromium.html` naast de app (automatisch meegeleverd door Electron). | ja |
+| Bouwtool: electron-builder 26.18.0 (alleen bij het bouwen, wordt niet meegeleverd behalve het NSIS-installatieprogramma) | electron-userland/electron-builder | MIT; NSIS: zlib/libpng-licentie | ja |
+| HTML-e-mails (Store 3.0) | eigen code | projectlicentie | ja |
+
+**Niet toegevoegd in 9.5:**
+- **Geen opnames of geluiden.** §9 vraagt echte, gelicentieerde opnames. Die zijn niet gevonden met een licentie die commercieel gebruik toestaat, en er is niets verzonnen. Het geluid blijft gesynthetiseerd (Web Audio).
+- **Geen nieuwe externe 3D-modellen, texturen of databronnen.** De beoordeling van Open-Meteo, iRail en OVapi in `docs/LICENSING-94.md` blijft gelden. Die moet je controleren voordat de verkoop opent.
+
 ## 9.0
 * **Nieuwe routedata, landgebruik en gebouwen** (28 routes): © OpenStreetMap-bijdragers, via Overture Maps (release 2026-11-18.0), **ODbL 1.0**. Hoogtes: AWS Terrain Tiles (Terrarium). Bronnen: o.a. SRTM, GMTED, ETOPO1, EU-DEM (Copernicus) en nationale DEM's. Naamsvermelding staat in het spel en in het Control Center.
 * **Live weer (optioneel):** Open-Meteo (https://open-meteo.com), data onder **CC BY 4.0**, gratis voor niet-commercieel gebruik. Er wordt geen sleutel gebruikt en het weer wordt alleen opgehaald als de speler "live" kiest.
