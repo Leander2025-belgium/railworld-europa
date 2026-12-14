@@ -39,16 +39,17 @@ const START = { mode: 'passenger', route: 'oostende-brussel', from: 'oostende', 
       { const be = await p.evaluate(() => window.__game?.r?.backend || null); step('desktop: renderer actief', be, be === RND); } step('desktop: JS-fouten', errs.slice(0, 5), errs.length === 0); await ctx.close(); }
     // ---------------- mobiel ----------------
     { const dev = devices['Pixel 7']; const { ctx, p, errs } = await open({ ...dev }); await start(p, START);
-      const ui = await p.evaluate(() => { const T = document.getElementById('touch'); return { touch: !!T && !T.hidden, stick: !!T?.querySelector('.stick'), knoppen: [...(T?.querySelectorAll('button') || [])].map(b => b.textContent), w: innerWidth, h: innerHeight, ontouch: 'ontouchstart' in window }; });
-      step('mobiel: aanraakbediening zichtbaar (joystick + knoppen)', ui, ui.touch && ui.stick && ui.knoppen.includes('E') && ui.knoppen.includes('📱'));
+      // 9.4 Mobile Edition: #mobileUI met zwevende joystickzone links en knoppen met een title
+      const ui = await p.evaluate(() => { const M = document.getElementById('mobileUI'); return { mobileUI: !!M && M.isConnected, stickZone: !!M?.querySelector('.mStickZone'), knoppen: [...(M?.querySelectorAll('button') || [])].map(b => b.title), oudeTouch: !document.getElementById('touch')?.hidden, w: innerWidth, h: innerHeight }; });
+      step('mobiel: aanraakbediening zichtbaar (joystickzone + knoppen)', ui, ui.mobileUI && ui.stickZone && ui.knoppen.includes('Gebruiken') && ui.knoppen.includes('RailPhone') && !ui.oudeTouch);
       await p.evaluate(() => window.__game.setCam('fp'));
-      const sr = await p.evaluate(() => { const r = document.querySelector('#touch .stick').getBoundingClientRect(); return { x: r.x + r.width / 2, y: r.y + r.height / 2 }; });
+      const sr = await p.evaluate(() => { const r = document.querySelector('#mobileUI .mStickZone').getBoundingClientRect(); return { x: r.x + r.width * 0.4, y: r.y + r.height * 0.7 }; });
       const cdp = await ctx.newCDPSession(p); const tp = (type, x, y) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ x, y, id: 1 }] });
       const a = await pos(p); await tp('touchStart', sr.x, sr.y); for (let i = 1; i <= 8; i++) { await tp('touchMove', sr.x, sr.y - i * 6); await p.waitForTimeout(30); }
       const tm = await p.evaluate(() => window.__game.touchMove); await p.waitForTimeout(3000); await tp('touchEnd'); await p.waitForTimeout(400); const bpos = await pos(p);
       const after = await p.evaluate(() => window.__game.touchMove); const wT = walked(a, bpos);
       step('mobiel: joystick slepen (echte touch) → lopen', { touchMove: tm, ...wT, losgelaten: after === null || after === undefined }, wT.ok && tm && tm.y > 0.5 && (after == null));
-      const pb = await p.evaluate(() => { const b = [...document.querySelectorAll('#touch button')].find(x => x.textContent === '📱'); const r = b.getBoundingClientRect(); return { x: r.x + r.width / 2, y: r.y + r.height / 2 }; });
+      const pb = await p.evaluate(() => { const b = [...document.querySelectorAll('#mobileUI button')].find(x => x.title === 'RailPhone'); const r = b.getBoundingClientRect(); return { x: r.x + r.width / 2, y: r.y + r.height / 2 }; });
       await p.touchscreen.tap(pb.x, pb.y); await p.waitForTimeout(900); const ph = await phoneOpen(p);
       const fit = await p.evaluate(() => { const r = document.getElementById('phone').getBoundingClientRect(); return { l: r.left, r: r.right, t: r.top, b: r.bottom, w: innerWidth, h: innerHeight }; });
       step('mobiel: 📱 tikken → RailPhone open en binnen het scherm', { open: ph, ...fit }, ph && fit.l >= -1 && fit.r <= fit.w + 1 && fit.t >= -1 && fit.b <= fit.h + 1);
@@ -58,11 +59,13 @@ const START = { mode: 'passenger', route: 'oostende-brussel', from: 'oostende', 
       { const r = await shotChecked(p, path.join(OUT, `controls93_mobiel_stad_${RND}.png`)).catch(e => ({ black: true, err: e.message })); step('mobiel: stad: beeld niet zwart', r, !r.black); }
       // bestuurdersmodus op de telefoon
       await start(p, { mode: 'driver', route: 'oostende-brussel', from: 'oostende', dir: 1, trainId: 'nmbs_m7', time: 13 * 3600, season: 'summer', weather: 'clear', dynamicWeather: false, traffic: false, events: false, world: 'sim', difficulty: 'beginner' });
-      const btn = async (lbl) => p.evaluate((l) => { const b = [...document.querySelectorAll('#touch button')].find(x => x.textContent === l); if (!b) return null; const r = b.getBoundingClientRect(); return { x: r.x + r.width / 2, y: r.y + r.height / 2 }; }, lbl);
-      const up = await btn('▲'), rb = await btn('Rem+'); step('mobiel: bestuurdersknoppen aanwezig', { up: !!up, rem: !!rb }, !!up && !!rb);
-      const ctl = () => p.evaluate(() => ({ ...(window.__game.ctlPct || {}) }));
-      if (up) { const c0 = await ctl(); await tp('touchStart', up.x, up.y); await p.waitForTimeout(1800); const c1 = await ctl(); await tp('touchEnd'); await p.waitForTimeout(300); step('mobiel: ▲ vasthouden → tractie', { voor: c0, tijdens: c1 }, (c1.trac || 0) > (c0.trac || 0)); }
-      if (rb) { const c0 = await ctl(); await tp('touchStart', rb.x, rb.y); await p.waitForTimeout(1800); const c1 = await ctl(); await tp('touchEnd'); step('mobiel: Rem+ vasthouden → rem', { voor: c0, tijdens: c1 }, (c1.brake || 0) > (c0.brake || 0)); }
+      const btn = async (title) => p.evaluate((l) => { const b = [...document.querySelectorAll('#mobileUI button')].find(x => x.title === l); if (!b) return null; const r = b.getBoundingClientRect(); return { x: r.x + r.width / 2, y: r.y + r.height / 2 }; }, title);
+      const lv = await p.evaluate(() => { const t = document.querySelector('#mobileUI .mLvTrack'); if (!t) return null; const r = t.getBoundingClientRect(); return { x: r.x + r.width / 2, top: r.top, bot: r.bottom, mid: r.top + r.height / 2 }; });
+      const em = await btn('Noodrem'), dr = await btn('Deuren'); step('mobiel: rijhendel + bestuurdersknoppen aanwezig', { hendel: !!lv, noodrem: !!em, deuren: !!dr }, !!lv && !!em && !!dr);
+      const ctl = () => p.evaluate(() => ({ ...(window.__game.ctlPct || {}), lever: window.__game.touchLever }));
+      const drag = async (y0, y1) => { await tp('touchStart', lv.x, y0); for (let i = 1; i <= 6; i++) { await tp('touchMove', lv.x, y0 + (y1 - y0) * i / 6); await p.waitForTimeout(40); } };
+      if (lv) { const c0 = await ctl(); await drag(lv.mid, lv.top + 4); await p.waitForTimeout(2200); const c1 = await ctl(); await tp('touchEnd'); await p.waitForTimeout(300); step('mobiel: hendel omhoog slepen → tractie', { voor: c0, tijdens: c1 }, c1.lever > 0.5 && (c1.trac || 0) > (c0.trac || 0));
+        const c2 = await ctl(); await drag(lv.mid, lv.bot - 4); await p.waitForTimeout(2200); const c3 = await ctl(); await tp('touchEnd'); step('mobiel: hendel omlaag slepen → rem', { voor: c2, tijdens: c3 }, c3.lever < -0.5 && (c3.brake || 0) > (c2.brake || 0)); }
       await p.screenshot({ path: path.join(OUT, `controls93_mobiel_cabine_${RND}.png`), timeout: 300000 }).catch(() => { });
       step('mobiel: JS-fouten', errs.slice(0, 5), errs.length === 0); await ctx.close(); }
   } catch (e) { step('uitzondering', e.message.slice(0, 300), false); }

@@ -1,4 +1,26 @@
-# Bekende beperkingen – RAILWORLD EUROPE 9.3 — OPEN WORLD LIFE (oudere secties onderaan)
+# Bekende beperkingen – RAILWORLD EUROPE 9.4 — ONLINE PLATFORM (oudere secties onderaan)
+
+## 9.4 ONLINE PLATFORM: wat werkt, wat getest is en wat ontbreekt
+Alles is getest in de ontwikkel-sandbox (Linux-container, Docker, Chromium met SwiftShader). Er is **niets** getest op de echte Wheaterflow-server, via de echte Cloudflare Tunnel, met een echte SMTP-server, op een echte GPU of op een echte telefoon.
+
+| # | Onderdeel | Stand | Beperking / reden |
+|---|---|---|---|
+| F1 | Docker-installatie `/srv/railworld` | ✅ getest in de sandbox: install, update, automatische rollback, back-up en herstel | Niet getest op de echte server naast Wheaterflow/OVFlow/BookNest/CameraFlow. Cloudflare: alleen instructies, de configuratie wordt niet aangeraakt. |
+| F2 | Website NL/EN/FR/DE | ✅ | Schermafbeeldingen zijn echte (software-gerenderde) game-beelden. Een domeinnaam is nog niet ingesteld. |
+| F3 | Accounts, 2FA, Argon2id, CSRF, limieten | ✅ API-tests en browsertests | E-mail alleen getest in outbox-modus; echte SMTP nog niet (gegevens nodig). |
+| F4 | Licenties + offline licenties (Ed25519) | ✅ | **Browsercode is niet volledig te beschermen.** Wie een geldige sessie heeft, kan geladen bestanden bewaren. De server controleert de rechten per bestand, maar kopiëren na het downloaden kan niet worden verhinderd. |
+| F5 | Betalingen | ✅ alleen testmodus | Live blijft geblokkeerd. Eerst de commerciële licenties afhandelen: Open-Meteo, iRail en OVapi zijn niet of onzeker (zie `docs/LICENSING-94.md`). |
+| F6 | Cross-platform | ⚠ web getest (pc en telefoon-emulatie) | Desktop-EXE/AppImage en app-stores zijn niet gebouwd. De desktop-API (token, offline licentie) is wel getest. |
+| F7 | Mobile Edition | ✅ e2e met emulatie (Pixel 7, iPhone-viewport) | **Geen echte toestellen, geen FPS-cijfers.** De kwaliteitsprofielen zijn niet op hardware gemeten. |
+| F8 | Asset Streaming 2.0 | ✅ hervatten, SHA-256, stall-detectie, opslaglimiet | Grote pakketten niet onder belasting getest. |
+| F9 | Cloud Save | ✅ conflicten, versies en herstelpunten | — |
+| F10 | Control Center 2.0 | ✅ zonder Docker-socket | Containerstatus alleen via `monitor.sh` (elke 5 min), geen bediening vanuit het paneel. |
+| F11 | Live API Hub | ✅ ongewijzigd, met fallback | **Wheaterflow- en OVFlow-adapters wachten op jouw API-documentatie.** Er zijn geen endpoints verzonnen. |
+| F12 | Prestaties | ⚠ alleen een lokale belastingstest | Geen spelercapaciteit geclaimd (`docs/tests-9.4/loadtest.md`). |
+| F13 | Beveiliging | ✅ dreigingsmodel, versleutelde back-ups, geteste restore | Geen externe pentest. |
+| F15b | Geheugen | ⚠ korte meting | Over één rit van 27,5 km zakken de JS-heap en het aantal geometrieën terug. Het aantal texturen steeg van 181 naar 356 en viel maar deels terug (stadsmateriaal van Brugge was nog geladen). Een langere meting over meerdere steden is nodig om een textuurlek uit te sluiten. Geen meting op een echt toestel. |
+| F15 | 9.3-fouten | ✅ opgelost: zwevende bovenleiding, spawn op het spoor, Duitse meldingen in Belgische stations (§20 a/b/c van 9.3), vastlopende downloads | Taalgebieden zijn benaderd met een eenvoudige grens (lengte/breedte plus namenlijsten). Gemeenten met faciliteiten krijgen de taal van hun gebied. |
+
 
 ## 9.3 OPEN WORLD LIFE: wat werkt, wat getest is en wat ontbreekt
 | # | Onderdeel (opdrachtsectie) | Stand | Beperking / reden |
@@ -21,7 +43,7 @@
 | 16 | Prestaties | ❌ **niet gemeten op echte hardware** | Alleen SwiftShader (software). Er worden geen FPS-claims gemaakt; zie PERFORMANCE.md. |
 | 17 | Savegame | ✅ open-wereldtoestand in de save; oude saves blijven laden | Accounts en commerciële licenties zijn niet geactiveerd, zoals gevraagd. |
 | 19 | Commerciële voorbereiding | ⚠ licentieregister per asset (bestaand: `assets/LICENSES.md`, `assets/manifest.json`) + stadsdata | De EXE-, AppImage-, macOS- en mobiele-webvoorbereiding is die uit 9.0/9.1; er zijn geen nieuwe installers gebouwd of getest. |
-| 20 | Bekende fouten | ⚠ niet opgelost | (a) Bovenleiding: vanaf de passagiersstart in Oostende zie je boven het gras en de stad zwevende, onderbroken draadstukken. Het zijn rijdraden van de route waarvan de sporen daar niet getekend worden; ze zijn aliasing-gevoelig (zeer dun). Exact hetzelfde beeld staat in 9.2 (vergelijking met hetzelfde camerastandpunt). (b) De passagiersstart in Oostende zet de speler naast/op het sporenveld bij het stationsgebouw, net als in 9.2. (c) Niet onderzocht of dit al in 9.2 voorkwam: op het perron van Brugge verscheen voor IC 505 → Eupen een Duitstalige melding 'Fahrkartenkontrolle'. |
+| 20 | Bekende fouten | ✅ opgelost in 9.4 (zie F15 hierboven) | (a) Bovenleiding: vanaf de passagiersstart in Oostende zie je boven het gras en de stad zwevende, onderbroken draadstukken. Het zijn rijdraden van de route waarvan de sporen daar niet getekend worden; ze zijn aliasing-gevoelig (zeer dun). Exact hetzelfde beeld staat in 9.2 (vergelijking met hetzelfde camerastandpunt). (b) De passagiersstart in Oostende zet de speler naast/op het sporenveld bij het stationsgebouw, net als in 9.2. (c) Niet onderzocht of dit al in 9.2 voorkwam: op het perron van Brugge verscheen voor IC 505 → Eupen een Duitstalige melding 'Fahrkartenkontrolle'. |
 
 ## 9.2: wat werkt, wat getest is en wat ontbreekt
 | # | Onderdeel | Stand | Beperking / reden |

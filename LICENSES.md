@@ -40,6 +40,30 @@
 ## Projectcode
 Eigen code van de repository-eigenaar. De licentie staat nog niet vast; voeg een licentie toe als je het project publiek deelt.
 
+## 9.4 Online Platform – serversoftware
+
+**Productie-afhankelijkheden van `platform-server/`** (gecontroleerd met `license-checker --production`): 46 pakketten.
+- 36 × MIT
+- 9 × ISC (permissief, gelijkwaardig aan MIT)
+- 1 × MIT-0 (nodemailer)
+
+Directe afhankelijkheden:
+- `@node-rs/argon2` 2.2.2 (MIT)
+- `pg` 8.23.1 (MIT)
+- `nodemailer` 6.10.1 (MIT-0)
+- `qrcode` 1.5.4 (MIT)
+
+Geen GPL/AGPL of andere copyleft.
+
+**Docker-images** (alleen gebruikt, niet meegeleverd):
+- `postgres:16-alpine` (PostgreSQL License)
+- `nginx:1.27-alpine` (BSD-2-Clause)
+- Node.js 22 (MIT)
+
+**Betaalproviders** (Mollie, Stripe): alleen testmodus. Bij een live betaalaccount gelden hun eigen voorwaarden. Live betalingen blijven geblokkeerd tot jij toestemming geeft en de commerciële licenties hebt gecontroleerd (`docs/LICENSING-94.md`).
+
+**Commercieel gebruik van de game-assets en databronnen**: niet automatisch toegestaan. Zie het overzicht per bron in `docs/LICENSING-94.md`. Controleer dit vóór je betaalde licenties verkoopt.
+
 ## 9.0
 * **Nieuwe routedata, landgebruik en gebouwen** (28 routes): © OpenStreetMap-bijdragers, via Overture Maps (release 2026-11-18.0), **ODbL 1.0**. Hoogtes: AWS Terrain Tiles (Terrarium). Bronnen: o.a. SRTM, GMTED, ETOPO1, EU-DEM (Copernicus) en nationale DEM's. Naamsvermelding staat in het spel en in het Control Center.
 * **Live weer (optioneel):** Open-Meteo (https://open-meteo.com), data onder **CC BY 4.0**, gratis voor niet-commercieel gebruik. Er wordt geen sleutel gebruikt en het weer wordt alleen opgehaald als de speler "live" kiest.

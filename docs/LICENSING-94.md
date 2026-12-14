@@ -54,3 +54,25 @@ dan wordt een kortlevende ondertekende R2-URL gegeven; de bucket zelf is nooit p
   en speelt lokaal zonder account. Verkoop via de eigen server heeft pas zin als die publieke ZIP er niet meer is.
 - Echte betalingen staan uit (testmodus). Ze worden pas geactiveerd na uitdrukkelijke toestemming van de eigenaar én
   controle van de commerciële licenties van alle gebruikte assets, API's en gegevensbronnen (zie `LICENSES.md`).
+
+## Checklist commercieel gebruik (vóór live betalingen)
+
+Stand op 14-12-2026. Bron per onderdeel: `LICENSES.md` en `assets/LICENSES.md`.
+
+| Onderdeel | Licentie | Commercieel? | Actie |
+|---|---|---|---|
+| Eigen code, eigen modellen en texturen | eigen werk / CC0 | ja | Kies een projectlicentie (nu nog niet vastgelegd). |
+| 38 externe GLB-assets | CC0, CC BY 4.0, MIT | ja | Naamsvermelding behouden (staat in `assets/LICENSES.md`). |
+| three.js, serverpakketten | MIT / ISC / MIT-0 | ja | — |
+| OSM- en Overture-data (spoor, steden, landgebruik) | ODbL 1.0 / CDLA-Permissive-2.0 | ja, met attributie en share-alike voor de afgeleide data | Attributie in het spel blijft staan. Wie de data apart verspreidt: onder ODbL. |
+| Hoogtedata (AWS Terrain Tiles) | attributie per bron | ja, met attributie | — |
+| **Open-Meteo** (live weer) | CC BY 4.0; gratis API **niet-commercieel** | **nee**, niet met de gratis API | Betaald abonnement nemen, of live weer uitzetten voor betalende gebruikers. |
+| **iRail** (België) | geen expliciete licentie | **onzeker** | Schriftelijk bevestigen bij iRail/NMBS. |
+| **OVapi realtime** (Nederland) | niet vermeld in de feed | **onzeker** | Bevestigen bij OVapi/NDOV Loket. |
+| OVapi GTFS statisch | CC0 | ja | — |
+| gtfs.de (Duitsland) | CC BY 4.0 | ja, met attributie | Licentietekst nog eens zelf nalezen. |
+| **OVFlow / Wheaterflow** | jouw eigen projecten | jij beslist | Controleer de licenties van de bronnen die zij gebruiken. |
+| Merken (treintypen, vervoerders) | — | beschrijvend gebruik | Geen logo's gebruiken. Geen suggestie van goedkeuring. |
+
+Zolang de rijen met **nee** of **onzeker** niet zijn afgehandeld, blijven live betalingen uit (`PAYMENTS_ALLOW_LIVE` niet op `yes-i-have-checked-all-commercial-licenses` zetten).
+Gratis licenties uitdelen (codes via het Control Center) kan wel.
