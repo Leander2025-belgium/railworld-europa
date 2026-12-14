@@ -20,7 +20,14 @@ const SC6 = [
   ['oostende-brussel', 'nmbs_m7', 'oostende', ['cab', 'chase', 'st:oostende:aerial', 'st:oostende:head', 'int:1:0', 'int:1:1'], 1],
   ['brussel-koeln', 'ice406', 'liege-guillemins', ['st:liege-guillemins:aerial', 'st:liege-guillemins:platform'], 1],
   ['koeln-frankfurt', 'ice3', 'frankfurt-main-hbf', ['st:frankfurt-main-hbf:aerial', 'st:frankfurt-main-hbf:head', 'st:frankfurt-main-hbf:platform'], -1]];
-const SC = process.env.SET === 'v6' ? SC6 : SC4;
+// 9.3-set (SET=v93): Stations 4.0 tegenover 9.2, vanuit identieke vaste standpunten.
+const SC93 = [
+  ['oostende-brussel', 'nmbs_m7', 'oostende', ['st:oostende:aerial', 'st:oostende:head', 'st:oostende:platform', 'int:1:1']],
+  ['oostende-brussel', 'nmbs_m7', 'brugge', ['st:brugge:aerial', 'st:brugge:platform']],
+  ['oostende-brussel', 'nmbs_m7', 'gent-sint-pieters', ['st:gent-sint-pieters:aerial', 'st:gent-sint-pieters:platform']],
+  ['oostende-brussel', 'nmbs_m7', 'brussel-zuid', ['st:brussel-zuid:aerial', 'st:brussel-zuid:head']],
+  ['brussel-antwerpen', 'nmbs_m7', 'antwerpen-centraal', ['st:antwerpen-centraal:aerial', 'st:antwerpen-centraal:head'], -1]];
+const SC = process.env.SET === 'v6' ? SC6 : process.env.SET === 'v93' ? SC93 : SC4;
 async function view(p, cam) {
   if (cam.startsWith('st:')) { const [, id, kind] = cam.split(':'); return p.evaluate(([id, kind]) => { const g = window.__game; let sv = null; for (const v of g.stationViews.values()) if (String(v.st.id).split(':').pop() === id) sv = v; if (!sv) return false;
       const z = sv.st.platforms.flatMap(q => [q.lat0, q.lat1]), zc = (Math.min(...z) + Math.max(...z)) / 2, L = sv.st.platLen, R = g.route, end = sv.st.s + L / 2 + 60 >= R.L ? 1 : sv.st.s - L / 2 - 60 <= 0 ? -1 : 1;

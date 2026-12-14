@@ -98,6 +98,7 @@ const START = { mode: 'passenger', route: 'oostende-brussel', from: 'oostende', 
         step('naar de uitgang (stationsplein Brugge)', ex, ex.ok && ex.maxStap < 0.3); await p.evaluate(() => window.__game.setCam('fp')); await shot('5_brugge_uitgang'); }
     }
   }
+  { const be = await p.evaluate(() => window.__game?.r?.backend || null); step('renderer actief', be, be === RND); }
   step('JS-fouten', errs.slice(0, 6), errs.length === 0);
   res.pass = !fail; console.log(res.pass ? 'ALLES GESLAAGD' : 'MISLUKT (' + fail + ')'); fs.writeFileSync(path.join(OUT, `journey93_${RND}.json`), JSON.stringify(res, null, 1)); await b.close(); process.exit(res.pass ? 0 : 1);
 })();

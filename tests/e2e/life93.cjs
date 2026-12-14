@@ -66,6 +66,7 @@ const START = { mode: 'passenger', route: 'oostende-brussel', from: 'oostende', 
   step('opslaan + herstellen', { before, after }, after.kind === before.kind && Math.hypot(after.x - before.x, after.z - before.z) < 1 && Math.abs(after.eur - before.eur) < 0.01 && after.hotel === before.hotel);
   // 9. Live-modus: geen tijdversnelling door slapen
   await start({ ...START, world: 'live' }); const lv = await p.evaluate(async () => { const g = window.__game, H = await import('./src/gameplay/housing.js'); return { mode: g.worldMode, plan: H.sleepPlan(g, 'home') }; }); step('Live-modus: slapen geweigerd', lv, lv.mode === 'live' && lv.plan.why === 'live');
+  { const be = await p.evaluate(() => window.__game?.r?.backend || null); step('renderer actief', be, be === RND); }
   step('JS-fouten', errs.slice(0, 6), errs.length === 0);
   res.pass = !fail; console.log(res.pass ? 'ALLES GESLAAGD' : 'MISLUKT (' + fail + ')'); fs.writeFileSync(path.join(OUT, `life93_${RND}.json`), JSON.stringify(res, null, 1)); await b.close(); process.exit(res.pass ? 0 : 1);
 })();

@@ -63,6 +63,7 @@ const START = { mode: 'passenger', route: 'oostende-brussel', from: 'oostende', 
       await shot('3_tram_besturen');
       await p.keyboard.press('KeyE'); await p.waitForTimeout(1200); const ex = await p.evaluate(() => ({ drive: !!window.__game.tramDrive, space: window.__game.player.space.kind })); step('afgestapt (E)', ex, !ex.drive && ex.space === 'city'); }
   }
+  { const be = await p.evaluate(() => window.__game?.r?.backend || null); step('renderer actief', be, be === RND); }
   step('JS-fouten', errs.slice(0, 6), errs.length === 0);
   res.pass = !fail; console.log(res.pass ? 'ALLES GESLAAGD' : 'MISLUKT (' + fail + ')'); fs.writeFileSync(path.join(OUT, `tram93_${RND}.json`), JSON.stringify(res, null, 1)); await b.close(); process.exit(res.pass ? 0 : 1);
 })();

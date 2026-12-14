@@ -21,6 +21,7 @@ const ST = process.env.STATION || 'oostende', ROUTE = process.env.ROUTE || 'oost
     step('standpunt ' + name, v, v.ok !== false && v.tris > MINTRIS); await p.waitForTimeout(6000);
     await p.screenshot({ path: path.join(OUT, `station40_${ST}_${name}_${RND}.png`), timeout: 300000 }).catch(e => step('screenshot', e.message, false));
   }
+  { const be = await p.evaluate(() => window.__game?.r?.backend || null); step('renderer actief', be, be === RND); }
   step('JS-fouten', errs.slice(0, 5), errs.length === 0);
   res.pass = !fail; console.log(res.pass ? 'ALLES GESLAAGD' : 'MISLUKT (' + fail + ')'); fs.writeFileSync(path.join(OUT, `station40_${ST === 'oostende' ? '' : ST + '_'}${RND}.json`), JSON.stringify(res, null, 1)); await b.close(); process.exit(res.pass ? 0 : 1);
 })();

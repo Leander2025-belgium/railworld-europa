@@ -36,7 +36,7 @@ const START = { mode: 'passenger', route: 'oostende-brussel', from: 'oostende', 
       await p.keyboard.press('KeyN'); await p.waitForTimeout(800); const ph = await phoneOpen(p); step('desktop: N → RailPhone open', { open: ph }, ph);
       await p.keyboard.press('Escape'); await p.waitForTimeout(800); const ph2 = await phoneOpen(p); step('desktop: Escape → RailPhone dicht', { open: ph2 }, !ph2);
       await p.screenshot({ path: path.join(OUT, `controls93_desktop_${RND}.png`), timeout: 300000 }).catch(() => { });
-      step('desktop: JS-fouten', errs.slice(0, 5), errs.length === 0); await ctx.close(); }
+      { const be = await p.evaluate(() => window.__game?.r?.backend || null); step('desktop: renderer actief', be, be === RND); } step('desktop: JS-fouten', errs.slice(0, 5), errs.length === 0); await ctx.close(); }
     // ---------------- mobiel ----------------
     { const dev = devices['Pixel 7']; const { ctx, p, errs } = await open({ ...dev }); await start(p, START);
       const ui = await p.evaluate(() => { const T = document.getElementById('touch'); return { touch: !!T && !T.hidden, stick: !!T?.querySelector('.stick'), knoppen: [...(T?.querySelectorAll('button') || [])].map(b => b.textContent), w: innerWidth, h: innerHeight, ontouch: 'ontouchstart' in window }; });

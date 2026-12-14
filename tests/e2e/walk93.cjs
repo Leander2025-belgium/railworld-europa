@@ -60,6 +60,7 @@ const { serve, BASE: BASE0, SECURE_BASE, shot: shot3d } = require('./serve.cjs')
       await p.evaluate(() => window.__app?.ui?.closeModal?.()); }
     await walkPath(plan.from.x, plan.from.z, 'city'); const back = await walkTo(plan.hall.x, plan.hall.z, 150, 'station', true); step('terug naar het station', back); if (back.space !== 'station') fail++;
   }
+  { const be = await p.evaluate(() => window.__game?.r?.backend || null); step('renderer actief', be); if (be !== RND) fail++; }
   step('fouten', errs.slice(0, 5)); if (errs.length) fail++;
   res.pass = !fail; console.log(res.pass ? 'ALLES GESLAAGD' : 'MISLUKT (' + fail + ')'); fs.writeFileSync(path.join(OUT, `walk93_${RND}.json`), JSON.stringify(res, null, 1));
   await b.close(); process.exit(res.pass ? 0 : 1);
