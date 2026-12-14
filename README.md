@@ -1,16 +1,29 @@
-# RAILWORLD EUROPE 9.3 — OPEN WORLD LIFE
+# RAILWORLD EUROPE 9.4 — ONLINE PLATFORM
 
 ## Download
 **Officiële repository:** https://github.com/Leander2025-belgium/railworld-europa
-**Volledige game (één bestand):** https://github.com/Leander2025-belgium/railworld-europa/releases/latest/download/RAILWORLD-EUROPE-9.3-FULL.zip
+**Volledige game (één bestand):** https://github.com/Leander2025-belgium/railworld-europa/releases/latest/download/RAILWORLD-EUROPE-9.4-FULL.zip
 (Gebouwd en geverifieerd door de workflow "Release: full ZIP"; zie `DEVELOPMENT.md`.) macOS-installatie: `INSTALL-macOS.md`.
 
 ## Installatie en starten
-1. Pak **`RAILWORLD-EUROPE-9.3-FULL.zip`** uit (één bestand, het volledige spel met alle routes, stations, treinen, texturen, geluiden en wereldpakketten). macOS: zie **INSTALL-macOS.md** (dubbelklik daarna `start-macos.command`).
+1. Pak **`RAILWORLD-EUROPE-9.4-FULL.zip`** uit (één bestand, het volledige spel met alle routes, stations, treinen, texturen, geluiden en wereldpakketten). macOS: zie **INSTALL-macOS.md** (dubbelklik daarna `start-macos.command`).
 2. Of handmatig: open een terminal in de uitgepakte map en start `python3 -m http.server 8080`.
 3. Open http://localhost:8080/ in een recente Chromium-, Firefox- of Safari-browser. Safari is niet getest.
 4. Optioneel: het Control Center met de live-API start je met `node server.mjs 8080` (Node 18+), daarna http://localhost:8080/tools/control/.
 5. Tests: `npm test` (Node 22). Voor de e2e-tests in `tests/e2e/` heb je Playwright + Chromium nodig (zie TESTS.md).
+
+## Nieuw in 9.4 — Online Platform
+Eigen server (Docker Compose) met website, accounts, licenties, cloud saves en beheer. De ZIP blijft volledig zelfstandig
+speelbaar zonder account (standalone). Details: `CHANGELOG.md`; eerlijke grenzen: `LIMITATIONS.md`.
+- **Installatie op je eigen server** (geïsoleerd in `/srv/railworld`, via de bestaande Cloudflare Tunnel): `docs/DEPLOYMENT-94.md`.
+- **Accounts:** registratie met e-mailverificatie, 2FA met herstelcodes, sessies en apparaten, gegevensexport en verwijdering (`docs/SECURITY-94.md`).
+- **Licenties:** Demo, Beta, Standard, Premium, Developer, Custom; codes, gratis uitdelen, offline licentie voor desktop (`docs/LICENSING-94.md`).
+- **Speel overal met hetzelfde account:** online in de browser (`/play/`), op iPhone/Android met aanraakbediening (`docs/MOBILE-94.md`), cloud saves met conflictdetectie.
+- **Asset Streaming 2.0:** alleen laden wat een rit nodig heeft, met SHA-256, hervatten en reparatie (`docs/ASSET-STREAMING-94.md`).
+- **Control Center 2.0** (`/admin/`, verplicht 2FA): gebruikers, licenties, codes, support, nieuws, serverstatus, audit (`docs/ADMIN-94.md`).
+- **Betalingen:** alleen testmodus (Mollie/Stripe-test); echte betalingen pas na toestemming van de eigenaar.
+- **Gerepareerd:** zwevende bovenleiding en spawn op het spoor in Oostende, Duitse omroepen in Belgische stations, vastlopende pakketdownloads.
+- Back-ups en herstel: `docs/BACKUP-94.md`. API: `docs/API-94.md`. **Let op:** een publieke GitHub-release is geen beveiligde betaalde download.
 
 ## Nieuw in 9.3 — Open World Life
 Details: `CHANGELOG.md`, `docs/PLAN-9.3.md`. Wat ontbreekt of benaderd is, staat eerlijk in `LIMITATIONS.md`.

@@ -1,4 +1,18 @@
-# PERFORMANCE — RailWorld Europe 9.3 — Open World Life (oudere secties onderaan)
+# PERFORMANCE — RailWorld Europe 9.4 — Online Platform (oudere secties onderaan)
+
+## 9.4
+- **Platform-belastingstest** (alleen lokaal in de sandbox, niet op de echte server): zie `docs/tests-9.4/loadtest.md`.
+  - 1→100 virtuele gebruikers zonder pauze: ≈ 630 verzoeken/s.
+  - Bij 100 VU's: 0 % fouten, p95 276 ms, p99 466 ms.
+  - Hierbij een deadlock in cloud save gevonden en opgelost.
+  - **Dit is geen spelercapaciteit.** Die wordt pas vermeld na een meting op de echte server, met jouw toestemming.
+- **Game (client):** opnieuw **geen FPS-claims**. Er is geen echte GPU, alleen SwiftShader-software-rendering. De mobiele kwaliteitsprofielen zijn niet op echte toestellen gemeten.
+- **9.4-wijzigingen met invloed op de client:**
+  - bovenleiding als 1-px-lijnen: minder geometrie en geen aliasing-streepjes;
+  - spoorvenster bij kopstations: minder spoorchunks;
+  - pakketdownloads met stall-detectie, waardoor er geen hangende downloads meer zijn;
+  - een opslaglimiet per toestel (`DEVICE_STORAGE_QUOTA_MB`).
+
 
 ## 9.3
 - **Geen FPS-claims.** Er is in deze omgeving geen echte GPU (alleen SwiftShader). De doelen uit de opdracht zijn daarom **niet gemeten** en worden niet geclaimd.

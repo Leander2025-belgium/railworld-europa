@@ -40,10 +40,14 @@ export function registerSaveRoutes(app) {
     const kind = ['auto', 'manual', 'exit'].includes(b.kind) ? b.kind : 'auto'; const name = typeof b.name === 'string' ? b.name.slice(0, 60) : '';
     const summary = cleanSummary(b.summary); const hash = sha256(json); const clientTime = b.clientTime && !isNaN(Date.parse(b.clientTime)) ? new Date(b.clientTime) : null;
     const base = Number.isInteger(b.baseVersion) ? b.baseVersion : null;
+    // slotlimiet vóór de transactie bepalen: L.entitlements gebruikt de pool; binnen een open transactie zou dat een tweede
+    // verbinding vragen en bij een volle pool vastlopen (gevonden in de belastingstest bij 100 gelijktijdige gebruikers).
+    let max = null;
+    if (!(await db.one('SELECT 1 FROM saves WHERE user_id = $1 AND slot = $2', [ctx.user.user_id, slot]))) { const e = await L.entitlements(ctx.user.user_id, ctx); max = e.valid ? e.saveSlots : 1; }
     return db.tx(async t => {
       const cur = await t.one('SELECT id, version, sha256, summary, updated_at FROM saves WHERE user_id = $1 AND slot = $2 FOR UPDATE', [ctx.user.user_id, slot]);
       if (!cur) {
-        const e = await L.entitlements(ctx.user.user_id, ctx); const max = e.valid ? e.saveSlots : 1;
+        if (max === null) throw new HttpError(409, 'save_conflict_retry', 'save is intussen verwijderd, probeer opnieuw');
         const n = (await t.one('SELECT count(*)::int n FROM saves WHERE user_id = $1', [ctx.user.user_id])).n; if (n >= max) throw new HttpError(403, 'slot_limit', `maximaal ${max} save-slot(s) met je licentie`, { max });
         const s = await t.one(`INSERT INTO saves (user_id, slot, name, data, size, sha256, summary, device_id, client_time) VALUES ($1,$2,$3, convert_to($4, 'UTF8'), $5,$6,$7,$8,$9) RETURNING version, updated_at`,
           [ctx.user.user_id, slot, name, json, size, hash, summary, ctx.user.device_id, clientTime]);
