@@ -25,7 +25,7 @@ export function safeJoin(base, rel) {
 }
 
 // statisch bestand streamen met ETag, Range (hervatbare downloads) en Cache-Control
-export function streamFile(req, res, full, { cache = 'public, max-age=300', headers = {}, download = null, status: st0 = 200 } = {}) {
+export function streamFile(req, res, full, { cache = 'public, max-age=300', headers = {}, download = null, status: st0 = 200, through = null } = {}) {
   let st; try { st = fs.statSync(full); } catch { return false; } if (!st.isFile()) return false;
   const ext = path.extname(full).toLowerCase(); const etag = `"${st.size.toString(16)}-${Math.floor(st.mtimeMs).toString(16)}"`;
   const h = { 'Content-Type': MIME[ext] || 'application/octet-stream', 'ETag': etag, 'Last-Modified': st.mtime.toUTCString(), 'Accept-Ranges': 'bytes', 'Cache-Control': cache, 'X-Content-Type-Options': 'nosniff', ...headers };
@@ -39,7 +39,7 @@ export function streamFile(req, res, full, { cache = 'public, max-age=300', head
     status = 206; h['Content-Range'] = `bytes ${start}-${end}/${st.size}`; }
   h['Content-Length'] = end - start + 1; res.writeHead(status, h);
   if (req.method === 'HEAD') { res.end(); return true; }
-  const s = fs.createReadStream(full, { start, end, highWaterMark: 256 * 1024 }); s.on('error', () => res.destroy()); s.pipe(res); return true; // pipe = tegendruk
+  const s = fs.createReadStream(full, { start, end, highWaterMark: 256 * 1024 }); s.on('error', () => res.destroy()); if (through) { through.on('error', () => res.destroy()); s.pipe(through).pipe(res); res.once('close', () => s.destroy()); } else s.pipe(res); return true; // pipe = tegendruk
 }
 
 // ---------------------------------------------------------------- Cloudflare R2 / S3: ondertekende GET-URL (AWS SigV4, query-variant)
@@ -120,38 +120,7 @@ export function registerContentRoutes(app) {
     const bytes = files.reduce((a, f) => a + f.b, 0); return { route, train, country: ci.routeCountry.get(route), files, bytes, deviceQuotaMB: cfg.deviceQuotaMB };
   }, { auth: true });
 
-  // ---------------------------------------------------------------- downloads (desktop-EXE, AppImage, DEB, volledige ZIP)
-  // DOWNLOADS_DIR/downloads.json: [{ file, name, platform, version, entitlement? }] – sha256 en grootte worden berekend en gecachet
-  const shaCache = new Map();
-  const fileSha = (full) => new Promise((ok, no) => { const st = fs.statSync(full); const k = full + ':' + st.mtimeMs; if (shaCache.has(k)) return ok(shaCache.get(k));
-    const h = crypto.createHash('sha256'); fs.createReadStream(full).on('data', d => h.update(d)).on('error', no).on('end', () => { const v = h.digest('hex'); shaCache.set(k, v); ok(v); }); });
-  function catalog() { let list = []; try { list = JSON.parse(fs.readFileSync(path.join(DL, 'downloads.json'), 'utf8')); } catch { }
-    return list.filter(d => d && typeof d.file === 'string' && /^[A-Za-z0-9._-]{1,120}$/.test(d.file)).map(d => { const j = safeJoin(DL, d.file); let size = null; try { size = fs.statSync(j.full).size; } catch { } return { ...d, size, present: size != null }; }); }
-  r.get('/api/downloads', async (ctx) => {
-    const e = await entFor(ctx); const can = (d) => !!e?.valid && e.ent.has(d.entitlement || 'downloads:desktop');
-    const out = []; for (const d of catalog()) out.push({ file: d.file, name: d.name || d.file, platform: d.platform || null, version: d.version || null, size: d.size, present: d.present, allowed: can(d), sha256: d.present && can(d) ? await fileSha(path.join(DL, d.file)) : undefined });
-    return { downloads: out };
-  }, { auth: true });
-  const dlKey = () => subKey(cfg, 'download-link');
-  r.post('/api/downloads/link', async (ctx) => {
-    const d = catalog().find(x => x.file === ctx.body.file); if (!d || !d.present) throw notFound();
-    const e = await entFor(ctx); if (!e?.valid || !e.ent.has(d.entitlement || 'downloads:desktop')) throw forbidden('not_entitled', 'deze download zit niet in je licentie');
-    const exp = Math.floor(Date.now() / 1000) + 15 * 60; const pl = Buffer.from(JSON.stringify({ f: d.file, u: ctx.user.user_id, exp })).toString('base64url');
-    const sig = crypto.createHmac('sha256', dlKey()).update(pl).digest('base64url'); await app.audit(ctx, 'download.link', 'download', d.file);
-    return { url: `${cfg.publicUrl}/dl/${pl}.${sig}`, expiresAt: new Date(exp * 1000).toISOString() };
-  }, { auth: true, verified: true, rate: { name: 'dllink', rps: 0.2, burst: 10 } });
-  // tijdelijke link (15 min) – werkt zonder cookie zodat downloadbeheerders/hervatten werken; elke start wordt gelogd
-  r.get('/dl/:token', async (ctx) => {
-    const m = /^([A-Za-z0-9_-]+)\.([A-Za-z0-9_-]{43})$/.exec(ctx.params.token); if (!m) throw notFound();
-    const want = crypto.createHmac('sha256', dlKey()).update(m[1]).digest('base64url'); if (!crypto.timingSafeEqual(Buffer.from(want), Buffer.from(m[2]))) throw forbidden('invalid_link', 'ongeldige link');
-    const p = JSON.parse(Buffer.from(m[1], 'base64url').toString()); if (p.exp * 1000 < Date.now()) throw new HttpError(410, 'link_expired', 'link verlopen; vraag een nieuwe aan in je account');
-    const j = safeJoin(DL, p.f); if (!j) throw notFound();
-    if (!ctx.req.headers.range || /^bytes=0-/.test(ctx.req.headers.range)) db.q('INSERT INTO downloads (user_id, file) VALUES ($1,$2)', [p.u, p.f]).catch(() => { });
-    if (cfg.storage.driver === 'r2' && cfg.storage.r2.bucket) { const s = cfg.storage.r2; const url = presignS3({ endpoint: s.endpoint || `https://${s.account}.r2.cloudflarestorage.com`, bucket: s.bucket, key: 'downloads/' + p.f, accessKey: s.key, secretKey: s.secret, expires: 300 });
-      ctx.res.writeHead(302, { Location: url, 'Cache-Control': 'no-store' }); ctx.res.end(); return; }
-    if (cfg.accel) { ctx.res.writeHead(200, { 'X-Accel-Redirect': '/_protected_downloads/' + encodeURIComponent(p.f), 'Content-Disposition': `attachment; filename="${p.f}"`, 'Cache-Control': 'private, no-store' }); ctx.res.end(); return; }
-    if (!streamFile(ctx.req, ctx.res, j.full, { cache: 'private, no-store', download: p.f })) throw notFound(); return;
-  }, { public: true });
+  // downloads: zie routes/downloads.mjs (9.5 Download Center)
 
   // ---------------------------------------------------------------- ontwikkeling: website + game rechtstreeks door de API
   if (cfg.serveStatic) {

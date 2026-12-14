@@ -100,4 +100,17 @@ activate_release() {
   for s in lib.sh update.sh rollback.sh backup.sh restore.sh backup-offsite.sh monitor.sh status.sh; do [ -f "$r/deploy/scripts/$s" ] && install -m 755 "$r/deploy/scripts/$s" "$RW_DIR/scripts/$s"; done
   sed -i "s/^RELEASE_ID=.*/RELEASE_ID=$id/" "$RW_DIR/.env"; grep -q '^RELEASE_ID=' "$RW_DIR/.env" || echo "RELEASE_ID=$id" >> "$RW_DIR/.env"
 }
+# 9.5: downloadmap /srv/railworld/downloads (was assets/downloads). Bestanden worden verplaatst, nooit overschreven of verwijderd.
+# Eigenaar 1000 (gebruiker "node" in de API-container) zodat het Control Center installers kan uploaden; nginx leest alleen.
+ensure_downloads_dir() {
+  local new="$RW_DIR/downloads" old="$RW_DIR/assets/downloads"; mkdir -p "$new/.uploads"
+  if [ -d "$old" ] && [ ! -L "$old" ]; then
+    local f n=0; for f in "$old"/* "$old"/.[!.]*; do [ -e "$f" ] || continue; [ -e "$new/$(basename "$f")" ] && { warn "downloads: $(basename "$f") bestaat al in $new – oud bestand blijft in $old"; continue; }; mv -n "$f" "$new/" && n=$((n+1)); done
+    [ "$n" -gt 0 ] && ok "downloads: $n bestand(en) verplaatst van $old naar $new"
+    # lege oude map vervangen door een verwijzing, zodat een rollback naar 9.4.x dezelfde bestanden blijft zien
+    rmdir "$old" 2>/dev/null && ln -s ../downloads "$old" && ok "downloads: $old verwijst nu naar $new"
+  fi
+  [ -f "$new/downloads.json" ] || echo '[]' > "$new/downloads.json"
+  chown -R 1000:1000 "$new"; chmod 755 "$new"; chmod 700 "$new/.uploads"; find "$new" -maxdepth 1 -type f -exec chmod 644 {} +
+}
 db_dump() { local out=$1; mkdir -p "$(dirname "$out")"; ( umask 077; dc exec -T db pg_dump -U railworld -d railworld -Fc -Z 6 > "$out.part" ) && mv "$out.part" "$out"; }

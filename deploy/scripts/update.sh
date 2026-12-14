@@ -14,7 +14,7 @@ PREV=$(basename "$(readlink -f "$RW_DIR/releases/current")"); ID="$(date -u +%Y%
 free=$(df -BG --output=avail "$RW_DIR" | tail -1 | tr -dc 0-9); [ "$free" -ge 3 ] || die "te weinig schijfruimte (${free} GiB)"
 log "update $PREV → $ID"
 DUMP="$RW_DIR/backups/pre-update-$PREV-$ID.dump"; db_dump "$DUMP"; ok "database-back-up: $DUMP"
-stage_release "$SRC" "$ID"; activate_release "$ID"
+stage_release "$SRC" "$ID"; ensure_downloads_dir; activate_release "$ID"
 if build_api && dc up -d --force-recreate && wait_healthy 240; then
   ok "update geslaagd: release $ID actief"
   ls -1d "$RW_DIR"/releases/20* | sort | head -n -"$KEEP" | while read -r old; do [ "$(basename "$old")" != "$ID" ] && [ "$(basename "$old")" != "$PREV" ] && rm -rf "$old" && log "oude release verwijderd: $(basename "$old")"; done

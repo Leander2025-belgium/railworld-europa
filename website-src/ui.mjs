@@ -127,5 +127,42 @@ const SHOP = {
     staffTest: 'TESTMODUS: nur Administratoren sehen und nutzen den Shop. Testbestellungen nie bezahlen.', print: 'Drucken', vat: 'USt', company: 'Unternehmensnummer',
     errors: { shop_closed: 'Der Shop ist geschlossen.', consent_required: 'Bitte die Pflichterklärungen ankreuzen.', already_claimed: 'Du hast diese kostenlose Edition bereits.', too_many_open_orders: 'Du hast bereits 5 offene Bestellungen. Bezahle oder storniere zuerst eine.', not_cancellable: 'Diese Bestellung kann nicht mehr storniert werden.', invalid_discount: 'Rabattcode ungültig oder abgelaufen.', unknown_product: 'Unbekannte Edition.' } },
 };
-for (const [k, v] of Object.entries({ nl, en, fr, de })) { v.S = SHOP[k]; v.errors = { ...v.errors, ...SHOP[k].errors }; }
+// 9.5 Download Center
+const DLC = {
+  nl: { title: 'Download Center', yourOs: 'Aanbevolen voor jouw systeem', other: 'Andere platformen', version: 'Versie', size: 'Grootte', published: 'Gepubliceerd', sha: 'SHA-256-controlesom',
+    signed: 'Digitaal ondertekend', unsigned: 'Niet digitaal ondertekend (geen codesigning-certificaat). Windows SmartScreen kan bij de eerste start waarschuwen; controleer de SHA-256-controlesom.',
+    download: 'Downloaden', loginToDownload: 'Log in om te downloaden', needLicense: 'Je licentie omvat geen downloads', toShop: 'Naar de winkel', notYet: 'Voor dit platform is nog geen installatiebestand gepubliceerd.',
+    noneYet: 'Er zijn nog geen installatiebestanden gepubliceerd. Je kunt RailWorld Europe nu al online spelen in je browser.', playOnline: 'Online spelen in de browser', onlineOnly: 'Op macOS, iPhone, iPad en Android speel je RailWorld Europe online in de browser (installeerbaar als app via “Zet op beginscherm”).',
+    reqs: 'Systeemvereisten', changes: 'Wijzigingen', verify: 'Controle na het downloaden', verifyWin: 'Windows (PowerShell): Get-FileHash .\\BESTAND -Algorithm SHA256', verifyLinux: 'Linux: sha256sum BESTAND',
+    linkNote: 'Downloadlinks zijn persoonlijk en 15 minuten geldig. Een onderbroken download kun je hervatten.', beta: 'bèta',
+    platforms: { 'windows-x64': 'Windows 10/11 (64-bit) – installatieprogramma', 'linux-appimage': 'Linux (64-bit) – AppImage', 'linux-deb': 'Debian/Ubuntu (64-bit) – DEB-pakket', 'zip-full': 'Volledige ZIP (alle bestanden, zelf uitpakken)' } },
+  en: { title: 'Download Center', yourOs: 'Recommended for your system', other: 'Other platforms', version: 'Version', size: 'Size', published: 'Published', sha: 'SHA-256 checksum',
+    signed: 'Digitally signed', unsigned: 'Not digitally signed (no code-signing certificate). Windows SmartScreen may warn on first start; verify the SHA-256 checksum.',
+    download: 'Download', loginToDownload: 'Sign in to download', needLicense: 'Your licence does not include downloads', toShop: 'Go to the shop', notYet: 'No installer has been published for this platform yet.',
+    noneYet: 'No installers have been published yet. You can already play RailWorld Europe online in your browser.', playOnline: 'Play online in the browser', onlineOnly: 'On macOS, iPhone, iPad and Android you play RailWorld Europe online in the browser (installable as an app via “Add to Home Screen”).',
+    reqs: 'System requirements', changes: 'Changes', verify: 'Verify after downloading', verifyWin: 'Windows (PowerShell): Get-FileHash .\\FILE -Algorithm SHA256', verifyLinux: 'Linux: sha256sum FILE',
+    linkNote: 'Download links are personal and valid for 15 minutes. An interrupted download can be resumed.', beta: 'beta',
+    platforms: { 'windows-x64': 'Windows 10/11 (64-bit) – installer', 'linux-appimage': 'Linux (64-bit) – AppImage', 'linux-deb': 'Debian/Ubuntu (64-bit) – DEB package', 'zip-full': 'Full ZIP (all files, extract yourself)' } },
+  fr: { title: 'Centre de téléchargement', yourOs: 'Recommandé pour votre système', other: 'Autres plateformes', version: 'Version', size: 'Taille', published: 'Publié', sha: 'Somme de contrôle SHA-256',
+    signed: 'Signé numériquement', unsigned: 'Non signé numériquement (pas de certificat de signature de code). Windows SmartScreen peut avertir au premier lancement ; vérifiez la somme SHA-256.',
+    download: 'Télécharger', loginToDownload: 'Connectez-vous pour télécharger', needLicense: 'Votre licence n’inclut pas les téléchargements', toShop: 'Vers la boutique', notYet: 'Aucun installateur n’a encore été publié pour cette plateforme.',
+    noneYet: 'Aucun installateur n’a encore été publié. Vous pouvez déjà jouer à RailWorld Europe en ligne dans votre navigateur.', playOnline: 'Jouer en ligne dans le navigateur', onlineOnly: 'Sur macOS, iPhone, iPad et Android, vous jouez à RailWorld Europe en ligne dans le navigateur (installable comme application via « Sur l’écran d’accueil »).',
+    reqs: 'Configuration requise', changes: 'Modifications', verify: 'Vérification après le téléchargement', verifyWin: 'Windows (PowerShell) : Get-FileHash .\\FICHIER -Algorithm SHA256', verifyLinux: 'Linux : sha256sum FICHIER',
+    linkNote: 'Les liens de téléchargement sont personnels et valables 15 minutes. Un téléchargement interrompu peut être repris.', beta: 'bêta',
+    platforms: { 'windows-x64': 'Windows 10/11 (64 bits) – installateur', 'linux-appimage': 'Linux (64 bits) – AppImage', 'linux-deb': 'Debian/Ubuntu (64 bits) – paquet DEB', 'zip-full': 'ZIP complet (tous les fichiers, à extraire)' } },
+  de: { title: 'Download Center', yourOs: 'Empfohlen für dein System', other: 'Andere Plattformen', version: 'Version', size: 'Größe', published: 'Veröffentlicht', sha: 'SHA-256-Prüfsumme',
+    signed: 'Digital signiert', unsigned: 'Nicht digital signiert (kein Code-Signing-Zertifikat). Windows SmartScreen kann beim ersten Start warnen; prüfe die SHA-256-Prüfsumme.',
+    download: 'Herunterladen', loginToDownload: 'Zum Herunterladen anmelden', needLicense: 'Deine Lizenz umfasst keine Downloads', toShop: 'Zum Shop', notYet: 'Für diese Plattform wurde noch kein Installationsprogramm veröffentlicht.',
+    noneYet: 'Es wurden noch keine Installationsprogramme veröffentlicht. Du kannst RailWorld Europe schon jetzt online im Browser spielen.', playOnline: 'Online im Browser spielen', onlineOnly: 'Auf macOS, iPhone, iPad und Android spielst du RailWorld Europe online im Browser (als App installierbar über „Zum Home-Bildschirm“).',
+    reqs: 'Systemanforderungen', changes: 'Änderungen', verify: 'Prüfung nach dem Herunterladen', verifyWin: 'Windows (PowerShell): Get-FileHash .\\DATEI -Algorithm SHA256', verifyLinux: 'Linux: sha256sum DATEI',
+    linkNote: 'Download-Links sind persönlich und 15 Minuten gültig. Ein unterbrochener Download kann fortgesetzt werden.', beta: 'Beta',
+    platforms: { 'windows-x64': 'Windows 10/11 (64-Bit) – Installationsprogramm', 'linux-appimage': 'Linux (64-Bit) – AppImage', 'linux-deb': 'Debian/Ubuntu (64-Bit) – DEB-Paket', 'zip-full': 'Vollständiges ZIP (alle Dateien, selbst entpacken)' } },
+};
+const DLC_ERR = {
+  nl: { downloads_busy: 'Er lopen nu te veel downloads; probeer het zo opnieuw.', too_many_parallel: 'Je hebt al een download lopen.', link_expired: 'Link verlopen; vraag een nieuwe aan.', revoked: 'Deze versie is ingetrokken.', not_entitled: 'Deze download zit niet in je licentie.' },
+  en: { downloads_busy: 'Too many downloads right now; try again shortly.', too_many_parallel: 'You already have a download running.', link_expired: 'Link expired; request a new one.', revoked: 'This version has been withdrawn.', not_entitled: 'This download is not included in your licence.' },
+  fr: { downloads_busy: 'Trop de téléchargements en cours ; réessayez bientôt.', too_many_parallel: 'Vous avez déjà un téléchargement en cours.', link_expired: 'Lien expiré ; demandez-en un nouveau.', revoked: 'Cette version a été retirée.', not_entitled: 'Ce téléchargement n’est pas inclus dans votre licence.' },
+  de: { downloads_busy: 'Gerade zu viele Downloads; bitte gleich erneut versuchen.', too_many_parallel: 'Du hast bereits einen laufenden Download.', link_expired: 'Link abgelaufen; fordere einen neuen an.', revoked: 'Diese Version wurde zurückgezogen.', not_entitled: 'Dieser Download ist nicht in deiner Lizenz enthalten.' },
+};
+for (const [k, v] of Object.entries({ nl, en, fr, de })) { v.D = DLC[k]; v.S = SHOP[k]; v.errors = { ...v.errors, ...SHOP[k].errors, ...DLC_ERR[k] }; }
 export const UI = { nl, en, fr, de };

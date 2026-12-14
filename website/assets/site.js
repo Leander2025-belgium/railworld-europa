@@ -103,7 +103,7 @@ async function downloadsPanel(body) {
   const d = await api('GET', '/downloads');
   body.append(card(U.downloads, d.downloads.length ? h('div', { class: 'table-wrap' }, h('table', {}, ...d.downloads.map(x => h('tr', {}, h('td', {}, x.name, h('br'), h('small', {}, [x.platform, x.version, fmtBytes(x.size)].filter(Boolean).join(' · '))),
     h('td', {}, x.sha256 ? h('code', { style: 'font-size:.7rem;word-break:break-all' }, x.sha256) : ''),
-    h('td', {}, !x.present ? h('small', {}, U.missing) : !x.allowed ? h('small', {}, U.notInLicense) : h('button', { class: 'btn small primary', onclick: async () => { const r = await api('POST', '/downloads/link', { file: x.file }); location.href = r.url; } }, U.getLink))))))
+    h('td', {}, !x.present ? h('small', {}, U.missing) : !x.allowed ? h('small', {}, U.notInLicense) : h('button', { class: 'btn small primary', onclick: async () => { const r = await api('POST', '/downloads/link', x.release ? { release: x.release } : { file: x.file }); location.href = r.path || r.url; } }, U.getLink))))))
     : h('p', {}, U.missing)));
 }
 async function profilePanel(body, u) {
@@ -137,7 +137,34 @@ async function dataPanel(body) {
 
 // ---------------------------------------------------------------- andere pagina's
 async function viewLicenses(root) { const m = await me(); if (!m) return root.append(h('p', {}, h('a', { class: 'btn primary', href: `/${LANG}/account/?next=${encodeURIComponent(location.pathname)}` }, U.login))); await licensePanel(root); }
-async function viewDownloads(root) { const m = await me(); if (!m) return root.append(h('p', {}, h('a', { class: 'btn primary', href: `/${LANG}/account/` }, U.login))); await downloadsPanel(root); }
+// 9.5 Download Center: publieke catalogus (echte versies, groottes en controlesommen van de server), OS-detectie, downloaden met licentie
+function detectOs() { const ua = navigator.userAgent, p = (navigator.userAgentData?.platform || navigator.platform || '');
+  if (/Android|iPhone|iPad|iPod/.test(ua) || (/Mac/.test(p) && navigator.maxTouchPoints > 1)) return 'mobile';
+  if (/Win/.test(p) || /Windows/.test(ua)) return 'windows'; if (/Mac/.test(p) || /Mac OS/.test(ua)) return 'mac'; if (/Linux|X11|CrOS/.test(p + ua)) return 'linux'; return 'other'; }
+async function viewDownloads(root) {
+  const D = U.D || {}; const os = detectOs(); root.replaceChildren(h('p', {}, U.loading));
+  let cat; try { cat = await (await fetch(`/api/downloads/catalog?lang=${LANG}`, { credentials: 'same-origin' })).json(); } catch { root.replaceChildren(msg(U.offline)); return; }
+  const m = await me().catch(() => null); let mine = null; if (m) { try { mine = (await api('GET', '/downloads')).downloads; } catch { } }
+  const want = os === 'windows' ? ['windows-x64'] : os === 'linux' ? ['linux-appimage', 'linux-deb'] : [];
+  const latest = (cat.latest || []).filter(x => x.channel === 'stable' || mine?.some(y => y.release === x.id));
+  const row = (x) => { const own = mine?.find(y => y.release === x.id);
+    const btn = !m ? h('a', { class: 'btn primary', href: `/${LANG}/account/#next=${encodeURIComponent(location.pathname)}` }, D.loginToDownload)
+      : own && own.allowed ? h('button', { class: 'btn primary', onclick: async (e) => { e.target.disabled = true; try { const r = await api('POST', '/downloads/link', { release: x.id }); location.href = r.path || r.url; } catch (err) { e.target.after(msg(err.message)); } finally { e.target.disabled = false; } } }, D.download)
+      : h('span', {}, h('small', {}, D.needLicense + ' · '), h('a', { href: `/${LANG}/shop/` }, D.toShop));
+    return h('div', { class: 'card dl-item' }, h('h3', {}, D.platforms?.[x.platform] || x.platform, x.channel === 'beta' ? h('small', {}, ' (' + D.beta + ')') : null),
+      h('dl', { class: 'kv' }, h('dt', {}, D.version), h('dd', {}, x.version), h('dt', {}, D.size), h('dd', {}, fmtBytes(x.size)), h('dt', {}, D.published), h('dd', {}, fmtDay(x.publishedAt)),
+        h('dt', {}, D.sha), h('dd', {}, h('code', { class: 'sha' }, x.sha256))),
+      h('p', { class: 'small' }, x.codeSigned ? '✓ ' + D.signed : '⚠ ' + D.unsigned), x.notes ? h('details', {}, h('summary', {}, D.changes), h('p', { style: 'white-space:pre-line' }, x.notes)) : null, btn); };
+  const rec = latest.filter(x => want.includes(x.platform)), rest = latest.filter(x => !want.includes(x.platform));
+  const out = [];
+  if (os === 'mac' || os === 'mobile') out.push(card(D.yourOs, h('p', {}, D.onlineOnly), h('a', { class: 'btn primary', href: `/${LANG}/play/` }, D.playOnline)));
+  else if (want.length) out.push(card(D.yourOs, ...(rec.length ? rec.map(row) : [h('p', {}, D.notYet), h('a', { class: 'btn', href: `/${LANG}/play/` }, D.playOnline)])));
+  if (!latest.length) out.push(msg(D.noneYet, 'ok'));
+  if (rest.length) out.push(h('h2', {}, D.other), ...rest.map(row));
+  out.push(card(D.verify, h('p', { class: 'small' }, D.linkNote), h('pre', {}, D.verifyWin + '\n' + D.verifyLinux), h('p', {}, h('a', { href: `/${LANG}/requirements/` }, D.reqs), ' · ', h('a', { href: `/${LANG}/changelog/` }, D.changes))));
+  if (cat.history?.length) out.push(card(D.changes, h('div', { class: 'table-wrap' }, h('table', {}, ...cat.history.map(x => h('tr', {}, h('td', {}, x.version), h('td', {}, D.platforms?.[x.platform] || x.platform), h('td', {}, fmtDay(x.publishedAt)), h('td', { style: 'white-space:pre-line' }, x.notes || '')))))));
+  root.replaceChildren(...out);
+}
 async function viewPlay(root) { const m = await me(); if (!m) return root.append(h('p', {}, h('a', { class: 'btn', href: `/${LANG}/account/?next=/play/` }, U.login))); const c = await api('GET', '/licenses/check');
   root.append(c.valid ? msg(`${U.license}: ${c.name}`, 'ok') : msg(c.reason === 'device_limit' ? U.errors.device_limit : U.noLicense)); }
 async function viewStatus(root) {
