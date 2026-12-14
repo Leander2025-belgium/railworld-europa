@@ -17,10 +17,11 @@
 | 12 | Economie | ✅ spelgeld, tickets, aankopen, huur | Geen echte betalingen, gokmechanismen of microtransacties. Prijzen zijn indicatief. |
 | 13 | Dynamische gebeurtenissen | ✅ Live, Simulatie en Offline blijven | Geen nieuwe stadsgebeurtenissen (markten, evenementen) in 9.3. |
 | 14 | Sound 4.0 | ❌ **geen nieuwe opnames** | Commercieel bruikbare opnames konden niet worden binnengehaald (Wikimedia gaf in 9.2 HTTP 429; Freesound vereist een account en API-sleutel). Er is niets omzeild. Stadsgeluid (verkeer, meeuwen, zee, tram) gebruikt synthetische terugval. Zelf te downloaden (CC0/CC BY): zeegolven, meeuwen, stadsverkeer, tramgeluid (bel, rijgeluid), voetstappen, winkeldeur. Importeren met `tools/assets/import_sounds.py`. |
-| 15 | Assetdoelen | ⚠ zie de telling | Niet gehaald als aantallen. Nieuw en uniek in 9.3: het stationsmodel Oostende 4.0 en de procedurele gevelgenerator. Kleurvarianten en duplicaten zijn niet geteld. |
+| 15 | Assetdoelen | ⚠ zie de telling | Niet gehaald als aantallen. Nieuw en uniek in 9.3: vijf stationsmodellen (Oostende, Brugge, Gent-Sint-Pieters, Antwerpen-Centraal, Brussel-Zuid) en de procedurele gevelgenerator. Kleurvarianten en duplicaten zijn niet geteld. |
 | 16 | Prestaties | ❌ **niet gemeten op echte hardware** | Alleen SwiftShader (software). Er worden geen FPS-claims gemaakt; zie PERFORMANCE.md. |
 | 17 | Savegame | ✅ open-wereldtoestand in de save; oude saves blijven laden | Accounts en commerciële licenties zijn niet geactiveerd, zoals gevraagd. |
 | 19 | Commerciële voorbereiding | ⚠ licentieregister per asset (bestaand: `assets/LICENSES.md`, `assets/manifest.json`) + stadsdata | De EXE-, AppImage-, macOS- en mobiele-webvoorbereiding is die uit 9.0/9.1; er zijn geen nieuwe installers gebouwd of getest. |
+| 20 | Bekende fouten | ⚠ niet opgelost | (a) Bovenleiding: vanaf de passagiersstart in Oostende zie je boven het gras en de stad zwevende, onderbroken draadstukken. Het zijn rijdraden van de route waarvan de sporen daar niet getekend worden; ze zijn aliasing-gevoelig (zeer dun). Exact hetzelfde beeld staat in 9.2 (vergelijking met hetzelfde camerastandpunt). (b) De passagiersstart in Oostende zet de speler naast/op het sporenveld bij het stationsgebouw, net als in 9.2. (c) Niet onderzocht of dit al in 9.2 voorkwam: op het perron van Brugge verscheen voor IC 505 → Eupen een Duitstalige melding 'Fahrkartenkontrolle'. |
 
 ## 9.2: wat werkt, wat getest is en wat ontbreekt
 | # | Onderdeel | Stand | Beperking / reden |
