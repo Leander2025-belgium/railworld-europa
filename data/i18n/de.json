@@ -89,7 +89,7 @@
  "prof.low": "Low",
  "prof.medium": "Medium",
  "prof.high": "High",
- "prof.ultra": "Ultra",
+ "prof.ultra": "Desktop Ultra",
  "prof.cinematic": "Cinematic",
  "prof.custom": "Benutzerdefiniert",
  "hud.full": "Voll",
@@ -404,7 +404,7 @@
  "prof.m4battery": "MacBook Air M4 – Akku sparen",
  "prof.m4balanced": "MacBook Air M4 – Ausgewogen",
  "prof.m4quality": "MacBook Air M4 – Qualität",
- "prof.mobile": "Mobil (iPhone/iPad)",
+ "prof.mobile": "Mobil – Ausgewogen (iPhone/Android)",
  "int.liftcall": "Aufzug rufen",
  "int.liftgo": "Aufzug: anderes Stockwerk",
  "int.restaurant": "Bordrestaurant – bestellen",
@@ -513,5 +513,9 @@
  "int.home": "Zuhause – schlafen ({name})",
  "int.tramBoard": "Küstentram einsteigen: {name}",
  "int.tramInfo": "Haltestelle {name}: Abfahrten",
- "int.tramDrive": "Küstentram fahren → {name}"
+ "int.tramDrive": "Küstentram fahren → {name}",
+ "prof.mobileSaver": "Mobil – Akkusparmodus",
+ "prof.mobileQuality": "Mobil – Qualität",
+ "prof.tablet": "Tablet (iPad/Android)",
+ "compat.license": "Nicht in deiner Lizenz enthalten"
 }

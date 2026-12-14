@@ -1,3 +1,4 @@
+import { mountMobileControls, unmountMobileControls, isTouchDevice } from './mobile.js';
 import * as LIC from '../platform/license.js';
 // Gebruikersinterface: hoofdmenu (met live 3D-trein), nieuwe rit, treinencollectie, wereldkaart, carrière,
 // instellingen, HUD, smartphone, dialogen, laadscherm en diagnose.
@@ -59,8 +60,8 @@ export class UI {
     this.show('setup'); const D = this.app.data; const career = this.app.saves.career(); const free = this.app.freeMode;
     const allowed = new Set(free ? D.trains.trains.map(x => x.id) : D.career.ranks.slice(0, career.rank + 1).flatMap(r => r.trains));
     const RI = D.index.find(r => r.id === D.routeId) || {}; const term = D.route.stations.filter(s => s.layout);
-    const prevT = this.setup?.trainId, okTrain = id => id && D.trains.trains.some(x => x.id === id && (!!x.narrow === !!RI.narrow));
-    const cfg = this.setup = { route: D.routeId, mode: mode || this.setup?.mode || 'driver', trainId: okTrain(prevT) ? prevT : okTrain(RI.defaultTrain) ? RI.defaultTrain : (D.trains.trains.find(x => !!x.narrow === !!RI.narrow) || D.trains.trains[0]).id, dir: 1, from: term[0]?.id, to: '', time: '08:10', season: 'summer', weather: 'clear', dynamicWeather: true, difficulty: settings.difficulty, traffic: true, events: true };
+    const prevT = this.setup?.trainId, okTrain = id => id && LIC.can('train:' + id) && D.trains.trains.some(x => x.id === id && (!!x.narrow === !!RI.narrow));
+    const cfg = this.setup = { route: D.routeId, mode: mode || this.setup?.mode || 'driver', trainId: okTrain(prevT) ? prevT : okTrain(RI.defaultTrain) ? RI.defaultTrain : (D.trains.trains.find(x => !!x.narrow === !!RI.narrow && LIC.can('train:' + x.id)) || D.trains.trains.find(x => !!x.narrow === !!RI.narrow) || D.trains.trains[0]).id, dir: 1, from: term[0]?.id, to: '', time: '08:10', season: 'summer', weather: 'clear', dynamicWeather: true, difficulty: settings.difficulty, traffic: true, events: true };
     const opts = (arr, sel) => arr.map(([v, l]) => `<option value="${v}" ${v === sel ? 'selected' : ''}>${l}</option>`).join('');
     const stations = D.route.stations.filter(s => s.layout).map(s => [s.id, s.name]);
     $('#setupBody').innerHTML = `
@@ -80,7 +81,7 @@ export class UI {
       <label class="chk"><input id="sTraffic" type="checkbox" checked> ${t('setup.traffic')}</label><label class="chk"><input id="sEvents" type="checkbox" checked> ${t('setup.events')}</label>
       </div></div>`;
     $('#sRoute').onchange = async e => { const id = e.target.value; $('#sRoute').disabled = true; try { await this.app.selectRoute(id); this.newRide(cfg.mode); } catch (err) { this.toast(t('err.route') + ': ' + err.message, 'bad'); $('#sRoute').disabled = false; } };
-    const tp = $('#trainPick'); const sandbox = !!settings.sandbox; const cmp = tr => compat(tr, RI, { sandbox }); const why = c => c.problems.map(p => t('compat.' + p.key, { m: (p.missing || p.needs || p.countries || []).join('/'), c: p.country || '', tr: p.train || '', pl: p.platform || '' })).join(' · ');
+    const tp = $('#trainPick'); const sandbox = !!settings.sandbox; const cmp = tr => { const c = compat(tr, RI, { sandbox }); return LIC.can('train:' + tr.id) ? c : { ...c, ok: false, hard: (c.hard || 0) + 10, problems: [...(c.problems || []), { key: 'license' }] }; }; /* 9.4: trein buiten de licentie */ const why = c => c.problems.map(p => t('compat.' + p.key, { m: (p.missing || p.needs || p.countries || []).join('/'), c: p.country || '', tr: p.train || '', pl: p.platform || '' })).join(' · ');
     const sorted = [...D.trains.trains].map(tr => [tr, cmp(tr)]).sort((a, b) => (a[1].hard - b[1].hard) || a[0].name.localeCompare(b[0].name));
     if (!cmp(D.trains.trains.find(x => x.id === cfg.trainId) || {}).ok) { const f = sorted.find(([, c]) => c.ok); if (f) cfg.trainId = f[0].id; }
     for (const [tr, c] of sorted) { const lock = !c.ok; const b = h('button', { class: 'trainbtn' + (tr.id === cfg.trainId ? ' on' : '') + (lock ? ' locked' : ''), 'data-id': tr.id, title: c.problems.length ? why(c) : '' }, `<b>${tr.name}</b><small>${tr.model} · ${tr.phys.vmax} km/h</small>${c.problems.length ? '<em>' + (lock ? '🔒 ' : '⚠ ') + why(c) + '</em>' : ''}`); b.onclick = () => { if (lock) { this.toast(t('compat.blocked') + ': ' + why(c), 'bad'); return; } if (c.problems.length) this.toast(why(c), 'info'); cfg.trainId = tr.id; tp.querySelectorAll('.trainbtn').forEach(x => x.classList.toggle('on', x === b)); }; tp.appendChild(b); }
@@ -242,7 +243,8 @@ export class UI {
     clearInterval(this.xferIv); this.xferIv = setInterval(() => { if (this.g !== game || !game.running) return; this.transferOptions().then(o => { const b = $('#btnTransfer'); b.hidden = !o.length; b.textContent = '🔁 ' + t('xfer.title') + (o.length ? ' (' + o.length + ')' : ''); }).catch(() => { }); }, 1000); // overstapknop bij stilstand op een overstapstation
   }
   buildTouch(game) {
-    const T = $('#touch'); T.innerHTML = ''; const I = game.input; const drv = game.mode === 'driver';
+    if (isTouchDevice()) { $('#touch').hidden = true; $('#touch').innerHTML = ''; mountMobileControls(this, game); return; } // 9.4 Mobile Edition
+    unmountMobileControls(); const T = $('#touch'); T.innerHTML = ''; const I = game.input; const drv = game.mode === 'driver';
     const btn = (lbl, code, hold) => { const b = h('button', {}, lbl); if (hold) { b.addEventListener('pointerdown', e => { e.preventDefault(); I.setVirtual(code, true); }); for (const ev of ['pointerup', 'pointerleave', 'pointercancel']) b.addEventListener(ev, () => I.setVirtual(code, false)); } else b.addEventListener('pointerdown', e => { e.preventDefault(); I.setVirtual(code, true); setTimeout(() => I.setVirtual(code, false), 60); }); T.appendChild(b); };
     if (drv) { btn('▲', 'VK_tracUp', 1); btn('▼', 'VK_tracDn', 1); btn('Rem+', 'VK_brakeUp', 1); btn('Rem−', 'VK_brakeDn', 1); btn('⛔', 'VK_emergency'); btn('🚪', 'KeyT'); btn('📯', 'KeyH'); btn('PZB', 'KeyQ'); btn('Frei', 'KeyR'); btn('SIFA', 'KeyF'); btn('AFB', 'KeyK'); btn('🎥', 'KeyC'); btn('⏩', 'KeyZ'); btn('☰', 'Escape'); }
     else { const stick = h('div', { class: 'stick' }, '<i></i>'); T.appendChild(stick); let o = null; stick.addEventListener('pointerdown', e => { o = { x: e.clientX, y: e.clientY }; stick.setPointerCapture(e.pointerId); }); stick.addEventListener('pointermove', e => { if (!o) return; game.touchMove = { x: clamp((e.clientX - o.x) / 50, -1, 1), y: clamp(-(e.clientY - o.y) / 50, -1, 1) }; }); const stickEnd = () => { o = null; game.touchMove = null; }; for (const ev of ['pointerup', 'pointercancel', 'lostpointercapture']) stick.addEventListener(ev, stickEnd); /* 8.0: geen vastzittende joystick */ btn('E', 'KeyE'); btn('📱', 'KeyN'); btn('🎥', 'KeyC'); btn('☰', 'Escape'); if (game.mode === 'conductor') { btn('🚪', 'KeyT'); btn('✅', 'KeyG'); btn('🔊', 'KeyJ'); } }
