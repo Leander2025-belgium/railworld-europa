@@ -10,7 +10,6 @@ import crypto from 'node:crypto';
 import { HttpError, bad, forbidden, notFound, readBody, safeEqual } from '../http.mjs';
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
-const COUNTRY = /^[A-Z]{2}$/;
 
 // Stripe-Signature: t=<unix>,v1=<hex hmac-sha256 van "t.payload">  (tolerantie 5 min)
 export function verifyStripeSignature(payload, header, secret, now = Date.now(), tolerance = 300) {
@@ -48,7 +47,6 @@ export function registerPaymentRoutes(app, { fetchImpl } = {}) {
   const { router: r, deps: { cfg, db } } = app; const L = app.licenses;
   const providers = createProviders(cfg, fetchImpl); const prov = () => providers[cfg.payments.provider] || providers.test;
   const urls = { base: cfg.publicUrl, api: cfg.apiPublicUrl };
-  const shopOpen = async () => (await app.settings()).shop?.enabled === true;
 
   // verwerking van een geverifieerde betaling – kan maar één keer slagen (statusovergang in één UPDATE)
   async function markPaid(orderId, source) {
@@ -67,24 +65,7 @@ export function registerPaymentRoutes(app, { fetchImpl } = {}) {
   const setStatus = (id, st) => db.q(`UPDATE orders SET status = $2 WHERE id = $1 AND status IN ('created','pending')`, [id, st]);
   app.payments = { markPaid };
 
-  r.get('/api/shop/products', async () => ({ enabled: await shopOpen(), provider: cfg.payments.provider, testMode: prov().test !== false || !cfg.payments.allowLive,
-    products: await db.all(`SELECT p.id, p.name, p.description, p.price_cents, p.currency, p.days, p.license_type_id, t.name AS license_name FROM products p JOIN license_types t ON t.id = p.license_type_id WHERE p.active ORDER BY p.price_cents`) }), { public: true });
-
-  r.post('/api/shop/orders', async (ctx) => {
-    if (!(await shopOpen())) throw new HttpError(403, 'shop_closed', 'de winkel is (nog) niet geopend');
-    const b = ctx.body; const p = await db.one('SELECT * FROM products WHERE id = $1 AND active', [String(b.productId || '')]); if (!p) throw notFound('unknown_product');
-    let amount = p.price_cents, dc = null;
-    if (b.discountCode) { const d = await db.one(`SELECT * FROM discount_codes WHERE code = $1 AND active AND (expires_at IS NULL OR expires_at > now()) AND (max_uses IS NULL OR uses < max_uses)`, [String(b.discountCode).slice(0, 40)]);
-      if (!d) throw bad('invalid_discount', 'kortingscode ongeldig of verlopen'); dc = d.code; amount = d.percent ? Math.round(amount * (100 - d.percent) / 100) : Math.max(0, amount - d.amount_cents); }
-    const bl = b.billing || {}; const billing = { name: String(bl.name || '').slice(0, 120), country: COUNTRY.test(bl.country) ? bl.country : null, address: String(bl.address || '').slice(0, 300), vat: String(bl.vat || '').replace(/[^A-Za-z0-9]/g, '').slice(0, 20) || null, company: String(bl.company || '').slice(0, 120) || null };
-    const o = await db.one(`INSERT INTO orders (user_id, product_id, amount_cents, currency, discount_code, provider, test_mode, billing) VALUES ($1,$2,$3,$4,$5,$6,$7,$8) RETURNING *`,
-      [ctx.user.user_id, p.id, amount, p.currency, dc, cfg.payments.provider, prov().test !== false, billing]);
-    if (amount === 0) { const res = await markPaid(o.id, 'free_discount'); return { orderId: o.id, status: 'paid', license: res.license }; }
-    const c = await prov().create(o, urls, p); await db.q(`UPDATE orders SET provider_ref = $2, status = 'pending' WHERE id = $1`, [o.id, c.ref]);
-    await app.audit(ctx, 'shop.order', 'order', o.id, { product: p.id, amount }); return { orderId: o.id, status: 'pending', checkoutUrl: c.checkoutUrl, testMode: o.test_mode };
-  }, { auth: true, verified: true, rate: { name: 'order', rps: 0.05, burst: 5 } });
-  r.get('/api/shop/orders', async (ctx) => ({ orders: await db.all('SELECT o.id, o.product_id, p.name, o.amount_cents, o.currency, o.status, o.test_mode, o.created_at, o.paid_at, o.refunded_at FROM orders o JOIN products p ON p.id = o.product_id WHERE o.user_id = $1 ORDER BY o.created_at DESC', [ctx.user.user_id]) }), { auth: true });
-  r.get('/api/shop/orders/:id', async (ctx) => { if (!UUID.test(ctx.params.id)) throw notFound(); const o = await db.one('SELECT id, product_id, amount_cents, currency, status, test_mode, billing, created_at, paid_at, refunded_at FROM orders WHERE id = $1 AND user_id = $2', [ctx.params.id, ctx.user.user_id]); if (!o) throw notFound(); return { order: o }; }, { auth: true });
+  // 9.4.1: winkel, bestellingen en producten staan in routes/store.mjs (bankoverschrijving). Online providers blijven voorbereid.
 
   // testkassa: alleen beheerders kunnen een testbetaling laten slagen/mislukken (end-to-end test van de flow)
   r.post('/api/payments/test/:id/complete', async (ctx) => {
@@ -125,12 +106,6 @@ export function registerPaymentRoutes(app, { fetchImpl } = {}) {
       if (o.license_id) { await t.q(`UPDATE licenses SET revoked_at = now(), revoke_reason = 'refunded' WHERE id = $1 AND revoked_at IS NULL`, [o.license_id]); await L.history(t, o.license_id, o.user_id, 'revoke', { reason: 'refunded', order: o.id }, ctx.user.user_id); } });
     app.invalidateContent?.(); await app.audit(ctx, 'admin.order.refund', 'order', o.id); return { ok: true };
   }, { auth: 'admin' });
-  r.put('/api/admin/products/:id', async (ctx) => { const b = ctx.body; const id = ctx.params.id; if (!/^[a-z0-9_-]{2,40}$/.test(id)) throw bad('invalid_id');
-    const price = Number(b.priceCents); if (!Number.isInteger(price) || price < 0 || price > 1e7) throw bad('invalid_price');
-    await db.q(`INSERT INTO products (id, name, license_type_id, days, price_cents, currency, active, description) VALUES ($1,$2,$3,$4,$5,'EUR',$6,$7)
-      ON CONFLICT (id) DO UPDATE SET name = $2, license_type_id = $3, days = $4, price_cents = $5, active = $6, description = $7`, [id, String(b.name || id).slice(0, 100), String(b.licenseTypeId), b.days ? Math.min(36500, Math.max(1, +b.days | 0)) : null, price, b.active !== false, String(b.description || '').slice(0, 500)]);
-    await app.audit(ctx, 'admin.product', 'product', id, { price }); return { ok: true }; }, { auth: 'admin' });
-  r.get('/api/admin/products', async () => ({ products: await db.all('SELECT * FROM products ORDER BY id') }), { auth: 'support' });
   r.get('/api/admin/discounts', async () => ({ discounts: await db.all('SELECT * FROM discount_codes ORDER BY code') }), { auth: 'support' });
   r.put('/api/admin/discounts/:code', async (ctx) => { const b = ctx.body; const code = ctx.params.code; if (!/^[A-Za-z0-9_-]{3,40}$/.test(code)) throw bad('invalid_code');
     const pct = b.percent ? Math.min(100, Math.max(1, +b.percent | 0)) : null; const amt = pct ? null : Math.max(1, +b.amountCents | 0);

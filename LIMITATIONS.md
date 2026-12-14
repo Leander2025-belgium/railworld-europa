@@ -1,4 +1,17 @@
-# Bekende beperkingen – RAILWORLD EUROPE 9.4 — ONLINE PLATFORM (oudere secties onderaan)
+# Bekende beperkingen – RAILWORLD EUROPE 9.4.1 (oudere secties onderaan)
+
+## 9.4.1 STORE: wat werkt en wat ontbreekt
+- **Geen bankkoppeling.** Betalingen worden handmatig bevestigd na controle van het rekeninguittreksel. Er is geen automatische import (CODA/CAMT.053) en geen betaalprovider.
+- **Geen facturen, boekhouding of btw-aangifte.** Er is alleen een CSV-export en een omzetoverzicht van ontvangen bedragen.
+- **Geen herinneringen of automatische annulering.** Onbetaalde bestellingen worden niet herinnerd en niet automatisch geannuleerd na de betaaltermijn; annuleren gebeurt met de hand.
+- **De checklist is een verklaring van de eigenaar, geen juridische controle.** Verkoopvoorwaarden en privacyverklaring moeten nog door de eigenaar zelf geschreven en gepubliceerd worden; de huidige pagina's gaan niet over verkoop.
+- **Mails en interface:**
+  - de bevestigingsmail en de pagina "Mijn bestellingen" zijn er in 4 talen;
+  - het Control Center is alleen in het Nederlands;
+  - de e-mails zijn alleen tekst.
+- **Wat getest is:** de bankoverschrijvingsflow in de browser, met een test-IBAN in een tijdelijke databank. Niet getest: een echte overschrijving en echte SMTP (in de tests is het bestandstransport gebruikt).
+- **Toegang na een terugbetaling:** een licentie die na terugbetaling is ingetrokken, verdwijnt meteen online. Een offline licentie op een desktop blijft geldig tot de vervaldatum (maximaal `OFFLINE_LICENSE_DAYS`).
+
 
 ## 9.4 ONLINE PLATFORM: wat werkt, wat getest is en wat ontbreekt
 Alles is getest in de ontwikkel-sandbox (Linux-container, Docker, Chromium met SwiftShader). Er is **niets** getest op de echte Wheaterflow-server, via de echte Cloudflare Tunnel, met een echte SMTP-server, op een echte GPU of op een echte telefoon.

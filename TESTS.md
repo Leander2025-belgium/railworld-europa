@@ -1,6 +1,18 @@
-# Testoverzicht – RAILWORLD EUROPE 9.4 — ONLINE PLATFORM (oudere secties onderaan)
+# Testoverzicht – RAILWORLD EUROPE 9.4.1 (oudere secties onderaan)
 
 Alle resultaten zijn echt uitgevoerd in de ontwikkelomgeving: Linux-container, Node 22, Chromium met **SwiftShader (software-rendering)**. Er is geen echte GPU, geen Safari, geen macOS/M4, geen Windows en geen smartphone gebruikt. FPS-waarden uit deze omgeving zeggen niets over echte hardware.
+
+## 9.4.1 Store & bankoverschrijving (2026-12-14)
+| Test | Script | Resultaat |
+|---|---|---|
+| Platform: alle tests (echte PostgreSQL 16) | `cd platform-server && npm test` | 34/34 |
+| Rechten (speler/support/admin/eigenaar), 2FA-stap, IBAN/OGM, bestelling, bevestigen, bedrag/mededeling verkeerd | `test/store.test.mjs` | geslaagd |
+| Dubbele bevestiging (opeenvolgend en 8 gelijktijdig) | `test/store.test.mjs` | precies 1 betaling, 1 licentie, 1 auditregel; DB weigert 2e betaling |
+| Echte verkoop pas als alles in orde is; demo 1×; databronnen geblokkeerd | `test/store-live.test.mjs` | geslaagd |
+| Migratie 9.4 → 9.4.1 met bestaande gegevens, idempotent | `test/migrate.test.mjs` | geslaagd |
+| Game | `npm test` | 414 tests: 413 geslaagd, 0 mislukt, 1 overgeslagen |
+| Browserflow (bank instellen, openen in testmodus, bestellen, Mijn bestellingen, bevestigen, licentie actief), 0 JS-fouten | Playwright, `docs/tests-9.4.1/` | geslaagd |
+| Update van de sandbox-installatie met `deploy/scripts/update.sh` (101 accounts, 101 licenties, 100 saves) | handmatig | geslaagd: back-up vooraf, 003 toegepast, gegevens-hashes en ondertekeningssleutel ongewijzigd, winkel dicht, `/api/status` v9.4.1 |
 
 ## 9.4 Online Platform (2026-12-14)
 

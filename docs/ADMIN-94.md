@@ -17,6 +17,9 @@ Alle beheeracties komen in het auditlog (wie, wat, wanneer, IP-prefix).
 | Server | status van de RailWorld-containers, schijf, geheugen, laatste back-up, logboeken (laatste regels) | admin |
 | Audit | auditlog doorzoeken | admin |
 
+## Winkel (9.4.1)
+Tabblad **Winkel**: status en ontbrekende voorwaarden, openen/sluiten, openstaande bestellingen bevestigen, alle bestellingen, omzet, CSV-export, edities. Alleen voor de eigenaar: bankgegevens, verkopergegevens, checklist en databronnen. Support mag alleen lezen. Uitleg in `docs/STORE-941.md`.
+
 ## Hoe de serverstatus veilig binnenkomt
 Het Control Center heeft **geen** toegang tot de Docker-socket en draait niet als root. `monitor.sh` (cron, elke 5 min,
 op de host) schrijft JSON-statusbestanden naar `/srv/railworld/logs/status/`; de API-container leest die map alleen

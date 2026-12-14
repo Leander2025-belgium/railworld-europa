@@ -3,7 +3,7 @@
 Dit is de enige, permanente repository voor RailWorld Europe (gemigreerd uit `files-17-/treinsimulator` met volledige geschiedenis). Ontwikkel uitsluitend hier.
 
 ## Permanente opleveringsregels (van de eigenaar)
-- Lever altijd **één** volledig ZIP-bestand: `RAILWORLD-EUROPE-<versie>-FULL.zip` (nu 9.4). Nooit meerdere ZIP's, nooit alleen patches.
+- Lever altijd **één** volledig ZIP-bestand: `RAILWORLD-EUROPE-<versie>-FULL.zip` (nu 9.4.1). Nooit meerdere ZIP's, nooit alleen patches.
 - Het ZIP bevat de volledige, zelfstandig speelbare game (routes, stations, treinen, interieurs, texturen, geluiden, geografische gegevens, wereldpakketten); geen bestanden uit eerdere versies nodig. macOS-instructies: `INSTALL-macOS.md`.
 - Bouwen + verifiëren: `python3 tools/package_full.py <uitvoer.zip> --version <versie>`; daarna uitgepakt opstarten en routes laden.
 - Publicatie **uitsluitend via GitHub Releases**: workflow `.github/workflows/release-full-zip.yml` (Actions → "Release: full ZIP" → Run workflow). Claude-sessies mogen geen Releases aanmaken: meld dat en laat de eigenaar de workflow starten. Directe link: `https://github.com/Leander2025-belgium/railworld-europa/releases/latest/download/RAILWORLD-EUROPE-9.0-FULL.zip` — geef die bij iedere afgeronde update.
