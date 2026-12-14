@@ -72,6 +72,13 @@ sudo /srv/railworld/scripts/restore.sh <dump> --test   # terugzetten in een wegw
 ```
 Details: `docs/BACKUP-94.md`. Elke release staat in `/srv/railworld/releases/<id>`; `current` wijst naar de actieve.
 
+### Bijwerken naar 9.4.1 (winkel met bankoverschrijving)
+Dezelfde update als hierboven. Het script maakt eerst een databasedump en voert daarna migratie `003_store_bank_transfer.sql` uit.
+- Accounts, licenties, cloud saves, `.env` (alleen `RELEASE_ID` wordt bijgewerkt) en `config/license_signing_key.pem` blijven ongewijzigd.
+- De winkel staat daarna **gesloten**.
+- Instellen in Control Center → Winkel: eerst de bankgegevens (eigenaar, 2FA-code), dan openen in testmodus. Zie `docs/STORE-941.md`.
+- Echte verkoop pas na de checklist en met `PAYMENTS_ALLOW_LIVE=yes-i-have-checked-all-commercial-licenses` in `/srv/railworld/.env`, gevolgd door `sudo /srv/railworld/scripts/update.sh --restart`.
+
 ## Verhuizen naar een andere server
 Stop (`docker compose -p railworld down`), kopieer `/srv/railworld` (inclusief `.env`, `config/`, `backups/`) of
 maak een back-up en zet die terug na `install.sh` op de nieuwe server. Poorten en domein staan alleen in `.env`.

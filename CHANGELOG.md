@@ -1,5 +1,28 @@
 # Changelog
 
+## 9.4.1 – STORE & BANK TRANSFER (branch `store-941`)
+Details: `docs/STORE-941.md`.
+- **Winkel** met Demo, Standard en Premium Edition. Naam, prijs, beschrijving, kenmerken, volgorde, looptijd en licentietype (toegangsrechten) zijn per editie aan te passen in het Control Center.
+- **Betaling via bankoverschrijving:**
+  - elke bestelling krijgt een uniek bestelnummer, een unieke gestructureerde mededeling, het exacte bedrag, begunstigde, IBAN, optioneel BIC, instructies, besteldatum en betaalstatus;
+  - statussen: Wacht op betaling, Betaling ontvangen, Licentie geactiveerd, Geannuleerd, Terugbetaald.
+- **Handmatige bevestiging** door een beheerder registreert in één transactie de betaling, koppelt de licentie aan het account (meteen toegang) en maakt een betalingsbevestiging aan. Daarna volgen een e-mail en een regel in het auditlog.
+  - Dubbele verwerking wordt geweigerd: de status wordt voorwaardelijk bijgewerkt en de databank heeft een unieke index.
+  - Spelers kunnen nooit zelf bevestigen.
+- **Account → Mijn bestellingen:** instructies met kopieerknoppen, status, aankoopgeschiedenis, betalingsbevestigingen en beschikbare licenties.
+- **Control Center → Winkel:**
+  - winkel openen (eigenaar, 2FA) of sluiten;
+  - bankgegevens (eigenaar, 2FA, e-mailmelding);
+  - verkopergegevens, commerciële checklist en databronnen;
+  - openstaande bestellingen, bevestigen, annuleren, heropenen en terugbetaling registreren;
+  - omzet (echt/test gescheiden) en CSV-export.
+- **Veilig standaard:**
+  - na de update is de winkel gesloten;
+  - echte verkoop vereist `PAYMENTS_ALLOW_LIVE`, bankgegevens, verkopergegevens en een volledige checklist;
+  - live databronnen zonder commerciële toestemming worden dan automatisch uitgeschakeld.
+- **Migratie 003** is alleen additief en laat accounts, licenties, cloud saves, oude bestellingen en zelf gewijzigde producten ongemoeid.
+- **Tests:** platformserver 34/34 (nieuw: `store`, `store-live`, `migrate`), game 413 geslaagd / 0 mislukt. Update met `update.sh` getest op de sandbox-installatie met 101 accounts en 100 saves: hashes van accounts en saves zijn ongewijzigd en de ondertekeningssleutel is ongewijzigd.
+
 ## 9.4 – ONLINE PLATFORM (branch `online-platform-94`)
 Installatie: `docs/DEPLOYMENT-94.md`. Wat ontbreekt of niet getest is: `LIMITATIONS.md` (sectie 9.4).
 - **Platformserver (`platform-server/`):** Node + PostgreSQL 16, zonder framework. Accounts (registratie, e-mailverificatie, wachtwoord vergeten/wijzigen, avatar, sessies, apparaten, login-geschiedenis, export, verwijdering), 2FA (TOTP) met herstelcodes, Argon2id, HttpOnly-cookies, CSRF-token, snelheidslimieten, accountvergrendeling, auditlog.
