@@ -1,3 +1,4 @@
 # Wijzig dit bestand en push om de Build Factory te starten zolang de workflow nog niet op de standaardbranch staat.
 # Server-URL: repositoryvariabele RW_SERVER (Settings → Secrets and variables → Actions → Variables); zonder variabele = testbuild.
 2026-12-14 eerste testbuild 9.5.0
+2026-12-14 tweede testbuild 9.5.0 (uninstall-controles)

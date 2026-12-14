@@ -141,7 +141,7 @@ jobs:
           test -f /usr/share/applications/railworld-europe.desktop
           RW_USER_DATA=$RUNNER_TEMP/ud3 xvfb-run -a "$BIN" --no-sandbox --smoke-test --smoke-out=$RUNNER_TEMP/smoke-deb.json
           cat $RUNNER_TEMP/smoke-deb.json
-          sudo apt-get remove -y railworld-europe && ! dpkg -s railworld-europe 2>/dev/null
+          sudo apt-get purge -y railworld-europe && ! dpkg -s railworld-europe 2>/dev/null && test ! -e "/opt/RailWorld Europe" && test ! -e /usr/share/applications/railworld-europe.desktop
       - name: Artefact
         uses: actions/upload-artifact@v4
         with:
