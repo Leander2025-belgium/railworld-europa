@@ -79,7 +79,7 @@ export class PackManager {
     if (!this.online || !this.supported) return { skipped: 'not-online' };
     const q = new URLSearchParams(); if (train) q.set('train', train);
     let b; try { const r = await fetch('/api/assets/bundle/' + encodeURIComponent(route) + (train ? '?' + q : ''), { credentials: 'same-origin', cache: 'no-store', signal }); if (!r.ok) return { skipped: 'HTTP ' + r.status }; b = await r.json(); } catch (e) { return { skipped: e.message }; }
-    const est = await this.space(); const free = est?.quota ? est.quota - est.usage : Infinity; const lim = quotaMB ? quotaMB * 1e6 : Infinity;
+    const est = await this.space(); const free = est?.quota ? est.quota - est.usage : Infinity; const qm = quotaMB ?? b.deviceQuotaMB; const lim = qm ? qm * 1e6 - (est?.usage || 0) : Infinity; // limiet geldt voor het totale gebruik op dit toestel
     const c = await caches.open(CACHE); const todo = []; let have = 0;
     for (const f of b.files.sort((x, y) => x.prio - y.prio)) { const old = await c.match(this.url(f)); if (old && old.headers.get('x-sha256') === f.h) have += f.b; else todo.push(f); }
     const need = todo.reduce((a, f) => a + f.b, 0); if (need > Math.min(free, lim)) return { skipped: 'quota', need, free };

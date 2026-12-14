@@ -117,7 +117,7 @@ export function registerContentRoutes(app) {
     const pick = (re, prio) => { const out = []; for (const [p, f] of all) if (re.test(p)) out.push({ ...f, prio }); return out; };
     const esc = route.replace(/-/g, '\\-');
     const files = [...pick(new RegExp(`^data/(routes|timetables)/${esc}\\.`), 0), ...(train ? pick(new RegExp(`^assets/trains/${train}/`), 1) : []), ...pick(new RegExp(`^data/world/lc/${esc}\\.`), 2)];
-    const bytes = files.reduce((a, f) => a + f.b, 0); return { route, train, country: ci.routeCountry.get(route), files, bytes };
+    const bytes = files.reduce((a, f) => a + f.b, 0); return { route, train, country: ci.routeCountry.get(route), files, bytes, deviceQuotaMB: cfg.deviceQuotaMB };
   }, { auth: true });
 
   // ---------------------------------------------------------------- downloads (desktop-EXE, AppImage, DEB, volledige ZIP)
