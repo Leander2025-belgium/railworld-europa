@@ -2381,6 +2381,163 @@
      }
     }
    }
+  },
+  "seatFabric": {
+   "use": "interior",
+   "asset": "poly_wool_herringbone",
+   "title": "Poly Wool Herringbone",
+   "authors": [
+    "colormass",
+    "Rico Cilliers"
+   ],
+   "source": "https://polyhaven.com/a/poly_wool_herringbone",
+   "license": "CC0 1.0",
+   "dimensionsMM": [
+    270.0788548673393,
+    275.70000290870667
+   ],
+   "files": {
+    "1k/diff": {
+     "path": "assets/pbr/1k/seatFabric_diff.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/poly_wool_herringbone/poly_wool_herringbone_diff_1k.jpg",
+     "bytes": 942966,
+     "sha256": "fd889a46f617efd331e522e36b8ad2548e16e1cb018c001872f17537d7666af5"
+    },
+    "1k/nor": {
+     "path": "assets/pbr/1k/seatFabric_nor.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/poly_wool_herringbone/poly_wool_herringbone_nor_gl_1k.jpg",
+     "bytes": 1045151,
+     "sha256": "314ac7c1b7c101a48106e05199bfdb24e33671e58a6ccb334249b441d8e8ac98"
+    },
+    "1k/arm": {
+     "path": "assets/pbr/1k/seatFabric_arm.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/poly_wool_herringbone/poly_wool_herringbone_arm_1k.jpg",
+     "bytes": 1223522,
+     "sha256": "f565985fe68d42b6638080c52628f13312b178001d758ef89fe76adb773fb227"
+    },
+    "2k/diff": {
+     "path": "assets/pbr/2k/seatFabric_diff.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/poly_wool_herringbone/poly_wool_herringbone_diff_2k.jpg",
+     "bytes": 3650614,
+     "sha256": "ca21de8e2e7f43178f8290361bfb2271eb264af0d2887c7c93e76a113ff3cc64"
+    },
+    "2k/nor": {
+     "path": "assets/pbr/2k/seatFabric_nor.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/poly_wool_herringbone/poly_wool_herringbone_nor_gl_2k.jpg",
+     "bytes": 4048573,
+     "sha256": "bd68cd14cafdb033dccb80ff8aff2600317e66ef11eb37ef7f224e420075f1fd"
+    },
+    "2k/arm": {
+     "path": "assets/pbr/2k/seatFabric_arm.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/poly_wool_herringbone/poly_wool_herringbone_arm_2k.jpg",
+     "bytes": 5200286,
+     "sha256": "0846fe2146094e295a0a8491c3c7608be51b28dc2aec96b9fb65d762b1da424f"
+    }
+   }
+  },
+  "floorLino": {
+   "use": "interior",
+   "asset": "linoleum_brown",
+   "title": "Linoleum Brown",
+   "authors": [
+    "Rob Tuytel"
+   ],
+   "source": "https://polyhaven.com/a/linoleum_brown",
+   "license": "CC0 1.0",
+   "dimensionsMM": [
+    2000,
+    2000
+   ],
+   "files": {
+    "1k/diff": {
+     "path": "assets/pbr/1k/floorLino_diff.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/linoleum_brown/linoleum_brown_diff_1k.jpg",
+     "bytes": 684269,
+     "sha256": "8947b927043fafc668d6b90454aee18edd37e6f49dc8f87253ca3693ef94f3a4"
+    },
+    "1k/nor": {
+     "path": "assets/pbr/1k/floorLino_nor.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/linoleum_brown/linoleum_brown_nor_gl_1k.jpg",
+     "bytes": 555729,
+     "sha256": "e880ac8cad3f79fe7babd61871e95c859f258deeba45aab5b53c3f18f139df2d"
+    },
+    "1k/arm": {
+     "path": "assets/pbr/1k/floorLino_arm.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/linoleum_brown/linoleum_brown_arm_1k.jpg",
+     "bytes": 694142,
+     "sha256": "afc044820d88da82f4508be44296e757801e43d17322b2c44337c0674eb5abf1"
+    },
+    "2k/diff": {
+     "path": "assets/pbr/2k/floorLino_diff.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/linoleum_brown/linoleum_brown_diff_2k.jpg",
+     "bytes": 2805910,
+     "sha256": "8ef8462f319087f59ca05754ca30cf2e3d93d53121156976bb10c402bd8dda3b"
+    },
+    "2k/nor": {
+     "path": "assets/pbr/2k/floorLino_nor.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/linoleum_brown/linoleum_brown_nor_gl_2k.jpg",
+     "bytes": 2489623,
+     "sha256": "8a5c6b16511013eaecd8e9307d884a92ba795938bd72a5a87bde685e8d982857"
+    },
+    "2k/arm": {
+     "path": "assets/pbr/2k/floorLino_arm.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/linoleum_brown/linoleum_brown_arm_2k.jpg",
+     "bytes": 2910413,
+     "sha256": "1e86627a0abbbce1ce239d155ac906112d16dd5ffe764645a5b987b2131db0a8"
+    }
+   }
+  },
+  "leather": {
+   "use": "interior",
+   "asset": "leather_white",
+   "title": "Leather White",
+   "authors": [
+    "Rob Tuytel"
+   ],
+   "source": "https://polyhaven.com/a/leather_white",
+   "license": "CC0 1.0",
+   "dimensionsMM": [
+    300.00001192092896,
+    300.00001192092896
+   ],
+   "files": {
+    "1k/diff": {
+     "path": "assets/pbr/1k/leather_diff.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/leather_white/leather_white_diff_1k.jpg",
+     "bytes": 728363,
+     "sha256": "4d916dfe89c9d2b88bf52e0c70c6a9798a5c29c8c2fcb6ba1ab7b7ded9ef3ed5"
+    },
+    "1k/nor": {
+     "path": "assets/pbr/1k/leather_nor.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/leather_white/leather_white_nor_gl_1k.jpg",
+     "bytes": 670610,
+     "sha256": "51bdac4b76da70dc54c288cffea4ecaf837ebb6ed9264664bf5c9a1fc79aa074"
+    },
+    "1k/arm": {
+     "path": "assets/pbr/1k/leather_arm.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/leather_white/leather_white_arm_1k.jpg",
+     "bytes": 899257,
+     "sha256": "e5fdcd8010a5a881229ec06fbc116974bdedd36464d20c6bef20ad4d42259542"
+    },
+    "2k/diff": {
+     "path": "assets/pbr/2k/leather_diff.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/leather_white/leather_white_diff_2k.jpg",
+     "bytes": 3460639,
+     "sha256": "5b2d3f7c2f6f10ea65a644353a9f4e0ce87a6737e09b4cb38c1e1ad3257c86a4"
+    },
+    "2k/nor": {
+     "path": "assets/pbr/2k/leather_nor.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/leather_white/leather_white_nor_gl_2k.jpg",
+     "bytes": 3176928,
+     "sha256": "f06e81389faf7c4bef47b8ed5a5c433b6e3b7d0ac77e4090f65ed9d964a589f6"
+    },
+    "2k/arm": {
+     "path": "assets/pbr/2k/leather_arm.jpg",
+     "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/leather_white/leather_white_arm_2k.jpg",
+     "bytes": 4116304,
+     "sha256": "fc384369a148ca70b845ac05acc509b20660c083b020102e75dd0287d7498686"
+    }
+   }
   }
  }
 }

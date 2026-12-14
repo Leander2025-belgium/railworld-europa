@@ -21,7 +21,7 @@ import { createRenderer } from '../rendering/backend.js';
 import { World } from '../world/world.js';
 import { ORIGIN, setOrigin } from '../world/origin.js';
 import { TrainView } from '../trains/view.js';
-import { TRAIN_GLASS } from '../trains/builder.js';
+import { TRAIN_GLASS, SEE_GLASS } from '../trains/builder.js';
 import { StationView } from '../stations/stations.js';
 import { AssetManager } from '../assets/AssetManager.js';
 import { Crowd } from '../passengers/people.js';
@@ -254,6 +254,7 @@ export class Game {
     this.updateWorld(realDt);
     this.ensureStations(); this.updateViews();
     this.updateCamera(realDt);
+    this.updateSeeThrough(realDt);
     this.liveWorld?.update(realDt);
     this.updateStationsAndPeople(realDt);
     this.updateAtmosphere(realDt);
@@ -451,6 +452,19 @@ export class Game {
     const c = view.cars[idx], I = c.I; this.player.enterCar(view, idx, I, (I.x0 + I.x1) / 2, I.fy, 0, 0); this.cam.yaw = 0; this.camWorldOverride = null; this.updateInsideVisibility(); return true;
   }
   ensureInteriors(view) { if (view.interiorsBuilt) return; view.interiorsBuilt = true; this.bus = this.bus || null; for (let i = 0; i < view.cars.length; i++) { const c = view.cars[i]; if (!c.T.interior) continue; const I = this.buildInteriorFor(c, view, i); if (I) { c.I = I; c.body.add(I.group); I.group.visible = false; this.populateCar(view, c, I, i); } } }
+  // 9.6: doorkijk. Staat de camera buiten en binnen 40 m van een rijtuig van de eigen trein met interieur (M7), dan wordt het
+  // interieur zichtbaar en krijgen de ruiten doorkijkglas. Verder weg of in profielen zonder fototexturen: donker spiegelglas (zoals 9.5).
+  updateSeeThrough(dt) {
+    this._stT = (this._stT || 0) - dt; if (this._stT > 0) return; this._stT = 0.3;
+    const v = this.playerTrain && this.views.get(this.playerTrain.id); if (!v || !this.camera) return; const sp = this.player?.space, inTrain = sp?.kind === 'car' && sp.view === v;
+    const allow = settings.seeThrough !== false && gfx().texSize > 256 && !inTrain && this.camMode !== 'cab' && v.cars.some(c => c.T.interior && c.glass?.length && /^m7/.test(c.T.code)); const cp = this.camera.position, wp = new THREE.Vector3();
+    let any = false; if (allow) for (const c of v.cars) { if (!c.glass?.length || !c.T.interior) continue; c.body.getWorldPosition(wp); if (wp.distanceTo(cp) < c.L / 2 + 40) { any = true; break; } }
+    if (any) this.ensureInteriors(v);
+    for (const c of v.cars) { if (!c.glass?.length) continue; const on = any && !!c.I; c.body.getWorldPosition(wp); const near = on && wp.distanceTo(cp) < c.L / 2 + 40;
+      if (c._see !== near) { c._see = near; for (const m of c.glass) m.material = near ? SEE_GLASS : TRAIN_GLASS; }
+      if (c.I && !inTrain) c.I.group.visible = near; }
+    this.seeThrough = any;
+  }
   updateInsideVisibility() {
     for (const [, v] of this.views) for (const c of v.cars) { const inside = this.player.space?.kind === 'car' && this.player.space.car === c; const anyInTrain = this.player.space?.kind === 'car' && this.player.space.view === v; if (c.I) c.I.group.visible = anyInTrain; for (const ch of c.body.children) if (ch !== c.I?.group && ch.name !== 'cab') ch.visible = !inside && !(this.camMode === 'cab' && v.sim === this.playerTrain && c === v.cars[0]); }
   }

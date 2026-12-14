@@ -36,7 +36,7 @@ async function loadMap(rel, f, srgb, base) { if (ktx && f?.ktx2) { try { return 
 export async function loadScanned(res, names, base = new URL('../../', import.meta.url), renderer = null) {
   state.res = res || 0; if (!res) return false; if (renderer && settings.ktx2 !== false) ktxLoader(renderer);
   try { state.manifest = await (await fetch(new URL('assets/pbr/manifest.json', base))).json(); } catch (e) { state.res = 0; return false; }
-  const want = names || Object.keys(state.manifest.materials);
+  const want = names || Object.keys(state.manifest.materials).filter(n => state.manifest.materials[n].use !== 'interior'); // 9.6: interieurtexturen laadt interiorPBR.js zelf
   const pick = (n) => { const f = state.manifest.materials[n]?.files || {}; for (const r of [res, '2k', '1k']) if (f[r + '/diff'] && f[r + '/nor'] && f[r + '/arm']) return r; return null; };
   await Promise.all(want.map(async n => { const r = pick(n); if (!r) return; const F = state.manifest.materials[n].files, p = (k) => loadMap(`assets/pbr/${r}/${n}_${k}.jpg`, F[r + '/' + k], k === 'diff', base);
     try { const [diff, nor, arm] = await Promise.all([p('diff'), p('nor'), p('arm')]); const set = { diff, nor, arm, res: r, dim: scanDim(n) };
