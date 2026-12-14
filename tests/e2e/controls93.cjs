@@ -6,7 +6,7 @@
 // Een stap slaagt alleen als de beweging/actie werkelijk in de simulatie gebeurde (positie, open venster, tractie).
 // Gebruik: NODE_PATH=... node tests/e2e/controls93.cjs [uitvoermap] [webgl2|webgpu]
 const { chromium, devices } = require('playwright'); const path = require('path'); const fs = require('fs');
-const { serve, BASE: BASE0, SECURE_BASE } = require('./serve.cjs'); const RND = process.argv[3] || 'webgl2'; const BASE = RND === 'webgpu' ? SECURE_BASE : BASE0;
+const { serve, BASE: BASE0, SECURE_BASE } = require('./serve.cjs'); const { shotChecked } = require('./serve.cjs'); const RND = process.argv[3] || 'webgl2'; const BASE = RND === 'webgpu' ? SECURE_BASE : BASE0;
 const START = { mode: 'passenger', route: 'oostende-brussel', from: 'oostende', dir: 1, time: 13 * 3600, season: 'summer', weather: 'clear', dynamicWeather: false, traffic: false, events: false, world: 'sim' };
 (async () => {
   const OUT = process.argv[2] || '.'; fs.mkdirSync(OUT, { recursive: true });
@@ -35,7 +35,7 @@ const START = { mode: 'passenger', route: 'oostende-brussel', from: 'oostende', 
       const c0 = await pos(p); await p.keyboard.down('KeyD'); await p.waitForTimeout(1500); await p.keyboard.up('KeyD'); const c1 = await pos(p); const wD = walked(c0, c1, 0.3); step('desktop: D → zijwaarts', wD, wD.ok);
       await p.keyboard.press('KeyN'); await p.waitForTimeout(800); const ph = await phoneOpen(p); step('desktop: N → RailPhone open', { open: ph }, ph);
       await p.keyboard.press('Escape'); await p.waitForTimeout(800); const ph2 = await phoneOpen(p); step('desktop: Escape → RailPhone dicht', { open: ph2 }, !ph2);
-      await p.screenshot({ path: path.join(OUT, `controls93_desktop_${RND}.png`), timeout: 300000 }).catch(() => { });
+      { const r = await shotChecked(p, path.join(OUT, `controls93_desktop_${RND}.png`)).catch(e => ({ black: true, err: e.message })); step('desktop: beeld niet zwart', r, !r.black); }
       { const be = await p.evaluate(() => window.__game?.r?.backend || null); step('desktop: renderer actief', be, be === RND); } step('desktop: JS-fouten', errs.slice(0, 5), errs.length === 0); await ctx.close(); }
     // ---------------- mobiel ----------------
     { const dev = devices['Pixel 7']; const { ctx, p, errs } = await open({ ...dev }); await start(p, START);
@@ -55,7 +55,7 @@ const START = { mode: 'passenger', route: 'oostende-brussel', from: 'oostende', 
       await p.screenshot({ path: path.join(OUT, `controls93_mobiel_phone_${RND}.png`), timeout: 300000 }).catch(() => { });
       const cb = await p.evaluate(() => { const b = document.querySelector('#phone .phclose'); if (!b) return null; const r = b.getBoundingClientRect(); return { x: r.x + r.width / 2, y: r.y + r.height / 2 }; });
       if (cb) { await p.touchscreen.tap(cb.x, cb.y); await p.waitForTimeout(800); } const ph2 = await phoneOpen(p); step('mobiel: ✕ tikken → RailPhone dicht', { open: ph2 }, !!cb && !ph2);
-      await p.screenshot({ path: path.join(OUT, `controls93_mobiel_stad_${RND}.png`), timeout: 300000 }).catch(() => { });
+      { const r = await shotChecked(p, path.join(OUT, `controls93_mobiel_stad_${RND}.png`)).catch(e => ({ black: true, err: e.message })); step('mobiel: stad: beeld niet zwart', r, !r.black); }
       // bestuurdersmodus op de telefoon
       await start(p, { mode: 'driver', route: 'oostende-brussel', from: 'oostende', dir: 1, trainId: 'nmbs_m7', time: 13 * 3600, season: 'summer', weather: 'clear', dynamicWeather: false, traffic: false, events: false, world: 'sim', difficulty: 'beginner' });
       const btn = async (lbl) => p.evaluate((l) => { const b = [...document.querySelectorAll('#touch button')].find(x => x.textContent === l); if (!b) return null; const r = b.getBoundingClientRect(); return { x: r.x + r.width / 2, y: r.y + r.height / 2 }; }, lbl);

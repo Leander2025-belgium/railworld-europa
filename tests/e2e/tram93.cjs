@@ -4,7 +4,7 @@
 // Echte toetsaanslagen (Playwright keyboard). Faalt als de speler vastzit, de tram niet komt of een stap niet werkelijk gebeurt.
 // Gebruik: NODE_PATH=... node tests/e2e/tram93.cjs [uitvoermap] [webgl2|webgpu]
 const { chromium } = require('playwright'); const path = require('path'); const fs = require('fs');
-const { serve, BASE: BASE0, SECURE_BASE } = require('./serve.cjs'); const RND = process.argv[3] || 'webgl2'; const BASE = RND === 'webgpu' ? SECURE_BASE : BASE0;
+const { serve, BASE: BASE0, SECURE_BASE } = require('./serve.cjs'); const { shotChecked } = require('./serve.cjs'); const RND = process.argv[3] || 'webgl2'; const BASE = RND === 'webgpu' ? SECURE_BASE : BASE0;
 const START = { mode: 'passenger', route: 'oostende-brussel', from: 'oostende', dir: 1, time: 13 * 3600, season: 'summer', weather: 'clear', dynamicWeather: false, traffic: true, events: false, world: 'sim' };
 (async () => {
   const OUT = process.argv[2] || '.'; fs.mkdirSync(OUT, { recursive: true });
@@ -15,7 +15,7 @@ const START = { mode: 'passenger', route: 'oostende-brussel', from: 'oostende', 
   await p.goto(BASE + 'index.html' + (RND === 'webgpu' ? '?gpuOffscreen' : '')); await p.waitForFunction(() => window.__app && window.__app.data, null, { timeout: 90000 });
   const res = { renderer: RND, steps: [] }; let fail = 0; const step = (k, v, ok = true) => { res.steps.push([k, v, ok]); console.log(ok ? 'OK  ' : 'FOUT', k, JSON.stringify(v)); if (!ok) fail++; return v; };
   const start = async (cfg) => { await p.evaluate(c => window.__app.start(c), cfg); await p.waitForFunction(() => window.__game && window.__game.running && window.__game.player?.space && window.__game.world?.city, null, { timeout: 600000, polling: 1000 }); };
-  const shot = async (n) => p.screenshot({ path: path.join(OUT, `tram93_${n}_${RND}.png`), timeout: 300000 }).catch(e => console.log('screenshot', e.message));
+  const shot = async (n) => { try { const r = await shotChecked(p, path.join(OUT, `tram93_${n}_${RND}.png`)); if (r.black) step('beeld niet zwart: ' + n, r, false); return r; } catch (e) { console.log('screenshot', e.message); } };
   const walkTo = (tx, tz, maxT, want, stopOnKind) => p.evaluate(([tx, tz, maxT, want, stopOnKind]) => { const g = window.__game, P = g.player; const ctx = { portals: g.portals, leave: g.leaveSpace, cityExtra: g.cityStationCollide }; let t = 0, stuck = 0, side = 1, kinds = [P.space.kind];
     const W = () => P.space.kind === 'station' ? P.space.sv.toWorld(P.p.x, P.p.y, P.p.z) : { x: P.p.x, y: P.p.y, z: P.p.z };
     while (t < maxT) { const w = W(), dx = tx - w.x, dz = tz - w.z, d = Math.hypot(dx, dz); if ((d < 0.8 || stopOnKind) && (!want || P.space.kind === want)) break; let yw = Math.atan2(dz, dx) + (stuck > 20 ? side * 0.9 : 0); if (stuck > 60) { side = -side; stuck = 0; }

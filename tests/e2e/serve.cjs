@@ -20,4 +20,12 @@ async function shot(p, file) {
   if (url) { fs.writeFileSync(file, Buffer.from(url.split(',')[1], 'base64')); return 'capture'; }
   await p.screenshot({ path: file }); return 'page';
 }
-module.exports = { serve, BASE, SECURE_BASE, ROOT, shot };
+// 9.3: screenshot + controle dat het beeld niet zwart/leeg is (gemiddelde helderheid, spreiding, aandeel bijna-zwarte pixels).
+// Een test mag niet slagen als de scène zwart blijft: gebruik black === true als fout.
+async function shotChecked(p, file) {
+  const via = await shot(p, file); const b64 = fs.readFileSync(file).toString('base64');
+  const st = await p.evaluate(async (b64) => { const im = new Image(); im.src = 'data:image/png;base64,' + b64; await im.decode(); const w = 160, h = Math.max(1, Math.round(im.height / im.width * 160)); const c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d'); x.drawImage(im, 0, 0, w, h); const d = x.getImageData(0, 0, w, h).data;
+    let s = 0, s2 = 0, dark = 0, n = w * h; for (let i = 0; i < d.length; i += 4) { const l = 0.2126 * d[i] + 0.7152 * d[i + 1] + 0.0722 * d[i + 2]; s += l; s2 += l * l; if (l < 24) dark++; } const m = s / n; return { mean: +m.toFixed(1), sd: +Math.sqrt(Math.max(0, s2 / n - m * m)).toFixed(1), dark: +(dark / n).toFixed(3) }; }, b64);
+  return { via, ...st, black: st.dark > 0.85 || st.sd < 6 };
+}
+module.exports = { serve, BASE, SECURE_BASE, ROOT, shot, shotChecked };

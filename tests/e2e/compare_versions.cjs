@@ -25,7 +25,7 @@ const SC93 = [
   ['oostende-brussel', 'nmbs_m7', 'oostende', ['st:oostende:aerial', 'st:oostende:head', 'st:oostende:platform', 'int:1:1']],
   ['oostende-brussel', 'nmbs_m7', 'brugge', ['st:brugge:aerial', 'st:brugge:platform']],
   ['oostende-brussel', 'nmbs_m7', 'gent-sint-pieters', ['st:gent-sint-pieters:aerial', 'st:gent-sint-pieters:platform']],
-  ['oostende-brussel', 'nmbs_m7', 'brussel-zuid', ['st:brussel-zuid:aerial', 'st:brussel-zuid:head']],
+  ['oostende-brussel', 'nmbs_m7', 'brussel-zuid', ['st:brussel-zuid:aerial', 'st:brussel-zuid:head'], -1],
   ['brussel-antwerpen', 'nmbs_m7', 'antwerpen-centraal', ['st:antwerpen-centraal:aerial', 'st:antwerpen-centraal:head'], -1]];
 const SC = process.env.SET === 'v6' ? SC6 : process.env.SET === 'v93' ? SC93 : SC4;
 async function view(p, cam) {
@@ -44,7 +44,7 @@ async function view(p, cam) {
   for (const [route, train, from, cams, dir = 1] of SC) {
     if (cams.every((cam, i) => fs.existsSync(path.join(OUT, file(n + i + 1, route, cam))))) { n += cams.length; console.log('al aanwezig', route); continue; } // hervatbaar
     const ctx = await b.newContext({ viewport: { width: 1100, height: 640 } }); await serve(ctx);
-    await ctx.addInitScript(() => localStorage.setItem('tsd2.settings', JSON.stringify({ profile: 'medium', lang: 'nl', voice: false })));
+    await ctx.addInitScript((x) => localStorage.setItem('tsd2.settings', JSON.stringify({ profile: 'medium', lang: 'nl', voice: false, ...x })), process.env.SET === 'v93' ? { hud: 'off', tutorialSeen: true } : {});
     const p = await ctx.newPage(); const errs = []; p.on('pageerror', e => errs.push(e.message));
     await p.goto(BASE + 'index.html'); await p.waitForFunction(() => window.__app && window.__app.data, null, { timeout: 60000 });
     await p.evaluate(c => window.__app.start(c), { mode: 'driver', route, trainId: train, from, dir, time: 13 * 3600, season: 'summer', weather: 'clear', dynamicWeather: false, difficulty: 'beginner', traffic: false, events: false });
