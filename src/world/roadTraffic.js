@@ -83,3 +83,7 @@ export function updateRoadTraffic(R, dt) {
     R.p.set(o.x + nx * off - R.bx, y + 0.07, o.z + nz * off - R.bz); R.q.setFromAxisAngle(UP, -o.h + (c.dir < 0 ? Math.PI : 0)); m.compose(R.p, R.q, R.s); c.im.setMatrixAt(c.ii, m); }
   for (const im of R.meshes) im.instanceMatrix.needsUpdate = true;
 }
+// 9.3: gedeeld met het stadsverkeer (src/city/cityLife.js)
+export const VEHICLE_TYPES = T_DEF, CAR_COLOURS = COLS, BUS_COLOURS = BUS_COLS;
+export function vehicleModel(T, col) { return model(T, col); }
+export function vehicleMaterial() { return MAT ||= new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.45, metalness: 0.25 }); }

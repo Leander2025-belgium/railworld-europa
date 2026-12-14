@@ -1,3 +1,5 @@
+import { CityLife } from '../city/cityLife.js';
+import { setStationNight } from '../stations/oostende40.js';
 import { WIND, windFromWeather } from '../world/vegetation.js';
 // Spelsessie: verbindt simulatie (verkeer, beveiliging, weer) met weergave (wereld, treinen, stations, mensen),
 // camera's, geluid en de speelmodi. Simulatie draait op vaste stap (30 Hz) los van de renderfrequentie.
@@ -32,6 +34,8 @@ import { audio } from '../audio/audio.js';
 import { gfx, settings, scanRes } from '../core/settings.js';
 import { setNightWindows } from '../world/buildings.js';
 import { setOsmNight } from '../world/osmFeatures.js';
+import { setCityNight } from '../city/cityAssets.js';
+import { setLod1Night } from '../city/architecture.js';
 import { setTextureSize } from '../rendering/textures.js';
 import { loadScanned } from '../rendering/scanned.js';
 import { mat } from '../rendering/materials.js';
@@ -217,7 +221,7 @@ export class Game {
     else if (this.mode === 'passenger' || this.mode === 'free') { this.setCam('fp'); const st = (this.infra.stationById[cfg.from] || this.infra.stations.find(x => x.passenger && x.layout) || this.infra.stations[0]); this.startStation = st; this.camWorldOverride = this.route.pos(st.s, (st.buildingSide || 1) * 70, 2, {}); this.pendingSpace = () => this.enterStationPlaza(st); }
     else if (this.mode === 'dispatcher') { this.setCam('drone'); const st = this.infra.stationById[cfg.from] || this.infra.stations[Math.floor(this.infra.stations.length / 2)]; this.camWorldOverride = this.route.pos(st.s, 0, 0, {}); this.dispFocus = st.s; }
   }
-  setCam(m) { if (this.camera && m !== this.camMode && !(settings.camBlend === false)) { this._blend = { t: 0.35, T: 0.35, p: this.camera.position.clone(), q: this.camera.quaternion.clone(), ox: ORIGIN.x, oz: ORIGIN.z }; } const prevW = (m === 'free' || m === 'photo') && this.camMode !== 'free' && this.camMode !== 'photo' ? { ...this.cameraWorld() } : null; this.camMode = m; this.cam.yaw = m === 'side' ? Math.PI / 2 : 0; this.cam.pitch = m === 'chase' ? 0.22 : m === 'drone' ? 0.95 : m === 'side' ? 0.08 : m === 'cab' ? (settings.cabPitch ?? -5) * Math.PI / 180 : 0; if (m === 'cab' && this.camera) { this.camera.fov = settings.cabFov || 62; this.camera.updateProjectionMatrix(); } this.cam.dist = 1; this.tsPos = null; this.cinT = 0; if (m === 'free' || m === 'photo') { const p = prevW || this.cam.free || this.cameraWorld(); /* v4-fout: cameraWorld() gaf in vrije modus nog null terug */ this.cam.free = { x: p.x, y: p.y, z: p.z, yaw: 0, pitch: 0 }; } bus.emit('cam', m); }
+  setCam(m) { if (this.camera && m !== this.camMode && !(settings.camBlend === false)) { this._blend = { t: 0.35, T: 0.35, p: this.camera.position.clone(), q: this.camera.quaternion.clone(), ox: ORIGIN.x, oz: ORIGIN.z }; } const prevW = (m === 'free' || m === 'photo') && this.camMode !== 'free' && this.camMode !== 'photo' ? { ...this.cameraWorld() } : null; const keepLook = (m === 'fp' || m === 'seat' || m === 'tp') && this.player?.space; /* 9.3: lopen/zitten: kijkrichting van de speler behouden */ this.camMode = m; this.cam.yaw = keepLook ? this.player.yaw : m === 'side' ? Math.PI / 2 : 0; this.cam.pitch = keepLook ? (this.player.pitch || 0) : m === 'chase' ? 0.22 : m === 'drone' ? 0.95 : m === 'side' ? 0.08 : m === 'cab' ? (settings.cabPitch ?? -5) * Math.PI / 180 : 0; if (m === 'cab' && this.camera) { this.camera.fov = settings.cabFov || 62; this.camera.updateProjectionMatrix(); } this.cam.dist = 1; this.tsPos = null; this.cinT = 0; if (m === 'free' || m === 'photo') { const p = prevW || this.cam.free || this.cameraWorld(); /* v4-fout: cameraWorld() gaf in vrije modus nog null terug */ this.cam.free = { x: p.x, y: p.y, z: p.z, yaw: 0, pitch: 0 }; } bus.emit('cam', m); }
   cameraWorld() {
     if (this.camWorldOverride && !this.player?.space && this.camMode !== 'free') return this.camWorldOverride;
     if (this.camMode === 'free' || this.camMode === 'photo') return this.cam.free;
@@ -263,7 +267,10 @@ export class Game {
   }
   updateWorld(dt) {
     const cw = this.cameraWorld(); const dir = new THREE.Vector3(); this.camera.getWorldDirection(dir);
-    this.world.update(dt, { x: cw.x, z: cw.z }, dir, this.t);
+    this.world.update(dt, { x: cw.x, z: cw.z }, dir, this.t); for (const k of this.world.city?.trams || []) k.update(this.time, this.tramExtra ? this.tramExtra(k) : []);
+    // 9.3: levende stad – wegverkeer over het echte wegennet en voetgangers met dagroutines rond de speler
+    if (this.world.city && !this.cityLife && this.cfg.cityLife !== false) { const g = gfx(); this.cityLife = new CityLife(this.world.city, this.scene, { crowd: this.crowd, cars: Math.round(40 + 110 * (g.buildings ?? 0.6)), peds: Math.round(60 + 180 * (g.buildings ?? 0.6)) }); }
+    if (this.cityLife && this.player?.space) { const P = this.player, pw = P.space.kind === 'city' ? P.p : P.space.kind === 'station' ? P.space.sv.toWorld(P.p.x, P.p.y, P.p.z) : cw; this.cityLife.update(this.paused ? 0 : dt * Math.min(this.timeScale, 4), P, (this.time % 86400) / 3600, 1, pw); } // 9.3: Kusttram
     if (this.assets) this.assets.update(dt, new THREE.Vector3(cw.x - ORIGIN.x, cw.y, cw.z - ORIGIN.z));
     if (this.traffic) this.world.updateCrossings(this.traffic.trains, dt, this.t);
     if (this.traffic) this.world.updatePoints(this.traffic.trains, this.traffic.ilk, dt);
@@ -317,7 +324,7 @@ export class Game {
       this.r.scene.fog.color.lerp(TUNNEL_FOG, Math.min(1, td * 1.15)); this.r.scene.fog.far = Math.max(600, this.r.scene.fog.far * (1 - td * 0.8)); this.r.scene.fog.near = Math.min(this.r.scene.fog.near, this.r.scene.fog.far * 0.3); this.r.renderer.toneMappingExposure = lerp(this.r.renderer.toneMappingExposure, 1.15, td); } // v4-fout: near > far maakte alles mistig in/bij tunnels
     const camW = this.cameraWorld(); this.r.followSun(new THREE.Vector3(camW.x - ORIGIN.x, camW.y, camW.z - ORIGIN.z));
     this.r.updateEnv(); if (this.r.scene.environment) this.r.scene.environmentIntensity = 1 - (this.tunnelF || 0) * 0.9; const night = Math.max(this.r.nightF, this.tunnelF || 0);
-    setNightWindows(Math.max(0, night * 1.3 - 0.1) + (atm.darkness > 0.4 ? 0.3 : 0)); setOsmNight(Math.min(0.7, Math.max(0, this.r.nightF * 0.9 - 0.05) + (atm.darkness > 0.4 ? 0.2 : 0))); /* 9.0: ook de echte OSM-gebouwen (werd nooit aangeroepen) */ TRAIN_GLASS.emissiveIntensity = night * 0.5 + atm.darkness * 0.2;
+    setNightWindows(Math.max(0, night * 1.3 - 0.1) + (atm.darkness > 0.4 ? 0.3 : 0)); setStationNight(Math.min(1, Math.max(0, night * 1.3 - 0.1) + (atm.darkness > 0.4 ? 0.3 : 0))); setOsmNight(Math.min(0.7, Math.max(0, this.r.nightF * 0.9 - 0.05) + (atm.darkness > 0.4 ? 0.2 : 0))); { const cf = Math.min(1, Math.max(0, this.r.nightF * 1.1 - 0.05) + (atm.darkness > 0.4 ? 0.25 : 0)); setCityNight(cf); setLod1Night(cf); } /* 9.3 stadslaag */ /* 9.0: ook de echte OSM-gebouwen (werd nooit aangeroepen) */ TRAIN_GLASS.emissiveIntensity = night * 0.5 + atm.darkness * 0.2;
     mat('lampWarm').emissiveIntensity = night * 2.5;
     // natheid: wegen/perrons glanzender
     const wet = this.weather.wet; for (const k of ['paving', 'asphalt', 'concrete']) { const m = mat(k); m.roughness = 1 - wet * 0.55; }
@@ -357,7 +364,7 @@ export class Game {
     const orbit = (target, dist, yaw, pitch, q) => { const o = new THREE.Vector3(-Math.cos(yaw) * Math.cos(pitch) * dist, Math.sin(pitch) * dist + 1, Math.sin(yaw) * Math.cos(pitch) * dist);
       // 8.0: externe camera's volgen alleen de koers van de trein (geen verkanting/helling: die gaf meters zwaai op afstand), framerate-onafhankelijk gedempt
       if (q) { const f = _orbF.set(1, 0, 0).applyQuaternion(q); const hd = Math.atan2(-f.z, f.x); if (this._orbHd == null || Math.abs(angDiff(hd, this._orbHd)) > 1.2) this._orbHd = hd; else this._orbHd += angDiff(hd, this._orbHd) * (1 - Math.exp(-6 * dt)); o.applyAxisAngle(_orbUp, this._orbHd); } const p = target.clone().add(o); const g = this.groundY(p.x + ORIGIN.x, p.z + ORIGIN.z) + 1.0; if (p.y < g) p.y = g; this.occludeCam(target, p, v); this.smoothCam(p, target, dt); };
-    if (this.avatar && this.camMode !== 'tp') this.avatar.visible = false; switch (this.camMode) {
+    if (this.avatar && this.camMode !== 'tp') this.avatar.visible = false; if (this.avatarAnim && this.camMode !== 'tp') this.avatarAnim.object.visible = false; switch (this.camMode) {
       case 'cab': { if (!lead) break; const cabEye = this.cabEye ? this.cabEye() : null; if (cabEye) {
         // 7.0: camera vast aan de (geïnterpoleerde) cabine. Alle kunstmatige effecten zijn instelbaar (0 = echt uit).
         lead.body.updateWorldMatrix(true, false); const e = _ce.copy(cabEye); e.y += settings.camHeight || 0; if (flipCab) { e.x = -e.x; e.z = -e.z; } e.applyMatrix4(lead.body.matrixWorld);
@@ -379,7 +386,11 @@ export class Game {
         const av = this.avatar || (this.avatar = (() => { const g = new THREE.Group(), m = new THREE.MeshStandardMaterial({ color: 0x2c5d8f, roughness: 0.7 }), sk = new THREE.MeshStandardMaterial({ color: 0xd9b08c, roughness: 0.6 });
           const body = new THREE.Mesh(new THREE.CapsuleGeometry(0.22, 0.95, 4, 10), m); body.position.y = 0.95; const head = new THREE.Mesh(new THREE.SphereGeometry(0.12, 12, 10), sk); head.position.y = 1.6; const pack = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.4, 0.16), new THREE.MeshStandardMaterial({ color: 0x333333 })); pack.position.set(-0.2, 1.15, 0); pack.rotation.y = Math.PI / 2;
           g.add(body, head, pack); g.traverse(o => { o.castShadow = true; }); this.r.scene.add(g); return g; })());
-        av.visible = true; P.localToWorld(P.p.x, P.p.y + (P.sitting ? -0.45 : 0), P.p.z, av.position); const f = P.lookDirWorld(); av.rotation.set(0, Math.atan2(-f.z, f.x), 0); /* lokale +x = kijkrichting, rugzak achteraan */
+        // 9.3: geanimeerd personage (passenger_walk.glb, skelet + loopcyclus) zodra geladen; de capsule blijft als terugval
+        if (!this._avReq && this.assets?.has('passenger_walk')) { this._avReq = true; this.assets.animated('passenger_walk').then(inst => { const o = inst.object; o.traverse(m => { if (m.isMesh) m.castShadow = true; }); this.r.scene.add(o); this.avatarAnim = inst; o.visible = false; }).catch(() => {}); }
+        const AA = this.avatarAnim; av.visible = !AA; const f = P.lookDirWorld(); P.localToWorld(P.p.x, P.p.y + (P.sitting ? -0.45 : 0), P.p.z, av.position); av.rotation.set(0, Math.atan2(-f.z, f.x), 0); /* lokale +x = kijkrichting, rugzak achteraan */
+        if (AA) { const o = AA.object; const lp = this._avLast || (this._avLast = new THREE.Vector3().copy(av.position)); const sp = dt > 0 ? Math.hypot(av.position.x - lp.x, av.position.z - lp.z) / dt : 0; lp.copy(av.position);
+          o.visible = true; o.position.copy(av.position); o.rotation.set(0, Math.atan2(f.x, f.z), 0); AA.mixer.timeScale = P.sitting ? 0 : sp > 0.25 ? Math.min(2.2, sp / 1.3) : 0; }
         P.thirdPerson(2.8, cam.position); const tgt = P.localToWorld(P.p.x, P.p.y + 1.45, P.p.z); tgt.addScaledVector(f, 1.2); cam.lookAt(tgt); break; }
       case 'fp': case 'seat': { if (!this.player.space) break; this.player.yaw = this.cam.yaw; this.player.pitch = this.cam.pitch; const e = this.player.eyeWorld(); cam.position.copy(e); cam.lookAt(e.clone().add(this.player.lookDirWorld())); break; }
     }
@@ -439,7 +450,7 @@ export class Game {
   restore(s) { this.restoreData = s; }
   // ---------------- opslaan ----------------
   serialize() {
-    const p = this.playerTrain; return { v: 2, mode: this.mode, cfg: { ...this.cfg, restore: null, time: this.time }, time: this.time, weather: this.weather.snapshot(), day: this.day, player: this.player.snapshot(), playerTrain: p ? { id: p.id, run: this.playerRun ? { ...this.playerRun, profile: [] } : null, s: p.sFront, phys: p.phys.snapshot(), boiler: p.boiler?.snapshot(), stopIdx: p.stopIdx, served: [...p.served], state: p.state, doors: p.doors, assign: Object.fromEntries(Object.entries(p.assign).map(([k, v]) => [k, v.id])) } : null, tickets: this.tickets, events: this.disruptions.snapshot(), traffic: { manual: [...this.traffic.manual] }, label: this.playerTrain?.id || this.mode, trainName: this.playerTrain?.spec.name, gameTime: this.time };
+    const p = this.playerTrain; return { v: 2, mode: this.mode, cfg: { ...this.cfg, restore: null, time: this.time }, time: this.time, weather: this.weather.snapshot(), day: this.day, player: this.player.snapshot(), playerTrain: p ? { id: p.id, run: this.playerRun ? { ...this.playerRun, profile: [] } : null, s: p.sFront, phys: p.phys.snapshot(), boiler: p.boiler?.snapshot(), stopIdx: p.stopIdx, served: [...p.served], state: p.state, doors: p.doors, assign: Object.fromEntries(Object.entries(p.assign).map(([k, v]) => [k, v.id])) } : null, tickets: this.tickets, openWorld: this.openWorldSnapshot ? this.openWorldSnapshot() : null, events: this.disruptions.snapshot(), traffic: { manual: [...this.traffic.manual] }, label: this.playerTrain?.id || this.mode, trainName: this.playerTrain?.spec.name, gameTime: this.time };
   }
   dispose() { this.running = false; for (const [, v] of this.views) v.dispose(); for (const [, v] of this.cutViews || []) v.dispose(); for (const [, s] of this.stationViews) s.dispose(); this.world?.worker?.terminate(); }
 }

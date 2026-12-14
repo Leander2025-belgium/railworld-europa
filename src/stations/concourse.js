@@ -18,7 +18,7 @@ export function buildConcourse(sv) {
   const X = (d) => side * (L / 2 + d); const xr = (a, b) => [Math.min(X(a), X(b)), Math.max(X(a), X(b))];
   const floorM = colorMat(C.floor, 0.55), railM = colorMat(C.rail, 0.4, 0.6), glass = mat('glass'), wood = colorMat(0x7a5a3c, 0.6);
   const box = (m, a, b, y0, y1, za, zb, solid = false, tag) => { const [x0, x1] = xr(a, b); B.box(m, (x0 + x1) / 2, (y0 + y1) / 2, (za + zb) / 2, x1 - x0, y1 - y0, zb - za); if (solid) sv.block(x0, x1, za, zb, y0, y1, tag); };
-  const floor = (a, b, za, zb, y) => { const [x0, x1] = xr(a, b); sv.floor(x0, x1, za, zb, y); };
+  const floor = (a, b, za, zb, y, ex) => { const [x0, x1] = xr(a, b); sv.floor(x0, x1, za, zb, y, ex); };
   // --- dwarsperron (niveau 0) tussen de stootjukken en de gevel ---
   box(floorM, -0.05, 9.8, PH - 0.12, PH - 0.01, zA, zB); floor(-0.05, 9.8, zA, zB, PH);
   // binnengevel met 8.1-hoofdingang (10 m breed) naar de ontvangsthal en het stationsplein (vroeger een gesloten wand)
@@ -28,7 +28,7 @@ export function buildConcourse(sv) {
   box(floorM, 10.0, 24, PH - 0.12, PH - 0.01, zc - 14, zc + 14); floor(10.0, 24, zc - 14, zc + 14, PH);
   for (const zz of [zc - 14, zc + 14]) box(gevel, 10, 24, PH, PH + 6, zz - 0.1, zz + 0.1, true, 'wall');
   { const n = 8; for (let k = 0; k < n; k++) box(floorM, 24 + k * 3.5 / n, 24 + (k + 1) * 3.5 / n, -0.82, PH - 0.12 - (PH + 0.7) * (k + 1) / n, zc - 8, zc + 8); const [x0r, x1r] = xr(24, 27.5); sv.ramp(side > 0 ? x0r : x1r, side > 0 ? x1r : x0r, zc - 8, zc + 8, PH, -0.7); }
-  floor(27.5, 140, zA - 60, zB + 60, -0.7); sv.node('plazaFront', X(40), -0.7, zc);
+  floor(27.5, 140, zA - 60, zB + 60, -0.7, { plaza: true }); sv.node('plazaFront', X(40), -0.7, zc);
   box(railM, -0.05, 0.25, PH, PH + 1.0, zA, zB); // stootjukken-lijn: lage borstwering waar geen perron is
   for (const p of st.platforms) { const a = Math.max(zA, p.lat0 + 0.2), b = Math.min(zB, p.lat1 - 0.2); if (b > a) box(floorM, -0.06, 0.26, PH - 0.12, PH - 0.01, a, b); }
   // blokkade tussen de perrons (sporen eindigen hier): geen doorgang naar het spoor

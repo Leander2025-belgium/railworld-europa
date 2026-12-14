@@ -1,6 +1,54 @@
-# Testoverzicht – RAILWORLD EUROPE 9.2 — RAILWAY SIMULATION PRO (oudere secties onderaan)
+# Testoverzicht – RAILWORLD EUROPE 9.3 — OPEN WORLD LIFE (oudere secties onderaan)
 
 Alle resultaten zijn echt uitgevoerd in de ontwikkelomgeving: Linux-container, Node 22, Chromium met **SwiftShader (software-rendering)**. Er is geen echte GPU, geen Safari, geen macOS/M4, geen Windows en geen smartphone gebruikt. FPS-waarden uit deze omgeving zeggen niets over echte hardware.
+
+## 9.3 Open World Life (2026-12-14)
+Zelfde omgeving: Chromium met SwiftShader, geen echte GPU. WebGL2 en WebGPU zijn apart getest. Elke 9.3-e2e-test controleert nu ook:
+- dat de gevraagde renderer echt actief is (`renderer actief`);
+- dat het beeld niet zwart is (helderheid, spreiding en aandeel donkere pixels).
+
+Een test faalt als de speler vastzit, een stap niet echt uitgevoerd is, de scène zwart blijft of er JS-fouten zijn. Alle stappen gebruiken echte invoer (toetsen, touch, E) of de spelfuncties die de UI ook gebruikt. Teleporteren telt niet als lopen.
+
+| Verplichte praktijktest (opdracht §18) | Script | WebGL2 | WebGPU |
+|---|---|---|---|
+| 1. Appartement → station Oostende | `life93` | ✅ te voet, 160 m pad, stad → station zonder teleport | ✅ |
+| 2. RailPhone-ticket | `life93` | ✅ Oostende → Brugge, € 8,40 spelgeld | ✅ |
+| 3. Perron vinden | `journey93` | ✅ Perron 1 via navigatie (max. stap 0,05 m) | ✅ |
+| 4. Instappen in een M7 | `journey93` | ✅ IC 505, open deur | ✅ |
+| 5. Naar boven en zitten | `journey93` | ✅ trap naar het bovendek (y 2,63), zitplaats 55 met E | ✅ (screenshot toont het bovendek met reizigers) |
+| 6. Reizen naar Brugge | `journey93` | ✅ zittend gereden tot halte Brugge | ✅ |
+| 7. Uitstappen | `journey93` | ✅ opgestaan (E), uitgestapt, naar het stationsplein | ✅ |
+| 8–9. Winkel en virtuele aankoop | `walk93` | ✅ boekhandel (fictieve naam), postkaart € 1,20 spelgeld | ✅ |
+| 10. Hotel boeken en inchecken | `life93` | ✅ geboekt, te voet naar het hotel, ingecheckt, geslapen tot 07:00 | ✅ |
+| 11. Tram in Oostende | `tram93` | ✅ meegereden met ticket en zelf bestuurd | ✅ |
+| 12. Trein besturen zoals in 9.2 | `pro92 ride`, `keyboard`, `hud90` | ✅ rit aangekomen; 6/6 treinen via toetsenbord; HUD en alle camera's | ✅ `pro92 ride`, `hud90` |
+| 13. Opslaan en herstellen | `life93` | ✅ open-wereldtoestand in de save, herstel van positie | ✅ |
+| 14. Live en Offline | `live91`, `life93` | ✅ overdag 10/10 checks (echte iRail-vertrekken, kaart met GPS-, geschatte, geplande en gesimuleerde posities, Offline zonder netwerkverzoeken, nette melding zonder hub); slapen geweigerd in Live | ✅ 10/10 |
+| 15. WebGPU en WebGL2 apart | alle bovenstaande | ✅ | ✅ |
+| 16. Desktop- en mobiele bediening | `controls93` | ✅ W/D lopen, N RailPhone, Escape sluit; mobiel (Pixel 7): joystick met echte touch, 📱/✕, ▲ tractie, Rem+ | ✅ |
+
+| Overige test | WebGL2 | WebGPU |
+|---|---|---|
+| `npm test` (unit) | **401 geslaagd, 0 mislukt, 1 overgeslagen** (geluidsmanifest: geen geluidsfragmenten, zie LIMITATIONS §14). Nieuw: `p93` test 7 (M7-trap op/af, elke zitplaats bereikbaar) | — |
+| `station40` (5 stations, dag en avond, standpunt vanuit de stad) | ✅ Oostende, Brugge, Gent-Sint-Pieters, Brussel-Zuid, Antwerpen-Centraal | ✅ alle 5 |
+| `city93` Brugge (echte straatbeelden) | ✅ 34 825 gebouwen, 2 422 winkels geladen | niet gedraaid |
+| Stationsknopen (node, `tools/stationcheck.mjs`) | ✅ alle knopen bereikbaar, identiek aan vóór de nieuwe modellen | — |
+| ZIP (`package_full.py --version 9.3`) | ✅ 2 298 bestanden, 175 routes, 361 treinmodellen, CRC/SHA na teruglezen; uitgepakt gestart (`node server.mjs`), route Oostende–Brussel geladen, 0 JS-fouten | — |
+
+**Vergelijking met 9.2:** `SET=v93 node tests/e2e/compare_versions.cjs <map> <uit> <label>`. Identieke vaste standpunten in `main` (9.2) en `open-world-93`. Op de beelden zijn de nieuwe gebouwen voor Brugge, Gent-Sint-Pieters, Brussel-Zuid en Antwerpen-Centraal duidelijk te zien; de 9.2-modellen staan ernaast.
+
+**Gevonden en opgelost tijdens het testen:**
+- M7: de botsing onder de trap blokkeerde de trap zelf, waardoor het bovendek onbereikbaar was.
+- M7: de zetels naast het trapgat hadden een gangpad van 0,37 m en waren onbereikbaar.
+- De zitcamera keek in de eigen rugleuning.
+- Escape opende het pauzemenu in plaats van de RailPhone te sluiten.
+- Testfouten:
+  - WebGPU-screenshots waren zwart omdat de test de paginascreenshot gebruikte in plaats van `renderer.capture()`; dat werd vroeger niet opgemerkt.
+  - Het stadsstandpunt van `station40` lag bij Gent en Brussel-Zuid in een echt OSM-gebouw.
+
+**Omgevingsafhankelijk:** `live91` faalde 's nachts (01:17 Brusselse tijd): zonder vertrekken was het bord leeg. Overdag geslaagd in beide renderers.
+
+**Bekende fouten die niet opgelost zijn:** zie LIMITATIONS §20. De zwevende bovenleidingdraden bij de passagiersstart in Oostende komen met hetzelfde beeld ook in 9.2 voor.
 
 ## 9.2 vervolg – ontbrekende onderdelen (2026-12-13)
 Zelfde omgeving (Chromium + SwiftShader, geen echte GPU). WebGL2 en WebGPU apart getest.

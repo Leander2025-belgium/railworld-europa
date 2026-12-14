@@ -1,4 +1,14 @@
-# PERFORMANCE — RailWorld Europe 9.2 — Railway Simulation Pro
+# PERFORMANCE — RailWorld Europe 9.3 — Open World Life (oudere secties onderaan)
+
+## 9.3
+- **Geen FPS-claims.** Er is in deze omgeving geen echte GPU (alleen SwiftShader). De doelen uit de opdracht zijn daarom **niet gemeten** en worden niet geclaimd.
+- **Wat 9.3 toevoegt aan de last:**
+  - stadslaag per cel (160 m) met LOD0 (detail) en LOD1 (blokken), gestreamd rond de camera met een tijdbudget per frame;
+  - stadsleven: auto's en bussen als InstancedMesh per type en kleur, standaard 40–150 auto's en 60–240 voetgangers (schaalt met het grafische profiel `buildings`);
+  - Station Oostende 4.0: ≈ 22 650 driehoeken (gemeten in de scène);
+  - stadsdata per stad 10–27 MB JSON. De wegengrafen voor verkeer en voetgangers worden pas opgebouwd wanneer de speler in die stad is.
+- **Instelbaar:** `cfg.cityLife = false` schakelt het stadsleven uit; het grafische profiel bepaalt de dichtheid en de LOD-afstanden.
+- **Meten op eigen hardware:** gebruik de ingebouwde prestatietest (zie hieronder) en stuur het JSON-rapport. Pas daarna worden cijfers vermeld.
 
 ## 9.2
 - **Doelen** (geen claims): 60 FPS op een MacBook Air M4 en 30 FPS op oudere laptops. Ze zijn **niet gemeten**, want er is hier geen echte hardware; alleen SwiftShader. Meet zelf met de ingebouwde prestatietest (zie hieronder) en stuur het JSON-rapport.

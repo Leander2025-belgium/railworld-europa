@@ -18,6 +18,7 @@ import { scatterChunkAssets } from '../assets/scatter.js';
 import { getSet } from '../rendering/textures.js';
 import { clamp, lowerBound } from '../core/util.js';
 import { landmarkFor } from '../stations/landmarks.js';
+import { citiesForRoute } from '../city/cityData.js';
 
 export const CH = 500, STEP = 10;
 export class World {
@@ -41,6 +42,8 @@ export class World {
         if (parts.some(p => p.buf)) { const lc = new CompositeLandCover({ composite: true, parts: parts.map(p => ({ ...p, buf: p.lc })) }, W.route); L = { lc, feat: compositeFeatures(parts, W.route), desc: { composite: true, parts: parts.map(p => ({ id: p.id, refLat: p.refLat, refLon: p.refLon, buf: p.buf })) } }; }
       } else { try { L = await loadLandCover(W.route.id, base); } catch (e) { } }
       if (L) { this.lcBuf = L.desc || L.buf; W.terrain.lc = L.lc; W.lc = L.lc; W.feat = L.feat; this.lcInfo = { tiles: L.lc.head.tiles.length, source: L.lc.source }; }
+      // 9.3: showcasestad (Oostende, …) vóór de eerste chunks laden, zodat corridor-OSM daar niet dubbel gebouwd wordt
+      try { const ids = settings.cityLayer === false ? [] : citiesForRoute(W.route.data); if (ids.length) { const { CityLayer } = await import('../city/cityLayer.js'); const cl = new CityLayer(this, ids); if (await cl.load(base)) { this.city = cl; W.terrain.cityRects = cl.cities.map(c => c.groundRect()); } } } catch (e) { console.warn('stadslaag niet beschikbaar', e); }
       this.startWorker(); })();
     this.rivers = buildRivers(W, this.scene, anchor);
     this.far = null; this.farCenter = null; this.farPending = false;
@@ -53,7 +56,7 @@ export class World {
       this.worker = new Worker(new URL('./terrainWorker.js', import.meta.url), { type: 'module' });
       this.worker.onmessage = (e) => this.onMsg(e.data);
       this.worker.onerror = (e) => { console.error('terreinworker', e.message || e); this.health.errors++; this.workerDead = true; };
-      this.worker.postMessage({ type: 'init', route: this.W.route.data, stations: this.terrainStations(), lc: this.lcBuf ? (this.lcBuf.composite ? { composite: true, parts: this.lcBuf.parts.map(p => ({ ...p, buf: p.buf ? p.buf.slice(0) : null })) } : this.lcBuf.slice(0)) : null });
+      this.worker.postMessage({ type: 'init', route: this.W.route.data, stations: this.terrainStations(), cityRects: this.W.terrain.cityRects || null, lc: this.lcBuf ? (this.lcBuf.composite ? { composite: true, parts: this.lcBuf.parts.map(p => ({ ...p, buf: p.buf ? p.buf.slice(0) : null })) } : this.lcBuf.slice(0)) : null });
       this.workerDead = false; this.workerStart = performance.now(); this.workerReady = false;
     } catch (e) { console.error('worker niet beschikbaar, terrein in hoofdthread', e); this.workerDead = true; this.noWorker = true; this._res(); }
   }
@@ -115,6 +118,7 @@ export class World {
   }
   blocked(wx, wz, s, lat, grass) {
     const W = this.W, al = Math.abs(lat);
+    if (this.city && W.terrain.cityDip(wx, wz) > 0.2) return true; // 9.3: stadslaag plaatst zelf bomen en objecten
     if (al < W.terrain.corridorHalf(s, Math.sign(lat) || 1) + (grass ? 1.5 : 10)) return true;
     const R = W.route; if (al < 40 && (R.tunnelAt?.(s) || R.bridgeAt?.(s, 15))) return true; // geen bomen/huizen in tunnels of op bruggen
     if (R.tunnelAt?.(s - 40) && R.tunnelAt?.(s + 40) && al < 120) return true;
@@ -159,7 +163,7 @@ export class World {
       case 1: ch.dyn = { signals: [], crossings: [], turbines: [], yardTracks: [], disposables: [], points: [] }; buildTrackChunk(W, ch, ch.group, ch.dyn); break;
       case 2: buildScenery(W, ch, ch.group, ch.dyn); break;
       case 3: buildVegetation(W, ch, ch.group, { renderer: this.r.renderer, season: this.season, snow: this.snow, density: g.trees, grass: ch.lod === 0 ? g.grass : 0, blocked: (x, z, s, l, gr) => this.blocked(x, z, s, l, gr) }); scatterChunkAssets(W, ch, (x, z, s, l, gr) => this.blocked(x, z, s, l, gr), this.assetDensity ?? 1); break;
-      case 4: if (W.feat) { ch.osm = buildOsmChunk(W, ch, ch.group, ch.dyn, { density: Math.min(1, g.buildings * 1.6 + 0.2), lamps: g.buildings >= 0.7, traffic: settings.roadTraffic === false ? 0 : Math.min(1, g.buildings * 1.4), /* 9.0 wegverkeer */ /* 9.0: straatverlichting vanaf medium */ blocked: (P, c, cls) => this.osmBlocked(P, c, cls) }); if (!ch.osm.buildings && !W.lc.has(ch.group ? ch.bx : 0, ch.bz)) buildBuildings(W, ch, ch.group, { density: g.buildings, snow: this.snow, blocked: (x, z, s, l) => this.blocked(x, z, s, l) }); }
+      case 4: if (W.feat) { ch.osm = buildOsmChunk(W, ch, ch.group, ch.dyn, { density: Math.min(1, g.buildings * 1.6 + 0.2), lamps: g.buildings >= 0.7, traffic: settings.roadTraffic === false ? 0 : Math.min(1, g.buildings * 1.4), /* 9.0 wegverkeer */ /* 9.0: straatverlichting vanaf medium */ blocked: (P, c, cls) => this.osmBlocked(P, c, cls), skip: this.city ? (x, z) => this.city.covers(x, z) : null }); if (!ch.osm.buildings && !ch.osm.skipped && !W.lc.has(ch.group ? ch.bx : 0, ch.bz)) buildBuildings(W, ch, ch.group, { density: g.buildings, snow: this.snow, blocked: (x, z, s, l) => this.blocked(x, z, s, l) }); }
         else buildBuildings(W, ch, ch.group, { density: g.buildings, snow: this.snow, blocked: (x, z, s, l) => this.blocked(x, z, s, l) }); break;
       case 5: ch.ready = true; this.stats.built++; if (this.onChunkReady) this.onChunkReady(ch); ch.pos = ch.pos; return true;
     }
@@ -206,6 +210,8 @@ export class World {
     if (!this.farPending && (!this.farCenter || Math.hypot(camWorld.x - this.farCenter[0], camWorld.z - this.farCenter[1]) > 3000)) {
       this.farPending = true; const size = Math.max(14000, g.view * 2.6); const fm = { type: 'far', id: 'far', cx: Math.round(camWorld.x / 100) * 100, cz: Math.round(camWorld.z / 100) * 100, size, n: g.view > 6000 ? 160 : 112, season: this.season, snow: this.snow, cover: g.lateral * 0.5 }; this.farT0 = performance.now(); if ((this.farFails || 0) >= 3 || !this.post(fm)) this.computeLocal(fm);
     }
+    // 9.3 stadslaag
+    if (this.city) this.city.update(dt, camWorld, t);
     // dynamische elementen
     WIND.time.value = t;
     for (const ch of this.chunks.values()) { if (!ch.ready || !ch.dyn) continue; const near2 = Math.abs((ch.s0 + ch.s1) / 2 - this.camS) < 3500;

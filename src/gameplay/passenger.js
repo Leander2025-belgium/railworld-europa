@@ -1,11 +1,15 @@
 // Passagiers- en conducteurmodus: lopen, in/uitstappen, rijtuigen wisselen, zitten, interacties, tickets,
 // en (conducteur) kaartcontrole, vertrekprocedure, omroepen, reizigershulp en incidenten.
+import { installCityInteract } from './cityInteract.js';
+import { installOpenWorld } from './openWorld.js';
+import { installTramPlay } from './tramPlay.js';
 import * as THREE from 'three';
 import { buildInterior, drawInteriorScreen, floorAt as interiorFloor } from '../trains/interior.js';
 import { ORIGIN } from '../world/origin.js';
 import { audio } from '../audio/audio.js';
 import { clamp, fmtTime, bus, mulberry } from '../core/util.js';
 import { t } from '../core/i18n.js';
+import { installCityPortal } from './cityPortal.js';
 import { installAssist } from './assist.js';
 
 export function ticketPrice(game, from, to, cls) { const a = game.infra.stationById[from], b = game.infra.stationById[to]; const km = Math.abs(a.s - b.s) / 1000; return Math.round((4 + km * (cls === 1 ? 0.33 : 0.2)) * 10) / 10; }
@@ -23,6 +27,7 @@ export function installPassenger(game) {
   game.releaseTrainNPCs = (view) => { for (const c of view.cars) for (const p of c.npcs || []) game.crowd.remove(p); };
   bus.on('traffic:despawn', ({ train }) => { const v = game.views.get(train.id); if (v) game.releaseTrainNPCs(v); });
   installAssist(game); // 8.1: noodknop, navigatie, botsingsweergave
+  installCityPortal(game); installCityInteract(game); installOpenWorld(game); installTramPlay(game); // 9.3: station ↔ stad, winkels in de stad
   // ---- portalen: in/uitstappen, rijtuig wisselen ----
   const tmp = new THREE.Vector3();
   game.portals = (pl, input) => {
@@ -64,6 +69,7 @@ export function installPassenger(game) {
   function interactables() {
     const sp = P.space; if (!sp) return [];
     if (sp.kind === 'station') return sp.sv.inter;
+    if (sp.kind === 'city') return [...(game.cityInteractables ? game.cityInteractables(P) : []), ...(game.openWorldInteractables ? game.openWorldInteractables(P) : []), ...(game.tramInteractables ? game.tramInteractables() : [])];
     const I = sp.I, list = [...I.inter];
     for (const s of I.seats) if (!s.occupied && Math.abs(s.y - P.p.y) < 1) list.push({ kind: 'seat', x: s.x, z: s.z, y: s.y, seat: s });
     for (const p of sp.car.npcs || []) list.push({ kind: 'npc', x: p.lx, z: p.lz, y: p.ly, npc: p });
@@ -72,13 +78,15 @@ export function installPassenger(game) {
   game.interact = () => {
     if (P.sitting && game.sleep) { wake(); return; }
     if (P.sitting) { P.stand(); game.setCam('fp'); return; }
-    const it = P.nearest(interactables(), 1.6); if (!it) return;
+    const ow = P.space?.kind === 'city' && game.openWorldInteractables ? P.nearest(game.openWorldInteractables(P), 1.8) : null; if (ow && game.openWorldInteract(ow)) return; // 9.3: hotel/woning gaan voor op naburige winkels
+    const it = P.nearest(interactables(), 1.6) || (P.space?.kind === 'city' && game.tramInteractables ? P.nearest(game.tramInteractables(), 14) : null); if (!it) return;
+    if (game.tramInteract && game.tramInteract(it)) return;
     switch (it.kind) {
       case 'seat': P.sit(it.seat); game.cam.yaw = P.yaw; game.cam.pitch = -0.05; say('msg.seat', { n: it.seat.no }); break;
       case 'toilet': it.open = !it.open; it.col.open = it.open; it.door.position.x += (it.open ? 0.75 : -0.75); break;
       case 'ticket': case 'travelcenter': bus.emit('ui:ticket', { station: P.space.sv.st.id }); break;
       case 'board': bus.emit('ui:board', { station: P.space.sv.st.id }); break;
-      case 'shop': case 'bistro': case 'restaurant': bus.emit('ui:shop', { name: it.name || (it.kind === 'restaurant' ? 'Bordrestaurant' : 'Bordbistro'), type: it.kind === 'shop' ? undefined : it.kind, onboard: it.kind !== 'shop' }); break;
+      case 'shop': case 'bistro': case 'restaurant': bus.emit('ui:shop', { name: it.name || (it.kind === 'restaurant' ? 'Bordrestaurant' : 'Bordbistro'), type: it.type || (it.kind === 'shop' ? undefined : it.kind), onboard: it.kind !== 'shop' }); break;
       case 'wc': say('msg.wc'); break;
       case 'info': bus.emit('ui:info', { station: P.space.sv.st }); break;
       case 'liftcall': { const V = P.space?.sv?.vert; if (V) V.call(it.lift, it.level); say('msg.lift'); break; }
@@ -125,8 +133,11 @@ export function installPassenger(game) {
     const I = game.input; if (!P.space) return;
     const fw = (I.down('KeyW') || I.down('ArrowUp') ? 1 : 0) - (I.down('KeyS') || I.down('ArrowDown') ? 1 : 0) + (I.axes ? -I.axes.ly : 0) + (game.touchMove?.y || 0);
     const st = (I.down('KeyD') || I.down('ArrowRight') ? 1 : 0) - (I.down('KeyA') || I.down('ArrowLeft') ? 1 : 0) + (I.axes ? I.axes.lx : 0) + (game.touchMove?.x || 0);
-    if (game.camMode === 'fp' || game.camMode === 'tp' || game.camMode === 'seat') P.update(dt, { fw: clamp(fw, -1, 1), st: clamp(st, -1, 1), run: I.down('ShiftLeft') }, { portals: game.portals, ignore: (b) => b.tag && b.tag.startsWith('edge:') && false });
-    game.assistFrame(); game.navText = game.navUpdate();
+    if (game.tramFrame && game.tramFrame(dt, I)) return; // 9.3: meerijden/besturen Kusttram
+    if (game.camMode === 'fp' || game.camMode === 'tp' || game.camMode === 'seat') { P.update(dt, { fw: clamp(fw, -1, 1), st: clamp(st, -1, 1), run: I.down('ShiftLeft') }, { portals: game.portals, leave: game.leaveSpace, cityExtra: game.cityStationCollide, ignore: (b) => b.tag && b.tag.startsWith('edge:') && false }); game.cityStationSwitch?.(P); }
+    game.assistFrame(); game.navText = game.navUpdate(); game.openWorldTick?.();
+    if (game.cfg.restore?.openWorld && !game._posRestored) game._posRestored = game.openWorldRestorePos() || (game.time - (game._t1 ??= game.time) > 60 ? 'timeout' : false); // 9.3: plek uit savegame
+    if (game.cfg.startAt === 'home' && !game.cfg.restore && !game._homeStart && game.world?.city) game._homeStart = game.startAtHome() || (game.time - (game._t0 ??= game.time) > 30 ? 'fail' : false); // 9.3: start voor de eigen voordeur
     if (I.hit('KeyE') || I.hit('PadA')) { if (!(conductor && game.clearObstruction())) game.interact(); }
     if (conductor) { if (I.hit('KeyT')) game.conductorAction('close'); if (I.hit('KeyG')) game.conductorAction('depart'); if (I.hit('KeyJ')) bus.emit('ui:announce', game.announcements()); if (I.hit('KeyR') && game.conductorState.incident) game.conductorAction('report'); }
     // eindtussendeuren openen

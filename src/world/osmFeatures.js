@@ -232,6 +232,7 @@ export function buildOsmChunk(W, ch, group, dyn, opts = {}) {
     for (const b of t.b) {
       const c = b._c; if (!c || c.i !== ch.i) continue; if (density < 1 && ((b[0][0] * 7 + b[0][1]) & 1023) / 1024 > density) continue;
       const P = []; for (let i = 0; i < b[0].length; i += 2) P.push([b[0][i] * u, b[0][i + 1] * u]);
+      if (opts.skip) { let mx = 0, mz = 0; for (const p of P) { mx += p[0]; mz += p[1]; } if (opts.skip(mx / P.length, mz / P.length)) { out.skipped = (out.skipped || 0) + 1; continue; } } // 9.3: stadslaag bouwt hier zelf
       if (opts.blocked && opts.blocked(P, c, b[3])) continue;
       if (addBuilding(W, ch, A, M, P, b, sty, pitch, groundH, c)) out.buildings++;
     }
@@ -241,6 +242,7 @@ export function buildOsmChunk(W, ch, group, dyn, opts = {}) {
       const w = { motorway: 11, trunk: 9, primary: 7, secondary: 6.2, tertiary: 5.6, residential: 5, living_street: 4.5, unclassified: 4.2, service: 3.4, track: 2.8, cycleway: 2.2, pedestrian: 4, unknown: 3.6 }[cls] || 3.5;
       const mat = cls === 'track' ? M.track : cls === 'cycleway' ? M.cycle : ['motorway', 'trunk', 'primary', 'secondary'].includes(cls) ? M.road : M.roadMinor;
       const p = r[r.length - 1]; const P = []; for (let i = 0; i < p.length; i += 2) P.push([p[i] * u, p[i + 1] * u]);
+      if (opts.skip && opts.skip(P[P.length >> 1][0], P[P.length >> 1][1])) { out.skipped = (out.skipped || 0) + 1; continue; }
       if (ribbon(W, ch, A(mat), P, w, br ? null : groundH, 0.07, true)) out.roads++;
       if (!br && opts.lamps !== false) streetLamps(R, P, w, cls, groundH, lamps);
       if (!br && opts.traffic > 0 && ROAD_CLASS[cls]) roadLines.push({ P, cls, hts: P.map(([x, z]) => groundH(x, z)) }); // 9.0 wegverkeer

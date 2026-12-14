@@ -11,6 +11,7 @@ export function installAssist(game) {
     const s = P.space; if (!s) return false; let how = 'last';
     if (!P.recover()) {
       if (s.kind === 'station') { game.enterStationPlaza(s.sv.st); how = 'plaza'; }
+      else if (s.kind === 'city') { const st = game.startStation || game.infra.stations.find(x => x.passenger); if (st) game.enterStationPlaza(st); how = 'plaza'; }
       else { const I = s.I, d = I.decks[0]; P.p.x = (I.x0 + I.x1) / 2; P.p.z = 0; P.p.y = d.y; how = 'aisle'; }
     }
     game.nav = null; toast(how === 'last' ? 'Speler hersteld op de laatste geldige plek' : how === 'plaza' ? 'Speler teruggezet op het stationsplein' : 'Speler teruggezet in het middenpad', 'good'); return how;
@@ -76,6 +77,6 @@ export function installAssist(game) {
     (s.kind === 'station' ? s.sv.group : s.car.body).add(dbg); dbgFor = s.kind === 'station' ? s.sv : s.car; return dbg.children.length;
   };
   game.assistFrame = () => {
-    if (dbg || settings.devCollision) { const s = P.space, ref = s && (s.kind === 'station' ? s.sv : s.car); if (ref !== dbgFor) game.collisionDebug(!!ref); }
+    if (dbg || settings.devCollision) { const s = P.space, ref = s && (s.kind === 'station' ? s.sv : s.kind === 'city' ? null : s.car); if (ref !== dbgFor) game.collisionDebug(!!ref); }
   };
 }

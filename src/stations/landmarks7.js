@@ -1,6 +1,8 @@
 // 7.0: twaalf extra individueel herbouwde stations, opgebouwd uit parametrische bouwstenen (hal, luifels, stationsgebouw).
 // GELOOFWAARDIGE RECONSTRUCTIES van publiek bekende hoofdkenmerken (vorm, materiaal, orde van grootte, torens, kappen);
 // niet maatvast uit bouwtekeningen, geen logo's. Lokaal stelsel van StationView: x langs het spoor, z zijwaarts, y t.o.v. spoorstaaf.
+import { buildBrugge40 } from './brugge40.js';
+import { buildHistoric40, buildModern40 } from './historic40.js';
 import * as THREE from 'three';
 import { Batch } from '../rendering/geo.js';
 import { mat, colorMat, emissiveMat } from '../rendering/materials.js';
@@ -83,20 +85,24 @@ export const LANDMARKS7 = {
   // Antwerpen-Centraal: ijzeren/glazen overkapping (één brede boog) + stenen stationsgebouw met hoge koepel
   'antwerpen-centraal': { canopy: 'hall', terminus: true, noBuilding: true, reach: 120, lat: 100, build: (sv) => std(sv, 'antwerpen-centraal', (B, st) => {
     halls(B, st, { n: 1, x: hallX(st, sv, 0.55), spring: 12, rise: 0.42, riseMax: 32, iron: 0x2f3a3c, roof: 0x4a5257, glass: 0.6, screens: [1, -1], bay: 9 });
-    building(B, sv, { terminus: true, len: 110, dep: 30, h: 18, wall: 0xd6cbb6, trim: 0xe9e2d2, roofC: 0x3c444c, accent: 0xb89b4a, centre: { w: 34, h: 30, dome: 15, arch: 9, clock: true }, towers: [{ at: -0.9, h: 26, w: 9, spire: 10 }, { at: 0.9, h: 26, w: 9, spire: 10 }] }); }) },
+    /* 9.3 Stations 4.0: nieuw gedetailleerd gebouw (anker, kopperron en knopen ongewijzigd) */
+    buildHistoric40(B, sv, { anchor: { terminus: true, len: 110, dep: 30, h: 18 }, sign: 'A N T W E R P E N - C E N T R A A L', wall: 0xd9cdb4, stone: 0xece4d2, darkStone: 0x5c5853, roofC: 0x39424a, h: 18, roofH: 6, balcony: true, hallTint: '#d8c49a',
+      centre: { w: 34, h: 28 }, dome: { r: 13, rise: 1.3 }, towers: [{ at: -0.92, h: 27, w: 9, cupola: true, stoneBody: true }, { at: 0.92, h: 27, w: 9, cupola: true, stoneBody: true }, { at: -0.42, h: 23, w: 6, d: 13, spire: 7, copperSpire: true, stoneBody: true }, { at: 0.42, h: 23, w: 6, d: 13, spire: 7, copperSpire: true, stoneBody: true }] }); }) },
   // Brussel-Zuid: lange vlakke luifels over alle perrons, modern stationsgebouw
   'brussel-zuid': { canopy: 'hall', reach: 110, lat: 90, noBuilding: true, build: (sv) => std(sv, 'brussel-zuid', (B, st) => {
     canopies(B, st, { type: 'flat', len: 0.9, h: 5.2, color: 0x5e656c, glassStrip: true, pitch: 14, under: 0xd8d8d8 });
-    building(B, sv, { len: 220, dep: 34, h: 22, wall: 0xb9bcbf, trim: 0x8e9398, flat: true, winPitch: 3.2 }); }) },
+    buildModern40(B, sv, { anchor: { len: 220, dep: 34, h: 22, flat: true }, sign: 'BRUSSEL-ZUID  ·  BRUXELLES-MIDI', h: 22 }); /* 9.3 Stations 4.0 (anker en knopen ongewijzigd) */ }) },
   // Gent-Sint-Pieters: eclectisch gebouw met middentoren en uurwerk; golvende perronkap (stalen spanten)
   'gent-sint-pieters': { canopy: 'hall', reach: 110, lat: 90, noBuilding: true, build: (sv) => std(sv, 'gent-sint-pieters', (B, st) => {
     canopies(B, st, { type: 'wave', len: 0.85, h: 5.4, color: 0x7d858c, colColor: 0x5a6166, pitch: 16 });
-    building(B, sv, { brick: true, len: 130, dep: 20, h: 13, trim: 0xe6dcc6, roofC: 0x404850, centre: { w: 26, h: 20, arch: 6, roofH: 9 }, towers: [{ at: 0, h: 42, w: 8, clock: true, spire: 9 }, { at: -0.85, h: 22, w: 7, spire: 6 }, { at: 0.85, h: 22, w: 7, spire: 6 }] }); }) },
+    /* 9.3 Stations 4.0: nieuw gedetailleerd gebouw (anker en knopen ongewijzigd) */
+    buildHistoric40(B, sv, { anchor: { brick: true, len: 130, dep: 20, h: 13 }, sign: 'G E N T - S I N T - P I E T E R S', brick: true, stone: 0xe6dcc6, darkStone: 0x55524d, roofC: 0x3b434c, h: 13, roofH: 6.5, hallTint: '#d6c3a0',
+      centre: { w: 26, h: 19 }, towers: [{ at: 0, h: 40, w: 8, d: 13, clock: true, spire: 10, copperSpire: true }, { at: -0.86, h: 21, w: 7, spire: 7 }, { at: 0.86, h: 21, w: 7, spire: 7 }] }); }) },
   // Brugge: één lange rode stalen kap over alle sporen, laag glazen stationsgebouw
   'brugge': { canopy: 'hall', reach: 110, lat: 90, noBuilding: true, build: (sv) => std(sv, 'brugge', (B, st) => { const { z0, z1 } = extent(st), L = st.platLen * 0.9, red = colorMat(0xb3262b, 0.55, 0.4), y = PH + 9;
     B.box(red, 0, y, (z0 + z1) / 2, L, 0.6, z1 - z0 + 6); B.box(mat('glass'), 0, y + 0.4, (z0 + z1) / 2, L, 0.05, (z1 - z0) * 0.3);
     for (let x = -L / 2 + 8; x <= L / 2 - 8; x += 24) for (const pl of st.platforms) { const zc = (pl.lat0 + pl.lat1) / 2; B.beam(red, [x, PH, zc], [x - 3, y, zc], 0.4); B.beam(red, [x, PH, zc], [x + 3, y, zc], 0.4); }
-    building(B, sv, { len: 110, dep: 18, h: 9, wall: 0xc9ccd0, trim: 0x9aa0a6, flat: true, winPitch: 3 }); }) },
+    buildBrugge40(B, sv, { z0, z1, len: 110, dep: 18 }); /* 9.3 Stations 4.0: nieuw gebouw (zelfde anker en knopen als het 7.0-blok) */ }) },
   // Leuven: klassiek stenen gebouw met middenpaviljoen en uurwerk; moderne gebogen glazen kappen
   'leuven': { canopy: 'hall', reach: 100, lat: 90, noBuilding: true, build: (sv) => std(sv, 'leuven', (B, st) => {
     canopies(B, st, { type: 'arch', len: 0.7, h: 4.6, color: 0xe6e8ea, pitch: 9 });

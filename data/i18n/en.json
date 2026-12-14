@@ -552,5 +552,11 @@
  "msg.walkStart": "Key removed: walk through the train ({n} cars) to the other cab (W/S walk, Y back)",
  "msg.walkCancel": "Back in the cab",
  "msg.walkAtCab": "Other cab reached – E: take the cab",
- "msg.walkNotYet": "Walk to the other cab first"
+ "msg.walkNotYet": "Walk to the other cab first",
+ "int.hotelDesk": "Check in: {name}",
+ "int.hotelRoom": "Go to your room – sleep ({name})",
+ "int.home": "Home – sleep ({name})",
+ "int.tramBoard": "Board coastal tram: {name}",
+ "int.tramInfo": "Tram stop {name}: departures",
+ "int.tramDrive": "Drive coastal tram → {name}"
 }

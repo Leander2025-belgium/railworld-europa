@@ -75,5 +75,5 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   const port = +process.argv[2] || +process.env.PORT || 8080, host = process.env.HOST || '127.0.0.1';
   const srv = http.createServer(handle); srv.requestTimeout = 30000;
   srv.on('error', e => { console.error(e.code === 'EADDRINUSE' ? `Poort ${port} is al in gebruik – start met: node server.mjs <andere poort>` : e.message); process.exit(1); });
-  srv.listen(port, host, () => console.log(`RailWorld Europe 9.2 → http://localhost:${port}/   ·   Control Center → http://localhost:${port}/control   (Ctrl+C om te stoppen)`));
+  srv.listen(port, host, () => console.log(`RailWorld Europe 9.3 → http://localhost:${port}/   ·   Control Center → http://localhost:${port}/control   (Ctrl+C om te stoppen)`));
 }

@@ -20,6 +20,13 @@
   * `data/world/` en `data/routes/` zijn afgeleide databases in de zin van de ODbL. Wie ze verder verspreidt, moet de attributie behouden en de afgeleide data onder de ODbL beschikbaar stellen.
   * Attributie in het spel: de Europakaart en het Control Center tonen „© OpenStreetMap-bijdragers (ODbL), via Overture Maps".
 * **Landgebruik, gebouwen, wegen en water (4.0)** (`data/world/lc/*`): afgeleid uit **© OpenStreetMap-bijdragers (ODbL 1.0)** via **Overture Maps Foundation** release 2026-11-18.0, thema's `base` (land, land_use, land_cover, water), `buildings` en `transportation`. Het zijn afgeleide databases onder de ODbL. Lagen van Overture die niet uit OSM komen (bijv. ESA WorldCover in `land_cover`, CC BY 4.0) zijn gebruikt met de bronvermelding „© ESA WorldCover project / bevat gewijzigde Copernicus Sentinel-gegevens".
+* **Stadsdata 9.3** (`data/world/city/{oostende,brugge,gent,brussel,antwerpen,luik}.json`): **Overture Maps Foundation**, release 2026-11-18.0. Elk bestand vermeldt de licentie per laag in het veld `licenses`:
+  * wegen, infrastructuur, water, land en landgebruik: **© OpenStreetMap-bijdragers, ODbL 1.0** (afgeleide database; attributie en share-alike voor de data blijven gelden);
+  * gebouwen: ODbL (OSM-gebouwen) en **CDLA-Permissive-2.0** (andere Overture-bronnen, bijv. Microsoft/Esri ML-gebouwen);
+  * POI's (`places`): **CDLA-Permissive-2.0** (Meta, Microsoft) en ODbL. Het spel gebruikt van POI's alleen de **categorie** en de positie. Winkelnamen in het spel zijn **fictief**; echte merken en logo's worden niet getoond.
+  * Attributie in het spel: „© OpenStreetMap-bijdragers (ODbL), Overture Maps Foundation (CDLA-Permissive-2.0)".
+* **Station Oostende 4.0** (`src/stations/oostende40.js`): eigen procedurele code en canvas-texturen; geen externe modellen, foto's of bouwtekeningen. CC0 1.0, zoals de andere eigen modellen.
+* **Licentieregister per asset:** `assets/LICENSES.md` en `assets/manifest.json` (maker, bron, licentie, SHA-256). 9.3 voegt geen externe assets toe; de nieuwe stads- en stationsgeometrie is procedureel.
 * **Live weer (optioneel)**: Open-Meteo (https://open-meteo.com), gegevens onder CC BY 4.0. Wordt alleen opgevraagd als de speler "Live weer" kiest.
 * **Hoogtedata** (de DEM-rasters in `data/routes/*.json` en `tools/cache/dem/`): **AWS Terrain Tiles** (Terrarium-formaat), oorspronkelijk door Mapzen. De bronnen zijn onder meer SRTM (NASA), EU-DEM (© Copernicus/EEA), GMTED2010 en ETOPO1. Attributie volgens https://github.com/tilezen/joerd/blob/master/docs/attribution.md. Vereiste vermelding: „Bevat gewijzigde Copernicus-gegevens (EU-DEM)".
 * **Dienstregelingen** zijn gegenereerd naar het patroon van het werkelijke aanbod. Het zijn geen officiële dienstregelingen.

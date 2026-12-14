@@ -63,7 +63,14 @@ export class TrafficSim {
   }
   add(t) { this.trains.push(t); this.byId.set(t.id, t); this.ilk.updateOccupancy(this.trains); this.emit('spawn', t); this.magInit(t); }
   remove(t, why) { t.inactive = true; this.trains = this.trains.filter(x => x !== t); this.byId.delete(t.id); this.emit('despawn', { train: t, why }); }
+  // 9.3: nieuwe dienstdag (na slapen): alle treinen weg, ritten opnieuw volgens de dienstregeling op tijdstip T opwarmen
+  resetDay(T) {
+    for (const t of this.trains.slice()) this.remove(t, 'newday');
+    for (const run of this.runs) { if (run._sp0 != null) run.spawnTime = run._sp0; run.spawned = false; run.retry = 0; }
+    this.runs.sort((a, b) => a.spawnTime - b.spawnTime); this.runIdx = 0; this.warmStart(T);
+  }
   warmStart(T) {
+    for (const run of this.runs) if (run._sp0 == null) run._sp0 = run.spawnTime;
     this.time = T;
     for (const run of this.runs) {
       if (run.cancelled || run.spawnTime > T) continue;
