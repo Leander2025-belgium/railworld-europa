@@ -4,6 +4,7 @@
 import { clamp, lerp, smooth } from '../core/util.js';
 import { DemGrid } from './dem.js';
 import { CompositeDem } from './continental.js';
+import { buildSpeedProfile } from './speedEngine.js';
 
 export const DS = 2;          // bemonsteringsafstand (m)
 export const LB = 25;         // emmer voor snelheidsprofiel (m)
@@ -53,6 +54,7 @@ export function crossoverLat(x, s) { const u = Math.max(0, Math.min(1, (s - x.sA
 export function sidingLat(sd, s) { const S = sd.S; let lo = 0, hi = S.length - 1; if (s <= S[0]) return sd.Lt[0]; if (s >= S[hi]) return sd.Lt[hi]; while (hi - lo > 1) { const m = (lo + hi) >> 1; if (S[m] <= s) lo = m; else hi = m; } const t = (s - S[lo]) / ((S[hi] - S[lo]) || 1); return sd.Lt[lo] + (sd.Lt[hi] - sd.Lt[lo]) * t; }
 
 export class Route {
+  static defaultSpeedMode = 'balanced';
   constructor(data) {
     this.data = data; this.id = data.id;
     const cosLat = Math.cos(data.refLat * Math.PI / 180);
@@ -190,28 +192,13 @@ export class Route {
     for (const c of this.crossings) { const need = c.level + (c.width > 100 ? 10 : 6), half = c.width / 2 + 25; for (let i = 0; i < N; i++) { const req = need - Math.max(0, Math.abs(i * DS - c.s) - half) * 0.008; if (a[i] < req) a[i] = req; } }
     this.PY = a;
   }
+  // 9.5 Speed Engine 5.0 (src/world/speedEngine.js): echte/benaderde baanvaksnelheid, robuuste boogstraal, samengevoegde zones met bron
   _buildLimits() {
-    const nb = Math.ceil(this.L / LB) + 1, line = new Float32Array(nb), lzb = new Float32Array(nb), curve = new Float32Array(nb), radius = new Float32Array(nb);
-    const segs = (this.data.speedProfile || []).map(p => ({ s0: this.stationById[p.from].s, s1: this.stationById[p.to].s, kmh: p.kmh, lzb: p.lzb }));
-    for (let b = 0; b < nb; b++) {
-      const s = b * LB; let da = this.heading(clamp(s + 20, 0, this.L)) - this.heading(clamp(s - 20, 0, this.L));
-      while (da > Math.PI) da -= 2 * Math.PI; while (da < -Math.PI) da += 2 * Math.PI;
-      const R = 40 / (Math.abs(da) + 1e-7); radius[b] = Math.min(R, 99999);
-      const v = Math.sqrt(1.05 * R) * 3.6; let q = 40; for (const x of [40, 60, 70, 80, 90, 100, 110, 120, 130, 140, 150, 160, 170, 180, 190, 200, 230, 250, 280, 300]) if (x <= v) q = x; curve[b] = q;
-      const sg = segs.find(g => s >= Math.min(g.s0, g.s1) && s <= Math.max(g.s0, g.s1)) || { kmh: 80, lzb: 0 };
-      line[b] = sg.kmh; lzb[b] = sg.lzb || 0;
-    }
-    const mins = (arr, w) => { const o = new Float32Array(arr.length); for (let b = 0; b < arr.length; b++) { let m = 9999; for (let k = -w; k <= w; k++) { const bb = b + k; if (bb >= 0 && bb < arr.length) m = Math.min(m, arr[bb]); } o[b] = m; } return o; };
-    const cm = mins(curve, 10);
-    for (let b = 0; b < nb; b++) {
-      const s = b * LB;
-      line[b] = Math.min(line[b], cm[b]); if (lzb[b]) lzb[b] = Math.min(lzb[b], cm[b]);
-      for (const st of this.stations) { const d = Math.abs(s - st.s); if (st.layout === 'hbf') { if (d < 520) { line[b] = Math.min(line[b], 60); lzb[b] = 0; } else if (d < 1200) { line[b] = Math.min(line[b], 100); lzb[b] = 0; } } }
-      if (s < 300 || s > this.L - 300) { line[b] = 40; lzb[b] = 0; }
-    }
-    // LZB-snelheden alleen in blokken >= 1 km (vermijdt flikkeren)
-    this.limLine = line; this.limLzb = lzb; this.radius = radius;
+    const p = buildSpeedProfile(this, { mode: this.speedMode || Route.defaultSpeedMode, LB, overrides: Route.overridesFor?.(this.id) });
+    this.limLine = p.line; this.limLzb = p.lzb; this.radius = p.radius; this.speedZones = p.zones; this.limNominal = p.nominal; this.limCurve = p.curveV; this.speedMode = p.mode;
   }
+  setSpeedMode(mode) { this.speedMode = mode; this._buildLimits(); return this; }
+  zoneAt(s) { const z = this.speedZones; let lo = 0, hi = z.length - 1; while (lo < hi) { const m = (lo + hi + 1) >> 1; if (z[m].s0 <= s) lo = m; else hi = m - 1; } return z[lo]; }
   _buildGrid() {
     const C = 250, g = new Map(); this.gridC = C;
     for (let i = 0; i < this.N; i += 4) { const key = Math.floor(this.PX[i] / C) + ',' + Math.floor(this.PZ[i] / C); if (!g.has(key)) g.set(key, []); g.get(key).push(i); }

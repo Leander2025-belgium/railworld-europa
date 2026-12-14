@@ -563,5 +563,6 @@
  "prof.mobileQuality": "Mobiel – Kwaliteit",
  "prof.tablet": "Tablet (iPad/Android)",
  "compat.license": "Niet in je licentie",
- "ctrl.title": "Kaartcontrole"
+ "ctrl.title": "Kaartcontrole",
+ "msg.derailRisk": "Ontsporingsgevaar: veel te snel in de boog – noodremming"
 }

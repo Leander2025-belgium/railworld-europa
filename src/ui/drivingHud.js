@@ -36,6 +36,7 @@ export class DrivingHud {
         <div class="dh-gauge"><svg viewBox="0 0 200 200" aria-hidden="true"><g class="dh-scale"></g><path class="dh-limarc"/><path class="dh-overarc"/><path class="dh-perm"/><g class="dh-needle"><line x1="100" y1="100" x2="100" y2="24"/><circle cx="100" cy="100" r="7"/></g></svg>
           <div class="dh-num"><b class="dh-v">0</b><small>km/h</small></div><div class="dh-limbadge"><i class="dh-lim">–</i></div></div>
         <div class="dh-target"></div>
+        <div class="dh-speeds"></div>
         <div class="dh-bars"><div><span>${tt('hud.traction', 'Tractie')}</span><i><em class="dh-tr"></em></i><b class="dh-trp">0%</b></div><div><span>${tt('hud.brake', 'Rem')}</span><i><em class="dh-br"></em></i><b class="dh-brp">0%</b></div></div>
         <div class="dh-row dh-gradrow"><span>${tt('dh.grade', 'Helling')}</span><b class="dh-grade">–</b><span class="dh-air"></span></div>
         <div class="dh-chips dh-status"></div>
@@ -50,11 +51,11 @@ export class DrivingHud {
         <div class="dh-ahead"></div>
         <div class="dh-x"></div>
         <canvas class="dh-profile" width="640" height="200"></canvas>
-        <div class="dh-legend">${tt('dh.legend', 'Routeprofiel 0–8 km: lijn = toegestane snelheid, ● sein, ▲ halte, △ doorrijden, onder: helling')}</div>
+        <div class="dh-legend">${tt('dh.legend20', 'Routeprofiel 0–20 km: lijn = toegestane snelheid, ● sein, ▲ halte, △ doorrijden, onder: helling')}</div>
         <table class="dh-stops"><thead><tr><th>${tt('dh.stop', 'Halte')}</th><th>${tt('hud.track', 'Spoor')}</th><th>${tt('dh.sched', 'Gepland')}</th><th>${tt('dh.exp', 'Verwacht')}</th><th>${tt('dh.dist', 'Afstand')}</th></tr></thead><tbody></tbody></table>
       </div>`;
     parent.appendChild(this.root);
-    this.q = (s) => this.root.querySelector(s); this.el = {}; for (const k of ['warn', 'sys', 'mode', 'v', 'lim', 'target', 'tr', 'trp', 'br', 'brp', 'grade', 'air', 'status', 'prot', 'compact', 'train', 'next', 'ahead', 'profile', 'cs', 'dmi', 'x', 'needle', 'limarc', 'overarc', 'perm', 'scale']) this.el[k] = this.q('.dh-' + k);
+    this.q = (s) => this.root.querySelector(s); this.el = {}; for (const k of ['speeds', 'warn', 'sys', 'mode', 'v', 'lim', 'target', 'tr', 'trp', 'br', 'brp', 'grade', 'air', 'status', 'prot', 'compact', 'train', 'next', 'ahead', 'profile', 'cs', 'dmi', 'x', 'needle', 'limarc', 'overarc', 'perm', 'scale']) this.el[k] = this.q('.dh-' + k);
     this.el.stops = this.q('.dh-stops tbody'); this.el.left = this.q('.dh-left'); this.el.right = this.q('.dh-right');
     this.onMode = null; this.el.mode.addEventListener('click', () => this.onMode?.());
     this.watchKeyBar();
@@ -95,6 +96,9 @@ export class DrivingHud {
     if (H.stop && H.stop.dist > 0) tgts.push({ v: 0, dist: H.stop.dist, k: H.stop.name });
     const tg = tgts.sort((a, b) => a.dist - b.dist)[0];
     el.target.innerHTML = tg ? `<span>${tt('dh.target', 'Doel')}</span> <b>${Math.round(tg.v)} km/h</b> · ${fmtDist(tg.dist)} <small>${esc(tg.k)}</small><i><em style="width:${Math.max(2, Math.min(100, 100 - tg.dist / 40)).toFixed(0)}%"></em></i>` : '';
+    // 9.5: baanvak-, trein- en beveiligingssnelheid apart, met de bron van de huidige zone
+    if (el.speeds) { const z = H.zone; const srcTxt = z ? ({ osm: 'OSM', editor: 'editor', curve: 'boog', station: 'station', profile: 'benaderd', end: 'einde', default: 'standaard' })[z.src] || z.src : '';
+      el.speeds.innerHTML = `<span title="${esc(z?.why || '')}">${tt('dh.line', 'Baanvak')} <b>${H.lineKmh != null ? Math.round(H.lineKmh) : '–'}</b>${srcTxt ? ` <small>${esc(srcTxt)}</small>` : ''}</span> · <span>${tt('dh.trainMax', 'Trein')} <b>${Math.round(T.vmax || 0)}</b></span> · <span>${tt('dh.atp', 'Beveiliging')} <b>${perm != null && perm > 0 ? Math.round(perm) : (H.freeDrive ? 'Free' : Math.round(lim))}</b></span>`; }
     // tractie / rem
     const cp = H.ctlPct || {}; const trc = cp.trac ?? Math.max(0, D.master ?? D.traction ?? 0), brk = cp.brake ?? Math.max(D.brake || 0, D.master < 0 ? -D.master : 0);
     el.tr.style.width = Math.round(trc * 100) + '%'; el.trp.textContent = Math.round(trc * 100) + '%'; el.br.style.width = Math.round(brk * 100) + '%'; el.brp.textContent = Math.round(brk * 100) + '%';
@@ -167,7 +171,7 @@ export class DrivingHud {
     const P = (d, v) => vertical ? [across(v), along(d)] : [along(d), across(v)];
     x.lineWidth = 1; x.strokeStyle = 'rgba(255,255,255,.12)'; x.fillStyle = 'rgba(255,255,255,.55)'; x.font = '10px system-ui';
     for (let v = 40; v < max; v += 40) { const [ax, ay] = P(0, v), [bx, by] = P(R, v); x.beginPath(); x.moveTo(ax, ay); x.lineTo(bx, by); x.stroke(); }
-    for (const km of vertical ? [0, 500, 1000, 2000, 4000, 8000] : [0, 2000, 4000, 6000, 8000]) { if (km > R) continue; const [px, py] = P(km, 0); if (vertical) x.fillText(km >= 1000 ? km / 1000 + ' km' : km + ' m', 2, py - 2); else x.fillText(km / 1000 + ' km', Math.min(px, W - 28), Hh - 2); }
+    for (const km of vertical ? [0, 500, 1000, 2000, 5000, 10000, 20000] : [0, 5000, 10000, 15000, 20000]) { if (km > R) continue; const [px, py] = P(km, 0); if (vertical) x.fillText(km >= 1000 ? km / 1000 + ' km' : km + ' m', 2, py - 2); else x.fillText(km / 1000 + ' km', Math.min(px, W - 28), Hh - 2); }
     // toegestane snelheid (stapfunctie)
     const pr = T.prof || []; x.beginPath(); x.strokeStyle = '#7fd1ff'; x.lineWidth = 2;
     pr.forEach((v, i) => { const d0 = i * T.profStep; const [ax, ay] = P(d0, v); if (i === 0) x.moveTo(ax, ay); else { const [px, py] = P(d0, pr[i - 1]); x.lineTo(px, py); x.lineTo(ax, ay); } }); x.stroke();

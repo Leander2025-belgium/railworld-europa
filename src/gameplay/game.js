@@ -85,7 +85,9 @@ export class Game {
   async start(cfg, progress = () => { }) {
     this.cfg = cfg; this.mode = cfg.mode; await loadData(); const D = await loadRoute(cfg.route || DATA.routeId); progress(0.05, t('load.data'));
     setTextureSize(gfx().texSize);
-    this.route = new Route(D.route); this.infra = new Infra(this.route); this.ilk = new Interlocking(this.infra);
+    Route.defaultSpeedMode = settings.speedMode === 'free' ? 'balanced' : (settings.speedMode || 'balanced'); // Free Drive toont het Balanced-profiel
+    Route.overridesFor = (id) => { try { return JSON.parse(localStorage.getItem('rw.speedOverrides.' + id) || 'null'); } catch { return null; } }; // Route Speed Editor (lokaal)
+    this.route = new Route(D.route); this.speedMode = settings.speedMode || 'balanced'; this.infra = new Infra(this.route); this.ilk = new Interlocking(this.infra);
     this.ctx = { route: this.route, infra: this.infra, ilk: this.ilk, drops: buildDrops(this.route), tsr: [], adhesion: 1 };
     this.catalog = makeCatalog(D.trains); progress(0.15, t('load.timetable'));
     // 9.2 Network 3.0: berijdbare zijsporen (alleen met echte wisselaansluiting), wissels, opgestelde wagens

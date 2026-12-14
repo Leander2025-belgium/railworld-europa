@@ -140,6 +140,7 @@ table.bench th:first-child, table.bench td:first-child { text-align: left; }
 #dhud .dh-lim{display:inline-grid;place-items:center;min-width:2.6em;height:2.6em;border-radius:50%;background:#fff;color:#111;border:4px solid #d0101a;font:800 calc(13px * var(--dhs)) system-ui;font-style:normal}
 #dhud .dh-target{margin:4px 0 2px}#dhud .dh-target span{opacity:.75}#dhud .dh-target small{opacity:.7}
 #dhud .dh-target i{display:block;height:5px;background:#2b3440;border-radius:3px;margin-top:3px;overflow:hidden}#dhud .dh-target em{display:block;height:100%;background:#ffb000}
+#dhud .dh-speeds{font-size:.78rem;opacity:.9;margin:2px 0 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#dhud .dh-speeds small{opacity:.65}
 #dhud .dh-bars>div{display:grid;grid-template-columns:4.6em 1fr 3em;align-items:center;gap:6px;margin:3px 0}
 #dhud .dh-bars i{display:block;height:7px;background:#2b3440;border-radius:4px;overflow:hidden}#dhud .dh-bars em{display:block;height:100%;width:0;background:#20c060}#dhud .dh-bars em.dh-br{background:#e04040}
 #dhud .dh-bars b{text-align:right}
