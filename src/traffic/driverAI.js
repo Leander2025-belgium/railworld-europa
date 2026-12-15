@@ -27,6 +27,27 @@ export function limitAt(ctx, t, s) {
   if (t.zs1Until != null && t.dir * (t.zs1Until - s) > -5) v = Math.min(v, 40);
   return v;
 }
+// 9.6.1: zelfde regels als limitAt, maar met de bron (welke regel beperkt) – voor de Speed Authority Engine
+export function limitAtWhy(ctx, t, s) {
+  const r = ctx.route; const lzbOk = t.lzbActive && r.lzbLimit(s) > 0; let best = { v: lzbOk ? r.lzbLimit(s) : r.lineLimit(s), kind: lzbOk ? 'lzbLine' : 'line', s };
+  const take = (v, kind, extra) => { if (v < best.v) best = { v, kind, s, ...extra }; };
+  take(t.spec.phys.vmax, 'train');
+  for (const st of ctx.infra.stations) { if (Math.abs(st.s - s) > st.platLen / 2 + st.maxTrans + 40) continue;
+    const tr = t.assign[st.id]; if (tr && !tr.main) { const u = t.dir * s; if (u >= t.dir * tr.sA - 20 && u <= t.dir * tr.sD + 20) take(st.layout === 'hbf' ? 60 : 80, 'switch', { name: st.name }); } }
+  for (const z of ctx.tsr) if (s >= z.s0 && s <= z.s1) take(z.v, 'tsr', { why: z.why || z.reason || '' });
+  if (t.zs1Until != null && t.dir * (t.zs1Until - s) > -5) take(40, 'zs1');
+  return best;
+}
+// beperkende snelheid over de hele treinlengte met bron; clear = afstand tot de staart een lagere zone verlaten heeft (of 0)
+export function currentLimitWhy(ctx, t) {
+  let best = { v: 999, kind: 'none' }; if (t.siding || t.shunting) best = { v: 40, kind: 'shunt' };
+  if (ctx.net && ctx.net.wrongLine(t) && 40 < best.v) best = { v: 40, kind: 'wrongLine' };
+  const n = Math.ceil(t.len / LB); let front = null;
+  for (let k = 0; k <= n; k++) { const off = Math.min(k * LB, t.len), w = limitAtWhy(ctx, t, t.sFront - t.dir * off); if (k === 0) front = w; if (w.v < best.v) best = { ...w, off }; }
+  // vrijmaken: als de kop al in een hogere zone zit, de afstand die de staart nog moet afleggen
+  let clear = 0; if (front && best.off > 0 && front.v > best.v) clear = t.len - best.off + LB;
+  return { ...best, front, clear };
+}
 export function currentLimit(ctx, t) { let v = t.siding || t.shunting ? 40 : 999; // 9.2: zijspoor/rangeerbeweging max. 40 km/h
   if (ctx.net && ctx.net.wrongLine(t)) v = Math.min(v, 40); // 9.2: overloopwissel / tegenspoor op bevel (WRONG_KMH)
   const n = Math.ceil(t.len / LB); for (let k = 0; k <= n; k++) v = Math.min(v, limitAt(ctx, t, t.sFront - t.dir * Math.min(k * LB, t.len))); return v; }
@@ -63,10 +84,11 @@ export function aiControl(ctx, t, opts = {}) {
   const down = 9.81 * Math.max(0, -(t.gradeNow || 0)), mRatio = ph.mass > 0 ? Math.min(1, spec.massT * 1000 / ph.mass) : 1;
   const effDec = Math.max(0.15, spec.serviceDecel * mRatio - down);
   const bPlan = Math.max(0.12, Math.min(0.55, spec.serviceDecel * 0.6 * mRatio) - down) * (ctx.adhesion < 0.8 ? 0.75 : 1);
-  const vl = Math.max(0, (opts.vCap ?? currentLimit(ctx, t)) / 3.6 - 0.6);
+  const A = t.atpAuth; // 9.6.1: bewaakte snelheid van de treinbeveiliging (PZB-curve, LZB, nationaal systeem) – zelfde bron als de HUD
+  const vl = Math.max(0, Math.min(opts.vCap ?? currentLimit(ctx, t), A?.cap ?? Infinity) / 3.6 - 0.6);
   const lag = ({ ep: 0.8, P: 2.2, G: 9, R: 2 })[spec.brakeSystem || 'P'] * (ph.c < 0.5 ? 1 : 0.4); // remopbouwtijd
   let target = vl, areq = 0;
-  for (const g of targetsAhead(ctx, t, opts.range ?? (spec.serviceDecel < 0.6 ? 9000 : 6500))) {
+  for (const g of (A?.targets?.length ? targetsAhead(ctx, t, opts.range ?? (spec.serviceDecel < 0.6 ? 9000 : 6500)).concat(A.targets) : targetsAhead(ctx, t, opts.range ?? (spec.serviceDecel < 0.6 ? 9000 : 6500)))) {
     const vt = Math.max(0, g.v / 3.6 - (g.v > 0 ? 0.7 : 0));
     const margin = (g.v > 0 ? 40 : 1.0) + v * lag;
     const dist = Math.max(0, g.dist - margin);

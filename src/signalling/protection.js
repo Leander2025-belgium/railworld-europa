@@ -1,51 +1,95 @@
 // Duitse treinbeïnvloeding (vereenvoudigd maar functioneel): PZB 90 (Zugart O), LZB en SIFA.
 import { clamp } from '../core/util.js';
 
-// ---------------- PZB 90 ----------------
+// ---------------- PZB 90 (9.6.1: PZB 5.0) ----------------
+// Bewakingswaarden per Zugart naar de algemeen gepubliceerde PZB 90-kenmerken (BRH-klassen O > 110, M 66–110, U < 66).
+// BENADERINGEN (niet getoetst aan Ril 483.0111): de omschakeltijd 15 s / 10 km/h voor alle Zugarten, de tolerantie +1 km/h,
+// de lampenpatronen en de keuze van de Zugart uit de treingegevens (zie LIMITATIONS.md 9.6.1).
+export const PZB_ZUGART = {
+  O: { lamp: 85, v1000: [165, 85], t1000: 23, v500: [65, 45] },
+  M: { lamp: 70, v1000: [125, 70], t1000: 29, v500: [50, 35] },
+  U: { lamp: 55, v1000: [105, 55], t1000: 38, v500: [40, 25] },
+};
+export const PZB_RESTR = { v1000: 45, v500: 25, vUm: 10, tUm: 15, d1000: 1250, dFrei: 700, d500: 250, dCurve500: 153, tAck: 4, tol: 1 };
+// Zugart uit de treingegevens: expliciet (phys.pzbZugart), goederen/G-rem → U, snelle reizigerstreinen (≥ 140 km/h of ep-rem) → O, anders M
+export function zugartFor(spec) {
+  const p = spec?.phys || spec || {}; if (p.pzbZugart && PZB_ZUGART[p.pzbZugart]) return p.pzbZugart;
+  if (p.brakeSystem === 'G' || spec?.freight || spec?.kind === 'freight') return 'U';
+  if ((p.vmax || 0) >= 140 || p.brakeSystem === 'ep') return 'O'; return 'M';
+}
 export class PZB {
-  constructor() { this.reset(); }
-  reset() { Object.assign(this, { m1000: null, m500: null, ackDeadline: 0, emergency: false, reason: '', restrictive: false, slowT: 0, befehlHeld: false, lampTime: 0 }); }
-  // magneet gepasseerd (active = beperkend)
+  constructor(zugart = 'O') { this.zugart = PZB_ZUGART[zugart] ? zugart : 'O'; this.log = []; this.clock = 0; this.reset(); }
+  reset() { Object.assign(this, { m1000: null, m500: null, waitAck: false, ackDeadline: 0, emergency: false, reason: '', restrictive: false, slowT: 0, befehlHeld: false, lampTime: 0, suppressed: false, trip0: null }); }
+  get Z() { return PZB_ZUGART[this.zugart]; }
+  setZugart(z) { if (PZB_ZUGART[z]) this.zugart = z; }
+  ev(code, vars = {}) { this.log.push({ t: this.clock, sys: 'PZB', code, ...vars }); if (this.log.length > 40) this.log.shift(); }
+  // magneet gepasseerd (active = beperkend). Onder LZB-geleiding worden PZB-beïnvloedingen onderdrukt (zoals in het echte systeem).
   magnet(hz, active, st) {
-    if (!active) return;
-    if (hz === 1000) { this.m1000 = { t: 0, dist: 0 }; this.ackDeadline = 4; this.waitAck = true; }
-    else if (hz === 500) { this.m500 = { dist: 0 }; }
-    else if (hz === 2000) { if (!(this.befehlHeld && Math.abs(st.v) * 3.6 <= 40)) this.trip('2000 Hz: Halt zeigendes Signal überfahren'); }
+    if (!active) return; const vk = Math.abs(st.v) * 3.6;
+    if (this.suppressed) { this.ev('pzb.suppressed', { hz }); return; }
+    if (hz === 1000) { this.m1000 = { t: 0, dist: 0 }; this.slowT = 0; this.ackDeadline = PZB_RESTR.tAck; this.waitAck = true; this.ev('pzb.m1000', { v: Math.round(vk) }); }
+    else if (hz === 500) { this.m500 = { dist: 0 }; this.ev('pzb.m500', { v: Math.round(vk) }); }
+    else if (hz === 2000) { if (this.befehlHeld && vk <= 40) this.ev('pzb.befehlPass', { v: Math.round(vk) }); else this.trip('2000 Hz: Halt zeigendes Signal überfahren', 'pzb.trip2000', { v: Math.round(vk), lim: 0, zone: '2000' }); }
   }
-  wachsam() { if (this.waitAck) { this.waitAck = false; return true; } return false; }
+  wachsam() { if (this.waitAck) { this.waitAck = false; this.ev('pzb.ack'); return true; } return false; }
+  // Freitaste: {ok, action ('reset'|'frei'|null), code} – ongeldige bediening heeft geen effect (wordt wel gelogd met reden)
   frei(v) {
-    if (this.emergency && Math.abs(v) < 0.1) { this.emergency = false; this.reason = ''; return 'reset'; }
-    if (this.m1000 && this.m1000.dist > 700 && !this.m500) { this.m1000 = null; this.restrictive = false; return 'frei'; }
-    if (this.m500 && this.m500.dist > 153) { this.m500 = null; return 'frei'; }
-    return null;
+    const r = this.canFrei(v); if (!r.ok) { this.ev('pzb.freiInvalid', { why: r.code, rest: r.rest }); return null; }
+    if (r.action === 'reset') { this.emergency = false; this.reason = ''; this.ev('pzb.reset'); return 'reset'; }
+    this.m1000 = null; this.restrictive = false; this.slowT = 0; this.ev('pzb.frei'); return 'frei';
   }
-  trip(reason) { if (!this.emergency) { this.emergency = true; this.reason = reason; } }
-  limit() { // bewaakte snelheid in km/h (Infinity = geen)
-    let l = Infinity;
-    if (this.m1000) l = this.restrictive ? 45 : Math.max(85, 165 - 80 * clamp(this.m1000.t / 23, 0, 1));
-    if (this.m500) { const k = clamp(this.m500.dist / 153, 0, 1); l = Math.min(l, this.restrictive ? 25 : 65 - 20 * k); }
-    return l;
+  canFrei(v) {
+    if (this.emergency) return Math.abs(v) < 0.1 ? { ok: true, action: 'reset' } : { ok: false, code: 'pzb.why.moving' };
+    if (this.m500) return { ok: false, code: 'pzb.why.in500' };
+    if (this.m1000) return this.m1000.dist >= PZB_RESTR.dFrei ? { ok: true, action: 'frei' } : { ok: false, code: 'pzb.why.before700', rest: Math.ceil(PZB_RESTR.dFrei - this.m1000.dist) };
+    return { ok: false, code: 'pzb.why.none' };
   }
+  trip(reason, code = 'pzb.trip', vars = {}) { if (!this.emergency) { this.emergency = true; this.reason = reason; this.trip0 = { code, ...vars, restrictive: this.restrictive, zugart: this.zugart }; this.ev(code, vars); } }
+  // bewaakte snelheid (km/h) + zone en de eindwaarde van de lopende curve; Infinity = geen bewaking
+  limitInfo() {
+    const Z = this.Z, R = PZB_RESTR; let v = Infinity, zone = null, end = null;
+    if (this.suppressed) return { v, zone: 'lzb', end };
+    if (this.m1000) { if (this.restrictive) { v = R.v1000; zone = 'r1000'; end = { v: R.v1000, dist: 0 }; }
+      else { const [a, b] = Z.v1000, k = Math.min(1, this.m1000.t / Z.t1000); v = Math.max(b, a - (a - b) * k); zone = '1000'; end = { v: b, sec: Math.max(0, Z.t1000 - this.m1000.t) }; } }
+    if (this.m500) { const k = Math.min(1, this.m500.dist / R.dCurve500); const [a, b] = Z.v500; const w = this.restrictive ? R.v500 : a - (a - b) * k; if (w < v) { v = w; zone = this.restrictive ? 'r500' : '500'; end = { v: this.restrictive ? R.v500 : b, dist: Math.max(0, R.dCurve500 - this.m500.dist) }; } }
+    return { v, zone, end, restDist: this.m1000 ? Math.max(0, R.d1000 - this.m1000.dist) : this.m500 ? Math.max(0, R.d500 - this.m500.dist) : 0 };
+  }
+  limit() { return this.limitInfo().v; }
   step(dt, st, auto) {
-    const v = Math.abs(st.v), dd = v * dt;
-    if (this.waitAck) { if (auto) this.waitAck = false; else { this.ackDeadline -= dt; if (this.ackDeadline <= 0) { this.waitAck = false; this.trip('Wachsamkeitstaste nicht betätigt'); } } }
-    if (this.m1000) { this.m1000.t += dt; this.m1000.dist += dd; if (v < 10 / 3.6) { this.slowT += dt; if (this.slowT > 15) this.restrictive = true; } else this.slowT = 0; if (this.m1000.dist > 1250 && !this.m500) { this.m1000 = null; this.restrictive = false; } }
-    if (this.m500) { this.m500.dist += dd; if (this.m500.dist > 250) this.m500 = null; }
-    const lim = this.limit();
-    if (v * 3.6 > lim + 1) this.trip(`Geschwindigkeitsüberschreitung (${Math.round(v * 3.6)} > ${Math.round(lim)} km/h)`);
-    this.lampTime += dt;
+    const v = Math.abs(st.v), dd = v * dt, R = PZB_RESTR; this.lampTime += dt;
+    if (this.waitAck) { if (auto) { this.waitAck = false; this.ev('pzb.autoAck'); } else { this.ackDeadline -= dt; if (this.ackDeadline <= 0) { this.waitAck = false; this.trip('Wachsamkeitstaste nicht betätigt', 'pzb.tripAck', { v: Math.round(v * 3.6) }); } } }
+    if (this.suppressed) return;
+    if (this.m1000) { this.m1000.t += dt; this.m1000.dist += dd; }
+    if (this.m500) { this.m500.dist += dd; }
+    if ((this.m1000 || this.m500) && !this.restrictive) { if (v * 3.6 < R.vUm) { this.slowT += dt; if (this.slowT > R.tUm) { this.restrictive = true; this.ev('pzb.restr'); } } else this.slowT = 0; }
+    if (this.m500 && this.m500.dist > R.d500) { this.m500 = null; this.ev('pzb.end500'); }
+    if (this.m1000 && this.m1000.dist > R.d1000 && !this.m500) { this.m1000 = null; if (this.restrictive) this.ev('pzb.restrEnd'); this.restrictive = false; this.ev('pzb.end1000'); }
+    if (!this.m1000 && !this.m500 && this.restrictive) this.restrictive = false;
+    const L = this.limitInfo();
+    if (v * 3.6 > L.v + R.tol) this.trip(`Geschwindigkeitsüberschreitung (${Math.round(v * 3.6)} > ${Math.round(L.v)} km/h)`, 'pzb.tripOver', { v: Math.round(v * 3.6), lim: Math.round(L.v), zone: L.zone });
   }
-  lamps() { const blink = Math.floor(this.lampTime * 2) % 2 === 0; return { l85: this.m1000 ? (this.restrictive ? blink : blink) : true, l70: this.restrictive && !blink, l55: false, h1000: !!this.m1000, h500: !!this.m500, befehl: this.befehlHeld, emergency: this.emergency }; }
+  // lampen: Zugart-lamp vast in de grondstand, knippert tijdens 1000/500 Hz-bewaking; restrictief: 70/85 wisselend;
+  // 1000 Hz-lamp de eerste 700 m, 500 Hz-lamp tijdens de 500 Hz-bewaking; Befehl wit zolang de toets ingedrukt is.
+  lamps() {
+    const blink = Math.floor(this.lampTime * 2) % 2 === 0, z = this.Z.lamp, mon = !!(this.m1000 || this.m500) && !this.suppressed;
+    const L = { l85: false, l70: false, l55: false };
+    if (this.restrictive && mon) { L.l85 = blink; L.l70 = !blink; }
+    else L['l' + z] = mon ? blink : !this.suppressed;
+    return { ...L, h1000: !!(this.m1000 && this.m1000.dist < PZB_RESTR.dFrei) && !this.suppressed, h500: !!this.m500 && !this.suppressed, befehl: this.befehlHeld, emergency: this.emergency, zugart: this.zugart,
+      pattern: this.emergency ? 'trip' : this.suppressed ? 'lzb' : this.restrictive && mon ? 'restr' : this.m500 ? '500' : this.m1000 ? '1000' : 'base' };
+  }
+  snapshot() { return { z: this.zugart, m1000: this.m1000 && { ...this.m1000 }, m500: this.m500 && { ...this.m500 }, restrictive: this.restrictive, slowT: this.slowT, waitAck: this.waitAck, ackDeadline: this.ackDeadline, emergency: this.emergency, reason: this.reason, trip0: this.trip0, log: this.log.slice(-20) }; }
+  restore(o) { if (!o) return; this.zugart = PZB_ZUGART[o.z] ? o.z : this.zugart; Object.assign(this, { m1000: o.m1000 || null, m500: o.m500 || null, restrictive: !!o.restrictive, slowT: o.slowT || 0, waitAck: !!o.waitAck, ackDeadline: o.ackDeadline || 0, emergency: !!o.emergency, reason: o.reason || '', trip0: o.trip0 || null, log: o.log || [] }); }
 }
 
 // ---------------- LZB ----------------
 // Berekent toegestane snelheid uit doelen (seinen op stop, snelheidsdalingen) met remcurve.
 export class LZB {
   constructor() { this.on = true; this.active = false; this.target = null; this.vPerm = 0; this.emergency = false; this.service = false; this.end = false; }
-  update(st, targets, inArea, equipped) {
+  update(st, targets, inArea, equipped, bTrain = Infinity) {
     this.end = this.active && !inArea; this.active = equipped && this.on && inArea;
     if (!this.active) { this.service = false; return; }
-    const b = 0.5; let best = null, vp = Infinity;
+    const b = Math.min(0.5, bTrain); let best = null, vp = Infinity; this.b = b;
     for (const t of targets) { const vmax = Math.sqrt(Math.max(0, (t.v / 3.6) ** 2 + 2 * b * Math.max(0, t.dist - 30))) * 3.6; if (vmax < vp) { vp = vmax; best = t; } }
     this.vPerm = vp === Infinity ? 200 : vp;
     this.target = best;
@@ -132,7 +176,7 @@ export class NationalATP {
       return;
     }
     if (this.continuous) { // remcurve zoals ETCS/ATC: vPerm uit doelen, eerst bedrijfsremming, daarna noodrem
-      const b = this.sys === 'ZSI 127' ? 0.45 : 0.55; let vp = lim;
+      const b0 = this.sys === 'ZSI 127' ? 0.45 : 0.55, b = Number.isFinite(this.bTrain) && this.bTrain > 0 ? Math.min(b0, this.bTrain * 0.9) : b0; let vp = lim;
       for (const t of targets) vp = Math.min(vp, Math.sqrt(Math.max(0, (t.v / 3.6) ** 2 + 2 * b * Math.max(0, t.dist - 25))) * 3.6);
       this.vPerm = vp; this.warn = vk > vp + 2; this.service = vk > vp + 5; if (vk > vp + 12) this.trip(`remcurve overschreden (${Math.round(vk)} > ${Math.round(vp)} km/h)`);
       return;
