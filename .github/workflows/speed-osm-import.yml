@@ -54,7 +54,8 @@ jobs:
           node tools/speed/compare.mjs docs/speed/stats-9.4.json docs/speed/stats-9.6-osm.json "Speed Engine 5.1 met OSM maxspeed (9.4 → 9.6)" > docs/speed/compare-9.4-9.6-osm.md
           cp tools/speed/.cache/report.json docs/speed/osm-import-report.json || true
           head -12 docs/speed/compare-9.4-9.6-osm.md >> "$GITHUB_STEP_SUMMARY"
-          git add docs/speed data/routes
+          node tools/worldpacks/build.mjs > /dev/null   # pakkethashes van de gewijzigde routes bijwerken (test packs90)
+          git add docs/speed data/routes data/packs/manifest.json
           git diff --cached --quiet && exit 0
           git commit -q -m "Speed Engine: rapport OSM-import (9.4 → 9.6)"
           git pull -q --rebase origin ${{ github.ref_name }} && git push -q origin HEAD:${{ github.ref_name }}
