@@ -182,6 +182,39 @@ table.bench th:first-child, table.bench td:first-child { text-align: left; }
 @media (max-width: 760px){#dhud{--dhs:.8}#dhud .dh-right{width:min(46vw, 300px)}#dhud .dh-stops th:nth-child(4),#dhud .dh-stops td:nth-child(4){display:none}#dhud .dh-left{width:min(44vw, 210px)}}
 @media (max-width: 520px){#dhud .dh-right{display:none}#dhud .dh-left .dh-compact{display:block}#dhud .dh-left{width:min(62vw, 220px)}}
 @media (max-height: 520px){#dhud{--dhs:.7}#dhud .dh-left,#dhud .dh-right{top:44px}#dhud .dh-warn{top:46px}}
+/* 9.6.1 HUD 6.0: toegestane zone op de meter, Speed Authority-bronnen, remmoment, remassistent, noodremdiagnose, logboek */
+#dhud .dh-okarc{fill:none;stroke:#2fbf6f;stroke-width:6}
+#dhud .dh-tolarc{fill:none;stroke:#f0c400;stroke-width:6}
+#dhud .dh-tgtmark{fill:#ffb000;stroke:#111;stroke-width:.6}
+#dhud .dh-head .dh-dmode{font-size:.8em;font-weight:600;padding:0 6px;border-radius:5px;background:#26303d;color:#cfe3f7}
+#dhud .dh-limbadge{display:flex;flex-direction:column;align-items:center}
+#dhud .dh-limsrc{font-size:.66em;opacity:.8;max-width:6.5em;text-align:center;line-height:1.1;margin-top:1px}
+#dhud .dh-dirind{position:absolute;left:4%;bottom:6%;font-size:calc(14px * var(--dhs));opacity:.85}
+#dhud .dh-auth{margin:3px 0;padding:4px 6px;background:#141b24;border-radius:7px;font-size:.92em}
+#dhud .dh-authh{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:2px}#dhud .dh-authh span{opacity:.75}
+#dhud .dh-src{display:grid;grid-template-columns:2.6em auto 1fr;gap:0 6px;align-items:baseline;opacity:.62;line-height:1.3}
+#dhud .dh-src b{text-align:right}#dhud .dh-src small{opacity:.8;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#dhud .dh-src.gov{opacity:1;color:#8ff0b5}#dhud .dh-src.clr{opacity:.9;color:#9fd3ff}
+#dhud .dh-bp{margin-top:3px;font-weight:600;color:#ffd28a}#dhud .dh-bp.soon{color:#ffb000}#dhud .dh-bp.now{color:#ff7a50}
+#dhud .dh-muted{opacity:.6}
+#dhud .dh-adv{position:absolute;left:50%;top:140px;transform:translateX(-50%);pointer-events:none;max-width:min(92vw,520px);padding:6px 14px;border-radius:10px;font-size:calc(13px * var(--dhs));background:rgba(20,40,70,.92);border:1px solid #3d79c0;color:#e8f2ff}
+#dhud .dh-adv.st-prepare{border-color:#c79a00}#dhud .dh-adv.st-brake{background:rgba(70,48,0,.94);border-color:#ffb000}
+#dhud .dh-adv.st-low,#dhud .dh-adv.st-over{background:rgba(110,14,20,.94);border-color:#ff5a50}
+#dhud .dh-hint{margin:4px 0;padding:5px 7px;border-radius:7px;background:#16283a;border:1px solid #2f5f8a;font-size:.92em;line-height:1.35}
+#dhud .dh-diag{position:absolute;left:50%;top:70px;transform:translateX(-50%);pointer-events:auto;width:min(94vw,440px);padding:10px 12px;border-radius:12px;background:rgba(40,6,10,.95);border:2px solid #ff3b30;box-shadow:0 6px 24px rgba(0,0,0,.5);font-size:calc(13px * var(--dhs));z-index:5}
+#dhud .dh-diag.done{background:rgba(8,36,20,.95);border-color:#2fbf6f}
+#dhud .dh-dh{display:flex;justify-content:space-between;align-items:center;font-size:1.05em}
+#dhud .dh-dclose{background:none;border:1px solid rgba(255,255,255,.3);color:inherit;border-radius:6px;cursor:pointer;padding:0 7px;min-height:0}
+#dhud .dh-dc{font-weight:700;margin:5px 0 2px;color:#ffd0cc}#dhud .dh-diag.done .dh-dc{color:#c9f5d9}
+#dhud .dh-dr{opacity:.75}
+#dhud .dh-diag .dh-grid{grid-template-columns:auto 1fr;margin:6px 0}
+#dhud .dh-dsteps ol{margin:3px 0 0 1.2em;padding:0}#dhud .dh-dsteps li{margin:1px 0}
+#dhud .bad{color:#ff7a70}#dhud .ok{color:#7fe08a}
+#dhud .dh-logbox{margin-top:6px}#dhud .dh-logbox summary{cursor:pointer;opacity:.8}
+#dhud .dh-log{margin:3px 0 0;padding-left:1.2em;max-height:9em;overflow:auto;font-size:.9em}#dhud .dh-log time{opacity:.6}
+#dhud.dh-cab .dh-auth,#dhud.dh-cab .dh-logbox{display:none}
+#dhud.dh-compact .dh-auth .dh-src:not(.gov){display:none}
+@media (max-width: 520px){#dhud .dh-adv{top:auto;bottom:calc(var(--kbH, 0px) + 10px)}#dhud .dh-diag{top:50px}#dhud .dh-auth .dh-src:not(.gov){display:none}}
 
 /* ===== 9.0 Real World Quality: hoofdmenu (hiërarchie: actie → speelmodi → ontdekken → zelf maken → systeem) ===== */
 #menu{background:radial-gradient(120% 90% at 80% 20%,#1b2c3f 0%,#0b1118 55%,#06090d 100%)}

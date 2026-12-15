@@ -4,7 +4,7 @@
 // HUD, cabine, AI-/autopiloot-machinist, AFB en remassistent lezen allemaal dit resultaat; niets anders bepaalt "toegestaan".
 // Pure module (geen DOM/THREE) zodat ze in Node getest kan worden.
 import { currentLimitWhy, targetsAhead } from '../traffic/driverAI.js';
-import { PZB_RESTR } from './protection.js';
+import { PZB_RESTR, PZB_ZUGART } from './protection.js';
 
 export const AI_MARGIN = 3; // AI/autopiloot/AFB blijven zoveel km/h onder een bewaakte curve
 // marge tussen toegestane snelheid en ingreep (km/h) per systeem – zoals in protection.js / systems.js geïmplementeerd
@@ -37,6 +37,14 @@ export function protectionAuthority(prot, t) {
   return { sys: sys || null, cap: Infinity, interv: Infinity, zone: null, why: null, targets: [] };
 }
 
+// PZB: een hoofdsein op stop vóór de trein betekent een actieve 500 Hz-magneet 250 m ervoor. De Authority kondigt die
+// instapsnelheid (Zugart O 65 / M 50 / U 40, restrictief 25 km/h) vooraf aan als doel, zodat wie de HUD volgt nooit te snel
+// over de 500 Hz-magneet rijdt (9.6.1: Zugart U kreeg anders een onterechte dwangremming bij het naderen van rood).
+export function pzbSignalTargets(pzb, ahead) {
+  if (!pzb || pzb.suppressed || pzb.m500) return []; const v500 = pzb.restrictive ? PZB_RESTR.v500 : PZB_ZUGART[pzb.zugart].v500[0];
+  return ahead.filter(g => g.kind === 'signal' && g.v === 0 && g.dist > PZB_RESTR.d500 + 5).map(g => ({ dist: g.dist - PZB_RESTR.d500, v: v500, kind: 'pzb500' }));
+}
+
 // hoofdfunctie. prot = { pzb, lzb, nat, sys }. Resultaat in km/h en meter.
 export function speedAuthority(ctx, t, prot, { free = false, range = 6000 } = {}) {
   const st = currentLimitWhy(ctx, t), vk = Math.abs(t.phys.v) * 3.6, sources = [];
@@ -50,7 +58,9 @@ export function speedAuthority(ctx, t, prot, { free = false, range = 6000 } = {}
   const vStatic = Math.min(st.v, t.spec.phys.vmax), v = free ? vStatic : Math.min(vStatic, P.cap);
   if (free) gov = sources.filter(s => s.key !== 'atp').reduce((a, b) => b.v < a.v ? b : a, sources[0]);
   // komende wijzigingen (dalingen, rood sein, halte, bewakingscurve)
-  const ahead = targetsAhead(ctx, t, range).concat(free ? [] : P.targets);
+  const base = targetsAhead(ctx, t, range);
+  if (!free && P.sys === 'PZB' && prot?.pzb) P.targets = P.targets.concat(pzbSignalTargets(prot.pzb, base));
+  const ahead = base.concat(free ? [] : P.targets);
   let next = null; for (const g of ahead) if (g.v < v - 0.5 && g.dist > 0 && (!next || g.dist < next.dist)) next = g;
   // remmoment: voor elk doel de werkelijke remweg (fysica: remopbouw, adhesie, helling) → het doel dat het eerst remmen vraagt
   let brake = null; const grade = t.gradeNow || 0;
