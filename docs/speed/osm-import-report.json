@@ -1,0 +1,272 @@
+{
+ "aarhus-aalborg": {
+  "ways": 332,
+  "zones": 35,
+  "coveragePct": 98.8
+ },
+ "albula": {
+  "ways": 58,
+  "zones": 6,
+  "coveragePct": 6.5
+ },
+ "amsterdam-arnhem": {
+  "ways": 1153,
+  "zones": 26,
+  "coveragePct": 99.8
+ },
+ "amsterdam-leiden": {
+  "ways": 906,
+  "zones": 15,
+  "coveragePct": 89.5
+ },
+ "antwerpen-gent": {
+  "ways": 622,
+  "zones": 25,
+  "coveragePct": 96.9
+ },
+ "antwerpen-rotterdam": {
+  "ways": 919,
+  "zones": 31,
+  "coveragePct": 96.2
+ },
+ "arlberg": {
+  "ways": 1242,
+  "zones": 48,
+  "coveragePct": 98.8
+ },
+ "augsburg-nuernberg": {
+  "ways": 1159,
+  "zones": 66,
+  "coveragePct": 98.2
+ },
+ "basel-bern": {
+  "ways": 1115,
+  "zones": 50,
+  "coveragePct": 95.9
+ },
+ "basel-verbindungsbahn": {
+  "ways": 241,
+  "zones": 11,
+  "coveragePct": 100
+ },
+ "basel-zuerich": {
+  "ways": 1030,
+  "zones": 60,
+  "coveragePct": 87.7
+ },
+ "berlin-hannover": {
+  "ways": 1125,
+  "zones": 41,
+  "coveragePct": 97.2
+ },
+ "berlin-leipzig": {
+  "ways": 892,
+  "zones": 45,
+  "coveragePct": 95.7
+ },
+ "berlin-rostock": {
+  "ways": 787,
+  "zones": 52,
+  "coveragePct": 97.7
+ },
+ "bern-interlaken": {
+  "ways": 562,
+  "zones": 26,
+  "coveragePct": 93.6
+ },
+ "bern-lausanne": {
+  "ways": 753,
+  "zones": 56,
+  "coveragePct": 98
+ },
+ "bernina": {
+  "ways": 0,
+  "zones": 0,
+  "coveragePct": 0
+ },
+ "bologna-firenze": {
+  "ways": 304,
+  "zones": 26,
+  "coveragePct": 76.7
+ },
+ "bologna-rimini": {
+  "ways": 301,
+  "zones": 27,
+  "coveragePct": 63.4
+ },
+ "breda-eindhoven": {
+  "ways": 663,
+  "zones": 16,
+  "coveragePct": 96.2
+ },
+ "bremen-osnabrueck": {
+  "ways": 494,
+  "zones": 24,
+  "coveragePct": 94.2
+ },
+ "brno-wien": {
+  "ways": 1404,
+  "zones": 37,
+  "coveragePct": 83.8
+ },
+ "brugge-blankenberge": {
+  "ways": 167,
+  "zones": 4,
+  "coveragePct": 96.8
+ },
+ "brugge-knokke": {
+  "ways": 183,
+  "zones": 5,
+  "coveragePct": 86.8
+ },
+ "brugge-zeebrugge": {
+  "ways": 125,
+  "zones": 6,
+  "coveragePct": 73
+ },
+ "brussel-antwerpen": {
+  "ways": 1057,
+  "zones": 33,
+  "coveragePct": 94.5
+ },
+ "brussel-charleroi": {
+  "ways": 534,
+  "zones": 20,
+  "coveragePct": 96.4
+ },
+ "brussel-koeln": {
+  "ways": 2207,
+  "zones": 74,
+  "coveragePct": 96.7
+ },
+ "brussel-lille": {
+  "ways": 580,
+  "zones": 13,
+  "coveragePct": 95.5
+ },
+ "brussel-namen-luxembourg": {
+  "ways": 734,
+  "zones": 52,
+  "coveragePct": 96.9
+ },
+ "budapest-debrecen": {
+  "ways": 600,
+  "zones": 29,
+  "coveragePct": 66.7
+ },
+ "budapest-miskolc": {
+  "ways": 621,
+  "zones": 25,
+  "coveragePct": 80.2
+ },
+ "budapest-pecs": {
+  "ways": 608,
+  "zones": 29,
+  "coveragePct": 86
+ },
+ "budapest-siofok": {
+  "ways": 469,
+  "zones": 25,
+  "coveragePct": 84.8
+ },
+ "budapest-szeged": {
+  "ways": 418,
+  "zones": 32,
+  "coveragePct": 77.6
+ },
+ "carlisle-glasgow": {
+  "ways": 757,
+  "zones": 55,
+  "coveragePct": 99.4
+ },
+ "ceska-trebova-brno": {
+  "ways": 856,
+  "zones": 54,
+  "coveragePct": 98.5
+ },
+ "ceska-trebova-ostrava": {
+  "ways": 1300,
+  "zones": 62,
+  "coveragePct": 95.8
+ },
+ "crewe-preston": {
+  "ways": 589,
+  "zones": 30,
+  "coveragePct": 89.3
+ },
+ "dortmund-hannover": {
+  "ways": 1719,
+  "zones": 41,
+  "coveragePct": 96
+ },
+ "dresden-decin": {
+  "ways": 904,
+  "zones": 20,
+  "coveragePct": 98.3
+ },
+ "erfurt-leipzig": {
+  "ways": 575,
+  "zones": 12,
+  "coveragePct": 98.7
+ },
+ "erkner-frankfurt-oder": {
+  "ways": 69,
+  "zones": 4,
+  "coveragePct": 93.2
+ },
+ "firenze-roma": {
+  "ways": 964,
+  "zones": 41,
+  "coveragePct": 85.1
+ },
+ "frankfurt-fulda": {
+  "ways": 734,
+  "zones": 66,
+  "coveragePct": 90.6
+ },
+ "frankfurt-mannheim": {
+  "ways": 671,
+  "zones": 45,
+  "coveragePct": 89.2
+ },
+ "frankfurt-nuernberg": {
+  "ways": 1723,
+  "zones": 121,
+  "coveragePct": 94.8
+ },
+ "fredericia-aarhus": {
+  "ways": 473,
+  "zones": 49,
+  "coveragePct": 98
+ },
+ "fredericia-odense": {
+  "ways": 339,
+  "zones": 40,
+  "coveragePct": 100
+ },
+ "fulda-hannover": {
+  "ways": 1151,
+  "zones": 70,
+  "coveragePct": 96.2
+ },
+ "garmisch-innsbruck": {
+  "ways": 350,
+  "zones": 24,
+  "coveragePct": 91.1
+ },
+ "gent-dendermonde-mechelen": {
+  "ways": 436,
+  "zones": 17,
+  "coveragePct": 99.4
+ },
+ "gent-kortrijk-lille": {
+  "ways": 604,
+  "zones": 20,
+  "coveragePct": 95
+ },
+ "goteborg-malmo": {
+  "ways": 958,
+  "zones": 43,
+  "coveragePct": 98.8
+ }
+}
