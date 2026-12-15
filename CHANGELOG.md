@@ -4,7 +4,7 @@
 - Voortgang per fase: `docs/PROGRESS-96.md`.
 - Wat niet gedaan is: `LIMITATIONS.md` (sectie 9.6).
 - Tests: `TESTS.md` (sectie 9.6). Beelden en JSON: `docs/tests-9.6/`.
-- **Serverupdate:** niet nodig. 9.6 wijzigt alleen de game; `platform-server/` en `deploy/` zijn ongewijzigd.
+- **Serverupdate:** `docs/UPDATE-96.md`. Alleen de game is gewijzigd; `platform-server/` en `deploy/` niet.
 
 **Uitgevoerd en getest**
 - **M7-vlaggenschip:**
