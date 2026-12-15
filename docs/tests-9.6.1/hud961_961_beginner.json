@@ -1,0 +1,171 @@
+{
+ "label": "961",
+ "route": "munchen-garmisch",
+ "train": "desirohc",
+ "diff": "beginner",
+ "shots": [
+  "961_beginner_1_cruise_desktop.png",
+  "961_beginner_1_cruise_tablet.png",
+  "961_beginner_1_cruise_phone.png",
+  "961_beginner_2_1000hz_desktop.png",
+  "961_beginner_2_1000hz_tablet.png",
+  "961_beginner_2_1000hz_phone.png",
+  "961_beginner_3_trip_diag_desktop.png",
+  "961_beginner_3_trip_diag_tablet.png",
+  "961_beginner_3_trip_diag_phone.png",
+  "961_beginner_4_standstill_desktop.png",
+  "961_beginner_4_standstill_tablet.png",
+  "961_beginner_4_standstill_phone.png",
+  "961_beginner_5_after_frei_desktop.png",
+  "961_beginner_5_after_frei_tablet.png",
+  "961_beginner_5_after_frei_phone.png"
+ ],
+ "steps": {
+  "cruise": {
+   "v": 85,
+   "hudLimit": 100,
+   "pzbLimit": null,
+   "emergency": false,
+   "restrictive": false,
+   "lamps": {
+    "l85": true,
+    "l70": false,
+    "l55": false,
+    "h1000": false,
+    "h500": false,
+    "befehl": false,
+    "emergency": false,
+    "zugart": "O",
+    "pattern": "base"
+   },
+   "dom": {
+    "lim": "100",
+    "limsrc": "Baanvak",
+    "auth": "Toegestaan\n100 km/h\n100\nBaanvak\nroutegegevens\n160\nTrein\nmaximumsnelheid van de trein",
+    "target": "Volgende 65 km/h · 1,6 km PZB 500 Hz-magneet\nRemmen over 1,4 km (remweg 138 m)",
+    "adv": null,
+    "hint": null,
+    "diag": null,
+    "warn": null,
+    "log": null
+   }
+  },
+  "monitoring": {
+   "v": 90,
+   "hudLimit": 100,
+   "pzbLimit": 158,
+   "emergency": false,
+   "restrictive": false,
+   "lamps": {
+    "l85": true,
+    "l70": false,
+    "l55": false,
+    "h1000": true,
+    "h500": false,
+    "befehl": false,
+    "emergency": false,
+    "zugart": "O",
+    "pattern": "1000"
+   },
+   "dom": {
+    "lim": "100",
+    "limsrc": "Baanvak",
+    "auth": "Toegestaan\n100 km/h\n100\nBaanvak\nroutegegevens\n158\nPZB\n1000 Hz-remcurve → 85 km/h over 22 s (Zugart O)\n160\nTrein\nmaximumsnelheid van de trein",
+    "target": "Volgende 85 km/h · 514 m PZB-curve\nRemmen over 420 m (remweg 54 m)",
+    "adv": null,
+    "hint": "💡 PZB 1000 Hz: voorsein \"stop verwachten\". Rem binnen 22 s tot 85 km/h. Vrijgeven (Frei) mag pas na 700 m.",
+    "diag": null,
+    "warn": null,
+    "log": null
+   }
+  },
+  "trip": {
+   "v": 106,
+   "hudLimit": 103,
+   "pzbLimit": 103,
+   "emergency": true,
+   "restrictive": false,
+   "lamps": {
+    "l85": true,
+    "l70": false,
+    "l55": false,
+    "h1000": true,
+    "h500": false,
+    "befehl": false,
+    "emergency": true,
+    "zugart": "O",
+    "pattern": "trip"
+   },
+   "dom": {
+    "lim": "103",
+    "limsrc": "PZB",
+    "auth": "Toegestaan\n103 km/h\n103\nPZB\n1000 Hz-remcurve → 85 km/h over 6 s (Zugart O)\n140\nBaanvak\nroutegegevens\n160\nTrein\nmaximumsnelheid van de trein",
+    "target": "Volgende 85 km/h · 138 m PZB-curve\nRemmoment bereikt (remweg 144 m)",
+    "adv": null,
+    "hint": "💡 PZB heeft een dwangremming gegeven. Stop de trein en druk dan op Frei (R).",
+    "diag": "⛔ Noodremming – diagnose\n✕\nPZB: snelheid 107 km/h boven de bewaakte 106 km/h\nGeschwindigkeitsüberschreitung (107 > 106 km/h)\nSysteem\nPZB · Zugart O\nBewakingszone\n1000 Hz-bewaking\nSnelheid bij ingreep\n107 km/h\nToegestaan op dat moment\n106 km/h\nRemdruk\nHL 0.0 · C 1.9 bar\nTractie\ngeblokkeerd\nOm verder te rijden:\nWacht tot de trein stilstaat.\nVrijgeven kan pas bij stilstand.\nWacht tot de hoofdleiding weer 5 bar heeft (nu 0.0 bar).",
+    "warn": null,
+    "log": null
+   }
+  },
+  "standstill": {
+   "v": 0,
+   "hudLimit": 85,
+   "pzbLimit": 85,
+   "emergency": true,
+   "restrictive": false,
+   "lamps": {
+    "l85": true,
+    "l70": false,
+    "l55": false,
+    "h1000": false,
+    "h500": false,
+    "befehl": false,
+    "emergency": true,
+    "zugart": "O",
+    "pattern": "trip"
+   },
+   "dom": {
+    "lim": "85",
+    "limsrc": "PZB",
+    "auth": "Toegestaan\n85 km/h\n85\nPZB\n1000 Hz-remcurve → 85 km/h over 0 s (Zugart O)\n140\nBaanvak\nroutegegevens\n160\nTrein\nmaximumsnelheid van de trein",
+    "target": "Volgende 65 km/h · 651 m PZB 500 Hz-magneet",
+    "adv": null,
+    "hint": "💡 PZB heeft een dwangremming gegeven. Stop de trein en druk dan op Frei (R).",
+    "diag": "⛔ Noodremming – diagnose\n✕\nPZB: snelheid 107 km/h boven de bewaakte 106 km/h\nGeschwindigkeitsüberschreitung (107 > 106 km/h)\nSysteem\nPZB · Zugart O\nBewakingszone\n1000 Hz-bewaking\nSnelheid bij ingreep\n107 km/h\nToegestaan op dat moment\n106 km/h\nRemdruk\nHL 0.0 · C 3.8 bar\nTractie\ngeblokkeerd\nOm verder te rijden:\nDruk op Frei / vrijgeven (R).\nWacht tot de hoofdleiding weer 5 bar heeft (nu 0.0 bar).",
+    "warn": null,
+    "log": null
+   }
+  },
+  "afterFrei": {
+   "v": 0,
+   "hudLimit": 85,
+   "pzbLimit": 85,
+   "emergency": false,
+   "restrictive": false,
+   "lamps": {
+    "l85": false,
+    "l70": false,
+    "l55": false,
+    "h1000": false,
+    "h500": false,
+    "befehl": false,
+    "emergency": false,
+    "zugart": "O",
+    "pattern": "1000"
+   },
+   "dom": {
+    "lim": "85",
+    "limsrc": "PZB",
+    "auth": "Toegestaan\n85 km/h\n85\nPZB\n1000 Hz-remcurve → 85 km/h over 0 s (Zugart O)\n140\nBaanvak\nroutegegevens\n160\nTrein\nmaximumsnelheid van de trein",
+    "target": "Volgende 65 km/h · 651 m PZB 500 Hz-magneet",
+    "adv": null,
+    "hint": "💡 Het hoofdsein toont rijden: je mag de 1000 Hz-bewaking nu met Frei (R) beëindigen.",
+    "diag": "⛔ Noodremming – diagnose\n✕\nPZB: snelheid 107 km/h boven de bewaakte 106 km/h\nGeschwindigkeitsüberschreitung (107 > 106 km/h)\nSysteem\nPZB · Zugart O\nBewakingszone\n1000 Hz-bewaking\nSnelheid bij ingreep\n107 km/h\nToegestaan op dat moment\n106 km/h\nRemdruk\nHL 1.1 · C 2.8 bar\nTractie\nvrij\nOpgelost – je mag verder rijden.\nWacht tot de hoofdleiding weer 5 bar heeft (nu 1.1 bar).",
+    "warn": null,
+    "log": null
+   }
+  }
+ },
+ "errors": []
+}

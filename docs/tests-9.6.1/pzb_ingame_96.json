@@ -1,0 +1,295 @@
+{
+ "gameMin": 25,
+ "km": 23.6,
+ "trips": [
+  {
+   "t": 29203,
+   "s": 3062,
+   "reason": "Geschwindigkeitsüberschreitung (26 > 25 km/h)",
+   "hudLimit": 140,
+   "v": 26,
+   "pzbLimit": 25,
+   "restrictive": true,
+   "m1000": true,
+   "m500": true,
+   "lamps": {
+    "l85": true,
+    "l70": false,
+    "l55": false,
+    "h1000": true,
+    "h500": true,
+    "befehl": false,
+    "emergency": true
+   }
+  },
+  {
+   "t": 29443,
+   "s": 7534,
+   "reason": "Geschwindigkeitsüberschreitung (26 > 25 km/h)",
+   "hudLimit": 140,
+   "v": 26,
+   "pzbLimit": 25,
+   "restrictive": true,
+   "m1000": true,
+   "m500": true,
+   "lamps": {
+    "l85": true,
+    "l70": false,
+    "l55": false,
+    "h1000": true,
+    "h500": true,
+    "befehl": false,
+    "emergency": true
+   }
+  },
+  {
+   "t": 29683,
+   "s": 11432,
+   "reason": "Geschwindigkeitsüberschreitung (26 > 25 km/h)",
+   "hudLimit": 140,
+   "v": 26,
+   "pzbLimit": 25,
+   "restrictive": true,
+   "m1000": true,
+   "m500": true,
+   "lamps": {
+    "l85": true,
+    "l70": false,
+    "l55": false,
+    "h1000": true,
+    "h500": true,
+    "befehl": false,
+    "emergency": true
+   }
+  },
+  {
+   "t": 29893,
+   "s": 14304,
+   "reason": "Geschwindigkeitsüberschreitung (26 > 25 km/h)",
+   "hudLimit": 140,
+   "v": 26,
+   "pzbLimit": 25,
+   "restrictive": true,
+   "m1000": true,
+   "m500": true,
+   "lamps": {
+    "l85": true,
+    "l70": false,
+    "l55": false,
+    "h1000": true,
+    "h500": true,
+    "befehl": false,
+    "emergency": true
+   }
+  },
+  {
+   "t": 30163,
+   "s": 19072,
+   "reason": "Geschwindigkeitsüberschreitung (26 > 25 km/h)",
+   "hudLimit": 140,
+   "v": 26,
+   "pzbLimit": 25,
+   "restrictive": true,
+   "m1000": true,
+   "m500": true,
+   "lamps": {
+    "l85": true,
+    "l70": false,
+    "l55": false,
+    "h1000": true,
+    "h500": true,
+    "befehl": false,
+    "emergency": true
+   }
+  }
+ ],
+ "hudAbovePzb": [
+  {
+   "t": 29060,
+   "s": 2730,
+   "hud": 140,
+   "pzb": 138,
+   "v": 61,
+   "restr": false
+  },
+  {
+   "t": 29061,
+   "s": 2747,
+   "hud": 140,
+   "pzb": 134,
+   "v": 60,
+   "restr": false
+  },
+  {
+   "t": 29062,
+   "s": 2763,
+   "hud": 140,
+   "pzb": 131,
+   "v": 59,
+   "restr": false
+  },
+  {
+   "t": 29063,
+   "s": 2780,
+   "hud": 140,
+   "pzb": 127,
+   "v": 57,
+   "restr": false
+  },
+  {
+   "t": 29064,
+   "s": 2795,
+   "hud": 140,
+   "pzb": 124,
+   "v": 56,
+   "restr": false
+  },
+  {
+   "t": 29065,
+   "s": 2810,
+   "hud": 140,
+   "pzb": 120,
+   "v": 54,
+   "restr": false
+  },
+  {
+   "t": 29066,
+   "s": 2825,
+   "hud": 140,
+   "pzb": 65,
+   "v": 52,
+   "restr": false
+  },
+  {
+   "t": 29067,
+   "s": 2839,
+   "hud": 140,
+   "pzb": 63,
+   "v": 50,
+   "restr": false
+  },
+  {
+   "t": 29068,
+   "s": 2853,
+   "hud": 140,
+   "pzb": 61,
+   "v": 48,
+   "restr": false
+  },
+  {
+   "t": 29069,
+   "s": 2866,
+   "hud": 140,
+   "pzb": 59,
+   "v": 46,
+   "restr": false
+  },
+  {
+   "t": 29070,
+   "s": 2879,
+   "hud": 140,
+   "pzb": 58,
+   "v": 45,
+   "restr": false
+  },
+  {
+   "t": 29071,
+   "s": 2891,
+   "hud": 140,
+   "pzb": 56,
+   "v": 43,
+   "restr": false
+  },
+  {
+   "t": 29072,
+   "s": 2903,
+   "hud": 140,
+   "pzb": 54,
+   "v": 41,
+   "restr": false
+  },
+  {
+   "t": 29073,
+   "s": 2914,
+   "hud": 140,
+   "pzb": 53,
+   "v": 39,
+   "restr": false
+  },
+  {
+   "t": 29074,
+   "s": 2924,
+   "hud": 140,
+   "pzb": 52,
+   "v": 37,
+   "restr": false
+  },
+  {
+   "t": 29075,
+   "s": 2934,
+   "hud": 140,
+   "pzb": 50,
+   "v": 35,
+   "restr": false
+  },
+  {
+   "t": 29076,
+   "s": 2944,
+   "hud": 140,
+   "pzb": 49,
+   "v": 34,
+   "restr": false
+  },
+  {
+   "t": 29077,
+   "s": 2953,
+   "hud": 140,
+   "pzb": 48,
+   "v": 32,
+   "restr": false
+  },
+  {
+   "t": 29078,
+   "s": 2962,
+   "hud": 140,
+   "pzb": 47,
+   "v": 30,
+   "restr": false
+  },
+  {
+   "t": 29079,
+   "s": 2970,
+   "hud": 140,
+   "pzb": 46,
+   "v": 28,
+   "restr": false
+  }
+ ],
+ "maxDiff": 115,
+ "events": [
+  {
+   "kind": "sifa",
+   "txt": "SIFA"
+  },
+  {
+   "kind": "sifa",
+   "txt": "SIFA"
+  },
+  {
+   "kind": "sifa",
+   "txt": "SIFA"
+  },
+  {
+   "kind": "sifa",
+   "txt": "SIFA"
+  },
+  {
+   "kind": "sifa",
+   "txt": "SIFA"
+  }
+ ],
+ "stops": 0,
+ "errors": [],
+ "route": "munchen-garmisch",
+ "train": "desirohc"
+}

@@ -2,10 +2,10 @@
 // Scenario op een Duitse route (PZB): autopiloot naar open baan (≥ 80 km/h), dan handmatig → 1000 Hz-beïnvloeding (echte PZB-magneet-API van de cabine) →
 // HUD toont de bewakingscurve als toegestane snelheid; daarna bewust niet remmen → echte PZB-dwangremming → diagnosepaneel
 // → stilstand → Frei → hersteld. Opnamen op desktop, tablet en telefoon. Moeilijkheid via argv (beginner toont uitleg).
-// Gebruik: NODE_PATH=... node tests/e2e/hud961.cjs <uitmap> [route] [trein] [moeilijkheid] [label]
+// Gebruik: NODE_PATH=... node tests/e2e/hud961.cjs <uitmap> [route] [trein] [moeilijkheid] [label] [vertrekstation]
 const { chromium } = require('playwright'); const { serve, BASE, shot } = require('./serve.cjs'); const fs = require('fs'); const path = require('path');
 (async () => {
-  const OUT = process.argv[2] || '.', ROUTE = process.argv[3] || 'munchen-garmisch', TRAIN = process.argv[4] || 'desirohc', DIFF = process.argv[5] || 'realistic', LABEL = process.argv[6] || '961';
+  const OUT = process.argv[2] || '.', ROUTE = process.argv[3] || 'munchen-garmisch', TRAIN = process.argv[4] || 'desirohc', DIFF = process.argv[5] || 'realistic', LABEL = process.argv[6] || '961', FROM = process.argv[7] || (ROUTE === 'munchen-garmisch' ? 'munchen-hbf' : null);
   fs.mkdirSync(OUT, { recursive: true });
   const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
   const ctx = await b.newContext({ viewport: { width: 1366, height: 768 }, serviceWorkers: 'block' }); await serve(ctx, BASE);
@@ -18,12 +18,12 @@ const { chromium } = require('playwright'); const { serve, BASE, shot } = requir
       dom: { lim: q('#dhud .dh-lim')?.textContent, limsrc: q('#dhud .dh-limsrc')?.textContent || null, auth: q('#dhud .dh-auth')?.innerText || null, target: q('#dhud .dh-target')?.innerText || null, adv: q('#dhud .dh-adv:not([hidden])')?.innerText || null, hint: q('#dhud .dh-hint:not([hidden])')?.innerText || null, diag: q('#dhud .dh-diag:not([hidden])')?.innerText || null, warn: q('#dhud .dh-warn:not([hidden])')?.innerText || null, log: q('#dhud .dh-log')?.innerText || null } }; });
   try {
     await p.goto(BASE + 'index.html'); await p.waitForFunction(() => window.__app?.data, null, { timeout: 90000 });
-    await p.evaluate(c => window.__app.start(c), { mode: 'driver', route: ROUTE, trainId: TRAIN, dir: 1, time: 9 * 3600, season: 'summer', weather: 'clear', dynamicWeather: false, difficulty: DIFF, traffic: false, events: false });
+    await p.evaluate(c => window.__app.start(c), { mode: 'driver', route: ROUTE, trainId: TRAIN, from: FROM, dir: 1, time: 9 * 3600, season: 'summer', weather: 'clear', dynamicWeather: false, difficulty: DIFF, traffic: false, events: false });
     await p.waitForFunction(() => window.__game?.running && window.__game.hud?.trip, null, { timeout: 900000, polling: 1000 });
-    // open baan: de autopiloot rijdt de trein volgens de regels weg uit het station tot ≥ 80 km/h op een vak met ≥ 100 km/h en geen beperkend sein binnen 1,5 km
-    await p.evaluate(() => { const g = window.__game; g.playerTrain.autopilot = true; g.playerTrain.autoDoors = true; g.timeScale = 8; g.__bot = setInterval(() => { const P = g.protection.pzb; if (P.waitAck) g.driverAction('pzbWachsam'); }, 100); });
-    await p.waitForFunction(() => { const g = window.__game, sim = g.playerTrain, A = g.auth, H = g.hud; return A && Math.abs(sim.phys.v) * 3.6 > 80 && A.v >= 100 && !g.protection.pzb.m1000 && !g.protection.pzb.m500 && (!H.sig || H.sig.aspect !== 'Hp0' || H.sig.dist > 1500) && (!A.next || A.next.dist > 1500); }, null, { timeout: 1500000, polling: 500 });
-    await p.evaluate(() => { const g = window.__game, sim = g.playerTrain, D = g.D; g.timeScale = 1; sim.autopilot = false; D.reverser = 1; D.brake = 0; D.master = 0.35; D.traction = 0.35; const v0 = Math.abs(sim.phys.v);
+    // open baan: de autopiloot rijdt de trein volgens de regels weg uit het station tot ≥ 80 km/h op een vak met ≥ 100 km/h, buiten PZB-bewaking en geen rood sein binnen 1,5 km
+    await p.evaluate(() => { const g = window.__game; g.playerTrain.autopilot = true; g.playerTrain.autoDoors = true; g.timeScale = 8; g.__bot = setInterval(() => { const P = g.protection.pzb; if (P.waitAck) g.driverAction('pzbWachsam'); g.protection.sifa.activity(); }, 100); });
+    await p.waitForFunction(() => { const g = window.__game, sim = g.playerTrain, A = g.auth, H = g.hud; const lim = A ? A.v : H?.limit || 0; return H && Math.abs(sim.phys.v) * 3.6 > 80 && lim >= 100 && !g.protection.pzb.m1000 && !g.protection.pzb.m500 && (!H.sig || H.sig.aspect !== 'Hp0' || H.sig.dist > 1500); }, null, { timeout: 1500000, polling: 500 });
+    await p.evaluate(() => { const g = window.__game, sim = g.playerTrain, D = g.D; g.timeScale = 1; sim.autopilot = false; D.reverser = 1; D.panto = true; D.mainSwitch = true; D.brake = 0; D.master = 0.35; D.traction = 0.35; const v0 = Math.abs(sim.phys.v);
       g.__hold = setInterval(() => { if (!g.__noHold && Math.abs(sim.phys.v) < v0 - 1) sim.phys.v = v0 * sim.dir; }, 100); });
     await p.waitForTimeout(3000); res.steps.cruise = await state(); await snap('1_cruise');
     // 1000 Hz-beïnvloeding: zelfde aanroep als een actieve magneet in de cabine

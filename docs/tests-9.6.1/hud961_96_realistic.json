@@ -1,0 +1,161 @@
+{
+ "label": "96",
+ "route": "munchen-garmisch",
+ "train": "desirohc",
+ "diff": "realistic",
+ "shots": [
+  "96_realistic_1_cruise_desktop.png",
+  "96_realistic_1_cruise_tablet.png",
+  "96_realistic_1_cruise_phone.png",
+  "96_realistic_2_1000hz_desktop.png",
+  "96_realistic_2_1000hz_tablet.png",
+  "96_realistic_2_1000hz_phone.png",
+  "96_realistic_3_trip_diag_desktop.png",
+  "96_realistic_3_trip_diag_tablet.png",
+  "96_realistic_3_trip_diag_phone.png",
+  "96_realistic_4_standstill_desktop.png",
+  "96_realistic_4_standstill_tablet.png",
+  "96_realistic_4_standstill_phone.png",
+  "96_realistic_5_after_frei_desktop.png",
+  "96_realistic_5_after_frei_tablet.png",
+  "96_realistic_5_after_frei_phone.png"
+ ],
+ "steps": {
+  "cruise": {
+   "v": 83,
+   "hudLimit": 100,
+   "pzbLimit": null,
+   "emergency": false,
+   "restrictive": false,
+   "lamps": {
+    "l85": true,
+    "l70": false,
+    "l55": false,
+    "h1000": false,
+    "h500": false,
+    "befehl": false,
+    "emergency": false
+   },
+   "dom": {
+    "lim": "100",
+    "limsrc": null,
+    "auth": null,
+    "target": "Doel 0 km/h · 1,8 km Hirschgarten",
+    "adv": null,
+    "hint": null,
+    "diag": null,
+    "warn": null,
+    "log": null
+   }
+  },
+  "monitoring": {
+   "v": 83,
+   "hudLimit": 100,
+   "pzbLimit": 159,
+   "emergency": false,
+   "restrictive": false,
+   "lamps": {
+    "l85": false,
+    "l70": false,
+    "l55": false,
+    "h1000": true,
+    "h500": false,
+    "befehl": false,
+    "emergency": false
+   },
+   "dom": {
+    "lim": "100",
+    "limsrc": null,
+    "auth": null,
+    "target": "Doel 0 km/h · 1,7 km Hirschgarten",
+    "adv": null,
+    "hint": null,
+    "diag": null,
+    "warn": null,
+    "log": null
+   }
+  },
+  "trip": {
+   "v": 99,
+   "hudLimit": 140,
+   "pzbLimit": 97,
+   "emergency": true,
+   "restrictive": false,
+   "lamps": {
+    "l85": false,
+    "l70": false,
+    "l55": false,
+    "h1000": true,
+    "h500": false,
+    "befehl": false,
+    "emergency": true
+   },
+   "dom": {
+    "lim": "140",
+    "limsrc": null,
+    "auth": null,
+    "target": "Doel 0 km/h · 1,2 km Hirschgarten",
+    "adv": null,
+    "hint": null,
+    "diag": null,
+    "warn": null,
+    "log": null
+   }
+  },
+  "standstill": {
+   "v": 0,
+   "hudLimit": 140,
+   "pzbLimit": 85,
+   "emergency": true,
+   "restrictive": false,
+   "lamps": {
+    "l85": false,
+    "l70": false,
+    "l55": false,
+    "h1000": true,
+    "h500": false,
+    "befehl": false,
+    "emergency": true
+   },
+   "dom": {
+    "lim": "140",
+    "limsrc": null,
+    "auth": null,
+    "target": "Doel 0 km/h · 885 m Hirschgarten",
+    "adv": null,
+    "hint": null,
+    "diag": null,
+    "warn": null,
+    "log": null
+   }
+  },
+  "afterFrei": {
+   "v": 0,
+   "hudLimit": 140,
+   "pzbLimit": 85,
+   "emergency": false,
+   "restrictive": false,
+   "lamps": {
+    "l85": true,
+    "l70": false,
+    "l55": false,
+    "h1000": true,
+    "h500": false,
+    "befehl": false,
+    "emergency": false
+   },
+   "dom": {
+    "lim": "140",
+    "limsrc": null,
+    "auth": null,
+    "target": "Doel 0 km/h · 885 m Hirschgarten",
+    "adv": null,
+    "hint": null,
+    "diag": null,
+    "warn": null,
+    "log": null
+   }
+  }
+ },
+ "errors": []
+}

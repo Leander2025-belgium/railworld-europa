@@ -174,3 +174,9 @@ test('Signalhaltfall: in-/uitrijsein valt op stop zodra de trein met de rijweg h
   assert.equal(ilk.setExit(st, d, A), null); ilk.updateAspects(); assert.equal(tr.exitSignal.aspect !== 'Hp0', true, 'uitrijsein rijden');
   A.sFront = tr.exitSignal.s - 60; ilk.updateOccupancy([A]); ilk.updateAspects(); assert.equal(tr.exitSignal.aspect, 'Hp0', 'uitrijsein valt op stop achter de trein');
 });
+
+test('autopiloot bedient SIFA (geen dodemans-noodremming onder autopiloot); handmatig blijft SIFA actief', () => {
+  const drv = fs.readFileSync(new URL('../src/gameplay/driver.js', import.meta.url), 'utf8');
+  assert.match(drv, /if \(sim\.autopilot && sifa\.state !== 'brake'\) sifa\.activity\(\);[^\n]*\n\s*sifa\.step\(h, ph\.v\)/);
+  assert.match(drv, /sifa\.enabled = diff !== 'beginner'/);
+});
