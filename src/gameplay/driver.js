@@ -186,7 +186,7 @@ export function installDriver(game) {
     if (sim.doorTarget === 0) return; if (game.time < boardingDone) return say('msg.boarding', null, 'bad');
     if (sim.doorFaultUntil) { if (sim.doorFaultUntil === Infinity) { sim.doorFaultUntil = game.time + (sim.doorFaultT || 60); report.ev('doorFault', t('msg.doorFault', { s: Math.ceil(sim.doorFaultT || 60) })); }
       if (game.time < sim.doorFaultUntil) return say('msg.doorFault', { s: Math.ceil(sim.doorFaultUntil - game.time) }, 'bad'); sim.doorFaultUntil = 0; say('msg.doorFixed'); }
-    sim.doorTarget = 0; audio.doorBeep(4);
+    sim.doorTarget = 0; /* 9.6.2: zoemer komt van de sluitwaarschuwing (doorsWarn) */
   }
   game.on && 0;
   const offTraffic = (type, d) => {

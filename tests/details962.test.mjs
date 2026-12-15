@@ -73,3 +73,24 @@ test('omroepteksten: let op de opening en binnenrijdende trein in NL/FR/DE/EN', 
   assert.match(nl, /perron/); assert.match(fr, /quai/); assert.match(de, /Gleis 3.*ICE 5.*Köln/); assert.match(en, /gap/);
   const bxl = stationText('stDelay', { cc: 'BE', name: 'Brussel-Zuid - Bruxelles-Midi' }, { train: 'IC 1', dest: 'Gent', time: '10:00', min: 7 }); assert.equal(bxl.length, 2); // tweetalig Brussel
 });
+
+// ---- Door System 6.0 ----
+import { doorProfile, doorStagger, doorAtPlatform, DOOR_TYPES } from '../src/trains/doors.js';
+test('deuren: type en tijden per treintype', () => {
+  assert.equal(doorProfile({ cat: 'freight' }).type, 'none'); assert.equal(doorProfile({ cat: 'historic' }).type, 'swing');
+  assert.ok(doorProfile({ cat: 'hst' }).close > doorProfile({ cat: 'sbahn' }).close); assert.ok(doorProfile({ cat: 'regional', built: 2018, id: 'nmbs_m7' }).warn > 0);
+  assert.equal(doorProfile({ cat: 'ic', built: 1995, id: 'nmbs_i11' }).type, 'slide');
+  for (const k of Object.keys(DOOR_TYPES)) assert.ok(DOOR_TYPES[k].open > 0 && DOOR_TYPES[k].close > 0);
+});
+test('deuren: niet allemaal tegelijk, selectieve vrijgave langs het perron', () => {
+  const st = new Set(); for (let c = 0; c < 4; c++) for (let d = 0; d < 4; d++) { const v = doorStagger(c, d); assert.ok(v >= 0 && v < 0.6); st.add(v.toFixed(3)); } assert.ok(st.size > 10);
+  assert.ok(doorAtPlatform(150, [100, 300])); assert.ok(!doorAtPlatform(320, [100, 300])); assert.ok(doorAtPlatform(320, null));
+});
+test('deuren: sluitwaarschuwing vóór het sluiten, tractie vergrendeld tot dicht (simulatie)', async () => {
+  const { buildWorld, buildTraffic } = await import('./simHarness.mjs');
+  const W = buildWorld('oostende-brussel'); const { tr: TR } = buildTraffic(W, 8 * 3600);
+  const sim = TR.trains.find(t => !t.run.freight && t.spec.cat !== 'historic'); assert.ok(sim, 'reizigerstrein');
+  sim.doors = 1; sim.doorTarget = 0; const ev = []; const em = TR.emit.bind(TR); TR.emit = (k, d) => { if (d === sim) ev.push([k, +TR.time.toFixed(1), +sim.doors.toFixed(2)]); return em(k, d); };
+  for (let i = 0; i < 200 && sim.doors > 0; i++) TR.stepTrain(sim, 0.1), TR.time += 0.1;
+  const w = ev.find(e => e[0] === 'doorsWarn'), c = ev.find(e => e[0] === 'doorsClosed'); assert.ok(w, 'waarschuwing'); assert.ok(c && c[1] - w[1] >= sim.doorProf.warn + sim.doorProf.close - 0.3, JSON.stringify(ev));
+});

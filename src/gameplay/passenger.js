@@ -117,7 +117,7 @@ export function installPassenger(game) {
     const cs = game.conductorState;
     game.conductorAction = (a) => {
       if (a === 'close') { if (sim.state !== 'dwell' || sim.doors < 1) return say('cond.notNow', null, 'bad'); if (game.time < sim.dwellUntil - 15) return say('cond.tooEarly', { t: fmtTime(sim.dwellUntil) }, 'bad'); if (cs.obstruction) return say('cond.obstructed', { car: cs.obstruction.ci + 1 }, 'bad'); sim.doorTarget = 0; audio.doorBeep(4); say('cond.closing'); }
-      if (a === 'depart') { if (sim.state !== 'dwell' || sim.doors > 0) return say('cond.doorsOpen', null, 'bad'); const ex = sim.nextStop; sim.departOrder = true; const late = game.time - (ex?.dep ?? game.time); game.score.conductor += late < 30 ? 30 : late < 120 ? 10 : 0; audio.tone([2200], 0.5, 'sine', 0.1, 6000); say('cond.departed', null, 'good'); }
+      if (a === 'depart') { if (sim.state !== 'dwell' || sim.doors > 0) return say('cond.doorsOpen', null, 'bad'); audio.whistle?.(); /* 9.6.2: vertrekfluit */ const ex = sim.nextStop; sim.departOrder = true; const late = game.time - (ex?.dep ?? game.time); game.score.conductor += late < 30 ? 30 : late < 120 ? 10 : 0; audio.tone([2200], 0.5, 'sine', 0.1, 6000); say('cond.departed', null, 'good'); }
       if (a === 'report' && cs.incident) { cs.incident.reported = true; game.score.conductor += 50; say('cond.reported', null, 'good'); sim.dwellExtra = 180; }
     };
     bus.on('traffic', ({ type, d }) => {

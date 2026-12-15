@@ -232,6 +232,8 @@ export class Game {
     if (type === 'platformChange') { this.platformChanges.set(d.st.id + '|' + d.train.id, d.to.id); if (this.nearStation(d.st)) { const parts = stationText('platformChange', d.st, { from: d.from.no, to: d.to.no, train: d.train.run.line || d.train.run.id, dest: d.train.run.dest }); audio.announceParts(parts, () => bus.emit('announce', { de: joinText(parts), txt: t('ann.platformChange', { train: d.train.id, track: d.to.no }) }), { channel: 'station', station: d.st.id, prio: PRIO.safety, key: 'pc|' + d.st.id + '|' + d.train.id + '|' + d.to.id }); } }
     if (type === 'doorsOpen') { const v = this.views.get(d.id); const sv = this.stationAt(d); if (v && sv && d.state === 'dwell') { const n = Math.round(Math.min(30, (d.passengers || 20) * 0.25 * Math.random() + 2)); this.crowds.spawnAlighting(sv, v, d, n); } if (d === this.playerTrain || (this.passengerTrain && d === this.passengerTrain)) audio.doorHiss(); }
     if (type === 'doorsClosed' && (d === this.playerTrain || d === this.passengerTrain)) { audio.doorBeep(1); audio.doorClose(); }
+    if (type === 'doorsWarn') { const mine = d === this.playerTrain || d === this.passengerTrain; const near = !mine && this.views.has(d.id) && Math.abs(d.sFront - (this.world?.camS ?? 1e9)) < 120; if (mine || near) audio.doorBeep(Math.max(2, Math.round((d.doorProf?.warn || 2.5) / 0.32))); /* 9.6.2: sluitwaarschuwing */
+      if (near) this.platformWhistle(d); }
     if (type === 'arrive' && d.train === this.passengerTrain) this.onPassengerArrive && this.onPassengerArrive(d);
     if (type === 'spawn' || type === 'despawn') bus.emit('traffic:' + type, d);
     bus.emit('traffic', { type, d });
@@ -240,6 +242,8 @@ export class Game {
   stationAt(sim) { const stop = sim.nextStop; if (!stop) return null; return this.stationViews.get(stop.station) || null; }
   nearStation(st) { return this.stationViews.has(st.id); }
   announceStation(st, de, txt, lang) { audio.announce(de, () => bus.emit('announce', { de, txt }), lang, { channel: 'station', station: st?.id }); }
+  // 9.6.2: vertrekprocedure op het perron: de treinbegeleider fluit (BE/FR/LU/NL); in DE/AT/CH 'Zurückbleiben' via de omroep van de trein
+  platformWhistle(sim) { const st = this.infra.stationById[sim.run?.stops?.[sim.stopIdx]?.station]; const cc = st?.cc || 'DE'; if (/BE|FR|LU|NL|IT/.test(cc)) audio.whistle?.(); }
   // 9.6.2: welke omroepen hoort de speler? stationsluidsprekers alleen in/bij het station (niet vanuit een rijtuig), treinomroep alleen in die trein, cabine alleen in de cabine
   annAudible(it) {
     const P = this.player, inCar = P?.space?.kind === 'car', mySim = inCar ? P.space.view?.sim : (this.mode === 'driver' ? this.playerTrain : this.passengerTrain || null);
