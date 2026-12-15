@@ -1,1 +1,205 @@
-{"version":1,"sounds":[]}
+{
+ "version": 1,
+ "sounds": [
+  {
+   "id": "crossing_be",
+   "role": "crossing_be",
+   "loop": true,
+   "gainDb": 0,
+   "license": "CC0-1.0",
+   "author": "Bert76",
+   "source": "Wikimedia Commons: https://commons.wikimedia.org/wiki/File%3ALevel_crossing_Belgium_2022.ogg – overwegbel België (vóór het sluiten van de slagbomen)",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/f/fd/Level_crossing_Belgium_2022.ogg",
+   "file": "crossing_be.m4a",
+   "sha256": "b4887bebc6c5ee9235840b3eff099f0d1025be01372d51e32e87156210bc4b4c",
+   "sourceSha256": "6293975875ff94a25bc0c3a8771aee4ef81fd9899c298366eabaaa97104bc1f6",
+   "sourceFile": "crossing_be.flac",
+   "changes": [
+    "knippen 3.00 s + 11.0 s",
+    "mono 48 kHz",
+    "luidheid -20 LUFS (EBU R128)",
+    "loop-crossfade 0,4 s"
+   ]
+  },
+  {
+   "id": "crossing_de",
+   "role": "crossing_de",
+   "loop": true,
+   "gainDb": 0,
+   "license": "CC0-1.0",
+   "author": "Renardo la vulpo",
+   "source": "Wikimedia Commons: https://commons.wikimedia.org/wiki/File%3AB%C3%9C_DE%2C_Schrankensignal%2C_5.ogg – Schrankenwarnton DB Netz",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/f/f6/B%C3%9C_DE%2C_Schrankensignal%2C_5.ogg",
+   "file": "crossing_de.m4a",
+   "sha256": "4f05d690d414bc3325652121d150ee22d325708368405fe74022032c7ea9dace",
+   "sourceSha256": "773a81c8d10fb0569e1ba02078486e9f5f5b84334d76da04920650fd7d283adb",
+   "sourceFile": "crossing_de.flac",
+   "changes": [
+    "knippen 0.00 s + 8.5 s",
+    "mono 48 kHz",
+    "luidheid -20 LUFS (EBU R128)",
+    "loop-crossfade 0,4 s"
+   ]
+  },
+  {
+   "id": "diesel_idle",
+   "role": "diesel_idle",
+   "loop": true,
+   "gainDb": 0,
+   "license": "CC0-1.0",
+   "author": "Bert76",
+   "source": "Wikimedia Commons: https://commons.wikimedia.org/wiki/File%3ASound_of_SNCB_NMBS_Class_41_departing.ogg – NMBS reeks 41 dieselmotor (vertrek, 4–15 s), gebruikt als motorlus",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/9/9d/Sound_of_SNCB_NMBS_Class_41_departing.ogg",
+   "file": "diesel_idle.m4a",
+   "sha256": "375081f074765956be8b84713be03f46ffa1e5fbe6a179eef8c35b6d7fae1e0a",
+   "sourceSha256": "7eacca9e6033207a5044cd9f06f0941a401b43226314b65cca2414ce3347520d",
+   "sourceFile": "diesel_idle.flac",
+   "changes": [
+    "knippen 4.00 s + 11.0 s",
+    "mono 48 kHz",
+    "luidheid -20 LUFS (EBU R128)",
+    "loop-crossfade 0,4 s"
+   ]
+  },
+  {
+   "id": "doors_close",
+   "role": "doors_close",
+   "loop": false,
+   "gainDb": 0,
+   "license": "PD",
+   "author": "ezwa",
+   "source": "Wikimedia Commons: https://commons.wikimedia.org/wiki/File%3ATrain_doors_closing.ogg – deuren sluiten",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/7/76/Train_doors_closing.ogg",
+   "file": "doors_close.m4a",
+   "sha256": "65930f91ee5d6c180131fd430731bee1b5d41aa229b0eac3ff368f235f64a076",
+   "sourceSha256": "0b7d5a33e64b4bc62dc16dc1f6a19d24ad6bbb5aa8f38ac0f8347ebae0f1ff41",
+   "sourceFile": "doors_close.flac",
+   "changes": [
+    "knippen 4.20 s + 3.4 s",
+    "mono 48 kHz",
+    "luidheid -16 LUFS (EBU R128)",
+    "fade 15 ms"
+   ]
+  },
+  {
+   "id": "doors_open",
+   "role": "doors_open",
+   "loop": false,
+   "gainDb": 0,
+   "license": "PD",
+   "author": "ezwa",
+   "source": "Wikimedia Commons: https://commons.wikimedia.org/wiki/File%3ATrain_automatic_inner_door_opening_closing_02.ogg – automatische deur openen",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/6/61/Train_automatic_inner_door_opening_closing_02.ogg",
+   "file": "doors_open.m4a",
+   "sha256": "a35d12700951127609feb154e5d5a3c96933804b08943e188162e3be51b6fc30",
+   "sourceSha256": "8a782f6ecfa7da0a6799f966081b771359427eba017079b2d98c859ffa563663",
+   "sourceFile": "doors_open.flac",
+   "changes": [
+    "knippen 0.00 s + 3.2 s",
+    "mono 48 kHz",
+    "luidheid -16 LUFS (EBU R128)",
+    "fade 15 ms"
+   ]
+  },
+  {
+   "id": "rain_roof",
+   "role": "rain_roof",
+   "loop": true,
+   "gainDb": 0,
+   "license": "PD",
+   "author": "ezwa",
+   "source": "Wikimedia Commons: https://commons.wikimedia.org/wiki/File%3ARain_%281%29.ogg – regen",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/0/0e/Rain_%281%29.ogg",
+   "file": "rain_roof.m4a",
+   "sha256": "6baad98a8962c1cae9df0e81175ba1df151e3b5ac96f1206574c64cf07a2b63b",
+   "sourceSha256": "ac67814ed15e1c4afe7f88ce4cba76ac6399e0251478a2e00acc8dfa4f7c7845",
+   "sourceFile": "rain_roof.flac",
+   "changes": [
+    "knippen 2.00 s + 40.0 s",
+    "mono 48 kHz",
+    "luidheid -20 LUFS (EBU R128)",
+    "loop-crossfade 0,4 s"
+   ]
+  },
+  {
+   "id": "ride_emu",
+   "role": "ride_emu",
+   "loop": true,
+   "gainDb": 0,
+   "license": "CC0-1.0",
+   "author": "TheFrog001",
+   "source": "Wikimedia Commons: https://commons.wikimedia.org/wiki/File%3ANorthern_Trains_323239_DMSO_A%2C_on_the_Crewe_to_Manchester_line%2C_Jan_2022.ogg – interieur EMU class 323 tijdens de rit (zonder omroep)",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/0/07/Northern_Trains_323239_DMSO_A%2C_on_the_Crewe_to_Manchester_line%2C_Jan_2022.ogg",
+   "file": "ride_emu.m4a",
+   "sha256": "84a2ad9845d158c4e265e9a542c8785fd45c4bd6102f8d855028b170da88dc23",
+   "sourceSha256": "cb402c702fca9baf94455b27b6026eb2385ed3899916f22f9f6de323743f7f42",
+   "sourceFile": "ride_emu.flac",
+   "changes": [
+    "knippen 22.00 s + 30.0 s",
+    "mono 48 kHz",
+    "luidheid -20 LUFS (EBU R128)",
+    "loop-crossfade 0,4 s"
+   ]
+  },
+  {
+   "id": "roll_interior",
+   "role": "roll_interior",
+   "loop": true,
+   "gainDb": 0,
+   "license": "CC0-1.0",
+   "author": "Ural-66",
+   "source": "Wikimedia Commons: https://commons.wikimedia.org/wiki/File%3A%D0%A1%D1%82%D1%83%D0%BA_%D0%BA%D0%BE%D0%BB%D1%91%D1%81_%D0%BF%D0%BE%D0%B5%D0%B7%D0%B4%D0%B0.ogg – wielgeklop in een rijtuig",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/3/36/%D0%A1%D1%82%D1%83%D0%BA_%D0%BA%D0%BE%D0%BB%D1%91%D1%81_%D0%BF%D0%BE%D0%B5%D0%B7%D0%B4%D0%B0.ogg",
+   "file": "roll_interior.m4a",
+   "sha256": "f80dec5a3ce0cffd485e6a576335bedea3584b3c3238ae0268e2f4c2ea93ccce",
+   "sourceSha256": "467aa8368dde389037d274e5bb8c5cb6914aea63790c9fdde6a126021a949fb5",
+   "sourceFile": "roll_interior.flac",
+   "changes": [
+    "knippen 30.00 s + 30.0 s",
+    "mono 48 kHz",
+    "luidheid -20 LUFS (EBU R128)",
+    "loop-crossfade 0,4 s"
+   ]
+  },
+  {
+   "id": "station_hall",
+   "role": "station_hall",
+   "loop": true,
+   "gainDb": 0,
+   "license": "CC-BY-4.0",
+   "author": "Work With Sounds / Werstas",
+   "source": "Wikimedia Commons: https://commons.wikimedia.org/wiki/File%3AWWS_TheStationHallOfTheTampereStation.ogg – stationshal Tampere",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/9/97/WWS_TheStationHallOfTheTampereStation.ogg",
+   "file": "station_hall.m4a",
+   "sha256": "07648588f9b8344b675744888a2c2eaabb7e32f7b04949fad2945c6f39e2ffaf",
+   "sourceSha256": "32affac99f7e5c9095c2683ed2223987fe998558c8d8196d28c7bf7b3a2059ba",
+   "sourceFile": "station_hall.flac",
+   "changes": [
+    "knippen 2.00 s + 34.0 s",
+    "mono 48 kHz",
+    "luidheid -20 LUFS (EBU R128)",
+    "loop-crossfade 0,4 s"
+   ]
+  },
+  {
+   "id": "traction_motor",
+   "role": "traction_motor",
+   "loop": true,
+   "gainDb": -4,
+   "license": "PD",
+   "author": "stephan",
+   "source": "Wikimedia Commons: https://commons.wikimedia.org/wiki/File%3ADroning_train_motor_on_halt.ogg – brommende tractiemotor bij stilstand",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/6/65/Droning_train_motor_on_halt.ogg",
+   "file": "traction_motor.m4a",
+   "sha256": "e086c3081e46fa55a4b8c972a09b0a115998ab820fac3b42da26ed32c94f308b",
+   "sourceSha256": "7c944fc44bdd8fcd15b898f77c8a3bc333d1481593d78ef8fed41974054d45a3",
+   "sourceFile": "traction_motor.flac",
+   "changes": [
+    "knippen 0.20 s + 3.0 s",
+    "mono 48 kHz",
+    "luidheid -20 LUFS (EBU R128)",
+    "loop-crossfade 0,4 s"
+   ]
+  }
+ ]
+}
