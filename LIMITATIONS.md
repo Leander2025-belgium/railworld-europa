@@ -1,5 +1,48 @@
 # Bekende beperkingen – RAILWORLD EUROPE 9.6 (oudere secties onderaan)
 
+## 9.6.1 INTELLIGENT DRIVING SYSTEM: benaderingen en grenzen
+
+Geen enkel systeem in RailWorld is een gecertificeerde of exacte nabootsing. Remcurven zijn **fysisch consistent met de treinsimulatie** (remvermogen, remopbouw, adhesie, helling), maar komen niet overeen met de officiële remcurven van DB, SNCB, SNCF, ERA enz.
+
+**PZB 5.0: wat benaderd is**
+- **Bewaakte snelheden** volgen de gepubliceerde PZB 90-tabel:
+  - Zugart O: 165→85 km/h in 23 s, 500 Hz 65→45;
+  - Zugart M: 125→70 in 29 s, 500 Hz 50→35;
+  - Zugart U: 105→55 in 38 s, 500 Hz 40→25;
+  - restriktiv: 45 en 25 km/h.
+  - De 1000 Hz-curve daalt **lineair in de tijd**. De 500 Hz-curve daalt lineair over 153 m.
+- **Overgang naar restriktiv:** na 15 s onder 10 km/h tijdens bewaking (de echte voorwaarden zijn gedetailleerder).
+- **Bewakingslengtes:** 1000 Hz eindigt na 1250 m, Frei mag na 700 m, 500 Hz eindigt na 250 m.
+- **Tolerantie:** dwangremming bij meer dan +1 km/h boven de curve (echt: afhankelijk van de uitvoering).
+- **Zugart wordt afgeleid uit de treingegevens:** expliciet `phys.pzbZugart`; anders G-rem of goederen → U; ≥ 140 km/h of ep-rem → O; anders M. Een echte machinist stelt de Zugart in op basis van de remhundertstel.
+- **Lampbeelden** (Zugart-lamp vast of knipperend, 85/70 wisselend, 1000 Hz-lamp de eerste 700 m, 500 Hz-lamp) zijn vereenvoudigd. Geen afzonderlijke H-lampentest, geen storingsmeldingen.
+- **Magneetposities:**
+  - 1000 Hz bij het voorsein of de stationsingang;
+  - 500 Hz 250 m vóór het hoofdsein (echt vaak 150–250 m);
+  - 2000 Hz bij het sein.
+- Onder LZB is PZB onderdrukt (zoals in de praktijk), maar **zonder** LZB-overgangsprocedures.
+
+**Andere systemen: uitgebreid of vereenvoudigd** (`SYSTEM_INFO` in `src/signalling/systems.js`). Alle systemen leveren hun bewaakte snelheid en doelen aan de Speed Authority.
+- **Uitgebreid:** PZB, TBL1+, ATB-EG, ZUB/Signum, KVB, TVM 430, ETCS L2, AWS/TPWS.
+- **Vereenvoudigd:** LZB, ZSI 127, SCMT, ATC-2, ATC (DK), SHP, LS, EVM, ASFA.
+- **TVM 430** is in 9.6.1 een **bewaakte remcurve** naar het volgende rode sein en lagere doelen, afgerond op TVM-codes (300/270/230/170/80/000). Het is geen echte bloklengte-indeling met vaste codewisselpunten.
+- **Aankondigingen** die de Authority gebruikt zijn benaderingen:
+  - bakens 250 m vóór een rood sein: TBL1+ 40, AWS/TPWS-OSS 40, ASFA 60 km/h;
+  - LS/EVM-codebanden: 1600 m → 120 km/h, 400 m → 40 km/h.
+- **Remcurven per systeem** (vertraging, vaste marge, reactietijd) zijn vaste waarden uit één tabel (`CURVES` in `authority.js`). Ze zijn nooit strenger dan 0,9 × het berekende remvermogen van de trein.
+- **ETCS L2:** geen niveau-overgangen met aanmeldprocedure, geen modi (SR/OS/SH), geen echte RBC-communicatie.
+
+**Remassistent**
+- Hij is alleen een advies, berekend uit dezelfde fysica als de trein. Bij snel wisselende adhesie (blad, ijs) kan het advies achterlopen.
+- Hij bedient nooit de rem en schakelt nooit een beveiliging uit.
+
+**Testgrenzen**
+- **De beschermde AI-vloot** (`tests/protFleet.mjs`) is een Node-simulatie zonder beeld. Ze negeert een dwangremming binnen 20 s na het aanmaken van een beveiliging: een trein die bij de warme start midden in een bewaking geplaatst wordt, kan niet anders.
+- **In-game tests** draaien in SwiftShader (software-WebGL) met een versnelde tijd. Geen test op echte GPU's of echte telefoons.
+- **Twee SPAD's op 175 routes** (osnabrueck-amersfoort, rotterdam-amsterdam) vallen in de allereerste fysicastap na de warme start: de AI-trein wordt op dat moment al voorbij een rood sein geplaatst. Dat gebeurt ook in 9.6. Het is een plaatsingsartefact van de dienstregelingsgenerator en geen rijfout, en het is niet opgelost.
+- **brussel-koeln:** AI-treinen staan lang stil rond de grens. Dat is identiek in 9.6 en niet door 9.6.1 veroorzaakt; niet opgelost.
+- **Regen en sneeuw:** getest via de adhesiefactoren in de Node-tests (remweg en advies). Er is geen in-game rit met regen of sneeuw gedaan.
+
 ## 9.6 EARLY ACCESS (BEYOND REALITY): wat gedaan is en wat niet
 In `main` staat **9.6 Early Access**. De volledige OSM-snelheidsimport is niet afgewacht. Er zit geen publieke volledige ZIP bij.
 Getest in de ontwikkel-sandbox (SwiftShader). **Niets** is getest op de productieserver of op echte GPU's of telefoons.

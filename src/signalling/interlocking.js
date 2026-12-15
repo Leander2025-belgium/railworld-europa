@@ -12,6 +12,7 @@ export class Interlocking {
   static span(t) { const a = t.sFront, b = t.sFront - t.dir * t.len; return [Math.min(a, b), Math.max(a, b)]; }
   updateOccupancy(trains) {
     this.secOcc.clear(); this.trackOcc.clear(); this.zoneOcc.clear();
+    this.front = new Map(); for (const t of trains) this.front.set(t.id, t.sFront); // 9.6.1: voor Signalhaltfall
     const add = (m, k, id) => { if (!m.has(k)) m.set(k, new Set()); m.get(k).add(id); };
     for (const t of trains) {
       if (t.inactive || t.offMain) continue; // 9.2: trein volledig in een zijspoor (buiten het profiel van het hoofdspoor)
@@ -62,6 +63,10 @@ export class Interlocking {
       if (r.exit) { const t = byId.get(r.exit.train); if (!t) r.exit = null; else { const rear = t.sFront - d * t.len; if (d * (rear - r.exit.track.exitSignal.s) > 30) r.exit = null; } }
     }
   }
+  // 9.6.1 Signalhaltfall: een in- of uitrijsein valt terug op stop zodra de trein waarvoor de rijweg is ingesteld het sein
+  // voorbij is. Vroeger bleef het sein op rijden staan tot de rijweg werd vrijgegeven (trein uit het perron), waardoor een
+  // volgende trein (zonder eigen rijweg) het bezette perronspoor in mocht – oorzaak van de AI-roodseinpassages op Berlin–Hannover.
+  passed(id, sg) { const f = this.front?.get(id); return f != null && sg.dir * (f - sg.s) > 0.5; }
   // --- seinbeelden ---
   updateAspects() {
     const inf = this.infra;
@@ -69,8 +74,8 @@ export class Interlocking {
       if (sg.kind === 'distant') continue;
       let go = false, speed = 0;
       if (sg.kind === 'block') go = this.secFree(sg.section);
-      else if (sg.kind === 'entry') { const r = this.rt(sg.station, sg.dir); if (r.entry) { go = this.trackFree(r.entry.track, r.entry.train) && this.zoneFree(sg.station, sg.dir, r.entry.train); if (!r.entry.track.main) speed = sg.station.layout === 'hbf' ? 60 : 80; else if (sg.station.layout === 'hbf') speed = 60; } }
-      else if (sg.kind === 'exit') { const r = this.rt(sg.station, sg.dir); if (r.exit && r.exit.track === sg.track) { go = this.secFree(sg.section, r.exit.train); if (!sg.track.main) speed = 80; } }
+      else if (sg.kind === 'entry') { const r = this.rt(sg.station, sg.dir); if (r.entry) { go = this.trackFree(r.entry.track, r.entry.train) && this.zoneFree(sg.station, sg.dir, r.entry.train) && !this.passed(r.entry.train, sg); if (!r.entry.track.main) speed = sg.station.layout === 'hbf' ? 60 : 80; else if (sg.station.layout === 'hbf') speed = 60; } }
+      else if (sg.kind === 'exit') { const r = this.rt(sg.station, sg.dir); if (r.exit && r.exit.track === sg.track) { go = this.secFree(sg.section, r.exit.train) && !this.passed(r.exit.train, sg); if (!sg.track.main) speed = 80; } }
       if (sg.failed || sg.hold) go = false;
       sg.go = go; sg.speed = speed;
     }

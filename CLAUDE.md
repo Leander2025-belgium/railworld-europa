@@ -14,6 +14,17 @@ Dit is de enige, permanente repository voor RailWorld Europe (gemigreerd uit `fi
 - Behoud alle bestaande werkende functionaliteit. Bestandsgrootte is geen beperking; nooit kwaliteit verlagen of gamebestanden weglaten om onder een limiet te blijven.
 - Eerlijk rapporteren: geen verzonnen cijfers, routes, treinen of screenshots; de naam "COMPLETE EDITION" pas als alle doelen echt gehaald en gecontroleerd zijn.
 
+## 9.6.1 Intelligent Driving System (aanvullende regels)
+- **Eén bron voor snelheid:** `speedAuthority()` in `src/signalling/authority.js`. De HUD, de cabine, de AI, de autopiloot, de AFB en de remassistent lezen alleen de Authority (`game.auth`, `game.limitNow`, `t.atpAuth`). Laat nooit een UI-onderdeel zelf een limiet uitrekenen. Een nieuw beveiligingssysteem levert zijn bewaakte snelheid en doelen via `protectionAuthority()`, `pzbSignalTargets()`, `beaconTargets()` en `CURVES`.
+- **De beveiliging nooit uitschakelen of versoepelen om een test groen te krijgen.** Los fouten op bij de bron: de AI of HUD die de bewaking negeert, de interlocking, de doelen.
+- **Elke wijziging aan beveiliging, interlocking of AI vraagt deze tests:**
+  - `tests/authority961.test.mjs` (in `npm test`);
+  - de beschermde vloot `tests/protFleet.mjs` (0 dwangremmingen, 0 keer boven de bewaking);
+  - `tools/speed/validate-osm.mjs` voor routes met OSM-snelheden (0 SPAD).
+  - In-game: `tests/e2e/pzb961.cjs`, dat per beeldframe controleert dat de HUD-limiet ≤ de bewaking is.
+- **Benaderingen:** documenteer ze in `LIMITATIONS.md` (sectie 9.6.1). Claim nooit exacte overeenkomst met echte remcurven.
+- **Werkbranch:** `intelligent-driving-961`. Merge naar `main` pas na volledige regressie.
+
 ## 9.6 Beyond Reality (aanvullende regels)
 - Werkbranch `beyond-reality-96`. GitHub Actions-workflows (audio, OSM-snelheden) pushen naar dezelfde branch: altijd `git fetch origin beyond-reality-96 && git merge FETCH_HEAD` vóór een push.
 - **Geen publieke volledige game-ZIP** publiceren zonder expliciete toestemming van de eigenaar. Bestaande releases en de zichtbaarheid van de repository niet wijzigen.

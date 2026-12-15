@@ -1,5 +1,56 @@
 # Changelog
 
+## 9.6.1 – INTELLIGENT DRIVING SYSTEM (branch `intelligent-driving-961`; geen publieke volledige ZIP)
+Alleen de game is gewijzigd; `platform-server/` en `deploy/` niet. Serverupdate: `docs/UPDATE-961.md`. Tests: `TESTS.md` (sectie 9.6.1). Beperkingen: `LIMITATIONS.md` (sectie 9.6.1). Beelden: `docs/tests-9.6.1/`.
+
+**Oorzaken (gereproduceerd)**
+- **HUD 140 km/h terwijl PZB 85/70 wisselt, gevolgd door een noodremming (Duitse routes):**
+  - de HUD, de AFB en de autopiloot volgden alleen de baanvak- en seinsnelheid;
+  - de PZB-bewaking (1000 Hz-curve, 500 Hz, restriktiv 45/25) zat in een apart object dat niemand anders las;
+  - een speler die de HUD volgde, reed dus boven de bewakingscurve en kreeg een terechte dwangremming.
+  - Gemeten in 9.6 (Node, AI volgt de HUD): hamburg-hannover 125, munchen-garmisch 39 PZB-dwangremmingen per uur.
+  - In 9.6 in-game (munchen-garmisch, Desiro HC, 25 speelminuten): 5 dwangremmingen.
+- **Berlin–Hannover: SPAD's met de OSM-snelheden:**
+  - een instapsein bleef groen nadat de trein het gepasseerd was, zolang zijn rijweg lag (Signalhaltfall ontbrak);
+  - een volgtrein reed daardoor het bezette perronspoor op;
+  - blokseinen vielen daarna 200–420 m vóór een trein van ~117 km/h op rood.
+- **Vals "End of Authority" (ETCS) en vroegtijdig remmen:** `targetsAhead` gaf een net gepasseerd bloksein dat op rood viel nog als doel.
+- **SIFA-noodremming onder de autopiloot:** de autopiloot bevestigde PZB en de nationale systemen wel, maar bediende de dodemansinrichting niet. Na ±30 s zonder invoer volgde een noodremming (in 9.6 in-game 5× in 25 min).
+- **HUD-limiet één beeldframe te laat:** de HUD wordt per frame opgebouwd. Een magneet in de laatste fysicastap (ná de Authority) bleef één frame onzichtbaar; bij een 500 Hz-magneet scheelde dat tot ~55 km/h.
+
+**Oplossingen**
+- **Unified Speed Authority** (`src/signalling/authority.js`): één bron voor HUD, cabine, AI, autopiloot, AFB en remassistent.
+  - toegestaan = min(baanvak, trein, seinen, TSR, bewaking van het actieve systeem);
+  - elke beperking heeft een bron en een reden (zichtbaar in de HUD);
+  - de HUD rekent zelf niets uit en past de actuele bewaking per frame live toe;
+  - de beveiliging wordt nooit uitgeschakeld of versoepeld.
+- **PZB 5.0** (`src/signalling/protection.js`):
+  - Zugart O/M/U per trein;
+  - 1000/500/2000 Hz; restriktiv; lampbeelden (85/70 wisselend);
+  - Wachsam/Frei/Befehl met redenen waarom Frei (nog) niet mag;
+  - herstel na een noodremming; logboek; momentopname in opslagbestanden; onderdrukt onder LZB.
+- **Autopiloot bedient SIFA**, net zoals hij PZB en de nationale systemen al bevestigde. Handmatig rijden en AFB: SIFA ongewijzigd.
+- **Signalhaltfall** (`interlocking.js`): instap- en uitrijseinen vallen op stop zodra de kop van de rijwegtrein ze passeert.
+- **Nationale systemen leveren aan de Authority:**
+  - PZB: 500 Hz-punt vóór een rood sein;
+  - TBL1+, AWS/TPWS, ASFA: bakensnelheid;
+  - LS/EVM: codebanden;
+  - remcurveparameters per systeem, nooit strenger dan wat de trein kan remmen (treinremvermogen × 0,9);
+  - TVM 430 is herschreven als bewaakte curve met afgeronde codes.
+- **HUD 6.0:**
+  - snelheidsmeter met toegestane zone, tolerantie en overschrijding;
+  - doelmarkering; bronnen en redenen; remmoment; volgende beperking;
+  - logboek; rijmodus;
+  - desktop, tablet en telefoon; NL/EN/FR/DE (DA = EN).
+- **Remassistent (optioneel, instelling):** advies uit de werkelijke remweg (fysica, adhesie, helling). Hij bedient en vervangt de beveiliging nooit.
+- **Noodremdiagnose:** paneel met oorzaak, systeem, zone, snelheid, toegestane snelheid, remdruk, tractie en de stappen om verder te rijden. Plus een beveiligingslogboek.
+- **Rijmodi:** Beginner (uitleg, automatisch bevestigen), Realistisch, Expert (minimale HUD).
+- **Berlin–Hannover:** de gevalideerde OSM-snelheden zijn terug (0 SPAD). `docs/speed/validated-961.json` telt 26 routes.
+
+**Resultaten:** zie `TESTS.md` (9.6.1).
+- Beschermde AI-vloot over 19 routes en 16 systemen, 30 min elk: 283 noodremmingen in 9.6 → 0 in 9.6.1, en 0 keer sneller dan de bewaking.
+- SPAD's over 175 routes (1 u): 8 → 2. De twee resterende vallen in de eerste fysicastap na de warme start (plaatsingsartefact, ook in 9.6).
+
 ## 9.6 Early Access – BEYOND REALITY (gemerged naar `main` op 2026-12-15; geen publieke volledige ZIP)
 - Snelheidsgegevens: alleen de gevalideerde OSM-imports (25 routes) zitten erin; zie `docs/speed/validated-96-ea.json`. Berlin–Hannover is teruggezet naar de 9.5-gegevens (3 SPAD's in AI-verkeer met de nieuwe zones). De overige routes behouden hun 9.5-snelheden tot hun import gevalideerd is.
 - Voortgang per fase: `docs/PROGRESS-96.md`.

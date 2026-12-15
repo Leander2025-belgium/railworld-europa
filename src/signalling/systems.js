@@ -71,6 +71,8 @@ export class ATP92 {
   constructor(sys) { this.sys = sys; this.reset(); this.info = SYSTEM_INFO[sys]; }
   reset() { Object.assign(this, { emergency: false, reason: '', waitAck: false, ackDeadline: 0, warn: false, warnT: 0, vPerm: Infinity, service: false, lampT: 0, code: null, aws: null, awsT: 0, curveT: null, curveDist: 0, dmi: null, lastBell: 0, sounds: [], mem: null, vv: null, atbLatch: false, atbBellT: 0, prevV: null, decel: 0, kvb: '---', zub: null }); }
   get continuous() { return this.sys === 'ETCS L2' || this.sys === 'TVM 430' || this.sys === 'LS' || this.sys === 'EVM'; }
+  // 9.6.1: remcurve nooit strenger dan wat de trein werkelijk kan remmen (treingegevens, zoals ETCS/LZB/KVB met treinremgegevens)
+  bt(b) { return Number.isFinite(this.bTrain) && this.bTrain > 0 ? Math.min(b, this.bTrain * 0.9) : b; }
   trip(r) { if (!this.emergency) { this.emergency = true; this.reason = this.sys + ': ' + r; this.sounds.push('trip'); } }
   // magneet/baken; sg = het hoofdsein waar het om gaat (met .aspect, .pre); active = beperkend volgens de baan
   magnet(hz, active, st, befehl, sg) {
@@ -134,19 +136,19 @@ export class ATP92 {
       case 'ATB-EG': { // continue code; remcriterium na de bel; remingreep (bedrijfsrem vol) tot onder de code, opheffen met bevestigen
         const prev = this.code; let c = ATB_CODES.find(x => x >= lim) ?? 140; for (const t of targets) if (t.dist < 1200) c = Math.min(c, ATB_CODES.find(x => x >= t.v) ?? 40);
         if (prev != null && c > prev) this.sounds.push('gong'); this.code = c;
-        let vp = c; if (this.vv && red) vp = Math.min(vp, Math.max(40, curveKmh(red.dist - 30, 0, 0.5))); if (this.vv && !red) this.vv = null; // ATB-Vv
+        let vp = c; if (this.vv && red) vp = Math.min(vp, Math.max(40, curveKmh(red.dist - 30, 0, this.bt(0.5)))); if (this.vv && !red) this.vv = null; // ATB-Vv
         this.vPerm = vp; this.overCode = vk > vp + 3;
         if (this.overCode && !this.atbLatch) { if (this.atbBellT === 0) this.sounds.push('bell'); this.atbBellT += dt; this.warn = true;
           const ok = this.decel >= 0.35 || (st.ctl?.brake ?? 0) >= 0.3; if (auto) this.service = true;
           else if (this.atbBellT > 2 && !ok) { this.atbLatch = true; this.sounds.push('trip'); this.reason = 'ATB-EG: remingreep (remcriterium niet gehaald, code ' + c + ')'; } }
         else if (!this.overCode) this.atbBellT = 0;
         if (this.atbLatch) { this.service = true; this.warn = true; this.waitAck = false; } // na onder de code: bevestigen (ack) heft de ingreep op
-        if (this.vv && red && vk > curveKmh(red.dist - 10, 0, 0.5) + 10 && vk > 40) this.trip(`ATB-Vv: remcurve vóór rood overschreden (${Math.round(vk)} km/h)`);
+        if (this.vv && red && vk > curveKmh(red.dist - 10, 0, this.bt(0.5)) + 10 && vk > 40) this.trip(`ATB-Vv: remcurve vóór rood overschreden (${Math.round(vk)} km/h)`);
         break;
       }
       case 'KVB': { // remcurven naar alle doelen; gesloten sein: vrijgavesnelheid 30 km/h, laatste 150 m 10 km/h
         let vp = lim, gov = null;
-        for (const t of targets) { let v = curveKmh(t.dist - 20, t.v, 0.6); if (t.kind === 'signal' && t.v === 0) v = Math.max(v, t.dist > 150 ? 30 : 10); if (v < vp) { vp = v; gov = t; } }
+        for (const t of targets) { let v = curveKmh(t.dist - 20, t.v, this.bt(0.6)); if (t.kind === 'signal' && t.v === 0) v = Math.max(v, t.dist > 150 ? 30 : 10); if (v < vp) { vp = v; gov = t; } }
         this.vPerm = vp; const over = vk - vp;
         this.kvb = this.emergency ? 'FU' : over > 5 ? 'b' : red && red.dist < 1600 ? (red.dist > 150 ? '000' : '00') : '---'; // gesloten sein aangekondigd (na voorsein) / binnen 150 m
         if (over > 5 && !this.warn) this.sounds.push('beep'); this.warn = over > 5; if (auto && over > 0) this.service = true;
@@ -155,23 +157,31 @@ export class ATP92 {
       }
       case 'ZUB': { // na Signum-Warnung: remcurve naar Halt met vrijgave 40 km/h (> 120 m) en 25 km/h (laatste 120 m)
         let vp = lim;
-        if (this.zub) { this.zub.dist += Math.abs(st.v) * dt; if (red) vp = Math.min(vp, Math.max(red.dist > 120 ? 40 : 25, curveKmh(red.dist - 20, 0, 0.55))); else if (this.zub.dist > 2000) this.zub = null; }
+        if (this.zub) { this.zub.dist += Math.abs(st.v) * dt; if (red) vp = Math.min(vp, Math.max(red.dist > 120 ? 40 : 25, curveKmh(red.dist - 20, 0, this.bt(0.55)))); else if (this.zub.dist > 2000) this.zub = null; }
         this.vPerm = vp; this.warn = vk > vp + 5; if (auto && vk > vp) this.service = true;
         if (vk > vp + 10) this.trip(`ZUB-Bremskurve überschritten (${Math.round(vk)} > ${Math.round(vp)} km/h)`);
         this.code = this.zub ? 'Warnung' : null; break;
       }
       case 'TVM 430': {
-        // cabinesignalisatie: aantal vrije blokken van ±1500 m tot het eerste rode sein bepaalt de bloksnelheid
-        const cap = TVM_STEPS.find(x => x <= Math.max(lim, 80)) ?? 80; let code = Math.min(cap, 300), ann = false;
-        if (red) { const nb = Math.floor(red.dist / 1500); const k = clamp(TVM_STEPS.length - 1 - nb, 0, TVM_STEPS.length - 1); code = Math.min(code, TVM_STEPS[k]); ann = k < TVM_STEPS.length - 1 && red.dist % 1500 < 400; }
-        for (const t of targets) if (t.kind !== 'signal' && t.dist < 1500) code = Math.min(code, Math.max(80, TVM_STEPS.find(x => x <= t.v) ?? 80));
-        this.code = code; this.ann = ann; const vp = code === 0 ? 30 : code; this.vPerm = vp;
-        this.warn = vk > vp + 2; this.service = !auto && vk > vp + 8; if (vk > vp + 15) this.trip(`snelheid ${Math.round(vk)} > ${code} km/h (TVM)`); if (auto && vk > vp) this.service = true;
+        // 9.6.1: cabinesignalisatie als bewaakte remcurve. De toegestane snelheid volgt een remcurve (b = 0,5 m/s², begrensd op het
+        // remvermogen van de trein) naar het eerste rode sein (vrijgave 30 km/h, '000' = rijden op zicht) en naar lagere snelheden;
+        // de getoonde code is die snelheid afgerond naar de TVM-trap (300/270/230/170/80/000). De code die over 1500 m geldt
+        // wordt aangekondigd (knipperend). Vroeger: vaste blokken van 1500 m → bij een plots rood sein sprong de code meerdere
+        // trappen tegelijk omlaag zonder remcurve (onterechte noodremming). Benadering, geen echte TVM-blokindeling.
+        const b = this.bt(0.5), capV = Math.min(Math.max(lim, 80), 300);
+        const vAt = (ahead) => { let vp = capV;
+          if (red) { const d = red.dist - ahead; vp = Math.min(vp, Math.max(d > 200 ? 30 : 0, curveKmh(d - 30, 0, b))); } // laatste 200 m: curve tot stilstand vóór rood
+          for (const t of targets) if (t.kind !== 'signal') vp = Math.min(vp, Math.max(t.v, curveKmh(t.dist - ahead, t.v, b)));
+          return vp; };
+        const step = (v) => TVM_STEPS.find(x => x <= v + 0.5) ?? 0;
+        const vp = vAt(0), code = vp <= 30.5 && red ? 0 : step(vp), nxt = red && vAt(1500) <= 30.5 ? 0 : step(vAt(1500));
+        this.code = code; this.ann = nxt < code; this.vPerm = vp;
+        this.warn = vk > vp + 2; this.service = !auto && vk > vp + 8; if (vk > vp + 15) this.trip(`snelheid ${Math.round(vk)} > ${Math.round(vp)} km/h (TVM ${code})`); if (auto && vk > vp) this.service = true;
         break;
       }
       case 'ETCS L2': {
         const tg = targets.map(t => ({ ...t, eoa: t.kind === 'signal' && t.v === 0 }));
-        const c = etcsCurves(tg, lim); this.vPerm = c.P;
+        const c = etcsCurves(tg, lim, this.bt(0.6)); this.vPerm = c.P;
         const status = c.target ? (c.release != null && c.target.eoa && c.target.dist < 450 ? 'RSM' : 'TSM') : 'CSM';
         let col = 'white'; if (vk > c.P) col = 'orange'; if (vk > c.W) col = 'orange'; if (vk > c.SBI) col = 'red';
         if (vk > c.W) this.warn = true; if (vk > c.SBI) this.svcLatch = true; if (this.svcLatch && vk <= c.P) this.svcLatch = false; this.service = !!this.svcLatch; // bedrijfsremming tot onder de P-curve
@@ -184,7 +194,7 @@ export class ATP92 {
       case 'SCMT': case 'ATC-2': case 'ASFA': {
         // na een beperkende baken: bewaakte remcurve naar het rode sein (of 1500 m), daarna terug naar de lijnsnelheid
         let vp = lim;
-        if (this.curveT != null) { this.curveT += dt; this.curveDist += Math.abs(st.v) * dt; const b = this.sys === 'ASFA' ? 0.5 : 0.55;
+        if (this.curveT != null) { this.curveT += dt; this.curveDist += Math.abs(st.v) * dt; const b = this.bt(this.sys === 'ASFA' ? 0.5 : 0.55);
           if (red) vp = Math.min(vp, Math.max(red.dist > 60 ? 15 : 0, kmh(Math.sqrt(Math.max(0, 2 * b * Math.max(0, red.dist - 20)))))); else if (this.curveDist > 1500) this.curveT = null;
           if (this.sys === 'ASFA') vp = Math.min(vp, 160); }
         this.vPerm = vp; this.warn = vk > vp + 3; if (vk > vp + 5) this.svcLatch = true; if (this.svcLatch && vk <= vp) this.svcLatch = false; this.service = !!this.svcLatch || (auto && vk > vp);
