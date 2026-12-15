@@ -86,8 +86,10 @@ function mats() {
     || new THREE.MeshStandardMaterial({ map: roofTex(k), roughness: k === 'slate' ? 0.6 : 0.85, side: THREE.DoubleSide });
   const asp = getSet('asphalt'); MATS.road = new THREE.MeshStandardMaterial({ map: roadTex(true), roughness: 0.9, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -4 });
   MATS.roadMinor = new THREE.MeshStandardMaterial({ map: roadTex(false), roughness: 0.92, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -4 });
-  MATS.track = new THREE.MeshStandardMaterial({ color: 0x8a7a62, map: asp.map, roughness: 1, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -4 });
-  MATS.cycle = new THREE.MeshStandardMaterial({ color: 0xa05548, map: asp.map, roughness: 0.9, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -4 });
+  // 9.6: veldwegen (grind) en fietspaden (rood asfalt) met CC0-fotoscans i.p.v. donker getinte asfalttextuur (zag eruit als een zwarte strook)
+  const po = (m) => { m.polygonOffset = true; m.polygonOffsetFactor = -2; m.polygonOffsetUnits = -4; return m; };
+  MATS.track = po(scannedMaterial('ballast', { tint: 0xc8b89a, scale: 0.8, normalScale: 0.8 }) || new THREE.MeshStandardMaterial({ color: 0xa8987e, map: asp.map, roughness: 1 }));
+  MATS.cycle = po(scannedMaterial('asphalt', { tint: 0xc0705e, scale: 1, normalScale: 0.6 }) || new THREE.MeshStandardMaterial({ color: 0xb8685a, map: asp.map, roughness: 0.9 }));
   MATS.water = waterMat();
   return MATS;
 }

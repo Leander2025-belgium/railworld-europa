@@ -4,7 +4,7 @@
 const { chromium } = require('playwright'); const path = require('path'); const fs = require('fs');
 const { serve, BASE: BASE0, SECURE_BASE, shotChecked } = require('./serve.cjs');
 const OUT = process.argv[2] || '.', LABEL = process.argv[3] || '96', RND = process.argv[4] || 'webgl2', BASE = RND === 'webgpu' ? SECURE_BASE : BASE0;
-const POINTS = [['oostende', 120], ['polder', 6000], ['jabbeke', 12500], ['brugge_in', 21300]];
+const POINTS = [['oostende', 120], ['polder', 6000], ['jabbeke', 12500], ['brugge_in', 21300]].filter(p => !process.env.RW_POINTS || process.env.RW_POINTS.split(',').includes(p[0]));
 (async () => {
   fs.mkdirSync(OUT, { recursive: true });
   const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--enable-unsafe-webgpu', '--use-webgpu-adapter=swiftshader'] });
