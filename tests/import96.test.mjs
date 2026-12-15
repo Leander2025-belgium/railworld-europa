@@ -47,4 +47,6 @@ test('cabine 9.6: statusscherm in de landstaal en storingen uit de echte toestan
   assert.deepEqual(cabFaults({ ...ok, panto: false }, { electric: true, phys: { hl: 5 }, doors: 0 }), ['noVoltage', 'pantoDown']);
   assert.deepEqual(cabFaults({ ...ok, panto: false }, { electric: false, phys: { hl: 5 }, doors: 0 }), [], 'diesel: geen stroomafnemer');
   assert.deepEqual(cabFaults({ ...ok, reverser: 0 }, { electric: true, phys: { hl: 4.2 }, doors: 1 }), ['doorsTraction', 'noDir', 'lowPipe']);
+  assert.deepEqual(cabFaults({ ...ok, traction: 0, brake: 0.4 }, { electric: true, phys: { hl: 4.1 }, doors: 0 }), [], 'remmen is geen storing');
+  assert.deepEqual(cabFaults({ ...ok, traction: 0 }, { electric: true, emergency: true, phys: { hl: 0 }, doors: 0 }), ['emergency']);
 });

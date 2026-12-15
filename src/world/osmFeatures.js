@@ -224,7 +224,7 @@ export function buildOsmChunk(W, ch, group, dyn, opts = {}) {
   const out = { buildings: 0, roads: 0, water: 0 }; if (!W.feat) return out;
   const M = mats(), u = W.feat.unit, R = W.route, region = regionOf(...regionAtS(R, (ch.s0 + ch.s1) / 2)), sty = REGION_STY[region] || REGION_STY.flanders, pitch = (PITCH[region] || 40) * Math.PI / 180;
   const bx = ch.bx, bz = ch.bz, T = W.terrain; const acc = new Map(); const A = (mat) => { if (!acc.has(mat)) acc.set(mat, { p: [], n: [], uv: [] }); return acc.get(mat); };
-  const groundH = (x, z) => { const nr = R.nearest(x, z, 8); if (nr && ch.sample) { const q = ch.sample(nr.s, nr.lat); if (q) return q.y; } return T.height(x, z); };
+  const groundH = (x, z) => { const nr = R.nearest(x, z, 8); if (nr && ch.sample) { const q = ch.sample(nr.s, nr.lat) || opts.sampleAt?.(nr.s, nr.lat); if (q) return q.y; } return T.height(x, z) - 2.2 * (T.cityDip ? T.cityDip(x, z) : 0); }; // 9.6: zelfde stadsverlaging als het terreinmesh (anders zwevende lantaarns/gebouwen)
   const density = opts.density ?? 1; const lamps = [], shipLines = [], roadLines = [];
   for (const k of tilesFor(W, ch)) {
     const t = indexTile(W, k); if (!t) continue;

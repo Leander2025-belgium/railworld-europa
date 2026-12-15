@@ -33,12 +33,12 @@ export const STATUS_TXT = {
 };
 export function cabFaults(D, info) {
   const ph = info.phys || {}, F = [], trac = Math.max(D.traction || 0, D.master || 0) > 0.05, el = !!info.electric;
-  if (ph.ctl?.emergency) F.push('emergency');
+  const em = !!(info.emergency || ph.ctl?.emergency); if (em) F.push('emergency');
   if (trac && (!D.mainSwitch || (el && !D.panto))) F.push('noVoltage');
   if (el && D.mainSwitch && !D.panto) F.push('pantoDown');
   if (trac && info.doors > 0) F.push('doorsTraction');
   if (trac && D.reverser === 0) F.push('noDir');
-  if (ph.hl != null && ph.hl < 4.5) F.push('lowPipe');
+  if (ph.hl != null && ph.hl < 4.5 && !em && (D.brake || 0) < 0.05) F.push('lowPipe'); // alleen met gelost remhendel: remmen verlaagt de HL normaal
   if (ph.slip) F.push('slip');
   return F;
 }

@@ -1,0 +1,113 @@
+{
+ "route": "oostende-brussel",
+ "label": "96",
+ "points": [
+  {
+   "trees": 669,
+   "zwevend": 0,
+   "verzonken": 0,
+   "buitenTerrein": 5,
+   "maxZweef": 0,
+   "voorbeelden": [],
+   "chunks": 14,
+   "s": 0,
+   "soort": "trees"
+  },
+  {
+   "trees": 354,
+   "zwevend": 0,
+   "verzonken": 0,
+   "buitenTerrein": 216,
+   "maxZweef": 0.18,
+   "voorbeelden": [],
+   "chunks": 14,
+   "s": 0,
+   "soort": "streetlamps"
+  },
+  {
+   "trees": 1450,
+   "zwevend": 0,
+   "verzonken": 0,
+   "buitenTerrein": 5,
+   "maxZweef": 0,
+   "voorbeelden": [],
+   "chunks": 15,
+   "s": 4000,
+   "soort": "trees"
+  },
+  {
+   "trees": 578,
+   "zwevend": 0,
+   "verzonken": 0,
+   "buitenTerrein": 266,
+   "maxZweef": 0.22,
+   "voorbeelden": [],
+   "chunks": 15,
+   "s": 4000,
+   "soort": "streetlamps"
+  },
+  {
+   "trees": 3489,
+   "zwevend": 0,
+   "verzonken": 0,
+   "buitenTerrein": 0,
+   "maxZweef": 0.06,
+   "voorbeelden": [],
+   "chunks": 14,
+   "s": 9000,
+   "soort": "trees"
+  },
+  {
+   "trees": 798,
+   "zwevend": 1,
+   "verzonken": 0,
+   "buitenTerrein": 90,
+   "maxZweef": 0.35,
+   "voorbeelden": [
+    {
+     "x": 4655.9,
+     "z": -261.3,
+     "d": 0.35,
+     "mesh": "streetlamps"
+    }
+   ],
+   "chunks": 14,
+   "s": 9000,
+   "soort": "streetlamps"
+  },
+  {
+   "trees": 3510,
+   "zwevend": 0,
+   "verzonken": 0,
+   "buitenTerrein": 0,
+   "maxZweef": 0,
+   "voorbeelden": [],
+   "chunks": 14,
+   "s": 15000,
+   "soort": "trees"
+  },
+  {
+   "trees": 1466,
+   "zwevend": 0,
+   "verzonken": 0,
+   "buitenTerrein": 240,
+   "maxZweef": 0.24,
+   "voorbeelden": [],
+   "chunks": 14,
+   "s": 15000,
+   "soort": "streetlamps"
+  }
+ ],
+ "lantaarns": {
+  "n": 3196,
+  "zwevend": 1,
+  "max": 0.35
+ },
+ "totaal": {
+  "trees": 9118,
+  "zwevend": 0,
+  "verzonken": 0,
+  "pctZwevend": 0
+ },
+ "fouten": []
+}
