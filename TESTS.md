@@ -2,6 +2,17 @@
 
 Alle resultaten zijn echt uitgevoerd in de ontwikkelomgeving: Linux-container, Node 22, Chromium met **SwiftShader (software-rendering)**. Er is geen echte GPU, geen Safari, geen macOS/M4, geen Windows en geen smartphone gebruikt. FPS-waarden uit deze omgeving zeggen niets over echte hardware.
 
+## 9.6 Early Access – regressie vóór de merge naar `main` (2026-12-15)
+| Test | Script | Resultaat |
+|---|---|---|
+| Eenheids- en integratietests (game) | `npm test` | **434/434** geslaagd, 0 overgeslagen |
+| Platformtests (echte PostgreSQL 16) | `cd platform-server && npm test` | **41/41** |
+| Validatie OSM-snelheden (26 geïmporteerde routes) | `tools/speed/validate-osm.mjs` | 25 geslaagd (0 SPAD); Berlin–Hannover 3 SPAD → teruggezet naar 9.5 (daarmee 0 SPAD) |
+| M7, Career/RailPhone, echte geluiden | `m7_96`, `career96`, `sound96` (WebGL2) | alle drie geslaagd (M7 0 JS-fouten; ritloon 50 → 75; 10/10 geluiden gedecodeerd) |
+| Cabine M7/ICE/TGV + GSM-R | `cab96` | geslaagd: M7 (BE), ICE (DE), TGV (FR) – geen storing in normale stand, juiste storingen bij pantograaf neer en noodrem, GSM-R-antwoord in de landstaal |
+| Textuurlek (8 min) | `texleak95` | geen lek: 170 → 184 → 175 renderer-texturen over 8 min (19 km), 0 JS-fouten |
+| **Sandbox-update 9.5 → 9.6 EA** | `deploy/scripts/update.sh` in Docker | geslaagd; alle 17 tabelhashes, sleutel en config identiek; winkel dicht; cloud save leesbaar; rollback en opnieuw updaten ook identiek (zie `docs/UPDATE-96.md`) |
+
 ## 9.6 Beyond Reality (2026-12-15)
 **Omgeving:** de ontwikkel-sandbox (Linux, Node 22, Chromium met **SwiftShader**: software-rendering, geen GPU). Telefoons en tablets zijn **emulaties**. Er zijn geen metingen op echte hardware.
 

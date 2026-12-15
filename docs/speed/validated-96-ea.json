@@ -18,7 +18,15 @@
   "bern-interlaken",
   "bern-lausanne",
   "bernina",
-  "bologna-firenze"
+  "bologna-firenze",
+  "bologna-rimini",
+  "breda-eindhoven",
+  "brugge-blankenberge",
+  "brugge-knokke",
+  "brugge-zeebrugge",
+  "brussel-antwerpen",
+  "brussel-charleroi",
+  "brussel-koeln"
  ],
  "excluded": [
   {
@@ -242,6 +250,102 @@
    "profileOk": true,
    "spad": 0,
    "arrivals": 8
+  },
+  {
+   "id": "bologna-rimini",
+   "ok": true,
+   "zones": 27,
+   "rejected": 0,
+   "osmUsed": 22,
+   "vmin": 40,
+   "vmax": 200,
+   "profileOk": true,
+   "spad": 0,
+   "arrivals": 44
+  },
+  {
+   "id": "breda-eindhoven",
+   "ok": true,
+   "zones": 16,
+   "rejected": 0,
+   "osmUsed": 10,
+   "vmin": 40,
+   "vmax": 140,
+   "profileOk": true,
+   "spad": 0,
+   "arrivals": 57
+  },
+  {
+   "id": "brugge-blankenberge",
+   "ok": true,
+   "zones": 4,
+   "rejected": 0,
+   "osmUsed": 4,
+   "vmin": 40,
+   "vmax": 120,
+   "profileOk": true,
+   "spad": 0,
+   "arrivals": 4
+  },
+  {
+   "id": "brugge-knokke",
+   "ok": true,
+   "zones": 5,
+   "rejected": 0,
+   "osmUsed": 5,
+   "vmin": 40,
+   "vmax": 120,
+   "profileOk": true,
+   "spad": 0,
+   "arrivals": 6
+  },
+  {
+   "id": "brugge-zeebrugge",
+   "ok": true,
+   "zones": 6,
+   "rejected": 0,
+   "osmUsed": 5,
+   "vmin": 40,
+   "vmax": 120,
+   "profileOk": true,
+   "spad": 0,
+   "arrivals": 12
+  },
+  {
+   "id": "brussel-antwerpen",
+   "ok": true,
+   "zones": 33,
+   "rejected": 0,
+   "osmUsed": 25,
+   "vmin": 40,
+   "vmax": 160,
+   "profileOk": true,
+   "spad": 0,
+   "arrivals": 113
+  },
+  {
+   "id": "brussel-charleroi",
+   "ok": true,
+   "zones": 20,
+   "rejected": 1,
+   "osmUsed": 15,
+   "vmin": 40,
+   "vmax": 120,
+   "profileOk": true,
+   "spad": 0,
+   "arrivals": 42
+  },
+  {
+   "id": "brussel-koeln",
+   "ok": true,
+   "zones": 74,
+   "rejected": 8,
+   "osmUsed": 53,
+   "vmin": 30,
+   "vmax": 160,
+   "profileOk": true,
+   "spad": 0,
+   "arrivals": 19
   }
  ]
 }

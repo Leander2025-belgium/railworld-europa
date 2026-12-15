@@ -1,7 +1,7 @@
 # Changelog
 
 ## 9.6 Early Access – BEYOND REALITY (gemerged naar `main` op 2026-12-15; geen publieke volledige ZIP)
-- Snelheidsgegevens: alleen de gevalideerde OSM-imports (17 routes) zitten erin; zie `docs/speed/validated-96-ea.json`. Berlin–Hannover is teruggezet naar de 9.5-gegevens (3 SPAD's in AI-verkeer met de nieuwe zones). De overige routes behouden hun 9.5-snelheden tot hun import gevalideerd is.
+- Snelheidsgegevens: alleen de gevalideerde OSM-imports (25 routes) zitten erin; zie `docs/speed/validated-96-ea.json`. Berlin–Hannover is teruggezet naar de 9.5-gegevens (3 SPAD's in AI-verkeer met de nieuwe zones). De overige routes behouden hun 9.5-snelheden tot hun import gevalideerd is.
 - Voortgang per fase: `docs/PROGRESS-96.md`.
 - Wat niet gedaan is: `LIMITATIONS.md` (sectie 9.6).
 - Tests: `TESTS.md` (sectie 9.6). Beelden en JSON: `docs/tests-9.6/`.

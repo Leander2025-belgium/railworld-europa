@@ -1,12 +1,13 @@
 # Bekende beperkingen – RAILWORLD EUROPE 9.6 (oudere secties onderaan)
 
-## 9.6 BEYOND REALITY: wat gedaan is en wat niet
+## 9.6 EARLY ACCESS (BEYOND REALITY): wat gedaan is en wat niet
+In `main` staat **9.6 Early Access**. De volledige OSM-snelheidsimport is niet afgewacht. Er zit geen publieke volledige ZIP bij.
 Getest in de ontwikkel-sandbox (SwiftShader). **Niets** is getest op de productieserver of op echte GPU's of telefoons.
 Legende: ✅ af en getest · ◐ deels · ✗ niet gedaan.
 
 | § | Onderdeel | Stand | Toelichting |
 |---|---|---|---|
-| 3 | Speed Engine 5.1 | ◐ | De OSM-import loopt in GitHub Actions, maar Overpass is traag: bij het schrijven 18 van de 176 routes. Hervatten door de workflow opnieuw te starten. De vergelijking 9.4/9.5/9.6 komt pas na een volledige import. Er zijn nieuwe veiligheidsfilters voor parallelle sporen. |
+| 3 | Speed Engine 5.1 | ◐ | De OSM-import loopt in GitHub Actions; Overpass is traag. In Early Access zitten alleen de **gevalideerde** imports: 25 routes (`docs/speed/validated-96-ea.json`, script `tools/speed/validate-osm.mjs`). Validatie: snelheidsprofiel 10–320 km/h, 1 uur AI-verkeer zonder SPAD. Berlin–Hannover gaf 3 SPAD's met de nieuwe zones en is teruggezet naar 9.5. Alle andere routes houden hun 9.5-snelheden tot hun import gevalideerd is. De vergelijking 9.4/9.5/9.6 komt pas na een volledige import. |
 | 4 | Graphics 6.0 | ◐ | WebGPU met WebGL2-fallback bestond al (9.x) en is in 9.6 in beide getest. **Niet gedaan:** GI, nieuwe reflecties, HDR-pijplijn en texture streaming. Geen nieuwe GPU-metingen. |
 | 5 | Landscape 4.0 | ◐ | Zwevende lantaarns opgelost en zwevende bomen gemeten (0). Fiets- en veldwegen verbeterd. **Niet gedaan:** het landschap is verder visueel gelijk aan 9.5 (vlak gras in de polder, weinig variatie). |
 | 6–7 | Infrastructuur, doorlopende wereld | ✗ | Geen nieuw werk in 9.6. |
