@@ -1,6 +1,103 @@
-# Testoverzicht – RAILWORLD EUROPE 9.6 (oudere secties onderaan)
+# Testoverzicht – RAILWORLD EUROPE 9.6.1 (oudere secties onderaan)
 
 Alle resultaten zijn echt uitgevoerd in de ontwikkelomgeving: Linux-container, Node 22, Chromium met **SwiftShader (software-rendering)**. Er is geen echte GPU, geen Safari, geen macOS/M4, geen Windows en geen smartphone gebruikt. FPS-waarden uit deze omgeving zeggen niets over echte hardware.
+
+## 9.6.1 Intelligent Driving System (2026-12-15)
+Ruwe resultaten en beelden: `docs/tests-9.6.1/`. "9.6" = `main` op `e4e5d31` met dezelfde testscripts. Alles is werkelijk uitgevoerd.
+
+**1. Reproductie van het PZB-probleem (in-game, Chromium/SwiftShader)**
+- **Opzet:** `tests/e2e/pzb961.cjs`, munchen-garmisch, Desiro HC (Zugart O), vanaf München Hbf, 25 speelminuten, moeilijkheid realistisch.
+- **De bot volgt de HUD** en bedient Wachsam en Frei zoals een speler.
+- **Controle per beeldframe:** de HUD-limiet ligt nooit boven de actuele PZB-bewakingssnelheid.
+
+| | 9.6 | 9.6.1 |
+|---|---|---|
+| PZB-dwangremmingen | **5** (telkens restriktiv 25 km/h, HUD toonde 140) | **0** |
+| Beeldframes met HUD > PZB | ≥ 20 (max. verschil **115 km/h**) | **0** |
+| Afgelegd | 23,6 km | 23,4 km |
+| JS-fouten | 0 | 0 |
+
+**2. HUD 6.0 en noodremdiagnose (beelden 9.6 vs 9.6.1)**
+- **Script:** `tests/e2e/hud961.cjs`. De autopiloot rijdt naar open baan; daarna volgt handmatig een 1000 Hz-beïnvloeding. De bot remt bewust niet, waarop een echte PZB-dwangremming volgt; dan stilstand en Frei.
+- Beelden op desktop (1366×768), tablet en telefoon.
+
+| Moment | 9.6 HUD / PZB (km/h) | 9.6.1 HUD / PZB (km/h) |
+|---|---|---|
+| 1000 Hz-bewaking | 100 / 159, "Volgende limiet —" | 100 / 159, "Volgende 85 km/h · PZB-curve", remmoment |
+| Dwangremming | **140 / 97** | **96 / 96** + diagnosepaneel (oorzaak, zone, snelheden, remdruk, stappen) |
+| Stilstand en na Frei | 140 / 85 | 85 / 85 |
+
+- Beginner toont daarnaast een uitleg: "PZB 1000 Hz: voorsein 'stop verwachten'. Rem binnen 21 s tot 85 km/h …".
+- 0 JS-fouten in alle drie de runs.
+- Bestanden: `96_realistic_*`, `961_realistic_*`, `961_beginner_*`.
+
+**3. Beschermde AI-vloot (Node)**
+- **Script:** `tests/protFleet.mjs`. Elke AI-trein krijgt het beveiligingssysteem van zijn positie met echte magneten en bakens. De AI rijdt op de Speed Authority.
+- 30 speelminuten per route, 19 routes.
+- In 9.6 volgt dezelfde AI de 9.6-limieten zonder Authority, zoals de 9.6-HUD en -autopiloot.
+
+| Route | Systemen | Dwangremmingen 9.6 | 9.6.1 | Sneller dan de bewaking (9.6.1) |
+|---|---|---|---|---|
+| hamburg-hannover | PZB | 45 | 0 | 0 |
+| munchen-garmisch | PZB | 13 | 0 | 0 |
+| berlin-hannover | PZB | 47 | 0 | 0 |
+| brussel-koeln | TBL1+/PZB | 3 | 0 | 0 |
+| oostende-brussel | TBL1+ | 0 | 0 | 0 |
+| antwerpen-rotterdam | TBL1+/ATB-EG | 0 | 0 | 0 |
+| luxembourg-troisvierges | KVB | 4 | 0 | 0 |
+| kobenhavn-odense | ATC | 9 | 0 | 0 |
+| garmisch-innsbruck | PZB | 14 | 0 | 0 |
+| albula | ZSI 127 | 5 | 0 | 0 |
+| basel-zuerich | ZUB | 0 | 0 | 0 |
+| paris-lille | TVM 430/KVB | 42 | 0 | 0 |
+| london-birmingham | AWS/TPWS | 0 | 0 | 0 |
+| milano-bologna | SCMT/ETCS L2 | 6 | 0 | 0 |
+| madrid-zaragoza | ETCS L2/ASFA | 8 | 0 | 0 |
+| stockholm-hallsberg | ETCS L2/ATC-2 | 6 | 0 | 0 |
+| warszawa-krakow | ETCS L2/SHP | 7 | 0 | 0 |
+| praha-ceska-trebova | LS | 49 | 0 | 0 |
+| wien-budapest | EVM/PZB | 25 | 0 | 0 |
+| **Totaal** | 16 systemen | **283** | **0** | **0** |
+
+**4. Unit- en scenariotests**
+- `tests/authority961.test.mjs` (19 tests, in `npm test`).
+- **Zugart per trein:** ICE 3, ICE 4, BR 146, NMBS M7, Desiro HC, TGV.
+- **Scenario's:**
+  - 140 → stop bij rood met Zugart O, M en U, waarbij de bestuurder de Authority volgt: 0 dwangremmingen;
+  - een echte overschrijding geeft nog steeds een dwangremming;
+  - Wachsam (bevestigen en te laat);
+  - vertrek onder restriktiv (85/70 wisselend, einde na 1250 m);
+  - 140 → 45-aankondiging (500 Hz-doel);
+  - nadering van rood met 2000 Hz en Befehl;
+  - Frei geldig en ongeldig, met reden; herstel na noodremming;
+  - opslaan en hervatten tijdens bewaking (snapshot/restore);
+  - LZB-onderdrukking;
+  - systeemkeuze per positie (overgangen);
+  - TBL1+/AWS/ASFA-bakens en LS/EVM-codes;
+  - lange trein (staart in lagere zone);
+  - remassistent en adhesie: droog, nat, sneeuw, blad, ijs;
+  - Signalhaltfall: de test faalt zonder de fix;
+  - HUD-broncontroles: de HUD rekent zelf niets uit, de live limiet per frame, en SIFA onder de autopiloot.
+- **Beschermde vloot in de testsuite:** hamburg-hannover 1200 s, munchen-garmisch 1800 s, brussel-koeln 1200 s; 0 dwangremmingen en 0 keer boven de bewaking.
+
+**5. Berlin–Hannover (SPAD-onderzoek)**
+- **Oorzaak:**
+  - instapsein S310 (Schönhausen (Elbe)) bleef groen na de passage van ICE 5104;
+  - RE 5154 volgde het bezette perronspoor op;
+  - de treinen reden op ~30 m van elkaar;
+  - blokseinen S380/S384/S385 vielen 200–420 m vóór de volger (117 km/h) op rood.
+- **Fix:** Signalhaltfall.
+- **Met de OSM-snelheden:** 0 SPAD bij start om 06, 08, 12, 16 en 19 u. `validate-osm`: ok, 41 zones, 0 SPAD, 139 aankomsten. Daarom zijn de OSM-snelheden terug: `docs/speed/validated-961.json` telt 26 routes.
+
+**6. Regressie**
+- **25 OSM-routes** (`validate-osm`), 9.6 vs 9.6.1: alle geslaagd, SPAD 0 → 0, aankomsten 1350 → 1350.
+- **Alle 175 routes met dienstregeling** (1 u AI vanaf 08:00):
+  - SPAD's **8 → 2**, aankomsten **10156 → 10191**, 0 fouten;
+  - opgelost: hamburg-berlin, lodz-warszawa, warszawa-gdansk, warszawa-poznan;
+  - de 2 resterende (osnabrueck-amersfoort, rotterdam-amsterdam) vallen in de eerste fysicastap na de warme start (zie `LIMITATIONS.md`);
+  - het aantal aankomsten verschilt op 11 routes met −3 tot +17.
+- **`npm test`:** 453/453.
+- **Platformtests met echte PostgreSQL 16:** 41/41.
 
 ## 9.6 Early Access – regressie vóór de merge naar `main` (2026-12-15)
 | Test | Script | Resultaat |

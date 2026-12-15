@@ -48,7 +48,7 @@ Alleen de game is gewijzigd; `platform-server/` en `deploy/` niet. Serverupdate:
 - **Berlin–Hannover:** de gevalideerde OSM-snelheden zijn terug (0 SPAD). `docs/speed/validated-961.json` telt 26 routes.
 
 **Resultaten:** zie `TESTS.md` (9.6.1).
-- Beschermde AI-vloot over 19 routes en 14 systemen, 30 min elk: 283 noodremmingen in 9.6 → 0 in 9.6.1, en 0 keer sneller dan de bewaking.
+- Beschermde AI-vloot over 19 routes en 16 systemen, 30 min elk: 283 noodremmingen in 9.6 → 0 in 9.6.1, en 0 keer sneller dan de bewaking.
 - SPAD's over 175 routes (1 u): 8 → 2. De twee resterende vallen in de eerste fysicastap na de warme start (plaatsingsartefact, ook in 9.6).
 
 ## 9.6 Early Access – BEYOND REALITY (gemerged naar `main` op 2026-12-15; geen publieke volledige ZIP)
