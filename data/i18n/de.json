@@ -519,5 +519,6 @@
  "prof.tablet": "Tablet (iPad/Android)",
  "compat.license": "Nicht in deiner Lizenz enthalten",
  "ctrl.title": "Fahrkartenkontrolle",
- "msg.derailRisk": "Entgleisungsgefahr: viel zu schnell im Bogen – Schnellbremsung"
+ "msg.derailRisk": "Entgleisungsgefahr: viel zu schnell im Bogen – Schnellbremsung",
+ "ctl.gsmrCall": "GSM-R: Fahrdienstleiter rufen"
 }

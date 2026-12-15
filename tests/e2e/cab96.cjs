@@ -17,6 +17,10 @@ const SC = (process.argv[3] || 'oostende-brussel:nmbs_m7:oostende,brussel-koeln:
     const grab = async (tag) => { const r = await p.evaluate(() => { const c = window.__game.cab; if (!c || !c.mfd2) return null; return { png: c.mfd2.cv.toDataURL('image/png'), faults: (c.faults || []).map(f => f.key || f), country: c.spec.country }; });
       if (r) fs.writeFileSync(path.join(OUT, `status_${train}_${tag}.png`), Buffer.from(r.png.split(',')[1], 'base64')); return r && { faults: r.faults, country: r.country }; };
     const out = { route, train, normaal: await grab('normaal') };
+    // GSM-R: seinpost oproepen, antwoord komt na ~3 s uit de echte toestand
+    await p.evaluate(() => window.__game.driverAction('gsmrCall')); await p.waitForFunction(() => window.__game.radio?.log.some(m => m.from === 'post'), null, { timeout: 90000, polling: 500 }).catch(() => {}); await p.waitForTimeout(1500);
+    const gs = await p.evaluate(() => { const c = window.__game.cab, R = window.__game.radio; return { png: c?.gsmr ? c.gsmr.cv.toDataURL('image/png') : null, log: R ? R.log.map(m => m.from + ': ' + m.text) : [] }; });
+    if (gs.png) fs.writeFileSync(path.join(OUT, `gsmr_${train}.png`), Buffer.from(gs.png.split(',')[1], 'base64')); out.gsmr = gs.log; if (!gs.png || !gs.log.some(l => l.startsWith('post:'))) fail++;
     await p.screenshot({ path: path.join(OUT, `cabine_${train}.png`) });
     if (out.normaal) {
       await p.evaluate(() => { const g = window.__game; g.driverAction('panto'); g.D.traction = 0.5; g.D.brake = 0; }); await p.waitForTimeout(2500); out.pantoNeer = await grab('panto_neer');

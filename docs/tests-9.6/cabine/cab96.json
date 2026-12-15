@@ -7,6 +7,10 @@
     "faults": [],
     "country": "BE"
    },
+   "gsmr": [
+    "me: Oproep seinpost…",
+    "post: Sein S2 gesloten: wachten op opening."
+   ],
    "pantoNeer": {
     "faults": [
      "noVoltage",
@@ -30,6 +34,10 @@
     "faults": [],
     "country": "DE"
    },
+   "gsmr": [
+    "me: Ruf Fahrdienstleiter…",
+    "post: Signal S2 zeigt Halt: auf Fahrt warten."
+   ],
    "pantoNeer": {
     "faults": [
      "noVoltage",
@@ -53,6 +61,10 @@
     "faults": [],
     "country": "FR"
    },
+   "gsmr": [
+    "me: Appel au poste…",
+    "post: Signal S2 fermé : attendre l’ouverture."
+   ],
    "pantoNeer": {
     "faults": [
      "noVoltage",

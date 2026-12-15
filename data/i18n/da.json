@@ -513,5 +513,6 @@
  "int.tramBoard": "Stig på kystsporvognen: {name}",
  "int.tramInfo": "Stoppested {name}: afgange",
  "int.tramDrive": "Kør kystsporvognen → {name}",
- "msg.derailRisk": "Afsporingsfare: alt for hurtigt i kurven – nødbremsning"
+ "msg.derailRisk": "Afsporingsfare: alt for hurtigt i kurven – nødbremsning",
+ "ctl.gsmrCall": "GSM-R: kald fjernstyring"
 }

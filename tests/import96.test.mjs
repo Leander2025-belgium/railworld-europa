@@ -47,6 +47,9 @@ test('cabine 9.6: statusscherm in de landstaal en storingen uit de echte toestan
   assert.deepEqual(cabFaults({ ...ok, panto: false }, { electric: true, phys: { hl: 5 }, doors: 0 }), ['noVoltage', 'pantoDown']);
   assert.deepEqual(cabFaults({ ...ok, panto: false }, { electric: false, phys: { hl: 5 }, doors: 0 }), [], 'diesel: geen stroomafnemer');
   assert.deepEqual(cabFaults({ ...ok, reverser: 0 }, { electric: true, phys: { hl: 4.2 }, doors: 1 }), ['doorsTraction', 'noDir', 'lowPipe']);
+  const { gsmrReply, GSMR_TXT } = await import('../src/trains/cab.js');
+  for (const l of ['nl', 'fr']) assert.deepEqual(Object.keys(GSMR_TXT[l]).sort(), Object.keys(GSMR_TXT.de).sort());
+  assert.match(gsmrReply('nl', { atRed: 'S12', delay: 300 }), /S12/); assert.match(gsmrReply('de', { atRed: null, delay: 300 }), /\+5 min/); assert.equal(gsmrReply('fr', { atRed: null, delay: 10 }), GSMR_TXT.fr.ok);
   assert.deepEqual(cabFaults({ ...ok, traction: 0, brake: 0.4 }, { electric: true, phys: { hl: 4.1 }, doors: 0 }), [], 'remmen is geen storing');
   assert.deepEqual(cabFaults({ ...ok, traction: 0 }, { electric: true, emergency: true, phys: { hl: 0 }, doors: 0 }), ['emergency']);
 });
