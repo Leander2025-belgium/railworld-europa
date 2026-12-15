@@ -5,7 +5,7 @@ import * as THREE from 'three';
 import { Cab, cabLang, gsmrReply, GSMR_TXT } from '../trains/cab.js';
 import { buildInterior, floorAt as interiorFloorAt } from '../trains/interior.js';
 import { PZB, LZB, SIFA, NationalATP, atpFor, zugartFor } from '../signalling/protection.js';
-import { speedAuthority, aiAuthority } from '../signalling/authority.js';
+import { speedAuthority, aiAuthority, protectionAuthority } from '../signalling/authority.js';
 import { adviseBrake } from './brakeAdvisor.js';
 import { atpForPosition, ATP92, NEW_SYSTEMS } from '../signalling/systems.js';
 import { targetsAhead, currentLimit, aiControl, limitAt } from '../traffic/driverAI.js';
@@ -396,8 +396,14 @@ export function installDriver(game) {
     const sigVisible = driveMode !== 'expert' || (sig && sig.dist < 900); // Expert: alleen het sein dat de machinist kan zien
     return { auth: A, adv, diag, hint, driveMode, protLog: protLog.slice(-10), dir: sim.dir, cabRear: sim.cabEnd === 'rear', sigHidden: !sigVisible, pzbInfo: !nat ? { ...pzb.limitInfo(), zugart: pzb.zugart, restrictive: pzb.restrictive, suppressed: pzb.suppressed } : null, accel: ph.a };
   }
+  // 9.6.1: de HUD wordt per beeldframe opgebouwd, de Authority per fysicastap. Een magneet/baken in de laatste stap vóór het
+  // frame (traffic.step komt ná de Authority) wordt hier live toegepast: de getoonde toegestane snelheid is nooit hoger dan de bewaking nu.
+  function liveLimit() {
+    const A = game.auth; if (!A) return game.limitNow || 0; if (A.free) return A.v;
+    const cap = protectionAuthority({ pzb: nat ? null : pzb, lzb, nat, sys: atpSys }, sim).cap; return Math.min(A.v, cap);
+  }
   function hudData() {
-    const ph = sim.phys, vk = Math.abs(ph.v) * 3.6; const tg = targetsAhead(game.ctx, sim, 6000);
+    const ph = sim.phys, vk = Math.abs(ph.v) * 3.6; game.limitNow = liveLimit(); const tg = targetsAhead(game.ctx, sim, 6000);
     const wrong = !!(net && net.wrongLine(sim)), sig = wrong ? null : game.infra.mainSignalsAhead(sim.sFront, sim.dir, sim.assign, 4000)[0]; // 9.2: op tegenspoor geen seinen van het eigen spoor
     let nextLim = null; for (const g of tg) if (g.kind === 'limit' || g.kind === 'tsr' || g.kind === 'switch') { if (g.v < (game.limitNow || 999) - 1 && (!nextLim || g.dist < nextLim.dist)) nextLim = g; }
     const stop = sim.nextStop; const w = stopWindow();

@@ -1,5 +1,5 @@
 // 9.6.1 schermafbeeldingen HUD 6.0 + noodremdiagnose (ook bruikbaar op 9.6 ter vergelijking: leest alleen de DOM).
-// Scenario op een Duitse route (PZB): rijden op ~100 km/h → 1000 Hz-beïnvloeding (echte PZB-magneet-API van de cabine) →
+// Scenario op een Duitse route (PZB): autopiloot naar open baan (≥ 80 km/h), dan handmatig → 1000 Hz-beïnvloeding (echte PZB-magneet-API van de cabine) →
 // HUD toont de bewakingscurve als toegestane snelheid; daarna bewust niet remmen → echte PZB-dwangremming → diagnosepaneel
 // → stilstand → Frei → hersteld. Opnamen op desktop, tablet en telefoon. Moeilijkheid via argv (beginner toont uitleg).
 // Gebruik: NODE_PATH=... node tests/e2e/hud961.cjs <uitmap> [route] [trein] [moeilijkheid] [label]
@@ -20,15 +20,17 @@ const { chromium } = require('playwright'); const { serve, BASE, shot } = requir
     await p.goto(BASE + 'index.html'); await p.waitForFunction(() => window.__app?.data, null, { timeout: 90000 });
     await p.evaluate(c => window.__app.start(c), { mode: 'driver', route: ROUTE, trainId: TRAIN, dir: 1, time: 9 * 3600, season: 'summer', weather: 'clear', dynamicWeather: false, difficulty: DIFF, traffic: false, events: false });
     await p.waitForFunction(() => window.__game?.running && window.__game.hud?.trip, null, { timeout: 900000, polling: 1000 });
-    // vrije baan zoeken: trein op ~100 km/h zetten met tractie, deuren dicht; Wachsam wordt door de bot bediend
-    await p.evaluate(() => { const g = window.__game, sim = g.playerTrain, D = g.D; sim.doors = 0; sim.doorTarget = 0; sim.state = 'run'; D.reverser = 1; D.mainSwitch = true; D.panto = true; D.brake = 0; D.master = 0.35; D.traction = 0.35; sim.phys.v = 100 / 3.6;
-      if (g.protection.pzb) g.protection.pzb.reset(); g.__bot = setInterval(() => { const P = g.protection.pzb; if (P.waitAck) g.driverAction('pzbWachsam'); if (Math.abs(sim.phys.v) < 95 / 3.6 && !P.emergency && !g.__noHold) sim.phys.v = 100 / 3.6; }, 100); });
+    // open baan: de autopiloot rijdt de trein volgens de regels weg uit het station tot ≥ 80 km/h op een vak met ≥ 100 km/h en geen beperkend sein binnen 1,5 km
+    await p.evaluate(() => { const g = window.__game; g.playerTrain.autopilot = true; g.playerTrain.autoDoors = true; g.timeScale = 8; g.__bot = setInterval(() => { const P = g.protection.pzb; if (P.waitAck) g.driverAction('pzbWachsam'); }, 100); });
+    await p.waitForFunction(() => { const g = window.__game, sim = g.playerTrain, A = g.auth, H = g.hud; return A && Math.abs(sim.phys.v) * 3.6 > 80 && A.v >= 100 && !g.protection.pzb.m1000 && !g.protection.pzb.m500 && (!H.sig || H.sig.aspect !== 'Hp0' || H.sig.dist > 1500) && (!A.next || A.next.dist > 1500); }, null, { timeout: 1500000, polling: 500 });
+    await p.evaluate(() => { const g = window.__game, sim = g.playerTrain, D = g.D; g.timeScale = 1; sim.autopilot = false; D.reverser = 1; D.brake = 0; D.master = 0.35; D.traction = 0.35; const v0 = Math.abs(sim.phys.v);
+      g.__hold = setInterval(() => { if (!g.__noHold && Math.abs(sim.phys.v) < v0 - 1) sim.phys.v = v0 * sim.dir; }, 100); });
     await p.waitForTimeout(3000); res.steps.cruise = await state(); await snap('1_cruise');
     // 1000 Hz-beïnvloeding: zelfde aanroep als een actieve magneet in de cabine
     await p.evaluate(() => { const g = window.__game; g.__noHold = true; g.protection.pzb.clock = g.time; g.protection.pzb.magnet(1000, true, g.playerTrain.phys); });
     await p.waitForTimeout(6000); res.steps.monitoring = await state(); await snap('2_1000hz');
     // niet remmen → curve wordt overschreden → echte dwangremming
-    await p.evaluate(() => { const g = window.__game, D = g.D; D.master = 0.6; D.traction = 0.6; g.__keep = setInterval(() => { if (!g.protection.pzb.emergency && g.playerTrain.phys.v < 100 / 3.6) g.playerTrain.phys.v = 100 / 3.6; }, 100); });
+    await p.evaluate(() => { const g = window.__game, D = g.D; D.master = 0.6; D.traction = 0.6; g.__keep = setInterval(() => { if (!g.protection.pzb.emergency && Math.abs(g.playerTrain.phys.v) < 100 / 3.6) g.playerTrain.phys.v = 100 / 3.6 * g.playerTrain.dir; }, 100); });
     await p.waitForFunction(() => window.__game.protection.pzb.emergency, null, { timeout: 180000, polling: 250 }).catch(() => {});
     await p.evaluate(() => { clearInterval(window.__game.__keep); const D = window.__game.D; D.master = 0; D.traction = 0; });
     await p.waitForTimeout(1500); res.steps.trip = await state(); await snap('3_trip_diag');

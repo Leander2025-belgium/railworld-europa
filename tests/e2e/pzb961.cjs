@@ -16,11 +16,14 @@ const { chromium } = require('playwright'); const { serve, BASE, shot } = requir
   await p.evaluate(() => {
     const g = window.__game, sim = g.playerTrain; sim.autopilot = true; sim.autoDoors = true; g.timeScale = 10; g.__log = []; g.__viol = []; g.__maxDiff = 0;
     const P = g.protection.pzb, orig = g.modeStep;
+    // controle per beeldframe (zo ziet de speler de HUD): HUD-limiet ≤ actuele PZB-bewakingssnelheid
+    const origF = g.modeFrame; g.modeFrame = (dt) => { const r = origF(dt); g.__chkF(); return r; };
+    g.__chkF = () => { const H = g.hud; if (!H) return; const pl = typeof P.limit === 'function' ? P.limit() : Infinity; const hudLim = H.limit;
+      if (g.atpSys === 'PZB' && Number.isFinite(pl) && hudLim > pl + 0.5) { g.__maxDiff = Math.max(g.__maxDiff, hudLim - pl); if (g.__viol.length < 20) g.__viol.push({ t: Math.round(g.time), s: Math.round(sim.sFront), hud: Math.round(hudLim), pzb: Math.round(pl), v: Math.round(H.v), restr: !!P.restrictive }); } };
     g.modeStep = (h) => {
       if (P.waitAck) g.driverAction('pzbWachsam');
       orig(h);
-      const H = g.hud; if (!H) return; const pl = typeof P.limit === 'function' ? P.limit() : Infinity; const hudLim = H.limit;
-      if (g.atpSys === 'PZB' && Number.isFinite(pl) && hudLim > pl + 0.5) { g.__maxDiff = Math.max(g.__maxDiff, hudLim - pl); if (g.__viol.length < 20) g.__viol.push({ t: Math.round(g.time), s: Math.round(sim.sFront), hud: Math.round(hudLim), pzb: Math.round(pl), v: Math.round(H.v), restr: !!P.restrictive }); }
+      const pl = typeof P.limit === 'function' ? P.limit() : Infinity, hudLim = g.hud ? g.hud.limit : 0;
       if (P.emergency && !g.__tripSeen) { g.__tripSeen = true; g.__log.push({ t: Math.round(g.time), s: Math.round(sim.sFront), reason: P.reason, hudLimit: Math.round(hudLim), v: Math.round(Math.abs(sim.phys.v) * 3.6), pzbLimit: Math.round(pl), restrictive: !!P.restrictive, m1000: !!P.m1000, m500: !!P.m500, lamps: P.lamps() }); }
       if (!P.emergency) g.__tripSeen = false;
       // bot herstelt na een noodremming zoals een speler: stilstand → Frei

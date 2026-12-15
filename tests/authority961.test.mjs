@@ -151,6 +151,8 @@ test('remassistent: regen/sneeuw verlengt de remweg; waarschuwt bij onvoldoende 
 test('HUD toont de Speed Authority (nooit een eigen, hogere toegestane snelheid)', () => {
   const drv = fs.readFileSync(new URL('../src/gameplay/driver.js', import.meta.url), 'utf8'); const hud = fs.readFileSync(new URL('../src/ui/drivingHud.js', import.meta.url), 'utf8');
   assert.match(drv, /const lim = auth\.v;[^\n]*game\.limitNow = lim;/); assert.match(drv, /limit: game\.limitNow \|\| 0/);
+  // per beeldframe: de HUD past de actuele beveiligingslimiet live toe (magneet in de laatste fysicastap vóór het frame)
+  assert.match(drv, /function liveLimit\(\)[^]*?protectionAuthority\([^]*?Math\.min\(A\.v, cap\)/); assert.match(drv, /function hudData\(\) \{[^\n]*\n[^\n]*game\.limitNow = liveLimit\(\);/);
   assert.doesNotMatch(hud, /currentLimit|limitAt\(/, 'HUD rekent zelf geen limiet uit'); assert.match(hud, /const v = H\.v, lim = H\.limit/);
 });
 
