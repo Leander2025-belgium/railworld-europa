@@ -7,6 +7,7 @@ import * as THREE from 'three';
 import { buildInterior, drawInteriorScreen, floorAt as interiorFloor } from '../trains/interior.js';
 import { ORIGIN } from '../world/origin.js';
 import { audio } from '../audio/audio.js';
+import { PRIO } from '../audio/announcer.js';
 import { stationText, joinText } from './announce.js';
 import { clamp, fmtTime, bus, mulberry } from '../core/util.js';
 import { t } from '../core/i18n.js';
@@ -126,7 +127,7 @@ export function installPassenger(game) {
     game.clearObstruction = () => { if (!cs.obstruction) return false; const sp = P.space; if (sp?.kind !== 'car' || sp.ci !== cs.obstruction.ci) return false; if (Math.abs(P.p.x - cs.obstruction.door.d.x) > 2) return false; cs.obstruction = null; game.score.conductor += 20; say('cond.cleared', null, 'good'); return true; };
     game.announcements = () => { const nx = sim.nextStop; const st = game.infra.stationById[nx?.station] || game.infra.stationById[sim.run.stops[Math.max(0, sim.stopIdx - 1)]?.station]; /* 9.4: in de taal van de streek waar de trein rijdt */ const A = (id, key, vars, ok) => { const parts = stationText(key, st, vars); return { id, de: joinText(parts), parts, ok }; };
       const L = [A('next', 'next', { st: nx?.name || '' }, () => sim.state === 'run' && !cs.annNext), A('arriving', 'arriving', { st: nx?.name || '', side: (sim.assign[nx?.station]?.doorSide || 1) > 0 ? 'right' : 'left' }, () => nx && Math.abs(sim.sFront - (sim.stopTarget ?? 1e9)) < 2500), A('welcome', 'welcome', { line: sim.run.line || '', dest: sim.run.dest }, () => sim.stopIdx <= 1), A('delay', 'delay', { min: Math.max(1, Math.round(sim.delay / 60)) }, () => sim.delay > 180), A('bistro', 'bistro', {}, () => true)]; return L; };
-    game.doAnnouncement = (a) => { const fire = () => bus.emit('announce', { de: a.de, txt: '' }); if (a.parts) audio.announceParts(a.parts, fire); else audio.announce(a.de, fire); const good = a.ok(); game.score.announcements++; game.score.conductor += good ? 15 : -5; if (a.id === 'next') cs.annNext = true; say(good ? 'cond.annGood' : 'cond.annBad', null, good ? 'good' : 'bad'); };
+    game.doAnnouncement = (a) => { const fire = () => bus.emit('announce', { de: a.de, txt: '' }); const o = { channel: 'train', train: sim, prio: PRIO.service, key: 'cond|' + a.id + '|' + sim.id + '|' + sim.stopIdx, cooldown: 60 }; if (a.parts) audio.announceParts(a.parts, fire, o); else audio.announce(a.de, fire, 'de-DE', o); const good = a.ok(); game.score.announcements++; game.score.conductor += good ? 15 : -5; if (a.id === 'next') cs.annNext = true; say(good ? 'cond.annGood' : 'cond.annBad', null, good ? 'good' : 'bad'); };
     // willekeurig incident
     game.incidentT = 600 + rnd() * 900;
   }
@@ -149,18 +150,27 @@ export function installPassenger(game) {
     // prompt
     const it = P.sitting ? { kind: 'stand' } : P.nearest(interactables(), 1.6); bus.emit('prompt', it ? t('int.' + it.kind, { name: it.name || '' }) : null);
     // interieurschermen
-    if (P.space.kind === 'car') { game.scrT = (game.scrT || 0) - dt; if (game.scrT <= 0) { game.scrT = 1; const sim = P.space.view.sim; const nx = sim.nextStop; const l1 = nx ? joinText(stationText('next', game.infra.stationById[nx.station], { st: nx.name })).replace(/\.(?= —|$)/g, '') : sim.run.dest; const l2 = `${fmtTime(game.time, false)}  ${Math.round(Math.abs(sim.phys.v) * 3.6)} km/h  ${sim.run.line || sim.id} → ${sim.run.dest}`; for (const c of P.space.view.cars) if (c.I) drawInteriorScreen(c.I, l1, l2); } }
+    if (P.space.kind === 'car') { game.scrT = (game.scrT || 0) - dt; if (game.scrT <= 0) { game.scrT = 1; const sim = P.space.view.sim; const nx = sim.nextStop; const l1 = nx ? joinText(stationText('next', game.infra.stationById[nx.station], { st: nx.name })).replace(/\.(?= —|$)/g, '') : sim.run.dest; const l2 = `${fmtTime(game.time, false)}  ${Math.round(Math.abs(sim.phys.v) * 3.6)} km/h  ${sim.run.line || sim.id} → ${sim.run.dest}`; void l1; void l2; /* 9.6.2: de binnenschermen worden door TrainView.updateDisplays getekend (dienstregeling + status) */ } }
     // kaartcontrole voor de speler-passagier
     if (!conductor && game.passengerTrain && game.ticketCheckDue && game.time > game.ticketCheckDue) { game.ticketCheckDue = null; bus.emit('ui:controlPlayer', { tickets: game.tickets, train: game.passengerTrain }); }
     // conducteur: incident
     if (conductor) { game.incidentT -= dt * game.timeScale; if (game.incidentT < 0 && !game.conductorState.incident) { game.conductorState.incident = { kind: 'medical', at: game.time }; say('cond.incident', null, 'bad'); } }
     game.hud = { mode: game.mode, space: P.space.kind, train: game.passengerTrain || game.playerTrain, station: P.space.kind === 'station' ? P.space.sv.st : null, sitting: !!P.sitting, conductor: conductor ? { ...game.score, state: game.conductorState } : null };
   };
+  // 9.6.2: automatische treinomroepen voor de reiziger (in de taal van de streek), via de omroepwachtrij (geen overlap/herhaling)
+  if (!conductor) {
+    const pa = (key, kind, sim, st, vars, prio = PRIO.info) => { const parts = kind.flatMap(k => stationText(k, st, vars)); audio.announceParts(parts, () => bus.emit('announce', { de: joinText(parts), txt: joinText(parts) }), { channel: 'train', train: sim, prio, key: key + '|' + sim.id }); };
+    bus.on('traffic', ({ type, d }) => { if (game.running === false) return; const sim = game.passengerTrain; if (!sim) return;
+      if (type === 'doorsOpen' && d === sim && sim.state === 'dwell') { const stop = sim.run.stops[sim.stopIdx]; const st = stop && game.infra.stationById[stop.station]; if (!st) return; const last = sim.stopIdx >= sim.run.stops.length - 1; pa('gap|' + stop.station, last ? ['mindGap', 'leaveNothing'] : ['mindGap'], sim, st, {}, PRIO.safety); }
+      if (type === 'depart' && d?.train === sim) { const nx = sim.nextStop; const st = nx && game.infra.stationById[nx.station]; if (!st) return;
+        if (sim.stopIdx <= 1 && !sim._welcomed) { sim._welcomed = true; pa('wel', sim.delay > 180 ? ['welcome', 'delay'] : ['welcome'], sim, st, { line: sim.run.line || sim.run.id, dest: sim.run.dest, min: Math.max(1, Math.round(sim.delay / 60)) }); }
+        else pa('nx|' + nx.station, ['next'], sim, st, { st: nx.name }); } });
+  }
   // aankondigingen voor de passagier
   let annStop = null;
   game.modeStep = (h) => {
     const sim = game.passengerTrain || (conductor ? game.playerTrain : null); if (!sim) return;
     const nx = sim.nextStop; if (!nx || sim.state !== 'run') return; const d = sim.dir * ((sim.stopTarget ?? nx.s) - sim.sFront);
-    if (!conductor && d < 1800 && d > 0 && annStop !== sim.id + nx.station) { annStop = sim.id + nx.station; const side = (sim.assign[nx.station]?.doorSide || 1) > 0 ? 'right' : 'left'; const last = nx.dep == null; const parts = stationText(last ? 'terminus' : 'arriving', game.infra.stationById[nx.station], { st: nx.name, side }); audio.announceParts(parts, () => bus.emit('announce', { de: joinText(parts), txt: t('ann.arriving', { st: nx.name, side: t('side.' + side) }) })); }
+    if (!conductor && d < 1800 && d > 0 && annStop !== sim.id + nx.station) { annStop = sim.id + nx.station; const side = (sim.assign[nx.station]?.doorSide || 1) > 0 ? 'right' : 'left'; const last = nx.dep == null; const parts = stationText(last ? 'terminus' : 'arriving', game.infra.stationById[nx.station], { st: nx.name, side }); audio.announceParts(parts, () => bus.emit('announce', { de: joinText(parts), txt: t('ann.arriving', { st: nx.name, side: t('side.' + side) }) }), { channel: 'train', train: sim, prio: PRIO.service, key: 'arr|' + sim.id + '|' + nx.station }); }
   };
 }

@@ -5,6 +5,7 @@ import { carTemplate, makePantograph, setPantograph, wheelsetGeo, WHEEL_MAT, LAM
 import { ORIGIN } from '../world/origin.js';
 import { clamp } from '../core/util.js';
 import { canvasTexture } from '../rendering/textures.js';
+import { styleFor, displayContent, drawDisplay, displayLang, displayBrightness } from './displays.js';
 export const GAP = 0.9;
 const lampGeo = new THREE.SphereGeometry(0.1, 10, 8); lampGeo.userData.shared = true;
 const doorGeoCache = {}; const doorMat = {};
@@ -15,7 +16,8 @@ export class TrainView {
   constructor(sim, catalog, scene) {
     this.sim = sim; this.scene = scene; const spec = { ...sim.spec, carLengths: catalog.carLengths };
     this.cars = []; this.root = new THREE.Group(); this.root.name = 'train:' + sim.id; scene.add(this.root);
-    this.dispTex = this.makeDisplay(sim); this.dispMat = new THREE.MeshBasicMaterial({ map: this.dispTex, toneMapped: false });
+    // 9.6.2 Dynamic Train Displays: kop (voor/achter), zijkant en binnen; inhoud uit de rit en de treinstatus
+    this.style = styleFor(sim.spec.id, sim.run?.cc); this.disp = { front: this.mkDisp(512, 64), side: this.mkDisp(512, 80), inside: this.mkDisp(768, 128) }; this.dispT = 0; this.dispTex = this.disp.side.tex; this.dispMat = this.disp.side.mat;
     spec.formation.forEach((code, i) => {
       const T = carTemplate(code, spec); const g = new THREE.Group(); const body = new THREE.Group(); if (T.flip) body.rotation.y = Math.PI; g.add(body);
       const glass = []; /* 9.6: ruiten (LOD0/1) voor de doorkijk naar het interieur */ if (T.lodParts) { const lod = new THREE.LOD(); T.lodParts.forEach((parts, i) => { const lg = new THREE.Group(); for (const p of parts) { const m = new THREE.Mesh(p.geo, p.mat); m.castShadow = i < 2; m.receiveShadow = true; lg.add(m); if (p.mat === TRAIN_GLASS && i < 2) glass.push(m); } lod.addLevel(lg, [0, 70, 220][i]); }); lod.name = 'glb'; body.add(lod); }
@@ -26,15 +28,24 @@ export class TrainView {
       if (T.steamWheels) for (const [x, r] of T.steamWheels) for (const sd of [1, -1]) { const m = new THREE.Mesh(steamWheelGeo, new THREE.MeshStandardMaterial({ color: 0xa8151a, roughness: 0.55 })); m.scale.set(r, r, 1); m.position.set(x, r, sd * 1.15); body.add(m); const sp = new THREE.Mesh(new THREE.BoxGeometry(1.9 * r, 0.12, 0.17), new THREE.MeshStandardMaterial({ color: 0x111111 })); m.add(sp); const sp2 = sp.clone(); sp2.rotation.z = Math.PI / 2; m.add(sp2); wheels.push({ m, r, steam: true }); }
       const pantos = T.pantos.map(p => { const pg = makePantograph(); pg.position.set(p.x, p.y, 0); body.add(pg); return { g: pg, y: p.y, up: 0.15 }; });
       const lamps = {}; for (const e of ['f', 'r']) { lamps[e] = { w: [], r: [] }; for (const t of ['w', 'r']) for (const p of T.lights[e][t]) { const m = new THREE.Mesh(lampGeo, t === 'w' ? LAMP.head : LAMP.tail); m.position.set(...p); m.visible = false; body.add(m); lamps[e][t].push(m); } }
+      // kopschermen: bij elke cabinekant (witte koplampen), boven de bovenste koplamp, naar buiten gericht
+      for (const e of ['f', 'r']) { const W0 = T.lights[e].w; if (!W0.length || T.kind === 'wagon') continue; const top = W0.reduce((a, b) => b[1] > a[1] ? b : a); const fd = new THREE.Mesh(new THREE.PlaneGeometry(1.25, 0.16), this.disp.front.mat); fd.position.set(top[0] + (e === 'f' ? 0.02 : -0.02), top[1] + 0.3, 0); fd.rotation.y = e === 'f' ? Math.PI / 2 : -Math.PI / 2; fd.userData.frontDisp = true; body.add(fd); }
       if (T.kind === 'coach' && T.doors.length) for (const sd of [1, -1]) { const dsp = new THREE.Mesh(new THREE.PlaneGeometry(1.1, 0.18), this.dispMat); const dx = T.doors[0].x + (T.doors[0].x > 0 ? -1.2 : 1.2); dsp.position.set(dx, T.by + (T.deck2 ? 3.4 : 2.25), sd * (T.W / 2 + 0.025)); if (sd < 0) dsp.rotation.y = Math.PI; body.add(dsp); }
       this.root.add(g); this.cars.push({ g, body, T, doors, wheels, pantos, lamps, L: T.L, flip: T.flip, glass });
     });
     this.len = this.cars.reduce((a, c) => a + c.L, 0) + GAP * (this.cars.length - 1);
     this.setLights(); this.pantoT = 0;
   }
-  makeDisplay(sim) {
-    const r = sim.run; const txt = (r.line ? r.line.replace(' ', '') + ' ' : '') + (r.dest || '');
-    return canvasTexture(512, 80, (g) => { g.fillStyle = '#050505'; g.fillRect(0, 0, 512, 80); g.fillStyle = '#ffa31a'; g.font = 'bold 44px Arial'; g.textBaseline = 'middle'; g.fillText(txt.slice(0, 22), 12, 42); });
+  mkDisp(w, h) { const cv = typeof document !== 'undefined' ? document.createElement('canvas') : null; if (!cv) return { cv: null, ctx: null, tex: new THREE.Texture(), mat: new THREE.MeshBasicMaterial() }; cv.width = w; cv.height = h; const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4; const mat = new THREE.MeshBasicMaterial({ map: tex, toneMapped: false }); return { cv, ctx: cv.getContext('2d'), tex, mat }; }
+  // schermen bijwerken: 4×/s, alleen dicht bij de camera (dist in m); binnenschermen alleen als het interieur bestaat
+  updateDisplays(dt, now, night, dist, infra, tReal) {
+    this.dispT -= dt; if (this.dispT > 0 && !this.dispForce) return; this.dispForce = false; this.dispT = dist < 120 ? 0.25 : dist < 400 ? 0.5 : 2.5;
+    if (dist > 600 && this.dispDrawn) return; this.dispDrawn = true;
+    const sim = this.sim, run = sim.run || {}, nx = run.stops ? run.stops[sim.stopIdx] : null; const st = nx && infra ? infra.stationById[nx.station] : null;
+    const lang = displayLang(this.style, st); const status = { stopIdx: sim.stopIdx ?? 0, state: sim.state, delay: sim.delay || 0 }; const t = tReal ?? now;
+    this.lastContent = {};
+    for (const k of ['front', 'side', 'inside']) { const D = this.disp[k]; if (!D.ctx) continue; if (k === 'inside' && !this.cars.some(c => c.I)) continue; const c = displayContent(run, status, k, now, lang); this.lastContent[k] = c; drawDisplay(D.ctx, D.cv.width, D.cv.height, c, this.style, t); D.tex.needsUpdate = true; D.mat.color.setScalar(displayBrightness(night)); }
+    for (const c of this.cars) if (c.I?.screen && this.disp.inside.ctx) { const S = c.I.screen; if (S.ctx !== this.disp.inside.ctx) { S.ctx.drawImage(this.disp.inside.cv, 0, 0, S.cv.width, S.cv.height); S.tex.needsUpdate = true; } }
   }
   setLights(night = 0) {
     const first = this.cars[0], last = this.cars[this.cars.length - 1];
@@ -69,7 +80,7 @@ export class TrainView {
     for (const c of this.cars) for (const p of c.pantos) { const target = (up && p === chosen) ? 5.55 - p.y : 0.15; p.up += clamp(target - p.up, -1.5 * dt, 0.9 * dt); setPantograph(p.g, p.up); }
   }
   setVisible(v) { this.root.visible = v; }
-  dispose() { this.scene.remove(this.root); this.root.traverse(o => { if (o.isMesh && o.geometry && !o.geometry.userData.shared && !this.cars.some(c => c.T.parts.some(p => p.geo === o.geometry)) && !Object.values(doorGeoCache).includes(o.geometry)) o.geometry.dispose(); }); this.dispTex.dispose(); this.dispMat.dispose(); }
+  dispose() { this.scene.remove(this.root); this.root.traverse(o => { if (o.isMesh && o.geometry && !o.geometry.userData.shared && !this.cars.some(c => c.T.parts.some(p => p.geo === o.geometry)) && !Object.values(doorGeoCache).includes(o.geometry)) o.geometry.dispose(); }); for (const k in this.disp) { this.disp[k].tex.dispose(); this.disp[k].mat.dispose(); } }
   carAt(i) { return this.cars[i]; }
   frontCar() { return this.cars[0]; }
 }

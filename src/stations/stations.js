@@ -12,6 +12,7 @@ import { landmarkFor, terminusSide, headSide } from './landmarks.js';
 import { finalizeWalk } from './walk.js';
 import { Vertical } from './vertical.js';
 import { boardLabels } from '../gameplay/announce.js';
+import { drawHallBoard, drawPlatformBoard } from './boards.js';
 import { buildConcourse } from './concourse.js';
 // loketten en winkels per land (5.0): geen DB-branding meer in België, Nederland, Frankrijk, ...
 const BRAND = { DE: ['DB Reisezentrum', '#ec0016', ['Bäckerei', 'Kiosk']], AT: ['ÖBB Reisezentrum', '#e2002a', ['Bäckerei', 'Trafik']], CH: ['SBB Reisezentrum', '#eb0000', ['Bäckerei', 'Kiosk']], BE: ['NMBS Tickets & Info', '#0069b4', ['Bakkerij', 'Dagbladhandel']], NL: ['NS Service', '#ffc917', ['Bakkerij', 'Kiosk']], FR: ['SNCF Boutique', '#82be00', ['Boulangerie', 'Presse']], LU: ['CFL Guichet', '#0099d8', ['Boulangerie', 'Presse']], DK: ['DSB Billetsalg', '#b41730', ['Bageri', 'Kiosk']] };
@@ -144,8 +145,8 @@ export class StationView {
   dsa(tr, x, z, sg) { // dynamische perronaanwijzer (vertrekinformatie per spoor)
     const cv = document.createElement('canvas'); cv.width = 1024; cv.height = 200; const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace; this.textures.push(tex);
     const m = new THREE.MeshBasicMaterial({ map: tex, toneMapped: false });
-    for (const xx of [x - 60, x + 60]) { const g = new THREE.Group(); g.position.set(xx, PH, z); this.group.add(g); for (const zz of [-0.35, 0.35]) { const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 2.9, 8), mat('galv')); pole.position.set(zz * 3, 1.45, 0); pole.position.x = zz * 4; g.add(pole); } const housing = new THREE.Mesh(new THREE.BoxGeometry(3.2, 0.72, 0.16), mat('dark')); housing.position.y = 3.0; g.add(housing); for (const s of [1, -1]) { const p = new THREE.Mesh(new THREE.PlaneGeometry(3.05, 0.6), m); p.position.set(0, 3.0, s * 0.085); if (s < 0) p.rotation.y = Math.PI; g.add(p); } g.rotation.y = 0; }
-    this.displays.push({ kind: 'dsa', tr, cv, ctx: cv.getContext('2d'), tex });
+    const gs = []; for (const xx of [x - 60, x + 60]) { const g = new THREE.Group(); g.position.set(xx, PH, z); this.group.add(g); gs.push(g); for (const zz of [-0.35, 0.35]) { const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 2.9, 8), mat('galv')); pole.position.set(zz * 3, 1.45, 0); pole.position.x = zz * 4; g.add(pole); } const housing = new THREE.Mesh(new THREE.BoxGeometry(3.2, 0.72, 0.16), mat('dark')); housing.position.y = 3.0; g.add(housing); for (const s of [1, -1]) { const p = new THREE.Mesh(new THREE.PlaneGeometry(3.05, 0.6), m); p.position.set(0, 3.0, s * 0.085); if (s < 0) p.rotation.y = Math.PI; g.add(p); } g.rotation.y = 0; }
+    this.displays.push({ kind: 'dsa', tr, cv, ctx: cv.getContext('2d'), tex, mesh: gs[0] });
   }
   // ---- toegang ----
   buildAccess() {
@@ -326,11 +327,11 @@ export class StationView {
     const fz = new THREE.Vector3(0, 0, 1.0).applyAxisAngle(new THREE.Vector3(0, 1, 0), rot);
     this.inter.push({ kind: 'ticket', x: x + fz.x, y, z: z + fz.z });
   }
-  board(x, y, z, rot, w) {
+  board(x, y, z, rot, w, kind = 'board', inter = true) {
     const cv = document.createElement('canvas'); cv.width = 1024; cv.height = 512; const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace; this.textures.push(tex);
     const p = new THREE.Mesh(new THREE.PlaneGeometry(w, w / 2), new THREE.MeshBasicMaterial({ map: tex, toneMapped: false })); p.position.set(x, y, z); p.rotation.y = rot; this.group.add(p);
     const fr = new THREE.Mesh(new THREE.BoxGeometry(w + 0.3, w / 2 + 0.3, 0.2), mat('dark')); fr.position.set(x, y, z); fr.rotation.y = rot; fr.translateZ(-0.12); this.group.add(fr);
-    this.displays.push({ kind: 'board', cv, ctx: cv.getContext('2d'), tex });
+    this.displays.push({ kind, cv, ctx: cv.getContext('2d'), tex, mesh: p }); if (!inter) return p;
     const fz = new THREE.Vector3(0, 0, 4).applyAxisAngle(new THREE.Vector3(0, 1, 0), rot); this.inter.push({ kind: 'board', x: x + fz.x, y: y - 4, z: z + fz.z });
   }
   buildFurniture() {
@@ -361,21 +362,13 @@ export class StationView {
     }
   }
   // ---- displays bijwerken ----
-  updateDisplays(deps, now, lang) {
+  updateDisplays(deps, now, lang, tReal = 0, arrs = null) { // 9.6.2: borden per land (boards.js), gelokaliseerd, met binnenrijdende/afgeschafte treinen en spoorwijzigingen
     for (const d of this.displays) {
-      const c = d.ctx, W = d.cv.width, H = d.cv.height;
-      if (d.kind === 'board') {
-        c.fillStyle = '#0a2a5c'; c.fillRect(0, 0, W, H); c.fillStyle = '#fff'; c.font = 'bold 38px Arial'; const BL = this._bl || (this._bl = boardLabels(this.st)); c.fillText(BL.title, 24, 50); c.textAlign = 'right'; c.fillText(fmtHM(now), W - 24, 50); if (deps.live) { c.font = 'bold 20px Arial'; c.fillStyle = deps.live.kind === 'realtime' ? '#ffd54a' : '#9fc0ff'; c.fillText((deps.live.kind === 'realtime' ? '● LIVE ' : '○ GEPLAND ') + (deps.live.source || ''), W - 190, 50); c.fillStyle = '#fff'; } c.textAlign = 'left';
-        c.font = '22px Arial'; c.fillStyle = '#9fc0ff'; c.fillText(BL.time, 24, 86); c.fillText(BL.train, 140, 86); c.fillText(BL.dest, 330, 86); c.textAlign = 'right'; c.fillText(BL.track, W - 24, 86); c.textAlign = 'left';
-        deps.slice(0, 9).forEach((dp, i) => { const y = 124 + i * 42; c.fillStyle = i % 2 ? '#0d3270' : '#0a2a5c'; c.fillRect(0, y - 30, W, 42); c.fillStyle = '#fff'; c.font = 'bold 26px Arial'; c.fillText(fmtHM(dp.time), 24, y); c.fillText(dp.train, 140, y); c.fillText(dp.dest.slice(0, 24), 330, y); c.textAlign = 'right'; c.fillText(dp.track || '', W - 30, y); c.textAlign = 'left'; if (dp.delay > 60) { c.fillStyle = '#ffd400'; c.font = 'bold 22px Arial'; c.fillText('+' + Math.round(dp.delay / 60), 95, y - 2); } if (dp.note) { c.fillStyle = '#ffd400'; c.font = '20px Arial'; c.fillText(dp.note, 680, y); } });
-      } else if (d.kind === 'dsa') {
-        const dp = deps.find(x => x.trackId === d.tr.id);
-        c.fillStyle = '#0a2a5c'; c.fillRect(0, 0, W, H); c.fillStyle = '#fff';
-        if (dp) { c.font = 'bold 56px Arial'; c.fillText(fmtHM(dp.time), 24, 72); c.font = 'bold 44px Arial'; c.fillText(dp.train, 210, 70); c.font = 'bold 60px Arial'; c.fillText(dp.dest.slice(0, 22), 210, 150); c.font = '26px Arial'; c.fillStyle = '#c6d6ff'; c.fillText(dp.via ? (this._bl || (this._bl = boardLabels(this.st))).via + ' ' + dp.via : '', 470, 66); if (dp.delay > 60 || dp.note) { c.fillStyle = '#ffd400'; c.fillRect(0, 168, W, 32); c.fillStyle = '#0a2a5c'; c.font = 'bold 26px Arial'; c.fillText(dp.note || ('ca. ' + Math.round(dp.delay / 60) + ' Minuten später'), 24, 194); } }
-        else { c.font = 'bold 44px Arial'; c.fillText((this._bl || (this._bl = boardLabels(this.st))).track + ' ' + d.tr.no, 24, 110); }
-        c.textAlign = 'right'; c.font = 'bold 90px Arial'; c.fillStyle = '#fff'; c.fillText(d.tr.no, W - 20, 120); c.textAlign = 'left';
-      }
-      d.tex.needsUpdate = true;
+      const c = d.ctx, W = d.cv.width, H = d.cv.height; c.save();
+      if (d.kind === 'board') drawHallBoard(c, W, H, deps, this.st, now, deps.live, tReal);
+      else if (d.kind === 'arrivals') drawHallBoard(c, W, H, arrs || [], this.st, now, null, tReal, 'arr');
+      else if (d.kind === 'dsa') drawPlatformBoard(c, W, H, deps.filter(x => x.trackId === d.tr.id), this.st, d.tr.no, now, tReal);
+      c.restore(); d.tex.needsUpdate = true;
     }
     if (this.clocks) { const h = (now / 3600) % 12, m = (now / 60) % 60; for (const k of this.clocks) { k.h1.rotation.z = -h / 12 * Math.PI * 2; k.h2.rotation.z = -m / 60 * Math.PI * 2; } }
   }
