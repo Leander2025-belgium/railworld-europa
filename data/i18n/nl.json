@@ -746,5 +746,7 @@
  "pzb.why.in500": "binnen de 500 Hz-bewaking is vrijgeven niet toegestaan",
  "pzb.why.before700": "vrijgeven pas 700 m na de 1000 Hz-magneet (nog {m} m)",
  "pzb.why.none": "er is geen bewaking om te beëindigen",
- "dh.k.pzb500": "PZB 500 Hz-magneet"
+ "dh.k.pzb500": "PZB 500 Hz-magneet",
+ "dh.k.beacon": "baken vóór rood sein",
+ "dh.k.code": "lagere cabinecode"
 }

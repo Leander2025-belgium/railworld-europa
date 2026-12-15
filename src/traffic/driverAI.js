@@ -62,6 +62,7 @@ export function targetsAhead(ctx, t, range = 7000) {
   if (t.stopTarget != null) { const dist = d * (t.stopTarget - s0); if (dist > -30 && dist < range + 2000) out.push({ dist, v: 0, kind: 'stop' }); }
   if (ctx.ilk && !t.ignoreSignals) {
     for (const { sg, dist } of ctx.infra.mainSignalsAhead(s0, d, t.assign, range + 1500)) {
+      if (dist <= 0) continue; // 9.6.1: sein al gepasseerd (valt op stop doordat de eigen trein het blok bezet) – geen doel meer (vals ETCS-EoA/remcurve naar 0)
       if (sg.aspect === 'Hp0' || (sg.aspect === 'Zs1' && t.zs1Signal !== sg.id)) { out.push({ dist: dist - 12, v: 0, kind: 'signal', sg }); break; }
     }
   }
@@ -83,14 +84,15 @@ export function aiControl(ctx, t, opts = {}) {
   // werkelijk haalbare vertraging: remkracht is gedimensioneerd op de leeg-massa; beladen massa en afdalende helling verminderen ze
   const down = 9.81 * Math.max(0, -(t.gradeNow || 0)), mRatio = ph.mass > 0 ? Math.min(1, spec.massT * 1000 / ph.mass) : 1;
   const effDec = Math.max(0.15, spec.serviceDecel * mRatio - down);
-  const bPlan = Math.max(0.12, Math.min(0.55, spec.serviceDecel * 0.6 * mRatio) - down) * (ctx.adhesion < 0.8 ? 0.75 : 1);
-  const A = t.atpAuth; // 9.6.1: bewaakte snelheid van de treinbeveiliging (PZB-curve, LZB, nationaal systeem) – zelfde bron als de HUD
+  const bOwn = Math.max(0.12, Math.min(0.55, spec.serviceDecel * 0.6 * mRatio) - down) * (ctx.adhesion < 0.8 ? 0.75 : 1);
+  const A = t.atpAuth, C = A?.curve; // 9.6.1: nooit scherper plannen dan de remcurve van de actieve beveiliging // 9.6.1: bewaakte snelheid van de treinbeveiliging (PZB-curve, LZB, nationaal systeem) – zelfde bron als de HUD
   const vl = Math.max(0, Math.min(opts.vCap ?? currentLimit(ctx, t), A?.cap ?? Infinity) / 3.6 - 0.6);
   const lag = ({ ep: 0.8, P: 2.2, G: 9, R: 2 })[spec.brakeSystem || 'P'] * (ph.c < 0.5 ? 1 : 0.4); // remopbouwtijd
   let target = vl, areq = 0;
   for (const g of (A?.targets?.length ? targetsAhead(ctx, t, opts.range ?? (spec.serviceDecel < 0.6 ? 9000 : 6500)).concat(A.targets) : targetsAhead(ctx, t, opts.range ?? (spec.serviceDecel < 0.6 ? 9000 : 6500)))) {
     const vt = Math.max(0, g.v / 3.6 - (g.v > 0 ? 0.7 : 0));
-    const margin = (g.v > 0 ? 40 : 1.0) + v * lag;
+    const cv = C && g.kind !== 'stop', bPlan = cv ? Math.min(bOwn, C.b) : bOwn;
+    const margin = (g.v > 0 ? 40 : 1.0) + v * lag + (cv ? C.off + v * C.shift : 0);
     const dist = Math.max(0, g.dist - margin);
     const vb = Math.sqrt(vt * vt + 2 * bPlan * dist);
     if (vb < target) target = vb;

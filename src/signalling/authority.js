@@ -40,10 +40,31 @@ export function protectionAuthority(prot, t) {
 // PZB: een hoofdsein op stop vóór de trein betekent een actieve 500 Hz-magneet 250 m ervoor. De Authority kondigt die
 // instapsnelheid (Zugart O 65 / M 50 / U 40, restrictief 25 km/h) vooraf aan als doel, zodat wie de HUD volgt nooit te snel
 // over de 500 Hz-magneet rijdt (9.6.1: Zugart U kreeg anders een onterechte dwangremming bij het naderen van rood).
+export const SIG_OFF = 12; // targetsAhead meldt een rood sein 12 m vóór de seinpaal; magneten/bakens liggen 250 m vóór de seinpaal
 export function pzbSignalTargets(pzb, ahead) {
   if (!pzb || pzb.suppressed || pzb.m500) return []; const v500 = pzb.restrictive ? PZB_RESTR.v500 : PZB_ZUGART[pzb.zugart].v500[0];
-  return ahead.filter(g => g.kind === 'signal' && g.v === 0 && g.dist > PZB_RESTR.d500 + 5).map(g => ({ dist: g.dist - PZB_RESTR.d500, v: v500, kind: 'pzb500' }));
+  return ahead.filter(g => g.kind === 'signal' && g.v === 0 && g.dist + SIG_OFF > PZB_RESTR.d500 + 5).map(g => ({ dist: g.dist + SIG_OFF - PZB_RESTR.d500, v: v500, kind: 'pzb500' }));
 }
+
+// Andere systemen met een snelheidscontrole bij het naderen van een rood sein, vooraf aangekondigd als doel:
+// - baken 250 m vóór het sein (zelfde positie als PZB 500 Hz): TBL1+ 40 km/h, AWS/TPWS (TPWS-OSS) 40 km/h, ASFA 60 km/h;
+// - codebanden van LS (CZ) en EVM (HU): 'verwacht stop' 120 km/h vanaf 1600 m, 'stop' 40 km/h vanaf 400 m vóór rood.
+// Zonder deze aankondiging toonde de HUD de lagere snelheid pas als ze al gold (TBL1+: 320 m vóór rood) – te laat om af te remmen.
+export const BEACON_KMH = { 'TBL1+': 40, 'AWS/TPWS': 40, ASFA: 60 };
+const CODE_BANDS = { LS: [[1600, 120], [400, 40]], EVM: [[1600, 120], [400, 40]] };
+export function beaconTargets(sys, ahead) {
+  const out = []; const bv = BEACON_KMH[sys], bands = CODE_BANDS[sys]; if (bv == null && !bands) return out;
+  for (const g of ahead) { if (g.kind !== 'signal' || g.v !== 0) continue;
+    if (bv != null && g.dist + SIG_OFF > PZB_RESTR.d500 + 5) out.push({ dist: g.dist + SIG_OFF - PZB_RESTR.d500, v: bv, kind: 'beacon' });
+    if (bands) for (const [d, v] of bands) if (g.dist > d + 5) out.push({ dist: g.dist - d, v, kind: 'code' }); }
+  return out;
+}
+
+// Remcurve van het actieve continue systeem (vertraging b0, afstand vóór het doel, tijdverschuiving): zelfde waarden als in
+// protection.js/systems.js (bt(): begrensd op 90 % van het remvermogen van de trein). AI, remmoment en remassistent plannen
+// nooit scherper dan deze curve, anders zou wie de HUD volgt door de bewaking worden ingehaald.
+const CURVES = { LZB: [0.5, 30, 0], KVB: [0.6, 20, 0], ZUB: [0.55, 20, 0], 'ETCS L2': [0.6, 0, 8], 'ATB-EG': [0.5, 30, 0], SCMT: [0.55, 20, 0], 'ATC-2': [0.55, 20, 0], ASFA: [0.5, 20, 0], ATC: [0.55, 25, 0], 'ZSI 127': [0.45, 25, 0], ETCS: [0.55, 25, 0], 'TVM 430': [0.5, 0, 0] };
+export function curveFor(sys, bTrain) { const c = CURVES[sys]; if (!c) return null; const b = Number.isFinite(bTrain) && bTrain > 0 ? Math.min(c[0], bTrain * 0.9) : c[0]; return { b: b * 0.95, off: c[1], shift: c[2] }; }
 
 // hoofdfunctie. prot = { pzb, lzb, nat, sys }. Resultaat in km/h en meter.
 export function speedAuthority(ctx, t, prot, { free = false, range = 6000 } = {}) {
@@ -59,16 +80,18 @@ export function speedAuthority(ctx, t, prot, { free = false, range = 6000 } = {}
   if (free) gov = sources.filter(s => s.key !== 'atp').reduce((a, b) => b.v < a.v ? b : a, sources[0]);
   // komende wijzigingen (dalingen, rood sein, halte, bewakingscurve)
   const base = targetsAhead(ctx, t, range);
-  if (!free && P.sys === 'PZB' && prot?.pzb) P.targets = P.targets.concat(pzbSignalTargets(prot.pzb, base));
+  if (!free) P.targets = P.targets.concat(P.sys === 'PZB' && prot?.pzb ? pzbSignalTargets(prot.pzb, base) : beaconTargets(P.sys, base));
+  const bTrain = brakeCapability(t), curve = free ? null : curveFor(P.sys, bTrain);
   const ahead = base.concat(free ? [] : P.targets);
   let next = null; for (const g of ahead) if (g.v < v - 0.5 && g.dist > 0 && (!next || g.dist < next.dist)) next = g;
   // remmoment: voor elk doel de werkelijke remweg (fysica: remopbouw, adhesie, helling) → het doel dat het eerst remmen vraagt
   let brake = null; const grade = t.gradeNow || 0;
   for (const g of ahead) { if (g.v >= vk - 0.5 || g.dist <= 0) continue; const need = t.phys.stopDistance ? t.phys.stopDistance(g.v, grade) : (t.phys.v ** 2 - (g.v / 3.6) ** 2) / (2 * 0.6);
-    const margin = g.v > 0 ? 40 : 15; const inM = g.dist - margin - need; if (!brake || inM < brake.inM) brake = { inM, dist: g.dist, v: g.v, kind: g.kind, need }; }
+    const vt = g.v / 3.6, needC = curve && g.kind !== 'stop' ? Math.max(0, (t.phys.v ** 2 - vt * vt) / (2 * curve.b)) + curve.off + Math.abs(t.phys.v) * curve.shift : 0;
+    const margin = g.v > 0 ? 40 : 15; const inM = g.dist - margin - Math.max(need, needC); if (!brake || inM < brake.inM) brake = { inM, dist: g.dist, v: g.v, kind: g.kind, need: Math.max(need, needC) }; }
   const clear = st.clear > 0 && st.front ? { dist: Math.round(st.clear), v: Math.min(st.front.v, t.spec.phys.vmax) } : null;
-  return { v, vk, interv: free ? Infinity : Math.min(P.interv, Infinity), sys: P.sys, protCap: P.cap, line, train: t.spec.phys.vmax, sources: sources.sort((a, b) => a.v - b.v), governing: gov, next, brake, clear, free, protTargets: P.targets, bTrain: brakeCapability(t) };
+  return { v, vk, interv: free ? Infinity : Math.min(P.interv, Infinity), sys: P.sys, protCap: P.cap, line, train: t.spec.phys.vmax, sources: sources.sort((a, b) => a.v - b.v), governing: gov, next, brake, clear, free, protTargets: P.targets, bTrain, curve };
 }
 
 // AI/autopiloot/AFB: plafond iets onder de bewaakte snelheid + de bewakingsdoelen (zelfde gegevens als de HUD)
-export function aiAuthority(auth) { if (!auth || auth.free) return null; return { cap: Number.isFinite(auth.protCap) ? Math.max(5, auth.protCap - AI_MARGIN) : Infinity, targets: auth.protTargets.map(g => ({ ...g, v: Math.max(0, g.v - AI_MARGIN) })) }; }
+export function aiAuthority(auth) { if (!auth || auth.free) return null; return { cap: Number.isFinite(auth.protCap) ? Math.max(5, auth.protCap - AI_MARGIN) : Infinity, targets: auth.protTargets.map(g => ({ ...g, v: Math.max(0, g.v - AI_MARGIN) })), curve: auth.curve || null }; }

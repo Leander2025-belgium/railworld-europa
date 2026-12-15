@@ -746,5 +746,7 @@
  "pzb.why.in500": "Frei is not allowed within 500 Hz supervision",
  "pzb.why.before700": "Frei only 700 m after the 1000 Hz magnet ({m} m left)",
  "pzb.why.none": "there is no supervision to end",
- "dh.k.pzb500": "PZB 500 Hz magnet"
+ "dh.k.pzb500": "PZB 500 Hz magnet",
+ "dh.k.beacon": "beacon before red signal",
+ "dh.k.code": "lower cab code"
 }

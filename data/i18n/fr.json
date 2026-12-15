@@ -701,5 +701,7 @@
  "pzb.why.in500": "Frei interdit dans la surveillance 500 Hz",
  "pzb.why.before700": "Frei seulement 700 m après l'aimant 1000 Hz (encore {m} m)",
  "pzb.why.none": "aucune surveillance à terminer",
- "dh.k.pzb500": "aimant PZB 500 Hz"
+ "dh.k.pzb500": "aimant PZB 500 Hz",
+ "dh.k.beacon": "balise avant signal fermé",
+ "dh.k.code": "code cabine inférieur"
 }

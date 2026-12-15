@@ -2,7 +2,7 @@
 import test from 'node:test'; import assert from 'node:assert/strict'; import fs from 'fs';
 import { PZB, PZB_ZUGART, PZB_RESTR, zugartFor } from '../src/signalling/protection.js';
 import { atpForPosition } from '../src/signalling/systems.js';
-import { protectionAuthority, aiAuthority, AI_MARGIN, pzbSignalTargets } from '../src/signalling/authority.js';
+import { protectionAuthority, aiAuthority, AI_MARGIN, pzbSignalTargets, beaconTargets } from '../src/signalling/authority.js';
 import { adviseBrake } from '../src/gameplay/brakeAdvisor.js';
 import { TrainPhysics } from '../src/physics/trainPhysics.js';
 import { ADHESION } from '../src/physics/consist.js';
@@ -69,9 +69,17 @@ test('vertrek onder restrictieve bewaking: 45 km/h toegestaan, 85/70 wisselend, 
 });
 
 test('Authority kondigt de 500 Hz-instapsnelheid vóór een rood sein aan (per Zugart)', () => {
-  for (const [z, v] of [['O', 65], ['M', 50], ['U', 40]]) { const p = new PZB(z); const g = pzbSignalTargets(p, [{ kind: 'signal', v: 0, dist: 900 }]); assert.deepEqual(g, [{ dist: 650, v, kind: 'pzb500' }]); }
+  for (const [z, v] of [['O', 65], ['M', 50], ['U', 40]]) { const p = new PZB(z); const g = pzbSignalTargets(p, [{ kind: 'signal', v: 0, dist: 900 }]); assert.deepEqual(g, [{ dist: 662, v, kind: 'pzb500' }]); }
   const r = new PZB('O'); r.restrictive = true; assert.equal(pzbSignalTargets(r, [{ kind: 'signal', v: 0, dist: 900 }])[0].v, 25);
   const l = new PZB('O'); l.suppressed = true; assert.equal(pzbSignalTargets(l, [{ kind: 'signal', v: 0, dist: 900 }]).length, 0);
+});
+
+test('TBL1+/AWS-TPWS/ASFA/LS/EVM: snelheidscontrole aan het baken vóór rood wordt vooraf aangekondigd', () => {
+  const sig = [{ kind: 'signal', v: 0, dist: 1000 }, { kind: 'limit', v: 80, dist: 500 }];
+  assert.deepEqual(beaconTargets('TBL1+', sig), [{ dist: 762, v: 40, kind: 'beacon' }]);
+  assert.deepEqual(beaconTargets('LS', [{ kind: 'signal', v: 0, dist: 2000 }]), [{ dist: 400, v: 120, kind: 'code' }, { dist: 1600, v: 40, kind: 'code' }]); assert.equal(beaconTargets('AWS/TPWS', sig)[0].v, 40); assert.equal(beaconTargets('ASFA', sig)[0].v, 60);
+  assert.equal(beaconTargets('ETCS L2', sig).length, 0); assert.equal(beaconTargets('TBL1+', [{ kind: 'signal', v: 0, dist: 200 }]).length, 0, 'baken al voorbij');
+  assert.equal(beaconTargets('ETCS L2', sig).length, 0);
 });
 
 test('rood sein: naderen en stoppen zonder ingreep; 2000 Hz voorbij rood = dwangremming; Befehl 40 toegestaan', () => {
@@ -151,4 +159,16 @@ test('vloot met beveiliging: geen onterechte dwangremmingen, invariant HUD ≤ b
     const r = runProtectedFleet(id, sec); assert.ok(r.steps > 1000 && r.magnets > 50, id + ' simuleert');
     assert.equal(r.violations.length, 0, id + ': HUD boven beveiliging'); assert.equal(r.trips.length, 0, id + ': ' + JSON.stringify(r.trips.slice(0, 3)));
   }
+});
+
+test('Signalhaltfall: in-/uitrijsein valt op stop zodra de trein met de rijweg het sein voorbij is (Berlin–Hannover-SPAD)', async () => {
+  const { buildWorld } = await import('./simHarness.mjs');
+  const w = buildWorld('berlin-hannover'); const { infra, ilk } = w; const st = infra.stations.find(s => s.id === 'schonhausen-elbe') || infra.stations[2];
+  const d = -1, tr = infra.mainTrack(st, d), entry = infra.signals.find(s => s.kind === 'entry' && s.station === st && s.dir === d);
+  const A = { id: 'A', dir: d, sFront: entry.s + 300, len: 200, assign: {} };
+  assert.equal(ilk.setEntry(st, d, A, tr), null); ilk.updateOccupancy([A]); ilk.updateAspects(); assert.notEqual(entry.aspect, 'Hp0', 'rijweg ingesteld, trein nadert');
+  A.sFront = entry.s - 50; ilk.updateOccupancy([A]); ilk.updateAspects(); assert.equal(entry.aspect, 'Hp0', 'trein voorbij het inrijsein → stop voor de volgende trein');
+  A.sFront = tr.exitSignal.s + 100; ilk.releaseRoutes([A]); ilk.updateOccupancy([A]);
+  assert.equal(ilk.setExit(st, d, A), null); ilk.updateAspects(); assert.equal(tr.exitSignal.aspect !== 'Hp0', true, 'uitrijsein rijden');
+  A.sFront = tr.exitSignal.s - 60; ilk.updateOccupancy([A]); ilk.updateAspects(); assert.equal(tr.exitSignal.aspect, 'Hp0', 'uitrijsein valt op stop achter de trein');
 });

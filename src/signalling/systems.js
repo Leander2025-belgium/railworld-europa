@@ -163,12 +163,20 @@ export class ATP92 {
         this.code = this.zub ? 'Warnung' : null; break;
       }
       case 'TVM 430': {
-        // cabinesignalisatie: aantal vrije blokken van ±1500 m tot het eerste rode sein bepaalt de bloksnelheid
-        const cap = TVM_STEPS.find(x => x <= Math.max(lim, 80)) ?? 80; let code = Math.min(cap, 300), ann = false;
-        if (red) { const nb = Math.floor(red.dist / 1500); const k = clamp(TVM_STEPS.length - 1 - nb, 0, TVM_STEPS.length - 1); code = Math.min(code, TVM_STEPS[k]); ann = k < TVM_STEPS.length - 1 && red.dist % 1500 < 400; }
-        for (const t of targets) if (t.kind !== 'signal' && t.dist < 1500) code = Math.min(code, Math.max(80, TVM_STEPS.find(x => x <= t.v) ?? 80));
-        this.code = code; this.ann = ann; const vp = code === 0 ? 30 : code; this.vPerm = vp;
-        this.warn = vk > vp + 2; this.service = !auto && vk > vp + 8; if (vk > vp + 15) this.trip(`snelheid ${Math.round(vk)} > ${code} km/h (TVM)`); if (auto && vk > vp) this.service = true;
+        // 9.6.1: cabinesignalisatie als bewaakte remcurve. De toegestane snelheid volgt een remcurve (b = 0,5 m/s², begrensd op het
+        // remvermogen van de trein) naar het eerste rode sein (vrijgave 30 km/h, '000' = rijden op zicht) en naar lagere snelheden;
+        // de getoonde code is die snelheid afgerond naar de TVM-trap (300/270/230/170/80/000). De code die over 1500 m geldt
+        // wordt aangekondigd (knipperend). Vroeger: vaste blokken van 1500 m → bij een plots rood sein sprong de code meerdere
+        // trappen tegelijk omlaag zonder remcurve (onterechte noodremming). Benadering, geen echte TVM-blokindeling.
+        const b = this.bt(0.5), capV = Math.min(Math.max(lim, 80), 300);
+        const vAt = (ahead) => { let vp = capV;
+          if (red) { const d = red.dist - ahead; vp = Math.min(vp, Math.max(d > 200 ? 30 : 0, curveKmh(d - 30, 0, b))); } // laatste 200 m: curve tot stilstand vóór rood
+          for (const t of targets) if (t.kind !== 'signal') vp = Math.min(vp, Math.max(t.v, curveKmh(t.dist - ahead, t.v, b)));
+          return vp; };
+        const step = (v) => TVM_STEPS.find(x => x <= v + 0.5) ?? 0;
+        const vp = vAt(0), code = vp <= 30.5 && red ? 0 : step(vp), nxt = red && vAt(1500) <= 30.5 ? 0 : step(vAt(1500));
+        this.code = code; this.ann = nxt < code; this.vPerm = vp;
+        this.warn = vk > vp + 2; this.service = !auto && vk > vp + 8; if (vk > vp + 15) this.trip(`snelheid ${Math.round(vk)} > ${Math.round(vp)} km/h (TVM ${code})`); if (auto && vk > vp) this.service = true;
         break;
       }
       case 'ETCS L2': {
