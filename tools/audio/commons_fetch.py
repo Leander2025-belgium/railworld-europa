@@ -17,7 +17,13 @@ UA = 'RailWorldAssetFetch/1.0 (licence-checked asset import; low request rate)'
 API = 'https://commons.wikimedia.org/w/api.php'
 
 
-def get(url, binary=False):
+class Throttled(Exception):
+    pass
+
+
+def get(url, binary=False, max_wait=90):
+    """Herhaalt bij 429/503 met Retry-After. Vraagt de server langer te wachten dan max_wait, dan Throttled:
+    het bestand gaat achteraan de wachtrij (een volgende run hervat, reeds opgehaalde bestanden worden overgeslagen)."""
     for i in range(6):
         try:
             r = urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': UA}), timeout=120)
@@ -25,14 +31,15 @@ def get(url, binary=False):
         except urllib.error.HTTPError as e:
             if e.code not in (429, 503): raise
             wait = int(e.headers.get('retry-after') or 20) + 5 * i
+            if wait > max_wait: raise Throttled(wait)
             print(f'  {e.code}, wacht {wait}s', file=sys.stderr); time.sleep(wait)
-    raise RuntimeError('te veel herhalingen: ' + url[:120])
+    raise Throttled(0)
 
 
 def api(**p):
     p.update(action='query', format='json', maxlag='5')
     time.sleep(1.5)
-    return get(API + '?' + urllib.parse.urlencode(p))
+    return get(API + '?' + urllib.parse.urlencode(p), max_wait=900)
 
 
 def licence_ok(short):
@@ -73,18 +80,32 @@ def main():
                               license=lic, licenseUrl=g('LicenseUrl'), author=strip_html(g('Artist'))[:200], credit=strip_html(g('Credit'))[:200],
                               description=strip_html(g('ImageDescription'))[:400], sha1=ii.get('sha1'), size=ii.get('size'), mime=ii.get('mime'),
                               shareAlike='-SA-' in lic, checked=time.strftime('%Y-%m-%d'))
-    total, cap = 0, int(req.get('maxTotalMB', 500)) * 1_000_000
-    for t, s in sorted(sources.items(), key=lambda kv: kv[1]['size'] or 0):
-        p = os.path.join(OUT, s['file'])
-        if total + (s['size'] or 0) > cap: s['skipped'] = 'totale limiet'; continue
-        total += s['size'] or 0
-        if os.path.exists(p) and hashlib.sha1(open(p, 'rb').read()).hexdigest() == s['sha1']: continue
-        print('download', t, file=sys.stderr); time.sleep(2)
-        b = get(s['url'], binary=True)
-        if hashlib.sha1(b).hexdigest() != s['sha1']: print('  sha1 klopt niet, overgeslagen', file=sys.stderr); continue
-        open(p, 'wb').write(b)
-    json.dump(sources, open(srcp, 'w'), indent=1, ensure_ascii=False)
-    json.dump(rejected, open(os.path.join(OUT, 'rejected.json'), 'w'), indent=1, ensure_ascii=False)
+    deadline = time.time() + float(os.environ.get('RW_FETCH_MINUTES', '70')) * 60; gap = float(os.environ.get('RW_FETCH_GAP', '20'))
+    def save():
+        json.dump(sources, open(srcp, 'w'), indent=1, ensure_ascii=False)
+        json.dump(rejected, open(os.path.join(OUT, 'rejected.json'), 'w'), indent=1, ensure_ascii=False)
+    save()
+    # volgorde: eerst de expliciet gevraagde titels (zelf geselecteerd), daarna categorieleden; binnen elke groep klein → groot
+    wanted = set(req.get('titles', [])); total, cap = 0, int(req.get('maxTotalMB', 500)) * 1_000_000
+    queue = []
+    for t, s_ in sorted(sources.items(), key=lambda kv: (kv[0] not in wanted, kv[1]['size'] or 0)):
+        if total + (s_['size'] or 0) > cap: s_['skipped'] = 'totale limiet'; continue
+        total += s_['size'] or 0; queue.append(t)
+    done = failed = 0; tries = {}; dropped = []
+    while queue and time.time() < deadline:
+        t = queue.pop(0); s_ = sources[t]; p = os.path.join(OUT, s_['file'])
+        if os.path.exists(p) and hashlib.sha1(open(p, 'rb').read()).hexdigest() == s_['sha1']: s_.pop('pending', None); continue
+        print('download', t, file=sys.stderr); time.sleep(gap)
+        try: b = get(s_['url'], binary=True)
+        except Throttled as e:
+            tries[t] = tries.get(t, 0) + 1; print(f'  beperkt (Retry-After {e.args[0]} s), later opnieuw', file=sys.stderr)
+            if tries[t] < 3: queue.append(t)
+            else: dropped.append(t)
+            time.sleep(min(120, max(30, int(e.args[0] or 0) // 5))); continue
+        if hashlib.sha1(b).hexdigest() != s_['sha1']: print('  sha1 klopt niet, overgeslagen', file=sys.stderr); failed += 1; continue
+        open(p, 'wb').write(b); s_.pop('pending', None); done += 1; save()
+    for t in queue + dropped: sources[t]['pending'] = True  # niet opgehaald binnen de tijd: volgende run
+    save(); print(f'{done} opgehaald, {len(queue)} nog te doen, {failed} sha1-fouten', file=sys.stderr)
     print(f'{len(sources)} bronnen aanvaard, {len(rejected)} geweigerd', file=sys.stderr)
 
 

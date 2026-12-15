@@ -13,20 +13,23 @@ concurrency: audio-commons-fetch-${{ github.ref }}
 jobs:
   fetch:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 100
     steps:
       - uses: actions/checkout@v4
       - name: Ophalen met licentiecontrole
         run: python3 tools/audio/commons_fetch.py
+        env: { RW_FETCH_MINUTES: '75', RW_FETCH_GAP: '20' }
       - name: Overzicht
+        if: always()
         run: |
           python3 - <<'E' >> "$GITHUB_STEP_SUMMARY"
           import json
           s = json.load(open('assets-src/commons-audio/sources.json')); r = json.load(open('assets-src/commons-audio/rejected.json'))
           print(f'**{len(s)} aanvaard, {len(r)} geweigerd**\n\n| bestand | licentie | maker |\n|---|---|---|')
-          for t, v in s.items(): print(f"| {t[5:80]} | {v['license']} | {v['author'][:40]} |")
+          for t, v in s.items(): print(f"| {t[5:80]} | {v['license']} | {v['author'][:40]} | {'nog niet opgehaald' if v.get('pending') else ''} |")
           E
       - name: Commit naar de branch
+        if: always()
         run: |
           git config user.name "railworld-audio-fetch[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
