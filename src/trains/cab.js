@@ -21,6 +21,28 @@ function cabShell(ce, type, W) {
 // vierhoek a-b (boven) en c-d (onder) met uv (u langs a→b, v boven = 1)
 function quadGeo(a, b, c, d) { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute([...a, ...b, ...c, ...d], 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute([0, 1, 1, 1, 0, 0, 1, 0], 2)); g.setIndex([0, 2, 1, 1, 2, 3]); g.computeVertexNormals(); return g; }
 
+// 9.6: taal van het cabinescherm en storingsdiagnose (afgeleid uit de echte toestand van de simulatie, geen willekeurige storingen)
+export const cabLang = (cc) => (cc === 'BE' || cc === 'NL') ? 'nl' : (cc === 'FR' || cc === 'LU') ? 'fr' : 'de';
+export const STATUS_TXT = {
+  de: { force: 'Zugkraft / Bremskraft', main: 'Hauptschalter', panto: 'Stromabnehmer', dir: 'Fahrtrichtung', doors: 'Türen', afb: 'AFB', energy: 'Energie', slip: 'Schleuderschutz', wsp: 'Gleitschutz', on: 'EIN', off: 'AUS', up: 'GEHOBEN', down: 'GESENKT', fwd: 'V', rev: 'R', open: 'OFFEN', closed: 'ZU', active: 'AKTIV', slipping: 'SCHLEUDERN!', faults: 'Störungen', noFaults: 'Keine Störungen',
+    f: { noVoltage: 'Zugkraft ohne Hauptschalter/Spannung', pantoDown: 'Hauptschalter ein, Stromabnehmer gesenkt', doorsTraction: 'Zugkraft bei offenen Türen gesperrt', lowPipe: 'Hauptluftleitung < 4,5 bar', slip: 'Schleudern erkannt', emergency: 'Notbremsung aktiv', noDir: 'Zugkraft ohne Fahrtrichtung' } },
+  nl: { force: 'Trekkracht / remkracht', main: 'Hoofdschakelaar', panto: 'Stroomafnemer', dir: 'Rijrichting', doors: 'Deuren', afb: 'Snelheidsregelaar', energy: 'Energie', slip: 'Antislip', wsp: 'Antiblokkeer', on: 'AAN', off: 'UIT', up: 'OP', down: 'NEER', fwd: 'V', rev: 'A', open: 'OPEN', closed: 'DICHT', active: 'ACTIEF', slipping: 'SLIP!', faults: 'Storingen', noFaults: 'Geen storingen',
+    f: { noVoltage: 'Tractie gevraagd zonder hoofdschakelaar/spanning', pantoDown: 'Hoofdschakelaar aan, stroomafnemer neer', doorsTraction: 'Tractie geblokkeerd: deuren open', lowPipe: 'Hoofdleiding < 4,5 bar', slip: 'Slippen gedetecteerd', emergency: 'Noodremming actief', noDir: 'Tractie zonder rijrichting' } },
+  fr: { force: 'Effort de traction / freinage', main: 'Disjoncteur', panto: 'Pantographe', dir: 'Sens de marche', doors: 'Portes', afb: 'Vitesse imposée', energy: 'Énergie', slip: 'Anti-patinage', wsp: 'Anti-enrayage', on: 'FERMÉ', off: 'OUVERT', up: 'LEVÉ', down: 'BAISSÉ', fwd: 'AV', rev: 'AR', open: 'OUVERTES', closed: 'FERMÉES', active: 'ACTIF', slipping: 'PATINAGE !', faults: 'Défauts', noFaults: 'Aucun défaut',
+    f: { noVoltage: 'Traction demandée sans disjoncteur/tension', pantoDown: 'Disjoncteur fermé, pantographe baissé', doorsTraction: 'Traction bloquée : portes ouvertes', lowPipe: 'Conduite générale < 4,5 bar', slip: 'Patinage détecté', emergency: 'Freinage d\'urgence actif', noDir: 'Traction sans sens de marche' } },
+};
+export function cabFaults(D, info) {
+  const ph = info.phys || {}, F = [], trac = Math.max(D.traction || 0, D.master || 0) > 0.05, el = !!info.electric;
+  if (ph.ctl?.emergency) F.push('emergency');
+  if (trac && (!D.mainSwitch || (el && !D.panto))) F.push('noVoltage');
+  if (el && D.mainSwitch && !D.panto) F.push('pantoDown');
+  if (trac && info.doors > 0) F.push('doorsTraction');
+  if (trac && D.reverser === 0) F.push('noDir');
+  if (ph.hl != null && ph.hl < 4.5) F.push('lowPipe');
+  if (ph.slip) F.push('slip');
+  return F;
+}
+
 export class Cab {
   constructor(T, spec) {
     this.T = T; this.spec = spec; this.type = spec.traction === 'steam' ? 'steam' : (T.cab || 'loco');
@@ -292,17 +314,22 @@ export class Cab {
     rows.slice(0, 9).forEach((r, i) => { const y = 78 + i * 42; c.fillStyle = i === 0 ? '#ffe9a8' : (i % 2 ? '#ebe7da' : '#f4f1e6'); c.fillRect(0, y - 28, W, 42); c.fillStyle = '#111'; c.fillText(r.km, 10, y); c.fillText(r.v ? String(r.v) : '', 110, y); c.font = r.stop ? 'bold 22px Arial' : '22px Arial'; c.fillText(r.name, 180, y); c.font = '22px Arial'; c.textAlign = 'right'; c.fillText(r.arr || '', W - 110, y); c.fillText(r.dep || '', W - 10, y); c.textAlign = 'left'; });
     s.t.needsUpdate = true;
   }
+  // 9.6: statusscherm in de taal van het land (BE/NL: Nederlands, FR/LU: Frans, anders Duits) + storingen/diagnose uit de echte toestand
   drawStatus(D, info) {
     const s = this.mfd2, c = s.ctx, W = s.cv.width, H = s.cv.height; c.fillStyle = '#0d1a2a'; c.fillRect(0, 0, W, H); const ph = info.phys;
-    c.fillStyle = '#9fc0ff'; c.font = 'bold 24px Arial'; c.fillText('Zugkraft / Bremskraft', 14, 34);
+    const lang = cabLang(this.spec.country), T = STATUS_TXT[lang];
+    c.fillStyle = '#9fc0ff'; c.font = 'bold 24px Arial'; c.textAlign = 'left'; c.fillText(T.force, 14, 34);
     const ft = ph.F.trac / 1000, fb = (ph.F.ed + ph.F.pn) / 1000, fm = this.spec.phys.tractiveKN;
     c.fillStyle = '#20c060'; c.fillRect(14, 50, (W - 28) * clamp(ft / fm, 0, 1), 26); c.fillStyle = '#e04040'; c.fillRect(14, 84, (W - 28) * clamp(fb / (fm * 1.3), 0, 1), 26);
     c.fillStyle = '#fff'; c.font = '22px Arial'; c.fillText(Math.round(ft) + ' kN', 20, 70); c.fillText(Math.round(fb) + ' kN  (ED ' + Math.round(ph.F.ed / 1000) + ')', 20, 104);
     const lines = [
-      ['Hauptschalter', D.mainSwitch ? 'EIN' : 'AUS', D.mainSwitch], ['Stromabnehmer', D.panto ? 'GEHOBEN' : 'GESENKT', D.panto], ['Fahrtrichtung', D.reverser > 0 ? 'V' : D.reverser < 0 ? 'R' : '0', D.reverser !== 0],
-      ['Türen', info.doors > 0 ? 'OFFEN' : 'ZU', info.doors === 0], ['AFB', D.afb ? D.afbSet + ' km/h' : 'AUS', D.afb], ['Energie', (ph.energyIn - ph.energyRegen).toFixed(1) + ' kWh', true],
-      ['Schleuderschutz', ph.asr ? 'AKTIV' : ph.slip ? 'SCHLEUDERN!' : '—', !ph.slip], ['Gleitschutz', ph.wsp ? 'AKTIV' : '—', true]];
-    lines.forEach(([k, v, ok], i) => { const y = 150 + i * 34; c.fillStyle = '#9fb0c4'; c.fillText(k, 14, y); c.fillStyle = ok ? '#fff' : '#ffb020'; c.textAlign = 'right'; c.fillText(v, W - 14, y); c.textAlign = 'left'; });
+      [T.main, D.mainSwitch ? T.on : T.off, D.mainSwitch], [T.panto, D.panto ? T.up : T.down, D.panto], [T.dir, D.reverser > 0 ? T.fwd : D.reverser < 0 ? T.rev : '0', D.reverser !== 0],
+      [T.doors, info.doors > 0 ? T.open : T.closed, info.doors === 0], [T.afb, D.afb ? D.afbSet + ' km/h' : T.off, D.afb], [T.energy, (ph.energyIn - ph.energyRegen).toFixed(1) + ' kWh', true],
+      [T.slip, ph.asr ? T.active : ph.slip ? T.slipping : '—', !ph.slip], [T.wsp, ph.wsp ? T.active : '—', true]];
+    lines.forEach(([k, v, ok], i) => { const y = 146 + i * 30; c.fillStyle = '#9fb0c4'; c.fillText(k, 14, y); c.fillStyle = ok ? '#fff' : '#ffb020'; c.textAlign = 'right'; c.fillText(v, W - 14, y); c.textAlign = 'left'; });
+    const F = cabFaults(D, info); this.faults = F; c.fillStyle = F.length ? '#3a1414' : '#10261a'; c.fillRect(8, 386, W - 16, 58);
+    c.font = 'bold 19px Arial'; c.fillStyle = F.length ? '#ff7070' : '#60d090'; c.fillText(F.length ? T.faults + ' (' + F.length + ')' : T.noFaults, 16, 408);
+    c.font = '18px Arial'; c.fillStyle = '#ffd0d0'; if (F[0]) c.fillText('• ' + T.f[F[0]], 16, 434); if (F[1]) { c.textAlign = 'right'; c.fillText('+' + (F.length - 1), W - 16, 434); c.textAlign = 'left'; }
     s.t.needsUpdate = true;
   }
   drawLamps(D, info) {

@@ -37,3 +37,14 @@ test('import: OBJ (z-omhoog) → GLB met LOD0/1/2, geschaald, op de spoorstaaf, 
   const mats = new Set(); root.traverse(o => { if (o.isMesh) mats.add(o.material.name); }); assert.ok(mats.has('glass') && mats.has('Body'), [...mats].join());
   fs.rmSync(dir, { recursive: true, force: true });
 });
+
+test('cabine 9.6: statusscherm in de landstaal en storingen uit de echte toestand', async () => {
+  const { cabLang, cabFaults, STATUS_TXT } = await import('../src/trains/cab.js');
+  assert.equal(cabLang('BE'), 'nl'); assert.equal(cabLang('FR'), 'fr'); assert.equal(cabLang('DE'), 'de');
+  for (const l of ['nl', 'fr']) assert.deepEqual(Object.keys(STATUS_TXT[l].f).sort(), Object.keys(STATUS_TXT.de.f).sort());
+  const ok = { traction: 0.4, mainSwitch: true, panto: true, reverser: 1 };
+  assert.deepEqual(cabFaults(ok, { electric: true, phys: { hl: 5 }, doors: 0 }), []);
+  assert.deepEqual(cabFaults({ ...ok, panto: false }, { electric: true, phys: { hl: 5 }, doors: 0 }), ['noVoltage', 'pantoDown']);
+  assert.deepEqual(cabFaults({ ...ok, panto: false }, { electric: false, phys: { hl: 5 }, doors: 0 }), [], 'diesel: geen stroomafnemer');
+  assert.deepEqual(cabFaults({ ...ok, reverser: 0 }, { electric: true, phys: { hl: 4.2 }, doors: 1 }), ['doorsTraction', 'noDir', 'lowPipe']);
+});

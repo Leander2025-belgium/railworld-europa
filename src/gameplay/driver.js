@@ -291,7 +291,7 @@ export function installDriver(game) {
       if (I.mouse.down && !game.cabDrag && ctl && !I.mouse.dragging) { if (ctl.type === 'lever') { game.cabDrag = ctl; I.dragCapture = (dx, dy) => { const dv = -dy * 0.006; const id = ctl.id === 'regulator' ? 'traction' : ctl.id; game.driverAction(id, dv); }; } }
       if (I.mouse.clicked && ctl && ctl.type === 'button') game.driverAction(ctl.id);
       if (!I.mouse.down) game.cabDrag = null;
-      const info = { phys: ph, pzb: { lamps: pzb.lamps(), waitAck: pzb.waitAck, befehlHeld: pzb.befehlHeld }, nat: nat ? nat.lamps() : null, atp: atpSys, lzb, sifa, limit: game.limitNow || 0, doors: sim.doors, t: game.t, trainId: sim.id, clock: fmtTime(game.time), ebula: ebula(), boiler: sim.boiler, target: nat ? game.atpTarget : null };
+      const info = { electric: spec.traction === 'electric', phys: ph, pzb: { lamps: pzb.lamps(), waitAck: pzb.waitAck, befehlHeld: pzb.befehlHeld }, nat: nat ? nat.lamps() : null, atp: atpSys, lzb, sifa, limit: game.limitNow || 0, doors: sim.doors, t: game.t, trainId: sim.id, clock: fmtTime(game.time), ebula: ebula(), boiler: sim.boiler, target: nat ? game.atpTarget : null };
       cab.speedFac = Math.abs(ph.v) / 40; cab.update(dt, D, info, { rain: game.weather.s.rain, snow: game.weather.s.snow, shelter: game.tunnelF || 0, light: 1 - (game.r.nightF || 0) * 0.6 });
     }
     // cabinebeweging (dwarsversnelling, schokken)
