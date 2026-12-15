@@ -11,6 +11,8 @@ const CACHE = new Map(), MATC = new Map();
 function paint(hex, vc = false) { const k = hex + (vc ? 'v' : ''); if (!MATC.has(k)) MATC.set(k, new THREE.MeshPhysicalMaterial({ color: vc ? 0xffffff : hex, vertexColors: vc, roughness: 0.32, metalness: 0.15, clearcoat: 0.6, clearcoatRoughness: 0.25 })); return MATC.get(k); }
 function plain(hex, rough = 0.7, metal = 0.2) { const k = 'p' + hex + rough + metal; if (!MATC.has(k)) MATC.set(k, new THREE.MeshStandardMaterial({ color: hex, roughness: rough, metalness: metal })); return MATC.get(k); }
 export const TRAIN_GLASS = new THREE.MeshStandardMaterial({ color: 0x111820, roughness: 0.06, metalness: 0.6, emissive: 0xffd9a0, emissiveIntensity: 0, envMapIntensity: 1.4 });
+// 9.6: doorkijkglas (getint, licht reflecterend) – vervangt TRAIN_GLASS op rijtuigen met interieur als de camera buiten en dichtbij is
+export const SEE_GLASS = new THREE.MeshPhysicalMaterial({ color: 0x22323a, roughness: 0.04, metalness: 0, transparent: true, opacity: 0.22, depthWrite: false, envMapIntensity: 1.3, specularIntensity: 1 }); SEE_GLASS.name = 'seeGlass';
 export const LAMP = { head: new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: 0xfff4e0, emissiveIntensity: 3 }), tail: new THREE.MeshStandardMaterial({ color: 0xff1a10, emissive: 0xff1a10, emissiveIntensity: 3 }), off: new THREE.MeshStandardMaterial({ color: 0x333333, roughness: 0.2 }) };
 const GREYU = plain(0x2b2d31, 0.85, 0.3), BLACK = plain(0x0d0e10, 0.6, 0.2), STEEL = plain(0x6f767c, 0.4, 0.8), RUBBER = plain(0x111111, 0.95, 0);
 const C = (h) => new THREE.Color(h);

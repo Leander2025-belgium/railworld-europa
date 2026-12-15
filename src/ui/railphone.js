@@ -4,6 +4,7 @@
 import { balance, transactions, fmtEur, grant93 } from '../gameplay/economy.js';
 import * as H from '../gameplay/housing.js';
 import { fmtTime } from '../core/util.js';
+import { dailyContracts, today } from '../gameplay/contracts.js';
 
 const APPS = [['map', '🗺', 'Kaart'], ['transport', '🚆', 'Vervoer'], ['tickets', '🎫', 'Tickets'], ['weather', '⛅', 'Weer'], ['bank', '🏦', 'Bank'], ['camera', '📷', 'Camera'],
   ['gallery', '🖼', 'Galerij'], ['hotels', '🏨', 'Hotels'], ['homes', '🏠', 'Woningen'], ['jobs', '💼', 'Jobs'], ['messages', '💬', 'Berichten'], ['settings', '⚙', 'Instellingen']];
@@ -48,9 +49,11 @@ function appBody(ui, app) {
     case 'homes': { const list = H.properties(L, pos.x, pos.z); const hm = S.home;
       return (hm ? `<div class="ticket"><b>⌂ ${esc(hm.street || 'Jouw woning')}</b><br>${hm.how === 'buy' ? 'Eigendom' : 'Gehuurd'} · ${hm.m2} m² · verdieping ${hm.floor}<br><button data-rp="sleep" data-w="home">😴 Slapen tot 07:00</button></div>` : '') +
         (list.length ? list.map(p => `<div class="conn"><b>${esc(p.street || 'Appartement')}</b> · ${p.m2} m² · ${p.rooms} slpk${p.sea ? ' · zeezicht' : ''}<br><small>${p.d} m · verdieping ${p.floor}</small><br><button data-rp="rent" data-id="${p.id}">Huur ${fmtEur(p.rent)}/mnd</button> <button data-rp="buyhome" data-id="${p.id}">Koop ${fmtEur(p.buy)}</button></div>`).join('') : '<p>Geen woningaanbod in deze stad geladen.</p>') + '<p class="muted small">Echte appartementsgebouwen; prijzen zijn fictief spelgeld.</p>'; }
-    case 'jobs': return `<p><b>Voorbereiding Career 9.4</b></p><p>Betaalde diensten (machinist, conducteur, dienstregelaar) volgen in 9.4. Nu: verdien ervaring in de carrièremodus.</p><p class="muted small">Inkomsten worden dan als spelgeld op je rekening gezet.</p>`;
+    case 'jobs': return jobsApp(ui);
     case 'messages': return msgs.length ? msgs.slice().reverse().map(m => `<div class="conn"><b>${esc(m.from)}</b> <small class="muted">${m.time != null ? fmtTime(m.time, false) : ''}</small><br>${esc(m.text)}</div>`).join('') : '<p>Geen berichten.</p>';
-    case 'settings': return `<button data-rp="lock">🔒 Vergrendelen</button><p class="muted small">Grafische instellingen, taal en besturing: hoofdmenu → Instellingen.</p><p class="muted small">Geen account, geen cloud-synchronisatie actief (voorbereid, niet geactiveerd).</p>`;
+    case 'settings': { const O = globalThis.__RW_ONLINE; // 9.6: echte account-/cloudstatus i.p.v. vaste tekst
+      const acc = O && (O.mode === 'online' || O.mode === 'offline') ? `<p>Account: <b>${esc(O.user?.username || '—')}</b> · ${O.mode === 'online' ? 'online' : 'offline (laatst gesynchroniseerd)'}</p><button data-rp="cloud">☁ Account en Cloud Save</button>` : '<p>Lokaal spel: geen account aangemeld. Voortgang blijft op dit toestel.</p>';
+      return `<button data-rp="lock">🔒 Vergrendelen</button>${acc}<p class="muted small">Grafische instellingen, taal en besturing: hoofdmenu → Instellingen.</p>`; }
   }
   return '';
 }
@@ -63,6 +66,8 @@ async function act(ui, a, d) {
   if (a === 'rent' || a === 'buyhome') { const p = H.properties(L, pos.x, pos.z).find(x => x.id === d.id); if (!p) return; const r = H.takeHome(p, a === 'rent' ? 'rent' : 'buy', g.time); if (r.ok) { phoneMessage('Immo Kust', `Sleutels klaar: ${p.street}. Welkom thuis!`, g.time); toast('🏠 ' + (a === 'rent' ? 'Gehuurd' : 'Gekocht') + ': ' + (p.street || 'woning'), 'good'); } else toast(r.why === 'funds' ? 'Onvoldoende spelgeld' : 'Dit is al je woning', 'bad'); return ui.phone('homes'); }
   if (a === 'sleep') { const r = g.sleepAt ? g.sleepAt(d.w) : { ok: false, why: 'na' }; if (!r.ok) toast(r.why === 'live' ? 'Live-modus: de tijd volgt de echte klok – slapen versnelt de tijd niet' : r.why === 'far' ? 'Ga eerst naar binnen (bij de deur staan)' : r.why === 'checkin' ? 'Eerst inchecken aan de hoteldeur' : 'Niet mogelijk', 'bad'); else { document.getElementById('phone').hidden = true; } return; }
   if (a === 'shoot') { const el = document.getElementById('phone'); el.hidden = true; await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))); try { g.r.render(); const src = g.r.capture ? await g.r.capture() : g.r.renderer.domElement; const c = document.createElement('canvas'), k = 320 / Math.max(1, src.width); c.width = 320; c.height = Math.max(1, Math.round(src.height * k)); c.getContext('2d').drawImage(src, 0, 0, c.width, c.height); const G = gal(); G.unshift({ d: c.toDataURL('image/jpeg', 0.8), c: fmtTime(g.time, false), t: Date.now() }); try { localStorage.setItem(GKEY, JSON.stringify(G.slice(0, 24))); } catch (e) { /* vol */ } toast('📷 Foto bewaard in Galerij', 'good'); } catch (e) { toast('Foto mislukt: ' + e.message, 'bad'); } el.hidden = false; return ui.phone('gallery'); }
+  if (a === 'job') { const app = ui.app, C = app.saves.career(); const c = dailyContracts(app.data.index || [], app.data.trains.trains, today(), C.rank)[+d.i]; if (c) return ui.acceptContract(c); return; }
+  if (a === 'cloud') { document.getElementById('phone').hidden = true; document.getElementById('btnCloud')?.click(); return; }
   if (a === 'galclear') { localStorage.removeItem(GKEY); return ui.phone('gallery'); }
 }
 function drawMap(ui) {
@@ -78,4 +83,19 @@ function drawMap(ui) {
   for (const [, sv] of g.stationViews || []) { c.fillStyle = '#c00'; c.fillRect(X(sv.ox) - 5, Z(sv.oz) - 5, 10, 10); }
   mark(S0.home?.door, '⌂', '#14306a'); if (S0.hotel && !S0.hotel.out) mark(S0.hotel.door, 'H', '#7a1f1f');
   c.fillStyle = '#1565ff'; c.beginPath(); c.arc(S / 2, S / 2, 5, 0, 7); c.fill(); c.strokeStyle = '#fff'; c.lineWidth = 2; c.stroke();
+}
+// 9.6 Career 2.0: echte loopbaangegevens (rang, XP, opdrachten van vandaag, laatste ritten); aannemen start de dienst
+const KIND = { dienst: 'Dienst', stipt: 'Stipte dienst', nacht: 'Nachtdienst', winter: 'Winterdienst' };
+function jobsApp(ui) {
+  const app = ui.app; if (!app?.saves || !app.data?.career) return '<p>Loopbaangegevens niet geladen.</p>';
+  const C = app.saves.career(), D = app.data.career, rk = D.ranks[C.rank], nx = D.ranks[C.rank + 1], nm = (r) => r.name.nl || Object.values(r.name)[0];
+  const pct = nx ? Math.min(100, Math.round(C.xp / Math.max(1, nx.needXp) * 100)) : 100;
+  const cts = dailyContracts(app.data.index || [], app.data.trains.trains, today(), C.rank);
+  const routeName = (id) => (app.data.index || []).find(r => r.id === id)?.name || id, trainName = (id) => app.data.trains.trains.find(x => x.id === id)?.name || id;
+  return `<div class="ticket"><b>${esc(nm(rk))}</b> · ${C.xp} XP<div style="background:#2a3340;border-radius:4px;height:8px;margin:6px 0"><div style="width:${pct}%;height:8px;border-radius:4px;background:var(--ok,#4c8)"></div></div>`
+    + (nx ? `<small>Volgende rang: ${esc(nm(nx))} bij ${nx.needXp} XP${nx.exam ? ' + examen (carrièrescherm)' : ''}</small>` : '<small>Hoogste rang bereikt</small>') + `</div>`
+    + `<h4>📋 Opdrachten van vandaag</h4>` + (cts.map((c, i) => { const done = (C.contracts?.done || []).includes(c.id);
+      return `<div class="conn">${done ? '✅' : '▫️'} <b>${KIND[c.kind] || c.kind}</b> · ${esc(routeName(c.cfg.route))}<br><small>${esc(trainName(c.cfg.trainId))} · ${fmtTime(c.cfg.time).slice(0, 5)} · min. ${'★'.repeat(c.minStars)}${c.punctual ? ' · ≥' + Math.round(c.punctual * 100) + '% stipt' : ''}</small><br><b>+${fmtEur(c.bonus)}</b> · +${c.xp} XP ${done ? '' : `<button data-rp="job" data-i="${i}">Aannemen</button>`}</div>`; }).join('') || '<p>Geen opdrachten beschikbaar.</p>')
+    + `<h4>Laatste ritten</h4>` + ((C.reports || []).slice(-4).reverse().map(r => `<div class="conn">${esc(r.date)} · ${esc(r.train)} · ${Math.round(r.km)} km · ${'★'.repeat(r.stars || 0)}</div>`).join('') || '<p class="muted small">Nog geen ritten.</p>')
+    + `<p class="muted small">Ritloon en bonussen worden als virtueel spelgeld op je Bank-rekening gezet. Geen echt geld.</p>`;
 }

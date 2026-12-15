@@ -1,6 +1,39 @@
-# Testoverzicht – RAILWORLD EUROPE 9.5 (oudere secties onderaan)
+# Testoverzicht – RAILWORLD EUROPE 9.6 (oudere secties onderaan)
 
 Alle resultaten zijn echt uitgevoerd in de ontwikkelomgeving: Linux-container, Node 22, Chromium met **SwiftShader (software-rendering)**. Er is geen echte GPU, geen Safari, geen macOS/M4, geen Windows en geen smartphone gebruikt. FPS-waarden uit deze omgeving zeggen niets over echte hardware.
+
+## 9.6 Early Access – regressie vóór de merge naar `main` (2026-12-15)
+| Test | Script | Resultaat |
+|---|---|---|
+| Eenheids- en integratietests (game) | `npm test` | **434/434** geslaagd, 0 overgeslagen |
+| Platformtests (echte PostgreSQL 16) | `cd platform-server && npm test` | **41/41** |
+| Validatie OSM-snelheden (26 geïmporteerde routes) | `tools/speed/validate-osm.mjs` | 25 geslaagd (0 SPAD); Berlin–Hannover 3 SPAD → teruggezet naar 9.5 (daarmee 0 SPAD) |
+| M7, Career/RailPhone, echte geluiden | `m7_96`, `career96`, `sound96` (WebGL2) | alle drie geslaagd (M7 0 JS-fouten; ritloon 50 → 75; 10/10 geluiden gedecodeerd) |
+| Cabine M7/ICE/TGV + GSM-R | `cab96` | geslaagd: M7 (BE), ICE (DE), TGV (FR) – geen storing in normale stand, juiste storingen bij pantograaf neer en noodrem, GSM-R-antwoord in de landstaal |
+| Textuurlek (8 min) | `texleak95` | geen lek: 170 → 184 → 175 renderer-texturen over 8 min (19 km), 0 JS-fouten |
+| **Sandbox-update 9.5 → 9.6 EA** | `deploy/scripts/update.sh` in Docker | geslaagd; alle 17 tabelhashes, sleutel en config identiek; winkel dicht; cloud save leesbaar; rollback en opnieuw updaten ook identiek (zie `docs/UPDATE-96.md`) |
+
+## 9.6 Beyond Reality (2026-12-15)
+**Omgeving:** de ontwikkel-sandbox (Linux, Node 22, Chromium met **SwiftShader**: software-rendering, geen GPU). Telefoons en tablets zijn **emulaties**. Er zijn geen metingen op echte hardware.
+
+| Test | Script | Renderer | Resultaat |
+|---|---|---|---|
+| Eenheids- en integratietests | `npm test` | – | **434 tests: 434 geslaagd, 0 mislukt, 0 overgeslagen** |
+| Treinimport, cabinestoringen, GSM-R-antwoorden | `tests/import96.test.mjs` | – | 3/3 |
+| M7 exterieur, cabine, beneden- en bovendek, trap, tussenverdieping, portaal | `tests/e2e/m7_96.cjs` | WebGL2 + WebGPU | alles geslaagd, 0 JS-fouten (9.5-vergelijking in `docs/tests-9.6/m7/`) |
+| Statusscherm, storingen, GSM-R op M7, ICE, TGV | `tests/e2e/cab96.cjs` | WebGL2 | OK. De seinpost antwoordt in NL, DE en FR op basis van het echte rode sein. |
+| Zwevende bomen en lantaarns (Oostende–Brussel, 4 punten) | `tests/e2e/floating96.cjs` | WebGL2 | Bomen: 0/9118 (9.5 en 9.6). Lantaarns: 139/3196 → **1/3196** (max. 0,35 m). |
+| Referentie Oostende–Brugge (4 punten × 2 camera's) | `tests/e2e/ref96.cjs` | WebGL2 | 16 beelden, geen enkel zwart. Het landschap is visueel vrijwel gelijk aan 9.5 (zie LIMITATIONS). |
+| Career 2.0: Jobs-app en ritloon naar de Bank | `tests/e2e/career96.cjs` | WebGL2 | OK. Saldo 50 → 75 € na een rit met €25 loon. |
+| Echte geluiden laden en decoderen | `tests/e2e/sound96.cjs` | – | 10/10 gedecodeerd, lengtes zoals geknipt |
+| Mobiel: iPhone 13, Pixel 7, iPad Pro 11 | `tests/e2e/mobile95.cjs` | **WebGL2 en WebGPU apart** | beide **ALLES GESLAAGD** (`docs/tests-9.6/mobiel/`) |
+
+Uitvoeren: `NODE_PATH=/opt/node22/lib/node_modules node tests/e2e/<script> <uitmap> [webgl2|webgpu]`.
+
+**Niet uitgevoerd in 9.6:**
+- de volledige QA-reeks van 30 scenario's uit §35;
+- metingen op echte GPU's, Safari of telefoons;
+- een geheugentest over een lange rit (`mem95.cjs` niet opnieuw gedraaid).
 
 ## 9.5 Ultimate Realism & Platform (2026-12-14)
 **Omgeving:** tenzij anders vermeld, de ontwikkel-sandbox (Linux-container, Node 22, Chromium met **SwiftShader**: software-rendering, geen echte GPU). Telefoons en tablets zijn **emulaties** (Playwright-apparaatprofielen). De desktopbuilds zijn getest op **echte GitHub-runners** (Windows Server en Ubuntu, zonder GPU). Niets is getest op Wheaterflow, op een echte telefoon of op macOS. WebGPU en WebGL2 zijn voor de mobiele test **apart** uitgevoerd (allebei met SwiftShader). De andere 9.5-browsertests liepen alleen met WebGL2.

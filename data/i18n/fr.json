@@ -519,5 +519,6 @@
  "prof.tablet": "Tablette (iPad/Android)",
  "compat.license": "Non inclus dans votre licence",
  "ctrl.title": "Contrôle des billets",
- "msg.derailRisk": "Risque de déraillement : beaucoup trop vite dans la courbe – freinage d’urgence"
+ "msg.derailRisk": "Risque de déraillement : beaucoup trop vite dans la courbe – freinage d’urgence",
+ "ctl.gsmrCall": "GSM-R : appeler le poste"
 }

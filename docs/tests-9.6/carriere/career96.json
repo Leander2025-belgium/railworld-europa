@@ -1,0 +1,20 @@
+{
+ "jobs": {
+  "visible": true,
+  "text": "10:47\n📶 🔋 € 50,00\n‹\nJobs\nLeerling-machinist · 0 XP\nVolgende rang: S-Bahn-machinist bij 300 XP + examen (carrièrescherm)\n📋 Opdrachten van vandaag\n▫️ Stipte dienst · Nürnberg Hbf – Bamberg – Erfurt Hbf\nRegional-Express · 21:45 · min. ★★★ · ≥80% stipt\n+€ 201,00 · +214 XP Aannemen\n▫️ Winterdienst · Madrid-Chamartín – Segovia-Guiomar – Valladolid-Campo Grande\nAVE S-103 (Velaro E) · 21:45 · min. ★★\n+€ 150,00 · +207 XP Aannemen\n▫️ Nachtdienst · Verona Porta Nuova – Rovereto – Trento – Bolzano – Fortezza – Brennero\nEuroCity · 23:00 · min. ★★\n+€ 179,00 · +246 XP Aannemen\nLaatste ritten\n\nNog geen rit",
+  "buttons": 3
+ },
+ "loon": {
+  "voor": 50,
+  "na": 75,
+  "laatste": {
+   "a": 25,
+   "l": "Ritloon NMBS AM08 Desiro",
+   "c": "job",
+   "t": 38850.79999999999
+  },
+  "err": null
+ },
+ "fouten": [],
+ "fail": 0
+}

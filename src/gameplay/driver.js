@@ -2,7 +2,7 @@
 import { KEY_ACTIONS, keysFor, virtualCode, DRIVER_KEYS } from '../ui/keyControls.js';
 import { curvature, damp } from '../core/motion.js';
 import * as THREE from 'three';
-import { Cab } from '../trains/cab.js';
+import { Cab, cabLang, gsmrReply, GSMR_TXT } from '../trains/cab.js';
 import { buildInterior, floorAt as interiorFloorAt } from '../trains/interior.js';
 import { PZB, LZB, SIFA, NationalATP, atpFor } from '../signalling/protection.js';
 import { atpForPosition, ATP92, NEW_SYSTEMS } from '../signalling/systems.js';
@@ -137,6 +137,18 @@ export function installDriver(game) {
     sanding: () => { D.sanding = !D.sanding; }
   };
   // sandbox/tests: beveiliging en noodrem terugzetten na een verplaatsing (teleport) van de trein
+  // 9.6 GSM-R: cabineradio met de seinpost (oproep via knop/actie 'gsmrCall', automatische meldingen uit de echte toestand)
+  const radio = game.radio = { no: sim.id, bars: 4, log: [], pending: 0, redSince: 0, warned: null, emg: false }, RT = GSMR_TXT[cabLang(spec.country)];
+  const radioMsg = (from, text) => { radio.log.push({ from, text, time: fmtTime(game.time).slice(0, 5) }); if (radio.log.length > 20) radio.log.shift(); bus.emit('gsmr', { from, text }); };
+  const radioFrame = () => {
+    const v = Math.abs(sim.phys.v), sg = game.infra.mainSignalsAhead(sim.sFront, sim.dir, sim.assign, 400)[0];
+    const atRed = sg && sg.sg.aspect === 'Hp0' && sg.dist < 250 && v < 0.5 ? sg.sg.id : null;
+    if (radio.pending && game.t >= radio.pending) { radio.pending = 0; radioMsg('post', gsmrReply(cabLang(spec.country), { atRed, delay: sim.delay })); audio.click(0.15, 0.6); }
+    if (atRed) { radio.redSince ||= game.t; if (game.t - radio.redSince > 120 && radio.warned !== atRed) { radio.warned = atRed; radioMsg('post', RT.wait.replace('{sig}', atRed)); } } else radio.redSince = 0;
+    if (emergencyLatch && !radio.emg) { radio.emg = true; if (v > 1) radioMsg('me', RT.emg); } else if (!emergencyLatch) radio.emg = false;
+    radio.bars = (game.tunnelF || 0) > 0.5 ? 3 : 4;
+  };
+  act.gsmrCall = () => { if (radio.pending) return; radioMsg('me', RT.call); radio.pending = game.t + 3; audio.click(0.2, 1.1); };
   game.clearTrip = () => { emergencyLatch = false; pzb.reset(); nat?.reset?.(); sim.phys.ctl.emergency = false; };
   Object.assign(act, netAct, {
     battery: () => { const k = startup.toggleBattery(D); say(k, null, /Off|First/.test(k) ? 'info' : 'info'); audio.click(0.3, 0.8); },
@@ -242,7 +254,7 @@ export function installDriver(game) {
   // ---- per frame invoer ----
   game.modeFrame = (dt) => {
     if (game.walking) return walkFrame(dt); // 9.2: lopen door de trein (rijbediening uit, trein blijft geremd)
-    ensureCab(); const I = game.input, ph = sim.phys;
+    ensureCab(); const I = game.input, ph = sim.phys; radioFrame();
     const nowMs = performance.now(), rdt = Math.min(0.25, Math.max(0, (nowMs - (game._ctlT || nowMs)) / 1000)); game._ctlT = nowMs; /* echte tijd: geleidelijk, ook bij lage fps */
     const rate = rdt * (I.down('ShiftLeft') ? 1.2 : 0.55); let any = false;
     const hold = (codes) => codes.some(c => I.down(c));
@@ -291,7 +303,7 @@ export function installDriver(game) {
       if (I.mouse.down && !game.cabDrag && ctl && !I.mouse.dragging) { if (ctl.type === 'lever') { game.cabDrag = ctl; I.dragCapture = (dx, dy) => { const dv = -dy * 0.006; const id = ctl.id === 'regulator' ? 'traction' : ctl.id; game.driverAction(id, dv); }; } }
       if (I.mouse.clicked && ctl && ctl.type === 'button') game.driverAction(ctl.id);
       if (!I.mouse.down) game.cabDrag = null;
-      const info = { phys: ph, pzb: { lamps: pzb.lamps(), waitAck: pzb.waitAck, befehlHeld: pzb.befehlHeld }, nat: nat ? nat.lamps() : null, atp: atpSys, lzb, sifa, limit: game.limitNow || 0, doors: sim.doors, t: game.t, trainId: sim.id, clock: fmtTime(game.time), ebula: ebula(), boiler: sim.boiler, target: nat ? game.atpTarget : null };
+      const info = { electric: spec.traction === 'electric', phys: ph, pzb: { lamps: pzb.lamps(), waitAck: pzb.waitAck, befehlHeld: pzb.befehlHeld }, nat: nat ? nat.lamps() : null, atp: atpSys, lzb, sifa, limit: game.limitNow || 0, doors: sim.doors, t: game.t, trainId: sim.id, clock: fmtTime(game.time), ebula: ebula(), radio, boiler: sim.boiler, target: nat ? game.atpTarget : null };
       cab.speedFac = Math.abs(ph.v) / 40; cab.update(dt, D, info, { rain: game.weather.s.rain, snow: game.weather.s.snow, shelter: game.tunnelF || 0, light: 1 - (game.r.nightF || 0) * 0.6 });
     }
     // cabinebeweging (dwarsversnelling, schokken)

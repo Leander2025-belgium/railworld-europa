@@ -1,0 +1,88 @@
+{
+ "label": "95",
+ "renderer": "webgl2",
+ "backend": "webgl2",
+ "shots": [
+  {
+   "name": "oostende",
+   "cam": "chase",
+   "file": "oostende_chase_95_webgl2.png",
+   "via": "page",
+   "mean": 131.1,
+   "sd": 29.8,
+   "dark": 0,
+   "black": false
+  },
+  {
+   "name": "oostende",
+   "cam": "cab",
+   "file": "oostende_cab_95_webgl2.png",
+   "via": "page",
+   "mean": 106,
+   "sd": 62.9,
+   "dark": 0.075,
+   "black": false
+  },
+  {
+   "name": "polder",
+   "cam": "chase",
+   "file": "polder_chase_95_webgl2.png",
+   "via": "page",
+   "mean": 121,
+   "sd": 33.2,
+   "dark": 0.001,
+   "black": false
+  },
+  {
+   "name": "polder",
+   "cam": "cab",
+   "file": "polder_cab_95_webgl2.png",
+   "via": "page",
+   "mean": 98.5,
+   "sd": 54.7,
+   "dark": 0.07,
+   "black": false
+  },
+  {
+   "name": "jabbeke",
+   "cam": "chase",
+   "file": "jabbeke_chase_95_webgl2.png",
+   "via": "page",
+   "mean": 120.6,
+   "sd": 34.4,
+   "dark": 0.002,
+   "black": false
+  },
+  {
+   "name": "jabbeke",
+   "cam": "cab",
+   "file": "jabbeke_cab_95_webgl2.png",
+   "via": "page",
+   "mean": 94.2,
+   "sd": 53.7,
+   "dark": 0.071,
+   "black": false
+  },
+  {
+   "name": "brugge_in",
+   "cam": "chase",
+   "file": "brugge_in_chase_95_webgl2.png",
+   "via": "page",
+   "mean": 112.5,
+   "sd": 42.2,
+   "dark": 0.01,
+   "black": false
+  },
+  {
+   "name": "brugge_in",
+   "cam": "cab",
+   "file": "brugge_in_cab_95_webgl2.png",
+   "via": "page",
+   "mean": 94,
+   "sd": 52.1,
+   "dark": 0.056,
+   "black": false
+  }
+ ],
+ "fouten": []
+}

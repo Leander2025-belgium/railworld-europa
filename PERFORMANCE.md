@@ -1,4 +1,15 @@
-# PERFORMANCE — RailWorld Europe 9.5 (oudere secties onderaan)
+# PERFORMANCE — RailWorld Europe 9.6 (oudere secties onderaan)
+
+## 9.6
+**Geen fps-claims.** In 9.6 is niets op echte hardware gemeten.
+
+- **Mobiele emulatie** (`mobile95.cjs`, SwiftShader, 816–844 frames per toestel): mediane frametijd 16,7 ms in WebGL2 en WebGPU. Dat is de vsync-grens van de headless browser, geen telefoonprestatie.
+- **Nieuwe last in 9.6:**
+  - GSM-R-scherm: canvas van 450×315, hertekend op hetzelfde tempo als de andere cabineschermen (10×/s);
+  - doorkijkglas M7: interieur alleen zichtbaar binnen L/2 + 40 m van de speler, en alleen bij een externe camera;
+  - 10 geluidsloops (samen 3,7 MB AAC; gedecodeerd ≈ 33 MB: 174 s × 48 kHz × 4 bytes, mono).
+  - De invloed hiervan op de framerate is **niet gemeten** op echte hardware.
+- **Speed 5.1:** het negeren van OSM-zones kost één extra filter bij het opbouwen van het snelheidsprofiel. Er is geen meetbare runtimekost.
 
 ## 9.5
 **Geen fps-claims.** Alle metingen hieronder komen uit de sandbox met SwiftShader (software-rendering, geen GPU). Ze zeggen iets over het **verloop** van het geheugen, niet over de snelheid op echte hardware.

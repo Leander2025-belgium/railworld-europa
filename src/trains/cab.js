@@ -21,6 +21,41 @@ function cabShell(ce, type, W) {
 // vierhoek a-b (boven) en c-d (onder) met uv (u langs a→b, v boven = 1)
 function quadGeo(a, b, c, d) { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute([...a, ...b, ...c, ...d], 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute([0, 1, 1, 1, 0, 0, 1, 0], 2)); g.setIndex([0, 2, 1, 1, 2, 3]); g.computeVertexNormals(); return g; }
 
+// 9.6: taal van het cabinescherm en storingsdiagnose (afgeleid uit de echte toestand van de simulatie, geen willekeurige storingen)
+export const cabLang = (cc) => (cc === 'BE' || cc === 'NL') ? 'nl' : (cc === 'FR' || cc === 'LU') ? 'fr' : 'de';
+// 9.6 GSM-R: berichten van/naar de seinpost, gebaseerd op de echte simulatietoestand (geen verzonnen gebeurtenissen)
+export const GSMR_TXT = {
+  nl: { net: 'GSM-R', reg: 'Geregistreerd', call: 'Oproep seinpost…', post: 'Seinpost', red: 'Sein {sig} gesloten: wachten op opening.', delay: 'Vertraging +{min} min genoteerd.', ok: 'Geen bijzonderheden. Goede rit.', wait: 'Gesloten sein {sig}: even geduld, ander treinverkeer.', emg: 'Noodremming gemeld aan seinpost.', btn: 'OPROEP' },
+  fr: { net: 'GSM-R', reg: 'Enregistré', call: 'Appel au poste…', post: 'Poste', red: 'Signal {sig} fermé : attendre l’ouverture.', delay: 'Retard +{min} min noté.', ok: 'Rien à signaler. Bonne route.', wait: 'Signal {sig} fermé : patientez, circulation.', emg: 'Freinage d’urgence signalé au poste.', btn: 'APPEL' },
+  de: { net: 'GSM-R', reg: 'Registriert', call: 'Ruf Fahrdienstleiter…', post: 'Fdl', red: 'Signal {sig} zeigt Halt: auf Fahrt warten.', delay: 'Verspätung +{min} min notiert.', ok: 'Keine Besonderheiten. Gute Fahrt.', wait: 'Signal {sig} Halt: bitte warten, Zugverkehr.', emg: 'Notbremsung an Fdl gemeldet.', btn: 'RUF' },
+};
+// antwoord van de seinpost op een oproep: st = { atRed: sein-id|null, delay: s }
+export function gsmrReply(lang, st) {
+  const T = GSMR_TXT[lang] || GSMR_TXT.de;
+  if (st.atRed) return T.red.replace('{sig}', st.atRed);
+  if ((st.delay || 0) >= 60) return T.delay.replace('{min}', Math.round(st.delay / 60));
+  return T.ok;
+}
+export const STATUS_TXT = {
+  de: { force: 'Zugkraft / Bremskraft', main: 'Hauptschalter', panto: 'Stromabnehmer', dir: 'Fahrtrichtung', doors: 'Türen', afb: 'AFB', energy: 'Energie', slip: 'Schleuderschutz', wsp: 'Gleitschutz', on: 'EIN', off: 'AUS', up: 'GEHOBEN', down: 'GESENKT', fwd: 'V', rev: 'R', open: 'OFFEN', closed: 'ZU', active: 'AKTIV', slipping: 'SCHLEUDERN!', faults: 'Störungen', noFaults: 'Keine Störungen',
+    f: { noVoltage: 'Zugkraft ohne Hauptschalter/Spannung', pantoDown: 'Hauptschalter ein, Stromabnehmer gesenkt', doorsTraction: 'Zugkraft bei offenen Türen gesperrt', lowPipe: 'Hauptluftleitung < 4,5 bar', slip: 'Schleudern erkannt', emergency: 'Notbremsung aktiv', noDir: 'Zugkraft ohne Fahrtrichtung' } },
+  nl: { force: 'Trekkracht / remkracht', main: 'Hoofdschakelaar', panto: 'Stroomafnemer', dir: 'Rijrichting', doors: 'Deuren', afb: 'Snelheidsregelaar', energy: 'Energie', slip: 'Antislip', wsp: 'Antiblokkeer', on: 'AAN', off: 'UIT', up: 'OP', down: 'NEER', fwd: 'V', rev: 'A', open: 'OPEN', closed: 'DICHT', active: 'ACTIEF', slipping: 'SLIP!', faults: 'Storingen', noFaults: 'Geen storingen',
+    f: { noVoltage: 'Tractie gevraagd zonder hoofdschakelaar/spanning', pantoDown: 'Hoofdschakelaar aan, stroomafnemer neer', doorsTraction: 'Tractie geblokkeerd: deuren open', lowPipe: 'Hoofdleiding < 4,5 bar', slip: 'Slippen gedetecteerd', emergency: 'Noodremming actief', noDir: 'Tractie zonder rijrichting' } },
+  fr: { force: 'Effort de traction / freinage', main: 'Disjoncteur', panto: 'Pantographe', dir: 'Sens de marche', doors: 'Portes', afb: 'Vitesse imposée', energy: 'Énergie', slip: 'Anti-patinage', wsp: 'Anti-enrayage', on: 'FERMÉ', off: 'OUVERT', up: 'LEVÉ', down: 'BAISSÉ', fwd: 'AV', rev: 'AR', open: 'OUVERTES', closed: 'FERMÉES', active: 'ACTIF', slipping: 'PATINAGE !', faults: 'Défauts', noFaults: 'Aucun défaut',
+    f: { noVoltage: 'Traction demandée sans disjoncteur/tension', pantoDown: 'Disjoncteur fermé, pantographe baissé', doorsTraction: 'Traction bloquée : portes ouvertes', lowPipe: 'Conduite générale < 4,5 bar', slip: 'Patinage détecté', emergency: 'Freinage d\'urgence actif', noDir: 'Traction sans sens de marche' } },
+};
+export function cabFaults(D, info) {
+  const ph = info.phys || {}, F = [], trac = Math.max(D.traction || 0, D.master || 0) > 0.05, el = !!info.electric;
+  const em = !!(info.emergency || ph.ctl?.emergency); if (em) F.push('emergency');
+  if (trac && (!D.mainSwitch || (el && !D.panto))) F.push('noVoltage');
+  if (el && D.mainSwitch && !D.panto) F.push('pantoDown');
+  if (trac && info.doors > 0) F.push('doorsTraction');
+  if (trac && D.reverser === 0) F.push('noDir');
+  if (ph.hl != null && ph.hl < 4.5 && !em && (D.brake || 0) < 0.05) F.push('lowPipe'); // alleen met gelost remhendel: remmen verlaagt de HL normaal
+  if (ph.slip) F.push('slip');
+  return F;
+}
+
 export class Cab {
   constructor(T, spec) {
     this.T = T; this.spec = spec; this.type = spec.traction === 'steam' ? 'steam' : (T.cab || 'loco');
@@ -81,6 +116,7 @@ export class Cab {
       this.mfd1 = screen(0.24, 0.165, 640, 440); onFace(this.mfd1.m, 0, ez + 0.27);
       this.mfd2 = screen(0.2, 0.15, 600, 450); onFace(this.mfd2.m, 0.03, ez + 0.54);
       this.lamps = screen(0.5, 0.045, 1240, 112); onFace(this.lamps.m, -0.3, ez + 0.1);
+      this.gsmr = screen(0.15, 0.105, 450, 315); onFace(this.gsmr.m, 0.03, ez + (this.type === 'tgv' ? -0.73 : 0.76)); // 9.6 GSM-R-cabineradio
       // bediening op het bureaublad
       const lever = (id, x, z, col) => { const pivot = new THREE.Group(); pivot.position.set(x, ey - 0.54, z); g.add(pivot); const base = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.02, 0.07), hood); pivot.add(base); const rod = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.014, 0.13, 8), M('lever', { color: 0x777c82, metalness: 0.8, roughness: 0.3 })); rod.position.y = 0.065; pivot.add(rod); const knob = new THREE.Mesh(new THREE.SphereGeometry(0.034, 14, 10), M('knob' + col, { color: col, roughness: 0.4 })); knob.position.y = 0.14; knob.scale.set(1, 0.8, 1.25); pivot.add(knob); this.addCtl(id, knob, 'lever', { pivot }); this.addCtl(id, rod, 'lever', { pivot }); return pivot; };
       const deskY = (x) => ey - 0.55 + (x - (ex + 0.3)) * 0.15;
@@ -97,7 +133,7 @@ export class Cab {
         horn: button('horn', lx - 0.06, ez + 0.12, 0xf0c400, 0.022), sifa: button('sifa', lx - 0.1, ez + 0.3, 0x222222, 0.032),
         pzbW: button('pzbWachsam', lx + 0.1, ez - 0.1, 0x1f5fc8, 0.017, true), pzbF: button('pzbFrei', lx + 0.15, ez - 0.1, 0x1f5fc8, 0.017, true), pzbB: button('pzbBefehl', lx + 0.2, ez - 0.1, 0xeeeeee, 0.017, true),
         emg: button('emergency', lx + 0.12, ez - 0.78, 0xd0101a, 0.034), afb: button('afb', lx - 0.02, ez + 0.5, 0x20a0d0, 0.015, true), afbUp: button('afbUp', lx - 0.02, ez + 0.56, 0x888888, 0.012), afbDn: button('afbDown', lx - 0.02, ez + 0.44, 0x888888, 0.012),
-        cabLight: button('cabLight', lx - 0.1, ez + 0.75, 0xfff0c0, 0.012), seatUp: button('seatUp', ex - 0.25, ez + 0.4, 0x555555, 0.012), seatDn: button('seatDown', ex - 0.25, ez + 0.34, 0x555555, 0.012)
+        cabLight: button('cabLight', lx - 0.1, ez + 0.75, 0xfff0c0, 0.012), gsmrCall: button('gsmrCall', lx - 0.16, ez + 0.75, 0x20b050, 0.014, true), seatUp: button('seatUp', ex - 0.25, ez + 0.4, 0x555555, 0.012), seatDn: button('seatDown', ex - 0.25, ez + 0.34, 0x555555, 0.012)
       };
       this.btn.emg.scale.y = 2.2;
       if (GS) this.buildTypeExtras(GS, add, { panel, dark, hood, wall }, onFace, lx);
@@ -235,6 +271,7 @@ export class Cab {
     if (this.fireDoor) this.fireDoor.material.emissiveIntensity = 0.6 + (info.boiler?.fire ?? 0) * 2.5 + Math.random() * 0.3;
     this.t = (this.t || 0) + dt; if (this.t < 0.1) { this.updateWipers(dt, D, weather); return; } this.t = 0;
     if (info.nat && /ETCS|ATC|ZSI|KVB|TBL/.test(info.atp || '') && this.speedo.cv.width > 600) this.drawDMI(v, info); else this.drawSpeedo(v, info); if (this.brakeG) this.drawBrake(ph); if (this.mfd1) this.drawEbula(info); if (this.mfd2) this.drawStatus(D, info); if (this.lamps) this.drawLamps(D, info);
+    if (this.gsmr) this.drawGsmr(info);
     if (this.pressG) this.drawSteam(info.boiler);
     if (this.amp) this.drawAmp(v, ph); if (this.mfd3) this.drawBus(D, info); if (this.tvm) this.drawTVM(v, info); if (this.kvb) this.drawKVB(v, info); if (this.tbl) this.drawTBL(info); if (this.dis) this.drawDIS(info);
     this.updateWipers(dt, D, weather);
@@ -292,17 +329,34 @@ export class Cab {
     rows.slice(0, 9).forEach((r, i) => { const y = 78 + i * 42; c.fillStyle = i === 0 ? '#ffe9a8' : (i % 2 ? '#ebe7da' : '#f4f1e6'); c.fillRect(0, y - 28, W, 42); c.fillStyle = '#111'; c.fillText(r.km, 10, y); c.fillText(r.v ? String(r.v) : '', 110, y); c.font = r.stop ? 'bold 22px Arial' : '22px Arial'; c.fillText(r.name, 180, y); c.font = '22px Arial'; c.textAlign = 'right'; c.fillText(r.arr || '', W - 110, y); c.fillText(r.dep || '', W - 10, y); c.textAlign = 'left'; });
     s.t.needsUpdate = true;
   }
+  // 9.6: statusscherm in de taal van het land (BE/NL: Nederlands, FR/LU: Frans, anders Duits) + storingen/diagnose uit de echte toestand
+  drawGsmr(info) {
+    const s = this.gsmr, c = s.ctx, W = s.cv.width, H = s.cv.height, R = info.radio || {}, T = GSMR_TXT[cabLang(this.spec.country)];
+    c.fillStyle = '#0b1410'; c.fillRect(0, 0, W, H); c.fillStyle = '#7fe0a0'; c.font = 'bold 26px Arial'; c.textAlign = 'left'; c.fillText(T.net + ' ' + (this.spec.country || ''), 12, 32);
+    for (let i = 0; i < 5; i++) { c.fillStyle = i < (R.bars ?? 4) ? '#7fe0a0' : '#244030'; c.fillRect(W - 90 + i * 15, 30 - i * 5, 10, 6 + i * 5); }
+    c.fillStyle = '#c8e8d0'; c.font = '22px Arial'; c.fillText(T.reg + ': ' + (R.no || info.trainId || '—'), 12, 64);
+    c.strokeStyle = '#2a4a38'; c.beginPath(); c.moveTo(8, 76); c.lineTo(W - 8, 76); c.stroke();
+    const log = (R.log || []).slice(-5); c.font = '19px Arial';
+    log.forEach((m, i) => { const y = 102 + i * 40; c.fillStyle = m.from === 'post' ? '#ffd27a' : '#9fc0ff'; c.fillText((m.time || '') + ' ' + (m.from === 'post' ? T.post : '▶'), 12, y);
+      c.fillStyle = '#e6f2ea'; const words = (m.text || '').split(' '); let line = '', yy = y + 19; for (const w of words) { if (c.measureText(line + w).width > W - 30) { break; } line += w + ' '; } c.fillText(line.trim(), 22, yy); });
+    if (R.pending) { c.fillStyle = '#7fe0a0'; c.fillText(T.call, 12, H - 12); }
+    s.t.needsUpdate = true;
+  }
   drawStatus(D, info) {
     const s = this.mfd2, c = s.ctx, W = s.cv.width, H = s.cv.height; c.fillStyle = '#0d1a2a'; c.fillRect(0, 0, W, H); const ph = info.phys;
-    c.fillStyle = '#9fc0ff'; c.font = 'bold 24px Arial'; c.fillText('Zugkraft / Bremskraft', 14, 34);
+    const lang = cabLang(this.spec.country), T = STATUS_TXT[lang];
+    c.fillStyle = '#9fc0ff'; c.font = 'bold 24px Arial'; c.textAlign = 'left'; c.fillText(T.force, 14, 34);
     const ft = ph.F.trac / 1000, fb = (ph.F.ed + ph.F.pn) / 1000, fm = this.spec.phys.tractiveKN;
     c.fillStyle = '#20c060'; c.fillRect(14, 50, (W - 28) * clamp(ft / fm, 0, 1), 26); c.fillStyle = '#e04040'; c.fillRect(14, 84, (W - 28) * clamp(fb / (fm * 1.3), 0, 1), 26);
     c.fillStyle = '#fff'; c.font = '22px Arial'; c.fillText(Math.round(ft) + ' kN', 20, 70); c.fillText(Math.round(fb) + ' kN  (ED ' + Math.round(ph.F.ed / 1000) + ')', 20, 104);
     const lines = [
-      ['Hauptschalter', D.mainSwitch ? 'EIN' : 'AUS', D.mainSwitch], ['Stromabnehmer', D.panto ? 'GEHOBEN' : 'GESENKT', D.panto], ['Fahrtrichtung', D.reverser > 0 ? 'V' : D.reverser < 0 ? 'R' : '0', D.reverser !== 0],
-      ['Türen', info.doors > 0 ? 'OFFEN' : 'ZU', info.doors === 0], ['AFB', D.afb ? D.afbSet + ' km/h' : 'AUS', D.afb], ['Energie', (ph.energyIn - ph.energyRegen).toFixed(1) + ' kWh', true],
-      ['Schleuderschutz', ph.asr ? 'AKTIV' : ph.slip ? 'SCHLEUDERN!' : '—', !ph.slip], ['Gleitschutz', ph.wsp ? 'AKTIV' : '—', true]];
-    lines.forEach(([k, v, ok], i) => { const y = 150 + i * 34; c.fillStyle = '#9fb0c4'; c.fillText(k, 14, y); c.fillStyle = ok ? '#fff' : '#ffb020'; c.textAlign = 'right'; c.fillText(v, W - 14, y); c.textAlign = 'left'; });
+      [T.main, D.mainSwitch ? T.on : T.off, D.mainSwitch], [T.panto, D.panto ? T.up : T.down, D.panto], [T.dir, D.reverser > 0 ? T.fwd : D.reverser < 0 ? T.rev : '0', D.reverser !== 0],
+      [T.doors, info.doors > 0 ? T.open : T.closed, info.doors === 0], [T.afb, D.afb ? D.afbSet + ' km/h' : T.off, D.afb], [T.energy, (ph.energyIn - ph.energyRegen).toFixed(1) + ' kWh', true],
+      [T.slip, ph.asr ? T.active : ph.slip ? T.slipping : '—', !ph.slip], [T.wsp, ph.wsp ? T.active : '—', true]];
+    lines.forEach(([k, v, ok], i) => { const y = 146 + i * 30; c.fillStyle = '#9fb0c4'; c.fillText(k, 14, y); c.fillStyle = ok ? '#fff' : '#ffb020'; c.textAlign = 'right'; c.fillText(v, W - 14, y); c.textAlign = 'left'; });
+    const F = cabFaults(D, info); this.faults = F; c.fillStyle = F.length ? '#3a1414' : '#10261a'; c.fillRect(8, 386, W - 16, 58);
+    c.font = 'bold 19px Arial'; c.fillStyle = F.length ? '#ff7070' : '#60d090'; c.fillText(F.length ? T.faults + ' (' + F.length + ')' : T.noFaults, 16, 408);
+    c.font = '18px Arial'; c.fillStyle = '#ffd0d0'; if (F[0]) c.fillText('• ' + T.f[F[0]], 16, 434); if (F[1]) { c.textAlign = 'right'; c.fillText('+' + (F.length - 1), W - 16, 434); c.textAlign = 'left'; }
     s.t.needsUpdate = true;
   }
   drawLamps(D, info) {

@@ -86,8 +86,10 @@ function mats() {
     || new THREE.MeshStandardMaterial({ map: roofTex(k), roughness: k === 'slate' ? 0.6 : 0.85, side: THREE.DoubleSide });
   const asp = getSet('asphalt'); MATS.road = new THREE.MeshStandardMaterial({ map: roadTex(true), roughness: 0.9, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -4 });
   MATS.roadMinor = new THREE.MeshStandardMaterial({ map: roadTex(false), roughness: 0.92, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -4 });
-  MATS.track = new THREE.MeshStandardMaterial({ color: 0x8a7a62, map: asp.map, roughness: 1, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -4 });
-  MATS.cycle = new THREE.MeshStandardMaterial({ color: 0xa05548, map: asp.map, roughness: 0.9, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -4 });
+  // 9.6: veldwegen (grind) en fietspaden (rood asfalt) met CC0-fotoscans i.p.v. donker getinte asfalttextuur (zag eruit als een zwarte strook)
+  const po = (m) => { m.polygonOffset = true; m.polygonOffsetFactor = -2; m.polygonOffsetUnits = -4; return m; };
+  MATS.track = po(scannedMaterial('ballast', { tint: 0xc8b89a, scale: 0.8, normalScale: 0.8 }) || new THREE.MeshStandardMaterial({ color: 0xa8987e, map: asp.map, roughness: 1 }));
+  MATS.cycle = po(scannedMaterial('asphalt', { tint: 0xc0705e, scale: 1, normalScale: 0.6 }) || new THREE.MeshStandardMaterial({ color: 0xb8685a, map: asp.map, roughness: 0.9 }));
   MATS.water = waterMat();
   return MATS;
 }
@@ -224,7 +226,7 @@ export function buildOsmChunk(W, ch, group, dyn, opts = {}) {
   const out = { buildings: 0, roads: 0, water: 0 }; if (!W.feat) return out;
   const M = mats(), u = W.feat.unit, R = W.route, region = regionOf(...regionAtS(R, (ch.s0 + ch.s1) / 2)), sty = REGION_STY[region] || REGION_STY.flanders, pitch = (PITCH[region] || 40) * Math.PI / 180;
   const bx = ch.bx, bz = ch.bz, T = W.terrain; const acc = new Map(); const A = (mat) => { if (!acc.has(mat)) acc.set(mat, { p: [], n: [], uv: [] }); return acc.get(mat); };
-  const groundH = (x, z) => { const nr = R.nearest(x, z, 8); if (nr && ch.sample) { const q = ch.sample(nr.s, nr.lat); if (q) return q.y; } return T.height(x, z); };
+  const groundH = (x, z) => { const nr = R.nearest(x, z, 8); if (nr && ch.sample) { const q = ch.sample(nr.s, nr.lat) || opts.sampleAt?.(nr.s, nr.lat); if (q) return q.y; } return T.height(x, z) - 2.2 * (T.cityDip ? T.cityDip(x, z) : 0); }; // 9.6: zelfde stadsverlaging als het terreinmesh (anders zwevende lantaarns/gebouwen)
   const density = opts.density ?? 1; const lamps = [], shipLines = [], roadLines = [];
   for (const k of tilesFor(W, ch)) {
     const t = indexTile(W, k); if (!t) continue;

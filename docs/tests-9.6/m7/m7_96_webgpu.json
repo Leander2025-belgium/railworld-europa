@@ -1,0 +1,112 @@
+{
+ "renderer": "webgpu",
+ "label": "96",
+ "shots": {
+  "ext_front3q": {
+   "file": "m7_96_ext_front3q_webgpu.png",
+   "black": false,
+   "mean": 146.1
+  },
+  "ext_side": {
+   "file": "m7_96_ext_side_webgpu.png",
+   "black": false,
+   "mean": 155.5
+  },
+  "ext_raam_bovendek": {
+   "file": "m7_96_ext_raam_bovendek_webgpu.png",
+   "black": false,
+   "mean": 147.2
+  },
+  "cabine": {
+   "file": "m7_96_cabine_webgpu.png",
+   "black": false,
+   "mean": 109.2
+  },
+  "benedendek": {
+   "file": "m7_96_benedendek_webgpu.png",
+   "black": false,
+   "mean": 129.5
+  },
+  "bovendek": {
+   "file": "m7_96_bovendek_webgpu.png",
+   "black": false,
+   "mean": 178.2
+  },
+  "bovendek_raam": {
+   "file": "m7_96_bovendek_raam_webgpu.png",
+   "black": false,
+   "mean": 159.1
+  },
+  "tussenverdieping": {
+   "file": "m7_96_tussenverdieping_webgpu.png",
+   "black": false,
+   "mean": 139.8
+  },
+  "portaal": {
+   "file": "m7_96_portaal_webgpu.png",
+   "black": false,
+   "mean": 136.7
+  }
+ },
+ "steps": [
+  [
+   "model",
+   {
+    "cars": [
+     "m7ctrl",
+     "m7",
+     "m7",
+     "m7",
+     "m7a",
+     "hle18R"
+    ],
+    "glb": 5,
+    "tris": [
+     125432,
+     26692,
+     5768
+    ]
+   }
+  ],
+  [
+   "binnen",
+   {
+    "ci": 1,
+    "decks": [
+     0.78,
+     2.63,
+     1.56
+    ],
+    "seats": 88,
+    "type": "m7",
+    "x0": -12.7,
+    "x1": 12.7
+   }
+  ],
+  [
+   "trap naar bovendek",
+   {
+    "r": [
+     false,
+     true,
+     true,
+     true,
+     false,
+     false
+    ],
+    "y": 2.63,
+    "deck": 1,
+    "t": 56.3
+   }
+  ],
+  [
+   "renderer",
+   "webgpu"
+  ],
+  [
+   "fouten",
+   []
+  ]
+ ],
+ "pass": true
+}

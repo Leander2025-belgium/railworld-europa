@@ -1,3 +1,4 @@
+import { earn as earnWage } from './gameplay/economy.js';
 import * as LIC from './platform/license.js';
 import { installRailPhone } from './ui/railphone.js';
 import { contractResult, applyContract } from './gameplay/contracts.js';
@@ -122,6 +123,9 @@ class App {
     let passed = false; if (exam) { const ex = this.data.career.exams[exam]; passed = report.total >= ex.minScore && !report.events.some(e => e.kind === 'spad'); if (passed) { const ni = C.rank + 1; const rk = this.data.career.ranks[ni]; if (rk && rk.exam === exam) { C.rank = ni; C.certs.push(rk.id); } } }
     if (!C.achievements.includes('firstStop') && report.stops.length) C.achievements.push('firstStop');
     { const ct = this.game?.cfg?.contract; if (ct) { const res = contractResult(ct, report); if (applyContract(C, ct, res)) this.ui.toast('📋 Opdracht voltooid: +€ ' + res.bonus + ' / +' + res.xp + ' XP', 'good'); else if (!res.ok) this.ui.toast('📋 Opdracht niet gehaald (' + ({ spad: 'STS-passage', stars: 'te weinig sterren', late: 'niet stipt genoeg' })[res.why] + ')', 'bad'); } } // 8.0
+    { // 9.6 Career 2.0: ritloon (+ opdrachtbonus) ook als virtueel spelgeld op de RailPhone-rekening (geen echt geld)
+      const ct = this.game?.cfg?.contract, bonus = ct && (C.contracts?.done || []).includes(ct.id) && !this._paidCt?.has(ct.id) ? ct.bonus : 0; if (bonus) (this._paidCt ||= new Set()).add(ct.id);
+      const total = (report.pay || 0) + bonus; if (total > 0) earnWage(total, 'Ritloon ' + (sim.spec.name || '') + (bonus ? ' + opdrachtbonus' : ''), 'job', this.game?.time); }
     this.saves.saveCareer(C); this.ui.report(report, exam, passed); if (this.game?.cfg?.scenario) scenarioResult(this.ui, this.game.cfg.scenario, report);
   }
   async savePhoto() { // 7.2: filter, vignet en bijschrift worden in de PNG meegenomen; 8.0: tot 3x resolutie (begrensd op de GPU-limiet)

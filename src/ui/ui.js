@@ -160,6 +160,9 @@ export class UI {
     cv.onwheel = e => { e.preventDefault(); V.z = Math.max(0.8, Math.min(60, V.z * (e.deltaY < 0 ? 1.25 : 0.8))); fullDraw(); liveSoon(); };
   }
   // ---------------- carrière ----------------
+  // 9.6: opdracht aannemen (carrièrescherm én RailPhone-app Jobs)
+  async acceptContract(c) { if (!c) return; const cfg = { ...c.cfg, mode: 'driver', contract: c };
+    try { await this.app.selectRoute(cfg.route); } catch (e) { return this.toast(t('err.route') + ': ' + e.message, 'bad'); } const term = this.app.data.route.stations.filter(s => s.layout); cfg.from = (cfg.dir > 0 ? term[0] : term.at(-1))?.id; document.getElementById('phone')?.setAttribute('hidden', ''); this.app.start(cfg); }
   career() {
     this.show('careerScreen'); const C = this.app.saves.career(), D = this.app.data.career; const L = settings.lang; const rk = D.ranks[C.rank], nx = D.ranks[C.rank + 1];
     $('#careerBody').innerHTML = `<div class="rank"><b>${rk.name[L] || rk.name.nl}</b> · ${C.xp} XP · € ${C.money}</div>
@@ -172,8 +175,7 @@ export class UI {
         return `<div>${done ? '✅' : '▫️'} <b>${({ dienst: 'Dienst', stipt: 'Stipte dienst', nacht: 'Nachtdienst', winter: 'Winterdienst' })[c.kind]}</b> · ${R?.name || c.cfg.route} · ${T?.name || ''} · ${fmtTime(c.cfg.time).slice(0, 5)} · min. ${'★'.repeat(c.minStars)}${c.punctual ? ' · ≥' + Math.round(c.punctual * 100) + '% stipt' : ''} · <b>+€ ${c.bonus}</b> / +${c.xp} XP ${done ? '' : `<button data-ct="${i}">Aannemen</button>`}</div>`; }).join('') || '—'}</div>
       ${Object.keys(C.legacy || {}).length ? `<p class="muted">${t('career.legacy')}: ${Object.entries(C.legacy).map(([k, v]) => k + ' ' + v).join(', ')}</p>` : ''}`;
     $('#cTheory').onclick = () => this.theory(); if ($('#cExam')) $('#cExam').onclick = () => { const ex = D.exams[nx.exam]; this.app.start({ mode: 'driver', trainId: ex.train, dir: ex.dir, from: ex.from, to: ex.to, time: 9 * 3600 + 1800, season: 'summer', weather: ex.weather || 'clear', dynamicWeather: false, difficulty: ex.difficulty || 'advanced', traffic: true, events: false, exam: nx.exam, examMin: ex.minScore }); };
-    { const cts = dailyContracts(this.app.data.index || [], this.app.data.trains.trains, today(), C.rank); $('#cContracts').querySelectorAll('[data-ct]').forEach(b => b.onclick = async () => { const c = cts[+b.dataset.ct]; const cfg = { ...c.cfg, mode: 'driver', contract: c };
-      try { await this.app.selectRoute(cfg.route); } catch (e) { return this.toast(t('err.route') + ': ' + e.message, 'bad'); } const term = this.app.data.route.stations.filter(s => s.layout); cfg.from = (cfg.dir > 0 ? term[0] : term.at(-1))?.id; this.app.start(cfg); }); }
+    { const cts = dailyContracts(this.app.data.index || [], this.app.data.trains.trains, today(), C.rank); $('#cContracts').querySelectorAll('[data-ct]').forEach(b => b.onclick = () => this.acceptContract(cts[+b.dataset.ct])); }
     $('#cShift').onclick = () => { const tr = D.ranks.slice(0, C.rank + 1).flatMap(r => r.trains); this.setup = { mode: 'driver', trainId: tr[Math.floor(Math.random() * tr.length)] }; this.newRide('driver'); };
   }
   theory() {
@@ -280,7 +282,7 @@ export class UI {
   diagReport() {
     const g = this.g, st = g.r.stats(), m = performance.memory, R = this.ftRing, arr = R ? [...R.a.slice(0, R.n)].sort((a, b) => a - b) : [];
     const pct = (q) => arr.length ? +arr[Math.min(arr.length - 1, Math.floor(arr.length * q))].toFixed(1) : null;
-    return { version: '9.5', time: new Date().toISOString(), ua: navigator.userAgent, gpu: this.gpuInfo || null, profile: settings.profile, fpsLimit: settings.fpsLimit || gfx().fpsCap || null,
+    return { version: '9.6', time: new Date().toISOString(), ua: navigator.userAgent, gpu: this.gpuInfo || null, profile: settings.profile, fpsLimit: settings.fpsLimit || gfx().fpsCap || null,
       resScale: +(g.r.resScale || 1).toFixed(2), pixelRatio: +g.r.renderer.getPixelRatio().toFixed(2), viewDist: gfx().view, fps: +(this.fps?.v || 0).toFixed(1),
       frameMs: { avg: +(this.fps?.ft || 0).toFixed(1), p50: pct(0.5), p95: pct(0.95), max: arr.length ? +arr[arr.length - 1].toFixed(1) : null }, cpuMs: +(g.cpuMs || 0).toFixed(2),
       renderer: g.r.backend, gpu: g.r.gpuName(), rendererInfo: { requested: window.__backend?.requested, reason: window.__backend?.reason, fallback: window.__backend?.fallback, lost: window.__backend?.lost }, drawCalls: st.calls, triangles: st.triangles, geometries: st.geometries, textures: st.textures, heapMB: m ? Math.round(m.usedJSHeapSize / 1048576) : null,

@@ -98,6 +98,10 @@ Geen GPL/AGPL of andere copyleft.
 * **Geluidsopnames** (`assets/audio/*.m4a`): van **Wikimedia Commons**, onder **CC0**, publiek domein, **CC BY** (3.0/4.0) of **CC BY-SA** (3.0/4.0). Per fragment staan bron, auteur, licentie en bewerking in `assets/audio/CREDITS.md` en `assets/audio/manifest.json`. De bewerkingen (knippen, mono, luidheidsnormalisatie, loop-crossfade) gebeuren met `tools/assets/audio_build.py`. CC BY-SA-fragmenten blijven onder CC BY-SA.
 * De gebouwvormen van de herbouwde stations (`src/stations/landmarks90.js`) zijn eigen parametrische reconstructies van publiek bekende hoofdkenmerken. Er worden geen plannen, foto's of logo's van derden gebruikt.
   Sinds 9.0 (Real World Quality) worden deze texturen ook als **KTX2** (Basis Universal UASTC + Zstandard) meegeleverd, gemaakt met `tools/assets/build_ktx2.mjs`; dat is een toegestane bewerking onder CC0. De JPG's blijven als terugval aanwezig. Nieuwe sets in 9.0: `tactile` (anti_skid_tiles), `steel` (metal_plate_02), `galv` (metal_plate), `steelGreen` (green_metal_rust) – eveneens Poly Haven, CC0 1.0.
+  9.6 (treininterieurs, alleen geladen in een treininterieur; gecontroleerd op commercieel gebruik: CC0 staat dat toe):
+  - `seatFabric` ← `poly_wool_herringbone` (Poly Wool Herringbone; auteurs: colormass, Rico Cilliers; https://polyhaven.com/a/poly_wool_herringbone; CC0 1.0)
+  - `floorLino` ← `linoleum_brown` (Linoleum Brown; auteurs: Rob Tuytel; https://polyhaven.com/a/linoleum_brown; CC0 1.0)
+  - `leather` ← `leather_white` (Leather White; auteurs: Rob Tuytel; https://polyhaven.com/a/leather_white; CC0 1.0)
 * **KTX2-decodering in de browser** (`vendor/three/addons/libs/`): `basis/basis_transcoder.{js,wasm}` (Basis Universal, © Binomial LLC, **Apache-2.0**), `zstddec.module.js` (Don McCurdy, **MIT**), `ktx-parse.module.js` (Don McCurdy, **MIT**), meegeleverd in het npm-pakket three@0.187.0.
 * **KTX-Software** (Khronos Group, **Apache-2.0**) wordt alleen tijdens het bouwen gebruikt (`tools/assets/build_ktx2.mjs` haalt een vastgepinde versie met SHA-256-controle op) en wordt niet met de game meegeleverd.
 * **Desktop-schil** (`platform/desktop/`, voorbereiding, nog niet gebouwd of meegeleverd): Electron (**MIT**). Bij een toekomstige EXE/AppImage horen de licenties van Electron en Chromium (`LICENSES.chromium.html`) in het pakket.
@@ -123,3 +127,24 @@ Er worden **geen** live gegevens in het pakket meegeleverd. De API Hub haalt ze 
 - `tools/assets/compress_glb.mjs` gebruikt `@gltf-transform` en `meshoptimizer` (**MIT**). Dat zijn alleen ontwikkelhulpmiddelen en ze worden niet met het spel meegeleverd.
 - **Geluiden:** `tools/assets/import_sounds.py` accepteert alleen CC0, publiek domein, CC BY 3.0/4.0 en eigen opnames. NC en ND worden geweigerd; SA alleen met `--allow-sa`. Per bestand worden een SHA-256-checksum, de bron, de auteur en de bewerkingen vastgelegd in `assets/audio/manifest.json` en `assets/audio/CREDITS.md`. In 9.2 zijn er nog geen externe geluiden toegevoegd.
 - **OVFlow en Wheaterflow** zijn eigen projecten van de eigenaar. Hun gebruiksvoorwaarden gelden zoals de eigenaar ze bepaalt. Het spel bevat alleen adaptercode en geen gegevens van die projecten.
+
+## 9.6 – echte geluidsopnames (Wikimedia Commons)
+
+Opgehaald via GitHub Actions (`.github/workflows/audio-commons-fetch.yml`, `tools/audio/commons_fetch.py`). De licentie is per bestand gecontroleerd via de MediaWiki-API.
+
+- Alleen licenties zonder share-alike zijn gebruikt: CC0, publiek domein en CC BY 4.0. Die zijn commercieel bruikbaar; CC BY vraagt naamsvermelding (zie `assets/audio/CREDITS.md`).
+- De bewerkingen zijn knippen, mono 48 kHz, EBU R128-luidheid en fades.
+- Opgehaalde CC BY-SA-bestanden zijn **niet** in de game opgenomen.
+
+| id | licentie | maker | bron |
+|---|---|---|---|
+| crossing_be | CC0-1.0 | Bert76 | https://commons.wikimedia.org/wiki/File%3ALevel_crossing_Belgium_2022.ogg |
+| crossing_de | CC0-1.0 | Renardo la vulpo | https://commons.wikimedia.org/wiki/File%3AB%C3%9C_DE%2C_Schrankensignal%2C_5.ogg |
+| diesel_idle | CC0-1.0 | Bert76 | https://commons.wikimedia.org/wiki/File%3ASound_of_SNCB_NMBS_Class_41_departing.ogg |
+| doors_close | PD | ezwa | https://commons.wikimedia.org/wiki/File%3ATrain_doors_closing.ogg |
+| doors_open | PD | ezwa | https://commons.wikimedia.org/wiki/File%3ATrain_automatic_inner_door_opening_closing_02.ogg |
+| rain_roof | PD | ezwa | https://commons.wikimedia.org/wiki/File%3ARain_%281%29.ogg |
+| ride_emu | CC0-1.0 | TheFrog001 | https://commons.wikimedia.org/wiki/File%3ANorthern_Trains_323239_DMSO_A%2C_on_the_Crewe_to_Manchester_line%2C_Jan_2022.ogg |
+| roll_interior | CC0-1.0 | Ural-66 | https://commons.wikimedia.org/wiki/File%3A%D0%A1%D1%82%D1%83%D0%BA_%D0%BA%D0%BE%D0%BB%D1%91%D1%81_%D0%BF%D0%BE%D0%B5%D0%B7%D0%B4%D0%B0.ogg |
+| station_hall | CC-BY-4.0 | Work With Sounds / Werstas | https://commons.wikimedia.org/wiki/File%3AWWS_TheStationHallOfTheTampereStation.ogg |
+| traction_motor | PD | stephan | https://commons.wikimedia.org/wiki/File%3ADroning_train_motor_on_halt.ogg |

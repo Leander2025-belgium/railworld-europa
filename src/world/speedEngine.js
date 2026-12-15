@@ -34,7 +34,11 @@ export function buildSpeedProfile(R, o = {}) {
   for (let b = 0; b < nb; b++) { const s = b * LB; const g = segs.find(x => s >= x.s0 && s <= x.s1); nominal[b] = g ? g.kmh : (segs.length ? nearestSeg(segs, s).kmh : 80); lzbNom[b] = g ? g.lzb : 0; nomSrc[b] = g ? 'profile' : 'default'; }
   const ext = (list, src) => { for (const z of list) { const b0 = Math.max(0, Math.floor(Math.min(z.s0, z.s1) / LB)), b1 = Math.min(nb - 1, Math.ceil(Math.max(z.s0, z.s1) / LB));
     for (let b = b0; b <= b1; b++) { nominal[b] = z.kmh; nomSrc[b] = src; nomWhy[b] = z.why; if (z.lzb != null) lzbNom[b] = z.lzb; } } };
-  ext(projectZones(R, R.data.speedZones), 'osm');
+  // 9.6: OSM-zones boven de hoogste profielsnelheid van de route (+10 %) negeren: dat is vrijwel altijd een parallel spoor
+  // (bv. SBB-normaalspoor naast RhB-smalspoor in Chur) dat binnen de koppeltolerantie valt. Zones eronder blijven gelden.
+  const vCap = segs.length ? Math.max(...segs.map(x => x.kmh)) * 1.1 : Infinity;
+  const osmZ = projectZones(R, R.data.speedZones); const osmOk = osmZ.filter(z => z.kmh <= vCap); R.osmRejected = osmZ.length - osmOk.length;
+  ext(osmOk, 'osm');
   ext(projectZones(R, R.data.speedOverrides), 'editor');
   if (o.overrides) ext(projectZones(R, o.overrides), 'editor');
   // 2) boogstraal (robuust) en boogsnelheid

@@ -1,4 +1,34 @@
-# Bekende beperkingen – RAILWORLD EUROPE 9.5 (oudere secties onderaan)
+# Bekende beperkingen – RAILWORLD EUROPE 9.6 (oudere secties onderaan)
+
+## 9.6 EARLY ACCESS (BEYOND REALITY): wat gedaan is en wat niet
+In `main` staat **9.6 Early Access**. De volledige OSM-snelheidsimport is niet afgewacht. Er zit geen publieke volledige ZIP bij.
+Getest in de ontwikkel-sandbox (SwiftShader). **Niets** is getest op de productieserver of op echte GPU's of telefoons.
+Legende: ✅ af en getest · ◐ deels · ✗ niet gedaan.
+
+| § | Onderdeel | Stand | Toelichting |
+|---|---|---|---|
+| 3 | Speed Engine 5.1 | ◐ | De OSM-import loopt in GitHub Actions; Overpass is traag. In Early Access zitten alleen de **gevalideerde** imports: 25 routes (`docs/speed/validated-96-ea.json`, script `tools/speed/validate-osm.mjs`). Validatie: snelheidsprofiel 10–320 km/h, 1 uur AI-verkeer zonder SPAD. Berlin–Hannover gaf 3 SPAD's met de nieuwe zones en is teruggezet naar 9.5. Alle andere routes houden hun 9.5-snelheden tot hun import gevalideerd is. De vergelijking 9.4/9.5/9.6 komt pas na een volledige import. |
+| 4 | Graphics 6.0 | ◐ | WebGPU met WebGL2-fallback bestond al (9.x) en is in 9.6 in beide getest. **Niet gedaan:** GI, nieuwe reflecties, HDR-pijplijn en texture streaming. Geen nieuwe GPU-metingen. |
+| 5 | Landscape 4.0 | ◐ | Zwevende lantaarns opgelost en zwevende bomen gemeten (0). Fiets- en veldwegen verbeterd. **Niet gedaan:** het landschap is verder visueel gelijk aan 9.5 (vlak gras in de polder, weinig variatie). |
+| 6–7 | Infrastructuur, doorlopende wereld | ✗ | Geen nieuw werk in 9.6. |
+| 8 | Treinen | ◐ | Import-pijplijn (GLB, glTF, OBJ) met LOD's en licentiecontrole. **Geen nieuwe unieke modellen:** de BE-prioriteitslijst en de internationale treinen zijn niet nieuw gemodelleerd, omdat er geen gelicentieerde bronmodellen beschikbaar waren. Een livery telt niet als model. |
+| 9 | M7-vlaggenschip | ✅ | PBR-interieur, doorkijkglas, details, beloopbare dekken. Getest in WebGL2 en WebGPU. In WebGPU verschijnt een klein streeppatroon op de stoelen. |
+| 10 | Cab 6.0 | ✅/◐ | Klikbare bediening (bestond al), statusscherm in de landstaal, storingsdiagnose, GSM-R. **Niet:** aparte nachtdimming van de instrumenten. |
+| 11–16 | Fysica, reizigers, grote stations, Antwerpen-C, Oostende, levende AI | ✗ | Geen nieuw werk in 9.6, behalve de Albula-veiligheidsfix. |
+| 17 | Real Sound | ◐ | 10 echte, gelicentieerde opnames in de game. Hoorns, opstarten, compressor, rem-/flenspiepen, wind en tunnel blijven **synthetisch**: er waren alleen SA-bronnen of geen bronnen. Er is niets verzonnen. |
+| 18–19 | Weer, openbaar vervoer (Kusttram, bussen, metro Brussel) | ✗ | Geen nieuw werk; de Kusttram uit 9.3 blijft. |
+| 20 | Career 2.0 | ✅ | Jobs-app met de echte loopbaan; ritloon op de RailPhone-rekening. |
+| 21–22 | Bedrijf, Life sim | ✗ | Niet gedaan. |
+| 23 | RailPhone 4.0 | ◐ | Placeholder-app Jobs vervangen; Instellingen toont de echte status. Er zijn geen nieuwe (lege) apps toegevoegd. |
+| 24 | Studio 2.0 | ✗ | Niet gedaan. Er is geen bestaand "Studio"-onderdeel; de livery- en speed-editor zijn ongewijzigd. |
+| 25 | HUD | ✗ | Ongewijzigd ten opzichte van 9.5. |
+| 26 | Prestaties | ◐ | Geen fps-claims; zie PERFORMANCE.md. |
+| 27 | Mobiel | ✅ (emulatie) | WebGL2 en WebGPU apart getest, geen echte telefoon. |
+| 28–32 | Download Center, Build Factory, website, account, Control Center | ✗ | Geen wijzigingen in 9.6. Er zijn geen fictieve downloadlinks toegevoegd. |
+| 33 | Live Europe (Wheaterflow, OVFlow) | ✗ | Wacht op de echte API-documentatie van de eigenaar. Er zijn geen endpoints verzonnen. |
+| 34 | Beveiliging | ✅ | Geen geheimen in de repo. Releases en zichtbaarheid niet gewijzigd. Geen publieke volledige ZIP. Winkel en betalingen ongewijzigd (echte verkoop niet geactiveerd). Nieuwe assets: alleen CC0, PD of CC BY 4.0. |
+| 35 | QA, 30 scenario's | ◐ | 9 gerichte e2e-reeksen plus 434 eenheidstests; de volledige reeks van 30 scenario's is niet uitgevoerd. |
+| 36 | Visueel bewijs | ✅ | Echte renders 9.5 vs 9.6: M7 en Oostende–Brugge (`docs/tests-9.6/`). |
 
 ## 9.5 ULTIMATE REALISM & PLATFORM: wat gedaan is en wat niet
 Alles is getest in de ontwikkel-sandbox (Linux-container, Chromium met SwiftShader, Docker) en, voor de desktopbuilds, op de echte Windows- en Ubuntu-runners van GitHub. **Niets** is getest op Wheaterflow zelf, op een echte GPU, op een echte telefoon of op macOS.
