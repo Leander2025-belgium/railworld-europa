@@ -40,9 +40,9 @@ test('9.0 stations: ≥ 100 individueel herbouwde echte stations, allemaal op he
 });
 test('9.0 geluid: manifest met vrije licenties en bronvermelding voor elk fragment', { skip: !(fs.existsSync(new URL('../assets/audio/manifest.json', import.meta.url)) && rd('assets/audio/manifest.json').sounds.length) && 'nog geen geluidsfragmenten' }, () => {
   const m = rd('assets/audio/manifest.json'); assert.ok(m.sounds.length >= 8, 'geluiden ' + m.sounds.length);
-  for (const s of m.sounds) { assert.ok(/^(CC0|Public domain|CC BY(-SA)? [34]\.0)$/.test(s.license), s.id + ': licentie ' + s.license); assert.ok(/^https:\/\/commons\.wikimedia\.org\//.test(s.source), s.id + ': bron'); assert.ok(s.author, s.id + ': auteur');
+  for (const s of m.sounds) { assert.ok(/^(CC0|Public domain|CC BY(-SA)? [34]\.0|CC0-1\.0|PD|CC-BY(-SA)?-[34]\.0)$/.test(s.license), s.id + ': licentie ' + s.license); // 9.6: ook SPDX-schrijfwijze van tools/assets/import_sounds.py assert.ok(/^https:\/\/commons\.wikimedia\.org\//.test(s.source), s.id + ': bron'); assert.ok(s.author, s.id + ': auteur');
     assert.ok(fs.existsSync(new URL('../assets/audio/' + s.file, import.meta.url)), s.id + ': bestand'); }
-  const cr = fs.readFileSync(new URL('../assets/audio/CREDITS.md', import.meta.url), 'utf8'); for (const s of m.sounds) assert.ok(cr.includes('`' + s.id + '`'), s.id + ' in CREDITS.md');
+  const cr = fs.readFileSync(new URL('../assets/audio/CREDITS.md', import.meta.url), 'utf8'); for (const s of m.sounds) assert.ok(cr.includes('`' + s.id + '`') || cr.includes('**' + s.id + '**'), s.id + ' in CREDITS.md');
 });
 test('9.0: unieke treinvormen gemeten op geometrie (kleurvarianten tellen niet)', async () => {
   const { execFileSync } = await import('node:child_process');

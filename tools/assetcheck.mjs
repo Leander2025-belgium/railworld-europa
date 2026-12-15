@@ -7,7 +7,7 @@ import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath }
 
 export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 // licenties die vrij gebruik in een (ook verspreide) game toestaan; naamsvermelding staat in assets/LICENSES.md
-export const OK_LICENCES = /^(CC0|CC-?BY(-SA)?|CC BY(-SA)?|ODbL|MIT|Apache|BSD|public domain|eigen werk|own work)/i;
+export const OK_LICENCES = /^(CC0|CC-?BY(-SA)?|CC BY(-SA)?|ODbL|MIT|Apache|BSD|public domain|PD$|eigen werk|own work)/i; // 9.6: PD = publiek domein (Commons)
 
 export function checkAssets(root = ROOT) {
   const rd = (p) => JSON.parse(fs.readFileSync(path.join(root, p), 'utf8'));
