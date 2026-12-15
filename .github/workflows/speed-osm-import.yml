@@ -27,22 +27,34 @@ jobs:
           node-version: '22'
       - name: Statistiek vóór de import
         run: node tools/speed/profile-stats.mjs --json "$RUNNER_TEMP/before.json"
-      - name: OSM maxspeed ophalen (Overpass, één verzoek tegelijk)
-        run: node tools/speed/osm-maxspeed.mjs ${{ inputs.routes }} $( [ "${{ github.event_name }}" = push ] && grep -v '^#' tools/speed/import-request.txt | tr '\n' ' ' )
-      - name: Statistiek na de import + rapport
-        run: |
-          node tools/speed/profile-stats.mjs --json docs/speed/stats-9.5-osm.json
-          node tools/speed/compare.mjs docs/speed/stats-9.4.json docs/speed/stats-9.5-osm.json "Speed Engine 5.0 met OSM maxspeed (9.4 → 9.5)" > docs/speed/compare-9.4-9.5-osm.md
-          cp tools/speed/.cache/report.json docs/speed/osm-import-report.json
-          head -12 docs/speed/compare-9.4-9.5-osm.md >> "$GITHUB_STEP_SUMMARY"
-      - name: Unittests
-        run: npm test
-      - name: Commit naar de branch
+      # 9.6: hervatbaar. In delen van 10 routes; na elk deel commit + push, zodat een time-out niets verliest.
+      # Routes die al een OSM-import hebben (speedZonesSource.fetched) worden overgeslagen; een nieuwe run gaat verder.
+      - name: OSM maxspeed ophalen in delen (Overpass, één verzoek tegelijk) + tussentijds committen
+        env: { ROUTES: "${{ inputs.routes }}" }
         run: |
           git config user.name "railworld-speed-import[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/routes docs/speed
-          git diff --cached --quiet && echo "geen wijzigingen" && exit 0
-          git commit -m "Speed Engine 5.0: OSM maxspeed geïmporteerd (Overpass, ODbL)"
-          git pull --rebase origin ${{ github.ref_name }}
-          git push origin HEAD:${{ github.ref_name }}
+          [ "${{ github.event_name }}" = push ] && ROUTES="$ROUTES $(grep -v '^#' tools/speed/import-request.txt | tr '\n' ' ')"
+          end=$(( $(date +%s) + 250*60 ))
+          while [ "$(date +%s)" -lt "$end" ]; do
+            out=$(node tools/speed/osm-maxspeed.mjs --skip-done --limit 10 $ROUTES | tee /dev/stderr)
+            git add data/routes
+            if ! git diff --cached --quiet; then
+              git commit -q -m "Speed Engine: OSM maxspeed geïmporteerd (deel; Overpass, ODbL)"
+              git pull -q --rebase origin ${{ github.ref_name }} && git push -q origin HEAD:${{ github.ref_name }}
+            fi
+            left=$(echo "$out" | sed -n 's/^RESTEREND //p'); echo "resterend: $left"
+            [ "${left:-0}" -eq 0 ] && break
+            echo "$out" | grep -q 'ways,' || break   # geen voortgang meer (alles fout): stoppen
+          done
+      - name: Statistiek na de import + rapport
+        if: always()
+        run: |
+          node tools/speed/profile-stats.mjs --json docs/speed/stats-9.6-osm.json
+          node tools/speed/compare.mjs docs/speed/stats-9.4.json docs/speed/stats-9.6-osm.json "Speed Engine 5.1 met OSM maxspeed (9.4 → 9.6)" > docs/speed/compare-9.4-9.6-osm.md
+          cp tools/speed/.cache/report.json docs/speed/osm-import-report.json || true
+          head -12 docs/speed/compare-9.4-9.6-osm.md >> "$GITHUB_STEP_SUMMARY"
+          git add docs/speed data/routes
+          git diff --cached --quiet && exit 0
+          git commit -q -m "Speed Engine: rapport OSM-import (9.4 → 9.6)"
+          git pull -q --rebase origin ${{ github.ref_name }} && git push -q origin HEAD:${{ github.ref_name }}

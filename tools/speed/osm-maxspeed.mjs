@@ -12,7 +12,8 @@ import fs from 'node:fs'; import path from 'node:path';
 import { Route } from '../../src/world/routeCore.js';
 
 const args = process.argv.slice(2), DRY = args.includes('--dry'); const ci = args.indexOf('--cache'); const CACHE = ci >= 0 ? args[ci + 1] : 'tools/speed/.cache';
-const IDS = args.filter((a, i) => !a.startsWith('--') && (ci < 0 || i !== ci + 1));
+const li = args.indexOf('--limit'), LIMIT = li >= 0 ? +args[li + 1] : Infinity, SKIP_DONE = args.includes('--skip-done'); // 9.6: hervatbaar in delen
+const IDS = args.filter((a, i) => !a.startsWith('--') && (ci < 0 || i !== ci + 1) && (li < 0 || i !== li + 1));
 const API = process.env.OVERPASS_URL || 'https://overpass-api.de/api/interpreter';
 const UA = 'RailWorld-routegen/9.5 (speed import; one request at a time)';
 fs.mkdirSync(CACHE, { recursive: true });
@@ -28,7 +29,7 @@ async function overpass(q, key) {
   const f = path.join(CACHE, key + '.json'); if (fs.existsSync(f)) return JSON.parse(fs.readFileSync(f, 'utf8'));
   for (let attempt = 0; attempt < 5; attempt++) {
     try { const r = await fetch(API, { method: 'POST', headers: { 'content-type': 'application/x-www-form-urlencoded', 'user-agent': UA }, body: 'data=' + encodeURIComponent(q) });
-      if (r.status === 429 || r.status === 504) { await sleep(15000 * (attempt + 1)); continue; }
+      if (r.status === 429 || r.status === 504 || r.status === 502 || r.status === 503) { await sleep(15000 * (attempt + 1)); continue; }
       if (!r.ok) throw new Error('HTTP ' + r.status); const j = await r.json(); fs.writeFileSync(f, JSON.stringify(j)); await sleep(2500); return j; }
     catch (e) { if (attempt === 4) throw e; await sleep(8000 * (attempt + 1)); }
   }
@@ -64,9 +65,10 @@ export function zonesFromWays(R, ways, BIN = 50) {
 
 if (import.meta.url === `file://${process.argv[1]}` || process.argv[1]?.endsWith('osm-maxspeed.mjs')) {
   const files = fs.readdirSync('data/routes').filter(f => f.endsWith('.json')).map(f => f.slice(0, -5)).filter(id => !IDS.length || IDS.includes(id)).sort();
-  const report = {};
+  const RP = path.join(CACHE, 'report.json'); const report = fs.existsSync(RP) ? JSON.parse(fs.readFileSync(RP, 'utf8')) : {}; let n = 0;
   for (const id of files) {
-    const p = `data/routes/${id}.json`, data = JSON.parse(fs.readFileSync(p, 'utf8')); let R; try { R = new Route(data); } catch { continue; }
+    const p = `data/routes/${id}.json`, data = JSON.parse(fs.readFileSync(p, 'utf8'));
+    if (SKIP_DONE && data.speedZonesSource?.fetched) continue; if (n++ >= LIMIT) break; let R; try { R = new Route(data); } catch { continue; }
     const ways = new Map();
     try { let i = 0; for (const poly of chunks(R)) { const q = `[out:json][timeout:120];way["railway"~"^(rail|light_rail)$"]["maxspeed"](around:15,${poly});out tags geom;`;
         const j = await overpass(q, `${id}-${i++}`); for (const e of j.elements || []) ways.set(e.id, e); } }
@@ -75,6 +77,8 @@ if (import.meta.url === `file://${process.argv[1]}` || process.argv[1]?.endsWith
     report[id] = { ways: ways.size, zones: zones.length, coveragePct }; console.log(id.padEnd(30), `${ways.size} ways, ${zones.length} zones, dekking ${coveragePct} %`);
     if (!DRY) { data.speedZones = zones; data.speedZonesSource = { source: 'OpenStreetMap maxspeed (Overpass API)', license: 'ODbL 1.0 – © OpenStreetMap-bijdragers', fetched: new Date().toISOString().slice(0, 10), coveragePct };
       fs.writeFileSync(p, JSON.stringify(data)); }
+    fs.writeFileSync(RP, JSON.stringify(report, null, 1));
   }
-  fs.writeFileSync(path.join(CACHE, 'report.json'), JSON.stringify(report, null, 1));
+  const left = SKIP_DONE ? fs.readdirSync('data/routes').filter(f => f.endsWith('.json') && f !== 'index.json' && (!IDS.length || IDS.includes(f.slice(0, -5)))).filter(f => { try { const d = JSON.parse(fs.readFileSync('data/routes/' + f, 'utf8')); return !d.speedZonesSource?.fetched && !report[f.slice(0, -5)]?.error; } catch { return false; } }).length : 0;
+  console.log('RESTEREND', left);
 }
