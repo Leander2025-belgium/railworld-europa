@@ -15,7 +15,10 @@ Ruwe resultaten en beelden: `docs/tests-9.6.1/`. "9.6" = `main` op `e4e5d31` met
 | PZB-dwangremmingen | **5** (telkens restriktiv 25 km/h, HUD toonde 140) | **0** |
 | Beeldframes met HUD > PZB | ≥ 20 (max. verschil **115 km/h**) | **0** |
 | Afgelegd | 23,6 km | 23,4 km |
+| SIFA-meldingen (autopiloot) | 5 | 0 |
 | JS-fouten | 0 | 0 |
+
+**Zelfde controle met ICE 3 op Berlin–Hannover** (vanaf Berlin Hbf, 20 speelminuten, 32,9 km): 0 dwangremmingen en 0 beeldframes met HUD > PZB.
 
 **2. HUD 6.0 en noodremdiagnose (beelden 9.6 vs 9.6.1)**
 - **Script:** `tests/e2e/hud961.cjs`. De autopiloot rijdt naar open baan; daarna volgt handmatig een 1000 Hz-beïnvloeding. De bot remt bewust niet, waarop een echte PZB-dwangremming volgt; dan stilstand en Frei.
@@ -98,6 +101,11 @@ Ruwe resultaten en beelden: `docs/tests-9.6.1/`. "9.6" = `main` op `e4e5d31` met
   - het aantal aankomsten verschilt op 11 routes met −3 tot +17.
 - **`npm test`:** 453/453.
 - **Platformtests met echte PostgreSQL 16:** 41/41.
+- **Browser-e2e (WebGL2, SwiftShader):**
+  - `hud90`: alle controles geslaagd (5 resoluties × 3 lay-outs, overschrijdingswaarschuwing, alle camera's, 0 fouten);
+  - `m7_96`, `career96`, `sound96` en `cab96` (M7/ICE/TGV + GSM-R): alle geslaagd;
+  - `texleak95`: geen lek; 168 → 183 → 184 renderer-texturen over 8 min (19,5 km), 0 JS-fouten.
+- **Sandbox-update 9.6 EA → 9.6.1** (`deploy/scripts/update.sh` in Docker): geslaagd. Alle 17 tabelhashes, de sleutel en de configuratie zijn identiek; de winkel blijft dicht en de cloud save is leesbaar. Rollback en opnieuw updaten geven ook alles identiek (zie `docs/UPDATE-961.md`).
 
 ## 9.6 Early Access – regressie vóór de merge naar `main` (2026-12-15)
 | Test | Script | Resultaat |

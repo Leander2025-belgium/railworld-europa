@@ -1,15 +1,10 @@
 {
  "gameMin": 25,
- "km": 23.4,
+ "km": 23.3,
  "trips": [],
  "hudAbovePzb": [],
  "maxDiff": 0,
- "events": [
-  {
-   "kind": "sifa",
-   "txt": "SIFA"
-  }
- ],
+ "events": [],
  "stops": 0,
  "errors": [],
  "route": "munchen-garmisch",
