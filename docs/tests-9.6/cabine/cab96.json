@@ -1,0 +1,74 @@
+{
+ "res": [
+  {
+   "route": "oostende-brussel",
+   "train": "nmbs_m7",
+   "normaal": {
+    "faults": [],
+    "country": "BE"
+   },
+   "pantoNeer": {
+    "faults": [
+     "noVoltage",
+     "doorsTraction",
+     "lowPipe"
+    ],
+    "country": "BE"
+   },
+   "noodrem": {
+    "faults": [
+     "emergency"
+    ],
+    "country": "BE"
+   },
+   "fouten": []
+  },
+  {
+   "route": "brussel-koeln",
+   "train": "ice406",
+   "normaal": {
+    "faults": [],
+    "country": "DE"
+   },
+   "pantoNeer": {
+    "faults": [
+     "noVoltage",
+     "doorsTraction",
+     "lowPipe"
+    ],
+    "country": "DE"
+   },
+   "noodrem": {
+    "faults": [
+     "emergency"
+    ],
+    "country": "DE"
+   },
+   "fouten": []
+  },
+  {
+   "route": "paris-lille",
+   "train": "tgv_duplex",
+   "normaal": {
+    "faults": [],
+    "country": "FR"
+   },
+   "pantoNeer": {
+    "faults": [
+     "noVoltage",
+     "doorsTraction",
+     "lowPipe"
+    ],
+    "country": "FR"
+   },
+   "noodrem": {
+    "faults": [
+     "emergency"
+    ],
+    "country": "FR"
+   },
+   "fouten": []
+  }
+ ],
+ "fail": 0
+}
