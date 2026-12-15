@@ -51,7 +51,9 @@ function appBody(ui, app) {
         (list.length ? list.map(p => `<div class="conn"><b>${esc(p.street || 'Appartement')}</b> · ${p.m2} m² · ${p.rooms} slpk${p.sea ? ' · zeezicht' : ''}<br><small>${p.d} m · verdieping ${p.floor}</small><br><button data-rp="rent" data-id="${p.id}">Huur ${fmtEur(p.rent)}/mnd</button> <button data-rp="buyhome" data-id="${p.id}">Koop ${fmtEur(p.buy)}</button></div>`).join('') : '<p>Geen woningaanbod in deze stad geladen.</p>') + '<p class="muted small">Echte appartementsgebouwen; prijzen zijn fictief spelgeld.</p>'; }
     case 'jobs': return jobsApp(ui);
     case 'messages': return msgs.length ? msgs.slice().reverse().map(m => `<div class="conn"><b>${esc(m.from)}</b> <small class="muted">${m.time != null ? fmtTime(m.time, false) : ''}</small><br>${esc(m.text)}</div>`).join('') : '<p>Geen berichten.</p>';
-    case 'settings': return `<button data-rp="lock">🔒 Vergrendelen</button><p class="muted small">Grafische instellingen, taal en besturing: hoofdmenu → Instellingen.</p><p class="muted small">Geen account, geen cloud-synchronisatie actief (voorbereid, niet geactiveerd).</p>`;
+    case 'settings': { const O = globalThis.__RW_ONLINE; // 9.6: echte account-/cloudstatus i.p.v. vaste tekst
+      const acc = O && (O.mode === 'online' || O.mode === 'offline') ? `<p>Account: <b>${esc(O.user?.username || '—')}</b> · ${O.mode === 'online' ? 'online' : 'offline (laatst gesynchroniseerd)'}</p><button data-rp="cloud">☁ Account en Cloud Save</button>` : '<p>Lokaal spel: geen account aangemeld. Voortgang blijft op dit toestel.</p>';
+      return `<button data-rp="lock">🔒 Vergrendelen</button>${acc}<p class="muted small">Grafische instellingen, taal en besturing: hoofdmenu → Instellingen.</p>`; }
   }
   return '';
 }
@@ -65,6 +67,7 @@ async function act(ui, a, d) {
   if (a === 'sleep') { const r = g.sleepAt ? g.sleepAt(d.w) : { ok: false, why: 'na' }; if (!r.ok) toast(r.why === 'live' ? 'Live-modus: de tijd volgt de echte klok – slapen versnelt de tijd niet' : r.why === 'far' ? 'Ga eerst naar binnen (bij de deur staan)' : r.why === 'checkin' ? 'Eerst inchecken aan de hoteldeur' : 'Niet mogelijk', 'bad'); else { document.getElementById('phone').hidden = true; } return; }
   if (a === 'shoot') { const el = document.getElementById('phone'); el.hidden = true; await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))); try { g.r.render(); const src = g.r.capture ? await g.r.capture() : g.r.renderer.domElement; const c = document.createElement('canvas'), k = 320 / Math.max(1, src.width); c.width = 320; c.height = Math.max(1, Math.round(src.height * k)); c.getContext('2d').drawImage(src, 0, 0, c.width, c.height); const G = gal(); G.unshift({ d: c.toDataURL('image/jpeg', 0.8), c: fmtTime(g.time, false), t: Date.now() }); try { localStorage.setItem(GKEY, JSON.stringify(G.slice(0, 24))); } catch (e) { /* vol */ } toast('📷 Foto bewaard in Galerij', 'good'); } catch (e) { toast('Foto mislukt: ' + e.message, 'bad'); } el.hidden = false; return ui.phone('gallery'); }
   if (a === 'job') { const app = ui.app, C = app.saves.career(); const c = dailyContracts(app.data.index || [], app.data.trains.trains, today(), C.rank)[+d.i]; if (c) return ui.acceptContract(c); return; }
+  if (a === 'cloud') { document.getElementById('phone').hidden = true; document.getElementById('btnCloud')?.click(); return; }
   if (a === 'galclear') { localStorage.removeItem(GKEY); return ui.phone('gallery'); }
 }
 function drawMap(ui) {
