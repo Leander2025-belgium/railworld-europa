@@ -56,7 +56,7 @@ export function worldInfo(g) {
 
 // ---------- scherm ----------
 export async function diagnosticsScreen(ui) {
-  const g = ui.app?.game?.running ? ui.app.game : null; const rep = { version: '9.5', time: new Date().toISOString() };
+  const g = ui.app?.game?.running ? ui.app.game : null; const rep = { version: '9.6', time: new Date().toISOString() };
   ui.modal(`<h2>🩺 Diagnose</h2><div id="dgBody"><p>Systeem controleren…</p></div><div class="row"><button id="dgFull">Volledige installatie controleren</button><button id="dgJson">Rapport downloaden (JSON)</button><button id="dgClose">Sluiten</button></div>`, 'wide');
   const B = document.getElementById('dgBody'); document.getElementById('dgClose').onclick = () => { ui.closeModal(); if (g) g.paused = false; };
   document.getElementById('dgJson').onclick = () => { const a = document.createElement('a'); a.download = 'railworld-diagnose-' + Date.now() + '.json'; a.href = URL.createObjectURL(new Blob([JSON.stringify(rep, null, 1)], { type: 'application/json' })); a.click(); };

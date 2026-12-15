@@ -32,9 +32,14 @@ Er is geen publieke volledige ZIP gepubliceerd. Releases en de zichtbaarheid van
 - Maakt LOD0, LOD1 en LOD2, en corrigeert schaal, oriëntatie en positie op de rail.
 - Licentiecontrole: alleen CC0, CC BY, MIT of een eigen model, met maker en bron verplicht.
 
+**Real Sound** (`assets/audio/`, `LICENSES.md`, `tests/e2e/sound96.cjs`)
+- 10 echte opnames van Wikimedia Commons: CC0, PD en CC BY 4.0, zonder share-alike.
+- Opgehaald via GitHub Actions; de licentie is per bestand gecontroleerd met de MediaWiki-API.
+- Geknipt en genormaliseerd, en in de browser gedecodeerd.
+
 ### Nog niet af
-- **Echte geluiden (A1):** de Wikimedia Commons-ophaling via GitHub Actions loopt (`audio-commons-fetch.yml`). Commons beperkt het tempo sterk (HTTP 429). Zie `assets-src/commons-audio/sources.json` na de run. Integratie in de game volgt pas als de bestanden binnen en gecontroleerd zijn.
-- **Nieuwe unieke treinmodellen uit externe bronnen:** geen. Er is geen gelicentieerde bron beschikbaar in deze omgeving. Een nieuwe livery telt niet als nieuw model.
+- **Synthetische geluiden:** hoorns, opstarten, compressor, rem- en flenspiepen, wind en tunnel blijven synthetisch, want er waren alleen SA-bronnen of geen geschikte bronnen.
+- **Nieuwe unieke treinmodellen uit externe bronnen:** geen, want er is geen gelicentieerde bron beschikbaar. Een livery telt niet als model.
 
 ## Fase B — landschap, stations, verkeer
 
@@ -67,7 +72,9 @@ Er is geen publieke volledige ZIP gepubliceerd. Releases en de zichtbaarheid van
 - Ritloon en opdrachtbonus komen als virtueel spelgeld op de RailPhone-rekening. Er is geen echt geld.
 
 ## Fase D — prestaties, mobiel, downloads, builds, website, Control Center, beveiliging
-Nog niet gestart in 9.6.
+- **Mobiel:** iPhone, Pixel en iPad (emulatie), apart in WebGL2 en WebGPU. Alles geslaagd (`docs/tests-9.6/mobiel/`).
+- **RailPhone:** Instellingen toont de echte account- en cloudstatus.
+- **Niet gedaan:** Download Center, Build Factory, website en Control Center zijn ongewijzigd. Zie LIMITATIONS.md §28–32.
 
 ## Speed Engine 5.1 (OSM-import)
 - `speed-osm-import.yml` importeert OSM-`maxspeed` per batch van 10 routes en commit na elke batch. De bron is © OpenStreetMap-bijdragers (ODbL).

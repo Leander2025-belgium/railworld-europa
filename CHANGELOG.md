@@ -1,5 +1,49 @@
 # Changelog
 
+## 9.6 – BEYOND REALITY (branch `beyond-reality-96`)
+- Voortgang per fase: `docs/PROGRESS-96.md`.
+- Wat niet gedaan is: `LIMITATIONS.md` (sectie 9.6).
+- Tests: `TESTS.md` (sectie 9.6). Beelden en JSON: `docs/tests-9.6/`.
+- **Serverupdate:** niet nodig. 9.6 wijzigt alleen de game; `platform-server/` en `deploy/` zijn ongewijzigd.
+
+**Uitgevoerd en getest**
+- **M7-vlaggenschip:**
+  - PBR-interieur met gescande CC0-materialen: stof, linoleum, leder;
+  - doorkijkglas: van buiten zie je het interieur;
+  - bagagerekken, afvalbakjes, stopcontacten, kapstokken, plinten;
+  - beloopbare trap naar het bovendek;
+  - 9.5-vs-9.6-beelden in WebGL2 en WebGPU.
+- **Cab 6.0:**
+  - statusscherm in de taal van het land (NL/FR/DE);
+  - storingsdiagnose uit de echte simulatietoestand;
+  - **GSM-R-cabineradio** met belknop naar de seinpost: het antwoord volgt uit het echte rode sein of de echte vertraging, en er zijn automatische meldingen;
+  - e2e op M7, ICE en TGV.
+- **Real Sound:** 10 echte opnames van Wikimedia Commons, opgehaald via GitHub Actions met licentiecontrole. Alleen CC0, PD en CC BY 4.0; geen share-alike.
+  - overwegbel België en Duitsland;
+  - NMBS reeks 41-diesel;
+  - deuren open en dicht;
+  - tractiemotor;
+  - regen;
+  - EMU-interieur;
+  - wielgeklop;
+  - stationshal.
+- **Treinmodellen importeren** (`tools/assets/import_train.mjs`):
+  - GLB, glTF of OBJ+MTL → LOD0/1/2, met correctie van schaal, oriëntatie en positie op de rail;
+  - licentiecontrole; maker en bron zijn verplicht.
+- **Landscape 4.0:**
+  - zwevende straatlantaarns opgelost: 139 van 3196 (9.5) → 1 van 3196, gemeten;
+  - bomen: 0 zwevend (gemeten);
+  - fietspaden in rood asfalt en veldwegen in grind (CC0-scans) in plaats van een zwarte strook.
+- **Speed Engine 5.1:**
+  - de OSM-`maxspeed`-import is hervatbaar per batch van 10 routes;
+  - OSM-zones boven de profielsnelheid van de route worden genegeerd. Een parallel normaalspoor in Chur gaf anders een AI-roodseinpassage op de Albulalijn.
+- **Career 2.0:**
+  - de RailPhone-app Jobs toont de echte loopbaan: rang, XP, opdrachten aannemen, laatste ritten;
+  - ritloon en bonus komen als virtueel spelgeld op de RailPhone-rekening.
+- **RailPhone:** Instellingen toont de echte account- en cloudstatus.
+- **Referentietraject Oostende–Brugge:** renders van 9.5 en 9.6 vanuit dezelfde standpunten.
+- **Mobiel:** emulatie van iPhone, Pixel en iPad, apart in WebGL2 en WebGPU. Alles geslaagd.
+
 ## 9.5 – THE ULTIMATE REALISM & PLATFORM UPDATE (branch `ultimate-95`)
 Bijwerken van de server: `docs/UPDATE-95.md`. Wat niet gedaan is: `LIMITATIONS.md` (sectie 9.5). Tests: `TESTS.md` (sectie 9.5).
 
