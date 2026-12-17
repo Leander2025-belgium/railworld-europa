@@ -1,6 +1,5 @@
 // Autonoom treinverkeer (puur): AI-treinen volgen de dienstregeling, stoppen aan haltes, openen/sluiten deuren,
 // wachten voor rode seinen; een automatische treindienstleider stelt rijwegen in en regelt inhalingen.
-import { doorProfile } from '../trains/doors.js';
 import { clamp, Rng } from '../core/util.js';
 import { TrainPhysics, SteamBoiler } from '../physics/trainPhysics.js';
 import { SUPPLY } from '../physics/consist.js';
@@ -50,7 +49,7 @@ export class TrafficSim {
     if (taken(tr)) { const alt = inf.tracksOf(st, t.dir).find(x => !taken(x) && !x.closed && (x.platform || !st.passenger)); if (!alt) return false; tr = alt; }
     t.assign[st.id] = tr; t.sFront = tr.stopS;
     if (!this.intervalFree(t.dir, t.sFront, t.len, 30)) return false;
-    if (dwelling) { t.state = 'dwell'; t.doors = 1; t.doorTarget = 1; t.doorsOpenAt = this.time; t.dwellUntil = stop.dep ?? this.time + 60; t.arrivedAt = this.time; }
+    if (dwelling) { t.state = 'dwell'; t.doors = 1; t.doorTarget = 1; t.dwellUntil = stop.dep ?? this.time + 60; t.arrivedAt = this.time; }
     return true;
   }
   spawn(run, warm = false) {
@@ -127,11 +126,7 @@ export class TrafficSim {
     if (stop && !t.served.has(t.stopIdx) && t.state === 'run') { const tr = t.stopTrack(inf, stop); t.stopTarget = tr.stopS; }
     t.gradeNow = r.grade(t.sFront - t.dir * t.len / 2) * t.dir;
     // deuren
-    // 9.6.2 Door System 6.0: looptijden per deurtype; vóór het sluiten eerst een waarschuwing (zoemer, knipperende knoppen), deuren blijven dan nog open
-    if (t.doorTarget !== t.doors) { const DP = t.doorProf || (t.doorProf = doorProfile(t.spec));
-      if (t.doorTarget < t.doors && t.doors >= 1 && t.doorWarnUntil == null && DP.warn > 0) { t.doorWarnUntil = T + DP.warn; this.emit('doorsWarn', t); }
-      if (!(t.doorTarget < t.doors && t.doorWarnUntil != null && T < t.doorWarnUntil)) { t.doors = clamp(t.doors + Math.sign(t.doorTarget - t.doors) * dt / (t.doorTarget > t.doors ? DP.open : DP.close), 0, 1); if (t.doors === t.doorTarget) { t.doorWarnUntil = null; if (t.doors) t.doorsOpenAt = T; this.emit(t.doors ? 'doorsOpen' : 'doorsClosed', t); } } }
-    else if (t.doorWarnUntil != null && t.doorTarget >= 1) t.doorWarnUntil = null; // heropend tijdens de waarschuwing (bv. deur geblokkeerd)
+    if (t.doorTarget !== t.doors) { t.doors = clamp(t.doors + Math.sign(t.doorTarget - t.doors) * dt / 3, 0, 1); if (t.doors === t.doorTarget) this.emit(t.doors ? 'doorsOpen' : 'doorsClosed', t); }
     // besturing
     if (!t.player || t.autopilot) {
       let c;
@@ -166,9 +161,7 @@ export class TrafficSim {
       if (final) { if (T >= t.dwellUntil) { t.state = 'ended'; t.endAt = T + 20; t.doorTarget = 0; } }
       else if (t.run.freight) { if (timeUp) { t.doorTarget = 0; t.doors = 0; this.departReady(t); } }
       else {
-        // 9.6.2: sluitprocedure (waarschuwing + sluiten) vroeger starten zodat het vertrekmoment gelijk blijft aan vroeger (toen 3 s sluiten na de vertrektijd)
-        const DPc = t.doorProf || (t.doorProf = doorProfile(t.spec)), lead = Math.max(0, DPc.warn + DPc.close - 3); const closeUp = T >= t.dwellUntil - lead && T > t.arrivedAt + 15 && (!t.boardingUntil || T >= t.boardingUntil) && !t.conductorHold;
-        if (t.doors === 1 && (timeUp || closeUp) && !t.conductorMode) t.doorTarget = 0;
+        if (t.doors === 1 && timeUp && !t.conductorMode) t.doorTarget = 0;
         if (t.doors === 0 && t.doorTarget === 0 && T > t.arrivedAt + 4 && (!t.conductorMode || t.departOrder)) { t.departOrder = false; this.departReady(t); }
       }
     }
