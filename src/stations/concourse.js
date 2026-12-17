@@ -64,12 +64,7 @@ export function buildConcourse(sv) {
     const [ix] = xr(kix, kix); sv.inter.push({ kind: 'shop', name, x: ix, y: SY, z }); });
   // banken op het dwarsperron en een groot vertrekbord boven de doorgang
   for (let z = zA + 3; z < zB - 3; z += 6) { box(wood, 3.2, 3.7, PH + 0.42, PH + 0.48, z - 1, z + 1, true, 'bench'); box(railM, 3.35, 3.55, PH, PH + 0.42, z - 0.05, z + 0.05); }
-  // 9.6.2: echte vertrek- en aankomstborden op een staand portaal boven het dwarsperron, naar de perrons gericht (onder elke kapconstructie;
-  // het vroegere oranje lichtvlak hing achter de galerij boven de overkapping en was onzichtbaar)
-  if (!sv.board) B.box(emissiveMat(0xffa21f, 0.5), X(9.66), GY + 4.4, zc, 0.03, 1.6, 7.4);
-  else { const yb = PH + 5.0, xb = 2.6; /* vóór de banken (3,2 m) */ for (const dz of [-3.95, 0, 3.95]) box(railM, xb + 0.05, xb + 0.25, PH, yb + 0.95, zc + dz - 0.1, zc + dz + 0.1, true, 'column');
-    box(railM, xb + 0.05, xb + 0.25, yb + 0.95, yb + 1.1, zc - 4.05, zc + 4.05);
-    sv.board(X(xb), yb, zc - 1.95, -side * Math.PI / 2, 3.7, 'board', false); sv.board(X(xb), yb, zc + 1.95, -side * Math.PI / 2, 3.7, 'arrivals', false); }
+  box(colorMat(0x10161c, 0.5), 9.7, 9.78, GY + 3.4, GY + 5.4, zc - 4, zc + 4); B.box(emissiveMat(0xffa21f, 0.5), X(9.66), GY + 4.4, zc, 0.03, 1.6, 7.4);
   { const [bx] = xr(5, 5); sv.inter.push({ kind: 'board', x: bx, y: PH, z: zc }); }
   sv.node('concourse', X(4), PH, zc); sv.node('gallery', X(8), GY, zc);
   sv.concourse = { side, GY, zA, zB, zc, x: (d) => X(d) };

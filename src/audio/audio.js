@@ -4,7 +4,6 @@
 import { clamp } from '../core/util.js';
 import { settings } from '../core/settings.js';
 import { samples } from './samples.js';
-import { Announcer, PRIO } from './announcer.js';
 
 export class Audio {
   constructor() { this.ctx = null; this.on = true; this.sources = new Map(); this.space = 'outside'; }
@@ -104,7 +103,6 @@ export class Audio {
   horn(spec, high = false) { if (this.S && !high && spec.traction !== 'steam') { const id = spec.cc === 'NL' || /^ns_/.test(spec.id || '') ? 'horn_ns' : (spec.traction === 'diesel' ? 'horn_db_dmu' : 'horn_db_dmu'); if (this.S.has(id) && this.S.play(id, this.trainBus, 0.9)) return; } const h = spec.hornHz || [370, 466]; if (spec.traction === 'steam') this.tone([740, 880, 1110], 1.3, 'sine', 0.18, 4000); else if (high) this.tone([h[1]], 0.6); else { this.tone([h[0]], 0.5); setTimeout(() => this.tone([h[1]], 0.7), 520); } }
   doorBeep(n = 3) { for (let i = 0; i < n; i++) setTimeout(() => this.tone([1300], 0.16, 'sine', 0.1, 6000), i * 320); }
   doorHiss() { if (!this.ctx) return; if (this.S?.has('doors_open') && this.S.play('doors_open', this.trainBus, 0.7)) return; const c = this.ctx, t = c.currentTime, s = c.createBufferSource(); s.buffer = this.noise; const f = c.createBiquadFilter(); f.type = 'highpass'; f.frequency.value = 2000; const g = c.createGain(); g.gain.setValueAtTime(0.05, t); g.gain.exponentialRampToValueAtTime(0.001, t + 1.2); s.connect(f); f.connect(g); g.connect(this.trainBus); s.start(t); s.stop(t + 1.3); }
-  whistle() { if (!this.ctx) return; const c = this.ctx, t = c.currentTime, o = c.createOscillator(), g = c.createGain(), lfo = c.createOscillator(), lg = c.createGain(); o.type = 'sine'; o.frequency.value = 2900; lfo.frequency.value = 28; lg.gain.value = 140; lfo.connect(lg); lg.connect(o.frequency); g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(0.09, t + 0.04); g.gain.setValueAtTime(0.09, t + 0.75); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.95); o.connect(g); g.connect(this.voiceBus || c.destination); o.start(t); lfo.start(t); o.stop(t + 1); lfo.stop(t + 1); } // 9.6.2: vertrekfluit treinbegeleider (synthetisch: trillerfluit)
   doorClose() { if (this.S?.has('doors_close')) this.S.play('doors_close', this.trainBus, 0.6); }
   mainSwitchOn() { if (this.S?.has('loco_startup')) this.S.play('loco_startup', this.trainBus, 0.6); }
   pantoUp() { this.click(0.15, 1); this.tone([50, 100], 1.5, 'sine', 0.05, 300); }
@@ -132,23 +130,17 @@ export class Audio {
   }
   dropAI(id) { const s = this.sources.get(id); if (!s) return; try { s.s.stop(); s.o.stop(); s.p.disconnect(); } catch (e) { } this.sources.delete(id); }
   listener(pos, fwd, up) { if (!this.ctx) return; const L = this.ctx.listener, t = this.ctx.currentTime; if (L.positionX) { L.positionX.setTargetAtTime(0, t, 0.02); L.positionY.setTargetAtTime(0, t, 0.02); L.positionZ.setTargetAtTime(0, t, 0.02); L.forwardX.setTargetAtTime(fwd.x, t, 0.05); L.forwardY.setTargetAtTime(fwd.y, t, 0.05); L.forwardZ.setTargetAtTime(fwd.z, t, 0.05); L.upX.setTargetAtTime(up.x, t, 0.05); L.upY.setTargetAtTime(up.y, t, 0.05); L.upZ.setTargetAtTime(up.z, t, 0.05); } }
-  // 9.6.2 omroepen via één wachtrij (announcer.js): geen overlap, geen herhaling, prioriteiten, aparte kanalen station / trein / cabine.
-  // Vroeger brak speechSynthesis.cancel() de lopende omroep af zodra een nieuwe kwam.
-  get ann() { return this._ann || (this._ann = new Announcer({ play: (it, done) => this.playAnnouncement(it, done), speaking: () => { try { return typeof speechSynthesis !== 'undefined' && speechSynthesis.speaking; } catch (e) { return false; } } })); }
-  annTick(now) { this._annNow = now; this.ann.tick(now); }
-  chimeFor(ch) { if (!this.ctx) return; if (ch === 'train') [880, 698].forEach((f, i) => setTimeout(() => this.tone([f], 0.6, 'sine', 0.12, 5000, this.voiceBus), i * 420)); else if (ch === 'cab') this.tone([1047], 0.25, 'sine', 0.08, 6000, this.voiceBus); else this.chime(); }
-  playAnnouncement(it, done) {
-    this.chimeFor(it.channel); const vol = (settings.volume.voice ?? 0.9) * ({ station: 0.95, train: 1, cab: 0.7 }[it.channel] || 1);
-    if (!settings.voice || typeof window === 'undefined' || !('speechSynthesis' in window) || !it.parts?.length) { setTimeout(done, 1500); return; }
-    setTimeout(() => { try { const V = speechSynthesis.getVoices(); const n = it.parts.length; it.parts.forEach((p, i) => { const u = new SpeechSynthesisUtterance(p.text); u.lang = p.voice; const vo = V.find(v => v.lang === p.voice) || V.find(v => v.lang && v.lang.startsWith(String(p.voice).slice(0, 2))); if (vo) u.voice = vo; u.rate = it.channel === 'station' ? 0.92 : 0.97; u.volume = clamp(vol, 0, 1); if (i === n - 1) { u.onend = done; u.onerror = done; } speechSynthesis.speak(u); }); } catch (e) { done(); } }, 1300);
+  // Duitse omroep (spraaksynthese + gong)
+  // 9.4: meertalige omroep (bv. Brussel FR + NL): één gong, daarna de delen na elkaar in hun eigen stem
+  announceParts(parts, onText) {
+    this.chime(); onText && onText(); if (!settings.voice || !('speechSynthesis' in window) || !parts?.length) return;
+    setTimeout(() => { try { speechSynthesis.cancel(); const V = speechSynthesis.getVoices(); for (const p of parts) { const u = new SpeechSynthesisUtterance(p.text); u.lang = p.voice; const vo = V.find(v => v.lang === p.voice) || V.find(v => v.lang && v.lang.startsWith(p.voice.slice(0, 2))); if (vo) u.voice = vo; u.rate = 0.95; u.volume = settings.volume.voice; speechSynthesis.speak(u); } } catch (e) { } }, 1300);
   }
-  // compatibele API: meertalige omroep (bv. Brussel FR + NL) → in de wachtrij; opt { channel, key, prio, cooldown, maxAge, valid }
-  announceParts(parts, onText, opt = {}) { if (!parts?.length) { onText && onText(); return 'empty'; } return this.ann.push({ ...opt, parts, onText: () => onText && onText() }, this._annNow ?? performance.now() / 1000); }
-  announce(textDe, onText, lang = 'de-DE', opt = {}) { // 9.1: lang (bv. nl-BE) voor live omroepen
-    return this.announceParts([{ lang: String(lang).slice(0, 2), voice: lang, text: textDe }], onText, opt);
+  announce(textDe, onText, lang = 'de-DE') { // 9.1: lang (bv. nl-BE) voor live omroepen
+    this.chime(); onText && onText();
+    if (!settings.voice || !('speechSynthesis' in window)) return;
+    setTimeout(() => { try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(textDe); u.lang = lang; const vo = speechSynthesis.getVoices().find(v => v.lang === lang) || speechSynthesis.getVoices().find(v => v.lang && v.lang.startsWith(lang.slice(0, 2))); if (vo) u.voice = vo; u.rate = 0.95; u.volume = settings.volume.voice; speechSynthesis.speak(u); } catch (e) { } }, 1300);
   }
-  stopAnnouncements() { const a = this._ann; this._ann = null; this._annNow = undefined; if (a) a.clear(); try { speechSynthesis.cancel(); } catch (e) { } } // nieuwe rit: lege rij en geschiedenis (spel-tijd begint opnieuw)
-
 }
 const S_ID = (id, S) => (S.has(id) ? id : S.has('crossing_de') ? 'crossing_de' : null);
 export const audio = new Audio();

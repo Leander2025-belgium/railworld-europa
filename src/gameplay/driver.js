@@ -23,7 +23,7 @@ export function installDriver(game) {
   // 9.2: moeilijkheidsgraad Beginner / Normaal / Realistisch / Expert; Realistisch en Expert starten vanuit standby / koud
   const level = levelOf(diff), startup = new Startup(level, spec.traction); game.startup = startup;
   const cold = startup.manual;
-  const D = game.D = { master: 0, traction: 0, brake: cold ? 0.6 : 0.3, ed: 0, reverser: cold ? 0 : 1, mainSwitch: !cold, panto: !cold, lights: 1, dim: 1, wipers: 0, doorRelease: 0, afb: false, afbSet: 80, cabLight: false, cutoff: 0.6, emergencyLever: false, sanding: false };
+  const D = game.D = { master: 0, traction: 0, brake: cold ? 0.6 : 0.3, ed: 0, reverser: cold ? 0 : 1, mainSwitch: !cold, panto: !cold, lights: 1, wipers: 0, doorRelease: 0, afb: false, afbSet: 80, cabLight: false, cutoff: 0.6, emergencyLever: false, sanding: false };
   if (spec.traction !== 'electric') { D.panto = false; D.mainSwitch = spec.traction === 'diesel' ? !cold : true; }
   sim.pantoUp = D.panto;
   const pzb = new PZB(zugartFor(spec)), lzb = new LZB(), sifa = new SIFA(); sifa.enabled = diff !== 'beginner';
@@ -50,7 +50,7 @@ export function installDriver(game) {
     if (!cab || cab.group.parent !== lead.body) { if (cab && cab.group.parent) cab.group.parent.remove(cab.group); cab = cab && cab.T === lead.T ? cab : new Cab(lead.T, spec); cab.group.name = 'cab'; lead.body.add(cab.group); game.cab = cab; }
     cab.group.rotation.y = game.cabFlip ? Math.PI : 0;
     cab.group.visible = game.camMode === 'cab';
-    for (const ch of lead.body.children) if (ch !== cab.group && !ch.userData.lamp) ch.visible = game.camMode !== 'cab'; /* 9.6.2: lampen niet mee schakelen (anders brandden wit + rood tegelijk aan de kop) */
+    for (const ch of lead.body.children) if (ch !== cab.group) ch.visible = game.camMode !== 'cab';
   }
   // ---- 9.2 Network 3.0: wissels, koppelen, ontkoppelen, kopmaken ----
   // sim.extraFront/extraRear = aangekoppelde wagens aan kop/staart; de cabine blijft in het eigen (oorspronkelijke) stuurrijtuig.
@@ -128,7 +128,7 @@ export function installDriver(game) {
     reverser: () => { if (Math.abs(sim.phys.v) > 0.2) return say('msg.reverserMoving', null, 'bad'); D.reverser = D.reverser === 1 ? 0 : D.reverser === 0 ? -1 : 1; say('msg.reverser', { v: D.reverser > 0 ? 'V' : D.reverser < 0 ? 'R' : '0' }); },
     mainSwitch: () => { if (!D.mainSwitch) { const w = startup.canMain(D); if (w) return say(w, null, 'bad'); } if (spec.traction === 'electric' && !D.panto && !D.mainSwitch) return say('msg.pantoFirst', null, 'bad'); D.mainSwitch = !D.mainSwitch; audio.click(0.2, 1); if (D.mainSwitch && spec.traction === 'electric') audio.mainSwitchOn(); say(D.mainSwitch ? 'msg.mainOn' : 'msg.mainOff'); },
     panto: () => { if (spec.traction !== 'electric') return; if (!D.panto) { const w = startup.canPanto(); if (w) return say(w, null, 'bad'); } D.panto = !D.panto; if (!D.panto) D.mainSwitch = false; sim.pantoUp = D.panto; audio.pantoUp(); say(D.panto ? 'msg.pantoUp' : 'msg.pantoDown'); },
-    lights: () => { D.lights = (D.lights + 1) % 3; }, dimmer: () => { D.dim = D.dim === 1 ? 0.65 : D.dim === 0.65 ? 0.35 : 1; }, /* 9.6.2: instrumentdimmer 100/65/35 % */ wipers: () => { D.wipers = (D.wipers + 1) % 3; },
+    lights: () => { D.lights = (D.lights + 1) % 3; }, wipers: () => { D.wipers = (D.wipers + 1) % 3; },
     horn: () => audio.horn({ ...spec, hornHz: spec.horn || [370, 466] }),
     sifa: () => { sifa.ack(); }, pzbWachsam: () => { if (nat) { if (nat.ack()) audio.click(0.1); return; } if (pzb.wachsam()) audio.click(0.1); }, pzbFrei: () => { if (nat) { if (nat.release(sim.phys.v)) { say('msg.pzbFrei'); emergencyLatch = false; sim.phys.ctl.emergency = false; } return; } const chk = pzb.canFrei(sim.phys.v); const r = pzb.frei(sim.phys.v); if (r) say('msg.pzbFrei'); else say(chk.code || 'pzb.why.none', { m: chk.rest || 0 }, 'bad'); if (r === 'reset') { emergencyLatch = false; sim.phys.ctl.emergency = false; } }, pzbBefehl: () => { pzb.befehlHeld = true; setTimeout(() => pzb.befehlHeld = false, 3000); },
     emergency: () => { emergencyLatch = !emergencyLatch || Math.abs(sim.phys.v) > 0.1; if (emergencyLatch) { report.ev('emergency', t('rep.emergency')); say('msg.emergency', null, 'bad'); } },
@@ -186,7 +186,7 @@ export function installDriver(game) {
     if (sim.doorTarget === 0) return; if (game.time < boardingDone) return say('msg.boarding', null, 'bad');
     if (sim.doorFaultUntil) { if (sim.doorFaultUntil === Infinity) { sim.doorFaultUntil = game.time + (sim.doorFaultT || 60); report.ev('doorFault', t('msg.doorFault', { s: Math.ceil(sim.doorFaultT || 60) })); }
       if (game.time < sim.doorFaultUntil) return say('msg.doorFault', { s: Math.ceil(sim.doorFaultUntil - game.time) }, 'bad'); sim.doorFaultUntil = 0; say('msg.doorFixed'); }
-    sim.doorTarget = 0; /* 9.6.2: zoemer komt van de sluitwaarschuwing (doorsWarn) */
+    sim.doorTarget = 0; audio.doorBeep(4);
   }
   game.on && 0;
   const offTraffic = (type, d) => {
@@ -327,7 +327,7 @@ export function installDriver(game) {
       if (I.mouse.clicked && ctl && ctl.type === 'button') game.driverAction(ctl.id);
       if (!I.mouse.down) game.cabDrag = null;
       const info = { electric: spec.traction === 'electric', phys: ph, pzb: { lamps: pzb.lamps(), waitAck: pzb.waitAck, befehlHeld: pzb.befehlHeld }, nat: nat ? nat.lamps() : null, atp: atpSys, lzb, sifa, limit: game.limitNow || 0, doors: sim.doors, t: game.t, trainId: sim.id, clock: fmtTime(game.time), ebula: ebula(), radio, boiler: sim.boiler, target: nat ? game.atpTarget : null };
-      cab.speedFac = Math.abs(ph.v) / 40; cab.update(dt, D, info, { rain: game.weather.s.rain, snow: game.weather.s.snow, shelter: game.tunnelF || 0, light: 1 - (game.r.nightF || 0) * 0.6, dark: Math.min(1, Math.max(game.r.nightF || 0, (game.tunnelF || 0) * 0.85)) });
+      cab.speedFac = Math.abs(ph.v) / 40; cab.update(dt, D, info, { rain: game.weather.s.rain, snow: game.weather.s.snow, shelter: game.tunnelF || 0, light: 1 - (game.r.nightF || 0) * 0.6 });
     }
     // cabinebeweging (dwarsversnelling, schokken)
     // 7.0: bewegingssignalen voor de camera (gedempt, framerate-onafhankelijk); de camera schaalt ze met de instellingen (Stable = 0)

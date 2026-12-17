@@ -263,9 +263,7 @@ export class Cab {
     if (this.regLever) this.regLever.rotation.z = -D.traction * 1.0;
     if (this.cutWheel) this.cutWheel.rotation.x = (D.cutoff || 0) * 6;
     if (this.revKnob) this.revKnob.rotation.y = D.reverser * 0.8;
-    // 9.6.2 nachtcabine: automatische helderheid (nacht/tunnel) × dimmer, verlichte knoppen, instrumentgloed, leeslamp, reflectie in de voorruit
-    const dark = weather?.dark ?? 0, dim = D.dim ?? 1; this.nightCab(dark, dim, D);
-    const lit = (b, on) => { if (b) b.material.emissiveIntensity = on ? (1.6 - dark * 0.7) * (0.5 + dim * 0.5) : 0.1 + dark * 0.3 * dim; };
+    const lit = (b, on) => { if (b) b.material.emissiveIntensity = on ? 1.6 : 0.1; };
     if (this.btn) { lit(this.btn.mainSwitch, D.mainSwitch); lit(this.btn.panto, D.panto); lit(this.btn.lights, D.lights > 0); lit(this.btn.doorL, D.doorRelease === -1); lit(this.btn.doorR, D.doorRelease === 1); lit(this.btn.afb, D.afb); lit(this.btn.pzbW, info.pzb.waitAck && Math.floor(info.t * 3) % 2 === 0); lit(this.btn.pzbB, info.pzb.befehlHeld); }
     if (this.seat) this.seat.position.y = this.eye.y - 1.6 + this.seatH;
     if (this.visor) { if (!this.shell) this.visor.position.y = this.eye.y + 0.58; else this.visor.visible = !!this.visor.userData.down; this.visor.scale.y = this.visor.userData.down ? 1 : 0.15; }
@@ -277,16 +275,6 @@ export class Cab {
     if (this.pressG) this.drawSteam(info.boiler);
     if (this.amp) this.drawAmp(v, ph); if (this.mfd3) this.drawBus(D, info); if (this.tvm) this.drawTVM(v, info); if (this.kvb) this.drawKVB(v, info); if (this.tbl) this.drawTBL(info); if (this.dis) this.drawDIS(info);
     this.updateWipers(dt, D, weather);
-  }
-  nightCab(dark, dim, D) {
-    if (!this._scr) { this._scr = []; this.group.traverse(o => { if (o.isMesh && o.material?.isMeshBasicMaterial && o.material.map?.isCanvasTexture && o !== this.rain?.m && !o.userData.refl) this._scr.push(o.material); }); }
-    const b = (1 - dark * 0.55) * (0.35 + 0.65 * dim); if (Math.abs(b - (this._scrB ?? -1)) > 0.01) { this._scrB = b; for (const m of this._scr) m.color.setScalar(b); } // displays in nachtstand
-    if (this.fill) this.fill.intensity = 0.35 * (1 - dark * 0.75); // daglichtvulling valt 's nachts weg
-    if (!this.glow && this.light) { this.glow = new THREE.PointLight(0xffb468, 0, 1.4, 2); this.glow.position.copy(this.light.position).add(new THREE.Vector3(0, -0.45, 0)); this.light.parent.add(this.glow); }
-    if (this.glow) this.glow.intensity = dark * 0.22 * dim; // zachte gloed van instrumenten en knoppen
-    if (this.rain?.m && !this.refl) { const cv = document.createElement('canvas'); cv.width = 256; cv.height = 96; const g = cv.getContext('2d'); const gr = g.createLinearGradient(0, 96, 0, 0); gr.addColorStop(0, 'rgba(255,190,120,0.55)'); gr.addColorStop(0.45, 'rgba(255,190,120,0.12)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.fillRect(0, 0, 256, 96); g.fillStyle = 'rgba(120,200,255,0.35)'; for (const x of [70, 128, 186]) { g.beginPath(); g.ellipse(x, 80, 16, 7, 0, 0, 7); g.fill(); }
-      const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; this.refl = new THREE.Mesh(this.rain.m.geometry, new THREE.MeshBasicMaterial({ map: t, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false })); this.refl.userData.refl = true; this.refl.position.copy(this.rain.m.position); this.refl.position.x += 0.004; this.refl.rotation.copy(this.rain.m.rotation); this.refl.renderOrder = 3; this.rain.m.parent.add(this.refl); }
-    if (this.refl) { const o = dark * (D.cabLight ? 0.5 : 0.16) * (0.4 + 0.6 * dim); this.refl.material.opacity = o; this.refl.visible = o > 0.01; } // weerspiegeling van dashboard/leeslamp in de voorruit (benadering, geen echte spiegeling)
   }
   updateWipers(dt, D, weather) {
     if (!this.rain) return; const rain = weather?.rain || 0, snow = weather?.snow || 0;
