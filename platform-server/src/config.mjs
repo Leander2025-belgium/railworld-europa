@@ -16,7 +16,7 @@ export function loadConfig() {
   const devMode = bool('RW_DEV_MODE') && !production;
   const c = {
     production, devMode,
-    version: '9.5.0',
+    version: '9.7.0',
     host: str('API_HOST', production ? '0.0.0.0' : '127.0.0.1'),
     port: num('API_PORT', 8095),
     publicUrl: str('PUBLIC_URL', 'http://localhost:8094').replace(/\/+$/, ''), // website + game (configureerbaar domein)

@@ -43,7 +43,7 @@ const OUT = process.argv[2] || '.', HOUR = +(process.argv[3] || 8);
     return { st: al.st, n: al.n, bad: al.bad, visibleAlighting: vis, transfersOnPlatform: tr, flow: al.flow }; });
   step('uitstappers Brugge = register', r4, r4.st === 'brugge' && r4.n > 0 && r4.bad === 0 && r4.visibleAlighting + r4.transfersOnPlatform >= Math.min(30, r4.n) * 0.8);
   const tgt = await p.evaluate(() => { const g = window.__game; g.timeScale = 1; const sv = g.stationViews.get('brugge'); const a = g.crowds.agents.find(x => x.sv === sv && x.pax && x.state === 'leaving'); if (!a) return null; const w = sv.toWorld(a.pos.x, a.pos.y, a.pos.z); return { x: w.x, y: w.y + 1, z: w.z }; });
-  if (tgt) { await freeCam({ x: tgt.x + 7, y: tgt.y + 2.5, z: tgt.z + 7 }, tgt); await p.waitForTimeout(3000); await shot('2_brugge_uitstappers'); }
+  if (tgt) { await p.evaluate(() => window.__game.setCam('platform')); await p.waitForTimeout(3000); await shot('2_brugge_uitstappers'); }
   // 4. vertrek: zichtbare instappers zitten nu in de trein; register-identiteiten blijven behouden; massa volgt de bezetting
   await p.evaluate(() => { const g = window.__game; g.timeScale = 1; /* echte tijd: de stationsmenigte loopt max. 4× versneld */ g.__boarders = g.crowds.agents.filter(a => a.pax && a.train === g.playerTrain.id && a.state !== 'leaving').map(a => a.pax.id); });
   await gameWait((g) => g.playerTrain.state === 'run' && g.playerTrain.phys.v > 2, null, 900);
