@@ -45,7 +45,7 @@ class App {
     bus.on('autosave', () => this.saveTo('auto', true)); bus.on('drive:finished', d => this.finishDrive(d)); bus.on('journey:done', d => this.ui.toast(t('msg.arrivedDest', { st: d.st.name }), 'good'));
     bus.on('disruption', ({ e, what }) => { if (what === 'start') this.ui.toast('⚠ ' + t('ev.' + (e.reason || e.kind)) + (e.train ? ' · ' + e.train : '') + (e.v ? ' · ' + e.v + ' km/h' : ''), 'info'); });
     addEventListener('pointerdown', () => audio.resume(), { once: false });
-    window.__app = this; window.__errors = ERRORS; watchBattery();
+    window.__app = this; window.__audio = audio; window.__errors = ERRORS; watchBattery();
   }
   async selectRoute(id) { this.data = await loadRoute(id); return this.data; }
   async start(cfg) {

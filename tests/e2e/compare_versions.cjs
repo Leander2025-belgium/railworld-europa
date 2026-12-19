@@ -27,27 +27,38 @@ const SC93 = [
   ['oostende-brussel', 'nmbs_m7', 'gent-sint-pieters', ['st:gent-sint-pieters:aerial', 'st:gent-sint-pieters:platform']],
   ['oostende-brussel', 'nmbs_m7', 'brussel-zuid', ['st:brussel-zuid:aerial', 'st:brussel-zuid:head'], -1],
   ['brussel-antwerpen', 'nmbs_m7', 'antwerpen-centraal', ['st:antwerpen-centraal:aerial', 'st:antwerpen-centraal:head'], -1]];
-const SC = process.env.SET === 'v6' ? SC6 : process.env.SET === 'v93' ? SC93 : SC4;
+// 9.6.2-set (SET=v962): The Details Update tegenover 9.6.1 – dag, nacht (22:30), regen; vaste standpunten t.o.v. de trein:
+//  tr:<front|side|rear>  camera op een vaste plek in het lokale stelsel van het leidende/laatste rijtuig. Optie 5 = {hour, weather, traffic}
+const SC962 = [
+  ['oostende-brussel', 'nmbs_m7', 'oostende', ['cab', 'chase', 'tr:front', 'tr:side', 'tr:rear', 'st:oostende:platform', 'st:oostende:head', 'int:1:1'], 1, { hour: 13, traffic: true }],
+  ['oostende-brussel', 'nmbs_m7', 'oostende', ['cab', 'chase', 'tr:front', 'tr:rear', 'st:oostende:platform', 'int:1:1'], 1, { hour: 22.5, traffic: true }],
+  ['oostende-brussel', 'nmbs_m7', 'oostende', ['cab', 'chase', 'st:oostende:platform'], 1, { hour: 14, weather: 'heavyRain', traffic: true }],
+  ['brussel-koeln', 'ice406', 'liege-guillemins', ['tr:front', 'st:liege-guillemins:platform'], 1, { hour: 13, traffic: true }],
+  ['koeln-frankfurt', 'ice3', 'frankfurt-main-hbf', ['tr:front', 'tr:rear'], -1, { hour: 22, traffic: true }]];
+const SC = process.env.SET === 'v6' ? SC6 : process.env.SET === 'v93' ? SC93 : process.env.SET === 'v962' ? SC962 : SC4;
 async function view(p, cam) {
   if (cam.startsWith('st:')) { const [, id, kind] = cam.split(':'); return p.evaluate(([id, kind]) => { const g = window.__game; let sv = null; for (const v of g.stationViews.values()) if (String(v.st.id).split(':').pop() === id) sv = v; if (!sv) return false;
       const z = sv.st.platforms.flatMap(q => [q.lat0, q.lat1]), zc = (Math.min(...z) + Math.max(...z)) / 2, L = sv.st.platLen, R = g.route, end = sv.st.s + L / 2 + 60 >= R.L ? 1 : sv.st.s - L / 2 - 60 <= 0 ? -1 : 1;
       const V = { aerial: [[-L * 0.55, 70, zc + 150], [0, 8, zc]], platform: [[-60, 2.5, zc + 0.3], [60, 9, zc]], head: [[end * (L * 0.5 + 160), 25, zc + 60], [end * L * 0.5, 12, zc]] }[kind]; const THREE = sv.group.position.constructor;
       sv.group.updateMatrixWorld(true); const pw = sv.group.localToWorld(new THREE(...V[0])), lw = sv.group.localToWorld(new THREE(...V[1]));
       g.setCam('free'); const f = g.cam.free; const O = { x: f.x - g.camera.position.x, z: f.z - g.camera.position.z }; f.x = pw.x + O.x; f.y = pw.y; f.z = pw.z + O.z; const d = lw.clone().sub(pw).normalize(); g.cam.yaw = Math.atan2(d.z, d.x); g.cam.pitch = Math.asin(d.y); return true; }, [id, kind]); }
+  if (cam.startsWith('tr:')) { const kind = cam.split(':')[1]; return p.evaluate((kind) => { const g = window.__game, v = g.views.get(g.playerTrain.id); if (!v) return false; const rear = kind === 'rear', c = rear ? v.cars[v.cars.length - 1] : v.cars[0], L = c.T?.L || 25, sg = rear ? -1 : 1, THREE = c.g.position.constructor;
+      const V = { front: [[sg * (L / 2 + 16), 2.6, 3.2], [sg * L / 2, 2.0, 0]], rear: [[sg * (L / 2 + 16), 2.6, 3.2], [sg * L / 2, 2.0, 0]], side: [[L * 0.1, 2.2, 7.5], [L * 0.1, 2.4, 0]] }[kind]; c.g.updateMatrixWorld(true); const pw = c.g.localToWorld(new THREE(...V[0])), lw = c.g.localToWorld(new THREE(...V[1]));
+      g.setCam('free'); const f = g.cam.free; const O = { x: f.x - g.camera.position.x, z: f.z - g.camera.position.z }; f.x = pw.x + O.x; f.y = pw.y; f.z = pw.z + O.z; const d = lw.clone().sub(pw).normalize(); g.cam.yaw = Math.atan2(d.z, d.x); g.cam.pitch = Math.asin(d.y); return true; }, kind); }
   if (cam.startsWith('int:')) { const [, ci, deck] = cam.split(':').map(Number); return p.evaluate(([ci, deck]) => { const g = window.__game; g.setCam('fp'); if (!g.enterTrainAt(g.playerTrain, ci)) return false; const P = g.player, I = P.space.I; const d = (I.decks || [])[deck]; if (deck > 0 && !d) return false;
       P.p.x = 2; P.p.y = d ? d.y : I.fy; P.p.z = 0; P.sitting = null; g.cam.yaw = Math.PI; g.cam.pitch = -0.12; return true; }, [ci, deck]); }
   return p.evaluate(c => { window.__game.setCam(c); return true; }, cam);
 }
 (async () => {
   const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] }); let n = 0; const log = [];
-  const fs = require('fs'); const file = (k, route, cam) => `${LABEL}_${String(k).padStart(2, '0')}_${route}_${cam}.png`;
-  for (const [route, train, from, cams, dir = 1] of SC) {
+  const fs = require('fs'); const file = (k, route, cam) => `${LABEL}_${String(k).padStart(2, '0')}_${route}_${cam.replace(/:/g, '-')}.png`; fs.mkdirSync(OUT, { recursive: true });
+  for (const [route, train, from, cams, dir = 1, O = {}] of SC) {
     if (cams.every((cam, i) => fs.existsSync(path.join(OUT, file(n + i + 1, route, cam))))) { n += cams.length; console.log('al aanwezig', route); continue; } // hervatbaar
     const ctx = await b.newContext({ viewport: { width: 1100, height: 640 } }); await serve(ctx);
-    await ctx.addInitScript((x) => localStorage.setItem('tsd2.settings', JSON.stringify({ profile: 'medium', lang: 'nl', voice: false, ...x })), process.env.SET === 'v93' ? { hud: 'off', tutorialSeen: true } : {});
+    await ctx.addInitScript((x) => localStorage.setItem('tsd2.settings', JSON.stringify({ profile: 'medium', lang: 'nl', voice: false, ...x })), process.env.SET === 'v93' ? { hud: 'off', tutorialSeen: true } : process.env.SET === 'v962' ? { hud: 'off', tutorialSeen: true, profile: 'high' } : {});
     const p = await ctx.newPage(); const errs = []; p.on('pageerror', e => errs.push(e.message));
     await p.goto(BASE + 'index.html'); await p.waitForFunction(() => window.__app && window.__app.data, null, { timeout: 60000 });
-    await p.evaluate(c => window.__app.start(c), { mode: 'driver', route, trainId: train, from, dir, time: 13 * 3600, season: 'summer', weather: 'clear', dynamicWeather: false, difficulty: 'beginner', traffic: false, events: false });
+    await p.evaluate(c => window.__app.start(c), { mode: 'driver', route, trainId: train, from, dir, time: (O.hour ?? 13) * 3600, season: 'summer', weather: O.weather || 'clear', dynamicWeather: false, difficulty: 'beginner', traffic: !!O.traffic, events: false, world: 'offline' });
     try { await p.waitForFunction(() => window.__game && window.__game.running, null, { timeout: 300000, polling: 1000 }); } catch (e) { log.push({ route, error: 'start mislukt' }); await ctx.close(); n += cams.length; continue; }
     await p.waitForTimeout(4000); await p.evaluate(() => Promise.all([...(window.__game.stationViews?.values() || [])].map(v => v.assetsReady)));
     for (const cam of cams) { n++; const vis = await view(p, cam).catch(e => false); if (!vis) { log.push({ n, route, cam, error: 'standpunt bestaat niet in deze versie' }); continue; } await p.waitForTimeout(6000); const f = file(n, route, cam);

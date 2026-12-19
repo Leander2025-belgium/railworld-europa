@@ -14,6 +14,29 @@ Dit is de enige, permanente repository voor RailWorld Europe (gemigreerd uit `fi
 - Behoud alle bestaande werkende functionaliteit. Bestandsgrootte is geen beperking; nooit kwaliteit verlagen of gamebestanden weglaten om onder een limiet te blijven.
 - Eerlijk rapporteren: geen verzonnen cijfers, routes, treinen of screenshots; de naam "COMPLETE EDITION" pas als alle doelen echt gehaald en gecontroleerd zijn.
 
+## 9.6.2 The Details Update (aanvullende regels)
+- **Verbeter bestaande systemen, bouw geen duplicaten:**
+  - displays: `src/trains/displays.js` (inhoud is een zuivere functie `displayContent`);
+  - borden: `src/stations/boards.js`;
+  - deuren: `src/trains/doors.js`;
+  - omroepen: `src/audio/announcer.js`;
+  - omgevingsgeluid: `src/audio/ambience.js`;
+  - QoL: `src/ui/recent.js` en `src/ui/manual.js`.
+- **Alle omroepen via de wachtrij:** `audio.announceParts(parts, onText, { channel, station, prio, key, cooldown, maxAge, valid })`.
+  - Kanalen: `station`, `train`, `cab`. Prioriteiten: `PRIO.info`, `PRIO.service`, `PRIO.safety`.
+  - Roep nooit rechtstreeks `speechSynthesis.speak` of `cancel` aan.
+- **Taal van borden en omroepen:** volgt het land van het station (`st.cc` uit `infra.js`). Hardcode nooit een taal.
+- **Nieuwe UI-meldingen:** altijd via `t('…')` met sleutels in `data/i18n/*.json` (nl, en, de, fr, da).
+- **Nieuwe geluiden:**
+  - synthetisch (Web Audio), of een opname met een licentie die commercieel gebruik toelaat, ingevoerd via `tools/assets/import_sounds.py` met bronvermelding;
+  - de 10 bestaande opnames blijven.
+- **AI en verkeer:** elke wijziging aan `traffic.js`, `driverAI.js` of `banking.js` vraagt:
+  - `npm test`;
+  - de regressie over alle 175 routes (1 u verkeer: 0 SPAD, aankomsten niet lager dan de vorige versie, zie `TESTS.md` 9.6.2);
+  - `tests/protFleet.mjs` (0 dwangremmingen) en `tools/speed/validate-osm.mjs` (0 SPAD).
+- **e2e-tests onder SwiftShader:** wacht op de spelstatus (`waitForFunction` op `game.time`, deurstand, omroeplog), nooit op een vaste wachttijd. De speltijd loopt daar ±3× trager dan de echte tijd.
+- **Werkbranch:** `details-update-962`.
+
 ## 9.6.1 Intelligent Driving System (aanvullende regels)
 - **Eén bron voor snelheid:** `speedAuthority()` in `src/signalling/authority.js`. De HUD, de cabine, de AI, de autopiloot, de AFB en de remassistent lezen alleen de Authority (`game.auth`, `game.limitNow`, `t.atpAuth`). Laat nooit een UI-onderdeel zelf een limiet uitrekenen. Een nieuw beveiligingssysteem levert zijn bewaakte snelheid en doelen via `protectionAuthority()`, `pzbSignalTargets()`, `beaconTargets()` en `CURVES`.
 - **De beveiliging nooit uitschakelen of versoepelen om een test groen te krijgen.** Los fouten op bij de bron: de AI of HUD die de bewaking negeert, de interlocking, de doelen.

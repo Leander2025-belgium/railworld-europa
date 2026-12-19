@@ -260,6 +260,7 @@ export class Game {
     for (const d of deps.slice(0, 8)) { const vars = { train: d.train, dest: d.dest, track: d.track, time: hhmm(d.time), min: Math.round(d.delay / 60) }; const k = st.id + '|' + d.trainId;
       const go = (key, kind, prio, maxAge, valid) => { const parts = stationText(kind, st, vars); audio.announceParts(parts, () => bus.emit('announce', { de: joinText(parts), txt: joinText(parts) }), { channel: 'station', station: st.id, prio, key: key + '|' + k, maxAge, cooldown: 1800, valid }); };
       if (d.cancelled) { if (d.time - this.time < 1200) go('cx', 'stCancelled', PRIO.service, 120); continue; }
+      if (d.boarding && d.time - this.time < 240 && d.time - this.time > 20) go('dp', 'stDepart', PRIO.service, 90, () => this.trainById(d.trainId)?.state === 'dwell'); // 9.6.2: vertrekomroep voor de trein aan het perron
       if (d.arriving) go('in', 'stArriving', PRIO.safety, 40, () => !this.trainById(d.trainId) || this.trainById(d.trainId).state !== 'dwell');
       else if (d.delay >= 300 && d.time - this.time < 900 && d.time - this.time > -60) go('dl' + Math.round(d.delay / 300), 'stDelay', PRIO.service, 90);
     }

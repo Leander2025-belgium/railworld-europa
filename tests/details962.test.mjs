@@ -71,6 +71,7 @@ test('omroepteksten: let op de opening en binnenrijdende trein in NL/FR/DE/EN', 
   const { stationText } = await import('../src/gameplay/announce.js');
   const nl = stationText('mindGap', { cc: 'NL' })[0].text, fr = stationText('mindGap', { cc: 'FR' })[0].text, de = stationText('stArriving', { cc: 'DE' }, { track: 3, train: 'ICE 5', dest: 'Köln' })[0].text, en = stationText('mindGap', { cc: 'GB' })[0].text;
   assert.match(nl, /perron/); assert.match(fr, /quai/); assert.match(de, /Gleis 3.*ICE 5.*Köln/); assert.match(en, /gap/);
+  for (const cc of ['BE', 'NL', 'DE', 'FR', 'GB']) { const tx = stationText('stDepart', { cc }, { track: 9, train: 'IC 507', dest: 'Eupen', time: '08:52' })[0].text; assert.match(tx, /9.*IC 507.*Eupen.*08:52/, cc); }
   const bxl = stationText('stDelay', { cc: 'BE', name: 'Brussel-Zuid - Bruxelles-Midi' }, { train: 'IC 1', dest: 'Gent', time: '10:00', min: 7 }); assert.equal(bxl.length, 2); // tweetalig Brussel
 });
 

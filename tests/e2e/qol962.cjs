@@ -15,17 +15,20 @@ const OUT = process.argv[2] || '.';
   await shotChecked(p, path.join(OUT, 'qol_menu.png'));
   const hudScale = await p.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--hudScale').trim()); step('hudScale', hudScale, hudScale === '1.25');
   // rit starten (passagier Oostende → Brugge) en het laadscherm vastleggen
-  await p.evaluate(async () => { await window.__app.selectRoute('oostende-brussel'); window.__app.start({ mode: 'passenger', route: 'oostende-brussel', from: 'oostende', to: 'brugge', dest: 'brugge', dir: 1, time: 8 * 3600 + 300, season: 'summer', weather: 'lightRain', dynamicWeather: false, difficulty: 'beginner', traffic: true, events: false, world: 'offline' }); });
+  await p.evaluate(async () => { await window.__app.selectRoute('oostende-brussel'); window.__app.start({ mode: 'passenger', route: 'oostende-brussel', from: 'oostende', to: 'brugge', dest: 'brugge', dir: 1, time: 8 * 3600 + 48 * 60, season: 'summer', weather: 'lightRain', dynamicWeather: false, difficulty: 'beginner', traffic: true, events: false, world: 'offline' }); });
   await p.waitForFunction(() => !document.getElementById('loading').hidden && document.getElementById('loadRide').textContent.length > 5, null, { timeout: 60000 });
   const lr = await p.evaluate(() => document.getElementById('loadRide').innerText.replace(/\s+/g, ' ')); step('laadscherm', lr, /Oostende → Brugge/.test(lr) && /2\d(\.\d)? km/.test(lr));
   await shotChecked(p, path.join(OUT, 'qol_loading.png'));
   await p.waitForFunction(() => window.__game && window.__game.running, null, { timeout: 600000, polling: 1000 });
   const rec = await p.evaluate(() => JSON.parse(localStorage.getItem('rw.recent.v1') || '[]')); step('recent opgeslagen', rec.map(r => r.route + '/' + r.mode), rec.length === 1 && rec[0].route === 'oostende-brussel');
   // omroepen: wachten tot de wachtrij iets afspeelde (spel-tijd), geen overlap
-  const ann = await p.evaluate(async () => { const m = await import('./src/audio/audio.js'); const A = m.audio; const g = window.__game; const t0 = g.time; g.timeScale = 8; const start = performance.now();
-    while (performance.now() - start < 420000) { const plays = (A._ann?.log || []).filter(x => x[0] === 'play'); if (plays.length >= 2 || g.time - t0 > 1500) break; await new Promise(r => setTimeout(r, 2000)); }
-    g.timeScale = 1; return { live: !!g.boardDepartures?.('oostende', 7200, 8)?.live, log: (A._ann?.log || []).slice(-14), gameSec: Math.round(g.time - t0), over: (A._ann?.log || []).filter(x => x[0] === 'play').length }; });
-  const plays = ann.log.filter(x => x[0] === 'play'), keys = plays.map(x => x[1]); step('omroepen', ann.log, plays.length >= 1 && new Set(keys).size === keys.length);
+  // echte vertrekker uit Oostende (eerste vertrek op het bord); de speler stapt in (zelfde als instappen via de deur) en rijdt mee
+  const ann = await p.evaluate(async () => { const g = window.__game, A = window.__audio, t0 = g.time; const dep = g.boardDepartures('oostende', 3600, 4)[0]; g.timeScale = 6; const start = performance.now(); let boarded = false;
+    while (performance.now() - start < 900000) { const sim = dep && g.trainById(dep.trainId); const stPlayed = (A._ann?.log || []).some(x => x[0] === 'play' && x[2] === 'station'); if (!boarded && sim && sim.state === 'dwell' && g.views.get(sim.id) && (stPlayed || g.time - t0 > 150)) { if (g.enterTrainAt(sim, 1)) { g.passengerTrain = sim; g.updateInsideVisibility?.(); boarded = true; } }
+      const plays = (A._ann?.log || []).filter(x => x[0] === 'play'); if (boarded && plays.some(x => x[2] === 'train') && g.time - t0 > 60) break; if (g.time - t0 > 1800) break; await new Promise(r => setTimeout(r, 2000)); }
+    g.timeScale = 1; return { dep: dep && [dep.train, dep.dest, Math.round(dep.time - t0)], boarded, log: (A._ann?.log || []).slice(-16), gameSec: Math.round(g.time - t0) }; });
+  console.log('omroeplog', JSON.stringify(ann));
+  const plays = ann.log.filter(x => x[0] === 'play'), keys = plays.map(x => x[1]); step('omroepen', { boarded: ann.boarded, plays: plays.map(x => x[2] + ':' + x[1]) }, ann.boarded && plays.some(x => x[2] === 'station') && plays.some(x => x[2] === 'train') && new Set(keys).size === keys.length);
   // bevestiging bij verlaten
   await p.evaluate(() => { window.__app.savedAt = performance.now() - 120000; window.__app.ui.pauseMenu(); }); await p.click('#pMenu');
   const modal = await p.evaluate(() => ({ save: !!document.getElementById('lvSave'), go: !!document.getElementById('lvGo'), back: !!document.getElementById('lvBack'), txt: document.querySelector('#modal h3')?.textContent }));
