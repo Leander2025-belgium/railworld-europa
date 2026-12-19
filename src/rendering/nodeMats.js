@@ -12,6 +12,7 @@ import * as THREE from 'three/webgpu';
 import * as T from 'three/tsl';
 import { WIND } from '../world/vegetation.js';
 import { FX } from '../weather/surfaceFx.js';
+import { GRIME } from './grime.js';
 import { terrainDetail, TD_TILE } from './terrainDetail.js';
 
 const { float, vec2, vec3, vec4, int, ivec2, mix, smoothstep, clamp, fract, sin, cos, dot, floor, mod, pow, abs, max, min, normalize, length, select, step, texture, textureLoad, uniform } = T;
@@ -24,6 +25,7 @@ const fbm5 = (p0) => { let s = float(0), a = 0.5, p = p0; for (let i = 0; i < 5;
 const fxF = (p) => vnoise(p).mul(0.55).add(vnoise(p.mul(2.07).add(13.1)).mul(0.3)).add(vnoise(p.mul(4.3).add(7.7)).mul(0.15));
 // numerieke uniform die elk frame uit een bestaand { value } leest
 const live = (src, key = 'value') => uniform(typeof src[key] === 'number' ? src[key] : 0).onRenderUpdate(() => src[key]);
+const live4 = (src) => { const v = new THREE.Vector4(); return uniform(v).onRenderUpdate(() => v.fromArray(src.value)); }; // 9.7
 const toView = (wn) => normalize(T.cameraViewMatrix.mul(vec4(wn, 0)).xyz);
 
 // ---------------------------------------------------------------- lucht
@@ -110,7 +112,9 @@ function tdLayer(vc, mt, tv) {
 // landgebruik (osmFeatures.landMaterial): geeft kleur (vec3), gewicht w, klasse mt en variant tv
 function lcLayer(lt, vc, hasMap) {
   const box = uniform(new THREE.Vector4(lt.x0, lt.z0, lt.w, lt.h)), N = vec2(lt.n[0], lt.n[1]), base = vec2(lt.base[0], lt.base[1]);
-  const pl = T.positionLocal.xz; const luv = pl.sub(box.xy).div(box.zw);
+  const pl = T.positionLocal.xz; const wq = pl.add(base).mul(N.x).div(box.z);
+  const wv = vec2(vnoise(wq.mul(0.6)).mul(0.65).add(vnoise(wq.mul(2.3).add(3.1)).mul(0.35)), vnoise(wq.mul(0.6).add(17.3)).mul(0.65).add(vnoise(wq.mul(2.3).add(9.4)).mul(0.35))).sub(0.5);
+  const luv = pl.sub(box.xy).div(box.zw).add(wv.mul(1.5).div(N)); // 9.7: vervormde opzoeking (zelfde als GLSL)
   const inside = step(0.0, luv.x).mul(step(0.0, luv.y)).mul(step(luv.x, 1.0)).mul(step(luv.y, 1.0));
   const lcs = texture(lt.tex, luv); const ij = ivec2(clamp(luv, 0, 0.99999).mul(N)); const a = textureLoad(lt.tex, ij).a.mul(255);
   const w = smoothstep(0, 0.12, lcs.a).mul(inside);
@@ -126,19 +130,35 @@ function lcLayer(lt, vc, hasMap) {
 }
 function fxLayer(fx, col, rough) {
   const P = T.positionWorld.xz.add(tdUniforms().o), nW = normalize(T.normalWorld), wet = live(FX.uWet), snow = live(FX.uSnow);
+  if (fx.damp !== false) { const up = clamp(nW.y, 0, 1); const dm = wet.mul(mix(vnoise(P.mul(vec2(0.7, 0.05)).add(T.positionWorld.y.mul(0.3))).mul(0.45).add(0.55), 1, up));
+    col = col.mul(float(1).sub(dm.mul(0.45))); rough = rough.mul(float(1).sub(dm.mul(0.62))); } // 9.7: natte materialen (zelfde als GLSL)
   if (fx.puddle) { const n = fxF(P.mul(0.23)), lim = float(1).sub(wet.mul(0.62)); const pm = smoothstep(lim, lim.add(0.06), n).mul(step(0.85, nW.y)).mul(step(0.25, wet));
     col = col.mul(mix(1, 0.45, pm)); rough = mix(rough, 0.06, pm); }
+  { const cs = live4(FX.uCsh); const cp = T.positionWorld.xz.add(tdUniforms().o).add(cs.xy).mul(0.0016); const cn = fxF(cp).mul(0.7).add(fxF(cp.mul(3.1).add(5.3)).mul(0.3));
+    const sh = smoothstep(float(1).sub(cs.z), float(1.12).sub(cs.z), cn).mul(cs.w); col = col.mul(float(1).sub(sh.mul(0.55))); } // 9.7: wolkenschaduw (benadering: albedo i.p.v. alleen direct licht)
   if (fx.snow !== false) { const up = smoothstep(0.55, 0.85, nW.y), n = fxF(P.mul(0.11)).mul(0.7).add(fxF(P.mul(0.9)).mul(0.3));
     const cov = smoothstep(float(1).sub(snow.mul(1.25)), float(1.12).sub(snow.mul(1.25)), n).mul(up); col = mix(col, vec3(0.93, 0.95, 0.98), cov); rough = mix(rough, 0.82, cov); }
   return { col, rough };
 }
 
+// 9.7: treinvervuiling (zelfde formule als grime.js; lokaal stelsel van het rijtuig)
+function grimeLayer(kind, col, rough) {
+  const P = T.positionLocal, lv = live(GRIME.level);
+  if (kind === 2) { const n = vnoise(P.xz.mul(1.7)).mul(0.6).add(vnoise(P.xz.mul(7.0)).mul(0.4)); const g = lv.mul(n.mul(0.45).add(0.55));
+    return { col: mix(col, vec3(0.20, 0.13, 0.08), g.mul(0.75)), rough: mix(rough, 0.95, g) }; }
+  const y = P.y, n = vnoise(P.xz.mul(vec2(2.0, 0.9))).mul(0.6).add(vnoise(P.xz.mul(9.0)).mul(0.4));
+  const low = float(1).sub(smoothstep(0.55, 1.9, y)).mul(n.mul(0.4).add(0.6));
+  const st = pow(vnoise(vec2(P.x.mul(2.6).add(P.z.mul(0.7)), y.mul(0.35))), 3.0).mul(float(1).sub(smoothstep(2.2, 3.7, y))).mul(smoothstep(0.9, 1.6, y));
+  const roof = smoothstep(3.75, 4.3, y).mul(n.mul(0.5).add(0.5));
+  const g = lv.mul(clamp(low.mul(0.75).add(st.mul(0.55)).add(roof.mul(0.6)), 0, 1));
+  return { col: mix(col, vec3(0.17, 0.14, 0.11), g), rough: mix(rough, 0.85, g.mul(0.8)) };
+}
 // ---------------------------------------------------------------- omzetting
-export function needsNode(m) { const u = m?.userData; return !!(u && !m.isNodeMaterial && (u.tri || u.td || u.lt || u.fx || u.wind || u.uvScale || u.water)); }
+export function needsNode(m) { const u = m?.userData; return !!(u && !m.isNodeMaterial && (u.tri || u.td || u.lt || u.fx || u.wind || u.uvScale || u.water || u.grime || u.winCut)); }
 export function toNodeMaterial(m) {
   const u = m.userData, n = copyMat(m);
   // kleur
-  const usesVC = !!m.vertexColors && (u.td || u.lt);
+  const usesVC = !!m.vertexColors && (u.td || u.lt || u.grime);
   let col = T.materialColor.rgb; if (usesVC) { n.vertexColors = false; col = col.mul(T.vertexColor().rgb); }
   let rough = T.materialRoughness, metal = T.materialMetalness, nrmW = null, ao = null;
   if (u.tri) { const L = triLayer(u.tri); col = col.mul(L.col); rough = rough.mul(L.arm.g); metal = metal.mul(mix(1, L.arm.b, float(L.metal))); nrmW = L.nrm; ao = L.arm.r; }
@@ -146,7 +166,11 @@ export function toNodeMaterial(m) {
   if (u.lt) { const L = lcLayer(u.lt, col, !!m.map); col = L.col; mt = L.mt; tv = L.tv; }
   if (u.td && terrainDetail.ready) { const L = tdLayer(col, mt, tv); col = L.col; nrmW = L.nrm; }
   if (u.fx) { const L = fxLayer(u.fx === true ? { puddle: false } : u.fx, col, rough); col = L.col; rough = L.rough; }
-  if (u.tri || u.lt || u.td || u.fx) { n.colorNode = vec4(col, T.materialOpacity); n.roughnessNode = rough; n.metalnessNode = metal; }
+  if (u.grime) { const L = grimeLayer(u.grime, col, rough); col = L.col; rough = L.rough; }
+  if (u.tri || u.lt || u.td || u.fx || u.grime) { n.colorNode = vec4(col, T.materialOpacity); n.roughnessNode = rough; n.metalnessNode = metal; }
+  if (u.winCut) { const P = T.positionLocal; let dmin = float(1e3); // 9.7: doorkijk – raamvlakken in de lak wegsnijden (zelfde als seePaint.js)
+    for (const b of u.winCut.R) { const q = abs(P.xy.sub(vec2(b.x, b.y))).sub(vec2(b.z - 0.1, b.w - 0.1)); dmin = min(dmin, length(max(q, 0)).add(min(max(q.x, q.y), 0)).sub(0.1)); }
+    n.maskNode = dmin.greaterThan(0).or(abs(P.z).lessThan(u.winCut.zs)); }
   if (nrmW) n.normalNode = toView(nrmW);
   if (ao) n.aoNode = ao;
   if (u.wind) { const amp = float(u.wind), wind = live(WIND.strength), tm = live(WIND.time); const p = T.positionLocal; const hgt = max(p.y.sub(u.windLeafy ? 2.0 : 1.5), 0);

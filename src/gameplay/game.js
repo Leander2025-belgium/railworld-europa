@@ -9,6 +9,7 @@ import { tunnelBlend, TUNNEL_FOG, TUNNEL_AMB, eyeAdapt } from '../world/tunnelLi
 import { photo, pathStep } from '../ui/photo.js';
 import { loadTrainModels } from '../trains/glbTrains.js';
 import { applySurfaceFx, updateSurfaceFx } from '../weather/surfaceFx.js';
+import { setGrime } from '../rendering/grime.js';
 import * as THREE from 'three';
 import { Route } from '../world/routeCore.js';
 import { composeJourney, composeTimetable } from '../world/continental.js';
@@ -23,6 +24,7 @@ import { World } from '../world/world.js';
 import { ORIGIN, setOrigin } from '../world/origin.js';
 import { TrainView } from '../trains/view.js';
 import { TRAIN_GLASS, SEE_GLASS } from '../trains/builder.js';
+import { setSeePaint } from '../trains/seePaint.js';
 import { StationView } from '../stations/stations.js';
 import { AssetManager } from '../assets/AssetManager.js';
 import { Crowd } from '../passengers/people.js';
@@ -384,7 +386,7 @@ export class Game {
     mat('lampWarm').emissiveIntensity = night * 2.5;
     // natheid: wegen/perrons glanzender
     const wet = this.weather.wet; for (const k of ['paving', 'asphalt', 'concrete']) { const m = mat(k); m.roughness = 1 - wet * 0.55; } { const rm = mat('rail'); rm.roughness = 0.38 - wet * 0.22; } /* 9.6.2: natte spoorstaven spiegelen de koplampen */
-    for (const k of ['paving', 'asphalt', 'concrete']) applySurfaceFx(mat(k), { puddle: true }); applySurfaceFx(this.world.terrainMat, { puddle: true }); updateSurfaceFx(this.weather); // 7.x: plassen + sneeuwophoping
+    for (const k of ['paving', 'asphalt', 'concrete']) applySurfaceFx(mat(k), { puddle: true }); applySurfaceFx(this.world.terrainMat, { puddle: true }); for (const k of ['ballast', 'sleepers', 'concreteDark', 'tactile', 'brick', 'plaster', 'roofTiles', 'wood', 'noiseWall']) applySurfaceFx(mat(k)); /* 9.7: natte materialen + sneeuw */ updateSurfaceFx(this.weather, this.time, this.r.nightF || 0); setGrime(this.cfg.grime ?? settings.trainGrime ?? 0.35); // 7.x: plassen + sneeuwophoping
     this.flashLight.intensity = this.weather.flash * 3;
     // koplamp van de focus-trein
     const ft = this.focusTrain(); const v = ft && this.views.get(ft.id);
@@ -521,7 +523,7 @@ export class Game {
     let any = false; if (allow) for (const c of v.cars) { if (!c.glass?.length || !c.T.interior) continue; c.body.getWorldPosition(wp); if (wp.distanceTo(cp) < c.L / 2 + 40) { any = true; break; } }
     if (any) this.ensureInteriors(v);
     for (const c of v.cars) { if (!c.glass?.length) continue; const on = any && !!c.I; c.body.getWorldPosition(wp); const near = on && wp.distanceTo(cp) < c.L / 2 + 40;
-      if (c._see !== near) { c._see = near; for (const m of c.glass) m.material = near ? SEE_GLASS : TRAIN_GLASS; }
+      if (c._see !== near) { c._see = near; for (const m of c.glass) m.material = near ? SEE_GLASS : TRAIN_GLASS; setSeePaint(c, near); if (this.r.conv) this.r.conv.dirty = true; } /* 9.7: lak met uitgesneden ruiten */
       if (c.I && !inTrain) c.I.group.visible = near; }
     this.seeThrough = any;
   }

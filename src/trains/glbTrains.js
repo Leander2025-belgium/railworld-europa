@@ -5,13 +5,14 @@ import * as LIC from '../platform/license.js';
 import * as THREE from 'three';
 import { makeGLTFLoader } from '../rendering/gltf.js';
 import { TRAIN_GLASS, LAMP, clearTemplateCache } from './builder.js';
+import { applyGrime } from '../rendering/grime.js';
 
 export const MODELS = new Map(); let manifest = null; const loader = makeGLTFLoader(); const MATS = new Map();
 export const glbEnabled = { on: true };
 function partsOf(node) { const out = []; node.updateMatrixWorld(true); node.traverse(o => { if (!o.isMesh) return; const g = o.geometry.clone(); g.applyMatrix4(o.matrixWorld); out.push({ geo: g, mat: mapMat(o.material) }); }); return out; }
 function mapMat(m) { // glas en lampen delen het spelmateriaal (nachtverlichting, koplampen aan/uit)
   if (m.name === 'glass') return TRAIN_GLASS; if (m.name === 'lampHead') return LAMP.head; if (m.name === 'lampTail') return LAMP.tail;
-  if (!MATS.has(m.name)) { if (m.name === 'paint' || m.name === 'paintSkirt') m.envMapIntensity = 0.9; MATS.set(m.name, m); } return MATS.get(m.name); }
+  if (!MATS.has(m.name)) { if (m.name === 'paint' || m.name === 'paintSkirt') m.envMapIntensity = 0.9; applyGrime(m); /* 9.7: vervuiling */ MATS.set(m.name, m); } return MATS.get(m.name); }
 export async function loadTrainModels(trainIds, base = 'assets/') {
   if (!glbEnabled.on) return 0; try { if (!manifest) { const r = await fetch(base + 'trains/manifest.json'); if (!r.ok) return 0; manifest = await r.json(); } } catch { return 0; }
   const want = manifest.models.filter(m => (trainIds.has(m.key.split(':')[0]) || (m.alsoFor || []).some(a => trainIds.has(a))) && !MODELS.has(m.key) && LIC.can('train:' + String(m.file).split('/')[0])); let n = 0; // 9.4 online: geen modellen buiten de licentie opvragen (procedureel model blijft)

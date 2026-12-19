@@ -1,0 +1,47 @@
+// 9.7 P1: grafiek & weer, Trains 7.0 – logica achter de shaders (headless; de beelden zelf staan in docs/tests-9.7/p1)
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import * as THREE from 'three';
+import { FX, updateSurfaceFx, applySurfaceFx } from '../src/weather/surfaceFx.js';
+import { GRIME, grimeKind, applyGrime, setGrime } from '../src/rendering/grime.js';
+import { windowRects, seePaint, setSeePaint } from '../src/trains/seePaint.js';
+
+test('wolkenschaduw: sterkst bij half bewolkt, uit bij helder-zonder-wolken, volledig bewolkt en nacht; drijft met de wind', () => {
+  const w = (cloud, wind = 0.4) => ({ s: { cloud, wind } });
+  updateSurfaceFx(w(0.0), 100, 0); assert.equal(FX.uCsh.value[3], 0);
+  updateSurfaceFx(w(0.7), 100, 0); assert.ok(FX.uCsh.value[3] > 0.7); const x1 = FX.uCsh.value[0];
+  updateSurfaceFx(w(0.7), 200, 0); assert.ok(Math.abs(FX.uCsh.value[0] - x1) > 500, 'patroon verschuift met de tijd');
+  updateSurfaceFx(w(1.0), 100, 0); assert.equal(FX.uCsh.value[3], 0, 'volledig bewolkt: geen afzonderlijke schaduwvlekken');
+  updateSurfaceFx(w(0.7), 100, 1); assert.equal(FX.uCsh.value[3], 0, "'s nachts geen wolkenschaduw");
+  updateSurfaceFx({ s: { cloud: 0.5 }, wet: 0.8 }, 0, 0); assert.equal(FX.uWet.value, 0.8);
+});
+
+test('natte materialen: shadercode bevat natheid, plassen alleen waar gevraagd, cache-sleutel verschilt', () => {
+  const a = applySurfaceFx(new THREE.MeshStandardMaterial(), { puddle: true }), b = applySurfaceFx(new THREE.MeshStandardMaterial());
+  assert.deepEqual(a.userData.fx, { puddle: true, snow: true, damp: true }); assert.deepEqual(b.userData.fx, { puddle: false, snow: true, damp: true });
+  assert.notEqual(a.customProgramCacheKey(), b.customProgramCacheKey());
+  const sh = { uniforms: {}, vertexShader: '#include <project_vertex>', fragmentShader: '#include <roughnessmap_fragment>\n#include <lights_fragment_end>' }; a.onBeforeCompile(sh);
+  assert.match(sh.fragmentShader, /uWet \* mix/); assert.match(sh.fragmentShader, /reflectedLight\.directDiffuse \*= 1\.0 - sh/); assert.ok(sh.uniforms.uCsh === FX.uCsh);
+});
+
+test('treinvervuiling: alleen lak/onderbouw, niveau begrensd, shader gebruikt het lokale stelsel', () => {
+  assert.equal(grimeKind('paint'), 1); assert.equal(grimeKind('bogie'), 2); assert.equal(grimeKind('glass'), 0);
+  const g = new THREE.MeshStandardMaterial(); g.name = 'glass'; applyGrime(g); assert.equal(g.userData.grime, undefined);
+  const m = new THREE.MeshStandardMaterial(); m.name = 'paint'; applyGrime(m); const sh = { uniforms: {}, vertexShader: '#include <begin_vertex>', fragmentShader: '#include <roughnessmap_fragment>' }; m.onBeforeCompile(sh);
+  assert.match(sh.vertexShader, /vGrP = position/); assert.ok(sh.uniforms.uGrime === GRIME.level);
+  setGrime(3); assert.equal(GRIME.level.value, 1); setGrime(-1); assert.equal(GRIME.level.value, 0); setGrime(0.35);
+});
+
+test('doorkijk M7: raamrechthoeken uit het echte GLB-model, lak wisselt heen en terug', () => {
+  const glb = fs.readFileSync('assets/trains/nmbs_m7/m7.glb'); const len = glb.readUInt32LE(12); const j = JSON.parse(glb.subarray(20, 20 + len).toString());
+  const ex = j.nodes.find(n => n.name === 'nmbs_m7:m7').extras; assert.equal(ex.windows.length, 16);
+  const R = windowRects(ex); assert.equal(R.length, 16); for (const r of R) { assert.ok(r.z > 0.5 && r.w > 0.3, 'halve breedte/hoogte'); assert.ok(r.y > 1 && r.y < 4); }
+  const base = new THREE.MeshStandardMaterial({ vertexColors: true }); base.name = 'paint'; applyGrime(base);
+  const see = seePaint(base, ex); assert.ok(see && see !== base); assert.equal(seePaint(base, ex), see, 'gecachet per model'); assert.equal(see.userData.winCut.R.length, 16);
+  const sh = { uniforms: {}, vertexShader: '#include <begin_vertex>', fragmentShader: '#include <clipping_planes_fragment>\n#include <roughnessmap_fragment>' }; see.onBeforeCompile(sh);
+  assert.match(sh.fragmentShader, /#define WIN_N 16/); assert.match(sh.fragmentShader, /discard/);
+  const mesh = new THREE.Mesh(new THREE.BoxGeometry(), base); mesh.userData.basePaint = base; const c = { paint: [mesh], T: { glb: ex } };
+  setSeePaint(c, true); assert.equal(mesh.material, see); setSeePaint(c, false); assert.equal(mesh.material, base);
+  assert.equal(seePaint(base, { id: 'x', windows: [] }), null, 'geen ruiten → geen variant');
+});

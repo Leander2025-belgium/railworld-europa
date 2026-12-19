@@ -91,6 +91,7 @@ function mats() {
   MATS.track = po(scannedMaterial('ballast', { tint: 0xc8b89a, scale: 0.8, normalScale: 0.8 }) || new THREE.MeshStandardMaterial({ color: 0xa8987e, map: asp.map, roughness: 1 }));
   MATS.cycle = po(scannedMaterial('asphalt', { tint: 0xc0705e, scale: 1, normalScale: 0.6 }) || new THREE.MeshStandardMaterial({ color: 0xb8685a, map: asp.map, roughness: 0.9 }));
   MATS.water = waterMat();
+  for (const k of ['road', 'roadMinor', 'track', 'cycle']) applySurfaceFx(MATS[k], { puddle: k === 'road' || k === 'roadMinor' }); for (const k in MATS.roof) applySurfaceFx(MATS.roof[k]); for (const k in MATS.wall) applySurfaceFx(MATS.wall[k]); // 9.7: nat, sneeuw, wolkenschaduw
   return MATS;
 }
 export function setOsmNight(f) { OSM_NIGHT.f = f; if (MATS) for (const k in MATS.wall) MATS.wall[k].emissiveIntensity = f; if (LAMP.head) { const k = Math.min(1, f / 0.6); LAMP.head.emissiveIntensity = 3 * k; LAMP.pool.opacity = 0.38 * k; LAMP.pool.visible = k > 0.03; } }
@@ -190,6 +191,8 @@ export function landMaterial(baseMat, lt) {
     sh.vertexShader = 'varying vec2 vLcP;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvLcP = position.xz;');
     sh.fragmentShader = 'uniform sampler2D uLc; uniform vec4 uLcBox; uniform vec2 uLcN; uniform vec2 uBase; varying vec2 vLcP;\nfloat tdHash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }\nfloat tdNoise(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(tdHash(i), tdHash(i + vec2(1, 0)), f.x), mix(tdHash(i + vec2(0, 1)), tdHash(i + vec2(1, 1)), f.x), f.y); }\nfloat tdVarK(float a) { return mod(a, 32.0); }\n#ifndef TD_DECL\n#define TD_DECL\nfloat tdMt = 0.0, tdVar = 0.0;\n#endif\n' + sh.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>
       vec2 luv = (vLcP - uLcBox.xy) / uLcBox.zw;
+      { vec2 wq = (vLcP + uBase) * (uLcN.x / uLcBox.z); vec2 wv = vec2(tdNoise(wq * 0.6) * 0.65 + tdNoise(wq * 2.3 + 3.1) * 0.35, tdNoise(wq * 0.6 + 17.3) * 0.65 + tdNoise(wq * 2.3 + 9.4) * 0.35) - 0.5;
+        luv += wv * 1.5 / uLcN; } // 9.7: vervormde opzoeking – natuurlijke perceel-/oevergrenzen i.p.v. trapjes van de rastercellen
       if (luv.x > 0.0 && luv.y > 0.0 && luv.x < 1.0 && luv.y < 1.0) {
         vec4 lcs = texture2D(uLc, luv); float a = texelFetch(uLc, ivec2(luv * uLcN), 0).a * 255.0;
         float w = smoothstep(0.0, 0.12, lcs.a); // 9.0: overgang over een hele cel (geen zaagtand op 8 m-cellen)
@@ -263,12 +266,21 @@ export function buildOsmChunk(W, ch, group, dyn, opts = {}) {
 }
 function waterLevel(T, x, z) { const n = T.near(x, z); return T.natural(x, z, n) - 0.55; }
 function waterCells(W, ch, a) {
-  const lc = W.lc; if (!lc) return 0; const R = W.route, C = lc.C, F = {}; let n = 0; const seen = new Set();
+  const lc = W.lc; if (!lc) return 0; const R = W.route, C = lc.C, F = {}; let n = 0; const seen = new Set(); const wc = new Map();
+  const isWet = (gx, gz) => { const k = gx * 1e6 + gz; let v = wc.get(k); if (v === undefined) { v = false; for (let i = -1; i <= 1 && !v; i++) for (let j = -1; j <= 1 && !v; j++) if (lc.at((gx + i + 0.5) * C, (gz + j + 0.5) * C) === LC.water && lc.variant((gx + i + 0.5) * C, (gz + j + 0.5) * C) === 0) v = true; wc.set(k, v); } return v; };
   const st = C * 0.65; /* 9.0: < C/√2, anders slaat de schuine bemonstering rastercellen over (dambordgaten in rivieren) */ for (let s = ch.s0; s < ch.s1; s += st) { R.frame(s, F); for (let lat = -900; lat <= 900; lat += st) { const x = F.x - F.tz * lat, z = F.z + F.tx * lat; const gx = Math.floor(x / C), gz = Math.floor(z / C); const key = gx * 1e6 + gz; if (seen.has(key)) continue; seen.add(key);
-    let wet = false; for (let i = -1; i <= 1 && !wet; i++) for (let j = -1; j <= 1 && !wet; j++) if (lc.at((gx + i + 0.5) * C, (gz + j + 0.5) * C) === LC.water && lc.variant((gx + i + 0.5) * C, (gz + j + 0.5) * C) === 0) wet = true; if (!wet) continue;
+    if (!isWet(gx, gz)) continue;
     const nr = R.nearest((gx + 0.5) * C, (gz + 0.5) * C, 8); if (!nr || nr.s < ch.s0 || nr.s >= ch.s1 || Math.abs(nr.lat) < W.terrain.corridorHalf(nr.s, Math.sign(nr.lat) || 1) + 6) continue;
-    const X0 = gx * C, Z0 = gz * C, X1 = X0 + C, Z1 = Z0 + C; const h = [[X0, Z0], [X1, Z0], [X1, Z1], [X0, Z1]].map(([x, z]) => waterLevel(W.terrain, x, z));
-    const q = [[X0, Z0, h[0]], [X0, Z1, h[3]], [X1, Z1, h[2]], [X1, Z0, h[1]]]; for (const i of [0, 1, 2, 0, 2, 3]) { a.p.push(q[i][0] - ch.bx, q[i][2], q[i][1] - ch.bz); a.n.push(0, 1, 0); a.uv.push(q[i][0] * 0.05, q[i][1] * 0.05); } n++; } }
+    // 9.7: hoeken zonder natte buren worden afgeschuind (diagonale oever i.p.v. trapjes); waaier vanuit het celmidden
+    const X0 = gx * C, Z0 = gz * C, pts = [];
+    for (const [cx, cz, dx, dz] of [[0, 0, -1, -1], [0, 1, -1, 1], [1, 1, 1, 1], [1, 0, 1, -1]]) { // hoeken in volgorde (zelfde winding als vroeger)
+      const cut = !isWet(gx + dx, gz) && !isWet(gx, gz + dz);
+      if (!cut) { pts.push([X0 + cx * C, Z0 + cz * C]); continue; }
+      const a1 = [X0 + cx * C, Z0 + 0.5 * C], a2 = [X0 + 0.5 * C, Z0 + cz * C]; // middens van de twee aangrenzende zijden
+      if (cx === cz) pts.push(a2, a1); else pts.push(a1, a2); } // in looprichting: eerst de aankomende zijde, dan de vertrekkende
+    const cen = [X0 + 0.5 * C, Z0 + 0.5 * C], H = (p) => [p[0], p[1], waterLevel(W.terrain, p[0], p[1])]; const hc = H(cen), hp = pts.map(H);
+    for (let k = 0; k < hp.length; k++) for (const q of [hc, hp[k], hp[(k + 1) % hp.length]]) { a.p.push(q[0] - ch.bx, q[2], q[1] - ch.bz); a.n.push(0, 1, 0); a.uv.push(q[0] * 0.05, q[1] * 0.05); }
+    n++; } }
   return n;
 }
 // verwijdert driehoeken met ongeldige hoogtes (bijv. buiten het DEM-raster), anders faalt de bounding sphere
