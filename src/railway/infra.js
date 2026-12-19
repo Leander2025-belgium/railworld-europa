@@ -22,7 +22,7 @@ export class Infra {
     this.route = route; const L = route.L;
     this.stations = [];
     // stations + Maschen als 'yard'-station (inhaalsporen voor goederentreinen)
-    const list = route.stations.map(st => ({ id: st.id, name: st.name, short: st.short, s: st.s, layout: st.layout, style: st.style, cat: st.cat, platLen: st.platformLen, trackNumbers: st.trackNumbers, town: st.town, buildingSide: st.buildingSide, elev: st.elev, passenger: true }));
+    const list = route.stations.map(st => ({ id: st.id, name: st.name, short: st.short, s: st.s, layout: st.layout, style: st.style, cat: st.cat, platLen: st.platformLen, trackNumbers: st.trackNumbers, town: st.town, buildingSide: st.buildingSide, elev: st.elev, lat: st.lat, lon: st.lon, cc: st.cc || route.countryAt?.(st.s) || route.data?.country || undefined, passenger: true })); // 9.6.2: land per station (borden/omroep in de juiste taal)
     for (const y of route.yards) if (y.id === 'maschen') list.push({ id: 'maschen', name: 'Maschen Rbf', short: 'Maschen', s: y.s, layout: 'yard', cat: 0, platLen: 750, passenger: false, yard: y });
     list.sort((a, b) => a.s - b.s);
     this.platforms = [];
