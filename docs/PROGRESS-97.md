@@ -76,8 +76,11 @@ geslaagd, resultaten in `docs/tests-9.7/living/living97.json`.
 - Vergelijking 9.6.2 ↔ 9.7 bij nacht (voorkant, perron, cabine, WebGL2): `docs/tests-9.7/licht/koplamp-962-vs-97.jpg`.
   De witte verzadigde vlek op perron en sporen is weg; de bundel reikt verder dan het nabije spoor.
 
+- Ook getest: nachtcabine (`field962`, 22u), tunnel (`tunnel81`), M7 in WebGPU (`m7_96`); vergelijkingsbeelden in
+  `docs/tests-9.7/vergelijking/` (20–23 nacht, 29 tunnel).
+
 ### Nog niet af
-- Vergelijking in WebGPU en in regen/mist.
+- Geen aparte vergelijking van de bundel in mist.
 
 ## P0 — Mail 2.0 (platformserver)
 
@@ -95,3 +98,13 @@ geslaagd, resultaten in `docs/tests-9.7/living/living97.json`.
 ## P0 — Cloud Save
 - Recente en favoriete ritten worden nu mee gesynchroniseerd (snapshot v2).
   Een oudere client (v1-snapshot) wist ze niet. Getest in `tests/living97.test.mjs`.
+
+## P0 — Regressies, stabiliteit, mobiel, sandbox
+Af en getest; alle details in `TESTS.md` (sectie 9.7):
+- 483/483 unit tests, 46/46 platformtests, 175 routes, 26 OSM-profielen, PZB/HUD, M7 WebGL2/WebGPU, texleak, mobiel
+  (emulatie) WebGL2/WebGPU, field dag/nacht, tunnel: allemaal geslaagd.
+- Sandbox-update 9.6.2 → 9.7 → rollback → 9.7: geslaagd, gegevens identiek (`docs/UPDATE-97.md`).
+- Multiplayer: niet getest, want het bestaat niet (P3 niet gebouwd).
+
+## P1, P2, P3
+**Niet gebouwd.** Zie `LIMITATIONS.md`. Hier is nog niets van aangevat; niets daarvan is als af gemarkeerd.

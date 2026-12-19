@@ -21,7 +21,7 @@ Ruwe resultaten en beelden: `docs/tests-9.7/`.
 | M7 exterieur/interieur, WebGL2 en WebGPU | `e2e/m7_96` | beide geslaagd, 0 fouten |
 | Lange rit, geheugen | `e2e/texleak95` (8 min, 18,7 km) | geen lek: 172 → 186 → 177 renderer-texturen |
 | Mobiel WebGL2 en WebGPU (emulatie: iPhone 13, Pixel 7, iPad Pro 11) | `e2e/mobile95` | 30/30 en 30/30 geslaagd |
-| Tunnel | `e2e/tunnel81`, 9.6.2 en 9.7 | zie `docs/tests-9.7/tunnel/` |
+| Tunnel | `e2e/tunnel81` (Brussel–Antwerpen), 9.6.2 en 9.7 | beide geslaagd: geen wit of zwart scherm, koplamp aan; in de tunnel is het spoor gelijkmatiger verlicht (geen fel vlak meer) |
 | Cloud Save | unit `cloudsave94`, `living97` | geslaagd; recent/favorieten gesynchroniseerd, v1 blijft werken |
 | Account, licentie, winkel-testmodus, downloadcentrum, SMTP-testtransport | platformtests | geslaagd |
 | DB-back-up, serverupdate en rollback | sandbox 9.6.2 → 9.7 → 9.6.2 → 9.7 | geslaagd; dump vóór elke update; zie `docs/UPDATE-97.md` |
@@ -35,7 +35,7 @@ Ruwe resultaten en beelden: `docs/tests-9.7/`.
 - Zichtbare instappers: 1–2 van 4–6 stappen zelf in vóór vertrek; de rest wordt bij vertrek in het register ingestapt.
 
 **Vergelijking 9.6.2 ↔ 9.7** (§37, `tests/e2e/compare_versions.cjs` met `SET=v97`, identieke standpunten):
-27 beeldparen in `docs/tests-9.7/vergelijking/` (M7 cabine/achtervolg/drone/voor/zij, beide dekken, Oostende, Brugge,
+27 beeldparen plus tunnel (2) en hoofdmenu/HUD/RailPhone/mobiele HUD (4) in `docs/tests-9.7/vergelijking/` (M7 cabine/achtervolg/drone/voor/zij, beide dekken, Oostende, Brugge,
 Antwerpen, Luik, Frankfurt, landschap, nacht, regen, sneeuw), plus de koplampvergelijking in `docs/tests-9.7/licht/`
 en hoofdmenu/RailPhone/mobiele HUD in `docs/tests-9.7/ui/`. Zichtbare verschillen:
 - in machinistmodus zitten er nu reizigers in de M7 (in 9.6.2 leeg);

@@ -1,0 +1,42 @@
+{
+ "route": "brussel-antwerpen",
+ "from": "brussel-zuid",
+ "tunnel": {
+  "s0": 4738,
+  "s1": 7146
+ },
+ "shots": [
+  {
+   "name": "entry",
+   "s": 4761,
+   "kmh": 37,
+   "tunnelF": 0.16,
+   "headlight": 0,
+   "fogFar": 1450,
+   "mean": 0.178,
+   "white": 0
+  },
+  {
+   "name": "inside",
+   "s": 4832,
+   "kmh": 37,
+   "tunnelF": 0.97,
+   "headlight": 2312.8,
+   "fogFar": 600,
+   "mean": 0.106,
+   "white": 0
+  },
+  {
+   "name": "exit",
+   "s": 7192,
+   "kmh": 37,
+   "tunnelF": 0.03,
+   "headlight": 0,
+   "fogFar": 1626,
+   "mean": 0.348,
+   "white": 0
+  }
+ ],
+ "errors": [],
+ "pass": true
+}
