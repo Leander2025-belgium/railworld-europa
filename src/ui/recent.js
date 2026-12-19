@@ -1,4 +1,4 @@
-// 9.6.2 QoL: recente ritten en favoriete routes (lokaal per speler; cloud-sync loopt via de bestaande Cloud Save met de instellingen).
+// 9.6.2 QoL: recente ritten en favoriete routes (lokaal per speler; sinds 9.7 gesynchroniseerd via Cloud Save, zie SYNC_KEYS in save/cloud.js).
 const KR = 'rw.recent.v1', KF = 'rw.fav.v1', MAX = 8;
 const read = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k) || 'null'); return v ?? d; } catch (e) { return d; } };
 const write = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } };

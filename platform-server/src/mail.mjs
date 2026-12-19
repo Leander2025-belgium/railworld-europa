@@ -48,6 +48,13 @@ const T = {
     fr: ['Commande {orderNo} annulée', 'Bonjour {name},\n\nVotre commande {orderNo} ({product}, {amount}) a été annulée car nous n’avons pas reçu de paiement dans le délai prévu.\nVous avez quand même payé ? Répondez à cet e-mail ou contactez le support ; nous vérifierons et activerons votre licence ou vous rembourserons.\n\nVos commandes : {link}{test}\n\nRailWorld Europe'],
     de: ['Bestellung {orderNo} storniert', 'Hallo {name},\n\ndeine Bestellung {orderNo} ({product}, {amount}) wurde storniert, weil innerhalb der Zahlungsfrist keine Zahlung eingegangen ist.\nDu hast doch bezahlt? Antworte auf diese E-Mail oder kontaktiere den Support; wir prüfen das und aktivieren deine Lizenz oder erstatten den Betrag.\n\nDeine Bestellungen: {link}{test}\n\nRailWorld Europe'],
   },
+  // 9.7: testbericht vanuit het adminpaneel (alleen naar het eigen adres van de beheerder)
+  test: {
+    nl: ['Testbericht – RailWorld Europe', 'Hallo {name},\n\nDit is een testbericht vanuit het adminpaneel ({at}).\nOntvang je dit, dan werkt de e-mailverzending.\n\nRailWorld Europe'],
+    en: ['Test message – RailWorld Europe', 'Hello {name},\n\nThis is a test message from the admin panel ({at}).\nIf you receive it, e-mail delivery works.\n\nRailWorld Europe'],
+    fr: ['Message de test – RailWorld Europe', 'Bonjour {name},\n\nCeci est un message de test depuis le panneau d’administration ({at}).\nSi vous le recevez, l’envoi d’e-mails fonctionne.\n\nRailWorld Europe'],
+    de: ['Testnachricht – RailWorld Europe', 'Hallo {name},\n\ndies ist eine Testnachricht aus dem Adminbereich ({at}).\nWenn du sie erhältst, funktioniert der E-Mail-Versand.\n\nRailWorld Europe'],
+  },
 };
 export const SECURITY_TEXT = {
   password_changed: { nl: 'Je wachtwoord is gewijzigd.', en: 'Your password was changed.', fr: 'Votre mot de passe a été modifié.', de: 'Dein Passwort wurde geändert.' },
@@ -71,17 +78,79 @@ export function toHtml(subject, text, locale = 'nl') {
     + `<div style="background:#fff;padding:22px 20px;border-radius:0 0 10px 10px;line-height:1.5;font-size:15px">${blocks}</div></div></body></html>`;
 }
 
-export function createMailer(cfg) {
+// 9.7 Mail 2.0 ------------------------------------------------------------------------------------------------
+// Geldigheid per soort (een herstellink van 1 uur heeft na 1 uur geen zin meer), herpogingsschema en diagnose van SMTP-fouten.
+export const MAIL_TTL_MIN = { verify: 24 * 60, reset: 60, security: 3 * 24 * 60, order_placed: 7 * 24 * 60, order_paid: 7 * 24 * 60, order_reminder: 3 * 24 * 60, order_cancelled: 7 * 24 * 60, test: 60 };
+export const BACKOFF_S = [60, 300, 1800, 7200, 21600]; // daarna: definitief mislukt (6 pogingen)
+export const MAX_ATTEMPTS = BACKOFF_S.length + 1;
+export function maskAddr(a) { const s = String(a || ''); const i = s.indexOf('@'); if (i < 1) return '***'; return s[0] + '***' + s.slice(i); }
+// begrijpelijke diagnose zonder geheimen (nodemailer-foutcodes en SMTP-antwoordcodes)
+export function diagnose(e) {
+  const code = e?.code || '', rc = e?.responseCode || 0, msg = String(e?.message || e || '');
+  const r = (c, hint) => ({ code: c, hint, smtp: rc || undefined });
+  if (code === 'EAUTH' || rc === 535 || rc === 534) return r('auth', 'Aanmelden bij de SMTP-server mislukt: controleer SMTP_USER en SMTP_PASS (bij veel providers een app-wachtwoord).');
+  if (code === 'EDNS' || /ENOTFOUND|EAI_AGAIN/.test(msg)) return r('dns', 'SMTP_HOST wordt niet gevonden: controleer de hostnaam en de DNS van de server.');
+  if (code === 'ETIMEDOUT' || /timeout/i.test(msg)) return r('timeout', 'Geen antwoord van de SMTP-server: poort geblokkeerd (firewall/provider) of verkeerde poort.');
+  if (code === 'ECONNECTION' || /ECONNREFUSED|ECONNRESET/.test(msg)) return r('connection', 'Verbinding geweigerd: controleer SMTP_HOST en SMTP_PORT (587 = STARTTLS, 465 = TLS).');
+  if (code === 'ETLS' || /SSL|TLS|certificate|wrong version number/i.test(msg)) return r('tls', 'TLS-fout: SMTP_SECURE=true hoort bij poort 465, false bij 587 (STARTTLS); controleer het certificaat.');
+  if (code === 'EENVELOPE' || rc === 550 || rc === 553 || rc === 501) return r('rejected', 'Afzender of ontvanger geweigerd: controleer MAIL_FROM (moet bij het account/domein horen) en het adres.');
+  if (rc >= 400 && rc < 500) return r('temporary', 'Tijdelijke weigering door de SMTP-server (bv. limiet); er wordt automatisch opnieuw geprobeerd.');
+  return r('unknown', 'Onbekende fout bij het verzenden: ' + msg.replace(/(pass(word)?|auth)\S*/gi, '***').slice(0, 160));
+}
+export function render(kind, locale, vars = {}) {
+  const L = T[kind][locale] || T[kind].nl; const fill = s => s.replace(/\{(\w+)\}/g, (_, k) => vars[k] ?? '');
+  const subject = fill(L[0]), text = fill(L[1]); return { subject, text, html: toHtml(subject, text, locale) };
+}
+
+// createMailer(cfg, { db }): zonder db (eenheidstests) faalt send() meteen bij een fout, zoals vroeger.
+// Met db: mislukte verzending komt in de wachtrij (mail_outbox) en wordt met toenemende tussenpozen opnieuw geprobeerd.
+export function createMailer(cfg, { db = null, now = () => Date.now() } = {}) {
   const m = cfg.mail; let tx = null;
   if (m.transport === 'smtp') tx = nodemailer.createTransport({ host: m.host, port: m.port, secure: m.secure, auth: m.user ? { user: m.user, pass: m.pass } : undefined, connectionTimeout: 10000, greetingTimeout: 10000, socketTimeout: 20000 });
   else fs.mkdirSync(m.dir, { recursive: true });
-  return {
-    async send(kind, to, locale, vars) {
-      const L = T[kind][locale] || T[kind].nl; const fill = s => s.replace(/\{(\w+)\}/g, (_, k) => vars[k] ?? '');
-      const msg = { from: m.from, to, subject: fill(L[0]), text: fill(L[1]) }; msg.html = toHtml(msg.subject, msg.text, locale); // 9.5: ook HTML (zelfde inhoud, tekstversie blijft)
-      if (tx) { await tx.sendMail(msg); return { ok: true }; }
-      const f = path.join(m.dir, `${Date.now()}-${kind}-${String(to).replace(/[^a-z0-9@._-]/gi, '_')}.json`); fs.writeFileSync(f, JSON.stringify({ ...msg, kind, at: new Date().toISOString() }, null, 1)); return { ok: true, file: f };
-    },
-    async verify() { if (!tx) return { ok: true, transport: 'file' }; try { await tx.verify(); return { ok: true, transport: 'smtp' }; } catch (e) { return { ok: false, transport: 'smtp', error: e.message }; } },
+  let lastError = null;
+  const deliver = async (kind, msg) => {
+    if (tx) { await tx.sendMail(msg); return { ok: true }; }
+    if (m.failForTests) { const e = new Error('connect ECONNREFUSED 127.0.0.1:2525'); e.code = 'ECONNECTION'; throw e; } // alleen in tests (MAIL_TEST_FAIL)
+    const f = path.join(m.dir, `${Date.now()}-${kind}-${String(msg.to).replace(/[^a-z0-9@._-]/gi, '_')}.json`); fs.writeFileSync(f, JSON.stringify({ ...msg, kind, at: new Date().toISOString() }, null, 1)); return { ok: true, file: f };
   };
+  const ttl = kind => (MAIL_TTL_MIN[kind] || 24 * 60) * 60000;
+  const mailer = {
+    async send(kind, to, locale, vars) {
+      const msg = { from: m.from, to, ...render(kind, locale, vars) };
+      try { const r = await deliver(kind, msg); if (db) await db.q(`INSERT INTO mail_outbox (kind, to_addr, locale, status, attempts, expires_at, sent_at) VALUES ($1,$2,$3,'sent',1,$4,now())`, [kind, maskAddr(to), locale || 'nl', new Date(now() + ttl(kind))]).catch(() => { }); return r; }
+      catch (e) {
+        const d = diagnose(e); lastError = { ...d, at: new Date(now()).toISOString() };
+        if (!db) throw e;
+        await db.q(`INSERT INTO mail_outbox (kind, to_addr, locale, status, attempts, next_at, expires_at, body, last_error) VALUES ($1,$2,$3,'retry',1,$4,$5,$6,$7)`,
+          [kind, to, locale || 'nl', new Date(now() + BACKOFF_S[0] * 1000), new Date(now() + ttl(kind)), JSON.stringify(msg), d.code]);
+        return { ok: false, queued: true, error: d.code };
+      }
+    },
+    // verwerkt de wachtrij: vervallen → inhoud gewist; gelukt → inhoud gewist + adres gemaskeerd; mislukt → volgende poging of definitief mislukt
+    async processQueue(limit = 20) {
+      if (!db) return { sent: 0, failed: 0, expired: 0 }; const out = { sent: 0, failed: 0, expired: 0, retried: 0 };
+      out.expired = (await db.q(`UPDATE mail_outbox SET status = 'expired', body = NULL, to_addr = left(to_addr, 1) || '***' || substring(to_addr from position('@' in to_addr)), next_at = NULL WHERE status IN ('retry','failed') AND expires_at < $1`, [new Date(now())])).rowCount;
+      // claimen: next_at vooruitzetten zodat een tweede werker dezelfde rij niet tegelijk oppakt
+      const rows = await db.all(`UPDATE mail_outbox SET next_at = $2 WHERE id IN (SELECT id FROM mail_outbox WHERE status = 'retry' AND next_at <= $1 ORDER BY next_at LIMIT $3 FOR UPDATE SKIP LOCKED) RETURNING id, kind, to_addr, attempts, body`, [new Date(now()), new Date(now() + 600000), limit]);
+      for (const r of rows) {
+        try { await deliver(r.kind, r.body); out.sent++;
+          await db.q(`UPDATE mail_outbox SET status = 'sent', body = NULL, sent_at = now(), attempts = attempts + 1, next_at = NULL, to_addr = $2, last_error = NULL WHERE id = $1`, [r.id, maskAddr(r.to_addr)]); }
+        catch (e) { const d = diagnose(e); lastError = { ...d, at: new Date(now()).toISOString() }; const n = r.attempts + 1;
+          if (n >= MAX_ATTEMPTS) { out.failed++; await db.q(`UPDATE mail_outbox SET status = 'failed', attempts = $2, next_at = NULL, last_error = $3 WHERE id = $1`, [r.id, n, d.code]); }
+          else { out.retried++; await db.q(`UPDATE mail_outbox SET attempts = $2, next_at = $3, last_error = $4 WHERE id = $1`, [r.id, n, new Date(now() + BACKOFF_S[n - 1] * 1000), d.code]); } }
+      }
+      return out;
+    },
+    async retryNow(id) { if (!db) return false; return (await db.q(`UPDATE mail_outbox SET status = 'retry', next_at = $2 WHERE id = $1 AND status IN ('retry','failed') AND body IS NOT NULL AND expires_at > $2`, [id, new Date(now())])).rowCount === 1; },
+    async status() {
+      const counts = {}; let recent = [];
+      if (db) { for (const r of await db.all(`SELECT status, count(*)::int AS n FROM mail_outbox WHERE created_at > now() - interval '7 days' GROUP BY status`)) counts[r.status] = r.n;
+        recent = (await db.all(`SELECT id, kind, to_addr, status, attempts, next_at, expires_at, last_error, created_at, sent_at FROM mail_outbox ORDER BY id DESC LIMIT 50`)).map(r => ({ ...r, to_addr: maskAddr(r.to_addr) })); }
+      return { transport: tx ? 'smtp' : 'file', host: tx ? m.host : null, port: tx ? m.port : null, secure: tx ? !!m.secure : null, from: m.from, counts, recent, lastError,
+        hints: lastError ? [diagnose({ code: { auth: 'EAUTH', dns: 'EDNS', timeout: 'ETIMEDOUT', connection: 'ECONNECTION', tls: 'ETLS', rejected: 'EENVELOPE' }[lastError.code] || '', responseCode: lastError.smtp }).hint] : [] };
+    },
+    async verify() { if (!tx) return { ok: true, transport: 'file' }; try { await tx.verify(); return { ok: true, transport: 'smtp' }; } catch (e) { const d = diagnose(e); return { ok: false, transport: 'smtp', error: e.message.replace(/(pass(word)?|auth)\S*/gi, '***').slice(0, 200), diagnosis: d }; } },
+  };
+  return mailer;
 }

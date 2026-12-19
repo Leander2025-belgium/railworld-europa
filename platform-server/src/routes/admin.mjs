@@ -6,6 +6,7 @@ import { HttpError, bad, forbidden, notFound } from '../http.mjs';
 import { newLicenseCode, codeHash } from './licenses.mjs';
 import { ROLE_RANK } from '../app.mjs';
 import { deleteAccount } from './accounts.mjs';
+import { maskAddr } from '../mail.mjs';
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const uuid = (v) => { if (!UUID.test(String(v))) throw bad('invalid_id'); return v; };
@@ -201,6 +202,12 @@ export function registerAdminRoutes(app) {
     let mail = null; try { mail = await Promise.race([mailer.verify(), new Promise(ok => setTimeout(() => ok({ ok: false, error: 'timeout' }), 4000))]); } catch { }
     return { status: st, backups: backups.slice(0, 30), health: [{ service: 'api', ok: true }, { service: 'database', ok: true, pingMs: await db.ping() }, ...checks], mail, system: systemStats(cfg), config: configCheck(cfg), logs: logFiles(cfg) };
   }, A);
+  // 9.7 Mail 2.0: diagnose, wachtrij, testbericht (alleen naar het eigen adres van de ingelogde beheerder), opnieuw proberen
+  r.get('/api/admin/mail', async () => { let verify = null; try { verify = await Promise.race([mailer.verify(), new Promise(ok => setTimeout(() => ok({ ok: false, error: 'timeout' }), 6000))]); } catch { } return { verify, ...(await mailer.status()) }; }, A);
+  r.post('/api/admin/mail/test', async (ctx) => { const u = await db.one('SELECT email, username, locale FROM users WHERE id = $1', [ctx.user.user_id]); if (!u?.email) throw bad('no_email');
+    const res = await mailer.send('test', u.email, u.locale || 'nl', { name: u.username, at: new Date().toISOString() }); await app.audit(ctx, 'admin.mail.test', 'user', ctx.user.user_id, { ok: res.ok !== false, error: res.error || null });
+    return { ok: res.ok !== false, queued: !!res.queued, error: res.error || null, to: maskAddr(u.email) }; }, A);
+  r.post('/api/admin/mail/:id/retry', async (ctx) => { const id = Number(ctx.params.id); if (!Number.isSafeInteger(id) || id <= 0) throw bad('invalid_id'); const ok = await mailer.retryNow(id); if (!ok) throw notFound(); await app.audit(ctx, 'admin.mail.retry', 'mail', String(id), {}); const r = await mailer.processQueue(5); return { ok: true, ...r }; }, A);
   r.get('/api/admin/logs/:name', async (ctx) => {
     const n = ctx.params.name; if (!/^[a-z0-9_.-]{1,60}\.log$/.test(n)) throw bad('invalid_name'); const f = path.join(path.resolve(cfg.paths.logs), n); let st; try { st = fs.statSync(f); } catch { throw notFound(); }
     const lines = intIn(ctx.url.searchParams.get('lines'), 1, 2000, 200); const want = Math.min(st.size, 512 * 1024); const fd = fs.openSync(f, 'r'); const buf = Buffer.alloc(want); fs.readSync(fd, buf, 0, want, st.size - want); fs.closeSync(fd);

@@ -76,3 +76,44 @@ test('determinisme: zelfde startsituatie → zelfde reizigers (eigen RNG, verkee
   const a = sim('oostende-brussel', 0.5).tr.ledger.summary(), b = sim('oostende-brussel', 0.5).tr.ledger.summary();
   assert.deepEqual(a, b);
 });
+
+import { beamProfile } from '../src/rendering/headlightBeam.js';
+test('koplampbundel: grondverlichting vóór de neus niet langer ~100× sterker dan op de reikwijdte', () => {
+  for (const [halfAngle, reach] of [[0.36, 70], [0.26, 160]]) {
+    for (const h of [1.6, 0.85]) { // spoorbedding en perronvloer (perron ≈ 0,76 m hoger)
+    const decay = 1.6, alpha = Math.atan(1.6 / reach), tanH = Math.tan(halfAngle);
+    // grondverlichting E ∝ I(θ)·sinθ / r^decay voor punten op de grond in de as van de bundel
+    const E = (d) => { const th = Math.atan(h / d), v = Math.tan(alpha - th) / tanH; if (Math.abs(v) > 1) return null; const r = Math.hypot(d, h); return beamProfile(0, v, { halfAngle, reach, decay }) * Math.sin(th) / r ** decay; };
+    const dAim = h / Math.tan(alpha), Eref = E(dAim); let worst = 0; for (let d = 2; d < dAim; d += 0.5) { const e = E(d); if (e != null) worst = Math.max(worst, e / Eref); }
+    assert.ok(worst < 10, `h=${h}: nabij oppervlak max ${worst.toFixed(1)}× het richtpunt`);
+    // zonder profiel (egale spot) is dat veel meer: bewijs dat de test het probleem meet
+    const flat = (d) => { const th = Math.atan(h / d); const r = Math.hypot(d, h); return Math.sin(th) / r ** decay; }; let fw = 0; for (let d = 3; d < reach; d++) { const v = Math.tan(alpha - Math.atan(h / d)) / tanH; if (Math.abs(v) <= 1) fw = Math.max(fw, flat(d) / flat(reach)); }
+    if (h === 1.6) assert.ok(fw > 40, 'egale spot: ' + fw.toFixed(0)); }
+  }
+  assert.ok(beamProfile(0, 0.5) > 0.3, 'licht boven de horizon voor seinen en bovenleiding');
+  assert.ok(beamProfile(0.95, 0) < beamProfile(0, 0), 'zachte zijrand');
+});
+
+// ---- 9.7 Cloud Save: recente ritten en favorieten synchroniseren (achterwaarts compatibel met v1-standen)
+import { CloudSave } from '../src/save/cloud.js';
+const memStore = () => { const m = new Map(); return { getItem: (k) => m.has(k) ? m.get(k) : null, setItem: (k, v) => m.set(k, String(v)), removeItem: (k) => m.delete(k), m }; };
+function saveServer(initial = null) {
+  const srv = { save: initial };
+  srv.api = async (method, path, body) => {
+    if (method === 'GET' && path === '/saves') return { saves: srv.save ? [{ slot: 'profile', version: srv.save.version, summary: {}, updated_at: 'x' }] : [], slots: 1 };
+    if (method === 'GET' && path === '/saves/profile') return { version: srv.save.version, data: JSON.parse(srv.save.json) };
+    if (method === 'PUT' && path === '/saves/profile') { srv.save = { version: (srv.save?.version || 0) + 1, json: JSON.stringify(body.data) }; return { version: srv.save.version }; }
+    throw new Error(method + ' ' + path);
+  };
+  return srv;
+}
+test('cloud save: recente ritten + favorieten gaan naar een tweede apparaat; een oude (v1) cloudstand wist ze niet', async () => {
+  const srv = saveServer(); const a = memStore(); a.setItem('tsd2.career', '{"rank":2}'); a.setItem('rw.recent.v1', '[{"route":"oostende-brussel"}]'); a.setItem('rw.fav.v1', '["brussel-koeln"]');
+  await new CloudSave({ api: srv.api, storage: a }).push();
+  const b = memStore(); const r = await new CloudSave({ api: srv.api, storage: b }).pull(); assert.equal(r.downloaded, true);
+  assert.equal(b.getItem('rw.recent.v1'), '[{"route":"oostende-brussel"}]'); assert.equal(b.getItem('rw.fav.v1'), '["brussel-koeln"]');
+  // v1-stand van vóór 9.7 (zonder deze sleutels): lokale favorieten blijven staan; andere sleutels zoals vroeger vervangen
+  const old = saveServer({ version: 4, json: JSON.stringify({ v: 1, keys: { 'tsd2.career': '{"rank":5}' } }) }); const c = memStore(); c.setItem('rw.fav.v1', '["x"]');
+  const r2 = await new CloudSave({ api: old.api, storage: c }).pull(); assert.equal(r2.downloaded, true, 'alleen recent/favorieten lokaal = geen conflict');
+  assert.equal(c.getItem('rw.fav.v1'), '["x"]'); assert.equal(c.getItem('tsd2.career'), '{"rank":5}');
+});

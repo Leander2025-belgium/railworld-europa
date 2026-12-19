@@ -235,6 +235,17 @@ const TABS = {
     const logs = h('pre', { style: 'max-height:420px;overflow:auto;font-size:.75rem;background:var(--bg);padding:8px' });
     m.append(card('Logboeken', h('div', { class: 'cta' }, ...d.logs.map(l => h('button', { class: 'btn small', onclick: async () => { const r = await api('GET', `/admin/logs/${l.name}?lines=300`); logs.textContent = r.lines.join('\n'); } }, `${l.name} (${l.sizeKB} kB)`))), logs));
   }],
+  // 9.7 Mail 2.0: diagnose, wachtrij met herpogingen, testbericht (alleen naar je eigen adres; nooit naar spelers)
+  mail: ['E-mail', async (m) => {
+    const d = await api('GET', '/admin/mail'); const v = d.verify || {};
+    m.append(card('Verbinding', h('p', {}, `transport: ${d.transport}${d.host ? ` · ${d.host}:${d.port} · ${d.secure ? 'TLS' : 'STARTTLS/geen'}` : ''} · afzender: ${d.from}`),
+      v.ok ? msg('Verbinding met de mailserver OK.', 'ok') : msg(`Verbinding mislukt: ${v.diagnosis?.hint || v.error || 'onbekend'}`, 'bad'),
+      d.lastError ? msg(`Laatste verzendfout (${dt(d.lastError.at)}): ${d.hints?.[0] || d.lastError.code}`, 'warn') : null,
+      h('div', { class: 'cta' }, act('Testbericht naar mijn adres', async () => { const r = await api('POST', '/admin/mail/test', {}); alert(r.ok ? `Verzonden naar ${r.to}` : `Mislukt (${r.error}); staat in de wachtrij.`); }))));
+    m.append(card('Laatste 7 dagen', h('p', {}, ['sent', 'retry', 'failed', 'expired'].map(k => `${({ sent: 'verzonden', retry: 'in wachtrij', failed: 'mislukt', expired: 'vervallen' })[k]}: ${d.counts[k] || 0}`).join(' · ')),
+      table(d.recent, [['tijd', x => dt(x.created_at)], ['soort', x => x.kind], ['aan', x => x.to_addr], ['status', x => h('span', { class: 'pill ' + (x.status === 'sent' ? 'ok' : x.status === 'retry' ? 'warn' : 'bad') }, x.status)], ['pogingen', x => x.attempts], ['fout', x => x.last_error || ''], ['volgende', x => dt(x.next_at)],
+        ['', x => (x.status === 'retry' || x.status === 'failed') ? act('Nu opnieuw', () => api('POST', `/admin/mail/${x.id}/retry`, {})) : '']])));
+  }],
   audit: ['Audit', async (m) => { const d = await api('GET', '/admin/audit'); m.append(card('Auditlog (alle beheeracties)', table(d.audit, [['tijd', x => dt(x.at)], ['wie', x => x.username || 'systeem'], ['actie', x => x.action], ['doel', x => `${x.target_type || ''} ${x.target_id || ''}`], ['gegevens', x => JSON.stringify(x.data).slice(0, 120)]]))); }],
 };
 function licActions(l) { if (l.revoked_at) return act('Herstellen', () => api('POST', `/admin/licenses/${l.id}/restore`, {}));

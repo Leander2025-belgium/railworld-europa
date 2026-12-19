@@ -27,6 +27,7 @@ import { StationView } from '../stations/stations.js';
 import { AssetManager } from '../assets/AssetManager.js';
 import { Crowd } from '../passengers/people.js';
 import { StationCrowds } from '../passengers/crowd.js';
+import { makeBeamTexture } from '../rendering/headlightBeam.js';
 import { Player } from '../passengers/player.js';
 import { damp, renderS, camVal } from '../core/motion.js';
 import { Weather, Precip, sunDirection, SEASON_DAY, liveWeather } from '../weather/weather.js';
@@ -390,8 +391,8 @@ export class Game {
     // 9.6.2: koplamp aan de kop in rijrichting (vroeger: bij dir < 0 het laatste rijtuig, dus naar achteren), dim-/grootlicht, lichtbundel in mist
     const beam = ft === this.playerTrain && this.mode === 'driver' && this.D ? this.D.lights : 1; const fogAmt = Math.min(1, (this.weather?.s?.fog || 0) + (this.weather?.s?.rain || 0) * 0.3);
     if (v && beam > 0 && (night > 0.2 || (this.tunnelF || 0) > 0.3)) { const L = v.leadInfo(), c = L.lead.g; const fwd = new THREE.Vector3(L.sign, 0, 0).applyQuaternion(c.quaternion); /* 8.1: aan de neus, niet midden in het rijtuig */
-      this.headSpot.position.copy(c.position).addScaledVector(fwd, (L.lead.L || 20) / 2 + 0.6).add(new THREE.Vector3(0, 1.6, 0)); const reach = beam >= 2 ? 160 : 70; this.headSpot.distance = beam >= 2 ? 600 : 300; this.headSpot.angle = beam >= 2 ? 0.26 : 0.36;
-      this.headSpot.target.position.copy(this.headSpot.position).addScaledVector(fwd, reach).add(new THREE.Vector3(0, -1.6, 0)); this.headSpot.intensity = (beam >= 2 ? 70000 : 40000) * Math.max(night, (this.tunnelF || 0) * 0.5) * (1 - 0.97 * (this.tunnelF || 0));
+      this.headSpot.position.copy(c.position).addScaledVector(fwd, (L.lead.L || 20) / 2 + 0.6).add(new THREE.Vector3(0, 1.6, 0)); const reach = beam >= 2 ? 160 : 70; this.headSpot.distance = beam >= 2 ? 600 : 300; this.headSpot.angle = beam >= 2 ? 0.26 : 0.36; /* 9.7: lichtverdeling als bij een echte koplamp (weinig licht steil naar de grond vlak voor de neus) */ const bk = beam >= 2 ? 'high' : 'dim'; this.beamMaps = this.beamMaps || {}; if (!(bk in this.beamMaps)) this.beamMaps[bk] = makeBeamTexture(THREE, { halfAngle: this.headSpot.angle, reach, decay: this.headSpot.decay }); if (this.beamMaps[bk] && this.headSpot.map !== this.beamMaps[bk]) this.headSpot.map = this.beamMaps[bk];
+      this.headSpot.target.position.copy(this.headSpot.position).addScaledVector(fwd, reach).add(new THREE.Vector3(0, -1.6, 0)); this.headSpot.intensity = (beam >= 2 ? 21000 : 12000) /* 9.7: was 70000/40000 – overbelichting */ * (this.headIntScale ?? 1) * Math.max(night, (this.tunnelF || 0) * 0.5) * (1 - 0.97 * (this.tunnelF || 0));
       const cone = this.beamCone || (this.beamCone = (() => { const g = new THREE.ConeGeometry(5, 34, 20, 1, true); g.translate(0, -17, 0); g.rotateZ(Math.PI / 2); const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color: 0xfff3dc, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.FrontSide, fog: false })); m.frustumCulled = false; m.renderOrder = 5; this.scene.add(m); return m; })());
       const op = 0.016 * fogAmt * Math.max(night, (this.tunnelF || 0) * 0.6) * (beam >= 2 ? 1.4 : 1); cone.visible = op > 0.004 && this.camMode !== 'photo'; if (cone.visible) { cone.material.opacity = op; cone.position.copy(this.headSpot.position).add(new THREE.Vector3(0, -0.4, 0)); cone.quaternion.setFromUnitVectors(new THREE.Vector3(1, 0, 0), fwd); /* bundel in mist/regen (eenvoudige lichtkegel, geen volumetrische berekening) */ }
     } else { this.headSpot.intensity = 0; if (this.beamCone) this.beamCone.visible = false; }
