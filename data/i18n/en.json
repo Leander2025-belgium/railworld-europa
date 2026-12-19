@@ -805,5 +805,10 @@
  "depBlock.doors": "Doors open – traction is interlocked until all doors are closed (T)",
  "depBlock.reverser": "Reverser in 0 – select forward (V)",
  "depBlock.brake": "Brake still applied ({p} %) – release the brake",
- "depBlock.grade": "Not enough tractive effort for this gradient – more traction or sand (0)"
+ "depBlock.grade": "Not enough tractive effort for this gradient – more traction or sand (0)",
+ "ev.shortTurn": "Short-turned service: train terminates early",
+ "setup.day": "Day",
+ "day.weekday": "Weekday",
+ "day.saturday": "Saturday",
+ "day.sunday": "Sunday / holiday"
 }

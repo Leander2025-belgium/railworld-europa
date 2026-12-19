@@ -760,5 +760,10 @@
  "depBlock.doors": "Portes ouvertes – traction verrouillée jusqu'à fermeture (T)",
  "depBlock.reverser": "Inverseur sur 0 – choisissez avant (V)",
  "depBlock.brake": "Frein encore serré ({p} %) – desserrez",
- "depBlock.grade": "Effort insuffisant pour cette rampe – plus de traction ou sable (0)"
+ "depBlock.grade": "Effort insuffisant pour cette rampe – plus de traction ou sable (0)",
+ "ev.shortTurn": "Train limité : terminus anticipé",
+ "setup.day": "Jour",
+ "day.weekday": "Jour ouvrable",
+ "day.saturday": "Samedi",
+ "day.sunday": "Dimanche / férié"
 }

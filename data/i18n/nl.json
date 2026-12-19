@@ -805,5 +805,10 @@
  "depBlock.doors": "Deuren open – tractie is vergrendeld tot alle deuren dicht zijn (T)",
  "depBlock.reverser": "Rijrichtingschakelaar op 0 – kies vooruit (V)",
  "depBlock.brake": "De rem is nog aangezet ({p} %) – los de rem",
- "depBlock.grade": "Te weinig trekkracht voor deze helling – geef meer tractie of zand (0)"
+ "depBlock.grade": "Te weinig trekkracht voor deze helling – geef meer tractie of zand (0)",
+ "ev.shortTurn": "Ingekorte rit: trein eindigt vroeger",
+ "setup.day": "Dag",
+ "day.weekday": "Werkdag",
+ "day.saturday": "Zaterdag",
+ "day.sunday": "Zon- en feestdag"
 }

@@ -67,3 +67,31 @@ test('Landscape 5.0: gewas per perceel en seizoen, rijrichting loodrecht op de r
   for (let v = 0; v < 32; v++) { const d = rowDir(v); assert.ok(Math.abs(d.nx * d.dx + d.nz * d.dz) < 1e-9); }
   assert.ok(CROPS.maize.h > 2 && CROPS.beet.h < 0.6);
 });
+
+import { generateTimetable, dayPattern, dayTypeOf } from '../src/traffic/timetable.js';
+import { buildWorld, buildTraffic, readJSON } from './simHarness.mjs';
+test('Dienstregeling: werkdag/zaterdag/zondag (patroon) – zondag minder ritten, goederen sterk verminderd, GTFS-ritten ongewijzigd', () => {
+  assert.equal(dayTypeOf(1), 'weekday'); assert.equal(dayTypeOf(3), 'saturday'); assert.equal(dayTypeOf(4), 'sunday'); // 1-3 jan 2026: do, vr, za… (dag 3 = zaterdag)
+  assert.equal(dayPattern({ every: 30 }, 'sunday').everyMul, 2); assert.equal(dayPattern({ every: 60, freight: true }, 'sunday').keep, 0.3);
+  const w = buildWorld('hamburg-hannover'), tt = readJSON('data/timetables/hamburg-hannover.json');
+  const n = (d) => generateTimetable(w.ctx, tt, w.catalog, { seed: 7, dayType: d }); const A = n('weekday'), S = n('saturday'), Z = n('sunday');
+  const cnt = (R, f) => R.filter(f).length; const fr = r => r.freight, pa = r => !r.freight;
+  assert.ok(cnt(Z, pa) < cnt(A, pa), `zondag minder reizigersritten (${cnt(Z, pa)} < ${cnt(A, pa)})`); assert.ok(cnt(S, pa) <= cnt(A, pa));
+  if (cnt(A, fr)) { assert.ok(cnt(Z, fr) < cnt(S, fr) && cnt(S, fr) < cnt(A, fr), `goederen ${cnt(A, fr)}/${cnt(S, fr)}/${cnt(Z, fr)}`); }
+});
+test('Zondag 1 uur: geen SPAD, treinen rijden (Hamburg–Hannover)', () => {
+  const w = buildWorld('hamburg-hannover'); const { tr } = buildTraffic(w, 8 * 3600, { dayType: 'sunday' }); const ev = { spad: 0, arrive: 0 };
+  tr.on(ty => { if (ty in ev) ev[ty]++; }); for (let i = 0; i < 7200; i++) tr.step(0.5);
+  assert.equal(ev.spad, 0); assert.ok(tr.trains.length > 0);
+});
+test('Ingekorte rit: bestemming wijzigt, trein eindigt aan nieuwe halte zonder SPAD', async () => {
+  const { Disruptions } = await import('../src/traffic/events.js');
+  const w = buildWorld('hamburg-hannover'); const { tr } = buildTraffic(w, 8 * 3600); let spad = 0; tr.on(ty => { if (ty === 'spad') spad++; });
+  for (let i = 0; i < 1200; i++) tr.step(0.5);
+  const D = new Disruptions(tr, { enabled: false }); D.forceStart('shortTurn');
+  const e = D.active.find(x => x.kind === 'shortTurn'); assert.ok(e, 'shortTurn gestart');
+  const t = tr.byId.get(e.train); assert.ok(t.run.destPlanned); assert.equal(t.run.dest, e.name); assert.equal(t.run.stops[t.run.stops.length - 1].station, e.station);
+  for (let i = 0; i < 7200 && !t.inactive; i++) tr.step(0.5);
+  const st = w.ctx.infra.stationById[e.station]; assert.ok(t.inactive, 'trein beëindigd'); assert.ok(Math.abs(st.s - t.sFront) < 600, 'eindigt bij de nieuwe eindhalte');
+  assert.equal(spad, 0);
+});

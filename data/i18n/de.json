@@ -760,5 +760,10 @@
  "depBlock.doors": "Türen offen – Traktion gesperrt, bis alle Türen zu sind (T)",
  "depBlock.reverser": "Fahrtrichtungsschalter auf 0 – Vorwärts wählen (V)",
  "depBlock.brake": "Bremse noch angelegt ({p} %) – Bremse lösen",
- "depBlock.grade": "Zu wenig Zugkraft für diese Steigung – mehr Zugkraft oder Sand (0)"
+ "depBlock.grade": "Zu wenig Zugkraft für diese Steigung – mehr Zugkraft oder Sand (0)",
+ "ev.shortTurn": "Zug endet vorzeitig",
+ "setup.day": "Tag",
+ "day.weekday": "Werktag",
+ "day.saturday": "Samstag",
+ "day.sunday": "Sonn- und Feiertag"
 }

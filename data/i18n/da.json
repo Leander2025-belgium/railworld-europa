@@ -754,5 +754,10 @@
  "depBlock.doors": "Døre åbne – trækkraft spærret til alle døre er lukket (T)",
  "depBlock.reverser": "Retningsvælger på 0 – vælg fremad (V)",
  "depBlock.brake": "Bremsen er stadig på ({p} %) – løsn bremsen",
- "depBlock.grade": "For lidt trækkraft til stigningen – mere trækkraft eller sand (0)"
+ "depBlock.grade": "For lidt trækkraft til stigningen – mere trækkraft eller sand (0)",
+ "ev.shortTurn": "Afkortet tur: toget ender tidligere",
+ "setup.day": "Dag",
+ "day.weekday": "Hverdag",
+ "day.saturday": "Lørdag",
+ "day.sunday": "Søn- og helligdag"
 }

@@ -16,6 +16,6 @@ export function buildWorld(id = 'hamburg-hannover') {
   return { id, route, infra, ilk, ctx, catalog };
 }
 export function buildTraffic(w, startTime, opts = {}) {
-  const runs = generateTimetable(w.ctx, readJSON(`data/timetables/${w.id || 'hamburg-hannover'}.json`), w.catalog, { seed: 7 });
+  const runs = generateTimetable(w.ctx, readJSON(`data/timetables/${w.id || 'hamburg-hannover'}.json`), w.catalog, { seed: 7, dayType: opts.dayType });
   const tr = new TrafficSim(w.ctx, runs, w.catalog, opts); tr.warmStart(startTime); return { runs, tr };
 }

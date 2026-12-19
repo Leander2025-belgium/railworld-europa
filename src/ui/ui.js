@@ -78,6 +78,7 @@ export class UI {
       <label>${t('setup.dir')}<select id="sDir">${opts([['1', (term[0]?.name || '') + ' → ' + (term.at(-1)?.name || '')], ['-1', (term.at(-1)?.name || '') + ' → ' + (term[0]?.name || '')]], '1')}</select></label>
       <label>${t('setup.time')}<input id="sTime" type="time" value="${cfg.time}"></label>
       <label>${t('setup.season')}<select id="sSeason">${opts(['spring', 'summer', 'autumn', 'winter'].map(x => [x, t('season.' + x)]), cfg.season)}</select></label>
+      <label>${t('setup.day')}<select id="sDay">${opts(['weekday', 'saturday', 'sunday'].map(x => [x, t('day.' + x)]), cfg.dayType || 'weekday')}</select></label>
       <label>${t('setup.weather')}<select id="sWeather">${opts(['live', 'clear', 'cloudy', 'lightRain', 'heavyRain', 'thunder', 'fog', 'snow', 'freezingRain', 'storm', 'drizzle', 'hail', 'frost'].map(x => [x, t('weather.' + x)]), cfg.weather)}</select></label>
       <label class="chk"><input id="sDyn" type="checkbox" checked> ${t('setup.dynamic')}</label>
       <label>${t('setup.difficulty')}<select id="sDiff">${opts(['beginner', 'advanced', 'realistic', 'expert'].map(x => [x, t('diff.' + x)]), cfg.difficulty)}</select></label>
@@ -95,7 +96,7 @@ export class UI {
       const lo = $('#sWeather').querySelector('option[value="live"]'); if (lo) { lo.disabled = m === 'offline'; if (m === 'offline' && $('#sWeather').value === 'live') $('#sWeather').value = 'clear'; } };
     $('#sWorld').querySelectorAll('button').forEach(b => b.onclick = () => setWorld(b.dataset.v)); setWorld(cfg.world || settings.worldMode || 'sim');
     $('#sMode').querySelectorAll('button').forEach(b => b.onclick = () => { cfg.mode = b.dataset.v; $('#sMode').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); $('#trainPick').style.display = cfg.mode === 'passenger' || cfg.mode === 'dispatcher' ? 'none' : ''; });
-    $('#btnGo').onclick = () => { Object.assign(cfg, { from: $('#sFrom').value, to: $('#sTo').value || null, dir: +$('#sDir').value, time: parseTime($('#sTime').value + ':00'), season: $('#sSeason').value, weather: $('#sWeather').value, dynamicWeather: $('#sDyn').checked, difficulty: $('#sDiff').value, traffic: $('#sTraffic').checked, events: $('#sEvents').checked, world: cfg.world || 'sim' }); settings.worldMode = cfg.world || 'sim'; saveSettings();
+    $('#btnGo').onclick = () => { Object.assign(cfg, { from: $('#sFrom').value, to: $('#sTo').value || null, dir: +$('#sDir').value, time: parseTime($('#sTime').value + ':00'), season: $('#sSeason').value, dayType: $('#sDay')?.value || 'weekday', weather: $('#sWeather').value, dynamicWeather: $('#sDyn').checked, difficulty: $('#sDiff').value, traffic: $('#sTraffic').checked, events: $('#sEvents').checked, world: cfg.world || 'sim' }); settings.worldMode = cfg.world || 'sim'; saveSettings();
       const sfrom = D.route.stations.find(s => s.id === cfg.from), sto = cfg.to && D.route.stations.find(s => s.id === cfg.to); if (sto) { const order = D.route.stations.map(s => s.id); cfg.dir = D.route.waypoints.findIndex(w => w.station === sto.id) > D.route.waypoints.findIndex(w => w.station === sfrom.id) ? 1 : -1; }
       if (cfg.mode === 'passenger') cfg.dest = cfg.to; this.app.start(cfg); };
   }
