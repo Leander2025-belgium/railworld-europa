@@ -1,4 +1,22 @@
-# PERFORMANCE — RailWorld Europe 9.6 (oudere secties onderaan)
+# PERFORMANCE — RailWorld Europe 9.6.2 (oudere secties onderaan)
+
+## 9.6.2
+**Geen fps-claims.** In 9.6.2 is niets op echte hardware gemeten. Alle metingen hieronder zijn uit Chromium met SwiftShader (software-rendering) of uit de Node-simulatie.
+
+**Wat 9.6.2 aan last toevoegt, en hoe die begrensd is**
+- **Treindisplays** (kop, zijkant, binnen): canvas hertekend op afstand: < 120 m 4×/s, < 400 m 2×/s, verder 1× per 2,5 s.
+- **Stationsborden:** 1× per seconde hertekend (knipperende "vertrekt"-regel); de vertrekgegevens zelf worden maar 1× per 4 s opgevraagd.
+- **Geluid, culling:** alleen de 6 dichtstbijzijnde AI-treinen binnen 900 m hebben een geluidsbron. Verdere bronnen worden vrijgegeven. Vroeger waren het de eerste 6 in lijstvolgorde en bleven bronnen op hun laatste volume hangen.
+- **Geluid, omgeving:** kust- en vogelfactor 1× per 2 s herberekend, niet per beeld. Meeuwen, vogels en voetstappen zijn korte synthetische stemmen zonder geheugenbuffers.
+- **AI-remcurve** (`aheadDown`): kijkt vooruit in stappen van 100 m tot max. 3 km. Het resultaat wordt hergebruikt tot de trein > 60 m verder is.
+- **Meervoudige tractie** (`freightTraction`): 1× per rit berekend en bewaard op de rit.
+- **Deuren:** de deurknoppen en donkere deuropeningen zijn gedeelde materialen per trein, geen extra texturen.
+- **Bloom-grens** 's nachts: één vermenigvuldiging per pixel in de bestaande high-pass. Er komt geen pass bij.
+- **LOD:** treinen gebruiken de bestaande LOD's (9.6); de nieuwe displays en lampen zitten op LOD0/1 en vallen weg op afstand.
+
+**Gemeten**
+- Verkeerssimulatie, 175 routes × 1 speeluur (Node): geen fouten. Doorlooptijd is vergelijkbaar met 9.6.1; die is niet nauwkeurig gemeten, dus er is geen claim.
+- Textuur- en geheugentest: zie `TESTS.md` 9.6.2.
 
 ## 9.6
 **Geen fps-claims.** In 9.6 is niets op echte hardware gemeten.

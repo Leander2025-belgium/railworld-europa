@@ -11,7 +11,7 @@ import * as TSL from 'three/tsl';
 import { Renderer } from './renderer.js';
 import { gfx, settings } from '../core/settings.js';
 import { EyeAdapt } from './eyeAdapt.js';
-import { GODRAY_STEPS, GR, godrayParams } from './godrays.js';
+import { GODRAY_STEPS, GR, godrayParams, bloomCap } from './godrays.js';
 import { skyMaterial, MatConverter, precipMaterial } from './nodeMats.js';
 import { createPhysGPU, heightFogNode } from './physSkyGPU.js';
 import { FOGH } from './atmosphere.js';
@@ -39,6 +39,7 @@ export class RendererGPU extends Renderer {
     const ea = this.eye || (this.eye = new EyeAdapt());
     if (this.godU) { const P = this._gp = godrayParams(this, this._gp), u = this.godU; u.uv.value.copy(P.uv); u.vis.value = P.vis * (settings.godrays === false ? 0 : 1); u.aspect.value = P.aspect; u.col.value.copy(P.col); }
     if (on) r.toneMappingExposure = base * ea.k; // automatische oogaanpassing (meting op de HDR-scènepass, asynchroon)
+    if (this.bloomCapU) this.bloomCapU.value = bloomCap(this.nightF);
     if (this.pipe) this.pipe.render(); else r.render(this.scene, this.camera);
     if (on) ea.meterGPU(r, sp.renderTarget, r.toneMappingExposure, THREE.DataUtils); r.toneMappingExposure = base;
   }
@@ -114,7 +115,8 @@ export class RendererGPU extends Renderer {
       })();
       col = vec4(col.rgb.add(rays), col.a);
     }
-    if (g.bloom && this.addons?.bloom) { const b = this.addons.bloom(col, 0.22, 0.45, 0.93); this.post.bloom = b; col = col.add(b); }
+    if (g.bloom && this.addons?.bloom) { const cap = this.bloomCapU = uniform(1e4), lum = dot(col.rgb, vec3(0.2126, 0.7152, 0.0722)); /* 9.6.2: HDR-grens van de bloom-invoer */
+      const bin = vec4(col.rgb.mul(TSL.min(float(1), cap.div(TSL.max(lum, float(1e-4))))), col.a); const b = this.addons.bloom(bin, 0.22, 0.45, 0.93); this.post.bloom = b; col = col.add(b); }
     if (g.grade) { // zelfde kleurcorrectie als de WebGL-GRADE-pass (verzadiging, contrast, vignet) – vóór tonemapping toegepast
       const sat = uniform(1.05), con = uniform(1.04), vig = uniform(0.25); this.gradeU = { sat, con, vig };
       const l = dot(col.rgb, vec3(0.2126, 0.7152, 0.0722)); let c = mix(vec3(l), col.rgb, sat); c = c.sub(0.18).mul(con).add(0.18);

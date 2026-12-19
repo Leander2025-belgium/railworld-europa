@@ -64,6 +64,10 @@ Bestaande systemen zijn verbeterd, niet gedupliceerd. De treinbeveiliging is ner
   - de AI-remcurve gebruikte alleen de helling op de huidige plek;
   - een zware goederentrein die bergop naderde en vlak vóór het rode sein de afdaling in reed, remde te laat;
   - de remcurve kijkt nu vooruit naar de steilste afdaling binnen de remweg (`aheadDown`).
+- **Wit scherm vóór een trein met koplampen 's nachts** (gevonden in vergelijkingspaar 20, Frankfurt Hbf 22 h):
+  - de koplampspot zet de grond vlak vóór de trein op extreme HDR-waarden; de bloom smeerde dat over het hele beeld;
+  - in 9.6.1 gebeurde hetzelfde aan de achterkant, omdat de spot daar bij rijrichting −1 op de verkeerde kop zat;
+  - nu begrenst de renderer 's nachts de luminantie die de bloom ingaat (`bloomCap`, WebGL2 en WebGPU); overdag verandert niets.
 
 ## 9.6.1 – INTELLIGENT DRIVING SYSTEM (branch `intelligent-driving-961`; geen publieke volledige ZIP)
 Alleen de game is gewijzigd; `platform-server/` en `deploy/` niet. Serverupdate: `docs/UPDATE-961.md`. Tests: `TESTS.md` (sectie 9.6.1). Beperkingen: `LIMITATIONS.md` (sectie 9.6.1). Beelden: `docs/tests-9.6.1/`.

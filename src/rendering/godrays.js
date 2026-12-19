@@ -5,6 +5,10 @@
 import * as THREE from 'three';
 
 export const GODRAY_STEPS = 40;
+// 9.6.2: bovengrens voor de luminantie die de bloom ingaat. 's Nachts kan de koplampspot de grond vlak voor de trein op extreme
+// HDR-waarden zetten; zonder grens smeerde de bloom dat over het hele beeld (volledig wit scherm voor een kijker vóór de trein).
+// Overdag geen grens (zon en hemel ongewijzigd).
+export function bloomCap(night = 0) { const k = Math.min(1, Math.max(0, (night - 0.15) / 0.35)); return k <= 0 ? 1e4 : 1e4 * Math.pow(1.5 / 1e4, k); }
 // gedeelde afstemming: alleen de zonnekern (straal GR.rad, HDR-luminantie GR.t0..GR.t1) is bron, zodat blokkerende voorwerpen echte
 // stralen geven in plaats van een egale gloed; GR.gain is de versterking, GR.decay het verval per stap
 export const GR = { t0: 0.04, t1: 0.12, rad: 0.25, gain: 2.4, decay: 0.965, off: 0.012 }; // t0/t1 relatief t.o.v. de zonhelderheid (renderer-onafhankelijk)

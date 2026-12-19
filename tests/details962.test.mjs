@@ -157,3 +157,12 @@ test('9.6.2 bugfix Bern–Lausanne: AI-remcurve kijkt vooruit naar afdalingen', 
   assert.equal(aheadDown(ctx, { sFront: 400, dir: 1 }, 2), 0, 'stilstand: niets');
   assert.equal(aheadDown({ route: { grade: () => 0.02 } }, { sFront: 400, dir: 1 }, 27), 0, 'alleen bergop: geen afdaling');
 });
+
+import { bloomCap } from '../src/rendering/godrays.js';
+test('9.6.2 bloom-grens: overdag geen grens, nachts begrensd (geen wit scherm vóór een trein met koplampen)', () => {
+  assert.equal(bloomCap(0), 1e4, 'dag: ongewijzigd');
+  assert.equal(bloomCap(0.15), 1e4);
+  assert.ok(Math.abs(bloomCap(1) - 1.5) < 1e-9, 'nacht: max. 1,5');
+  assert.ok(Math.abs(bloomCap(0.5) - 1.5) < 1e-9);
+  assert.ok(bloomCap(0.3) < 1e4 && bloomCap(0.3) > 1.5, 'schemering: geleidelijk');
+});
