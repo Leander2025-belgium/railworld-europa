@@ -1,5 +1,28 @@
 # Changelog
 
+## 9.7 – THE LIVING RAILWAY REVOLUTION (branch `living-railway-97`, in ontwikkeling; geen publieke volledige ZIP)
+Voortgang per onderdeel: `docs/PROGRESS-97.md`. Niet naar `main` gemerged zonder toestemming van de eigenaar.
+
+**Living Passengers 7.0** (`src/passengers/ledger.js`, `crowd.js`, `trainPax.js`)
+- Persistent reizigersregister: herkomst, bestemming, overstap, klasse, leeftijdscategorie, bagage, uiterlijk, zitplaats of staanplaats en ticket blijven de hele rit behouden.
+- Reizigers verdwijnen niet meer bij het instappen; uitstappen alleen aan de eigen bestemming of het overstapstation; overstappers nemen een aansluitende trein.
+- Bezetting bepaalt treinmassa, halteertijd (in-/uitstapstroom per deur) en comfort.
+- Stationsmenigte en wagens tonen de registerreizigers; in machinistmodus zijn de wagens niet langer leeg. Uitstappers staan op vóór hun halte.
+- Conducteurscontrole toont de echte herkomst en bestemming.
+
+**Koplamp** (`src/rendering/headlightBeam.js`)
+- Lichtverdeling als bij een echte koplamp (lichtsjabloon): weinig licht steil naar beneden, gelijkmatige verlichting tot de reikwijdte, licht boven de horizon voor seinen en bovenleiding.
+- Lagere lichtsterkte (12 000 / 21 000 i.p.v. 40 000 / 70 000). Lost de overbelichte vlek vóór de trein op aan de bron, niet alleen in de bloom.
+
+**Mail 2.0** (`platform-server/src/mail.mjs`, migratie `006_mail_outbox.sql`)
+- Wachtrij met herpogingen (1 min, 5 min, 30 min, 2 u, 6 u), geldigheid per soort, begrijpelijke diagnose van SMTP-fouten zonder geheimen.
+- Inhoud gewist en adres gemaskeerd na verzending of vervallen.
+- Registratie en wachtwoordherstel falen niet meer bij een tijdelijke SMTP-storing.
+- Control Center: tab E-mail met verbindingstest, wachtrij en testbericht (alleen naar het eigen adres van de beheerder).
+
+**Cloud Save**
+- Recente ritten en favoriete routes synchroniseren nu echt (snapshot v2); een oudere cloudstand wist ze niet.
+
 ## 9.6.2 – THE DETAILS UPDATE (branch `details-update-962`; geen publieke volledige ZIP)
 Alleen de game is gewijzigd; `platform-server/` en `deploy/` niet. Serverupdate: `docs/UPDATE-962.md`. Tests: `TESTS.md` (sectie 9.6.2). Beperkingen: `LIMITATIONS.md` (sectie 9.6.2). Beelden: `docs/tests-9.6.2/`.
 Bestaande systemen zijn verbeterd, niet gedupliceerd. De treinbeveiliging is nergens uitgeschakeld of versoepeld.

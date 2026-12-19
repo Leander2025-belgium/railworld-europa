@@ -40,7 +40,7 @@ zijn niet aangeraakt.
 - Conducteurscontrole: het ticket toont de echte herkomst en bestemming van de reiziger.
 
 **Metingen**
-- Unit tests: `tests/living97.test.mjs` (6 tests).
+- Unit tests: `tests/living97.test.mjs` (8 tests, incl. koplampbundel en cloud-save).
 - 175 routes, 1 uur AI-verkeer om 8u:
   - SPAD's 0 → 0;
   - aankomsten 10 341 → 10 318 (−0,2 %, door realistisch langere halteertijden bij drukte);
@@ -48,8 +48,50 @@ zijn niet aangeraakt.
 - Oostende–Brussel, 2 uur spits (headless): M7 IC 505 met 659 reizigers (598 zittend, 61 staand), comfort 0,80,
   halteertijd 45 s bij 178 uit- en 194 instappers.
 
+**Browserpraktijktest** `tests/e2e/living97.cjs` (M7 Oostende → Gent-Sint-Pieters, 8u, WebGL2, headless Chromium):
+geslaagd, resultaten in `docs/tests-9.7/living/living97.json`.
+- Vertrek: 544 reizigers in het register, 347 NPC's in de wagens, 0 in de verkeerde wagen of op de verkeerde zitplaats.
+- Perron: 9 agenten met een registerreiziger, 0 met een ongeldige bestemming.
+- Vóór Brugge: 96 uitstappers, alle 96 staan bij een deur.
+- Brugge: 96 uitstappers, 0 fout; 30 zichtbaar plus 5 zichtbare overstappers naar hun aansluiting.
+- Na Brugge: 672 reizigers, 283 behielden hun identiteit; treinmassa 454,5 t = leeggewicht + reizigers.
+- Geen JavaScript-fouten.
+- Beperking: bij de test op tijdschaal 1 stapte 1 van de 4 gevolgde perronreizigers zichtbaar in voor vertrek;
+  de anderen worden abstract ingestapt bij vertrek (zelfde register, geen verlies).
+
 ### Nog niet af
-- Browserpraktijktest `tests/e2e/living97.cjs` (M7 Oostende → Brugge): loopt; resultaat volgt.
 - Animatie van opstaan en door het gangpad lopen: reizigers wisselen nu van pose (zitten → staan bij de deur),
   ze lopen nog niet zichtbaar door de wagen.
 - Rolstoel, fiets en kinderwagen hebben nog geen eigen 3D-model (vervangen door een koffer of niets).
+
+## P0 — Koplampen (verblinding)
+
+### Af en getest
+- De verlichting zelf is aangepakt, niet alleen de bloom (`src/rendering/headlightBeam.js`):
+  - de spotlamp krijgt een fysisch berekend bundelprofiel (`SpotLight.map`, half-float-textuur):
+    het licht is afgeschermd naar boven en het nabije spoor/perron krijgt per m² niet meer licht dan het richtpunt;
+  - werkt zonder schaduwen in WebGL2 én WebGPU;
+  - de absolute lichtsterkte was ~3× te hoog en is verlaagd (dim 40000 → 12000, groot licht 70000 → 21000).
+- Unit test: nabij oppervlak < 10× het richtpunt voor lamphoogte 1,6 m en 0,85 m (een vlakke spot gaf > 40×).
+- Vergelijking 9.6.2 ↔ 9.7 bij nacht (voorkant, perron, cabine, WebGL2): `docs/tests-9.7/licht/koplamp-962-vs-97.jpg`.
+  De witte verzadigde vlek op perron en sporen is weg; de bundel reikt verder dan het nabije spoor.
+
+### Nog niet af
+- Vergelijking in WebGPU en in regen/mist.
+
+## P0 — Mail 2.0 (platformserver)
+
+### Af en getest
+- Migratie `006_mail_outbox.sql` (additief, idempotent; getest als upgrade 9.6.2 → 9.7).
+- Wachtrij met herpogingen (1 min → 6 u, max. 6 pogingen), vervaltijd per soort mail
+  (reset 1 u, verificatie 24 u); na verzending of verval worden inhoud gewist en adres gemaskeerd.
+- Foutdiagnose (auth, DNS, time-out, verbinding, TLS, geweigerd) met Nederlandse uitleg in het Control Center.
+- Control Center-tab "E-mail": status, laatste fout, recente berichten (gemaskeerd), "Nu opnieuw",
+  testbericht **alleen naar het eigen adres van de ingelogde beheerder** (met auditregel).
+- Er zijn geen SMTP-gegevens verzonnen of ingesteld en er zijn geen mails naar spelers verstuurd;
+  tests gebruiken het testtransport.
+- Tests: `platform-server/test/mail97.test.mjs` (4) en `migrate.test.mjs` (upgrade 9.6.2 → 9.7).
+
+## P0 — Cloud Save
+- Recente en favoriete ritten worden nu mee gesynchroniseerd (snapshot v2).
+  Een oudere client (v1-snapshot) wist ze niet. Getest in `tests/living97.test.mjs`.
