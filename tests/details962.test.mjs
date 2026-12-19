@@ -94,3 +94,22 @@ test('deuren: sluitwaarschuwing vóór het sluiten, tractie vergrendeld tot dich
   for (let i = 0; i < 200 && sim.doors > 0; i++) TR.stepTrain(sim, 0.1), TR.time += 0.1;
   const w = ev.find(e => e[0] === 'doorsWarn'), c = ev.find(e => e[0] === 'doorsClosed'); assert.ok(w, 'waarschuwing'); assert.ok(c && c[1] - w[1] >= sim.doorProf.warn + sim.doorProf.close - 0.3, JSON.stringify(ev));
 });
+
+import { coastDistanceKm, coastFactor, birdFactor } from '../src/audio/ambience.js';
+import { eyeAdapt } from '../src/world/tunnelLight.js';
+test('9.6.2 Sound 5.0: kust bij Oostende, niet in Brussel/Brugge; vogels alleen overdag en droog', () => {
+  assert.ok(coastDistanceKm(51.228, 2.925) < 1.2, 'Oostende aan zee');
+  assert.ok(coastDistanceKm(50.836, 4.336) > 60, 'Brussel-Zuid ver van zee');
+  const st = (lat, lon) => [{ s: 1000, lat, lon }];
+  assert.ok(coastFactor(st(51.228, 2.925), 1000) > 0.8);
+  assert.equal(coastFactor(st(51.197, 3.217), 1000), 0, 'Brugge station: geen branding');
+  assert.equal(coastFactor(st(51.228, 2.925), 9000), 0, 'ver langs het spoor');
+  assert.ok(birdFactor(0, 0, 0, 0) > 0.5); assert.equal(birdFactor(1, 0, 0, 0), 0); assert.equal(birdFactor(0, 1, 0, 0), 0); assert.equal(birdFactor(0, 0, 0, 1), 0);
+});
+test('9.6.2 Tunnel 3.0: geleidelijke oogadaptatie zonder flits', () => {
+  const o = {}; eyeAdapt(o, 0, 0.016); let a = 0; for (let i = 0; i < 30; i++) a = eyeAdapt(o, 0.9, 0.016); // 0,5 s na inrijden
+  assert.ok(a > 0.05 && a < 0.5, 'nog niet volledig aangepast: ' + a);
+  for (let i = 0; i < 600; i++) a = eyeAdapt(o, 0.9, 0.016); assert.ok(a > 0.85);
+  for (let i = 0; i < 600; i++) { a = eyeAdapt(o, 0.1, 0.016); assert.ok(a <= 0.1 + 0.25 + 1e-9, 'nooit meer dan 0,25 boven de diepte'); }
+  assert.equal(eyeAdapt({ _eye: 0 }, 1, 0.016), 1, 'teleport volgt direct');
+});
