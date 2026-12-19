@@ -1,0 +1,29 @@
+# Beveiliging — RailWorld Europe 9.7 (in ontwikkeling)
+
+Uitgebreide beveiligingsdocumentatie van het platform: `docs/SECURITY-94.md` en `docs/SECURITY-AUDIT-95.md`.
+Dit bestand somt op wat 9.7 aan de beveiliging verandert.
+
+## Mail 2.0 (platformserver)
+- **Geen geheimen in de repository.** SMTP-gegevens komen alleen uit omgevingsvariabelen of het beveiligde Control Center.
+  Er zijn geen SMTP-gegevens verzonnen of ingesteld.
+- **Testmail alleen naar de beheerder zelf.** `POST /api/admin/mail/test` stuurt uitsluitend naar het e-mailadres van de
+  ingelogde beheerder, schrijft een auditregel en geeft alleen het gemaskeerde adres terug.
+  Er zijn geen mails naar spelers verstuurd.
+- **Minimale bewaring in de wachtrij (`mail_outbox`):**
+  - de inhoud (met eventuele reset- of verificatielinks) wordt gewist zodra een bericht verzonden, verlopen of definitief mislukt is;
+  - het adres wordt dan gemaskeerd (lokaal deel: `j***@domein.be`);
+  - reset-links vervallen na 1 uur en worden daarna niet meer verzonden;
+  - afgehandelde rijen ouder dan 30 dagen worden opgeruimd.
+- **Foutdiagnose zonder geheimen.** Foutmeldingen tonen een oorzaak (auth, DNS, time-out, TLS …) en een Nederlandse uitleg,
+  nooit het wachtwoord of de volledige verbindingsstring (getest in `mail97.test.mjs`).
+- `MAIL_TEST_FAIL` (gesimuleerde storing) werkt alleen buiten productie.
+
+## Game-client
+- Het reizigersregister en het koplampprofiel zijn lokale berekeningen; ze versturen niets.
+- Cloud Save synchroniseert nu ook recente en favoriete ritten (alleen route-ID's, geen persoonsgegevens).
+
+## Ongewijzigd en gerespecteerd
+- De private ondertekeningssleutel zit niet in de client.
+- Echte betalingen en echte bestellingen blijven uitgeschakeld tot de eigenaar ze expliciet opent.
+- De productieserver, andere diensten, Docker-containers en Cloudflare/Caddy/Tailscale-configuraties zijn niet aangeraakt.
+- Er is geen publieke volledige ZIP gepubliceerd.

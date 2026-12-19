@@ -1,4 +1,32 @@
-# Bekende beperkingen – RAILWORLD EUROPE 9.6.2 (oudere secties onderaan)
+# Bekende beperkingen – RAILWORLD EUROPE 9.7 (in ontwikkeling; oudere secties onderaan)
+
+## 9.7 THE LIVING RAILWAY REVOLUTION (branch `living-railway-97`, in ontwikkeling)
+
+**Status:** alleen fase P0 is (gedeeltelijk) gebouwd. **P1, P2 en P3 uit de 9.7-opdracht zijn niet uitgevoerd**:
+- geen nieuwe treinen, cabines, stations of landschappen;
+- geen nieuwe dienstregelingen of live-API's;
+- geen carrière-, bedrijfs-, levens- of RailPhone-uitbreiding;
+- geen studio, multiplayer-alpha, website-, winkel- of downloadcentrumuitbreiding.
+
+**Living Passengers 7.0**
+- Reizigers lopen in de wagen niet zichtbaar door het gangpad: ze wisselen van pose (zitten → staan bij de deur).
+- Rolstoel, fiets en kinderwagen bestaan in het register (bagagesoort) maar hebben geen eigen 3D-model.
+- Niet elke zitplaats is gemodelleerd; reizigers op niet-gemodelleerde plaatsen tellen mee in register, massa en comfort,
+  maar zijn niet zichtbaar. Zichtbaar staande reizigers: max. 40 per wagen.
+- De vraag per station is een model (stationscategorie, spits/dal/nacht), **geen gemeten reizigersaantallen**.
+- Bij een versnelde tijd (> 4×) stappen zichtbare perronreizigers niet altijd zelf in vóór vertrek; ze worden dan
+  bij vertrek abstract ingestapt (zelfde identiteit, geen verlies).
+- Overstappers kiezen de eerste trein die hun bestemming bedient; geen reisplanner met overstaptijden per perron.
+
+**Koplampen**
+- Het bundelprofiel is één textuur per lichtstand, berekend voor een vlakke grond en de lamphoogte van de trein;
+  bij sterke helling of in een bocht wijkt de lichtverdeling af.
+- In regen en mist is het nieuwe profiel niet apart vergeleken; WebGPU-vergelijking volgt in de regressierun.
+
+**Mail 2.0**
+- Er is geen echte SMTP-server ingesteld of getest; de gegevens moeten via het Control Center/omgevingsvariabelen
+  door de eigenaar worden ingevuld. Alle tests gebruiken het testtransport.
+
 
 ## 9.6.2 THE DETAILS UPDATE: wat (nog) niet of slechts gedeeltelijk werkt
 

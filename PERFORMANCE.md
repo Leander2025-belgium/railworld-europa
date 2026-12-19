@@ -1,4 +1,22 @@
-# PERFORMANCE — RailWorld Europe 9.6.2 (oudere secties onderaan)
+# PERFORMANCE — RailWorld Europe 9.7 (in ontwikkeling; oudere secties onderaan)
+
+## 9.7 (in ontwikkeling)
+**Geen fps-claims.** Niets is op echte hardware gemeten.
+
+**Reizigersregister (Node-simulatie, 1 uur AI-verkeer om 8u, gemeten in een gedeelde container)**
+
+| Route | met register | zonder register | reizigers aangemaakt |
+|---|---|---|---|
+| oostende-brussel | 1266–1786 ms* | 1294 ms | 9 225 |
+| brussel-koeln | 4814 ms | 4677 ms | 9 616 |
+| berlin-hannover | 4724–4847 ms | 4581 ms | 20 342 |
+
+\* De eerste meting bevat JIT-opwarming. De extra last van het register is ongeveer 0–6 %, binnen de meetruis
+(er liep tegelijk een browsertest).
+
+- In de browser worden de reizigers in de wagen elke 0,5 s gesynchroniseerd, alleen voor wagens met een gebouwd interieur.
+- Koplampbundel: één 64×64 half-float-textuur per lichtstand; geen extra lichtbronnen of schaduwen.
+
 
 ## 9.6.2
 **Geen fps-claims.** In 9.6.2 is niets op echte hardware gemeten. Alle metingen hieronder zijn uit Chromium met SwiftShader (software-rendering) of uit de Node-simulatie.

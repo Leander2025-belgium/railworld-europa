@@ -1,5 +1,9 @@
 # Licenties en bronnen
 
+## 9.7
+Geen nieuwe externe assets, bibliotheken of databronnen. Het koplampprofiel wordt in de code berekend
+(`src/rendering/headlightBeam.js`); de reizigersvraag is een eigen model, geen externe dataset.
+
 ## Externe software
 * **three.js r187** (`vendor/three/`, sinds 9.0; daarvoor r160): MIT-licentie, © 2010–2025 three.js authors. De licentietekst staat in `vendor/three/LICENSE`. Er worden alleen de kernbibliotheek en enkele addons (postprocessing, shaders, utils, math, environments en sinds 5.0 `loaders/GLTFLoader.js`, uit het npm-pakket three@0.160.0) gebruikt.
 

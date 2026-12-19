@@ -85,6 +85,20 @@
 | Multiplayer | voorbereid, niet speelbaar | `net/protocol.js` |
 | WebGPU | ❌ | — |
 
+## Nieuw in 9.7 – The Living Railway Revolution (branch `living-railway-97`, alleen P0)
+| Onderdeel | Status | Waar |
+|---|---|---|
+| Persistent reizigersregister: herkomst, bestemming, overstap, klasse, leeftijd, bagage, ticket, uiterlijk | ✅ unit + e2e `living97` | `src/passengers/ledger.js` |
+| Zitplaats per wagen (eigen klasse eerst), staan als 2e klasse vol is, comfortwaarde | ✅ unit + e2e | `ledger.js`, `trainPax.js` |
+| Uitstappen alleen aan de bestemming; uitstappers staan vóór de halte bij de deur | ✅ e2e `living97` | `ledger.js`, `trainPax.js` |
+| Overstappers lopen naar het perron van hun aansluiting | ✅ e2e (Brugge) | `crowd.js` |
+| Treinmassa en halteertijd volgen de werkelijke bezetting | ✅ unit + e2e | `ledger.js`, `traffic.js` |
+| Reizigers in de wagens ook in machinistmodus | ✅ e2e | `trainPax.js` |
+| Koplampen: fysisch bundelprofiel + realistische lichtsterkte (minder verblinding) | ✅ unit + beeldvergelijking | `src/rendering/headlightBeam.js` |
+| Mail 2.0: wachtrij, herpogingen, vervaltijd, foutdiagnose, Control Center-tab | ✅ platformtests | `platform-server/src/mail.mjs`, migratie 006 |
+| Cloud Save: recente en favoriete ritten mee gesynchroniseerd | ✅ unit | `src/save/cloud.js` |
+| P1–P3 van de 9.7-opdracht | ❌ niet gebouwd | zie `LIMITATIONS.md` |
+
 ## Nieuw in 9.6.2 – The Details Update
 
 | Onderdeel | Status | Waar |
