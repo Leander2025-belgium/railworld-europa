@@ -105,6 +105,8 @@
 | Recente ritten/favorieten met accountsynchronisatie | ❌ lokaal (localStorage) | — |
 | Laadscherm met ritgegevens, hoofdmenu 9.6.2 | ✅ e2e `qol962` | `index.html`, `ui.js` |
 | Bugfixes: warmStart-SPAD's, Brussel–Keulen (dubbeltractie), Bern–Lausanne (remcurve), taal Oostende, meldingen in 5 talen | ✅ regressie 175 routes | `traffic.js`, `banking.js`, `driverAI.js`, `infra.js` |
+| Geen wit scherm meer vóór een trein met koplampen 's nachts (bloom-grens, WebGL2 + WebGPU) | ✅ unit + beelden (paar 20/21) | `src/rendering/godrays.js`, `renderer.js`, `rendererGPU.js` |
+| Veldtest Oostende → Brugge met de M7 (dag en nacht) | ✅ e2e `field962` | `tests/e2e/field962.cjs` |
 
 ## Nieuw in 4.0
 | Onderdeel | Status | Waar |

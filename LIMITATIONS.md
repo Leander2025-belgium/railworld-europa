@@ -14,6 +14,7 @@
 **Verlichting en nachtcabine**
 - De lichtbundel in mist en de ruitreflectie zijn benaderingen (een additieve kegel en een vlak), geen volumetrische belichting of echte spiegeling.
 - Grootlicht/dimlicht schakelt de speler; AI-treinen rijden altijd met dimlicht.
+- **Bloom 's nachts:** de bloom-invoer is begrensd (`bloomCap`). Daardoor wordt het beeld niet meer wit, maar wie vlak vóór een trein met koplampen staat, ziet nog wel een sterke gloed over het grote, fel verlichte grondvlak. De koplampspot is één lichtbron zonder fotometrisch lichtprofiel, dus de grond vlak vóór de neus wordt feller dan in werkelijkheid.
 
 **Deuren en reizigers**
 - Reizigers zoeken in de trein geen zitplaats en blijven niet staan bij een volle trein. Ze verdwijnen bij het instappen in de trein (zoals in 9.6.1). In-trein-zitplaatsen: niet gedaan.
@@ -37,6 +38,7 @@
 
 **Niet getest**
 - Echte telefoons en echte GPU's: alleen emulatie (SwiftShader). Geen fps-claims.
+- Frametijden in de emulatie zijn in deze container veel trager dan bij eerdere metingen; 9.6.1 en 9.6.2 meten hier gelijk (zie `TESTS.md`). Dat zegt niets over echte toestellen.
 - Het echte Wheaterflow-systeem: alleen de Docker-sandbox met dezelfde scripts.
 
 ## 9.6.1 INTELLIGENT DRIVING SYSTEM: benaderingen en grenzen

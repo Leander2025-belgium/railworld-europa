@@ -1,0 +1,126 @@
+{
+ "label": "night",
+ "steps": [
+  [
+   "p dimlicht",
+   {
+    "dir": 1,
+    "intensity": 40000,
+    "aheadDot": 80.5,
+    "aimDot": 1,
+    "leadWhite": true,
+    "trailRed": true,
+    "leadRed": false,
+    "headI": 5.4,
+    "cone": true
+   }
+  ],
+  [
+   "p grootlicht",
+   {
+    "dir": 1,
+    "intensity": 70000,
+    "aheadDot": 80.5,
+    "aimDot": 1,
+    "leadWhite": true,
+    "trailRed": true,
+    "leadRed": false,
+    "headI": 8.7,
+    "cone": true
+   }
+  ],
+  [
+   "p uit",
+   {
+    "dir": 1,
+    "intensity": 0,
+    "aheadDot": 80.5,
+    "aimDot": 1,
+    "leadWhite": false,
+    "trailRed": true,
+    "leadRed": false,
+    "headI": 5.4,
+    "cone": false
+   }
+  ],
+  [
+   "nachtcabine",
+   {
+    "D": {
+     "dim": 1,
+     "cabLight": true
+    },
+    "refl": 0.5,
+    "glow": 0.22,
+    "scrB": 0.44999999999999996
+   }
+  ],
+  [
+   "gedimd",
+   {
+    "dim": 0.35,
+    "scrB": 0.2598749999999999
+   }
+  ],
+  [
+   "p fouten",
+   []
+  ],
+  [
+   "m dimlicht",
+   {
+    "dir": -1,
+    "intensity": 40000,
+    "aheadDot": 80.5,
+    "aimDot": 1,
+    "leadWhite": true,
+    "trailRed": true,
+    "leadRed": false,
+    "headI": 5.4,
+    "cone": false
+   }
+  ],
+  [
+   "m grootlicht",
+   {
+    "dir": -1,
+    "intensity": 70000,
+    "aheadDot": 80.5,
+    "aimDot": 1,
+    "leadWhite": true,
+    "trailRed": true,
+    "leadRed": false,
+    "headI": 8.7,
+    "cone": false
+   }
+  ],
+  [
+   "m uit",
+   {
+    "dir": -1,
+    "intensity": 0,
+    "aheadDot": 80.5,
+    "aimDot": 1,
+    "leadWhite": false,
+    "trailRed": true,
+    "leadRed": false,
+    "headI": 5.4,
+    "cone": false
+   }
+  ],
+  [
+   "m fouten",
+   []
+  ]
+ ],
+ "shots": {
+  "kop": {
+   "via": "page",
+   "mean": 144.8,
+   "sd": 75.6,
+   "dark": 0.01,
+   "black": false
+  }
+ },
+ "pass": true
+}

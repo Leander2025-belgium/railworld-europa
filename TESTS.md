@@ -1,6 +1,123 @@
-# Testoverzicht – RAILWORLD EUROPE 9.6.1 (oudere secties onderaan)
+# Testoverzicht – RAILWORLD EUROPE 9.6.2 (oudere secties onderaan)
 
 Alle resultaten zijn echt uitgevoerd in de ontwikkelomgeving: Linux-container, Node 22, Chromium met **SwiftShader (software-rendering)**. Er is geen echte GPU, geen Safari, geen macOS/M4, geen Windows en geen smartphone gebruikt. FPS-waarden uit deze omgeving zeggen niets over echte hardware.
+
+## 9.6.2 The Details Update (2026-12-19)
+Ruwe resultaten en beelden: `docs/tests-9.6.2/`. "9.6.1" = `main` op `a00bbfe`, getest met dezelfde scripts. Alles is werkelijk uitgevoerd in de ontwikkelomgeving: Chromium met SwiftShader en de Node-simulatie.
+
+**1. Unittests:** `npm test` geeft **475/475** geslaagd. Daarvan zijn er 22 nieuw in `tests/details962.test.mjs`. Ze dekken:
+- displays en borden;
+- omroeptaal en de wachtrij;
+- deurprofielen en de selectieve vrijgave;
+- kust en vogels;
+- oogaanpassing in tunnels;
+- `warmSafeSpeed`, meervoudige tractie en `aheadDown`;
+- recente ritten, favorieten, handleiding en ritsamenvatting;
+- de bloom-grens.
+
+**2. Nieuwe e2e-tests (Chromium/SwiftShader), alle geslaagd, 0 JS-fouten**
+
+| Script | Wat | Resultaat |
+|---|---|---|
+| `displays962.cjs` | frontdisplay, zijkant, binnen, hal- en perronborden (Oostende) | geslaagd |
+| `light962.cjs` | koplampen aan de kop in rijrichting, rode sluitseinen, dim/groot/uit, nachtcabine, leeslamp | geslaagd |
+| `doors962.cjs` | vrijgave, waarschuwing, sluiten, geen tractie bij open deuren, conducteur, instappen | geslaagd |
+| `qol962.cjs` | menu "9.6.2", HUD-schaal, laadscherm met ritgegevens, recente ritten, omroepen, bevestiging bij verlaten | geslaagd |
+| `field962.cjs` | veldtest Oostende → Brugge met de M7 (zie punt 3) | dag en nacht geslaagd |
+
+- **Laadscherm:** "Oostende → Brugge · 21,9 km · 2 stations · Weer: Lichte regen".
+- **Omroepen in het spel:** eerst het station (`dp|oostende|IC 507`), na het instappen de trein (`wel|IC 507`).
+
+**3. Veldtest Oostende → Brugge** (M7, machinist, offline dienstregeling, verkeer aan, lichte regen)
+- **Dag** (13 h) en **nacht** (22,5 h).
+- De vertrekprocedure verloopt via de autopiloot, met automatische deuren.
+
+| Stap | Dag | Nacht |
+|---|---|---|
+| Vertrekbord in de hal, perronbord | ok | ok |
+| Frontdisplay | ok, "DPF … → Brugge" | ok |
+| Beneden- en bovendek, cabine | ok | ok |
+| Vertrek | sluitwaarschuwing, deuren dicht, geen tractie met open deuren | idem |
+| Rit | max. 157 km/h, 0 noodremmingen | idem |
+| Stop in Brugge | 10 deuren open, alle aan één kant, 0 naast het perron | idem |
+| Uitstappen | 12 reizigers | idem |
+| JS-fouten | 0 | 0 |
+
+De eerste nachtrun gaf één fout van het testscript zelf. De zwartdetector keurde het donkere perronbeeld af, terwijl de borden duidelijk leesbaar waren. Nu geldt 's nachts alleen nog het spreidingscriterium, en de herhaalde nachtrun is volledig geslaagd.
+
+**4. Vergelijking 9.6.1 vs 9.6.2:** 21 beeldparen in `docs/tests-9.6.2/vergelijking/`. Telkens hetzelfde standpunt, uur en weer.
+- 01–08: Oostende, overdag, 13 h. Cabine, volgcamera, trein (voor, zij, achter), perron, overzicht en interieur.
+  - Te zien in 9.6.2: het binnendisplay toont rit en bestemming (in 9.6.1 leeg); deurknoppen en donkere deuropeningen; het perronbord.
+- 09–14: Oostende 's nachts, 22,5 h.
+  - Te zien: koplampen alleen aan de kop en rode sluitseinen achteraan; natte spoorstaven die het licht spiegelen; een verlicht binnendisplay.
+- 15–17: zware regen.
+- 18–19: Luik-Guillemins (Brussel–Keulen).
+- 20–21: Frankfurt Hbf 's nachts.
+  - In 9.6.1 was het beeld aan de achterkant volledig wit: de koplampspot zat op de verkeerde kop.
+  - In de eerste 9.6.2-opname was het beeld aan de voorkant wit. Oorzaak: de bloom-pass smeerde de overbelichte grond over het hele scherm.
+  - Die bug is gevonden dankzij deze vergelijking en opgelost (`bloomCap`, WebGL2 en WebGPU). Paren 20 en 21 zijn daarna opnieuw opgenomen.
+  - Paar 20 toont nu de trein, het perron en de stad. Er blijft wel een sterke koplampgloed over het grote, verlichte grondvlak vóór de trein.
+  - Een strengere grens (1,0 in plaats van 1,5) is uitgeprobeerd, maar veranderde daar weinig aan. Zie `LIMITATIONS.md`.
+- Er zijn geen fouten in de logs van beide versies.
+
+**5. Regressie verkeer en beveiliging (Node-simulatie)**
+
+| | 9.6.1 | 9.6.2 |
+|---|---|---|
+| 175 routes × 1 speeluur: SPAD's | 2 | **0** |
+| idem: aankomsten | 10 191 | 10 341 |
+| idem: fouten | 0 | 0 |
+| Brussel–Keulen, 2 h: vastgelopen treinen | 12 | **0** |
+| Brussel–Keulen, 2 h: aankomsten | 32 | 44 |
+| warmStart-SPAD osnabrueck-amersfoort / rotterdam-amsterdam | 1 / 1 | 0 / 0 |
+
+- Grootste dalingen in aankomsten per route: rotterdam-amsterdam −4, en praha-ceske-budejovice, warszawa-gdansk en zuerich-st-gallen elk −2.
+- Grootste stijgingen: bern-lausanne +25, gotthard +18, leipzig-hof +17.
+- **Beveiliging (protFleet):** 19 routes × 30 min, 0 dwangremmingen en 0 overtredingen, gelijk aan 9.6.1.
+- **validate-osm:** 26 routes, overal `spad: 0`.
+
+**6. PZB/HUD-regressie (DE, in-game)**
+- **`pzb961.cjs`** (München–Garmisch, Desiro HC, realistisch, 25 speelminuten): 22,2 km, **0 dwangremmingen**, **0 beeldframes met HUD > PZB**, 0 JS-fouten. In 9.6.1 was dat 23,4 km, met ook 0 en 0.
+- **`hud961.cjs`** (zelfde route en trein, label 962):
+  - 1000 Hz-bewaking: HUD 100 / PZB 158 km/h.
+  - Dwangremming: **HUD 97 / PZB 97**, met diagnosepaneel.
+  - Stilstand en na Frei: 85 / 85.
+  - Beelden op desktop, tablet en telefoon in `docs/tests-9.6.2/hud/`.
+
+**7. WebGPU, mobiel, geheugen**
+- **`m7_96.cjs webgpu`:**
+  - M7 met 5 GLB-rijtuigen, interieur met 88 zitplaatsen per rijtuig, trap naar het bovendek;
+  - renderer `webgpu`, 0 fouten, 9 beelden zonder zwart beeld.
+- **Bloom-fix in beide renderers gecontroleerd:** Frankfurt Hbf 's nachts, camera 20 m vóór de trein.
+  - Vóór de fix: volledig wit beeld.
+  - Na de fix: trein, perron en stad zichtbaar.
+- **`mobile95.cjs`** (WebGL2-emulatie: iPhone 13, Pixel 7 en iPad Pro 11, alle in landschapsmodus): alle controles geslaagd, 0 JS-fouten. Gecontroleerd:
+  - aanraakbediening;
+  - HUD binnen beeld, zonder overlap;
+  - routeprofiel;
+  - tractie en rem via de touch-hendel;
+  - beeld niet zwart.
+- **Frametijden** (SwiftShader-emulatie, **geen telefoonmeting en geen fps-claim**). 9.6.1 en 9.6.2 zijn direct na elkaar gemeten in dezelfde container:
+
+| Toestel | 9.6.1 | 9.6.2 |
+|---|---|---|
+| iPhone 13, mediaan | 166,8 ms | 183,3 ms |
+| Pixel 7, mediaan | 183,3 ms | 183,3 ms |
+| iPad Pro 11, mediaan | 1117 ms | 1133 ms |
+
+  - Tijdens de 9.6.2-meting liep gedeeltelijk nog een ander browserproces, dus het kleine verschil is niet betrouwbaar.
+  - Deze container is veel trager dan bij de 9.6-meting (toen 16,7 ms, de vsync-grens). Daarom zijn de cijfers niet te vergelijken met die uit 9.6.
+- **`texleak95.cjs`** (8 minuten, 21,3 km):
+  - het aantal texturen in de renderer blijft vlak, 172 → 180;
+  - de verweesde texturen groeien niet (6–18, aan het einde 11);
+  - geen nieuw lek, vergelijkbaar met 9.5 na de fix (166 → 177).
+
+**8. Sandbox-update en rollback:** zie `docs/UPDATE-962.md`.
+- update → rollback → update: elke stap geslaagd;
+- 17 tabelhashes, sleutel en configuratie telkens identiek;
+- de winkel blijft gesloten; login en cloud save werken.
+
+**Niet getest:** echte GPU, Safari, macOS, Windows, echte telefoons en echte spelers; de echte Wheaterflow-server (bewust niet aangeraakt).
 
 ## 9.6.1 Intelligent Driving System (2026-12-15)
 Ruwe resultaten en beelden: `docs/tests-9.6.1/`. "9.6" = `main` op `e4e5d31` met dezelfde testscripts. Alles is werkelijk uitgevoerd.

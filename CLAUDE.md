@@ -32,9 +32,11 @@ Dit is de enige, permanente repository voor RailWorld Europe (gemigreerd uit `fi
   - de 10 bestaande opnames blijven.
 - **AI en verkeer:** elke wijziging aan `traffic.js`, `driverAI.js` of `banking.js` vraagt:
   - `npm test`;
-  - de regressie over alle 175 routes (1 u verkeer: 0 SPAD, aankomsten niet lager dan de vorige versie, zie `TESTS.md` 9.6.2);
+  - de regressie over alle 175 routes (1 u verkeer: 0 SPAD, totaal aantal aankomsten niet lager dan de vorige versie, zie `TESTS.md` 9.6.2);
   - `tests/protFleet.mjs` (0 dwangremmingen) en `tools/speed/validate-osm.mjs` (0 SPAD).
 - **e2e-tests onder SwiftShader:** wacht op de spelstatus (`waitForFunction` op `game.time`, deurstand, omroeplog), nooit op een vaste wachttijd. De speltijd loopt daar ±3× trager dan de echte tijd.
+- **Licht en nabewerking:** nieuwe lichtbronnen of emissieve materialen controleren 's nachts met `tests/e2e/compare_versions.cjs` (`SET=v962`, ook de standpunten vlak vóór en achter de trein). De bloom-invoer is 's nachts begrensd (`bloomCap` in `godrays.js`): houd die grens in WebGL2 (`renderer.js`) en WebGPU (`rendererGPU.js`) gelijk.
+- **Veldtest:** `tests/e2e/field962.cjs <map> [uur] [weer] [label]` rijdt met de M7 van Oostende naar Brugge. Draai die overdag en 's nachts na wijzigingen aan deuren, displays, borden, verlichting of reizigers.
 - **Werkbranch:** `details-update-962`.
 
 ## 9.6.1 Intelligent Driving System (aanvullende regels)
