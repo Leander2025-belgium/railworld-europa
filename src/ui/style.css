@@ -332,3 +332,13 @@ body.mobileUI { --sl: max(10px, env(safe-area-inset-left)); --sr: max(10px, env(
   body.mobileUI.mInfo #dhud .dh-right :is(.dh-x, .dh-stops, .dh-legend) { display: none; } /* te weinig hoogte: halte, vooruitblik en routeprofiel gaan voor */
 }
 body.mobileUI #hudWalk { top: var(--st, 8px); bottom: auto; left: var(--sl, 10px); max-width: 45vw; font-size: 12px; } /* 9.4: niet onder de joystick */
+/* 9.6.2: HUD-grootte, laadscherm met ritgegevens, recente ritten, favorieten, handleiding */
+#hudDriver, #hudWalk, #hudTop { zoom: var(--hudScale, 1); }
+.loadRide { margin: 6px 0 14px; text-align: center; min-height: 3.2em; }
+.loadRide .lrTrain b { font-size: 1.15em; }
+.loadRide .lrRoute { margin-top: 4px; }
+#menuRecent .recent { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 6px; }
+#menuRecent .recentRide { display: flex; flex-direction: column; align-items: flex-start; text-align: left; padding: 8px 10px; }
+#menuRecent .recentRide small { opacity: .75; }
+.routepick .fav { background: none; border: 0; color: #f4c430; font-size: 1.1em; cursor: pointer; padding: 0 4px; }
+table.manual td:first-child { opacity: .75; padding-right: 10px; }

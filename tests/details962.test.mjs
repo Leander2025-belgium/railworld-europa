@@ -113,3 +113,46 @@ test('9.6.2 Tunnel 3.0: geleidelijke oogadaptatie zonder flits', () => {
   for (let i = 0; i < 600; i++) { a = eyeAdapt(o, 0.1, 0.016); assert.ok(a <= 0.1 + 0.25 + 1e-9, 'nooit meer dan 0,25 boven de diepte'); }
   assert.equal(eyeAdapt({ _eye: 0 }, 1, 0.016), 1, 'teleport volgt direct');
 });
+
+import { warmSafeSpeed } from '../src/traffic/traffic.js';
+import { locosNeeded, multiLocoSpec, maxUphill } from '../src/traffic/banking.js';
+test('9.6.2 bugfix warmStart: rijdende trein kan vóór rood sein stoppen', () => {
+  const t = (s, v) => ({ dir: 1, sFront: s, phys: { v }, assign: {} });
+  const sigs = [{ kind: 'block', s: 1000, aspect: 'Hp0' }, { kind: 'block', s: 3000, aspect: 'Ks1' }];
+  const a = t(995, 30); warmSafeSpeed(a, sigs); assert.equal(a.phys.v, 0, '5 m voor rood: stilstaand');
+  const b = t(500, 30); warmSafeSpeed(b, sigs); assert.ok(b.phys.v ** 2 / (2 * 0.5) <= 1000 - 500 - 40 + 1e-6);
+  const c = t(500, 30); warmSafeSpeed(c, [{ kind: 'block', s: 1000, aspect: 'Ks1' }]); assert.equal(c.phys.v, 30, 'groen: ongewijzigd');
+  const d = t(500, 30); warmSafeSpeed(d, [{ kind: 'distant', s: 1000, aspect: 'Hp0' }]); assert.equal(d.phys.v, 30, 'voorsein telt niet');
+});
+test('9.6.2 bugfix Brussel–Keulen: zware goederentrein krijgt dubbeltractie op steile helling', () => {
+  const spec = { phys: { massT: 517, tractiveKN: 300, powerKW: 5000, adhesionRatio: 86 / 517, davis: [12, 0.1, 0.0055] } };
+  assert.equal(locosNeeded(spec, 517000, 0.004), 1, 'vlak: één loc');
+  const n = locosNeeded(spec, 517000, 0.031); assert.ok(n >= 2 && n <= 3);
+  const m = multiLocoSpec(spec, n); assert.equal(m.phys.tractiveKN, 300 * n); assert.ok(m.phys.massT > 517); assert.ok(m.phys.adhesionRatio > spec.phys.adhesionRatio);
+  assert.equal(multiLocoSpec(spec, 1), spec);
+  const route = { L: 1000, grade: s => (s > 500 ? 0.03 : 0) };
+  assert.ok(Math.abs(maxUphill(route, 1, 0, 1000) - 0.03) < 1e-9); assert.equal(maxUphill(route, -1, 0, 1000), 0, 'bergaf telt niet');
+});
+
+import { pushRecent, toggleFav, rideSummary } from '../src/ui/recent.js';
+import { manualFacts, protectList } from '../src/ui/manual.js';
+test('9.6.2 QoL: recente ritten, favorieten, laadscherm-ritgegevens, handleiding', () => {
+  let L = []; for (let i = 0; i < 12; i++) L = pushRecent(L, { route: 'r' + (i % 10), trainId: 'm7', from: 'a', dir: 1, mode: 'driver' }, i);
+  assert.equal(L.length, 8); assert.equal(L[0].route, 'r1'); assert.equal(new Set(L.map(x => x.route)).size, 8, 'geen dubbels');
+  assert.deepEqual(toggleFav(toggleFav([], 'x'), 'x'), []);
+  const D = { routeId: 'oostende-brugge', index: [{ id: 'oostende-brugge', name: 'Oostende – Brugge', km: 22, from: 'Oostende', to: 'Brugge' }], trains: { trains: [{ id: 'm7', name: 'NMBS M7', model: 'Alstom' }] },
+    route: { id: 'oostende-brugge', stations: [{ id: 'o', name: 'Oostende', s: 0, layout: 1 }, { id: 'j', name: 'Jabbeke', s: 9000, passenger: false }, { id: 'b', name: 'Brugge', s: 22300, layout: 1 }] } };
+  const R = rideSummary({ route: 'oostende-brugge', trainId: 'm7', from: 'o', to: 'b', dir: 1, weather: 'lightRain' }, D);
+  assert.equal(R.from, 'Oostende'); assert.equal(R.to, 'Brugge'); assert.equal(R.km, 22.3); assert.equal(R.stops, 2); assert.equal(R.train, 'NMBS M7');
+  const F = manualFacts({ cat: 'regional', built: 2020, traction: 'electric', volts: ['3 kV DC'], protect: ['TBL1+', 'ETCS'], phys: { vmax: 200, brakeSystem: 'R', edKN: 200, wsp: true } });
+  assert.equal(F.doorType, 'plug'); assert.match(F.doors, /2.5 s/); assert.deepEqual(F.prot, ['TBL1+', 'ETCS']); assert.match(F.brake, /ED 200 kN/);
+  assert.deepEqual(protectList({ lzb: true }), ['PZB', 'LZB']);
+});
+
+import { aheadDown } from '../src/traffic/driverAI.js';
+test('9.6.2 bugfix Bern–Lausanne: AI-remcurve kijkt vooruit naar afdalingen', () => {
+  const ctx = { route: { grade: s => (s > 1000 ? -0.02 : 0.02) } };
+  assert.ok(Math.abs(aheadDown(ctx, { sFront: 400, dir: 1 }, 27) - 0.02) < 1e-9, 'afdaling 600 m verder telt mee');
+  assert.equal(aheadDown(ctx, { sFront: 400, dir: 1 }, 2), 0, 'stilstand: niets');
+  assert.equal(aheadDown({ route: { grade: () => 0.02 } }, { sFront: 400, dir: 1 }, 27), 0, 'alleen bergop: geen afdaling');
+});

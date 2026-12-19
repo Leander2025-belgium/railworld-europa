@@ -303,7 +303,7 @@ export class Game {
     this.updateAtmosphere(realDt);
     this.updateAudio(realDt);
     this.r.render();
-    if (settings.autoSave && performance.now() - this.lastSave > 120000 && this.mode !== 'dispatcher' && !this.cfg.exam) { this.lastSave = performance.now(); bus.emit('autosave'); }
+    if (settings.autoSave && performance.now() - this.lastSave > 300000 && /* 9.6.2: elke 5 min */ this.mode !== 'dispatcher' && !this.cfg.exam) { this.lastSave = performance.now(); bus.emit('autosave'); }
   }
   simStep(h) {
     this.time = this.traffic.time + h;

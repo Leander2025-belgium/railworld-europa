@@ -1,3 +1,4 @@
+import { recent, rideSummary } from './ui/recent.js';
 import { earn as earnWage } from './gameplay/economy.js';
 import * as LIC from './platform/license.js';
 import { installRailPhone } from './ui/railphone.js';
@@ -48,7 +49,7 @@ class App {
   }
   async selectRoute(id) { this.data = await loadRoute(id); return this.data; }
   async start(cfg) {
-    audio.init(); audio.resume(); this.ui.loading(0, t('load.start'));
+    audio.init(); audio.resume(); try { const ri = rideSummary(cfg.route ? cfg : { ...cfg, route: this.data?.routeId }, this.data); this.ui.rideInfo = { ...ri, key: JSON.stringify(ri) }; } catch (e) { this.ui.rideInfo = null; } this.ui.loading(0, t('load.start'));
     if (!cfg.trainId && cfg.mode !== 'dispatcher' && this.data) { const D = this.data, RI = (D.index || []).find(r => r.id === (cfg.route || D.routeId)) || {}; const all = D.trains?.trains || [], def = all.find(x => x.id === RI.defaultTrain); const okT = (x) => x && LIC.can('train:' + x.id) && compat(x, RI, { sandbox: !!settings.sandbox || !!cfg.sandbox }).ok; cfg = { ...cfg, trainId: okT(def) ? def.id : (all.find(okT)?.id || RI.defaultTrain || all[0]?.id) }; } // zonder keuze: standaardtrein van de route, anders de eerste toegelaten trein
     if (cfg.trainId && cfg.mode !== 'passenger' && cfg.mode !== 'dispatcher' && this.data) { const D = this.data, RI = (D.index || []).find(r => r.id === (cfg.route || D.routeId)), tr = D.trains?.trains?.find(x => x.id === cfg.trainId); if (RI && tr) { const c = compat(tr, RI, { sandbox: !!settings.sandbox || !!cfg.sandbox }); if (!c.ok) { this.ui.toast(t('compat.blocked') + ': ' + c.problems.filter(p => p.hard).map(p => t('compat.' + p.key, { m: (p.missing || p.needs || p.countries || []).join('/'), c: p.country || '' })).join(' · '), 'bad'); this.ui.menu(); return; } } }
     if (this.ui.showroom) this.ui.showroom.on = false;
@@ -59,7 +60,8 @@ class App {
       const ac = new AbortController(); const to = setTimeout(() => ac.abort(), 120000);
       const r = await PM.prefetch(cfg.route || this.data?.routeId, cfg.trainId, (p) => this.ui.loading(0.02 + 0.2 * p.done / Math.max(1, p.total), `Assets ${p.done}/${p.total} · ${(p.bytes / 1e6).toFixed(1)} / ${(p.totalBytes / 1e6).toFixed(1)} MB`), { signal: ac.signal });
       clearTimeout(to); if (r?.errors?.length) console.warn('prefetch', r.errors.slice(0, 3)); } catch (e) { console.warn('prefetch', e.message); } }
-    try { await g.start(cfg, (p, txt) => this.ui.loading(p, txt)); } catch (e) { console.error(e); this.ui.toast('Fout bij starten: ' + e.message, 'bad'); this.ui.menu(); return; }
+    try { await g.start(cfg, (p, txt) => this.ui.loading(p, txt)); } catch (e) { console.error(e); this.ui.rideInfo = null; this.ui.toast('Fout bij starten: ' + e.message, 'bad'); this.ui.menu(); return; }
+    this.ui.rideInfo = null; this.savedAt = performance.now(); if (!cfg.exam) recent.add({ ...cfg, route: cfg.route || this.data?.routeId }); // 9.6.2: recente ritten
     if (cfg.mode === 'dispatcher') { this.ui.disp = new DispatcherUI(g, document.getElementById('dispatch')); this.ui.disp.view = { s0: g.dispFocus - 20000, s1: g.dispFocus + 20000 }; for (const st of g.infra.stations) g.traffic.manual.delete(st.id); }
     if (cfg.tutorial) this.tutorial(g);
     this.ui.hudStart(g); this.loop(); this.ui.toast(t('msg.start.' + cfg.mode, { train: g.playerTrain?.id || '', st: g.startStation?.name || '' }), 'info');
@@ -115,7 +117,10 @@ class App {
     // pointer lock voor rondkijken te voet
     if ((g.camMode === 'fp' || g.camMode === 'tp') && I.mouse.clicked && !document.pointerLockElement && !('ontouchstart' in window)) document.getElementById('gl').requestPointerLock?.();
   }
-  saveTo(slot, quiet) { if (!this.game) return; const ok = this.saves.save(slot, this.game.serialize()); if (!quiet) this.ui.toast(ok ? t('save.done') : t('save.fail'), ok ? 'good' : 'bad'); }
+  // 9.6.2: niet-opgeslagen rit? (meer dan 60 s gespeeld sinds de laatste opslag; examens en de dienstleider tellen niet)
+  unsaved() { const g = this.game; if (!g || g.mode === 'dispatcher' || g.cfg?.exam) return false; return performance.now() - (this.savedAt || 0) > 60000; }
+  leave() { this._leaving = true; location.reload(); }
+  saveTo(slot, quiet) { if (!this.game) return; const ok = this.saves.save(slot, this.game.serialize()); if (ok) this.savedAt = performance.now(); if (!quiet) this.ui.toast(ok ? t('save.done') : t('save.fail'), ok ? 'good' : 'bad'); }
   loadSave(slot) { const d = this.saves.load(slot); if (!d) return this.ui.toast(t('save.fail'), 'bad'); const cfg = { ...d.cfg, time: d.time, season: d.weather?.season, weather: d.weather?.type, dynamicWeather: d.weather?.dynamic, restore: d }; if (d.playerTrain?.run && cfg.mode !== 'passenger') { cfg.from = d.playerTrain.run.stops[0]?.station || cfg.from; } this.start(cfg); }
   finishDrive({ report, sim, exam }) {
     const C = this.saves.career(); C.xp += report.xp; C.money += report.pay; C.stats.km += report.km; C.stats.stops += report.stops.length; C.stats.onTime += report.stops.filter(s => s.delay <= 60).length; C.stats.spads += report.events.filter(e => e.kind === 'spad').length; C.stats.pzb += report.events.filter(e => e.kind === 'pzb').length; C.stats.energy += report.kwh; C.stats.shifts++; C.stats.hours += (Date.now() - (this.game.startedAt || Date.now())) / 3600000;
@@ -140,7 +145,8 @@ class App {
     show(); const iv = setInterval(() => { if (!this.game.running) return clearInterval(iv); if (steps[i][1]()) { i++; if (i >= steps.length) { clearInterval(iv); return; } show(); } }, 500);
   }
 }
-document.documentElement.style.setProperty('--btnScale', settings.btnScale || 1); // 7.0: knopgrootte (balk en touch)
+document.documentElement.style.setProperty('--btnScale', settings.btnScale || 1); document.documentElement.style.setProperty('--hudScale', settings.hudScale || 1); // 9.6.2 HUD-grootte
+addEventListener('beforeunload', (e) => { const A = window.__app; if (A && !A._leaving && A.unsaved?.()) { e.preventDefault(); e.returnValue = ''; } }); // 9.6.2: waarschuwing bij sluiten met niet-opgeslagen rit // 7.0: knopgrootte (balk en touch)
 new App().init();
 
 // 9.0: service worker voor offline spelen met wereldpakketten (alleen via http(s), nooit verplicht)
