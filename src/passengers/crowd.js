@@ -3,9 +3,15 @@
 import { ORIGIN } from '../world/origin.js';
 import { mulberry } from '../core/util.js';
 import { gfx } from '../core/settings.js';
+import { accFor } from './ledger.js';
 
 export class StationCrowds {
   constructor(crowd, game) { this.crowd = crowd; this.game = game; this.agents = []; this.rnd = mulberry(4242); this.tick = 0; }
+  get ledger() { return this.game.traffic?.ledger || null; }
+  // 9.7: uiterlijk volgt de identiteit van de reiziger (zelfde persoon op het perron en in de trein)
+  look(pax, pose = 'walk') { return { pose, seed: pax.seed, child: pax.age === 0, acc: accFor(pax.lug), speed: pax.speed, ...(pax.age === 2 ? { hair: 0xbfbfbf } : {}) }; }
+  drop(a) { this.crowd.remove(a.p); if (a.pax && a.pax.state === 'transfer') this.ledger?.releaseTransfer(a.sv.st.id, a.pax); }
+  stopIndex(sim, stId) { if (!sim) return -1; for (let i = sim.stopIdx; i < sim.run.stops.length; i++) if (sim.run.stops[i].station === stId) return i; return -1; }
   stationAgents(sv) { return this.agents.filter(a => a.sv === sv); }
   path(sv, keys) { return keys.map(k => sv.nodes[k]).filter(Boolean).map(n => ({ x: n.x, y: n.y, z: n.z })); }
   target(sv) { // populatiedoel o.b.v. drukte (spits) en stationsgrootte
@@ -22,19 +28,34 @@ export class StationCrowds {
     const pts = this.path(sv, keys); if (pts.length < 3) return;
     const start = this.rnd() < 0.5 ? 0 : Math.floor(this.rnd() * (pts.length - 1));
     const wait = pts[pts.length - 1]; wait.x += (this.rnd() - 0.5) * sv.st.platLen * 0.6; wait.z += (this.rnd() - 0.5) * 1.6;
-    const p = this.crowd.spawn({ pose: 'walk', speed: 1.25 + this.rnd() * 0.3 });
-    const a = { p, sv, pts: pts.slice(start + 1), pos: { ...pts[start] }, state: 'toPlatform', dep: dp, trackId: dp.trackId, train: dp.trainId, idle: 0 };
+    // 9.7: elke vertrekkende reiziger krijgt een echte bestemming op de resterende haltes van zijn trein
+    const sim = this.game.trainById(dp.trainId), L = this.ledger, si = this.stopIndex(sim, sv.st.id); const pax = L && sim && si >= 0 && !sim.run.freight ? L.make(sim, sv.st.id, si) : null;
+    const p = this.crowd.spawn(pax ? this.look(pax) : { pose: 'walk', speed: 1.25 + this.rnd() * 0.3 });
+    const a = { p, sv, pts: pts.slice(start + 1), pos: { ...pts[start] }, state: 'toPlatform', dep: dp, trackId: dp.trackId, train: dp.trainId, idle: 0, pax };
     this.agents.push(a); this.place(a);
   }
   spawnAlighting(sv, trainView, sim, n) {
     const doors = this.doorPoints(sv, trainView, sim); if (!doors.length) return; sim.alighting = Math.ceil(n / Math.max(1, doors.length)) * 4; /* 9.6.2: uitstapduur per deur → instappers wachten */
     const tr = sim.assign[sv.st.id]; const pl = tr && tr.platform; if (!pl) return;
+    const list = sim.lastAlight || []; // 9.7: de echte uitstappers uit het reizigersregister (max. n zichtbaar)
     for (let i = 0; i < n; i++) {
-      const d = doors[Math.floor(this.rnd() * doors.length)];
-      const pts = [{ x: d.x + (this.rnd() - 0.5), y: d.y, z: d.z + d.inward * (1.5 + this.rnd() * 2) }, ...this.path(sv, ['plat:' + pl.id, sv.nodes['under:' + pl.id] ? 'under:' + pl.id : 'over:' + pl.id, 'underStair', 'hallStair', 'hall', 'entrance', 'plaza'])];
-      const p = this.crowd.spawn({ pose: 'walk', speed: 1.3 + this.rnd() * 0.3 });
-      const a = { p, sv, pts, pos: { x: d.x, y: d.y, z: d.z }, state: 'leaving', delay: this.rnd() * 6 }; this.agents.push(a); this.place(a);
+      const d = doors[Math.floor(this.rnd() * doors.length)]; const pax = list[i] || null;
+      const out = { x: d.x + (this.rnd() - 0.5), y: d.y, z: d.z + d.inward * (1.5 + this.rnd() * 2) }; const via = sv.nodes['under:' + pl.id] ? 'under:' + pl.id : 'over:' + pl.id;
+      const p = this.crowd.spawn(pax ? this.look(pax) : { pose: 'walk', speed: 1.3 + this.rnd() * 0.3 });
+      // overstapper: naar het perron van een aansluitende trein die zijn bestemming bedient
+      const con = pax && pax.state === 'transfer' ? this.connection(sv, pax, sim) : null;
+      if (con) { const pl2 = sv.st.platforms.find(q => q.tracks.some(t => t.id === con.trackId)); const via2 = sv.nodes['under:' + pl2.id] ? 'under:' + pl2.id : 'over:' + pl2.id;
+        const w = this.path(sv, ['wait:' + con.trackId])[0]; if (w) { w.x += (this.rnd() - 0.5) * sv.st.platLen * 0.5; w.z += (this.rnd() - 0.5) * 1.4; }
+        const pts = [out, ...this.path(sv, ['plat:' + pl.id, via, 'underStair', via2, 'plat:' + pl2.id]), ...(w ? [w] : [])];
+        this.ledger.adoptTransfer(sv.st.id, pax); const a = { p, sv, pts, pos: { x: d.x, y: d.y, z: d.z }, state: 'toPlatform', dep: con, trackId: con.trackId, train: con.trainId, idle: 0, pax, delay: this.rnd() * 6 }; this.agents.push(a); this.place(a); continue; }
+      const pts = [out, ...this.path(sv, ['plat:' + pl.id, via, 'underStair', 'hallStair', 'hall', 'entrance', 'plaza'])];
+      const a = { p, sv, pts, pos: { x: d.x, y: d.y, z: d.z }, state: 'leaving', delay: this.rnd() * 6, pax }; this.agents.push(a); this.place(a);
     }
+  }
+  connection(sv, pax, fromSim) {
+    for (const dp of this.game.departures(sv.st.id, 3600)) { if (!dp.trackId || dp.trainId === fromSim?.id) continue; const t = this.game.trainById(dp.trainId); const i = this.stopIndex(t, sv.st.id); if (i < 0) continue;
+      if (t.run.stops.slice(i + 1).some(s => s.station === pax.d)) return dp; }
+    return null;
   }
   // deurposities van een trein in stationscoördinaten (op de perronrand)
   doorPoints(sv, view, sim) {
@@ -58,7 +79,7 @@ export class StationCrowds {
       if (a.state === 'conductor') { const sim = a.sim; if (!stations.includes(a.sv) || !this.game.trainById(sim.id)) { this.crowd.remove(a.p); this.conductors.delete(sim.id); continue; }
         if (sim.doorWarnUntil != null || sim.doorTarget === 0 || sim.state !== 'dwell') { a.state = 'boarding'; a.boardSim = null; a.pts = [{ x: a.door.x, y: a.door.y, z: a.door.z }]; a.p.pose = 'walk'; a.cid = sim.id; }
         this.place(a); keep.push(a); continue; }
-      if (!stations.includes(a.sv)) { this.crowd.remove(a.p); continue; }
+      if (!stations.includes(a.sv)) { this.drop(a); continue; }
       if (a.delay > 0) { a.delay -= dt; a.p.pose = 'stand'; this.place(a); keep.push(a); continue; }
       if (a.state === 'waiting') {
         a.p.pose = 'stand'; a.idle += dt;
@@ -74,7 +95,7 @@ export class StationCrowds {
         if (a.idle > 8 && this.rnd() < dt * 0.02) a.p.yaw += (this.rnd() - 0.5) * 2;
         keep.push(a); continue;
       }
-      const t = a.pts[0]; if (!t) { if (a.state === 'toPlatform' || a.state === 'toDoor') { a.state = 'waiting'; a.idle = a.state === 'toDoor' ? a.idle : 0; if (a.atDoor) { a.p.yaw = a.sv.yaw + Math.atan2(a.atDoor.x - a.pos.x, a.atDoor.z - a.pos.z); } keep.push(a); } else if (a.state === 'boarding') { if (a.boardSim) a.boardSim.passengers = (a.boardSim.passengers || 0) + 1; if (a.cid) this.conductors?.delete(a.cid); this.crowd.remove(a.p); } else this.crowd.remove(a.p); continue; }
+      const t = a.pts[0]; if (!t) { if (a.state === 'toPlatform' || a.state === 'toDoor') { a.state = 'waiting'; a.idle = a.state === 'toDoor' ? a.idle : 0; if (a.atDoor) { a.p.yaw = a.sv.yaw + Math.atan2(a.atDoor.x - a.pos.x, a.atDoor.z - a.pos.z); } keep.push(a); } else if (a.state === 'boarding') { if (a.boardSim) { const L = this.ledger; if (L && a.pax && !a.boardSim.inactive) L.boardPax(a.boardSim, a.pax); else a.boardSim.passengers = (a.boardSim.passengers || 0) + 1; } if (a.cid) this.conductors?.delete(a.cid); this.crowd.remove(a.p); } else this.drop(a); continue; }
       if (a.state === 'boarding' && a.boardSim && (a.boardSim.doorTarget === 0 || a.boardSim.doors < 0.5)) { a.state = 'waiting'; a.atDoor = null; a.idle = 0; a.pts = []; a.p.pose = 'stand'; this.place(a); keep.push(a); continue; } // 9.6.2: deuren dicht → trein gemist, blijft op het perron
       const dx = t.x - a.pos.x, dz = t.z - a.pos.z, dy = t.y - a.pos.y, d = Math.hypot(dx, dz);
       const sp = a.p.speed || 1.3; a.p.pose = 'walk';
@@ -84,5 +105,5 @@ export class StationCrowds {
     }
     this.agents = keep;
   }
-  clearStation(sv) { for (const a of this.agents) if (a.sv === sv) this.crowd.remove(a.p); this.agents = this.agents.filter(a => a.sv !== sv); }
+  clearStation(sv) { for (const a of this.agents) if (a.sv === sv) this.drop(a); this.agents = this.agents.filter(a => a.sv !== sv); }
 }

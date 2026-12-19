@@ -22,11 +22,13 @@ export function installPassenger(game) {
   game.score = { conductor: 0, checks: 0, fines: 0, helped: 0, announcements: 0 };
   // interieurs + reizigers in de trein
   game.buildInteriorFor = (c, view, i) => buildInterior(c.T, view.sim.spec, i);
+  const stName = id => game.infra?.stationById?.[id]?.name || id;
   game.populateCar = (view, c, I, ci) => {
+    if (game.syncCarPax(view, c, I, ci)) return;
     const load = view.sim.load ?? 0.5; c.npcs = [];
     for (const s of I.seats) { if (rnd() > load * 0.85) continue; const p = game.crowd.spawn({ pose: 'sit', carRef: c.body, lx: s.x - s.face * 0.08, ly: s.y, lz: s.z, lyaw: s.face > 0 ? Math.PI / 2 : -Math.PI / 2 }); s.occupied = p; const tk = rnd(); p.ticket = { kind: tk < 0.82 ? 'valid' : tk < 0.9 ? 'wrongClass' : tk < 0.96 ? 'expired' : 'none', cls: I.zones.some(z => z.kind === 'first') ? 1 : 2, checked: false }; p.help = rnd() < 0.08; p.seat = s; c.npcs.push(p); }
   };
-  game.releaseTrainNPCs = (view) => { for (const c of view.cars) for (const p of c.npcs || []) game.crowd.remove(p); };
+  game.releaseTrainNPCs = (view) => { for (const c of view.cars) { for (const p of c.npcs || []) game.crowd.remove(p); c.npcs = []; c.paxNpc?.clear(); c.paxVer = null; } };
   bus.on('traffic:despawn', ({ train }) => { const v = game.views.get(train.id); if (v) game.releaseTrainNPCs(v); });
   installAssist(game); // 8.1: noodknop, navigatie, botsingsweergave
   installCityPortal(game); installCityInteract(game); installOpenWorld(game); installTramPlay(game); // 9.3: station ↔ stad, winkels in de stad
@@ -104,8 +106,8 @@ export function installPassenger(game) {
   function conductorTalk(p) {
     if (p.help && !p.helped) { const sim = game.playerTrain; const nx = sim.nextStop; const opts = nx ? [fmtTime(nx.arr || nx.dep || game.time, false), fmtTime((nx.arr || game.time) + 600, false), fmtTime((nx.arr || game.time) - 900, false)] : ['—']; bus.emit('ui:question', { q: t('cond.qArrival', { st: nx?.name || '' }), opts: opts.map((o, i) => ({ text: o, ok: i === 0 })).sort(() => rnd() - 0.5), done: (ok) => { p.helped = true; game.score.helped += ok ? 1 : 0; game.score.conductor += ok ? 40 : -10; say(ok ? 'cond.helpOk' : 'cond.helpBad', null, ok ? 'good' : 'bad'); } }); return; }
     if (p.ticket.checked) return say('cond.already');
-    const tk = p.ticket; const sim = game.playerTrain; const dest = sim.run.stops[Math.min(sim.run.stops.length - 1, sim.stopIdx + 1 + Math.floor(rnd() * 2))]?.name || sim.run.dest;
-    bus.emit('ui:ticketCheck', { ticket: { from: sim.run.origin, to: tk.kind === 'expired' ? dest : dest, cls: tk.kind === 'wrongClass' ? 2 : tk.cls, date: tk.kind === 'expired' ? 'gestern' : 'heute', none: tk.kind === 'none', inFirst: tk.cls === 1 }, done: (choice) => {
+    const tk = p.ticket; const sim = game.playerTrain; const dest = p.pax ? (p.pax.d ? stName(p.pax.d) : sim.run.dest) /* 9.7: echte bestemming */ : sim.run.stops[Math.min(sim.run.stops.length - 1, sim.stopIdx + 1 + Math.floor(rnd() * 2))]?.name || sim.run.dest;
+    bus.emit('ui:ticketCheck', { ticket: { from: p.pax?.o ? stName(p.pax.o) : sim.run.origin, to: tk.kind === 'expired' ? dest : dest, cls: tk.kind === 'wrongClass' ? 2 : tk.cls, date: tk.kind === 'expired' ? 'gestern' : 'heute', none: tk.kind === 'none', inFirst: tk.cls === 1 }, done: (choice) => {
       tk.checked = true; game.score.checks++; const right = tk.kind === 'valid' ? 'ok' : tk.kind === 'wrongClass' ? 'upgrade' : 'fine';
       if (choice === right) { game.score.conductor += 25; say('cond.checkOk', null, 'good'); } else { game.score.conductor -= 15; say('cond.checkBad', { r: t('cond.' + right) }, 'bad'); }
       if (choice === 'fine') game.score.fines++;

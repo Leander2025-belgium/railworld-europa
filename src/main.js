@@ -11,6 +11,7 @@ import { compat } from './core/compat.js';
 import { Game, loadData, loadRoute, DEFAULT_ROUTE } from './gameplay/game.js';
 import { installDriver } from './gameplay/driver.js';
 import { installPassenger } from './gameplay/passenger.js';
+import { installTrainPax } from './passengers/trainPax.js';
 import { UI } from './ui/ui.js';
 import { DispatcherUI } from './ui/dispatcher.js';
 import { Input } from './core/input.js';
@@ -54,7 +55,7 @@ class App {
     if (cfg.trainId && cfg.mode !== 'passenger' && cfg.mode !== 'dispatcher' && this.data) { const D = this.data, RI = (D.index || []).find(r => r.id === (cfg.route || D.routeId)), tr = D.trains?.trains?.find(x => x.id === cfg.trainId); if (RI && tr) { const c = compat(tr, RI, { sandbox: !!settings.sandbox || !!cfg.sandbox }); if (!c.ok) { this.ui.toast(t('compat.blocked') + ': ' + c.problems.filter(p => p.hard).map(p => t('compat.' + p.key, { m: (p.missing || p.needs || p.countries || []).join('/'), c: p.country || '' })).join(' · '), 'bad'); this.ui.menu(); return; } } }
     if (this.ui.showroom) this.ui.showroom.on = false;
     const g = this.game = new Game(document.getElementById('gl'), this.input); window.__game = g;
-    g.installMode = (gg) => { if (cfg.mode === 'driver') installDriver(gg); else if (cfg.mode !== 'dispatcher') installPassenger(gg); };
+    g.installMode = (gg) => { installTrainPax(gg); /* 9.7 */ if (cfg.mode === 'driver') installDriver(gg); else if (cfg.mode !== 'dispatcher') installPassenger(gg); };
     // 9.4 Asset Streaming 2.0 (alleen online): eerst de bestanden voor deze route + trein, met voortgang; mislukt het, dan laadt de game ze gewoon zelf
     if (globalThis.__RW_ONLINE?.mode === 'online' && cfg.mode !== 'dispatcher') { try { const PM = this.ui.packs || (this.ui.packs = new (await import('./world/packs.js')).PackManager());
       const ac = new AbortController(); const to = setTimeout(() => ac.abort(), 120000);

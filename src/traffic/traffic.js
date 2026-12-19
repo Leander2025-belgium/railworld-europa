@@ -8,6 +8,7 @@ import { SUPPLY } from '../physics/consist.js';
 import { aiControl, currentLimit } from './driverAI.js';
 import { trainSpec, profilePos } from './timetable.js';
 import { Interlocking } from '../signalling/interlocking.js';
+import { PaxLedger } from '../passengers/ledger.js';
 
 let UID = 0;
 export class TrainSim {
@@ -32,7 +33,7 @@ export class TrafficSim {
     this.ilk = ctx.ilk || new Interlocking(ctx.infra); ctx.ilk = this.ilk;
     this.ctx.tsr = this.ctx.tsr || []; this.ctx.adhesion = 1; this.ctx.allTrains = () => this.trains; // 9.2: voor conflictdetectie in het netwerk
     this.manual = new Set(); this.holds = new Map(); this.listeners = []; this.time = 0; this.runIdx = 0; this.rng = new Rng(opts.seed ?? 11);
-    this.maxTrains = opts.maxTrains ?? 70; this.log = [];
+    this.maxTrains = opts.maxTrains ?? 70; this.log = []; this.ledger = new PaxLedger(this); // 9.7: persistente reizigers
     for (const d of [1, -1]) ctx.infra['sig' + d] = ctx.infra.signals.filter(s => s.dir === d && s.kind !== 'distant').sort((a, b) => d * (a.s - b.s));
   }
   on(fn) { this.listeners.push(fn); }
@@ -65,8 +66,8 @@ export class TrafficSim {
     } else if (!this.placeAtStation(t, run.stops[0], true)) return null;
     run.spawned = true; this.add(t); return t;
   }
-  add(t) { this.trains.push(t); this.byId.set(t.id, t); this.ilk.updateOccupancy(this.trains); this.emit('spawn', t); this.magInit(t); }
-  remove(t, why) { t.inactive = true; this.trains = this.trains.filter(x => x !== t); this.byId.delete(t.id); this.emit('despawn', { train: t, why }); }
+  add(t) { this.ledger.seed(t); this.trains.push(t); this.byId.set(t.id, t); this.ilk.updateOccupancy(this.trains); this.emit('spawn', t); this.magInit(t); }
+  remove(t, why) { t.inactive = true; this.ledger.release(t); this.trains = this.trains.filter(x => x !== t); this.byId.delete(t.id); this.emit('despawn', { train: t, why }); }
   // 9.3: nieuwe dienstdag (na slapen): alle treinen weg, ritten opnieuw volgens de dienstregeling op tijdstip T opwarmen
   resetDay(T) {
     for (const t of this.trains.slice()) this.remove(t, 'newday');
@@ -136,7 +137,7 @@ export class TrafficSim {
     // 9.6.2 Door System 6.0: looptijden per deurtype; vóór het sluiten eerst een waarschuwing (zoemer, knipperende knoppen), deuren blijven dan nog open
     if (t.doorTarget !== t.doors) { const DP = t.doorProf || (t.doorProf = doorProfile(t.spec));
       if (t.doorTarget < t.doors && t.doors >= 1 && t.doorWarnUntil == null && DP.warn > 0) { t.doorWarnUntil = T + DP.warn; this.emit('doorsWarn', t); }
-      if (!(t.doorTarget < t.doors && t.doorWarnUntil != null && T < t.doorWarnUntil)) { t.doors = clamp(t.doors + Math.sign(t.doorTarget - t.doors) * dt / (t.doorTarget > t.doors ? DP.open : DP.close), 0, 1); if (t.doors === t.doorTarget) { t.doorWarnUntil = null; if (t.doors) t.doorsOpenAt = T; this.emit(t.doors ? 'doorsOpen' : 'doorsClosed', t); } } }
+      if (!(t.doorTarget < t.doors && t.doorWarnUntil != null && T < t.doorWarnUntil)) { t.doors = clamp(t.doors + Math.sign(t.doorTarget - t.doors) * dt / (t.doorTarget > t.doors ? DP.open : DP.close), 0, 1); if (t.doors === t.doorTarget) { t.doorWarnUntil = null; if (t.doors) { t.doorsOpenAt = T; this.ledger.doorsOpen(t); } this.emit(t.doors ? 'doorsOpen' : 'doorsClosed', t); } } }
     else if (t.doorWarnUntil != null && t.doorTarget >= 1) t.doorWarnUntil = null; // heropend tijdens de waarschuwing (bv. deur geblokkeerd)
     // besturing
     if (!t.player || t.autopilot) {
@@ -200,7 +201,7 @@ export class TrafficSim {
     if (!t.run.freight) t.doorTarget = 1; else if (stop.dep == null) { t.doorTarget = 0; }
     this.emit('arrive', { train: t, stop, idx: t.stopIdx });
   }
-  departReady(t) { t.served.add(t.stopIdx); t.state = 'run'; const prev = t.nextStop; t.stopIdx++; t.departedAt = this.time; this.emit('depart', { train: t, stop: prev }); }
+  departReady(t) { this.ledger.depart(t); t.served.add(t.stopIdx); t.state = 'run'; const prev = t.nextStop; t.stopIdx++; t.departedAt = this.time; this.emit('depart', { train: t, stop: prev }); }
   // speler-trein: handmatig vertrek
   playerServe(t) { if (t.state === 'dwell') this.departReady(t); }
   // ---------- automatische treindienstleiding ----------

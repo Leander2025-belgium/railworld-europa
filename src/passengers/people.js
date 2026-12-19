@@ -31,7 +31,7 @@ export class Crowd {
   }
   // nieuwe persoon (wereldcoördinaten)
   spawn(o = {}) {
-    const r = this.rnd; const child = r() < 0.07;
+    const r = o.seed != null ? mulberry(o.seed) : this.rnd; const child = o.child ?? r() < 0.07; // 9.7: seed = vast uiterlijk van een reiziger (station ↔ trein)
     const p = { id: Math.floor(r() * 1e9), x: 0, y: 0, z: 0, yaw: 0, phase: r() * 6, speed: 0, pose: 'stand', h: child ? 0.62 + r() * 0.12 : 0.92 + r() * 0.14, w: 0.92 + r() * 0.2,
       skin: SKIN[Math.floor(r() * SKIN.length)], shirt: SHIRT[Math.floor(r() * SHIRT.length)], pants: PANTS[Math.floor(r() * PANTS.length)], hair: HAIR[Math.floor(r() * HAIR.length)], hairOn: r() < 0.9,
       acc: child ? null : (r() < 0.25 ? 'suitcase' : r() < 0.45 ? 'bag' : r() < 0.6 ? 'backpack' : null), accCol: ACC[Math.floor(r() * ACC.length)], visible: true, ...o };
