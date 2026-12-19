@@ -1,0 +1,9 @@
+OK  station Oostende {"cc":"BE","deps":["DPF 3149 → Brugge sp 1"]}
+OK  frontdisplay "{\"kind\":\"front\",\"badge\":\"DPF 3149\",\"lines\":[\"Brugge\"],\"pages\":[[\"Brugge\"]],\"scroll\":\"\"}"
+OK  benedendek true
+OK  bovendek true
+OK  vertrekprocedure {"v":14,"doors":0,"warn":true,"tracOpen":0,"prof":"plug"}
+OK  stop Brugge {"st":"brugge","v":0,"doors":1,"open":10,"sides":[1],"offPf":0,"emerg":0,"maxV":157,"alighting":12,"events":["doorsWarn","doorsClosed","doorsOpen"]}
+OK  uitstappen {"alighting":12,"agents":31,"leaving":30}
+OK  JS-fouten []
+ALLES GESLAAGD

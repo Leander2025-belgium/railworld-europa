@@ -1,4 +1,46 @@
-# Testoverzicht – RAILWORLD EUROPE 9.6.2 (oudere secties onderaan)
+# Testoverzicht – RAILWORLD EUROPE 9.7 (in ontwikkeling; oudere secties onderaan)
+
+## 9.7 The Living Railway Revolution (branch `living-railway-97`, 2026-12-19)
+Alles is werkelijk uitgevoerd in de ontwikkelomgeving: Linux-container, Node 22, Chromium met **SwiftShader (software-rendering)**.
+Mobiele tests zijn **emulatie** (Playwright-toestelprofielen), geen echte hardware. Er is geen echte GPU getest.
+Ruwe resultaten en beelden: `docs/tests-9.7/`.
+
+**Regressielijst §36**
+
+| Onderdeel | Test | Resultaat |
+|---|---|---|
+| Unit tests | `npm test` | 483/483 geslaagd (was 475 in 9.6.2; +8 voor 9.7) |
+| Platformtests | `platform-server`: `npm test` (PostgreSQL 16) | 46/46 geslaagd; nieuw: `mail97` (4), migratie 9.6.2→9.7 |
+| 175 routes, 1 u AI-verkeer om 8u | Node-simulatie | SPAD's 0 → 0, aankomsten 10 341 → 10 318 (−0,2 %), geen fouten |
+| OSM-snelheidsprofielen | `tools/speed/validate-osm.mjs` | 26/26 routes ok, 0 SPAD's (incl. Brussel–Keulen, 21 aankomsten) |
+| PZB + HUD | `e2e/pzb961` (Berlin–Hannover, 20 min, 257 km), `e2e/hud961` | 0 PZB-noodremmingen, HUD nooit boven de PZB-bewaking; HUD-opnamen desktop/tablet/telefoon |
+| ETCS, warmStart, beveiliging per land | unit tests `signalling92`, `authority961` (incl. protFleet), `details962` | geslaagd (deel van `npm test`) |
+| Brussel–Keulen, internationale overgang BE→DE | `validate-osm` (route brussel-koeln) | 0 SPAD's |
+| Oostende–Brugge M7, in-/uitstappen, zitten, staan, overstap | `e2e/living97` | alle 6 stappen geslaagd, 0 JS-fouten (zie hieronder) |
+| Conducteur, deuren, uitstappen, dag/nacht/regen | `e2e/field962` (22u helder, 13u lichte regen) | beide geslaagd, 0 JS-fouten |
+| M7 exterieur/interieur, WebGL2 en WebGPU | `e2e/m7_96` | beide geslaagd, 0 fouten |
+| Lange rit, geheugen | `e2e/texleak95` (8 min, 18,7 km) | geen lek: 172 → 186 → 177 renderer-texturen |
+| Mobiel WebGL2 en WebGPU (emulatie: iPhone 13, Pixel 7, iPad Pro 11) | `e2e/mobile95` | 30/30 en 30/30 geslaagd |
+| Tunnel | `e2e/tunnel81`, 9.6.2 en 9.7 | zie `docs/tests-9.7/tunnel/` |
+| Cloud Save | unit `cloudsave94`, `living97` | geslaagd; recent/favorieten gesynchroniseerd, v1 blijft werken |
+| Account, licentie, winkel-testmodus, downloadcentrum, SMTP-testtransport | platformtests | geslaagd |
+| DB-back-up, serverupdate en rollback | sandbox 9.6.2 → 9.7 → 9.6.2 → 9.7 | geslaagd; dump vóór elke update; zie `docs/UPDATE-97.md` |
+| Multiplayer multi-client en reconnect | – | **niet getest: multiplayer bestaat niet** (P3 niet gebouwd) |
+
+**Living Passengers 7.0 in de echte game** (`tests/e2e/living97.cjs`, M7 Oostende → Gent-Sint-Pieters, 8u):
+- 544 reizigers in het register; 339–347 NPC's in de wagens, 0 in de verkeerde wagen of op de verkeerde zitplaats.
+- Brugge: 96–103 uitstappers (verschilt per run door de vraagvariatie), 0 aan een verkeerd station, 30 zichtbaar uitstappend
+  plus 4–7 zichtbare overstappers naar hun aansluiting.
+- Na Brugge: treinmassa = leeggewicht + reizigers (bv. 448,3 t gemeten = 448,3 t verwacht), 279–283 identiteiten behouden.
+- Zichtbare instappers: 1–2 van 4–6 stappen zelf in vóór vertrek; de rest wordt bij vertrek in het register ingestapt.
+
+**Vergelijking 9.6.2 ↔ 9.7** (§37, `tests/e2e/compare_versions.cjs` met `SET=v97`, identieke standpunten):
+27 beeldparen in `docs/tests-9.7/vergelijking/` (M7 cabine/achtervolg/drone/voor/zij, beide dekken, Oostende, Brugge,
+Antwerpen, Luik, Frankfurt, landschap, nacht, regen, sneeuw), plus de koplampvergelijking in `docs/tests-9.7/licht/`
+en hoofdmenu/RailPhone/mobiele HUD in `docs/tests-9.7/ui/`. Zichtbare verschillen:
+- in machinistmodus zitten er nu reizigers in de M7 (in 9.6.2 leeg);
+- 's nachts is het spoor vóór de trein niet meer wit overbelicht.
+De andere standpunten zijn vrijwel identiek; 9.7 wijzigt geen stations, landschappen of weer.
 
 Alle resultaten zijn echt uitgevoerd in de ontwikkelomgeving: Linux-container, Node 22, Chromium met **SwiftShader (software-rendering)**. Er is geen echte GPU, geen Safari, geen macOS/M4, geen Windows en geen smartphone gebruikt. FPS-waarden uit deze omgeving zeggen niets over echte hardware.
 

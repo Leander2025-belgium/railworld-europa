@@ -1,0 +1,141 @@
+{
+ "label": "dag",
+ "hour": 13,
+ "weather": "lightRain",
+ "steps": [
+  [
+   "station Oostende",
+   {
+    "cc": "BE",
+    "deps": [
+     "DPF 3847 → Brugge sp 1",
+     "L 1815 → Brussel-Zuid sp 1",
+     "IC 517 → Eupen sp 1",
+     "L 1817 → Brussel-Zuid sp 1"
+    ]
+   },
+   true
+  ],
+  [
+   "frontdisplay",
+   "{\"kind\":\"front\",\"badge\":\"DPF 3847\",\"lines\":[\"Brugge\"],\"pages\":[[\"Brugge\"]],\"scroll\":\"\"}",
+   true
+  ],
+  [
+   "benedendek",
+   true,
+   true
+  ],
+  [
+   "bovendek",
+   true,
+   true
+  ],
+  [
+   "vertrekprocedure",
+   {
+    "v": 13,
+    "doors": 0,
+    "warn": true,
+    "tracOpen": 0,
+    "prof": "plug"
+   },
+   true
+  ],
+  [
+   "stop Brugge",
+   {
+    "st": "brugge",
+    "v": 0,
+    "doors": 1,
+    "open": 10,
+    "sides": [
+     1
+    ],
+    "offPf": 0,
+    "emerg": 0,
+    "maxV": 157,
+    "alighting": 12,
+    "events": [
+     "doorsWarn",
+     "doorsClosed",
+     "doorsOpen"
+    ]
+   },
+   true
+  ],
+  [
+   "uitstappen",
+   {
+    "alighting": 12,
+    "agents": 47,
+    "leaving": 30
+   },
+   true
+  ],
+  [
+   "JS-fouten",
+   [],
+   true
+  ]
+ ],
+ "shots": {
+  "1_hal_vertrekbord": {
+   "via": "page",
+   "mean": 107.5,
+   "sd": 52.2,
+   "dark": 0,
+   "black": false
+  },
+  "2_perronbord": {
+   "via": "page",
+   "mean": 88.4,
+   "sd": 36.6,
+   "dark": 0.025,
+   "black": false
+  },
+  "3_frontdisplay": {
+   "via": "page",
+   "mean": 90.1,
+   "sd": 43.9,
+   "dark": 0.012,
+   "black": false
+  },
+  "4_benedendek": {
+   "via": "page",
+   "mean": 137.8,
+   "sd": 52.2,
+   "dark": 0.023,
+   "black": false
+  },
+  "5_bovendek": {
+   "via": "page",
+   "mean": 152,
+   "sd": 51.5,
+   "dark": 0.002,
+   "black": false
+  },
+  "6_cabine": {
+   "via": "page",
+   "mean": 93.5,
+   "sd": 71.3,
+   "dark": 0.267,
+   "black": false
+  },
+  "7_rit_cabine": {
+   "via": "page",
+   "mean": 76.5,
+   "sd": 59.8,
+   "dark": 0.305,
+   "black": false
+  },
+  "8_deuren_perronkant": {
+   "via": "page",
+   "mean": 87.2,
+   "sd": 54.2,
+   "dark": 0.01,
+   "black": false
+  }
+ },
+ "fail": 0
+}
