@@ -1,5 +1,74 @@
 # Changelog
 
+## 9.6.2 – THE DETAILS UPDATE (branch `details-update-962`; geen publieke volledige ZIP)
+Alleen de game is gewijzigd; `platform-server/` en `deploy/` niet. Serverupdate: `docs/UPDATE-962.md`. Tests: `TESTS.md` (sectie 9.6.2). Beperkingen: `LIMITATIONS.md` (sectie 9.6.2). Beelden: `docs/tests-9.6.2/`.
+Bestaande systemen zijn verbeterd, niet gedupliceerd. De treinbeveiliging is nergens uitgeschakeld of versoepeld.
+
+**Treindisplays** (`src/trains/displays.js`, `view.js`)
+- Frontdisplay aan de stuurstandkant, zijdisplays per rijtuig, binnenscherm.
+- Inhoud uit de echte rit: bestemming, treinnummer, volgende halte, via, vertraging, eindpunt, afgeschafte rit.
+- LED-weergave met lopende tekst, helderheid dag/nacht/tunnel, stijlen BE/NL/DE/FR (+ terugval).
+- Spelersritten toonden "D 0" (nummer 0): nu categorie en nummer uit de rit-id.
+
+**Stationsborden** (`src/stations/boards.js`, `stations.js`, `concourse.js`)
+- Halborden vertrek en aankomst, perronborden met groot spoornummer.
+- Via en status wisselen om de 4 s; afgeschafte ritten doorstreept; spoorwijziging, "binnenkomend", "instappen", vertraging in de taal van het station.
+- Goederentreinen staan niet meer op reizigersborden.
+- **Oorzaak taalfout (Oostende Duits/Frans):** de stations in de infrastructuur hadden geen land (`cc`) en coördinaten. Opgelost in `src/railway/infra.js`.
+- Antwerpen, Frankfurt, Liège en Oostende: het oude oranje vlak hing achter de galerij (onzichtbaar). Nu een staand portaal met twee borden.
+
+**Omroepen** (`src/audio/announcer.js`, `audio.js`, `game.js`, `passenger.js`)
+- Eén wachtrij met prioriteiten (info / dienst / veiligheid), geen overlap, geen herhaling (sleutel + cooldown), verlopen meldingen vallen weg.
+- Aparte kanalen station / trein / cabine: alleen hoorbaar waar de speler is.
+- Vroeger brak `speechSynthesis.cancel()` de lopende omroep af.
+- Nieuwe teksten (NL/FR/DE/EN): binnenkomende trein, vertraging, afgeschaft, "let op de opening", "vergeet niets".
+
+**Train Lighting 3.0** (`view.js`, `game.js`, `cab.js`, `driver.js`)
+- Witte frontlichten aan de leidende kant, rode sluitlichten aan de achterkant, ook na kopmaken.
+- Uit / dimlicht / grootlicht (L); lichtbundel in mist; natte rails glanzen meer.
+- **Fout:** de koplamp-spot wees bij rijrichting −1 naar achteren. Opgelost.
+- GLB-lampglazen brandden op elk rijtuig; de cabineschakelaar toonde wit en rood tegelijk. Beide opgelost.
+- **Nachtcabine:** dimbare instrumenten (N: 100/65/35 %), verlichte knoppen, leeslamp, gloed, ruitreflectie.
+
+**Door System 6.0 en Boarding 2.0** (`src/trains/doors.js`, `traffic.js`, `view.js`, `crowd.js`)
+- Deurtypes per trein: plug / S-Bahn / hogesnelheid / schuif / draai / geen; eigen tijden.
+- Sluitwaarschuwing met zoemer en knipperende knoppen; deuren individueel en gespreid; selectieve vrijgave alleen langs het perron.
+- Tractie geblokkeerd tot de deuren dicht zijn; de vertrekmoment van de AI blijft gelijk.
+- Reizigers verzamelen bij de deuren, laten eerst uitstappen, stappen niet meer in tijdens de waarschuwing.
+- Conducteur op het perron (fluitje in BE/FR/LU/NL/IT); synthetisch fluitsignaal.
+
+**Sound 5.0 en Tunnel 3.0** (`src/audio/audio.js`, `src/audio/ambience.js`, `src/world/tunnelLight.js`)
+- Tunnelecho (vertraging met terugkoppeling volgens de tunneldiepte).
+- Branding en meeuwen aan de Belgische kust (Oostende); vogels overdag bij droog weer; voetstappen van de speler.
+- **Fout:** AI-geluid nam de eerste 6 treinen in lijstvolgorde, niet de dichtstbijzijnde, en bronnen bleven op hun laatste volume hangen. Nu de 6 dichtstbijzijnde binnen 900 m; de rest wordt vrijgegeven.
+- Alle nieuwe klanken zijn synthetisch (Web Audio); de 10 echte opnames blijven ongewijzigd.
+- Tunnel: geleidelijke oogadaptatie in en uit de tunnel, begrensd zodat er nooit een witte flits ontstaat.
+
+**QoL, laadscherm, hoofdmenu** (`src/ui/recent.js`, `manual.js`, `ui.js`, `main.js`, `index.html`)
+- Recente ritten in het hoofdmenu (direct opnieuw starten) en favoriete routes (★) in de ritkeuze.
+- Bevestiging vóór het verlaten van een niet-opgeslagen rit (pauzemenu en sluiten van het tabblad).
+- HUD-grootte (75–150 %); autosave elke 5 min (was 2 min).
+- Handleiding per treintype in de collectie, afgeleid uit de treingegevens. De beveiligingsregel toonde altijd "PZB 90"; nu de echte systemen van de trein.
+- Laadscherm: trein, van → naar, afstand, stations, weer (echte ritgegevens). Hoofdmenu: "9.6.2 · The Details Update".
+- Meldingen van tram, navigatie en hotel waren alleen in het Nederlands. Nu in 5 talen.
+
+**Bugfixes (gereproduceerd in de verkeerssimulatie)**
+- **2 warmStart-SPAD's** (osnabrueck-amersfoort, rotterdam-amsterdam):
+  - een rijdend opgewarmde trein werd 5 m vóór een sein geplaatst dat pas daarna rood werd;
+  - nu wordt de beginsnelheid zo begrensd dat de trein vóór het eerste rode sein kan stoppen (`warmSafeSpeed`).
+- **Brussel–Keulen, AI-treinen vast bij de grens:**
+  - een goederentrein van 517 t met één loc (adhesie ≈100 kN) kon de helling bij Aken (≈30 ‰, hellingskracht ≈150 kN) niet op;
+  - daardoor stonden 12 treinen achter hem vast;
+  - nu rijden zware AI-goederentreinen met dubbel- of drievoudige tractie, zoals in werkelijkheid (`src/traffic/banking.js`).
+- **Bern–Lausanne (SPAD die verscheen na de vorige fix):**
+  - de AI-remcurve gebruikte alleen de helling op de huidige plek;
+  - een zware goederentrein die bergop naderde en vlak vóór het rode sein de afdaling in reed, remde te laat;
+  - de remcurve kijkt nu vooruit naar de steilste afdaling binnen de remweg (`aheadDown`).
+- **Wit scherm vóór een trein met koplampen 's nachts** (gevonden in vergelijkingspaar 20, Frankfurt Hbf 22 h):
+  - de koplampspot zet de grond vlak vóór de trein op extreme HDR-waarden; de bloom smeerde dat over het hele beeld;
+  - in 9.6.1 gebeurde hetzelfde aan de achterkant, omdat de spot daar bij rijrichting −1 op de verkeerde kop zat;
+  - nu begrenst de renderer 's nachts de luminantie die de bloom ingaat (`bloomCap`, WebGL2 en WebGPU); overdag verandert niets.
+
 ## 9.6.1 – INTELLIGENT DRIVING SYSTEM (branch `intelligent-driving-961`; geen publieke volledige ZIP)
 Alleen de game is gewijzigd; `platform-server/` en `deploy/` niet. Serverupdate: `docs/UPDATE-961.md`. Tests: `TESTS.md` (sectie 9.6.1). Beperkingen: `LIMITATIONS.md` (sectie 9.6.1). Beelden: `docs/tests-9.6.1/`.
 

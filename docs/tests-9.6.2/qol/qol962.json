@@ -1,0 +1,73 @@
+{
+ "steps": [
+  [
+   "menuversie",
+   "9.6.2",
+   true
+  ],
+  [
+   "hudScale",
+   "1.25",
+   true
+  ],
+  [
+   "laadscherm",
+   "Oostende → Brugge Oostende – Brugge – Gent – Brussel · 21.9 km · 2 stations · Weer: Lichte regen",
+   true
+  ],
+  [
+   "recent opgeslagen",
+   [
+    "oostende-brussel/passenger"
+   ],
+   true
+  ],
+  [
+   "omroepen",
+   {
+    "boarded": true,
+    "plays": [
+     "station:dp|oostende|IC 507",
+     "train:wel|IC 507"
+    ]
+   },
+   true
+  ],
+  [
+   "verlaatbevestiging",
+   {
+    "save": true,
+    "go": true,
+    "back": true,
+    "txt": "⚠ De rit is niet opgeslagen. Toch naar het hoofdmenu?"
+   },
+   true
+  ],
+  [
+   "terug naar pauzemenu",
+   true,
+   true
+  ],
+  [
+   "na opslaan niet onopgeslagen",
+   false,
+   true
+  ],
+  [
+   "menu: recente ritten + verder spelen",
+   {
+    "hidden": false,
+    "n": 1,
+    "txt": "RECENTE RITTEN Oostende – Brugge – Gent – Brussel Passagier · NMBS M6 + HLE 18 · →",
+    "cont": true
+   },
+   true
+  ],
+  [
+   "JS-fouten",
+   [],
+   true
+  ]
+ ],
+ "fail": 0
+}

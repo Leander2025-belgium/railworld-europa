@@ -77,12 +77,22 @@ export function targetsAhead(ctx, t, range = 7000) {
   return out;
 }
 
+// steilste afdalende helling (positief getal) over de geschatte remweg vooruit; elke ~2 s herberekend per trein
+export function aheadDown(ctx, t, v) {
+  const r = ctx?.route; if (!r?.grade || !(v > 3)) return 0;
+  if (t._dnC != null && Math.abs((t._dnS ?? 0) - t.sFront) < 60) return t._dnC;
+  const reach = Math.min(3000, v * v / (2 * 0.2) + 200); let m = 0;
+  for (let d = 0; d <= reach; d += 100) { const g = -r.grade(t.sFront + t.dir * d) * t.dir; if (g > m) m = g; }
+  t._dnC = m; t._dnS = t.sFront; return m;
+}
 // AI-hendel: geeft {power, brake} (0..1)
 export function aiControl(ctx, t, opts = {}) {
   const ph = t.phys, v = Math.max(0, ph.v * 1), spec = t.spec.phys;
   if (ph.v < -0.05) return { power: 0, brake: 1 }; // terugrollen voorkomen (bv. vastgelopen op een helling)
   // werkelijk haalbare vertraging: remkracht is gedimensioneerd op de leeg-massa; beladen massa en afdalende helling verminderen ze
-  const down = 9.81 * Math.max(0, -(t.gradeNow || 0)), mRatio = ph.mass > 0 ? Math.min(1, spec.massT * 1000 / ph.mass) : 1;
+  // 9.6.2: steilste afdaling binnen de remweg vooruit (niet alleen de huidige helling). Een zware goederentrein die bergop
+  // nadert en net vóór het rode sein de afdaling in rijdt, plande anders met te veel remvermogen (Bern–Lausanne, Vauderens).
+  const down = 9.81 * Math.max(0, -(t.gradeNow || 0), aheadDown(ctx, t, v)), mRatio = ph.mass > 0 ? Math.min(1, spec.massT * 1000 / ph.mass) : 1;
   const effDec = Math.max(0.15, spec.serviceDecel * mRatio - down);
   const bOwn = Math.max(0.12, Math.min(0.55, spec.serviceDecel * 0.6 * mRatio) - down) * (ctx.adhesion < 0.8 ? 0.75 : 1);
   const A = t.atpAuth, C = A?.curve; // 9.6.1: nooit scherper plannen dan de remcurve van de actieve beveiliging // 9.6.1: bewaakte snelheid van de treinbeveiliging (PZB-curve, LZB, nationaal systeem) – zelfde bron als de HUD

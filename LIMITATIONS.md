@@ -1,4 +1,45 @@
-# Bekende beperkingen – RAILWORLD EUROPE 9.6 (oudere secties onderaan)
+# Bekende beperkingen – RAILWORLD EUROPE 9.6.2 (oudere secties onderaan)
+
+## 9.6.2 THE DETAILS UPDATE: wat (nog) niet of slechts gedeeltelijk werkt
+
+**Displays en borden**
+- "Nieuwe bestemming" op de treindisplays verschijnt alleen als een rit een andere geplande bestemming heeft (`run.destPlanned`). Geen enkele gebeurtenis zet dat veld nu; de weergave is getest met een unit-test, niet in een echte rit.
+- De borden tonen de dienstregeling van de simulatie. In de modus Live (iRail e.d.) worden de borden met live data gevuld, maar **stationsomroepen worden dan bewust niet afgespeeld** (de live treinen rijden niet in de simulatie).
+- Halborden in staande portalen: alleen in de grote stations met een concourse (Antwerpen, Frankfurt, Liège, Oostende). Andere stations hebben perronborden.
+
+**Omroepen**
+- Spraak gebruikt de spraaksynthese van de browser/het systeem. Stemmen en uitspraak verschillen per toestel; zonder geïnstalleerde stem voor een taal valt de browser terug op een andere stem.
+- Talen van de omroepteksten: NL/FR/DE/EN. Andere landen vallen terug op Engels.
+
+**Verlichting en nachtcabine**
+- De lichtbundel in mist en de ruitreflectie zijn benaderingen (een additieve kegel en een vlak), geen volumetrische belichting of echte spiegeling.
+- Grootlicht/dimlicht schakelt de speler; AI-treinen rijden altijd met dimlicht.
+- **Bloom 's nachts:** de bloom-invoer is begrensd (`bloomCap`). Daardoor wordt het beeld niet meer wit, maar wie vlak vóór een trein met koplampen staat, ziet nog wel een sterke gloed over het grote, fel verlichte grondvlak. De koplampspot is één lichtbron zonder fotometrisch lichtprofiel, dus de grond vlak vóór de neus wordt feller dan in werkelijkheid.
+
+**Deuren en reizigers**
+- Reizigers zoeken in de trein geen zitplaats en blijven niet staan bij een volle trein. Ze verdwijnen bij het instappen in de trein (zoals in 9.6.1). In-trein-zitplaatsen: niet gedaan.
+- Bezetting per station en tijdstip gebruikt de bestaande drukte-logica (spits/dal); niet opnieuw gekalibreerd.
+- Het fluitje van de conducteur en de nieuwe omgevingsklanken (meeuwen, vogels, branding, voetstappen) zijn synthetisch (Web Audio), geen opnames.
+
+**Geluid**
+- Wisselgeluid gebruikt het bestaande klikgeluid (sneller op wissels in stations). Geen aparte wisselopname.
+- Kustgeluid alleen voor de Belgische kust (lijn De Panne – Knokke). Andere kusten (NL, DK, FR) hebben het nog niet.
+
+**Tunnel**
+- Tunnelverlichting, nisjes en nooduitgangsborden bestonden al (9.0). In 9.6.2 is alleen de oogadaptatie toegevoegd; er zijn geen nieuwe noodverlichtingsmodellen.
+
+**QoL**
+- Recente ritten en favorieten worden **lokaal** in de browser bewaard (`localStorage`), niet met het account gesynchroniseerd. Cloud Save synchroniseert saves zoals in 9.4.
+- Toetsen herdefiniëren bestond al (Instellingen → Toetsen). "Direct in de cabine of reizigersruimte starten" is de bestaande keuze tussen machinist- en reizigersmodus.
+
+**Bugfixes en AI**
+- Dubbel-/drievoudige tractie voor zware goederentreinen is een modelkeuze (trekkracht, vermogen en adhesiegewicht × aantal locs, plus 86 t per extra loc). De opdruklocs worden niet apart getekend.
+- De AI-remcurve kijkt vooruit naar afdalingen binnen de remweg (max. 3 km). Ze is daarmee voorzichtiger op hellingen; enkele routes hebben 1–4 aankomsten minder per uur (zie `TESTS.md`).
+
+**Niet getest**
+- Echte telefoons en echte GPU's: alleen emulatie (SwiftShader). Geen fps-claims.
+- Frametijden in de emulatie zijn in deze container veel trager dan bij eerdere metingen; 9.6.1 en 9.6.2 meten hier gelijk (zie `TESTS.md`). Dat zegt niets over echte toestellen.
+- Het echte Wheaterflow-systeem: alleen de Docker-sandbox met dezelfde scripts.
 
 ## 9.6.1 INTELLIGENT DRIVING SYSTEM: benaderingen en grenzen
 

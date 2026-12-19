@@ -1,5 +1,6 @@
 // Autonoom treinverkeer (puur): AI-treinen volgen de dienstregeling, stoppen aan haltes, openen/sluiten deuren,
 // wachten voor rode seinen; een automatische treindienstleider stelt rijwegen in en regelt inhalingen.
+import { maxUphill, locosNeeded, multiLocoSpec } from './banking.js';
 import { doorProfile } from '../trains/doors.js';
 import { clamp, Rng } from '../core/util.js';
 import { TrainPhysics, SteamBoiler } from '../physics/trainPhysics.js';
@@ -37,7 +38,9 @@ export class TrafficSim {
   on(fn) { this.listeners.push(fn); }
   emit(type, data) { for (const f of this.listeners) { try { f(type, data); } catch (e) { console.error(e); } } }
   // ---------- spawnen ----------
-  createTrain(run) { const spec = trainSpec(this.catalog, run.typeId); const hour = Math.floor((this.time % 86400) / 3600); run.load = run.freight ? 1 : (hour >= 6 && hour < 9) || (hour >= 16 && hour < 19) ? 0.85 : 0.45 + this.rng.range(-0.15, 0.15); const t = new TrainSim(run, spec); return t; }
+  createTrain(run) { let spec = trainSpec(this.catalog, run.typeId); if (run.freight && spec?.phys) spec = this.freightTraction(run, spec); const hour = Math.floor((this.time % 86400) / 3600); run.load = run.freight ? 1 : (hour >= 6 && hour < 9) || (hour >= 16 && hour < 19) ? 0.85 : 0.45 + this.rng.range(-0.15, 0.15); const t = new TrainSim(run, spec); return t; }
+  // 9.6.2: dubbeltractie/opdrukloc bij steile hellingen (zie banking.js)
+  freightTraction(run, spec) { if (run._locos == null) { const R = this.ctx.route, st = run.stops || [], sA = run.startEdge ? run.edgeStart : st[0]?.s, sB = run.endEdge ? run.edgeEnd : st[st.length - 1]?.s; const mass = (spec.phys.massT + (spec.phys.payloadT || 0)) * 1000; run._locos = sA == null || sB == null ? 1 : locosNeeded(spec, mass, maxUphill(R, run.dir, sA, sB)); } return multiLocoSpec(spec, run._locos); }
   intervalFree(dir, s, len, margin = 400, except = null) {
     if (this.ctx.net?.blocks?.(dir, Math.min(s, s - dir * len) - margin, Math.max(s, s - dir * len) + margin)) return false; // 9.2: vastgelegd tegenspoortraject
     for (const o of this.trains) { if (o.dir !== dir || o === except || o.inactive) continue; const a0 = Math.min(o.sFront, o.rearS) - margin, a1 = Math.max(o.sFront, o.rearS) + margin; const b0 = Math.min(s, s - dir * len), b1 = Math.max(s, s - dir * len); if (!(b1 < a0 || b0 > a1)) return false; }
@@ -91,9 +94,12 @@ export class TrafficSim {
       t.sFront = s; t.phys.v = Math.min(p.v, t.spec.phys.vmax / 3.6 * 0.9);
       // treinen binnen stationszones het juiste spoor geven
       for (const st of this.ctx.infra.stations) { if (Math.abs(st.s - s) < st.platLen / 2 + st.maxTrans + 300) { const stop = run.stops.find(x => x.station === st.id); const tr = stop ? (st.tracks.find(x => x.id === stop.trackId) || this.ctx.infra.mainTrack(st, t.dir)) : this.ctx.infra.mainTrack(st, t.dir); if (this.ilk.trackFree(tr)) t.assign[st.id] = tr; } }
-      run.spawned = true; this.add(t);
+      run.spawned = true; this.add(t); (this._warmRun || (this._warmRun = [])).push(t);
     }
     this.ilk.updateOccupancy(this.trains); this.ilk.updateAspects();
+    // 9.6.2: een rijdend opgewarmde trein kon vlak (5 m) voor een sein geplaatst worden dat pas na het berekenen van alle seinbeelden
+    // rood werd: SPAD in de eerste stap. Snelheid zo begrenzen dat de trein vóór het eerste rode sein kan stoppen (beveiliging blijft actief).
+    for (const t of this._warmRun || []) warmSafeSpeed(t, this.ctx.infra['sig' + t.dir], this.ctx.infra); this._warmRun = null;
   }
   // ---------- PZB-magneten ----------
   magInit(t) { const ms = this.ctx.infra.magnets[t.dir]; t.magIdx = 0; while (t.magIdx < ms.length && t.dir * (ms[t.magIdx].s - t.sFront) < 0) t.magIdx++; }
@@ -262,3 +268,12 @@ export class TrafficSim {
   snapshot() { return { time: this.time, trains: this.trains.map(t => t.snapshot()), manual: [...this.manual], holds: [...this.holds.entries()], spawned: this.runs.filter(r => r.spawned).map(r => r.id), ilk: this.ilk.snapshot(), tsr: this.ctx.tsr }; }
 }
 function currentLimitSafe(ctx, t) { try { return currentLimit(ctx, t); } catch (e) { return 80; } }
+// 9.6.2: veilige beginsnelheid na warmStart: remweg (0,5 m/s², 40 m marge) moet vóór het eerste Hp0-sein binnen 3 km liggen.
+// Seinen waarvoor de trein toch niet kan stoppen (< 25 m) zetten de trein stil; de seinlogica laat hem daarna normaal vertrekken.
+export function warmSafeSpeed(t, sigs, inf = null, dec = 0.5) {
+  if (!sigs || !(t.phys.v > 0)) return t.phys.v;
+  for (const sg of sigs) { if (sg.kind === 'distant') continue; const d = t.dir * (sg.s - t.sFront); if (d <= 0) continue; if (d > 3000) break;
+    if (sg.kind === 'exit' && sg.station) { const tr = t.assign?.[sg.station.id] || inf?.mainTrack?.(sg.station, t.dir); if (tr && tr !== sg.track) continue; }
+    if (sg.aspect !== 'Hp0') continue; const room = d - 40; t.phys.v = room <= 0 ? 0 : Math.min(t.phys.v, Math.sqrt(2 * dec * room)); break; }
+  return t.phys.v;
+}

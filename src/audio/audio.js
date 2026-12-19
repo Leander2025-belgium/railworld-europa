@@ -32,6 +32,10 @@ export class Audio {
     this.p.chuffF = c.createBiquadFilter(); this.p.chuffF.type = 'bandpass'; this.p.chuffF.frequency.value = 650; this.p.chuffG = g(0); src(this.noise).connect(this.p.chuffF); this.p.chuffF.connect(this.p.chuffG); this.p.chuffG.connect(this.trainBus);
     this.p.station = chain(src(this.brown), 'bandpass', 500, 0.6, 0, this.envBus);
     this.compT = 0; this.jointAcc = 0; this.chuffAcc = 0;
+    // 9.6.2 Sound 5.0: tunnelecho (terugkoppelende vertraging op de treinbus), kust (branding), synthetische vogels/meeuwen, voetstappen
+    this.echo = { d: c.createDelay(1), fb: g(0), wet: g(0), lp: c.createBiquadFilter() }; this.echo.d.delayTime.value = 0.11; this.echo.lp.type = 'lowpass'; this.echo.lp.frequency.value = 1800;
+    this.muffle.connect(this.echo.d); this.echo.d.connect(this.echo.lp); this.echo.lp.connect(this.echo.fb); this.echo.fb.connect(this.echo.d); this.echo.lp.connect(this.echo.wet); this.echo.wet.connect(this.master);
+    this.p.surf = chain(src(this.brown), 'lowpass', 520, 0.4, 0, this.envBus); this.surfPh = 0; this.birdT = 3; this.stepAcc = 0;
     this.trainBus.__id = 'train'; this.envBus.__id = 'env'; this.voiceBus.__id = 'voice';
     this.sampleLoad = settings.samples === false ? Promise.resolve(false) : samples.load(c).then(ok => { this.S = ok ? samples : null; return ok; });
   }
@@ -68,6 +72,9 @@ export class Audio {
     P.wind.g.gain.setTargetAtTime((inside ? Math.min(0.08, kmh / 2500) : Math.min(0.3, (kmh / 280) ** 2 * 0.35)) + (st.windWeather || 0) * 0.05, t, 0.3);
     P.rain.g.gain.setTargetAtTime((st.rain || 0) * (inside ? 0.04 : 0.12), t, 0.5);
     P.station.g.gain.setTargetAtTime((st.stationNear || 0) * (this.S ? 0.015 : 0.05), t, 0.8);
+    // tunnel: echo neemt toe met de tunneldiepte (binnen gedempt)
+    const tun = st.tunnel || 0; this.echo.wet.gain.setTargetAtTime(tun * (inside ? 0.18 : 0.38), t, 0.4); this.echo.fb.gain.setTargetAtTime(tun * 0.42, t, 0.4); this.echoLevel = tun;
+    this.ambience(dt, st, inside, t);
     if (this.S) this.updateSamples(dt, st, kmh, prof, inside, near, t);
   }
   // 9.0: echte opnames. Rolgeluid binnen (wielslag op voegen), reizigersruimte (rijgeluid), stationshal, dieselstationair.
@@ -91,6 +98,30 @@ export class Audio {
     const rain = L('rain_roof', this.envBus); S.set(rain, (st.rain || 0) * (sp === 'cab' || sp === 'interior' ? 0.6 : 0.35), 1, t, 1.5);
     const tun = L('tunnel_roar', this.trainBus); S.set(tun, (st.tunnel || 0) * mv * Math.min(1, kmh / 80) * 0.6, clamp(kmh / 100, 0.6, 1.4), t, 0.3);
   }
+  // 9.6.2: omgevingsgeluid. coast 0..1 (Belgische kust), birds 0..1 (overdag, buiten, droog). Alles synthetisch: geen externe opnames.
+  ambience(dt, st, inside, t) {
+    const coast = st.coast || 0, damp = inside ? 0.25 : 1; this.surfPh += dt * 0.11;
+    const swell = 0.55 + 0.45 * Math.sin(this.surfPh * Math.PI * 2) * Math.sin(this.surfPh * 1.7);
+    this.p.surf.g.gain.setTargetAtTime(coast * 0.09 * swell * damp * (st.tunnel ? 0 : 1), t, 0.6);
+    this.ambLevel = { coast, birds: st.birds || 0 };
+    this.birdT -= dt; if (this.birdT > 0) return; this.birdT = 1.5 + Math.random() * 5;
+    if (st.tunnel > 0.2) return;
+    if (coast > 0.3 && Math.random() < coast) { this.gull(0.05 * damp); this.birdCalls = (this.birdCalls || 0) + 1; }
+    else if ((st.birds || 0) > 0.2 && Math.random() < st.birds) { this.chirp(0.025 * damp); this.birdCalls = (this.birdCalls || 0) + 1; }
+  }
+  gull(vol) { if (!this.ctx) return; const c = this.ctx, t0 = c.currentTime, n = 2 + Math.floor(Math.random() * 3), pan = c.createStereoPanner ? c.createStereoPanner() : null; if (pan) { pan.pan.value = Math.random() * 1.6 - 0.8; pan.connect(this.envBus); }
+    for (let i = 0; i < n; i++) { const t = t0 + i * 0.32, o = c.createOscillator(), f = c.createBiquadFilter(), g = c.createGain(); o.type = 'sawtooth'; f.type = 'bandpass'; f.frequency.value = 1500; f.Q.value = 3;
+      o.frequency.setValueAtTime(1350, t); o.frequency.linearRampToValueAtTime(1750, t + 0.06); o.frequency.exponentialRampToValueAtTime(900, t + 0.26);
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.03); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.28); o.connect(f); f.connect(g); g.connect(pan || this.envBus); o.start(t); o.stop(t + 0.3); } }
+  chirp(vol) { if (!this.ctx) return; const c = this.ctx, t0 = c.currentTime, n = 3 + Math.floor(Math.random() * 4), base = 3200 + Math.random() * 1800;
+    for (let i = 0; i < n; i++) { const t = t0 + i * 0.13, o = c.createOscillator(), g = c.createGain(); o.type = 'sine'; o.frequency.setValueAtTime(base, t); o.frequency.exponentialRampToValueAtTime(base * (1.3 + Math.random() * 0.3), t + 0.07);
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.015); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.09); o.connect(g); g.connect(this.envBus); o.start(t); o.stop(t + 0.1); } }
+  // voetstappen van de speler (perron/hal: harder en helderder, trein: gedempt)
+  footsteps(dt, speed, surface) { if (!this.ctx || speed < 0.3) { this.stepAcc = 0; return; } this.stepAcc += speed * dt; const stride = 0.72; if (this.stepAcc < stride) return; this.stepAcc -= stride; this.steps = (this.steps || 0) + 1;
+    const c = this.ctx, t = c.currentTime, s = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain(); s.buffer = this.noise; f.type = 'bandpass'; f.frequency.value = surface === 'car' ? 420 : 1100 + Math.random() * 300; f.Q.value = 1.4;
+    const v = (surface === 'car' ? 0.05 : 0.09) * Math.min(1.4, 0.6 + speed / 3); g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(0.0005, t + 0.09); s.connect(f); f.connect(g); g.connect(this.envBus); s.start(t, Math.random() * 1.5); s.stop(t + 0.1); }
+  // geluidsculling: alleen de opgegeven (dichtstbijzijnde) AI-bronnen blijven bestaan
+  cullAI(keep) { for (const id of [...this.sources.keys()]) if (!keep.has(id)) this.dropAI(id); }
   // overwegen in de buurt: land-specifiek waarschuwingssignaal, ruimtelijk geplaatst (HRTF)
   crossing(c, rel) {
     if (!this.S || !this.ctx) return; const id = { BE: 'crossing_be', NL: 'crossing_be', LU: 'crossing_be', FR: 'crossing_be', IT: 'crossing_it' }[c.cc] || 'crossing_de';

@@ -1,0 +1,234 @@
+{
+ "label": "day",
+ "hour": 14,
+ "route": "oostende-brussel",
+ "train": "nmbs_m7",
+ "shots": {
+  "front": {
+   "file": "disp_day_front.png",
+   "black": false
+  },
+  "zijkant": {
+   "file": "disp_day_zijkant.png",
+   "black": false
+  },
+  "binnen": {
+   "file": "disp_day_binnen.png",
+   "black": false
+  },
+  "dsa": {
+   "file": "disp_day_dsa.png",
+   "black": false
+  },
+  "board": {
+   "file": "disp_day_board.png",
+   "black": false
+  },
+  "arrivals": {
+   "file": "disp_day_arrivals.png",
+   "black": false
+  }
+ },
+ "steps": [
+  [
+   "trein",
+   {
+    "style": "BE",
+    "content": {
+     "front": {
+      "kind": "front",
+      "badge": "DPF 3892",
+      "lines": [
+       "Brussel-Zuid"
+      ],
+      "pages": [
+       [
+        "Brussel-Zuid"
+       ],
+       [
+        "via Brugge – Oostkamp – Beernem – Aalter – Bellem – Gent-Sint-Pieters"
+       ]
+      ],
+      "scroll": ""
+     },
+     "side": {
+      "kind": "side",
+      "badge": "DPF 3892",
+      "lines": [
+       "Brussel-Zuid"
+      ],
+      "scroll": "via Brugge – Oostkamp – Beernem – Aalter – Bellem – Gent-Sint-Pieters"
+     }
+    },
+    "fronts": 0,
+    "screens": 5
+   }
+  ],
+  [
+   "frontdisplay",
+   {
+    "x": -45.79914502052411,
+    "y": 6.459998672692844,
+    "z": 25.08185978278958,
+    "nx": 0.44176839486157504,
+    "ny": -1.6263032587282567e-19,
+    "nz": 0.8971291352427628
+   }
+  ],
+  [
+   "zijdisplays",
+   {
+    "n": 10,
+    "x": -55.73840272194798,
+    "y": 8.57835717715981,
+    "z": 8.128726190699918,
+    "nx": -0.8971285410443653,
+    "nz": 0.44176810226370755
+   }
+  ],
+  [
+   "binnen",
+   {
+    "ci": 0,
+    "hasMesh": false
+   }
+  ],
+  [
+   "stations",
+   [
+    {
+     "st": "oostende",
+     "name": "Oostende",
+     "cc": "BE",
+     "n": 10,
+     "kinds": [
+      "dsa",
+      "board",
+      "arrivals"
+     ]
+    }
+   ]
+  ],
+  [
+   "bordcanvassen",
+   [
+    "oostende/dsa/1",
+    "oostende/dsa/3",
+    "oostende/dsa/5",
+    "oostende/board",
+    "oostende/arrivals"
+   ]
+  ],
+  [
+   "vertrekken",
+   [
+    {
+     "t": 50550,
+     "train": "DPF 3892",
+     "dest": "Brussel-Zuid",
+     "tr": "1",
+     "via": "Brugge – Oostkamp",
+     "arriving": false,
+     "boarding": true,
+     "delay": 0
+    },
+    {
+     "t": 50700,
+     "train": "L 1817",
+     "dest": "Brussel-Zuid",
+     "tr": "1",
+     "via": "Brugge – Oostkamp",
+     "arriving": false,
+     "boarding": false,
+     "delay": 0
+    },
+    {
+     "t": 53520,
+     "train": "IC 519",
+     "dest": "Eupen",
+     "tr": "1",
+     "via": "Brugge – Oostkamp",
+     "arriving": false,
+     "boarding": false,
+     "delay": 0
+    },
+    {
+     "t": 54300,
+     "train": "L 1819",
+     "dest": "Brussel-Zuid",
+     "tr": "1",
+     "via": "Brugge – Oostkamp",
+     "arriving": false,
+     "boarding": false,
+     "delay": 0
+    },
+    {
+     "t": 56400,
+     "train": "EUR 20",
+     "dest": "Frankfurt (Main) Hbf",
+     "tr": "1",
+     "via": "Brugge",
+     "arriving": false,
+     "boarding": false,
+     "delay": 0
+    },
+    {
+     "t": 57120,
+     "train": "IC 521",
+     "dest": "Eupen",
+     "tr": "1",
+     "via": "Brugge – Oostkamp",
+     "arriving": false,
+     "boarding": false,
+     "delay": 0
+    }
+   ]
+  ],
+  [
+   "3d dsa",
+   {
+    "x": -157.45736080001984,
+    "y": 8.359999904632568,
+    "z": -189.79253834540293,
+    "nx": -0.8969591329769853,
+    "nz": 0.44211346255138473,
+    "cam": null
+   }
+  ],
+  [
+   "3d board",
+   {
+    "x": -212.0399311402095,
+    "y": 10.359999904632568,
+    "z": -321.8702512270934,
+    "nx": 0.44211346255138473,
+    "nz": 0.8969591329769854,
+    "cam": {
+     "x": -207.7956418997162,
+     "y": 7.059999904632568,
+     "z": -313.2594435505143
+    }
+   }
+  ],
+  [
+   "3d arrivals",
+   {
+    "x": -215.53807175881974,
+    "y": 10.359999904632568,
+    "z": -320.1460087231429,
+    "nx": 0.44211346255138473,
+    "nz": 0.8969591329769854,
+    "cam": {
+     "x": -211.29378251832645,
+     "y": 7.059999904632568,
+     "z": -311.5352010465639
+    }
+   }
+  ],
+  [
+   "fouten",
+   []
+  ]
+ ],
+ "pass": true
+}

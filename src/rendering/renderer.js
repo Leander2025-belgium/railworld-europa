@@ -11,7 +11,7 @@ import { BokehPass } from 'three/addons/postprocessing/BokehPass.js';
 import { gfx, settings } from '../core/settings.js';
 import { EyeAdapt } from './eyeAdapt.js';
 import { clamp, lerp } from '../core/util.js';
-import { GODRAY_GLSL, godrayParams } from './godrays.js';
+import { GODRAY_GLSL, godrayParams, bloomCap } from './godrays.js';
 import { SKYPASS_FS, ATMO_GLSL, atmosphereJS, sunTransmitJS, FOGH, installHeightFog } from './atmosphere.js';
 
 const SKY_VS = `varying vec3 vDir; void main(){ vDir = normalize(position); vec4 p = modelViewMatrix*vec4(position,1.0); gl_Position = projectionMatrix*p; gl_Position.z = gl_Position.w; }`;
@@ -136,7 +136,9 @@ export class Renderer {
       c.addPass(new RenderPass(this.scene, this.camera));
       if (g.gtao) { try { this.gtao = new GTAOPass(this.scene, this.camera, size.x, size.y); this.gtao.output = GTAOPass.OUTPUT.Default; this.gtao.blendIntensity = 0.85; this.gtao.updateGtaoMaterial({ radius: 0.9, distanceExponent: 1.5, thickness: 1.0, scale: 1.0 }); c.addPass(this.gtao); } catch (e) { console.warn('GTAO niet beschikbaar', e); } }
       if (gr) { const gp = new ShaderPass(GODRAY_GLSL); const rd = gp.render.bind(gp); gp.render = (ren, wb, rb, dt, mask) => { gp.uniforms.tDepth.value = rb.depthTexture; rd(ren, wb, rb, dt, mask); }; this.godray = gp; c.addPass(gp); } else this.godray = null; // 9.0 lichtstralen
-      if (g.bloom) { this.bloom = new UnrealBloomPass(new THREE.Vector2(size.x / 2, size.y / 2), 0.22, 0.45, 0.93); c.addPass(this.bloom); } else this.bloom = null;
+      if (g.bloom) { this.bloom = new UnrealBloomPass(new THREE.Vector2(size.x / 2, size.y / 2), 0.22, 0.45, 0.93); c.addPass(this.bloom);
+        const hp = this.bloom.materialHighPassFilter; hp.uniforms.maxLum = { value: 1e4 }; /* 9.6.2: HDR-grens van de bloom-invoer (zie bloomCap) */
+        hp.fragmentShader = hp.fragmentShader.replace('uniform float smoothWidth;', 'uniform float smoothWidth; uniform float maxLum;').replace('float v = luminance( texel.xyz );', 'float v = luminance( texel.xyz ); texel.rgb *= min( 1.0, maxLum / max( v, 1e-4 ) ); v = min( v, maxLum );'); hp.needsUpdate = true; } else this.bloom = null;
       c.addPass(new OutputPass());
       if (g.grade) { this.gradePass = new ShaderPass(GRADE); c.addPass(this.gradePass); }
       if (g.smaa && !r.capabilities.isWebGL2) c.addPass(new SMAAPass(size.x, size.y));
@@ -241,6 +243,7 @@ export class Renderer {
     const ea = this.eye || (this.eye = new EyeAdapt()), base = this.renderer.toneMappingExposure, on = settings.autoExposure !== false && !this.photoLock;
     if (on) this.renderer.toneMappingExposure = base * ea.k;
     if (this.godray && this.composer) { const P = this._gp = godrayParams(this, this._gp); const u = this.godray.uniforms; u.sunUV.value.copy(P.uv); u.vis.value = P.vis * (settings.godrays === false ? 0 : 1); u.aspect.value = P.aspect; u.sunCol.value.copy(P.col); }
+    if (this.bloom?.materialHighPassFilter?.uniforms.maxLum) this.bloom.materialHighPassFilter.uniforms.maxLum.value = bloomCap(this.nightF);
     if (this.composer) this.composer.render(); else this.renderer.render(this.scene, this.camera);
     if (on) ea.meter(this.renderer); this.renderer.toneMappingExposure = base;
   }

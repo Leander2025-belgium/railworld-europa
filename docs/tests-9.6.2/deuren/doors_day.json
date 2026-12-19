@@ -1,0 +1,102 @@
+{
+ "steps": [
+  [
+   "start (deuren open)",
+   {
+    "doors": 1,
+    "target": 1,
+    "warn": false,
+    "prof": "plug",
+    "btn": "#2bd45a",
+    "openDoors": 10,
+    "closedDoors": 10,
+    "power": 0,
+    "crowd": 1,
+    "atDoor": 0,
+    "conductor": 1,
+    "aiDwell": [
+     "DPF 3402"
+    ]
+   }
+  ],
+  [
+   "na 20 s",
+   {
+    "doors": 1,
+    "target": 1,
+    "warn": false,
+    "prof": "plug",
+    "btn": "#2bd45a",
+    "openDoors": 10,
+    "closedDoors": 10,
+    "power": 0,
+    "crowd": 5,
+    "atDoor": 0,
+    "conductor": 1,
+    "aiDwell": [
+     "DPF 3402"
+    ]
+   }
+  ],
+  [
+   "sluiten gevraagd",
+   {
+    "doors": 1,
+    "target": 0,
+    "warn": true,
+    "prof": "plug",
+    "btn": "#ff8a1a",
+    "openDoors": 10,
+    "closedDoors": 10,
+    "power": 0,
+    "crowd": 9,
+    "atDoor": 0,
+    "conductor": 1,
+    "aiDwell": [
+     "DPF 3402"
+    ]
+   }
+  ],
+  [
+   "tractie tijdens waarschuwing",
+   {
+    "doors": 1,
+    "target": 0,
+    "warn": true,
+    "prof": "plug",
+    "btn": "#ff8a1a",
+    "openDoors": 10,
+    "closedDoors": 10,
+    "power": 0,
+    "crowd": 13,
+    "atDoor": 0,
+    "conductor": 1,
+    "aiDwell": [
+     "DPF 3402"
+    ]
+   }
+  ],
+  [
+   "dicht",
+   {
+    "doors": 0,
+    "target": 0,
+    "warn": false,
+    "prof": "plug",
+    "btn": "#1d2a22",
+    "openDoors": 0,
+    "closedDoors": 20,
+    "power": 0,
+    "crowd": 30,
+    "atDoor": 0,
+    "conductor": 0,
+    "aiDwell": []
+   }
+  ],
+  [
+   "fouten",
+   []
+  ]
+ ],
+ "pass": true
+}

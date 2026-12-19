@@ -85,6 +85,29 @@
 | Multiplayer | voorbereid, niet speelbaar | `net/protocol.js` |
 | WebGPU | ❌ | — |
 
+## Nieuw in 9.6.2 – The Details Update
+
+| Onderdeel | Status | Waar |
+|---|---|---|
+| Treindisplays front/zijkant/binnen (bestemming, nummer, volgende halte, via, vertraging, eindpunt, afgeschaft), LED-lopende tekst, dag/nacht, stijlen BE/NL/DE/FR | ✅ e2e `displays962` | `src/trains/displays.js`, `view.js` |
+| Displaytekst "nieuwe bestemming" | ⚠ alleen als een rit `destPlanned` heeft; geen gebeurtenis zet dit nu | `displays.js` |
+| Halborden vertrek/aankomst en perronborden per land (via, vertraging, afgeschaft, spoorwijziging, binnenkomend, instappen) | ✅ e2e `displays962` | `src/stations/boards.js`, `stations.js`, `concourse.js` |
+| Omroepwachtrij (prioriteit, geen overlap of herhaling), kanalen station/trein/cabine, teksten NL/FR/DE/EN, vertrekomroep | ✅ unit + e2e `qol962` | `src/audio/announcer.js`, `audio.js`, `game.js`, `passenger.js`, `announce.js` |
+| Kop-/sluitlichten volgens rijrichting, dim-/grootlicht, bundel in mist, natte rails, binnenverlichting in tunnels | ✅ e2e `light962` | `view.js`, `game.js` |
+| Nachtcabine: dimbare instrumenten, verlichte knoppen, leeslamp, gloed, ruitreflectie | ✅ e2e `light962` | `cab.js`, `driver.js` |
+| Door System 6.0: deurtypes, waarschuwing, knoppen, individuele en selectieve deuren, tractieblokkering, fluitje | ✅ e2e `doors962` | `src/trains/doors.js`, `traffic.js`, `view.js`, `game.js` |
+| Boarding 2.0: bij de deuren wachten, eerst uitstappen, conducteur op het perron | ✅ e2e `doors962` | `src/passengers/crowd.js` |
+| Zitplaats zoeken / blijven staan in de trein | ❌ | — |
+| Sound 5.0: tunnelecho, kust (Oostende), vogels, voetstappen, AI-geluid van de dichtstbijzijnde treinen | ✅ unit (synthetisch) | `src/audio/audio.js`, `ambience.js` |
+| Tunnel 3.0: geleidelijke oogadaptatie zonder flits | ✅ unit | `src/world/tunnelLight.js` |
+| Regen, ruitenwissers, natte perrons, camera-instellingen | ✅ bestaand (9.x), niet gedupliceerd | `src/weather/`, `settings.js` |
+| QoL: recente ritten, favorieten, verlaatbevestiging, HUD-grootte, autosave 5 min, handleiding per trein | ✅ e2e `qol962` + unit | `src/ui/recent.js`, `manual.js`, `ui.js`, `main.js` |
+| Recente ritten/favorieten met accountsynchronisatie | ❌ lokaal (localStorage) | — |
+| Laadscherm met ritgegevens, hoofdmenu 9.6.2 | ✅ e2e `qol962` | `index.html`, `ui.js` |
+| Bugfixes: warmStart-SPAD's, Brussel–Keulen (dubbeltractie), Bern–Lausanne (remcurve), taal Oostende, meldingen in 5 talen | ✅ regressie 175 routes | `traffic.js`, `banking.js`, `driverAI.js`, `infra.js` |
+| Geen wit scherm meer vóór een trein met koplampen 's nachts (bloom-grens, WebGL2 + WebGPU) | ✅ unit + beelden (paar 20/21) | `src/rendering/godrays.js`, `renderer.js`, `rendererGPU.js` |
+| Veldtest Oostende → Brugge met de M7 (dag en nacht) | ✅ e2e `field962` | `tests/e2e/field962.cjs` |
+
 ## Nieuw in 4.0
 | Onderdeel | Status | Waar |
 |---|---|---|

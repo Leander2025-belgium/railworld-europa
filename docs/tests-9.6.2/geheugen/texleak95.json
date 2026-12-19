@@ -1,0 +1,742 @@
+{
+ "minutes": 8,
+ "rows": [
+  {
+   "s": 1932,
+   "rendererTex": 172,
+   "live": 38,
+   "used": 192,
+   "orphans": 6,
+   "classes": [
+    [
+     "DataTexture 12x12  Object",
+     {
+      "n": 6,
+      "firstS": 1932,
+      "lastS": 1932
+     }
+    ]
+   ],
+   "t": 32
+  },
+  {
+   "s": 1932,
+   "rendererTex": 186,
+   "live": 54,
+   "used": 204,
+   "orphans": 10,
+   "classes": [
+    [
+     "DataTexture 12x12  Object",
+     {
+      "n": 8,
+      "firstS": 1932,
+      "lastS": 1932
+     }
+    ],
+    [
+     "DepthTexture 1152x648  Object",
+     {
+      "n": 2,
+      "firstS": 1932,
+      "lastS": 1932
+     }
+    ]
+   ],
+   "t": 64
+  },
+  {
+   "s": 1932,
+   "rendererTex": 186,
+   "live": 54,
+   "used": 204,
+   "orphans": 10,
+   "classes": [
+    [
+     "DataTexture 12x12  Object",
+     {
+      "n": 8,
+      "firstS": 1932,
+      "lastS": 1932
+     }
+    ],
+    [
+     "DepthTexture 1024x576  Object",
+     {
+      "n": 2,
+      "firstS": 1932,
+      "lastS": 1932
+     }
+    ]
+   ],
+   "t": 95
+  },
+  {
+   "s": 1932,
+   "rendererTex": 186,
+   "live": 54,
+   "used": 204,
+   "orphans": 10,
+   "classes": [
+    [
+     "DataTexture 12x12  Object",
+     {
+      "n": 8,
+      "firstS": 1932,
+      "lastS": 1932
+     }
+    ],
+    [
+     "DepthTexture 896x504  Object",
+     {
+      "n": 2,
+      "firstS": 1932,
+      "lastS": 1932
+     }
+    ]
+   ],
+   "t": 126
+  },
+  {
+   "s": 1932,
+   "rendererTex": 186,
+   "live": 54,
+   "used": 204,
+   "orphans": 10,
+   "classes": [
+    [
+     "DataTexture 12x12  Object",
+     {
+      "n": 8,
+      "firstS": 1932,
+      "lastS": 1932
+     }
+    ],
+    [
+     "DepthTexture 768x432  Object",
+     {
+      "n": 2,
+      "firstS": 1932,
+      "lastS": 1932
+     }
+    ]
+   ],
+   "t": 157
+  },
+  {
+   "s": 1932,
+   "rendererTex": 173,
+   "live": 55,
+   "used": 204,
+   "orphans": 11,
+   "classes": [
+    [
+     "DataTexture 12x12  Object",
+     {
+      "n": 8,
+      "firstS": 1932,
+      "lastS": 1932
+     }
+    ],
+    [
+     "DepthTexture 768x432  Object",
+     {
+      "n": 2,
+      "firstS": 1932,
+      "lastS": 1932
+     }
+    ],
+    [
+     "DepthTexture 1024x1024 .shadowMap Object",
+     {
+      "n": 1,
+      "firstS": 1932,
+      "lastS": 1932
+     }
+    ]
+   ],
+   "t": 187
+  },
+  {
+   "s": 2189,
+   "rendererTex": 175,
+   "live": 60,
+   "used": 206,
+   "orphans": 12,
+   "classes": [
+    [
+     "DataTexture 12x12  Object",
+     {
+      "n": 8,
+      "firstS": 1932,
+      "lastS": 1932
+     }
+    ],
+    [
+     "DepthTexture 768x432  Object",
+     {
+      "n": 2,
+      "firstS": 1932,
+      "lastS": 1932
+     }
+    ],
+    [
+     "DepthTexture 1024x1024 .shadowMap Object",
+     {
+      "n": 1,
+      "firstS": 1932,
+      "lastS": 1932
+     }
+    ],
+    [
+     "DepthTexture 512x512 .shadowMap Object",
+     {
+      "n": 1,
+      "firstS": 1988,
+      "lastS": 1988
+     }
+    ]
+   ],
+   "t": 218
+  },
+  {
+   "s": 2979,
+   "rendererTex": 178,
+   "live": 63,
+   "used": 208,
+   "orphans": 13,
+   "classes": [
+    [
+     "DataTexture 12x12  Object",
+     {
+      "n": 9,
+      "firstS": 1932,
+      "lastS": 2579
+     }
+    ],
+    [
+     "DepthTexture 768x432  Object",
+     {
+      "n": 2,
+      "firstS": 1932,
+      "lastS": 1932
+     }
+    ],
+    [
+     "DepthTexture 1024x1024 .shadowMap Object",
+     {
+      "n": 1,
+      "firstS": 1932,
+      "lastS": 1932
+     }
+    ],
+    [
+     "DepthTexture 512x512 .shadowMap Object",
+     {
+      "n": 1,
+      "firstS": 1988,
+      "lastS": 1988
+     }
+    ]
+   ],
+   "t": 249
+  },
+  {
+   "s": 4817,
+   "rendererTex": 180,
+   "live": 73,
+   "used": 206,
+   "orphans": 14,
+   "classes": [
+    [
+     "DataTexture 12x12  Object",
+     {
+      "n": 10,
+      "firstS": 1932,
+      "lastS": 3667
+     }
+    ],
+    [
+     "DepthTexture 768x432  Object",
+     {
+      "n": 2,
+      "firstS": 1932,
+      "lastS": 1932
+     }
+    ],
+    [
+     "DepthTexture 1024x1024 .shadowMap Object",
+     {
+      "n": 1,
+      "firstS": 1932,
+      "lastS": 1932
+     }
+    ],
+    [
+     "DepthTexture 512x512 .shadowMap Object",
+     {
+      "n": 1,
+      "firstS": 1988,
+      "lastS": 1988
+     }
+    ]
+   ],
+   "t": 280
+  },
+  {
+   "s": 7005,
+   "rendererTex": 172,
+   "live": 74,
+   "used": 113,
+   "orphans": 13,
+   "classes": [
+    [
+     "DataTexture 12x12  Object",
+     {
+      "n": 6,
+      "firstS": 1932,
+      "lastS": 6193
+     }
+    ],
+    [
+     "CanvasTexture 128x128  CANVAS",
+     {
+      "n": 2,
+      "firstS": 1932,
+      "lastS": 1932
+     }
+    ],
+    [
+     "DepthTexture 768x432  Object",
+     {
+      "n": 2,
+      "firstS": 1932,
+      "lastS": 1932
+     }
+    ],
+    [
+     "Texture 1024x1024  ImageBitmap",
+     {
+      "n": 1,
+      "firstS": 1932,
+      "lastS": 1932
+     }
+    ],
+    [
+     "DepthTexture 1024x1024 .shadowMap Object",
+     {
+      "n": 1,
+      "firstS": 1932,
+      "lastS": 1932
+     }
+    ],
+    [
+     "DepthTexture 512x512 .shadowMap Object",
+     {
+      "n": 1,
+      "firstS": 1988,
+      "lastS": 1988
+     }
+    ]
+   ],
+   "t": 310
+  },
+  {
+   "s": 9440,
+   "rendererTex": 176,
+   "live": 78,
+   "used": 111,
+   "orphans": 18,
+   "classes": [
+    [
+     "DataTexture 12x12  Object",
+     {
+      "n": 8,
+      "firstS": 1932,
+      "lastS": 9208
+     }
+    ],
+    [
+     "CanvasTexture 128x128  CANVAS",
+     {
+      "n": 3,
+      "firstS": 1932,
+      "lastS": 1932
+     }
+    ],
+    [
+     "CanvasTexture 1024x1024  CANVAS",
+     {
+      "n": 2,
+      "firstS": 1932,
+      "lastS": 1932
+     }
+    ],
+    [
+     "DepthTexture 768x432  Object",
+     {
+      "n": 2,
+      "firstS": 1932,
+      "lastS": 1932
+     }
+    ],
+    [
+     "Texture 1024x1024  ImageBitmap",
+     {
+      "n": 1,
+      "firstS": 1932,
+      "lastS": 1932
+     }
+    ],
+    [
+     "DepthTexture 1024x1024 .shadowMap Object",
+     {
+      "n": 1,
+      "firstS": 1932,
+      "lastS": 1932
+     }
+    ],
+    [
+     "DepthTexture 512x512 .shadowMap Object",
+     {
+      "n": 1,
+      "firstS": 1988,
+      "lastS": 1988
+     }
+    ]
+   ],
+   "t": 341
+  },
+  {
+   "s": 11935,
+   "rendererTex": 177,
+   "live": 79,
+   "used": 113,
+   "orphans": 17,
+   "classes": [
+    [
+     "DataTexture 12x12  Object",
+     {
+      "n": 7,
+      "firstS": 2579,
+      "lastS": 10194
+     }
+    ],
+    [
+     "CanvasTexture 128x128  CANVAS",
+     {
+      "n": 3,
+      "firstS": 1932,
+      "lastS": 1932
+     }
+    ],
+    [
+     "CanvasTexture 1024x1024  CANVAS",
+     {
+      "n": 2,
+      "firstS": 1932,
+      "lastS": 1932
+     }
+    ],
+    [
+     "DepthTexture 768x432  Object",
+     {
+      "n": 2,
+      "firstS": 1932,
+      "lastS": 1932
+     }
+    ],
+    [
+     "Texture 1024x1024  ImageBitmap",
+     {
+      "n": 1,
+      "firstS": 1932,
+      "lastS": 1932
+     }
+    ],
+    [
+     "DepthTexture 1024x1024 .shadowMap Object",
+     {
+      "n": 1,
+      "firstS": 1932,
+      "lastS": 1932
+     }
+    ],
+    [
+     "DepthTexture 512x512 .shadowMap Object",
+     {
+      "n": 1,
+      "firstS": 1988,
+      "lastS": 1988
+     }
+    ]
+   ],
+   "t": 371
+  },
+  {
+   "s": 14255,
+   "rendererTex": 180,
+   "live": 82,
+   "used": 118,
+   "orphans": 15,
+   "classes": [
+    [
+     "DataTexture 12x12  Object",
+     {
+      "n": 5,
+      "firstS": 5212,
+      "lastS": 10194
+     }
+    ],
+    [
+     "CanvasTexture 128x128  CANVAS",
+     {
+      "n": 3,
+      "firstS": 1932,
+      "lastS": 1932
+     }
+    ],
+    [
+     "CanvasTexture 1024x1024  CANVAS",
+     {
+      "n": 2,
+      "firstS": 1932,
+      "lastS": 1932
+     }
+    ],
+    [
+     "DepthTexture 768x432  Object",
+     {
+      "n": 2,
+      "firstS": 1932,
+      "lastS": 1932
+     }
+    ],
+    [
+     "Texture 1024x1024  ImageBitmap",
+     {
+      "n": 1,
+      "firstS": 1932,
+      "lastS": 1932
+     }
+    ],
+    [
+     "DepthTexture 1024x1024 .shadowMap Object",
+     {
+      "n": 1,
+      "firstS": 1932,
+      "lastS": 1932
+     }
+    ],
+    [
+     "DepthTexture 512x512 .shadowMap Object",
+     {
+      "n": 1,
+      "firstS": 1988,
+      "lastS": 1988
+     }
+    ]
+   ],
+   "t": 402
+  },
+  {
+   "s": 16459,
+   "rendererTex": 178,
+   "live": 80,
+   "used": 120,
+   "orphans": 13,
+   "classes": [
+    [
+     "DataTexture 12x12  Object",
+     {
+      "n": 4,
+      "firstS": 7179,
+      "lastS": 14718
+     }
+    ],
+    [
+     "CanvasTexture 128x128  CANVAS",
+     {
+      "n": 2,
+      "firstS": 1932,
+      "lastS": 1932
+     }
+    ],
+    [
+     "CanvasTexture 1024x1024  CANVAS",
+     {
+      "n": 2,
+      "firstS": 1932,
+      "lastS": 1932
+     }
+    ],
+    [
+     "DepthTexture 768x432  Object",
+     {
+      "n": 2,
+      "firstS": 1932,
+      "lastS": 1932
+     }
+    ],
+    [
+     "Texture 1024x1024  ImageBitmap",
+     {
+      "n": 1,
+      "firstS": 1932,
+      "lastS": 1932
+     }
+    ],
+    [
+     "DepthTexture 1024x1024 .shadowMap Object",
+     {
+      "n": 1,
+      "firstS": 1932,
+      "lastS": 1932
+     }
+    ],
+    [
+     "DepthTexture 512x512 .shadowMap Object",
+     {
+      "n": 1,
+      "firstS": 1988,
+      "lastS": 1988
+     }
+    ]
+   ],
+   "t": 432
+  },
+  {
+   "s": 18775,
+   "rendererTex": 184,
+   "live": 86,
+   "used": 130,
+   "orphans": 11,
+   "classes": [
+    [
+     "CanvasTexture 128x128  CANVAS",
+     {
+      "n": 2,
+      "firstS": 1932,
+      "lastS": 1932
+     }
+    ],
+    [
+     "CanvasTexture 1024x1024  CANVAS",
+     {
+      "n": 2,
+      "firstS": 1932,
+      "lastS": 1932
+     }
+    ],
+    [
+     "DepthTexture 768x432  Object",
+     {
+      "n": 2,
+      "firstS": 1932,
+      "lastS": 1932
+     }
+    ],
+    [
+     "DataTexture 12x12  Object",
+     {
+      "n": 2,
+      "firstS": 10194,
+      "lastS": 14718
+     }
+    ],
+    [
+     "Texture 1024x1024  ImageBitmap",
+     {
+      "n": 1,
+      "firstS": 1932,
+      "lastS": 1932
+     }
+    ],
+    [
+     "DepthTexture 1024x1024 .shadowMap Object",
+     {
+      "n": 1,
+      "firstS": 1932,
+      "lastS": 1932
+     }
+    ],
+    [
+     "DepthTexture 512x512 .shadowMap Object",
+     {
+      "n": 1,
+      "firstS": 1988,
+      "lastS": 1988
+     }
+    ]
+   ],
+   "t": 463
+  },
+  {
+   "s": 21323,
+   "rendererTex": 180,
+   "live": 82,
+   "used": 134,
+   "orphans": 11,
+   "classes": [
+    [
+     "CompressedTexture 1024x1024  Object",
+     {
+      "n": 3,
+      "firstS": 21207,
+      "lastS": 21207
+     }
+    ],
+    [
+     "CanvasTexture 128x128  CANVAS",
+     {
+      "n": 2,
+      "firstS": 1932,
+      "lastS": 1932
+     }
+    ],
+    [
+     "DepthTexture 768x432  Object",
+     {
+      "n": 2,
+      "firstS": 1932,
+      "lastS": 1932
+     }
+    ],
+    [
+     "Texture 1024x1024  ImageBitmap",
+     {
+      "n": 1,
+      "firstS": 1932,
+      "lastS": 1932
+     }
+    ],
+    [
+     "DepthTexture 1024x1024 .shadowMap Object",
+     {
+      "n": 1,
+      "firstS": 1932,
+      "lastS": 1932
+     }
+    ],
+    [
+     "DepthTexture 512x512 .shadowMap Object",
+     {
+      "n": 1,
+      "firstS": 1988,
+      "lastS": 1988
+     }
+    ],
+    [
+     "DataTexture 12x12  Object",
+     {
+      "n": 1,
+      "firstS": 14718,
+      "lastS": 14718
+     }
+    ]
+   ],
+   "t": 493
+  }
+ ],
+ "errors": []
+}

@@ -1,0 +1,83 @@
+{
+ "label": "dag",
+ "hour": 13,
+ "weather": "lightRain",
+ "steps": [
+  [
+   "station Oostende",
+   {
+    "cc": "BE",
+    "deps": [
+     "DPF 3501 → Brugge sp 1",
+     "L 1815 → Brussel-Zuid sp 1",
+     "IC 517 → Eupen sp 1",
+     "L 1817 → Brussel-Zuid sp 1"
+    ]
+   },
+   true
+  ],
+  [
+   "frontdisplay",
+   "{\"kind\":\"front\",\"badge\":\"DPF 3501\",\"lines\":[\"Brugge\"],\"pages\":[[\"Brugge\"]],\"scroll\":\"\"}",
+   true
+  ],
+  [
+   "benedendek",
+   true,
+   true
+  ],
+  [
+   "bovendek",
+   true,
+   true
+  ],
+  [
+   "vertrekprocedure",
+   {
+    "v": 12,
+    "doors": 0,
+    "warn": true,
+    "tracOpen": 0,
+    "prof": "plug"
+   },
+   true
+  ],
+  [
+   "stop Brugge",
+   {
+    "st": "brugge",
+    "v": 0,
+    "doors": 1,
+    "open": 10,
+    "sides": [
+     1
+    ],
+    "offPf": 0,
+    "emerg": 0,
+    "maxV": 157,
+    "alighting": 12,
+    "events": [
+     "doorsWarn",
+     "doorsClosed",
+     "doorsOpen"
+    ]
+   },
+   true
+  ],
+  [
+   "uitstappen",
+   {
+    "alighting": 12,
+    "agents": 47,
+    "leaving": 30
+   },
+   true
+  ],
+  [
+   "JS-fouten",
+   [],
+   true
+  ]
+ ],
+ "fail": 0
+}
