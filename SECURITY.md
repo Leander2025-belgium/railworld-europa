@@ -10,7 +10,8 @@ Dit bestand somt op wat 9.7 aan de beveiliging verandert.
   ingelogde beheerder, schrijft een auditregel en geeft alleen het gemaskeerde adres terug.
   Er zijn geen mails naar spelers verstuurd.
 - **Minimale bewaring in de wachtrij (`mail_outbox`):**
-  - de inhoud (met eventuele reset- of verificatielinks) wordt gewist zodra een bericht verzonden, verlopen of definitief mislukt is;
+  - de inhoud (met eventuele reset- of verificatielinks) wordt gewist zodra een bericht verzonden of verlopen is;
+    een definitief mislukt bericht houdt zijn inhoud alleen tot zijn vervaltijd (zodat "Nu opnieuw" kan)
   - het adres wordt dan gemaskeerd (lokaal deel: `j***@domein.be`);
   - reset-links vervallen na 1 uur en worden daarna niet meer verzonden;
   - afgehandelde rijen ouder dan 30 dagen worden opgeruimd.
