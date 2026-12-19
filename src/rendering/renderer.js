@@ -73,7 +73,7 @@ void main(){
   vec3 d = normalize(vDir); vec3 col; float T;
 #ifdef DIRECT
   vec3 sd = normalize(sunDir); vec3 rdA = normalize(vec3(d.x, max(d.y, 0.0005), d.z)); col = atmosphere(rdA, sd, camH, turb) * 22.0 * skyExp * (1.0 - night * 0.97) + vec3(0.002, 0.003, 0.006) * night;
-  col = mix(col, vec3(dot(col, vec3(0.3, 0.59, 0.11))) * cloudTint * 1.1, overcast * 0.85);
+  { vec3 gP = vec3(dot(col, vec3(0.3, 0.59, 0.11))); vec3 gC = vec3(dot(atmosphere(vec3(0.0, 1.0, 0.0), sd, camH, turb), vec3(0.3, 0.59, 0.11)) * 22.0 * skyExp * 1.25 * (1.0 + 1.4 * max(rdA.y, 0.0)) / 2.4 * (1.0 - night * 0.97)); col = mix(col, mix(gP, gC, smoothstep(0.4, 0.9, overcast)) * cloudTint * 1.1, overcast * 0.85); } // 9.7: CIE-bewolkt
   vec3 amb = atmosphere(vec3(0.0, 1.0, 0.0), sd, camH, turb) * 22.0 * skyExp * 1.6; vec4 c = clouds(vec3(0.0, camH, 0.0), d, sd, sunColor * skyExp * (1.0 - night), amb * cloudTint, 0.5);
   col = col * c.a + c.rgb * cloudTint; T = c.a; if (d.y < 0.0) col *= mix(1.0, 0.5, clamp(-d.y * 8.0, 0.0, 1.0));
 #else
@@ -204,7 +204,7 @@ export class Renderer {
       const P = this.phys, sd = [sunDir.x, sunDir.y, sunDir.z], turb = 1 + (w.fog ?? 0) * 2.5 + ov * 0.5, camH = Math.max(2, this.camera.position.y);
       const tr = sunTransmitJS(sd, camH, turb); const sc = new THREE.Color(tr[0], tr[1], tr[2]); const scN = sc.clone().multiplyScalar(1 / Math.max(1e-3, Math.max(tr[0], tr[1], tr[2])));
       let hz = [0, 0, 0]; for (const a of [0, 1.57, 3.14, 4.71]) { const c = atmosphereJS([Math.cos(a) * 0.9995, 0.03, Math.sin(a) * 0.9995], sd, camH, turb); hz = hz.map((v, k) => v + c[k] * 22 / 4); }
-      const grey = (hz[0] * 0.3 + hz[1] * 0.59 + hz[2] * 0.11); const ovm = ov * 0.85;
+      const up = atmosphereJS([0, 1, 0], sd, camH, turb); const gk = Math.min(1, Math.max(0, (ov - 0.4) / 0.5)), gs = gk * gk * (3 - 2 * gk); const grey = (hz[0] * 0.3 + hz[1] * 0.59 + hz[2] * 0.11) * (1 - gs) + (up[0] * 0.3 + up[1] * 0.59 + up[2] * 0.11) * 22 * 1.25 / 2.4 * 1.1 * gs; const ovm = ov * 0.85; // 9.7: zelfde CIE-horizon als de hemel bij zware bewolking
       const fc = new THREE.Color(hz[0] * (1 - ovm) + grey * ovm, hz[1] * (1 - ovm) + grey * ovm, hz[2] * (1 - ovm) + grey * ovm).multiplyScalar((1 - night * 0.97) * (1 - dark * 0.5)); fc.r += 0.004 * night; fc.g += 0.006 * night; fc.b += 0.012 * night;
       this.scene.fog.color.copy(fc);
       P.U.sunColor.value.copy(sc).multiplyScalar(night > 0.5 ? 0 : 1); P.U.overcast.value = ov; P.U.turb.value = turb; P.U.cCover.value = 0.22 + ov * 0.72; P.U.cDens.value = 1 + ov * 1.6 + dark * 1.5; P.U.cTime.value = gameTime;

@@ -62,7 +62,7 @@ void main() {
   vec3 sky = atmosphere(normalize(rdA), sd, camH, turb) * 22.0 * skyExp;
   vec3 moonSky = atmosphere(normalize(rdA), sdA, camH, turb) * 22.0 * 0.004 * night;
   sky = sky * (1.0 - night * 0.97) + moonSky + vec3(0.002, 0.003, 0.006) * night;
-  vec3 grey = vec3(dot(sky, vec3(0.3, 0.59, 0.11))) * cloudTint; sky = mix(sky, grey * 1.1, overcast * 0.85);
+  vec3 greyP = vec3(dot(sky, vec3(0.3, 0.59, 0.11))); vec3 greyC = vec3(dot(atmosphere(vec3(0.0, 1.0, 0.0), sd, camH, turb), vec3(0.3, 0.59, 0.11)) * 22.0 * skyExp * 1.25 * (1.0 + 1.4 * max(rdA.y, 0.0)) / 2.4 * (1.0 - night * 0.97)); vec3 grey = mix(greyP, greyC, smoothstep(0.4, 0.9, overcast)) * cloudTint; sky = mix(sky, grey * 1.1, overcast * 0.85); // 9.7: zware bewolking volgens CIE-verloop (zenit helder, horizon donkerder), zonder zonnevlek
   vec3 sunC = sunColor * (sd.y > -0.02 ? 1.0 : 0.03) * skyExp; vec3 amb = atmosphere(vec3(0.0, 1.0, 0.0), sd, camH, turb) * 22.0 * skyExp * 1.6 + vec3(0.01) * night;
   float j = fract(sin(dot(gl_FragCoord.xy + frame * 7.13, vec2(12.9898, 78.233))) * 43758.5453);
   vec4 c = clouds(vec3(0.0, camH, 0.0), rd, sdA, sunC * (1.0 - night) + vec3(0.03, 0.035, 0.05) * night, amb * cloudTint, j);

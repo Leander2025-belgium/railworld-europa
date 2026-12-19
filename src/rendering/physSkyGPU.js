@@ -73,7 +73,7 @@ const PASS_FN = `fn rw_skyPass(uv: vec2f, invProj: mat4x4f, camW: mat4x4f, sunDi
   var sky = rw_atmo(rdA, sd, camH, turb) * 22.0 * skyExp;
   let moonSky = rw_atmo(rdA, sdA, camH, turb) * 22.0 * 0.004 * night;
   sky = sky * (1.0 - night * 0.97) + moonSky + vec3f(0.002, 0.003, 0.006) * night;
-  let grey = vec3f(dot(sky, vec3f(0.3, 0.59, 0.11))) * cloudTint; sky = mix(sky, grey * 1.1, overcast * 0.85);
+  let greyP = vec3f(dot(sky, vec3f(0.3, 0.59, 0.11))); let greyC = vec3f(dot(rw_atmo(vec3f(0.0, 1.0, 0.0), sd, camH, turb), vec3f(0.3, 0.59, 0.11)) * 22.0 * skyExp * 1.25 * (1.0 + 1.4 * max(rdA.y, 0.0)) / 2.4 * (1.0 - night * 0.97)); let grey = mix(greyP, greyC, smoothstep(0.4, 0.9, overcast)) * cloudTint; sky = mix(sky, grey * 1.1, overcast * 0.85); // 9.7: CIE-bewolkt
   var sunVis = 0.03; if (sd.y > -0.02) { sunVis = 1.0; }
   let sunC = sunColor * sunVis * skyExp; let amb = rw_atmo(vec3f(0.0, 1.0, 0.0), sd, camH, turb) * 22.0 * skyExp * 1.6 + vec3f(0.01) * night;
   let j = fract(sin(dot(uv * vec2f(1931.0, 1087.0) + P2.y * 7.13, vec2f(12.9898, 78.233))) * 43758.5453);
