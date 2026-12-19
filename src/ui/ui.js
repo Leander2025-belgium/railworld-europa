@@ -1,3 +1,4 @@
+import { soundCatalog, catalogHtml } from '../audio/catalog.js';
 import { recent, favs, rideSummary } from './recent.js';
 import { trainManual, protectList } from './manual.js';
 import { mountMobileControls, unmountMobileControls, isTouchDevice } from './mobile.js';
@@ -230,12 +231,14 @@ export class UI {
       <label class="chk"><input id="xFreeAtp" type="checkbox" ${S.freeAtp !== false ? 'checked' : ''}> Free Drive: treinbeveiliging bewaakt seinen</label><label class="chk"><input id="xFreeDerail" type="checkbox" ${S.freeDerail ? 'checked' : ''}> Free Drive: ontsporingsrisico bij ernstige overschrijding in bogen</label>
       <label>${t('set.difficulty')}<select id="xDiff">${opts(['beginner', 'advanced', 'realistic', 'expert'].map(x => [x, t('diff.' + x)]), S.difficulty)}</select></label>
       ${['master', 'train', 'env', 'voice'].map(k => `<label>${t('vol.' + k)}<input type="range" min="0" max="1" step="0.05" value="${S.volume[k]}" data-vol="${k}"></label>`).join('')}
+      <div id="soundCat"></div>
       <label class="chk"><input id="xVoice" type="checkbox" ${S.voice ? 'checked' : ''}> ${t('set.voice')}</label><label class="chk"><input id="xSubs" type="checkbox" ${S.subtitles ? 'checked' : ''}> ${t('set.subs')}</label>
       <label class="chk"><input id="xAuto" type="checkbox" ${S.autoSave ? 'checked' : ''}> ${t('set.autosave')}</label><label class="chk"><input id="xDiag" type="checkbox" ${S.showDiag ? 'checked' : ''}> ${t('set.diag')}</label>
       <label>${t('set.sens')}<input id="xSens" type="range" min="0.3" max="2.5" step="0.1" value="${S.sensitivity}"></label><label class="chk"><input id="xInv" type="checkbox" ${S.invertY ? 'checked' : ''}> ${t('set.invert')}</label>
       ${keySettingsHtml()}
       <h4>${t('set.saves')}</h4><div id="slots"></div>`;
     wireKeySettings($('#settingsBody'));
+    fetch('assets/audio/manifest.json').then(r => r.ok ? r.json() : null).catch(() => null).then(m => { const el = $('#soundCat'); if (el) el.innerHTML = catalogHtml(soundCatalog(m)); }); // 9.7 Sound 6.0
     $('#xCamP').onchange = e => { const p = CAM_PRESETS[e.target.value]; if (p) document.querySelectorAll('.xCam').forEach(i => { if (i.dataset.k in p) { i.value = p[i.dataset.k]; i.previousElementSibling.value = Math.round(p[i.dataset.k] * 100) + '%'; } }); };
     $('#xProf').onchange = e => { $('#xCustom').hidden = e.target.value !== 'custom'; };
     $('#btnBench').onclick = () => this.benchmark(); const bc = $('#btnBenchCmp'); if (bc) bc.onclick = () => this.benchmark({ renderers: ['webgpu', 'webgl2'] });

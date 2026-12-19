@@ -1,3 +1,4 @@
+import { roomFor } from '../audio/acoustics.js';
 import { coastFactor, birdFactor } from '../audio/ambience.js';
 import * as LIC from '../platform/license.js';
 import { CityLife } from '../city/cityLife.js';
@@ -407,6 +408,7 @@ export class Game {
   updateAudio(dt) {
     const ft = this.focusTrain(); const inside = this.camMode === 'cab' ? 'cab' : (this.player?.space?.kind === 'car' ? 'interior' : this.player?.space?.kind === 'station' ? 'station' : 'outside');
     audio.setSpace(inside);
+    { const P = this.player, sv = P?.space?.kind === 'station' ? P.space.sv : null; audio.setRoom?.(roomFor({ space: inside, tunnel: this.tunnelF || 0, under: !!sv && P.p.y < -1.5, hall: !!sv && (sv.style?.canopy === 'hall' || (!!sv.landmark && Math.abs(P.p.x) > sv.st.platLen / 2)) })); } // 9.7 Sound 6.0
     // 9.6.2: kust (Oostende e.a.: branding + meeuwen), vogels overdag, voetstappen. Kust/vogels elke 2 s herberekend.
     if (!(this._ambT > 0)) { const cs = this.world?.camS ?? 0; this._amb = { coast: coastFactor(this.infra.stations, cs), birds: birdFactor(this.r.nightF || 0, this.weather.s.rain || 0, this.weather.s.wind || 0, this.tunnelF || 0) }; this._ambT = 2; } this._ambT -= dt; const amb = this._amb;
     { const P = this.player; if (P?.space && !P.sitting && (P.space.kind === 'station' || P.space.kind === 'car' || P.space.kind === 'city')) audio.footsteps?.(dt, P.speed || 0, P.space.kind); }

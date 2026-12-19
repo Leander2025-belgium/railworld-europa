@@ -95,3 +95,36 @@ test('Ingekorte rit: bestemming wijzigt, trein eindigt aan nieuwe halte zonder S
   const st = w.ctx.infra.stationById[e.station]; assert.ok(t.inactive, 'trein beëindigd'); assert.ok(Math.abs(st.s - t.sFront) < 600, 'eindigt bij de nieuwe eindhalte');
   assert.equal(spad, 0);
 });
+
+// ---- Sound 6.0 ----
+import { ROOMS, roomFor, makeIRData } from '../src/audio/acoustics.js';
+import { soundCatalog, SYNTH } from '../src/audio/catalog.js';
+test('Sound 6.0: ruimte per positie en nagalmtijd volgens het model (hal lang, cabine kort, buiten geen)', () => {
+  assert.equal(roomFor({ space: 'cab', tunnel: 1 }), 'cab'); assert.equal(roomFor({ space: 'interior' }), 'coach'); assert.equal(roomFor({ space: 'outside', tunnel: 0.8 }), 'tunnel');
+  assert.equal(roomFor({ space: 'outside' }), 'open'); assert.equal(roomFor({ space: 'station', hall: true }), 'hall'); assert.equal(roomFor({ space: 'station', under: true, hall: true }), 'underpass'); assert.equal(roomFor({ space: 'station' }), 'platform');
+  assert.equal(makeIRData('open'), null);
+  const rate = 8000, energyTail = (d, t0) => { let e = 0; for (let i = Math.floor(t0 * rate); i < d.length; i++) e += d[i] * d[i]; return e; };
+  const hall = makeIRData('hall', rate), cab = makeIRData('cab', rate);
+  assert.ok(hall[0].length > cab[0].length * 8); assert.equal(hall.length, 2); assert.notDeepEqual(hall[0].slice(0, 400), hall[1].slice(0, 400));
+  const e0 = energyTail(hall[0], 0), e1 = energyTail(hall[0], ROOMS.hall.rt60 / 2); assert.ok(e1 / e0 < 0.05 && e1 > 0, 'verval: ' + e1 / e0);
+  assert.deepEqual(makeIRData('hall', rate)[0].slice(0, 50), hall[0].slice(0, 50)); // deterministisch
+});
+test('Sound 6.0: geluidsbronnen eerlijk gelabeld (opnames met licentie, rest synthetisch)', () => {
+  const man = JSON.parse(fs.readFileSync('assets/audio/manifest.json', 'utf8')); const c = soundCatalog(man);
+  assert.equal(c.recorded.length, man.sounds.length); for (const r of c.recorded) { assert.ok(r.license && r.author); }
+  assert.equal(c.synthetic.length, SYNTH.length); assert.ok(c.synthetic.find(s => s.id === 'acoustics').label.includes('synthetisch'));
+  assert.equal(c.synthetic.find(s => s.id === 'rain').replacedBy, 'rain_roof'); assert.equal(c.synthetic.find(s => s.id === 'flange').replacedBy, null);
+});
+
+// ---- Stations 5.0 ----
+import { sectorLetters, exitText, signStyle, platformDetails } from '../src/stations/details50.js';
+test('Stations 5.0: sectoren volgens perronlengte, uitgangsborden in de landstaal, geen bord in het trapgat', () => {
+  assert.deepEqual(sectorLetters(120), ['A', 'B']); assert.deepEqual(sectorLetters(330), ['A', 'B', 'C', 'D', 'E', 'F']); assert.equal(sectorLetters(2000).length, 7);
+  assert.equal(exitText('BE'), 'Uitgang · Sortie'); assert.equal(exitText('NL'), 'Uitgang'); assert.equal(exitText('XX'), 'Ausgang'); assert.equal(signStyle('NL').bg, '#ffc917');
+  globalThis.document ??= { createElement: () => ({ width: 0, height: 0, getContext: () => new Proxy({}, { get: (t, k) => k === 'measureText' ? () => ({ width: 10 }) : /Gradient|Pattern/.test(k) ? () => ({ addColorStop() { } }) : () => { } , set: () => true }) }) };
+  const sv = { st: { platLen: 300 }, cc: 'BE', textures: [], group: new THREE.Group(), blocks: [], block(...a) { this.blocks.push(a); } };
+  const out = platformDetails(sv, { lat0: 4, lat1: 12 }, 0.76, { canopyLen: 165, stairX: -24, lift: true });
+  assert.equal(out.exits, 2); assert.ok(out.sectors.length >= 4); for (const s of out.sectors) assert.ok(Math.abs(s.x + 24) >= 8);
+  const xs = out.sectors.map(s => s.x); assert.deepEqual(xs, [...xs].sort((a, b) => a - b));
+  for (const b of sv.blocks) assert.ok(b[2] >= 4 && b[3] <= 12, 'paal op het perron');
+});

@@ -1,6 +1,7 @@
 // Geluid: synthetische geluidsmotor met WebAudio, aangevuld (9.0) met echte opnames met vrije licentie (samples.js, assets/audio/).
 // Valt een opname weg (niet geladen, profiel zonder samples), dan blijft de synthetische klank actief. Ruimtelijke 3D-bronnen voor AI-treinen (HRTF),
 // Doppler via toonhoogteverschuiving, aparte mixen voor cabine / reizigersruimte / buiten / station.
+import { Acoustics } from './acoustics.js';
 import { clamp } from '../core/util.js';
 import { settings } from '../core/settings.js';
 import { samples } from './samples.js';
@@ -35,6 +36,7 @@ export class Audio {
     // 9.6.2 Sound 5.0: tunnelecho (terugkoppelende vertraging op de treinbus), kust (branding), synthetische vogels/meeuwen, voetstappen
     this.echo = { d: c.createDelay(1), fb: g(0), wet: g(0), lp: c.createBiquadFilter() }; this.echo.d.delayTime.value = 0.11; this.echo.lp.type = 'lowpass'; this.echo.lp.frequency.value = 1800;
     this.muffle.connect(this.echo.d); this.echo.d.connect(this.echo.lp); this.echo.lp.connect(this.echo.fb); this.echo.fb.connect(this.echo.d); this.echo.lp.connect(this.echo.wet); this.echo.wet.connect(this.master);
+    this.acoustics = new Acoustics(c, this.master); this.muffle.connect(this.acoustics.input); this.envBus.connect(this.acoustics.input); this.voiceBus.connect(this.acoustics.input); // 9.7 Sound 6.0: ruimteakoestiek (synthetisch model)
     this.p.surf = chain(src(this.brown), 'lowpass', 520, 0.4, 0, this.envBus); this.surfPh = 0; this.birdT = 3; this.stepAcc = 0;
     this.trainBus.__id = 'train'; this.envBus.__id = 'env'; this.voiceBus.__id = 'voice';
     this.sampleLoad = settings.samples === false ? Promise.resolve(false) : samples.load(c).then(ok => { this.S = ok ? samples : null; return ok; });
@@ -42,6 +44,7 @@ export class Audio {
   resume() { if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume(); }
   setVolumes() { if (!this.ctx) return; const v = settings.volume; this.master.gain.value = this.on ? v.master : 0; this.trainBus.gain.value = v.train; this.envBus.gain.value = v.env; this.voiceBus.gain.value = v.voice; }
   setSpace(space) { if (!this.ctx || this.space === space) return; this.space = space; const f = { cab: 3500, interior: 1600, outside: 18000, station: 18000 }[space] || 18000; this.muffle.frequency.setTargetAtTime(f, this.ctx.currentTime, 0.2); }
+  setRoom(room) { if (this.acoustics) this.acoustics.setRoom(room); this.room = room; }
   // speler-trein bijwerken
   update(dt, st) {
     if (!this.ctx) return; const c = this.ctx, t = c.currentTime, P = this.p, v = Math.abs(st.v), kmh = v * 3.6, prof = st.sound || 'emu';
