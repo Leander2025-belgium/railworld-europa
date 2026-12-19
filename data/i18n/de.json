@@ -749,5 +749,16 @@
  "hotel.morning": "Guten Morgen – 07:00",
  "nav.recover.last": "Spieler an die letzte gültige Stelle zurückgesetzt",
  "nav.recover.plaza": "Spieler auf den Bahnhofsvorplatz zurückgesetzt",
- "nav.recover.aisle": "Spieler in den Mittelgang zurückgesetzt"
+ "nav.recover.aisle": "Spieler in den Mittelgang zurückgesetzt",
+ "depBlock.title": "Zug fährt nicht an:",
+ "depBlock.emergency": "Zwangsbremsung aktiv – Diagnose befolgen, um zu lösen",
+ "depBlock.control": "Keine Steuerspannung – Batterie (2) einschalten und Führerstand aktivieren",
+ "depBlock.panto": "Stromabnehmer unten – Stromabnehmer heben (P)",
+ "depBlock.main": "Hauptschalter aus – Hauptschalter einlegen (O)",
+ "depBlock.bp": "Hauptluftleitung noch nicht gefüllt ({bp} bar) – auf 5,0 bar warten",
+ "depBlock.brakeTest": "Bremsprobe noch nicht durchgeführt – Bremsprobe (4)",
+ "depBlock.doors": "Türen offen – Traktion gesperrt, bis alle Türen zu sind (T)",
+ "depBlock.reverser": "Fahrtrichtungsschalter auf 0 – Vorwärts wählen (V)",
+ "depBlock.brake": "Bremse noch angelegt ({p} %) – Bremse lösen",
+ "depBlock.grade": "Zu wenig Zugkraft für diese Steigung – mehr Zugkraft oder Sand (0)"
 }

@@ -749,5 +749,16 @@
  "hotel.morning": "Bonjour – 07:00",
  "nav.recover.last": "Joueur replacé au dernier endroit valide",
  "nav.recover.plaza": "Joueur replacé sur le parvis de la gare",
- "nav.recover.aisle": "Joueur replacé dans l'allée centrale"
+ "nav.recover.aisle": "Joueur replacé dans l'allée centrale",
+ "depBlock.title": "Le train ne démarre pas :",
+ "depBlock.emergency": "Freinage d'urgence actif – suivez le diagnostic pour desserrer",
+ "depBlock.control": "Pas de courant de commande – batterie (2) et activer la cabine",
+ "depBlock.panto": "Pantographe baissé – levez le pantographe (P)",
+ "depBlock.main": "Disjoncteur ouvert – fermez le disjoncteur (O)",
+ "depBlock.bp": "Conduite générale pas encore remplie ({bp} bar) – attendez 5,0 bar",
+ "depBlock.brakeTest": "Essai de frein pas effectué – faites l'essai (4)",
+ "depBlock.doors": "Portes ouvertes – traction verrouillée jusqu'à fermeture (T)",
+ "depBlock.reverser": "Inverseur sur 0 – choisissez avant (V)",
+ "depBlock.brake": "Frein encore serré ({p} %) – desserrez",
+ "depBlock.grade": "Effort insuffisant pour cette rampe – plus de traction ou sable (0)"
 }

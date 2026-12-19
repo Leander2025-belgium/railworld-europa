@@ -45,3 +45,25 @@ test('doorkijk M7: raamrechthoeken uit het echte GLB-model, lak wisselt heen en 
   setSeePaint(c, true); assert.equal(mesh.material, see); setSeePaint(c, false); assert.equal(mesh.material, base);
   assert.equal(seePaint(base, { id: 'x', windows: [] }), null, 'geen ruiten → geen variant');
 });
+
+import { departureBlockers, DepartureWatch } from '../src/gameplay/departure.js';
+import { cropFor, rowDir, CROPS } from '../src/world/crops.js';
+test('Cab 7.0: vertrekblokkades in volgorde en met concrete oorzaak; wachter meldt pas na 1,5 s en niet elke frame', () => {
+  const ok = { powered: true, electric: true, panto: true, mainSwitch: true, bp: 5, reverser: 1, brake: 0 };
+  assert.deepEqual(departureBlockers(ok), []);
+  assert.deepEqual(departureBlockers({ ...ok, doorsOpen: true, reverser: 0 }).map(b => b.k), ['doors', 'reverser']);
+  assert.equal(departureBlockers({ ...ok, panto: false }).at(0).k, 'panto');
+  assert.equal(departureBlockers({ ...ok, bp: 3.2 })[0].bp, '3.2');
+  assert.equal(departureBlockers({ ...ok, brake: 0.42 })[0].p, 42);
+  assert.equal(departureBlockers({ ...ok, power: 0.8 })[0].k, 'grade');
+  const w = new DepartureWatch(), st = { ...ok, doorsOpen: true }; let n = 0;
+  for (let i = 0; i < 100; i++) if (w.step(0.1, i * 0.1, 0.5, 0, st)) n++; // 10 s tractie, stilstand
+  assert.equal(n, 2, 'na 1,5 s en opnieuw na 8 s');
+  assert.equal(w.step(0.1, 20, 0.5, 2, st), null, 'rijdt: geen melding');
+});
+test('Landscape 5.0: gewas per perceel en seizoen, rijrichting loodrecht op de rijnormaal', () => {
+  assert.equal(cropFor(1, 'summer'), 'maize'); assert.equal(cropFor(0, 'summer'), 'wheat'); assert.equal(cropFor(6, 'summer'), null);
+  assert.equal(cropFor(3, 'autumn'), 'maizeDry'); assert.equal(cropFor(0, 'winter'), null); assert.equal(cropFor(4, 'spring'), 'wheatYoung');
+  for (let v = 0; v < 32; v++) { const d = rowDir(v); assert.ok(Math.abs(d.nx * d.dx + d.nz * d.dz) < 1e-9); }
+  assert.ok(CROPS.maize.h > 2 && CROPS.beet.h < 0.6);
+});

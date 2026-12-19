@@ -794,5 +794,16 @@
  "hotel.morning": "Good morning – 07:00",
  "nav.recover.last": "Player restored to the last valid position",
  "nav.recover.plaza": "Player returned to the station square",
- "nav.recover.aisle": "Player returned to the aisle"
+ "nav.recover.aisle": "Player returned to the aisle",
+ "depBlock.title": "Train will not move:",
+ "depBlock.emergency": "Emergency brake active – follow the emergency diagnosis to release",
+ "depBlock.control": "No control power – switch on the battery (2) and activate the cab",
+ "depBlock.panto": "Pantograph down – raise the pantograph (P)",
+ "depBlock.main": "Main switch off – close the main switch (O)",
+ "depBlock.bp": "Brake pipe not yet charged ({bp} bar) – wait for 5.0 bar",
+ "depBlock.brakeTest": "Brake test not yet done – perform the brake test (4)",
+ "depBlock.doors": "Doors open – traction is interlocked until all doors are closed (T)",
+ "depBlock.reverser": "Reverser in 0 – select forward (V)",
+ "depBlock.brake": "Brake still applied ({p} %) – release the brake",
+ "depBlock.grade": "Not enough tractive effort for this gradient – more traction or sand (0)"
 }

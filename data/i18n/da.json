@@ -743,5 +743,16 @@
  "hotel.morning": "Godmorgen – 07:00",
  "nav.recover.last": "Spilleren sat tilbage til sidste gyldige sted",
  "nav.recover.plaza": "Spilleren sat tilbage på stationspladsen",
- "nav.recover.aisle": "Spilleren sat tilbage i midtergangen"
+ "nav.recover.aisle": "Spilleren sat tilbage i midtergangen",
+ "depBlock.title": "Toget kører ikke:",
+ "depBlock.emergency": "Nødbremse aktiv – følg diagnosen for at løsne",
+ "depBlock.control": "Ingen styrestrøm – tænd batteriet (2) og aktivér førerrummet",
+ "depBlock.panto": "Strømaftager nede – hæv strømaftageren (P)",
+ "depBlock.main": "Hovedafbryder fra – slå hovedafbryderen til (O)",
+ "depBlock.bp": "Hovedledning ikke fyldt ({bp} bar) – vent på 5,0 bar",
+ "depBlock.brakeTest": "Bremseprøve ikke udført – udfør bremseprøven (4)",
+ "depBlock.doors": "Døre åbne – trækkraft spærret til alle døre er lukket (T)",
+ "depBlock.reverser": "Retningsvælger på 0 – vælg fremad (V)",
+ "depBlock.brake": "Bremsen er stadig på ({p} %) – løsn bremsen",
+ "depBlock.grade": "For lidt trækkraft til stigningen – mere trækkraft eller sand (0)"
 }

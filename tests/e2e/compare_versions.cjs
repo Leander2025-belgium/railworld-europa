@@ -57,8 +57,10 @@ async function view(p, cam) {
       g.setCam('free'); const f = g.cam.free; const O = { x: f.x - g.camera.position.x, z: f.z - g.camera.position.z }; f.x = pw.x + O.x; f.y = pw.y; f.z = pw.z + O.z; const d = lw.clone().sub(pw).normalize(); g.cam.yaw = Math.atan2(d.z, d.x); g.cam.pitch = Math.asin(d.y); return true; }, kind); }
   if (cam.startsWith('int:')) { const [, ci, deck] = cam.split(':').map(Number); return p.evaluate(([ci, deck]) => { const g = window.__game; g.setCam('fp'); if (!g.enterTrainAt(g.playerTrain, ci)) return false; const P = g.player, I = P.space.I; const d = (I.decks || [])[deck]; if (deck > 0 && !d) return false;
       P.p.x = 2; P.p.y = d ? d.y : I.fy; P.p.z = 0; P.sitting = null; g.cam.yaw = Math.PI; g.cam.pitch = -0.12; return true; }, [ci, deck]); }
-  if (cam.startsWith('pos:')) { const [, s, lat, h] = cam.split(':').map(Number); const ok = await p.evaluate(([s, lat, h]) => { const g = window.__game, R = g.route; if (!R?.pos) return false; const q = R.pos(s, lat, h, {}); g.setCam('free'); g._blend = null; const f = g.cam.free;
-      Object.assign(f, { x: q.x, y: q.y, z: q.z }); g.cam.yaw = R.heading(s) + Math.PI; g.cam.pitch = -0.03; g.world.camS = s; return true; }, [s, lat, h]);
+  if (cam.startsWith('pos:')) { const [, s, lat, h] = cam.split(':').map(Number); const ok = await p.evaluate(async ([s, lat, h]) => { const g = window.__game, R = g.route; if (!R?.pos) return false; const q = R.pos(s, lat, h, {}); g.setCam('free'); g._blend = null; const f = g.cam.free;
+      // 9.7: R.pos geeft wereldcoördinaten; de vrije camera werkt in scènecoördinaten (floating origin) + eigen verschuiving
+      let O = { x: 0, z: 0 }; try { O = (await import('/src/world/origin.js')).ORIGIN; } catch { } const dx = f.x - g.camera.position.x, dz = f.z - g.camera.position.z;
+      Object.assign(f, { x: q.x - O.x + dx, y: q.y, z: q.z - O.z + dz }); g.cam.yaw = R.heading(s) + Math.PI; g.cam.pitch = -0.03; g.world.camS = s; return true; }, [s, lat, h]);
     if (ok) await p.waitForFunction(() => window.__game.world.readyAround?.(window.__game.world.camS, 1200) ?? true, null, { timeout: 400000, polling: 1000 }).catch(() => {}); return ok; }
   return p.evaluate(c => { window.__game.setCam(c); return true; }, cam);
 }
