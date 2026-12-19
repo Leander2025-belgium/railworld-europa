@@ -128,3 +128,34 @@ test('Stations 5.0: sectoren volgens perronlengte, uitgangsborden in de landstaa
   const xs = out.sectors.map(s => s.x); assert.deepEqual(xs, [...xs].sort((a, b) => a - b));
   for (const b of sv.blocks) assert.ok(b[2] >= 4 && b[3] <= 12, 'paal op het perron');
 });
+
+// ---- Weather 5.0 ----
+import { showerFactor, fogBank, leafFactor, STORM_LEAD } from '../src/weather/weather5.js';
+import { Weather } from '../src/weather/weather.js';
+import { adhesionState } from '../src/physics/consist.js';
+test('Weather 5.0: lokale buien wisselen af langs de route en drijven met de wind; niet bij helder weer', () => {
+  const xs = []; for (let s = 0; s < 60000; s += 250) xs.push(showerFactor('heavyRain', s, 0, 0.6));
+  assert.ok(Math.min(...xs) < 0.2 && Math.max(...xs) > 0.9, 'buien en opklaringen'); const wet = xs.filter(x => x > 0.5).length / xs.length; assert.ok(wet > 0.15 && wet < 0.85, 'aandeel ' + wet);
+  assert.equal(showerFactor('clear', 1234, 50), 1); assert.equal(showerFactor('drizzle', 1234, 50), 1);
+  const a = showerFactor('lightRain', 5000, 0, 0.5), b = showerFactor('lightRain', 5000 + 600 * (3 + 0.5 * 12), 600, 0.5); assert.ok(Math.abs(a - b) < 1e-9, 'patroon verschuift met de wind');
+});
+test('Weather 5.0: regen ter plaatse volgt de bui; smeltende sneeuw maakt nat; naderend onweer wordt gemeld', () => {
+  let sDry = null, sWet = null; const span = (s, f) => { for (let t = 0; t <= 60; t += 5) if (!f(showerFactor('heavyRain', s, t, 0.7))) return false; return true; };
+  for (let s = 0; s < 200000 && (sDry == null || sWet == null); s += 100) { if (sDry == null && span(s, f => f < 0.12)) sDry = s; if (sWet == null && span(s, f => f > 0.95)) sWet = s; }
+  const w1 = new Weather({ type: 'heavyRain', dynamic: false }), w2 = new Weather({ type: 'heavyRain', dynamic: false });
+  for (let i = 0; i < 120; i++) { w1.update(0.5, { s: sDry, hour: 12 }); w2.update(0.5, { s: sWet, hour: 12 }); }
+  assert.ok(w1.s.rain < 0.35 && w2.s.rain > 0.85, `${w1.s.rain} ${w2.s.rain}`);
+  const m = new Weather({ type: 'clear', season: 'spring', dynamic: false }); m.snowCover = 0.8; m.wet = 0; for (let i = 0; i < 600; i++) m.update(1); assert.ok(m.snowCover < 0.6 && m.wet > 0.15, 'smelt');
+  const d = new Weather({ type: 'clear', season: 'summer', dynamic: true, seed: 3 }); let warned = null; d.onIncoming = (ty, sec) => { warned ??= { ty, sec }; };
+  d.pickNext = () => 'thunder'; d.next = STORM_LEAD + 5; for (let i = 0; i < 20; i++) d.update(1);
+  assert.ok(warned && warned.ty === 'thunder' && warned.sec > 200, JSON.stringify(warned)); assert.equal(d.type, 'clear'); const darkBefore = d.s.dark;
+  for (let i = 0; i < 300; i++) d.update(1); assert.equal(d.type, 'thunder'); assert.ok(darkBefore > 0, 'lucht betrekt al vooraf');
+});
+test('Weather 5.0: mistbanken op koude ochtenden; bladfilm plaatselijk in de herfst, nat erger, met adhesiegevolg', () => {
+  assert.equal(fogBank('clear', 'summer', 7, 1000), 0); assert.equal(fogBank('clear', 'autumn', 15, 1000), 0);
+  const fb = []; for (let s = 0; s < 40000; s += 200) fb.push(fogBank('clear', 'autumn', 7, s)); assert.ok(Math.max(...fb) > 0.9 && fb.filter(x => x === 0).length > fb.length * 0.4);
+  const lf = []; for (let s = 0; s < 60000; s += 50) lf.push(leafFactor('autumn', 0.6, s)); const share = lf.filter(x => x < 1).length / lf.length;
+  assert.ok(share > 0.05 && share < 0.35, 'aandeel ' + share); assert.ok(Math.min(...lf) < 0.65); assert.equal(leafFactor('summer', 1, 123), 1);
+  let sMin = 0, vMin = 1; for (let s = 0; s < 60000; s += 50) { const v = leafFactor('autumn', 0.6, s); if (v < vMin) { vMin = v; sMin = s; } } assert.ok(leafFactor('autumn', 0, sMin) > vMin, 'droog minder erg');
+  const A = adhesionState({ wet: 0, snowCover: 0, season: 'autumn', s: {} }, leafFactor('autumn', 0, sMin)); assert.ok(A.factor < 1);
+});

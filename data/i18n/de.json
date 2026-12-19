@@ -765,5 +765,6 @@
  "setup.day": "Tag",
  "day.weekday": "Werktag",
  "day.saturday": "Samstag",
- "day.sunday": "Sonn- und Feiertag"
+ "day.sunday": "Sonn- und Feiertag",
+ "weather.incoming": "Wetterwarnung: {type} zieht auf (ca. {min} min). Mit weniger Haftung und Sicht rechnen."
 }

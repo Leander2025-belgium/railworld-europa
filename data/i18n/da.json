@@ -759,5 +759,6 @@
  "setup.day": "Dag",
  "day.weekday": "Hverdag",
  "day.saturday": "Lørdag",
- "day.sunday": "Søn- og helligdag"
+ "day.sunday": "Søn- og helligdag",
+ "weather.incoming": "Vejrvarsel: {type} nærmer sig (ca. {min} min). Regn med nedsat vedhæftning og sigt."
 }

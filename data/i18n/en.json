@@ -810,5 +810,6 @@
  "setup.day": "Day",
  "day.weekday": "Weekday",
  "day.saturday": "Saturday",
- "day.sunday": "Sunday / holiday"
+ "day.sunday": "Sunday / holiday",
+ "weather.incoming": "Weather warning: {type} approaching (≈ {min} min). Expect reduced adhesion and visibility."
 }

@@ -1,3 +1,4 @@
+import { leafFactor } from '../weather/weather5.js';
 import { roomFor } from '../audio/acoustics.js';
 import { coastFactor, birdFactor } from '../audio/ambience.js';
 import * as LIC from '../platform/license.js';
@@ -111,6 +112,7 @@ export class Game {
     this.liveRoute = cfg.weather === 'live' ? D.route.stations : null; this.liveT = 0;
     this.liveWorld = this.worldMode === 'live' ? new LiveWorld(this, D.route, undefined, (text, kind) => bus.emit('toast', { text, kind })) : null; if (this.liveWorld) this.liveWorld.start();
     this.weather = new Weather({ season: cfg.season || 'summer', type: wtype, dynamic: cfg.weather === 'live' ? false : (cfg.dynamicWeather ?? true) });
+    this.weather.onIncoming = (ty, sec) => bus.emit('toast', { text: t('weather.incoming', { type: t('weather.' + ty), min: Math.max(1, Math.round(sec / 60)) }), kind: 'warn' }); // 9.7 Weather 5.0
     this.day = cfg.dayOfYear ?? SEASON_DAY[this.weather.season];
     // spelertrein voorbereiden (machinist/conducteur/carrière)
     if (this.mode === 'driver' || this.mode === 'conductor') this.preparePlayerRun(cfg);
@@ -312,11 +314,12 @@ export class Game {
   }
   simStep(h) {
     this.time = this.traffic.time + h;
-    { const A = adhesionState(this.weather); this.ctx.adhState = A.state; this.ctx.adhesion = Math.min(A.factor, this.weather.adhesion() + 0.1); } // 9.2: adhesietoestand (droog/nat/sneeuw/blad/ijs)
+    const wxS = this.focusTrain?.()?.sFront ?? this.world?.camS ?? 0; this.ctx.leafLocal = leafFactor(this.weather.season, this.weather.wet, wxS, 1); // 9.7: bladfilm plaatselijk
+    { const A = adhesionState(this.weather, this.ctx.leafLocal); this.ctx.adhState = A.state; this.ctx.adhesion = Math.min(A.factor, this.weather.adhesion() + 0.1); } // 9.2: adhesietoestand (droog/nat/sneeuw/blad/ijs)
     this.modeStep && this.modeStep(h);
     this.traffic.step(h);
     this.disruptions.update(h, this.weather);
-    this.weather.update(h); windFromWeather(WIND, this.weather.s); // 9.0: bomen/gras bewegen met de windsterkte van het weer (windstil bij mist, hevig bij storm)
+    this.weather.update(h, { s: wxS, hour: ((this.time / 3600) % 24 + 24) % 24 }); windFromWeather(WIND, this.weather.s); // 9.0: bomen/gras bewegen met de windsterkte van het weer (windstil bij mist, hevig bij storm)
     // 9.0: live weer verandert geografisch tijdens de reis: elke 10 spelminuten opnieuw op de positie van de trein (offline → huidig weer blijft)
     if (this.liveRoute && (this.liveT = (this.liveT || 0) + h) > 600 && !this.liveBusy) { this.liveT = 0; const tr = this.focusTrain && this.focusTrain(); const near = tr && this.liveRoute.reduce((b, st) => { const v = this.infra.stationById[st.id]; const d = v ? Math.abs(v.s - tr.sFront) : 1e12; return d < b.d ? { d, st } : b; }, { d: 1e12, st: null }).st;
       if (near) { this.liveBusy = true; liveWeather(near.lat, near.lon).then(v => { this.liveBusy = false; if (!v || !v.type) return; this.liveWx = v; if (v.type !== this.weather.type) { this.weather.set(v.type); bus.emit('toast', { text: `${t('weather.live')} ${near.name}: ${t('weather.' + v.type)} · ${Math.round(v.temp)} °C`, kind: 'info' }); } }); } }

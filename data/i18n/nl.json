@@ -810,5 +810,6 @@
  "setup.day": "Dag",
  "day.weekday": "Werkdag",
  "day.saturday": "Zaterdag",
- "day.sunday": "Zon- en feestdag"
+ "day.sunday": "Zon- en feestdag",
+ "weather.incoming": "Weerwaarschuwing: {type} nadert (± {min} min). Houd rekening met minder adhesie en zicht."
 }

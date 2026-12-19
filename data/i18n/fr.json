@@ -765,5 +765,6 @@
  "setup.day": "Jour",
  "day.weekday": "Jour ouvrable",
  "day.saturday": "Samedi",
- "day.sunday": "Dimanche / férié"
+ "day.sunday": "Dimanche / férié",
+ "weather.incoming": "Alerte météo : {type} approche (≈ {min} min). Adhérence et visibilité réduites."
 }

@@ -2,6 +2,7 @@
 // zonnestand op basis van datum/tijd (≈53° N) en effecten op adhesie en zicht.
 import * as THREE from 'three';
 import { clamp, lerp, mulberry } from '../core/util.js';
+import { showerFactor, fogBank, STORM_LEAD, STORMY } from './weather5.js';
 import { wmoToType } from '../live/wmo.js'; import { live } from '../live/liveClient.js';
 
 export const WEATHER_TYPES = {
@@ -39,13 +40,21 @@ export class Weather {
   set(type, instant) { type = weatherType(type); this.type = type; this.target = { ...WEATHER_TYPES[type] }; if (instant) this.s = { ...this.target }; this.emit(); }
   on(f) { this.listeners.push(f); } emit() { for (const f of this.listeners) f(this); }
   pickNext() { const w = SEASON_WEATHER[this.season]; const tot = Object.values(w).reduce((a, b) => a + b, 0); let r = this.rng() * tot; for (const [k, v] of Object.entries(w)) { r -= v; if (r <= 0) return k; } return 'cloudy'; }
-  update(dt) {
-    if (this.dynamic) { this.next -= dt; if (this.next <= 0) { this.next = 900 + this.rng() * 1800; this.set(this.pickNext()); } }
-    const k = Math.min(1, dt / 90); for (const key of ['cloud', 'rain', 'snow', 'fog', 'wind', 'dark']) this.s[key] = lerp(this.s[key], this.target[key], k); this.s.hail = lerp(this.s.hail || 0, this.target.hail || 0, k);
+  // pos (9.7 Weather 5.0, optioneel): { s: positie langs de route (m), hour } -> lokale buien en mistbanken
+  update(dt, pos = null) {
+    this.t = (this.t || 0) + dt;
+    if (this.dynamic) { this.next -= dt;
+      if (this.next <= STORM_LEAD && !this.pending) { this.pending = this.pickNext(); if (STORMY.has(this.pending) && !STORMY.has(this.type)) { this.incoming = this.pending; this.onIncoming && this.onIncoming(this.pending, this.next); } } // naderend onweer: vooraf melden
+      if (this.next <= 0) { this.next = 900 + this.rng() * 1800; const nx = this.pending || this.pickNext(); this.pending = null; this.incoming = null; this.set(nx); } }
+    const T = this.target, inc = this.incoming ? 1 - Math.max(0, this.next) / STORM_LEAD : 0; // 0..1: de lucht betrekt al voor het onweer er is
+    const sh = pos ? showerFactor(this.type, pos.s, this.t, this.s.wind, 1) : 1, fb = pos ? fogBank(this.type, this.season, pos.hour ?? 12, pos.s, 1) : 0; this.local = { shower: sh, fogBank: fb };
+    const tgt = { cloud: Math.max(T.cloud, inc * 0.9), rain: T.rain * sh, snow: T.snow, fog: Math.min(1, T.fog + fb * 0.7), wind: T.wind * (1 + inc * 0.6), dark: Math.max(T.dark, inc * 0.35) };
+    const k = Math.min(1, dt / 90), kr = Math.min(1, dt / 20); for (const key of ['cloud', 'snow', 'fog', 'wind', 'dark']) this.s[key] = lerp(this.s[key], tgt[key], k); this.s.rain = lerp(this.s.rain, tgt.rain, kr); this.s.hail = lerp(this.s.hail || 0, (T.hail || 0) * sh, k);
     this.rime = clamp((this.rime || 0) + (this.target.rime ? dt / 1200 : -dt / 900), 0, 1); /* 9.0: rijp bouwt traag op en smelt weg */
-    this.s.vis = lerp(this.s.vis, this.target.vis, k); this.s.lightning = this.target.lightning; this.s.ice = this.target.ice;
-    this.wet = clamp(this.wet + (this.s.rain > 0.05 ? this.s.rain * dt / 300 : -dt / 2400), 0, 1);
-    if (this.target.cold) this.snowCover = clamp(this.snowCover + this.s.snow * dt / 900, 0, 1); else if (this.season !== 'winter') this.snowCover = clamp(this.snowCover - dt / 1800, 0, 1);
+    this.s.vis = lerp(this.s.vis, T.vis * (1 - fb * 0.85), k); this.s.lightning = this.target.lightning; this.s.ice = this.target.ice;
+    this.wet = clamp(this.wet + (this.s.rain > 0.05 ? this.s.rain * dt / 300 : this.melting ? 0 : -dt / 2400), 0, 1); // smeltwater: niet opdrogen zolang er sneeuw smelt
+    if (this.target.cold) this.snowCover = clamp(this.snowCover + this.s.snow * dt / 900, 0, 1);
+    else { const melt = this.season !== 'winter' ? dt / 1800 : (this.s.rain > 0.1 ? this.s.rain * dt / 2400 : 0); const m = Math.min(this.snowCover, melt); this.snowCover -= m; this.wet = clamp(this.wet + m * 0.9, 0, 1); this.melting = m > 0; } // 9.7: smeltende sneeuw maakt alles nat
     if (this.s.lightning) { this.flashT -= dt; if (this.flashT <= 0) { this.flash = 1; this.flashT = 4 + this.rng() * 14; this.thunderIn = 0.8 + this.rng() * 3; } }
     this.flash = Math.max(0, this.flash - dt * 4);
     if (this.thunderIn != null) { this.thunderIn -= dt; if (this.thunderIn <= 0) { this.thunderIn = null; this.onThunder && this.onThunder(); } }
