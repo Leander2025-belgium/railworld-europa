@@ -1,0 +1,31 @@
+OK   iPhone 13 landscape · aanraakbediening zichtbaar {"mobileUI":true,"knoppen":12,"w":750,"h":342}
+OK   iPhone 13 landscape · rij-HUD zichtbaar en binnen beeld {"delen":["#dhud .dh-gauge","#dhud .dh-left"],"buitenBeeld":[]}
+OK   iPhone 13 landscape · geen overlap HUD ↔ aanraakknoppen []
+OK   iPhone 13 landscape · ℹ → routeprofiel 20 km zichtbaar, binnen beeld, zonder overlap {"profiel":{"w":244,"h":94,"binnenBeeld":true},"overlaps":[]}
+OK   iPhone 13 landscape · hendel omhoog (touch) → tractie {"voor":{"trac":0,"brake":0.3},"tijdens":{"trac":0.9494919601459998,"brake":0,"lever":0.9494919601459998}}
+OK   iPhone 13 landscape · hendel omlaag (touch) → rem {"voor":{"trac":0.9494919601459998,"brake":0,"lever":null},"tijdens":{"trac":0,"brake":0.9494919601459999,"lever":-0.9494919601459999}}
+OK   iPhone 13 landscape · frametijden gemeten (SwiftShader-emulatie, geen telefoonmeting) {"frames":815,"median":16.7,"p95":16.7,"fps":54.3}
+OK   iPhone 13 landscape · beeld niet zwart {"via":"capture","mean":126.4,"sd":66.7,"dark":0.06,"black":false}
+OK   iPhone 13 landscape · renderer actief "webgpu"
+OK   iPhone 13 landscape · JS-fouten []
+OK   Pixel 7 landscape · aanraakbediening zichtbaar {"mobileUI":true,"knoppen":12,"w":863,"h":360}
+OK   Pixel 7 landscape · rij-HUD zichtbaar en binnen beeld {"delen":["#dhud .dh-gauge","#dhud .dh-left"],"buitenBeeld":[]}
+OK   Pixel 7 landscape · geen overlap HUD ↔ aanraakknoppen []
+OK   Pixel 7 landscape · ℹ → routeprofiel 20 km zichtbaar, binnen beeld, zonder overlap {"profiel":{"w":357,"h":94,"binnenBeeld":true},"overlaps":[]}
+OK   Pixel 7 landscape · hendel omhoog (touch) → tractie {"voor":{"trac":0,"brake":0.3},"tijdens":{"trac":0.9532163742690059,"brake":0,"lever":0.9532163742690059}}
+OK   Pixel 7 landscape · hendel omlaag (touch) → rem {"voor":{"trac":0.9532163742690059,"brake":0,"lever":null},"tijdens":{"trac":0,"brake":0.9532163742690059,"lever":-0.9532163742690059}}
+OK   Pixel 7 landscape · frametijden gemeten (SwiftShader-emulatie, geen telefoonmeting) {"frames":824,"median":16.7,"p95":16.8,"fps":54.9}
+OK   Pixel 7 landscape · beeld niet zwart {"via":"capture","mean":127.8,"sd":65,"dark":0.047,"black":false}
+OK   Pixel 7 landscape · renderer actief "webgpu"
+OK   Pixel 7 landscape · JS-fouten []
+OK   iPad Pro 11 landscape · aanraakbediening zichtbaar {"mobileUI":true,"knoppen":12,"w":1194,"h":834}
+OK   iPad Pro 11 landscape · rij-HUD zichtbaar en binnen beeld {"delen":["#dhud .dh-gauge","#dhud .dh-left","#dhud .dh-right","#dhud .dh-profile","#dhud canvas"],"buitenBeeld":[]}
+OK   iPad Pro 11 landscape · geen overlap HUD ↔ aanraakknoppen []
+OK   iPad Pro 11 landscape · ℹ → routeprofiel 20 km zichtbaar, binnen beeld, zonder overlap {"profiel":{"w":344,"h":122,"binnenBeeld":true},"overlaps":[]}
+OK   iPad Pro 11 landscape · hendel omhoog (touch) → tractie {"voor":{"trac":0,"brake":0.3},"tijdens":{"trac":0.9634703196347032,"brake":0,"lever":0.9634703196347032}}
+OK   iPad Pro 11 landscape · hendel omlaag (touch) → rem {"voor":{"trac":0.9634703196347032,"brake":0,"lever":null},"tijdens":{"trac":0,"brake":0.9634703196347032,"lever":-0.9634703196347032}}
+OK   iPad Pro 11 landscape · frametijden gemeten (SwiftShader-emulatie, geen telefoonmeting) {"frames":595,"median":16.7,"p95":33.4,"fps":39.7}
+OK   iPad Pro 11 landscape · beeld niet zwart {"via":"capture","mean":116.6,"sd":66.7,"dark":0.054,"black":false}
+OK   iPad Pro 11 landscape · renderer actief "webgpu"
+OK   iPad Pro 11 landscape · JS-fouten []
+ALLES GESLAAGD

@@ -62,7 +62,7 @@ test('migratie 9.4.1 → 9.5 (Download Center + Store 3.0) behoudt bestellingen,
     const u = (await pool.query(`INSERT INTO users (email, username, password_hash) VALUES ('a@example.test', 'speler1', '$argon2id$v=19$x') RETURNING id`)).rows[0].id;
     await pool.query(`INSERT INTO downloads (user_id, file) VALUES ($1, 'RailWorld-Setup-9.4.exe')`, [u]);
     await pool.query(`UPDATE settings SET value = '{"enabled":true}' WHERE key = 'shop'`);
-    const applied = await migrate({ pool }, () => { }); assert.deepEqual(applied, ['004_download_center.sql', '005_store_terms.sql']);
+    const applied = await migrate({ pool }, () => { }); assert.deepEqual(applied.slice(0, 2), ['004_download_center.sql', '005_store_terms.sql']); // latere migraties (006+) volgen erna
     assert.equal((await pool.query('SELECT count(*)::int n FROM downloads WHERE release_id IS NULL')).rows[0].n, 1, 'oude downloadlog behouden');
     assert.deepEqual((await pool.query(`SELECT value FROM settings WHERE key = 'shop'`)).rows[0].value, { enabled: true }, 'winkelstatus niet aangeraakt');
     assert.equal((await pool.query(`SELECT value->>'maxConcurrent' v FROM settings WHERE key = 'downloads'`)).rows[0].v, '12');
@@ -71,5 +71,21 @@ test('migratie 9.4.1 → 9.5 (Download Center + Store 3.0) behoudt bestellingen,
     await assert.rejects(pool.query(`INSERT INTO releases (version, platform, file, size_bytes, sha256) VALUES ('9.5', 'windows-x64', '../x.exe', 1, '${'0'.repeat(64)}')`), 'geen padtekens');
     await assert.rejects(pool.query(`INSERT INTO releases (version, platform, file, size_bytes, sha256) VALUES ('9.5', 'macos', 'x.dmg', 1, '${'0'.repeat(64)}')`), 'onbekend platform');
     assert.deepEqual(await migrate({ pool }, () => { }), []);
+  } finally { await pool.end(); await tdb.drop(); }
+});
+
+test('migratie 9.6.2 → 9.7 (Mail 2.0 + Control Center 4.0) is alleen toevoegend: gebruikers, bestellingen en instellingen ongewijzigd', async () => {
+  const tdb = await withTempDb(); const pool = new pg.Pool({ connectionString: tdb.url });
+  try {
+    await pool.query('CREATE TABLE schema_migrations (id text PRIMARY KEY, applied_at timestamptz NOT NULL DEFAULT now())');
+    for (const f of ['001_core.sql', '002_shop_status.sql', '003_store_bank_transfer.sql', '004_download_center.sql', '005_store_terms.sql']) { await pool.query(fs.readFileSync(path.join(DIR, f), 'utf8')); await pool.query('INSERT INTO schema_migrations(id) VALUES ($1)', [f]); }
+    await pool.query(`INSERT INTO users (email, username, password_hash) VALUES ('b@example.test', 'speler2', '$argon2id$v=19$x')`);
+    const before = (await pool.query(`SELECT (SELECT count(*) FROM users)::int u, (SELECT json_agg(s ORDER BY key) FROM settings s) st`)).rows[0];
+    const applied = await migrate({ pool }, () => { }); assert.deepEqual(applied, ['006_mail_outbox.sql', '007_admin_alerts.sql']);
+    const after = (await pool.query(`SELECT (SELECT count(*) FROM users)::int u, (SELECT json_agg(s ORDER BY key) FROM settings s) st`)).rows[0];
+    assert.deepEqual(after, before, 'bestaande gegevens ongewijzigd');
+    await assert.rejects(pool.query(`INSERT INTO mail_outbox (kind, to_addr, status, expires_at) VALUES ('verify', 'x', 'bogus', now())`), 'status beperkt');
+    await assert.rejects(pool.query(`INSERT INTO admin_alerts (key, level, message) VALUES ('x', 'bogus', 'm')`), 'niveau beperkt');
+    assert.deepEqual(await migrate({ pool }, () => { }), [], 'idempotent');
   } finally { await pool.end(); await tdb.drop(); }
 });

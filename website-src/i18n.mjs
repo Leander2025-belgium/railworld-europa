@@ -1,13 +1,13 @@
 // Teksten van de website in NL/EN/FR/DE. Getallen ({routes}, {trains}, {countries}) worden bij het bouwen uit de gamedata gehaald.
 export const LANGS = ['nl', 'en', 'fr', 'de'];
 export const LANG_NAMES = { nl: 'Nederlands', en: 'English', fr: 'Français', de: 'Deutsch' };
-export const PAGES = ['home', 'about', 'play', 'downloads', 'news', 'changelog', 'requirements', 'screenshots', 'account', 'licenses', 'support', 'status', 'privacy', 'terms', 'shop'];
-export const NAV = ['home', 'play', 'screenshots', 'downloads', 'news', 'licenses', 'support', 'status'];
+export const PAGES = ['home', 'about', 'play', 'downloads', 'news', 'changelog', 'requirements', 'screenshots', 'account', 'licenses', 'support', 'status', 'privacy', 'terms', 'shop', 'routes', 'trains', 'manual'];
+export const NAV = ['home', 'play', 'routes', 'trains', 'downloads', 'news', 'manual', 'support', 'status'];
 
 export const T = {
   nl: {
     homeNav: 'Start',
-    title: { home: 'RailWorld Europe', about: 'Over het spel', play: 'Online spelen', downloads: 'Downloads', news: 'Nieuws', changelog: 'Wijzigingen', requirements: 'Systeemvereisten', screenshots: 'Schermafbeeldingen', account: 'Account', licenses: 'Licenties', support: 'Support', status: 'Serverstatus', privacy: 'Privacy', terms: 'Gebruiksvoorwaarden', shop: 'Winkel' },
+    title: { routes: 'Routes', trains: 'Treinen', manual: 'Handleiding', home: 'RailWorld Europe', about: 'Over het spel', play: 'Online spelen', downloads: 'Downloads', news: 'Nieuws', changelog: 'Wijzigingen', requirements: 'Systeemvereisten', screenshots: 'Schermafbeeldingen', account: 'Account', licenses: 'Licenties', support: 'Support', status: 'Serverstatus', privacy: 'Privacy', terms: 'Gebruiksvoorwaarden', shop: 'Winkel' },
     tagline: 'Treinsimulator voor heel Europa – in je browser, op je pc en op je telefoon.',
     heroText: '{routes} routes in {countries} landen op echte spoorgeometrie (OpenStreetMap/Overture), {trains} treintypes, levende stations en live vertrektijden. Log in en speel verder op elk apparaat.',
     ctaPlay: 'Nu spelen', ctaAccount: 'Account aanmaken', ctaShots: 'Bekijk echte beelden',
@@ -33,7 +33,7 @@ export const T = {
   },
   en: {
     homeNav: 'Home',
-    title: { home: 'RailWorld Europe', about: 'About', play: 'Play online', downloads: 'Downloads', news: 'News', changelog: 'Changelog', requirements: 'System requirements', screenshots: 'Screenshots', account: 'Account', licenses: 'Licences', support: 'Support', status: 'Server status', privacy: 'Privacy', terms: 'Terms of use', shop: 'Shop' },
+    title: { routes: 'Routes', trains: 'Trains', manual: 'Manual', home: 'RailWorld Europe', about: 'About', play: 'Play online', downloads: 'Downloads', news: 'News', changelog: 'Changelog', requirements: 'System requirements', screenshots: 'Screenshots', account: 'Account', licenses: 'Licences', support: 'Support', status: 'Server status', privacy: 'Privacy', terms: 'Terms of use', shop: 'Shop' },
     tagline: 'A train simulator for all of Europe – in your browser, on your PC and on your phone.',
     heroText: '{routes} routes in {countries} countries on real track geometry (OpenStreetMap/Overture), {trains} train types, living stations and live departures. Sign in and continue on any device.',
     ctaPlay: 'Play now', ctaAccount: 'Create account', ctaShots: 'See real images',
@@ -59,7 +59,7 @@ export const T = {
   },
   fr: {
     homeNav: 'Accueil',
-    title: { home: 'RailWorld Europe', about: 'À propos', play: 'Jouer en ligne', downloads: 'Téléchargements', news: 'Actualités', changelog: 'Modifications', requirements: 'Configuration requise', screenshots: 'Captures d’écran', account: 'Compte', licenses: 'Licences', support: 'Support', status: 'État des serveurs', privacy: 'Confidentialité', terms: 'Conditions d’utilisation', shop: 'Boutique' },
+    title: { routes: 'Lignes', trains: 'Trains', manual: 'Manuel', home: 'RailWorld Europe', about: 'À propos', play: 'Jouer en ligne', downloads: 'Téléchargements', news: 'Actualités', changelog: 'Modifications', requirements: 'Configuration requise', screenshots: 'Captures d’écran', account: 'Compte', licenses: 'Licences', support: 'Support', status: 'État des serveurs', privacy: 'Confidentialité', terms: 'Conditions d’utilisation', shop: 'Boutique' },
     tagline: 'Un simulateur de train pour toute l’Europe – dans votre navigateur, sur votre PC et sur votre téléphone.',
     heroText: '{routes} lignes dans {countries} pays sur une géométrie de voie réelle (OpenStreetMap/Overture), {trains} types de trains, des gares vivantes et des départs en direct. Connectez-vous et continuez sur n’importe quel appareil.',
     ctaPlay: 'Jouer', ctaAccount: 'Créer un compte', ctaShots: 'Voir de vraies images',
@@ -85,7 +85,7 @@ export const T = {
   },
   de: {
     homeNav: 'Start',
-    title: { home: 'RailWorld Europe', about: 'Über das Spiel', play: 'Online spielen', downloads: 'Downloads', news: 'Neuigkeiten', changelog: 'Änderungen', requirements: 'Systemanforderungen', screenshots: 'Screenshots', account: 'Konto', licenses: 'Lizenzen', support: 'Support', status: 'Serverstatus', privacy: 'Datenschutz', terms: 'Nutzungsbedingungen', shop: 'Shop' },
+    title: { routes: 'Strecken', trains: 'Züge', manual: 'Handbuch', home: 'RailWorld Europe', about: 'Über das Spiel', play: 'Online spielen', downloads: 'Downloads', news: 'Neuigkeiten', changelog: 'Änderungen', requirements: 'Systemanforderungen', screenshots: 'Screenshots', account: 'Konto', licenses: 'Lizenzen', support: 'Support', status: 'Serverstatus', privacy: 'Datenschutz', terms: 'Nutzungsbedingungen', shop: 'Shop' },
     tagline: 'Ein Zugsimulator für ganz Europa – im Browser, auf dem PC und auf dem Handy.',
     heroText: '{routes} Strecken in {countries} Ländern auf echter Gleisgeometrie (OpenStreetMap/Overture), {trains} Zugtypen, lebendige Bahnhöfe und Live-Abfahrten. Anmelden und auf jedem Gerät weiterspielen.',
     ctaPlay: 'Jetzt spielen', ctaAccount: 'Konto erstellen', ctaShots: 'Echte Bilder ansehen',

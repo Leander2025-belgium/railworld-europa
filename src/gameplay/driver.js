@@ -2,6 +2,7 @@
 import { KEY_ACTIONS, keysFor, virtualCode, DRIVER_KEYS } from '../ui/keyControls.js';
 import { curvature, damp } from '../core/motion.js';
 import * as THREE from 'three';
+import { DepartureWatch } from './departure.js';
 import { Cab, cabLang, gsmrReply, GSMR_TXT } from '../trains/cab.js';
 import { buildInterior, floorAt as interiorFloorAt } from '../trains/interior.js';
 import { PZB, LZB, SIFA, NationalATP, atpFor, zugartFor } from '../signalling/protection.js';
@@ -34,7 +35,7 @@ export function installDriver(game) {
   let cause = null, prevAuth = null; game.tripDiag = null;
   const setCause = (c) => { if (!cause) cause = c; };
   const report = new DriveReport(sim, 'driver'); game.report = report; game.protection = { pzb, lzb, sifa }; let nat = null, atpSys = null; // nationaal systeem volgt het land waarin de kop van de trein zich bevindt
-  let cab = null, emergencyLatch = false, msgT = 0, boardingDone = 0, finished = false;
+  const depWatch = new DepartureWatch(); let cab = null, emergencyLatch = false, msgT = 0, boardingDone = 0, finished = false;
   // 9.2 Physics 3.0: koppelkrachten in de eigen trein (multi-massamodel) en wisselposities voor schokken in de cabine
   let consist = buildConsist(spec, sim.load ?? 0.5), chain = new CouplerChain(consist, spec.phys.brakeSystem || 'P'); game.consist = consist; game.chain = chain;
   const switchPts = { 1: [], [-1]: [] };
@@ -213,6 +214,9 @@ export function installDriver(game) {
       else { power = Math.max(0, D.master); brake = Math.max(D.brake, -Math.min(0, D.master)); ph.ctl.edEnabled = true; }
       if (D.afb && !emergencyLatch) { const c = aiControl(game.ctx, sim, { vCap: D.afbSet, range: 3000 }); const hold = D.master < -0.01 || D.brake > 0.05; if (!hold) { const cap = loco ? (D.traction > 0.01 ? D.traction : 1) : (D.master > 0.01 ? D.master : 1); power = Math.min(c.power, cap); brake = Math.max(brake, c.brake); } }
       { const k = startup.step(h, D); ph.auxOn = !!startup.powered && D.mainSwitch !== false; if (k) say(k, null, 'good'); if (!startup.tractionAllowed(D)) power = 0; brake = Math.max(brake, startup.airBrake()); if (!startup.powered) { D.mainSwitch = false; if (spec.traction === 'electric' && D.panto && startup.pantoRes < 3) { D.panto = false; sim.pantoUp = false; } } }
+      { const want = loco || spec.traction === 'steam' ? D.traction : Math.max(0, D.master); // 9.7: uitleg waarom de trein niet vertrekt
+        const b = depWatch.step(h, game.time, want, ph.v, { emergency: !!ph.ctl.emergency || emergencyLatch, powered: !!startup.powered, electric: spec.traction === 'electric', panto: !!D.panto, mainSwitch: D.mainSwitch, bp: startup.bp, brakeTestPending: !!startup.manual && startup.brakeTest !== 'done', doorsOpen: sim.doors > 0.01 || sim.doorTarget > 0, reverser: D.reverser, brake: Math.max(D.brake, startup.airBrake()) });
+        if (b) { game.depBlock = b; bus.emit('toast', { text: t('depBlock.title') + ' ' + t('depBlock.' + b[0].k, b[0]), kind: 'bad' }); } }
       if (sim.doors > 0.01 || sim.doorTarget > 0) power = 0; // 7.0: tractievergrendeling zolang deuren open zijn (zoals in echte treinen)
       ph.ctl.power = power; ph.ctl.brake = brake; ph.ctl.reverser = sim.cabEnd === 'rear' ? -D.reverser : D.reverser; ph.ctl.mainSwitch = D.mainSwitch; ph.ctl.panto = D.panto; ph.ctl.sanding = D.sanding;
       if (sim.boiler) { sim.boiler.regulator = D.traction; sim.boiler.cutoff = D.cutoff * (D.reverser || 1); ph.ctl.mainSwitch = true; }

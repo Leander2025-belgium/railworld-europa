@@ -1,3 +1,5 @@
+import { leafFactor } from '../weather/weather5.js';
+import { roomFor } from '../audio/acoustics.js';
 import { coastFactor, birdFactor } from '../audio/ambience.js';
 import * as LIC from '../platform/license.js';
 import { CityLife } from '../city/cityLife.js';
@@ -9,6 +11,7 @@ import { tunnelBlend, TUNNEL_FOG, TUNNEL_AMB, eyeAdapt } from '../world/tunnelLi
 import { photo, pathStep } from '../ui/photo.js';
 import { loadTrainModels } from '../trains/glbTrains.js';
 import { applySurfaceFx, updateSurfaceFx } from '../weather/surfaceFx.js';
+import { setGrime } from '../rendering/grime.js';
 import * as THREE from 'three';
 import { Route } from '../world/routeCore.js';
 import { composeJourney, composeTimetable } from '../world/continental.js';
@@ -23,15 +26,18 @@ import { World } from '../world/world.js';
 import { ORIGIN, setOrigin } from '../world/origin.js';
 import { TrainView } from '../trains/view.js';
 import { TRAIN_GLASS, SEE_GLASS } from '../trains/builder.js';
+import { setSeePaint } from '../trains/seePaint.js';
 import { StationView } from '../stations/stations.js';
 import { AssetManager } from '../assets/AssetManager.js';
 import { Crowd } from '../passengers/people.js';
 import { StationCrowds } from '../passengers/crowd.js';
+import { makeBeamTexture } from '../rendering/headlightBeam.js';
 import { Player } from '../passengers/player.js';
 import { damp, renderS, camVal } from '../core/motion.js';
 import { Weather, Precip, sunDirection, SEASON_DAY, liveWeather } from '../weather/weather.js';
 import { LiveWorld } from '../live/liveWorld.js'; import { worldMode, localSecondsNow } from '../live/liveClient.js';
 import { adhesionState } from '../physics/consist.js';
+import { ttWithServices, installStudio } from './studio.js';
 import { audio } from '../audio/audio.js';
 import { PRIO } from '../audio/announcer.js';
 import { gfx, settings, scanRes } from '../core/settings.js';
@@ -57,9 +63,9 @@ const jget = async (p, tries = 3) => { // fetch met time-out en retry
 export const DEFAULT_ROUTE = 'hamburg-hannover';
 export async function loadData() {
   if (DATA) return DATA;
-  const [trains, career, index, jn] = await Promise.all([jget('data/trains.json'), jget('data/career.json'), jget('data/routes/index.json').catch(() => ({ routes: [{ id: DEFAULT_ROUTE, name: 'Hamburg – Hannover' }] })), jget('data/routes/journeys.json').catch(() => ({ journeys: [] }))]);
+  const [trains, career, index, jn, career4] = await Promise.all([jget('data/trains.json'), jget('data/career.json'), jget('data/routes/index.json').catch(() => ({ routes: [{ id: DEFAULT_ROUTE, name: 'Hamburg – Hannover' }] })), jget('data/routes/journeys.json').catch(() => ({ journeys: [] })), jget('data/career4.json').catch(() => null)]);
   applyLiveries(trains.trains); // 7.2: eigen livreien uit de livrei-editor
-  DATA = { trains, career, index: index.routes.concat(jn.journeys || []), journeys: jn.journeys || [], route: null, tt: null, routeId: null }; // 6.0: doorlopende reizen staan als 'reis:...' in de index
+  DATA = { trains, career, career4, index: index.routes.concat(jn.journeys || []), journeys: jn.journeys || [], route: null, tt: null, routeId: null }; // 6.0: doorlopende reizen staan als 'reis:...' in de index
   // 9.4 online: alleen routes/reizen uit de licentie aanbieden (de server weigert de rest toch); volledige lijst blijft in allIndex
   if (LIC.LICENSING_ENABLED) { DATA.allIndex = DATA.index; DATA.index = DATA.index.filter((r) => LIC.canRoute(r, DATA.allIndex)); DATA.journeys = DATA.journeys.filter((j) => LIC.canRoute(j, DATA.allIndex)); }
   let id = DEFAULT_ROUTE; try { id = localStorage.getItem('rw.route') || id; } catch { }
@@ -95,7 +101,7 @@ export class Game {
     // 9.2 Network 3.0: berijdbare zijsporen (alleen met echte wisselaansluiting), wissels, opgestelde wagens
     this.net = new SidingNet(this.route); this.net.placeCuts(undefined, (c) => this.catalog.carLengths?.[c]); this.ctx.net = this.net; this.infra.net = this.net; this.cutViews = new Map();
     await new Promise(r => setTimeout(r, 20));
-    this.runs = generateTimetable(this.ctx, D.tt, this.catalog, { seed: cfg.seed || 7 });
+    this.dayType = ['weekday', 'saturday', 'sunday'].includes(cfg.dayType) ? cfg.dayType : 'weekday'; this.runs = generateTimetable(this.ctx, ttWithServices(D.tt, cfg.services, this.infra.stationById), this.catalog, { seed: cfg.seed || 7, dayType: this.dayType }); // 9.7: dagtype
     // 6.0: GLB-treinmodellen laden voor de treinen in deze rit (speler + dienstregeling); procedureel als ze ontbreken
     if ((gfx().trainGlb ?? 1) > 0) { const ids = new Set([cfg.trainId, ...this.runs.map(r => r.baseTypeId || r.typeId)].filter(Boolean)); try { this.glbTrains = await loadTrainModels(ids); } catch (e) { console.warn('GLB-treinen', e.message); } }
     // 9.1 wereldmodi: Live = echte klok en echt weer; Offline = geen enkel netwerkverzoek (live weer → helder)
@@ -107,9 +113,10 @@ export class Game {
     this.liveRoute = cfg.weather === 'live' ? D.route.stations : null; this.liveT = 0;
     this.liveWorld = this.worldMode === 'live' ? new LiveWorld(this, D.route, undefined, (text, kind) => bus.emit('toast', { text, kind })) : null; if (this.liveWorld) this.liveWorld.start();
     this.weather = new Weather({ season: cfg.season || 'summer', type: wtype, dynamic: cfg.weather === 'live' ? false : (cfg.dynamicWeather ?? true) });
+    this.weather.onIncoming = (ty, sec) => bus.emit('toast', { text: t('weather.incoming', { type: t('weather.' + ty), min: Math.max(1, Math.round(sec / 60)) }), kind: 'warn' }); // 9.7 Weather 5.0
     this.day = cfg.dayOfYear ?? SEASON_DAY[this.weather.season];
     // spelertrein voorbereiden (machinist/conducteur/carrière)
-    if (this.mode === 'driver' || this.mode === 'conductor') this.preparePlayerRun(cfg);
+    if (this.mode === 'driver' || this.mode === 'conductor' || (cfg.mp && cfg.trainId)) this.preparePlayerRun(cfg); // 9.7 multiplayer: iedereen kent de sessietrein
     this.traffic = new TrafficSim(this.ctx, this.runs, this.catalog, { maxTrains: cfg.traffic === false ? 1 : 70, seed: cfg.seed || 11 });
     if (cfg.traffic === false) for (const r of this.runs) if (r !== this.playerRun) r.cancelled = true;
     progress(0.25, t('load.traffic'));
@@ -118,6 +125,8 @@ export class Game {
     this.disruptions.on((e, what) => this.onDisruption(e, what));
     this.traffic.on((type, d) => this.onTraffic(type, d));
     if (this.playerRun) this.spawnPlayerTrain(cfg);
+    if (cfg.mp && this.playerTrain) { const sim = this.playerTrain; this.mpTrain = sim; this.playerRun.player = true; // 9.7: sessietrein; alleen bij de machinist met eigen fysica
+      if (cfg.mp.role !== 'driver') { sim.remote = { s: null, v: 0, doors: 1, at: this.time }; sim.autopilot = false; if (cfg.mp.role !== 'conductor') { sim.player = false; this.playerTrain = null; } } }
     if (cfg.restore) this.restore(cfg.restore);
     // weergave
     this.r = await createRenderer(this.canvas, this.input); this.canvas = this.r.canvas; this.scene = this.r.scene; this.camera = this.r.camera; // 9.0: WebGPU of WebGL2 (automatische terugval)
@@ -146,6 +155,7 @@ export class Game {
     if (this.installMode) this.installMode(this);
     if (this.pendingSpace) { this.pendingSpace(); this.pendingSpace = null; }
     this.r.updateEnv(true); progress(1, t('load.ready'));
+    try { installStudio(this); } catch (e) { console.warn('studio', e); }
     this.running = true; this.lastSave = performance.now();
     bus.emit('game:start', this);
   }
@@ -157,6 +167,7 @@ export class Game {
     let best = null;
     for (const r of this.runs) { if ((r.baseTypeId || r.typeId) !== cfg.trainId || r.dir !== dir || r.cancelled) continue; const k = r.stops.findIndex(s => s.station === from); if (k < 0 || r.stops[k].dep == null) continue; const dep = r.stops[k].dep; if (dep >= this.time + 60 && (!best || dep < best.dep)) best = { r, k, dep }; }
     let run;
+    if (cfg.stopPlan?.stops) best = null; // 9.7 Studio: eigen dienstregeling → altijd een eigen rit met de gekozen haltes
     if (best && (!to || best.r.stops.some(s => s.station === to))) {
       const r = best.r; r.cancelled = true; const end = to ? r.stops.findIndex(s => s.station === to) : r.stops.length - 1;
       run = { ...r, id: r.id, stops: r.stops.slice(best.k, end + 1).map(s => ({ ...s })), startEdge: false, endEdge: to ? false : r.endEdge, cancelled: false, spawned: false, player: true };
@@ -167,12 +178,13 @@ export class Game {
       const minCat = { hst: 3, ic: 2, regional: 1, sbahn: 1, historic: 1, freight: 9 }[spec.cat] ?? 1;
       const sts = inf.stations.filter(s => s.passenger || s.id === from || s.id === to).sort((a, b) => dir * (a.s - b.s));
       const i0 = sts.findIndex(s => s.id === from), i1 = to ? sts.findIndex(s => s.id === to) : sts.length - 1;
-      const list = sts.slice(i0, i1 + 1).filter((s, i, arr) => i === 0 || i === arr.length - 1 || (s.cat >= minCat && spec.cat !== 'freight'));
+      const plan = cfg.stopPlan?.stops ? new Set(cfg.stopPlan.stops) : null, dw = cfg.stopPlan?.dwell || 60;
+      const list = sts.slice(i0, i1 + 1).filter((s, i, arr) => i === 0 || i === arr.length - 1 || (plan ? plan.has(s.id) : (s.cat >= minCat && spec.cat !== 'freight')));
       const stopsS = list.map(st => { const tr = inf.tracksOf(st, dir).find(x => x.main) || inf.tracksOf(st, dir)[0]; return { st, tr }; });
-      const prof = simulateRun(this.ctx, spec, dir, stopsS.map(x => x.tr.stopS), { dwell: 60 });
+      const prof = simulateRun(this.ctx, spec, dir, stopsS.map(x => x.tr.stopS), { dwell: dw });
       const dep0 = this.time + (cfg.prepTime ?? 150);
-      const stops = stopsS.map((x, k) => { const arr = k ? Math.ceil((dep0 + prof.arr[k] * 1.05 + 20) / 30) * 30 : null; return { station: x.st.id, name: x.st.name, arr, dep: k === stopsS.length - 1 ? null : (k ? arr + 60 : dep0), track: x.tr.no, trackId: x.tr.id, s: x.tr.stopS }; });
-      for (let k = 1; k < stops.length - 1; k++) stops[k].dep = stops[k].arr + 60;
+      const stops = stopsS.map((x, k) => { const arr = k ? Math.ceil((dep0 + prof.arr[k] * 1.05 + 20) / 30) * 30 : null; return { station: x.st.id, name: x.st.name, arr, dep: k === stopsS.length - 1 ? null : (k ? arr + dw : dep0), track: x.tr.no, trackId: x.tr.id, s: x.tr.stopS }; });
+      for (let k = 1; k < stops.length - 1; k++) stops[k].dep = stops[k].arr + dw;
       run = { id: (spec.cat === 'freight' ? 'GC ' : spec.cat === 'historic' ? 'DPE ' : 'DPF ') + (3100 + Math.floor(Math.random() * 800)), num: 0, product: 'D', line: spec.cat === 'freight' ? 'GC' : 'Sonderzug', lineId: 'PLAYER', typeId: spec.id, dir, origin: stops[0].name, dest: stops[stops.length - 1].name, stops, startEdge: false, endEdge: false, freight: spec.cat === 'freight', spawnTime: dep0 - 200, edgeStart: 0, edgeEnd: 0, profile: prof.prof.map(([tt, s]) => [dep0 + tt, s]), cancelled: false, player: true };
       this.runs.push(run);
     }
@@ -231,7 +243,7 @@ export class Game {
   // ---------------- gebeurtenissen ----------------
   onTraffic(type, d) {
     if (type === 'platformChange') { this.platformChanges.set(d.st.id + '|' + d.train.id, d.to.id); if (this.nearStation(d.st)) { const parts = stationText('platformChange', d.st, { from: d.from.no, to: d.to.no, train: d.train.run.line || d.train.run.id, dest: d.train.run.dest }); audio.announceParts(parts, () => bus.emit('announce', { de: joinText(parts), txt: t('ann.platformChange', { train: d.train.id, track: d.to.no }) }), { channel: 'station', station: d.st.id, prio: PRIO.safety, key: 'pc|' + d.st.id + '|' + d.train.id + '|' + d.to.id }); } }
-    if (type === 'doorsOpen') { const v = this.views.get(d.id); const sv = this.stationAt(d); if (v && sv && d.state === 'dwell') { const n = Math.round(Math.min(30, (d.passengers || 20) * 0.25 * Math.random() + 2)); this.crowds.spawnAlighting(sv, v, d, n); } if (d === this.playerTrain || (this.passengerTrain && d === this.passengerTrain)) audio.doorHiss(); }
+    if (type === 'doorsOpen') { const v = this.views.get(d.id); const sv = this.stationAt(d); if (v && sv && d.state === 'dwell') { const n = d.lastAlight ? Math.min(30, d.lastAlight.length) /* 9.7: echte uitstappers */ : Math.round(Math.min(30, (d.passengers || 20) * 0.25 * Math.random() + 2)); this.crowds.spawnAlighting(sv, v, d, n); } if (d === this.playerTrain || (this.passengerTrain && d === this.passengerTrain)) audio.doorHiss(); }
     if (type === 'doorsClosed' && (d === this.playerTrain || d === this.passengerTrain)) { audio.doorBeep(1); audio.doorClose(); }
     if (type === 'doorsWarn') { const mine = d === this.playerTrain || d === this.passengerTrain; const near = !mine && this.views.has(d.id) && Math.abs(d.sFront - (this.world?.camS ?? 1e9)) < 120; if (mine || near) audio.doorBeep(Math.max(2, Math.round((d.doorProf?.warn || 2.5) / 0.32))); /* 9.6.2: sluitwaarschuwing */
       if (near) this.platformWhistle(d); }
@@ -308,11 +320,12 @@ export class Game {
   }
   simStep(h) {
     this.time = this.traffic.time + h;
-    { const A = adhesionState(this.weather); this.ctx.adhState = A.state; this.ctx.adhesion = Math.min(A.factor, this.weather.adhesion() + 0.1); } // 9.2: adhesietoestand (droog/nat/sneeuw/blad/ijs)
+    const wxS = this.focusTrain?.()?.sFront ?? this.world?.camS ?? 0; this.ctx.leafLocal = leafFactor(this.weather.season, this.weather.wet, wxS, 1); // 9.7: bladfilm plaatselijk
+    { const A = adhesionState(this.weather, this.ctx.leafLocal); this.ctx.adhState = A.state; this.ctx.adhesion = Math.min(A.factor, this.weather.adhesion() + 0.1); } // 9.2: adhesietoestand (droog/nat/sneeuw/blad/ijs)
     this.modeStep && this.modeStep(h);
     this.traffic.step(h);
-    this.disruptions.update(h, this.weather);
-    this.weather.update(h); windFromWeather(WIND, this.weather.s); // 9.0: bomen/gras bewegen met de windsterkte van het weer (windstil bij mist, hevig bij storm)
+    this.disruptions.update(h, this.weather); this.studioTick?.();
+    this.weather.update(h, { s: wxS, hour: ((this.time / 3600) % 24 + 24) % 24 }); windFromWeather(WIND, this.weather.s); // 9.0: bomen/gras bewegen met de windsterkte van het weer (windstil bij mist, hevig bij storm)
     // 9.0: live weer verandert geografisch tijdens de reis: elke 10 spelminuten opnieuw op de positie van de trein (offline → huidig weer blijft)
     if (this.liveRoute && (this.liveT = (this.liveT || 0) + h) > 600 && !this.liveBusy) { this.liveT = 0; const tr = this.focusTrain && this.focusTrain(); const near = tr && this.liveRoute.reduce((b, st) => { const v = this.infra.stationById[st.id]; const d = v ? Math.abs(v.s - tr.sFront) : 1e12; return d < b.d ? { d, st } : b; }, { d: 1e12, st: null }).st;
       if (near) { this.liveBusy = true; liveWeather(near.lat, near.lon).then(v => { this.liveBusy = false; if (!v || !v.type) return; this.liveWx = v; if (v.type !== this.weather.type) { this.weather.set(v.type); bus.emit('toast', { text: `${t('weather.live')} ${near.name}: ${t('weather.' + v.type)} · ${Math.round(v.temp)} °C`, kind: 'info' }); } }); } }
@@ -365,6 +378,7 @@ export class Game {
     // 9.6.2: machinist hoort de automatische reizigersomroep van de eigen trein zacht via de cabineluidspreker
     this.cabPaT = (this.cabPaT || 0) - dt; if (this.mode === 'driver' && this.playerTrain && this.cabPaT <= 0) { this.cabPaT = 1; const sim = this.playerTrain, nx = sim.nextStop; if (nx && sim.state === 'run' && !sim.run.freight) { const d = sim.dir * ((sim.stopTarget ?? nx.s) - sim.sFront); const st = this.infra.stationById[nx.station]; if (st && d > 0 && d < 1500) { const side = (sim.assign[nx.station]?.doorSide || 1) > 0 ? 'right' : 'left'; const parts = stationText(nx.dep == null ? 'terminus' : 'arriving', st, { st: nx.name, side }); audio.announceParts(parts, () => bus.emit('announce', { de: joinText(parts), txt: joinText(parts) }), { channel: 'cab', train: sim, prio: PRIO.info, key: 'cabpa|' + sim.id + '|' + nx.station }); } } }
     this.crowds.update(this.paused ? 0 : dt * Math.min(this.timeScale, 4), svs.filter(sv => Math.abs(sv.st.s - this.world.camS) < 1500), this.views);
+    this.paxSyncT = (this.paxSyncT ?? 0) - dt; if (this.paxSyncT <= 0 && this.syncTrainPax) { this.paxSyncT = 0.5; for (const v of this.views.values()) if (v.interiorsBuilt) this.syncTrainPax(v); } // 9.7: reizigers in de trein volgen het register
     this.crowd.update(dt * Math.min(this.timeScale, 4), { x: camW.x - ORIGIN.x, z: camW.z - ORIGIN.z }, 260);
   }
   updateAtmosphere(dt) {
@@ -382,15 +396,15 @@ export class Game {
     mat('lampWarm').emissiveIntensity = night * 2.5;
     // natheid: wegen/perrons glanzender
     const wet = this.weather.wet; for (const k of ['paving', 'asphalt', 'concrete']) { const m = mat(k); m.roughness = 1 - wet * 0.55; } { const rm = mat('rail'); rm.roughness = 0.38 - wet * 0.22; } /* 9.6.2: natte spoorstaven spiegelen de koplampen */
-    for (const k of ['paving', 'asphalt', 'concrete']) applySurfaceFx(mat(k), { puddle: true }); applySurfaceFx(this.world.terrainMat, { puddle: true }); updateSurfaceFx(this.weather); // 7.x: plassen + sneeuwophoping
+    for (const k of ['paving', 'asphalt', 'concrete']) applySurfaceFx(mat(k), { puddle: true }); applySurfaceFx(this.world.terrainMat, { puddle: true }); for (const k of ['ballast', 'sleepers', 'concreteDark', 'tactile', 'brick', 'plaster', 'roofTiles', 'wood', 'noiseWall']) applySurfaceFx(mat(k)); /* 9.7: natte materialen + sneeuw */ updateSurfaceFx(this.weather, this.time, this.r.nightF || 0); setGrime(this.cfg.grime ?? settings.trainGrime ?? 0.35); // 7.x: plassen + sneeuwophoping
     this.flashLight.intensity = this.weather.flash * 3;
     // koplamp van de focus-trein
     const ft = this.focusTrain(); const v = ft && this.views.get(ft.id);
     // 9.6.2: koplamp aan de kop in rijrichting (vroeger: bij dir < 0 het laatste rijtuig, dus naar achteren), dim-/grootlicht, lichtbundel in mist
     const beam = ft === this.playerTrain && this.mode === 'driver' && this.D ? this.D.lights : 1; const fogAmt = Math.min(1, (this.weather?.s?.fog || 0) + (this.weather?.s?.rain || 0) * 0.3);
     if (v && beam > 0 && (night > 0.2 || (this.tunnelF || 0) > 0.3)) { const L = v.leadInfo(), c = L.lead.g; const fwd = new THREE.Vector3(L.sign, 0, 0).applyQuaternion(c.quaternion); /* 8.1: aan de neus, niet midden in het rijtuig */
-      this.headSpot.position.copy(c.position).addScaledVector(fwd, (L.lead.L || 20) / 2 + 0.6).add(new THREE.Vector3(0, 1.6, 0)); const reach = beam >= 2 ? 160 : 70; this.headSpot.distance = beam >= 2 ? 600 : 300; this.headSpot.angle = beam >= 2 ? 0.26 : 0.36;
-      this.headSpot.target.position.copy(this.headSpot.position).addScaledVector(fwd, reach).add(new THREE.Vector3(0, -1.6, 0)); this.headSpot.intensity = (beam >= 2 ? 70000 : 40000) * Math.max(night, (this.tunnelF || 0) * 0.5) * (1 - 0.97 * (this.tunnelF || 0));
+      this.headSpot.position.copy(c.position).addScaledVector(fwd, (L.lead.L || 20) / 2 + 0.6).add(new THREE.Vector3(0, 1.6, 0)); const reach = beam >= 2 ? 160 : 70; this.headSpot.distance = beam >= 2 ? 600 : 300; this.headSpot.angle = beam >= 2 ? 0.26 : 0.36; /* 9.7: lichtverdeling als bij een echte koplamp (weinig licht steil naar de grond vlak voor de neus) */ const bk = beam >= 2 ? 'high' : 'dim'; this.beamMaps = this.beamMaps || {}; if (!(bk in this.beamMaps)) this.beamMaps[bk] = makeBeamTexture(THREE, { halfAngle: this.headSpot.angle, reach, decay: this.headSpot.decay }); if (this.beamMaps[bk] && this.headSpot.map !== this.beamMaps[bk]) this.headSpot.map = this.beamMaps[bk];
+      this.headSpot.target.position.copy(this.headSpot.position).addScaledVector(fwd, reach).add(new THREE.Vector3(0, -1.6, 0)); this.headSpot.intensity = (beam >= 2 ? 21000 : 12000) /* 9.7: was 70000/40000 – overbelichting */ * (this.headIntScale ?? 1) * Math.max(night, (this.tunnelF || 0) * 0.5) * (1 - 0.97 * (this.tunnelF || 0));
       const cone = this.beamCone || (this.beamCone = (() => { const g = new THREE.ConeGeometry(5, 34, 20, 1, true); g.translate(0, -17, 0); g.rotateZ(Math.PI / 2); const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color: 0xfff3dc, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.FrontSide, fog: false })); m.frustumCulled = false; m.renderOrder = 5; this.scene.add(m); return m; })());
       const op = 0.016 * fogAmt * Math.max(night, (this.tunnelF || 0) * 0.6) * (beam >= 2 ? 1.4 : 1); cone.visible = op > 0.004 && this.camMode !== 'photo'; if (cone.visible) { cone.material.opacity = op; cone.position.copy(this.headSpot.position).add(new THREE.Vector3(0, -0.4, 0)); cone.quaternion.setFromUnitVectors(new THREE.Vector3(1, 0, 0), fwd); /* bundel in mist/regen (eenvoudige lichtkegel, geen volumetrische berekening) */ }
     } else { this.headSpot.intensity = 0; if (this.beamCone) this.beamCone.visible = false; }
@@ -403,6 +417,7 @@ export class Game {
   updateAudio(dt) {
     const ft = this.focusTrain(); const inside = this.camMode === 'cab' ? 'cab' : (this.player?.space?.kind === 'car' ? 'interior' : this.player?.space?.kind === 'station' ? 'station' : 'outside');
     audio.setSpace(inside);
+    { const P = this.player, sv = P?.space?.kind === 'station' ? P.space.sv : null; audio.setRoom?.(roomFor({ space: inside, tunnel: this.tunnelF || 0, under: !!sv && P.p.y < -1.5, hall: !!sv && (sv.style?.canopy === 'hall' || (!!sv.landmark && Math.abs(P.p.x) > sv.st.platLen / 2)) })); } // 9.7 Sound 6.0
     // 9.6.2: kust (Oostende e.a.: branding + meeuwen), vogels overdag, voetstappen. Kust/vogels elke 2 s herberekend.
     if (!(this._ambT > 0)) { const cs = this.world?.camS ?? 0; this._amb = { coast: coastFactor(this.infra.stations, cs), birds: birdFactor(this.r.nightF || 0, this.weather.s.rain || 0, this.weather.s.wind || 0, this.tunnelF || 0) }; this._ambT = 2; } this._ambT -= dt; const amb = this._amb;
     { const P = this.player; if (P?.space && !P.sitting && (P.space.kind === 'station' || P.space.kind === 'car' || P.space.kind === 'city')) audio.footsteps?.(dt, P.speed || 0, P.space.kind); }
@@ -519,7 +534,7 @@ export class Game {
     let any = false; if (allow) for (const c of v.cars) { if (!c.glass?.length || !c.T.interior) continue; c.body.getWorldPosition(wp); if (wp.distanceTo(cp) < c.L / 2 + 40) { any = true; break; } }
     if (any) this.ensureInteriors(v);
     for (const c of v.cars) { if (!c.glass?.length) continue; const on = any && !!c.I; c.body.getWorldPosition(wp); const near = on && wp.distanceTo(cp) < c.L / 2 + 40;
-      if (c._see !== near) { c._see = near; for (const m of c.glass) m.material = near ? SEE_GLASS : TRAIN_GLASS; }
+      if (c._see !== near) { c._see = near; for (const m of c.glass) m.material = near ? SEE_GLASS : TRAIN_GLASS; setSeePaint(c, near); if (this.r.conv) this.r.conv.dirty = true; } /* 9.7: lak met uitgesneden ruiten */
       if (c.I && !inTrain) c.I.group.visible = near; }
     this.seeThrough = any;
   }

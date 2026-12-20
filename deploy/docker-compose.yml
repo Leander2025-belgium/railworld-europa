@@ -4,6 +4,8 @@
 #   api  (node)       : accounts/licenties/...   → ${BIND_ADDR}:${API_PORT}  (standaard 127.0.0.1:8095)
 #   db   (postgres)   : alleen op het interne netwerk, nooit gepubliceerd
 #   backup            : dagelijkse pg_dump (gecomprimeerd), bewaartermijn instelbaar
+#   multiplayer (9.7) : alleen met profiel "multiplayer" (scripts/multiplayer.sh); standaard UIT. Alleen op 127.0.0.1:${MP_PORT}
+#                       en, pas na "multiplayer.sh public on", via nginx op /mp.
 name: railworld
 x-logging: &logging
   driver: json-file
@@ -70,6 +72,7 @@ services:
       - ./website:/srv/website:ro
       - ./game:/srv/game:ro
       - ./downloads:/srv/downloads:ro
+      - ./config/mp:/etc/nginx/rw-mp:ro   # 9.7: /mp-route (mp.conf); standaard 404 (scripts/multiplayer.sh public on|off). Map, geen los bestand: een bind mount van één bestand ziet een vervangen bestand niet
     networks: [edge]
     ports: ["${BIND_ADDR:-127.0.0.1}:${WEB_PORT:-8094}:8080"]
     healthcheck: { test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:8080/healthz >/dev/null || exit 1"], interval: 30s, timeout: 5s, retries: 3 }
@@ -93,6 +96,24 @@ services:
     networks: [internal]
     mem_limit: 128m
     cpus: 0.5
+    logging: *logging
+  multiplayer:
+    image: railworld-multiplayer:${RELEASE_ID:-local}
+    build: { context: ./multiplayer, dockerfile: Dockerfile }
+    profiles: ["multiplayer"]
+    restart: unless-stopped
+    environment:
+      MP_ALLOWED_ORIGINS: ${MP_ALLOWED_ORIGINS:-}
+      MP_MAX_SESSIONS: ${MP_MAX_SESSIONS:-50}
+      MP_TRUST_PROXY: "1"
+    networks: [edge]
+    ports: ["127.0.0.1:${MP_PORT:-8096}:8096"]
+    mem_limit: ${MP_MEM_LIMIT:-256m}
+    cpus: ${MP_CPUS:-1.0}
+    read_only: true
+    tmpfs: ["/tmp:size=16m"]
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: [ALL]
     logging: *logging
 networks:
   internal: { internal: true }   # geen internettoegang, niet bereikbaar van buitenaf: alleen db, api, backup

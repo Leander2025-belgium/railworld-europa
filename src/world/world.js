@@ -8,6 +8,7 @@ import { buildScenery, overpassList, buildRivers, updateCrossing } from './scene
 import { updatePoints } from '../railway/points.js';
 import { updateShip } from './ships.js';
 import { updateRoadTraffic } from './roadTraffic.js';
+import { buildCrops } from './crops.js';
 import { buildVegetation, WIND } from './vegetation.js';
 import { buildBuildings } from './buildings.js';
 import { loadLandCover, LandCover } from './landcover.js';
@@ -162,7 +163,7 @@ export class World {
       }
       case 1: ch.dyn = { signals: [], crossings: [], turbines: [], yardTracks: [], disposables: [], points: [] }; buildTrackChunk(W, ch, ch.group, ch.dyn); break;
       case 2: buildScenery(W, ch, ch.group, ch.dyn); break;
-      case 3: buildVegetation(W, ch, ch.group, { renderer: this.r.renderer, season: this.season, snow: this.snow, density: g.trees, grass: ch.lod === 0 ? g.grass : 0, blocked: (x, z, s, l, gr) => this.blocked(x, z, s, l, gr) }); scatterChunkAssets(W, ch, (x, z, s, l, gr) => this.blocked(x, z, s, l, gr), this.assetDensity ?? 1); break;
+      case 3: buildVegetation(W, ch, ch.group, { renderer: this.r.renderer, season: this.season, snow: this.snow, density: g.trees, grass: ch.lod === 0 ? g.grass : 0, blocked: (x, z, s, l, gr) => this.blocked(x, z, s, l, gr) }); if (ch.lod === 0 && g.grass > 0 && !(this.snow > 0.3)) buildCrops(W, ch, ch.group, { season: this.season, density: g.grass, blocked: (x, z, s, l, gr) => this.blocked(x, z, s, l, gr) }); /* 9.7: gewassen */ scatterChunkAssets(W, ch, (x, z, s, l, gr) => this.blocked(x, z, s, l, gr), this.assetDensity ?? 1); break;
       case 4: if (W.feat) { ch.osm = buildOsmChunk(W, ch, ch.group, ch.dyn, { sampleAt: (s, lat) => { const c = this.chunks.get(Math.floor(s / CH)); return c && c.sample && c.pos ? c.sample(s, lat) : null; }, /* 9.6: hoogte uit het buur-chunkmesh */ density: Math.min(1, g.buildings * 1.6 + 0.2), lamps: g.buildings >= 0.7, traffic: settings.roadTraffic === false ? 0 : Math.min(1, g.buildings * 1.4), /* 9.0 wegverkeer */ /* 9.0: straatverlichting vanaf medium */ blocked: (P, c, cls) => this.osmBlocked(P, c, cls), skip: this.city ? (x, z) => this.city.covers(x, z) : null }); if (!ch.osm.buildings && !ch.osm.skipped && !W.lc.has(ch.group ? ch.bx : 0, ch.bz)) buildBuildings(W, ch, ch.group, { density: g.buildings, snow: this.snow, blocked: (x, z, s, l) => this.blocked(x, z, s, l) }); }
         else buildBuildings(W, ch, ch.group, { density: g.buildings, snow: this.snow, blocked: (x, z, s, l) => this.blocked(x, z, s, l) }); break;
       case 5: ch.ready = true; this.stats.built++; if (this.onChunkReady) this.onChunkReady(ch); ch.pos = ch.pos; return true;

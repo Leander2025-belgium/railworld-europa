@@ -40,6 +40,16 @@ export function simulateRun(ctx, spec, dir, stopsS, opts = {}) {
 }
 
 const ceil30 = x => Math.ceil(x / 30) * 30;
+// 9.7: dagtype voor patroondienstregelingen (gesimuleerd, geen echte weekenddienstregeling): zaterdag start later en minder
+// goederenverkeer; zon- en feestdag halve frequentie op lijnen met ≤ 30 min, later begin, vroeger einde, veel minder goederen.
+// Ritten uit echte GTFS-gegevens (dl.trips) blijven ongewijzigd: de meegeleverde gegevens bevatten één dienstdag.
+export function dayPattern(line, dayType = 'weekday') {
+  const fr = !!line.freight;
+  if (dayType === 'saturday') return { everyMul: 1, firstShift: fr ? 0 : 1800, lastShift: 0, keep: fr ? 0.6 : 1 };
+  if (dayType === 'sunday') return { everyMul: !fr && line.every <= 30 ? 2 : 1, firstShift: fr ? 0 : 3600, lastShift: fr ? 0 : 1800, keep: fr ? 0.3 : 1 };
+  return { everyMul: 1, firstShift: 0, lastShift: 0, keep: 1 };
+}
+export function dayTypeOf(dayOfYear) { const dow = ((dayOfYear ?? 1) + 2) % 7; return dow === 5 ? 'saturday' : dow === 6 ? 'sunday' : 'weekday'; } // 1 jan = donderdag (2026)
 export function generateTimetable(ctx, ttJson, catalog, opts = {}) {
   const { route, infra } = ctx; const rng = new Rng(opts.seed ?? 7);
   const runs = []; const cache = new Map();
@@ -61,8 +71,9 @@ export function generateTimetable(ctx, ttJson, catalog, opts = {}) {
       // 9.0: echte dienstregeling (GTFS) – expliciete ritten met echte tijden per halte; de fysica-rit wordt per traject
       // in de tijd uitgerekt/ingekort zodat de AI-trein op de echte tijden aankomt en vertrekt.
       if (dl.trips) { for (const tr of dl.trips) runs.push(realRun(line, dl, tr, stops, prof, types, rng, startEdge, contEnd, edgeStart, edgeEnd)); continue; }
-      let tDep = parseTime(dl.first); const last = parseTime(dl.last); let n = 0;
+      const DT = dayPattern(line, opts.dayType); let tDep = parseTime(dl.first) + DT.firstShift; const last = parseTime(dl.last) - DT.lastShift; let n = 0;
       while (tDep <= last + 1) {
+        if (DT.keep < 1 && ((n * 7 + String(line.id).length) % 10) >= DT.keep * 10) { tDep += line.every * 60 * DT.everyMul; n++; continue; } // 9.7: minder goederentreinen in het weekend
         const type = types[(n + rng.int(0, 9)) % types.length];
         const num = dl.num + n * 2;
         const st = []; let off = startEdge ? -prof.arr[1] : 0;
@@ -81,7 +92,7 @@ export function generateTimetable(ctx, ttJson, catalog, opts = {}) {
           spawnTime: startEdge ? base - 5 : tDep - (line.freight ? 120 : 300), edgeStart, edgeEnd,
           profile: prof.prof.map(([tt, s]) => [base + tt * 1.04, s]), cancelled: false
         });
-        tDep += line.every * 60; n++;
+        tDep += line.every * 60 * DT.everyMul; n++;
       }
     }
   }

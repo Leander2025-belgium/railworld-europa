@@ -1,5 +1,63 @@
 # Changelog
 
+## 9.7 – THE LIVING RAILWAY REVOLUTION (branch `living-railway-97`, met toestemming van de eigenaar naar `main` gemerged op 2026-12-20; geen publieke volledige ZIP)
+Voortgang per onderdeel: `docs/PROGRESS-97.md`.
+
+**Serverdeploy (bij de merge):**
+- multiplayer voorbereid maar standaard uit (`scripts/multiplayer.sh`, nginx-route `/mp` geeft 404 tot `public on`; `docs/MULTIPLAYER-97.md`);
+- desktop-app 9.7.0;
+- `update.sh` geeft geen foutcode meer na een geslaagde update;
+- `deploy/.env.example` (sjabloon zonder geheimen) stond door `.gitignore` niet in de repository, waardoor `install.sh` vanuit een git-checkout faalde. Het staat er nu in, met de 9.7-instellingen.
+
+**Living Passengers 7.0** (`src/passengers/ledger.js`, `crowd.js`, `trainPax.js`)
+- Persistent reizigersregister: herkomst, bestemming, overstap, klasse, leeftijdscategorie, bagage, uiterlijk, zitplaats of staanplaats en ticket blijven de hele rit behouden.
+- Reizigers verdwijnen niet meer bij het instappen; uitstappen alleen aan de eigen bestemming of het overstapstation; overstappers nemen een aansluitende trein.
+- Bezetting bepaalt treinmassa, halteertijd (in-/uitstapstroom per deur) en comfort.
+- Stationsmenigte en wagens tonen de registerreizigers; in machinistmodus zijn de wagens niet langer leeg. Uitstappers staan op vóór hun halte.
+- Conducteurscontrole toont de echte herkomst en bestemming.
+
+**Koplamp** (`src/rendering/headlightBeam.js`)
+- Lichtverdeling als bij een echte koplamp (lichtsjabloon): weinig licht steil naar beneden, gelijkmatige verlichting tot de reikwijdte, licht boven de horizon voor seinen en bovenleiding.
+- Lagere lichtsterkte (12 000 / 21 000 i.p.v. 40 000 / 70 000). Lost de overbelichte vlek vóór de trein op aan de bron, niet alleen in de bloom.
+
+**Mail 2.0** (`platform-server/src/mail.mjs`, migratie `006_mail_outbox.sql`)
+- Wachtrij met herpogingen (1 min, 5 min, 30 min, 2 u, 6 u), geldigheid per soort, begrijpelijke diagnose van SMTP-fouten zonder geheimen.
+- Inhoud gewist en adres gemaskeerd na verzending of vervallen.
+- Registratie en wachtwoordherstel falen niet meer bij een tijdelijke SMTP-storing.
+- Control Center: tab E-mail met verbindingstest, wachtrij en testbericht (alleen naar het eigen adres van de beheerder).
+
+**Cloud Save**
+- Recente ritten en favoriete routes synchroniseren nu echt (snapshot v2); een oudere cloudstand wist ze niet.
+
+**P1 – Wereld, treinen, stations, geluid, dienstregeling, weer**
+- Grafisch: sneeuwlucht volgens een CIE-bewolkt hemelmodel (minder witte waas); natte materialen (donkerder, glanzender) op ballast, dwarsliggers, perrons, wegen, daken en muren; drijvende wolkenschaduwen bij half bewolkt weer; treinvervuiling op lak en onderbouw (instelbaar: schoon/normaal/vuil).
+- M7: van buiten zie je door de ramen het interieur (zetels, reizigers, trappen), in WebGL2 en WebGPU. Zittende reizigers zitten echt (dij + onderbeen), niet meer als staande pop.
+- Landschap: akkers met maïs, tarwe en suikerbieten in rijen per perceel, volgens seizoen, bewegend in de wind; minder trapjes aan waterranden (gedeeltelijk).
+- Cabine: als de trein niet vertrekt, legt de game uit waarom (noodrem, stuurstroom, pantograaf, hoofdschakelaar, hoofdleiding, remproef, deuren, rijrichting, rem, helling).
+- Dienstregeling: werkdag, zaterdag en zon-/feestdag (gesimuleerd patroon: later beginnen, halve frequentie, minder goederentreinen); GTFS-ritten blijven ongewijzigd. Nieuwe storing "ingekorte rit": een trein eindigt eerder, de bestemmingsborden tonen de nieuwe bestemming met de oorspronkelijke.
+- Stations: sectorborden (A, B, C …) langs elk perron en bewegwijzering naar de uitgang in de landstaal (NL geel/blauw, elders blauw/wit), met lift- en roltrapsymbool.
+- Geluid: ruimteakoestiek per plek (cabine, rijtuig, perron, stationshal, onderdoorgang, tunnel) als synthetisch model; in de instellingen een eerlijke lijst van alle geluidsbronnen (opname met licentie of synthetisch).
+- Lucht bij zware bewolking, regen en sneeuw: neutraal grijs en helderder, geen zonneschijf meer door het wolkendek, wolken zonder blauwe/oranje zweem (WebGL2 en WebGPU).
+- Weer: lokale buien langs de route die met de wind meedrijven, naderend onweer met waarschuwing en betrekkende lucht, smeltende sneeuw maakt rails nat, mistbanken op koude ochtenden, plaatselijke bladfilm in de herfst met minder adhesie.
+- Vergelijkingsbeelden 9.6.2 ↔ 9.7: `docs/tests-9.7/p1/vergelijking/` (39 paren, met eerlijke beschrijving per beeld).
+
+**P2 – Loopbaan, maatschappij, leven, openbaar vervoer, Studio**
+- Loopbaan 4.0 (`career4.js`): rollen machinist, conducteur en treindienstleider; 15 fictieve werkgevers (één per land); bevoegdheden (theorie, materieel, route, land) die je echt verdient; weekrooster vroeg/laat/nacht met pauze; loon met nacht- en weekendtoeslag (spelgeld); beoordeling na elke 5 diensten; promotie; dossier.
+- Treindienstleidersdienst met echte score (vertraging, rijwegen, conflicten, STS-passages) en "Dienst afsluiten".
+- Spoorwegmaatschappij (`company.js`, knop 🏢 Maatschappij): fictief bedrijf met spelgeld; materieel kopen/leasen, depots, personeel, diensten met vraagmodel, onderhoud, goederenopdrachten, dagresultaat en financiën.
+- Life Simulation (`life.js`): energie en honger, eten en drinken uit de winkels, kleding (kleur op de eenvoudige avatar), agenda met diensten en herinneringen, reisgeschiedenis.
+- RailPhone: nieuwe apps Dienstrooster, Bedrijf, Ik, Agenda, Reishistoriek, Statistieken en **Tram & metro**.
+- Public Transport 3.0: echte tram- en metrolijnen uit OpenStreetMap voor Gent (T1–T4), Antwerpen (11 lijnen), Brussel (metro 1/2/5/6 + 14 tramlijnen) en Luik (T1): rijdende trams met lijnkleur, instappen met spelgeldticket, meerijden, besturen; metro rijdt ondergronds (onzichtbaar in tunnels). Frequenties zijn een benadering en zo gelabeld.
+- Multimodale planner in de RailPhone: trein (dienstregeling van de simulatie) → te voet → tram/metro met hoogstens één overstap.
+- Route & Scenario Studio (scenario v2, v1 blijft werken): weerscenario, geplande verstoringen (8 soorten, op km), eigen treinservices in de dienstregeling, eigen haltes en halteertijd voor je trein, validatie die opslaan blokkeert bij fouten, voorvertoning van het traject, ongedaan maken/opnieuw.
+- Cloud Save v3: maatschappij en leven synchroniseren mee.
+
+**P3 – Multiplayer-alpha, Control Center, winkel, website** (alleen lokaal/sandbox getest; productie niet aangeraakt)
+- Multiplayer-alpha (`multiplayer-server/`, `src/net/`, `src/ui/mpui.js`): autoritatieve WebSocket-server met lobby, uitnodigingscode/-link, rollen (machinist, conducteur, treindienstleider, reizigers), klaar/start, één gedeelde sessietrein (positie, snelheid, deuren), vertreksein, gerepliceerde rijwegen, avatars met naam, chat, serverklok, opnieuw verbinden met hervattingssleutel en servervalidatie (rollen, snelheid, sprongen, berichtlimieten). Standaard alleen op 127.0.0.1; geen publieke server.
+- Control Center 4.0: storingsmeldingen (weinig schijfruimte, mislukte of verouderde back-up, falende gezondheidscontrole, mislukte e-mails), één e-mail per open periode aan beheerders, automatisch afgesloten na herstel, "gezien"-bevestiging met auditlog; multiplayerstatus (via `MP_STATUS_URL`), softwareversies en databasemigraties. Migratie `007_admin_alerts.sql` (alleen toevoegend). Geen Docker-socket, geen shell.
+- Store 4.0: PDF-bestelbevestiging (geen factuur) voor de eigen bestelling en in het Control Center; boekhoudjournaal (CSV) met betalingen (+) en terugbetalingen (−), datumfilter, testbestellingen apart; er wordt geen btw berekend. Bestaande beveiligingen tegen dubbele betalingen/licenties ongewijzigd; echte verkoop blijft uit.
+- Website 4.0: nieuwe pagina's Routes, Treinen (tabellen uit de gamedata) en Handleiding (spelmodi en toetsenbediening uit de game zelf), in NL/EN/FR/DE; PDF-knop bij Mijn bestellingen.
+
 ## 9.6.2 – THE DETAILS UPDATE (branch `details-update-962`; geen publieke volledige ZIP)
 Alleen de game is gewijzigd; `platform-server/` en `deploy/` niet. Serverupdate: `docs/UPDATE-962.md`. Tests: `TESTS.md` (sectie 9.6.2). Beperkingen: `LIMITATIONS.md` (sectie 9.6.2). Beelden: `docs/tests-9.6.2/`.
 Bestaande systemen zijn verbeterd, niet gedupliceerd. De treinbeveiliging is nergens uitgeschakeld of versoepeld.

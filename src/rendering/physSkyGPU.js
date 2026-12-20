@@ -6,7 +6,7 @@
 // De uniforms (P.U) hebben dezelfde namen en vorm als in de WebGL2-renderer, zodat updateSky()/renderSkyPass() ongewijzigd werken.
 import * as THREE from 'three/webgpu';
 import * as T from 'three/tsl';
-import { FOGH } from './atmosphere.js';
+import { FOGH, OVB } from './atmosphere.js';
 
 const live = (src, key = 'value') => T.uniform(typeof src[key] === 'number' ? src[key] : 0).onRenderUpdate(() => src[key]);
 const v4 = (f) => { const v = new THREE.Vector4(); return T.uniform(v).onRenderUpdate(() => { f(v); return v; }); };
@@ -73,9 +73,9 @@ const PASS_FN = `fn rw_skyPass(uv: vec2f, invProj: mat4x4f, camW: mat4x4f, sunDi
   var sky = rw_atmo(rdA, sd, camH, turb) * 22.0 * skyExp;
   let moonSky = rw_atmo(rdA, sdA, camH, turb) * 22.0 * 0.004 * night;
   sky = sky * (1.0 - night * 0.97) + moonSky + vec3f(0.002, 0.003, 0.006) * night;
-  let grey = vec3f(dot(sky, vec3f(0.3, 0.59, 0.11))) * cloudTint; sky = mix(sky, grey * 1.1, overcast * 0.85);
+  let greyP = vec3f(dot(sky, vec3f(0.3, 0.59, 0.11))); let greyC = vec3f(dot(rw_atmo(vec3f(0.0, 1.0, 0.0), sd, camH, turb), vec3f(0.3, 0.59, 0.11)) * 22.0 * skyExp * 1.25 * (1.0 + 1.4 * max(rdA.y, 0.0)) / 2.4 * (1.0 - night * 0.97)); let grey = mix(greyP, greyC * (1.0 + ${OVB.toFixed(2)} * smoothstep(0.6, 0.95, overcast)), smoothstep(0.4, 0.9, overcast)) * cloudTint; sky = mix(sky, grey * 1.1, min(1.0, overcast * 0.85 + 0.3 * smoothstep(0.6, 0.9, overcast))); // 9.7: CIE-bewolkt
   var sunVis = 0.03; if (sd.y > -0.02) { sunVis = 1.0; }
-  let sunC = sunColor * sunVis * skyExp; let amb = rw_atmo(vec3f(0.0, 1.0, 0.0), sd, camH, turb) * 22.0 * skyExp * 1.6 + vec3f(0.01) * night;
+  let sunC = sunColor * sunVis * skyExp; let amb0 = rw_atmo(vec3f(0.0, 1.0, 0.0), sd, camH, turb) * 22.0 * skyExp * 1.6 + vec3f(0.01) * night; let amb = mix(amb0, vec3f(dot(amb0, vec3f(0.3, 0.59, 0.11))), smoothstep(0.4, 0.9, overcast)) * (1.0 + ${OVB.toFixed(2)} * smoothstep(0.6, 0.95, overcast));
   let j = fract(sin(dot(uv * vec2f(1931.0, 1087.0) + P2.y * 7.13, vec2f(12.9898, 78.233))) * 43758.5453);
   let c = rw_clouds(vec3f(0.0, camH, 0.0), rd, sdA, sunC * (1.0 - night) + vec3f(0.03, 0.035, 0.05) * night, amb * cloudTint, j, cp, cw);
   var col = sky * c.a + c.rgb * cloudTint;
@@ -87,7 +87,7 @@ const PASS_FN = `fn rw_skyPass(uv: vec2f, invProj: mat4x4f, camW: mat4x4f, sunDi
 const DOME_FN = `fn rw_skyDome(s: vec4f, d0: vec3f, sunDir: vec3f, sunColor: vec3f, Q: vec4f) -> vec3f {
   let d = normalize(d0); var col = s.rgb; let Tr = s.a; let night = Q.x; let time = Q.y; let sunSize = Q.z;
   let sd2 = max(dot(d, normalize(sunDir)), 0.0);
-  let disk = smoothstep(1.0 - sunSize, 1.0 - sunSize * 0.6, sd2); col += sunColor * disk * 40.0 * Tr * smoothstep(-0.01, 0.01, d.y);
+  let disk = smoothstep(1.0 - sunSize, 1.0 - sunSize * 0.6, sd2) * (1.0 - smoothstep(0.6, 0.9, Q.w)); col += sunColor * disk * 40.0 * Tr * smoothstep(-0.01, 0.01, d.y);
   if (night > 0.01 && d.y > 0.0) { let g = floor(d.xz / (d.y + 0.15) * 240.0); let s1 = fract(sin(dot(g, vec2f(127.1, 311.7))) * 43758.5453);
     let star = step(0.9965, s1) * (0.5 + 0.5 * sin(time * 2.0 + s1 * 90.0)); col += vec3f(star) * night * Tr * 0.6; }
   let md = normalize(vec3f(-sunDir.x, max(0.25, -sunDir.y), -sunDir.z)); col += vec3f(0.9, 0.92, 1.0) * smoothstep(0.9993, 0.9996, dot(d, md)) * night * 1.5 * Tr;
@@ -111,7 +111,7 @@ export function createPhysGPU(r, skyU, steps) {
   const passMat = new THREE.NodeMaterial(); passMat.fragmentNode = T.mix(prev.sample(T.screenUV), cur, blend); passMat.depthTest = false; passMat.depthWrite = false;
   const quad = new THREE.QuadMesh(passMat);
   const domeTex = T.texture(rt.texture);
-  const Q = v4(v => v.set(U.night.value, U.time.value, skyU.sunSize.value, 0));
+  const Q = v4(v => v.set(U.night.value, U.time.value, skyU.sunSize.value, U.overcast.value));
   const dome = new THREE.MeshBasicNodeMaterial({ side: THREE.BackSide, depthWrite: false, fog: false });
   dome.colorNode = domeFn({ s: domeTex.sample(T.screenUV), d0: T.positionWorld.sub(T.cameraPosition), sunDir, sunColor, Q });
   return { U, domeU: { tSky: { value: null }, uRes: { value: new THREE.Vector2(1, 1) } }, passMat, quad, dome, rt, rt2, prevNode: prev, domeNode: domeTex, cam: null, frame: 0, prevQ: new THREE.Quaternion(), fresh: true, gpu: true };

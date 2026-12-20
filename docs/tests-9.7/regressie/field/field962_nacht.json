@@ -1,0 +1,138 @@
+{
+ "label": "nacht",
+ "hour": 22,
+ "weather": "clear",
+ "steps": [
+  [
+   "station Oostende",
+   {
+    "cc": "BE",
+    "deps": [
+     "DPF 3149 → Brugge sp 1"
+    ]
+   },
+   true
+  ],
+  [
+   "frontdisplay",
+   "{\"kind\":\"front\",\"badge\":\"DPF 3149\",\"lines\":[\"Brugge\"],\"pages\":[[\"Brugge\"]],\"scroll\":\"\"}",
+   true
+  ],
+  [
+   "benedendek",
+   true,
+   true
+  ],
+  [
+   "bovendek",
+   true,
+   true
+  ],
+  [
+   "vertrekprocedure",
+   {
+    "v": 14,
+    "doors": 0,
+    "warn": true,
+    "tracOpen": 0,
+    "prof": "plug"
+   },
+   true
+  ],
+  [
+   "stop Brugge",
+   {
+    "st": "brugge",
+    "v": 0,
+    "doors": 1,
+    "open": 10,
+    "sides": [
+     1
+    ],
+    "offPf": 0,
+    "emerg": 0,
+    "maxV": 157,
+    "alighting": 12,
+    "events": [
+     "doorsWarn",
+     "doorsClosed",
+     "doorsOpen"
+    ]
+   },
+   true
+  ],
+  [
+   "uitstappen",
+   {
+    "alighting": 12,
+    "agents": 31,
+    "leaving": 30
+   },
+   true
+  ],
+  [
+   "JS-fouten",
+   [],
+   true
+  ]
+ ],
+ "shots": {
+  "1_hal_vertrekbord": {
+   "via": "page",
+   "mean": 31.2,
+   "sd": 37.8,
+   "dark": 0.538,
+   "black": false
+  },
+  "2_perronbord": {
+   "via": "page",
+   "mean": 15.7,
+   "sd": 22.5,
+   "dark": 0.796,
+   "black": false
+  },
+  "3_frontdisplay": {
+   "via": "page",
+   "mean": 29.1,
+   "sd": 28.5,
+   "dark": 0.582,
+   "black": false
+  },
+  "4_benedendek": {
+   "via": "page",
+   "mean": 102.1,
+   "sd": 53.7,
+   "dark": 0.04,
+   "black": false
+  },
+  "5_bovendek": {
+   "via": "page",
+   "mean": 130.1,
+   "sd": 58.6,
+   "dark": 0,
+   "black": false
+  },
+  "6_cabine": {
+   "via": "page",
+   "mean": 31.3,
+   "sd": 39.3,
+   "dark": 0.553,
+   "black": false
+  },
+  "7_rit_cabine": {
+   "via": "page",
+   "mean": 33.5,
+   "sd": 44.9,
+   "dark": 0.568,
+   "black": false
+  },
+  "8_deuren_perronkant": {
+   "via": "page",
+   "mean": 41.1,
+   "sd": 30.6,
+   "dark": 0.279,
+   "black": false
+  }
+ },
+ "fail": 0
+}

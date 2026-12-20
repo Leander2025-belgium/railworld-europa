@@ -1,0 +1,7 @@
+OK  register eigen trein + reizigers in de wagens {"entered":true,"pax":544,"occ":{"total":544,"seated":544,"standing":0,"seats":640,"stand":450,"load":0.85,"comfort":0.873},"npcs":339,"noPax":0,"wrongCar":0,"wrongSeat":0,"massT":444}
+OK  perronreizigers met bestemming {"agents":19,"withPax":9,"badDest":0}
+OK  uitstappers staan op vóór de halte {"next":"brugge","leaving":100,"standingAtDoor":100}
+OK  uitstappers Brugge = register {"st":"brugge","n":100,"bad":0,"visibleAlighting":30,"transfersOnPlatform":4,"flow":{"alight":100,"board":165,"doors":10,"s":35}}
+OK  instappers in de trein, identiteit behouden, massa = bezetting {"pax":609,"visibleBoarders":5,"boardedVisibly":1,"keptIdentity":272,"boarded":1131,"massT":449.2,"expectT":449.2,"occ":{"total":609,"seated":590,"standing":19,"seats":640,"stand":450,"load":0.9515625,"comfort":0.843}}
+OK  JS-fouten []
+ALLES GESLAAGD

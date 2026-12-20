@@ -6,6 +6,8 @@ import { settings } from '../core/settings.js';
 import { CHALLENGES, GOALS, SEASONS, WEATHERS, evaluateGoals, passed, loadScenarios, saveScenario, deleteScenario, bestScores, recordResult, exportJSON, importJSON, toStartCfg, randomService, sanitizeScenario } from '../gameplay/scenarios.js';
 import { PRESETS, LIVERY_KEYS, customLiveries, setLivery, applyLiveries, cleanLivery } from '../trains/liveries.js';
 import { clearTemplateCache } from '../trains/builder.js';
+import { studioHtml, readStudio, drawPreview, showValidation, studioHistory, studioDefaults } from './studioui.js';
+import { routeGeom } from '../gameplay/studio.js';
 
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -54,7 +56,7 @@ export async function randomRide(app) {
 }
 
 // ---------- scenario-editor ----------
-export async function scenarioEditor(ui, base) {
+export async function scenarioEditor(ui, base, keepHist = false) {
   const app = ui.app; const D = app.data; ui.show('p3Screen');
   const s = base && !base.builtin ? { ...base } : base ? { ...base, id: 'sc-' + Date.now().toString(36), name: base.name + ' (kopie)', builtin: false } : { id: 'sc-' + Date.now().toString(36), name: t('p3.newName'), route: D.routeId, trainId: '', from: '', to: null, dir: 1, time: 8 * 3600, season: 'summer', weather: 'clear', dynamicWeather: false, difficulty: 'advanced', traffic: true, events: false, goals: { minTotal: 70 } };
   if (D.routeId !== s.route) { try { await app.selectRoute(s.route); } catch (e) { s.route = D.routeId; } }
@@ -74,13 +76,28 @@ export async function scenarioEditor(ui, base) {
     <label>${t('setup.difficulty')}<select id="eDiff">${opt(['beginner', 'advanced', 'realistic', 'expert'].map(x => [x, t('diff.' + x)]), s.difficulty)}</select></label>
     <label class="chk"><input id="eDyn" type="checkbox" ${s.dynamicWeather ? 'checked' : ''}> ${t('setup.dynamic')}</label><label class="chk"><input id="eTraffic" type="checkbox" ${s.traffic ? 'checked' : ''}> ${t('setup.traffic')}</label><label class="chk"><input id="eEvents" type="checkbox" ${s.events ? 'checked' : ''}> ${t('setup.events')}</label>
     </div><div><h3>🎯 ${t('p3.goals')}</h3><p class="muted small">${t('p3.goalHint')}</p>${Object.keys(GOALS).map(k => `<label>${t('goal.' + k, { v: '…' })}<input type="number" min="0" max="100" data-goal="${k}" value="${s.goals?.[k] ?? ''}"></label>`).join('')}</div></div>
+    ${studioHtml(s, R, trains)}
     <div class="row"><button class="primary" id="eSave">💾 ${t('p3.save')}</button><button id="ePlay">▶ ${t('p3.saveplay')}</button><button id="eExp">⤓ JSON</button><button id="eList">🏁 ${t('menu.challenges')}</button></div>`;
   const read = () => { const goals = {}; document.querySelectorAll('[data-goal]').forEach(i => { if (i.value !== '') goals[i.dataset.goal] = +i.value; });
     const from = $('#eFrom').value, to = $('#eTo').value || null; const order = R.route.waypoints.map(w => w.station); const dir = to ? (order.indexOf(to) > order.indexOf(from) ? 1 : -1) : (st.at(-1)?.id === from ? -1 : 1);
-    return sanitizeScenario({ ...s, name: $('#eName').value, route: $('#eRoute').value, trainId: $('#eTrain').value, from, to, dir, time: parseTime($('#eTime').value + ':00'), season: $('#eSeason').value, weather: $('#eWeather').value, difficulty: $('#eDiff').value, dynamicWeather: $('#eDyn').checked, traffic: $('#eTraffic').checked, events: $('#eEvents').checked, goals }); };
+    return sanitizeScenario({ ...s, name: $('#eName').value, route: $('#eRoute').value, trainId: $('#eTrain').value, from, to, dir, time: parseTime($('#eTime').value + ':00'), season: $('#eSeason').value, weather: $('#eWeather').value, difficulty: $('#eDiff').value, dynamicWeather: $('#eDyn').checked, traffic: $('#eTraffic').checked, events: $('#eEvents').checked, goals, ...readStudio(s.stopPlan?.stops || st.map(x => x.id)) }); };
   $('#eRoute').onchange = () => scenarioEditor(ui, { ...read(), route: $('#eRoute').value, from: '', to: null, trainId: '' });
-  $('#eSave').onclick = () => { const v = read(); saveScenario(v); ui.toast('💾 ' + esc(v.name), 'good'); };
-  $('#ePlay').onclick = () => { const v = read(); saveScenario(v); playScenario(app, v); };
+  // 9.7 Studio: validatie, voorvertoning, ongedaan maken/opnieuw; elke wijziging wordt een momentopname
+  const cmp = (tr) => compat(tr, RI, { sandbox: !!settings.sandbox }).ok, G = routeGeom(R.route);
+  if (!keepHist) { studioHistory.u = []; studioHistory.r = []; studioHistory.push(read()); } // bij hertekenen (undo/redo/toevoegen) geen nieuwe momentopname: anders gaat 'opnieuw' verloren
+  const refresh = (v) => { drawPreview(v, R); return showValidation(v, R, R.trains.trains, cmp); }; refresh(s);
+  const rerender = (v) => scenarioEditor(ui, { ...v, builtin: false }, true);
+  $('#p3Body').onchange = (e) => { if (e.target.id === 'eRoute' || e.target.type === 'file') return; const v = read(); const structural = e.target.matches('.d-kind,#spOn,.s-dir'); studioHistory.push(v); if (structural) return rerender(v); refresh(v); const u = $('#stUndo'); if (u) u.disabled = !studioHistory.canUndo; };
+  $('#stAddW').onclick = () => { const v = read(); v.weatherPlan.push(studioDefaults.w()); studioHistory.push(v); rerender(v); };
+  $('#stAddD').onclick = () => { const v = read(); v.disruptions.push(studioDefaults.d(G)); studioHistory.push(v); rerender(v); };
+  $('#stAddS').onclick = () => { const v = read(); v.services.push(studioDefaults.s(G, v.trainId)); studioHistory.push(v); rerender(v); };
+  document.querySelectorAll('[data-sdel]').forEach(b => b.onclick = () => { const v = read(); v[b.dataset.sdel].splice(+b.dataset.i, 1); studioHistory.push(v); rerender(v); });
+  const undo = () => { const v = studioHistory.undo(); if (v) rerender(v); }, redo = () => { const v = studioHistory.redo(); if (v) rerender(v); };
+  $('#stUndo').onclick = undo; $('#stRedo').onclick = redo;
+  $('#p3Body').onkeydown = (e) => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z' && e.target.tagName !== 'INPUT') { e.preventDefault(); e.shiftKey ? redo() : undo(); } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'y' && e.target.tagName !== 'INPUT') { e.preventDefault(); redo(); } };
+  const okToSave = (v) => { const errs = refresh(v).filter(x => x.level === 'error'); if (errs.length) { ui.toast('⛔ ' + esc(errs[0].msg), 'bad'); return false; } return true; };
+  $('#eSave').onclick = () => { const v = read(); if (!okToSave(v)) return; saveScenario(v); ui.toast('💾 ' + esc(v.name), 'good'); };
+  $('#ePlay').onclick = () => { const v = read(); if (!okToSave(v)) return; saveScenario(v); playScenario(app, v); };
   $('#eExp').onclick = () => { const v = read(); download(v.id + '.json', exportJSON(v)); };
   $('#eList').onclick = () => challengesScreen(ui);
 }

@@ -1,5 +1,17 @@
 # Licenties en bronnen
 
+## 9.7
+P0/P1: geen nieuwe externe assets, bibliotheken of databronnen. Het koplampprofiel wordt in de code berekend
+(`src/rendering/headlightBeam.js`); de reizigersvraag is een eigen model, geen externe dataset.
+
+**P2 – openbaar vervoer:** `data/world/transit/{gent,antwerpen,brussel,luik}.json` (lijnen, haltes en geometrie) zijn afgeleid uit
+OpenStreetMap-routerelaties via de Overpass API (`tools/transit/osm-lines.mjs`).
+Licentie: **© OpenStreetMap-bijdragers, ODbL 1.0**, dezelfde voorwaarden als het spoornet hierboven; de bron staat ook in elk bestand.
+Dienstregelingen en frequenties in het spel zijn **gesimuleerd** en worden niet als echte of realtime gegevens getoond.
+
+**P3 – multiplayer-alpha:** `multiplayer-server/` gebruikt **ws 8.18.3** (MIT-licentie, © Einar Otto Stangvik, Arnout Kazemier, Luigi Pinca en bijdragers).
+De licentietekst wordt met het npm-pakket meegeleverd. De PDF-bestelbevestiging gebruikt geen externe bibliotheek of lettertypebestand (standaard PDF-lettertype Helvetica).
+
 ## Externe software
 * **three.js r187** (`vendor/three/`, sinds 9.0; daarvoor r160): MIT-licentie, © 2010–2025 three.js authors. De licentietekst staat in `vendor/three/LICENSE`. Er worden alleen de kernbibliotheek en enkele addons (postprocessing, shaders, utils, math, environments en sinds 5.0 `loaders/GLTFLoader.js`, uit het npm-pakket three@0.160.0) gebruikt.
 

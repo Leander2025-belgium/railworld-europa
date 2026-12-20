@@ -5,9 +5,14 @@ import { balance, transactions, fmtEur, grant93 } from '../gameplay/economy.js';
 import * as H from '../gameplay/housing.js';
 import { fmtTime } from '../core/util.js';
 import { dailyContracts, today } from '../gameplay/contracts.js';
+import * as K4 from '../gameplay/career4.js';
+import { startShift, roleName } from './career4ui.js';
+import { companyPhone, companyPhoneDay } from './companyui.js';
+import { meApp, agendaApp, historyApp, statsApp, lifeAct } from './lifeui.js';
+import { tramApp, tramAct, tramWire } from './transitui.js';
 
-const APPS = [['map', '🗺', 'Kaart'], ['transport', '🚆', 'Vervoer'], ['tickets', '🎫', 'Tickets'], ['weather', '⛅', 'Weer'], ['bank', '🏦', 'Bank'], ['camera', '📷', 'Camera'],
-  ['gallery', '🖼', 'Galerij'], ['hotels', '🏨', 'Hotels'], ['homes', '🏠', 'Woningen'], ['jobs', '💼', 'Jobs'], ['messages', '💬', 'Berichten'], ['settings', '⚙', 'Instellingen']];
+const APPS = [['map', '🗺', 'Kaart'], ['transport', '🚆', 'Vervoer'], ['tram', '🚋', 'Tram & metro'], ['tickets', '🎫', 'Tickets'], ['weather', '⛅', 'Weer'], ['bank', '🏦', 'Bank'], ['camera', '📷', 'Camera'],
+  ['gallery', '🖼', 'Galerij'], ['hotels', '🏨', 'Hotels'], ['homes', '🏠', 'Woningen'], ['jobs', '💼', 'Jobs'], ['roster', '📅', 'Dienstrooster'], ['company', '🏢', 'Bedrijf'], ['me', '🧍', 'Ik'], ['agenda', '🗓', 'Agenda'], ['history', '🧾', 'Reishistoriek'], ['stats', '📊', 'Statistieken'], ['messages', '💬', 'Berichten'], ['settings', '⚙', 'Instellingen']];
 const GKEY = 'rw.gallery', WX = { clear: ['☀', 'Helder'], cloudy: ['☁', 'Bewolkt'], overcast: ['☁', 'Zwaar bewolkt'], rain: ['🌧', 'Regen'], heavyRain: ['🌧', 'Zware regen'], storm: ['⛈', 'Storm'], fog: ['🌫', 'Mist'], snow: ['❄', 'Sneeuw'], hail: ['🌨', 'Hagel'], drizzle: ['🌦', 'Motregen'] };
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const gal = () => { try { return JSON.parse(localStorage.getItem(GKEY) || '[]'); } catch (e) { return []; } };
@@ -25,7 +30,7 @@ export function installRailPhone(ui) {
     let body = '';
     if (!R.app) body = `<div class="rpGrid">${APPS.map(([k, ic, n]) => `<button class="rpApp" data-app="${k}"><span>${ic}</span>${n}</button>`).join('')}</div>`;
     else body = `<div class="rpBar"><button data-app="home">‹</button><b>${APPS.find(a => a[0] === R.app)?.[2] || ''}</b></div><div class="phbody">${appBody(this, R.app)}</div>`;
-    el.innerHTML = top + body + `<button class="phclose">✕</button>`; wire(this, el); if (R.app === 'map') drawMap(this);
+    el.innerHTML = top + body + `<button class="phclose">✕</button>`; wire(this, el); if (R.app === 'map') drawMap(this); if (R.app === 'tram') tramWire(this, el);
   };
 }
 function addHome(ui, el) { const b = document.createElement('button'); b.className = 'rpHomeBtn'; b.textContent = '⌂'; b.onclick = () => ui.phone('home'); el.appendChild(b); }
@@ -50,6 +55,13 @@ function appBody(ui, app) {
       return (hm ? `<div class="ticket"><b>⌂ ${esc(hm.street || 'Jouw woning')}</b><br>${hm.how === 'buy' ? 'Eigendom' : 'Gehuurd'} · ${hm.m2} m² · verdieping ${hm.floor}<br><button data-rp="sleep" data-w="home">😴 Slapen tot 07:00</button></div>` : '') +
         (list.length ? list.map(p => `<div class="conn"><b>${esc(p.street || 'Appartement')}</b> · ${p.m2} m² · ${p.rooms} slpk${p.sea ? ' · zeezicht' : ''}<br><small>${p.d} m · verdieping ${p.floor}</small><br><button data-rp="rent" data-id="${p.id}">Huur ${fmtEur(p.rent)}/mnd</button> <button data-rp="buyhome" data-id="${p.id}">Koop ${fmtEur(p.buy)}</button></div>`).join('') : '<p>Geen woningaanbod in deze stad geladen.</p>') + '<p class="muted small">Echte appartementsgebouwen; prijzen zijn fictief spelgeld.</p>'; }
     case 'jobs': return jobsApp(ui);
+    case 'roster': return rosterApp(ui);
+    case 'company': return companyPhone(ui.app);
+    case 'me': return meApp(ui);
+    case 'agenda': return agendaApp(ui);
+    case 'history': return historyApp(ui);
+    case 'stats': return statsApp(ui);
+    case 'tram': return tramApp(ui);
     case 'messages': return msgs.length ? msgs.slice().reverse().map(m => `<div class="conn"><b>${esc(m.from)}</b> <small class="muted">${m.time != null ? fmtTime(m.time, false) : ''}</small><br>${esc(m.text)}</div>`).join('') : '<p>Geen berichten.</p>';
     case 'settings': { const O = globalThis.__RW_ONLINE; // 9.6: echte account-/cloudstatus i.p.v. vaste tekst
       const acc = O && (O.mode === 'online' || O.mode === 'offline') ? `<p>Account: <b>${esc(O.user?.username || '—')}</b> · ${O.mode === 'online' ? 'online' : 'offline (laatst gesynchroniseerd)'}</p><button data-rp="cloud">☁ Account en Cloud Save</button>` : '<p>Lokaal spel: geen account aangemeld. Voortgang blijft op dit toestel.</p>';
@@ -67,6 +79,11 @@ async function act(ui, a, d) {
   if (a === 'sleep') { const r = g.sleepAt ? g.sleepAt(d.w) : { ok: false, why: 'na' }; if (!r.ok) toast(r.why === 'live' ? 'Live-modus: de tijd volgt de echte klok – slapen versnelt de tijd niet' : r.why === 'far' ? 'Ga eerst naar binnen (bij de deur staan)' : r.why === 'checkin' ? 'Eerst inchecken aan de hoteldeur' : 'Niet mogelijk', 'bad'); else { document.getElementById('phone').hidden = true; } return; }
   if (a === 'shoot') { const el = document.getElementById('phone'); el.hidden = true; await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))); try { g.r.render(); const src = g.r.capture ? await g.r.capture() : g.r.renderer.domElement; const c = document.createElement('canvas'), k = 320 / Math.max(1, src.width); c.width = 320; c.height = Math.max(1, Math.round(src.height * k)); c.getContext('2d').drawImage(src, 0, 0, c.width, c.height); const G = gal(); G.unshift({ d: c.toDataURL('image/jpeg', 0.8), c: fmtTime(g.time, false), t: Date.now() }); try { localStorage.setItem(GKEY, JSON.stringify(G.slice(0, 24))); } catch (e) { /* vol */ } toast('📷 Foto bewaard in Galerij', 'good'); } catch (e) { toast('Foto mislukt: ' + e.message, 'bad'); } el.hidden = false; return ui.phone('gallery'); }
   if (a === 'job') { const app = ui.app, C = app.saves.career(); const c = dailyContracts(app.data.index || [], app.data.trains.trains, today(), C.rank)[+d.i]; if (c) return ui.acceptContract(c); return; }
+  if (a === 'plan') { ui.rp.app = null; return ui.phone('plan'); }
+  if (a && a.startsWith('life')) return lifeAct(ui, a, d);
+  if (a && a.startsWith('tram')) return tramAct(ui, a, d);
+  if (a === 'coday') { const d = companyPhoneDay(ui.app); if (d) toast(`Dag ${d.day}: resultaat € ${Math.round(d.profit)}`, d.profit >= 0 ? 'good' : 'bad'); return ui.phone('company'); }
+  if (a === 'shift4') { const C = ui.app.saves.career(), sh = K4.state(C).roster?.shifts.find(s => s.id === d.id); if (sh) return startShift(ui, sh); return; }
   if (a === 'cloud') { document.getElementById('phone').hidden = true; document.getElementById('btnCloud')?.click(); return; }
   if (a === 'galclear') { localStorage.removeItem(GKEY); return ui.phone('gallery'); }
 }
@@ -98,4 +115,15 @@ function jobsApp(ui) {
       return `<div class="conn">${done ? '✅' : '▫️'} <b>${KIND[c.kind] || c.kind}</b> · ${esc(routeName(c.cfg.route))}<br><small>${esc(trainName(c.cfg.trainId))} · ${fmtTime(c.cfg.time).slice(0, 5)} · min. ${'★'.repeat(c.minStars)}${c.punctual ? ' · ≥' + Math.round(c.punctual * 100) + '% stipt' : ''}</small><br><b>+${fmtEur(c.bonus)}</b> · +${c.xp} XP ${done ? '' : `<button data-rp="job" data-i="${i}">Aannemen</button>`}</div>`; }).join('') || '<p>Geen opdrachten beschikbaar.</p>')
     + `<h4>Laatste ritten</h4>` + ((C.reports || []).slice(-4).reverse().map(r => `<div class="conn">${esc(r.date)} · ${esc(r.train)} · ${Math.round(r.km)} km · ${'★'.repeat(r.stars || 0)}</div>`).join('') || '<p class="muted small">Nog geen ritten.</p>')
     + `<p class="muted small">Ritloon en bonussen worden als virtueel spelgeld op je Bank-rekening gezet. Geen echt geld.</p>`;
+}
+// 9.7 Career 4.0: dienstrooster van deze week + loon en beoordeling (zelfde gegevens als het loopbaanscherm)
+const KIND4 = { early: 'Vroeg', late: 'Laat', night: 'Nacht' };
+function rosterApp(ui) {
+  const app = ui.app, D = app.data?.career4; if (!D || !app.saves) return '<p>Loopbaangegevens niet geladen.</p>';
+  const C = app.saves.career(), S = K4.state(C); if (!S.employer) return '<p>Je hebt nog geen werkgever. Solliciteer via Loopbaan (hoofdmenu).</p>';
+  const R = K4.roster(C, D, app.data.index || [], app.data.trains.trains); app.saves.saveCareer(C); const dz = K4.dossier(C, D), hh = (h) => fmtTime(Math.round(h * 3600), false);
+  return `<div class="ticket"><b>${esc(dz.employer.name)}</b><br>${esc(roleName(D, S.role, S.roles[S.role].grade))} · € ${K4.hourly(C, D).toFixed(2)}/u spelgeld</div>`
+    + `<h4>Week ${esc(R.week)} · ${KIND4[R.kind]}</h4>` + R.shifts.map(s => { const done = S.done.includes(s.id), rt = (app.data.index || []).find(r => r.id === s.cfg?.route);
+      return `<div class="conn">${done ? '✅' : '▫️'} <b>${esc(s.date)}</b> ${hh(s.start)}–${hh(s.end)}<br><small>pauze ${hh(s.brk.at)} (${s.brk.min} min) · ${esc(rt?.name || '')}</small>${done || !s.cfg ? '' : `<br><button data-rp="shift4" data-id="${s.id}">Dienst starten</button>`}</div>`; }).join('')
+    + (dz.reviews.length ? `<p>Laatste beoordeling: <b>${dz.reviews.at(-1).grade}</b></p>` : '') + `<p class="muted small">${dz.shifts} diensten · € ${dz.totalPay.toFixed(2)} verdiend (spelgeld)</p>`;
 }

@@ -1,0 +1,108 @@
+{
+ "steps": [
+  [
+   "maatschappij: oprichten, kopen, depot, dienst, personeel, 7 dagen",
+   {
+    "name": "Kustlijn Spoor",
+    "day": 8,
+    "fleet": 1,
+    "services": 1,
+    "staff": {
+     "driver": 2,
+     "conductor": 2,
+     "mechanic": 0,
+     "dispatcher": 0
+    },
+    "hist": 7,
+    "trips": 84,
+    "pax": 30576,
+    "rows": 8
+   },
+   true
+  ],
+  [
+   "RailPhone-startscherm met nieuwe apps",
+   [
+    "map",
+    "transport",
+    "tickets",
+    "weather",
+    "bank",
+    "camera",
+    "gallery",
+    "hotels",
+    "homes",
+    "jobs",
+    "roster",
+    "company",
+    "me",
+    "agenda",
+    "history",
+    "stats",
+    "messages",
+    "settings"
+   ],
+   true
+  ],
+  [
+   "app Bedrijf toont de maatschappij",
+   "Kustlijn Spoor\nDag 8 · kas € 31.018.310\n1 treinen · 1 diensten · tevredenheid 64 %\n\nGisteren: 12 ritten (0 uitgevallen),",
+   true
+  ],
+  [
+   "app Bedrijf: volgende dag",
+   9,
+   true
+  ],
+  [
+   "app Dienstrooster zonder werkgever verwijst naar Loopbaan",
+   "Je hebt nog geen werkgever. Solliciteer via Loopbaan (hoofdmenu).",
+   true
+  ],
+  [
+   "app Ik: behoeften + inventaris",
+   "Stemming: goed\nEnergie 80 %\nVerzadiging 70 %\nInventaris\nCroissant × 1 Eten\nRegenjas × 1 Dragen\nDraagt\n\n—\n\nKleur van jas/bovenstuk zichtbaar op de eenvoudige ava",
+   true
+  ],
+  [
+   "eten + kleding dragen",
+   {
+    "f0": 70,
+    "food": 82,
+    "inv": {
+     "Regenjas": 1
+    },
+    "worn": {
+     "coat": "Regenjas"
+    }
+   },
+   true
+  ],
+  [
+   "jaskleur op de avatar",
+   "#f2c200",
+   true
+  ],
+  [
+   "app Agenda: afspraak toegevoegd",
+   "Vandaag (2026-12-20)\n13:00 Lunch in Brugge ✕\nAfspraak toevoegen\nToevoegen",
+   true
+  ],
+  [
+   "app Reishistoriek",
+   "0 ritten · 0 km · 0 als personeel · 0 als reiziger\nLanden: —\n\nNog geen ritten.",
+   true
+  ],
+  [
+   "app Statistieken met loopbaan + maatschappij",
+   "Rang machinist\tLeerling-machinist\nXP\t0\nKilometers gereden\t0\nHaltes\t0\nStipt (≤ 1 min)\t0\nSTS-passages\t0\nDiensten (Loopbaan 4.0)\t0\nVerdiend loon (spelgeld)\t€ 0.00\nNachten geslapen\t0\nReizen in geschiedeni",
+   true
+  ],
+  [
+   "geen JS-fouten",
+   [],
+   true
+  ]
+ ],
+ "errors": []
+}

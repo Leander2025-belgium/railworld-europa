@@ -1,6 +1,7 @@
 // Stations: perrons, overkappingen, toegang (onderdoorgang of Wandelhalle), stationsgebouwen, winkels, automaten,
 // vertrekborden, liften — met loopruimte (vloeren/botsingen) en een navigatienetwerk voor AI-reizigers.
 // Lokaal stelsel: x langs het spoor (+s), z = zijrichting (lat), y = hoogte t.o.v. spoorstaaf.
+import { platformDetails } from './details50.js';
 import * as THREE from 'three';
 import { Batch } from '../rendering/geo.js';
 import { mat, colorMat, emissiveMat, scanMat } from '../rendering/materials.js';
@@ -358,6 +359,7 @@ export class StationView {
         if (st.cat >= 2) this.walkers.push({ z: zc + (this.walkers.length % 2 ? 0.8 : -0.8), x0: -L / 2 + 15, x1: L / 2 - 15, y: PH });
       }
       this.clock(30, PH + 3.6, zc, Math.PI / 2);
+      { const stairX = this.style.access === 'over' ? null : -24, cl = style === 'big' ? L * 0.9 : (style === 'historic' || style === 'modern' || style === 'hundertwasser') ? L * 0.55 : 0; (this.details50 ||= []).push(platformDetails(this, pl, PH, { canopyLen: cl, stairX, lift: this.style.access === 'under', esc: this.style.access === 'under' && w >= 7.5 })); } // 9.7 Stations 5.0
       const pil = new THREE.Mesh(new THREE.CylinderGeometry(0.25, 0.25, 2.4, 12), colorMat(0x0a3d91, 0.5)); pil.position.set(-60, PH + 1.2, zc); this.group.add(pil); this.inter.push({ kind: 'info', x: -60, y: PH, z: zc + 0.6 }); this.block(-60.3, -59.7, zc - 0.3, zc + 0.3, PH, PH + 2.4);
     }
   }

@@ -16,7 +16,7 @@ export function loadConfig() {
   const devMode = bool('RW_DEV_MODE') && !production;
   const c = {
     production, devMode,
-    version: '9.5.0',
+    version: '9.7.0',
     host: str('API_HOST', production ? '0.0.0.0' : '127.0.0.1'),
     port: num('API_PORT', 8095),
     publicUrl: str('PUBLIC_URL', 'http://localhost:8094').replace(/\/+$/, ''), // website + game (configureerbaar domein)
@@ -29,7 +29,7 @@ export function loadConfig() {
     sessionDays: num('SESSION_DAYS', 30), desktopSessionDays: num('DESKTOP_SESSION_DAYS', 90),
     offlineLicenseDays: num('OFFLINE_LICENSE_DAYS', 14),
     mail: { transport: str('MAIL_TRANSPORT', production ? 'smtp' : 'file'), host: str('SMTP_HOST'), port: num('SMTP_PORT', 587), secure: bool('SMTP_SECURE', false),
-      user: str('SMTP_USER'), pass: secret('SMTP_PASS'), from: str('MAIL_FROM', 'RailWorld Europe <no-reply@localhost>'), dir: str('MAIL_DIR', './var/mail') },
+      user: str('SMTP_USER'), pass: secret('SMTP_PASS'), from: str('MAIL_FROM', 'RailWorld Europe <no-reply@localhost>'), dir: str('MAIL_DIR', './var/mail'), failForTests: !production && bool('MAIL_TEST_FAIL', false) /* 9.7: alleen tests – nooit in productie */ },
     paths: { game: str('GAME_DIR', '../'), website: str('WEBSITE_DIR', '../website'), downloads: str('DOWNLOADS_DIR', './var/downloads'), avatars: str('AVATAR_DIR', './var/avatars'),
       logs: str('LOG_DIR', './var/logs'), backups: str('BACKUP_DIR', './var/backups') },
     serveStatic: bool('SERVE_STATIC', !production),   // ontwikkeling: API serveert ook website en game; productie: nginx doet dat (X-Accel-Redirect)

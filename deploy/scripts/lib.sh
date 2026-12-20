@@ -22,7 +22,7 @@ build_api() {
   [ -n "${RW_BUILD_CA:-}" ] && a+=(--secret "id=ca,src=$RW_BUILD_CA")
   DOCKER_BUILDKIT=1 docker build "${a[@]}" -t "railworld-api:$id" "$RW_DIR/backend"
 }
-envval() { local k=$1 f=${2:-$RW_DIR/.env}; [ -f "$f" ] || return 0; grep -E "^${k}=" "$f" | tail -1 | cut -d= -f2- | sed -e 's/^"//' -e 's/"$//'; }
+envval() { local k=$1 f=${2:-$RW_DIR/.env}; [ -f "$f" ] || return 0; { grep -E "^${k}=" "$f" || true; } | tail -1 | cut -d= -f2- | sed -e 's/^"//' -e 's/"$//'; }  # 9.7: ontbrekende sleutel = leeg, geen stille stop door pipefail
 port_in_use() { ss -ltnH "( sport = :$1 )" 2>/dev/null | grep -q . ; }
 
 # wacht tot een URL 200 geeft (max. $2 s)
@@ -84,6 +84,10 @@ stage_release() {
   # de hub deelt één module met de game (WMO-weercodes); zelfde relatieve plek als in de broncode
   mkdir -p "$dst/backend/src/live"; cp "$src/src/live/wmo.js" "$dst/backend/src/live/wmo.js"
   cp "$src/deploy/api.Dockerfile" "$dst/backend/Dockerfile"
+  # 9.7 multiplayer-alpha (wordt alleen gebouwd/gestart via scripts/multiplayer.sh)
+  if [ -d "$src/multiplayer-server" ]; then mkdir -p "$dst/multiplayer/data"
+    rsync -a --delete --exclude node_modules --exclude test --exclude tools "$src/multiplayer-server" "$dst/multiplayer/"
+    cp "$src/data/trains.json" "$dst/multiplayer/data/trains.json"; cp "$src/deploy/multiplayer.Dockerfile" "$dst/multiplayer/Dockerfile"; fi
   rsync -a --delete "$src/website/" "$dst/website/"
   rsync -a --delete "$src/deploy/" "$dst/deploy/"
   (cd "$src" && git rev-parse --short HEAD 2>/dev/null || echo zip) > "$dst/SOURCE"; date -u +%FT%TZ >> "$dst/SOURCE"
@@ -94,10 +98,13 @@ activate_release() {
   local id=$1 r="$RW_DIR/releases/$1"; [ -d "$r" ] || die "release $id bestaat niet"
   ln -sfn "$r" "$RW_DIR/releases/current.new" && mv -T "$RW_DIR/releases/current.new" "$RW_DIR/releases/current"
   for d in backend game website; do ln -sfn "releases/current/$d" "$RW_DIR/$d"; done
+  [ -d "$r/multiplayer" ] && ln -sfn "releases/current/multiplayer" "$RW_DIR/multiplayer"
+  # 9.7: /mp-route van nginx. Bestaande keuze (publiek aan/uit) blijft behouden; nieuw = uit.
+  if [ -f "$r/deploy/nginx/mp-off.conf" ] && [ ! -f "$RW_DIR/config/mp/mp.conf" ]; then mkdir -p "$RW_DIR/config/mp"; chmod 755 "$RW_DIR/config/mp"; install -m 644 "$r/deploy/nginx/mp-off.conf" "$RW_DIR/config/mp/mp.conf"; fi
   install -m 644 "$r/deploy/docker-compose.yml" "$RW_DIR/docker-compose.yml"
   install -m 644 "$r/deploy/nginx/railworld.conf" "$RW_DIR/config/nginx.conf"
   install -m 755 "$r/deploy/scripts/backup-loop.sh" "$RW_DIR/scripts/backup-loop.sh"
-  for s in lib.sh update.sh rollback.sh backup.sh restore.sh backup-offsite.sh monitor.sh status.sh; do [ -f "$r/deploy/scripts/$s" ] && install -m 755 "$r/deploy/scripts/$s" "$RW_DIR/scripts/$s"; done
+  for s in lib.sh update.sh rollback.sh backup.sh restore.sh backup-offsite.sh monitor.sh status.sh multiplayer.sh; do [ -f "$r/deploy/scripts/$s" ] && install -m 755 "$r/deploy/scripts/$s" "$RW_DIR/scripts/$s"; done
   sed -i "s/^RELEASE_ID=.*/RELEASE_ID=$id/" "$RW_DIR/.env"; grep -q '^RELEASE_ID=' "$RW_DIR/.env" || echo "RELEASE_ID=$id" >> "$RW_DIR/.env"
 }
 # 9.5: downloadmap /srv/railworld/downloads (was assets/downloads). Bestanden worden verplaatst, nooit overschreven of verwijderd.

@@ -11,7 +11,7 @@ const OUT = process.argv[2] || '.';
   const p = await ctx.newPage(); const errs = []; p.on('pageerror', e => errs.push(e.message)); p.on('console', m => { if (m.type() === 'error' && !/favicon|404|api\/v1/.test(m.text())) errs.push(m.text().slice(0, 300)); });
   let fail = 0; const res = { steps: [] }; const step = (k, v, ok = true) => { res.steps.push([k, v, ok]); console.log(ok ? 'OK ' : 'FOUT', k, JSON.stringify(v)); if (!ok) fail++; };
   await p.goto(BASE + 'index.html'); await p.waitForFunction(() => window.__app && window.__app.data, null, { timeout: 90000 }); await p.waitForTimeout(2500);
-  const ver = await p.evaluate(() => document.querySelector('.ver .pill')?.textContent); step('menuversie', ver, ver === '9.6.2');
+  const ver = await p.evaluate(() => document.querySelector('.ver .pill')?.textContent); step('menuversie', ver, ver === require('../../package.json').version.replace(/\.0$/, ''));
   await shotChecked(p, path.join(OUT, 'qol_menu.png'));
   const hudScale = await p.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--hudScale').trim()); step('hudScale', hudScale, hudScale === '1.25');
   // rit starten (passagier Oostende → Brugge) en het laadscherm vastleggen

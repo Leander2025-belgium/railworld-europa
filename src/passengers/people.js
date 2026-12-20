@@ -18,7 +18,7 @@ function partGeos() {
   const bag = new THREE.BoxGeometry(0.34, 0.42, 0.14);
   const suitcase = new THREE.BoxGeometry(0.4, 0.55, 0.22); suitcase.translate(0, 0.3, 0);
   const backpack = new THREE.BoxGeometry(0.3, 0.42, 0.16);
-  return { torso, head, hair, legL: leg, legR: leg, armL: arm, armR: arm, shoeL: shoe, shoeR: shoe, bag, suitcase, backpack };
+  return { torso, head, hair, legL: leg, legR: leg, shinL: leg, shinR: leg, armL: arm, armR: arm, shoeL: shoe, shoeR: shoe, bag, suitcase, backpack };
 }
 export class Crowd {
   constructor(scene, cap = 900) {
@@ -31,7 +31,7 @@ export class Crowd {
   }
   // nieuwe persoon (wereldcoördinaten)
   spawn(o = {}) {
-    const r = this.rnd; const child = r() < 0.07;
+    const r = o.seed != null ? mulberry(o.seed) : this.rnd; const child = o.child ?? r() < 0.07; // 9.7: seed = vast uiterlijk van een reiziger (station ↔ trein)
     const p = { id: Math.floor(r() * 1e9), x: 0, y: 0, z: 0, yaw: 0, phase: r() * 6, speed: 0, pose: 'stand', h: child ? 0.62 + r() * 0.12 : 0.92 + r() * 0.14, w: 0.92 + r() * 0.2,
       skin: SKIN[Math.floor(r() * SKIN.length)], shirt: SHIRT[Math.floor(r() * SHIRT.length)], pants: PANTS[Math.floor(r() * PANTS.length)], hair: HAIR[Math.floor(r() * HAIR.length)], hairOn: r() < 0.9,
       acc: child ? null : (r() < 0.25 ? 'suitcase' : r() < 0.45 ? 'bag' : r() < 0.6 ? 'backpack' : null), accCol: ACC[Math.floor(r() * ACC.length)], visible: true, ...o };
@@ -56,16 +56,23 @@ export class Crowd {
       part('torso', 0, hip, sit ? -0.05 : 0, sit ? -0.08 : 0, 0, p.shirt);
       part('head', 0, hip + 0.76, sit ? -0.08 : 0, 0, 0, p.skin);
       part('hair', 0, hip + 0.8, sit ? -0.08 : 0, 0, 0, p.hairOn ? p.hair : p.skin);
-      const lr = sit ? -1.45 : walk * 0.5;
-      part('legL', 0.09, hip, 0, lr, 0, p.pants); part('legR', -0.09, hip, 0, sit ? -1.45 : -walk * 0.5, 0, p.pants);
-      part('shoeL', 0.09, hip, 0, lr, 0, 0x1a1a1a); part('shoeR', -0.09, hip, 0, sit ? -1.45 : -walk * 0.5, 0, 0x1a1a1a);
+      if (sit) { // 9.7: gebogen knieën (dij + onderbeen) – gestrekte benen van 1 m staken door de rugleuning vóór de reiziger en door de wand
+        const thigh = (k, x) => { mm.compose(v.set(x, hip, 0), q.setFromEuler(e.set(-1.45, 0, 0)), s.set(1, 0.5, 1)); mm.premultiply(pm); set(k, n, mm, p.pants); };
+        const shin = (k, x) => { mm.compose(v.set(x, hip, 0.42), q.identity(), s.set(1, 0.5, 1)); mm.premultiply(pm); set(k, n, mm, p.pants); };
+        thigh('legL', 0.09); thigh('legR', -0.09); shin('shinL', 0.09); shin('shinR', -0.09);
+        part('shoeL', 0.09, hip + 0.43, 0.42, 0, 0, 0x1a1a1a); part('shoeR', -0.09, hip + 0.43, 0.42, 0, 0, 0x1a1a1a);
+      } else {
+        part('legL', 0.09, hip, 0, walk * 0.5, 0, p.pants); part('legR', -0.09, hip, 0, -walk * 0.5, 0, p.pants);
+        for (const k of ['shinL', 'shinR']) { mm.makeScale(0, 0, 0); set(k, n, mm, p.pants); } // staand: geen apart onderbeen
+        part('shoeL', 0.09, hip, 0, walk * 0.5, 0, 0x1a1a1a); part('shoeR', -0.09, hip, 0, -walk * 0.5, 0, 0x1a1a1a);
+      }
       part('armL', 0.22, hip + 0.58, 0, sit ? -0.6 : -walk * 0.45, 0.08, p.shirt); part('armR', -0.22, hip + 0.58, 0, sit ? -0.6 : walk * 0.45, -0.08, p.shirt);
       if (p.acc && !sit) { const k = p.acc; const i = nAcc[k]++; if (k === 'suitcase') mm.compose(v.set(-0.38, 0, p.pose === 'walk' ? -0.35 : 0.1), q.identity(), s.set(1, 1, 1)); else if (k === 'bag') mm.compose(v.set(0.26, hip + 0.1, 0.05), q.identity(), s.set(1, 1, 1)); else mm.compose(v.set(0, hip + 0.38, -0.2), q.identity(), s.set(1, 1, 1)); mm.premultiply(pm); M[k].setMatrixAt(i, mm); M[k].setColorAt(i, c.set(p.accCol)); }
       n++;
     }
-    for (const k of ['torso', 'head', 'hair', 'legL', 'legR', 'armL', 'armR', 'shoeL', 'shoeR']) { M[k].count = n; M[k].instanceMatrix.needsUpdate = true; if (M[k].instanceColor) M[k].instanceColor.needsUpdate = true; }
+    for (const k of ['torso', 'head', 'hair', 'legL', 'legR', 'shinL', 'shinR', 'armL', 'armR', 'shoeL', 'shoeR']) { M[k].count = n; M[k].instanceMatrix.needsUpdate = true; if (M[k].instanceColor) M[k].instanceColor.needsUpdate = true; }
     for (const k of ['bag', 'suitcase', 'backpack']) { M[k].count = nAcc[k]; M[k].instanceMatrix.needsUpdate = true; if (M[k].instanceColor) M[k].instanceColor.needsUpdate = true; }
     this.visible = n;
   }
-  _worldFromCar(p) { const car = p.carRef; const v = this._v.set(p.lx, p.ly, p.lz).applyMatrix4(car.matrixWorld); p.rx = v.x; p.ry = v.y; p.rz = v.z; p.yaw = p.lyaw + car.rotation.y; }
+  _worldFromCar(p) { const car = p.carRef; const v = this._v.set(p.lx, p.ly, p.lz).applyMatrix4(car.matrixWorld); p.rx = v.x; p.ry = v.y; p.rz = v.z; const m = car.matrixWorld.elements; p.yaw = p.lyaw + Math.atan2(-m[2], m[0]); } // 9.7: wereldrichting van de wagen (rotation.y is lokaal t.o.v. de ouder → zittende reizigers stonden dwars, benen door de wand)
 }

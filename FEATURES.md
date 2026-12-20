@@ -85,6 +85,41 @@
 | Multiplayer | voorbereid, niet speelbaar | `net/protocol.js` |
 | WebGPU | ❌ | — |
 
+## Nieuw in 9.7 – The Living Railway Revolution (branch `living-railway-97`, P0, P1 en P2)
+| Onderdeel | Status | Waar |
+|---|---|---|
+| Persistent reizigersregister: herkomst, bestemming, overstap, klasse, leeftijd, bagage, ticket, uiterlijk | ✅ unit + e2e `living97` | `src/passengers/ledger.js` |
+| Zitplaats per wagen (eigen klasse eerst), staan als 2e klasse vol is, comfortwaarde | ✅ unit + e2e | `ledger.js`, `trainPax.js` |
+| Uitstappen alleen aan de bestemming; uitstappers staan vóór de halte bij de deur | ✅ e2e `living97` | `ledger.js`, `trainPax.js` |
+| Overstappers lopen naar het perron van hun aansluiting | ✅ e2e (Brugge) | `crowd.js` |
+| Treinmassa en halteertijd volgen de werkelijke bezetting | ✅ unit + e2e | `ledger.js`, `traffic.js` |
+| Reizigers in de wagens ook in machinistmodus | ✅ e2e | `trainPax.js` |
+| Koplampen: fysisch bundelprofiel + realistische lichtsterkte (minder verblinding) | ✅ unit + beeldvergelijking | `src/rendering/headlightBeam.js` |
+| Mail 2.0: wachtrij, herpogingen, vervaltijd, foutdiagnose, Control Center-tab | ✅ platformtests | `platform-server/src/mail.mjs`, migratie 006 |
+| Cloud Save: recente en favoriete ritten mee gesynchroniseerd | ✅ unit | `src/save/cloud.js` |
+| P1: CIE-bewolkte lucht (sneeuw), natte materialen, wolkenschaduwen, treinvervuiling | ✅ unit + beeldvergelijking | `src/weather/surfaceFx.js`, `src/rendering/grime.js` |
+| P1: doorkijk M7 (interieur zichtbaar door de ramen, WebGL2 + WebGPU) | ✅ unit + e2e-probe | `src/trains/seePaint.js` |
+| P1: zittende reizigers in echte zithouding | ✅ beeld | `src/passengers/people.js` |
+| P1: akkers (maïs, tarwe, bieten) per perceel en seizoen | ✅ unit + beeld | `src/world/crops.js` |
+| P1: vertrekblokkades uitgelegd in de cabine | ✅ unit | `src/gameplay/departure.js` |
+| P1: dienstregeling per dagtype (gesimuleerd patroon) + ingekorte ritten met bestemmingswijziging | ✅ unit + 175 routes | `src/traffic/timetable.js`, `events.js` |
+| P1: sectorborden + uitgangsbewegwijzering per land | ✅ unit + beeld | `src/stations/details50.js` |
+| P1: ruimteakoestiek (synthetisch model) + lijst geluidsbronnen | ✅ unit | `src/audio/acoustics.js`, `catalog.js` |
+| P1: lokale buien, naderend onweer, smeltende sneeuw, mistbanken, bladfilm | ✅ unit | `src/weather/weather5.js` |
+| P1: nieuwe treinmodellen (M6, AM08, AM96, HLE 18/21 …), nieuwe referentiestations, hagen/bermen/dieren | ❌ niet gebouwd | zie `LIMITATIONS.md` |
+| P2 Loopbaan 4.0 (rollen, werkgevers, bevoegdheden, rooster, loon, beoordeling) | ✅ | `src/gameplay/career4.js`, `src/ui/career4ui.js` |
+| P2 Spoorwegmaatschappij (spelgeld) | ✅ spelmodel | `src/gameplay/company.js`, `src/ui/companyui.js` |
+| P2 Life Simulation + RailPhone-apps | ✅ | `src/gameplay/life.js`, `src/ui/lifeui.js`, `src/ui/railphone.js` |
+| P2 Tram/metro Gent, Antwerpen, Brussel, Luik (OSM) + planner | ✅ lijnen echt, ⚠ frequenties benaderd, ❌ bussen | `data/world/transit/`, `src/city/kusttram.js`, `src/gameplay/transitPlan.js`, `src/ui/transitui.js` |
+| P2 Studio: weer, verstoringen, eigen diensten, eigen dienstregeling, validatie, voorvertoning, undo/redo | ✅ | `src/gameplay/studio.js`, `src/ui/studioui.js` |
+| P2 Studio: route-/station-/wissel-editor, treinconfigurator | ❌ | zie `LIMITATIONS.md` |
+| P3 Multiplayer-alpha (lobby, rollen, sessietrein, deuren, vertrek, rijwegen, chat, hervatten) | ✅ lokaal getest | `multiplayer-server/`, `src/net/`, `src/ui/mpui.js` |
+| P3 Publieke multiplayerserver, matchmaking, vrienden, spraak | ❌ | bewust niet publiek |
+| P3 Control Center 4.0: storingsmeldingen, multiplayerstatus, softwareversies | ✅ | `platform-server/src/monitor.mjs`, `routes/admin.mjs` |
+| P3 Store 4.0: PDF-bestelbevestiging, boekhoudjournaal | ✅ (geen btw-berekening, verkoop uit) | `platform-server/src/pdf.mjs`, `routes/store.mjs` |
+| P3 Website 4.0: Routes, Treinen, Handleiding | ✅ | `website-src/build.mjs` |
+| P3 Wheaterflow/OVFlow echte koppeling | ⏳ wacht op API-documentatie | `server/hub/providers/ownProjects.mjs` |
+
 ## Nieuw in 9.6.2 – The Details Update
 
 | Onderdeel | Status | Waar |

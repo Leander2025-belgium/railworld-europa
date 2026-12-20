@@ -4,12 +4,16 @@ import { t } from '../core/i18n.js';
 
 export class DispatcherUI {
   constructor(game, el) {
-    this.g = game; this.el = el; this.cv = el.querySelector('canvas'); this.ctx = this.cv.getContext('2d'); this.view = { s0: 0, s1: 40000 }; this.sel = null; this.hits = [];
+    this.g = game; this.el = el; this.cv = el.querySelector('canvas'); this.ctx = this.cv.getContext('2d'); this.view = { s0: 0, s1: 40000 }; this.sel = null; this.hits = []; this.stats = null; // 9.7 Career 4.0: meting voor de dienstbeoordeling
     this.cv.addEventListener('wheel', e => { e.preventDefault(); const m = this.sAt(e.offsetX); const k = e.deltaY > 0 ? 1.15 : 0.87; this.view.s0 = m - (m - this.view.s0) * k; this.view.s1 = m + (this.view.s1 - m) * k; }, { passive: false });
     let drag = null; this.cv.addEventListener('pointerdown', e => { drag = { x: e.offsetX, s0: this.view.s0, s1: this.view.s1, moved: false }; });
     this.cv.addEventListener('pointermove', e => { if (!drag) return; const ds = (e.offsetX - drag.x) / this.cv.clientWidth * (drag.s1 - drag.s0); if (Math.abs(e.offsetX - drag.x) > 3) drag.moved = true; this.view.s0 = drag.s0 - ds; this.view.s1 = drag.s1 - ds; });
     this.cv.addEventListener('pointerup', e => { if (drag && !drag.moved) this.click(e.offsetX, e.offsetY); drag = null; });
   }
+  // 9.7: dienstmeting op het echte verkeer (gemiddelde vertraging bij begin/einde, ingestelde rijwegen, STS-passages)
+  avgDelay() { const T = this.g.traffic?.trains || []; return T.length ? T.reduce((a, x) => a + Math.max(0, x.delay || 0), 0) / T.length : 0; }
+  startStats() { const tr = this.g.traffic; this.stats = { t0: this.g.time || 0, d0: this.avgDelay(), routes: 0, spads: 0 }; if (tr && !this._hooked) { this._hooked = true; tr.on((type) => { if (type === 'spad' && this.stats) this.stats.spads++; }); } }
+  shiftStats() { const S = this.stats || { t0: this.g.time || 0, d0: 0, routes: 0, spads: 0 }; return { minutes: ((this.g.time || 0) - S.t0) / 60, delayStart: S.d0, delayEnd: this.avgDelay(), routesSet: S.routes, conflicts: this.conflicts().length, spads: S.spads }; }
   sAt(x) { return this.view.s0 + x / this.cv.clientWidth * (this.view.s1 - this.view.s0); }
   X(s) { return (s - this.view.s0) / (this.view.s1 - this.view.s0) * this.cv.clientWidth; }
   Y(dir, lat) { const mid = this.cv.clientHeight * 0.45; return mid - dir * 40 - (lat - dir * 2.25) * 2.2 * dir * -1 * -1 * (dir > 0 ? -1 : 1); }
@@ -19,8 +23,8 @@ export class DispatcherUI {
     if (h.kind === 'signal') { const sg = h.sg; if (sg.failed) { const train = tr.trains.find(t2 => t2.dir === sg.dir && t2.waitSignal > 5 && Math.abs(sg.s - t2.sFront) < 300); if (train) { tr.grantZs1(sg, train); this.msg = t('disp.zs1', { t: train.id }); } else this.msg = t('disp.noTrain'); } else { sg.hold = !sg.hold; this.msg = sg.hold ? t('disp.hold') : t('disp.release'); } return; }
     if (h.kind === 'station') { if (tr.manual.has(h.st.id)) tr.manual.delete(h.st.id); else tr.manual.add(h.st.id); this.msg = tr.manual.has(h.st.id) ? t('disp.manual', { st: h.st.name }) : t('disp.auto', { st: h.st.name }); return; }
     if (h.kind === 'train') { this.sel = h.train; this.msg = t('disp.selected', { t: h.train.id }); return; }
-    if (h.kind === 'track' && this.sel) { const st = h.tr.station, sim = this.sel; const why = sim.dir !== h.tr.dir ? 'richting' : ilk.setEntry(st, sim.dir, sim, h.tr); if (!why) { sim.routedAt = st.id; const stop = sim.run.stops.find(x => x.station === st.id); if (stop && stop.trackId !== h.tr.id) { this.g.platformChanges.set(st.id + '|' + sim.id, h.tr.id); } this.msg = t('disp.routeSet', { t: sim.id, tr: h.tr.no, st: st.name }); } else this.msg = t('disp.conflict') + ': ' + t('why.' + why); return; }
-    if (h.kind === 'exit' && this.sel) { const why = ilk.setExit(h.st, this.sel.dir, this.sel); this.msg = why ? t('disp.conflict') + ': ' + t('why.' + why) : t('disp.exitSet', { t: this.sel.id }); }
+    if (h.kind === 'track' && this.sel) { const st = h.tr.station, sim = this.sel; const why = sim.dir !== h.tr.dir ? 'richting' : ilk.setEntry(st, sim.dir, sim, h.tr); if (!why) { this.stats && this.stats.routes++; this.g.mpRoute?.({ kind: 'entry', from: st.id, to: h.tr.id, train: sim.id }); sim.routedAt = st.id; const stop = sim.run.stops.find(x => x.station === st.id); if (stop && stop.trackId !== h.tr.id) { this.g.platformChanges.set(st.id + '|' + sim.id, h.tr.id); } this.msg = t('disp.routeSet', { t: sim.id, tr: h.tr.no, st: st.name }); } else this.msg = t('disp.conflict') + ': ' + t('why.' + why); return; }
+    if (h.kind === 'exit' && this.sel) { const why = ilk.setExit(h.st, this.sel.dir, this.sel); this.msg = why ? t('disp.conflict') + ': ' + t('why.' + why) : t('disp.exitSet', { t: this.sel.id }); if (!why && this.stats) this.stats.routes++; if (!why) this.g.mpRoute?.({ kind: 'exit', from: h.st.id, to: 'EXIT', train: this.sel.id }); }
   }
   conflicts() { // eenvoudige voorspelling: snellere trein haalt langzamere in binnen 15 min
     const out = []; const tr = this.g.traffic.trains;

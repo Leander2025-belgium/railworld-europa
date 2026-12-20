@@ -4,7 +4,7 @@
 import { t } from '../core/i18n.js';
 import { pay } from './economy.js';
 import { okAt } from '../city/cityNav.js';
-import { TRAM_FREQ_NOTE } from '../city/kusttram.js';
+
 import { bus, fmtTime } from '../core/util.js';
 
 const FARE = 2.5;
@@ -14,16 +14,16 @@ export function installTramPlay(game) {
   // halte-interacties in de buurt
   game.tramInteractables = () => { const out = []; if (P.space?.kind !== 'city' || game.tramRide || game.tramDrive) return out;
     for (const k of trams()) { const all = k.stopsNear(P.p.x, P.p.z, 14); if (!all.length) continue; // alle haltes hier (beide richtingen/lijnen)
-      for (const near of all) { const v = (k.last || []).find(q => q.dwell && q.L === near.L && q.stop === near.st && q.id !== 'speler'); if (v) out.push({ kind: 'tramBoard', name: `${near.st.name} → ${near.L.dest}`, x: P.p.x, z: P.p.z, y: P.p.y, k, v, stop: near }); }
+      for (const near of all) { const v = (k.last || []).find(q => q.dwell && q.L === near.L && q.stop === near.st && q.id !== 'speler'); if (v) out.push({ kind: 'tramBoard', name: `${k.label}${near.L.ref ? ' ' + (near.L.mode === 'subway' ? 'M' : '') + near.L.ref : ''}: ${near.st.name} → ${near.L.dest}`, x: P.p.x, z: P.p.z, y: P.p.y, k, v, stop: near }); }
       const near = all[0]; out.push({ kind: 'tramInfo', name: near.st.name, x: near.x, z: near.z, y: P.p.y, k, stop: near, d: near.d });
     }
     return out; };
   game.tramInteract = (it) => {
-    if (it.kind === 'tramInfo') { const dep = it.k.departures(it.stop.st.name, game.time, 3); toast(`🚋 ${it.stop.st.name}: ${dep.map(d => fmtTime(d.time, false) + ' → ' + d.dest).join(' · ') || t('tram.none')} (${TRAM_FREQ_NOTE}) · ${t('tram.drive')}`, 'info'); return true; }
-    if (it.kind === 'tramBoard') { const r = pay(FARE, 'Kusttram-ticket (spelgeld)', 'ticket', game.time); if (!r.ok) { toast(t('tram.noMoney'), 'bad'); return true; }
-      game.tramRide = { k: it.k, id: it.v.id, from: it.stop.st.name, eye: P.eye, boarded: game.time, stops: [] }; P.eye = 1.2; toast('🚋 ' + t('tram.boarded', { dest: it.v.L.dest, fare: FARE.toFixed(2) }), 'good'); return true; }
+    if (it.kind === 'tramInfo') { const dep = it.k.departures(it.stop.st.name, game.time, 3); toast(`🚋 ${it.stop.st.name}: ${dep.map(d => fmtTime(d.time, false) + ' ' + (d.ref ? (d.mode === 'subway' ? 'M' : '') + d.ref + ' ' : '') + '→ ' + d.dest).join(' · ') || t('tram.none')} (${it.k.note}) · ${t('tram.drive')}`, 'info'); return true; }
+    if (it.kind === 'tramBoard') { const r = pay(FARE, `${it.k.label}-ticket (spelgeld)`, 'ticket', game.time); if (!r.ok) { toast(t('tram.noMoney'), 'bad'); return true; }
+      game.tramRide = { k: it.k, id: it.v.id, from: it.stop.st.name, eye: P.eye, boarded: game.time, stops: [] }; P.eye = 1.2; toast('🚋 ' + t('tram.boarded', { line: it.k.label + (it.v.L.ref ? ' ' + it.v.L.ref : ''), dest: it.v.L.dest, fare: FARE.toFixed(2) }), 'good'); return true; }
     if (it.kind === 'tramDrive') { const L = it.stop.L; game.tramDrive = { k: it.k, v: { id: 'speler', L, s: it.stop.st.s, dwell: true, stop: it.stop.st }, vel: 0, doors: true, eye: P.eye, next: L.stops.findIndex(s => s === it.stop.st) + 1, log: [] }; P.eye = 1.75;
-      toast('🚋 ' + t('tram.driver', { dest: L.dest }), 'info'); return true; }
+      toast('🚋 ' + t('tram.driver', { line: it.k.label + (L.ref ? ' ' + L.ref : ''), dest: L.dest }), 'info'); return true; }
     return false; };
   // eigen tram meetekenen
   game.tramExtra = (k) => game.tramDrive && game.tramDrive.k === k ? [game.tramDrive.v] : [];
@@ -36,7 +36,7 @@ export function installTramPlay(game) {
     if (!R && !D) { if (I.hit('KeyB') && P.space?.kind === 'city') { for (const k of trams()) { const all = k.stopsNear(P.p.x, P.p.z, 14); const near = all.filter(n => n.L.stops.indexOf(n.st) < n.L.stops.length - 1).sort((a, b) => a.d - b.d)[0] || all[0]; /* een lijn die hier niet eindigt */ if (near) { game.tramInteract({ kind: 'tramDrive', k, stop: near }); break; } } } return false; }
     if (R) { const v = (R.k.last || []).find(q => q.id === R.id); if (!v) { const ok = alight(R.k, { L: R.k.lines[0], s: 0 }, null); P.eye = R.eye; game.tramRide = null; toast(ok ? t('tram.endArea') : t('tram.off'), 'info'); return true; }
       const q = R.k.pose(v, 12, 0.55, 0); P.p.x = q.x; P.p.z = q.z; P.p.y = q.y; if (v.dwell && v.stop && R.stops[R.stops.length - 1] !== v.stop.name) R.stops.push(v.stop.name);
-      game.navText = v.dwell && v.stop ? `🚋 ${v.stop.name} – E: uitstappen` : `🚋 Kusttram → ${v.L.dest} · volgende halte: ${(v.L.stops.find(x => x.s > v.s + 1) || { name: 'eindpunt' }).name}`;
+      game.navText = v.dwell && v.stop ? `🚋 ${R.k.label}${v.L.ref ? ' ' + v.L.ref : ''} · ${v.stop.name} – E: uitstappen` : `🚋 ${R.k.label}${v.L.ref ? ' ' + v.L.ref : ''} → ${v.L.dest} · volgende halte: ${(v.L.stops.find(x => x.s > v.s + 1) || { name: 'eindpunt' }).name}`;
       if (I.hit('KeyE') || I.hit('PadA')) { if (v.dwell && v.stop) { const ok = alight(R.k, v, v.stop); if (ok) { P.eye = R.eye; game.tramRide = null; toast(t('tram.offAt', { stop: v.stop.name }), 'good'); bus.emit('tram:alighted', { stop: v.stop.name, from: R.from }); } } else toast(t('tram.waitStop'), 'info'); }
       return true; }
     // besturen

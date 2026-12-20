@@ -1,0 +1,15 @@
+model {"cars":["m7ctrl","m7","m7","m7","m7a","hle18R"],"glb":5,"tris":[125432,26692,5768]}
+opname ext_front3q ok
+opname ext_side ok
+opname ext_raam_bovendek ok
+opname cabine ok
+binnen {"ci":1,"decks":[0.78,2.63,1.56],"seats":88,"type":"m7","x0":-12.7,"x1":12.7}
+opname benedendek ok
+trap naar bovendek {"r":[false,true,true,true,false,false],"y":2.63,"deck":1,"t":56.3}
+opname bovendek ok
+opname bovendek_raam ok
+opname tussenverdieping ok
+opname portaal ok
+renderer "webgpu"
+fouten []
+ALLES GESLAAGD

@@ -1,4 +1,76 @@
-# Bekende beperkingen – RAILWORLD EUROPE 9.6.2 (oudere secties onderaan)
+# Bekende beperkingen – RAILWORLD EUROPE 9.7 (in ontwikkeling; oudere secties onderaan)
+
+## 9.7 THE LIVING RAILWAY REVOLUTION (branch `living-railway-97`, in ontwikkeling)
+
+**Status:** P0, P1, P2 en P3 zijn gebouwd voor zover hieronder beschreven; wat ontbreekt staat per fase vermeld.
+
+**P1 – wat ontbreekt of gedeeltelijk is**
+- **Treinmodellen 7.0:** er zijn géén nieuwe of herbouwde modellen (M6, AM08 Desiro, AM96, AM80, HLE 18, HLE 21 …).
+  Alleen de M7 kreeg doorkijk en alle GLB-treinen vervuiling. Een geloofwaardig nieuw model vraagt referentiemateriaal
+  en modelleerwerk dat in deze fase niet is gedaan.
+- **Stations 5.0:** de 13 gevraagde referentiestations bestonden al als eigen reconstructie (6.0–9.0); ze zijn in 9.7
+  niet opnieuw gemodelleerd. Nieuw zijn alleen sectorborden en uitgangsbewegwijzering op alle perrons. De sectorindeling
+  volgt de perronlengte, niet de echte sectoren van het station (die staan niet in OSM). Geen maatvaste reconstructies.
+- **Landschap 5.0:** akkers wel; hagen, houtwallen, bermvegetatie en dieren in de wei niet.
+- **Waterranden:** minder trapjes (afgeschuinde hoeken, vervormde landgebruiklookup), maar de randen volgen nog het
+  terreinraster; **gedeeltelijk**.
+- **Wolkenschaduwen** vallen op terrein, wegen, daken en muren, niet op bomen en treinen. In WebGPU benaderd via de
+  kleur (geen aparte lichtterm).
+- **Dienstregeling per dagtype** is een **gesimuleerd patroon** (later beginnen, halve frequentie, minder goederen),
+  geen echte weekend-/feestdagdienstregeling. GTFS-ritten (echte gegevens) zijn ongewijzigd voor alle dagtypes.
+  Er is geen feestdagkalender; de speler kiest het dagtype. Niets hiervan is gelabeld als realtime.
+- **Ingekorte rit** is een gesimuleerde storing; de RailPhone toont de wijziging via de bestaande borden, niet via
+  een eigen melding.
+- **Ruimteakoestiek** is een synthetisch model (geen gemeten impulsresponsen). Er zijn geen nieuwe opnames toegevoegd;
+  de bestaande 10 opnames (vrije licentie) blijven, alle andere klanken zijn synthetisch en zo gelabeld.
+- **Weer 5.0:** buien, mistbanken en bladfilm zijn gesimuleerde patronen langs de route, geen radar- of meetgegevens.
+  IJzel/rijp en windvlagen bestonden al (9.0). Wheaterflow is **niet** gekoppeld: er is geen API-documentatie.
+- **Doorkijk M7** werkt alleen voor de eigen trein binnen ongeveer 40 m, nadat het interieur gebouwd is; andere treinen
+  en treinen op afstand tonen donkere ramen.
+- **Sneeuw- en regenlucht:** het bewolkte hemelmodel is gekalibreerd op het oog en op pixelwaarden in SwiftShader, niet op
+  gemeten luminantie.
+- Er zijn geen fps-claims: alle beeldtests draaien in Chromium met SwiftShader (software), mobiel = emulatie.
+
+**Living Passengers 7.0**
+- Reizigers lopen in de wagen niet zichtbaar door het gangpad: ze wisselen van pose (zitten → staan bij de deur).
+- Rolstoel, fiets en kinderwagen bestaan in het register (bagagesoort) maar hebben geen eigen 3D-model.
+- Niet elke zitplaats is gemodelleerd; reizigers op niet-gemodelleerde plaatsen tellen mee in register, massa en comfort,
+  maar zijn niet zichtbaar. Zichtbaar staande reizigers: max. 40 per wagen.
+- De vraag per station is een model (stationscategorie, spits/dal/nacht), **geen gemeten reizigersaantallen**.
+- Bij een versnelde tijd (> 4×) stappen zichtbare perronreizigers niet altijd zelf in vóór vertrek; ze worden dan
+  bij vertrek abstract ingestapt (zelfde identiteit, geen verlies).
+- Overstappers kiezen de eerste trein die hun bestemming bedient; geen reisplanner met overstaptijden per perron.
+
+**Koplampen**
+- Het bundelprofiel is één textuur per lichtstand, berekend voor een vlakke grond en de lamphoogte van de trein;
+  bij sterke helling of in een bocht wijkt de lichtverdeling af.
+- In regen en mist is het nieuwe profiel niet apart vergeleken; WebGPU-vergelijking volgt in de regressierun.
+
+**Mail 2.0**
+- Er is geen echte SMTP-server ingesteld of getest; de gegevens moeten via het Control Center/omgevingsvariabelen
+  door de eigenaar worden ingevuld. Alle tests gebruiken het testtransport.
+
+
+### 9.7 P2
+- Loopbaan: werkgevers zijn fictieve spelwerkgevers; een dienst wordt als volle 8 u betaald, los van de gespeelde tijd.
+- Maatschappij: spelmodel met spelgeld, geen marktdata; geen weergave van eigen treinen/depots in de 3D-wereld. Geen echt geld, geen gokmechanismen, geen microtransacties.
+- Leven: kledingkleur alleen op de eenvoudige avatar.
+- Tram/metro: lijnen, haltes en kleuren uit OpenStreetMap; frequenties benaderd (geen GTFS van De Lijn/MIVB/TEC). Geen bussen. Geen ondergrondse metrostations. Geen 3D-bestemmingstekst of omroep in de tram.
+- Studio: geen route-, station-, wissel- of treinsamenstellingseditor. Km-posities in de editor zijn langs de waypoints berekend en kunnen enkele tientallen meters afwijken van de 3D-route.
+- Wheaterflow- en OVFlow-apps ontbreken (geen API-documentatie).
+
+### 9.7 P3
+- Multiplayer-alpha: alleen lokaal/sandbox getest. Op de server voorbereid maar standaard uit (`docs/MULTIPLAYER-97.md`). Geen accountkoppeling (toegang via sessiecode), geen capaciteitsclaim. Elke client simuleert het
+  AI-verkeer zelf (zelfde seed); alleen de rijwegen van een menselijke treindienstleider worden gerepliceerd, de automatische
+  treindienstleiding kan per client afwijken. Geen matchmaking, vrienden of spraak; geen gedeelde stadswereld.
+- Multiplayer is alleen getest met lokale browsers in emulatie (SwiftShader), niet over een echt netwerk of op echte hardware.
+- Op een niet-actief (achtergrond)tabblad vertraagt de browser timers; opnieuw verbinden gebeurt dan zodra het tabblad
+  weer actief is.
+- Winkel: PDF is een bestelbevestiging, geen factuur; geen btw-berekening. Echte verkoop blijft uit tot de eigenaar de
+  licenties en administratieve vereisten heeft beoordeeld.
+- Control Center: bandbreedte = netwerktellers van de API-container; containerstatus alleen via de hostscripts.
+- Wheaterflow/OVFlow: wacht op de officiële API-documentatie (niets verzonnen).
+- Geen native macOS-build.
 
 ## 9.6.2 THE DETAILS UPDATE: wat (nog) niet of slechts gedeeltelijk werkt
 

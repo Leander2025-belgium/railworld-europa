@@ -1,4 +1,122 @@
-# Testoverzicht – RAILWORLD EUROPE 9.6.2 (oudere secties onderaan)
+# Testoverzicht – RAILWORLD EUROPE 9.7 (in ontwikkeling; oudere secties onderaan)
+
+## 9.7 – regressie op de mergecommit (2026-12-20, SwiftShader)
+
+Volledige herhaling op de mergecommit van `living-railway-97` in `main` (boom identiek aan de branch; de definitieve merge verschilt alleen in documentatie).
+
+| Onderdeel | Resultaat |
+|---|---|
+| `npm test` | **517/517** geslaagd |
+| `platform-server` (PostgreSQL 16) | **52/52** geslaagd |
+| `multiplayer-server` | **9/9** geslaagd (nieuw: `X-Real-IP` alleen achter de proxy) |
+| `e2e-cc97` | geslaagd |
+| `shunt92` | geslaagd, 0 JS-fouten (de 404 op `transit/brugge.json` uit P2 is opgelost) |
+| `journey93`, `tram93`, `tram97`, `p2ui97`, `living97`, `career97`, `studio97`, `pzb961`, `hud961`, `doors962`, `xo92`, `tunnel81`, `m7` (WebGL2 en WebGPU), `texleak`, `field_nacht`, mobiel (emulatie, geen echte hardware) | geslaagd (deels in de eerste mergerun, met dezelfde code) |
+| `mp97` | **4/4 geslaagd** na een testcorrectie. Eerder faalde de stap "herverbinden" in een deel van de runs (2/3, 2/4, 3/4, 1/2). Diagnose: de wachtstap controleerde `state === 'online'` al vóór het `close`-event van de gesloten verbinding afging, dus de test las de status te vroeg (na 0,4–1,3 s i.p.v. na het herverbinden); 3 s later was de client telkens weer `online`. De test wacht nu eerst op `close` en eist daarna `online` én een `resumed`-event (strenger dan voorheen). Herverbonden na 1,6–2,5 s. Daarnaast is een echte clientfout (geen time-out op de handshake) gevonden en hersteld, met een unittest |
+| Sandbox-update en multiplayerbeheer | geslaagd; zie `docs/UPDATE-97.md` en `docs/MULTIPLAYER-97.md` |
+
+## 9.7 P3 – multiplayer-alpha, Control Center 4.0, Store 4.0, website 4.0 (2026-12-20, SwiftShader)
+
+| Onderdeel | Test | Resultaat |
+|---|---|---|
+| Unit tests | `npm test` | **514/514** geslaagd (na de laatste aanpassingen aan `mpClient`/`mpui`) |
+| Multiplayerserver | `multiplayer-server`: `npm test` | 8/8 geslaagd (o.a. rollen, snelheidslimieten, hervatten, `/health` zonder codes of namen) |
+| Multiplayer end-to-end | `e2e/mp97` (2 browsers, lokale server) | geslaagd in run 5 en 6; latere herhalingen faalden soms op het herverbinden door een timingfout in de test zelf (opgelost; zie de mergesectie hierboven). Eerdere runs faalden op de lobbychat en het herverbinden; die fouten zijn opgelost (zie hieronder). Gecontroleerd: lobby + chat, machinist en reiziger in dezelfde trein, treinsynchronisatie tijdens het rijden (s 2000 ↔ 1998), herverbinden na ~3,6 s, totalen in `/health`, 0 JS-fouten |
+| Belasting multiplayer | `multiplayer-server/tools/loadtest.mjs`, lokaal | tot 25 × 8 bots zonder fouten; zie `PERFORMANCE.md`. **Geen capaciteitsclaim** (één proces, geen netwerk) |
+| Platformserver | `platform-server`: `npm test` (PostgreSQL 16) | **52/52** geslaagd (volledige herhaling). Eerst faalde 1 test: de migratietest verwachtte alleen 006. Die verwachting is aangepast voor de nieuwe migratie 007; de test weigert nu ook een ongeldig meldingsniveau |
+| Control Center 4.0 | `cc97.test` (3), `e2e-cc97` (Playwright) | geslaagd. Meldingencontrole opende 3 echte meldingen in de container (o.a. schijf 93 % vol), 1 mail via het testtransport, bevestigen werkt; multiplayer- en softwareversiekaarten |
+| Store 4.0 | `store97.test` (3) | geslaagd: PDF alleen voor eigen bestellingen, beheer-PDF, boekhoudexport (betalingen +, terugbetalingen −) met auditlog; PDF visueel gecontroleerd |
+| Website 4.0 | `e2e-cc97` (zelfde run) | geslaagd: routes (175 rijen), treinen (196), handleiding met toetsenoverzicht; mobiel geen horizontale scroll |
+| Regressie spel | `journey93`, `pzb961`, `doors962`, `shunt92`, `xo92`, `career97`, `tram93`, `p2ui97` | alle geslaagd; pzb961 (Berlijn–Hannover ICE 3): 0 PZB-ingrepen, 0 keer HUD boven PZB, gelijk aan P0 |
+| Serverupdate en rollback | sandbox 9.6.2 → 9.7 → rollback → 9.7 (migratie 007) | geslaagd, gegevens identiek; **gevonden en hersteld:** `update.sh` gaf rc=1 na een geslaagde update. Zie `docs/UPDATE-97.md` |
+
+**Opgeloste fouten uit deze runs:**
+- herverbinden bleef hangen op tabbladen op de achtergrond (timers vertraagd) → de client probeert opnieuw bij versturen, `online` en `visibilitychange`;
+- dubbele herverbindingspoging na een mislukte poging → `onclose` herverbindt alleen vanuit `online`;
+- een belofte bleef hangen als de verbinding sloot vóór de welkomstboodschap → wordt nu afgewezen;
+- de lobbychat wiste getypte tekst bij elke nieuwe weergave → concept en focus blijven behouden;
+- de multiplayer-HUD overlapte het snelheidspaneel → verplaatst naar rechtsonder.
+
+Beelden, JSON en logboek: `docs/tests-9.7/p3/`.
+
+## 9.7 P2 – loopbaan, maatschappij, leven, openbaar vervoer, Studio (2026-12-20, SwiftShader)
+
+| Onderdeel | Test | Resultaat |
+|---|---|---|
+| Unit tests | `npm test` | **514/514** geslaagd (+11 `p2_97`, +5 `studio97`) |
+| Loopbaan 4.0 | `e2e/career97` | geslaagd: theorie via UI, dienst treindienstleider 11 speelmin, score 65, loon € 129,60, 0 JS-fouten |
+| Maatschappij + RailPhone-apps | `e2e/p2ui97` | geslaagd: 7 dagen, 84 ritten, 30 576 reizigers; Ik/Agenda/Historiek/Statistieken; 0 JS-fouten |
+| Tram Gent (OSM) | `e2e/tram97` | geslaagd: T4 in- en uitstappen aan echte haltes, € 2,50, lijnkleur in beeld, planner T4 + T2, 0 JS-fouten |
+| Kusttram (regressie) | `e2e/tram93` | geslaagd (instappen, meerijden, besturen, afstappen) |
+| Studio | `e2e/studio97` | geslaagd: validatie blokkeert, undo/redo, in het spel sneeuw + snelheidsbeperking km 12 + eigen diensten + eigen haltes 90 s |
+
+Beelden en JSON: `docs/tests-9.7/p2/`.
+
+## 9.7 P1 – regressierun na P1 (2026-12-19/20, zelfde omgeving: SwiftShader, mobiel = emulatie)
+
+| Onderdeel | Test | Resultaat |
+|---|---|---|
+| Unit tests | `npm test` | **498/498** geslaagd (P0: 483; +15 in `tests/p1_97.test.mjs`) |
+| Platformtests | `platform-server`: `npm test` (PostgreSQL 16) | 46/46 geslaagd |
+| 175 routes, werkdag, 1 u AI-verkeer om 8u | Node-simulatie | 0 SPAD's, 10 318 aankomsten (identiek aan P0), 0 fouten |
+| 175 routes, zondag, 1 u, met geforceerde ingekorte rit na 10 min | Node-simulatie | 0 SPAD's, 8 898 aankomsten (minder ritten: 17 844 i.p.v. 21 248 over de hele dag), ingekorte rit gestart op 157 routes, 0 fouten |
+| Ingekorte rit | unit `p1_97` (Hamburg–Hannover) | trein eindigt in Celle i.p.v. Hannover (−191 m vanaf het stationsmidden, binnen het perron), 0 SPAD's |
+| OSM-snelheidsprofielen | `validate-osm` | 26/26 ok, overal 0 SPAD's |
+| PZB | `e2e/pzb961` (Berlin–Hannover, 20 min) | 257,3 km, 0 dwangremmingen, 0 HUD > PZB, 0 JS-fouten |
+| HUD | `e2e/hud961` | geslaagd, 0 fouten |
+| M7 WebGL2 / WebGPU | `e2e/m7_96` | beide ALLES GESLAAGD, 0 fouten |
+| Textuurlek | `e2e/texleak95` (8 min, 15,7 km) | geen lek: 172 → 188 → 185 renderer-texturen |
+| Mobiel (emulatie) | `e2e/mobile95` WebGL2 / WebGPU | 30/30 en 30/30 |
+| Veldtest M7 Oostende → Brugge | `e2e/field962` 22u lichte regen / 13u zware regen | beide geslaagd, 0 JS-fouten |
+| Living Passengers | `e2e/living97` | geslaagd: 544 reizigers, 0 fout in wagen/zitplaats, 103 uitstappers Brugge = register |
+| Tunnel | `e2e/tunnel81` | geslaagd: geen wit/zwart scherm, koplamp aan in de tunnel |
+| Lucht bij sneeuw/regen (na fix `829d083`) | pixelmeting chase-beeld | lucht neutraal grijs ≈ (102,103,103), sneeuwvlak ≈ 160; heldere lucht ongewijzigd; `npm test` en `m7_96` (WebGPU, fysieke lucht) opnieuw geslaagd |
+| Vergelijkingsbeelden | `e2e/compare_versions` 9.6.2 ↔ 9.7 | 39 paren in `docs/tests-9.7/p1/vergelijking/` met beschrijving per beeld (ook waar geen verschil is) |
+| Doorkijk M7 | probe (WebGL2, WebGPU bij regen) | zetels, reizigers en trappen zichtbaar door de ramen, 0 fouten |
+
+Ruwe uitvoer is niet in de repo gezet (grote JSON-logs); de beelden staan in `docs/tests-9.7/p1/`.
+
+## 9.7 The Living Railway Revolution (branch `living-railway-97`, 2026-12-19)
+Alles is werkelijk uitgevoerd in de ontwikkelomgeving: Linux-container, Node 22, Chromium met **SwiftShader (software-rendering)**.
+Mobiele tests zijn **emulatie** (Playwright-toestelprofielen), geen echte hardware. Er is geen echte GPU getest.
+Ruwe resultaten en beelden: `docs/tests-9.7/`.
+
+**Regressielijst §36**
+
+| Onderdeel | Test | Resultaat |
+|---|---|---|
+| Unit tests | `npm test` | 483/483 geslaagd (was 475 in 9.6.2; +8 voor 9.7) |
+| Platformtests | `platform-server`: `npm test` (PostgreSQL 16) | 46/46 geslaagd; nieuw: `mail97` (4), migratie 9.6.2→9.7 |
+| 175 routes, 1 u AI-verkeer om 8u | Node-simulatie | SPAD's 0 → 0, aankomsten 10 341 → 10 318 (−0,2 %), geen fouten |
+| OSM-snelheidsprofielen | `tools/speed/validate-osm.mjs` | 26/26 routes ok, 0 SPAD's (incl. Brussel–Keulen, 21 aankomsten) |
+| PZB + HUD | `e2e/pzb961` (Berlin–Hannover, 20 min, 257 km), `e2e/hud961` | 0 PZB-noodremmingen, HUD nooit boven de PZB-bewaking; HUD-opnamen desktop/tablet/telefoon |
+| ETCS, warmStart, beveiliging per land | unit tests `signalling92`, `authority961` (incl. protFleet), `details962` | geslaagd (deel van `npm test`) |
+| Brussel–Keulen, internationale overgang BE→DE | `validate-osm` (route brussel-koeln) | 0 SPAD's |
+| Oostende–Brugge M7, in-/uitstappen, zitten, staan, overstap | `e2e/living97` | alle 6 stappen geslaagd, 0 JS-fouten (zie hieronder) |
+| Conducteur, deuren, uitstappen, dag/nacht/regen | `e2e/field962` (22u helder, 13u lichte regen) | beide geslaagd, 0 JS-fouten |
+| M7 exterieur/interieur, WebGL2 en WebGPU | `e2e/m7_96` | beide geslaagd, 0 fouten |
+| Lange rit, geheugen | `e2e/texleak95` (8 min, 18,7 km) | geen lek: 172 → 186 → 177 renderer-texturen |
+| Mobiel WebGL2 en WebGPU (emulatie: iPhone 13, Pixel 7, iPad Pro 11) | `e2e/mobile95` | 30/30 en 30/30 geslaagd |
+| Tunnel | `e2e/tunnel81` (Brussel–Antwerpen), 9.6.2 en 9.7 | beide geslaagd: geen wit of zwart scherm, koplamp aan; in de tunnel is het spoor gelijkmatiger verlicht (geen fel vlak meer) |
+| Cloud Save | unit `cloudsave94`, `living97` | geslaagd; recent/favorieten gesynchroniseerd, v1 blijft werken |
+| Account, licentie, winkel-testmodus, downloadcentrum, SMTP-testtransport | platformtests | geslaagd |
+| DB-back-up, serverupdate en rollback | sandbox 9.6.2 → 9.7 → 9.6.2 → 9.7 | geslaagd; dump vóór elke update; zie `docs/UPDATE-97.md` |
+| Multiplayer multi-client en reconnect | – | in P0 nog niet aanwezig; zie de P3-sectie bovenaan |
+
+**Living Passengers 7.0 in de echte game** (`tests/e2e/living97.cjs`, M7 Oostende → Gent-Sint-Pieters, 8u):
+- 544 reizigers in het register; 339–347 NPC's in de wagens, 0 in de verkeerde wagen of op de verkeerde zitplaats.
+- Brugge: 96–103 uitstappers (verschilt per run door de vraagvariatie), 0 aan een verkeerd station, 30 zichtbaar uitstappend
+  plus 4–7 zichtbare overstappers naar hun aansluiting.
+- Na Brugge: treinmassa = leeggewicht + reizigers (bv. 448,3 t gemeten = 448,3 t verwacht), 279–283 identiteiten behouden.
+- Zichtbare instappers: 1–2 van 4–6 stappen zelf in vóór vertrek; de rest wordt bij vertrek in het register ingestapt.
+
+**Vergelijking 9.6.2 ↔ 9.7** (§37, `tests/e2e/compare_versions.cjs` met `SET=v97`, identieke standpunten):
+27 beeldparen plus tunnel (2) en hoofdmenu/HUD/RailPhone/mobiele HUD (4) in `docs/tests-9.7/vergelijking/` (M7 cabine/achtervolg/drone/voor/zij, beide dekken, Oostende, Brugge,
+Antwerpen, Luik, Frankfurt, landschap, nacht, regen, sneeuw), plus de koplampvergelijking in `docs/tests-9.7/licht/`
+en hoofdmenu/RailPhone/mobiele HUD in `docs/tests-9.7/ui/`. Zichtbare verschillen:
+- in machinistmodus zitten er nu reizigers in de M7 (in 9.6.2 leeg);
+- 's nachts is het spoor vóór de trein niet meer wit overbelicht.
+De andere standpunten zijn vrijwel identiek; 9.7 wijzigt geen stations, landschappen of weer.
 
 Alle resultaten zijn echt uitgevoerd in de ontwikkelomgeving: Linux-container, Node 22, Chromium met **SwiftShader (software-rendering)**. Er is geen echte GPU, geen Safari, geen macOS/M4, geen Windows en geen smartphone gebruikt. FPS-waarden uit deze omgeving zeggen niets over echte hardware.
 

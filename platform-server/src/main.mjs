@@ -21,7 +21,7 @@ export async function startServer({ cfg = loadConfig(), log = console.log, liste
   const db = createDb(cfg);
   for (let i = 0; ; i++) { try { await db.ping(); break; } catch (e) { if (i >= 30) throw e; log(`[db] wacht op database… (${e.code || e.message})`); await new Promise(r => setTimeout(r, 2000)); } }
   await migrate(db, log);
-  const mailer = createMailer(cfg);
+  const mailer = createMailer(cfg, { db }); // 9.7 Mail 2.0: wachtrij met herpogingen
   const app = createApp({ cfg, db, mailer });
   app.licenses = createLicenseService(app);
   // live API hub (9.1–9.3) onder /api/v1 – een externe storing mag de game nooit blokkeren (cache + time-outs in de hub)
@@ -58,19 +58,21 @@ export async function startServer({ cfg = loadConfig(), log = console.log, liste
       await db.q(`DELETE FROM users WHERE status = 'deleted' AND deletion_requested_at < now() - ($1 || ' days')::interval`, [String(R.deletedAccountDays)]);
       await db.q(`DELETE FROM status_samples WHERE at < now() - interval '30 days'`);
       await db.q(`DELETE FROM webhook_events WHERE received_at < now() - interval '90 days'`);
+      await db.q(`DELETE FROM mail_outbox WHERE created_at < now() - interval '30 days' AND status <> 'retry'`);
     } catch (e) { app.metrics.error(e, 'housekeeping'); }
   };
   let last = { n: 0, err: 0 };
   const sample = async () => { const m = app.metrics; let dbMs = null; try { dbMs = await db.ping(); } catch { }
     const s = m.summary(); await db.q('INSERT INTO status_samples (api_ok, db_ms, p50_ms, p99_ms, errors, requests) VALUES ($1,$2,$3,$4,$5,$6) ON CONFLICT DO NOTHING', [dbMs != null, dbMs, s.latencyMs.p50, s.latencyMs.p99, m.err - last.err, m.n - last.n]).catch(() => { }); last = { n: m.n, err: m.err }; };
-  const timers = [setInterval(housekeeping, 3600e3), setInterval(sample, 300e3)]; timers.forEach(t => t.unref()); setTimeout(housekeeping, 5000).unref();
+  const mailQueue = async () => { try { await mailer.processQueue(); } catch (e) { app.metrics.error(e, 'mailqueue'); } };
+  const timers = [setInterval(housekeeping, 3600e3), setInterval(sample, 300e3), setInterval(mailQueue, 60e3)]; timers.forEach(t => t.unref()); setTimeout(housekeeping, 5000).unref();
 
   const server = http.createServer({ requestTimeout: 120000, headersTimeout: 20000, keepAliveTimeout: 65000 }, (req, res) => app.handle(req, res).catch(e => { console.error(e); if (!res.headersSent) send(req, res, 500, { error: 'server_error' }); }));
   server.maxHeadersCount = 100;
   if (listen) await new Promise((ok, no) => { server.once('error', no); server.listen(cfg.port, cfg.host, ok); });
   if (listen) log(`[api] RailWorld platform ${cfg.version} luistert op ${cfg.host}:${server.address().port} (${cfg.production ? 'productie' : 'ontwikkeling'}${cfg.serveStatic ? ', serveert website+game' : ''})`);
   const close = async () => { timers.forEach(clearInterval); await new Promise(r => server.close(r)); server.closeAllConnections?.(); await db.end(); };
-  return { app, server, db, cfg, close, hub };
+  return { app, server, db, cfg, close, hub, mailer };
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

@@ -1,0 +1,132 @@
+{
+ "steps": [
+  [
+   "validatie: geldig scenario",
+   "✔ Scenario geldig",
+   true
+  ],
+  [
+   "fout getoond en opslaan geblokkeerd",
+   {
+    "v2": "⛔ Verstoring tsr op km 900 ligt buiten het traject (0,5–118.1 km).",
+    "saved0": 0
+   },
+   true
+  ],
+  [
+   "ongedaan maken / opnieuw",
+   {
+    "u": "12",
+    "r": "900",
+    "u2": "12"
+   },
+   true
+  ],
+  [
+   "opgeslagen als v2-scenario",
+   {
+    "w": [
+     {
+      "at": 0,
+      "type": "snow"
+     }
+    ],
+    "d": [
+     {
+      "at": 0,
+      "kind": "tsr",
+      "km": 12,
+      "len": 800,
+      "v": 40,
+      "dur": 20
+     }
+    ],
+    "s": [
+     {
+      "trainId": "nmbs_am08",
+      "dir": 1,
+      "stops": [
+       "oostende",
+       "brugge",
+       "gent-sint-pieters"
+      ],
+      "time": 33600,
+      "count": 2,
+      "every": 60
+     }
+    ],
+    "sp": {
+     "stops": [
+      "brugge"
+     ],
+     "dwell": 90
+    }
+   },
+   true
+  ],
+  [
+   "in het spel: sneeuw, snelheidsbeperking km 12, eigen dienst, eigen haltes (90 s)",
+   {
+    "wx": "snow",
+    "log": [
+     {
+      "t": 28800.033333333333,
+      "weather": "snow"
+     },
+     {
+      "t": 28800.033333333333,
+      "kind": "tsr",
+      "ok": true
+     }
+    ],
+    "tsr": [
+     {
+      "s0": 12000,
+      "v": 40
+     }
+    ],
+    "usr": [
+     {
+      "id": "D 9001",
+      "dep": 33600,
+      "stops": [
+       "oostende",
+       "brugge",
+       "gent-sint-pieters"
+      ]
+     },
+     {
+      "id": "D 9003",
+      "dep": 37200,
+      "stops": [
+       "oostende",
+       "brugge",
+       "gent-sint-pieters"
+      ]
+     }
+    ],
+    "stops": [
+     [
+      "oostende",
+      null
+     ],
+     [
+      "brugge",
+      90
+     ],
+     [
+      "gent-sint-pieters",
+      null
+     ]
+    ]
+   },
+   true
+  ],
+  [
+   "geen JS-fouten",
+   [],
+   true
+  ]
+ ],
+ "errors": []
+}
