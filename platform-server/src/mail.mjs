@@ -48,6 +48,13 @@ const T = {
     fr: ['Commande {orderNo} annulée', 'Bonjour {name},\n\nVotre commande {orderNo} ({product}, {amount}) a été annulée car nous n’avons pas reçu de paiement dans le délai prévu.\nVous avez quand même payé ? Répondez à cet e-mail ou contactez le support ; nous vérifierons et activerons votre licence ou vous rembourserons.\n\nVos commandes : {link}{test}\n\nRailWorld Europe'],
     de: ['Bestellung {orderNo} storniert', 'Hallo {name},\n\ndeine Bestellung {orderNo} ({product}, {amount}) wurde storniert, weil innerhalb der Zahlungsfrist keine Zahlung eingegangen ist.\nDu hast doch bezahlt? Antworte auf diese E-Mail oder kontaktiere den Support; wir prüfen das und aktivieren deine Lizenz oder erstatten den Betrag.\n\nDeine Bestellungen: {link}{test}\n\nRailWorld Europe'],
   },
+  // 9.7 Control Center 4.0: storingsmelding aan beheerders (geen geheimen of gebruikersgegevens in de tekst)
+  admin_alert: {
+    nl: ['RailWorld-storing: {count} nieuwe melding(en)', 'Hallo {name},\n\nHet Control Center meldt:\n\n{list}\n\nBekijk de details in het Control Center (Server → Meldingen).\n\nRailWorld Europe'],
+    en: ['RailWorld alert: {count} new notification(s)', 'Hello {name},\n\nThe Control Center reports:\n\n{list}\n\nSee the details in the Control Center (Server → Alerts).\n\nRailWorld Europe'],
+    fr: ['Alerte RailWorld : {count} nouvelle(s) notification(s)', 'Bonjour {name},\n\nLe Control Center signale :\n\n{list}\n\nVoir les détails dans le Control Center (Serveur → Alertes).\n\nRailWorld Europe'],
+    de: ['RailWorld-Störung: {count} neue Meldung(en)', 'Hallo {name},\n\ndas Control Center meldet:\n\n{list}\n\nDetails im Control Center (Server → Meldungen).\n\nRailWorld Europe'],
+  },
   // 9.7: testbericht vanuit het adminpaneel (alleen naar het eigen adres van de beheerder)
   test: {
     nl: ['Testbericht – RailWorld Europe', 'Hallo {name},\n\nDit is een testbericht vanuit het adminpaneel ({at}).\nOntvang je dit, dan werkt de e-mailverzending.\n\nRailWorld Europe'],
@@ -80,7 +87,7 @@ export function toHtml(subject, text, locale = 'nl') {
 
 // 9.7 Mail 2.0 ------------------------------------------------------------------------------------------------
 // Geldigheid per soort (een herstellink van 1 uur heeft na 1 uur geen zin meer), herpogingsschema en diagnose van SMTP-fouten.
-export const MAIL_TTL_MIN = { verify: 24 * 60, reset: 60, security: 3 * 24 * 60, order_placed: 7 * 24 * 60, order_paid: 7 * 24 * 60, order_reminder: 3 * 24 * 60, order_cancelled: 7 * 24 * 60, test: 60 };
+export const MAIL_TTL_MIN = { verify: 24 * 60, reset: 60, security: 3 * 24 * 60, order_placed: 7 * 24 * 60, order_paid: 7 * 24 * 60, order_reminder: 3 * 24 * 60, order_cancelled: 7 * 24 * 60, test: 60, admin_alert: 24 * 60 };
 export const BACKOFF_S = [60, 300, 1800, 7200, 21600]; // daarna: definitief mislukt (6 pogingen)
 export const MAX_ATTEMPTS = BACKOFF_S.length + 1;
 export function maskAddr(a) { const s = String(a || ''); const i = s.indexOf('@'); if (i < 1) return '***'; return s[0] + '***' + s.slice(i); }
