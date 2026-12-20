@@ -175,3 +175,19 @@ test('9.7.1 tunnels: nooduitgangen om de 500 m en vluchtwegborden wijzen naar de
   // nergens meer dan 250 m tot een uitgang
   for (let s = t.s0; s <= t.s1; s += 5) assert.ok(escapeTo(t, s).dist <= 250);
 });
+test('9.7.1 samengestelde dienstregeling: haltes in rijrichting, segmentlijnen eindigen aan een binnengrens, GTFS-tijden mee gefilterd', async () => {
+  const { composeJourney, composeTimetable } = await import('../src/world/continental.js');
+  const spec = [['rotterdam-amsterdam', 'amsterdam-centraal', 'rotterdam-centraal'], ['antwerpen-rotterdam', 'rotterdam-centraal', 'antwerpen-centraal'], ['brussel-antwerpen', 'antwerpen-centraal', 'brussel-zuid']];
+  const J = composeJourney(spec.map(([r, from, to]) => ({ data: rd('routes/' + r + '.json'), from, to })), { id: 'reis:test', name: 't' });
+  const R = new Route(J), sOf = new Map(R.stations.map(s => [s.id, s.s]));
+  const T = composeTimetable(J, spec.map(([r]) => rd('timetables/' + r + '.json')), { trains: ['ns_icng'] });
+  let n = 0, gtfs = 0;
+  for (const L of T.lines) for (const d of L.dirs) { n++;
+    const ss = d.stops.map(id => sOf.get(id)); assert.ok(ss.every(Number.isFinite), L.id);
+    for (let i = 1; i < ss.length; i++) assert.ok(d.dir * (ss[i] - ss[i - 1]) > 0, `${L.id} dir ${d.dir}: haltes niet in rijrichting`);
+    const k = spec.findIndex(([r]) => L.id.startsWith(r + ':')); if (k < 0) continue; // doorgaande EC
+    const startsInside = d.dir > 0 ? k > 0 : k < spec.length - 1, endsInside = d.dir > 0 ? k < spec.length - 1 : k > 0;
+    if (startsInside) assert.notEqual(d.start, 'edge', L.id); if (endsInside) assert.ok(d.end !== 'edge' && d.noCont, L.id);
+    for (const tr of d.trips || []) { gtfs++; assert.equal(tr.t.length, d.stops.length, L.id + ' GTFS-tijden'); } }
+  assert.ok(n > 20 && gtfs > 0, `${n} lijnrichtingen, ${gtfs} GTFS-ritten`);
+});

@@ -68,7 +68,7 @@ export function generateTimetable(ctx, ttJson, catalog, opts = {}) {
       const startEdge = dl.start === 'edge' && !termAt(firstSt, true), endEdge = dl.end === 'edge' && !termAt(lastSt, false);
       const edgeStart = dir > 0 ? 300 : route.L - 300, edgeEnd = dir > 0 ? route.L - 260 : 260;
       if (startEdge) sList = [edgeStart, ...sList];
-      const contEnd = endEdge || (!termAt(lastSt, false) && dl.dest && dl.dest !== lastSt.name);
+      const contEnd = !dl.noCont && (endEdge || (!termAt(lastSt, false) && dl.dest && dl.dest !== lastSt.name)); // noCont: eindigt aan een segmentgrens (samengestelde reis)
       const key = line.id + dir;
       if (!cache.has(key)) cache.set(key, simulateRun(ctx, slow, dir, sList, { dwell: line.dwell }));
       const prof = cache.get(key);

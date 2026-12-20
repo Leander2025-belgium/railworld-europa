@@ -85,6 +85,28 @@
 | Multiplayer | voorbereid, niet speelbaar | `net/protocol.js` |
 | WebGPU | ❌ | — |
 
+## Nieuw in 9.7.1 – Continuous Journey & Stability (branch `continuous-journey-971`)
+| Onderdeel | Status | Waar |
+|---|---|---|
+| Doorgaande dienst over echte overstapstations, kopstations splitsen in delen, onbereikbaar eerlijk gemeld | ✅ unit `cj971` + e2e `cj971` | `src/gameplay/through.js` |
+| Overgang met dezelfde trein (fysica, energie, km, rapport, reizigers, vertraging), save/load midden in de rit | ✅ unit + e2e `cj971` | `App.handover()`, `through.js` |
+| Destination Intelligence: één bron voor eindbestemming/speelbaar deel/overgang | ✅ unit | `src/gameplay/serviceInfo.js` |
+| Dynamische ETA vanaf de huidige plek (beperkingen, tractie, helling, halteertijd) | ✅ unit (≥ 75 % binnen 20 % van AI) | `src/gameplay/eta.js` |
+| PZB-uitleg met live waarden (1000/500 Hz, Zugart, toegestane snelheid, afstand) | ✅ unit + schermbeelden (`971_pzb_*.png`) | `restrInfo` |
+| Geometry 4.0-detector + kwaliteitsscore per route in het lokale Control Center | ✅ 175 routes | `src/world/geometry.js`, `tools/geometry971.mjs` |
+| Speed 6.1: OSM-maxspeed op 6 corridors, audit zonder automatische wijzigingen | ✅ `validate-osm` 32/32, 0 SPAD | `tools/speed/` |
+| Bovenleiding 4.0: rechte rijdraad tussen steunpunten, zigzag, draagkabel met hangers | ✅ unit | `src/railway/ocs.js` |
+| Geen stationsgebouw aan een tunnelmond | ✅ unit | `portalFreeX` in `stations.js` |
+| Tunnels: nooduitgangen (500 m), vluchtwegborden (50 m), kabelgoten, oriëntatieverlichting; bruggen: randbalk/borstwering, kabelgoot | ✅ unit + beelden | `src/world/structures.js` |
+| HUD 7.1: vier niveaus, verplaatsbare panelen, indeling per apparaattype, geen afgeknipt paneel | ✅ unit + e2e `hud971` | `src/ui/hudLayout.js` |
+| Pauzemenu: snelle opslag met controle na teruglezen, lokale en cloudstatus | ✅ e2e `hud971` | `src/ui/ui.js` |
+| Versie 9.7.1 uit één bron, SHA-controle in de service worker | ✅ unit | `tools/version-sync.mjs` |
+| Zittende reizigers altijd op een gemodelleerde stoel (M7 beide dekken) | ✅ unit | `src/passengers/trainPax.js` |
+| Multiplayer: waakhond voor stille verbindingen, hervatten met dezelfde speler | ✅ server-tests (lokaal) | `src/net/mpClient.js` |
+| WebGPU-geheugenlek bij verwijderde chunks gedicht | ✅ e2e `mem971` | `src/rendering/release.js` |
+| Contactschaduw onder rijtuigen | ✅ beelden | `src/trains/view.js` |
+| Nieuwe cabines (ICE 3neo/ICE 3/M7/AM08/HLE 18), nieuwe geluidsopnames | ❌ niet gedaan | — |
+
 ## Nieuw in 9.7 – The Living Railway Revolution (branch `living-railway-97`, P0, P1 en P2)
 | Onderdeel | Status | Waar |
 |---|---|---|

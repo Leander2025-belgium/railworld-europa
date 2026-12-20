@@ -1,16 +1,31 @@
 {
  "renderer": "webgpu",
  "minutes": 12,
- "km2": 216.8,
+ "km2": 205.4,
  "before": {
   "route": "koeln-frankfurt",
   "leg": 0,
-  "geo": 816,
-  "tex": 138,
-  "objs": 2076,
-  "heapMB": 693.8,
-  "s": 48594,
-  "t": 124,
+  "geo": 614,
+  "tex": 127,
+  "objs": 2166,
+  "conv": {
+   "pairs": 58,
+   "made": 134
+  },
+  "maps": {
+   "_attributes._tracked": 3077,
+   "_objects._renderObjects": 920,
+   "_geometries._tracked": 614,
+   "_bindings.textures._tracked": 132,
+   "_nodes.nodeBuilderCache": 95,
+   "_animation._context.__game.runs": 82,
+   "_bindings.pipelines.caches": 56,
+   "_bindings.pipelines.programs.fragment": 52,
+   "_bindings.pipelines.programs.vertex": 38
+  },
+  "heapMB": 193.8,
+  "s": 39702,
+  "t": 125,
   "tag": "beforeHandover"
  },
  "after": {
@@ -19,46 +34,61 @@
   "geo": 435,
   "tex": 87,
   "objs": 3724,
-  "heapMB": 395,
+  "conv": {
+   "pairs": 53,
+   "made": 53
+  },
+  "maps": {
+   "_attributes._tracked": 1572,
+   "_objects._renderObjects": 628,
+   "_geometries._tracked": 435,
+   "_animation._context.__game.runs": 193,
+   "_bindings.textures._tracked": 90,
+   "_nodes.nodeBuilderCache": 70,
+   "_bindings.pipelines.caches": 38,
+   "_bindings.pipelines.programs.fragment": 36,
+   "_bindings.pipelines.programs.vertex": 27
+  },
+  "heapMB": 392.8,
   "s": 407,
-  "t": 135,
+  "t": 137,
   "tag": "afterHandover"
  },
  "secondHalf": {
   "geo": [
-   930,
-   1807
+   999,
+   1815
   ],
   "tex": [
-   248,
-   367
+   243,
+   360
   ],
   "heapMB": [
-   1632.9,
-   2586.1
+   399.3,
+   442.7
   ],
   "objs": [
-   2394,
-   4172
+   2218,
+   3704
   ]
  },
  "errors": [],
  "quarters": {
   "geo": [
-   1291.6,
-   1397.7
+   1378,
+   1366.5
   ],
   "tex": [
-   282.5,
-   293.2
+   286.9,
+   279.1
   ],
   "heapMB": [
-   1807.3,
-   2320.9
+   429.2,
+   418.8
   ],
   "objs": [
-   2791.9,
-   3308.1
+   2905.9,
+   3041.6
   ]
  },
  "checks": {
@@ -66,11 +96,11 @@
   "legChanged": true,
   "geoStable": true,
   "texStable": true,
-  "heapStable": false,
+  "heapStable": true,
   "noErrors": true,
   "moved": true
  },
- "pass": false,
+ "pass": true,
  "rows": [
   {
    "route": "koeln-frankfurt",
@@ -78,7 +108,22 @@
    "geo": 418,
    "tex": 92,
    "objs": 3292,
-   "heapMB": 204.1,
+   "conv": {
+    "pairs": 56,
+    "made": 56
+   },
+   "maps": {
+    "_attributes._tracked": 1650,
+    "_objects._renderObjects": 648,
+    "_geometries._tracked": 418,
+    "_bindings.textures._tracked": 95,
+    "_animation._context.__game.runs": 82,
+    "_nodes.nodeBuilderCache": 70,
+    "_bindings.pipelines.caches": 42,
+    "_bindings.pipelines.programs.fragment": 39,
+    "_bindings.pipelines.programs.vertex": 28
+   },
+   "heapMB": 204.3,
    "s": 1830,
    "t": 0,
    "tag": "leg1"
@@ -86,67 +131,157 @@
   {
    "route": "koeln-frankfurt",
    "leg": 0,
-   "geo": 785,
+   "geo": 795,
    "tex": 117,
-   "objs": 4011,
-   "heapMB": 224.3,
-   "s": 2601,
-   "t": 21,
+   "objs": 3872,
+   "conv": {
+    "pairs": 56,
+    "made": 58
+   },
+   "maps": {
+    "_attributes._tracked": 3473,
+    "_objects._renderObjects": 1753,
+    "_geometries._tracked": 795,
+    "_nodes.nodeBuilderCache": 150,
+    "_bindings.textures._tracked": 122,
+    "_animation._context.__game.runs": 82,
+    "_bindings.pipelines.caches": 60,
+    "_bindings.pipelines.programs.fragment": 55,
+    "_bindings.pipelines.programs.vertex": 37
+   },
+   "heapMB": 224.6,
+   "s": 2797,
+   "t": 22,
    "tag": "leg1"
   },
   {
    "route": "koeln-frankfurt",
    "leg": 0,
-   "geo": 967,
+   "geo": 942,
    "tex": 150,
-   "objs": 2561,
-   "heapMB": 283.4,
-   "s": 8165,
-   "t": 41,
+   "objs": 2536,
+   "conv": {
+    "pairs": 59,
+    "made": 71
+   },
+   "maps": {
+    "_attributes._tracked": 4572,
+    "_objects._renderObjects": 1849,
+    "_geometries._tracked": 942,
+    "_bindings.textures._tracked": 155,
+    "_nodes.nodeBuilderCache": 147,
+    "_animation._context.__game.runs": 82,
+    "_bindings.pipelines.caches": 50,
+    "_bindings.pipelines.programs.fragment": 47,
+    "_bindings.pipelines.programs.vertex": 29
+   },
+   "heapMB": 205.8,
+   "s": 8190,
+   "t": 43,
    "tag": "leg1"
   },
   {
    "route": "koeln-frankfurt",
    "leg": 0,
-   "geo": 914,
-   "tex": 148,
-   "objs": 2411,
-   "heapMB": 396.3,
-   "s": 18009,
-   "t": 62,
+   "geo": 604,
+   "tex": 117,
+   "objs": 2280,
+   "conv": {
+    "pairs": 58,
+    "made": 88
+   },
+   "maps": {
+    "_attributes._tracked": 3686,
+    "_objects._renderObjects": 1388,
+    "_geometries._tracked": 604,
+    "_nodes.nodeBuilderCache": 130,
+    "_bindings.textures._tracked": 122,
+    "_animation._context.__game.runs": 82,
+    "_bindings.pipelines.caches": 55,
+    "_bindings.pipelines.programs.fragment": 50,
+    "_bindings.pipelines.programs.vertex": 34
+   },
+   "heapMB": 208.2,
+   "s": 16844,
+   "t": 63,
    "tag": "leg1"
   },
   {
    "route": "koeln-frankfurt",
    "leg": 0,
-   "geo": 1501,
+   "geo": 1390,
+   "tex": 234,
+   "objs": 3348,
+   "conv": {
+    "pairs": 58,
+    "made": 104
+   },
+   "maps": {
+    "_attributes._tracked": 6061,
+    "_objects._renderObjects": 2495,
+    "_geometries._tracked": 1390,
+    "_bindings.textures._tracked": 239,
+    "_nodes.nodeBuilderCache": 142,
+    "_animation._context.__game.runs": 82,
+    "_bindings.pipelines.caches": 56,
+    "_bindings.pipelines.programs.fragment": 53,
+    "_bindings.pipelines.programs.vertex": 36
+   },
+   "heapMB": 264.1,
+   "s": 24799,
+   "t": 85,
+   "tag": "leg1"
+  },
+  {
+   "route": "koeln-frankfurt",
+   "leg": 0,
+   "geo": 1479,
    "tex": 245,
-   "objs": 3656,
-   "heapMB": 529,
-   "s": 26805,
-   "t": 83,
+   "objs": 3574,
+   "conv": {
+    "pairs": 59,
+    "made": 110
+   },
+   "maps": {
+    "_attributes._tracked": 6449,
+    "_objects._renderObjects": 2718,
+    "_geometries._tracked": 1479,
+    "_bindings.textures._tracked": 250,
+    "_nodes.nodeBuilderCache": 172,
+    "_animation._context.__game.runs": 82,
+    "_bindings.pipelines.caches": 57,
+    "_bindings.pipelines.programs.fragment": 54,
+    "_bindings.pipelines.programs.vertex": 35
+   },
+   "heapMB": 235.1,
+   "s": 27569,
+   "t": 105,
    "tag": "leg1"
   },
   {
    "route": "koeln-frankfurt",
    "leg": 0,
-   "geo": 620,
-   "tex": 126,
-   "objs": 2631,
-   "heapMB": 567.8,
-   "s": 32129,
-   "t": 103,
-   "tag": "leg1"
-  },
-  {
-   "route": "koeln-frankfurt",
-   "leg": 0,
-   "geo": 816,
-   "tex": 138,
-   "objs": 2076,
-   "heapMB": 693.8,
-   "s": 48594,
-   "t": 124,
+   "geo": 614,
+   "tex": 127,
+   "objs": 2166,
+   "conv": {
+    "pairs": 58,
+    "made": 134
+   },
+   "maps": {
+    "_attributes._tracked": 3077,
+    "_objects._renderObjects": 920,
+    "_geometries._tracked": 614,
+    "_bindings.textures._tracked": 132,
+    "_nodes.nodeBuilderCache": 95,
+    "_animation._context.__game.runs": 82,
+    "_bindings.pipelines.caches": 56,
+    "_bindings.pipelines.programs.fragment": 52,
+    "_bindings.pipelines.programs.vertex": 38
+   },
+   "heapMB": 193.8,
+   "s": 39702,
+   "t": 125,
    "tag": "beforeHandover"
   },
   {
@@ -155,394 +290,960 @@
    "geo": 435,
    "tex": 87,
    "objs": 3724,
-   "heapMB": 395,
+   "conv": {
+    "pairs": 53,
+    "made": 53
+   },
+   "maps": {
+    "_attributes._tracked": 1572,
+    "_objects._renderObjects": 628,
+    "_geometries._tracked": 435,
+    "_animation._context.__game.runs": 193,
+    "_bindings.textures._tracked": 90,
+    "_nodes.nodeBuilderCache": 70,
+    "_bindings.pipelines.caches": 38,
+    "_bindings.pipelines.programs.fragment": 36,
+    "_bindings.pipelines.programs.vertex": 27
+   },
+   "heapMB": 392.8,
    "s": 407,
-   "t": 135,
+   "t": 137,
    "tag": "afterHandover"
   },
   {
    "route": "reis:auto:frankfurt-nuernberg@frankfurt-main-hauptbahnhof>nurnberg-hauptbahnhof+nuernberg-muenchen@nurnberg-hauptbahnhof>munchen-hauptbahnhof",
    "leg": 1,
-   "geo": 805,
-   "tex": 108,
-   "objs": 4725,
-   "heapMB": 406.3,
+   "geo": 712,
+   "tex": 105,
+   "objs": 3724,
+   "conv": {
+    "pairs": 53,
+    "made": 53
+   },
+   "maps": {
+    "_attributes._tracked": 2766,
+    "_objects._renderObjects": 1152,
+    "_geometries._tracked": 712,
+    "_animation._context.__game.runs": 193,
+    "_bindings.textures._tracked": 110,
+    "_nodes.nodeBuilderCache": 80,
+    "_bindings.pipelines.caches": 46,
+    "_bindings.pipelines.programs.fragment": 43,
+    "_bindings.pipelines.programs.vertex": 29
+   },
+   "heapMB": 398.5,
    "s": 407,
-   "t": 155,
+   "t": 157,
    "tag": "leg2"
   },
   {
    "route": "reis:auto:frankfurt-nuernberg@frankfurt-main-hauptbahnhof>nurnberg-hauptbahnhof+nuernberg-muenchen@nurnberg-hauptbahnhof>munchen-hauptbahnhof",
    "leg": 1,
-   "geo": 1022,
-   "tex": 186,
-   "objs": 4165,
-   "heapMB": 483.4,
-   "s": 6090,
-   "t": 175,
+   "geo": 1089,
+   "tex": 190,
+   "objs": 3067,
+   "conv": {
+    "pairs": 61,
+    "made": 69
+   },
+   "maps": {
+    "_attributes._tracked": 5107,
+    "_objects._renderObjects": 2282,
+    "_geometries._tracked": 1089,
+    "_bindings.textures._tracked": 195,
+    "_animation._context.__game.runs": 193,
+    "_nodes.nodeBuilderCache": 140,
+    "_bindings.pipelines.caches": 68,
+    "_bindings.pipelines.programs.fragment": 62,
+    "_bindings.pipelines.programs.vertex": 42
+   },
+   "heapMB": 377.7,
+   "s": 5958,
+   "t": 177,
    "tag": "leg2"
   },
   {
    "route": "reis:auto:frankfurt-nuernberg@frankfurt-main-hauptbahnhof>nurnberg-hauptbahnhof+nuernberg-muenchen@nurnberg-hauptbahnhof>munchen-hauptbahnhof",
    "leg": 1,
-   "geo": 1222,
+   "geo": 1233,
    "tex": 229,
-   "objs": 2824,
-   "heapMB": 604,
-   "s": 13125,
-   "t": 196,
+   "objs": 2704,
+   "conv": {
+    "pairs": 61,
+    "made": 83
+   },
+   "maps": {
+    "_attributes._tracked": 4829,
+    "_objects._renderObjects": 1829,
+    "_geometries._tracked": 1233,
+    "_bindings.textures._tracked": 234,
+    "_animation._context.__game.runs": 193,
+    "_nodes.nodeBuilderCache": 154,
+    "_bindings.pipelines.caches": 71,
+    "_bindings.pipelines.programs.fragment": 58,
+    "_bindings.pipelines.programs.vertex": 39
+   },
+   "heapMB": 429.8,
+   "s": 12933,
+   "t": 197,
    "tag": "leg2"
   },
   {
    "route": "reis:auto:frankfurt-nuernberg@frankfurt-main-hauptbahnhof>nurnberg-hauptbahnhof+nuernberg-muenchen@nurnberg-hauptbahnhof>munchen-hauptbahnhof",
    "leg": 1,
-   "geo": 1184,
-   "tex": 235,
-   "objs": 3587,
-   "heapMB": 723.9,
-   "s": 23601,
-   "t": 216,
-   "tag": "leg2"
-  },
-  {
-   "route": "reis:auto:frankfurt-nuernberg@frankfurt-main-hauptbahnhof>nurnberg-hauptbahnhof+nuernberg-muenchen@nurnberg-hauptbahnhof>munchen-hauptbahnhof",
-   "leg": 1,
-   "geo": 1204,
-   "tex": 235,
-   "objs": 2778,
-   "heapMB": 835.8,
-   "s": 32372,
-   "t": 236,
-   "tag": "leg2"
-  },
-  {
-   "route": "reis:auto:frankfurt-nuernberg@frankfurt-main-hauptbahnhof>nurnberg-hauptbahnhof+nuernberg-muenchen@nurnberg-hauptbahnhof>munchen-hauptbahnhof",
-   "leg": 1,
-   "geo": 1341,
+   "geo": 1280,
    "tex": 239,
-   "objs": 4507,
-   "heapMB": 959.6,
-   "s": 41667,
-   "t": 257,
+   "objs": 3674,
+   "conv": {
+    "pairs": 63,
+    "made": 106
+   },
+   "maps": {
+    "_attributes._tracked": 6098,
+    "_objects._renderObjects": 2359,
+    "_geometries._tracked": 1280,
+    "_bindings.textures._tracked": 244,
+    "_animation._context.__game.runs": 193,
+    "_nodes.nodeBuilderCache": 126,
+    "_bindings.pipelines.caches": 83,
+    "_bindings.pipelines.programs.fragment": 67,
+    "_bindings.pipelines.programs.vertex": 48
+   },
+   "heapMB": 404,
+   "s": 23385,
+   "t": 218,
    "tag": "leg2"
   },
   {
    "route": "reis:auto:frankfurt-nuernberg@frankfurt-main-hauptbahnhof>nurnberg-hauptbahnhof+nuernberg-muenchen@nurnberg-hauptbahnhof>munchen-hauptbahnhof",
    "leg": 1,
-   "geo": 1170,
-   "tex": 230,
-   "objs": 2526,
-   "heapMB": 1071.3,
-   "s": 50804,
-   "t": 278,
+   "geo": 1273,
+   "tex": 237,
+   "objs": 2908,
+   "conv": {
+    "pairs": 64,
+    "made": 124
+   },
+   "maps": {
+    "_attributes._tracked": 5024,
+    "_objects._renderObjects": 2087,
+    "_geometries._tracked": 1273,
+    "_bindings.textures._tracked": 242,
+    "_animation._context.__game.runs": 193,
+    "_nodes.nodeBuilderCache": 148,
+    "_bindings.pipelines.caches": 59,
+    "_bindings.pipelines.programs.fragment": 54,
+    "_bindings.pipelines.programs.vertex": 36
+   },
+   "heapMB": 406.8,
+   "s": 32125,
+   "t": 238,
    "tag": "leg2"
   },
   {
    "route": "reis:auto:frankfurt-nuernberg@frankfurt-main-hauptbahnhof>nurnberg-hauptbahnhof+nuernberg-muenchen@nurnberg-hauptbahnhof>munchen-hauptbahnhof",
    "leg": 1,
-   "geo": 1619,
-   "tex": 339,
-   "objs": 3035,
-   "heapMB": 1120.1,
-   "s": 55119,
+   "geo": 1335,
+   "tex": 240,
+   "objs": 4497,
+   "conv": {
+    "pairs": 64,
+    "made": 144
+   },
+   "maps": {
+    "_attributes._tracked": 6149,
+    "_objects._renderObjects": 2927,
+    "_geometries._tracked": 1335,
+    "_bindings.textures._tracked": 245,
+    "_animation._context.__game.runs": 193,
+    "_nodes.nodeBuilderCache": 134,
+    "_bindings.pipelines.caches": 87,
+    "_bindings.pipelines.programs.fragment": 70,
+    "_bindings.pipelines.programs.vertex": 49
+   },
+   "heapMB": 422.2,
+   "s": 42069,
+   "t": 258,
+   "tag": "leg2"
+  },
+  {
+   "route": "reis:auto:frankfurt-nuernberg@frankfurt-main-hauptbahnhof>nurnberg-hauptbahnhof+nuernberg-muenchen@nurnberg-hauptbahnhof>munchen-hauptbahnhof",
+   "leg": 1,
+   "geo": 1260,
+   "tex": 238,
+   "objs": 2908,
+   "conv": {
+    "pairs": 63,
+    "made": 155
+   },
+   "maps": {
+    "_attributes._tracked": 4845,
+    "_objects._renderObjects": 2044,
+    "_geometries._tracked": 1260,
+    "_bindings.textures._tracked": 243,
+    "_animation._context.__game.runs": 193,
+    "_nodes.nodeBuilderCache": 162,
+    "_bindings.pipelines.caches": 80,
+    "_bindings.pipelines.programs.fragment": 65,
+    "_bindings.pipelines.programs.vertex": 44
+   },
+   "heapMB": 383.1,
+   "s": 47745,
+   "t": 279,
+   "tag": "leg2"
+  },
+  {
+   "route": "reis:auto:frankfurt-nuernberg@frankfurt-main-hauptbahnhof>nurnberg-hauptbahnhof+nuernberg-muenchen@nurnberg-hauptbahnhof>munchen-hauptbahnhof",
+   "leg": 1,
+   "geo": 1587,
+   "tex": 304,
+   "objs": 3164,
+   "conv": {
+    "pairs": 64,
+    "made": 167
+   },
+   "maps": {
+    "_attributes._tracked": 6595,
+    "_objects._renderObjects": 2395,
+    "_geometries._tracked": 1587,
+    "_bindings.textures._tracked": 309,
+    "_animation._context.__game.runs": 193,
+    "_nodes.nodeBuilderCache": 139,
+    "_bindings.pipelines.caches": 51,
+    "_bindings.pipelines.programs.fragment": 48,
+    "_bindings.pipelines.programs.vertex": 30
+   },
+   "heapMB": 454.6,
+   "s": 53640,
    "t": 299,
    "tag": "leg2"
   },
   {
    "route": "reis:auto:frankfurt-nuernberg@frankfurt-main-hauptbahnhof>nurnberg-hauptbahnhof+nuernberg-muenchen@nurnberg-hauptbahnhof>munchen-hauptbahnhof",
    "leg": 1,
-   "geo": 1324,
+   "geo": 1290,
+   "tex": 226,
+   "objs": 3186,
+   "conv": {
+    "pairs": 63,
+    "made": 180
+   },
+   "maps": {
+    "_attributes._tracked": 5481,
+    "_objects._renderObjects": 2070,
+    "_geometries._tracked": 1290,
+    "_bindings.textures._tracked": 231,
+    "_animation._context.__game.runs": 193,
+    "_nodes.nodeBuilderCache": 155,
+    "_bindings.pipelines.caches": 58,
+    "_bindings.pipelines.programs.fragment": 53,
+    "_bindings.pipelines.programs.vertex": 36
+   },
+   "heapMB": 448.4,
+   "s": 60334,
+   "t": 319,
+   "tag": "leg2"
+  },
+  {
+   "route": "reis:auto:frankfurt-nuernberg@frankfurt-main-hauptbahnhof>nurnberg-hauptbahnhof+nuernberg-muenchen@nurnberg-hauptbahnhof>munchen-hauptbahnhof",
+   "leg": 1,
+   "geo": 1369,
+   "tex": 255,
+   "objs": 3133,
+   "conv": {
+    "pairs": 64,
+    "made": 189
+   },
+   "maps": {
+    "_attributes._tracked": 5245,
+    "_objects._renderObjects": 2272,
+    "_geometries._tracked": 1369,
+    "_bindings.textures._tracked": 260,
+    "_nodes.nodeBuilderCache": 217,
+    "_animation._context.__game.runs": 193,
+    "_bindings.pipelines.caches": 84,
+    "_bindings.pipelines.programs.fragment": 69,
+    "_bindings.pipelines.programs.vertex": 46,
+    "_animation._context.__game.protLog": 28
+   },
+   "heapMB": 387.8,
+   "s": 64564,
+   "t": 340,
+   "tag": "leg2"
+  },
+  {
+   "route": "reis:auto:frankfurt-nuernberg@frankfurt-main-hauptbahnhof>nurnberg-hauptbahnhof+nuernberg-muenchen@nurnberg-hauptbahnhof>munchen-hauptbahnhof",
+   "leg": 1,
+   "geo": 1392,
+   "tex": 244,
+   "objs": 2722,
+   "conv": {
+    "pairs": 64,
+    "made": 204
+   },
+   "maps": {
+    "_attributes._tracked": 5170,
+    "_objects._renderObjects": 1685,
+    "_geometries._tracked": 1392,
+    "_bindings.textures._tracked": 249,
+    "_animation._context.__game.runs": 193,
+    "_nodes.nodeBuilderCache": 156,
+    "_bindings.pipelines.caches": 66,
+    "_bindings.pipelines.programs.fragment": 62,
+    "_bindings.pipelines.programs.vertex": 42,
+    "_animation._context.__game.protLog": 35
+   },
+   "heapMB": 427.8,
+   "s": 72191,
+   "t": 360,
+   "tag": "leg2"
+  },
+  {
+   "route": "reis:auto:frankfurt-nuernberg@frankfurt-main-hauptbahnhof>nurnberg-hauptbahnhof+nuernberg-muenchen@nurnberg-hauptbahnhof>munchen-hauptbahnhof",
+   "leg": 1,
+   "geo": 1352,
+   "tex": 261,
+   "objs": 2256,
+   "conv": {
+    "pairs": 63,
+    "made": 214
+   },
+   "maps": {
+    "_attributes._tracked": 4023,
+    "_geometries._tracked": 1352,
+    "_objects._renderObjects": 1340,
+    "_bindings.textures._tracked": 266,
+    "_animation._context.__game.runs": 193,
+    "_nodes.nodeBuilderCache": 178,
+    "_bindings.pipelines.caches": 64,
+    "_bindings.pipelines.programs.fragment": 58,
+    "_animation._context.__game.protLog": 40,
+    "_bindings.pipelines.programs.vertex": 40
+   },
+   "heapMB": 375.9,
+   "s": 77211,
+   "t": 381,
+   "tag": "leg2"
+  },
+  {
+   "route": "reis:auto:frankfurt-nuernberg@frankfurt-main-hauptbahnhof>nurnberg-hauptbahnhof+nuernberg-muenchen@nurnberg-hauptbahnhof>munchen-hauptbahnhof",
+   "leg": 1,
+   "geo": 1287,
    "tex": 260,
-   "objs": 2611,
-   "heapMB": 1165.9,
-   "s": 60453,
-   "t": 320,
-   "tag": "leg2"
-  },
-  {
-   "route": "reis:auto:frankfurt-nuernberg@frankfurt-main-hauptbahnhof>nurnberg-hauptbahnhof+nuernberg-muenchen@nurnberg-hauptbahnhof>munchen-hauptbahnhof",
-   "leg": 1,
-   "geo": 1445,
-   "tex": 291,
-   "objs": 3220,
-   "heapMB": 1213.1,
-   "s": 64270,
-   "t": 341,
-   "tag": "leg2"
-  },
-  {
-   "route": "reis:auto:frankfurt-nuernberg@frankfurt-main-hauptbahnhof>nurnberg-hauptbahnhof+nuernberg-muenchen@nurnberg-hauptbahnhof>munchen-hauptbahnhof",
-   "leg": 1,
-   "geo": 1008,
-   "tex": 236,
-   "objs": 2051,
-   "heapMB": 1259.3,
-   "s": 70954,
-   "t": 361,
-   "tag": "leg2"
-  },
-  {
-   "route": "reis:auto:frankfurt-nuernberg@frankfurt-main-hauptbahnhof>nurnberg-hauptbahnhof+nuernberg-muenchen@nurnberg-hauptbahnhof>munchen-hauptbahnhof",
-   "leg": 1,
-   "geo": 1424,
-   "tex": 295,
-   "objs": 2253,
-   "heapMB": 1304.7,
-   "s": 75982,
-   "t": 382,
-   "tag": "leg2"
-  },
-  {
-   "route": "reis:auto:frankfurt-nuernberg@frankfurt-main-hauptbahnhof>nurnberg-hauptbahnhof+nuernberg-muenchen@nurnberg-hauptbahnhof>munchen-hauptbahnhof",
-   "leg": 1,
-   "geo": 1410,
-   "tex": 302,
-   "objs": 2804,
-   "heapMB": 1328.8,
-   "s": 79398,
+   "objs": 2799,
+   "conv": {
+    "pairs": 62,
+    "made": 219
+   },
+   "maps": {
+    "_attributes._tracked": 3953,
+    "_objects._renderObjects": 1672,
+    "_geometries._tracked": 1287,
+    "_bindings.textures._tracked": 265,
+    "_animation._context.__game.runs": 193,
+    "_nodes.nodeBuilderCache": 130,
+    "_bindings.pipelines.caches": 64,
+    "_bindings.pipelines.programs.fragment": 58,
+    "_bindings.pipelines.programs.vertex": 41,
+    "_animation._context.__game.protLog": 40
+   },
+   "heapMB": 386.6,
+   "s": 80219,
    "t": 402,
    "tag": "leg2"
   },
   {
    "route": "reis:auto:frankfurt-nuernberg@frankfurt-main-hauptbahnhof>nurnberg-hauptbahnhof+nuernberg-muenchen@nurnberg-hauptbahnhof>munchen-hauptbahnhof",
    "leg": 1,
-   "geo": 1325,
-   "tex": 281,
+   "geo": 1224,
+   "tex": 239,
    "objs": 2207,
-   "heapMB": 1372.8,
-   "s": 84754,
-   "t": 423,
+   "conv": {
+    "pairs": 63,
+    "made": 229
+   },
+   "maps": {
+    "_attributes._tracked": 3935,
+    "_objects._renderObjects": 1380,
+    "_geometries._tracked": 1224,
+    "_bindings.textures._tracked": 244,
+    "_nodes.nodeBuilderCache": 197,
+    "_animation._context.__game.runs": 193,
+    "_bindings.pipelines.caches": 62,
+    "_bindings.pipelines.programs.fragment": 56,
+    "_animation._context.__game.protLog": 40,
+    "_bindings.pipelines.programs.vertex": 38
+   },
+   "heapMB": 375.8,
+   "s": 84732,
+   "t": 422,
    "tag": "leg2"
   },
   {
    "route": "reis:auto:frankfurt-nuernberg@frankfurt-main-hauptbahnhof>nurnberg-hauptbahnhof+nuernberg-muenchen@nurnberg-hauptbahnhof>munchen-hauptbahnhof",
    "leg": 1,
-   "geo": 1100,
-   "tex": 250,
-   "objs": 2913,
-   "heapMB": 1415.9,
-   "s": 89257,
-   "t": 444,
+   "geo": 1063,
+   "tex": 212,
+   "objs": 2100,
+   "conv": {
+    "pairs": 63,
+    "made": 236
+   },
+   "maps": {
+    "_attributes._tracked": 3709,
+    "_objects._renderObjects": 1239,
+    "_geometries._tracked": 1063,
+    "_bindings.textures._tracked": 217,
+    "_animation._context.__game.runs": 193,
+    "_nodes.nodeBuilderCache": 113,
+    "_bindings.pipelines.caches": 62,
+    "_bindings.pipelines.programs.fragment": 55,
+    "_animation._context.__game.protLog": 40,
+    "_bindings.pipelines.programs.vertex": 37
+   },
+   "heapMB": 394.7,
+   "s": 88307,
+   "t": 443,
    "tag": "leg2"
   },
   {
    "route": "reis:auto:frankfurt-nuernberg@frankfurt-main-hauptbahnhof>nurnberg-hauptbahnhof+nuernberg-muenchen@nurnberg-hauptbahnhof>munchen-hauptbahnhof",
    "leg": 1,
-   "geo": 1096,
-   "tex": 252,
-   "objs": 2222,
-   "heapMB": 1476.4,
-   "s": 96109,
-   "t": 465,
+   "geo": 1364,
+   "tex": 290,
+   "objs": 2734,
+   "conv": {
+    "pairs": 63,
+    "made": 245
+   },
+   "maps": {
+    "_attributes._tracked": 4877,
+    "_objects._renderObjects": 1988,
+    "_geometries._tracked": 1364,
+    "_bindings.textures._tracked": 295,
+    "_nodes.nodeBuilderCache": 203,
+    "_animation._context.__game.runs": 193,
+    "_bindings.pipelines.caches": 85,
+    "_bindings.pipelines.programs.fragment": 65,
+    "_bindings.pipelines.programs.vertex": 45,
+    "_animation._context.__game.protLog": 40
+   },
+   "heapMB": 390.1,
+   "s": 93160,
+   "t": 463,
    "tag": "leg2"
   },
   {
    "route": "reis:auto:frankfurt-nuernberg@frankfurt-main-hauptbahnhof>nurnberg-hauptbahnhof+nuernberg-muenchen@nurnberg-hauptbahnhof>munchen-hauptbahnhof",
    "leg": 1,
-   "geo": 1031,
-   "tex": 252,
-   "objs": 2286,
-   "heapMB": 1552.8,
-   "s": 105966,
-   "t": 486,
+   "geo": 1097,
+   "tex": 244,
+   "objs": 2314,
+   "conv": {
+    "pairs": 63,
+    "made": 268
+   },
+   "maps": {
+    "_attributes._tracked": 5995,
+    "_objects._renderObjects": 1428,
+    "_geometries._tracked": 1097,
+    "_bindings.textures._tracked": 249,
+    "_animation._context.__game.runs": 193,
+    "_nodes.nodeBuilderCache": 90,
+    "_bindings.pipelines.caches": 57,
+    "_bindings.pipelines.programs.fragment": 51,
+    "_animation._context.__game.protLog": 40,
+    "_bindings.pipelines.programs.vertex": 34
+   },
+   "heapMB": 449.7,
+   "s": 104451,
+   "t": 484,
    "tag": "leg2"
   },
   {
    "route": "reis:auto:frankfurt-nuernberg@frankfurt-main-hauptbahnhof>nurnberg-hauptbahnhof+nuernberg-muenchen@nurnberg-hauptbahnhof>munchen-hauptbahnhof",
    "leg": 1,
-   "geo": 930,
-   "tex": 248,
-   "objs": 2394,
-   "heapMB": 1632.9,
-   "s": 116805,
-   "t": 507,
+   "geo": 999,
+   "tex": 247,
+   "objs": 2218,
+   "conv": {
+    "pairs": 63,
+    "made": 289
+   },
+   "maps": {
+    "_attributes._tracked": 6020,
+    "_objects._renderObjects": 1393,
+    "_geometries._tracked": 999,
+    "_bindings.textures._tracked": 252,
+    "_animation._context.__game.runs": 193,
+    "_nodes.nodeBuilderCache": 100,
+    "_bindings.pipelines.caches": 47,
+    "_bindings.pipelines.programs.fragment": 44,
+    "_animation._context.__game.protLog": 40,
+    "_bindings.pipelines.programs.vertex": 27
+   },
+   "heapMB": 426.3,
+   "s": 114974,
+   "t": 504,
    "tag": "leg2"
   },
   {
    "route": "reis:auto:frankfurt-nuernberg@frankfurt-main-hauptbahnhof>nurnberg-hauptbahnhof+nuernberg-muenchen@nurnberg-hauptbahnhof>munchen-hauptbahnhof",
    "leg": 1,
-   "geo": 1210,
-   "tex": 254,
-   "objs": 2513,
-   "heapMB": 1723.8,
-   "s": 126613,
-   "t": 528,
+   "geo": 1281,
+   "tex": 249,
+   "objs": 2600,
+   "conv": {
+    "pairs": 64,
+    "made": 309
+   },
+   "maps": {
+    "_attributes._tracked": 6942,
+    "_objects._renderObjects": 1859,
+    "_geometries._tracked": 1281,
+    "_bindings.textures._tracked": 254,
+    "_animation._context.__game.runs": 193,
+    "_nodes.nodeBuilderCache": 143,
+    "_bindings.pipelines.caches": 57,
+    "_bindings.pipelines.programs.fragment": 53,
+    "_animation._context.__game.protLog": 40,
+    "_bindings.pipelines.programs.vertex": 33
+   },
+   "heapMB": 440.1,
+   "s": 124670,
+   "t": 526,
    "tag": "leg2"
   },
   {
    "route": "reis:auto:frankfurt-nuernberg@frankfurt-main-hauptbahnhof>nurnberg-hauptbahnhof+nuernberg-muenchen@nurnberg-hauptbahnhof>munchen-hauptbahnhof",
    "leg": 1,
-   "geo": 1807,
-   "tex": 367,
+   "geo": 1815,
+   "tex": 360,
    "objs": 3542,
-   "heapMB": 1816.1,
-   "s": 132193,
-   "t": 550,
+   "conv": {
+    "pairs": 64,
+    "made": 324
+   },
+   "maps": {
+    "_attributes._tracked": 6433,
+    "_objects._renderObjects": 2674,
+    "_geometries._tracked": 1815,
+    "_bindings.textures._tracked": 365,
+    "_animation._context.__game.runs": 193,
+    "_nodes.nodeBuilderCache": 163,
+    "_bindings.pipelines.caches": 65,
+    "_bindings.pipelines.programs.fragment": 59,
+    "_animation._context.__game.protLog": 40,
+    "_bindings.pipelines.programs.vertex": 39
+   },
+   "heapMB": 426.1,
+   "s": 132171,
+   "t": 546,
    "tag": "leg2"
   },
   {
    "route": "reis:auto:frankfurt-nuernberg@frankfurt-main-hauptbahnhof>nurnberg-hauptbahnhof+nuernberg-muenchen@nurnberg-hauptbahnhof>munchen-hauptbahnhof",
    "leg": 1,
-   "geo": 1071,
+   "geo": 1733,
+   "tex": 358,
+   "objs": 3676,
+   "conv": {
+    "pairs": 63,
+    "made": 330
+   },
+   "maps": {
+    "_attributes._tracked": 6546,
+    "_objects._renderObjects": 2644,
+    "_geometries._tracked": 1733,
+    "_bindings.textures._tracked": 363,
+    "_animation._context.__game.runs": 193,
+    "_nodes.nodeBuilderCache": 157,
+    "_bindings.pipelines.caches": 53,
+    "_bindings.pipelines.programs.fragment": 49,
+    "_animation._context.__game.protLog": 40,
+    "_bindings.pipelines.programs.vertex": 32
+   },
+   "heapMB": 441.4,
+   "s": 135201,
+   "t": 567,
+   "tag": "leg2"
+  },
+  {
+   "route": "reis:auto:frankfurt-nuernberg@frankfurt-main-hauptbahnhof>nurnberg-hauptbahnhof+nuernberg-muenchen@nurnberg-hauptbahnhof>munchen-hauptbahnhof",
+   "leg": 1,
+   "geo": 1409,
+   "tex": 290,
+   "objs": 3165,
+   "conv": {
+    "pairs": 63,
+    "made": 340
+   },
+   "maps": {
+    "_attributes._tracked": 5595,
+    "_objects._renderObjects": 2033,
+    "_geometries._tracked": 1409,
+    "_bindings.textures._tracked": 295,
+    "_nodes.nodeBuilderCache": 194,
+    "_animation._context.__game.runs": 193,
+    "_bindings.pipelines.caches": 86,
+    "_bindings.pipelines.programs.fragment": 68,
+    "_bindings.pipelines.programs.vertex": 49,
+    "_animation._context.__game.protLog": 40
+   },
+   "heapMB": 423.5,
+   "s": 140292,
+   "t": 588,
+   "tag": "leg2"
+  },
+  {
+   "route": "reis:auto:frankfurt-nuernberg@frankfurt-main-hauptbahnhof>nurnberg-hauptbahnhof+nuernberg-muenchen@nurnberg-hauptbahnhof>munchen-hauptbahnhof",
+   "leg": 1,
+   "geo": 1261,
    "tex": 252,
-   "objs": 2626,
-   "heapMB": 1865.2,
-   "s": 137031,
-   "t": 570,
+   "objs": 2572,
+   "conv": {
+    "pairs": 64,
+    "made": 348
+   },
+   "maps": {
+    "_attributes._tracked": 4683,
+    "_objects._renderObjects": 1632,
+    "_geometries._tracked": 1261,
+    "_bindings.textures._tracked": 257,
+    "_animation._context.__game.runs": 193,
+    "_nodes.nodeBuilderCache": 148,
+    "_bindings.pipelines.caches": 61,
+    "_bindings.pipelines.programs.fragment": 54,
+    "_animation._context.__game.protLog": 40,
+    "_bindings.pipelines.programs.vertex": 35
+   },
+   "heapMB": 411.5,
+   "s": 144197,
+   "t": 608,
+   "tag": "leg2"
+  },
+  {
+   "route": "reis:auto:frankfurt-nuernberg@frankfurt-main-hauptbahnhof>nurnberg-hauptbahnhof+nuernberg-muenchen@nurnberg-hauptbahnhof>munchen-hauptbahnhof",
+   "leg": 1,
+   "geo": 1429,
+   "tex": 295,
+   "objs": 3160,
+   "conv": {
+    "pairs": 63,
+    "made": 357
+   },
+   "maps": {
+    "_attributes._tracked": 5397,
+    "_objects._renderObjects": 1893,
+    "_geometries._tracked": 1429,
+    "_bindings.textures._tracked": 300,
+    "_nodes.nodeBuilderCache": 199,
+    "_animation._context.__game.runs": 193,
+    "_bindings.pipelines.caches": 88,
+    "_bindings.pipelines.programs.fragment": 71,
+    "_bindings.pipelines.programs.vertex": 52,
+    "_animation._context.__game.protLog": 40
+   },
+   "heapMB": 415.2,
+   "s": 148801,
+   "t": 629,
+   "tag": "leg2"
+  },
+  {
+   "route": "reis:auto:frankfurt-nuernberg@frankfurt-main-hauptbahnhof>nurnberg-hauptbahnhof+nuernberg-muenchen@nurnberg-hauptbahnhof>munchen-hauptbahnhof",
+   "leg": 1,
+   "geo": 1455,
+   "tex": 277,
+   "objs": 2826,
+   "conv": {
+    "pairs": 63,
+    "made": 361
+   },
+   "maps": {
+    "_attributes._tracked": 5529,
+    "_objects._renderObjects": 2054,
+    "_geometries._tracked": 1455,
+    "_bindings.textures._tracked": 282,
+    "_nodes.nodeBuilderCache": 223,
+    "_animation._context.__game.runs": 193,
+    "_bindings.pipelines.caches": 57,
+    "_bindings.pipelines.programs.fragment": 52,
+    "_animation._context.__game.protLog": 40,
+    "_bindings.pipelines.programs.vertex": 35
+   },
+   "heapMB": 414,
+   "s": 151075,
+   "t": 650,
+   "tag": "leg2"
+  },
+  {
+   "route": "reis:auto:frankfurt-nuernberg@frankfurt-main-hauptbahnhof>nurnberg-hauptbahnhof+nuernberg-muenchen@nurnberg-hauptbahnhof>munchen-hauptbahnhof",
+   "leg": 1,
+   "geo": 1600,
+   "tex": 298,
+   "objs": 3704,
+   "conv": {
+    "pairs": 64,
+    "made": 370
+   },
+   "maps": {
+    "_attributes._tracked": 6386,
+    "_objects._renderObjects": 2581,
+    "_geometries._tracked": 1600,
+    "_bindings.textures._tracked": 303,
+    "_nodes.nodeBuilderCache": 201,
+    "_animation._context.__game.runs": 193,
+    "_bindings.pipelines.caches": 88,
+    "_bindings.pipelines.programs.fragment": 71,
+    "_bindings.pipelines.programs.vertex": 50,
+    "_animation._context.__game.protLog": 40
+   },
+   "heapMB": 432.2,
+   "s": 155111,
+   "t": 671,
+   "tag": "leg2"
+  },
+  {
+   "route": "reis:auto:frankfurt-nuernberg@frankfurt-main-hauptbahnhof>nurnberg-hauptbahnhof+nuernberg-muenchen@nurnberg-hauptbahnhof>munchen-hauptbahnhof",
+   "leg": 1,
+   "geo": 1434,
+   "tex": 292,
+   "objs": 3058,
+   "conv": {
+    "pairs": 63,
+    "made": 373
+   },
+   "maps": {
+    "_attributes._tracked": 5537,
+    "_objects._renderObjects": 2123,
+    "_geometries._tracked": 1434,
+    "_bindings.textures._tracked": 297,
+    "_animation._context.__game.runs": 193,
+    "_nodes.nodeBuilderCache": 190,
+    "_bindings.pipelines.caches": 83,
+    "_bindings.pipelines.programs.fragment": 67,
+    "_bindings.pipelines.programs.vertex": 47,
+    "_animation._context.__game.protLog": 40
+   },
+   "heapMB": 414,
+   "s": 156995,
+   "t": 691,
+   "tag": "leg2"
+  },
+  {
+   "route": "reis:auto:frankfurt-nuernberg@frankfurt-main-hauptbahnhof>nurnberg-hauptbahnhof+nuernberg-muenchen@nurnberg-hauptbahnhof>munchen-hauptbahnhof",
+   "leg": 1,
+   "geo": 1502,
+   "tex": 294,
+   "objs": 3153,
+   "conv": {
+    "pairs": 63,
+    "made": 387
+   },
+   "maps": {
+    "_attributes._tracked": 6555,
+    "_objects._renderObjects": 2085,
+    "_geometries._tracked": 1502,
+    "_bindings.textures._tracked": 299,
+    "_animation._context.__game.runs": 193,
+    "_nodes.nodeBuilderCache": 167,
+    "_bindings.pipelines.caches": 79,
+    "_bindings.pipelines.programs.fragment": 63,
+    "_bindings.pipelines.programs.vertex": 43,
+    "_animation._context.__game.protLog": 40
+   },
+   "heapMB": 442.7,
+   "s": 163722,
+   "t": 714,
+   "tag": "leg2"
+  },
+  {
+   "route": "reis:auto:frankfurt-nuernberg@frankfurt-main-hauptbahnhof>nurnberg-hauptbahnhof+nuernberg-muenchen@nurnberg-hauptbahnhof>munchen-hauptbahnhof",
+   "leg": 1,
+   "geo": 1028,
+   "tex": 243,
+   "objs": 2401,
+   "conv": {
+    "pairs": 63,
+    "made": 401
+   },
+   "maps": {
+    "_attributes._tracked": 4246,
+    "_geometries._tracked": 1028,
+    "_objects._renderObjects": 912,
+    "_bindings.textures._tracked": 248,
+    "_animation._context.__game.runs": 193,
+    "_nodes.nodeBuilderCache": 74,
+    "_bindings.pipelines.caches": 44,
+    "_bindings.pipelines.programs.fragment": 41,
+    "_animation._context.__game.protLog": 40,
+    "_bindings.pipelines.programs.vertex": 26
+   },
+   "heapMB": 416.2,
+   "s": 170859,
+   "t": 734,
+   "tag": "leg2"
+  },
+  {
+   "route": "reis:auto:frankfurt-nuernberg@frankfurt-main-hauptbahnhof>nurnberg-hauptbahnhof+nuernberg-muenchen@nurnberg-hauptbahnhof>munchen-hauptbahnhof",
+   "leg": 1,
+   "geo": 1416,
+   "tex": 292,
+   "objs": 3113,
+   "conv": {
+    "pairs": 63,
+    "made": 416
+   },
+   "maps": {
+    "_attributes._tracked": 5470,
+    "_objects._renderObjects": 1719,
+    "_geometries._tracked": 1416,
+    "_bindings.textures._tracked": 297,
+    "_animation._context.__game.runs": 193,
+    "_nodes.nodeBuilderCache": 127,
+    "_bindings.pipelines.caches": 83,
+    "_bindings.pipelines.programs.fragment": 65,
+    "_bindings.pipelines.programs.vertex": 47,
+    "_animation._context.__game.protLog": 40
+   },
+   "heapMB": 426.5,
+   "s": 178490,
+   "t": 754,
    "tag": "leg2"
   },
   {
    "route": "reis:auto:frankfurt-nuernberg@frankfurt-main-hauptbahnhof>nurnberg-hauptbahnhof+nuernberg-muenchen@nurnberg-hauptbahnhof>munchen-hauptbahnhof",
    "leg": 1,
    "geo": 1381,
-   "tex": 299,
-   "objs": 2914,
-   "heapMB": 1900.8,
-   "s": 141021,
-   "t": 591,
+   "tex": 294,
+   "objs": 2980,
+   "conv": {
+    "pairs": 63,
+    "made": 421
+   },
+   "maps": {
+    "_attributes._tracked": 5105,
+    "_objects._renderObjects": 1848,
+    "_geometries._tracked": 1381,
+    "_bindings.textures._tracked": 299,
+    "_animation._context.__game.runs": 193,
+    "_nodes.nodeBuilderCache": 138,
+    "_bindings.pipelines.caches": 81,
+    "_bindings.pipelines.programs.fragment": 65,
+    "_bindings.pipelines.programs.vertex": 45,
+    "_animation._context.__game.protLog": 40
+   },
+   "heapMB": 399.3,
+   "s": 180816,
+   "t": 775,
    "tag": "leg2"
   },
   {
    "route": "reis:auto:frankfurt-nuernberg@frankfurt-main-hauptbahnhof>nurnberg-hauptbahnhof+nuernberg-muenchen@nurnberg-hauptbahnhof>munchen-hauptbahnhof",
    "leg": 1,
-   "geo": 1465,
-   "tex": 305,
-   "objs": 3117,
-   "heapMB": 1955.1,
-   "s": 147033,
-   "t": 613,
+   "geo": 1185,
+   "tex": 249,
+   "objs": 2560,
+   "conv": {
+    "pairs": 63,
+    "made": 439
+   },
+   "maps": {
+    "_attributes._tracked": 4920,
+    "_objects._renderObjects": 1626,
+    "_geometries._tracked": 1185,
+    "_bindings.textures._tracked": 254,
+    "_animation._context.__game.runs": 193,
+    "_nodes.nodeBuilderCache": 136,
+    "_bindings.pipelines.caches": 53,
+    "_bindings.pipelines.programs.fragment": 48,
+    "_animation._context.__game.protLog": 40,
+    "_bindings.pipelines.programs.vertex": 31
+   },
+   "heapMB": 404.5,
+   "s": 190100,
+   "t": 796,
    "tag": "leg2"
   },
   {
    "route": "reis:auto:frankfurt-nuernberg@frankfurt-main-hauptbahnhof>nurnberg-hauptbahnhof+nuernberg-muenchen@nurnberg-hauptbahnhof>munchen-hauptbahnhof",
    "leg": 1,
-   "geo": 1438,
-   "tex": 283,
-   "objs": 2943,
-   "heapMB": 2011.7,
-   "s": 152025,
-   "t": 634,
+   "geo": 1476,
+   "tex": 292,
+   "objs": 3332,
+   "conv": {
+    "pairs": 63,
+    "made": 447
+   },
+   "maps": {
+    "_attributes._tracked": 6223,
+    "_objects._renderObjects": 2269,
+    "_geometries._tracked": 1476,
+    "_bindings.textures._tracked": 297,
+    "_animation._context.__game.runs": 193,
+    "_nodes.nodeBuilderCache": 178,
+    "_bindings.pipelines.caches": 73,
+    "_bindings.pipelines.programs.fragment": 59,
+    "_animation._context.__game.protLog": 40,
+    "_bindings.pipelines.programs.vertex": 40
+   },
+   "heapMB": 419.7,
+   "s": 193875,
+   "t": 816,
    "tag": "leg2"
   },
   {
    "route": "reis:auto:frankfurt-nuernberg@frankfurt-main-hauptbahnhof>nurnberg-hauptbahnhof+nuernberg-muenchen@nurnberg-hauptbahnhof>munchen-hauptbahnhof",
    "leg": 1,
-   "geo": 1573,
-   "tex": 305,
-   "objs": 3704,
-   "heapMB": 2044.8,
-   "s": 155149,
-   "t": 655,
+   "geo": 1129,
+   "tex": 245,
+   "objs": 2788,
+   "conv": {
+    "pairs": 63,
+    "made": 460
+   },
+   "maps": {
+    "_attributes._tracked": 4648,
+    "_objects._renderObjects": 1577,
+    "_geometries._tracked": 1129,
+    "_bindings.textures._tracked": 250,
+    "_animation._context.__game.runs": 193,
+    "_nodes.nodeBuilderCache": 137,
+    "_bindings.pipelines.caches": 58,
+    "_bindings.pipelines.programs.fragment": 52,
+    "_animation._context.__game.protLog": 40,
+    "_bindings.pipelines.programs.vertex": 36
+   },
+   "heapMB": 407.3,
+   "s": 200300,
+   "t": 837,
    "tag": "leg2"
   },
   {
    "route": "reis:auto:frankfurt-nuernberg@frankfurt-main-hauptbahnhof>nurnberg-hauptbahnhof+nuernberg-muenchen@nurnberg-hauptbahnhof>munchen-hauptbahnhof",
    "leg": 1,
-   "geo": 1050,
-   "tex": 253,
-   "objs": 2630,
-   "heapMB": 2090.9,
-   "s": 161576,
-   "t": 676,
-   "tag": "leg2"
-  },
-  {
-   "route": "reis:auto:frankfurt-nuernberg@frankfurt-main-hauptbahnhof>nurnberg-hauptbahnhof+nuernberg-muenchen@nurnberg-hauptbahnhof>munchen-hauptbahnhof",
-   "leg": 1,
-   "geo": 1343,
-   "tex": 289,
-   "objs": 2989,
-   "heapMB": 2144.7,
-   "s": 167699,
-   "t": 697,
-   "tag": "leg2"
-  },
-  {
-   "route": "reis:auto:frankfurt-nuernberg@frankfurt-main-hauptbahnhof>nurnberg-hauptbahnhof+nuernberg-muenchen@nurnberg-hauptbahnhof>munchen-hauptbahnhof",
-   "leg": 1,
-   "geo": 1450,
-   "tex": 303,
-   "objs": 3261,
-   "heapMB": 2226.1,
-   "s": 177575,
-   "t": 718,
-   "tag": "leg2"
-  },
-  {
-   "route": "reis:auto:frankfurt-nuernberg@frankfurt-main-hauptbahnhof>nurnberg-hauptbahnhof+nuernberg-muenchen@nurnberg-hauptbahnhof>munchen-hauptbahnhof",
-   "leg": 1,
-   "geo": 1443,
-   "tex": 304,
-   "objs": 3130,
-   "heapMB": 2250.8,
-   "s": 180689,
-   "t": 740,
-   "tag": "leg2"
-  },
-  {
-   "route": "reis:auto:frankfurt-nuernberg@frankfurt-main-hauptbahnhof>nurnberg-hauptbahnhof+nuernberg-muenchen@nurnberg-hauptbahnhof>munchen-hauptbahnhof",
-   "leg": 1,
-   "geo": 1156,
-   "tex": 254,
-   "objs": 3327,
-   "heapMB": 2340.2,
-   "s": 191218,
-   "t": 761,
-   "tag": "leg2"
-  },
-  {
-   "route": "reis:auto:frankfurt-nuernberg@frankfurt-main-hauptbahnhof>nurnberg-hauptbahnhof+nuernberg-muenchen@nurnberg-hauptbahnhof>munchen-hauptbahnhof",
-   "leg": 1,
-   "geo": 1471,
-   "tex": 301,
-   "objs": 3478,
-   "heapMB": 2374.8,
-   "s": 194684,
-   "t": 783,
-   "tag": "leg2"
-  },
-  {
-   "route": "reis:auto:frankfurt-nuernberg@frankfurt-main-hauptbahnhof>nurnberg-hauptbahnhof+nuernberg-muenchen@nurnberg-hauptbahnhof>munchen-hauptbahnhof",
-   "leg": 1,
-   "geo": 1517,
-   "tex": 315,
-   "objs": 3937,
-   "heapMB": 2450.4,
-   "s": 202760,
-   "t": 805,
-   "tag": "leg2"
-  },
-  {
-   "route": "reis:auto:frankfurt-nuernberg@frankfurt-main-hauptbahnhof>nurnberg-hauptbahnhof+nuernberg-muenchen@nurnberg-hauptbahnhof>munchen-hauptbahnhof",
-   "leg": 1,
-   "geo": 1342,
-   "tex": 293,
-   "objs": 2793,
-   "heapMB": 2489.1,
-   "s": 207937,
-   "t": 826,
-   "tag": "leg2"
-  },
-  {
-   "route": "reis:auto:frankfurt-nuernberg@frankfurt-main-hauptbahnhof>nurnberg-hauptbahnhof+nuernberg-muenchen@nurnberg-hauptbahnhof>munchen-hauptbahnhof",
-   "leg": 1,
-   "geo": 1398,
-   "tex": 295,
-   "objs": 2968,
-   "heapMB": 2532.3,
-   "s": 212685,
-   "t": 848,
-   "tag": "leg2"
-  },
-  {
-   "route": "reis:auto:frankfurt-nuernberg@frankfurt-main-hauptbahnhof>nurnberg-hauptbahnhof+nuernberg-muenchen@nurnberg-hauptbahnhof>munchen-hauptbahnhof",
-   "leg": 1,
-   "geo": 1632,
-   "tex": 313,
-   "objs": 4172,
-   "heapMB": 2586.1,
-   "s": 217204,
-   "t": 869,
+   "geo": 1425,
+   "tex": 294,
+   "objs": 3543,
+   "conv": {
+    "pairs": 62,
+    "made": 470
+   },
+   "maps": {
+    "_attributes._tracked": 6514,
+    "_objects._renderObjects": 2080,
+    "_geometries._tracked": 1425,
+    "_bindings.textures._tracked": 299,
+    "_animation._context.__game.runs": 193,
+    "_nodes.nodeBuilderCache": 188,
+    "_bindings.pipelines.caches": 85,
+    "_bindings.pipelines.programs.fragment": 68,
+    "_bindings.pipelines.programs.vertex": 49,
+    "_animation._context.__game.protLog": 40
+   },
+   "heapMB": 430.6,
+   "s": 205792,
+   "t": 857,
    "tag": "leg2"
   }
  ]
