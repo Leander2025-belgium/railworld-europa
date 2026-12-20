@@ -23,6 +23,20 @@ Dit bestand somt op wat 9.7 aan de beveiliging verandert.
 - Het reizigersregister en het koplampprofiel zijn lokale berekeningen; ze versturen niets.
 - Cloud Save synchroniseert nu ook recente en favoriete ritten (alleen route-ID's, geen persoonsgegevens).
 
+## P3 – multiplayer-alpha, Control Center 4.0, Store 4.0
+- **Multiplayerserver** (alleen lokaal/sandbox, niet gedeployed):
+  - herkomstcontrole (`Origin`) en snelheidslimieten per verbinding;
+  - rollen worden door de server afgedwongen (alleen de machinist stuurt treinstatus);
+  - hervat-tokens zijn willekeurig en per speler;
+  - `/health` geeft alleen totalen, nooit sessiecodes of spelersnamen.
+- **Control Center-meldingen** lezen alleen: schijfgebruik via `statfs`, het back-upstatusbestand, HTTP-gezondheidsadressen uit de configuratie en de mailwachtrij.
+  - Geen Docker-socket, geen shell, geen herstart van diensten.
+  - Adressen worden zonder gebruikersnaam, wachtwoord of querystring getoond.
+  - `GET` vereist de rol support; controleren en bevestigen vereisen admin en worden in het auditlog vastgelegd.
+- **PDF-bestelbevestiging:** spelers krijgen alleen hun eigen bestelling (anders 404); de beheerversie vereist support.
+- **Boekhoudexport (CSV)** alleen voor admin, met een auditregel. Cellen die met `=`, `+`, `-` of `@` beginnen, worden geneutraliseerd tegen formule-injectie.
+  Er wordt geen btw berekend en er worden geen facturen gemaakt.
+
 ## Ongewijzigd en gerespecteerd
 - De private ondertekeningssleutel zit niet in de client.
 - Echte betalingen en echte bestellingen blijven uitgeschakeld tot de eigenaar ze expliciet opent.

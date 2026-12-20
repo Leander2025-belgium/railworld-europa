@@ -17,7 +17,7 @@ DUMP="$RW_DIR/backups/pre-update-$PREV-$ID.dump"; db_dump "$DUMP"; ok "database-
 stage_release "$SRC" "$ID"; ensure_downloads_dir; activate_release "$ID"
 if build_api && dc up -d --force-recreate && wait_healthy 240; then
   ok "update geslaagd: release $ID actief"
-  ls -1d "$RW_DIR"/releases/20* | sort | head -n -"$KEEP" | while read -r old; do [ "$(basename "$old")" != "$ID" ] && [ "$(basename "$old")" != "$PREV" ] && rm -rf "$old" && log "oude release verwijderd: $(basename "$old")"; done
+  ls -1d "$RW_DIR"/releases/20* | sort | head -n -"$KEEP" | while read -r old; do if [ "$(basename "$old")" != "$ID" ] && [ "$(basename "$old")" != "$PREV" ]; then rm -rf "$old" && log "oude release verwijderd: $(basename "$old")"; fi; done || true  # 9.7: lus mocht rc=1 geven (set -e) terwijl de update geslaagd was
   exit 0
 fi
 fail "nieuwe versie niet gezond – automatisch terugdraaien naar $PREV"; dc logs --tail 60 api || true

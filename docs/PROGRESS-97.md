@@ -244,3 +244,25 @@ Af en getest; alle details in `TESTS.md` (sectie 9.7):
 caching, time-outs, offline fallback en positietype gps/estimated/scheduled. Er zijn geen endpoints of authenticatie
 verzonnen: de officiële API-documentatie van Wheaterflow en OVFlow is nodig om ze echt te koppelen
 (weersverwachting en waarschuwingen, dienstregelingen, afschaffingen, overstappen).
+
+## Afronding — §36 regressie, §37 vergelijkingsbeelden, §38 update/rollback
+
+**§36 regressie (na P3, 2026-12-20):**
+- `npm test` 514/514; platformserver 52/52; multiplayerserver 8/8.
+- e2e: `mp97`, `e2e-cc97`, `journey93`, `pzb961`, `doors962`, `shunt92`, `xo92`, `career97`, `tram93`, `p2ui97`. Alle geslaagd; zie `TESTS.md`.
+- Mobiel is alleen getest met emulatie (SwiftShader), niet op echte toestellen.
+
+**§37 vergelijkingsbeelden:**
+- `docs/tests-9.7/vergelijking/` en `p1/vergelijking/`;
+- `ui/` (menu, RailPhone, mobiele HUD), `tunnel/` en `licht/` (koplampen);
+- `p2/` en `p3/` (nieuwe functies zonder 9.6.2-tegenhanger).
+
+**Niet gelukt:** een zinvol beeld van "reizigers op de trap". `compare_versions.cjs` kreeg een `stair:<rijtuig>`-camera,
+maar een stilstaand beeld toont de trap van de M7 slecht en geen reiziger óp de trap.
+Daarom is er geen beeldpaar toegevoegd. Getest is alleen dat de **speler** de M7-trap op en af kan (`tests/p93.test.mjs`).
+Dat NPC-reizigers zichtbaar de trap gebruiken, is **niet** aangetoond met een beeld of een test.
+
+**§38 update/rollback:** sandbox 9.6.2 → 9.7 → rollback → 9.7, met migratie 007.
+- Geslaagd, gegevens identiek.
+- Fout in `update.sh` gevonden en hersteld: rc=1 na een geslaagde update.
+- Details in `docs/UPDATE-97.md`. Niet uitgevoerd op Wheaterflow.

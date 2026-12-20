@@ -1,11 +1,26 @@
 # Server bijwerken naar 9.7 – The Living Railway (Wheaterflow)
 
-9.7 wijzigt de **game** (client, wereldpakketmanifest) én de **API** (`platform-server/`, versie 9.7.0: Mail 2.0).
+9.7 wijzigt de **game** (client, wereldpakketmanifest) én de **API** (`platform-server/`, versie 9.7.0: Mail 2.0, Control Center 4.0, Store 4.0).
 
 **Nieuw op de server:**
 - migratie `006_mail_outbox.sql`: één nieuwe tabel `mail_outbox` (wachtrij voor e-mail met herpogingen);
-- additief: bestaande tabellen en gegevens worden niet gewijzigd;
-- in het Control Center de tab "E-mail".
+- migratie `007_admin_alerts.sql` (P3): één nieuwe tabel `admin_alerts` (storingsmeldingen voor het Control Center);
+- beide additief: bestaande tabellen en gegevens worden niet gewijzigd;
+- in het Control Center de tab "E-mail", en op de tab "Server" de kaarten Meldingen, Multiplayer en Softwareversies;
+- in de winkel: PDF-bestelbevestiging (geen factuur) en een boekhoudexport (CSV).
+
+**Optionele instellingen** (in `/srv/railworld/.env`; zonder deze regels gelden de standaardwaarden):
+| Variabele | Standaard | Betekenis |
+|---|---|---|
+| `ALERT_DISK_PCT` | 90 | melding als een schijf voor meer dan dit percentage vol is |
+| `ALERT_DISK_FREE_GB` | 5 | melding als er minder vrije ruimte is (GB) |
+| `ALERT_BACKUP_MAX_HOURS` | 30 | melding als de laatste geslaagde back-up ouder is |
+| `ALERT_MAIL_FAILED` | 1 | melding vanaf zoveel definitief mislukte mails in 24 uur |
+| `ALERT_INTERVAL_MIN` | 5 | hoe vaak de controle loopt (minuten) |
+| `MP_STATUS_URL` | (leeg) | `/health`-adres van een multiplayerserver; leeg = de kaart toont "niet ingesteld" |
+
+Meldingen worden één keer per storing gemaild naar beheerders met een bevestigd e-mailadres, alleen als SMTP ingesteld is.
+**De multiplayerserver (`multiplayer-server/`) wordt door `update.sh` niet geïnstalleerd of gestart.** Die is een lokale alpha (zie `multiplayer-server/README.md`).
 
 **Wat je niet hoeft te doen:**
 - Je hoeft niet opnieuw te installeren.
@@ -18,7 +33,7 @@
 ```bash
 cd ~/railworld-europa
 git fetch origin && git checkout main && git pull
-sudo ./deploy/scripts/update.sh                        # eerst een databasedump, daarna een nieuwe release + migratie 006, automatische rollback bij een fout
+sudo ./deploy/scripts/update.sh                        # eerst een databasedump, daarna een nieuwe release + migraties 006/007, automatische rollback bij een fout
 sudo /srv/railworld/scripts/status.sh                  # alles 'healthy'?
 curl -s http://127.0.0.1:8095/api/status | head -c 120 # "version":"9.7.0"
 ```
@@ -27,8 +42,10 @@ curl -s http://127.0.0.1:8095/api/status | head -c 120 # "version":"9.7.0"
 ```bash
 sudo /srv/railworld/scripts/rollback.sh
 ```
-- De tabel `mail_outbox` blijft dan bestaan; 9.6.2 gebruikt hem niet. Er gaat niets verloren.
-- Opnieuw bijwerken naar 9.7 slaat migratie 006 over (al toegepast).
+- De tabellen `mail_outbox` en `admin_alerts` blijven dan bestaan; 9.6.2 gebruikt ze niet. Er gaat niets verloren.
+- Opnieuw bijwerken naar 9.7 slaat migraties 006 en 007 over (al toegepast).
+- Zonder release-id kiest `rollback.sh` de release die in de lijst (op datum) vóór de actieve staat.
+  Na één update is dat de vorige versie. Bekijk bij twijfel eerst `rollback.sh --list` en geef de release-id mee.
 
 ## Na de update
 - In het hoofdmenu staat "9.7 · The Living Railway".
@@ -37,7 +54,26 @@ sudo /srv/railworld/scripts/rollback.sh
   - Er gaan geen testmails naar spelers.
 - De winkel blijft in dezelfde toestand; echte verkoop wordt niet geactiveerd.
 
-## Getest (Docker-sandbox in de ontwikkelomgeving, 2026-12-19)
+## Getest na P3 (Docker-sandbox in de ontwikkelomgeving, 2026-12-20)
+Zelfde sandbox `/srv/railworld` (niet Wheaterflow). Snapshot = hash per tabel (17 tabellen), `.env` zonder `RELEASE_ID`, configuratiebestanden en de lijst toegepaste migraties.
+
+1. `rollback.sh 20261219-151041` → 9.6.2 actief (rc=0). Migraties 001–006 (006 bleef van de P0-test).
+2. `update.sh` → 9.7 (`579eac3`): release `20261220-044102`, migratie 007 toegepast.
+   Alle tabelhashes, `.env` en configuratie identiek; het enige verschil in de snapshot is de extra migratie 007.
+   **Gevonden fout:** het script gaf rc=1 terwijl de update geslaagd was.
+   Oorzaak: in de opruimlus voor oude releases gaf de laatste vergelijking "onwaar" (de oudste release was de vorige release), en door `set -e` stopte het script vóór `exit 0`.
+   Hersteld in `deploy/scripts/update.sh` (de lus kan het resultaat niet meer beïnvloeden).
+3. `rollback.sh` (zonder id) → `20261219-191639` (de release die op datum vóór de actieve stond), rc=0. Snapshot identiek.
+4. `update.sh` → release `20261220-044157`, rc=0, migratie 007 niet opnieuw uitgevoerd. Snapshot identiek.
+5. Hertest van de fout: `rollback.sh 20261219-191639`, daarna `update.sh` met het herstelde script.
+   Dit is precies het geval waarin de oudste release de vorige is. Resultaat: rc=0, release `20261220-044442`.
+6. Na afloop:
+   - `/api/status`: versie 9.7.0, alle componenten `true`;
+   - `/api/admin/alerts` zonder login: 401;
+   - `admin_alerts` leeg; geen fouten in het API-logboek.
+   - Byte-identiek aan de werkkopie: `monitor.mjs`, `pdf.mjs`, `routes/admin.mjs`, `routes/store.mjs` (ook in de draaiende API-container), `mpClient.js`, `index.html`, `manifest.json`, `admin/index.html`.
+
+## Getest na P0 (Docker-sandbox in de ontwikkelomgeving, 2026-12-19)
 Dit is de sandbox `/srv/railworld` in de ontwikkelcontainer (PostgreSQL 16, API en nginx in Docker),
 **niet** de echte Wheaterflow-server. Er is geen belastingstest op productie gedaan.
 

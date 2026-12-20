@@ -1,5 +1,29 @@
 # Testoverzicht – RAILWORLD EUROPE 9.7 (in ontwikkeling; oudere secties onderaan)
 
+## 9.7 P3 – multiplayer-alpha, Control Center 4.0, Store 4.0, website 4.0 (2026-12-20, SwiftShader)
+
+| Onderdeel | Test | Resultaat |
+|---|---|---|
+| Unit tests | `npm test` | **514/514** geslaagd (na de laatste aanpassingen aan `mpClient`/`mpui`) |
+| Multiplayerserver | `multiplayer-server`: `npm test` | 8/8 geslaagd (o.a. rollen, snelheidslimieten, hervatten, `/health` zonder codes of namen) |
+| Multiplayer end-to-end | `e2e/mp97` (2 browsers, lokale server) | geslaagd in run 5 en 6. Eerdere runs faalden op de lobbychat en het herverbinden; die fouten zijn opgelost (zie hieronder). Gecontroleerd: lobby + chat, machinist en reiziger in dezelfde trein, treinsynchronisatie tijdens het rijden (s 2000 ↔ 1998), herverbinden na ~3,6 s, totalen in `/health`, 0 JS-fouten |
+| Belasting multiplayer | `multiplayer-server/tools/loadtest.mjs`, lokaal | tot 25 × 8 bots zonder fouten; zie `PERFORMANCE.md`. **Geen capaciteitsclaim** (één proces, geen netwerk) |
+| Platformserver | `platform-server`: `npm test` (PostgreSQL 16) | **52/52** geslaagd (volledige herhaling). Eerst faalde 1 test: de migratietest verwachtte alleen 006. Die verwachting is aangepast voor de nieuwe migratie 007; de test weigert nu ook een ongeldig meldingsniveau |
+| Control Center 4.0 | `cc97.test` (3), `e2e-cc97` (Playwright) | geslaagd. Meldingencontrole opende 3 echte meldingen in de container (o.a. schijf 93 % vol), 1 mail via het testtransport, bevestigen werkt; multiplayer- en softwareversiekaarten |
+| Store 4.0 | `store97.test` (3) | geslaagd: PDF alleen voor eigen bestellingen, beheer-PDF, boekhoudexport (betalingen +, terugbetalingen −) met auditlog; PDF visueel gecontroleerd |
+| Website 4.0 | `e2e-cc97` (zelfde run) | geslaagd: routes (175 rijen), treinen (196), handleiding met toetsenoverzicht; mobiel geen horizontale scroll |
+| Regressie spel | `journey93`, `pzb961`, `doors962`, `shunt92`, `xo92`, `career97`, `tram93`, `p2ui97` | alle geslaagd; pzb961 (Berlijn–Hannover ICE 3): 0 PZB-ingrepen, 0 keer HUD boven PZB, gelijk aan P0 |
+| Serverupdate en rollback | sandbox 9.6.2 → 9.7 → rollback → 9.7 (migratie 007) | geslaagd, gegevens identiek; **gevonden en hersteld:** `update.sh` gaf rc=1 na een geslaagde update. Zie `docs/UPDATE-97.md` |
+
+**Opgeloste fouten uit deze runs:**
+- herverbinden bleef hangen op tabbladen op de achtergrond (timers vertraagd) → de client probeert opnieuw bij versturen, `online` en `visibilitychange`;
+- dubbele herverbindingspoging na een mislukte poging → `onclose` herverbindt alleen vanuit `online`;
+- een belofte bleef hangen als de verbinding sloot vóór de welkomstboodschap → wordt nu afgewezen;
+- de lobbychat wiste getypte tekst bij elke nieuwe weergave → concept en focus blijven behouden;
+- de multiplayer-HUD overlapte het snelheidspaneel → verplaatst naar rechtsonder.
+
+Beelden, JSON en logboek: `docs/tests-9.7/p3/`.
+
 ## 9.7 P2 – loopbaan, maatschappij, leven, openbaar vervoer, Studio (2026-12-20, SwiftShader)
 
 | Onderdeel | Test | Resultaat |
