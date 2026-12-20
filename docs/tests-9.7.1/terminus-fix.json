@@ -1,0 +1,135 @@
+[
+ {
+  "route": "frankfurt-fulda",
+  "station": "frankfurt-main-hauptbahnhof",
+  "end": "head",
+  "result": "gecorrigeerd",
+  "removedM": 2262,
+  "dropped": {
+   "tunnels": 1,
+   "bridges": 1,
+   "sidings": 3,
+   "crossovers": 2
+  },
+  "dot": 0.87
+ },
+ {
+  "route": "frankfurt-nuernberg",
+  "station": "frankfurt-main-hauptbahnhof",
+  "end": "head",
+  "result": "gecorrigeerd",
+  "removedM": 2262,
+  "dropped": {
+   "tunnels": 1,
+   "bridges": 1,
+   "sidings": 4,
+   "crossovers": 2
+  },
+  "dot": 0.87
+ },
+ {
+  "route": "kassel-frankfurt",
+  "station": "frankfurt-main-hauptbahnhof",
+  "end": "tail",
+  "result": "gecorrigeerd",
+  "removedM": 1923,
+  "dropped": {
+   "tunnels": 1,
+   "bridges": 0,
+   "sidings": 0,
+   "crossovers": 0
+  },
+  "dot": -0.99
+ },
+ {
+  "route": "koeln-frankfurt",
+  "station": "frankfurt-main-hbf",
+  "end": "tail",
+  "result": "gecorrigeerd",
+  "removedM": 1962,
+  "dropped": {
+   "tunnels": 1,
+   "bridges": 0,
+   "sidings": 0,
+   "crossovers": 0
+  },
+  "dot": -0.87
+ },
+ {
+  "route": "muenchen-lindau",
+  "station": "munchen-hauptbahnhof",
+  "end": "head",
+  "result": "gecorrigeerd",
+  "removedM": 1906,
+  "dropped": {
+   "tunnels": 0,
+   "bridges": 0,
+   "sidings": 0,
+   "crossovers": 0
+  },
+  "dot": 1
+ },
+ {
+  "route": "muenchen-regensburg",
+  "station": "munchen-hauptbahnhof",
+  "end": "head",
+  "result": "gecorrigeerd",
+  "removedM": 1868,
+  "dropped": {
+   "tunnels": 0,
+   "bridges": 0,
+   "sidings": 0,
+   "crossovers": 0
+  },
+  "dot": 1
+ },
+ {
+  "route": "muenchen-salzburg",
+  "station": "munchen-hauptbahnhof",
+  "end": "head",
+  "result": "NIET gewijzigd: tracé loopt dwars door het kopstation (herrouteren nodig)",
+  "dot": -0.93
+ },
+ {
+  "route": "munchen-garmisch",
+  "station": "munchen-hbf",
+  "end": "head",
+  "result": "gecorrigeerd",
+  "removedM": 2823,
+  "dropped": {
+   "tunnels": 0,
+   "bridges": 0,
+   "sidings": 0,
+   "crossovers": 0
+  },
+  "dot": 1
+ },
+ {
+  "route": "nuernberg-muenchen",
+  "station": "munchen-hauptbahnhof",
+  "end": "tail",
+  "result": "gecorrigeerd",
+  "removedM": 1828,
+  "dropped": {
+   "tunnels": 0,
+   "bridges": 0,
+   "sidings": 0,
+   "crossovers": 0
+  },
+  "dot": -1
+ },
+ {
+  "route": "ulm-muenchen",
+  "station": "munchen-hauptbahnhof",
+  "end": "tail",
+  "result": "gecorrigeerd",
+  "removedM": 1848,
+  "dropped": {
+   "tunnels": 0,
+   "bridges": 0,
+   "sidings": 0,
+   "crossovers": 0
+  },
+  "dot": -1
+ }
+]
