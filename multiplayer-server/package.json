@@ -1,0 +1,10 @@
+{
+  "name": "railworld-multiplayer-server",
+  "version": "9.7.0-alpha",
+  "private": true,
+  "type": "module",
+  "description": "RailWorld Europe 9.7 Multiplayer Alpha: autoritatieve WebSocket-sessieserver (2-8 spelers). Alleen lokaal/sandbox; niet publiek uitrollen zonder toestemming.",
+  "scripts": { "start": "node src/main.mjs", "test": "node --test --test-concurrency=1 test/*.test.mjs", "load": "node tools/loadtest.mjs" },
+  "engines": { "node": ">=22" },
+  "dependencies": { "ws": "8.18.3" }
+}
