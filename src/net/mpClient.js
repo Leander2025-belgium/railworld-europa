@@ -6,7 +6,7 @@ export const DEFAULT_URL = (typeof location !== 'undefined' && location.protocol
 export const savedConn = () => { try { return JSON.parse(sessionStorage.getItem(KEY) || 'null'); } catch (e) { return null; } };
 const saveConn = (o) => { try { o ? sessionStorage.setItem(KEY, JSON.stringify(o)) : sessionStorage.removeItem(KEY); } catch (e) { /* privévenster */ } };
 export class MpClient {
-  constructor(url) { this.url = url; this.ws = null; this.h = new Map(); this.me = null; this.code = null; this.state = 'idle'; this.retry = 0; this.closedByUser = false; this.lobby = null; }
+  constructor(url, opts = {}) { this.url = url; this.openTimeout = opts.openTimeout ?? 10000; /* 9.7: handshake die vastloopt (geen open/fout/sluiten) */ this.ws = null; this.h = new Map(); this.me = null; this.code = null; this.state = 'idle'; this.retry = 0; this.closedByUser = false; this.lobby = null; }
   on(t, f) { if (!this.h.has(t)) this.h.set(t, []); this.h.get(t).push(f); return () => { const a = this.h.get(t); a.splice(a.indexOf(f), 1); }; }
   emit(t, m) { for (const f of this.h.get(t) || []) { try { f(m); } catch (e) { console.error(e); } } for (const f of this.h.get('*') || []) { try { f(m); } catch (e) { console.error(e); } } }
   // wachtend op een nieuwe poging? Ook bij elke verzendpoging (spellus) proberen: timers kunnen onder zware belasting of in een
@@ -14,14 +14,16 @@ export class MpClient {
   send(m) { if (this.ws?.readyState === 1) { this.ws.send(JSON.stringify(m)); return true; } this.kick(); return false; }
   kick() { if (this.state === 'reconnecting' && this.nextAt && Date.now() >= this.nextAt) this.attempt(); }
   open(first) { return new Promise((res, rej) => { let ws; try { ws = new WebSocket(this.url); } catch (e) { return rej(e); } this.ws = ws; this.state = 'connecting'; let done = false;
+    // zonder time-out bleef een vastgelopen verbindingspoging eeuwig 'connecting' (gezien in e2e/mp97); nu: afwijzen → volgende poging
+    const to = setTimeout(() => { if (done) return; done = true; if (this.ws === ws) this.ws = null; rej(Object.assign(new Error('Time-out bij verbinden met ' + this.url), { code: 'timeout' })); try { ws.close(); } catch (e) { /* al dicht */ } }, this.openTimeout);
     ws.onopen = () => ws.send(JSON.stringify(first));
     ws.onmessage = (e) => { let m; try { m = JSON.parse(e.data); } catch (er) { return; }
-      if (m.t === 'welcome') { this.me = m.you; this.code = m.code; this.state = 'online'; this.retry = 0; this.lobby = m; saveConn({ url: this.url, code: m.code, token: m.you.token }); if (!done) { done = true; res(m); } }
-      else if (m.t === 'err' && !done) { done = true; rej(Object.assign(new Error(m.msg), { code: m.code })); ws.close(); return; }
+      if (m.t === 'welcome') { this.me = m.you; this.code = m.code; this.state = 'online'; this.retry = 0; this.lobby = m; saveConn({ url: this.url, code: m.code, token: m.you.token }); if (!done) { done = true; clearTimeout(to); res(m); } }
+      else if (m.t === 'err' && !done) { done = true; clearTimeout(to); rej(Object.assign(new Error(m.msg), { code: m.code })); ws.close(); return; }
       if (m.t === 'lobby') this.lobby = { ...this.lobby, ...m }; if (m.t === 'kicked') { this.closedByUser = true; saveConn(null); } this.emit(m.t, m); };
-    ws.onerror = () => { if (!done) { done = true; rej(new Error('Geen verbinding met ' + this.url)); } };
-    ws.onclose = (e) => { if (!done) { done = true; rej(Object.assign(new Error('Verbinding gesloten (' + e.code + ')'), { code: 'closed' })); }
-      if (this.ws !== ws) return; // een oudere verbinding: niets aan de huidige toestand wijzigen
+    ws.onerror = () => { if (!done) { done = true; clearTimeout(to); rej(new Error('Geen verbinding met ' + this.url)); } };
+    ws.onclose = (e) => { clearTimeout(to); if (!done) { done = true; rej(Object.assign(new Error('Verbinding gesloten (' + e.code + ')'), { code: 'closed' })); }
+      if (this.ws !== ws || this.state === 'reconnecting') return; // oudere verbinding of mislukte poging (wachttijd loopt al): toestand niet overschrijven
       const was = this.state; this.state = 'offline'; this.emit('close', { code: e.code });
       // alleen na een geslaagde aanmelding hier opnieuw verbinden; mislukte pogingen lopen via de catch in attempt()
       if (was === 'online' && !this.closedByUser && this.code && this.me && e.code !== 4001) this.reconnect(); }; }); }

@@ -47,6 +47,7 @@ export function installMpGame(app, g, client, start) {
   ];
   g.mpRoute = (r) => { if (role === 'dispatcher') client.send({ t: 'route', ...r }); };
   const prevFrame = app.onFrame; app.onFrame = (dt) => { prevFrame?.(dt); if (app.game !== g) return; const now = performance.now();
+    client.kick(); // 9.7: ook een stilstaande speler (die niets verstuurt) probeert op tijd opnieuw te verbinden, zelfs als timers vertraagd zijn
     for (const o of others.values()) if (o.pos) o.mesh.position.set(o.pos.x - ORIGIN.x, o.pos.y, o.pos.z - ORIGIN.z);
     if (role === 'driver' && g.playerTrain && now - st.lastTrain > 100) { st.lastTrain = now; const sim = g.playerTrain; client.send({ t: 'train', s: +sim.sFront.toFixed(2), v: +Math.abs(sim.phys.v).toFixed(3) });
       const dtg = sim.doorTarget ? 1 : 0; if (st.doorSeen == null) st.doorSeen = dtg; if (dtg !== st.doorSeen) { st.doorSeen = dtg; client.send({ t: 'doors', open: !!dtg }); } }

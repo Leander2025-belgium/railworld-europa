@@ -160,3 +160,12 @@ test('multimodale planner: tramrit direct en met overstap (Gent), trein → te v
   assert.ok(r.legs.slice(2).every(l => l.kind === 'tram') && r.legs.length >= 3); assert.ok(r.legs[2].dep >= r.legs[0].arr + 120, 'overstaptijd trein → tram');
   const none = plan({ ...g, world: { city: { trams: [], cities: [] } } }, ui, 0, y.name); assert.ok(none.error);
 });
+
+test('9.7: alleen steden met OV-data vragen data/world/transit op (geen 404 voor Brugge e.d.)', async () => {
+  const { TRANSIT_CITIES, loadTransit } = await import('../src/city/cityLayer.js');
+  const files = fs.readdirSync('data/world/transit').filter(f => f.endsWith('.json')).map(f => f.slice(0, -5)).sort();
+  assert.deepEqual([...TRANSIT_CITIES].sort(), files, 'lijst = bestanden in data/world/transit');
+  const calls = []; const old = globalThis.fetch; globalThis.fetch = async (u) => { calls.push(String(u)); return { ok: false }; };
+  try { assert.equal(await loadTransit({ id: 'brugge' }, 'http://x/'), null); assert.equal(calls.length, 0, 'geen verzoek voor Brugge'); }
+  finally { globalThis.fetch = old; }
+});

@@ -131,7 +131,11 @@ export { cityAssets };
 
 // 9.7: data/world/transit/<stad>.json (tools/transit/osm-lines.mjs) → lijnen in lokale coördinaten; korte depot-/keervarianten
 // (< 1,5 km of < 3 haltes) en dubbele varianten vallen weg
+// Alleen steden waarvoor tools/transit/osm-lines.mjs een bestand maakte (getest tegen data/world/transit/ in tests/p2_97);
+// andere steden (bv. Brugge) vragen niets op, dus geen 404 bij elke stadslading.
+export const TRANSIT_CITIES = ['antwerpen', 'brussel', 'gent', 'luik'];
 export async function loadTransit(city, base = '') {
+  if (!TRANSIT_CITIES.includes(city?.id)) return null;
   let d; try { const r = await fetch(new URL(`data/world/transit/${city.id}.json`, base || location.href)); if (!r.ok) return null; d = await r.json(); } catch (e) { return null; }
   return transitFromData(city, d);
 }
