@@ -7,7 +7,7 @@ Voortgang per onderdeel: `docs/PROGRESS-97.md`.
 - multiplayer voorbereid maar standaard uit (`scripts/multiplayer.sh`, nginx-route `/mp` geeft 404 tot `public on`; `docs/MULTIPLAYER-97.md`);
 - desktop-app 9.7.0;
 - `update.sh` geeft geen foutcode meer na een geslaagde update;
-- `.env.example` vermeldt de 9.7-instellingen.
+- `deploy/.env.example` (sjabloon zonder geheimen) stond door `.gitignore` niet in de repository, waardoor `install.sh` vanuit een git-checkout faalde. Het staat er nu in, met de 9.7-instellingen.
 
 **Living Passengers 7.0** (`src/passengers/ledger.js`, `crowd.js`, `trainPax.js`)
 - Persistent reizigersregister: herkomst, bestemming, overstap, klasse, leeftijdscategorie, bagage, uiterlijk, zitplaats of staanplaats en ticket blijven de hele rit behouden.
