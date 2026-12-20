@@ -5,11 +5,12 @@ import * as THREE from 'three';
 import { DepartureWatch } from './departure.js';
 import { Cab, cabLang, gsmrReply, GSMR_TXT } from '../trains/cab.js';
 import { buildInterior, floorAt as interiorFloorAt } from '../trains/interior.js';
-import { PZB, LZB, SIFA, NationalATP, atpFor, zugartFor } from '../signalling/protection.js';
+import { PZB, LZB, SIFA, NationalATP, atpFor, zugartFor, PZB_RESTR } from '../signalling/protection.js';
 import { speedAuthority, aiAuthority, protectionAuthority } from '../signalling/authority.js';
 import { adviseBrake } from './brakeAdvisor.js';
 import { atpForPosition, ATP92, NEW_SYSTEMS } from '../signalling/systems.js';
 import { targetsAhead, currentLimit, aiControl, limitAt } from '../traffic/driverAI.js';
+import { estimateStops } from './eta.js';
 import { DriveReport } from './scoring.js';
 import { Startup, levelOf } from './coldStart.js';
 import { buildConsist, CouplerChain, trackIrregularity, switchShock } from '../physics/consist.js';
@@ -355,12 +356,15 @@ export function installDriver(game) {
     return rows.sort((a, b) => d * (a.s - b.s)).slice(0, 9);
   }
   // 9.0 Driving HUD: ritgegevens uit de simulatie (haltes, seinen, snelheidsprofiel). Profiel/lijsten 2× per seconde (spel-tijd).
-  let tripCache = null, tripT = -1;
+  let tripCache = null, tripT = -1, etaCache = null, etaT = -1e9;
   function tripData(tg) {
     if (tripCache && Math.abs(game.t - tripT) < 0.5) return tripCache; tripT = game.t;
     const s0 = sim.sFront, d = sim.dir, R = game.route, L = R.length || R.L || 1e9, range = 20000, dly = sim.delay || 0; // 9.5: 20 km vooruit
+    // 9.7.1 Timetable 6.0: dynamische ETA (rijtijd vanaf hier), elke 3 s herberekend
+    if (!etaCache || Math.abs(game.time - etaT) > 3 || etaCache.idx !== sim.stopIdx) { etaT = game.time; let list = []; try { list = estimateStops(game, sim, (s) => limitAt(game.ctx, sim, s)); } catch (e) { console.warn('eta', e.message); } etaCache = { idx: sim.stopIdx, list }; }
+    const etaBy = new Map(etaCache.list.map(e => [e.i, e]));
     const stops = []; for (let i = sim.stopIdx; i < sim.run.stops.length; i++) { if (sim.served.has(i)) continue; const x = sim.run.stops[i]; const dist = d * (x.s - s0); if (dist < -400) continue;
-      stops.push({ name: x.name, id: x.station, dist, arr: x.arr ?? null, dep: x.dep ?? null, track: (sim.assign[x.station] || {}).no || x.track || '', eta: x.arr != null ? x.arr + dly : (x.dep != null ? x.dep + dly : null) }); }
+      const e = etaBy.get(i); stops.push({ name: x.name, id: x.station, dist, arr: x.arr ?? null, dep: x.dep ?? null, track: (sim.assign[x.station] || {}).no || x.track || '', eta: e ? (e.arr ?? e.dep) : (x.arr != null ? x.arr + dly : (x.dep != null ? x.dep + dly : null)), etaDep: e?.dep ?? null, etaLow: !!e?.low, early: !!e?.early }); }
     const passing = game.infra.stations.filter(st => { const dd = d * (st.s - s0); return dd > 0 && dd < range && !sim.run.stops.some(x => x.station === st.id); }).map(st => ({ name: st.name, dist: d * (st.s - s0) }));
     const sigs = game.infra.mainSignalsAhead(s0, d, sim.assign, range).slice(0, 6).map(x => ({ aspect: x.sg.aspect, dist: x.dist, speed: x.sg.speed ?? null, kind: x.sg.kind, name: x.sg.name || x.sg.label || '' }));
     const limits = tg.filter(g => g.kind === 'limit' || g.kind === 'tsr' || g.kind === 'switch').sort((a, b) => a.dist - b.dist).slice(0, 6).map(g => ({ v: Math.round(g.v), dist: g.dist, kind: g.kind }));
@@ -369,6 +373,15 @@ export function installDriver(game) {
     tripCache = { id: sim.id, dest: sim.run.dest || stops[stops.length - 1]?.name || '', type: spec.name || spec.id || '', vmax: spec.phys.vmax, stops, passing, sigs, limits, prof, profStep: 100, gr, grStep: 200, range };
     return tripCache;
   }
+  // 9.7.1: restrictieve PZB-bewaking met de LIVE waarden (welke frequentie, Zugart, toegestane snelheid en resterende afstand)
+  // i.p.v. een vaste tekst '45 km/h' (die ook verscheen terwijl de 500 Hz-bewaking 25 km/h oplegde)
+  function restrInfo() {
+    const R = PZB_RESTR, in500 = !!pzb.m500, hz = in500 ? 500 : 1000, v = in500 ? R.v500 : R.v1000;
+    const rest = Math.round(in500 ? Math.max(0, R.d500 - pzb.m500.dist) : Math.max(0, R.d1000 - (pzb.m1000?.dist || 0)));
+    const then = in500 && pzb.m1000 ? { v2: R.v1000, rest2: Math.round(Math.max(0, R.d1000 - pzb.m1000.dist)) } : null;
+    return { hz, v, rest, za: pzb.zugart, then: !!then, ...(then || {}) };
+  }
+  game.pzbRestrInfo = () => pzb.restrictive ? restrInfo() : null;
   // 9.6.1: Speed Authority, remadvies, noodremdiagnose (dynamische herstelprocedure), logboek en Beginner-uitleg voor de HUD
   function hud961(sig) {
     const ph = sim.phys, v = Math.abs(ph.v), A = game.auth, vk = v * 3.6;
@@ -386,7 +399,7 @@ export function installDriver(game) {
       if (lzb.emergency) steps.push({ code: 'diag.stepLzb' });
       if (emergencyLatch && !pzb.emergency && !nat?.emergency && sifa.state !== 'brake' && !lzb.emergency) steps.push({ code: v < 0.1 ? 'diag.stepLatch' : 'diag.stepStop' });
       if (ph.hl < 4.8) steps.push({ code: 'diag.stepRefill', hl: ph.hl.toFixed(1) });
-      if (!nat && pzb.restrictive) steps.push({ code: 'diag.stepRestr', rest: Math.round(pzb.limitInfo().restDist || 0) });
+      if (!nat && pzb.restrictive) { const r = restrInfo(); steps.push({ code: r.then ? 'diag.stepRestr500' : 'diag.stepRestr', ...r }); }
       if (!steps.length) steps.push({ code: 'diag.stepReady' });
       diag = { ...G, steps, hl: ph.hl, c: ph.c, tracBlocked: !!ph.ctl.emergency || !startup.tractionAllowed(D), emergency: !!ph.ctl.emergency };
     }
@@ -395,7 +408,7 @@ export function installDriver(game) {
     if (driveMode === 'beginner') {
       if (!nat && !pzb.suppressed) { const L = pzb.limitInfo(), fr = pzb.canFrei(ph.v);
         if (pzb.emergency) hint = { code: 'hint.pzbTrip' };
-        else if (pzb.restrictive) hint = { code: 'hint.restr', rest: Math.round(L.restDist || 0) };
+        else if (pzb.restrictive) { const r = restrInfo(); hint = { code: r.then ? 'hint.restr500' : 'hint.restr', ...r }; }
         else if (L.zone === '500') hint = { code: 'hint.pzb500', v: Math.round(L.v), end: L.end?.v };
         else if (L.zone === '1000') hint = fr.ok && (!sig || sig.sg.aspect !== 'Hp0') ? { code: 'hint.freiOk' } : { code: 'hint.pzb1000', v: Math.round(L.v), end: L.end?.v, sec: Math.ceil(L.end?.sec || 0) }; }
       else if (lzb.active) hint = { code: 'hint.lzb' };

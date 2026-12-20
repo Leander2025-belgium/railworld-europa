@@ -186,7 +186,8 @@ export class Game {
   // ---------------- spelertrein ----------------
   preparePlayerRun(cfg) {
     const spec = this.catalog.byId[cfg.trainId]; const inf = this.infra; const dir = cfg.dir || 1;
-    const from = cfg.from, to = cfg.to && !inf.stationById[cfg.to] ? (inf.stations.find(s => s.id.endsWith(':' + cfg.to))?.id || cfg.to) : cfg.to; // reis-id's: dubbele stations krijgen 'route:station'
+    const ps = inf.stations.filter(s => s.passenger).sort((a, b) => dir * (a.s - b.s)); // 9.7.1: zonder vertrekstation (bv. scripts) → eerste station in rijrichting i.p.v. een rit zonder haltes die meteen eindigt
+    const from = inf.stationById[cfg.from] ? cfg.from : (ps[0] || inf.stations[0])?.id, to = cfg.to && !inf.stationById[cfg.to] ? (inf.stations.find(s => s.id.endsWith(':' + cfg.to))?.id || cfg.to) : cfg.to; // reis-id's: dubbele stations krijgen 'route:station'
     // bestaande rit van dit materieel die vanaf 'from' vertrekt
     let best = null;
     for (const r of this.runs) { if ((r.baseTypeId || r.typeId) !== cfg.trainId || r.dir !== dir || r.cancelled) continue; const k = r.stops.findIndex(s => s.station === from); if (k < 0 || r.stops[k].dep == null) continue; const dep = r.stops[k].dep; if (dep >= this.time + 60 && (!best || dep < best.dep)) best = { r, k, dep }; }

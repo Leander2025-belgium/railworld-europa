@@ -72,3 +72,21 @@ test('9.7.1 Geometry 4.0: detector vindt de keerlus in de brondata Köln–Frank
   assert.equal(F.terminus, 'tail'); assert.ok(F.bufferS > F.s && R.L - F.s < 300, 'perron vóór het stootjuk'); assert.ok(c.score >= 0 && c.score <= 100);
   for (const t of R.tunnels) assert.ok(!(t.s0 < F.s + 150 && t.s1 > F.s - 150), 'Frankfurt Hbf ligt niet in de S-Bahn-tunnel');
 });
+test('9.7.1 Timetable 6.0: dynamische ETA – voorspeld vs. gereden door de AI-machinist, geen "2,7 km maar een uur later"', async () => {
+  const { buildWorld, buildTraffic } = await import('./simHarness.mjs'); const { estimateStops, runTimes } = await import('../src/gameplay/eta.js'); const { limitAt } = await import('../src/traffic/driverAI.js');
+  const ratios = [];
+  for (const id of ['koeln-frankfurt', 'hamburg-hannover']) {
+    const w = buildWorld(id); const { tr } = buildTraffic(w, 9 * 3600); const game = { time: tr.time, ctx: w.ctx, infra: w.infra };
+    const cands = tr.trains.filter(t => !t.run.freight && t.state === 'run' && t.nextStop).slice(0, 6), E = new Map();
+    for (const t of cands) { const e = estimateStops(game, t, (s) => limitAt(w.ctx, t, s)).find(x => x.arr != null); if (!e) continue; E.set(t, { e, idx: t.stopIdx, t0: tr.time });
+      const dist = Math.abs(w.infra.stationById[e.station].s - t.sFront); if (dist < 5000) assert.ok(e.arr - tr.time < 600, `${t.id}: ${Math.round(dist)} m maar ETA +${Math.round(e.arr - tr.time)} s`);
+      const nx = t.run.stops[e.i]; if (e.dep != null && nx.dep != null) assert.ok(e.dep >= nx.dep, 'nooit vroeger vertrekken dan gepland'); }
+    const act = new Map(); for (let k = 0; k < 7200 && act.size < E.size; k++) { tr.step(0.5); for (const [t, x] of E) if (!act.has(t) && (t.state === 'dwell' || t.stopIdx > x.idx)) act.set(t, tr.time); }
+    for (const [t, x] of E) if (act.has(t)) ratios.push((x.e.arr - x.t0) / (act.get(t) - x.t0));
+  }
+  assert.ok(ratios.length >= 8, 'genoeg treinen gemeten: ' + ratios.length); const within = ratios.filter(r => Math.abs(r - 1) <= 0.2).length;
+  assert.ok(within / ratios.length >= 0.75, `ETA binnen 20 %: ${within}/${ratios.length} (${ratios.map(r => r.toFixed(2)).join(' ')})`);
+  // rijtijd neemt toe met de afstand en daalt met een hogere toegestane snelheid
+  const spec = rd('trains.json').trains.find(t => t.id === 'ice3'); const a = runTimes({ spec, s0: 0, v0: 0, dir: 1, marks: [10000, 20000], limit: () => 300 }), b = runTimes({ spec, s0: 0, v0: 0, dir: 1, marks: [10000, 20000], limit: () => 160 });
+  assert.ok(a[1] > a[0] && b[0] > a[0] && b[1] > a[1]);
+});
