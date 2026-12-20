@@ -60,7 +60,7 @@
 - Wheaterflow- en OVFlow-apps ontbreken (geen API-documentatie).
 
 ### 9.7 P3
-- Multiplayer-alpha: alleen lokaal/sandbox getest, geen publieke server, geen capaciteitsclaim. Elke client simuleert het
+- Multiplayer-alpha: alleen lokaal/sandbox getest. Op de server voorbereid maar standaard uit (`docs/MULTIPLAYER-97.md`). Geen accountkoppeling (toegang via sessiecode), geen capaciteitsclaim. Elke client simuleert het
   AI-verkeer zelf (zelfde seed); alleen de rijwegen van een menselijke treindienstleider worden gerepliceerd, de automatische
   treindienstleiding kan per client afwijken. Geen matchmaking, vrienden of spraak; geen gedeelde stadswereld.
 - Op een niet-actief (achtergrond)tabblad vertraagt de browser timers; opnieuw verbinden gebeurt dan zodra het tabblad

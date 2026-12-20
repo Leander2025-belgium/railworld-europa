@@ -17,10 +17,10 @@
 | `ALERT_BACKUP_MAX_HOURS` | 30 | melding als de laatste geslaagde back-up ouder is |
 | `ALERT_MAIL_FAILED` | 1 | melding vanaf zoveel definitief mislukte mails in 24 uur |
 | `ALERT_INTERVAL_MIN` | 5 | hoe vaak de controle loopt (minuten) |
-| `MP_STATUS_URL` | (leeg) | `/health`-adres van een multiplayerserver; leeg = de kaart toont "niet ingesteld" |
+| `MP_STATUS_URL` | (leeg) | wordt door `scripts/multiplayer.sh` gezet; leeg = de kaart toont "niet ingesteld" |
 
 Meldingen worden één keer per storing gemaild naar beheerders met een bevestigd e-mailadres, alleen als SMTP ingesteld is.
-**De multiplayerserver (`multiplayer-server/`) wordt door `update.sh` niet geïnstalleerd of gestart.** Die is een lokale alpha (zie `multiplayer-server/README.md`).
+**Multiplayer blijft uit.** `update.sh` zet de bestanden klaar, maar bouwt of start niets, en `/mp` geeft 404. Activeren gaat in twee aparte stappen: zie `docs/MULTIPLAYER-97.md`.
 
 **Wat je niet hoeft te doen:**
 - Je hoeft niet opnieuw te installeren.
@@ -94,3 +94,49 @@ Dit is de sandbox `/srv/railworld` in de ontwikkelcontainer (PostgreSQL 16, API 
 
 Niet getest in de sandbox: inloggen en een echte SMTP-verzending (er is geen SMTP-server ingesteld).
 De mailwachtrij zelf is getest in `platform-server/test/mail97.test.mjs` met het testtransport.
+
+## SMTP instellen (e-mail voor verificatie, wachtwoordherstel, bestellingen en storingsmeldingen)
+De SMTP-gegevens komen alleen uit `/srv/railworld/.env` (rechten 600). Ze staan nooit in de repository, en het Control Center kan ze niet wijzigen.
+Gebruik de gegevens van je eigen mailprovider; er zijn geen gegevens ingevuld of verzonnen.
+```bash
+sudo nano /srv/railworld/.env
+#   MAIL_TRANSPORT=smtp
+#   SMTP_HOST=<smtp-server van je provider>
+#   SMTP_PORT=587            # 587 = STARTTLS (SMTP_SECURE=false); 465 = TLS vanaf de start (SMTP_SECURE=true)
+#   SMTP_SECURE=false
+#   SMTP_USER=<gebruikersnaam>
+#   SMTP_PASS=<wachtwoord of app-wachtwoord>
+#   MAIL_FROM=RailWorld Europe <no-reply@<jouw-domein>>
+sudo docker compose -p railworld --project-directory /srv/railworld -f /srv/railworld/docker-compose.yml --env-file /srv/railworld/.env up -d api
+sudo /srv/railworld/scripts/status.sh
+```
+**Daarna controleren:** Control Center → E-mail.
+- Transport moet "smtp" tonen.
+- Klik op "Testbericht naar mijn adres". Dat gaat alleen naar je eigen beheerdersadres.
+- Bij een fout toont de pagina de oorzaak (auth, DNS, time-out, TLS …) zonder het wachtwoord.
+- Mislukte berichten worden automatisch opnieuw geprobeerd en kunnen ook met "Nu opnieuw" verstuurd worden.
+
+**Tip voor de bezorgbaarheid** (bij je DNS-beheer, niet op de server): SPF, DKIM en DMARC voor het afzenderdomein, volgens de instructies van je mailprovider.
+
+## Nieuwe Windows- en Linux-installatiebestanden publiceren (9.7.0)
+De installers worden gebouwd door GitHub Actions. Ze worden **niet** als publieke GitHub-release gepubliceerd, maar alleen via het Download Center van je server met licentiecontrole.
+1. **Bouwen:** GitHub → Actions → "Build Factory" → Run workflow (branch `main`).
+   - `server` = de publieke https-URL van je RailWorld-site.
+   - `zip` = uit (geen publieke volledige ZIP).
+   - De workflow test de installers echt: installeren, starten, verwijderen; Windows, en Linux voor AppImage en DEB.
+2. **Downloaden:** open de geslaagde run (7 dagen beschikbaar) en download de artefacten:
+   - `windows`: `RailWorld-Europe-9.7.0-Setup-x64.exe`;
+   - `linux`: de AppImage en de `.deb` (versie 9.7.0);
+   - `checksums-and-manifest`: `SHA256SUMS` en `manifest.json`.
+   Controleer:
+   - `manifest.json` toont versie `9.7.0` en de commit van `main`;
+   - de samenvatting van de run meldt **geen** "TESTBUILD" en alle starttests met ✅;
+   - codesignering staat niet ingesteld, dus Windows toont "Onbekende uitgever".
+3. **Uploaden:** Control Center → Downloads → Nieuwe release → versie `9.7.0`.
+   - Upload per platform het bestand.
+   - De server berekent de SHA-256; vergelijk die met `SHA256SUMS`.
+4. **Publiceren:** klik op Publiceren. Spelers met het recht `downloads:desktop` zien de nieuwe versie op de downloadpagina.
+   De vorige versie kun je daarna intrekken (met een reden).
+
+**Let op:** zolang de repository publiek is, kan elke ingelogde GitHub-gebruiker de artefacten van een run downloaden.
+Het installatiepakket bevat alleen de basisgame; betaalde pakketten komen na het inloggen van de server. Zie `docs/DESKTOP-95.md`.

@@ -1,4 +1,6 @@
-# RailWorld multiplayer-alpha (9.7) – alleen lokaal / sandbox
+# RailWorld multiplayer-alpha (9.7)
+
+Op je eigen server: standaard **uit**. Inschakelen gaat in twee stappen (intern, daarna publiek) met `scripts/multiplayer.sh`; zie `docs/MULTIPLAYER-97.md`.
 
 Autoritatieve WebSocket-sessieserver voor de multiplayer-alpha. **Niet publiek draaien zonder uitdrukkelijke toestemming
 van de eigenaar.** Er is geen publieke server en er is geen spelerscapaciteit geclaimd: de belastingstest
@@ -18,6 +20,7 @@ In de game: hoofdmenu → 👥 Multiplayer (alpha) → server-URL `ws://localhos
 | `MP_ALLOWED_ORIGINS` | – (alleen http(s)://localhost en 127.0.0.1) | kommagescheiden lijst toegelaten origins |
 | `MP_MAX_SESSIONS` | 50 | maximaal aantal sessies |
 | `MP_TRAINS` | `../data/trains.json` | treinen (vmax voor de snelheidscontrole) |
+| `MP_TRUST_PROXY` | – | `1` = achter de eigen nginx: limiet per IP op het echte client-IP (`X-Real-IP`). Zonder deze instelling wordt de header genegeerd |
 
 ## Wat de server bewaakt
 - Rollen: 1 machinist, 1 treindienstleider, 2 conducteurs, maximaal 8 spelers; de host start pas als iedereen klaar is.

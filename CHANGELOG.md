@@ -1,7 +1,13 @@
 # Changelog
 
-## 9.7 – THE LIVING RAILWAY REVOLUTION (branch `living-railway-97`, in ontwikkeling; geen publieke volledige ZIP)
-Voortgang per onderdeel: `docs/PROGRESS-97.md`. Niet naar `main` gemerged zonder toestemming van de eigenaar.
+## 9.7 – THE LIVING RAILWAY REVOLUTION (branch `living-railway-97`, met toestemming van de eigenaar naar `main` gemerged op 2026-12-20; geen publieke volledige ZIP)
+Voortgang per onderdeel: `docs/PROGRESS-97.md`.
+
+**Serverdeploy (bij de merge):**
+- multiplayer voorbereid maar standaard uit (`scripts/multiplayer.sh`, nginx-route `/mp` geeft 404 tot `public on`; `docs/MULTIPLAYER-97.md`);
+- desktop-app 9.7.0;
+- `update.sh` geeft geen foutcode meer na een geslaagde update;
+- `.env.example` vermeldt de 9.7-instellingen.
 
 **Living Passengers 7.0** (`src/passengers/ledger.js`, `crowd.js`, `trainPax.js`)
 - Persistent reizigersregister: herkomst, bestemming, overstap, klasse, leeftijdscategorie, bagage, uiterlijk, zitplaats of staanplaats en ticket blijven de hele rit behouden.

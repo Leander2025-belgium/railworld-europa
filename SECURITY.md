@@ -4,7 +4,7 @@ Uitgebreide beveiligingsdocumentatie van het platform: `docs/SECURITY-94.md` en 
 Dit bestand somt op wat 9.7 aan de beveiliging verandert.
 
 ## Mail 2.0 (platformserver)
-- **Geen geheimen in de repository.** SMTP-gegevens komen alleen uit omgevingsvariabelen of het beveiligde Control Center.
+- **Geen geheimen in de repository.** SMTP-gegevens komen alleen uit `/srv/railworld/.env` (of `SMTP_PASS_FILE`); het Control Center toont alleen de status en verstuurt een testbericht naar de beheerder zelf.
   Er zijn geen SMTP-gegevens verzonnen of ingesteld.
 - **Testmail alleen naar de beheerder zelf.** `POST /api/admin/mail/test` stuurt uitsluitend naar het e-mailadres van de
   ingelogde beheerder, schrijft een auditregel en geeft alleen het gemaskeerde adres terug.
