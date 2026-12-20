@@ -359,6 +359,7 @@ table.manual td:first-child { opacity: .75; padding-right: 10px; }
 #dhud.lvl-beginner .dh-legend{opacity:.85;font-size:.9em}
 #dhud.lvl-expert .dh-legend,#dhud.lvl-expert .dh-hint{display:none}
 #dhud.lvl-immersive .dh-panel{display:none}
+body.hudImmersive #keyBar{display:none}
 #dhud .dh-lvl{font-size:.75em;font-weight:600;padding:0 5px;border-radius:5px;background:#1d3550;color:#cfe3f7}
 @media (pointer: coarse){#dhud .dh-tools button{min-width:2.2em;line-height:1.8}#dhud .dh-rs{width:22px;height:22px;margin-top:-22px}}
 .saveStat{margin:4px 0 10px;padding:6px 10px;border-radius:8px;background:#1a2230;font-size:.92em}.saveStat.ok{border-left:4px solid #2fbf6f}.saveStat.bad{border-left:4px solid #e04040;color:#ffb3ad}.saveStat.warn{border-left:4px solid #f0c400}

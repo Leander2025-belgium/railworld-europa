@@ -15,6 +15,7 @@ import { Vertical } from './vertical.js';
 import { boardLabels } from '../gameplay/announce.js';
 import { drawHallBoard, drawPlatformBoard } from './boards.js';
 import { buildConcourse } from './concourse.js';
+import { releaseRender } from '../rendering/release.js';
 // loketten en winkels per land (5.0): geen DB-branding meer in België, Nederland, Frankrijk, ...
 const BRAND = { DE: ['DB Reisezentrum', '#ec0016', ['Bäckerei', 'Kiosk']], AT: ['ÖBB Reisezentrum', '#e2002a', ['Bäckerei', 'Trafik']], CH: ['SBB Reisezentrum', '#eb0000', ['Bäckerei', 'Kiosk']], BE: ['NMBS Tickets & Info', '#0069b4', ['Bakkerij', 'Dagbladhandel']], NL: ['NS Service', '#ffc917', ['Bakkerij', 'Kiosk']], FR: ['SNCF Boutique', '#82be00', ['Boulangerie', 'Presse']], LU: ['CFL Guichet', '#0099d8', ['Boulangerie', 'Presse']], DK: ['DSB Billetsalg', '#b41730', ['Bageri', 'Kiosk']] };
 
@@ -385,7 +386,7 @@ export class StationView {
     const sg = ((b.x - a.x) * (p1.x - p0.x) + (b.z - a.z) * (p1.z - p0.z)) >= 0 ? 1 : -1;
     return portalFreeX(R.tunnels, st.s, sg, cx, len, (st.platLen || st.platformLen || 200) / 2); }
   toWorld(x, y, z, out = {}) { const c = Math.cos(this.yaw), s = Math.sin(this.yaw); out.x = this.ox + x * c + z * s; out.z = this.oz - x * s + z * c; out.y = this.oy + y; return out; }
-  dispose() { this.disposed = true; for (const i of this.animInst) this.A?.release(i); unanchor(this.group); this.scene.remove(this.group); this.group.traverse(o => { if (o.isInstancedMesh && o.userData.asset) { o.dispose(); return; } if (o.isMesh && o.geometry && !o.geometry.userData.shared) o.geometry.dispose(); }); for (const t of this.textures) t.dispose(); }
+  dispose() { this.disposed = true; for (const i of this.animInst) this.A?.release(i); unanchor(this.group); this.scene.remove(this.group); this.group.traverse(o => { if (o.isInstancedMesh && o.userData.asset) { o.dispose(); return; } if (o.isMesh && o.geometry && !o.geometry.userData.shared) o.geometry.dispose(); }); releaseRender(this.group); for (const t of this.textures) t.dispose(); }
 }
 const fmtHM = (t) => { t = Math.floor(((t % 86400) + 86400) % 86400); return String(Math.floor(t / 3600)).padStart(2, '0') + ':' + String(Math.floor(t / 60) % 60).padStart(2, '0'); };
 // 9.7.1: zuivere functie (getest): lokale x van het gebouwmidden zodat geen portaal binnen 25 m van het gebouw ligt; null = geen plek

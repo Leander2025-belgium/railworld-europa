@@ -421,7 +421,13 @@ export class UI {
     document.querySelectorAll('.answer[data-i]').forEach(b => b.onclick = () => this.app.transfer(opts[+b.dataset.i])); $('#xfX').onclick = () => { this.closeModal(); g.paused = false; };
   }
   // 9.7.1 pauzemenu: snel opslaan + echte opslagstatus (teruggelezen en gecontroleerd), handmatige slots, hulp, menu
-  saveStatusHtml() { const A = this.app, L = A.lastSave, ago = (ms) => { const s = Math.round(ms / 1000); return s < 60 ? s + ' s' : Math.round(s / 60) + ' min'; }, tx = (k, nl) => { const v = t(k); return v === k ? nl : v; };
+  cloudStatusHtml() { const c = this.app.cloud, tx = (k, nl) => { const v = t(k); return v === k ? nl : v; }; // 9.7.1: cloudstatus in het pauzemenu (alleen echte CloudSave-toestand)
+    if (!c) return `<p class="saveStat" id="pCloud">💾 ${tx('pause.localOnly', 'Alleen lokaal opgeslagen (geen Cloud Save actief)')}</p>`;
+    const i = c.info(), off = globalThis.__RW_ONLINE?.mode === 'offline' || i.state === 'offline';
+    const [cls, msg] = i.state === 'conflict' ? ['bad', '⚠ ' + tx('pause.cloudConflict', 'Cloud: conflict – open ☁ om te kiezen')] : i.state === 'syncing' ? ['', '☁ ' + tx('pause.cloudSyncing', 'Cloud: synchroniseren…')] : i.state === 'error' ? ['bad', '✖ ' + tx('pause.cloudFailed', 'Cloud: synchronisatie mislukt') + (i.error ? ' (' + String(i.error).replace(/[<>&]/g, '') + ')' : '')] : off ? ['warn', '☁ ' + tx('pause.cloudOffline', 'Cloud: offline – wordt later geüpload')] : i.dirty ? ['warn', '☁ ' + tx('pause.cloudDirty', 'Cloud: lokale wijzigingen nog niet geüpload')] : i.syncedAt ? ['ok', '☁ ✔ ' + tx('pause.cloudOk', 'Cloud: gesynchroniseerd')] : ['', '☁ ' + tx('pause.cloudNever', 'Cloud: nog niet gesynchroniseerd')];
+    return `<p class="saveStat ${cls}" id="pCloud">${msg}</p>`; }
+  saveStatusHtml() { return this.localStatusHtml() + this.cloudStatusHtml(); }
+  localStatusHtml() { const A = this.app, L = A.lastSave, ago = (ms) => { const s = Math.round(ms / 1000); return s < 60 ? s + ' s' : Math.round(s / 60) + ' min'; }, tx = (k, nl) => { const v = t(k); return v === k ? nl : v; };
     if (!L) { const u = A.unsaved?.(); return `<p class="saveStat ${u ? 'warn' : ''}" id="pStat">${u ? '⚠ ' + tx('pause.notSaved', 'Deze rit is nog niet opgeslagen.') : tx('pause.noSaveNeeded', 'Geen niet-opgeslagen voortgang.')}</p>`; }
     const slot = L.slot === 'auto' ? t('save.auto') : L.slot === 'quick' ? tx('save.quick', 'Snelle opslag') : t('save.slot') + ' ' + L.slot;
     if (!L.ok) return `<p class="saveStat bad" id="pStat">✖ ${tx('pause.saveFailed', 'Opslaan mislukt')} (${slot}${L.err ? ': ' + L.err : !L.verified ? ': ' + tx('pause.verifyFailed', 'controle na teruglezen mislukt') : ''}) – ${ago(Date.now() - L.at)} ${tx('pause.ago', 'geleden')}</p>`;
@@ -429,7 +435,7 @@ export class UI {
   pauseMenu() { const g = this.g; g.paused = true; const tx = (k, nl) => { const v = t(k); return v === k ? nl : v; }, canSave = g.mode !== 'dispatcher' && !g.cfg?.exam;
     this.modal(`<h3>⏸ ${t('pause.title')}</h3>${canSave ? this.saveStatusHtml() : ''}<div class="col"><button class="primary" id="pRes">${t('pause.resume')}</button>${canSave ? `<button id="pQuick">⚡ ${tx('pause.quickSave', 'Snel opslaan')} <small>F5</small></button><button id="pSave">${t('pause.save')}</button>` : ''}<button id="pHelp">${t('pause.help')}</button><button id="pMenu">${t('pause.menu')}</button></div>`);
     $('#pRes').onclick = () => { this.closeModal(); g.paused = false; }; if ($('#pSave')) $('#pSave').onclick = () => { this.saveMenu(); };
-    if ($('#pQuick')) $('#pQuick').onclick = () => { const b = $('#pQuick'); b.disabled = true; this.app.saveTo('quick', true); $('#pStat').outerHTML = this.saveStatusHtml(); b.disabled = false; };
+    if ($('#pQuick')) $('#pQuick').onclick = () => { const b = $('#pQuick'); b.disabled = true; this.app.saveTo('quick', true); $('#pStat').outerHTML = this.localStatusHtml(); if ($('#pCloud')) $('#pCloud').outerHTML = this.cloudStatusHtml(); b.disabled = false; };
     $('#pHelp').onclick = () => this.help(); $('#pMenu').onclick = () => this.confirmLeave(); }
   // 9.6.2: niet zomaar een niet-opgeslagen rit verlaten
   confirmLeave() { const unsaved = this.app.unsaved?.(); if (!unsaved) return this.app.leave(); this.modal(`<h3>⚠ ${t('leave.confirm')}</h3><div class="col"><button class="primary" id="lvSave">${t('leave.save')}</button><button id="lvGo">${t('leave.go')}</button><button id="lvBack">${t('leave.cancel')}</button></div>`);

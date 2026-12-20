@@ -9,7 +9,7 @@ const { chromium } = require('playwright'); const { serve, BASE, shot } = requir
   const p = await ctx.newPage(); const errs = []; p.on('pageerror', e => errs.push(e.message.slice(0, 200)));
   const res = { checks: {}, levels: {}, fit: {}, shots: [] }; const C = res.checks;
   const vis = () => p.evaluate(() => { const v = (s) => { const e = document.querySelector(s); return !!e && e.getClientRects().length > 0 && getComputedStyle(e).display !== 'none'; };
-    return { cls: document.getElementById('dhud').className, left: v('#dhud .dh-left'), right: v('#dhud .dh-right'), x: v('#dhud .dh-x'), log: v('#dhud .dh-logbox'), logOpen: !!document.querySelector('#dhud .dh-logbox')?.open, legend: v('#dhud .dh-legend'), warnEl: !!document.querySelector('#dhud .dh-warn'), diagEl: !!document.querySelector('#dhud .dh-diag') }; });
+    return { cls: document.getElementById('dhud').className, left: v('#dhud .dh-left'), right: v('#dhud .dh-right'), x: v('#dhud .dh-x'), log: v('#dhud .dh-logbox'), logOpen: !!document.querySelector('#dhud .dh-logbox')?.open, legend: v('#dhud .dh-legend'), warnEl: !!document.querySelector('#dhud .dh-warn'), diagEl: !!document.querySelector('#dhud .dh-diag'), keyBar: v('#keyBar') }; });
   try {
     await p.goto(BASE + 'index.html'); await p.waitForFunction(() => window.__app?.data, null, { timeout: 90000 });
     await p.evaluate(c => window.__app.start(c), { mode: 'driver', route: 'munchen-garmisch', trainId: 'desirohc', from: 'munchen-hbf', dir: 1, time: 9 * 3600, weather: 'clear', dynamicWeather: false, traffic: false, events: false });
@@ -21,7 +21,7 @@ const { chromium } = require('playwright'); const { serve, BASE, shot } = requir
     C.beginner = !!L.beginner && L.beginner.left && !L.beginner.x && !L.beginner.log && L.beginner.legend;
     C.standard = !!L.standard && L.standard.left && L.standard.right && L.standard.x && L.standard.legend;
     C.expert = !!L.expert && L.expert.x && L.expert.logOpen && !L.expert.legend;
-    C.immersive = !!L.immersive && !L.immersive.left && !L.immersive.right && L.immersive.warnEl && L.immersive.diagEl;
+    C.immersive = !!L.immersive && !L.immersive.left && !L.immersive.right && L.immersive.warnEl && L.immersive.diagEl && !L.immersive.keyBar && (L.standard?.keyBar !== false);
     C.cycleBack = await p.evaluate(() => window.__app.ui.dhud.level) === 'standard' || await p.evaluate(() => window.__app.ui.dhud.level);
     // 2) niets afgeknipt
     for (const [w, h] of [[1024, 600], [1280, 720], [844, 390], [1366, 768]]) { await p.setViewportSize({ width: w, height: h }); await p.waitForTimeout(900);
@@ -49,10 +49,10 @@ const { chromium } = require('playwright'); const { serve, BASE, shot } = requir
     res.afterReset = await p.evaluate(() => window.__app.ui.dhud.panelsCtl.state()); C.reset = res.afterReset.layout.right.x == null && res.afterReset.layout.left.scale === 1 && !res.afterReset.layout.right.col;
     C.levelPersist = await p.evaluate(() => JSON.parse(localStorage.getItem('tsd2.settings')).hudLevel) === 'standard';
     // 4) pauzemenu: snel opslaan → echte status (teruggelezen)
-    await p.keyboard.press('Escape'); await p.waitForTimeout(500); res.pauseBefore = await p.evaluate(() => document.getElementById('pStat')?.innerText || null);
+    await p.keyboard.press('Escape'); await p.waitForTimeout(500); res.pauseBefore = await p.evaluate(() => document.getElementById('pStat')?.innerText || null); res.pauseCloud = await p.evaluate(() => document.getElementById('pCloud')?.innerText || null);
     await p.click('#pQuick'); await p.waitForTimeout(400); res.pauseAfter = await p.evaluate(() => ({ txt: document.getElementById('pStat')?.innerText, cls: document.getElementById('pStat')?.className, last: window.__app.lastSave, slots: JSON.parse(localStorage.getItem('tsd2.saves') || '{}').quick ? true : false }));
     { const f = '971_pause_quicksave.png'; await shot(p, path.join(OUT, f)); res.shots.push(f); }
-    C.quickSave = res.pauseAfter.slots && res.pauseAfter.last?.ok && res.pauseAfter.last.verified && /gecontroleerd/.test(res.pauseAfter.txt || '');
+    C.cloudLine = /Alleen lokaal|Only local|Nur lokal/.test(res.pauseCloud || ''); C.quickSave = res.pauseAfter.slots && res.pauseAfter.last?.ok && res.pauseAfter.last.verified && /gecontroleerd/.test(res.pauseAfter.txt || '');
     // mislukte opslag wordt eerlijk gemeld (opslag vol nagebootst)
     res.pauseFail = await p.evaluate(() => { const o = Storage.prototype.setItem; Storage.prototype.setItem = function (k, v) { if (k === 'tsd2.saves') throw new Error('QuotaExceededError'); return o.call(this, k, v); };
       const ok = window.__app.saveTo('quick', true); Storage.prototype.setItem = o; return { ok, last: window.__app.lastSave }; });

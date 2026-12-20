@@ -93,7 +93,7 @@ export class DrivingHud {
     this.watchKeyBar();
   }
   // 9.7.1 HUD 7.1: niveau beginner/standard/expert/immersive (zie hudLayout.js)
-  setLevel(l) { if (!HUD_LEVELS.includes(l) || l === this.level) return; this.level = l; this.cls(); const lb = this.q('.dh-logbox'); if (lb) lb.open = l === 'expert'; this.fitPanels(); }
+  setLevel(l) { if (!HUD_LEVELS.includes(l) || l === this.level) return; this.level = l; this.cls(); try { document.body.classList.toggle('hudImmersive', l === 'immersive'); /* 9.7.1: ook de toetsenbalk weg (aanraakknoppen blijven) */ } catch (e) { /* geen DOM */ } const lb = this.q('.dh-logbox'); if (lb) lb.open = l === 'expert'; this.fitPanels(); }
   cls() { const keep = ['over', 'over2'].filter(c => this.root.classList.contains(c)); this.root.className = ['dh-' + (this.mode || 'extended'), 'lvl-' + this.level, ...keep].join(' '); }
   // 9.7.1: niets mag onderaan afgeknipt worden. De toetsenbalk telt alleen mee voor een paneel dat er horizontaal boven staat;
   // past de inhoud dan nog niet, dan krimpt de snelheidsmeter (min. 55 %) zodat de onderste knoppen/indicatoren zichtbaar blijven.
@@ -265,7 +265,7 @@ export class DrivingHud {
     if (!H.sigHidden) for (const s of T.sigs || []) { if (s.dist < 0 || s.dist > R) continue; const [px, py] = P(s.dist, vertical ? max * 0.04 : max); x.fillStyle = ASP_COL[s.aspect] || '#ccc'; x.beginPath(); if (vertical) x.arc(W - pad - 6, py, 4, 0, 7); else x.arc(px, pad + 5, 4, 0, 7); x.fill(); }
     if (!vertical) for (let i = 0; i < (T.gr || []).length; i++) { const gv = T.gr[i]; const x0 = along(i * T.grStep), x1 = along(Math.min(R, (i + 1) * T.grStep)); const hgt = Math.min(6, Math.abs(gv) / 2); x.fillStyle = gv > 0 ? 'rgba(255,120,90,.8)' : 'rgba(90,160,255,.8)'; x.fillRect(x0, Hh - grH / 2 - (gv > 0 ? hgt : 0) - 2, Math.max(1, x1 - x0 - 1), hgt || 1); }
   }
-  destroy() { this._ro?.disconnect(); removeEventListener('resize', this._kbSet); this.root.remove(); }
+  destroy() { try { document.body.classList.remove('hudImmersive'); } catch (e) { /* geen DOM */ } this._ro?.disconnect(); removeEventListener('resize', this._kbSet); this.root.remove(); }
 }
 
 // Nederlandse terugvalteksten (vertalingen in data/i18n/*.json)

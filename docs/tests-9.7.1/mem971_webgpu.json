@@ -1,0 +1,549 @@
+{
+ "renderer": "webgpu",
+ "minutes": 12,
+ "km2": 216.8,
+ "before": {
+  "route": "koeln-frankfurt",
+  "leg": 0,
+  "geo": 816,
+  "tex": 138,
+  "objs": 2076,
+  "heapMB": 693.8,
+  "s": 48594,
+  "t": 124,
+  "tag": "beforeHandover"
+ },
+ "after": {
+  "route": "reis:auto:frankfurt-nuernberg@frankfurt-main-hauptbahnhof>nurnberg-hauptbahnhof+nuernberg-muenchen@nurnberg-hauptbahnhof>munchen-hauptbahnhof",
+  "leg": 1,
+  "geo": 435,
+  "tex": 87,
+  "objs": 3724,
+  "heapMB": 395,
+  "s": 407,
+  "t": 135,
+  "tag": "afterHandover"
+ },
+ "secondHalf": {
+  "geo": [
+   930,
+   1807
+  ],
+  "tex": [
+   248,
+   367
+  ],
+  "heapMB": [
+   1632.9,
+   2586.1
+  ],
+  "objs": [
+   2394,
+   4172
+  ]
+ },
+ "errors": [],
+ "quarters": {
+  "geo": [
+   1291.6,
+   1397.7
+  ],
+  "tex": [
+   282.5,
+   293.2
+  ],
+  "heapMB": [
+   1807.3,
+   2320.9
+  ],
+  "objs": [
+   2791.9,
+   3308.1
+  ]
+ },
+ "checks": {
+  "handoverFreed": true,
+  "legChanged": true,
+  "geoStable": true,
+  "texStable": true,
+  "heapStable": false,
+  "noErrors": true,
+  "moved": true
+ },
+ "pass": false,
+ "rows": [
+  {
+   "route": "koeln-frankfurt",
+   "leg": 0,
+   "geo": 418,
+   "tex": 92,
+   "objs": 3292,
+   "heapMB": 204.1,
+   "s": 1830,
+   "t": 0,
+   "tag": "leg1"
+  },
+  {
+   "route": "koeln-frankfurt",
+   "leg": 0,
+   "geo": 785,
+   "tex": 117,
+   "objs": 4011,
+   "heapMB": 224.3,
+   "s": 2601,
+   "t": 21,
+   "tag": "leg1"
+  },
+  {
+   "route": "koeln-frankfurt",
+   "leg": 0,
+   "geo": 967,
+   "tex": 150,
+   "objs": 2561,
+   "heapMB": 283.4,
+   "s": 8165,
+   "t": 41,
+   "tag": "leg1"
+  },
+  {
+   "route": "koeln-frankfurt",
+   "leg": 0,
+   "geo": 914,
+   "tex": 148,
+   "objs": 2411,
+   "heapMB": 396.3,
+   "s": 18009,
+   "t": 62,
+   "tag": "leg1"
+  },
+  {
+   "route": "koeln-frankfurt",
+   "leg": 0,
+   "geo": 1501,
+   "tex": 245,
+   "objs": 3656,
+   "heapMB": 529,
+   "s": 26805,
+   "t": 83,
+   "tag": "leg1"
+  },
+  {
+   "route": "koeln-frankfurt",
+   "leg": 0,
+   "geo": 620,
+   "tex": 126,
+   "objs": 2631,
+   "heapMB": 567.8,
+   "s": 32129,
+   "t": 103,
+   "tag": "leg1"
+  },
+  {
+   "route": "koeln-frankfurt",
+   "leg": 0,
+   "geo": 816,
+   "tex": 138,
+   "objs": 2076,
+   "heapMB": 693.8,
+   "s": 48594,
+   "t": 124,
+   "tag": "beforeHandover"
+  },
+  {
+   "route": "reis:auto:frankfurt-nuernberg@frankfurt-main-hauptbahnhof>nurnberg-hauptbahnhof+nuernberg-muenchen@nurnberg-hauptbahnhof>munchen-hauptbahnhof",
+   "leg": 1,
+   "geo": 435,
+   "tex": 87,
+   "objs": 3724,
+   "heapMB": 395,
+   "s": 407,
+   "t": 135,
+   "tag": "afterHandover"
+  },
+  {
+   "route": "reis:auto:frankfurt-nuernberg@frankfurt-main-hauptbahnhof>nurnberg-hauptbahnhof+nuernberg-muenchen@nurnberg-hauptbahnhof>munchen-hauptbahnhof",
+   "leg": 1,
+   "geo": 805,
+   "tex": 108,
+   "objs": 4725,
+   "heapMB": 406.3,
+   "s": 407,
+   "t": 155,
+   "tag": "leg2"
+  },
+  {
+   "route": "reis:auto:frankfurt-nuernberg@frankfurt-main-hauptbahnhof>nurnberg-hauptbahnhof+nuernberg-muenchen@nurnberg-hauptbahnhof>munchen-hauptbahnhof",
+   "leg": 1,
+   "geo": 1022,
+   "tex": 186,
+   "objs": 4165,
+   "heapMB": 483.4,
+   "s": 6090,
+   "t": 175,
+   "tag": "leg2"
+  },
+  {
+   "route": "reis:auto:frankfurt-nuernberg@frankfurt-main-hauptbahnhof>nurnberg-hauptbahnhof+nuernberg-muenchen@nurnberg-hauptbahnhof>munchen-hauptbahnhof",
+   "leg": 1,
+   "geo": 1222,
+   "tex": 229,
+   "objs": 2824,
+   "heapMB": 604,
+   "s": 13125,
+   "t": 196,
+   "tag": "leg2"
+  },
+  {
+   "route": "reis:auto:frankfurt-nuernberg@frankfurt-main-hauptbahnhof>nurnberg-hauptbahnhof+nuernberg-muenchen@nurnberg-hauptbahnhof>munchen-hauptbahnhof",
+   "leg": 1,
+   "geo": 1184,
+   "tex": 235,
+   "objs": 3587,
+   "heapMB": 723.9,
+   "s": 23601,
+   "t": 216,
+   "tag": "leg2"
+  },
+  {
+   "route": "reis:auto:frankfurt-nuernberg@frankfurt-main-hauptbahnhof>nurnberg-hauptbahnhof+nuernberg-muenchen@nurnberg-hauptbahnhof>munchen-hauptbahnhof",
+   "leg": 1,
+   "geo": 1204,
+   "tex": 235,
+   "objs": 2778,
+   "heapMB": 835.8,
+   "s": 32372,
+   "t": 236,
+   "tag": "leg2"
+  },
+  {
+   "route": "reis:auto:frankfurt-nuernberg@frankfurt-main-hauptbahnhof>nurnberg-hauptbahnhof+nuernberg-muenchen@nurnberg-hauptbahnhof>munchen-hauptbahnhof",
+   "leg": 1,
+   "geo": 1341,
+   "tex": 239,
+   "objs": 4507,
+   "heapMB": 959.6,
+   "s": 41667,
+   "t": 257,
+   "tag": "leg2"
+  },
+  {
+   "route": "reis:auto:frankfurt-nuernberg@frankfurt-main-hauptbahnhof>nurnberg-hauptbahnhof+nuernberg-muenchen@nurnberg-hauptbahnhof>munchen-hauptbahnhof",
+   "leg": 1,
+   "geo": 1170,
+   "tex": 230,
+   "objs": 2526,
+   "heapMB": 1071.3,
+   "s": 50804,
+   "t": 278,
+   "tag": "leg2"
+  },
+  {
+   "route": "reis:auto:frankfurt-nuernberg@frankfurt-main-hauptbahnhof>nurnberg-hauptbahnhof+nuernberg-muenchen@nurnberg-hauptbahnhof>munchen-hauptbahnhof",
+   "leg": 1,
+   "geo": 1619,
+   "tex": 339,
+   "objs": 3035,
+   "heapMB": 1120.1,
+   "s": 55119,
+   "t": 299,
+   "tag": "leg2"
+  },
+  {
+   "route": "reis:auto:frankfurt-nuernberg@frankfurt-main-hauptbahnhof>nurnberg-hauptbahnhof+nuernberg-muenchen@nurnberg-hauptbahnhof>munchen-hauptbahnhof",
+   "leg": 1,
+   "geo": 1324,
+   "tex": 260,
+   "objs": 2611,
+   "heapMB": 1165.9,
+   "s": 60453,
+   "t": 320,
+   "tag": "leg2"
+  },
+  {
+   "route": "reis:auto:frankfurt-nuernberg@frankfurt-main-hauptbahnhof>nurnberg-hauptbahnhof+nuernberg-muenchen@nurnberg-hauptbahnhof>munchen-hauptbahnhof",
+   "leg": 1,
+   "geo": 1445,
+   "tex": 291,
+   "objs": 3220,
+   "heapMB": 1213.1,
+   "s": 64270,
+   "t": 341,
+   "tag": "leg2"
+  },
+  {
+   "route": "reis:auto:frankfurt-nuernberg@frankfurt-main-hauptbahnhof>nurnberg-hauptbahnhof+nuernberg-muenchen@nurnberg-hauptbahnhof>munchen-hauptbahnhof",
+   "leg": 1,
+   "geo": 1008,
+   "tex": 236,
+   "objs": 2051,
+   "heapMB": 1259.3,
+   "s": 70954,
+   "t": 361,
+   "tag": "leg2"
+  },
+  {
+   "route": "reis:auto:frankfurt-nuernberg@frankfurt-main-hauptbahnhof>nurnberg-hauptbahnhof+nuernberg-muenchen@nurnberg-hauptbahnhof>munchen-hauptbahnhof",
+   "leg": 1,
+   "geo": 1424,
+   "tex": 295,
+   "objs": 2253,
+   "heapMB": 1304.7,
+   "s": 75982,
+   "t": 382,
+   "tag": "leg2"
+  },
+  {
+   "route": "reis:auto:frankfurt-nuernberg@frankfurt-main-hauptbahnhof>nurnberg-hauptbahnhof+nuernberg-muenchen@nurnberg-hauptbahnhof>munchen-hauptbahnhof",
+   "leg": 1,
+   "geo": 1410,
+   "tex": 302,
+   "objs": 2804,
+   "heapMB": 1328.8,
+   "s": 79398,
+   "t": 402,
+   "tag": "leg2"
+  },
+  {
+   "route": "reis:auto:frankfurt-nuernberg@frankfurt-main-hauptbahnhof>nurnberg-hauptbahnhof+nuernberg-muenchen@nurnberg-hauptbahnhof>munchen-hauptbahnhof",
+   "leg": 1,
+   "geo": 1325,
+   "tex": 281,
+   "objs": 2207,
+   "heapMB": 1372.8,
+   "s": 84754,
+   "t": 423,
+   "tag": "leg2"
+  },
+  {
+   "route": "reis:auto:frankfurt-nuernberg@frankfurt-main-hauptbahnhof>nurnberg-hauptbahnhof+nuernberg-muenchen@nurnberg-hauptbahnhof>munchen-hauptbahnhof",
+   "leg": 1,
+   "geo": 1100,
+   "tex": 250,
+   "objs": 2913,
+   "heapMB": 1415.9,
+   "s": 89257,
+   "t": 444,
+   "tag": "leg2"
+  },
+  {
+   "route": "reis:auto:frankfurt-nuernberg@frankfurt-main-hauptbahnhof>nurnberg-hauptbahnhof+nuernberg-muenchen@nurnberg-hauptbahnhof>munchen-hauptbahnhof",
+   "leg": 1,
+   "geo": 1096,
+   "tex": 252,
+   "objs": 2222,
+   "heapMB": 1476.4,
+   "s": 96109,
+   "t": 465,
+   "tag": "leg2"
+  },
+  {
+   "route": "reis:auto:frankfurt-nuernberg@frankfurt-main-hauptbahnhof>nurnberg-hauptbahnhof+nuernberg-muenchen@nurnberg-hauptbahnhof>munchen-hauptbahnhof",
+   "leg": 1,
+   "geo": 1031,
+   "tex": 252,
+   "objs": 2286,
+   "heapMB": 1552.8,
+   "s": 105966,
+   "t": 486,
+   "tag": "leg2"
+  },
+  {
+   "route": "reis:auto:frankfurt-nuernberg@frankfurt-main-hauptbahnhof>nurnberg-hauptbahnhof+nuernberg-muenchen@nurnberg-hauptbahnhof>munchen-hauptbahnhof",
+   "leg": 1,
+   "geo": 930,
+   "tex": 248,
+   "objs": 2394,
+   "heapMB": 1632.9,
+   "s": 116805,
+   "t": 507,
+   "tag": "leg2"
+  },
+  {
+   "route": "reis:auto:frankfurt-nuernberg@frankfurt-main-hauptbahnhof>nurnberg-hauptbahnhof+nuernberg-muenchen@nurnberg-hauptbahnhof>munchen-hauptbahnhof",
+   "leg": 1,
+   "geo": 1210,
+   "tex": 254,
+   "objs": 2513,
+   "heapMB": 1723.8,
+   "s": 126613,
+   "t": 528,
+   "tag": "leg2"
+  },
+  {
+   "route": "reis:auto:frankfurt-nuernberg@frankfurt-main-hauptbahnhof>nurnberg-hauptbahnhof+nuernberg-muenchen@nurnberg-hauptbahnhof>munchen-hauptbahnhof",
+   "leg": 1,
+   "geo": 1807,
+   "tex": 367,
+   "objs": 3542,
+   "heapMB": 1816.1,
+   "s": 132193,
+   "t": 550,
+   "tag": "leg2"
+  },
+  {
+   "route": "reis:auto:frankfurt-nuernberg@frankfurt-main-hauptbahnhof>nurnberg-hauptbahnhof+nuernberg-muenchen@nurnberg-hauptbahnhof>munchen-hauptbahnhof",
+   "leg": 1,
+   "geo": 1071,
+   "tex": 252,
+   "objs": 2626,
+   "heapMB": 1865.2,
+   "s": 137031,
+   "t": 570,
+   "tag": "leg2"
+  },
+  {
+   "route": "reis:auto:frankfurt-nuernberg@frankfurt-main-hauptbahnhof>nurnberg-hauptbahnhof+nuernberg-muenchen@nurnberg-hauptbahnhof>munchen-hauptbahnhof",
+   "leg": 1,
+   "geo": 1381,
+   "tex": 299,
+   "objs": 2914,
+   "heapMB": 1900.8,
+   "s": 141021,
+   "t": 591,
+   "tag": "leg2"
+  },
+  {
+   "route": "reis:auto:frankfurt-nuernberg@frankfurt-main-hauptbahnhof>nurnberg-hauptbahnhof+nuernberg-muenchen@nurnberg-hauptbahnhof>munchen-hauptbahnhof",
+   "leg": 1,
+   "geo": 1465,
+   "tex": 305,
+   "objs": 3117,
+   "heapMB": 1955.1,
+   "s": 147033,
+   "t": 613,
+   "tag": "leg2"
+  },
+  {
+   "route": "reis:auto:frankfurt-nuernberg@frankfurt-main-hauptbahnhof>nurnberg-hauptbahnhof+nuernberg-muenchen@nurnberg-hauptbahnhof>munchen-hauptbahnhof",
+   "leg": 1,
+   "geo": 1438,
+   "tex": 283,
+   "objs": 2943,
+   "heapMB": 2011.7,
+   "s": 152025,
+   "t": 634,
+   "tag": "leg2"
+  },
+  {
+   "route": "reis:auto:frankfurt-nuernberg@frankfurt-main-hauptbahnhof>nurnberg-hauptbahnhof+nuernberg-muenchen@nurnberg-hauptbahnhof>munchen-hauptbahnhof",
+   "leg": 1,
+   "geo": 1573,
+   "tex": 305,
+   "objs": 3704,
+   "heapMB": 2044.8,
+   "s": 155149,
+   "t": 655,
+   "tag": "leg2"
+  },
+  {
+   "route": "reis:auto:frankfurt-nuernberg@frankfurt-main-hauptbahnhof>nurnberg-hauptbahnhof+nuernberg-muenchen@nurnberg-hauptbahnhof>munchen-hauptbahnhof",
+   "leg": 1,
+   "geo": 1050,
+   "tex": 253,
+   "objs": 2630,
+   "heapMB": 2090.9,
+   "s": 161576,
+   "t": 676,
+   "tag": "leg2"
+  },
+  {
+   "route": "reis:auto:frankfurt-nuernberg@frankfurt-main-hauptbahnhof>nurnberg-hauptbahnhof+nuernberg-muenchen@nurnberg-hauptbahnhof>munchen-hauptbahnhof",
+   "leg": 1,
+   "geo": 1343,
+   "tex": 289,
+   "objs": 2989,
+   "heapMB": 2144.7,
+   "s": 167699,
+   "t": 697,
+   "tag": "leg2"
+  },
+  {
+   "route": "reis:auto:frankfurt-nuernberg@frankfurt-main-hauptbahnhof>nurnberg-hauptbahnhof+nuernberg-muenchen@nurnberg-hauptbahnhof>munchen-hauptbahnhof",
+   "leg": 1,
+   "geo": 1450,
+   "tex": 303,
+   "objs": 3261,
+   "heapMB": 2226.1,
+   "s": 177575,
+   "t": 718,
+   "tag": "leg2"
+  },
+  {
+   "route": "reis:auto:frankfurt-nuernberg@frankfurt-main-hauptbahnhof>nurnberg-hauptbahnhof+nuernberg-muenchen@nurnberg-hauptbahnhof>munchen-hauptbahnhof",
+   "leg": 1,
+   "geo": 1443,
+   "tex": 304,
+   "objs": 3130,
+   "heapMB": 2250.8,
+   "s": 180689,
+   "t": 740,
+   "tag": "leg2"
+  },
+  {
+   "route": "reis:auto:frankfurt-nuernberg@frankfurt-main-hauptbahnhof>nurnberg-hauptbahnhof+nuernberg-muenchen@nurnberg-hauptbahnhof>munchen-hauptbahnhof",
+   "leg": 1,
+   "geo": 1156,
+   "tex": 254,
+   "objs": 3327,
+   "heapMB": 2340.2,
+   "s": 191218,
+   "t": 761,
+   "tag": "leg2"
+  },
+  {
+   "route": "reis:auto:frankfurt-nuernberg@frankfurt-main-hauptbahnhof>nurnberg-hauptbahnhof+nuernberg-muenchen@nurnberg-hauptbahnhof>munchen-hauptbahnhof",
+   "leg": 1,
+   "geo": 1471,
+   "tex": 301,
+   "objs": 3478,
+   "heapMB": 2374.8,
+   "s": 194684,
+   "t": 783,
+   "tag": "leg2"
+  },
+  {
+   "route": "reis:auto:frankfurt-nuernberg@frankfurt-main-hauptbahnhof>nurnberg-hauptbahnhof+nuernberg-muenchen@nurnberg-hauptbahnhof>munchen-hauptbahnhof",
+   "leg": 1,
+   "geo": 1517,
+   "tex": 315,
+   "objs": 3937,
+   "heapMB": 2450.4,
+   "s": 202760,
+   "t": 805,
+   "tag": "leg2"
+  },
+  {
+   "route": "reis:auto:frankfurt-nuernberg@frankfurt-main-hauptbahnhof>nurnberg-hauptbahnhof+nuernberg-muenchen@nurnberg-hauptbahnhof>munchen-hauptbahnhof",
+   "leg": 1,
+   "geo": 1342,
+   "tex": 293,
+   "objs": 2793,
+   "heapMB": 2489.1,
+   "s": 207937,
+   "t": 826,
+   "tag": "leg2"
+  },
+  {
+   "route": "reis:auto:frankfurt-nuernberg@frankfurt-main-hauptbahnhof>nurnberg-hauptbahnhof+nuernberg-muenchen@nurnberg-hauptbahnhof>munchen-hauptbahnhof",
+   "leg": 1,
+   "geo": 1398,
+   "tex": 295,
+   "objs": 2968,
+   "heapMB": 2532.3,
+   "s": 212685,
+   "t": 848,
+   "tag": "leg2"
+  },
+  {
+   "route": "reis:auto:frankfurt-nuernberg@frankfurt-main-hauptbahnhof>nurnberg-hauptbahnhof+nuernberg-muenchen@nurnberg-hauptbahnhof>munchen-hauptbahnhof",
+   "leg": 1,
+   "geo": 1632,
+   "tex": 313,
+   "objs": 4172,
+   "heapMB": 2586.1,
+   "s": 217204,
+   "t": 869,
+   "tag": "leg2"
+  }
+ ]
+}

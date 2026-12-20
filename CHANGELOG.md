@@ -1,5 +1,104 @@
 # Changelog
 
+## 9.7.1 – CONTINUOUS JOURNEY & STABILITY (branch `continuous-journey-971`, nog niet gemerged; geen publieke volledige ZIP)
+Upgrade en terugdraaien: `docs/UPDATE-971.md`. Testresultaten en beelden: `docs/tests-9.7.1/`.
+
+**Continuous Journey 2.0** (`src/gameplay/through.js`, `serviceInfo.js`)
+- Een dienst met een eindbestemming buiten de gekozen route wordt automatisch gepland over echte overstapstations.
+  Voorbeeld: Köln → Frankfurt → München.
+- Kopstations (Frankfurt Hbf, München Hbf) splitsen de dienst in delen.
+- Een onbereikbare bestemming wordt vóór de start gemeld. Er worden geen verbindingen verzonnen.
+- Overgang naar het volgende deel tijdens de halte, met dezelfde trein:
+  - treinnummer, bestemming, fysica, energie en kilometerteller;
+  - rapport, reizigers met hun bestemming en de vertraging.
+- Het volgende deel wordt vooraf geladen. Bewaren en laden midden in een samengestelde rit werkt.
+- Destination Intelligence: één bron (`serviceInfo`) voor eindbestemming, speelbaar deel, overgang en gewijzigde bestemming, in alle weergaven.
+
+**Railway Geometry 4.0** (`src/world/geometry.js`, `tools/geometry971.mjs`)
+- Detector voor geometriefouten per route.
+- Kwaliteitsscore per route in het (lokale) Control Center (`tools/control`).
+- Kopstations Frankfurt/München gecorrigeerd: het tracé liep door de S-Bahn-tunnel verder; het perron stopt nu vóór het stootjuk. Details: `docs/tests-9.7.1/terminus-fix.json`.
+
+**Timetable 6.0 – dynamische ETA** (`src/gameplay/eta.js`)
+- Rijtijd berekend vanaf de huidige plek. Houdt rekening met:
+  - snelheid, beperkingen per 50 m, tractie/vermogen, rijweerstand (Davis);
+  - helling, massa, adhesie en halteertijd;
+  - nooit vroeger vertrekken dan gepland.
+- Rood sein = onzekerheid; de ETA toont dan een ondergrens.
+- Gekalibreerd tegen de AI-machinisten: de unittest eist ≥ 75 % binnen 20 %.
+
+**PZB-uitleg met live waarden**
+- Restrictieve bewaking toont live: frequentie (1000/500 Hz), Zugart, toegestane snelheid en resterende afstand.
+  Er staat geen vaste "45 km/h" meer bij 500 Hz.
+- Ook de herstelstappen tonen deze live waarden.
+- Een spelerrit zonder vertrekstation start nu aan het eerste station (eindigde vroeger meteen).
+
+**Speed 6.1** (`tools/speed/audit971.mjs`, `validate-osm.mjs`)
+- Echte OSM-maxspeed toegepast op 6 corridors, alle gevalideerd met 0 SPAD's:
+
+  | Corridor | OSM-dekking |
+  |---|---|
+  | Köln–Frankfurt | 65 % |
+  | Frankfurt–Nürnberg | 73 % |
+  | Nürnberg–München | 82 % |
+  | Oostende–Brussel | 80 % |
+  | Paris–Lille | 89 % |
+  | Rotterdam–Amsterdam | 71 % |
+
+- Geen enkele maximumsnelheid verhoogd boven de gedocumenteerde lijnsnelheid. De audit meldt afwijkingen zonder iets automatisch te wijzigen.
+
+**Overhead line 4.0** (`src/railway/ocs.js`, `trackMesh.js`)
+- Rechte rijdraad tussen de steunpunten. De veldlengte volgt de boogstraal: kortere velden in bochten.
+- Zigzag; geen knik meer aan chunkgrenzen.
+- Draagkabel met doorhang en hangers.
+- 0,16 % van de velden wijkt meer dan 0,42 m zijdelings af, vooral op de Bernina/Albula en bij geometriesprongen.
+
+**Tunnels en bruggen** (`src/world/structures.js`)
+- Nooit een stationsgebouw aan een tunnelmond: het gebouw schuift op, en vervalt als er geen plaats is.
+- Tunnels:
+  - nooduitgangen om de 500 m, met deur en verlicht bord;
+  - vluchtwegborden om de 50 m, met pijl en afstand naar de dichtstbijzijnde uitgang;
+  - kabelgoten aan beide zijden, oriëntatieverlichting op leuninghoogte.
+- Bruggen: randbalken of stenen borstwering, kabelgoot op het dek, leuning.
+- Fout opgelost: de kabelbundel in tunnels en de brugleuning waren één rechte balk over de hele chunk en sneden in bochten dwars door de buis.
+- De vrije camera en de fotocamera kunnen nu een tunnel in; voorheen werden ze op het maaiveld erboven gezet.
+
+**HUD 7.1** (`src/ui/hudLayout.js`, `drivingHud.js`)
+- Vier niveaus: Beginner, Standard, Expert en Immersive. Wisselen met F7.
+  Immersive verbergt ook de toetsenbalk; de aanraakknoppen blijven.
+- Panelen zijn verplaatsbaar en vergroot- of verkleinbaar, met instelbare transparantie en inklapbaar.
+  De indeling wordt per apparaattype (telefoon/tablet/desktop) bewaard. Shift+F7 zet ze terug.
+- Het linkerpaneel wordt niet meer afgeknipt (getest op 1024×600, 1280×720, 1366×768 en 844×390).
+
+**Pauzemenu en opslaan**
+- Snelle opslag (F5 en knop in het pauzemenu).
+- Na het opslaan wordt de save teruggelezen en gecontroleerd.
+- Het pauzemenu toont de lokale opslagstatus (niet opgeslagen, opgeslagen en gecontroleerd met slot/leeftijd/speltijd/grootte, mislukt, sindsdien gewijzigd) en een tweede regel met de echte Cloud Save-toestand: alleen lokaal, synchroniseren, gesynchroniseerd, lokale wijzigingen niet geüpload, offline, conflict of mislukt. Cloud Save meldt nu de echte spelversie (was vast 9.6).
+
+**Versie**
+- 9.7.1 overal uit één bron (`package.json` → `tools/version-sync.mjs`).
+- Geen cachemenging: `no-cache` voor code, SHA-256-controle in de service worker en een eenmalige herlaadactie bij een andere versie.
+
+**Reizigers**
+- Elke zittende reiziger krijgt een vaste, eigen modelzitplaats.
+  Voorheen waren zittende reizigers boven het aantal gemodelleerde stoelen onzichtbaar, bijvoorbeeld in M7-rijtuigen (128 registerplaatsen, 56–88 gemodelleerd).
+
+**Multiplayer-stabiliteit** (alleen lokaal, niet publiek)
+- De client detecteert een "stille" verbinding (geen sluiten, geen data) met een waakhond en hervat dan zelf.
+- Nieuwe tests met vertraging, jitter, herhaalde onderbrekingen en een stil gat.
+
+**Geheugen / WebGPU**
+- Fout opgelost: met WebGPU bleef elke verwijderde chunk in het geheugen.
+  - Gemeten: ~12 MB JS-heap per gereden km, 2,3 GB na ~190 km.
+  - Oorzaak: three.js' WebGPU-renderer houdt per object een render-object vast tot het object zelf een `dispose`-gebeurtenis krijgt.
+  - Oplossing: `src/rendering/release.js`, gebruikt bij chunks, verre terreinmesh, stadsblokken, stations en treinen.
+- De omzetting naar node-materialen houdt haar lijst nu ook zwak vast.
+
+**Kleine graphics**
+- Contactschaduw onder elk rijtuig, ook zonder schaduwkaarten.
+
+**Niet gedaan in 9.7.1** (zie LIMITATIONS.md): geen nieuwe cabinemodellen voor ICE 3neo/ICE 3/M7/AM08/HLE 18, geen nieuwe geluidsopnames, de meeste punten uit §15 (hagen, vuile ruiten, AI-treinverlichting, …) niet nieuw.
+
 ## 9.7 – THE LIVING RAILWAY REVOLUTION (branch `living-railway-97`, met toestemming van de eigenaar naar `main` gemerged op 2026-12-20; geen publieke volledige ZIP)
 Voortgang per onderdeel: `docs/PROGRESS-97.md`.
 

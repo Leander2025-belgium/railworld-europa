@@ -7,6 +7,7 @@ import { clamp } from '../core/util.js';
 import { canvasTexture } from '../rendering/textures.js';
 import { doorProfile, doorStagger, doorAtPlatform } from './doors.js';
 import { styleFor, displayContent, drawDisplay, displayLang, displayBrightness } from './displays.js';
+import { releaseRender } from '../rendering/release.js';
 export const GAP = 0.9;
 const lampGeo = new THREE.SphereGeometry(0.1, 10, 8); lampGeo.userData.shared = true;
 const doorGeoCache = {}; const doorMat = {};
@@ -109,7 +110,7 @@ export class TrainView {
     for (const c of this.cars) for (const p of c.pantos) { const target = (up && p === chosen) ? 5.55 - p.y : 0.15; p.up += clamp(target - p.up, -1.5 * dt, 0.9 * dt); setPantograph(p.g, p.up); }
   }
   setVisible(v) { this.root.visible = v; }
-  dispose() { this.btnMat?.dispose(); this.holeMat?.dispose(); this.headMat?.dispose(); this.tailMat?.dispose(); this.scene.remove(this.root); this.root.traverse(o => { if (o.isMesh && o.geometry && !o.geometry.userData.shared && !this.cars.some(c => c.T.parts.some(p => p.geo === o.geometry)) && !Object.values(doorGeoCache).includes(o.geometry)) o.geometry.dispose(); }); for (const k in this.disp) { this.disp[k].tex.dispose(); this.disp[k].mat.dispose(); } }
+  dispose() { this.btnMat?.dispose(); this.holeMat?.dispose(); this.headMat?.dispose(); this.tailMat?.dispose(); this.scene.remove(this.root); releaseRender(this.root); this.root.traverse(o => { if (o.isMesh && o.geometry && !o.geometry.userData.shared && !this.cars.some(c => c.T.parts.some(p => p.geo === o.geometry)) && !Object.values(doorGeoCache).includes(o.geometry)) o.geometry.dispose(); }); for (const k in this.disp) { this.disp[k].tex.dispose(); this.disp[k].mat.dispose(); } }
   carAt(i) { return this.cars[i]; }
   frontCar() { return this.cars[0]; }
 }
