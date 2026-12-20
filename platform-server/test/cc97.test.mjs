@@ -15,6 +15,7 @@ test('evaluate: schijf, back-up mislukt/verouderd, health, mail – en niets bij
   assert.equal(k['disk:/data'].level, 'warn'); assert.equal(k['disk:/bk'].level, 'error'); assert.equal(k['backup:failed'].level, 'error'); assert.ok(k['backup:stale']); assert.ok(k['mail:failed']);
   const hk = a.find(x => x.key.startsWith('health:')); assert.ok(hk && !hk.message.includes('geheim') && !hk.key.includes('geheim'), 'geen inloggegevens uit de URL in meldingen');
   assert.equal(cleanUrl('https://a:b@h/p?t=1'), 'https://h/p');
+  assert.equal(evaluate({ disks: [{ path: '/a', totalGB: 100, freeGB: 3, usedPct: 97 }, { path: '/a/dl', totalGB: 100, freeGB: 3, usedPct: 97 }], now, th }).length, 1, 'zelfde bestandssysteem één melding');
 });
 
 let srv, c, mp, mpUrl, logDir;

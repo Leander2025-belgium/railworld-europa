@@ -14,8 +14,9 @@ export function thresholds(env = process.env) {
 // zuivere functie (getest): status → lijst actieve storingen
 export function evaluate({ disks = [], backup = null, health = [], mailFailed24h = 0, now = Date.now(), th = thresholds() }) {
   const out = [];
+  const seen = new Set(); // paden op hetzelfde bestandssysteem (zelfde grootte en vrije ruimte) maar één keer melden
   for (const d of disks) {
-    if (!d) continue; const crit = d.usedPct >= Math.max(th.diskPct, 95) || d.freeGB < Math.min(th.diskFreeGB, 2);
+    if (!d) continue; const fs0 = d.totalGB + '/' + d.freeGB; if (seen.has(fs0)) continue; seen.add(fs0); const crit = d.usedPct >= Math.max(th.diskPct, 95) || d.freeGB < Math.min(th.diskFreeGB, 2);
     if (d.usedPct >= th.diskPct || d.freeGB < th.diskFreeGB) out.push({ key: 'disk:' + d.path, level: crit ? 'error' : 'warn', message: `Weinig schijfruimte op ${d.path}: ${d.freeGB} GB vrij (${d.usedPct} % gebruikt)`, data: d });
   }
   if (backup) {
