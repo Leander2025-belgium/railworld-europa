@@ -90,3 +90,9 @@ test('9.7.1 Timetable 6.0: dynamische ETA – voorspeld vs. gereden door de AI-m
   const spec = rd('trains.json').trains.find(t => t.id === 'ice3'); const a = runTimes({ spec, s0: 0, v0: 0, dir: 1, marks: [10000, 20000], limit: () => 300 }), b = runTimes({ spec, s0: 0, v0: 0, dir: 1, marks: [10000, 20000], limit: () => 160 });
   assert.ok(a[1] > a[0] && b[0] > a[0] && b[1] > a[1]);
 });
+test('9.7.1 Speed 6.1-audit: geen enkele hoofdcorridor boven zijn gedocumenteerde maximumsnelheid (geen willekeurige verhogingen)', async () => {
+  const { auditSpeed, SPEED_REF } = await import('../tools/speed/audit971.mjs');
+  for (const id of Object.keys(SPEED_REF)) { const r = auditSpeed(id, rd('routes/' + id + '.json'));
+    assert.ok(!r.issues.some(i => i.type === 'bovenReferentie'), id + ': ' + JSON.stringify(r.issues)); assert.ok(r.maxLine >= 100, id + ' max ' + r.maxLine);
+    for (const k of Object.keys(r.kmBySource)) assert.ok(['osm', 'profile', 'curve', 'station', 'end', 'editor', 'default'].includes(k), 'bron ' + k); }
+});
