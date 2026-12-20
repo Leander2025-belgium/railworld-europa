@@ -23,6 +23,18 @@ Voortgang per onderdeel: `docs/PROGRESS-97.md`. Niet naar `main` gemerged zonder
 **Cloud Save**
 - Recente ritten en favoriete routes synchroniseren nu echt (snapshot v2); een oudere cloudstand wist ze niet.
 
+**P1 – Wereld, treinen, stations, geluid, dienstregeling, weer**
+- Grafisch: sneeuwlucht volgens een CIE-bewolkt hemelmodel (minder witte waas); natte materialen (donkerder, glanzender) op ballast, dwarsliggers, perrons, wegen, daken en muren; drijvende wolkenschaduwen bij half bewolkt weer; treinvervuiling op lak en onderbouw (instelbaar: schoon/normaal/vuil).
+- M7: van buiten zie je door de ramen het interieur (zetels, reizigers, trappen), in WebGL2 en WebGPU. Zittende reizigers zitten echt (dij + onderbeen), niet meer als staande pop.
+- Landschap: akkers met maïs, tarwe en suikerbieten in rijen per perceel, volgens seizoen, bewegend in de wind; minder trapjes aan waterranden (gedeeltelijk).
+- Cabine: als de trein niet vertrekt, legt de game uit waarom (noodrem, stuurstroom, pantograaf, hoofdschakelaar, hoofdleiding, remproef, deuren, rijrichting, rem, helling).
+- Dienstregeling: werkdag, zaterdag en zon-/feestdag (gesimuleerd patroon: later beginnen, halve frequentie, minder goederentreinen); GTFS-ritten blijven ongewijzigd. Nieuwe storing "ingekorte rit": een trein eindigt eerder, de bestemmingsborden tonen de nieuwe bestemming met de oorspronkelijke.
+- Stations: sectorborden (A, B, C …) langs elk perron en bewegwijzering naar de uitgang in de landstaal (NL geel/blauw, elders blauw/wit), met lift- en roltrapsymbool.
+- Geluid: ruimteakoestiek per plek (cabine, rijtuig, perron, stationshal, onderdoorgang, tunnel) als synthetisch model; in de instellingen een eerlijke lijst van alle geluidsbronnen (opname met licentie of synthetisch).
+- Lucht bij zware bewolking, regen en sneeuw: neutraal grijs en helderder, geen zonneschijf meer door het wolkendek, wolken zonder blauwe/oranje zweem (WebGL2 en WebGPU).
+- Weer: lokale buien langs de route die met de wind meedrijven, naderend onweer met waarschuwing en betrekkende lucht, smeltende sneeuw maakt rails nat, mistbanken op koude ochtenden, plaatselijke bladfilm in de herfst met minder adhesie.
+- Vergelijkingsbeelden 9.6.2 ↔ 9.7: `docs/tests-9.7/p1/vergelijking/` (39 paren, met eerlijke beschrijving per beeld).
+
 ## 9.6.2 – THE DETAILS UPDATE (branch `details-update-962`; geen publieke volledige ZIP)
 Alleen de game is gewijzigd; `platform-server/` en `deploy/` niet. Serverupdate: `docs/UPDATE-962.md`. Tests: `TESTS.md` (sectie 9.6.2). Beperkingen: `LIMITATIONS.md` (sectie 9.6.2). Beelden: `docs/tests-9.6.2/`.
 Bestaande systemen zijn verbeterd, niet gedupliceerd. De treinbeveiliging is nergens uitgeschakeld of versoepeld.

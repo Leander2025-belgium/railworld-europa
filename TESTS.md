@@ -1,5 +1,29 @@
 # Testoverzicht – RAILWORLD EUROPE 9.7 (in ontwikkeling; oudere secties onderaan)
 
+## 9.7 P1 – regressierun na P1 (2026-12-19/20, zelfde omgeving: SwiftShader, mobiel = emulatie)
+
+| Onderdeel | Test | Resultaat |
+|---|---|---|
+| Unit tests | `npm test` | **498/498** geslaagd (P0: 483; +15 in `tests/p1_97.test.mjs`) |
+| Platformtests | `platform-server`: `npm test` (PostgreSQL 16) | 46/46 geslaagd |
+| 175 routes, werkdag, 1 u AI-verkeer om 8u | Node-simulatie | 0 SPAD's, 10 318 aankomsten (identiek aan P0), 0 fouten |
+| 175 routes, zondag, 1 u, met geforceerde ingekorte rit na 10 min | Node-simulatie | 0 SPAD's, 8 898 aankomsten (minder ritten: 17 844 i.p.v. 21 248 over de hele dag), ingekorte rit gestart op 157 routes, 0 fouten |
+| Ingekorte rit | unit `p1_97` (Hamburg–Hannover) | trein eindigt in Celle i.p.v. Hannover (−191 m vanaf het stationsmidden, binnen het perron), 0 SPAD's |
+| OSM-snelheidsprofielen | `validate-osm` | 26/26 ok, overal 0 SPAD's |
+| PZB | `e2e/pzb961` (Berlin–Hannover, 20 min) | 257,3 km, 0 dwangremmingen, 0 HUD > PZB, 0 JS-fouten |
+| HUD | `e2e/hud961` | geslaagd, 0 fouten |
+| M7 WebGL2 / WebGPU | `e2e/m7_96` | beide ALLES GESLAAGD, 0 fouten |
+| Textuurlek | `e2e/texleak95` (8 min, 15,7 km) | geen lek: 172 → 188 → 185 renderer-texturen |
+| Mobiel (emulatie) | `e2e/mobile95` WebGL2 / WebGPU | 30/30 en 30/30 |
+| Veldtest M7 Oostende → Brugge | `e2e/field962` 22u lichte regen / 13u zware regen | beide geslaagd, 0 JS-fouten |
+| Living Passengers | `e2e/living97` | geslaagd: 544 reizigers, 0 fout in wagen/zitplaats, 103 uitstappers Brugge = register |
+| Tunnel | `e2e/tunnel81` | geslaagd: geen wit/zwart scherm, koplamp aan in de tunnel |
+| Lucht bij sneeuw/regen (na fix `829d083`) | pixelmeting chase-beeld | lucht neutraal grijs ≈ (102,103,103), sneeuwvlak ≈ 160; heldere lucht ongewijzigd; `npm test` en `m7_96` (WebGPU, fysieke lucht) opnieuw geslaagd |
+| Vergelijkingsbeelden | `e2e/compare_versions` 9.6.2 ↔ 9.7 | 39 paren in `docs/tests-9.7/p1/vergelijking/` met beschrijving per beeld (ook waar geen verschil is) |
+| Doorkijk M7 | probe (WebGL2, WebGPU bij regen) | zetels, reizigers en trappen zichtbaar door de ramen, 0 fouten |
+
+Ruwe uitvoer is niet in de repo gezet (grote JSON-logs); de beelden staan in `docs/tests-9.7/p1/`.
+
 ## 9.7 The Living Railway Revolution (branch `living-railway-97`, 2026-12-19)
 Alles is werkelijk uitgevoerd in de ontwikkelomgeving: Linux-container, Node 22, Chromium met **SwiftShader (software-rendering)**.
 Mobiele tests zijn **emulatie** (Playwright-toestelprofielen), geen echte hardware. Er is geen echte GPU getest.

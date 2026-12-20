@@ -85,7 +85,7 @@
 | Multiplayer | voorbereid, niet speelbaar | `net/protocol.js` |
 | WebGPU | ❌ | — |
 
-## Nieuw in 9.7 – The Living Railway Revolution (branch `living-railway-97`, alleen P0)
+## Nieuw in 9.7 – The Living Railway Revolution (branch `living-railway-97`, P0 en P1)
 | Onderdeel | Status | Waar |
 |---|---|---|
 | Persistent reizigersregister: herkomst, bestemming, overstap, klasse, leeftijd, bagage, ticket, uiterlijk | ✅ unit + e2e `living97` | `src/passengers/ledger.js` |
@@ -97,7 +97,17 @@
 | Koplampen: fysisch bundelprofiel + realistische lichtsterkte (minder verblinding) | ✅ unit + beeldvergelijking | `src/rendering/headlightBeam.js` |
 | Mail 2.0: wachtrij, herpogingen, vervaltijd, foutdiagnose, Control Center-tab | ✅ platformtests | `platform-server/src/mail.mjs`, migratie 006 |
 | Cloud Save: recente en favoriete ritten mee gesynchroniseerd | ✅ unit | `src/save/cloud.js` |
-| P1–P3 van de 9.7-opdracht | ❌ niet gebouwd | zie `LIMITATIONS.md` |
+| P1: CIE-bewolkte lucht (sneeuw), natte materialen, wolkenschaduwen, treinvervuiling | ✅ unit + beeldvergelijking | `src/weather/surfaceFx.js`, `src/rendering/grime.js` |
+| P1: doorkijk M7 (interieur zichtbaar door de ramen, WebGL2 + WebGPU) | ✅ unit + e2e-probe | `src/trains/seePaint.js` |
+| P1: zittende reizigers in echte zithouding | ✅ beeld | `src/passengers/people.js` |
+| P1: akkers (maïs, tarwe, bieten) per perceel en seizoen | ✅ unit + beeld | `src/world/crops.js` |
+| P1: vertrekblokkades uitgelegd in de cabine | ✅ unit | `src/gameplay/departure.js` |
+| P1: dienstregeling per dagtype (gesimuleerd patroon) + ingekorte ritten met bestemmingswijziging | ✅ unit + 175 routes | `src/traffic/timetable.js`, `events.js` |
+| P1: sectorborden + uitgangsbewegwijzering per land | ✅ unit + beeld | `src/stations/details50.js` |
+| P1: ruimteakoestiek (synthetisch model) + lijst geluidsbronnen | ✅ unit | `src/audio/acoustics.js`, `catalog.js` |
+| P1: lokale buien, naderend onweer, smeltende sneeuw, mistbanken, bladfilm | ✅ unit | `src/weather/weather5.js` |
+| P1: nieuwe treinmodellen (M6, AM08, AM96, HLE 18/21 …), nieuwe referentiestations, hagen/bermen/dieren | ❌ niet gebouwd | zie `LIMITATIONS.md` |
+| P2–P3 van de 9.7-opdracht | ❌ nog niet gebouwd | zie `LIMITATIONS.md` |
 
 ## Nieuw in 9.6.2 – The Details Update
 
