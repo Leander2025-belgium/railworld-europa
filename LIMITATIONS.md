@@ -2,9 +2,7 @@
 
 ## 9.7 THE LIVING RAILWAY REVOLUTION (branch `living-railway-97`, in ontwikkeling)
 
-**Status:** P0 en P1 zijn gebouwd voor zover hieronder beschreven. **P2 en P3 zijn nog niet uitgevoerd**
-(geen carrière-, bedrijfs-, levens- of RailPhone-uitbreiding; geen studio, multiplayer-alpha, website-, winkel- of
-downloadcentrumuitbreiding).
+**Status:** P0, P1, P2 en P3 zijn gebouwd voor zover hieronder beschreven; wat ontbreekt staat per fase vermeld.
 
 **P1 – wat ontbreekt of gedeeltelijk is**
 - **Treinmodellen 7.0:** er zijn géén nieuwe of herbouwde modellen (M6, AM08 Desiro, AM96, AM80, HLE 18, HLE 21 …).
@@ -60,6 +58,18 @@ downloadcentrumuitbreiding).
 - Tram/metro: lijnen, haltes en kleuren uit OpenStreetMap; frequenties benaderd (geen GTFS van De Lijn/MIVB/TEC). Geen bussen. Geen ondergrondse metrostations. Geen 3D-bestemmingstekst of omroep in de tram.
 - Studio: geen route-, station-, wissel- of treinsamenstellingseditor. Km-posities in de editor zijn langs de waypoints berekend en kunnen enkele tientallen meters afwijken van de 3D-route.
 - Wheaterflow- en OVFlow-apps ontbreken (geen API-documentatie).
+
+### 9.7 P3
+- Multiplayer-alpha: alleen lokaal/sandbox getest, geen publieke server, geen capaciteitsclaim. Elke client simuleert het
+  AI-verkeer zelf (zelfde seed); alleen de rijwegen van een menselijke treindienstleider worden gerepliceerd, de automatische
+  treindienstleiding kan per client afwijken. Geen matchmaking, vrienden of spraak; geen gedeelde stadswereld.
+- Op een niet-actief (achtergrond)tabblad vertraagt de browser timers; opnieuw verbinden gebeurt dan zodra het tabblad
+  weer actief is.
+- Winkel: PDF is een bestelbevestiging, geen factuur; geen btw-berekening. Echte verkoop blijft uit tot de eigenaar de
+  licenties en administratieve vereisten heeft beoordeeld.
+- Control Center: bandbreedte = netwerktellers van de API-container; containerstatus alleen via de hostscripts.
+- Wheaterflow/OVFlow: wacht op de officiële API-documentatie (niets verzonnen).
+- Geen native macOS-build.
 
 ## 9.6.2 THE DETAILS UPDATE: wat (nog) niet of slechts gedeeltelijk werkt
 

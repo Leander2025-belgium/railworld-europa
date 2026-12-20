@@ -3,6 +3,17 @@
 ## 9.7 (in ontwikkeling)
 **Geen fps-claims.** Niets is op echte hardware gemeten.
 
+**Multiplayer-alpha – lokale belastingstest (P3)** (`multiplayer-server/tools/loadtest.mjs`, 30 s per meting,
+`docs/tests-9.7/p3/mp_loadtest_lokaal.jsonl`). Server en bots draaien in **hetzelfde Node-proces in de ontwikkelcontainer**;
+CPU is server + bots samen. Geen netwerk tussen machines, geen productieserver. **Dit is geen capaciteitsclaim.**
+
+| sessies × spelers | berichten/s verstuurd → ontvangen | RTT p50 / p95 / p99 (ms) | fouten | CPU % | RSS MB |
+|---|---|---|---|---|---|
+| 1 × 8 | 89 → 580 | 0,47 / 0,78 / 1,93 | 0 | 1,3 | 63 |
+| 10 × 8 | 893 → 5 802 | 2,61 / 3,71 / 5,26 | 0 | 4,2 | 78 |
+| 25 × 8 | 2 232 → 14 506 | 7,17 / 8,93 / 10,74 | 0 | 10,2 | 96 |
+| 50 × 8 | 4 463 → 29 011 | 15,85 / 19,68 / 22,55 | 0 | 21,5 | 101 |
+
 **Reizigersregister (Node-simulatie, 1 uur AI-verkeer om 8u, gemeten in een gedeelde container)**
 
 | Route | met register | zonder register | reizigers aangemaakt |

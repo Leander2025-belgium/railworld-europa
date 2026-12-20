@@ -113,7 +113,12 @@
 | P2 Tram/metro Gent, Antwerpen, Brussel, Luik (OSM) + planner | ✅ lijnen echt, ⚠ frequenties benaderd, ❌ bussen | `data/world/transit/`, `src/city/kusttram.js`, `src/gameplay/transitPlan.js`, `src/ui/transitui.js` |
 | P2 Studio: weer, verstoringen, eigen diensten, eigen dienstregeling, validatie, voorvertoning, undo/redo | ✅ | `src/gameplay/studio.js`, `src/ui/studioui.js` |
 | P2 Studio: route-/station-/wissel-editor, treinconfigurator | ❌ | zie `LIMITATIONS.md` |
-| P3 van de 9.7-opdracht | ❌ nog niet gebouwd | zie `LIMITATIONS.md` |
+| P3 Multiplayer-alpha (lobby, rollen, sessietrein, deuren, vertrek, rijwegen, chat, hervatten) | ✅ lokaal getest | `multiplayer-server/`, `src/net/`, `src/ui/mpui.js` |
+| P3 Publieke multiplayerserver, matchmaking, vrienden, spraak | ❌ | bewust niet publiek |
+| P3 Control Center 4.0: storingsmeldingen, multiplayerstatus, softwareversies | ✅ | `platform-server/src/monitor.mjs`, `routes/admin.mjs` |
+| P3 Store 4.0: PDF-bestelbevestiging, boekhoudjournaal | ✅ (geen btw-berekening, verkoop uit) | `platform-server/src/pdf.mjs`, `routes/store.mjs` |
+| P3 Website 4.0: Routes, Treinen, Handleiding | ✅ | `website-src/build.mjs` |
+| P3 Wheaterflow/OVFlow echte koppeling | ⏳ wacht op API-documentatie | `server/hub/providers/ownProjects.mjs` |
 
 ## Nieuw in 9.6.2 – The Details Update
 

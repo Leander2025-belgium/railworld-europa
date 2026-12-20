@@ -104,7 +104,7 @@ Af en getest; alle details in `TESTS.md` (sectie 9.7):
 - 483/483 unit tests, 46/46 platformtests, 175 routes, 26 OSM-profielen, PZB/HUD, M7 WebGL2/WebGPU, texleak, mobiel
   (emulatie) WebGL2/WebGPU, field dag/nacht, tunnel: allemaal geslaagd.
 - Sandbox-update 9.6.2 → 9.7 → rollback → 9.7: geslaagd, gegevens identiek (`docs/UPDATE-97.md`).
-- Multiplayer: niet getest, want het bestaat niet (P3 niet gebouwd).
+- Multiplayer: in P0 nog niet aanwezig; zie P3 (lokaal getest).
 
 ## P1 — Graphics & Weather 4.0/5.0
 ### Af en getest
@@ -199,5 +199,48 @@ Af en getest; alle details in `TESTS.md` (sectie 9.7):
 ### Niet gebouwd
 - Route-editor, station-editor, wissel-/spooreditor en treinconfigurator (samenstelling) bestaan niet als editor. De bestaande snelheids- en livrei-editor zijn ongewijzigd.
 
-## P3
-**Nog niet gebouwd.** Niets daarvan is als af gemarkeerd.
+## P3 — Multiplayer-alpha (§22)
+### Af en getest (lokaal)
+- Server: lobby, rollen, klaar/start, serverklok, trein/deuren/vertrek/rijwegen, chat, hervatten, validatie, limieten.
+  8/8 servertests; e2e `tests/e2e/mp97.cjs` met twee echte browsers via de lobby-UI.
+- Client: sessietrein bij alle spelers (machinist stuurt, anderen volgen met extrapolatie), deuren, vertreksein, rijwegen
+  van de treindienstleider, avatars, chat in lobby en spel, opnieuw verbinden.
+- Lokale belastingstest (zelfde proces, container): 1/10/25/50 sessies × 8 bots, 0 fouten; zie `PERFORMANCE.md`.
+  **Geen capaciteitsclaim.**
+### Gedeeltelijk / niet gebouwd
+- Elke client simuleert het AI-verkeer zelf (zelfde seed). De automatische treindienstleiding lokaal kan afwijken van de
+  rijwegen die een menselijke treindienstleider zet; alleen die rijwegen worden gerepliceerd.
+- Geen publieke server, geen matchmaking, geen vriendenlijst, geen spraak, geen gedeelde stadswereld. Geen test met echte
+  netwerkvertraging tussen verschillende machines.
+
+## P3 — Website & Download Center 4.0 (§30)
+### Af en getest
+- Nieuwe pagina's Routes (175), Treinen (196), Handleiding, uit de echte gamedata en de bediening van de game; NL/EN/FR/DE.
+  Mobiel zonder horizontale paginascroll (e2e `platform-server/test/e2e-cc97.mjs`).
+- Download Center uit 9.5 blijft: alleen echt aanwezige bestanden, grootte, SHA-256, tijdelijke ondertekende links,
+  hervatbaar (Range via nginx), updatecontrole.
+### Niet gebouwd
+- Geen native macOS-build (macOS: online spelen of de instructies in `INSTALL-macOS.md`). Handleidingtoetsnamen zijn
+  Nederlands in alle talen (zoals in de game).
+
+## P3 — Store & Payments 4.0 (§31)
+### Af en getest
+- PDF-bestelbevestiging (eigen bestelling; beheerder), boekhoudjournaal CSV; `platform-server/test/store97.test.mjs` 3/3.
+- Bestaand: bestelstatus, betaalinstructies, gestructureerde mededeling, termijn, herinneringen, handmatige bevestiging,
+  automatische activering, terugbetalingen, CSV-export, dubbele-betalingsbeveiliging.
+### Niet gedaan
+- Geen btw-berekening of factuur: de btw-behandeling en juridische/administratieve vereisten moet de eigenaar laten beoordelen.
+  Echte verkoop blijft uit.
+
+## P3 — Control Center 4.0 (§32)
+### Af en getest
+- Storingsmeldingen + e-mail (één keer per open periode), multiplayerstatus, softwareversies; `cc97.test.mjs` 3/3 en
+  e2e met screenshots. Verplichte 2FA en auditlog ongewijzigd; geen Docker-socket.
+### Gedeeltelijk
+- Bandbreedte = netwerktellers van de API-container (`/proc/net/dev`), niet per download.
+
+## P3 — Wheaterflow & OVFlow (§33)
+**Wacht op externe gegevens.** De adapters uit 9.2 (`server/hub/providers/ownProjects.mjs`) blijven: configureerbare paden,
+caching, time-outs, offline fallback en positietype gps/estimated/scheduled. Er zijn geen endpoints of authenticatie
+verzonnen: de officiële API-documentatie van Wheaterflow en OVFlow is nodig om ze echt te koppelen
+(weersverwachting en waarschuwingen, dienstregelingen, afschaffingen, overstappen).

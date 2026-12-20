@@ -62,7 +62,7 @@ Ruwe resultaten en beelden: `docs/tests-9.7/`.
 | Cloud Save | unit `cloudsave94`, `living97` | geslaagd; recent/favorieten gesynchroniseerd, v1 blijft werken |
 | Account, licentie, winkel-testmodus, downloadcentrum, SMTP-testtransport | platformtests | geslaagd |
 | DB-back-up, serverupdate en rollback | sandbox 9.6.2 → 9.7 → 9.6.2 → 9.7 | geslaagd; dump vóór elke update; zie `docs/UPDATE-97.md` |
-| Multiplayer multi-client en reconnect | – | **niet getest: multiplayer bestaat niet** (P3 niet gebouwd) |
+| Multiplayer multi-client en reconnect | – | in P0 nog niet aanwezig; zie de P3-sectie bovenaan |
 
 **Living Passengers 7.0 in de echte game** (`tests/e2e/living97.cjs`, M7 Oostende → Gent-Sint-Pieters, 8u):
 - 544 reizigers in het register; 339–347 NPC's in de wagens, 0 in de verkeerde wagen of op de verkeerde zitplaats.
