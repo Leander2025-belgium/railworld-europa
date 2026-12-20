@@ -153,5 +153,51 @@ Af en getest; alle details in `TESTS.md` (sectie 9.7):
 - Volledige regressierun na P1: alles geslaagd (`TESTS.md`, sectie 9.7 P1).
 - Vergelijkingsbeelden 9.6.2 ↔ 9.7: `docs/tests-9.7/p1/`.
 
-## P2, P3
+## P2 — Career 4.0
+### Af en getest
+- Rollen machinist / conducteur / treindienstleider, 15 fictieve werkgevers (spelwerkgevers, geen echte bedrijven), theorie-examen (10 vragen per rol, nl/en), bevoegdheden per materieel, route en land.
+- Zonder bevoegdheid: begeleide rit (nooit geblokkeerd). Ritten met STS-passage tellen niet.
+- Weekrooster (5 diensten, vroeg/laat/nacht wisselend per week, pauze halverwege), loon in spelgeld (+25 % nacht, +15 % weekend, tot +10 % prestatie), beoordeling per 5 diensten, promotie, dossier.
+- Treindienstleidersdienst gescoord op echte metingen van `DispatcherUI` (vertraging begin/einde, ingestelde rijwegen, conflicten, STS).
+- Tests: `p2_97` (6), e2e `career97`: theorie via UI, aangenomen, treindienstleidersdienst 11 speelminuten, score 65, loon € 129,60, 0 JS-fouten.
+### Gedeeltelijk
+- Een dienst wordt als volle 8 u betaald, ongeacht de gespeelde tijd. Conducteur heeft geen eigen 3D-handelingen buiten de bestaande kaartjescontrole.
+
+## P2 — Railway Company Manager
+### Af en getest
+- Fictieve maatschappij met spelgeld: materieel kopen/verkopen/leasen, depots (6 plaatsen), personeel, diensten met vraagmodel (haltes, uur, tevredenheid, prijs, weekend), onderhoud, personeelstekort en slijtage leiden tot uitval, goederenopdrachten met boete bij vertraging, dagresultaat en financiën.
+- Tests: `p2_97`, e2e `p2ui97`: 7 dagen, 84 ritten, 30 576 reizigers, 0 JS-fouten.
+### Gedeeltelijk
+- Het economisch model is een spelmodel, geen marktdata. Geen 3D-weergave van eigen depots/treinen in de wereld.
+
+## P2 — Life Simulation + RailPhone 5.0
+### Af en getest
+- Energie, honger, eten/drinken (winkels), kleding, slapen (hotel/woning), agenda met diensten/pauzes/hotel en herinneringen, reisgeschiedenis, statistieken.
+- RailPhone-apps tonen alleen echte gegevens uit werkende systemen (geen lege apps). e2e `p2ui97` geslaagd.
+### Gedeeltelijk / niet gebouwd
+- Kledingkleur alleen op de eenvoudige avatar (het geanimeerde model heeft één textuur).
+- Geen Wheaterflow-/OVFlow-app (geen API-documentatie). Vrienden/multiplayer-app hoort bij P3.
+
+## P2 — Public Transport 3.0
+### Af en getest
+- `tools/transit/osm-lines.mjs`: tram-, metro- en lightrail-relaties uit OpenStreetMap (Overpass, ODbL) per stad, met haltes, lijnkleur, eindpunten en tunneldelen.
+- Gent T1–T4, Antwerpen 11 lijnen, Brussel metro 1/2/5/6 + 14 tramlijnen, Luik T1. Brugge heeft geen tram (correct: geen data).
+- Trams rijden met lijnkleur, haltes met echte namen, vertrekken met lijnnummer; instappen met spelgeldticket, meerijden, uitstappen, zelf besturen (Kusttram-code hergebruikt). Metro is onzichtbaar in tunnels.
+- RailPhone "Tram & metro": vertrekken in de buurt + multimodale planner (trein → te voet → tram/metro, max. 1 overstap, 90 s overstaptijd).
+- Tests: `p2_97` (2), e2e `tram97` Gent: T4 instappen (€ 2,50), uitstappen aan de volgende echte halte, tram met lijnkleur in beeld, planner via UI (T4 + T2 met overstap), 0 JS-fouten. Kusttram-regressie `tram93` geslaagd.
+### Gedeeltelijk / niet gebouwd
+- Frequenties zijn een benadering (tram 10 min, metro 6 min); geen GTFS van De Lijn, MIVB of TEC beschikbaar. Niet gelabeld als realtime.
+- Geen bussen (geen busvoertuigen of busdata ingebouwd). Geen ondergrondse metrostations om in te lopen.
+- Geen 3D-bestemmingstekst op de tram (lijnkleur op de bak; lijn en bestemming in HUD/toast/RailPhone). Geen omroep in de tram.
+
+## P2 — Route & Scenario Studio
+### Af en getest
+- Scenario v2, achterwaarts compatibel (v1-scenario's laden en spelen ongewijzigd).
+- Weerscenario (wissels op minuut), geplande verstoringen (snelheidsbeperking, gladde sporen, spanningsloze sectie, seinstoring, vermogensdefect, deurstoring, vertraging, afschaffing) via het bestaande storingssysteem, eigen treinservices via de bestaande dienstregelinggenerator, eigen haltes/halteertijd voor de eigen trein.
+- Validatie (opslaan geblokkeerd bij fouten), voorvertoning (traject, stations, verstoringen, eigen diensten, weerlijn), ongedaan maken/opnieuw (knoppen + Ctrl+Z/Ctrl+Y), import/export JSON v2.
+- Tests: `studio97.test.mjs` (5), e2e `studio97`: alles via de UI ingesteld, fout geblokkeerd, undo/redo, in het spel sneeuw + snelheidsbeperking op km 12 + 2 eigen ritten + eigen haltes met 90 s, 0 JS-fouten.
+### Niet gebouwd
+- Route-editor, station-editor, wissel-/spooreditor en treinconfigurator (samenstelling) bestaan niet als editor. De bestaande snelheids- en livrei-editor zijn ongewijzigd.
+
+## P3
 **Nog niet gebouwd.** Niets daarvan is als af gemarkeerd.

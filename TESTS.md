@@ -1,5 +1,18 @@
 # Testoverzicht – RAILWORLD EUROPE 9.7 (in ontwikkeling; oudere secties onderaan)
 
+## 9.7 P2 – loopbaan, maatschappij, leven, openbaar vervoer, Studio (2026-12-20, SwiftShader)
+
+| Onderdeel | Test | Resultaat |
+|---|---|---|
+| Unit tests | `npm test` | **514/514** geslaagd (+11 `p2_97`, +5 `studio97`) |
+| Loopbaan 4.0 | `e2e/career97` | geslaagd: theorie via UI, dienst treindienstleider 11 speelmin, score 65, loon € 129,60, 0 JS-fouten |
+| Maatschappij + RailPhone-apps | `e2e/p2ui97` | geslaagd: 7 dagen, 84 ritten, 30 576 reizigers; Ik/Agenda/Historiek/Statistieken; 0 JS-fouten |
+| Tram Gent (OSM) | `e2e/tram97` | geslaagd: T4 in- en uitstappen aan echte haltes, € 2,50, lijnkleur in beeld, planner T4 + T2, 0 JS-fouten |
+| Kusttram (regressie) | `e2e/tram93` | geslaagd (instappen, meerijden, besturen, afstappen) |
+| Studio | `e2e/studio97` | geslaagd: validatie blokkeert, undo/redo, in het spel sneeuw + snelheidsbeperking km 12 + eigen diensten + eigen haltes 90 s |
+
+Beelden en JSON: `docs/tests-9.7/p2/`.
+
 ## 9.7 P1 – regressierun na P1 (2026-12-19/20, zelfde omgeving: SwiftShader, mobiel = emulatie)
 
 | Onderdeel | Test | Resultaat |

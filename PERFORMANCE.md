@@ -18,6 +18,7 @@
 - P1: akkers zijn instanced (één draw call per gewassoort per tegel); sectorborden en bewegwijzering zijn kleine boxen per perron;
   ruimteakoestiek gebruikt twee convolvers met korte synthetische impulsresponsen. Geen van deze is op echte hardware gemeten.
 - Koplampbundel: één 64×64 half-float-textuur per lichtstand; geen extra lichtbronnen of schaduwen.
+- P2: stadstrams instanced (max. 160 voertuigen × 5 bakken per stad, één draw call per onderdeel); de planner rekent op het rijprofiel (geen netwerkverkeer). Studio en maatschappij zijn pure rekenlogica. Niet op echte hardware gemeten.
 
 
 ## 9.6.2

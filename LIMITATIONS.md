@@ -53,6 +53,14 @@ downloadcentrumuitbreiding).
   door de eigenaar worden ingevuld. Alle tests gebruiken het testtransport.
 
 
+### 9.7 P2
+- Loopbaan: werkgevers zijn fictieve spelwerkgevers; een dienst wordt als volle 8 u betaald, los van de gespeelde tijd.
+- Maatschappij: spelmodel met spelgeld, geen marktdata; geen weergave van eigen treinen/depots in de 3D-wereld. Geen echt geld, geen gokmechanismen, geen microtransacties.
+- Leven: kledingkleur alleen op de eenvoudige avatar.
+- Tram/metro: lijnen, haltes en kleuren uit OpenStreetMap; frequenties benaderd (geen GTFS van De Lijn/MIVB/TEC). Geen bussen. Geen ondergrondse metrostations. Geen 3D-bestemmingstekst of omroep in de tram.
+- Studio: geen route-, station-, wissel- of treinsamenstellingseditor. Km-posities in de editor zijn langs de waypoints berekend en kunnen enkele tientallen meters afwijken van de 3D-route.
+- Wheaterflow- en OVFlow-apps ontbreken (geen API-documentatie).
+
 ## 9.6.2 THE DETAILS UPDATE: wat (nog) niet of slechts gedeeltelijk werkt
 
 **Displays en borden**

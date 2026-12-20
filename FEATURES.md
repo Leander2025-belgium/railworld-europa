@@ -85,7 +85,7 @@
 | Multiplayer | voorbereid, niet speelbaar | `net/protocol.js` |
 | WebGPU | ❌ | — |
 
-## Nieuw in 9.7 – The Living Railway Revolution (branch `living-railway-97`, P0 en P1)
+## Nieuw in 9.7 – The Living Railway Revolution (branch `living-railway-97`, P0, P1 en P2)
 | Onderdeel | Status | Waar |
 |---|---|---|
 | Persistent reizigersregister: herkomst, bestemming, overstap, klasse, leeftijd, bagage, ticket, uiterlijk | ✅ unit + e2e `living97` | `src/passengers/ledger.js` |
@@ -107,7 +107,13 @@
 | P1: ruimteakoestiek (synthetisch model) + lijst geluidsbronnen | ✅ unit | `src/audio/acoustics.js`, `catalog.js` |
 | P1: lokale buien, naderend onweer, smeltende sneeuw, mistbanken, bladfilm | ✅ unit | `src/weather/weather5.js` |
 | P1: nieuwe treinmodellen (M6, AM08, AM96, HLE 18/21 …), nieuwe referentiestations, hagen/bermen/dieren | ❌ niet gebouwd | zie `LIMITATIONS.md` |
-| P2–P3 van de 9.7-opdracht | ❌ nog niet gebouwd | zie `LIMITATIONS.md` |
+| P2 Loopbaan 4.0 (rollen, werkgevers, bevoegdheden, rooster, loon, beoordeling) | ✅ | `src/gameplay/career4.js`, `src/ui/career4ui.js` |
+| P2 Spoorwegmaatschappij (spelgeld) | ✅ spelmodel | `src/gameplay/company.js`, `src/ui/companyui.js` |
+| P2 Life Simulation + RailPhone-apps | ✅ | `src/gameplay/life.js`, `src/ui/lifeui.js`, `src/ui/railphone.js` |
+| P2 Tram/metro Gent, Antwerpen, Brussel, Luik (OSM) + planner | ✅ lijnen echt, ⚠ frequenties benaderd, ❌ bussen | `data/world/transit/`, `src/city/kusttram.js`, `src/gameplay/transitPlan.js`, `src/ui/transitui.js` |
+| P2 Studio: weer, verstoringen, eigen diensten, eigen dienstregeling, validatie, voorvertoning, undo/redo | ✅ | `src/gameplay/studio.js`, `src/ui/studioui.js` |
+| P2 Studio: route-/station-/wissel-editor, treinconfigurator | ❌ | zie `LIMITATIONS.md` |
+| P3 van de 9.7-opdracht | ❌ nog niet gebouwd | zie `LIMITATIONS.md` |
 
 ## Nieuw in 9.6.2 – The Details Update
 
