@@ -8,6 +8,7 @@ import { t } from '../core/i18n.js';
 import { fmtTime, fmtDist } from '../core/util.js';
 import { aspectLabel } from '../signalling/protection.js';
 import { serviceInfo, serviceLine } from '../gameplay/serviceInfo.js';
+import { HudPanels, HUD_LEVELS } from './hudLayout.js';
 
 export const HUD_MODES = ['extended', 'compact', 'cab'];
 const legacy = { full: 'extended', minimal: 'compact' };
@@ -88,18 +89,38 @@ export class DrivingHud {
     this.el.stops = this.q('.dh-stops tbody'); this.el.left = this.q('.dh-left'); this.el.right = this.q('.dh-right');
     this.onMode = null; this.el.mode.addEventListener('click', () => this.onMode?.());
     this.el.diag.addEventListener('click', (e) => { if (e.target.closest('.dh-dclose')) { this.diagDismissed = this._diagAt; this.el.diag.hidden = true; } });
+    this.level = 'standard'; this.panelsCtl = new HudPanels(this, tt);
     this.watchKeyBar();
+  }
+  // 9.7.1 HUD 7.1: niveau beginner/standard/expert/immersive (zie hudLayout.js)
+  setLevel(l) { if (!HUD_LEVELS.includes(l) || l === this.level) return; this.level = l; this.cls(); const lb = this.q('.dh-logbox'); if (lb) lb.open = l === 'expert'; this.fitPanels(); }
+  cls() { const keep = ['over', 'over2'].filter(c => this.root.classList.contains(c)); this.root.className = ['dh-' + (this.mode || 'extended'), 'lvl-' + this.level, ...keep].join(' '); }
+  // 9.7.1: niets mag onderaan afgeknipt worden. De toetsenbalk telt alleen mee voor een paneel dat er horizontaal boven staat;
+  // past de inhoud dan nog niet, dan krimpt de snelheidsmeter (min. 55 %) zodat de onderste knoppen/indicatoren zichtbaar blijven.
+  fitPanels() {
+    const kb = document.getElementById('keyBar'), tc = document.getElementById('touch'), vis = (e) => !!e && !e.hidden && e.getClientRects().length > 0 && getComputedStyle(e).display !== 'none';
+    const bars = [kb, tc].filter(e => vis(e) && (e !== tc || e.childElementCount)).map(e => e.getBoundingClientRect());
+    for (const el of [this.el.left, this.el.right]) {
+      if (!el || el.classList.contains('dh-collapsed')) { if (el) el.style.maxHeight = ''; continue; }
+      const r = el.getBoundingClientRect(); if (!r.width) continue; let bottom = innerHeight - 8;
+      for (const b of bars) if (b.left < r.right && b.right > r.left && b.top > r.top + 40) bottom = Math.min(bottom, b.top - 8);
+      const maxH = Math.max(120, Math.floor(bottom - r.top)); el.style.maxHeight = maxH + 'px';
+      if (el === this.el.left) { let f = +el.style.getPropertyValue('--gfit') || 1; // iteratief passend maken (enkele reflows, kleine DOM)
+        for (let it = 0; it < 6; it++) { const over = el.scrollHeight - el.clientHeight, gh = this.q('.dh-gauge')?.getBoundingClientRect().height || 0, slack = maxH - el.offsetHeight; if (!gh) break;
+          let nf = f; if (over > 1) nf = Math.max(0.55, f * (gh - over - 2) / gh); else if (slack > 16 && f < 1) nf = Math.min(1, f * (gh + slack - 10) / gh);
+          if (Math.abs(nf - f) < 0.004) break; f = nf; el.style.setProperty('--gfit', f.toFixed(3)); } }
+    }
   }
   watchKeyBar() {
     const vis = (e) => !!e && !e.hidden && e.getClientRects().length > 0 && getComputedStyle(e).display !== 'none';
     const set = () => { const kb = document.getElementById('keyBar'), tc = document.getElementById('touch'); let h = 0;
       if (vis(kb)) h = Math.max(h, innerHeight - kb.getBoundingClientRect().top);
       if (vis(tc) && tc.childElementCount) h = Math.max(h, innerHeight - tc.getBoundingClientRect().top);
-      document.documentElement.style.setProperty('--kbH', Math.ceil(h) + 'px'); this.kbH = h; };
+      document.documentElement.style.setProperty('--kbH', Math.ceil(h) + 'px'); this.kbH = h; this.fitPanels(); };
     this._kbSet = set; set(); addEventListener('resize', set);
     try { this._ro = new ResizeObserver(set); const kb = document.getElementById('keyBar'); if (kb) this._ro.observe(kb); } catch (e) { /* oud */ }
   }
-  setMode(m) { if (m === this.mode) return; this.mode = m; this.root.className = 'dh-' + m; this.max = 0; this._kbSet?.(); }
+  setMode(m) { if (m === this.mode) return; this.mode = m; this.cls(); this.max = 0; this._kbSet?.(); }
   buildScale(max) {
     this.max = max; const step = 20, lab = max > 240 ? 50 : 40; let s = '';
     for (let v = 0; v <= max + 0.1; v += step / 2) { const a = dialAngle(v, max), major = v % step === 0, [x0, y0] = pt(a, major ? 76 : 80), [x1, y1] = pt(a, 86); s += `<line class="${major ? 'mj' : 'mn'}" x1="${x0.toFixed(1)}" y1="${y0.toFixed(1)}" x2="${x1.toFixed(1)}" y2="${y1.toFixed(1)}"/>`; }

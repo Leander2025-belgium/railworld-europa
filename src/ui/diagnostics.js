@@ -1,4 +1,5 @@
 // 9.0 Uitgebreid diagnosescherm (hoofdmenu → 🩺 Diagnose, of F6 in het spel).
+import { VERSION } from '../core/version.js';
 // 1) Systeem: browser, WebGL2/WebGPU, GPU, limieten, opslag. 2) Installatie: elk bestand waarnaar de game verwijst (modellen, treinen,
 // fototexturen, routes, landgebruik, dienstregelingen) wordt opgevraagd; ontbrekende bestanden worden per categorie getoond.
 // 3) Huidige wereld (als er een rit loopt): chunks, gebouwen, bomen, gras, water, stations, treinen, texturen, geheugen.
@@ -56,7 +57,7 @@ export function worldInfo(g) {
 
 // ---------- scherm ----------
 export async function diagnosticsScreen(ui) {
-  const g = ui.app?.game?.running ? ui.app.game : null; const rep = { version: '9.7', time: new Date().toISOString() };
+  const g = ui.app?.game?.running ? ui.app.game : null; const rep = { version: VERSION, time: new Date().toISOString() };
   ui.modal(`<h2>🩺 Diagnose</h2><div id="dgBody"><p>Systeem controleren…</p></div><div class="row"><button id="dgFull">Volledige installatie controleren</button><button id="dgJson">Rapport downloaden (JSON)</button><button id="dgClose">Sluiten</button></div>`, 'wide');
   const B = document.getElementById('dgBody'); document.getElementById('dgClose').onclick = () => { ui.closeModal(); if (g) g.paused = false; };
   document.getElementById('dgJson').onclick = () => { const a = document.createElement('a'); a.download = 'railworld-diagnose-' + Date.now() + '.json'; a.href = URL.createObjectURL(new Blob([JSON.stringify(rep, null, 1)], { type: 'application/json' })); a.click(); };

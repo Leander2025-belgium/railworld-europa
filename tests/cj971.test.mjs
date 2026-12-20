@@ -96,3 +96,27 @@ test('9.7.1 Speed 6.1-audit: geen enkele hoofdcorridor boven zijn gedocumenteerd
     assert.ok(!r.issues.some(i => i.type === 'bovenReferentie'), id + ': ' + JSON.stringify(r.issues)); assert.ok(r.maxLine >= 100, id + ' max ' + r.maxLine);
     for (const k of Object.keys(r.kmBySource)) assert.ok(['osm', 'profile', 'curve', 'station', 'end', 'editor', 'default'].includes(k), 'bron ' + k); }
 });
+test('9.7.1 HUD 7.1: vier niveaus, apparaatklasse, panelen blijven op het scherm, opslag per apparaat', async () => {
+  const H = await import('../src/ui/hudLayout.js');
+  assert.deepEqual(H.HUD_LEVELS, ['beginner', 'standard', 'expert', 'immersive']);
+  assert.equal(H.hudLevelOf({ difficulty: 'beginner' }), 'beginner'); assert.equal(H.hudLevelOf({ difficulty: 'expert' }), 'standard'); assert.equal(H.hudLevelOf({ hudLevel: 'immersive', difficulty: 'beginner' }), 'immersive'); assert.equal(H.hudLevelOf({ hudLevel: 'bogus' }), 'standard');
+  let l = 'beginner'; const seen = []; for (let i = 0; i < 4; i++) { seen.push(l); l = H.nextLevel(l); } assert.deepEqual(seen, H.HUD_LEVELS); assert.equal(l, 'beginner');
+  assert.equal(H.deviceClass(844, 390, true), 'phone'); assert.equal(H.deviceClass(1024, 768, true), 'tablet'); assert.equal(H.deviceClass(1366, 768, false), 'desktop'); assert.equal(H.deviceClass(1024, 560, false), 'tablet'); assert.equal(H.deviceClass(1920, 1080, false), 'desktop');
+  const c = H.clampPanel({ x: 5000, y: -50, scale: 9, op: 0.33 }, 1280, 720, 300, 500); assert.equal(c.x, 1220); assert.equal(c.y, 0); assert.equal(c.scale, H.SCALE_MAX); assert.equal(c.op, 1);
+  const c2 = H.clampPanel({ x: -900, y: 9000, scale: 0.1 }, 1280, 720, 300, 500); assert.equal(c2.x, -240); assert.equal(c2.y, 692); assert.equal(c2.scale, H.SCALE_MIN);
+  assert.equal(H.clampPanel({}, 1280, 720, 300, 500).x, null); // standaardpositie blijft CSS
+  const mem = new Map(); globalThis.localStorage = { getItem: (k) => mem.get(k) ?? null, setItem: (k, v) => mem.set(k, String(v)), removeItem: (k) => mem.delete(k) };
+  try { H.saveLayout('desktop', { left: { x: 40, y: 60, scale: 1.2, op: 0.7, col: false }, right: H.defaultPanel() });
+    assert.equal(H.loadLayout('desktop').left.scale, 1.2); assert.equal(H.loadLayout('phone').left.x, null);
+    H.resetLayout('desktop'); assert.equal(H.loadLayout('desktop').left.scale, 1); } finally { delete globalThis.localStorage; }
+});
+test('9.7.1 één versiebron: package.json = game = platformserver = desktop = website; SW controleert SHA (geen cachemenging)', async () => {
+  const { execFileSync } = await import('node:child_process'); const J = (f) => JSON.parse(fs.readFileSync(new URL('../' + f, import.meta.url), 'utf8'));
+  const V = J('package.json').version; assert.equal(V, '9.7.1');
+  assert.match(execFileSync(process.execPath, [new URL('../tools/version-sync.mjs', import.meta.url).pathname, '--check']).toString(), /alles gelijk/);
+  const { VERSION } = await import('../src/core/version.js'); assert.equal(VERSION, V);
+  const html = fs.readFileSync(new URL('../index.html', import.meta.url), 'utf8'); assert.ok(html.includes(`<meta name="rw-version" content="${V}">`)); assert.ok(!/9\.7\.0|>9\.7</.test(html.replace(/9\.7\.1/g, '')));
+  assert.equal(J('platform-server/package.json').version, V); assert.equal(J('platform/desktop/package.json').version, V); assert.equal(J('website/build.json').version, V);
+  const cfgSrc = fs.readFileSync(new URL('../platform-server/src/config.mjs', import.meta.url), 'utf8'); assert.ok(/version: PKG_VERSION/.test(cfgSrc) && !/version: '\d/.test(cfgSrc)); // serverversie komt uit zijn package.json
+  const sw = fs.readFileSync(new URL('../sw.js', import.meta.url), 'utf8'); assert.ok(sw.includes("crypto.subtle.digest('SHA-256'") && sw.includes('x-sha256'));
+});

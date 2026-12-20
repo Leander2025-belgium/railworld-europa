@@ -405,7 +405,7 @@ export function installDriver(game) {
     }
     // Beginner: uitleg wat het beveiligingssysteem nu doet en wat de machinist moet doen
     let hint = null;
-    if (driveMode === 'beginner') {
+    if (driveMode === 'beginner' || settings.hudLevel === 'beginner') { // 9.7.1: ook bij HUD-niveau Beginner
       if (!nat && !pzb.suppressed) { const L = pzb.limitInfo(), fr = pzb.canFrei(ph.v);
         if (pzb.emergency) hint = { code: 'hint.pzbTrip' };
         else if (pzb.restrictive) { const r = restrInfo(); hint = { code: r.then ? 'hint.restr500' : 'hint.restr', ...r }; }

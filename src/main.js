@@ -17,7 +17,10 @@ import { UI } from './ui/ui.js';
 import { DispatcherUI } from './ui/dispatcher.js';
 import { Input } from './core/input.js';
 import { loadLang, applyI18n, t } from './core/i18n.js';
-import { settings, gfx } from './core/settings.js';
+import { settings, gfx, saveSettings } from './core/settings.js';
+import { hudLevelOf, nextLevel } from './ui/hudLayout.js';
+import { VERSION } from './core/version.js';
+const tx = (k, nl) => { const v = t(k); return v === k ? nl : v; };
 import { SaveStore } from './save/save.js';
 import { audio } from './audio/audio.js';
 import { bus } from './core/util.js';
@@ -134,7 +137,8 @@ class App {
     if (I.hit('F4')) this.ui.exportDiag();
     if (I.hit('F6')) import('./ui/diagnostics.js').then(m => m.diagnosticsScreen(this.ui)); // 9.0 uitgebreide diagnose
     if (I.hit('F1')) { g.paused = true; this.ui.help(); }
-    if (I.hit('F5')) this.saveTo('1');
+    if (I.hit('F5')) this.saveTo('quick'); // 9.7.1 snel opslaan (eigen slot, gecontroleerd)
+    if (I.hit('F7') && this.ui.dhud) { if (I.keys.has('ShiftLeft') || I.keys.has('ShiftRight')) { this.ui.dhud.panelsCtl.reset(); this.ui.toast('↺ ' + tx('hud.resetDone', 'HUD-panelen hersteld'), 'info'); } else { settings.hudLevel = nextLevel(hudLevelOf(settings)); saveSettings(); this.ui.toast('🖥 ' + tx('hudlvl.' + settings.hudLevel, settings.hudLevel), 'info'); } } // 9.7.1 HUD 7.1
     if (I.hit('KeyM')) { audio.on = !audio.on; audio.setVolumes(); }
     const inPhoto = g.camMode === 'photo';
     if (inPhoto && photoKeys(I)) document.getElementById('photoBar')?.redraw?.();
@@ -154,7 +158,15 @@ class App {
   // 9.6.2: niet-opgeslagen rit? (meer dan 60 s gespeeld sinds de laatste opslag; examens en de dienstleider tellen niet)
   unsaved() { const g = this.game; if (!g || g.mode === 'dispatcher' || g.cfg?.exam) return false; return performance.now() - (this.savedAt || 0) > 60000; }
   leave() { this._leaving = true; try { this.mpClient?.leave(); } catch (e) { /* al weg */ } location.reload(); }
-  saveTo(slot, quiet) { if (!this.game) return; const ok = this.saves.save(slot, this.game.serialize()); if (ok) this.savedAt = performance.now(); if (!quiet) this.ui.toast(ok ? t('save.done') : t('save.fail'), ok ? 'good' : 'bad'); }
+  // 9.7.1: elke opslag wordt teruggelezen en gecontroleerd (speltijd, route, trein); de pauzemenu-status toont het echte resultaat
+  saveTo(slot, quiet) { if (!this.game) return false; let data = null, ok = false, verified = false, bytes = 0, err = null;
+    try { data = this.game.serialize(); ok = this.saves.save(slot, data); } catch (e) { err = String(e.message || e).slice(0, 120); }
+    if (ok) { const back = this.saves.load(slot); verified = !!back && back.time === data.time && back.cfg?.route === data.cfg?.route && (back.playerTrain?.id ?? null) === (data.playerTrain?.id ?? null); try { bytes = JSON.stringify(back).length; } catch (e) { /* geen grootte */ } }
+    if (!ok && !err) err = 'storage';
+    this.lastSave = { slot, at: Date.now(), ok: ok && verified, verified, bytes, err, gameTime: data?.time ?? null, route: data?.cfg?.route || null };
+    if (ok && verified) this.savedAt = performance.now();
+    if (!quiet) this.ui.toast(ok && verified ? t('save.done') : t('save.fail'), ok && verified ? 'good' : 'bad');
+    return ok && verified; }
   loadSave(slot) { const d = this.saves.load(slot); if (!d) return this.ui.toast(t('save.fail'), 'bad'); const cfg = { ...d.cfg, time: d.time, season: d.weather?.season, weather: d.weather?.type, dynamicWeather: d.weather?.dynamic, restore: d }; if (d.playerTrain?.run && cfg.mode !== 'passenger') { cfg.from = d.playerTrain.run.stops[0]?.station || cfg.from; } this.start(cfg); }
   finishDrive({ report, sim, exam }) {
     const C = this.saves.career(); C.xp += report.xp; C.money += report.pay; C.stats.km += report.km; C.stats.stops += report.stops.length; C.stats.onTime += report.stops.filter(s => s.delay <= 60).length; C.stats.spads += report.events.filter(e => e.kind === 'spad').length; C.stats.pzb += report.events.filter(e => e.kind === 'pzb').length; C.stats.energy += report.kwh; C.stats.shifts++; C.stats.hours += (Date.now() - (this.game.startedAt || Date.now())) / 3600000;
@@ -186,3 +198,11 @@ new App().init();
 
 // 9.0: service worker voor offline spelen met wereldpakketten (alleen via http(s), nooit verplicht)
 if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol) && !/[?&]nosw\b/.test(location.search)) navigator.serviceWorker.register('./sw.js').catch(() => { });
+// 9.7.1 cachemenging voorkomen: de pagina (index.html) en de geladen code moeten dezelfde versie hebben. Zo niet, dan één keer
+// herladen; blijft het verschil, dan een duidelijke melding in plaats van stil met gemengde bestanden te spelen.
+(() => { const want = document.querySelector('meta[name="rw-version"]')?.content; window.__version = { page: want || null, code: VERSION };
+  if (!want || want === VERSION) { try { sessionStorage.removeItem('rw.verfix'); } catch (e) { /* geen opslag */ } return; }
+  let tried = false; try { tried = sessionStorage.getItem('rw.verfix') === want; sessionStorage.setItem('rw.verfix', want); } catch (e) { tried = true; }
+  if (!tried) { location.reload(); return; }
+  const b = document.createElement('div'); b.id = 'verMix'; b.setAttribute('role', 'alert'); b.style.cssText = 'position:fixed;left:50%;top:8px;transform:translateX(-50%);z-index:9999;background:#7a1010;color:#fff;padding:8px 14px;border-radius:8px;font:600 14px system-ui';
+  b.textContent = `Gemengde versies: pagina ${want}, code ${VERSION}. Herlaad volledig (Ctrl/Cmd+Shift+R) of wis de sitegegevens.`; document.body.appendChild(b); })();

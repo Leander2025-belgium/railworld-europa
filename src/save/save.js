@@ -5,7 +5,7 @@ export class SaveStore {
   constructor(storage = globalThis.localStorage) { this.st = storage; }
   _get(k, def) { try { const v = this.st.getItem(k); return v ? JSON.parse(v) : def; } catch (e) { return def; } }
   _set(k, v) { try { this.st.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } }
-  list() { const all = this._get(KEY, {}); return ['auto', '1', '2', '3'].map(id => ({ id, ...(all[id] ? { meta: all[id].meta } : {}) })); }
+  list() { const all = this._get(KEY, {}); return ['auto', 'quick', '1', '2', '3'].map(id => ({ id, ...(all[id] ? { meta: all[id].meta } : {}) })); }
   save(slot, data) { const all = this._get(KEY, {}); all[slot] = { v: SAVE_VERSION, meta: { time: Date.now(), label: data.label || '', mode: data.mode, train: data.trainName || '', gameTime: data.gameTime }, data }; return this._set(KEY, all); }
   load(slot) { const all = this._get(KEY, {}); const s = all[slot]; if (!s) return null; return this.migrate(s).data; }
   remove(slot) { const all = this._get(KEY, {}); delete all[slot]; this._set(KEY, all); }
