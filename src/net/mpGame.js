@@ -20,7 +20,7 @@ export function installMpGame(app, g, client, start) {
   const players = () => client.lobby?.players || [];
   const hud = document.createElement('div'); hud.id = 'mpHud'; // machinist/conductor: rechtsonder (links zitten snelheidsmeter en HUD), anderen: linksboven
   const role0 = g.cfg?.mp?.role || start?.cfg?.mp?.role || ''; const cab = role0 === 'driver' || role0 === 'conductor';
-  hud.style.cssText = (cab ? 'position:fixed;right:10px;bottom:150px;max-height:40vh;overflow:auto;' : 'position:fixed;left:10px;top:60px;') + 'z-index:30;width:270px;background:rgba(10,16,24,.82);color:#e8eef5;border-radius:10px;padding:8px;font:12px system-ui;pointer-events:auto';
+  hud.style.cssText = (cab ? 'position:fixed;right:8px;bottom:8px;max-height:34vh;overflow:auto;width:228px;' : 'position:fixed;left:10px;top:60px;width:270px;') + 'z-index:30;background:rgba(10,16,24,.82);color:#e8eef5;border-radius:10px;padding:8px;font:12px system-ui;pointer-events:auto';
   document.body.appendChild(hud);
   const draw = () => { const me = client.me?.id; hud.innerHTML = `<b>👥 Multiplayer-alpha · ${esc(client.code)}</b> <span style="color:${client.state === 'online' ? '#7c7' : '#fc6'}">● ${client.state}</span>
     <div>${players().map(p => `<div>${p.online ? '🟢' : '⚪'} ${esc(p.name)}${p.id === me ? ' (jij)' : ''} · ${roleNl(p.role)}</div>`).join('')}</div>

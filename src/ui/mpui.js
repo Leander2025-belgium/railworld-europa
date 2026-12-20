@@ -36,6 +36,8 @@ export function mpScreen(ui) {
 function lobby(ui, body, C) {
   const app = ui.app; const me = () => C.lobby.players.find(p => p.id === C.me.id) || {}; const chat = [];
   const render = () => { const L = C.lobby, host = me().host, link = location.origin + location.pathname + '?mp=' + L.code;
+    // lobby-updates tekenen alles opnieuw: een half getypt chatbericht en de focus blijven behouden
+    const old = body.querySelector('#mpSay'), draft = old?.value || '', hadFocus = !!old && document.activeElement === old;
     body.innerHTML = `<div class="ticket"><b>Sessie ${esc(L.code)}</b> · ${esc(L.cfg.route)} · ${fmtTime(L.cfg.time).slice(0, 5)} · ${esc(L.cfg.weather)} · <span>${esc(C.state)}</span><br>Uitnodigen: deel de code of de link <input id="mpLink" readonly value="${esc(link)}" style="width:60%"> <button id="mpCopy">Kopieer</button></div>
       <h3>Spelers (${L.players.length}/8)</h3><table>${L.players.map(p => `<tr><td>${p.online ? '🟢' : '⚪'} ${esc(p.name)}${p.host ? ' 👑' : ''}${p.id === C.me.id ? ' (jij)' : ''}</td><td>${roleNl(p.role)}</td><td>${p.host ? '' : p.ready ? '✔ klaar' : '…'}</td><td>${host && p.id !== C.me.id ? `<button data-kick="${esc(p.id)}">Verwijder</button>` : ''}</td></tr>`).join('')}</table>
       <h3>Jouw rol</h3><div class="row">${['driver', 'conductor', 'passenger', 'dispatcher'].map(r => `<button data-role="${r}" ${me().role === r ? 'class="primary"' : ''}>${roleNl(r)}</button>`).join('')}</div>
@@ -47,7 +49,7 @@ function lobby(ui, body, C) {
     body.querySelectorAll('[data-kick]').forEach(b => b.onclick = () => C.send({ t: 'kick', id: b.dataset.kick }));
     if ($('#mpStart')) $('#mpStart').onclick = () => C.send({ t: 'start' }); if ($('#mpReady')) $('#mpReady').onclick = () => C.send({ t: 'ready', ready: !me().ready });
     $('#mpLeave').onclick = () => { C.leave(); app.mpClient = null; ui.show('menu'); };
-    const say = $('#mpSay'); say.onkeydown = (e) => { e.stopPropagation(); if (e.key === 'Enter' && say.value.trim()) { C.send({ t: 'chat', text: say.value }); say.value = ''; } }; };
+    const say = $('#mpSay'); say.value = draft; if (hadFocus) { say.focus(); say.setSelectionRange(draft.length, draft.length); } say.onkeydown = (e) => { e.stopPropagation(); if (e.key === 'Enter' && say.value.trim()) { C.send({ t: 'chat', text: say.value }); say.value = ''; } }; };
   const offs = [C.on('lobby', render), C.on('close', render), C.on('resumed', render), C.on('chat', (m) => { chat.push(m); render(); body.querySelector('#mpSay')?.focus(); }), C.on('err', (m) => { const e = body.querySelector('#mpErr'); if (e) e.textContent = m.msg; }),
     C.on('kicked', () => { ui.toast('Je bent uit de sessie verwijderd', 'bad'); app.mpClient = null; ui.show('menu'); }),
     C.on('started', (m) => { offs.forEach(f => f()); startGame(ui, C, m); })];

@@ -1,0 +1,176 @@
+{
+ "steps": [
+  [
+   "sessie aangemaakt",
+   "29BUQW",
+   true
+  ],
+  [
+   "lobby: 2 spelers, rollen, klaar",
+   [
+    [
+     "Anna",
+     "driver",
+     false
+    ],
+    [
+     "Bram",
+     "passenger",
+     true
+    ]
+   ],
+   true
+  ],
+  [
+   "lobbychat",
+   "ontvangen",
+   true
+  ],
+  [
+   "beide in dezelfde wereld (zelfde seed, sessietrein, tijd)",
+   [
+    {
+     "mode": "driver",
+     "time": 31786,
+     "train": {
+      "s": 1932,
+      "v": 0,
+      "doors": 1,
+      "remote": false
+     },
+     "id": "IC 507",
+     "seed": 502172
+    },
+    {
+     "mode": "passenger",
+     "time": 31785,
+     "train": {
+      "s": 1932,
+      "v": 0,
+      "doors": 0.9666666666666668,
+      "remote": true
+     },
+     "id": "IC 507",
+     "seed": 502172
+    }
+   ],
+   true
+  ],
+  [
+   "positiesynchronisatie: elk ziet de ander",
+   [
+    [
+     {
+      "id": "p2",
+      "x": -50733,
+      "z": -20160,
+      "space": "city"
+     }
+    ],
+    [
+     {
+      "id": "p1",
+      "x": -50546,
+      "z": -19775,
+      "space": "train"
+     }
+    ]
+   ],
+   true
+  ],
+  [
+   "servervalidatie: reiziger kan de trein niet verplaatsen",
+   {
+    "t": "err",
+    "code": "role",
+    "msg": "Alleen de machinist stuurt de trein"
+   },
+   true
+  ],
+  [
+   "chat in het spel",
+   "ontvangen",
+   true
+  ],
+  [
+   "gezamenlijke deuren (machinist sluit → reiziger ziet dicht)",
+   0,
+   true
+  ],
+  [
+   "opnieuw verbonden met dezelfde speler",
+   {
+    "state": "online",
+    "id": "p2",
+    "log": [
+     [
+      "vis",
+      "visible"
+     ],
+     [
+      215,
+      "close",
+      4000
+     ],
+     [
+      215,
+      "reconnecting",
+      1000
+     ],
+     [
+      3278,
+      "welcome",
+      "29BUQW"
+     ],
+     [
+      3279,
+      "resumed",
+      "29BUQW"
+     ]
+    ]
+   },
+   true
+  ],
+  [
+   "treinsynchronisatie tijdens het rijden",
+   [
+    {
+     "s": 1999,
+     "v": 5.68,
+     "doors": 0,
+     "remote": false
+    },
+    {
+     "s": 1997,
+     "v": 5.43,
+     "doors": 0,
+     "remote": true
+    }
+   ],
+   true
+  ],
+  [
+   "server /health",
+   {
+    "ok": true,
+    "service": "railworld-multiplayer-alpha",
+    "version": "9.7.0-alpha",
+    "uptimeS": 180,
+    "sessions": 1,
+    "running": 1,
+    "players": 2,
+    "connections": 2,
+    "messages": 347,
+    "rejected": 0,
+    "rssMB": 60
+   },
+   true
+  ],
+  [
+   "geen JS-fouten",
+   [],
+   true
+  ]
+ ],
+ "errors": []
+}
