@@ -166,13 +166,12 @@
    "maxNominal": 140,
    "kmBySource": {
     "end": 0.6,
-    "default": 3,
-    "curve": 8.3,
-    "station": 9.5,
-    "profile": 67.7
+    "osm": 63.5,
+    "station": 6,
+    "profile": 19.1
    },
-   "osmShare": 0,
-   "osmRejected": 0,
+   "osmShare": 0.712,
+   "osmRejected": 2,
    "issues": []
   },
   {

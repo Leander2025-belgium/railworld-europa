@@ -167,3 +167,11 @@ test('9.7.1 M7 (test 14): zittende reizigers krijgen een gemodelleerde stoel op 
   game.syncCarPax({ sim: { ...sim, pax: pax.slice(1) } }, c3, I3, 1); assert.ok(!c3.seatTaken.has(freed) || [...c3.seatOf.values()].includes(freed));
   game.syncCarPax({ sim: { ...sim, pax: [...pax.slice(1), { ...pax[0], id: 'new' }] } }, c3, I3, 1); assert.equal(c3.npcs.filter(n => n.pose === 'sit').length, I3.seats.length);
 });
+test('9.7.1 tunnels: nooduitgangen om de 500 m en vluchtwegborden wijzen naar de dichtstbijzijnde uitgang', async () => {
+  const { tunnelExits, escapeTo } = await import('../src/world/structures.js');
+  const t = { s0: 1000, s1: 3480 }; assert.deepEqual(tunnelExits(t), [1500, 2000, 2500, 3000]); assert.deepEqual(tunnelExits({ s0: 0, s1: 550 }), []);
+  assert.deepEqual(escapeTo(t, 1100), { dir: -1, dist: 100, exit: 1000, portal: true }); assert.equal(escapeTo(t, 1300).dir, 1); assert.equal(escapeTo(t, 1300).exit, 1500);
+  assert.equal(escapeTo(t, 3300).exit, 3480); assert.equal(escapeTo(t, 3300).portal, true);
+  // nergens meer dan 250 m tot een uitgang
+  for (let s = t.s0; s <= t.s1; s += 5) assert.ok(escapeTo(t, s).dist <= 250);
+});

@@ -13,6 +13,15 @@ const doorGeoCache = {}; const doorMat = {};
 const steamWheelGeo = new THREE.CylinderGeometry(1, 1, 0.14, 26).rotateX(Math.PI / 2); steamWheelGeo.userData.shared = true;
 const _a = new THREE.Vector3(), _b = new THREE.Vector3(), _f = new THREE.Vector3(), _u = new THREE.Vector3(), _z = new THREE.Vector3(), _m = new THREE.Matrix4(), _q = new THREE.Quaternion();
 const P1 = {}, P2 = {};
+// 9.7.1 contactschaduw: zachte donkere vlek onder elk rijtuig op de ballast (ook zonder schaduwkaarten, bv. profiel 'laag' of WebGPU-mobiel),
+// zodat treinen niet lijken te zweven. Eén gedeelde textuur/materiaal; per rijtuig één vlak.
+let _csMat = null;
+function contactShadowMat() { if (_csMat) return _csMat; let map = null;
+  if (typeof document !== 'undefined') { const c = document.createElement('canvas'); c.width = 128; c.height = 32; const g = c.getContext('2d'); const im = g.createImageData(128, 32);
+    for (let y = 0; y < 32; y++) for (let x = 0; x < 128; x++) { const ex = Math.min(x, 127 - x) / 14, ey = Math.min(y, 31 - y) / 9; const a = Math.min(1, ex) * Math.min(1, ey); const k = (y * 128 + x) * 4; im.data[k] = im.data[k + 1] = im.data[k + 2] = 0; im.data[k + 3] = Math.round(255 * a * a * (3 - 2 * a) * 0.62); }
+    g.putImageData(im, 0, 0); map = new THREE.CanvasTexture(c); }
+  return (_csMat = new THREE.MeshBasicMaterial({ color: 0x000000, map, transparent: true, opacity: map ? 1 : 0.35, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -8, toneMapped: false })); }
+const _csGeo = (() => { const g = new THREE.PlaneGeometry(1, 1); g.rotateX(-Math.PI / 2); g.userData.shared = true; return g; })();
 export class TrainView {
   constructor(sim, catalog, scene) {
     this.sim = sim; this.scene = scene; const spec = { ...sim.spec, carLengths: catalog.carLengths };
@@ -36,6 +45,7 @@ export class TrainView {
       // kopschermen: bij elke cabinekant (witte koplampen), boven de bovenste koplamp, naar buiten gericht
       for (const e of ['f', 'r']) { const W0 = T.lights[e].w; if (!W0.length || T.kind === 'wagon') continue; const top = W0.reduce((a, b) => b[1] > a[1] ? b : a); const fd = new THREE.Mesh(new THREE.PlaneGeometry(1.25, 0.16), this.disp.front.mat); fd.position.set(top[0] + (e === 'f' ? 0.02 : -0.02), top[1] + 0.3, 0); fd.rotation.y = e === 'f' ? Math.PI / 2 : -Math.PI / 2; fd.userData.frontDisp = true; body.add(fd); }
       if (T.kind === 'coach' && T.doors.length) for (const sd of [1, -1]) { const dsp = new THREE.Mesh(new THREE.PlaneGeometry(1.1, 0.18), this.dispMat); const dx = T.doors[0].x + (T.doors[0].x > 0 ? -1.2 : 1.2); dsp.position.set(dx, T.by + (T.deck2 ? 3.4 : 2.25), sd * (T.W / 2 + 0.025)); if (sd < 0) dsp.rotation.y = Math.PI; body.add(dsp); }
+      { const cs = new THREE.Mesh(_csGeo, contactShadowMat()); cs.scale.set(T.L + 0.4, 1, (T.W || 2.9) + 0.9); cs.position.y = -0.16; cs.renderOrder = -1; cs.name = 'contactShadow'; cs.castShadow = cs.receiveShadow = false; g.add(cs); }
       this.root.add(g); this.cars.push({ g, body, T, doors, wheels, pantos, lamps, L: T.L, flip: T.flip, glass, paint });
     });
     this.len = this.cars.reduce((a, c) => a + c.L, 0) + GAP * (this.cars.length - 1);
