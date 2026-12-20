@@ -13,6 +13,10 @@ setenv() { local k=$1 v=$2 f="$RW_DIR/.env"; if grep -q "^$k=" "$f"; then sed -i
 mpport() { local p; p=$(envval MP_PORT); echo "${p:-8096}"; }
 mpc() { dc --profile multiplayer "$@"; }
 reload_web() { dc exec -T web nginx -t >/dev/null 2>&1 && dc exec -T web nginx -s reload >/dev/null 2>&1; }
+webport() { local p; p=$(envval WEB_PORT); echo "${p:-8094}"; }
+# nginx herlaadt asynchroon: wacht tot /mp echt in de gevraagde toestand is (uit = antwoord "multiplayer_off")
+wait_mp_state() { local want=$1 i=0 b; while [ $i -lt 20 ]; do b=$(curl -s -m 2 "http://127.0.0.1:$(webport)/mp" || true)
+  if [ "$want" = off ]; then [[ "$b" == *multiplayer_off* ]] && return 0; else [[ "$b" != *multiplayer_off* ]] && return 0; fi; sleep 0.5; i=$((i+1)); done; return 1; }
 build_mp() {
   local id; id=$(envval RELEASE_ID); [ -f "$RW_DIR/multiplayer/Dockerfile" ] || die "de actieve release bevat geen multiplayer (eerst bijwerken naar 9.7)"
   local a=(); [ -n "${RW_BUILD_PROXY:-}" ] && a+=(--network host --build-arg "HTTPS_PROXY=$RW_BUILD_PROXY" --build-arg "HTTP_PROXY=$RW_BUILD_PROXY")
@@ -22,7 +26,9 @@ build_mp() {
 public_state() { grep -q proxy_pass "$RW_DIR/config/mp/mp.conf" 2>/dev/null && echo aan || echo uit; }
 set_public() { local src="$RW_DIR/releases/current/deploy/nginx/mp-$1.conf" dst="$RW_DIR/config/mp/mp.conf"; [ -f "$src" ] || die "$src ontbreekt"
   cp -p "$dst" "$RW_DIR/config/mp-previous.conf" 2>/dev/null || true; install -m 644 "$src" "$dst"
-  if reload_web; then ok "nginx herladen: /mp publiek = $(public_state)"; else [ -f "$RW_DIR/config/mp-previous.conf" ] && cp -p "$RW_DIR/config/mp-previous.conf" "$dst"; reload_web || true; die "nginx-configuratie geweigerd; vorige toestand hersteld"; fi; }
+  if reload_web && wait_mp_state "$1"; then ok "nginx herladen: /mp publiek = $(public_state)"
+    [ "$1" = off ] && echo "            nieuwe verbindingen via /mp zijn geweigerd; lopende sessies stoppen pas met: $0 stop"
+  else [ -f "$RW_DIR/config/mp-previous.conf" ] && cp -p "$RW_DIR/config/mp-previous.conf" "$dst"; reload_web || true; die "nginx-configuratie geweigerd; vorige toestand hersteld"; fi; }
 case "$CMD" in
   status)
     echo "container:  $(docker ps -a --filter label=com.docker.compose.project=$PROJECT --filter label=com.docker.compose.service=multiplayer --format '{{.Status}}' | head -1)"
