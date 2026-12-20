@@ -12,7 +12,7 @@ import { gfx, settings } from '../core/settings.js';
 import { EyeAdapt } from './eyeAdapt.js';
 import { clamp, lerp } from '../core/util.js';
 import { GODRAY_GLSL, godrayParams, bloomCap } from './godrays.js';
-import { SKYPASS_FS, ATMO_GLSL, atmosphereJS, sunTransmitJS, FOGH, installHeightFog } from './atmosphere.js';
+import { SKYPASS_FS, ATMO_GLSL, OVB, atmosphereJS, sunTransmitJS, FOGH, installHeightFog } from './atmosphere.js';
 
 const SKY_VS = `varying vec3 vDir; void main(){ vDir = normalize(position); vec4 p = modelViewMatrix*vec4(position,1.0); gl_Position = projectionMatrix*p; gl_Position.z = gl_Position.w; }`;
 const SKY_FS = `
@@ -73,14 +73,14 @@ void main(){
   vec3 d = normalize(vDir); vec3 col; float T;
 #ifdef DIRECT
   vec3 sd = normalize(sunDir); vec3 rdA = normalize(vec3(d.x, max(d.y, 0.0005), d.z)); col = atmosphere(rdA, sd, camH, turb) * 22.0 * skyExp * (1.0 - night * 0.97) + vec3(0.002, 0.003, 0.006) * night;
-  { vec3 gP = vec3(dot(col, vec3(0.3, 0.59, 0.11))); vec3 gC = vec3(dot(atmosphere(vec3(0.0, 1.0, 0.0), sd, camH, turb), vec3(0.3, 0.59, 0.11)) * 22.0 * skyExp * 1.25 * (1.0 + 1.4 * max(rdA.y, 0.0)) / 2.4 * (1.0 - night * 0.97)); col = mix(col, mix(gP, gC, smoothstep(0.4, 0.9, overcast)) * cloudTint * 1.1, overcast * 0.85); } // 9.7: CIE-bewolkt
-  vec3 amb = atmosphere(vec3(0.0, 1.0, 0.0), sd, camH, turb) * 22.0 * skyExp * 1.6; vec4 c = clouds(vec3(0.0, camH, 0.0), d, sd, sunColor * skyExp * (1.0 - night), amb * cloudTint, 0.5);
+  { vec3 gP = vec3(dot(col, vec3(0.3, 0.59, 0.11))); vec3 gC = vec3(dot(atmosphere(vec3(0.0, 1.0, 0.0), sd, camH, turb), vec3(0.3, 0.59, 0.11)) * 22.0 * skyExp * 1.25 * (1.0 + 1.4 * max(rdA.y, 0.0)) / 2.4 * (1.0 - night * 0.97)); col = mix(col, mix(gP, gC * (1.0 + ${OVB.toFixed(2)} * smoothstep(0.6, 0.95, overcast)), smoothstep(0.4, 0.9, overcast)) * cloudTint * 1.1, min(1.0, overcast * 0.85 + 0.3 * smoothstep(0.6, 0.9, overcast))); } // 9.7: CIE-bewolkt
+  vec3 amb = atmosphere(vec3(0.0, 1.0, 0.0), sd, camH, turb) * 22.0 * skyExp * 1.6; amb = mix(amb, vec3(dot(amb, vec3(0.3, 0.59, 0.11))), smoothstep(0.4, 0.9, overcast)) * (1.0 + ${OVB.toFixed(2)} * smoothstep(0.6, 0.95, overcast)); vec4 c = clouds(vec3(0.0, camH, 0.0), d, sd, sunColor * skyExp * (1.0 - night), amb * cloudTint, 0.5);
   col = col * c.a + c.rgb * cloudTint; T = c.a; if (d.y < 0.0) col *= mix(1.0, 0.5, clamp(-d.y * 8.0, 0.0, 1.0));
 #else
   vec4 s = texture2D(tSky, gl_FragCoord.xy / uRes); col = s.rgb; T = s.a;
 #endif
   float sd2 = max(dot(d, normalize(sunDir)), 0.0);
-  float disk = smoothstep(1.0 - sunSize, 1.0 - sunSize * 0.6, sd2); col += sunColor * disk * 40.0 * T * smoothstep(-0.01, 0.01, d.y);
+  float disk = smoothstep(1.0 - sunSize, 1.0 - sunSize * 0.6, sd2) * (1.0 - smoothstep(0.6, 0.9, overcast)); col += sunColor * disk * 40.0 * T * smoothstep(-0.01, 0.01, d.y);
   if (night > 0.01 && d.y > 0.0) { vec2 g = floor(d.xz / (d.y + 0.15) * 240.0); float s1 = h1(g); float star = step(0.9965, s1) * (0.5 + 0.5 * sin(time * 2.0 + s1 * 90.0)); col += vec3(star) * night * T * 0.6; }
   vec3 md = normalize(vec3(-sunDir.x, max(0.25, -sunDir.y), -sunDir.z)); col += vec3(0.9, 0.92, 1.0) * smoothstep(0.9993, 0.9996, dot(d, md)) * night * 1.5 * T;
   gl_FragColor = vec4(col, 1.0);
@@ -92,6 +92,7 @@ const GRADE = { uniforms: { tDiffuse: { value: null }, sat: { value: 1.05 }, con
   vertexShader: 'varying vec2 vUv; void main(){ vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0); }',
   fragmentShader: 'uniform sampler2D tDiffuse; uniform float sat, contrast, vignette; uniform vec3 lift; varying vec2 vUv; void main(){ vec4 c=texture2D(tDiffuse,vUv); float l=dot(c.rgb,vec3(0.2126,0.7152,0.0722)); c.rgb=mix(vec3(l),c.rgb,sat); c.rgb=(c.rgb-0.18)*contrast+0.18+lift; float v=1.0-vignette*pow(length(vUv-0.5)*1.25,2.2); c.rgb*=v; gl_FragColor=c; }' };
 
+const smooth01 = (x) => { x = Math.min(1, Math.max(0, x)); return x * x * (3 - 2 * x); };
 export class Renderer {
   // core: een al geïnitialiseerde WebGPURenderer (rendererGPU.js); zonder core: de klassieke WebGL2-renderer
   constructor(canvas, core = null) {
@@ -204,13 +205,13 @@ export class Renderer {
       const P = this.phys, sd = [sunDir.x, sunDir.y, sunDir.z], turb = 1 + (w.fog ?? 0) * 2.5 + ov * 0.5, camH = Math.max(2, this.camera.position.y);
       const tr = sunTransmitJS(sd, camH, turb); const sc = new THREE.Color(tr[0], tr[1], tr[2]); const scN = sc.clone().multiplyScalar(1 / Math.max(1e-3, Math.max(tr[0], tr[1], tr[2])));
       let hz = [0, 0, 0]; for (const a of [0, 1.57, 3.14, 4.71]) { const c = atmosphereJS([Math.cos(a) * 0.9995, 0.03, Math.sin(a) * 0.9995], sd, camH, turb); hz = hz.map((v, k) => v + c[k] * 22 / 4); }
-      const up = atmosphereJS([0, 1, 0], sd, camH, turb); const gk = Math.min(1, Math.max(0, (ov - 0.4) / 0.5)), gs = gk * gk * (3 - 2 * gk); const grey = (hz[0] * 0.3 + hz[1] * 0.59 + hz[2] * 0.11) * (1 - gs) + (up[0] * 0.3 + up[1] * 0.59 + up[2] * 0.11) * 22 * 1.25 / 2.4 * 1.1 * gs; const ovm = ov * 0.85; // 9.7: zelfde CIE-horizon als de hemel bij zware bewolking
+      const up = atmosphereJS([0, 1, 0], sd, camH, turb); const ovb = 1 + OVB * smooth01((ov - 0.6) / 0.35); const gk = Math.min(1, Math.max(0, (ov - 0.4) / 0.5)), gs = gk * gk * (3 - 2 * gk); const grey = (hz[0] * 0.3 + hz[1] * 0.59 + hz[2] * 0.11) * (1 - gs) + (up[0] * 0.3 + up[1] * 0.59 + up[2] * 0.11) * 22 * 1.25 / 2.4 * 1.1 * gs * ovb; const ovm = Math.min(1, ov * 0.85 + 0.3 * smooth01((ov - 0.6) / 0.3)); // 9.7: zelfde CIE-horizon als de hemel bij zware bewolking
       const fc = new THREE.Color(hz[0] * (1 - ovm) + grey * ovm, hz[1] * (1 - ovm) + grey * ovm, hz[2] * (1 - ovm) + grey * ovm).multiplyScalar((1 - night * 0.97) * (1 - dark * 0.5)); fc.r += 0.004 * night; fc.g += 0.006 * night; fc.b += 0.012 * night;
       this.scene.fog.color.copy(fc);
-      P.U.sunColor.value.copy(sc).multiplyScalar(night > 0.5 ? 0 : 1); P.U.overcast.value = ov; P.U.turb.value = turb; P.U.cCover.value = 0.22 + ov * 0.72; P.U.cDens.value = 1 + ov * 1.6 + dark * 1.5; P.U.cTime.value = gameTime;
+      P.U.sunColor.value.copy(sc).multiplyScalar((night > 0.5 ? 0 : 1) * (1 - 0.9 * smooth01((ov - 0.7) / 0.25))); /* 9.7: zware bewolking: geen zonneschijf/warme gloed door het wolkendek */ P.U.overcast.value = ov; P.U.turb.value = turb; P.U.cCover.value = 0.22 + ov * 0.72; P.U.cDens.value = 1 + ov * 1.6 + dark * 1.5; P.U.cTime.value = gameTime;
       P.U.cloudTint.value.setRGB(1, 1, 1).lerp(new THREE.Color(0.55, 0.57, 0.6), ov * 0.5 + dark * 0.4);
-      if (el > 0) this.sun.color.copy(scN);
-      FOGH.h.x = 0.000035 + (w.fog ?? 0) * 0.0035 + ov * 0.00003; FOGH.h.y = 1 / 650; FOGH.sun.x = sd[0]; FOGH.sun.y = sd[1]; FOGH.sun.z = sd[2]; FOGH.sun.w = 0.55 * (1 - ov) * clamp(el * 6, 0, 1);
+      if (el > 0) this.sun.color.copy(scN).lerp(new THREE.Color(0.97, 0.98, 1), smooth01((ov - 0.5) / 0.4)); /* 9.7: bewolkt: diffuus, neutraal licht i.p.v. oranje lage zon */
+      FOGH.h.x = 0.000035 + (w.fog ?? 0) * 0.0035 + ov * 0.00003; FOGH.h.y = 1 / 650; FOGH.sun.x = sd[0]; FOGH.sun.y = sd[1]; FOGH.sun.z = sd[2]; FOGH.sun.w = 0.55 * (1 - ov) * (1 - smooth01((ov - 0.6) / 0.3)) * clamp(el * 6, 0, 1);
       FOGH.sunCol.x = scN.r * 0.6; FOGH.sunCol.y = scN.g * 0.6; FOGH.sunCol.z = scN.b * 0.6;
     } else { FOGH.h.x = 0; FOGH.sun.w = 0; }
     this.sunDirV = sunDir; this.nightF = night; this.dayF = day; this.weatherFog = w.fog ?? 0;

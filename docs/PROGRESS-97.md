@@ -106,5 +106,52 @@ Af en getest; alle details in `TESTS.md` (sectie 9.7):
 - Sandbox-update 9.6.2 → 9.7 → rollback → 9.7: geslaagd, gegevens identiek (`docs/UPDATE-97.md`).
 - Multiplayer: niet getest, want het bestaat niet (P3 niet gebouwd).
 
-## P1, P2, P3
-**Niet gebouwd.** Zie `LIMITATIONS.md`. Hier is nog niets van aangevat; niets daarvan is als af gemarkeerd.
+## P1 — Graphics & Weather 4.0/5.0
+### Af en getest
+- Sneeuw/bewolkt: CIE-bewolkte hemel (renderer, atmosfeer, WebGPU-hemel). Beeld: `docs/tests-9.7/p1/sneeuw_cabine_962_vs_97.jpg`.
+- Natte materialen (`surfaceFx.js`): diffuus −45 %, ruwheid −62 % bij volle natheid; op ballast, dwarsliggers, perrons, wegen, daken, muren.
+- Wolkenschaduwen: drijven met de wind, alleen bij half bewolkt weer en overdag.
+- Treinvervuiling (`grime.js`): lak, dak en onderbouw; instelbaar.
+- Weather 5.0 (`weather5.js`): lokale buien langs de route, naderend onweer (5 min vooraf melding, lucht betrekt), smeltende sneeuw → nat,
+  mistbanken op koude ochtenden, bladfilm plaatselijk met adhesiegevolg. Unit tests in `p1_97`.
+### Gedeeltelijk / niet af
+- Waterranden: gedeeltelijk (zie LIMITATIONS). Wolkenschaduw niet op bomen/treinen. Wheaterflow niet gekoppeld (geen API-documentatie).
+
+## P1 — Trains 7.0 / Cab 7.0
+### Af en getest
+- M7-doorkijk (WebGL2 + WebGPU), zittende reizigers in zithouding, vertrekblokkades uitgelegd (10 oorzaken, in 5 talen).
+### Niet af
+- Geen nieuwe of herbouwde treinmodellen (M6, AM08, AM96, AM80, HLE 18/21, klassieke motorstellen).
+
+## P1 — Landscape 5.0
+### Af en getest
+- Akkers met maïs, tarwe (jong/rijp), suikerbieten in rijen per perceel, per seizoen, met wind. Beelden `akker_*_962_vs_97.jpg`.
+### Niet af
+- Hagen, houtwallen, bermen, dieren.
+
+## P1 — Stations 5.0
+### Af en getest
+- Sectorborden en uitgangsbewegwijzering op alle perrons, kleuren en taal per land. Beelden `perron_*_962_vs_97.jpg`.
+### Niet af
+- Geen nieuwe modellering van de 13 referentiestations (die bestonden al als reconstructie uit 6.0–9.0).
+
+## P1 — Sound 6.0
+### Af en getest
+- Ruimteakoestiek per plek (synthetisch model, crossfade tussen ruimtes), lijst van alle geluidsbronnen in de instellingen (opname of synthetisch).
+### Niet af
+- Geen nieuwe opnames toegevoegd.
+
+## P1 — Dynamic Railway Traffic 5.0
+### Af en getest
+- Dagtype werkdag/zaterdag/zondag (gesimuleerd patroon; GTFS ongewijzigd), ingekorte ritten met bestemmingswijziging op de borden.
+- 175 routes werkdag + zondag met ingekorte rit: 0 SPAD's (zie `TESTS.md`).
+- Bestonden al en blijven werken: storingen vertraging, perronwijziging, afschaffing, werkzaamheden en goederentreinen.
+### Niet af
+- Lege materieelritten uit depots, materieelwissels, verlengen/inkorten van treinstellen, extra treinen bij evenementen.
+
+## P1 — Regressies en vergelijkingsbeelden
+- Volledige regressierun na P1: alles geslaagd (`TESTS.md`, sectie 9.7 P1).
+- Vergelijkingsbeelden 9.6.2 ↔ 9.7: `docs/tests-9.7/p1/`.
+
+## P2, P3
+**Nog niet gebouwd.** Niets daarvan is als af gemarkeerd.
