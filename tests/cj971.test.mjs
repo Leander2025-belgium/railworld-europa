@@ -147,3 +147,23 @@ test('9.7.1 Overhead line 4.0: rechte rijdraad tussen steunpunten blijft binnen 
   // krappe boog (R≈300 m) → korte velden; rechte baan → lange velden
   const R = new Route(rd('routes/munchen-garmisch.json')); const S = O.ocsSupports(R); const L = S.s.slice(1).map((v, i) => v - S.s[i]); assert.ok(Math.min(...L.slice(0, -1)) < 50 && Math.max(...L) >= 60);
 });
+test('9.7.1 M7 (test 14): zittende reizigers krijgen een gemodelleerde stoel op beide dekken (register 128/rijtuig, model 88)', async () => {
+  globalThis.document ??= { createElement: () => ({ getContext: () => new Proxy({}, { get: () => () => ({}) }), width: 0, height: 0, style: {} }) };
+  const { carTemplate } = await import('../src/trains/builder.js'); const { buildInterior } = await import('../src/trains/interior.js'); const { installTrainPax } = await import('../src/passengers/trainPax.js'); const { carPlan } = await import('../src/passengers/ledger.js');
+  const TR = rd('trains.json'); const tr = TR.trains.find(t => t.id === 'nmbs_m7'); tr.carLengths = TR.carLengths; const T = carTemplate('m7', tr); T.glb ??= { windows: [] }; const I = buildInterior(T, tr, 1);
+  const plan = carPlan(tr).find(p => p.ci === 1); assert.ok(plan.seats > I.seats.length, `register ${plan.seats} > model ${I.seats.length}`);
+  const game = { traffic: { ledger: {} }, crowd: { spawn: (o) => ({ ...o }), remove() {} }, infra: { stationById: {} }, player: {} }; installTrainPax(game);
+  const mk = (n) => Array.from({ length: n }, (_, i) => ({ id: 'p' + i, car: 1, seat: (i * 37) % plan.seats, state: 'seated', seed: i, age: 1, lug: null }));
+  // 60 reizigers: allemaal zichtbaar, elk een eigen stoel, op beide dekken; stabiel bij een nieuwe synchronisatie
+  let sim = { pax: mk(60), nextStop: null, state: 'run', phys: { v: 20 }, paxVer: 1 }, c = { doors: [], body: {} };
+  game.syncCarPax({ sim }, c, I, 1); const seated = c.npcs.filter(n => n.pose === 'sit'); assert.equal(seated.length, 60);
+  assert.equal(new Set(seated.map(n => n.seat)).size, 60, 'geen dubbele stoelen'); const decks = new Set(seated.map(n => n.seat.y.toFixed(2))); assert.ok(decks.size >= 2, 'beide dekken: ' + [...decks]);
+  const before = new Map(seated.map(n => [n.pax.id, n.seat])); sim.paxVer = 2; game.syncCarPax({ sim }, c, I, 1); for (const n of c.npcs) assert.equal(before.get(n.pax.id), n.seat, 'zelfde stoel');
+  // vol rijtuig (128 > 88): alle gemodelleerde stoelen bezet, de rest niet getoond (geteld), nooit twee op één stoel
+  const I2 = buildInterior(T, tr, 1), c2 = { doors: [], body: {} }; game.syncCarPax({ sim: { ...sim, pax: mk(plan.seats) } }, c2, I2, 1); const s2 = c2.npcs.filter(n => n.pose === 'sit');
+  assert.equal(s2.length, I2.seats.length); assert.equal(new Set(s2.map(n => n.seat)).size, I2.seats.length); assert.ok(c2.unseated >= plan.seats - I.seats.length);
+  // uitstappen: een reiziger die het rijtuig verlaat, geeft zijn stoel vrij
+  const I3 = buildInterior(T, tr, 1), c3 = { doors: [], body: {} }; const pax = mk(I3.seats.length); game.syncCarPax({ sim: { ...sim, pax } }, c3, I3, 1); const freed = c3.seatOf.get('p0');
+  game.syncCarPax({ sim: { ...sim, pax: pax.slice(1) } }, c3, I3, 1); assert.ok(!c3.seatTaken.has(freed) || [...c3.seatOf.values()].includes(freed));
+  game.syncCarPax({ sim: { ...sim, pax: [...pax.slice(1), { ...pax[0], id: 'new' }] } }, c3, I3, 1); assert.equal(c3.npcs.filter(n => n.pose === 'sit').length, I3.seats.length);
+});
