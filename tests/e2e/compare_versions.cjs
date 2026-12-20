@@ -57,10 +57,10 @@ async function view(p, cam) {
       g.setCam('free'); const f = g.cam.free; const O = { x: f.x - g.camera.position.x, z: f.z - g.camera.position.z }; f.x = pw.x + O.x; f.y = pw.y; f.z = pw.z + O.z; const d = lw.clone().sub(pw).normalize(); g.cam.yaw = Math.atan2(d.z, d.x); g.cam.pitch = Math.asin(d.y); return true; }, kind); }
   if (cam.startsWith('int:')) { const [, ci, deck] = cam.split(':').map(Number); return p.evaluate(([ci, deck]) => { const g = window.__game; g.setCam('fp'); if (!g.enterTrainAt(g.playerTrain, ci)) return false; const P = g.player, I = P.space.I; const d = (I.decks || [])[deck]; if (deck > 0 && !d) return false;
       P.p.x = 2; P.p.y = d ? d.y : I.fy; P.p.z = 0; P.sitting = null; g.cam.yaw = Math.PI; g.cam.pitch = -0.12; return true; }, [ci, deck]); }
-  // 9.7: stair:<rijtuig> – speler in de M7 onderaan een trap (eerste vloer met helling), kijkt de trap op
+  // 9.7: stair:<rijtuig> – speler in de M7 bovenaan een trap (eerste stijgende trap), kijkt de trap af
   if (cam.startsWith('stair:')) { const ci = +cam.split(':')[1]; return p.evaluate((ci) => { const g = window.__game; g.setCam('fp'); if (!g.enterTrainAt(g.playerTrain, ci)) return false; const P = g.player, I = P.space.I;
       const f = (I.floors || []).find(f => f.ramp && f.ramp.ya < f.ramp.yb); if (!f) return false; const r = f.ramp, up = Math.sign(r.b - r.a) || 1;
-      P.p.x = r.a - up * 1.6; P.p.y = r.ya; P.p.z = (f.z0 + f.z1) / 2; P.sitting = null; g.cam.yaw = up > 0 ? -Math.PI / 2 : Math.PI / 2; g.cam.pitch = 0.18; return true; }, ci); }
+      P.p.x = r.a - up * 0.4; P.p.y = r.ya; P.p.z = (f.z0 + f.z1) / 2; P.sitting = null; g.cam.yaw = up > 0 ? 0 : Math.PI; g.cam.pitch = 0.25; return true; }, ci); }
   if (cam.startsWith('pos:')) { const [, s, lat, h] = cam.split(':').map(Number); const ok = await p.evaluate(async ([s, lat, h]) => { const g = window.__game, R = g.route; if (!R?.pos) return false; const q = R.pos(s, lat, h, {}); g.setCam('free'); g._blend = null; const f = g.cam.free;
       // 9.7: R.pos geeft wereldcoördinaten; de vrije camera werkt in scènecoördinaten (floating origin) + eigen verschuiving
       let O = { x: 0, z: 0 }; try { O = (await import('/src/world/origin.js')).ORIGIN; } catch { } const dx = f.x - g.camera.position.x, dz = f.z - g.camera.position.z;
