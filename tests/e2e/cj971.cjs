@@ -37,6 +37,13 @@ const { chromium } = require('playwright'); const { serve, BASE } = require('./s
     saveLoad: d.route === c.route && d.legIdx === 1 && d.train === c.train && d.dest === c.dest && d.report?.stops === c.report?.stops,
     noErrors: errs.length === 0,
   };
+  // zelf samengestelde reis in de reisplanner: Köln Hbf → München Hbf (geen naadloos tracé door kopmaken) → rit in delen
+  await p.evaluate(async () => { window.__game.dispose(); window.__game.running = false; const m = await import('./src/ui/p3.js'); await m.journeyPlanner(window.__app.ui); });
+  await p.waitForSelector('#jpGo'); await p.selectOption('#jpFrom', 'koeln-frankfurt|koln-hbf'); await p.selectOption('#jpTo', 'nuernberg-muenchen|munchen-hauptbahnhof'); await p.click('#jpGo');
+  await p.waitForSelector('#jpThrough', { timeout: 120000 }); const card = await p.textContent('#jpRes'); await p.screenshot({ path: out + '/cj_3_planner.png' }); await p.click('#jpThrough');
+  await p.waitForFunction(() => window.__game && window.__game.running && window.__game.through, null, { timeout: 300000, polling: 1000 }); await p.waitForTimeout(1500);
+  const e = await st(); checks.planner = /2 delen/.test(card) && /Frankfurt/.test(card) && e.legs.length === 2 && e.legIdx === 0 && e.throughNext && /M(ü|u)nchen/.test(e.dest || '') && /Frankfurt/.test(e.lastStop || '');
+  checks.noErrors = errs.length === 0;
   const ok = Object.values(checks).every(Boolean);
   require('fs').writeFileSync(out + '/cj971.json', JSON.stringify({ a, pre, c, d, checks, errs: errs.slice(0, 8), ok }, null, 1));
   console.log(JSON.stringify({ checks, a: { legs: a.legs, train: a.train, dest: a.dest, lastStop: a.lastStop, pax: a.pax, hud: a.hudTrain, pre: a.preloaded }, c: { route: c.route, train: c.train, start: c.start, pax: c.pax, paxD: c.paxD, odo: c.odo, hud: c.hudTrain }, d: { route: d.route, legIdx: d.legIdx }, errs: errs.slice(0, 5), ok }));
