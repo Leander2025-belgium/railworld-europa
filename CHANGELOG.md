@@ -13,6 +13,14 @@ Upgrade en terugdraaien: `docs/UPDATE-971.md`. Testresultaten en beelden: `docs/
   - rapport, reizigers met hun bestemming en de vertraging.
 - Het volgende deel wordt vooraf geladen. Bewaren en laden midden in een samengestelde rit werkt.
 - Destination Intelligence: één bron (`serviceInfo`) voor eindbestemming, speelbaar deel, overgang en gewijzigde bestemming, in alle weergaven.
+- Fouten opgelost in de samengestelde dienstregeling (`continental.js`, `timetable.js`, `traffic.js`, `infra.js`).
+  Ze bestonden al in 9.7 en zijn gevonden met de nieuwe lange-afstandsregressie (`tools/longdist971.mjs`):
+  - bij een segment in tegenrichting werden de haltes omgekeerd, waardoor AI-treinen hun haltes achterstevoren afreden;
+  - segmentlijnen reden aan een overgang tussen segmenten door tot de rand van de hele reis (bv. stoptrein Amsterdam–Rotterdam tot Brussel);
+  - GTFS-tijden schoven op als haltes buiten het segmentdeel wegvielen;
+  - een trein die bij de warme start al aan zijn eindperron stond, bleef als rijdende trein zonder halte staan;
+  - het stoppunt in een eindstation aan de rand van de reis lag buiten het tracé (de trein verdween vóór aankomst).
+  - Gevolg op Amsterdam → Brussel (4 u verkeer): 20 → 1 452+ aankomsten, 70 → 0 lang wachtende treinen, 0 SPAD's.
 
 **Railway Geometry 4.0** (`src/world/geometry.js`, `tools/geometry971.mjs`)
 - Detector voor geometriefouten per route.
