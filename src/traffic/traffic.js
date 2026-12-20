@@ -128,6 +128,7 @@ export class TrafficSim {
   }
   stepTrain(t, dt) {
     const ctx = this.ctx, inf = ctx.infra, r = ctx.route, T = this.time;
+    if (t.remote) return this.stepRemote(t, dt); // 9.7 multiplayer: positie komt van de machinist (via de server)
     const stop = t.nextStop;
     // stopdoel
     t.stopTarget = null;
@@ -187,6 +188,10 @@ export class TrafficSim {
     // vertraging
     const nx = t.nextStop; if (nx && nx.arr != null && t.state === 'run') { const lateBy = T - nx.arr; if (lateBy > t.delay) t.delay = Math.max(0, lateBy); }
   }
+  // 9.7 multiplayer: trein van een andere speler – geen eigen fysica; volgt de laatst ontvangen toestand (korte extrapolatie, afgevlakt)
+  stepRemote(t, dt) { const R = t.remote, T = this.time; if (R.s == null) return; const age = Math.max(0, Math.min(1.5, T - R.at)), target = R.s + t.dir * R.v * age;
+    t.sFront += Math.abs(target - t.sFront) > 200 ? target - t.sFront : (target - t.sFront) * Math.min(1, dt * 6); t.phys.v = R.v; t.doorTarget = R.doors ? 1 : 0; t.doors = clamp(t.doors + Math.sign(t.doorTarget - t.doors) * dt / 3, 0, 1);
+    t.state = R.v < 0.1 ? 'dwell' : 'run'; if (t.state === 'dwell') t.dwellUntil = T; const st = t.run.stops; while (t.stopIdx < st.length - 1 && t.dir * (st[t.stopIdx].s - t.sFront) < -60) t.stopIdx++; }
   passSignal(t, sg) {
     if (sg.aspect === 'Hp0' && !t.ignoreSignals) this.emit('spad', { train: t, sg });
     if (sg.aspect === 'Zs1') { sg.zs1 = false; if (t.zs1Signal === sg.id) { t.zs1Signal = null; } }

@@ -22,6 +22,7 @@ import { audio } from './audio/audio.js';
 import { bus } from './core/util.js';
 import { afterDrive, mountDispatchEnd } from './ui/career4ui.js';
 import { companyScreen } from './ui/companyui.js';
+import { mpScreen } from './ui/mpui.js';
 import { lifeTick, lifeTrip } from './ui/lifeui.js';
 import { ecoActive, watchBattery } from './core/energy.js';
 
@@ -39,7 +40,7 @@ class App {
     const on = (id, f) => document.getElementById(id).onclick = f;
     on('btnContinue', () => this.loadSave(this.saves.latest().id)); on('btnNew', () => this.ui.newRide()); on('btnFree', () => { this.freeMode = true; this.ui.newRide('passenger'); });
     on('btnDriver', () => this.ui.newRide('driver')); on('btnPassenger', () => this.ui.newRide('passenger')); on('btnConductor', () => this.ui.newRide('conductor')); on('btnDispatcher', () => this.ui.newRide('dispatcher'));
-    on('btnCareer', () => this.ui.career()); on('btnCompany', () => companyScreen(this.ui)); on('btnCollection', () => this.ui.collection()); on('btnMap', () => this.ui.worldMap()); on('btnSettings', () => this.ui.settingsScreen()); on('btnPacks', () => this.ui.packsScreen()); on('btnDiag', () => import('./ui/diagnostics.js').then(m => m.diagnosticsScreen(this.ui))); // 9.0 // 9.0
+    on('btnCareer', () => this.ui.career()); on('btnCompany', () => companyScreen(this.ui)); on('btnMp', () => mpScreen(this.ui)); on('btnCollection', () => this.ui.collection()); on('btnMap', () => this.ui.worldMap()); on('btnSettings', () => this.ui.settingsScreen()); on('btnPacks', () => this.ui.packsScreen()); on('btnDiag', () => import('./ui/diagnostics.js').then(m => m.diagnosticsScreen(this.ui))); // 9.0 // 9.0
     on('btnChallenges', () => challengesScreen(this.ui)); on('btnRandom', () => randomRide(this)); on('btnPlanner', () => journeyPlanner(this.ui)); on('btnScenEd', () => scenarioEditor(this.ui)); on('btnLivEd', () => liveryEditor(this.ui)); // 7.2 (P3)
     on('btnTutorial', () => this.start({ route: DEFAULT_ROUTE, mode: 'driver', trainId: 'br430', dir: 1, from: 'celle', to: 'isernhagen', time: 10 * 3600 + 600, season: 'spring', weather: 'clear', dynamicWeather: false, difficulty: 'advanced', traffic: true, events: false, tutorial: true }));
     document.querySelectorAll('[data-back]').forEach(b => b.onclick = () => this.ui.menu());
@@ -124,7 +125,7 @@ class App {
   }
   // 9.6.2: niet-opgeslagen rit? (meer dan 60 s gespeeld sinds de laatste opslag; examens en de dienstleider tellen niet)
   unsaved() { const g = this.game; if (!g || g.mode === 'dispatcher' || g.cfg?.exam) return false; return performance.now() - (this.savedAt || 0) > 60000; }
-  leave() { this._leaving = true; location.reload(); }
+  leave() { this._leaving = true; try { this.mpClient?.leave(); } catch (e) { /* al weg */ } location.reload(); }
   saveTo(slot, quiet) { if (!this.game) return; const ok = this.saves.save(slot, this.game.serialize()); if (ok) this.savedAt = performance.now(); if (!quiet) this.ui.toast(ok ? t('save.done') : t('save.fail'), ok ? 'good' : 'bad'); }
   loadSave(slot) { const d = this.saves.load(slot); if (!d) return this.ui.toast(t('save.fail'), 'bad'); const cfg = { ...d.cfg, time: d.time, season: d.weather?.season, weather: d.weather?.type, dynamicWeather: d.weather?.dynamic, restore: d }; if (d.playerTrain?.run && cfg.mode !== 'passenger') { cfg.from = d.playerTrain.run.stops[0]?.station || cfg.from; } this.start(cfg); }
   finishDrive({ report, sim, exam }) {

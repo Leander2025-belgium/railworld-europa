@@ -3,11 +3,14 @@ import http from 'node:http';
 import fs from 'node:fs';
 import { WebSocketServer } from 'ws';
 import { Hub } from './sessions.mjs';
+export const VERSION = (() => { try { return JSON.parse(fs.readFileSync(new URL('../package.json', import.meta.url), 'utf8')).version; } catch { return 'onbekend'; } })();
 export function loadTrains(file) { try { const j = JSON.parse(fs.readFileSync(file, 'utf8')); return new Map(j.trains.map(t => [t.id, { vmax: t.vmax || t.phys?.vmax || 160 }])); } catch (e) { return null; } }
 export function startServer(opts = {}) {
   const port = opts.port ?? 8096, host = opts.host ?? '127.0.0.1', origins = (opts.origins || []).filter(Boolean), perIp = opts.perIp ?? 16;
   const hub = opts.hub || new Hub({ trains: opts.trains, maxSessions: opts.maxSessions }); const socks = new Map(); const ipCount = new Map(); const stats = { conn: 0, msgs: 0, rejected: 0 };
-  const srv = http.createServer((req, res) => { if (req.url === '/health') { res.writeHead(200, { 'content-type': 'application/json' }); return res.end(JSON.stringify({ ok: true, sessions: hub.sessions.size, connections: socks.size })); } res.writeHead(404); res.end(); });
+  const srv = http.createServer((req, res) => { if (req.url === '/health') { res.writeHead(200, { 'content-type': 'application/json' }); // alleen totalen: geen sessiecodes (= toegangsgeheim) en geen spelersnamen
+      let running = 0, players = 0; for (const S of hub.sessions.values()) { if (S.status === 'running') running++; for (const p of S.players.values()) if (p.online) players++; }
+      return res.end(JSON.stringify({ ok: true, service: 'railworld-multiplayer-alpha', version: VERSION, uptimeS: Math.round(process.uptime()), sessions: hub.sessions.size, running, players, connections: socks.size, messages: stats.msgs, rejected: stats.rejected, rssMB: Math.round(process.memoryUsage().rss / 1048576) })); } res.writeHead(404); res.end(); });
   const wss = new WebSocketServer({ noServer: true, maxPayload: 4096, perMessageDeflate: false });
   const originOk = (o) => !o ? !!opts.allowNoOrigin : origins.length ? origins.includes(o) : /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(o);
   srv.on('upgrade', (req, sock, head) => { const ip = req.socket.remoteAddress || '?';

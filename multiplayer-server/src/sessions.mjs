@@ -75,7 +75,7 @@ export class Hub {
       case 'doors': { if (P.role !== 'driver' && P.role !== 'conductor') return no('role', 'Alleen machinist of conducteur bedient de deuren'); const T = S.train; if (m.open && Math.abs(T.v) > 0.3) return no('doors', 'Deuren openen kan alleen bij stilstand');
         T.doors = m.open ? 1 : 0; if (!m.open) T.departOk = false; return all({ t: 'doors', open: !!m.open, by: P.id }); }
       case 'depart': { if (P.role !== 'conductor') return no('role', 'Alleen de conducteur geeft het vertreksein'); if (S.train.doors) return no('doors', 'Eerst de deuren sluiten'); if (Math.abs(S.train.v) > 0.3) return no('depart', 'Trein rijdt al'); S.train.departOk = true; return all({ t: 'depart', by: P.id }); }
-      case 'route': { if (P.role !== 'dispatcher') return no('role', 'Alleen de treindienstleider zet rijwegen'); if (!idOk(m.from) || !idOk(m.to)) return no('route', 'Ongeldige rijweg'); const r = { from: m.from, to: m.to, by: P.id, at: this.gameTime(S) }; S.routes.push(r); if (S.routes.length > 200) S.routes.shift(); return all({ t: 'route', ...r }); }
+      case 'route': { if (P.role !== 'dispatcher') return no('role', 'Alleen de treindienstleider zet rijwegen'); if (!idOk(m.from) || !idOk(m.to) || !clean(m.train, 30)) return no('route', 'Ongeldige rijweg'); if (!['entry', 'exit'].includes(m.kind)) return no('route', 'Ongeldige rijweg'); const r = { kind: m.kind, from: m.from, to: m.to, train: clean(m.train, 30), by: P.id, at: this.gameTime(S) }; S.routes.push(r); if (S.routes.length > 200) S.routes.shift(); return all({ t: 'route', ...r }); }
       case 'clock': return me({ t: 'clock', g: this.gameTime(S) });
     }
     return no('type', 'Onbekend berichttype');

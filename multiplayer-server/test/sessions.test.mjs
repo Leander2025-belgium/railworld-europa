@@ -25,7 +25,7 @@ test('servergestuurde validatie: trein, deuren, vertreksein, rijwegen, posities'
   assert.equal(msg(H.handle(S, C, { t: 'doors', open: true }))[0].code, 'role'); assert.equal(msg(H.handle(S, B, { t: 'doors', open: true }))[0].open, true);
   assert.equal(msg(H.handle(S, B, { t: 'depart' }))[0].code, 'doors', 'eerst deuren dicht'); H.handle(S, B, { t: 'doors', open: false }); assert.equal(msg(H.handle(S, B, { t: 'depart' }))[0].t, 'depart');
   assert.equal(msg(H.handle(S, A, { t: 'depart' }))[0].code, 'role');
-  assert.equal(msg(H.handle(S, B, { t: 'route', from: 'S1', to: 'S2' }))[0].code, 'role'); assert.equal(msg(H.handle(S, C, { t: 'route', from: 'S1', to: 'S2' }))[0].t, 'route');
+  assert.equal(msg(H.handle(S, B, { t: 'route', kind: 'entry', from: 'S1', to: 'S2', train: 'IC 1' }))[0].code, 'role'); assert.equal(msg(H.handle(S, C, { t: 'route', kind: 'entry', from: 'S1', to: 'S2', train: 'IC 1' }))[0].t, 'route');
   H.handle(S, B, { t: 'pos', x: 0, y: 0, z: 0, yaw: 0, space: 'city' }); adv(1000); assert.equal(msg(H.handle(S, B, { t: 'pos', x: 500, y: 0, z: 0, yaw: 0, space: 'city' }))[0].code, 'pos', '500 m/s te voet');
   assert.equal(msg(H.handle(S, B, { t: 'pos', x: 10, y: 0, z: 0, yaw: 0, space: 'city' }))[0].t, 'pos');
   assert.equal(msg(H.handle(S, B, { t: 'pos', x: 900, y: 0, z: 0, yaw: 0, space: 'city', jump: true }))[0].t, 'pos', 'herstel/teleport mag 1×/10 s'); assert.equal(msg(H.handle(S, B, { t: 'pos', x: 5, y: 0, z: 0, yaw: 0, space: 'city', jump: true }))[0].code, 'pos');

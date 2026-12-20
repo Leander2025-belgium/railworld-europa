@@ -16,6 +16,8 @@ test('echte WebSocket-sessie: aanmaken, deelnemen, chat, start, treinsync, opnie
     b.close(); await new Promise(r => setTimeout(r, 150)); const b2 = await client(p); b2.j({ t: 'resume', code: wa.code, token: wb.you.token }); const w2 = await b2.next(m => m.t === 'welcome'); assert.equal(w2.status, 'running'); assert.equal(w2.train.s, 1500); assert.equal(w2.you.id, wb.you.id);
     const c = await client(p); c.send('{kapot'); assert.equal((await c.next(m => m.t === 'err')).code, 'json'); c.j({ t: 'train', s: 1, v: 1 }); assert.equal((await c.next(m => m.t === 'err')).code, 'auth');
     const big = await client(p); big.on('error', () => {}); const closed = new Promise(r => big.on('close', (code) => r(code))); big.send('x'.repeat(10000)); assert.equal(await closed, 1009, 'te groot bericht → verbinding gesloten');
+    const h = await (await fetch(`http://127.0.0.1:${p}/health`)).json(); assert.equal(h.sessions, 1); assert.equal(h.running, 1); assert.ok(h.players >= 2 && h.version);
+    assert.ok(!JSON.stringify(h).includes(wa.code) && !JSON.stringify(h).includes('Anna'), '/health toont geen sessiecodes of namen');
     a.close(); b2.close(); c.close();
   } finally { await S.close(); }
 });

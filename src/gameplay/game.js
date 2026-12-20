@@ -116,7 +116,7 @@ export class Game {
     this.weather.onIncoming = (ty, sec) => bus.emit('toast', { text: t('weather.incoming', { type: t('weather.' + ty), min: Math.max(1, Math.round(sec / 60)) }), kind: 'warn' }); // 9.7 Weather 5.0
     this.day = cfg.dayOfYear ?? SEASON_DAY[this.weather.season];
     // spelertrein voorbereiden (machinist/conducteur/carrière)
-    if (this.mode === 'driver' || this.mode === 'conductor') this.preparePlayerRun(cfg);
+    if (this.mode === 'driver' || this.mode === 'conductor' || (cfg.mp && cfg.trainId)) this.preparePlayerRun(cfg); // 9.7 multiplayer: iedereen kent de sessietrein
     this.traffic = new TrafficSim(this.ctx, this.runs, this.catalog, { maxTrains: cfg.traffic === false ? 1 : 70, seed: cfg.seed || 11 });
     if (cfg.traffic === false) for (const r of this.runs) if (r !== this.playerRun) r.cancelled = true;
     progress(0.25, t('load.traffic'));
@@ -125,6 +125,8 @@ export class Game {
     this.disruptions.on((e, what) => this.onDisruption(e, what));
     this.traffic.on((type, d) => this.onTraffic(type, d));
     if (this.playerRun) this.spawnPlayerTrain(cfg);
+    if (cfg.mp && this.playerTrain) { const sim = this.playerTrain; this.mpTrain = sim; this.playerRun.player = true; // 9.7: sessietrein; alleen bij de machinist met eigen fysica
+      if (cfg.mp.role !== 'driver') { sim.remote = { s: null, v: 0, doors: 1, at: this.time }; sim.autopilot = false; if (cfg.mp.role !== 'conductor') { sim.player = false; this.playerTrain = null; } } }
     if (cfg.restore) this.restore(cfg.restore);
     // weergave
     this.r = await createRenderer(this.canvas, this.input); this.canvas = this.r.canvas; this.scene = this.r.scene; this.camera = this.r.camera; // 9.0: WebGPU of WebGL2 (automatische terugval)
