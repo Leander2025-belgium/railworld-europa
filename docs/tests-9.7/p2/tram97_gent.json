@@ -1,0 +1,114 @@
+{
+ "city": "gent",
+ "steps": [
+  [
+   "stadsnet geladen (echte lijnnummers uit OSM)",
+   {
+    "lines": [
+     "T1",
+     "T2",
+     "T3",
+     "T4"
+    ],
+    "n": 8,
+    "running": 19,
+    "note": "Benadering (geen officiële dienstregeling van De Lijn, MIVB of TEC): tram elke 10 min, metro elke 6 min, 05:30–24:00"
+   },
+   true
+  ],
+  [
+   "halte van lijn T4 gevonden",
+   {
+    "x": 4282.860816740526,
+    "z": 580.0857960978177,
+    "name": "Gent Koning Albertbrug",
+    "li": 6,
+    "dest": "Gent Lange Steenstraat"
+   },
+   true
+  ],
+  [
+   "speler bij de halte in de stad",
+   true,
+   true
+  ],
+  [
+   "vertrek met lijnnummer (benaderde frequentie)",
+   {
+    "ref": "T4",
+    "dest": "Gent Lange Steenstraat",
+    "time": 43323.5
+   },
+   true
+  ],
+  [
+   "ingestapt met spelgeldticket",
+   {
+    "it": "Tram Gent T4: Gent Koning Albertbrug → Gent Lange Steenstraat",
+    "rd": {
+     "from": "Gent Koning Albertbrug",
+     "id": "T4>Gent Lange Steenstraat:39",
+     "line": "Tram Gent"
+    },
+    "eur0": 1500,
+    "eur1": 1497.5
+   },
+   true
+  ],
+  [
+   "rit-info met lijnnummer",
+   "🚋 Tram Gent T4 · Gent Koning Albertbrug – E: uitstappen",
+   true
+  ],
+  [
+   "uitgestapt aan de volgende echte halte",
+   {
+    "off": {
+     "at": "Gent Bernard Spaelaan",
+     "stops": [
+      "Gent Koning Albertbrug",
+      "Gent Bernard Spaelaan"
+     ]
+    },
+    "after": {
+     "ride": false,
+     "space": "city"
+    }
+   },
+   true
+  ],
+  [
+   "tram met lijnkleur in beeld",
+   {
+    "v": {
+     "ref": "T1",
+     "dest": "Gentbrugge Stelplaats"
+    },
+    "look": {
+     "d": 14,
+     "ref": "T1",
+     "colour": "#FFCC00"
+    }
+   },
+   true
+  ],
+  [
+   "RailPhone Tram & metro: vertrekken + planner",
+   {
+    "deps": 3,
+    "opts": 44,
+    "pick": "Gent Korenmarkt",
+    "legs": 17,
+    "err": false,
+    "text": "12:09 → 12:27 (18 min) | 🚶 12 m te voet naar Gent Bernard Spaelaan (± 1 min) | T4 12:13 richting Gent Lange Steenstraat\nGent Bernard Spaelaan → Gent Rabot · 4 halte(s) · aank. 12:17 | T2 12:23 richting Gent Van Beverenplein\nGent Rabot → Gent Korenmarkt · 4 halte(s) · aank. 12:27 | Benadering (geen officiële dienstregeling van De Lijn, MIVB of TEC): tram elke 10 min, metro elke 6 min, 05:30–24:00 "
+   },
+   true
+  ],
+  [
+   "geen JS-fouten",
+   [],
+   true
+  ]
+ ],
+ "errors": []
+}

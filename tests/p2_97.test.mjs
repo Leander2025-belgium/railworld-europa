@@ -120,3 +120,43 @@ test('cloud save v3: maatschappij en life gaan mee; een oudere (v2) cloudstand w
   cs.apply({ v: 2, keys: { 'tsd2.career': '{"rank":1}' } }); assert.equal(mem.get('rw.company'), '{"v":1}'); assert.equal(mem.get('tsd2.career'), '{"rank":1}');
   cs.apply({ v: 3, keys: { 'tsd2.career': '{}' } }); assert.equal(mem.has('rw.company'), false);
 });
+
+import * as THREE from 'three';
+import { Kusttram } from '../src/city/kusttram.js';
+test('public transport 3.0: echte OSM-lijnen Gent/Brussel → rijdende trams met lijnnummer, kleur en haltes; metro in de tunnel onzichtbaar', async () => {
+  globalThis.document ??= { createElement: () => ({ getContext: () => null, width: 0, height: 0 }) };
+  const { transitFromData } = await import('../src/city/cityLayer.js');
+  const fake = (lon0, lat0) => ({ id: 'x', ctx: { H: () => 0 }, proj: (lat, lon) => [(lon - lon0) * 111320 * Math.cos(lat0 * Math.PI / 180), -(lat - lat0) * 110540] });
+  const gentD = JSON.parse(fs.readFileSync('data/world/transit/gent.json', 'utf8')); assert.match(gentD.license, /ODbL/);
+  const gent = fake(3.72, 51.045); gent.id = 'gent'; const net = transitFromData(gent, gentD);
+  assert.deepEqual([...new Set(net.lines.map(l => l.ref))].sort(), ['T1', 'T2', 'T3', 'T4']);
+  const k = new Kusttram(gent, new THREE.Scene(), 'summer', net); assert.ok(k.lines.length >= 8, 'beide richtingen per lijn');
+  const T1 = k.lines.find(L => L.ref === 'T1'); assert.equal(T1.colour, '#FFCC00'); assert.ok(T1.stops.length >= 12); assert.ok(T1.stops.some(s => /Gent Zuid/.test(s.name)));
+  const n = k.update(12 * 3600); assert.ok(n >= 8, 'trams in dienst om 12u: ' + n); assert.ok(k.mStripe.count > 0 && k.mStripe.instanceColor);
+  const dep = k.departures(T1.stops[3].name, 12 * 3600, 2); assert.ok(dep.length >= 2 && dep.every(d => d.ref && d.time >= 12 * 3600)); assert.equal(k.update(3 * 3600), 0, 'geen dienst om 3u');
+  const bx = fake(4.3625, 50.8475); bx.id = 'brussel'; const bnet = transitFromData(bx, JSON.parse(fs.readFileSync('data/world/transit/brussel.json', 'utf8')));
+  const kb = new Kusttram(bx, new THREE.Scene(), 'summer', bnet); const metro = kb.lines.filter(L => L.mode === 'subway'); assert.ok(metro.length >= 4 && metro.every(L => L.headway === 360));
+  kb.lines = metro; kb.update(12 * 3600); assert.ok(kb.last.length > 0); assert.ok(kb.mBody.count < kb.last.length * 5 * 0.15, `metro rijdt ondergronds: ${kb.mBody.count} van ${kb.last.length * 5} bakken zichtbaar (alleen bovengrondse stukken)`);
+});
+test('multimodale planner: tramrit direct en met overstap (Gent), trein → te voet → tram', async () => {
+  const { transitFromData } = await import('../src/city/cityLayer.js'); const { plan } = await import('../src/gameplay/transitPlan.js');
+  const gent = { id: 'gent', ctx: { H: () => 0 }, proj: (lat, lon) => [(lon - 3.72) * 111320 * Math.cos(51.045 * Math.PI / 180), -(lat - 51.045) * 110540] };
+  const k = new Kusttram(gent, new THREE.Scene(), 'summer', transitFromData(gent, JSON.parse(fs.readFileSync('data/world/transit/gent.json', 'utf8'))));
+  const T1 = k.lines.find(L => L.ref === 'T1'), a = T1.stops[1].name, b = T1.stops[8].name;
+  const d = k.trip(a, b, 12 * 3600); assert.ok(d && d.legs.length === 1 && d.legs[0].ref === 'T1' && d.arr > d.dep && d.dep >= 12 * 3600, 'directe rit');
+  assert.ok(d.arr - d.dep > 60 && d.arr - d.dep < 3600, 'rijtijd volgt het rijprofiel: ' + (d.arr - d.dep));
+  // overstap: halte die alleen T4 heeft → halte die alleen T1 heeft
+  const only = (ref) => k.stopNames().filter(s => s.refs.length === 1 && s.refs[0] === ref); const x = only('T4')[2], y = only('T1')[2]; assert.ok(x && y);
+  const o = k.trip(x.name, y.name, 12 * 3600); assert.ok(o && o.legs.length === 2 && o.legs[0].ref === 'T4' && o.legs[1].ref === 'T1' && o.legs[1].dep >= o.legs[0].arr + 90, 'overstap met minstens 90 s');
+  assert.equal(k.trip(x.name, y.name, 2 * 3600 + 86400 * 0)?.legs?.[0]?.dep >= 5.5 * 3600, true, 'nachts: eerste rit na 05:30');
+  // volledige planner: speler in een station buiten de stad → trein (ui.plan) → wandelen → tram
+  const city = { tram: k, bounds: [-6000, -6000, 6000, 6000], name: 'Gent', contains(px, pz) { return px > -6000 && px < 6000 && pz > -6000 && pz < 6000; } };
+  const stGent = { id: 'gent-sint-pieters', name: 'Gent-Sint-Pieters', passenger: true, s: 0 }, stBrugge = { id: 'brugge', name: 'Brugge', passenger: true, s: -40000 };
+  const sp = k.stopNames().find(s => /Sint-Pieters/.test(s.name)) || k.stopNames()[0];
+  const g = { time: 11 * 3600, world: { city: { trams: [k], cities: [city] } }, infra: { stations: [stGent, stBrugge] }, route: { pos: (s) => s === 0 ? { x: sp.x + 50, z: sp.z } : { x: -40000, z: 0 } },
+    player: { space: { kind: 'station', sv: { st: stBrugge, toWorld: () => ({ x: -40000, z: 0 }) } }, p: { x: 0, y: 0, z: 0 } } };
+  const ui = { plan: (f, t) => f === 'brugge' && t === 'gent-sint-pieters' ? [{ dep: 11 * 3600 + 600, arr: 11 * 3600 + 600 + 1500, legs: [{ train: 'IC 1234', track: '5', to: 'Gent-Sint-Pieters' }] }] : [] };
+  const r = plan(g, ui, 0, y.name); assert.ok(!r.error, r.error); assert.equal(r.legs[0].kind, 'train'); assert.equal(r.legs[1].kind, 'walk');
+  assert.ok(r.legs.slice(2).every(l => l.kind === 'tram') && r.legs.length >= 3); assert.ok(r.legs[2].dep >= r.legs[0].arr + 120, 'overstaptijd trein → tram');
+  const none = plan({ ...g, world: { city: { trams: [], cities: [] } } }, ui, 0, y.name); assert.ok(none.error);
+});

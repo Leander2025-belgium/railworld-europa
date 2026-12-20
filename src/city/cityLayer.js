@@ -19,6 +19,8 @@ export class CityLayer {
     for (const id of this.ids) { try { const c = await loadCity(id, this.W.route, base); this.prepare(c); this.cities.push(c); } catch (e) { console.warn('stad niet geladen', id, e.message || e); } }
     // 9.3: Kusttram (echte sporen en haltes; frequentie benaderd, zie kusttram.js)
     this.trams = []; for (const c of this.cities) { if (c.id !== 'oostende' || !c.roads.some(r => r.t === 'rail' && r.cls === 'tram')) continue; /* alleen de Kusttram; trams van andere steden worden niet als lijnen verzonnen */ try { const { Kusttram } = await import('./kusttram.js'); const k = new Kusttram(c, this.world.scene, this.world.season); if (k.lines.length) { c.tram = k; this.trams.push(k); } else k.dispose(); } catch (e) { console.warn('Kusttram niet geladen', e.message || e); } }
+    // 9.7 Public Transport 3.0: tram-/metronetten van Gent, Antwerpen, Brussel en Luik (echte OSM-lijnen; frequentie benaderd)
+    for (const c of this.cities) { if (c.tram) continue; try { const net = await loadTransit(c, base); if (!net) continue; const { Kusttram } = await import('./kusttram.js'); const k = new Kusttram(c, this.world.scene, this.world.season, net); if (k.lines.length) { c.tram = k; this.trams.push(k); } else k.dispose(); } catch (e) { console.warn('stadsnet niet geladen', c.id, e.message || e); } }
     return this.cities.length;
   }
   // per stad: kustlijn-raster, bbox per gebouw, centrum, zeeniveau, geblokkeerde gebouwen (spoor/station)
@@ -126,3 +128,20 @@ const subAt = (lx, lz) => (lx >= CELL ? 1 : 0) + (lz >= CELL ? 2 : 0);
 function hideInstances(im, hid) { const a = im.instanceMatrix.array, M0 = im.userData.M0, sub = im.userData.sub; for (let i = 0; i < sub.length; i++) { const o = i * 16; if (hid.has(sub[i])) { for (let k = 0; k < 16; k++) a[o + k] = 0; } else for (let k = 0; k < 16; k++) a[o + k] = M0[o + k]; } im.instanceMatrix.needsUpdate = true; }
 export function setCityLights(f) { setCityNight(f); setLod1Night(f); }
 export { cityAssets };
+
+// 9.7: data/world/transit/<stad>.json (tools/transit/osm-lines.mjs) → lijnen in lokale coördinaten; korte depot-/keervarianten
+// (< 1,5 km of < 3 haltes) en dubbele varianten vallen weg
+export async function loadTransit(city, base = '') {
+  let d; try { const r = await fetch(new URL(`data/world/transit/${city.id}.json`, base || location.href)); if (!r.ok) return null; d = await r.json(); } catch (e) { return null; }
+  return transitFromData(city, d);
+}
+export function transitFromData(city, d) {
+  const seen = new Set(), lines = [];
+  for (const l of d.lines || []) {
+    const P = l.path.map(([lon, lat]) => city.proj(lat, lon)); let L = 0; for (let i = 1; i < P.length; i++) L += Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1]);
+    if (L < 1500 || l.stops.length < 3) continue; const key = l.mode + l.ref + '|' + l.to + '|' + l.stops.map(s => s.name).join(','); if (seen.has(key)) continue; seen.add(key);
+    lines.push({ ref: l.ref, mode: l.mode, name: l.name, dest: l.to || l.stops[l.stops.length - 1].name, colour: l.colour, tu: l.tu, P, stops: l.stops.map(s => { const [x, z] = city.proj(s.lat, s.lon); return { name: s.name, x, z }; }) });
+  }
+  const label = { gent: 'Tram Gent', antwerpen: 'Tram Antwerpen', brussel: 'MIVB tram/metro', luik: 'Tram Luik' }[city.id] || 'Tram';
+  return lines.length ? { label, lines, source: d.source, license: d.license } : null;
+}

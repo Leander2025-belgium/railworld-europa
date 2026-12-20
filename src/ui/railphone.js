@@ -9,8 +9,9 @@ import * as K4 from '../gameplay/career4.js';
 import { startShift, roleName } from './career4ui.js';
 import { companyPhone, companyPhoneDay } from './companyui.js';
 import { meApp, agendaApp, historyApp, statsApp, lifeAct } from './lifeui.js';
+import { tramApp, tramAct, tramWire } from './transitui.js';
 
-const APPS = [['map', '🗺', 'Kaart'], ['transport', '🚆', 'Vervoer'], ['tickets', '🎫', 'Tickets'], ['weather', '⛅', 'Weer'], ['bank', '🏦', 'Bank'], ['camera', '📷', 'Camera'],
+const APPS = [['map', '🗺', 'Kaart'], ['transport', '🚆', 'Vervoer'], ['tram', '🚋', 'Tram & metro'], ['tickets', '🎫', 'Tickets'], ['weather', '⛅', 'Weer'], ['bank', '🏦', 'Bank'], ['camera', '📷', 'Camera'],
   ['gallery', '🖼', 'Galerij'], ['hotels', '🏨', 'Hotels'], ['homes', '🏠', 'Woningen'], ['jobs', '💼', 'Jobs'], ['roster', '📅', 'Dienstrooster'], ['company', '🏢', 'Bedrijf'], ['me', '🧍', 'Ik'], ['agenda', '🗓', 'Agenda'], ['history', '🧾', 'Reishistoriek'], ['stats', '📊', 'Statistieken'], ['messages', '💬', 'Berichten'], ['settings', '⚙', 'Instellingen']];
 const GKEY = 'rw.gallery', WX = { clear: ['☀', 'Helder'], cloudy: ['☁', 'Bewolkt'], overcast: ['☁', 'Zwaar bewolkt'], rain: ['🌧', 'Regen'], heavyRain: ['🌧', 'Zware regen'], storm: ['⛈', 'Storm'], fog: ['🌫', 'Mist'], snow: ['❄', 'Sneeuw'], hail: ['🌨', 'Hagel'], drizzle: ['🌦', 'Motregen'] };
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -29,7 +30,7 @@ export function installRailPhone(ui) {
     let body = '';
     if (!R.app) body = `<div class="rpGrid">${APPS.map(([k, ic, n]) => `<button class="rpApp" data-app="${k}"><span>${ic}</span>${n}</button>`).join('')}</div>`;
     else body = `<div class="rpBar"><button data-app="home">‹</button><b>${APPS.find(a => a[0] === R.app)?.[2] || ''}</b></div><div class="phbody">${appBody(this, R.app)}</div>`;
-    el.innerHTML = top + body + `<button class="phclose">✕</button>`; wire(this, el); if (R.app === 'map') drawMap(this);
+    el.innerHTML = top + body + `<button class="phclose">✕</button>`; wire(this, el); if (R.app === 'map') drawMap(this); if (R.app === 'tram') tramWire(this, el);
   };
 }
 function addHome(ui, el) { const b = document.createElement('button'); b.className = 'rpHomeBtn'; b.textContent = '⌂'; b.onclick = () => ui.phone('home'); el.appendChild(b); }
@@ -60,6 +61,7 @@ function appBody(ui, app) {
     case 'agenda': return agendaApp(ui);
     case 'history': return historyApp(ui);
     case 'stats': return statsApp(ui);
+    case 'tram': return tramApp(ui);
     case 'messages': return msgs.length ? msgs.slice().reverse().map(m => `<div class="conn"><b>${esc(m.from)}</b> <small class="muted">${m.time != null ? fmtTime(m.time, false) : ''}</small><br>${esc(m.text)}</div>`).join('') : '<p>Geen berichten.</p>';
     case 'settings': { const O = globalThis.__RW_ONLINE; // 9.6: echte account-/cloudstatus i.p.v. vaste tekst
       const acc = O && (O.mode === 'online' || O.mode === 'offline') ? `<p>Account: <b>${esc(O.user?.username || '—')}</b> · ${O.mode === 'online' ? 'online' : 'offline (laatst gesynchroniseerd)'}</p><button data-rp="cloud">☁ Account en Cloud Save</button>` : '<p>Lokaal spel: geen account aangemeld. Voortgang blijft op dit toestel.</p>';
@@ -79,6 +81,7 @@ async function act(ui, a, d) {
   if (a === 'job') { const app = ui.app, C = app.saves.career(); const c = dailyContracts(app.data.index || [], app.data.trains.trains, today(), C.rank)[+d.i]; if (c) return ui.acceptContract(c); return; }
   if (a === 'plan') { ui.rp.app = null; return ui.phone('plan'); }
   if (a && a.startsWith('life')) return lifeAct(ui, a, d);
+  if (a && a.startsWith('tram')) return tramAct(ui, a, d);
   if (a === 'coday') { const d = companyPhoneDay(ui.app); if (d) toast(`Dag ${d.day}: resultaat € ${Math.round(d.profit)}`, d.profit >= 0 ? 'good' : 'bad'); return ui.phone('company'); }
   if (a === 'shift4') { const C = ui.app.saves.career(), sh = K4.state(C).roster?.shifts.find(s => s.id === d.id); if (sh) return startShift(ui, sh); return; }
   if (a === 'cloud') { document.getElementById('phone').hidden = true; document.getElementById('btnCloud')?.click(); return; }

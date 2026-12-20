@@ -26,7 +26,7 @@ export const SIDEWALK = { primary: 2.6, secondary: 2.4, tertiary: 2.2, residenti
 
 export class CityData {
   constructor(id, raw, route) {
-    this.id = id; this.raw = raw; this.license = raw.source; const proj = (lat, lon) => route.project(lat, lon);
+    this.id = id; this.raw = raw; this.license = raw.source; const proj = this.proj = (lat, lon) => route.project(lat, lon);
     this.grid = new Map(); const cellOf = (x, z) => { const k = key(Math.floor(x / CELL), Math.floor(z / CELL)); let c = this.grid.get(k); if (!c) this.grid.set(k, c = { k, gx: Math.floor(x / CELL), gz: Math.floor(z / CELL), b: [], r: [], i: [], t: [], poly: [], p: [] }); return c; };
     let minX = Infinity, minZ = Infinity, maxX = -Infinity, maxZ = -Infinity; const ext = (x, z) => { if (x < minX) minX = x; if (x > maxX) maxX = x; if (z < minZ) minZ = z; if (z > maxZ) maxZ = z; };
     // gebouwen
