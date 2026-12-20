@@ -55,6 +55,21 @@ export class Disruptions {
     }
     return false;
   }
+  // 9.7 Studio: geplande verstoring uit een scenario (km langs de route, duur in minuten); hergebruikt dezelfde start/end-logica
+  scripted(d) {
+    const tr = this.tr, ctx = tr.ctx, inf = ctx.infra, T = tr.time, L = ctx.route.L, until = T + (d.dur || 20) * 60, P = tr.trains.find(t => t.player);
+    const s0 = Math.max(200, Math.min(L - 200, (d.km || 0) * 1000)), s1 = Math.min(L - 100, s0 + (d.len || 800));
+    switch (d.kind) {
+      case 'tsr': { const e = { kind: 'tsr', s0, s1, v: d.v || 40, until, scripted: true }; this.start(e); return e; }
+      case 'lowAdhesion': { const z = { s0, s1, f: this.sev.adh, why: 'leaves' }; const e = { kind: 'lowAdhesion', ...z, zone: z, until, scripted: true }; this.start(e); ctx.adhZones.push(z); return e; }
+      case 'catenary': { const z = { s0, s1 }; const e = { kind: 'catenary', ...z, zone: z, until, scripted: true }; this.start(e); ctx.powerGaps.push(z); return e; }
+      case 'signalFailure': { const sigs = inf.signals.filter(x => x.kind === 'block'); if (!sigs.length) return null; const sg = sigs.reduce((a, b) => Math.abs(b.s - s0) < Math.abs(a.s - s0) ? b : a); const e = { kind: 'signalFailure', signal: sg.id, s: sg.s, dir: sg.dir, until, scripted: true }; sg.failed = true; this.start(e); return e; }
+      case 'playerDefect': { if (!P) return null; P.phys.powerCap = this.sev.defect; const e = { kind: 'playerDefect', train: P.id, cap: this.sev.defect, until, scripted: true }; this.start(e); return e; }
+      case 'doorFault': { if (!P) return null; P.doorFaultUntil = Infinity; P.doorFaultT = 60; const e = { kind: 'doorFault', train: P.id, until, scripted: true }; this.start(e); return e; }
+      case 'delay': { const n = this.log.length; this.extra('delay', T); return this.log.length > n ? this.log[this.log.length - 1] : null; }
+      case 'cancel': { const runs = tr.runs.filter(r => !r.spawned && !r.cancelled && !r.player && r.spawnTime > T + 300 && r.spawnTime < T + 3600 && !r.freight); if (!runs.length) return null; const r = runs.reduce((a, b) => b.spawnTime < a.spawnTime ? b : a); r.cancelled = true; const e = { kind: 'cancel', run: r.id, until: T + 600, scripted: true }; this.start(e); return e; }
+    }
+    return null; }
   start(e) { e.id = ++this.id; e.since = this.tr.time; this.active.push(e); if (e.kind === 'tsr' || e.kind === 'weatherLimit') this.tr.ctx.tsr.push(e); this.log.push(e); this.emit(e, 'start'); }
   end(e) {
     const inf = this.tr.ctx.infra; this.active = this.active.filter(x => x !== e);

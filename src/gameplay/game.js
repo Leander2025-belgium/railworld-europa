@@ -37,6 +37,7 @@ import { damp, renderS, camVal } from '../core/motion.js';
 import { Weather, Precip, sunDirection, SEASON_DAY, liveWeather } from '../weather/weather.js';
 import { LiveWorld } from '../live/liveWorld.js'; import { worldMode, localSecondsNow } from '../live/liveClient.js';
 import { adhesionState } from '../physics/consist.js';
+import { ttWithServices, installStudio } from './studio.js';
 import { audio } from '../audio/audio.js';
 import { PRIO } from '../audio/announcer.js';
 import { gfx, settings, scanRes } from '../core/settings.js';
@@ -100,7 +101,7 @@ export class Game {
     // 9.2 Network 3.0: berijdbare zijsporen (alleen met echte wisselaansluiting), wissels, opgestelde wagens
     this.net = new SidingNet(this.route); this.net.placeCuts(undefined, (c) => this.catalog.carLengths?.[c]); this.ctx.net = this.net; this.infra.net = this.net; this.cutViews = new Map();
     await new Promise(r => setTimeout(r, 20));
-    this.dayType = ['weekday', 'saturday', 'sunday'].includes(cfg.dayType) ? cfg.dayType : 'weekday'; this.runs = generateTimetable(this.ctx, D.tt, this.catalog, { seed: cfg.seed || 7, dayType: this.dayType }); // 9.7: dagtype
+    this.dayType = ['weekday', 'saturday', 'sunday'].includes(cfg.dayType) ? cfg.dayType : 'weekday'; this.runs = generateTimetable(this.ctx, ttWithServices(D.tt, cfg.services, this.infra.stationById), this.catalog, { seed: cfg.seed || 7, dayType: this.dayType }); // 9.7: dagtype
     // 6.0: GLB-treinmodellen laden voor de treinen in deze rit (speler + dienstregeling); procedureel als ze ontbreken
     if ((gfx().trainGlb ?? 1) > 0) { const ids = new Set([cfg.trainId, ...this.runs.map(r => r.baseTypeId || r.typeId)].filter(Boolean)); try { this.glbTrains = await loadTrainModels(ids); } catch (e) { console.warn('GLB-treinen', e.message); } }
     // 9.1 wereldmodi: Live = echte klok en echt weer; Offline = geen enkel netwerkverzoek (live weer → helder)
@@ -152,6 +153,7 @@ export class Game {
     if (this.installMode) this.installMode(this);
     if (this.pendingSpace) { this.pendingSpace(); this.pendingSpace = null; }
     this.r.updateEnv(true); progress(1, t('load.ready'));
+    try { installStudio(this); } catch (e) { console.warn('studio', e); }
     this.running = true; this.lastSave = performance.now();
     bus.emit('game:start', this);
   }
@@ -163,6 +165,7 @@ export class Game {
     let best = null;
     for (const r of this.runs) { if ((r.baseTypeId || r.typeId) !== cfg.trainId || r.dir !== dir || r.cancelled) continue; const k = r.stops.findIndex(s => s.station === from); if (k < 0 || r.stops[k].dep == null) continue; const dep = r.stops[k].dep; if (dep >= this.time + 60 && (!best || dep < best.dep)) best = { r, k, dep }; }
     let run;
+    if (cfg.stopPlan?.stops) best = null; // 9.7 Studio: eigen dienstregeling → altijd een eigen rit met de gekozen haltes
     if (best && (!to || best.r.stops.some(s => s.station === to))) {
       const r = best.r; r.cancelled = true; const end = to ? r.stops.findIndex(s => s.station === to) : r.stops.length - 1;
       run = { ...r, id: r.id, stops: r.stops.slice(best.k, end + 1).map(s => ({ ...s })), startEdge: false, endEdge: to ? false : r.endEdge, cancelled: false, spawned: false, player: true };
@@ -173,12 +176,13 @@ export class Game {
       const minCat = { hst: 3, ic: 2, regional: 1, sbahn: 1, historic: 1, freight: 9 }[spec.cat] ?? 1;
       const sts = inf.stations.filter(s => s.passenger || s.id === from || s.id === to).sort((a, b) => dir * (a.s - b.s));
       const i0 = sts.findIndex(s => s.id === from), i1 = to ? sts.findIndex(s => s.id === to) : sts.length - 1;
-      const list = sts.slice(i0, i1 + 1).filter((s, i, arr) => i === 0 || i === arr.length - 1 || (s.cat >= minCat && spec.cat !== 'freight'));
+      const plan = cfg.stopPlan?.stops ? new Set(cfg.stopPlan.stops) : null, dw = cfg.stopPlan?.dwell || 60;
+      const list = sts.slice(i0, i1 + 1).filter((s, i, arr) => i === 0 || i === arr.length - 1 || (plan ? plan.has(s.id) : (s.cat >= minCat && spec.cat !== 'freight')));
       const stopsS = list.map(st => { const tr = inf.tracksOf(st, dir).find(x => x.main) || inf.tracksOf(st, dir)[0]; return { st, tr }; });
-      const prof = simulateRun(this.ctx, spec, dir, stopsS.map(x => x.tr.stopS), { dwell: 60 });
+      const prof = simulateRun(this.ctx, spec, dir, stopsS.map(x => x.tr.stopS), { dwell: dw });
       const dep0 = this.time + (cfg.prepTime ?? 150);
-      const stops = stopsS.map((x, k) => { const arr = k ? Math.ceil((dep0 + prof.arr[k] * 1.05 + 20) / 30) * 30 : null; return { station: x.st.id, name: x.st.name, arr, dep: k === stopsS.length - 1 ? null : (k ? arr + 60 : dep0), track: x.tr.no, trackId: x.tr.id, s: x.tr.stopS }; });
-      for (let k = 1; k < stops.length - 1; k++) stops[k].dep = stops[k].arr + 60;
+      const stops = stopsS.map((x, k) => { const arr = k ? Math.ceil((dep0 + prof.arr[k] * 1.05 + 20) / 30) * 30 : null; return { station: x.st.id, name: x.st.name, arr, dep: k === stopsS.length - 1 ? null : (k ? arr + dw : dep0), track: x.tr.no, trackId: x.tr.id, s: x.tr.stopS }; });
+      for (let k = 1; k < stops.length - 1; k++) stops[k].dep = stops[k].arr + dw;
       run = { id: (spec.cat === 'freight' ? 'GC ' : spec.cat === 'historic' ? 'DPE ' : 'DPF ') + (3100 + Math.floor(Math.random() * 800)), num: 0, product: 'D', line: spec.cat === 'freight' ? 'GC' : 'Sonderzug', lineId: 'PLAYER', typeId: spec.id, dir, origin: stops[0].name, dest: stops[stops.length - 1].name, stops, startEdge: false, endEdge: false, freight: spec.cat === 'freight', spawnTime: dep0 - 200, edgeStart: 0, edgeEnd: 0, profile: prof.prof.map(([tt, s]) => [dep0 + tt, s]), cancelled: false, player: true };
       this.runs.push(run);
     }
@@ -318,7 +322,7 @@ export class Game {
     { const A = adhesionState(this.weather, this.ctx.leafLocal); this.ctx.adhState = A.state; this.ctx.adhesion = Math.min(A.factor, this.weather.adhesion() + 0.1); } // 9.2: adhesietoestand (droog/nat/sneeuw/blad/ijs)
     this.modeStep && this.modeStep(h);
     this.traffic.step(h);
-    this.disruptions.update(h, this.weather);
+    this.disruptions.update(h, this.weather); this.studioTick?.();
     this.weather.update(h, { s: wxS, hour: ((this.time / 3600) % 24 + 24) % 24 }); windFromWeather(WIND, this.weather.s); // 9.0: bomen/gras bewegen met de windsterkte van het weer (windstil bij mist, hevig bij storm)
     // 9.0: live weer verandert geografisch tijdens de reis: elke 10 spelminuten opnieuw op de positie van de trein (offline → huidig weer blijft)
     if (this.liveRoute && (this.liveT = (this.liveT || 0) + h) > 600 && !this.liveBusy) { this.liveT = 0; const tr = this.focusTrain && this.focusTrain(); const near = tr && this.liveRoute.reduce((b, st) => { const v = this.infra.stationById[st.id]; const d = v ? Math.abs(v.s - tr.sFront) : 1e12; return d < b.d ? { d, st } : b; }, { d: 1e12, st: null }).st;

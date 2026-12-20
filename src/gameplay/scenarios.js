@@ -4,6 +4,7 @@
 //  - Willekeurige dienst: kiest een route, een toegelaten trein, een vertrekstation, tijd en weer.
 // Doelen worden geëvalueerd op het rapport van ScoreKeeper.compute() (scoring.js).
 import { compat } from '../core/compat.js';
+import { sanitizeStudio } from './studio.js';
 
 export const GOALS = {
   minTotal: { field: 'total', cmp: '>=' }, minPunct: { field: 'punct', cmp: '>=' }, minAccuracy: { field: 'accuracy', cmp: '>=' },
@@ -51,6 +52,7 @@ export function sanitizeScenario(s) {
     dynamicWeather: !!s.dynamicWeather, difficulty: ['beginner', 'advanced', 'realistic', 'expert'].includes(s.difficulty) ? s.difficulty : 'advanced', traffic: s.traffic !== false, events: !!s.events, goals: {} };
   if (!o.route || !o.from) throw new Error('route en vertrekstation zijn verplicht');
   for (const [k, v] of Object.entries(s.goals || {})) if (GOALS[k] && Number.isFinite(+v)) o.goals[k] = Math.max(0, Math.min(100, +v));
+  Object.assign(o, sanitizeStudio(s)); // 9.7 Studio (v2); v1-scenario's krijgen lege lijsten
   return o;
 }
 
@@ -62,11 +64,11 @@ export function saveScenario(s) { const all = loadScenarios().filter(x => x.id !
 export function deleteScenario(id) { return ls.set(KEY, loadScenarios().filter(x => x.id !== id)); }
 export const bestScores = () => ls.get(BEST, {}) || {};
 export function recordResult(id, report, ok) { const b = bestScores(); const prev = b[id]; const better = !prev || report.total > prev.total; if (better || (ok && !prev.ok)) { b[id] = { total: better ? report.total : prev.total, ok: ok || !!prev?.ok, date: better ? new Date().toISOString().slice(0, 10) : prev.date }; ls.set(BEST, b); } return b[id]; }
-export const exportJSON = (s) => JSON.stringify({ format: 'railworld-scenario', version: 1, scenario: sanitizeScenario(s) }, null, 2);
+export const exportJSON = (s) => JSON.stringify({ format: 'railworld-scenario', version: 2, scenario: sanitizeScenario(s) }, null, 2);
 export function importJSON(text) { const j = JSON.parse(text); return sanitizeScenario(j && j.format === 'railworld-scenario' ? j.scenario : j); }
 
 // scenario -> startconfig voor App.start
-export const toStartCfg = (s) => ({ route: s.route, mode: 'driver', trainId: s.trainId, from: s.from, to: s.to, dir: s.dir, time: s.time, season: s.season, weather: s.weather, dynamicWeather: s.dynamicWeather, difficulty: s.difficulty, traffic: s.traffic, events: s.events, scenario: { id: s.id, name: s.name, goals: s.goals } });
+export const toStartCfg = (s) => ({ route: s.route, mode: 'driver', trainId: s.trainId, from: s.from, to: s.to, dir: s.dir, time: s.time, season: s.season, weather: s.weather, dynamicWeather: s.dynamicWeather, difficulty: s.difficulty, traffic: s.traffic, events: s.events, weatherPlan: s.weatherPlan, disruptions: s.disruptions, services: s.services, stopPlan: s.stopPlan, scenario: { id: s.id, name: s.name, goals: s.goals } });
 
 // willekeurige dienst: deterministisch bij een gegeven rng (tests), anders Math.random
 export function randomService(index, trains, rng = Math.random, opts = {}) {
