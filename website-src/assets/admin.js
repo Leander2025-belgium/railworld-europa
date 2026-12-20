@@ -17,12 +17,13 @@ function form(fields, label, fn) { const out = h('div'); const f = h('form', {},
 const act = (label, fn, cls = 'btn small') => h('button', { class: cls, onclick: async (e) => { e.target.disabled = true; try { await fn(); await show(current); } catch (err) { alert(err.message); } finally { e.target.disabled = false; } } }, label);
 const bar = (v, max) => h('div', { style: `height:8px;background:var(--line);border-radius:4px;overflow:hidden` }, h('div', { style: `height:100%;width:${Math.min(100, Math.round(100 * v / Math.max(1, max)))}%;background:var(--acc)` }));
 
+const v0 = (v) => v ?? '–';
 const TABS = {
   dashboard: ['Dashboard', async (m) => {
-    const d = await api('GET', '/admin/dashboard'); const c = d.counts; const s = d.system;
+    const d = await api('GET', '/admin/dashboard'); const c = d.counts; const s = d.system; const al = await api('GET', '/admin/alerts').catch(() => null);
     const tile = (l, v, sub) => h('div', { class: 'card' }, h('div', { class: 'small' }, l), h('div', { style: 'font-size:1.8rem;font-weight:700' }, String(v)), sub ? h('div', { class: 'small' }, sub) : null);
     m.append(h('div', { class: 'features' }, tile('Accounts', c.users, `+${c.new24h} vandaag · +${c.new7d} deze week`), tile('Actief (15 min)', c.active15m, `${c.active24h} in 24 u`), tile('Geldige licenties', c.licenses, d.licensesByType.map(x => `${x.type_id} ${x.n}`).join(' · ')),
-      tile('Downloads', c.downloads24h, `${c.downloads7d} in 7 dagen`), tile('Open tickets', c.openTickets), tile('Cloud saves', c.saves)));
+      tile('Downloads', c.downloads24h, `${c.downloads7d} in 7 dagen`), tile('Open tickets', c.openTickets), tile('Cloud saves', c.saves), tile('Open storingen', al ? al.open.length : '?', al ? (al.open.filter(x => x.level === 'error').length + ' fout · zie Server') : 'niet beschikbaar')));
     m.append(h('div', { class: 'grid2' },
       card('API', h('p', {}, `verzoeken ${d.api.requests} · 5xx ${d.api.errors5xx} · 4xx ${d.api.errors4xx} · afgewezen (druk) ${d.api.rejected}`), h('p', {}, `latentie p50 ${d.api.latencyMs.p50} ms · p90 ${d.api.latencyMs.p90} ms · p99 ${d.api.latencyMs.p99} ms`), h('p', { class: 'small' }, `uptime ${Math.round(d.api.uptimeS / 3600)} u · versie ${d.version}`),
         d.api.recentErrors.length ? table(d.api.recentErrors, [['tijd', r => dt(r.at)], ['waar', r => r.where], ['fout', r => r.msg]]) : h('p', { class: 'small' }, 'geen recente fouten')),
@@ -165,13 +166,18 @@ const TABS = {
     const ST = { awaiting_payment: 'Wacht op betaling', payment_received: 'Betaling ontvangen', license_active: 'Licentie geactiveerd', cancelled: 'Geannuleerd', refunded: 'Terugbetaald', paid: 'Betaald (9.4)', pending: 'In behandeling', created: 'Aangemaakt', failed: 'Mislukt', canceled: 'Geannuleerd', expired: 'Verlopen' };
     const sel = h('select', {}, h('option', { value: '' }, 'alle statussen'), ...Object.entries(ST).slice(0, 5).map(([k, l]) => h('option', { value: k }, l))); const q = h('input', { placeholder: 'zoek bestelnummer, mededeling of e-mail' }); const res = h('div');
     const load = async () => { const r = await api('GET', `/admin/store/orders?status=${sel.value}&q=${encodeURIComponent(q.value)}`);
-      res.replaceChildren(table(r.orders, [['nr.', x => x.order_no || '–'], ['datum', x => dt(x.created_at)], ['account', x => x.email || '–'], ['editie', x => x.product_snapshot?.name || x.product_id], ['bedrag', x => eur(x.amount_cents, x.currency)], ['mededeling', x => x.reference || '–'],
+      res.replaceChildren(table(r.orders, [['nr.', x => x.order_no || '–'], ['datum', x => dt(x.created_at)], ['account', x => x.email || '–'], ['editie', x => x.product_snapshot?.name || x.product_id], ['bedrag', x => eur(x.amount_cents, x.currency)], ['mededeling', x => x.reference || '–'], ['pdf', x => x.order_no ? h('a', { href: `/api/admin/store/orders/${x.id}/confirmation.pdf` }, 'PDF') : ''],
         ['status', x => h('span', { class: 'pill ' + (x.status === 'license_active' ? 'ok' : x.status === 'awaiting_payment' || x.status === 'payment_received' ? 'warn' : 'bad') }, (ST[x.status] || x.status) + (x.test_mode ? ' (test)' : ''))],
         ['betaling', x => x.payment ? `${eur(x.payment.amount_cents)} ${x.payment.bank_date ? dt(x.payment.bank_date) : ''} ${x.payment.ref_override ? '(handmatig)' : ''}` : x.confirmation_no || ''],
         ['', x => !admin ? '' : x.status === 'payment_received' ? act('Licentie activeren', () => api('POST', `/admin/store/orders/${x.id}/activate`, {})) : x.status === 'cancelled' && x.provider === 'bank_transfer' ? act('Heropenen', () => api('POST', `/admin/store/orders/${x.id}/reopen`, {}))
           : (x.status === 'license_active' || x.status === 'payment_received') && x.provider === 'bank_transfer' ? act('Terugbetaling registreren', async () => { const a = prompt(`Teruggestort bedrag in euro (max. ${eur(x.amount_cents)}). Stort eerst zelf terug via je bank; dit trekt de licentie in.`, (x.amount_cents / 100).toFixed(2)); if (a === null) return; const n = prompt('Notitie (bv. datum en reden)') || ''; if (prompt('Typ REFUND ter bevestiging') !== 'REFUND') return; await api('POST', `/admin/store/orders/${x.id}/refund`, { amountCents: cents(a), note: n, confirm: 'REFUND' }); }, 'btn small danger') : '']])); };
     sel.addEventListener('change', load); q.addEventListener('change', load);
     m.append(card('Alle bestellingen', h('div', { class: 'cta' }, sel, q, admin ? h('a', { class: 'btn small', href: '/api/admin/store/orders.csv', download: true }, 'Exporteren (CSV)') : null), res)); await load();
+    // 9.7 Store 4.0: journaal voor de boekhouding (betalingen +, terugbetalingen −; geen btw-berekening)
+    if (admin) { const f = h('input', { type: 'date' }), t = h('input', { type: 'date' }), tm = h('input', { type: 'checkbox' });
+      const go = () => { const p = new URLSearchParams(); if (f.value) p.set('from', f.value); if (t.value) p.set('to', t.value); if (tm.checked) p.set('test', '1'); location.href = '/api/admin/store/journal.csv?' + p; };
+      m.append(card('Boekhoudexport (voorbereiding)', h('p', { class: 'small' }, 'Eén regel per geregistreerde betaling (+) of terugbetaling (−), met boekdatum, bestelnummer, gestructureerde mededeling en de ingestelde btw-vermelding. Er wordt geen btw berekend: laat de btw-behandeling door je boekhouder bepalen.'),
+        h('div', { class: 'cta' }, h('label', {}, 'van ', f), h('label', {}, 'tot ', t), h('label', {}, tm, ' testbestellingen'), h('button', { class: 'btn small', onclick: go }, 'Journaal downloaden (CSV)')))); }
 
     // ---- omzet
     const rv = await api('GET', '/admin/store/revenue'), rt = await api('GET', '/admin/store/revenue?test=1');
@@ -226,6 +232,17 @@ const TABS = {
   }],
   server: ['Server', async (m) => {
     const d = await api('GET', '/admin/server');
+    // 9.7 Control Center 4.0: storingsmeldingen, multiplayerstatus, softwareversies
+    const [al, mp, sw] = await Promise.all([api('GET', '/admin/alerts'), api('GET', '/admin/multiplayer').catch(e => ({ error: e.message })), api('GET', '/admin/software')]);
+    m.append(card(`Meldingen (${al.open.length} open)`, al.open.length ? table(al.open, [['niveau', x => h('span', { class: 'pill ' + (x.level === 'error' ? 'bad' : 'warn') }, x.level === 'error' ? 'fout' : 'let op')], ['melding', x => x.message], ['sinds', x => dt(x.first_at)], ['gemaild', x => x.notified_at ? dt(x.notified_at) : '–'], ['', x => x.acked_at ? `gezien door ${x.acked_by || '?'}` : act('Gezien', () => api('POST', '/admin/alerts/ack', { key: x.key }))]]) : msg('Geen open storingen.', 'ok'),
+      h('p', { class: 'small' }, `Drempels: schijf ≥ ${al.thresholds.diskPct} % of < ${al.thresholds.diskFreeGB} GB vrij · back-up ouder dan ${al.thresholds.backupMaxH} u · mislukte e-mails. Gecontroleerde URL's: ${al.urls.join(', ') || 'geen (HEALTH_URLS / MP_STATUS_URL)'}. Nieuwe storingen worden één keer gemaild aan beheerders met bevestigd e-mailadres.`),
+      h('div', { class: 'cta' }, act('Nu controleren', () => api('POST', '/admin/alerts/check', {}))),
+      al.recent.length ? h('details', {}, h('summary', {}, 'Recent opgelost'), table(al.recent, [['melding', x => x.message], ['van', x => dt(x.first_at)], ['opgelost', x => dt(x.resolved_at)]])) : null));
+    m.append(h('div', { class: 'grid2' },
+      card('Multiplayer (alpha)', mp.error ? msg(mp.error, 'err') : !mp.configured ? h('p', { class: 'small' }, 'Niet ingesteld (MP_STATUS_URL leeg). De multiplayerserver draait alleen lokaal/in de sandbox.') :
+        h('div', {}, h('p', {}, h('span', { class: 'pill ' + (mp.ok ? 'ok' : 'bad') }, mp.ok ? 'bereikbaar' : (mp.error || 'HTTP ' + mp.status)), ` ${mp.ms} ms · ${mp.stats.version || ''}`),
+          mp.ok ? h('p', {}, `sessies ${mp.stats.sessions} (${mp.stats.running} actief) · spelers online ${mp.stats.players} · verbindingen ${mp.stats.connections} · geweigerd ${mp.stats.rejected ?? 0} · geheugen ${mp.stats.rssMB ?? '?'} MB · uptime ${Math.round((mp.stats.uptimeS || 0) / 60)} min`) : null)),
+      card('Softwareversies', table([['Game', sw.game], ['Platformserver', sw.platform], ['Node.js', sw.node], ['PostgreSQL', sw.postgres], ['Besturingssysteem', sw.os], ['Databasemigraties', sw.migrations.length + ' (laatste ' + (sw.migrations.at(-1)?.name || '–') + ')']].map(([k, v]) => ({ k, v })), [['onderdeel', x => x.k], ['versie', x => String(v0(x.v))]]))));
     m.append(h('div', { class: 'grid2' }, card('Gezondheid', table(d.health, [['dienst', x => x.service || x.url], ['status', x => h('span', { class: 'pill ' + (x.ok ? 'ok' : 'bad') }, x.ok ? 'OK' : (x.error || x.status || 'fout'))], ['ms', x => x.pingMs ?? x.ms ?? '']]), h('p', { class: 'small' }, `e-mail: ${d.mail ? (d.mail.ok ? 'OK (' + d.mail.transport + ')' : 'FOUT ' + (d.mail.error || '')) : '–'}`)),
       card('Containers (via monitor.sh, geen Docker-toegang vanuit de API)', d.status.containers ? table([].concat(d.status.containers), [['dienst', x => x.service || x.Service], ['status', x => x.status || x.Status], ['gezond', x => x.health || x.Health || '']]) : h('p', { class: 'small' }, 'nog geen status (monitor.sh draait elke 5 min)'),
         d.status.storage ? h('p', { class: 'small' }, `database ${d.status.storage.database_mb} MB · releases ${d.status.storage.releases_mb} MB · back-ups ${d.status.storage.backups_mb} MB · vrij ${d.status.storage.free_gb} GB`) : null)));

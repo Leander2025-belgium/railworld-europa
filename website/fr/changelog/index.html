@@ -6,8 +6,59 @@
 <body data-page="changelog" data-lang="fr">
 <a class="skip" href="#main">↓</a>
 <header class="top"><a class="brand" href="/fr/"><img src="/assets/icon.svg" alt="" width="28" height="28"><span>RailWorld Europe</span></a>
-<nav class="main-nav" aria-label="menu"><a href="/fr/">Accueil</a><a href="/fr/play/">Jouer en ligne</a><a href="/fr/screenshots/">Captures d’écran</a><a href="/fr/downloads/">Téléchargements</a><a href="/fr/news/">Actualités</a><a href="/fr/licenses/">Licences</a><a href="/fr/support/">Support</a><a href="/fr/status/">État des serveurs</a></nav><div class="langs"><a href="/nl/changelog/" hreflang="nl" lang="nl">NL</a><a href="/en/changelog/" hreflang="en" lang="en">EN</a><a href="/fr/changelog/" hreflang="fr" lang="fr" aria-current="true">FR</a><a href="/de/changelog/" hreflang="de" lang="de">DE</a></div><a class="btn small account-link" href="/fr/account/">Compte</a></header>
-<main id="main"><section class=""><h1>Modifications</h1><p class="small">La liste des modifications est tenue en néerlandais.</p><div class="md" lang="nl"><h3>9.6.2 – THE DETAILS UPDATE (branch <code>details-update-962</code>; geen publieke volledige ZIP)</h3>
+<nav class="main-nav" aria-label="menu"><a href="/fr/">Accueil</a><a href="/fr/play/">Jouer en ligne</a><a href="/fr/routes/">Lignes</a><a href="/fr/trains/">Trains</a><a href="/fr/downloads/">Téléchargements</a><a href="/fr/news/">Actualités</a><a href="/fr/manual/">Manuel</a><a href="/fr/support/">Support</a><a href="/fr/status/">État des serveurs</a></nav><div class="langs"><a href="/nl/changelog/" hreflang="nl" lang="nl">NL</a><a href="/en/changelog/" hreflang="en" lang="en">EN</a><a href="/fr/changelog/" hreflang="fr" lang="fr" aria-current="true">FR</a><a href="/de/changelog/" hreflang="de" lang="de">DE</a></div><a class="btn small account-link" href="/fr/account/">Compte</a></header>
+<main id="main"><section class=""><h1>Modifications</h1><p class="small">La liste des modifications est tenue en néerlandais.</p><div class="md" lang="nl"><h3>9.7 – THE LIVING RAILWAY REVOLUTION (branch <code>living-railway-97</code>, in ontwikkeling; geen publieke volledige ZIP)</h3>
+<p>Voortgang per onderdeel: <code>docs/PROGRESS-97.md</code>. Niet naar <code>main</code> gemerged zonder toestemming van de eigenaar.</p>
+<p><strong>Living Passengers 7.0</strong> (<code>src/passengers/ledger.js</code>, <code>crowd.js</code>, <code>trainPax.js</code>)</p>
+<ul>
+<li>Persistent reizigersregister: herkomst, bestemming, overstap, klasse, leeftijdscategorie, bagage, uiterlijk, zitplaats of staanplaats en ticket blijven de hele rit behouden.</li>
+<li>Reizigers verdwijnen niet meer bij het instappen; uitstappen alleen aan de eigen bestemming of het overstapstation; overstappers nemen een aansluitende trein.</li>
+<li>Bezetting bepaalt treinmassa, halteertijd (in-/uitstapstroom per deur) en comfort.</li>
+<li>Stationsmenigte en wagens tonen de registerreizigers; in machinistmodus zijn de wagens niet langer leeg. Uitstappers staan op vóór hun halte.</li>
+<li>Conducteurscontrole toont de echte herkomst en bestemming.</li>
+</ul>
+<p><strong>Koplamp</strong> (<code>src/rendering/headlightBeam.js</code>)</p>
+<ul>
+<li>Lichtverdeling als bij een echte koplamp (lichtsjabloon): weinig licht steil naar beneden, gelijkmatige verlichting tot de reikwijdte, licht boven de horizon voor seinen en bovenleiding.</li>
+<li>Lagere lichtsterkte (12 000 / 21 000 i.p.v. 40 000 / 70 000). Lost de overbelichte vlek vóór de trein op aan de bron, niet alleen in de bloom.</li>
+</ul>
+<p><strong>Mail 2.0</strong> (<code>platform-server/src/mail.mjs</code>, migratie <code>006_mail_outbox.sql</code>)</p>
+<ul>
+<li>Wachtrij met herpogingen (1 min, 5 min, 30 min, 2 u, 6 u), geldigheid per soort, begrijpelijke diagnose van SMTP-fouten zonder geheimen.</li>
+<li>Inhoud gewist en adres gemaskeerd na verzending of vervallen.</li>
+<li>Registratie en wachtwoordherstel falen niet meer bij een tijdelijke SMTP-storing.</li>
+<li>Control Center: tab E-mail met verbindingstest, wachtrij en testbericht (alleen naar het eigen adres van de beheerder).</li>
+</ul>
+<p><strong>Cloud Save</strong></p>
+<ul>
+<li>Recente ritten en favoriete routes synchroniseren nu echt (snapshot v2); een oudere cloudstand wist ze niet.</li>
+</ul>
+<p><strong>P1 – Wereld, treinen, stations, geluid, dienstregeling, weer</strong></p>
+<ul>
+<li>Grafisch: sneeuwlucht volgens een CIE-bewolkt hemelmodel (minder witte waas); natte materialen (donkerder, glanzender) op ballast, dwarsliggers, perrons, wegen, daken en muren; drijvende wolkenschaduwen bij half bewolkt weer; treinvervuiling op lak en onderbouw (instelbaar: schoon/normaal/vuil).</li>
+<li>M7: van buiten zie je door de ramen het interieur (zetels, reizigers, trappen), in WebGL2 en WebGPU. Zittende reizigers zitten echt (dij + onderbeen), niet meer als staande pop.</li>
+<li>Landschap: akkers met maïs, tarwe en suikerbieten in rijen per perceel, volgens seizoen, bewegend in de wind; minder trapjes aan waterranden (gedeeltelijk).</li>
+<li>Cabine: als de trein niet vertrekt, legt de game uit waarom (noodrem, stuurstroom, pantograaf, hoofdschakelaar, hoofdleiding, remproef, deuren, rijrichting, rem, helling).</li>
+<li>Dienstregeling: werkdag, zaterdag en zon-/feestdag (gesimuleerd patroon: later beginnen, halve frequentie, minder goederentreinen); GTFS-ritten blijven ongewijzigd. Nieuwe storing &quot;ingekorte rit&quot;: een trein eindigt eerder, de bestemmingsborden tonen de nieuwe bestemming met de oorspronkelijke.</li>
+<li>Stations: sectorborden (A, B, C …) langs elk perron en bewegwijzering naar de uitgang in de landstaal (NL geel/blauw, elders blauw/wit), met lift- en roltrapsymbool.</li>
+<li>Geluid: ruimteakoestiek per plek (cabine, rijtuig, perron, stationshal, onderdoorgang, tunnel) als synthetisch model; in de instellingen een eerlijke lijst van alle geluidsbronnen (opname met licentie of synthetisch).</li>
+<li>Lucht bij zware bewolking, regen en sneeuw: neutraal grijs en helderder, geen zonneschijf meer door het wolkendek, wolken zonder blauwe/oranje zweem (WebGL2 en WebGPU).</li>
+<li>Weer: lokale buien langs de route die met de wind meedrijven, naderend onweer met waarschuwing en betrekkende lucht, smeltende sneeuw maakt rails nat, mistbanken op koude ochtenden, plaatselijke bladfilm in de herfst met minder adhesie.</li>
+<li>Vergelijkingsbeelden 9.6.2 ↔ 9.7: <code>docs/tests-9.7/p1/vergelijking/</code> (39 paren, met eerlijke beschrijving per beeld).</li>
+</ul>
+<p><strong>P2 – Loopbaan, maatschappij, leven, openbaar vervoer, Studio</strong></p>
+<ul>
+<li>Loopbaan 4.0 (<code>career4.js</code>): rollen machinist, conducteur en treindienstleider; 15 fictieve werkgevers (één per land); bevoegdheden (theorie, materieel, route, land) die je echt verdient; weekrooster vroeg/laat/nacht met pauze; loon met nacht- en weekendtoeslag (spelgeld); beoordeling na elke 5 diensten; promotie; dossier.</li>
+<li>Treindienstleidersdienst met echte score (vertraging, rijwegen, conflicten, STS-passages) en &quot;Dienst afsluiten&quot;.</li>
+<li>Spoorwegmaatschappij (<code>company.js</code>, knop 🏢 Maatschappij): fictief bedrijf met spelgeld; materieel kopen/leasen, depots, personeel, diensten met vraagmodel, onderhoud, goederenopdrachten, dagresultaat en financiën.</li>
+<li>Life Simulation (<code>life.js</code>): energie en honger, eten en drinken uit de winkels, kleding (kleur op de eenvoudige avatar), agenda met diensten en herinneringen, reisgeschiedenis.</li>
+<li>RailPhone: nieuwe apps Dienstrooster, Bedrijf, Ik, Agenda, Reishistoriek, Statistieken en <strong>Tram &amp; metro</strong>.</li>
+<li>Public Transport 3.0: echte tram- en metrolijnen uit OpenStreetMap voor Gent (T1–T4), Antwerpen (11 lijnen), Brussel (metro 1/2/5/6 + 14 tramlijnen) en Luik (T1): rijdende trams met lijnkleur, instappen met spelgeldticket, meerijden, besturen; metro rijdt ondergronds (onzichtbaar in tunnels). Frequenties zijn een benadering en zo gelabeld.</li>
+<li>Multimodale planner in de RailPhone: trein (dienstregeling van de simulatie) → te voet → tram/metro met hoogstens één overstap.</li>
+<li>Route &amp; Scenario Studio (scenario v2, v1 blijft werken): weerscenario, geplande verstoringen (8 soorten, op km), eigen treinservices in de dienstregeling, eigen haltes en halteertijd voor je trein, validatie die opslaan blokkeert bij fouten, voorvertoning van het traject, ongedaan maken/opnieuw.</li>
+<li>Cloud Save v3: maatschappij en leven synchroniseren mee.</li>
+</ul>
+<h3>9.6.2 – THE DETAILS UPDATE (branch <code>details-update-962</code>; geen publieke volledige ZIP)</h3>
 <p>Alleen de game is gewijzigd; <code>platform-server/</code> en <code>deploy/</code> niet. Serverupdate: <code>docs/UPDATE-962.md</code>. Tests: <code>TESTS.md</code> (sectie 9.6.2). Beperkingen: <code>LIMITATIONS.md</code> (sectie 9.6.2). Beelden: <code>docs/tests-9.6.2/</code>.</p>
 <p>Bestaande systemen zijn verbeterd, niet gedupliceerd. De treinbeveiliging is nergens uitgeschakeld of versoepeld.</p>
 <p><strong>Treindisplays</strong> (<code>src/trains/displays.js</code>, <code>view.js</code>)</p>
@@ -297,39 +348,7 @@
 </ul>
 </ul>
 <p><strong>Niet in 9.5:</strong> §3, §5–§14, §26 en §27, en grote delen van §4, §8 en §22. Zie <code>LIMITATIONS.md</code>.</p>
-<p><strong>Versie:</strong> game, platformserver en desktopapp 9.5.0. Migraties 004 en 005 zijn alleen additief.</p>
-<h3>9.4.1 – STORE &amp; BANK TRANSFER (branch <code>store-941</code>)</h3>
-<p>Details: <code>docs/STORE-941.md</code>.</p>
-<ul>
-<li><strong>Winkel</strong> met Demo, Standard en Premium Edition. Naam, prijs, beschrijving, kenmerken, volgorde, looptijd en licentietype (toegangsrechten) zijn per editie aan te passen in het Control Center.</li>
-<li><strong>Betaling via bankoverschrijving:</strong></li>
-<ul>
-<li>elke bestelling krijgt een uniek bestelnummer, een unieke gestructureerde mededeling, het exacte bedrag, begunstigde, IBAN, optioneel BIC, instructies, besteldatum en betaalstatus;</li>
-<li>statussen: Wacht op betaling, Betaling ontvangen, Licentie geactiveerd, Geannuleerd, Terugbetaald.</li>
-</ul>
-<li><strong>Handmatige bevestiging</strong> door een beheerder registreert in één transactie de betaling, koppelt de licentie aan het account (meteen toegang) en maakt een betalingsbevestiging aan. Daarna volgen een e-mail en een regel in het auditlog.</li>
-<ul>
-<li>Dubbele verwerking wordt geweigerd: de status wordt voorwaardelijk bijgewerkt en de databank heeft een unieke index.</li>
-<li>Spelers kunnen nooit zelf bevestigen.</li>
-</ul>
-<li><strong>Account → Mijn bestellingen:</strong> instructies met kopieerknoppen, status, aankoopgeschiedenis, betalingsbevestigingen en beschikbare licenties.</li>
-<li><strong>Control Center → Winkel:</strong></li>
-<ul>
-<li>winkel openen (eigenaar, 2FA) of sluiten;</li>
-<li>bankgegevens (eigenaar, 2FA, e-mailmelding);</li>
-<li>verkopergegevens, commerciële checklist en databronnen;</li>
-<li>openstaande bestellingen, bevestigen, annuleren, heropenen en terugbetaling registreren;</li>
-<li>omzet (echt/test gescheiden) en CSV-export.</li>
-</ul>
-<li><strong>Veilig standaard:</strong></li>
-<ul>
-<li>na de update is de winkel gesloten;</li>
-<li>echte verkoop vereist <code>PAYMENTS_ALLOW_LIVE</code>, bankgegevens, verkopergegevens en een volledige checklist;</li>
-<li>live databronnen zonder commerciële toestemming worden dan automatisch uitgeschakeld.</li>
-</ul>
-<li><strong>Migratie 003</strong> is alleen additief en laat accounts, licenties, cloud saves, oude bestellingen en zelf gewijzigde producten ongemoeid.</li>
-<li><strong>Tests:</strong> platformserver 34/34 (nieuw: <code>store</code>, <code>store-live</code>, <code>migrate</code>), game 413 geslaagd / 0 mislukt. Update met <code>update.sh</code> getest op de sandbox-installatie met 101 accounts en 100 saves: hashes van accounts en saves zijn ongewijzigd en de ondertekeningssleutel is ongewijzigd.</li>
-</ul></div></section></main>
+<p><strong>Versie:</strong> game, platformserver en desktopapp 9.5.0. Migraties 004 en 005 zijn alleen additief.</p></div></section></main>
 <footer><nav><a href="/fr/about/">À propos</a><a href="/fr/requirements/">Configuration requise</a><a href="/fr/changelog/">Modifications</a><a href="/fr/licenses/">Licences</a><a href="/fr/privacy/">Confidentialité</a><a href="/fr/terms/">Conditions d’utilisation</a><a href="/fr/status/">État des serveurs</a><a href="/fr/shop/">Boutique</a></nav>
-<p>RailWorld Europe · données © contributeurs OpenStreetMap, Overture Maps Foundation et autres sources (voir les licences dans le jeu) · v9.5</p></footer>
+<p>RailWorld Europe · données © contributeurs OpenStreetMap, Overture Maps Foundation et autres sources (voir les licences dans le jeu) · v9.7</p></footer>
 </body></html>

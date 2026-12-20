@@ -37,3 +37,10 @@ input,select,textarea{font:inherit;padding:10px;border-radius:8px;border:1px sol
 .dl-item .kv { display: grid; grid-template-columns: max-content 1fr; gap: .2rem .8rem; margin: .4rem 0; }
 .dl-item .kv dt { opacity: .75; } .dl-item .kv dd { margin: 0; }
 code.sha { word-break: break-all; font-size: .8rem; }
+/* 9.7 Website 4.0: datatabellen (routes, treinen) en handleiding */
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r);max-width:100%}
+table.data{border-collapse:collapse;width:100%;font-size:.92rem}table.data th,table.data td{padding:6px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+table.data thead th{position:sticky;top:0;background:var(--card)}table.data td.num{text-align:right;font-variant-numeric:tabular-nums}table.data tbody tr:hover{background:color-mix(in srgb,var(--acc) 8%,transparent)}
+.manual-keys .ctlOv{display:grid;gap:16px}@media (min-width:900px){.manual-keys .ctlOv{grid-template-columns:repeat(3,1fr)}}
+.manual-keys table{border-collapse:collapse;width:100%;font-size:.9rem}.manual-keys th{text-align:left;padding:6px 4px;border-bottom:2px solid var(--line)}.manual-keys td{padding:4px;border-bottom:1px solid var(--line)}
+.manual-keys kbd{display:inline-block;min-width:1.6em;padding:1px 6px;border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;background:var(--card);font:600 .85em ui-monospace,Menlo,Consolas,monospace;text-align:center}

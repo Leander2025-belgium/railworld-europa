@@ -221,6 +221,7 @@ function orderCard(o, reload) {
     c.append(instructionsBlock(o), h('p', {}, h('button', { class: 'btn small', onclick: () => print() }, S.print), ' ',
       h('button', { class: 'btn small danger', onclick: async (e) => { if (!confirm(S.cancelConfirm)) return; e.target.disabled = true; try { await api('POST', `/shop/orders/${o.id}/cancel`, {}); reload(); } catch (err) { c.append(msg(err.message)); e.target.disabled = false; } } }, S.cancelOrder)));
   }
+  if (o.orderNo) c.append(h('p', {}, h('a', { class: 'btn small', href: `/api/shop/orders/${o.id}/confirmation.pdf` }, '📄 PDF')));
   if (o.confirmationNo) c.append(h('p', {}, h('span', { class: 'pill ok' }, `${S.confirmationNo} ${o.confirmationNo}`), ' ', h('small', {}, `${S.receivedAt} ${fmtDate(o.receivedAt)}`, o.activatedAt ? ` · ${S.activatedAt} ${fmtDate(o.activatedAt)}` : '')));
   if (o.status === 'license_active' && !o.confirmationNo) c.append(h('p', { class: 'small' }, `${S.activatedAt} ${fmtDate(o.activatedAt)}`));
   if (o.cancelledAt) c.append(h('p', { class: 'small' }, fmtDate(o.cancelledAt)));

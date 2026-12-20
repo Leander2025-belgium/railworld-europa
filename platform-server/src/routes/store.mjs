@@ -19,6 +19,7 @@ import crypto from 'node:crypto';
 import { HttpError, bad, forbidden, notFound } from '../http.mjs';
 import { ROLE_RANK } from '../app.mjs';
 import { verifyTotp, openSecret } from '../auth.mjs';
+import { orderConfirmationPdf } from '../pdf.mjs';
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const uuid = (v) => { if (!UUID.test(String(v))) throw notFound(); return v; };
@@ -207,6 +208,9 @@ export function registerStoreRoutes(app, { sources = {} } = {}) {
   r.get('/api/shop/orders', async (ctx) => ({ orders: (await db.all(`SELECT o.*, p.name FROM orders o JOIN products p ON p.id = o.product_id WHERE o.user_id = $1 ORDER BY o.created_at DESC LIMIT 200`, [ctx.user.user_id])).map(publicOrder) }), { auth: true });
   r.get('/api/shop/orders/:id', async (ctx) => { const o = await db.one('SELECT o.*, p.name FROM orders o JOIN products p ON p.id = o.product_id WHERE o.id = $1 AND o.user_id = $2', [uuid(ctx.params.id), ctx.user.user_id]); if (!o) throw notFound();
     return { order: { ...publicOrder(o), instructions: o.instructions, consent: o.consent } }; }, { auth: true });
+  // 9.7 Store 4.0: optionele PDF-bestelbevestiging (geen factuur) – alleen eigen bestellingen
+  const sendPdf = (ctx, o) => { const buf = orderConfirmationPdf(o, { formatRef }); ctx.res.writeHead(200, { 'Content-Type': 'application/pdf', 'Content-Length': buf.length, 'Content-Disposition': `attachment; filename="railworld-${String(o.order_no || 'bestelling').replace(/[^A-Za-z0-9-]/g, '')}.pdf"`, 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' }); ctx.res.end(buf); };
+  r.get('/api/shop/orders/:id/confirmation.pdf', async (ctx) => { const o = await db.one('SELECT * FROM orders WHERE id = $1 AND user_id = $2', [uuid(ctx.params.id), ctx.user.user_id]); if (!o || !o.order_no) throw notFound(); sendPdf(ctx, o); }, { auth: true });
   // de speler kan alleen een eigen, nog niet betaalde bestelling annuleren – nooit een betaling bevestigen
   r.post('/api/shop/orders/:id/cancel', async (ctx) => {
     const o = await db.one(`UPDATE orders SET status = 'cancelled', cancelled_at = now(), cancel_reason = 'door klant', updated_at = now() WHERE id = $1 AND user_id = $2 AND status = 'awaiting_payment' RETURNING id, order_no`, [uuid(ctx.params.id), ctx.user.user_id]);
@@ -410,4 +414,21 @@ export function registerStoreRoutes(app, { sources = {} } = {}) {
     ctx.res.writeHead(200, { 'Content-Type': 'text/csv; charset=utf-8', 'Content-Disposition': `attachment; filename="railworld-bestellingen-${new Date().toISOString().slice(0, 10)}.csv"`, 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' });
     ctx.res.end(csv);
   }, A);
+  // 9.7 Store 4.0: voorbereiding boekhoudkundige export – één regel per geregistreerde betaling (+) of terugbetaling (−), bedragen zoals ontvangen.
+  // Er wordt GEEN btw berekend: de btw-behandeling bepaalt de eigenaar/boekhouder (de kolom vat_note geeft de ingestelde btw-vermelding mee).
+  r.get('/api/admin/store/journal.csv', async (ctx) => {
+    const q = ctx.url.searchParams; const d = (k) => { const v = q.get(k); if (!v) return null; if (!/^\d{4}-\d{2}-\d{2}$/.test(v) || isNaN(Date.parse(v))) throw bad('invalid_date'); return v; };
+    const from = d('from'), to = d('to'), test = q.get('test') === '1';
+    const rows = await db.all(`SELECT COALESCE(p.bank_date, p.recorded_at::date) AS booking_date, p.kind, CASE WHEN p.kind = 'refund' THEN -p.amount_cents ELSE p.amount_cents END AS amount_cents, p.currency,
+        o.order_no, o.confirmation_no, o.payment_ref, o.product_id, o.product_snapshot->>'name' AS product, p.payer_name, o.instructions->>'vatNote' AS vat_note, p.recorded_at
+      FROM order_payments p JOIN orders o ON o.id = p.order_id
+      WHERE o.test_mode = $1 AND ($2::date IS NULL OR COALESCE(p.bank_date, p.recorded_at::date) >= $2::date) AND ($3::date IS NULL OR COALESCE(p.bank_date, p.recorded_at::date) <= $3::date)
+      ORDER BY 1, p.recorded_at`, [test, from, to]);
+    const cols = ['booking_date', 'kind', 'amount', 'currency', 'order_no', 'confirmation_no', 'structured_reference', 'product_id', 'product', 'payer_name', 'vat_note', 'recorded_at'];
+    const val = (x, c) => c === 'amount' ? (x.amount_cents / 100).toFixed(2) : c === 'structured_reference' ? (x.payment_ref ? formatRef(x.payment_ref) : '') : c === 'booking_date' ? String(x.booking_date instanceof Date ? x.booking_date.toISOString().slice(0, 10) : x.booking_date).slice(0, 10) : x[c];
+    const csv = '\ufeff' + cols.join(';') + '\n' + rows.map(x => cols.map(c => csvCell(val(x, c))).join(';')).join('\n') + '\n';
+    await app.audit(ctx, 'admin.store.journal', 'orders', null, { rows: rows.length, from, to, test });
+    ctx.res.writeHead(200, { 'Content-Type': 'text/csv; charset=utf-8', 'Content-Disposition': `attachment; filename="railworld-journaal-${from || 'begin'}-${to || 'nu'}${test ? '-test' : ''}.csv"`, 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' }); ctx.res.end(csv);
+  }, A);
+  r.get('/api/admin/store/orders/:id/confirmation.pdf', async (ctx) => { const o = await db.one('SELECT * FROM orders WHERE id = $1', [uuid(ctx.params.id)]); if (!o || !o.order_no) throw notFound(); sendPdf(ctx, o); }, S);
 }
