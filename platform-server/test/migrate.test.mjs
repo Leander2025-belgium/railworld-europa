@@ -74,17 +74,18 @@ test('migratie 9.4.1 → 9.5 (Download Center + Store 3.0) behoudt bestellingen,
   } finally { await pool.end(); await tdb.drop(); }
 });
 
-test('migratie 9.6.2 → 9.7 (Mail 2.0) is alleen toevoegend: gebruikers, bestellingen en instellingen ongewijzigd', async () => {
+test('migratie 9.6.2 → 9.7 (Mail 2.0 + Control Center 4.0) is alleen toevoegend: gebruikers, bestellingen en instellingen ongewijzigd', async () => {
   const tdb = await withTempDb(); const pool = new pg.Pool({ connectionString: tdb.url });
   try {
     await pool.query('CREATE TABLE schema_migrations (id text PRIMARY KEY, applied_at timestamptz NOT NULL DEFAULT now())');
     for (const f of ['001_core.sql', '002_shop_status.sql', '003_store_bank_transfer.sql', '004_download_center.sql', '005_store_terms.sql']) { await pool.query(fs.readFileSync(path.join(DIR, f), 'utf8')); await pool.query('INSERT INTO schema_migrations(id) VALUES ($1)', [f]); }
     await pool.query(`INSERT INTO users (email, username, password_hash) VALUES ('b@example.test', 'speler2', '$argon2id$v=19$x')`);
     const before = (await pool.query(`SELECT (SELECT count(*) FROM users)::int u, (SELECT json_agg(s ORDER BY key) FROM settings s) st`)).rows[0];
-    const applied = await migrate({ pool }, () => { }); assert.deepEqual(applied, ['006_mail_outbox.sql']);
+    const applied = await migrate({ pool }, () => { }); assert.deepEqual(applied, ['006_mail_outbox.sql', '007_admin_alerts.sql']);
     const after = (await pool.query(`SELECT (SELECT count(*) FROM users)::int u, (SELECT json_agg(s ORDER BY key) FROM settings s) st`)).rows[0];
     assert.deepEqual(after, before, 'bestaande gegevens ongewijzigd');
     await assert.rejects(pool.query(`INSERT INTO mail_outbox (kind, to_addr, status, expires_at) VALUES ('verify', 'x', 'bogus', now())`), 'status beperkt');
+    await assert.rejects(pool.query(`INSERT INTO admin_alerts (key, level, message) VALUES ('x', 'bogus', 'm')`), 'niveau beperkt');
     assert.deepEqual(await migrate({ pool }, () => { }), [], 'idempotent');
   } finally { await pool.end(); await tdb.drop(); }
 });
