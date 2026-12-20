@@ -19,10 +19,10 @@ build_mp() {
   [ -n "${RW_BUILD_CA:-}" ] && a+=(--secret "id=ca,src=$RW_BUILD_CA")
   DOCKER_BUILDKIT=1 docker build "${a[@]}" -t "railworld-multiplayer:$id" "$RW_DIR/multiplayer"
 }
-public_state() { grep -q proxy_pass "$RW_DIR/config/nginx-mp.conf" 2>/dev/null && echo aan || echo uit; }
-set_public() { local src="$RW_DIR/releases/current/deploy/nginx/mp-$1.conf" dst="$RW_DIR/config/nginx-mp.conf"; [ -f "$src" ] || die "$src ontbreekt"
-  cp -p "$dst" "$dst.bak" 2>/dev/null || true; install -m 644 "$src" "$dst"
-  if reload_web; then ok "nginx herladen: /mp publiek = $(public_state)"; else [ -f "$dst.bak" ] && cp -p "$dst.bak" "$dst"; reload_web || true; die "nginx-configuratie geweigerd; vorige toestand hersteld"; fi; }
+public_state() { grep -q proxy_pass "$RW_DIR/config/mp/mp.conf" 2>/dev/null && echo aan || echo uit; }
+set_public() { local src="$RW_DIR/releases/current/deploy/nginx/mp-$1.conf" dst="$RW_DIR/config/mp/mp.conf"; [ -f "$src" ] || die "$src ontbreekt"
+  cp -p "$dst" "$RW_DIR/config/mp-previous.conf" 2>/dev/null || true; install -m 644 "$src" "$dst"
+  if reload_web; then ok "nginx herladen: /mp publiek = $(public_state)"; else [ -f "$RW_DIR/config/mp-previous.conf" ] && cp -p "$RW_DIR/config/mp-previous.conf" "$dst"; reload_web || true; die "nginx-configuratie geweigerd; vorige toestand hersteld"; fi; }
 case "$CMD" in
   status)
     echo "container:  $(docker ps -a --filter label=com.docker.compose.project=$PROJECT --filter label=com.docker.compose.service=multiplayer --format '{{.Status}}' | head -1)"

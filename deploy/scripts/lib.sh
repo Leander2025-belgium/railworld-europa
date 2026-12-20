@@ -22,7 +22,7 @@ build_api() {
   [ -n "${RW_BUILD_CA:-}" ] && a+=(--secret "id=ca,src=$RW_BUILD_CA")
   DOCKER_BUILDKIT=1 docker build "${a[@]}" -t "railworld-api:$id" "$RW_DIR/backend"
 }
-envval() { local k=$1 f=${2:-$RW_DIR/.env}; [ -f "$f" ] || return 0; grep -E "^${k}=" "$f" | tail -1 | cut -d= -f2- | sed -e 's/^"//' -e 's/"$//'; }
+envval() { local k=$1 f=${2:-$RW_DIR/.env}; [ -f "$f" ] || return 0; { grep -E "^${k}=" "$f" || true; } | tail -1 | cut -d= -f2- | sed -e 's/^"//' -e 's/"$//'; }  # 9.7: ontbrekende sleutel = leeg, geen stille stop door pipefail
 port_in_use() { ss -ltnH "( sport = :$1 )" 2>/dev/null | grep -q . ; }
 
 # wacht tot een URL 200 geeft (max. $2 s)
@@ -100,7 +100,7 @@ activate_release() {
   for d in backend game website; do ln -sfn "releases/current/$d" "$RW_DIR/$d"; done
   [ -d "$r/multiplayer" ] && ln -sfn "releases/current/multiplayer" "$RW_DIR/multiplayer"
   # 9.7: /mp-route van nginx. Bestaande keuze (publiek aan/uit) blijft behouden; nieuw = uit.
-  if [ -f "$r/deploy/nginx/mp-off.conf" ] && [ ! -f "$RW_DIR/config/nginx-mp.conf" ]; then install -m 644 "$r/deploy/nginx/mp-off.conf" "$RW_DIR/config/nginx-mp.conf"; fi
+  if [ -f "$r/deploy/nginx/mp-off.conf" ] && [ ! -f "$RW_DIR/config/mp/mp.conf" ]; then mkdir -p "$RW_DIR/config/mp"; chmod 755 "$RW_DIR/config/mp"; install -m 644 "$r/deploy/nginx/mp-off.conf" "$RW_DIR/config/mp/mp.conf"; fi
   install -m 644 "$r/deploy/docker-compose.yml" "$RW_DIR/docker-compose.yml"
   install -m 644 "$r/deploy/nginx/railworld.conf" "$RW_DIR/config/nginx.conf"
   install -m 755 "$r/deploy/scripts/backup-loop.sh" "$RW_DIR/scripts/backup-loop.sh"
