@@ -28,3 +28,17 @@ test('twee sessies tegelijk storen elkaar niet (spelers-id\'s zijn per sessie)',
     let xClosed = false; x.a.on('close', () => { xClosed = true; }); x.a.j({ t: 'chat', text: 'in sessie 1' }); y.a.j({ t: 'chat', text: 'in sessie 2' });
     assert.equal((await x.b.next(m => m.t === 'chat')).text, 'in sessie 1'); assert.equal((await y.b.next(m => m.t === 'chat')).text, 'in sessie 2'); assert.equal(xClosed, false);
     for (const c of [x.a, x.b, y.a, y.b]) c.close(); } finally { await S.close(); } });
+
+test('9.7: per-IP-limiet achter nginx telt X-Real-IP alleen met trustProxy', async () => {
+  const open = (p, ip) => new Promise((res) => { const ws = new WebSocket(`ws://127.0.0.1:${p}/mp`, { origin: 'http://localhost:8080', headers: { 'x-real-ip': ip } }); ws.on('open', () => res({ ok: true, ws })); ws.on('error', () => res({ ok: false })); });
+  const S = await startServer({ port: 0, perIp: 2, trustProxy: true }); const all = [];
+  try {
+    for (const ip of ['198.51.100.1', '198.51.100.1']) { const r = await open(S.port, ip); assert.ok(r.ok); all.push(r.ws); }
+    assert.equal((await open(S.port, '198.51.100.1')).ok, false, 'derde verbinding van hetzelfde echte IP geweigerd');
+    const r = await open(S.port, '198.51.100.2'); assert.ok(r.ok, 'ander echt IP mag (niet geblokkeerd door het nginx-IP)'); all.push(r.ws);
+  } finally { all.forEach(w => w.terminate()); await S.close(); }
+  const T = await startServer({ port: 0, perIp: 2 }); const b = [];
+  try { for (const ip of ['198.51.100.3', '198.51.100.4']) { const r = await open(T.port, ip); assert.ok(r.ok); b.push(r.ws); }
+    assert.equal((await open(T.port, '198.51.100.5')).ok, false, 'zonder trustProxy wordt de header genegeerd (spoofing heeft geen effect)');
+  } finally { b.forEach(w => w.terminate()); await T.close(); }
+});

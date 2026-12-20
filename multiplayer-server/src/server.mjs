@@ -13,7 +13,9 @@ export function startServer(opts = {}) {
       return res.end(JSON.stringify({ ok: true, service: 'railworld-multiplayer-alpha', version: VERSION, uptimeS: Math.round(process.uptime()), sessions: hub.sessions.size, running, players, connections: socks.size, messages: stats.msgs, rejected: stats.rejected, rssMB: Math.round(process.memoryUsage().rss / 1048576) })); } res.writeHead(404); res.end(); });
   const wss = new WebSocketServer({ noServer: true, maxPayload: 4096, perMessageDeflate: false });
   const originOk = (o) => !o ? !!opts.allowNoOrigin : origins.length ? origins.includes(o) : /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(o);
-  srv.on('upgrade', (req, sock, head) => { const ip = req.socket.remoteAddress || '?';
+  // 9.7: achter de eigen nginx (MP_TRUST_PROXY=1) geldt het client-IP uit X-Real-IP, anders telt elke speler als het nginx-IP
+  const clientIp = (req) => { const r = req.socket.remoteAddress || '?'; if (!opts.trustProxy) return r; const h = String(req.headers['x-real-ip'] || '').trim(); return /^[0-9a-fA-F:.]{2,45}$/.test(h) ? h : r; };
+  srv.on('upgrade', (req, sock, head) => { const ip = clientIp(req);
     if (!req.url.startsWith('/mp') || !originOk(req.headers.origin) || (ipCount.get(ip) || 0) >= perIp) { stats.rejected++; sock.write('HTTP/1.1 403 Forbidden\r\n\r\n'); return sock.destroy(); }
     wss.handleUpgrade(req, sock, head, (ws) => { ipCount.set(ip, (ipCount.get(ip) || 0) + 1); ws.on('close', () => ipCount.set(ip, Math.max(0, (ipCount.get(ip) || 1) - 1))); wss.emit('connection', ws, req); }); });
   const send = (ws, msg) => { if (ws.readyState === 1) ws.send(JSON.stringify(msg)); };

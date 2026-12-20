@@ -1,7 +1,8 @@
 // 9.7 Multiplayer Alpha – client: WebSocket naar de eigen multiplayerserver (geen standaard-URL van een productieserver).
 // Opnieuw verbinden met de hervattingssleutel (sessionStorage, alleen dit tabblad) met oplopende wachttijd tot 2 min.
 const KEY = 'rw.mp.v1';
-export const DEFAULT_URL = 'ws://localhost:8096/mp';
+// 9.7: via de website (https) dezelfde host met wss://…/mp (nginx-route, alleen actief als de eigenaar multiplayer publiek zet); lokaal ws://localhost:8096/mp
+export const DEFAULT_URL = (typeof location !== 'undefined' && location.protocol === 'https:') ? `wss://${location.host}/mp` : 'ws://localhost:8096/mp';
 export const savedConn = () => { try { return JSON.parse(sessionStorage.getItem(KEY) || 'null'); } catch (e) { return null; } };
 const saveConn = (o) => { try { o ? sessionStorage.setItem(KEY, JSON.stringify(o)) : sessionStorage.removeItem(KEY); } catch (e) { /* privévenster */ } };
 export class MpClient {
