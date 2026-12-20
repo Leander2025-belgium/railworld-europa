@@ -249,7 +249,7 @@ verzonnen: de officiële API-documentatie van Wheaterflow en OVFlow is nodig om 
 
 **§36 regressie (na P3, 2026-12-20):**
 - `npm test` 514/514; platformserver 52/52; multiplayerserver 8/8.
-- e2e: `mp97`, `e2e-cc97`, `journey93`, `pzb961`, `doors962`, `shunt92`, `xo92`, `career97`, `tram93`, `p2ui97`. Alle geslaagd; zie `TESTS.md`.
+- e2e: `mp97`, `e2e-cc97`, `journey93`, `pzb961`, `doors962`, `shunt92`, `xo92`, `career97`, `tram93`, `p2ui97`. Alle geslaagd. De reconnectstap van `mp97` faalde eerst soms door een timingfout in de test; na de correctie 4/4 geslaagd. Zie `TESTS.md` (sectie "regressie op de mergecommit").
 - Mobiel is alleen getest met emulatie (SwiftShader), niet op echte toestellen.
 
 **§37 vergelijkingsbeelden:**

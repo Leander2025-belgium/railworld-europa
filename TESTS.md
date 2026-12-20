@@ -1,12 +1,27 @@
 # Testoverzicht – RAILWORLD EUROPE 9.7 (in ontwikkeling; oudere secties onderaan)
 
+## 9.7 – regressie op de mergecommit (2026-12-20, SwiftShader)
+
+Volledige herhaling op de mergecommit van `living-railway-97` in `main` (boom identiek aan de branch; de definitieve merge verschilt alleen in documentatie).
+
+| Onderdeel | Resultaat |
+|---|---|
+| `npm test` | **517/517** geslaagd |
+| `platform-server` (PostgreSQL 16) | **52/52** geslaagd |
+| `multiplayer-server` | **9/9** geslaagd (nieuw: `X-Real-IP` alleen achter de proxy) |
+| `e2e-cc97` | geslaagd |
+| `shunt92` | geslaagd, 0 JS-fouten (de 404 op `transit/brugge.json` uit P2 is opgelost) |
+| `journey93`, `tram93`, `tram97`, `p2ui97`, `living97`, `career97`, `studio97`, `pzb961`, `hud961`, `doors962`, `xo92`, `tunnel81`, `m7` (WebGL2 en WebGPU), `texleak`, `field_nacht`, mobiel (emulatie, geen echte hardware) | geslaagd (deels in de eerste mergerun, met dezelfde code) |
+| `mp97` | **4/4 geslaagd** na een testcorrectie. Eerder faalde de stap "herverbinden" in een deel van de runs (2/3, 2/4, 3/4, 1/2). Diagnose: de wachtstap controleerde `state === 'online'` al vóór het `close`-event van de gesloten verbinding afging, dus de test las de status te vroeg (na 0,4–1,3 s i.p.v. na het herverbinden); 3 s later was de client telkens weer `online`. De test wacht nu eerst op `close` en eist daarna `online` én een `resumed`-event (strenger dan voorheen). Herverbonden na 1,6–2,5 s. Daarnaast is een echte clientfout (geen time-out op de handshake) gevonden en hersteld, met een unittest |
+| Sandbox-update en multiplayerbeheer | geslaagd; zie `docs/UPDATE-97.md` en `docs/MULTIPLAYER-97.md` |
+
 ## 9.7 P3 – multiplayer-alpha, Control Center 4.0, Store 4.0, website 4.0 (2026-12-20, SwiftShader)
 
 | Onderdeel | Test | Resultaat |
 |---|---|---|
 | Unit tests | `npm test` | **514/514** geslaagd (na de laatste aanpassingen aan `mpClient`/`mpui`) |
 | Multiplayerserver | `multiplayer-server`: `npm test` | 8/8 geslaagd (o.a. rollen, snelheidslimieten, hervatten, `/health` zonder codes of namen) |
-| Multiplayer end-to-end | `e2e/mp97` (2 browsers, lokale server) | geslaagd in run 5 en 6. Eerdere runs faalden op de lobbychat en het herverbinden; die fouten zijn opgelost (zie hieronder). Gecontroleerd: lobby + chat, machinist en reiziger in dezelfde trein, treinsynchronisatie tijdens het rijden (s 2000 ↔ 1998), herverbinden na ~3,6 s, totalen in `/health`, 0 JS-fouten |
+| Multiplayer end-to-end | `e2e/mp97` (2 browsers, lokale server) | geslaagd in run 5 en 6; latere herhalingen faalden soms op het herverbinden door een timingfout in de test zelf (opgelost; zie de mergesectie hierboven). Eerdere runs faalden op de lobbychat en het herverbinden; die fouten zijn opgelost (zie hieronder). Gecontroleerd: lobby + chat, machinist en reiziger in dezelfde trein, treinsynchronisatie tijdens het rijden (s 2000 ↔ 1998), herverbinden na ~3,6 s, totalen in `/health`, 0 JS-fouten |
 | Belasting multiplayer | `multiplayer-server/tools/loadtest.mjs`, lokaal | tot 25 × 8 bots zonder fouten; zie `PERFORMANCE.md`. **Geen capaciteitsclaim** (één proces, geen netwerk) |
 | Platformserver | `platform-server`: `npm test` (PostgreSQL 16) | **52/52** geslaagd (volledige herhaling). Eerst faalde 1 test: de migratietest verwachtte alleen 006. Die verwachting is aangepast voor de nieuwe migratie 007; de test weigert nu ook een ongeldig meldingsniveau |
 | Control Center 4.0 | `cc97.test` (3), `e2e-cc97` (Playwright) | geslaagd. Meldingencontrole opende 3 echte meldingen in de container (o.a. schijf 93 % vol), 1 mail via het testtransport, bevestigen werkt; multiplayer- en softwareversiekaarten |
