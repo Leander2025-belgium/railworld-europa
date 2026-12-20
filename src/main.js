@@ -20,6 +20,9 @@ import { settings, gfx } from './core/settings.js';
 import { SaveStore } from './save/save.js';
 import { audio } from './audio/audio.js';
 import { bus } from './core/util.js';
+import { afterDrive, mountDispatchEnd } from './ui/career4ui.js';
+import { companyScreen } from './ui/companyui.js';
+import { lifeTick, lifeTrip } from './ui/lifeui.js';
 import { ecoActive, watchBattery } from './core/energy.js';
 
 const CAMS = { driver: ['cab', 'chase', 'side', 'drone', 'trackside', 'platform', 'cinematic', 'free', 'photo'], passenger: ['fp', 'tp', 'chase', 'side', 'drone', 'trackside', 'platform', 'cinematic', 'free', 'photo'], conductor: ['fp', 'tp', 'chase', 'side', 'drone', 'trackside', 'cinematic', 'free', 'photo'], dispatcher: ['drone', 'free', 'trackside'] };
@@ -36,14 +39,14 @@ class App {
     const on = (id, f) => document.getElementById(id).onclick = f;
     on('btnContinue', () => this.loadSave(this.saves.latest().id)); on('btnNew', () => this.ui.newRide()); on('btnFree', () => { this.freeMode = true; this.ui.newRide('passenger'); });
     on('btnDriver', () => this.ui.newRide('driver')); on('btnPassenger', () => this.ui.newRide('passenger')); on('btnConductor', () => this.ui.newRide('conductor')); on('btnDispatcher', () => this.ui.newRide('dispatcher'));
-    on('btnCareer', () => this.ui.career()); on('btnCollection', () => this.ui.collection()); on('btnMap', () => this.ui.worldMap()); on('btnSettings', () => this.ui.settingsScreen()); on('btnPacks', () => this.ui.packsScreen()); on('btnDiag', () => import('./ui/diagnostics.js').then(m => m.diagnosticsScreen(this.ui))); // 9.0 // 9.0
+    on('btnCareer', () => this.ui.career()); on('btnCompany', () => companyScreen(this.ui)); on('btnCollection', () => this.ui.collection()); on('btnMap', () => this.ui.worldMap()); on('btnSettings', () => this.ui.settingsScreen()); on('btnPacks', () => this.ui.packsScreen()); on('btnDiag', () => import('./ui/diagnostics.js').then(m => m.diagnosticsScreen(this.ui))); // 9.0 // 9.0
     on('btnChallenges', () => challengesScreen(this.ui)); on('btnRandom', () => randomRide(this)); on('btnPlanner', () => journeyPlanner(this.ui)); on('btnScenEd', () => scenarioEditor(this.ui)); on('btnLivEd', () => liveryEditor(this.ui)); // 7.2 (P3)
     on('btnTutorial', () => this.start({ route: DEFAULT_ROUTE, mode: 'driver', trainId: 'br430', dir: 1, from: 'celle', to: 'isernhagen', time: 10 * 3600 + 600, season: 'spring', weather: 'clear', dynamicWeather: false, difficulty: 'advanced', traffic: true, events: false, tutorial: true }));
     document.querySelectorAll('[data-back]').forEach(b => b.onclick = () => this.ui.menu());
     this.ui.menu();
     if (globalThis.__RW_ONLINE?.user) import('./ui/cloudUI.js').then((m) => m.installCloud(this)).catch((e) => console.warn('cloud', e)); // 9.4 account + Cloud Save (alleen online)
     bus.on('ui:ticket', d => this.ui.ticketMachine(d.station)); bus.on('ui:board', d => this.ui.board(d.station)); bus.on('ui:shop', d => this.ui.shop(d.name, d)); bus.on('ui:question', q => this.ui.question(q)); bus.on('ui:ticketCheck', d => this.ui.ticketCheck(d)); bus.on('ui:controlPlayer', d => this.ui.controlPlayer(d)); bus.on('ui:announce', l => this.ui.announceMenu(l)); bus.on('ui:info', d => this.ui.board(d.station.id));
-    bus.on('autosave', () => this.saveTo('auto', true)); bus.on('drive:finished', d => this.finishDrive(d)); bus.on('journey:done', d => this.ui.toast(t('msg.arrivedDest', { st: d.st.name }), 'good'));
+    bus.on('autosave', () => this.saveTo('auto', true)); bus.on('drive:finished', d => this.finishDrive(d)); bus.on('journey:done', d => { const g = this.game, f = g?.infra?.stationById?.[g?.cfg?.from]; lifeTrip(this, { role: 'passenger', title: (f?.name || '') + ' → ' + (d.st?.name || ''), km: f && d.st?.s != null ? Math.abs(d.st.s - f.s) / 1000 : 0, countries: (this.data.index || []).find(r => r.id === this.data.routeId)?.countries || [] }); }); bus.on('journey:done', d => this.ui.toast(t('msg.arrivedDest', { st: d.st.name }), 'good'));
     bus.on('disruption', ({ e, what }) => { if (what === 'start') this.ui.toast('⚠ ' + t('ev.' + (e.reason || e.kind)) + (e.train ? ' · ' + e.train : '') + (e.v ? ' · ' + e.v + ' km/h' : ''), 'info'); });
     addEventListener('pointerdown', () => audio.resume(), { once: false });
     window.__app = this; window.__audio = audio; window.__errors = ERRORS; watchBattery();
@@ -63,7 +66,7 @@ class App {
       clearTimeout(to); if (r?.errors?.length) console.warn('prefetch', r.errors.slice(0, 3)); } catch (e) { console.warn('prefetch', e.message); } }
     try { await g.start(cfg, (p, txt) => this.ui.loading(p, txt)); } catch (e) { console.error(e); this.ui.rideInfo = null; this.ui.toast('Fout bij starten: ' + e.message, 'bad'); this.ui.menu(); return; }
     this.ui.rideInfo = null; this.savedAt = performance.now(); if (!cfg.exam) recent.add({ ...cfg, route: cfg.route || this.data?.routeId }); // 9.6.2: recente ritten
-    if (cfg.mode === 'dispatcher') { this.ui.disp = new DispatcherUI(g, document.getElementById('dispatch')); this.ui.disp.view = { s0: g.dispFocus - 20000, s1: g.dispFocus + 20000 }; for (const st of g.infra.stations) g.traffic.manual.delete(st.id); }
+    if (cfg.mode === 'dispatcher') { this.ui.disp = new DispatcherUI(g, document.getElementById('dispatch')); this.ui.disp.view = { s0: g.dispFocus - 20000, s1: g.dispFocus + 20000 }; for (const st of g.infra.stations) g.traffic.manual.delete(st.id); this.ui.disp.startStats(); mountDispatchEnd(this, g); }
     if (cfg.tutorial) this.tutorial(g);
     this.ui.hudStart(g); this.loop(); this.ui.toast(t('msg.start.' + cfg.mode, { train: g.playerTrain?.id || '', st: g.startStation?.name || '' }), 'info');
   }
@@ -114,6 +117,7 @@ class App {
     g.r.setDof?.(inPhoto ? dofParams() : null);
     applyLive(g.r.renderer.domElement, inPhoto);
     document.body.classList.toggle('photo', inPhoto); document.body.classList.toggle('driving', !!g.running && g.mode === 'driver' && !document.querySelector('.screen:not([hidden])'));
+    try { lifeTick(this); } catch (e) { /* life-simulatie mag de lus nooit stoppen */ }
     if (g.mode === 'dispatcher' && I.hit('Tab')) { const d = document.getElementById('dispatch'); d.hidden = !d.hidden; }
     // pointer lock voor rondkijken te voet
     if ((g.camMode === 'fp' || g.camMode === 'tp') && I.mouse.clicked && !document.pointerLockElement && !('ontouchstart' in window)) document.getElementById('gl').requestPointerLock?.();
@@ -132,7 +136,8 @@ class App {
     { // 9.6 Career 2.0: ritloon (+ opdrachtbonus) ook als virtueel spelgeld op de RailPhone-rekening (geen echt geld)
       const ct = this.game?.cfg?.contract, bonus = ct && (C.contracts?.done || []).includes(ct.id) && !this._paidCt?.has(ct.id) ? ct.bonus : 0; if (bonus) (this._paidCt ||= new Set()).add(ct.id);
       const total = (report.pay || 0) + bonus; if (total > 0) earnWage(total, 'Ritloon ' + (sim.spec.name || '') + (bonus ? ' + opdrachtbonus' : ''), 'job', this.game?.time); }
-    this.saves.saveCareer(C); this.ui.report(report, exam, passed); if (this.game?.cfg?.scenario) scenarioResult(this.ui, this.game.cfg.scenario, report);
+    this.saves.saveCareer(C); try { for (const m of afterDrive(this, { report, sim })) this.ui.toast(m, 'good'); lifeTrip(this, { role: this.game?.mode === 'conductor' ? 'conductor' : 'driver', title: (sim.spec.name || '') + ' · ' + (this.data.route?.name || ''), km: report.km, stars: report.stars, countries: (this.data.index || []).find(r => r.id === this.data.routeId)?.countries || [] }); } catch (e) { console.error('career4', e); } // 9.7 Career 4.0
+    this.ui.report(report, exam, passed); if (this.game?.cfg?.scenario) scenarioResult(this.ui, this.game.cfg.scenario, report);
   }
   async savePhoto() { // 7.2: filter, vignet en bijschrift worden in de PNG meegenomen; 8.0: tot 3x resolutie (begrensd op de GPU-limiet)
     const g = this.game, R = g.r.renderer, pr0 = R.getPixelRatio(), maxT = Math.min(g.r.maxTextureSize(), 8192);

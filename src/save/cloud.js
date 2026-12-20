@@ -8,10 +8,12 @@
 //  - offline: wijzigingen blijven lokaal 'vuil' en gaan mee bij de volgende synchronisatie (online-event, interval, afsluiten).
 //  - versies en herstelpunten: op de server (GET versions, POST restore-point, POST restore).
 //  - nooit cross-account: de server filtert elke query op het account uit de sessie.
-export const SYNC_KEYS = ['tsd2.saves', 'tsd2.career', 'rw.wallet', 'rw.housing', 'rw.scenarios', 'rw.liveries', 'rw.route', 'rw.recent.v1', 'rw.fav.v1'];
+export const SYNC_KEYS = ['tsd2.saves', 'tsd2.career', 'rw.wallet', 'rw.housing', 'rw.scenarios', 'rw.liveries', 'rw.route', 'rw.recent.v1', 'rw.fav.v1', 'rw.company', 'rw.life'];
 // 9.7: sleutels die pas vanaf snapshotversie 2 meegaan (recente ritten, favoriete routes). Een oudere cloudstand (v1) kent ze
 // niet: bij het laden daarvan blijven de lokale waarden staan in plaats van gewist te worden. Ze tellen niet als 'spelvoortgang'.
-const SINCE_V2 = new Set(['rw.recent.v1', 'rw.fav.v1']);
+// 9.7 P2: maatschappij en life-simulatie vanaf versie 3 (zelfde regel: een oudere cloudstand wist ze niet).
+const SINCE = { 'rw.recent.v1': 2, 'rw.fav.v1': 2, 'rw.company': 3, 'rw.life': 3 }, SNAP_V = 3;
+const SINCE_V2 = new Set(Object.keys(SINCE));
 const META = 'rw.cloud.meta', BACKUP = 'rw.cloud.localBackup';
 // korte, snelle inhoudshash (geen beveiliging; alleen "is er iets veranderd?")
 export function fnv(str) { let h = 0x811c9dc5; for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 0x01000193); } return (h >>> 0).toString(16).padStart(8, '0') + ':' + str.length; }
@@ -24,7 +26,7 @@ export class CloudSave {
   emit() { for (const f of this.listeners) try { f(this.info()); } catch { } }
   meta() { try { return JSON.parse(this.st.getItem(META) || 'null') || {}; } catch { return {}; } }
   setMeta(m) { try { this.st.setItem(META, JSON.stringify({ ...this.meta(), ...m })); } catch { } }
-  snapshot() { const keys = {}; for (const k of this.keys) { const v = this.st.getItem(k); if (v != null) keys[k] = v; } return { v: 2, keys }; }
+  snapshot() { const keys = {}; for (const k of this.keys) { const v = this.st.getItem(k); if (v != null) keys[k] = v; } return { v: SNAP_V, keys }; }
   hash(snap = this.snapshot()) { return fnv(JSON.stringify(snap.keys)); }
   get dirty() { return this.hash() !== this.meta().hash; }
   summary() {
@@ -36,7 +38,7 @@ export class CloudSave {
   apply(snap) {
     // huidige lokale stand eerst bewaren (één niveau terug), dan de sleutels vervangen
     try { this.st.setItem(BACKUP, JSON.stringify({ at: this.now(), ...this.snapshot() })); } catch { }
-    for (const k of this.keys) { if (snap.keys && k in snap.keys) this.st.setItem(k, snap.keys[k]); else if (!(SINCE_V2.has(k) && (snap.v || 1) < 2)) this.st.removeItem(k); }
+    for (const k of this.keys) { if (snap.keys && k in snap.keys) this.st.setItem(k, snap.keys[k]); else if (!((SINCE[k] || 1) > (snap.v || 1))) this.st.removeItem(k); }
   }
   // uploaden. force = bewust de serverstand overschrijven (die blijft als conflictversie bewaard)
   async push({ force = false, kind = 'auto', name, keepalive = false } = {}) {

@@ -1,0 +1,71 @@
+{
+ "steps": [
+  [
+   "sollicitatie zonder theorie = opleiding",
+   {
+    "emp": null,
+    "last": "training"
+   },
+   true
+  ],
+  [
+   "theorie-examen treindienstleider via de UI",
+   "Geslaagd",
+   true
+  ],
+  [
+   "aangenomen + rooster met 5 diensten",
+   {
+    "emp": "be",
+    "role": "dispatcher",
+    "shifts": 5,
+    "week": "2026-12-14"
+   },
+   true
+  ],
+  [
+   "dienst gestart als treindienstleider",
+   {
+    "mode": "dispatcher",
+    "shift": "2026-12-14:be:dispatcher:0",
+    "btn": true,
+    "trains": 4
+   },
+   true
+  ],
+  [
+   "dienst afgesloten: score uit verkeer, loon als spelgeld",
+   {
+    "txt": [
+     "Score 65 · 11 min · 0 rijwegen · vertraging 0 → 1 s",
+     "💶 Dienstloon € 129.60 (spelgeld)"
+    ],
+    "done": [
+     "2026-12-14:be:dispatcher:0"
+    ],
+    "pay": {
+     "id": "2026-12-14:be:dispatcher:0",
+     "date": "2026-12-14",
+     "kind": "late",
+     "hours": 8,
+     "eur": 129.6,
+     "label": "verkeersleiding"
+    },
+    "wallet": 179.6,
+    "tx": {
+     "a": 129.6,
+     "l": "Loon dienst 2026-12-14 (verkeersleiding)",
+     "c": "job",
+     "t": 51941.99999999066
+    }
+   },
+   true
+  ],
+  [
+   "geen JS-fouten",
+   [],
+   true
+  ]
+ ],
+ "errors": []
+}

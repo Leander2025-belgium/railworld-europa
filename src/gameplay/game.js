@@ -62,9 +62,9 @@ const jget = async (p, tries = 3) => { // fetch met time-out en retry
 export const DEFAULT_ROUTE = 'hamburg-hannover';
 export async function loadData() {
   if (DATA) return DATA;
-  const [trains, career, index, jn] = await Promise.all([jget('data/trains.json'), jget('data/career.json'), jget('data/routes/index.json').catch(() => ({ routes: [{ id: DEFAULT_ROUTE, name: 'Hamburg – Hannover' }] })), jget('data/routes/journeys.json').catch(() => ({ journeys: [] }))]);
+  const [trains, career, index, jn, career4] = await Promise.all([jget('data/trains.json'), jget('data/career.json'), jget('data/routes/index.json').catch(() => ({ routes: [{ id: DEFAULT_ROUTE, name: 'Hamburg – Hannover' }] })), jget('data/routes/journeys.json').catch(() => ({ journeys: [] })), jget('data/career4.json').catch(() => null)]);
   applyLiveries(trains.trains); // 7.2: eigen livreien uit de livrei-editor
-  DATA = { trains, career, index: index.routes.concat(jn.journeys || []), journeys: jn.journeys || [], route: null, tt: null, routeId: null }; // 6.0: doorlopende reizen staan als 'reis:...' in de index
+  DATA = { trains, career, career4, index: index.routes.concat(jn.journeys || []), journeys: jn.journeys || [], route: null, tt: null, routeId: null }; // 6.0: doorlopende reizen staan als 'reis:...' in de index
   // 9.4 online: alleen routes/reizen uit de licentie aanbieden (de server weigert de rest toch); volledige lijst blijft in allIndex
   if (LIC.LICENSING_ENABLED) { DATA.allIndex = DATA.index; DATA.index = DATA.index.filter((r) => LIC.canRoute(r, DATA.allIndex)); DATA.journeys = DATA.journeys.filter((j) => LIC.canRoute(j, DATA.allIndex)); }
   let id = DEFAULT_ROUTE; try { id = localStorage.getItem('rw.route') || id; } catch { }
