@@ -236,7 +236,8 @@ export class StationView {
     const st = this.st, B = this.B, sd = this.side, kind = this.style.building; if (kind === 'none') { this.buildHaltAccess(); return; }
     if (this.osmHall) { this.node('entrance', -14, -0.7, sd * (this.osmHall.far + 4)); this.node('plaza', -14, -0.7, sd * (this.osmHall.far + 14)); return; } // het echte gebouw staat al in de wereld (OSM-voetafdruk)
     const bz = this.bz; const depth = kind === 'hamburg' || kind === 'hannover' ? 34 : kind === 'small' ? 12 : 18; const len = kind === 'hamburg' ? 120 : kind === 'hannover' ? 140 : kind === 'small' ? 22 : 54;
-    const cx = kind === 'hamburg' ? 150 : -14, gy = -0.7; const zIn = bz, zOut = bz + sd * depth; const za = Math.min(zIn, zOut), zb = Math.max(zIn, zOut);
+    let cx = kind === 'hamburg' ? 150 : -14; const gy = -0.7;
+    if (kind !== 'hamburg') { const fx = this.portalShift(cx, len); if (fx == null) { this.tunnelNoBuilding = true; this.buildHaltAccess(); return; } cx = fx; } /* 9.7.1 nooit aan een tunnelmond */ const zIn = bz, zOut = bz + sd * depth; const za = Math.min(zIn, zOut), zb = Math.max(zIn, zOut);
     const hallY = kind === 'hamburg' ? 7.5 : gy; const H = kind === 'hamburg' ? 14 : kind === 'hannover' ? 18 : kind === 'small' ? 7 : 11;
     const facadeMat = kind === 'uelzen' ? colorMat(0xf4e2b8, 0.9) : kind === 'hannover' ? colorMat(0xc8b48a, 0.85) : kind === 'celle' ? colorMat(0xe6d2a0, 0.85) : mat('brick');
     // vloer + dak + wanden met deuropeningen
@@ -376,7 +377,24 @@ export class StationView {
   }
   // wereld <-> lokaal
   toLocal(wx, wy, wz, out = {}) { const dx = wx - this.ox, dz = wz - this.oz, c = Math.cos(this.yaw), s = Math.sin(this.yaw); out.x = dx * c - dz * s; out.z = dx * s + dz * c; out.y = wy - this.oy; return out; }
+  // 9.7.1 Tunnels 4.0: een stationsgebouw mag niet over een tunnelmond (portaal ± 25 m) staan. Verschuif het langs het perron
+  // naar de dichtstbijzijnde vrije plek; lukt dat niet, dan geen gebouw (toegang zoals bij een stopplaats). Ondergrondse stations
+  // (gebouw volledig in de tunnel) blijven zoals ze waren: daar staat het echte gebouw bovengronds.
+  portalShift(cx, len) { const R = this.W.route, st = this.st; if (!R?.tunnels?.length) return cx;
+    const a = this.toWorld(0, 0, 0, {}), b = this.toWorld(10, 0, 0, {}), p0 = R.pos(st.s, 0, 0, {}), p1 = R.pos(st.s + 10, 0, 0, {});
+    const sg = ((b.x - a.x) * (p1.x - p0.x) + (b.z - a.z) * (p1.z - p0.z)) >= 0 ? 1 : -1;
+    return portalFreeX(R.tunnels, st.s, sg, cx, len, (st.platLen || st.platformLen || 200) / 2); }
   toWorld(x, y, z, out = {}) { const c = Math.cos(this.yaw), s = Math.sin(this.yaw); out.x = this.ox + x * c + z * s; out.z = this.oz - x * s + z * c; out.y = this.oy + y; return out; }
   dispose() { this.disposed = true; for (const i of this.animInst) this.A?.release(i); unanchor(this.group); this.scene.remove(this.group); this.group.traverse(o => { if (o.isInstancedMesh && o.userData.asset) { o.dispose(); return; } if (o.isMesh && o.geometry && !o.geometry.userData.shared) o.geometry.dispose(); }); for (const t of this.textures) t.dispose(); }
 }
 const fmtHM = (t) => { t = Math.floor(((t % 86400) + 86400) % 86400); return String(Math.floor(t / 3600)).padStart(2, '0') + ':' + String(Math.floor(t / 60) % 60).padStart(2, '0'); };
+// 9.7.1: zuivere functie (getest): lokale x van het gebouwmidden zodat geen portaal binnen 25 m van het gebouw ligt; null = geen plek
+export function portalFreeX(tunnels, s0, sg, cx, len, half, margin = 25) {
+  const clash = (x) => { const lo = s0 + sg * (x - len / 2), hi = s0 + sg * (x + len / 2), A = Math.min(lo, hi) - margin, B = Math.max(lo, hi) + margin;
+    return tunnels.some(t => (t.s0 >= A && t.s0 <= B) || (t.s1 >= A && t.s1 <= B)); };
+  const inside = (x) => { const lo = Math.min(s0 + sg * (x - len / 2), s0 + sg * (x + len / 2)), hi = Math.max(s0 + sg * (x - len / 2), s0 + sg * (x + len / 2)); return tunnels.some(t => t.s0 <= lo && t.s1 >= hi); };
+  if (inside(cx)) return cx; if (!clash(cx)) return cx;
+  const lim = Math.max(0, half + 20 - len / 2); let best = null;
+  for (let x = -lim; x <= lim; x += 2) if (!clash(x) && !inside(x) && (best == null || Math.abs(x - cx) < Math.abs(best - cx))) best = x;
+  return best;
+}

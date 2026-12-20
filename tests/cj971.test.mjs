@@ -120,3 +120,30 @@ test('9.7.1 één versiebron: package.json = game = platformserver = desktop = w
   const cfgSrc = fs.readFileSync(new URL('../platform-server/src/config.mjs', import.meta.url), 'utf8'); assert.ok(/version: PKG_VERSION/.test(cfgSrc) && !/version: '\d/.test(cfgSrc)); // serverversie komt uit zijn package.json
   const sw = fs.readFileSync(new URL('../sw.js', import.meta.url), 'utf8'); assert.ok(sw.includes("crypto.subtle.digest('SHA-256'") && sw.includes('x-sha256'));
 });
+test('9.7.1 Tunnels 4.0: geen stationsgebouw aan een tunnelmond (Best, Delft Campus, Campocologno)', async () => {
+  const { portalFreeX } = await import('../src/stations/stations.js');
+  // gebouw 54 m rond x=-14; portaal 20 m vóór het station → verschuiven naar de andere kant
+  const T = [{ s0: 1020, s1: 2900 }]; const x = portalFreeX(T, 1000, 1, -14, 54, 150); assert.ok(x != null && x < -14);
+  const lo = 1000 + x - 27, hi = 1000 + x + 27; assert.ok(1020 > hi + 25 || 1020 < lo - 25);
+  assert.equal(portalFreeX(T, 1000, 1, -14, 54, 20), null); // te kort perron → geen gebouw
+  assert.equal(portalFreeX([{ s0: 0, s1: 5000 }], 1000, 1, -14, 54, 150), -14); // ondergronds station ongewijzigd
+  assert.equal(portalFreeX([{ s0: 3000, s1: 4000 }], 1000, 1, -14, 54, 150), -14); // ver weg: ongewijzigd
+  const { Route } = await import('../src/world/routeCore.js'); let n = 0;
+  for (const id of ['breda-eindhoven', 'utrecht-eindhoven', 'rotterdam-amsterdam', 'bernina']) { const R = new Route(rd('routes/' + id + '.json'));
+    for (const st of R.stations) { if ((st.style || 'halt') === 'halt') continue; for (const sg of [1, -1]) { const x = portalFreeX(R.tunnels, st.s, sg, -14, 54, (st.platformLen || 200) / 2); if (x == null) { n++; continue; }
+      const a = Math.min(st.s + sg * (x - 27), st.s + sg * (x + 27)) - 25, b = Math.max(st.s + sg * (x - 27), st.s + sg * (x + 27)) + 25; const under = R.tunnels.some(t => t.s0 <= a + 25 && t.s1 >= b - 25);
+      assert.ok(under || !R.tunnels.some(t => (t.s0 >= a && t.s0 <= b) || (t.s1 >= a && t.s1 <= b)), id + ' ' + st.id); } } }
+});
+test('9.7.1 Overhead line 4.0: rechte rijdraad tussen steunpunten blijft binnen het pantograafbereik', async () => {
+  const { Route } = await import('../src/world/routeCore.js'); const O = await import('../src/railway/ocs.js');
+  let spans = 0, over = 0;
+  for (const id of ['koeln-frankfurt', 'munchen-garmisch', 'innsbruck-brenner', 'oostende-brussel', 'bern-interlaken']) { const R = new Route(rd('routes/' + id + '.json')); const S = O.ocsSupports(R);
+    assert.equal(S.s[0], 0); assert.ok(Math.abs(S.s[S.s.length - 1] - R.L) < 1e-6, id + ' eindigt op L');
+    for (let i = 1; i < S.s.length; i++) { const a = S.s[i] - S.s[i - 1]; assert.ok(a <= O.OCS.maxSpan + 1e-6 && (a >= O.OCS.minSpan - 1e-6 || i === S.s.length - 1), id + ' veld ' + a); assert.ok(Math.abs(S.d[i]) <= O.OCS.maxOffset + 1e-9); }
+    for (let i = 0; i + 1 < S.s.length; i++) { spans++; if (O.maxWireDeviation(R, i) > 0.42) over++; }
+    // stukgrenzen: elk stuk krijgt dezelfde steunpunten (deterministisch, één lijst per route)
+    const a = O.supportsIn(R, 1000, 2000), b = O.supportsIn(R, 2000, 3000); assert.ok(S.s[a[a.length - 1]] >= 2000 && S.s[b[0]] >= 2000 && a[a.length - 1] === b[0]); }
+  assert.ok(over / spans < 0.005, `${over}/${spans} velden buiten ±0,42 m`);
+  // krappe boog (R≈300 m) → korte velden; rechte baan → lange velden
+  const R = new Route(rd('routes/munchen-garmisch.json')); const S = O.ocsSupports(R); const L = S.s.slice(1).map((v, i) => v - S.s[i]); assert.ok(Math.min(...L.slice(0, -1)) < 50 && Math.max(...L) >= 60);
+});

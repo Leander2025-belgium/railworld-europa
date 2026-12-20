@@ -13,13 +13,20 @@
    "maxNominal": 300,
    "kmBySource": {
     "end": 0.6,
-    "station": 9.3,
-    "curve": 67.6,
-    "profile": 103.4
+    "osm": 117.6,
+    "station": 6.7,
+    "curve": 56
    },
-   "osmShare": 0,
+   "osmShare": 0.65,
    "osmRejected": 0,
-   "issues": []
+   "issues": [
+    {
+     "sev": "waarschuwing",
+     "type": "korteDip",
+     "km": 110.92,
+     "detail": "100 km/h over 375 m tussen 280 en 250"
+    }
+   ]
   },
   {
    "id": "frankfurt-nuernberg",
@@ -29,17 +36,24 @@
     "line": "Frankfurt–Hanau–Würzburg–Nürnberg (ABS)"
    },
    "maxLine": 200,
-   "maxNominal": 200,
+   "maxNominal": 220,
    "kmBySource": {
     "end": 0.6,
-    "station": 6.5,
-    "profile": 129,
-    "curve": 98.6,
-    "default": 1.5
+    "station": 9.7,
+    "osm": 171.5,
+    "curve": 51.1,
+    "profile": 3.3
    },
-   "osmShare": 0,
-   "osmRejected": 0,
-   "issues": []
+   "osmShare": 0.726,
+   "osmRejected": 4,
+   "issues": [
+    {
+     "sev": "waarschuwing",
+     "type": "korteDip",
+     "km": 165.25,
+     "detail": "60 km/h over 200 m tussen 200 en 200"
+    }
+   ]
   },
   {
    "id": "nuernberg-muenchen",
@@ -51,14 +65,21 @@
    "maxLine": 300,
    "maxNominal": 300,
    "kmBySource": {
-    "end": 0.6,
-    "curve": 60.4,
-    "station": 4.9,
-    "profile": 106
+    "end": 0.3,
+    "osm": 140.5,
+    "station": 1.4,
+    "curve": 29.8
    },
-   "osmShare": 0,
+   "osmShare": 0.817,
    "osmRejected": 0,
-   "issues": []
+   "issues": [
+    {
+     "sev": "waarschuwing",
+     "type": "korteDip",
+     "km": 157.47,
+     "detail": "80 km/h over 175 m tussen 200 en 200"
+    }
+   ]
   },
   {
    "id": "brussel-koeln",
@@ -99,11 +120,12 @@
    "maxNominal": 160,
    "kmBySource": {
     "end": 0.6,
-    "station": 9,
-    "curve": 4.1,
-    "profile": 104.8
+    "station": 5.3,
+    "osm": 94.8,
+    "curve": 0.9,
+    "profile": 16.9
    },
-   "osmShare": 0,
+   "osmShare": 0.8,
    "osmRejected": 0,
    "issues": []
   },
@@ -197,11 +219,11 @@
    "maxNominal": 300,
    "kmBySource": {
     "end": 0.6,
-    "station": 6.1,
-    "profile": 194.2,
-    "curve": 26.3
+    "osm": 202.3,
+    "station": 4.5,
+    "curve": 19.9
    },
-   "osmShare": 0,
+   "osmShare": 0.89,
    "osmRejected": 0,
    "issues": []
   }
