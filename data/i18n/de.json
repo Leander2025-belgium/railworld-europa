@@ -766,5 +766,17 @@
  "day.weekday": "Werktag",
  "day.saturday": "Samstag",
  "day.sunday": "Sonn- und Feiertag",
- "weather.incoming": "Wetterwarnung: {type} zieht auf (ca. {min} min). Mit weniger Haftung und Sicht rechnen."
+ "weather.incoming": "Wetterwarnung: {type} zieht auf (ca. {min} min). Mit weniger Haftung und Sicht rechnen.",
+ "thr.plan": "Durchgehender Zug {train} → {dest}: {n} Abschnitte, spielbar bis {end}{rev}.",
+ "thr.rev": " · Richtungswechsel in {st}",
+ "thr.unreach": "Ziel {dest} ist nicht spielbar ({why}). Diese Fahrt endet in {end}.",
+ "thr.handover": "{st}: {train} fährt weiter nach {dest} – nächster Abschnitt: {next}.",
+ "thr.cabChange": "Richtungswechsel in {st}: Führerstand gewechselt.",
+ "thr.loading": "Übergang zum nächsten Abschnitt: {name}",
+ "thr.section": "spielbar bis",
+ "thr.transition": "Übergang",
+ "thr.reverse": "Richtungswechsel",
+ "thr.leg": "Abschnitt {i}/{n}",
+ "svc.changed": "geändertes Ziel",
+ "svc.notPlayable": "Ziel außerhalb des spielbaren Gebiets"
 }

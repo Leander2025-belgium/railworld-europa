@@ -760,5 +760,17 @@
  "day.weekday": "Hverdag",
  "day.saturday": "Lørdag",
  "day.sunday": "Søn- og helligdag",
- "weather.incoming": "Vejrvarsel: {type} nærmer sig (ca. {min} min). Regn med nedsat vedhæftning og sigt."
+ "weather.incoming": "Vejrvarsel: {type} nærmer sig (ca. {min} min). Regn med nedsat vedhæftning og sigt.",
+ "thr.plan": "Gennemgående tog {train} → {dest}: {n} afsnit, spilbart til {end}{rev}.",
+ "thr.rev": " · retningsskift i {st}",
+ "thr.unreach": "Destinationen {dest} kan ikke spilles ({why}). Turen slutter i {end}.",
+ "thr.handover": "{st}: {train} kører videre til {dest} – næste afsnit: {next}.",
+ "thr.cabChange": "Retningsskift i {st}: førerrum skiftet.",
+ "thr.loading": "Overgang til næste afsnit: {name}",
+ "thr.section": "spilbart til",
+ "thr.transition": "overgang",
+ "thr.reverse": "retningsskift",
+ "thr.leg": "afsnit {i}/{n}",
+ "svc.changed": "ændret destination",
+ "svc.notPlayable": "destination uden for det spilbare område"
 }

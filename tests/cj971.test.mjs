@@ -1,0 +1,74 @@
+// 9.7.1 Continuous Journey 2.0, Destination Intelligence en Railway Geometry 4.0 (unit-niveau; e2e: tests/e2e/cj971.cjs)
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import { planThrough, splitForLoaded, journeyEntry, normName, stationsNamed } from '../src/gameplay/through.js';
+import { serviceInfo, serviceLine } from '../src/gameplay/serviceInfo.js';
+import { auditRoute, auditCenterline } from '../src/world/geometry.js';
+import { Route } from '../src/world/routeCore.js';
+import { DriveReport } from '../src/gameplay/scoring.js';
+import { Startup } from '../src/gameplay/coldStart.js';
+import { PaxLedger } from '../src/passengers/ledger.js';
+const rd = (p) => JSON.parse(fs.readFileSync(new URL('../data/' + p, import.meta.url)));
+const ctx = { termini: rd('termini.json').stations, conn: rd('routes/connections.json'), index: rd('routes/index.json').routes, trains: rd('trains.json').trains, load: async (id) => rd('routes/' + id + '.json') };
+
+test('9.7.1 namen: Hauptbahnhof/Hbf/HB en UIC-groep (Brussel-Zuid = Bruxelles-Midi)', () => {
+  assert.equal(normName('Zürich HB'), normName('Zürich Hauptbahnhof')); assert.equal(normName('München Hauptbahnhof'), 'munchen hbf');
+  const bx = stationsNamed(ctx.conn, ctx.index, 'Bruxelles-Midi'); assert.ok(bx.some(e => e.route === 'oostende-brussel' && e.station === 'brussel-zuid'));
+});
+test('9.7.1 Köln–Frankfurt → München: twee delen, kopmaken in Frankfurt (Main) Hbf, naadloos Frankfurt–Nürnberg–München', async () => {
+  const r = await planThrough(ctx, { route: 'koeln-frankfurt', from: 'koln-hbf', dir: 1, lastStop: 'frankfurt-main-hbf', dest: 'München Hbf', trainId: 'ice3' });
+  assert.equal(r.reachable, true); assert.equal(r.legs.length, 2); assert.match(r.playableEnd, /München/);
+  assert.equal(r.legs[0].id, 'koeln-frankfurt'); assert.equal(r.legs[0].to, 'frankfurt-main-hbf');
+  assert.equal(r.legs[1].kind, 'journey'); assert.equal(r.legs[1].reverseAtStart, true); assert.deepEqual(r.legs[1].segments.map(g => g.route), ['frankfurt-nuernberg', 'nuernberg-muenchen']);
+  assert.ok(r.reversals[0].deg > 150, 'Frankfurt Hbf is een kopstation: rijrichting keert');
+});
+test('9.7.1 samengestelde internationale rit Oostende → München (ICE 3M): BE → DE, één keerpunt', async () => {
+  const r = await planThrough(ctx, { route: 'oostende-brussel', from: 'oostende', dir: 1, dest: 'München Hbf', trainId: 'ice406' });
+  assert.equal(r.reachable, true); assert.equal(r.reversals.length, 1);
+  assert.deepEqual(r.legs[0].segments.map(g => g.route), ['oostende-brussel', 'brussel-koeln', 'koeln-frankfurt']);
+  // het spel is al op oostende-brussel geladen: het eerste deel wordt opgesplitst (overgang in Brussel-Zuid zonder keren)
+  const s = splitForLoaded(r, 'oostende-brussel'); assert.equal(s.legs.length, 3); assert.equal(s.legs[0].id, 'oostende-brussel'); assert.equal(s.legs[1].reverseAtStart, false); assert.equal(s.legs[2].reverseAtStart, true);
+  assert.match(s.legs[1].id, /^reis:auto:brussel-koeln@brussel-zuid>koln-hauptbahnhof\+koeln-frankfurt@/);
+  const E = journeyEntry(s.legs[1], ctx.index, 'ice406'); assert.equal(E.journey, true); assert.deepEqual(E.segments.map(g => g.route), ['brussel-koeln', 'koeln-frankfurt']); assert.ok(E.countries.includes('BE') && E.countries.includes('DE'));
+});
+test('9.7.1 geen verzonnen verbinding: Nürnberg → Salzburg is eerlijk onbereikbaar (tracé door kopstation München)', async () => {
+  const r = await planThrough(ctx, { route: 'nuernberg-muenchen', from: 'nurnberg-hauptbahnhof', dir: 1, dest: 'Salzburg Hbf', trainId: null });
+  assert.equal(r.reachable, false); assert.match(r.reason, /kopstation/); assert.equal(r.legs.length, 1); assert.match(r.playableEnd, /München/);
+  const u = await planThrough(ctx, { route: 'koeln-frankfurt', from: 'koln-hbf', dir: 1, dest: 'Nergensdorf', trainId: null });
+  assert.equal(u.reachable, false); assert.match(u.reason, /niet op een speelbare route/);
+});
+test('9.7.1 Destination Intelligence: één bron (eindbestemming, speelbaar deel, overgang, gewijzigde bestemming)', () => {
+  const stops = [{ station: 'a', name: 'Köln Hbf' }, { station: 'b', name: 'Frankfurt (Main) Hbf', dep: null }];
+  const run = { id: 'ICE 119', line: 'ICE', origin: 'Köln Hbf', dest: 'München Hbf', stops, throughNext: true };
+  const g = { playerRun: run, playerTrain: { run, nextStop: stops[1] }, through: { legIdx: 0, plan: { reachable: true, playableEnd: 'München Hauptbahnhof', legs: [{ id: 'koeln-frankfurt' }, { id: 'reis:auto:x', reverseAtStart: true, endName: 'München Hauptbahnhof' }] } } };
+  const si = serviceInfo(g); assert.equal(si.finalDest, 'München Hbf'); assert.equal(si.sectionEnd, 'Frankfurt (Main) Hbf'); assert.equal(si.transition.kind, 'reverse'); assert.equal(si.reachable, true); assert.equal(si.nextStop.name, 'Frankfurt (Main) Hbf'); assert.deepEqual(si.leg, { i: 1, n: 2 });
+  const tx = (k, v) => k + (v ? JSON.stringify(v) : ''); assert.match(serviceLine(si, tx), /thr.transition Frankfurt/);
+  // zonder plan en met een bestemming buiten de route: eerlijk 'niet speelbaar'
+  const r2 = { ...run, throughNext: false, destPlanned: 'Basel SBB', dest: 'Mannheim Hbf', stops: [stops[0], { station: 'm', name: 'Mannheim Hbf' }] };
+  const s2 = serviceInfo({ playerRun: r2 }); assert.equal(s2.changed, true); assert.equal(s2.transition, null);
+  const s3 = serviceInfo({ playerRun: { ...run, throughNext: false } }); assert.equal(s3.reachable, false); assert.match(serviceLine(s3, tx), /svc.notPlayable/);
+});
+test('9.7.1 reizigers bij een overgang: geen eindpunt (niemand moet uitstappen), nieuwe reizigers mogen verder reizen', () => {
+  const st = { a: { id: 'a', name: 'A', cat: 3, passenger: true }, b: { id: 'b', name: 'B', cat: 3, passenger: true } };
+  const L = new PaxLedger({ ctx: { infra: { stationById: st } }, runs: [], time: 0 });
+  const t = { id: 'ICE 1', run: { stops: [{ station: 'a' }, { station: 'b' }], throughNext: true }, stopIdx: 0 };
+  let beyond = 0; const r = () => Math.random(); for (let k = 0; k < 400; k++) if (L.pickDest(t, 0, r) === -1) beyond++;
+  assert.ok(beyond > 0, 'reist verder dan dit deel'); t.run.throughNext = false; for (let k = 0; k < 100; k++) assert.notEqual(L.pickDest(t, 0, r), -1);
+  const pax = [{ d: 'b' }, { d: null }]; assert.equal(L.alightingAt({ pax }, 'b', false).length, 1);
+});
+test('9.7.1 rapport en bediening lopen door: DriveReport snapshot/restore, warme start na kopmaken vraagt een remproef', () => {
+  const sim = { odometer: 1000, phys: { energyIn: 0, energyRegen: 0, comfortPenalty: 0 }, spec: { phys: { massT: 400 } } };
+  const a = new DriveReport(sim, 'driver'); a.stop('Siegburg/Bonn', 40, 1); a.ev('pzb', 'x'); const snap = a.snapshot(); assert.equal(snap.sim, undefined);
+  const b = new DriveReport({ ...sim, odometer: 5000 }, 'driver'); b.restore(snap); assert.equal(b.stops.length, 1); assert.equal(b.pzb, 1); assert.equal(b.startOdo, 1000); assert.equal(b.sim.odometer, 5000);
+  const s = new Startup('realistic', 'electric'); s.warm(true); assert.equal(s.brakeTest, 'todo'); assert.equal(s.powered, true);
+  const s2 = new Startup('realistic', 'electric'); s2.warm(false); assert.equal(s2.brakeTest, 'done'); assert.ok(s2.tractionAllowed({ mainSwitch: true, panto: true }));
+});
+test('9.7.1 Geometry 4.0: detector vindt de keerlus in de brondata Köln–Frankfurt; het gebouwde tracé eindigt correct aan het stootjuk', () => {
+  const d = rd('routes/koeln-frankfurt.json'); const a = auditRoute(d);
+  assert.ok(a.issues.some(i => i.type === 'keerlus' && i.km < 2), 'brondata: keerlus vóór Köln Hbf'); assert.ok(a.score < 100);
+  const R = new Route(d), c = auditCenterline(R); const F = R.stations[R.stations.length - 1];
+  assert.equal(c.issues.filter(i => i.type === 'keerlus' || i.type === 'doorloopTunnel').length, 0, 'na het laden: geen keerlus en geen doorlooptunnel');
+  assert.equal(F.terminus, 'tail'); assert.ok(F.bufferS > F.s && R.L - F.s < 300, 'perron vóór het stootjuk'); assert.ok(c.score >= 0 && c.score <= 100);
+  for (const t of R.tunnels) assert.ok(!(t.s0 < F.s + 150 && t.s1 > F.s - 150), 'Frankfurt Hbf ligt niet in de S-Bahn-tunnel');
+});

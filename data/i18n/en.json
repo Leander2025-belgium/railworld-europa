@@ -811,5 +811,17 @@
  "day.weekday": "Weekday",
  "day.saturday": "Saturday",
  "day.sunday": "Sunday / holiday",
- "weather.incoming": "Weather warning: {type} approaching (≈ {min} min). Expect reduced adhesion and visibility."
+ "weather.incoming": "Weather warning: {type} approaching (≈ {min} min). Expect reduced adhesion and visibility.",
+ "thr.plan": "Through service {train} → {dest}: {n} sections, playable to {end}{rev}.",
+ "thr.rev": " · reversal at {st}",
+ "thr.unreach": "Destination {dest} is not playable ({why}). This run ends at {end}.",
+ "thr.handover": "{st}: {train} continues to {dest} – next section: {next}.",
+ "thr.cabChange": "Reversal at {st}: cab changed, direction reversed.",
+ "thr.loading": "Transition to next section: {name}",
+ "thr.section": "playable to",
+ "thr.transition": "transition",
+ "thr.reverse": "reversal",
+ "thr.leg": "section {i}/{n}",
+ "svc.changed": "changed destination",
+ "svc.notPlayable": "destination outside the playable area"
 }

@@ -8,7 +8,8 @@ import { ADAPT } from './core/settings.js';
 import { photo, photoKeys, mountPhotoBar, applyLive, composePhoto, pathAdd, dofParams } from './ui/photo.js';
 import { compat } from './core/compat.js';
 // Ingangspunt: laadt gegevens/vertalingen, toont het menu, start sessies en verbindt UI ↔ spel.
-import { Game, loadData, loadRoute, DEFAULT_ROUTE } from './gameplay/game.js';
+import { Game, loadData, loadRoute, DEFAULT_ROUTE, registerThrough, preloadRoute, preloadedRoutes } from './gameplay/game.js';
+import { serviceInfo } from './gameplay/serviceInfo.js';
 import { installDriver } from './gameplay/driver.js';
 import { installPassenger } from './gameplay/passenger.js';
 import { installTrainPax } from './passengers/trainPax.js';
@@ -47,14 +48,15 @@ class App {
     this.ui.menu();
     if (globalThis.__RW_ONLINE?.user) import('./ui/cloudUI.js').then((m) => m.installCloud(this)).catch((e) => console.warn('cloud', e)); // 9.4 account + Cloud Save (alleen online)
     bus.on('ui:ticket', d => this.ui.ticketMachine(d.station)); bus.on('ui:board', d => this.ui.board(d.station)); bus.on('ui:shop', d => this.ui.shop(d.name, d)); bus.on('ui:question', q => this.ui.question(q)); bus.on('ui:ticketCheck', d => this.ui.ticketCheck(d)); bus.on('ui:controlPlayer', d => this.ui.controlPlayer(d)); bus.on('ui:announce', l => this.ui.announceMenu(l)); bus.on('ui:info', d => this.ui.board(d.station.id));
-    bus.on('autosave', () => this.saveTo('auto', true)); bus.on('drive:finished', d => this.finishDrive(d)); bus.on('journey:done', d => { const g = this.game, f = g?.infra?.stationById?.[g?.cfg?.from]; lifeTrip(this, { role: 'passenger', title: (f?.name || '') + ' → ' + (d.st?.name || ''), km: f && d.st?.s != null ? Math.abs(d.st.s - f.s) / 1000 : 0, countries: (this.data.index || []).find(r => r.id === this.data.routeId)?.countries || [] }); }); bus.on('journey:done', d => this.ui.toast(t('msg.arrivedDest', { st: d.st.name }), 'good'));
+    bus.on('autosave', () => this.saveTo('auto', true)); bus.on('through:handover', () => this.handover()); bus.on('drive:finished', d => this.finishDrive(d)); bus.on('journey:done', d => { const g = this.game, f = g?.infra?.stationById?.[g?.cfg?.from]; lifeTrip(this, { role: 'passenger', title: (f?.name || '') + ' → ' + (d.st?.name || ''), km: f && d.st?.s != null ? Math.abs(d.st.s - f.s) / 1000 : 0, countries: (this.data.index || []).find(r => r.id === this.data.routeId)?.countries || [] }); }); bus.on('journey:done', d => this.ui.toast(t('msg.arrivedDest', { st: d.st.name }), 'good'));
     bus.on('disruption', ({ e, what }) => { if (what === 'start') this.ui.toast('⚠ ' + t('ev.' + (e.reason || e.kind)) + (e.train ? ' · ' + e.train : '') + (e.v ? ' · ' + e.v + ' km/h' : ''), 'info'); });
     addEventListener('pointerdown', () => audio.resume(), { once: false });
-    window.__app = this; window.__audio = audio; window.__errors = ERRORS; watchBattery();
+    window.__app = this; window.__svc = serviceInfo; window.__preloaded = preloadedRoutes; window.__audio = audio; window.__errors = ERRORS; watchBattery();
   }
   async selectRoute(id) { this.data = await loadRoute(id); return this.data; }
   async start(cfg) {
-    audio.init(); audio.resume(); try { const ri = rideSummary(cfg.route ? cfg : { ...cfg, route: this.data?.routeId }, this.data); this.ui.rideInfo = { ...ri, key: JSON.stringify(ri) }; } catch (e) { this.ui.rideInfo = null; } this.ui.loading(0, t('load.start'));
+    if (cfg.through) registerThrough(this.data, cfg.through); // 9.7.1: delen van een doorgaande dienst (ook na laden van een save)
+    audio.init(); audio.resume(); try { const ri = rideSummary(cfg.route ? cfg : { ...cfg, route: this.data?.routeId }, this.data); this.ui.rideInfo = { ...ri, key: JSON.stringify(ri) }; } catch (e) { this.ui.rideInfo = null; } this.ui.loading(0, cfg.handoverText || t('load.start'));
     if (!cfg.trainId && cfg.mode !== 'dispatcher' && this.data) { const D = this.data, RI = (D.index || []).find(r => r.id === (cfg.route || D.routeId)) || {}; const all = D.trains?.trains || [], def = all.find(x => x.id === RI.defaultTrain); const okT = (x) => x && LIC.can('train:' + x.id) && compat(x, RI, { sandbox: !!settings.sandbox || !!cfg.sandbox }).ok; cfg = { ...cfg, trainId: okT(def) ? def.id : (all.find(okT)?.id || RI.defaultTrain || all[0]?.id) }; } // zonder keuze: standaardtrein van de route, anders de eerste toegelaten trein
     if (cfg.trainId && cfg.mode !== 'passenger' && cfg.mode !== 'dispatcher' && this.data) { const D = this.data, RI = (D.index || []).find(r => r.id === (cfg.route || D.routeId)), tr = D.trains?.trains?.find(x => x.id === cfg.trainId); if (RI && tr) { const c = compat(tr, RI, { sandbox: !!settings.sandbox || !!cfg.sandbox }); if (!c.ok) { this.ui.toast(t('compat.blocked') + ': ' + c.problems.filter(p => p.hard).map(p => t('compat.' + p.key, { m: (p.missing || p.needs || p.countries || []).join('/'), c: p.country || '' })).join(' · '), 'bad'); this.ui.menu(); return; } } }
     if (this.ui.showroom) this.ui.showroom.on = false;
@@ -66,10 +68,36 @@ class App {
       const r = await PM.prefetch(cfg.route || this.data?.routeId, cfg.trainId, (p) => this.ui.loading(0.02 + 0.2 * p.done / Math.max(1, p.total), `Assets ${p.done}/${p.total} · ${(p.bytes / 1e6).toFixed(1)} / ${(p.totalBytes / 1e6).toFixed(1)} MB`), { signal: ac.signal });
       clearTimeout(to); if (r?.errors?.length) console.warn('prefetch', r.errors.slice(0, 3)); } catch (e) { console.warn('prefetch', e.message); } }
     try { await g.start(cfg, (p, txt) => this.ui.loading(p, txt)); } catch (e) { console.error(e); this.ui.rideInfo = null; this.ui.toast('Fout bij starten: ' + e.message, 'bad'); this.ui.menu(); return; }
-    this.ui.rideInfo = null; this.savedAt = performance.now(); if (!cfg.exam) recent.add({ ...cfg, route: cfg.route || this.data?.routeId }); // 9.6.2: recente ritten
+    this.ui.rideInfo = null; this.savedAt = performance.now(); if (!cfg.exam && !cfg.carry) recent.add({ ...cfg, through: undefined, route: cfg.route || this.data?.routeId }); // 9.6.2: recente ritten
     if (cfg.mode === 'dispatcher') { this.ui.disp = new DispatcherUI(g, document.getElementById('dispatch')); this.ui.disp.view = { s0: g.dispFocus - 20000, s1: g.dispFocus + 20000 }; for (const st of g.infra.stations) g.traffic.manual.delete(st.id); this.ui.disp.startStats(); mountDispatchEnd(this, g); }
     if (cfg.tutorial) this.tutorial(g);
-    this.ui.hudStart(g); this.loop(); this.ui.toast(t('msg.start.' + cfg.mode, { train: g.playerTrain?.id || '', st: g.startStation?.name || '' }), 'info');
+    this.ui.hudStart(g); this.loop(); if (!cfg.carry) this.ui.toast(t('msg.start.' + cfg.mode, { train: g.playerTrain?.id || '', st: g.startStation?.name || '' }), 'info');
+    this.throughStarted(g, cfg);
+  }
+  // 9.7.1 Continuous Journey 2.0: melding vóór vertrek (eindbestemming, speelbaar einde, kopmaken) en volgend deel vooraf laden
+  throughStarted(g, cfg) {
+    const T = g.through; if (!T?.plan) return; const P = T.plan, L = P.legs, nx = L[T.legIdx + 1], run = g.playerRun;
+    if (cfg.carry) { const leg = L[T.legIdx]; if (leg.reverseAtStart) this.ui.toast('↩ ' + t('thr.cabChange', { st: g.startStation?.name || '' }), 'info'); }
+    else if (!P.reachable) this.ui.toast('⚠ ' + t('thr.unreach', { dest: P.finalDest, why: P.reason || '', end: P.playableEnd || '' }), 'warn');
+    else if (L.length > 1) this.ui.toast('🚆 ' + t('thr.plan', { train: run?.id || '', dest: P.finalDest, n: L.length, end: P.playableEnd || '', rev: (P.reversals || []).map(r => t('thr.rev', { st: L.find(x => x.from === r.station)?.startName || r.station })).join('') }), 'info');
+    if (nx) { try { preloadRoute(nx.id); } catch (e) { console.warn('preload', e.message); } }
+  }
+  // overgang naar het volgende deel tijdens de halte: zelfde trein, treinnummer, bestemming, fysica, energie, reizigers en rapport
+  async handover() {
+    const old = this.game, T = old?.through; if (!old || !T || this._handing) return; const next = T.plan.legs[T.legIdx + 1]; if (!next) return;
+    this._handing = true;
+    try {
+      const p = old.playerTrain, inf = old.infra; const nm = (id) => id ? inf.stationById[id]?.name || null : null;
+      const carry = { phys: p.phys.snapshot(), boiler: p.boiler?.snapshot?.() || null, comfortPenalty: p.phys.comfortPenalty || 0, odometer: p.odometer || 0, delay: Math.max(0, p.delay || 0), report: old.report?.snapshot?.() || null,
+        pax: (p.pax || []).map(q => ({ ...q, dName: q.dName ?? nm(q.d), xName: q.xName ?? nm(q.x) })), cabChange: !!next.reverseAtStart, at: p.run.stops[p.run.stops.length - 1]?.name || '', legFrom: T.legIdx };
+      const through = { ...T, legIdx: T.legIdx + 1 }; registerThrough(this.data, through);
+      const wx = old.weather.snapshot();
+      const cfg = { ...old.cfg, route: next.id, from: next.from, to: next.to, dir: next.dir, time: Math.round(old.time), weather: old.cfg.weather === 'live' ? 'live' : wx.type, season: wx.season, dynamicWeather: wx.dynamic, dayOfYear: old.day,
+        restore: undefined, tutorial: false, through, carry, prepTime: next.reverseAtStart ? 300 : 90, trainId: old.cfg.trainId, handoverText: t('thr.loading', { name: next.endName || next.id }) };
+      const msg = t('thr.handover', { st: carry.at, train: p.run.id, dest: T.plan.finalDest, next: next.endName || '' });
+      old.dispose(); try { old.r?.renderer?.dispose?.(); } catch (e) { /* al vrijgegeven */ } this.ui.closeModal?.();
+      await this.start(cfg); this.ui.toast('🚆 ' + msg, 'info');
+    } finally { this._handing = false; }
   }
   // 5.0 doorreizen: aansluitende route laden vanaf het huidige station, zonder hoofdmenu (wereld wordt opnieuw opgebouwd)
   async transfer(opt) {

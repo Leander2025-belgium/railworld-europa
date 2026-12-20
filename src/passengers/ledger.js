@@ -44,7 +44,7 @@ export class PaxLedger {
   pickDest(t, fromIdx, r) {
     const st = t.run.stops; const cand = []; let W = 0;
     for (let i = fromIdx + 1; i < st.length; i++) { const w = this.weight(st[i], i === st.length - 1); if (w > 0) { cand.push([i, w]); W += w; } }
-    if (t.run.endEdge) { const w = 4; cand.push([-1, w]); W += w; } // reist verder dan het routegebied
+    if (t.run.endEdge || t.run.throughNext) { const w = 4; cand.push([-1, w]); W += w; } // reist verder dan het routegebied (9.7.1: of dan dit deel van een doorgaande dienst)
     if (!cand.length) return null; let x = r() * W; for (const [i, w] of cand) { x -= w; if (x <= 0) return i; } return cand[cand.length - 1][0];
   }
   // overstapbestemming: een station dat een andere rit vanaf `stationId` bedient en dat deze trein niet meer aandoet
@@ -114,7 +114,7 @@ export class PaxLedger {
   doorsOpen(t) {
     if (!t.pax) this.seed(t); const here = this.stationOf(t); t.lastAlight = []; if (!here || t.run.freight) return;
     if (t._paxAt === t.stopIdx) return; t._paxAt = t.stopIdx; // één keer per halte (bv. deur heropend)
-    const { stop, st } = here; const T = this.traffic.time; const final = t.stopIdx >= t.run.stops.length - 1 && !t.run.endEdge;
+    const { stop, st } = here; const T = this.traffic.time; const final = t.stopIdx >= t.run.stops.length - 1 && !t.run.endEdge && !t.run.throughNext; // 9.7.1: overgang naar het volgende deel = geen eindpunt
     const out = this.alightingAt(t, st.id, final);
     for (const p of out) { this.unseat(t, p); p.state = 'alighted'; if (p.x === st.id && p.d) { p.x = null; p.o = st.id; p.state = 'transfer'; const w = this.waiting.get(st.id) || []; w.push({ pax: p, since: T, visual: false }); this.waiting.set(st.id, w); this.stats.transfers++; } else this.stats.alighted++; }
     t.pax = t.pax.filter(p => !out.includes(p)); t.lastAlight = out;

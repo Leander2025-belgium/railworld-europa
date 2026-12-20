@@ -766,5 +766,17 @@
  "day.weekday": "Jour ouvrable",
  "day.saturday": "Samedi",
  "day.sunday": "Dimanche / férié",
- "weather.incoming": "Alerte météo : {type} approche (≈ {min} min). Adhérence et visibilité réduites."
+ "weather.incoming": "Alerte météo : {type} approche (≈ {min} min). Adhérence et visibilité réduites.",
+ "thr.plan": "Train direct {train} → {dest} : {n} sections, jouable jusqu'à {end}{rev}.",
+ "thr.rev": " · rebroussement à {st}",
+ "thr.unreach": "La destination {dest} n'est pas jouable ({why}). Ce trajet se termine à {end}.",
+ "thr.handover": "{st} : {train} continue vers {dest} – section suivante : {next}.",
+ "thr.cabChange": "Rebroussement à {st} : changement de cabine.",
+ "thr.loading": "Passage à la section suivante : {name}",
+ "thr.section": "jouable jusqu'à",
+ "thr.transition": "transition",
+ "thr.reverse": "rebroussement",
+ "thr.leg": "section {i}/{n}",
+ "svc.changed": "destination modifiée",
+ "svc.notPlayable": "destination hors de la zone jouable"
 }

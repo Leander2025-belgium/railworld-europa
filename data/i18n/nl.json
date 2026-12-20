@@ -811,5 +811,17 @@
  "day.weekday": "Werkdag",
  "day.saturday": "Zaterdag",
  "day.sunday": "Zon- en feestdag",
- "weather.incoming": "Weerwaarschuwing: {type} nadert (± {min} min). Houd rekening met minder adhesie en zicht."
+ "weather.incoming": "Weerwaarschuwing: {type} nadert (± {min} min). Houd rekening met minder adhesie en zicht.",
+ "thr.plan": "Doorgaande dienst {train} → {dest}: {n} delen, speelbaar tot {end}{rev}.",
+ "thr.rev": " · kopmaken in {st}",
+ "thr.unreach": "Eindbestemming {dest} is niet speelbaar ({why}). Deze rit eindigt in {end}.",
+ "thr.handover": "{st}: {train} rijdt verder naar {dest} – volgend deel: {next}.",
+ "thr.cabChange": "Kopmaken in {st}: stuurpost gewisseld, rijrichting omgekeerd.",
+ "thr.loading": "Overgang naar volgend deel: {name}",
+ "thr.section": "speelbaar tot",
+ "thr.transition": "overgang",
+ "thr.reverse": "kopmaken",
+ "thr.leg": "deel {i}/{n}",
+ "svc.changed": "gewijzigde bestemming",
+ "svc.notPlayable": "eindbestemming buiten het speelbare gebied"
 }

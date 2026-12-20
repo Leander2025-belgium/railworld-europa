@@ -1,0 +1,9 @@
+{
+  "note": "9.7.1: echte kopstations (sporen eindigen in stootjukken). Een doorgaande dienst moet hier keren. Routes waarvan het tracé dwars door zo'n station loopt, zijn een datafout (zie tools/routegen/terminus971.mjs) en worden niet voor doorgaande ritten gebruikt.",
+  "stations": {
+    "frankfurt-main-hbf": "Frankfurt (Main) Hauptbahnhof",
+    "frankfurt-main-hauptbahnhof": "Frankfurt (Main) Hauptbahnhof",
+    "munchen-hauptbahnhof": "München Hauptbahnhof",
+    "munchen-hbf": "München Hauptbahnhof"
+  }
+}

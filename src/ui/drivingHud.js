@@ -7,6 +7,7 @@
 import { t } from '../core/i18n.js';
 import { fmtTime, fmtDist } from '../core/util.js';
 import { aspectLabel } from '../signalling/protection.js';
+import { serviceInfo, serviceLine } from '../gameplay/serviceInfo.js';
 
 export const HUD_MODES = ['extended', 'compact', 'cab'];
 const legacy = { full: 'extended', minimal: 'compact' };
@@ -175,7 +176,9 @@ export class DrivingHud {
     if (m === 'compact' || m === 'cab') el.compact.innerHTML = `<div><span>${tt('hud.nextLimit', 'Volgende beperking')}</span> <b>${limTxt}</b></div><div><span>${tt('hud.signal', 'Sein')}</span> <b>${sigTxt}</b></div>` +
       (ns ? `<div><span>${tt('dh.nextStop', 'Volgende halte')}</span> <b>${esc(ns.name)}</b> · ${fmtDist(Math.max(0, H.stop?.dist ?? ns.dist))} · ${fmtClock(ns.arr ?? ns.dep)} <b class="${(H.delay || 0) >= 60 ? 'bad' : 'ok'}">${delayTxt(H.delay)}</b></div>` : `<div>${tt('hud.noStop', 'Geen halte meer')}</div>`);
     if (m === 'compact') { this.drawProfile(g, false); return; }
-    el.train.innerHTML = `<b>${esc(T.id || '')}</b> → <b>${esc(T.dest || '')}</b> <small>${esc(T.type || '')}</small>`;
+    { const si = serviceInfo(g), sl = serviceLine(si, t); // 9.7.1 Destination Intelligence: zelfde bron als displays en omroepen
+      const h = `<b>${esc(si?.trainNo || T.id || '')}</b> → <b>${esc(si?.finalDest || T.dest || '')}</b> <small>${esc(T.type || '')}</small>` + (sl ? `<div class="dh-svc"><small>${esc(sl)}</small></div>` : '');
+      if (h !== this._trainH) { el.train.innerHTML = h; this._trainH = h; } }
     el.next.innerHTML = ns ? `<div class="dh-nname">${esc(ns.name)} <small>${tt('hud.track', 'spoor')} ${esc(ns.track)}</small></div>
       <div class="dh-grid"><span>${tt('dh.dist', 'Afstand')}</span><b>${fmtDist(Math.max(0, H.stop?.dist ?? ns.dist))}</b><span>${tt('dh.schedArr', 'Gepland')}</span><b>${fmtClock(ns.arr ?? ns.dep)}</b><span>${tt('dh.expArr', 'Verwacht')}</span><b>${fmtClock(ns.eta)}</b><span>${tt('dh.delay', 'Vertraging')}</span><b class="${(H.delay || 0) >= 60 ? 'bad' : 'ok'}">${delayTxt(H.delay)}</b></div>` : `<div class="dh-nname">${tt('hud.noStop', 'Geen halte meer')}</div>`;
     el.ahead.innerHTML = `<div><span>${tt('dh.curLimit', 'Toegestaan')}</span> <b>${kmh(lim)} km/h</b> <small>${gov ? esc(sourceLabel(gov)) : ''}</small></div><div><span>${tt('hud.nextLimit', 'Volgende beperking')}</span> <b>${limTxt}</b></div><div><span>${tt('hud.signal', 'Volgend sein')}</span> <b>${sigTxt}</b></div>`;
