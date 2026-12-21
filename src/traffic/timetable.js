@@ -101,6 +101,7 @@ export function generateTimetable(ctx, ttJson, catalog, opts = {}) {
     }
   }
   runs.sort((a, b) => a.spawnTime - b.spawnTime);
+  uniqueRunIds(runs);
   return runs;
 }
 // rit uit een echte dienstregeling: tr = { num, origin, dest, t: [[arr|null, dep|null], ...] } (seconden na middernacht, per halte van dl.stops)
@@ -119,3 +120,13 @@ export function realRun(line, dl, tr, stops, prof, types, rng, startEdge, contEn
 }
 // positie volgens dienstregelingprofiel op tijd T
 export function profilePos(run, T) { const p = run.profile; if (T <= p[0][0]) return { s: p[0][1], v: 0 }; for (let i = 1; i < p.length; i++) if (p[i][0] >= T) { const a = p[i - 1], b = p[i]; const f = (T - a[0]) / Math.max(1e-6, b[0] - a[0]); return { s: a[1] + (b[1] - a[1]) * f, v: Math.abs(b[1] - a[1]) / Math.max(1e-6, b[0] - a[0]) }; } return null; }
+
+// 9.8: unieke trein-id's. In een samengestelde reis (continental.composeTimetable) kunnen twee segmentdienstregelingen
+// hetzelfde treinnummer gebruiken (bv. ICE 15 Brussel–Köln en ICE 15 Köln–Frankfurt). Rijwegen, bezetting en de
+// treindienstleider zoeken treinen op id; bij een dubbele id gaf releaseRoutes de rijweg van de verkeerde trein vrij en
+// bleef een trein eindeloos voor een inrijsein staan (gemeten op Brussel → Frankfurt). Latere dubbels krijgen een achtervoegsel.
+export function uniqueRunIds(runs) {
+  const seen = new Map();
+  for (const r of runs) { const n = seen.get(r.id) || 0; seen.set(r.id, n + 1); if (n) { r.idBase = r.id; r.id = r.id + '-' + (n + 1); } }
+  return runs;
+}
