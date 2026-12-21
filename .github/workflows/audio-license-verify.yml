@@ -1,0 +1,30 @@
+# 9.8 Sound Engine 2.0: licentieregister van alle geluidsopnames controleren, ook ONLINE tegen de MediaWiki-API van
+# Wikimedia Commons (vanuit de ontwikkelcontainer is Commons rate-limited; offline controle draait in npm test).
+# Start: Actions → "Audio: licenties controleren" → Run workflow. Faalt als een licentie of maker op Commons gewijzigd is.
+name: "Audio: licenties controleren"
+on:
+  workflow_dispatch:
+  push:
+    paths: ['assets/audio/manifest.json']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Offline + online controle
+        run: python3 tools/audio/verify_licenses.py --online --out audio-licenses.json
+      - name: Overzicht
+        if: always()
+        run: |
+          python3 - <<'E' >> "$GITHUB_STEP_SUMMARY"
+          import json
+          r = json.load(open('audio-licenses.json'))
+          print(f"**{len(r['sounds'])} opnames, {r['problems']} problemen**\n\n| id | licentie | Commons nu | problemen |\n|---|---|---|---|")
+          for s in r['sounds']: print(f"| {s['id']} | {s['license']} | {(s.get('online') or {}).get('license', '–')} | {'; '.join(s['problems']) or 'ok'} |")
+          E
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: audio-licenses, path: audio-licenses.json }

@@ -1,5 +1,6 @@
 import { leafFactor } from '../weather/weather5.js';
 import { roomFor } from '../audio/acoustics.js';
+import { room98, trackContext, trackEvents, axleOffsets } from '../audio/soundEngine2.js';
 import { coastFactor, birdFactor } from '../audio/ambience.js';
 import * as LIC from '../platform/license.js';
 import { CityLife } from '../city/cityLife.js';
@@ -477,20 +478,36 @@ export class Game {
     const snowNow = this.weather.snowCover > 0.45 ? 1 : 0; if (snowNow !== (this.snowState ?? snowNow)) { this.world.setSeason(this.weather.season, snowNow ? this.weather.snowCover : 0); }
     this.snowState = snowNow;
   }
+  // 9.8 Sound Engine 2.0: wielslag op ECHTE posities (wissels uit OSM, geïsoleerde lassen bij seinen); luisterauto = cabine of rijtuig van de speler
+  trackEv98(ft, inside) {
+    const R = this.route; if (!R || !this.infra) return null;
+    if (this._tc98?.R !== R) { const c = trackContext(R, this.infra, { vmax: Math.max(0, ...(R.data?.speedProfile || []).map(x => x.kmh || 0)) || 160 }); const neg = (a) => a.map(x => -x).sort((p, q) => p - q); this._tc98 = { R, pos: c, neg: { ...c, points: neg(c.points), irj: neg(c.irj) }, prev: null }; }
+    const T = this._tc98, sgn = (ft.dir || 1) < 0 ? -1 : 1, sNow = sgn * ft.sFront, id = ft.id + ':' + sgn;
+    const prev = T.prevId === id ? T.prev : null; T.prev = sNow; T.prevId = id; if (prev == null || !(sNow > prev) || sNow - prev > 80) return null;
+    const car = inside === 'interior' ? Math.max(0, this.player?.space?.ci ?? 0) : 0;
+    const off = axleOffsets().map(o => o + car * 26.4); this.trackStats98 = this.trackStats98 || { frog: 0, irj: 0, joint: 0 };
+    const ev = trackEvents(sgn > 0 ? T.pos : T.neg, prev, sNow, off); for (const e of ev) this.trackStats98[e.kind]++; return ev;
+  }
+  // 9.8: binnenrijdende trein aan het perron van de speler → echte aankomstopname (één keer per aankomst)
+  arrival98(v, rel) {
+    const P = this.player; if (P?.space?.kind !== 'station' || !audio.S) return; const sim = v.sim, ph = sim.phys; if (!ph) return;
+    const kmh = Math.abs(ph.v) * 3.6, d = Math.hypot(rel.x, rel.z); this._arr98 = this._arr98 || new Map(); const last = this._arr98.get(sim.id) || 0, now = performance.now();
+    if (kmh > 15 && kmh < 70 && d < 260 && ph.ctl?.brake > 0.1 && now - last > 120000) { if (audio.arrival(rel)) this._arr98.set(sim.id, now); }
+  }
   updateAudio(dt) {
     const ft = this.focusTrain(); const inside = this.camMode === 'cab' ? 'cab' : (this.player?.space?.kind === 'car' ? 'interior' : this.player?.space?.kind === 'station' ? 'station' : 'outside');
     audio.setSpace(inside);
-    { const P = this.player, sv = P?.space?.kind === 'station' ? P.space.sv : null; audio.setRoom?.(roomFor({ space: inside, tunnel: this.tunnelF || 0, under: !!sv && P.p.y < -1.5, hall: !!sv && (sv.style?.canopy === 'hall' || (!!sv.landmark && Math.abs(P.p.x) > sv.st.platLen / 2)) })); } // 9.7 Sound 6.0
+    { const P = this.player, sv = P?.space?.kind === 'station' ? P.space.sv : null; audio.setRoom?.(room98({ deck: this.player?.space?.kind === 'car' ? (this.player.deck ?? (this.player.p?.y > 1.9 ? 1 : this.player.p?.y < 0.4 && this.player.space?.car?.decks ? -1 : 0)) : 0, space: inside, tunnel: this.tunnelF || 0, under: !!sv && P.p.y < -1.5, hall: (this._hall98 = !!sv && (sv.style?.canopy === 'hall' || (!!sv.landmark && Math.abs(P.p.x) > sv.st.platLen / 2))) })); } // 9.7 Sound 6.0
     // 9.6.2: kust (Oostende e.a.: branding + meeuwen), vogels overdag, voetstappen. Kust/vogels elke 2 s herberekend.
     if (!(this._ambT > 0)) { const cs = this.world?.camS ?? 0; this._amb = { coast: coastFactor(this.infra.stations, cs), birds: birdFactor(this.r.nightF || 0, this.weather.s.rain || 0, this.weather.s.wind || 0, this.tunnelF || 0) }; this._ambT = 2; } this._ambT -= dt; const amb = this._amb;
     { const P = this.player; if (P?.space && !P.sitting && (P.space.kind === 'station' || P.space.kind === 'car' || P.space.kind === 'city')) audio.footsteps?.(dt, P.speed || 0, P.space.kind); }
-    if (ft) { const ph = ft.phys; const near = inside === 'outside' ? clamp(80 / Math.max(10, this.camera.position.distanceTo(this.views.get(ft.id)?.cars[0].g.position || this.camera.position)), 0.05, 1) : 1; const stn = this.infra.stations.find(s => Math.abs(s.s - ft.sFront) < s.platLen / 2 + s.maxTrans); audio.update(dt, { v: ph.v, trac: ph.trac, brake: ph.ctl.brake, ed: ph.F.ed, sound: ft.spec.sound, radius: this.route.radiusAt(ft.sFront), inSwitch: !!(stn && Object.values(ft.assign).some(tr => !tr.main && Math.abs(ft.sFront - tr.sA) < 60)), releasing: ph.c > 0.3 && ph.ctl.brake < 0.05, near, rain: this.weather.s.rain, windWeather: this.weather.s.wind, stationNear: this.player?.space?.kind === 'station' ? 1 : 0, safety: ft.boiler?.safety, compressor: ft === this.playerTrain && !!this.startup?.comp, tunnel: this.route.tunnelDepth ? this.route.tunnelDepth(ft.sFront) : 0, ...amb }); }
+    if (ft) { const ph = ft.phys; const near = inside === 'outside' ? clamp(80 / Math.max(10, this.camera.position.distanceTo(this.views.get(ft.id)?.cars[0].g.position || this.camera.position)), 0.05, 1) : 1; const stn = this.infra.stations.find(s => Math.abs(s.s - ft.sFront) < s.platLen / 2 + s.maxTrans); audio.update(dt, { v: ph.v, trac: ph.trac, brake: ph.ctl.brake, ed: ph.F.ed, sound: ft.spec.sound, radius: this.route.radiusAt(ft.sFront), inSwitch: !!(stn && Object.values(ft.assign).some(tr => !tr.main && Math.abs(ft.sFront - tr.sA) < 60)), releasing: ph.c > 0.3 && ph.ctl.brake < 0.05, near, rain: this.weather.s.rain, windWeather: this.weather.s.wind, stationNear: this.player?.space?.kind === 'station' ? 1 : 0, safety: ft.boiler?.safety, compressor: ft === this.playerTrain && !!this.startup?.comp, tunnel: this.route.tunnelDepth ? this.route.tunnelDepth(ft.sFront) : 0, ...amb, spec: ft.spec, trackEv: this.trackEv98(ft, inside), bridge: !!this.route.bridgeAt?.(ft.sFront), wet: this.weather.s.wet ?? Math.min(1, (this.weather.s.rain || 0) * 1.5), storm: !!this.weather.s.storm || (this.weather.s.rain || 0) > 0.75, hall: this._hall98, weather98: { windKmh: this.weather.s.windKmh, wind: this.weather.s.wind, gustKmh: this.weather.s.gustKmh, rain: this.weather.s.rain, storm: !!this.weather.s.storm || (this.weather.s.rain || 0) > 0.75, snowCover: this.weather.s.snowCover } }); }
     else audio.update(dt, { ...amb, v: 0, trac: 0, brake: 0, sound: 'emu', near: 0, rain: this.weather.s.rain, windWeather: this.weather.s.wind, stationNear: this.player?.space?.kind === 'station' ? 1 : 0 });
     // ruimtelijke AI-treinen
     const camW = this.cameraWorld(); let n = 0; const fwd = new THREE.Vector3(); this.camera.getWorldDirection(fwd); audio.listener(null, fwd, this.camera.up);
     // 9.6.2 geluidsculling: de 6 dichtstbijzijnde AI-treinen binnen 900 m; verder weg wordt de bron vrijgegeven (vroeger: de eerste 6 in lijstvolgorde, en bronnen bleven op hun laatste volume hangen)
     const cand = []; for (const [id, v] of this.views) { if (v.sim === ft) continue; const c = v.cars[Math.floor(v.cars.length / 2)].g.position; const d2 = c.distanceToSquared(this.camera.position); if (d2 < 900 * 900) cand.push([d2, id, v]); } cand.sort((a, b) => a[0] - b[0]); const keepAI = new Set(cand.slice(0, 6).map(e => e[1])); audio.cullAI?.(keepAI);
-    for (const [, id, v] of cand.slice(0, 6)) { const c = v.cars[Math.floor(v.cars.length / 2)].g.position; const rel = c.clone().sub(this.camera.position); const vel = new THREE.Vector3(1, 0, 0).applyQuaternion(v.cars[0].g.quaternion).multiplyScalar(v.sim.phys.v * v.sim.dir * (v.cars[0].g.quaternion ? 1 : 1)); const radial = -vel.dot(rel.clone().normalize()) * Math.sign(v.sim.dir); audio.updateAI(id, rel, v.sim.phys.v, radial, v.sim.run.freight ? 'freight' : 'pax'); }
+    for (const [, id, v] of cand.slice(0, 6)) { const c = v.cars[Math.floor(v.cars.length / 2)].g.position; const rel = c.clone().sub(this.camera.position); const vel = new THREE.Vector3(1, 0, 0).applyQuaternion(v.cars[0].g.quaternion).multiplyScalar(v.sim.phys.v * v.sim.dir * (v.cars[0].g.quaternion ? 1 : 1)); void vel; audio.updateAI(id, rel, v.sim.phys.v, null, v.sim.run.freight ? 'freight' : 'pax'); this.arrival98?.(v, rel); } // 9.8: Doppler uit de afstandsverandering (vroeger: richtingsteken dubbel toegepast)
     // 9.0: overwegsignalen in de buurt (echte opnames, ruimtelijk)
     if (audio.S) { const cp = this.camera.position, wp = new THREE.Vector3(); for (const ch of this.world.chunks.values()) if (ch.ready && ch.dyn) for (const c of ch.dyn.crossings) { c.g.getWorldPosition(wp); const rel = wp.sub(cp); if (rel.lengthSq() < 700 * 700) audio.crossing(c, rel); } audio.pruneCrossings(); }
     this.lastDt = dt;

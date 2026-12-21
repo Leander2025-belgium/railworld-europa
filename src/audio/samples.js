@@ -2,14 +2,30 @@
 // Laagt echte geluidsopnames bovenop de synthetische geluidsmotor: loops (rollen, regen, vogels, station, stad)
 // worden via playbackRate/gain aan de simulatie gekoppeld; eenmalige klanken (hoorn, overweg) als one-shots.
 export class SampleBank {
-  constructor() { this.buf = new Map(); this.meta = new Map(); this.loops = new Map(); this.ready = false; }
-  async load(ctx, base = 'assets/audio/') {
-    this.ctx = ctx;
+  constructor() { this.buf = new Map(); this.meta = new Map(); this.loops = new Map(); this.ready = false; this.pending = new Map(); this.lastUse = new Map(); this.stats = { loads: 0, evictions: 0, bytes: 0 }; }
+  // stream=false (standaard): alles laden zoals vroeger. 9.8 stream=true: alleen het manifest; opnames komen via ensure().
+  async load(ctx, base = 'assets/audio/', { stream = false } = {}) {
+    this.ctx = ctx; this.base = base;
     let man; try { const r = await fetch(base + 'manifest.json'); if (!r.ok) return false; man = await r.json(); } catch (e) { return false; }
-    await Promise.all((man.sounds || []).map(async s => {
-      try { const r = await fetch(base + s.file); if (!r.ok) return; const ab = await r.arrayBuffer(); const b = await ctx.decodeAudioData(ab); this.buf.set(s.id, b); this.meta.set(s.id, s); } catch (e) { }
-    }));
+    for (const s of man.sounds || []) this.meta.set(s.id, s);
+    if (stream) { this.streaming = true; this.ready = this.meta.size > 0; return this.ready; }
+    await Promise.all((man.sounds || []).map(s => this.fetchOne(s.id)));
     this.ready = this.buf.size > 0; return this.ready;
+  }
+  async fetchOne(id) {
+    if (this.buf.has(id)) return true; if (this.pending.has(id)) return this.pending.get(id); const s = this.meta.get(id); if (!s) return false;
+    const pr = (async () => { try { const r = await fetch(this.base + s.file); if (!r.ok) return false; const ab = await r.arrayBuffer(); const b = await this.ctx.decodeAudioData(ab); this.buf.set(id, b); this.stats.loads++; this.stats.bytes += (b.length || 0) * (b.numberOfChannels || 1) * 4; return true; } catch (e) { return false; } finally { this.pending.delete(id); } })();
+    this.pending.set(id, pr); return pr;
+  }
+  // 9.8 audiostreaming: laadt wat nodig is, geeft opnames vrij die langer dan idleS niet nodig waren (lopende loops worden gestopt).
+  ensure(ids, now = Date.now() / 1000, idleS = 90) {
+    for (const id of ids) { if (!this.meta.has(id)) continue; this.lastUse.set(id, now); if (!this.buf.has(id)) this.fetchOne(id); }
+    if (!this.streaming) return;
+    for (const [id, b] of [...this.buf]) {
+      if (ids.has ? ids.has(id) : ids.includes(id)) continue; if (now - (this.lastUse.get(id) ?? now) < idleS) continue;
+      for (const [k, L] of [...this.loops]) if (k.startsWith(id + '@')) { try { L.src.stop(); L.g.disconnect(); } catch (e) { } this.loops.delete(k); }
+      this.buf.delete(id); this.lastUse.delete(id); this.stats.evictions++; this.stats.bytes -= (b.length || 0) * (b.numberOfChannels || 1) * 4;
+    }
   }
   has(id) { return this.buf.has(id); }
   ids(role) { return [...this.meta.values()].filter(m => m.role === role || (role.endsWith('*') && m.role.startsWith(role.slice(0, -1)))).map(m => m.id); }

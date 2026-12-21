@@ -2,6 +2,26 @@
  "version": 1,
  "sounds": [
   {
+   "id": "arrival_platform",
+   "role": "arrival_platform",
+   "loop": false,
+   "gainDb": 0,
+   "license": "CC-BY-4.0",
+   "author": "Work With Sounds / Werstas",
+   "source": "https://commons.wikimedia.org/wiki/File%3AWWS_TrainStoppingAtTheTrainStation.ogg – IC-trein rijdt binnen en stopt aan een overkapt perron (Tampere), opname op het perron",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/9/9d/WWS_TrainStoppingAtTheTrainStation.ogg",
+   "file": "arrival_platform.m4a",
+   "sha256": "507b5249e9e613ec633b5bea57ad1cbf6f51ec2852dc3b034dc00838c7a15a6a",
+   "sourceSha256": "06746a387a2995595b99da5c3f43b2008681fc98fadf6ad513d9a4226973f179",
+   "sourceFile": "WWS_TrainStoppingAtTheTrainStation.ogg",
+   "changes": [
+    "knippen 10.00 s + 28 s",
+    "mono 48 kHz",
+    "luidheid -16 LUFS (EBU R128)",
+    "fade 15 ms"
+   ]
+  },
+  {
    "id": "crossing_be",
    "role": "crossing_be",
    "loop": true,
@@ -102,6 +122,26 @@
    ]
   },
   {
+   "id": "platform_ambience",
+   "role": "platform_ambience",
+   "loop": true,
+   "gainDb": 0,
+   "license": "CC-BY-3.0",
+   "author": "inchadney",
+   "source": "https://commons.wikimedia.org/wiki/File%3A159465_inchadney_berlin-ostbahnhof.ogg – perronsfeer Berlin Ostbahnhof (binaurale opname)",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/3/3b/159465_inchadney_berlin-ostbahnhof.ogg",
+   "file": "platform_ambience.m4a",
+   "sha256": "9498f3794d694bf84705946d50380e1f4c021939c0bc6c8a93c8affdc05e42d8",
+   "sourceSha256": "7f609798f3730a967dec48011deee8f4f42fa583bcd5d62d6c2abee7061ee9f7",
+   "sourceFile": "159465_inchadney_berlin-ostbahnhof.ogg",
+   "changes": [
+    "knippen 220.00 s + 45 s",
+    "mono 48 kHz",
+    "luidheid -20 LUFS (EBU R128)",
+    "loop-crossfade 0,4 s"
+   ]
+  },
+  {
    "id": "rain_roof",
    "role": "rain_roof",
    "loop": true,
@@ -122,6 +162,26 @@
    ]
   },
   {
+   "id": "rain_window",
+   "role": "rain_window",
+   "loop": true,
+   "gainDb": 0,
+   "license": "PD",
+   "author": "cori",
+   "source": "https://commons.wikimedia.org/wiki/File%3ARain_against_the_window.ogg – regen tegen een ruit (cabine: voorruit)",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/4/41/Rain_against_the_window.ogg",
+   "file": "rain_window.m4a",
+   "sha256": "32a4f16f12fc537407f29b03456a3e3244b8afaa6b7b33da2634a93d2d984deb",
+   "sourceSha256": "85be295e9936fbf003ae5dbc0e106b77e60854ea4b19bfb7b232420f291a737e",
+   "sourceFile": "Rain_against_the_window.ogg",
+   "changes": [
+    "knippen 14.00 s + 30 s",
+    "mono 48 kHz",
+    "luidheid -20 LUFS (EBU R128)",
+    "loop-crossfade 0,4 s"
+   ]
+  },
+  {
    "id": "ride_emu",
    "role": "ride_emu",
    "loop": true,
@@ -136,6 +196,26 @@
    "sourceFile": "ride_emu.flac",
    "changes": [
     "knippen 22.00 s + 30.0 s",
+    "mono 48 kHz",
+    "luidheid -20 LUFS (EBU R128)",
+    "loop-crossfade 0,4 s"
+   ]
+  },
+  {
+   "id": "ride_loco",
+   "role": "ride_loco",
+   "loop": true,
+   "gainDb": 0,
+   "license": "PD",
+   "author": "stephan",
+   "source": "https://commons.wikimedia.org/wiki/File%3AComplete_train_ride_4_minutes.ogg – rijgeluid in een getrokken rijtuig",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/a/a2/Complete_train_ride_4_minutes.ogg",
+   "file": "ride_loco.m4a",
+   "sha256": "50761d0c5643d9c986cc27c0c72ac1541607e11736636d8a00e3a5c484278f69",
+   "sourceSha256": "f97d0ed990b7024faf5935438fea5e682cd47aed2e765371fb5a618776e0aff3",
+   "sourceFile": "Complete_train_ride_4_minutes.ogg",
+   "changes": [
+    "knippen 60.00 s + 45 s",
     "mono 48 kHz",
     "luidheid -20 LUFS (EBU R128)",
     "loop-crossfade 0,4 s"
@@ -182,6 +262,46 @@
    ]
   },
   {
+   "id": "steam_release",
+   "role": "steam_release",
+   "loop": true,
+   "gainDb": 0,
+   "license": "CC-BY-4.0",
+   "author": "Work With Sounds / Technical Museum of Slovenia",
+   "source": "https://commons.wikimedia.org/wiki/File%3AWWS_SteamlocomotiveS06-018Steamrelease.ogg – stoom afblazen (cilinderkranen), JŽ 06-018",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/6/62/WWS_SteamlocomotiveS06-018Steamrelease.ogg",
+   "file": "steam_release.m4a",
+   "sha256": "b847280dbda220ad03d58879a9dada1d64aa65c58dac8082bfcfa4e2733c464f",
+   "sourceSha256": "e9f9f592313a4d7fce9715821a45e68d0bbe8708a00cf4a3a2fbb9fd591effd0",
+   "sourceFile": "WWS_SteamlocomotiveS06-018Steamrelease.ogg",
+   "changes": [
+    "knippen 4.00 s + 20 s",
+    "mono 48 kHz",
+    "luidheid -20 LUFS (EBU R128)",
+    "loop-crossfade 0,4 s"
+   ]
+  },
+  {
+   "id": "thunder",
+   "role": "thunder",
+   "loop": false,
+   "gainDb": 0,
+   "license": "PD",
+   "author": "User:Caesar",
+   "source": "https://commons.wikimedia.org/wiki/File%3ARain_and_thunder.ogg – donderslag met regen",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/4/42/Rain_and_thunder.ogg",
+   "file": "thunder.m4a",
+   "sha256": "328770587f5ab8e87a66b1c24fba9970aaa25e31e2265860c3729fc79c67089c",
+   "sourceSha256": "cbfd7b7504bc4e53d6e56ac8d933ba56f97cc28f15a46800c74c2d8eccb3fa89",
+   "sourceFile": "Rain_and_thunder.ogg",
+   "changes": [
+    "knippen 3.00 s + 7 s",
+    "mono 48 kHz",
+    "luidheid -16 LUFS (EBU R128)",
+    "fade 15 ms"
+   ]
+  },
+  {
    "id": "traction_motor",
    "role": "traction_motor",
    "loop": true,
@@ -196,6 +316,46 @@
    "sourceFile": "traction_motor.flac",
    "changes": [
     "knippen 0.20 s + 3.0 s",
+    "mono 48 kHz",
+    "luidheid -20 LUFS (EBU R128)",
+    "loop-crossfade 0,4 s"
+   ]
+  },
+  {
+   "id": "tram_doors",
+   "role": "tram_doors",
+   "loop": false,
+   "gainDb": 0,
+   "license": "CC-BY-4.0",
+   "author": "Work With Sounds / Museum of Municipal Engineering",
+   "source": "https://commons.wikimedia.org/wiki/File%3AWWS_102Ntramdoors.ogg – automatische tramdeuren openen/sluiten (102N, Krakau)",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/1/19/WWS_102Ntramdoors.ogg",
+   "file": "tram_doors.m4a",
+   "sha256": "59ceef655f32f8df262972f4c253e1cf7b577dc6fe58df5cafc6a4d0d9f7e5f4",
+   "sourceSha256": "eca0caa0fffeb9e7fd62e1efd5e27fab2d197bfaf21b4af03978ff97b9ebe8b2",
+   "sourceFile": "WWS_102Ntramdoors.ogg",
+   "changes": [
+    "knippen 11.00 s + 4 s",
+    "mono 48 kHz",
+    "luidheid -16 LUFS (EBU R128)",
+    "fade 15 ms"
+   ]
+  },
+  {
+   "id": "tram_interior",
+   "role": "tram_interior",
+   "loop": true,
+   "gainDb": 0,
+   "license": "CC-BY-4.0",
+   "author": "Work With Sounds / Museum of Municipal Engineering",
+   "source": "https://commons.wikimedia.org/wiki/File%3AWWS_Type4Ntramcarinterior.ogg – interieur tram type 4N tijdens de rit (Krakau)",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/0/04/WWS_Type4Ntramcarinterior.ogg",
+   "file": "tram_interior.m4a",
+   "sha256": "f11068524bb267e009b52440a19211461791549c8fa2be9b7c99e6c72ad57e92",
+   "sourceSha256": "430c55eac66abd1f6b6b16d3ef771ec163c3909d5f56dc2dd77555b0654e2511",
+   "sourceFile": "WWS_Type4Ntramcarinterior.ogg",
+   "changes": [
+    "knippen 10.00 s + 40 s",
     "mono 48 kHz",
     "luidheid -20 LUFS (EBU R128)",
     "loop-crossfade 0,4 s"

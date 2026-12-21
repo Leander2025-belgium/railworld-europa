@@ -9,7 +9,12 @@ export const ROOMS = {
   platform: { rt60: 0.7, wet: 0.08, damp: 0.45, pre: 0.012 },       // perron onder luifel: half open
   hall: { rt60: 2.6, wet: 0.26, damp: 0.3, pre: 0.035 },            // grote stationshal (glas/staal/steen)
   underpass: { rt60: 1.3, wet: 0.22, damp: 0.35, pre: 0.008 },      // betegelde perrontunnel
-  tunnel: { rt60: 1.8, wet: 0.30, damp: 0.5, pre: 0.02 }            // spoortunnel (beton, lange flutter)
+  tunnel: { rt60: 1.8, wet: 0.30, damp: 0.5, pre: 0.02 },           // spoortunnel (beton, lange flutter)
+  // 9.8 Sound Engine 2.0 (zelfde synthetische methode, geen metingen)
+  cab_tunnel: { rt60: 0.9, wet: 0.12, damp: 0.6, pre: 0.006 },      // cabine in een tunnel: tunnelreflecties gedempt door de ruiten
+  coach_tunnel: { rt60: 1.0, wet: 0.14, damp: 0.6, pre: 0.008 },    // rijtuig in een tunnel
+  coach_upper: { rt60: 0.32, wet: 0.09, damp: 0.62, pre: 0.003 },   // bovendek dubbeldeks: gebogen dak, dichter bij het plafond
+  coach_lower: { rt60: 0.28, wet: 0.08, damp: 0.68, pre: 0.003 }    // onderdek dubbeldeks: laag plafond, dichter bij de draaistellen
 };
 
 // Welke ruimte hoort bij de huidige luisterpositie? Puur, zodat het headless te testen is.

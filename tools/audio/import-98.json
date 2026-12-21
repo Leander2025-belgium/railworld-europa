@@ -1,0 +1,108 @@
+{
+ "sounds": [
+  {
+   "file": "Rain_against_the_window.ogg",
+   "id": "rain_window",
+   "role": "rain_window",
+   "loop": true,
+   "start": 14,
+   "dur": 30,
+   "gainDb": 0,
+   "license": "PD",
+   "author": "cori",
+   "source": "https://commons.wikimedia.org/wiki/File%3ARain_against_the_window.ogg – regen tegen een ruit (cabine: voorruit)",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/4/41/Rain_against_the_window.ogg"
+  },
+  {
+   "file": "Rain_and_thunder.ogg",
+   "id": "thunder",
+   "role": "thunder",
+   "loop": false,
+   "start": 3,
+   "dur": 7,
+   "gainDb": 0,
+   "license": "PD",
+   "author": "User:Caesar",
+   "source": "https://commons.wikimedia.org/wiki/File%3ARain_and_thunder.ogg – donderslag met regen",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/4/42/Rain_and_thunder.ogg"
+  },
+  {
+   "file": "WWS_SteamlocomotiveS06-018Steamrelease.ogg",
+   "id": "steam_release",
+   "role": "steam_release",
+   "loop": true,
+   "start": 4,
+   "dur": 20,
+   "gainDb": 0,
+   "license": "CC-BY-4.0",
+   "author": "Work With Sounds / Technical Museum of Slovenia",
+   "source": "https://commons.wikimedia.org/wiki/File%3AWWS_SteamlocomotiveS06-018Steamrelease.ogg – stoom afblazen (cilinderkranen), JŽ 06-018",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/6/62/WWS_SteamlocomotiveS06-018Steamrelease.ogg"
+  },
+  {
+   "file": "WWS_Type4Ntramcarinterior.ogg",
+   "id": "tram_interior",
+   "role": "tram_interior",
+   "loop": true,
+   "start": 10,
+   "dur": 40,
+   "gainDb": 0,
+   "license": "CC-BY-4.0",
+   "author": "Work With Sounds / Museum of Municipal Engineering",
+   "source": "https://commons.wikimedia.org/wiki/File%3AWWS_Type4Ntramcarinterior.ogg – interieur tram type 4N tijdens de rit (Krakau)",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/0/04/WWS_Type4Ntramcarinterior.ogg"
+  },
+  {
+   "file": "WWS_102Ntramdoors.ogg",
+   "id": "tram_doors",
+   "role": "tram_doors",
+   "loop": false,
+   "start": 11,
+   "dur": 4,
+   "gainDb": 0,
+   "license": "CC-BY-4.0",
+   "author": "Work With Sounds / Museum of Municipal Engineering",
+   "source": "https://commons.wikimedia.org/wiki/File%3AWWS_102Ntramdoors.ogg – automatische tramdeuren openen/sluiten (102N, Krakau)",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/1/19/WWS_102Ntramdoors.ogg"
+  },
+  {
+   "file": "Complete_train_ride_4_minutes.ogg",
+   "id": "ride_loco",
+   "role": "ride_loco",
+   "loop": true,
+   "start": 60,
+   "dur": 45,
+   "gainDb": 0,
+   "license": "PD",
+   "author": "stephan",
+   "source": "https://commons.wikimedia.org/wiki/File%3AComplete_train_ride_4_minutes.ogg – rijgeluid in een getrokken rijtuig",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/a/a2/Complete_train_ride_4_minutes.ogg"
+  },
+  {
+   "file": "WWS_TrainStoppingAtTheTrainStation.ogg",
+   "id": "arrival_platform",
+   "role": "arrival_platform",
+   "loop": false,
+   "start": 10,
+   "dur": 28,
+   "gainDb": 0,
+   "license": "CC-BY-4.0",
+   "author": "Work With Sounds / Werstas",
+   "source": "https://commons.wikimedia.org/wiki/File%3AWWS_TrainStoppingAtTheTrainStation.ogg – IC-trein rijdt binnen en stopt aan een overkapt perron (Tampere), opname op het perron",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/9/9d/WWS_TrainStoppingAtTheTrainStation.ogg"
+  },
+  {
+   "file": "159465_inchadney_berlin-ostbahnhof.ogg",
+   "id": "platform_ambience",
+   "role": "platform_ambience",
+   "loop": true,
+   "start": 220,
+   "dur": 45,
+   "gainDb": 0,
+   "license": "CC-BY-3.0",
+   "author": "inchadney",
+   "source": "https://commons.wikimedia.org/wiki/File%3A159465_inchadney_berlin-ostbahnhof.ogg – perronsfeer Berlin Ostbahnhof (binaurale opname)",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/3/3b/159465_inchadney_berlin-ostbahnhof.ogg"
+  }
+ ]
+}
