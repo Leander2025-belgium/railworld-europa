@@ -137,9 +137,26 @@ export class Infra {
 export function kmPostsFor(route) {
   const ms = (route.milestones || []).filter(m => Number.isFinite(m.km) && m.km >= 0);
   if (ms.length >= 3) {
-    const out = []; for (const m of ms) { const p = out[out.length - 1]; if (p && m.s - p.s < 30) continue; const t = Math.round(m.km * 10); out.push({ s: m.s, km: Math.floor(t / 10), hm: t % 10, side: m.side, osm: true }); }
-    out.osm = true; return out;
+    let L = []; for (const m of ms) { const p = L[L.length - 1]; if (p && m.s - p.s < 30 && Math.abs(p.km - m.km) < 0.05) continue; L.push(m); }
+    L = kmChains(L);
+    if (L.length >= 3) { const out = L.map(m => { const t = Math.round(m.km * 10); return { s: m.s, km: Math.floor(t / 10), hm: t % 10, side: m.side, osm: true }; }); out.osm = true; return out; }
   }
   const out = []; for (let s = 0; s < route.L; s += 100) out.push({ s, km: Math.floor(s / 1000), hm: Math.floor((s % 1000) / 100) }); return out;
+}
+// Kilometerpalen in ketens met dezelfde kilometrering groeperen (km ≈ c ± s/1000, stijgend of dalend). Parallelle lijnen binnen
+// 30 m (bv. oude lijn en HSL naast elkaar) vormen elk een eigen keten; per stuk route blijft de langste keten over, zodat de
+// paaltjes één doorlopende echte nummering tonen en enkel op echte lijnovergangen verspringen.
+export function kmChains(L, tol = 0.25, gap = 6000) {
+  const chains = [];
+  for (const m of L) {
+    let best = null, bd = tol;
+    for (const c of chains) { const last = c.pts[c.pts.length - 1]; if (m.s - last.s > gap) continue;
+      for (const dir of c.dir ? [c.dir] : [1, -1]) { const pred = last.km + dir * (m.s - last.s) / 1000, e = Math.abs(pred - m.km); if (e < bd) { bd = e; best = { c, dir }; } } }
+    if (best) { best.c.dir = best.c.dir || best.dir; best.c.pts.push(m); } else chains.push({ dir: 0, pts: [m] });
+  }
+  chains.sort((a, b) => b.pts.length - a.pts.length); const taken = [], out = [];
+  for (const c of chains) { if (c.pts.length < 2) continue; const lo = c.pts[0].s, hi = c.pts[c.pts.length - 1].s;
+    if (taken.some(([a, b]) => Math.min(b, hi) - Math.max(a, lo) > 300)) continue; taken.push([lo, hi]); out.push(...c.pts); }
+  return out.sort((a, b) => a.s - b.s);
 }
 

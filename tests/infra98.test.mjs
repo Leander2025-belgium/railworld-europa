@@ -3,7 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { Route } from '../src/world/routeCore.js';
-import { Infra, kmPostsFor } from '../src/railway/infra.js';
+import { Infra, kmPostsFor, kmChains } from '../src/railway/infra.js';
 import { trackContext } from '../src/audio/soundEngine2.js';
 import { parsePosition, parseSwitch, cleanMilestones, project } from '../tools/osm/trackside98.mjs';
 
@@ -45,4 +45,13 @@ test('wissels: OSM-wissels in het hoofdspoor geven een puntstuk-klak, zijsporen 
   const pts = trackContext(R, null).points, near = (s) => pts.some(p => Math.abs(p - s) < 2);
   assert.ok(near(2000) && near(4000), 'hoofdspoorwissels'); assert.ok(!near(3000), 'wissel op 11 m (zijspoor) geeft geen klak in het hoofdspoor');
   assert.ok(!trackContext(base, null).points.some(p => Math.abs(p - 2000) < 2) || (base.crossovers || []).length, 'zonder OSM-wissels geen extra punt');
+});
+
+test('ketens: twee parallelle lijnen met eigen kilometrering door elkaar → één doorlopende nummering per stuk', () => {
+  const L = []; for (let s = 1000; s <= 9000; s += 200) { L.push({ s, km: 20 + (s - 1000) / 1000 }); L.push({ s: s + 50, km: 120 + (s + 50 - 1000) / 1000 + (s > 6000 ? 0 : 0) }); }
+  for (let s = 9200; s <= 12000; s += 200) L.push({ s, km: 50 - (s - 9200) / 1000 }); // echte lijnovergang: dalende kilometrering
+  L.sort((a, b) => a.s - b.s); const C = kmChains(L);
+  const first = C.filter(m => m.s < 9100), second = C.filter(m => m.s > 9100);
+  const fam = new Set(first.map(m => Math.floor(m.km / 100))); assert.equal(fam.size, 1, 'geen afwisseling tussen de twee lijnen');
+  assert.ok(first.length >= 40 && second.length === 15); assert.ok(second.every((m, i) => i === 0 || m.km < second[i - 1].km), 'dalende keten blijft');
 });
