@@ -4,9 +4,15 @@ import { ORIGIN } from '../world/origin.js';
 import { mulberry } from '../core/util.js';
 import { gfx } from '../core/settings.js';
 import { accFor } from './ledger.js';
+import { hourFactor, stationWeight, minConnection } from './demand.js';
+import { doorGeometry, paxTime, queueSlot } from './doorFlow.js';
+import { doorProfile } from '../trains/doors.js';
+
+// 9.8 Passenger Engine 3.0: verre stations (> FAR_M van de camera) worden met een lagere frequentie bijgewerkt
+export const FAR_M = 400, FAR_EVERY = 3;
 
 export class StationCrowds {
-  constructor(crowd, game) { this.crowd = crowd; this.game = game; this.agents = []; this.rnd = mulberry(4242); this.tick = 0; }
+  constructor(crowd, game) { this.crowd = crowd; this.game = game; this.agents = []; this.rnd = mulberry(4242); this.tick = 0; this.frame = 0; this._dp = new Map(); this.stats98 = { queued: 0, paced: 0, mctRejected: 0, throttled: 0, updated: 0 }; }
   get ledger() { return this.game.traffic?.ledger || null; }
   // 9.7: uiterlijk volgt de identiteit van de reiziger (zelfde persoon op het perron en in de trein)
   look(pax, pose = 'walk') { return { pose, seed: pax.seed, child: pax.age === 0, acc: accFor(pax.lug), speed: pax.speed, ...(pax.age === 2 ? { hair: 0xbfbfbf } : {}) }; }
@@ -14,9 +20,9 @@ export class StationCrowds {
   stopIndex(sim, stId) { if (!sim) return -1; for (let i = sim.stopIdx; i < sim.run.stops.length; i++) if (sim.run.stops[i].station === stId) return i; return -1; }
   stationAgents(sv) { return this.agents.filter(a => a.sv === sv); }
   path(sv, keys) { return keys.map(k => sv.nodes[k]).filter(Boolean).map(n => ({ x: n.x, y: n.y, z: n.z })); }
-  target(sv) { // populatiedoel o.b.v. drukte (spits) en stationsgrootte
-    const h = (this.game.time % 86400) / 3600; const rush = (h > 6.5 && h < 9) || (h > 16 && h < 19) ? 1.6 : h < 6 || h > 22 ? 0.35 : 1;
-    const base = sv.st.layout === 'hbf' ? 70 : sv.st.cat >= 2 ? 34 : 12; const g = gfx(); return Math.min(g.crowdMax || 1e9, Math.round(base * rush * (this.game.crowdFactor ?? 1))); // 7.0: mobiel profiel begrenst reizigers
+  target(sv) { // 9.8: populatiedoel = stationsgewicht (grootte, sporen, knooppunt) × uurprofiel van het daktype (werkdag/weekend)
+    const rush = Math.max(0.12, hourFactor(this.game.time, this.game.dayType || 'weekday'));
+    const base = 10 * stationWeight(sv.st); const g = gfx(); return Math.min(g.crowdMax || 1e9, Math.round(base * rush * (this.game.crowdFactor ?? 1))); // 7.0: mobiel profiel begrenst reizigers
   }
   spawnDeparting(sv) {
     const deps = this.game.departures(sv.st.id, 1800).filter(d => d.trackId); if (!deps.length) return;
@@ -52,22 +58,39 @@ export class StationCrowds {
       const a = { p, sv, pts, pos: { x: d.x, y: d.y, z: d.z }, state: 'leaving', delay: this.rnd() * 6, pax }; this.agents.push(a); this.place(a);
     }
   }
+  // 9.8: aansluiting met minimale overstaptijd (zelfde perron 1 min, anders wandeltijd volgens stationsgrootte)
   connection(sv, pax, fromSim) {
-    for (const dp of this.game.departures(sv.st.id, 3600)) { if (!dp.trackId || dp.trainId === fromSim?.id) continue; const t = this.game.trainById(dp.trainId); const i = this.stopIndex(t, sv.st.id); if (i < 0) continue;
-      if (t.run.stops.slice(i + 1).some(s => s.station === pax.d)) return dp; }
+    const fromTrack = fromSim?.assign?.[sv.st.id]?.id, plOf = id => sv.st.platforms.find(p => p.tracks.some(t => t.id === id)), fromPl = fromTrack ? plOf(fromTrack) : null, now = this.game.time;
+    for (const dp of this.game.departures(sv.st.id, 3600)) { if (!dp.trackId || dp.trainId === fromSim?.id || dp.cancelled) continue; const t = this.game.trainById(dp.trainId); const i = this.stopIndex(t, sv.st.id); if (i < 0) continue;
+      if (!t.run.stops.slice(i + 1).some(s => s.station === pax.d)) continue;
+      const mct = minConnection(sv.st, !!fromPl && plOf(dp.trackId) === fromPl); if (dp.time + (dp.delay || 0) < now + mct) { this.stats98.mctRejected++; continue; }
+      return dp; }
     return null;
   }
+  // 9.8: wachtrij- en deurstatus per trein en station (volgnummer per deur, volgende vrije instapmoment)
+  doorState(sim, stId) { let q = sim._q98; if (!q || q.st !== stId || q.openAt !== sim.doorsOpenAt) { const prof = sim.doorProf || doorProfile(sim.spec || {}); q = sim._q98 = { st: stId, openAt: sim.doorsOpenAt, n: [], free: [], geo: doorGeometry(sim.spec || {}, prof) }; } return q; }
+  nearestDoor(doors, pos) { let bi = 0, bd = 1e9; for (let i = 0; i < doors.length; i++) { const d = doors[i], dd = Math.hypot(d.x - pos.x, d.z - pos.z); if (dd < bd) { bd = dd; bi = i; } } return bi; }
+  // uitstappers eerst: tot de drukste deur leeg is (model doorFlow.js via het reizigersregister), anders de oude benadering
+  alightClear(sim) { const f = sim.paxFlow; const t0 = sim.doorsOpenAt ?? 0; return this.game.time >= t0 + (f && f.alightFirst != null ? 1.5 + f.alightFirst : 4 + (sim.alighting || 0) * 0.35); }
+  // instappen per deur in het tempo van het deurmodel: één reiziger per bedieningstijd (breedte, treden, bagage, drukte)
+  gate(sim, stId, di, pax) { const q = this.doorState(sim, stId), T = this.game.time; if ((q.free[di] || 0) > T) return false;
+    const seats = sim.spec?.seats || 0, crowd = seats ? Math.min(1.5, (sim.pax?.length ?? sim.passengers ?? 0) / seats) : 0; q.free[di] = Math.max(T, q.free[di] || 0) + paxTime(pax || {}, q.geo, crowd, true); this.stats98.paced++; return true; }
   // deurposities van een trein in stationscoördinaten (op de perronrand)
   doorPoints(sv, view, sim) {
+    const key = sim.id + '|' + sv.st.id, c = this._dp.get(key); if (c && c.f === this.frame && c.v === view) return c.out; // 9.8: één berekening per trein per frame
+    const out = this._doorPoints(sv, view, sim); this._dp.set(key, { f: this.frame, v: view, out }); return out;
+  }
+  _doorPoints(sv, view, sim) {
     const out = []; if (!view) return out; const side = sim.doorSide || 1;
     for (const c of view.cars) { c.body.updateWorldMatrix(true, false); for (const dr of c.doors) { const s = dr.d.side * (c.flip ? -1 : 1); if (s !== side || dr.atPf === false) continue; /* 9.6.2: geen deuren buiten het perron */ const w = { x: dr.d.x, y: 0, z: dr.d.side * (c.T.W / 2 + 0.7) }; const v = { x: 0, y: 0, z: 0 }; const e = c.body.matrixWorld.elements; v.x = e[0] * w.x + e[4] * 0.8 + e[8] * w.z + e[12] + ORIGIN.x; v.z = e[2] * w.x + e[6] * 0.8 + e[10] * w.z + e[14] + ORIGIN.z; v.y = e[1] * w.x + e[5] * 0.8 + e[9] * w.z + e[13]; const l = sv.toLocal(v.x, v.y, v.z); const tr = sim.assign[sv.st.id]; const pl = tr && tr.platform; const inward = pl ? Math.sign((pl.lat0 + pl.lat1) / 2 - tr.lat) : 1; out.push({ x: l.x, y: 0.76, z: l.z, inward }); } }
     return out;
   }
   place(a) { const w = a.sv.toWorld(a.pos.x, a.pos.y, a.pos.z); a.p.rx = w.x - ORIGIN.x; a.p.ry = w.y; a.p.rz = w.z - ORIGIN.z; }
-  update(dt, stations, trainViews) {
-    this.tick += dt;
-    // populatie aanvullen
-    if (this.tick > 0.5) { this.tick = 0; for (const sv of stations) { const n = this.agents.filter(a => a.sv === sv).length; if (n < this.target(sv)) for (let k = 0; k < 2; k++) this.spawnDeparting(sv); } }
+  update(dt0, stations, trainViews) {
+    this.tick += dt0; this.frame++; if (this._dp.size > 400) this._dp.clear();
+    // populatie aanvullen (9.8: één telling per station i.p.v. een filter per station)
+    if (this.tick > 0.5) { this.tick = 0; const cnt = new Map(); for (const a of this.agents) cnt.set(a.sv, (cnt.get(a.sv) || 0) + 1); for (const sv of stations) { const n = cnt.get(sv) || 0, tg = this.target(sv); if (n < tg) for (let k = 0; k < Math.min(4, Math.max(2, Math.ceil((tg - n) / 20))); k++) this.spawnDeparting(sv); } }
+    const camS = this.game.world?.camS, far = new Set(camS == null ? [] : stations.filter(sv => Math.abs(sv.st.s - camS) > FAR_M)); let dt = dt0;
     // 9.6.2: treinbegeleider op het perron bij een stilstaande reizigerstrein (uniform), stapt in tijdens de sluitwaarschuwing
     this.conductors = this.conductors || new Map();
     for (const sv of stations) for (const [id, v] of trainViews) { const sim = v.sim; if (this.conductors.has(id) || sim.run?.freight || sim.state !== 'dwell' || sim.doors < 0.9 || this.game.stationAt(sim)?.st?.id !== sv.st.id) continue;
@@ -76,6 +99,9 @@ export class StationCrowds {
       const a = { p, sv, pts: [], pos: { x: d.x + 0.9, y: d.y, z: d.z + d.inward * 0.5 }, state: 'conductor', sim, door: d }; a.p.yaw = sv.yaw + Math.atan2(-0.9, -d.inward * 0.5); this.conductors.set(id, a); this.agents.push(a); this.place(a); }
     const keep = [];
     for (const a of this.agents) {
+      // 9.8: verre stations: elke FAR_EVERY frames bijwerken met de opgespaarde tijd (gelijke afgelegde weg, minder rekenwerk)
+      a.acc = (a.acc || 0) + dt0; if (far.has(a.sv) && a.state !== 'conductor' && (this.frame + (a.k ?? (a.k = (this.rnd() * FAR_EVERY) | 0))) % FAR_EVERY) { this.stats98.throttled++; keep.push(a); continue; }
+      dt = a.acc; a.acc = 0; this.stats98.updated++;
       if (a.state === 'conductor') { const sim = a.sim; if (!stations.includes(a.sv) || !this.game.trainById(sim.id)) { this.crowd.remove(a.p); this.conductors.delete(sim.id); continue; }
         if (sim.doorWarnUntil != null || sim.doorTarget === 0 || sim.state !== 'dwell') { a.state = 'boarding'; a.boardSim = null; a.pts = [{ x: a.door.x, y: a.door.y, z: a.door.z }]; a.p.pose = 'walk'; a.cid = sim.id; }
         this.place(a); keep.push(a); continue; }
@@ -86,9 +112,11 @@ export class StationCrowds {
         const sim = this.game.trainById(a.train);
         const here = sim && sim.state === 'dwell' && sim.assign[a.sv.st.id] && sim.assign[a.sv.st.id].id === a.trackId && this.game.stationAt(sim)?.st?.id === a.sv.st.id;
         // 9.6.2 Boarding 2.0: bij een stilstaande trein naar de dichtstbijzijnde deur lopen en opzij gaan staan (uitstappers eerst)
-        if (here && sim.doors < 0.9 && !a.atDoor) { const doors = this.doorPoints(a.sv, trainViews.get(sim.id), sim); if (doors.length) { let best = doors[0], bd = 1e9; for (const d of doors) { const dd = Math.hypot(d.x - a.pos.x, d.z - a.pos.z); if (dd < bd) { bd = dd; best = d; } } const sideOff = (this.rnd() < 0.5 ? -1 : 1) * (0.9 + this.rnd() * 0.7); a.pts = [{ x: best.x + sideOff, y: best.y, z: best.z + best.inward * (0.6 + this.rnd() * 0.8) }]; a.atDoor = best; a.state = 'toDoor'; a.p.pose = 'walk'; keep.push(a); continue; } }
-        if (here && sim.doors > 0.9 && sim.doorTarget > 0 && this.game.time < (sim.doorsOpenAt ?? 0) + 4 + (sim.alighting || 0) * 0.35) { keep.push(a); continue; } // uitstappers eerst
-        if (sim && sim.doors > 0.9 && sim.doorTarget > 0 && sim.doorWarnUntil == null && sim.assign[a.sv.st.id] && sim.assign[a.sv.st.id].id === a.trackId && sim.state === 'dwell') { const doors = this.doorPoints(a.sv, trainViews.get(sim.id), sim); if (doors.length) { let best = doors[0], bd = 1e9; for (const d of doors) { const dd = Math.hypot(d.x - a.pos.x, d.z - a.pos.z); if (dd < bd) { bd = dd; best = d; } } a.pts = [{ x: best.x, y: best.y, z: best.z }]; a.state = 'boarding'; a.p.pose = 'walk'; a.boardSim = sim; } }
+        // 9.8: wachtrij in twee rijen opzij van de deur (midden vrij voor uitstappers), op volgorde van aankomst
+        if (here && sim.doors < 0.9 && !a.atDoor) { const doors = this.doorPoints(a.sv, trainViews.get(sim.id), sim); if (doors.length) { const di = this.nearestDoor(doors, a.pos), best = doors[di], q = this.doorState(sim, a.sv.st.id); const k = q.n[di] = (q.n[di] || 0) + 1; const sl = queueSlot(k - 1, best, best.inward); a.pts = [{ x: sl.x, y: best.y, z: sl.z }]; a.atDoor = best; a.doorIdx = di; a.qk = k - 1; this.stats98.queued++; a.state = 'toDoor'; a.p.pose = 'walk'; keep.push(a); continue; } }
+        if (here && sim.doors > 0.9 && sim.doorTarget > 0 && !this.alightClear(sim)) { keep.push(a); continue; } // uitstappers eerst
+        if (sim && sim.doors > 0.9 && sim.doorTarget > 0 && sim.doorWarnUntil == null && sim.assign[a.sv.st.id] && sim.assign[a.sv.st.id].id === a.trackId && sim.state === 'dwell') { const doors = this.doorPoints(a.sv, trainViews.get(sim.id), sim); if (doors.length) { const di = a.atDoor && a.doorIdx != null && doors[a.doorIdx] ? a.doorIdx : this.nearestDoor(doors, a.pos), best = doors[di];
+          if (this.gate(sim, a.sv.st.id, di, a.pax)) { a.pts = [{ x: best.x, y: best.y, z: best.z }]; a.state = 'boarding'; a.p.pose = 'walk'; a.boardSim = sim; } } }
         else if (this.game.platformChanged(a.sv.st.id, a.train, a.trackId)) { const nt = this.game.platformChanged(a.sv.st.id, a.train, a.trackId); const pl = a.sv.st.platforms.find(p => p.tracks.some(t => t.id === nt)); if (pl) { a.trackId = nt; a.state = 'toPlatform'; a.p.pose = 'walk'; a.pts = this.path(a.sv, ['plat:' + a.sv.st.platforms.find(p => p.tracks.some(t => t.id === a.trackId)).id, 'wait:' + nt]); } }
         else if (a.atDoor && (!sim || sim.state !== 'dwell')) { a.atDoor = null; }
         else if (a.idle > 1500 || (!sim && a.idle > 900)) { a.state = 'leaving'; a.p.pose = 'walk'; a.pts = this.path(a.sv, ['plaza']); }

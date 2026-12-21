@@ -9,6 +9,7 @@ import { aiControl, currentLimit } from './driverAI.js';
 import { trainSpec, profilePos } from './timetable.js';
 import { Interlocking } from '../signalling/interlocking.js';
 import { PaxLedger } from '../passengers/ledger.js';
+import { targetLoad, serviceKind, stationWeight } from '../passengers/demand.js';
 
 let UID = 0;
 export class TrainSim {
@@ -39,7 +40,10 @@ export class TrafficSim {
   on(fn) { this.listeners.push(fn); }
   emit(type, data) { for (const f of this.listeners) { try { f(type, data); } catch (e) { console.error(e); } } }
   // ---------- spawnen ----------
-  createTrain(run) { let spec = trainSpec(this.catalog, run.typeId); if (run.freight && spec?.phys) spec = this.freightTraction(run, spec); const hour = Math.floor((this.time % 86400) / 3600); run.load = run.freight ? 1 : (hour >= 6 && hour < 9) || (hour >= 16 && hour < 19) ? 0.85 : 0.45 + this.rng.range(-0.15, 0.15); const t = new TrainSim(run, spec); return t; }
+  // 9.8 Passenger Engine 3.0: beginbezetting volgens uur, dagtype, soort dienst en spitsrichting (passengers/demand.js)
+  demandLoad(run, spec) { const st = this.ctx.infra?.stationById || {}, w = (run.stops || []).map(x => stationWeight(st[x.station] || {})); const big = w.length ? w.indexOf(Math.max(...w)) : 0;
+    return targetLoad({ T: this.time, dayType: this.ctx.dayType === 'weekday' || !this.ctx.dayType ? 'weekday' : 'weekend', kind: serviceKind(spec, run), toBig: big > 0, base: 0.62 }); }
+  createTrain(run) { let spec = trainSpec(this.catalog, run.typeId); if (run.freight && spec?.phys) spec = this.freightTraction(run, spec); run.load = run.freight ? 1 : this.demandLoad(run, spec) * (0.85 + 0.3 * this.rng.next()); const t = new TrainSim(run, spec); return t; }
   // 9.6.2: dubbeltractie/opdrukloc bij steile hellingen (zie banking.js)
   freightTraction(run, spec) { if (run._locos == null) { const R = this.ctx.route, st = run.stops || [], sA = run.startEdge ? run.edgeStart : st[0]?.s, sB = run.endEdge ? run.edgeEnd : st[st.length - 1]?.s; const mass = (spec.phys.massT + (spec.phys.payloadT || 0)) * 1000; run._locos = sA == null || sB == null ? 1 : locosNeeded(spec, mass, maxUphill(R, run.dir, sA, sB)); } return multiLocoSpec(spec, run._locos); }
   intervalFree(dir, s, len, margin = 400, except = null) {

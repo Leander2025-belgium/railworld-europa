@@ -4,6 +4,9 @@
 // meer bij het instappen: ze zitten in een wagen, stappen uit aan hun bestemming of stappen over op een andere trein.
 // De werkelijke bezetting bepaalt de treinmassa, de halteertijd (in-/uitstapstroom per deur) en het reizigerscomfort.
 import { mulberry } from '../core/util.js';
+import { boardingDemand, serviceKind, stationWeight, minConnection } from './demand.js';
+import { dwellPlan, doorGeometry } from './doorFlow.js';
+import { doorProfile } from '../trains/doors.js';
 
 // wagens zonder reizigerszitplaatsen: locomotieven, goederenwagens, tenders, ICE/TGV-motorwagens
 // (codes zoals in trains/builder.js; achtervoegsel R = gekeerde wagen)
@@ -116,23 +119,30 @@ export class PaxLedger {
     if (t._paxAt === t.stopIdx) return; t._paxAt = t.stopIdx; // één keer per halte (bv. deur heropend)
     const { stop, st } = here; const T = this.traffic.time; const final = t.stopIdx >= t.run.stops.length - 1 && !t.run.endEdge && !t.run.throughNext; // 9.7.1: overgang naar het volgende deel = geen eindpunt
     const out = this.alightingAt(t, st.id, final);
-    for (const p of out) { this.unseat(t, p); p.state = 'alighted'; if (p.x === st.id && p.d) { p.x = null; p.o = st.id; p.state = 'transfer'; const w = this.waiting.get(st.id) || []; w.push({ pax: p, since: T, visual: false }); this.waiting.set(st.id, w); this.stats.transfers++; } else this.stats.alighted++; }
+    const arrTrack = t.assign?.[st.id]?.id ?? null;
+    for (const p of out) { this.unseat(t, p); p.state = 'alighted'; if (p.x === st.id && p.d) { p.x = null; p.o = st.id; p.state = 'transfer'; const w = this.waiting.get(st.id) || []; w.push({ pax: p, since: T, visual: false, track: arrTrack }); this.waiting.set(st.id, w); this.stats.transfers++; } else this.stats.alighted++; }
     t.pax = t.pax.filter(p => !out.includes(p)); t.lastAlight = out;
     // instappers: overstappers met een bestemming verder op deze rit + vraag volgens uur en stationsgrootte
     let nB = 0;
     if (!final) {
       const rest = new Set(t.run.stops.slice(t.stopIdx + 1).map(s => s.station)); const w = this.waiting.get(st.id) || [];
-      for (const e of w.slice()) { if (T - e.since > 7200) { w.splice(w.indexOf(e), 1); this.stats.gaveUp++; continue; } if (!e.visual && rest.has(e.pax.d)) { this.seat(t, e.pax); t.pax.push(e.pax); w.splice(w.indexOf(e), 1); this.stats.boarded++; this.stats.transferOk++; nB++; } }
-      const h = (T % 86400) / 3600; const rush = (h > 6.5 && h < 9) || (h > 16 && h < 19) ? 1.3 : h < 6 || h > 22 ? 0.4 : 1;
-      const cap = t.spec.seats || 0; const r = this.rndFor(t); const cat = st.cat ?? 1;
-      // vraag = basisinstroom volgens stationsgrootte + aanvulling richting de doelbezetting (spits hoger, nacht lager)
-      const L = t.load ?? 0.5, base = cap * L * (0.03 + 0.025 * cat) * rush, fill = Math.max(0, cap * L * Math.min(1.25, rush) - t.pax.length) * 0.45;
-      const want = Math.max(0, Math.round((base + fill) * (0.7 + 0.6 * r())));
-      const room = Math.max(0, Math.round(cap * 1.5) - t.pax.length); t.paxPending = Math.min(want, room); nB += t.paxPending;
+      const myTrack = t.assign?.[st.id]?.id ?? null, samePl = (a, b) => a != null && b != null && (a === b || (st.platforms || []).some(pl => pl.tracks?.some(x => x.id === a) && pl.tracks?.some(x => x.id === b)));
+      for (const e of w.slice()) { if (T - e.since > 7200) { w.splice(w.indexOf(e), 1); this.stats.gaveUp++; continue; }
+        // 9.8: overstappers halen de trein alleen als de minimale overstaptijd (wandelen naar het andere perron) verstreken is
+        if (!e.visual && rest.has(e.pax.d)) { if (T - e.since < minConnection(st, samePl(e.track, myTrack))) { this.stats.mctMissed = (this.stats.mctMissed || 0) + 1; continue; } this.seat(t, e.pax); t.pax.push(e.pax); w.splice(w.indexOf(e), 1); this.stats.boarded++; this.stats.transferOk++; nB++; } }
+      // 9.8 Passenger Engine 3.0: vraag volgens uur, dagtype, stationsgewicht, soort dienst en spitsrichting (demand.js)
+      const cap = t.spec.seats || 0; const r = this.rndFor(t), stops = t.run.stops, sw = (x) => stationWeight(this.infra.stationById[x.station] || {});
+      const toBig = stops.slice(t.stopIdx + 1).some(x => sw(x) > sw(stop) * 1.2), dayType = this.traffic.ctx?.dayType && this.traffic.ctx.dayType !== 'weekday' ? 'weekend' : 'weekday';
+      const want = boardingDemand({ cap, onboard: t.pax.length, st, T, dayType, kind: serviceKind(t.spec, t.run), toBig, base: (t.load ?? 0.5) * 0.9 + 0.05, r });
+      const room = Math.max(0, Math.round(cap * 1.5) - t.pax.length); t.paxPending = Math.min(want, room); nB += t.paxPending; this.lastDemand = { st: st.id, want, toBig, dayType };
     } else t.paxPending = 0;
-    // halteertijd: in-/uitstapstroom (ca. 1 reiziger/s per deur aan de perronzijde) + vaste tijd
-    const doors = Math.max(2, (t._plan || []).filter(c => !c.dining).length * 2); const flow = 8 + (out.length + nB) / doors;
-    t.paxFlow = { alight: out.length, board: nB, doors, s: Math.round(flow) };
+    // 9.8 halteertijd per deur: eerst uitstappen, dan instappen; tijd per reiziger volgens deurbreedte, treden, bagage en drukte (doorFlow.js)
+    const doors = Math.max(2, (t._plan || []).filter(c => !c.dining).length * 2), DP = t.doorProf || doorProfile(t.spec), geo = doorGeometry(t.spec, DP);
+    const nT = Math.max(0, Math.min(t.pax.length, nB - (t.paxPending || 0))), boardList = (nT ? t.pax.slice(-nT) : []).concat(Array.from({ length: t.paxPending || 0 }, (_, k) => ({ lug: k % 6 === 0 ? 'suitcase' : k % 3 === 0 ? 'bag' : 'none', age: k % 9 === 0 ? 2 : 1 })));
+    const occ = this.occupancy(t), crowd = occ.seats ? (t.pax.length + (t.paxPending || 0)) / occ.seats : 0;
+    const plan = dwellPlan({ alight: out, board: boardList, doors, geo, prof: DP, crowd, minDwell: 0 });
+    const flow = Math.max(8, DP.open + 1.5 + plan.busiest);
+    t.paxFlow = { alight: out.length, board: nB, doors, s: Math.round(flow), busiest: plan.busiest, perDoor: plan.doors.map(d => d.busy), alightFirst: +plan.alightFirstUntil.toFixed(1), geo };
     if (!t.player || t.autopilot) t.dwellUntil = Math.max(t.dwellUntil || 0, T + flow);
     this.sync(t);
   }

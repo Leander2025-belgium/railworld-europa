@@ -16,6 +16,7 @@ export function buildWorld(id = 'hamburg-hannover') {
   return { id, route, infra, ilk, ctx, catalog };
 }
 export function buildTraffic(w, startTime, opts = {}) {
+  if (opts.dayType) w.ctx.dayType = opts.dayType; // 9.8: reizigersvraag volgt het dagtype (zoals game.js)
   const runs = generateTimetable(w.ctx, readJSON(`data/timetables/${w.id || 'hamburg-hannover'}.json`), w.catalog, { seed: 7, dayType: opts.dayType });
   const tr = new TrafficSim(w.ctx, runs, w.catalog, opts); tr.warmStart(startTime); return { runs, tr };
 }
