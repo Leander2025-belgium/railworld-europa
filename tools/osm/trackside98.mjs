@@ -46,10 +46,11 @@ async function overpass(q, key) {
   const f = path.join(CACHE, key + '.json'); if (fs.existsSync(f)) return JSON.parse(fs.readFileSync(f, 'utf8'));
   for (let attempt = 0; attempt < 5; attempt++) {
     try { const r = await fetch(API, { method: 'POST', headers: { 'content-type': 'application/x-www-form-urlencoded', 'user-agent': UA }, body: 'data=' + encodeURIComponent(q) });
-      if ([429, 502, 503, 504].includes(r.status)) { await sleep(15000 * (attempt + 1)); continue; }
+      if ([429, 502, 503, 504].includes(r.status)) { if (attempt === 4) throw new Error('HTTP ' + r.status + ' na 5 pogingen'); await sleep(20000 * (attempt + 1)); continue; }
       if (!r.ok) throw new Error('HTTP ' + r.status); const j = await r.json(); fs.writeFileSync(f, JSON.stringify(j)); await sleep(2500); return j; }
     catch (e) { if (attempt === 4) throw e; await sleep(8000 * (attempt + 1)); }
   }
+  throw new Error('Overpass: geen antwoord');
 }
 function chunks(R, step = 250, size = 40000) {
   const out = []; for (let s0 = 0; s0 < R.L; s0 += size) { const pts = []; for (let s = s0; s <= Math.min(R.L, s0 + size + step); s += step) { const f = R.frame(s); const [la, lo] = R.unproject(f.x, f.z); pts.push(la.toFixed(5), lo.toFixed(5)); } out.push(pts.join(',')); }

@@ -30,6 +30,7 @@ jobs:
           git config user.name "railworld-osm-import[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           [ "${{ github.event_name }}" = push ] && ROUTES="$ROUTES $(grep -v '^#' tools/osm/import-request.txt | tr '\n' ' ')"
+          idle=0
           end=$(( $(date +%s) + 250*60 ))
           while [ "$(date +%s)" -lt "$end" ]; do
             out=$(node tools/osm/trackside98.mjs --skip-done --limit 10 $ROUTES | tee /dev/stderr)
@@ -40,7 +41,8 @@ jobs:
             fi
             left=$(echo "$out" | sed -n 's/^RESTEREND //p'); echo "resterend: $left"
             [ "${left:-0}" -eq 0 ] && break
-            echo "$out" | grep -q 'kilometerpalen' || break
+            if echo "$out" | grep -q 'kilometerpalen'; then idle=0; else idle=$((idle+1)); sleep 120; fi
+            [ "$idle" -ge 3 ] && break   # drie delen zonder voortgang: stoppen
           done
       - name: Rapport + wereldpakket-manifest
         if: always()
