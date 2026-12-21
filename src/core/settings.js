@@ -1,4 +1,5 @@
 // Instellingen + grafische profielen (opgeslagen in localStorage).
+import { autoProfile, deviceInfo } from './perf98.js';
 export const PROFILES = {
   battery:   { clouds: 0, pixelRatio: 0.6,  shadows: 0,    smaa: false, bloom: false, gtao: false, view: 2400, ahead: 2600, behind: 900,  lateral: 500,  trees: 0.25, grass: 0,    buildings: 0.4,  texSize: 256, fog: 0.7, rainDrops: 800,  aiRender: 4, assets: 0.5, fpsCap: 30 },
   verylow:   { clouds: 0, pixelRatio: 0.5,  shadows: 0,    smaa: false, bloom: false, gtao: false, view: 2000, ahead: 2200, behind: 800,  lateral: 450,  trees: 0.15, grass: 0,    buildings: 0.3,  texSize: 256, fog: 0.65, rainDrops: 500, aiRender: 3, assets: 0 },
@@ -27,7 +28,7 @@ function load() {
   let s = {}; try { s = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { s = {}; }
   const out = { ...DEFAULTS, ...s, volume: { ...DEFAULTS.volume, ...(s.volume || {}) } };
   if (!s.lang) { const nl = (navigator.language || 'nl').slice(0, 2); out.lang = ['nl', 'de', 'en', 'fr'].includes(nl) ? nl : 'en'; }
-  if (!s.profile) { const mobile = /Android|iPhone|iPad|Mobile/i.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1); /* 8.0: iPadOS meldt zich als Mac */ out.profile = mobile ? 'mobile' : (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints === 0 ? 'm4balanced' : 'high'); /* 7.0 */ }
+  if (!s.profile) { try { const a = autoProfile(deviceInfo()); out.profile = a.profile; out.profileAuto = { profile: a.profile, why: a.why, gpuClass: a.gpuClass }; } catch (e) { out.profile = 'high'; } } // 9.8 Performance 4.0: automatisch beginprofiel (GPU, geheugen, kernen, scherm, mobiel)
   return out;
 }
 export function saveSettings() { try { localStorage.setItem(KEY, JSON.stringify(settings)); } catch (e) { /* opslag niet beschikbaar */ } }

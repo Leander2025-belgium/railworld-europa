@@ -5,6 +5,8 @@ import { installRailPhone } from './ui/railphone.js';
 import { contractResult, applyContract } from './gameplay/contracts.js';
 import { challengesScreen, randomRide, journeyPlanner, scenarioEditor, liveryEditor, scenarioResult } from './ui/p3.js';
 import { ADAPT } from './core/settings.js';
+import { MemoryGuard, memoryBudget, deviceInfo } from './core/perf98.js';
+import { samples } from './audio/samples.js';
 import { photo, photoKeys, mountPhotoBar, applyLive, composePhoto, pathAdd, dofParams } from './ui/photo.js';
 import { compat } from './core/compat.js';
 // Ingangspunt: laadt gegevens/vertalingen, toont het menu, start sessies en verbindt UI ↔ spel.
@@ -111,7 +113,7 @@ class App {
   }
   loop() {
     if (this._looping) return; this._looping = true; let last = performance.now(); // één lus; leest altijd het actuele spel (nodig voor overstappen)
-    const f = (now) => { requestAnimationFrame(f); const g = this.game; if (!g || !g.running || document.hidden) { last = now; return; } /* 9.0: verborgen tabblad: niets renderen of simuleren */ const cap = g.paused || document.hidden ? 10 : (settings.fpsLimit || gfx().fpsCap); /* 8.0: pauze/achtergrond: max. 10 FPS */ const eco = !g.paused && ecoActive(); const capE = eco ? Math.min(cap || 30, 30) : cap; /* 9.0 energiebesparing: max. 30 FPS */ if (capE && now - last < 1000 / capE - 1.5) return; const dt = Math.min(0.1, (now - last) / 1000); last = now; /* FPS-limiet: handmatig of uit het profiel */ this.dynRes(g, dt, capE); if (eco && (g.r.resScale || 1) > 0.85) g.r.setResScale?.(0.85); this.input.pollPad(); this.keys(g); const c0 = performance.now(); try { g.frame(dt); } catch (e) { console.error(e); } g.cpuMs = (g.cpuMs || 0) * 0.9 + (performance.now() - c0) * 0.1; this.ui.hudFrame(dt); this.ui.frameStats(dt); this.onFrame?.(dt); this.input.endFrame(); };
+    const f = (now) => { requestAnimationFrame(f); const g = this.game; if (!g || !g.running || document.hidden) { last = now; return; } /* 9.0: verborgen tabblad: niets renderen of simuleren */ const cap = g.paused || document.hidden ? 10 : (settings.fpsLimit || gfx().fpsCap); /* 8.0: pauze/achtergrond: max. 10 FPS */ const eco = !g.paused && ecoActive(); const capE = eco ? Math.min(cap || 30, 30) : cap; /* 9.0 energiebesparing: max. 30 FPS */ if (capE && now - last < 1000 / capE - 1.5) return; const dt = Math.min(0.1, (now - last) / 1000); last = now; /* FPS-limiet: handmatig of uit het profiel */ this.dynRes(g, dt, capE); this.memTick(g, dt); if (eco && (g.r.resScale || 1) > 0.85) g.r.setResScale?.(0.85); this.input.pollPad(); this.keys(g); const c0 = performance.now(); try { g.frame(dt); } catch (e) { console.error(e); } g.cpuMs = (g.cpuMs || 0) * 0.9 + (performance.now() - c0) * 0.1; this.ui.hudFrame(dt); this.ui.frameStats(dt); this.onFrame?.(dt); this.input.endFrame(); };
     requestAnimationFrame(f);
   }
   // 7.0: dynamische resolutie op basis van gemeten frametijden (geen temperatuur: die is in de browser niet betrouwbaar leesbaar)
@@ -123,6 +125,14 @@ class App {
     D.slow = D.ema > target * 1.25 && (g.r.resScale || 1) <= 0.61 ? D.slow + win : 0; D.fast = D.ema < target * 0.7 && (g.r.resScale || 1) >= 0.99 ? D.fast + win : 0;
     let L = ADAPT.level; if (D.slow > 4 && L < 3) { L++; D.slow = 0; } else if (D.fast > 12 && L > 0) { L--; D.fast = 0; }
     if (L !== ADAPT.level) { ADAPT.level = L; g.adaptLevel = L; g.r.applyProfile(); }
+  }
+  // 9.8 Performance 4.0: geheugenbeheer – bij overschrijding van het budget eerst ongebruikte opnames vrijgeven, dan één kwaliteitstrap omlaag
+  memTick(g, dt) {
+    if (!this.mem) { const info = deviceInfo(); this.mem = new MemoryGuard({ budget: memoryBudget(info, performance.memory?.jsHeapSizeLimit || null), onPressure: (step, over) => {
+      if (step === 'evict') samples.ensure(new Set(audio.needed || []), Date.now() / 1000, 20);
+      else if (ADAPT.level < 3 && this.game) { ADAPT.level++; this.game.adaptLevel = ADAPT.level; this.game.r.applyProfile(); }
+      console.info('[geheugen]', step, over.join(','), this.mem.last); } }); window.__mem = this.mem; }
+    this.mem.update(dt, () => { const st = g.r?.stats?.() || {}; return { heapMB: performance.memory ? Math.round(performance.memory.usedJSHeapSize / 1048576) : null, textures: st.textures || 0, geometries: st.geometries || 0 }; });
   }
   keys(g) {
     const I = this.input;
