@@ -1,0 +1,50 @@
+# 9.8 Infrastructure 3.0: echte kilometerpalen (railway=milestone) en wisseltypes (railway=switch) uit OSM (ODbL)
+# via de Overpass API op een GitHub-runner ophalen en per deel van 10 routes committen op de gekozen branch.
+# Niets wordt verzonnen: routes zonder deze objecten in OSM houden de berekende hectometerpaaltjes.
+name: "Infra: OSM trackside import"
+on:
+  workflow_dispatch:
+    inputs:
+      routes:
+        description: Route-id's gescheiden door spaties (leeg = alle routes)
+        default: ''
+        required: false
+permissions:
+  contents: write
+concurrency: osm-trackside-import
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Kilometerpalen en wissels ophalen in delen (Overpass, één verzoek tegelijk) + tussentijds committen
+        env: { ROUTES: "${{ inputs.routes }}" }
+        run: |
+          git config user.name "railworld-osm-import[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          end=$(( $(date +%s) + 250*60 ))
+          while [ "$(date +%s)" -lt "$end" ]; do
+            out=$(node tools/osm/trackside98.mjs --skip-done --limit 10 $ROUTES | tee /dev/stderr)
+            git add data/routes
+            if ! git diff --cached --quiet; then
+              git commit -q -m "Infra 3.0: OSM-kilometerpalen en wissels geïmporteerd (deel; Overpass, ODbL)"
+              git pull -q --rebase origin ${{ github.ref_name }} && git push -q origin HEAD:${{ github.ref_name }}
+            fi
+            left=$(echo "$out" | sed -n 's/^RESTEREND //p'); echo "resterend: $left"
+            [ "${left:-0}" -eq 0 ] && break
+            echo "$out" | grep -q 'kilometerpalen' || break
+          done
+      - name: Rapport + wereldpakket-manifest
+        if: always()
+        run: |
+          mkdir -p docs/infra
+          cp tools/osm/.cache/report.json docs/infra/osm-trackside-report.json || true
+          node tools/worldpacks/build.mjs > /dev/null
+          git add docs/infra data/routes data/packs/manifest.json
+          git diff --cached --quiet && exit 0
+          git commit -q -m "Infra 3.0: rapport OSM-trackside-import"
+          git pull -q --rebase origin ${{ github.ref_name }} && git push -q origin HEAD:${{ github.ref_name }}
