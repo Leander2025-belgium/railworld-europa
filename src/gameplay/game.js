@@ -21,7 +21,7 @@ import { carPlan } from '../passengers/ledger.js';
 import { Infra } from '../railway/infra.js';
 import { Interlocking } from '../signalling/interlocking.js';
 import { buildDrops, targetsAhead, currentLimit } from '../traffic/driverAI.js';
-import { generateTimetable, makeCatalog, simulateRun } from '../traffic/timetable.js';
+import { generateTimetable, makeCatalog, simulateRun, freeRunId } from '../traffic/timetable.js';
 import { TrafficSim } from '../traffic/traffic.js';
 import { Disruptions } from '../traffic/events.js';
 import { createRenderer } from '../rendering/backend.js';
@@ -215,6 +215,8 @@ export class Game {
       const stops = stopsS.map((x, k) => { const arr = k ? Math.ceil((dep0 + prof.arr[k] * 1.05 + 20) / 30) * 30 : null; return { station: x.st.id, name: x.st.name, arr, dep: k === stopsS.length - 1 ? null : (k ? arr + dw : dep0), track: x.tr.no, trackId: x.tr.id, s: x.tr.stopS }; });
       for (let k = 1; k < stops.length - 1; k++) stops[k].dep = stops[k].arr + dw;
       run = { id: (spec.cat === 'freight' ? 'GC ' : spec.cat === 'historic' ? 'DPE ' : 'DPF ') + (3100 + Math.floor(Math.random() * 800)), num: 0, product: 'D', line: spec.cat === 'freight' ? 'GC' : 'Sonderzug', lineId: 'PLAYER', typeId: spec.id, dir, origin: stops[0].name, dest: stops[stops.length - 1].name, stops, startEdge: false, endEdge: false, freight: spec.cat === 'freight', spawnTime: dep0 - 200, edgeStart: 0, edgeEnd: 0, profile: prof.prof.map(([tt, s]) => [dep0 + tt, s]), cancelled: false, player: true };
+      // 9.8: een eigen rit mag geen treinnummer van een bestaande rit krijgen (rijwegen, reizigers en multiplayer zoeken op id)
+      run.id = freeRunId(this.runs, run.id);
       this.runs.push(run);
     }
     run.spawnTime = 1e12; // niet automatisch spawnen
@@ -228,7 +230,7 @@ export class Game {
     if (!this.through) {
       if (cfg.continuous === false || cfg.exam || cfg.tutorial || cfg.mp || cfg.stopPlan || cfg.sandboxTest || run.freight || String(DATA.routeId).startsWith('reis:')) return;
       const last = run.stops[run.stops.length - 1]; if (!run.dest || !last || normName(run.dest) === normName(last.name)) return;
-      const plan = splitForLoaded(await planThrough(await throughCtx(), { route: DATA.routeId, from: run.stops[0].station, dir: run.dir, lastStop: last.station, dest: run.dest, trainId: cfg.trainId }), DATA.routeId);
+      const plan = splitForLoaded(await planThrough(await throughCtx(), { route: DATA.routeId, from: run.stops[0].station, dir: run.dir, lastStop: last.station, dest: run.dest.split(' / ')[0] /* 9.8: treindelen → eerste deel */, trainId: cfg.trainId }), DATA.routeId);
       this.through = { legIdx: 0, plan: { finalDest: plan.finalDest, reachable: plan.reachable, playableEnd: plan.playableEnd, reason: plan.reason, reversals: plan.reversals || [], legs: plan.legs.map(L => ({ kind: L.kind, id: L.id, segments: L.segments.map(g => ({ route: g.route, from: g.from, to: g.to, dir: g.dir })), from: L.from, to: L.to, dir: L.dir, reverseAtStart: !!L.reverseAtStart, startName: L.startName || null, endName: L.endName || null })) },
         service: { id: run.id, num: run.num, product: run.product, line: run.line, lineId: run.lineId, origin: run.origin, dest: run.dest, destPlanned: run.destPlanned || run.dest, trainId: cfg.trainId } };
       registerThrough(DATA, this.through);

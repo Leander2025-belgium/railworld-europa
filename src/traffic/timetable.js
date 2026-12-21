@@ -101,8 +101,7 @@ export function generateTimetable(ctx, ttJson, catalog, opts = {}) {
     }
   }
   runs.sort((a, b) => a.spawnTime - b.spawnTime);
-  uniqueRunIds(runs);
-  return runs;
+  return uniqueRunIds(dropDuplicateTrips(runs));
 }
 // rit uit een echte dienstregeling: tr = { num, origin, dest, t: [[arr|null, dep|null], ...] } (seconden na middernacht, per halte van dl.stops)
 export function realRun(line, dl, tr, stops, prof, types, rng, startEdge, contEnd, edgeStart, edgeEnd) {
@@ -125,8 +124,20 @@ export function profilePos(run, T) { const p = run.profile; if (T <= p[0][0]) re
 // hetzelfde treinnummer gebruiken (bv. ICE 15 Brussel–Köln en ICE 15 Köln–Frankfurt). Rijwegen, bezetting en de
 // treindienstleider zoeken treinen op id; bij een dubbele id gaf releaseRoutes de rijweg van de verkeerde trein vrij en
 // bleef een trein eindeloos voor een inrijsein staan (gemeten op Brussel → Frankfurt). Latere dubbels krijgen een achtervoegsel.
+// zelfde treinnummer met exact dezelfde haltes en tijden = één trein met treindelen (bv. NJ 421 Amsterdam → Koblenz /
+// Innsbruck: in de brondata twee ritten). Eén rit houden met beide bestemmingen; anders vertrekken twee treinen
+// tegelijk van hetzelfde perron.
+export function dropDuplicateTrips(runs) {
+  const seen = new Map(), out = [];
+  for (const r of runs) { const k = [r.id, r.lineId, r.dir, ...(r.stops || []).map(x => x.station + '@' + x.arr + '/' + x.dep)].join('|'); const f = seen.get(k);
+    if (f) { if (r.dest && f.dest && !f.dest.split(' / ').includes(r.dest)) { f.dest = f.dest + ' / ' + r.dest; f.portions = (f.portions || 1) + 1; } continue; } seen.set(k, r); out.push(r); }
+  if (out.length !== runs.length) { runs.length = 0; runs.push(...out); }
+  return runs;
+}
 export function uniqueRunIds(runs) {
   const seen = new Map();
   for (const r of runs) { const n = seen.get(r.id) || 0; seen.set(r.id, n + 1); if (n) { r.idBase = r.id; r.id = r.id + '-' + (n + 1); } }
   return runs;
 }
+// eerstvolgend vrij treinnummer (eigen rit van de speler: 'GC 3101' mag geen bestaande goederentrein zijn)
+export function freeRunId(runs, id) { const used = new Set(runs.map(r => r.id)); while (used.has(id)) id = /\d+$/.test(id) ? id.replace(/\d+$/, n => String(+n + 1)) : id + ' 2'; return id; }
