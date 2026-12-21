@@ -55,14 +55,28 @@ export class Weather {
     this.wet = clamp(this.wet + (this.s.rain > 0.05 ? this.s.rain * dt / 300 : this.melting ? 0 : -dt / 2400), 0, 1); // smeltwater: niet opdrogen zolang er sneeuw smelt
     if (this.target.cold) this.snowCover = clamp(this.snowCover + this.s.snow * dt / 900, 0, 1);
     else { const melt = this.season !== 'winter' ? dt / 1800 : (this.s.rain > 0.1 ? this.s.rain * dt / 2400 : 0); const m = Math.min(this.snowCover, melt); this.snowCover -= m; this.wet = clamp(this.wet + m * 0.9, 0, 1); this.melting = m > 0; } // 9.7: smeltende sneeuw maakt alles nat
+    this.railStep(dt);
     if (this.s.lightning) { this.flashT -= dt; if (this.flashT <= 0) { this.flash = 1; this.flashT = 4 + this.rng() * 14; this.thunderIn = 0.8 + this.rng() * 3; } }
     this.flash = Math.max(0, this.flash - dt * 4);
     if (this.thunderIn != null) { this.thunderIn -= dt; if (this.thunderIn <= 0) { this.thunderIn = null; this.onThunder && this.onThunder(); } }
   }
+  // 9.8 Weather 3.0: toestand van het spoorstaafkopvlak. In droge perioden bouwt zich een film op (bandenstof, olie, roest,
+  // blad); een lichte bui maakt daar een smerende pasta van (laagste adhesie: 'eerste regen na droogte'), zware regen spoelt
+  // de film weg. Zware natte sneeuw/ijzel en vorst op natte staven geven ijs. Waarden: model, orde van grootte uit de literatuur.
+  railStep(dt) { const r = this.s.rain || 0, dry = r < 0.05 && this.wet < 0.15;
+    this.film = clamp((this.film ?? 0.5) + (dry ? dt / 28800 : 0) - r * dt / 900, 0, 1);
+    const light = 1 - clamp((r - 0.3) / 0.5, 0, 1); this.greasy = clamp(this.film * clamp(this.wet * 4, 0, 1) * light, 0, 1);
+    this.frozen = (this.tempC != null && this.tempC <= 0 && this.wet > 0.2) || !!this.s.ice; return this.greasy; }
+  // 9.8: echte waarnemingen (Wheaterflow of Open-Meteo via de Live Hub) toepassen: temperatuur, neerslagintensiteit, zicht, sneeuwhoogte
+  applyLive(v) { if (!v) return; this.live = v; if (v.temp != null) this.tempC = v.temp;
+    if (v.precipRate != null && this.s.rain > 0) this.target.rain = this.s.rain = clamp(v.precipRate / 8, 0.05, 1); // mm/h → 0..1 (8 mm/h = zware regen)
+    if (v.visibility != null && v.visibility > 0) { this.target.vis = this.s.vis = Math.min(this.s.vis, v.visibility); if (v.visibility < 1000) this.target.fog = this.s.fog = Math.max(this.s.fog, clamp(1 - v.visibility / 1000, 0, 1)); }
+    if (v.snowDepth != null) this.snowCover = clamp(v.snowDepth / 15, 0, 1); // 15 cm = volledig wit
+    this.emit(); }
   // adhesiefactor voor de fysica
-  adhesion() { let a = 1 - this.wet * 0.25; if (this.season === 'autumn' && this.wet > 0.3) a -= 0.18; if (this.snowCover > 0.3) a -= 0.12; if (this.s.ice) a = Math.min(a, 0.45); if (this.rime > 0.2) a = Math.min(a, 1 - this.rime * 0.3); if ((this.s.hail || 0) > 0.2) a -= 0.05; return clamp(a, 0.35, 1); }
+  adhesion() { let a = (1 - this.wet * 0.25) * (1 - 0.3 * (this.greasy || 0)); if (this.frozen) a = Math.min(a, 0.5); if (this.season === 'autumn' && this.wet > 0.3) a -= 0.18; if (this.snowCover > 0.3) a -= 0.12; if (this.s.ice) a = Math.min(a, 0.45); if (this.rime > 0.2) a = Math.min(a, 1 - this.rime * 0.3); if ((this.s.hail || 0) > 0.2) a -= 0.05; return clamp(a, 0.35, 1); }
   atmosphere() { return { cloud: this.s.cloud, fog: this.s.fog, visibility: this.s.vis, darkness: this.s.dark - this.flash * 0.6 }; }
-  snapshot() { return { season: this.season, type: this.type, dynamic: this.dynamic, wet: this.wet, snowCover: this.snowCover, rime: this.rime || 0 }; }
+  snapshot() { return { season: this.season, type: this.type, dynamic: this.dynamic, wet: this.wet, snowCover: this.snowCover, rime: this.rime || 0, film: this.film ?? 0.5 }; }
 }
 // zonnestand (vereenvoudigd) voor dag-van-het-jaar en lokale tijd (s)
 export function sunDirection(dayOfYear, tSec, lat = 53) {
@@ -140,11 +154,14 @@ export class Precip {
 // Optioneel echt weer (Open-Meteo, geen sleutel nodig). Cache 1 uur in localStorage; offline → null (gekozen weer blijft).
 // WMO-weercode → speltype (gedeeld met de API Hub).
 export { wmoToType };
+// 9.8 Weather 3.0: velden uit de Live Hub (Open-Meteo of Wheaterflow, zie server/hub/providers/ownProjects.mjs). Ontbrekende velden blijven null.
+export function liveFields(h = {}, type) { const n = x => x == null || !Number.isFinite(+x) ? null : +x; const src = h.meta?.source || h.meta?.provider || h.source;
+  return { type, temp: n(h.temp), wind: n(h.wind), code: h.code ?? null, precipRate: n(h.precipRate ?? h.precipitation), visibility: n(h.visibility), snowDepth: n(h.snowDepth), cloud: n(h.cloud), source: src === 'wheaterflow' ? 'Wheaterflow via Live Hub' : 'Open-Meteo via Live Hub' }; }
 export async function liveWeather(lat, lon) {
   const key = 'rw.wx.' + lat.toFixed(1) + ',' + lon.toFixed(1);
   try { const c = JSON.parse(localStorage.getItem(key) || 'null'); if (c && Date.now() - c.t < 3600e3) return c.v; } catch { }
   // 9.1: eerst via de RailWorld Live Hub (cache, commerciële sleutel mogelijk); geen hub → rechtstreeks naar Open-Meteo
-  try { if (await live.probe()) { const h = await live.weather(lat, lon); if (h?.type) { const v = { type: h.type, temp: h.temp, wind: h.wind, code: h.code, source: 'Open-Meteo via Live Hub' }; try { localStorage.setItem(key, JSON.stringify({ t: Date.now(), v })); } catch { } return v; } } } catch { }
+  try { if (await live.probe()) { const h = await live.weather(lat, lon); const ht = h?.type || (h?.code != null ? wmoToType(h.code, h.wind, h.temp) : null); if (ht) { const v = liveFields(h, ht); /* 9.8: Wheaterflow-velden (neerslag, zicht, sneeuwhoogte) doorgeven */ try { localStorage.setItem(key, JSON.stringify({ t: Date.now(), v })); } catch { } return v; } } } catch { }
   const ac = new AbortController(); const to = setTimeout(() => ac.abort(), 6000);
   try {
     const r = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat.toFixed(3)}&longitude=${lon.toFixed(3)}&current=weather_code,temperature_2m,wind_speed_10m,precipitation`, { signal: ac.signal });

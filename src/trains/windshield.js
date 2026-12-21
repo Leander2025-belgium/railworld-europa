@@ -19,6 +19,15 @@ function sprite(kind) {
   return c;
 }
 let SPR = null;
+// 9.8 Weather 3.0: samenvloeien – een nieuwe druppel die een bestaande raakt, versmelt ermee (volume blijft behouden:
+// r = ∛(r1³ + r2³)); zo groeien druppels tot ze gaan lopen. Geeft true terug als er versmolten werd.
+export function coalesce(drops, d, cell = null) {
+  for (const o of cell || drops) { if (o.snow !== d.snow) continue; const dx = o.x - d.x, dy = o.y - d.y; if (dx * dx + dy * dy < (o.r + d.r) * (o.r + d.r) * 0.8) {
+    const v1 = o.r ** 3, v2 = d.r ** 3; o.x = (o.x * v1 + d.x * v2) / (v1 + v2); o.y = (o.y * v1 + d.y * v2) / (v1 + v2); o.r = Math.min(0.016, Math.cbrt(v1 + v2)); o.merged = (o.merged || 0) + 1; return true; } }
+  return false;
+}
+// waterfilm achter het wisserblad: een smalle boogstrook die in ≈ 1,2 s opdroogt
+export const FILM_LIFE = 1.2;
 
 export class WindshieldRain {
   // mesh: het regenvlak (PlaneGeometry of vierhoek met uv zoals cab.quadGeo); canvas + texture: de canvastextuur van dat vlak
@@ -44,7 +53,8 @@ export class WindshieldRain {
     // inslag: meer druppels bij hogere snelheid (je rijdt de regen in)
     const rate = (rain * 70 + snow * 45) * (1 + v / 25) * this.wM * this.hM; this.acc = (this.acc || 0) + rate * dt;
     while (this.acc >= 1 && this.drops.length < this.max) { this.acc -= 1; const isSnow = snow > rain;
-      this.drops.push({ x: Math.random() * this.wM, y: Math.random() * this.hM, r: isSnow ? 0.004 + Math.random() * 0.006 : 0.0025 + Math.random() ** 2 * 0.009, snow: isSnow, life: 1, px: null, py: null }); }
+      const nd = { x: Math.random() * this.wM, y: Math.random() * this.hM, r: isSnow ? 0.004 + Math.random() * 0.006 : 0.0025 + Math.random() ** 2 * 0.009, snow: isSnow, life: 1, px: null, py: null };
+      if (isSnow || !coalesce(this.drops, nd)) this.drops.push(nd); else this.merges = (this.merges || 0) + 1; }
     if (this.acc > 1) this.acc = 1;
     const air = Math.max(0, v - 8), cx = this.wM / 2;
     for (const d of this.drops) { d.px = d.x; d.py = d.y;
@@ -58,7 +68,8 @@ export class WindshieldRain {
     const B = env.wiping || this.prevAng !== null ? this.bladeAngle() : null;
     if (B && this.prevAng !== null) { let a0 = this.prevAng, a1 = B.ang; if (Math.abs(a1 - a0) > 1e-4) { if (a0 > a1) [a0, a1] = [a1, a0]; a0 -= 0.03; a1 += 0.03;
       const before = this.drops.length; this.drops = this.drops.filter(d => { const dx = d.x - B.p.x, dy = d.y - B.p.y, r = Math.hypot(dx, dy); if (r < B.len * 0.18 || r > B.len * 1.02) return true; const a = Math.atan2(dy, dx); return a < a0 || a > a1; });
-      this.wipes += before - this.drops.length; } }
+      this.wipes += before - this.drops.length; if (rain > 0.02) { (this.films ||= []).push({ p: B.p, len: B.len, a0, a1, t: FILM_LIFE }); if (this.films.length > 6) this.films.shift(); } } }
+    if (this.films) { for (const f of this.films) f.t -= dt; this.films = this.films.filter(f => f.t > 0); }
     this.prevAng = B ? B.ang : null;
     this.drops = this.drops.filter(d => d.life > 0 && d.y > -0.02 && d.y < this.hM + 0.02 && d.x > -0.02 && d.x < this.wM + 0.02);
     this.tDraw += dt; if (this.tDraw >= 0.05) { this.tDraw = 0; this.draw(); }
@@ -66,11 +77,12 @@ export class WindshieldRain {
   draw() {
     const c = this.ctx, W = this.cv.width, H = this.cv.height, sx = W / this.wM, sy = H / this.hM; c.clearRect(0, 0, W, H);
     const L = Math.max(0.25, Math.min(1, this.light));
+    for (const f of this.films || []) { const k = f.t / FILM_LIFE; c.strokeStyle = `rgba(185,200,215,${0.16 * k * L})`; c.lineWidth = Math.max(2, f.len * 0.8 * sx); c.beginPath(); c.ellipse(f.p.x * sx, (this.hM - f.p.y) * sy, f.len * 0.6 * sx, f.len * 0.6 * sy, 0, -f.a1, -f.a0); c.stroke(); } // 9.8: natte veegboog
     for (const d of this.drops) { const x = d.x * sx, y = (this.hM - d.y) * sy, rw = d.r * sx, rh = d.r * sy;
       if (!d.snow && d.px !== null && (Math.abs(d.x - d.px) + Math.abs(d.y - d.py)) > d.r * 0.2) { // spoor van een bewegende druppel
         c.strokeStyle = `rgba(190,205,220,${0.22 * L})`; c.lineWidth = Math.max(1, rw * 0.9); c.beginPath(); c.moveTo(x, y); c.lineTo(x - (d.x - d.px) * sx * 6, y + (d.y - d.py) * sy * 6); c.stroke(); }
       c.globalAlpha = (d.snow ? Math.min(1, d.life * 1.5) : 1) * (0.55 + 0.45 * L); c.drawImage(d.snow ? SPR.snow : SPR.rain, x - rw, y - rh, rw * 2, rh * 2); c.globalAlpha = 1; }
     this.tex.needsUpdate = true;
   }
-  stats() { return { drops: this.drops.length, wiped: this.wipes, glass: [+this.wM.toFixed(2), +this.hM.toFixed(2)] }; }
+  stats() { return { drops: this.drops.length, wiped: this.wipes, merges: this.merges || 0, films: (this.films || []).length, glass: [+this.wM.toFixed(2), +this.hM.toFixed(2)] }; }
 }

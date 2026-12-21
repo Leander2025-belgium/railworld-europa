@@ -10,6 +10,7 @@ import * as THREE from 'three';
 import { Batch } from '../rendering/geo.js';
 import { mat, colorMat, emissiveMat } from '../rendering/materials.js';
 import { canvasTexture } from '../rendering/textures.js';
+import { clockAngles, clockStyle, drawClock } from './experience98.js';
 
 let IMAT = null;
 export function interiorMats() { // drie interieurs als textuur (getekend, geen externe assets)
@@ -40,9 +41,13 @@ let SIGN = null;
 function signMat() { if (SIGN) return SIGN; const t = canvasTexture(512, 64, (g, w, h) => { g.fillStyle = '#1f2a33'; g.fillRect(0, 0, w, h); g.fillStyle = '#f3e9cf'; g.font = 'bold 44px Georgia, serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('O O S T E N D E', w / 2, h / 2 + 2); });
   return SIGN = new THREE.MeshStandardMaterial({ map: t, emissiveMap: t, emissive: 0xffffff, emissiveIntensity: 0.35, roughness: 0.6 }); }
 let CLOCK = null;
-export function clockMat() { if (CLOCK) return CLOCK; const t = canvasTexture(128, 128, (g, w) => { g.fillStyle = '#f6f2e6'; g.beginPath(); g.arc(64, 64, 62, 0, 7); g.fill(); g.strokeStyle = '#2b2b2b'; g.lineWidth = 4; g.stroke(); g.fillStyle = '#222';
-  for (let i = 0; i < 12; i++) { const a = i / 12 * Math.PI * 2; g.fillRect(64 + Math.sin(a) * 50 - 2, 64 - Math.cos(a) * 50 - 5, 4, 10); } g.lineWidth = 5; g.beginPath(); g.moveTo(64, 64); g.lineTo(64 + 28, 64 - 10); g.moveTo(64, 64); g.lineTo(60, 20); g.stroke(); });
+// 9.8 Station Experience 2.0: werkende klok – één gedeelde canvastextuur, elke seconde speltijd opnieuw getekend (tickClocks)
+let CLOCK_CV = null, CLOCK_T = null, CLOCK_LAST = null, CLOCK_STYLE = 'slave';
+export function clockMat() { if (CLOCK) return CLOCK; const t = canvasTexture(128, 128, (g, w) => { if (!g) return; CLOCK_CV = g; try { drawClock(g, w, clockAngles(0, 'slave'), 'slave'); } catch (e) { CLOCK_CV = null; } }); CLOCK_T = t;
   return CLOCK = new THREE.MeshStandardMaterial({ map: t, emissiveMap: t, emissive: 0xffffff, emissiveIntensity: 0.4, roughness: 0.5 }); }
+export function tickClocks(T, cc) { if (!CLOCK_CV || !CLOCK_T) return false; const style = clockStyle(cc), k = Math.floor(T) + style; if (k === CLOCK_LAST) return false; CLOCK_LAST = k; CLOCK_STYLE = style;
+  drawClock(CLOCK_CV, 128, clockAngles(T, style), style); CLOCK_T.needsUpdate = true; return true; }
+export const clockState = () => ({ style: CLOCK_STYLE, last: CLOCK_LAST, live: !!CLOCK_CV });
 
 // vierkante (rechthoekige) koepel met ogiefprofiel: Lathe met 4 segmenten, 45° gedraaid, daarna geschaald
 function squareDome(hw, hd, h, bulge = 0.18) { const pts = []; for (let i = 0; i <= 12; i++) { const u = i / 12; const r = (1 - u) * (1 + bulge * Math.sin(u * Math.PI)) ; pts.push(new THREE.Vector2(Math.max(0.001, r), u)); }

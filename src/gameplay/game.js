@@ -56,6 +56,8 @@ import { t } from '../core/i18n.js';
 import { applyLiveries } from '../trains/liveries.js';
 import { SidingNet } from '../railway/network.js';
 import { stationText, joinText, noteText } from './announce.js';
+import { expectedDeparture, passingTrains, planStationAnnouncements } from '../stations/experience98.js';
+import { tickClocks } from '../stations/oostende40.js';
 const _ov = new THREE.Vector3(), _od = new THREE.Vector3(), _ol = new THREE.Vector3(), _ol2 = new THREE.Vector3(), _on = new THREE.Vector3(), _op = new THREE.Vector3();
 
 let DATA = null;
@@ -123,7 +125,8 @@ export class Game {
     // 9.2 Network 3.0: berijdbare zijsporen (alleen met echte wisselaansluiting), wissels, opgestelde wagens
     this.net = new SidingNet(this.route); this.net.placeCuts(undefined, (c) => this.catalog.carLengths?.[c]); this.ctx.net = this.net; this.infra.net = this.net; this.cutViews = new Map();
     await new Promise(r => setTimeout(r, 20));
-    this.dayType = ['weekday', 'saturday', 'sunday'].includes(cfg.dayType) ? cfg.dayType : 'weekday'; this.ctx.dayType = this.dayType; // 9.8: reizigersvraag volgt het dagtype this.runs = generateTimetable(this.ctx, ttWithServices(D.tt, cfg.services, this.infra.stationById), this.catalog, { seed: cfg.seed || 7, dayType: this.dayType }); // 9.7: dagtype
+    this.dayType = ['weekday', 'saturday', 'sunday'].includes(cfg.dayType) ? cfg.dayType : 'weekday'; this.ctx.dayType = this.dayType; // 9.8: reizigersvraag volgt het dagtype
+    this.runs = generateTimetable(this.ctx, ttWithServices(D.tt, cfg.services, this.infra.stationById), this.catalog, { seed: cfg.seed || 7, dayType: this.dayType }); // 9.7: dagtype
     // 6.0: GLB-treinmodellen laden voor de treinen in deze rit (speler + dienstregeling); procedureel als ze ontbreken
     if ((gfx().trainGlb ?? 1) > 0) { const ids = new Set([cfg.trainId, ...this.runs.map(r => r.baseTypeId || r.typeId)].filter(Boolean)); try { this.glbTrains = await loadTrainModels(ids); } catch (e) { console.warn('GLB-treinen', e.message); } }
     // 9.1 wereldmodi: Live = echte klok en echt weer; Offline = geen enkel netwerkverzoek (live weer → helder)
@@ -134,7 +137,7 @@ export class Game {
     if (wtype === 'live') { const mid = D.route.stations[Math.floor(D.route.stations.length / 2)] || D.route.stations[0]; this.liveWx = mid ? await liveWeather(mid.lat, mid.lon) : null; wtype = this.liveWx?.type || 'clear'; if (!this.liveWx) bus.emit('toast', { text: t('weather.liveFail'), kind: 'info' }); else bus.emit('toast', { text: `${t('weather.live')}: ${t('weather.' + wtype)} · ${Math.round(this.liveWx.temp)} °C (${this.liveWx.source || 'Open-Meteo'})`, kind: 'info' }); }
     this.liveRoute = cfg.weather === 'live' ? D.route.stations : null; this.liveT = 0;
     this.liveWorld = this.worldMode === 'live' ? new LiveWorld(this, D.route, undefined, (text, kind) => bus.emit('toast', { text, kind })) : null; if (this.liveWorld) this.liveWorld.start();
-    this.weather = new Weather({ season: cfg.season || 'summer', type: wtype, dynamic: cfg.weather === 'live' ? false : (cfg.dynamicWeather ?? true) });
+    this.weather = new Weather({ season: cfg.season || 'summer', type: wtype, dynamic: cfg.weather === 'live' ? false : (cfg.dynamicWeather ?? true) }); if (this.liveWx) this.weather.applyLive(this.liveWx); // 9.8 Weather 3.0: Wheaterflow-/Open-Meteo-waarnemingen
     this.weather.onIncoming = (ty, sec) => bus.emit('toast', { text: t('weather.incoming', { type: t('weather.' + ty), min: Math.max(1, Math.round(sec / 60)) }), kind: 'warn' }); // 9.7 Weather 5.0
     this.day = cfg.dayOfYear ?? SEASON_DAY[this.weather.season];
     // spelertrein voorbereiden (machinist/conducteur/carrière)
@@ -280,7 +283,9 @@ export class Game {
       const vias = r.stops.slice(k + 1, -1).map(s => s.name.replace(' Hbf', '')); const via = vias.slice(0, 2).join(' – ');
       // 9.6.2: binnenrijdend (AI-trein < 1,5 km vóór het station en rijdend) / instappen (staat aan het perron)
       const stS = r.stops[k].s; const atSt = sim && sim.stopIdx === k; const arriving = !!(atSt && sim.state !== 'dwell' && stS != null && Math.abs(stS - sim.sFront) < 1500); const boarding = !!(atSt && sim.state === 'dwell');
-      out.push({ time: sp.dep, arr: sp.arr ?? null, delay, train: r.id, trainId: r.id, dest: r.dest, track: tr ? tr.no : sp.track, trackId, via, vias, arriving, boarding, changedFrom: pc && pc !== sp.trackId ? sp.track : null, note: r.cancelled ? noteText(this.infra.stationById[stationId], 'cancelled') : pc ? noteText(this.infra.stationById[stationId], 'change') : '', run: r, cancelled: r.cancelled });
+      // 9.8 Station Experience 2.0: verwachte tijd gesynchroniseerd met het verkeer (nooit in het verleden, niet vóór het einde van de halte)
+      const exp = expectedDeparture({ time: sp.dep, delay, boarding, cancelled: r.cancelled }, T, sim); const delay98 = exp == null ? delay : Math.max(0, Math.round(exp - sp.dep));
+      out.push({ time: sp.dep, arr: sp.arr ?? null, delay: delay98, delayRun: delay, train: r.id, trainId: r.id, dest: r.dest, track: tr ? tr.no : sp.track, trackId, via, vias, arriving, boarding, changedFrom: pc && pc !== sp.trackId ? sp.track : null, note: r.cancelled ? noteText(this.infra.stationById[stationId], 'cancelled') : pc ? noteText(this.infra.stationById[stationId], 'change') : '', run: r, cancelled: r.cancelled });
     }
     return out.sort((a, b) => a.time - b.time).slice(0, n);
   }
@@ -333,13 +338,12 @@ export class Game {
   stationAnnouncements(sv, deps) {
     if (!deps || deps.live || !settings.voice && !settings.subtitles) return; const st = sv.st; if (Math.abs(st.s - (this.world?.camS ?? 1e9)) > 450) return;
     const hhmm = (x) => fmtTime(x, false);
-    for (const d of deps.slice(0, 8)) { const vars = { train: d.train, dest: d.dest, track: d.track, time: hhmm(d.time), min: Math.round(d.delay / 60) }; const k = st.id + '|' + d.trainId;
-      const go = (key, kind, prio, maxAge, valid) => { const parts = stationText(kind, st, vars); audio.announceParts(parts, () => bus.emit('announce', { de: joinText(parts), txt: joinText(parts) }), { channel: 'station', station: st.id, prio, key: key + '|' + k, maxAge, cooldown: 1800, valid }); };
-      if (d.cancelled) { if (d.time - this.time < 1200) go('cx', 'stCancelled', PRIO.service, 120); continue; }
-      if (d.boarding && d.time - this.time < 240 && d.time - this.time > 20) go('dp', 'stDepart', PRIO.service, 90, () => this.trainById(d.trainId)?.state === 'dwell'); // 9.6.2: vertrekomroep voor de trein aan het perron
-      if (d.arriving) go('in', 'stArriving', PRIO.safety, 40, () => !this.trainById(d.trainId) || this.trainById(d.trainId).state !== 'dwell');
-      else if (d.delay >= 300 && d.time - this.time < 900 && d.time - this.time > -60) go('dl' + Math.round(d.delay / 300), 'stDelay', PRIO.service, 90);
-    }
+    // 9.8 Station Experience 2.0: planning als zuivere functie (experience98.js) + doorrijdende treinen
+    const passing = passingTrains(this.traffic.trains, st); const plan = planStationAnnouncements({ deps, now: this.time, passing, stId: st.id }); this.annPlan98 = plan;
+    const valid = { stDepart: d => () => this.trainById(d.trainId)?.state === 'dwell', stArriving: d => () => !this.trainById(d.trainId) || this.trainById(d.trainId).state !== 'dwell', stPassing: d => () => { const t = this.trainById(d.trainId); return !!t && !t.inactive && (st.s - t.sFront) * t.dir > -50; } };
+    valid.stPassingTrack = valid.stPassing;
+    for (const a of plan) { const d = a.d; const vars = a.kind.startsWith('stPassing') ? { track: d.track } : { train: d.train, dest: d.dest, track: d.track, time: hhmm(d.time), min: Math.round(d.delay / 60) };
+      const parts = stationText(a.kind, st, vars); audio.announceParts(parts, () => bus.emit('announce', { de: joinText(parts), txt: joinText(parts) }), { channel: 'station', station: st.id, prio: a.prio, key: a.key, maxAge: a.maxAge, cooldown: a.kind.startsWith('stPassing') ? 300 : 1800, valid: valid[a.kind]?.(d) }); }
   }
   // ---------------- camera ----------------
   initCameraFor(cfg) {
@@ -392,7 +396,7 @@ export class Game {
     this.weather.update(h, { s: wxS, hour: ((this.time / 3600) % 24 + 24) % 24 }); windFromWeather(WIND, this.weather.s); // 9.0: bomen/gras bewegen met de windsterkte van het weer (windstil bij mist, hevig bij storm)
     // 9.0: live weer verandert geografisch tijdens de reis: elke 10 spelminuten opnieuw op de positie van de trein (offline → huidig weer blijft)
     if (this.liveRoute && (this.liveT = (this.liveT || 0) + h) > 600 && !this.liveBusy) { this.liveT = 0; const tr = this.focusTrain && this.focusTrain(); const near = tr && this.liveRoute.reduce((b, st) => { const v = this.infra.stationById[st.id]; const d = v ? Math.abs(v.s - tr.sFront) : 1e12; return d < b.d ? { d, st } : b; }, { d: 1e12, st: null }).st;
-      if (near) { this.liveBusy = true; liveWeather(near.lat, near.lon).then(v => { this.liveBusy = false; if (!v || !v.type) return; this.liveWx = v; if (v.type !== this.weather.type) { this.weather.set(v.type); bus.emit('toast', { text: `${t('weather.live')} ${near.name}: ${t('weather.' + v.type)} · ${Math.round(v.temp)} °C`, kind: 'info' }); } }); } }
+      if (near) { this.liveBusy = true; liveWeather(near.lat, near.lon).then(v => { this.liveBusy = false; if (!v || !v.type) return; this.liveWx = v; if (v.type !== this.weather.type) { this.weather.set(v.type); this.weather.applyLive(v); bus.emit('toast', { text: `${t('weather.live')} ${near.name}: ${t('weather.' + v.type)} · ${Math.round(v.temp)} °C`, kind: 'info' }); } else this.weather.applyLive(v); }); } }
   }
   updateWorld(dt) {
     const cw = this.cameraWorld(); const dir = new THREE.Vector3(); this.camera.getWorldDirection(dir);
@@ -439,6 +443,7 @@ export class Game {
     const svs = [...this.stationViews.values()]; const camW = this.cameraWorld();
     for (const sv of svs) if (sv.vert) sv.vert.update(this.paused ? 0 : dt, this.player); // 8.0: liften en roltrappen
     for (const sv of svs) { sv.dispT -= dt; if (sv.dispT <= 0) { sv.dispT = 1; /* 9.6.2: borden elke s hertekenen (knipperen), gegevens elke 4 s */ sv.depT = (sv.depT ?? 0) - 1; if (sv.depT <= 0 || !sv._deps) { sv.depT = 4; sv._deps = this.boardDepartures(sv.st.id, 7200, 24); sv._arrs = sv.displays?.some(d => d.kind === 'arrivals') ? this.arrivals(sv.st.id, 7200, 12) : null; } sv.updateDisplays(sv._deps, this.time, null, this.t, sv._arrs); this.stationAnnouncements(sv, sv._deps); } }
+    { const near = svs.reduce((b, sv) => !b || Math.abs(sv.st.s - (this.world?.camS ?? 0)) < Math.abs(b.st.s - (this.world?.camS ?? 0)) ? sv : b, null); tickClocks(this.time, near?.st?.cc || this.infra?.stations?.[0]?.cc); } // 9.8: werkende stationsklokken
     // 9.6.2: machinist hoort de automatische reizigersomroep van de eigen trein zacht via de cabineluidspreker
     this.cabPaT = (this.cabPaT || 0) - dt; if (this.mode === 'driver' && this.playerTrain && this.cabPaT <= 0) { this.cabPaT = 1; const sim = this.playerTrain, nx = sim.nextStop; if (nx && sim.state === 'run' && !sim.run.freight) { const d = sim.dir * ((sim.stopTarget ?? nx.s) - sim.sFront); const st = this.infra.stationById[nx.station]; if (st && d > 0 && d < 1500) { const side = (sim.assign[nx.station]?.doorSide || 1) > 0 ? 'right' : 'left'; const parts = stationText(nx.dep == null ? 'terminus' : 'arriving', st, { st: nx.name, side }); audio.announceParts(parts, () => bus.emit('announce', { de: joinText(parts), txt: joinText(parts) }), { channel: 'cab', train: sim, prio: PRIO.info, key: 'cabpa|' + sim.id + '|' + nx.station }); } } }
     this.crowds.update(this.paused ? 0 : dt * Math.min(this.timeScale, 4), svs.filter(sv => Math.abs(sv.st.s - this.world.camS) < 1500), this.views);

@@ -4,6 +4,8 @@
 // elektrodynamische rem (met recuperatie), magneetrem bij noodremming, wielslip en glijbeveiliging.
 import { clamp } from '../core/util.js';
 import { Sander, EnergyMeter, stoppingDistance } from './consist.js';
+import { creepStep, creepPeak, adhesionUtil, vmaxTaper, pipeDelay, Delay, adhesiveMass } from './physics98.js';
+import { soundProfile } from '../audio/soundEngine2.js';
 const g = 9.81;
 const BRAKE_TAU = { ep: [1.2, 2.0], P: [3.5, 16], G: [20, 45], R: [3.0, 14] }; // [vullen, lossen] in s
 
@@ -12,7 +14,9 @@ export class TrainPhysics {
     this.spec = spec;
     const p = spec.phys;
     this.mass = (p.massT + (p.payloadT || 0) * load) * 1000;
-    this.massDrv = this.mass * (p.adhesionRatio ?? 1) * (p.massT * 1000 / this.mass);
+    // 9.8: adhesiegewicht volgt de massa (reizigers op aangedreven assen bij treinstellen), zie massDrv-getter
+    this.drive = (() => { try { return soundProfile(spec).drive; } catch (e) { return 'igbt'; } })(); this.creep = 0;
+    this.pipe = new Delay(pipeDelay(p.brakeSystem || 'P', spec.lengthM || 200)); // 9.8: voortplanting remleiding
     this.v = 0; this.a = 0; this.ctl = { power: 0, brake: 0, emergency: false, reverser: 1, mainSwitch: true, panto: true, edEnabled: true, sanding: false };
     this.F = { trac: 0, ed: 0, pn: 0, res: 0, grade: 0, curve: 0 };
     this.trac = 0; this.hl = 5.0; this.c = 0; this.mgBrake = false;
@@ -22,6 +26,7 @@ export class TrainPhysics {
     this.sander = new Sander(spec); this.meter = new EnergyMeter(); this.adhFactor = 1; // 9.2
   }
   get vkmh() { return this.v * 3.6; }
+  get massDrv() { return adhesiveMass(this.spec, this.mass); }
   edMax(v) { const p = this.spec.phys; if (!p.edKN) return 0; const vv = Math.abs(v); const fade = clamp((vv * 3.6 - 3) / 7, 0, 1); return Math.min(p.edKN * 1000, (p.edKW || p.powerKW) * 1000 / Math.max(vv, 0.5)) * fade; }
   tracMax(v) { const p = this.spec.phys; return Math.min(p.tractiveKN * 1000, p.powerKW * 1000 * (p.powerEff ?? 1) / Math.max(Math.abs(v), 0.5)); }
   step(dt, env = {}) {
@@ -37,7 +42,7 @@ export class TrainPhysics {
     if (env.tractionOverride != null) demand = env.tractionOverride; // stoom
     const tracTau = p.tracTau ?? 0.8;
     this.trac += (demand - this.trac) * clamp(dt / tracTau, 0, 1);
-    let Ftr = this.trac * (env.steamForce != null ? env.steamForce : this.tracMax(this.v));
+    let Ftr = this.trac * (env.steamForce != null ? env.steamForce : this.tracMax(this.v) * vmaxTaper(this.v, p.vmax)); // 9.8: tractiebegrenzing boven vmax
     if (this.v * wantDir < -0.3) Ftr = 0; // geen tractie tegen de rijrichting in
     // adhesie (Curtius-Kniffler)
     // 9.2: zandstrooiers met voorraad (handmatig of automatisch bij ASR/WSP); factor uit het weer en lokale toestand
@@ -45,23 +50,26 @@ export class TrainPhysics {
     this.adhFactor = this.sander.factor(env.adhesion ?? 1);
     const mu = (0.161 + 7.5 / (vk + 44)) * this.adhFactor;
     const Fadh = mu * this.massDrv * g;
-    this.asr = false;
-    if (Ftr > Fadh) {
-      if (p.antiSlip) { Ftr = Fadh * 0.97; this.asr = true; this.slip = false; }
-      else { this.slip = true; }
-    }
-    if (this.slip) { Ftr = Math.min(Ftr, Fadh * 0.55); this.slipT += dt; if (this.trac * this.tracMax(this.v) < Fadh * 0.75) { this.slip = false; this.slipT = 0; } }
-    this.wheelOmegaFactor = this.slip ? 1.8 : 1;
+    // 9.8 Physics 3.0: kruipmodel – met kruipregeling begrensd op de benutting van de aandrijfgeneratie (ASR), zonder
+    // slipbeveiliging spint de as door tot de machinist de tractie terugneemt (overdraagbare kracht daalt met de slip)
+    const cs = creepStep(this.creep, Fadh > 0 ? Ftr / Fadh : 0, dt, !!p.antiSlip, 8, adhesionUtil(this.drive));
+    this.creep = cs.x; this.asr = cs.ctrl; this.slip = cs.x > 1.0001; Ftr = Math.min(Ftr, cs.used * Fadh);
+    if (this.slip) this.slipT += dt; else this.slipT = 0;
+    this.wheelOmegaFactor = this.slip ? 1 + Math.min(1.5, cs.x * creepPeak(this.v) / Math.max(1, Math.abs(this.v)) * 4) : 1;
     // --- remmen ---
     const tau = BRAKE_TAU[p.brakeSystem || 'P'];
     const hlTarget = c.emergency ? 0 : 5.0 - 1.5 * clamp(c.brake, 0, 1);
+    const brakeCmd = this.pipe.push(dt, c.emergency ? 2 : clamp(c.brake, 0, 1)); // 9.8: wat het laatste rijtuig ziet (vertraagd)
     const hlRate = c.emergency ? 3.0 : (hlTarget < this.hl ? 0.6 : 0.35) * (p.brakeSystem === 'G' ? 0.5 : 1);
     this.hl += clamp(hlTarget - this.hl, -hlRate * dt * 5, hlRate * dt * 5);
     let demandDecel = c.emergency ? p.emDecel : clamp(c.brake, 0, 1) * p.serviceDecel;
     let Fed = 0;
     if (!c.emergency && c.edEnabled && p.edKN && demandDecel > 0) Fed = Math.min(demandDecel * m, this.edMax(this.v));
     if (c.emergency && p.edKN && p.edInEmergency) Fed = this.edMax(this.v) * 0.6;
-    const pnNeed = Math.max(0, demandDecel * m - Fed);
+    let pnNeed = Math.max(0, demandDecel * m - Fed);
+    // 9.8: de luchtrem werkt niet overal tegelijk – vooraan meteen, achteraan na de voortplantingstijd (gemiddelde over de trein)
+    const nowN = c.emergency ? 2 : clamp(c.brake, 0, 1), effN = 0.5 * (nowN + brakeCmd); this.pipeFrac = nowN > 0 ? Math.min(1, effN / nowN) : 0;
+    if (nowN > 0) pnNeed *= this.pipeFrac; else if (brakeCmd > 0 && brakeCmd <= 1) pnNeed = 0.5 * brakeCmd * p.serviceDecel * m; // lossen: achteraan remt nog even
     const pnMax = c.emergency ? Math.max(p.emDecel, p.pnDecel) : p.pnDecel;
     const cTarget = clamp(pnNeed / (pnMax * m) * 3.8, 0, 3.8);
     const k = cTarget > this.c ? tau[0] : tau[1];
