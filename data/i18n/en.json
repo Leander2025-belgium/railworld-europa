@@ -846,5 +846,7 @@
  "pause.savedOk": "Saved and verified",
  "pause.ago": "ago",
  "pause.gameTime": "game time",
- "pause.changedSince": "changed since"
+ "pause.changedSince": "changed since",
+ "ev.crowding": "Crowd surge at a station: longer dwell",
+ "set.eventKinds": "Event types"
 }

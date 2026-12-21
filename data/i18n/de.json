@@ -801,5 +801,7 @@
  "pause.savedOk": "Gespeichert und geprüft",
  "pause.ago": "her",
  "pause.gameTime": "Spielzeit",
- "pause.changedSince": "seitdem geändert"
+ "pause.changedSince": "seitdem geändert",
+ "ev.crowding": "Hoher Andrang im Bahnhof: längere Haltezeit",
+ "set.eventKinds": "Ereignisarten"
 }

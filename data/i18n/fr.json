@@ -801,5 +801,7 @@
  "pause.savedOk": "Sauvegardé et vérifié",
  "pause.ago": "auparavant",
  "pause.gameTime": "heure de jeu",
- "pause.changedSince": "modifié depuis"
+ "pause.changedSince": "modifié depuis",
+ "ev.crowding": "Affluence exceptionnelle en gare : arrêt prolongé",
+ "set.eventKinds": "Types d’événements"
 }

@@ -1,10 +1,11 @@
 // Dynamische verstoringen die het hele verkeer beïnvloeden.
 import { Rng } from '../core/util.js';
-export const EVENT_KINDS = ['defect', 'signalFailure', 'works', 'tsr', 'cancel', 'weatherLimit', 'lowAdhesion', 'catenary', 'doorFault', 'playerDefect', 'platformChange', 'delay', 'evacuation', 'shortTurn'];
+export const EVENT_KINDS = ['defect', 'signalFailure', 'works', 'tsr', 'cancel', 'weatherLimit', 'lowAdhesion', 'catenary', 'doorFault', 'playerDefect', 'platformChange', 'delay', 'evacuation', 'shortTurn', 'crowding'];
 // 9.2: moeilijkheid van gebeurtenissen: licht / normaal / zwaar (duur en ernst); frequentie via rate (0 = uit … 3 = vaak)
 export const SEVERITY = { light: { dur: 0.6, adh: 0.6, tsr: [70, 100], defect: 0.75 }, normal: { dur: 1, adh: 0.45, tsr: [40, 70, 100], defect: 0.5 }, hard: { dur: 1.5, adh: 0.32, tsr: [30, 40, 60], defect: 0.35 } };
 export class Disruptions {
   constructor(traffic, opts = {}) { this.tr = traffic; this.rng = new Rng(opts.seed || 99); this.active = []; this.next = 300 + this.rng.range(0, 600); this.rate = opts.rate ?? 1; this.enabled = opts.enabled ?? true; this.log = []; this.listeners = []; this.id = 0;
+    this.off = new Set(opts.off || []); // 9.8: soorten die de speler in de instellingen uitschakelde
     this.sev = SEVERITY[opts.severity] || SEVERITY.normal; this.severity = SEVERITY[opts.severity] ? opts.severity : 'normal';
     const ctx = traffic.ctx; ctx.adhZones = ctx.adhZones || []; ctx.powerGaps = ctx.powerGaps || [];
     // lokale adhesie en spanningsloze secties (gelezen door de fysica via traffic.js)
@@ -19,7 +20,8 @@ export class Disruptions {
     if (weather && (weather.type === 'storm' || weather.s.ice) && !wl) this.start({ kind: 'weatherLimit', until: T + 3600, v: weather.type === 'storm' ? 160 : 120, s0: 0, s1: this.tr.ctx.route.L });
     if (!this.enabled) return;
     this.next -= dt * this.rate; if (this.next > 0) return; this.next = 900 + this.rng.range(0, 1500);
-    const kind = this.rng.pick(['defect', 'signalFailure', 'works', 'tsr', 'cancel', 'tsr', 'defect', 'lowAdhesion', 'lowAdhesion', 'catenary', 'doorFault', 'playerDefect', 'platformChange', 'delay', 'delay', 'evacuation', 'shortTurn']);
+    const pool = ['defect', 'signalFailure', 'works', 'tsr', 'cancel', 'tsr', 'defect', 'lowAdhesion', 'lowAdhesion', 'catenary', 'doorFault', 'playerDefect', 'platformChange', 'delay', 'delay', 'evacuation', 'shortTurn', 'crowding'].filter(k => !this.off.has(k));
+    if (!pool.length) return; const kind = this.rng.pick(pool);
     if (this.extra(kind, T)) return;
     if (kind === 'defect') { const cand = this.tr.trains.filter(t => !t.player && t.state === 'run' && Math.abs(t.phys.v) > 10); if (cand.length) { const t = this.rng.pick(cand); this.start({ kind, train: t.id, until: T + this.rng.range(240, 720) }); t.defectUntil = this.active[this.active.length - 1].until; } }
     else if (kind === 'signalFailure') { const sigs = inf.signals.filter(s => s.kind === 'block'); const sg = this.rng.pick(sigs); this.start({ kind, signal: sg.id, s: sg.s, dir: sg.dir, until: T + this.rng.range(600, 1500) }); sg.failed = true; }
@@ -50,6 +52,10 @@ export class Disruptions {
         const ks = []; for (let k = t.stopIdx; k < t.run.stops.length - 1; k++) { const st = inf.stationById[t.run.stops[k].station]; if (st && Math.abs(st.s - t.sFront) > 3000 && t.dir * (st.s - t.sFront) > 0) ks.push(k); } if (!ks.length) return true;
         const k = R.pick(ks), run = t.run, stop = run.stops[k]; run.destPlanned = run.dest || run.stops[run.stops.length - 1].name; run.stops = run.stops.slice(0, k + 1); stop.dep = null; run.endEdge = false; t.endS = null; run.dest = stop.name;
         this.start({ kind, train: t.id, station: stop.station, name: stop.name, planned: run.destPlanned, until: T + 1800 }); return true; }
+      case 'crowding': { // 9.8: drukte-piek (evenement, uitgevallen aansluiting): meer instappers → langere halteertijd via de deurstroom
+        const cand = inf.stations.filter(st => st.passenger !== false && (!P || P.dir * (st.s - P.sFront) > 2000)); if (!cand.length) return true; const st = R.pick(cand);
+        const f = Math.round(R.range(1.6, 2.8) * 10) / 10; ctx.crowdSurge = ctx.crowdSurge || {}; ctx.crowdSurge[st.id] = f;
+        this.start({ kind, station: st.id, name: st.name, factor: f, until: T + R.range(1800, 5400) * D }); return true; }
       case 'evacuation': { // oefening/ontruiming: de speler moet bij de volgende halte stoppen en de trein laten leeglopen (zonder slachtoffers)
         if (!P || !P.nextStop || P.run.freight) return true; const stop = P.nextStop; this.start({ kind, train: P.id, station: stop.station, name: stop.name, until: T + 3600 }); P.evacuateAt = stop.station; return true; }
     }
@@ -82,6 +88,7 @@ export class Disruptions {
     if (e.kind === 'catenary') rm(this.tr.ctx.powerGaps, e.zone);
     if (e.kind === 'playerDefect') { const t = this.tr.byId.get(e.train); if (t) t.phys.powerCap = null; }
     if (e.kind === 'doorFault') { const t = this.tr.byId.get(e.train); if (t) t.doorFaultUntil = 0; }
+    if (e.kind === 'crowding' && this.tr.ctx.crowdSurge) delete this.tr.ctx.crowdSurge[e.station];
     if (e.kind === 'evacuation') { const t = this.tr.byId.get(e.train); if (t) t.evacuateAt = null; }
     this.emit(e, 'end');
   }

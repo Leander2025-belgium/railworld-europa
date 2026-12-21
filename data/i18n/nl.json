@@ -846,5 +846,7 @@
  "pause.savedOk": "Opgeslagen en gecontroleerd",
  "pause.ago": "geleden",
  "pause.gameTime": "speltijd",
- "pause.changedSince": "sindsdien gewijzigd"
+ "pause.changedSince": "sindsdien gewijzigd",
+ "ev.crowding": "Drukte-piek in een station: langere halteertijd",
+ "set.eventKinds": "Soorten gebeurtenissen"
 }

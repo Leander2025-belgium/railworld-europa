@@ -5,6 +5,7 @@
 // De werkelijke bezetting bepaalt de treinmassa, de halteertijd (in-/uitstapstroom per deur) en het reizigerscomfort.
 import { mulberry } from '../core/util.js';
 import { boardingDemand, serviceKind, stationWeight, minConnection } from './demand.js';
+import { surgeAt } from '../traffic/dynamic98.js';
 import { dwellPlan, doorGeometry } from './doorFlow.js';
 import { doorProfile } from '../trains/doors.js';
 
@@ -133,7 +134,7 @@ export class PaxLedger {
       // 9.8 Passenger Engine 3.0: vraag volgens uur, dagtype, stationsgewicht, soort dienst en spitsrichting (demand.js)
       const cap = t.spec.seats || 0; const r = this.rndFor(t), stops = t.run.stops, sw = (x) => stationWeight(this.infra.stationById[x.station] || {});
       const toBig = stops.slice(t.stopIdx + 1).some(x => sw(x) > sw(stop) * 1.2), dayType = this.traffic.ctx?.dayType && this.traffic.ctx.dayType !== 'weekday' ? 'weekend' : 'weekday';
-      const want = boardingDemand({ cap, onboard: t.pax.length, st, T, dayType, kind: serviceKind(t.spec, t.run), toBig, base: (t.load ?? 0.5) * 0.9 + 0.05, r });
+      const want = boardingDemand({ cap, onboard: t.pax.length, st, T, dayType, kind: serviceKind(t.spec, t.run), toBig, base: (t.load ?? 0.5) * 0.9 + 0.05, r }) * surgeAt(this.traffic.ctx, st.id); // 9.8: drukte-piek
       const room = Math.max(0, Math.round(cap * 1.5) - t.pax.length); t.paxPending = Math.min(want, room); nB += t.paxPending; this.lastDemand = { st: st.id, want, toBig, dayType };
     } else t.paxPending = 0;
     // 9.8 halteertijd per deur: eerst uitstappen, dan instappen; tijd per reiziger volgens deurbreedte, treden, bagage en drukte (doorFlow.js)

@@ -7,6 +7,7 @@ import { accFor } from './ledger.js';
 import { hourFactor, stationWeight, minConnection } from './demand.js';
 import { doorGeometry, paxTime, queueSlot } from './doorFlow.js';
 import { doorProfile } from '../trains/doors.js';
+import { surgeAt } from '../traffic/dynamic98.js';
 
 // 9.8 Passenger Engine 3.0: verre stations (> FAR_M van de camera) worden met een lagere frequentie bijgewerkt
 export const FAR_M = 400, FAR_EVERY = 3;
@@ -22,7 +23,7 @@ export class StationCrowds {
   path(sv, keys) { return keys.map(k => sv.nodes[k]).filter(Boolean).map(n => ({ x: n.x, y: n.y, z: n.z })); }
   target(sv) { // 9.8: populatiedoel = stationsgewicht (grootte, sporen, knooppunt) × uurprofiel van het daktype (werkdag/weekend)
     const rush = Math.max(0.12, hourFactor(this.game.time, this.game.dayType || 'weekday'));
-    const base = 10 * stationWeight(sv.st); const g = gfx(); return Math.min(g.crowdMax || 1e9, Math.round(base * rush * (this.game.crowdFactor ?? 1))); // 7.0: mobiel profiel begrenst reizigers
+    const base = 10 * stationWeight(sv.st); const g = gfx(); return Math.min(g.crowdMax || 1e9, Math.round(base * rush * surgeAt(this.game.traffic?.ctx, sv.st?.id) * (this.game.crowdFactor ?? 1))); // 9.8: drukte-piek // 7.0: mobiel profiel begrenst reizigers
   }
   spawnDeparting(sv) {
     const deps = this.game.departures(sv.st.id, 1800).filter(d => d.trackId); if (!deps.length) return;

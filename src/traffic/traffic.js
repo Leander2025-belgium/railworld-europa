@@ -1,5 +1,6 @@
 // Autonoom treinverkeer (puur): AI-treinen volgen de dienstregeling, stoppen aan haltes, openen/sluiten deuren,
 // wachten voor rode seinen; een automatische treindienstleider stelt rijwegen in en regelt inhalingen.
+import { attributeWait, accountWait } from './dynamic98.js';
 import { maxUphill, locosNeeded, multiLocoSpec } from './banking.js';
 import { doorProfile } from '../trains/doors.js';
 import { clamp, Rng } from '../core/util.js';
@@ -189,7 +190,9 @@ export class TrafficSim {
     if (t.endS != null && t.dir * (t.sFront - t.endS) >= 0) t.state = 'gone';
     if (t.sFront < 20 || t.sFront > r.L - 20) t.state = 'gone';
     // wachten voor sein
-    if (Math.abs(t.phys.v) < 0.1 && t.state === 'run') t.waitSignal += dt; else t.waitSignal = 0;
+    if (Math.abs(t.phys.v) < 0.1 && t.state === 'run') { t.waitSignal += dt; // 9.8: oorzaak van het wachten (opvolgvertraging) bijhouden
+      if (!t.player || t.waitSignal > 3) { const sg = this.ctx.infra.mainSignalsAhead(t.sFront, t.dir, t.assign, 400)[0]; accountWait(t, attributeWait(this.trains, t, T, !!sg?.sg.failed), dt); } }
+    else { t.waitSignal = 0; if (t.state === 'run' && Math.abs(t.phys.v) > 3 && t.delayCause && t.delay < 60) t.delayCause = null; }
     // vertraging
     const nx = t.nextStop; if (nx && nx.arr != null && t.state === 'run') { const lateBy = T - nx.arr; if (lateBy > t.delay) t.delay = Math.max(0, lateBy); }
   }

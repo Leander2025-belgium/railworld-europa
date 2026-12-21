@@ -795,5 +795,7 @@
  "pause.savedOk": "Gemt og kontrolleret",
  "pause.ago": "siden",
  "pause.gameTime": "spiltid",
- "pause.changedSince": "ændret siden"
+ "pause.changedSince": "ændret siden",
+ "ev.crowding": "Stor trængsel på en station: længere opholdstid",
+ "set.eventKinds": "Hændelsestyper"
 }

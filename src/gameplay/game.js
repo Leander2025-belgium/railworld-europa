@@ -148,7 +148,7 @@ export class Game {
     if (cfg.traffic === false) for (const r of this.runs) if (r !== this.playerRun) r.cancelled = true;
     progress(0.25, t('load.traffic'));
     this.traffic.warmStart(this.time);
-    this.disruptions = new Disruptions(this.traffic, { enabled: (cfg.events ?? settings.events) && (settings.eventRate ?? 1) > 0, rate: settings.eventRate || 1, severity: cfg.eventSeverity || settings.eventSeverity, seed: (cfg.seed || 1) * 3 });
+    this.disruptions = new Disruptions(this.traffic, { enabled: (cfg.events ?? settings.events) && (settings.eventRate ?? 1) > 0, rate: settings.eventRate || 1, severity: cfg.eventSeverity || settings.eventSeverity, off: settings.eventsOff || [], seed: (cfg.seed || 1) * 3 }); // 9.8: soorten afzonderlijk uit te schakelen
     this.disruptions.on((e, what) => this.onDisruption(e, what));
     this.traffic.on((type, d) => this.onTraffic(type, d));
     if (this.playerRun) this.spawnPlayerTrain(cfg);
