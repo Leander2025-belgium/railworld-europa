@@ -1,7 +1,8 @@
 # Changelog
 
-## 9.7.1 – CONTINUOUS JOURNEY & STABILITY (branch `continuous-journey-971`, nog niet gemerged; geen publieke volledige ZIP)
+## 9.7.1 – CONTINUOUS JOURNEY & STABILITY (gemerged naar `main`; geen publieke volledige ZIP)
 Upgrade en terugdraaien: `docs/UPDATE-971.md`. Testresultaten en beelden: `docs/tests-9.7.1/`.
+- Na de eerste merge gevonden: `data/packs/manifest.json` had een verouderde SHA-256 voor `src/passengers/trainPax.js` (Asset Streaming zou dat bestand weigeren). Manifest opnieuw gegenereerd; `tests/packs90.test.mjs` controleert nu ook het `core`-pakket.
 
 **Continuous Journey 2.0** (`src/gameplay/through.js`, `serviceInfo.js`)
 - Een dienst met een eindbestemming buiten de gekozen route wordt automatisch gepland over echte overstapstations.
