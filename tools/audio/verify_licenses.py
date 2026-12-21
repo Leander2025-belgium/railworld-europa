@@ -13,7 +13,7 @@ Per opname in assets/audio/manifest.json:
 
 Uitvoer: een rapport (JSON) op stdout of naar --out; exitcode 1 bij een probleem.
 """
-import argparse, hashlib, json, os, sys, time, urllib.parse, urllib.request
+import argparse, hashlib, json, os, sys, time, urllib.error, urllib.parse, urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 AUDIO = os.environ.get('RW_AUDIO_DIR') or os.path.join(ROOT, 'assets', 'audio')
@@ -40,11 +40,24 @@ def digest(path, algo):
     return h.hexdigest()
 
 
-def online_meta(url):
+ALIAS = {'cc0': 'cc0-1.0', 'cc-zero': 'cc0-1.0', 'public-domain': 'pd', 'pd-self': 'pd', 'pd-old': 'pd', 'pd-author': 'pd', 'pd-user': 'pd', 'pd-release': 'pd', 'cc-by-4.0-international': 'cc-by-4.0'}
+
+
+def canon(lic):
+    l = norm(lic)
+    return ALIAS.get(l, l)
+
+
+def online_meta(url, tries=4):
     title = 'File:' + urllib.parse.unquote(url.rsplit('/', 1)[-1]).replace('_', ' ')
     q = urllib.parse.urlencode({'action': 'query', 'format': 'json', 'prop': 'imageinfo', 'iiprop': 'extmetadata|sha1', 'titles': title})
     req = urllib.request.Request('https://commons.wikimedia.org/w/api.php?' + q, headers={'User-Agent': 'RailWorldLicenseCheck/1.0 (licence verification; low rate)'})
-    d = json.load(urllib.request.urlopen(req, timeout=60))
+    for k in range(tries):
+        try:
+            d = json.load(urllib.request.urlopen(req, timeout=60)); break
+        except urllib.error.HTTPError as ex:
+            if ex.code in (429, 503) and k < tries - 1: time.sleep(10 * (k + 1)); continue
+            raise
     page = next(iter(d['query']['pages'].values())); ii = page['imageinfo'][0]; m = ii.get('extmetadata', {})
     return {'license': (m.get('LicenseShortName') or {}).get('value'), 'sha1': ii.get('sha1')}
 
@@ -88,10 +101,12 @@ def main():
                 if a.online:
                     try:
                         m = online_meta(url); r['online'] = m
-                        if norm(m.get('license')).replace('public-domain', 'pd') != norm(s.get('license')).replace('public-domain', 'pd'): r['problems'].append(f"Commons meldt nu licentie {m.get('license')}")
+                        if canon(m.get('license')) != canon(s.get('license')): r['problems'].append(f"Commons meldt nu licentie {m.get('license')}")
                         time.sleep(2)
                     except Exception as ex: r['problems'].append(f'online controle mislukt: {ex}')
         rep['problems'] += len(r['problems']); rep['sounds'].append(r)
+    for r in rep['sounds']:
+        if r['problems']: print(f"PROBLEEM {r['id']}: {'; '.join(r['problems'])}", file=sys.stderr)
     out = json.dumps(rep, indent=1, ensure_ascii=False)
     if a.out: open(a.out, 'w').write(out)
     else: print(out)
