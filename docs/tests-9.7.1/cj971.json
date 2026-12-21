@@ -1,0 +1,164 @@
+{
+ "a": {
+  "route": "koeln-frankfurt",
+  "legIdx": 0,
+  "legs": [
+   {
+    "id": "koeln-frankfurt",
+    "from": "koln-hbf",
+    "to": "frankfurt-main-hbf",
+    "rev": false
+   },
+   {
+    "id": "reis:auto:frankfurt-nuernberg@frankfurt-main-hauptbahnhof>nurnberg-hauptbahnhof+nuernberg-",
+    "from": "frankfurt-main-hauptbahnhof",
+    "to": "munchen-hauptbahnhof",
+    "rev": true
+   }
+  ],
+  "reachable": true,
+  "playableEnd": "München Hauptbahnhof",
+  "train": "ICE 119",
+  "dest": "München Hbf",
+  "lastStop": "Frankfurt (Main) Hbf",
+  "throughNext": true,
+  "start": "Köln Hbf",
+  "odo": 0,
+  "eIn": 0,
+  "pax": 202,
+  "paxD": 181,
+  "report": {
+   "stops": 0,
+   "startOdo": 0
+  },
+  "menu": false,
+  "hudTrain": null,
+  "preloaded": [
+   "reis:auto:frankfurt-nuernberg@frankfurt-main-hauptbahnhof>nurnberg-hauptbahnhof+nuernberg-muenchen@nurnberg-hauptbahnhof>munchen-hauptbahnhof"
+  ]
+ },
+ "pre": {
+  "route": "koeln-frankfurt",
+  "legIdx": 0,
+  "legs": [
+   {
+    "id": "koeln-frankfurt",
+    "from": "koln-hbf",
+    "to": "frankfurt-main-hbf",
+    "rev": false
+   },
+   {
+    "id": "reis:auto:frankfurt-nuernberg@frankfurt-main-hauptbahnhof>nurnberg-hauptbahnhof+nuernberg-",
+    "from": "frankfurt-main-hauptbahnhof",
+    "to": "munchen-hauptbahnhof",
+    "rev": true
+   }
+  ],
+  "reachable": true,
+  "playableEnd": "München Hauptbahnhof",
+  "train": "ICE 119",
+  "dest": "München Hbf",
+  "lastStop": "Frankfurt (Main) Hbf",
+  "throughNext": true,
+  "start": "Köln Hbf",
+  "odo": 180000,
+  "eIn": 2500000000.005556,
+  "pax": 202,
+  "paxD": 177,
+  "report": {
+   "stops": 1,
+   "startOdo": 0
+  },
+  "menu": false,
+  "hudTrain": "overgang Frankfurt (Main) Hbf (kopmaken) · deel 1/2",
+  "preloaded": [
+   "reis:auto:frankfurt-nuernberg@frankfurt-main-hauptbahnhof>nurnberg-hauptbahnhof+nuernberg-muenchen@nurnberg-hauptbahnhof>munchen-hauptbahnhof"
+  ]
+ },
+ "c": {
+  "route": "reis:auto:frankfurt-nuernberg@frankfurt-main-hauptbahnhof>nurnberg-hauptbahnhof+nuernberg-muenchen@nurnberg-hauptbahnhof>munchen-hauptbahnhof",
+  "legIdx": 1,
+  "legs": [
+   {
+    "id": "koeln-frankfurt",
+    "from": "koln-hbf",
+    "to": "frankfurt-main-hbf",
+    "rev": false
+   },
+   {
+    "id": "reis:auto:frankfurt-nuernberg@frankfurt-main-hauptbahnhof>nurnberg-hauptbahnhof+nuernberg-",
+    "from": "frankfurt-main-hauptbahnhof",
+    "to": "munchen-hauptbahnhof",
+    "rev": true
+   }
+  ],
+  "reachable": true,
+  "playableEnd": "München Hauptbahnhof",
+  "train": "ICE 119",
+  "dest": "München Hbf",
+  "lastStop": "München Hauptbahnhof",
+  "throughNext": false,
+  "start": "Frankfurt (Main) Hauptbahnhof",
+  "odo": 180000,
+  "eIn": 2500000000.050005,
+  "pax": 202,
+  "paxD": 25,
+  "report": {
+   "stops": 1,
+   "startOdo": 0
+  },
+  "menu": false,
+  "hudTrain": "deel 2/2",
+  "preloaded": []
+ },
+ "d": {
+  "route": "reis:auto:frankfurt-nuernberg@frankfurt-main-hauptbahnhof>nurnberg-hauptbahnhof+nuernberg-muenchen@nurnberg-hauptbahnhof>munchen-hauptbahnhof",
+  "legIdx": 1,
+  "legs": [
+   {
+    "id": "koeln-frankfurt",
+    "from": "koln-hbf",
+    "to": "frankfurt-main-hbf",
+    "rev": false
+   },
+   {
+    "id": "reis:auto:frankfurt-nuernberg@frankfurt-main-hauptbahnhof>nurnberg-hauptbahnhof+nuernberg-",
+    "from": "frankfurt-main-hauptbahnhof",
+    "to": "munchen-hauptbahnhof",
+    "rev": true
+   }
+  ],
+  "reachable": true,
+  "playableEnd": "München Hauptbahnhof",
+  "train": "ICE 119",
+  "dest": "München Hbf",
+  "lastStop": "München Hauptbahnhof",
+  "throughNext": false,
+  "start": "Frankfurt (Main) Hauptbahnhof",
+  "odo": 180000,
+  "eIn": 2500000000.10001,
+  "pax": 182,
+  "paxD": 182,
+  "report": {
+   "stops": 1,
+   "startOdo": 0
+  },
+  "menu": false,
+  "hudTrain": "deel 2/2",
+  "preloaded": []
+ },
+ "checks": {
+  "plan2legs": true,
+  "leg0Ends": true,
+  "sameTrain": true,
+  "state": true,
+  "pax": true,
+  "finalLeg": true,
+  "noMenu": true,
+  "saveLoad": true,
+  "noErrors": true,
+  "planner": true
+ },
+ "errs": [],
+ "ok": true
+}

@@ -1,0 +1,61 @@
+{
+ "renderer": "webgl2",
+ "profile": "high",
+ "runningAt": {
+  "now": 23194,
+  "lost": null
+ },
+ "info": {
+  "sel": {
+   "requested": "webgl2",
+   "active": "webgl2",
+   "reason": "gekozen in de instellingen",
+   "adapter": null,
+   "fallback": null,
+   "lost": null,
+   "initMs": 19
+  },
+  "backend": "webgl2",
+  "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "converted": null,
+  "convFailed": null,
+  "stats": {
+   "calls": 1605,
+   "triangles": 2735092,
+   "geometries": 634,
+   "textures": 131
+  },
+  "pipeline": false,
+  "gtao": false,
+  "bloom": false,
+  "frames": null
+ },
+ "beforeShot": {
+  "now": 34710,
+  "lost": null,
+  "noise": 0
+ },
+ "info2": {
+  "stats": {
+   "calls": 2723,
+   "triangles": 8153703,
+   "geometries": 909,
+   "textures": 162
+  },
+  "frames": null
+ },
+ "errors": [],
+ "warnings": [
+  "Service Worker registration blocked by Playwright",
+  "[.WebGL-0x21a401838000]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+  "[.WebGL-0x21a4003ba800]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+  "[.WebGL-0x21a4003ba800]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)"
+ ],
+ "checks": {
+  "active": true,
+  "drawn": true,
+  "converted": true,
+  "noConvFail": true
+ },
+ "pass": true
+}

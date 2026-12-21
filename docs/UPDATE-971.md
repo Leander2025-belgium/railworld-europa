@@ -39,6 +39,8 @@ sudo /srv/railworld/scripts/rollback.sh <release-id>    # de 9.7.0-release die v
 - Er is geen migratie, dus terugdraaien laat de database ongemoeid.
 - Een snelle opslag (slot "quick", F5) staat in 9.7.0 niet in het laadmenu (9.7.0 kent dat slot niet), maar wordt niet gewist.
 - Niet getest: een 9.7.1-save van een samengestelde rit (meerdere delen) laden in 9.7.0.
+- `update.sh` bewaart de laatste 3 releases (`--keep`, standaard 3). Na de eerste update naar 9.7.1 staat de 9.7.0-release er nog;
+  na meerdere latere updates wordt de oudste verwijderd (in de sandbox gebeurde dat bij de vierde update). De databasedump van elke update blijft bewaard.
 
 ## Getest in de Docker-sandbox (ontwikkelomgeving, 2026-12-20)
 Dit is de sandbox `/srv/railworld` in de ontwikkelcontainer (PostgreSQL 16, API en nginx in Docker), niet Wheaterflow.
@@ -56,6 +58,7 @@ Snapshot per stap:
 | `update.sh` | rc=0 | `20261220-225100` | 9.7.1 | identiek |
 | `rollback.sh 20261220-143026` | rc=0 | `20261220-143026` | 9.7.0 | identiek |
 | `update.sh` | rc=0 | `20261220-225157` | 9.7.1 | identiek |
+| `update.sh` met de definitieve 9.7.1-code (2026-12-21) | rc=0 | `20261221-001251` | 9.7.1 | identiek |
 
 De snapshots en statusantwoorden staan in `docs/tests-9.7.1/sandbox/`.
 
