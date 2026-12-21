@@ -72,11 +72,12 @@ export function tapChanges(prevTrac, trac, steps = 32) { return Math.abs(Math.ro
 export function compressorTone(prof, on) { if (!on) return null; return prof.compressor === 'piston' ? { f: 140, pulseHz: 10, g: 0.6 } : prof.compressor === 'screw' ? { f: 320, pulseHz: 0, g: 0.4 } : { f: 80, pulseHz: 2.5, g: 0.5 }; }
 
 // ---------------------------------------------------------------- spoorgeluid
-// Context uit ECHTE routegegevens: overloopwissels (OSM), zijspooraansluitingen (OSM), seinen (geïsoleerde lassen), bruggen (OSM).
+// Context uit ECHTE routegegevens: overloopwissels (OSM), 9.8: OSM-wissels (railway=switch), zijspooraansluitingen (OSM), seinen (geïsoleerde lassen), bruggen (OSM).
 // Aanname (geen brondata): langgelaste spoorstaven (LGS) op hoofdlijnen; voegen om de 30 m alleen bij lijnen ≤ 80 km/u.
 export function trackContext(route, infra, opt = {}) {
   const pts = [];
   for (const x of route?.crossovers || []) pts.push(x.sA, x.sB);
+  for (const w of route?.osmSwitches || []) if (Math.abs(w.off) < 3.5) pts.push(w.s); // 9.8: echte OSM-wissels in het hoofdspoor (puntstuk)
   for (const sd of route?.sidings || []) { if (sd.s0 != null) pts.push(sd.s0); if (sd.s1 != null) pts.push(sd.s1); }
   const irj = (infra?.signals || []).filter(s => s.kind !== 'distant').map(s => s.s);
   const vmax = opt.vmax ?? route?.vmaxKmh ?? 160;

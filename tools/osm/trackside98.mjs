@@ -25,13 +25,15 @@ export function parsePosition(t = {}) {
 const SWITCH_TYPES = new Set(['default', 'abt', 'double_slip', 'single_slip', 'three_way', 'wye', 'crossing', 'spring', 'resilient']);
 export function parseSwitch(t = {}) { const ty = String(t['railway:switch'] || 'default').toLowerCase(); return { type: SWITCH_TYPES.has(ty) ? ty : 'other', side: /^(left|right)$/.test(t['railway:turnout_side'] || '') ? t['railway:turnout_side'] : null, ref: t.ref || null, local: t['railway:switch:local_operated'] === 'yes' || undefined, electric: t['railway:switch:electric'] === 'yes' ? true : t['railway:switch:electric'] === 'no' ? false : undefined }; }
 
-// knooppunten projecteren op het tracé; maxDist: max. afstand tot de routeas (m)
+// knooppunten projecteren op het tracé; maxDist: max. afstand tot de routeas (m). pos = [lat, lon] (bij het laden opnieuw
+// geprojecteerd, zodat samengestelde routes kloppen), off = zijdelingse afstand tot de as (m), s alleen ter informatie
 export function project(R, nodes, kind, maxDist) {
   const out = [];
   for (const n of nodes) { if (n.lat == null) continue; const [x, z] = R.project(n.lat, n.lon); const q = R.nearest(x, z, 6); if (!q || q.dist > maxDist) continue;
     const lat = q.lat;
-    if (kind === 'milestone') { const km = parsePosition(n.tags); if (km == null) continue; out.push({ s: Math.round(q.s * 10) / 10, km, lat: +lat.toFixed(1), osm: n.id, line: n.tags['railway:position:line'] || n.tags.line || undefined }); }
-    else out.push({ s: Math.round(q.s * 10) / 10, ...parseSwitch(n.tags), lat: +lat.toFixed(1), osm: n.id }); }
+    const pos = [+n.lat.toFixed(6), +n.lon.toFixed(6)], off = +lat.toFixed(1);
+    if (kind === 'milestone') { const km = parsePosition(n.tags); if (km == null) continue; out.push({ s: Math.round(q.s * 10) / 10, km, pos, off, osm: n.id, line: n.tags['railway:position:line'] || n.tags.line || undefined }); }
+    else out.push({ s: Math.round(q.s * 10) / 10, ...parseSwitch(n.tags), pos, off, osm: n.id }); }
   return out.sort((a, b) => a.s - b.s);
 }
 // paaltjes die elkaar binnen 20 m dupliceren (beide spoorzijden) samenvoegen; uitschieters (km springt > 5 km t.o.v. buren) weglaten

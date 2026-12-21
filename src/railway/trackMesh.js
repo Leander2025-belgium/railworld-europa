@@ -159,6 +159,13 @@ export function buildTrackChunk(W, ch, group, dyn) {
     if (x.sB >= s0 && x.sB < s1) turnout(B, R, base, lf, x.sideB * MAIN_LAT, x.sB, -dn);
     for (const [ss, sd] of [[x.sA, x.sideA], [x.sB, x.sideB]]) if (ss >= s0 && ss < s1) { R.pos(ss, sd * (MAIN_LAT + 1.7), 0, F); B.box(colorMat(0x5c6066, 0.6, 0.5), F.x - base.x, F.y - 0.05, F.z - base.z, 1.4, 0.35, 0.5, R.heading(ss)); } // wisselaandrijvingen
   }
+  // --- 9.8: echte OSM-wissels (railway=switch): aandrijving naast het wisselpunt (elektrisch) of een handwisselbok (ter plaatse bediend) ---
+  for (const w of R.osmSwitches || []) { if (w.s < s0 || w.s >= s1) continue; if ((R.crossovers || []).some(x => Math.abs(x.sA - w.s) < 20 || Math.abs(x.sB - w.s) < 20)) continue;
+    const sd = Math.sign(w.off) || 1, hd = R.heading(w.s); R.pos(w.s, w.off + sd * 1.7, 0, F);
+    if (w.local || w.electric === false) { B.box(colorMat(0x2c2f33, 0.7), F.x - base.x, F.y + 0.05, F.z - base.z, 0.5, 0.3, 0.35, hd); B.box(colorMat(0xd23a2a, 0.5), F.x - base.x, F.y + 0.45, F.z - base.z, 0.06, 0.7, 0.06, hd); }
+    else B.box(colorMat(0x5c6066, 0.6, 0.5), F.x - base.x, F.y - 0.05, F.z - base.z, 1.4, 0.35, 0.5, hd);
+    if (w.type === 'double_slip' || w.type === 'single_slip') { R.pos(w.s + 12, w.off + sd * 1.7, 0, F); B.box(colorMat(0x5c6066, 0.6, 0.5), F.x - base.x, F.y - 0.05, F.z - base.z, 1.4, 0.35, 0.5, hd); } // kruiswissel: tweede aandrijving
+  }
   // --- bovenleiding ---
   const span = 55; // (alleen nog voor de portaalafwisseling) – 9.7.1: steunpunten uit ocs.js
   const SUP = ocsSupports(R), supIdx = supportsIn(R, s0, s1);
@@ -218,7 +225,7 @@ export function buildTrackChunk(W, ch, group, dyn) {
   if (posts.length) {
     const tx = canvasTexture(128 * posts.length, 128, (g) => { posts.forEach((k, i) => { g.fillStyle = '#fff'; g.fillRect(i * 128, 0, 128, 128); g.strokeStyle = '#111'; g.lineWidth = 6; g.strokeRect(i * 128 + 3, 3, 122, 122); g.fillStyle = '#111'; g.textAlign = 'center'; g.font = 'bold 58px Arial'; g.fillText(String(k.km), i * 128 + 64, 56); g.font = 'bold 46px Arial'; g.fillText(String(k.hm), i * 128 + 64, 108); }); });
     const m = new THREE.MeshStandardMaterial({ map: tx, roughness: 0.6 }); const geos = [];
-    posts.forEach((k, i) => { const p = R.pos(k.s, -3.9, 0, {}); const yaw = R.heading(k.s); B.box(colorMat(0x3a3a3a), p.x - base.x, p.y - 0.2, p.z - base.z, 0.08, 1.4, 0.08, yaw);
+    posts.forEach((k, i) => { const sd = k.side > 0 ? 1 : -1, p = R.pos(k.s, sd * 3.9, 0, {}); const yaw = R.heading(k.s) + (sd > 0 ? Math.PI : 0); // 9.8: OSM-palen aan hun echte spoorzijde B.box(colorMat(0x3a3a3a), p.x - base.x, p.y - 0.2, p.z - base.z, 0.08, 1.4, 0.08, yaw);
       const g = new THREE.PlaneGeometry(0.42, 0.42); const uv = g.attributes.uv; for (let j = 0; j < uv.count; j++) uv.setX(j, (i + uv.getX(j)) / posts.length); g.rotateY(-Math.PI / 2 + yaw + Math.PI); g.translate(p.x - base.x, p.y + 0.62, p.z - base.z); geos.push(g); });
     for (const g of geos) { const mm = new THREE.Mesh(g, m); group.add(mm); }
     dyn.disposables.push(tx, m);

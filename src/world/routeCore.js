@@ -173,6 +173,10 @@ export class Route {
     this.yards = (data.yards || []).filter(y => nearOk(y.nearLat, y.nearLon)).map(y => ({ ...y, s: this.nearestS(...this.project(y.nearLat, y.nearLon), true) }));
     this.levelCrossings = (data.levelCrossings || []).filter(c => nearOk(c.lat, c.lon)).map(c => ({ ...c, s: this.nearestS(...this.project(c.lat, c.lon), true) }));
     this.crossovers = decodeCrossovers(data.crossovers, this); // 9.2: echte overloopwissels
+    // 9.8 Infrastructure 3.0: echte kilometerpalen en wisseltypes uit OSM (tools/osm/trackside98.mjs, ODbL); opnieuw geprojecteerd
+    const onTrack = (o, max) => { if (!o.pos) return null; const q = this.nearest(...this.project(o.pos[0], o.pos[1]), 40); return q && q.dist < max ? q : null; };
+    this.milestones = (data.milestones || []).map(m => { const q = onTrack(m, 35); return q ? { km: m.km, s: q.s, side: Math.sign(q.lat) || -1, line: m.line, osm: m.osm } : null; }).filter(Boolean).sort((a, b) => a.s - b.s);
+    this.osmSwitches = (data.osmSwitches || []).map(w => { const q = onTrack(w, 15); return q ? { s: q.s, off: q.lat, type: w.type, side: w.side, ref: w.ref, local: w.local, electric: w.electric, osm: w.osm } : null; }).filter(Boolean).sort((a, b) => a.s - b.s);
     this.sidings = decodeSidings(data.sidings, this); // 9.0: echte zij- en emplacementsporen (OSM via Overture, tools/routegen/sidings.mjs)
     if (this.stations.some(st => st.terminus)) this.sidings = this.sidings.filter(sd => !this.stations.some(st => st.terminus && !(sd.s1 < st.s - 380 || sd.s0 > st.s + 380))); // 9.7.1: zelfde stationszone-regel als de generator na het verschuiven van een kopstationperron
   }

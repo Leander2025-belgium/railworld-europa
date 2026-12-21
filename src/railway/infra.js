@@ -118,7 +118,8 @@ export class Infra {
     }
     this.signals.sort((a, b) => a.s - b.s);
   }
-  _buildKm() { this.kmPosts = []; for (let s = 0; s < this.route.L; s += 100) this.kmPosts.push({ s, km: Math.floor(s / 1000), hm: Math.floor((s % 1000) / 100) }); }
+  // 9.8: met echte OSM-kilometerpalen (railway:position) de echte lijnkilometrering; anders (zoals voorheen) afstand vanaf het routebegin.
+  _buildKm() { this.kmPosts = kmPostsFor(this.route); this.kmSource = this.kmPosts.osm ? 'osm' : 'route'; }
   // volgende hoofdseinen voor een trein (rekening houdend met zijn spoor bij uitrijseinen)
   mainSignalsAhead(sFront, dir, assign, range) {
     const out = [];
@@ -131,3 +132,14 @@ export class Infra {
     out.sort((a, b) => a.dist - b.dist); return out;
   }
 }
+// 9.8 Infrastructure 3.0: hectometerpaaltjes. Echte OSM-kilometerpalen worden op hun echte plaats gezet met hun echte waarde
+// (bv. 12,3 → "12" / "3"); duplicaten (< 30 m) vallen weg. Minder dan 3 bruikbare palen → berekende paaltjes (afstand vanaf het begin).
+export function kmPostsFor(route) {
+  const ms = (route.milestones || []).filter(m => Number.isFinite(m.km) && m.km >= 0);
+  if (ms.length >= 3) {
+    const out = []; for (const m of ms) { const p = out[out.length - 1]; if (p && m.s - p.s < 30) continue; const t = Math.round(m.km * 10); out.push({ s: m.s, km: Math.floor(t / 10), hm: t % 10, side: m.side, osm: true }); }
+    out.osm = true; return out;
+  }
+  const out = []; for (let s = 0; s < route.L; s += 100) out.push({ s, km: Math.floor(s / 1000), hm: Math.floor((s % 1000) / 100) }); return out;
+}
+
