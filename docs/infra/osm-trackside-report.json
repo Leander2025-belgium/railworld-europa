@@ -1,0 +1,164 @@
+{
+ "aarhus-aalborg": {
+  "milestones": 0,
+  "switches": 114
+ },
+ "albula": {
+  "milestones": 35,
+  "switches": 165
+ },
+ "amsterdam-arnhem": {
+  "milestones": 11,
+  "switches": 224
+ },
+ "amsterdam-leiden": {
+  "milestones": 1,
+  "switches": 163
+ },
+ "antwerpen-gent": {
+  "milestones": 6,
+  "switches": 211
+ },
+ "antwerpen-rotterdam": {
+  "milestones": 21,
+  "switches": 254
+ },
+ "arlberg": {
+  "milestones": 26,
+  "switches": 373
+ },
+ "augsburg-nuernberg": {
+  "milestones": 410,
+  "switches": 292
+ },
+ "basel-bern": {
+  "milestones": 0,
+  "switches": 419
+ },
+ "basel-verbindungsbahn": {
+  "milestones": 5,
+  "switches": 94
+ },
+ "basel-zuerich": {
+  "milestones": 2,
+  "switches": 573
+ },
+ "berlin-hannover": {
+  "milestones": 853,
+  "switches": 440
+ },
+ "berlin-leipzig": {
+  "milestones": 541,
+  "switches": 383
+ },
+ "berlin-rostock": {
+  "milestones": 329,
+  "switches": 328
+ },
+ "bern-interlaken": {
+  "milestones": 2,
+  "switches": 297
+ },
+ "bern-lausanne": {
+  "milestones": 0,
+  "switches": 290
+ },
+ "bernina": {
+  "milestones": 0,
+  "switches": 63
+ },
+ "bologna-firenze": {
+  "milestones": 0,
+  "switches": 117
+ },
+ "bologna-rimini": {
+  "milestones": 3,
+  "switches": 200
+ },
+ "breda-eindhoven": {
+  "milestones": 0,
+  "switches": 159
+ },
+ "bremen-osnabrueck": {
+  "milestones": 216,
+  "switches": 309
+ },
+ "brno-wien": {
+  "milestones": 20,
+  "switches": 504
+ },
+ "brugge-blankenberge": {
+  "milestones": 3,
+  "switches": 51
+ },
+ "brugge-knokke": {
+  "milestones": 3,
+  "switches": 58
+ },
+ "brugge-zeebrugge": {
+  "milestones": 2,
+  "switches": 106
+ },
+ "brussel-antwerpen": {
+  "milestones": 26,
+  "switches": 249
+ },
+ "brussel-charleroi": {
+  "milestones": 46,
+  "switches": 160
+ },
+ "brussel-koeln": {
+  "error": "Cannot read properties of undefined (reading 'elements')"
+ },
+ "brussel-lille": {
+  "milestones": 116,
+  "switches": 139
+ },
+ "brussel-namen-luxembourg": {
+  "milestones": 97,
+  "switches": 324
+ },
+ "budapest-debrecen": {
+  "milestones": 28,
+  "switches": 446
+ },
+ "budapest-miskolc": {
+  "milestones": 136,
+  "switches": 339
+ },
+ "budapest-pecs": {
+  "milestones": 242,
+  "switches": 418
+ },
+ "budapest-siofok": {
+  "milestones": 503,
+  "switches": 222
+ },
+ "budapest-szeged": {
+  "milestones": 61,
+  "switches": 394
+ },
+ "carlisle-glasgow": {
+  "milestones": 22,
+  "switches": 182
+ },
+ "ceska-trebova-brno": {
+  "error": "Cannot read properties of undefined (reading 'elements')"
+ },
+ "ceska-trebova-ostrava": {
+  "milestones": 34,
+  "switches": 710
+ },
+ "crewe-preston": {
+  "milestones": 0,
+  "switches": 197
+ },
+ "dortmund-hannover": {
+  "milestones": 519,
+  "switches": 659
+ },
+ "dresden-decin": {
+  "milestones": 213,
+  "switches": 237
+ }
+}
