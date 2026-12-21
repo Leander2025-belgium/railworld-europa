@@ -22,7 +22,7 @@ export class Infra {
     this.route = route; const L = route.L;
     this.stations = [];
     // stations + Maschen als 'yard'-station (inhaalsporen voor goederentreinen)
-    const list = route.stations.map(st => ({ id: st.id, name: st.name, short: st.short, s: st.s, layout: st.layout, style: st.style, cat: st.cat, platLen: st.platformLen, trackNumbers: st.trackNumbers, town: st.town, buildingSide: st.buildingSide, elev: st.elev, lat: st.lat, lon: st.lon, cc: st.cc || route.countryAt?.(st.s) || route.data?.country || undefined, passenger: true })); // 9.6.2: land per station (borden/omroep in de juiste taal)
+    const list = route.stations.map(st => ({ id: st.id, name: st.name, short: st.short, s: st.s, layout: st.layout, style: st.style, cat: st.cat, platLen: st.platformLen, trackNumbers: st.trackNumbers, town: st.town, buildingSide: st.buildingSide, elev: st.elev, lat: st.lat, lon: st.lon, cc: st.cc || route.countryAt?.(st.s) || route.data?.country || undefined, passenger: true, terminus: st.terminus || null, bufferS: st.bufferS ?? null })); // 9.6.2: land per station (borden/omroep in de juiste taal)
     for (const y of route.yards) if (y.id === 'maschen') list.push({ id: 'maschen', name: 'Maschen Rbf', short: 'Maschen', s: y.s, layout: 'yard', cat: 0, platLen: 750, passenger: false, yard: y });
     list.sort((a, b) => a.s - b.s);
     this.platforms = [];
@@ -35,7 +35,7 @@ export class Infra {
           const dl = Math.abs(t.lat - d * MAIN_LAT); let trans = Math.max(160, Math.min(dl * 13, 650)); { const room = Math.min(st.s - st.platLen / 2 - 30, L - (st.s + st.platLen / 2 + 30)) - 40; if (st.realTracks && room > 60) trans = Math.min(trans, room); } // 9.0: waaier van grote stations binnen de route houden (seinen nodig)
           const sB = st.s - d * (st.platLen / 2 + 30), sA = sB - d * trans, sC = st.s + d * (st.platLen / 2 + 30), sD = sC + d * trans;
           const pl = t.plat >= 0 ? plats[t.plat] : null;
-          const tr = { id: st.id + ':' + no, no, station: st, dir: d, lat: t.lat, main: !!t.main, platform: pl, sA, sB, sC, sD, stopS: st.s + d * (st.platLen / 2 - 18), doorSide: pl ? Math.sign((pl.lat0 + pl.lat1) / 2 - t.lat) * d : 0 };
+          const tr = { id: st.id + ':' + no, no, station: st, dir: d, lat: t.lat, main: !!t.main, platform: pl, sA, sB, sC, sD, stopS: Math.min(L - 45, Math.max(45, st.s + d * (st.platLen / 2 - 18))) /* 9.7.1: binnen het tracé (eindstation van een samengestelde reis ligt op de rand) */, doorSide: pl ? Math.sign((pl.lat0 + pl.lat1) / 2 - t.lat) * d : 0 };
           if (pl) pl.tracks.push(tr);
           st.tracks.push(tr);
         });

@@ -191,7 +191,11 @@ export class MatConverter {
   constructor(r) { this.r = r; this.cache = new WeakMap(); this.pairs = []; this.dirty = true; this.count = 0; this.failed = 0; }
   conv(m) {
     if (!needsNode(m)) return m; let n = this.cache.get(m);
-    if (!n) { try { n = toNodeMaterial(m); this.count++; const pair = [m, n]; this.pairs.push(pair); n.addEventListener('dispose', () => { pair[1] = null; }); } catch (e) { this.failed++; console.warn('node-materiaal mislukt voor', m.name || m.type, e); n = m; } this.cache.set(m, n); }
+    // 9.7.1: de lijst voor update() houdt beide materialen alleen ZWAK vast. Vroeger hield ze elk omgezet materiaal (en via de
+    // node-graaf zijn texturen/uniforms) voor altijd vast: per geladen chunk bleef er geheugen hangen tot de route wisselde
+    // (gemeten: ~12 MB JS-heap per gereden km met WebGPU, WebGL2 niet). Verdwijnt het origineel (dispose) → ook de kopie.
+    if (!n) { try { n = toNodeMaterial(m); this.count++; const pair = [new WeakRef(m), new WeakRef(n)]; this.pairs.push(pair); const nn = n;
+        n.addEventListener('dispose', () => { pair[1] = null; }); m.addEventListener('dispose', () => { this.cache.delete(m); pair[1] = null; nn.dispose(); }); } catch (e) { this.failed++; console.warn('node-materiaal mislukt voor', m.name || m.type, e); n = m; } this.cache.set(m, n); }
     return n;
   }
   sweep(scene) {
@@ -205,7 +209,7 @@ export class MatConverter {
   }
   // het spel past soms eigenschappen van het originele materiaal aan (nachtverlichting, seizoen, zichtbaarheid): meenemen
   update() {
-    let k = 0; for (const p of this.pairs) { const [m, n] = p; if (!n) continue; this.pairs[k++] = p;
+    let k = 0; for (const p of this.pairs) { const m = p[0].deref(), n = p[1]?.deref(); if (!m || !n) continue; this.pairs[k++] = p;
       if (n.color && !n.color.equals(m.color)) n.color.copy(m.color); if (n.emissive && m.emissive && !n.emissive.equals(m.emissive)) n.emissive.copy(m.emissive);
       n.emissiveIntensity = m.emissiveIntensity ?? n.emissiveIntensity; n.opacity = m.opacity; n.visible = m.visible; n.roughness = m.roughness; n.metalness = m.metalness; n.envMapIntensity = m.envMapIntensity ?? n.envMapIntensity; }
     this.pairs.length = k;

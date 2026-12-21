@@ -61,10 +61,14 @@ export function generateTimetable(ctx, ttJson, catalog, opts = {}) {
     for (const dl of line.dirs) {
       const dir = dl.dir; const stops = dl.stops.map(id => stopPos(id, dir, line.loop));
       let sList = stops.map(x => x.s);
-      const startEdge = dl.start === 'edge', endEdge = dl.end === 'edge';
+      // 9.7.1: aan een kopstation aan de routerand bestaat geen doorloop: de trein begint/eindigt aan het perron (de dienst
+      // zelf kan verder gaan; dat toont run.dest, en de speler rijdt door via Continuous Journey)
+      const firstSt = infra.stationById[dl.stops[0]], lastSt = infra.stationById[dl.stops[dl.stops.length - 1]];
+      const termAt = (st, atStart) => !!st?.terminus && ((dir > 0) === atStart ? st.terminus === 'head' : st.terminus === 'tail');
+      const startEdge = dl.start === 'edge' && !termAt(firstSt, true), endEdge = dl.end === 'edge' && !termAt(lastSt, false);
       const edgeStart = dir > 0 ? 300 : route.L - 300, edgeEnd = dir > 0 ? route.L - 260 : 260;
       if (startEdge) sList = [edgeStart, ...sList];
-      const contEnd = endEdge || (dl.dest && dl.dest !== infra.stationById[dl.stops[dl.stops.length - 1]].name);
+      const contEnd = !dl.noCont && (endEdge || (!termAt(lastSt, false) && dl.dest && dl.dest !== lastSt.name)); // noCont: eindigt aan een segmentgrens (samengestelde reis)
       const key = line.id + dir;
       if (!cache.has(key)) cache.set(key, simulateRun(ctx, slow, dir, sList, { dwell: line.dwell }));
       const prof = cache.get(key);

@@ -1,6 +1,6 @@
 {
   "name": "railworld-platform-server",
-  "version": "9.7.0",
+  "version": "9.7.1",
   "private": true,
   "type": "module",
   "description": "RailWorld Europe 9.4 platform-API: accounts, licenties, cloud saves, beschermde assets, beheer.",

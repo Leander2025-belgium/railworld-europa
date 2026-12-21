@@ -148,6 +148,11 @@ export class Route {
     if (this.exact) { // monotoon langs het tracé (spiraaltunnels: het spoor kruist zichzelf, dus geen globale 'dichtstbijzijnde')
       let sp = 0; this.waypointS = wps.map((w, i) => { if (this._dropW && this._dropW.has(w)) return { w, s: sp }; sp = this.nearestSWin(pts[i][0], pts[i][1], sp - 20, sp + 400); return { w, s: sp }; });
       for (const { w, s } of this.waypointS) if (w.station) this.stationById[w.station].s = s;
+      // 9.7.1: kopstation (tools/routegen/terminus971.mjs) – het OSM-stationspunt ligt bij de stootjukken; het perron ligt
+      // ervóór. Het station (en dus perron, stopplaats en uitrijsein) schuift zo dat het perron 25 m voor het routeeinde stopt.
+      const ord = this.stations.slice().sort((a, b) => a.s - b.s), fst = ord[0], lst = ord[ord.length - 1];
+      for (const st of [fst, lst]) { if (!st?.terminus) continue; const half = (st.platformLen || 400) / 2; st.sOsm = st.s; st.bufferS = st === lst ? L : 0;
+        st.s = st === lst ? Math.min(st.s, L - 25 - half) : Math.max(st.s, 25 + half); }
     } else {
       for (const st of this.stations) st.s = this.nearestS(st.p[0], st.p[1], true);
       this.waypointS = wps.map((w, i) => ({ w, s: this.nearestS(pts[i][0], pts[i][1], true) }));
@@ -169,6 +174,7 @@ export class Route {
     this.levelCrossings = (data.levelCrossings || []).filter(c => nearOk(c.lat, c.lon)).map(c => ({ ...c, s: this.nearestS(...this.project(c.lat, c.lon), true) }));
     this.crossovers = decodeCrossovers(data.crossovers, this); // 9.2: echte overloopwissels
     this.sidings = decodeSidings(data.sidings, this); // 9.0: echte zij- en emplacementsporen (OSM via Overture, tools/routegen/sidings.mjs)
+    if (this.stations.some(st => st.terminus)) this.sidings = this.sidings.filter(sd => !this.stations.some(st => st.terminus && !(sd.s1 < st.s - 380 || sd.s0 > st.s + 380))); // 9.7.1: zelfde stationszone-regel als de generator na het verschuiven van een kopstationperron
   }
   _buildElevation() {
     const N = this.N, keys = [];

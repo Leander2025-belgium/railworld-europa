@@ -8,7 +8,8 @@ import { ADAPT } from './core/settings.js';
 import { photo, photoKeys, mountPhotoBar, applyLive, composePhoto, pathAdd, dofParams } from './ui/photo.js';
 import { compat } from './core/compat.js';
 // Ingangspunt: laadt gegevens/vertalingen, toont het menu, start sessies en verbindt UI ↔ spel.
-import { Game, loadData, loadRoute, DEFAULT_ROUTE } from './gameplay/game.js';
+import { Game, loadData, loadRoute, DEFAULT_ROUTE, registerThrough, preloadRoute, preloadedRoutes } from './gameplay/game.js';
+import { serviceInfo } from './gameplay/serviceInfo.js';
 import { installDriver } from './gameplay/driver.js';
 import { installPassenger } from './gameplay/passenger.js';
 import { installTrainPax } from './passengers/trainPax.js';
@@ -16,7 +17,10 @@ import { UI } from './ui/ui.js';
 import { DispatcherUI } from './ui/dispatcher.js';
 import { Input } from './core/input.js';
 import { loadLang, applyI18n, t } from './core/i18n.js';
-import { settings, gfx } from './core/settings.js';
+import { settings, gfx, saveSettings } from './core/settings.js';
+import { hudLevelOf, nextLevel } from './ui/hudLayout.js';
+import { VERSION } from './core/version.js';
+const tx = (k, nl) => { const v = t(k); return v === k ? nl : v; };
 import { SaveStore } from './save/save.js';
 import { audio } from './audio/audio.js';
 import { bus } from './core/util.js';
@@ -47,14 +51,15 @@ class App {
     this.ui.menu();
     if (globalThis.__RW_ONLINE?.user) import('./ui/cloudUI.js').then((m) => m.installCloud(this)).catch((e) => console.warn('cloud', e)); // 9.4 account + Cloud Save (alleen online)
     bus.on('ui:ticket', d => this.ui.ticketMachine(d.station)); bus.on('ui:board', d => this.ui.board(d.station)); bus.on('ui:shop', d => this.ui.shop(d.name, d)); bus.on('ui:question', q => this.ui.question(q)); bus.on('ui:ticketCheck', d => this.ui.ticketCheck(d)); bus.on('ui:controlPlayer', d => this.ui.controlPlayer(d)); bus.on('ui:announce', l => this.ui.announceMenu(l)); bus.on('ui:info', d => this.ui.board(d.station.id));
-    bus.on('autosave', () => this.saveTo('auto', true)); bus.on('drive:finished', d => this.finishDrive(d)); bus.on('journey:done', d => { const g = this.game, f = g?.infra?.stationById?.[g?.cfg?.from]; lifeTrip(this, { role: 'passenger', title: (f?.name || '') + ' → ' + (d.st?.name || ''), km: f && d.st?.s != null ? Math.abs(d.st.s - f.s) / 1000 : 0, countries: (this.data.index || []).find(r => r.id === this.data.routeId)?.countries || [] }); }); bus.on('journey:done', d => this.ui.toast(t('msg.arrivedDest', { st: d.st.name }), 'good'));
+    bus.on('autosave', () => this.saveTo('auto', true)); bus.on('through:handover', () => this.handover()); bus.on('drive:finished', d => this.finishDrive(d)); bus.on('journey:done', d => { const g = this.game, f = g?.infra?.stationById?.[g?.cfg?.from]; lifeTrip(this, { role: 'passenger', title: (f?.name || '') + ' → ' + (d.st?.name || ''), km: f && d.st?.s != null ? Math.abs(d.st.s - f.s) / 1000 : 0, countries: (this.data.index || []).find(r => r.id === this.data.routeId)?.countries || [] }); }); bus.on('journey:done', d => this.ui.toast(t('msg.arrivedDest', { st: d.st.name }), 'good'));
     bus.on('disruption', ({ e, what }) => { if (what === 'start') this.ui.toast('⚠ ' + t('ev.' + (e.reason || e.kind)) + (e.train ? ' · ' + e.train : '') + (e.v ? ' · ' + e.v + ' km/h' : ''), 'info'); });
     addEventListener('pointerdown', () => audio.resume(), { once: false });
-    window.__app = this; window.__audio = audio; window.__errors = ERRORS; watchBattery();
+    window.__app = this; window.__svc = serviceInfo; window.__preloaded = preloadedRoutes; window.__audio = audio; window.__errors = ERRORS; watchBattery();
   }
   async selectRoute(id) { this.data = await loadRoute(id); return this.data; }
   async start(cfg) {
-    audio.init(); audio.resume(); try { const ri = rideSummary(cfg.route ? cfg : { ...cfg, route: this.data?.routeId }, this.data); this.ui.rideInfo = { ...ri, key: JSON.stringify(ri) }; } catch (e) { this.ui.rideInfo = null; } this.ui.loading(0, t('load.start'));
+    if (cfg.through) registerThrough(this.data, cfg.through); // 9.7.1: delen van een doorgaande dienst (ook na laden van een save)
+    audio.init(); audio.resume(); try { const ri = rideSummary(cfg.route ? cfg : { ...cfg, route: this.data?.routeId }, this.data); this.ui.rideInfo = { ...ri, key: JSON.stringify(ri) }; } catch (e) { this.ui.rideInfo = null; } this.ui.loading(0, cfg.handoverText || t('load.start'));
     if (!cfg.trainId && cfg.mode !== 'dispatcher' && this.data) { const D = this.data, RI = (D.index || []).find(r => r.id === (cfg.route || D.routeId)) || {}; const all = D.trains?.trains || [], def = all.find(x => x.id === RI.defaultTrain); const okT = (x) => x && LIC.can('train:' + x.id) && compat(x, RI, { sandbox: !!settings.sandbox || !!cfg.sandbox }).ok; cfg = { ...cfg, trainId: okT(def) ? def.id : (all.find(okT)?.id || RI.defaultTrain || all[0]?.id) }; } // zonder keuze: standaardtrein van de route, anders de eerste toegelaten trein
     if (cfg.trainId && cfg.mode !== 'passenger' && cfg.mode !== 'dispatcher' && this.data) { const D = this.data, RI = (D.index || []).find(r => r.id === (cfg.route || D.routeId)), tr = D.trains?.trains?.find(x => x.id === cfg.trainId); if (RI && tr) { const c = compat(tr, RI, { sandbox: !!settings.sandbox || !!cfg.sandbox }); if (!c.ok) { this.ui.toast(t('compat.blocked') + ': ' + c.problems.filter(p => p.hard).map(p => t('compat.' + p.key, { m: (p.missing || p.needs || p.countries || []).join('/'), c: p.country || '' })).join(' · '), 'bad'); this.ui.menu(); return; } } }
     if (this.ui.showroom) this.ui.showroom.on = false;
@@ -66,10 +71,36 @@ class App {
       const r = await PM.prefetch(cfg.route || this.data?.routeId, cfg.trainId, (p) => this.ui.loading(0.02 + 0.2 * p.done / Math.max(1, p.total), `Assets ${p.done}/${p.total} · ${(p.bytes / 1e6).toFixed(1)} / ${(p.totalBytes / 1e6).toFixed(1)} MB`), { signal: ac.signal });
       clearTimeout(to); if (r?.errors?.length) console.warn('prefetch', r.errors.slice(0, 3)); } catch (e) { console.warn('prefetch', e.message); } }
     try { await g.start(cfg, (p, txt) => this.ui.loading(p, txt)); } catch (e) { console.error(e); this.ui.rideInfo = null; this.ui.toast('Fout bij starten: ' + e.message, 'bad'); this.ui.menu(); return; }
-    this.ui.rideInfo = null; this.savedAt = performance.now(); if (!cfg.exam) recent.add({ ...cfg, route: cfg.route || this.data?.routeId }); // 9.6.2: recente ritten
+    this.ui.rideInfo = null; this.savedAt = performance.now(); if (!cfg.exam && !cfg.carry) recent.add({ ...cfg, through: undefined, route: cfg.route || this.data?.routeId }); // 9.6.2: recente ritten
     if (cfg.mode === 'dispatcher') { this.ui.disp = new DispatcherUI(g, document.getElementById('dispatch')); this.ui.disp.view = { s0: g.dispFocus - 20000, s1: g.dispFocus + 20000 }; for (const st of g.infra.stations) g.traffic.manual.delete(st.id); this.ui.disp.startStats(); mountDispatchEnd(this, g); }
     if (cfg.tutorial) this.tutorial(g);
-    this.ui.hudStart(g); this.loop(); this.ui.toast(t('msg.start.' + cfg.mode, { train: g.playerTrain?.id || '', st: g.startStation?.name || '' }), 'info');
+    this.ui.hudStart(g); this.loop(); if (!cfg.carry) this.ui.toast(t('msg.start.' + cfg.mode, { train: g.playerTrain?.id || '', st: g.startStation?.name || '' }), 'info');
+    this.throughStarted(g, cfg);
+  }
+  // 9.7.1 Continuous Journey 2.0: melding vóór vertrek (eindbestemming, speelbaar einde, kopmaken) en volgend deel vooraf laden
+  throughStarted(g, cfg) {
+    const T = g.through; if (!T?.plan) return; const P = T.plan, L = P.legs, nx = L[T.legIdx + 1], run = g.playerRun;
+    if (cfg.carry) { const leg = L[T.legIdx]; if (leg.reverseAtStart) this.ui.toast('↩ ' + t('thr.cabChange', { st: g.startStation?.name || '' }), 'info'); }
+    else if (!P.reachable) this.ui.toast('⚠ ' + t('thr.unreach', { dest: P.finalDest, why: P.reason || '', end: P.playableEnd || '' }), 'warn');
+    else if (L.length > 1) this.ui.toast('🚆 ' + t('thr.plan', { train: run?.id || '', dest: P.finalDest, n: L.length, end: P.playableEnd || '', rev: (P.reversals || []).map(r => t('thr.rev', { st: L.find(x => x.from === r.station)?.startName || r.station })).join('') }), 'info');
+    if (nx) { try { preloadRoute(nx.id); } catch (e) { console.warn('preload', e.message); } }
+  }
+  // overgang naar het volgende deel tijdens de halte: zelfde trein, treinnummer, bestemming, fysica, energie, reizigers en rapport
+  async handover() {
+    const old = this.game, T = old?.through; if (!old || !T || this._handing) return; const next = T.plan.legs[T.legIdx + 1]; if (!next) return;
+    this._handing = true;
+    try {
+      const p = old.playerTrain, inf = old.infra; const nm = (id) => id ? inf.stationById[id]?.name || null : null;
+      const carry = { phys: p.phys.snapshot(), boiler: p.boiler?.snapshot?.() || null, comfortPenalty: p.phys.comfortPenalty || 0, odometer: p.odometer || 0, delay: Math.max(0, p.delay || 0), report: old.report?.snapshot?.() || null,
+        pax: (p.pax || []).map(q => ({ ...q, dName: q.dName ?? nm(q.d), xName: q.xName ?? nm(q.x) })), cabChange: !!next.reverseAtStart, at: p.run.stops[p.run.stops.length - 1]?.name || '', legFrom: T.legIdx };
+      const through = { ...T, legIdx: T.legIdx + 1 }; registerThrough(this.data, through);
+      const wx = old.weather.snapshot();
+      const cfg = { ...old.cfg, route: next.id, from: next.from, to: next.to, dir: next.dir, time: Math.round(old.time), weather: old.cfg.weather === 'live' ? 'live' : wx.type, season: wx.season, dynamicWeather: wx.dynamic, dayOfYear: old.day,
+        restore: undefined, tutorial: false, through, carry, prepTime: next.reverseAtStart ? 300 : 90, trainId: old.cfg.trainId, handoverText: t('thr.loading', { name: next.endName || next.id }) };
+      const msg = t('thr.handover', { st: carry.at, train: p.run.id, dest: T.plan.finalDest, next: next.endName || '' });
+      old.dispose(); try { old.r?.renderer?.dispose?.(); } catch (e) { /* al vrijgegeven */ } this.ui.closeModal?.();
+      await this.start(cfg); this.ui.toast('🚆 ' + msg, 'info');
+    } finally { this._handing = false; }
   }
   // 5.0 doorreizen: aansluitende route laden vanaf het huidige station, zonder hoofdmenu (wereld wordt opnieuw opgebouwd)
   async transfer(opt) {
@@ -106,7 +137,8 @@ class App {
     if (I.hit('F4')) this.ui.exportDiag();
     if (I.hit('F6')) import('./ui/diagnostics.js').then(m => m.diagnosticsScreen(this.ui)); // 9.0 uitgebreide diagnose
     if (I.hit('F1')) { g.paused = true; this.ui.help(); }
-    if (I.hit('F5')) this.saveTo('1');
+    if (I.hit('F5')) this.saveTo('quick'); // 9.7.1 snel opslaan (eigen slot, gecontroleerd)
+    if (I.hit('F7') && this.ui.dhud) { if (I.keys.has('ShiftLeft') || I.keys.has('ShiftRight')) { this.ui.dhud.panelsCtl.reset(); this.ui.toast('↺ ' + tx('hud.resetDone', 'HUD-panelen hersteld'), 'info'); } else { settings.hudLevel = nextLevel(hudLevelOf(settings)); saveSettings(); this.ui.toast('🖥 ' + tx('hudlvl.' + settings.hudLevel, settings.hudLevel), 'info'); } } // 9.7.1 HUD 7.1
     if (I.hit('KeyM')) { audio.on = !audio.on; audio.setVolumes(); }
     const inPhoto = g.camMode === 'photo';
     if (inPhoto && photoKeys(I)) document.getElementById('photoBar')?.redraw?.();
@@ -126,7 +158,15 @@ class App {
   // 9.6.2: niet-opgeslagen rit? (meer dan 60 s gespeeld sinds de laatste opslag; examens en de dienstleider tellen niet)
   unsaved() { const g = this.game; if (!g || g.mode === 'dispatcher' || g.cfg?.exam) return false; return performance.now() - (this.savedAt || 0) > 60000; }
   leave() { this._leaving = true; try { this.mpClient?.leave(); } catch (e) { /* al weg */ } location.reload(); }
-  saveTo(slot, quiet) { if (!this.game) return; const ok = this.saves.save(slot, this.game.serialize()); if (ok) this.savedAt = performance.now(); if (!quiet) this.ui.toast(ok ? t('save.done') : t('save.fail'), ok ? 'good' : 'bad'); }
+  // 9.7.1: elke opslag wordt teruggelezen en gecontroleerd (speltijd, route, trein); de pauzemenu-status toont het echte resultaat
+  saveTo(slot, quiet) { if (!this.game) return false; let data = null, ok = false, verified = false, bytes = 0, err = null;
+    try { data = this.game.serialize(); ok = this.saves.save(slot, data); } catch (e) { err = String(e.message || e).slice(0, 120); }
+    if (ok) { const back = this.saves.load(slot); verified = !!back && back.time === data.time && back.cfg?.route === data.cfg?.route && (back.playerTrain?.id ?? null) === (data.playerTrain?.id ?? null); try { bytes = JSON.stringify(back).length; } catch (e) { /* geen grootte */ } }
+    if (!ok && !err) err = 'storage';
+    this.lastSave = { slot, at: Date.now(), ok: ok && verified, verified, bytes, err, gameTime: data?.time ?? null, route: data?.cfg?.route || null };
+    if (ok && verified) this.savedAt = performance.now();
+    if (!quiet) this.ui.toast(ok && verified ? t('save.done') : t('save.fail'), ok && verified ? 'good' : 'bad');
+    return ok && verified; }
   loadSave(slot) { const d = this.saves.load(slot); if (!d) return this.ui.toast(t('save.fail'), 'bad'); const cfg = { ...d.cfg, time: d.time, season: d.weather?.season, weather: d.weather?.type, dynamicWeather: d.weather?.dynamic, restore: d }; if (d.playerTrain?.run && cfg.mode !== 'passenger') { cfg.from = d.playerTrain.run.stops[0]?.station || cfg.from; } this.start(cfg); }
   finishDrive({ report, sim, exam }) {
     const C = this.saves.career(); C.xp += report.xp; C.money += report.pay; C.stats.km += report.km; C.stats.stops += report.stops.length; C.stats.onTime += report.stops.filter(s => s.delay <= 60).length; C.stats.spads += report.events.filter(e => e.kind === 'spad').length; C.stats.pzb += report.events.filter(e => e.kind === 'pzb').length; C.stats.energy += report.kwh; C.stats.shifts++; C.stats.hours += (Date.now() - (this.game.startedAt || Date.now())) / 3600000;
@@ -158,3 +198,11 @@ new App().init();
 
 // 9.0: service worker voor offline spelen met wereldpakketten (alleen via http(s), nooit verplicht)
 if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol) && !/[?&]nosw\b/.test(location.search)) navigator.serviceWorker.register('./sw.js').catch(() => { });
+// 9.7.1 cachemenging voorkomen: de pagina (index.html) en de geladen code moeten dezelfde versie hebben. Zo niet, dan één keer
+// herladen; blijft het verschil, dan een duidelijke melding in plaats van stil met gemengde bestanden te spelen.
+(() => { const want = document.querySelector('meta[name="rw-version"]')?.content; window.__version = { page: want || null, code: VERSION };
+  if (!want || want === VERSION) { try { sessionStorage.removeItem('rw.verfix'); } catch (e) { /* geen opslag */ } return; }
+  let tried = false; try { tried = sessionStorage.getItem('rw.verfix') === want; sessionStorage.setItem('rw.verfix', want); } catch (e) { tried = true; }
+  if (!tried) { location.reload(); return; }
+  const b = document.createElement('div'); b.id = 'verMix'; b.setAttribute('role', 'alert'); b.style.cssText = 'position:fixed;left:50%;top:8px;transform:translateX(-50%);z-index:9999;background:#7a1010;color:#fff;padding:8px 14px;border-radius:8px;font:600 14px system-ui';
+  b.textContent = `Gemengde versies: pagina ${want}, code ${VERSION}. Herlaad volledig (Ctrl/Cmd+Shift+R) of wis de sitegegevens.`; document.body.appendChild(b); })();

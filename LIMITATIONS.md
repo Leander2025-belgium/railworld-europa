@@ -1,4 +1,56 @@
-# Bekende beperkingen – RAILWORLD EUROPE 9.7 (in ontwikkeling; oudere secties onderaan)
+# Bekende beperkingen – RAILWORLD EUROPE 9.7.1 (branch `continuous-journey-971`; oudere secties onderaan)
+
+## 9.7.1 CONTINUOUS JOURNEY & STABILITY: wat niet of slechts gedeeltelijk werkt
+
+**Niet gedaan**
+- **§10 Cabines:** geen nieuwe of herbouwde cabines voor ICE 3neo, ICE 3, M7, AM08 of HLE 18. De bestaande
+  interactieve 3D-cabine (9.6) en Cab 7.0 (9.7) zijn ongewijzigd. Daarvoor is referentiemateriaal nodig dat er niet is.
+- **§14 Geluid:** geen nieuwe opnames. Er zijn geen eigen opnames of opnames met gecontroleerde rechten aangeleverd,
+  en er wordt niets verzonnen. De bestaande 10 vrij gelicentieerde opnames en de synthetische klanken blijven.
+- **§15 Kleine graphics:** alleen de contactschaduw onder rijtuigen is nieuw. Hagen, vuile ruiten, verlichting van
+  AI-treinen enz. zijn niet nieuw (of bestonden al in 9.7).
+- **§17 Mobiel:** alleen getest met **emulatie** (Playwright, SwiftShader, aanraakemulatie). Dat is geen test op echte
+  hardware; prestaties en bediening op een echt toestel zijn niet gemeten.
+
+**Continuous Journey 2.0**
+- De overgang naar het volgende deel toont kort een **laadscherm** (het volgende deel wordt vooraf geladen, maar de
+  wereld wordt gewisseld). Trein, reizigers, rapport en vertraging lopen door; het beeld is niet naadloos.
+- Alleen verbindingen die in `data/routes/connections.json` staan en waarvoor de trein toegelaten is (spanning,
+  beveiliging) worden gepland. Voorbeeld: Rotterdam → Brussel met een ICE 3 wordt geweigerd (wel met een NS ICNG).
+- De reden bij een onbereikbare bestemming noemt de **eerste** afgewezen keten; die kan omslachtig zijn
+  (bijv. via Odense), ook als een andere keten om een andere reden faalde.
+- Laden van een save midden in een samengestelde rit in **9.7.0** (na terugdraaien) is niet getest.
+
+**Geometry 4.0 / Speed 6.1**
+- 7 van de 175 routes hebben nog geometriefouten volgens de detector (gemiddelde score 95,9). Ze zijn gemeld in het
+  Control Center, niet automatisch hersteld.
+- De audit meldt waarschuwingen `korteDip` (korte snelheidsdip tussen twee hogere zones, bijv. Köln–Frankfurt km 110,9:
+  100 km/h over 375 m). Die komen uit de OSM-gegevens; ze zijn niet weggepoetst omdat ze echt kunnen zijn.
+- OSM-maxspeed is alleen toegepast op 6 corridors (65–89 % dekking). Elders blijven de bestaande profielen.
+
+**Overhead line 4.0**
+- 0,16 % van de velden wijkt zijdelings meer dan 0,42 m af van de spoorhartlijn, vooral op Bernina/Albula (krappe bogen)
+  en bij sprongen in de geometrie.
+
+**Tunnels en bruggen**
+- 57 stations liggen met hun hele perron in een tunnel. Daar blijft het gebouw zoals het was (bovengronds); er is
+  geen ondergrondse stationshal gemodelleerd.
+- Onder bruggen wordt het terrein niet uitgesneden: in zijaanzicht kan het terrein tegen of door de brug lopen
+  (bestond al in 9.7, zichtbaar in de vergelijkingsbeelden).
+- Nooduitgangen en vluchtwegborden volgen een vast raster (500 m / 50 m), niet de echte posities in elke tunnel.
+
+**Reizigers 7.1**
+- Alleen de koppeling zittende reiziger → gemodelleerde stoel is nieuw. Het overige reizigersgedrag is dat van 9.7.
+- Als het register meer zitplaatsen telt dan het model (M7: 128 vs 88), wordt een evenredig deel van de zittende reizigers
+  getoond; de andere zijn er wel (tickets, in- en uitstappen), maar niet zichtbaar.
+
+**Multiplayer-stabiliteit 1.1**
+- Alleen lokaal getest (proxy met vertraging, jitter, onderbrekingen en een stil gat). Niet publiek ingeschakeld,
+  geen spelerscapaciteit geclaimd.
+
+**WebGPU / geheugen**
+- Het lek met verwijderde chunks is gedicht en gemeten (zie PERFORMANCE.md). Alle metingen gebeurden in SwiftShader
+  (software-rendering); op een echte GPU zijn de getallen niet gemeten.
 
 ## 9.7 THE LIVING RAILWAY REVOLUTION (branch `living-railway-97`, in ontwikkeling)
 

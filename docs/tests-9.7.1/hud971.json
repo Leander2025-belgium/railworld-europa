@@ -1,0 +1,232 @@
+{
+ "checks": {
+  "fourLevels": true,
+  "beginner": true,
+  "standard": true,
+  "expert": true,
+  "immersive": true,
+  "cycleBack": true,
+  "noClip": true,
+  "drag": true,
+  "resize": true,
+  "opacity": true,
+  "collapse": true,
+  "perDevice": true,
+  "phoneOwn": true,
+  "reset": true,
+  "levelPersist": true,
+  "cloudLine": true,
+  "quickSave": true,
+  "failHonest": true,
+  "noErrors": true
+ },
+ "levels": {
+  "standard": {
+   "cls": "dh-extended lvl-standard",
+   "left": true,
+   "right": true,
+   "x": true,
+   "log": true,
+   "logOpen": false,
+   "legend": true,
+   "warnEl": true,
+   "diagEl": true,
+   "keyBar": true
+  },
+  "expert": {
+   "cls": "dh-extended lvl-expert",
+   "left": true,
+   "right": true,
+   "x": true,
+   "log": true,
+   "logOpen": true,
+   "legend": false,
+   "warnEl": true,
+   "diagEl": true,
+   "keyBar": true
+  },
+  "immersive": {
+   "cls": "dh-extended lvl-immersive",
+   "left": false,
+   "right": false,
+   "x": false,
+   "log": false,
+   "logOpen": false,
+   "legend": false,
+   "warnEl": true,
+   "diagEl": true,
+   "keyBar": false
+  },
+  "beginner": {
+   "cls": "dh-extended lvl-beginner",
+   "left": true,
+   "right": true,
+   "x": false,
+   "log": false,
+   "logOpen": false,
+   "legend": true,
+   "warnEl": true,
+   "diagEl": true,
+   "keyBar": true
+  }
+ },
+ "fit": {
+  "1024x600": {
+   "over": 0,
+   "bottom": 590,
+   "vh": 600,
+   "lastBottom": 581,
+   "inView": true,
+   "gfit": "0.727",
+   "overlapKb": false
+  },
+  "1280x720": {
+   "over": 0,
+   "bottom": 692,
+   "vh": 720,
+   "lastBottom": 683,
+   "inView": true,
+   "gfit": "1.000",
+   "overlapKb": false
+  },
+  "844x390": {
+   "over": 0,
+   "bottom": 380,
+   "vh": 390,
+   "lastBottom": 374,
+   "inView": true,
+   "gfit": "0.870",
+   "overlapKb": false
+  },
+  "1366x768": {
+   "over": 0,
+   "bottom": 704,
+   "vh": 768,
+   "lastBottom": 695,
+   "inView": true,
+   "gfit": "1.000",
+   "overlapKb": false
+  }
+ },
+ "shots": [
+  "971_hud_standard.png",
+  "971_hud_expert.png",
+  "971_hud_immersive.png",
+  "971_hud_beginner.png",
+  "971_hud_fit_1024x600.png",
+  "971_hud_custom_layout.png",
+  "971_pause_quicksave.png"
+ ],
+ "panels": {
+  "state": {
+   "dev": "desktop",
+   "layout": {
+    "left": {
+     "x": 12,
+     "y": 56,
+     "scale": 1.23,
+     "op": 0.7,
+     "col": false
+    },
+    "right": {
+     "x": 708,
+     "y": 168,
+     "scale": 1,
+     "op": 1,
+     "col": true
+    }
+   }
+  },
+  "rightLeft": 708,
+  "rightTop": 168,
+  "collapsed": true,
+  "stored": {
+   "desktop": {
+    "left": {
+     "x": 12,
+     "y": 56,
+     "scale": 1.23,
+     "op": 0.7,
+     "col": false
+    },
+    "right": {
+     "x": 708,
+     "y": 168,
+     "scale": 1,
+     "op": 1,
+     "col": true
+    }
+   }
+  }
+ },
+ "phone": {
+  "dev": "phone",
+  "layout": {
+   "left": {
+    "x": null,
+    "y": null,
+    "scale": 1,
+    "op": 1,
+    "col": false
+   },
+   "right": {
+    "x": null,
+    "y": null,
+    "scale": 1,
+    "op": 1,
+    "col": false
+   }
+  }
+ },
+ "afterReset": {
+  "dev": "desktop",
+  "layout": {
+   "left": {
+    "x": null,
+    "y": null,
+    "scale": 1,
+    "op": 1,
+    "col": false
+   },
+   "right": {
+    "x": null,
+    "y": null,
+    "scale": 1,
+    "op": 1,
+    "col": false
+   }
+  }
+ },
+ "pauseBefore": "⚠ Deze rit is nog niet opgeslagen.",
+ "pauseCloud": "💾 Alleen lokaal opgeslagen (geen Cloud Save actief)",
+ "pauseAfter": {
+  "txt": "✔ Opgeslagen en gecontroleerd: Snelle opslag · 0 s geleden · speltijd 09:00 · 4 KB",
+  "cls": "saveStat ok",
+  "last": {
+   "slot": "quick",
+   "at": 1797810138192,
+   "ok": true,
+   "verified": true,
+   "bytes": 3844,
+   "err": null,
+   "gameTime": 32418.433333333065,
+   "route": "munchen-garmisch"
+  },
+  "slots": true
+ },
+ "pauseFail": {
+  "ok": false,
+  "last": {
+   "slot": "quick",
+   "at": 1797810143576,
+   "ok": false,
+   "verified": false,
+   "bytes": 0,
+   "err": "storage",
+   "gameTime": 32418.433333333065,
+   "route": "munchen-garmisch"
+  }
+ },
+ "errors": [],
+ "pass": true
+}

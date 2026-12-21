@@ -117,7 +117,7 @@ table.bench th:first-child, table.bench td:first-child { text-align: left; }
 
 /* ===== 9.0 Professionele Driving HUD (drivingHud.js) ===== */
 #hudDriver{display:none!important} /* vervangen door #dhud */
-#dhud{--dhs:clamp(.72, calc(100vmin / 820px), 1.15);position:absolute;inset:0;pointer-events:none;font-variant-numeric:tabular-nums;color:#eef3f8}
+#dhud{--dhs0:clamp(.72, calc(100vmin / 820px), 1.15);--dhs:var(--dhs0);position:absolute;inset:0;pointer-events:none;font-variant-numeric:tabular-nums;color:#eef3f8}
 #dhud .dh-panel{position:absolute;pointer-events:auto;background:rgba(12,16,22,.80);border:1px solid rgba(255,255,255,.13);border-radius:12px;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);box-shadow:0 4px 18px rgba(0,0,0,.35)}
 #dhud .dh-left{left:12px;top:56px;width:calc(250px * var(--dhs));padding:8px 10px;font-size:calc(12px * var(--dhs));max-height:calc(100vh - var(--kbH, 0px) - 72px);overflow:auto}
 #dhud .dh-right{right:12px;top:56px;width:calc(360px * var(--dhs));padding:8px 10px;font-size:calc(12px * var(--dhs));max-height:calc(100vh - var(--kbH, 0px) - 72px);overflow:auto}
@@ -179,9 +179,9 @@ table.bench th:first-child, table.bench td:first-child { text-align: left; }
 #dhud.dh-cab .dh-base{stroke:#5c6e86}#dhud.dh-cab .dh-num b{color:#fff}#dhud.dh-cab .dh-limarc{stroke:#c3c3c3}#dhud.dh-cab .dh-perm{stroke:#ff9f00}
 /* smalle schermen en tablets */
 @media (max-width: 1100px){#dhud .dh-right{width:calc(310px * var(--dhs))}}
-@media (max-width: 760px){#dhud{--dhs:.8}#dhud .dh-right{width:min(46vw, 300px)}#dhud .dh-stops th:nth-child(4),#dhud .dh-stops td:nth-child(4){display:none}#dhud .dh-left{width:min(44vw, 210px)}}
+@media (max-width: 760px){#dhud{--dhs0:.8}#dhud .dh-right{width:min(46vw, 300px)}#dhud .dh-stops th:nth-child(4),#dhud .dh-stops td:nth-child(4){display:none}#dhud .dh-left{width:min(44vw, 210px)}}
 @media (max-width: 520px){#dhud .dh-right{display:none}#dhud .dh-left .dh-compact{display:block}#dhud .dh-left{width:min(62vw, 220px)}}
-@media (max-height: 520px){#dhud{--dhs:.7}#dhud .dh-left,#dhud .dh-right{top:44px}#dhud .dh-warn{top:46px}}
+@media (max-height: 520px){#dhud{--dhs0:.7}#dhud .dh-left,#dhud .dh-right{top:44px}#dhud .dh-warn{top:46px}}
 /* 9.6.1 HUD 6.0: toegestane zone op de meter, Speed Authority-bronnen, remmoment, remassistent, noodremdiagnose, logboek */
 #dhud .dh-okarc{fill:none;stroke:#2fbf6f;stroke-width:6}
 #dhud .dh-tolarc{fill:none;stroke:#f0c400;stroke-width:6}
@@ -315,7 +315,7 @@ body.mobileUI #dhud .dh-left { left: calc(var(--sl, 10px) + 104px); }
 body.mobileUI #dhud .dh-right { right: calc(var(--sr, 10px) + 160px); top: 60px; }
 body.mobileUI #btnTransfer.xfer { top: auto; bottom: max(10px, env(safe-area-inset-bottom)); }
 @media (max-height: 500px) {
-  body.mobileUI #dhud { --dhs: .78; }
+  body.mobileUI #dhud { --dhs0: .78; }
   body.mobileUI #dhud .dh-left { top: max(6px, env(safe-area-inset-top)); width: 150px; padding: 4px 6px; max-height: calc(100vh - 16px); }
   body.mobileUI #dhud .dh-left .dh-gauge { max-width: 112px; }
   body.mobileUI #dhud .dh-left :is(.dh-gradrow, .dh-chips, .dh-compact, .dh-cs) { display: none; }
@@ -342,3 +342,28 @@ body.mobileUI #hudWalk { top: var(--st, 8px); bottom: auto; left: var(--sl, 10px
 #menuRecent .recentRide small { opacity: .75; }
 .routepick .fav { background: none; border: 0; color: #f4c430; font-size: 1.1em; cursor: pointer; padding: 0 4px; }
 table.manual td:first-child { opacity: .75; padding-right: 10px; }
+/* 9.7.1 HUD 7.1 – niveaus, verplaatsbare panelen, nooit afgeknipt */
+#dhud .dh-panel{--dhs:calc(var(--dhs0) * var(--ps, 1));background:rgba(12,16,22,calc(.80 * var(--pop, 1)));border-color:rgba(255,255,255,calc(.13 * var(--pop, 1)))}
+#dhud .dh-panel>*:not(.dh-head):not(.dh-rs){opacity:max(.55, var(--pop, 1))}
+#dhud .dh-gauge{max-width:calc(220px * var(--dhs) * var(--gfit, 1))}
+#dhud.dh-compact .dh-gauge{max-width:calc(160px * var(--dhs) * var(--gfit, 1))}
+#dhud .dh-tools{display:inline-flex;gap:3px;margin-left:auto}
+#dhud .dh-tools button{min-height:0;min-width:1.7em;padding:0 4px;font-size:.95em;line-height:1.45;background:#222a35;border:1px solid #3a4452;border-radius:6px;color:#cfe3f7;cursor:pointer}
+#dhud .dh-grip{cursor:grab!important}#dhud .dh-dragging .dh-grip{cursor:grabbing!important}
+#dhud .dh-ph{margin:-2px 0 4px}
+#dhud .dh-rs{position:sticky;display:block;float:right;bottom:0;width:14px;height:14px;margin:-14px -6px -4px 0;cursor:nwse-resize;touch-action:none;background:linear-gradient(135deg,transparent 50%,rgba(159,211,255,.55) 50%);border-radius:0 0 8px 0}
+#dhud .dh-collapsed>*:not(.dh-head){display:none!important}
+#dhud .dh-collapsed{width:auto!important;min-width:calc(150px * var(--dhs));max-height:none!important;overflow:hidden}
+#dhud .dh-dragging{outline:2px dashed #9fd3ff;user-select:none}
+#dhud.lvl-beginner .dh-x,#dhud.lvl-beginner .dh-logbox,#dhud.lvl-beginner .dh-auth .dh-src:not(.gov){display:none}
+#dhud.lvl-beginner .dh-legend{opacity:.85;font-size:.9em}
+#dhud.lvl-expert .dh-legend,#dhud.lvl-expert .dh-hint{display:none}
+#dhud.lvl-immersive .dh-panel{display:none}
+body.hudImmersive #keyBar{display:none}
+#dhud .dh-lvl{font-size:.75em;font-weight:600;padding:0 5px;border-radius:5px;background:#1d3550;color:#cfe3f7}
+@media (pointer: coarse){#dhud .dh-tools button{min-width:2.2em;line-height:1.8}#dhud .dh-rs{width:22px;height:22px;margin-top:-22px}}
+.saveStat{margin:4px 0 10px;padding:6px 10px;border-radius:8px;background:#1a2230;font-size:.92em}.saveStat.ok{border-left:4px solid #2fbf6f}.saveStat.bad{border-left:4px solid #e04040;color:#ffb3ad}.saveStat.warn{border-left:4px solid #f0c400}
+/* 9.7.1: lage schermen (telefoon liggend) – tractie/rem staan al in de toetsenbalk; alleen de bepalende snelheidsbron tonen */
+@media (max-height: 520px){#dhud .dh-left .dh-bars,#dhud .dh-left .dh-speeds,#dhud .dh-left .dh-gradrow,#dhud .dh-auth .dh-src:not(.gov){display:none}#dhud .dh-left{padding:5px 8px}}
+@media (max-height: 650px){#dhud .dh-cs div:not(.nx):not(.ok){display:none}#dhud .dh-cs{margin-top:3px;padding:4px 6px}}
+@media (max-height: 520px){#dhud .dh-cs small,#dhud .dh-cs div.ok{display:none}#dhud .dh-cs{font-size:11px;line-height:1.3}#dhud .dh-left .dh-chips{gap:2px;margin-top:2px}#dhud .dh-left .dh-chip,#dhud .dh-left .dh-lamp{font-size:.8em;padding:0 4px}}

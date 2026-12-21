@@ -1,4 +1,28 @@
-# PERFORMANCE — RailWorld Europe 9.7 (in ontwikkeling; oudere secties onderaan)
+# PERFORMANCE — RailWorld Europe 9.7.1 (branch `continuous-journey-971`; oudere secties onderaan)
+
+## 9.7.1
+**Geen fps-claims.** Alles gemeten in de ontwikkelcontainer met SwiftShader (software-rendering), niet op echte hardware.
+
+**Geheugen over een lange samengestelde rit** (`tests/e2e/mem971.cjs`): Köln → Frankfurt (kopmaken, overgang) →
+Nürnberg → München, 12 min per renderer, steekproef elke ~20 s. Criterium: van het derde naar het vierde kwart van
+het tweede deel mag geometrie, texturen en JS-heap minder dan 15 % groeien; de overgang moet geheugen vrijgeven.
+
+| Renderer | Gereden km (deel 2) | JS-heap Q3 → Q4 | Geometrieën Q3 → Q4 | Texturen Q3 → Q4 | Resultaat |
+|---|---|---|---|---|---|
+| WebGPU vóór de fix | 216,8 | 1 807 → 2 321 MB | 1 292 → 1 398 | 283 → 293 | **mislukt** (≈ 12 MB/km) |
+| WebGPU na de fix | 205,4 | 429 → 419 MB | 1 378 → 1 367 | 287 → 279 | geslaagd |
+| WebGL2 | 61,3 | 380 → 383 MB | 1 478 → 1 572 | 236 → 252 | geslaagd |
+
+- Oorzaak van het WebGPU-lek: three.js' WebGPU-renderer houdt per mesh een render-object (met bindings en attributen)
+  vast tot dat mesh zelf een `dispose`-gebeurtenis krijgt; het weggooien van alleen de geometrie volstaat niet.
+  Gemeten: `_objects._renderObjects` groeide van 1 832 naar 8 782. Na de fix (`src/rendering/release.js`) schommelt het
+  tussen ~650 en ~2 900 en volgt het de zichtbare wereld.
+- WebGL2 reed minder km in dezelfde tijd omdat tegelijk andere tests draaiden (gedeelde CPU); de heap bleef vlak.
+- Resultaten: `docs/tests-9.7.1/mem971_webgpu.json`, `mem971_webgpu_voor-fix.json`, `mem971_webgl2.json`.
+
+**Verkeerssimulatie op samengestelde reizen** (`tools/longdist971.mjs`, Node, 4 gesimuleerde uren vanaf 8u): zie TESTS.md.
+De fix van de samengestelde dienstregeling verlaagt het aantal treinen op elk segment (segmentlijnen rijden niet meer
+door tot de rand van de hele reis) en verhoogt zo het aantal aankomsten.
 
 ## 9.7 (in ontwikkeling)
 **Geen fps-claims.** Niets is op echte hardware gemeten.

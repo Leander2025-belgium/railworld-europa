@@ -46,7 +46,7 @@ export function startJob(body, remote) {
   jobs.push(job); if (jobs.length > MAX_JOBS) jobs.shift(); return { code: 202, body: { id: job.id } };
 }
 function send(req, res, code, body, type = 'application/json') {
-  let data = Buffer.isBuffer(body) || typeof body === 'string' ? Buffer.from(body) : Buffer.from(JSON.stringify(body)); const h = { 'Content-Type': type, 'Cache-Control': type.startsWith('application/json') && req.url.startsWith('/api') ? 'no-store' : 'max-age=60', 'X-Content-Type-Options': 'nosniff' };
+  let data = Buffer.isBuffer(body) || typeof body === 'string' ? Buffer.from(body) : Buffer.from(JSON.stringify(body)); const h = { 'Content-Type': type, 'Cache-Control': type.startsWith('application/json') && req.url.startsWith('/api') ? 'no-store' : /javascript|html|css/.test(type) || /\/(i18n|packs)\//.test(req.url) ? 'no-cache' : 'max-age=60', /* 9.7.1: code altijd hervalideren → geen mengeling van versies na een update */ 'X-Content-Type-Options': 'nosniff' };
   if (data.length > 2048 && /\bgzip\b/.test(req.headers['accept-encoding'] || '') && /json|javascript|html|css/.test(type)) { data = zlib.gzipSync(data, { level: 5 }); h['Content-Encoding'] = 'gzip'; }
   h['Content-Length'] = data.length; res.writeHead(code, h); res.end(req.method === 'HEAD' ? undefined : data); stats.bytes += data.length;
 }

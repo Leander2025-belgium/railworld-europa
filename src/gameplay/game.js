@@ -15,6 +15,8 @@ import { setGrime } from '../rendering/grime.js';
 import * as THREE from 'three';
 import { Route } from '../world/routeCore.js';
 import { composeJourney, composeTimetable } from '../world/continental.js';
+import { planThrough, splitForLoaded, journeyEntry, normName } from './through.js';
+import { carPlan } from '../passengers/ledger.js';
 import { Infra } from '../railway/infra.js';
 import { Interlocking } from '../signalling/interlocking.js';
 import { buildDrops, targetsAhead, currentLimit } from '../traffic/driverAI.js';
@@ -75,14 +77,33 @@ export async function loadData() {
 }
 export async function loadRoute(id) {
   if (!DATA) await loadData(); if (DATA.routeId === id) return DATA;
-  let route, tt;
+  const pre = PRELOAD.get(id); PRELOAD.delete(id); // 9.7.1: vooraf geladen volgend deel van een doorgaande dienst
+  const [route, tt] = (pre && await pre) || await fetchRoute(id);
+  Object.assign(DATA, { route, tt, routeId: id }); try { localStorage.setItem('rw.route', id); } catch { }
+  return DATA;
+}
+async function fetchRoute(id) {
   if (id.startsWith('reis:')) { // 6.0: doorlopende reis = één tracé over meerdere routebestanden (geen laadscherm of nieuwe wereld bij de grens)
     const J = DATA.journeys.find(j => j.id === id); if (!J) throw new Error('onbekende reis ' + id);
     const segs = await Promise.all(J.segments.map(g => Promise.all([jget('data/routes/' + g.route + '.json'), jget('data/timetables/' + g.route + '.json').catch(() => null)])));
-    route = composeJourney(J.segments.map((g, k) => ({ data: segs[k][0], from: g.from, to: g.to })), { id, name: J.name }); tt = composeTimetable(route, segs.map(x => x[1]), { trains: [J.defaultTrain].filter(Boolean) });
-  } else [route, tt] = await Promise.all([jget('data/routes/' + id + '.json'), jget('data/timetables/' + id + '.json')]);
-  Object.assign(DATA, { route, tt, routeId: id }); try { localStorage.setItem('rw.route', id); } catch { }
-  return DATA;
+    const route = composeJourney(J.segments.map((g, k) => ({ data: segs[k][0], from: g.from, to: g.to })), { id, name: J.name }); return [route, composeTimetable(route, segs.map(x => x[1]), { trains: [J.defaultTrain].filter(Boolean) })];
+  }
+  return Promise.all([jget('data/routes/' + id + '.json'), jget('data/timetables/' + id + '.json')]);
+}
+// 9.7.1 Continuous Journey 2.0: het volgende deel van een doorgaande dienst wordt tijdens de rit al opgehaald en samengesteld
+const PRELOAD = new Map();
+export function preloadRoute(id) { if (!DATA || DATA.routeId === id || PRELOAD.has(id)) return; PRELOAD.set(id, fetchRoute(id).catch((e) => { console.warn('preload', id, e.message); return null; })); }
+export const preloadedRoutes = () => [...PRELOAD.keys()];
+// delen van een doorgaande dienst die uit meerdere routes bestaan, als reis registreren (zoals de reisplanner)
+export function registerThrough(D, through) {
+  if (!D || !through?.plan) return; const base = (D.index || []).filter(r => !r.journey);
+  for (const L of through.plan.legs || []) if (L.kind === 'journey' && !D.journeys.some(j => j.id === L.id)) { const E = journeyEntry(L, base, through.service?.trainId); D.journeys.push(E); D.index.push(E); }
+}
+let CONN = null; const routeDataCache = new Map();
+async function throughCtx() {
+  if (!CONN) CONN = await jget('data/routes/connections.json').catch(() => ({ stations: {} }));
+  const termini = (await jget('data/termini.json').catch(() => ({ stations: {} }))).stations;
+  return { conn: CONN, index: DATA.index, trains: DATA.trains.trains, termini, load: async (id) => { if (!routeDataCache.has(id)) { routeDataCache.set(id, jget('data/routes/' + id + '.json')); if (routeDataCache.size > 12) routeDataCache.delete(routeDataCache.keys().next().value); } return routeDataCache.get(id); } };
 }
 const SIM_DT = 1 / 30;
 const _ce = new THREE.Vector3(), _cq = new THREE.Quaternion(), _cr = new THREE.Vector3(), _cd = new THREE.Vector3(), _cu = new THREE.Vector3(), _cl = new THREE.Vector3(); // 7.0: geen allocaties per frame in de cabinecamera
@@ -116,7 +137,9 @@ export class Game {
     this.weather.onIncoming = (ty, sec) => bus.emit('toast', { text: t('weather.incoming', { type: t('weather.' + ty), min: Math.max(1, Math.round(sec / 60)) }), kind: 'warn' }); // 9.7 Weather 5.0
     this.day = cfg.dayOfYear ?? SEASON_DAY[this.weather.season];
     // spelertrein voorbereiden (machinist/conducteur/carrière)
+    this.through = cfg.through && this.mode === 'driver' ? { ...cfg.through } : null; if (this.through) registerThrough(DATA, this.through);
     if (this.mode === 'driver' || this.mode === 'conductor' || (cfg.mp && cfg.trainId)) this.preparePlayerRun(cfg); // 9.7 multiplayer: iedereen kent de sessietrein
+    if (this.playerRun && this.mode === 'driver') { progress(0.2, t('load.timetable')); try { await this.setupThrough(cfg); } catch (e) { console.warn('doorgaande dienst', e); this.through = null; } }
     this.traffic = new TrafficSim(this.ctx, this.runs, this.catalog, { maxTrains: cfg.traffic === false ? 1 : 70, seed: cfg.seed || 11 });
     if (cfg.traffic === false) for (const r of this.runs) if (r !== this.playerRun) r.cancelled = true;
     progress(0.25, t('load.traffic'));
@@ -125,6 +148,7 @@ export class Game {
     this.disruptions.on((e, what) => this.onDisruption(e, what));
     this.traffic.on((type, d) => this.onTraffic(type, d));
     if (this.playerRun) this.spawnPlayerTrain(cfg);
+    if (cfg.carry && this.playerTrain) this.applyCarry(cfg.carry);
     if (cfg.mp && this.playerTrain) { const sim = this.playerTrain; this.mpTrain = sim; this.playerRun.player = true; // 9.7: sessietrein; alleen bij de machinist met eigen fysica
       if (cfg.mp.role !== 'driver') { sim.remote = { s: null, v: 0, doors: 1, at: this.time }; sim.autopilot = false; if (cfg.mp.role !== 'conductor') { sim.player = false; this.playerTrain = null; } } }
     if (cfg.restore) this.restore(cfg.restore);
@@ -162,12 +186,13 @@ export class Game {
   // ---------------- spelertrein ----------------
   preparePlayerRun(cfg) {
     const spec = this.catalog.byId[cfg.trainId]; const inf = this.infra; const dir = cfg.dir || 1;
-    const from = cfg.from, to = cfg.to;
+    const ps = inf.stations.filter(s => s.passenger).sort((a, b) => dir * (a.s - b.s)); // 9.7.1: zonder vertrekstation (bv. scripts) → eerste station in rijrichting i.p.v. een rit zonder haltes die meteen eindigt
+    const from = inf.stationById[cfg.from] ? cfg.from : (ps[0] || inf.stations[0])?.id, to = cfg.to && !inf.stationById[cfg.to] ? (inf.stations.find(s => s.id.endsWith(':' + cfg.to))?.id || cfg.to) : cfg.to; // reis-id's: dubbele stations krijgen 'route:station'
     // bestaande rit van dit materieel die vanaf 'from' vertrekt
     let best = null;
     for (const r of this.runs) { if ((r.baseTypeId || r.typeId) !== cfg.trainId || r.dir !== dir || r.cancelled) continue; const k = r.stops.findIndex(s => s.station === from); if (k < 0 || r.stops[k].dep == null) continue; const dep = r.stops[k].dep; if (dep >= this.time + 60 && (!best || dep < best.dep)) best = { r, k, dep }; }
     let run;
-    if (cfg.stopPlan?.stops) best = null; // 9.7 Studio: eigen dienstregeling → altijd een eigen rit met de gekozen haltes
+    if (cfg.stopPlan?.stops || this.through?.legIdx > 0) best = null; // 9.7.1: volgend deel van een doorgaande dienst = dezelfde trein, eigen rit // 9.7 Studio: eigen dienstregeling → altijd een eigen rit met de gekozen haltes
     if (best && (!to || best.r.stops.some(s => s.station === to))) {
       const r = best.r; r.cancelled = true; const end = to ? r.stops.findIndex(s => s.station === to) : r.stops.length - 1;
       run = { ...r, id: r.id, stops: r.stops.slice(best.k, end + 1).map(s => ({ ...s })), startEdge: false, endEdge: to ? false : r.endEdge, cancelled: false, spawned: false, player: true };
@@ -189,7 +214,45 @@ export class Game {
       this.runs.push(run);
     }
     run.spawnTime = 1e12; // niet automatisch spawnen
+    // 9.7.1: vertraging van het vorige deel blijft behouden (dienstregeling van dit deel ligt evenveel vroeger)
+    const dly = this.through?.legIdx > 0 ? Math.max(0, Math.round(cfg.carry?.delay || 0)) : 0; if (dly) for (const x of run.stops) { if (x.arr != null) x.arr -= dly; if (x.dep != null && x !== run.stops[0]) x.dep -= dly; }
     this.playerRun = run;
+  }
+  // 9.7.1 Continuous Journey 2.0: doorgaande dienst plannen (eindbestemming buiten deze route) en de spelerrit daarop afstemmen
+  async setupThrough(cfg) {
+    const run = this.playerRun;
+    if (!this.through) {
+      if (cfg.continuous === false || cfg.exam || cfg.tutorial || cfg.mp || cfg.stopPlan || cfg.sandboxTest || run.freight || String(DATA.routeId).startsWith('reis:')) return;
+      const last = run.stops[run.stops.length - 1]; if (!run.dest || !last || normName(run.dest) === normName(last.name)) return;
+      const plan = splitForLoaded(await planThrough(await throughCtx(), { route: DATA.routeId, from: run.stops[0].station, dir: run.dir, lastStop: last.station, dest: run.dest, trainId: cfg.trainId }), DATA.routeId);
+      this.through = { legIdx: 0, plan: { finalDest: plan.finalDest, reachable: plan.reachable, playableEnd: plan.playableEnd, reason: plan.reason, reversals: plan.reversals || [], legs: plan.legs.map(L => ({ kind: L.kind, id: L.id, segments: L.segments.map(g => ({ route: g.route, from: g.from, to: g.to, dir: g.dir })), from: L.from, to: L.to, dir: L.dir, reverseAtStart: !!L.reverseAtStart, startName: L.startName || null, endName: L.endName || null })) },
+        service: { id: run.id, num: run.num, product: run.product, line: run.line, lineId: run.lineId, origin: run.origin, dest: run.dest, destPlanned: run.destPlanned || run.dest, trainId: cfg.trainId } };
+      registerThrough(DATA, this.through);
+    }
+    this.cfg.through = this.through; this.applyThroughRun();
+  }
+  applyThroughRun() {
+    const T = this.through, run = this.playerRun; if (!T || !run) return; const S = T.service || {};
+    Object.assign(run, { id: S.id ?? run.id, num: S.num ?? run.num, product: S.product ?? run.product, line: S.line ?? run.line, lineId: S.lineId ?? run.lineId, origin: S.origin ?? run.origin, dest: S.dest ?? run.dest, destPlanned: S.destPlanned ?? run.destPlanned });
+    const more = T.legIdx < (T.plan?.legs?.length || 1) - 1; run.throughNext = more; // eindhalte van dit deel = overgang, geen eindpunt
+    if (more) { run.endEdge = false; const last = run.stops[run.stops.length - 1]; if (last) last.dep = null; }
+  }
+  // toestand van het vorige deel overnemen: dezelfde trein (fysica, energie, kilometerteller, comfort, reizigers)
+  applyCarry(c) {
+    const p = this.playerTrain; if (!p || !c) return;
+    p.phys.restore({ ...c.phys, v: 0 }); if (c.comfortPenalty != null) p.phys.comfortPenalty = c.comfortPenalty; p.odometer = c.odometer || 0; if (c.boiler) p.boiler?.restore(c.boiler);
+    const L = this.traffic.ledger; if (!L || !c.pax) return;
+    p.pax = []; p._occ = new Map(); p._plan = carPlan(p.spec); p.paxPending = 0; if (p._payKg == null) p._payKg = (p.spec?.phys?.payloadT || 0) * (p.load ?? 0.5) * 1000; // huidige bijdrage aan de massa (seed of aanmaak)
+    const byName = new Map(this.infra.stations.map(s => [normName(s.name), s.id])), later = new Set(p.run.stops.slice(1).map(s => s.station)), r = L.rndFor(p);
+    const at = (nm) => { const id = nm ? byName.get(normName(nm)) : null; return id && later.has(id) ? id : null; };
+    for (const q of c.pax) {
+      const x = { ...q, d: at(q.dName), x: at(q.xName) };
+      if (!x.d && !q.dName) { const di = L.pickDest(p, 0, r); x.d = di == null || di < 0 ? null : p.run.stops[di].station; if (x.d) x.dName = this.infra.stationById[x.d]?.name; } // reist 'verder dan de route': nu een echte halte op dit deel
+      const o = L.occOf(p, x.car), plan = p._plan.find(k => k.ci === x.car);
+      if (plan && x.seat >= 0 && x.seat < plan.seats && !o.used.has(x.seat)) o.used.add(x.seat); else if (plan && x.seat < 0) o.stand++; else L.seat(p, x);
+      p.pax.push(x); L.seq = Math.max(L.seq, x.id || 0);
+    }
+    L.sync(p); p.paxVer = (p.paxVer || 0) + 1;
   }
   spawnPlayerTrain(cfg) {
     const tr = this.traffic, run = this.playerRun, inf = this.infra;
@@ -462,7 +525,7 @@ export class Game {
       case 'side': if (lead) { const mid = v.cars[Math.min(2, v.cars.length - 1)].g.position.clone().add(new THREE.Vector3(0, 2.2, 0)); orbit(mid, 30 * this.cam.dist, this.cam.yaw, this.cam.pitch, lead.g.quaternion); } break;
       case 'drone': { const target = lead ? lead.g.position.clone() : this.camTargetPoint(); orbit(target, 160 * this.cam.dist, this.cam.yaw, this.cam.pitch, lead ? lead.g.quaternion : null); break; }
       case 'trackside': case 'platform': case 'cinematic': this.tracksideCam(dt, ft, v); break;
-      case 'free': case 'photo': { const f = this.cam.free; const k = this.input; if (this.camMode === 'photo') { const pk = pathStep(dt); if (pk) { f.x = pk.x; f.y = pk.y; f.z = pk.z; this.cam.yaw = pk.yaw; this.cam.pitch = pk.pitch; } if (Math.abs(cam.fov - photo.fov) > 0.01) { cam.fov = photo.fov; cam.updateProjectionMatrix(); } } const sp = (k.down('ShiftLeft') ? 60 : 15) * dt; const fw = (k.down('KeyW') || k.down('ArrowUp') ? 1 : 0) - (k.down('KeyS') || k.down('ArrowDown') ? 1 : 0), st = (k.down('KeyD') ? 1 : 0) - (k.down('KeyA') ? 1 : 0), up = (k.down('KeyE') ? 1 : 0) - (k.down('KeyQ') ? 1 : 0); f.yaw = this.cam.yaw; f.pitch = this.cam.pitch; const d = new THREE.Vector3(Math.cos(f.yaw) * Math.cos(f.pitch), Math.sin(f.pitch), Math.sin(f.yaw) * Math.cos(f.pitch)); const r = new THREE.Vector3(-Math.sin(f.yaw), 0, Math.cos(f.yaw)); f.x += (d.x * fw + r.x * st) * sp; f.z += (d.z * fw + r.z * st) * sp; f.y += (d.y * fw + up) * sp; const g = this.groundY(f.x, f.z) + 0.8; if (f.y < g) f.y = g; cam.position.set(f.x - ORIGIN.x, f.y, f.z - ORIGIN.z); cam.lookAt(cam.position.clone().add(d)); break; }
+      case 'free': case 'photo': { const f = this.cam.free; const k = this.input; if (this.camMode === 'photo') { const pk = pathStep(dt); if (pk) { f.x = pk.x; f.y = pk.y; f.z = pk.z; this.cam.yaw = pk.yaw; this.cam.pitch = pk.pitch; } if (Math.abs(cam.fov - photo.fov) > 0.01) { cam.fov = photo.fov; cam.updateProjectionMatrix(); } } const sp = (k.down('ShiftLeft') ? 60 : 15) * dt; const fw = (k.down('KeyW') || k.down('ArrowUp') ? 1 : 0) - (k.down('KeyS') || k.down('ArrowDown') ? 1 : 0), st = (k.down('KeyD') ? 1 : 0) - (k.down('KeyA') ? 1 : 0), up = (k.down('KeyE') ? 1 : 0) - (k.down('KeyQ') ? 1 : 0); f.yaw = this.cam.yaw; f.pitch = this.cam.pitch; const d = new THREE.Vector3(Math.cos(f.yaw) * Math.cos(f.pitch), Math.sin(f.pitch), Math.sin(f.yaw) * Math.cos(f.pitch)); const r = new THREE.Vector3(-Math.sin(f.yaw), 0, Math.cos(f.yaw)); f.x += (d.x * fw + r.x * st) * sp; f.z += (d.z * fw + r.z * st) * sp; f.y += (d.y * fw + up) * sp; const g = this.camFloor(f.x, f.z, f.y) + 0.8; if (f.y < g) f.y = g; cam.position.set(f.x - ORIGIN.x, f.y, f.z - ORIGIN.z); cam.lookAt(cam.position.clone().add(d)); break; }
       case 'tp': { if (!this.player.space) break; const P = this.player; P.yaw = this.cam.yaw; P.pitch = this.cam.pitch; // 9.0 derdepersoonscamera met eenvoudige avatar
         const av = this.avatar || (this.avatar = (() => { const g = new THREE.Group(), m = new THREE.MeshStandardMaterial({ color: 0x2c5d8f, roughness: 0.7 }), sk = new THREE.MeshStandardMaterial({ color: 0xd9b08c, roughness: 0.6 });
           const body = new THREE.Mesh(new THREE.CapsuleGeometry(0.22, 0.95, 4, 10), m); body.position.y = 0.95; const head = new THREE.Mesh(new THREE.SphereGeometry(0.12, 12, 10), sk); head.position.y = 1.6; const pack = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.4, 0.16), new THREE.MeshStandardMaterial({ color: 0x333333 })); pack.position.set(-0.2, 1.15, 0); pack.rotation.y = Math.PI / 2;
@@ -516,6 +579,9 @@ export class Game {
     cam.position.set(this.tsPos.x - ORIGIN.x, this.tsPos.y, this.tsPos.z - ORIGIN.z); cam.lookAt(lead.x, lead.y + 2, lead.z);
   }
   groundY(wx, wz) { return this.world.groundAt(wx, wz); }
+  // 9.7.1: vrije/fotocamera kan een tunnel in (bodem = spoorhoogte binnen de buis); daarbuiten blijft het maaiveld de ondergrens
+  camFloor(wx, wz, y) { const R = this.route, r = R?.tunnels?.length ? R.nearest(wx, wz, 2) : null;
+    if (r && r.dist < 6 && R.tunnelAt(r.s)) { const e = R.elev(r.s); if (y < e + 7.5) return e; } return this.groundY(wx, wz); }
   // ---------------- speler naar station / trein ----------------
   enterStationPlaza(st) { const sv = this.stationViews.get(st.id); if (!sv) return; const n = sv.nodes.plaza || sv.nodes.entrance; this.player.enterStation(sv, n.x, n.y, n.z, sv.side > 0 ? -Math.PI / 2 : Math.PI / 2); this.cam.yaw = this.player.yaw; this.camWorldOverride = null; }
   enterTrainAt(sim, ci) {
@@ -544,7 +610,7 @@ export class Game {
   restore(s) { this.restoreData = s; }
   // ---------------- opslaan ----------------
   serialize() {
-    const p = this.playerTrain; return { v: 2, mode: this.mode, cfg: { ...this.cfg, restore: null, time: this.time }, time: this.time, weather: this.weather.snapshot(), day: this.day, player: this.player.snapshot(), playerTrain: p ? { id: p.id, run: this.playerRun ? { ...this.playerRun, profile: [] } : null, s: p.sFront, phys: p.phys.snapshot(), boiler: p.boiler?.snapshot(), stopIdx: p.stopIdx, served: [...p.served], state: p.state, doors: p.doors, prot: this.protectionSnapshot?.() || null, assign: Object.fromEntries(Object.entries(p.assign).map(([k, v]) => [k, v.id])) } : null, tickets: this.tickets, openWorld: this.openWorldSnapshot ? this.openWorldSnapshot() : null, events: this.disruptions.snapshot(), traffic: { manual: [...this.traffic.manual] }, label: this.playerTrain?.id || this.mode, trainName: this.playerTrain?.spec.name, gameTime: this.time };
+    const p = this.playerTrain; return { v: 2, mode: this.mode, cfg: { ...this.cfg, restore: null, carry: null, handoverText: null, time: this.time }, time: this.time, weather: this.weather.snapshot(), day: this.day, player: this.player.snapshot(), playerTrain: p ? { id: p.id, run: this.playerRun ? { ...this.playerRun, profile: [] } : null, s: p.sFront, phys: p.phys.snapshot(), odometer: p.odometer || 0, boiler: p.boiler?.snapshot(), stopIdx: p.stopIdx, served: [...p.served], state: p.state, doors: p.doors, prot: this.protectionSnapshot?.() || null, assign: Object.fromEntries(Object.entries(p.assign).map(([k, v]) => [k, v.id])) } : null, drive: this.report?.snapshot?.() || null, through: this.through || null, tickets: this.tickets, openWorld: this.openWorldSnapshot ? this.openWorldSnapshot() : null, events: this.disruptions.snapshot(), traffic: { manual: [...this.traffic.manual] }, label: this.playerTrain?.id || this.mode, trainName: this.playerTrain?.spec.name, gameTime: this.time };
   }
   dispose() { this.running = false; audio.stopAnnouncements?.(); for (const [, v] of this.views) v.dispose(); for (const [, v] of this.cutViews || []) v.dispose(); for (const [, s] of this.stationViews) s.dispose(); this.world?.worker?.terminate(); }
 }

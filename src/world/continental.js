@@ -76,7 +76,13 @@ export function composeTimetable(journey, tts, opts = {}) {
   const idOf = new Map(); for (const st of journey.stations) idOf.set(st.seg + ':' + (st.id.includes(':') ? st.id.split(':').pop() : st.id), st.id);
   const map = (k, sid) => idOf.get(k + ':' + sid) || (journey.stations.some(s => s.id === sid) ? sid : null);
   const lines = [];
-  tts.forEach((tt, k) => { for (const L of (tt?.lines || [])) { const dirs = []; for (const d of L.dirs) { const stops = d.stops.map(s => map(k, s)).filter(Boolean); if (stops.length >= 2) dirs.push({ ...d, dir: journey.segments[k].fwd ? d.dir : -d.dir, stops: journey.segments[k].fwd ? stops : stops.slice().reverse() }); } if (dirs.length) lines.push({ ...L, id: journey.segments[k].id + ':' + L.id, dirs }); } });
+  tts.forEach((tt, k) => { for (const L of (tt?.lines || [])) { const dirs = []; for (const d of L.dirs) { const mk = d.stops.map(s => map(k, s)), keep = mk.map((x, i) => x ? i : -1).filter(i => i >= 0), stops = keep.map(i => mk[i]); if (stops.length < 2) continue; const cd = journey.segments[k].fwd ? d.dir : -d.dir, n = journey.segments.length;
+      // 9.7.1: een segmentlijn mag alleen aan de buitenrand van de reis van/naar de rand rijden. Aan een binnengrens (overgang
+      // naar het volgende segment) begint/eindigt ze aan haar eerste/laatste halte; anders reed bv. een stoptrein
+      // Amsterdam–Rotterdam door tot Brussel en liep het verkeer vast (gemeten: 64 vastgelopen treinen op 70, ook in 9.7).
+      const inEntry = cd > 0 ? k > 0 : k < n - 1, inExit = cd > 0 ? k < n - 1 : k > 0, e = { ...d, dir: cd, stops }; if (d.trips && keep.length !== d.stops.length) e.trips = d.trips.map(tr => ({ ...tr, t: keep.map(i => tr.t[i]) })); // GTFS-tijden per halte mee filteren
+      // haltes staan al in rijvolgorde: alleen de richting keert om (9.7.1-fix: de lijst werd ook omgekeerd)
+      if (inEntry && e.start === 'edge') delete e.start; if (inExit) { if (e.end === 'edge') delete e.end; e.noCont = true; } dirs.push(e); } if (dirs.length) lines.push({ ...L, id: journey.segments[k].id + ':' + L.id, dirs }); } });
   const big = journey.stations.filter(s => s.layout === 'hbf' || s.cat >= 3 || journey.segments.some(g => g.until === s.id)).map(s => s.id);
   if (big.length >= 2 && (opts.trains || []).length) lines.unshift({ id: 'EC-reis', product: 'EC', label: 'EC doorgaand', trains: opts.trains || [], every: 120, dwell: 120, freight: false, through: true,
     dirs: [{ dir: 1, first: '06:10', last: '20:10', stops: big, origin: journey.stations[0].name, dest: journey.stations[journey.stations.length - 1].name, num: 9100 }, { dir: -1, first: '06:40', last: '20:40', stops: big.slice().reverse(), origin: journey.stations[journey.stations.length - 1].name, dest: journey.stations[0].name, num: 9101 }] });

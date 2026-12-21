@@ -88,6 +88,7 @@ export class TrafficSim {
       const t = this.createTrain(run);
       // volgende halte bepalen
       t.stopIdx = run.stops.findIndex(st => run.dir * (st.s - p.s) > 2); if (t.stopIdx < 0) t.stopIdx = run.stops.length;
+      if (t.stopIdx >= run.stops.length && !run.endEdge) { run.spawned = true; continue; } // 9.7.1: rit is (bijna) klaar aan het eindperron – niet als rijdende trein zonder halte terugzetten (bleef eindeloos staan)
       for (let i = 0; i < t.stopIdx; i++) t.served.add(i);
       let s = p.s, ok = false;
       for (let k = 0; k < 4 && !ok; k++) { if (this.intervalFree(t.dir, s, t.len, 2200)) ok = true; else s -= t.dir * 3000; }

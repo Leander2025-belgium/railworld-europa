@@ -1,0 +1,230 @@
+{
+ "generated": "2026-12-20",
+ "note": "Speed 6.1-audit (9.7.1): niets automatisch gewijzigd",
+ "routes": [
+  {
+   "id": "koeln-frankfurt",
+   "lengthKm": 180.9,
+   "ref": {
+    "kmh": 300,
+    "line": "NBS Köln–Rhein/Main"
+   },
+   "maxLine": 300,
+   "maxNominal": 300,
+   "kmBySource": {
+    "end": 0.6,
+    "osm": 117.6,
+    "station": 6.7,
+    "curve": 56
+   },
+   "osmShare": 0.65,
+   "osmRejected": 0,
+   "issues": [
+    {
+     "sev": "waarschuwing",
+     "type": "korteDip",
+     "km": 110.92,
+     "detail": "100 km/h over 375 m tussen 280 en 250"
+    }
+   ]
+  },
+  {
+   "id": "frankfurt-nuernberg",
+   "lengthKm": 236.2,
+   "ref": {
+    "kmh": 200,
+    "line": "Frankfurt–Hanau–Würzburg–Nürnberg (ABS)"
+   },
+   "maxLine": 200,
+   "maxNominal": 220,
+   "kmBySource": {
+    "end": 0.6,
+    "station": 9.7,
+    "osm": 171.5,
+    "curve": 51.1,
+    "profile": 3.3
+   },
+   "osmShare": 0.726,
+   "osmRejected": 4,
+   "issues": [
+    {
+     "sev": "waarschuwing",
+     "type": "korteDip",
+     "km": 165.25,
+     "detail": "60 km/h over 200 m tussen 200 en 200"
+    }
+   ]
+  },
+  {
+   "id": "nuernberg-muenchen",
+   "lengthKm": 172,
+   "ref": {
+    "kmh": 300,
+    "line": "NBS Nürnberg–Ingolstadt + ABS Ingolstadt–München"
+   },
+   "maxLine": 300,
+   "maxNominal": 300,
+   "kmBySource": {
+    "end": 0.3,
+    "osm": 140.5,
+    "station": 1.4,
+    "curve": 29.8
+   },
+   "osmShare": 0.817,
+   "osmRejected": 0,
+   "issues": [
+    {
+     "sev": "waarschuwing",
+     "type": "korteDip",
+     "km": 157.47,
+     "detail": "80 km/h over 175 m tussen 200 en 200"
+    }
+   ]
+  },
+  {
+   "id": "brussel-koeln",
+   "lengthKm": 237.1,
+   "ref": {
+    "kmh": 160,
+    "line": "L36/L37 (klassieke lijn met stoptreinhaltes; HSL 2/3 is een ander tracé)",
+    "note": "OSM 300 km/h (HSL 2, parallel) en 250 km/h (Düren–Köln, KBS 480) vallen binnen de koppeltolerantie maar worden door de parallelspoorregel geweigerd: het spel kan niet bewijzen dat het tracé op het snelle spoor ligt → niet verhoogd"
+   },
+   "maxLine": 160,
+   "maxNominal": 160,
+   "kmBySource": {
+    "end": 0.6,
+    "osm": 188.3,
+    "station": 4.2,
+    "curve": 5.8,
+    "profile": 38.3
+   },
+   "osmShare": 0.794,
+   "osmRejected": 8,
+   "issues": [
+    {
+     "sev": "waarschuwing",
+     "type": "korteDip",
+     "km": 153.25,
+     "detail": "80 km/h over 325 m tussen 140 en 140"
+    }
+   ]
+  },
+  {
+   "id": "oostende-brussel",
+   "lengthKm": 118.5,
+   "ref": {
+    "kmh": 160,
+    "line": "L50A Oostende–Brugge–Gent–Brussel"
+   },
+   "maxLine": 160,
+   "maxNominal": 160,
+   "kmBySource": {
+    "end": 0.6,
+    "station": 5.3,
+    "osm": 94.8,
+    "curve": 0.9,
+    "profile": 16.9
+   },
+   "osmShare": 0.8,
+   "osmRejected": 0,
+   "issues": []
+  },
+  {
+   "id": "antwerpen-rotterdam",
+   "lengthKm": 98.9,
+   "ref": {
+    "kmh": 140,
+    "line": "L12 / Staatslijn I via Roosendaal (klassiek; HSL 4/HSL-Zuid is een ander tracé)"
+   },
+   "maxLine": 140,
+   "maxNominal": 140,
+   "kmBySource": {
+    "end": 0.6,
+    "osm": 90.4,
+    "station": 5,
+    "profile": 2.9
+   },
+   "osmShare": 0.914,
+   "osmRejected": 0,
+   "issues": [
+    {
+     "sev": "waarschuwing",
+     "type": "korteDip",
+     "km": 91.08,
+     "detail": "40 km/h over 300 m tussen 140 en 130"
+    }
+   ]
+  },
+  {
+   "id": "rotterdam-amsterdam",
+   "lengthKm": 89.2,
+   "ref": {
+    "kmh": 140,
+    "line": "Oude Lijn via Den Haag–Leiden (klassiek; HSL-Zuid is een ander tracé)"
+   },
+   "maxLine": 140,
+   "maxNominal": 140,
+   "kmBySource": {
+    "end": 0.6,
+    "osm": 63.5,
+    "station": 6,
+    "profile": 19.1
+   },
+   "osmShare": 0.712,
+   "osmRejected": 2,
+   "issues": []
+  },
+  {
+   "id": "berlin-hannover",
+   "lengthKm": 259.6,
+   "ref": {
+    "kmh": 250,
+    "line": "SFS Hannover–Berlin"
+   },
+   "maxLine": 250,
+   "maxNominal": 250,
+   "kmBySource": {
+    "end": 0.6,
+    "osm": 245.9,
+    "station": 5.3,
+    "curve": 3.8,
+    "profile": 4
+   },
+   "osmShare": 0.947,
+   "osmRejected": 0,
+   "issues": [
+    {
+     "sev": "waarschuwing",
+     "type": "korteDip",
+     "km": 194.38,
+     "detail": "120 km/h over 175 m tussen 200 en 200"
+    },
+    {
+     "sev": "waarschuwing",
+     "type": "korteDip",
+     "km": 200.18,
+     "detail": "60 km/h over 175 m tussen 180 en 180"
+    }
+   ]
+  },
+  {
+   "id": "paris-lille",
+   "lengthKm": 227.3,
+   "ref": {
+    "kmh": 300,
+    "line": "LGV Nord"
+   },
+   "maxLine": 300,
+   "maxNominal": 300,
+   "kmBySource": {
+    "end": 0.6,
+    "osm": 202.3,
+    "station": 4.5,
+    "curve": 19.9
+   },
+   "osmShare": 0.89,
+   "osmRejected": 0,
+   "issues": []
+  }
+ ]
+}

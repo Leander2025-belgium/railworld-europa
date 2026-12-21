@@ -3,6 +3,7 @@
 // sterke geheimen; de ontwikkelmodus kan uitsluitend lokaal (127.0.0.1) en nooit met NODE_ENV=production.
 import fs from 'node:fs';
 import crypto from 'node:crypto';
+const PKG_VERSION = (() => { try { return JSON.parse(fs.readFileSync(new URL('../package.json', import.meta.url), 'utf8')).version; } catch (e) { return '0.0.0'; } })();
 
 const env = process.env;
 const num = (k, d) => { const v = env[k]; if (v == null || v === '') return d; const n = Number(v); if (!Number.isFinite(n)) throw new Error(`${k} moet een getal zijn`); return n; };
@@ -16,7 +17,7 @@ export function loadConfig() {
   const devMode = bool('RW_DEV_MODE') && !production;
   const c = {
     production, devMode,
-    version: '9.7.0',
+    version: PKG_VERSION, // 9.7.1: uit platform-server/package.json (gesynchroniseerd met tools/version-sync.mjs)
     host: str('API_HOST', production ? '0.0.0.0' : '127.0.0.1'),
     port: num('API_PORT', 8095),
     publicUrl: str('PUBLIC_URL', 'http://localhost:8094').replace(/\/+$/, ''), // website + game (configureerbaar domein)

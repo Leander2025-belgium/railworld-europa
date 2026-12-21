@@ -20,6 +20,7 @@ import { getSet } from '../rendering/textures.js';
 import { clamp, lowerBound } from '../core/util.js';
 import { landmarkFor } from '../stations/landmarks.js';
 import { citiesForRoute } from '../city/cityData.js';
+import { releaseRender } from '../rendering/release.js';
 
 export const CH = 500, STEP = 10;
 export class World {
@@ -178,7 +179,7 @@ export class World {
     if (!this.post(msg)) this.failPending(id, 'post');
   }
   disposeChunk(ch) {
-    ch.dead = true; if (ch.anim) for (const i of ch.anim) this.W.assets?.release(i); if (ch.group) { unanchor(ch.group); this.scene.remove(ch.group); ch.group.traverse(o => { if (o.isInstancedMesh && o.userData.asset) { o.dispose(); return; } if (o.isMesh || o.isInstancedMesh || o.isLine) { if (o.geometry && !o.geometry.userData.shared) o.geometry.dispose(); if (o.material && o.material.userData && o.material.userData.chunkOwned) { o.material.userData.lt?.tex.dispose(); o.material.dispose(); } } }); }
+    ch.dead = true; if (ch.anim) for (const i of ch.anim) this.W.assets?.release(i); if (ch.group) { unanchor(ch.group); this.scene.remove(ch.group); ch.group.traverse(o => { if (o.isInstancedMesh && o.userData.asset) { o.dispose(); return; } if (o.isMesh || o.isInstancedMesh || o.isLine) { if (o.geometry && !o.geometry.userData.shared) o.geometry.dispose(); if (o.material && o.material.userData && o.material.userData.chunkOwned) { o.material.userData.lt?.tex.dispose(); o.material.dispose(); } } }); releaseRender(ch.group); }
     if (ch.dyn) for (const d of ch.dyn.disposables) d.dispose?.();
     this.chunks.delete(ch.i); this.stats.disposed++; if (this.onChunkDispose) this.onChunkDispose(ch);
   }
@@ -186,7 +187,7 @@ export class World {
     const N = m.n + 1, geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.BufferAttribute(m.pos, 3)); geo.setAttribute('color', new THREE.BufferAttribute(m.col, 3));
     const uv = new Float32Array(N * N * 2); for (let i = 0; i < N * N; i++) { uv[i * 2] = (m.pos[i * 3] + m.cx) / 6; uv[i * 2 + 1] = (m.pos[i * 3 + 2] + m.cz) / 6; } geo.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
     const idx = []; for (let j = 0; j < m.n; j++) for (let i = 0; i < m.n; i++) { const a = j * N + i; idx.push(a, a + N, a + 1, a + 1, a + N, a + N + 1); } geo.setIndex(idx); geo.computeVertexNormals();
-    if (this.far) { unanchor(this.far); this.scene.remove(this.far); this.far.geometry.dispose(); }
+    if (this.far) { unanchor(this.far); this.scene.remove(this.far); this.far.geometry.dispose(); releaseRender(this.far); }
     this.far = new THREE.Mesh(geo, this.farMat); this.far.receiveShadow = false; this.scene.add(this.far); anchor(this.far, m.cx, m.cz); this.farCenter = [m.cx, m.cz];
   }
   // ---- per frame ----

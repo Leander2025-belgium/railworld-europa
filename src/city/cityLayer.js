@@ -12,6 +12,7 @@ import { cityAssets, setCityNight } from './cityAssets.js';
 import { treeLibrary, buildTreeInstances } from '../world/trees.js';
 import { anchor, unanchor } from '../world/origin.js';
 import { gfx } from '../core/settings.js';
+import { releaseRender } from '../rendering/release.js';
 
 export class CityLayer {
   constructor(world, ids) { this.world = world; this.W = world.W; this.ids = ids; this.cities = []; this.cells = new Map(); this.queue = []; this.stats = { built: 0, disposed: 0, ms: 0, cells0: 0, cells1: 0, buildings: 0 }; this.enabled = true; }
@@ -115,7 +116,7 @@ export class CityLayer {
     this.world.scene.add(group); anchor(group, bx, bz);
     u.group = group; u.disp = disp; u.n = { buildings: nb, roads: nr, furniture: nf, trees: trees.length }; this.stats.built++; u.ms = performance.now() - t0;
   }
-  release(u) { const g = u.group; if (!g) return; unanchor(g); this.world.scene.remove(g); g.traverse(o => { if (o.isInstancedMesh) o.dispose(); else if (o.isMesh && o.geometry?.userData.owned) o.geometry.dispose(); }); for (const d of u.disp || []) d.dispose?.(); u.group = null; }
+  release(u) { const g = u.group; if (!g) return; unanchor(g); this.world.scene.remove(g); g.traverse(o => { if (o.isInstancedMesh) o.dispose(); else if (o.isMesh && o.geometry?.userData.owned) o.geometry.dispose(); }); releaseRender(g); for (const d of u.disp || []) d.dispose?.(); u.group = null; }
   dispose(key) { const u = this.cells.get(key); if (!u) return; u.dead = true; if (u.gen) { try { u.gen.return(); } catch (e) { } u.gen = null; } this.release(u); this.cells.delete(key); this.stats.disposed++; }
   disposeAll() { for (const k of [...this.cells.keys()]) this.dispose(k); }
   info() { let n0 = 0, n1 = 0, b = 0, ms0 = 0, ms1 = 0; for (const c of this.cells.values()) { if (!c.built) continue; if (c.lod === 0) { n0++; ms0 = Math.max(ms0, c.ms || 0); } else { n1++; ms1 = Math.max(ms1, c.ms || 0); } b += c.lod === 0 ? c.n?.buildings || 0 : 0; } return { cities: this.cities.map(c => c.id), cells0: n0, cells1: n1, buildings0: b, buildings: b, queue: this.queue.length, built: this.stats.built, ms: +this.stats.ms.toFixed(1), maxMs0: Math.round(ms0), maxMs1: Math.round(ms1), maxStep: Math.round(this.stats.maxStep || 0), maxStepAt: this.stats.maxStepAt, stage: this.stats.stage }; }

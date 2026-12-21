@@ -1,4 +1,58 @@
-# Testoverzicht – RAILWORLD EUROPE 9.7 (in ontwikkeling; oudere secties onderaan)
+# Testoverzicht – RAILWORLD EUROPE 9.7.1 (branch `continuous-journey-971`; oudere secties onderaan)
+
+## 9.7.1 Continuous Journey & Stability (2026-12-20/21, ontwikkelcontainer, SwiftShader; mobiel = emulatie)
+
+Alle resultaten en beelden: `docs/tests-9.7.1/`. Niets is op echte hardware of op de productieserver getest.
+
+**Bestaande suites (moeten blijven slagen)**
+
+| Suite | Resultaat |
+|---|---|
+| `npm test` (unit) | **534/534** geslaagd (9.7: 517; +17 in `tests/cj971.test.mjs`) |
+| `platform-server` (PostgreSQL 16) | **52/52** geslaagd |
+| `multiplayer-server` | **11/11** geslaagd (9.7: 9; +2 stabiliteitstests) |
+
+**De 16 gevraagde tests (§19)**
+
+| # | Test | Waar | Resultaat |
+|---|---|---|---|
+| 1 | Köln–Frankfurt → München | unit `cj971` (planning: 2 delen, kopmaken Frankfurt Hbf) + e2e `cj971`/`cj971drive` | geslaagd (natuurlijke overgang in Frankfurt met dezelfde ICE 119, `cj971drive.json`) |
+| 2 | Samengestelde internationale rit | unit `cj971` (Oostende → München, BE → DE, 1 keerpunt) + `tools/longdist971.mjs` | geslaagd |
+| 3 | Treintoestand bij een overgang | e2e `cj971` (zelfde trein, fysica/energie/km/rapport) + unit (rapport, warme start) | geslaagd |
+| 4 | Reizigers bij een overgang | unit `cj971` + e2e `cj971` (`pax`) | geslaagd |
+| 5 | Opslaan/laden tijdens een samengestelde rit | e2e `cj971` (`saveLoad`) | geslaagd |
+| 6 | Dynamische ETA | unit `cj971` (≥ 75 % binnen 20 % van de AI-machinist) | geslaagd |
+| 7 | PZB 1000 Hz | e2e `pzb971` (live waarden in uitleg, HUD en herstelstappen) | geslaagd (`pzb971.json`) |
+| 8 | PZB 500 Hz | e2e `pzb971` (25 km/h, daarna 45 km/h) | geslaagd (`pzb971.json`) |
+| 9 | Vier HUD-modi | unit `cj971` + e2e `hud971` (19 controles, o.a. geen afknippen op 1024×600, toetsenbalk weg in Immersive, cloudregel pauzemenu) | geslaagd |
+| 10 | Geometriedetectie | unit `cj971` (keerlus Köln–Frankfurt) + `tools/geometry971.mjs` op 175 routes | geslaagd |
+| 11 | Lange rit zonder geheugengroei | e2e `mem971`, 12 min per renderer (zie PERFORMANCE.md) | geslaagd in WebGPU en WebGL2 (WebGPU faalde vóór de fix) |
+| 12 | WebGL2 + WebGPU | `mem971` in beide; `webgpu90` Köln–Frankfurt in beide; `mobile95` in beide | geslaagd in beide renderers (`webgpu-kf/`, `webgl2-kf/`, `mem971_*.json`, `mobile-*/`) |
+| 13 | Mobiele bediening | e2e `mobile95` (iPhone 13, Pixel 7, iPad Pro 11; aanraakhendel, panelen, geen overlap) in WebGL2 en WebGPU | geslaagd – **emulatie**, geen echt toestel |
+| 14 | M7: instappen, trap, zitten, uitstappen | unit `cj971` (stoelen op beide dekken, bezetting proportioneel, vrije stoel bovendek) + e2e `journey93` | geslaagd in WebGL2 en WebGPU (stad → station → perron → instappen → trap → bovendek → zitten (E) → Brugge → uitgang; `journey93-*/`) |
+| 15 | MP: opnieuw verbinden + synchronisatie | `multiplayer-server/test/stability971.test.mjs` (proxy met 120 ms + jitter, 3 onderbrekingen, stil gat van 6 s → waakhond) | geslaagd (lokaal) |
+| 16 | Serverupdate + terugdraaien | sandbox 9.7.0 → 9.7.1 → rollback → 9.7.1 (`docs/tests-9.7.1/sandbox/`) | geslaagd: 17 tabellen, .env, config, sleutel-hash, migraties, mailwachtrij, downloads en MP-instellingen identiek na elke stap; nog eens bijgewerkt naar de definitieve code (rc=0, identiek) |
+
+**Regressies**
+
+| Test | Resultaat |
+|---|---|
+| 175 routes, werkdag, 1 u AI-verkeer om 8u (`traffic175_971.json`) | 0 SPAD's, 0 fouten, 10 315 aankomsten (9.7: 10 318) |
+| 175 routes, zondag, 1 u + geforceerde ingekorte rit | 0 SPAD's, 0 fouten, 8 888 aankomsten (9.7: 8 898), ingekorte rit op 157 routes (9.7: 157) |
+| OSM-snelheidsprofielen (`validate-osm-971.jsonl`) | 32/32 ok, overal 0 SPAD's |
+| Lange afstand (`longdist971.json`, 8 doorgaande reizen, 4 gesimuleerde uren per samengesteld deel) | alle 8 bereikbaar; 0 SPAD's; 0 treinen > 10 min voor een sein; de doorgaande EC rijdt op elk deel volledig door (2–4 ritten) |
+| Speed 6.1-audit | geen corridor boven zijn gedocumenteerde maximum (unit) |
+
+**Gevonden en opgelost tijdens het testen**
+- WebGPU-geheugenlek bij verwijderde chunks (`mem971`): 1 807 → 2 321 MB heap tussen Q3 en Q4, na de fix 429 → 419 MB.
+- Samengestelde dienstregeling (lange-afstandsregressie, bestond al in 9.7):
+  - Amsterdam → Brussel: 20 aankomsten in 4 u en 70 vastgelopen treinen; na de fix 1 542 aankomsten en 0 treinen die lang wachten;
+  - ook Oostende → Frankfurt (13 → 0) en Brussel → Frankfurt (14 → 0).
+- Zichtbare zitbezetting te vol na de eerste 9.7.1-versie (`journey93`: speler vond geen stoel op het bovendek). Nu proportioneel.
+
+**Vergelijkingsbeelden 9.7 | 9.7.1 (§20):** 15 paren in `docs/tests-9.7.1/vergelijking/`.
+- Opvallend: Frankfurt oogt in 9.7.1 helderder. De oorzaak is niet onderzocht.
+- In het zijaanzicht van de vakwerkbrug loopt het terrein onder de brug door; dat was in 9.7 al zo.
 
 ## 9.7 – regressie op de mergecommit (2026-12-20, SwiftShader)
 
