@@ -1,4 +1,44 @@
-# Bekende beperkingen – RAILWORLD EUROPE 9.7.1 (branch `continuous-journey-971`; oudere secties onderaan)
+# Bekende beperkingen – RAILWORLD EUROPE 9.8 (branch `realism-immersion-98`; oudere secties onderaan)
+
+## 9.8 REALISM & IMMERSION: wat een model is, wat ontbreekt
+
+**Modellen, geen metingen of opnames**
+- **Geluid:**
+  - De toonhoogtes van motoren en omvormers zijn per aandrijvingstype gemodelleerd (IGBT/GTO/DC/diesel/stoom), niet per treintype opgenomen.
+  - Er zijn geen eigen opnames aangeleverd. Er zijn alleen 8 extra vrij gelicentieerde opnames van Commons bijgekomen (18 in totaal).
+  - De fragmenten zijn gekozen op signaalanalyse, niet door te luisteren.
+  - Voegen worden alleen gesimuleerd op lijnen tot 80 km/u. Dat is een aanname: langgelaste spoorstaven op hoofdlijnen; spoorgegevens hierover bestaan niet in OSM.
+- **Reizigers:**
+  - De vraag per uur, dagtype en station, de deurdoorstroming en de overstaptijden zijn een eigen model.
+  - Ze zijn niet geijkt op tellingen van NMBS/DB/NS. Bezettingsgraden zijn dus plausibel, niet echt.
+- **Fysica:**
+  - Kruipmodel, adhesiebenutting per aandrijfgeneratie en voortplanting van de remleiding gebruiken waarden uit de vakliteratuur, geen meetdata per treintype.
+  - De trekkrachtcurven per type blijven die van eerdere versies (`data/trains.json`).
+- **Weer:**
+  - De spoorstaaftoestand (vuilfilm, eerste regen, ijzel) is een model.
+  - De Wheaterflow-velden worden alleen gebruikt als de Live Hub ze levert. Getest met vaste testwaarden (unit tests), niet met de echte Wheaterflow-server.
+- **Opvolgvertraging:** de oorzaak is de trein vóór je in hetzelfde blok. Echte treindienstleiding (volgordebeslissingen, prioriteiten) zit niet in het model.
+- **Automatisch grafisch profiel:**
+  - Het beginprofiel volgt uit wat de browser meldt (GPU-naam, geheugen, kernen). Het is geen meting.
+  - Op echte toestellen is het niet getest; alleen in SwiftShader en met emulatie.
+  - Safari en Firefox melden geen JS-heap: de geheugenbewaking kijkt daar alleen naar GPU-objecten.
+
+**Gedeeltelijk**
+- **Infrastructure 3.0, OSM-dekking:**
+  - Kilometerpalen en wissels staan alleen waar ze in OSM getagd zijn. Op veel routes ontbreken palen; daar blijven de berekende paaltjes (afstand vanaf het routebegin).
+  - De dekking per route staat in `docs/infra/osm-trackside-report.json`.
+  - Snelheidsborden: de bestaande Lf6/Lf7-borden uit de snelheidszones (OSM maxspeed, 9.5/9.6) blijven. Er is geen aparte import van seinpalen met snelheidsaanduiding.
+- **Wisselgeometrie:**
+  - Het OSM-wisseltype bepaalt de aandrijving (elektrisch of handbediend; Engelse wissels met twee aandrijvingen) en het puntstukgeluid.
+  - De sporen zelf liggen nog volgens het bestaande model: overloopwissels uit OSM en een schematische stationssporenlay-out.
+  - Afbuigende sporen worden niet uit OSM-wisselhoeken opgebouwd.
+- **Bovenleiding, tunnelportalen, bruggen, dwarsliggers/ballast:** ongewijzigd sinds 9.7.1 (zigzag, steunpunten, B70-dwarsliggers, OSM-bruggen en -tunnels). In 9.8 niet verder uitgebreid.
+- **Stoelen in dubbeldekkers:** de stoeltoewijzing per rijtuig (9.7) is behouden. Er is geen nieuw beloopbaar interieur.
+
+**Niet getest**
+- Geen test op echte hardware, smartphones of Safari. Mobiel = emulatie (Playwright, SwiftShader). Emulatie is geen hardwaretest.
+- Geen productie-update. De update en rollback zijn alleen getest op de sandbox in de ontwikkelcontainer (`/srv/railworld`).
+
 
 ## 9.7.1 CONTINUOUS JOURNEY & STABILITY: wat niet of slechts gedeeltelijk werkt
 

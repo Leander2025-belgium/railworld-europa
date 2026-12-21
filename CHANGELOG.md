@@ -1,5 +1,95 @@
 # Changelog
 
+## 9.8 – REALISM & IMMERSION (branch `realism-immersion-98`; niet gemerged, geen productie-update, geen publieke ZIP)
+Testresultaten en beelden: `docs/tests-9.8/` en `TESTS.md`. Alles hieronder is gebouwd en getest. Waar iets een model of een
+benadering is (en geen meting of opname), staat dat er uitdrukkelijk bij.
+
+**Sound Engine 2.0** (`src/audio/soundEngine2.js`, `acoustics.js`, `samples.js`)
+- Geluid per aandrijving en treintype:
+  - tractiemotor/omvormer (IGBT, GTO, gelijkstroom, diesel, stoom);
+  - compressor (zuiger, schroef);
+  - ventilatoren, remmen en deuren.
+- De toonhoogtes zijn een model op basis van het aandrijvingstype, geen opname per treintype.
+- Spoorgeluid uit echte routegegevens:
+  - puntstukken van echte wissels: overloopwissels, zijspooraansluitingen en (nieuw) OSM-wissels in het hoofdspoor;
+  - geïsoleerde lassen bij seinen;
+  - voegen alleen op lijnen tot 80 km/u (aanname: langgelaste spoorstaven daarboven);
+  - bruggen.
+- Doppler voor AI-treinen, berekend uit de verandering van de afstand.
+- Akoestiek in tunnel, station, cabine en rijtuig (convolutie). Regen, wind en onweer.
+- Audiostreaming: opnames worden geladen wanneer ze nodig zijn en vrijgegeven na 90 s zonder gebruik.
+- Opnames:
+  - 8 nieuwe opnames van Wikimedia Commons (18 in totaal), allemaal CC0, PD of CC BY; geen share-alike.
+  - `tools/audio/verify_licenses.py` controleert automatisch licentie, auteur en SHA-256. De workflow `audio-license-verify.yml` controleert ook online.
+  - Laatste run op de branch: geslaagd, 18 opnames, 0 problemen.
+- Fragmentkeuze: de gebruikte fragmenten zijn gekozen op signaalanalyse, niet door te luisteren.
+
+**Passenger Engine 3.0** (`src/passengers/demand.js`, `doorFlow.js`, `ledger.js`, `crowd.js`, `people.js`)
+- Vraagmodel per uur, dagtype (werkdag/weekend), stationsgewicht, soort dienst en spitsrichting.
+- Halteertijd per deur volgens het deurstroommodel:
+  - eerst uitstappen, dan instappen;
+  - deurbreedte, treden, bagage en drukte;
+  - wachtrijen en instaptempo per deur.
+- Minimale overstaptijd: 60 s op hetzelfde perron, tot 360 s in een hoofdstation.
+- Stationsdrukte volgt het uurprofiel. Verre stations worden minder vaak bijgewerkt.
+- Animatie-LOD voor mensen. Gemeten in Node (CPU, 900 personen): 2,30 → 0,60 ms per frame.
+- Het vraagmodel is een model; de parameters zijn niet uit tellingen van vervoerders geijkt.
+
+**Station Experience 2.0** (`src/stations/experience98.js`)
+- Werkende stationsklokken:
+  - nevenklok met verspringende minuutwijzer;
+  - Zwitserse stop-to-go-secondewijzer (58,5 s);
+  - ook op de stationsgebouwen (7.0).
+- Vertrekborden tonen de verwachte tijd. Die is gesynchroniseerd met het verkeer: nooit vóór nu en niet vóór het einde van de halte.
+- Automatische omroep in de lokale taal (BE: NL/FR/DE per gewest):
+  - binnenrijdende trein, vertrek en vertraging;
+  - afgeschafte trein en perronwijziging;
+  - doorrijdende trein, met het spoor erbij.
+
+**Railway Physics 3.0** (`src/physics/physics98.js`, `trainPhysics.js`)
+- Wielslip als kruipmodel in plaats van aan/uit:
+  - antislipregeling;
+  - koppelval bij serieschakelingsmotoren;
+  - herstel.
+- Adhesiebenutting per aandrijfgeneratie (IGBT 0,99 … stoom 0,85).
+- Adhesiegewicht: bij locgetrokken treinen het locgewicht; bij treinstellen volgt het de bezetting.
+- Remleiding met voortplantingstijd: ep 0,15 s; anders 200/250 m/s.
+- Trekkracht valt af boven vmax.
+- Alle beveiligingssystemen (TBL1+, ETCS, PZB, …) ongewijzigd en getest.
+
+**Weather 3.0** (`src/weather/weather.js`, `src/trains/windshield.js`)
+- Spoorstaaftoestand:
+  - een vuilfilm bouwt op in droge periodes; de eerste regen is extra glad;
+  - ijzel bij ≤ 0 °C en natheid.
+- Wheaterflow-velden via de Live Hub: neerslag, zicht, sneeuwhoogte en temperatuur.
+- Druppels op de voorruit vloeien samen; de wisser laat een natte boog achter.
+- Bestaand en behouden: sneeuwbedekking en mist/zicht.
+
+**Infrastructure 3.0** (`tools/osm/trackside98.mjs`, `routeCore.js`, `infra.js`, `trackMesh.js`)
+- Echte OSM-gegevens (ODbL), opgehaald via Overpass op een GitHub-runner (workflow `osm-trackside-import.yml`); de ontwikkelcontainer kan Overpass niet bereiken.
+- Kilometerpalen (`railway=milestone`, `railway:position`) tonen de echte lijnkilometrering op hun echte plaats en spoorzijde.
+  - Parallelle lijnen met een eigen nummering worden in ketens gescheiden.
+  - Routes zonder (genoeg) OSM-palen houden de berekende paaltjes.
+- Wissels (`railway=switch`):
+  - type: gewoon, Engels wissel, driewegwissel, …;
+  - elektrische aandrijving of handwisselbok;
+  - puntstukgeluid in het hoofdspoor.
+- Dekking: zie `docs/infra/osm-trackside-report.json`.
+
+**Dynamic Events** (`src/traffic/dynamic98.js`, `events.js`)
+- Opvolgvertraging: een trein die voor rood wacht, krijgt een oorzaak, met de grondoorzaak doorgegeven langs de keten (defect, halte, sein).
+- Nieuw: drukte-piek in een station. Meer instappers betekent via het deurstroommodel een langere halteertijd.
+- Elke soort gebeurtenis is afzonderlijk uit te schakelen in de instellingen. De globale schakelaar en frequentie blijven.
+
+**Performance 4.0** (`src/core/perf98.js`, `main.js`, `settings.js`)
+- Automatisch beginprofiel uit wat de browser meldt: GPU-naam, geheugen, kernen, schermresolutie, mobiel, databesparing.
+  - Dit is een startpunt, geen meting.
+  - De bestaande dynamische resolutie en kwaliteitstrappen sturen daarna bij op gemeten frametijden.
+- Geheugenbewaking:
+  - houdt JS-heap (alleen Chromium meldt die) en GPU-objecten tegen een budget;
+  - eerst worden ongebruikte opnames vrijgegeven, daarna gaat de kwaliteit één trap omlaag (afkoeltijd 30 s).
+- Behouden: WebGPU en WebGL2, dynamische LOD, audiostreaming, animatie-LOD voor reizigers, smartphoneprofielen.
+
 ## 9.7.1 – CONTINUOUS JOURNEY & STABILITY (gemerged naar `main`; geen publieke volledige ZIP)
 Upgrade en terugdraaien: `docs/UPDATE-971.md`. Testresultaten en beelden: `docs/tests-9.7.1/`.
 - Na de eerste merge gevonden: `data/packs/manifest.json` had een verouderde SHA-256 voor `src/passengers/trainPax.js` (Asset Streaming zou dat bestand weigeren). Manifest opnieuw gegenereerd; `tests/packs90.test.mjs` controleert nu ook het `core`-pakket.

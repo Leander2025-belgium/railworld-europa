@@ -1,5 +1,17 @@
 # Licenties en bronnen
 
+## 9.8
+- **Geluid:** 8 nieuwe opnames van Wikimedia Commons, 18 in totaal.
+  - Alle licenties: CC0, publiek domein of CC BY (met naamsvermelding in `assets/audio/manifest.json` en in het spel). Geen share-alike.
+  - `tools/audio/verify_licenses.py` controleert per opname licentie, auteur, bron-URL en SHA-256; de workflow `audio-license-verify.yml` controleert ook online bij Commons.
+  - Laatste run: 18 opnames, 0 problemen.
+- **Kilometerpalen en wissels:**
+  - Afgeleid uit OpenStreetMap (`railway=milestone`, `railway=switch`) via de Overpass API (`tools/osm/trackside98.mjs`).
+  - Licentie: **© OpenStreetMap-bijdragers, ODbL 1.0**. De bron staat in elk routebestand (`tracksideSource`).
+- **Weer:** Wheaterflow-velden komen van de eigen server van de eigenaar, via de Live Hub. Er is geen nieuwe externe databron.
+- **Geen nieuwe bibliotheken.**
+- **Commerciële licenties:** de commerciële bruikbaarheid van alle assets moet vóór echte betalingen door de eigenaar gecontroleerd worden; dat is ongewijzigd. ODbL vereist naamsvermelding en share-alike voor afgeleide databanken.
+
 ## 9.7
 P0/P1: geen nieuwe externe assets, bibliotheken of databronnen. Het koplampprofiel wordt in de code berekend
 (`src/rendering/headlightBeam.js`); de reizigersvraag is een eigen model, geen externe dataset.

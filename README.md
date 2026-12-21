@@ -1,4 +1,4 @@
-# RAILWORLD EUROPE 9.4 — ONLINE PLATFORM
+# RAILWORLD EUROPE 9.8 — REALISM & IMMERSION
 
 ## Download
 **Officiële repository:** https://github.com/Leander2025-belgium/railworld-europa
@@ -11,6 +11,39 @@
 3. Open http://localhost:8080/ in een recente Chromium-, Firefox- of Safari-browser. Safari is niet getest.
 4. Optioneel: het Control Center met de live-API start je met `node server.mjs 8080` (Node 18+), daarna http://localhost:8080/tools/control/.
 5. Tests: `npm test` (Node 22). Voor de e2e-tests in `tests/e2e/` heb je Playwright + Chromium nodig (zie TESTS.md).
+
+## Nieuw in 9.8 — Realism & Immersion (branch `realism-immersion-98`, nog niet gemerged; geen publieke 9.8-ZIP)
+- **Geluid:**
+  - geluid per aandrijving (motor/omvormer, compressor, ventilatoren, remmen, deuren);
+  - wielslag op echte wissels en lassen, Doppler;
+  - akoestiek in tunnel, station, cabine en rijtuig;
+  - regen, wind en onweer;
+  - audiostreaming;
+  - 18 vrij gelicentieerde opnames met automatische licentiecontrole.
+- **Reizigers:**
+  - vraag per uur, dagtype, station en dienst;
+  - halteertijd volgens deurdoorstroming (eerst uitstappen, wachtrijen per deur);
+  - minimale overstaptijd;
+  - drukte per uur; LOD voor animaties.
+- **Stations:**
+  - werkende klokken (ook de Zwitserse stop-to-go-klok);
+  - verwachte tijden gesynchroniseerd met het verkeer;
+  - omroep in de lokale taal, ook voor doorrijdende treinen.
+- **Fysica:**
+  - wielslip als kruipmodel met antislip;
+  - adhesiebenutting per aandrijfgeneratie;
+  - remleiding met voortplantingstijd;
+  - adhesiegewicht volgens de bezetting.
+- **Weer:** gladde eerste regen, ijzel, Wheaterflow-waarnemingen, samenvloeiende druppels op de voorruit.
+- **Infrastructuur:** echte OSM-kilometerpalen (lijnkilometrering) en wisseltypes (aandrijving, geluid), waar OSM ze heeft.
+- **Gebeurtenissen:**
+  - opvolgvertraging met grondoorzaak;
+  - drukte-piek met langere halteertijd;
+  - elke soort apart uit te schakelen.
+- **Prestaties:** automatisch beginprofiel per toestel en geheugenbewaking.
+- **Meer informatie:**
+  - wat een model is en wat ontbreekt: `LIMITATIONS.md`;
+  - testresultaten: `TESTS.md`.
 
 ## Nieuw in 9.4 — Online Platform
 Eigen server (Docker Compose) met website, accounts, licenties, cloud saves en beheer. De ZIP blijft volledig zelfstandig
