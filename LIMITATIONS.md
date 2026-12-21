@@ -41,6 +41,8 @@
 
 **Reizigers 7.1**
 - Alleen de koppeling zittende reiziger → gemodelleerde stoel is nieuw. Het overige reizigersgedrag is dat van 9.7.
+- Als het register meer zitplaatsen telt dan het model (M7: 128 vs 88), wordt een evenredig deel van de zittende reizigers
+  getoond; de andere zijn er wel (tickets, in- en uitstappen), maar niet zichtbaar.
 
 **Multiplayer-stabiliteit 1.1**
 - Alleen lokaal getest (proxy met vertraging, jitter, onderbrekingen en een stil gat). Niet publiek ingeschakeld,

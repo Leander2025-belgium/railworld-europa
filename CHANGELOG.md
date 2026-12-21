@@ -20,7 +20,8 @@ Upgrade en terugdraaien: `docs/UPDATE-971.md`. Testresultaten en beelden: `docs/
   - GTFS-tijden schoven op als haltes buiten het segmentdeel wegvielen;
   - een trein die bij de warme start al aan zijn eindperron stond, bleef als rijdende trein zonder halte staan;
   - het stoppunt in een eindstation aan de rand van de reis lag buiten het tracé (de trein verdween vóór aankomst).
-  - Gevolg op Amsterdam → Brussel (4 u verkeer): 20 → 1 452+ aankomsten, 70 → 0 lang wachtende treinen, 0 SPAD's.
+  - Gevolg op Amsterdam → Brussel (4 u verkeer): 20 → 1 542 aankomsten, 70 → 4 stilstaande treinen op het eindmoment
+    (geen enkele langer dan 10 min), de doorgaande EC komt nu aan (0 → 4 ritten). Op alle 8 geteste reizen: 0 SPAD's.
 
 **Railway Geometry 4.0** (`src/world/geometry.js`, `tools/geometry971.mjs`)
 - Detector voor geometriefouten per route.
@@ -88,8 +89,11 @@ Upgrade en terugdraaien: `docs/UPDATE-971.md`. Testresultaten en beelden: `docs/
 - Geen cachemenging: `no-cache` voor code, SHA-256-controle in de service worker en een eenmalige herlaadactie bij een andere versie.
 
 **Reizigers**
-- Elke zittende reiziger krijgt een vaste, eigen modelzitplaats.
-  Voorheen waren zittende reizigers boven het aantal gemodelleerde stoelen onzichtbaar, bijvoorbeeld in M7-rijtuigen (128 registerplaatsen, 56–88 gemodelleerd).
+- Zittende reizigers staan op vaste gemodelleerde stoelen, en de zichtbare bezetting volgt de echte bezetting.
+  - Het register telt de echte capaciteit (M7: 128 per rijtuig), het 3D-interieur heeft minder stoelen (88).
+  - Elke modelstoel staat voor een vast deel van de registerplaatsen; zo is een rijtuig dat voor 60 % bezet is ook in beeld ~60 % bezet.
+  - Voorheen gingen zittende reizigers boven het aantal modelstoelen onzichtbaar verloren en bleef het beeld leger dan de trein.
+  - Een tussenversie in 9.7.1 vulde het model te vol, waardoor de speler geen vrije stoel meer vond; gevonden met e2e `journey93` en verbeterd.
 
 **Multiplayer-stabiliteit** (alleen lokaal, niet publiek)
 - De client detecteert een "stille" verbinding (geen sluiten, geen data) met een waakhond en hervat dan zelf.

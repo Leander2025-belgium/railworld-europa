@@ -11,14 +11,20 @@ export function installTrainPax(game) {
   const standSpot = (I, k, c, near) => { const deck = I.decks?.find(d => d.mid)?.y; if (near != null) { const ds = (c.doors || []).map(dr => dr.d.x); const dx = ds.length ? ds.reduce((b, x) => Math.abs(x - near) < Math.abs(b - near) ? x : b, ds[0]) : near; return { x: dx + ((k % 3) - 1) * 0.45, y: deck ?? I.fy ?? 0, z: ((k >> 1) % 2 ? 0.25 : -0.25) }; }
     const s = I.seats[(k * 7 + 3) % Math.max(1, I.seats.length)]; return s ? { x: s.x + 0.4, y: s.y, z: (k % 2 ? 0.18 : -0.18) } : { x: 0, y: I.fy ?? 0, z: 0 }; };
   // 9.7.1: het register nummert zitplaatsen per rijtuig volgens de echte capaciteit (bv. M7 128/rijtuig), het 3D-interieur heeft er
-  // soms minder (M7 56–88). Elke zittende reiziger krijgt daarom een vaste, vrije gemodelleerde stoel (eerst zijn eigen nummer modulo
-  // het aantal, anders de volgende vrije); pas als alle gemodelleerde stoelen bezet zijn, wordt hij niet getoond (geteld in c.unseated).
-  const modelSeat = (c, I, p) => { const n = I.seats.length; if (!n) return null; c.seatOf ??= new Map(); c.seatTaken ??= new Set();
+  // soms minder (M7 88). Elke gemodelleerde stoel j staat voor de registerplaatsen [j·cap/n, (j+1)·cap/n); precies één ervan wordt
+  // getoond. Zo volgt de zichtbare bezetting de echte bezettingsgraad (60 % bezet → ~60 % van de modelstoelen), blijft elke reiziger
+  // op dezelfde stoel, en zijn er nooit twee op één stoel. Niet getoonde zittende reizigers worden geteld (c.unseated).
+  // (Een eerdere 9.7.1-versie gaf elke zittende reiziger een modelstoel: bij 60 % bezetting raakte het model bijna vol en vond de
+  // speler geen vrije stoel meer – gevonden met e2e journey93.)
+  const modelSeat = (c, I, p) => { const n = I.seats.length; if (!n || p.seat == null || p.seat < 0) return null; c.seatOf ??= new Map(); c.seatTaken ??= new Set();
     let k = c.seatOf.get(p.id); if (k != null) return I.seats[k];
+    const cap = c._cap || 0;
+    if (cap > n) { if (p.seat >= cap) { c.unseated = (c.unseated || 0) + 1; return null; } const j = Math.floor(p.seat * n / cap); if (Math.floor((p.seat + 1) * n / cap) <= j || c.seatTaken.has(j)) { c.unseated = (c.unseated || 0) + 1; return null; } c.seatOf.set(p.id, j); c.seatTaken.add(j); return I.seats[j]; }
     for (let j = 0; j < n; j++) { const q = (p.seat + j) % n; if (!c.seatTaken.has(q)) { c.seatOf.set(p.id, q); c.seatTaken.add(q); return I.seats[q]; } }
     c.unseated = (c.unseated || 0) + 1; return null; };
   game.syncCarPax = (view, c, I, ci) => {
     const sim = view.sim; const L = game.traffic?.ledger; if (!L || !sim.pax) return false;
+    if (c._cap == null) c._cap = (sim._plan || []).find(q => q.ci === ci)?.seats || 0; c.unseated = 0;
     c.npcs = c.npcs || []; c.paxNpc = c.paxNpc || new Map();
     const nx = sim.nextStop; const dNx = nx && sim.state === 'run' ? Math.abs((game.infra.stationById[nx.station]?.s ?? 1e9) - sim.sFront) : 1e9;
     const soon = nx && dNx < 700 && Math.abs(sim.phys.v) < 25; // vlak voor de halte: uitstappers staan op

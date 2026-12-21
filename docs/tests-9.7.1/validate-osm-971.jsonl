@@ -1,6 +1,6 @@
 {"id":"aarhus-aalborg","ok":true,"zones":35,"rejected":1,"osmUsed":43,"vmin":25,"vmax":180,"profileOk":true,"spad":0,"arrivals":46}
 {"id":"albula","ok":true,"zones":6,"rejected":3,"osmUsed":3,"vmin":40,"vmax":90,"profileOk":true,"spad":0,"arrivals":73}
-{"id":"amsterdam-arnhem","ok":true,"zones":26,"rejected":3,"osmUsed":14,"vmin":40,"vmax":140,"profileOk":true,"spad":0,"arrivals":113}
+{"id":"amsterdam-arnhem","ok":true,"zones":26,"rejected":3,"osmUsed":14,"vmin":40,"vmax":140,"profileOk":true,"spad":0,"arrivals":118}
 {"id":"amsterdam-leiden","ok":true,"zones":15,"rejected":1,"osmUsed":9,"vmin":40,"vmax":140,"profileOk":true,"spad":0,"arrivals":121}
 {"id":"antwerpen-gent","ok":true,"zones":25,"rejected":1,"osmUsed":15,"vmin":40,"vmax":140,"profileOk":true,"spad":0,"arrivals":52}
 {"id":"antwerpen-rotterdam","ok":true,"zones":31,"rejected":0,"osmUsed":22,"vmin":40,"vmax":140,"profileOk":true,"spad":0,"arrivals":99}
