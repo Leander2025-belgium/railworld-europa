@@ -11,5 +11,5 @@
  Container railworld-api-1 Healthy 
  Container railworld-web-1 Starting 
  Container railworld-web-1 Started 
-  OK    release 20261221-172256 actief
+  OK    release 20261222-101200 actief
 rollback rc=0

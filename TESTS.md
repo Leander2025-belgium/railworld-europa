@@ -1,4 +1,39 @@
-# Testoverzicht – RAILWORLD EUROPE 9.7.1 (branch `continuous-journey-971`; oudere secties onderaan)
+# Testoverzicht – RAILWORLD EUROPE 9.8 (branch `realism-immersion-98`; oudere secties onderaan)
+
+## 9.8 Realism & Immersion – grafische fase (2026-12-22, ontwikkelcontainer, SwiftShader; mobiel = emulatie)
+
+Resultaten: `docs/tests-9.8/` en `docs/visual-9.8/`. Niets is op echte hardware of op de productieserver getest; de
+Wheaterflow-server is niet aangeraakt.
+
+| Onderdeel | Resultaat | Bron |
+|---|---|---|
+| Unit- en integratietests (`npm test`) | 592/592 geslaagd (na de laatste codewijziging) | `npm test` |
+| Nieuwe regressietests grafische fase (`tests/graphics98.test.mjs`) | 7/7: GLB-structuur, LOD's en SHA-256 van de nieuwe modellen, perroninrichting, cabinenachtstand + eigen paneelmateriaal, terreinmacro GLSL+TSL, gevels, materialenbibliotheek, waterkaart | idem |
+| Platformserver (accounts, licenties, bestellingen, cloud saves, downloads) | 52/52 | `reg98/summary.log` |
+| Multiplayerserver | 11/11 | idem |
+| 175 routes (werkdag + zondag) | 175/175 zonder fouten, 0 SPAD, 19 321 aankomsten (9.7.1: 19 203) | `allroutes98_graphics.json` |
+| Lange doorgaande reizen (4 u) | 5 797 aankomsten, 0 SPAD, 0 lange wachttijden, 22 doorgaande reizen voltooid (9.7.1: 5 804 / 0 / 0 / 24) | `longdist98_graphics.json` |
+| OSM-snelheden valideren | geslaagd | `reg98/osm.tail.log` |
+| TBL1+ / PZB 1000-500 Hz (`pzb971`) | geslaagd | `reg98/pzb971.tail.log` |
+| HUD 7.1 (`hud971`) | geslaagd | `reg98/hud971.tail.log` |
+| Doorgaande reis + opslaan/laden (`cj971`), reis 93 (`journey93`) | geslaagd | `reg98/` |
+| Station Experience 2.0 (`station98`) | geslaagd in WebGL2 en WebGPU | `reg98/` |
+| Sound Engine 2.0 (`sound98`) | geslaagd (WebGL2) | `reg98/` |
+| WebGPU- en WebGL2-rooktest (`webgpu90`) | geslaagd in beide | `reg98/` |
+| Mobiel (`mobile95`, emulatie) | geslaagd in WebGL2 en WebGPU | `reg98/` |
+| Geheugen bij lange rit (`mem971`) | geslaagd: WebGL2 12 min, WebGPU 6 min (geometrie, texturen, heap stabiel) | `reg98/` |
+| Sandbox-update 9.8 → rollback → update (`/srv/railworld`, container) | 3× rc=0; accounts, licenties, bestellingen, cloud saves, downloads, mailuitvoer, MP-instellingen (uit) en ondertekeningssleutel identiek vóór/na | `sandbox-graphics/` |
+| Visuele vergelijking 9.7.1 ↔ 9.8, 44 standpunten | WebGL2 en echt WebGPU (`backend: webgpu` gecontroleerd), geen renderfouten | `docs/visual-9.8/` |
+| Renderbelasting per profiel | zie PERFORMANCE.md (geen fps-claims) | `perf98/` |
+
+- 175 routes en lange reizen liepen op de grafische commits van fase 1–2 (simulatie sindsdien niet gewijzigd: alleen
+  materialen, cabinedecor en scripts). De e2e-reeks liep op commit 579e85b. Daarna veranderden alleen: één regel in `src/city/cityAssets.js` (kloon van de
+  waterkaart, beeld identiek), tests, documentatie, OSM-routedata en het pakketmanifest; `npm test` is daarna opnieuw gedraaid.
+- Fouten gevonden en hersteld tijdens deze fase: beton/donker beton stond per ongeluk in commentaar (perronranden zonder scan),
+  donkere cabinelessenaar 's nachts, gedeeld paneelmateriaal lekte naar andere cabines, waterkaart-kloon in commentaar,
+  en de eigen WebGPU-opnames/metingen vielen stil terug op WebGL2 (scripts hersteld, alles opnieuw opgenomen).
+- CI-runs "Tests" op tussenliggende commits faalden alleen op een verouderd wereldpakketmanifest na OSM-botcommits; telkens
+  hersteld met `node tools/worldpacks/build.mjs`.
 
 ## 9.7.1 Continuous Journey & Stability (2026-12-20/21, ontwikkelcontainer, SwiftShader; mobiel = emulatie)
 

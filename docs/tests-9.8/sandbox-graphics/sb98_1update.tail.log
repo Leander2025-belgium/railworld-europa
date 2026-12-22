@@ -10,6 +10,6 @@
  Container railworld-api-1 Healthy 
  Container railworld-web-1 Starting 
  Container railworld-web-1 Started 
-  OK    update geslaagd: release 20261222-101109 actief
-[railworld] oude release verwijderd: 20261221-084244
+  OK    update geslaagd: release 20261222-143856 actief
+[railworld] oude release verwijderd: 20261221-172256
 update rc=0
