@@ -3,7 +3,8 @@
 // Eén script voor beide versies (game-map = 9.7.1-worktree of deze map): zelfde instellingen, HUD uit, geen adaptieve resolutie.
 const { chromium } = require('playwright'); const path = require('path');
 const ROOT = path.resolve(process.argv[2] || '.'), OUT = path.resolve(process.argv[3] || '.'), LABEL = process.argv[4] || 'v';
-const { serve, BASE } = require(path.join(ROOT, 'tests/e2e/serve.cjs'));
+const { serve, BASE: BASE0, SECURE_BASE, shot } = require(path.join(ROOT, 'tests/e2e/serve.cjs'));
+const BASE = (process.env.RENDERER || 'webgl2') === 'webgpu' ? SECURE_BASE : BASE0; // WebGPU vraagt een beveiligde context (localhost)
 const SC4 = [
   ['oostende-brussel', 'nmbs_m7', 'oostende', ['cab', 'chase', 'drone', 'side']],
   ['hamburg-hannover', 'ice4', 'hamburg-hbf', ['cab', 'chase', 'drone', 'side']],
@@ -90,17 +91,18 @@ async function view(p, cam) {
   const fs = require('fs'); const file = (k, route, cam) => `${LABEL}_${String(k).padStart(2, '0')}_${route}_${cam.replace(/:/g, '-')}.png`; fs.mkdirSync(OUT, { recursive: true });
   for (const [route, train, from, cams, dir = 1, O = {}] of SC) {
     if (cams.every((cam, i) => fs.existsSync(path.join(OUT, file(n + i + 1, route, cam))))) { n += cams.length; console.log('al aanwezig', route); continue; } // hervatbaar
-    const ctx = await b.newContext({ viewport: { width: O.vp?.[0] || 1100, height: O.vp?.[1] || 640 }, ...(O.touch ? { isMobile: true, hasTouch: true } : {}) }); await serve(ctx);
+    const ctx = await b.newContext({ viewport: { width: O.vp?.[0] || 1100, height: O.vp?.[1] || 640 }, ...(O.touch ? { isMobile: true, hasTouch: true } : {}) }); await serve(ctx, BASE);
     await ctx.addInitScript((x) => localStorage.setItem('tsd2.settings', JSON.stringify(x)), { profile: process.env.PROFILE || 'high', renderer: RND, lang: 'nl', voice: false, hud: 'off', tutorialSeen: true, dynRes: false, adaptive: false, ...(O.settings || {}) });
     const p = await ctx.newPage(); const errs = []; p.on('pageerror', e => errs.push(e.message));
-    await p.goto(BASE + 'index.html'); await p.waitForFunction(() => window.__app && window.__app.data, null, { timeout: 60000 });
+    await p.goto(BASE + 'index.html' + (RND === 'webgpu' ? '?gpuOffscreen' : '')); await p.waitForFunction(() => window.__app && window.__app.data, null, { timeout: 60000 });
     await p.evaluate(c => window.__app.start(c), { mode: 'driver', route, trainId: train, from, dir, time: (O.hour ?? 13) * 3600, season: O.season || 'summer', weather: O.weather || 'clear', dynamicWeather: false, difficulty: 'beginner', traffic: !!O.traffic, events: false, world: 'offline' });
     try { await p.waitForFunction(() => window.__game && window.__game.running, null, { timeout: 300000, polling: 1000 }); } catch (e) { log.push({ route, error: 'start mislukt' }); await ctx.close(); n += cams.length; continue; }
     // 9.8: CLEAN=1 verbergt de bedieningsbalk en de overstapknop (in elke versie gelijk), zodat de 3D-scène zichtbaar is
+    const act = await p.evaluate(() => window.__backend?.active); if (act !== RND) { console.log('FOUT: renderer', act, 'in plaats van', RND, await p.evaluate(() => window.__backend?.reason)); process.exitCode = 2; log.push({ route, error: 'renderer ' + act + ' i.p.v. ' + RND }); await ctx.close(); n += cams.length; continue; }
     if (process.env.CLEAN) await p.addStyleTag({ content: '#keyBar,#btnTransfer{display:none!important}' }).catch(() => {});
     await p.waitForTimeout(4000); await p.evaluate(() => Promise.all([...(window.__game.stationViews?.values() || [])].map(v => v.assetsReady)));
     for (const cam of cams) { n++; const vis = await view(p, cam).catch(e => false); if (!vis) { log.push({ n, route, cam, error: 'standpunt bestaat niet in deze versie' }); continue; } await p.waitForTimeout(6000); const f = file(n, route, cam);
-      let ok = false; for (let t = 0; t < 2 && !ok; t++) { try { await p.screenshot({ path: path.join(OUT, f), timeout: 240000 }); ok = true; } catch (e) { console.log('opname mislukt', f, e.message.split('\n')[0]); } }
+      let ok = false; for (let t = 0; t < 2 && !ok; t++) { try { if (RND === 'webgpu') await shot(p, path.join(OUT, f)); else await p.screenshot({ path: path.join(OUT, f), timeout: 240000 }); ok = true; } catch (e) { console.log('opname mislukt', f, e.message.split('\n')[0]); } }
       const info = await p.evaluate(() => { const g = window.__game, r = g?.renderer?.renderer || g?.renderer; const i = r?.info?.render || {}; return { backend: window.__backend?.active || window.__backend?.kind || (r?.isWebGPURenderer ? 'webgpu' : 'webgl2'), calls: i.calls ?? i.drawCalls ?? null, triangles: i.triangles ?? null }; }).catch(() => null);
       log.push(ok ? { n, route, train, cam, file: f, info } : { n, route, train, cam, error: 'screenshot time-out' }); }
     if (errs.length) log.push({ route, errors: errs.slice(0, 3) }); await ctx.close(); console.log('klaar', route);
