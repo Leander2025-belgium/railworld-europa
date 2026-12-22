@@ -36,6 +36,14 @@ export function buildCab98(cab, spec, o) {
   for (const sc of [cab.speedo, cab.mfd1, cab.mfd2].filter(Boolean)) { const m = sc.m, p = m.geometry.parameters; const b = new THREE.Mesh(new THREE.BoxGeometry(p.width + 0.05, p.height + 0.07, 0.018), bezel);
     b.position.copy(m.position); b.quaternion.copy(m.quaternion); b.translateZ(-0.011); g.add(b);
     for (let i = 0; i < 5; i++) { const k = new THREE.Mesh(new THREE.BoxGeometry(p.width / 6.5, 0.014, 0.008), key); k.position.copy(m.position); k.quaternion.copy(m.quaternion); k.translateY(-p.height / 2 - 0.022); k.translateX((i - 2) * p.width / 5); k.translateZ(0.002); g.add(k); } }
+  // zonnekappen boven de schermen (tegen reflectie van de voorruit) met zijwangen
+  for (const sc of [cab.speedo, cab.mfd1, cab.mfd2].filter(Boolean)) { const m = sc.m, p = m.geometry.parameters;
+    const hood = new THREE.Mesh(new THREE.BoxGeometry(p.width + 0.07, 0.012, 0.15), bezel); hood.position.copy(m.position); hood.quaternion.copy(m.quaternion); hood.translateY(p.height / 2 + 0.042); hood.translateZ(0.07); hood.rotateX(0.12); g.add(hood);
+    for (const sd of [1, -1]) { const ch = new THREE.Mesh(new THREE.BoxGeometry(0.01, p.height * 0.55, 0.12), bezel); ch.position.copy(m.position); ch.quaternion.copy(m.quaternion); ch.translateX(sd * (p.width / 2 + 0.03)); ch.translateY(p.height * 0.2); ch.translateZ(0.06); g.add(ch); } }
+  // ontwasemingsrooster langs de voorruit (lamellen)
+  { const n = Math.floor((CW - 0.5) / 0.035), slat = new THREE.InstancedMesh(new THREE.BoxGeometry(0.11, 0.006, 0.012), rubber, n), M4 = new THREE.Matrix4();
+    for (let i = 0; i < n; i++) { M4.makeTranslation(ex + 0.9, ey - 0.244, -(CW - 0.5) / 2 + i * 0.035); slat.setMatrixAt(i, M4); } g.add(slat);
+    add(new THREE.BoxGeometry(0.13, 0.004, CW - 0.46), new THREE.MeshStandardMaterial({ color: 0x050607, roughness: 1 }), ex + 0.9, ey - 0.251, 0); }
   // knoppenbanken met lichtringen op beide lessenaarvleugels (2 rijen × 6)
   const deskY = (x) => ey - 0.55 + (x - (ex + 0.3)) * 0.15, cols = [0x20b050, 0xf0c400, 0x3a7fd5, 0xe0e0e0, 0xd0302a, 0x20b050];
   const ringGeo = new THREE.TorusGeometry(0.013, 0.003, 6, 16), capGeo = new THREE.CylinderGeometry(0.011, 0.011, 0.01, 14);
