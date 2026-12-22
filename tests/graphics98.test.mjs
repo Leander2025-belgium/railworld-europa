@@ -55,3 +55,9 @@ test('9.8 gevels: winkelpuien, luiken, gordijnen en kleurspreiding', () => {
   const b = fs.readFileSync('src/world/buildings.js', 'utf8');
   for (const k of ['winkelpuien', 'luiken', 'gordijnen', 'bloembak', 'offsetHSL']) assert.ok(b.includes(k), k);
 });
+
+test('9.8 materialenbibliotheek: ballast grijs, beton en donker beton blijven gescande materialen', () => {
+  const src = fs.readFileSync('src/rendering/materials.js', 'utf8'); const code = src.split('\n').map(l => l.replace(/\/\/.*$/, '')).join('\n');
+  for (const k of ["ballast: ['ballast'", "concrete: ['concrete'", "concreteDark: ['concrete'", "paving: ['paving'"]) assert.ok(code.includes(k), k + ' moet buiten commentaar staan');
+  assert.match(code, /ballast: \['ballast', \{ rgb: \[/);
+});
