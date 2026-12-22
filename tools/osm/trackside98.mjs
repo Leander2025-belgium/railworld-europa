@@ -11,7 +11,8 @@ import { Route } from '../../src/world/routeCore.js';
 const args = process.argv.slice(2), DRY = args.includes('--dry'), SKIP_DONE = args.includes('--skip-done');
 const li = args.indexOf('--limit'), LIMIT = li >= 0 ? +args[li + 1] : Infinity, ci = args.indexOf('--cache'), CACHE = ci >= 0 ? args[ci + 1] : 'tools/osm/.cache';
 const IDS = args.filter((a, i) => !a.startsWith('--') && i !== li + 1 && (ci < 0 || i !== ci + 1));
-const API = process.env.OVERPASS_URL || 'https://overpass-api.de/api/interpreter';
+// hoofdinstantie + openbare Overpass-spiegels (zelfde OSM-gegevens, ODbL); bij netwerkfouten/429 wordt per poging gewisseld
+const APIS = process.env.OVERPASS_URL ? [process.env.OVERPASS_URL] : ['https://overpass-api.de/api/interpreter', 'https://overpass.kumi.systems/api/interpreter', 'https://overpass.private.coffee/api/interpreter'];
 const UA = 'RailWorld-routegen/9.8 (trackside import; one request at a time)';
 const sleep = (ms) => new Promise(r => setTimeout(r, ms));
 
@@ -45,6 +46,7 @@ export function cleanMilestones(ms) {
 async function overpass(q, key) {
   const f = path.join(CACHE, key + '.json'); if (fs.existsSync(f)) return JSON.parse(fs.readFileSync(f, 'utf8'));
   for (let attempt = 0; attempt < 5; attempt++) {
+    const API = APIS[attempt % APIS.length];
     try { const r = await fetch(API, { method: 'POST', headers: { 'content-type': 'application/x-www-form-urlencoded', 'user-agent': UA }, body: 'data=' + encodeURIComponent(q) });
       if ([429, 502, 503, 504].includes(r.status)) { if (attempt === 4) throw new Error('HTTP ' + r.status + ' na 5 pogingen'); await sleep(20000 * (attempt + 1)); continue; }
       if (!r.ok) throw new Error('HTTP ' + r.status); const j = await r.json(); fs.writeFileSync(f, JSON.stringify(j)); await sleep(2500); return j; }
