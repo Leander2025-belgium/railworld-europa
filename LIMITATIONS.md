@@ -27,6 +27,10 @@
 - **Infrastructure 3.0, OSM-dekking:**
   - Kilometerpalen en wissels staan alleen waar ze in OSM getagd zijn. Op veel routes ontbreken palen; daar blijven de berekende paaltjes (afstand vanaf het routebegin).
   - De dekking per route staat in `docs/infra/osm-trackside-report.json`.
+  - Import onvolledig: 98 van de 178 routebestanden hebben OSM-kilometerpalen/-wissels. De overige 80 konden op 22-12-2026
+    niet worden opgehaald omdat alle gebruikte openbare Overpass-servers faalden (overpass-api.de: HTTP 502; kumi.systems en
+    private.coffee: database niet beschikbaar). Die routes rijden zoals in 9.7.1 met berekende paaltjes en wissels uit de
+    routegeometrie. Een nieuwe import start door een regel toe te voegen aan `tools/osm/import-request.txt` (GitHub Actions, `--skip-done`).
   - Snelheidsborden: de bestaande Lf6/Lf7-borden uit de snelheidszones (OSM maxspeed, 9.5/9.6) blijven. Er is geen aparte import van seinpalen met snelheidsaanduiding.
 - **Wisselgeometrie:**
   - Het OSM-wisseltype bepaalt de aandrijving (elektrisch of handbediend; Engelse wissels met twee aandrijvingen) en het puntstukgeluid.

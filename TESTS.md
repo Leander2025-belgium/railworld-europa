@@ -13,6 +13,7 @@ Wheaterflow-server is niet aangeraakt.
 | Multiplayerserver | 11/11 | idem |
 | 175 routes (werkdag + zondag) | 175/175 zonder fouten, 0 SPAD, 19 321 aankomsten (9.7.1: 19 203) | `allroutes98_graphics.json` |
 | Lange doorgaande reizen (4 u) | 5 797 aankomsten, 0 SPAD, 0 lange wachttijden, 22 doorgaande reizen voltooid (9.7.1: 5 804 / 0 / 0 / 24) | `longdist98_graphics.json` |
+| OSM-trackside-import (kilometerpalen/wissels) | onvolledig: 98/178 routes; rest geblokkeerd door storing van alle openbare Overpass-servers (HTTP 502 / database niet beschikbaar), zie LIMITATIONS | `docs/infra/osm-trackside-report.json` |
 | OSM-snelheden valideren | geslaagd | `reg98/osm.tail.log` |
 | TBL1+ / PZB 1000-500 Hz (`pzb971`) | geslaagd | `reg98/pzb971.tail.log` |
 | HUD 7.1 (`hud971`) | geslaagd | `reg98/hud971.tail.log` |
