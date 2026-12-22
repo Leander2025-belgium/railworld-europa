@@ -63,7 +63,7 @@ async function overpass(q, key) {
       let j;
       if (txt.trimStart().startsWith('{')) j = JSON.parse(txt);
       else if (/<osm[\s>]/.test(txt)) j = osmXml(txt); // sommige spiegels antwoorden in XML
-      else { const why = (txt.match(/<(?:remark|p|strong)[^>]*>([^<]{0,160})/) || [])[1] || txt.slice(0, 120); console.log('  Overpass (' + API.split('/')[2] + '):', why.replace(/\s+/g, ' ').trim()); if (attempt === 4) throw new Error('geen JSON: ' + why.slice(0, 80)); await sleep(30000 * (attempt + 1)); continue; }
+      else { const why = (txt.match(/(?:Error<\/strong>:|<remark>)\s*([^<]{0,200})/) || [])[1] || txt.replace(/<[^>]+>/g, ' ').replace(/The data included[^.]*\.[^.]*\./, '').slice(0, 200); console.log('  Overpass (' + API.split('/')[2] + '):', why.replace(/\s+/g, ' ').trim()); if (attempt === 4) throw new Error('geen JSON: ' + why.slice(0, 80)); await sleep(30000 * (attempt + 1)); continue; }
       if (j.remark) console.log('  Overpass (' + API.split('/')[2] + ') remark:', j.remark.slice(0, 160)); if (j.remark && /error|timed out|out of memory/i.test(j.remark)) { if (attempt === 4) throw new Error(j.remark.slice(0, 100)); await sleep(30000 * (attempt + 1)); continue; }
       fs.writeFileSync(f, JSON.stringify(j)); await sleep(2500); return j; }
     catch (e) { console.log('  Overpass (' + API.split('/')[2] + ') fout:', String(e.message || e).slice(0, 120)); if (attempt === 4) throw e; await sleep(8000 * (attempt + 1)); }
