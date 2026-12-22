@@ -51,4 +51,14 @@ jobs:
             echo '```'; cat "$RUNNER_TEMP/info.json"; echo '```'; } > "$RUNNER_TEMP/notes.md"
           # 9.8: standaard een concept (draft) – niet openbaar; openbaar maken alleen bewust door de eigenaar
           if [ "${{ inputs.draft }}" = true ]; then VIS=(--draft); else VIS=(--latest); fi
-          gh release create "$TAG" "$F" "$F.sha256" --target "$SHA" "${VIS[@]}" --title "RAILWORLD EUROPE $V — FULL ($(date -u +%Y-%m-%d))" --notes-file "$RUNNER_TEMP/notes.md"
+          # GitHub staat maximaal 2 GiB per release-bestand toe. Een groter ZIP wordt ongewijzigd in delen van 1900 MiB geknipt
+          # (split); samengevoegd is het byte-voor-byte hetzelfde ZIP (SHA-256 in .sha256). Er wordt niets weggelaten.
+          ASSETS=("$F" "$F.sha256")
+          if [ "$(stat -c %s "$F")" -gt 2000000000 ]; then
+            split -b 1900m -d -a 2 "$F" "$F.part"; ASSETS=("$F".part?? "$F.sha256")
+            { echo; echo "**Het ZIP is groter dan 2 GiB (limiet van GitHub per bestand) en staat in $(( ${#ASSETS[@]} - 1 )) delen.** Download alle delen + .sha256 naar één map en voeg samen:";
+              echo '```'; echo "cat RAILWORLD-EUROPE-$V-FULL.zip.part?? > RAILWORLD-EUROPE-$V-FULL.zip"; echo "shasum -a 256 -c RAILWORLD-EUROPE-$V-FULL.zip.sha256    # macOS (Linux: sha256sum -c)";
+              echo "# Windows (PowerShell): cmd /c copy /b RAILWORLD-EUROPE-$V-FULL.zip.part00+RAILWORLD-EUROPE-$V-FULL.zip.part01 RAILWORLD-EUROPE-$V-FULL.zip"; echo '```'; } >> "$RUNNER_TEMP/notes.md"
+            cat "$F".part?? | sha256sum | cut -d' ' -f1 | grep -qx "$(cut -d' ' -f1 "$F.sha256")" || { echo "delen samengevoegd ≠ ZIP"; exit 1; }
+          fi
+          gh release create "$TAG" "${ASSETS[@]}" --target "$SHA" "${VIS[@]}" --title "RAILWORLD EUROPE $V — FULL ($(date -u +%Y-%m-%d))" --notes-file "$RUNNER_TEMP/notes.md"

@@ -29,6 +29,11 @@ Wheaterflow-server is niet aangeraakt.
 | Visuele vergelijking 9.7.1 ↔ 9.8, 44 standpunten | WebGL2 en echt WebGPU (`backend: webgpu` gecontroleerd), geen renderfouten | `docs/visual-9.8/` |
 | Renderbelasting per profiel | zie PERFORMANCE.md (geen fps-claims) | `perf98/` |
 
+- **Na de merge naar `main` (5156a5a, boom identiek aan `realism-immersion-98` c3431a2):**
+  - CI "Tests" en "Audio: licenties controleren" groen;
+  - lokaal platform 52/52 en multiplayer 11/11;
+  - volledig ZIP uit `main` gebouwd (3 542 bestanden, 175 routes, 364 treinmodellen), manifest gecontroleerd;
+  - uitgepakt spel gestart: M7 Oostende, AM08 Brugge, ICE 3neo Köln en ICE 406 Brussel-Zuid starten in WebGL2 en in WebGPU, zonder JS-fouten.
 - 175 routes en lange reizen liepen op de grafische commits van fase 1–2 (simulatie sindsdien niet gewijzigd: alleen
   materialen, cabinedecor en scripts). De e2e-reeks liep op commit 579e85b. Daarna veranderden alleen: één regel in `src/city/cityAssets.js` (kloon van de
   waterkaart, beeld identiek), tests, documentatie, OSM-routedata en het pakketmanifest; `npm test` is daarna opnieuw gedraaid.

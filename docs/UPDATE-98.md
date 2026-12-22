@@ -40,7 +40,10 @@ sudo ./deploy/scripts/update.sh                            # databasedump → ni
 ```
 
 **Manier B – met het volledige ZIP:**
+Het ZIP staat als concept-release op GitHub (Releases, alleen zichtbaar als je aangemeld bent met schrijfrechten). Het is groter
+dan de GitHub-limiet van 2 GiB per bestand en staat daarom in delen (`.part00`, `.part01`). Samengevoegd is het exact hetzelfde ZIP.
 ```bash
+cat RAILWORLD-EUROPE-9.8-FULL.zip.part?? > RAILWORLD-EUROPE-9.8-FULL.zip
 sha256sum -c RAILWORLD-EUROPE-9.8-FULL.zip.sha256          # moet "OK" geven
 unzip -q RAILWORLD-EUROPE-9.8-FULL.zip -d /tmp/rw98
 cd /tmp/rw98/RAILWORLD-EUROPE-9.8 && sha256sum -c --quiet MANIFEST-SHA256.txt
