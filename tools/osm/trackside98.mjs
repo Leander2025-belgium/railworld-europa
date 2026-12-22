@@ -43,6 +43,15 @@ export function cleanMilestones(ms) {
   return out.filter((m, i) => { const a = out[i - 1], b = out[i + 1]; const bad = x => x && Math.abs(Math.abs(x.km - m.km) - Math.abs(x.s - m.s) / 1000) > 5; return !(bad(a) && bad(b)); });
 }
 
+// OSM-XML (Overpass-uitvoer) → { elements: [{ type:'node', id, lat, lon, tags }], remark }
+export function osmXml(x) {
+  const elements = []; const re = /<node\b([^>]*?)(\/>|>([\s\S]*?)<\/node>)/g; let m;
+  const attr = (a, k) => { const r = a.match(new RegExp('\\b' + k + '="([^"]*)"')); return r ? r[1] : null; };
+  const ent = t => t.replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
+  while ((m = re.exec(x))) { const tags = {}; for (const t of (m[3] || '').matchAll(/<tag\s+k="([^"]*)"\s+v="([^"]*)"\s*\/>/g)) tags[ent(t[1])] = ent(t[2]);
+    elements.push({ type: 'node', id: +attr(m[1], 'id'), lat: +attr(m[1], 'lat'), lon: +attr(m[1], 'lon'), tags }); }
+  const rm = x.match(/<remark>([\s\S]*?)<\/remark>/); return { elements, ...(rm ? { remark: ent(rm[1]).trim() } : {}) };
+}
 async function overpass(q, key) {
   const f = path.join(CACHE, key + '.json'); if (fs.existsSync(f)) return JSON.parse(fs.readFileSync(f, 'utf8'));
   for (let attempt = 0; attempt < 5; attempt++) {
@@ -51,8 +60,11 @@ async function overpass(q, key) {
       if ([429, 502, 503, 504].includes(r.status)) { if (attempt === 4) throw new Error('HTTP ' + r.status + ' na 5 pogingen'); await sleep(20000 * (attempt + 1)); continue; }
       if (!r.ok) throw new Error('HTTP ' + r.status); const txt = await r.text();
       // Overpass meldt een time-out/overbelasting soms als XML/HTML met status 200: tekst tonen en langer wachten
-      if (!txt.trimStart().startsWith('{')) { const why = (txt.match(/<(?:remark|p|strong)[^>]*>([^<]{0,160})/) || [])[1] || txt.slice(0, 120); console.log('  Overpass (' + API.split('/')[2] + '):', why.replace(/\s+/g, ' ').trim()); if (attempt === 4) throw new Error('geen JSON: ' + why.slice(0, 80)); await sleep(30000 * (attempt + 1)); continue; }
-      const j = JSON.parse(txt); if (j.remark && /error|timed out|out of memory/i.test(j.remark)) { if (attempt === 4) throw new Error(j.remark.slice(0, 100)); await sleep(30000 * (attempt + 1)); continue; }
+      let j;
+      if (txt.trimStart().startsWith('{')) j = JSON.parse(txt);
+      else if (/^\s*<\?xml/.test(txt) && /<osm[\s>]/.test(txt)) j = osmXml(txt); // sommige spiegels antwoorden in XML
+      else { const why = (txt.match(/<(?:remark|p|strong)[^>]*>([^<]{0,160})/) || [])[1] || txt.slice(0, 120); console.log('  Overpass (' + API.split('/')[2] + '):', why.replace(/\s+/g, ' ').trim()); if (attempt === 4) throw new Error('geen JSON: ' + why.slice(0, 80)); await sleep(30000 * (attempt + 1)); continue; }
+      if (j.remark) console.log('  Overpass (' + API.split('/')[2] + ') remark:', j.remark.slice(0, 160)); if (j.remark && /error|timed out|out of memory/i.test(j.remark)) { if (attempt === 4) throw new Error(j.remark.slice(0, 100)); await sleep(30000 * (attempt + 1)); continue; }
       fs.writeFileSync(f, JSON.stringify(j)); await sleep(2500); return j; }
     catch (e) { if (attempt === 4) throw e; await sleep(8000 * (attempt + 1)); }
   }
