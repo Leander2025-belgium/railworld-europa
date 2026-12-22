@@ -49,12 +49,17 @@ async function overpass(q, key) {
     const API = APIS[attempt % APIS.length];
     try { const r = await fetch(API, { method: 'POST', headers: { 'content-type': 'application/x-www-form-urlencoded', 'user-agent': UA }, body: 'data=' + encodeURIComponent(q) });
       if ([429, 502, 503, 504].includes(r.status)) { if (attempt === 4) throw new Error('HTTP ' + r.status + ' na 5 pogingen'); await sleep(20000 * (attempt + 1)); continue; }
-      if (!r.ok) throw new Error('HTTP ' + r.status); const j = await r.json(); fs.writeFileSync(f, JSON.stringify(j)); await sleep(2500); return j; }
+      if (!r.ok) throw new Error('HTTP ' + r.status); const txt = await r.text();
+      // Overpass meldt een time-out/overbelasting soms als XML/HTML met status 200: tekst tonen en langer wachten
+      if (!txt.trimStart().startsWith('{')) { const why = (txt.match(/<(?:remark|p|strong)[^>]*>([^<]{0,160})/) || [])[1] || txt.slice(0, 120); console.log('  Overpass (' + API.split('/')[2] + '):', why.replace(/\s+/g, ' ').trim()); if (attempt === 4) throw new Error('geen JSON: ' + why.slice(0, 80)); await sleep(30000 * (attempt + 1)); continue; }
+      const j = JSON.parse(txt); if (j.remark && /error|timed out|out of memory/i.test(j.remark)) { if (attempt === 4) throw new Error(j.remark.slice(0, 100)); await sleep(30000 * (attempt + 1)); continue; }
+      fs.writeFileSync(f, JSON.stringify(j)); await sleep(2500); return j; }
     catch (e) { if (attempt === 4) throw e; await sleep(8000 * (attempt + 1)); }
   }
   throw new Error('Overpass: geen antwoord');
 }
-function chunks(R, step = 250, size = 40000) {
+// 9.8: kleinere stukken (15 km) zodat grote routes niet op een Overpass-time-out stranden
+function chunks(R, step = 300, size = 15000) {
   const out = []; for (let s0 = 0; s0 < R.L; s0 += size) { const pts = []; for (let s = s0; s <= Math.min(R.L, s0 + size + step); s += step) { const f = R.frame(s); const [la, lo] = R.unproject(f.x, f.z); pts.push(la.toFixed(5), lo.toFixed(5)); } out.push(pts.join(',')); }
   return out;
 }
@@ -69,7 +74,7 @@ if (import.meta.url === `file://${process.argv[1]}` || process.argv[1]?.endsWith
     let R; try { R = new Route(data); } catch { continue; }
     const nodes = new Map();
     try { let i = 0; for (const poly of chunks(R)) { const q = `[out:json][timeout:120];(node["railway"="milestone"](around:30,${poly});node["railway"="switch"](around:12,${poly}););out body;`;
-        const j = await overpass(q, `ts-${id}-${i++}`); for (const e of j.elements || []) nodes.set(e.id, e); } }
+        const j = await overpass(q, `ts15-${id}-${i++}`); for (const e of j.elements || []) nodes.set(e.id, e); } }
     catch (e) { console.log(id, 'Overpass-fout:', e.message); report[id] = { error: e.message }; continue; }
     const all = [...nodes.values()];
     const milestones = cleanMilestones(project(R, all.filter(e => e.tags?.railway === 'milestone'), 'milestone', 30));
