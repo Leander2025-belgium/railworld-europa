@@ -1,7 +1,7 @@
 {
- "generated": "2026-12-14T17:25:02.421Z",
+ "generated": "2026-12-22T09:36:43.378Z",
  "license": "CC0-1.0",
- "note": "Eigen modellen, gegenereerd door tools/trainmodels (geen externe 3D-bronnen).",
+ "note": "Eigen modellen, gegenereerd door tools/trainmodels en (9.8, M7/AM08/ICE 3neo) tools/blender met Blender (geen externe 3D-bronnen).",
  "models": [
   {
    "key": "ice3:ice3e",
@@ -104,42 +104,48 @@
   {
    "key": "nmbs_m7:m7ctrl",
    "file": "nmbs_m7/m7ctrl.glb",
-   "bytes": 3557468,
-   "sha256": "fedb58925fbbaab9ac0aaa74659168efe337890bf710898639b3333691860c42",
+   "lite": false,
+   "bytes": 1431336,
+   "sha256": "463b3eaf77cc087c98b1a5c3a8d4dcf9208754b1988e03c9b67d9860186fb4e5",
    "triangles": [
-    125432,
-    26692,
-    5768
+    70470,
+    7494,
+    1006
    ],
    "lengthM": 26.5,
+   "blender98": true,
    "alsoFor": []
   },
   {
    "key": "nmbs_m7:m7",
    "file": "nmbs_m7/m7.glb",
-   "bytes": 2818144,
-   "sha256": "6865f4356ace4f0e9e60f3d91056ba7c48dd3dcdf27f1ba25998148ab19b348a",
+   "lite": false,
+   "bytes": 1193748,
+   "sha256": "993b941a1fe3ae3741391103909c9b8333ca7d159b1134770b35319f1de35473",
    "triangles": [
-    87164,
-    20128,
-    3544
+    58068,
+    6068,
+    832
    ],
    "lengthM": 26.5,
+   "blender98": true,
    "alsoFor": []
   },
   {
    "key": "nmbs_m7:m7a",
    "file": "nmbs_m7/m7.glb",
-   "bytes": 2818144,
-   "sha256": "6865f4356ace4f0e9e60f3d91056ba7c48dd3dcdf27f1ba25998148ab19b348a",
+   "bytes": 1193748,
+   "sha256": "993b941a1fe3ae3741391103909c9b8333ca7d159b1134770b35319f1de35473",
    "triangles": [
-    87164,
-    20128,
-    3544
+    58068,
+    6068,
+    832
    ],
    "lengthM": 26.5,
    "aliasOf": "nmbs_m7:m7",
-   "alsoFor": []
+   "alsoFor": [],
+   "lite": false,
+   "blender98": true
   },
   {
    "key": "ice1:ice1pc",
@@ -929,29 +935,31 @@
   {
    "key": "nmbs_am08:dhce",
    "file": "nmbs_am08/dhce.glb",
-   "lite": true,
-   "bytes": 1363100,
-   "sha256": "d0974f6752a88b4d4620480523fbd862f1ecf4ef233c5df600ea7cf186ca7952",
+   "lite": false,
+   "bytes": 1379728,
+   "sha256": "8e05cc11063d60ce687ecf517018b3a9008a8a9c2406d95b4aa8d486f57302b0",
    "triangles": [
-    34672,
-    8284,
-    5500
+    69266,
+    7538,
+    954
    ],
    "lengthM": 26.3,
+   "blender98": true,
    "alsoFor": []
   },
   {
    "key": "nmbs_am08:dhcm",
    "file": "nmbs_am08/dhcm.glb",
-   "lite": true,
-   "bytes": 1003516,
-   "sha256": "ecc5b6873891eef7796f9ed637b5f8d57c1dbb2f7dd8dc9fefb5122fa7211cb3",
+   "lite": false,
+   "bytes": 1085268,
+   "sha256": "bff085ef7a6980bd09ee2eb5ba019dfbf632699d79ec6b854874bfcab55f7d1d",
    "triangles": [
-    24840,
-    4920,
-    3312
+    54536,
+    5852,
+    672
    ],
    "lengthM": 25.8,
+   "blender98": true,
    "alsoFor": []
   },
   {
@@ -4998,6 +5006,51 @@
     4128
    ],
    "lengthM": 26.9,
+   "alsoFor": []
+  },
+  {
+   "key": "ice408:ice3e",
+   "file": "ice408/ice3e.glb",
+   "lite": false,
+   "bytes": 1157820,
+   "sha256": "b833027ba5cd379443cba05e55bacec66d17eca2c6dce574df33722b746eb643",
+   "triangles": [
+    58842,
+    6206,
+    818
+   ],
+   "lengthM": 25.7,
+   "blender98": true,
+   "alsoFor": []
+  },
+  {
+   "key": "ice408:ice3m",
+   "file": "ice408/ice3m.glb",
+   "lite": false,
+   "bytes": 1053928,
+   "sha256": "7f898e6fd9e5ec0a2430c347e7ef821fea183d54fd930cce196e53ac1a36e73e",
+   "triangles": [
+    52368,
+    5552,
+    712
+   ],
+   "lengthM": 24.8,
+   "blender98": true,
+   "alsoFor": []
+  },
+  {
+   "key": "ice408:ice3b",
+   "file": "ice408/ice3b.glb",
+   "lite": false,
+   "bytes": 1008404,
+   "sha256": "ae87fa5bdd1c6d119528b95dff067fc5f7453495deb0fd8a04c41c1bc2a50508",
+   "triangles": [
+    50980,
+    5492,
+    652
+   ],
+   "lengthM": 24.8,
+   "blender98": true,
    "alsoFor": []
   }
  ]

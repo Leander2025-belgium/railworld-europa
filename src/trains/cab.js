@@ -2,6 +2,7 @@
 import * as THREE from 'three';
 import { WindshieldRain } from './windshield.js';
 import { buildCabVariant } from './cabVariants.js';
+import { buildCab98, nightCab98, CAB98_TRAINS } from './cab98.js';
 import { clamp } from '../core/util.js';
 
 const mats = {};
@@ -153,6 +154,7 @@ export class Cab {
         add(new THREE.BoxGeometry(0.06, 0.06, 0.06), M('ptt', { color: 0xf6c400 }), lx - 0.1, ey - 0.52, ez - 0.36); // spreeksleutel conducteur (NMBS-geel)
       }
       buildCabVariant(this, spec, CW); // 8.0: familie-specifieke cabine-indeling
+      if (CAB98_TRAINS.has(spec.id)) this.cab98 = buildCab98(this, spec, { ex, ey, ez, CW, wx, panel, dark, add }); // 9.8: vlaggenschipcabines
       // ruitenwisser + regen op de ruit
       this.rain = screen(CW, 0.98, 768, 288); this.rain.m.material = new THREE.MeshBasicMaterial({ map: this.rain.t, transparent: true, depthWrite: false, toneMapped: false }); this.rain.m.position.set(wx - 0.01, ey + 0.17, 0); this.rain.m.rotation.y = -Math.PI / 2; g.add(this.rain.m); if (GS) { this.rain.m.geometry.dispose(); this.rain.m.geometry = GS.glassGeo(0.012); this.rain.m.position.set(0, 0, 0); this.rain.m.rotation.set(0, 0, 0); }
       this.wiperArm = new THREE.Group(); this.wiperArm.position.set(wx - 0.03, ey - 0.3, ez); g.add(this.wiperArm); const arm = new THREE.Mesh(new THREE.BoxGeometry(0.012, 0.9, 0.025), M('wiper', { color: 0x111111 })); arm.position.y = 0.45; this.wiperArm.add(arm); if (GS) { this.onGlass(this.wiperArm, 0.96, -0.035, 0, 0); arm.scale.y = GS.len * 0.75 / 0.9; arm.position.y = GS.len * 0.375; this.wiperArm.rotation.order = 'ZXY'; }
@@ -284,6 +286,7 @@ export class Cab {
     if (this.fill) this.fill.intensity = 0.35 * (1 - dark * 0.75); // daglichtvulling valt 's nachts weg
     if (!this.glow && this.light) { this.glow = new THREE.PointLight(0xffb468, 0, 1.4, 2); this.glow.position.copy(this.light.position).add(new THREE.Vector3(0, -0.45, 0)); this.light.parent.add(this.glow); }
     if (this.glow) this.glow.intensity = dark * 0.22 * dim; // zachte gloed van instrumenten en knoppen
+    nightCab98(this, dark, dim, !!D.cabLight); // 9.8
     if (this.rain?.m && !this.refl) { const cv = document.createElement('canvas'); cv.width = 256; cv.height = 96; const g = cv.getContext('2d'); const gr = g.createLinearGradient(0, 96, 0, 0); gr.addColorStop(0, 'rgba(255,190,120,0.55)'); gr.addColorStop(0.45, 'rgba(255,190,120,0.12)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.fillRect(0, 0, 256, 96); g.fillStyle = 'rgba(120,200,255,0.35)'; for (const x of [70, 128, 186]) { g.beginPath(); g.ellipse(x, 80, 16, 7, 0, 0, 7); g.fill(); }
       const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; this.refl = new THREE.Mesh(this.rain.m.geometry, new THREE.MeshBasicMaterial({ map: t, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false })); this.refl.userData.refl = true; this.refl.position.copy(this.rain.m.position); this.refl.position.x += 0.004; this.refl.rotation.copy(this.rain.m.rotation); this.refl.renderOrder = 3; this.rain.m.parent.add(this.refl); }
     if (this.refl) { const o = dark * (D.cabLight ? 0.5 : 0.16) * (0.4 + 0.6 * dim); this.refl.material.opacity = o; this.refl.visible = o > 0.01; } // weerspiegeling van dashboard/leeslamp in de voorruit (benadering, geen echte spiegeling)

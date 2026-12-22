@@ -88,7 +88,8 @@ void main(){
   #include <colorspace_fragment>
 }`;
 const QUAD_VS = 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }';
-const GRADE = { uniforms: { tDiffuse: { value: null }, sat: { value: 1.05 }, contrast: { value: 1.04 }, vignette: { value: 0.25 }, lift: { value: new THREE.Vector3(0, 0, 0) } },
+// 9.8: kleurcorrectie ook op hoog/ultra/M4-kwaliteit (natuurlijker contrast, mild vignet); zelfde waarden in rendererGPU
+const GRADE = { uniforms: { tDiffuse: { value: null }, sat: { value: 1.04 }, contrast: { value: 1.07 }, vignette: { value: 0.18 }, lift: { value: new THREE.Vector3(0, 0, 0) } },
   vertexShader: 'varying vec2 vUv; void main(){ vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0); }',
   fragmentShader: 'uniform sampler2D tDiffuse; uniform float sat, contrast, vignette; uniform vec3 lift; varying vec2 vUv; void main(){ vec4 c=texture2D(tDiffuse,vUv); float l=dot(c.rgb,vec3(0.2126,0.7152,0.0722)); c.rgb=mix(vec3(l),c.rgb,sat); c.rgb=(c.rgb-0.18)*contrast+0.18+lift; float v=1.0-vignette*pow(length(vUv-0.5)*1.25,2.2); c.rgb*=v; gl_FragColor=c; }' };
 

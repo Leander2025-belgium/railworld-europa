@@ -6,6 +6,7 @@
 //   balkon = plaat + glazen of metalen borstwering
 // Lokale assen van elke module: x langs de gevel, y omhoog, z naar buiten (gevelvlak op z = 0).
 import * as THREE from 'three';
+import { waterNormal } from '../rendering/water98.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { scannedMaterial } from '../rendering/scanned.js';
 import { mulberry } from '../core/util.js';
@@ -55,7 +56,7 @@ export function cityAssets() {
   A.pitch = scan('grass', { tint: 0x8fb070, scale: 0.6 }, { color: 0x4f8a3a });
   A.forestFloor = scan('forest', { tint: 0xffffff }, { color: 0x4a5a32 });
   A.railTop = new THREE.MeshStandardMaterial({ color: 0xb8bcc0, metalness: 0.95, roughness: 0.25 });
-  A.waterNormal = getSet('concrete')?.normalMap || null; if (A.waterNormal) { A.waterNormal = A.waterNormal.clone(); A.waterNormal.wrapS = A.waterNormal.wrapT = THREE.RepeatWrapping; A.waterNormal.needsUpdate = true; }
+  A.waterNormal = waterNormal() || getSet('concrete')?.normalMap || null; // 9.8: eigen golfkaart if (A.waterNormal) { A.waterNormal = A.waterNormal.clone(); A.waterNormal.wrapS = A.waterNormal.wrapT = THREE.RepeatWrapping; A.waterNormal.needsUpdate = true; }
   A.steel = new THREE.MeshStandardMaterial({ color: 0x9aa0a6, metalness: 0.9, roughness: 0.35 });
   A.dark = new THREE.MeshStandardMaterial({ color: 0x2e3236, metalness: 0.5, roughness: 0.5 });
   A.marking = new THREE.MeshStandardMaterial({ color: 0xf1efe8, roughness: 0.7, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -4 });

@@ -15,6 +15,7 @@ import { Vertical } from './vertical.js';
 import { boardLabels } from '../gameplay/announce.js';
 import { drawHallBoard, drawPlatformBoard } from './boards.js';
 import { buildConcourse } from './concourse.js';
+import { furnishPlatform } from './furnish98.js';
 import { releaseRender } from '../rendering/release.js';
 // loketten en winkels per land (5.0): geen DB-branding meer in België, Nederland, Frankrijk, ...
 const BRAND = { DE: ['DB Reisezentrum', '#ec0016', ['Bäckerei', 'Kiosk']], AT: ['ÖBB Reisezentrum', '#e2002a', ['Bäckerei', 'Trafik']], CH: ['SBB Reisezentrum', '#eb0000', ['Bäckerei', 'Kiosk']], BE: ['NMBS Tickets & Info', '#0069b4', ['Bakkerij', 'Dagbladhandel']], NL: ['NS Service', '#ffc917', ['Bakkerij', 'Kiosk']], FR: ['SNCF Boutique', '#82be00', ['Boulangerie', 'Presse']], LU: ['CFL Guichet', '#0099d8', ['Boulangerie', 'Presse']], DK: ['DSB Billetsalg', '#b41730', ['Bageri', 'Kiosk']] };
@@ -362,6 +363,7 @@ export class StationView {
       }
       this.clock(30, PH + 3.6, zc, Math.PI / 2);
       { const stairX = this.style.access === 'over' ? null : -24, cl = style === 'big' ? L * 0.9 : (style === 'historic' || style === 'modern' || style === 'hundertwasser') ? L * 0.55 : 0; (this.details50 ||= []).push(platformDetails(this, pl, PH, { canopyLen: cl, stairX, lift: this.style.access === 'under', esc: this.style.access === 'under' && w >= 7.5 })); } // 9.7 Stations 5.0
+      { const stairX = this.style.access === 'over' ? null : -24, cl = style === 'big' ? L * 0.9 : (style === 'historic' || style === 'modern' || style === 'hundertwasser') ? L * 0.55 : 0; (this.furnish98 ||= []).push(furnishPlatform(this, pl, PH, { canopyLen: cl, stairX, style, cc: this.cc || 'BE' })); } // 9.8: dichtere perroninrichting
       const pil = new THREE.Mesh(new THREE.CylinderGeometry(0.25, 0.25, 2.4, 12), colorMat(0x0a3d91, 0.5)); pil.position.set(-60, PH + 1.2, zc); this.group.add(pil); this.inter.push({ kind: 'info', x: -60, y: PH, z: zc + 0.6 }); this.block(-60.3, -59.7, zc - 0.3, zc + 0.3, PH, PH + 2.4);
     }
   }

@@ -55,14 +55,18 @@ let MATS = null;
 export function vegMats() {
   if (MATS) return MATS;
   const tree = windify(new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.85, metalness: 0, flatShading: false }), 1);
-  const grassTex = canvasTexture(128, 128, (g) => { g.clearRect(0, 0, 128, 128); for (let i = 0; i < 46; i++) { const x = Math.random() * 128, h = 60 + Math.random() * 66, w = 2 + Math.random() * 3; const grd = g.createLinearGradient(0, 128, 0, 128 - h); grd.addColorStop(0, '#41552a'); grd.addColorStop(1, '#9fb65d'); g.fillStyle = grd; g.beginPath(); g.moveTo(x - w, 128); g.quadraticCurveTo(x + (Math.random() - 0.5) * 20, 128 - h * 0.6, x + (Math.random() - 0.5) * 18, 128 - h); g.lineTo(x + w, 128); g.fill(); } });
+  // 9.8: fijnere grasbundels (256 px, ~150 sprieten in drie kleurgroepen, enkele aren) – minder kunstmatige "kaarten"
+  const grassTex = canvasTexture(256, 256, (g) => { g.clearRect(0, 0, 256, 256); const C = [['#3a4a24', '#8ea552'], ['#45542a', '#a8b45e'], ['#4d4f2a', '#b5ad6a']];
+    for (let i = 0; i < 150; i++) { const x = 8 + Math.random() * 240, h = 70 + Math.random() * 180 * (0.6 + 0.4 * Math.sin(x / 40) ** 2), w = 1 + Math.random() * 2.2, c = C[(Math.random() * (i % 7 ? 2 : 3)) | 0]; const grd = g.createLinearGradient(0, 256, 0, 256 - h); grd.addColorStop(0, c[0]); grd.addColorStop(1, c[1]); g.fillStyle = grd; const bx = (Math.random() - 0.5) * 46;
+      g.beginPath(); g.moveTo(x - w, 256); g.quadraticCurveTo(x + bx * 0.3, 256 - h * 0.6, x + bx, 256 - h); g.quadraticCurveTo(x + bx * 0.3 + w * 0.4, 256 - h * 0.6, x + w, 256); g.fill();
+      if (i % 19 === 0) { g.fillStyle = '#b9a873'; g.beginPath(); g.ellipse(x + bx, 256 - h - 6, 2.2, 9, bx * 0.01, 0, 7); g.fill(); } } });
   const grass = windify(new THREE.MeshStandardMaterial({ map: grassTex, alphaTest: 0.45, side: THREE.DoubleSide, roughness: 0.95 }), 2.5);
   const flowerTex = canvasTexture(64, 64, (g) => { g.clearRect(0, 0, 64, 64); for (let i = 0; i < 9; i++) { const x = 6 + Math.random() * 52, y = 8 + Math.random() * 30; g.strokeStyle = '#4a6b2a'; g.lineWidth = 2; g.beginPath(); g.moveTo(x, 64); g.lineTo(x, y); g.stroke(); g.fillStyle = '#fff'; g.beginPath(); g.arc(x, y, 4, 0, 7); g.fill(); } });
   const flowers = windify(new THREE.MeshStandardMaterial({ map: flowerTex, alphaTest: 0.45, side: THREE.DoubleSide, roughness: 0.9 }), 2.5);
   MATS = { tree, grass, flowers }; return MATS;
 }
 let GG = null;
-function grassGeo() { if (GG) return GG; const a = new THREE.PlaneGeometry(1.4, 0.7); a.translate(0, 0.35, 0); const b = a.clone().rotateY(Math.PI / 2); const c = a.clone().rotateY(Math.PI / 4); GG = mergeGeometries([a, b, c]); return GG; }
+function grassGeo() { if (GG) return GG; const a = new THREE.PlaneGeometry(1.8, 0.75); a.translate(0, 0.37, 0); /* 9.8: bredere bundels */ const b = a.clone().rotateY(Math.PI / 2); const c = a.clone().rotateY(Math.PI / 4); GG = mergeGeometries([a, b, c]); return GG; }
 const SEAS = {
   spring: { leaf: [0.42, 0.62, 0.22], conifer: [0.2, 0.33, 0.16], birch: [0.55, 0.72, 0.3], bloom: 0.25, flowers: [1, 0.95, 0.95] },
   summer: { leaf: [0.28, 0.45, 0.17], conifer: [0.17, 0.29, 0.14], birch: [0.4, 0.58, 0.2], bloom: 0, flowers: [0.95, 0.85, 0.2] },
@@ -127,7 +131,7 @@ export function buildVegetation(ctx, ch, group, opts) {
   ch.treeCount = trees.length;
   // gras + bloemen (+ riet langs water) langs de baan
   if (grass > 0 && season !== 'winter') {
-    const n = Math.floor((ch.s1 - ch.s0) * 1.6 * grass); const gm = []; const fm = [];
+    const n = Math.floor((ch.s1 - ch.s0) * 3.2 * grass); /* 9.8: dubbele dichtheid (instanced, 6 driehoeken per bundel) */ const gm = []; const fm = [];
     for (let i = 0; i < n; i++) {
       const ss = ch.s0 + rnd() * (ch.s1 - ch.s0), side = rnd() < 0.5 ? -1 : 1, ll = side * (8.5 + Math.pow(rnd(), 1.6) * 40); const p = ch.sample(ss, ll); if (!p || opts.blocked(p.wx, p.wz, ss, ll, true)) continue;
       let reed = false; if (lc && lc.has(p.wx, p.wz)) { const c = lc.at(p.wx, p.wz); if (c === LC.road || c === LC.paved || c === LC.industrial || c === LC.railway) continue; if (c === LC.water || c === LC.wetland || near(p.wx, p.wz, LC.water, null, 4)) reed = true; }

@@ -104,7 +104,11 @@ function tdLayer(vc, mt, tv) {
   const steep = smoothstep(0.62, 0.8, nW.y).oneMinus();
   const sp = select(abs(nW.x).greaterThan(abs(nW.z)), vec2(tp.y, T.positionWorld.y), vec2(tp.x, T.positionWorld.y));
   const d0 = tdAlb(L0, tp), dr = tdAlb(float(4), sp);
-  const col = vc.mul(mix(vec3(1), mix(d0, dr, steep), fade.mul(0.92)));
+  // 9.8: macrovariatie + groot scanmonster (zelfde als terrainDetail.FRAG)
+  const far = fade.oneMinus(), dM = tdAlb(L0, tp.div(19)); const mn = vnoise(tp.div(380)).mul(0.5).add(vnoise(tp.div(95).add(3.7)).mul(0.3)).add(vnoise(tp.div(26).add(8.1)).mul(0.2));
+  const veg = L0.lessThan(3.5).and(L0.notEqual(3)); const tint = select(veg, mix(vec3(1.05, 1.02, 0.9), vec3(0.9, 1.03, 0.95), mn), vec3(1));
+  const macro = tint.mul(mn.sub(0.5).mul(2).mul(mix(0.14, 0.32, far)).add(1));
+  const col = vc.mul(mix(vec3(1), mix(d0, dr, steep), fade.mul(0.92))).mul(mix(vec3(1), dM, far.mul(0.4).add(0.25))).mul(macro);
   const t = mix(tdNor(L0, tp), tdNor(float(4), sp), steep); const tt = vec3(t.xy.mul(fade.mul(0.9)), t.z);
   const T1 = normalize(T.cross(nW, vec3(0, 0, 1)).add(vec3(1e-4, 0, 0))), B1 = T.cross(T1, nW);
   return { col, nrm: normalize(T1.mul(tt.x).add(B1.mul(tt.y)).add(nW.mul(tt.z))) };
@@ -182,7 +186,7 @@ export function toNodeMaterial(m) {
     const horiz = select(abs(nl.x).greaterThan(0.5), is.z, is.x); const suv = T.uv().mul(vec2(horiz.div(bay).mul(0.25), is.y.div(floorH).mul(0.25)));
     n.colorNode = vec4(texture(m.map, suv).rgb.mul(uniform(n.color)), T.materialOpacity); // gevelkaart met geschaalde UV × kleur (instantiekleur volgt automatisch)
     if (m.emissiveMap) n.emissiveNode = texture(m.emissiveMap, suv).rgb.mul(uniform(n.emissive)).mul(uniform(0).onRenderUpdate(() => n.emissiveIntensity)); }
-  if (u.water && m.normalMap) { const wuv = T.positionLocal.xz.mul(0.08); n.normalNode = T.normalMap(texture(m.normalMap, wuv), uniform(m.normalScale)); }
+  if (u.water && m.normalMap) { const wt = live(WIND.time); const wuv = T.positionLocal.xz.mul(0.06).add(vec2(wt.mul(0.012), wt.mul(0.007))); /* 9.8: bewegende golven (zelfde als GLSL) */ n.normalNode = T.normalMap(texture(m.normalMap, wuv), uniform(m.normalScale)); }
   n.needsUpdate = true; return n;
 }
 

@@ -22,12 +22,24 @@ function facadeTex(kind) {
     const door = ty === 3 && tx === 1 && kind !== 'block' && kind !== 'apt';
     if (door) { g.fillStyle = '#5a3a24'; g.fillRect(x0 + tw * 0.32, y0 + th * 0.28, tw * 0.36, th * 0.72); continue; }
     g.fillStyle = kind === 'brick' || kind === 'farm' ? '#efe9dc' : '#fafafa'; g.fillRect(wx - 5, wy - 5, ww + 10, wh + 10);
-    g.fillStyle = '#2d3e4e'; g.fillRect(wx, wy, ww, wh); g.fillStyle = 'rgba(255,255,255,0.18)'; g.fillRect(wx, wy, ww * 0.45, wh);
+    // 9.8: winkelpuien op de begane grond (appartementen/blokken), luiken, gordijnen en bloembakken – minder herhaling
+    if ((kind === 'apt' || kind === 'block' || kind === 'shop') && ty === 3 && rnd() < 0.7) { const aw = ['#7a2e3a', '#1f4e79', '#2f6b4f', '#8a6a2a', '#4a4a4a'][(rnd() * 5) | 0];
+      g.fillStyle = '#223140'; g.fillRect(x0 + 4, y0 + th * 0.3, tw - 8, th * 0.66); g.fillStyle = 'rgba(255,255,255,0.14)'; g.fillRect(x0 + 4, y0 + th * 0.3, (tw - 8) * 0.4, th * 0.66);
+      g.fillStyle = aw; g.fillRect(x0 + 2, y0 + th * 0.18, tw - 4, th * 0.12); for (let i = 0; i < 6; i++) { g.fillStyle = i % 2 ? aw : 'rgba(255,255,255,0.75)'; g.fillRect(x0 + 2 + i * (tw - 4) / 6, y0 + th * 0.18, (tw - 4) / 6, th * 0.05); }
+      if (rnd() < 0.6) { ge.fillStyle = `hsl(${40 + rnd() * 10},80%,${60 + rnd() * 15}%)`; ge.fillRect(x0 + 4, y0 + th * 0.3, tw - 8, th * 0.66); } continue; }
+    const glassC = ['#2d3e4e', '#33424f', '#2a3a48', '#3a4550'][(rnd() * 4) | 0];
+    g.fillStyle = glassC; g.fillRect(wx, wy, ww, wh); g.fillStyle = 'rgba(255,255,255,0.18)'; g.fillRect(wx, wy, ww * 0.45, wh);
+    if (rnd() < 0.45) { g.fillStyle = ['rgba(235,225,205,0.55)', 'rgba(200,210,220,0.45)', 'rgba(220,190,170,0.5)'][(rnd() * 3) | 0]; const cw = ww * (0.18 + rnd() * 0.2); g.fillRect(wx, wy, cw, wh); g.fillRect(wx + ww - cw, wy, cw, wh); } // gordijnen
+    if ((kind === 'villa' || kind === 'fach' || kind === 'farm') && rnd() < 0.4) { g.fillStyle = ['#2f5d3a', '#5a3a24', '#3b4f6b', '#7a7468'][(rnd() * 4) | 0]; g.fillRect(wx - 5 - ww * 0.32, wy - 3, ww * 0.3, wh + 6); g.fillRect(wx + ww + 5, wy - 3, ww * 0.3, wh + 6); } // luiken
+    if (kind !== 'office' && rnd() < 0.18) { g.fillStyle = '#5a4030'; g.fillRect(wx - 2, wy + wh + 6, ww + 4, 7); for (let i = 0; i < 6; i++) { g.fillStyle = ['#c0392b', '#e67e22', '#f1c40f', '#8e44ad', '#ecf0f1'][(rnd() * 5) | 0]; g.beginPath(); g.arc(wx + 4 + i * ww / 6, wy + wh + 4, 4, 0, 7); g.fill(); } } // bloembak
+    g.fillStyle = 'rgba(40,35,30,0.06)'; g.fillRect(wx + ww * 0.15, wy + wh + 9, ww * 0.7, th * 0.2); // regenstreep onder de vensterbank
     g.fillStyle = '#fafafa'; g.fillRect(wx + ww / 2 - 2, wy, 4, wh); g.fillRect(wx, wy + wh * 0.35, ww, 3);
     g.fillStyle = 'rgba(0,0,0,0.25)'; g.fillRect(wx - 6, wy + wh + 5, ww + 12, 4);
     if (kind === 'apt' && ty < 3 && tx % 2 === 0) { g.fillStyle = '#c9c4ba'; g.fillRect(x0 + 6, y0 + th * 0.62, tw - 12, th * 0.3); }
     if (rnd() < 0.42) { ge.fillStyle = `hsl(${36 + rnd() * 14},85%,${50 + rnd() * 22}%)`; ge.fillRect(wx, wy, ww, wh); }
   }
+  // 9.8: verwering – donkerder naar de plint, lichte vlekken
+  { const gr = g.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, 'rgba(0,0,0,0)'); for (let i = 0; i < 4; i++) { gr.addColorStop((i + 0.8) / 4, 'rgba(40,36,30,0.07)'); gr.addColorStop(Math.min(1, (i + 1) / 4), 'rgba(0,0,0,0)'); } g.fillStyle = gr; g.fillRect(0, 0, W, H); }
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8;
   const te = new THREE.CanvasTexture(e); te.colorSpace = THREE.SRGBColorSpace; te.wrapS = te.wrapT = THREE.RepeatWrapping;
   return [t, te];
@@ -95,7 +107,7 @@ export function buildBuildings(W, ch, group, opts) {
       const rr = Math.max(w, d) * 0.62; if (placed.some(q => Math.hypot(q[0] - p.x, q[1] - p.z) < rr + q[2])) continue; placed.push([p.x, p.z, rr]);
       const yaw = p.yaw + (rnd() < 0.7 ? 0 : Math.PI / 2) + (rnd() - 0.5) * 0.08;
       tmp.position.set(p.x, p.y - 0.4, p.z); tmp.rotation.set(0, yaw, 0); tmp.scale.set(w, h + 0.4, d); tmp.updateMatrix();
-      col.set(WALL[kind][Math.floor(rnd() * WALL[kind].length)]); push(kind, tmp.matrix.clone(), col.clone());
+      col.set(WALL[kind][Math.floor(rnd() * WALL[kind].length)]).offsetHSL((rnd() - 0.5) * 0.03, (rnd() - 0.5) * 0.1, (rnd() - 0.5) * 0.08); push(kind, tmp.matrix.clone(), col.clone()); // 9.8: kleurspreiding per gebouw
       if (roof) { const rh = kind === 'farm' ? 7 : Math.min(w, d) * (0.35 + rnd() * 0.2); tmp.position.y = p.y + h; tmp.scale.set(w + 0.8, rh, d + 1.0); tmp.updateMatrix(); col.set(ROOF[Math.floor(rnd() * ROOF.length)]); if (opts.snow > 0.3) col.lerp(new THREE.Color(0.92, 0.93, 0.95), opts.snow * 0.8); push(roof === 'hip' ? 'hipR' : 'gableR', tmp.matrix.clone(), col.clone()); }
       else { tmp.position.y = p.y + h; tmp.scale.set(w, 0.4, d); tmp.updateMatrix(); col.setRGB(0.42, 0.42, 0.4); if (opts.snow > 0.3) col.setRGB(0.85, 0.86, 0.88); push('flatR', tmp.matrix.clone(), col.clone()); }
       if (roof === 'gable' && rnd() < 0.5) { tmp.position.set(p.x + Math.cos(yaw) * w * 0.25, p.y + h + 1.2, p.z - Math.sin(yaw) * w * 0.25); tmp.rotation.set(0, yaw, 0); tmp.scale.set(0.7, 2.8, 0.7); tmp.updateMatrix(); push('chimney', tmp.matrix.clone(), new THREE.Color(0.5, 0.25, 0.2)); }

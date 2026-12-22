@@ -1,0 +1,527 @@
+# RailWorld Europe 9.8 – originele treinmodellen in Blender (eigen modellen, CC0).
+# Gebruik (headless):
+#   blender -b --factory-startup -P tools/blender/train98.py -- <spec.json> <trein-id> <rijtuigcode> <layout.json> <uit.glb> [--preview uit.png]
+# spec.json  : tools/blender/spec98.mjs (maten uit data/trains.json: lengte, breedte, hoogte, deuren, draaistellen, kleuren)
+# layout.json: ramen, lampposities, cabine-oog en neusbegin (uit het vorige model, zodat interieur, lampen en doorkijk kloppen)
+# Uitvoer: GLB met dezelfde structuur als tools/trainmodels (LOD0/LOD1/LOD2 + WHEELSET + DOOR, extras in 'rw98' als JSON),
+# nabewerkt door tools/blender/build98.mjs (manifest, sha256, extras).
+# Coördinaten in dit script: spelstelsel (x = rijrichting, +x = voorkant; y = omhoog, 0 = spoorstaaf; z = opzij).
+# Blender is z-omhoog: (x, y, z)_spel -> (x, -z, y)_blender; de glTF-export (+Y up) zet het terug.
+import bpy, bmesh, json, math, sys, os
+from mathutils import Vector, Matrix
+
+argv = sys.argv[sys.argv.index('--') + 1:]
+SPEC, TID, CODE, LAYOUT, OUT = argv[:5]
+PREVIEW = argv[argv.index('--preview') + 1] if '--preview' in argv else None
+NOBAKE = '--nobake' in argv
+S = json.load(open(SPEC))['trains'][TID]
+C = S['cars'][CODE]
+LY = json.load(open(LAYOUT)) if os.path.exists(LAYOUT) else {}
+L, W, H, BY = C['L'], C['W'], C['H'], C['by']
+LIV = S['livery']
+PI = math.pi
+
+def srgb(h):
+    h = h.lstrip('#'); c = [int(h[i:i + 2], 16) / 255 for i in (0, 2, 4)]
+    return tuple((x / 12.92 if x <= 0.04045 else ((x + 0.055) / 1.055) ** 2.4) for x in c)
+
+COL = {'body': srgb(LIV.get('body', '#f0f0f0')), 'stripe': srgb(LIV.get('stripe', '#0a3b8c')), 'front': srgb(LIV.get('front') or LIV.get('stripe') or '#f6c400'),
+       'dark': srgb('#0c1118'), 'under': srgb('#4a4e56'), 'roof': srgb('#9aa0a6')}
+
+# ------------------------------------------------------------------ scène leeg
+bpy.ops.wm.read_factory_settings(use_empty=True)
+scn = bpy.context.scene
+
+# ------------------------------------------------------------------ materialen (namen = spelconventie, zie glbTrains.mapMat)
+MAT = {}
+def mat(name, rgb, rough=0.5, metal=0.0, coat=0.0, emis=None, alpha=1.0, vcol=False):
+    m = bpy.data.materials.new(name); m.use_nodes = True; b = m.node_tree.nodes['Principled BSDF']
+    b.inputs['Base Color'].default_value = (*rgb, 1); b.inputs['Roughness'].default_value = rough; b.inputs['Metallic'].default_value = metal
+    if coat: b.inputs['Coat Weight'].default_value = coat; b.inputs['Coat Roughness'].default_value = 0.08
+    if emis: b.inputs['Emission Color'].default_value = (*emis, 1); b.inputs['Emission Strength'].default_value = 2.0
+    if alpha < 1: b.inputs['Alpha'].default_value = alpha; m.blend_method = 'BLEND'
+    if vcol:  # vertexkleur (livrei) × basiskleur wit
+        a = m.node_tree.nodes.new('ShaderNodeVertexColor'); a.layer_name = 'Col'; m.node_tree.links.new(a.outputs['Color'], b.inputs['Base Color'])
+    MAT[name] = m; return m
+mat('paint', (1, 1, 1), 0.32, 0.0, 0.6, vcol=True)
+mat('glass', srgb('#1a232c'), 0.05, 0.0, alpha=0.55)
+mat('rubber', srgb('#15171a'), 0.85)
+mat('black', srgb('#0d0f12'), 0.6)
+mat('frame', srgb('#2b2f35'), 0.55, 0.3)
+mat('under', srgb('#3e4248'), 0.8, 0.2, vcol=True)
+mat('bogie', srgb('#25282c'), 0.7, 0.3, vcol=True)
+mat('spring', srgb('#4f5257'), 0.45, 0.8)
+mat('steel', srgb('#9ea3a8'), 0.35, 1.0)
+mat('chrome', srgb('#d6dade'), 0.12, 1.0)
+mat('wheel', srgb('#6d7176'), 0.35, 1.0)
+mat('brakeDisc', srgb('#8c8f93'), 0.4, 1.0)
+mat('grille', srgb('#5b6066'), 0.6, 0.6)
+mat('roofgrey', srgb('#8e949a'), 0.6, 0.2, vcol=True)
+mat('ceramic', srgb('#7a4a2a'), 0.3)
+mat('lampHead', srgb('#e8eef5'), 0.1, 0.0, emis=None)
+mat('lampTail', srgb('#8a0d0d'), 0.15, 0.0, emis=None)
+
+# ------------------------------------------------------------------ mesh-hulpen
+def to_b(p): return (p[0], -p[2], p[1])
+
+class Mesh:
+    """verzamelt geometrie per materiaal; vertices in spelcoördinaten"""
+    def __init__(self): self.parts = {}
+    def part(self, m):
+        if m not in self.parts: self.parts[m] = {'v': [], 'f': [], 'c': [], 'fc': []}
+        return self.parts[m]
+    def add(self, m, verts, faces, colors=None, fcolors=None):
+        P = self.part(m); o = len(P['v']); P['v'] += [tuple(v) for v in verts]; P['f'] += [tuple(i + o for i in f) for f in faces]
+        c = colors if colors is not None else [None] * len(verts); P['c'] += c
+        # vlakkleur (scherpe livreigrenzen): expliciet, of het gemiddelde van de hoekpunten
+        P['fc'] += fcolors if fcolors is not None else [(c[f[0]] if c[f[0]] is not None else None) for f in faces]
+    def build(self, name, parent, smooth_angle=35):
+        objs = []
+        for m, P in self.parts.items():
+            if not P['f']: continue
+            me = bpy.data.meshes.new(name + '_' + m); me.from_pydata([to_b(v) for v in P['v']], [], P['f']); me.validate(clean_customdata=False); me.update()
+            if any(c is not None for c in P['fc']):
+                ca = me.color_attributes.new('Col', 'FLOAT_COLOR', 'CORNER')
+                for poly, c in zip(me.polygons, P['fc']):
+                    for li in poly.loop_indices: ca.data[li].color = (*(c if c is not None else (1, 1, 1)), 1)
+            ob = bpy.data.objects.new(name + '_' + m, me); scn.collection.objects.link(ob); ob.parent = parent
+            ob.data.materials.append(MAT[m])
+            for p in me.polygons: p.use_smooth = True
+            try:
+                me.set_sharp_from_angle(angle=math.radians(smooth_angle))
+            except Exception:
+                pass
+            objs.append(ob)
+        return objs
+
+def box(M, m, cx, cy, cz, sx, sy, sz, col=None):
+    x0, x1, y0, y1, z0, z1 = cx - sx / 2, cx + sx / 2, cy - sy / 2, cy + sy / 2, cz - sz / 2, cz + sz / 2
+    v = [(x0, y0, z0), (x1, y0, z0), (x1, y1, z0), (x0, y1, z0), (x0, y0, z1), (x1, y0, z1), (x1, y1, z1), (x0, y1, z1)]
+    f = [(0, 3, 2, 1), (4, 5, 6, 7), (0, 1, 5, 4), (2, 3, 7, 6), (1, 2, 6, 5), (0, 4, 7, 3)]
+    M.add(m, v, f, [col] * 8 if col else None)
+
+def rbox(M, m, cx, cy, cz, sx, sy, sz, r, seg=4, col=None):
+    """afgeronde balk (rond in het x/y-vlak, recht in z) — uitrustingskasten, dakunits"""
+    r = min(r, sx / 2 - 1e-3, sy / 2 - 1e-3); ring = []
+    for qx, qy, a0 in ((1, 1, 0), (-1, 1, PI / 2), (-1, -1, PI), (1, -1, 1.5 * PI)):
+        for i in range(seg + 1):
+            a = a0 + i / seg * PI / 2; ring.append((cx + qx * (sx / 2 - r) + r * math.cos(a), cy + qy * (sy / 2 - r) + r * math.sin(a)))
+    n = len(ring); v = [(x, y, cz - sz / 2) for x, y in ring] + [(x, y, cz + sz / 2) for x, y in ring]
+    f = [(i, (i + 1) % n, n + (i + 1) % n, n + i) for i in range(n)] + [tuple(reversed(range(n))), tuple(range(n, 2 * n))]
+    M.add(m, v, f, [col] * len(v) if col else None)
+
+def cyl(M, m, c, axis, r, length, seg=16, r2=None, col=None, cap=True):
+    r2 = r if r2 is None else r2; ax = {'x': 0, 'y': 1, 'z': 2}[axis]; v = []
+    for k, (rr, t) in enumerate(((r, -length / 2), (r2, length / 2))):
+        for i in range(seg):
+            a = 2 * PI * i / seg; p = [0, 0, 0]; p[ax] = t; o = [j for j in range(3) if j != ax]; p[o[0]] = rr * math.cos(a); p[o[1]] = rr * math.sin(a)
+            v.append((c[0] + p[0], c[1] + p[1], c[2] + p[2]))
+    f = [(i, (i + 1) % seg, seg + (i + 1) % seg, seg + i) for i in range(seg)]
+    if cap: f += [tuple(reversed(range(seg))), tuple(range(seg, 2 * seg))]
+    M.add(m, v, f, [col] * len(v) if col else None)
+
+def torus_ring(M, m, c, axis, R, r, seg=24, tseg=8):
+    ax = {'x': 0, 'y': 1, 'z': 2}[axis]; o = [j for j in range(3) if j != ax]; v = []; f = []
+    for i in range(seg):
+        a = 2 * PI * i / seg
+        for j in range(tseg):
+            b = 2 * PI * j / tseg; rr = R + r * math.cos(b); p = [0, 0, 0]; p[o[0]] = rr * math.cos(a); p[o[1]] = rr * math.sin(a); p[ax] = r * math.sin(b)
+            v.append((c[0] + p[0], c[1] + p[1], c[2] + p[2]))
+    for i in range(seg):
+        for j in range(tseg): f.append((i * tseg + j, ((i + 1) % seg) * tseg + j, ((i + 1) % seg) * tseg + (j + 1) % tseg, i * tseg + (j + 1) % tseg))
+    M.add(m, v, f)
+
+def helix(M, m, c, r, h, turns, wire=0.022, seg=10, tseg=6):
+    """schroefveer langs y (primaire vering)"""
+    n = int(turns * seg); v = []; f = []
+    for i in range(n + 1):
+        a = 2 * PI * i / seg; y = c[1] - h / 2 + h * i / n; px, pz = c[0] + r * math.cos(a), c[2] + r * math.sin(a)
+        tx, tz = -math.sin(a), math.cos(a)  # raaklijn (benaderd, zonder stijging)
+        for j in range(tseg):
+            b = 2 * PI * j / tseg; nx, ny = math.cos(b), math.sin(b)
+            v.append((px + wire * nx * math.cos(a), y + wire * ny, pz + wire * nx * math.sin(a)))
+    for i in range(n):
+        for j in range(tseg): f.append((i * tseg + j, (i + 1) * tseg + j, (i + 1) * tseg + (j + 1) % tseg, i * tseg + (j + 1) % tseg))
+    M.add(m, v, f)
+
+def rrect_pts(x0, x1, y0, y1, r, seg=5):
+    r = min(r, (x1 - x0) / 2 - 1e-3, (y1 - y0) / 2 - 1e-3); out = []
+    for cx, cy, a0 in ((x1 - r, y1 - r, 0), (x0 + r, y1 - r, PI / 2), (x0 + r, y0 + r, PI), (x1 - r, y0 + r, 1.5 * PI)):
+        for i in range(seg + 1):
+            a = a0 + i / seg * PI / 2; out.append((cx + r * math.cos(a), cy + r * math.sin(a)))
+    return out
+
+# ------------------------------------------------------------------ carrosserie: dwarsdoorsnede + neus
+def profile(n=64, w=None, yb=None, yt=None, r=None, tumble=None, ys_k=0.72, e=2.6):
+    """halve dwarsdoorsnede → volledige contour (z, y), tegen de klok, start onderaan midden; gelijk verdeeld"""
+    w = W / 2 if w is None else w; yb = BY if yb is None else yb; yt = BY + H if yt is None else yt
+    r = min(C['r'] if r is None else r, (yt - yb) * 0.3, w * 0.6); tumble = C['tumble'] if tumble is None else tumble
+    ys = yb + (yt - yb) * ys_k; pts = [(0.0, yb)]
+    for i in range(1, 13): a = -PI / 2 + i / 12 * PI / 2; pts.append((w - r + r * math.cos(a), yb + r + r * math.sin(a)))
+    yk = yb + (ys - yb) * 0.45; pts.append((w, yk))
+    for i in range(1, 11): t = i / 10; pts.append((w - tumble * t * t, yk + (ys - yk) * t))
+    wz = w - tumble
+    for i in range(1, 41):
+        a = i / 40 * PI / 2; c_, s_ = math.cos(a), math.sin(a); pts.append((wz * c_ ** (2 / e), ys + (yt - ys) * s_ ** (2 / e)))
+    full = pts + [(-z, y) for z, y in reversed(pts[1:-1])]
+    # gelijk verdelen naar booglengte
+    L_ = [0.0]
+    for i in range(1, len(full) + 1): a, b = full[i - 1], full[i % len(full)]; L_.append(L_[-1] + math.dist(a, b))
+    tot = L_[-1]; out = []; k = 0
+    for i in range(n):
+        s = tot * i / n
+        while L_[k + 1] < s: k += 1
+        a, b = full[k], full[(k + 1) % len(full)]; t = (s - L_[k]) / max(1e-9, L_[k + 1] - L_[k]); out.append((a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t))
+    return out
+
+NOSE = C['nose']; cabCar = NOSE is not None
+xN = LY.get('noseStartX', L / 2) if cabCar else L / 2
+NL = L / 2 - xN  # neuslengte
+
+def nose_section(t, prof):
+    """vorm van de neus op fractie t (0 = begin, 1 = punt) per treintype; eigen benadering op basis van foto's"""
+    out = []
+    for z, y in prof:
+        yr = (y - BY) / H; az = abs(z) / (W / 2)
+        if NOSE == 'ice3':  # lange, spitse neus (Velaro-familie): breedte en hoogte lopen naar een lage punt
+            tip = BY + 0.30 * H
+            sz = max(0.02, (1 - t ** 2.0)) ** 0.55
+            sy = (max(0.0, 1 - t ** 1.35)) ** 0.8 if y > tip else (max(0.0, 1 - t ** 3)) ** 0.5
+            zz = z * sz; yy = tip + (y - tip) * sy
+            if t > 0.985: zz *= 0.4
+        elif NOSE == 'm7':  # stompe dubbeldekskop: onderste deel recht, boven schuin naar achter (voorruit)
+            k = BY + 0.46 * H; yy = y
+            if y > k: yy = k + (y - k) * (1 - 0.5 * t ** 1.5)
+            zz = z * (1 - 0.30 * t ** 2.4 * (0.35 + 0.65 * abs(yr - 0.45)))
+        else:  # 'smooth' Desiro ML: afgeronde kop met omhooglopende onderkant
+            k = BY + 0.45 * H; yy = y
+            if y > k: yy = k + (y - k) * (1 - 0.46 * t ** 1.3)
+            if y < BY + 0.2 * H: yy = y + (BY + 0.2 * H - y) * 0.35 * t
+            zz = z * (1 - 0.24 * t ** 2.2)
+        out.append((zz, yy))
+    return out
+
+def body_color(x, y, z, t_nose, z0=None, y0=None):
+    """livrei per vlak (lineair). z0/y0 = plaats in het onvervormde profiel (neus: grenzen volgen de ringen, geen trapjes)"""
+    yr = y - BY; c = COL['body']; z = z if z0 is None else z0; yq = yr if y0 is None else y0 - BY
+    for s in C['stripes']:
+        if s['y'] <= yr <= s['y'] + s['h']: c = srgb(s['c'])
+    if NOSE == 'ice3':
+        if t_nose > 0.06 and t_nose < 0.56 and yq > 0.7 * H and abs(z) < 0.42 * W: c = COL['dark']
+        if yr < 0.1 * H: c = COL['under']
+    elif NOSE == 'm7' and t_nose >= 0:
+        if t_nose > 0.45 and yq < 0.6 * H: c = COL['front']
+        if t_nose > 0.3 and 0.5 * H < yq < 0.84 * H and abs(z) < 0.4 * W: c = COL['dark']
+    elif NOSE == 'smooth' and t_nose >= 0:
+        if t_nose > 0.3 and yq < 0.52 * H: c = COL['front']
+        if 0.52 * H < yq < 0.84 * H and abs(z) < 0.42 * W and t_nose > 0.12: c = COL['dark']
+    if yr < 0.035: c = COL['under']
+    return c
+
+def build_body(M, nring, dx, lod):
+    prof = profile(nring)
+    x_back = -L / 2; x_front = xN
+    xs = []; n = max(2, int((x_front - x_back) / dx)); xs = [x_back + (x_front - x_back) * i / n for i in range(n + 1)]
+    secs = [(x, prof, -1.0) for x in xs]
+    if cabCar:
+        K = {0: 44, 1: 14, 2: 6}[lod]
+        for i in range(1, K + 1):
+            t = i / K; t2 = 1 - (1 - t) ** 1.6  # dichter bij de punt
+            secs.append((xN + NL * t2, nose_section(t2, prof), t2))
+    else:  # kopse kant met overgang naar de balg
+        secs.append((L / 2, prof, -1.0))
+    if C['code'].endswith('R'): pass
+    v = []; cols = []; f = []; fc = []; nr = len(prof); tv = []; p0 = []
+    for x, pr, tn in secs:
+        for (z, y), (z0, y0) in zip(pr, prof): v.append((x, y, z)); cols.append(body_color(x, y, z, tn)); tv.append(tn); p0.append((z0, y0))
+    def fcol(face):
+        n_ = len(face); a = lambda k: sum(v[i][k] for i in face) / n_; b = lambda k: sum(p0[i][k] for i in face) / n_
+        return body_color(a(0), a(1), a(2), sum(tv[i] for i in face) / n_, b(0), b(1))
+    for s in range(len(secs) - 1):
+        for i in range(nr): a = s * nr + i; b = s * nr + (i + 1) % nr; f.append((a, b, b + nr, a + nr)); fc.append(fcol(f[-1]))
+    # kappen
+    f.append(tuple(range(nr - 1, -1, -1))); fc.append(COL['body'])
+    last = (len(secs) - 1) * nr
+    if cabCar:  # punt sluiten met een waaier rond het zwaartepunt
+        cx = sum(v[last + i][0] for i in range(nr)) / nr; cy = sum(v[last + i][1] for i in range(nr)) / nr
+        v.append((cx + 0.02, cy, 0)); cols.append(cols[last]); tv.append(1.0); p0.append((0, cy)); c0 = len(v) - 1
+        for i in range(nr): f.append((last + i, last + (i + 1) % nr, c0)); fc.append(fcol(f[-1]))
+    else:
+        f.append(tuple(last + i for i in range(nr))); fc.append(COL['body'])
+    M.add('paint', v, f, cols, fc)
+
+# ------------------------------------------------------------------ ramen
+WINS = LY.get('windows') or []
+if isinstance(WINS, str): WINS = json.loads(WINS)
+
+def side_z(y):
+    """buitenkant van de zijwand op hoogte y (zelfde profiel als de romp)"""
+    prof = profile(256); best = None
+    for z, yy in prof:
+        if z > 0 and (best is None or abs(yy - y) < abs(best[1] - y)): best = (z, yy)
+    return best[0]
+
+def window_cutters():
+    """één cutter-mesh voor alle zijramen (beide zijden) → één boolean"""
+    bm = bmesh.new()
+    for x0, x1, y0, y1 in WINS:
+        r = min(0.12, (x1 - x0) * 0.2, (y1 - y0) * 0.2); ring = rrect_pts(x0, x1, y0, y1, r)
+        zo = W / 2 + 0.3; zi = W / 2 - 0.09
+        for sd in (1, -1):
+            vs = [bm.verts.new(to_b((x, y, sd * zo))) for x, y in ring] + [bm.verts.new(to_b((x, y, sd * zi))) for x, y in ring]
+            n = len(ring)
+            for i in range(n): bm.faces.new((vs[i], vs[(i + 1) % n], vs[n + (i + 1) % n], vs[n + i]))
+            bm.faces.new(vs[:n]); bm.faces.new(vs[n:][::-1])
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    me = bpy.data.meshes.new('cut'); bm.to_mesh(me); ob = bpy.data.objects.new('cut', me); scn.collection.objects.link(ob); return ob
+
+def window_details(M, lod):
+    for x0, x1, y0, y1 in WINS:
+        r = min(0.12, (x1 - x0) * 0.2, (y1 - y0) * 0.2); ring = rrect_pts(x0, x1, y0, y1, r, 5 if lod == 0 else 2); n = len(ring)
+        zs = side_z((y0 + y1) / 2)
+        for sd in (1, -1):
+            # dag (binnenrand) van de opening, rubberrand, glas 4 cm verzonken
+            if lod == 0:
+                zo, zi = sd * (zs + 0.004), sd * (zs - 0.085)
+                v = [(x, y, zo) for x, y in ring] + [(x, y, zi) for x, y in ring]
+                f = [((i + 1) % n, i, n + i, n + (i + 1) % n) if sd > 0 else (i, (i + 1) % n, n + (i + 1) % n, n + i) for i in range(n)]
+                M.add('frame', v, f)
+                # rubberprofiel: smalle ring vlak voor het glas
+                cxm, cym = (x0 + x1) / 2, (y0 + y1) / 2; ring2 = [(cxm + (x - cxm) * 0.985 - 0.0, cym + (y - cym) * 0.975) for x, y in ring]
+                zr = sd * (zs - 0.035); v = [(x, y, zr) for x, y in ring] + [(x, y, zr) for x, y in ring2]
+                M.add('rubber', v, [(i, (i + 1) % n, n + (i + 1) % n, n + i) if sd > 0 else ((i + 1) % n, i, n + i, n + (i + 1) % n) for i in range(n)])
+                zg = sd * (zs - 0.045)
+            else:
+                zg = sd * (zs + 0.006)
+            g = [(x, y, zg) for x, y in ring]; M.add('glass', g, [tuple(range(n)) if sd > 0 else tuple(reversed(range(n)))])
+
+def windscreen(M, lod):
+    """voorruit: donker vlak op de neus volgt de livrei (body_color 'dark'); extra ruitenwissers en lampbehuizingen"""
+    if not cabCar or lod == 2: return
+    lights = LY.get('lights') or {}
+    for (x, y, z) in lights.get('w', []):  # koplamp: zwarte behuizing + lens
+        cyl(M, 'black', (x - 0.03, y, z), 'x', 0.11, 0.06, 18 if lod == 0 else 8)
+        cyl(M, 'lampHead', (x + 0.005, y, z), 'x', 0.085, 0.02, 18 if lod == 0 else 8)
+    for (x, y, z) in lights.get('r', []):
+        cyl(M, 'black', (x - 0.03, y, z), 'x', 0.075, 0.06, 14 if lod == 0 else 6)
+        cyl(M, 'lampTail', (x + 0.005, y, z), 'x', 0.055, 0.02, 14 if lod == 0 else 6)
+    if lod == 0 and NOSE != 'ice3':  # ruitenwissers (rustpositie onderaan de voorruit; ICE: verborgen onder de neuskap)
+        ce = LY.get('cabEye') or [xN + 0.5, BY + 2.2]
+        xw = min(L / 2 - 0.2, ce[0] + (1.4 if NOSE != 'ice3' else 2.6)); yw = BY + (0.52 if NOSE == 'smooth' else 0.5 if NOSE == 'm7' else 0.7) * H
+        for sd in (1, -1):
+            box(M, 'black', xw, yw + 0.05, sd * 0.35, 0.03, 0.03, 0.75)
+            cyl(M, 'black', (xw - 0.02, yw, sd * 0.72), 'x', 0.035, 0.06, 10)
+
+# ------------------------------------------------------------------ deuren (omlijsting; het deurblad zelf is het DOOR-knooppunt)
+def door_frames(M, lod):
+    if lod == 2: return
+    dh, dy = C['doorH'], C['doorY']
+    for dx in C['doors']:
+        for sd in (1, -1):
+            zs = side_z(BY + dy + dh / 2) + 0.006; x0, x1, y0, y1 = dx - 0.70, dx + 0.70, BY + dy - 0.02, BY + dy + dh + 0.03
+            ring = rrect_pts(x0, x1, y0, y1, 0.08, 4); ring2 = rrect_pts(x0 + 0.045, x1 - 0.045, y0 + 0.03, y1 - 0.045, 0.05, 4); n = len(ring)
+            v = [(x, y, sd * zs) for x, y in ring] + [(x, y, sd * zs) for x, y in ring2]
+            M.add('rubber', v, [(i, (i + 1) % n, n + (i + 1) % n, n + i) if sd > 0 else ((i + 1) % n, i, n + i, n + (i + 1) % n) for i in range(n)])
+            if lod == 0:  # instaptree (staal, antislip) onder de deur
+                box(M, 'steel', dx, BY + dy - 0.06, sd * (zs + 0.06), 1.34, 0.04, 0.16)
+                box(M, 'black', dx, BY + dy - 0.10, sd * (zs + 0.02), 1.30, 0.06, 0.06)
+
+# ------------------------------------------------------------------ dak, onderbouw, koppeling, balg
+def roof_equipment(M, lod):
+    yt = BY + H
+    if lod == 2: return
+    if C['deck2']:  # M7: klimaatunits aan beide uiteinden (laag dakprofiel)
+        for xx in (-L / 2 + 3.2, L / 2 - 3.2 - (NL if cabCar else 0)):
+            rbox(M, 'roofgrey', xx, yt - 0.02, 0, 2.6, 0.24, 1.5, 0.08, 4 if lod == 0 else 1, col=COL['roof'])
+            if lod == 0:
+                for k in range(9): box(M, 'grille', xx - 1.0 + k * 0.25, yt + 0.105, 0, 0.12, 0.012, 1.3)
+    else:
+        n_units = 1 if C['code'] in ('ice3m', 'ice3b', 'dhcm') else 1
+        for k in range(n_units):
+            xx = -L / 2 + 4.0
+            rbox(M, 'roofgrey', xx, yt - 0.01, 0, 3.4, 0.3, 1.55, 0.12, 4 if lod == 0 else 1, col=COL['roof'])
+            if lod == 0:
+                for i in range(12): box(M, 'grille', xx - 1.45 + i * 0.26, yt + 0.145, 0, 0.13, 0.012, 1.3)
+        if NOSE == 'smooth' or C['code'] == 'dhcm':  # Desiro ML: dakkappen over de tractie-uitrusting
+            rbox(M, 'roofgrey', 1.5, yt - 0.03, 0, 9.0, 0.34, 1.9, 0.16, 6 if lod == 0 else 2, col=COL['body'])
+        if lod == 0:  # antennes en dakleiding
+            for xx in (-2.0, 3.0): cyl(M, 'black', (xx, yt + 0.12, 0.35), 'y', 0.02, 0.22, 8)
+    if C['panto'] and lod <= 1:  # pantograafplatform + isolatoren (het spel tekent de beweegbare pantograaf)
+        for px in C['panto']:
+            box(M, 'roofgrey', px, yt + 0.02, 0, 2.6, 0.06, 1.7)
+            for (ix, iz) in ((-0.9, 0.55), (-0.9, -0.55), (0.9, 0.55), (0.9, -0.55)):
+                for k in range(4 if lod == 0 else 1): cyl(M, 'ceramic', (px + ix, yt + 0.08 + k * 0.05, iz), 'y', 0.07 if k % 2 == 0 else 0.05, 0.04, 12)
+
+def underframe(M, lod):
+    yb = BY; bg = sorted(C['bogies']); x_lo, x_hi = (bg[0] + 1.8, bg[-1] - 1.8) if len(bg) >= 2 else (-L / 2 + 2, L / 2 - 2)
+    # kast onder de bak, verschillende maten (eigen indeling)
+    if lod == 2:
+        box(M, 'under', (x_lo + x_hi) / 2, yb - 0.25, 0, x_hi - x_lo, 0.45, W - 0.6, col=COL['under']); return
+    x = x_lo; i = 0; sizes = [2.2, 1.4, 3.0, 1.8, 2.6, 1.2]
+    while x < x_hi - 0.8:
+        w_ = min(sizes[i % len(sizes)], x_hi - x - 0.2); h_ = 0.42 + 0.12 * ((i * 7) % 3) / 2
+        rbox(M, 'under', x + w_ / 2, yb - h_ / 2 - 0.02, 0, w_, h_, W - 0.7 - 0.2 * (i % 2), 0.03, 2 if lod == 0 else 1, col=COL['under'])
+        if lod == 0:
+            for k in range(int(w_ / 0.3)): box(M, 'grille', x + 0.15 + k * 0.3, yb - h_ / 2 - 0.02, 0, 0.02, h_ * 0.7, W - 0.68 - 0.2 * (i % 2))
+        x += w_ + 0.25; i += 1
+    if lod == 0:  # kabelgoten en hoofdluchtleiding langs de bak
+        xa, xb = -L / 2 + 1.5, (xN - 0.6) if cabCar else L / 2 - 1.5  # niet onder de (opgetrokken) neus uit
+        for sd in (1, -1):
+            box(M, 'black', (xa + xb) / 2, yb - 0.06, sd * (W / 2 - 0.42), xb - xa, 0.06, 0.08)
+            cyl(M, 'steel', ((xa + xb) / 2, yb - 0.12, sd * (W / 2 - 0.55)), 'x', 0.025, xb - xa, 8)
+    if NOSE == 'ice3' or C['code'].startswith('ice3'):  # ICE: doorlopende schorten tussen de draaistellen
+        for sd in (1, -1): box(M, 'paint', (x_lo + x_hi) / 2, yb - 0.25, sd * (W / 2 - 0.08), x_hi - x_lo + 0.6, 0.5, 0.03, col=COL['body'])
+
+def gangway(M, lod):
+    if not C['gangway'] or lod == 2: return
+    for end in ((-1,) if cabCar else (-1, 1)):
+        x0 = end * L / 2; hb = H * (0.62 if C['deck2'] else 0.78); yc = BY + 0.1 + hb / 2
+        nrib = 7 if lod == 0 else 2
+        for k in range(nrib):
+            x = x0 + end * (0.04 + k * 0.055); w = W * 0.74 - (0.03 if k % 2 else 0)
+            rbox(M, 'rubber', x, yc, 0, 0.05, hb - (0.03 if k % 2 else 0), w, 0.12, 3 if lod == 0 else 1)
+        box(M, 'black', x0 + end * 0.43, yc, 0, 0.04, hb * 0.98, W * 0.76)
+
+def coupler(M, lod):
+    if not cabCar or lod == 2: return
+    x0 = L / 2; y = 0.95  # koppelhoogte boven de spoorstaaf (≈ 0,95 m)
+    if NOSE == 'ice3':  # Scharfenberg achter een neusklep: alleen de naad van de klep
+        return
+    cyl(M, 'black', (x0 - 0.25, y, 0), 'x', 0.09, 0.9, 12)
+    rbox(M, 'steel', x0 + 0.22, y, 0, 0.22, 0.34, 0.36, 0.04, 3)
+    cyl(M, 'black', (x0 + 0.34, y + 0.05, 0), 'x', 0.07, 0.04, 14)
+    box(M, 'black', x0 + 0.33, y - 0.1, 0.1, 0.04, 0.06, 0.06)
+
+# ------------------------------------------------------------------ draaistellen (statisch deel; wielstellen apart)
+WB = (LY.get('wb') or 1.25)
+AR = C['axleR']
+def bogie(M, xc, lod, leading=False):
+    yb = AR; zf = 1.0  # zijbalken buiten de wielen
+    if lod == 2:
+        box(M, 'bogie', xc, yb + 0.12, 0, 2 * WB + 0.9, 0.36, 2.2, col=(0.06, 0.065, 0.07)); return
+    g = (0.05, 0.055, 0.06)
+    for sd in (1, -1):
+        # zijbalk: verlaagd in het midden (fish-belly), eigen profiel
+        z = sd * zf; pts = [(-WB - 0.55, yb + 0.05), (-WB + 0.25, yb + 0.05), (-0.55, yb - 0.10), (0.55, yb - 0.10), (WB - 0.25, yb + 0.05), (WB + 0.55, yb + 0.05),
+                            (WB + 0.55, yb + 0.30), (WB - 0.25, yb + 0.30), (0.55, yb + 0.18), (-0.55, yb + 0.18), (-WB + 0.25, yb + 0.30), (-WB - 0.55, yb + 0.30)]
+        n = len(pts); hw = 0.08
+        v = [(xc + x, y, z - hw) for x, y in pts] + [(xc + x, y, z + hw) for x, y in pts]
+        bot = list(range(6)); top = list(range(6, 12))
+        f = [(i, (i + 1) % n, n + (i + 1) % n, n + i) for i in range(n)]
+        # zijvlakken als driehoekswaaier per helft (concaaf → vierhoeken tussen onder- en bovenrand)
+        for i in range(5):
+            a, b = bot[i], bot[i + 1]; c_, d = top[(5 - i)], top[(5 - i - 1)] if False else top[(4 - i)]
+            f.append((a, b, 11 - i - 1, 11 - i)); f.append((n + a, n + 11 - i, n + 11 - i - 1, n + b))
+        M.add('bogie', v, f, [g] * len(v))
+        for ax in (-WB, WB):  # aslagerhuis, schroefveren, dempers
+            rbox(M, 'bogie', xc + ax, yb, z, 0.34, 0.26, 0.24, 0.05, 2 if lod == 0 else 1, col=g)
+            cyl(M, 'steel', (xc + ax, yb, z + sd * 0.13), 'z', 0.075, 0.04, 14 if lod == 0 else 6)
+            if lod == 0:
+                for dxs in (-0.24, 0.24): helix(M, 'spring', (xc + ax + dxs, yb + 0.25, z), 0.07, 0.2, 4.5, 0.016)
+                cyl(M, 'black', (xc + ax + sd * 0.0 + 0.42 * (1 if ax < 0 else -1), yb + 0.2, z + sd * 0.12), 'y', 0.035, 0.22, 8)
+        # luchtvering (secundair) en verticale demper
+        cyl(M, 'rubber', (xc, yb + 0.34, sd * 0.95), 'y', 0.24, 0.16, 18 if lod == 0 else 8)
+        if lod == 0:
+            cyl(M, 'spring', (xc + 0.45, yb + 0.3, sd * 1.12), 'y', 0.04, 0.3, 8)
+            box(M, 'black', xc - 0.6, yb + 0.02, sd * 1.13, 0.35, 0.18, 0.05)  # remeenheid
+    box(M, 'bogie', xc, yb + 0.12, 0, 0.5, 0.22, 2.0, col=g)  # dwarsbalk
+    if lod == 0:
+        for ax in (-WB, WB): box(M, 'bogie', xc + ax * 0.55, yb + 0.05, 0, 0.14, 0.12, 1.7, col=g)  # remtraverse
+    if leading and lod == 0:  # baanruimer
+        for sd in (1, -1): box(M, 'black', xc + WB + 0.62, 0.16, sd * 0.72, 0.06, 0.18, 0.26)
+
+def wheelset(M, lod=0):
+    seg = 28 if lod == 0 else 12; gauge = 0.75
+    for sd in (1, -1):
+        cyl(M, 'wheel', (0, 0, sd * gauge), 'z', AR, 0.13, seg)
+        cyl(M, 'steel', (0, 0, sd * (gauge - 0.075)), 'z', AR + 0.03, 0.025, seg)  # flens
+        cyl(M, 'brakeDisc', (0, 0, sd * (gauge - 0.11)), 'z', AR * 0.62, 0.05, seg)
+    cyl(M, 'steel', (0, 0, 0), 'z', 0.085, 2 * gauge + 0.2, 12)
+    for sd in (1, -1): cyl(M, 'brakeDisc', (0, 0, sd * 0.32), 'z', AR * 0.72, 0.09, seg)  # asgemonteerde remschijven
+
+def door_leaf(M):
+    w, h = 0.65, C['doorH']; c = COL['body']
+    box(M, 'paint', 0, 0, 0, w * 2, h, 0.035, col=c)
+    ring = rrect_pts(-w + 0.14, w - 0.14, h * 0.05, h / 2 - 0.12, 0.08); n = len(ring)
+    M.add('glass', [(x, y, 0.019) for x, y in ring], [tuple(range(n))])
+    ring2 = rrect_pts(-w + 0.12, w - 0.12, h * 0.05 - 0.02, h / 2 - 0.10, 0.09)
+    M.add('rubber', [(x, y, 0.0185) for x, y in ring2] + [(x, y, 0.0185) for x, y in ring], [(i, (i + 1) % n, n + (i + 1) % n, n + i) for i in range(n)])
+    box(M, 'black', 0, 0, 0.019, 0.025, h - 0.06, 0.01)
+    if C['stripes']:
+        s = C['stripes'][0]
+        if s['y'] + s['h'] > C['doorY']: box(M, 'paint', 0, -h / 2 + max(0, s['y'] - C['doorY']) + s['h'] / 2, 0.0185, w * 2, s['h'], 0.004, col=srgb(s['c']))
+
+# ------------------------------------------------------------------ opbouw per LOD
+def empty(name, parent=None):
+    o = bpy.data.objects.new(name, None); scn.collection.objects.link(o); o.parent = parent; return o
+
+root = empty(TID + ':' + CODE)
+LODS = []
+for lod, (nring, dx) in enumerate(((192, 0.25), (64, 0.8), (24, 3.0))):
+    grp = empty('LOD%d' % lod, root); M = Mesh()
+    build_body(M, nring, dx, lod)
+    objs = M.build('body%d' % lod, grp)
+    body_obj = [o for o in objs if o.data.materials[0].name == 'paint'][0]
+    if WINS and lod == 0:  # echte raamopeningen (boolean)
+        cut = window_cutters(); mod = body_obj.modifiers.new('ramen', 'BOOLEAN'); mod.operation = 'DIFFERENCE'; mod.object = cut; mod.solver = 'EXACT'
+        bpy.context.view_layer.objects.active = body_obj; bpy.ops.object.modifier_apply(modifier='ramen'); bpy.data.objects.remove(cut)
+    D = Mesh(); window_details(D, lod); windscreen(D, lod); door_frames(D, lod); roof_equipment(D, lod); underframe(D, lod); gangway(D, lod); coupler(D, lod)
+    for i, xb in enumerate(C['bogies']): bogie(D, xb, lod, leading=cabCar and xb == max(C['bogies']))
+    objs += D.build('det%d' % lod, grp)
+    LODS.append((grp, objs))
+
+ws = empty('WHEELSET', root); M = Mesh(); wheelset(M); M.build('ws', ws)
+if C['doors']: dr = empty('DOOR', root); M = Mesh(); door_leaf(M); M.build('door', dr)
+
+# ------------------------------------------------------------------ omgevingsocclusie in de vertexkleuren (Cycles-bake, LOD0)
+if not NOBAKE:
+    scn.render.engine = 'CYCLES'; scn.cycles.samples = 48; scn.cycles.device = 'CPU'
+    world = bpy.data.worlds.new('w'); scn.world = world
+    for ob in LODS[0][1]:
+        me = ob.data
+        if not me.color_attributes.get('Col'): continue
+        ao = me.color_attributes.new('AO', 'FLOAT_COLOR', me.color_attributes['Col'].domain); me.color_attributes.active_color = ao
+        for o in bpy.context.view_layer.objects: o.select_set(False)
+        ob.select_set(True); bpy.context.view_layer.objects.active = ob
+        # alleen LOD0 + wielstellen zichtbaar voor de occlusie
+        for g, os_ in LODS[1:]:
+            for o in os_: o.hide_render = True
+        bpy.ops.object.bake(type='AO', target='VERTEX_COLORS', margin=0)
+        col = me.color_attributes['Col']
+        for i in range(len(col.data)):
+            a = ao.data[i].color[0]; k = 0.35 + 0.65 * min(1.0, a * 1.08)
+            c = col.data[i].color; col.data[i].color = (c[0] * k, c[1] * k, c[2] * k, 1)
+        me.color_attributes.remove(me.color_attributes['AO']); me.color_attributes.active_color = me.color_attributes['Col']
+    for g, os_ in LODS[1:]:
+        for o in os_: o.hide_render = False
+
+# ------------------------------------------------------------------ extras + export
+tri = lambda objs: sum(sum(len(p.vertices) - 2 for p in o.data.polygons) for o in objs)
+extras = {'id': TID + ':' + CODE, 'train': TID, 'car': CODE, 'name': S['name'], 'lengthM': L, 'widthM': W, 'heightM': round(BY + H, 3),
+          'lods': [{'name': 'LOD%d' % i, 'triangles': tri(o), 'switchM': [0, 70, 220][i]} for i, (g, o) in enumerate(LODS)],
+          'lights': LY.get('lights') or {'w': [], 'r': []}, 'noseStartX': xN, 'cabEye': LY.get('cabEye'), 'wheelR': AR, 'bogies': C['bogies'], 'wb': WB,
+          'windows': WINS, 'doors': [{'x': dx, 'y': BY + C['doorY'], 'h': C['doorH'], 'w': 1.3, 'z': round(W / 2 + 0.018, 3)} for dx in C['doors']],
+          'license': 'CC0-1.0', 'copyright': 'RailWorld Europe – eigen model (CC0)', 'blender': bpy.app.version_string,
+          'provenance': 'Eigen model, gebouwd met Blender (tools/blender/train98.py); vorm benaderd uit openbare foto\'s, maten uit data/trains.json. Geen externe 3D-data.'}
+root['rw98'] = json.dumps(extras)
+bpy.ops.export_scene.gltf(filepath=OUT, export_format='GLB', use_selection=False, export_extras=True, export_yup=True, export_apply=True,
+                          export_colors=True, export_normals=True, export_materials='EXPORT', export_cameras=False, export_lights=False)
+print('RW98 OK', OUT, [l['triangles'] for l in extras['lods']])
+
+if PREVIEW:  # snelle controlebeelden (Cycles, CPU): driekwart voor + zijkant
+    for g, os_ in LODS[1:]:
+        for o in os_: o.hide_render = True
+    scn.render.engine = 'CYCLES'; scn.cycles.samples = 24; scn.cycles.use_denoising = False; scn.render.resolution_x = 1280; scn.render.resolution_y = 720
+    w = bpy.data.worlds.new('sky') if not scn.world else scn.world; scn.world = w; w.use_nodes = True; w.node_tree.nodes['Background'].inputs['Color'].default_value = (0.55, 0.62, 0.72, 1); w.node_tree.nodes['Background'].inputs['Strength'].default_value = 1.0
+    sun = bpy.data.objects.new('sun', bpy.data.lights.new('sun', 'SUN')); sun.data.energy = 3.5; sun.rotation_euler = (math.radians(50), 0, math.radians(30)); scn.collection.objects.link(sun)
+    gp = bpy.data.meshes.new('g'); gp.from_pydata([(-60, -60, 0), (60, -60, 0), (60, 60, 0), (-60, 60, 0)], [], [(0, 1, 2, 3)]); go = bpy.data.objects.new('g', gp); scn.collection.objects.link(go)
+    gm = bpy.data.materials.new('gm'); gm.use_nodes = True; gm.node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value = (0.25, 0.24, 0.22, 1); go.data.materials.append(gm)
+    for bx in C['bogies']:  # wielstellen op hun plaats voor het beeld
+        for ax in (-WB, WB):
+            for o in [o for o in bpy.data.objects if o.parent and o.parent.name == 'WHEELSET']:
+                c = o.copy(); c.parent = None; c.location = (bx + ax, 0, AR); scn.collection.objects.link(c)
+    cam = bpy.data.objects.new('cam', bpy.data.cameras.new('cam')); scn.collection.objects.link(cam); scn.camera = cam; cam.data.lens = 35
+    for tag, loc, tgt in (('front', (L / 2 + 9, -7.5, 2.6), (L / 2 - 4, 0, 1.8)), ('side', (0, -14, 2.2), (0, 0, 1.8)), ('bogie', (C['bogies'][0] + 1.5, -4.2, 0.9), (C['bogies'][0], 0, 0.6)), ('roof', (xN - 4, -5, BY + H + 2.2), (xN + 0.5, 0, BY + H - 0.3))):
+        cam.location = loc; d = Vector(tgt) - Vector(loc); cam.rotation_euler = d.to_track_quat('-Z', 'Y').to_euler()
+        scn.render.filepath = PREVIEW.replace('.png', '_' + tag + '.png'); bpy.ops.render.render(write_still=True)
+    print('RW98 PREVIEW', PREVIEW)

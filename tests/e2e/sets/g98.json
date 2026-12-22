@@ -1,0 +1,11 @@
+[["oostende-brussel","nmbs_m7","oostende",["chase","drone","tr:front","tr:side","cab","desk","int:1:1","st:oostende:platform","st:oostende:aerial","st:oostende:head"],1,{"hour":13,"traffic":true}],
+ ["oostende-brussel","nmbs_am08","brugge",["tr:front","tr:side","cab","desk","st:brugge:platform","st:brugge:aerial","pos:16000:-14:1.7"],1,{"hour":13,"traffic":true}],
+ ["oostende-brussel","nmbs_m7","brussel-zuid",["st:brussel-zuid:platform","st:brussel-zuid:head"],-1,{"hour":13,"traffic":true}],
+ ["koeln-frankfurt","ice408","koln-hbf",["tr:front","tr:side","cab","desk","st:koln-hbf:platform","st:koln-hbf:aerial","look:9700:28:7:9700:0:2"],1,{"hour":13,"traffic":true}],
+ ["koeln-frankfurt","ice408","frankfurt-main-hbf",["st:frankfurt-main-hbf:platform","st:frankfurt-main-hbf:head"],-1,{"hour":13,"traffic":true}],
+ ["koeln-frankfurt","ice408","siegburg-bonn",["look:90000:9:3:89700:0:3","look:71300:6:2.2:71000:0:5","look:31080:0:4:30900:0:3"],1,{"hour":13}],
+ ["hamburg-hannover","ice4","hamburg-hbf",["chase","drone"],1,{"hour":10,"traffic":true}],
+ ["albula","rhb_allegra","chur",["chase","drone"],1,{"hour":13}],
+ ["oostende-brussel","nmbs_m7","oostende",["cab","desk","chase","tr:front","st:oostende:platform"],1,{"hour":22.5,"traffic":true}],
+ ["oostende-brussel","nmbs_m7","oostende",["cab","chase"],1,{"hour":14,"weather":"heavyRain","traffic":true}],
+ ["oostende-brussel","nmbs_m7","oostende",["chase","drone"],1,{"hour":12,"weather":"snow","season":"winter","traffic":true}]]
