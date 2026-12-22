@@ -1,4 +1,4 @@
-# Testoverzicht – RAILWORLD EUROPE 9.8 (branch `realism-immersion-98`; oudere secties onderaan)
+# Testoverzicht – RAILWORLD EUROPE 9.8 (`main`, tag `v9.8.0`; oudere secties onderaan)
 
 ## 9.8 Realism & Immersion – grafische fase (2026-12-22, ontwikkelcontainer, SwiftShader; mobiel = emulatie)
 
@@ -7,7 +7,7 @@ Wheaterflow-server is niet aangeraakt.
 
 | Onderdeel | Resultaat | Bron |
 |---|---|---|
-| Unit- en integratietests (`npm test`) | 592/592 geslaagd (na de laatste codewijziging) | `npm test` |
+| Unit- en integratietests (`npm test`) | 598/598 geslaagd (na de laatste codewijziging) | `npm test` |
 | Nieuwe regressietests grafische fase (`tests/graphics98.test.mjs`) | 7/7: GLB-structuur, LOD's en SHA-256 van de nieuwe modellen, perroninrichting, cabinenachtstand + eigen paneelmateriaal, terreinmacro GLSL+TSL, gevels, materialenbibliotheek, waterkaart | idem |
 | Platformserver (accounts, licenties, bestellingen, cloud saves, downloads) | 52/52 | `reg98/summary.log` |
 | Multiplayerserver | 11/11 | idem |
@@ -24,6 +24,8 @@ Wheaterflow-server is niet aangeraakt.
 | Mobiel (`mobile95`, emulatie) | geslaagd in WebGL2 en WebGPU | `reg98/` |
 | Geheugen bij lange rit (`mem971`) | geslaagd: WebGL2 12 min, WebGPU 6 min (geometrie, texturen, heap stabiel) | `reg98/` |
 | Sandbox-update 9.8 → rollback → update (`/srv/railworld`, container) | 3× rc=0; accounts, licenties, bestellingen, cloud saves, downloads, mailuitvoer, MP-instellingen (uit) en ondertekeningssleutel identiek vóór/na | `sandbox-graphics/` |
+| Routegegevens-update zonder volledige release (`route-data-update.sh`, sandbox) | 2× bijwerken + 2× terugdraaien rc=0; route en manifest correct gewisseld; alle gebruikersgegevens identiek; verkeerde versie en gemanipuleerd pakket geweigerd | `routedata/` |
+| Routegegevens-tool (`tests/routedata98.test.mjs`) | 5/5: bouwen, controleren, installeren, terugzetten, weigeren bij codewijziging of verouderd manifest | `npm test` (598/598) |
 | Visuele vergelijking 9.7.1 ↔ 9.8, 44 standpunten | WebGL2 en echt WebGPU (`backend: webgpu` gecontroleerd), geen renderfouten | `docs/visual-9.8/` |
 | Renderbelasting per profiel | zie PERFORMANCE.md (geen fps-claims) | `perf98/` |
 

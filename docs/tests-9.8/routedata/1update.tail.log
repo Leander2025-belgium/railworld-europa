@@ -1,0 +1,12 @@
+ Container railworld-db-1 Healthy 
+ Container railworld-api-1 Starting 
+ Container railworld-backup-1 Starting 
+ Container railworld-api-1 Started 
+ Container railworld-api-1 Waiting 
+ Container railworld-backup-1 Started 
+ Container railworld-api-1 Healthy 
+ Container railworld-web-1 Starting 
+ Container railworld-web-1 Started 
+  OK    update geslaagd: release 20261222-194758 actief
+[railworld] oude release verwijderd: 20261222-101200
+rc=0

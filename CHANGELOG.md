@@ -1,6 +1,15 @@
 # Changelog
 
-## 9.8 – REALISM & IMMERSION (branch `realism-immersion-98`; niet gemerged, geen productie-update, geen publieke ZIP)
+## 9.8 – REALISM & IMMERSION (met toestemming van de eigenaar naar `main` gemerged op 2026-12-22, tag `v9.8.0`; geen productie-update, volledige ZIP alleen als concept-release)
+
+### Uitlevering
+- **Routegegevens-update zonder volledige release** (`tools/routedata/routedata.mjs`, workflow "Routegegevens: pakket",
+  `deploy/scripts/route-data-update.sh`): later geïmporteerde OSM-routes worden als klein, met SHA-256 gecontroleerd pakket
+  geïnstalleerd, op de server als nieuwe, terugdraaibare release. Alleen routebestanden en het pakketmanifest zijn toegestaan.
+  Database, sleutels en saves worden niet aangeraakt. Uitleg: `docs/UPDATE-98.md` §5.
+- Workflow "Release: full ZIP": te bouwen vanaf een tag of commit (`ref`) en standaard als **concept** (draft), dus niet openbaar.
+- De OSM-importworkflow draait nooit meer op `main`.
+- 9.7.1 blijft als volledige herstelversie beschikbaar: tag `v9.7.1` en branch `continuous-journey-971`.
 Testresultaten en beelden: `docs/tests-9.8/` en `TESTS.md`. Alles hieronder is gebouwd en getest. Waar iets een model of een
 benadering is (en geen meting of opname), staat dat er uitdrukkelijk bij.
 
@@ -127,7 +136,7 @@ Vijf gebieden, allemaal eigen werk; geen nieuwe externe assets of bibliotheken. 
   met dezelfde waarden in WebGL2 en WebGPU.
 - **Niet veranderd in deze fase:** bovenleiding, bruggen, tunnels (verlichting bestond al), wissels; zie `LIMITATIONS.md`.
 
-## 9.7.1 – CONTINUOUS JOURNEY & STABILITY (gemerged naar `main`; geen publieke volledige ZIP)
+## 9.7.1 – CONTINUOUS JOURNEY & STABILITY (tag `v9.7.1`; via de 9.8-merge in `main` opgenomen; geen publieke volledige ZIP)
 Upgrade en terugdraaien: `docs/UPDATE-971.md`. Testresultaten en beelden: `docs/tests-9.7.1/`.
 - Na de eerste merge gevonden: `data/packs/manifest.json` had een verouderde SHA-256 voor `src/passengers/trainPax.js` (Asset Streaming zou dat bestand weigeren). Manifest opnieuw gegenereerd; `tests/packs90.test.mjs` controleert nu ook het `core`-pakket.
 

@@ -1,0 +1,4 @@
+files/data/routes/oostende-brussel.json: FAILED
+sha256sum: WARNING: 1 computed checksum did NOT match
+[railworld] SHA-256-controle van het pakket mislukt
+rc=1

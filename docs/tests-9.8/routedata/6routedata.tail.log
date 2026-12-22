@@ -1,0 +1,12 @@
+ Container railworld-web-1 Recreate 
+ Container railworld-web-1 Recreated 
+ Container railworld-db-1 Waiting 
+ Container railworld-db-1 Healthy 
+ Container railworld-api-1 Starting 
+ Container railworld-api-1 Started 
+ Container railworld-api-1 Waiting 
+ Container railworld-api-1 Healthy 
+ Container railworld-web-1 Starting 
+ Container railworld-web-1 Started 
+  OK    routegegevens actief in release 20261222-195158 (1 routes); terug: sudo /srv/railworld/scripts/rollback.sh 20261222-194758
+rc=0

@@ -1,4 +1,32 @@
-# Bekende beperkingen – RAILWORLD EUROPE 9.8 (branch `realism-immersion-98`; oudere secties onderaan)
+# Bekende beperkingen – RAILWORLD EUROPE 9.8 (`main`, tag `v9.8.0`; oudere secties onderaan)
+
+## Open voor 9.9 (resterende beperkingen van 9.8)
+
+**Gegevens**
+- OSM-kilometerpalen en -wissels voor de resterende 80 routebestanden. Dit kan al vóór 9.9 als routegegevens-update zonder volledige release:
+  - databranch `routedata-98`;
+  - workflow "Routegegevens: pakket";
+  - op de server `scripts/route-data-update.sh`.
+  - Zie `docs/UPDATE-98.md` §5.
+- Afbuigende sporen en stationssporen uit OSM-wisselhoeken opbouwen, in plaats van de schematische lay-out.
+- Geen eigen geluidsopnames. Reizigersvraag niet geijkt op tellingen. Fysica en spoorstaaftoestand zijn modellen zonder meetdata per treintype.
+
+**Grafisch**
+- Blender-modellen voor meer treinen dan M7, AM08 en ICE 3neo.
+- Pantograaf, deuren en lampen als Blender-onderdelen.
+- Cabine ICE 3neo/ICE 408: het zicht is smaller dan in 9.7.1, omdat de voorruit uit het GLB-model komt; nakijken op echte schermen.
+- Knoppenbanken en plafondschakelaars in de cabine zijn decor. Ze moeten nog bedienbaar worden.
+- Perroninrichting per station: nu een vast ritme van 16 m.
+- Hagen en waterranden volgen het 8 m-landgebruiksraster: trapvormige randen en ontbrekende hagen tussen gelijke percelen.
+- Ongewijzigd sinds 9.7.1: bovenleiding, tunnelportalen, bruggen, wissels en dwarsliggers.
+- WebGPU: verre gebouwen 's nachts te licht (bijna wit). Al zo in 9.7.1; oorzaak niet gevonden.
+
+**Getest en niet getest**
+- Niets is bekeken of gemeten op echte hardware: MacBook Air M4, HP ProBook, telefoons en Safari. Alles kwam uit SwiftShader en emulatie.
+  Prestaties zijn alleen als renderbelasting gemeten (draw calls, driehoeken), niet in FPS.
+- Geen productie-update. `update.sh`, `rollback.sh` en `route-data-update.sh` zijn alleen in de sandbox (`/srv/railworld`, ontwikkelcontainer) getest.
+- Openbare Overpass-servers zijn een externe afhankelijkheid. Bij storingen faalt de import; dat is zichtbaar in de workflowlog, maar wordt niet automatisch hersteld.
+- Geen echte SMTP-verzending getest. Echte betalingen en publieke multiplayer blijven uit tot de eigenaar ze bewust aanzet.
 
 ## 9.8 REALISM & IMMERSION: wat een model is, wat ontbreekt
 
