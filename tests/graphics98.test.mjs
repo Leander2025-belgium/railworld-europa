@@ -66,3 +66,8 @@ test('9.8 materialenbibliotheek: ballast grijs, beton en donker beton blijven ge
   for (const k of ["ballast: ['ballast'", "concrete: ['concrete'", "concreteDark: ['concrete'", "paving: ['paving'"]) assert.ok(code.includes(k), k + ' moet buiten commentaar staan');
   assert.match(code, /ballast: \['ballast', \{ rgb: \[/);
 });
+
+test('9.8 geen code achter een regelcommentaar op 9.8-regels (waterkaart wordt gekloond en herhaald)', () => {
+  const src = fs.readFileSync('src/city/cityAssets.js', 'utf8'); const line = src.split('\n').find(l => l.includes('waterNormal()'));
+  const code = line.replace(/\/\*.*?\*\//g, '').replace(/\/\/.*$/, ''); assert.ok(code.includes('RepeatWrapping'), 'kloon/herhaling staat in commentaar');
+});
