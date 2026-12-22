@@ -22,7 +22,9 @@ function plateTex() { // antislip-traanplaat voor de vloer
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(6, 6); return t;
 }
 export function buildCab98(cab, spec, o) {
-  const { ex, ey, ez, CW, wx, panel, dark, add } = o; const g = cab.group; const lit = []; cab.night98 = lit;
+  const { ex, ey, ez, CW, wx, dark, add } = o;
+  // eigen kopie van het (gedeelde) paneelmateriaal: korrel en nachtgloed mogen niet lekken naar cabines van andere treinen
+  const panel = o.panel.clone(); cab.panelShared98 = o.panel; const g = cab.group; const lit = []; cab.night98 = lit;
   const be = /^nmbs/.test(spec.id), ice = /^ice/.test(spec.id);
   // materialen
   panel.normalMap = grainTex(); panel.normalScale = new THREE.Vector2(0.25, 0.25); panel.roughness = 0.62; panel.needsUpdate = true;
@@ -32,6 +34,8 @@ export function buildCab98(cab, spec, o) {
   add(new THREE.BoxGeometry(0.02, 0.02, CW - 0.16), alu, ex + 0.98, ey - 0.25, 0);
   const led = new THREE.MeshStandardMaterial({ color: 0x1a1410, emissive: 0xffa040, emissiveIntensity: 0, roughness: 0.6 }); lit.push({ m: led, k: 1.6 });
   add(new THREE.BoxGeometry(0.012, 0.008, CW - 0.4), led, ex + 0.95, ey - 0.275, 0);
+  // 9.8: tweede amber strip op de achterrand van de lessenaar (zichtbaar vanaf de stoel) + instrumentgloed op het paneel ('s nachts)
+  add(new THREE.BoxGeometry(0.01, 0.006, CW - 0.7), led, ex + 0.31, ey - 0.55 + 0.01 * 0.15 + 0.008, 0); cab.panel98 = panel; panel.emissive = new THREE.Color(0x18202c); panel.emissiveIntensity = 0;
   // schermranden + softkeys rond de werkende schermen (snelheid, MFD's)
   for (const sc of [cab.speedo, cab.mfd1, cab.mfd2].filter(Boolean)) { const m = sc.m, p = m.geometry.parameters; const b = new THREE.Mesh(new THREE.BoxGeometry(p.width + 0.05, p.height + 0.07, 0.018), bezel);
     b.position.copy(m.position); b.quaternion.copy(m.quaternion); b.translateZ(-0.011); g.add(b);
@@ -74,5 +78,7 @@ export function buildCab98(cab, spec, o) {
 // nachtstand: dark 0..1, dim 0..1 (cabinedimmer), cabLight aan/uit
 export function nightCab98(cab, dark, dim, cabLight) {
   if (!cab.night98) return; for (const L of cab.night98) L.m.emissiveIntensity = (L.base ?? 0) + dark * L.k * (0.3 + 0.7 * dim);
+  if (cab.panelShared98) { const P = cab.panelShared98; cab.panelShared98 = null; cab.group?.traverse(m => { if (m.isMesh && m.material === P) m.material = cab.panel98; }); } // eenmalig, na de volledige opbouw
+  if (cab.panel98) cab.panel98.emissiveIntensity = dark * 0.5 * (0.3 + 0.7 * dim); // zwakke gloed van schermen en knoppen op de lessenaar
   if (cab.pool98) cab.pool98.intensity = (cabLight ? 1.6 : 0) * (0.4 + 0.6 * dark);
 }

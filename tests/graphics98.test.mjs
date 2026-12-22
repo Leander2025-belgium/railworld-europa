@@ -43,6 +43,11 @@ test('9.8 cabinedetail: vlaggenschiptreinen, nachtverlichting dimt mee', async (
   nightCab98(cab, 0, 1, false); assert.equal(m.emissiveIntensity, 0.1); assert.equal(cab.pool98.intensity, 0);
   nightCab98(cab, 1, 1, true); assert.ok(m.emissiveIntensity > 1); assert.ok(cab.pool98.intensity > 1);
   nightCab98(cab, 1, 0, true); assert.ok(m.emissiveIntensity < 0.5, 'dimmer');
+  // paneelmateriaal: eigen kopie (geen lek naar andere cabines), nachtgloed alleen 's nachts
+  const shared = { id: 'gedeeld' }, own = { emissiveIntensity: 0 }, mesh = { isMesh: true, material: shared };
+  const c2 = { night98: [], panel98: own, panelShared98: shared, group: { traverse: f => f(mesh) } };
+  nightCab98(c2, 0, 1, false); assert.equal(mesh.material, own); assert.equal(own.emissiveIntensity, 0); assert.equal(shared.emissiveIntensity, undefined);
+  nightCab98(c2, 1, 1, false); assert.ok(own.emissiveIntensity > 0.3);
 });
 
 test('9.8 terrein: macrodetail in beide renderers (GLSL en TSL)', () => {
