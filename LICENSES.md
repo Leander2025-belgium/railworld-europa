@@ -1,5 +1,24 @@
 # Licenties en bronnen
 
+## 9.8
+- **Treinmodellen M7, AM08, ICE 3neo (grafische fase):** eigen werk, gemaakt met Blender 4.0 (GPL-software; de uitvoer
+  van Blender valt niet onder de GPL) door `tools/blender/train98.py` uit de eigen treingegevens. Licentie van de modellen:
+  **CC0-1.0**, zoals de bestaande eigen treinmodellen (`assets/trains/manifest.json`). Geen externe 3D-bronnen, geen
+  foto's of tekeningen van derden. De vormen zijn vrije benaderingen, geen kopieën van fabrikantentekeningen.
+- **Overige grafische onderdelen van 9.8:** perroninrichting, cabinedetail, golf-normal map, gevels, gras en korrel- en
+  traanplaattexturen zijn in code gegenereerd (canvas/geometrie), eigen werk. Bestaande CC0-scans (Poly Haven/ambientCG)
+  worden alleen anders gekleurd (ballast). Blender wordt niet meegeleverd.
+- **Geluid:** 8 nieuwe opnames van Wikimedia Commons, 18 in totaal.
+  - Alle licenties: CC0, publiek domein of CC BY (met naamsvermelding in `assets/audio/manifest.json` en in het spel). Geen share-alike.
+  - `tools/audio/verify_licenses.py` controleert per opname licentie, auteur, bron-URL en SHA-256; de workflow `audio-license-verify.yml` controleert ook online bij Commons.
+  - Laatste run: 18 opnames, 0 problemen.
+- **Kilometerpalen en wissels:**
+  - Afgeleid uit OpenStreetMap (`railway=milestone`, `railway=switch`) via de Overpass API (`tools/osm/trackside98.mjs`).
+  - Licentie: **© OpenStreetMap-bijdragers, ODbL 1.0**. De bron staat in elk routebestand (`tracksideSource`).
+- **Weer:** Wheaterflow-velden komen van de eigen server van de eigenaar, via de Live Hub. Er is geen nieuwe externe databron.
+- **Geen nieuwe bibliotheken.**
+- **Commerciële licenties:** de commerciële bruikbaarheid van alle assets moet vóór echte betalingen door de eigenaar gecontroleerd worden; dat is ongewijzigd. ODbL vereist naamsvermelding en share-alike voor afgeleide databanken.
+
 ## 9.7
 P0/P1: geen nieuwe externe assets, bibliotheken of databronnen. Het koplampprofiel wordt in de code berekend
 (`src/rendering/headlightBeam.js`); de reizigersvraag is een eigen model, geen externe dataset.

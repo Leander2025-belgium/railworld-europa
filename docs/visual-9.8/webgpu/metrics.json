@@ -1,0 +1,684 @@
+{
+ "renderer": "webgpu",
+ "standpunten": 44,
+ "samenvatting": {
+  "detail": {
+   "v971": 0.0593,
+   "v98": 0.0652,
+   "wijziging_pct": 9.9
+  },
+  "fijn": {
+   "v971": 0.168,
+   "v98": 0.1801,
+   "wijziging_pct": 7.2
+  },
+  "kleur": {
+   "v971": 5.1647,
+   "v98": 5.2678,
+   "wijziging_pct": 2.0
+  },
+  "verschil_gem": 0.0577
+ },
+ "per_standpunt": [
+  {
+   "shot": "01_oostende-brussel_chase",
+   "jpg": "01_oostende-brussel_chase.jpg",
+   "v971": {
+    "detail": 0.0798,
+    "fijn": 0.2147,
+    "kleur": 5.701
+   },
+   "v98": {
+    "detail": 0.0897,
+    "fijn": 0.2368,
+    "kleur": 5.823
+   },
+   "verschil": 0.0273
+  },
+  {
+   "shot": "02_oostende-brussel_drone",
+   "jpg": "02_oostende-brussel_drone.jpg",
+   "v971": {
+    "detail": 0.051,
+    "fijn": 0.1379,
+    "kleur": 5.51
+   },
+   "v98": {
+    "detail": 0.0588,
+    "fijn": 0.1523,
+    "kleur": 5.805
+   },
+   "verschil": 0.0321
+  },
+  {
+   "shot": "03_oostende-brussel_tr-front",
+   "jpg": "03_oostende-brussel_tr-front.jpg",
+   "v971": {
+    "detail": 0.0775,
+    "fijn": 0.2062,
+    "kleur": 5.257
+   },
+   "v98": {
+    "detail": 0.0832,
+    "fijn": 0.2273,
+    "kleur": 5.466
+   },
+   "verschil": 0.0227
+  },
+  {
+   "shot": "04_oostende-brussel_tr-side",
+   "jpg": "04_oostende-brussel_tr-side.jpg",
+   "v971": {
+    "detail": 0.0521,
+    "fijn": 0.1235,
+    "kleur": 5.033
+   },
+   "v98": {
+    "detail": 0.0462,
+    "fijn": 0.1215,
+    "kleur": 5.425
+   },
+   "verschil": 0.0915
+  },
+  {
+   "shot": "05_oostende-brussel_cab",
+   "jpg": "05_oostende-brussel_cab.jpg",
+   "v971": {
+    "detail": 0.0542,
+    "fijn": 0.1465,
+    "kleur": 5.274
+   },
+   "v98": {
+    "detail": 0.0628,
+    "fijn": 0.1644,
+    "kleur": 5.267
+   },
+   "verschil": 0.039
+  },
+  {
+   "shot": "06_oostende-brussel_desk",
+   "jpg": "06_oostende-brussel_desk.jpg",
+   "v971": {
+    "detail": 0.0488,
+    "fijn": 0.1426,
+    "kleur": 5.072
+   },
+   "v98": {
+    "detail": 0.0573,
+    "fijn": 0.1614,
+    "kleur": 5.103
+   },
+   "verschil": 0.0332
+  },
+  {
+   "shot": "07_oostende-brussel_int-1-1",
+   "jpg": "07_oostende-brussel_int-1-1.jpg",
+   "v971": {
+    "detail": 0.0165,
+    "fijn": 0.0528,
+    "kleur": 4.312
+   },
+   "v98": {
+    "detail": 0.0185,
+    "fijn": 0.0556,
+    "kleur": 4.842
+   },
+   "verschil": 0.0799
+  },
+  {
+   "shot": "08_oostende-brussel_st-oostende-platform",
+   "jpg": "08_oostende-brussel_st-oostende-platform.jpg",
+   "v971": {
+    "detail": 0.0777,
+    "fijn": 0.2361,
+    "kleur": 5.691
+   },
+   "v98": {
+    "detail": 0.0866,
+    "fijn": 0.2563,
+    "kleur": 5.737
+   },
+   "verschil": 0.0511
+  },
+  {
+   "shot": "09_oostende-brussel_st-oostende-aerial",
+   "jpg": "09_oostende-brussel_st-oostende-aerial.jpg",
+   "v971": {
+    "detail": 0.0577,
+    "fijn": 0.1781,
+    "kleur": 6.023
+   },
+   "v98": {
+    "detail": 0.0637,
+    "fijn": 0.1848,
+    "kleur": 6.258
+   },
+   "verschil": 0.0204
+  },
+  {
+   "shot": "10_oostende-brussel_st-oostende-head",
+   "jpg": "10_oostende-brussel_st-oostende-head.jpg",
+   "v971": {
+    "detail": 0.0564,
+    "fijn": 0.1435,
+    "kleur": 5.424
+   },
+   "v98": {
+    "detail": 0.0617,
+    "fijn": 0.1493,
+    "kleur": 5.774
+   },
+   "verschil": 0.0289
+  },
+  {
+   "shot": "11_oostende-brussel_tr-front",
+   "jpg": "11_oostende-brussel_tr-front.jpg",
+   "v971": {
+    "detail": 0.0545,
+    "fijn": 0.1493,
+    "kleur": 5.619
+   },
+   "v98": {
+    "detail": 0.0592,
+    "fijn": 0.1598,
+    "kleur": 5.672
+   },
+   "verschil": 0.0302
+  },
+  {
+   "shot": "12_oostende-brussel_tr-side",
+   "jpg": "12_oostende-brussel_tr-side.jpg",
+   "v971": {
+    "detail": 0.0296,
+    "fijn": 0.0646,
+    "kleur": 4.761
+   },
+   "v98": {
+    "detail": 0.0269,
+    "fijn": 0.0703,
+    "kleur": 5.187
+   },
+   "verschil": 0.1063
+  },
+  {
+   "shot": "13_oostende-brussel_cab",
+   "jpg": "13_oostende-brussel_cab.jpg",
+   "v971": {
+    "detail": 0.0531,
+    "fijn": 0.1333,
+    "kleur": 5.352
+   },
+   "v98": {
+    "detail": 0.0614,
+    "fijn": 0.1509,
+    "kleur": 5.342
+   },
+   "verschil": 0.0518
+  },
+  {
+   "shot": "14_oostende-brussel_desk",
+   "jpg": "14_oostende-brussel_desk.jpg",
+   "v971": {
+    "detail": 0.0516,
+    "fijn": 0.138,
+    "kleur": 5.462
+   },
+   "v98": {
+    "detail": 0.0601,
+    "fijn": 0.1585,
+    "kleur": 5.438
+   },
+   "verschil": 0.0668
+  },
+  {
+   "shot": "15_oostende-brussel_st-brugge-platform",
+   "jpg": "15_oostende-brussel_st-brugge-platform.jpg",
+   "v971": {
+    "detail": 0.0614,
+    "fijn": 0.1917,
+    "kleur": 5.366
+   },
+   "v98": {
+    "detail": 0.0669,
+    "fijn": 0.204,
+    "kleur": 5.524
+   },
+   "verschil": 0.0536
+  },
+  {
+   "shot": "16_oostende-brussel_st-brugge-aerial",
+   "jpg": "16_oostende-brussel_st-brugge-aerial.jpg",
+   "v971": {
+    "detail": 0.0606,
+    "fijn": 0.198,
+    "kleur": 5.882
+   },
+   "v98": {
+    "detail": 0.0662,
+    "fijn": 0.2049,
+    "kleur": 6.087
+   },
+   "verschil": 0.0256
+  },
+  {
+   "shot": "17_oostende-brussel_pos-16000--14-1.7",
+   "jpg": "17_oostende-brussel_pos-16000--14-1.7.jpg",
+   "v971": {
+    "detail": 0.0553,
+    "fijn": 0.1565,
+    "kleur": 5.563
+   },
+   "v98": {
+    "detail": 0.0677,
+    "fijn": 0.1984,
+    "kleur": 6.0
+   },
+   "verschil": 0.0695
+  },
+  {
+   "shot": "18_oostende-brussel_st-brussel-zuid-platform",
+   "jpg": "18_oostende-brussel_st-brussel-zuid-platform.jpg",
+   "v971": {
+    "detail": 0.0541,
+    "fijn": 0.149,
+    "kleur": 5.519
+   },
+   "v98": {
+    "detail": 0.0539,
+    "fijn": 0.1587,
+    "kleur": 5.737
+   },
+   "verschil": 0.0793
+  },
+  {
+   "shot": "19_oostende-brussel_st-brussel-zuid-head",
+   "jpg": "19_oostende-brussel_st-brussel-zuid-head.jpg",
+   "v971": {
+    "detail": 0.0993,
+    "fijn": 0.2712,
+    "kleur": 5.187
+   },
+   "v98": {
+    "detail": 0.106,
+    "fijn": 0.2779,
+    "kleur": 5.399
+   },
+   "verschil": 0.0158
+  },
+  {
+   "shot": "20_koeln-frankfurt_tr-front",
+   "jpg": "20_koeln-frankfurt_tr-front.jpg",
+   "v971": {
+    "detail": 0.0886,
+    "fijn": 0.2121,
+    "kleur": 5.619
+   },
+   "v98": {
+    "detail": 0.0974,
+    "fijn": 0.227,
+    "kleur": 5.833
+   },
+   "verschil": 0.0764
+  },
+  {
+   "shot": "21_koeln-frankfurt_tr-side",
+   "jpg": "21_koeln-frankfurt_tr-side.jpg",
+   "v971": {
+    "detail": 0.041,
+    "fijn": 0.1031,
+    "kleur": 4.762
+   },
+   "v98": {
+    "detail": 0.0447,
+    "fijn": 0.1128,
+    "kleur": 5.275
+   },
+   "verschil": 0.1443
+  },
+  {
+   "shot": "22_koeln-frankfurt_cab",
+   "jpg": "22_koeln-frankfurt_cab.jpg",
+   "v971": {
+    "detail": 0.0487,
+    "fijn": 0.1387,
+    "kleur": 5.155
+   },
+   "v98": {
+    "detail": 0.0531,
+    "fijn": 0.1258,
+    "kleur": 5.196
+   },
+   "verschil": 0.142
+  },
+  {
+   "shot": "23_koeln-frankfurt_desk",
+   "jpg": "23_koeln-frankfurt_desk.jpg",
+   "v971": {
+    "detail": 0.0454,
+    "fijn": 0.1361,
+    "kleur": 5.063
+   },
+   "v98": {
+    "detail": 0.0526,
+    "fijn": 0.133,
+    "kleur": 4.859
+   },
+   "verschil": 0.1265
+  },
+  {
+   "shot": "24_koeln-frankfurt_st-koln-hbf-platform",
+   "jpg": "24_koeln-frankfurt_st-koln-hbf-platform.jpg",
+   "v971": {
+    "detail": 0.1096,
+    "fijn": 0.2903,
+    "kleur": 6.048
+   },
+   "v98": {
+    "detail": 0.1197,
+    "fijn": 0.3084,
+    "kleur": 6.216
+   },
+   "verschil": 0.1289
+  },
+  {
+   "shot": "25_koeln-frankfurt_st-koln-hbf-aerial",
+   "jpg": "25_koeln-frankfurt_st-koln-hbf-aerial.jpg",
+   "v971": {
+    "detail": 0.0809,
+    "fijn": 0.2507,
+    "kleur": 5.512
+   },
+   "v98": {
+    "detail": 0.0872,
+    "fijn": 0.2601,
+    "kleur": 5.934
+   },
+   "verschil": 0.0428
+  },
+  {
+   "shot": "26_koeln-frankfurt_look-9700-28-7-9700-0-2",
+   "jpg": "26_koeln-frankfurt_look-9700-28-7-9700-0-2.jpg",
+   "v971": {
+    "detail": 0.0511,
+    "fijn": 0.1419,
+    "kleur": 5.357
+   },
+   "v98": {
+    "detail": 0.0562,
+    "fijn": 0.1518,
+    "kleur": 5.647
+   },
+   "verschil": 0.0461
+  },
+  {
+   "shot": "27_koeln-frankfurt_st-frankfurt-main-hbf-platform",
+   "jpg": "27_koeln-frankfurt_st-frankfurt-main-hbf-platform.jpg",
+   "v971": {
+    "detail": 0.0761,
+    "fijn": 0.1918,
+    "kleur": 5.685
+   },
+   "v98": {
+    "detail": 0.0859,
+    "fijn": 0.2144,
+    "kleur": 5.979
+   },
+   "verschil": 0.1197
+  },
+  {
+   "shot": "28_koeln-frankfurt_st-frankfurt-main-hbf-head",
+   "jpg": "28_koeln-frankfurt_st-frankfurt-main-hbf-head.jpg",
+   "v971": {
+    "detail": 0.024,
+    "fijn": 0.05,
+    "kleur": 4.367
+   },
+   "v98": {
+    "detail": 0.0288,
+    "fijn": 0.0548,
+    "kleur": 4.554
+   },
+   "verschil": 0.0158
+  },
+  {
+   "shot": "29_koeln-frankfurt_look-90000-9-3-89700-0-3",
+   "jpg": "29_koeln-frankfurt_look-90000-9-3-89700-0-3.jpg",
+   "v971": {
+    "detail": 0.0584,
+    "fijn": 0.1886,
+    "kleur": 5.608
+   },
+   "v98": {
+    "detail": 0.0634,
+    "fijn": 0.2023,
+    "kleur": 5.634
+   },
+   "verschil": 0.0646
+  },
+  {
+   "shot": "30_koeln-frankfurt_look-71300-6-2.2-71000-0-5",
+   "jpg": "30_koeln-frankfurt_look-71300-6-2.2-71000-0-5.jpg",
+   "v971": {
+    "detail": 0.039,
+    "fijn": 0.1081,
+    "kleur": 6.017
+   },
+   "v98": {
+    "detail": 0.0443,
+    "fijn": 0.1334,
+    "kleur": 6.238
+   },
+   "verschil": 0.0311
+  },
+  {
+   "shot": "31_koeln-frankfurt_look-31080-0-4-30900-0-3",
+   "jpg": "31_koeln-frankfurt_look-31080-0-4-30900-0-3.jpg",
+   "v971": {
+    "detail": 0.0938,
+    "fijn": 0.2989,
+    "kleur": 6.165
+   },
+   "v98": {
+    "detail": 0.0967,
+    "fijn": 0.3206,
+    "kleur": 6.05
+   },
+   "verschil": 0.1416
+  },
+  {
+   "shot": "32_hamburg-hannover_chase",
+   "jpg": "32_hamburg-hannover_chase.jpg",
+   "v971": {
+    "detail": 0.0623,
+    "fijn": 0.1435,
+    "kleur": 5.009
+   },
+   "v98": {
+    "detail": 0.0677,
+    "fijn": 0.1566,
+    "kleur": 5.404
+   },
+   "verschil": 0.0376
+  },
+  {
+   "shot": "33_hamburg-hannover_drone",
+   "jpg": "33_hamburg-hannover_drone.jpg",
+   "v971": {
+    "detail": 0.0596,
+    "fijn": 0.1522,
+    "kleur": 5.798
+   },
+   "v98": {
+    "detail": 0.065,
+    "fijn": 0.1661,
+    "kleur": 6.056
+   },
+   "verschil": 0.0333
+  },
+  {
+   "shot": "34_albula_chase",
+   "jpg": "34_albula_chase.jpg",
+   "v971": {
+    "detail": 0.0817,
+    "fijn": 0.2088,
+    "kleur": 6.073
+   },
+   "v98": {
+    "detail": 0.0897,
+    "fijn": 0.224,
+    "kleur": 6.214
+   },
+   "verschil": 0.0198
+  },
+  {
+   "shot": "35_albula_drone",
+   "jpg": "35_albula_drone.jpg",
+   "v971": {
+    "detail": 0.0643,
+    "fijn": 0.1743,
+    "kleur": 5.303
+   },
+   "v98": {
+    "detail": 0.0702,
+    "fijn": 0.1842,
+    "kleur": 5.732
+   },
+   "verschil": 0.0241
+  },
+  {
+   "shot": "36_oostende-brussel_cab",
+   "jpg": "36_oostende-brussel_cab.jpg",
+   "v971": {
+    "detail": 0.0272,
+    "fijn": 0.0977,
+    "kleur": 3.837
+   },
+   "v98": {
+    "detail": 0.0313,
+    "fijn": 0.1019,
+    "kleur": 3.217
+   },
+   "verschil": 0.0467
+  },
+  {
+   "shot": "37_oostende-brussel_desk",
+   "jpg": "37_oostende-brussel_desk.jpg",
+   "v971": {
+    "detail": 0.0266,
+    "fijn": 0.0952,
+    "kleur": 3.372
+   },
+   "v98": {
+    "detail": 0.0308,
+    "fijn": 0.0983,
+    "kleur": 2.866
+   },
+   "verschil": 0.042
+  },
+  {
+   "shot": "38_oostende-brussel_chase",
+   "jpg": "38_oostende-brussel_chase.jpg",
+   "v971": {
+    "detail": 0.0484,
+    "fijn": 0.1585,
+    "kleur": 4.314
+   },
+   "v98": {
+    "detail": 0.0511,
+    "fijn": 0.1631,
+    "kleur": 3.954
+   },
+   "verschil": 0.0772
+  },
+  {
+   "shot": "39_oostende-brussel_tr-front",
+   "jpg": "39_oostende-brussel_tr-front.jpg",
+   "v971": {
+    "detail": 0.0985,
+    "fijn": 0.3628,
+    "kleur": 4.524
+   },
+   "v98": {
+    "detail": 0.1078,
+    "fijn": 0.3726,
+    "kleur": 3.461
+   },
+   "verschil": 0.0518
+  },
+  {
+   "shot": "40_oostende-brussel_st-oostende-platform",
+   "jpg": "40_oostende-brussel_st-oostende-platform.jpg",
+   "v971": {
+    "detail": 0.0454,
+    "fijn": 0.1339,
+    "kleur": 4.401
+   },
+   "v98": {
+    "detail": 0.0571,
+    "fijn": 0.1489,
+    "kleur": 3.895
+   },
+   "verschil": 0.0742
+  },
+  {
+   "shot": "41_oostende-brussel_cab",
+   "jpg": "41_oostende-brussel_cab.jpg",
+   "v971": {
+    "detail": 0.0459,
+    "fijn": 0.1423,
+    "kleur": 4.222
+   },
+   "v98": {
+    "detail": 0.0522,
+    "fijn": 0.152,
+    "kleur": 3.953
+   },
+   "verschil": 0.0419
+  },
+  {
+   "shot": "42_oostende-brussel_chase",
+   "jpg": "42_oostende-brussel_chase.jpg",
+   "v971": {
+    "detail": 0.0571,
+    "fijn": 0.1962,
+    "kleur": 4.802
+   },
+   "v98": {
+    "detail": 0.0647,
+    "fijn": 0.2164,
+    "kleur": 5.115
+   },
+   "verschil": 0.0249
+  },
+  {
+   "shot": "43_oostende-brussel_chase",
+   "jpg": "43_oostende-brussel_chase.jpg",
+   "v971": {
+    "detail": 0.0829,
+    "fijn": 0.2025,
+    "kleur": 4.304
+   },
+   "v98": {
+    "detail": 0.0921,
+    "fijn": 0.2205,
+    "kleur": 4.52
+   },
+   "verschil": 0.0327
+  },
+  {
+   "shot": "44_oostende-brussel_drone",
+   "jpg": "44_oostende-brussel_drone.jpg",
+   "v971": {
+    "detail": 0.061,
+    "fijn": 0.1794,
+    "kleur": 3.921
+   },
+   "v98": {
+    "detail": 0.0636,
+    "fijn": 0.1806,
+    "kleur": 4.096
+   },
+   "verschil": 0.0263
+  }
+ ]
+}

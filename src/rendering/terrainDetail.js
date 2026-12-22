@@ -47,6 +47,12 @@ const U = () => ({ tdA: { value: T.albedo }, tdN: { value: T.normal }, tdTile: {
 const GLSL = `
 uniform highp sampler2DArray tdA, tdN; uniform float tdTile[9]; uniform vec2 tdO; varying vec3 vTdW; varying vec3 vTdN;
 vec3 tdAlb(float l, vec2 p) { float t = tdTile[int(l)]; vec3 a = texture(tdA, vec3(p * t, l)).rgb; vec3 b = texture(tdA, vec3(vec2(p.y, -p.x) / 9.0, l)).rgb; return a * mix(vec3(1.0), b * 2.0, 0.45) * 2.0; }
+// 9.8: macrovariatie (waardenruis, 3 octaven 25–400 m) – breekt vlakke landgebruikkleuren en tegelherhaling op afstand
+float tdH(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+float tdVn(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(tdH(i), tdH(i + vec2(1.0, 0.0)), f.x), mix(tdH(i + vec2(0.0, 1.0)), tdH(i + vec2(1.0, 1.0)), f.x), f.y); }
+vec3 tdMacro(vec2 p, float far, float L) { float n = tdVn(p / 380.0) * 0.5 + tdVn(p / 95.0 + 3.7) * 0.3 + tdVn(p / 26.0 + 8.1) * 0.2;
+  float k = mix(0.14, 0.32, far); vec3 tint = L < 3.5 && L != 3.0 ? mix(vec3(1.05, 1.02, 0.9), vec3(0.9, 1.03, 0.95), n) : vec3(1.0);
+  return mix(vec3(1.0), tint * (1.0 + (n - 0.5) * 2.0 * k), 1.0); }
 vec3 tdNor(float l, vec2 p) { float t = tdTile[int(l)]; return texture(tdN, vec3(p * t, l)).xyz * 2.0 - 1.0; }
 `;
 // mt (uit osmFeatures/landMaterial): 0 geen OSM (kleur/helling) · 1 gras · 2 verhard/bebouwd · 3 water(oever) · 4 akker met rijen · 5 bos · 6 kale akker of zand · 7 rots
@@ -58,7 +64,8 @@ const FRAG = `
     float steep = 1.0 - smoothstep(0.62, 0.8, nW.y); // steile helling → rots (biplanair)
     vec2 sp = abs(nW.x) > abs(nW.z) ? vec2(tp.y, vTdW.y) : vec2(tp.x, vTdW.y);
     vec3 d0 = tdAlb(L0, tp); vec3 dr = steep > 0.01 ? tdAlb(4.0, sp) : vec3(1.0);
-    diffuseColor.rgb = vc * mix(vec3(1.0), mix(d0, dr, steep), fade * 0.92);
+    vec3 dM = tdAlb(L0, tp / 19.0); float far = 1.0 - fade; // 9.8: groot monster (scan op ±40 m) houdt structuur tot de horizon
+    diffuseColor.rgb = vc * mix(vec3(1.0), mix(d0, dr, steep), fade * 0.92) * mix(vec3(1.0), dM, 0.25 + 0.4 * far) * tdMacro(tp, far, L0);
     tdNw = mix(tdNor(L0, tp), tdNor(4.0, sp), steep); tdFade = fade; }
 `;
 const NORMAL = `

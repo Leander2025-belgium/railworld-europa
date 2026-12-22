@@ -1,16 +1,17 @@
 // Instellingen + grafische profielen (opgeslagen in localStorage).
+import { autoProfile, deviceInfo } from './perf98.js';
 export const PROFILES = {
   battery:   { clouds: 0, pixelRatio: 0.6,  shadows: 0,    smaa: false, bloom: false, gtao: false, view: 2400, ahead: 2600, behind: 900,  lateral: 500,  trees: 0.25, grass: 0,    buildings: 0.4,  texSize: 256, fog: 0.7, rainDrops: 800,  aiRender: 4, assets: 0.5, fpsCap: 30 },
   verylow:   { clouds: 0, pixelRatio: 0.5,  shadows: 0,    smaa: false, bloom: false, gtao: false, view: 2000, ahead: 2200, behind: 800,  lateral: 450,  trees: 0.15, grass: 0,    buildings: 0.3,  texSize: 256, fog: 0.65, rainDrops: 500, aiRender: 3, assets: 0 },
   low:       { clouds: 0, pixelRatio: 0.75, shadows: 0,    smaa: false, bloom: false, gtao: false, view: 3200, ahead: 3500, behind: 1200, lateral: 600,  trees: 0.35, grass: 0,    buildings: 0.55, texSize: 256, fog: 0.8, rainDrops: 1500, aiRender: 6, assets: 0.5 },
   medium:    { clouds: 12, pixelRatio: 1.0,  shadows: 1024, smaa: true,  bloom: false, gtao: false, view: 4800, ahead: 5000, behind: 1600, lateral: 800,  trees: 0.65, grass: 0.4,  buildings: 0.8,  texSize: 512, fog: 1.0, rainDrops: 3000, aiRender: 10, assets: 1 },
-  high:      { clouds: 20, pixelRatio: 1.5,  shadows: 2048, smaa: true,  bloom: true,  gtao: false, view: 6500, ahead: 6500, behind: 2000, lateral: 1000, trees: 0.9,  grass: 0.8,  buildings: 1.0,  texSize: 512, fog: 1.1, rainDrops: 5000, aiRender: 14, assets: 1 },
-  ultra:     { clouds: 28, pixelRatio: 1.75, shadows: 4096, smaa: true,  bloom: true,  gtao: true,  view: 8500, ahead: 8000, behind: 2500, lateral: 1200, trees: 1.0,  grass: 1.0,  buildings: 1.0,  texSize: 1024, fog: 1.2, rainDrops: 7000, aiRender: 20, assets: 1 },
+  high:      { clouds: 20, pixelRatio: 1.5,  shadows: 2048, smaa: true,  bloom: true,  gtao: false, view: 6500, ahead: 6500, behind: 2000, lateral: 1000, trees: 0.9,  grass: 0.8,  buildings: 1.0,  texSize: 512, fog: 1.1, rainDrops: 5000, aiRender: 14, grade: true, assets: 1 },
+  ultra:     { clouds: 28, pixelRatio: 1.75, shadows: 4096, smaa: true,  bloom: true,  gtao: true,  view: 8500, ahead: 8000, behind: 2500, lateral: 1200, trees: 1.0,  grass: 1.0,  buildings: 1.0,  texSize: 1024, fog: 1.2, rainDrops: 7000, aiRender: 20, grade: true, assets: 1 },
   cinematic: { clouds: 40, scan: '4k', pixelRatio: 2.0,  shadows: 4096, smaa: true,  bloom: true,  gtao: true,  view: 9500, ahead: 9000, behind: 3000, lateral: 1300, trees: 1.0,  grass: 1.0,  buildings: 1.0,  texSize: 1024, fog: 1.3, rainDrops: 9000, aiRender: 24, grade: true, assets: 1 },
   // 7.0: Apple Silicon (MacBook Air M4, passief gekoeld) en mobiel (iPhone/iPad, Safari). dynRes: dynamische resolutie actief.
   m4battery:  { clouds: 0, pixelRatio: 0.85, shadows: 0,    smaa: false, bloom: false, gtao: false, view: 2800, ahead: 3000, behind: 1000, lateral: 550,  trees: 0.35, grass: 0,   buildings: 0.55, texSize: 256, fog: 0.75, rainDrops: 1000, aiRender: 5, assets: 0.5, fpsCap: 30, dynRes: true },
   m4balanced: { clouds: 12, pixelRatio: 1.25, shadows: 1024, smaa: true,  bloom: false, gtao: false, view: 4800, ahead: 5000, behind: 1600, lateral: 800,  trees: 0.65, grass: 0.4, buildings: 0.85, texSize: 512, fog: 1.0, rainDrops: 3000, aiRender: 10, assets: 1, fpsCap: 60, dynRes: true },
-  m4quality:  { clouds: 20, pixelRatio: 1.75, shadows: 2048, smaa: true,  bloom: true,  gtao: false, view: 6500, ahead: 6500, behind: 2000, lateral: 1000, trees: 0.9,  grass: 0.8, buildings: 1.0,  texSize: 1024, fog: 1.1, rainDrops: 5000, aiRender: 14, assets: 1, fpsCap: 60, dynRes: true },
+  m4quality:  { clouds: 20, pixelRatio: 1.75, shadows: 2048, smaa: true,  bloom: true,  gtao: false, view: 6500, ahead: 6500, behind: 2000, lateral: 1000, trees: 0.9,  grass: 0.8, buildings: 1.0,  texSize: 1024, fog: 1.1, rainDrops: 5000, aiRender: 14, grade: true, assets: 1, fpsCap: 60, dynRes: true },
   // 9.4 Mobile Edition: van Mobile Battery Saver tot tablet (geen FPS-belofte: niet gemeten op echte toestellen)
   mobileSaver: { clouds: 0, pixelRatio: 0.6, shadows: 0,    smaa: false, bloom: false, gtao: false, view: 1600, ahead: 1800, behind: 600,  lateral: 350,  trees: 0.15, grass: 0,   buildings: 0.35, texSize: 256, fog: 0.7, rainDrops: 200, aiRender: 2, assets: 0.2, fpsCap: 30, dynRes: true, crowdMax: 20},
   mobile:     { clouds: 0, pixelRatio: 0.75, shadows: 0,    smaa: false, bloom: false, gtao: false, view: 2200, ahead: 2400, behind: 800,  lateral: 450,  trees: 0.25, grass: 0,   buildings: 0.45, texSize: 256, fog: 0.7, rainDrops: 500, aiRender: 3, assets: 0.3, fpsCap: 30, dynRes: true, crowdMax: 40 },
@@ -27,7 +28,7 @@ function load() {
   let s = {}; try { s = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { s = {}; }
   const out = { ...DEFAULTS, ...s, volume: { ...DEFAULTS.volume, ...(s.volume || {}) } };
   if (!s.lang) { const nl = (navigator.language || 'nl').slice(0, 2); out.lang = ['nl', 'de', 'en', 'fr'].includes(nl) ? nl : 'en'; }
-  if (!s.profile) { const mobile = /Android|iPhone|iPad|Mobile/i.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1); /* 8.0: iPadOS meldt zich als Mac */ out.profile = mobile ? 'mobile' : (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints === 0 ? 'm4balanced' : 'high'); /* 7.0 */ }
+  if (!s.profile) { try { const a = autoProfile(deviceInfo()); out.profile = a.profile; out.profileAuto = { profile: a.profile, why: a.why, gpuClass: a.gpuClass }; } catch (e) { out.profile = 'high'; } } // 9.8 Performance 4.0: automatisch beginprofiel (GPU, geheugen, kernen, scherm, mobiel)
   return out;
 }
 export function saveSettings() { try { localStorage.setItem(KEY, JSON.stringify(settings)); } catch (e) { /* opslag niet beschikbaar */ } }

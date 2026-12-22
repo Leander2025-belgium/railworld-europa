@@ -15,6 +15,8 @@ import { Vertical } from './vertical.js';
 import { boardLabels } from '../gameplay/announce.js';
 import { drawHallBoard, drawPlatformBoard } from './boards.js';
 import { buildConcourse } from './concourse.js';
+import { furnishPlatform } from './furnish98.js';
+import { releaseRender } from '../rendering/release.js';
 // loketten en winkels per land (5.0): geen DB-branding meer in België, Nederland, Frankrijk, ...
 const BRAND = { DE: ['DB Reisezentrum', '#ec0016', ['Bäckerei', 'Kiosk']], AT: ['ÖBB Reisezentrum', '#e2002a', ['Bäckerei', 'Trafik']], CH: ['SBB Reisezentrum', '#eb0000', ['Bäckerei', 'Kiosk']], BE: ['NMBS Tickets & Info', '#0069b4', ['Bakkerij', 'Dagbladhandel']], NL: ['NS Service', '#ffc917', ['Bakkerij', 'Kiosk']], FR: ['SNCF Boutique', '#82be00', ['Boulangerie', 'Presse']], LU: ['CFL Guichet', '#0099d8', ['Boulangerie', 'Presse']], DK: ['DSB Billetsalg', '#b41730', ['Bageri', 'Kiosk']] };
 
@@ -236,7 +238,8 @@ export class StationView {
     const st = this.st, B = this.B, sd = this.side, kind = this.style.building; if (kind === 'none') { this.buildHaltAccess(); return; }
     if (this.osmHall) { this.node('entrance', -14, -0.7, sd * (this.osmHall.far + 4)); this.node('plaza', -14, -0.7, sd * (this.osmHall.far + 14)); return; } // het echte gebouw staat al in de wereld (OSM-voetafdruk)
     const bz = this.bz; const depth = kind === 'hamburg' || kind === 'hannover' ? 34 : kind === 'small' ? 12 : 18; const len = kind === 'hamburg' ? 120 : kind === 'hannover' ? 140 : kind === 'small' ? 22 : 54;
-    const cx = kind === 'hamburg' ? 150 : -14, gy = -0.7; const zIn = bz, zOut = bz + sd * depth; const za = Math.min(zIn, zOut), zb = Math.max(zIn, zOut);
+    let cx = kind === 'hamburg' ? 150 : -14; const gy = -0.7;
+    if (kind !== 'hamburg') { const fx = this.portalShift(cx, len); if (fx == null) { this.tunnelNoBuilding = true; this.buildHaltAccess(); return; } cx = fx; } /* 9.7.1 nooit aan een tunnelmond */ const zIn = bz, zOut = bz + sd * depth; const za = Math.min(zIn, zOut), zb = Math.max(zIn, zOut);
     const hallY = kind === 'hamburg' ? 7.5 : gy; const H = kind === 'hamburg' ? 14 : kind === 'hannover' ? 18 : kind === 'small' ? 7 : 11;
     const facadeMat = kind === 'uelzen' ? colorMat(0xf4e2b8, 0.9) : kind === 'hannover' ? colorMat(0xc8b48a, 0.85) : kind === 'celle' ? colorMat(0xe6d2a0, 0.85) : mat('brick');
     // vloer + dak + wanden met deuropeningen
@@ -360,6 +363,7 @@ export class StationView {
       }
       this.clock(30, PH + 3.6, zc, Math.PI / 2);
       { const stairX = this.style.access === 'over' ? null : -24, cl = style === 'big' ? L * 0.9 : (style === 'historic' || style === 'modern' || style === 'hundertwasser') ? L * 0.55 : 0; (this.details50 ||= []).push(platformDetails(this, pl, PH, { canopyLen: cl, stairX, lift: this.style.access === 'under', esc: this.style.access === 'under' && w >= 7.5 })); } // 9.7 Stations 5.0
+      { const stairX = this.style.access === 'over' ? null : -24, cl = style === 'big' ? L * 0.9 : (style === 'historic' || style === 'modern' || style === 'hundertwasser') ? L * 0.55 : 0; (this.furnish98 ||= []).push(furnishPlatform(this, pl, PH, { canopyLen: cl, stairX, style, cc: this.cc || 'BE' })); } // 9.8: dichtere perroninrichting
       const pil = new THREE.Mesh(new THREE.CylinderGeometry(0.25, 0.25, 2.4, 12), colorMat(0x0a3d91, 0.5)); pil.position.set(-60, PH + 1.2, zc); this.group.add(pil); this.inter.push({ kind: 'info', x: -60, y: PH, z: zc + 0.6 }); this.block(-60.3, -59.7, zc - 0.3, zc + 0.3, PH, PH + 2.4);
     }
   }
@@ -376,7 +380,24 @@ export class StationView {
   }
   // wereld <-> lokaal
   toLocal(wx, wy, wz, out = {}) { const dx = wx - this.ox, dz = wz - this.oz, c = Math.cos(this.yaw), s = Math.sin(this.yaw); out.x = dx * c - dz * s; out.z = dx * s + dz * c; out.y = wy - this.oy; return out; }
+  // 9.7.1 Tunnels 4.0: een stationsgebouw mag niet over een tunnelmond (portaal ± 25 m) staan. Verschuif het langs het perron
+  // naar de dichtstbijzijnde vrije plek; lukt dat niet, dan geen gebouw (toegang zoals bij een stopplaats). Ondergrondse stations
+  // (gebouw volledig in de tunnel) blijven zoals ze waren: daar staat het echte gebouw bovengronds.
+  portalShift(cx, len) { const R = this.W.route, st = this.st; if (!R?.tunnels?.length) return cx;
+    const a = this.toWorld(0, 0, 0, {}), b = this.toWorld(10, 0, 0, {}), p0 = R.pos(st.s, 0, 0, {}), p1 = R.pos(st.s + 10, 0, 0, {});
+    const sg = ((b.x - a.x) * (p1.x - p0.x) + (b.z - a.z) * (p1.z - p0.z)) >= 0 ? 1 : -1;
+    return portalFreeX(R.tunnels, st.s, sg, cx, len, (st.platLen || st.platformLen || 200) / 2); }
   toWorld(x, y, z, out = {}) { const c = Math.cos(this.yaw), s = Math.sin(this.yaw); out.x = this.ox + x * c + z * s; out.z = this.oz - x * s + z * c; out.y = this.oy + y; return out; }
-  dispose() { this.disposed = true; for (const i of this.animInst) this.A?.release(i); unanchor(this.group); this.scene.remove(this.group); this.group.traverse(o => { if (o.isInstancedMesh && o.userData.asset) { o.dispose(); return; } if (o.isMesh && o.geometry && !o.geometry.userData.shared) o.geometry.dispose(); }); for (const t of this.textures) t.dispose(); }
+  dispose() { this.disposed = true; for (const i of this.animInst) this.A?.release(i); unanchor(this.group); this.scene.remove(this.group); this.group.traverse(o => { if (o.isInstancedMesh && o.userData.asset) { o.dispose(); return; } if (o.isMesh && o.geometry && !o.geometry.userData.shared) o.geometry.dispose(); }); releaseRender(this.group); for (const t of this.textures) t.dispose(); }
 }
 const fmtHM = (t) => { t = Math.floor(((t % 86400) + 86400) % 86400); return String(Math.floor(t / 3600)).padStart(2, '0') + ':' + String(Math.floor(t / 60) % 60).padStart(2, '0'); };
+// 9.7.1: zuivere functie (getest): lokale x van het gebouwmidden zodat geen portaal binnen 25 m van het gebouw ligt; null = geen plek
+export function portalFreeX(tunnels, s0, sg, cx, len, half, margin = 25) {
+  const clash = (x) => { const lo = s0 + sg * (x - len / 2), hi = s0 + sg * (x + len / 2), A = Math.min(lo, hi) - margin, B = Math.max(lo, hi) + margin;
+    return tunnels.some(t => (t.s0 >= A && t.s0 <= B) || (t.s1 >= A && t.s1 <= B)); };
+  const inside = (x) => { const lo = Math.min(s0 + sg * (x - len / 2), s0 + sg * (x + len / 2)), hi = Math.max(s0 + sg * (x - len / 2), s0 + sg * (x + len / 2)); return tunnels.some(t => t.s0 <= lo && t.s1 >= hi); };
+  if (inside(cx)) return cx; if (!clash(cx)) return cx;
+  const lim = Math.max(0, half + 20 - len / 2); let best = null;
+  for (let x = -lim; x <= lim; x += 2) if (!clash(x) && !inside(x) && (best == null || Math.abs(x - cx) < Math.abs(best - cx))) best = x;
+  return best;
+}

@@ -1,6 +1,8 @@
 // Rijrapport: stiptheid, veiligheid, energie en comfort (0–100), XP en virtueel salaris.
 export class DriveReport {
   constructor(sim, mode) { this.sim = sim; this.mode = mode; this.stops = []; this.events = []; this.overspeed = 0; this.spad = 0; this.pzb = 0; this.emerg = 0; this.sifa = 0; this.startE = 0; this.startOdo = sim ? sim.odometer || 0 : 0; this.start = Date.now(); this.comfort0 = sim ? sim.phys.comfortPenalty : 0; this.hardBrake = 0; }
+  snapshot() { const { sim, ...o } = this; return JSON.parse(JSON.stringify(o)); } // 9.7.1: rapport loopt door over delen van een doorgaande dienst en in saves
+  restore(o) { if (o) { const sim = this.sim; Object.assign(this, o); this.sim = sim; } }
   stop(name, delay, err) { this.stops.push({ name, delay, err }); }
   ev(kind, txt) { this.events.push({ kind, txt }); if (kind === 'spad') this.spad++; if (kind === 'pzb') this.pzb++; if (kind === 'emergency') this.emerg++; if (kind === 'sifa') this.sifa++; }
   compute() {

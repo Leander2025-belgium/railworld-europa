@@ -36,6 +36,9 @@ export class Startup {
     this.mr = cold ? 2 : standby ? 7 : MR_MAX; this.bp = cold ? 0 : standby ? 3.5 : BP_RUN; this.pantoRes = cold ? 1.5 : standby ? 5 : 6;
     this.aux = false; this.comp = false; this.compAuto = !cold; this.brakeTest = this.manual ? 'todo' : 'done'; this.btT = 0;
   }
+  // 9.7.1 doorgaande dienst: de trein staat al onder spanning en met gevulde leidingen; na kopmaken (andere stuurpost) vraagt
+  // het niveau met handmatige procedures opnieuw een remproef (zoals bij een cabinewissel in de praktijk)
+  warm(cabChange) { this.battery = true; this.control = true; this.selfTest = SELFTEST; this.mr = MR_MAX; this.bp = BP_RUN; this.pantoRes = 6; this.compAuto = true; this.brakeTest = this.manual && cabChange ? 'todo' : 'done'; this.log.push(cabChange ? 'cabChange' : 'through'); }
   get powered() { return this.battery && this.control && this.selfTest >= SELFTEST; }
   canPanto() { return !this.powered ? 'msg.csNoControl' : this.pantoRes < PANTO_MIN ? 'msg.csNoAir' : null; }
   canMain(D) { return !this.powered ? 'msg.csNoControl' : this.traction === 'electric' && !D.panto ? 'msg.pantoFirst' : null; }

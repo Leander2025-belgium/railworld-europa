@@ -118,7 +118,7 @@ export class RendererGPU extends Renderer {
     if (g.bloom && this.addons?.bloom) { const cap = this.bloomCapU = uniform(1e4), lum = dot(col.rgb, vec3(0.2126, 0.7152, 0.0722)); /* 9.6.2: HDR-grens van de bloom-invoer */
       const bin = vec4(col.rgb.mul(TSL.min(float(1), cap.div(TSL.max(lum, float(1e-4))))), col.a); const b = this.addons.bloom(bin, 0.22, 0.45, 0.93); this.post.bloom = b; col = col.add(b); }
     if (g.grade) { // zelfde kleurcorrectie als de WebGL-GRADE-pass (verzadiging, contrast, vignet) – vóór tonemapping toegepast
-      const sat = uniform(1.05), con = uniform(1.04), vig = uniform(0.25); this.gradeU = { sat, con, vig };
+      const sat = uniform(1.04), con = uniform(1.07), vig = uniform(0.18); /* 9.8: zelfde waarden als WebGL-GRADE */ this.gradeU = { sat, con, vig };
       const l = dot(col.rgb, vec3(0.2126, 0.7152, 0.0722)); let c = mix(vec3(l), col.rgb, sat); c = c.sub(0.18).mul(con).add(0.18);
       const v = float(1).sub(vig.mul(pow(length(screenUV.sub(0.5)).mul(1.25), 2.2))); col = vec4(clamp(c.mul(v), 0, 65504), col.a);
     }

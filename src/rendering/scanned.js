@@ -51,6 +51,7 @@ export function hasScan(name) { return state.sets.has(name); }
 export function scannedMaterial(name, opts = {}) {
   const s = state.sets.get(name); if (!s) return null;
   const m = new THREE.MeshStandardMaterial({ color: opts.tint ?? 0xffffff, roughness: opts.roughMul ?? 1, metalness: opts.metal ? 1 : 0, side: opts.side ?? THREE.FrontSide, transparent: false });
+  if (opts.rgb) m.color.setRGB(...opts.rgb); // 9.8: lineaire kleurfactor per kanaal (mag > 1), bv. bruine scan naar grijze steenslag
   applyTriplanar(m, s, opts); m.userData.scanned = name; return m;
 }
 export function applyTriplanar(m, s, opts = {}) {

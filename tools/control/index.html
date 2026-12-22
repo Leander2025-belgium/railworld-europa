@@ -8,6 +8,7 @@ section{margin-top:16px}.bar{height:6px;background:var(--line);border-radius:4px
 <h1>RailWorld Europe · Control Center</h1><div id="err" class="mut"></div>
 <section><h2>Live prestaties (spel in ander tabblad)</h2><div class="grid" id="live"><div class="card mut">Start het spel in een ander tabblad van dezelfde server; FPS, frametijd, draw calls, chunks en geheugen verschijnen hier elke 2 s.</div></div></section>
 <section><h2>Dekking & datakwaliteit (9.0)</h2><div class="grid" id="cov"></div><div class="card wrap" style="margin-top:10px"><table id="qa"></table></div></section>
+<section><h2>Routekwaliteit – Railway Geometry 4.0 (9.7.1)</h2><div class="grid" id="geoSum"></div><div class="card wrap" style="margin-top:10px"><table id="geo"></table></div></section>
 <section><h2>Server</h2><div class="grid" id="sys"></div></section>
 <section><h2>Regio's</h2><div class="card wrap"><table id="cc"></table></div></section>
 <section><h2>Speelbare routes</h2><div class="card wrap"><table id="routes"></table></div></section>
@@ -57,6 +58,13 @@ async function coverage() {
   $('#qa').innerHTML = '<tr><th>Route</th><th>Land</th><th>km</th><th>Stations</th><th>Status</th></tr>' + rows.map(({ r, issues }) => `<tr><td>${esc(r.name)}</td><td>${esc((r.countries || [r.country]).join(' '))}</td><td>${r.km}</td><td>${r.stations}</td><td>${issues.length ? '<span class="st imported">' + esc(issues.join(' · ')) + '</span>' : '<span class="st playable">volledig</span>'}</td></tr>`).join('');
 }
 coverage().catch(e => $('#err').textContent = 'Dekking: ' + e.message);
+// 9.7.1: routekwaliteitsscore (tools/geometry971.mjs → data/quality/geometry.json); slechtste eerst
+async function geometry() {
+  const G = await j('/data/quality/geometry.json'); const S = G.summary; const R = G.routes.slice().sort((a, b) => a.score - b.score);
+  $('#geoSum').innerHTML = card('Gemiddelde score', S.avgScore + ' / 100', S.routes + ' routes · gegenereerd ' + esc(G.generated), S.avgScore) + card('Routes met fouten', S.withErrors, 'keerlus, overlap, doorlooptunnel (gebouwd tracé)') + card('Keerlussen bij laden verwijderd', R.reduce((a, r) => a + (r.hairpinsRemovedAtLoad || 0), 0), 'brondata-artefacten die de speler niet ziet');
+  $('#geo').innerHTML = '<tr><th>Route</th><th>km</th><th>Score</th><th>Brondata</th><th>Bevindingen</th></tr>' + R.map(r => `<tr><td>${esc(r.name || r.id)}</td><td>${r.km}</td><td><b>${r.score}</b></td><td>${r.sourceScore}</td><td>${Object.entries(r.byType).map(([k, n]) => esc(k) + ' ×' + n).join(', ')}${r.top.length ? '<br><span class="mut">' + r.top.map(i => esc(i.type + ' km ' + i.km + ': ' + i.detail)).join(' · ') + '</span>' : ''}</td></tr>`).join('');
+}
+geometry().catch(e => $('#err').textContent = 'Routekwaliteit: ' + e.message);
 // 9.0: ontbrekende assets + licenties (server: tools/assetcheck.mjs)
 j('/api/assets').then(A => { $('#assets').innerHTML = `<div class="big">${A.ok ? '✅ compleet' : '⚠ problemen'}</div><div class="mut">${Object.entries(A.counts).map(([k, v]) => esc(k) + ' ' + v).join(' · ')}</div>`
   + (A.missing.length ? '<h4>Ontbrekend</h4><ul>' + A.missing.slice(0, 100).map(m => `<li>${esc(m.what)} → <code>${esc(m.file)}</code></li>`).join('') + '</ul>' : '<p>Geen ontbrekende bestanden.</p>')

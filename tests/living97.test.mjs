@@ -2,6 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { carPlan, PaxLedger } from '../src/passengers/ledger.js';
+import { doorProfile } from '../src/trains/doors.js';
 import { buildWorld, buildTraffic, readJSON } from './simHarness.mjs';
 
 const specs = Object.fromEntries(readJSON('data/trains.json').trains.map(s => [s.id, s]));
@@ -67,7 +68,9 @@ test('halteertijd hangt af van in- en uitstappers per deur; overstappers nemen e
   const s = tr.ledger.summary(); assert.ok(s.boarded > 1000 && s.alighted > 1000, JSON.stringify(s));
   assert.ok(s.transfers > 0 && s.transferOk > 0, 'overstappen werkt: ' + JSON.stringify(s));
   const flows = tr.trains.map(t => t.paxFlow).filter(Boolean); assert.ok(flows.length > 3);
-  for (const f of flows) assert.equal(f.s, Math.round(8 + (f.alight + f.board) / f.doors));
+  // 9.8: halteertijd volgens het deurmodel (doorFlow.js): eerst uitstappen, dan instappen, per deur; de drukste deur bepaalt de tijd
+  for (const t of tr.trains.filter(t => t.paxFlow)) { const f = t.paxFlow, DP = t.doorProf || doorProfile(t.spec); assert.equal(f.s, Math.round(Math.max(8, DP.open + 1.5 + f.busiest)), 'drukste deur bepaalt de halteertijd'); assert.ok(f.perDoor.length === f.doors && Math.abs(Math.max(...f.perDoor) - f.busiest) < 0.11); assert.ok(f.alightFirst <= f.busiest + 0.11, 'uitstappen vóór instappen'); }
+  const busy = flows.filter(f => f.alight + f.board > 0); assert.ok(busy.every(f => f.busiest >= (f.alight + f.board) / f.doors / f.geo.channels - 0.11), 'minstens 1 s per reiziger per deurkanaal (drukste deur ≥ gemiddelde)');
   // vertrektijd respecteert minstens de reizigersstroom (AI-treinen)
   assert.ok(flows.some(f => f.s > 25), 'drukke haltes verlengen de halteertijd');
 });

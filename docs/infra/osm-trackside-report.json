@@ -1,0 +1,91 @@
+{
+ "koeln-dortmund": {
+  "milestones": 407,
+  "switches": 471
+ },
+ "koeln-mainz": {
+  "milestones": 536,
+  "switches": 506
+ },
+ "krakow-przemysl": {
+  "milestones": 282,
+  "switches": 511
+ },
+ "lausanne-brig": {
+  "milestones": 0,
+  "switches": 400
+ },
+ "lausanne-geneve": {
+  "milestones": 0,
+  "switches": 236
+ },
+ "leiden-rotterdam": {
+  "milestones": 2,
+  "switches": 114
+ },
+ "leipzig-dresden": {
+  "milestones": 299,
+  "switches": 366
+ },
+ "leipzig-hof": {
+  "milestones": 420,
+  "switches": 360
+ },
+ "leuven-liege": {
+  "milestones": 66,
+  "switches": 169
+ },
+ "linz-passau": {
+  "milestones": 22,
+  "switches": 364
+ },
+ "lodz-warszawa": {
+  "milestones": 258,
+  "switches": 352
+ },
+ "london-birmingham": {
+  "milestones": 1,
+  "switches": 401
+ },
+ "london-newport": {
+  "milestones": 0,
+  "switches": 483
+ },
+ "london-peterborough": {
+  "milestones": 9,
+  "switches": 180
+ },
+ "luxembourg-metz": {
+  "milestones": 17,
+  "switches": 329
+ },
+ "luxembourg-troisvierges": {
+  "milestones": 5,
+  "switches": 122
+ },
+ "lyon-marseille": {
+  "milestones": 2921,
+  "switches": 336
+ },
+ "madrid-cordoba": {
+  "error": "Unexpected token '<', \"<?xml vers\"... is not valid JSON"
+ },
+ "madrid-valencia": {
+  "milestones": 3,
+  "switches": 211
+ },
+ "madrid-valladolid": {
+  "milestones": 6,
+  "switches": 138
+ },
+ "madrid-zaragoza": {
+  "error": "Unexpected token '<', \"<?xml vers\"... is not valid JSON"
+ },
+ "magdeburg-berlin": {
+  "error": "Unexpected token '<', \"<?xml vers\"... is not valid JSON"
+ },
+ "mannheim-karlsruhe": {
+  "milestones": 320,
+  "switches": 194
+ }
+}

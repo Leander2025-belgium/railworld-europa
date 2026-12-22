@@ -1,4 +1,139 @@
-# Bekende beperkingen – RAILWORLD EUROPE 9.7 (in ontwikkeling; oudere secties onderaan)
+# Bekende beperkingen – RAILWORLD EUROPE 9.8 (`main`, tag `v9.8.0`; oudere secties onderaan)
+
+## Open voor 9.9 (resterende beperkingen van 9.8)
+
+**Gegevens**
+- OSM-kilometerpalen en -wissels voor de resterende 80 routebestanden. Dit kan al vóór 9.9 als routegegevens-update zonder volledige release:
+  - databranch `routedata-98`;
+  - workflow "Routegegevens: pakket";
+  - op de server `scripts/route-data-update.sh`.
+  - Zie `docs/UPDATE-98.md` §5.
+- Afbuigende sporen en stationssporen uit OSM-wisselhoeken opbouwen, in plaats van de schematische lay-out.
+- Geen eigen geluidsopnames. Reizigersvraag niet geijkt op tellingen. Fysica en spoorstaaftoestand zijn modellen zonder meetdata per treintype.
+
+**Grafisch**
+- Blender-modellen voor meer treinen dan M7, AM08 en ICE 3neo.
+- Pantograaf, deuren en lampen als Blender-onderdelen.
+- Cabine ICE 3neo/ICE 408: het zicht is smaller dan in 9.7.1, omdat de voorruit uit het GLB-model komt; nakijken op echte schermen.
+- Knoppenbanken en plafondschakelaars in de cabine zijn decor. Ze moeten nog bedienbaar worden.
+- Perroninrichting per station: nu een vast ritme van 16 m.
+- Hagen en waterranden volgen het 8 m-landgebruiksraster: trapvormige randen en ontbrekende hagen tussen gelijke percelen.
+- Ongewijzigd sinds 9.7.1: bovenleiding, tunnelportalen, bruggen, wissels en dwarsliggers.
+- WebGPU: verre gebouwen 's nachts te licht (bijna wit). Al zo in 9.7.1; oorzaak niet gevonden.
+
+**Getest en niet getest**
+- Niets is bekeken of gemeten op echte hardware: MacBook Air M4, HP ProBook, telefoons en Safari. Alles kwam uit SwiftShader en emulatie.
+  Prestaties zijn alleen als renderbelasting gemeten (draw calls, driehoeken), niet in FPS.
+- Geen productie-update. `update.sh`, `rollback.sh` en `route-data-update.sh` zijn alleen in de sandbox (`/srv/railworld`, ontwikkelcontainer) getest.
+- Openbare Overpass-servers zijn een externe afhankelijkheid. Bij storingen faalt de import; dat is zichtbaar in de workflowlog, maar wordt niet automatisch hersteld.
+- Geen echte SMTP-verzending getest. Echte betalingen en publieke multiplayer blijven uit tot de eigenaar ze bewust aanzet.
+
+## 9.8 REALISM & IMMERSION: wat een model is, wat ontbreekt
+
+**Modellen, geen metingen of opnames**
+- **Geluid:**
+  - De toonhoogtes van motoren en omvormers zijn per aandrijvingstype gemodelleerd (IGBT/GTO/DC/diesel/stoom), niet per treintype opgenomen.
+  - Er zijn geen eigen opnames aangeleverd. Er zijn alleen 8 extra vrij gelicentieerde opnames van Commons bijgekomen (18 in totaal).
+  - De fragmenten zijn gekozen op signaalanalyse, niet door te luisteren.
+  - Voegen worden alleen gesimuleerd op lijnen tot 80 km/u. Dat is een aanname: langgelaste spoorstaven op hoofdlijnen; spoorgegevens hierover bestaan niet in OSM.
+- **Reizigers:**
+  - De vraag per uur, dagtype en station, de deurdoorstroming en de overstaptijden zijn een eigen model.
+  - Ze zijn niet geijkt op tellingen van NMBS/DB/NS. Bezettingsgraden zijn dus plausibel, niet echt.
+- **Fysica:**
+  - Kruipmodel, adhesiebenutting per aandrijfgeneratie en voortplanting van de remleiding gebruiken waarden uit de vakliteratuur, geen meetdata per treintype.
+  - De trekkrachtcurven per type blijven die van eerdere versies (`data/trains.json`).
+- **Weer:**
+  - De spoorstaaftoestand (vuilfilm, eerste regen, ijzel) is een model.
+  - De Wheaterflow-velden worden alleen gebruikt als de Live Hub ze levert. Getest met vaste testwaarden (unit tests), niet met de echte Wheaterflow-server.
+- **Opvolgvertraging:** de oorzaak is de trein vóór je in hetzelfde blok. Echte treindienstleiding (volgordebeslissingen, prioriteiten) zit niet in het model.
+- **Automatisch grafisch profiel:**
+  - Het beginprofiel volgt uit wat de browser meldt (GPU-naam, geheugen, kernen). Het is geen meting.
+  - Op echte toestellen is het niet getest; alleen in SwiftShader en met emulatie.
+  - Safari en Firefox melden geen JS-heap: de geheugenbewaking kijkt daar alleen naar GPU-objecten.
+
+**Gedeeltelijk**
+- **Infrastructure 3.0, OSM-dekking:**
+  - Kilometerpalen en wissels staan alleen waar ze in OSM getagd zijn. Op veel routes ontbreken palen; daar blijven de berekende paaltjes (afstand vanaf het routebegin).
+  - De dekking per route staat in `docs/infra/osm-trackside-report.json`.
+  - Import onvolledig: 98 van de 178 routebestanden hebben OSM-kilometerpalen/-wissels. De overige 80 konden op 22-12-2026
+    niet worden opgehaald omdat alle gebruikte openbare Overpass-servers faalden (overpass-api.de: HTTP 502; kumi.systems en
+    private.coffee: database niet beschikbaar). Die routes rijden zoals in 9.7.1 met berekende paaltjes en wissels uit de
+    routegeometrie. Een nieuwe import start door een regel toe te voegen aan `tools/osm/import-request.txt` (GitHub Actions, `--skip-done`).
+  - Snelheidsborden: de bestaande Lf6/Lf7-borden uit de snelheidszones (OSM maxspeed, 9.5/9.6) blijven. Er is geen aparte import van seinpalen met snelheidsaanduiding.
+- **Wisselgeometrie:**
+  - Het OSM-wisseltype bepaalt de aandrijving (elektrisch of handbediend; Engelse wissels met twee aandrijvingen) en het puntstukgeluid.
+  - De sporen zelf liggen nog volgens het bestaande model: overloopwissels uit OSM en een schematische stationssporenlay-out.
+  - Afbuigende sporen worden niet uit OSM-wisselhoeken opgebouwd.
+- **Bovenleiding, tunnelportalen, bruggen, wissels, dwarsliggers:** ongewijzigd sinds 9.7.1 (zigzag, steunpunten, B70-dwarsliggers, OSM-bruggen
+  en -tunnels met verlichting). In de grafische fase van 9.8 is alleen de ballastkleur aangepast (grijze steenslag).
+- **Grafische fase 9.8 (zie `docs/visual-9.8/`):**
+  - De nieuwe Blender-modellen bestaan voor M7, AM08 Desiro en ICE 3neo. Andere treinen houden hun 9.7.1-model.
+  - Pantograaf, deuren en lampen blijven de spelversies (procedureel), niet uit Blender.
+  - De nieuwe knoppenbanken en plafondschakelaars in de cabine zijn decor; ze sturen niets aan.
+  - Perroninrichting volgt een vast ritme (om de 16 m), niet de echte inrichting per station.
+  - Hagen op perceelgrenzen volgen het landgebruiksraster (8 m-cellen); waar twee percelen dezelfde variant hebben, ontbreekt de haag.
+  - Waterranden uit het landgebruiksraster blijven trapvormig (8 m-cellen); alleen het wateroppervlak zelf is vernieuwd.
+  - WebGPU (SwiftShader): enkele verre gebouwen worden 's nachts te licht (bijna wit) weergegeven; dit gebeurt ook in 9.7.1 en is niet opgelost.
+  - Alle beelden komen uit SwiftShader (software-rendering) in de ontwikkelcontainer. Op een echte GPU (MacBook Air M4,
+    HP ProBook, telefoons) is niets bekeken of gemeten.
+- **Stoelen in dubbeldekkers:** de stoeltoewijzing per rijtuig (9.7) is behouden. Er is geen nieuw beloopbaar interieur.
+
+**Niet getest**
+- Geen test op echte hardware, smartphones of Safari. Mobiel = emulatie (Playwright, SwiftShader). Emulatie is geen hardwaretest.
+- Geen productie-update. De update en rollback zijn alleen getest op de sandbox in de ontwikkelcontainer (`/srv/railworld`).
+
+
+## 9.7.1 CONTINUOUS JOURNEY & STABILITY: wat niet of slechts gedeeltelijk werkt
+
+**Niet gedaan**
+- **§10 Cabines:** geen nieuwe of herbouwde cabines voor ICE 3neo, ICE 3, M7, AM08 of HLE 18. De bestaande
+  interactieve 3D-cabine (9.6) en Cab 7.0 (9.7) zijn ongewijzigd. Daarvoor is referentiemateriaal nodig dat er niet is.
+- **§14 Geluid:** geen nieuwe opnames. Er zijn geen eigen opnames of opnames met gecontroleerde rechten aangeleverd,
+  en er wordt niets verzonnen. De bestaande 10 vrij gelicentieerde opnames en de synthetische klanken blijven.
+- **§15 Kleine graphics:** alleen de contactschaduw onder rijtuigen is nieuw. Hagen, vuile ruiten, verlichting van
+  AI-treinen enz. zijn niet nieuw (of bestonden al in 9.7).
+- **§17 Mobiel:** alleen getest met **emulatie** (Playwright, SwiftShader, aanraakemulatie). Dat is geen test op echte
+  hardware; prestaties en bediening op een echt toestel zijn niet gemeten.
+
+**Continuous Journey 2.0**
+- De overgang naar het volgende deel toont kort een **laadscherm** (het volgende deel wordt vooraf geladen, maar de
+  wereld wordt gewisseld). Trein, reizigers, rapport en vertraging lopen door; het beeld is niet naadloos.
+- Alleen verbindingen die in `data/routes/connections.json` staan en waarvoor de trein toegelaten is (spanning,
+  beveiliging) worden gepland. Voorbeeld: Rotterdam → Brussel met een ICE 3 wordt geweigerd (wel met een NS ICNG).
+- De reden bij een onbereikbare bestemming noemt de **eerste** afgewezen keten; die kan omslachtig zijn
+  (bijv. via Odense), ook als een andere keten om een andere reden faalde.
+- Laden van een save midden in een samengestelde rit in **9.7.0** (na terugdraaien) is niet getest.
+
+**Geometry 4.0 / Speed 6.1**
+- 7 van de 175 routes hebben nog geometriefouten volgens de detector (gemiddelde score 95,9). Ze zijn gemeld in het
+  Control Center, niet automatisch hersteld.
+- De audit meldt waarschuwingen `korteDip` (korte snelheidsdip tussen twee hogere zones, bijv. Köln–Frankfurt km 110,9:
+  100 km/h over 375 m). Die komen uit de OSM-gegevens; ze zijn niet weggepoetst omdat ze echt kunnen zijn.
+- OSM-maxspeed is alleen toegepast op 6 corridors (65–89 % dekking). Elders blijven de bestaande profielen.
+
+**Overhead line 4.0**
+- 0,16 % van de velden wijkt zijdelings meer dan 0,42 m af van de spoorhartlijn, vooral op Bernina/Albula (krappe bogen)
+  en bij sprongen in de geometrie.
+
+**Tunnels en bruggen**
+- 57 stations liggen met hun hele perron in een tunnel. Daar blijft het gebouw zoals het was (bovengronds); er is
+  geen ondergrondse stationshal gemodelleerd.
+- Onder bruggen wordt het terrein niet uitgesneden: in zijaanzicht kan het terrein tegen of door de brug lopen
+  (bestond al in 9.7, zichtbaar in de vergelijkingsbeelden).
+- Nooduitgangen en vluchtwegborden volgen een vast raster (500 m / 50 m), niet de echte posities in elke tunnel.
+
+**Reizigers 7.1**
+- Alleen de koppeling zittende reiziger → gemodelleerde stoel is nieuw. Het overige reizigersgedrag is dat van 9.7.
+- Als het register meer zitplaatsen telt dan het model (M7: 128 vs 88), wordt een evenredig deel van de zittende reizigers
+  getoond; de andere zijn er wel (tickets, in- en uitstappen), maar niet zichtbaar.
+
+**Multiplayer-stabiliteit 1.1**
+- Alleen lokaal getest (proxy met vertraging, jitter, onderbrekingen en een stil gat). Niet publiek ingeschakeld,
+  geen spelerscapaciteit geclaimd.
+
+**WebGPU / geheugen**
+- Het lek met verwijderde chunks is gedicht en gemeten (zie PERFORMANCE.md). Alle metingen gebeurden in SwiftShader
+  (software-rendering); op een echte GPU zijn de getallen niet gemeten.
 
 ## 9.7 THE LIVING RAILWAY REVOLUTION (branch `living-railway-97`, in ontwikkeling)
 

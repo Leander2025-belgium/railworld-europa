@@ -104,7 +104,7 @@ activate_release() {
   install -m 644 "$r/deploy/docker-compose.yml" "$RW_DIR/docker-compose.yml"
   install -m 644 "$r/deploy/nginx/railworld.conf" "$RW_DIR/config/nginx.conf"
   install -m 755 "$r/deploy/scripts/backup-loop.sh" "$RW_DIR/scripts/backup-loop.sh"
-  for s in lib.sh update.sh rollback.sh backup.sh restore.sh backup-offsite.sh monitor.sh status.sh multiplayer.sh; do [ -f "$r/deploy/scripts/$s" ] && install -m 755 "$r/deploy/scripts/$s" "$RW_DIR/scripts/$s"; done
+  for s in lib.sh update.sh rollback.sh backup.sh restore.sh backup-offsite.sh monitor.sh status.sh multiplayer.sh route-data-update.sh; do [ -f "$r/deploy/scripts/$s" ] && install -m 755 "$r/deploy/scripts/$s" "$RW_DIR/scripts/$s"; done
   sed -i "s/^RELEASE_ID=.*/RELEASE_ID=$id/" "$RW_DIR/.env"; grep -q '^RELEASE_ID=' "$RW_DIR/.env" || echo "RELEASE_ID=$id" >> "$RW_DIR/.env"
 }
 # 9.5: downloadmap /srv/railworld/downloads (was assets/downloads). Bestanden worden verplaatst, nooit overschreven of verwijderd.

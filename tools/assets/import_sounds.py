@@ -27,11 +27,13 @@ import argparse, hashlib, json, os, re, subprocess, sys, tempfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 OUT = os.environ.get('RW_AUDIO_OUT') or os.path.join(ROOT, 'assets', 'audio')  # RW_AUDIO_OUT: alleen voor tests
-EXT = ('.wav', '.flac', '.mp3', '.m4a')
+EXT = ('.wav', '.flac', '.mp3', '.m4a', '.ogg', '.oga')  # 9.8: Commons-originelen (Ogg Vorbis) rechtstreeks
 OK_LICENSES = {'eigen-opname', 'own-recording', 'cc0-1.0', 'cc0', 'pd', 'public-domain', 'cc-by-4.0', 'cc-by-3.0'}
 KNOWN_ROLES = {'roll_interior', 'ride_emu', 'station_hall', 'diesel_idle', 'traction_motor', 'compressor', 'cooling_fans', 'brake_squeal',
                'flange_squeal', 'wind_train', 'rain_roof', 'tunnel_roar', 'doors_open', 'doors_close', 'loco_startup', 'horn_ns', 'horn_db_dmu',
-               'crossing_be', 'crossing_de', 'crossing_it'}
+               'crossing_be', 'crossing_de', 'crossing_it',
+               # 9.8 Sound Engine 2.0
+               'rain_window', 'thunder', 'steam_release', 'tram_interior', 'tram_doors', 'ride_loco', 'arrival_platform', 'platform_ambience'}
 
 
 def sha256(p):
@@ -120,7 +122,7 @@ def main():
     for e in entries:
         src = os.path.join(a.dir, e['file'])
         try:
-            if not src.lower().endswith(EXT): raise ValueError('formaat niet ondersteund (WAV/FLAC/MP3/M4A)')
+            if not src.lower().endswith(EXT): raise ValueError('formaat niet ondersteund (WAV/FLAC/MP3/M4A/OGG)')
             if not os.path.exists(src): raise ValueError('bestand niet gevonden')
             if not re.fullmatch(r'[a-z0-9_]{2,40}', e.get('id', '')): raise ValueError('id: kleine letters, cijfers en _ (2–40 tekens)')
             if not e.get('author'): raise ValueError('maker (author) ontbreekt')

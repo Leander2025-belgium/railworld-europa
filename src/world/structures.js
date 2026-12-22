@@ -20,6 +20,21 @@ let _glowMat = null;
 const GLOW_MAT = () => { if (_glowMat) return _glowMat; const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d'); const gr = g.createRadialGradient(32, 32, 0, 32, 32, 32); gr.addColorStop(0, 'rgba(255,236,190,0.9)'); gr.addColorStop(0.3, 'rgba(255,220,160,0.3)'); gr.addColorStop(1, 'rgba(255,210,150,0)'); g.fillStyle = gr; g.fillRect(0, 0, 64, 64);
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return (_glowMat = new THREE.MeshBasicMaterial({ map: t, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -4 })); };
 const LIGHT_MAT = () => emissiveMat(0xfff0c8, 2.2);
+// 9.7.1 vluchtweg: nooduitgangen (dwarsverbinding/schacht) om de 500 m vanaf het portaal (TSI SRT: ≤ 500 m bij nieuwe tunnels; oudere
+// tunnels hebben in werkelijkheid vaak grotere afstanden – OSM geeft die niet, daarom één vaste regel) en de portalen zelf.
+export function tunnelExits(t) { const L = t.s1 - t.s0, n = Math.floor((L - 100) / 500), out = [];
+  for (let i = 1; i <= n; i++) out.push(t.s0 + i * 500); return out; }
+// dichtstbijzijnde uitgang voor een vluchtwegbord op positie s: richting (+1 = met de kilometrering mee) en afstand in m
+export function escapeTo(t, s) { let best = null; for (const e of [t.s0, ...tunnelExits(t), t.s1]) { const d = Math.abs(e - s); if (!best || d < best.dist) best = { dir: e >= s ? 1 : -1, dist: d, exit: e, portal: e === t.s0 || e === t.s1 }; } return best; }
+const _sign = new Map();
+// groen bord: pijl + loopfiguur (vereenvoudigd) + afstand; per (richting, afgeronde afstand) één textuur
+const SIGN_MAT = (dir, dist) => { const k = dir + ':' + dist; if (_sign.has(k)) return _sign.get(k);
+  let m; if (typeof document === 'undefined') m = emissiveMat(0x18c060, 1.4); else {
+    const c = document.createElement('canvas'); c.width = 256; c.height = 96; const g = c.getContext('2d'); g.fillStyle = '#0b8a3e'; g.fillRect(0, 0, 256, 96); g.strokeStyle = '#fff'; g.lineWidth = 4; g.strokeRect(4, 4, 248, 88);
+    g.fillStyle = '#fff'; g.save(); g.translate(dir > 0 ? 200 : 56, 48); g.scale(dir > 0 ? 1 : -1, 1); g.beginPath(); g.moveTo(-26, -9); g.lineTo(4, -9); g.lineTo(4, -24); g.lineTo(32, 0); g.lineTo(4, 24); g.lineTo(4, 9); g.lineTo(-26, 9); g.closePath(); g.fill(); g.restore();
+    g.font = 'bold 40px sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(dist + ' m', 128, 50);
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; m = new THREE.MeshBasicMaterial({ map: t, toneMapped: false }); }
+  _sign.set(k, m); return m; };
 
 // tunnelbuis als één doorlopende geometrie (normaal naar binnen) voor het deel [a,b] van de tunnel binnen deze chunk
 function tubeGeo(R, a, b, base, half, H) {
@@ -57,8 +72,19 @@ export function buildTunnels(W, ch, group, dyn) {
     // 9.0: dienstpaden met leuning aan beide kanten, vluchtnissen om de 50 m (afwisselend links/rechts)
     for (const sg of [-1, 1]) { const lw = sg * (half - 0.55); for (let x = a; x < b; x += 12) { const e = Math.min(b, x + 12); B.beam(mat('concrete'), P(R, x, lw, 0.05, base), P(R, e, lw, 0.05, base), 0.7, 1.0); B.beam(mat('galv'), P(R, x, sg * (half - 0.15), 1.45, base), P(R, e, sg * (half - 0.15), 1.45, base), 0.05, 0.05); } }
     for (let s = Math.ceil(a / 50) * 50; s < b; s += 50) { const sg = Math.round(s / 50) % 2 ? 1 : -1, q = P(R, s, sg * (half - 0.02), 1.6, base); B.box(colorMat(0x1c1b19, 0.95), q[0], q[1], q[2], 1.6, 2.2, 0.08, R.heading(s)); if (Math.round(s) % 250 === 0) { const w = P(R, s + 1.4, sg * (half - 0.05), 2.9, base); B.box(emissiveMat(0xf2f2f2, 1.2), w[0], w[1], w[2], 0.5, 0.35, 0.04, R.heading(s)); } }
-    // kabelgoot
-    B.beam(mat('dark'), P(R, a, -half + 0.3, 0.6, base), P(R, b, -half + 0.3, 0.6, base), 0.35, 0.25);
+    // 9.7.1 kabelgoten aan beide zijden (betonnen trog met dekplaten, naast het dienstpad), oriëntatieverlichting op leuninghoogte,
+    // nooduitgangen met deur en verlicht bord, vluchtwegborden om de 50 m met pijl en afstand naar de dichtstbijzijnde uitgang
+    for (const sg of [-1, 1]) { const lt = sg * (half - 1.15); for (let x = a; x < b; x += 12) { const e = Math.min(b, x + 12); B.beam(mat('concrete'), P(R, x, lt, 0.2, base), P(R, e, lt, 0.2, base), 0.42, 0.5); B.beam(mat('concreteDark'), P(R, x, lt, 0.44, base), P(R, e - 0.05, lt, 0.44, base), 0.06, 0.52); } }
+    // kabelbundel aan de wand – 9.7.1: in stukken van 12 m (vroeger één rechte balk van a tot b: sneed in bochten dwars door de buis)
+    for (let x = a; x < b; x += 12) { const e = Math.min(b, x + 12); B.beam(mat('dark'), P(R, x, -half + 0.3, 0.6, base), P(R, e, -half + 0.3, 0.6, base), 0.35, 0.25); }
+    for (let s = Math.ceil(a / 25) * 25 + 12.5; s < b; s += 25) for (const sg of [-1, 1]) { const q = P(R, s, sg * (half - 0.2), 1.0, base); B.box(emissiveMat(0xfff4dc, 1.3), q[0], q[1], q[2], 0.06, 0.08, 0.35, R.heading(s)); }
+    for (const ex of tunnelExits(t)) { if (ex < a || ex >= b) continue; const sg = Math.round(ex / 500) % 2 ? 1 : -1, yaw = R.heading(ex);
+      const fr = P(R, ex, sg * (half - 0.04), 1.25, base); B.box(colorMat(0xd8d4c8, 0.6), fr[0], fr[1], fr[2], 0.14, 2.6, 1.6, yaw); const dr = P(R, ex, sg * (half - 0.1), 1.2, base); B.box(colorMat(0x3d6b4a, 0.5), dr[0], dr[1], dr[2], 0.06, 2.3, 1.2, yaw);
+      const sg2 = P(R, ex, sg * (half - 0.12), 2.75, base); B.box(emissiveMat(0x18d060, 2.0), sg2[0], sg2[1], sg2[2], 0.04, 0.3, 0.8, yaw); }
+    for (let s = Math.ceil(a / 50) * 50 + 25; s < b; s += 50) { const E = escapeTo(t, s); if (!E || E.dist < 20) continue; const dist = Math.max(50, Math.round(E.dist / 50) * 50);
+      for (const sg of [-1, 1]) { const q = P(R, s, sg * (half - 0.06), 1.9, base); const g = new THREE.PlaneGeometry(0.75, 0.28); g.rotateY(R.heading(s) + (sg > 0 ? -Math.PI / 2 : Math.PI / 2)); g.translate(q[0], q[1], q[2]);
+        // vanaf de rechterwand bekeken loopt de +s-richting naar rechts, vanaf de linkerwand naar links
+        B.add(SIGN_MAT(sg > 0 ? E.dir : -E.dir, dist), g); } }
     if (t.s0 >= ch.s0 && t.s0 < ch.s1) portal(R, t.s0, 1, base, B, half, H, t.name);
     if (t.s1 >= ch.s0 && t.s1 < ch.s1) portal(R, t.s1, -1, base, B, half, H, t.name);
   }
@@ -82,7 +108,11 @@ export function buildBridges(W, ch, group, dyn) {
     const stone = colorMat(narrow ? 0x8a8174 : 0x9c958a, 0.95), conc = mat('concreteDark'), steel = mat('steelGreen');
     // dek
     const ds = 10; for (let s = a; s < b; s += ds) { const e = Math.min(b, s + ds); B.beam(type === 'arch' ? stone : conc, P(R, s, 0, -0.9, base), P(R, e, 0, -0.9, base), 1.4, half * 2 + 0.4); }
-    for (const sg of [-1, 1]) B.beam(mat('galv'), P(R, a, sg * (half + 0.1), 0.5, base), P(R, b, sg * (half + 0.1), 0.5, base), 0.06, 0.06);
+    // 9.7.1 randbalken (beton) resp. borstwering (steen) met leuning, kabelgoot op het dek aan beide zijden
+    for (const sg of [-1, 1]) { const ex = sg * (half + 0.05);
+      for (let s = a; s < b; s += ds) { const e = Math.min(b, s + ds); B.beam(type === 'arch' ? stone : mat('concrete'), P(R, s, ex, type === 'arch' ? 0.25 : 0.05, base), P(R, e, ex, type === 'arch' ? 0.25 : 0.05, base), type === 'arch' ? 1.0 : 0.6, 0.5);
+        B.beam(mat('concrete'), P(R, s, sg * (half - 0.75), -0.05, base), P(R, e, sg * (half - 0.75), -0.05, base), 0.3, 0.45);
+        if (type !== 'arch') B.beam(mat('galv'), P(R, s, sg * (half + 0.15), 1.1, base), P(R, e, sg * (half + 0.15), 1.1, base), 0.06, 0.06); } } // leuning per 10 m (vroeger één koorde over de hele brug)
     // pijlers/bogen
     const span = type === 'arch' ? clamp(L / Math.max(1, Math.round(L / 20)), 12, 26) : type === 'truss' ? 60 : type === 'beam' ? 35 : L;
     for (let s = br.s0 + span; s < br.s1 - 2; s += span) {

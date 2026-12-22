@@ -6,6 +6,7 @@ import { clamp } from '../core/util.js';
 import { settings } from '../core/settings.js';
 import { samples } from './samples.js';
 import { Announcer, PRIO } from './announcer.js';
+import { soundProfile, motorTones, tapChanges, flangeSqueal, brakeSqueal, compressorTone, weatherAmbience, neededSamples, PassByTracker } from './soundEngine2.js';
 
 export class Audio {
   constructor() { this.ctx = null; this.on = true; this.sources = new Map(); this.space = 'outside'; }
@@ -39,12 +40,21 @@ export class Audio {
     this.acoustics = new Acoustics(c, this.master); this.muffle.connect(this.acoustics.input); this.envBus.connect(this.acoustics.input); this.voiceBus.connect(this.acoustics.input); // 9.7 Sound 6.0: ruimteakoestiek (synthetisch model)
     this.p.surf = chain(src(this.brown), 'lowpass', 520, 0.4, 0, this.envBus); this.surfPh = 0; this.birdT = 3; this.stepAcc = 0;
     this.trainBus.__id = 'train'; this.envBus.__id = 'env'; this.voiceBus.__id = 'voice';
-    this.sampleLoad = settings.samples === false ? Promise.resolve(false) : samples.load(c).then(ok => { this.S = ok ? samples : null; return ok; });
+    // 9.8 Sound Engine 2.0: drie tonale componenten per aandrijving (motorTones), zuigercompressor-ritme, brugdreun
+    this.p.part = [0, 1, 2].map(() => { const o = c.createOscillator(), gg = g(0); o.type = 'triangle'; o.frequency.value = 100; o.connect(gg); gg.connect(this.trainBus); o.start(); return { o, g: gg }; });
+    this.p.compLfo = c.createOscillator(); this.p.compLfo.type = 'square'; this.p.compLfo.frequency.value = 10; this.p.compDepth = g(0); this.p.compLfo.connect(this.p.compDepth); this.p.compDepth.connect(this.p.comp.g.gain); this.p.compLfo.start();
+    this.p.bridge = chain(src(this.brown), 'lowpass', 90, 0.9, 0, this.trainBus);
+    this.pb = new PassByTracker(); this.profCache = new Map(); this.stats98 = { frogs: 0, irj: 0, joints: 0, taps: 0, thunder: 0, arrivals: 0 };
+    this.sampleLoad = settings.samples === false ? Promise.resolve(false) : samples.load(c, undefined, { stream: true }).then(ok => { this.S = ok ? samples : null; return ok; }); // 9.8: audiostreaming
   }
   resume() { if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume(); }
   setVolumes() { if (!this.ctx) return; const v = settings.volume; this.master.gain.value = this.on ? v.master : 0; this.trainBus.gain.value = v.train; this.envBus.gain.value = v.env; this.voiceBus.gain.value = v.voice; }
   setSpace(space) { if (!this.ctx || this.space === space) return; this.space = space; const f = { cab: 3500, interior: 1600, outside: 18000, station: 18000 }[space] || 18000; this.muffle.frequency.setTargetAtTime(f, this.ctx.currentTime, 0.2); }
   setRoom(room) { if (this.acoustics) this.acoustics.setRoom(room); this.room = room; }
+  profFor(spec) { if (!spec) return null; let p = this.profCache.get(spec.id); if (!p) { p = soundProfile(spec); this.profCache.set(spec.id, p); } return p; }
+  // 9.8: geplande tik op tijdstip 'when' (voeg / geïsoleerde las / puntstuk van een wissel)
+  clickAt(when, vol, kind) { if (!this.ctx) return; const c = this.ctx, s = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain(); s.buffer = this.noise; f.type = 'bandpass'; f.frequency.value = kind === 'frog' ? 650 : kind === 'irj' ? 1100 : 900; f.Q.value = 1.1;
+    const d = kind === 'frog' ? 0.07 : 0.045; g.gain.setValueAtTime(0.0001, when); g.gain.exponentialRampToValueAtTime(Math.max(0.0002, vol), when + 0.004); g.gain.exponentialRampToValueAtTime(0.0001, when + d); s.connect(f); f.connect(g); g.connect(this.trainBus); s.start(when, Math.random()); s.stop(when + d + 0.02); }
   // speler-trein bijwerken
   update(dt, st) {
     if (!this.ctx) return; const c = this.ctx, t = c.currentTime, P = this.p, v = Math.abs(st.v), kmh = v * 3.6, prof = st.sound || 'emu';
@@ -58,21 +68,38 @@ export class Audio {
     else if (prof === 'steam') { gm = 0; }
     P.osc[0].frequency.setTargetAtTime(f0, t, 0.08); P.osc[1].frequency.setTargetAtTime(f1 || f0 * 0.5, t, 0.08); P.osc[2].frequency.setTargetAtTime(f0 * 0.25, t, 0.08); P.motF.frequency.setTargetAtTime(f0, t, 0.1);
     P.motG.gain.setTargetAtTime(gm * near, t, 0.15);
+    const prof98 = st.spec ? this.profFor(st.spec) : null; this.prof = prof98;
+    if (prof98 && prof98.drive !== 'steam') { // 9.8: aandrijving per treintype i.p.v. vijf grove klassen
+      const edF = st.ed > 0 ? Math.min(1, st.ed / ((st.spec.phys?.edKN || 250) * 1000)) : 0, tones = motorTones(prof98, kmh, Math.abs(tr), edF), moving = kmh > 0.5 || Math.abs(tr) > 0.05;
+      P.motG.gain.setTargetAtTime(0, t, 0.1); this.tones = tones;
+      for (let i = 0; i < 3; i++) { const tn = tones[i], o = P.part[i], idle = tn && (tn.kind === 'trafo' || tn.kind === 'firing' || tn.kind === 'shaft');
+        o.o.frequency.setTargetAtTime(tn ? tn.f : 60, t, 0.06); o.g.gain.setTargetAtTime(tn && (moving || idle) && st.powered !== false ? tn.g * 0.035 * near : 0, t, 0.12); }
+      if (prof98.drive === 'dc') { const n = tapChanges(this.prevTrac ?? 0, Math.abs(tr)); if (n > 0) { this.click(0.04 * near * Math.min(3, n), 1); this.stats98.taps += n; } }
+      this.prevTrac = Math.abs(tr);
+    } else if (P.part) for (const o of P.part) o.g.gain.setTargetAtTime(0, t, 0.1);
     // rollen + voegen + wissels
     P.roll.g.gain.setTargetAtTime(Math.min(0.5, kmh / 200) * 0.6 * near, t, 0.2); P.roll.fl.frequency.setTargetAtTime(200 + kmh * 4, t, 0.3);
-    this.jointAcc += v * dt; const jointL = st.inSwitch ? 6 : 60; if (this.jointAcc > jointL && v > 1) { this.jointAcc = 0; this.click(0.08 * near * (st.inSwitch ? 1.6 : 0.6), st.inSwitch ? 2 : 1); if (st.inSwitch) setTimeout(() => this.click(0.08 * near, 2), 1000 * Math.min(0.5, 2.5 / Math.max(v, 1))); }
+    if (st.trackEv) { for (const e of st.trackEv) { this.clickAt(t + e.u * dt, (e.kind === 'frog' ? 0.11 : e.kind === 'irj' ? 0.05 : 0.065) * near * Math.min(1.3, 0.5 + kmh / 120), e.kind); this.stats98[e.kind === 'frog' ? 'frogs' : e.kind === 'irj' ? 'irj' : 'joints']++; } }
+    else { this.jointAcc += v * dt; } const jointL = st.inSwitch ? 6 : 60; if (!st.trackEv && this.jointAcc > jointL && v > 1) { this.jointAcc = 0; this.click(0.08 * near * (st.inSwitch ? 1.6 : 0.6), st.inSwitch ? 2 : 1); if (st.inSwitch) setTimeout(() => this.click(0.08 * near, 2), 1000 * Math.min(0.5, 2.5 / Math.max(v, 1))); }
     // boogpiepen bij lage snelheid in krappe bogen
-    P.sqG.gain.setTargetAtTime((st.radius < 600 && kmh > 8 && kmh < 70 ? 0.015 : 0) + (br > 0.3 && kmh > 1 && kmh < 18 ? 0.02 * br : 0), t, 0.2);
+    if (prof98) { const fl = flangeSqueal(st.radius, kmh, st.wet || 0), bs = brakeSqueal(prof98, kmh, br); const dom = fl.g >= bs.g ? fl : bs; this.squeal = { flange: fl.g, brake: bs.g };
+      if (dom.f) P.squeal.frequency.setTargetAtTime(dom.f, t, 0.3); P.sqG.gain.setTargetAtTime((fl.g * 0.018 + bs.g * 0.025) * near, t, 0.2); }
+    else P.sqG.gain.setTargetAtTime((st.radius < 600 && kmh > 8 && kmh < 70 ? 0.015 : 0) + (br > 0.3 && kmh > 1 && kmh < 18 ? 0.02 * br : 0), t, 0.2);
+    // 9.8: brug (holle dreun, vooral stalen bruggen; materiaal ontbreekt in de brondata → één model)
+    P.bridge.g.gain.setTargetAtTime(st.bridge && kmh > 5 ? Math.min(0.12, kmh / 900) * near : 0, t, 0.25);
     // ventilatie en compressor
-    P.fan.g.gain.setTargetAtTime(prof === 'steam' ? 0 : 0.012 + tr * 0.02, t, 0.5);
+    P.fan.g.gain.setTargetAtTime(prof === 'steam' ? 0 : (0.012 + tr * 0.02) * (prof98 ? 0.5 + prof98.fans : 1), t, 0.5);
     this.compT -= dt; if (this.compT < 0) { this.compT = 40 + Math.random() * 40; this.compOn = 12; } if (this.compOn > 0) this.compOn -= dt; P.comp.g.gain.setTargetAtTime(prof !== 'steam' && this.compOn > 0 ? 0.05 : 0, t, 0.3);
+    { const ct = prof98 && compressorTone(prof98, (prof !== 'steam' && this.compOn > 0) || st.compressor); this.compKind = ct ? prof98.compressor : null; P.comp.fl.frequency.setTargetAtTime(ct ? ct.f : 180, t, 0.3); P.compDepth.gain.setTargetAtTime(ct && ct.pulseHz ? 0.045 : 0, t, 0.2); if (ct?.pulseHz) P.compLfo.frequency.setTargetAtTime(ct.pulseHz, t, 0.2); }
     // perslucht bij lossen
     P.hiss.g.gain.setTargetAtTime(st.releasing ? 0.03 : 0, t, 0.1);
     // stoom
     if (prof === 'steam') { this.chuffAcc += v * dt; const per = 1.57; if (this.chuffAcc > per) { this.chuffAcc %= per; const gg = P.chuffG.gain; gg.cancelScheduledValues(t); gg.setValueAtTime((0.15 + tr * 0.5) * (kmh < 90 ? 1 : 90 / kmh) * near, t); gg.exponentialRampToValueAtTime(0.001, t + Math.min(0.2, per / Math.max(v, 0.2) * 0.8)); } if (st.safety) P.hiss.g.gain.setTargetAtTime(0.08, t, 0.1); }
     // wind + regen + stationsrumoer
     const inside = this.space === 'cab' || this.space === 'interior';
-    P.wind.g.gain.setTargetAtTime((inside ? Math.min(0.08, kmh / 2500) : Math.min(0.3, (kmh / 280) ** 2 * 0.35)) + (st.windWeather || 0) * 0.05, t, 0.3);
+    const wa = weatherAmbience(st.weather98 || { wind: st.windWeather, rain: st.rain, storm: st.storm }, t); this.weather98 = wa;
+    P.wind.g.gain.setTargetAtTime((inside ? Math.min(0.08, kmh / 2500) : Math.min(0.3, (kmh / 280) ** 2 * 0.35)) + wa.wind * (inside ? 0.025 : 0.07) * (1 - wa.snowDamp), t, 0.3);
+    if (wa.thunderPerMin > 0 && Math.random() < wa.thunderPerMin / 60 * dt) { const dist = 1 + Math.random() * 4; this.stats98.thunder++; setTimeout(() => { if (this.S?.has('thunder')) this.S.play('thunder', this.envBus, (inside ? 0.35 : 0.8) / dist, 0.85 + Math.random() * 0.2); else this.thunder(dist); }, dist * 900); }
     P.rain.g.gain.setTargetAtTime((st.rain || 0) * (inside ? 0.04 : 0.12), t, 0.5);
     P.station.g.gain.setTargetAtTime((st.stationNear || 0) * (this.S ? 0.015 : 0.05), t, 0.8);
     // tunnel: echo neemt toe met de tunneldiepte (binnen gedempt)
@@ -83,6 +110,7 @@ export class Audio {
   // 9.0: echte opnames. Rolgeluid binnen (wielslag op voegen), reizigersruimte (rijgeluid), stationshal, dieselstationair.
   updateSamples(dt, st, kmh, prof, inside, near, t) {
     const S = this.S, sp = this.space, mv = kmh > 1 ? 1 : 0;
+    this.ensureT = (this.ensureT || 0) - dt; if (this.ensureT <= 0 && S.ensure) { this.ensureT = 2; this.needed = neededSamples({ prof: this.prof ? { ...this.prof, sound: prof } : null, space: sp, rain: st.rain || 0, storm: !!(st.storm || st.weather98?.storm), station: (st.stationNear || 0) > 0, tram: !!st.tram, crossings: ['crossing_be', 'crossing_de'] }); S.ensure(this.needed); }
     const L = (id, bus) => (S.has(id) ? S.loop(id, bus) : null);
     const roll = L('roll_interior', this.trainBus), ride = L('ride_emu', this.trainBus), hall = L('station_hall', this.envBus), dsl = L('diesel_idle', this.trainBus);
     // wielslag: toonhoogte/tempo volgen de snelheid (opname bij ca. 90 km/u), vooral hoorbaar binnen
@@ -99,6 +127,12 @@ export class Audio {
     const flange = L('flange_squeal', this.trainBus); S.set(flange, st.radius && Math.abs(st.radius) < 400 && kmh > 10 ? Math.min(1, 300 / Math.abs(st.radius)) * 0.4 * (sp === 'outside' ? near : 0.3) : 0, 1, t, 0.3);
     const wind = L('wind_train', this.envBus); S.set(wind, mv * Math.min(1, kmh / 250) * (sp === 'outside' ? 0.6 * near : sp === 'cab' ? 0.35 : 0.15), clamp(0.7 + kmh / 400, 0.7, 1.4), t, 0.5);
     const rain = L('rain_roof', this.envBus); S.set(rain, (st.rain || 0) * (sp === 'cab' || sp === 'interior' ? 0.6 : 0.35), 1, t, 1.5);
+    // 9.8: nieuwe opnames (zie assets/audio/CREDITS.md)
+    S.set(L('rain_window', this.envBus), sp === 'cab' ? (st.rain || 0) * 0.55 : 0, 1, t, 1.2);
+    S.set(L('platform_ambience', this.envBus), sp === 'station' && !st.hall ? 0.4 * (st.stationNear || 0) : 0, 1, t, 1.0);
+    const loco = prof === 'loco' || prof === 'loco103' || prof === 'steam' || prof === 'diesel'; S.set(L('ride_loco', this.trainBus), sp === 'interior' && loco ? mv * Math.min(1, kmh / 40) * 0.45 : 0, clamp(0.8 + kmh / 400, 0.8, 1.3), t, 0.4);
+    if (loco && ride) S.set(ride, 0, 1, t, 0.4);
+    S.set(L('steam_release', this.trainBus), prof === 'steam' && kmh < 12 && (st.trac || 0) > 0.05 ? 0.4 * inC : 0, 1, t, 0.2);
     const tun = L('tunnel_roar', this.trainBus); S.set(tun, (st.tunnel || 0) * mv * Math.min(1, kmh / 80) * 0.6, clamp(kmh / 100, 0.6, 1.4), t, 0.3);
   }
   // 9.6.2: omgevingsgeluid. coast 0..1 (Belgische kust), birds 0..1 (overdag, buiten, droog). Alles synthetisch: geen externe opnames.
@@ -139,6 +173,9 @@ export class Audio {
   doorBeep(n = 3) { for (let i = 0; i < n; i++) setTimeout(() => this.tone([1300], 0.16, 'sine', 0.1, 6000), i * 320); }
   doorHiss() { if (!this.ctx) return; if (this.S?.has('doors_open') && this.S.play('doors_open', this.trainBus, 0.7)) return; const c = this.ctx, t = c.currentTime, s = c.createBufferSource(); s.buffer = this.noise; const f = c.createBiquadFilter(); f.type = 'highpass'; f.frequency.value = 2000; const g = c.createGain(); g.gain.setValueAtTime(0.05, t); g.gain.exponentialRampToValueAtTime(0.001, t + 1.2); s.connect(f); f.connect(g); g.connect(this.trainBus); s.start(t); s.stop(t + 1.3); }
   whistle() { if (!this.ctx) return; const c = this.ctx, t = c.currentTime, o = c.createOscillator(), g = c.createGain(), lfo = c.createOscillator(), lg = c.createGain(); o.type = 'sine'; o.frequency.value = 2900; lfo.frequency.value = 28; lg.gain.value = 140; lfo.connect(lg); lg.connect(o.frequency); g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(0.09, t + 0.04); g.gain.setValueAtTime(0.09, t + 0.75); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.95); o.connect(g); g.connect(this.voiceBus || c.destination); o.start(t); lfo.start(t); o.stop(t + 1); lfo.stop(t + 1); } // 9.6.2: vertrekfluit treinbegeleider (synthetisch: trillerfluit)
+  // 9.8: een trein rijdt binnen aan het perron waar de speler staat (echte opname, ruimtelijk geplaatst)
+  arrival(rel) { if (!this.ctx || !this.S?.has('arrival_platform')) return false; const p = this.ctx.createPanner(); p.panningModel = 'HRTF'; p.distanceModel = 'inverse'; p.refDistance = 20; p.positionX.value = rel.x; p.positionY.value = rel.y; p.positionZ.value = rel.z; p.connect(this.envBus); this.S.play('arrival_platform', null, 0.8, 1, p); this.stats98.arrivals++; return true; }
+  tramDoors() { if (this.S?.has('tram_doors')) return !!this.S.play('tram_doors', this.trainBus, 0.7); return false; }
   doorClose() { if (this.S?.has('doors_close')) this.S.play('doors_close', this.trainBus, 0.6); }
   mainSwitchOn() { if (this.S?.has('loco_startup')) this.S.play('loco_startup', this.trainBus, 0.6); }
   pantoUp() { this.click(0.15, 1); this.tone([50, 100], 1.5, 'sine', 0.05, 300); }
@@ -160,11 +197,12 @@ export class Audio {
   updateAI(id, rel, v, radialV, kind) {
     const src = this.aiSource(id); if (!src) return; const t = this.ctx.currentTime;
     src.p.positionX.setTargetAtTime(rel.x, t, 0.05); src.p.positionY.setTargetAtTime(rel.y, t, 0.05); src.p.positionZ.setTargetAtTime(rel.z, t, 0.05);
-    const doppler = 343 / (343 - clamp(radialV, -120, 120)); const kmh = Math.abs(v) * 3.6;
-    src.g.gain.setTargetAtTime(Math.min(0.8, kmh / 120) * 0.9, t, 0.2); src.f.frequency.setTargetAtTime((250 + kmh * 5) * doppler, t, 0.1);
+    const dist = Math.hypot(rel.x, rel.y, rel.z), pbs = this.pb.update(id, dist, t - (src.lastT ?? t)); src.lastT = t; // 9.8: radiale snelheid uit de afstandsverandering (incl. eigen beweging)
+    const doppler = radialV == null ? pbs.factor : 343 / (343 - clamp(radialV, -120, 120)); const kmh = Math.abs(v) * 3.6; src.doppler = doppler; src.lp = pbs.lp;
+    src.g.gain.setTargetAtTime(Math.min(0.8, kmh / 120) * 0.9, t, 0.2); src.f.frequency.setTargetAtTime(Math.min(pbs.lp, (250 + kmh * 5) * doppler), t, 0.1);
     src.o.frequency.setTargetAtTime((kind === 'freight' ? 120 : 380 + kmh * 2) * doppler, t, 0.1); src.og.gain.setTargetAtTime(kmh > 5 ? 0.02 : 0, t, 0.2);
   }
-  dropAI(id) { const s = this.sources.get(id); if (!s) return; try { s.s.stop(); s.o.stop(); s.p.disconnect(); } catch (e) { } this.sources.delete(id); }
+  dropAI(id) { this.pb?.drop(id); const s = this.sources.get(id); if (!s) return; try { s.s.stop(); s.o.stop(); s.p.disconnect(); } catch (e) { } this.sources.delete(id); }
   listener(pos, fwd, up) { if (!this.ctx) return; const L = this.ctx.listener, t = this.ctx.currentTime; if (L.positionX) { L.positionX.setTargetAtTime(0, t, 0.02); L.positionY.setTargetAtTime(0, t, 0.02); L.positionZ.setTargetAtTime(0, t, 0.02); L.forwardX.setTargetAtTime(fwd.x, t, 0.05); L.forwardY.setTargetAtTime(fwd.y, t, 0.05); L.forwardZ.setTargetAtTime(fwd.z, t, 0.05); L.upX.setTargetAtTime(up.x, t, 0.05); L.upY.setTargetAtTime(up.y, t, 0.05); L.upZ.setTargetAtTime(up.z, t, 0.05); } }
   // 9.6.2 omroepen via één wachtrij (announcer.js): geen overlap, geen herhaling, prioriteiten, aparte kanalen station / trein / cabine.
   // Vroeger brak speechSynthesis.cancel() de lopende omroep af zodra een nieuwe kwam.

@@ -1,0 +1,19 @@
+commit 579e85bcd2b913e8570aba79f4bb6aad8b12635b realism-immersion-98 13:25:47
+RESULT platform rc=0 81s :: # pass 52 # fail 0 
+RESULT mpserver rc=0 29s :: # pass 11 # fail 0 
+RESULT osm rc=0 75s :: 
+RESULT station98_gl rc=0 122s :: 
+RESULT sound98_gl rc=0 102s :: 
+RESULT cj971 rc=0 60s :: 
+RESULT hud971 rc=0 114s :: 
+RESULT pzb971 rc=0 36s :: 
+RESULT journey93 rc=0 553s :: ALLES GESLAAGD 
+RESULT webgpu90 rc=0 74s :: 
+RESULT webgl90 rc=0 77s :: 
+RESULT station98_gpu rc=0 123s :: 
+RESULT mobile_gl rc=0 277s :: ALLES GESLAAGD 
+RESULT mobile_gpu rc=0 157s :: ALLES GESLAAGD 
+RESULT mem_gl rc=0 887s :: 
+RESULT mem_gpu rc=0 509s :: 
+tree: 8 wijzigingen, HEAD c972939
+ALLDONE

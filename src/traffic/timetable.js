@@ -61,10 +61,14 @@ export function generateTimetable(ctx, ttJson, catalog, opts = {}) {
     for (const dl of line.dirs) {
       const dir = dl.dir; const stops = dl.stops.map(id => stopPos(id, dir, line.loop));
       let sList = stops.map(x => x.s);
-      const startEdge = dl.start === 'edge', endEdge = dl.end === 'edge';
+      // 9.7.1: aan een kopstation aan de routerand bestaat geen doorloop: de trein begint/eindigt aan het perron (de dienst
+      // zelf kan verder gaan; dat toont run.dest, en de speler rijdt door via Continuous Journey)
+      const firstSt = infra.stationById[dl.stops[0]], lastSt = infra.stationById[dl.stops[dl.stops.length - 1]];
+      const termAt = (st, atStart) => !!st?.terminus && ((dir > 0) === atStart ? st.terminus === 'head' : st.terminus === 'tail');
+      const startEdge = dl.start === 'edge' && !termAt(firstSt, true), endEdge = dl.end === 'edge' && !termAt(lastSt, false);
       const edgeStart = dir > 0 ? 300 : route.L - 300, edgeEnd = dir > 0 ? route.L - 260 : 260;
       if (startEdge) sList = [edgeStart, ...sList];
-      const contEnd = endEdge || (dl.dest && dl.dest !== infra.stationById[dl.stops[dl.stops.length - 1]].name);
+      const contEnd = !dl.noCont && (endEdge || (!termAt(lastSt, false) && dl.dest && dl.dest !== lastSt.name)); // noCont: eindigt aan een segmentgrens (samengestelde reis)
       const key = line.id + dir;
       if (!cache.has(key)) cache.set(key, simulateRun(ctx, slow, dir, sList, { dwell: line.dwell }));
       const prof = cache.get(key);
@@ -97,7 +101,7 @@ export function generateTimetable(ctx, ttJson, catalog, opts = {}) {
     }
   }
   runs.sort((a, b) => a.spawnTime - b.spawnTime);
-  return runs;
+  return uniqueRunIds(dropDuplicateTrips(runs));
 }
 // rit uit een echte dienstregeling: tr = { num, origin, dest, t: [[arr|null, dep|null], ...] } (seconden na middernacht, per halte van dl.stops)
 export function realRun(line, dl, tr, stops, prof, types, rng, startEdge, contEnd, edgeStart, edgeEnd) {
@@ -115,3 +119,25 @@ export function realRun(line, dl, tr, stops, prof, types, rng, startEdge, contEn
 }
 // positie volgens dienstregelingprofiel op tijd T
 export function profilePos(run, T) { const p = run.profile; if (T <= p[0][0]) return { s: p[0][1], v: 0 }; for (let i = 1; i < p.length; i++) if (p[i][0] >= T) { const a = p[i - 1], b = p[i]; const f = (T - a[0]) / Math.max(1e-6, b[0] - a[0]); return { s: a[1] + (b[1] - a[1]) * f, v: Math.abs(b[1] - a[1]) / Math.max(1e-6, b[0] - a[0]) }; } return null; }
+
+// 9.8: unieke trein-id's. In een samengestelde reis (continental.composeTimetable) kunnen twee segmentdienstregelingen
+// hetzelfde treinnummer gebruiken (bv. ICE 15 Brussel–Köln en ICE 15 Köln–Frankfurt). Rijwegen, bezetting en de
+// treindienstleider zoeken treinen op id; bij een dubbele id gaf releaseRoutes de rijweg van de verkeerde trein vrij en
+// bleef een trein eindeloos voor een inrijsein staan (gemeten op Brussel → Frankfurt). Latere dubbels krijgen een achtervoegsel.
+// zelfde treinnummer met exact dezelfde haltes en tijden = één trein met treindelen (bv. NJ 421 Amsterdam → Koblenz /
+// Innsbruck: in de brondata twee ritten). Eén rit houden met beide bestemmingen; anders vertrekken twee treinen
+// tegelijk van hetzelfde perron.
+export function dropDuplicateTrips(runs) {
+  const seen = new Map(), out = [];
+  for (const r of runs) { const k = [r.id, r.lineId, r.dir, ...(r.stops || []).map(x => x.station + '@' + x.arr + '/' + x.dep)].join('|'); const f = seen.get(k);
+    if (f) { if (r.dest && f.dest && !f.dest.split(' / ').includes(r.dest)) { f.dest = f.dest + ' / ' + r.dest; f.portions = (f.portions || 1) + 1; } continue; } seen.set(k, r); out.push(r); }
+  if (out.length !== runs.length) { runs.length = 0; runs.push(...out); }
+  return runs;
+}
+export function uniqueRunIds(runs) {
+  const seen = new Map();
+  for (const r of runs) { const n = seen.get(r.id) || 0; seen.set(r.id, n + 1); if (n) { r.idBase = r.id; r.id = r.id + '-' + (n + 1); } }
+  return runs;
+}
+// eerstvolgend vrij treinnummer (eigen rit van de speler: 'GC 3101' mag geen bestaande goederentrein zijn)
+export function freeRunId(runs, id) { const used = new Set(runs.map(r => r.id)); while (used.has(id)) id = /\d+$/.test(id) ? id.replace(/\d+$/, n => String(+n + 1)) : id + ' 2'; return id; }

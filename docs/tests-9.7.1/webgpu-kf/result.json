@@ -1,0 +1,66 @@
+{
+ "renderer": "webgpu",
+ "profile": "high",
+ "runningAt": {
+  "now": 10482,
+  "lost": null
+ },
+ "info": {
+  "sel": {
+   "requested": "webgpu",
+   "active": "webgpu",
+   "reason": "gekozen in de instellingen",
+   "adapter": {
+    "vendor": "google",
+    "architecture": "swiftshader",
+    "description": "",
+    "fallbackAdapter": true
+   },
+   "fallback": null,
+   "lost": null,
+   "initMs": 69
+  },
+  "backend": "webgpu",
+  "gpu": "google swiftshader",
+  "converted": 70,
+  "convFailed": 0,
+  "stats": {
+   "calls": 1261,
+   "triangles": 2004087,
+   "skipped": 357,
+   "geometries": 509,
+   "textures": 130
+  },
+  "pipeline": true,
+  "gtao": false,
+  "bloom": true,
+  "frames": 358
+ },
+ "beforeShot": {
+  "now": 18493,
+  "lost": null,
+  "noise": 0
+ },
+ "info2": {
+  "stats": {
+   "calls": 3270,
+   "triangles": 11687850,
+   "skipped": 2155,
+   "geometries": 993,
+   "textures": 166
+  },
+  "frames": 2158
+ },
+ "errors": [],
+ "warnings": [
+  "Service Worker registration blocked by Playwright",
+  "[.WebGL-0x404017cf600]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels"
+ ],
+ "checks": {
+  "active": true,
+  "drawn": true,
+  "converted": true,
+  "noConvFail": true
+ },
+ "pass": true
+}

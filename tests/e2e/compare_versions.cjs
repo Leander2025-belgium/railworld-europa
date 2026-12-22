@@ -45,7 +45,18 @@ const SC97 = [
   ['oostende-brussel', 'nmbs_m7', 'oostende', ['cab', 'chase', 'tr:front', 'st:oostende:platform'], 1, { hour: 22.5, traffic: true }],
   ['oostende-brussel', 'nmbs_m7', 'oostende', ['cab', 'chase'], 1, { hour: 14, weather: 'heavyRain', traffic: true }],
   ['oostende-brussel', 'nmbs_m7', 'oostende', ['cab', 'chase', 'drone'], 1, { hour: 12, weather: 'snow', season: 'winter', traffic: true }]];
-const SC = process.env.SCJSON ? JSON.parse(process.env.SCJSON) : process.env.SET === 'v97' ? SC97 : process.env.SET === 'v6' ? SC6 : process.env.SET === 'v93' ? SC93 : process.env.SET === 'v962' ? SC962 : SC4;
+// 9.7.1-set (SET=v971): §20 vergelijking 9.7 ↔ 9.7.1. look:<s>:<lat>:<h>:<s2>:<lat2>:<h2> = vrije camera op routepositie (s,lat,h) gericht op (s2,lat2,h2).
+// O.settings: extra instellingen (HUD aan/niveau), O.vp: [breedte, hoogte], O.touch: aanraakscherm-emulatie (geen echt toestel).
+const SC971 = [
+  ['koeln-frankfurt', 'ice3', 'frankfurt-main-hbf', ['st:frankfurt-main-hbf:head', 'st:frankfurt-main-hbf:platform'], -1, { hour: 13, traffic: true }],
+  ['koeln-frankfurt', 'ice3', 'koln-hbf', ['st:koln-hbf:aerial', 'st:koln-hbf:platform', 'look:9700:28:7:9700:0:2'], 1, { hour: 13, traffic: true }],
+  ['koeln-frankfurt', 'ice408', 'koln-hbf', ['cab'], 1, { hour: 13 }],
+  ['koeln-frankfurt', 'ice3', 'siegburg-bonn', ['look:90000:9:3:89700:0:3', 'look:71300:6:2.2:71000:0:5', 'look:71000:45:4:71000:0:-6', 'look:31080:0:4:30900:0:3'], 1, { hour: 13 }],
+  ['oostende-brussel', 'nmbs_m7', 'oostende', ['int:1:1', 'stair:1'], 1, { hour: 13, traffic: true }],
+  ['oostende-brussel', 'nmbs_m7', 'oostende', ['cab'], 1, { hour: 13, settings: { hud: 'full', hudLevel: 'standard' } }],
+  ['oostende-brussel', 'nmbs_m7', 'oostende', ['cab'], 1, { hour: 13, settings: { hud: 'full', hudLevel: 'immersive' } }],
+  ['oostende-brussel', 'nmbs_m7', 'oostende', ['cab'], 1, { hour: 13, settings: { hud: 'full' }, vp: [844, 390], touch: true }]];
+const SC = process.env.SCJSON ? JSON.parse(process.env.SCJSON) : process.env.SET === 'v971' ? SC971 : process.env.SET === 'v97' ? JSON.parse(process.env.SCJSON) : process.env.SET === 'v97' ? SC97 : process.env.SET === 'v6' ? SC6 : process.env.SET === 'v93' ? SC93 : process.env.SET === 'v962' ? SC962 : SC4;
 async function view(p, cam) {
   if (cam.startsWith('st:')) { const [, id, kind] = cam.split(':'); return p.evaluate(([id, kind]) => { const g = window.__game; let sv = null; for (const v of g.stationViews.values()) if (String(v.st.id).split(':').pop() === id) sv = v; if (!sv) return false;
       const z = sv.st.platforms.flatMap(q => [q.lat0, q.lat1]), zc = (Math.min(...z) + Math.max(...z)) / 2, L = sv.st.platLen, R = g.route, end = sv.st.s + L / 2 + 60 >= R.L ? 1 : sv.st.s - L / 2 - 60 <= 0 ? -1 : 1;
@@ -66,6 +77,10 @@ async function view(p, cam) {
       let O = { x: 0, z: 0 }; try { O = (await import('/src/world/origin.js')).ORIGIN; } catch { } const dx = f.x - g.camera.position.x, dz = f.z - g.camera.position.z;
       Object.assign(f, { x: q.x - O.x + dx, y: q.y, z: q.z - O.z + dz }); g.cam.yaw = R.heading(s) + Math.PI; g.cam.pitch = -0.03; g.world.camS = s; return true; }, [s, lat, h]);
     if (ok) await p.waitForFunction(() => window.__game.world.readyAround?.(window.__game.world.camS, 1200) ?? true, null, { timeout: 400000, polling: 1000 }).catch(() => {}); return ok; }
+  if (cam.startsWith('look:')) { const [, s, lat, h, s2, lat2, h2] = cam.split(':').map(Number); const ok = await p.evaluate(async ([s, lat, h, s2, lat2, h2]) => { const g = window.__game, R = g.route; if (!R?.pos) return false; const q = R.pos(s, lat, h, {}), t = R.pos(s2, lat2, h2, {}); g.setCam('free'); g._blend = null; const f = g.cam.free;
+      let O = { x: 0, z: 0 }; try { O = (await import('/src/world/origin.js')).ORIGIN; } catch { } const dx = f.x - g.camera.position.x, dz = f.z - g.camera.position.z;
+      Object.assign(f, { x: q.x - O.x + dx, y: q.y, z: q.z - O.z + dz }); const D = { x: t.x - q.x, y: t.y - q.y, z: t.z - q.z }, n = Math.hypot(D.x, D.y, D.z) || 1; g.cam.yaw = Math.atan2(D.z, D.x); g.cam.pitch = Math.asin(D.y / n); g.world.camS = s; return true; }, [s, lat, h, s2, lat2, h2]);
+    if (ok) await p.waitForFunction(() => window.__game.world.readyAround?.(window.__game.world.camS, 1200) ?? true, null, { timeout: 400000, polling: 1000 }).catch(() => {}); return ok; }
   return p.evaluate(c => { window.__game.setCam(c); return true; }, cam);
 }
 (async () => {
@@ -73,8 +88,8 @@ async function view(p, cam) {
   const fs = require('fs'); const file = (k, route, cam) => `${LABEL}_${String(k).padStart(2, '0')}_${route}_${cam.replace(/:/g, '-')}.png`; fs.mkdirSync(OUT, { recursive: true });
   for (const [route, train, from, cams, dir = 1, O = {}] of SC) {
     if (cams.every((cam, i) => fs.existsSync(path.join(OUT, file(n + i + 1, route, cam))))) { n += cams.length; console.log('al aanwezig', route); continue; } // hervatbaar
-    const ctx = await b.newContext({ viewport: { width: 1100, height: 640 } }); await serve(ctx);
-    await ctx.addInitScript((x) => localStorage.setItem('tsd2.settings', JSON.stringify({ profile: 'medium', lang: 'nl', voice: false, ...x })), process.env.SET === 'v93' ? { hud: 'off', tutorialSeen: true } : (process.env.SET === 'v962' || process.env.SET === 'v97' || process.env.SCJSON) ? { hud: 'off', tutorialSeen: true, profile: 'high' } : {});
+    const ctx = await b.newContext({ viewport: { width: O.vp?.[0] || 1100, height: O.vp?.[1] || 640 }, ...(O.touch ? { isMobile: true, hasTouch: true } : {}) }); await serve(ctx);
+    await ctx.addInitScript((x) => localStorage.setItem('tsd2.settings', JSON.stringify({ profile: 'medium', lang: 'nl', voice: false, ...x })), { ...(process.env.SET === 'v93' ? { hud: 'off', tutorialSeen: true } : (process.env.SET === 'v962' || process.env.SET === 'v97' || process.env.SET === 'v971' || process.env.SCJSON) ? { hud: 'off', tutorialSeen: true, profile: 'high' } : {}), ...(O.settings || {}) });
     const p = await ctx.newPage(); const errs = []; p.on('pageerror', e => errs.push(e.message));
     await p.goto(BASE + 'index.html'); await p.waitForFunction(() => window.__app && window.__app.data, null, { timeout: 60000 });
     await p.evaluate(c => window.__app.start(c), { mode: 'driver', route, trainId: train, from, dir, time: (O.hour ?? 13) * 3600, season: O.season || 'summer', weather: O.weather || 'clear', dynamicWeather: false, difficulty: 'beginner', traffic: !!O.traffic, events: false, world: 'offline' });

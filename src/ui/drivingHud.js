@@ -7,6 +7,8 @@
 import { t } from '../core/i18n.js';
 import { fmtTime, fmtDist } from '../core/util.js';
 import { aspectLabel } from '../signalling/protection.js';
+import { serviceInfo, serviceLine } from '../gameplay/serviceInfo.js';
+import { HudPanels, HUD_LEVELS } from './hudLayout.js';
 
 export const HUD_MODES = ['extended', 'compact', 'cab'];
 const legacy = { full: 'extended', minimal: 'compact' };
@@ -87,18 +89,38 @@ export class DrivingHud {
     this.el.stops = this.q('.dh-stops tbody'); this.el.left = this.q('.dh-left'); this.el.right = this.q('.dh-right');
     this.onMode = null; this.el.mode.addEventListener('click', () => this.onMode?.());
     this.el.diag.addEventListener('click', (e) => { if (e.target.closest('.dh-dclose')) { this.diagDismissed = this._diagAt; this.el.diag.hidden = true; } });
+    this.level = 'standard'; this.panelsCtl = new HudPanels(this, tt);
     this.watchKeyBar();
+  }
+  // 9.7.1 HUD 7.1: niveau beginner/standard/expert/immersive (zie hudLayout.js)
+  setLevel(l) { if (!HUD_LEVELS.includes(l) || l === this.level) return; this.level = l; this.cls(); try { document.body.classList.toggle('hudImmersive', l === 'immersive'); /* 9.7.1: ook de toetsenbalk weg (aanraakknoppen blijven) */ } catch (e) { /* geen DOM */ } const lb = this.q('.dh-logbox'); if (lb) lb.open = l === 'expert'; this.fitPanels(); }
+  cls() { const keep = ['over', 'over2'].filter(c => this.root.classList.contains(c)); this.root.className = ['dh-' + (this.mode || 'extended'), 'lvl-' + this.level, ...keep].join(' '); }
+  // 9.7.1: niets mag onderaan afgeknipt worden. De toetsenbalk telt alleen mee voor een paneel dat er horizontaal boven staat;
+  // past de inhoud dan nog niet, dan krimpt de snelheidsmeter (min. 55 %) zodat de onderste knoppen/indicatoren zichtbaar blijven.
+  fitPanels() {
+    const kb = document.getElementById('keyBar'), tc = document.getElementById('touch'), vis = (e) => !!e && !e.hidden && e.getClientRects().length > 0 && getComputedStyle(e).display !== 'none';
+    const bars = [kb, tc].filter(e => vis(e) && (e !== tc || e.childElementCount)).map(e => e.getBoundingClientRect());
+    for (const el of [this.el.left, this.el.right]) {
+      if (!el || el.classList.contains('dh-collapsed')) { if (el) el.style.maxHeight = ''; continue; }
+      const r = el.getBoundingClientRect(); if (!r.width) continue; let bottom = innerHeight - 8;
+      for (const b of bars) if (b.left < r.right && b.right > r.left && b.top > r.top + 40) bottom = Math.min(bottom, b.top - 8);
+      const maxH = Math.max(120, Math.floor(bottom - r.top)); el.style.maxHeight = maxH + 'px';
+      if (el === this.el.left) { let f = +el.style.getPropertyValue('--gfit') || 1; // iteratief passend maken (enkele reflows, kleine DOM)
+        for (let it = 0; it < 6; it++) { const over = el.scrollHeight - el.clientHeight, gh = this.q('.dh-gauge')?.getBoundingClientRect().height || 0, slack = maxH - el.offsetHeight; if (!gh) break;
+          let nf = f; if (over > 1) nf = Math.max(0.55, f * (gh - over - 2) / gh); else if (slack > 16 && f < 1) nf = Math.min(1, f * (gh + slack - 10) / gh);
+          if (Math.abs(nf - f) < 0.004) break; f = nf; el.style.setProperty('--gfit', f.toFixed(3)); } }
+    }
   }
   watchKeyBar() {
     const vis = (e) => !!e && !e.hidden && e.getClientRects().length > 0 && getComputedStyle(e).display !== 'none';
     const set = () => { const kb = document.getElementById('keyBar'), tc = document.getElementById('touch'); let h = 0;
       if (vis(kb)) h = Math.max(h, innerHeight - kb.getBoundingClientRect().top);
       if (vis(tc) && tc.childElementCount) h = Math.max(h, innerHeight - tc.getBoundingClientRect().top);
-      document.documentElement.style.setProperty('--kbH', Math.ceil(h) + 'px'); this.kbH = h; };
+      document.documentElement.style.setProperty('--kbH', Math.ceil(h) + 'px'); this.kbH = h; this.fitPanels(); };
     this._kbSet = set; set(); addEventListener('resize', set);
     try { this._ro = new ResizeObserver(set); const kb = document.getElementById('keyBar'); if (kb) this._ro.observe(kb); } catch (e) { /* oud */ }
   }
-  setMode(m) { if (m === this.mode) return; this.mode = m; this.root.className = 'dh-' + m; this.max = 0; this._kbSet?.(); }
+  setMode(m) { if (m === this.mode) return; this.mode = m; this.cls(); this.max = 0; this._kbSet?.(); }
   buildScale(max) {
     this.max = max; const step = 20, lab = max > 240 ? 50 : 40; let s = '';
     for (let v = 0; v <= max + 0.1; v += step / 2) { const a = dialAngle(v, max), major = v % step === 0, [x0, y0] = pt(a, major ? 76 : 80), [x1, y1] = pt(a, 86); s += `<line class="${major ? 'mj' : 'mn'}" x1="${x0.toFixed(1)}" y1="${y0.toFixed(1)}" x2="${x1.toFixed(1)}" y2="${y1.toFixed(1)}"/>`; }
@@ -175,11 +197,13 @@ export class DrivingHud {
     if (m === 'compact' || m === 'cab') el.compact.innerHTML = `<div><span>${tt('hud.nextLimit', 'Volgende beperking')}</span> <b>${limTxt}</b></div><div><span>${tt('hud.signal', 'Sein')}</span> <b>${sigTxt}</b></div>` +
       (ns ? `<div><span>${tt('dh.nextStop', 'Volgende halte')}</span> <b>${esc(ns.name)}</b> · ${fmtDist(Math.max(0, H.stop?.dist ?? ns.dist))} · ${fmtClock(ns.arr ?? ns.dep)} <b class="${(H.delay || 0) >= 60 ? 'bad' : 'ok'}">${delayTxt(H.delay)}</b></div>` : `<div>${tt('hud.noStop', 'Geen halte meer')}</div>`);
     if (m === 'compact') { this.drawProfile(g, false); return; }
-    el.train.innerHTML = `<b>${esc(T.id || '')}</b> → <b>${esc(T.dest || '')}</b> <small>${esc(T.type || '')}</small>`;
+    { const si = serviceInfo(g), sl = serviceLine(si, t); // 9.7.1 Destination Intelligence: zelfde bron als displays en omroepen
+      const h = `<b>${esc(si?.trainNo || T.id || '')}</b> → <b>${esc(si?.finalDest || T.dest || '')}</b> <small>${esc(T.type || '')}</small>` + (sl ? `<div class="dh-svc"><small>${esc(sl)}</small></div>` : '');
+      if (h !== this._trainH) { el.train.innerHTML = h; this._trainH = h; } }
     el.next.innerHTML = ns ? `<div class="dh-nname">${esc(ns.name)} <small>${tt('hud.track', 'spoor')} ${esc(ns.track)}</small></div>
-      <div class="dh-grid"><span>${tt('dh.dist', 'Afstand')}</span><b>${fmtDist(Math.max(0, H.stop?.dist ?? ns.dist))}</b><span>${tt('dh.schedArr', 'Gepland')}</span><b>${fmtClock(ns.arr ?? ns.dep)}</b><span>${tt('dh.expArr', 'Verwacht')}</span><b>${fmtClock(ns.eta)}</b><span>${tt('dh.delay', 'Vertraging')}</span><b class="${(H.delay || 0) >= 60 ? 'bad' : 'ok'}">${delayTxt(H.delay)}</b></div>` : `<div class="dh-nname">${tt('hud.noStop', 'Geen halte meer')}</div>`;
+      <div class="dh-grid"><span>${tt('dh.dist', 'Afstand')}</span><b>${fmtDist(Math.max(0, H.stop?.dist ?? ns.dist))}</b><span>${tt('dh.schedArr', 'Gepland')}</span><b>${fmtClock(ns.arr ?? ns.dep)}</b><span>${tt('dh.expArr', 'Verwacht')}</span><b title="${tt('dh.etaInfo', 'berekend uit snelheid, afstand, beperkingen, helling, massa en halteertijd')}">${ns.etaLow ? '≥ ' : ''}${fmtClock(ns.eta)}${ns.early ? ' <small>' + tt('dh.early', 'te vroeg – wachten') + '</small>' : ''}</b><span>${tt('dh.delay', 'Vertraging')}</span><b class="${(H.delay || 0) >= 60 ? 'bad' : 'ok'}">${delayTxt(H.delay)}</b></div>` : `<div class="dh-nname">${tt('hud.noStop', 'Geen halte meer')}</div>`;
     el.ahead.innerHTML = `<div><span>${tt('dh.curLimit', 'Toegestaan')}</span> <b>${kmh(lim)} km/h</b> <small>${gov ? esc(sourceLabel(gov)) : ''}</small></div><div><span>${tt('hud.nextLimit', 'Volgende beperking')}</span> <b>${limTxt}</b></div><div><span>${tt('hud.signal', 'Volgend sein')}</span> <b>${sigTxt}</b></div>`;
-    const rows = (T.stops || []).map((x, i) => `<tr class="${i === 0 ? 'cur' : ''}"><td>${esc(x.name)}</td><td>${esc(x.track)}</td><td>${fmtClock(x.arr ?? x.dep)}</td><td class="${(H.delay || 0) >= 60 ? 'bad' : ''}">${fmtClock(x.eta)}</td><td>${fmtDist(Math.max(0, x.dist))}</td></tr>`).join('');
+    const rows = (T.stops || []).map((x, i) => `<tr class="${i === 0 ? 'cur' : ''}"><td>${esc(x.name)}</td><td>${esc(x.track)}</td><td>${fmtClock(x.arr ?? x.dep)}</td><td class="${x.arr != null && x.eta != null && x.eta - x.arr >= 60 ? 'bad' : ''}">${x.etaLow ? '≥' : ''}${fmtClock(x.eta)}</td><td>${fmtDist(Math.max(0, x.dist))}</td></tr>`).join('');
     if (rows !== this._rows) { this.el.stops.innerHTML = rows || `<tr><td colspan="5">${tt('hud.noStop', 'Geen halte meer')}</td></tr>`; this._rows = rows; }
     this.drawProfile(g, m === 'cab');
   }
@@ -241,13 +265,14 @@ export class DrivingHud {
     if (!H.sigHidden) for (const s of T.sigs || []) { if (s.dist < 0 || s.dist > R) continue; const [px, py] = P(s.dist, vertical ? max * 0.04 : max); x.fillStyle = ASP_COL[s.aspect] || '#ccc'; x.beginPath(); if (vertical) x.arc(W - pad - 6, py, 4, 0, 7); else x.arc(px, pad + 5, 4, 0, 7); x.fill(); }
     if (!vertical) for (let i = 0; i < (T.gr || []).length; i++) { const gv = T.gr[i]; const x0 = along(i * T.grStep), x1 = along(Math.min(R, (i + 1) * T.grStep)); const hgt = Math.min(6, Math.abs(gv) / 2); x.fillStyle = gv > 0 ? 'rgba(255,120,90,.8)' : 'rgba(90,160,255,.8)'; x.fillRect(x0, Hh - grH / 2 - (gv > 0 ? hgt : 0) - 2, Math.max(1, x1 - x0 - 1), hgt || 1); }
   }
-  destroy() { this._ro?.disconnect(); removeEventListener('resize', this._kbSet); this.root.remove(); }
+  destroy() { try { document.body.classList.remove('hudImmersive'); } catch (e) { /* geen DOM */ } this._ro?.disconnect(); removeEventListener('resize', this._kbSet); this.root.remove(); }
 }
 
 // Nederlandse terugvalteksten (vertalingen in data/i18n/*.json)
 export const HINT_NL = {
   'hint.pzbTrip': 'PZB heeft een dwangremming gegeven. Stop de trein en druk dan op Frei (R).',
-  'hint.restr': 'Restrictieve PZB-bewaking: je stond langer dan 15 s (bijna) stil na een 1000 Hz-beïnvloeding. Max. 45 km/h, nog {rest} m.',
+  'hint.restr': 'Restrictieve PZB-bewaking ({hz} Hz, Zugart {za}): na de beïnvloeding reed je langer dan 15 s onder 10 km/h. Toegestaan {v} km/h, nog {rest} m.',
+  'hint.restr500': 'Restrictieve PZB-bewaking 500 Hz (Zugart {za}): toegestaan {v} km/h, nog {rest} m; daarna {v2} km/h (1000 Hz) nog {rest2} m.',
   'hint.pzb500': 'PZB 500 Hz: het hoofdsein vóór je stond op stop bij het passeren van de magneet. Toegestaan {v} km/h, daalt tot {end} km/h.',
   'hint.pzb1000': 'PZB 1000 Hz: voorsein "stop verwachten". Rem binnen {sec} s tot {end} km/h. Vrijgeven (Frei) mag pas na 700 m.',
   'hint.freiOk': 'Het hoofdsein toont rijden: je mag de 1000 Hz-bewaking nu met Frei (R) beëindigen.',
@@ -259,7 +284,7 @@ export const HINT_NL = {
 export const DIAG_NL = {
   'pzb.tripOver': 'PZB: snelheid {v} km/h boven de bewaakte {lim} km/h', 'pzb.trip2000': 'PZB 2000 Hz: hoofdsein op stop gepasseerd', 'pzb.tripAck': 'PZB: Wachsam niet binnen 4 s bediend', 'pzb.trip': 'PZB-dwangremming',
   'diag.natTrip': 'Beveiliging: {r}', 'diag.lzbTrip': 'LZB: snelheid {v} km/h boven de toelating {lim} km/h', 'diag.sifaTrip': 'Dodemansinrichting niet bediend', 'diag.manual': 'Noodrem door de machinist', 'diag.trailed': 'Wissel opengereden', 'diag.coupler': 'Koppeling overbelast (trein gescheiden)', 'diag.derail': 'Ontsporingsgevaar in boog', 'diag.unknown': 'Noodremming',
-  'diag.stepStop': 'Wacht tot de trein stilstaat.', 'diag.stepTrac': 'Zet de tractie op 0.', 'diag.stepFrei': 'Druk op Frei / vrijgeven (R).', 'diag.stepFreiWait': 'Vrijgeven kan pas bij stilstand.', 'diag.stepRelease': '{sys}: vrijgeven (R).', 'diag.stepSifa': 'Bedien de dodemansknop ({n}).', 'diag.stepLzb': 'LZB herstelt automatisch bij stilstand.', 'diag.stepLatch': 'Los de noodrem (noodremtoets opnieuw).', 'diag.stepRefill': 'Wacht tot de hoofdleiding weer 5 bar heeft (nu {hl} bar).', 'diag.stepRestr': 'Daarna restrictieve bewaking: max. 45 km/h, nog {rest} m.', 'diag.stepReady': 'Alles hersteld: rijden toegestaan.', 'diag.cleared': 'Noodremming opgeheven', 'diag.sysChange': 'Systeemwissel {from} → {to}',
+  'diag.stepStop': 'Wacht tot de trein stilstaat.', 'diag.stepTrac': 'Zet de tractie op 0.', 'diag.stepFrei': 'Druk op Frei / vrijgeven (R).', 'diag.stepFreiWait': 'Vrijgeven kan pas bij stilstand.', 'diag.stepRelease': '{sys}: vrijgeven (R).', 'diag.stepSifa': 'Bedien de dodemansknop ({n}).', 'diag.stepLzb': 'LZB herstelt automatisch bij stilstand.', 'diag.stepLatch': 'Los de noodrem (noodremtoets opnieuw).', 'diag.stepRefill': 'Wacht tot de hoofdleiding weer 5 bar heeft (nu {hl} bar).', 'diag.stepRestr': 'Daarna restrictieve bewaking ({hz} Hz): max. {v} km/h, nog {rest} m.', 'diag.stepRestr500': 'Daarna restrictieve bewaking 500 Hz: max. {v} km/h nog {rest} m, dan {v2} km/h nog {rest2} m.', 'diag.stepReady': 'Alles hersteld: rijden toegestaan.', 'diag.cleared': 'Noodremming opgeheven', 'diag.sysChange': 'Systeemwissel {from} → {to}',
 };
 export const LOG_NL = {
   'pzb.m1000': '1000 Hz-beïnvloeding bij {v} km/h', 'pzb.m500': '500 Hz-beïnvloeding bij {v} km/h', 'pzb.ack': 'Wachsam bediend', 'pzb.autoAck': 'Wachsam automatisch (Beginner)', 'pzb.frei': 'Frei: 1000 Hz-bewaking beëindigd', 'pzb.freiInvalid': 'Frei ongeldig', 'pzb.reset': 'Dwangremming vrijgegeven', 'pzb.restr': 'Restrictieve bewaking actief', 'pzb.restrEnd': 'Restrictieve bewaking beëindigd', 'pzb.end1000': '1000 Hz-bewaking beëindigd (1250 m)', 'pzb.end500': '500 Hz-bewaking beëindigd (250 m)', 'pzb.befehlPass': 'Befehl 40: sein met bevel gepasseerd ({v} km/h)', 'pzb.suppressed': 'LZB-geleiding: {hz} Hz onderdrukt',

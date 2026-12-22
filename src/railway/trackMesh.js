@@ -9,6 +9,7 @@ import { smooth, clamp } from '../core/util.js';
 import { nationalRules } from '../signalling/protection.js';
 import { MAIN_LAT, sidingLat, crossoverLat } from '../world/routeCore.js';
 import { canopyOf } from '../stations/stations.js';
+import { ocsSupports, supportsIn, OCS } from './ocs.js';
 import { landmarkFor, headSide } from '../stations/landmarks.js';
 
 const F = {};
@@ -158,11 +159,19 @@ export function buildTrackChunk(W, ch, group, dyn) {
     if (x.sB >= s0 && x.sB < s1) turnout(B, R, base, lf, x.sideB * MAIN_LAT, x.sB, -dn);
     for (const [ss, sd] of [[x.sA, x.sideA], [x.sB, x.sideB]]) if (ss >= s0 && ss < s1) { R.pos(ss, sd * (MAIN_LAT + 1.7), 0, F); B.box(colorMat(0x5c6066, 0.6, 0.5), F.x - base.x, F.y - 0.05, F.z - base.z, 1.4, 0.35, 0.5, R.heading(ss)); } // wisselaandrijvingen
   }
+  // --- 9.8: echte OSM-wissels (railway=switch): aandrijving naast het wisselpunt (elektrisch) of een handwisselbok (ter plaatse bediend) ---
+  for (const w of R.osmSwitches || []) { if (w.s < s0 || w.s >= s1) continue; if ((R.crossovers || []).some(x => Math.abs(x.sA - w.s) < 20 || Math.abs(x.sB - w.s) < 20)) continue;
+    const sd = Math.sign(w.off) || 1, hd = R.heading(w.s); R.pos(w.s, w.off + sd * 1.7, 0, F);
+    if (w.local || w.electric === false) { B.box(colorMat(0x2c2f33, 0.7), F.x - base.x, F.y + 0.05, F.z - base.z, 0.5, 0.3, 0.35, hd); B.box(colorMat(0xd23a2a, 0.5), F.x - base.x, F.y + 0.45, F.z - base.z, 0.06, 0.7, 0.06, hd); }
+    else B.box(colorMat(0x5c6066, 0.6, 0.5), F.x - base.x, F.y - 0.05, F.z - base.z, 1.4, 0.35, 0.5, hd);
+    if (w.type === 'double_slip' || w.type === 'single_slip') { R.pos(w.s + 12, w.off + sd * 1.7, 0, F); B.box(colorMat(0x5c6066, 0.6, 0.5), F.x - base.x, F.y - 0.05, F.z - base.z, 1.4, 0.35, 0.5, hd); } // kruiswissel: tweede aandrijving
+  }
   // --- bovenleiding ---
-  const span = 55, first = Math.ceil(s0 / span) * span;
+  const span = 55; // (alleen nog voor de portaalafwisseling) – 9.7.1: steunpunten uit ocs.js
+  const SUP = ocsSupports(R), supIdx = supportsIn(R, s0, s1);
   const wires = new Batch(), wireLines = [];
   const latsAt = (s) => { const L = [2.25, -2.25]; for (const e of electrified) if (e.station && s >= e.from && s <= e.to) L.push(e.lat(s)); return L; };
-  for (let s = first; s < s1; s += span) {
+  for (const si of supIdx) { const s = SUP.s[si]; if (s >= s1) continue; const odd = si % 2;
     const inHall = inf.stations.some(st => st.layout === 'hbf' && Math.abs(st.s - s) < 220 && canopyOf(st) === 'hall'); // 9.4 F15: Oostende (hbf zonder overkapte hal) kreeg anders draden zonder masten
     const lats = latsAt(s); const maxL = Math.max(...lats), minL = Math.min(...lats); R.frame(s, F); const yaw = R.heading(s);
     const wide = maxL - minL > 6;
@@ -177,32 +186,38 @@ export function buildTrackChunk(W, ch, group, dyn) {
       for (const l of lats) { const p = R.pos(s, l, 6.6, {}); B.box(mat('galv'), p.x - base.x, p.y + 0.3, p.z - base.z, 0.08, 0.6, 1.2, yaw); }
       continue;
     }
-    const portal = wide || (CS.portal && (CS.portal >= 1 || Math.round(s / span) % 2 === 0));
+    const portal = wide || (CS.portal && (CS.portal >= 1 || odd === 0));
     if (portal) { // portaal over alle sporen (NL: jukken, BE: veel portieken)
       const l0 = minL - 3.2, l1 = maxL + 3.2; mastAt(l0, 8.6); mastAt(l1, 8.6);
       const pa = R.pos(s, l0, 8.0, {}), pb = R.pos(s, l1, 8.0, {});
       B.beam(mat('galv'), [pa.x - base.x, pa.y, pa.z - base.z], [pb.x - base.x, pb.y, pb.z - base.z], 0.45, 0.25);
       for (const l of lats) { const p = R.pos(s, l, 6.85, {}); B.box(mat('galv'), p.x - base.x, p.y + 0.55, p.z - base.z, 0.06, 1.1, 0.06, yaw); insul(l, 7.55); }
     } else {
-      for (const sg of [1, -1]) { const ml = sg * 5.6; mastAt(ml, 8.0); const a = R.pos(s, ml, 7.0, {}), b = R.pos(s, sg * 1.6, 7.0, {}); B.beam(mat('galv'), [a.x - base.x, a.y, a.z - base.z], [b.x - base.x, b.y, b.z - base.z], 0.09); const c = R.pos(s, ml, 5.6, {}), d = R.pos(s, sg * 2.25 + (Math.round(s / span) % 2 ? 0.3 : -0.3), 5.6, {}); B.beam(mat('galv'), [c.x - base.x, c.y, c.z - base.z], [d.x - base.x, d.y, d.z - base.z], 0.06); B.beam(mat('galv'), [c.x - base.x, c.y, c.z - base.z], [b.x - base.x, b.y, b.z - base.z], 0.05); insul(ml - sg * 0.5, 7.0); insul(ml - sg * 0.5, 5.6); }
+      for (const sg of [1, -1]) { const ml = sg * 5.6; mastAt(ml, 8.0); const a = R.pos(s, ml, 7.0, {}), b = R.pos(s, sg * 1.6, 7.0, {}); B.beam(mat('galv'), [a.x - base.x, a.y, a.z - base.z], [b.x - base.x, b.y, b.z - base.z], 0.09); const c = R.pos(s, ml, 5.6, {}), d = R.pos(s, sg * 2.25 + SUP.d[si], 5.6, {}); B.beam(mat('galv'), [c.x - base.x, c.y, c.z - base.z], [d.x - base.x, d.y, d.z - base.z], 0.06); B.beam(mat('galv'), [c.x - base.x, c.y, c.z - base.z], [b.x - base.x, b.y, b.z - base.z], 0.05); insul(ml - sg * 0.5, 7.0); insul(ml - sg * 0.5, 5.6); }
     }
   }
-  // rijdraad (zigzag) + draagkabel (doorhang) + hangers
+  // 9.7.1 Overhead line 4.0: rijdraad recht tussen de steunpunten (koorde), zigzag/boogafwijking uit ocs.js; draagkabel met
+  // doorhang en hangers; aan het begin/einde van een stationsspoor eindigt de draad op dat spoor.
   for (const e of electrified) {
     const lf = typeof e.lat === 'function' ? e.lat : () => e.lat; const lo = Math.max(e.from, s0), hi = Math.min(e.to, s1);
-    const pts = [], mes = [], p2 = [];
-    for (let s = lo; s <= hi + 0.01; s += 5.5) {
-      const ph = (s / span); const zig = (Math.abs(((ph % 2) + 2) % 2 - 1) * 2 - 1) * 0.3; const sag = 0.55 * (1 - Math.pow(2 * ((ph % 1 + 1) % 1) - 1, 2));
-      const c = R.pos(s, lf(s) + zig, 5.55, {}), m = R.pos(s, lf(s) + zig * 0.3, 6.85 - sag, {});
-      pts.push([c.x - base.x, c.y, c.z - base.z]); mes.push([m.x - base.x, m.y, m.z - base.z]);
-      if (DC[(R.countryAt && R.countryAt(s)) || 'DE']) { const c2 = R.pos(s, lf(s) + zig + 0.04, 5.55, {}); p2.push([c2.x - base.x, c2.y, c2.z - base.z]); }
-    }
+    const pts = [], mes = [], p2 = []; const dc = (ss) => DC[(R.countryAt && R.countryAt(ss)) || 'DE'];
+    const seg = (sa, sb, da, db) => { if (sb - sa < 0.5) return; const A = R.pos(sa, lf(sa) + da, OCS.contactH, {}), B2 = R.pos(sb, lf(sb) + db, OCS.contactH, {});
+      const MA = R.pos(sa, lf(sa) + da * 0.3, OCS.messengerH, {}), MB = R.pos(sb, lf(sb) + db * 0.3, OCS.messengerH, {}); const n = Math.max(2, Math.round((sb - sa) / 6));
+      const c0 = pts.length; for (let k = 0; k <= n; k++) { const t = k / n, sag = OCS.sag * (1 - Math.pow(2 * t - 1, 2)) * Math.min(1, (sb - sa) / 50);
+        if (k > 0 || !c0) { pts.push([A.x + (B2.x - A.x) * t - base.x, A.y + (B2.y - A.y) * t, A.z + (B2.z - A.z) * t - base.z]); mes.push([MA.x + (MB.x - MA.x) * t - base.x, MA.y + (MB.y - MA.y) * t - sag, MA.z + (MB.z - MA.z) * t - base.z]);
+          if (dc((sa + sb) / 2)) { const o = R.pos(sa + (sb - sa) * t, 0.04, 0, {}), o0 = R.pos(sa + (sb - sa) * t, 0, 0, {}); const q = pts[pts.length - 1]; p2.push([q[0] + o.x - o0.x, q[1], q[2] + o.z - o0.z]); } } } };
+    // velden: steunpunten van dit stuk (+ het eerste erna); begrensd tot het geëlektrificeerde spoordeel
+    let prev = null; const list = supIdx.map(i => [SUP.s[i], SUP.d[i]]); if (e.station && e.from > s0) list.unshift([lo, null]); if (e.station && e.to < s1) list.push([hi, null]);
+    list.sort((a, b) => a[0] - b[0]);
+    const dAt = (ss) => { let k = 0; while (k + 1 < SUP.s.length && SUP.s[k + 1] <= ss) k++; const sa = SUP.s[k], sb = SUP.s[Math.min(SUP.s.length - 1, k + 1)]; const t = sb > sa ? (ss - sa) / (sb - sa) : 0; return SUP.d[k] + ((SUP.d[k + 1] ?? SUP.d[k]) - SUP.d[k]) * t; };
+    const f0 = e.station ? e.from : -Infinity, f1 = e.station ? e.to : Infinity; // hoofdsporen lopen door over de stukgrens
+    for (const [ss, dd] of list) { const sC = Math.max(f0, Math.min(f1, ss)); const d = dd == null || sC !== ss ? dAt(sC) : dd; if (prev && sC > prev[0]) seg(prev[0], sC, prev[1], d); prev = [sC, d]; if (ss >= f1) break; }
     for (let i = 1; i < pts.length; i++) { wires.beam(mat('wire'), pts[i - 1], pts[i], 0.014); wires.beam(mat('wire'), mes[i - 1], mes[i], 0.012); if (i % 2 === 0) wires.beam(mat('wire'), pts[i], mes[i], 0.006); }
     for (let i = 1; i < p2.length; i++) wires.beam(mat('wire'), p2[i - 1], p2[i], 0.013);
-    // 9.4 F15: dezelfde draden ook als 1-pixellijnen. Draden van 1-1,4 cm zijn op afstand dunner dan een pixel; zonder
-    // anti-aliasing (mobiele profielen, lage pixelRatio) vielen de balkjes uiteen in losse bruine streepjes die in de lucht leken te zweven.
+    // 9.4 F15: dezelfde draden ook als 1-pixellijnen (geen losse streepjes zonder anti-aliasing)
     for (let i = 1; i < pts.length; i++) wireLines.push(...pts[i - 1], ...pts[i], ...mes[i - 1], ...mes[i]);
   }
+
   wires.build(group, { cast: false, receive: false });
   if (wireLines.length) { const lg = new THREE.BufferGeometry(); lg.setAttribute('position', new THREE.Float32BufferAttribute(wireLines, 3)); lg.computeBoundingSphere(); const ln = new THREE.LineSegments(lg, wireLineMat()); ln.name = 'catenaryLines'; ln.castShadow = ln.receiveShadow = false; group.add(ln); }
   // --- hectometerpaaltjes ---
@@ -210,7 +225,7 @@ export function buildTrackChunk(W, ch, group, dyn) {
   if (posts.length) {
     const tx = canvasTexture(128 * posts.length, 128, (g) => { posts.forEach((k, i) => { g.fillStyle = '#fff'; g.fillRect(i * 128, 0, 128, 128); g.strokeStyle = '#111'; g.lineWidth = 6; g.strokeRect(i * 128 + 3, 3, 122, 122); g.fillStyle = '#111'; g.textAlign = 'center'; g.font = 'bold 58px Arial'; g.fillText(String(k.km), i * 128 + 64, 56); g.font = 'bold 46px Arial'; g.fillText(String(k.hm), i * 128 + 64, 108); }); });
     const m = new THREE.MeshStandardMaterial({ map: tx, roughness: 0.6 }); const geos = [];
-    posts.forEach((k, i) => { const p = R.pos(k.s, -3.9, 0, {}); const yaw = R.heading(k.s); B.box(colorMat(0x3a3a3a), p.x - base.x, p.y - 0.2, p.z - base.z, 0.08, 1.4, 0.08, yaw);
+    posts.forEach((k, i) => { const sd = k.side > 0 ? 1 : -1, p = R.pos(k.s, sd * 3.9, 0, {}); const yaw = R.heading(k.s) + (sd > 0 ? Math.PI : 0); // 9.8: OSM-palen aan hun echte spoorzijde B.box(colorMat(0x3a3a3a), p.x - base.x, p.y - 0.2, p.z - base.z, 0.08, 1.4, 0.08, yaw);
       const g = new THREE.PlaneGeometry(0.42, 0.42); const uv = g.attributes.uv; for (let j = 0; j < uv.count; j++) uv.setX(j, (i + uv.getX(j)) / posts.length); g.rotateY(-Math.PI / 2 + yaw + Math.PI); g.translate(p.x - base.x, p.y + 0.62, p.z - base.z); geos.push(g); });
     for (const g of geos) { const mm = new THREE.Mesh(g, m); group.add(mm); }
     dyn.disposables.push(tx, m);

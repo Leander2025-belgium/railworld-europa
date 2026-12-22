@@ -1,0 +1,23 @@
+{
+ "kind": "railworld-routedata",
+ "baseVersion": "9.8.0",
+ "baseRef": "rdtest-base",
+ "baseCommit": "1b40c8b76a65a5a158852b2e7ec967758ac770aa",
+ "commit": "50f3c31cdc539cb136224415f74ccbc51011f8cc",
+ "created": "2026-12-22T19:49:14.709Z",
+ "routes": [
+  "oostende-brussel"
+ ],
+ "files": [
+  {
+   "p": "data/routes/oostende-brussel.json",
+   "b": 1559982,
+   "h": "1e5b5a9869d2a05926a00e10126725a68386c717606c9f720bd7efdf0488f4b0"
+  },
+  {
+   "p": "data/packs/manifest.json",
+   "b": 185056,
+   "h": "9f1b0dd43cb043d3b6b40f7fdedff0be619c492581a48e61487072ed0b45ecba"
+  }
+ ]
+}

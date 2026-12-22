@@ -22,7 +22,7 @@ export class Infra {
     this.route = route; const L = route.L;
     this.stations = [];
     // stations + Maschen als 'yard'-station (inhaalsporen voor goederentreinen)
-    const list = route.stations.map(st => ({ id: st.id, name: st.name, short: st.short, s: st.s, layout: st.layout, style: st.style, cat: st.cat, platLen: st.platformLen, trackNumbers: st.trackNumbers, town: st.town, buildingSide: st.buildingSide, elev: st.elev, lat: st.lat, lon: st.lon, cc: st.cc || route.countryAt?.(st.s) || route.data?.country || undefined, passenger: true })); // 9.6.2: land per station (borden/omroep in de juiste taal)
+    const list = route.stations.map(st => ({ id: st.id, name: st.name, short: st.short, s: st.s, layout: st.layout, style: st.style, cat: st.cat, platLen: st.platformLen, trackNumbers: st.trackNumbers, town: st.town, buildingSide: st.buildingSide, elev: st.elev, lat: st.lat, lon: st.lon, cc: st.cc || route.countryAt?.(st.s) || route.data?.country || undefined, passenger: true, terminus: st.terminus || null, bufferS: st.bufferS ?? null })); // 9.6.2: land per station (borden/omroep in de juiste taal)
     for (const y of route.yards) if (y.id === 'maschen') list.push({ id: 'maschen', name: 'Maschen Rbf', short: 'Maschen', s: y.s, layout: 'yard', cat: 0, platLen: 750, passenger: false, yard: y });
     list.sort((a, b) => a.s - b.s);
     this.platforms = [];
@@ -35,7 +35,7 @@ export class Infra {
           const dl = Math.abs(t.lat - d * MAIN_LAT); let trans = Math.max(160, Math.min(dl * 13, 650)); { const room = Math.min(st.s - st.platLen / 2 - 30, L - (st.s + st.platLen / 2 + 30)) - 40; if (st.realTracks && room > 60) trans = Math.min(trans, room); } // 9.0: waaier van grote stations binnen de route houden (seinen nodig)
           const sB = st.s - d * (st.platLen / 2 + 30), sA = sB - d * trans, sC = st.s + d * (st.platLen / 2 + 30), sD = sC + d * trans;
           const pl = t.plat >= 0 ? plats[t.plat] : null;
-          const tr = { id: st.id + ':' + no, no, station: st, dir: d, lat: t.lat, main: !!t.main, platform: pl, sA, sB, sC, sD, stopS: st.s + d * (st.platLen / 2 - 18), doorSide: pl ? Math.sign((pl.lat0 + pl.lat1) / 2 - t.lat) * d : 0 };
+          const tr = { id: st.id + ':' + no, no, station: st, dir: d, lat: t.lat, main: !!t.main, platform: pl, sA, sB, sC, sD, stopS: Math.min(L - 45, Math.max(45, st.s + d * (st.platLen / 2 - 18))) /* 9.7.1: binnen het tracé (eindstation van een samengestelde reis ligt op de rand) */, doorSide: pl ? Math.sign((pl.lat0 + pl.lat1) / 2 - t.lat) * d : 0 };
           if (pl) pl.tracks.push(tr);
           st.tracks.push(tr);
         });
@@ -118,7 +118,8 @@ export class Infra {
     }
     this.signals.sort((a, b) => a.s - b.s);
   }
-  _buildKm() { this.kmPosts = []; for (let s = 0; s < this.route.L; s += 100) this.kmPosts.push({ s, km: Math.floor(s / 1000), hm: Math.floor((s % 1000) / 100) }); }
+  // 9.8: met echte OSM-kilometerpalen (railway:position) de echte lijnkilometrering; anders (zoals voorheen) afstand vanaf het routebegin.
+  _buildKm() { this.kmPosts = kmPostsFor(this.route); this.kmSource = this.kmPosts.osm ? 'osm' : 'route'; }
   // volgende hoofdseinen voor een trein (rekening houdend met zijn spoor bij uitrijseinen)
   mainSignalsAhead(sFront, dir, assign, range) {
     const out = [];
@@ -131,3 +132,31 @@ export class Infra {
     out.sort((a, b) => a.dist - b.dist); return out;
   }
 }
+// 9.8 Infrastructure 3.0: hectometerpaaltjes. Echte OSM-kilometerpalen worden op hun echte plaats gezet met hun echte waarde
+// (bv. 12,3 → "12" / "3"); duplicaten (< 30 m) vallen weg. Minder dan 3 bruikbare palen → berekende paaltjes (afstand vanaf het begin).
+export function kmPostsFor(route) {
+  const ms = (route.milestones || []).filter(m => Number.isFinite(m.km) && m.km >= 0);
+  if (ms.length >= 3) {
+    let L = []; for (const m of ms) { const p = L[L.length - 1]; if (p && m.s - p.s < 30 && Math.abs(p.km - m.km) < 0.05) continue; L.push(m); }
+    L = kmChains(L);
+    if (L.length >= 3) { const out = L.map(m => { const t = Math.round(m.km * 10); return { s: m.s, km: Math.floor(t / 10), hm: t % 10, side: m.side, osm: true }; }); out.osm = true; return out; }
+  }
+  const out = []; for (let s = 0; s < route.L; s += 100) out.push({ s, km: Math.floor(s / 1000), hm: Math.floor((s % 1000) / 100) }); return out;
+}
+// Kilometerpalen in ketens met dezelfde kilometrering groeperen (km ≈ c ± s/1000, stijgend of dalend). Parallelle lijnen binnen
+// 30 m (bv. oude lijn en HSL naast elkaar) vormen elk een eigen keten; per stuk route blijft de langste keten over, zodat de
+// paaltjes één doorlopende echte nummering tonen en enkel op echte lijnovergangen verspringen.
+export function kmChains(L, tol = 0.25, gap = 6000) {
+  const chains = [];
+  for (const m of L) {
+    let best = null, bd = tol;
+    for (const c of chains) { const last = c.pts[c.pts.length - 1]; if (m.s - last.s > gap) continue;
+      for (const dir of c.dir ? [c.dir] : [1, -1]) { const pred = last.km + dir * (m.s - last.s) / 1000, e = Math.abs(pred - m.km); if (e < bd) { bd = e; best = { c, dir }; } } }
+    if (best) { best.c.dir = best.c.dir || best.dir; best.c.pts.push(m); } else chains.push({ dir: 0, pts: [m] });
+  }
+  chains.sort((a, b) => b.pts.length - a.pts.length); const taken = [], out = [];
+  for (const c of chains) { if (c.pts.length < 2) continue; const lo = c.pts[0].s, hi = c.pts[c.pts.length - 1].s;
+    if (taken.some(([a, b]) => Math.min(b, hi) - Math.max(a, lo) > 300)) continue; taken.push([lo, hi]); out.push(...c.pts); }
+  return out.sort((a, b) => a.s - b.s);
+}
+

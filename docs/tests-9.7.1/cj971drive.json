@@ -1,0 +1,28 @@
+{
+ "r0": {
+  "last": "Frankfurt (Main) Hbf",
+  "s": 177835.57534166033,
+  "stopS": 180835.57534166033,
+  "n": 7
+ },
+ "res": {
+  "route": "reis:auto:frankfurt-nuernberg@frankfurt-main-hauptbahnhof>nurnberg-hauptbahnhof+nuernberg-muenchen@nurnberg-hauptbahnhof>munchen-hauptbahnhof",
+  "legIdx": 1,
+  "s": 407,
+  "v": 0,
+  "state": "dwell",
+  "doors": 1,
+  "stopIdx": 0,
+  "time": 36779
+ },
+ "fin": {
+  "route": "reis:auto:frankfurt-nuernberg@frankfurt-",
+  "train": "ICE 119",
+  "dest": "München Hbf",
+  "menu": false,
+  "report": []
+ },
+ "errs": [],
+ "secs": 84,
+ "ok": true
+}

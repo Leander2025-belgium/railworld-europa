@@ -1,5 +1,6 @@
 // Autonoom treinverkeer (puur): AI-treinen volgen de dienstregeling, stoppen aan haltes, openen/sluiten deuren,
 // wachten voor rode seinen; een automatische treindienstleider stelt rijwegen in en regelt inhalingen.
+import { attributeWait, accountWait } from './dynamic98.js';
 import { maxUphill, locosNeeded, multiLocoSpec } from './banking.js';
 import { doorProfile } from '../trains/doors.js';
 import { clamp, Rng } from '../core/util.js';
@@ -9,6 +10,7 @@ import { aiControl, currentLimit } from './driverAI.js';
 import { trainSpec, profilePos } from './timetable.js';
 import { Interlocking } from '../signalling/interlocking.js';
 import { PaxLedger } from '../passengers/ledger.js';
+import { targetLoad, serviceKind, stationWeight } from '../passengers/demand.js';
 
 let UID = 0;
 export class TrainSim {
@@ -39,7 +41,10 @@ export class TrafficSim {
   on(fn) { this.listeners.push(fn); }
   emit(type, data) { for (const f of this.listeners) { try { f(type, data); } catch (e) { console.error(e); } } }
   // ---------- spawnen ----------
-  createTrain(run) { let spec = trainSpec(this.catalog, run.typeId); if (run.freight && spec?.phys) spec = this.freightTraction(run, spec); const hour = Math.floor((this.time % 86400) / 3600); run.load = run.freight ? 1 : (hour >= 6 && hour < 9) || (hour >= 16 && hour < 19) ? 0.85 : 0.45 + this.rng.range(-0.15, 0.15); const t = new TrainSim(run, spec); return t; }
+  // 9.8 Passenger Engine 3.0: beginbezetting volgens uur, dagtype, soort dienst en spitsrichting (passengers/demand.js)
+  demandLoad(run, spec) { const st = this.ctx.infra?.stationById || {}, w = (run.stops || []).map(x => stationWeight(st[x.station] || {})); const big = w.length ? w.indexOf(Math.max(...w)) : 0;
+    return targetLoad({ T: this.time, dayType: this.ctx.dayType === 'weekday' || !this.ctx.dayType ? 'weekday' : 'weekend', kind: serviceKind(spec, run), toBig: big > 0, base: 0.62 }); }
+  createTrain(run) { let spec = trainSpec(this.catalog, run.typeId); if (run.freight && spec?.phys) spec = this.freightTraction(run, spec); run.load = run.freight ? 1 : this.demandLoad(run, spec) * (0.85 + 0.3 * this.rng.next()); const t = new TrainSim(run, spec); return t; }
   // 9.6.2: dubbeltractie/opdrukloc bij steile hellingen (zie banking.js)
   freightTraction(run, spec) { if (run._locos == null) { const R = this.ctx.route, st = run.stops || [], sA = run.startEdge ? run.edgeStart : st[0]?.s, sB = run.endEdge ? run.edgeEnd : st[st.length - 1]?.s; const mass = (spec.phys.massT + (spec.phys.payloadT || 0)) * 1000; run._locos = sA == null || sB == null ? 1 : locosNeeded(spec, mass, maxUphill(R, run.dir, sA, sB)); } return multiLocoSpec(spec, run._locos); }
   intervalFree(dir, s, len, margin = 400, except = null) {
@@ -88,6 +93,7 @@ export class TrafficSim {
       const t = this.createTrain(run);
       // volgende halte bepalen
       t.stopIdx = run.stops.findIndex(st => run.dir * (st.s - p.s) > 2); if (t.stopIdx < 0) t.stopIdx = run.stops.length;
+      if (t.stopIdx >= run.stops.length && !run.endEdge) { run.spawned = true; continue; } // 9.7.1: rit is (bijna) klaar aan het eindperron – niet als rijdende trein zonder halte terugzetten (bleef eindeloos staan)
       for (let i = 0; i < t.stopIdx; i++) t.served.add(i);
       let s = p.s, ok = false;
       for (let k = 0; k < 4 && !ok; k++) { if (this.intervalFree(t.dir, s, t.len, 2200)) ok = true; else s -= t.dir * 3000; }
@@ -184,7 +190,9 @@ export class TrafficSim {
     if (t.endS != null && t.dir * (t.sFront - t.endS) >= 0) t.state = 'gone';
     if (t.sFront < 20 || t.sFront > r.L - 20) t.state = 'gone';
     // wachten voor sein
-    if (Math.abs(t.phys.v) < 0.1 && t.state === 'run') t.waitSignal += dt; else t.waitSignal = 0;
+    if (Math.abs(t.phys.v) < 0.1 && t.state === 'run') { t.waitSignal += dt; // 9.8: oorzaak van het wachten (opvolgvertraging) bijhouden
+      if (!t.player || t.waitSignal > 3) { const sg = this.ctx.infra.mainSignalsAhead(t.sFront, t.dir, t.assign, 400)[0]; accountWait(t, attributeWait(this.trains, t, T, !!sg?.sg.failed), dt); } }
+    else { t.waitSignal = 0; if (t.state === 'run' && Math.abs(t.phys.v) > 3 && t.delayCause && t.delay < 60) t.delayCause = null; }
     // vertraging
     const nx = t.nextStop; if (nx && nx.arr != null && t.state === 'run') { const lateBy = T - nx.arr; if (lateBy > t.delay) t.delay = Math.max(0, lateBy); }
   }

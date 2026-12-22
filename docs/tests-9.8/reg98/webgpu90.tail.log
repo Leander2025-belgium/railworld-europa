@@ -1,0 +1,67 @@
+{
+ "renderer": "webgpu",
+ "profile": "high",
+ "runningAt": {
+  "now": 14908,
+  "lost": null
+ },
+ "info": {
+  "sel": {
+   "requested": "webgpu",
+   "active": "webgpu",
+   "reason": "gekozen in de instellingen",
+   "adapter": {
+    "vendor": "google",
+    "architecture": "swiftshader",
+    "description": "",
+    "fallbackAdapter": true
+   },
+   "fallback": null,
+   "lost": null,
+   "initMs": 87
+  },
+  "backend": "webgpu",
+  "gpu": "google swiftshader",
+  "converted": 111,
+  "convFailed": 0,
+  "stats": {
+   "calls": 702,
+   "triangles": 2021745,
+   "skipped": 311,
+   "geometries": 462,
+   "textures": 140
+  },
+  "pipeline": true,
+  "gtao": false,
+  "bloom": true,
+  "frames": 312
+ },
+ "beforeShot": {
+  "now": 22929,
+  "lost": null,
+  "noise": 0
+ },
+ "info2": {
+  "stats": {
+   "calls": 2396,
+   "triangles": 5719790,
+   "skipped": 2352,
+   "geometries": 1152,
+   "textures": 199
+  },
+  "frames": 2357
+ },
+ "errors": [],
+ "warnings": [
+  "Service Worker registration blocked by Playwright",
+  "[.WebGL-0x3f8c01545e00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+  "THREE.Texture: Unable to serialize Texture."
+ ],
+ "checks": {
+  "active": true,
+  "drawn": true,
+  "converted": true,
+  "noConvFail": true
+ },
+ "pass": true
+}

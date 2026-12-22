@@ -104,7 +104,11 @@ function tdLayer(vc, mt, tv) {
   const steep = smoothstep(0.62, 0.8, nW.y).oneMinus();
   const sp = select(abs(nW.x).greaterThan(abs(nW.z)), vec2(tp.y, T.positionWorld.y), vec2(tp.x, T.positionWorld.y));
   const d0 = tdAlb(L0, tp), dr = tdAlb(float(4), sp);
-  const col = vc.mul(mix(vec3(1), mix(d0, dr, steep), fade.mul(0.92)));
+  // 9.8: macrovariatie + groot scanmonster (zelfde als terrainDetail.FRAG)
+  const far = fade.oneMinus(), dM = tdAlb(L0, tp.div(19)); const mn = vnoise(tp.div(380)).mul(0.5).add(vnoise(tp.div(95).add(3.7)).mul(0.3)).add(vnoise(tp.div(26).add(8.1)).mul(0.2));
+  const veg = L0.lessThan(3.5).and(L0.notEqual(3)); const tint = select(veg, mix(vec3(1.05, 1.02, 0.9), vec3(0.9, 1.03, 0.95), mn), vec3(1));
+  const macro = tint.mul(mn.sub(0.5).mul(2).mul(mix(0.14, 0.32, far)).add(1));
+  const col = vc.mul(mix(vec3(1), mix(d0, dr, steep), fade.mul(0.92))).mul(mix(vec3(1), dM, far.mul(0.4).add(0.25))).mul(macro);
   const t = mix(tdNor(L0, tp), tdNor(float(4), sp), steep); const tt = vec3(t.xy.mul(fade.mul(0.9)), t.z);
   const T1 = normalize(T.cross(nW, vec3(0, 0, 1)).add(vec3(1e-4, 0, 0))), B1 = T.cross(T1, nW);
   return { col, nrm: normalize(T1.mul(tt.x).add(B1.mul(tt.y)).add(nW.mul(tt.z))) };
@@ -182,7 +186,7 @@ export function toNodeMaterial(m) {
     const horiz = select(abs(nl.x).greaterThan(0.5), is.z, is.x); const suv = T.uv().mul(vec2(horiz.div(bay).mul(0.25), is.y.div(floorH).mul(0.25)));
     n.colorNode = vec4(texture(m.map, suv).rgb.mul(uniform(n.color)), T.materialOpacity); // gevelkaart met geschaalde UV × kleur (instantiekleur volgt automatisch)
     if (m.emissiveMap) n.emissiveNode = texture(m.emissiveMap, suv).rgb.mul(uniform(n.emissive)).mul(uniform(0).onRenderUpdate(() => n.emissiveIntensity)); }
-  if (u.water && m.normalMap) { const wuv = T.positionLocal.xz.mul(0.08); n.normalNode = T.normalMap(texture(m.normalMap, wuv), uniform(m.normalScale)); }
+  if (u.water && m.normalMap) { const wt = live(WIND.time); const wuv = T.positionLocal.xz.mul(0.06).add(vec2(wt.mul(0.012), wt.mul(0.007))); /* 9.8: bewegende golven (zelfde als GLSL) */ n.normalNode = T.normalMap(texture(m.normalMap, wuv), uniform(m.normalScale)); }
   n.needsUpdate = true; return n;
 }
 
@@ -191,7 +195,11 @@ export class MatConverter {
   constructor(r) { this.r = r; this.cache = new WeakMap(); this.pairs = []; this.dirty = true; this.count = 0; this.failed = 0; }
   conv(m) {
     if (!needsNode(m)) return m; let n = this.cache.get(m);
-    if (!n) { try { n = toNodeMaterial(m); this.count++; const pair = [m, n]; this.pairs.push(pair); n.addEventListener('dispose', () => { pair[1] = null; }); } catch (e) { this.failed++; console.warn('node-materiaal mislukt voor', m.name || m.type, e); n = m; } this.cache.set(m, n); }
+    // 9.7.1: de lijst voor update() houdt beide materialen alleen ZWAK vast. Vroeger hield ze elk omgezet materiaal (en via de
+    // node-graaf zijn texturen/uniforms) voor altijd vast: per geladen chunk bleef er geheugen hangen tot de route wisselde
+    // (gemeten: ~12 MB JS-heap per gereden km met WebGPU, WebGL2 niet). Verdwijnt het origineel (dispose) → ook de kopie.
+    if (!n) { try { n = toNodeMaterial(m); this.count++; const pair = [new WeakRef(m), new WeakRef(n)]; this.pairs.push(pair); const nn = n;
+        n.addEventListener('dispose', () => { pair[1] = null; }); m.addEventListener('dispose', () => { this.cache.delete(m); pair[1] = null; nn.dispose(); }); } catch (e) { this.failed++; console.warn('node-materiaal mislukt voor', m.name || m.type, e); n = m; } this.cache.set(m, n); }
     return n;
   }
   sweep(scene) {
@@ -205,7 +213,7 @@ export class MatConverter {
   }
   // het spel past soms eigenschappen van het originele materiaal aan (nachtverlichting, seizoen, zichtbaarheid): meenemen
   update() {
-    let k = 0; for (const p of this.pairs) { const [m, n] = p; if (!n) continue; this.pairs[k++] = p;
+    let k = 0; for (const p of this.pairs) { const m = p[0].deref(), n = p[1]?.deref(); if (!m || !n) continue; this.pairs[k++] = p;
       if (n.color && !n.color.equals(m.color)) n.color.copy(m.color); if (n.emissive && m.emissive && !n.emissive.equals(m.emissive)) n.emissive.copy(m.emissive);
       n.emissiveIntensity = m.emissiveIntensity ?? n.emissiveIntensity; n.opacity = m.opacity; n.visible = m.visible; n.roughness = m.roughness; n.metalness = m.metalness; n.envMapIntensity = m.envMapIntensity ?? n.envMapIntensity; }
     this.pairs.length = k;

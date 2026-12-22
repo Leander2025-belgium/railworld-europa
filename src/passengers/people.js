@@ -27,7 +27,7 @@ export class Crowd {
     this.meshes = {};
     for (const k of Object.keys(G)) { const im = new THREE.InstancedMesh(G[k], mat(k === 'head' ? 0.6 : 0.9), cap); im.count = 0; im.frustumCulled = false; im.castShadow = true; im.receiveShadow = false; im.instanceMatrix.setUsage(THREE.DynamicDrawUsage); scene.add(im); this.meshes[k] = im; }
     this._m = new THREE.Matrix4(); this._p = new THREE.Matrix4(); this._q = new THREE.Quaternion(); this._e = new THREE.Euler(); this._v = new THREE.Vector3(); this._s = new THREE.Vector3(); this._c = new THREE.Color();
-    this.rnd = mulberry(77); this.visible = 0;
+    this.rnd = mulberry(77); this.visible = 0; this.frame = 0; this.lod = { near: 35, mid: 90, midEvery: 2, farEvery: 4 }; this.stats = { full: 0, reused: 0, colors: 0 };
   }
   // nieuwe persoon (wereldcoördinaten)
   spawn(o = {}) {
@@ -42,13 +42,19 @@ export class Crowd {
   // per frame: matrices opbouwen (alleen dichtbij de camera)
   update(dt, cam, range = 220) {
     const M = this.meshes, mm = this._m, pm = this._p, q = this._q, e = this._e, v = this._v, s = this._s, c = this._c;
-    let n = 0; const r2 = range * range;
-    const set = (k, i, mat, col) => { M[k].setMatrixAt(i, mat); M[k].setColorAt(i, c.set(col)); };
-    let nAcc = { bag: 0, suitcase: 0, backpack: 0 };
+    let n = 0; const r2 = range * range; this.frame++; const L = this.lod, n2 = L.near * L.near, m2 = L.mid * L.mid;
+    // 9.8 Performance 4.0: kleur alleen schrijven wanneer een persoon een ander instance-slot krijgt (of zijn kleur wijzigt)
+    let col = true; const set = (k, i, mat, cl) => { M[k].setMatrixAt(i, mat); if (col) M[k].setColorAt(i, c.set(cl)); };
+    let nAcc = { bag: 0, suitcase: 0, backpack: 0 }, anyCol = false, prevAcc = this._accSig || '', accSig = '';
     for (const p of this.people) {
       if (!p.visible) continue; if (p.carRef) { this._worldFromCar(p); }
-      const dx = p.rx - cam.x, dz = p.rz - cam.z; if (dx * dx + dz * dz > r2 || n >= this.cap) continue;
+      const dx = p.rx - cam.x, dz = p.rz - cam.z, d2 = dx * dx + dz * dz; if (d2 > r2 || n >= this.cap) continue;
       if (p.speed > 0.05) p.phase += dt * p.speed * 4.2;
+      // 9.8: animatie-LOD – dichtbij elk frame, middenafstand om de 2, veraf om de 4 frames opnieuw opbouwen; de matrices
+      // van vorige frames blijven in de instance-buffer staan zolang de persoon hetzelfde slot houdt (zelfde pose)
+      const every = d2 < n2 ? 1 : d2 < m2 ? L.midEvery : L.farEvery, sameSlot = p._slot === n && p._pose === p.pose && !p.acc;
+      if (every > 1 && sameSlot && (this.frame + (p.id & 7)) % every) { n++; this.stats.reused++; continue; }
+      col = p._slot !== n || p._shirt !== p.shirt; if (col) { p._slot = n; p._shirt = p.shirt; anyCol = true; this.stats.colors++; } p._pose = p.pose; this.stats.full++;
       const walk = p.pose === 'walk' ? Math.sin(p.phase) : 0, sit = p.pose === 'sit';
       pm.compose(v.set(p.rx, p.ry + (p.pose === 'walk' ? Math.abs(Math.cos(p.phase)) * 0.035 : 0), p.rz), q.setFromEuler(e.set(0, p.yaw, 0)), s.set(p.w * p.h, p.h, p.w * p.h));
       const part = (k, x, y, z, rx = 0, rz = 0, col) => { mm.compose(v.set(x, y, z), q.setFromEuler(e.set(rx, 0, rz)), s.set(1, 1, 1)); mm.premultiply(pm); set(k, n, mm, col); };
@@ -67,10 +73,11 @@ export class Crowd {
         part('shoeL', 0.09, hip, 0, walk * 0.5, 0, 0x1a1a1a); part('shoeR', -0.09, hip, 0, -walk * 0.5, 0, 0x1a1a1a);
       }
       part('armL', 0.22, hip + 0.58, 0, sit ? -0.6 : -walk * 0.45, 0.08, p.shirt); part('armR', -0.22, hip + 0.58, 0, sit ? -0.6 : walk * 0.45, -0.08, p.shirt);
-      if (p.acc && !sit) { const k = p.acc; const i = nAcc[k]++; if (k === 'suitcase') mm.compose(v.set(-0.38, 0, p.pose === 'walk' ? -0.35 : 0.1), q.identity(), s.set(1, 1, 1)); else if (k === 'bag') mm.compose(v.set(0.26, hip + 0.1, 0.05), q.identity(), s.set(1, 1, 1)); else mm.compose(v.set(0, hip + 0.38, -0.2), q.identity(), s.set(1, 1, 1)); mm.premultiply(pm); M[k].setMatrixAt(i, mm); M[k].setColorAt(i, c.set(p.accCol)); }
+      if (p.acc && !sit) { const k = p.acc; const i = nAcc[k]++; accSig += k[0]; if (k === 'suitcase') mm.compose(v.set(-0.38, 0, p.pose === 'walk' ? -0.35 : 0.1), q.identity(), s.set(1, 1, 1)); else if (k === 'bag') mm.compose(v.set(0.26, hip + 0.1, 0.05), q.identity(), s.set(1, 1, 1)); else mm.compose(v.set(0, hip + 0.38, -0.2), q.identity(), s.set(1, 1, 1)); mm.premultiply(pm); M[k].setMatrixAt(i, mm); M[k].setColorAt(i, c.set(p.accCol)); }
       n++;
     }
-    for (const k of ['torso', 'head', 'hair', 'legL', 'legR', 'shinL', 'shinR', 'armL', 'armR', 'shoeL', 'shoeR']) { M[k].count = n; M[k].instanceMatrix.needsUpdate = true; if (M[k].instanceColor) M[k].instanceColor.needsUpdate = true; }
+    for (const k of ['torso', 'head', 'hair', 'legL', 'legR', 'shinL', 'shinR', 'armL', 'armR', 'shoeL', 'shoeR']) { M[k].count = n; M[k].instanceMatrix.needsUpdate = true; if (M[k].instanceColor && anyCol) M[k].instanceColor.needsUpdate = true; }
+    this._accSig = accSig;
     for (const k of ['bag', 'suitcase', 'backpack']) { M[k].count = nAcc[k]; M[k].instanceMatrix.needsUpdate = true; if (M[k].instanceColor) M[k].instanceColor.needsUpdate = true; }
     this.visible = n;
   }

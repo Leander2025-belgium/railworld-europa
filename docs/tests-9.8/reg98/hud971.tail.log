@@ -1,0 +1,63 @@
+{
+ "pass": true,
+ "checks": {
+  "fourLevels": true,
+  "beginner": true,
+  "standard": true,
+  "expert": true,
+  "immersive": true,
+  "cycleBack": true,
+  "noClip": true,
+  "drag": true,
+  "resize": true,
+  "opacity": true,
+  "collapse": true,
+  "perDevice": true,
+  "phoneOwn": true,
+  "reset": true,
+  "levelPersist": true,
+  "cloudLine": true,
+  "quickSave": true,
+  "failHonest": true,
+  "noErrors": true
+ },
+ "fit": {
+  "1024x600": {
+   "over": 0,
+   "bottom": 590,
+   "vh": 600,
+   "lastBottom": 581,
+   "inView": true,
+   "gfit": "0.727",
+   "overlapKb": false
+  },
+  "1280x720": {
+   "over": 0,
+   "bottom": 692,
+   "vh": 720,
+   "lastBottom": 683,
+   "inView": true,
+   "gfit": "1.000",
+   "overlapKb": false
+  },
+  "844x390": {
+   "over": 0,
+   "bottom": 380,
+   "vh": 390,
+   "lastBottom": 374,
+   "inView": true,
+   "gfit": "0.870",
+   "overlapKb": false
+  },
+  "1366x768": {
+   "over": 0,
+   "bottom": 704,
+   "vh": 768,
+   "lastBottom": 695,
+   "inView": true,
+   "gfit": "1.000",
+   "overlapKb": false
+  }
+ },
+ "errs": []
+}

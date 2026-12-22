@@ -7,6 +7,8 @@ import { spawnShips } from './ships.js';
 import { applyTerrainDetail } from '../rendering/terrainDetail.js';
 import { mulberry, clamp } from '../core/util.js';
 import { getSet } from '../rendering/textures.js';
+import { waterNormal } from '../rendering/water98.js';
+import { WIND } from './vegetation.js';
 import { scannedMaterial } from '../rendering/scanned.js';
 import { spawnRoadTraffic, ROAD_CLASS } from './roadTraffic.js';
 import { LC, regionOf } from './landcover.js';
@@ -139,10 +141,10 @@ function roadTex(major) { // u: dwars (0..1), v: langs (per 12 m)
 }
 export const WATER_T = { value: 0 };
 function waterMat() {
-  const m = new THREE.MeshStandardMaterial({ color: 0x2a3d3c, roughness: 0.06, metalness: 0.0, transparent: true, opacity: 0.92, envMapIntensity: 1.4 });
-  const nm = getSet('concrete').normalMap; m.normalMap = nm; m.normalScale.set(0.12, 0.12);
+  const m = new THREE.MeshStandardMaterial({ color: 0x23383a, roughness: 0.04, metalness: 0.0, transparent: true, opacity: 0.93, envMapIntensity: 1.6 });
+  const nm = waterNormal() || getSet('concrete').normalMap; m.normalMap = nm; m.normalScale.set(0.28, 0.28); // 9.8: eigen golfkaart, bewegend (windtijd)
   m.userData.water = true; // 9.0: WebGPU-omzetting (nodeMats)
-  m.onBeforeCompile = (sh) => { sh.uniforms.uT = WATER_T; sh.fragmentShader = 'uniform float uT;\n' + sh.fragmentShader; sh.vertexShader = sh.vertexShader.replace('#include <uv_vertex>', '#include <uv_vertex>\n#ifdef USE_NORMALMAP\nvNormalMapUv = (position.xz) * 0.08;\n#endif'); };
+  m.onBeforeCompile = (sh) => { sh.uniforms.uT = WIND.time; sh.fragmentShader = 'uniform float uT;\n' + sh.fragmentShader; sh.vertexShader = 'uniform float uT;\n' + sh.vertexShader.replace('#include <uv_vertex>', '#include <uv_vertex>\n#ifdef USE_NORMALMAP\nvNormalMapUv = (position.xz) * 0.06 + vec2(uT * 0.012, uT * 0.007);\n#endif'); };
   return m;
 }
 // ---------------------------------------------------------------- landgebruiktextuur per chunk (scherpe perceelgrenzen)

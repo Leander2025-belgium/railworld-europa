@@ -31,3 +31,4 @@ platform/desktop/dist/
 platform/desktop/node_modules/
 platform/desktop/stage-report.json
 platform/desktop/app-config.json
+tools/osm/.cache/

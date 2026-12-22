@@ -1,4 +1,64 @@
-# PERFORMANCE — RailWorld Europe 9.7 (in ontwikkeling; oudere secties onderaan)
+# PERFORMANCE — RailWorld Europe 9.8 (branch `realism-immersion-98`; oudere secties onderaan)
+
+## 9.8 – grafische fase (2026-12-22, ontwikkelcontainer, SwiftShader; geen fps-claims)
+Gemeten met `tests/e2e/perf98.cjs` op 9.7.1 (c3cdf43) en 9.8 (`realism-immersion-98`), zelfde standpunten, venster 1100×640.
+Per **echt gerenderd beeld** (de `render()`-methode van het spel wordt omwikkeld; gemiddelde over ≥24 beelden), inclusief
+schaduwkaarten, reflecties en nabewerking. Ruwe data: `docs/tests-9.8/perf98/`.
+
+| Renderer | Profiel | Standpunt | Draw calls | Driehoeken/beeld | Geometrieën | Texturen |
+|---|---|---|---|---|---|---|
+| webgl2 | m4balanced | M7-cabine, Oostende | 1196 → 1283 | 3.28 → 3.31 M | 896 → 931 | 169 → 173 |
+| webgl2 | m4balanced | M7, achtervolgcamera, Oostende | 1401 → 1511 | 4.02 → 4.04 M | 1063 → 1092 | 189 → 196 |
+| webgl2 | m4balanced | ICE 3neo, achtervolgcamera, Köln | 2327 → 2329 | 4.90 → 5.17 M | 851 → 869 | 150 → 154 |
+| webgl2 | medium | M7-cabine, Oostende | 1337 → 1295 | 3.55 → 3.34 M | 906 → 937 | 169 → 173 |
+| webgl2 | medium | M7, achtervolgcamera, Oostende | 1580 → 1555 | 4.36 → 4.13 M | 1069 → 1108 | 189 → 196 |
+| webgl2 | medium | ICE 3neo, achtervolgcamera, Köln | 2404 → 2421 | 5.20 → 5.57 M | 851 → 869 | 150 → 154 |
+| webgl2 | mobile | M7-cabine, Oostende | 584 → 615 | 1.76 → 1.76 M | 475 → 507 | 97 → 101 |
+| webgl2 | mobile | M7, achtervolgcamera, Oostende | 708 → 710 | 2.00 → 1.91 M | 902 → 936 | 166 → 177 |
+| webgl2 | mobile | ICE 3neo, achtervolgcamera, Köln | 872 → 885 | 1.66 → 1.80 M | 593 → 624 | 113 → 118 |
+| webgpu | m4balanced | M7-cabine, Oostende | 1588 → 724 | 3.84 → 1.87 M | 904 → 492 | 167 → 132 |
+| webgpu | m4balanced | M7, achtervolgcamera, Oostende | 1823 → 1831 | 4.43 → 4.40 M | 1074 → 1469 | 187 → 265 |
+| webgpu | m4balanced | ICE 3neo, achtervolgcamera, Köln | 2608 → 2573 | 6.33 → 6.51 M | 849 → 859 | 147 → 152 |
+| webgpu | medium | M7-cabine, Oostende | 1592 → 1630 | 3.86 → 3.88 M | 906 → 945 | 167 → 173 |
+| webgpu | medium | M7, achtervolgcamera, Oostende | 1827 → 1835 | 4.44 → 4.46 M | 1076 → 1109 | 187 → 193 |
+| webgpu | medium | ICE 3neo, achtervolgcamera, Köln | 2608 → 2573 | 6.33 → 6.51 M | 849 → 859 | 147 → 152 |
+| webgpu | mobile | M7-cabine, Oostende | 597 → 629 | 1.77 → 1.78 M | 477 → 509 | 98 → 101 |
+| webgpu | mobile | M7, achtervolgcamera, Oostende | 720 → 719 | 2.01 → 1.92 M | 912 → 888 | 170 → 168 |
+| webgpu | mobile | ICE 3neo, achtervolgcamera, Köln | 873 → 886 | 1.68 → 1.82 M | 594 → 625 | 113 → 118 |
+
+- De nieuwe modellen, perroninrichting en cabinedetails kosten in de meeste standpunten 0–8 % meer draw calls; het aantal
+  driehoeken per beeld verandert met −6 tot +9 %: in de M7-standpunten gelijk tot 6 % minder (het nieuwe M7-model is lichter), in de
+  ICE 3neo-standpunten +5 tot +9 % (die trein had in 9.7.1 geen detailmodel). Het mobiele profiel blijft op hetzelfde niveau (≈600–900 calls, 1,7–1,9 M driehoeken).
+- Eén uitschieter: WebGPU, M4 gebalanceerd, M7-cabine 9.8 gaf 724 calls / 1,87 M driehoeken met maar 492 geometrieën: de scène
+  was op dat meetmoment nog niet volledig geladen. Niet als verbetering meegeteld.
+- De eerste metingen van `perf98` (vóór 22-12 14u) zijn **ongeldig** en niet gebruikt: de WebGPU-run viel stil terug op WebGL2
+  (geen beveiligde context), en de telling deelde door animatieframes in plaats van gerenderde beelden.
+- Niet gemeten: fps, GPU-tijd en geheugen op echte hardware (MacBook Air M4, HP ProBook, telefoons). SwiftShader is geen GPU;
+  er zijn geen prestatieclaims voor die toestellen.
+
+## 9.7.1
+**Geen fps-claims.** Alles gemeten in de ontwikkelcontainer met SwiftShader (software-rendering), niet op echte hardware.
+
+**Geheugen over een lange samengestelde rit** (`tests/e2e/mem971.cjs`): Köln → Frankfurt (kopmaken, overgang) →
+Nürnberg → München, 12 min per renderer, steekproef elke ~20 s. Criterium: van het derde naar het vierde kwart van
+het tweede deel mag geometrie, texturen en JS-heap minder dan 15 % groeien; de overgang moet geheugen vrijgeven.
+
+| Renderer | Gereden km (deel 2) | JS-heap Q3 → Q4 | Geometrieën Q3 → Q4 | Texturen Q3 → Q4 | Resultaat |
+|---|---|---|---|---|---|
+| WebGPU vóór de fix | 216,8 | 1 807 → 2 321 MB | 1 292 → 1 398 | 283 → 293 | **mislukt** (≈ 12 MB/km) |
+| WebGPU na de fix | 205,4 | 429 → 419 MB | 1 378 → 1 367 | 287 → 279 | geslaagd |
+| WebGL2 | 61,3 | 380 → 383 MB | 1 478 → 1 572 | 236 → 252 | geslaagd |
+
+- Oorzaak van het WebGPU-lek: three.js' WebGPU-renderer houdt per mesh een render-object (met bindings en attributen)
+  vast tot dat mesh zelf een `dispose`-gebeurtenis krijgt; het weggooien van alleen de geometrie volstaat niet.
+  Gemeten: `_objects._renderObjects` groeide van 1 832 naar 8 782. Na de fix (`src/rendering/release.js`) schommelt het
+  tussen ~650 en ~2 900 en volgt het de zichtbare wereld.
+- WebGL2 reed minder km in dezelfde tijd omdat tegelijk andere tests draaiden (gedeelde CPU); de heap bleef vlak.
+- Resultaten: `docs/tests-9.7.1/mem971_webgpu.json`, `mem971_webgpu_voor-fix.json`, `mem971_webgl2.json`.
+
+**Verkeerssimulatie op samengestelde reizen** (`tools/longdist971.mjs`, Node, 4 gesimuleerde uren vanaf 8u): zie TESTS.md.
+De fix van de samengestelde dienstregeling verlaagt het aantal treinen op elk segment (segmentlijnen rijden niet meer
+door tot de rand van de hele reis) en verhoogt zo het aantal aankomsten.
 
 ## 9.7 (in ontwikkeling)
 **Geen fps-claims.** Niets is op echte hardware gemeten.
