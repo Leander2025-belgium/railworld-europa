@@ -13,6 +13,11 @@
 5. Tests: `npm test` (Node 22). Voor de e2e-tests in `tests/e2e/` heb je Playwright + Chromium nodig (zie TESTS.md).
 
 ## Nieuw in 9.8 — Realism & Immersion (branch `realism-immersion-98`, nog niet gemerged; geen publieke 9.8-ZIP)
+- **Graphics (nieuwe generatie, vergelijking 9.7.1 ↔ 9.8 in `docs/visual-9.8/`):**
+  - nieuwe Blender-modellen voor NMBS M7, NMBS AM08 Desiro en DB ICE 3neo (3 detailniveaus, echte raamopeningen, draaistellen, gebakken AO);
+  - ingerichte perrons (banken, vuilnisbakken, vitrines, infomonitors, wachthuisjes, geleidelijnen, lichtlijnen);
+  - gedetailleerdere cabines (schermranden, zonnekappen, knoppenbanken, sierlijsten, nachtgloed);
+  - landschap: terreinvariatie, dichtere grasmat, hagen, gevelvariatie, bewegend water, grijze ballast; kleurcorrectie ook op hoog/ultra/M4.
 - **Geluid:**
   - geluid per aandrijving (motor/omvormer, compressor, ventilatoren, remmen, deuren);
   - wielslag op echte wissels en lassen, Doppler;

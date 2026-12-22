@@ -32,7 +32,17 @@
   - Het OSM-wisseltype bepaalt de aandrijving (elektrisch of handbediend; Engelse wissels met twee aandrijvingen) en het puntstukgeluid.
   - De sporen zelf liggen nog volgens het bestaande model: overloopwissels uit OSM en een schematische stationssporenlay-out.
   - Afbuigende sporen worden niet uit OSM-wisselhoeken opgebouwd.
-- **Bovenleiding, tunnelportalen, bruggen, dwarsliggers/ballast:** ongewijzigd sinds 9.7.1 (zigzag, steunpunten, B70-dwarsliggers, OSM-bruggen en -tunnels). In 9.8 niet verder uitgebreid.
+- **Bovenleiding, tunnelportalen, bruggen, wissels, dwarsliggers:** ongewijzigd sinds 9.7.1 (zigzag, steunpunten, B70-dwarsliggers, OSM-bruggen
+  en -tunnels met verlichting). In de grafische fase van 9.8 is alleen de ballastkleur aangepast (grijze steenslag).
+- **Grafische fase 9.8 (zie `docs/visual-9.8/`):**
+  - De nieuwe Blender-modellen bestaan voor M7, AM08 Desiro en ICE 3neo. Andere treinen houden hun 9.7.1-model.
+  - Pantograaf, deuren en lampen blijven de spelversies (procedureel), niet uit Blender.
+  - De nieuwe knoppenbanken en plafondschakelaars in de cabine zijn decor; ze sturen niets aan.
+  - Perroninrichting volgt een vast ritme (om de 16 m), niet de echte inrichting per station.
+  - Hagen op perceelgrenzen volgen het landgebruiksraster (8 m-cellen); waar twee percelen dezelfde variant hebben, ontbreekt de haag.
+  - Waterranden uit het landgebruiksraster blijven trapvormig (8 m-cellen); alleen het wateroppervlak zelf is vernieuwd.
+  - Alle beelden komen uit SwiftShader (software-rendering) in de ontwikkelcontainer. Op een echte GPU (MacBook Air M4,
+    HP ProBook, telefoons) is niets bekeken of gemeten.
 - **Stoelen in dubbeldekkers:** de stoeltoewijzing per rijtuig (9.7) is behouden. Er is geen nieuw beloopbaar interieur.
 
 **Niet getest**

@@ -90,6 +90,43 @@ benadering is (en geen meting of opname), staat dat er uitdrukkelijk bij.
   - eerst worden ongebruikte opnames vrijgegeven, daarna gaat de kwaliteit één trap omlaag (afkoeltijd 30 s).
 - Behouden: WebGPU en WebGL2, dynamische LOD, audiostreaming, animatie-LOD voor reizigers, smartphoneprofielen.
 
+**Graphics 9.8 – zichtbare kwaliteitsfase** (vergelijkingsrapport: `docs/visual-9.8/`)
+Vijf gebieden, allemaal eigen werk; geen nieuwe externe assets of bibliotheken. Getest in WebGL2 en WebGPU (SwiftShader).
+- **Treinmodellen in Blender** (`tools/blender/spec98.mjs`, `train98.py`, `build98.mjs`; Blender 4.0, headless):
+  - NMBS M7 (stuurstand en rijtuig), NMBS AM08 Desiro (beide eindrijtuigen) en DB ICE 3neo (eind-, midden- en bistrorijtuig).
+    De ICE 3neo (`ice408`) had tot nu toe geen GLB-model en werd procedureel opgebouwd; nu heeft hij een eigen model.
+  - Maten en indeling (deuren, ramen, draaistellen, lichten, cabine-oog) komen uit de bestaande treingegevens;
+    Blender bouwt daarop de vorm: geloft koetsprofiel met neus per type, echte raamopeningen (boolean) met kozijnen en
+    verzonken glas, deurkaders en treeplanken, dakuitrusting (airco, pantograafplatform met isolatoren), onderbakken met
+    roosters, kabelgoten, balgen, koppeling, draaistellen (zijramen, asdozen, schroefveren, luchtveren, dempers,
+    remunits, schijfremmen) en ambient occlusion die in de vertexkleuren gebakken is.
+  - Drie detailniveaus per rijtuig: M7-stuurstand 70 470 / 7 494 / 1 006 driehoeken (9.7.1: 125 432 / 26 692 / 5 768),
+    AM08-eindrijtuig 69 266 / 7 538 / 954 (9.7.1: 34 672 / 8 284 / 5 500), ICE 3neo-eindrijtuig 58 842 / 6 206 / 818 (nieuw).
+    Het M7-model heeft dus mínder driehoeken dan in 9.7.1: de oude tessellatie was zwaar maar niet gedetailleerder; de
+    LOD1/LOD2 zijn 3,5–6× lichter. Bestanden: M7-stuurstand 3,4 MB → 1,4 MB.
+  - Zelfde GLB-formaat als de bestaande pijplijn (LOD0/1/2, WHEELSET, DOOR, extras, `KHR_mesh_quantization`); de livrei
+    blijft een vertexkleur, dus eigen livreien werken nog. Pantografen, deuren en lampen tekent het spel zoals voorheen.
+- **Stations** (`src/stations/furnish98.js`, voor elk station, dus ook Oostende, Brugge, Brussel-Zuid, Köln Hbf en
+  Frankfurt Hbf): om de 16 m een element in een vast ritme – dubbele bank, vuilnisbak met verlichte reclamevitrine,
+  infomonitor op paal (BE: met valideerautomaat), glazen wachthuisje op het onoverdekte deel, enkele bank. Geleidelijnen op
+  0,8 m van de perronrand, lichtlijnen onder de overkapping, botsvolumes voor alles; trapzones blijven vrij. Bestaande
+  liften, trappen, roltrappen en borden blijven.
+- **Cabines** (`src/trains/cab98.js`; M7, AM08, ICE 3neo/ICE 3): lessenaar met fijne korrel, aluminium sierlijsten,
+  schermranden met softkeys en zonnekappen, knoppenbanken met verlichte ringen, plafondconsole, ontwasemingsrooster langs de
+  voorruit, brandblusser, documentenhouder, voetsteun, antislipvloer; nachtgloed (amber led-strip, knopringen) die met de
+  cabinedimmer meegaat en een vullamp bij cabinelicht. De nieuwe knoppenbanken zijn decor; alle bestaande bediening
+  (hendels, schakelaars, wissers, zonnescherm, stoel) blijft werken zoals in 9.7.1.
+- **Landschap en spoor:**
+  - terrein: macrovariatie op drie schalen (380/95/26 m) en een tweede textuurschaal, in GLSL én TSL (WebGPU);
+  - gras: fijnere textuur (256 px, ~150 halmen, zaadpluimen), dubbele dichtheid en polletjes in plaats van losse plukjes;
+  - hagen en houtwallen op perceelgrenzen (uit de landgebruiksraster), niet langs wegen of water;
+  - gevels: winkelpuien met luifels, gordijnen, luiken, bloembakken, regenstrepen, verwering en kleurspreiding per gebouw;
+  - water: eigen golf-normal map (vervangt de betonkaart), bewegend in beide renderers;
+  - spoorballast: grijze steenslag (de CC0-scan was bruin).
+- **Kleur en licht:** kleurcorrectie (contrast, verzadiging, mild vignet) nu ook in de profielen hoog, ultra en M4-kwaliteit,
+  met dezelfde waarden in WebGL2 en WebGPU.
+- **Niet veranderd in deze fase:** bovenleiding, bruggen, tunnels (verlichting bestond al), wissels; zie `LIMITATIONS.md`.
+
 ## 9.7.1 – CONTINUOUS JOURNEY & STABILITY (gemerged naar `main`; geen publieke volledige ZIP)
 Upgrade en terugdraaien: `docs/UPDATE-971.md`. Testresultaten en beelden: `docs/tests-9.7.1/`.
 - Na de eerste merge gevonden: `data/packs/manifest.json` had een verouderde SHA-256 voor `src/passengers/trainPax.js` (Asset Streaming zou dat bestand weigeren). Manifest opnieuw gegenereerd; `tests/packs90.test.mjs` controleert nu ook het `core`-pakket.
