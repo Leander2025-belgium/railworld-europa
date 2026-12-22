@@ -18,9 +18,9 @@ const VIEWS = [['oostende-brussel', 'nmbs_m7', 'oostende', 'cab'], ['oostende-br
     try { await p.waitForFunction(() => window.__game && window.__game.running, null, { timeout: 300000, polling: 500 }); } catch { res.push({ prof, route, cam, error: 'start mislukt' }); await ctx.close(); continue; }
     const load = (Date.now() - t0) / 1000; await p.evaluate(c => window.__game.setCam(c), cam); await p.waitForTimeout(12000);
     const m = await p.evaluate(async () => { const g = window.__game, r = g.r?.renderer || g.renderer?.renderer; const inf = r.info; const ar = inf.autoReset; inf.autoReset = false; inf.reset?.();
-      let n = 0; const t = performance.now(); await new Promise(f => { const k = () => { n++; if (performance.now() - t > 1500) f(); else requestAnimationFrame(k); }; requestAnimationFrame(k); });
-      const calls = Math.round((inf.render.calls ?? inf.render.drawCalls) / n), tris = Math.round(inf.render.triangles / n); inf.autoReset = ar; // gemiddeld per beeld
-      return { calls, triangles: tris, geometries: inf.memory.geometries, textures: inf.memory.textures, heapMB: performance.memory ? Math.round(performance.memory.usedJSHeapSize / 1048576) : null, backend: window.__backend?.active || (r.isWebGPURenderer ? 'webgpu' : 'webgl2'), backendReason: window.__backend?.reason || '' }; }).catch(e => ({ error: String(e).slice(0, 120) }));
+      let n = 0; const t = performance.now(); await new Promise(f => { const k = () => { n++; if ((n >= 24 && performance.now() - t > 1500) || performance.now() - t > 60000) f(); else requestAnimationFrame(k); }; requestAnimationFrame(k); });
+      const calls = Math.round((inf.render.calls ?? inf.render.drawCalls) / n), tris = Math.round(inf.render.triangles / n); inf.autoReset = ar; // gemiddeld per beeld over ≥24 beelden (schaduwkaarten worden niet elk beeld bijgewerkt)
+      return { calls, triangles: tris, geometries: inf.memory.geometries, textures: inf.memory.textures, frames: n, heapMB: performance.memory ? Math.round(performance.memory.usedJSHeapSize / 1048576) : null, backend: window.__backend?.active || (r.isWebGPURenderer ? 'webgpu' : 'webgl2'), backendReason: window.__backend?.reason || '' }; }).catch(e => ({ error: String(e).slice(0, 120) }));
     res.push({ prof, route, train, cam, load, ...m, pageErrors: errs.slice(0, 2) }); console.log(prof, route, cam, JSON.stringify(m)); await ctx.close();
   }
   fs.writeFileSync(OUT, JSON.stringify(res, null, 1)); await b.close();
