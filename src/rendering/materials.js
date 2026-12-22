@@ -39,7 +39,7 @@ const defs = {
 };
 // 9.0 fase 3: bibliotheekmateriaal → gescande CC0-set (triplanair, echte tegelmaat). Ontbreekt de scan, dan het procedurele materiaal.
 const SCAN = {
-  ballast: ['ballast', { tint: 0xd8d4cc, scale: 0.5, normalScale: 1.2 }], concrete: ['concrete', {}], concreteDark: ['concrete', { tint: 0x9a9a94 }],
+  ballast: ['ballast', { rgb: [0.75, 1.08, 1.75], scale: 0.5, normalScale: 1.3 }], // 9.8: grijze steenslag (de CC0-scan is bruin; gemiddeld sRGB 80/62/44) concrete: ['concrete', {}], concreteDark: ['concrete', { tint: 0x9a9a94 }],
   paving: ['paving', {}], asphalt: ['asphalt', { tint: 0xc8c8c8 }], brick: ['brick', {}], plaster: ['plaster', { tint: 0xf4efe6 }],
   roofTiles: ['roofTiles', { side: THREE.DoubleSide }], metal: ['metal', { tint: 0xb8bcc0 }], wood: ['wood', {}], noiseWall: ['concrete', { tint: 0x8c998c }],
   // 9.0 Real World Quality (Poly Haven, CC0): geleidetegels, staal, gegalvaniseerd staal, groen gelakt staal, roestige spoorstaven
