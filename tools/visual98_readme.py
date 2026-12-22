@@ -26,6 +26,22 @@ out = ['# Visuele vergelijking 9.7.1 ↔ 9.8 (identieke camerastandpunten)', '',
        'sterke lokale rand, *kleur* = entropie van het kleurhistogram (bits), *verschil* = gemiddeld absoluut pixelverschil 9.7.1↔9.8.',
        'Meer detail/fijn/kleur betekent meer zichtbare vorm, textuur en kleurnuance; het is een maat voor hoeveel er veranderd is,',
        'niet voor hoe realistisch het is.', '']
+out += ['## Wat er concreet veranderd is (zie ook CHANGELOG 9.8, "Graphics 9.8")', '',
+        '| Model (Blender, 9.8) | Driehoeken LOD0 / LOD1 / LOD2 | 9.7.1 |', '|---|---|---|',
+        '| NMBS M7 stuurstand | 70 470 / 7 494 / 1 006 | 125 432 / 26 692 / 5 768 (zwaardere tessellatie, geen raamopeningen) |',
+        '| NMBS M7 rijtuig | 58 068 / 6 068 / 832 | 87 164 / 20 128 / 3 544 |',
+        '| NMBS AM08 eindrijtuig | 69 266 / 7 538 / 954 | 34 672 / 8 284 / 5 500 |',
+        '| NMBS AM08 middenrijtuig | 54 536 / 5 852 / 672 | 24 840 / 4 920 / 3 312 |',
+        '| DB ICE 3neo eind-/midden-/bistrorijtuig | 58 842 / 52 368 / 50 980 (LOD0) | geen model (procedureel) |', '',
+        '- Stations: perroninrichting om de 16 m (banken, vuilnisbakken met vitrine, infomonitors, wachthuisjes, geleidelijnen,',
+        '  lichtlijnen onder de overkapping) op alle stations; zichtbaar in de standpunten `st-*`.',
+        '- Cabines (M7, AM08, ICE 3neo): schermranden met softkeys, zonnekappen, knoppenbanken, sierlijsten, ontwasemingsrooster,',
+        '  nachtgloed; zichtbaar in `cab` en `desk`. De ICE 3neo-cabine volgt nu de schuine voorruit van het model (smaller',
+        '  zicht dan de procedurele 9.7.1-cabine, zoals bij de ICE 3 sinds 9.6).',
+        '- Landschap/spoor: terreinmacrovariatie, dichtere grasmat, hagen op perceelgrenzen, gevelvariatie, bewegend water,',
+        '  grijze ballast; zichtbaar in `chase`, `drone`, `pos-*`, `look-*`.',
+        '- Niet veranderd: bovenleiding, bruggen, tunnels, wisselgeometrie (zie LIMITATIONS).',
+        '- Bekend, ook in 9.7.1: in WebGPU (SwiftShader) worden enkele verre gebouwen \'s nachts te licht weergegeven (standpunten 36 en 38).', '']
 for rnd in ('webgl2', 'webgpu'):
     f = os.path.join(D, rnd, 'metrics.json')
     if not os.path.exists(f):

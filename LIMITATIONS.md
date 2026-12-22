@@ -41,6 +41,7 @@
   - Perroninrichting volgt een vast ritme (om de 16 m), niet de echte inrichting per station.
   - Hagen op perceelgrenzen volgen het landgebruiksraster (8 m-cellen); waar twee percelen dezelfde variant hebben, ontbreekt de haag.
   - Waterranden uit het landgebruiksraster blijven trapvormig (8 m-cellen); alleen het wateroppervlak zelf is vernieuwd.
+  - WebGPU (SwiftShader): enkele verre gebouwen worden 's nachts te licht (bijna wit) weergegeven; dit gebeurt ook in 9.7.1 en is niet opgelost.
   - Alle beelden komen uit SwiftShader (software-rendering) in de ontwikkelcontainer. Op een echte GPU (MacBook Air M4,
     HP ProBook, telefoons) is niets bekeken of gemeten.
 - **Stoelen in dubbeldekkers:** de stoeltoewijzing per rijtuig (9.7) is behouden. Er is geen nieuw beloopbaar interieur.
