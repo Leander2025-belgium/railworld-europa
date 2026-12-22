@@ -4,3 +4,4 @@
 # vervolgrun 2026-12-22_0932 (spiegels bij netwerkfouten, resterende 90 routes)
 # vervolgrun 2026-12-22_1426 (15 km-stukken, XML-foutmeldingen herkend, resterende 70 routes)
 # vervolgrun 2026-12-22_1548 (XML-antwoorden van spiegels lezen)
+# vervolgrun 2026-12-22_1711 (XML zonder declaratie, netwerkfouten loggen)

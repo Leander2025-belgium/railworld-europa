@@ -58,6 +58,6 @@ test('ketens: twee parallelle lijnen met eigen kilometrering door elkaar → é�
 
 test('9.8 OSM-import: XML-antwoord van een Overpass-spiegel wordt gelezen, remark (time-out) blijft zichtbaar', async () => {
   const { osmXml } = await import('../tools/osm/trackside98.mjs');
-  const j = osmXml('<?xml version="1.0"?><osm><node id="7" lat="50.5" lon="4.1"><tag k="railway" v="switch"/><tag k="name" v="A &amp; B"/></node><remark>runtime error: Query timed out</remark></osm>');
+  const j = osmXml('<osm version="0.6"><note>The data included</note><node id="7" lat="50.5" lon="4.1"><tag k="railway" v="switch"/><tag k="name" v="A &amp; B"/></node><remark>runtime error: Query timed out</remark></osm>');
   assert.equal(j.elements.length, 1); assert.equal(j.elements[0].tags.railway, 'switch'); assert.equal(j.elements[0].tags.name, 'A & B'); assert.match(j.remark, /timed out/);
 });
