@@ -10,8 +10,11 @@ on:
         default: ''
         required: false
   # ook te starten door tools/osm/import-request.txt te wijzigen op een werkbranch (route-id's, leeg = alle)
+  # 9.8: nooit op main – na de 9.8-release gaan nieuwe imports naar een databranch (bv. routedata-98) en worden ze
+  # als routegegevenspakket uitgeleverd (tools/routedata, workflow "Routegegevens: pakket"), zonder volledige release.
   push:
     paths: ['tools/osm/import-request.txt']
+    branches-ignore: [main]
 permissions:
   contents: write
 concurrency: osm-trackside-import

@@ -7,8 +7,16 @@ on:
     inputs:
       version:
         description: Versienummer in de bestandsnaam
-        default: '9.5'
+        default: '9.8'
         required: true
+      ref:
+        description: Tag, branch of commit om te bouwen (bv. v9.8.0 of v9.7.1)
+        default: main
+        required: true
+      draft:
+        description: "Als concept (draft) publiceren: alleen zichtbaar en downloadbaar voor wie schrijfrechten op de repository heeft"
+        type: boolean
+        default: true
 permissions:
   contents: write
 jobs:
@@ -17,6 +25,8 @@ jobs:
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.ref }}
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
@@ -34,9 +44,11 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          V="${{ inputs.version }}"; TAG="v$V-full-$(date -u +%Y%m%d-%H%M)"; F="$RUNNER_TEMP/RAILWORLD-EUROPE-$V-FULL.zip"
-          { echo "Volledige, zelfstandig speelbare build van RAILWORLD EUROPE $V (commit ${GITHUB_SHA})."; echo;
+          SHA=$(git rev-parse HEAD); V="${{ inputs.version }}"; TAG="v$V-full-$(date -u +%Y%m%d-%H%M)"; F="$RUNNER_TEMP/RAILWORLD-EUROPE-$V-FULL.zip"
+          { echo "Volledige, zelfstandig speelbare build van RAILWORLD EUROPE $V (commit $SHA, ref ${{ inputs.ref }})."; echo;
             echo "Eén bestand: **RAILWORLD-EUROPE-$V-FULL.zip**. macOS: uitpakken, rechtsklik start-macos.command → Open (zie INSTALL-macOS.md)."; echo;
-            echo "Directe link (altijd de nieuwste): https://github.com/${GITHUB_REPOSITORY}/releases/latest/download/RAILWORLD-EUROPE-$V-FULL.zip"; echo;
+            [ "${{ inputs.draft }}" = true ] && echo "Concept (draft): alleen zichtbaar voor wie schrijfrechten heeft. Download via de Releases-pagina (aangemeld)." || echo "Directe link (altijd de nieuwste): https://github.com/${GITHUB_REPOSITORY}/releases/latest/download/RAILWORLD-EUROPE-$V-FULL.zip"; echo;
             echo '```'; cat "$RUNNER_TEMP/info.json"; echo '```'; } > "$RUNNER_TEMP/notes.md"
-          gh release create "$TAG" "$F" "$F.sha256" --target "$GITHUB_SHA" --latest --title "RAILWORLD EUROPE $V — FULL ($(date -u +%Y-%m-%d))" --notes-file "$RUNNER_TEMP/notes.md"
+          # 9.8: standaard een concept (draft) – niet openbaar; openbaar maken alleen bewust door de eigenaar
+          if [ "${{ inputs.draft }}" = true ]; then VIS=(--draft); else VIS=(--latest); fi
+          gh release create "$TAG" "$F" "$F.sha256" --target "$SHA" "${VIS[@]}" --title "RAILWORLD EUROPE $V — FULL ($(date -u +%Y-%m-%d))" --notes-file "$RUNNER_TEMP/notes.md"

@@ -1,0 +1,43 @@
+# 9.8 Routegegevens-pakket: na een latere OSM-import (databranch, bv. routedata-98) alleen de gewijzigde routebestanden +
+# het pakketmanifest uitleveren, zonder volledige nieuwe release. Weigert als er sinds de basis-tag iets anders dan
+# routegegevens veranderd is. Resultaat: workflow-artefact (ZIP + .sha256), 30 dagen bewaard.
+# Server: deploy/scripts/route-data-update.sh --package <uitgepakte map>. Lokaal: node tools/routedata/routedata.mjs apply <map>.
+name: "Routegegevens: pakket"
+on:
+  workflow_dispatch:
+    inputs:
+      base:
+        description: Basis-tag (de geïnstalleerde volledige versie)
+        default: v9.8.0
+        required: true
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Pakketmanifest controleren en tests
+        run: |
+          node tools/worldpacks/build.mjs > /dev/null
+          git diff --quiet data/packs/manifest.json || { echo "pakketmanifest is niet bijgewerkt op deze branch"; exit 1; }
+          npm test
+      - name: Pakket bouwen en controleren
+        run: |
+          out=$(node tools/routedata/routedata.mjs build --base "${{ inputs.base }}" --out "$RUNNER_TEMP/pkg") && echo "$out"
+          node tools/routedata/routedata.mjs verify "$RUNNER_TEMP/pkg"
+          V=$(node -e "console.log(require('$RUNNER_TEMP/pkg/ROUTEDATA.json').baseVersion)"); N="RAILWORLD-EUROPE-$V-ROUTEDATA-$(date -u +%Y%m%d-%H%M)"
+          mv "$RUNNER_TEMP/pkg" "$RUNNER_TEMP/$N" && cd "$RUNNER_TEMP" && zip -qr "$N.zip" "$N" && sha256sum "$N.zip" > "$N.zip.sha256"
+          echo "NAME=$N" >> "$GITHUB_ENV"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ env.NAME }}
+          path: |
+            ${{ runner.temp }}/${{ env.NAME }}.zip
+            ${{ runner.temp }}/${{ env.NAME }}.zip.sha256
+          retention-days: 30
