@@ -28,6 +28,12 @@ const fxF = (p) => vnoise(p).mul(0.55).add(vnoise(p.mul(2.07).add(13.1)).mul(0.3
 const live = (src, key = 'value') => uniform(typeof src[key] === 'number' ? src[key] : 0).onRenderUpdate(() => src[key]);
 const live4 = (src) => { const v = new THREE.Vector4(); return uniform(v).onRenderUpdate(() => v.fromArray(src.value)); }; // 9.7
 const toView = (wn) => normalize(T.cameraViewMatrix.mul(vec4(wn, 0)).xyz);
+// 10.0: regenrimpels in plassen (zelfde formule als fxRipple in surfaceFx.js)
+const fxRipple = (p, t) => { let g = vec2(0, 0);
+  for (let k = 0; k < 2; k++) { const q = p.mul(1.6).add(k * 17.3), i = floor(q), f = fract(q), h = hash2(i.add(k * 3.1));
+    const c = vec2(hash2(i.add(1.7)), hash2(i.add(5.3))).mul(0.6).add(0.2), ph = fract(t.mul(1.1).add(h)), d = f.sub(c), r = length(d), w = r.sub(ph.mul(0.55));
+    g = g.add(d.div(max(r, 1e-3)).mul(ph.oneMinus().mul(ph.oneMinus()).mul(T.exp(w.mul(w).mul(-400))).mul(sin(w.mul(60))))); }
+  return g; };
 
 // ---------------------------------------------------------------- lucht
 export function skyMaterial(U) {
@@ -134,16 +140,18 @@ function lcLayer(lt, vc, hasMap) {
   return { col: mix(vc, res, w), mt: mt.mul(step(0.5, w)), tv: mod(a, 32) };
 }
 function fxLayer(fx, col, rough) {
-  const P = T.positionWorld.xz.add(tdUniforms().o), nW = normalize(T.normalWorld), wet = live(FX.uWet), snow = live(FX.uSnow);
+  let ripple = null; const P = T.positionWorld.xz.add(tdUniforms().o), nW = normalize(T.normalWorld), wet = live(FX.uWet), snow = live(FX.uSnow);
   if (fx.damp !== false) { const up = clamp(nW.y, 0, 1); const dm = wet.mul(mix(vnoise(P.mul(vec2(0.7, 0.05)).add(T.positionWorld.y.mul(0.3))).mul(0.45).add(0.55), 1, up));
     col = col.mul(float(1).sub(dm.mul(0.45))); rough = rough.mul(float(1).sub(dm.mul(0.62))); } // 9.7: natte materialen (zelfde als GLSL)
   if (fx.puddle) { const n = fxF(P.mul(0.23)), lim = float(1).sub(wet.mul(0.62)); const pm = smoothstep(lim, lim.add(0.06), n).mul(step(0.85, nW.y)).mul(step(0.25, wet));
-    col = col.mul(mix(1, 0.45, pm)); rough = mix(rough, 0.06, pm); }
+    col = col.mul(mix(1, 0.45, pm)); rough = mix(rough, 0.06, pm);
+    const k = live(FX.uRain).mul(0.35).mul(pm).mul(smoothstep(32, 10, length(T.positionWorld.sub(T.cameraPosition)))), g = fxRipple(P, live(FX.uFxT)).mul(k);
+    ripple = { pm, n: normalize(vec3(g.x.negate(), 1, g.y.negate())) }; } // 10.0 regenrimpels
   { const cs = live4(FX.uCsh); const cp = T.positionWorld.xz.add(tdUniforms().o).add(cs.xy).mul(0.0016); const cn = fxF(cp).mul(0.7).add(fxF(cp.mul(3.1).add(5.3)).mul(0.3));
     const sh = smoothstep(float(1).sub(cs.z), float(1.12).sub(cs.z), cn).mul(cs.w); col = col.mul(float(1).sub(sh.mul(0.55))); } // 9.7: wolkenschaduw (benadering: albedo i.p.v. alleen direct licht)
   if (fx.snow !== false) { const up = smoothstep(0.55, 0.85, nW.y), n = fxF(P.mul(0.11)).mul(0.7).add(fxF(P.mul(0.9)).mul(0.3));
     const cov = smoothstep(float(1).sub(snow.mul(1.25)), float(1.12).sub(snow.mul(1.25)), n).mul(up); col = mix(col, vec3(0.93, 0.95, 0.98), cov); rough = mix(rough, 0.82, cov); }
-  return { col, rough };
+  return { col, rough, ripple };
 }
 
 // 9.7: treinvervuiling (zelfde formule als grime.js; lokaal stelsel van het rijtuig)
@@ -170,7 +178,7 @@ export function toNodeMaterial(m) {
   let mt = float(0), tv = float(0);
   if (u.lt) { const L = lcLayer(u.lt, col, !!m.map); col = L.col; mt = L.mt; tv = L.tv; }
   if (u.td && terrainDetail.ready) { const L = tdLayer(col, mt, tv); col = L.col; nrmW = L.nrm; }
-  if (u.fx) { const L = fxLayer(u.fx === true ? { puddle: false } : u.fx, col, rough); col = L.col; rough = L.rough; }
+  if (u.fx) { const L = fxLayer(u.fx === true ? { puddle: false } : u.fx, col, rough); col = L.col; rough = L.rough; if (L.ripple) nrmW = normalize(mix(nrmW || normalize(T.normalWorld), L.ripple.n, L.ripple.pm)); }
   if (u.grime) { const L = grimeLayer(u.grime, col, rough); col = L.col; rough = L.rough; }
   if (u.tri || u.lt || u.td || u.fx || u.grime) { n.colorNode = vec4(col, T.materialOpacity); n.roughnessNode = rough; n.metalnessNode = metal; }
   if (u.winCut) { const P = T.positionLocal; let dmin = float(1e3); // 9.7: doorkijk – raamvlakken in de lak wegsnijden (zelfde als seePaint.js)
