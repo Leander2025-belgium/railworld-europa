@@ -10,6 +10,7 @@ import { samples } from './audio/samples.js';
 import { photo, photoKeys, mountPhotoBar, applyLive, composePhoto, pathAdd, dofParams } from './ui/photo.js';
 import { compat } from './core/compat.js';
 // Ingangspunt: laadt gegevens/vertalingen, toont het menu, start sessies en verbindt UI ↔ spel.
+import { seamlessDue } from './gameplay/seamless.js';
 import { Game, loadData, loadRoute, DEFAULT_ROUTE, registerThrough, preloadRoute, preloadedRoutes } from './gameplay/game.js';
 import { serviceInfo } from './gameplay/serviceInfo.js';
 import { installDriver } from './gameplay/driver.js';
@@ -88,21 +89,63 @@ class App {
     if (nx) { try { preloadRoute(nx.id); } catch (e) { console.warn('preload', e.message); } }
   }
   // overgang naar het volgende deel tijdens de halte: zelfde trein, treinnummer, bestemming, fysica, energie, reizigers en rapport
+  // configuratie + overdrachtstoestand voor het volgende deel (actuele toestand van de rijdende trein)
+  nextLegCfg(old, T, next) {
+    const p = old.playerTrain, inf = old.infra; const nm = (id) => id ? inf.stationById[id]?.name || null : null;
+    const carry = { phys: p.phys.snapshot(), boiler: p.boiler?.snapshot?.() || null, comfortPenalty: p.phys.comfortPenalty || 0, odometer: p.odometer || 0, delay: Math.max(0, p.delay || 0), report: old.report?.snapshot?.() || null,
+      pax: (p.pax || []).map(q => ({ ...q, dName: q.dName ?? nm(q.d), xName: q.xName ?? nm(q.x) })), cabChange: !!next.reverseAtStart, at: p.run.stops[p.run.stops.length - 1]?.name || '', legFrom: T.legIdx };
+    const through = { ...T, legIdx: T.legIdx + 1 }; const wx = old.weather.snapshot();
+    const cfg = { ...old.cfg, route: next.id, from: next.from, to: next.to, dir: next.dir, time: Math.round(old.time), weather: old.cfg.weather === 'live' ? 'live' : wx.type, season: wx.season, dynamicWeather: wx.dynamic, dayOfYear: old.day,
+      restore: undefined, tutorial: false, through, carry, prepTime: next.reverseAtStart ? 300 : 90, trainId: old.cfg.trainId, handoverText: t('thr.loading', { name: next.endName || next.id }) };
+    return { cfg, carry, through, msg: t('thr.handover', { st: carry.at, train: p.run.id, dest: T.plan.finalDest, next: next.endName || '' }) };
+  }
+  // 10.0 Seamless World Engine: het volgende deel wordt tijdens de rit op een verborgen tweede canvas opgebouwd (zelfde trein,
+  // dienst en instellingen). Bij de overgang wordt de actuele toestand (fysica, energie, reizigers, vertraging, rapport, tijd, weer)
+  // overgedragen en het canvas gewisseld: geen laadscherm, geen terugkeer naar het menu. Lukt het voorbereiden niet, dan valt de
+  // overgang terug op de gewone (laadscherm-)route. Instelling settings.seamless === false schakelt het uit.
+  seamlessTick(g, dt) {
+    this._seT = (this._seT || 0) + dt; if (this._seT < 1) return; this._seT = 0;
+    const T = g?.through, next = T?.plan?.legs?.[T.legIdx + 1]; if (!next || this._bg || this._handing || settings.seamless === false || g.mode !== 'driver') return;
+    const p = g.playerTrain, last = p?.run?.stops?.[p.run.stops.length - 1]; if (!last) return;
+    if (seamlessDue(last.arr, g.time, p.delay)) this.prepareNext(g, T, next);
+  }
+  prepareNext(old, T, next) {
+    if (this._bg && this._bg.legIdx === T.legIdx && this._bg.state !== 'failed') return this._bg; this.dropBg(); this._bg = null; // nooit twee achtergrondwerelden
+    const bg = this._bg = { legIdx: T.legIdx, state: 'building', p: 0, t0: performance.now() };
+    try {
+      const { cfg, through } = this.nextLegCfg(old, T, next); bg.cfg = cfg; registerThrough(this.data, through);
+      const c1 = document.getElementById('gl'), c2 = document.createElement('canvas'); c2.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;display:block;visibility:hidden;pointer-events:none'; c1.parentNode.insertBefore(c2, c1); bg.canvas = c2;
+      const ng = bg.game = new Game(c2, this.input); ng.background = true;
+      ng.installMode = (gg) => { installTrainPax(gg); if (cfg.mode === 'driver') installDriver(gg); else if (cfg.mode !== 'dispatcher') installPassenger(gg); };
+      bg.promise = ng.start(cfg, (q) => { bg.p = q; }).then(() => { ng.running = false; ng.background = false; bg.state = 'ready'; bg.ms = Math.round(performance.now() - bg.t0); })
+        .catch((e) => { console.warn('seamless', e); bg.state = 'failed'; this.dropBg(); });
+    } catch (e) { console.warn('seamless', e); bg.state = 'failed'; this.dropBg(); }
+  }
+  dropBg() { const bg = this._bg; if (!bg) return; try { bg.game?.dispose(); bg.game?.r?.renderer?.dispose?.(); } catch (e) { /* al vrij */ } bg.canvas?.remove(); this._bg = bg.state === 'failed' ? { ...bg, game: null, canvas: null } : null; }
   async handover() {
     const old = this.game, T = old?.through; if (!old || !T || this._handing) return; const next = T.plan.legs[T.legIdx + 1]; if (!next) return;
     this._handing = true;
     try {
-      const p = old.playerTrain, inf = old.infra; const nm = (id) => id ? inf.stationById[id]?.name || null : null;
-      const carry = { phys: p.phys.snapshot(), boiler: p.boiler?.snapshot?.() || null, comfortPenalty: p.phys.comfortPenalty || 0, odometer: p.odometer || 0, delay: Math.max(0, p.delay || 0), report: old.report?.snapshot?.() || null,
-        pax: (p.pax || []).map(q => ({ ...q, dName: q.dName ?? nm(q.d), xName: q.xName ?? nm(q.x) })), cabChange: !!next.reverseAtStart, at: p.run.stops[p.run.stops.length - 1]?.name || '', legFrom: T.legIdx };
-      const through = { ...T, legIdx: T.legIdx + 1 }; registerThrough(this.data, through);
-      const wx = old.weather.snapshot();
-      const cfg = { ...old.cfg, route: next.id, from: next.from, to: next.to, dir: next.dir, time: Math.round(old.time), weather: old.cfg.weather === 'live' ? 'live' : wx.type, season: wx.season, dynamicWeather: wx.dynamic, dayOfYear: old.day,
-        restore: undefined, tutorial: false, through, carry, prepTime: next.reverseAtStart ? 300 : 90, trainId: old.cfg.trainId, handoverText: t('thr.loading', { name: next.endName || next.id }) };
-      const msg = t('thr.handover', { st: carry.at, train: p.run.id, dest: T.plan.finalDest, next: next.endName || '' });
+      const bg = this._bg;
+      if (bg && bg.legIdx === T.legIdx && bg.game && bg.state !== 'failed') { // 10.0 naadloos
+        if (bg.state === 'building') { this.ui.toast('⏳ ' + t('thr.loading', { name: next.endName || next.id }), 'info'); await bg.promise; }
+        if (bg.state === 'ready') { this.swapToBg(old, T, next, bg); return; }
+      }
+      this.dropBg(); this._bg = null;
+      const { cfg, msg } = this.nextLegCfg(old, T, next); registerThrough(this.data, cfg.through);
       old.dispose(); try { old.r?.renderer?.dispose?.(); } catch (e) { /* al vrijgegeven */ } this.ui.closeModal?.();
       await this.start(cfg); this.ui.toast('🚆 ' + msg, 'info');
     } finally { this._handing = false; }
+  }
+  swapToBg(old, T, next, bg) {
+    const ng = bg.game, { carry, msg } = this.nextLegCfg(old, T, next), wx = old.weather.snapshot();
+    ng.applyCarry(carry); { const dd = Math.round(carry.delay - (bg.cfg.carry?.delay || 0)), run = ng.playerTrain?.run; if (dd && run) for (const x of run.stops) { if (x.arr != null) x.arr -= dd; if (x.dep != null && x !== run.stops[0]) x.dep -= dd; } } // vertraging gewijzigd sinds het voorbereiden
+    { let d = Math.min(1800, old.time - ng.traffic.time); while (d > 0) { const h = Math.min(1, d); ng.traffic.step(h); d -= h; } ng.time = ng.traffic.time; } /* speeltijd loopt niet terug (verkeer mee vooruit) */
+    if (ng.playerTrain) ng.playerTrain.delay = carry.delay; if (ng.weather.type !== wx.type) ng.weather.set(wx.type, true); Object.assign(ng.weather, { wet: wx.wet, snowCover: wx.snowCover, rime: wx.rime, film: wx.film }); ng.cfg.carry = carry;
+    const c1 = document.getElementById('gl'); old.dispose(); try { old.r?.renderer?.dispose?.(); } catch (e) { /* al vrijgegeven */ }
+    bg.canvas.id = 'gl'; bg.canvas.style.cssText = ''; c1.remove(); this.input.attach(bg.canvas); ng.r.resize?.();
+    this.game = ng; window.__game = ng; ng.running = true; this._bg = null; this.seamless = { swaps: (this.seamless?.swaps || 0) + 1, lastMs: bg.ms, at: carry.at };
+    this.ui.closeModal?.(); this.savedAt = performance.now(); this.ui.hudStart(ng); this.throughStarted(ng, ng.cfg); this.ui.toast('🚆 ' + msg, 'info');
   }
   // 5.0 doorreizen: aansluitende route laden vanaf het huidige station, zonder hoofdmenu (wereld wordt opnieuw opgebouwd)
   async transfer(opt) {
@@ -113,7 +156,7 @@ class App {
   }
   loop() {
     if (this._looping) return; this._looping = true; let last = performance.now(); // één lus; leest altijd het actuele spel (nodig voor overstappen)
-    const f = (now) => { requestAnimationFrame(f); const g = this.game; if (!g || !g.running || document.hidden) { last = now; return; } /* 9.0: verborgen tabblad: niets renderen of simuleren */ const cap = g.paused || document.hidden ? 10 : (settings.fpsLimit || gfx().fpsCap); /* 8.0: pauze/achtergrond: max. 10 FPS */ const eco = !g.paused && ecoActive(); const capE = eco ? Math.min(cap || 30, 30) : cap; /* 9.0 energiebesparing: max. 30 FPS */ if (capE && now - last < 1000 / capE - 1.5) return; const dt = Math.min(0.1, (now - last) / 1000); last = now; /* FPS-limiet: handmatig of uit het profiel */ this.dynRes(g, dt, capE); this.memTick(g, dt); if (eco && (g.r.resScale || 1) > 0.85) g.r.setResScale?.(0.85); this.input.pollPad(); this.keys(g); const c0 = performance.now(); try { g.frame(dt); } catch (e) { console.error(e); } g.cpuMs = (g.cpuMs || 0) * 0.9 + (performance.now() - c0) * 0.1; this.ui.hudFrame(dt); this.ui.frameStats(dt); this.onFrame?.(dt); this.input.endFrame(); };
+    const f = (now) => { requestAnimationFrame(f); const g = this.game; if (!g || !g.running || document.hidden) { last = now; return; } /* 9.0: verborgen tabblad: niets renderen of simuleren */ const cap = g.paused || document.hidden ? 10 : (settings.fpsLimit || gfx().fpsCap); /* 8.0: pauze/achtergrond: max. 10 FPS */ const eco = !g.paused && ecoActive(); const capE = eco ? Math.min(cap || 30, 30) : cap; /* 9.0 energiebesparing: max. 30 FPS */ if (capE && now - last < 1000 / capE - 1.5) return; const dt = Math.min(0.1, (now - last) / 1000); last = now; /* FPS-limiet: handmatig of uit het profiel */ this.dynRes(g, dt, capE); this.memTick(g, dt); this.seamlessTick(g, dt); if (eco && (g.r.resScale || 1) > 0.85) g.r.setResScale?.(0.85); this.input.pollPad(); this.keys(g); const c0 = performance.now(); try { g.frame(dt); } catch (e) { console.error(e); } g.cpuMs = (g.cpuMs || 0) * 0.9 + (performance.now() - c0) * 0.1; this.ui.hudFrame(dt); this.ui.frameStats(dt); this.onFrame?.(dt); this.input.endFrame(); };
     requestAnimationFrame(f);
   }
   // 7.0: dynamische resolutie op basis van gemeten frametijden (geen temperatuur: die is in de browser niet betrouwbaar leesbaar)

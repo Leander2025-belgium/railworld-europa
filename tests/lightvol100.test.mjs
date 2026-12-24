@@ -56,3 +56,10 @@ test('10.0 regenrimpels: uniforms volgen het weer, shader bevat rimpelcode in pl
   const m2 = applySurfaceFx(new THREE.MeshStandardMaterial(), { puddle: false }); const sh2 = { uniforms: {}, vertexShader: '#include <project_vertex>', fragmentShader: '#include <roughnessmap_fragment>\n#include <normal_fragment_maps>\n#include <lights_fragment_end>' };
   m2.onBeforeCompile(sh2); assert.ok(!sh2.fragmentShader.includes('fxRipple(fxP, uFxT)'), 'zonder plassen geen rimpels');
 });
+
+test('10.0 Seamless World Engine: voorbereiden pas kort voor het einde van het deel (met vertraging, over middernacht)', async () => {
+  const { seamlessDue, SEAMLESS_LEAD } = await import('../src/gameplay/seamless.js');
+  assert.equal(seamlessDue(36000, 30000), false); assert.equal(seamlessDue(36000, 36000 - SEAMLESS_LEAD + 1), true);
+  assert.equal(seamlessDue(36000, 35000, 600), false, 'vertraging schuift het moment op'); assert.equal(seamlessDue(36000, 36100), true, 'al aangekomen');
+  assert.equal(seamlessDue(100, 86300), true, 'over middernacht'); assert.equal(seamlessDue(null, 1), false);
+});
