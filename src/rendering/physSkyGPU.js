@@ -65,8 +65,8 @@ fn rw_clouds(ro: vec3f, rd: vec3f, sd: vec3f, sunC: vec3f, amb: vec3f, jitter: f
 `;
 
 // pass: P1 = (camH, skyExp, turb, night), P2 = (overcast, frame, -, -)
-const PASS_FN = `fn rw_skyPass(uv: vec2f, invProj: mat4x4f, camW: mat4x4f, sunDir: vec3f, sunColor: vec3f, P1: vec4f, P2: vec4f, cloudTint: vec3f, cp: vec4f, cw: vec4f) -> vec4f {
-  let ndc = vec4f(uv * 2.0 - 1.0, 1.0, 1.0); var v = invProj * ndc; v = v / v.w; let rd = normalize((camW * vec4f(v.xyz, 0.0)).xyz);
+// 10.0: kern per kijkrichting (rd, jitter j) – gedeeld door de schermpass en de omgevingskaart (zelfde als DIRECT in renderer.js SKY2_FS)
+const CORE_FN = `fn rw_skyCore(rd: vec3f, j: f32, sunDir: vec3f, sunColor: vec3f, P1: vec4f, P2: vec4f, cloudTint: vec3f, cp: vec4f, cw: vec4f) -> vec4f {
   let camH = P1.x; let skyExp = P1.y; let turb = P1.z; let night = P1.w; let overcast = P2.x;
   let sd = normalize(sunDir); var sdA = sd; if (sd.y < -0.05) { sdA = normalize(vec3f(-sd.x, 0.35, -sd.z)); }
   let rdA = normalize(vec3f(rd.x, max(rd.y, 0.0005), rd.z));
@@ -76,11 +76,15 @@ const PASS_FN = `fn rw_skyPass(uv: vec2f, invProj: mat4x4f, camW: mat4x4f, sunDi
   let greyP = vec3f(dot(sky, vec3f(0.3, 0.59, 0.11))); let greyC = vec3f(dot(rw_atmo(vec3f(0.0, 1.0, 0.0), sd, camH, turb), vec3f(0.3, 0.59, 0.11)) * 22.0 * skyExp * 1.25 * (1.0 + 1.4 * max(rdA.y, 0.0)) / 2.4 * (1.0 - night * 0.97)); let grey = mix(greyP, greyC * (1.0 + ${OVB.toFixed(2)} * smoothstep(0.6, 0.95, overcast)), smoothstep(0.4, 0.9, overcast)) * cloudTint; sky = mix(sky, grey * 1.1, min(1.0, overcast * 0.85 + 0.3 * smoothstep(0.6, 0.9, overcast))); // 9.7: CIE-bewolkt
   var sunVis = 0.03; if (sd.y > -0.02) { sunVis = 1.0; }
   let sunC = sunColor * sunVis * skyExp; let amb0 = rw_atmo(vec3f(0.0, 1.0, 0.0), sd, camH, turb) * 22.0 * skyExp * 1.6 + vec3f(0.01) * night; let amb = mix(amb0, vec3f(dot(amb0, vec3f(0.3, 0.59, 0.11))), smoothstep(0.4, 0.9, overcast)) * (1.0 + ${OVB.toFixed(2)} * smoothstep(0.6, 0.95, overcast));
-  let j = fract(sin(dot(uv * vec2f(1931.0, 1087.0) + P2.y * 7.13, vec2f(12.9898, 78.233))) * 43758.5453);
   let c = rw_clouds(vec3f(0.0, camH, 0.0), rd, sdA, sunC * (1.0 - night) + vec3f(0.03, 0.035, 0.05) * night, amb * cloudTint, j, cp, cw);
   var col = sky * c.a + c.rgb * cloudTint;
   if (rd.y < 0.0) { col = mix(col, sky * 0.5, clamp(-rd.y * 8.0, 0.0, 1.0)); }
   return vec4f(col, c.a);
+}`;
+const PASS_FN = `fn rw_skyPass(uv: vec2f, invProj: mat4x4f, camW: mat4x4f, sunDir: vec3f, sunColor: vec3f, P1: vec4f, P2: vec4f, cloudTint: vec3f, cp: vec4f, cw: vec4f) -> vec4f {
+  let ndc = vec4f(uv * 2.0 - 1.0, 1.0, 1.0); var v = invProj * ndc; v = v / v.w; let rd = normalize((camW * vec4f(v.xyz, 0.0)).xyz);
+  let j = fract(sin(dot(uv * vec2f(1931.0, 1087.0) + P2.y * 7.13, vec2f(12.9898, 78.233))) * 43758.5453);
+  return rw_skyCore(rd, j, sunDir, sunColor, P1, P2, cloudTint, cp, cw);
 }`;
 
 // koepel: s = pass (rgb, transmissie), d = kijkrichting; Q = (night, time, sunSize, -)
@@ -98,8 +102,8 @@ export function createPhysGPU(r, skyU, steps) {
   const U = { sunDir: skyU.sunDir, sunColor: { value: new THREE.Color(1, 0.95, 0.85) }, night: skyU.night, time: skyU.time, overcast: { value: 0 }, camH: { value: 50 }, skyExp: { value: 1 }, turb: { value: 1 }, cloudTint: { value: new THREE.Color(1, 1, 1) },
     cBase: { value: 1400 }, cTop: { value: 3600 }, cCover: { value: 0.4 }, cDens: { value: 1 }, cSteps: { value: steps }, cTime: { value: 0 }, cWind: { value: new THREE.Vector2(7, 2.5) }, tPrev: { value: null }, uBlend: { value: 1 },
     uInvProj: { value: new THREE.Matrix4() }, uCamW: { value: new THREE.Matrix4() }, frame: { value: 0 } };
-  const lib = T.wgsl(SKY_WGSL);
-  const passFn = T.wgslFn(PASS_FN, [lib]), domeFn = T.wgslFn(DOME_FN);
+  const lib = T.wgsl(SKY_WGSL), coreFn = T.wgslFn(CORE_FN, [lib]);
+  const passFn = T.wgslFn(PASS_FN, [coreFn]), domeFn = T.wgslFn(DOME_FN);
   const P1 = v4(v => v.set(U.camH.value, U.skyExp.value, U.turb.value, U.night.value)), P2 = v4(v => v.set(U.overcast.value, U.frame.value, 0, 0));
   const cp = v4(v => v.set(U.cBase.value, U.cTop.value, U.cCover.value, U.cDens.value)), cw = v4(v => v.set(U.cWind.value.x, U.cWind.value.y, U.cTime.value, U.cSteps.value));
   const sunDir = T.uniform(U.sunDir.value), sunColor = T.uniform(U.sunColor.value), tint = T.uniform(U.cloudTint.value);
@@ -114,7 +118,13 @@ export function createPhysGPU(r, skyU, steps) {
   const Q = v4(v => v.set(U.night.value, U.time.value, skyU.sunSize.value, U.overcast.value));
   const dome = new THREE.MeshBasicNodeMaterial({ side: THREE.BackSide, depthWrite: false, fog: false });
   dome.colorNode = domeFn({ s: domeTex.sample(T.screenUV), d0: T.positionWorld.sub(T.cameraPosition), sunDir, sunColor, Q });
-  return { U, domeU: { tSky: { value: null }, uRes: { value: new THREE.Vector2(1, 1) } }, passMat, quad, dome, rt, rt2, prevNode: prev, domeNode: domeTex, cam: null, frame: 0, prevQ: new THREE.Quaternion(), fresh: true, gpu: true };
+  // 10.0: omgevingskaart (PMREM) uit dezelfde fysieke lucht, direct per richting berekend (WebGL2: SKY2_FS met DIRECT, 6 wolkenstappen).
+  // Zonder dit vulde de 8.x-lucht de omgevingskaart: 's nachts ~20× te helder en blauw (gevels bijna wit in de verte).
+  const cw6 = v4(v => v.set(U.cWind.value.x, U.cWind.value.y, U.cTime.value, 6));
+  const env = new THREE.MeshBasicNodeMaterial({ side: THREE.BackSide, depthWrite: false, fog: false });
+  const dEnv = T.positionWorld.sub(T.cameraPosition);
+  env.colorNode = domeFn({ s: coreFn({ rd: T.normalize(dEnv), j: T.float(0.5), sunDir, sunColor, P1, P2, cloudTint: tint, cp, cw: cw6 }), d0: dEnv, sunDir, sunColor, Q }); env.name = 'sky env (WGSL)';
+  return { U, domeU: { tSky: { value: null }, uRes: { value: new THREE.Vector2(1, 1) } }, passMat, quad, dome, env, rt, rt2, prevNode: prev, domeNode: domeTex, cam: null, frame: 0, prevQ: new THREE.Quaternion(), fresh: true, gpu: true };
 }
 
 // hoogtemist met zonnestrooiing (zelfde formule als installHeightFog voor WebGL2), als scene.fogNode; leest FOGH en scene.fog

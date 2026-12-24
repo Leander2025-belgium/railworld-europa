@@ -65,9 +65,9 @@ export class RendererGPU extends Renderer {
   // fysieke lucht + volumetrische wolken (WGSL-port, physSkyGPU.js); profielen zonder wolken houden de goedkope 8.x-lucht
   setupPhysSky(g) {
     const steps = g.clouds ?? 0;
-    if (!steps) { if (this.phys) { this.sky.material = this.skyMat; this.phys.rt.dispose(); this.phys.rt2.dispose(); this.phys = null; } return; }
+    if (!steps) { if (this.phys) { this.sky.material = this.skyMat; this.envSky.material = this.skyMat; this.phys.rt.dispose(); this.phys.rt2.dispose(); this.phys = null; } return; }
     if (!this.phys) this.phys = createPhysGPU(this.renderer, this.skyU, steps);
-    this.phys.U.cSteps.value = steps; this.sky.material = this.phys.dome; this.resizePhys();
+    this.phys.U.cSteps.value = steps; this.sky.material = this.phys.dome; this.envSky.material = this.phys.env; this.envTime = -1e9; this.resizePhys();
   }
   resizePhys() { const P = this.phys; if (!P) return; const s = this.renderer.getDrawingBufferSize(new THREE.Vector2()); const w = Math.max(4, Math.ceil(s.x / 3)), h = Math.max(4, Math.ceil(s.y / 3)); P.rt.setSize(w, h); P.rt2.setSize(w, h); P.fresh = true; }
   renderSkyPass() {
@@ -122,12 +122,16 @@ export class RendererGPU extends Renderer {
     }
     if (g.bloom && this.addons?.bloom) { const cap = this.bloomCapU = uniform(1e4), lum = dot(col.rgb, vec3(0.2126, 0.7152, 0.0722)); /* 9.6.2: HDR-grens van de bloom-invoer */
       const bin = vec4(col.rgb.mul(TSL.min(float(1), cap.div(TSL.max(lum, float(1e-4))))), col.a); const b = this.addons.bloom(bin, 0.22, 0.45, 0.93); this.post.bloom = b; col = col.add(b); }
-    if (g.grade) { // zelfde kleurcorrectie als de WebGL-GRADE-pass (verzadiging, contrast, vignet) – vóór tonemapping toegepast
+    let ownOutput = false;
+    if (g.grade) { // zelfde kleurcorrectie als de WebGL-GRADE-pass (verzadiging, contrast, vignet)
+      // 10.0: NA tonemapping en sRGB, net als in WebGL2 (OutputPass → GRADE). Vroeger vóór tonemapping in lineaire ruimte: het contrast
+      // rond 0,18 duwde alle waarden onder ≈0,012 naar zwart → 's nachts lucht en landschap in WebGPU ongeveer half zo helder.
       const sat = uniform(1.04), con = uniform(1.07), vig = uniform(0.18); /* 9.8: zelfde waarden als WebGL-GRADE */ this.gradeU = { sat, con, vig };
-      const l = dot(col.rgb, vec3(0.2126, 0.7152, 0.0722)); let c = mix(vec3(l), col.rgb, sat); c = c.sub(0.18).mul(con).add(0.18);
-      const v = float(1).sub(vig.mul(pow(length(screenUV.sub(0.5)).mul(1.25), 2.2))); col = vec4(clamp(c.mul(v), 0, 65504), col.a);
+      const o = TSL.renderOutput(col); ownOutput = true;
+      const l = dot(o.rgb, vec3(0.2126, 0.7152, 0.0722)); let c = mix(vec3(l), o.rgb, sat); c = c.sub(0.18).mul(con).add(0.18);
+      const v = float(1).sub(vig.mul(pow(length(screenUV.sub(0.5)).mul(1.25), 2.2))); col = vec4(clamp(c.mul(v), 0, 1), o.a);
     }
-    this.pipe = new THREE.RenderPipeline(this.renderer, col); this.scenePass = scenePass;
+    this.pipe = new THREE.RenderPipeline(this.renderer, col); if (ownOutput) this.pipe.outputColorTransform = false; this.scenePass = scenePass;
   }
   setResScale(f) { f = Math.max(0.5, Math.min(1, f)); if (Math.abs(f - (this.resScale || 1)) < 0.02) return; this.resScale = f; this.renderer.setPixelRatio(Math.min(devicePixelRatio || 1, this.g.pixelRatio) * f); this.resize(); }
   resize() { this.camera.aspect = innerWidth / innerHeight; this.camera.updateProjectionMatrix(); this.renderer.setSize(innerWidth, innerHeight, false); if (this.offRT) this.setOffscreen(true); }
