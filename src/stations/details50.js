@@ -5,6 +5,7 @@
 //    lift- en roltrappictogram waar die bestaan, in de huisstijlkleuren per land (NL geel/blauw, overige blauw/wit).
 // Generieke stations: geen maatvaste reconstructie; zie LIMITATIONS.md.
 import * as THREE from 'three';
+import { boxByMat } from '../rendering/geo.js';
 import { textTexture } from '../rendering/textures.js';
 import { mat } from '../rendering/materials.js';
 
@@ -17,7 +18,7 @@ export function sectorLetters(L) { return 'ABCDEFG'.slice(0, sectorCount(L)).spl
 
 function board(sv, tex, w, h, side = 0) { // bord loodrecht op het perron; side 0 = beide kanten, +1/-1 = alleen de +x/-x-kant bedrukt
   const face = new THREE.MeshStandardMaterial({ map: tex, roughness: 0.5, emissive: 0xffffff, emissiveMap: tex, emissiveIntensity: 0.18 }), d = mat('dark');
-  return new THREE.Mesh(new THREE.BoxGeometry(0.05, h, w), [side >= 0 ? face : d, side <= 0 ? face : d, d, d, d, d]);
+  return boxByMat(0.05, h, w, [side >= 0 ? face : d, side <= 0 ? face : d, d, d, d, d]); // 10.0: 2 draw calls i.p.v. 6
 }
 
 export function platformDetails(sv, pl, PH, { canopyLen = 0, stairX = null, lift = false, esc = false } = {}) {

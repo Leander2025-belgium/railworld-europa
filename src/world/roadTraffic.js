@@ -63,12 +63,17 @@ export function spawnRoadTraffic(W, ch, group, dyn, lines, density = 1) {
   if (!V.length) return 0;
   // per model één InstancedMesh
   const by = new Map(); for (const c of V) { if (!by.has(c.M)) by.set(c.M, []); by.get(c.M).push(c); }
-  const meshes = []; for (const [M, cars] of by) { const im = new THREE.InstancedMesh(M.g, MAT, cars.length); im.castShadow = true; im.receiveShadow = true; im.name = 'roadTraffic'; im.frustumCulled = false;
+  // 10.0: begrenzingsbol over alle gebruikte wegen (chunklokaal) → frustum culling werkt ondanks bewegende voertuigen
+  const bb = new THREE.Box3(); for (const rd of new Set(V.map(c => c.road))) rd.P.forEach(([x, z], i) => bb.expandByPoint(new THREE.Vector3(x - ch.bx, rd.hts?.[i] ?? 0, z - ch.bz)));
+  const bs = bb.getBoundingSphere(new THREE.Sphere()); bs.radius += 12;
+  const meshes = []; for (const [M, cars] of by) { const im = new THREE.InstancedMesh(M.g, MAT, cars.length); im.castShadow = true; im.receiveShadow = true; im.name = 'roadTraffic'; im.boundingSphere = bs.clone(); im.frustumCulled = true;
     cars.forEach((c, i) => { c.im = im; c.ii = i; }); group.add(im); meshes.push(im); dyn.disposables?.push({ dispose: () => im.dispose() }); }
   dyn.road = { V, meshes, bx: ch.bx, bz: ch.bz, roads: [...new Set(V.map(c => c.road))], o: {}, m: new THREE.Matrix4(), q: new THREE.Quaternion(), p: new THREE.Vector3(), s: new THREE.Vector3(1, 1, 1), e: new THREE.Euler() };
   updateRoadTraffic(dyn.road, 0); return V.length;
 }
 const UP = new THREE.Vector3(0, 1, 0);
+// 10.0: verkeer verder dan ~1,5 km langs het spoor niet tekenen (voertuig < 3 px; simulatie stopt toch op 2,5 km)
+export function roadTrafficVisible(R, d, dist = 1500) { const v = d < dist; if (R.vis !== v) { R.vis = v; for (const m of R.meshes) m.visible = v; } return v; }
 export function updateRoadTraffic(R, dt) {
   // volgafstand: per weg en rijrichting de voertuigen op volgorde; versnellen/remmen naar de toegestane snelheid
   for (const rd of R.roads) for (const dir of [1, -1]) { const cs = rd.cars.filter(c => c.dir === dir).sort((a, b) => dir * (a.d - b.d));

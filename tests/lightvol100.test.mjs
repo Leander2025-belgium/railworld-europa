@@ -14,3 +14,45 @@ test('lichtkegels: geometrie onder de armatuur, materiaal additief, WebGPU-omzet
   const m = lightVolumeMaterial(); assert.equal(m.depthWrite, false); assert.equal(m.transparent, true); assert.ok(needsNode(m), 'WebGPU zet om naar TSL');
   setLightVolumes(0); assert.equal(m.visible, false, 'onzichtbaar = geen draw call'); setLightVolumes(0.5); assert.equal(m.visible, true); assert.equal(LV.i.value, 0.5);
 });
+
+test('10.0 boom-LOD per chunk: impostors op afstand, hysterese, alleen bij wisseling', async () => {
+  const { treeLodSwitch } = await import('../src/world/vegetation.js');
+  const near = [{ visible: true }, { visible: true }], far = [{ visible: false }], tl = { near, far, isFar: false };
+  assert.equal(treeLodSwitch(tl, 300), false); assert.equal(near[0].visible, true);
+  assert.equal(treeLodSwitch(tl, 750), true); assert.ok(tl.isFar && !near[0].visible && !near[1].visible && far[0].visible);
+  assert.equal(treeLodSwitch(tl, 650), false, 'binnen hysterese blijft impostor'); assert.equal(treeLodSwitch(tl, 600), true); assert.ok(!tl.isFar && near[0].visible && !far[0].visible);
+  assert.equal(treeLodSwitch({ near, far: [], isFar: false }, 5000), false, 'zonder impostors niets wisselen');
+});
+
+test('10.0 boxByMat: vlakken per materiaal gegroepeerd (bord = 2 draw calls), zelfde driehoeken', async () => {
+  const THREE = await import('three'); const { boxByMat } = await import('../src/rendering/geo.js');
+  const d = new THREE.MeshBasicMaterial(), f = new THREE.MeshBasicMaterial(); const m = boxByMat(0.06, 0.7, 0.7, [d, d, d, d, f, f]);
+  assert.equal(m.material.length, 2); assert.equal(m.geometry.groups.length, 2); assert.equal(m.geometry.index.count, 36);
+  assert.deepEqual(m.geometry.groups.map(g => [g.start, g.count, g.materialIndex]), [[0, 24, 0], [24, 12, 1]]);
+  const one = boxByMat(1, 1, 1, Array(6).fill(d)); assert.equal(one.material, d); assert.equal(one.geometry.groups.length, 0);
+});
+
+test('10.0 wegverkeer: zichtbaarheid op afstand, alleen bij wisseling', async () => {
+  const { roadTrafficVisible } = await import('../src/world/roadTraffic.js');
+  const R = { meshes: [{ visible: true }, { visible: true }] };
+  assert.equal(roadTrafficVisible(R, 400), true); assert.equal(R.meshes[0].visible, true);
+  assert.equal(roadTrafficVisible(R, 1600), false); assert.ok(!R.meshes[0].visible && !R.meshes[1].visible);
+  assert.equal(roadTrafficVisible(R, 1000), true); assert.ok(R.meshes[1].visible);
+});
+
+test('10.0 rooktest: wereld-, stations- en weergavemodules laden zonder syntax-/importfouten', async () => {
+  for (const f of ['../src/world/world.js', '../src/stations/stations.js', '../src/stations/details50.js', '../src/world/roadTraffic.js', '../src/world/vegetation.js', '../src/world/osmFeatures.js', '../src/rendering/lightVolume.js', '../src/gameplay/game.js']) {
+    await assert.doesNotReject(import(f), f);
+  }
+});
+
+test('10.0 regenrimpels: uniforms volgen het weer, shader bevat rimpelcode in plassen', async () => {
+  const THREE = await import('three'); const { applySurfaceFx, updateSurfaceFx, FX } = await import('../src/weather/surfaceFx.js');
+  updateSurfaceFx({ s: { rain: 0.8, cloud: 0.9, wind: 0.5 }, wet: 0.7 }, 100, 0); assert.equal(FX.uRain.value, 0.8); assert.ok(FX.uFxT.value >= 0 && FX.uFxT.value < 1000);
+  updateSurfaceFx({ s: { rain: 0 }, wet: 0 }, 100, 0); assert.equal(FX.uRain.value, 0);
+  const m = applySurfaceFx(new THREE.MeshStandardMaterial(), { puddle: true }); const sh = { uniforms: {}, vertexShader: '#include <project_vertex>', fragmentShader: '#include <roughnessmap_fragment>\n#include <normal_fragment_maps>\n#include <lights_fragment_end>' };
+  m.onBeforeCompile(sh); assert.ok(sh.fragmentShader.includes('fxRipple(fxP, uFxT)') && sh.uniforms.uRain === FX.uRain);
+  assert.ok(sh.fragmentShader.indexOf('fxPm = pm') < sh.fragmentShader.indexOf('fxRipple(fxP, uFxT)'), 'masker vóór de normaalstap');
+  const m2 = applySurfaceFx(new THREE.MeshStandardMaterial(), { puddle: false }); const sh2 = { uniforms: {}, vertexShader: '#include <project_vertex>', fragmentShader: '#include <roughnessmap_fragment>\n#include <normal_fragment_maps>\n#include <lights_fragment_end>' };
+  m2.onBeforeCompile(sh2); assert.ok(!sh2.fragmentShader.includes('fxRipple(fxP, uFxT)'), 'zonder plassen geen rimpels');
+});

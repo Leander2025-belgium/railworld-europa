@@ -28,6 +28,13 @@ export const PROFILE = {
 };
 // collector: geometrieën per materiaal samenvoegen
 export const NAN_DROPPED = { n: 0 };
+// 10.0: box met per vlak een materiaal (volgorde BoxGeometry: +x, -x, +y, -y, +z, -z), maar de indexbuffer per materiaal
+// gegroepeerd: één draw call per uniek materiaal i.p.v. zes (borden: 2 i.p.v. 6). Zelfde beeld, zelfde UV's.
+export function boxByMat(sx, sy, sz, faceMats) {
+  const g = new THREE.BoxGeometry(sx, sy, sz), uniq = [...new Set(faceMats)], idx = g.index.array, out = []; g.clearGroups();
+  uniq.forEach((m, mi) => { const s0 = out.length; faceMats.forEach((fm, f) => { if (fm === m) for (let k = 0; k < 6; k++) out.push(idx[f * 6 + k]); }); g.addGroup(s0, out.length - s0, mi); });
+  g.setIndex(out); if (uniq.length === 1) g.clearGroups(); return new THREE.Mesh(g, uniq.length === 1 ? uniq[0] : uniq);
+}
 export class Batch {
   constructor() { this.m = new Map(); }
   add(mat, geo) { if (!geo) return; if (!this.m.has(mat)) this.m.set(mat, []); this.m.get(mat).push(geo); }

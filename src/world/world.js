@@ -7,9 +7,9 @@ import { buildTrackChunk, prepareStatic, updateSignalVisual } from '../railway/t
 import { buildScenery, overpassList, buildRivers, updateCrossing } from './scenery.js';
 import { updatePoints } from '../railway/points.js';
 import { updateShip } from './ships.js';
-import { updateRoadTraffic } from './roadTraffic.js';
+import { updateRoadTraffic, roadTrafficVisible } from './roadTraffic.js';
 import { buildCrops } from './crops.js';
-import { buildVegetation, WIND } from './vegetation.js';
+import { buildVegetation, WIND, treeLodSwitch } from './vegetation.js';
 import { buildBuildings } from './buildings.js';
 import { loadLandCover, LandCover } from './landcover.js';
 import { CompositeLandCover, compositeFeatures } from './continental.js';
@@ -217,10 +217,11 @@ export class World {
     // dynamische elementen
     WIND.time.value = t;
     for (const ch of this.chunks.values()) { if (!ch.ready || !ch.dyn) continue; const near2 = Math.abs((ch.s0 + ch.s1) / 2 - this.camS) < 3500;
+      if (ch.treeLod) treeLodSwitch(ch.treeLod, Math.abs((ch.s0 + ch.s1) / 2 - this.camS) - CH / 2, g.treeLodDist ?? 700); // 10.0
       if (near2) for (const e of ch.dyn.signals) updateSignalVisual(e, t);
       for (const tb of ch.dyn.turbines) tb.rot.rotation.x += tb.sp * dt;
       if (ch.dyn.ships) for (const sh of ch.dyn.ships) updateShip(sh, dt);
-      if (ch.dyn.road && Math.abs((ch.s0 + ch.s1) / 2 - this.camS) < 2500) updateRoadTraffic(ch.dyn.road, dt); }
+      if (ch.dyn.road) { const dc = Math.abs((ch.s0 + ch.s1) / 2 - this.camS); roadTrafficVisible(ch.dyn.road, dc - CH / 2); if (dc < 2500) updateRoadTraffic(ch.dyn.road, dt); } }
   }
   // 9.0 omlopende wissels: stationswissel ligt afbuigend als een trein op/naar dat stationsspoor is toegewezen of de beveiliging er een rijweg naar heeft ingesteld
   updatePoints(trains, ilk, dt) { for (const ch of this.chunks.values()) if (ch.ready && ch.dyn?.points?.length && Math.abs((ch.s0 + ch.s1) / 2 - this.camS) < 3000) for (const P of ch.dyn.points) updatePoints(P, trains, ilk, dt); }

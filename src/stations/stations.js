@@ -3,7 +3,7 @@
 // Lokaal stelsel: x langs het spoor (+s), z = zijrichting (lat), y = hoogte t.o.v. spoorstaaf.
 import { platformDetails } from './details50.js';
 import * as THREE from 'three';
-import { Batch } from '../rendering/geo.js';
+import { Batch, boxByMat } from '../rendering/geo.js';
 import { mat, colorMat, emissiveMat, scanMat } from '../rendering/materials.js';
 import { textTexture, canvasTexture, pbr } from '../rendering/textures.js';
 import { anchor, unanchor } from '../world/origin.js';
@@ -141,14 +141,14 @@ export class StationView {
   }
   trackSign(no, x, z, sg) {
     const g = new THREE.Group(); g.position.set(x, PH, z); this.group.add(g);
-    const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 3.0, 8), mat('galv')); pole.position.y = 1.5; g.add(pole);
+    this.B.cyl(mat('galv'), x, PH + 1.5, z, 0.06, 0.06, 3.0, 8); // 10.0: mast in de stationsbatch (geen eigen draw call)
     const t = textTexture(String(no), { w: 256, h: 256, bg: '#0a3d91', fg: '#fff', size: 170 }); this.textures.push(t);
-    const box = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.7, 0.7), [mat('dark'), mat('dark'), mat('dark'), mat('dark'), new THREE.MeshStandardMaterial({ map: t, emissive: 0xffffff, emissiveMap: t, emissiveIntensity: 0.2 }), new THREE.MeshStandardMaterial({ map: t, emissive: 0xffffff, emissiveMap: t, emissiveIntensity: 0.2 })]); box.position.y = 3.2; box.rotation.y = Math.PI / 2; g.add(box);
+    const fm = new THREE.MeshStandardMaterial({ map: t, emissive: 0xffffff, emissiveMap: t, emissiveIntensity: 0.2 }), box = boxByMat(0.06, 0.7, 0.7, [mat('dark'), mat('dark'), mat('dark'), mat('dark'), fm, fm]); box.position.y = 3.2; box.rotation.y = Math.PI / 2; g.add(box);
   }
   dsa(tr, x, z, sg) { // dynamische perronaanwijzer (vertrekinformatie per spoor)
     const cv = document.createElement('canvas'); cv.width = 1024; cv.height = 200; const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace; this.textures.push(tex);
     const m = new THREE.MeshBasicMaterial({ map: tex, toneMapped: false });
-    const gs = []; for (const xx of [x - 60, x + 60]) { const g = new THREE.Group(); g.position.set(xx, PH, z); this.group.add(g); gs.push(g); for (const zz of [-0.35, 0.35]) { const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 2.9, 8), mat('galv')); pole.position.set(zz * 3, 1.45, 0); pole.position.x = zz * 4; g.add(pole); } const housing = new THREE.Mesh(new THREE.BoxGeometry(3.2, 0.72, 0.16), mat('dark')); housing.position.y = 3.0; g.add(housing); for (const s of [1, -1]) { const p = new THREE.Mesh(new THREE.PlaneGeometry(3.05, 0.6), m); p.position.set(0, 3.0, s * 0.085); if (s < 0) p.rotation.y = Math.PI; g.add(p); } g.rotation.y = 0; }
+    const gs = []; for (const xx of [x - 60, x + 60]) { const g = new THREE.Group(); g.position.set(xx, PH, z); this.group.add(g); gs.push(g); for (const zz of [-0.35, 0.35]) this.B.cyl(mat('galv'), xx + zz * 4, PH + 1.45, z, 0.05, 0.05, 2.9, 8); this.B.box(mat('dark'), xx, PH + 3.0, z, 3.2, 0.72, 0.16); /* 10.0: masten + behuizing in de stationsbatch */ for (const s of [1, -1]) { const p = new THREE.Mesh(new THREE.PlaneGeometry(3.05, 0.6), m); p.position.set(0, 3.0, s * 0.085); if (s < 0) p.rotation.y = Math.PI; g.add(p); } g.rotation.y = 0; }
     this.displays.push({ kind: 'dsa', tr, cv, ctx: cv.getContext('2d'), tex, mesh: gs[0] });
   }
   // ---- toegang ----
@@ -353,7 +353,7 @@ export class StationView {
       // banken, lampen, naamborden, afvalbakken, klokken, infozuil
       for (let x = -L / 2 + 25; x < L / 2 - 20; x += 32) { if (Math.abs(x + 24) < 9 && this.style.access === 'under') continue; if (this.A) this.slot('bench', x, PH, zc, Math.PI / 2); else { B.box(mat('wood'), x, PH + 0.45, zc, 2.0, 0.08, 0.5); B.box(mat('galv'), x, PH + 0.22, zc, 0.1, 0.44, 0.4); } this.block(x - 1, x + 1, zc - 0.3, zc + 0.3, PH, PH + 0.5, 'bench'); }
       for (let x = -L / 2 + 12; x < L / 2 - 8; x += 28) { if (style === 'hall') break; B.cyl(mat('galv'), x, PH + 2.5, zc + w * 0.3, 0.06, 0.08, 5, 8); B.box(emissiveMat(0xfff0d0, 2.5), x, PH + 5.0, zc + w * 0.3, 0.6, 0.12, 0.3); }
-      for (let x = -L / 2 + 18; x < L / 2 - 15; x += 55) { const nameT = textTexture(st.name, { w: 1024, h: 180, bg: '#0a3d91', fg: '#fff', size: 100, border: '#fff', bw: 8 }); this.textures.push(nameT); for (const zz of [zc - w * 0.32, zc + w * 0.32]) { const b = new THREE.Mesh(new THREE.BoxGeometry(3.2, 0.56, 0.06), [mat('dark'), mat('dark'), mat('dark'), mat('dark'), new THREE.MeshStandardMaterial({ map: nameT }), new THREE.MeshStandardMaterial({ map: nameT })]); b.position.set(x + 6, PH + 2.9, zz); this.group.add(b); B.cyl(mat('galv'), x + 4.6, PH + 1.5, zz, 0.05, 0.05, 3, 6); B.cyl(mat('galv'), x + 7.4, PH + 1.5, zz, 0.05, 0.05, 3, 6); } }
+      for (let x = -L / 2 + 18; x < L / 2 - 15; x += 55) { const nameT = textTexture(st.name, { w: 1024, h: 180, bg: '#0a3d91', fg: '#fff', size: 100, border: '#fff', bw: 8 }); this.textures.push(nameT); for (const zz of [zc - w * 0.32, zc + w * 0.32]) { const nm = new THREE.MeshStandardMaterial({ map: nameT }), b = boxByMat(3.2, 0.56, 0.06, [mat('dark'), mat('dark'), mat('dark'), mat('dark'), nm, nm]); b.position.set(x + 6, PH + 2.9, zz); this.group.add(b); B.cyl(mat('galv'), x + 4.6, PH + 1.5, zz, 0.05, 0.05, 3, 6); B.cyl(mat('galv'), x + 7.4, PH + 1.5, zz, 0.05, 0.05, 3, 6); } }
       for (let x = -L / 2 + 40; x < L / 2; x += 70) { if (this.A) this.slot('bin_sorting', x + 3, PH, zc - 0.9, Math.PI / 2); else B.cyl(colorMat(0x5a5a5a, 0.5, 0.6), x + 3, PH + 0.45, zc - 0.9, 0.22, 0.22, 0.9, 10); }
       if (this.A) { // 5.0: echte assets op het perron (instanced + LOD)
         for (const x of [-L / 2 + 6, L / 2 - 6]) this.slot('planter', x, PH, zc, 0);

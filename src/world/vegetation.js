@@ -84,6 +84,11 @@ const MIX = {
 };
 const pick = (mix, r) => { let t = 0; for (const k in mix) t += mix[k]; let x = r * t; for (const k in mix) { x -= mix[k]; if (x <= 0) return k; } return Object.keys(mix)[0]; };
 // bomen/gras plaatsen in een chunk. Met landgebruik (OSM): bossen, parken, tuinen, boomgaarden, rijen langs sloten en wegen.
+// 10.0: boom-LOD per chunk op afstand d (m, tot de dichtstbijzijnde chunkrand langs het spoor) met hysterese; true = omgeschakeld
+export function treeLodSwitch(tl, d, dist = 700, hyst = 80) {
+  if (!tl || !tl.far.length) return false; const far = tl.isFar ? d > dist - hyst : d > dist; if (far === tl.isFar) return false;
+  tl.isFar = far; for (const m of tl.near) m.visible = !far; for (const m of tl.far) m.visible = far; return true;
+}
 export function buildVegetation(ctx, ch, group, opts) {
   const { season, snow, density, grass } = opts; const S = SEAS[season] || SEAS.summer, M = vegMats();
   const lib = treeLibrary(opts.renderer || null, season); const lc = ctx.lc; const R = ctx.route; const region = regionOf(...regionAtS(R, (ch.s0 + ch.s1) / 2)); const MX = MIX[region] || MIX.flanders;
@@ -129,7 +134,12 @@ export function buildVegetation(ctx, ch, group, opts) {
   const meshes = [];
   // detailniveau op laterale afstand tot het spoor (de camera is meestal op of bij het spoor)
   const L0 = trees.filter(t => t.al < 220), L1 = trees.filter(t => t.al >= 220 && t.al < 520), L2 = trees.filter(t => t.al >= 520);
-  meshes.push(...buildTreeInstances(lib, L0, 0, group), ...buildTreeInstances(lib, L1, 1, group), ...buildTreeInstances(lib, L2, lib.impostor || lib.impostorMat ? 2 : 1, group));
+  const nearMs = [...buildTreeInstances(lib, L0, 0, group), ...buildTreeInstances(lib, L1, 1, group)];
+  // 10.0: camera-afhankelijke LOD per chunk. Dezelfde bomen ook als impostor (1 draw call per soort i.p.v. soort × variant × hout/blad,
+  // geen schaduw); world.update schakelt om op afstand langs het spoor (treeLodSwitch). Kost alleen een extra instantiebuffer.
+  const farMs = (lib.impostor || lib.impostorMat) && nearMs.length ? buildTreeInstances(lib, L0.concat(L1), 2, group) : [];
+  for (const m of farMs) m.visible = false; ch.treeLod = { near: nearMs, far: farMs, isFar: false };
+  meshes.push(...nearMs, ...farMs, ...buildTreeInstances(lib, L2, lib.impostor || lib.impostorMat ? 2 : 1, group));
   ch.treeCount = trees.length;
   // gras + bloemen (+ riet langs water) langs de baan
   if (grass > 0 && season !== 'winter') {

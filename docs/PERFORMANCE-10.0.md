@@ -1,0 +1,52 @@
+# RailWorld Europe 10.0 — prestatieverslag (Performance Engine)
+
+Status: **in ontwikkeling** op branch `next-generation-100`. Dit verslag bevat uitsluitend echte metingen; waar iets niet
+gemeten kon worden staat dat er expliciet bij.
+
+## Meetopstelling
+
+- Scène: benchmark-scenario **Station Gent-Sint-Pieters (spits)** — route Oostende–Brussel, 08:06, verkeer en reizigers aan,
+  camera op perronhoogte met langzame pan (`runBenchmark({ scene: 'station' })`, knop *🚉 Stationstest* in Grafisch → Benchmark).
+- Script: `tests/e2e/stationload100.cjs` (draw calls, driehoeken en CPU-tijd per frame + uitsplitsing per objectgroep).
+- Omgeving: headless Chromium met **SwiftShader (software-GPU)** in de ontwikkelcontainer, profiel *Hoog*, 1100×640, WebGL2.
+  - Draw calls en driehoeken zijn renderer-tellingen (`renderer.info`, incl. schaduwpasses) en zijn hardware-onafhankelijk.
+  - FPS en frametijden onder SwiftShader zijn **niet** representatief voor echte hardware en worden hier niet als
+    prestatieclaim gebruikt. Er is **geen** MacBook Air of HP ProBook getest; zie "Meten op eigen hardware".
+
+## Resultaat zware stationsscène (gemiddelde per frame)
+
+| Stap | Draw calls | Driehoeken | Δ draw calls | Δ driehoeken |
+|---|---:|---:|---:|---:|
+| Nulmeting (commit d8fe37d) | 4 559 | 14 833 535 | — | — |
+| + boom-LOD per chunk op camera-afstand (impostors > 700 m) | 3 674 | 7 060 260 | −19 % | −52 % |
+| + borden 2 i.p.v. 6 draw calls, masten/behuizingen in stationsbatch, culling wegverkeer | **2 480** | **6 621 875** | **−46 %** | **−55 %** |
+
+Doel uit de opdracht: ≥ 30 % minder renderbelasting in zware stationsscènes bij vergelijkbare beeldkwaliteit → **gehaald
+voor draw calls en driehoeken** (gemeten). CPU-tijd per frame onder SwiftShader daalde van p50 1080 ms naar 906 ms, maar die
+meting liep deels gelijktijdig met een andere test en de softwarerenderer domineert; dit getal is geen hardwareclaim.
+
+### Beeldkwaliteit (A/B, identieke camerastandpunten, `tests/e2e/compare98.cjs`)
+
+| Opname | Gem. absoluut verschil (0–255) | Pixels met verschil > 16 |
+|---|---:|---:|
+| Gent-Sint-Pieters perron | 0,01 | 0,02 % |
+| Gent-Sint-Pieters luchtbeeld | 0,09 | 0,15 % |
+| Volgcamera boven het station | 1,15 (belichtingsruis) | 0,15 % |
+
+## Wat er veranderd is
+
+1. **Boom-LOD op camera-afstand** (`vegetation.js` `treeLodSwitch`, `world.js`): voorheen hing het detailniveau alleen af van
+   de laterale afstand tot het spoor, waardoor bomen langs het spoor tot kilometers vooruit volledig (lod0, met schaduw)
+   getekend werden. Nu krijgt elke chunk ook een impostor-set; verder dan 700 m (hysterese 80 m) wordt omgeschakeld.
+   Impostors werpen geen schaduw en kosten 1 draw call per soort i.p.v. soort × variant × hout/blad.
+2. **Borden** (`geo.js` `boxByMat`): spoornummer-, stationsnaam- en perronborden hadden zes materiaalgroepen (zes draw calls);
+   de indexbuffer wordt nu per materiaal gegroepeerd → twee draw calls, identiek beeld.
+3. **Stationsbatch**: masten en behuizingen van spoornummerborden en perronaanwijzers gaan mee in de samengevoegde stationsgeometrie.
+4. **Wegverkeer** (`roadTraffic.js`): `frustumCulled = false` vervangen door een correcte begrenzingsbol over alle wegen van de
+   chunk; verkeer verder dan 1,5 km langs het spoor wordt niet getekend (< 3 px per voertuig; simulatie stopte al op 2,5 km).
+
+## Meten op eigen hardware (MacBook Air, HP ProBook)
+
+Grafisch → Benchmark → **🚉 Stationstest (±2 min)**; daarna **Frametijden (CSV)** voor de ruwe frametijden per frame
+(`renderer;profiel;scenario;frame;frametijd_ms;cpu_ms`) en *Rapport (JSON)* voor draw calls, driehoeken, geheugen en GPU-naam.
+Deze metingen zijn nog niet uitgevoerd; resultaten worden pas in dit verslag opgenomen wanneer ze op die toestellen gemeten zijn.

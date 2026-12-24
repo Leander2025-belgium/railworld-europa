@@ -15,13 +15,17 @@ const RND = process.env.RENDERER || 'webgl2', BASE = RND === 'webgpu' ? SECURE_B
     const B = await import('/src/core/benchmark.js'); const app = window.__app;
     const rep = await B.runBenchmark(app, { scene: 'station', profiles: [JSON.parse(localStorage.getItem('tsd2.settings')).profile], seconds: 12, warmup: 6 });
     // uitsplitsing van wat er getekend wordt (zichtbare meshes in het camerafrustum, per groep)
-    const g = app.game; const THREE = await import('three'); const cam = g.camera; cam.updateMatrixWorld(); const fr = new THREE.Frustum().setFromProjectionMatrix(new THREE.Matrix4().multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse));
+    let R_det; const g = app.game; const THREE = await import('three'); const cam = g.camera; cam.updateMatrixWorld(); const fr = new THREE.Frustum().setFromProjectionMatrix(new THREE.Matrix4().multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse));
     const by = {}; let meshes = 0; const sph = new THREE.Sphere();
     g.scene.traverseVisible(o => { if (!(o.isMesh || o.isPoints || o.isLine) || !o.material) return; if (o.frustumCulled !== false) { if (!o.geometry.boundingSphere) o.geometry.computeBoundingSphere(); sph.copy(o.geometry.boundingSphere).applyMatrix4(o.matrixWorld); if (!fr.intersectsSphere(sph)) return; }
       const mats = Array.isArray(o.material) ? o.material.length : 1; let k = []; for (let q = o.parent; q && q !== g.scene; q = q.parent) k.unshift(q.name || q.type); const key = (k.slice(0, 2).join('/') || '-') + ' :: ' + (o.name || o.type);
       const e = by[key] || (by[key] = { n: 0, calls: 0, tris: 0 }); e.n++; e.calls += mats * (o.material.side === THREE.DoubleSide ? 1 : 1); e.tris += ((o.geometry.index ? o.geometry.index.count : o.geometry.attributes.position?.count || 0) / 3) * (o.isInstancedMesh ? o.count : 1); meshes++; });
+    const det = {}; if (window.__DETAIL !== false) g.scene.traverseVisible(o => { if (!o.isMesh || !o.material) return; let k = []; for (let q = o.parent; q && q !== g.scene; q = q.parent) k.unshift(q.name || q.type); const key = (k.slice(0, 2).join('/') || '-') + ' :: ' + (o.name || o.type); if (!/^(Group|Group\/Group|chunk\d+\/Group) :: Mesh$/.test(key)) return;
+      let root = o; while (root.parent && root.parent !== g.scene) root = root.parent; const ms = (Array.isArray(o.material) ? o.material : [o.material]).map(m => m.name || m.type).join(','); const tag = key + ' | root=' + (root.name || root.uuid.slice(0, 4)) + ' ud=' + Object.keys(root.userData || {}).join('.') + ' | ' + ms.slice(0, 80);
+      const e = det[tag] || (det[tag] = { n: 0, mats: 0 }); e.n++; e.mats += Array.isArray(o.material) ? o.material.length : 1; });
+    R_det = Object.entries(det).sort((a, b) => b[1].mats - a[1].mats).slice(0, 30);
     const top = Object.entries(by).sort((a, b) => b[1].calls - a[1].calls).slice(0, 40).map(([k, v]) => ({ k, ...v, tris: Math.round(v.tris) }));
-    const r = rep.results[0]; return { renderer: r.renderer, profile: r.profile, drawCalls: r.drawCalls, triangles: r.triangles, cpuMs: r.cpuMs, fps_swiftshader: r.stats.avgFps, heapMB: r.heapMB, visibleMeshes: meshes, top };
+    const r = rep.results[0]; return { renderer: r.renderer, profile: r.profile, drawCalls: r.drawCalls, triangles: r.triangles, cpuMs: r.cpuMs, fps_swiftshader: r.stats.avgFps, heapMB: r.heapMB, visibleMeshes: meshes, top, detail: R_det };
   });
   R.errors = errs.slice(0, 5); fs.writeFileSync(OUT, JSON.stringify(R, null, 1)); console.log(JSON.stringify({ ...R, top: R.top.slice(0, 15) }, null, 1)); await b.close();
 })();
