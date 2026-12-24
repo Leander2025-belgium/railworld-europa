@@ -53,7 +53,7 @@ export function spawnRoadTraffic(W, ch, group, dyn, lines, density = 1) {
   const rnd = mulberry(ch.i * 7919 + 13), V = [];
   for (const ln of lines) { const K = ROAD_CLASS[ln.cls]; if (!K) continue; const len = polyLen(ln.P); if (len < 60) continue;
     const cum = [0]; for (let i = 1; i < ln.P.length; i++) cum.push(cum[i - 1] + Math.hypot(ln.P[i][0] - ln.P[i - 1][0], ln.P[i][1] - ln.P[i - 1][1]));
-    const road = { P: ln.P, cum, len, hts: ln.hts, K, cars: [] };
+    const road = { P: ln.P, cum, len, hts: ln.hts, gh: ln.gh || null, K, cars: [] };
     for (const dir of [1, -1]) { const n = Math.floor((len / K.gap) * density + rnd()); for (let k = 0; k < n; k++) {
       let r = rnd(), T = T_DEF[0]; for (const t of T_DEF) { if (r < t.p) { T = t; break; } r -= t.p; }
       if (T.bus && !['primary', 'secondary', 'tertiary', 'residential'].includes(ln.cls)) T = T_DEF[1]; if (T.id === 'truck' && ln.cls === 'living_street') T = T_DEF[0];
@@ -84,8 +84,12 @@ export function updateRoadTraffic(R, dt) {
       c.v += Math.max(-6 * dt, Math.min(2.5 * dt, tv - c.v)); c.d += dir * c.v * dt; if (endGap < 1.5 && c.wait <= 0) c.wait = 6 + (c.ii % 5); } }
   const o = R.o, m = R.m;
   for (const c of R.V) { const rd = c.road; polyAt(rd.P, rd.cum, c.d, o); const nx = -Math.sin(o.h), nz = Math.cos(o.h), off = c.dir * rd.K.lane * 0.5; // rechts rijden
-    const y = rd.hts ? rd.hts[o.i] + (rd.hts[Math.min(rd.hts.length - 1, o.i + 1)] - rd.hts[o.i]) * o.t : 0;
-    R.p.set(o.x + nx * off - R.bx, y + 0.07, o.z + nz * off - R.bz); R.q.setFromAxisAngle(UP, -o.h + (c.dir < 0 ? Math.PI : 0)); m.compose(R.p, R.q, R.s); c.im.setMatrixAt(c.ii, m); }
+    const px = o.x + nx * off, pz = o.z + nz * off; let y;
+    // 10.0: terreinhoogte op de eigen positie (opnieuw per 2 m), zoals het wegdek dat elke 8 m volgt; lineair tussen de OSM-hoekpunten
+    // zweefden voertuigen in dips tot ~1 m boven de weg
+    if (rd.gh) { if (c.gd == null || Math.abs(c.d - c.gd) > 2 || c.gdir !== c.dir) { c.gy = rd.gh(px, pz); c.gd = c.d; c.gdir = c.dir; } y = c.gy; }
+    else y = rd.hts ? rd.hts[o.i] + (rd.hts[Math.min(rd.hts.length - 1, o.i + 1)] - rd.hts[o.i]) * o.t : 0;
+    R.p.set(px - R.bx, y + 0.07, pz - R.bz); R.q.setFromAxisAngle(UP, -o.h + (c.dir < 0 ? Math.PI : 0)); m.compose(R.p, R.q, R.s); c.im.setMatrixAt(c.ii, m); }
   for (const im of R.meshes) im.instanceMatrix.needsUpdate = true;
 }
 // 9.3: gedeeld met het stadsverkeer (src/city/cityLife.js)

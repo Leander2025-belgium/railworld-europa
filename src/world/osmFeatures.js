@@ -254,7 +254,7 @@ export function buildOsmChunk(W, ch, group, dyn, opts = {}) {
       if (opts.skip && opts.skip(P[P.length >> 1][0], P[P.length >> 1][1])) { out.skipped = (out.skipped || 0) + 1; continue; }
       if (ribbon(W, ch, A(mat), P, w, br ? null : groundH, 0.07, true)) out.roads++;
       if (!br && opts.lamps !== false) streetLamps(R, P, w, cls, groundH, lamps);
-      if (!br && opts.traffic > 0 && ROAD_CLASS[cls]) roadLines.push({ P, cls, hts: P.map(([x, z]) => groundH(x, z)) }); // 9.0 wegverkeer
+      if (!br && opts.traffic > 0 && ROAD_CLASS[cls]) roadLines.push({ P, cls, hts: P.map(([x, z]) => groundH(x, z)), gh: groundH }); // 9.0 wegverkeer
     }
     // waterlopen (lijnen)
     for (const r of t.w) { const c = r._c; if (!c || c.i !== ch.i) continue; const p = r[r.length - 1]; const P = []; for (let i = 0; i < p.length; i += 2) P.push([p[i] * u, p[i + 1] * u]); if (ribbon(W, ch, A(M.water), P, Math.max(1.4, r[0] * 0.85), (x, z) => waterLevel(T, x, z), 0, true)) out.water++; if ((r[1] === 'river' || r[1] === 'canal') && opts.ships !== false) shipLines.push(P); }

@@ -75,3 +75,13 @@ test('10.0 opspattend water: alleen op nat spoor en bij snelheid; nevel blijft a
   assert.ok(ok, 'laag bij het spoor, naast de trein, niet ver vóór de kop');
   P.update(0.016, { position: new THREE.Vector3(0, 3, 10) }, w, null, 1, { spray: { pts, v: 44, wet: 0.1 } }); assert.equal(P.spray.geometry.instanceCount, 0); assert.equal(P.spray.visible, false);
 });
+
+test('10.0 wegverkeer: voertuigen volgen het terrein op hun eigen positie (geen zweven in dips tussen OSM-hoekpunten)', async () => {
+  const THREE = await import('three'); const { spawnRoadTraffic } = await import('../src/world/roadTraffic.js');
+  const gh = (x) => -Math.max(0, 1 - Math.abs(x - 100) / 30) * 1.2; // dip van 1,2 m rond x = 100 tussen twee hoekpunten (0 en 200)
+  const P = [[0, 0], [200, 0]], g = new THREE.Group(), dyn = { disposables: [] };
+  const n = spawnRoadTraffic({}, { i: 3, bx: 0, bz: 0 }, g, dyn, [{ P, cls: 'primary', hts: P.map(([x, z]) => gh(x, z)), gh }], 3); assert.ok(n > 0);
+  const R = dyn.road, M = new THREE.Matrix4(), v = new THREE.Vector3(); let worst = 0;
+  for (const c of R.V) { c.im.getMatrixAt(c.ii, M); v.setFromMatrixPosition(M); worst = Math.max(worst, Math.abs(v.y - 0.07 - gh(v.x, v.z))); }
+  assert.ok(worst < 0.15, 'max. afwijking t.o.v. het terrein ' + worst.toFixed(2) + ' m');
+});
