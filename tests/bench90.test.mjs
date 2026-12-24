@@ -70,3 +70,10 @@ test('binnenvaart: spawnShips bouwt schepen in een chunk (brede waterloop) en ge
   for (const S of dyn.ships) { assert.ok(Math.abs(S.mesh.position.y - 2.45) < 1e-6); assert.ok(S.mesh.position.x + 100 >= 0 && S.mesh.position.x + 100 <= 6000); assert.ok(S.mesh.geometry.userData.shared); }
   assert.equal(spawnShips(mk(false), { i: 3, bx: 0, bz: 0 }, new THREE.Group(), {}, [[[0, 0], [6000, 0]]]), 0);
 });
+test('10.0 benchmark: stationsscenario en CSV-export', async () => {
+  const { SCENES, stationPose, benchCsv } = await import('../src/core/benchmark.js');
+  assert.equal(SCENES.station.from, 'gent-sint-pieters'); assert.ok(SCENES.station.hour >= 7 && SCENES.station.hour <= 9, 'spits');
+  const a = stationPose(0, 300, 10), b = stationPose(5, 300, 10); assert.equal(a.p[1], 1.7); assert.ok(Math.abs(a.p[0]) < 150 && Math.abs(b.p[0]) < 150, 'blijft op het perron'); assert.notDeepEqual(a.look, b.look);
+  const csv = benchCsv({ scene: 'station', results: [{ renderer: 'webgl2', profile: 'high', ft: [16.7, 20.1], cpu: [3.2, 4.1] }] }).trim().split('\n');
+  assert.equal(csv.length, 3); assert.equal(csv[0], 'renderer;profiel;scenario;frame;frametijd_ms;cpu_ms'); assert.equal(csv[2], 'webgl2;high;station;1;20.10;4.10');
+});

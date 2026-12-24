@@ -10,6 +10,20 @@ export const BENCH = {
   warmup: 6, seconds: 40, speed: 55, height: 14,
 };
 
+// 10.0: meetscenario's. 'route' = de bestaande camerarit; 'station' = zware stationsscène (Gent-Sint-Pieters, ochtendspits, verkeer,
+// reizigers): vrije camera op het perron die langzaam rondkijkt. Zelfde scène voor elk profiel/renderer → vergelijkbaar.
+export const SCENES = {
+  route: { label: 'Camerarit Keulen–Frankfurt' },
+  station: { label: 'Station Gent-Sint-Pieters (spits)', route: 'oostende-brussel', from: 'gent-sint-pieters', hour: 8.1, seconds: 30 },
+};
+// Pose in het lokale stelsel van het station (x langs het perron, z dwars): ooghoogte, langzaam heen en weer kijkend (pure functie).
+export function stationPose(t, L, zc) { const yaw = 0.55 * Math.sin(t * 0.21), x = -0.25 * L + 0.1 * L * Math.sin(t * 0.05); return { p: [x, 1.7, zc + 0.3], look: [x + 60 * Math.cos(yaw), 2.2, zc + 60 * Math.sin(yaw)] }; }
+// Ruwe frametijden als CSV (één regel per frame per meting), voor eigen analyse in een spreadsheet.
+export function benchCsv(rep) {
+  const rows = ['renderer;profiel;scenario;frame;frametijd_ms;cpu_ms'];
+  for (const r of rep.results || []) (r.ft || []).forEach((ms, i) => rows.push([r.renderer, r.profile, rep.scene || 'route', i, ms.toFixed(2), (r.cpu?.[i] ?? 0).toFixed(2)].join(';')));
+  return rows.join('\n') + '\n';
+}
 // Statistiek over frametijden in ms (pure functie, unit-getest).
 export function frameStats(ms) {
   const a = [...ms].filter(x => Number.isFinite(x) && x > 0).sort((x, y) => x - y), n = a.length;
@@ -51,20 +65,25 @@ async function waitFor(f, ms, step = 250) { const t0 = performance.now(); while 
 
 // Voert de test uit in de echte game. app = window.__app. onProgress(fractie, tekst). Resultaat = JSON-rapport.
 export async function runBenchmark(app, opt = {}) {
-  const o = { ...BENCH, ...opt }, prog = opt.onProgress || (() => { }), keep = { profile: settings.profile, dynRes: settings.dynRes, adaptive: settings.adaptive, fpsLimit: settings.fpsLimit, energySaver: settings.energySaver, renderer: settings.renderer };
+  const SC = SCENES[opt.scene] && opt.scene !== 'route' ? SCENES[opt.scene] : null; const o = { ...BENCH, ...(SC ? { route: SC.route, seconds: SC.seconds } : {}), ...opt }, prog = opt.onProgress || (() => { }), keep = { profile: settings.profile, dynRes: settings.dynRes, adaptive: settings.adaptive, fpsLimit: settings.fpsLimit, energySaver: settings.energySaver, renderer: settings.renderer };
   const rends = o.renderers || [null], runs = rends.flatMap(rd => o.profiles.map(prof => ({ rd, prof }))); // 9.0: renderervergelijking = zelfde route, poses en profielen per renderer
   const IDX = app.data?.index || [], RI = IDX.find(r => r.id === o.route) || IDX[0]; if (!RI) throw new Error('geen routes geladen');
   const out = { version: '9.6', kind: 'railworld-benchmark', time: new Date().toISOString(), ua: navigator.userAgent, screen: { w: innerWidth, h: innerHeight, dpr: devicePixelRatio || 1 },
-    route: RI.id, seconds: o.seconds, compare: !!o.renderers, speedKmh: Math.round(o.speed * 3.6), gpu: null, results: [], note: 'Gemeten in deze browser op dit apparaat; rAF is begrensd op de verversingsfrequentie van het scherm.' };
+    route: RI.id, scene: SC ? opt.scene : 'route', sceneLabel: (SC || SCENES.route).label, seconds: o.seconds, compare: !!o.renderers, speedKmh: Math.round(o.speed * 3.6), gpu: null, results: [], note: 'Gemeten in deze browser op dit apparaat; rAF is begrensd op de verversingsfrequentie van het scherm.' };
   try {
     for (let i = 0; i < runs.length; i++) {
       const { rd, prof } = runs[i], tag = (rd ? rd.toUpperCase() + ' · ' : '') + 'Profiel ' + prof; prog(i / runs.length, `${tag}: laden…`);
       Object.assign(settings, { profile: prof, dynRes: false, adaptive: false, fpsLimit: 0, energySaver: false }); if (rd) settings.renderer = rd; ADAPT.level = 0;
       if (app.game) { try { app.game.dispose(); app.game.r?.renderer?.dispose?.(); } catch (e) { /* oude sessie */ } app.game = null; }
-      await app.start({ route: RI.id, mode: 'passenger', from: RI.start?.[0]?.id, dir: 1, time: 17 * 3600 + 1800, season: 'summer', weather: 'clear', dynamicWeather: false, traffic: true, events: false, bench: true });
+      await app.start({ route: RI.id, mode: 'passenger', from: SC?.from || RI.start?.[0]?.id, dir: 1, time: SC ? SC.hour * 3600 : 17 * 3600 + 1800, season: 'summer', weather: 'clear', dynamicWeather: false, traffic: true, events: false, bench: true });
       const g = app.game; if (!g || !await waitFor(() => g.running, 600000)) throw new Error('route niet gestart');
       const R = g.route, s0 = (g.startStation?.s ?? R.stations?.[0]?.s ?? 2000) - 200; g.timeScale = 1; g.setCam('free'); if (g._blend) g._blend = null;
-      const put = (t) => { const P = benchPose(R, s0, t, o); Object.assign(g.cam.free, { x: P.x, y: P.y, z: P.z }); g.cam.yaw = P.yaw; g.cam.pitch = P.pitch; g.world.camS = P.s; return P; };
+      let put = (t) => { const P = benchPose(R, s0, t, o); Object.assign(g.cam.free, { x: P.x, y: P.y, z: P.z }); g.cam.yaw = P.yaw; g.cam.pitch = P.pitch; g.world.camS = P.s; return P; };
+      if (SC) { await waitFor(() => g.stationViews?.size, 120000, 500); let sv = null; for (const v of g.stationViews.values()) if (String(v.st.id).split(':').pop() === SC.from) sv = v;
+        if (!sv) throw new Error('station ' + SC.from + ' niet gevonden'); await sv.assetsReady; const z = sv.st.platforms.flatMap(q => [q.lat0, q.lat1]), zc = (Math.min(...z) + Math.max(...z)) / 2, L = sv.st.platLen, V = sv.group.position.constructor;
+        const off = { x: g.cam.free.x - g.camera.position.x, z: g.cam.free.z - g.camera.position.z }; // vrije camera: eigen verschuiving t.o.v. de scène
+        put = (t) => { const P = stationPose(t, L, zc); sv.group.updateMatrixWorld(true); const pw = sv.group.localToWorld(new V(...P.p)), lw = sv.group.localToWorld(new V(...P.look));
+          Object.assign(g.cam.free, { x: pw.x + off.x, y: pw.y, z: pw.z + off.z }); const d = lw.clone().sub(pw).normalize(); g.cam.yaw = Math.atan2(d.z, d.x); g.cam.pitch = Math.asin(d.y); g.world.camS = sv.st.s; }; }
       put(0); await waitFor(() => g.world.readyAround?.(g.world.camS, 900) !== false, 120000, 500);
       const ft = [], cpu = []; let calls = 0, tris = 0, nInfo = 0, t = 0, heap0 = performance.memory?.usedJSHeapSize || null;
       await new Promise(done => {
@@ -77,7 +96,8 @@ export async function runBenchmark(app, opt = {}) {
       const cs = frameStats(cpu), heap1 = performance.memory?.usedJSHeapSize || null;
       const B = (typeof window !== 'undefined' && window.__backend) || {};
       out.results.push({ profile: prof, renderer: g.r.backend, requested: rd || settings.renderer || 'auto', fallback: rd && g.r.backend !== rd ? (B.fallback || 'terugval') : null, gpu: g.r.gpuName(), stats: frameStats(ft), cpuMs: { p50: cs.p50 ?? null, p95: cs.p95 ?? null }, drawCalls: nInfo ? Math.round(calls / nInfo) : null, triangles: nInfo ? Math.round(tris / nInfo) : null,
-        heapMB: heap1 ? Math.round(heap1 / 1048576) : null, heapGrowMB: heap0 && heap1 ? Math.round((heap1 - heap0) / 1048576) : null, chunks: g.world?.chunks?.size ?? null, pixelRatio: +g.r.renderer.getPixelRatio().toFixed(2), distanceKm: +((o.speed * o.seconds) / 1000).toFixed(1) });
+        heapMB: heap1 ? Math.round(heap1 / 1048576) : null, heapGrowMB: heap0 && heap1 ? Math.round((heap1 - heap0) / 1048576) : null, chunks: g.world?.chunks?.size ?? null, pixelRatio: +g.r.renderer.getPixelRatio().toFixed(2), distanceKm: SC ? 0 : +((o.speed * o.seconds) / 1000).toFixed(1), ft: ft.map(x => +x.toFixed(2)), cpu: cpu.map(x => +x.toFixed(2)),
+        gpuMem: { geometries: g.r.stats().geometries ?? null, textures: g.r.stats().textures ?? null } });
     }
   } finally {
     app.onFrame = null; Object.assign(settings, keep); saveSettings();
@@ -90,7 +110,7 @@ export async function runBenchmark(app, opt = {}) {
 // Leesbare samenvatting voor in het spel (HTML-tabel).
 export function benchTable(rep) {
   const rows = rep.results.map(r => `<tr><td>${rep.compare ? `${r.renderer === 'webgpu' ? 'WebGPU' : 'WebGL2'}${r.fallback ? ' ⚠ (terugval van ' + r.requested + ')' : ''} · ` : ''}${r.profile}</td><td>${r.stats.avgFps ?? '–'}</td><td>${r.stats.low1Fps ?? '–'}</td><td>${r.stats.p50 ?? '–'} / ${r.stats.p95 ?? '–'} / ${r.stats.p99 ?? '–'}</td><td>${r.cpuMs.p50 ?? '–'}</td><td>${r.drawCalls ?? '–'}</td><td>${r.heapMB ?? '–'}</td></tr>`).join('');
-  const rec = rep.recommend60; return `<p class="small muted">${rep.gpu || ''} · ${rep.screen.w}×${rep.screen.h} @${rep.screen.dpr}x · route ${rep.route} · ${rep.seconds} s per profiel</p>
+  const rec = rep.recommend60; return `<p class="small muted">${rep.gpu || ''} · ${rep.screen.w}×${rep.screen.h} @${rep.screen.dpr}x · ${rep.sceneLabel || ("route " + rep.route)} · ${rep.seconds} s per profiel</p>
     <table class="bench"><tr><th>Profiel</th><th>Gem. FPS</th><th>1%-low</th><th>Frametijd p50/p95/p99 ms</th><th>CPU ms</th><th>Draw calls</th><th>Heap MB</th></tr>${rows}</table>
     ${(rep.rendererCompare || []).length ? `<h3>WebGPU vs WebGL2</h3><table class="bench"><tr><th>Profiel</th><th>WebGPU gem./1%-low</th><th>WebGL2 gem./1%-low</th><th>Verhouding</th></tr>${rep.rendererCompare.map(c => `<tr><td>${c.profile}</td><td>${c.webgpu.avgFps} / ${c.webgpu.low1Fps}</td><td>${c.webgl2.avgFps} / ${c.webgl2.low1Fps}</td><td>${c.fpsRatio ?? '–'}×</td></tr>`).join('')}</table>` : rep.compare ? '<p class="small">⚠ Geen volledige vergelijking: één van beide renderers kon niet starten (zie terugval in de tabel).</p>' : ''}
     <p>${rec ? (rec.fps ? `Advies: <b>${rec.profile}</b>${rec.renderer && rep.compare ? ' met ' + (rec.renderer === 'webgpu' ? 'WebGPU' : 'WebGL2') : ''} haalt stabiel ${rec.fps} FPS op dit apparaat.` : `Geen profiel haalt 30 FPS stabiel; lichtste profiel: <b>${rec.profile}</b>.`) : ''}</p>`;
