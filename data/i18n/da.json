@@ -797,5 +797,14 @@
  "pause.gameTime": "spiltid",
  "pause.changedSince": "ændret siden",
  "ev.crowding": "Stor trængsel på en station: længere opholdstid",
- "set.eventKinds": "Hændelsestyper"
+ "set.eventKinds": "Hændelsestyper",
+ "msg.hvac.off": "Klimaanlæg slukket",
+ "msg.hvac.vent": "Ventilation (udeluft, ingen varme)",
+ "msg.hvac.heat": "Varme + afdugning",
+ "msg.hvac.cool": "Aircondition",
+ "msg.hvac.auto": "Klimaanlæg automatisk",
+ "msg.hvacSet": "Førerrumstemperatur sat til {v} °C",
+ "ctl.hvac": "Klimaanlæg (trin)",
+ "ctl.hvacUp": "Temperatur +",
+ "ctl.hvacDown": "Temperatur −"
 }

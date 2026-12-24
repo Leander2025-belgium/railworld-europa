@@ -6,6 +6,7 @@ import { clamp } from '../core/util.js';
 import { Sander, EnergyMeter, stoppingDistance } from './consist.js';
 import { creepStep, creepPeak, adhesionUtil, vmaxTaper, pipeDelay, Delay, adhesiveMass } from './physics98.js';
 import { soundProfile } from '../audio/soundEngine2.js';
+import { aeroKN } from './wind100.js';
 const g = 9.81;
 const BRAKE_TAU = { ep: [1.2, 2.0], P: [3.5, 16], G: [20, 45], R: [3.0, 14] }; // [vullen, lossen] in s
 
@@ -81,7 +82,7 @@ export class TrainPhysics {
     let Fbr = Fpn + Fed; const FadhB = mu * 0.95 * m * g; this.wsp = false;
     if (Fbr > FadhB) { if (p.wsp !== false) { Fbr = FadhB; this.wsp = true; } else Fbr = FadhB * 0.7; }
     // --- weerstand ---
-    const D = p.davis; const Fres = (D[0] + D[1] * vk + D[2] * vk * vk) * 1000 * (vk > 0.5 ? 1 : 0.6);
+    const D = p.davis; const Faero = aeroKN(D[2], vk, env.windHead || 0, env.windCross || 0) * 1000; /* 10.0: luchtweerstand met kop-/zijwind (wind100.js) */ const Fres = Math.max(0, (D[0] + D[1] * vk) * 1000 + Faero) * (vk > 0.5 ? 1 : 0.6);
     const Fgrade = m * g * (env.grade || 0); // positief = bergop in rijrichting (vooruit)
     const R = env.radius || 99999; const Fcurve = R < 4000 && R > 80 ? m * g * 0.65 / (R - 55) : 0;
     // --- integratie ---
@@ -100,11 +101,11 @@ export class TrainPhysics {
     // energie (kWh)
     const vv = Math.abs(this.v);
     if (Ftr > 0) this.energyIn += Ftr * vv * dt / (p.efficiency ?? 0.86) / 3.6e6;
-    const auxKW = this.auxOn === false ? 0 : (p.auxKW ?? 80); // hulpbedrijven alleen met hoofdschakelaar in
+    const auxKW = (this.auxOn === false ? 0 : (p.auxKW ?? 80)) + (this.hvacKW || 0); /* 10.0: klimaatregeling apart (hvac100.js) */ // hulpbedrijven alleen met hoofdschakelaar in
     this.energyIn += auxKW * dt / 3600;
     if (Fed > 0 && p.regen) this.energyRegen += Fed * vv * dt * 0.82 / 3.6e6;
     this.meter.step(dt, Math.max(0, Ftr) * vv, Fed * vv, auxKW, { eff: p.efficiency ?? 0.86, traction: sp.traction, supply: env.supply || 'AC15', regen: !!p.regen });
-    this.F = { trac: Ftr, ed: Fed, pn: Fpn, res: Fres, grade: Fgrade, curve: Fcurve, adh: Fadh };
+    this.F = { trac: Ftr, ed: Fed, pn: Fpn, res: Fres, aero: Faero, grade: Fgrade, curve: Fcurve, adh: Fadh };
     return this.v * dt;
   }
   brakingDistance(vTo = 0, decel = null) { const d = decel ?? this.spec.phys.serviceDecel * 0.85; return Math.max(0, (this.v * this.v - vTo * vTo / 12.96) / (2 * d)); }

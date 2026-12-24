@@ -6,6 +6,7 @@ import * as LIC from '../platform/license.js';
 import { CityLife } from '../city/cityLife.js';
 import { setStationNight } from '../stations/oostende40.js';
 import { WIND, windFromWeather } from '../world/vegetation.js';
+import { windComponents } from '../physics/wind100.js';
 // Spelsessie: verbindt simulatie (verkeer, beveiliging, weer) met weergave (wereld, treinen, stations, mensen),
 // camera's, geluid en de speelmodi. Simulatie draait op vaste stap (30 Hz) los van de renderfrequentie.
 import { tunnelBlend, TUNNEL_FOG, TUNNEL_AMB, eyeAdapt } from '../world/tunnelLight.js';
@@ -385,6 +386,9 @@ export class Game {
     this.updateStationsAndPeople(realDt);
     this.updateAtmosphere(realDt);
     this.updateAudio(realDt);
+    { const ft = this.focusTrain(); if (ft && this.route) { const T = this.r.trainPts || (this.r.trainPts = new Float32Array(15)), L = ft.len || 100, o = {}; // 10.0: eigen trein voor de bewegingsonscherpte (rendercoördinaten)
+      for (let i = 0; i < 5; i++) { const s = ft.sFront - ft.dir * L * i / 4; this.route.pos(s, this.infra.latAt(s, ft.dir, ft.assign), 2, o); T[3 * i] = o.x - ORIGIN.x; T[3 * i + 1] = o.y; T[3 * i + 2] = o.z - ORIGIN.z; } } else this.r.trainPts = null; }
+    this.r.frameDt = realDt; this.r.paused = !!this.paused; // 10.0: bewegingsonscherpte volgt de echte frametijd, niet in pauze
     this.r.render();
     if (settings.autoSave && performance.now() - this.lastSave > 300000 && /* 9.6.2: elke 5 min */ this.mode !== 'dispatcher' && !this.cfg.exam) { this.lastSave = performance.now(); bus.emit('autosave'); }
   }
@@ -395,7 +399,7 @@ export class Game {
     this.modeStep && this.modeStep(h);
     this.traffic.step(h);
     this.disruptions.update(h, this.weather); this.studioTick?.();
-    this.weather.update(h, { s: wxS, hour: ((this.time / 3600) % 24 + 24) % 24 }); windFromWeather(WIND, this.weather.s); // 9.0: bomen/gras bewegen met de windsterkte van het weer (windstil bij mist, hevig bij storm)
+    this.weather.update(h, { s: wxS, hour: ((this.time / 3600) % 24 + 24) % 24 }); windFromWeather(WIND, this.weather.s); { const ws = this.wind = this.weather.windState(), R = this.route; this.ctx.windAt = R ? (s, dir) => { const c = windComponents(ws.ms * 3.6, ws.dir, R.heading(s), dir); return c; } : null; } // 10.0 wind in de fysica // 9.0: bomen/gras bewegen met de windsterkte van het weer (windstil bij mist, hevig bij storm)
     // 9.0: live weer verandert geografisch tijdens de reis: elke 10 spelminuten opnieuw op de positie van de trein (offline → huidig weer blijft)
     if (this.liveRoute && (this.liveT = (this.liveT || 0) + h) > 600 && !this.liveBusy) { this.liveT = 0; const tr = this.focusTrain && this.focusTrain(); const near = tr && this.liveRoute.reduce((b, st) => { const v = this.infra.stationById[st.id]; const d = v ? Math.abs(v.s - tr.sFront) : 1e12; return d < b.d ? { d, st } : b; }, { d: 1e12, st: null }).st;
       if (near) { this.liveBusy = true; liveWeather(near.lat, near.lon).then(v => { this.liveBusy = false; if (!v || !v.type) return; this.liveWx = v; if (v.type !== this.weather.type) { this.weather.set(v.type); this.weather.applyLive(v); bus.emit('toast', { text: `${t('weather.live')} ${near.name}: ${t('weather.' + v.type)} · ${Math.round(v.temp)} °C`, kind: 'info' }); } else this.weather.applyLive(v); }); } }
@@ -466,7 +470,7 @@ export class Game {
     setNightWindows(Math.max(0, night * 1.3 - 0.1) + (atm.darkness > 0.4 ? 0.3 : 0)); setStationNight(Math.min(1, Math.max(0, night * 1.3 - 0.1) + (atm.darkness > 0.4 ? 0.3 : 0))); setOsmNight(Math.min(0.7, Math.max(0, this.r.nightF * 0.9 - 0.05) + (atm.darkness > 0.4 ? 0.2 : 0))); { const cf = Math.min(1, Math.max(0, this.r.nightF * 1.1 - 0.05) + (atm.darkness > 0.4 ? 0.25 : 0)); setCityNight(cf); setLod1Night(cf); } /* 9.3 stadslaag */ /* 9.0: ook de echte OSM-gebouwen (werd nooit aangeroepen) */ TRAIN_GLASS.emissiveIntensity = Math.max(night * 0.5 + atm.darkness * 0.2, (this.tunnelF || 0) * 0.45); /* 9.6.2: binnenverlichting ook in tunnels zichtbaar */
     mat('lampWarm').emissiveIntensity = night * 2.5;
     // natheid: wegen/perrons glanzender
-    const wet = this.weather.wet; for (const k of ['paving', 'asphalt', 'concrete']) { const m = mat(k); m.roughness = 1 - wet * 0.55; } { const rm = mat('rail'); rm.roughness = 0.38 - wet * 0.22; } /* 9.6.2: natte spoorstaven spiegelen de koplampen */
+    const wet = this.weather.wet; if (this.r) this.r.wetF = Math.max(wet, this.weather.s?.rain ? 0.3 : 0); for (const k of ['paving', 'asphalt', 'concrete']) { const m = mat(k); m.roughness = 1 - wet * 0.55; } { const rm = mat('rail'); rm.roughness = 0.38 - wet * 0.22; } /* 9.6.2: natte spoorstaven spiegelen de koplampen */
     for (const k of ['paving', 'asphalt', 'concrete']) applySurfaceFx(mat(k), { puddle: true }); applySurfaceFx(this.world.terrainMat, { puddle: true }); for (const k of ['ballast', 'sleepers', 'concreteDark', 'tactile', 'brick', 'plaster', 'roofTiles', 'wood', 'noiseWall']) applySurfaceFx(mat(k)); /* 9.7: natte materialen + sneeuw */ updateSurfaceFx(this.weather, this.time, this.r.nightF || 0); setGrime(this.cfg.grime ?? settings.trainGrime ?? 0.35); // 7.x: plassen + sneeuwophoping
     this.flashLight.intensity = this.weather.flash * 3;
     // koplamp van de focus-trein

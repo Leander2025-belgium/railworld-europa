@@ -848,5 +848,14 @@
  "pause.gameTime": "speltijd",
  "pause.changedSince": "sindsdien gewijzigd",
  "ev.crowding": "Drukte-piek in een station: langere halteertijd",
- "set.eventKinds": "Soorten gebeurtenissen"
+ "set.eventKinds": "Soorten gebeurtenissen",
+ "msg.hvac.off": "Klimaatregeling uit",
+ "msg.hvac.vent": "Ventilatie (buitenlucht, geen verwarming)",
+ "msg.hvac.heat": "Verwarming + ontwaseming",
+ "msg.hvac.cool": "Airco",
+ "msg.hvac.auto": "Klimaatregeling automatisch",
+ "msg.hvacSet": "Cabinetemperatuur ingesteld op {v} °C",
+ "ctl.hvac": "Klimaatregeling (stand)",
+ "ctl.hvacUp": "Temperatuur +",
+ "ctl.hvacDown": "Temperatuur −"
 }

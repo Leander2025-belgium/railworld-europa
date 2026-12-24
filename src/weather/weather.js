@@ -5,6 +5,7 @@ import { clamp, lerp, mulberry } from '../core/util.js';
 import { showerFactor, fogBank, STORM_LEAD, STORMY } from './weather5.js';
 import { wmoToType } from '../live/wmo.js'; import { live } from '../live/liveClient.js';
 
+import { windMsFromLevel } from '../physics/wind100.js';
 export const WEATHER_TYPES = {
   clear: { cloud: 0.3, rain: 0, snow: 0, fog: 0, wind: 0.25, vis: 25000, dark: 0 },
   cloudy: { cloud: 0.7, rain: 0, snow: 0, fog: 0.1, wind: 0.4, vis: 18000, dark: 0.15 },
@@ -69,10 +70,20 @@ export class Weather {
     this.frozen = (this.tempC != null && this.tempC <= 0 && this.wet > 0.2) || !!this.s.ice; return this.greasy; }
   // 9.8: echte waarnemingen (Wheaterflow of Open-Meteo via de Live Hub) toepassen: temperatuur, neerslagintensiteit, zicht, sneeuwhoogte
   applyLive(v) { if (!v) return; this.live = v; if (v.temp != null) this.tempC = v.temp;
+    if (v.wind != null && Number.isFinite(+v.wind)) this.windMsLive = +v.wind / 3.6; if (v.windDir != null && Number.isFinite(+v.windDir)) this.windDir = +v.windDir; // 10.0: gemeten wind (km/h → m/s, richting in graden)
     if (v.precipRate != null && this.s.rain > 0) this.target.rain = this.s.rain = clamp(v.precipRate / 8, 0.05, 1); // mm/h → 0..1 (8 mm/h = zware regen)
     if (v.visibility != null && v.visibility > 0) { this.target.vis = this.s.vis = Math.min(this.s.vis, v.visibility); if (v.visibility < 1000) this.target.fog = this.s.fog = Math.max(this.s.fog, clamp(1 - v.visibility / 1000, 0, 1)); }
     if (v.snowDepth != null) this.snowCover = clamp(v.snowDepth / 15, 0, 1); // 15 cm = volledig wit
     this.emit(); }
+  // 10.0: buitentemperatuur (°C): gemeten (live) of gesimuleerd uit seizoen, uur en weertype (Belgische klimaatnormalen, afgerond)
+  temperature(hour = 12) { if (this.tempC != null) return this.tempC; const base = { winter: 3, spring: 11, summer: 19, autumn: 11 }[this.season] ?? 11;
+    const day = 4 * Math.cos((hour - 15) / 24 * 2 * Math.PI), wx = (this.s.cold ? -4 : 0) - (this.s.rain || 0) * 2 - (this.s.snow || 0) * 3; return +(base + day * (1 - (this.s.cloud || 0) * 0.5) + wx).toFixed(1); }
+  // 10.0: wind voor de fysica. Live: gemeten snelheid/richting (windMsLive/windDir); anders afgeleid van de weertoestand met een
+  // traag draaiende richting (gesimuleerd, geen echte meting). Vlagen: ±25 % (zelfde vorm als de vegetatie).
+  windState(t = this.t || 0) { if (this.windDir == null) this.windDir = this.windDir0 ?? (this.windDir0 = 200 + 60 * Math.sin((this.seed || 1) * 7.1)); // overheersend ZW in West-Europa
+    const base = this.windMsLive != null ? this.windMsLive : windMsFromLevel(this.s.wind), gust = 1 + 0.25 * Math.max(0, Math.sin(t * 0.21) * Math.sin(t * 0.53 + 1.3)) * Math.min(1, (this.s.wind || 0) * 1.5);
+    const dir = this.windMsLive != null || this.live?.windDir != null ? this.windDir : (this.windDir + 25 * Math.sin(t / 1800)) % 360;
+    return { ms: base * gust, dir, live: this.windMsLive != null }; }
   // adhesiefactor voor de fysica
   adhesion() { let a = (1 - this.wet * 0.25) * (1 - 0.3 * (this.greasy || 0)); if (this.frozen) a = Math.min(a, 0.5); if (this.season === 'autumn' && this.wet > 0.3) a -= 0.18; if (this.snowCover > 0.3) a -= 0.12; if (this.s.ice) a = Math.min(a, 0.45); if (this.rime > 0.2) a = Math.min(a, 1 - this.rime * 0.3); if ((this.s.hail || 0) > 0.2) a -= 0.05; return clamp(a, 0.35, 1); }
   atmosphere() { return { cloud: this.s.cloud, fog: this.s.fog, visibility: this.s.vis, darkness: this.s.dark - this.flash * 0.6 }; }
@@ -156,7 +167,7 @@ export class Precip {
 export { wmoToType };
 // 9.8 Weather 3.0: velden uit de Live Hub (Open-Meteo of Wheaterflow, zie server/hub/providers/ownProjects.mjs). Ontbrekende velden blijven null.
 export function liveFields(h = {}, type) { const n = x => x == null || !Number.isFinite(+x) ? null : +x; const src = h.meta?.source || h.meta?.provider || h.source;
-  return { type, temp: n(h.temp), wind: n(h.wind), code: h.code ?? null, precipRate: n(h.precipRate ?? h.precipitation), visibility: n(h.visibility), snowDepth: n(h.snowDepth), cloud: n(h.cloud), source: src === 'wheaterflow' ? 'Wheaterflow via Live Hub' : 'Open-Meteo via Live Hub' }; }
+  return { type, temp: n(h.temp), wind: n(h.wind), windDir: n(h.windDir), code: h.code ?? null, precipRate: n(h.precipRate ?? h.precipitation), visibility: n(h.visibility), snowDepth: n(h.snowDepth), cloud: n(h.cloud), source: src === 'wheaterflow' ? 'Wheaterflow via Live Hub' : 'Open-Meteo via Live Hub' }; }
 export async function liveWeather(lat, lon) {
   const key = 'rw.wx.' + lat.toFixed(1) + ',' + lon.toFixed(1);
   try { const c = JSON.parse(localStorage.getItem(key) || 'null'); if (c && Date.now() - c.t < 3600e3) return c.v; } catch { }
@@ -164,9 +175,9 @@ export async function liveWeather(lat, lon) {
   try { if (await live.probe()) { const h = await live.weather(lat, lon); const ht = h?.type || (h?.code != null ? wmoToType(h.code, h.wind, h.temp) : null); if (ht) { const v = liveFields(h, ht); /* 9.8: Wheaterflow-velden (neerslag, zicht, sneeuwhoogte) doorgeven */ try { localStorage.setItem(key, JSON.stringify({ t: Date.now(), v })); } catch { } return v; } } } catch { }
   const ac = new AbortController(); const to = setTimeout(() => ac.abort(), 6000);
   try {
-    const r = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat.toFixed(3)}&longitude=${lon.toFixed(3)}&current=weather_code,temperature_2m,wind_speed_10m,precipitation`, { signal: ac.signal });
+    const r = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat.toFixed(3)}&longitude=${lon.toFixed(3)}&current=weather_code,temperature_2m,wind_speed_10m,wind_direction_10m,precipitation`, { signal: ac.signal });
     if (!r.ok) return null; const j = await r.json(); const c = j.current || {};
-    const v = { type: wmoToType(c.weather_code, c.wind_speed_10m, c.temperature_2m), temp: c.temperature_2m, wind: c.wind_speed_10m, code: c.weather_code, source: 'Open-Meteo' };
+    const v = { type: wmoToType(c.weather_code, c.wind_speed_10m, c.temperature_2m), temp: c.temperature_2m, wind: c.wind_speed_10m, windDir: c.wind_direction_10m ?? null, code: c.weather_code, source: 'Open-Meteo' };
     try { localStorage.setItem(key, JSON.stringify({ t: Date.now(), v })); } catch { } return v;
   } catch { return null; } finally { clearTimeout(to); }
 }

@@ -159,6 +159,7 @@ export class TrafficSim {
     if (locked) { t.phys.ctl.power = 0; if (Math.abs(t.phys.v) < 0.5) t.phys.ctl.brake = Math.max(t.phys.ctl.brake, 0.4); }
     // fysica
     const env = { noCatenary: ctx.noPowerAt ? ctx.noPowerAt(t.sFront - t.dir * t.len / 2) : false, grade: t.gradeNow, radius: r.radiusAt(t.sFront), adhesion: (ctx.adhesion ?? 1) * (ctx.adhesionAt ? ctx.adhesionAt(t.sFront) : 1), supply: t.player ? (SUPPLY[r.countryAt ? r.countryAt(t.sFront) : 'DE'] || 'AC15') : undefined }; // 9.2: lokale adhesie (gebeurtenissen), voedingssysteem
+    if (ctx.windAt) { const W = ctx.windAt(t.sFront, t.dir); env.windHead = W.head; env.windCross = W.cross; } // 10.0: wind (km/h) t.o.v. de rijrichting
     if (t.boiler) { t.boiler.step(dt, t.phys.v, 0); env.steamForce = t.boiler.force(t.phys.v, t.spec.phys.tractiveKN * 1000); env.tractionOverride = t.boiler.regulator; }
     const prevS = t.sFront; const dd = t.phys.step(dt, env); t.sFront += t.dir * dd;
     if (ctx.net && t.player) { for (const e of ctx.net.updateTrain(t, prevS)) { if (e.type === 'buffer' || e.type === 'cut') { e.v = Math.abs(t.phys.v); t.sFront = prevS; t.phys.v = 0; } this.emit('net', { train: t, ...e }); } t.offMain = !!t.siding && !ctx.net.fouls(t); } // 9.2 zijsporen

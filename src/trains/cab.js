@@ -134,7 +134,7 @@ export class Cab {
         horn: button('horn', lx - 0.06, ez + 0.12, 0xf0c400, 0.022), sifa: button('sifa', lx - 0.1, ez + 0.3, 0x222222, 0.032),
         pzbW: button('pzbWachsam', lx + 0.1, ez - 0.1, 0x1f5fc8, 0.017, true), pzbF: button('pzbFrei', lx + 0.15, ez - 0.1, 0x1f5fc8, 0.017, true), pzbB: button('pzbBefehl', lx + 0.2, ez - 0.1, 0xeeeeee, 0.017, true),
         emg: button('emergency', lx + 0.12, ez - 0.78, 0xd0101a, 0.034), afb: button('afb', lx - 0.02, ez + 0.5, 0x20a0d0, 0.015, true), afbUp: button('afbUp', lx - 0.02, ez + 0.56, 0x888888, 0.012), afbDn: button('afbDown', lx - 0.02, ez + 0.44, 0x888888, 0.012),
-        cabLight: button('cabLight', lx - 0.1, ez + 0.75, 0xfff0c0, 0.012), gsmrCall: button('gsmrCall', lx - 0.16, ez + 0.75, 0x20b050, 0.014, true), seatUp: button('seatUp', ex - 0.25, ez + 0.4, 0x555555, 0.012), seatDn: button('seatDown', ex - 0.25, ez + 0.34, 0x555555, 0.012)
+        cabLight: button('cabLight', lx - 0.1, ez + 0.75, 0xfff0c0, 0.012), hvac: button('hvac', lx - 0.04, ez + 0.75, 0xe07a20, 0.013, true), hvacUp: button('hvacUp', lx - 0.04, ez + 0.81, 0x888888, 0.01), hvacDn: button('hvacDown', lx - 0.04, ez + 0.69, 0x888888, 0.01), gsmrCall: button('gsmrCall', lx - 0.16, ez + 0.75, 0x20b050, 0.014, true), seatUp: button('seatUp', ex - 0.25, ez + 0.4, 0x555555, 0.012), seatDn: button('seatDown', ex - 0.25, ez + 0.34, 0x555555, 0.012)
       };
       this.btn.emg.scale.y = 2.2;
       if (GS) this.buildTypeExtras(GS, add, { panel, dark, hood, wall }, onFace, lx);
@@ -158,6 +158,7 @@ export class Cab {
       // ruitenwisser + regen op de ruit
       this.rain = screen(CW, 0.98, 768, 288); this.rain.m.material = new THREE.MeshBasicMaterial({ map: this.rain.t, transparent: true, depthWrite: false, toneMapped: false }); this.rain.m.position.set(wx - 0.01, ey + 0.17, 0); this.rain.m.rotation.y = -Math.PI / 2; g.add(this.rain.m); if (GS) { this.rain.m.geometry.dispose(); this.rain.m.geometry = GS.glassGeo(0.012); this.rain.m.position.set(0, 0, 0); this.rain.m.rotation.set(0, 0, 0); }
       this.wiperArm = new THREE.Group(); this.wiperArm.position.set(wx - 0.03, ey - 0.3, ez); g.add(this.wiperArm); const arm = new THREE.Mesh(new THREE.BoxGeometry(0.012, 0.9, 0.025), M('wiper', { color: 0x111111 })); arm.position.y = 0.45; this.wiperArm.add(arm); if (GS) { this.onGlass(this.wiperArm, 0.96, -0.035, 0, 0); arm.scale.y = GS.len * 0.75 / 0.9; arm.position.y = GS.len * 0.375; this.wiperArm.rotation.order = 'ZXY'; }
+      this.fogPane = new THREE.Mesh(this.rain.m.geometry, new THREE.MeshBasicMaterial({ color: 0xdfe6ea, transparent: true, opacity: 0, depthWrite: false, toneMapped: false })); this.fogPane.position.copy(this.rain.m.position).x -= 0.004; this.fogPane.rotation.copy(this.rain.m.rotation); this.fogPane.renderOrder = 2; g.add(this.fogPane); // 10.0 voorruitaanslag (hvac100.js)
       this.drops = []; this.wipeAng = 0; this.wipeDir = 1; this.ws = new WindshieldRain(this.rain.m, this.rain.cv, this.rain.t, { group: this.wiperArm, arm: this.wiperArm.children[0], armHalf: 0.45 }); // 9.0 druppels in meters + echt veegvlak
       this.light = new THREE.PointLight(0xfff0d8, 0, 3.5, 2); this.light.position.set(ex, ey + 0.6, 0); g.add(this.light);
       // zachte vullicht zodat het paneel overdag leesbaar is (cabine is binnen)
@@ -273,6 +274,7 @@ export class Cab {
     if (this.visor) { if (!this.shell) this.visor.position.y = this.eye.y + 0.58; else this.visor.visible = !!this.visor.userData.down; this.visor.scale.y = this.visor.userData.down ? 1 : 0.15; }
     if (this.light) this.light.intensity = D.cabLight ? 1.2 : (this.type === 'steam' ? 0.5 + (info.boiler?.fire ?? 0) * 0.8 : 0);
     if (this.fireDoor) this.fireDoor.material.emissiveIntensity = 0.6 + (info.boiler?.fire ?? 0) * 2.5 + Math.random() * 0.3;
+    if (this.fogPane) { const f = info?.climate?.fog || 0; this.fogPane.material.opacity = Math.min(0.6, f * 0.6); this.fogPane.visible = f > 0.01; if (this.btn?.hvac?.material?.emissive) this.btn.hvac.material.emissiveIntensity = info?.climate?.mode === 'off' ? 0.05 : 0.9; } // 10.0 voorruitaanslag + klimaatlampje
     this.t = (this.t || 0) + dt; if (this.t < 0.1) { this.updateWipers(dt, D, weather); return; } this.t = 0;
     if (info.nat && /ETCS|ATC|ZSI|KVB|TBL/.test(info.atp || '') && this.speedo.cv.width > 600) this.drawDMI(v, info); else this.drawSpeedo(v, info); if (this.brakeG) this.drawBrake(ph); if (this.mfd1) this.drawEbula(info); if (this.mfd2) this.drawStatus(D, info); if (this.lamps) this.drawLamps(D, info);
     if (this.gsmr) this.drawGsmr(info);

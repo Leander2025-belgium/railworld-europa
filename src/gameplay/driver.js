@@ -13,6 +13,7 @@ import { targetsAhead, currentLimit, aiControl, limitAt } from '../traffic/drive
 import { estimateStops } from './eta.js';
 import { DriveReport } from './scoring.js';
 import { Startup, levelOf } from './coldStart.js';
+import { CabClimate } from './hvac100.js';
 import { buildConsist, CouplerChain, trackIrregularity, switchShock } from '../physics/consist.js';
 import { audio } from '../audio/audio.js';
 import { clamp, fmtTime, bus } from '../core/util.js';
@@ -24,6 +25,9 @@ export function installDriver(game) {
   const loco = ['loco', 'tgv'].includes(game.views.get(sim.id)?.cars[0].T.cab) || spec.cab === 'loco' || spec.cab === 'tgv';
   // 9.2: moeilijkheidsgraad Beginner / Normaal / Realistisch / Expert; Realistisch en Expert starten vanuit standby / koud
   const level = levelOf(diff), startup = new Startup(level, spec.traction); game.startup = startup;
+  // 10.0: cabineklimaat (verwarming/ventilatie/airco + voorruitaanslag); koude trein (expert) start op buitentemperatuur en 'uit'
+  const climate = game.climate = new CabClimate({ outside: game.weather.temperature?.(((game.time / 3600) % 24 + 24) % 24) ?? 12, mode: level === 'expert' ? 'off' : 'auto', cars: (spec.formation || []).length || 1 });
+  if (level !== 'expert') climate.T = 20;
   const cold = startup.manual;
   const D = game.D = { master: 0, traction: 0, brake: cold ? 0.6 : 0.3, ed: 0, reverser: cold ? 0 : 1, mainSwitch: !cold, panto: !cold, lights: 1, dim: 1, wipers: 0, doorRelease: 0, afb: false, afbSet: 80, cabLight: false, cutoff: 0.6, emergencyLever: false, sanding: false };
   if (spec.traction !== 'electric') { D.panto = false; D.mainSwitch = spec.traction === 'diesel' ? !cold : true; }
@@ -144,7 +148,8 @@ export function installDriver(game) {
     firing: () => { if (sim.boiler) { sim.boiler.autoFireman = false; sim.boiler.firing = clamp(sim.boiler.firing + 0.15, 0, 1); say('msg.firing', { v: Math.round(sim.boiler.firing * 100) }); } },
     autoFireman: () => { if (sim.boiler) { sim.boiler.autoFireman = !sim.boiler.autoFireman; say(sim.boiler.autoFireman ? 'msg.fireAuto' : 'msg.fireManual'); } },
     regulator: (dv) => { D.traction = clamp(D.traction + dv, 0, 1); }, cutoff: (dv) => { D.cutoff = clamp(D.cutoff + dv, -1, 1); },
-    sanding: () => { D.sanding = !D.sanding; }
+    sanding: () => { D.sanding = !D.sanding; },
+    hvac: () => { const m = climate.cycle(); audio.click(0.12, 0.8); say('msg.hvac.' + m); }, hvacUp: () => { climate.setSetpoint(climate.setpoint + 1); say('msg.hvacSet', { v: climate.setpoint }); }, hvacDown: () => { climate.setSetpoint(climate.setpoint - 1); say('msg.hvacSet', { v: climate.setpoint }); } // 10.0
   };
   // sandbox/tests: beveiliging en noodrem terugzetten na een verplaatsing (teleport) van de trein
   // 9.6 GSM-R: cabineradio met de seinpost (oproep via knop/actie 'gsmrCall', automatische meldingen uit de echte toestand)
@@ -208,6 +213,7 @@ export function installDriver(game) {
   // ---- simulatiestap ----
   game.modeStep = (h) => {
     if (finished) return; const ph = sim.phys;
+    { const W = game.weather, hr = ((game.time / 3600) % 24 + 24) % 24; climate.step(h, { outside: W.temperature?.(hr) ?? 12, humid: Math.max(W.s.rain || 0, W.s.snow || 0, (W.wet || 0) * 0.5, W.s.fog || 0), energy: !!startup.powered && !!D.mainSwitch, battery: !!startup.battery, v: ph.v }); ph.hvacKW = climate.kw; } // 10.0
     // invoer → regelaars
     if (!sim.autopilot) {
       let power = 0, brake = D.brake;
@@ -334,7 +340,7 @@ export function installDriver(game) {
       if (I.mouse.down && !game.cabDrag && ctl && !I.mouse.dragging) { if (ctl.type === 'lever') { game.cabDrag = ctl; I.dragCapture = (dx, dy) => { const dv = -dy * 0.006; const id = ctl.id === 'regulator' ? 'traction' : ctl.id; game.driverAction(id, dv); }; } }
       if (I.mouse.clicked && ctl && ctl.type === 'button') game.driverAction(ctl.id);
       if (!I.mouse.down) game.cabDrag = null;
-      const info = { electric: spec.traction === 'electric', phys: ph, pzb: { lamps: pzb.lamps(), waitAck: pzb.waitAck, befehlHeld: pzb.befehlHeld }, nat: nat ? nat.lamps() : null, atp: atpSys, lzb, sifa, limit: game.limitNow || 0, doors: sim.doors, t: game.t, trainId: sim.id, clock: fmtTime(game.time), ebula: ebula(), radio, boiler: sim.boiler, target: nat ? game.atpTarget : null };
+      const info = { electric: spec.traction === 'electric', phys: ph, pzb: { lamps: pzb.lamps(), waitAck: pzb.waitAck, befehlHeld: pzb.befehlHeld }, nat: nat ? nat.lamps() : null, atp: atpSys, lzb, sifa, limit: game.limitNow || 0, doors: sim.doors, t: game.t, trainId: sim.id, clock: fmtTime(game.time), ebula: ebula(), radio, boiler: sim.boiler, target: nat ? game.atpTarget : null, climate: climate.snapshot() };
       cab.speedFac = Math.abs(ph.v) / 40; cab.update(dt, D, info, { rain: game.weather.s.rain, snow: game.weather.s.snow, shelter: game.tunnelF || 0, light: 1 - (game.r.nightF || 0) * 0.6, dark: Math.min(1, Math.max(game.r.nightF || 0, (game.tunnelF || 0) * 0.85)) });
     }
     // cabinebeweging (dwarsversnelling, schokken)
