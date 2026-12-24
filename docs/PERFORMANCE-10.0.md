@@ -50,3 +50,18 @@ meting liep deels gelijktijdig met een andere test en de softwarerenderer domine
 Grafisch → Benchmark → **🚉 Stationstest (±2 min)**; daarna **Frametijden (CSV)** voor de ruwe frametijden per frame
 (`renderer;profiel;scenario;frame;frametijd_ms;cpu_ms`) en *Rapport (JSON)* voor draw calls, driehoeken, geheugen en GPU-naam.
 Deze metingen zijn nog niet uitgevoerd; resultaten worden pas in dit verslag opgenomen wanneer ze op die toestellen gemeten zijn.
+
+## Controle na nachthemel + schaduwen (commits 5f9245b, 1c05dd5)
+
+Zelfde scène (Gent-Sint-Pieters, profiel high, WebGL2, SwiftShader), op dezelfde dag gemeten:
+
+| versie | draw calls | driehoeken |
+|---|---|---|
+| 5a3c0e5 (vóór deze fase) | 2528 | 6,86 M |
+| 1c05dd5 (nachthemel + schaduwen) | 2549 | 6,48 M |
+
+- Hoofdpass per objectgroep identiek (1527 → 1528, verschil = 1 auto). Het verschil van ~20 calls zit in de schaduwpass
+  (vooruit geschoven schaduwvak bevat andere schaduwwerpers).
+- Dezelfde basisversie mat eerder 2480 calls: de meting varieert per run (verkeer, timing) met enkele procenten.
+- Ten opzichte van 9.8 (4559 calls / 14,83 M driehoeken): −44 % draw calls, −56 % driehoeken in deze run.
+  De eerder gerapporteerde −46 % ligt binnen de meetspreiding; in volgende fasen wordt dezelfde vergelijking herhaald.
