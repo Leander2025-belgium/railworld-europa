@@ -28,3 +28,9 @@ test('profielen: SSR vanaf Hoog, niet op batterij/laag/mobiel; adaptieve trap 1 
 test('shader: begrensde lussen en maximale vervaging zitten in de GLSL-code', () => {
   const fs = POST100_GLSL.fragmentShader; assert.match(fs, new RegExp(`i < ${SSR_STEPS}`)); assert.match(fs, new RegExp(`i < ${MB_SAMPLES}`)); assert.match(fs, new RegExp(MB_MAX.toFixed(3).replace('.', '\\.')));
 });
+test('post100: testhaak mbTestShift geeft vaste sluitertijd (niet overschreven door dt)', () => {
+  const cam = new THREE.PerspectiveCamera(60, 1.6, 0.1, 1000); cam.updateMatrixWorld(); cam.updateProjectionMatrix();
+  const r = { camera: cam, g: { motionBlur: true }, frameDt: 0.1, wetF: 0, mbTestShift: new THREE.Vector3(0, 0, -0.74) }, out = {};
+  postParams(r, { motionBlur: 'normal' }, out); postParams(r, { motionBlur: 'normal' }, out);
+  assert.equal(out.shutter, 1); assert.equal(out.mbNow, 1);
+});

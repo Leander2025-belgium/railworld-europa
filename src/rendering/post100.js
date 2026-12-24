@@ -28,6 +28,10 @@ export function postParams(r, s, out = {}) {
   if (!out.lastPos || jump > 60 * dt + 5 || r.paused) { out.prevVP.copy(out.curVP); out.mbNow = 0; } else out.mbNow = out.mb;
   // vervaging = verschuiving over 1/60 s (sluitertijd), onafhankelijk van de framerate
   out.shutter = (1 / 60) / dt;
+  // testhaak (alleen e2e): vaste camerabeweging per frame (wereldverschuiving in m) op een stilstaand beeld, zodat 'met' en 'zonder'
+  // vervaging exact hetzelfde beeld tonen. Niet gebruikt in het spel.
+  if (r.mbTestShift) { const m = (out._m = out._m || new THREE.Matrix4()).copy(cam.matrixWorld); m.elements[12] -= r.mbTestShift.x; m.elements[13] -= r.mbTestShift.y; m.elements[14] -= r.mbTestShift.z;
+    out.prevVP.multiplyMatrices(cam.projectionMatrix, m.invert()); out.mbNow = out.mb; out.shutter = 1; }
   out.lastPos = (out.lastPos || new THREE.Vector3()).copy(p);
   // eigen trein (rendercoördinaten, door de game gezet): TP_N punten; zonder trein ver weg plaatsen
   out.tp = out.tp || Array.from({ length: TP_N }, () => new THREE.Vector3()); const T = r.trainPts;
