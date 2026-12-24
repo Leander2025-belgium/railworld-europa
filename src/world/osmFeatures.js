@@ -10,6 +10,7 @@ import { getSet } from '../rendering/textures.js';
 import { waterNormal } from '../rendering/water98.js';
 import { WIND } from './vegetation.js';
 import { scannedMaterial } from '../rendering/scanned.js';
+import { lightVolumeGeometry, lightVolumeMaterial } from '../rendering/lightVolume.js'; // 10.0
 import { spawnRoadTraffic, ROAD_CLASS } from './roadTraffic.js';
 import { LC, regionOf } from './landcover.js';
 import { regionAtS } from './continental.js';
@@ -125,10 +126,11 @@ function addLamps(group, acc, bx, bz) {
   if (!acc.length) return; const A = lampAssets(), n = acc.length, M4 = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(), one = new THREE.Vector3(1, 1, 1), v = new THREE.Vector3();
   const mk = (geo, mat) => { const im = new THREE.InstancedMesh(geo, mat, n); im.name = 'streetlamps'; return im; };
   const pole = mk(A.pole, A.poleM), arm = mk(A.arm, A.poleM), lum = mk(A.lum, A.head), pool = mk(A.disc, A.pool); pool.renderOrder = 2; pool.frustumCulled = true;
+  const vol = mk(lightVolumeGeometry(), lightVolumeMaterial()); vol.name = 'lightVolumes'; vol.renderOrder = 3; vol.castShadow = vol.receiveShadow = false; // 10.0 lichtkegels
   acc.forEach(([x, y, z, , side, tx, tz], i) => { const yaw = Math.atan2(side * tx, side * tz); // lokale +x (arm) wijst naar de straat
-    e.set(0, yaw, 0); q.setFromEuler(e); M4.compose(v.set(x - bx, y, z - bz), q, one); pole.setMatrixAt(i, M4); arm.setMatrixAt(i, M4); lum.setMatrixAt(i, M4);
+    e.set(0, yaw, 0); q.setFromEuler(e); M4.compose(v.set(x - bx, y, z - bz), q, one); pole.setMatrixAt(i, M4); arm.setMatrixAt(i, M4); lum.setMatrixAt(i, M4); vol.setMatrixAt(i, M4);
     M4.compose(v.set(x - bx + tz * side * 1.4, y + 0.08, z - bz - tx * side * 1.4), q, one); pool.setMatrixAt(i, M4); });
-  for (const m of [pole, arm, lum, pool]) { m.instanceMatrix.needsUpdate = true; m.computeBoundingSphere?.(); group.add(m); }
+  for (const m of [pole, arm, lum, pool, vol]) { m.instanceMatrix.needsUpdate = true; m.computeBoundingSphere?.(); group.add(m); }
 }
 
 function roadTex(major) { // u: dwars (0..1), v: langs (per 12 m)

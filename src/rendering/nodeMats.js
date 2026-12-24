@@ -14,6 +14,7 @@ import { WIND } from '../world/vegetation.js';
 import { FX } from '../weather/surfaceFx.js';
 import { GRIME } from './grime.js';
 import { terrainDetail, TD_TILE } from './terrainDetail.js';
+import { LV } from './lightVolume.js';
 
 const { float, vec2, vec3, vec4, int, ivec2, mix, smoothstep, clamp, fract, sin, cos, dot, floor, mod, pow, abs, max, min, normalize, length, select, step, texture, textureLoad, uniform } = T;
 
@@ -158,7 +159,7 @@ function grimeLayer(kind, col, rough) {
   return { col: mix(col, vec3(0.17, 0.14, 0.11), g), rough: mix(rough, 0.85, g.mul(0.8)) };
 }
 // ---------------------------------------------------------------- omzetting
-export function needsNode(m) { const u = m?.userData; return !!(u && !m.isNodeMaterial && (u.tri || u.td || u.lt || u.fx || u.wind || u.uvScale || u.water || u.grime || u.winCut)); }
+export function needsNode(m) { const u = m?.userData; return !!(u && !m.isNodeMaterial && (u.tri || u.td || u.lt || u.fx || u.wind || u.uvScale || u.water || u.grime || u.winCut || u.lightVol)); }
 export function toNodeMaterial(m) {
   const u = m.userData, n = copyMat(m);
   // kleur
@@ -187,6 +188,8 @@ export function toNodeMaterial(m) {
     n.colorNode = vec4(texture(m.map, suv).rgb.mul(uniform(n.color)), T.materialOpacity); // gevelkaart met geschaalde UV × kleur (instantiekleur volgt automatisch)
     if (m.emissiveMap) n.emissiveNode = texture(m.emissiveMap, suv).rgb.mul(uniform(n.emissive)).mul(uniform(0).onRenderUpdate(() => n.emissiveIntensity)); }
   if (u.water && m.normalMap) { const wt = live(WIND.time); const wuv = T.positionLocal.xz.mul(0.06).add(vec2(wt.mul(0.012), wt.mul(0.007))); /* 9.8: bewegende golven (zelfde als GLSL) */ n.normalNode = T.normalMap(texture(m.normalMap, wuv), uniform(m.normalScale)); }
+  if (u.lightVol) { const e = pow(abs(dot(normalize(T.normalView), normalize(T.positionView.negate()))), LV.EDGE), vh = clamp(T.uv().y, 0, 1); // 10.0 lichtkegels (lightVolume.js)
+    const h = pow(vh.mul(0.8).add(0.2), LV.H).mul(smoothstep(0, 0.06, vh.oneMinus())); n.opacityNode = live(LV.i).mul(LV.K).mul(e).mul(h); }
   n.needsUpdate = true; return n;
 }
 

@@ -47,6 +47,7 @@ import { PRIO } from '../audio/announcer.js';
 import { gfx, settings, scanRes } from '../core/settings.js';
 import { setNightWindows } from '../world/buildings.js';
 import { setOsmNight } from '../world/osmFeatures.js';
+import { setLightVolumes, lightVolumeIntensity } from '../rendering/lightVolume.js';
 import { setCityNight } from '../city/cityAssets.js';
 import { setLod1Night } from '../city/architecture.js';
 import { setTextureSize } from '../rendering/textures.js';
@@ -470,6 +471,7 @@ export class Game {
     setNightWindows(Math.max(0, night * 1.3 - 0.1) + (atm.darkness > 0.4 ? 0.3 : 0)); setStationNight(Math.min(1, Math.max(0, night * 1.3 - 0.1) + (atm.darkness > 0.4 ? 0.3 : 0))); setOsmNight(Math.min(0.7, Math.max(0, this.r.nightF * 0.9 - 0.05) + (atm.darkness > 0.4 ? 0.2 : 0))); { const cf = Math.min(1, Math.max(0, this.r.nightF * 1.1 - 0.05) + (atm.darkness > 0.4 ? 0.25 : 0)); setCityNight(cf); setLod1Night(cf); } /* 9.3 stadslaag */ /* 9.0: ook de echte OSM-gebouwen (werd nooit aangeroepen) */ TRAIN_GLASS.emissiveIntensity = Math.max(night * 0.5 + atm.darkness * 0.2, (this.tunnelF || 0) * 0.45); /* 9.6.2: binnenverlichting ook in tunnels zichtbaar */
     mat('lampWarm').emissiveIntensity = night * 2.5;
     // natheid: wegen/perrons glanzender
+    { const W = this.weather.s || {}; setLightVolumes(settings.lightVolumes === false || this.r?.g?.lightVolumes === false ? 0 : lightVolumeIntensity(this.r?.nightF || 0, W.fog || 0, W.rain || 0, W.snow || 0)); } // 10.0 lichtkegels in mist/regen
     const wet = this.weather.wet; if (this.r) this.r.wetF = Math.max(wet, this.weather.s?.rain ? 0.3 : 0); for (const k of ['paving', 'asphalt', 'concrete']) { const m = mat(k); m.roughness = 1 - wet * 0.55; } { const rm = mat('rail'); rm.roughness = 0.38 - wet * 0.22; } /* 9.6.2: natte spoorstaven spiegelen de koplampen */
     for (const k of ['paving', 'asphalt', 'concrete']) applySurfaceFx(mat(k), { puddle: true }); applySurfaceFx(this.world.terrainMat, { puddle: true }); for (const k of ['ballast', 'sleepers', 'concreteDark', 'tactile', 'brick', 'plaster', 'roofTiles', 'wood', 'noiseWall']) applySurfaceFx(mat(k)); /* 9.7: natte materialen + sneeuw */ updateSurfaceFx(this.weather, this.time, this.r.nightF || 0); setGrime(this.cfg.grime ?? settings.trainGrime ?? 0.35); // 7.x: plassen + sneeuwophoping
     this.flashLight.intensity = this.weather.flash * 3;
