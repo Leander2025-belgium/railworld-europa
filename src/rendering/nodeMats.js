@@ -190,6 +190,8 @@ export function toNodeMaterial(m) {
   else if (u.wind) { const amp = float(u.wind), wind = live(WIND.strength), tm = live(WIND.time); const p = T.positionLocal; const hgt = max(p.y.sub(u.windLeafy ? 2.0 : 1.5), 0);
     const ph = tm.mul(1.7).add(float(T.instanceIndex).mul(0.37));
     n.positionNode = p.add(vec3(sin(ph).mul(hgt).mul(0.018).mul(wind).mul(amp).add(sin(ph.mul(3.1).add(p.x)).mul(0.03).mul(wind).mul(amp)), 0, cos(ph.mul(0.8)).mul(hgt).mul(0.012).mul(wind).mul(amp))); }
+  if (u.windLeafy && m.map && m.alphaTest > 0) { const uv0 = T.uv().mul(256), dd = max(length(T.dFdx(uv0)), length(T.dFdy(uv0))); // 10.0: alfa-behoud over mipniveaus (= ALPHA_MIP in trees.js);
+    n.opacityNode = texture(m.map).a.mul(T.materialOpacity).mul(T.log2(max(dd, 1)).mul(0.38).add(1)); } // geldt ook in de schaduwpass → volle boomkruinschaduwen
   if (u.uvScale && m.map) { const [bay, floorH] = u.uvScale; const is = T.attribute('iScale', 'vec3'); const nl = T.normalLocal;
     const horiz = select(abs(nl.x).greaterThan(0.5), is.z, is.x); const suv = T.uv().mul(vec2(horiz.div(bay).mul(0.25), is.y.div(floorH).mul(0.25)));
     n.colorNode = vec4(texture(m.map, suv).rgb.mul(uniform(n.color)), T.materialOpacity); // gevelkaart met geschaalde UV × kleur (instantiekleur volgt automatisch)

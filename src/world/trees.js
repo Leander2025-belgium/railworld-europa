@@ -150,7 +150,15 @@ function buildTree(kind, seed, lod) {
 // ---------------------------------------------------------------- materialen met wind
 function windMat(m, amp, leafy) {
   m.userData.wind = amp; m.userData.windLeafy = !!leafy; // 9.0: WebGPU-omzetting (nodeMats)
-  m.onBeforeCompile = (sh) => {
+  m.onBeforeCompile = windShader(amp, leafy);
+  m.customProgramCacheKey = () => 'tree' + amp + leafy;
+  // 10.0: eigen schaduwmateriaal voor bladeren. De schaduwcamera ziet de bladkaart op een grof mipniveau, waar de gemiddelde
+  // alfa onder de alfatest zakt: zonder dit wierpen bomen (o.a. populieren) vrijwel geen schaduw. Zelfde wind + alfa-behoud.
+  if (leafy) { const d = new THREE.MeshDepthMaterial(); d.onBeforeCompile = windShader(amp, true); d.customProgramCacheKey = () => 'treeDepth' + amp; m.userData.depthMat = d; }
+  return m;
+}
+function windShader(amp, leafy) {
+  return (sh) => {
     sh.uniforms.uTime = WIND.time; sh.uniforms.uWind = WIND.strength;
     sh.vertexShader = 'uniform float uTime; uniform float uWind;\n' + sh.vertexShader.replace('#include <begin_vertex>', `#include <begin_vertex>
       #ifdef USE_INSTANCING
@@ -165,7 +173,6 @@ function windMat(m, amp, leafy) {
       ${leafy ? 'transformed += normal * sin(uTime * 6.0 + position.x * 3.1 + position.y * 2.3) * 0.05 * uWind;' : ''}`);
     if (leafy) alphaMip(sh);
   };
-  m.customProgramCacheKey = () => 'tree' + amp + leafy; return m;
 }
 // alfa-behoud over mipniveaus: voorkomt dat bladkaarten op afstand 'kaal' worden door de alfatest
 const ALPHA_MIP = `#ifdef USE_MAP
@@ -221,7 +228,7 @@ export function buildTreeInstances(lib, list, lod, group, disposables) {
     else { const geo = K.variants[+v][lod ? 'lod1' : 'lod0']; parts.push([geo.wood, K.wood]); if (!K.bare) parts.push([geo.leaves, K.leaf]); }
     for (const [geo, mat] of parts) {
       const im = new THREE.InstancedMesh(geo, mat, L.length); im.name = 'trees'; L.forEach((t, i) => { Q.setFromAxisAngle(THREE.Object3D.DEFAULT_UP, t.rot); S.set(t.scale, t.scale * t.sy, t.scale); P.set(t.x, t.y, t.z); M.compose(P, Q, S); im.setMatrixAt(i, M); if (mat !== K.wood) im.setColorAt(i, C.setRGB(t.col[0], t.col[1], t.col[2])); });
-      im.castShadow = lod < 2; im.receiveShadow = true; im.computeBoundingSphere(); group.add(im); out.push(im);
+      im.castShadow = lod < 2; if (mat.userData.depthMat) im.customDepthMaterial = mat.userData.depthMat; im.receiveShadow = true; im.computeBoundingSphere(); group.add(im); out.push(im);
     }
   }
   return out;

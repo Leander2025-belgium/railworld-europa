@@ -14,6 +14,7 @@ import { POST100_GLSL, postParams, postAfter } from './post100.js';
 import { clamp, lerp } from '../core/util.js';
 import { GODRAY_GLSL, godrayParams, bloomCap } from './godrays.js';
 import { NIGHT_GLSL, nightSky, moonLight } from './nightSky.js';
+import { shadowCenter } from './shadows.js';
 import { SKYPASS_FS, ATMO_GLSL, OVB, atmosphereJS, sunTransmitJS, FOGH, installHeightFog } from './atmosphere.js';
 
 const SKY_VS = `varying vec3 vDir; void main(){ vDir = normalize(position); vec4 p = modelViewMatrix*vec4(position,1.0); gl_Position = projectionMatrix*p; gl_Position.z = gl_Position.w; }`;
@@ -129,7 +130,7 @@ export class Renderer {
     const g = gfx(), r = this.renderer; this.g = g;
     this.resScale = this.resScale || 1; r.setPixelRatio(Math.min(devicePixelRatio || 1, g.pixelRatio) * this.resScale); r.setSize(innerWidth, innerHeight, false);
     r.shadowMap.enabled = g.shadows > 0; this.sun.castShadow = g.shadows > 0;
-    if (g.shadows) { this.sun.shadow.mapSize.set(g.shadows, g.shadows); if (this.sun.shadow.map) { this.sun.shadow.map.dispose(); this.sun.shadow.map = null; } const ext = g.shadows >= 4096 ? 160 : g.shadows >= 2048 ? 120 : 80; Object.assign(this.sun.shadow.camera, { left: -ext, right: ext, top: ext, bottom: -ext, near: 1, far: 1500 }); this.sun.shadow.camera.updateProjectionMatrix(); }
+    if (g.shadows) { this.sun.shadow.mapSize.set(g.shadows, g.shadows); if (this.sun.shadow.map) { this.sun.shadow.map.dispose(); this.sun.shadow.map = null; } const ext = this._shExt = g.shadows >= 4096 ? 160 : g.shadows >= 2048 ? 120 : 80; Object.assign(this.sun.shadow.camera, { left: -ext, right: ext, top: ext, bottom: -ext, near: 1, far: 1500 }); this.sun.shadow.camera.updateProjectionMatrix(); }
     this.camera.far = g.view + 3000; this.camera.updateProjectionMatrix();
     this.setupPhysSky(g);
     if (this.composer) { this.composer.renderTarget1.dispose(); this.composer.renderTarget2.dispose(); this.composer = null; }
@@ -228,7 +229,9 @@ export class Renderer {
   }
   // 10.0: nachthemel bijwerken (maan, sterren) uit nightSky(); ook gebruikt door rendererGPU (zelfde uniforms)
   setNightSky(ns) { const U = this.skyU; U.uSkyR0.value.fromArray(ns.rows[0]); U.uSkyR1.value.fromArray(ns.rows[1]); U.uSkyR2.value.fromArray(ns.rows[2]); U.moonDir.value.fromArray(ns.moon); U.moonSun.value.fromArray(ns.sun); U.moonIllum.value = ns.illum; this.moonL = moonLight(ns); this.night = ns; }
-  followSun(target) { const d = this.skyU.sunDir.value, m = this.skyU.moonDir.value; const p = d.y > 0.02 ? d : m.y > 0.08 ? m : new THREE.Vector3(-d.x, 0.6, -d.z).normalize(); /* 's nachts: schaduwen van de maan */ this.sun.position.copy(target).addScaledVector(p, 600); this.sun.target.position.copy(target); this.sun.target.updateMatrixWorld(); }
+  followSun(target) { const d = this.skyU.sunDir.value, m = this.skyU.moonDir.value; const p = d.y > 0.02 ? d : m.y > 0.08 ? m : new THREE.Vector3(-d.x, 0.6, -d.z).normalize(); /* 's nachts: schaduwen van de maan */ const g = this.g || {}, ext = this._shExt || 120, D = this._camDir || (this._camDir = new THREE.Vector3()); this.camera.getWorldDirection(D);
+    const c = g.shadows ? shadowCenter(target, D, p, ext, g.shadows) : target; /* 10.0: vooruit geschoven + texel-stabiel (shadows.js) */
+    this.sun.target.position.set(c.x, c.y, c.z); this.sun.position.copy(this.sun.target.position).addScaledVector(p, 600); this.sun.target.updateMatrixWorld(); }
   // 8.0 (P3): scherptediepte voor de fotomodus. Eigen composer (RenderPass + Bokeh + Output), los van het grafische profiel.
   setDof(o) { this.dof = o && o.on ? o : null; }
   dofComposer() {
