@@ -35,7 +35,7 @@ df -h /srv/railworld                                        # minstens 3 GiB vri
 **Manier A – met git** (zoals bij eerdere updates):
 ```bash
 cd ~/railworld-europa
-git fetch origin --tags && git checkout v9.8.0             # vaste tag, niet "main"
+git fetch origin && git checkout 0c7ec84d15c5              # vaste 9.8-commit op main (er zijn nog geen tags)
 sudo ./deploy/scripts/update.sh                            # databasedump → nieuwe release → gezondheidscontrole; bij een fout automatisch terug
 ```
 
@@ -74,11 +74,11 @@ Er is geen migratie, dus de database blijft zoals ze is. De 9.7.1-release blijft
 (`update.sh --keep`, standaard 3).
 
 **Is die release al opgeruimd?** Dan staat 9.7.1 volledig klaar als herstelversie:
-- git-tag `v9.7.1` en branch `continuous-journey-971`;
+- commit `c3cdf43` (branch `continuous-journey-971`);
 - de concept-release met `RAILWORLD-EUROPE-9.7.1-FULL.zip`.
 
 ```bash
-cd ~/railworld-europa && git fetch --tags && git checkout v9.7.1 && sudo ./deploy/scripts/update.sh
+cd ~/railworld-europa && git fetch origin && git checkout c3cdf43330ec && sudo ./deploy/scripts/update.sh
 ```
 
 ## 5. Later: de resterende OSM-routes zonder volledige release
@@ -86,12 +86,12 @@ In 9.8 hebben 98 van de 178 routebestanden OSM-kilometerpalen en -wissels. De re
 Overpass-servers op 22-12-2026 in storing waren. Je kunt ze later bijwerken zonder nieuwe versie van de game:
 
 1. **Importeren (GitHub Actions, nooit op `main`):**
-   - maak een databranch vanaf de tag: `git checkout -b routedata-98 v9.8.0 && git push -u origin routedata-98`;
+   - maak een databranch vanaf de tag: `git checkout -b routedata-98 0c7ec84d15c5 && git push -u origin routedata-98`;
    - voeg op die branch een regel toe aan `tools/osm/import-request.txt` en push; de workflow "Infra: OSM trackside import" haalt de ontbrekende routes op en commit per 10 routes.
-2. **Pakket maken:** Actions → "Routegegevens: pakket" → branch `routedata-98`, basis `v9.8.0`. Het resultaat is een workflow-artefact
+2. **Pakket maken:** Actions → "Routegegevens: pakket" → branch `routedata-98`, basis `0c7ec84d15c5` (de 9.8-commit). Het resultaat is een workflow-artefact
    `RAILWORLD-EUROPE-9.8.0-ROUTEDATA-<datum>.zip` met `.sha256`. Het pakket:
    - bevat alleen `data/routes/<id>.json` en `data/packs/manifest.json`, met `ROUTEDATA.json` (lijst met SHA-256) en `SHA256SUMS`;
-   - wordt **geweigerd** als er sinds `v9.8.0` iets anders dan routegegevens veranderd is. Code, modellen of servercode = volledige release.
+   - wordt **geweigerd** als er sinds die basis iets anders dan routegegevens veranderd is. Code, modellen of servercode = volledige release.
 3. **Op de server installeren:**
    ```bash
    unzip -q RAILWORLD-EUROPE-9.8.0-ROUTEDATA-<datum>.zip -d /tmp/rd
@@ -106,7 +106,7 @@ Overpass-servers op 22-12-2026 in storing waren. Je kunt ze later bijwerken zond
 
    Terugdraaien: `sudo /srv/railworld/scripts/rollback.sh <vorige release-id>` (het script toont de id).
    Elke routegegevens-update is een eigen release. Ze telt mee voor `update.sh --keep` (standaard 3). Na een volgende volledige
-   update kan een oudere release dus sneller opgeruimd worden; 9.7.1 blijft via tag `v9.7.1` altijd herstelbaar.
+   update kan een oudere release dus sneller opgeruimd worden; 9.7.1 blijft via commit `c3cdf43` (branch `continuous-journey-971`) altijd herstelbaar.
 4. **Lokaal (uitgepakt ZIP op Mac of pc):**
    ```bash
    node tools/routedata/routedata.mjs apply <uitgepakte pakketmap>

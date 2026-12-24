@@ -2,7 +2,7 @@
 // Een pakket bevat alleen data/routes/<id>.json + data/packs/manifest.json (nieuwe SHA-256's, zodat gecachte wereldpakketten
 // in browsers automatisch bijwerken), met ROUTEDATA.json (basisversie, commits, bestandslijst met SHA-256) en SHA256SUMS.
 //
-//   node tools/routedata/routedata.mjs build --base v9.8.0 [--out <map>]   pakket maken uit de huidige checkout t.o.v. de basis-tag
+//   node tools/routedata/routedata.mjs build --base <commit|tag> [--out <map>]  pakket maken t.o.v. de basis (standaard de 9.8-commit)
 //   node tools/routedata/routedata.mjs verify <pakketmap>                    pakket controleren (hashes, alleen toegestane bestanden)
 //   node tools/routedata/routedata.mjs apply <pakketmap> [--game <map>]     lokaal installeren (uitgepakte ZIP op Mac/pc), met back-up
 //   node tools/routedata/routedata.mjs rollback <back-upmap> [--game <map>] back-up terugzetten
@@ -84,7 +84,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(new URL(im
   const [cmd, arg] = process.argv.slice(2); const opt = (k, d) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : d; };
   const game = path.resolve(opt('--game', ROOT));
   try {
-    if (cmd === 'build') { const r = build({ base: opt('--base', 'v9.8.0'), out: opt('--out') }); console.log(`pakket: ${r.dir}\n${r.routes.length} routes, ${r.files.length} bestanden (basis ${r.baseVersion} ${r.baseRef})`); }
+    if (cmd === 'build') { const r = build({ base: opt('--base', '0c7ec84d15c50c23f5a69156b74cce0169148c68'), out: opt('--out') }); console.log(`pakket: ${r.dir}\n${r.routes.length} routes, ${r.files.length} bestanden (basis ${r.baseVersion} ${r.baseRef})`); }
     else if (cmd === 'verify') { const m = verify(path.resolve(arg)); console.log(`OK: ${m.routes.length} routes voor ${m.baseVersion}`); }
     else if (cmd === 'apply') { const r = apply(path.resolve(arg), game); console.log(`geïnstalleerd: ${r.routes.length} routes (${r.files} bestanden)\nterugzetten: node tools/routedata/routedata.mjs rollback "${r.backup}"`); }
     else if (cmd === 'rollback') { const r = rollback(path.resolve(arg), game); console.log(`teruggezet: ${r.restored} bestanden, ${r.removed} verwijderd`); }

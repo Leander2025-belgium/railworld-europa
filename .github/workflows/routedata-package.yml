@@ -7,8 +7,8 @@ on:
   workflow_dispatch:
     inputs:
       base:
-        description: Basis-tag (de geïnstalleerde volledige versie)
-        default: v9.8.0
+        description: Basis (commit of tag van de geïnstalleerde volledige versie)
+        default: '0c7ec84d15c50c23f5a69156b74cce0169148c68'
         required: true
 permissions:
   contents: read
