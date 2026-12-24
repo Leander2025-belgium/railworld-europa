@@ -103,7 +103,14 @@ export const LANDMARKS7 = {
       centre: { w: 26, h: 19 }, towers: [{ at: 0, h: 40, w: 8, d: 13, clock: true, spire: 10, copperSpire: true }, { at: -0.86, h: 21, w: 7, spire: 7 }, { at: 0.86, h: 21, w: 7, spire: 7 }] }); }) },
   // Brugge: één lange rode stalen kap over alle sporen, laag glazen stationsgebouw
   'brugge': { canopy: 'hall', reach: 110, lat: 90, noBuilding: true, build: (sv) => std(sv, 'brugge', (B, st) => { const { z0, z1 } = extent(st), L = st.platLen * 0.9, red = colorMat(0xb3262b, 0.55, 0.4), y = PH + 9;
-    B.box(red, 0, y, (z0 + z1) / 2, L, 0.6, z1 - z0 + 6); B.box(mat('glass'), 0, y + 0.4, (z0 + z1) / 2, L, 0.05, (z1 - z0) * 0.3);
+    /* 10.0: geen massieve rode plaat meer maar een leesbare staalconstructie: rode hoofdliggers (6 m), langsgordingen en randbalken,
+       lichtgrijze dakplaten met twee doorlopende glasstroken (daglicht op de perrons). Zelfde omhullende als voorheen. */
+    const zc = (z0 + z1) / 2, W = z1 - z0 + 6, za = zc - W / 2, deck = colorMat(0xc4c7ca, 0.6, 0.35);
+    const strips = [[0, 0.2, deck], [0.2, 0.32, mat('glass')], [0.32, 0.68, deck], [0.68, 0.8, mat('glass')], [0.8, 1, deck]];
+    for (const [f0, f1, m] of strips) B.box(m, 0, y + 0.3, za + W * (f0 + f1) / 2, L, m === deck ? 0.1 : 0.04, W * (f1 - f0));
+    for (const zz of [za + 0.15, za + W - 0.15]) B.box(red, 0, y + 0.05, zz, L, 0.75, 0.3); // randbalken
+    for (const f of [0.2, 0.32, 0.5, 0.68, 0.8]) B.box(red, 0, y + 0.1, za + W * f, L, 0.32, 0.18); // langsgordingen langs de glasstroken
+    for (let x = -L / 2; x <= L / 2 + 0.01; x += 6) B.box(red, x, y - 0.05, zc, 0.28, 0.6, W); // hoofdliggers
     for (let x = -L / 2 + 8; x <= L / 2 - 8; x += 24) for (const pl of st.platforms) { const zc = (pl.lat0 + pl.lat1) / 2; B.beam(red, [x, PH, zc], [x - 3, y, zc], 0.4); B.beam(red, [x, PH, zc], [x + 3, y, zc], 0.4); }
     buildBrugge40(B, sv, { z0, z1, len: 110, dep: 18 }); /* 9.3 Stations 4.0: nieuw gebouw (zelfde anker en knopen als het 7.0-blok) */ }) },
   // Leuven: klassiek stenen gebouw met middenpaviljoen en uurwerk; moderne gebogen glazen kappen
