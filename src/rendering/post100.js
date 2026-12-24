@@ -23,23 +23,31 @@ export function postParams(r, s, out = {}) {
   out.mb = (MB_LEVELS[s.motionBlur] ?? MB_LEVELS.subtle) * (r.g?.motionBlur ? 1 : 0);
   out.prevVP = out.prevVP || new THREE.Matrix4(); out.curVP = out.curVP || new THREE.Matrix4(); out.invVP = out.invVP || new THREE.Matrix4();
   cam.updateMatrixWorld(); out.curVP.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse); out.invVP.copy(out.curVP).invert();
-  // eerste frame, camerasprong (teleport, camerawissel) of pauze: geen vervaging
-  const p = cam.position, jump = out.lastPos ? out.lastPos.distanceTo(p) : Infinity, dt = Math.max(1e-3, Math.min(0.1, r.frameDt ?? 1 / 60));
-  if (!out.lastPos || jump > 60 * dt + 5 || r.paused) { out.prevVP.copy(out.curVP); out.mbNow = 0; } else out.mbNow = out.mb;
-  // vervaging = verschuiving over 1/60 s (sluitertijd), onafhankelijk van de framerate
-  out.shutter = (1 / 60) / dt;
+  // 10.0: vervaging = cameraverplaatsing over een vaste sluitertijd van 1/60 s, afgeleid uit de camerasnelheid: verplaatsing en
+  // rotatie gedeeld door de simulatietijd sinds het vorige gerenderde frame (r.simAcc, opgeteld door de game; ook over frames die
+  // de renderer oversloeg omdat de GPU-wachtrij bezet was). Zo hangt de vervaging niet af van de framerate of van overgeslagen
+  // frames. Eerste frame, teleport/camerawissel (> 400 m/s) of pauze: geen vervaging.
+  const acc = r.simAcc; r.simAcc = 0; const step = Math.max(1e-3, acc > 0 ? acc : (r.frameDt ?? 1 / 60));
+  const wp = out._wp || (out._wp = new THREE.Vector3()), wq = out._wq || (out._wq = new THREE.Quaternion()), ws = out._ws || (out._ws = new THREE.Vector3());
+  cam.matrixWorld.decompose(wp, wq, ws); const jump = out.lastPos ? out.lastPos.distanceTo(wp) : Infinity;
+  out.camV = Number.isFinite(jump) ? jump / step : 0;
+  if (!out.lastPos || out.camV > 400 || r.paused) { out.prevVP.copy(out.curVP); out.mbNow = 0; }
+  else { const f = (1 / 60) / step, pp = (out._pp3 || (out._pp3 = new THREE.Vector3())).copy(wp).sub(out.lastPos).multiplyScalar(-f).add(wp);
+    const pq = (out._pq || (out._pq = new THREE.Quaternion())).copy(wq).slerp(out.lastQ, Math.min(1, f)); const m = (out._pm || (out._pm = new THREE.Matrix4())).compose(pp, pq, ws);
+    out.prevVP.multiplyMatrices(cam.projectionMatrix, m.invert()); out.mbNow = out.mb; }
+  out.shutter = 1;
   // testhaak (alleen e2e): vaste camerabeweging per frame (wereldverschuiving in m) op een stilstaand beeld, zodat 'met' en 'zonder'
   // vervaging exact hetzelfde beeld tonen. Niet gebruikt in het spel.
   if (r.mbTestShift) { const m = (out._m = out._m || new THREE.Matrix4()).copy(cam.matrixWorld); m.elements[12] -= r.mbTestShift.x; m.elements[13] -= r.mbTestShift.y; m.elements[14] -= r.mbTestShift.z;
     out.prevVP.multiplyMatrices(cam.projectionMatrix, m.invert()); out.mbNow = out.mb; out.shutter = 1; }
-  out.lastPos = (out.lastPos || new THREE.Vector3()).copy(p);
+  out.lastPos = (out.lastPos || new THREE.Vector3()).copy(wp); out.lastQ = (out.lastQ || new THREE.Quaternion()).copy(wq);
   // eigen trein (rendercoördinaten, door de game gezet): TP_N punten; zonder trein ver weg plaatsen
   out.tp = out.tp || Array.from({ length: TP_N }, () => new THREE.Vector3()); const T = r.trainPts;
   for (let i = 0; i < TP_N; i++) if (T && T.length >= 3 * TP_N) out.tp[i].set(T[3 * i], T[3 * i + 1], T[3 * i + 2]); else out.tp[i].set(1e7, -1e7, 1e7);
   return out;
 }
 // na het renderen: huidige matrix wordt de vorige
-export function postAfter(out) { if (out?.prevVP) out.prevVP.copy(out.curVP); }
+export function postAfter(out) { /* 10.0: prevVP wordt per frame uit de camerasnelheid berekend (postParams) */ }
 
 const COMMON = `
   vec3 worldAt(vec2 uv, float d) { vec4 c = vec4(uv * 2.0 - 1.0, d * 2.0 - 1.0, 1.0); vec4 w = invVP * c; return w.xyz / w.w; }

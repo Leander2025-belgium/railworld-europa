@@ -389,7 +389,7 @@ export class Game {
     this.updateAudio(realDt);
     { const ft = this.focusTrain(); if (ft && this.route) { const T = this.r.trainPts || (this.r.trainPts = new Float32Array(15)), L = ft.len || 100, o = {}; // 10.0: eigen trein voor de bewegingsonscherpte (rendercoördinaten)
       for (let i = 0; i < 5; i++) { const s = ft.sFront - ft.dir * L * i / 4; this.route.pos(s, this.infra.latAt(s, ft.dir, ft.assign), 2, o); T[3 * i] = o.x - ORIGIN.x; T[3 * i + 1] = o.y; T[3 * i + 2] = o.z - ORIGIN.z; } } else this.r.trainPts = null; }
-    this.r.frameDt = realDt; this.r.paused = !!this.paused; // 10.0: bewegingsonscherpte volgt de echte frametijd, niet in pauze
+    this.r.frameDt = realDt; this.r.simAcc = (this.r.simAcc || 0) + realDt; /* opgeteld tot het volgende gerenderde frame (WebGPU kan frames overslaan) */ this.r.paused = !!this.paused; // 10.0: bewegingsonscherpte volgt de echte frametijd, niet in pauze
     this.r.render();
     if (settings.autoSave && performance.now() - this.lastSave > 300000 && /* 9.6.2: elke 5 min */ this.mode !== 'dispatcher' && !this.cfg.exam) { this.lastSave = performance.now(); bus.emit('autosave'); }
   }
