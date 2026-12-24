@@ -63,3 +63,15 @@ test('10.0 Seamless World Engine: voorbereiden pas kort voor het einde van het d
   assert.equal(seamlessDue(36000, 35000, 600), false, 'vertraging schuift het moment op'); assert.equal(seamlessDue(36000, 36100), true, 'al aangekomen');
   assert.equal(seamlessDue(100, 86300), true, 'over middernacht'); assert.equal(seamlessDue(null, 1), false);
 });
+
+test('10.0 opspattend water: alleen op nat spoor en bij snelheid; nevel blijft achter en naast de trein', async () => {
+  const { sprayLevel, Precip } = await import('../src/weather/weather.js');
+  assert.equal(sprayLevel(0.1, 40), 0, 'droog'); assert.equal(sprayLevel(0.9, 3), 0, 'stilstand'); assert.equal(sprayLevel(0.9, 45), 1); assert.ok(sprayLevel(0.5, 20) > 0 && sprayLevel(0.5, 20) < 1);
+  const THREE = await import('three'); const sc = new THREE.Scene(), P = new Precip(sc, 2000), w = { s: { rain: 0, snow: 0, wind: 0 } };
+  const pts = new Float32Array(15); for (let i = 0; i < 5; i++) { pts[3 * i] = -25 * i; pts[3 * i + 1] = 2; } // trein rijdt in +x
+  P.update(0.016, { position: new THREE.Vector3(0, 3, 10) }, w, null, 1, { spray: { pts, v: 44, wet: 0.9 } });
+  const n = P.spray.geometry.instanceCount; assert.ok(n > 50, 'nevel zichtbaar: ' + n); assert.ok(P.spray.visible);
+  let ok = true; for (let i = 0; i < n; i++) { const x = P.prpos[3 * i], y = P.prpos[3 * i + 1], z = P.prpos[3 * i + 2]; if (y < -0.5 || y > 2 || Math.abs(z) < 1.2 || Math.abs(z) > 4 || x > 12) ok = false; }
+  assert.ok(ok, 'laag bij het spoor, naast de trein, niet ver vóór de kop');
+  P.update(0.016, { position: new THREE.Vector3(0, 3, 10) }, w, null, 1, { spray: { pts, v: 44, wet: 0.1 } }); assert.equal(P.spray.geometry.instanceCount, 0); assert.equal(P.spray.visible, false);
+});

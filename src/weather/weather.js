@@ -103,13 +103,13 @@ export function sunDirection(dayOfYear, tSec, lat = 53) {
 export const PRECIP_GLSL = {
   vertexShader: `attribute vec2 corner; attribute vec3 offs; uniform vec3 uR, uA; uniform float uYo; varying vec2 vC;
     void main() { vC = corner; vec3 w = offs + uR * corner.x + uA * (corner.y + uYo); gl_Position = projectionMatrix * viewMatrix * vec4(w, 1.0); }`,
-  fragmentShader: `uniform vec3 uCol; uniform float uOp, uRound, uRing; varying vec2 vC;
+  fragmentShader: `uniform vec3 uCol; uniform float uOp, uRound, uRing, uSoft; varying vec2 vC;
     void main() { float rain = (1.0 - smoothstep(0.15, 0.5, abs(vC.x))) * sin(3.14159 * clamp(vC.y, 0.0, 1.0));
-      float flake = 1.0 - smoothstep(0.18, 0.5, length(vec2(vC.x, vC.y - 0.5)));
+      float fr = length(vec2(vC.x, vC.y - 0.5)), fs = 1.0 - smoothstep(0.0, 0.5, fr); float flake = mix(1.0 - smoothstep(0.18, 0.5, fr), fs * fs, uSoft); // 10.0 uSoft: zachte nevelvlok zonder harde kern
       float ring = (1.0 - smoothstep(0.04, 0.12, abs(length(vec2(vC.x, vC.y - 0.5)) - 0.36))) * step(length(vec2(vC.x, vC.y - 0.5)), 0.5);
       float a = mix(mix(rain, flake, uRound), ring, uRing) * uOp; if (a < 0.01) discard; gl_FragColor = vec4(uCol, a); }`
 };
-function precipUniforms(col, op, round, ring = 0) { return { uR: { value: new THREE.Vector3() }, uA: { value: new THREE.Vector3() }, uYo: { value: 0 }, uCol: { value: new THREE.Color(col) }, uOp: { value: op }, uRound: { value: round }, uRing: { value: ring } }; }
+function precipUniforms(col, op, round, ring = 0) { return { uR: { value: new THREE.Vector3() }, uA: { value: new THREE.Vector3() }, uYo: { value: 0 }, uCol: { value: new THREE.Color(col) }, uOp: { value: op }, uRound: { value: round }, uRing: { value: ring }, uSoft: { value: 0 } }; }
 function precipMesh(scene, max, U, makeMat) {
   const g = new THREE.InstancedBufferGeometry();
   g.setAttribute('position', new THREE.BufferAttribute(new Float32Array([-0.5, 0, 0, 0.5, 0, 0, 0.5, 1, 0, -0.5, 1, 0]), 3)); // alleen voor bounding/telling
@@ -118,6 +118,8 @@ function precipMesh(scene, max, U, makeMat) {
   const mat = makeMat ? makeMat(U) : new THREE.ShaderMaterial({ uniforms: U, ...PRECIP_GLSL, transparent: true, depthWrite: false, side: THREE.DoubleSide });
   const m = new THREE.Mesh(g, mat); m.frustumCulled = false; m.renderOrder = 5; scene.add(m); return { m, offs, a: offs.array };
 }
+// 10.0: sterkte van het opspattende water (0..1): pas vanaf een nat spoor (wet > 0,25) en ca. 30 km/h, vol vanaf ~140 km/h
+export function sprayLevel(wet, v) { const w = Math.min(1, Math.max(0, ((wet || 0) - 0.25) / 0.5)), s = Math.min(1, Math.max(0, (Math.abs(v || 0) - 8) / 30)); return w * s; }
 export class Precip {
   // makeMat: optionele fabriek voor het materiaal (WebGPU: TSL-versie uit nodeMats.precipMaterial met dezelfde uniforms)
   constructor(scene, maxDrops, makeMat = null) {
@@ -128,7 +130,10 @@ export class Precip {
     // 9.0 regenspatten: kleine kringen op de grond rond de camera, elk 0,18 s zichtbaar, telkens op een nieuwe plek (hoogte uit het terrein)
     this.nSpl = Math.min(600, Math.floor(maxDrops / 8)); this.spU = precipUniforms(0xd8e2ea, 0.55, 1, 1); const sp = precipMesh(scene, this.nSpl, this.spU, makeMat);
     this.splash = sp.m; this.sppos = sp.a; this._spo = sp.offs; this.spSlot = new Float32Array(this.nSpl).fill(-1);
-    this.seed = new Float32Array(maxDrops * 3); for (let i = 0; i < this.seed.length; i++) this.seed[i] = Math.random();
+    // 10.0 opspattend water: nevel die de eigen trein op nat spoor opwerpt (zachte ronde vlokken langs de draaistellen)
+    this.nSpr = Math.min(480, Math.max(64, Math.floor(maxDrops / 6))); this.prU = precipUniforms(0xdfe6ec, 0.2, 1); this.prU.uSoft.value = 1; const pr = precipMesh(scene, this.nSpr, this.prU, makeMat);
+    this.spray = pr.m; this.prpos = pr.a; this._pro = pr.offs; this.sprayK = 0;
+    this.seed = new Float32Array(Math.max(maxDrops, this.nSpr) * 3); for (let i = 0; i < this.seed.length; i++) this.seed[i] = Math.random();
     this._q = new THREE.Vector3(); this._u = new THREE.Vector3();
   }
   // cam: camera-object (positie + oriëntatie) of alleen een positie; light: 0..1 helderheid (nacht/bewolking), standaard 1
@@ -150,6 +155,14 @@ export class Precip {
       const ang = h(1) * 6.2832, rr = Math.max(clr, 1.5) + h(2) * 12, x = cp.x + Math.cos(ang) * rr, z = cp.z + Math.sin(ang) * rr, k = i * 3;
       this.sppos[k] = x; this.sppos[k + 1] = opt.ground(x, z) + 0.02; this.sppos[k + 2] = z; }
     this.splash.geometry.instanceCount = nsp; this.splash.visible = nsp > 0; if (nsp) { this._spo.addUpdateRange(0, nsp * 3); this._spo.needsUpdate = true; }
+    // opspattend water: opt.spray = { pts (5 punten langs de trein, 2 m boven het spoor), v (m/s), wet 0..1 }
+    const S = opt.spray, k = S ? sprayLevel(S.wet, S.v) * open : 0; this.sprayK = k; const npr = Math.floor(this.nSpr * k);
+    if (npr) { const P = S.pts, dx = P[0] - P[12], dz = P[2] - P[14], dl = Math.hypot(dx, dz) || 1, fx = dx / dl, fz = dz / dl;
+      for (let i = 0; i < npr; i++) { const a = this.seed[i * 3], b = this.seed[i * 3 + 1], c = this.seed[i * 3 + 2], f = (t / 0.75 + a) % 1, j = (i % 5) * 3, side = c < 0.5 ? -1 : 1;
+        const back = f * S.v * 0.45 + (b - 0.5) * 22, lat = side * (1.3 + f * 1.8 + c * 0.4), m = i * 3; // langs de hele trein, waaiert uit en stijgt op
+        this.prpos[m] = P[j] - fx * back - fz * lat; this.prpos[m + 1] = P[j + 1] - 2.3 + f * 1.6 + b * 0.25; this.prpos[m + 2] = P[j + 2] - fz * back + fx * lat; }
+      this._pro.addUpdateRange(0, npr * 3); this._pro.needsUpdate = true; }
+    this.spray.geometry.instanceCount = npr; this.spray.visible = npr > 0;
     this.rain.geometry.instanceCount = nr; this.snow.geometry.instanceCount = ns;
     if (nr) { this._ro.addUpdateRange(0, nr * 3); this._ro.needsUpdate = true; } if (ns) { this._so.addUpdateRange(0, ns * 3); this._so.needsUpdate = true; }
     this.rain.visible = nr > 0; this.snow.visible = ns > 0;
@@ -158,6 +171,7 @@ export class Precip {
     const L = Math.max(0.15, Math.min(1, light));
     this.rU.uR.value.copy(right).multiplyScalar(0.009); this.rU.uA.value.set(wind * 0.04 - vx * 0.012, -0.45, -vz * 0.012); this.rU.uYo.value = 0; this.rU.uCol.value.setRGB(0.67 * L, 0.73 * L, 0.8 * L);
     const fs = hail ? 0.05 : 0.09; this.sU.uR.value.copy(right).multiplyScalar(fs); this.sU.uA.value.copy(up).multiplyScalar(fs); this.sU.uYo.value = -0.5; this.sU.uCol.value.setRGB(L, L, L);
+    this.prU.uR.value.copy(right).multiplyScalar(3.2); this.prU.uA.value.copy(up).multiplyScalar(2.0); this.prU.uYo.value = -0.5; this.prU.uOp.value = 0.025 + 0.055 * k; /* grote, zeer lichte vlokken: overlappend = nevel */ this.prU.uCol.value.setRGB(0.86 * L, 0.89 * L, 0.92 * L);
     this.spU.uR.value.copy(right).multiplyScalar(0.09); this.spU.uA.value.set(0, 0.035, 0); this.spU.uYo.value = -0.5; this.spU.uCol.value.setRGB(0.85 * L, 0.89 * L, 0.92 * L);
   }
 }

@@ -486,7 +486,7 @@ export class Game {
       const op = 0.016 * fogAmt * Math.max(night, (this.tunnelF || 0) * 0.6) * (beam >= 2 ? 1.4 : 1); cone.visible = op > 0.004 && this.camMode !== 'photo'; if (cone.visible) { cone.material.opacity = op; cone.position.copy(this.headSpot.position).add(new THREE.Vector3(0, -0.4, 0)); cone.quaternion.setFromUnitVectors(new THREE.Vector3(1, 0, 0), fwd); /* bundel in mist/regen (eenvoudige lichtkegel, geen volumetrische berekening) */ }
     } else { this.headSpot.intensity = 0; if (this.beamCone) this.beamCone.visible = false; }
     // neerslag
-    this.precip.update(dt, this.camera, this.weather, ft ? { x: 0, z: 0 } : null, 1 - (this.r.nightF || 0) * 0.85, { shelter: this.tunnelF || 0, clear: this.camMode === 'cab' ? 2.2 : 0, ground: (x, z) => this.world.groundAt(x + ORIGIN.x, z + ORIGIN.z) });
+    this.precip.update(dt, this.camera, this.weather, ft ? { x: 0, z: 0 } : null, 1 - (this.r.nightF || 0) * 0.85, { shelter: this.tunnelF || 0, clear: this.camMode === 'cab' ? 2.2 : 0, ground: (x, z) => this.world.groundAt(x + ORIGIN.x, z + ORIGIN.z), spray: this.r.trainPts && settings.spray !== false ? { pts: this.r.trainPts, v: this.focusTrain()?.phys?.v || 0, wet: this.weather.wet } : null });
     // seizoen/sneeuw veranderd -> wereld herbouwen (zelden)
     const snowNow = this.weather.snowCover > 0.45 ? 1 : 0; if (snowNow !== (this.snowState ?? snowNow)) { this.world.setSeason(this.weather.season, snowNow ? this.weather.snowCover : 0); }
     this.snowState = snowNow;
