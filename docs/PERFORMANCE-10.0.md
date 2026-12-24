@@ -65,3 +65,15 @@ Zelfde scène (Gent-Sint-Pieters, profiel high, WebGL2, SwiftShader), op dezelfd
 - Dezelfde basisversie mat eerder 2480 calls: de meting varieert per run (verkeer, timing) met enkele procenten.
 - Ten opzichte van 9.8 (4559 calls / 14,83 M driehoeken): −44 % draw calls, −56 % driehoeken in deze run.
   De eerder gerapporteerde −46 % ligt binnen de meetspreiding; in volgende fasen wordt dezelfde vergelijking herhaald.
+
+## Deterministische benchmark (10.0)
+`DET=1 node tests/e2e/stationload100.cjs <uit.json>`: zelfde stationsscène, maar **zonder variabele belasting**: andere treinen,
+auto's en reizigers verborgen, speltijd bevroren, 24 vaste camerastanden (elke stand 3 frames vastgehouden, geteld in het
+laatste frame). Telt de statische wereld plus de eigen trein. Ook in het spel via `runBenchmark(app, { deterministic: true })`.
+
+| versie | draw calls (2 runs) | driehoeken |
+|---|---|---|
+| 5a3c0e5 (vóór nachthemel/schaduwen) | 2420 | 6,31 M |
+| huidige 10.0 (mist, lichtbalans, schaduwen) | 2428 / 2432 | 5,88 M / 5,90 M |
+
+Spreiding tussen twee runs: 0,2 % (zonder deze modus: 1,8 % en meer). De kleine rest komt van het streamen van bomen/LOD's.

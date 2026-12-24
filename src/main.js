@@ -11,6 +11,7 @@ import { photo, photoKeys, mountPhotoBar, applyLive, composePhoto, pathAdd, dofP
 import { compat } from './core/compat.js';
 // Ingangspunt: laadt gegevens/vertalingen, toont het menu, start sessies en verbindt UI ↔ spel.
 import { seamlessDue } from './gameplay/seamless.js';
+import { freeSceneDiff } from './rendering/sceneFree.js';
 import { Game, loadData, loadRoute, DEFAULT_ROUTE, registerThrough, preloadRoute, preloadedRoutes } from './gameplay/game.js';
 import { serviceInfo } from './gameplay/serviceInfo.js';
 import { installDriver } from './gameplay/driver.js';
@@ -114,14 +115,17 @@ class App {
     const bg = this._bg = { legIdx: T.legIdx, state: 'building', p: 0, t0: performance.now() };
     try {
       const { cfg, through } = this.nextLegCfg(old, T, next); bg.cfg = cfg; registerThrough(this.data, through);
-      const c1 = document.getElementById('gl'), c2 = document.createElement('canvas'); c2.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;display:block;visibility:hidden;pointer-events:none'; c1.parentNode.insertBefore(c2, c1); bg.canvas = c2;
-      const ng = bg.game = new Game(c2, this.input); ng.background = true;
+      const c1 = document.getElementById('gl'); let c2 = c1; bg.shared = settings.seamlessShared !== false && !!old.r?.renderer; // 10.0 Seamless 2.0: zelfde renderer + canvas
+      if (!bg.shared) { c2 = document.createElement('canvas'); c2.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;display:block;visibility:hidden;pointer-events:none'; c1.parentNode.insertBefore(c2, c1); bg.canvas = c2; }
+      const ng = bg.game = new Game(c2, this.input); ng.background = true; if (bg.shared) ng.sharedR = old.r;
       ng.installMode = (gg) => { installTrainPax(gg); if (cfg.mode === 'driver') installDriver(gg); else if (cfg.mode !== 'dispatcher') installPassenger(gg); };
-      bg.promise = ng.start(cfg, (q) => { bg.p = q; }).then(() => { ng.running = false; ng.background = false; bg.state = 'ready'; bg.ms = Math.round(performance.now() - bg.t0); })
+      bg.promise = ng.start(cfg, (q) => { bg.p = q; }).then(async () => { ng.running = false; ng.background = false;
+        if (bg.shared && settings.seamlessPrewarm !== false) { const t = performance.now(); try { await ng.r.prewarm?.(); } catch (e) { console.warn('seamless prewarm', e); } bg.prewarmMs = Math.round(performance.now() - t); } // shaders/texturen al vóór de wissel naar de GPU
+        bg.state = 'ready'; bg.ms = Math.round(performance.now() - bg.t0); })
         .catch((e) => { console.warn('seamless', e); bg.state = 'failed'; this.dropBg(); });
     } catch (e) { console.warn('seamless', e); bg.state = 'failed'; this.dropBg(); }
   }
-  dropBg() { const bg = this._bg; if (!bg) return; try { bg.game?.dispose(); bg.game?.r?.renderer?.dispose?.(); } catch (e) { /* al vrij */ } bg.canvas?.remove(); this._bg = bg.state === 'failed' ? { ...bg, game: null, canvas: null } : null; }
+  dropBg() { const bg = this._bg; if (!bg) return; try { bg.game?.dispose(); if (bg.shared) { if (bg.game?.scene) freeSceneDiff(bg.game.scene, this.game?.scene); bg.game?.r?.disposeOwn?.(); } else bg.game?.r?.renderer?.dispose?.(); } catch (e) { /* al vrij */ } bg.canvas?.remove(); this._bg = bg.state === 'failed' ? { ...bg, game: null, canvas: null } : null; }
   async handover() {
     const old = this.game, T = old?.through; if (!old || !T || this._handing) return; const next = T.plan.legs[T.legIdx + 1]; if (!next) return;
     this._handing = true;
@@ -142,9 +146,11 @@ class App {
     ng.applyCarry(carry); { const dd = Math.round(carry.delay - (bg.cfg.carry?.delay || 0)), run = ng.playerTrain?.run; if (dd && run) for (const x of run.stops) { if (x.arr != null) x.arr -= dd; if (x.dep != null && x !== run.stops[0]) x.dep -= dd; } } // vertraging gewijzigd sinds het voorbereiden
     { let d = Math.min(1800, old.time - ng.traffic.time); while (d > 0) { const h = Math.min(1, d); ng.traffic.step(h); d -= h; } ng.time = ng.traffic.time; } /* speeltijd loopt niet terug (verkeer mee vooruit) */
     if (ng.playerTrain) ng.playerTrain.delay = carry.delay; if (ng.weather.type !== wx.type) ng.weather.set(wx.type, true); Object.assign(ng.weather, { wet: wx.wet, snowCover: wx.snowCover, rime: wx.rime, film: wx.film }); ng.cfg.carry = carry;
-    const c1 = document.getElementById('gl'); old.dispose(); try { old.r?.renderer?.dispose?.(); } catch (e) { /* al vrijgegeven */ }
-    bg.canvas.id = 'gl'; bg.canvas.style.cssText = ''; c1.remove(); this.input.attach(bg.canvas); ng.r.resize?.();
-    this.game = ng; window.__game = ng; ng.running = true; this._bg = null; this.seamless = { swaps: (this.seamless?.swaps || 0) + 1, lastMs: bg.ms, at: carry.at };
+    const c1 = document.getElementById('gl'); old.dispose();
+    if (bg.shared) { const t0 = performance.now(); let freed = 0; try { freed = freeSceneDiff(old.scene, ng.scene); old.r?.disposeOwn?.(); } catch (e) { console.warn('seamless free', e); } ng.r.shared = false; /* nu de enige gebruiker */ this.seamlessFree = { freed, ms: Math.round(performance.now() - t0) }; }
+    else { try { old.r?.renderer?.dispose?.(); } catch (e) { /* al vrijgegeven */ } bg.canvas.id = 'gl'; bg.canvas.style.cssText = ''; c1.remove(); this.input.attach(bg.canvas); }
+    ng.r.resize?.();
+    this.game = ng; window.__game = ng; ng.running = true; this._bg = null; this.seamless = { swaps: (this.seamless?.swaps || 0) + 1, lastMs: bg.ms, at: carry.at, shared: !!bg.shared, prewarmMs: bg.prewarmMs ?? null };
     this.ui.closeModal?.(); this.savedAt = performance.now(); this.ui.hudStart(ng); this.throughStarted(ng, ng.cfg); this.ui.toast('🚆 ' + msg, 'info');
   }
   // 5.0 doorreizen: aansluitende route laden vanaf het huidige station, zonder hoofdmenu (wereld wordt opnieuw opgebouwd)

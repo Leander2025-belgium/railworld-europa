@@ -38,7 +38,10 @@ function freshCanvas(canvas, kind, input) {
   const c = canvas.cloneNode(false); canvas.replaceWith(c); c.__rwCtx = kind; input?.attach?.(c); return c;
 }
 
-export async function createRenderer(canvas, input) {
+// 10.0 Seamless 2.0: shared = Renderer van de lopende wereld -> nieuwe wrapper op dezelfde context/canvas (geen tweede GPU-context)
+export async function createRenderer(canvas, input, shared = null) {
+  if (shared?.renderer) { if (shared.backend === 'webgpu') { const { RendererGPU } = await import('./rendererGPU.js'); return new RendererGPU(shared.canvas, shared.renderer, { shared: true }); }
+    return new Renderer(shared.canvas, shared.renderer, { backend: 'webgl2', shared: true }); }
   const want = RENDERERS.includes(settings.renderer) ? settings.renderer : 'auto'; const plan = plannedBackend(want);
   Object.assign(BACKEND, { requested: want, active: null, reason: plan.why, adapter: null, fallback: null, lost: null });
   const t0 = performance.now();

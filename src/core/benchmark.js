@@ -75,7 +75,7 @@ export async function runBenchmark(app, opt = {}) {
       const { rd, prof } = runs[i], tag = (rd ? rd.toUpperCase() + ' · ' : '') + 'Profiel ' + prof; prog(i / runs.length, `${tag}: laden…`);
       Object.assign(settings, { profile: prof, dynRes: false, adaptive: false, fpsLimit: 0, energySaver: false }); if (rd) settings.renderer = rd; ADAPT.level = 0;
       if (app.game) { try { app.game.dispose(); app.game.r?.renderer?.dispose?.(); } catch (e) { /* oude sessie */ } app.game = null; }
-      await app.start({ route: RI.id, mode: 'passenger', from: SC?.from || RI.start?.[0]?.id, dir: 1, time: SC ? SC.hour * 3600 : 17 * 3600 + 1800, season: 'summer', weather: 'clear', dynamicWeather: false, traffic: true, events: false, bench: true });
+      await app.start({ route: RI.id, mode: 'passenger', from: SC?.from || RI.start?.[0]?.id, dir: 1, time: SC ? SC.hour * 3600 : 17 * 3600 + 1800, season: 'summer', weather: 'clear', dynamicWeather: false, traffic: !o.deterministic, events: false, bench: true });
       const g = app.game; if (!g || !await waitFor(() => g.running, 600000)) throw new Error('route niet gestart');
       const R = g.route, s0 = (g.startStation?.s ?? R.stations?.[0]?.s ?? 2000) - 200; g.timeScale = 1; g.setCam('free'); if (g._blend) g._blend = null;
       let put = (t) => { const P = benchPose(R, s0, t, o); Object.assign(g.cam.free, { x: P.x, y: P.y, z: P.z }); g.cam.yaw = P.yaw; g.cam.pitch = P.pitch; g.world.camS = P.s; return P; };
@@ -85,8 +85,14 @@ export async function runBenchmark(app, opt = {}) {
         put = (t) => { const P = stationPose(t, L, zc); sv.group.updateMatrixWorld(true); const pw = sv.group.localToWorld(new V(...P.p)), lw = sv.group.localToWorld(new V(...P.look));
           Object.assign(g.cam.free, { x: pw.x + off.x, y: pw.y, z: pw.z + off.z }); const d = lw.clone().sub(pw).normalize(); g.cam.yaw = Math.atan2(d.z, d.x); g.cam.pitch = Math.asin(d.y); g.world.camS = sv.st.s; }; }
       put(0); await waitFor(() => g.world.readyAround?.(g.world.camS, 900) !== false, 120000, 500);
-      const ft = [], cpu = []; let calls = 0, tris = 0, nInfo = 0, t = 0, heap0 = performance.memory?.usedJSHeapSize || null;
-      await new Promise(done => {
+      const ft = [], cpu = []; let calls = 0, tris = 0, nInfo = 0, t = 0, heap0 = performance.memory?.usedJSHeapSize || null; const poses = [];
+      // 10.0 deterministisch: zonder verkeer (andere treinen, auto's en reizigers verborgen), speltijd bevroren, vaste camerastanden per frame-index (niet per echte tijd).
+      // Elke stand wordt DET_HOLD frames vastgehouden; geteld wordt in het laatste frame. Draw calls/driehoeken zijn dan
+      // reproduceerbaar tussen runs en versies (FPS niet: pauze begrenst op 10 FPS).
+      if (o.deterministic) { g.paused = true; const N = o.poses || 24, H = o.hold || 3; let f = 0; for (let k = 0; k < 30; k++) { put(0); await new Promise(r => setTimeout(r, 50)); } await waitFor(() => g.world.readyAround?.(g.world.camS, 900) !== false, 120000, 500);
+        const hideDyn = () => { for (const im of Object.values(g.crowd?.meshes || {})) im.visible = false; for (const im of g.cityLife?.meshes?.values?.() || []) im.visible = false; for (const v of g.views.values()) if (v.sim !== g.playerTrain && v.root) v.root.visible = false; }; // alleen statische wereld + eigen trein
+        await new Promise(done => { app.onFrame = () => { hideDyn(); const k = Math.floor(f / H), last = f % H === H - 1; f++; if (k >= N + 2) { app.onFrame = null; done(); return; } put(k * 0.5); if (last && k >= 2) { const I = g.r.stats(); poses.push([I.calls, I.triangles]); calls += I.calls; tris += I.triangles; nInfo++; } prog((i + Math.min(1, k / N)) / runs.length, `${tag}: stand ${k}/${N}`); }; }); }
+      else await new Promise(done => {
         let prev = performance.now(); // echte tijd tussen frames (de spellus kapt dt af op 100 ms)
         app.onFrame = (dt) => { const now = performance.now(), raw = now - prev; prev = now; t += dt; put(t); if (t < o.warmup) return; ft.push(raw); cpu.push(g.cpuMs || 0);
           if ((ft.length & 15) === 0) { const I = g.r.stats(); calls += I.calls; tris += I.triangles; nInfo++; }
@@ -97,7 +103,7 @@ export async function runBenchmark(app, opt = {}) {
       const B = (typeof window !== 'undefined' && window.__backend) || {};
       out.results.push({ profile: prof, renderer: g.r.backend, requested: rd || settings.renderer || 'auto', fallback: rd && g.r.backend !== rd ? (B.fallback || 'terugval') : null, gpu: g.r.gpuName(), stats: frameStats(ft), cpuMs: { p50: cs.p50 ?? null, p95: cs.p95 ?? null }, drawCalls: nInfo ? Math.round(calls / nInfo) : null, triangles: nInfo ? Math.round(tris / nInfo) : null,
         heapMB: heap1 ? Math.round(heap1 / 1048576) : null, heapGrowMB: heap0 && heap1 ? Math.round((heap1 - heap0) / 1048576) : null, chunks: g.world?.chunks?.size ?? null, pixelRatio: +g.r.renderer.getPixelRatio().toFixed(2), distanceKm: SC ? 0 : +((o.speed * o.seconds) / 1000).toFixed(1), ft: ft.map(x => +x.toFixed(2)), cpu: cpu.map(x => +x.toFixed(2)),
-        gpuMem: { geometries: g.r.stats().geometries ?? null, textures: g.r.stats().textures ?? null } });
+        gpuMem: { geometries: g.r.stats().geometries ?? null, textures: g.r.stats().textures ?? null }, ...(o.deterministic ? { deterministic: true, poses } : {}) });
     }
   } finally {
     app.onFrame = null; Object.assign(settings, keep); saveSettings();

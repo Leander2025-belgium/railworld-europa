@@ -15,7 +15,7 @@ import { clamp, lerp } from '../core/util.js';
 import { GODRAY_GLSL, godrayParams, bloomCap } from './godrays.js';
 import { NIGHT_GLSL, nightSky, moonLight } from './nightSky.js';
 import { shadowCenter } from './shadows.js';
-import { SKYPASS_FS, ATMO_GLSL, OVB, atmosphereJS, sunTransmitJS, FOGH, installHeightFog } from './atmosphere.js';
+import { SKYPASS_FS, ATMO_GLSL, OVB, atmosphereJS, sunTransmitJS, FOGH, installHeightFog, fogVariation } from './atmosphere.js';
 
 const SKY_VS = `varying vec3 vDir; void main(){ vDir = normalize(position); vec4 p = modelViewMatrix*vec4(position,1.0); gl_Position = projectionMatrix*p; gl_Position.z = gl_Position.w; }`;
 const SKY_FS = `
@@ -98,8 +98,10 @@ const GRADE = { uniforms: { tDiffuse: { value: null }, sat: { value: 1.04 }, con
 const smooth01 = (x) => { x = Math.min(1, Math.max(0, x)); return x * x * (3 - 2 * x); };
 export class Renderer {
   // core: een al geïnitialiseerde WebGPURenderer (rendererGPU.js); zonder core: de klassieke WebGL2-renderer
-  constructor(canvas, core = null) {
-    this.canvas = canvas; this.backend = core ? 'webgpu' : 'webgl2';
+  // 10.0 Seamless 2.0: opt.shared = bestaande WebGL/WebGPU-renderer van een andere wereld hergebruiken (zelfde context, canvas,
+  // shaderprogramma's en geüploade texturen); deze wrapper heeft dan eigen scène, camera, lucht en postprocessing.
+  constructor(canvas, core = null, opt = {}) {
+    this.canvas = canvas; this.backend = opt.backend || (core ? 'webgpu' : 'webgl2'); this.shared = !!opt.shared;
     const g = gfx();
     if (!core) installHeightFog(); // 9.0: hoogtemist met zonnestrooiing voor alle materialen (WebGL: ShaderChunk)
     this.renderer = core || new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance', stencil: false });
@@ -122,7 +124,7 @@ export class Renderer {
     this.pmrem = this.makePMREM(r); this.envTime = -999;
     this.scene.fog = new THREE.Fog(0xcfe2f3, 400, 6000);
     this.applyProfile();
-    addEventListener('resize', () => this.resize());
+    this._onResize = () => this.resize(); addEventListener('resize', this._onResize);
   }
   makeSkyMaterial() { return new THREE.ShaderMaterial({ uniforms: this.skyU, vertexShader: SKY_VS, fragmentShader: SKY_FS, side: THREE.BackSide, depthWrite: false, depthTest: true, fog: false }); }
   makePMREM(r) { return new THREE.PMREMGenerator(r); }
@@ -199,7 +201,11 @@ export class Renderer {
     const moon = night * 0.35 * (0.25 + 0.75 * (this.moonL ?? 0.5)) * (1 - ov * 0.7); // 10.0: fase en hoogte van de echte maan (rest: hemelgloed/lichtvervuiling)
     if (el < 0.02) { this.sun.color.setRGB(0.6, 0.68, 0.95); this.sun.intensity = Math.max(this.sun.intensity, moon); }
     this.hemi.color.copy(zen).lerp(new THREE.Color(1, 1, 1), 0.35); this.hemi.groundColor.setRGB(0.32, 0.3, 0.24).multiplyScalar(0.3 + day * 0.7);
-    this.hemi.intensity = (0.35 + day * 0.75) * (1 - dark * 0.4) + night * 0.12;
+    // 10.0 lichtbalans: bij heldere hemel komt ~80-85 % van de verlichting rechtstreeks van de zon (schaduw/zon ≈ 1:5);
+    // bij bewolking blijft het diffuse hemellicht. clr = mate van 'heldere zon' (0 bij bewolking, nacht, lage zon)
+    const clr = day * (1 - smooth01((ov - 0.45) / 0.4)) * clamp(el * 5, 0, 1); this.clearSun = clr;
+    this.hemi.intensity = ((0.35 + day * 0.75) * (1 - dark * 0.4) + night * 0.12) * (1 - (this.g.lightBal ?? 0.38) * clr);
+    this.sun.intensity *= 1 + 0.12 * clr; if (this.scene.environment) this.scene.environmentIntensity = this.envIntensity();
     this.renderer.toneMappingExposure = 0.95 + night * 0.45 + ov * 0.1;
     // mist
     const fogCol = hor.clone().lerp(zen, 0.15);
@@ -218,15 +224,26 @@ export class Renderer {
       if (el > 0) this.sun.color.copy(scN).lerp(new THREE.Color(0.97, 0.98, 1), smooth01((ov - 0.5) / 0.4)); /* 9.7: bewolkt: diffuus, neutraal licht i.p.v. oranje lage zon */
       FOGH.h.x = 0.000035 + (w.fog ?? 0) * 0.0035 + ov * 0.00003; FOGH.h.y = 1 / 650; FOGH.sun.x = sd[0]; FOGH.sun.y = sd[1]; FOGH.sun.z = sd[2]; FOGH.sun.w = 0.55 * (1 - ov) * (1 - smooth01((ov - 0.6) / 0.3)) * clamp(el * 6, 0, 1);
       FOGH.sunCol.x = scN.r * 0.6; FOGH.sunCol.y = scN.g * 0.6; FOGH.sunCol.z = scN.b * 0.6;
-    } else { FOGH.h.x = 0; FOGH.sun.w = 0; }
+      { const V = fogVariation(w.fog ?? 0, el, (w.wind ?? 0.3) * 15, 0.55 + 0.35 * Math.max(w.rain ?? 0, w.wet ?? 0)); FOGH.v.x = V.bank; FOGH.g.x = V.ground; // 10.0 mistbanken + grondmist
+        const t = (gameTime || 0), ws = 1 + (w.wind ?? 0.3) * 6; FOGH.v.z = t * ws * 0.8; FOGH.v.w = t * ws * 0.3; } /* drift met de wind (m) */
+    } else { FOGH.h.x = 0; FOGH.sun.w = 0; FOGH.v.x = 0; FOGH.g.x = 0; }
     this.sunDirV = sunDir; this.nightF = night; this.dayF = day; this.weatherFog = w.fog ?? 0;
   }
   updateEnv(force) {
     const sig = (this.nightF || 0) * 4 + (this.dayF || 0) * 2 + (this.skyU.cloudCover.value || 0); // licht-'handtekening'
     if (!force && performance.now() - this.envTime < 8000 && Math.abs(sig - (this.envSig ?? -9)) < 0.12) return;
     this.envTime = performance.now(); this.envSig = sig;
-    const old = this.envRT; this.envRT = this.pmrem.fromScene(this.envScene, 0, 0.1, 100); this.scene.environment = this.envRT.texture; this.scene.environmentIntensity = 1; if (old) old.dispose();
+    const old = this.envRT; this.envRT = this.pmrem.fromScene(this.envScene, 0, 0.1, 100); this.scene.environment = this.envRT.texture; this.scene.environmentIntensity = this.envIntensity(); if (old) old.dispose();
   }
+  // 10.0: alleen wat deze wrapper zelf aanmaakte vrijgeven (render targets, omgevingskaart, schaduwkaart); de renderer zelf
+  // blijft bestaan wanneer een andere wereld hem deelt (Seamless 2.0). Zonder delen roept de beller daarna renderer.dispose().
+  disposeOwn() { removeEventListener('resize', this._onResize); const T = (x) => { try { x?.dispose?.(); } catch (e) { /* al vrij */ } };
+    T(this.envRT); this.envRT = null; T(this.sun?.shadow?.map); if (this.sun?.shadow) this.sun.shadow.map = null; T(this.composer?.renderTarget1); T(this.composer?.renderTarget2);
+    for (const pass of this.composer?.passes || []) T(pass); T(this.phys?.rt); T(this.phys?.rt2); T(this.pmrem); T(this.offRT); this.offRT = null; T(this.pipe); }
+  // 10.0 Seamless 2.0: scène vooraf compileren en texturen uploaden zonder te tekenen (KHR_parallel_shader_compile / async)
+  async prewarm() { const r = this.renderer; this.camera.updateMatrixWorld(); if (r.compileAsync) await r.compileAsync(this.scene, this.camera); else r.compile?.(this.scene, this.camera);
+    if (r.initTexture) { const seen = new Set(); let n = 0; this.scene.traverse((o) => { for (const m of Array.isArray(o.material) ? o.material : [o.material]) if (m) for (const k in m) { const v = m[k]; if (v && v.isTexture && !seen.has(v)) { seen.add(v); try { r.initTexture(v); n++; } catch (e) { /* */ } } } }); if (n && (n & 31) === 0) await new Promise(f => setTimeout(f, 0)); } }
+  envIntensity() { return 1 - 0.3 * (this.clearSun || 0); } // 10.0: minder hemel-IBL bij volle zon (zie lichtbalans)
   // 10.0: nachthemel bijwerken (maan, sterren) uit nightSky(); ook gebruikt door rendererGPU (zelfde uniforms)
   setNightSky(ns) { const U = this.skyU; U.uSkyR0.value.fromArray(ns.rows[0]); U.uSkyR1.value.fromArray(ns.rows[1]); U.uSkyR2.value.fromArray(ns.rows[2]); U.moonDir.value.fromArray(ns.moon); U.moonSun.value.fromArray(ns.sun); U.moonIllum.value = ns.illum; this.moonL = moonLight(ns); this.night = ns; }
   followSun(target) { const d = this.skyU.sunDir.value, m = this.skyU.moonDir.value; const p = d.y > 0.02 ? d : m.y > 0.08 ? m : new THREE.Vector3(-d.x, 0.6, -d.z).normalize(); /* 's nachts: schaduwen van de maan */ const g = this.g || {}, ext = this._shExt || 120, D = this._camDir || (this._camDir = new THREE.Vector3()); this.camera.getWorldDirection(D);

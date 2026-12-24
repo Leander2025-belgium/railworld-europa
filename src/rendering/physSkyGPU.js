@@ -134,12 +134,20 @@ export function heightFogNode(fogObj) {
   const { Fn, vec4, float, exp, max, clamp, smoothstep, select, pow, dot, normalize, mix, output, positionWorld, cameraPosition, positionView } = T;
   const fh = v4(v => v.set(FOGH.h.x, FOGH.h.y, FOGH.h.z, FOGH.h.w)), fs = v4(v => v.set(FOGH.sun.x, FOGH.sun.y, FOGH.sun.z, FOGH.sun.w));
   const sc3 = new THREE.Vector3(), fsc = T.uniform(sc3).onRenderUpdate(() => sc3.set(FOGH.sunCol.x, FOGH.sunCol.y, FOGH.sunCol.z));
+  const fv = v4(v => v.set(FOGH.v.x, FOGH.v.y, FOGH.v.z, FOGH.v.w)), fg = v4(v => v.set(FOGH.g.x, FOGH.g.y, FOGH.g.z, FOGH.g.w));
   const fcol = T.reference('color', 'color', fogObj), near = T.reference('near', 'float', fogObj), far = T.reference('far', 'float', fogObj);
   return Fn(() => {
     const dv = positionWorld.sub(cameraPosition), dist = dv.length(), vd = dv.div(dist.max(1e-3));
     const b = fh.y, hc = cameraPosition.y.sub(fh.z).max(0), dh = vd.y.mul(dist), e0 = exp(b.mul(hc).negate());
     const integ = select(dh.abs().greaterThan(0.05), e0.sub(exp(b.mul(hc.add(dh)).negate())).div(b.mul(dh)), e0);
-    const fH = float(1).sub(exp(fh.x.negate().mul(dist).mul(integ.max(0))));
+    // 10.0 mistbanken + grondmistlaag (zelfde als fog_fragment in atmosphere.js)
+    const fh2 = (p) => T.fract(T.sin(dot(p, T.vec2(127.1, 311.7))).mul(43758.5453)), fn = (p) => { const i = T.floor(p), f0 = T.fract(p), u = f0.mul(f0).mul(float(3).sub(f0.mul(2))); return mix(mix(fh2(i), fh2(i.add(T.vec2(1, 0))), u.x), mix(fh2(i.add(T.vec2(0, 1))), fh2(i.add(T.vec2(1, 1))), u.x), u.y); };
+    const bank = (w) => fn(w).mul(0.65).add(fn(w.mul(2.3).add(7.1)).mul(0.35));
+    const mp = cameraPosition.add(vd.mul(T.min(dist.mul(0.5), 700))), dens = fh.x.mul(mix(float(1), bank(mp.xz.add(fv.zw).mul(fv.y)).mul(1.5).add(0.25), fv.x));
+    let fH = float(1).sub(exp(dens.negate().mul(dist).mul(integ.max(0))));
+    const b2 = fg.z, h2 = cameraPosition.y.sub(fg.y).max(0), e2 = exp(b2.mul(h2).negate()), i2 = select(dh.abs().greaterThan(0.05), e2.sub(exp(b2.mul(h2.add(dh).max(0)).negate())).div(b2.mul(dh)), e2);
+    const gp = cameraPosition.add(vd.mul(T.min(dist, 300))), gb = select(fv.x.greaterThan(0.001), bank(gp.xz.add(fv.zw).mul(fv.y.mul(3))).mul(1.2).add(0.4), float(1));
+    fH = select(fg.x.greaterThan(0), float(1).sub(fH.oneMinus().mul(exp(fg.x.negate().mul(gb).mul(T.min(dist, 3000)).mul(i2.max(0))))), fH);
     const f = max(fH.mul(fh.w), smoothstep(near, far, positionView.z.negate()));
     const sunAmt = select(fs.w.greaterThan(0), pow(max(dot(vd, normalize(fs.xyz)), 0), 8).mul(fs.w), float(0));
     return vec4(mix(output.rgb, fcol.add(fsc.mul(sunAmt)), clamp(f, 0, 1)), output.a);

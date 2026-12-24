@@ -90,14 +90,29 @@ export function atmosphereJS(rd, sd, camH = 50, turb = 1) {
 }
 
 // Hoogtemist voor alle ingebouwde materialen (via ShaderChunk), gedeelde uniforms (gewone objecten → niet gekloond).
-export const FOGH = { h: { x: 0.00009, y: 0.0012, z: 0, w: 1 }, sun: { x: 0, y: 1, z: 0, w: 0.5 }, sunCol: { x: 1, y: 0.9, z: 0.7 } };
+export const FOGH = { h: { x: 0.00009, y: 0.0012, z: 0, w: 1 }, sun: { x: 0, y: 1, z: 0, w: 0.5 }, sunCol: { x: 1, y: 0.9, z: 0.7 },
+  // 10.0 variabele mist: v = (mistbanken 0..1, schaal 1/m, drift x, drift z) in wereldcoördinaten; g = (grondmistdichtheid 1/m, grondhoogte m, 1/schaalhoogte, -)
+  v: { x: 0, y: 1 / 900, z: 0, w: 0 }, g: { x: 0, y: 0, z: 1 / 25, w: 0 } };
+// 10.0: mistparameters uit het weer (pure functie, getest). fog = weer-mist 0..1, el = zonshoogte (sin), wind m/s, hum = vochtigheid 0..1
+// - mistbanken: bij mist en bij nevelige ochtenden; sterker bij weinig wind (wind vervaagt de banken)
+// - grondmist: dunne, dichte laag vlak boven de grond rond zonsopgang (stralingsmist) en bij mistig weer
+export function fogVariation(fog = 0, el = 0.5, wind = 3, hum = 0.6) {
+  const dawn = Math.max(0, 1 - Math.abs(el - 0.04) / 0.22), calm = Math.max(0, 1 - wind / 9);
+  const bank = Math.min(1, fog * 0.9 + dawn * hum * calm * 0.45);
+  const ground = (fog * 0.012 + dawn * Math.max(0, hum - 0.45) * calm * 0.01) * (el < -0.2 ? 0.5 : 1);
+  return { bank, ground };
+}
+export const FOG_NOISE_GLSL = `float rwFh(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+float rwFn(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(rwFh(i), rwFh(i + vec2(1.0, 0.0)), f.x), mix(rwFh(i + vec2(0.0, 1.0)), rwFh(i + vec2(1.0, 1.0)), f.x), f.y); }
+float rwBank(vec2 w){ return rwFn(w) * 0.65 + rwFn(w * 2.3 + 7.1) * 0.35; }`;
 let fogInstalled = false;
 export function installHeightFog() {
   if (fogInstalled) return; fogInstalled = true; const C = THREE.ShaderChunk;
   C.fog_pars_vertex = '#ifdef USE_FOG\n varying float vFogDepth; varying vec3 vFogW;\n#endif';
   C.fog_vertex = '#ifdef USE_FOG\n vFogDepth = - mvPosition.z; vFogW = transpose(mat3(viewMatrix)) * (mvPosition.xyz - viewMatrix[3].xyz);\n#endif';
   C.fog_pars_fragment = `#ifdef USE_FOG
- uniform vec3 fogColor; varying float vFogDepth; varying vec3 vFogW; uniform vec4 fogH; uniform vec4 fogSun; uniform vec3 fogSunCol;
+ uniform vec3 fogColor; varying float vFogDepth; varying vec3 vFogW; uniform vec4 fogH; uniform vec4 fogSun; uniform vec3 fogSunCol; uniform vec4 fogV; uniform vec4 fogG;
+ ${FOG_NOISE_GLSL}
  #ifdef FOG_EXP2
   uniform float fogDensity;
  #else
@@ -108,7 +123,12 @@ export function installHeightFog() {
  { vec3 dv = vFogW - cameraPosition; float dist = length(dv); vec3 vd = dv / max(dist, 1e-3);
    float b = fogH.y; float hc = max(cameraPosition.y - fogH.z, 0.0); float dh = vd.y * dist;
    float integ = (b > 0.0 && abs(dh) > 0.05) ? (exp(-b * hc) - exp(-b * (hc + dh))) / (b * dh) : exp(-b * hc);
-   float fogF = 1.0 - exp(-fogH.x * dist * max(integ, 0.0));
+   float dens = fogH.x;
+   if (fogV.x > 0.001) { vec3 mp = cameraPosition + vd * min(dist * 0.5, 700.0); dens *= mix(1.0, 0.25 + 1.5 * rwBank((mp.xz + fogV.zw) * fogV.y), fogV.x); } // 10.0 mistbanken
+   float fogF = 1.0 - exp(-dens * dist * max(integ, 0.0));
+   if (fogG.x > 0.0) { float b2 = fogG.z, h2 = max(cameraPosition.y - fogG.y, 0.0); float i2 = abs(dh) > 0.05 ? (exp(-b2 * h2) - exp(-b2 * max(h2 + dh, 0.0))) / (b2 * dh) : exp(-b2 * h2); // 10.0 grondmistlaag
+     vec3 gp = cameraPosition + vd * min(dist, 300.0); float gb = fogV.x > 0.001 ? 0.4 + 1.2 * rwBank((gp.xz + fogV.zw) * fogV.y * 3.0) : 1.0;
+     fogF = 1.0 - (1.0 - fogF) * exp(-fogG.x * gb * min(dist, 3000.0) * max(i2, 0.0)); }
  #ifdef FOG_EXP2
    fogF = max(fogF, 1.0 - exp(-fogDensity * fogDensity * vFogDepth * vFogDepth));
  #else
@@ -118,7 +138,7 @@ export function installHeightFog() {
    vec3 fc = fogColor + fogSunCol * sunAmt;
    gl_FragColor.rgb = mix(gl_FragColor.rgb, fc, clamp(fogF, 0.0, 1.0)); }
 #endif`;
-  const add = (u) => { if (u && 'fogColor' in u) { u.fogH = { value: FOGH.h }; u.fogSun = { value: FOGH.sun }; u.fogSunCol = { value: FOGH.sunCol }; } };
+  const add = (u) => { if (u && 'fogColor' in u) { u.fogH = { value: FOGH.h }; u.fogSun = { value: FOGH.sun }; u.fogSunCol = { value: FOGH.sunCol }; u.fogV = { value: FOGH.v }; u.fogG = { value: FOGH.g }; } };
   add(THREE.UniformsLib.fog); for (const k of Object.keys(THREE.ShaderLib)) add(THREE.ShaderLib[k].uniforms);
 }
 

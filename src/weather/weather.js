@@ -86,7 +86,7 @@ export class Weather {
     return { ms: base * gust, dir, live: this.windMsLive != null }; }
   // adhesiefactor voor de fysica
   adhesion() { let a = (1 - this.wet * 0.25) * (1 - 0.3 * (this.greasy || 0)); if (this.frozen) a = Math.min(a, 0.5); if (this.season === 'autumn' && this.wet > 0.3) a -= 0.18; if (this.snowCover > 0.3) a -= 0.12; if (this.s.ice) a = Math.min(a, 0.45); if (this.rime > 0.2) a = Math.min(a, 1 - this.rime * 0.3); if ((this.s.hail || 0) > 0.2) a -= 0.05; return clamp(a, 0.35, 1); }
-  atmosphere() { return { cloud: this.s.cloud, fog: this.s.fog, visibility: this.s.vis, darkness: this.s.dark - this.flash * 0.6 }; }
+  atmosphere() { return { cloud: this.s.cloud, fog: this.s.fog, visibility: this.s.vis, darkness: this.s.dark - this.flash * 0.6, wind: this.s.wind ?? 0.3, rain: this.s.rain ?? 0, wet: this.wet ?? 0 }; }
   snapshot() { return { season: this.season, type: this.type, dynamic: this.dynamic, wet: this.wet, snowCover: this.snowCover, rime: this.rime || 0, film: this.film ?? 0.5 }; }
 }
 // zonnestand (vereenvoudigd) voor dag-van-het-jaar en lokale tijd (s)

@@ -35,3 +35,11 @@ test('schaduwvak schuift naar voren in de kijkrichting (horizontaal), niet bij r
   const d = shadowCenter({ x: 0, y: 3, z: 0 }, { x: 0, y: -1, z: 0 }, P, 120, 1e9); assert.ok(Math.hypot(d.x, d.z) < 1e-6);
   for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) { const r = [B.x, B.y, B.z]; const v = r[i][0] * r[j][0] + r[i][1] * r[j][1] + r[i][2] * r[j][2]; assert.ok(Math.abs(v - (i === j ? 1 : 0)) < 1e-9); }
 });
+// 10.0 variabele mist (atmosphere.js)
+import { fogVariation } from '../src/rendering/atmosphere.js';
+test('mist: grondmist bij windstille vochtige zonsopgang, niet midden op een droge winderige dag; mistbanken bij mist', () => {
+  const dawn = fogVariation(0, 0.04, 1, 0.9), noon = fogVariation(0, 0.8, 1, 0.9), windy = fogVariation(0, 0.04, 12, 0.9), fog = fogVariation(1, 0.5, 3, 0.9);
+  assert.ok(dawn.ground > 0.003 && dawn.bank > 0.3, JSON.stringify(dawn)); assert.equal(noon.ground, 0); assert.equal(noon.bank, 0);
+  assert.equal(windy.ground, 0); assert.ok(fog.ground >= 0.012 && fog.bank > 0.85, JSON.stringify(fog));
+  const dry = fogVariation(0, 0.04, 1, 0.4); assert.equal(dry.ground, 0);
+});

@@ -24,8 +24,8 @@ export class RendererGPU extends Renderer {
     if (!core.backend?.isWebGPUBackend) throw new Error('WebGPURenderer koos de WebGL-backend (geen echte WebGPU)');
     return new RendererGPU(canvas, core);
   }
-  constructor(canvas, core) {
-    super(canvas, core); this.conv = new MatConverter(this); this.frameN = 0;
+  constructor(canvas, core, opt = {}) {
+    super(canvas, core, { ...opt, backend: 'webgpu' }); this.conv = new MatConverter(this); this.frameN = 0;
     this.scene.fogNode = heightFogNode(this.scene.fog); // hoogtemist met zonnestrooiing (zelfde formule als WebGL2)
     this.adapterInfo = core.backend.device?.adapterInfo || null;
     // ?gpuOffscreen: niet naar het canvas presenteren maar naar een render target (headless tests: SwiftShader breekt bij canvaspresentatie)

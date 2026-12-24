@@ -39,6 +39,7 @@ import { makeBeamTexture } from '../rendering/headlightBeam.js';
 import { Player } from '../passengers/player.js';
 import { damp, renderS, camVal } from '../core/motion.js';
 import { nightSky } from '../rendering/nightSky.js';
+import { FOGH } from '../rendering/atmosphere.js';
 import { Weather, Precip, sunDirection, SEASON_DAY, liveWeather } from '../weather/weather.js';
 import { LiveWorld } from '../live/liveWorld.js'; import { worldMode, localSecondsNow } from '../live/liveClient.js';
 import { adhesionState } from '../physics/consist.js';
@@ -160,7 +161,7 @@ export class Game {
       if (cfg.mp.role !== 'driver') { sim.remote = { s: null, v: 0, doors: 1, at: this.time }; sim.autopilot = false; if (cfg.mp.role !== 'conductor') { sim.player = false; this.playerTrain = null; } } }
     if (cfg.restore) this.restore(cfg.restore);
     // weergave
-    this.r = await createRenderer(this.canvas, this.input); this.canvas = this.r.canvas; this.scene = this.r.scene; this.camera = this.r.camera; // 9.0: WebGPU of WebGL2 (automatische terugval)
+    this.r = await createRenderer(this.canvas, this.input, this.sharedR || null); this.sharedR = null; this.canvas = this.r.canvas; this.scene = this.r.scene; this.camera = this.r.camera; // 9.0: WebGPU of WebGL2 (automatische terugval)
     // 9.0: gescande CC0-materialen (terugval: procedureel); na de renderer, zodat KTX2 het juiste GPU-formaat kiest (BC7/ASTC/ETC2)
     try { await Promise.race([loadScanned(scanRes(), null, undefined, this.r.renderer), new Promise(r => setTimeout(r, 20000))]); } catch (e) { }
     this.world = new World({ ...this.ctx, season: this.weather.season }, this.r); this.world.snow = this.weather.snowCover > 0.4 ? this.weather.snowCover : 0;
@@ -462,6 +463,7 @@ export class Game {
     const sun = sunDirection(this.day, this.time); const atm = this.weather.atmosphere();
     if (this.r.setNightSky && (!this._nsT || Math.abs(this.time - this._nsT) > 20)) { this._nsT = this.time; this.r.setNightSky(nightSky(this.day, this.time, 53, this.cfg?.year || 2026)); } // 10.0: maan + sterren (zelfde breedte als sunDirection)
     this.r.setAtmosphere(sun, atm, this.time);
+    if (this.route?.pos) { try { FOGH.g.y = this.route.pos(this.world.camS, 0, 0, {}).y; } catch (e) { /* buiten de route */ } } // 10.0: grondmist op spoorhoogte
     // tunnel: daglicht en omgevingslicht dimmen naar diepte in de tunnel (route.tunnelDepth 0..1)
     // 8.1: vloeiende overgang (geen sprong bij in-/uitrijden) en donkere tunnelmist. Vroeger bleef de mistkleur de heldere
     // horizonkleur terwijl de mistafstand naar 250 m zakte: in lange tunnels werd het beeld vanuit de cabine bijna volledig wit.
