@@ -15,6 +15,7 @@ import { FX } from '../weather/surfaceFx.js';
 import { GRIME } from './grime.js';
 import { terrainDetail, TD_TILE } from './terrainDetail.js';
 import { LV } from './lightVolume.js';
+import { NIGHT_WGSL_LIB, NIGHT_WGSL_FN } from './nightSky.js';
 
 const { float, vec2, vec3, vec4, int, ivec2, mix, smoothstep, clamp, fract, sin, cos, dot, floor, mod, pow, abs, max, min, normalize, length, select, step, texture, textureLoad, uniform } = T;
 
@@ -48,11 +49,9 @@ export function skyMaterial(U) {
   const disk = smoothstep(sunSize.oneMinus(), float(1).sub(sunSize.mul(0.6)), sd);
   col = col.add(sunColor.mul(disk).mul(12).mul(cloudCover.mul(0.95).oneMinus()));
   // sterren en maan
-  const yp = max(y, 0); const g = floor(d.xz.div(yp.add(0.15)).mul(240)); const s1 = hash2(g);
-  const star = step(0.9965, s1).mul(sin(time.mul(2).add(s1.mul(90))).mul(0.5).add(0.5));
-  col = col.add(vec3(star).mul(night).mul(cloudCover.oneMinus()).mul(step(0, y)).mul(step(0.01, night)));
-  const md = normalize(vec3(sunDir.x.negate(), max(0.25, sunDir.y.negate()), sunDir.z.negate()));
-  col = col.add(vec3(0.9, 0.92, 1.0).mul(smoothstep(0.9993, 0.9996, dot(d, md))).mul(night).mul(1.5).mul(cloudCover.mul(0.9).oneMinus()));
+  const yp = max(y, 0); // 10.0: sterren, Melkweg en maan uit nightSky.js (zelfde als SKY_FS)
+  const nightFn = T.wgslFn(NIGHT_WGSL_FN, [T.wgsl(NIGHT_WGSL_LIB)]);
+  col = col.add(nightFn({ d0: d, time, night, Tr: cloudCover.mul(0.92).oneMinus(), R0: uniform(U.uSkyR0.value), R1: uniform(U.uSkyR1.value), R2: uniform(U.uSkyR2.value), md0: uniform(U.moonDir.value), ms: uniform(U.moonSun.value), illum: live(U.moonIllum) }));
   // wolken
   const uv = d.xz.div(yp.add(0.06)).mul(1.1), w = vec2(time.mul(0.006), time.mul(0.0025));
   const q = vec2(fbm5(uv.mul(0.5).add(w.mul(0.5))), fbm5(uv.mul(0.5).add(vec2(5.2, 1.3))));

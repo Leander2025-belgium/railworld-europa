@@ -13,12 +13,14 @@ import { EyeAdapt } from './eyeAdapt.js';
 import { POST100_GLSL, postParams, postAfter } from './post100.js';
 import { clamp, lerp } from '../core/util.js';
 import { GODRAY_GLSL, godrayParams, bloomCap } from './godrays.js';
+import { NIGHT_GLSL, nightSky, moonLight } from './nightSky.js';
 import { SKYPASS_FS, ATMO_GLSL, OVB, atmosphereJS, sunTransmitJS, FOGH, installHeightFog } from './atmosphere.js';
 
 const SKY_VS = `varying vec3 vDir; void main(){ vDir = normalize(position); vec4 p = modelViewMatrix*vec4(position,1.0); gl_Position = projectionMatrix*p; gl_Position.z = gl_Position.w; }`;
 const SKY_FS = `
 uniform vec3 sunDir, sunColor, zenith, horizon, groundCol, cloudCol; uniform float cloudCover, time, night, moonPhase, sunSize, haze;
 varying vec3 vDir;
+${NIGHT_GLSL}
 float h(vec2 p){ return fract(sin(dot(p, vec2(127.1,311.7)))*43758.5453); }
 float n2(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.0-2.0*f); return mix(mix(h(i),h(i+vec2(1,0)),f.x), mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x), f.y); }
 float fbm(vec2 p){ float s=0.0, a=0.5; for(int i=0;i<5;i++){ s+=a*n2(p); p=p*2.03+vec2(1.7,9.2); a*=0.5; } return s; }
@@ -33,10 +35,8 @@ void main(){
   float disk = smoothstep(1.0 - sunSize, 1.0 - sunSize*0.6, sd);
   col += sunColor * disk * 12.0 * (1.0 - cloudCover*0.95);
   // sterren
-  if (night > 0.01 && y > 0.0) { vec2 g = floor(d.xz/(y+0.15)*240.0); float s = h(g); float star = step(0.9965, s) * (0.5 + 0.5*sin(time*2.0 + s*90.0)); col += vec3(star) * night * (1.0-cloudCover); }
-  // maan
-  vec3 md = normalize(vec3(-sunDir.x, max(0.25, -sunDir.y), -sunDir.z)); float mdot = dot(d, md);
-  col += vec3(0.9,0.92,1.0) * smoothstep(0.9993, 0.9996, mdot) * night * 1.5 * (1.0-cloudCover*0.9);
+  // 10.0: sterren (vast aan de hemel, draaien met de sterrentijd), Melkweg en maan met echte positie en fase (nightSky.js)
+  col += nightSkyCol(d, time, night, 1.0 - cloudCover * 0.92);
   // wolken: twee lagen (cumulus + hoge cirrus), domein-vervorming, zelfschaduw richting zon, lichtrand tegen de zon in
   if (y > 0.0) {
     vec2 uv = d.xz / (y + 0.06) * 1.1; vec2 w = vec2(time*0.006, time*0.0025);
@@ -66,6 +66,7 @@ void main(){
 const SKY2_FS = `
 uniform sampler2D tSky; uniform vec2 uRes; uniform vec3 sunDir, sunColor; uniform float night, time, sunSize, camH, skyExp, turb, overcast; uniform vec3 cloudTint;
 varying vec3 vDir;
+${NIGHT_GLSL}
 #ifdef DIRECT
 ${ATMO_GLSL}
 #endif
@@ -82,8 +83,7 @@ void main(){
 #endif
   float sd2 = max(dot(d, normalize(sunDir)), 0.0);
   float disk = smoothstep(1.0 - sunSize, 1.0 - sunSize * 0.6, sd2) * (1.0 - smoothstep(0.6, 0.9, overcast)); col += sunColor * disk * 40.0 * T * smoothstep(-0.01, 0.01, d.y);
-  if (night > 0.01 && d.y > 0.0) { vec2 g = floor(d.xz / (d.y + 0.15) * 240.0); float s1 = h1(g); float star = step(0.9965, s1) * (0.5 + 0.5 * sin(time * 2.0 + s1 * 90.0)); col += vec3(star) * night * T * 0.6; }
-  vec3 md = normalize(vec3(-sunDir.x, max(0.25, -sunDir.y), -sunDir.z)); col += vec3(0.9, 0.92, 1.0) * smoothstep(0.9993, 0.9996, dot(d, md)) * night * 1.5 * T;
+  col += nightSkyCol(d, time, night, T); // 10.0: sterren, Melkweg, maan (nightSky.js)
   gl_FragColor = vec4(col, 1.0);
   #include <tonemapping_fragment>
   #include <colorspace_fragment>
@@ -114,6 +114,7 @@ export class Renderer {
     this.sun.shadow.bias = -0.0003; this.sun.shadow.normalBias = 0.04;
     // lucht
     this.skyU = { sunDir: { value: new THREE.Vector3(0.3, 0.6, 0.2) }, sunColor: { value: new THREE.Color(1, 0.95, 0.85) }, zenith: { value: new THREE.Color() }, horizon: { value: new THREE.Color() }, groundCol: { value: new THREE.Color(0x404535) }, cloudCol: { value: new THREE.Color(1, 1, 1) }, cloudCover: { value: 0.35 }, time: { value: 0 }, night: { value: 0 }, moonPhase: { value: 0.5 }, sunSize: { value: 0.00025 }, haze: { value: 0.3 } };
+    Object.assign(this.skyU, { uSkyR0: { value: new THREE.Vector3(1, 0, 0) }, uSkyR1: { value: new THREE.Vector3(0, 1, 0) }, uSkyR2: { value: new THREE.Vector3(0, 0, 1) }, moonDir: { value: new THREE.Vector3(0, -1, 0) }, moonSun: { value: new THREE.Vector3(0, 1, 0) }, moonIllum: { value: 0 } }); // 10.0 nachthemel
     this.skyMat = this.makeSkyMaterial();
     this.sky = new THREE.Mesh(new THREE.SphereGeometry(10, 48, 24), this.skyMat); this.sky.frustumCulled = false; this.sky.renderOrder = -10; this.scene.add(this.sky);
     this.envScene = new THREE.Scene(); this.envSky = new THREE.Mesh(new THREE.SphereGeometry(10, 32, 16), this.skyMat); this.envScene.add(this.envSky);
@@ -154,11 +155,11 @@ export class Renderer {
     const steps = g.clouds ?? 0;
     if (!steps) { if (this.phys) { this.sky.material = this.skyMat; this.envSky.material = this.skyMat; this.phys.rt.dispose(); this.phys.rt2.dispose(); this.phys = null; } return; }
     if (!this.phys) {
-      const U = { sunDir: this.skyU.sunDir, sunColor: { value: new THREE.Color(1, 0.95, 0.85) }, night: this.skyU.night, time: this.skyU.time, overcast: { value: 0 }, camH: { value: 50 }, skyExp: { value: 1 }, turb: { value: 1 }, cloudTint: { value: new THREE.Color(1, 1, 1) },
+      const U = { moonDir: this.skyU.moonDir, moonIllum: this.skyU.moonIllum, sunDir: this.skyU.sunDir, sunColor: { value: new THREE.Color(1, 0.95, 0.85) }, night: this.skyU.night, time: this.skyU.time, overcast: { value: 0 }, camH: { value: 50 }, skyExp: { value: 1 }, turb: { value: 1 }, cloudTint: { value: new THREE.Color(1, 1, 1) },
         cBase: { value: 1400 }, cTop: { value: 3600 }, cCover: { value: 0.4 }, cDens: { value: 1 }, cSteps: { value: steps }, cTime: { value: 0 }, cWind: { value: new THREE.Vector2(7, 2.5) }, tPrev: { value: null }, uBlend: { value: 1 }, uInvProj: { value: new THREE.Matrix4() }, uCamW: { value: new THREE.Matrix4() }, frame: { value: 0 } };
       const passMat = new THREE.ShaderMaterial({ uniforms: U, vertexShader: QUAD_VS, fragmentShader: SKYPASS_FS, depthTest: false, depthWrite: false });
       const scene = new THREE.Scene(); const quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), passMat); quad.frustumCulled = false; scene.add(quad);
-      const domeU = { ...U, tSky: { value: null }, uRes: { value: new THREE.Vector2(1, 1) }, sunSize: this.skyU.sunSize };
+      const domeU = { ...U, tSky: { value: null }, uRes: { value: new THREE.Vector2(1, 1) }, sunSize: this.skyU.sunSize, uSkyR0: this.skyU.uSkyR0, uSkyR1: this.skyU.uSkyR1, uSkyR2: this.skyU.uSkyR2, moonDir: this.skyU.moonDir, moonSun: this.skyU.moonSun, moonIllum: this.skyU.moonIllum };
       const dome = new THREE.ShaderMaterial({ uniforms: domeU, vertexShader: SKY_VS, fragmentShader: SKY2_FS, side: THREE.BackSide, depthWrite: false, depthTest: true, fog: false });
       const envU = { ...domeU, cSteps: { value: 6 } };
       const env = new THREE.ShaderMaterial({ uniforms: envU, defines: { DIRECT: 1 }, vertexShader: SKY_VS, fragmentShader: SKY2_FS, side: THREE.BackSide, depthWrite: false, fog: false });
@@ -194,7 +195,7 @@ export class Renderer {
     // licht
     const sunI = Math.max(0, el) > 0 ? (2.2 + 1.4 * day) * (1 - ov * 0.75) * (1 - dark * 0.6) : 0;
     this.sun.color.copy(sunCol); this.sun.intensity = sunI * clamp(el * 8, 0, 1);
-    const moon = night * 0.35 * (1 - ov * 0.7);
+    const moon = night * 0.35 * (0.25 + 0.75 * (this.moonL ?? 0.5)) * (1 - ov * 0.7); // 10.0: fase en hoogte van de echte maan (rest: hemelgloed/lichtvervuiling)
     if (el < 0.02) { this.sun.color.setRGB(0.6, 0.68, 0.95); this.sun.intensity = Math.max(this.sun.intensity, moon); }
     this.hemi.color.copy(zen).lerp(new THREE.Color(1, 1, 1), 0.35); this.hemi.groundColor.setRGB(0.32, 0.3, 0.24).multiplyScalar(0.3 + day * 0.7);
     this.hemi.intensity = (0.35 + day * 0.75) * (1 - dark * 0.4) + night * 0.12;
@@ -225,7 +226,9 @@ export class Renderer {
     this.envTime = performance.now(); this.envSig = sig;
     const old = this.envRT; this.envRT = this.pmrem.fromScene(this.envScene, 0, 0.1, 100); this.scene.environment = this.envRT.texture; this.scene.environmentIntensity = 1; if (old) old.dispose();
   }
-  followSun(target) { const d = this.skyU.sunDir.value; const p = d.y > 0.02 ? d : new THREE.Vector3(-d.x, 0.6, -d.z).normalize(); this.sun.position.copy(target).addScaledVector(p, 600); this.sun.target.position.copy(target); this.sun.target.updateMatrixWorld(); }
+  // 10.0: nachthemel bijwerken (maan, sterren) uit nightSky(); ook gebruikt door rendererGPU (zelfde uniforms)
+  setNightSky(ns) { const U = this.skyU; U.uSkyR0.value.fromArray(ns.rows[0]); U.uSkyR1.value.fromArray(ns.rows[1]); U.uSkyR2.value.fromArray(ns.rows[2]); U.moonDir.value.fromArray(ns.moon); U.moonSun.value.fromArray(ns.sun); U.moonIllum.value = ns.illum; this.moonL = moonLight(ns); this.night = ns; }
+  followSun(target) { const d = this.skyU.sunDir.value, m = this.skyU.moonDir.value; const p = d.y > 0.02 ? d : m.y > 0.08 ? m : new THREE.Vector3(-d.x, 0.6, -d.z).normalize(); /* 's nachts: schaduwen van de maan */ this.sun.position.copy(target).addScaledVector(p, 600); this.sun.target.position.copy(target); this.sun.target.updateMatrixWorld(); }
   // 8.0 (P3): scherptediepte voor de fotomodus. Eigen composer (RenderPass + Bokeh + Output), los van het grafische profiel.
   setDof(o) { this.dof = o && o.on ? o : null; }
   dofComposer() {

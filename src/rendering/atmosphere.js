@@ -55,15 +55,16 @@ vec4 clouds(vec3 ro, vec3 rd, vec3 sd, vec3 sunC, vec3 amb, float jitter) {
 
 // Lage-resolutie pass: per pixel atmosfeer + wolken. Uitvoer: rgb = luchtkleur (lineair, al gewogen), a = wolkentransmissie
 export const SKYPASS_FS = `
-uniform mat4 uInvProj, uCamW; uniform vec3 sunDir, sunColor; uniform float camH, skyExp, turb, night, overcast, frame, uBlend; uniform vec3 cloudTint; uniform sampler2D tPrev;
+uniform mat4 uInvProj, uCamW; uniform vec3 sunDir, sunColor, moonDir; uniform float moonIllum; uniform float camH, skyExp, turb, night, overcast, frame, uBlend; uniform vec3 cloudTint; uniform sampler2D tPrev;
 varying vec2 vUv;
 ${ATMO_GLSL}
 void main() {
   vec4 ndc = vec4(vUv * 2.0 - 1.0, 1.0, 1.0); vec4 v = uInvProj * ndc; v /= v.w; vec3 rd = normalize((uCamW * vec4(v.xyz, 0.0)).xyz);
-  vec3 sd = normalize(sunDir); vec3 sdA = sd.y < -0.05 ? normalize(vec3(-sd.x, 0.35, -sd.z)) : sd; // 's nachts maanlicht
+  vec3 sd = normalize(sunDir); vec3 sdA = sd.y < -0.05 ? normalize(vec3(moonDir.x, max(moonDir.y, 0.03), moonDir.z)) : sd; // 's nachts maanlicht (10.0: echte maanstand, nightSky.js)
+  float moonK = (0.12 + 0.88 * moonIllum) * smoothstep(-0.12, 0.08, moonDir.y);
   vec3 rdA = vec3(rd.x, max(rd.y, 0.0005), rd.z);
   vec3 sky = atmosphere(normalize(rdA), sd, camH, turb) * 22.0 * skyExp;
-  vec3 moonSky = atmosphere(normalize(rdA), sdA, camH, turb) * 22.0 * 0.004 * night;
+  vec3 moonSky = atmosphere(normalize(rdA), sdA, camH, turb) * 22.0 * 0.004 * night * moonK;
   sky = sky * (1.0 - night * 0.97) + moonSky + vec3(0.002, 0.003, 0.006) * night;
   vec3 greyP = vec3(dot(sky, vec3(0.3, 0.59, 0.11))); vec3 greyC = vec3(dot(atmosphere(vec3(0.0, 1.0, 0.0), sd, camH, turb), vec3(0.3, 0.59, 0.11)) * 22.0 * skyExp * 1.25 * (1.0 + 1.4 * max(rdA.y, 0.0)) / 2.4 * (1.0 - night * 0.97)); vec3 grey = mix(greyP, greyC * (1.0 + ${OVB.toFixed(2)} * smoothstep(0.6, 0.95, overcast)), smoothstep(0.4, 0.9, overcast)) * cloudTint; sky = mix(sky, grey * 1.1, min(1.0, overcast * 0.85 + 0.3 * smoothstep(0.6, 0.9, overcast))); // 9.7: zware bewolking volgens CIE-verloop (zenit helder, horizon donkerder), zonder zonnevlek
   vec3 sunC = sunColor * (sd.y > -0.02 ? 1.0 : 0.03) * skyExp; vec3 amb = atmosphere(vec3(0.0, 1.0, 0.0), sd, camH, turb) * 22.0 * skyExp * 1.6 + vec3(0.01) * night; amb = mix(amb, vec3(dot(amb, vec3(0.3, 0.59, 0.11))), smoothstep(0.4, 0.9, overcast)) * (1.0 + ${OVB.toFixed(2)} * smoothstep(0.6, 0.95, overcast)); // 9.7: onder een wolkendek grijs (en helder) licht, geen blauwe hemel

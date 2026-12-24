@@ -38,6 +38,7 @@ import { StationCrowds } from '../passengers/crowd.js';
 import { makeBeamTexture } from '../rendering/headlightBeam.js';
 import { Player } from '../passengers/player.js';
 import { damp, renderS, camVal } from '../core/motion.js';
+import { nightSky } from '../rendering/nightSky.js';
 import { Weather, Precip, sunDirection, SEASON_DAY, liveWeather } from '../weather/weather.js';
 import { LiveWorld } from '../live/liveWorld.js'; import { worldMode, localSecondsNow } from '../live/liveClient.js';
 import { adhesionState } from '../physics/consist.js';
@@ -459,6 +460,7 @@ export class Game {
   }
   updateAtmosphere(dt) {
     const sun = sunDirection(this.day, this.time); const atm = this.weather.atmosphere();
+    if (this.r.setNightSky && (!this._nsT || Math.abs(this.time - this._nsT) > 20)) { this._nsT = this.time; this.r.setNightSky(nightSky(this.day, this.time, 53, this.cfg?.year || 2026)); } // 10.0: maan + sterren (zelfde breedte als sunDirection)
     this.r.setAtmosphere(sun, atm, this.time);
     // tunnel: daglicht en omgevingslicht dimmen naar diepte in de tunnel (route.tunnelDepth 0..1)
     // 8.1: vloeiende overgang (geen sprong bij in-/uitrijden) en donkere tunnelmist. Vroeger bleef de mistkleur de heldere

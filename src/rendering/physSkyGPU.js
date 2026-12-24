@@ -7,6 +7,7 @@
 import * as THREE from 'three/webgpu';
 import * as T from 'three/tsl';
 import { FOGH, OVB } from './atmosphere.js';
+import { NIGHT_WGSL_LIB, NIGHT_WGSL_FN } from './nightSky.js';
 
 const live = (src, key = 'value') => T.uniform(typeof src[key] === 'number' ? src[key] : 0).onRenderUpdate(() => src[key]);
 const v4 = (f) => { const v = new THREE.Vector4(); return T.uniform(v).onRenderUpdate(() => { f(v); return v; }); };
@@ -66,12 +67,12 @@ fn rw_clouds(ro: vec3f, rd: vec3f, sd: vec3f, sunC: vec3f, amb: vec3f, jitter: f
 
 // pass: P1 = (camH, skyExp, turb, night), P2 = (overcast, frame, -, -)
 // 10.0: kern per kijkrichting (rd, jitter j) – gedeeld door de schermpass en de omgevingskaart (zelfde als DIRECT in renderer.js SKY2_FS)
-const CORE_FN = `fn rw_skyCore(rd: vec3f, j: f32, sunDir: vec3f, sunColor: vec3f, P1: vec4f, P2: vec4f, cloudTint: vec3f, cp: vec4f, cw: vec4f) -> vec4f {
+const CORE_FN = `fn rw_skyCore(rd: vec3f, j: f32, sunDir: vec3f, sunColor: vec3f, P1: vec4f, P2: vec4f, cloudTint: vec3f, cp: vec4f, cw: vec4f, mo: vec4f) -> vec4f {
   let camH = P1.x; let skyExp = P1.y; let turb = P1.z; let night = P1.w; let overcast = P2.x;
-  let sd = normalize(sunDir); var sdA = sd; if (sd.y < -0.05) { sdA = normalize(vec3f(-sd.x, 0.35, -sd.z)); }
+  let sd = normalize(sunDir); var sdA = sd; if (sd.y < -0.05) { sdA = normalize(vec3f(mo.x, max(mo.y, 0.03), mo.z)); } let moonK = (0.12 + 0.88 * mo.w) * smoothstep(-0.12, 0.08, mo.y);
   let rdA = normalize(vec3f(rd.x, max(rd.y, 0.0005), rd.z));
   var sky = rw_atmo(rdA, sd, camH, turb) * 22.0 * skyExp;
-  let moonSky = rw_atmo(rdA, sdA, camH, turb) * 22.0 * 0.004 * night;
+  let moonSky = rw_atmo(rdA, sdA, camH, turb) * 22.0 * 0.004 * night * moonK;
   sky = sky * (1.0 - night * 0.97) + moonSky + vec3f(0.002, 0.003, 0.006) * night;
   let greyP = vec3f(dot(sky, vec3f(0.3, 0.59, 0.11))); let greyC = vec3f(dot(rw_atmo(vec3f(0.0, 1.0, 0.0), sd, camH, turb), vec3f(0.3, 0.59, 0.11)) * 22.0 * skyExp * 1.25 * (1.0 + 1.4 * max(rdA.y, 0.0)) / 2.4 * (1.0 - night * 0.97)); let grey = mix(greyP, greyC * (1.0 + ${OVB.toFixed(2)} * smoothstep(0.6, 0.95, overcast)), smoothstep(0.4, 0.9, overcast)) * cloudTint; sky = mix(sky, grey * 1.1, min(1.0, overcast * 0.85 + 0.3 * smoothstep(0.6, 0.9, overcast))); // 9.7: CIE-bewolkt
   var sunVis = 0.03; if (sd.y > -0.02) { sunVis = 1.0; }
@@ -81,20 +82,18 @@ const CORE_FN = `fn rw_skyCore(rd: vec3f, j: f32, sunDir: vec3f, sunColor: vec3f
   if (rd.y < 0.0) { col = mix(col, sky * 0.5, clamp(-rd.y * 8.0, 0.0, 1.0)); }
   return vec4f(col, c.a);
 }`;
-const PASS_FN = `fn rw_skyPass(uv: vec2f, invProj: mat4x4f, camW: mat4x4f, sunDir: vec3f, sunColor: vec3f, P1: vec4f, P2: vec4f, cloudTint: vec3f, cp: vec4f, cw: vec4f) -> vec4f {
+const PASS_FN = `fn rw_skyPass(uv: vec2f, invProj: mat4x4f, camW: mat4x4f, sunDir: vec3f, sunColor: vec3f, P1: vec4f, P2: vec4f, cloudTint: vec3f, cp: vec4f, cw: vec4f, mo: vec4f) -> vec4f {
   let ndc = vec4f(uv * 2.0 - 1.0, 1.0, 1.0); var v = invProj * ndc; v = v / v.w; let rd = normalize((camW * vec4f(v.xyz, 0.0)).xyz);
   let j = fract(sin(dot(uv * vec2f(1931.0, 1087.0) + P2.y * 7.13, vec2f(12.9898, 78.233))) * 43758.5453);
-  return rw_skyCore(rd, j, sunDir, sunColor, P1, P2, cloudTint, cp, cw);
+  return rw_skyCore(rd, j, sunDir, sunColor, P1, P2, cloudTint, cp, cw, mo);
 }`;
 
 // koepel: s = pass (rgb, transmissie), d = kijkrichting; Q = (night, time, sunSize, -)
-const DOME_FN = `fn rw_skyDome(s: vec4f, d0: vec3f, sunDir: vec3f, sunColor: vec3f, Q: vec4f) -> vec3f {
+const DOME_FN = `fn rw_skyDome(s: vec4f, d0: vec3f, sunDir: vec3f, sunColor: vec3f, Q: vec4f, R0: vec3f, R1: vec3f, R2: vec3f, mo: vec4f, ms: vec3f) -> vec3f {
   let d = normalize(d0); var col = s.rgb; let Tr = s.a; let night = Q.x; let time = Q.y; let sunSize = Q.z;
   let sd2 = max(dot(d, normalize(sunDir)), 0.0);
   let disk = smoothstep(1.0 - sunSize, 1.0 - sunSize * 0.6, sd2) * (1.0 - smoothstep(0.6, 0.9, Q.w)); col += sunColor * disk * 40.0 * Tr * smoothstep(-0.01, 0.01, d.y);
-  if (night > 0.01 && d.y > 0.0) { let g = floor(d.xz / (d.y + 0.15) * 240.0); let s1 = fract(sin(dot(g, vec2f(127.1, 311.7))) * 43758.5453);
-    let star = step(0.9965, s1) * (0.5 + 0.5 * sin(time * 2.0 + s1 * 90.0)); col += vec3f(star) * night * Tr * 0.6; }
-  let md = normalize(vec3f(-sunDir.x, max(0.25, -sunDir.y), -sunDir.z)); col += vec3f(0.9, 0.92, 1.0) * smoothstep(0.9993, 0.9996, dot(d, md)) * night * 1.5 * Tr;
+  col += rw_nightSky(d, time, night, Tr, R0, R1, R2, mo.xyz, ms, mo.w); // 10.0: sterren, Melkweg, maan (nightSky.js)
   return col;
 }`;
 
@@ -103,12 +102,15 @@ export function createPhysGPU(r, skyU, steps) {
     cBase: { value: 1400 }, cTop: { value: 3600 }, cCover: { value: 0.4 }, cDens: { value: 1 }, cSteps: { value: steps }, cTime: { value: 0 }, cWind: { value: new THREE.Vector2(7, 2.5) }, tPrev: { value: null }, uBlend: { value: 1 },
     uInvProj: { value: new THREE.Matrix4() }, uCamW: { value: new THREE.Matrix4() }, frame: { value: 0 } };
   const lib = T.wgsl(SKY_WGSL), coreFn = T.wgslFn(CORE_FN, [lib]);
-  const passFn = T.wgslFn(PASS_FN, [coreFn]), domeFn = T.wgslFn(DOME_FN);
+  const nightFn = T.wgslFn(NIGHT_WGSL_FN, [T.wgsl(NIGHT_WGSL_LIB)]);
+  const passFn = T.wgslFn(PASS_FN, [coreFn]), domeFn = T.wgslFn(DOME_FN, [nightFn]);
+  // 10.0 nachthemel: rotatie lokaal→equatoriaal, maanrichting + verlichte fractie, zonrichting voor de maanfase (Renderer.setNightSky)
+  const NS = { R0: T.uniform(skyU.uSkyR0.value), R1: T.uniform(skyU.uSkyR1.value), R2: T.uniform(skyU.uSkyR2.value), mo: v4(v => v.set(skyU.moonDir.value.x, skyU.moonDir.value.y, skyU.moonDir.value.z, skyU.moonIllum.value)), ms: T.uniform(skyU.moonSun.value) };
   const P1 = v4(v => v.set(U.camH.value, U.skyExp.value, U.turb.value, U.night.value)), P2 = v4(v => v.set(U.overcast.value, U.frame.value, 0, 0));
   const cp = v4(v => v.set(U.cBase.value, U.cTop.value, U.cCover.value, U.cDens.value)), cw = v4(v => v.set(U.cWind.value.x, U.cWind.value.y, U.cTime.value, U.cSteps.value));
   const sunDir = T.uniform(U.sunDir.value), sunColor = T.uniform(U.sunColor.value), tint = T.uniform(U.cloudTint.value);
   const uv = T.vec2(T.screenUV.x, T.screenUV.y.oneMinus()); // WebGPU: schermcoördinaten met y omlaag → NDC zoals in WebGL
-  const cur = passFn({ uv, invProj: T.uniform(U.uInvProj.value), camW: T.uniform(U.uCamW.value), sunDir, sunColor, P1, P2, cloudTint: tint, cp, cw });
+  const cur = passFn({ uv, invProj: T.uniform(U.uInvProj.value), camW: T.uniform(U.uCamW.value), sunDir, sunColor, P1, P2, cloudTint: tint, cp, cw, mo: NS.mo });
   const mkRT = () => new THREE.RenderTarget(4, 4, { type: THREE.HalfFloatType, depthBuffer: false });
   const rt = mkRT(), rt2 = mkRT();
   const prev = T.texture(rt2.texture), blend = live(U.uBlend);
@@ -117,13 +119,13 @@ export function createPhysGPU(r, skyU, steps) {
   const domeTex = T.texture(rt.texture);
   const Q = v4(v => v.set(U.night.value, U.time.value, skyU.sunSize.value, U.overcast.value));
   const dome = new THREE.MeshBasicNodeMaterial({ side: THREE.BackSide, depthWrite: false, fog: false });
-  dome.colorNode = domeFn({ s: domeTex.sample(T.screenUV), d0: T.positionWorld.sub(T.cameraPosition), sunDir, sunColor, Q });
+  dome.colorNode = domeFn({ s: domeTex.sample(T.screenUV), d0: T.positionWorld.sub(T.cameraPosition), sunDir, sunColor, Q, ...NS });
   // 10.0: omgevingskaart (PMREM) uit dezelfde fysieke lucht, direct per richting berekend (WebGL2: SKY2_FS met DIRECT, 6 wolkenstappen).
   // Zonder dit vulde de 8.x-lucht de omgevingskaart: 's nachts ~20× te helder en blauw (gevels bijna wit in de verte).
   const cw6 = v4(v => v.set(U.cWind.value.x, U.cWind.value.y, U.cTime.value, 6));
   const env = new THREE.MeshBasicNodeMaterial({ side: THREE.BackSide, depthWrite: false, fog: false });
   const dEnv = T.positionWorld.sub(T.cameraPosition);
-  env.colorNode = domeFn({ s: coreFn({ rd: T.normalize(dEnv), j: T.float(0.5), sunDir, sunColor, P1, P2, cloudTint: tint, cp, cw: cw6 }), d0: dEnv, sunDir, sunColor, Q }); env.name = 'sky env (WGSL)';
+  env.colorNode = domeFn({ s: coreFn({ rd: T.normalize(dEnv), j: T.float(0.5), sunDir, sunColor, P1, P2, cloudTint: tint, cp, cw: cw6, mo: NS.mo }), d0: dEnv, sunDir, sunColor, Q, ...NS }); env.name = 'sky env (WGSL)';
   return { U, domeU: { tSky: { value: null }, uRes: { value: new THREE.Vector2(1, 1) } }, passMat, quad, dome, env, rt, rt2, prevNode: prev, domeNode: domeTex, cam: null, frame: 0, prevQ: new THREE.Quaternion(), fresh: true, gpu: true };
 }
 
