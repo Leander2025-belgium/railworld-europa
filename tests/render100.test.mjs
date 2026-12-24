@@ -1,0 +1,30 @@
+// 10.0 Next Generation – rendering: parameters van de schermruimte-effecten (natte reflecties, bewegingsonscherpte), profielen, adaptieve terugval
+import { test } from 'node:test'; import assert from 'node:assert/strict';
+import * as THREE from 'three';
+import { postParams, postAfter, MB_LEVELS, MB_MAX, POST100_GLSL, SSR_STEPS, MB_SAMPLES } from '../src/rendering/post100.js';
+import { PROFILES, adaptOverrides } from '../src/core/settings.js';
+
+const rig = (g = { motionBlur: true, ssr: true }) => { const camera = new THREE.PerspectiveCamera(60, 16 / 9, 0.1, 5000); camera.position.set(0, 2, 0); camera.updateMatrixWorld(); return { camera, g, frameDt: 1 / 60, wetF: 0.8 }; };
+
+test('bewegingsonscherpte: eerste frame en camerasprong geven geen vervaging, normale beweging wel', () => {
+  const r = rig(), s = { motionBlur: 'normal' }; let P = postParams(r, s); assert.equal(P.mbNow, 0, 'eerste frame'); postAfter(P);
+  r.camera.position.z -= 300 / 3.6 / 60; P = postParams(r, s, P); assert.equal(P.mbNow, MB_LEVELS.normal, '300 km/h is geen sprong'); assert.ok(!P.prevVP.equals(P.curVP), 'vorige matrix verschilt'); postAfter(P);
+  r.camera.position.x += 500; P = postParams(r, s, P); assert.equal(P.mbNow, 0, 'teleport 500 m'); postAfter(P);
+  r.paused = true; r.camera.position.z -= 1; P = postParams(r, s, P); assert.equal(P.mbNow, 0, 'pauze');
+});
+test('bewegingsonscherpte: instelling uit/subtiel/normaal, en uit wanneer het profiel het niet toelaat', () => {
+  for (const [k, v] of Object.entries(MB_LEVELS)) { const r = rig(); let P = postParams(r, { motionBlur: k }); postAfter(P); r.camera.position.z -= 1; P = postParams(r, { motionBlur: k }, P); assert.equal(P.mbNow, v, k); }
+  const r = rig({ motionBlur: false }); let P = postParams(r, { motionBlur: 'normal' }); postAfter(P); r.camera.position.z -= 1; P = postParams(r, { motionBlur: 'normal' }, P); assert.equal(P.mbNow, 0);
+});
+test('sluitertijd: vervaging hangt niet af van de framerate (1/60 s)', () => { for (const fps of [30, 60, 120]) { const r = rig(); r.frameDt = 1 / fps; const P = postParams(r, {}); assert.ok(Math.abs(P.shutter - fps / 60) < 1e-9, fps); } });
+test('natte reflecties: volgen weer.wet en de instelling', () => {
+  const r = rig(); assert.equal(postParams(r, {}).wet, 0.8); assert.equal(postParams(r, { wetReflections: false }).wet, 0); r.wetF = 3; assert.equal(postParams(r, {}).wet, 1);
+});
+test('profielen: SSR vanaf Hoog, niet op batterij/laag/mobiel; adaptieve trap 1 schakelt SSR uit, trap 3 ook bewegingsonscherpte', () => {
+  for (const k of ['high', 'ultra', 'cinematic', 'extreme', 'm4quality']) assert.equal(PROFILES[k].ssr, true, k);
+  for (const k of ['battery', 'verylow', 'low', 'mobile', 'mobileSaver', 'm4battery']) { assert.ok(!PROFILES[k].ssr, k); assert.ok(!PROFILES[k].motionBlur, k); }
+  assert.equal(adaptOverrides(PROFILES.ultra, 1).ssr, false); assert.equal(adaptOverrides(PROFILES.ultra, 1).motionBlur, true); assert.equal(adaptOverrides(PROFILES.ultra, 3).motionBlur, false);
+});
+test('shader: begrensde lussen en maximale vervaging zitten in de GLSL-code', () => {
+  const fs = POST100_GLSL.fragmentShader; assert.match(fs, new RegExp(`i < ${SSR_STEPS}`)); assert.match(fs, new RegExp(`i < ${MB_SAMPLES}`)); assert.match(fs, new RegExp(MB_MAX.toFixed(3).replace('.', '\\.')));
+});

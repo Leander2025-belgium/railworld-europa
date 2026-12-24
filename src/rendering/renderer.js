@@ -10,6 +10,7 @@ import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { BokehPass } from 'three/addons/postprocessing/BokehPass.js';
 import { gfx, settings } from '../core/settings.js';
 import { EyeAdapt } from './eyeAdapt.js';
+import { POST100_GLSL, postParams, postAfter } from './post100.js';
 import { clamp, lerp } from '../core/util.js';
 import { GODRAY_GLSL, godrayParams, bloomCap } from './godrays.js';
 import { SKYPASS_FS, ATMO_GLSL, OVB, atmosphereJS, sunTransmitJS, FOGH, installHeightFog } from './atmosphere.js';
@@ -133,11 +134,12 @@ export class Renderer {
     if (this.composer) { this.composer.renderTarget1.dispose(); this.composer.renderTarget2.dispose(); this.composer = null; }
     if (g.pixelRatio >= 1 || g.smaa) {
       const size = r.getDrawingBufferSize(new THREE.Vector2());
-      const gr = !!(g.godrays ?? g.bloom); const rt = new THREE.WebGLRenderTarget(size.x, size.y, { type: THREE.HalfFloatType, samples: r.capabilities.isWebGL2 ? 4 : 0, ...(gr ? { depthTexture: new THREE.DepthTexture(size.x, size.y) } : {}) });
+      const gr = !!(g.godrays ?? g.bloom), p100 = !!(g.ssr || g.motionBlur); const rt = new THREE.WebGLRenderTarget(size.x, size.y, { type: THREE.HalfFloatType, samples: r.capabilities.isWebGL2 ? 4 : 0, ...(gr || p100 ? { depthTexture: new THREE.DepthTexture(size.x, size.y) } : {}) });
       const c = new EffectComposer(r, rt); c.setPixelRatio(1); c.setSize(size.x, size.y);
-      c.addPass(new RenderPass(this.scene, this.camera));
+      { const rp = new RenderPass(this.scene, this.camera), rr = rp.render.bind(rp); rp.render = (ren, wb, rb, dt, mask) => { this.sceneDepth = rb.depthTexture; rr(ren, wb, rb, dt, mask); }; c.addPass(rp); } // 10.0: diepte van de scène vastleggen (de buffers wisselen per pass)
+      if (p100) { const pp = new ShaderPass(POST100_GLSL), rd = pp.render.bind(pp); pp.render = (ren, wb, rb, dt, mask) => { pp.uniforms.tDepth.value = this.sceneDepth; rd(ren, wb, rb, dt, mask); }; this.p100 = pp; c.addPass(pp); } else this.p100 = null; // 10.0 natte reflecties + bewegingsonscherpte
       if (g.gtao) { try { this.gtao = new GTAOPass(this.scene, this.camera, size.x, size.y); this.gtao.output = GTAOPass.OUTPUT.Default; this.gtao.blendIntensity = 0.85; this.gtao.updateGtaoMaterial({ radius: 0.9, distanceExponent: 1.5, thickness: 1.0, scale: 1.0 }); c.addPass(this.gtao); } catch (e) { console.warn('GTAO niet beschikbaar', e); } }
-      if (gr) { const gp = new ShaderPass(GODRAY_GLSL); const rd = gp.render.bind(gp); gp.render = (ren, wb, rb, dt, mask) => { gp.uniforms.tDepth.value = rb.depthTexture; rd(ren, wb, rb, dt, mask); }; this.godray = gp; c.addPass(gp); } else this.godray = null; // 9.0 lichtstralen
+      if (gr) { const gp = new ShaderPass(GODRAY_GLSL); const rd = gp.render.bind(gp); gp.render = (ren, wb, rb, dt, mask) => { gp.uniforms.tDepth.value = this.sceneDepth || rb.depthTexture; rd(ren, wb, rb, dt, mask); }; this.godray = gp; c.addPass(gp); } else this.godray = null; // 9.0 lichtstralen
       if (g.bloom) { this.bloom = new UnrealBloomPass(new THREE.Vector2(size.x / 2, size.y / 2), 0.22, 0.45, 0.93); c.addPass(this.bloom);
         const hp = this.bloom.materialHighPassFilter; hp.uniforms.maxLum = { value: 1e4 }; /* 9.6.2: HDR-grens van de bloom-invoer (zie bloomCap) */
         hp.fragmentShader = hp.fragmentShader.replace('uniform float smoothWidth;', 'uniform float smoothWidth; uniform float maxLum;').replace('float v = luminance( texel.xyz );', 'float v = luminance( texel.xyz ); texel.rgb *= min( 1.0, maxLum / max( v, 1e-4 ) ); v = min( v, maxLum );'); hp.needsUpdate = true; } else this.bloom = null;
@@ -246,7 +248,10 @@ export class Renderer {
     if (on) this.renderer.toneMappingExposure = base * ea.k;
     if (this.godray && this.composer) { const P = this._gp = godrayParams(this, this._gp); const u = this.godray.uniforms; u.sunUV.value.copy(P.uv); u.vis.value = P.vis * (settings.godrays === false ? 0 : 1); u.aspect.value = P.aspect; u.sunCol.value.copy(P.col); }
     if (this.bloom?.materialHighPassFilter?.uniforms.maxLum) this.bloom.materialHighPassFilter.uniforms.maxLum.value = bloomCap(this.nightF);
+    if (this.p100) { const P = this._pp = postParams(this, settings, this._pp), u = this.p100.uniforms; u.invVP.value.copy(P.invVP); u.curVP.value.copy(P.curVP); u.prevVP.value.copy(P.prevVP); u.camPos.value.copy(this.camera.position); for (let i = 0; i < P.tp.length; i++) u.tp.value[i].copy(P.tp[i]);
+      u.wet.value = this.g.ssr ? P.wet : 0; u.mb.value = P.mbNow; u.shutter.value = P.shutter; const s = this.renderer.getDrawingBufferSize(this._dbs || (this._dbs = new THREE.Vector2())); u.texel.value.set(1 / s.x, 1 / s.y); }
     if (this.composer) this.composer.render(); else this.renderer.render(this.scene, this.camera);
+    if (this._pp) postAfter(this._pp);
     if (on) ea.meter(this.renderer); this.renderer.toneMappingExposure = base;
   }
   info() { return this.renderer.info; }

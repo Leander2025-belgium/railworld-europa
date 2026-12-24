@@ -15,6 +15,7 @@ import { GODRAY_STEPS, GR, godrayParams, bloomCap } from './godrays.js';
 import { skyMaterial, MatConverter, precipMaterial } from './nodeMats.js';
 import { createPhysGPU, heightFogNode } from './physSkyGPU.js';
 import { FOGH } from './atmosphere.js';
+import { postParams, postAfter, post100TSL } from './post100.js';
 
 export class RendererGPU extends Renderer {
   static async create(canvas) {
@@ -40,7 +41,10 @@ export class RendererGPU extends Renderer {
     if (this.godU) { const P = this._gp = godrayParams(this, this._gp), u = this.godU; u.uv.value.copy(P.uv); u.vis.value = P.vis * (settings.godrays === false ? 0 : 1); u.aspect.value = P.aspect; u.col.value.copy(P.col); }
     if (on) r.toneMappingExposure = base * ea.k; // automatische oogaanpassing (meting op de HDR-scènepass, asynchroon)
     if (this.bloomCapU) this.bloomCapU.value = bloomCap(this.nightF);
+    if (this.p100) { const P = this._pp = postParams(this, settings, this._pp), u = this.p100; u.invVP.value.copy(P.invVP); u.curVP.value.copy(P.curVP); u.prevVP.value.copy(P.prevVP); u.camPos.value.copy(this.camera.position); for (let i = 0; i < P.tp.length; i++) u.tp[i].value.copy(P.tp[i]);
+      u.wet.value = this.g.ssr ? P.wet : 0; u.mb.value = P.mbNow; u.shutter.value = P.shutter; const s = r.getDrawingBufferSize(this._dbs || (this._dbs = new THREE.Vector2())); u.texel.value.set(1 / s.x, 1 / s.y); }
     if (this.pipe) this.pipe.render(); else r.render(this.scene, this.camera);
+    if (this._pp) postAfter(this._pp);
     if (on) ea.meterGPU(r, sp.renderTarget, r.toneMappingExposure, THREE.DataUtils); r.toneMappingExposure = base;
   }
   // beeld teruglezen (fotomodus, tests): rendert één frame in een render target en geeft een 2D-canvas terug
@@ -87,7 +91,8 @@ export class RendererGPU extends Renderer {
     if (!(g.pixelRatio >= 1 || g.smaa || g.bloom || g.gtao || g.grade)) return; // 'zeer laag': rechtstreeks renderen
     const scenePass = pass(this.scene, this.camera);
     let col = scenePass.getTextureNode('output');
-    this.post = { gtao: null, bloom: null, scenePass };
+    this.post = { gtao: null, bloom: null, scenePass }; this.p100 = null;
+    if ((g.ssr || g.motionBlur) && this.addons?.post100) { try { const P = this.addons.post100(TSL, scenePass.getTextureNode('output'), scenePass.getTextureNode('depth')); this.p100 = P.u; col = P.node; } catch (e) { console.warn('10.0 post (WebGPU) niet beschikbaar', e); } } // natte reflecties + bewegingsonscherpte
     // GTAO (ambient occlusion) vraagt normalen uit dezelfde pass (MRT)
     if (g.gtao && this.addons?.ao) {
       try { scenePass.setMRT(mrt({ output, normal: normalView })); const aoN = this.addons.ao(scenePass.getTextureNode('depth'), scenePass.getTextureNode('normal'), this.camera); aoN.radius.value = 0.9; aoN.thickness.value = 1.0; aoN.distanceExponent.value = 1.5;
@@ -152,6 +157,7 @@ export class RendererGPU extends Renderer {
 RendererGPU.loadAddons = async () => {
   const out = {}; try { out.ao = (await import('three/addons/tsl/display/GTAONode.js')).ao; } catch (e) { console.warn('GTAONode', e.message); }
   try { out.bloom = (await import('three/addons/tsl/display/BloomNode.js')).bloom; } catch (e) { console.warn('BloomNode', e.message); }
+  out.post100 = post100TSL;
   return out;
 };
 const _create = RendererGPU.create;
