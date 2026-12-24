@@ -173,6 +173,8 @@ export class DrivingHud {
     const st = [chip(`🚪 ${H.doors > 0.01 ? tt('dh.doorsOpen', 'Deuren open') : tt('dh.doorsClosed', 'Deuren dicht')}`, H.doors > 0.01 ? 'warn' : 'ok')];
     if (H.electric) st.push(chip(`⚡ ${D.panto ? tt('dh.pantoUp', 'Pantograaf op') : tt('dh.pantoDown', 'Pantograaf neer')}`, D.panto ? 'ok' : 'bad'));
     st.push(chip(`⏻ ${D.mainSwitch ? tt('dh.mainOn', 'Hoofdschakelaar in') : tt('dh.mainOff', 'Hoofdschakelaar uit')}`, D.mainSwitch ? 'ok' : 'bad'));
+    if (H.climate) { const C = H.climate; st.push(chip(`🌡 ${String(C.T).replace('.', ',')} °C · ${tt('dh.hvac.' + C.mode, ({ off: 'klimaat uit', vent: 'ventilatie', heat: 'verwarming', cool: 'airco', auto: 'auto' })[C.mode])}${C.fog > 0.3 ? ' · ' + tt('dh.fogged', 'ruit beslagen') : ''}`, C.fog > 0.3 ? 'warn' : C.mode === 'off' ? 'bad' : 'ok')); } // 10.0
+    if (H.wind && (Math.abs(H.wind.head) >= 15 || H.wind.cross >= 25)) st.push(chip(`💨 ${H.wind.head >= 0 ? tt('dh.headwind', 'tegenwind') : tt('dh.tailwind', 'meewind')} ${Math.abs(H.wind.head)} · ${tt('dh.crosswind', 'zijwind')} ${H.wind.cross} km/h${H.wind.live ? '' : ' (' + tt('dh.simulated', 'gesimuleerd') + ')'}`, H.wind.cross >= 60 ? 'warn' : 'info'));
     st.push(chip(`↕ ${D.reverser > 0 ? tt('dh.fwd', 'Vooruit') : D.reverser < 0 ? tt('dh.rev', 'Achteruit') : tt('dh.neutral', 'Rijrichting 0')}`, D.reverser === 0 ? 'warn' : ''));
     if (H.emergency) st.push(chip('⛔ ' + tt('hud.emergency', 'Noodrem'), 'bad'));
     if (H.adhesion < 0.8 || (P.adhF != null && P.adhF < 0.8)) st.push(chip('❄ ' + tt('hud.lowAdh', 'Weinig adhesie'), 'warn'));

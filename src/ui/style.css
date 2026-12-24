@@ -147,7 +147,7 @@ table.bench th:first-child, table.bench td:first-child { text-align: left; }
 #dhud .dh-row{display:flex;gap:6px;align-items:baseline;flex-wrap:wrap;margin:2px 0}#dhud .dh-air{opacity:.65;font-size:.9em}
 #dhud .dh-chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
 #dhud .dh-chip{padding:1px 6px;border-radius:6px;background:#212935;border:1px solid #384252;font-size:.92em}
-#dhud .dh-chip.ok{border-color:#2f7d52}#dhud .dh-chip.warn{border-color:#c79a00;background:#3a3000}#dhud .dh-chip.bad{border-color:#c8323c;background:#3d1216}
+#dhud .dh-chip.ok{border-color:#2f7d52}#dhud .dh-chip.warn{border-color:#c79a00;background:#3a3000}#dhud .dh-chip.bad{border-color:#c8323c;background:#3d1216}#dhud .dh-chip.info{border-color:#3a6ea5}
 #dhud .dh-lamp{padding:1px 5px;border-radius:5px;background:#1a1f27;border:1px solid #333b47;color:#7c8796;font-size:.88em}
 #dhud .dh-lamp.b{background:#1f5fd0;color:#fff}#dhud .dh-lamp.y{background:#f0c400;color:#111}#dhud .dh-lamp.r{background:#d0101a;color:#fff}#dhud .dh-lamp.g{background:#1e9e50;color:#fff}#dhud .dh-lamp.w{background:#eee;color:#111}
 #dhud .dh-lzb,#dhud .dh-ack{flex-basis:100%;font-size:.92em}#dhud .dh-ack{color:#ffd000;font-weight:700}

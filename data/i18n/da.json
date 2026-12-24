@@ -806,5 +806,15 @@
  "msg.hvacSet": "Førerrumstemperatur sat til {v} °C",
  "ctl.hvac": "Klimaanlæg (trin)",
  "ctl.hvacUp": "Temperatur +",
- "ctl.hvacDown": "Temperatur −"
+ "ctl.hvacDown": "Temperatur −",
+ "dh.hvac.off": "klima slukket",
+ "dh.hvac.vent": "ventilation",
+ "dh.hvac.heat": "varme",
+ "dh.hvac.cool": "aircondition",
+ "dh.hvac.auto": "auto",
+ "dh.fogged": "rude dugget",
+ "dh.headwind": "modvind",
+ "dh.tailwind": "medvind",
+ "dh.crosswind": "sidevind",
+ "dh.simulated": "simuleret"
 }
