@@ -245,3 +245,31 @@ vereenvoudigde graaf zijn zo'n randen vaak 9–14 km lang, dus één viaduct lie
 - Seinen op de parallelle sporen. De sporen zijn alleen berijdbaar waar OSM een echte wisselaansluiting heeft.
 - Denderleeuw, Liedekerke, Essene-Lombeek en Ternat liggen op de parallelle L50, niet op het L50A-tracé van deze route.
   Daarom zijn ze terecht geen haltes.
+
+## Passenger Experience 3.0 — zitplaatskeuze (`src/gameplay/seatPlan.js`)
+
+**Wat werkt**
+- Een ticket kopen in de RailPhone-reisplanner koppelt het ticket aan de eerste trein van de verbinding en opent de rijtuigkeuze.
+- Het stoelplan volgt uit de echte samenstelling (`formation`) en het totale aantal zitplaatsen in `data/trains.json`:
+  - locomotieven tellen niet als rijtuig;
+  - A-rijtuigen (`m7a`, `ic_a`, `ec_a`, `ice1a`, …) zijn eerste klasse.
+- Reserveren met een plaatsnummer kan alleen bij producten die in werkelijkheid reserveringen kennen
+  (ICE, Eurostar, TGV, OUIGO, Avant, TLK, Railjet, EC, NJ).
+  - Bij NMBS-, NS- en S-treinen kies je vrij een rijtuig. Een bezettingsbalk per rijtuig helpt daarbij.
+- Een tweede keer kiezen in hetzelfde rijtuig geeft nooit dezelfde plaats. Een vol rijtuig of de verkeerde klasse wordt geweigerd.
+- In de trein krijg je bij elke rijtuigwissel begeleiding, bijvoorbeeld "nog 2 rijtuigen naar achteren".
+
+**Geschat**
+- De verdeling van de zitplaatsen over de rijtuigen (gelijk verdeeld).
+- Het gemengde 1e/2e-klasserijtuig bij treinen zonder A-rijtuigcode.
+- De bezetting per rijtuig: afgeleid van de gesimuleerde treinbezetting.
+
+**Verificatie**
+- `tests/seatplan100.test.mjs` (5 tests).
+- In de game (SwiftShader):
+  - plan Brugge → Gent-Sint-Pieters → IC 515 → rijtuigkeuze;
+  - het aanbevolen rijtuig kiezen geeft het ticket `{coach:5, seat:48, reserved:false}`.
+
+**Nog niet gedaan**
+- De stoelnummers zijn niet zichtbaar op de 3D-stoelen.
+- De vertrek-/instapbegeleiding op het perron (sectoraanduiding) ontbreekt.

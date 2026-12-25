@@ -13,6 +13,7 @@ import { clamp, fmtTime, bus, mulberry } from '../core/util.js';
 import { t } from '../core/i18n.js';
 import { installCityPortal } from './cityPortal.js';
 import { installAssist } from './assist.js';
+import { coachOfCar, guidance } from './seatPlan.js';
 
 export function ticketPrice(game, from, to, cls) { const a = game.infra.stationById[from], b = game.infra.stationById[to]; const km = Math.abs(a.s - b.s) / 1000; return Math.round((4 + km * (cls === 1 ? 0.33 : 0.2)) * 10) / 10; }
 export function installPassenger(game) {
@@ -153,6 +154,8 @@ export function installPassenger(game) {
     const it = P.sitting ? { kind: 'stand' } : P.nearest(interactables(), 1.6); bus.emit('prompt', it ? t('int.' + it.kind, { name: it.name || '' }) : null);
     // interieurschermen
     if (P.space.kind === 'car') { game.scrT = (game.scrT || 0) - dt; if (game.scrT <= 0) { game.scrT = 1; const sim = P.space.view.sim; const nx = sim.nextStop; const l1 = nx ? joinText(stationText('next', game.infra.stationById[nx.station], { st: nx.name })).replace(/\.(?= —|$)/g, '') : sim.run.dest; const l2 = `${fmtTime(game.time, false)}  ${Math.round(Math.abs(sim.phys.v) * 3.6)} km/h  ${sim.run.line || sim.id} → ${sim.run.dest}`; void l1; void l2; /* 9.6.2: de binnenschermen worden door TrainView.updateDisplays getekend (dienstregeling + status) */ } }
+    // 10.0: begeleiding naar het gekozen rijtuig/de gereserveerde plaats
+    if (P.space.kind === 'car' && P.space.ci !== game._seatCi) { game._seatCi = P.space.ci; const sim = P.space.view.sim; const tk = (game.tickets || []).find(x => x.seat && x.train && (x.train === sim.id || x.train === sim.run?.id)); const spec = tk && game.catalog?.byId?.[sim.run?.typeId]; const gd = spec && guidance(tk.seat, coachOfCar(spec, P.space.ci)); if (gd) bus.emit('toast', { text: gd.text, kind: gd.here ? 'good' : 'info' }); } else if (P.space.kind !== 'car') game._seatCi = null;
     // kaartcontrole voor de speler-passagier
     if (!conductor && game.passengerTrain && game.ticketCheckDue && game.time > game.ticketCheckDue) { game.ticketCheckDue = null; bus.emit('ui:controlPlayer', { tickets: game.tickets, train: game.passengerTrain }); }
     // conducteur: incident
