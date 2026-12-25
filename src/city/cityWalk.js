@@ -11,6 +11,7 @@ export function cityFloor(layer, x, z) {
   const city = cityAt(layer, x, z); if (!city) return null; const ctx = city.ctx;
   if (ctx.inBuilding(x, z)) return null;
   const H = ctx.H(x, z); if (H < city.seaY + 0.3 && seaAt(city, x, z)) return null; // niet de zee in
+  if (city.platforms100) for (const q of city.platforms100) { const dx = q.bx - q.ax, dz = q.bz - q.az, L2 = dx * dx + dz * dz || 1, t = ((x - q.ax) * dx + (z - q.az) * dz) / L2; if (t < 0 || t > 1) continue; if (Math.hypot(q.ax + dx * t - x, q.az + dz * t - z) <= q.hw) return q.top; } // 10.0: tramperrons
   const r = nearestRoadIn(city, x, z, 14); let off = 0.02;
   if (r && !r.r.bridge) { const half = r.r.w / 2, sw = SIDEWALK[r.r.cls] || 0; if (r.d <= half) off = 0.11; else if (sw && r.d <= half + sw) off = 0.25; }
   if (r?.r.bridge && r.d <= r.r.w / 2) return bridgeDeckY(r.r, alongRoad(r.r, x, z), ctx.H);

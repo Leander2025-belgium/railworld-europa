@@ -10,8 +10,9 @@
 import * as THREE from 'three';
 import { colorMat, emissiveMat, mat } from '../rendering/materials.js';
 import { vehicleModel, vehicleMaterial, VEHICLE_TYPES } from '../world/roadTraffic.js';
-import { lampMat100, addPools } from './light100.js';
+import { lampMat100, addPools, lightOwner } from './light100.js';
 import { ORIGIN } from '../world/origin.js';
+import { buildTramStop } from './oostendeTram.js';
 
 // stop_position 'Oostende Station' (OSM) in (o, q); de busvoorkant stopt hier
 export const BUS_BAYS = [[-11, 50], [-18, 51], [-24, 52], [-31, 53], [-37, 54], [-44, 55], [-50, 56], [-57, 57], [-63, 58], [-70, 59]];
@@ -149,7 +150,8 @@ export function buildOostendeSquare(sv, B, { side, L, gy, PH, qN }) {
   sv.oostendeSquare = state;
   // ---------------- lui: haven (schepen) + Kusttramhaltes uit de stadsdata ----------------
   let lazyDone = false; sv.updaters.push((dt, game) => { if (lazyDone) return; const city = game.world?.city?.cities?.find(c => c.id === 'oostende'); if (!city) return; lazyDone = true;
-    try { buildHarbour(sv, city, P, yawOf, state); } catch (e) { console.warn('oostende haven', e); } });
+    lightOwner(sv); try { buildHarbour(sv, city, P, yawOf, state); } catch (e) { console.warn('oostende haven', e); }
+    try { buildTramStop(sv, city, state, (gm) => gm.world?.city?.trams?.find(k => /kusttram/i.test(k.label))); } catch (e) { console.warn('oostende tram', e); } lightOwner(null); });
   return state;
 }
 
@@ -186,15 +188,5 @@ function buildHarbour(sv, city, P, yawOf, state) {
   if ([0, 30, -30].every(d => wet(230 + d, 28) && wet(230 + d, 33) && wet(230 + d, 23))) { const m = shipModel('tall'); put(m, 230, 28, 1, 0); g.add(m); }
   state.harbour = { moving: moving.length, yachts };
   sv.updaters.push((dt, game) => { const t = game.time ?? 0; for (const s of moving) { const th = 2 * Math.PI * ((t / s.per + s.ph) % 1); const o = s.co + s.a * Math.cos(th), q = s.cq + s.b * Math.sin(th); put(s.m, o, q, -s.a * Math.sin(th), s.b * Math.cos(th)); s.m.position.y += Math.sin(t * 0.9 + s.ph * 9) * 0.08; } });
-  // Kusttramhaltes 'Oostende Station': echte perronpunten (OSM) naast een tramspoor → abri + haltebord
-  const trams = city.roads.filter(r => r.t === 'rail' && r.cls === 'tram'); let stops = 0; const B2 = [];
-  for (const i of city.infra) { if (i.line || i.c !== 'platform' || !/oostende station/i.test(i.n)) continue; let best = null;
-    for (const r of trams) for (let k = 1; k < r.P.length; k++) { const [ax, az] = r.P[k - 1], [bx, bz] = r.P[k], dx = bx - ax, dz = bz - az, L2 = dx * dx + dz * dz || 1, t = Math.max(0, Math.min(1, ((i.x - ax) * dx + (i.z - az) * dz) / L2)); const d = Math.hypot(ax + dx * t - i.x, az + dz * t - i.z); if (d < 12 && (!best || d < best.d)) best = { d, dx, dz }; }
-    if (!best) continue; const p = new V(i.x - ORIGIN.x, 0, i.z - ORIGIN.z).applyMatrix4(inv), dir = new V(best.dx, 0, best.dz).transformDirection(inv); const yaw = Math.atan2(-dir.z, dir.x);
-    const shelter = new THREE.Group(); shelter.position.set(p.x, 0, p.z); shelter.rotation.y = yaw; g.add(shelter); const steel = colorMat(0x6f777d, 0.45, 0.6);
-    const yb = new V(0, Math.max(sv.W?.terrain?.height?.(i.x, i.z) ?? 0, city.seaY + 0.5), 0).applyMatrix4(inv).y;
-    for (const [sx, sy, sz, x, y, m] of [[5, 0.1, 2, 0, 2.6, colorMat(0x2b2f33, 0.5, 0.4)], [5, 2.3, 0.05, 0, 1.3, mat('glass')], [0.08, 2.6, 0.08, -2.4, 1.3, steel], [0.08, 2.6, 0.08, 2.4, 1.3, steel]]) { const me = new THREE.Mesh(new THREE.BoxGeometry(sx, sy, sz), m); me.position.set(x, yb + y, -0.8); shelter.add(me); }
-    const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 3, 6), steel); pole.position.set(3, yb + 1.5, 0); shelter.add(pole);
-    sv.sign('TRAM · Oostende Station', p.x + 3 * Math.cos(yaw), yb + 2.7, p.z - 3 * Math.sin(yaw) + 0.04, yaw, 1.6, 0.42, { bg: '#ffffff', fg: '#1b3d8f', border: '#1b3d8f' }); stops++; B2.push(shelter); }
-  state.tramStops = stops;
+  // Kusttramhalte: zie oostendeTram.js (echte perronlijnen)
 }

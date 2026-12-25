@@ -49,3 +49,19 @@ test('10.0 Premium Oostende: betreedbare hal in het historische gebouw, plein, b
   const pos = (t) => { globalThis.__t = t; for (const u of sv.updaters) try { u(0.1, { time: t }); } catch { } return S.buses.map(b => b.m.position.clone()); };
   const p0 = pos(10), p1 = pos(30); assert.ok(p0.some((p, i) => p.distanceTo(p1[i]) > 1), 'minstens één bus rijdt');
 });
+
+test('10.0 Oostende Kusttramhalte: echte perronlijnen, buiten het tramprofiel, beloopbaar, DRIS-vertrekken; overstapbord', { timeout: 600000 }, async () => {
+  const fs = await import('fs'); const { CityData } = await import('../src/city/cityData.js'); const T = await import('../src/stations/oostendeTram.js');
+  const sv = buildStation('oostende-brussel', 'oostende'); const C = new CityData('oostende', JSON.parse(fs.readFileSync('data/world/city/oostende.json', 'utf8')), sv.W.route);
+  const P = T.tramPlatforms(C); assert.equal(P.length, 4, 'vier OSM-perronlijnen "Oostende Station"');
+  for (const p of P) { assert.ok(p.L > 40 && p.L < 50, `lengte ${p.L}`); assert.ok(p.track >= 1.45 + T.PLAT_W / 2 - 1e-9, `perronas ${p.track.toFixed(2)} m van het spoor`); }
+  const fakeTram = { departures: (n, t, k) => [{ time: t + 120, dest: 'Knokke' }, { time: t + 400, dest: 'De Panne' }].slice(0, k) };
+  const game = { time: 43200, world: { city: { cities: [C], trams: [fakeTram] } } }; for (const u of sv.updaters) u(0.1, game);
+  // lui gebouwd zodra de stadsdata er is; Kusttram-label ontbreekt in de nep-tram → zoekt op label, dus expliciet koppelen
+  const S = sv.oostendeSquare; assert.equal(S.tramStops, 4); assert.equal(C.platforms100.length, 4);
+  const { cityFloor } = await import('../src/city/cityWalk.js'); C.ctx = { H: () => 1, inBuilding: () => false }; const layer = { cities: [C] };
+  const q = C.platforms100[0], mx = (q.ax + q.bx) / 2, mz = (q.az + q.bz) / 2; assert.equal(cityFloor(layer, mx, mz), q.top, 'perron is beloopbaar op perronhoogte');
+  const R = T.transferRows(43200, [{ time: 43300, train: 'IC', dest: 'Eupen', track: 3 }, { time: 43000, train: 'L', dest: 'Gent' }], fakeTram.departures('', 43200, 3));
+  assert.equal(R.trein.length, 1, 'vertrokken treinen niet meer getoond'); assert.equal(R.tram[0].dest, 'Knokke'); assert.ok(R.bus.length >= 3 && R.bus.every(b => b.sim && b.time >= 43200), 'busvertrekken = benadering, in de toekomst');
+  assert.ok(R.tram.every(r => r.sim) && R.trein.every(r => !r.sim), 'echt (simulatiedienstregeling) vs benadering gemarkeerd');
+});

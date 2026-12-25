@@ -81,7 +81,7 @@ async function act(ui, a, d) {
   if (a === 'job') { const app = ui.app, C = app.saves.career(); const c = dailyContracts(app.data.index || [], app.data.trains.trains, today(), C.rank)[+d.i]; if (c) return ui.acceptContract(c); return; }
   if (a === 'plan') { ui.rp.app = null; return ui.phone('plan'); }
   if (a && a.startsWith('life')) return lifeAct(ui, a, d);
-  if (a && a.startsWith('tram')) return tramAct(ui, a, d);
+  if (a && (a.startsWith('tram') || a === 'jplan' || a === 'jwatch')) return tramAct(ui, a, d);
   if (a === 'coday') { const d = companyPhoneDay(ui.app); if (d) toast(`Dag ${d.day}: resultaat € ${Math.round(d.profit)}`, d.profit >= 0 ? 'good' : 'bad'); return ui.phone('company'); }
   if (a === 'shift4') { const C = ui.app.saves.career(), sh = K4.state(C).roster?.shifts.find(s => s.id === d.id); if (sh) return startShift(ui, sh); return; }
   if (a === 'cloud') { document.getElementById('phone').hidden = true; document.getElementById('btnCloud')?.click(); return; }

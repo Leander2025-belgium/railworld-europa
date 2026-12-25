@@ -375,6 +375,7 @@ export class StationView {
       if (d.kind === 'board') drawHallBoard(c, W, H, deps, this.st, now, deps.live, tReal);
       else if (d.kind === 'arrivals') drawHallBoard(c, W, H, arrs || [], this.st, now, null, tReal, 'arr');
       else if (d.kind === 'dsa') drawPlatformBoard(c, W, H, deps.filter(x => x.trackId === d.tr.id), this.st, d.tr.no, now, tReal);
+      else if (d.draw) d.draw(c, W, H, now, deps, tReal); // 10.0: eigen borden (bv. overstapbord Oostende)
       c.restore(); d.tex.needsUpdate = true;
     }
     if (this.clocks) { const h = (now / 3600) % 12, m = (now / 60) % 60; for (const k of this.clocks) { k.h1.rotation.z = -h / 12 * Math.PI * 2; k.h2.rotation.z = -m / 60 * Math.PI * 2; } }

@@ -156,3 +156,23 @@ referentiefoto's gebruikt (Commons-API gaf 429; er zijn geen andere legale bronn
 - Kusttramhalte: geen bruikbare OSM-perronpunten gevonden, dus nog geen halte gebouwd.
 - De schepen zijn generiek, met eigen eenvoudige modellen; geen echte scheepsbewegingen.
 - Voetgangers op het plein komen uit het bestaande reizigerssysteem; er zijn nog geen aparte bus- en tramoverstappen.
+
+## Vervolg: Kusttramhalte, overstappen, deur-tot-trein-reis
+- **Kusttramhalte 'Oostende Station'** (`src/stations/oostendeTram.js`).
+  - Vier perrons op de echte OSM-perronlijnen. De zijde van het spoor komt uit de echte tramsporen; de perronrand ligt minstens 1,45 m uit de spooras (getest).
+  - Abri's, halte-zuil met naamplaat, DRIS-scherm met de volgende Kusttramvertrekken en lantaarns met lichtplassen.
+  - De perrons zijn beloopbaar in de stad op perronhoogte (`cityWalk.cityFloor`).
+  - De halte zat al in het bestaande Kusttramnet (9.3): trams halteren hier, en je kunt in- en uitstappen met `tramPlay`.
+- **Overstapborden** in de hal en op het plein tonen drie kolommen:
+  - treinen: dienstregeling van de simulatie, met vertraging en spoor;
+  - Kusttram en bus: alleen een benadering, en zo gelabeld.
+- **RailPhone → Tram & metro → "Deur tot bestemming"** (`transitPlan.planOut`). Vanaf je positie in de stad plant de app te voet of te voet + tram naar het station, met 3 min overstapmarge, en daarna de trein.
+  - Getoond: vertraging, spoor, alternatieve treinen, ticketknop.
+  - "🔔 Volgen" geeft een melding bij vertraging (≥ 2 min verschil), spoorwijziging of afschaffing (`journeyAlerts`).
+- Tests: `tests/oostende100.test.mjs` (6) en `tests/journey100.test.mjs` (3). In de game zelf (SwiftShader) is de planner gecontroleerd: Oostende → Brugge gaf een trein met 3 alternatieven.
+
+### Onderzoek indeling (bron: OSM in de stadsdata)
+- **Busstation:** OSM-polygoon 'bus_station' plus 13 bus_stop-punten 'Oostende Station' op één lijn ten noorden van het station. Wij gebruiken de 10 stop_position-punten als haltes.
+- **Kusttram:** 4 perronlijnen van ongeveer 43 m en 6 stop_positions ten noorden van de sporen, met keersporen en een lus. In de Overture-data ontbreekt ongeveer 245 m spoor tussen het west- en het oostnet (al gemeld in 9.3).
+- **Beweegbare bruggen:** OSM geeft 'movable' bij de Mercatorsluis, Natiënkaai, Kapellebrug en Tweebruggenstraat. Ze zijn **nog niet geanimeerd**: het wegdek van de stadslaag ligt vast, en een openende brug vraagt een aparte brugweg-mesh plus verkeersafsluiting. Dat is een open punt.
+- Busbestemmingen en lijnnummers zijn niet bekend (geen De Lijn-GTFS), dus de bus staat niet in de reisplanner.

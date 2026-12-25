@@ -12,6 +12,7 @@ import { mat, colorMat, emissiveMat } from '../rendering/materials.js';
 import { LANDMARKS7 } from './landmarks7.js';
 import { buildOostende40, oostendeWindows } from './oostende40.js';
 import { buildHall100 } from './hall100.js';
+import { addTransferBoard } from './oostendeTram.js';
 import { buildOostendeSquare } from './oostendeSquare.js';
 import { LANDMARKS90, ALIAS90 } from './landmarks90.js';
 
@@ -134,7 +135,9 @@ function buildOostende(sv) { // 9.3: Stations 4.0 – nieuw gebouwmodel (oostend
   const xK = side * (st.platLen / 2 + 12), dK = 24, zA = Math.min(z0 - 30, -60), zB = Math.max(z1 + 30, 60), zc = (zA + zB) / 2;
   const RH = typeof sv.block === 'function' && typeof sv.sign === 'function'; // 10.0 Premium Oostende: betreedbaar gebouw (concourse.js slaat dan de oude ontvangsthal over)
   const B = buildOostende40(sv, { xK, dK, zA, zB, side, gy, PH, realHall: RH });
-  if (RH) { oostendeHall(sv, B, { side, L: st.platLen, zA, zB, zc, gy, dK }); try { buildOostendeSquare(sv, B, { side, L: st.platLen, gy, PH, qN: side < 0 ? z1 : -z0 }); } catch (e) { console.warn('oostende plein', e); } }
+  if (RH) { oostendeHall(sv, B, { side, L: st.platLen, zA, zB, zc, gy, dK }); try { const S = buildOostendeSquare(sv, B, { side, L: st.platLen, gy, PH, qN: side < 0 ? z1 : -z0 }); const X = (o) => side * (st.platLen / 2 + o);
+      addTransferBoard(sv, S, X(23.2), PH + 4.6, zc + 12.5, side < 0 ? -Math.PI / 2 : Math.PI / 2, 4.4); addTransferBoard(sv, S, X(48), gy + 3.2, zc - 20, side < 0 ? -Math.PI / 2 : Math.PI / 2, 3.6, gy);
+      sv.block(...[X(47.8), X(48.3)].sort((a, b) => a - b), zc - 21.9, zc - 18.1, gy, gy + 4.5, 'wall'); } catch (e) { console.warn('oostende plein', e); } }
   // perronoverkapping aan de kopzijde (hal tussen gebouw en perrons) en beloopbaar kopperron
   const xq0 = side * st.platLen / 2, xq1 = xK; B.box(mat('paving'), (xq0 + xq1) / 2, PH - 0.05, zc, Math.abs(xq1 - xq0), 0.1, z1 - z0 + 8); sv.floor(xq0, xq1, z0 - 4, z1 + 4, PH);
   B.box(colorMat(0x6b7480, 0.5, 0.4), (xq0 + xq1) / 2, PH + 7, (z0 + z1) / 2, Math.abs(xq1 - xq0) + 2, 0.3, z1 - z0 + 8);
