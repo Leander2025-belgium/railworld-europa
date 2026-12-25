@@ -58,7 +58,7 @@ export function buildCab98(cab, spec, o) {
     const cap = new THREE.Mesh(capGeo, key); cap.position.set(x, y, z); cap.rotation.z = 0.15; g.add(cap);
   }
   // plafondconsole (schakelaars + meldlampen), alleen als de variant er geen heeft
-  if (!cab.variant?.switches?.length) { const cx = ex + 0.55, cy = ey + 0.68; add(new THREE.BoxGeometry(0.42, 0.07, CW * 0.55), o.panel, cx, cy, 0, 0, 0, -0.25);
+  if (!cab.variant?.switches?.length) { const cx = ex + 0.55, cy = ey + 0.68; add(new THREE.BoxGeometry(0.42, 0.07, CW * 0.55), new THREE.MeshStandardMaterial({ color: 0x8f969d, roughness: 0.6, metalness: 0.05 }), cx, cy, 0, 0, 0, -0.25);
     for (let i = 0; i < 9; i++) { const z = -CW * 0.22 + i * CW * 0.055; const sw = add(new THREE.BoxGeometry(0.012, 0.035, 0.012), alu, cx - 0.02, cy - 0.055, z, 0, 0, 0.35);
       const lm = new THREE.MeshStandardMaterial({ color: 0x101010, emissive: i % 3 ? 0x30d060 : 0xffb030, emissiveIntensity: 0.2 }); lit.push({ m: lm, k: 1.0, base: 0.2 }); add(new THREE.BoxGeometry(0.012, 0.012, 0.02), lm, cx + 0.1, cy - 0.03, z, 0, 0, -0.25); } }
   // zijwand: brandblusser, documentenhouder, deurgreep; voetsteun en antislipvloer

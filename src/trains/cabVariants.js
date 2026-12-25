@@ -3,6 +3,7 @@
 // specifieke bediening (handrem, dodemanspedaal, extra beeldschermen). Benadering op basis van openbare foto's;
 // geen merken, logo's of echte softwareschermen - panelen tonen alleen generieke functienamen.
 import * as THREE from 'three';
+let _ovh = null; const OVERHEAD = () => _ovh || (_ovh = new THREE.MeshStandardMaterial({ color: 0x8f969d, roughness: 0.6, metalness: 0.05 }));
 
 export const CAB_VARIANTS = {
   nmbs_hle18: { name: 'Locomotief BE (Vectron-achtig)', accent: 0x2c5aa0, panel: 0x4a4f55, side: 'left', overhead: 2, consoles: [{ z: 1, screens: ['GSM-R', 'TBL1+'] }, { z: -1, screens: ['ETCS'] }], handbrake: true, seatHead: true },
@@ -55,7 +56,7 @@ export function buildCabVariant(cab, spec, CW) {
   const parts = []; const P = (o) => { parts.push(o); return o; };
   // plafondconsole: schuin paneel met schakelaars en meldlampen
   if (V.overhead) { const oy = ey + 0.5, ox = ex + 0.75, w = Math.min(CW - 0.5, V.overhead > 1 ? 1.3 : 0.9);
-    P(add(new THREE.BoxGeometry(0.42, 0.06, w), panel, ox, oy, ez * 0.5, 0, 0, -0.45));
+    P(add(new THREE.BoxGeometry(0.42, 0.06, w), OVERHEAD(), ox, oy, ez * 0.5, 0, 0, -0.45)); // 10.0: lichtgrijze plafondconsole (zoals de wand), niet meer donker
     for (let i = 0; i < (V.overhead > 1 ? 12 : 8); i++) { const z = ez * 0.5 - w / 2 + 0.08 + i * (w - 0.16) / ((V.overhead > 1 ? 12 : 8) - 1);
       const sid = (V.switches || [])[i]; const swm = sid ? new THREE.MeshStandardMaterial({ color: 0xd8dadc, roughness: 0.35, metalness: 0.6, emissive: 0x000000 }) : sw;
       const k = P(add(new THREE.BoxGeometry(sid ? 0.03 : 0.012, 0.035, sid ? 0.03 : 0.012), swm, ox - 0.05, oy - 0.05, z, 0, 0, 0.5)); if (sid && cab.addCtl) cab.addCtl(sid, k, 'button'); /* 9.0: bedienbare schakelaar */ P(add(new THREE.CylinderGeometry(0.008, 0.008, 0.01, 10), lampOn([0x30e060, 0xffb020, 0x40a0ff][i % 3]), ox + 0.08, oy - 0.012, z, 0, 0, -0.45 + Math.PI / 2 * 0)); } }

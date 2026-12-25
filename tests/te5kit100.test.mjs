@@ -23,5 +23,12 @@ test('integratie: procedurele terugval blijft, kit vervangt de doosstoelen', () 
   assert.match(kit, /typeof window === 'undefined'/); assert.match(g, /loadInteriorKit\(\)/);
 });
 test('blenderscripts aanwezig en reproduceerbaar (eigen werk, geen externe assets)', () => {
-  for (const p of ['tools/blender/people100.py', 'tools/blender/interior100.py']) { const s = rd(p).toString(); assert.match(s, /eigen werk/); assert.doesNotMatch(s, /import_scene|urllib|http/); }
+  for (const p of ['tools/blender/people100.py', 'tools/blender/interior100.py', 'tools/blender/cab100.py']) { const s = rd(p).toString(); assert.match(s, /eigen werk/); assert.doesNotMatch(s, /import_scene|urllib|http/); }
+});
+test('cab100.glb: machinistenstoel, plafondpaneel met spots, lessenaarrand; cab.js gebruikt de kit en het daglicht', () => {
+  const M = glbMeshes(rd('assets/models/cab/cab100.glb'));
+  for (const k of ['cab_seat_fab', 'cab_seat_shell', 'cab_ceil', 'cab_ceil_light', 'cab_edge']) assert.ok(M[k], k);
+  const cab = rd('src/trains/cab.js').toString(), k = rd('src/trains/cab100.js').toString();
+  assert.match(cab, /buildCab100\(this/); assert.match(cab, /nightCab100\(this, dark/);
+  assert.match(k, /multiplyScalar\(e\.k \* day\)/, 'terugkaatsing schaalt met daglicht'); assert.match(k, /typeof window === 'undefined'/);
 });
