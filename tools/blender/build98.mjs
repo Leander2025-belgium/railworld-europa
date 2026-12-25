@@ -11,7 +11,8 @@ const req = createRequire(new URL('../assets/package.json', import.meta.url)); c
 const { NodeIO } = await imp('@gltf-transform/core'); const { ALL_EXTENSIONS } = await imp('@gltf-transform/extensions'); const { quantize } = await imp('@gltf-transform/functions'); const { KHRMeshQuantization } = await imp('@gltf-transform/extensions');
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..'); const OUT = path.join(ROOT, 'assets/trains');
 const args = process.argv.slice(2); const prevDir = args.includes('--preview') ? args[args.indexOf('--preview') + 1] : null; const nobake = args.includes('--nobake');
-const ids = args.filter((a, i) => !a.startsWith('--') && args[i - 1] !== '--preview'); const TRAINS = ids.length ? ids : ['nmbs_m7', 'nmbs_am08', 'ice408'];
+const CARS = args.includes('--cars') ? args[args.indexOf('--cars') + 1].split(',') : null; // 10.0: alleen deze rijtuigcodes bouwen
+const ids = args.filter((a, i) => !a.startsWith('--') && args[i - 1] !== '--preview' && args[i - 1] !== '--cars'); const TRAINS = ids.length ? ids : ['nmbs_m7', 'nmbs_am08', 'ice408'];
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'rw98-')); const spec = path.join(tmp, 'spec.json');
 execFileSync(process.execPath, ['--import', './tests/three-loader.mjs', 'tools/blender/spec98.mjs', spec, ...TRAINS], { cwd: ROOT, stdio: 'inherit' });
 const SPEC = JSON.parse(fs.readFileSync(spec, 'utf8')); const man = JSON.parse(fs.readFileSync(path.join(OUT, 'manifest.json'), 'utf8'));
@@ -27,6 +28,7 @@ async function layoutOf(tid, code) {
 }
 const BL = process.env.BLENDER || 'blender';
 for (const tid of TRAINS) for (const code of Object.keys(SPEC.trains[tid].cars)) {
+  if (CARS && !CARS.includes(code)) continue;
   const pe = man.models.find(x => x.key === tid + ':' + code); if (pe?.aliasOf) continue; // alias (zelfde exterieur) volgt zijn bron
   const lay = await layoutOf(tid, code); const lf = path.join(tmp, `${tid}_${code}.layout.json`); fs.writeFileSync(lf, JSON.stringify(lay));
   const raw = path.join(tmp, `${tid}_${code}.glb`); const a = ['-b', '--factory-startup', '-P', path.join(ROOT, 'tools/blender/train98.py'), '--', spec, tid, code, lf, raw];

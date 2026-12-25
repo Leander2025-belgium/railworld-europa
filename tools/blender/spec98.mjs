@@ -12,11 +12,12 @@ for (const id of ids) {
   const t = { ...CAT.trains.find(x => x.id === id), carLengths: CAT.carLengths }; if (!t.id) throw new Error('onbekende trein ' + id);
   const cars = {};
   for (const c of [...new Set(t.formation.map(f => f.replace(/R$/, '')))]) {
-    const cc = carLen(t, c) ? c : c + 'R'; const d = carDef(cc, t); if (!d || d.kind === 'loco') continue; // locomotieven blijven het bestaande model
+    const cc = carLen(t, c) ? c : c + 'R'; const d = carDef(cc, t); if (!d || (d.kind === 'loco' && !ids.includes(id))) continue; // 10.0: locomotieven alleen wanneer de trein expliciet gevraagd is
     cars[c] = { code: c, L: carLen(t, cc), W: d.W, H: d.H, by: d.by, r: d.r, tumble: d.tumble, doors: d.doors || [], doorH: d.doorH || 2, doorY: d.doorY ?? 0.12,
       bogies: d.bogies || [], axleR: d.axleR || 0.46, gangway: !!d.gangway, deck2: !!d.deck2, nose: d.noseF || null, noseP: d.noseP || null, cab: d.cab || null,
       winInsetF: d.winInsetF || 0, win: d.win || [], stripes: (d.stripes || []).map(s => ({ ...s, c: hex(s.c) })), panto: d.panto || [], interior: d.interior,
-      color: hex(d.color), front: hex(d.front), accent: hex(d.accent), lounge: !!d.lounge };
+      color: hex(d.color), front: hex(d.front), accent: hex(d.accent), lounge: !!d.lounge,
+      kind: d.kind, noseR: d.noseR || null, lstripe: (d.lstripe || []).map(s => ({ ...s, c: hex(s.c) })), buffers: !!d.buffers };
   }
   out.trains[id] = { id, name: t.name, livery: t.livery, formation: t.formation, cars };
 }

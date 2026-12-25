@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-22T09:36:43.378Z",
+ "generated": "2026-12-24T23:52:13.359Z",
  "license": "CC0-1.0",
  "note": "Eigen modellen, gegenereerd door tools/trainmodels en (9.8, M7/AM08/ICE 3neo) tools/blender met Blender (geen externe 3D-bronnen).",
  "models": [
@@ -51,14 +51,16 @@
   {
    "key": "tgv_duplex:tgvpc",
    "file": "tgv_duplex/tgvpc.glb",
-   "bytes": 3016188,
-   "sha256": "0d4b9e98e897aae8bf01a85a85364269a7927c2f8b0997dc72cc75fb9e9f83b8",
+   "lite": false,
+   "bytes": 966744,
+   "sha256": "a4e60fb2f2c7a0840557c41f1c2e719ec6a33df1b4833ace13eccaac89be602f",
    "triangles": [
-    104940,
-    21912,
-    2668
+    51238,
+    5174,
+    582
    ],
    "lengthM": 22.15,
+   "blender98": true,
    "alsoFor": []
   },
   {
@@ -202,40 +204,46 @@
   {
    "key": "ice4:ice4e",
    "file": "ice4/ice4e.glb",
-   "bytes": 1280644,
-   "sha256": "f8fbae26e4bcede383588e26f7cb8b19085733839b5d04b0ecca4d4162527484",
+   "lite": false,
+   "bytes": 1369676,
+   "sha256": "fb73d03608c6a9d92421d249bc696addbcb06c88e2d10bd0f3fd9077d000b789",
    "triangles": [
-    35612,
-    7104,
-    4224
+    68862,
+    7234,
+    974
    ],
    "lengthM": 28.8,
+   "blender98": true,
    "alsoFor": []
   },
   {
    "key": "ice4:ice4m",
    "file": "ice4/ice4m.glb",
-   "bytes": 1094280,
-   "sha256": "c77bc58615bb9950d10ad7d801c12d53879f6328490a37734b7aacd2a1f3738d",
+   "lite": false,
+   "bytes": 1190364,
+   "sha256": "1bf9b642278288d4366b7c227ec948909118ca8ef5af8b91bb8c2e4913d9b8fb",
    "triangles": [
-    27904,
-    5832,
-    3840
+    59252,
+    6348,
+    780
    ],
    "lengthM": 28.8,
+   "blender98": true,
    "alsoFor": []
   },
   {
    "key": "ice4:ice4r",
    "file": "ice4/ice4r.glb",
-   "bytes": 1067372,
-   "sha256": "971367fae57d16a991f296240dbc8f6b2a9d6bbc08c25efbad8426815e49aefb",
+   "lite": false,
+   "bytes": 1196292,
+   "sha256": "01f5d02e4f2844ad678dc7e7691c291be0488a68cb8c2d633ec031b2fdba951d",
    "triangles": [
-    26880,
-    5696,
-    3608
+    59328,
+    6288,
+    800
    ],
    "lengthM": 28.8,
+   "blender98": true,
    "alsoFor": []
   },
   {
@@ -865,15 +873,16 @@
   {
    "key": "nmbs_hle18:hle18",
    "file": "nmbs_hle18/hle18.glb",
-   "lite": true,
-   "bytes": 1425920,
-   "sha256": "7c450ed1680f6d3dd22dd1c2799a8926a9632f2edde7c97b9f9a36854c00ec3f",
+   "lite": false,
+   "bytes": 1767084,
+   "sha256": "67e3bb5f382cd3ac9e280fe1e329e2f53e0f2de991f6ad86342c375d7f6878a1",
    "triangles": [
-    33428,
-    8152,
-    5272
+    94680,
+    9632,
+    940
    ],
    "lengthM": 19.1,
+   "blender98": true,
    "alsoFor": []
   },
   {
@@ -4647,29 +4656,31 @@
   {
    "key": "nmbs_am96:core",
    "file": "nmbs_am96/core.glb",
-   "lite": true,
-   "bytes": 1337420,
-   "sha256": "8a6da4ce1a13283646e5e62c080e933a92b4353ff77c7d500e8b6aa500013bc7",
+   "lite": false,
+   "bytes": 1368932,
+   "sha256": "f4c6d07098a9881e5c055d54169cc29b114e95795f8868f1e904bacc313ecfb0",
    "triangles": [
-    29408,
-    7612,
-    5260
+    70386,
+    7142,
+    798
    ],
    "lengthM": 19.4,
+   "blender98": true,
    "alsoFor": []
   },
   {
    "key": "nmbs_am96:corm",
    "file": "nmbs_am96/corm.glb",
-   "lite": true,
-   "bytes": 886444,
-   "sha256": "a2112a26b40a8d7851fc8f985502eaba292fb78d20c483a55927e96696a9f4d5",
+   "lite": false,
+   "bytes": 797452,
+   "sha256": "34924bf3df0cba17156978e3b0b093e6c8a01b7a36fb9841b86d93ee45047cf8",
    "triangles": [
-    20168,
-    3608,
-    2480
+    40000,
+    4168,
+    488
    ],
    "lengthM": 17.2,
+   "blender98": true,
    "alsoFor": []
   },
   {
@@ -4941,43 +4952,46 @@
   {
    "key": "eurostar:e320e",
    "file": "eurostar/e320e.glb",
-   "lite": true,
-   "bytes": 1076640,
-   "sha256": "86c357938a838b9c617079136b0c8f06a9eab6ede165d24061ad582624f0f54e",
+   "lite": false,
+   "bytes": 1195176,
+   "sha256": "557d2cb45edfc5b57659533980440dd2991ed6a776b1507cee43818f2537d864",
    "triangles": [
-    28620,
-    4968,
-    3048
+    60734,
+    6026,
+    830
    ],
    "lengthM": 25.535,
+   "blender98": true,
    "alsoFor": []
   },
   {
    "key": "eurostar:e320m",
    "file": "eurostar/e320m.glb",
-   "lite": true,
-   "bytes": 839788,
-   "sha256": "b8880972c85e6da8cbcfc19e188fa03d4dd63333db1211568a69bc755343fb2e",
+   "lite": false,
+   "bytes": 885300,
+   "sha256": "dcb35fee0eec782132f81326f5796887939bb0f6d6fe86a6e5d1583147e26120",
    "triangles": [
-    18368,
-    2600,
-    1760
+    46148,
+    5244,
+    532
    ],
    "lengthM": 24.175,
+   "blender98": true,
    "alsoFor": []
   },
   {
    "key": "eurostar:e320b",
    "file": "eurostar/e320b.glb",
-   "lite": true,
-   "bytes": 839788,
-   "sha256": "fb571e7d7ecda2db66c0df5152c2f7ef4e29707a6bd2f2681ccfa7eaa94d3c2f",
+   "lite": false,
+   "bytes": 885948,
+   "sha256": "0df9ca644fd149c5c195c93895363c9292a81833581f4b0ffb41fea781ea5b36",
    "triangles": [
-    18368,
-    2600,
-    1760
+    46148,
+    5244,
+    532
    ],
    "lengthM": 24.175,
+   "blender98": true,
    "alsoFor": []
   },
   {

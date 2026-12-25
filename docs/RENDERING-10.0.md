@@ -57,6 +57,45 @@ De bestaande hoogtemist (analytisch geïntegreerd langs de kijkstraal) is uitgeb
 - **Niet gedaan:** echte volumetrische lichtbundels door stationsoverkappingen (raymarching in de schaduwkaart). Dat vraagt
   een extra volledige-schermpass; nog niet gemeten op echte hardware.
 
+## Vergelijking WebGL2 ↔ WebGPU (volledig rapport)
+
+Opname: `tests/e2e/compare98.cjs`, profiel *high*, `CLEAN=1`, 11 identieke standpunten per renderer (cabine, chase,
+stationsperron, luchtbeeld, interieur, avond en nacht), SwiftShader in headless Chromium (software; **geen
+hardwaremeting**). Beeld: [`docs/screenshots-10.0/webgl2_vs_webgpu.png`](screenshots-10.0/webgl2_vs_webgpu.png)
+(links WebGL2, rechts WebGPU). Twee extra standpunten (Parijs–Lille, zijzicht Gent) zijn niet gehaald: de
+WebGPU-opname liep tegen de tijdslimiet van 50 min.
+
+| standpunt | gem. absoluut verschil (0–255) | helderheid WebGL2 / WebGPU |
+|---|---|---|
+| Oostende cabine 11 u | 10,1 | 106 / 112 |
+| Oostende chase | 13,2 | 148 / 153 |
+| Oostende luchtbeeld | 25,1 | 131 / 153 |
+| Oostende perron | 15,0 | 115 / 121 |
+| M7 interieur bovendek | 20,3 | 154 / 155 |
+| Gent-Sint-Pieters perron 17:30 | 18,2 | 94 / 110 |
+| Gent-Sint-Pieters luchtbeeld | 27,1 | 117 / 126 |
+| Luik-Guillemins perron (ICE) | 24,1 | 109 / 132 |
+| Brussel–Keulen chase, regen | 18,4 | 146 / 163 |
+| Oostende cabine, nacht | 9,7 | 27 / 20 |
+| Brugge perron, nacht | 4,8 | 13 / 9 |
+
+Bevindingen:
+- **Belichting, lucht, mist, schaduwen, nachthemel en materialen komen overeen**: zelfde zonrichting, schaduwvormen,
+  wolken, hoogtemist en ochtendmistbanken (die laatste apart getest). Lampen, borden en displays zijn gelijk.
+- **WebGPU is overdag 4–20 % lichter**, 's nachts iets donkerder. Vermoedelijke oorzaak (niet bevestigd): tone mapping en
+  omgevingsbelichting lopen bij WebGPU via de node-pijplijn (TSL) en verschillen daar licht. Zichtbaar, beide ogen
+  plausibel. Nog niet gelijkgetrokken.
+- **Grootste verschillen (luchtbeelden Oostende/Gent, Luik)** zijn geen renderverschil maar laadtijd: in SwiftShader
+  haalt WebGL2 ~0,7 fps tegenover ~25 fps voor WebGPU (offscreen). Het bouwen van stadstegels is per frame begrensd; na
+  90 s had WebGL2 19 van 88 stadstegels, WebGPU alle 88 na 45 s (`cityprobe`, Gent). Op echte hardware geldt die
+  verhouding niet. Gevolg voor de test: WebGL2-luchtbeelden tonen minder stad.
+- **Koplampverblinding (cabine nacht)**: bij WebGL2 groter/witter dan bij WebGPU. Vermoedelijk verschil in de bloom-pass; niet onderzocht.
+- **Reizigers in het interieur** verschillen per opname (willekeurige bezetting), niet door de renderer.
+- Geen ontbrekende objecten, zwarte materialen of shaderfouten in WebGPU.
+
+Conclusie: functioneel gelijkwaardig. Openstaand: helderheid/exposure gelijktrekken, bloom gelijktrekken, en een
+herhaling op echte hardware (macOS/Windows), die hier niet beschikbaar is.
+
 ## Nog niet gedaan / beperkingen
 - Geen CSM (zie boven): voorbij 120 m (high) / 160 m (ultra) rond de camera zijn er geen zonneschaduwen.
 - Geen volumetrische wolken met eigen schaduw op de grond buiten de bestaande wolkenschaduwtextuur.

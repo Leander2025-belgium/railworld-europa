@@ -27,6 +27,10 @@ def srgb(h):
 
 COL = {'body': srgb(LIV.get('body', '#f0f0f0')), 'stripe': srgb(LIV.get('stripe', '#0a3b8c')), 'front': srgb(LIV.get('front') or LIV.get('stripe') or '#f6c400'),
        'dark': srgb('#0c1118'), 'under': srgb('#4a4e56'), 'roof': srgb('#9aa0a6')}
+if C.get('kind') == 'loco':  # 10.0: locomotief in de loc-livrei (romp = loc-kleur, kop/onderband = accent)
+    COL['body'] = srgb(C.get('color') or LIV.get('loco') or '#0a3b8c'); COL['front'] = srgb(C.get('accent') or LIV.get('locoAccent') or '#f6c400')
+elif C.get('kind') == 'pc' and C.get('color'):
+    COL['body'] = srgb(C['color'])
 
 # ------------------------------------------------------------------ scène leeg
 bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -175,6 +179,9 @@ def profile(n=64, w=None, yb=None, yt=None, r=None, tumble=None, ys_k=0.72, e=2.
     return out
 
 NOSE = C['nose']; cabCar = NOSE is not None
+NOSE_R = C.get('noseR')  # 10.0: tweede cabine aan de achterkant (locomotieven)
+if TID == 'nmbs_am96' and NOSE == 'smooth': NOSE = 'am96'  # 10.0: eigen kopvorm (doorloopdeur) i.p.v. de Desiro-vorm
+VELARO = NOSE in ('ice3', 'e320', 'ice4')
 xN = LY.get('noseStartX', L / 2) if cabCar else L / 2
 NL = L / 2 - xN  # neuslengte
 
@@ -189,6 +196,37 @@ def nose_section(t, prof):
             sy = (max(0.0, 1 - t ** 1.35)) ** 0.8 if y > tip else (max(0.0, 1 - t ** 3)) ** 0.5
             zz = z * sz; yy = tip + (y - tip) * sy
             if t > 0.985: zz *= 0.4
+        elif NOSE == 'e320':  # 10.0 Velaro e320 (Class 374): Velaro-neus, voller en iets hoger dan de ICE 3 (bredere kap, ronde schouders)
+            tip = BY + 0.33 * H
+            sz = max(0.03, (1 - t ** 2.3)) ** 0.5 * (1 - 0.06 * t * (1 - yr))
+            sy = (max(0.0, 1 - t ** 1.5)) ** 0.72 if y > tip else (max(0.0, 1 - t ** 3.2)) ** 0.45
+            zz = z * sz; yy = tip + (y - tip) * sy
+            if t > 0.985: zz *= 0.45
+        elif NOSE == 'ice4':  # 10.0 ICE 4 (BR 412): korte, stompe neus; hoge, brede punt; grote voorruit, onderkant loopt recht door
+            tip = BY + 0.40 * H
+            sz = max(0.10, (1 - t ** 2.6)) ** 0.42
+            sy = (max(0.0, 1 - t ** 1.8)) ** 0.62 if y > tip else (max(0.0, 1 - t ** 4.0)) ** 0.35
+            zz = z * sz; yy = tip + (y - tip) * sy
+            if t > 0.98: zz *= 0.6
+        elif NOSE == 'am96':  # 10.0 AM96 (Bombardier/ACEC): bijna vlakke kop met doorloopdeur in het midden, lichte helling boven
+            k = BY + 0.50 * H; yy = y
+            if y > k: yy = k + (y - k) * (1 - 0.10 * t)
+            zz = z * (1 - 0.05 * t)
+            if t > 0.55:
+                u = (t - 0.55) / 0.45; f = max(0.0, 1 - u ** 2.2) ** 0.5; yc = BY + 0.48 * H
+                zz *= f; yy = yc + (yy - yc) * f
+        elif NOSE == 'taurus':  # 10.0 Siemens EuroSprinter (HLE 18): korte kop, onderste deel bijna verticaal, voorruit ±30° naar achter, ronde hoeken
+            k = BY + 0.44 * H; yy = y
+            if y > k: yy = k + (y - k) * (1 - 0.42 * t ** 1.15)
+            zz = z * (1 - 0.16 * t ** 2.0 * (0.25 + 0.75 * min(1.0, abs(yr - 0.44) * 1.8)))
+            if t > 0.6:  # front uit krimpende ringen (geen waaier): licht gewelfd
+                u = (t - 0.6) / 0.4; f_ = max(0.0, 1 - u ** 2.4) ** 0.5; yc = BY + 0.45 * H; zz *= f_; yy = yc + (yy - yc) * f_
+        elif NOSE == 'tgv':  # 10.0 TGV Duplex-motorwagen: lange wig, brede afgeronde punt laag, voorruit sterk hellend
+            tip = BY + 0.24 * H
+            sz = max(0.30, (1 - t ** 2.6)) ** 0.42
+            sy = (max(0.0, 1 - t ** 1.05)) ** 0.95 if y > tip else (max(0.0, 1 - t ** 3.4)) ** 0.42
+            zz = z * sz; yy = tip + (y - tip) * sy
+            if t > 0.985: zz *= 0.7
         elif NOSE == 'm7':  # stompe dubbeldekskop: onderste deel recht, boven schuin naar achter (voorruit)
             k = BY + 0.46 * H; yy = y
             if y > k: yy = k + (y - k) * (1 - 0.5 * t ** 1.5)
@@ -203,11 +241,30 @@ def nose_section(t, prof):
 
 def body_color(x, y, z, t_nose, z0=None, y0=None):
     """livrei per vlak (lineair). z0/y0 = plaats in het onvervormde profiel (neus: grenzen volgen de ringen, geen trapjes)"""
+    zd, yd = z, y - BY
     yr = y - BY; c = COL['body']; z = z if z0 is None else z0; yq = yr if y0 is None else y0 - BY
     for s in C['stripes']:
         if s['y'] <= yr <= s['y'] + s['h']: c = srgb(s['c'])
+    for s in C.get('lstripe') or []:
+        if s['y'] <= yr <= s['y'] + s['h']: c = COL['front']
     if NOSE == 'ice3':
         if t_nose > 0.06 and t_nose < 0.56 and yq > 0.7 * H and abs(z) < 0.42 * W: c = COL['dark']
+        if yr < 0.1 * H: c = COL['under']
+    elif NOSE == 'e320':  # navy romp; voorruitband donker; gele neuspunt-accent (livreikleur 'stripe') rond de koppelingskap
+        if t_nose > 0.05 and t_nose < 0.62 and yq > 0.66 * H and abs(z) < 0.44 * W: c = COL['dark']
+        if yr < 0.1 * H: c = COL['under']
+    elif NOSE == 'ice4':  # witte neus, grote donkere voorruit (gebogen), rode band loopt door tot in de neus
+        if 0.22 < t_nose < 0.72 and yq > 0.62 * H and abs(z) < 0.40 * W: c = COL['dark']
+        if yr < 0.08 * H: c = COL['under']
+    elif NOSE == 'am96' and t_nose >= 0:  # kop: geel, twee voorruiten naast de grijze doorloopdeur (vervormde coördinaten: koepelvormige kop)
+        if t_nose > 0.5: c = COL['front']
+        if t_nose > 0.55 and 0.56 * H < yd < 0.88 * H and 0.13 * W < abs(zd) < 0.43 * W: c = COL['dark']
+        if t_nose > 0.55 and abs(zd) < 0.11 * W and 0.06 * H < yd < 0.90 * H: c = srgb('#3a3f46')
+    elif NOSE == 'taurus' and t_nose >= 0:  # loc: voorruit donker, accentband onderaan doorlopend, kop onderaan in accentkleur
+        if t_nose > 0.35 and yd < 0.40 * H: c = COL['front']
+        if t_nose > 0.3 and 0.50 * H < yd < 0.80 * H and abs(zd) < 0.42 * W: c = COL['dark']
+    elif NOSE == 'tgv':  # TGV: grijze/zilveren romp met blauwe band (stripes), donkere voorruit
+        if 0.42 < t_nose < 0.80 and yq > 0.50 * H and abs(z) < 0.40 * W: c = COL['dark']
         if yr < 0.1 * H: c = COL['under']
     elif NOSE == 'm7' and t_nose >= 0:
         if t_nose > 0.45 and yq < 0.6 * H: c = COL['front']
@@ -220,11 +277,16 @@ def body_color(x, y, z, t_nose, z0=None, y0=None):
 
 def build_body(M, nring, dx, lod):
     prof = profile(nring)
-    x_back = -L / 2; x_front = xN
+    x_back = -xN if NOSE_R else -L / 2; x_front = xN
     xs = []; n = max(2, int((x_front - x_back) / dx)); xs = [x_back + (x_front - x_back) * i / n for i in range(n + 1)]
     secs = [(x, prof, -1.0) for x in xs]
+    if NOSE_R:  # spiegelbeeld van de voorkop aan de achterkant (dubbele cabine)
+        K = {0: 72 if NOSE in ('taurus', 'am96') else 44, 1: 20 if NOSE in ('taurus', 'am96') else 14, 2: 6}[lod]; back = []
+        for i in range(1, K + 1):
+            t = i / K; t2 = 1 - (1 - t) ** 1.6; back.append((-(xN + NL * t2), nose_section(t2, prof), t2))
+        secs = back[::-1] + secs
     if cabCar:
-        K = {0: 44, 1: 14, 2: 6}[lod]
+        K = {0: 72 if NOSE in ('taurus', 'am96') else 44, 1: 20 if NOSE in ('taurus', 'am96') else 14, 2: 6}[lod]
         for i in range(1, K + 1):
             t = i / K; t2 = 1 - (1 - t) ** 1.6  # dichter bij de punt
             secs.append((xN + NL * t2, nose_section(t2, prof), t2))
@@ -240,7 +302,12 @@ def build_body(M, nring, dx, lod):
     for s in range(len(secs) - 1):
         for i in range(nr): a = s * nr + i; b = s * nr + (i + 1) % nr; f.append((a, b, b + nr, a + nr)); fc.append(fcol(f[-1]))
     # kappen
-    f.append(tuple(range(nr - 1, -1, -1))); fc.append(COL['body'])
+    if NOSE_R:
+        cx = sum(v[i][0] for i in range(nr)) / nr; cy = sum(v[i][1] for i in range(nr)) / nr
+        v.append((cx - 0.02, cy, 0)); cols.append(cols[0]); tv.append(1.0); p0.append((0, cy)); cb = len(v) - 1
+        for i in range(nr): f.append(((i + 1) % nr, i, cb)); fc.append(fcol(f[-1]))
+    else:
+        f.append(tuple(range(nr - 1, -1, -1))); fc.append(COL['body'])
     last = (len(secs) - 1) * nr
     if cabCar:  # punt sluiten met een waaier rond het zwaartepunt
         cx = sum(v[last + i][0] for i in range(nr)) / nr; cy = sum(v[last + i][1] for i in range(nr)) / nr
@@ -253,6 +320,20 @@ def build_body(M, nring, dx, lod):
 # ------------------------------------------------------------------ ramen
 WINS = LY.get('windows') or []
 if isinstance(WINS, str): WINS = json.loads(WINS)
+if VELARO:  # 10.0: Velaro/ICE hebben losse zijramen (zitplaatssteek), geen doorlopende band
+    _w2 = []
+    for x0, x1, y0, y1 in WINS:
+        if x1 - x0 > 3.0:
+            n_ = max(1, int((x1 - x0 + 0.25) / 1.25)); st = (x1 - x0 + 0.25) / n_
+            _w2 += [(x0 + i * st, x0 + i * st + st - 0.25, y0, y1) for i in range(n_)]
+        else: _w2.append((x0, x1, y0, y1))
+    WINS = _w2
+if C.get('kind') in ('loco', 'pc'):  # 10.0: zijramen van de cabine(s) en machinekamerroosters (geen reizigersramen)
+    WINS = [w for w in WINS if abs((w[0] + w[1]) / 2) > L / 2 - NL - 2.2]
+    if not WINS:
+        for sx in ((1, -1) if NOSE_R else (1,)):
+            xc = sx * (xN - 0.55); WINS.append((xc - 0.42, xc + 0.42, BY + 0.55 * H, BY + 0.80 * H))
+BOOL_OK = True
 
 def side_z(y):
     """buitenkant van de zijwand op hoogte y (zelfde profiel als de romp)"""
@@ -281,7 +362,7 @@ def window_details(M, lod):
         zs = side_z((y0 + y1) / 2)
         for sd in (1, -1):
             # dag (binnenrand) van de opening, rubberrand, glas 4 cm verzonken
-            if lod == 0:
+            if lod == 0 and BOOL_OK:
                 zo, zi = sd * (zs + 0.004), sd * (zs - 0.085)
                 v = [(x, y, zo) for x, y in ring] + [(x, y, zi) for x, y in ring]
                 f = [((i + 1) % n, i, n + i, n + (i + 1) % n) if sd > 0 else (i, (i + 1) % n, n + (i + 1) % n, n + i) for i in range(n)]
@@ -299,15 +380,33 @@ def windscreen(M, lod):
     """voorruit: donker vlak op de neus volgt de livrei (body_color 'dark'); extra ruitenwissers en lampbehuizingen"""
     if not cabCar or lod == 2: return
     lights = LY.get('lights') or {}
+    if NOSE in ('e320', 'ice4', 'am96'):  # 10.0: lampen van het vorige model op het oppervlak van de nieuwe neus leggen
+        prof0 = profile(64)
+        def inside(pt, poly):
+            zq, yq_ = pt; c_ = False
+            for i_ in range(len(poly)):
+                (z1, y1), (z2, y2) = poly[i_], poly[i_ - 1]
+                if (y1 > yq_) != (y2 > yq_) and zq < (z2 - z1) * (yq_ - y1) / (y2 - y1 + 1e-12) + z1: c_ = not c_
+            return c_
+        def on_nose(p_):
+            x_, y_, z_ = p_; best = xN
+            for k in range(1, 201):
+                t2 = k / 200
+                if inside((z_, y_), nose_section(t2, prof0)): best = xN + NL * t2
+                else: break
+            return (min(L / 2, best + NL / 400 + 0.04), y_, z_)
+        lights = {k: [on_nose(q) for q in v] for k, v in lights.items() if isinstance(v, list)}
+    if NOSE_R:  # tweede cabine: zelfde lampen gespiegeld
+        lights = {k: list(v) + [(-q[0], q[1], q[2]) for q in v] for k, v in lights.items() if isinstance(v, list)}
     for (x, y, z) in lights.get('w', []):  # koplamp: zwarte behuizing + lens
         cyl(M, 'black', (x - 0.03, y, z), 'x', 0.11, 0.06, 18 if lod == 0 else 8)
         cyl(M, 'lampHead', (x + 0.005, y, z), 'x', 0.085, 0.02, 18 if lod == 0 else 8)
     for (x, y, z) in lights.get('r', []):
         cyl(M, 'black', (x - 0.03, y, z), 'x', 0.075, 0.06, 14 if lod == 0 else 6)
         cyl(M, 'lampTail', (x + 0.005, y, z), 'x', 0.055, 0.02, 14 if lod == 0 else 6)
-    if lod == 0 and NOSE != 'ice3':  # ruitenwissers (rustpositie onderaan de voorruit; ICE: verborgen onder de neuskap)
+    if lod == 0 and NOSE not in ('ice3', 'e320', 'ice4'):  # ruitenwissers (rustpositie onderaan de voorruit; ICE: verborgen onder de neuskap)
         ce = LY.get('cabEye') or [xN + 0.5, BY + 2.2]
-        xw = min(L / 2 - 0.2, ce[0] + (1.4 if NOSE != 'ice3' else 2.6)); yw = BY + (0.52 if NOSE == 'smooth' else 0.5 if NOSE == 'm7' else 0.7) * H
+        xw = min(L / 2 - 0.2, ce[0] + (1.4 if NOSE != 'ice3' else 2.6)); yw = BY + (0.52 if NOSE == 'smooth' else 0.5 if NOSE == 'm7' else 0.55 if NOSE == 'am96' else 0.7) * H
         for sd in (1, -1):
             box(M, 'black', xw, yw + 0.05, sd * 0.35, 0.03, 0.03, 0.75)
             cyl(M, 'black', (xw - 0.02, yw, sd * 0.72), 'x', 0.035, 0.06, 10)
@@ -335,6 +434,18 @@ def roof_equipment(M, lod):
             rbox(M, 'roofgrey', xx, yt - 0.02, 0, 2.6, 0.24, 1.5, 0.08, 4 if lod == 0 else 1, col=COL['roof'])
             if lod == 0:
                 for k in range(9): box(M, 'grille', xx - 1.0 + k * 0.25, yt + 0.105, 0, 0.12, 0.012, 1.3)
+    elif C.get('kind') in ('loco', 'pc'):  # 10.0: loc/motorwagen: verlaagd dakkanaal met hoofdschakelaar, weerstanden en roosters
+        span = (xN - 1.2) if NOSE_R else (xN - 1.2 + L / 2) / 2
+        xc0 = 0 if NOSE_R else (xN - 1.2 - L / 2) / 2
+        rbox(M, 'roofgrey', xc0, yt - 0.04, 0, 2 * span if NOSE_R else span * 2, 0.16, 1.5, 0.05, 3 if lod == 0 else 1, col=COL['roof'])
+        if lod == 0:
+            for k in range(14): box(M, 'grille', xc0 - 1.6 + k * 0.24, yt + 0.05, 0, 0.12, 0.012, 1.2)
+            for xx in (-0.9, 0.9): cyl(M, 'ceramic', (xc0 + xx, yt + 0.12, 0.0), 'y', 0.08, 0.18, 12)
+            cyl(M, 'steel', (xc0, yt + 0.24, 0.0), 'x', 0.03, 2.4, 8)
+        for sd in (1, -1):  # zijroosters van de machinekamer
+            if lod == 0:
+                for k in range(3):
+                    for j in range(7): box(M, 'grille', xc0 - 2.4 + k * 2.4, BY + 0.50 * H + j * 0.11, sd * (W / 2 + 0.006), 1.5, 0.05, 0.02)
     else:
         n_units = 1 if C['code'] in ('ice3m', 'ice3b', 'dhcm') else 1
         for k in range(n_units):
@@ -369,7 +480,7 @@ def underframe(M, lod):
         for sd in (1, -1):
             box(M, 'black', (xa + xb) / 2, yb - 0.06, sd * (W / 2 - 0.42), xb - xa, 0.06, 0.08)
             cyl(M, 'steel', ((xa + xb) / 2, yb - 0.12, sd * (W / 2 - 0.55)), 'x', 0.025, xb - xa, 8)
-    if NOSE == 'ice3' or C['code'].startswith('ice3'):  # ICE: doorlopende schorten tussen de draaistellen
+    if VELARO or C['code'].startswith(('ice3', 'ice4', 'e320')):  # ICE/Velaro: doorlopende schorten tussen de draaistellen
         for sd in (1, -1): box(M, 'paint', (x_lo + x_hi) / 2, yb - 0.25, sd * (W / 2 - 0.08), x_hi - x_lo + 0.6, 0.5, 0.03, col=COL['body'])
 
 def gangway(M, lod):
@@ -385,7 +496,21 @@ def gangway(M, lod):
 def coupler(M, lod):
     if not cabCar or lod == 2: return
     x0 = L / 2; y = 0.95  # koppelhoogte boven de spoorstaaf (≈ 0,95 m)
-    if NOSE == 'ice3':  # Scharfenberg achter een neusklep: alleen de naad van de klep
+    if VELARO:  # Scharfenberg achter een neusklep: alleen de naad van de klep
+        return
+    if C.get('kind') == 'loco':  # 10.0: UIC-buffers (1,75 m uit elkaar, ±1,06 m hoog) en schroefkoppeling aan beide kopse kanten
+        for sx in ((1, -1) if NOSE_R else (1,)):
+            xe = sx * (L / 2 - 0.05)
+            box(M, 'black', xe - sx * 0.12, 1.02, 0, 0.22, 0.45, W - 0.25)  # buffervrijbalk
+            for zb in (0.875, -0.875):
+                cyl(M, 'steel', (xe + sx * 0.18, 1.06, zb), 'x', 0.09, 0.45, 12)
+                cyl(M, 'black', (xe + sx * 0.42, 1.06, zb), 'x', 0.2, 0.05, 20 if lod == 0 else 10)
+            if lod == 0:
+                box(M, 'steel', xe + sx * 0.2, 1.02, 0, 0.35, 0.08, 0.1)  # trekhaak
+                cyl(M, 'steel', (xe + sx * 0.36, 0.98, 0), 'x', 0.025, 0.3, 8)  # schroefspanner
+                for zh in (0.35, -0.35): cyl(M, 'black', (xe + sx * 0.25, 0.8, zh), 'x', 0.025, 0.4, 8)  # luchtslangen
+        return
+    if C.get('kind') == 'pc':  # TGV: koppeling achter de neusklep
         return
     cyl(M, 'black', (x0 - 0.25, y, 0), 'x', 0.09, 0.9, 12)
     rbox(M, 'steel', x0 + 0.22, y, 0, 0.22, 0.34, 0.36, 0.04, 3)
@@ -463,8 +588,15 @@ for lod, (nring, dx) in enumerate(((192, 0.25), (64, 0.8), (24, 3.0))):
     objs = M.build('body%d' % lod, grp)
     body_obj = [o for o in objs if o.data.materials[0].name == 'paint'][0]
     if WINS and lod == 0:  # echte raamopeningen (boolean)
+        nf0 = len(body_obj.data.polygons); keep = body_obj.data.copy()
         cut = window_cutters(); mod = body_obj.modifiers.new('ramen', 'BOOLEAN'); mod.operation = 'DIFFERENCE'; mod.object = cut; mod.solver = 'EXACT'
         bpy.context.view_layer.objects.active = body_obj; bpy.ops.object.modifier_apply(modifier='ramen'); bpy.data.objects.remove(cut)
+        if len(body_obj.data.polygons) < nf0 * 0.5:  # 10.0: EXACT mislukt (romp grotendeels weg) -> opnieuw met FAST; anders romp zonder openingen
+            print('RW98 WARN boolean EXACT faalde:', nf0, '->', len(body_obj.data.polygons)); body_obj.data = keep.copy()
+            cut = window_cutters(); mod = body_obj.modifiers.new('ramen', 'BOOLEAN'); mod.operation = 'DIFFERENCE'; mod.object = cut; mod.solver = 'FAST'
+            bpy.ops.object.modifier_apply(modifier='ramen'); bpy.data.objects.remove(cut)
+            if len(body_obj.data.polygons) < nf0 * 0.5: print('RW98 WARN boolean FAST faalde'); body_obj.data = keep; BOOL_OK = False
+        else: bpy.data.meshes.remove(keep)
     D = Mesh(); window_details(D, lod); windscreen(D, lod); door_frames(D, lod); roof_equipment(D, lod); underframe(D, lod); gangway(D, lod); coupler(D, lod)
     for i, xb in enumerate(C['bogies']): bogie(D, xb, lod, leading=cabCar and xb == max(C['bogies']))
     objs += D.build('det%d' % lod, grp)

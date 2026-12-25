@@ -75,5 +75,10 @@ laatste frame). Telt de statische wereld plus de eigen trein. Ook in het spel vi
 |---|---|---|
 | 5a3c0e5 (vóór nachthemel/schaduwen) | 2420 | 6,31 M |
 | huidige 10.0 (mist, lichtbalans, schaduwen) | 2428 / 2432 | 5,88 M / 5,90 M |
+| 9.8 (main 5c76659, zelfde test en camerastanden) | 4452 / 4390 | 14,20 M / 13,90 M |
+
+Deterministisch, 10.0 tegenover 9.8: **−45 % draw calls, −58 % driehoeken** (gemiddelde van de twee runs). De eerder
+gemelde −46 % / −55 % (niet-deterministische meting) blijft dus behouden. Bij 9.8 is de spreiding groter (1,4 %): daar
+worden nog niet alle dynamische objecten via dezelfde lijsten beheerd.
 
 Spreiding tussen twee runs: 0,2 % (zonder deze modus: 1,8 % en meer). De kleine rest komt van het streamen van bomen/LOD's.
