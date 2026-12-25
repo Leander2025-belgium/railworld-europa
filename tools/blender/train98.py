@@ -180,8 +180,9 @@ def profile(n=64, w=None, yb=None, yt=None, r=None, tumble=None, ys_k=0.72, e=2.
 
 NOSE = C['nose']; cabCar = NOSE is not None
 NOSE_R = C.get('noseR')  # 10.0: tweede cabine aan de achterkant (locomotieven)
-if TID == 'nmbs_am96' and NOSE == 'smooth': NOSE = 'am96'  # 10.0: eigen kopvorm (doorloopdeur) i.p.v. de Desiro-vorm
-VELARO = NOSE in ('ice3', 'e320', 'ice4')
+if TID == 'nmbs_am96' and NOSE == 'smooth': NOSE = 'am96'
+if TID == 'ns_icng' and NOSE == 'smooth': NOSE = 'icng'  # 10.0 TE5: lange, ronde ICNG-kop (Alstom Coradia Stream H)  # 10.0: eigen kopvorm (doorloopdeur) i.p.v. de Desiro-vorm
+VELARO = NOSE in ('ice3', 'e320', 'ice4', 'iceT')
 xN = LY.get('noseStartX', L / 2) if cabCar else L / 2
 NL = L / 2 - xN  # neuslengte
 
@@ -233,6 +234,21 @@ def nose_section(t, prof):
             zz = z * (1 - 0.22 * t ** 2.2 * (0.3 + 0.7 * min(1.0, abs(yr - 0.42) * 1.6)))
             if t > 0.7:
                 u = (t - 0.7) / 0.3; f_ = max(0.0, 1 - u ** 2.6) ** 0.5; yc = BY + 0.42 * H; zz *= f_; yy = yc + (yy - yc) * f_
+        elif NOSE == 'iceT':  # 10.0 TE5 ICE T (BR 411/415): ronde, matig lange neus; punt hoger dan bij de ICE 3, brede schouders
+            tip = BY + 0.36 * H
+            sz = max(0.06, (1 - t ** 2.2)) ** 0.48
+            sy = (max(0.0, 1 - t ** 1.5)) ** 0.7 if y > tip else (max(0.0, 1 - t ** 3.5)) ** 0.42
+            zz = z * sz; yy = tip + (y - tip) * sy
+            if t > 0.985: zz *= 0.5
+        elif NOSE in ('virm', 'icng', 'sb474', 'vectron'):  # 10.0 TE5: kopvormen VIRM, ICNG, AM80 'Break' en Siemens Vectron
+            kk, slope, pinch, cap, low = {'virm': (0.46, 0.34, 0.18, 0.72, 0.0), 'icng': (0.40, 0.55, 0.30, 0.80, 0.30),
+                                          'sb474': (0.52, 0.22, 0.08, 0.62, 0.0), 'vectron': (0.46, 0.30, 0.10, 0.66, 0.0)}[NOSE]
+            k = BY + kk * H; yy = y
+            if y > k: yy = k + (y - k) * (1 - slope * t ** 1.25)
+            if low and y < BY + 0.2 * H: yy = y + (BY + 0.2 * H - y) * low * t
+            zz = z * (1 - pinch * t ** 2.2 * (0.3 + 0.7 * min(1.0, abs(yr - kk) * 1.6)))
+            if t > cap:  # front uit krimpende ringen: licht gewelfde kopwand
+                u = (t - cap) / (1 - cap); f_ = max(0.0, 1 - u ** 2.4) ** 0.5; yc = BY + kk * H; zz *= f_; yy = yc + (yy - yc) * f_
         elif NOSE == 'm7':  # stompe dubbeldekskop: onderste deel recht, boven schuin naar achter (voorruit)
             k = BY + 0.46 * H; yy = y
             if y > k: yy = k + (y - k) * (1 - 0.5 * t ** 1.5)
@@ -262,10 +278,24 @@ def body_color(x, y, z, t_nose, z0=None, y0=None):
     elif NOSE == 'ice4':  # witte neus, grote donkere voorruit (gebogen), rode band loopt door tot in de neus
         if 0.22 < t_nose < 0.72 and yq > 0.62 * H and abs(z) < 0.40 * W: c = COL['dark']
         if yr < 0.08 * H: c = COL['under']
-    elif NOSE == 'am96' and t_nose >= 0:  # kop: geel, twee voorruiten naast de grijze doorloopdeur (vervormde coördinaten: koepelvormige kop)
-        if t_nose > 0.5: c = COL['front']
-        if t_nose > 0.55 and 0.56 * H < yd < 0.88 * H and 0.13 * W < abs(zd) < 0.43 * W: c = COL['dark']
-        if t_nose > 0.55 and abs(zd) < 0.11 * W and 0.06 * H < yd < 0.90 * H: c = srgb('#3a3f46')
+    elif NOSE == 'am96' and t_nose >= 0:  # 10.0 TE5 (referentiefoto's): zwarte omkapping rond de kop, gele doorloopdeur met voorruit erboven
+        if t_nose > 0.45: c = srgb('#1d2024')
+        if t_nose > 0.55 and abs(zd) < 0.19 * W and 0.10 * H < yd < 0.86 * H:
+            c = COL['front'] if yd < 0.53 * H else (COL['dark'] if abs(zd) < 0.165 * W and 0.56 * H < yd < 0.83 * H else COL['front'])
+    elif NOSE == 'sb474' and t_nose >= 0:  # 10.0 TE5 AM80 'Break': zilvergrijze kop, gele V onder twee voorruiten, blauw/rode band loopt door
+        if t_nose > 0.5 and (yd > 0.60 * H or abs(zd) < 0.46 * W * max(0.0, (yd - 0.33 * H) / (0.27 * H))) and yd < 0.88 * H: c = srgb('#f6c400')
+        if t_nose > 0.55 and 0.63 * H < yd < 0.84 * H and 0.05 * W < abs(zd) < 0.42 * W: c = COL['dark']
+    elif NOSE == 'virm' and t_nose >= 0:  # 10.0 TE5 VIRM: gele kop, zwarte voorruitomlijsting
+        if t_nose > 0.3 and 0.50 * H < yd < 0.88 * H and abs(zd) < 0.44 * W: c = srgb('#15171a') if (yd > 0.84 * H or abs(zd) > 0.40 * W) else COL['dark']
+    elif NOSE == 'icng' and t_nose >= 0:  # 10.0 TE5 ICNG: gele neus, zwarte omlopende voorruitband (livreikleur 'front')
+        if t_nose > 0.12 and 0.50 * H < yd < 0.86 * H and abs(zd) < 0.46 * W: c = srgb('#16181b')
+        if t_nose > 0.25 and 0.54 * H < yd < 0.83 * H and abs(zd) < 0.40 * W: c = COL['dark']
+    elif NOSE == 'iceT':  # 10.0 TE5 ICE T: witte neus, donkere voorruit, rode band
+        if 0.20 < t_nose < 0.70 and yq > 0.60 * H and abs(z) < 0.40 * W: c = COL['dark']
+        if yr < 0.08 * H: c = COL['under']
+    elif NOSE == 'vectron' and t_nose >= 0:  # 10.0 TE5 Vectron: kop in accentkleur onderaan, donkere voorruit
+        if t_nose > 0.35 and yd < 0.42 * H and yd > 0.06 * H: c = COL['front']
+        if t_nose > 0.3 and 0.52 * H < yd < 0.82 * H and abs(zd) < 0.42 * W: c = COL['dark']
     elif NOSE == 'taurus' and t_nose >= 0:  # loc: voorruit donker, accentband onderaan doorlopend, kop onderaan in accentkleur
         if t_nose > 0.35 and yd < 0.40 * H: c = COL['front']
         if t_nose > 0.3 and 0.50 * H < yd < 0.80 * H and abs(zd) < 0.42 * W: c = COL['dark']
@@ -290,12 +320,12 @@ def build_body(M, nring, dx, lod):
     xs = []; n = max(2, int((x_front - x_back) / dx)); xs = [x_back + (x_front - x_back) * i / n for i in range(n + 1)]
     secs = [(x, prof, -1.0) for x in xs]
     if NOSE_R:  # spiegelbeeld van de voorkop aan de achterkant (dubbele cabine)
-        K = {0: 72 if NOSE in ('taurus', 'am96', 'dosto') else 44, 1: 20 if NOSE in ('taurus', 'am96', 'dosto') else 14, 2: 6}[lod]; back = []
+        K = {0: 72 if NOSE in ('taurus', 'am96', 'dosto', 'virm', 'icng', 'sb474', 'vectron') else 44, 1: 20 if NOSE in ('taurus', 'am96', 'dosto', 'virm', 'icng', 'sb474', 'vectron') else 14, 2: 6}[lod]; back = []
         for i in range(1, K + 1):
             t = i / K; t2 = 1 - (1 - t) ** 1.6; back.append((-(xN + NL * t2), nose_section(t2, prof), t2))
         secs = back[::-1] + secs
     if cabCar:
-        K = {0: 72 if NOSE in ('taurus', 'am96', 'dosto') else 44, 1: 20 if NOSE in ('taurus', 'am96', 'dosto') else 14, 2: 6}[lod]
+        K = {0: 72 if NOSE in ('taurus', 'am96', 'dosto', 'virm', 'icng', 'sb474', 'vectron') else 44, 1: 20 if NOSE in ('taurus', 'am96', 'dosto', 'virm', 'icng', 'sb474', 'vectron') else 14, 2: 6}[lod]
         for i in range(1, K + 1):
             t = i / K; t2 = 1 - (1 - t) ** 1.6  # dichter bij de punt
             secs.append((xN + NL * t2, nose_section(t2, prof), t2))
@@ -389,7 +419,7 @@ def windscreen(M, lod):
     """voorruit: donker vlak op de neus volgt de livrei (body_color 'dark'); extra ruitenwissers en lampbehuizingen"""
     if not cabCar or lod == 2: return
     lights = LY.get('lights') or {}
-    if NOSE in ('e320', 'ice4', 'am96'):  # 10.0: lampen van het vorige model op het oppervlak van de nieuwe neus leggen
+    if NOSE in ('e320', 'ice4', 'am96', 'iceT', 'virm', 'icng', 'sb474', 'vectron'):  # 10.0: lampen van het vorige model op het oppervlak van de nieuwe neus leggen
         prof0 = profile(64)
         def inside(pt, poly):
             zq, yq_ = pt; c_ = False
@@ -413,7 +443,7 @@ def windscreen(M, lod):
     for (x, y, z) in lights.get('r', []):
         cyl(M, 'black', (x - 0.03, y, z), 'x', 0.075, 0.06, 14 if lod == 0 else 6)
         cyl(M, 'lampTail', (x + 0.005, y, z), 'x', 0.055, 0.02, 14 if lod == 0 else 6)
-    if lod == 0 and NOSE not in ('ice3', 'e320', 'ice4'):  # ruitenwissers (rustpositie onderaan de voorruit; ICE: verborgen onder de neuskap)
+    if lod == 0 and NOSE not in ('ice3', 'e320', 'ice4', 'iceT'):  # ruitenwissers (rustpositie onderaan de voorruit; ICE: verborgen onder de neuskap)
         ce = LY.get('cabEye') or [xN + 0.5, BY + 2.2]
         xw = min(L / 2 - 0.2, ce[0] + (1.4 if NOSE != 'ice3' else 2.6)); yw = BY + (0.52 if NOSE == 'smooth' else 0.5 if NOSE == 'm7' else 0.55 if NOSE == 'am96' else 0.7) * H
         for sd in (1, -1):
@@ -591,7 +621,8 @@ def empty(name, parent=None):
 
 root = empty(TID + ':' + CODE)
 LODS = []
-for lod, (nring, dx) in enumerate(((192, 0.25), (64, 0.8), (24, 3.0))):
+LOD0 = (256, 0.2) if TID in ('tgv_duplex', 'ouigo') else (192, 0.25)  # 10.0 TE5: dubbeldeks-TGV fijner (grote, sterk gebogen dakflanken)
+for lod, (nring, dx) in enumerate((LOD0, (64, 0.8), (24, 3.0))):
     grp = empty('LOD%d' % lod, root); M = Mesh()
     build_body(M, nring, dx, lod)
     objs = M.build('body%d' % lod, grp)

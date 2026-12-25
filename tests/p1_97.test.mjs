@@ -73,7 +73,7 @@ import { buildWorld, buildTraffic, readJSON } from './simHarness.mjs';
 test('Dienstregeling: werkdag/zaterdag/zondag (patroon) – zondag minder ritten, goederen sterk verminderd, GTFS-ritten ongewijzigd', () => {
   assert.equal(dayTypeOf(1), 'weekday'); assert.equal(dayTypeOf(3), 'saturday'); assert.equal(dayTypeOf(4), 'sunday'); // 1-3 jan 2026: do, vr, za… (dag 3 = zaterdag)
   assert.equal(dayPattern({ every: 30 }, 'sunday').everyMul, 2); assert.equal(dayPattern({ every: 60, freight: true }, 'sunday').keep, 0.3);
-  const w = buildWorld('hamburg-hannover'), tt = readJSON('data/timetables/hamburg-hannover.json');
+  const w = buildWorld('brussel-koeln'), tt = readJSON('data/timetables/brussel-koeln.json'); // 10.0: hamburg-hannover heeft nu een echte GTFS-dienstregeling (één dienstdag); het patroon wordt getest op een gegenereerde route
   const n = (d) => generateTimetable(w.ctx, tt, w.catalog, { seed: 7, dayType: d }); const A = n('weekday'), S = n('saturday'), Z = n('sunday');
   const cnt = (R, f) => R.filter(f).length; const fr = r => r.freight, pa = r => !r.freight;
   assert.ok(cnt(Z, pa) < cnt(A, pa), `zondag minder reizigersritten (${cnt(Z, pa)} < ${cnt(A, pa)})`); assert.ok(cnt(S, pa) <= cnt(A, pa));

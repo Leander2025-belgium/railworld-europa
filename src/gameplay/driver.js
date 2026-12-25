@@ -136,7 +136,7 @@ export function installDriver(game) {
     mainSwitch: () => { if (!D.mainSwitch) { const w = startup.canMain(D); if (w) return say(w, null, 'bad'); } if (spec.traction === 'electric' && !D.panto && !D.mainSwitch) return say('msg.pantoFirst', null, 'bad'); D.mainSwitch = !D.mainSwitch; audio.click(0.2, 1); if (D.mainSwitch && spec.traction === 'electric') audio.mainSwitchOn(); say(D.mainSwitch ? 'msg.mainOn' : 'msg.mainOff'); },
     panto: () => { if (spec.traction !== 'electric') return; if (!D.panto) { const w = startup.canPanto(); if (w) return say(w, null, 'bad'); } D.panto = !D.panto; if (!D.panto) D.mainSwitch = false; sim.pantoUp = D.panto; audio.pantoUp(); say(D.panto ? 'msg.pantoUp' : 'msg.pantoDown'); },
     lights: () => { D.lights = (D.lights + 1) % 3; }, dimmer: () => { D.dim = D.dim === 1 ? 0.65 : D.dim === 0.65 ? 0.35 : 1; }, /* 9.6.2: instrumentdimmer 100/65/35 % */ wipers: () => { D.wipers = (D.wipers + 1) % 3; },
-    horn: () => audio.horn({ ...spec, hornHz: spec.horn || [370, 466] }),
+    horn: () => audio.horn({ ...spec, hornHz: spec.horn || audio.profFor(spec)?.horn || [370, 466] }), // 10.0: hoorn per land/type
     sifa: () => { sifa.ack(); }, pzbWachsam: () => { if (nat) { if (nat.ack()) audio.click(0.1); return; } if (pzb.wachsam()) audio.click(0.1); }, pzbFrei: () => { if (nat) { if (nat.release(sim.phys.v)) { say('msg.pzbFrei'); emergencyLatch = false; sim.phys.ctl.emergency = false; } return; } const chk = pzb.canFrei(sim.phys.v); const r = pzb.frei(sim.phys.v); if (r) say('msg.pzbFrei'); else say(chk.code || 'pzb.why.none', { m: chk.rest || 0 }, 'bad'); if (r === 'reset') { emergencyLatch = false; sim.phys.ctl.emergency = false; } }, pzbBefehl: () => { pzb.befehlHeld = true; setTimeout(() => pzb.befehlHeld = false, 3000); },
     emergency: () => { emergencyLatch = !emergencyLatch || Math.abs(sim.phys.v) > 0.1; if (emergencyLatch) { report.ev('emergency', t('rep.emergency')); say('msg.emergency', null, 'bad'); } },
     afb: () => { if (diff === 'expert' && false) return; D.afb = !D.afb; D.afbSet = Math.max(10, Math.round(Math.abs(sim.phys.v) * 3.6 / 10) * 10 || 80); say(D.afb ? 'msg.afbOn' : 'msg.afbOff', { v: D.afbSet }); },
@@ -187,7 +187,7 @@ export function installDriver(game) {
     const need = w.tr.doorSide || 1; const s = side ?? (diff === 'expert' ? D.doorRelease : need);
     if (s !== need) { report.ev('wrongSide', t('rep.wrongSide')); return say('msg.wrongSide', null, 'bad'); }
     if (sim.state !== 'dwell') { game.traffic.arrive(sim, w.stop); const delay = w.stop.arr != null ? game.time - w.stop.arr : 0; report.stop(w.stop.name, delay, w.err); say(delay <= 60 ? 'msg.onTime' : 'msg.late', { name: w.stop.name, d: Math.round(delay / 60), err: w.err.toFixed(1) }, delay <= 60 ? 'good' : 'info'); }
-    sim.doorTarget = 1; audio.doorBeep(1); boardingDone = game.time + 18 + Math.random() * 18;
+    sim.doorTarget = 1; audio.doorBeep(1, spec); boardingDone = game.time + 18 + Math.random() * 18;
     if (sim.evacuateAt && sim.evacuateAt === w.stop.station) { sim.evacuateAt = null; boardingDone = game.time + 90; game.traffic.emit('doorsOpen', { ...sim, id: sim.id, state: 'dwell', passengers: 400 }); report.ev('evacuation', t('msg.evacDone', { name: w.stop.name })); say('msg.evacDone', { name: w.stop.name }); }
   }
   function doorsClose() {

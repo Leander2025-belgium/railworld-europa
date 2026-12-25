@@ -7,6 +7,7 @@ import { settings } from '../core/settings.js';
 import { samples } from './samples.js';
 import { Announcer, PRIO } from './announcer.js';
 import { StationSound } from './station100.js';
+import { trainSound, motorTones3, doorWarnSequence } from './soundEngine3.js';
 import { soundProfile, motorTones, tapChanges, flangeSqueal, brakeSqueal, compressorTone, weatherAmbience, neededSamples, PassByTracker } from './soundEngine2.js';
 
 export class Audio {
@@ -52,7 +53,7 @@ export class Audio {
   setVolumes() { if (!this.ctx) return; const v = settings.volume; this.master.gain.value = this.on ? v.master : 0; this.trainBus.gain.value = v.train; this.envBus.gain.value = v.env; this.voiceBus.gain.value = v.voice; }
   setSpace(space) { if (!this.ctx || this.space === space) return; this.space = space; const f = { cab: 3500, interior: 1600, outside: 18000, station: 18000 }[space] || 18000; this.muffle.frequency.setTargetAtTime(f, this.ctx.currentTime, 0.2); }
   setRoom(room) { if (this.acoustics) this.acoustics.setRoom(room); this.room = room; }
-  profFor(spec) { if (!spec) return null; let p = this.profCache.get(spec.id); if (!p) { p = soundProfile(spec); this.profCache.set(spec.id, p); } return p; }
+  profFor(spec) { if (!spec) return null; let p = this.profCache.get(spec.id); if (!p) { p = trainSound(spec); this.profCache.set(spec.id, p); } return p; } // 10.0 Sound Engine 3.0: treinspecifiek profiel
   // 9.8: geplande tik op tijdstip 'when' (voeg / geïsoleerde las / puntstuk van een wissel)
   clickAt(when, vol, kind) { if (!this.ctx) return; const c = this.ctx, s = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain(); s.buffer = this.noise; f.type = 'bandpass'; f.frequency.value = kind === 'frog' ? 650 : kind === 'irj' ? 1100 : 900; f.Q.value = 1.1;
     const d = kind === 'frog' ? 0.07 : 0.045; g.gain.setValueAtTime(0.0001, when); g.gain.exponentialRampToValueAtTime(Math.max(0.0002, vol), when + 0.004); g.gain.exponentialRampToValueAtTime(0.0001, when + d); s.connect(f); f.connect(g); g.connect(this.trainBus); s.start(when, Math.random()); s.stop(when + d + 0.02); }
@@ -71,10 +72,10 @@ export class Audio {
     P.motG.gain.setTargetAtTime(gm * near, t, 0.15);
     const prof98 = st.spec ? this.profFor(st.spec) : null; this.prof = prof98;
     if (prof98 && prof98.drive !== 'steam') { // 9.8: aandrijving per treintype i.p.v. vijf grove klassen
-      const edF = st.ed > 0 ? Math.min(1, st.ed / ((st.spec.phys?.edKN || 250) * 1000)) : 0, tones = motorTones(prof98, kmh, Math.abs(tr), edF), moving = kmh > 0.5 || Math.abs(tr) > 0.05;
+      const edF = st.ed > 0 ? Math.min(1, st.ed / ((st.spec.phys?.edKN || 250) * 1000)) : 0, tones = motorTones3(prof98, kmh, Math.abs(tr), edF), moving = kmh > 0.5 || Math.abs(tr) > 0.05;
       P.motG.gain.setTargetAtTime(0, t, 0.1); this.tones = tones;
       for (let i = 0; i < 3; i++) { const tn = tones[i], o = P.part[i], idle = tn && (tn.kind === 'trafo' || tn.kind === 'firing' || tn.kind === 'shaft');
-        o.o.frequency.setTargetAtTime(tn ? tn.f : 60, t, 0.06); o.g.gain.setTargetAtTime(tn && (moving || idle) && st.powered !== false ? tn.g * 0.035 * near : 0, t, 0.12); }
+        o.o.frequency.setTargetAtTime(tn ? tn.f * (tn.spread ? 1 + (Math.random() - 0.5) * tn.spread : 1) : 60, t, 0.06); o.g.gain.setTargetAtTime(tn && (moving || idle) && st.powered !== false ? tn.g * 0.035 * near : 0, t, 0.12); }
       if (prof98.drive === 'dc') { const n = tapChanges(this.prevTrac ?? 0, Math.abs(tr)); if (n > 0) { this.click(0.04 * near * Math.min(3, n), 1); this.stats98.taps += n; } }
       this.prevTrac = Math.abs(tr);
     } else if (P.part) for (const o of P.part) o.g.gain.setTargetAtTime(0, t, 0.1);
@@ -89,7 +90,7 @@ export class Audio {
     // 9.8: brug (holle dreun, vooral stalen bruggen; materiaal ontbreekt in de brondata → één model)
     P.bridge.g.gain.setTargetAtTime(st.bridge && kmh > 5 ? Math.min(0.12, kmh / 900) * near : 0, t, 0.25);
     // ventilatie en compressor
-    P.fan.g.gain.setTargetAtTime(prof === 'steam' ? 0 : (0.012 + tr * 0.02) * (prof98 ? 0.5 + prof98.fans : 1), t, 0.5);
+    P.fan.g.gain.setTargetAtTime(prof === 'steam' ? 0 : (0.012 + tr * 0.02) * (prof98 ? 0.5 + prof98.fans : 1) * (prof98?.hvac != null ? 0.6 + prof98.hvac : 1), t, 0.5); // 10.0: klimaat/ventilatie per type
     this.compT -= dt; if (this.compT < 0) { this.compT = 40 + Math.random() * 40; this.compOn = 12; } if (this.compOn > 0) this.compOn -= dt; P.comp.g.gain.setTargetAtTime(prof !== 'steam' && this.compOn > 0 ? 0.05 : 0, t, 0.3);
     { const ct = prof98 && compressorTone(prof98, (prof !== 'steam' && this.compOn > 0) || st.compressor); this.compKind = ct ? prof98.compressor : null; P.comp.fl.frequency.setTargetAtTime(ct ? ct.f : 180, t, 0.3); P.compDepth.gain.setTargetAtTime(ct && ct.pulseHz ? 0.045 : 0, t, 0.2); if (ct?.pulseHz) P.compLfo.frequency.setTargetAtTime(ct.pulseHz, t, 0.2); }
     // perslucht bij lossen
@@ -170,8 +171,10 @@ export class Audio {
   pruneCrossings() { if (!this.lc) return; const now = performance.now(); for (const [k, n] of this.lc) if (now - n.seen > 3000) { try { n.L.src.stop(); n.p.disconnect(); } catch (e) { } this.S.loops.delete([...this.S.loops].find(([, v]) => v === n.L)?.[0]); this.lc.delete(k); } }
   click(vol, n = 1) { if (!this.ctx) return; const c = this.ctx, t = c.currentTime; for (let i = 0; i < n; i++) { const s = c.createBufferSource(); s.buffer = this.noise; const f = c.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = 900 + Math.random() * 400; f.Q.value = 1.2; const g = c.createGain(); g.gain.setValueAtTime(vol, t + i * 0.12); g.gain.exponentialRampToValueAtTime(0.0001, t + i * 0.12 + 0.09); s.connect(f); f.connect(g); g.connect(this.trainBus); s.start(t + i * 0.12, Math.random()); s.stop(t + i * 0.12 + 0.12); } }
   tone(freqs, dur, type = 'square', vol = 0.15, lp = 2200, bus) { if (!this.ctx) return; const c = this.ctx, t = c.currentTime; const g = c.createGain(), f = c.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = lp; f.connect(g); g.connect(bus || this.trainBus); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.04); g.gain.setValueAtTime(vol, t + Math.max(0.05, dur - 0.08)); g.gain.exponentialRampToValueAtTime(0.0001, t + dur); for (const fr of freqs) { const o = c.createOscillator(); o.type = type; o.frequency.value = fr; o.connect(f); o.start(t); o.stop(t + dur + 0.05); } }
-  horn(spec, high = false) { if (this.S && !high && spec.traction !== 'steam') { const id = spec.cc === 'NL' || /^ns_/.test(spec.id || '') ? 'horn_ns' : (spec.traction === 'diesel' ? 'horn_db_dmu' : 'horn_db_dmu'); if (this.S.has(id) && this.S.play(id, this.trainBus, 0.9)) return; } const h = spec.hornHz || [370, 466]; if (spec.traction === 'steam') this.tone([740, 880, 1110], 1.3, 'sine', 0.18, 4000); else if (high) this.tone([h[1]], 0.6); else { this.tone([h[0]], 0.5); setTimeout(() => this.tone([h[1]], 0.7), 520); } }
-  doorBeep(n = 3) { for (let i = 0; i < n; i++) setTimeout(() => this.tone([1300], 0.16, 'sine', 0.1, 6000), i * 320); }
+  horn(spec, high = false) { if (this.S && !high && spec.traction !== 'steam') { const id = spec.cc === 'NL' || /^ns_/.test(spec.id || '') ? 'horn_ns' : (spec.traction === 'diesel' ? 'horn_db_dmu' : 'horn_db_dmu'); if (this.S.has(id) && this.S.play(id, this.trainBus, 0.9)) return; } const h = spec.hornHz || this.profFor(spec)?.horn || [370, 466]; if (spec.traction === 'steam') this.tone([740, 880, 1110], 1.3, 'sine', 0.18, 4000); else if (high) this.tone([h[1]], 0.6); else { this.tone([h[0]], 0.5); setTimeout(() => this.tone([h[1]], 0.7), 520); } }
+  doorBeep(n = 3, spec = null) { // 10.0 Sound Engine 3.0: deurwaarschuwing per vervoerder (model), anders zoals voorheen
+    const p = spec ? this.profFor(spec) : this.prof; if (p?.door && n > 1) { this.lastDoorSeq = doorWarnSequence(p); for (const b of this.lastDoorSeq) setTimeout(() => this.tone([b.f], b.d, 'sine', 0.1, 6000), b.t * 1000); return; }
+    const f = p?.door?.f?.[0] || 1300; for (let i = 0; i < n; i++) setTimeout(() => this.tone([f], 0.16, 'sine', 0.1, 6000), i * 320); }
   get st100() { return this._st100 || (this._st100 = new StationSound(this)); } // 10.0 Station Sound Engine (eigen synthese)
   doorHiss() { if (!this.ctx) return; if (this.S?.has('doors_open') && this.S.play('doors_open', this.trainBus, 0.7)) return; const c = this.ctx, t = c.currentTime, s = c.createBufferSource(); s.buffer = this.noise; const f = c.createBiquadFilter(); f.type = 'highpass'; f.frequency.value = 2000; const g = c.createGain(); g.gain.setValueAtTime(0.05, t); g.gain.exponentialRampToValueAtTime(0.001, t + 1.2); s.connect(f); f.connect(g); g.connect(this.trainBus); s.start(t); s.stop(t + 1.3); }
   whistle() { if (!this.ctx) return; const c = this.ctx, t = c.currentTime, o = c.createOscillator(), g = c.createGain(), lfo = c.createOscillator(), lg = c.createGain(); o.type = 'sine'; o.frequency.value = 2900; lfo.frequency.value = 28; lg.gain.value = 140; lfo.connect(lg); lg.connect(o.frequency); g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(0.09, t + 0.04); g.gain.setValueAtTime(0.09, t + 0.75); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.95); o.connect(g); g.connect(this.voiceBus || c.destination); o.start(t); lfo.start(t); o.stop(t + 1); lfo.stop(t + 1); } // 9.6.2: vertrekfluit treinbegeleider (synthetisch: trillerfluit)

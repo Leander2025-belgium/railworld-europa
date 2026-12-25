@@ -70,6 +70,7 @@ Stand op 14-12-2026. Bron per onderdeel: `LICENSES.md` en `assets/LICENSES.md`.
 | **iRail** (België) | geen expliciete licentie | **onzeker** | Schriftelijk bevestigen bij iRail/NMBS. |
 | **OVapi realtime** (Nederland) | niet vermeld in de feed | **onzeker** | Bevestigen bij OVapi/NDOV Loket. |
 | OVapi GTFS statisch | CC0 | ja | — |
+| gtfs.de (DELFI e.V.), statisch DE (10.0) | CC BY 4.0 volgens gtfs.de; geen licentiebestand in de feed | **te bevestigen** | Naamsvermelding verplicht; bevestigen vóór verkoop. |
 | gtfs.de (Duitsland) | CC BY 4.0 | ja, met attributie | Licentietekst nog eens zelf nalezen. |
 | **OVFlow / Wheaterflow** | jouw eigen projecten | jij beslist | Controleer de licenties van de bronnen die zij gebruiken. |
 | Merken (treintypen, vervoerders) | — | beschrijvend gebruik | Geen logo's gebruiken. Geen suggestie van goedkeuring. |

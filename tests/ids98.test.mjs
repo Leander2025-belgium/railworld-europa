@@ -29,7 +29,9 @@ test('samengestelde reis Brussel → Frankfurt: geen dubbele trein-id\'s', async
   const runs = generateTimetable(w, T, makeCatalog(rd('trains.json')), { seed: 7 });
   const ids = runs.map(r => r.id); assert.ok(runs.length > 100);
   assert.equal(new Set(ids).size, ids.length, 'dubbele id\'s: ' + ids.filter((x, i) => ids.indexOf(x) !== i).slice(0, 5).join(', '));
-  assert.ok(runs.some(r => r.idBase === 'ICE 15'), 'het dubbele treinnummer bestaat echt in de bron');
+  // 10.0: Keulen–Frankfurt heeft nu de echte GTFS-dienstregeling (gtfs.de) i.p.v. de gegenereerde met het dubbele 'ICE 15'.
+  // De ontdubbeling zelf blijft getest in 'eigen rit … nooit een bestaand treinnummer' (freeRunId) en hierboven (unieke id's).
+  assert.ok(T.lines.some(l => l.source === 'gtfs-de'), 'samengestelde regeling gebruikt de echte GTFS-ritten');
 });
 
 import { freeRunId } from '../src/traffic/timetable.js';
