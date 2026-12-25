@@ -24,7 +24,7 @@ STORE = ('.gz', '.png', '.jpg', '.jpeg', '.webp', '.ogg', '.mp3', '.m4a', '.zip'
 # 9.0: pakketmanifest (SHA-256 per bestand) altijd vlak voor het inpakken opnieuw bouwen, anders mislukken pakketcontroles in de game
 subprocess.run(['node', 'tools/worldpacks/build.mjs'], cwd=ROOT, check=True, stdout=subprocess.DEVNULL)
 files = subprocess.run(['git', 'ls-files', '-z'], cwd=ROOT, capture_output=True, check=True).stdout.decode().split('\0')
-files = sorted(f for f in files if f and os.path.isfile(os.path.join(ROOT, f)))
+files = sorted(f for f in files if f and os.path.isfile(os.path.join(ROOT, f)) and not f.startswith('assets-src/references/'))  # 10.0: referentiefoto's (derden, alleen modelleerreferentie) niet verspreiden
 missing = [f for f in subprocess.run(['git', 'ls-files', '-z'], cwd=ROOT, capture_output=True).stdout.decode().split('\0') if f and not os.path.exists(os.path.join(ROOT, f))]
 if missing: sys.exit(f'FOUT: {len(missing)} gevolgde bestanden ontbreken op schijf, bv. {missing[:3]}')
 

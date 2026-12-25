@@ -1,0 +1,29 @@
+# 10.0 Train Experience 5.0: referentiefoto's (alleen modelleerreferentie) van Wikimedia Commons ophalen met licentiecontrole.
+# Start: Actions → "Referenties: Commons-foto's ophalen" → Run workflow, of tools/refs/refs-request.json wijzigen en pushen.
+name: "Referenties: Commons-foto's ophalen"
+on:
+  workflow_dispatch:
+  push:
+    paths: ['tools/refs/refs-request.json']
+permissions:
+  contents: write
+concurrency: refs-commons-fetch-${{ github.ref }}
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 80
+    steps:
+      - uses: actions/checkout@v4
+      - name: Ophalen met licentiecontrole
+        run: python3 tools/refs/commons_refs.py
+        env: { RW_FETCH_MINUTES: '60' }
+      - name: Commit naar de branch
+        if: always()
+        run: |
+          git config user.name "railworld-refs-fetch[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets-src/references
+          git diff --cached --quiet && echo "geen wijzigingen" && exit 0
+          git commit -m "Referenties: Commons-foto's opgehaald (licentie gecontroleerd, alleen modelleerreferentie)"
+          git pull --rebase origin ${{ github.ref_name }}
+          git push origin HEAD:${{ github.ref_name }}
