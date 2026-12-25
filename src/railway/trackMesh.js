@@ -147,7 +147,10 @@ export function buildTrackChunk(W, ch, group, dyn) {
     for (const o of [-R.halfGauge, R.halfGauge]) { B.add(mat('rail'), sweep(R, base, PROFILE.rail, s => lf(s) + o, lo, hi, 5, 10)); B.add(mat('railHead'), sweep(R, base, PROFILE.railHead, s => lf(s) + o, lo, hi, 5, 10)); }
     for (const [k, sw] of [[0, sd.s0], [1, sd.s1]]) if (sd.sw[k] && sw >= s0 && sw < s1) turnout(B, R, base, lf, sd.side * MAIN_LAT, sw, k ? -1 : 1);
     for (const [k, sw] of [[0, sd.s0], [1, sd.s1]]) if (sd.sw[k] && sw >= s0 && sw < s1) { R.pos(sw, sd.side * (MAIN_LAT + 1.7), 0, F); B.box(colorMat(0x5c6066, 0.6, 0.5), F.x - base.x, F.y - 0.05, F.z - base.z, 1.4, 0.35, 0.5, R.heading(sw)); } // wisselaandrijving
-    if (Math.max(Math.abs(sidingLat(sd, lo)), Math.abs(sidingLat(sd, hi))) < 14) electrified.push({ lat: lf, from: lo, to: hi, station: true, siding: true });
+    // 10.0: lange parallelle sporen (echte 3e/4e sporen, bv. L50A Denderleeuw–Brussel) liggen tot ~21 m naast de hartlijn en zijn
+    // op een geëlektrificeerde hoofdlijn ook bedraad (benadering: ≥ 500 m lang en ≤ 26 m) → portalen over alle sporen.
+    const sdMax = Math.max(Math.abs(sidingLat(sd, lo)), Math.abs(sidingLat(sd, hi)));
+    if (sdMax < 14 || (sd.s1 - sd.s0 >= 500 && sdMax <= 26)) electrified.push({ lat: lf, from: lo, to: hi, station: true, siding: true });
   }
   // --- 9.2: echte overloopwissels tussen de hoofdsporen (tools/routegen/crossovers.mjs) ---
   for (const x of R.crossovers || []) {

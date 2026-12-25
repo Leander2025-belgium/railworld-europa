@@ -26,15 +26,19 @@ for (const id of files) {
   const runs = [], seen = new Set();
   for (const cc of ccs) { const N = net(cc), q = N.q || 1e-5;
     for (const e of N.edges) {
-      if (e.c !== 'standard_gauge' || e.tun?.length || e.bri?.length) continue;
+      // 10.0: randen met een brug of tunnel niet meer volledig overslaan (dat waren vaak randen van 9–14 km, waardoor
+      // echte derde/vierde sporen verdwenen). Bruggen: de brugzones van de route zelf vallen al weg via bad(); de
+      // brugindices van deze sterk vereenvoudigde randen zijn te grof (1 segment ≈ 1 km). Tunnelsegmenten vallen wel weg.
+      if (e.c !== 'standard_gauge') continue;
       const key = e.a + e.b; if (seen.has(key)) continue;
       const g = e.g; const lon = g[0] * q, lat = g[1] * q; if (lat < la0 - 0.05 || lat > la1 + 0.05 || lon < lo0 - 0.08 || lon > lo1 + 0.08) continue;
       const P = decode(g, q); if (!P.some(([lo, la]) => la > la0 && la < la1 && lo > lo0 && lo < lo1)) continue;
       seen.add(key);
       // verdichten tot STEP m en naar (s, lat) projecteren
-      const pts = []; for (let i = 0; i + 1 < P.length; i++) { const a = R.project(P[i][1], P[i][0]), b = R.project(P[i + 1][1], P[i + 1][0]); const n = Math.max(1, Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / STEP)); for (let k = 0; k < n; k++) { const t = k / n; pts.push([a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]); } }
-      const L = P.length - 1; const z = R.project(P[L][1], P[L][0]); pts.push(z);
-      const sl = pts.map(([x, zz]) => { const r = R.nearest(x, zz, 3); return r && r.dist < LAT_MAX + 5 ? [r.s, r.lat] : null; });
+      const BT = e.tun || [], onBT = i => BT.some(([a, b]) => i >= a && i <= b);
+      const pts = [], ptSeg = []; for (let i = 0; i + 1 < P.length; i++) { const a = R.project(P[i][1], P[i][0]), b = R.project(P[i + 1][1], P[i + 1][0]); const n = Math.max(1, Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / STEP)); for (let k = 0; k < n; k++) { const t = k / n; pts.push([a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]); ptSeg.push(i); } }
+      const L = P.length - 1; const z = R.project(P[L][1], P[L][0]); pts.push(z); ptSeg.push(L - 1);
+      const sl = pts.map(([x, zz], j) => { if (BT.length && onBT(ptSeg[j])) return null; const r = R.nearest(x, zz, 3); return r && r.dist < LAT_MAX + 5 ? [r.s, r.lat] : null; });
       // aaneengesloten stukken met monotone s, aan één kant, buiten de hoofdsporen
       // aansluiting op het hoofdspoor: volg de echte rand tot ze binnen 3 m van de hartlijn komt (wissel), max. 90 m
       const tie = (i, step, sg, s0) => { const out = []; for (let j = i; j >= 0 && j < sl.length; j += step) { const q = sl[j]; if (!q || bad(q[0]) || Math.sign(q[1]) !== sg && Math.abs(q[1]) > 0.8 || Math.abs(q[0] - s0) > 90) return null;

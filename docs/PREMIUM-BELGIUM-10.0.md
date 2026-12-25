@@ -176,3 +176,45 @@ referentiefoto's gebruikt (Commons-API gaf 429; er zijn geen andere legale bronn
 - **Kusttram:** 4 perronlijnen van ongeveer 43 m en 6 stop_positions ten noorden van de sporen, met keersporen en een lus. In de Overture-data ontbreekt ongeveer 245 m spoor tussen het west- en het oostnet (al gemeld in 9.3).
 - **Beweegbare bruggen:** OSM geeft 'movable' bij de Mercatorsluis, Natiënkaai, Kapellebrug en Tweebruggenstraat. Ze zijn **nog niet geanimeerd**: het wegdek van de stadslaag ligt vast, en een openende brug vraagt een aparte brugweg-mesh plus verkeersafsluiting. Dat is een open punt.
 - Busbestemmingen en lijnnummers zijn niet bekend (geen De Lijn-GTFS), dus de bus staat niet in de reisplanner.
+
+## Belgian Railway Experience 5.0 — fase 1: echte sporenindeling Oostende–Brussel
+
+**Analyse (echt uitgevoerd).** Ik heb de OSM-spoorgraaf (Overture, ODbL; `data/world/network/BE.json`) om de 100 m
+loodrecht op het tracé doorgesneden en het aantal parallelle sporen geteld. Uitkomst: tweesporig, met uitzondering van
+Brugge–Aalter (km 27–46, 3e spoor op ±9 m), de aanloop naar Gent-Sint-Pieters (km 52–61) en de vier sporen
+Denderleeuw–Brussel (km 97–113). In 9.8 ontbraken die extra sporen bijna volledig.
+
+**Oorzaak.** `tools/routegen/sidings.mjs` sloeg elke graafrand met een brug of tunnel volledig over. In deze sterk
+vereenvoudigde graaf zijn zo'n randen vaak 9–14 km lang, dus één viaduct liet een heel spoor verdwijnen.
+
+**Oplossing.**
+- Randen met een brug worden niet meer overgeslagen. Brugzones van de route zelf vallen al weg via `bad()`.
+  Tunnelsegmenten van de rand vallen weg.
+- Resultaat: netwerkbreed **22.788 → 32.999** echte sporen. Op Oostende–Brussel gaat het van 79 sporen (43,7 km) naar
+  158 sporen (111,7 km).
+- Er worden geen sporen verzonnen: elk spoor is nog steeds een echte graafrand op 6,8–45 m naast de route, buiten
+  stations, bruggen en overwegen. Tussen Gent en Denderleeuw blijft de lijn tweesporig (test).
+- Bovenleiding: lange parallelle sporen (≥ 500 m, ≤ 26 m van de hartlijn) zijn op een geëlektrificeerde lijn nu ook
+  bedraad. De steunpunten worden dan portalen over alle sporen, het typische Belgische beeld.
+  *Benadering:* OSM vermeldt de elektrificatie per parallel spoor niet betrouwbaar.
+
+**Bijkomende fout gevonden en opgelost: gewassen over het spoor (alleen WebGPU).**
+- three r187 past de instancematrix toe vóór `positionNode`. De windbuiging van gewassen (∝ y²) rekende daardoor met de
+  absolute hoogte (45–60 m rond Brussel) in plaats van de planthoogte. Bieten- en maïsrijen werden zo tientallen meters
+  uitgerekt, over het spoorbed heen. Aan de kust (y ≈ 0) zag je dat niet.
+- Fix: buiging uit `positionGeometry`. Bomen gebruikten dezelfde formule en zijn mee hersteld.
+- Daarnaast controleert `buildCrops` nu de echte laterale positie van het rijsegment (±6 m naast het monsterpunt,
+  plus de halve segmentlengte). Met de oude code kwamen rijen tot op 2,8 m van het spoor bij een corridor van 8 m
+  (regressietest).
+
+**Verificatie.**
+- `npm test`: 660/660.
+- DET-meting stationsbelasting: 2565 draw calls (9.8: 4452 → −42 %), 6,2 M driehoeken.
+- Beelden (SwiftShader, geen echte GPU):
+  - `l50a100_vier_sporen_km108.png`, `l50a100_portalen_km102.png`, `l50a100_derde_spoor_km33.png`;
+  - voor/na gewassen: `l50a100_voor_gewassen_km102_webgpu.png` → `l50a100_na_gewassen_km102_webgpu.png`.
+
+**Nog niet gedaan.**
+- Seinen op de parallelle sporen. De sporen zijn alleen berijdbaar waar OSM een echte wisselaansluiting heeft.
+- Tussenstations die niet in de routedata staan, zoals Hansbeke, Landegem, Drongen, Denderleeuw, Liedekerke,
+  Essene-Lombeek en Ternat. Die heb ik niet toegevoegd, omdat het tracé en de dienstregeling dan mee moeten veranderen.

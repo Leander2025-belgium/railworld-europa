@@ -185,11 +185,14 @@ export function toNodeMaterial(m) {
     n.maskNode = dmin.greaterThan(0).or(abs(P.z).lessThan(u.winCut.zs)); }
   if (nrmW) n.normalNode = toView(nrmW);
   if (ao) n.aoNode = ao;
-  if (u.wind && u.windCrop) { const wind = live(WIND.strength), tm = live(WIND.time), p = T.positionLocal; const ph = tm.mul(1.9).add(float(T.instanceIndex).mul(0.37)); // 9.7: gewassen buigen vanaf de grond
-    const bend = max(p.y, 0).mul(max(p.y, 0)).mul(0.06).mul(wind).mul(u.wind); n.positionNode = p.add(vec3(0, 0, sin(ph).mul(bend).add(sin(ph.mul(2.7).add(p.x.mul(1.3))).mul(bend).mul(0.35)))); }
-  else if (u.wind) { const amp = float(u.wind), wind = live(WIND.strength), tm = live(WIND.time); const p = T.positionLocal; const hgt = max(p.y.sub(u.windLeafy ? 2.0 : 1.5), 0);
+  // 10.0: three r187 past de instancematrix toe vóór positionNode → T.positionLocal is daar al in chunkruimte (y = absolute hoogte,
+  // bv. 45–60 m rond Brussel). De buiging moet uit de geometriepositie (vóór instancing) komen, anders rekte ∝ y² de gewassen
+  // tientallen meters uit over het spoor (alleen WebGPU; WebGL2 gebruikt onBeforeCompile met de lokale positie).
+  if (u.wind && u.windCrop) { const wind = live(WIND.strength), tm = live(WIND.time), p = T.positionLocal, g = T.positionGeometry; const ph = tm.mul(1.9).add(float(T.instanceIndex).mul(0.37)); // 9.7: gewassen buigen vanaf de grond
+    const bend = max(g.y, 0).mul(max(g.y, 0)).mul(0.06).mul(wind).mul(u.wind); n.positionNode = p.add(vec3(0, 0, sin(ph).mul(bend).add(sin(ph.mul(2.7).add(g.x.mul(1.3))).mul(bend).mul(0.35)))); }
+  else if (u.wind) { const amp = float(u.wind), wind = live(WIND.strength), tm = live(WIND.time); const p = T.positionLocal, g = T.positionGeometry; const hgt = max(g.y.sub(u.windLeafy ? 2.0 : 1.5), 0);
     const ph = tm.mul(1.7).add(float(T.instanceIndex).mul(0.37));
-    n.positionNode = p.add(vec3(sin(ph).mul(hgt).mul(0.018).mul(wind).mul(amp).add(sin(ph.mul(3.1).add(p.x)).mul(0.03).mul(wind).mul(amp)), 0, cos(ph.mul(0.8)).mul(hgt).mul(0.012).mul(wind).mul(amp))); }
+    n.positionNode = p.add(vec3(sin(ph).mul(hgt).mul(0.018).mul(wind).mul(amp).add(sin(ph.mul(3.1).add(g.x)).mul(0.03).mul(wind).mul(amp)), 0, cos(ph.mul(0.8)).mul(hgt).mul(0.012).mul(wind).mul(amp))); }
   if (u.windLeafy && m.map && m.alphaTest > 0) { const uv0 = T.uv().mul(256), dd = max(length(T.dFdx(uv0)), length(T.dFdy(uv0))); // 10.0: alfa-behoud over mipniveaus (= ALPHA_MIP in trees.js);
     n.opacityNode = texture(m.map).a.mul(T.materialOpacity).mul(T.log2(max(dd, 1)).mul(0.38).add(1)); } // geldt ook in de schaduwpass → volle boomkruinschaduwen
   if (u.uvScale && m.map) { const [bay, floorH] = u.uvScale; const is = T.attribute('iScale', 'vec3'); const nl = T.normalLocal;

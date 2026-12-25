@@ -7,6 +7,7 @@ import { LC } from './landcover.js';
 import { WIND } from './vegetation.js';
 
 const SEG = 6; // lengte van één rijsegment (m)
+export const SEG_LEN = SEG;
 export const CROPS = {
   maize: { h: 2.3, sp: 0.75, lat: 120, col: [0.34, 0.52, 0.2] },
   maizeDry: { h: 2.2, sp: 0.75, lat: 120, col: [0.62, 0.55, 0.32] },
@@ -70,7 +71,11 @@ export function buildCrops(W, ch, group, opts) {
     for (let ri = Math.round(r0 - STEP / 2 / C.sp); ri <= Math.round(r0 + STEP / 2 / C.sp); ri++) {
       const key = v + ':' + ri + ':' + t0; if (seen.has(key)) continue; seen.add(key);
       const wx = D.nx * ri * C.sp + D.dx * t0 * SEG, wz = D.nz * ri * C.sp + D.dz * t0 * SEG; if (Math.abs(wx - p.wx) > 6 || Math.abs(wz - p.wz) > 6) continue;
-      if (lc.at(wx, wz) !== LC.farmland || lc.variant(wx, wz) !== v) continue; if (opts.blocked(wx, wz, s, lat, true)) continue;
+      if (lc.at(wx, wz) !== LC.farmland || lc.variant(wx, wz) !== v) continue;
+      // 10.0: de rij ligt tot 6 m naast het monsterpunt en is zelf SEG lang → controleer de echte, spoorzijdige laterale afstand
+      // (anders liepen rijen tot over het spoorbed, o.a. Oostende–Brussel km 102–108)
+      const rl = lat + (wx - p.wx) * Math.sin(p.yaw) + (wz - p.wz) * Math.cos(p.yaw), near = Math.sign(rl) * Math.max(0, Math.abs(rl) - SEG / 2 * Math.abs(D.dx * Math.sin(p.yaw) + D.dz * Math.cos(p.yaw)));
+      if (Math.sign(rl) !== side || opts.blocked(wx, wz, s, near || side * 0.01, true)) continue;
       if (!by.has(kind)) by.set(kind, []); by.get(kind).push([wx - ch.bx, p.y - 0.05, wz - ch.bz, Math.atan2(-D.dz, D.dx), 0.9 + ((ri * 7 + t0 * 13) % 10) / 45]); } }
   const out = [];
   for (const [kind, L] of by) { const im = new THREE.InstancedMesh(cropGeo(kind), cropMat(kind), L.length); im.name = 'crops_' + kind;
