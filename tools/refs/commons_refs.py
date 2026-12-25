@@ -30,8 +30,12 @@ def get(url, binary=False):
 
 
 def api(**p):
-    p.update(action='query', format='json', maxlag='5'); time.sleep(2)
-    return get(API + '?' + urllib.parse.urlencode(p))
+    p.update(action='query', format='json', maxlag='5')
+    for i in range(8):  # maxlag/ratelimit komen als JSON-fout terug (geen HTTP-fout): wachten en opnieuw
+        time.sleep(3 + 4 * i); d = get(API + '?' + urllib.parse.urlencode(p))
+        if 'error' not in d: return d
+        print('  api-fout', d['error'].get('code'), file=sys.stderr)
+    raise RuntimeError('API blijft weigeren')
 
 
 def licence_ok(short):

@@ -2,20 +2,72 @@
  "perQuery": 3,
  "width": 1600,
  "trains": {
-  "nmbs_m7": ["SNCB M7 double deck", "NMBS M7 Bxd", "M7 rijtuig interieur", "HLE 18 M7"],
-  "nmbs_m6": ["SNCB M6 double deck", "NMBS M6 interior"],
-  "nmbs_am08": ["SNCB AM08 Desiro", "NMBS AM08"],
-  "nmbs_am96": ["SNCB AM96", "NMBS AM96 interior"],
-  "nmbs_am80": ["SNCB AM80 Break", "NMBS AM 80"],
-  "hle18": ["SNCB HLE 18", "NMBS 18 Siemens Eurosprinter", "SNCB class 18 cab"],
-  "ice408": ["ICE 3neo 408", "DB Class 408"],
-  "ice4": ["ICE 4 DB 412", "ICE 4 interior"],
-  "icet": ["ICE T 411", "ICE-T 415"],
-  "e320": ["Eurostar e320 Class 374", "Eurostar e320 interior"],
-  "tgv_duplex": ["TGV Duplex", "TGV Euroduplex", "TGV Duplex interior"],
-  "icng": ["ICNG NS", "NS ICNG Alstom Coradia Stream"],
-  "virm": ["NS VIRM", "VIRM interieur"],
-  "railjet": ["ÖBB Railjet", "Railjet interior"],
-  "vectron": ["Siemens Vectron", "Vectron cab"]
- }
+  "nmbs_m7": [
+   "SNCB M7 double deck",
+   "NMBS M7 Bxd",
+   "M7 rijtuig interieur",
+   "HLE 18 M7",
+   "SNCB M7 Brussels"
+  ],
+  "nmbs_m6": [
+   "SNCB M6 double deck",
+   "NMBS M6 interior"
+  ],
+  "nmbs_am08": [
+   "SNCB AM08 Desiro",
+   "NMBS AM08"
+  ],
+  "nmbs_am96": [
+   "SNCB AM96",
+   "NMBS AM96 interior"
+  ],
+  "nmbs_am80": [
+   "SNCB AM80 Break",
+   "NMBS AM 80"
+  ],
+  "hle18": [
+   "SNCB HLE 18",
+   "NMBS 18 Siemens Eurosprinter",
+   "SNCB class 18 cab",
+   "HLE 18 SNCB Bruxelles"
+  ],
+  "ice408": [
+   "ICE 3neo 408",
+   "DB Class 408"
+  ],
+  "ice4": [
+   "ICE 4 DB 412",
+   "ICE 4 interior"
+  ],
+  "icet": [
+   "ICE T 411",
+   "ICE-T 415"
+  ],
+  "e320": [
+   "Eurostar e320 Class 374",
+   "Eurostar e320 interior"
+  ],
+  "tgv_duplex": [
+   "TGV Duplex",
+   "TGV Euroduplex",
+   "TGV Duplex interior"
+  ],
+  "icng": [
+   "ICNG NS",
+   "NS ICNG Alstom Coradia Stream"
+  ],
+  "virm": [
+   "NS VIRM",
+   "VIRM interieur"
+  ],
+  "railjet": [
+   "ÖBB Railjet",
+   "Railjet interior"
+  ],
+  "vectron": [
+   "Siemens Vectron",
+   "Vectron cab"
+  ]
+ },
+ "note": "2e run: maxlag-fouten worden nu herhaald"
 }
