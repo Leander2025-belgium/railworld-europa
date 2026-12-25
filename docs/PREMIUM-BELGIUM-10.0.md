@@ -208,7 +208,7 @@ vereenvoudigde graaf zijn zo'n randen vaak 9–14 km lang, dus één viaduct lie
   (regressietest).
 
 **Verificatie.**
-- `npm test`: 661/661.
+- `npm test`: 663/663.
 - DET-meting stationsbelasting: 2565 draw calls (9.8: 4452 → −42 %), 6,2 M driehoeken.
 - Beelden (SwiftShader, geen echte GPU):
   - `l50a100_vier_sporen_km108.png`, `l50a100_portalen_km102.png`, `l50a100_derde_spoor_km33.png`;
@@ -223,7 +223,25 @@ vereenvoudigde graaf zijn zo'n randen vaak 9–14 km lang, dus één viaduct lie
 - *Schatting:* de ligging van de schermen blijft procedureel (in de bebouwing rond stations). OSM-schermen zitten niet
   in de wereldtegels. Beelden: `l50a100_geluidsscherm_voor.png` → `l50a100_geluidsscherm_na.png`.
 
+**Tussenstations en dienstregeling (echte bronnen).**
+- Toegevoegd: de echte L50A-haltes Maria-Aalter, Hansbeke, Landegem en Drongen.
+  - Coördinaten uit de iRail-stationslijst (CC0, opgehaald 2026-12-25), op het bestaande OSM-tracé geprojecteerd
+    (2–16 m; tracélengte ongewijzigd). Tool: `tools/routegen/addStations100.mjs`.
+  - Geen wikidata-ID's verzonnen (`null`).
+- Dienstregeling herschreven naar de echte stoppatronen per relatie. Gecontroleerd met de iRail-API
+  (`/v1/liveboard`, `/v1/vehicle`, 2026-12-25):
+  - IC Oostende–Eupen: Oostende, Brugge, Gent-Sint-Pieters, Brussel-Zuid. Stopte vroeger ten onrechte in
+    Oostkamp, Beernem, Aalter en Bellem.
+  - IC Oostende–Antwerpen: Oostende, Brugge, Gent-Sint-Pieters (verlaat de route bij Gent).
+  - IC Blankenberge–Genk en IC Knokke–Luik: Brugge, Aalter, Gent-Sint-Pieters, Brussel-Zuid.
+  - L Zeebrugge-Strand–Mechelen: alle haltes Brugge–Gent.
+  - S8 Louvain-la-Neuve–Zottegem: Brussel-Zuid en Anderlecht (daarna over de parallelle L50).
+  - Verwijderd: de **fictieve** ICE Oostende–Frankfurt.
+  - Treinen die de route verlaten, eindigen daar (`noCont`) en rijden niet als spooktrein door naar de routerand.
+  - *Benaderd:* vertrektijden en frequenties (elk uur), en de goederentrein Zeebrugge–Antwerpen over Brugge–Gent.
+- Beelden: `l50a100_halte_hansbeke.png`, `l50a100_halte_drongen_perron.png`.
+
 **Nog niet gedaan.**
 - Seinen op de parallelle sporen. De sporen zijn alleen berijdbaar waar OSM een echte wisselaansluiting heeft.
-- Tussenstations die niet in de routedata staan, zoals Hansbeke, Landegem, Drongen, Denderleeuw, Liedekerke,
-  Essene-Lombeek en Ternat. Die heb ik niet toegevoegd, omdat het tracé en de dienstregeling dan mee moeten veranderen.
+- Denderleeuw, Liedekerke, Essene-Lombeek en Ternat liggen op de parallelle L50, niet op het L50A-tracé van deze route.
+  Daarom zijn ze terecht geen haltes.
