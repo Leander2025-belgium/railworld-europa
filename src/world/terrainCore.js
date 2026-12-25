@@ -50,6 +50,7 @@ export class TerrainCore {
       h = Math.max(h, lerp(6.9, st.half, k));
       if (st.yard && st.yard.side === side && d < st.yard.len / 2) h = Math.max(h, st.yard.lat1 * (1 - smooth(st.yard.len / 2 - 300, st.yard.len / 2, d)) + 6.9);
       if (st.hall && st.hall.side === side && d < st.hall.len / 2 + 40) h = Math.max(h, st.hall.lat1 * (1 - smooth(st.hall.len / 2, st.hall.len / 2 + 40, d))); // 10.0: betreedbaar stationsgebouw + plein
+      if (st.halls) for (const hh of st.halls) if (hh.side === side && d < hh.len / 2 + 40) h = Math.max(h, hh.lat1 * (1 - smooth(hh.len / 2, hh.len / 2 + 40, d))); // 10.0: extra vlakke zones (Oostende: busstation + plein)
       if (st.sid && st.sid.side === side && d < st.sid.len / 2 + 30) h = Math.max(h, st.sid.lat1 * (1 - smooth(st.sid.len / 2, st.sid.len / 2 + 30, d)) + 1); // 9.0: echte zijsporen
     }
     return h;

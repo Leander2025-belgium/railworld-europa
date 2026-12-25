@@ -93,7 +93,7 @@ export class Player {
   transition(b, dur, done) { this.trans = { a: { ...this.p }, b, dur, t: 0, done }; }
   // dichtstbijzijnde interactie
   nearest(list, maxD = 1.7) { let best = null, bd = maxD; for (const it of list) { const d = Math.hypot(it.x - this.p.x, it.z - this.p.z); if (Math.abs((it.y ?? this.p.y) - this.p.y) > 1.5) continue; if (d < bd) { bd = d; best = it; } } return best; }
-  sit(seat) { this.sitting = seat; this.prevPos = { ...this.p }; this.p.x = seat.x; this.p.z = seat.z; this.p.y = seat.y; this.yaw = seat.face > 0 ? 0 : Math.PI; this.pitch = -0.05; }
-  stand() { if (!this.sitting) return; const s = this.sitting; this.sitting = null; this.p.x = s.x + s.face * 0.55; this.p.z = Math.sign(s.z) * 0.1; this.p.y = s.y; }
+  sit(seat) { this.sitting = seat; this.prevPos = { ...this.p }; this.p.x = seat.x; this.p.z = seat.z; this.p.y = seat.y; this.yaw = seat.yaw ?? (seat.face > 0 ? 0 : Math.PI); this.pitch = -0.05; }
+  stand() { if (!this.sitting) return; const s = this.sitting; this.sitting = null; if (s.stand) { this.p.x = s.stand.x; this.p.z = s.stand.z; this.p.y = s.y; return; } this.p.x = s.x + s.face * 0.55; this.p.z = Math.sign(s.z) * 0.1; this.p.y = s.y; } // 10.0: stationszitplaatsen geven een eigen opstaplek
   snapshot() { const s = this.space; return s ? { kind: s.kind, st: s.sv?.st.id, train: s.view?.sim.id, ci: s.ci, p: { ...this.p }, yaw: this.yaw, sitting: !!this.sitting } : null; }
 }

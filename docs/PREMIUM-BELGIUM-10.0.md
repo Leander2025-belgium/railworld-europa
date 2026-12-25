@@ -114,3 +114,45 @@ referentiefoto's gebruikt (Commons-API gaf 429; er zijn geen andere legale bronn
 - Geluiden zijn synthetisch (herkenbaar als model, geen opnames).
 - Oostende (referentiestation), meertalige stationsomroepen per station, volledige Belgische infrastructuur rond de
   vier stations en de volledige reizigersreis met RailPhone zijn **nog niet** in deze stap gedaan.
+
+# Premium Oostende (10.0)
+
+## Wat er echt gebouwd is
+- **Betreedbare stationshal in het historische gebouw** (`landmarks.js` → `oostendeHall`, `hall100.js` in de gedraaide modus `axis: 'z'`).
+  - De vleugels en het middenpaviljoen van het gebouw zijn binnen het halbereik holle schalen. Ze hebben echte vensteropeningen: rondboogvensters in de vleugels en het grote thermenvenster in het paviljoen.
+  - Binnen: hal met lantaarnplafond (daglicht), klassieke kolommen, 4 loketten, automaten, wachtzaal, Brasserie De Kaai, 2 winkels, borden, klokken en personeel.
+  - 3 automatische deuren naar het portiek en het plein, 4 naar de perrons.
+  - Portiek met buitentrap (9 treden) en leuningen naar het plein.
+- **Busstation** (`oostendeSquare.js`). De 10 haltes liggen op de OSM-haltepunten; de haltelijn is lineair benaderd (afwijking < 0,6 m, getest).
+  - Keerlus, verhoogd perroneiland met boordsteen, gele haltemarkering, zebrapad, schuilhuisjes met zitplaatsen en lantaarns.
+  - 5 bussen rijden via de keerlus aan, halteren 120–209 s en vertrekken. Het patroon is een **benadering**, geen officiële dienstregeling; dat staat ook op het bord.
+- **Taxistandplaats**: 4 plaatsen. De rij schuift op en nieuwe taxi's sluiten met een U-bocht aan (patroon GESCHAT).
+- **Fietsenstallingen**: 3 overdekte stallingen met fietsen als instanced meshes.
+- **Plein**: bestrating, plantvakken met bomen en banken, paaltjes, lantaarns met lichtplassen ('s avonds).
+- **Haven** (lui geladen zodra de stadsdata van Oostende er zijn):
+  - bewegende schepen op routes die tegen de waterpolygonen gecontroleerd zijn;
+  - tot 30 jachten in de jachthaven en een generieke driemaster.
+  - Kusttramhalte: alleen als er OSM-perronpunten "Oostende Station" bij een tramsegment liggen. In de huidige data zijn er **0 gevonden**, dus er staat nog geen eigen tramhalte.
+- **Terrein**: extra vlakke zones voor het busstation en het plein (`HALL100.oostende.pads`, alleen voor Oostende).
+
+## Opgeloste fouten
+- Gras stak door het busstation en het plein heen. Oorzaak: het terrein werd daar niet vlak gemaakt en het landgebruiksraster tekende er gras. Oplossing: extra terreinzones en een eigen bestratingslaag.
+- Zwarte vloervlakken. Oorzaak: een `clone()` van een gescand (node)materiaal verliest zijn textuurnodes. Oplossing: de gedeelde materialen gebruiken.
+- Een houten lambrisering liep dwars door de deuropeningen van álle hallen. Ze is nu gesegmenteerd.
+
+## Verificatie (echt uitgevoerd; SwiftShader-software-rendering, geen echte GPU)
+- `tests/oostende100.test.mjs`, 5 tests:
+  - haltelijn tegen de OSM-punten, busfasen, routes en haltes ≥ 12 m, taxi en water;
+  - terreinzones alleen voor Oostende;
+  - bereikbaarheid vanaf het plein: ingang, hal, loketten, automaten, wachtzaal, perron, café en busstation;
+  - zitrichting in de gedraaide hal; bussen bewegen mee met de spelklok.
+- Volledige `npm test`: 652 tests, allemaal geslaagd.
+- `DET=1 tests/e2e/stationload100.cjs` (WebGL2): 2562 draw calls (9.8-baseline: 4452, dus −42 %).
+- Screenshots van dag en avond, WebGPU en WebGL2, zonder JS-fouten: `docs/screenshots-10.0/oostende100_*`.
+
+## Schattingen en beperkingen
+- Gebouwmaten, vensterritme en hal-indeling zijn **geschat** op basis van publieke foto's en OSM-omtrek; er zijn geen bouwplannen.
+- Bus- en taxipatronen zijn geen echte dienstregeling (De Lijn-data is niet gekoppeld).
+- Kusttramhalte: geen bruikbare OSM-perronpunten gevonden, dus nog geen halte gebouwd.
+- De schepen zijn generiek, met eigen eenvoudige modellen; geen echte scheepsbewegingen.
+- Voetgangers op het plein komen uit het bestaande reizigerssysteem; er zijn nog geen aparte bus- en tramoverstappen.

@@ -27,7 +27,9 @@ function floorMat(base) {
 
 
 // stations met betreedbare hal: gebouwdiepte/-lengte, zodat het terrein onder gebouw en plein vlak gelegd wordt (world.terrainStations)
-export const HALL100 = { 'gent-sint-pieters': { len: 130, dep: 20, plaza: 64 }, 'brussel-zuid': { len: 220, dep: 34 }, 'brugge': { len: 110, dep: 18, plaza: 64 } };
+export const HALL100 = { 'gent-sint-pieters': { len: 130, dep: 20, plaza: 64 }, 'brussel-zuid': { len: 220, dep: 34 }, 'brugge': { len: 110, dep: 18, plaza: 64 },
+  // Oostende (kopstation): vlak terrein voor busstation (noord) en plein; lat1 absoluut, buiten het water van Handelsdok/jachthaven (GESCHAT)
+  'oostende': { pads: [{ side: 1, lat1: 74, len: 720 }, { side: -1, lat1: 56, len: 720 }] } };
 
 const TXT = {
   nl: { counters: 'Loketten', wait: 'Wachtzaal', info: 'Info', tracks: 'Sporen  ›', exit: 'Uitgang', wc: 'WC' },
@@ -58,12 +60,15 @@ const ownMat = (...a) => colorMat(...a).clone(); // eigen kopie: hal-invullicht 
 export function buildHall100(B, sv, A) {
   lightOwner(sv); const { cx, cz, len, dep } = A, s = A.s || 1, gy = A.gy ?? -0.7, Hc = A.ceil ?? 7.5, T = TXT[A.lang] || TXT.nl;
   // a = langs de gevel (stations-x − cx), d = naar buiten (weg van de sporen): stations-z = cz + s*d
-  const W = (a, d) => [cx + a, cz + s * d]; const dOf = (z) => (z - cz) * s;
+  // A.axis 'z': hal ligt langs z (kopgebouw dwars op de sporen, bv. Oostende); d loopt dan langs x
+  const ROT = A.axis === 'z'; const W = ROT ? (a, d) => [cx + s * d, cz + a] : (a, d) => [cx + a, cz + s * d]; const dOf = (z) => (z - cz) * s;
+  const faceD = (e) => ROT ? s * e * Math.PI / 2 : (s * e > 0 ? 0 : Math.PI); // rotatie (vlak kijkt naar +d·e)
+  const seatAt = (a, d, e) => { const [x, z] = W(a, d), [fx, fz] = ROT ? [s * e, 0] : [0, s * e]; return { x, z, y: gy, face: e, no: 0, yaw: Math.atan2(fz, fx), stand: { x: x + fx * 0.65, z: z + fz * 0.65 } }; };
   const box = (m, a0, a1, d0, d1, y0, y1, solid, tag) => { const [xa, za] = W(a0, d0), [xb, zb] = W(a1, d1);
     B.box(m, (xa + xb) / 2, (y0 + y1) / 2, (za + zb) / 2, Math.abs(xb - xa), y1 - y0, Math.abs(zb - za)); if (solid) sv.block(xa, xb, za, zb, y0, y1, tag); };
   const cyl = (m, a, d, y, r0, r1, h, seg = 16) => { const [x, z] = W(a, d); B.cyl(m, x, y, z, r0, r1, h, seg); };
-  const yawIn = s > 0 ? Math.PI : 0;              // lokale +z wijst van de pleingevel naar binnen (naar de sporen)
-  const yawOut = s > 0 ? 0 : Math.PI;             // lokale +z wijst van de spoorgevel naar binnen (naar het plein)
+  const yawIn = faceD(-1);   // vlak kijkt van de pleingevel naar binnen (naar de sporen)
+  const yawOut = faceD(1);   // vlak kijkt van de spoorgevel naar binnen (naar het plein)
   const wallM = fillMat(ownMat(A.wall ?? 0xe6dfd2, 0.85)), ceilM = fillMat(ownMat(0xf1eee8, 0.9), 0.8), wood = fillMat(ownMat(0x7a5a3c, 0.55), 0.6),
     dark = fillMat(ownMat(0x23272c, 0.5, 0.4), 0.8), glass = mat('glass'), accent = fillMat(ownMat(A.accent ?? 0x0a3b8c, 0.5, 0.2), 0.8), lamp = lampMat100(emissiveMat(0xfff2d8, 1.5).clone()),
     steel = fillMat(ownMat(0x8c949a, 0.4, 0.75), 0.6), colM = fillMat(ownMat(A.colColor ?? (A.colStyle === 'classic' ? 0xe6dcc6 : 0x9aa1a6), A.colStyle === 'classic' ? 0.6 : 0.4, A.colStyle === 'classic' ? 0 : 0.6), 0.7),
@@ -73,7 +78,7 @@ export function buildHall100(B, sv, A) {
   const free = (p0, p1, q0, q1) => p0 > a0 && p1 < a1 && q0 > dIn && q1 < dOut && !occ.some(o => p0 < o[1] && p1 > o[0] && q0 < o[3] && q1 > o[2]);
   // ---- verticale verbinding met de onderdoorgang: bestaande trap + nieuwe roltrap + lift (met korte gang op onderdoorgangsniveau) ----
   let hole = null, esc = null, lift = null; const holes = []; const u = sv.underpass, hs = sv.nodes?.hallStair, UND = -3.2;
-  if (u && hs) { const sx0 = (u.x0 + u.x1) / 2 + 1.5 - cx, sx1 = sx0 + 3, zs = s > 0 ? sv.bz - 1 : sv.bz + 1, zTop = zs + s * 7, dTop = dOf(zTop);
+  if (u && hs && A.vertical !== false) { const sx0 = (u.x0 + u.x1) / 2 + 1.5 - cx, sx1 = sx0 + 3, zs = s > 0 ? sv.bz - 1 : sv.bz + 1, zTop = zs + s * 7, dTop = dOf(zTop);
     if (dTop > dIn && sx0 > a0 && sx1 < a1) { hole = { a0: sx0 - 0.1, a1: sx1 + 0.1, d1: dTop }; holes.push([hole.a0, hole.a1, dIn - 1, dTop]);
       const ex0 = u.x0 + 2.3, ex1 = ex0 + 1.3, lx0 = u.x0 + 1.6, lx1 = lx0 + 1.6, lz0 = zs + s * 7.6, lz1 = zs + s * 9.4;
       if (A.escalator !== false && ex0 - cx > a0 + 0.5 && dOf(lz1) < dOut - 4) {
@@ -111,7 +116,7 @@ export function buildHall100(B, sv, A) {
     for (const d of [dIn + 2, dOut - 2]) box(beamM, -lw, lw, d - 0.2, d + 0.2, gy + Hh - 0.55, gy + Hh);
   } else box(ceilM, a0, a1, dIn, dOut, gy + Hc, gy + Hc + 0.25);
   // ---- gevels binnen: wanden met deuren; glasgevel waar het gebouw een glazen pui heeft ----
-  const doorsOut = [0, -len / 4, len / 4], doorsIn = [0]; const GF = A.glassFront || null;
+  const doorsOut = A.doorsOut || [0, -len / 4, len / 4], doorsIn = A.doorsIn || [0]; const GF = A.glassFront || (A.arch ? [-A.arch.r, A.arch.r] : null);
   const gaps = (d) => d > 0 ? doorsOut.map(a => [a - door / 2, a + door / 2]) : [...doorsIn.map(a => [a - door / 2, a + door / 2]), ...(hole ? [[Math.min(...holes.map(h => h[0])) - 0.05, hole.a1]] : [])];
   const seg = (p0, p1, dd, y0, y1, solid) => { // stuk wand, met glas binnen de glasgevel (incl. stijlen)
     const parts = GF ? [[p0, Math.min(p1, GF[0]), wallM], [Math.max(p0, GF[0]), Math.min(p1, GF[1]), null], [Math.max(p0, GF[1]), p1, wallM]] : [[p0, p1, wallM]];
@@ -123,7 +128,24 @@ export function buildHall100(B, sv, A) {
     if (L) { const yy = d > 0 && A.lanternGlass ? [gy + Hc, gy + Hh - 1.2] : null; if (yy) { box(wallM, -lw, -A.lanternGlass, dd[0], dd[1], gy + Hc, gy + Hh); box(wallM, A.lanternGlass, lw, dd[0], dd[1], gy + Hc, gy + Hh); box(clearGlass, -A.lanternGlass, A.lanternGlass, dd[0] + 0.1, dd[1] - 0.1, yy[0], yy[1]); box(wallM, -A.lanternGlass, A.lanternGlass, dd[0], dd[1], yy[1], gy + Hh);
         for (let a2 = -A.lanternGlass; a2 <= A.lanternGlass + 1e-6; a2 += A.lanternGlass / 3) box(dark, a2 - 0.06, a2 + 0.06, dd[0], dd[1], yy[0], yy[1]); }
       else box(wallM, -lw, lw, dd[0], dd[1], gy + Hc, gy + Hh); } };
-  wallRun(dOut); wallRun(dIn);
+  // A.arch {r, cy}: historische gevel met groot thermenvenster (halfrond boven cy) in beide gevels (Oostende); binnenbekleding als vlak met uitsparing
+  const archWall = (d) => { const { r, cy } = A.arch, sh = new THREE.Shape(); sh.moveTo(a0, 0); sh.lineTo(-r, 0); sh.lineTo(-r, cy); sh.absarc(0, cy, r, Math.PI, 0, true); sh.lineTo(r, 0); sh.lineTo(a1, 0); sh.lineTo(a1, Hc);
+    if (L) { sh.lineTo(lw, Hc); sh.lineTo(lw, Hh); sh.lineTo(-lw, Hh); sh.lineTo(-lw, Hc); } sh.lineTo(a0, Hc);
+    for (const wa of WIN) { const hp = new THREE.Path(); hp.moveTo(wa - WG.w / 2, WG.y0); hp.lineTo(wa + WG.w / 2, WG.y0); hp.lineTo(wa + WG.w / 2, WG.y1); hp.absarc(wa, WG.y1, WG.w / 2, 0, Math.PI, false); hp.lineTo(wa - WG.w / 2, WG.y0); sh.holes.push(hp); }
+    const place = (g, dd) => { const p = g.attributes.position; for (let i = 0; i < p.count; i++) { const [x, z] = W(p.getX(i), dd); p.setXYZ(i, x, gy + p.getY(i), z); } g.computeVertexNormals(); return g; };
+    if (!wallM2) { wallM2 = wallM.clone(); wallM2.side = THREE.DoubleSide; fillMat(wallM2); glassAr = clearGlass.clone(); glassAr.side = THREE.DoubleSide; }
+    B.add(wallM2, place(new THREE.ShapeGeometry(sh, 24), d)); const DH = 3.0, g = gaps(d).sort((p, q) => p[0] - q[0]);
+    const gl = new THREE.Shape(); gl.moveTo(-r, DH); gl.lineTo(r, DH); gl.lineTo(r, cy); gl.absarc(0, cy, r, 0, Math.PI, false); gl.lineTo(-r, DH); B.add(glassAr, place(new THREE.ShapeGeometry(gl, 24), d - Math.sign(d) * 0.02));
+    let a = -r; for (const [ga, gb] of g) { if (gb < -r || ga > r) continue; if (ga > a) box(clearGlass, a, ga, d - 0.04, d, gy, gy + DH); a = Math.max(a, gb); } if (a < r) box(clearGlass, a, r, d - 0.04, d, gy, gy + DH);
+    for (let a2 = -r; a2 <= r + 1e-6; a2 += r / 4) { const top = cy + Math.sqrt(Math.max(0, r * r - a2 * a2)), inDoor = g.some(([ga, gb]) => a2 > ga - 0.1 && a2 < gb + 0.1); box(dark, a2 - 0.06, a2 + 0.06, d - 0.08, d - 0.02, gy + (inDoor ? DH : 0), gy + top); }
+    for (const yy of [DH, cy]) box(dark, -r, r, d - 0.08, d - 0.02, gy + yy - 0.06, gy + yy + 0.06);
+    for (const wa of WIN) { const gw = new THREE.Shape(); gw.moveTo(wa - WG.w / 2, WG.y0); gw.lineTo(wa + WG.w / 2, WG.y0); gw.lineTo(wa + WG.w / 2, WG.y1); gw.absarc(wa, WG.y1, WG.w / 2, 0, Math.PI, false); gw.lineTo(wa - WG.w / 2, WG.y0);
+      B.add(glassAr, place(new THREE.ShapeGeometry(gw, 8), d - Math.sign(d) * 0.02)); box(dark, wa - 0.04, wa + 0.04, d - 0.07, d - 0.02, gy + WG.y0, gy + WG.y1 + WG.w / 2); box(dark, wa - WG.w / 2, wa + WG.w / 2, d - 0.07, d - 0.02, gy + WG.y1 - 1.1, gy + WG.y1 - 1.02);
+      box(wallM, wa - WG.w / 2 - 0.1, wa + WG.w / 2 + 0.1, d - 0.25 * Math.sign(d), d, gy + WG.y0 - 0.1, gy + WG.y0); } // vensterbank
+    let b = a0; const dd = d > 0 ? [d, d + 0.25] : [d - 0.25, d]; for (const [ga, gb] of g) { if (ga > b) { const [xa, za] = W(b, dd[0]), [xb, zb] = W(ga, dd[1]); sv.block(xa, xb, za, zb, gy, gy + Hc, 'wall'); } b = Math.max(b, gb); }
+    if (b < a1) { const [xa, za] = W(b, dd[0]), [xb, zb] = W(a1, dd[1]); sv.block(xa, xb, za, zb, gy, gy + Hc, 'wall'); } };
+  let wallM2 = null, glassAr = null; const WG = A.winGeom || { w: 2.3, y0: 0.4, y1: 3.5 }, WIN = (A.windows || []).filter(wa => wa - WG.w / 2 > a0 + 0.3 && wa + WG.w / 2 < a1 - 0.3 && (!A.arch || Math.abs(wa) > A.arch.r + WG.w / 2 + 0.2));
+  if (A.arch) { archWall(dOut); archWall(dIn); } else { wallRun(dOut); wallRun(dIn); }
   if (L && A.lanternGlass && A.porchDepth) { const g = A.lanternGlass; for (const e of [-1, 1]) box(wallM, e * g - 0.15 * e - 0.15, e * g - 0.15 * e + 0.15, dOut + 0.25, dOut + A.porchDepth, gy + 3.2, gy + Hh); box(wallM, -g, g, dOut + 0.25, dOut + A.porchDepth, gy + Hh - 1.2, gy + Hh); } // dagkanten naar het grote boogvenster
   for (const a of [a0, a1]) box(wallM, a - 0.12, a + 0.12, dIn, dOut, gy, gy + Hc, true, 'wall');
   // ---- automatische schuifdeuren (glas) in elke deuropening ----
@@ -131,18 +153,19 @@ export function buildHall100(B, sv, A) {
   for (const [list, d] of [[doorsOut, dOut + 0.12], [doorsIn, dIn - 0.12]]) for (const a of list) {
     box(dark, a - door / 2 - 0.1, a + door / 2 + 0.1, d - 0.14, d + 0.14, gy + 2.75, gy + 3.0); box(dark, a - door / 2 - 0.1, a - door / 2, d - 0.14, d + 0.14, gy, gy + 2.75); box(dark, a + door / 2, a + door / 2 + 0.1, d - 0.14, d + 0.14, gy, gy + 2.75);
     const [x, z] = W(a, d); const D = { x, z, open: 0, hold: 0, leaves: [] };
-    for (const e of [-1, 1]) { const m = new THREE.Mesh(new THREE.BoxGeometry(door / 2, 2.7, 0.04), leafM); m.position.set(x + e * door / 4, gy + 1.37, z); m.userData.base = x + e * door / 4; m.userData.e = e; sv.group.add(m); D.leaves.push(m);
+    for (const e of [-1, 1]) { const m = new THREE.Mesh(new THREE.BoxGeometry(door / 2, 2.7, 0.04), leafM); if (ROT) { m.rotation.y = Math.PI / 2; m.position.set(x, gy + 1.37, z + e * door / 4); m.userData.base = z + e * door / 4; } else { m.position.set(x + e * door / 4, gy + 1.37, z); m.userData.base = x + e * door / 4; } m.userData.e = e; sv.group.add(m); D.leaves.push(m);
       const f = new THREE.Mesh(new THREE.BoxGeometry(door / 2, 0.06, 0.06), dark); f.position.set(0, -1.32, 0); m.add(f); }
     doors.push(D); take(a - door / 2 - 1, a + door / 2 + 1, d > 0 ? dOut - 4 : dIn, d > 0 ? dOut : dIn + 5); }
   sv.doors100 = doors; (sv.updaters = sv.updaters || []).push((dt, game) => {
     const pts = []; const P = game.player; if (P?.space?.kind === 'station' && P.space.sv === sv) pts.push(P.p);
     for (const ag of game.crowds?.stationAgents?.(sv) || []) if (ag.pos) pts.push(ag.pos);
-    for (const D of doors) { doorStep(D, pts, dt); for (const m of D.leaves) m.position.x = m.userData.base + m.userData.e * D.open * door / 2 * 0.95; if (D.event) game.stationDoorSound?.(sv, D, D.event, gy); } });
+    for (const D of doors) { doorStep(D, pts, dt); for (const m of D.leaves) m.position[ROT ? 'z' : 'x'] = m.userData.base + m.userData.e * D.open * door / 2 * 0.95; if (D.event) game.stationDoorSound?.(sv, D, D.event, gy); } });
   // ---- toren/portaal vóór de middendeur (Gent) ----
   if (A.porch) { const { d0, w } = A.porch; for (const d of [d0 - w / 2 - 0.04, d0 + w / 2 + 0.04]) box(dark, -door / 2, door / 2, d - 0.02, d + 0.02, gy, gy + 3.2);
     box(colorMat(0x5a5650, 0.8), -door / 2 - 0.3, door / 2 + 0.3, d0 - w / 2 - 0.1, d0 - w / 2 - 0.05, gy + 3.2, gy + 3.6); }
   for (const pl of A.pillars || []) { const h = pl.w / 2; box(wood, pl.a - h - 0.03, pl.a + h + 0.03, pl.d - h - 0.03, pl.d + h + 0.03, gy, gy + 1.1); const [xa, za] = W(pl.a - h, pl.d - h), [xb, zb] = W(pl.a + h, pl.d + h); sv.block(xa, xb, za, zb, gy, gy + Hc, 'wall'); take(pl.a - h - 0.8, pl.a + h + 0.8, pl.d - h - 0.8, pl.d + h + 0.8); }
-  for (const d of [dIn + 0.02, dOut - 0.02]) box(wood, a0, a1, d - 0.03, d + 0.03, gy, gy + 1.1);
+  for (const d of [dIn, dOut]) { const g = gaps(d).concat(GF ? [GF] : [], (A.arch ? WIN : []).map(wa => [wa - WG.w / 2 - 0.1, wa + WG.w / 2 + 0.1])).sort((p, q) => p[0] - q[0]), dd = d > 0 ? dOut - 0.02 : dIn + 0.02; let a = a0; // lambrisering, niet door deuropeningen of glasgevels
+    for (const [ga, gb] of g) { if (ga > a) box(wood, a, ga, dd - 0.03, dd + 0.03, gy, gy + 1.1); a = Math.max(a, gb); } if (a < a1) box(wood, a, a1, dd - 0.03, dd + 0.03, gy, gy + 1.1); }
   // ---- loketten (reiscentrum): balie, glas, bediende ruimte, personeel, interactie 'travelcenter' ----
   let kA = A.countersAt ?? -len / 2 + 4; const kL = A.countersLen ?? Math.min(18, len / 4);
   if (hole && kA < hole.a1 + 1 && kA + kL > Math.min(...holes.map(h => h[0])) - 1) kA = hole.a1 + 1.5;
@@ -171,7 +194,7 @@ export function buildHall100(B, sv, A) {
   { const wa = a1 - 4; box(colorMat(0xdedad2, 0.8), wa - 2.5, wa + 2.5, dIn + 0.3, dIn + 0.5, gy, gy + 2.8, true, 'wall'); const [x, z] = W(wa, dIn + 0.55); sv.sign(T.wc, x, gy + 3.1, z, yawOut, 0.8, 0.5);
     sv.inter.push({ kind: 'wc', x, y: gy, z: z + s * 0.8 }); take(wa - 3, wa + 3, dIn, dIn + 2.2); }
   // ---- vertrek- en aankomstborden, richtingborden ----
-  { const [x, z] = W(-4.5, dIn + 0.3); sv.board(x, gy + Math.min(Hc - 1.6, 5.2), z, yawOut, 6); sv.node('boardSpot', W(0, 0)[0], gy, z + s * 6); }
+  { const [x, z] = W(-4.5, dIn + 0.3); sv.board(x, gy + Math.min(Hc - 1.6, 5.2), z, yawOut, 6); { const [bx2, bz2] = W(-4.5, dIn + 6); sv.node('boardSpot', bx2, gy, bz2); } }
   { const [x, z] = W(4.5, dIn + 0.3); sv.board(x, gy + Math.min(Hc - 1.6, 5.2), z, yawOut, 6, 'arrivals'); }
   { const [x, z] = W(0, dIn + 0.32); sv.sign(T.tracks, x, gy + 3.25, z, yawOut, 3.2, 0.42, { bg: '#ffd200', fg: '#111', border: '#111' }); }
   { const [x, z] = W(0, dOut - 0.32); sv.sign(T.exit, x, gy + 3.35, z, yawIn, 3.0, 0.42, { bg: '#2e7d32', fg: '#fff', border: '#fff' }); }
@@ -181,8 +204,8 @@ export function buildHall100(B, sv, A) {
     box(glass, wA, (wA + wB) / 2 - 1, wd1, wd1 + 0.06, gy, gy + 2.6, true, 'wall'); box(glass, (wA + wB) / 2 + 1, wB, wd1, wd1 + 0.06, gy, gy + 2.6, true, 'wall');
     box(glass, wA - 0.06, wA, wd0 - 1.1, wd1, gy, gy + 2.6, true, 'wall');
     for (let a = wA + 1.5; a < wB - 1; a += 2.6) for (const d of [wd0 + 1.2, wd0 + 3.6]) if (d < wd1 - 0.8) { box(wood, a - 1.0, a + 1.0, d - 0.25, d + 0.25, gy + 0.42, gy + 0.5, true, 'bench'); box(wood, a - 1.0, a + 1.0, d + 0.23, d + 0.27, gy + 0.5, gy + 0.95); box(dark, a - 0.05, a + 0.05, d - 0.2, d + 0.2, gy, gy + 0.42);
-      for (const o of [-0.6, 0, 0.6]) { const [x, z] = W(a + o, d - 0.05); sv.inter.push({ kind: 'seat', seat: { x, z, y: gy, face: s > 0 ? 1 : -1, no: 0 }, x, y: gy, z }); } }
-    const [x, z] = W((wA + wB) / 2, wd1 + 0.1); sv.sign(T.wait, x, gy + 2.95, z, yawIn, 4.2, 0.42); sv.node('waitroom', x, gy, z - s * 3);
+      for (const o of [-0.6, 0, 0.6]) { const st2 = seatAt(a + o, d - 0.05, -1); sv.inter.push({ kind: 'seat', seat: st2, x: st2.x, y: gy, z: st2.z }); } }
+    const [x, z] = W((wA + wB) / 2, wd1 + 0.1); sv.sign(T.wait, x, gy + 2.95, z, yawIn, 4.2, 0.42); { const [wx, wz] = W((wA + wB) / 2, wd1 - 3); sv.node('waitroom', wx, gy, wz); }
     const [dx0, dz0] = W((wA + wB) / 2 - 1, wd1), [dx1, dz1] = W((wA + wB) / 2 + 1, wd1 + 0.06); const shut = { x0: Math.min(dx0, dx1), x1: Math.max(dx0, dx1), z0: Math.min(dz0, dz1), z1: Math.max(dz0, dz1), y0: gy, y1: gy + 2.6, tag: 'closed' };
     const sm = new THREE.Mesh(new THREE.BoxGeometry(2, 2.5, 0.05), doorGlassMat()); sm.position.set((dx0 + dx1) / 2, gy + 1.25, (dz0 + dz1) / 2); sm.visible = false; sv.group.add(sm);
     registerZone('waitroom', (open) => { sm.visible = !open; const i = sv.blocks.indexOf(shut); if (!open && i < 0) sv.blocks.push(shut); if (open && i >= 0) sv.blocks.splice(i, 1); sv._blockIndex = null; });
@@ -206,7 +229,7 @@ export function buildHall100(B, sv, A) {
       for (let i = 0; i < 4; i++) for (let j = 0; j < 2; j++) { const ta = cA + 1.4 + i * 2.4, td = dOut - 4.2 - j * 2.4; cyl(top, ta, td, gy + 0.74, 0.38, 0.38, 0.04, 14); cyl(dark, ta, td, gy + 0.37, 0.04, 0.04, 0.72, 6); cyl(dark, ta, td, gy + 0.02, 0.25, 0.25, 0.03, 10);
         const [xa, za] = W(ta - 0.4, td - 0.4), [xb, zb] = W(ta + 0.4, td + 0.4); sv.block(xa, xb, za, zb, gy, gy + 0.75, 'table');
         for (const e of [-1, 1]) { box(cafeM, ta + e * 0.62 - 0.2, ta + e * 0.62 + 0.2, td - 0.2, td + 0.2, gy + 0.43, gy + 0.47); box(cafeM, ta + e * 0.8 - 0.02, ta + e * 0.8 + 0.02, td - 0.2, td + 0.2, gy + 0.47, gy + 0.9); for (const q of [-0.16, 0.16]) box(dark, ta + e * 0.62 - 0.02, ta + e * 0.62 + 0.02, td + q - 0.02, td + q + 0.02, gy, gy + 0.43);
-          const [x, z] = W(ta + e * 0.62, td); sv.inter.push({ kind: 'seat', seat: { x, z, y: gy, face: 1, no: 0 }, x, y: gy, z }); } }
+          const [x, z] = W(ta + e * 0.62, td), [tx, tz] = W(ta, td), yw = Math.atan2(tz - z, tx - x); sv.inter.push({ kind: 'seat', seat: { x, z, y: gy, face: 1, no: 0, yaw: yw, stand: { x: x - Math.cos(yw) * 0.6, z: z - Math.sin(yw) * 0.6 } }, x, y: gy, z }); } }
       sv.node('cafe', ...[W(cA + cw / 2, dOut - 6)[0], gy, W(cA + cw / 2, dOut - 6)[1]]); take(cA - 0.5, cA + cw + 0.5, dOut - 9.5, dOut); } }
   // ---- kolommen met liggers (stijl per station), daarna banken/vuilbakken/reclame in vrije traveeën ----
   const step = A.colStep ?? 8, rowD = Math.round(dep * 0.24 * 10) / 10, cols = [];
@@ -227,14 +250,14 @@ export function buildHall100(B, sv, A) {
       take(a - 0.8, a + 0.8, d - 0.6, d + 0.6); continue; }
     for (const e of [-1, 1]) { const bd = d + e * 0.45; box(benchM, a - 1.3, a + 1.3, bd - 0.22, bd + 0.22, gy + 0.43, gy + 0.48, true, 'bench'); box(benchM, a - 1.3, a + 1.3, d - 0.03, d + 0.03, gy + 0.48, gy + 0.9);
       for (const q of [-1.1, 1.1]) box(dark, a + q - 0.04, a + q + 0.04, bd - 0.18, bd + 0.18, gy, gy + 0.43);
-      for (const o of [-0.8, 0, 0.8]) { const [x, z] = W(a + o, bd + e * 0.05); const fz = s * e; sv.inter.push({ kind: 'seat', seat: { x, z, y: gy, face: fz < 0 ? 1 : -1, no: 0 }, x, y: gy, z }); } }
+      for (const o of [-0.8, 0, 0.8]) { const st2 = seatAt(a + o, bd + e * 0.05, e); sv.inter.push({ kind: 'seat', seat: st2, x: st2.x, y: gy, z: st2.z }); } }
     cyl(binM, a + 1.75, d, gy + 0.45, 0.22, 0.2, 0.9, 12); cyl(dark, a + 1.75, d, gy + 0.92, 0.23, 0.23, 0.05, 12); { const [x, z] = W(a + 1.75, d); sv.block(x - 0.25, x + 0.25, z - 0.25, z + 0.25, gy, gy + 0.95, 'bin'); }
     take(a - 1.6, a + 2.1, d - 1.1, d + 1.1); benchN++; }
   // ---- hangende klokken (speltijd) en hangende richtingborden ----
-  const clockAt = (a, d, r = 0.55) => { const [x, z] = W(a, d); const cm = clockMat(); for (const e of [-1, 1]) { const g = new THREE.CircleGeometry(r, 32); const m = new THREE.Mesh(g, cm); m.position.set(x, gy + 3.6, z + e * 0.06); m.rotation.y = e > 0 ? 0 : Math.PI; sv.group.add(m); }
-    B.cyl(dark, x, gy + 3.6, z, r + 0.06, r + 0.06, 0.1, 32, 'z'); B.box(steel, x, gy + 3.6 + (Hc - 3.6) / 2 + r / 2, z, 0.04, Hc - 3.6 - r, 0.04); };
+  const clockAt = (a, d, r = 0.55) => { const [x, z] = W(a, d); const cm = clockMat(); for (const e of [-1, 1]) { const g = new THREE.CircleGeometry(r, 32); const m = new THREE.Mesh(g, cm); const [cxp, czp] = W(a, d + e * 0.06); m.position.set(cxp, gy + 3.6, czp); m.rotation.y = faceD(e); sv.group.add(m); }
+    B.cyl(dark, x, gy + 3.6, z, r + 0.06, r + 0.06, 0.1, 32, ROT ? 'x' : 'z'); B.box(steel, x, gy + 3.6 + (Hc - 3.6) / 2 + r / 2, z, 0.04, Hc - 3.6 - r, 0.04); };
   clockAt(0, 0, L ? 0.8 : 0.55); clockAt(-len / 4, 0); clockAt(len / 4, 0);
-  const hang = (a, d, txt, o) => { const [x, z] = W(a, d); for (const e of [-1, 1]) sv.sign(txt, x, gy + 3.9, z + e * 0.03, e > 0 ? 0 : Math.PI, 2.6, 0.5, o); B.box(steel, x, gy + 3.9 + (Hc - 3.9) / 2 + 0.25, z, 0.03, Hc - 4.15, 0.03); };
+  const hang = (a, d, txt, o) => { const [x, z] = W(a, d); for (const e of [-1, 1]) { const [hx, hz] = W(a, d + e * 0.03); sv.sign(txt, hx, gy + 3.9, hz, faceD(e), 2.6, 0.5, o); } B.box(steel, x, gy + 3.9 + (Hc - 3.9) / 2 + 0.25, z, 0.03, Hc - 4.15, 0.03); };
   const yel = { bg: '#ffd200', fg: '#111', border: '#111' };
   hang(-len / 8, -rowD / 2, T.tracks, yel); hang(len / 8, -rowD / 2, T.tracks, yel); hang(kA + kL / 2, 0, T.counters + '  ‹', yel); if (lift) hang(lift.cx - cx + 3, dOf(lift.cz), 'Lift · ' + (A.lang === 'bi' ? 'Ascenseur' : 'Roltrap'), yel);
   // ---- verlichting: lichtpanelen tussen de liggers ----

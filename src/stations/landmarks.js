@@ -10,7 +10,9 @@ import * as THREE from 'three';
 import { Batch } from '../rendering/geo.js';
 import { mat, colorMat, emissiveMat } from '../rendering/materials.js';
 import { LANDMARKS7 } from './landmarks7.js';
-import { buildOostende40 } from './oostende40.js';
+import { buildOostende40, oostendeWindows } from './oostende40.js';
+import { buildHall100 } from './hall100.js';
+import { buildOostendeSquare } from './oostendeSquare.js';
 import { LANDMARKS90, ALIAS90 } from './landmarks90.js';
 
 export const PH = 0.76;
@@ -102,10 +104,37 @@ function buildFrankfurt(sv) {
 }
 
 // ---------------------------------------------------------------- Oostende
+// 10.0 Premium Oostende: de stationshal loopt door het hele gebouw (vleugels + hoog middenpaviljoen onder de koepel), op perronhoogte;
+// pleinzijde: diepe portiek in het thermenvenster, buitentrap onder de luifel. GESCHAT (geen bouwplannen beschikbaar): hoogte van de
+// halvloer t.o.v. het plein (1,46 m = perronhoogte − pleinpeil), trap, plafondhoogtes, indeling (loketten, wachtzaal, winkels, café).
+function oostendeHall(sv, B, { side, L, zA, zB, zc, gy, dK }) {
+  const X = (o) => side * (L / 2 + o), Lk = zB - zA, dz = PH - gy, xr = (a, b) => [Math.min(X(a), X(b)), Math.max(X(a), X(b))];
+  const fo = 12 + dK, po = fo + 2; // pleingevel vleugels / middenpaviljoen (offsets voorbij de stootjukken)
+  try { sv.hall100 = buildHall100(sv.B, sv, { cx: X(12 + dK / 2), cz: zc, s: side, axis: 'z', len: Lk - 30.3, dep: dK + 0.3, gy: PH, ceil: 6.5, lantern: { w: 35.4, h: 19.6 },
+    arch: { r: 9, cy: 11.5 - dz }, windows: oostendeWindows(zA, zB).map(z => z - zc), winGeom: { w: 2.3, y0: 1.8 - dz, y1: 5.0 - dz }, doorsOut: [-4.2, 0, 4.2], doorsIn: [-7, -3, 3, 7],
+    vertical: false, colStyle: 'classic', colStep: 7.8, countersAt: -40, countersLen: 14, machinesAt: 11.5, cafe: 'Brasserie De Kaai', shops: ['Krantenwinkel', 'Wafelhuis', 'Bloemenstand'],
+    wall: 0xe9e1d0, floor: 0xc9c1b0, accent: 0x1b3d8f, lang: 'nl' }); } catch (e) { console.warn('hall100 oostende', e); }
+  sv.floor(...xr(12, fo), zc - (Lk / 2 - 15), zc + (Lk / 2 - 15), PH); // halvloer (hall100 tekent ze, registreert ze niet)
+  const pave = mat('paving'), stoneDk = colorMat(0xcbbd9f, 0.85), iron = colorMat(0x26292c, 0.45, 0.6);
+  // portiek in het thermenvenster (tussen binnenbekleding en buitengevel): vloer, dagkanten, gewelf
+  { const [x0, x1] = xr(fo - 0.3, po + 0.2); B.box(pave, (x0 + x1) / 2, PH - 0.06, zc, x1 - x0, 0.12, 18); sv.floor(x0, x1, zc - 9, zc + 9, PH);
+    const D = po - fo + 0.3, xm2 = X(fo - 0.15 + D / 2); for (const e of [-1, 1]) { B.box(stoneDk, xm2, gy + 1.4 + (11.5 - 1.4) / 2, zc + e * 9.05, D, 11.5 - 1.4, 0.1); sv.block(...xr(fo - 0.3, po + 0.1), zc + e * 9 - 0.1, zc + e * 9 + 0.1, PH, PH + 3, 'wall'); }
+    const g = new THREE.CylinderGeometry(9.05, 9.05, D, 28, 1, true, 0, Math.PI); g.rotateZ(Math.PI / 2); g.rotateX(-Math.PI / 2); g.translate(xm2, gy + 11.5, zc); const sof = stoneDk.clone(); sof.side = THREE.DoubleSide; B.add(sof, g); }
+  // buitentrap onder de luifel (9 treden) + leuningen; pleinvloer rond het gebouw; botsvlakken van de buitengevels
+  { const n = 9, a0 = po + 0.2, a1 = po + 4.0; for (let k = 0; k < n; k++) { const [x0, x1] = xr(a0 + (a1 - a0) * k / n, a0 + (a1 - a0) * (k + 1) / n), top = PH - dz * (k + 1) / n; B.box(pave, (x0 + x1) / 2, (gy - 0.12 + top) / 2, zc, x1 - x0, top - gy + 0.12, 16); }
+    sv.ramp(X(a0), X(a1), zc - 8, zc + 8, PH, gy);
+    for (const e of [-1, 1]) for (const zz of [zc + e * 8.05, zc + e * 2.1]) { B.beam(iron, [X(a0), PH + 0.95, zz], [X(a1), gy + 0.95, zz], 0.05); for (const o of [a0 + 0.2, (a0 + a1) / 2, a1 - 0.2]) { const y = PH - dz * (o - a0) / (a1 - a0); B.cyl(iron, X(o), y + 0.47, zz, 0.025, 0.025, 0.95, 6); } }
+    for (const e of [-1, 1]) sv.block(...xr(a0, a1), zc + e * 8.05 - 0.05, zc + e * 8.05 + 0.05, gy, PH + 1.1, 'rail');
+    for (const [z0, z1] of [[zA - 40, zc - 18], [zc + 18, zB + 40]]) sv.floor(...xr(fo, 42), z0, z1, gy, { plaza: true });
+    for (const [z0, z1] of [[zc - 18, zc - 8], [zc + 8, zc + 18]]) sv.floor(...xr(a0, 42), z0, z1, gy, { plaza: true });
+    for (const e of [-1, 1]) { sv.block(...xr(fo, po + 0.1), zc + e * 9.1, zc + e * 18, gy - 1, PH + 6, 'wall'); sv.block(...xr(fo - 0.1, fo + 1.6), zc + e * (Lk / 2 - 15.2), zc + e * (Lk / 2 + 0.5), gy - 1, gy + 8, 'wall'); } }
+}
 function buildOostende(sv) { // 9.3: Stations 4.0 – nieuw gebouwmodel (oostende40.js); kophal, vloer en knopen ongewijzigd (looproutes)
   const st = sv.st, R = sv.W.route, { z0, z1 } = extent(st), side = endSide(st, R) || -1, gy = -0.7;
   const xK = side * (st.platLen / 2 + 12), dK = 24, zA = Math.min(z0 - 30, -60), zB = Math.max(z1 + 30, 60), zc = (zA + zB) / 2;
-  const B = buildOostende40(sv, { xK, dK, zA, zB, side, gy, PH });
+  const RH = typeof sv.block === 'function' && typeof sv.sign === 'function'; // 10.0 Premium Oostende: betreedbaar gebouw (concourse.js slaat dan de oude ontvangsthal over)
+  const B = buildOostende40(sv, { xK, dK, zA, zB, side, gy, PH, realHall: RH });
+  if (RH) { oostendeHall(sv, B, { side, L: st.platLen, zA, zB, zc, gy, dK }); try { buildOostendeSquare(sv, B, { side, L: st.platLen, gy, PH, qN: side < 0 ? z1 : -z0 }); } catch (e) { console.warn('oostende plein', e); } }
   // perronoverkapping aan de kopzijde (hal tussen gebouw en perrons) en beloopbaar kopperron
   const xq0 = side * st.platLen / 2, xq1 = xK; B.box(mat('paving'), (xq0 + xq1) / 2, PH - 0.05, zc, Math.abs(xq1 - xq0), 0.1, z1 - z0 + 8); sv.floor(xq0, xq1, z0 - 4, z1 + 4, PH);
   B.box(colorMat(0x6b7480, 0.5, 0.4), (xq0 + xq1) / 2, PH + 7, (z0 + z1) / 2, Math.abs(xq1 - xq0) + 2, 0.3, z1 - z0 + 8);
