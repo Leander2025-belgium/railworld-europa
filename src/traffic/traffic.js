@@ -59,6 +59,9 @@ export class TrafficSim {
     if (taken(tr)) { const alt = inf.tracksOf(st, t.dir).find(x => !taken(x) && !x.closed && (x.platform || !st.passenger)); if (!alt) return false; tr = alt; }
     t.assign[st.id] = tr; t.sFront = tr.stopS;
     if (!this.intervalFree(t.dir, t.sFront, t.len, 30)) return false;
+    // 10.0: niet in de wisselzone verschijnen terwijl een naderende trein een ingestelde inrijweg heeft (anders valt zijn
+    // inrijsein vlak voor hem op stop → roodseinpassage). Komt vaker voor sinds echte ritten midden op de route beginnen.
+    if (rtE && rtE.train !== t.id) { const z0 = st['entry' + t.dir]?.s, z1 = st.s - t.dir * (st.platLen / 2); if (z0 != null) { const a = Math.min(t.sFront, t.sFront - t.dir * t.len), b = Math.max(t.sFront, t.sFront - t.dir * t.len); if (!(b < Math.min(z0, z1) - 5 || a > Math.max(z0, z1) + 5)) { delete t.assign[st.id]; return false; } } }
     if (dwelling) { t.state = 'dwell'; t.doors = 1; t.doorTarget = 1; t.doorsOpenAt = this.time; t.dwellUntil = stop.dep ?? this.time + 60; t.arrivedAt = this.time; }
     return true;
   }
