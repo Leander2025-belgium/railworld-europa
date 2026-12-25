@@ -34,6 +34,8 @@ export function pickSeat(plan, coachNo, cls, taken = []) {
   if (cls === 1 && c.cls === 2) return { error: 'Dit rijtuig heeft alleen 2e klasse' };
   if (cls === 2 && c.cls === 1) return { error: 'Dit rijtuig is 1e klasse' };
   if (c.free <= 0) return { error: 'Rijtuig vol' };
+  // vrije plaatskeuze (NMBS IC/L/S, NS, regionaal): geen plaatsnummer — in werkelijkheid bestaat daar geen plaatsreservering
+  if (!plan.reservation) return { coach: coachNo, seat: null, reserved: false, cls: c.cls === 12 ? cls : c.cls };
   const used = new Set(taken.filter(t => t.coach === coachNo).map(t => t.seat)); const start = 11 + Math.floor(hash(plan.train + ':s' + coachNo) * Math.max(1, c.seats - c.free));
   for (let k = 0; k < c.seats; k++) { const seat = 11 + ((start - 11 + k) % c.seats); if (!used.has(seat)) return { coach: coachNo, seat, reserved: plan.reservation, cls: c.cls === 12 ? cls : c.cls }; }
   return { error: 'Rijtuig vol' };

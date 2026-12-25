@@ -256,7 +256,7 @@ vereenvoudigde graaf zijn zo'n randen vaak 9–14 km lang, dus één viaduct lie
 - Reserveren met een plaatsnummer kan alleen bij producten die in werkelijkheid reserveringen kennen
   (ICE, Eurostar, TGV, OUIGO, Avant, TLK, Railjet, EC, NJ).
   - Bij NMBS-, NS- en S-treinen kies je vrij een rijtuig. Een bezettingsbalk per rijtuig helpt daarbij.
-- Een tweede keer kiezen in hetzelfde rijtuig geeft nooit dezelfde plaats. Een vol rijtuig of de verkeerde klasse wordt geweigerd.
+- Bij treinen met reservering geeft een tweede keuze in hetzelfde rijtuig nooit dezelfde plaats. Een vol rijtuig of de verkeerde klasse wordt geweigerd.
 - In de trein krijg je bij elke rijtuigwissel begeleiding, bijvoorbeeld "nog 2 rijtuigen naar achteren".
 
 **Geschat**
@@ -268,7 +268,8 @@ vereenvoudigde graaf zijn zo'n randen vaak 9–14 km lang, dus één viaduct lie
 - `tests/seatplan100.test.mjs` (5 tests).
 - In de game (SwiftShader):
   - plan Brugge → Gent-Sint-Pieters → IC 515 → rijtuigkeuze;
-  - het aanbevolen rijtuig kiezen geeft het ticket `{coach:5, seat:48, reserved:false}`.
+  - het aanbevolen rijtuig kiezen geeft het ticket `{coach:5, seat:null, reserved:false}`: alleen een rijtuigkeuze,
+    geen plaatsnummer of reservering (correctie: een eerdere versie gaf hier ten onrechte een plaatsnummer 48 aan een gewone IC).
 
 **Nog niet gedaan**
 - De stoelnummers zijn niet zichtbaar op de 3D-stoelen.

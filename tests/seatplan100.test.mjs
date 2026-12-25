@@ -15,6 +15,11 @@ test('reservering alleen bij producten die dat kennen', () => {
   assert.equal(seatPlan({ id: 'IC 501', load: 0.5 }, by('nmbs_m7'), 'IC').reservation, false);
   assert.equal(seatPlan({ id: 'ICE 15', load: 0.5 }, by('ice3'), 'ICE').reservation, true);
 });
+test('gewone NMBS-IC: rijtuigkeuze zonder plaatsnummer of reservering', () => {
+  const plan = seatPlan({ id: 'IC 515', load: 0.5 }, by('nmbs_m7'), 'IC'); const r = pickSeat(plan, 2, 2);
+  assert.equal(r.reserved, false); assert.equal(r.seat, null); assert.equal(r.coach, 2);
+  assert.doesNotMatch(guidance(r, 1).text, /plaats/); assert.doesNotMatch(guidance(r, 2).text, /plaats/);
+});
 test('plaats kiezen: klasse wordt gerespecteerd, geen dubbele plaats, vol rijtuig geweigerd, deterministisch', () => {
   const plan = seatPlan({ id: 'ICE 15', load: 0.6 }, by('ice3'), 'ICE'); const second = plan.coaches.find(c => c.cls === 2);
   const a = pickSeat(plan, second.no, 2); assert.ok(a.seat >= 11 && a.reserved); const b = pickSeat(plan, second.no, 2, [a]); assert.notEqual(a.seat, b.seat);
