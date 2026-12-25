@@ -17,6 +17,7 @@ import { drawHallBoard, drawPlatformBoard } from './boards.js';
 import { buildConcourse } from './concourse.js';
 import { furnishPlatform } from './furnish98.js';
 import { releaseRender } from '../rendering/release.js';
+import { releaseLights } from './light100.js';
 // loketten en winkels per land (5.0): geen DB-branding meer in België, Nederland, Frankrijk, ...
 const BRAND = { DE: ['DB Reisezentrum', '#ec0016', ['Bäckerei', 'Kiosk']], AT: ['ÖBB Reisezentrum', '#e2002a', ['Bäckerei', 'Trafik']], CH: ['SBB Reisezentrum', '#eb0000', ['Bäckerei', 'Kiosk']], BE: ['NMBS Tickets & Info', '#0069b4', ['Bakkerij', 'Dagbladhandel']], NL: ['NS Service', '#ffc917', ['Bakkerij', 'Kiosk']], FR: ['SNCF Boutique', '#82be00', ['Boulangerie', 'Presse']], LU: ['CFL Guichet', '#0099d8', ['Boulangerie', 'Presse']], DK: ['DSB Billetsalg', '#b41730', ['Bageri', 'Kiosk']] };
 
@@ -213,14 +214,14 @@ export class StationView {
     for (const sd of [-1, 1]) add(new THREE.BoxGeometry(0.15, H, D), wall, sd * W / 2, H / 2, -D / 2);
     add(new THREE.BoxGeometry(W, 0.1, D), colorMat(0xf2f0ea, 0.8), 0, H + 0.05, -D / 2);
     add(new THREE.BoxGeometry(W - 0.2, 0.04, D - 0.1), colorMat(0xb9b1a3, 0.55), 0, 0.02, -D / 2);
-    add(new THREE.BoxGeometry(W - 1.5, 0.05, 0.5), new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: 0xfff2dc, emissiveIntensity: 1.2 }), 0, H - 0.03, -D / 2);
+    const shopLight = new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: 0xfff2dc, emissiveIntensity: 1.2 }); add(new THREE.BoxGeometry(W - 1.5, 0.05, 0.5), shopLight, 0, H - 0.03, -D / 2);
     add(new THREE.BoxGeometry(2.6, 1.0, 0.7), colorMat(c, 0.5), -W / 2 + 1.6, 0.5, -1.2);
     const shelfM = colorMat(0x6d5a45, 0.8), goods = [0xd23b2b, 0xf2c14e, 0x3d7bd9, 0x4caf50, 0xffffff, 0x8e44ad];
     const shelf = (cx, cz, w, d, rotY) => { const sg = new THREE.Group(); sg.position.set(cx, 0, cz); sg.rotation.y = rotY; g.add(sg); const sh = Math.min(1.9, H - 0.4); const b = new THREE.Mesh(new THREE.BoxGeometry(w, sh, d), shelfM); b.position.y = sh / 2; sg.add(b);
       for (let k = 0; k < (sh > 1.8 ? 4 : 3); k++) for (let j = 0; j < Math.floor(w / 0.35); j++) { const it = new THREE.Mesh(new THREE.BoxGeometry(0.25, 0.28, 0.12), colorMat(goods[(j + k * 3 + name.length) % goods.length], 0.6)); it.position.set(-w / 2 + 0.2 + j * 0.35, 0.35 + k * 0.45, d / 2 + 0.06); sg.add(it); } };
     shelf(0, -D + 0.35, W - 1.0, 0.5, 0); shelf(W / 2 - 0.35, -2.6, 2.6, 0.5, -Math.PI / 2);
     const t = textTexture(name, { w: 512, h: 96, bg: '#' + c.toString(16).padStart(6, '0'), fg: '#fff' }); this.textures.push(t);
-    const sgn = new THREE.Mesh(new THREE.PlaneGeometry(4.5, 0.85), new THREE.MeshStandardMaterial({ map: t, emissive: 0xffffff, emissiveMap: t, emissiveIntensity: 0.4 })); if (low) { sgn.scale.set(Math.min(1, (door + 1.4) / 4.5), tr / 0.85 * 0.9, 1); sgn.position.set(0, H - tr / 2, 0.08); } else sgn.position.set(0, H + 0.45, 0.1); g.add(sgn);
+    const sgn = new THREE.Mesh(new THREE.PlaneGeometry(4.5, 0.85), new THREE.MeshStandardMaterial({ map: t, emissive: 0xffffff, emissiveMap: t, emissiveIntensity: 0.4 })); this.lastShopMats = [shopLight, sgn.material]; /* 10.0: openingsuren (light100) */ if (low) { sgn.scale.set(Math.min(1, (door + 1.4) / 4.5), tr / 0.85 * 0.9, 1); sgn.position.set(0, H - tr / 2, 0.08); } else sgn.position.set(0, H + 0.45, 0.1); g.add(sgn);
     // loopbare vloer + botsvlakken in stationscoordinaten (rot is een veelvoud van 90 graden)
     const ax = new THREE.Vector3(0, 1, 0), org = new THREE.Vector3(x, y, z);
     const W2 = (lx, lz) => new THREE.Vector3(lx, 0, lz).applyAxisAngle(ax, rot).add(org);
@@ -388,7 +389,7 @@ export class StationView {
     const sg = ((b.x - a.x) * (p1.x - p0.x) + (b.z - a.z) * (p1.z - p0.z)) >= 0 ? 1 : -1;
     return portalFreeX(R.tunnels, st.s, sg, cx, len, (st.platLen || st.platformLen || 200) / 2); }
   toWorld(x, y, z, out = {}) { const c = Math.cos(this.yaw), s = Math.sin(this.yaw); out.x = this.ox + x * c + z * s; out.z = this.oz - x * s + z * c; out.y = this.oy + y; return out; }
-  dispose() { this.disposed = true; for (const i of this.animInst) this.A?.release(i); unanchor(this.group); this.scene.remove(this.group); this.group.traverse(o => { if (o.isInstancedMesh && o.userData.asset) { o.dispose(); return; } if (o.isMesh && o.geometry && !o.geometry.userData.shared) o.geometry.dispose(); }); releaseRender(this.group); for (const t of this.textures) t.dispose(); }
+  dispose() { this.disposed = true; releaseLights(this); this.updaters = null; for (const i of this.animInst) this.A?.release(i); unanchor(this.group); this.scene.remove(this.group); this.group.traverse(o => { if (o.isInstancedMesh && o.userData.asset) { o.dispose(); return; } if (o.isMesh && o.geometry && !o.geometry.userData.shared) o.geometry.dispose(); }); releaseRender(this.group); for (const t of this.textures) t.dispose(); }
 }
 const fmtHM = (t) => { t = Math.floor(((t % 86400) + 86400) % 86400); return String(Math.floor(t / 3600)).padStart(2, '0') + ':' + String(Math.floor(t / 60) % 60).padStart(2, '0'); };
 // 9.7.1: zuivere functie (getest): lokale x van het gebouwmidden zodat geen portaal binnen 25 m van het gebouw ligt; null = geen plek

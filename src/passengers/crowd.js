@@ -8,6 +8,7 @@ import { hourFactor, stationWeight, minConnection } from './demand.js';
 import { doorGeometry, paxTime, queueSlot } from './doorFlow.js';
 import { doorProfile } from '../trains/doors.js';
 import { surgeAt } from '../traffic/dynamic98.js';
+import { zoneOpen } from '../stations/light100.js';
 
 // 9.8 Passenger Engine 3.0: verre stations (> FAR_M van de camera) worden met een lagere frequentie bijgewerkt
 export const FAR_M = 400, FAR_EVERY = 3;
@@ -98,8 +99,20 @@ export class StationCrowds {
       const doors = this.doorPoints(sv, v, sim); if (!doors.length) continue; const d = doors[Math.floor(doors.length / 2)];
       const p = this.crowd.spawn({ pose: 'stand', speed: 1.2, shirt: 0x15284d, pants: 0x15284d, acc: 'bag', accCol: 0x1d1d1d, hairOn: true, h: 0.98, w: 1 });
       const a = { p, sv, pts: [], pos: { x: d.x + 0.9, y: d.y, z: d.z + d.inward * 0.5 }, state: 'conductor', sim, door: d }; a.p.yaw = sv.yaw + Math.atan2(-0.9, -d.inward * 0.5); this.conductors.set(id, a); this.agents.push(a); this.place(a); }
+    // 10.0 Living Stations: personeel in de betreedbare hallen (loketten, info, winkels, café) en een schoonmaker die door de hal loopt
+    for (const sv of stations) if (sv.staff100) { const hr = (this.game.time / 3600) % 24, day = this.game.dayType || 'weekday';
+      for (const m of sv.staff100) { const want = m.zone === 'counters' ? zoneOpen('counters', hr, day) : m.zone === 'shop' ? zoneOpen('shop', hr, day) : m.zone === 'cafe' ? zoneOpen('cafe', hr, day) : zoneOpen('hall', hr, day);
+        if (want && !m.agent) { const uni = m.role === 'loket' || m.role === 'info'; const p = this.crowd.spawn({ pose: 'stand', speed: 1, shirt: uni ? 0x1b3a6b : m.role === 'café' ? 0x2b2b2b : 0xf0f0f0, pants: uni ? 0x1b2a40 : 0x26282c, hairOn: true, h: 0.97 + this.rnd() * 0.06, w: 1 });
+          m.agent = { p, sv, pts: [], pos: { x: m.x, y: m.y, z: m.z }, state: 'staff', staff: m }; p.yaw = sv.yaw + m.yaw; this.agents.push(m.agent); this.place(m.agent); }
+        else if (!want && m.agent) { this.crowd.remove(m.agent.p); this.agents.splice(this.agents.indexOf(m.agent), 1); m.agent = null; } }
+      if (!sv._cleaner && sv.nodes?.hall && zoneOpen('hall', hr, day)) { const h = sv.nodes.hall, p = this.crowd.spawn({ pose: 'walk', speed: 0.7, shirt: 0xe8792b, pants: 0x2f3d57, hairOn: true, h: 1, w: 1 });
+        sv._cleaner = { p, sv, pts: [], pos: { x: h.x - 12, y: h.y, z: h.z - 1.2 }, state: 'cleaner', from: { x: h.x - 12, z: h.z - 1.2 }, to: { x: h.x + 12, z: h.z - 1.2 }, dir: 1 }; this.agents.push(sv._cleaner); this.place(sv._cleaner); } }
     const keep = [];
     for (const a of this.agents) {
+      if (a.state === 'staff') { if (!stations.includes(a.sv)) { this.crowd.remove(a.p); a.staff.agent = null; continue; } this.place(a); keep.push(a); continue; }
+      if (a.state === 'cleaner') { if (!stations.includes(a.sv)) { this.crowd.remove(a.p); a.sv._cleaner = null; continue; }
+        const t = a.dir > 0 ? a.to : a.from, dx = t.x - a.pos.x, dz = t.z - a.pos.z, L = Math.hypot(dx, dz), v = 0.7 * dt0; if (L < 0.2) a.dir = -a.dir; else { a.pos.x += dx / L * Math.min(v, L); a.pos.z += dz / L * Math.min(v, L); a.p.yaw = a.sv.yaw + Math.atan2(dx, dz); }
+        a.p.pose = 'walk'; this.place(a); keep.push(a); continue; }
       // 9.8: verre stations: elke FAR_EVERY frames bijwerken met de opgespaarde tijd (gelijke afgelegde weg, minder rekenwerk)
       a.acc = (a.acc || 0) + dt0; if (far.has(a.sv) && a.state !== 'conductor' && (this.frame + (a.k ?? (a.k = (this.rnd() * FAR_EVERY) | 0))) % FAR_EVERY) { this.stats98.throttled++; keep.push(a); continue; }
       dt = a.acc; a.acc = 0; this.stats98.updated++;

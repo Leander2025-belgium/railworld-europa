@@ -26,7 +26,7 @@ function hallMat() { // middenhal van binnen: loketten, vertrekborden, trap naar
 let LAMPS = null; const lampMats = () => LAMPS || (LAMPS = [nightMat(new THREE.MeshStandardMaterial({ color: 0xfff6dc, emissive: 0xfff1cc, emissiveIntensity: 0.1 }), 0.1, 1.6), nightMat(new THREE.MeshStandardMaterial({ color: 0xfff4d6, emissive: 0xffe9b8, emissiveIntensity: 0.05 }), 0.05, 2.2)]);
 let GLZ = null;
 // B = Batch van het station; anker volgens building() uit landmarks7 (doorgangsstation: gebouw naast de sporen)
-export function buildBrugge40(B, sv, { z0, z1, gy = -0.7, len = 110, dep = 18 }) {
+export function buildBrugge40(B, sv, { z0, z1, gy = -0.7, len = 110, dep = 18, realHall = false }) {
   const s = sv.side || 1, cz = s > 0 ? z1 + 8 + dep / 2 : z0 - 8 - dep / 2, cx = 0, out = [0, s], al = [1, 0];
   const P = (a, d) => [cx + al[0] * a + out[0] * d, cz + al[1] * a + out[1] * d];
   const bx = (m, a, d, y, la, dd, h) => { const [x, z] = P(a, d); B.box(m, x, y, z, la, h, dd); };
@@ -35,10 +35,13 @@ export function buildBrugge40(B, sv, { z0, z1, gy = -0.7, len = 110, dep = 18 })
   const IM = interiorMats(), hall = hallMat(); const lampM = lampMats();
   const wing = 15, H = 9.6, HH = 16.5, hd = dep + 4; // vleugels vanaf |a| = 15; middenhal 30 m breed, 16,5 m hoog, steekt 2 m uit
   // sokkel, vleugels, banden en dakrand
-  bx(plinth, 0, 0, gy + 0.4, len + 0.6, dep + 0.6, 0.8);
+  // 10.0 realHall: betreedbare hal → schillen i.p.v. volle dozen (sokkel/banden als randstroken, vleugels als gevels)
+  const ring = (m, a, d, y, la, dd, h, t = 0.7) => { if (!realHall) return bx(m, a, d, y, la, dd, h); for (const e of [1, -1]) { bx(m, a, e * (dd / 2 - t / 2), y, la, t, h); bx(m, a + e * (la / 2 - t / 2), d, y, t, dd - 2 * t, h); } };
+  ring(plinth, 0, 0, gy + 0.4, len + 0.6, dep + 0.6, 0.8);
   for (const e of [1, -1]) { const a0 = e * wing, a1 = e * len / 2, am = (a0 + a1) / 2, L = Math.abs(a1 - a0);
-    bx(brick, am, 0, gy + 0.8 + (H - 0.8) / 2, L, dep, H - 0.8);
-    for (const [y, t] of [[1.0, 0.25], [4.7, 0.35], [H - 0.2, 0.5]]) bx(stone, am, 0, gy + y, L + 0.3, dep + 0.3, t);
+    if (realHall) { for (const dd of [1, -1]) bx(brick, am, dd * (dep / 2 - 0.13), gy + 0.8 + (H - 0.8) / 2, L, 0.26, H - 0.8); bx(brick, a1 - e * 0.1, 0, gy + 0.8 + (H - 0.8) / 2, 0.2, dep - 0.5, H - 0.8); }
+    else bx(brick, am, 0, gy + 0.8 + (H - 0.8) / 2, L, dep, H - 0.8);
+    for (const [y, t] of [[1.0, 0.25], [4.7, 0.35], [H - 0.2, 0.5]]) ring(stone, am, 0, gy + y, L + 0.3, dep + 0.3, t, 0.65);
     bx(coping, am, 0, gy + H + 0.35, L + 0.5, dep + 0.5, 0.25); bx(roofM, am, 0, gy + H + 0.1, L - 0.8, dep - 0.8, 0.2);
     // technische opbouw en dakrand
     bx(colorMat(0x7d8287, 0.7), am, -dep * 0.15, gy + H + 1.1, L * 0.35, dep * 0.3, 1.6);
@@ -55,11 +58,11 @@ export function buildBrugge40(B, sv, { z0, z1, gy = -0.7, len = 110, dep = 18 })
     for (const z of [-4, 0, 4]) bx(IM[2], a1 + e * 0.07, z, gy + 4.6, 0.04, 1.4, 6.5);
   }
   // middenhal: beglaasde gevels (vliesgevel met stijlen en regels) aan beide zijden, hal zichtbaar erachter
-  bx(stone, 0, 0, gy + 0.4, 2 * wing + 0.6, hd + 0.6, 0.8);
-  for (const e of [1, -1]) bx(stone, e * (wing - 0.6), 0, gy + HH / 2, 1.2, hd, HH); // zijwanden (natuursteen)
+  ring(stone, 0, 0, gy + 0.4, 2 * wing + 0.6, hd + 0.6, 0.8, 2.7);
+  for (const e of [1, -1]) { if (realHall) { const y0 = gy + 7.0; bx(stone, e * (wing - 0.6), 0, (y0 + gy + HH) / 2, 1.2, hd, gy + HH - y0); for (const dd of [1, -1]) bx(stone, e * (wing - 0.6), dd * (hd / 2 - 1.2), gy + 3.5, 1.2, 2.4, 7); } else bx(stone, e * (wing - 0.6), 0, gy + HH / 2, 1.2, hd, HH); } // zijwanden (natuursteen); echte hal: alleen boven het halplafond + in de gevelvlakken
   bx(roofM, 0, 0, gy + HH + 0.3, 2 * wing, hd, 0.6); bx(coping, 0, 0, gy + HH + 0.75, 2 * wing + 0.8, hd + 0.8, 0.35);
   for (const dsg of [1, -1]) { const d = dsg * (hd / 2);
-    bx(hall, 0, d - dsg * 0.4, gy + 0.8 + (HH - 1.6) / 2, 2 * wing - 2.4, 0.05, HH - 1.6);
+    if (!realHall) bx(hall, 0, d - dsg * 0.4, gy + 0.8 + (HH - 1.6) / 2, 2 * wing - 2.4, 0.05, HH - 1.6);
     bx(glaze, 0, d, gy + 0.8 + (HH - 1.6) / 2, 2 * wing - 2.4, 0.04, HH - 1.6);
     for (let a = -wing + 1.2; a <= wing - 1.2 + 1e-6; a += (2 * wing - 2.4) / 10) bx(frame, a, d + dsg * 0.08, gy + 0.8 + (HH - 1.6) / 2, 0.12, 0.25, HH - 1.6);
     for (const y of [0.8, 3.6, 7.6, 11.6, HH - 0.8]) bx(frame, 0, d + dsg * 0.08, gy + y, 2 * wing - 2.4, 0.25, 0.14);
@@ -86,7 +89,8 @@ export function buildBrugge40(B, sv, { z0, z1, gy = -0.7, len = 110, dep = 18 })
   for (const a of [-40, -20, 0, 20, 40]) { const [x, z] = P(a, hd / 2 + 21); B.cyl(dark, x, gy + 3, z, 0.07, 0.1, 6, 8); B.box(lampM[1], x, gy + 6, z, 0.9, 0.18, 0.35); }
   for (const a of [-26, -8, 8, 26]) { const [x, z] = P(a, hd / 2 + 17.5); bx(bench, a, hd / 2 + 17.5, gy + 0.45, 2.2, 0.6, 0.08); B.box(dark, x, gy + 0.22, z, 2, 0.44, 0.4); }
   // pleinverharding
-  bx(colorMat(0x9c958a, 0.95), 0, hd / 2 + 16, gy + 0.02, len + 10, 30, 0.04);
+  // 10.0: Stationsplein dieper (busstation vóór het station; diepte ~60 m GESCHAT uit luchtbeelden-kennis, niet ingemeten)
+  bx(colorMat(0x9c958a, 0.95), 0, hd / 2 + (realHall ? 31 : 16), gy + 0.02, len + 10, realHall ? 60 : 30, 0.04);
   // looproute-knopen: identiek aan building() (ingang in de hal, plein vóór de luifel)
   const ent = P(0, -dep / 2 + 1), pz = P(0, dep / 2 + 12); sv.node('entrance', ent[0], gy, ent[1]); sv.node('plaza', pz[0], gy, pz[1]);
   return { side: 0, cx, cz };

@@ -6,6 +6,7 @@ import { clamp } from '../core/util.js';
 import { settings } from '../core/settings.js';
 import { samples } from './samples.js';
 import { Announcer, PRIO } from './announcer.js';
+import { StationSound } from './station100.js';
 import { soundProfile, motorTones, tapChanges, flangeSqueal, brakeSqueal, compressorTone, weatherAmbience, neededSamples, PassByTracker } from './soundEngine2.js';
 
 export class Audio {
@@ -171,6 +172,7 @@ export class Audio {
   tone(freqs, dur, type = 'square', vol = 0.15, lp = 2200, bus) { if (!this.ctx) return; const c = this.ctx, t = c.currentTime; const g = c.createGain(), f = c.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = lp; f.connect(g); g.connect(bus || this.trainBus); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.04); g.gain.setValueAtTime(vol, t + Math.max(0.05, dur - 0.08)); g.gain.exponentialRampToValueAtTime(0.0001, t + dur); for (const fr of freqs) { const o = c.createOscillator(); o.type = type; o.frequency.value = fr; o.connect(f); o.start(t); o.stop(t + dur + 0.05); } }
   horn(spec, high = false) { if (this.S && !high && spec.traction !== 'steam') { const id = spec.cc === 'NL' || /^ns_/.test(spec.id || '') ? 'horn_ns' : (spec.traction === 'diesel' ? 'horn_db_dmu' : 'horn_db_dmu'); if (this.S.has(id) && this.S.play(id, this.trainBus, 0.9)) return; } const h = spec.hornHz || [370, 466]; if (spec.traction === 'steam') this.tone([740, 880, 1110], 1.3, 'sine', 0.18, 4000); else if (high) this.tone([h[1]], 0.6); else { this.tone([h[0]], 0.5); setTimeout(() => this.tone([h[1]], 0.7), 520); } }
   doorBeep(n = 3) { for (let i = 0; i < n; i++) setTimeout(() => this.tone([1300], 0.16, 'sine', 0.1, 6000), i * 320); }
+  get st100() { return this._st100 || (this._st100 = new StationSound(this)); } // 10.0 Station Sound Engine (eigen synthese)
   doorHiss() { if (!this.ctx) return; if (this.S?.has('doors_open') && this.S.play('doors_open', this.trainBus, 0.7)) return; const c = this.ctx, t = c.currentTime, s = c.createBufferSource(); s.buffer = this.noise; const f = c.createBiquadFilter(); f.type = 'highpass'; f.frequency.value = 2000; const g = c.createGain(); g.gain.setValueAtTime(0.05, t); g.gain.exponentialRampToValueAtTime(0.001, t + 1.2); s.connect(f); f.connect(g); g.connect(this.trainBus); s.start(t); s.stop(t + 1.3); }
   whistle() { if (!this.ctx) return; const c = this.ctx, t = c.currentTime, o = c.createOscillator(), g = c.createGain(), lfo = c.createOscillator(), lg = c.createGain(); o.type = 'sine'; o.frequency.value = 2900; lfo.frequency.value = 28; lg.gain.value = 140; lfo.connect(lg); lg.connect(o.frequency); g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(0.09, t + 0.04); g.gain.setValueAtTime(0.09, t + 0.75); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.95); o.connect(g); g.connect(this.voiceBus || c.destination); o.start(t); lfo.start(t); o.stop(t + 1); lfo.stop(t + 1); } // 9.6.2: vertrekfluit treinbegeleider (synthetisch: trillerfluit)
   // 9.8: een trein rijdt binnen aan het perron waar de speler staat (echte opname, ruimtelijk geplaatst)

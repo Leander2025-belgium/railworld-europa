@@ -17,6 +17,7 @@ import { building, mansard } from './landmarks7.js';
 const archGeo = (w, h, d, seg = 10) => { const s = new THREE.Shape(); const r = w / 2, hs = Math.max(0.01, h - r); s.moveTo(-r, 0); s.lineTo(-r, hs); s.absarc(0, hs, r, Math.PI, 0, true); s.lineTo(r, 0); s.lineTo(-r, 0);
   return new THREE.ExtrudeGeometry(s, { depth: d, bevelEnabled: false, curveSegments: seg }); };
 
+let HG = null; const HALLGLASS = () => HG || (HG = new THREE.MeshStandardMaterial({ color: 0xbfd6e0, roughness: 0.05, metalness: 0.15, transparent: true, opacity: 0.22, depthWrite: false, side: THREE.DoubleSide }));
 export function buildHistoric40(B, sv, o) {
   const st = sv.st; const a0 = building(new Batch(), sv, o.anchor); // alleen anker, vloer en knopen
   const side = a0.side, cx = a0.cx, cz = a0.cz, s = sv.side || 1; const out = side ? [side, 0] : [0, s], al = side ? [0, 1] : [1, 0];
@@ -25,6 +26,11 @@ export function buildHistoric40(B, sv, o) {
   const bx = (m, a, d, y, la, dd, h) => { const [x, z] = P(a, d); if (al[0]) B.box(m, x, y, z, la, h, dd); else B.box(m, x, y, z, dd, h, la); };
   // 10.0: met betreedbare hal (hall100) worden sokkel en banden randen i.p.v. volle platen (anders hangen ze in de hal)
   const slab = (m, a, d, y, la, dd, h) => { if (!o.realHall) return bx(m, a, d, y, la, dd, h); const t = 0.7; for (const e of [1, -1]) { bx(m, a, d + e * (dd / 2 - t / 2), y, la, t, h); bx(m, a + e * (la / 2 - t / 2), d, y, t, dd, h); } };
+  // 10.0: schil i.p.v. volle doos (betreedbare hal): gevels volle hoogte; kopse kant naar de hal (innerA) of beide kopsen (innerA null) pas boven het halplafond
+  const shell = (m, am, L, D, Hs, innerA) => { const t = 0.5, ceil = o.realHallCeil ?? 7.6;
+    for (const e of [1, -1]) bx(m, am, e * (D / 2 - t / 2), gy + Hs / 2, L, t, Hs);
+    for (const end of [am - L / 2 + t / 2, am + L / 2 - t / 2]) { const inner = innerA === null || Math.abs(end - (innerA ?? 1e9)) < t;
+      if (inner) bx(m, end, 0, gy + ceil + (Hs - ceil) / 2, t, D - 2 * t, Hs - ceil); else bx(m, end, 0, gy + Hs / 2, t, D - 2 * t, Hs); } };
   // geometrie in gevelstelsel (x = langs de gevel, z = naar buiten) → wereld
   const place = (g, a, d, y = 0) => { const yaw = Math.atan2(out[0], out[1]); g.rotateY(yaw); const [x, z] = P(a, d); g.translate(x, y, z); return g; };
   const wallM = o.brick ? colorMat(0x9c4f36, 0.9) : colorMat(o.wall ?? 0xd8ccb2, 0.85), stone = colorMat(o.stone ?? 0xe4dccb, 0.7), dark = colorMat(o.darkStone ?? 0x6e6a64, 0.8),
@@ -34,7 +40,7 @@ export function buildHistoric40(B, sv, o) {
   // ---- vleugels ----
   slab(dark, 0, 0, gy + 0.6, len + 0.8, dep + 0.8, 1.2); // sokkel
   for (const e of [1, -1]) { const w0 = e * (cw / 2), w1 = e * (len / 2), am = (w0 + w1) / 2, L = Math.abs(w1 - w0);
-    bx(wallM, am, 0, gy + H / 2, L, dep, H);
+    if (o.realHall) shell(wallM, am, L, dep, H, e * (cw / 2)); else bx(wallM, am, 0, gy + H / 2, L, dep, H);
     for (const [y, t] of [[1.2, 0.3], [H * 0.47, 0.4], [H - 0.4, 0.8]]) slab(stone, am, 0, gy + y, L + 0.35, dep + 0.35, t);
     bx(stone, am, 0, gy + H + 0.1, L + 0.6, dep + 0.6, 0.25); B.add(roofM, place(mansard(0, gy + H, 0, L, dep, o.roofH ?? 6, 0.55), am, 0));
     // dakkapellen
@@ -53,12 +59,12 @@ export function buildHistoric40(B, sv, o) {
         if (o.balcony && k % 2 === 0) { bx(stone, a, dF + dsg * 0.6, gy + H * 0.47 + 0.85, 2.4, 1.0, 0.18); for (let i = -1; i <= 1; i += 0.25) { const [x, z] = P(a + i, dF + dsg * 1.0); B.cyl(stone, x, gy + H * 0.47 + 1.35, z, 0.06, 0.06, 0.8, 6); } bx(stone, a, dF + dsg * 1.0, gy + H * 0.47 + 1.8, 2.4, 0.15, 0.12); } } }
   }
   // ---- middenhal / middenpaviljoen ----
-  const cd = dep + 4; bx(wallM, 0, 0, gy + cH / 2, cw, cd, cH); bx(stone, 0, 0, gy + cH - 0.4, cw + 0.6, cd + 0.6, 0.8); slab(dark, 0, 0, gy + 0.6, cw + 0.8, cd + 0.8, 1.2);
+  const cd = dep + 4; if (o.realHall) shell(wallM, 0, cw, cd, cH, null); else bx(wallM, 0, 0, gy + cH / 2, cw, cd, cH); bx(stone, 0, 0, gy + cH - 0.4, cw + 0.6, cd + 0.6, 0.8); slab(dark, 0, 0, gy + 0.6, cw + 0.8, cd + 0.8, 1.2);
   for (const e of [1, -1]) bx(stone, e * (cw / 2 - 0.7), 0, gy + cH / 2, 1.4, cd + 0.4, cH); // hoekpilasters
   for (const dsg of [1, -1]) { const dF = dsg * (cd / 2);
     // groot rondboogvenster met hal erachter, omlijsting, stijlen
     const W = cw * 0.62, Hh = cH * 0.78; const og = archGeo(W + 1.4, Hh + 0.7, 0.32, 24); if (dsg < 0) og.rotateY(Math.PI); B.add(stone, place(og, 0, dF - dsg * 0.3, gy + 1.0));
-    const hg = archGeo(W, Hh, 0.05, 24); if (dsg < 0) hg.rotateY(Math.PI); B.add(hall, place(hg, 0, dF + dsg * 0.05, gy + 1.2));
+    const hg = archGeo(W, Hh, 0.05, 24); if (dsg < 0) hg.rotateY(Math.PI); B.add(o.realHall ? HALLGLASS() : hall, place(hg, 0, dF + dsg * 0.05, gy + 1.2)); /* 10.0: echte hal → doorzichtig boogvenster */
     for (let i = 1; i < 6; i++) bx(frame, -W / 2 + i * W / 6, dF + dsg * 0.14, gy + 1.2 + (Hh - W / 2) / 2, 0.12, 0.12, Hh - W / 2);
     bx(frame, 0, dF + dsg * 0.14, gy + 1.2 + (Hh - W / 2), W, 0.12, 0.14); bx(frame, 0, dF + dsg * 0.14, gy + 1.2 + (Hh - W / 2) * 0.5, W, 0.12, 0.1);
     // naambord boven de ingang (alleen de plaatsnaam)
@@ -124,7 +130,7 @@ export function buildModern40(B, sv, o) {
     for (let a = -len / 2 + 0.5; a <= len / 2; a += 3.0) bx(band, a, dF + dsg * 0.2, gy + hallH + (H - hallH) / 2, 0.35, 0.4, H - hallH - 0.6);
     for (let y = hallH + 0.9; y + 2 < H; y += 3.4) bx(band, 0, dF + dsg * 0.12, gy + y - 0.2, len, 0.25, 0.5);
     // beglaasde inkomhal met hal erachter, stijlen en luifel
-    if (!o.realHall) bx(hall, 0, dF - dsg * 0.6, gy + hallH / 2, hallW - 1, 0.05, hallH - 0.6); /* 10.0: met betreedbare hal (hall100) geen geschilderde achterwand */ bx(glaze, 0, dF, gy + hallH / 2, hallW, 0.04, hallH - 0.4);
+    if (!o.realHall) bx(hall, 0, dF - dsg * 0.6, gy + hallH / 2, hallW - 1, 0.05, hallH - 0.6); /* 10.0: met betreedbare hal (hall100) geen geschilderde achterwand */ bx(o.realHall ? HALLGLASS() : glaze, 0, dF, gy + hallH / 2, hallW, 0.04, hallH - 0.4);
     for (let a = -hallW / 2; a <= hallW / 2 + 1e-6; a += hallW / 12) bx(frame, a, dF + dsg * 0.06, gy + hallH / 2, 0.14, 0.14, hallH - 0.4);
     bx(frame, 0, dF + dsg * 0.06, gy + 3.0, hallW, 0.14, 0.12);
     bx(colorMat(0xe1e2e2, 0.6), 0, dF + dsg * 3.5, gy + 4.6, hallW + 12, 7, 0.4); bx(steel, 0, dF + dsg * 7, gy + 4.45, hallW + 12.2, 0.12, 0.6);

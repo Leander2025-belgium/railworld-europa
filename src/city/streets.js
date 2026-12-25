@@ -33,14 +33,14 @@ function clip(P, x0, z0, x1, z1) {
 function it(a, b, k, v) { const t = (v - a[k]) / (b[k] - a[k]); return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]; }
 const area2 = (P) => { let a = 0; for (let i = 0, j = P.length - 1; i < P.length; j = i++) a += (P[j][0] + P[i][0]) * (P[j][1] - P[i][1]); return a / 2; };
 // vlak in stukken van 20 m knippen en draperen op het terrein
-function drapePoly(acc, mat, poly, cx0, cz0, H, lift, step = 20) {
+function drapePoly(acc, mat, poly, cx0, cz0, H, lift, step = 20, skip = null) {
   let n = 0;
   for (let x = cx0; x < cx0 + CELL - 1e-6; x += step) for (let z = cz0; z < cz0 + CELL - 1e-6; z += step) {
     if (x > poly.bb[2] || x + step < poly.bb[0] || z > poly.bb[3] || z + step < poly.bb[1]) continue;
     const o = clip(poly.P, x, z, x + step, z + step); if (o.length < 3 || Math.abs(area2(o)) < 0.05) continue;
     const holes = (poly.holes || []).map(h => clip(h, x, z, x + step, z + step)).filter(h => h.length >= 3 && Math.abs(area2(h)) > 0.05);
     const v2 = o.map(p => new THREE.Vector2(p[0], p[1])), h2 = holes.map(h => h.map(p => new THREE.Vector2(p[0], p[1]))); let tris; try { tris = THREE.ShapeUtils.triangulateShape(v2, h2); } catch (e) { continue; }
-    const all = v2.concat(...h2); for (const [i, j, k] of tris) { const a = all[i], b = all[j], c = all[k]; acc.triO(mat, [a.x, H(a.x, a.y) + lift, a.y], [b.x, H(b.x, b.y) + lift, b.y], [c.x, H(c.x, c.y) + lift, c.y], [0, 1, 0]); n++; }
+    const all = v2.concat(...h2); for (const [i, j, k] of tris) { const a = all[i], b = all[j], c = all[k]; if (skip && skip((a.x + b.x + c.x) / 3, (a.y + b.y + c.y) / 3)) continue; acc.triO(mat, [a.x, H(a.x, a.y) + lift, a.y], [b.x, H(b.x, b.y) + lift, b.y], [c.x, H(c.x, c.y) + lift, c.y], [0, 1, 0]); n++; }
   }
   return n;
 }
@@ -69,7 +69,7 @@ export function buildStreets(acc, city, cell, ctx, lod) {
     if (poly.kind === 'sea' || poly.kind === 'sand') continue; // zee en strand: globale mesh voor de hele kust (buildSea)
     if (poly.kind === 'water') { out.polys += drapePoly(acc, seaMat(), poly, x0, z0, (x, z) => H(x, z) - 0.35, 0, 20); continue; }
     if (poly.kind === 'land') continue; const lift = poly.kind === 'plaza' ? Y.foot : poly.kind === 'sand' ? Y.ground : Y.poly;
-    out.polys += drapePoly(acc, gmat(poly.kind), poly, x0, z0, (x, z) => Math.max(H(x, z), ctx.seaY + 0.25), lift, lod ? 40 : 20);
+    out.polys += drapePoly(acc, gmat(poly.kind), poly, x0, z0, (x, z) => Math.max(H(x, z), ctx.seaY + 0.25), lift, lod ? 40 : 20, ctx.inCorridor && poly.kind !== 'plaza' ? (x, z) => ctx.inCorridor(x, z, 0) : null); // 10.0: geen gras/velden over spoorcorridor en stationsplein (echte OSM-pleinen blijven)
   }
   // wegen in deze cel (toegewezen op middelpunt)
   for (const r of cell.r) {

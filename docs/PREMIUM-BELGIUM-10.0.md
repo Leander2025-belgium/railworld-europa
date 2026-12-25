@@ -45,3 +45,72 @@ referentiefoto's gebruikt (Commons-API gaf 429; er zijn geen andere legale bronn
 - Hallichten zijn altijd aan; geen aparte dag/nacht- of weersafhankelijke regeling binnen de hal.
 - Oostende had al een betreedbare concourse (ongewijzigd). Antwerpen-Centraal/Leuven e.a. vallen buiten deze stap.
 - Avondbeeld Brugge/Brussel-Zuid te donker (bestaand, zie boven).
+
+---
+
+# Station Experience 5.0 (vervolg, hal v2 + verlichting + geluid + personeel)
+
+## Wat er nu echt in de hallen staat (Gent-Sint-Pieters, Brugge, Brussel-Zuid)
+- **Draagconstructie**: twee kolomrijen met langs- en dwarsliggers; stijl per station – Gent klassiek (voet, schacht,
+  kapiteel), Brussel-Zuid moderne ronde stalen kolommen, Brugge stalen I-profielen. Kolommen zijn botsblokken.
+- **Hoge middenhal met daglichtkap** (Gent 24 m breed / 13,5 m hoog, Brugge 29 m / 14 m) met spanten; de kap volgt het
+  daglicht buiten. Gent: het grote boogvenster in de pleingevel is van binnen doorzichtig (beglaasd tot ~11 m).
+- **Doorzichtige glasgevels** met stijlen (Brussel-Zuid |a|<23 m, Brugge |a|<14,5 m): zicht op het plein, 's avonds
+  op de verlichte pleinen. De geschilderde achterwanden en volle gebouwdozen zijn bij `realHall` vervangen door schillen
+  (Gent: vleugels/middendeel; Brugge: sokkel, vleugels, banden, zijwanden van de middenhal).
+- **Automatische schuifdeuren** (4 per hal, 2 glazen bladen): openen voor speler én reizigers binnen 2,6 m, blijven
+  open zolang iemand in de deur staat, sluiten ~1,5 s later. Eigen synthetisch deurgeluid (ruimtelijk).
+- **Roltrap + lift** van de onderdoorgang naar de hal, met korte gang op onderdoorgangsniveau, glazen borstweringen,
+  roltrapgat dat niet betreden kan worden (bestaande trap blijft).
+- **Meubilair en functies**: banken rug-aan-rug tussen de kolommen (zitplaatsen), vuilbakken, reclamezuilen met
+  **fictieve** affiches, hangende stationsklokken met de **speltijd**, hangende richtingborden, vertrek- én
+  aankomstbord, loketten als reiscentrum (interactie `travelcenter`), infobalie (`info`), 4 kaartautomaten met eigen
+  scherm, wachtzaal met zitplaatsen, winkels, **café/brasserie** met toog, koffiemachine, schappen en terras
+  (tafels/stoelen met zitplaatsen, interactie `restaurant`). Een vrije-ruimte-allocator voorkomt overlap.
+- **Personeel** (Living Stations): loketbedienden, infobaliemedewerker, winkel- en cafépersoneel (alleen tijdens de
+  openingsuren aanwezig) en een schoonmaker die door de hal loopt.
+- **Eigen pleinbestrating**: Gent (Koningin Maria Hendrikaplein) en Brugge (Stationsplein met busstation) ~60 m diep,
+  met lantaarnrijen. **Diepte GESCHAT** (geen landmeting); OSM-gras/-velden worden niet meer over spoorcorridor en
+  stationsplein gelegd, echte OSM-pleinen blijven.
+
+## Dynamische stationsverlichting (`src/stations/light100.js`)
+- Eén toestand uit speltijd, nachtfactor, bewolking, regen, sneeuw en atmosferische duisternis:
+  daglicht → minder kunstlicht; bewolking/regen/sneeuw → feller; nacht → volle panelen en invullicht op wanden,
+  vloer, meubilair (benadert lichtpanelen zonder honderden echte lampen), daglichtkappen dimmen.
+- Lichtplassen onder pleinlantaarns (één InstancedMesh per station), alleen bij schemering/nacht, geleidelijk.
+- Winkels/café volgen openingsuren (verlichting en personeel); wachtzaal gaat 's nachts dicht (deur wordt botsvlak);
+  stationshal 01:00–04:30 gesloten. **De openingsuren zijn een typische, geschatte regeling**, geen NMBS-gegevens.
+- Registraties worden bij het opruimen van een station vrijgegeven (geen groeiende lijsten bij het reizen).
+
+## Station Sound Engine (`src/audio/station100.js`) – alles eigen synthese
+- Geroezemoes (vier "spraakbanden" met eigen lettergreepritme) dat meegroeit met het aantal reizigers binnen 30 m;
+  roltrap als ruimtelijke bron (HRTF) met brom en tikkende treden; regen dof op het glasdak / helder op de luifel;
+  ventilatiezoem in hal/onderdoorgang; schuifdeuren; bevestigingstoon van de kaartautomaat.
+- Nagalm via de bestaande (synthetische) ruimteakoestiek; de hal wordt nu ook voor de nieuwe zijhallen herkend.
+- Geen opnames, geen externe bronnen. Bestaande omroepen/aankomstgeluiden blijven ongewijzigd.
+
+## Verificatie (echt uitgevoerd, SwiftShader – geen echte GPU)
+- `npm test`: **647/647** (639 bestaand + 8 nieuw in `tests/station100.test.mjs`: schuifdeur, vloer-met-gaten,
+  openingsuren/lichttoestand, lichtregister + vrijgave, stationsgeluidsmix, en per hal: kolommen, 4 deuren, roltrap
+  écht omhoog gereden, lift écht genomen + uitstappen, niet in het roltrapgat vallen, alle functies bereikbaar vanaf het
+  plein, route hal → elk perron echt afgelopen). De deurtest vond een echte fout (open deur ging weer dicht terwijl
+  iemand erin stond) – de code is gecorrigeerd, niet de test.
+- `tests/e2e/station40.cjs` WebGPU, avondbeeld (zwartcriterium onveranderd: >85 % donker of sd<6):
+  | station | ffbcdf8 | nu |
+  |---|---|---|
+  | Brussel-Zuid | gemiddelde 0,5 – zwart (FOUT) | 19,6, 84 % donker – OK |
+  | Brugge | 16,3, 85 % donker – zwart (FOUT) | 27,3, 68 % donker – OK |
+  | Gent-Sint-Pieters | 12,9, 88 % donker – zwart (FOUT)* | 34,5, 53 % donker – OK |
+  *Eerder als "geslaagd" gemeld; bij hermeting op ffbcdf8 (git stash) faalde ook Gent. Correctie hierbij.
+- Deterministische benchmark Gent (high, WebGL2): **2557 calls / 6,09 M driehoeken** (9.8: 4452 / 14,20 M) →
+  −42,6 % calls, −57 % driehoeken (eis ≥30 % minder calls).
+- Beelden: `docs/screenshots-10.0/stationexperience5.png` (hallen dag/avond + pleinen 's avonds).
+
+## Beperkingen
+- Stationsgeometrie is eigen indeling, geen bouwtekeningen; plein- en haldieptes geschat.
+- Geen echte GPU-/hardwaremeting; WebGPU en WebGL2 alleen via SwiftShader.
+- Invullicht is een benadering (emissie), geen echte lichtberekening per lamp; schaduwen in de hal ontbreken.
+- Roltrap/lift alleen tussen onderdoorgang en hal; perrons houden hun bestaande trappen/liften.
+- Geluiden zijn synthetisch (herkenbaar als model, geen opnames).
+- Oostende (referentiestation), meertalige stationsomroepen per station, volledige Belgische infrastructuur rond de
+  vier stations en de volledige reizigersreis met RailPhone zijn **nog niet** in deze stap gedaan.
