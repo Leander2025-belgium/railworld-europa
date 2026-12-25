@@ -12,7 +12,7 @@ const packs = { core: { id: 'core', name: 'Basisspel (code, interface, gedeelde 
 const pack = (cc) => packs[cc] || (packs[cc] = { id: cc, name: 'Land: ' + (NAMES[cc] || cc), country: cc, files: [] });
 for (const f of files) {
   let p = null, m;
-  if (/^(src|vendor)\//.test(f) || /^index\.html$|^sw\.js$/.test(f) || /^data\/(i18n\/|[^/]+\.json$)/.test(f) || f === 'data/routes/index.json' || /^data\/world\/[^/]+\.json$/.test(f) || /^assets\/(models\/|manifest\.json)/.test(f)) p = 'core';
+  if (/^(src|vendor)\//.test(f) || /^index\.html$|^sw\.js$/.test(f) || /^data\/(i18n\/|[^/]+\.json$)/.test(f) || f === 'data/routes/index.json' || /^data\/world\/[^/]+\.json$/.test(f) || /^data\/network\/[^/]+\.json$/.test(f) || /^assets\/(models\/|manifest\.json)/.test(f)) p = 'core';
   else if (/^assets\/trains\//.test(f)) p = 'trains';
   else if (/^data\/world\/city\/[^/]+\.json$/.test(f)) p = 'BE'; // 9.3 showcasesteden (Overture/OSM), allemaal in België
   else if ((m = f.match(/^data\/(?:routes|timetables)\/([^/]+)\.json$/)) || (m = f.match(/^data\/world\/lc\/([^/.]+)\.(?:lc|feat)\.gz$/))) { const cc = ccOf.get(m[1]); if (cc) p = cc; }

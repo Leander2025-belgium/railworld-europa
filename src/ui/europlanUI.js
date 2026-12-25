@@ -1,0 +1,24 @@
+// 10.0 RailPhone 3.0: Europese reisplanner in de RailPhone (offline, alle 175 routes; zie gameplay/europlanner.js)
+import { loadPlanner, findNode, journeys } from '../gameplay/europlanner.js';
+const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+const hm = (s) => { const d = Math.floor(s / 86400), x = s % 86400; return `${String(Math.floor(x / 3600)).padStart(2, '0')}:${String(Math.floor(x / 60) % 60).padStart(2, '0')}${d ? ` <sup>+${d}</sup>` : ''}`; };
+export function europeSection(ui) {
+  const g = ui.g, here = g.infra?.stations?.find(s => s.id === (g.player?.space?.sv?.st?.id)) || null;
+  return `<details class="eu" id="euBox"><summary>🌍 ${'Heel Europa (offline)'}</summary><datalist id="euNames"></datalist>
+  <label>Van<input id="euFrom" list="euNames" value="${esc(here?.name || '')}" autocomplete="off"></label><label>Naar<input id="euTo" list="euNames" autocomplete="off"></label>
+  <button id="euGo">Zoeken</button><div id="euRes" class="muted">Reisnetwerk van alle speelbare routes; overstappen tussen routes en te voet tussen nabije stations.</div></details>`;
+}
+export function renderJourneys(js) {
+  if (!js.length) return '<p>Geen verbinding gevonden in het speelbare netwerk (alleen bestaande spoorlijnen van het spel).</p>';
+  return js.map(j => `<div class="conn"><b>${hm(j.dep)} → ${hm(j.arr)}</b> · ${Math.round((j.arr - j.dep) / 60)} min · ${j.changes}× overstappen${j.estimated ? ' · <i title="Minstens één deel volgt de gegenereerde dienstregeling">◐ deels geschat</i>' : ''}<br>${j.legs.map(l => l.walk
+    ? `🚶 ${hm(l.dep)} te voet naar ${esc(l.toName)} (${Math.round((l.arr - l.dep) / 60)} min)`
+    : `🚆 ${hm(l.dep)} <b>${esc(l.train)}</b>${l.track ? ` sp. ${esc(l.track)}` : ''} ${esc(l.fromName)} → ${esc(l.toName)} ${hm(l.arr)}${l.gen ? ' ◐' : ''}`).join('<br>')}</div>`).join('');
+}
+export async function wireEurope(ui) {
+  const box = document.getElementById('euBox'); if (!box) return; let P = null;
+  const load = async () => { if (P) return P; document.getElementById('euRes').textContent = 'Reisnetwerk laden…'; P = await loadPlanner(); const dl = document.getElementById('euNames'); if (dl && !dl.children.length) dl.innerHTML = [...new Set(P.nodes.map(n => n[1]))].sort().map(n => `<option value="${esc(n)}">`).join(''); document.getElementById('euRes').textContent = ''; return P; };
+  box.addEventListener('toggle', () => { if (box.open) load().catch(e => { document.getElementById('euRes').textContent = 'Reisnetwerk niet beschikbaar: ' + e.message; }); });
+  document.getElementById('euGo').onclick = async () => { const P = await load(); const f = findNode(P, document.getElementById('euFrom').value), t = findNode(P, document.getElementById('euTo').value);
+    const out = document.getElementById('euRes'); if (f == null || t == null) { out.textContent = 'Onbekend station.'; return; }
+    const t0 = ((ui.g?.time ?? 8 * 3600) % 86400); out.innerHTML = renderJourneys(journeys(P, f, t, t0, 4)); };
+}

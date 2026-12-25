@@ -1,4 +1,5 @@
 import { leafFactor } from '../weather/weather5.js';
+import { TrafficControl } from '../traffic/control100.js';
 import { loadInteriorKit } from '../trains/interiorKit.js';
 import { loadCabKit } from '../trains/cab100.js';
 import { roomFor } from '../audio/acoustics.js';
@@ -160,6 +161,7 @@ export class Game {
     this.traffic.warmStart(this.time);
     this.disruptions = new Disruptions(this.traffic, { enabled: (cfg.events ?? settings.events) && (settings.eventRate ?? 1) > 0, rate: settings.eventRate || 1, severity: cfg.eventSeverity || settings.eventSeverity, off: settings.eventsOff || [], seed: (cfg.seed || 1) * 3 }); // 9.8: soorten afzonderlijk uit te schakelen
     this.disruptions.on((e, what) => this.onDisruption(e, what));
+    this.control = new TrafficControl(this.traffic, { enabled: settings.trafficControl !== false }); this.control.onEvent((d) => bus.emit('control', d)); // 10.0 verkeersleiding
     this.traffic.on((type, d) => this.onTraffic(type, d));
     if (this.playerRun) this.spawnPlayerTrain(cfg);
     if (cfg.carry && this.playerTrain) this.applyCarry(cfg.carry);
@@ -407,7 +409,7 @@ export class Game {
     { const A = adhesionState(this.weather, this.ctx.leafLocal); this.ctx.adhState = A.state; this.ctx.adhesion = Math.min(A.factor, this.weather.adhesion() + 0.1); } // 9.2: adhesietoestand (droog/nat/sneeuw/blad/ijs)
     this.modeStep && this.modeStep(h);
     this.traffic.step(h);
-    this.disruptions.update(h, this.weather); this.studioTick?.();
+    this.disruptions.update(h, this.weather); this.control?.update(h); this.studioTick?.();
     this.weather.update(h, { s: wxS, hour: ((this.time / 3600) % 24 + 24) % 24 }); windFromWeather(WIND, this.weather.s); { const ws = this.wind = this.weather.windState(), R = this.route; this.ctx.windAt = R ? (s, dir) => { const c = windComponents(ws.ms * 3.6, ws.dir, R.heading(s), dir); return c; } : null; } // 10.0 wind in de fysica // 9.0: bomen/gras bewegen met de windsterkte van het weer (windstil bij mist, hevig bij storm)
     // 9.0: live weer verandert geografisch tijdens de reis: elke 10 spelminuten opnieuw op de positie van de trein (offline → huidig weer blijft)
     if (this.liveRoute && (this.liveT = (this.liveT || 0) + h) > 600 && !this.liveBusy) { this.liveT = 0; const tr = this.focusTrain && this.focusTrain(); const near = tr && this.liveRoute.reduce((b, st) => { const v = this.infra.stationById[st.id]; const d = v ? Math.abs(v.s - tr.sFront) : 1e12; return d < b.d ? { d, st } : b; }, { d: 1e12, st: null }).st;

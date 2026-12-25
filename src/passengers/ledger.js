@@ -123,6 +123,7 @@ export class PaxLedger {
     const arrTrack = t.assign?.[st.id]?.id ?? null;
     for (const p of out) { this.unseat(t, p); p.state = 'alighted'; if (p.x === st.id && p.d) { p.x = null; p.o = st.id; p.state = 'transfer'; const w = this.waiting.get(st.id) || []; w.push({ pax: p, since: T, visual: false, track: arrTrack }); this.waiting.set(st.id, w); this.stats.transfers++; } else this.stats.alighted++; }
     t.pax = t.pax.filter(p => !out.includes(p)); t.lastAlight = out;
+    if (out.length) this.reseat(t); // 10.0: staande reizigers nemen meteen de vrijgekomen zitplaatsen in (niet pas bij vertrek)
     // instappers: overstappers met een bestemming verder op deze rit + vraag volgens uur en stationsgrootte
     let nB = 0;
     if (!final) {

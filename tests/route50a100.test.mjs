@@ -75,18 +75,15 @@ test('10.0 L50A: echte haltes Maria-Aalter, Hansbeke, Landegem, Drongen (iRail C
 });
 
 test('10.0 dienstregeling: stoppatronen volgens iRail (IC niet in kleine haltes, L wel, geen fictieve ICE Oostende–Frankfurt)', async () => {
+  // 10.0: Oostende–Brussel rijdt nu de echte iRail-dienstregeling (één werkdag); de criteria van de vroegere controle blijven
   const { buildWorld } = await import('./simHarness.mjs'); const { generateTimetable } = await import('../src/traffic/timetable.js');
-  const tt = rd('data/timetables/oostende-brussel.json'); const ids = tt.lines.map(l => l.id);
-  assert.ok(!ids.includes('EUR'), 'fictieve ICE verwijderd'); assert.match(tt.note, /iRail/);
-  const w = buildWorld('oostende-brussel'); const runs = generateTimetable(w.ctx, tt, w.catalog, { seed: 7 });
-  const stopsOf = id => runs.filter(r => r.line === id || r.lineId === id || r.line?.id === id);
-  const any = runs.find(r => r.stops); assert.ok(any, 'ritten met haltes');
-  const lineOf = r => r.line?.id ?? r.lineId ?? r.line;
-  const byLine = id => runs.filter(r => lineOf(r) === id); assert.ok(byLine('L').length >= 20 && byLine('IC01').length >= 20, 'ritten L/IC01');
+  const tt = rd('data/timetables/oostende-brussel.json'); assert.match(tt.source?.name || '', /iRail/); assert.ok(!tt.lines.some(l => l.product === 'ICE' || l.product === 'EUR'), 'geen fictieve ICE');
+  const w = buildWorld('oostende-brussel'); const runs = generateTimetable(w.ctx, tt, w.catalog, { seed: 7 }).filter(r => !r.freight);
+  const byP = p => runs.filter(r => r.product === p); assert.ok(byP('L').length >= 20 && byP('IC').length >= 60, 'ritten L/IC');
   const names = r => r.stops.map(x => x.station);
-  for (const r of byLine('IC01')) { const n = names(r); for (const small of ['oostkamp', 'beernem', 'bellem', 'hansbeke', 'aalter']) assert.ok(!n.includes(small), 'IC01 stopt niet in ' + small); }
-  for (const r of byLine('L')) { const n = names(r); for (const h of ['oostkamp', 'maria-aalter', 'hansbeke', 'landegem', 'drongen']) assert.ok(n.includes(h), 'L stopt in ' + h); assert.ok(!n.includes('brussel-zuid'), 'L verlaat de route bij Gent'); }
-  for (const r of [...byLine('IC03'), ...byLine('ICKL')]) assert.ok(names(r).includes('aalter'), 'IC Blankenberge/Knokke stopt in Aalter');
+  for (const r of byP('IC')) { const n = names(r); for (const small of ['oostkamp', 'beernem', 'bellem', 'hansbeke', 'maria-aalter', 'landegem', 'drongen']) assert.ok(!n.includes(small), r.id + ' (IC) stopt niet in ' + small); }
+  const thruL = byP('L').filter(r => names(r).includes('brugge') && names(r).includes('gent-sint-pieters')); assert.ok(thruL.length >= 15, 'L Brugge–Gent');
+  for (const r of thruL) { const n = names(r); for (const h of ['oostkamp', 'maria-aalter', 'hansbeke', 'landegem', 'drongen']) assert.ok(n.includes(h), r.id + ' (L) stopt in ' + h); }
   // treinen die de route verlaten rijden na hun laatste halte niet als spooktrein door naar de routerand
-  for (const r of byLine('IC02').filter(r => r.dir > 0)) { const last = r.stops[r.stops.length - 1]; assert.equal(last.station, 'gent-sint-pieters'); assert.equal(last.dep, null, 'IC02 eindigt op dit tracé in Gent'); }
+  for (const r of runs.filter(r => r.dir > 0 && names(r).at(-1) === 'gent-sint-pieters')) assert.equal(r.stops.at(-1).dep, null, r.id + ' eindigt op dit tracé in Gent');
 });

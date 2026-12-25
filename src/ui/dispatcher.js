@@ -1,6 +1,7 @@
 // Treindienstleider: interactieve schematische spoorkaart (canvas) met live bezetting, seinen, rijwegen en conflicten.
 import { fmtTime, clamp } from '../core/util.js';
 import { t } from '../core/i18n.js';
+import { TrafficControl } from '../traffic/control100.js';
 
 export class DispatcherUI {
   constructor(game, el) {
@@ -61,6 +62,8 @@ export class DispatcherUI {
     const cf = this.conflicts(); c.fillStyle = '#ffb020'; c.fillText(t('disp.conflicts'), 14, H - 120); cf.forEach((k, i) => { c.fillStyle = '#ffd9a0'; c.fillText(t('disp.catch', { a: k.a.id, b: k.b.id, m: Math.round(k.tc / 60) }), 14, H - 100 + i * 16); });
     const del = g.traffic.trains.filter(x => x.delay > 120).sort((a, b) => b.delay - a.delay).slice(0, 6); c.fillStyle = '#ffb020'; c.fillText(t('disp.delays'), W - 260, H - 120); del.forEach((x, i) => { c.fillStyle = '#ffd9a0'; c.fillText(`${x.id}  +${Math.round(x.delay / 60)} min`, W - 260, H - 100 + i * 16); });
     const ev = g.disruptions.active; c.fillStyle = '#ff8f9a'; ev.slice(0, 4).forEach((e, i) => c.fillText('⚠ ' + t('ev.' + e.kind), W / 2 - 120, H - 100 + i * 16));
+    // 10.0 verkeersleiding: laatste automatische dispositiebeslissingen (aansluiting gewacht, rit ingekort)
+    const cl = (g.control?.log || []).slice(-3).reverse(); if (cl.length) { c.fillStyle = '#7fd4ff'; c.fillText('🚦 Verkeersleiding', W / 2 - 120, H - 176); cl.forEach((d, i) => { c.fillStyle = '#cdeeff'; c.fillText(`${fmtTime(d.t, false)} ${TrafficControl.text(d)}`.slice(0, 70), W / 2 - 120, H - 160 + i * 16); }); }
   }
   drawSignal(c, sg, x, y) { const col = sg.failed && !sg.zs1 ? '#b07a00' : sg.aspect === 'Hp0' ? (sg.hold ? '#ff00aa' : '#ff3030') : sg.aspect === 'Zs1' ? '#ffffff' : sg.aspect === 'Ks2' ? '#ffd000' : '#30ff80'; c.fillStyle = col; c.beginPath(); c.arc(x, y + (sg.dir > 0 ? 10 : -10), 3.5, 0, 7); c.fill(); this.hits.push({ kind: 'signal', sg, x0: x - 6, x1: x + 6, y0: y - 16, y1: y + 16 }); }
 }

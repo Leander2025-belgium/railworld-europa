@@ -1,4 +1,5 @@
 import { recent, rideSummary } from './ui/recent.js';
+import { TrafficControl } from './traffic/control100.js';
 import { earn as earnWage } from './gameplay/economy.js';
 import * as LIC from './platform/license.js';
 import { installRailPhone } from './ui/railphone.js';
@@ -57,6 +58,7 @@ class App {
     bus.on('ui:ticket', d => this.ui.ticketMachine(d.station)); bus.on('ui:board', d => this.ui.board(d.station)); bus.on('ui:shop', d => this.ui.shop(d.name, d)); bus.on('ui:question', q => this.ui.question(q)); bus.on('ui:ticketCheck', d => this.ui.ticketCheck(d)); bus.on('ui:controlPlayer', d => this.ui.controlPlayer(d)); bus.on('ui:announce', l => this.ui.announceMenu(l)); bus.on('ui:info', d => this.ui.board(d.station.id));
     bus.on('autosave', () => this.saveTo('auto', true)); bus.on('through:handover', () => this.handover()); bus.on('drive:finished', d => this.finishDrive(d)); bus.on('journey:done', d => { const g = this.game, f = g?.infra?.stationById?.[g?.cfg?.from]; lifeTrip(this, { role: 'passenger', title: (f?.name || '') + ' → ' + (d.st?.name || ''), km: f && d.st?.s != null ? Math.abs(d.st.s - f.s) / 1000 : 0, countries: (this.data.index || []).find(r => r.id === this.data.routeId)?.countries || [] }); }); bus.on('journey:done', d => this.ui.toast(t('msg.arrivedDest', { st: d.st.name }), 'good'));
     bus.on('disruption', ({ e, what }) => { if (what === 'start') this.ui.toast('⚠ ' + t('ev.' + (e.reason || e.kind)) + (e.train ? ' · ' + String(e.train).replace(/-\d+$/, '') : '') + (e.v ? ' · ' + e.v + ' km/h' : ''), 'info'); });
+    bus.on('control', (d) => { if (d.feederPlayer || d.kind === 'shortTurnDelay' && this.game?.passengerTrain?.id === d.train) this.ui.toast('🚦 ' + TrafficControl.text(d), 'info'); }); // 10.0 verkeersleiding
     addEventListener('pointerdown', () => audio.resume(), { once: false });
     window.__app = this; window.__svc = serviceInfo; window.__preloaded = preloadedRoutes; window.__audio = audio; window.__errors = ERRORS; watchBattery();
   }
