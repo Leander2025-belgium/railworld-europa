@@ -6,7 +6,8 @@ export function europeSection(ui) {
   const g = ui.g, here = g.infra?.stations?.find(s => s.id === (g.player?.space?.sv?.st?.id)) || null;
   return `<details class="eu" id="euBox"><summary>🌍 ${'Heel Europa (offline)'}</summary><datalist id="euNames"></datalist>
   <label>Van<input id="euFrom" list="euNames" value="${esc(here?.name || '')}" autocomplete="off"></label><label>Naar<input id="euTo" list="euNames" autocomplete="off"></label>
-  <button id="euGo">Zoeken</button><div id="euRes" class="muted">Reisnetwerk van alle speelbare routes; overstappen tussen routes en te voet tussen nabije stations.</div></details>`;
+  <button id="euGo">Zoeken</button><div id="euRes" class="muted">Reisnetwerk van alle speelbare routes; overstappen tussen routes en te voet tussen nabije stations.</div>
+  <small class="muted" id="euSrc">Bronnen dienstregeling: gtfs.de (DELFI, CC BY 4.0), OVapi (NL), iRail (NMBS/SNCB); ◐ = gegenereerd naar typisch patroon.</small></details>`;
 }
 export function renderJourneys(js) {
   if (!js.length) return '<p>Geen verbinding gevonden in het speelbare netwerk (alleen bestaande spoorlijnen van het spel).</p>';

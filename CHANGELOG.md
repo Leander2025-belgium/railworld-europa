@@ -1,5 +1,109 @@
 # Changelog
 
+## 10.0.0-rc.1 – NEXT GENERATION (release candidate; branch `next-generation-100`; nog **niet** gemerged, geen productie-update)
+
+Alles hieronder is gebouwd en in de ontwikkelcontainer getest (headless Chromium, **SwiftShader-softwarerendering**, geen
+echte GPU of Mac). Details, metingen en eerlijke beperkingen per onderdeel staan in `docs/*-10.0.md`. Testverslag:
+`docs/tests-10.0/TESTREPORT-10.0.md`.
+
+**Rendering** (`docs/RENDERING-10.0.md`)
+- Natte reflecties (SSR) en bewegingsonscherpte, in WebGL2 en WebGPU.
+- Fysisch treinglas (IOR 1,52 + clearcoat).
+- Regendruppelrimpels in plassen en opspattend water bij de wielen.
+- Volumetrische lichtkegels van straatlantaarns.
+- Nachthemel: de maan met echte positie en fase, sterren en Melkweg volgens de sterrentijd.
+- Betere schaduwen zonder extra draw calls.
+- Variabele mist en lichtbalans.
+- WebGPU-nachtpariteit.
+
+**Performance** (`docs/PERFORMANCE-10.0.md`)
+- Zware stationsscène (deterministische benchmark): ruim 40 % minder draw calls en ongeveer 55 % minder driehoeken dan
+  9.8. De eis was minstens 30 %. Meetwaarden staan in het verslag.
+- Boom-LOD op camera-afstand.
+- Stationsbatching.
+- Culling van het wegverkeer.
+
+**Seamless World** (`docs/SEAMLESS-10.0.md`)
+- Bij een doorgaande dienst wordt het volgende deel op de achtergrond opgebouwd. De wissel gebeurt zonder laadscherm.
+- Er is één gedeelde renderer.
+- Routegrenzen binnen een samengesteld tracé zijn op volle snelheid getest.
+
+**Train Experience 5.0** (`docs/TRAINS-10.0.md`)
+- Blender-pijplijn met LOD0/1/2 en manifest met SHA-256.
+- Nieuwe of vernieuwde modellen:
+  - Eurostar e320, HLE 18, Taurus-familie;
+  - AM96, AM80, ICNG, VIRM, ICE T, ICE 4, TGV Duplex, M6;
+  - Vectron.
+- Referentiefoto's van Commons. Hun licentie is gecontroleerd en ze zitten niet in de ZIP.
+- Interieurkit met stoelen per klasse, bagagerekken en lichtlijnen.
+- Reizigers met gezicht, handen en bagage.
+- Cabinekit met machinistenstoel, plafondpaneel en daglicht.
+
+**Sound Engine 3.0**
+- Eigen omvormerklank per treintype, deurwaarschuwing per vervoerder en hoorn per land.
+- Dit zijn modelparameters, geen opnames.
+
+**Premium Belgium / Station Experience 5.0** (`docs/PREMIUM-BELGIUM-10.0.md`)
+- Betreedbare stationshallen in Gent-Sint-Pieters, Brussel-Zuid en Brugge. Elke hal heeft:
+  - kolommen, daglichtkap, glasgevels en schuifdeuren;
+  - roltrap, lift en café.
+- Dynamische stationsverlichting.
+- Eigen stationsgeluid.
+- Personeel en openingsuren. De openingsuren zijn geschat.
+- Premium Oostende:
+  - betreedbare hal in het historische gebouw;
+  - busstation, taxi, fietsen, plein en haven;
+  - Kusttramhalte;
+  - deur-tot-trein-planner.
+- Belgian Railway 5.0 op Oostende–Brussel:
+  - echte 3e en 4e sporen uit OSM;
+  - geluidsschermen;
+  - echte haltes: Maria-Aalter, Hansbeke, Landegem en Drongen.
+
+**Passenger Experience 3.0**
+- Rijtuig- en zitplaatskeuze volgens de echte samenstelling.
+- Reservering alleen voor producten die in werkelijkheid reserveren.
+- Begeleiding in de trein.
+- Reizigers gaan zitten zodra er na het uitstappen plaatsen vrijkomen.
+
+**Europese dienstregelingen offline** (`docs/TIMETABLES-RAILPHONE-10.0.md`)
+- Echte dienstregelingen:
+  - DE: gtfs.de, 45 routes;
+  - BE: iRail, 16 routes plus de Belgische kant van grensroutes;
+  - NL: OVapi.
+- De importeur koppelt stations via meerdere ouderhaltes en op naam.
+- Treinen die de route verlaten, eindigen daar. Ze rijden niet als spooktrein door.
+- Bij een onvolledige fernverkehrfeed blijven de gegenereerde ICE/IC-lijnen staan. Ze zijn gemarkeerd als gegenereerd.
+- Heropbouwen: `tools/import/import_all100.sh`.
+
+**RailPhone 3.0: reisplanner voor heel Europa (offline)**
+- Connection Scan over alle 175 routes.
+- Overstappen tussen routes, met minimaal 4 minuten overstaptijd.
+- Wandelverbindingen tussen nabije stations.
+- Opties met minder overstappen.
+- Bronvermelding in de app.
+
+**Verkeersleiding** (`src/traffic/control100.js`)
+- Aansluitingen bewaken: een trein wacht op een vertraagde aanvoertrein, tot 3, 5 of 10 minuten (de laatste trein van de dag).
+- Vertragingsbeheer: een trein die zwaar vertraagd is, keert eerder om.
+- Meldingen in het spel en in het dispatcherscherm.
+
+**Overig**
+- Wind in de treinfysica.
+- Cabineklimaat en aanslag op de voorruit.
+- HUD-niveaus.
+- Wegverkeer staat naast de weg en zweeft niet meer.
+- Versie: `10.0.0-rc.1`.
+
+**Bekende beperkingen** (zie de documenten)
+- Geen hardwaremetingen: MacBook Air en HP ProBook zijn niet getest, en FPS onder SwiftShader is niet representatief.
+- Een wereldwissel terwijl de trein rijdt (zonder halte) is nog niet gebouwd.
+- Stoelnummers zijn niet zichtbaar op de 3D-stoelen. Er is geen sectoraanduiding op het perron.
+- Op de parallelle sporen L50A staan geen seinen.
+- Beweegbare bruggen in Oostende zijn niet geanimeerd.
+- De gratis gtfs.de-feed is onvolledig. De licenties van iRail en gtfs.de moeten vóór de commerciële verkoop schriftelijk
+  bevestigd worden. Betalingen blijven uit.
+
 ## 9.8 – REALISM & IMMERSION (met toestemming van de eigenaar naar `main` gemerged op 2026-12-22, tag `v9.8.0`; geen productie-update, volledige ZIP alleen als concept-release)
 
 ### Uitlevering

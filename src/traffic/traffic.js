@@ -224,6 +224,14 @@ export class TrafficSim {
     for (const st of inf.stations) for (const d of [1, -1]) {
       if (this.manual.has(st.id)) continue;
       const rt = ilk.rt(st, d), ent = st['entry' + d];
+      // 10.0: impasse doorbreken – een (doorrijdende) trein die de uitrijweg al kreeg maar nog vóór het inrijsein stilstaat
+      // (bv. omdat een stoptrein in het station de wisselzone nog bezet), blokkeert die stoptrein die op dezelfde uitrijweg
+      // wacht. Staat de houder > 60 s stil vóór het inrijsein, dan worden zijn rijwegen vrijgegeven (veilig: hij staat al).
+      if (rt.exit && ent) { const h = this.byId.get(rt.exit.train);
+        if (h && !h.player && h.state === 'run' && Math.abs(h.phys.v) < 0.1 && h.waitSignal > 60 && d * (ent.s - h.sFront) > 0
+          && this.trains.some(o => o !== h && o.dir === d && o.assign[st.id] && d * (o.sFront - ent.s) > 0 && o.state !== 'gone' && o.state !== 'ended')) {
+          ilk.cancelExit(st, d); if (rt.entry?.train === h.id) { ilk.cancelEntry(st, d); delete h.assign[st.id]; if (h.routedAt === st.id) h.routedAt = null; }
+          this.emit('routeYield', { train: h, st }); } }
       if (!rt.entry) {
         let best = null, bd = 1e9;
         for (const t of this.trains) { if (t.dir !== d || t.inactive) continue; const dist = d * (ent.s - t.sFront); if (dist > -2 && dist < 4500 && dist < bd && !(t.assign[st.id] && t.routedAt === st.id)) { if (inf.mainSignalsAhead(t.sFront, d, t.assign, dist - 1).some(x => x.sg.kind === 'exit' || x.sg.kind === 'entry')) continue; bd = dist; best = t; } }
@@ -234,7 +242,7 @@ export class TrafficSim {
         for (const t of this.trains) {
           if (t.dir !== d || t.inactive) continue; const tr = t.assign[st.id]; if (!tr) continue;
           const toExit = d * (tr.exitSignal.s - t.sFront); if (toExit < -5 || toExit > st.platLen + st.maxTrans + 400) continue;
-          if (this.holds.has(t.id)) { const h = this.holds.get(t.id); const f = this.byId.get(h.fast); if (!f || d * (f.rearS - tr.exitSignal.s) > 150 || T - h.since > 900) { this.holds.delete(t.id); this.emit('holdEnd', { train: t, st }); } else continue; }
+          if (this.holds.has(t.id)) { const h = this.holds.get(t.id); const f = this.byId.get(h.fast); if (!f || d * (f.rearS - tr.exitSignal.s) > 150 || T - h.since > 900 || (f.waitSignal > 60 && Math.abs(f.phys.v) < 0.1) /* 10.0: snelle trein staat zelf vast (bv. wisselzone bezet door de gehouden trein) */) { this.holds.delete(t.id); this.emit('holdEnd', { train: t, st }); } else continue; }
           const stopIdx = t.run.stops.findIndex(x => x.station === st.id);
           if (t.state === 'ended' || t.state === 'gone') continue;
           if (stopIdx >= 0 && t.run.stops[stopIdx].dep == null && !t.run.endEdge) continue; // eindigt hier

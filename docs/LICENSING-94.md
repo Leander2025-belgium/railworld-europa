@@ -67,7 +67,7 @@ Stand op 14-12-2026. Bron per onderdeel: `LICENSES.md` en `assets/LICENSES.md`.
 | OSM- en Overture-data (spoor, steden, landgebruik) | ODbL 1.0 / CDLA-Permissive-2.0 | ja, met attributie en share-alike voor de afgeleide data | Attributie in het spel blijft staan. Wie de data apart verspreidt: onder ODbL. |
 | Hoogtedata (AWS Terrain Tiles) | attributie per bron | ja, met attributie | — |
 | **Open-Meteo** (live weer) | CC BY 4.0; gratis API **niet-commercieel** | **nee**, niet met de gratis API | Betaald abonnement nemen, of live weer uitzetten voor betalende gebruikers. |
-| **iRail** (België) | geen expliciete licentie | **onzeker** | Schriftelijk bevestigen bij iRail/NMBS. |
+| **iRail** (België) | geen expliciete licentie | **onzeker** | Schriftelijk bevestigen bij iRail/NMBS. **10.0:** afgeleide dienstregelingen offline meegeleverd (16 BE-routes + reisplanner): vóór verkoop bevestigen. |
 | **OVapi realtime** (Nederland) | niet vermeld in de feed | **onzeker** | Bevestigen bij OVapi/NDOV Loket. |
 | OVapi GTFS statisch | CC0 | ja | — |
 | gtfs.de (DELFI e.V.), statisch DE (10.0) | CC BY 4.0 volgens gtfs.de; geen licentiebestand in de feed | **te bevestigen** | Naamsvermelding verplicht; bevestigen vóór verkoop. |
