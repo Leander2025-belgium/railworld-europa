@@ -247,8 +247,10 @@ export function buildTrackChunk(W, ch, group, dyn) {
   // --- geluidsschermen in bebouwing ---
   for (const nb of W.noiseBarriers) {
     const lo = Math.max(nb.s0, s0), hi = Math.min(nb.s1, s1); if (hi <= lo) continue;
-    const lat = nb.side * 7.6; Bn.add(mat('noiseWall'), sweep(R, base, nb.side > 0 ? [[-0.12, -0.6], [-0.12, 2.6], [0.12, 2.6], [0.12, -0.6]] : [[0.12, -0.6], [0.12, 2.6], [-0.12, 2.6], [-0.12, -0.6]], lat, lo, hi, 8, 4, { uAlong: true }));
-    for (let s = Math.ceil(lo / 5) * 5; s < hi; s += 5) { const p = R.pos(s, lat - nb.side * 0.15, 1.1, {}); Bn.box(colorMat(0x45504a, 0.6, 0.5), p.x - base.x, p.y, p.z - base.z, 0.18, 3.6, 0.18, R.heading(s)); }
+    // 10.0: buiten de echte parallelle sporen blijven (vroeger vast op 7,6 m → door het 3e/4e spoor heen)
+    const lat = (s) => nb.side * noiseBarrierLat(R, s, nb.side);
+    Bn.add(mat('noiseWall100'), sweep(R, base, nb.side > 0 ? [[-0.12, -0.6], [-0.12, 2.6], [0.12, 2.6], [0.12, -0.6]] : [[0.12, -0.6], [0.12, 2.6], [-0.12, 2.6], [-0.12, -0.6]], lat, lo, hi, 4, 4, { uAlong: true }));
+    for (let s = Math.ceil(lo / 4) * 4; s < hi; s += 4) { const p = R.pos(s, lat(s) - nb.side * 0.15, 1.1, {}); Bn.box(colorMat(0x5b6460, 0.55, 0.55), p.x - base.x, p.y, p.z - base.z, 0.16, 3.6, 0.16, R.heading(s)); } // HEA-staanders om de 4 m
   }
   B.build(group); Bn.build(group);
 }
@@ -360,6 +362,13 @@ function buildSpeedSign(W, sgn, d, base, B, group) {
   const g = new THREE.Group(); g.position.set(p.x - base.x, p.y - 0.6, p.z - base.z); g.rotation.y = yaw; group.add(g);
   const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 3.2, 8), mat('galv')); pole.position.y = 1.6; g.add(pole);
   const pl = new THREE.Mesh(/BE|LU|NL|FR|DK|CH/.test((R.countryAt && R.countryAt(sgn.s)) || '') ? new THREE.PlaneGeometry(0.7, 0.7) : sgn.kind === 'lf7' ? new THREE.PlaneGeometry(0.55, 0.72) : new THREE.PlaneGeometry(0.7, 0.62), new THREE.MeshStandardMaterial({ map: speedTex(sgn.v, sgn.kind, (R.countryAt && R.countryAt(sgn.s)) || 'DE'), roughness: 0.5, transparent: /BE|LU|NL/.test((R.countryAt && R.countryAt(sgn.s)) || ''), alphaTest: 0.3 })); pl.position.set(-0.07, 3.3, 0); pl.rotation.y = -Math.PI / 2; g.add(pl);
+}
+// 10.0: laterale afstand van een geluidsscherm: 7,6 m, of 3,4 m buiten het verste echte zijspoor aan die kant
+export function noiseBarrierLat(R, s, side) {
+  let m = 7.6; for (const sd of R.sidings || []) { if (sd.side !== side || s < sd.s0 - 40 || s > sd.s1 + 40) continue;
+    const l = Math.abs(sidingLat(sd, Math.min(sd.s1, Math.max(sd.s0, s)))), w = 1 - Math.max(0, sd.s0 - s, s - sd.s1) / 40; // 40 m schuine overgang
+    m = Math.max(m, 7.6 + Math.max(0, l + 3.4 - 7.6) * w); }
+  return m;
 }
 // statische lijsten: snelheidsborden en geluidsschermen
 export function prepareStatic(W) {

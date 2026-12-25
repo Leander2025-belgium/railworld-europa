@@ -48,3 +48,14 @@ test('10.0 WebGPU-wind: buiging uit de geometriepositie (vóór instancing), nie
   assert.match(crop, /g = T\.positionGeometry/);
   assert.ok(!/max\(p\.y/.test(crop), 'buiging mag niet uit positionLocal.y komen (absolute hoogte na instancing)');
 });
+
+test('10.0 geluidsschermen: buiten de echte parallelle sporen, anders 7,6 m', async () => {
+  const { noiseBarrierLat } = await import('../src/railway/trackMesh.js');
+  const { sidingLat } = await import('../src/world/routeCore.js');
+  const R = new Route(rd('data/routes/oostende-brussel.json'));
+  let checked = 0;
+  for (const sd of R.sidings) { if (sd.s1 - sd.s0 < 300) continue; const s = (sd.s0 + sd.s1) / 2, l = Math.abs(sidingLat(sd, s));
+    assert.ok(noiseBarrierLat(R, s, sd.side) >= l + 3.4 - 1e-6, `s=${s.toFixed(0)}: scherm ${noiseBarrierLat(R, s, sd.side).toFixed(1)} m, spoor ${l.toFixed(1)} m`); checked++; }
+  assert.ok(checked >= 10, 'zijsporen gecontroleerd: ' + checked);
+  assert.equal(noiseBarrierLat(R, 75000, 1), 7.6); assert.equal(noiseBarrierLat(R, 75000, -1), 7.6); // tweesporige open lijn
+});

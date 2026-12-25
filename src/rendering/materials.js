@@ -32,6 +32,17 @@ const defs = {
   glass: () => std({ color: 0xa9c7da, roughness: 0.05, metalness: 0.1, transparent: true, opacity: 0.25, side: THREE.DoubleSide, depthWrite: false, envMapIntensity: 1.5 }),
   glassDark: () => std({ color: 0x1b2530, roughness: 0.08, metalness: 0.4, envMapIntensity: 1.2 }),
   noiseWall: () => { const m = pbr('concrete'); m.color.setRGB(0.55, 0.6, 0.55); return m; },
+  // 10.0: geluidsscherm (eigen procedurele textuur, geen asset): betonnen plint (0,6 m) + absorberende geribde cassettes in
+  // grijsgroen, deklijst bovenaan. UV uit sweep(uAlong): u = s/4 m, v loopt over voorvlak (0–0,48), kap en achtervlak (0,52–1).
+  noiseWall100: () => { const m = new THREE.MeshStandardMaterial({ roughness: 0.82, metalness: 0.05, side: THREE.FrontSide, map: canvasTexture(256, 512, (g) => {
+    const H = 512, W = 256, vy = (v) => H - v * H; // v (0 = onder) → canvas-y
+    const panel = (v0, v1, flip) => { const y0 = vy(v1), y1 = vy(v0); g.fillStyle = '#7b8a80'; g.fillRect(0, y0, W, y1 - y0);
+      for (let x = 0; x < W; x += W / 2) { g.fillStyle = '#5d6a62'; g.fillRect(x, y0, 3, y1 - y0); } // naad tussen cassettes (2 m)
+      for (let y = y0 + 4; y < y1; y += 7) { g.fillStyle = 'rgba(40,52,46,0.55)'; g.fillRect(0, y, W, 2); g.fillStyle = 'rgba(210,222,214,0.18)'; g.fillRect(0, y + 2, W, 1); } // ribbels
+      const gr = g.createLinearGradient(0, flip ? y0 : y1, 0, flip ? y1 : y0); gr.addColorStop(0, 'rgba(70,64,52,0.35)'); gr.addColorStop(0.35, 'rgba(70,64,52,0)'); g.fillStyle = gr; g.fillRect(0, y0, W, y1 - y0); }; // spatvuil onderaan
+    const plinth = (v0, v1) => { const y0 = vy(v1), y1 = vy(v0); g.fillStyle = '#a6a49c'; g.fillRect(0, y0, W, y1 - y0); g.fillStyle = 'rgba(0,0,0,0.25)'; g.fillRect(0, y0, W, 2); for (let x = 0; x < W; x += W / 2) g.fillRect(x, y0, 2, y1 - y0); };
+    plinth(0, 0.09); panel(0.09, 0.47, false); g.fillStyle = '#6d746f'; g.fillRect(0, vy(0.53), W, vy(0.47) - vy(0.53)); panel(0.53, 0.91, true); plinth(0.91, 1);
+  }) }); if (m.map) m.map.wrapS = THREE.RepeatWrapping; m.name = 'noiseWall100'; return m; },
   fence: () => new THREE.MeshStandardMaterial({ map: canvasTexture(64, 64, (g) => { g.clearRect(0, 0, 64, 64); g.strokeStyle = '#4b5a4b'; g.lineWidth = 3; for (let i = -64; i < 128; i += 16) { g.beginPath(); g.moveTo(i, 0); g.lineTo(i + 64, 64); g.stroke(); g.beginPath(); g.moveTo(i + 64, 0); g.lineTo(i, 64); g.stroke(); } }), alphaTest: 0.5, side: THREE.DoubleSide, roughness: 0.6, metalness: 0.4 }),
   lampOff: () => std({ color: 0x1a1a1a, roughness: 0.3 }),
   lampWarm: () => std({ color: 0xfff1c8, emissive: 0xffe0a0, emissiveIntensity: 0.0 }),

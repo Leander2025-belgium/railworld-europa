@@ -208,11 +208,20 @@ vereenvoudigde graaf zijn zo'n randen vaak 9–14 km lang, dus één viaduct lie
   (regressietest).
 
 **Verificatie.**
-- `npm test`: 660/660.
+- `npm test`: 661/661.
 - DET-meting stationsbelasting: 2565 draw calls (9.8: 4452 → −42 %), 6,2 M driehoeken.
 - Beelden (SwiftShader, geen echte GPU):
   - `l50a100_vier_sporen_km108.png`, `l50a100_portalen_km102.png`, `l50a100_derde_spoor_km33.png`;
   - voor/na gewassen: `l50a100_voor_gewassen_km102_webgpu.png` → `l50a100_na_gewassen_km102_webgpu.png`.
+
+**Geluidsschermen.**
+- Ze stonden vast op 7,6 m en zouden nu door de echte 3e/4e sporen lopen. Ze staan nu 3,4 m buiten het verste
+  zijspoor aan die kant, met een schuine overgang van 40 m (`noiseBarrierLat`, test).
+- Nieuw materiaal `noiseWall100`: eigen procedurele textuur met een betonnen plint van 0,6 m, geribde grijsgroene
+  absorptiecassettes van 2 m en een deklijst, met staanders om de 4 m. Vroeger was het donker olijfgroen beton
+  zonder structuur.
+- *Schatting:* de ligging van de schermen blijft procedureel (in de bebouwing rond stations). OSM-schermen zitten niet
+  in de wereldtegels. Beelden: `l50a100_geluidsscherm_voor.png` → `l50a100_geluidsscherm_na.png`.
 
 **Nog niet gedaan.**
 - Seinen op de parallelle sporen. De sporen zijn alleen berijdbaar waar OSM een echte wisselaansluiting heeft.
