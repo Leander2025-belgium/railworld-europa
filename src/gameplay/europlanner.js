@@ -17,7 +17,7 @@ export function findNode(P, q) { const k = norm(q); if (P.byName.has(k)) return 
 function lowerBound(C, t) { let lo = 0, hi = C.length; while (lo < hi) { const m = (lo + hi) >> 1; if (C[m][0] < t) lo = m + 1; else hi = m; } return lo; }
 
 // één snelste verbinding vanaf t0 (vroegste aankomst); legs = [{ trip, from, to, dep, arr, train, route, gen, track, dest }]
-export function earliest(P, from, to, t0, { maxChanges = 6 } = {}) {
+export function earliest(P, from, to, t0, { maxChanges = 10 } = {}) { // 10.0: lange internationale reizen (bv. Amsterdam–München via Brussel–Köln) vragen meer dan 6 overstappen in het speelbare net
   if (from == null || to == null || from === to) return null;
   const n = P.nodes.length, S = new Float64Array(n).fill(Infinity), J = new Array(n), T = new Int32Array(P.net.trips.length).fill(-1), K = new Int8Array(n).fill(99), Wk = new Uint8Array(n);
   const walk = (v) => { for (const [w, d] of P.F[v]) if (S[v] + d < S[w] && !Wk[v]) { S[w] = S[v] + d; J[w] = ['walk', v, d]; K[w] = K[v]; Wk[w] = 1; } };
@@ -33,6 +33,8 @@ export function earliest(P, from, to, t0, { maxChanges = 6 } = {}) {
     if (j[0] === 'walk') { legs.unshift({ walk: true, from: j[1], to: v, dep: S[j[1]], arr: S[j[1]] + j[2], fromName: P.nodes[j[1]][1], toName: P.nodes[v][1] }); v = j[1]; continue; }
     const [ei, xi] = j; const e = C[ei], x = C[xi], t = P.net.trips[e[4]], st = t[4];
     legs.unshift({ trip: e[4], from: e[2], to: x[3], dep: e[0], arr: x[1], train: t[0], route: P.net.routes[t[1]][0], gen: !!t[2], dest: t[3], track: st[e[5]][3] || '', fromName: P.nodes[e[2]][1], toName: P.nodes[x[3]][1] }); v = e[2]; }
+  // 10.0: dezelfde trein (zelfde nummer) die over een routegrens doorrijdt is geen overstap: delen samenvoegen
+  for (let i = legs.length - 1; i > 0; i--) { const a = legs[i - 1], b = legs[i]; if (!a.walk && !b.walk && a.train === b.train && a.to === b.from && b.dep - a.arr <= 900) { a.to = b.to; a.arr = b.arr; a.toName = b.toName; a.gen = a.gen || b.gen; a.through = true; legs.splice(i, 1); } }
   const rides = legs.filter(l => !l.walk); if (!rides.length) return null;
   // vertrek zo laat mogelijk voor dezelfde aankomst: looppad aan het begin start pas wanneer nodig
   if (legs[0].walk) { legs[0].arr = rides[0].dep; legs[0].dep = legs[0].arr - (P.F[legs[0].from].find(f => f[0] === legs[0].to)?.[1] || 0); }

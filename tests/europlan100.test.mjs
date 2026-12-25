@@ -4,7 +4,7 @@ import { buildPlanner, findNode, earliest, journeys, MIN_CHANGE } from '../src/g
 const net = JSON.parse(fs.readFileSync(new URL('../data/network/europlan100.json', import.meta.url), 'utf8')); const P = buildPlanner(net);
 const fmt = (s) => `${String(Math.floor(s / 3600)).padStart(2, '0')}:${String(Math.floor(s / 60) % 60).padStart(2, '0')}`;
 test('netwerk dekt alle 175 routes; echte bronnen gemarkeerd', () => { assert.equal(net.routes.length, 175); assert.ok(net.trips.some(t => t[2] === 0) && net.trips.some(t => t[2] === 1)); });
-for (const [a, b] of [['Oostende', 'Frankfurt (Main) Hbf'], ['Amsterdam Centraal', 'Brussel-Zuid'], ['Brugge', 'Liège-Guillemins'], ['Hamburg Hauptbahnhof', 'Kiel Hauptbahnhof']]) {
+for (const [a, b] of [['Oostende', 'Frankfurt (Main) Hbf'], ['Amsterdam Centraal', 'Brussel-Zuid'], ['Brugge', 'Liège-Guillemins'], ['Hamburg Hauptbahnhof', 'Kiel Hauptbahnhof'], ['Amsterdam Centraal', 'München Hauptbahnhof'], ['Hamburg Hauptbahnhof', 'München Hauptbahnhof']]) {
   test(`verbinding ${a} → ${b}: tijden kloppen, overstaptijd gerespecteerd, aaneengesloten`, () => {
     const f = findNode(P, a), t = findNode(P, b); assert.ok(f != null, a); assert.ok(t != null, b);
     const js = journeys(P, f, t, 7 * 3600, 3); assert.ok(js.length >= 1, 'geen verbinding');
@@ -17,4 +17,17 @@ test('zelfde station of onbekend: geen resultaat', () => { const f = findNode(P,
 test('multimodaal: overstap te voet tussen twee stations (Lille-Flandres → Lille-Europe)', () => {
   const a = findNode(P, 'Lille-Flandres'), b = findNode(P, 'Lille-Europe'); assert.ok(a != null && b != null);
   assert.ok(P.F[a].some(([w]) => w === b), 'looppad ontbreekt');
+});
+
+// 10.0: foute UIC-codes in routebestanden (bv. Dettingen (Main) = Flensburg) mogen geen onmogelijke overstap opleveren
+test('overstapgroepen liggen ruimtelijk bij elkaar (< 3 km)', () => {
+  const groups = new Map(); for (const n of net.nodes) if (n[4] != null) { if (!groups.has(n[0])) groups.set(n[0], []); groups.get(n[0]).push(n); }
+  const conn = JSON.parse(fs.readFileSync(new URL('../data/routes/connections.json', import.meta.url), 'utf8')).stations;
+  const LL = new Map(net.nodes.map(n => [n[2] + '|' + n[3], n]));
+  for (const [k, list] of Object.entries(conn)) { const pts = list.map(e => LL.get(e.route + '|' + e.station)).filter(n => n && n[4] != null);
+    for (const a of pts) for (const b of pts) { const d = Math.hypot((a[5] - b[5]) * 111320 * Math.cos(a[4] * Math.PI / 180), (a[4] - b[4]) * 110540); assert.ok(d < 3000, `${k}: ${a[1]} – ${b[1]} ${Math.round(d)} m`); } }
+});
+test('Hamburg → München niet via Flensburg; doorgaande trein over een routegrens telt niet als overstap', () => {
+  const js = journeys(P, findNode(P, 'Hamburg Hauptbahnhof'), findNode(P, 'München Hauptbahnhof'), 7 * 3600, 3); assert.ok(js.length);
+  for (const j of js) { assert.ok(!j.legs.some(l => /Flensburg/.test(l.toName + l.fromName)), 'Flensburg'); for (let i = 1; i < j.legs.length; i++) assert.ok(!(j.legs[i].train === j.legs[i - 1].train && !j.legs[i].walk), 'zelfde trein als overstap'); }
 });

@@ -16,7 +16,10 @@ for (const r of routes) {
 const nm = (n) => (n || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/hauptbahnhof/g, 'hbf').replace(/ hb$/, ' hbf').replace(/[^a-z0-9]/g, '');
 const dist = (a, b) => Math.hypot((a.lon - b.lon) * 111320 * Math.cos(a.lat * Math.PI / 180), (a.lat - b.lat) * 110540);
 const par = all.map((_, i) => i); const f = (x) => par[x] === x ? x : (par[x] = f(par[x]));
-const byKey = new Map(); all.forEach((a, i) => { if (byKey.has(a.key)) par[f(i)] = f(byKey.get(a.key)); else byKey.set(a.key, i); });
+// 10.0: een UIC-/Wikidata-code verbindt alleen stations die echt bij elkaar liggen (< 3 km). Enkele routebestanden hebben een
+// foute code (bv. 8001427 bij zowel Dettingen (Main) als Flensburg) – zonder deze controle ontstonden onmogelijke overstappen.
+const byKey = new Map(); all.forEach((a, i) => { const L = byKey.get(a.key) || []; const j = L.find(j => dist(a, all[j]) < 3000);
+  if (j != null) par[f(i)] = f(j); else { if (L.length) { console.warn('codeconflict', a.key, a.e.route + '/' + a.e.station, 'ligt', Math.round(dist(a, all[L[0]]) / 1000), 'km van', all[L[0]].e.route + '/' + all[L[0]].e.station); a.key = a.key + '@' + a.e.route + ':' + a.e.station; } L.push(i); byKey.set(a.key.split('@')[0], L); } });
 const cell = new Map(); all.forEach((a, i) => { const c = Math.round(a.lat * 50) + ':' + Math.round(a.lon * 50); (cell.get(c) || cell.set(c, []).get(c)).push(i); });
 all.forEach((a, i) => { const cy = Math.round(a.lat * 50), cx = Math.round(a.lon * 50); for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) for (const j of cell.get((cy + dy) + ':' + (cx + dx)) || []) { if (j <= i || all[j].e.route === a.e.route) continue; const d = dist(a, all[j]); if (d < 120 || (d < 1000 && nm(a.e.name) === nm(all[j].e.name))) par[f(j)] = f(i); } });
 all.forEach((a, i) => { const k = all[f(i)].key; if (!map.has(k)) map.set(k, []); map.get(k).push(a.e); });

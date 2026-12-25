@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-10",
+ "generated": "2026-12-25",
  "note": "Overstapstations tussen speelbare routes (automatisch uit de routebestanden).",
  "stations": {
   "uic:8001071": [
@@ -1539,34 +1539,6 @@
     "last": "Kiel Hauptbahnhof"
    }
   ],
-  "uic:8001427": [
-   {
-    "route": "hamburg-odense",
-    "routeName": "Hamburg – Neumünster – Rendsburg – Flensburg – Padborg – Odense",
-    "station": "flensburg",
-    "name": "Flensburg",
-    "pos": "mid",
-    "dirs": [
-     1,
-     -1
-    ],
-    "first": "Hamburg Hbf",
-    "last": "Odense"
-   },
-   {
-    "route": "frankfurt-nuernberg",
-    "routeName": "Frankfurt (Main) Hbf – Aschaffenburg – Würzburg – Nürnberg Hbf",
-    "station": "dettingen-main",
-    "name": "Dettingen (Main)",
-    "pos": "mid",
-    "dirs": [
-     1,
-     -1
-    ],
-    "first": "Frankfurt (Main) Hauptbahnhof",
-    "last": "Nürnberg Hauptbahnhof"
-   }
-  ],
   "wd:Q2303504": [
    {
     "route": "hamburg-odense",
@@ -2490,34 +2462,6 @@
     "last": "Arth-Goldau"
    }
   ],
-  "uic:8101097": [
-   {
-    "route": "semmering",
-    "routeName": "Semmeringbahn: Wien Meidling – Wiener Neustadt – Gloggnitz – Semmering – Mürzzuschlag",
-    "station": "kub",
-    "name": "Küb",
-    "pos": "mid",
-    "dirs": [
-     1,
-     -1
-    ],
-    "first": "Wien Meidling",
-    "last": "Mürzzuschlag"
-   },
-   {
-    "route": "salzburg-wien",
-    "routeName": "Salzburg Hbf – Linz Hbf – St. Pölten Hbf – Wien Hbf",
-    "station": "redl-zipf",
-    "name": "Redl-Zipf",
-    "pos": "mid",
-    "dirs": [
-     1,
-     -1
-    ],
-    "first": "Salzburg Hauptbahnhof",
-    "last": "Wien Hauptbahnhof"
-   }
-  ],
   "uic:8100044": [
    {
     "route": "tauern",
@@ -3051,19 +2995,6 @@
     ],
     "first": "Berlin Hauptbahnhof",
     "last": "Hannover Hauptbahnhof"
-   },
-   {
-    "route": "berlin-hannover",
-    "routeName": "Berlin Hbf – Stendal – Wolfsburg – Hannover Hbf",
-    "station": "immensen-arpke",
-    "name": "Immensen-Arpke",
-    "pos": "mid",
-    "dirs": [
-     1,
-     -1
-    ],
-    "first": "Berlin Hauptbahnhof",
-    "last": "Hannover Hauptbahnhof"
    }
   ],
   "uic:8065969": [
@@ -3508,62 +3439,6 @@
     ],
     "first": "Hasselt",
     "last": "Leuven"
-   }
-  ],
-  "uic:8006713": [
-   {
-    "route": "koeln-dortmund",
-    "routeName": "Köln Hbf – Düsseldorf – Duisburg – Essen – Bochum – Dortmund",
-    "station": "leverkusen-mitte",
-    "name": "Leverkusen Mitte",
-    "pos": "mid",
-    "dirs": [
-     1,
-     -1
-    ],
-    "first": "Köln Hauptbahnhof",
-    "last": "Dortmund Hbf"
-   },
-   {
-    "route": "leipzig-hof",
-    "routeName": "Leipzig Hbf – Altenburg – Werdau – Reichenbach – Plauen – Hof Hbf",
-    "station": "syrau",
-    "name": "Syrau",
-    "pos": "mid",
-    "dirs": [
-     1,
-     -1
-    ],
-    "first": "Leipzig Hauptbahnhof",
-    "last": "Hof Hauptbahnhof"
-   }
-  ],
-  "uic:8006226": [
-   {
-    "route": "koeln-dortmund",
-    "routeName": "Köln Hbf – Düsseldorf – Duisburg – Essen – Bochum – Dortmund",
-    "station": "wattenscheid",
-    "name": "Wattenscheid",
-    "pos": "mid",
-    "dirs": [
-     1,
-     -1
-    ],
-    "first": "Köln Hauptbahnhof",
-    "last": "Dortmund Hbf"
-   },
-   {
-    "route": "leipzig-dresden",
-    "routeName": "Leipzig Hbf – Riesa – Dresden Hbf",
-    "station": "coswig-b-dresden",
-    "name": "Coswig (b Dresden)",
-    "pos": "mid",
-    "dirs": [
-     1,
-     -1
-    ],
-    "first": "Leipzig Hauptbahnhof",
-    "last": "Dresden Hbf"
    }
   ],
   "uic:8010053": [
@@ -7183,34 +7058,6 @@
     ],
     "first": "Sète",
     "last": "Gare de Perpignan"
-   }
-  ],
-  "uic:8003168": [
-   {
-    "route": "dortmund-hannover",
-    "routeName": "Dortmund Hbf – Hamm – Gütersloh – Bielefeld – Minden – Hannover Hbf",
-    "station": "kamen",
-    "name": "Kamen",
-    "pos": "mid",
-    "dirs": [
-     1,
-     -1
-    ],
-    "first": "Dortmund Hbf",
-    "last": "Hannover Hauptbahnhof"
-   },
-   {
-    "route": "erkner-frankfurt-oder",
-    "routeName": "Erkner – Fangschleuse – Fürstenwalde – Briesen – Frankfurt (Oder)",
-    "station": "frankfurt-oder-rosengarten",
-    "name": "Frankfurt(Oder)-Rosengarten",
-    "pos": "mid",
-    "dirs": [
-     1,
-     -1
-    ],
-    "first": "Erkner",
-    "last": "Frankfurt (Oder)"
    }
   ],
   "uic:8016043": [
