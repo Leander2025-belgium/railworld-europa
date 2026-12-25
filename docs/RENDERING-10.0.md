@@ -96,6 +96,13 @@ Bevindingen:
 Conclusie: functioneel gelijkwaardig. Openstaand: helderheid/exposure gelijktrekken, bloom gelijktrekken, en een
 herhaling op echte hardware (macOS/Windows), die hier niet beschikbaar is.
 
+## Perronkappen Gent-Sint-Pieters en Brussel-Zuid (Premium Belgium, eerste stap)
+De golvende kap van Gent-Sint-Pieters was één gladde plaat; nu dakhuid in twee helften met glazen middenstrook,
+dwarsribben om de 3 m, randbalken en middenligger die de golf volgen en V-schoren op elke kolom. Brussel-Zuid: dwarsliggers,
+randgoten en langsligger onder de vlakke kap. Beide: lichtlijnen links en rechts (om de 10 m) i.p.v. één lamp per 20 m.
+Deterministische benchmark Gent (high, WebGL2): 2463 calls / 6,10 M driehoeken (was 2428–2432 / 5,88–5,90 M):
++1,3 % calls, +3,5 % driehoeken; de winst t.o.v. 9.8 blijft −44 % / −56 %.
+
 ## Nog niet gedaan / beperkingen
 - Geen CSM (zie boven): voorbij 120 m (high) / 160 m (ultra) rond de camera zijn er geen zonneschaduwen.
 - Geen volumetrische wolken met eigen schaduw op de grond buiten de bestaande wolkenschaduwtextuur.

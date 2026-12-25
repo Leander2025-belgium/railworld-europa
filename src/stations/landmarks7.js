@@ -32,14 +32,28 @@ export function canopies(B, st, o) {
   const L = (o.len ?? 0.7) * st.platLen, roofM = colorMat(o.color ?? 0x6b7480, 0.5, 0.35), col = colorMat(o.colColor ?? o.color ?? 0x7b828a, 0.5, 0.6), glass = mat('glass'), y = PH + (o.h ?? 4.4), xo = o.x ?? 0;
   for (const pl of st.platforms) { const zc = (pl.lat0 + pl.lat1) / 2, w = Math.abs(pl.lat1 - pl.lat0) - 0.5;
     if (o.type === 'butterfly') { for (const sg of [-1, 1]) B.box(roofM, xo, y + 0.35, zc + sg * w / 4, L, 0.18, w / 2 + 0.2, 0, sg * 0.14); B.box(colorMat(0x30343a, 0.5, 0.5), xo, y, zc, L, 0.3, 0.4); }
-    else if (o.type === 'wave') { const N = 48, rows = []; for (const sg of [-1, 1]) { const r = []; for (let i = 0; i <= N; i++) { const x = xo - L / 2 + L * i / N; r.push([x, y + 0.9 * Math.sin(i / N * Math.PI * 6) + (sg < 0 ? 0 : 0), zc + sg * w / 2]); } rows.push(r); } B.add(roofM, gridGeo(rows)); B.add(roofM, gridGeo([rows[1], rows[0]])); }
+    else if (o.type === 'wave') { /* 10.0 Premium: golvende kap met leesbare staalstructuur: dakhuid in twee helften + glazen middenstrook,
+         dwarsribben (3 m), randbalken en middenligger die de golf volgen, V-schoren op elke kolom */
+      const N = 96, yAt = (x) => y + 0.9 * Math.sin((x - (xo - L / 2)) / L * Math.PI * 6), row = (f) => { const r = []; for (let i = 0; i <= N; i++) { const x = xo - L / 2 + L * i / N; r.push([x, yAt(x), zc + f * w / 2]); } return r; };
+      const R = [row(-1), row(-0.22), row(0.22), row(1)], steel = colorMat(o.steel ?? 0x3e454c, 0.45, 0.7);
+      for (const [a, b, m] of [[0, 1, roofM], [2, 3, roofM], [1, 2, glass]]) { B.add(m, gridGeo([R[a], R[b]])); B.add(m, gridGeo([R[b], R[a]])); }
+      for (let x = xo - L / 2; x <= xo + L / 2 + 0.01; x += 3) B.beam(steel, [x, yAt(x) - 0.12, zc - w / 2], [x, yAt(x) - 0.12, zc + w / 2], 0.09);
+      for (let i = 0; i < N; i++) { const xa = xo - L / 2 + L * i / N, xb = xo - L / 2 + L * (i + 1) / N;
+        for (const f of [-1, 1]) B.beam(steel, [xa, yAt(xa) - 0.05, zc + f * w / 2], [xb, yAt(xb) - 0.05, zc + f * w / 2], 0.16);
+        B.beam(steel, [xa, yAt(xa) - 0.35, zc], [xb, yAt(xb) - 0.35, zc], 0.22); }
+      for (let x = xo - L / 2 + 6; x <= xo + L / 2 - 6; x += o.pitch ?? 12) for (const d of [-2.2, 2.2]) B.beam(col, [x, y - 1.8, zc], [x + d, yAt(x + d) - 0.35, zc], 0.12); }
     else if (o.type === 'arch') { const N = 10, rows = []; for (const x of [xo - L / 2, xo + L / 2]) { const r = []; for (let k = 0; k <= N; k++) { const a = Math.PI * k / N; r.push([x, y + Math.sin(a) * 1.6, zc + Math.cos(a) * w / 2]); } rows.push(r); } B.add(glass, gridGeo(rows)); B.add(glass, gridGeo([rows[1], rows[0]]));
       for (let x = xo - L / 2; x <= xo + L / 2; x += 9) for (let k = 0; k < N; k++) { const a = Math.PI * k / N, b = Math.PI * (k + 1) / N; B.beam(roofM, [x, y + Math.sin(a) * 1.6, zc + Math.cos(a) * w / 2], [x, y + Math.sin(b) * 1.6, zc + Math.cos(b) * w / 2], 0.14); } }
-    else { B.box(roofM, xo, y, zc, L, 0.3, w); if (o.glassStrip) B.box(glass, xo, y + 0.2, zc, L, 0.05, w * 0.35); if (o.under) B.box(colorMat(o.under, 0.6, 0.2), xo, y - 0.17, zc, L, 0.04, w - 0.1); }
+    else { B.box(roofM, xo, y, zc, L, 0.3, w); if (o.glassStrip) B.box(glass, xo, y + 0.2, zc, L, 0.05, w * 0.35); if (o.under) B.box(colorMat(o.under, 0.6, 0.2), xo, y - 0.17, zc, L, 0.04, w - 0.1);
+      if (o.ribs) { const steel = colorMat(o.steel ?? 0x3e454c, 0.45, 0.7); /* 10.0 Premium: dwarsliggers, randgoten en langsligger onder de vlakke kap */
+        for (let x = xo - L / 2; x <= xo + L / 2 + 0.01; x += 3) B.box(steel, x, y - 0.3, zc, 0.14, 0.3, w - 0.2);
+        for (const f of [-1, 1]) B.box(steel, xo, y - 0.05, zc + f * (w / 2 - 0.1), L, 0.45, 0.22);
+        B.box(steel, xo, y - 0.55, zc, L, 0.5, 0.3); } }
     for (let x = xo - L / 2 + 6; x <= xo + L / 2 - 6; x += o.pitch ?? 12) { if (o.type === 'umbrella') { B.box(roofM, x, y + 0.1, zc, (o.pitch ?? 12) - 0.6, 0.22, w); B.beam(col, [x, PH, zc], [x, y, zc], 0.32); for (const sg of [-1, 1]) B.beam(col, [x, y - 1.6, zc], [x, y, zc + sg * w * 0.42], 0.14); }
       else if (o.type === 'arch') { for (const sg of [-1, 1]) B.beam(col, [x, PH, zc + sg * w / 2 * 0.96], [x, y, zc + sg * w / 2 * 0.96], 0.2); }
       else B.beam(col, [x, PH, zc], [x, y, zc], o.colR ?? 0.3); }
-    for (let x = xo - L / 2 + 10; x < xo + L / 2; x += 20) B.box(emissiveMat(0xfff4dc, 1.4), x, y - 0.2, zc, 4, 0.05, 0.25); }
+    if (o.lightLines) { for (const f of [-0.3, 0.3]) for (let x = xo - L / 2 + 5; x < xo + L / 2; x += 10) B.box(emissiveMat(0xfff4dc, 1.4), x, y - 0.45, zc + f * w, 3.2, 0.05, 0.12); }
+    else for (let x = xo - L / 2 + 10; x < xo + L / 2; x += 20) B.box(emissiveMat(0xfff4dc, 1.4), x, y - 0.2, zc, 4, 0.05, 0.25); }
 }
 // mansardedak (afgeknotte piramide)
 export function mansard(x, y, z, dx, dz, h, top = 0.62) { const g = new THREE.CylinderGeometry(top, 1, 1, 4, 1); g.rotateY(Math.PI / 4); g.scale(dx / 1.414, h, dz / 1.414); g.translate(x, y + h / 2, z); return g; }
@@ -93,11 +107,11 @@ export const LANDMARKS7 = {
       centre: { w: 34, h: 28 }, dome: { r: 13, rise: 1.3 }, towers: [{ at: -0.92, h: 27, w: 9, cupola: true, stoneBody: true }, { at: 0.92, h: 27, w: 9, cupola: true, stoneBody: true }, { at: -0.42, h: 23, w: 6, d: 13, spire: 7, copperSpire: true, stoneBody: true }, { at: 0.42, h: 23, w: 6, d: 13, spire: 7, copperSpire: true, stoneBody: true }] }); }) },
   // Brussel-Zuid: lange vlakke luifels over alle perrons, modern stationsgebouw
   'brussel-zuid': { canopy: 'hall', reach: 110, lat: 90, noBuilding: true, build: (sv) => std(sv, 'brussel-zuid', (B, st) => {
-    canopies(B, st, { type: 'flat', len: 0.9, h: 5.2, color: 0x5e656c, glassStrip: true, pitch: 14, under: 0xd8d8d8 });
+    canopies(B, st, { type: 'flat', len: 0.9, h: 5.2, color: 0x5e656c, glassStrip: true, pitch: 14, under: 0xd8d8d8, ribs: true, lightLines: true });
     buildModern40(B, sv, { anchor: { len: 220, dep: 34, h: 22, flat: true }, sign: 'BRUSSEL-ZUID  ·  BRUXELLES-MIDI', h: 22 }); /* 9.3 Stations 4.0 (anker en knopen ongewijzigd) */ }) },
   // Gent-Sint-Pieters: eclectisch gebouw met middentoren en uurwerk; golvende perronkap (stalen spanten)
   'gent-sint-pieters': { canopy: 'hall', reach: 110, lat: 90, noBuilding: true, build: (sv) => std(sv, 'gent-sint-pieters', (B, st) => {
-    canopies(B, st, { type: 'wave', len: 0.85, h: 5.4, color: 0x7d858c, colColor: 0x5a6166, pitch: 16 });
+    canopies(B, st, { type: 'wave', len: 0.85, h: 5.4, color: 0x7d858c, colColor: 0x5a6166, pitch: 16, lightLines: true });
     /* 9.3 Stations 4.0: nieuw gedetailleerd gebouw (anker en knopen ongewijzigd) */
     buildHistoric40(B, sv, { anchor: { brick: true, len: 130, dep: 20, h: 13 }, sign: 'G E N T - S I N T - P I E T E R S', brick: true, stone: 0xe6dcc6, darkStone: 0x55524d, roofC: 0x3b434c, h: 13, roofH: 6.5, hallTint: '#d6c3a0',
       centre: { w: 26, h: 19 }, towers: [{ at: 0, h: 40, w: 8, d: 13, clock: true, spire: 10, copperSpire: true }, { at: -0.86, h: 21, w: 7, spire: 7 }, { at: 0.86, h: 21, w: 7, spire: 7 }] }); }) },

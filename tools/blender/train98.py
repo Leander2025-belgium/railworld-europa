@@ -227,6 +227,12 @@ def nose_section(t, prof):
             sy = (max(0.0, 1 - t ** 1.05)) ** 0.95 if y > tip else (max(0.0, 1 - t ** 3.4)) ** 0.42
             zz = z * sz; yy = tip + (y - tip) * sy
             if t > 0.985: zz *= 0.7
+        elif NOSE == 'dosto':  # 10.0 dubbeldekstuurstand (M6 Bx e.a.): onderaan vrijwel verticaal, grote voorruit iets minder schuin dan M7
+            k = BY + 0.40 * H; yy = y
+            if y > k: yy = k + (y - k) * (1 - 0.36 * t ** 1.4)
+            zz = z * (1 - 0.22 * t ** 2.2 * (0.3 + 0.7 * min(1.0, abs(yr - 0.42) * 1.6)))
+            if t > 0.7:
+                u = (t - 0.7) / 0.3; f_ = max(0.0, 1 - u ** 2.6) ** 0.5; yc = BY + 0.42 * H; zz *= f_; yy = yc + (yy - yc) * f_
         elif NOSE == 'm7':  # stompe dubbeldekskop: onderste deel recht, boven schuin naar achter (voorruit)
             k = BY + 0.46 * H; yy = y
             if y > k: yy = k + (y - k) * (1 - 0.5 * t ** 1.5)
@@ -266,6 +272,9 @@ def body_color(x, y, z, t_nose, z0=None, y0=None):
     elif NOSE == 'tgv':  # TGV: grijze/zilveren romp met blauwe band (stripes), donkere voorruit
         if 0.42 < t_nose < 0.80 and yq > 0.50 * H and abs(z) < 0.40 * W: c = COL['dark']
         if yr < 0.1 * H: c = COL['under']
+    elif NOSE == 'dosto' and t_nose >= 0:
+        if t_nose > 0.4 and yd < 0.36 * H: c = COL['front']
+        if t_nose > 0.25 and 0.46 * H < yd < 0.86 * H and abs(zd) < 0.42 * W: c = COL['dark']
     elif NOSE == 'm7' and t_nose >= 0:
         if t_nose > 0.45 and yq < 0.6 * H: c = COL['front']
         if t_nose > 0.3 and 0.5 * H < yq < 0.84 * H and abs(z) < 0.4 * W: c = COL['dark']
@@ -281,12 +290,12 @@ def build_body(M, nring, dx, lod):
     xs = []; n = max(2, int((x_front - x_back) / dx)); xs = [x_back + (x_front - x_back) * i / n for i in range(n + 1)]
     secs = [(x, prof, -1.0) for x in xs]
     if NOSE_R:  # spiegelbeeld van de voorkop aan de achterkant (dubbele cabine)
-        K = {0: 72 if NOSE in ('taurus', 'am96') else 44, 1: 20 if NOSE in ('taurus', 'am96') else 14, 2: 6}[lod]; back = []
+        K = {0: 72 if NOSE in ('taurus', 'am96', 'dosto') else 44, 1: 20 if NOSE in ('taurus', 'am96', 'dosto') else 14, 2: 6}[lod]; back = []
         for i in range(1, K + 1):
             t = i / K; t2 = 1 - (1 - t) ** 1.6; back.append((-(xN + NL * t2), nose_section(t2, prof), t2))
         secs = back[::-1] + secs
     if cabCar:
-        K = {0: 72 if NOSE in ('taurus', 'am96') else 44, 1: 20 if NOSE in ('taurus', 'am96') else 14, 2: 6}[lod]
+        K = {0: 72 if NOSE in ('taurus', 'am96', 'dosto') else 44, 1: 20 if NOSE in ('taurus', 'am96', 'dosto') else 14, 2: 6}[lod]
         for i in range(1, K + 1):
             t = i / K; t2 = 1 - (1 - t) ** 1.6  # dichter bij de punt
             secs.append((xN + NL * t2, nose_section(t2, prof), t2))

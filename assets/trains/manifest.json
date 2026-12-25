@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-24T23:52:13.359Z",
+ "generated": "2026-12-25T00:18:51.068Z",
  "license": "CC0-1.0",
  "note": "Eigen modellen, gegenereerd door tools/trainmodels en (9.8, M7/AM08/ICE 3neo) tools/blender met Blender (geen externe 3D-bronnen).",
  "models": [
@@ -51,16 +51,14 @@
   {
    "key": "tgv_duplex:tgvpc",
    "file": "tgv_duplex/tgvpc.glb",
-   "lite": false,
-   "bytes": 966744,
-   "sha256": "a4e60fb2f2c7a0840557c41f1c2e719ec6a33df1b4833ace13eccaac89be602f",
+   "bytes": 3016188,
+   "sha256": "0d4b9e98e897aae8bf01a85a85364269a7927c2f8b0997dc72cc75fb9e9f83b8",
    "triangles": [
-    51238,
-    5174,
-    582
+    104940,
+    21912,
+    2668
    ],
    "lengthM": 22.15,
-   "blender98": true,
    "alsoFor": []
   },
   {
@@ -204,46 +202,40 @@
   {
    "key": "ice4:ice4e",
    "file": "ice4/ice4e.glb",
-   "lite": false,
-   "bytes": 1369676,
-   "sha256": "fb73d03608c6a9d92421d249bc696addbcb06c88e2d10bd0f3fd9077d000b789",
+   "bytes": 1280644,
+   "sha256": "f8fbae26e4bcede383588e26f7cb8b19085733839b5d04b0ecca4d4162527484",
    "triangles": [
-    68862,
-    7234,
-    974
+    35612,
+    7104,
+    4224
    ],
    "lengthM": 28.8,
-   "blender98": true,
    "alsoFor": []
   },
   {
    "key": "ice4:ice4m",
    "file": "ice4/ice4m.glb",
-   "lite": false,
-   "bytes": 1190364,
-   "sha256": "1bf9b642278288d4366b7c227ec948909118ca8ef5af8b91bb8c2e4913d9b8fb",
+   "bytes": 1094280,
+   "sha256": "c77bc58615bb9950d10ad7d801c12d53879f6328490a37734b7aacd2a1f3738d",
    "triangles": [
-    59252,
-    6348,
-    780
+    27904,
+    5832,
+    3840
    ],
    "lengthM": 28.8,
-   "blender98": true,
    "alsoFor": []
   },
   {
    "key": "ice4:ice4r",
    "file": "ice4/ice4r.glb",
-   "lite": false,
-   "bytes": 1196292,
-   "sha256": "01f5d02e4f2844ad678dc7e7691c291be0488a68cb8c2d633ec031b2fdba951d",
+   "bytes": 1067372,
+   "sha256": "971367fae57d16a991f296240dbc8f6b2a9d6bbc08c25efbad8426815e49aefb",
    "triangles": [
-    59328,
-    6288,
-    800
+    26880,
+    5696,
+    3608
    ],
    "lengthM": 28.8,
-   "blender98": true,
    "alsoFor": []
   },
   {
@@ -587,14 +579,16 @@
   {
    "key": "obb_railjet:taurus",
    "file": "obb_railjet/taurus.glb",
-   "bytes": 1234412,
-   "sha256": "b210e957d3e1a574561b73b85e1730d002d5c7437867d82429005d0c63ecfa3c",
+   "lite": false,
+   "bytes": 1729068,
+   "sha256": "6499ed6021faab6d07db6b1831148fe416ef32aaf0e32fa6fc09cee93cc7a675",
    "triangles": [
-    32264,
-    7260,
-    4476
+    92772,
+    9504,
+    892
    ],
    "lengthM": 19.28,
+   "blender98": true,
    "alsoFor": []
   },
   {
@@ -821,14 +815,16 @@
   {
    "key": "pkp_eu44:taurus",
    "file": "pkp_eu44/taurus.glb",
-   "bytes": 1234428,
-   "sha256": "1ffe87d7322cfeb32bfaa504408a9983fdeb87beaa52337dc263e8c0d53448b1",
+   "lite": false,
+   "bytes": 1729400,
+   "sha256": "a1c14762ecbec8756dfe21c32bb40a84b86ff7b67fb21bff9af59739f20735c4",
    "triangles": [
-    32264,
-    7260,
-    4476
+    92772,
+    9504,
+    892
    ],
    "lengthM": 19.28,
+   "blender98": true,
    "alsoFor": []
   },
   {
@@ -1072,15 +1068,16 @@
   {
    "key": "nmbs_i11:taurus",
    "file": "nmbs_i11/taurus.glb",
-   "lite": true,
-   "bytes": 1428992,
-   "sha256": "67170c6fa3f738f5c9f8e4348ede235088a0ef7d3a7103d1e9b21d11174287c9",
+   "lite": false,
+   "bytes": 1773164,
+   "sha256": "5abd3794a5aaa63c37a59bb31196fed3f94905767a810c281a6f209fffd594ee",
    "triangles": [
-    33620,
-    8152,
-    5272
+    95076,
+    9760,
+    940
    ],
    "lengthM": 19.28,
+   "blender98": true,
    "alsoFor": []
   },
   {
@@ -4656,31 +4653,29 @@
   {
    "key": "nmbs_am96:core",
    "file": "nmbs_am96/core.glb",
-   "lite": false,
-   "bytes": 1368932,
-   "sha256": "f4c6d07098a9881e5c055d54169cc29b114e95795f8868f1e904bacc313ecfb0",
+   "lite": true,
+   "bytes": 1337420,
+   "sha256": "8a6da4ce1a13283646e5e62c080e933a92b4353ff77c7d500e8b6aa500013bc7",
    "triangles": [
-    70386,
-    7142,
-    798
+    29408,
+    7612,
+    5260
    ],
    "lengthM": 19.4,
-   "blender98": true,
    "alsoFor": []
   },
   {
    "key": "nmbs_am96:corm",
    "file": "nmbs_am96/corm.glb",
-   "lite": false,
-   "bytes": 797452,
-   "sha256": "34924bf3df0cba17156978e3b0b093e6c8a01b7a36fb9841b86d93ee45047cf8",
+   "lite": true,
+   "bytes": 886444,
+   "sha256": "a2112a26b40a8d7851fc8f985502eaba292fb78d20c483a55927e96696a9f4d5",
    "triangles": [
-    40000,
-    4168,
-    488
+    20168,
+    3608,
+    2480
    ],
    "lengthM": 17.2,
-   "blender98": true,
    "alsoFor": []
   },
   {
