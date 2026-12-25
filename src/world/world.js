@@ -1,4 +1,5 @@
 // Wereldbeheer: chunk-streaming langs de route, ver-terrein, floating origin, tijdgebudgetteerd opbouwen.
+import { HALL100 } from '../stations/hall100.js';
 import * as THREE from 'three';
 import { buildTerrainDetail, applyTerrainDetail } from '../rendering/terrainDetail.js';
 import { ORIGIN, anchor, unanchor, maybeShift } from './origin.js';
@@ -97,7 +98,9 @@ export class World {
       const half = Math.max(maxLat + 4.5, ...(plats.length ? plats.map(x => x + 3) : [0]), st.layout === 'hbf' ? 48 : 0) + (st.passenger ? 14 : 0);
       const y = this.W.route.yards.find(y => y.id === st.id || (st.id === 'maschen' && y.id === 'maschen'));
       const sideMax = (sg) => Math.max(0, ...st.tracks.filter(t => t.lat * sg > 0).map(t => Math.abs(t.lat) + 3.2), ...st.platforms.filter(p => (p.lat0 + p.lat1) * sg > 0).map(p => Math.max(Math.abs(p.lat0), Math.abs(p.lat1)) + 0.5));
-      return { s: st.s, half, len: st.platLen + 2 * st.maxTrans, layout: st.layout, yard: null, bal: [sideMax(-1), sideMax(1)] }; // bal: werkelijke spoor-/perronbreedte per kant (grind)
+      const hb = HALL100[String(st.id).split(':').pop()], sd = st.buildingSide || 1; // 10.0: vlak terrein onder het betreedbare stationsgebouw en het plein (alleen gebouwzijde)
+      const hall = hb ? { side: sd, lat1: sideMax(sd) + 6 + 8 + hb.dep + 34, len: hb.len + 60 } : null;
+      return { s: st.s, half, len: st.platLen + 2 * st.maxTrans, layout: st.layout, yard: null, hall, bal: [sideMax(-1), sideMax(1)] }; // bal: werkelijke spoor-/perronbreedte per kant (grind)
     }).concat(this.W.route.yards.map(y => ({ s: y.s, half: 6.9, len: y.length, layout: 'yard', yard: { side: y.side, lat0: 20, lat1: 24 + y.tracks * 5 + 6, len: y.length } })).concat(sidingFootprints(this.W.route)));
   }
   onMsg(m) {

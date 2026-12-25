@@ -49,6 +49,7 @@ export class TerrainCore {
       const k = 1 - smooth(st.len / 2 + 120, st.len / 2 + 450, d);
       h = Math.max(h, lerp(6.9, st.half, k));
       if (st.yard && st.yard.side === side && d < st.yard.len / 2) h = Math.max(h, st.yard.lat1 * (1 - smooth(st.yard.len / 2 - 300, st.yard.len / 2, d)) + 6.9);
+      if (st.hall && st.hall.side === side && d < st.hall.len / 2 + 40) h = Math.max(h, st.hall.lat1 * (1 - smooth(st.hall.len / 2, st.hall.len / 2 + 40, d))); // 10.0: betreedbaar stationsgebouw + plein
       if (st.sid && st.sid.side === side && d < st.sid.len / 2 + 30) h = Math.max(h, st.sid.lat1 * (1 - smooth(st.sid.len / 2, st.sid.len / 2 + 30, d)) + 1); // 9.0: echte zijsporen
     }
     return h;

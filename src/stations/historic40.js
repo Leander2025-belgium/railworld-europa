@@ -23,6 +23,8 @@ export function buildHistoric40(B, sv, o) {
   const len = o.anchor.len, dep = o.anchor.dep, gy = -0.7;
   const P = (a, d) => [cx + al[0] * a + out[0] * d, cz + al[1] * a + out[1] * d];
   const bx = (m, a, d, y, la, dd, h) => { const [x, z] = P(a, d); if (al[0]) B.box(m, x, y, z, la, h, dd); else B.box(m, x, y, z, dd, h, la); };
+  // 10.0: met betreedbare hal (hall100) worden sokkel en banden randen i.p.v. volle platen (anders hangen ze in de hal)
+  const slab = (m, a, d, y, la, dd, h) => { if (!o.realHall) return bx(m, a, d, y, la, dd, h); const t = 0.7; for (const e of [1, -1]) { bx(m, a, d + e * (dd / 2 - t / 2), y, la, t, h); bx(m, a + e * (la / 2 - t / 2), d, y, t, dd, h); } };
   // geometrie in gevelstelsel (x = langs de gevel, z = naar buiten) → wereld
   const place = (g, a, d, y = 0) => { const yaw = Math.atan2(out[0], out[1]); g.rotateY(yaw); const [x, z] = P(a, d); g.translate(x, y, z); return g; };
   const wallM = o.brick ? colorMat(0x9c4f36, 0.9) : colorMat(o.wall ?? 0xd8ccb2, 0.85), stone = colorMat(o.stone ?? 0xe4dccb, 0.7), dark = colorMat(o.darkStone ?? 0x6e6a64, 0.8),
@@ -30,10 +32,10 @@ export function buildHistoric40(B, sv, o) {
   const IM = interiorMats(), hall = hallMat(o.hallTint);
   const H = o.h ?? 13, cw = o.centre.w, cH = o.centre.h;
   // ---- vleugels ----
-  bx(dark, 0, 0, gy + 0.6, len + 0.8, dep + 0.8, 1.2); // sokkel
+  slab(dark, 0, 0, gy + 0.6, len + 0.8, dep + 0.8, 1.2); // sokkel
   for (const e of [1, -1]) { const w0 = e * (cw / 2), w1 = e * (len / 2), am = (w0 + w1) / 2, L = Math.abs(w1 - w0);
     bx(wallM, am, 0, gy + H / 2, L, dep, H);
-    for (const [y, t] of [[1.2, 0.3], [H * 0.47, 0.4], [H - 0.4, 0.8]]) bx(stone, am, 0, gy + y, L + 0.35, dep + 0.35, t);
+    for (const [y, t] of [[1.2, 0.3], [H * 0.47, 0.4], [H - 0.4, 0.8]]) slab(stone, am, 0, gy + y, L + 0.35, dep + 0.35, t);
     bx(stone, am, 0, gy + H + 0.1, L + 0.6, dep + 0.6, 0.25); B.add(roofM, place(mansard(0, gy + H, 0, L, dep, o.roofH ?? 6, 0.55), am, 0));
     // dakkapellen
     for (let a = Math.min(w0, w1) + 3; a <= Math.max(w0, w1) - 3; a += 5.2) for (const dsg of [1, -1]) { const d = dsg * (dep / 2 - 0.6);
@@ -51,7 +53,7 @@ export function buildHistoric40(B, sv, o) {
         if (o.balcony && k % 2 === 0) { bx(stone, a, dF + dsg * 0.6, gy + H * 0.47 + 0.85, 2.4, 1.0, 0.18); for (let i = -1; i <= 1; i += 0.25) { const [x, z] = P(a + i, dF + dsg * 1.0); B.cyl(stone, x, gy + H * 0.47 + 1.35, z, 0.06, 0.06, 0.8, 6); } bx(stone, a, dF + dsg * 1.0, gy + H * 0.47 + 1.8, 2.4, 0.15, 0.12); } } }
   }
   // ---- middenhal / middenpaviljoen ----
-  const cd = dep + 4; bx(wallM, 0, 0, gy + cH / 2, cw, cd, cH); bx(stone, 0, 0, gy + cH - 0.4, cw + 0.6, cd + 0.6, 0.8); bx(dark, 0, 0, gy + 0.6, cw + 0.8, cd + 0.8, 1.2);
+  const cd = dep + 4; bx(wallM, 0, 0, gy + cH / 2, cw, cd, cH); bx(stone, 0, 0, gy + cH - 0.4, cw + 0.6, cd + 0.6, 0.8); slab(dark, 0, 0, gy + 0.6, cw + 0.8, cd + 0.8, 1.2);
   for (const e of [1, -1]) bx(stone, e * (cw / 2 - 0.7), 0, gy + cH / 2, 1.4, cd + 0.4, cH); // hoekpilasters
   for (const dsg of [1, -1]) { const dF = dsg * (cd / 2);
     // groot rondboogvenster met hal erachter, omlijsting, stijlen
@@ -122,7 +124,7 @@ export function buildModern40(B, sv, o) {
     for (let a = -len / 2 + 0.5; a <= len / 2; a += 3.0) bx(band, a, dF + dsg * 0.2, gy + hallH + (H - hallH) / 2, 0.35, 0.4, H - hallH - 0.6);
     for (let y = hallH + 0.9; y + 2 < H; y += 3.4) bx(band, 0, dF + dsg * 0.12, gy + y - 0.2, len, 0.25, 0.5);
     // beglaasde inkomhal met hal erachter, stijlen en luifel
-    bx(hall, 0, dF - dsg * 0.6, gy + hallH / 2, hallW - 1, 0.05, hallH - 0.6); bx(glaze, 0, dF, gy + hallH / 2, hallW, 0.04, hallH - 0.4);
+    if (!o.realHall) bx(hall, 0, dF - dsg * 0.6, gy + hallH / 2, hallW - 1, 0.05, hallH - 0.6); /* 10.0: met betreedbare hal (hall100) geen geschilderde achterwand */ bx(glaze, 0, dF, gy + hallH / 2, hallW, 0.04, hallH - 0.4);
     for (let a = -hallW / 2; a <= hallW / 2 + 1e-6; a += hallW / 12) bx(frame, a, dF + dsg * 0.06, gy + hallH / 2, 0.14, 0.14, hallH - 0.4);
     bx(frame, 0, dF + dsg * 0.06, gy + 3.0, hallW, 0.14, 0.12);
     bx(colorMat(0xe1e2e2, 0.6), 0, dF + dsg * 3.5, gy + 4.6, hallW + 12, 7, 0.4); bx(steel, 0, dF + dsg * 7, gy + 4.45, hallW + 12.2, 0.12, 0.6);
