@@ -1,4 +1,5 @@
 import { leafFactor } from '../weather/weather5.js';
+import { loadInteriorKit } from '../trains/interiorKit.js';
 import { roomFor } from '../audio/acoustics.js';
 import { room98, trackContext, trackEvents, axleOffsets } from '../audio/soundEngine2.js';
 import { coastFactor, birdFactor } from '../audio/ambience.js';
@@ -128,6 +129,7 @@ export class Game {
     Route.overridesFor = (id) => { try { return JSON.parse(localStorage.getItem('rw.speedOverrides.' + id) || 'null'); } catch { return null; } }; // Route Speed Editor (lokaal)
     this.route = new Route(D.route); this.speedMode = settings.speedMode || 'balanced'; this.infra = new Infra(this.route); this.ilk = new Interlocking(this.infra);
     this.ctx = { route: this.route, infra: this.infra, ilk: this.ilk, drops: buildDrops(this.route), tsr: [], adhesion: 1 };
+    await Promise.race([loadInteriorKit(), new Promise(r => setTimeout(r, 6000))]); // 10.0: interieurkit (Blender) vóór de eerste interieurs
     this.catalog = makeCatalog(D.trains); progress(0.15, t('load.timetable'));
     // 9.2 Network 3.0: berijdbare zijsporen (alleen met echte wisselaansluiting), wissels, opgestelde wagens
     this.net = new SidingNet(this.route); this.net.placeCuts(undefined, (c) => this.catalog.carLengths?.[c]); this.ctx.net = this.net; this.infra.net = this.net; this.cutViews = new Map();

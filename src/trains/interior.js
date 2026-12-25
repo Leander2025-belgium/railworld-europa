@@ -4,6 +4,7 @@ import * as THREE from 'three';
 import { Batch } from '../rendering/geo.js';
 import { canvasTexture } from '../rendering/textures.js';
 import { mulberry } from '../core/util.js';
+import { kitReady, addKitSeats, addKitRacks, addKitCeiling, addKitFrames, seatKind } from './interiorKit.js';
 
 const M = {};
 const m = (k, o) => M[k] || (M[k] = new THREE.MeshStandardMaterial(o));
@@ -27,6 +28,7 @@ export function buildInterior(T, train, carIndex, opts = {}) {
   const glassM = m('iglass', { color: 0x9ec4dd, transparent: true, opacity: 0.12, roughness: 0.05, depthWrite: false, side: THREE.DoubleSide });
   const tableM = m('table', { color: 0x9a8a72, roughness: 0.6 });
   const lightM = m('ilight', { color: 0xffffff, emissive: 0xfff6e4, emissiveIntensity: 1.6 });
+  const KITON = kitReady() && opts.kit !== false, kitSeats = [], kitRacks = [], kitCeil = [], kitFrames = []; // 10.0 Train Experience 5.0: Blender-interieurkit
   const col = [], floors = [], inter = [], seats = []; const block = (cx, cz, sx, sz, y0 = fy, y1 = ceil, tag) => { col.push({ x0: cx - sx / 2, x1: cx + sx / 2, z0: cz - sz / 2, z1: cz + sz / 2, y0, y1, tag }); };
   const decks = T.deck2 ? [{ y: fy, top: by + 2.05, lo: true }, { y: by + 2.25, top: ceil, lo: false }] : [{ y: fy, top: ceil }];
   const vest = T.deck2 ? 6.6 : 0; // dubbeldeks: einde-portalen boven draaistellen
@@ -39,15 +41,18 @@ export function buildInterior(T, train, carIndex, opts = {}) {
       for (const e of [1, -1]) { const xc = e * ((b - a) / 2 - 1.3); B.box(floorM, xc, d.y - 0.03, (-hw + 0.35) / 2, 2.6, 0.06, hw + 0.35); }
     } else B.box(floorM, (a + b) / 2, d.y - 0.03, 0, b - a, 0.06, hw * 2);
     if (!T.deck2 || !d.lo) B.box(ceilM, (a + b) / 2, d.top + 0.03, 0, b - a, 0.06, hw * 2);
+    if (KITON && (!T.deck2 || !d.lo)) for (let x = a + 0.5; x < b; x += 1) kitCeil.push({ x: Math.min(x, b - 0.5), y: d.top - 0.005, hw: hw - 0.02 });
     for (const sd of [1, -1]) {
       B.box(wallM, (a + b) / 2, (d.y + winY0(d)) / 2, sd * hw, b - a, winY0(d) - d.y, 0.06);
       B.box(wallM, (a + b) / 2, (winY1(d) + d.top) / 2, sd * hw, b - a, d.top - winY1(d), 0.06);
       for (let x = a; x <= b + 0.01; x += 1.9) B.box(wallM, x, (winY0(d) + winY1(d)) / 2, sd * hw, 0.3, winY1(d) - winY0(d), 0.08);
+      if (KITON) for (let x = a; x + 1.9 <= b + 0.01; x += 1.9) kitFrames.push({ x: x + 0.95, y: (winY0(d) + winY1(d)) / 2, z: sd * (hw - 0.03), side: sd, w: 1.54, h: winY1(d) - winY0(d) - 0.06 });
       const gl = new THREE.Mesh(new THREE.PlaneGeometry(b - a, winY1(d) - winY0(d)), glassM); gl.position.set((a + b) / 2, (winY0(d) + winY1(d)) / 2, sd * (hw + 0.03)); g.add(gl);
-      if (d.top - d.y > 2) B.box(m('rack', { color: 0xbfc6cc, roughness: 0.4, metalness: 0.5, transparent: true, opacity: 0.85 }), (a + b) / 2, winY1(d) + 0.15, sd * (hw - 0.25), b - a, 0.03, 0.42);
+      if (d.top - d.y > 2 && KITON) { for (let x = a + 0.5; x < b - 0.2; x += 1) kitRacks.push({ x: Math.min(x, b - 0.5), y: winY1(d) + 0.12, z: sd * (hw - 0.02), side: sd }); }
+      else if (d.top - d.y > 2) B.box(m('rack', { color: 0xbfc6cc, roughness: 0.4, metalness: 0.5, transparent: true, opacity: 0.85 }), (a + b) / 2, winY1(d) + 0.15, sd * (hw - 0.25), b - a, 0.03, 0.42);
       block((a + b) / 2, sd * (hw + 0.05), b - a, 0.2);
     }
-    for (const sd of [1, -1]) B.box(lightM, (a + b) / 2, d.top - 0.005, sd * 0.5, b - a, 0.01, 0.14);
+    if (!KITON) for (const sd of [1, -1]) B.box(lightM, (a + b) / 2, d.top - 0.005, sd * 0.5, b - a, 0.01, 0.14);
     floors.push({ x0: a, x1: b, z0: -hw, z1: hw, y: d.y, deck: d.lo ? 0 : 1 });
   }
   if (T.deck2) { // portalen + trappen
@@ -90,8 +95,9 @@ export function buildInterior(T, train, carIndex, opts = {}) {
   };
   const addSeat = (x, z, f, cls, yb = fy) => { // zonder opgegeven hoogte: vloer van dit rijtuig (v4-fout: NaN in restaurant- en coupérijtuigen)
     const w = cls === 1 ? 0.6 : 0.47;
-    B.box(seatM, x, yb + 0.45, z, 0.5, 0.12, w); B.box(seatM, x - f * 0.25, yb + 0.85, z, 0.1, 0.72, w); B.box(darkM, x, yb + 0.22, z, 0.3, 0.44, 0.1);
-    B.box(m('hrest', { color: 0xeeeeee, roughness: 0.9 }), x - f * 0.26, yb + 1.15, z, 0.08, 0.14, w * 0.6);
+    if (KITON) kitSeats.push({ x, y: yb, z, f, kind: seatKind(type, cls), color: SEAT[type] || 0x445566, w: cls === 1 ? 1.05 : 1 });
+    else { B.box(seatM, x, yb + 0.45, z, 0.5, 0.12, w); B.box(seatM, x - f * 0.25, yb + 0.85, z, 0.1, 0.72, w); B.box(darkM, x, yb + 0.22, z, 0.3, 0.44, 0.1);
+    B.box(m('hrest', { color: 0xeeeeee, roughness: 0.9 }), x - f * 0.26, yb + 1.15, z, 0.08, 0.14, w * 0.6); }
     seats.push({ x, z, face: f, cls, y: yb, no: seatNo++, occupied: false });
     col.push({ x0: x - 0.3, x1: x + 0.3, z0: z - w / 2, z1: z + w / 2, y0: yb, y1: yb + 1.2, tag: 'seat' });
   };
@@ -114,7 +120,7 @@ export function buildInterior(T, train, carIndex, opts = {}) {
   const lampM = m('readlamp', { color: 0xfff6e0, emissive: 0xffe9c0, emissiveIntensity: 1.2 }), leatherM = m('leather1', { color: 0x3a3d44, roughness: 0.45, metalness: 0.05 }), clothM = m('cloth', { color: 0xf4f1ea, roughness: 0.9 }), woodM = m('iwood', { color: 0x8a6448, roughness: 0.5 });
   const firstClass = (xa, xb) => { // tapijt, leren armleuningen, leeslampjes, glazen scheidingswand met schuifdeur
     B.box(m('carpet1', { color: 0x4a2f2f, roughness: 1 }), (xa + xb) / 2, fy + 0.003, 0, xb - xa, 0.01, hw * 2 - 0.1);
-    for (const st of seats.filter(q => q.cls === 1)) { for (const sd of [-1, 1]) B.box(leatherM, st.x, st.y + 0.62, st.z + sd * 0.33, 0.46, 0.06, 0.07); B.box(lampM, st.x - st.face * 0.1, ceil - 0.08, Math.sign(st.z || 1) * (hw - 0.45), 0.12, 0.02, 0.12); B.box(leatherM, st.x - st.face * 0.29, st.y + 0.85, st.z, 0.04, 0.6, 0.5); }
+    for (const st of seats.filter(q => q.cls === 1)) { if (KITON) { B.box(lampM, st.x - st.face * 0.1, ceil - 0.08, Math.sign(st.z || 1) * (hw - 0.45), 0.12, 0.02, 0.12); continue; } for (const sd of [-1, 1]) B.box(leatherM, st.x, st.y + 0.62, st.z + sd * 0.33, 0.46, 0.06, 0.07); B.box(lampM, st.x - st.face * 0.1, ceil - 0.08, Math.sign(st.z || 1) * (hw - 0.45), 0.12, 0.02, 0.12); B.box(leatherM, st.x - st.face * 0.29, st.y + 0.85, st.z, 0.04, 0.6, 0.5); }
     B.box(glassM, xa - 0.15, (fy + ceil) / 2, -(hw / 2 + 0.25), 0.03, ceil - fy, hw - 0.5); B.box(glassM, xa - 0.15, (fy + ceil) / 2, hw / 2 + 0.25, 0.03, ceil - fy, hw - 0.5); B.box(metalM, xa - 0.15, ceil - 0.05, 0, 0.06, 0.06, hw * 2);
     sign('1', xa - 0.12, ceil - 0.25, 0, Math.PI / 2, 0.3, '#b8902a'); };
   const dining = (ca, cb, full) => { // tafelkleden, tafellampjes, koelvitrine, barkrukken, menubord
@@ -194,6 +200,7 @@ export function buildInterior(T, train, carIndex, opts = {}) {
   const scrM = new THREE.MeshBasicMaterial({ map: st, toneMapped: false });
   for (const d of decks) for (const [x, ry] of [[xa + 0.3, Math.PI / 2], [xb - 0.3, -Math.PI / 2]]) { const p = new THREE.Mesh(new THREE.PlaneGeometry(1.4, 0.24), scrM); p.position.set(x, d.top - 0.22, 0); p.rotation.y = ry; g.add(p); }
   B.build(g, { cast: false, receive: true });
+  if (KITON) { addKitSeats(g, kitSeats); addKitRacks(g, kitRacks); addKitCeiling(g, kitCeil); addKitFrames(g, kitFrames); }
   g.traverse(o => { if (o.isMesh) o.castShadow = false; });
   // 8.1: trapgat in de bovenvloer (anders blijft men boven 'zweven' en kan men de trap niet af)
   for (const r of floors) { if (!r.ramp) continue; const bot = Math.min(r.ramp.ya, r.ramp.yb), cut = { x0: r.x0 + 0.02, x1: r.x1 - 0.02, z0: r.z0 + 0.02, z1: r.z1 - 0.02 }; for (const f of floors) if (!f.ramp && f.y > bot + 0.3 && f.x0 < cut.x1 && f.x1 > cut.x0 && f.z0 < cut.z1 && f.z1 > cut.z0) (f.cuts ||= []).push(cut); }

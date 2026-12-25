@@ -8,6 +8,7 @@ import * as THREE from 'three';
 import { Batch } from '../rendering/geo.js';
 import { canvasTexture } from '../rendering/textures.js';
 import { pbrMaterial, applyInteriorUV, boxUV } from './interiorPBR.js';
+import { kitReady, addKitSeats } from './interiorKit.js';
 
 const MC = {}; const m = (k, o) => MC[k] || (MC[k] = new THREE.MeshStandardMaterial(o));
 // 9.6: gescande PBR-materialen (zitstof, vloer, leder; CC0 Poly Haven) – zonder fototexturen dezelfde kleur zonder kaarten
@@ -137,8 +138,9 @@ export function buildM7Interior(T, train, carIndex) {
   details(-vest0, vest0, yL, topL, hw, topL - 0.17); details(-lx, lx, yU, topU, hw - 0.2, null); /* bovendek: geen rek (bagage onder/tussen de zetels) */
   for (const [, a, b] of ends) details(Math.min(a, b), Math.max(a, b), yM, topM, hw, null);
   // ---------- stoelen als InstancedMesh ----------
-  const P = seatParts(); const parts = [[P.cushion, fab], [P.back, fab], [P.shell, shellM], [P.head, headM], [P.handle, steel], [P.leg, dark], [P.arm, dark]]; const mt = new THREE.Matrix4(), q = new THREE.Quaternion(), sc = new THREE.Vector3(1, 1, 1);
-  for (const [geo, mat] of parts) { const im = new THREE.InstancedMesh(geo, mat, seatTf.length); seatTf.forEach((s, i) => { q.setFromAxisAngle(new THREE.Vector3(0, 1, 0), s.f > 0 ? 0 : Math.PI); mt.compose(new THREE.Vector3(s.x, s.y, s.z), q, sc); im.setMatrixAt(i, mt); }); im.receiveShadow = true; g.add(im); }
+  if (kitReady()) addKitSeats(g, seatTf.map(s => ({ ...s, kind: first ? 'first' : 'reg', color: first ? 0x8a92a2 : 0x5292f4 }))); // 10.0: Blender-stoelen (M7: blauw 2e, grijs 1e klasse)
+  else { const P = seatParts(); const parts = [[P.cushion, fab], [P.back, fab], [P.shell, shellM], [P.head, headM], [P.handle, steel], [P.leg, dark], [P.arm, dark]]; const mt = new THREE.Matrix4(), q = new THREE.Quaternion(), sc = new THREE.Vector3(1, 1, 1);
+  for (const [geo, mat] of parts) { const im = new THREE.InstancedMesh(geo, mat, seatTf.length); seatTf.forEach((s, i) => { q.setFromAxisAngle(new THREE.Vector3(0, 1, 0), s.f > 0 ? 0 : Math.PI); mt.compose(new THREE.Vector3(s.x, s.y, s.z), q, sc); im.setMatrixAt(i, mt); }); im.receiveShadow = true; g.add(im); } }
   // informatieschermen (zelfde API als het standaardinterieur)
   const cv = document.createElement('canvas'); cv.width = 768; cv.height = 128; const st = new THREE.CanvasTexture(cv); st.colorSpace = THREE.SRGBColorSpace; const scrM = new THREE.MeshBasicMaterial({ map: st, toneMapped: false });
   for (const [x, y, ry] of [[-lx + 0.05, topL - 0.2, Math.PI / 2], [lx - 0.05, topL - 0.2, -Math.PI / 2], [-lx + 0.05, topU - 0.25, Math.PI / 2], [lx - 0.05, topU - 0.25, -Math.PI / 2]]) { const p = new THREE.Mesh(new THREE.PlaneGeometry(1.2, 0.2), scrM); p.position.set(x, y, -0.4); p.rotation.y = ry; g.add(p); }

@@ -1,6 +1,13 @@
 // Mensen-renderer: één InstancedMesh per lichaamsdeel voor alle personen (stations + treinen), met loop-/zitanimatie.
 import * as THREE from 'three';
 import { mulberry } from '../core/util.js';
+import { makeGLTFLoader } from '../rendering/gltf.js';
+
+// 10.0 Train Experience 5.0: lichaamsdelen uit Blender (tools/blender/people100.py, eigen werk CC0) met dezelfde draaipunten als
+// de procedurele delen hieronder; die blijven de terugval (tests zonder browser, laadfout). Handen zijn een apart instanced deel
+// (2 per persoon, huidskleur) zodat mouwen de kleding volgen.
+export const PEOPLE_GLB = 'assets/models/people/people100.glb';
+export const GLB_PARTS = { torso: 'torso', head: 'head', hair: 'hair', legL: 'leg', legR: 'leg', shinL: 'leg', shinR: 'leg', armL: 'arm', armR: 'arm', shoeL: 'shoe', shoeR: 'shoe', bag: 'bag', suitcase: 'suitcase', backpack: 'backpack' };
 
 const SKIN = [0xf1c9a5, 0xe0ac86, 0xc68a62, 0x8d5a3c, 0x5c3a24, 0xf6d7bc];
 const SHIRT = [0x2b4a7a, 0x8a2b2b, 0x3c6b3c, 0x444444, 0xd9a03a, 0x6a3d7a, 0xe0e0e0, 0x1f6f8b, 0xb5523a, 0x222831, 0x7d8b99, 0x9b7b5a, 0x203a2a, 0xc9c2b2];
@@ -18,16 +25,28 @@ function partGeos() {
   const bag = new THREE.BoxGeometry(0.34, 0.42, 0.14);
   const suitcase = new THREE.BoxGeometry(0.4, 0.55, 0.22); suitcase.translate(0, 0.3, 0);
   const backpack = new THREE.BoxGeometry(0.3, 0.42, 0.16);
-  return { torso, head, hair, legL: leg, legR: leg, shinL: leg, shinR: leg, armL: arm, armR: arm, shoeL: shoe, shoeR: shoe, bag, suitcase, backpack };
+  const hand = new THREE.SphereGeometry(0.045, 8, 6); hand.scale(0.8, 1.6, 0.55); hand.translate(0, -0.69, 0.012);
+  return { torso, head, hair, legL: leg, legR: leg, shinL: leg, shinR: leg, armL: arm, armR: arm, shoeL: shoe, shoeR: shoe, bag, suitcase, backpack, hand };
 }
 export class Crowd {
   constructor(scene, cap = 900) {
     this.cap = cap; this.people = []; this.free = []; const G = partGeos(); this.G = G;
     const mat = (rough = 0.85) => new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: rough, metalness: 0 });
     this.meshes = {};
-    for (const k of Object.keys(G)) { const im = new THREE.InstancedMesh(G[k], mat(k === 'head' ? 0.6 : 0.9), cap); im.count = 0; im.frustumCulled = false; im.castShadow = true; im.receiveShadow = false; im.instanceMatrix.setUsage(THREE.DynamicDrawUsage); scene.add(im); this.meshes[k] = im; }
+    for (const k of Object.keys(G)) { const im = new THREE.InstancedMesh(G[k], mat(k === 'head' || k === 'hand' ? 0.6 : 0.9), k === 'hand' ? cap * 2 : cap); im.count = 0; im.frustumCulled = false; im.castShadow = true; im.receiveShadow = false; im.instanceMatrix.setUsage(THREE.DynamicDrawUsage); scene.add(im); this.meshes[k] = im; }
     this._m = new THREE.Matrix4(); this._p = new THREE.Matrix4(); this._q = new THREE.Quaternion(); this._e = new THREE.Euler(); this._v = new THREE.Vector3(); this._s = new THREE.Vector3(); this._c = new THREE.Color();
+    this.glb = false; if (typeof window !== 'undefined' && typeof fetch !== 'undefined') this.loadGLB();
     this.rnd = mulberry(77); this.visible = 0; this.frame = 0; this.lod = { near: 35, mid: 90, midEvery: 2, farEvery: 4 }; this.stats = { full: 0, reused: 0, colors: 0 };
+  }
+  // 10.0: Blender-delen inladen en de geometrie van de bestaande InstancedMeshes vervangen (matrices/kleuren blijven geldig)
+  loadGLB(url = PEOPLE_GLB) {
+    return new Promise((res) => makeGLTFLoader().load(url, (gl) => {
+      const by = {}; gl.scene.traverse(o => { if (o.isMesh) by[o.name] = o.geometry; });
+      if (by.hair) by.hair = by.hair.clone().translate(0, -0.04, 0); // GLB-haar is t.o.v. het hoofdmidden gemodelleerd; het spel zet het haar 4 cm hoger
+      const want = { ...GLB_PARTS, hand: 'hand' }; if (!Object.values(want).every(n => by[n])) { res(false); return; }
+      for (const [k, n] of Object.entries(want)) { const im = this.meshes[k]; if (!im) continue; im.geometry = by[n]; if (by[n].attributes.color) { im.material.vertexColors = true; im.material.needsUpdate = true; } if (k === 'hair') im.material.side = THREE.DoubleSide; }
+      this.glb = true; res(true);
+    }, undefined, () => res(false)));
   }
   // nieuwe persoon (wereldcoördinaten)
   spawn(o = {}) {
@@ -73,10 +92,12 @@ export class Crowd {
         part('shoeL', 0.09, hip, 0, walk * 0.5, 0, 0x1a1a1a); part('shoeR', -0.09, hip, 0, -walk * 0.5, 0, 0x1a1a1a);
       }
       part('armL', 0.22, hip + 0.58, 0, sit ? -0.6 : -walk * 0.45, 0.08, p.shirt); part('armR', -0.22, hip + 0.58, 0, sit ? -0.6 : walk * 0.45, -0.08, p.shirt);
+      { const hm = M.hand; for (const [k, x, rx, rz, j] of [['armL', 0.22, sit ? -0.6 : -walk * 0.45, 0.08, 0], ['armR', -0.22, sit ? -0.6 : walk * 0.45, -0.08, 1]]) { mm.compose(v.set(x, hip + 0.58, 0), q.setFromEuler(e.set(rx, 0, rz)), s.set(1, 1, 1)); mm.premultiply(pm); hm.setMatrixAt(2 * n + j, mm); if (col) hm.setColorAt(2 * n + j, c.set(p.skin)); } }
       if (p.acc && !sit) { const k = p.acc; const i = nAcc[k]++; accSig += k[0]; if (k === 'suitcase') mm.compose(v.set(-0.38, 0, p.pose === 'walk' ? -0.35 : 0.1), q.identity(), s.set(1, 1, 1)); else if (k === 'bag') mm.compose(v.set(0.26, hip + 0.1, 0.05), q.identity(), s.set(1, 1, 1)); else mm.compose(v.set(0, hip + 0.38, -0.2), q.identity(), s.set(1, 1, 1)); mm.premultiply(pm); M[k].setMatrixAt(i, mm); M[k].setColorAt(i, c.set(p.accCol)); }
       n++;
     }
     for (const k of ['torso', 'head', 'hair', 'legL', 'legR', 'shinL', 'shinR', 'armL', 'armR', 'shoeL', 'shoeR']) { M[k].count = n; M[k].instanceMatrix.needsUpdate = true; if (M[k].instanceColor && anyCol) M[k].instanceColor.needsUpdate = true; }
+    M.hand.count = 2 * n; M.hand.instanceMatrix.needsUpdate = true; if (M.hand.instanceColor && anyCol) M.hand.instanceColor.needsUpdate = true;
     this._accSig = accSig;
     for (const k of ['bag', 'suitcase', 'backpack']) { M[k].count = nAcc[k]; M[k].instanceMatrix.needsUpdate = true; if (M[k].instanceColor) M[k].instanceColor.needsUpdate = true; }
     this.visible = n;
