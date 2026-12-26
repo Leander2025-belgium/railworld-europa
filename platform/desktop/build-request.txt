@@ -7,3 +7,4 @@
 2026-12-26 RC2-build 10.0.0-rc.2 opnieuw (Windows: ongeldige bestandsnaam hersteld)
 2026-12-26 RC2-build 10.0.0-rc.2 opnieuw (macOS: runner macos-latest)
 2026-12-26 RC2-build opnieuw (macOS: .app dynamisch zoeken)
+2026-12-26 RC2-build opnieuw (macOS-rooktest via Metal + GPU-diagnose)

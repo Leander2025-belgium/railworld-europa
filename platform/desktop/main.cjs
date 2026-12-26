@@ -29,7 +29,9 @@ const PLATFORM_ID = process.platform === 'win32' ? 'windows-x64' : process.env.A
 if (process.env.RW_USER_DATA) app.setPath('userData', process.env.RW_USER_DATA);
 
 // Software-rendering (SwiftShader) voor pc's/CI-runners zonder bruikbare GPU: --software-gl of RW_SOFTWARE_GL=1 (de rooktest zet het zelf aan).
-if (SMOKE || ARGS.includes('--software-gl') || process.env.RW_SOFTWARE_GL === '1') { app.commandLine.appendSwitch('use-angle', 'swiftshader'); app.commandLine.appendSwitch('enable-unsafe-swiftshader'); }
+if ((SMOKE && process.platform !== 'darwin') || ARGS.includes('--software-gl') || process.env.RW_SOFTWARE_GL === '1') { /* macOS: rooktest via Metal (ook in de VM van de runner) */ app.commandLine.appendSwitch('use-angle', 'swiftshader'); app.commandLine.appendSwitch('enable-unsafe-swiftshader'); app.commandLine.appendSwitch('ignore-gpu-blocklist'); }
+// RC2: GPU-procesuitval vastleggen voor de rooktest-diagnose (macOS-runners hebben geen GPU-versnelling)
+const GPU_GONE = []; app.on('child-process-gone', (_e, d) => { if (GPU_GONE.length < 5) GPU_GONE.push({ type: d.type, reason: d.reason, exitCode: d.exitCode }); });
 protocol.registerSchemesAsPrivileged([{ scheme: 'rw', privileges: { standard: true, secure: true, supportFetchAPI: true, stream: true, corsEnabled: true } }]);
 app.commandLine.appendSwitch('enable-unsafe-webgpu');
 if (!SMOKE && !app.requestSingleInstanceLock()) app.quit();
@@ -156,8 +158,9 @@ async function smoke() {
       else { // zonder server en zonder licentie: de spelcode moet starten en pas bij de eerste (betaalde) route stoppen met 401 – meer kan het installatiepakket alleen niet
         const t0 = Date.now(); let ok = false; while (Date.now() - t0 < 120000) { ok = consoleLog.some(m => /data\/routes\/[\w-]+\.json: HTTP 40[13]/.test(m)) && (await js(`!!document.querySelector('script[src="src/main.js"]') && document.querySelector('#menu').offsetHeight > 0`)); if (ok) break; await new Promise(r => setTimeout(r, 1000)); }
         step('spelcode gestart; zonder licentie stopt het laden bij de betaalde route (zoals bedoeld)', ok, ok ? `${Math.round((Date.now() - t0) / 1000)} s` : consoleLog.slice(-3).join(' | ').slice(0, 300));
-        const gl = await js(`(() => { const c = document.createElement('canvas'); const g = c.getContext('webgl2'); return g ? g.getParameter(g.VERSION) : null })()`); step('WebGL2-context', !!gl, gl); }
-      const gpu = app.getGPUFeatureStatus(); step('GPU-status gelezen', true, { webgl2: gpu.webgl2, webgpu: gpu.webgpu });
+        const gl = await js(`(() => { const c = document.createElement('canvas'); const g = c.getContext('webgl2'); if (!g) return null; const d = g.getExtension('WEBGL_debug_renderer_info'); return g.getParameter(g.VERSION) + ' | ' + (d ? g.getParameter(d.UNMASKED_RENDERER_WEBGL) : '?') })()`); step('WebGL2-context', !!gl, gl); }
+      const gpu = app.getGPUFeatureStatus(); step('GPU-status gelezen', true, { webgl2: gpu.webgl2, webgpu: gpu.webgpu, all: gpu });
+      try { const gi = await app.getGPUInfo('basic'); step('GPU-info (diagnose)', true, { gpuDevice: gi.gpuDevice, machineModelName: gi.machineModelName, procGone: GPU_GONE }); } catch (e) { step('GPU-info (diagnose)', true, { error: String(e?.message || e), procGone: GPU_GONE }); }
       const png = await w.webContents.capturePage(); if (SMOKE_OUT) fs.writeFileSync(SMOKE_OUT.replace(/\.json$/, '') + '.png', png.toPNG()); step('schermafbeelding', !png.isEmpty());
     } catch (e) { step('uitzondering', false, String(e && e.message || e)); }
     finish();
