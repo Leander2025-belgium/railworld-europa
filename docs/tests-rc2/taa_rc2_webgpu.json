@@ -1,0 +1,57 @@
+{
+ "on": {
+  "stats": {
+   "backend": "RendererGPU",
+   "taaWebGL": false,
+   "taaWebGPU": true,
+   "frames": null,
+   "calls": [
+    978,
+    980,
+    982,
+    984,
+    986,
+    988
+   ]
+  },
+  "errors": [
+   "RangeError: Failed to execute 'createBuffer' on 'GPUDevice': createBuffer failed, size (7680) is too large for the implementation when mappedAtCreation == true\n    at WebGPUAttributeUtils.createAttribute (http://localhost:7777/vendor/three/three.webgpu.js:45877:20)\n    at WebGPUBackend.createAttribu",
+   "RangeError: Failed to execute 'createBuffer' on 'GPUDevice': createBuffer failed, size (24192) is too large for the implementation when mappedAtCreation == true\n    at WebGPUAttributeUtils.createAttribute (http://localhost:7777/vendor/three/three.webgpu.js:45877:20)\n    at WebGPUBackend.createAttrib",
+   "RangeError: Failed to execute 'createBuffer' on 'GPUDevice': createBuffer failed, size (39360) is too large for the implementation when mappedAtCreation == true\n    at WebGPUAttributeUtils.createAttribute (http://localhost:7777/vendor/three/three.webgpu.js:45877:20)\n    at WebGPUBackend.createAttrib",
+   "RangeError: Failed to execute 'createBuffer' on 'GPUDevice': createBuffer failed, size (39360) is too large for the implementation when mappedAtCreation == true\n    at WebGPUAttributeUtils.createAttribute (http://localhost:7777/vendor/three/three.webgpu.js:45877:20)\n    at WebGPUBackend.createAttrib",
+   "RangeError: Failed to execute 'createBuffer' on 'GPUDevice': createBuffer failed, size (39360) is too large for the implementation when mappedAtCreation == true\n    at WebGPUAttributeUtils.createAttribute (http://localhost:7777/vendor/three/three.webgpu.js:45877:20)\n    at WebGPUBackend.createAttrib"
+  ]
+ },
+ "off": {
+  "stats": {
+   "backend": "RendererGPU",
+   "taaWebGL": false,
+   "taaWebGPU": false,
+   "frames": null,
+   "calls": [
+    979,
+    981,
+    983,
+    985,
+    987,
+    989
+   ]
+  },
+  "errors": [
+   "RangeError: Failed to execute 'createBuffer' on 'GPUDevice': createBuffer failed, size (7680) is too large for the implementation when mappedAtCreation == true\n    at WebGPUAttributeUtils.createAttribute (http://localhost:7777/vendor/three/three.webgpu.js:45877:20)\n    at WebGPUBackend.createAttribu",
+   "RangeError: Failed to execute 'createBuffer' on 'GPUDevice': createBuffer failed, size (24192) is too large for the implementation when mappedAtCreation == true\n    at WebGPUAttributeUtils.createAttribute (http://localhost:7777/vendor/three/three.webgpu.js:45877:20)\n    at WebGPUBackend.createAttrib",
+   "RangeError: Failed to execute 'createBuffer' on 'GPUDevice': createBuffer failed, size (39360) is too large for the implementation when mappedAtCreation == true\n    at WebGPUAttributeUtils.createAttribute (http://localhost:7777/vendor/three/three.webgpu.js:45877:20)\n    at WebGPUBackend.createAttrib",
+   "RangeError: Failed to execute 'createBuffer' on 'GPUDevice': createBuffer failed, size (39360) is too large for the implementation when mappedAtCreation == true\n    at WebGPUAttributeUtils.createAttribute (http://localhost:7777/vendor/three/three.webgpu.js:45877:20)\n    at WebGPUBackend.createAttrib",
+   "RangeError: Failed to execute 'createBuffer' on 'GPUDevice': createBuffer failed, size (39360) is too large for the implementation when mappedAtCreation == true\n    at WebGPUAttributeUtils.createAttribute (http://localhost:7777/vendor/three/three.webgpu.js:45877:20)\n    at WebGPUBackend.createAttrib"
+  ]
+ },
+ "checks": {
+  "taaActive": true,
+  "taaOffWorks": true,
+  "noErrors": false,
+  "drawCallsOn": 984,
+  "drawCallsOff": 985,
+  "extraCallsLe3": true
+ },
+ "pass": false
+}

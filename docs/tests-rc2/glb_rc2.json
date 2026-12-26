@@ -1,0 +1,6182 @@
+{
+ "summary": {
+  "files": 363,
+  "withErrors": 0,
+  "carModels": 363,
+  "carModelsWith3Lods": 363,
+  "noLods": []
+ },
+ "files": [
+  {
+   "file": "arriva_gtw/linte.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 42400,
+   "lod": [
+    28904,
+    6412,
+    4108
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "avanti_390/icete.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 46520,
+   "lod": [
+    33248,
+    6468,
+    3828
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "avanti_390/icetm.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 35688,
+   "lod": [
+    24512,
+    4976,
+    3224
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "br185/br185.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 4,
+   "materials": 19,
+   "tris": 47116,
+   "lod": [
+    32644,
+    7368,
+    4488
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "br187/br187.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 4,
+   "materials": 19,
+   "tris": 49660,
+   "lod": [
+    33620,
+    8152,
+    5272
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "br193/br193.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 28,
+   "materials": 14,
+   "tris": 109844,
+   "lod": [
+    98188,
+    9760,
+    988
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "br423/sbe.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 42464,
+   "lod": [
+    29032,
+    6284,
+    4172
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "br423/sbm.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 30432,
+   "lod": [
+    21000,
+    3744,
+    2712
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "cd_380/ec_a.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 35272,
+   "lod": [
+    24320,
+    4936,
+    3040
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "cd_380/ec_b.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 35272,
+   "lod": [
+    24320,
+    4936,
+    3040
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "cd_380/taurus.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 4,
+   "materials": 19,
+   "tris": 47768,
+   "lod": [
+    33000,
+    7516,
+    4636
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "cd_471/kisse.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 52116,
+   "lod": [
+    35620,
+    8152,
+    5368
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "cd_471/kissm.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 39952,
+   "lod": [
+    27336,
+    5672,
+    3968
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "cd_660/kisse.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 51876,
+   "lod": [
+    35428,
+    8152,
+    5320
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "cd_660/kissm.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 39952,
+   "lod": [
+    27336,
+    5672,
+    3968
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "cd_754/br101.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 4,
+   "materials": 19,
+   "tris": 47116,
+   "lod": [
+    32420,
+    7432,
+    4648
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "cd_754/ic_b.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 35272,
+   "lod": [
+    24320,
+    4936,
+    3040
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "cd_810/linte.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 44468,
+   "lod": [
+    29476,
+    7256,
+    4760
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "cd_844/linte.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 45240,
+   "lod": [
+    30384,
+    7164,
+    4716
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "cd_railjet/ec_a.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 35272,
+   "lod": [
+    24320,
+    4936,
+    3040
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "cd_railjet/ec_b.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 35272,
+   "lod": [
+    24320,
+    4936,
+    3040
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "cd_railjet/ec_bistro.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 31864,
+   "lod": [
+    22208,
+    4144,
+    2536
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "cd_railjet/ic_ctrl.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 50580,
+   "lod": [
+    34356,
+    8112,
+    5136
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "cd_railjet/taurus.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 4,
+   "materials": 19,
+   "tris": 47768,
+   "lod": [
+    33000,
+    7516,
+    4636
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "cd_regiopanter/tl2e.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 48864,
+   "lod": [
+    33256,
+    7756,
+    4876
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "cd_regiopanter/tl2m.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 35504,
+   "lod": [
+    24328,
+    4952,
+    3248
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "cfl_4000/br146.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 4,
+   "materials": 19,
+   "tris": 47968,
+   "lod": [
+    33176,
+    7528,
+    4648
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "cfl_4000/dosto.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 41120,
+   "lod": [
+    28232,
+    5832,
+    4080
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "cfl_4000/dosto_ctrl.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 54528,
+   "lod": [
+    37160,
+    8636,
+    5756
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "cfl_coradia/core.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 42440,
+   "lod": [
+    28592,
+    6540,
+    4332
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "cfl_coradia/corm.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 29232,
+   "lod": [
+    20168,
+    3608,
+    2480
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "cfl_kiss/kisse.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 51876,
+   "lod": [
+    35428,
+    8152,
+    5320
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "cfl_kiss/kissm.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 40048,
+   "lod": [
+    27336,
+    5768,
+    3968
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "coradia/core.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 42400,
+   "lod": [
+    28904,
+    6412,
+    4108
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "coradia/corm.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 29232,
+   "lod": [
+    20168,
+    3608,
+    2480
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "db_br110/br101.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 4,
+   "materials": 19,
+   "tris": 46636,
+   "lod": [
+    32260,
+    7272,
+    4488
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "db_br110/nwagen.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 30368,
+   "lod": [
+    21176,
+    3912,
+    2304
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "db_br111/br101.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 4,
+   "materials": 19,
+   "tris": 46828,
+   "lod": [
+    32452,
+    7272,
+    4488
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "db_br111/nwagen.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 30368,
+   "lod": [
+    21176,
+    3912,
+    2304
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "db_br120/br101.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 4,
+   "materials": 19,
+   "tris": 46904,
+   "lod": [
+    32456,
+    7356,
+    4476
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "db_br120/ic_a.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 35272,
+   "lod": [
+    24320,
+    4936,
+    3040
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "db_br120/ic_b.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 35272,
+   "lod": [
+    24320,
+    4936,
+    3040
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "db_br140/br185.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 4,
+   "materials": 19,
+   "tris": 47116,
+   "lod": [
+    32644,
+    7368,
+    4488
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "db_br143/br146.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 4,
+   "materials": 19,
+   "tris": 47308,
+   "lod": [
+    32612,
+    7432,
+    4648
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "db_br143/dosto.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 41120,
+   "lod": [
+    28232,
+    5832,
+    4080
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "db_br143/dosto_ctrl.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 54528,
+   "lod": [
+    37160,
+    8636,
+    5756
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "db_br1462/tl2e.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 45240,
+   "lod": [
+    30384,
+    7164,
+    4716
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "db_br1462/tl2m.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 26288,
+   "lod": [
+    18184,
+    2984,
+    2144
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "db_br147/br146.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 4,
+   "materials": 19,
+   "tris": 49660,
+   "lod": [
+    33620,
+    8152,
+    5272
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "db_br147/dosto_ctrl.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 54528,
+   "lod": [
+    37160,
+    8636,
+    5756
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "db_br147/dosto_ic.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 41120,
+   "lod": [
+    28232,
+    5832,
+    4080
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "db_br152/br185.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 4,
+   "materials": 19,
+   "tris": 47308,
+   "lod": [
+    32836,
+    7368,
+    4488
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "db_br155/br185.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 4,
+   "materials": 19,
+   "tris": 48076,
+   "lod": [
+    33188,
+    7624,
+    4648
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "db_br232/br185.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 4,
+   "materials": 19,
+   "tris": 47288,
+   "lod": [
+    32840,
+    7356,
+    4476
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "db_br420/mire.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 48400,
+   "lod": [
+    33000,
+    7532,
+    4892
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "db_br420/mirm.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 32512,
+   "lod": [
+    22344,
+    4328,
+    2864
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "db_br425/mire.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 45256,
+   "lod": [
+    30288,
+    7100,
+    4892
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "db_br425/mirm.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 29040,
+   "lod": [
+    19976,
+    3608,
+    2480
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "db_br426/mire.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 45256,
+   "lod": [
+    30288,
+    7100,
+    4892
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "db_br445/kisse.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 52764,
+   "lod": [
+    35628,
+    8448,
+    5712
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "db_br445/kissm.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 40096,
+   "lod": [
+    27528,
+    5672,
+    3920
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "db_br481/sbe.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 45120,
+   "lod": [
+    30824,
+    6812,
+    4508
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "db_br612/linte.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 50280,
+   "lod": [
+    33616,
+    8308,
+    5380
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "db_br628/linte.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 47440,
+   "lod": [
+    31464,
+    7868,
+    5132
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "db_br642/linte.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 43824,
+   "lod": [
+    29800,
+    6772,
+    4276
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "db_br650/linte.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 48864,
+   "lod": [
+    33256,
+    7756,
+    4876
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "db_et403/icete.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 50252,
+   "lod": [
+    33836,
+    8160,
+    5280
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "db_et403/icetm.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 37736,
+   "lod": [
+    25984,
+    5336,
+    3440
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "db_ice_l/ice3e.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 43048,
+   "lod": [
+    30880,
+    5748,
+    3444
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "db_ice_l/ice3m.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 26520,
+   "lod": [
+    18368,
+    3008,
+    2168
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "desirohc/dhce.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 50016,
+   "lod": [
+    34088,
+    7892,
+    5060
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "desirohc/dhcm.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 40976,
+   "lod": [
+    28040,
+    5832,
+    4128
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "dsb_et/mire.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 41472,
+   "lod": [
+    28520,
+    5924,
+    4052
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "dsb_et/mirm.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 24448,
+   "lod": [
+    16968,
+    2648,
+    1856
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "dsb_ic3/core.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 38000,
+   "lod": [
+    26104,
+    5468,
+    3452
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "dsb_ic3/corm.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 24496,
+   "lod": [
+    17160,
+    2552,
+    1808
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "dsb_ic4/linte.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 45240,
+   "lod": [
+    30384,
+    7164,
+    4716
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "dsb_ir4/core.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 38000,
+   "lod": [
+    26104,
+    5468,
+    3452
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "dsb_ir4/corm.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 24496,
+   "lod": [
+    17160,
+    2552,
+    1808
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "dsb_me/br146.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 4,
+   "materials": 19,
+   "tris": 48028,
+   "lod": [
+    33412,
+    7464,
+    4536
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "dsb_me/dosto.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 41120,
+   "lod": [
+    28232,
+    5832,
+    4080
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "dsb_me/dosto_ctrl.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 54528,
+   "lod": [
+    37160,
+    8636,
+    5756
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "dsb_me_dd/core.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 49144,
+   "lod": [
+    32912,
+    8044,
+    5212
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "dsb_me_dd/corm.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 35792,
+   "lod": [
+    24520,
+    5048,
+    3248
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "ec/br193.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 4,
+   "materials": 19,
+   "tris": 47308,
+   "lod": [
+    32836,
+    7368,
+    4488
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "ec/ec_a.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 35272,
+   "lod": [
+    24320,
+    4936,
+    3040
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "ec/ec_b.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 35272,
+   "lod": [
+    24320,
+    4936,
+    3040
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "ec/ec_bistro.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 31864,
+   "lod": [
+    22208,
+    4144,
+    2536
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "eurostar/e320b.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 32,
+   "materials": 13,
+   "tris": 52938,
+   "lod": [
+    46148,
+    5244,
+    532
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "eurostar/e320e.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 36,
+   "materials": 15,
+   "tris": 68604,
+   "lod": [
+    60734,
+    6026,
+    830
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "eurostar/e320m.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 32,
+   "materials": 13,
+   "tris": 52938,
+   "lod": [
+    46148,
+    5244,
+    532
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "eurostar_e300/ice3e.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 43048,
+   "lod": [
+    30880,
+    5748,
+    3444
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "eurostar_e300/ice3m.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 31128,
+   "lod": [
+    21440,
+    3992,
+    2720
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "flirt/flre.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 44064,
+   "lod": [
+    29992,
+    6772,
+    4324
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "flirt/flrm.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 4,
+   "materials": 19,
+   "tris": 27096,
+   "lod": [
+    18760,
+    3472,
+    2248
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "fs_e402b/br101.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 4,
+   "materials": 19,
+   "tris": 47116,
+   "lod": [
+    32644,
+    7368,
+    4488
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "fs_e402b/ec_a.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 35272,
+   "lod": [
+    24320,
+    4936,
+    3040
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "fs_e402b/ec_b.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 35272,
+   "lod": [
+    24320,
+    4936,
+    3040
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "fs_e464/br146.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 4,
+   "materials": 19,
+   "tris": 46444,
+   "lod": [
+    32068,
+    7272,
+    4488
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "fs_e464/dosto.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 41120,
+   "lod": [
+    28232,
+    5832,
+    4080
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "fs_e464/dosto_ctrl.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 54528,
+   "lod": [
+    37160,
+    8636,
+    5756
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "fs_etr1000/ice3b.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 35928,
+   "lod": [
+    24704,
+    4976,
+    3272
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "fs_etr1000/ice3e.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 45884,
+   "lod": [
+    32684,
+    6432,
+    3792
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "fs_etr1000/ice3m.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 35928,
+   "lod": [
+    24704,
+    4976,
+    3272
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "fs_etr450/icete.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 49464,
+   "lod": [
+    35232,
+    7092,
+    4164
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "fs_etr450/icetm.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 37352,
+   "lod": [
+    25600,
+    5336,
+    3440
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "fs_etr500/ice3e.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 41624,
+   "lod": [
+    29984,
+    5388,
+    3276
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "fs_etr500/ice3m.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 37544,
+   "lod": [
+    25792,
+    5336,
+    3440
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "fs_etr610/icete.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 47828,
+   "lod": [
+    34148,
+    6720,
+    3984
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "fs_etr610/icetm.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 35928,
+   "lod": [
+    24704,
+    4976,
+    3272
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "fs_etr700/ice3e.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 48040,
+   "lod": [
+    34336,
+    6732,
+    3996
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "fs_etr700/ice3m.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 35928,
+   "lod": [
+    24704,
+    4976,
+    3272
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "fs_jazz/core.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 43768,
+   "lod": [
+    29488,
+    6804,
+    4500
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "fs_jazz/corm.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 29040,
+   "lod": [
+    19976,
+    3608,
+    2480
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "fs_minuetto/core.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 39648,
+   "lod": [
+    27112,
+    5788,
+    3772
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "fs_minuetto/corm.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 28848,
+   "lod": [
+    19784,
+    3608,
+    2480
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "fs_rock/dhce.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 51432,
+   "lod": [
+    34672,
+    8284,
+    5500
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "fs_rock/dhcm.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 38352,
+   "lod": [
+    26568,
+    5160,
+    3648
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "gb_class158/linte.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 48664,
+   "lod": [
+    32528,
+    7948,
+    5212
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "gb_class170/mire.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 47264,
+   "lod": [
+    32296,
+    7268,
+    4724
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "gb_class170/mirm.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 35264,
+   "lod": [
+    24136,
+    4952,
+    3200
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "gb_class220/mire.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 48208,
+   "lod": [
+    32808,
+    7532,
+    4892
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "gb_class220/mirm.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 32800,
+   "lod": [
+    22536,
+    4424,
+    2864
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "gb_class323/mire.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 47456,
+   "lod": [
+    32488,
+    7268,
+    4724
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "gb_class323/mirm.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 32992,
+   "lod": [
+    22728,
+    4424,
+    2864
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "gb_class350/mire.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 47112,
+   "lod": [
+    31568,
+    7460,
+    5108
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "gb_class350/mirm.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 32032,
+   "lod": [
+    21960,
+    4232,
+    2864
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "gb_class375/mire.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 47112,
+   "lod": [
+    31568,
+    7460,
+    5108
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "gb_class375/mirm.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 32032,
+   "lod": [
+    21960,
+    4232,
+    2864
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "gb_class387/mire.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 47112,
+   "lod": [
+    31568,
+    7460,
+    5108
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "gb_class387/mirm.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 32032,
+   "lod": [
+    21960,
+    4232,
+    2864
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "gb_class395/mire.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 46392,
+   "lod": [
+    31216,
+    7300,
+    4900
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "gb_class395/mirm.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 32032,
+   "lod": [
+    21960,
+    4232,
+    2864
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "gb_class43/br101.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 4,
+   "materials": 19,
+   "tris": 45896,
+   "lod": [
+    31688,
+    7164,
+    4428
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "gb_class43/ic_a.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 34360,
+   "lod": [
+    23552,
+    4840,
+    2992
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "gb_class43/ic_b.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 34360,
+   "lod": [
+    23552,
+    4840,
+    2992
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "gb_class66/br185.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 4,
+   "materials": 19,
+   "tris": 48028,
+   "lod": [
+    33412,
+    7464,
+    4536
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "gb_class700/mire.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 41128,
+   "lod": [
+    27824,
+    6052,
+    4276
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "gb_class700/mirm.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 25312,
+   "lod": [
+    17736,
+    2744,
+    1856
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "gb_class86/br101.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 4,
+   "materials": 19,
+   "tris": 47116,
+   "lod": [
+    32644,
+    7368,
+    4488
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "gb_class86/ic_a.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 35272,
+   "lod": [
+    24320,
+    4936,
+    3040
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "gb_class86/ic_b.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 35272,
+   "lod": [
+    24320,
+    4936,
+    3040
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "gb_class90/br101.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 4,
+   "materials": 19,
+   "tris": 47308,
+   "lod": [
+    32836,
+    7368,
+    4488
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "gb_class90/ic_a.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 35272,
+   "lod": [
+    24320,
+    4936,
+    3040
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "gb_class90/ic_b.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 35272,
+   "lod": [
+    24320,
+    4936,
+    3040
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "gb_class90/ic_ctrl.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 50580,
+   "lod": [
+    34356,
+    8112,
+    5136
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "gb_class91/br101.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 4,
+   "materials": 19,
+   "tris": 46424,
+   "lod": [
+    32072,
+    7260,
+    4476
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "gb_class91/ic_a.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 35272,
+   "lod": [
+    24320,
+    4936,
+    3040
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "gb_class91/ic_b.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 35272,
+   "lod": [
+    24320,
+    4936,
+    3040
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "gb_class91/ic_ctrl.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 50580,
+   "lod": [
+    34356,
+    8112,
+    5136
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "gb_class92/br185.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 4,
+   "materials": 19,
+   "tris": 48508,
+   "lod": [
+    33572,
+    7624,
+    4696
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "gwr_800/core.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 38836,
+   "lod": [
+    28276,
+    4824,
+    2760
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "gwr_800/corm.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 25792,
+   "lod": [
+    18120,
+    2840,
+    1856
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "ic101/br101.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 4,
+   "materials": 19,
+   "tris": 47116,
+   "lod": [
+    32644,
+    7368,
+    4488
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "ic101/ic_a.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 35272,
+   "lod": [
+    24320,
+    4936,
+    3040
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "ic101/ic_b.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 35272,
+   "lod": [
+    24320,
+    4936,
+    3040
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "ic101/ic_bistro.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 31864,
+   "lod": [
+    22208,
+    4144,
+    2536
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "ic101/ic_ctrl.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 50580,
+   "lod": [
+    34356,
+    8112,
+    5136
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "ic2/br146.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 4,
+   "materials": 19,
+   "tris": 47116,
+   "lod": [
+    32644,
+    7368,
+    4488
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "ic2/dosto_ctrl.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 54528,
+   "lod": [
+    37160,
+    8636,
+    5756
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "ic2/dosto_ic.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 41120,
+   "lod": [
+    28232,
+    5832,
+    4080
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "ice1/ice1a.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 34136,
+   "lod": [
+    23616,
+    4672,
+    2872
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "ice1/ice1b.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 34136,
+   "lod": [
+    23616,
+    4672,
+    2872
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "ice1/ice1pc.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 4,
+   "materials": 19,
+   "tris": 32632,
+   "lod": [
+    24360,
+    3644,
+    2012
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "ice1/ice1r.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 4,
+   "materials": 19,
+   "tris": 35792,
+   "lod": [
+    24768,
+    5200,
+    3208
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "ice3/ice3b.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 111108,
+   "lod": [
+    85272,
+    19636,
+    3224
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "ice3/ice3e.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 154588,
+   "lod": [
+    121148,
+    26104,
+    4360
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "ice3/ice3m.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 117708,
+   "lod": [
+    89448,
+    21460,
+    3824
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "ice4/ice4e.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 36,
+   "materials": 15,
+   "tris": 78084,
+   "lod": [
+    68862,
+    7234,
+    974
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "ice4/ice4m.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 32,
+   "materials": 13,
+   "tris": 67394,
+   "lod": [
+    59252,
+    6348,
+    780
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "ice4/ice4r.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 32,
+   "materials": 13,
+   "tris": 67430,
+   "lod": [
+    59328,
+    6288,
+    800
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "ice408/ice3b.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 32,
+   "materials": 13,
+   "tris": 58138,
+   "lod": [
+    50980,
+    5492,
+    652
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "ice408/ice3e.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 36,
+   "materials": 15,
+   "tris": 66880,
+   "lod": [
+    58842,
+    6206,
+    818
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "ice408/ice3m.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 32,
+   "materials": 13,
+   "tris": 59646,
+   "lod": [
+    52368,
+    5552,
+    712
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "ice411/icetb.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 30,
+   "materials": 13,
+   "tris": 61918,
+   "lod": [
+    54468,
+    5704,
+    732
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "ice411/icete.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 36,
+   "materials": 15,
+   "tris": 74648,
+   "lod": [
+    65926,
+    6802,
+    906
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "ice411/icetm.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 30,
+   "materials": 13,
+   "tris": 61918,
+   "lod": [
+    54468,
+    5704,
+    732
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "italo_agv/ice3e.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 41624,
+   "lod": [
+    29984,
+    5388,
+    3276
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "italo_agv/ice3m.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 29656,
+   "lod": [
+    20544,
+    3632,
+    2504
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "kiss/kisse.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 51876,
+   "lod": [
+    35428,
+    8152,
+    5320
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "kiss/kissm.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 40048,
+   "lod": [
+    27336,
+    5768,
+    3968
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "lineas_hle13/br185.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 4,
+   "materials": 19,
+   "tris": 47776,
+   "lod": [
+    32984,
+    7528,
+    4648
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "lner_azuma/core.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 38836,
+   "lod": [
+    28276,
+    4824,
+    2760
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "lner_azuma/corm.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 25792,
+   "lod": [
+    18120,
+    2840,
+    1856
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "mav_flirt/flre.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 45604,
+   "lod": [
+    31076,
+    7048,
+    4504
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "mav_flirt/flrm.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 4,
+   "materials": 19,
+   "tris": 27096,
+   "lod": [
+    18760,
+    3472,
+    2248
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "mav_m41/br101.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 4,
+   "materials": 19,
+   "tris": 47116,
+   "lod": [
+    32420,
+    7432,
+    4648
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "mav_m41/ec_b.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 35272,
+   "lod": [
+    24320,
+    4936,
+    3040
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "mav_v63/br101.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 4,
+   "materials": 19,
+   "tris": 48076,
+   "lod": [
+    33188,
+    7624,
+    4648
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "mav_v63/ec_b.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 35272,
+   "lod": [
+    24320,
+    4936,
+    3040
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "mireo/mire.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 48592,
+   "lod": [
+    33192,
+    7532,
+    4892
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "mireo/mirm.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 32320,
+   "lod": [
+    22152,
+    4328,
+    2864
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "nmbs_am08/dhce.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 34,
+   "materials": 15,
+   "tris": 78772,
+   "lod": [
+    69266,
+    7538,
+    954
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "nmbs_am08/dhcm.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 30,
+   "materials": 13,
+   "tris": 62074,
+   "lod": [
+    54536,
+    5852,
+    672
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "nmbs_am62/mire.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 50296,
+   "lod": [
+    33632,
+    8164,
+    5524
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "nmbs_am75/mire.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 48696,
+   "lod": [
+    32016,
+    8124,
+    5580
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "nmbs_am75/mirm.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 32800,
+   "lod": [
+    22536,
+    4424,
+    2864
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "nmbs_am80/sbe.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 34,
+   "materials": 15,
+   "tris": 76024,
+   "lod": [
+    67334,
+    6946,
+    730
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "nmbs_am86/core.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 47968,
+   "lod": [
+    32632,
+    7572,
+    4788
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "nmbs_am96/core.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 34,
+   "materials": 15,
+   "tris": 79340,
+   "lod": [
+    70386,
+    7142,
+    798
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "nmbs_am96/corm.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 30,
+   "materials": 13,
+   "tris": 45670,
+   "lod": [
+    40000,
+    4168,
+    488
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "nmbs_ar41/linte.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 50760,
+   "lod": [
+    33888,
+    8388,
+    5508
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "nmbs_hld77/br185.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 4,
+   "materials": 19,
+   "tris": 46636,
+   "lod": [
+    32260,
+    7272,
+    4488
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "nmbs_hle18/dosto.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 41120,
+   "lod": [
+    28232,
+    5832,
+    4080
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "nmbs_hle18/dosto_ctrl.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 54528,
+   "lod": [
+    37160,
+    8636,
+    5756
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "nmbs_hle18/hle18.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 32,
+   "materials": 16,
+   "tris": 106160,
+   "lod": [
+    94680,
+    9632,
+    940
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "nmbs_hle21/br146.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 4,
+   "materials": 19,
+   "tris": 47308,
+   "lod": [
+    32836,
+    7368,
+    4488
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "nmbs_hle21/ec_b.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 35272,
+   "lod": [
+    24320,
+    4936,
+    3040
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "nmbs_hle27/br101.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 4,
+   "materials": 19,
+   "tris": 47308,
+   "lod": [
+    32836,
+    7368,
+    4488
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "nmbs_hle27/ec_a.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 35272,
+   "lod": [
+    24320,
+    4936,
+    3040
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "nmbs_hle27/ec_b.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 35272,
+   "lod": [
+    24320,
+    4936,
+    3040
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "nmbs_i11/ec_a.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 35272,
+   "lod": [
+    24320,
+    4936,
+    3040
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "nmbs_i11/ec_b.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 35272,
+   "lod": [
+    24320,
+    4936,
+    3040
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "nmbs_i11/ic_ctrl.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 50580,
+   "lod": [
+    34356,
+    8112,
+    5136
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "nmbs_i11/taurus.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 32,
+   "materials": 16,
+   "tris": 106684,
+   "lod": [
+    95076,
+    9760,
+    940
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "nmbs_m6/dosto.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 30,
+   "materials": 13,
+   "tris": 67366,
+   "lod": [
+    59372,
+    6108,
+    872
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "nmbs_m6/dosto_ctrl.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 34,
+   "materials": 15,
+   "tris": 96164,
+   "lod": [
+    85418,
+    8598,
+    1134
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "nmbs_m6/taurus.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 32,
+   "materials": 16,
+   "tris": 106684,
+   "lod": [
+    95076,
+    9760,
+    940
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "nmbs_m7/m7.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 30,
+   "materials": 13,
+   "tris": 65982,
+   "lod": [
+    58068,
+    6068,
+    832
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "nmbs_m7/m7ctrl.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 34,
+   "materials": 15,
+   "tris": 79984,
+   "lod": [
+    70470,
+    7494,
+    1006
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "ns_1200/br101.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 4,
+   "materials": 19,
+   "tris": 47980,
+   "lod": [
+    31620,
+    8312,
+    5432
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "ns_1200/ic_b.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 35272,
+   "lod": [
+    24320,
+    4936,
+    3040
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "ns_1700/br101.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 4,
+   "materials": 19,
+   "tris": 46828,
+   "lod": [
+    32452,
+    7272,
+    4488
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "ns_1700/ic_a.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 35272,
+   "lod": [
+    24320,
+    4936,
+    3040
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "ns_1700/ic_b.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 35272,
+   "lod": [
+    24320,
+    4936,
+    3040
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "ns_1700/ic_ctrl.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 50580,
+   "lod": [
+    34356,
+    8112,
+    5136
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "ns_ddz/kisse.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 55180,
+   "lod": [
+    37228,
+    8976,
+    6000
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "ns_ddz/kissm.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 39952,
+   "lod": [
+    27336,
+    5672,
+    3968
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "ns_icm/icete.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 52588,
+   "lod": [
+    34380,
+    9152,
+    6080
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "ns_icm/icetm.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 37352,
+   "lod": [
+    25600,
+    5336,
+    3440
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "ns_icng/core.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 34,
+   "materials": 15,
+   "tris": 71652,
+   "lod": [
+    63290,
+    6678,
+    670
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "ns_icng/corm.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 30,
+   "materials": 13,
+   "tris": 42134,
+   "lod": [
+    36624,
+    4088,
+    408
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "ns_mat54/mire.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 50016,
+   "lod": [
+    34088,
+    7892,
+    5060
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "ns_mat64/mire.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 51912,
+   "lod": [
+    34832,
+    8444,
+    5660
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "ns_sgm/mire.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 53768,
+   "lod": [
+    35216,
+    9276,
+    6300
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "ns_sgm/mirm.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 35984,
+   "lod": [
+    24712,
+    5048,
+    3248
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "ns_sng/mire.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 42376,
+   "lod": [
+    28784,
+    6340,
+    4276
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "ns_sng/mirm.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 25312,
+   "lod": [
+    17736,
+    2744,
+    1856
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "ns_virm/virme.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 34,
+   "materials": 15,
+   "tris": 94528,
+   "lod": [
+    83970,
+    8490,
+    1054
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "ns_virm/virmm.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 30,
+   "materials": 13,
+   "tris": 66990,
+   "lod": [
+    58996,
+    6108,
+    872
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "obb_1144/br101.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 4,
+   "materials": 19,
+   "tris": 46828,
+   "lod": [
+    32452,
+    7272,
+    4488
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "obb_1144/ic_b.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 35272,
+   "lod": [
+    24320,
+    4936,
+    3040
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "obb_1144/ic_ctrl.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 50580,
+   "lod": [
+    34356,
+    8112,
+    5136
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "obb_2016/br193.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 4,
+   "materials": 19,
+   "tris": 46904,
+   "lod": [
+    32456,
+    7356,
+    4476
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "obb_2016/ic_b.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 35272,
+   "lod": [
+    24320,
+    4936,
+    3040
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "obb_4020/mire.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 47920,
+   "lod": [
+    32312,
+    7636,
+    4996
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "obb_4020/mirm.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 32992,
+   "lod": [
+    22728,
+    4424,
+    2864
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "obb_4024/core.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 41072,
+   "lod": [
+    28008,
+    6148,
+    3940
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "obb_4024/corm.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 29232,
+   "lod": [
+    20168,
+    3608,
+    2480
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "obb_5047/linte.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 50520,
+   "lod": [
+    33808,
+    8308,
+    5428
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "obb_cityjet/dhce.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 51432,
+   "lod": [
+    34672,
+    8284,
+    5500
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "obb_cityjet/dhcm.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 36048,
+   "lod": [
+    24840,
+    4920,
+    3312
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "obb_railjet/ec_a.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 35272,
+   "lod": [
+    24320,
+    4936,
+    3040
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "obb_railjet/ec_b.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 35272,
+   "lod": [
+    24320,
+    4936,
+    3040
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "obb_railjet/ec_bistro.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 31864,
+   "lod": [
+    22208,
+    4144,
+    2536
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "obb_railjet/ic_ctrl.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 50580,
+   "lod": [
+    34356,
+    8112,
+    5136
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "obb_railjet/taurus.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 32,
+   "materials": 16,
+   "tris": 104076,
+   "lod": [
+    92772,
+    9504,
+    892
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "ouigo/tgvdd.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 30040,
+   "lod": [
+    20584,
+    3924,
+    2556
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "ouigo/tgvpc.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 4,
+   "materials": 19,
+   "tris": 33480,
+   "lod": [
+    25176,
+    3660,
+    2028
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "pkp_dart/mire.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 49864,
+   "lod": [
+    33584,
+    8020,
+    5284
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "pkp_dart/mirm.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 29040,
+   "lod": [
+    19976,
+    3608,
+    2480
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "pkp_ed160/flre.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 52096,
+   "lod": [
+    35432,
+    8476,
+    5212
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "pkp_ed160/flrm.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 4,
+   "materials": 19,
+   "tris": 33752,
+   "lod": [
+    23304,
+    4816,
+    3016
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "pkp_ed250/icete.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 48116,
+   "lod": [
+    34340,
+    6816,
+    3984
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "pkp_ed250/icetm.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 37544,
+   "lod": [
+    25792,
+    5336,
+    3440
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "pkp_elf/mire.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 45160,
+   "lod": [
+    30512,
+    6940,
+    4732
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "pkp_elf/mirm.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 28848,
+   "lod": [
+    19784,
+    3608,
+    2480
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "pkp_en57/core.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 46112,
+   "lod": [
+    30568,
+    7604,
+    4964
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "pkp_en57/corm.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 32320,
+   "lod": [
+    22152,
+    4328,
+    2864
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "pkp_ep09/br101.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 4,
+   "materials": 19,
+   "tris": 46828,
+   "lod": [
+    32452,
+    7272,
+    4488
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "pkp_ep09/ic_a.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 35272,
+   "lod": [
+    24320,
+    4936,
+    3040
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "pkp_ep09/ic_b.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 35272,
+   "lod": [
+    24320,
+    4936,
+    3040
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "pkp_et22/br185.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 4,
+   "materials": 19,
+   "tris": 47980,
+   "lod": [
+    33188,
+    7528,
+    4648
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "pkp_eu07/br101.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 4,
+   "materials": 19,
+   "tris": 46828,
+   "lod": [
+    32452,
+    7272,
+    4488
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "pkp_eu07/ic_b.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 35272,
+   "lod": [
+    24320,
+    4936,
+    3040
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "pkp_eu44/ec_a.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 35272,
+   "lod": [
+    24320,
+    4936,
+    3040
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "pkp_eu44/ec_b.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 35272,
+   "lod": [
+    24320,
+    4936,
+    3040
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "pkp_eu44/ec_bistro.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 31864,
+   "lod": [
+    22208,
+    4144,
+    2536
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "pkp_eu44/taurus.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 32,
+   "materials": 16,
+   "tris": 104076,
+   "lod": [
+    92772,
+    9504,
+    892
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "renfe_s103/ice3b.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 32788,
+   "lod": [
+    22828,
+    4200,
+    2784
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "renfe_s103/ice3e.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 42264,
+   "lod": [
+    30136,
+    5704,
+    3448
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "renfe_s103/ice3m.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 36004,
+   "lod": [
+    24748,
+    4992,
+    3288
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "renfe_s112/ice3e.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 39372,
+   "lod": [
+    28332,
+    4992,
+    3072
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "renfe_s112/ice3m.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 26520,
+   "lod": [
+    18368,
+    3008,
+    2168
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "renfe_s114/icete.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 49464,
+   "lod": [
+    35232,
+    7092,
+    4164
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "renfe_s114/icetm.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 36216,
+   "lod": [
+    24896,
+    5072,
+    3272
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "renfe_s120/mire.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 47616,
+   "lod": [
+    32488,
+    7492,
+    4660
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "renfe_s120/mirm.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 35792,
+   "lod": [
+    24520,
+    5048,
+    3248
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "renfe_s130/br101.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 4,
+   "materials": 19,
+   "tris": 47768,
+   "lod": [
+    32088,
+    7852,
+    5212
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "renfe_s130/ic_a.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 24248,
+   "lod": [
+    16896,
+    2608,
+    1768
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "renfe_s130/ic_b.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 24248,
+   "lod": [
+    16896,
+    2608,
+    1768
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "renfe_s252/br101.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 4,
+   "materials": 19,
+   "tris": 47596,
+   "lod": [
+    33028,
+    7464,
+    4488
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "renfe_s252/ic_a.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 35272,
+   "lod": [
+    24320,
+    4936,
+    3040
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "renfe_s252/ic_b.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 35272,
+   "lod": [
+    24320,
+    4936,
+    3040
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "renfe_s449/mire.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 51192,
+   "lod": [
+    34480,
+    8284,
+    5452
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "renfe_s449/mirm.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 35792,
+   "lod": [
+    24520,
+    5048,
+    3248
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "sbb_ae66/br103.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 4,
+   "materials": 19,
+   "tris": 44488,
+   "lod": [
+    30840,
+    6956,
+    4076
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "sbb_ae66/ic_a.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 35272,
+   "lod": [
+    24320,
+    4936,
+    3040
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "sbb_ae66/ic_b.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 35272,
+   "lod": [
+    24320,
+    4936,
+    3040
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "sbb_domino/mire.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 48880,
+   "lod": [
+    33384,
+    7628,
+    4892
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "sbb_domino/mirm.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 35504,
+   "lod": [
+    24328,
+    4952,
+    3248
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "sbb_fvdosto/kisse.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 52116,
+   "lod": [
+    35508,
+    8232,
+    5400
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "sbb_fvdosto/kissm.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 40144,
+   "lod": [
+    27528,
+    5672,
+    3968
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "sbb_giruno/ice3e.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 48136,
+   "lod": [
+    34336,
+    6828,
+    3996
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "sbb_giruno/ice3m.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 31128,
+   "lod": [
+    21440,
+    3992,
+    2720
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "sbb_icn/icete.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 49704,
+   "lod": [
+    35424,
+    7092,
+    4212
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "sbb_icn/icetm.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 37544,
+   "lod": [
+    25792,
+    5336,
+    3440
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "sbb_rabe514/dhce.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 49360,
+   "lod": [
+    33656,
+    7708,
+    5020
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "sbb_rabe514/dhcm.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 39472,
+   "lod": [
+    27208,
+    5400,
+    3888
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "sbb_rabe523/flre.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 42612,
+   "lod": [
+    29092,
+    6424,
+    4120
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "sbb_rabe523/flrm.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 4,
+   "materials": 19,
+   "tris": 25672,
+   "lod": [
+    17864,
+    3112,
+    2080
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "sbb_re44ii/br101.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 4,
+   "materials": 19,
+   "tris": 46636,
+   "lod": [
+    32260,
+    7272,
+    4488
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "sbb_re44ii/ic_a.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 35272,
+   "lod": [
+    24320,
+    4936,
+    3040
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "sbb_re44ii/ic_b.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 35272,
+   "lod": [
+    24320,
+    4936,
+    3040
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "sbb_re450/br146.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 4,
+   "materials": 19,
+   "tris": 47116,
+   "lod": [
+    32644,
+    7368,
+    4488
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "sbb_re450/dosto.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 41120,
+   "lod": [
+    28232,
+    5832,
+    4080
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "sbb_re450/dosto_ctrl.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 54528,
+   "lod": [
+    37160,
+    8636,
+    5756
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "sbb_re460/dosto.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 41120,
+   "lod": [
+    28232,
+    5832,
+    4080
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "sbb_re460/dosto_ctrl.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 54528,
+   "lod": [
+    37160,
+    8636,
+    5756
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "sbb_re460/taurus.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 4,
+   "materials": 19,
+   "tris": 46616,
+   "lod": [
+    32264,
+    7260,
+    4476
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "sj_rc6/br101.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 4,
+   "materials": 19,
+   "tris": 46828,
+   "lod": [
+    32452,
+    7272,
+    4488
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "sj_rc6/ic_a.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 35272,
+   "lod": [
+    24320,
+    4936,
+    3040
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "sj_rc6/ic_b.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 35272,
+   "lod": [
+    24320,
+    4936,
+    3040
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "sj_x10/mire.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 52104,
+   "lod": [
+    34128,
+    8916,
+    6084
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "sj_x2000/br101.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 4,
+   "materials": 19,
+   "tris": 48248,
+   "lod": [
+    32472,
+    7948,
+    5212
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "sj_x2000/ic_a.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 33656,
+   "lod": [
+    23232,
+    4576,
+    2872
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "sj_x2000/ic_b.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 33656,
+   "lod": [
+    23232,
+    4576,
+    2872
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "sj_x2000/ic_ctrl.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 50580,
+   "lod": [
+    34356,
+    8112,
+    5136
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "sj_x40/kisse.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 52812,
+   "lod": [
+    35628,
+    8448,
+    5760
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "sj_x40/kissm.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 40144,
+   "lod": [
+    27528,
+    5672,
+    3968
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "sj_x55/core.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 48864,
+   "lod": [
+    33256,
+    7756,
+    4876
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "sj_x55/corm.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 35984,
+   "lod": [
+    24712,
+    5048,
+    3248
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "sncf_agc/core.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 42592,
+   "lod": [
+    29096,
+    6412,
+    4108
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "sncf_agc/corm.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 29040,
+   "lod": [
+    19976,
+    3608,
+    2480
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "sncf_bb26000/br101.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 4,
+   "materials": 19,
+   "tris": 47308,
+   "lod": [
+    32836,
+    7368,
+    4488
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "sncf_bb26000/ic_a.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 35272,
+   "lod": [
+    24320,
+    4936,
+    3040
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "sncf_bb26000/ic_b.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 35272,
+   "lod": [
+    24320,
+    4936,
+    3040
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "sncf_bb36000/br185.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 4,
+   "materials": 19,
+   "tris": 47308,
+   "lod": [
+    32836,
+    7368,
+    4488
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "sncf_bb7200/br101.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 4,
+   "materials": 19,
+   "tris": 46828,
+   "lod": [
+    32452,
+    7272,
+    4488
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "sncf_bb7200/ic_a.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 35272,
+   "lod": [
+    24320,
+    4936,
+    3040
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "sncf_bb7200/ic_b.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 35272,
+   "lod": [
+    24320,
+    4936,
+    3040
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "sncf_regio2n/dhce.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 50056,
+   "lod": [
+    33776,
+    8020,
+    5284
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "sncf_regio2n/dhcm.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 31152,
+   "lod": [
+    21576,
+    3768,
+    2832
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "sncf_regiolis/core.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 43768,
+   "lod": [
+    29488,
+    6804,
+    4500
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "sncf_regiolis/corm.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 29040,
+   "lod": [
+    19976,
+    3608,
+    2480
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "sncf_tgv_m/ice3e.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 40796,
+   "lod": [
+    29228,
+    5352,
+    3240
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "sncf_tgv_m/ice3m.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 32456,
+   "lod": [
+    22336,
+    4256,
+    2888
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "sncf_tgv_pse/ice3e.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 44664,
+   "lod": [
+    31968,
+    6108,
+    3612
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "sncf_tgv_pse/ice3m.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 34072,
+   "lod": [
+    23424,
+    4616,
+    3056
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "sncf_x72500/linte.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 47296,
+   "lod": [
+    32168,
+    7492,
+    4660
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "sncf_z24500/dhce.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 48880,
+   "lod": [
+    33384,
+    7628,
+    4892
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "sncf_z24500/dhcm.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 39472,
+   "lod": [
+    27208,
+    5400,
+    3888
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "sncf_z2n/dhce.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 51912,
+   "lod": [
+    34832,
+    8444,
+    5660
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "sncf_z2n/dhcm.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 37392,
+   "lod": [
+    25800,
+    4968,
+    3648
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "sncf_z50000/core.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 38840,
+   "lod": [
+    26288,
+    5748,
+    3828
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "sncf_z50000/corm.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 23008,
+   "lod": [
+    15816,
+    2456,
+    1760
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "talent2/tl2e.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 42708,
+   "lod": [
+    30516,
+    5784,
+    3432
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "talent2/tl2m.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 29040,
+   "lod": [
+    19976,
+    3608,
+    2480
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "tgv_duplex/tgvdd.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 30,
+   "materials": 13,
+   "tris": 70182,
+   "lod": [
+    63804,
+    4660,
+    716
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "tgv_duplex/tgvddb.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 26,
+   "materials": 13,
+   "tris": 70140,
+   "lod": [
+    63896,
+    4600,
+    736
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "tgv_duplex/tgvpc.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 32,
+   "materials": 16,
+   "tris": 77106,
+   "lod": [
+    70442,
+    5174,
+    582
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "tn_pop/core.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 39560,
+   "lod": [
+    26864,
+    5844,
+    3876
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  },
+  {
+   "file": "tn_pop/corm.glb",
+   "err": [],
+   "warn": [],
+   "meshes": 5,
+   "materials": 19,
+   "tris": 25312,
+   "lod": [
+    17736,
+    2744,
+    1856
+   ],
+   "ext": [
+    "KHR_materials_clearcoat",
+    "KHR_mesh_quantization"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,99 @@
+[
+ {
+  "route": "basel-zuerich",
+  "station": "zurich-hauptbahnhof",
+  "renderer": "webgl2",
+  "info": {
+   "name": "Zürich Hauptbahnhof",
+   "hall": {
+    "hole": {
+     "a0": -31.1,
+     "a1": -27.9,
+     "d1": -12
+    },
+    "counters": 6,
+    "shops": 3,
+    "columns": 37,
+    "benches": 20,
+    "doors": 5,
+    "escalator": true,
+    "lift": true,
+    "staff": 11
+   },
+   "hall6": {
+    "X0": -85,
+    "X1": 85,
+    "Z0": 80.95000000000002,
+    "Z1": 110.95000000000002,
+    "lang": "de"
+   },
+   "nodes": [
+    "plat:zurich-hauptbahnhof:1:0",
+    "wait:zurich-hauptbahnhof:1",
+    "wait:zurich-hauptbahnhof:3",
+    "plat:zurich-hauptbahnhof:1:1",
+    "wait:zurich-hauptbahnhof:5",
+    "wait:zurich-hauptbahnhof:7",
+    "plat:zurich-hauptbahnhof:1:2",
+    "wait:zurich-hauptbahnhof:9",
+    "wait:zurich-hauptbahnhof:11",
+    "plat:zurich-hauptbahnhof:1:3",
+    "wait:zurich-hauptbahnhof:13",
+    "wait:zurich-hauptbahnhof:15",
+    "plat:zurich-hauptbahnhof:-1:0",
+    "wait:zurich-hauptbahnhof:2",
+    "wait:zurich-hauptbahnhof:4",
+    "plat:zurich-hauptbahnhof:-1:1",
+    "wait:zurich-hauptbahnhof:6",
+    "wait:zurich-hauptbahnhof:8",
+    "plat:zurich-hauptbahnhof:-1:2",
+    "wait:zurich-hauptbahnhof:10",
+    "wait:zurich-hauptbahnhof:12",
+    "plat:zurich-hauptbahnhof:-1:3",
+    "wait:zurich-hauptbahnhof:14",
+    "wait:zurich-hauptbahnhof:16",
+    "shop:Bäckerei",
+    "under",
+    "under:zurich-hauptbahnhof:1:0",
+    "under:zurich-hauptbahnhof:1:1",
+    "under:zurich-hauptbahnhof:1:2",
+    "under:zurich-hauptbahnhof:1:3",
+    "under:zurich-hauptbahnhof:-1:0",
+    "under:zurich-hauptbahnhof:-1:1",
+    "under:zurich-hauptbahnhof:-1:2",
+    "under:zurich-hauptbahnhof:-1:3",
+    "underStair",
+    "hallStair",
+    "hall",
+    "entrance",
+    "plaza",
+    "machines",
+    "boardSpot",
+    "hallLift",
+    "underLift",
+    "hallEscalator",
+    "waitroom",
+    "shop:Kaffee",
+    "shop:Presse",
+    "cafe",
+    "counters"
+   ]
+  },
+  "inside": {
+   "p": {
+    "x": 0,
+    "y": -0.7,
+    "z": 96
+   },
+   "inRect": true,
+   "space": "station"
+  },
+  "checks": {
+   "hallBuilt": true,
+   "playerInHall": true,
+   "noErrors": true
+  },
+  "pass": true,
+  "errors": []
+ }
+]
