@@ -33,6 +33,7 @@ export const HORN = { BE: [370, 466], NL: [311, 392], DE: [330, 415], AT: [349, 
 export const TRAIN_SOUND = {
   nmbs_am08: { conv: 'siemens_igbt', op: 'NMBS', hvac: 0.35, note: 'Siemens Desiro ML' },
   nmbs_hle18: { conv: 'siemens_igbt', op: 'NMBS', hvac: 0.3, note: 'Siemens EuroSprinter-familie' },
+  nmbs_hle19: { conv: 'siemens_igbt', op: 'NMBS', hvac: 0.3, note: 'Siemens EuroSprinter-familie' },
   nmbs_m7: { conv: 'siemens_igbt', op: 'NMBS', hvac: 0.3, note: 'getrokken/geduwd door HLE 18 (Siemens)' },
   nmbs_m6: { conv: 'siemens_igbt', op: 'NMBS', hvac: 0.45, note: 'met HLE 18 (Siemens)' },
   nmbs_am96: { conv: 'gto', op: 'NMBS', hvac: 0.55, note: 'driefasige aandrijving uit de jaren 1990 (GTO)' },

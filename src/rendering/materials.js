@@ -30,7 +30,7 @@ const defs = {
   red: () => std({ color: 0xc8102e, roughness: 0.5 }),
   water: () => std({ color: 0x1f3d4d, roughness: 0.05, metalness: 0.0, transparent: true, opacity: 0.93 }),
   glass: () => std({ color: 0xa9c7da, roughness: 0.05, metalness: 0.1, transparent: true, opacity: 0.25, side: THREE.DoubleSide, depthWrite: false, envMapIntensity: 1.5 }),
-  glassDark: () => std({ color: 0x1b2530, roughness: 0.08, metalness: 0.4, envMapIntensity: 1.2 }),
+  glassDark: () => std({ color: 0x33424f, roughness: 0.1, metalness: 0.3, envMapIntensity: 1.4, emissive: 0x0c1218 }), /* RC2+: was 0x1b2530 zonder eigen licht – ramen en ingangen lazen als zwarte gaten */
   noiseWall: () => { const m = pbr('concrete'); m.color.setRGB(0.55, 0.6, 0.55); return m; },
   // 10.0: geluidsscherm (eigen procedurele textuur, geen asset): betonnen plint (0,6 m) + absorberende geribde cassettes in
   // grijsgroen, deklijst bovenaan. UV uit sweep(uAlong): u = s/4 m, v loopt over voorvlak (0–0,48), kap en achtervlak (0,52–1).

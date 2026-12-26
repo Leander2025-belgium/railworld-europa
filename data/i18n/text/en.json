@@ -1716,5 +1716,10 @@
  "Uw plaats {p} in rijtuig {c}: nog {n} rijtuig {dir} (u bent in rijtuig {cur})": "Your seat {p} in coach {c}: {n} more coach {dir} (you are in coach {cur})",
  "Uw plaats {p} in rijtuig {c}: nog {n} rijtuigen {dir} (u bent in rijtuig {cur})": "Your seat {p} in coach {c}: {n} more coaches {dir} (you are in coach {cur})",
  "Uw rijtuig {c}: nog {n} rijtuig {dir} (u bent in rijtuig {cur})": "Your coach {c}: {n} more coach {dir} (you are in coach {cur})",
- "Uw rijtuig {c}: nog {n} rijtuigen {dir} (u bent in rijtuig {cur})": "Your coach {c}: {n} more coaches {dir} (you are in coach {cur})"
+ "Uw rijtuig {c}: nog {n} rijtuigen {dir} (u bent in rijtuig {cur})": "Your coach {c}: {n} more coaches {dir} (you are in coach {cur})",
+ "HLE 19 (Siemens ES60U3) met M6-rijtuigen": "HLE 19 (Siemens ES60U3) with M6 coaches",
+ "Locomotief van de NMBS uit dezelfde Siemens-reeks als de HLE 18 (zelfde koetswerk, kleinere reeks van 25 stuks), hier met M6-dubbeldeksrijtuigen.": "SNCB locomotive from the same Siemens series as the HLE 18 (same body, smaller batch of 25), here with M6 double-deck coaches.",
+ "TGV Haute-Picardie – LGV Nord – Fretin – HSL 1 – Brussel-Zuid": "TGV Haute-Picardie – LGV Nord – Fretin – HSL 1 – Brussels-South",
+ "Paris – TGV Haute-Picardie – Fretin – Brussel": "Paris – TGV Haute-Picardie – Fretin – Brussels",
+ "Eurostar (Paris–Brussel)": "Eurostar (Paris–Brussels)"
 }

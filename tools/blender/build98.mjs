@@ -19,8 +19,8 @@ const SPEC = JSON.parse(fs.readFileSync(spec, 'utf8')); const man = JSON.parse(f
 const io = new NodeIO().registerExtensions(ALL_EXTENSIONS);
 // layout uit het vorige model (eigen of variant); ontbreekt het, dan bepaalt train98.py ze uit de maten
 async function layoutOf(tid, code) {
-  const FAM = { ice408: 'ice3' }; /* ICE 3neo had geen eigen model: lay-out van de ICE 3-familie */
-  const m = man.models.find(x => x.key === tid + ':' + code) || man.models.find(x => x.key === FAM[tid] + ':' + code) || man.models.find(x => (x.alsoFor || []).includes(tid) && x.key.endsWith(':' + code)); if (!m) return {};
+  const FAM = { ice408: 'ice3' }; const FAMC = { 'lineas_hle13:hle13': 'lineas_hle13:br185' }; /* RC2+: HLE 13 kreeg tot RC2 het BR 185-model: lampen/cabine-oog daarvan overnemen */ /* ICE 3neo had geen eigen model: lay-out van de ICE 3-familie */
+  const m = man.models.find(x => x.key === tid + ':' + code) || man.models.find(x => x.key === FAMC[tid + ':' + code]) || man.models.find(x => x.key === FAM[tid] + ':' + code) || man.models.find(x => (x.alsoFor || []).includes(tid) && x.key.endsWith(':' + code)); if (!m) return {};
   const f = path.join(OUT, m.aliasOf ? man.models.find(x => x.key === m.aliasOf).file : m.file); const doc = await io.read(f);
   const r = doc.getRoot().listScenes()[0].listChildren()[0]; const ex = r.getExtras() || {}; if (ex.layout98) return ex.layout98; // al herbouwd: oorspronkelijke lay-out
   const w = typeof ex.windows === 'string' ? JSON.parse(ex.windows) : ex.windows;
@@ -30,7 +30,7 @@ const BL = process.env.BLENDER || 'blender';
 for (const tid of TRAINS) for (const code of Object.keys(SPEC.trains[tid].cars)) {
   if (CARS && !CARS.includes(code)) continue;
   const pe = man.models.find(x => x.key === tid + ':' + code); if (pe?.aliasOf) continue; // alias (zelfde exterieur) volgt zijn bron
-  const lay = await layoutOf(tid, code); const lf = path.join(tmp, `${tid}_${code}.layout.json`); fs.writeFileSync(lf, JSON.stringify(lay));
+  const lay = await layoutOf(tid, code); const lf = path.join(tmp, `${tid}_${code}.layout.json`); fs.writeFileSync(lf, JSON.stringify(lay || {})); /* RC2+: nieuw model zonder voorganger (goederenwagens) */
   const raw = path.join(tmp, `${tid}_${code}.glb`); const a = ['-b', '--factory-startup', '-P', path.join(ROOT, 'tools/blender/train98.py'), '--', spec, tid, code, lf, raw];
   if (prevDir) { fs.mkdirSync(prevDir, { recursive: true }); a.push('--preview', path.join(path.resolve(prevDir), `${tid}_${code}.png`)); } if (nobake) a.push('--nobake');
   const t0 = Date.now(); const log = execFileSync(BL, a, { cwd: ROOT, encoding: 'utf8', maxBuffer: 64 << 20 }); const ok = log.split('\n').find(l => l.startsWith('RW98 OK')); if (!ok) { console.error(log.slice(-3000)); throw new Error('Blender-export mislukt: ' + tid + ':' + code); }

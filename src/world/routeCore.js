@@ -79,7 +79,7 @@ export class Route {
     const S = (p, hint) => hint != null ? this.nearestSWin(...this.project(p.lat, p.lon), hint - 300, hint + 300) : this.nearestS(...this.project(p.lat, p.lon), true);
     const far = (p) => this.data.composite && (this.nearest(...this.project(p.lat, p.lon), 40)?.dist ?? 1e9) > 45; // reis: objecten van niet-gebruikte routedelen weglaten
     const iv = (list) => (list || []).filter(t => !far(t.a) && !far(t.b)).map(t => { const a = S(t.a, t.sa), b = S(t.b, t.sb); return { ...t, s0: Math.min(a, b), s1: Math.max(a, b) }; }).filter(t => t.s1 - t.s0 > 8).sort((a, b) => a.s0 - b.s0);
-    this.tunnels = iv(this.data.tunnels); this.bridges = iv(this.data.bridges);
+    this.tunnels = openStations(iv(this.data.tunnels), this.data.stations || [], (st) => (this.nearest(...this.project(st.lat, st.lon), 40)?.dist ?? 1e9) < 60 ? S(st, st.s) : null); this.bridges = iv(this.data.bridges);
     this.countries = (this.data.countries || []).filter(c => !this.data.composite || c.keep || !far(c)).map(c => ({ cc: c.cc, s: S(c, c.s) })).sort((a, b) => a.s - b.s); if (this.countries.length) this.countries[0].s = 0;
   }
   tunnelAt(s) { for (const t of this.tunnels) { if (s < t.s0) return null; if (s <= t.s1) return t; } return null; }
@@ -254,3 +254,17 @@ export class Route {
   stationAt(s, range = 600) { return this.stations.find(st => Math.abs(st.s - s) < range) || null; }
 }
 const _F = {};
+
+// RC2+: stations die in OSM binnen een tunnel/overkapping liggen maar in het spel een betreedbaar stationsgebouw naast de sporen hebben.
+// VEREENVOUDIGING (gedocumenteerd in docs/STATIONS-RC2.md): de tunnel wordt over de perronlengte + 40 m aan beide kanten opengeknipt,
+// zodat sporen, perrons en het gebouw daglicht krijgen en vanuit de lucht zichtbaar zijn. In werkelijkheid liggen de perrons van
+// Brussel-Centraal onder het Horta-gebouw en een plaat (Noord-Zuidverbinding) en ligt Lille-Europe onder een betonnen overkapping.
+export const OPEN_STATIONS = new Set(['brussel-centraal', 'lille-europe']);
+export function openStations(tunnels, stations, sOf) {
+  let out = tunnels;
+  for (const st of stations) { const k = String(st.id || '').split(':').pop(); if (!OPEN_STATIONS.has(k) || st.lat == null) continue;
+    const sc = sOf(st); if (sc == null) continue; const h = (st.platformLen || 300) / 2 + 40, a = sc - h, b = sc + h; const next = [];
+    for (const t of out) { if (t.s1 <= a || t.s0 >= b) { next.push(t); continue; } if (t.s0 < a - 8) next.push({ ...t, s1: a, openCut: k }); if (t.s1 > b + 8) next.push({ ...t, s0: b, openCut: k }); }
+    out = next; }
+  return out.sort((p, q) => p.s0 - q.s0);
+}

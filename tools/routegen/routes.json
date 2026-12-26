@@ -14267,6 +14267,54 @@
    "v90": true,
    "v90b": true,
    "rc2": true
+  },
+  {
+   "id": "haute-picardie-brussel",
+   "name": "TGV Haute-Picardie – LGV Nord – Fretin – HSL 1 – Brussel-Zuid",
+   "line": "LGV Nord / HSL 1 (via Fretin)",
+   "country": "FR",
+   "cc": "FR,BE",
+   "classes": [
+    "standard_gauge",
+    "unknown"
+   ],
+   "via": [
+    "TGV Haute-Picardie",
+    "Bruxelles-Midi - Brussel-Zuid"
+   ],
+   "majors": [
+    "TGV Haute-Picardie",
+    "Bruxelles-Midi - Brussel-Zuid"
+   ],
+   "vmax": 300,
+   "sections": [],
+   "electrification": "25 kV 50 Hz / 3 kV DC",
+   "protection": "TVM 430 / TBL2 / TBL1+",
+   "defaultTrain": "eurostar",
+   "maxGrade": 0.035,
+   "minSpacing": 3000,
+   "lines": [
+    {
+     "id": "IC",
+     "product": "IC",
+     "label": "Eurostar (Paris–Brussel)",
+     "trains": [
+      "eurostar"
+     ],
+     "every": 60,
+     "first": "05:40",
+     "last": "22:10",
+     "stops": "major",
+     "num": 36501,
+     "dwell": 90
+    }
+   ],
+   "v90": true,
+   "v90b": true,
+   "rc2": true,
+   "rename": {
+    "Bruxelles-Midi - Brussel-Zuid": "Brussel-Zuid"
+   }
   }
  ]
 }

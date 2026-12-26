@@ -1,19 +1,21 @@
 {
- "generated": "2026-12-25T22:47:17.752Z",
+ "generated": "2026-12-26T22:07:29.504Z",
  "license": "CC0-1.0",
  "note": "Eigen modellen, gegenereerd door tools/trainmodels en (9.8, M7/AM08/ICE 3neo) tools/blender met Blender (geen externe 3D-bronnen).",
  "models": [
   {
    "key": "ice3:ice3e",
    "file": "ice3/ice3e.glb",
-   "bytes": 3301428,
-   "sha256": "6fd4978b6a6a5f323eee839c7c0b65beb187bca861ddde067c928a99d88d0d93",
+   "lite": false,
+   "bytes": 1185484,
+   "sha256": "71940524f4167186e90a362c1827cb11166fe85548f55bfcf44f31e97f4206b8",
    "triangles": [
-    121148,
-    26104,
-    4360
+    60172,
+    6636,
+    934
    ],
    "lengthM": 25.7,
+   "blender98": true,
    "alsoFor": [
     "ice406"
    ]
@@ -21,14 +23,16 @@
   {
    "key": "ice3:ice3m",
    "file": "ice3/ice3m.glb",
-   "bytes": 2908740,
-   "sha256": "7662c923d0ed3416650ebcda293ec5eb78bbcae482b27631d335645dda6ad21e",
+   "lite": false,
+   "bytes": 1078916,
+   "sha256": "6228276a48ea9e93793b2679b8401255a64795c3f0c428f00edb80d34974a88c",
    "triangles": [
-    89448,
-    21460,
-    3824
+    53572,
+    5952,
+    752
    ],
    "lengthM": 24.8,
+   "blender98": true,
    "alsoFor": [
     "ice406"
    ]
@@ -36,14 +40,16 @@
   {
    "key": "ice3:ice3b",
    "file": "ice3/ice3b.glb",
-   "bytes": 2800360,
-   "sha256": "b50b81bed10d2c53a423aed480ed279b5885e27b9791234504794c8e729f74b6",
+   "lite": false,
+   "bytes": 1032092,
+   "sha256": "76753023000377baabeeeb3dfdb42732089a45e52a3f48d7c900832574cb09b9",
    "triangles": [
-    85272,
-    19636,
-    3224
+    52184,
+    5892,
+    692
    ],
    "lengthM": 24.8,
+   "blender98": true,
    "alsoFor": [
     "ice406"
    ]
@@ -52,12 +58,12 @@
    "key": "tgv_duplex:tgvpc",
    "file": "tgv_duplex/tgvpc.glb",
    "lite": false,
-   "bytes": 1278200,
-   "sha256": "10a1804f7bc36d93e2b91f770bd5d11ac1141a61dd3f55ddbabaf32d99ecc917",
+   "bytes": 1321208,
+   "sha256": "7feacde78fde0de672305375a507c7a78e02957304ea9e430d9b711f337d2d44",
    "triangles": [
-    70442,
-    5174,
-    582
+    72494,
+    5718,
+    718
    ],
    "lengthM": 22.15,
    "blender98": true,
@@ -67,12 +73,12 @@
    "key": "tgv_duplex:tgvdd",
    "file": "tgv_duplex/tgvdd.glb",
    "lite": false,
-   "bytes": 1247188,
-   "sha256": "e41e49aef12214555e4006e8092a66f14a650e69b8b4f65c4b5bd5ac154d6c81",
+   "bytes": 1265880,
+   "sha256": "4ee6eb21ab53c6df6ebad80ea1266b0c4fca014b7644a45957a0b3d8d3567da4",
    "triangles": [
-    63804,
-    4660,
-    716
+    64936,
+    4864,
+    748
    ],
    "lengthM": 18.7,
    "blender98": true,
@@ -82,12 +88,12 @@
    "key": "tgv_duplex:tgvddb",
    "file": "tgv_duplex/tgvddb.glb",
    "lite": false,
-   "bytes": 1250916,
-   "sha256": "eba0eb706c06eb6a9f049ba61fd783784253c50baa6c34afcee44a7c0aaf5bd0",
+   "bytes": 1268936,
+   "sha256": "fb3c987c365e89180ef2d3d4197a72a3d926e46d5c8eaa54e336371370b853ac",
    "triangles": [
-    63896,
-    4600,
-    736
+    65028,
+    4804,
+    768
    ],
    "lengthM": 18.7,
    "blender98": true,
@@ -96,12 +102,12 @@
   {
    "key": "tgv_duplex:tgvdd1",
    "file": "tgv_duplex/tgvdd.glb",
-   "bytes": 1247188,
-   "sha256": "e41e49aef12214555e4006e8092a66f14a650e69b8b4f65c4b5bd5ac154d6c81",
+   "bytes": 1265880,
+   "sha256": "4ee6eb21ab53c6df6ebad80ea1266b0c4fca014b7644a45957a0b3d8d3567da4",
    "triangles": [
-    63804,
-    4660,
-    716
+    64936,
+    4864,
+    748
    ],
    "lengthM": 18.7,
    "aliasOf": "tgv_duplex:tgvdd",
@@ -113,12 +119,12 @@
    "key": "nmbs_m7:m7ctrl",
    "file": "nmbs_m7/m7ctrl.glb",
    "lite": false,
-   "bytes": 1431336,
-   "sha256": "463b3eaf77cc087c98b1a5c3a8d4dcf9208754b1988e03c9b67d9860186fb4e5",
+   "bytes": 1472488,
+   "sha256": "bc8828675e64d31b2b3712bc0530a084db6351f1b0d8e950d68464d147b5dca5",
    "triangles": [
-    70470,
-    7494,
-    1006
+    72412,
+    7984,
+    1176
    ],
    "lengthM": 26.5,
    "blender98": true,
@@ -128,12 +134,12 @@
    "key": "nmbs_m7:m7",
    "file": "nmbs_m7/m7.glb",
    "lite": false,
-   "bytes": 1193748,
-   "sha256": "993b941a1fe3ae3741391103909c9b8333ca7d159b1134770b35319f1de35473",
+   "bytes": 1218396,
+   "sha256": "5cb7ae030d1763017bd1e3b058f73a48ed8b7d6f9c4b66e73dd340cee6cfc17c",
    "triangles": [
-    58068,
-    6068,
-    832
+    59356,
+    6352,
+    916
    ],
    "lengthM": 26.5,
    "blender98": true,
@@ -142,12 +148,12 @@
   {
    "key": "nmbs_m7:m7a",
    "file": "nmbs_m7/m7.glb",
-   "bytes": 1193748,
-   "sha256": "993b941a1fe3ae3741391103909c9b8333ca7d159b1134770b35319f1de35473",
+   "bytes": 1218396,
+   "sha256": "5cb7ae030d1763017bd1e3b058f73a48ed8b7d6f9c4b66e73dd340cee6cfc17c",
    "triangles": [
-    58068,
-    6068,
-    832
+    59356,
+    6352,
+    916
    ],
    "lengthM": 26.5,
    "aliasOf": "nmbs_m7:m7",
@@ -211,12 +217,12 @@
    "key": "ice4:ice4e",
    "file": "ice4/ice4e.glb",
    "lite": false,
-   "bytes": 1369676,
-   "sha256": "fb73d03608c6a9d92421d249bc696addbcb06c88e2d10bd0f3fd9077d000b789",
+   "bytes": 1403224,
+   "sha256": "7bc80a0cfdc74a76e2b6504db9d6d0368130f6c2a314fa319c1d0487f7f063e4",
    "triangles": [
-    68862,
-    7234,
-    974
+    70582,
+    7736,
+    1156
    ],
    "lengthM": 28.8,
    "blender98": true,
@@ -226,12 +232,12 @@
    "key": "ice4:ice4m",
    "file": "ice4/ice4m.glb",
    "lite": false,
-   "bytes": 1190364,
-   "sha256": "1bf9b642278288d4366b7c227ec948909118ca8ef5af8b91bb8c2e4913d9b8fb",
+   "bytes": 1220276,
+   "sha256": "5ce4fd30ad343e98bc0709db282b6f2db9f90ec2d76053ca4ccc83c47c31b04a",
    "triangles": [
-    59252,
-    6348,
-    780
+    60648,
+    6808,
+    916
    ],
    "lengthM": 28.8,
    "blender98": true,
@@ -241,12 +247,12 @@
    "key": "ice4:ice4r",
    "file": "ice4/ice4r.glb",
    "lite": false,
-   "bytes": 1196964,
-   "sha256": "18cea87a3b0d9dc9340aa984d11ab15f780aba9e24ec7860def035d4810fdb06",
+   "bytes": 1226880,
+   "sha256": "fbffcf7b3f8cdd04d0f7a382aabea149a9c1a41bb1e316485349620a6f293c7c",
    "triangles": [
-    59328,
-    6288,
-    800
+    60724,
+    6748,
+    936
    ],
    "lengthM": 28.8,
    "blender98": true,
@@ -256,12 +262,12 @@
    "key": "ice411:icete",
    "file": "ice411/icete.glb",
    "lite": false,
-   "bytes": 1305032,
-   "sha256": "643d471f9bafbd71824c732767f4f848536848e97c6c3be53f1063747bbb32f0",
+   "bytes": 1349860,
+   "sha256": "e04f91c98daf6f99e41acc2b7bfb83bce5f3ebe55d618635781c4f5296d44fc5",
    "triangles": [
-    65926,
-    6802,
-    906
+    67954,
+    7446,
+    1024
    ],
    "lengthM": 27.4,
    "blender98": true,
@@ -271,12 +277,12 @@
    "key": "ice411:icetm",
    "file": "ice411/icetm.glb",
    "lite": false,
-   "bytes": 1097160,
-   "sha256": "b1e8a1de318437d13abad07b7f9e508ca0b7f45262480945f32d2dd92e1f225d",
+   "bytes": 1123136,
+   "sha256": "8273a5ed197cc8685f3d971aff07d1e68feb157577af3403fdb40b87c393db1e",
    "triangles": [
-    54468,
-    5704,
-    732
+    55720,
+    6116,
+    772
    ],
    "lengthM": 25.9,
    "blender98": true,
@@ -286,12 +292,12 @@
    "key": "ice411:icetb",
    "file": "ice411/icetb.glb",
    "lite": false,
-   "bytes": 1097160,
-   "sha256": "e7cb3704236c1bf063064fde15cc047f0a206d0d3b9b129c04350f26058e3b3c",
+   "bytes": 1123136,
+   "sha256": "4cf1dc5586aa0d6f00054ea46a1ff996994a07f5833c64d5bd6af8cf258394ac",
    "triangles": [
-    54468,
-    5704,
-    732
+    55720,
+    6116,
+    772
    ],
    "lengthM": 25.9,
    "blender98": true,
@@ -326,27 +332,31 @@
   {
    "key": "flirt:flre",
    "file": "flirt/flre.glb",
-   "bytes": 1167936,
-   "sha256": "3e76cf1f48816dc4231333916f79b692b489f77b4286906dd969dd04880b2d8b",
+   "lite": false,
+   "bytes": 1457868,
+   "sha256": "1de13847a9ac4055bde4fcbdbeb8200e8d105a5ccbe5eeb80b7c18828a2688a5",
    "triangles": [
-    29992,
-    6772,
-    4324
+    74010,
+    8094,
+    1066
    ],
    "lengthM": 21.6,
+   "blender98": true,
    "alsoFor": []
   },
   {
    "key": "flirt:flrm",
    "file": "flirt/flrm.glb",
-   "bytes": 834740,
-   "sha256": "9c46b72d9f28bb0b3592fb30fe141f3a5280b6aa272bc340d0fd66dacacb8baf",
+   "lite": false,
+   "bytes": 772392,
+   "sha256": "0478ae276456a126259fdeba2bd660c76461b852abae0273aa2c7772dc8f5253",
    "triangles": [
-    18760,
-    3472,
-    2248
+    38624,
+    4080,
+    568
    ],
    "lengthM": 15.8,
+   "blender98": true,
    "alsoFor": []
   },
   {
@@ -600,12 +610,12 @@
    "key": "obb_railjet:taurus",
    "file": "obb_railjet/taurus.glb",
    "lite": false,
-   "bytes": 1729068,
-   "sha256": "6499ed6021faab6d07db6b1831148fe416ef32aaf0e32fa6fc09cee93cc7a675",
+   "bytes": 1811984,
+   "sha256": "872d635c1c6252385ae965f078f73582d77ee265f2503fcdcedfd73a411ffb7a",
    "triangles": [
-    92772,
-    9504,
-    892
+    96368,
+    10596,
+    1184
    ],
    "lengthM": 19.28,
    "blender98": true,
@@ -614,53 +624,61 @@
   {
    "key": "obb_railjet:ec_a",
    "file": "obb_railjet/ec_a.glb",
-   "bytes": 999968,
-   "sha256": "6ddbbc8f05c89e95f31a698ff86c7ade573549aa59d548c12cfb0155647368d4",
+   "lite": false,
+   "bytes": 1160444,
+   "sha256": "5e0e453a0fb77edb9eca15a501a939a957862219811abc8632a08e34243fe7d7",
    "triangles": [
-    24320,
-    4936,
-    3040
+    57940,
+    6196,
+    772
    ],
    "lengthM": 26.4,
+   "blender98": true,
    "alsoFor": []
   },
   {
    "key": "obb_railjet:ec_b",
    "file": "obb_railjet/ec_b.glb",
-   "bytes": 999968,
-   "sha256": "d78379c957255e5e5621a6fb8e65e56efa719ac4afba9eca9387ee18b6848202",
+   "lite": false,
+   "bytes": 1160444,
+   "sha256": "de8ad5202ba26d23350592e40770bb43a42fe08740c852f993d831fe1a1911bc",
    "triangles": [
-    24320,
-    4936,
-    3040
+    57940,
+    6196,
+    772
    ],
    "lengthM": 26.4,
+   "blender98": true,
    "alsoFor": []
   },
   {
    "key": "obb_railjet:ec_bistro",
    "file": "obb_railjet/ec_bistro.glb",
-   "bytes": 942088,
-   "sha256": "9cdbe5178e03989b279eaa8525733f66fd9dd1ad3d72551477a516eac02401a7",
+   "lite": false,
+   "bytes": 1093380,
+   "sha256": "31908560509c71926216bb3fbd7704e32e35da37b18328a7f126045d124e1f84",
    "triangles": [
-    22208,
-    4144,
-    2536
+    55160,
+    6136,
+    712
    ],
    "lengthM": 26.4,
+   "blender98": true,
    "alsoFor": []
   },
   {
    "key": "obb_railjet:ic_ctrl",
    "file": "obb_railjet/ic_ctrl.glb",
-   "bytes": 1288896,
-   "sha256": "9a443805c5ab1ea7dd25ba657295f6a918751c1ab655844804c28e872a4cae53",
+   "lite": false,
+   "bytes": 1463716,
+   "sha256": "eb723ba3b67316c5eea000ed8d1790f44e80adacff06b2582682ee8d715233c2",
    "triangles": [
-    34356,
-    8112,
-    5136
+    73710,
+    8174,
+    1080
    ],
    "lengthM": 26.8,
+   "blender98": true,
    "alsoFor": []
   },
   {
@@ -836,12 +854,12 @@
    "key": "pkp_eu44:taurus",
    "file": "pkp_eu44/taurus.glb",
    "lite": false,
-   "bytes": 1729400,
-   "sha256": "a1c14762ecbec8756dfe21c32bb40a84b86ff7b67fb21bff9af59739f20735c4",
+   "bytes": 1811640,
+   "sha256": "c91136a22ac1f8fc2aabc3a570733ffe47b453945a4cef3d73bcadc47a450824",
    "triangles": [
-    92772,
-    9504,
-    892
+    96368,
+    10596,
+    1184
    ],
    "lengthM": 19.28,
    "blender98": true,
@@ -850,95 +868,109 @@
   {
    "key": "pkp_eu44:ec_a",
    "file": "pkp_eu44/ec_a.glb",
-   "bytes": 999984,
-   "sha256": "aeab47a422ebaf1269661bb8ae2a4d5beeb3ea08c27d47b920f095a82a3cd4a3",
+   "lite": false,
+   "bytes": 1161336,
+   "sha256": "3d91aa89137ced22a250bc75770369e29791f1b557ccd9e60a267aeaa97b84c7",
    "triangles": [
-    24320,
-    4936,
-    3040
+    57940,
+    6196,
+    772
    ],
    "lengthM": 26.4,
+   "blender98": true,
    "alsoFor": []
   },
   {
    "key": "pkp_eu44:ec_b",
    "file": "pkp_eu44/ec_b.glb",
-   "bytes": 999984,
-   "sha256": "59c9234f796a8c3d9144f948d5eb86dc9f0ecdb318abc2d79f18780d21739863",
+   "lite": false,
+   "bytes": 1160664,
+   "sha256": "d23285817053f3201f9c4414cd3eb186bb36451ab905c6e6b1d7c77bdaecccd6",
    "triangles": [
-    24320,
-    4936,
-    3040
+    57940,
+    6196,
+    772
    ],
    "lengthM": 26.4,
+   "blender98": true,
    "alsoFor": []
   },
   {
    "key": "pkp_eu44:ec_bistro",
    "file": "pkp_eu44/ec_bistro.glb",
-   "bytes": 942104,
-   "sha256": "a926516348206b1473c623fd54defa4b32a4d63d14ea12fff814cb1e7465fa3c",
+   "lite": false,
+   "bytes": 1093312,
+   "sha256": "ea7bacbcc94ba25689557a7bad0be3c58096a57936ad419b2603047d80842f77",
    "triangles": [
-    22208,
-    4144,
-    2536
+    55160,
+    6136,
+    712
    ],
    "lengthM": 26.4,
+   "blender98": true,
    "alsoFor": []
   },
   {
    "key": "nmbs_hle18:hle18",
    "file": "nmbs_hle18/hle18.glb",
    "lite": false,
-   "bytes": 1767084,
-   "sha256": "67e3bb5f382cd3ac9e280fe1e329e2f53e0f2de991f6ad86342c375d7f6878a1",
+   "bytes": 1848704,
+   "sha256": "77bdc28ad8d816c6da8d68a724f2ae713dbe07bf9c6330a97f84b653178c9c08",
    "triangles": [
-    94680,
-    9632,
-    940
+    98304,
+    10736,
+    1236
    ],
    "lengthM": 19.1,
    "blender98": true,
-   "alsoFor": []
+   "alsoFor": [
+    "nmbs_hle19"
+   ]
   },
   {
    "key": "nmbs_hle18:dosto",
    "file": "nmbs_hle18/dosto.glb",
-   "lite": true,
-   "bytes": 1095908,
-   "sha256": "265d3cfb715217e7a4f204345ed4caabdef70b44459e3ea3c3276af109a7501b",
+   "lite": false,
+   "bytes": 1245632,
+   "sha256": "28653e890f8b3876301417a14d0729b1f8c565ed0eb076d1db054cd14fc384e1",
    "triangles": [
-    28232,
-    5832,
-    4080
+    60240,
+    6392,
+    956
    ],
    "lengthM": 26.8,
-   "alsoFor": []
+   "blender98": true,
+   "alsoFor": [
+    "nmbs_hle19"
+   ]
   },
   {
    "key": "nmbs_hle18:dosto_ctrl",
    "file": "nmbs_hle18/dosto_ctrl.glb",
-   "lite": true,
-   "bytes": 1353664,
-   "sha256": "61fe035cef5b1aa904ee74d0468b69e4d2a7fe8d82773e5141dc79f0b5ba7d9a",
+   "lite": false,
+   "bytes": 1765708,
+   "sha256": "5889aa04fae667b9147d339613d3f521254a2c9bb71f93ca958e3cbbf777d795",
    "triangles": [
-    37160,
-    8636,
-    5756
+    87696,
+    9296,
+    1340
    ],
    "lengthM": 27.3,
-   "alsoFor": []
+   "blender98": true,
+   "alsoFor": [
+    "nmbs_hle19"
+   ]
   },
   {
    "key": "ns_icng:core",
    "file": "ns_icng/core.glb",
    "lite": false,
-   "bytes": 1219180,
-   "sha256": "5d64ab3d4fd6f0374247e485556c01de11c4abf130b6dcd3443f9badeff3ba58",
+   "bytes": 1278440,
+   "sha256": "21e8946826221d8eed211d88d394b95f6eaf9c7bfb00ecf6c28ad9cc4832b4a1",
    "triangles": [
-    63290,
-    6678,
-    670
+    66022,
+    7512,
+    890
    ],
    "lengthM": 19.4,
    "blender98": true,
@@ -948,12 +980,12 @@
    "key": "ns_icng:corm",
    "file": "ns_icng/corm.glb",
    "lite": false,
-   "bytes": 713688,
-   "sha256": "1179d291869b819cb6623636fb61b1d4d0f838a4addda93f146792fa4f628662",
+   "bytes": 728732,
+   "sha256": "18da4ed8c483139e44d09c691925768d16155aec7c7fb5d9938d4656ee3e6182",
    "triangles": [
-    36624,
-    4088,
-    408
+    37456,
+    4368,
+    468
    ],
    "lengthM": 17.2,
    "blender98": true,
@@ -963,12 +995,12 @@
    "key": "nmbs_am08:dhce",
    "file": "nmbs_am08/dhce.glb",
    "lite": false,
-   "bytes": 1379728,
-   "sha256": "8e05cc11063d60ce687ecf517018b3a9008a8a9c2406d95b4aa8d486f57302b0",
+   "bytes": 1421224,
+   "sha256": "d0123f97e83774e643f11ffb08c695d44c10256346d7c2ccae43a71c3c1e1141",
    "triangles": [
-    69266,
-    7538,
-    954
+    71130,
+    8142,
+    1126
    ],
    "lengthM": 26.3,
    "blender98": true,
@@ -978,12 +1010,12 @@
    "key": "nmbs_am08:dhcm",
    "file": "nmbs_am08/dhcm.glb",
    "lite": false,
-   "bytes": 1085268,
-   "sha256": "bff085ef7a6980bd09ee2eb5ba019dfbf632699d79ec6b854874bfcab55f7d1d",
+   "bytes": 1107340,
+   "sha256": "d8cde68fc167387b292744c448202ae42cfdd31fb58e0bd649a4dabfa8d8a28d",
    "triangles": [
-    54536,
-    5852,
-    672
+    55788,
+    6128,
+    756
    ],
    "lengthM": 25.8,
    "blender98": true,
@@ -1091,12 +1123,12 @@
    "key": "nmbs_i11:taurus",
    "file": "nmbs_i11/taurus.glb",
    "lite": false,
-   "bytes": 1773164,
-   "sha256": "5abd3794a5aaa63c37a59bb31196fed3f94905767a810c281a6f209fffd594ee",
+   "bytes": 1856496,
+   "sha256": "4d953448c9a61f8d6899441c3d03186eabee687bb51ee6df02e17b1221b2b23c",
    "triangles": [
-    95076,
-    9760,
-    940
+    98744,
+    10876,
+    1236
    ],
    "lengthM": 19.28,
    "blender98": true,
@@ -1105,55 +1137,58 @@
   {
    "key": "nmbs_i11:ec_a",
    "file": "nmbs_i11/ec_a.glb",
-   "lite": true,
-   "bytes": 999956,
-   "sha256": "7e295ae823f92fd1f80398a334be449594bbfb681bd4013ca6ed61eb09972b13",
+   "lite": false,
+   "bytes": 1165640,
+   "sha256": "b96099f659b7b37e60d6053358de1bbe06a165de1ce1711b0bd62903c4ad2f8b",
    "triangles": [
-    24320,
-    4936,
-    3040
+    57940,
+    6196,
+    772
    ],
    "lengthM": 26.4,
+   "blender98": true,
    "alsoFor": []
   },
   {
    "key": "nmbs_i11:ec_b",
    "file": "nmbs_i11/ec_b.glb",
-   "lite": true,
-   "bytes": 999956,
-   "sha256": "8bc047c4cd346947778133ccf4731625196446eb5b7f4e901f62305a6a0d4522",
+   "lite": false,
+   "bytes": 1165640,
+   "sha256": "93dfeb311779ab112c62ae2006c5084d19c72241c9378156b472173e5b62b824",
    "triangles": [
-    24320,
-    4936,
-    3040
+    57940,
+    6196,
+    772
    ],
    "lengthM": 26.4,
+   "blender98": true,
    "alsoFor": []
   },
   {
    "key": "nmbs_i11:ic_ctrl",
    "file": "nmbs_i11/ic_ctrl.glb",
-   "lite": true,
-   "bytes": 1288884,
-   "sha256": "004d5e933a88a020b649c517c1efd60f2c6fc265a9e7fd46e9ff5b3fa9eed736",
+   "lite": false,
+   "bytes": 1470712,
+   "sha256": "c7520ba8122a4f35ec175aee272b1e1c23e8df9f9845b319550310631388cf9e",
    "triangles": [
-    34356,
-    8112,
-    5136
+    73710,
+    8174,
+    1080
    ],
    "lengthM": 26.8,
+   "blender98": true,
    "alsoFor": []
   },
   {
    "key": "nmbs_m6:taurus",
    "file": "nmbs_m6/taurus.glb",
    "lite": false,
-   "bytes": 1773160,
-   "sha256": "758c4ff14a62bc973d6cfe4093b5a645acfc9b1f916095ce86aa4953bd7e9646",
+   "bytes": 1856492,
+   "sha256": "b77e540d58d033a3441392b62e80edc78c539e99b0b3164e1dd2fdabff72fe05",
    "triangles": [
-    95076,
-    9760,
-    940
+    98744,
+    10876,
+    1236
    ],
    "lengthM": 19.28,
    "blender98": true,
@@ -1163,12 +1198,12 @@
    "key": "nmbs_m6:dosto",
    "file": "nmbs_m6/dosto.glb",
    "lite": false,
-   "bytes": 1230356,
-   "sha256": "d34a0306f8b07112e38135d3c784f056e4140d3aaaf3408080697683f7ec0632",
+   "bytes": 1247260,
+   "sha256": "22962fa036d34c87ae0dbfa1631672553d27d22e3f1285b1023748df72d7396f",
    "triangles": [
-    59372,
-    6108,
-    872
+    60240,
+    6392,
+    956
    ],
    "lengthM": 26.8,
    "blender98": true,
@@ -1178,12 +1213,12 @@
    "key": "nmbs_m6:dosto_ctrl",
    "file": "nmbs_m6/dosto_ctrl.glb",
    "lite": false,
-   "bytes": 1713132,
-   "sha256": "53b40277102076af1578b1328555b0a48ac91e0685b2fe239365884d8efb06af",
+   "bytes": 1764920,
+   "sha256": "8e272adf53f1ab187149d8649a7af7288df7d55213d06663f2aaa2a088daa390",
    "triangles": [
-    85418,
-    8598,
-    1134
+    87740,
+    9316,
+    1352
    ],
    "lengthM": 27.3,
    "blender98": true,
@@ -1199,20 +1234,6 @@
     33620,
     8152,
     5272
-   ],
-   "lengthM": 18.9,
-   "alsoFor": []
-  },
-  {
-   "key": "lineas_hle13:br185",
-   "file": "lineas_hle13/br185.glb",
-   "lite": true,
-   "bytes": 1267264,
-   "sha256": "0db49d66e9074b8ef19847e64db303c626a73bff3be42447f0d022e65dea1bfe",
-   "triangles": [
-    32984,
-    7528,
-    4648
    ],
    "lengthM": 18.9,
    "alsoFor": []
@@ -4679,12 +4700,12 @@
    "key": "nmbs_am96:core",
    "file": "nmbs_am96/core.glb",
    "lite": false,
-   "bytes": 1365444,
-   "sha256": "5335ced0b44b8fb83f953d70efaf76abe63cbe520dc28b2bac0236b9ebdf6b42",
+   "bytes": 1419276,
+   "sha256": "a4d22a87a476d96a89ae8a1d8af65bdd792f5bec8b7a87ab2924f538664fab3f",
    "triangles": [
-    70386,
-    7142,
-    798
+    72860,
+    7936,
+    994
    ],
    "lengthM": 19.4,
    "blender98": true,
@@ -4694,12 +4715,12 @@
    "key": "nmbs_am96:corm",
    "file": "nmbs_am96/corm.glb",
    "lite": false,
-   "bytes": 797452,
-   "sha256": "34924bf3df0cba17156978e3b0b093e6c8a01b7a36fb9841b86d93ee45047cf8",
+   "bytes": 813836,
+   "sha256": "61418988149743f1e8f83d9df253448b0a06916aa3c7346345c83a69fa0812d4",
    "triangles": [
-    40000,
-    4168,
-    488
+    40832,
+    4448,
+    548
    ],
    "lengthM": 17.2,
    "blender98": true,
@@ -4709,12 +4730,12 @@
    "key": "nmbs_am80:sbe",
    "file": "nmbs_am80/sbe.glb",
    "lite": false,
-   "bytes": 1312264,
-   "sha256": "965ad70b9773f01c8d243faaafdebe2416d6b2bf2b95aef9dadb3396b9fc7a53",
+   "bytes": 1374108,
+   "sha256": "4374b3238a461ac845d38b8e53caf16954c12a355aaa9c92788bd342c169a724",
    "triangles": [
-    67334,
-    6946,
-    730
+    70182,
+    7814,
+    952
    ],
    "lengthM": 17.6,
    "blender98": true,
@@ -4976,12 +4997,12 @@
    "key": "eurostar:e320e",
    "file": "eurostar/e320e.glb",
    "lite": false,
-   "bytes": 1195176,
-   "sha256": "557d2cb45edfc5b57659533980440dd2991ed6a776b1507cee43818f2537d864",
+   "bytes": 1224276,
+   "sha256": "53324823c92badf75741b380d03d1ec4aa310536058f918fce04abaa426157a5",
    "triangles": [
-    60734,
-    6026,
-    830
+    61436,
+    6320,
+    936
    ],
    "lengthM": 25.535,
    "blender98": true,
@@ -4991,12 +5012,12 @@
    "key": "eurostar:e320m",
    "file": "eurostar/e320m.glb",
    "lite": false,
-   "bytes": 885300,
-   "sha256": "dcb35fee0eec782132f81326f5796887939bb0f6d6fe86a6e5d1583147e26120",
+   "bytes": 910380,
+   "sha256": "449f423ee2794bd13016279a58c4ec75df83140d6a3baae4ed6d837a8e3e0ba0",
    "triangles": [
-    46148,
-    5244,
-    532
+    47316,
+    5632,
+    616
    ],
    "lengthM": 24.175,
    "blender98": true,
@@ -5006,12 +5027,12 @@
    "key": "eurostar:e320b",
    "file": "eurostar/e320b.glb",
    "lite": false,
-   "bytes": 885948,
-   "sha256": "0df9ca644fd149c5c195c93895363c9292a81833581f4b0ffb41fea781ea5b36",
+   "bytes": 911032,
+   "sha256": "9685f8969236592a67686857553d48b5abf4fe1246c08c9c28c76659ff25c373",
    "triangles": [
-    46148,
-    5244,
-    532
+    47316,
+    5632,
+    616
    ],
    "lengthM": 24.175,
    "blender98": true,
@@ -5021,12 +5042,12 @@
    "key": "ns_virm:virme",
    "file": "ns_virm/virme.glb",
    "lite": false,
-   "bytes": 1661444,
-   "sha256": "c07498b7aca5f4a28f8218cd4240c191c85bf6092029e22f8e8201b01e438d55",
+   "bytes": 1713912,
+   "sha256": "913f580038a02c39e0af98111d6334512a3722c2080ab5dfdf51eb103b55aedd",
    "triangles": [
-    83970,
-    8490,
-    1054
+    86410,
+    9218,
+    1260
    ],
    "lengthM": 27.28,
    "blender98": true,
@@ -5036,12 +5057,12 @@
    "key": "ns_virm:virmm",
    "file": "ns_virm/virmm.glb",
    "lite": false,
-   "bytes": 1219044,
-   "sha256": "ac953ef874fec54e8780e155c57de65cb52da159250de48fb7dc6ed8e8fddf69",
+   "bytes": 1235788,
+   "sha256": "214e01842ab7ed7b7d08d9d320d468863fcffc2739b78c70a3feeb2fc891a943",
    "triangles": [
-    58996,
-    6108,
-    872
+    59864,
+    6392,
+    956
    ],
    "lengthM": 26.9,
    "blender98": true,
@@ -5051,12 +5072,12 @@
    "key": "ice408:ice3e",
    "file": "ice408/ice3e.glb",
    "lite": false,
-   "bytes": 1157820,
-   "sha256": "b833027ba5cd379443cba05e55bacec66d17eca2c6dce574df33722b746eb643",
+   "bytes": 1186136,
+   "sha256": "108df546c31ce008e40b0c7bacf509d5bdddea0d3b678b4ae9b549718e1bf9c0",
    "triangles": [
-    58842,
-    6206,
-    818
+    60172,
+    6636,
+    934
    ],
    "lengthM": 25.7,
    "blender98": true,
@@ -5066,12 +5087,12 @@
    "key": "ice408:ice3m",
    "file": "ice408/ice3m.glb",
    "lite": false,
-   "bytes": 1053928,
-   "sha256": "7f898e6fd9e5ec0a2430c347e7ef821fea183d54fd930cce196e53ac1a36e73e",
+   "bytes": 1078272,
+   "sha256": "2624a7d928e6916fcae55f84af0d6f34ebd1cc47f48428a6e13edd39452d1a51",
    "triangles": [
-    52368,
-    5552,
-    712
+    53572,
+    5952,
+    752
    ],
    "lengthM": 24.8,
    "blender98": true,
@@ -5081,12 +5102,12 @@
    "key": "ice408:ice3b",
    "file": "ice408/ice3b.glb",
    "lite": false,
-   "bytes": 1008404,
-   "sha256": "ae87fa5bdd1c6d119528b95dff067fc5f7453495deb0fd8a04c41c1bc2a50508",
+   "bytes": 1032104,
+   "sha256": "858037535a656c6108b7fdbfd62d455cad627716f2adb3fa78af2d90f7afeb95",
    "triangles": [
-    50980,
-    5492,
-    652
+    52184,
+    5892,
+    692
    ],
    "lengthM": 24.8,
    "blender98": true,
@@ -5096,14 +5117,139 @@
    "key": "br193:br193",
    "file": "br193/br193.glb",
    "lite": false,
-   "bytes": 1832588,
-   "sha256": "7a06c9af79a460e71b3fa37a89263b7dbe643c40219a099385769f374fe8bdec",
+   "bytes": 1923908,
+   "sha256": "d0414b15d4159f7ec9a7ac2f42df20f477de2f8fbefc4cde7bad918fb6118338",
    "triangles": [
-    98188,
-    9760,
-    988
+    102336,
+    11020,
+    1324
    ],
    "lengthM": 18.98,
+   "blender98": true,
+   "alsoFor": []
+  },
+  {
+   "key": "lineas_hle13:hle13",
+   "file": "lineas_hle13/hle13.glb",
+   "lite": false,
+   "bytes": 1914896,
+   "sha256": "6ddacec1e5ef2b2d178813673523836039a39f949f323c29a19e15ec434e9594",
+   "triangles": [
+    100888,
+    11304,
+    1304
+   ],
+   "lengthM": 19.11,
+   "blender98": true,
+   "alsoFor": []
+  },
+  {
+   "key": "lineas_hle13:wag_container",
+   "file": "lineas_hle13/wag_container.glb",
+   "lite": false,
+   "bytes": 417260,
+   "sha256": "d2186e149e74072f93d9e5a82a26050cf28824b75e934bdccf17d1c1268faf60",
+   "triangles": [
+    23404,
+    2248,
+    364
+   ],
+   "lengthM": 19.7,
+   "blender98": true,
+   "alsoFor": [
+    "br185",
+    "br187",
+    "db_br152",
+    "gb_class66",
+    "gb_class92",
+    "sncf_bb36000"
+   ]
+  },
+  {
+   "key": "lineas_hle13:wag_cover",
+   "file": "lineas_hle13/wag_cover.glb",
+   "lite": false,
+   "bytes": 405044,
+   "sha256": "e3204e49b719a8f9dae493001f8e27c841016e03bf6cbe5e60bef671e3be2adf",
+   "triangles": [
+    22772,
+    1976,
+    476
+   ],
+   "lengthM": 16,
+   "blender98": true,
+   "alsoFor": [
+    "br185"
+   ]
+  },
+  {
+   "key": "lineas_hle13:wag_tank",
+   "file": "lineas_hle13/wag_tank.glb",
+   "lite": false,
+   "bytes": 400588,
+   "sha256": "59d21142f60928ccbfdb70d5ed5120bb4cf7a67d127ecac944c56467b0aaefad",
+   "triangles": [
+    23072,
+    1736,
+    408
+   ],
+   "lengthM": 16.5,
+   "blender98": true,
+   "alsoFor": [
+    "br185",
+    "br193",
+    "db_br232"
+   ]
+  },
+  {
+   "key": "lineas_hle13:wag_coal",
+   "file": "lineas_hle13/wag_coal.glb",
+   "lite": false,
+   "bytes": 373392,
+   "sha256": "5bedbd8cfd07ca85fa81c4df281569254ed4f5eaf6bec55ea9cc69aea38d928f",
+   "triangles": [
+    21860,
+    1752,
+    388
+   ],
+   "lengthM": 15.7,
+   "blender98": true,
+   "alsoFor": [
+    "br185",
+    "br189",
+    "db_br140",
+    "db_br155",
+    "nmbs_hld77",
+    "pkp_et22"
+   ]
+  },
+  {
+   "key": "br193:wag_tank",
+   "file": "br193/wag_tank.glb",
+   "lite": false,
+   "bytes": 400564,
+   "sha256": "5490558d9e72e1791784d3b3c66051eb77887d4f416843c815d3f92cc872c21b",
+   "triangles": [
+    23072,
+    1736,
+    408
+   ],
+   "lengthM": 16.5,
+   "blender98": true,
+   "alsoFor": []
+  },
+  {
+   "key": "nmbs_m7:hle18",
+   "file": "nmbs_m7/hle18.glb",
+   "lite": false,
+   "bytes": 1917984,
+   "sha256": "4589e0715e97ed87a479df089c7ab6fb11472945bcacf09579a239b90ca1d977",
+   "triangles": [
+    102368,
+    10912,
+    1288
+   ],
+   "lengthM": 19.1,
    "blender98": true,
    "alsoFor": []
   }

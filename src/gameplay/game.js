@@ -478,7 +478,10 @@ export class Game {
     // tunnel: daglicht en omgevingslicht dimmen naar diepte in de tunnel (route.tunnelDepth 0..1)
     // 8.1: vloeiende overgang (geen sprong bij in-/uitrijden) en donkere tunnelmist. Vroeger bleef de mistkleur de heldere
     // horizonkleur terwijl de mistafstand naar 250 m zakte: in lange tunnels werd het beeld vanuit de cabine bijna volledig wit.
-    const tdRaw = this.route.tunnelDepth ? this.route.tunnelDepth(this.world.camS) : 0; const td = this.tunnelF = tunnelBlend(this.tunnelF || 0, tdRaw, dt);
+    /* RC2+: alleen verduisteren als de camera echt in de tunnelbuis zit. Een vrije camera boven of naast een tunnel (luchtbeeld van Brussel-Centraal,
+       Lille-Europe) gaf vroeger een zwart beeld omdat alleen de routepositie telde. */
+    let inTube = true; if (this.world.camLat != null && this.route.pos) { if (!(this.world.camLat < 14)) inTube = false; else { try { inTube = (this.world.camY ?? 0) - this.route.pos(this.world.camS, 0, 0, {}).y < 12; } catch (e) { /* buiten de route */ } } }
+    const tdRaw = inTube && this.route.tunnelDepth ? this.route.tunnelDepth(this.world.camS) : 0; const td = this.tunnelF = tunnelBlend(this.tunnelF || 0, tdRaw, dt);
     if (td > 0.001) { const k = 1 - td * 0.96; this.r.sun.intensity *= k; this.r.hemi.intensity = this.r.hemi.intensity * k + td * 0.22; this.r.hemi.color.lerp(TUNNEL_AMB, td); this.r.hemi.groundColor.lerp(TUNNEL_AMB, td);
       this.r.scene.fog.color.lerp(TUNNEL_FOG, Math.min(1, td * 1.15)); this.r.scene.fog.far = Math.max(600, this.r.scene.fog.far * (1 - td * 0.8)); this.r.scene.fog.near = Math.min(this.r.scene.fog.near, this.r.scene.fog.far * 0.3); this.r.renderer.toneMappingExposure = lerp(this.r.renderer.toneMappingExposure, 1.15, eyeAdapt(this, td, dt)); } // v4-fout: near > far maakte alles mistig in/bij tunnels
     const camW = this.cameraWorld(); this.r.followSun(new THREE.Vector3(camW.x - ORIGIN.x, camW.y, camW.z - ORIGIN.z));

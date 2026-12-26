@@ -379,6 +379,18 @@
     ],
     "first": "Brussel-Zuid",
     "last": "Lille-Europe"
+   },
+   {
+    "route": "haute-picardie-brussel",
+    "routeName": "TGV Haute-Picardie – LGV Nord – Fretin – HSL 1 – Brussel-Zuid",
+    "station": "brussel-zuid",
+    "name": "Brussel-Zuid",
+    "pos": "end",
+    "dirs": [
+     -1
+    ],
+    "first": "TGV Haute-Picardie",
+    "last": "Brussel-Zuid"
    }
   ],
   "uic:8813003": [
@@ -1045,6 +1057,33 @@
     ],
     "first": "St. Moritz",
     "last": "Campocologno"
+   }
+  ],
+  "uic:8731388": [
+   {
+    "route": "paris-lille",
+    "routeName": "Paris Nord – LGV Nord – TGV Haute-Picardie – Lille-Europe",
+    "station": "tgv-haute-picardie",
+    "name": "TGV Haute-Picardie",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Paris Nord",
+    "last": "Lille-Europe"
+   },
+   {
+    "route": "haute-picardie-brussel",
+    "routeName": "TGV Haute-Picardie – LGV Nord – Fretin – HSL 1 – Brussel-Zuid",
+    "station": "tgv-haute-picardie",
+    "name": "TGV Haute-Picardie",
+    "pos": "start",
+    "dirs": [
+     1
+    ],
+    "first": "TGV Haute-Picardie",
+    "last": "Brussel-Zuid"
    }
   ],
   "uic:8722326": [
@@ -5079,6 +5118,62 @@
     ],
     "first": "Breda",
     "last": "Eindhoven Centraal"
+   }
+  ],
+  "uic:8814365": [
+   {
+    "route": "brussel-lille",
+    "routeName": "Brussel-Zuid – LGV 1 – Lille-Europe",
+    "station": "ruisbroek",
+    "name": "Ruisbroek",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Brussel-Zuid",
+    "last": "Lille-Europe"
+   },
+   {
+    "route": "haute-picardie-brussel",
+    "routeName": "TGV Haute-Picardie – LGV Nord – Fretin – HSL 1 – Brussel-Zuid",
+    "station": "ruisbroek",
+    "name": "Ruisbroek",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "TGV Haute-Picardie",
+    "last": "Brussel-Zuid"
+   }
+  ],
+  "uic:8814340": [
+   {
+    "route": "brussel-lille",
+    "routeName": "Brussel-Zuid – LGV 1 – Lille-Europe",
+    "station": "buizingen",
+    "name": "Buizingen",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Brussel-Zuid",
+    "last": "Lille-Europe"
+   },
+   {
+    "route": "haute-picardie-brussel",
+    "routeName": "TGV Haute-Picardie – LGV Nord – Fretin – HSL 1 – Brussel-Zuid",
+    "station": "buizingen",
+    "name": "Buizingen",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "TGV Haute-Picardie",
+    "last": "Brussel-Zuid"
    }
   ],
   "uic:8772319": [

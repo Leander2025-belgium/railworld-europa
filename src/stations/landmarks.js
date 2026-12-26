@@ -11,7 +11,7 @@ import { Batch } from '../rendering/geo.js';
 import { mat, colorMat, emissiveMat } from '../rendering/materials.js';
 import { LANDMARKS7 } from './landmarks7.js';
 import { buildOostende40, oostendeWindows } from './oostende40.js';
-import { buildHall100 } from './hall100.js';
+import { buildHall100, hall6Text, HALL100 } from './hall100.js';
 import { addTransferBoard } from './oostendeTram.js';
 import { buildOostendeSquare } from './oostendeSquare.js';
 import { LANDMARKS90, ALIAS90 } from './landmarks90.js';
@@ -45,7 +45,7 @@ export function finish(B, sv, name) { const grp = new THREE.Group(); grp.name = 
 
 // ---------------------------------------------------------------- Liège-Guillemins
 function buildGuillemins(sv) {
-  const st = sv.st, B = new Batch(), { z0, z1 } = extent(st), zc = (z0 + z1) / 2, hw = Math.max(48, (z1 - z0) / 2 + 22), Lv = Math.min(200, st.platLen * 0.55);
+  const st = sv.st, B = new Batch(), { z0, z1 } = extent(st), zc = (z0 + z1) / 2, hw = Math.max(64, (z1 - z0) / 2 + 36), Lv = Math.min(200, st.platLen * 0.55); /* RC2+: gewelf breder (werkelijk ca. 160 × 200 m), zodat de hal en het plein eronder liggen */
   const white = colorMat(0xf2f3f1, 0.35, 0.25), glass = mat('glass'), conc = colorMat(0xd6d4cc, 0.8);
   const NR = 39, NZ = 28, H = (x) => 9 + 26 * Math.pow(Math.max(0, 1 - (x / (Lv / 2)) ** 2), 0.55); // nokhoogte langs het gewelf
   const prof = (x, t) => { const z = zc + t * hw, e = Math.max(0, 1 - t * t); return [x, PH + 3 + (H(x) - 3) * Math.pow(e, 0.62), z]; };
@@ -63,6 +63,14 @@ function buildGuillemins(sv) {
     for (let x = sg * (Lv / 2 + 8); Math.abs(x) < Lv / 2 + Lc; x += sg * 16) { B.beam(white, [x, PH, pz], [x - 1.2, PH + 4.5, pz - w * 0.3], 0.22); B.beam(white, [x, PH, pz], [x + 1.2, PH + 4.5, pz + w * 0.3], 0.22); } } }
   // passerelles: twee dwarse loopbruggen op 9 m onder het gewelf
   for (const x of [-Lv * 0.32, Lv * 0.32]) { B.box(white, x, PH + 8.6, zc, 5, 0.5, hw * 2 - 6); B.box(glass, x, PH + 9.6, zc, 5, 1.6, 0.05); B.box(colorMat(0xbfc3c6, 0.6, 0.3), x, PH + 8.9, zc + 2.4, 0.1, 1.1, hw * 2 - 6); }
+  /* RC2+: verharding onder het gewelf naast de sporen (was gras) en een betreedbare glazen stationshal aan de stadszijde onder de kap
+     (loketten, winkels, café; indeling GESCHAT – in werkelijkheid liggen deze functies deels op het niveau onder de sporen) */
+  const pave = mat('paving'), sd = sv.side || 1;
+  for (const sg of [-1, 1]) { const za = sg > 0 ? z1 + 3 : zc - hw + 1, zb = sg > 0 ? zc + hw - 1 : z0 - 3; if (zb - za > 2) { B.box(pave, 0, -0.68, (za + zb) / 2, Lv + 20, 0.1, zb - za); sv.floor(-Lv / 2 - 10, Lv / 2 + 10, za, zb, -0.63); } }
+  const dep = 20, cz = sd > 0 ? z1 + 8 + dep / 2 : z0 - 8 - dep / 2, tx = hall6Text('bi');
+  try { sv.hall100 = buildHall100(B, sv, { cx: 0, cz, s: sd, len: 110, dep, ceil: 6.8, lang: 'bi', colStyle: 'modern', colStep: 10, glassFront: [-50, 50], doorsOut: [-30, 0, 30], doorsIn: [-36, 0, 36], vertical: true, shops: tx.shops, cafe: tx.cafe, wall: 0xf1f2f0, plaza: 0 });
+    sv.hall6 = { X0: -55, X1: 55, Z0: Math.min(cz - dep / 2, cz + dep / 2), Z1: Math.max(cz - dep / 2, cz + dep / 2), lang: 'bi' }; } catch (e) { console.warn('hall liege', e); }
+  sv.node('plaza', 0, -0.7, cz + sd * (dep / 2 + 10)); sv.node('entrance', -36, -0.7, cz - sd * (dep / 2 - 1));
   return finish(B, sv, 'landmark:liege-guillemins');
 }
 
@@ -88,13 +96,30 @@ function buildFrankfurt(sv) {
     for (const t of [0.15, 0.5, 0.85]) { const [zz, yy] = arc(t); B.beam(iron, [xa, yy, zm + zz], [xb, yy, zm + zz], 0.3); } }
   // kopgebouw (Empfangsgebäude) in zandsteen achter de stootjukken, dwars op de sporen
   const xK = side * (st.platLen / 2 + 14), dK = 26, zA = z0 - 14, zB = z1 + 14, Lk = zB - zA, zcK = (zA + zB) / 2, gy = -0.7, Hw = 20;
-  B.box(stone, xK + side * dK / 2, gy + Hw / 2, zcK, dK, Hw, Lk); B.box(slate, xK + side * dK / 2, gy + Hw + 2.2, zcK, dK - 3, 4.4, Lk - 3);
+  /* RC2+: het kopgebouw is een schil (was een massief blok) met een betreedbare hal op perronhoogte; deuren naar het kopperron naast het
+     middenrisaliet. Indeling GESCHAT (geen bouwtekeningen). */
+  const a2 = 30, a1 = Math.min(56, Lk / 2 - 26), doorsIn = [-a1, -a2, a2, a1], DW = 3.6, DH = 3.0, xc = xK + side * dK / 2;
+  { let a = -Lk / 2; const gaps = doorsIn.map(d => [d - DW / 2, d + DW / 2]); const seg = (p, q, y0, y1) => B.box(stone, xK + side * 0.15, (y0 + y1) / 2, zcK + (p + q) / 2, 0.3, y1 - y0, q - p);
+    for (const [g0, g1] of gaps) { seg(a, g0, gy, gy + Hw); seg(g0, g1, PH + DH, gy + Hw); seg(g0, g1, gy, PH); a = g1; } seg(a, Lk / 2, gy, gy + Hw);
+    { let b = -Lk / 2; const segO = (p, q, y0, y1) => B.box(stone, xK + side * (dK - 0.15), (y0 + y1) / 2, zcK + (p + q) / 2, 0.3, y1 - y0, q - p);
+      for (const [g0, g1] of gaps) { segO(b, g0, gy, gy + Hw); segO(g0, g1, PH + DH, gy + Hw); b = g1; } segO(b, Lk / 2, gy, gy + Hw); }
+    /* voordeuren aan het Bahnhofsvorplatz (zelfde assen als de perrondeuren; het middenrisaliet blijft dicht): treden van pleinhoogte naar hal-/perronhoogte */
+    for (const d of doorsIn) { const zd = zcK + d, n = 5; for (let k = 0; k < n; k++) { const yt = gy + (PH - gy) * (n - k) / n; B.box(stone, xK + side * (dK + 0.5 + k + 0.5), (gy + yt) / 2 - 0.02, zd, 1, yt - gy, DW + 1.2); }
+      sv.ramp?.(xK + side * (dK - 0.4), xK + side * (dK + 5.5), zd - DW / 2 - 0.4, zd + DW / 2 + 0.4, PH, gy); }
+    for (const e of [-1, 1]) B.box(stone, xc, gy + Hw / 2, zcK + e * (Lk / 2 - 0.15), dK - 0.6, Hw, 0.3); B.box(stone, xc, gy + Hw - 0.15, zcK, dK - 0.6, 0.3, Lk - 0.6); }
+  B.box(slate, xc, gy + Hw + 2.2, zcK, dK - 3, 4.4, Lk - 3);
+  try { const tx = hall6Text('de'); sv.hall100 = buildHall100(B, sv, { cx: xc, cz: zcK, s: side, axis: 'z', len: Lk - 1.2, dep: dK - 0.9, gy: PH, ceil: 8.5, lang: 'de', colStyle: 'classic', colStep: 9,
+      doorsOut: doorsIn, doorsIn, vertical: false, shops: tx.shops, cafe: tx.cafe, wall: 0xe6dcc6, floor: 0xbdb3a2, plaza: 0 });
+    const xa2 = Math.min(xK, xK + side * dK), xb2 = Math.max(xK, xK + side * dK); sv.floor(xa2 + 0.3, xb2 - 0.3, zA + 0.3, zB - 0.3, PH); sv.hall6 = { X0: xa2, X1: xb2, Z0: zA, Z1: zB, lang: 'de' };
+    /* pleinvloeren en de oude toegangshelling liepen onder het (vroeger massieve) kopgebouw door: binnen de schil bestaat alleen de halvloer */
+    sv.floors = sv.floors.filter(f => { if (f.y >= PH - 0.1 || (f.ramp && f.ramp.ya === PH && f.ramp.yb === gy) || f.z1 <= zA || f.z0 >= zB || f.x1 <= xa2 || f.x0 >= xb2) return true; if (f.x0 >= xa2 - 0.01 && f.x1 <= xb2 + 0.01) return false;
+      if (side > 0 && f.x1 > xb2) { f.x0 = Math.max(f.x0, xb2); return true; } if (side < 0 && f.x0 < xa2) { f.x1 = Math.min(f.x1, xa2); return true; } return true; }); } catch (e) { console.warn('hall frankfurt', e); }
   // middenrisaliet: hoger, met groot boogvenster en uurwerk; zijrisalieten op de hoeken
-  B.box(stone, xK + side * (dK / 2 + 1), gy + 15, zcK, dK + 2, 30, 46); B.box(slate, xK + side * (dK / 2 + 1), gy + 31.5, zcK, dK - 2, 3, 40);
+  B.box(stone, xK + side * (dK + 1), gy + 15, zcK, 2, 30, 46); B.box(stone, xc, gy + Hw + (30 - Hw) / 2, zcK, dK, 30 - Hw, 46); /* RC2+: risaliet = voorsprong + bovenbouw, niet meer massief door de hal */ B.box(slate, xK + side * (dK / 2 + 1), gy + 31.5, zcK, dK - 2, 3, 40);
   const fx = xK + side * (dK + 2.05); // buitengevel
-  const arch = new THREE.CylinderGeometry(13, 13, 0.3, 28, 1, false, 0, Math.PI); arch.rotateZ(Math.PI / 2); arch.rotateY(Math.PI / 2); arch.translate(fx, gy + 13, zcK); B.add(dark, arch);
-  B.box(dark, fx, gy + 6.5, zcK, 0.3, 13, 26); B.cyl(colorMat(0xf4f1e6, 0.5), fx + side * 0.2, gy + 26, zcK, 2.2, 2.2, 0.3, 24, 'x'); B.box(colorMat(0x222222, 0.5), fx + side * 0.4, gy + 26.4, zcK, 0.05, 1.6, 0.15);
-  for (const sg of [-1, 1]) { const zr = zcK + sg * (Lk / 2 - 9); B.box(stone, xK + side * (dK / 2 + 0.8), gy + 12, zr, dK + 1.6, 24, 18); B.box(slate, xK + side * (dK / 2 + 0.8), gy + 25.5, zr, dK - 1, 3, 15);
+  const arch = new THREE.CylinderGeometry(13, 13, 0.3, 28, 1, false, 0, Math.PI); arch.rotateZ(Math.PI / 2); arch.rotateY(Math.PI / 2); arch.translate(fx, gy + 13, zcK); const winG = colorMat(0x6f8796, 0.15, 0.5); B.add(winG, arch);
+  B.box(winG, fx, gy + 6.5, zcK, 0.3, 13, 26); for (let k = -3; k <= 3; k++) B.box(colorMat(0x2b3033, 0.5, 0.6), fx + side * 0.2, gy + 9.5, zcK + k * 3.7, 0.15, 19, 0.25); for (const yy of [4.2, 8.6, 13]) B.box(colorMat(0x2b3033, 0.5, 0.6), fx + side * 0.2, gy + yy, zcK, 0.15, 0.25, 26); /* RC2+: roedenverdeling i.p.v. zwart vlak */ B.cyl(colorMat(0xf4f1e6, 0.5), fx + side * 0.2, gy + 26, zcK, 2.2, 2.2, 0.3, 24, 'x'); B.box(colorMat(0x222222, 0.5), fx + side * 0.4, gy + 26.4, zcK, 0.05, 1.6, 0.15);
+  for (const sg of [-1, 1]) { const zr = zcK + sg * (Lk / 2 - 9); B.box(stone, xK + side * (dK + 0.8), gy + 12, zr, 1.6, 24, 18); B.box(stone, xc, gy + Hw + 2, zr, dK, 4, 18); B.box(slate, xK + side * (dK / 2 + 0.8), gy + 25.5, zr, dK - 1, 3, 15);
     for (let z = zcK + sg * 26; Math.abs(z - zcK) < Lk / 2 - 20; z += sg * 6) for (const yy of [4, 11, 16.5]) B.box(dark, fx - side * 2, gy + yy, z, 0.3, yy === 4 ? 4.2 : 3.4, 2.4); }
   // beeldengroep op de top van het middenrisaliet (abstract: sokkel + figuurmassa)
   B.box(stone, fx - side * 2, gy + 33.4, zcK, 3, 1.4, 6); B.box(colorMat(0x3a4a44, 0.6, 0.6), fx - side * 2, gy + 35.6, zcK, 2, 3, 4);

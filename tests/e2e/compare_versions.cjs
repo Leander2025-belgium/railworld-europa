@@ -13,7 +13,7 @@ const SC4 = [
   ['albula', 'rhb_allegra', 'chur', ['cab', 'chase']],
   ['kobenhavn-odense', 'dsb_ic3', 'k-benhavn-h', ['chase']]];
 // 6.0-set (SET=v6): dezelfde spelcamera's plus vaste standpunten die in beide versies identiek zijn:
-//  st:<station>:<aerial|platform|head>  vrije camera in het lokale stelsel van het station;  int:<rijtuig>:<dek>  speler in het treininterieur
+//  st:<station>:<aerial|platform|head|headhigh>  vrije camera (headhigh: boven de stadsbebouwing, voor stations in een dichte binnenstad) in het lokale stelsel van het station;  int:<rijtuig>:<dek>  speler in het treininterieur
 const SC6 = [
   ['brussel-koeln', 'ice406', 'brussel-zuid', ['cab', 'chase'], 1],
   ['paris-lille', 'tgv_duplex', 'paris-nord', ['cab', 'chase'], 1],
@@ -60,7 +60,7 @@ const SC = process.env.SCJSON ? JSON.parse(process.env.SCJSON) : process.env.SET
 async function view(p, cam) {
   if (cam.startsWith('st:')) { const [, id, kind] = cam.split(':'); return p.evaluate(([id, kind]) => { const g = window.__game; let sv = null; for (const v of g.stationViews.values()) if (String(v.st.id).split(':').pop() === id) sv = v; if (!sv) return false;
       const z = sv.st.platforms.flatMap(q => [q.lat0, q.lat1]), zc = (Math.min(...z) + Math.max(...z)) / 2, L = sv.st.platLen, R = g.route, end = sv.st.s + L / 2 + 60 >= R.L ? 1 : sv.st.s - L / 2 - 60 <= 0 ? -1 : 1;
-      const V = { aerial: [[-L * 0.55, 70, zc + 150], [0, 8, zc]], platform: [[-60, 2.5, zc + 0.3], [60, 9, zc]], head: [[end * (L * 0.5 + 160), 25, zc + 60], [end * L * 0.5, 12, zc]] }[kind]; const THREE = sv.group.position.constructor;
+      const V = { aerial: [[-L * 0.55, 70, zc + 150], [0, 8, zc]], platform: [[-60, 2.5, zc + 0.3], [60, 9, zc]], head: [[end * (L * 0.5 + 160), 25, zc + 60], [end * L * 0.5, 12, zc]], headhigh: [[end * (L * 0.5 + 200), 60, zc + 90], [end * L * 0.25, 4, zc]] }[kind]; const THREE = sv.group.position.constructor;
       sv.group.updateMatrixWorld(true); const pw = sv.group.localToWorld(new THREE(...V[0])), lw = sv.group.localToWorld(new THREE(...V[1]));
       g.setCam('free'); const f = g.cam.free; const O = { x: f.x - g.camera.position.x, z: f.z - g.camera.position.z }; f.x = pw.x + O.x; f.y = pw.y; f.z = pw.z + O.z; const d = lw.clone().sub(pw).normalize(); g.cam.yaw = Math.atan2(d.z, d.x); g.cam.pitch = Math.asin(d.y); return true; }, [id, kind]); }
   if (cam.startsWith('tr:')) { const kind = cam.split(':')[1]; return p.evaluate((kind) => { const g = window.__game, v = g.views.get(g.playerTrain.id); if (!v) return false; const rear = kind === 'rear', c = rear ? v.cars[v.cars.length - 1] : v.cars[0], L = c.T?.L || 25, sg = rear ? -1 : 1, THREE = c.g.position.constructor;

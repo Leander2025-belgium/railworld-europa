@@ -27,7 +27,7 @@ function floorMat(base) {
 
 
 // stations met betreedbare hal: gebouwdiepte/-lengte, zodat het terrein onder gebouw en plein vlak gelegd wordt (world.terrainStations)
-export const HALL100 = { 'gent-sint-pieters': { len: 130, dep: 20, plaza: 64 }, 'brussel-zuid': { len: 220, dep: 34 }, 'brugge': { len: 110, dep: 18, plaza: 64 },
+export const HALL100 = { 'gent-sint-pieters': { len: 130, dep: 20, plaza: 64 }, 'brussel-zuid': { len: 220, dep: 34 }, 'brugge': { len: 110, dep: 18, plaza: 64 }, 'liege-guillemins': { len: 110, dep: 20, plaza: 14, cover: 70, coverLen: 260 } /* RC2+: hal + verharding onder het gewelf */,
   // Oostende (kopstation): vlak terrein voor busstation (noord) en plein; lat1 absoluut, buiten het water van Handelsdok/jachthaven (GESCHAT)
   'oostende': { pads: [{ side: 1, lat1: 74, len: 720 }, { side: -1, lat1: 56, len: 720 }] } };
 

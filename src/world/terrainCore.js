@@ -95,7 +95,7 @@ export class TerrainCore {
       const half = this.corridorHalf(n.s, Math.sign(lat) || 1);
       const fy = this.r.elev(n.s) - 0.7;
       const tun = this.r.tunnels && this.r.tunnelAt(n.s);
-      if (tun) { // tunnel: terrein blijft staan; minimaal ~8 m dekking boven de buis (ondiepe/stedelijke tunnels)
+      if (tun && !this.inHallZone(n.s, Math.sign(lat) || 1, al)) { // tunnel: terrein blijft staan; minimaal ~8 m dekking boven de buis (ondiepe/stedelijke tunnels)
         const ramp = Math.min(n.s - tun.s0, tun.s1 - n.s); const cover = fy + 0.7 + 8.5, k = (1 - smooth(10, 34, al)) * smooth(0, 25, ramp);
         if (h < cover) h = lerp(h, cover, k);
         return h;
@@ -105,7 +105,7 @@ export class TerrainCore {
         return Math.min(h, fy - 4);
       }
       if (!(water || (rv && rv.d < rv.rv.width / 2 + 12))) {
-        if (al < half) h = fy;
+        if (al < half) { h = fy; const ze = this.hallElev(n.s, Math.sign(lat) || 1, al); if (ze != null) h = Math.min(h, ze - 0.75); } /* RC2+: onder hal + plein vlak op stationshoogte (halvloer = spoorhoogte van het station, niet van het spoor ernaast: Hamburg Hbf helt) */
         else { const diff = h - fy, k = al - half, need = Math.abs(diff) * 1.6; if (k < need) h = fy + Math.sign(diff) * k / 1.6; }
       }
     }
@@ -186,8 +186,18 @@ export class TerrainCore {
   // laterale dekking van een nabije chunk (binnenbocht beperkt)
   coverage(s0, s1, side, W) {
     let rmin = 1e9; for (let s = s0; s <= s1; s += 25) { if (this.r.curveSign(s) === side) rmin = Math.min(rmin, this.r.radiusAt(s)); }
-    return Math.min(W, rmin * 0.55);
+    let c = Math.min(W, rmin * 0.55);
+    /* RC2+: het fijne terreinnet moet het hele vlak onder een betreedbaar stationsgebouw + plein dekken. Anders tekende het grove verre
+       terrein (cellen ~125 m, natuurlijke hoogte) erdoor: gras door de halvloer (Hamburg Hbf: binnenbocht, straal beperkte de dekking). */
+    const need = this.hallNeed(s0, s1, side); if (need > c) { const col = LAT_COLS.find(v => v >= need) || need; c = Math.min(W, Math.max(c, Math.min(col, rmin * 0.95))); }
+    return c;
   }
+  hallNeed(s0, s1, side) { let need = 0;
+    for (const st of this.st) for (const z of [st.hall, ...(st.halls || [])]) { if (!z || z.side !== side) continue; if (s1 >= st.s - z.len / 2 - 40 && s0 <= st.s + z.len / 2 + 40) need = Math.max(need, z.lat1 + 6); }
+    return need; }
+  // RC2+: ligt (s, kant, lat) in het vlakke gebied van een stationsgebouw/plein? (daar geen tunneldekking: Lille-Europe ligt onder een overkapping die OSM als tunnel taggt)
+  hallElev(s, side, al) { for (const st of this.st) { if (!st.hall || st.hall.side !== side) continue; const d = Math.abs(s - st.s); if (d < st.hall.len / 2 && al < st.hall.lat1 && al > (st.bal ? st.bal[side > 0 ? 1 : 0] : 0) + 1) return this.r.elev(st.s); } return null; }
+  inHallZone(s, side, al) { for (const st of this.st) { const d = Math.abs(s - st.s); for (const z of [st.hall, ...(st.halls || [])]) if (z && z.side === side && d < z.len / 2 && al < z.lat1 && al > st.half * 0.5) return true; } return false; }
 }
 export const LAT_COLS = [0, 2.3, 4.6, 6.9, 9, 12, 16, 22, 30, 40, 55, 75, 100, 130, 170, 220, 280, 350, 440, 550, 680, 820, 1000, 1200, 1400];
 

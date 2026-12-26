@@ -93,9 +93,10 @@ export function building(B, sv, o) {
     else bx(wall, 0, c.dd ?? 1.5, gy + c.h / 2, c.w, dep + 3, c.h); bx(trim, 0, c.dd ?? 1.5, gy + c.h + 0.3, c.w + 0.6, dep + 3.6, 0.6);
     if (c.dome) { const [x, z] = P(0, 1.5); B.add(roofM, new THREE.SphereGeometry(c.dome, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2).translate(x, gy + c.h + 0.6, z)); B.cyl(accent, x, gy + c.h + c.dome + 2, z, 0.6, 1.6, 4, 12); }
     else if (c.roof === 'pitched') geoAt(pitched(0, gy + c.h + 0.6, 0, dep + 3, c.w, c.roofH ?? 8), 0, 1.5); else geoAt(mansard(0, gy + c.h + 0.6, 0, c.w, dep + 3, c.roofH ?? 8), 0, 1.5);
-    if (c.arch) { const g = new THREE.CylinderGeometry(c.arch, c.arch, 0.3, 24, 1, false, 0, Math.PI); g.rotateZ(Math.PI / 2); g.rotateY(Math.PI / 2); if (!al[0]) g.rotateY(Math.PI / 2); const [x, z] = P(0, dep / 2 + 3.1); g.translate(x, gy + c.h * 0.42, z); B.add(dark, g); bx(dark, 0, dep / 2 + 3.1, gy + c.h * 0.21, c.arch * 2, 0.3, c.h * 0.42); }
+    if (c.arch) { const g = new THREE.CylinderGeometry(c.arch, c.arch, 0.3, 24, 1, false, 0, Math.PI); g.rotateZ(Math.PI / 2); g.rotateY(Math.PI / 2); if (!al[0]) g.rotateY(Math.PI / 2); const [x, z] = P(0, dep / 2 + 3.1); g.translate(x, gy + c.h * 0.42, z); const archG = colorMat(0x5f7787, 0.15, 0.5); B.add(archG, g); /* RC2+: lichter glas met roeden i.p.v. donker vlak */ for (let k = -2; k <= 2; k++) { const hm = c.h * 0.42 + c.arch * Math.sqrt(1 - (k * 0.38) ** 2) - 0.3; bx(colorMat(0x2b3033, 0.5, 0.6), k * c.arch * 0.38, dep / 2 + 3.3, gy + hm / 2, 0.22, 0.12, hm); } bx(colorMat(0x2b3033, 0.5, 0.6), 0, dep / 2 + 3.3, gy + c.h * 0.42, c.arch * 2, 0.12, 0.25); bx(archG, 0, dep / 2 + 3.1, gy + c.h * 0.21, c.arch * 2, 0.3, c.h * 0.42); }
     if (c.clock) { const [x, z] = P(0, dep / 2 + 3.2); B.cyl(colorMat(0xf4f1e6, 0.5), x, gy + c.h - 2.5, z, 1.6, 1.6, 0.3, 24, out[0] ? 'x' : 'z'); clockFace(B, P, 0, dep / 2 + 3.2 + 0.17, gy + c.h - 2.5, 1.5, out[0], out[1]); } }
-  for (const t of o.towers || []) { const a = t.at * len / 2, tw = t.w ?? 7; bx(wall, a, 0, gy + t.h / 2, tw, tw, t.h); bx(trim, a, 0, gy + t.h + 0.3, tw + 0.5, tw + 0.5, 0.6);
+  for (const t of o.towers || []) { const a = t.at * len / 2, tw = t.w ?? 7, inner = lay && tw < dep && Math.abs(a) + tw / 2 <= len / 2 - 1.5 && t.h > H; /* RC2+: binnentoren pas boven het dak (stond als massief blok midden in de betreedbare hal: Luxembourg) */
+    if (inner) bx(wall, a, 0, gy + H + (t.h - H) / 2, tw, tw, t.h - H); else bx(wall, a, 0, gy + t.h / 2, tw, tw, t.h); bx(trim, a, 0, gy + t.h + 0.3, tw + 0.5, tw + 0.5, 0.6);
     const [x, z] = P(a, 0); if (t.spire) { const g = new THREE.ConeGeometry(tw * 0.62, t.spire, 4); g.rotateY(Math.PI / 4); g.translate(x, gy + t.h + 0.6 + t.spire / 2, z); B.add(t.spireC ? colorMat(t.spireC, 0.5, 0.4) : roofM, g); }
     if (t.clock) for (const dsg of [1, -1]) { const [cx2, cz2] = P(a, dsg * (tw / 2 + 0.1)); B.cyl(colorMat(0xf4f1e6, 0.5), cx2, gy + t.h - 2.4, cz2, 1.2, 1.2, 0.2, 20, out[0] ? 'x' : 'z'); clockFace(B, P, a, dsg * (tw / 2 + 0.22), gy + t.h - 2.4, 1.12, out[0] * dsg, out[1] * dsg); } }
   for (const s of o.statues || []) { const [x, z] = P(s * len / 2, dep / 2); B.box(trim, x, gy + H + 1.6, z, 1.2, 2.6, 1.2); }
@@ -114,8 +115,10 @@ export function building(B, sv, o) {
 // over de sporen hellend puntdak (Rotterdam-type) + doorlopende glazen perronkap
 export function pointedRoof(B, st, sv, o) { const { z0, z1 } = extent(st), s = sv.side || 1, zf = s > 0 ? z1 + 6 : z0 - 6, steel = colorMat(o.color ?? 0x9aa1a6, 0.45, 0.7), wood = colorMat(0x8a6a4a, 0.8);
   const tip = [0, PH + (o.h ?? 30), zf + s * 28], back = zf - s * 14, hw = o.hw ?? 40; const pts = [[-hw, PH + 10, back], [hw, PH + 10, back], tip];
-  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pts.flat(), 3)); g.setIndex([0, 1, 2, 2, 1, 0]); g.computeVertexNormals(); B.add(steel, g);
-  const g2 = g.clone(); g2.translate(0, -0.5, 0); B.add(wood, g2); for (const sg of [-1, 1]) B.beam(steel, [sg * hw * 0.6, PH - 0.5, zf + s * 6], [sg * hw * 0.6, PH + 14, zf + s * 6], 0.6);
+  const tri = (q) => { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(q.flat(), 3)); g.computeVertexNormals(); return g; };
+  /* RC2+: voor- en achterzijde als aparte driehoeken. Eén driehoek met indices 0,1,2,2,1,0 gaf genormaliseerde nul-normalen (beide zijden heffen elkaar op): een zwart vlak boven Rotterdam Centraal */
+  const g = tri(pts); B.add(steel, g); B.add(steel, tri([pts[1], pts[0], pts[2]]));
+  for (const q of [[pts[0], pts[1], pts[2]], [pts[1], pts[0], pts[2]]]) B.add(wood, tri(q.map(([x, y, z]) => [x, y - 0.5, z]))); for (const sg of [-1, 1]) B.beam(steel, [sg * hw * 0.6, PH - 0.5, zf + s * 6], [sg * hw * 0.6, PH + 14, zf + s * 6], 0.6);
   B.box(mat('glass'), 0, PH + 6, zf + s * 4, hw * 1.6, 12, 0.2); }
 
 // ---------- stations ----------

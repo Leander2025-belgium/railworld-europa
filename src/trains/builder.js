@@ -75,6 +75,7 @@ function def0(code, train) {
     case 'm7': case 'm7a': return dostoB({ interior: base === 'm7a' ? 'ic1st' : 'dosto', stripes: [{ y: 0.05, h: 0.38, c: hex(lv.stripe) }], win: [{ y: 0.78, h: 0.9, single: 1.6, pitch: 2.2 }, { y: 2.42, h: 0.9, single: 1.6, pitch: 2.2 }] });
     case 'hle18': return loco('taurus', { H: 3.25, color: hex(lv.loco || '#0a3b8c'), lstripe: [{ y: 0.15, h: 0.22, c: hex(lv.locoAccent || '#f6c400') }] });
     case 'br101': return loco('br101', { H: 3.15, accent: hex(lv.stripe || '#ec0016'), lstripe: [{ y: 0.2, h: 0.4, c: hex(lv.stripe || '#ec0016') }] });
+    case 'hle13': return loco('traxx', { H: 3.2, lstripe: [{ y: 0.12, h: 0.34, c: hex(lv.locoAccent || '#1d1d1b') }] }); /* RC2+: HLE 13 (Alstom, 19,11 m); Blender-model met eigen kop, dit is de reservevorm */
     case 'br146': case 'br185': case 'br187': return loco('traxx', { lstripe: [{ y: 0.18, h: 0.38, c: hex(lv.locoAccent || lv.stripe || '#ffffff') }] });
     case 'br193': return loco('vectron', { H: 3.25, lstripe: [{ y: 0.15, h: 0.12, c: hex(lv.locoAccent || '#f0b400') }] });
     case 'br189': case 'taurus': return loco('taurus', { H: 3.2, lstripe: [{ y: 1.05, h: 0.1, c: hex(lv.locoAccent || '#dddddd') }] });

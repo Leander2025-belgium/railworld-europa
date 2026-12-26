@@ -94,7 +94,8 @@
   "e320b": 24.175,
   "virme": 27.28,
   "virmeR": 27.28,
-  "virmm": 26.9
+  "virmm": 26.9,
+  "hle13": 19.11
  },
  "trains": [
   {
@@ -2639,7 +2640,7 @@
    "cat": "freight",
    "built": 1997,
    "family": "loco",
-   "loco": "br185",
+   "loco": "hle13",
    "traction": "electric",
    "lzb": true,
    "cab": "loco",
@@ -2652,7 +2653,7 @@
     "locoAccent": "#1d1d1b"
    },
    "formation": [
-    "br185",
+    "hle13",
     "wag_container",
     "wag_container",
     "wag_cover",
@@ -4359,6 +4360,119 @@
     "wsp": true
    },
    "desc": "Universele locomotief van de NMBS (3 kV / 25 kV), hier met M6-dubbeldeksrijtuigen.",
+   "lengthM": 153.1,
+   "country": "BE",
+   "volts": [
+    "3kV",
+    "25kV"
+   ],
+   "protect": [
+    "TBL1+",
+    "ETCS"
+   ],
+   "admit": [
+    "BE",
+    "LU",
+    "NL"
+   ],
+   "shape": {
+    "nose": {
+     "len": 1.6,
+     "k": 0.55,
+     "drop": 0.32,
+     "wt": 0.1,
+     "ws": 0.86,
+     "round": 0.1
+    },
+    "head": {
+     "lampStyle": "band",
+     "roofKit": [
+      {
+       "kind": "box",
+       "f": 0,
+       "len": 7.5,
+       "w": 1.6,
+       "h": 0.22,
+       "mat": "roofgrey"
+      },
+      {
+       "kind": "insulator",
+       "f": -0.24,
+       "z": 0.4,
+       "detail": 1
+      },
+      {
+       "kind": "insulator",
+       "f": 0.24,
+       "z": -0.4,
+       "detail": 1
+      },
+      {
+       "kind": "grille",
+       "f": 0,
+       "len": 3.2,
+       "w": 1.1,
+       "detail": 1
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "nmbs_hle19",
+   "name": "NMBS HLE 19 + M6",
+   "model": "HLE 19 (Siemens ES60U3) met M6-rijtuigen",
+   "cat": "ic",
+   "built": 2009,
+   "family": "loco",
+   "loco": "hle18",
+   "traction": "electric",
+   "lzb": false,
+   "cab": "loco",
+   "sound": "loco",
+   "livery": {
+    "body": "#f2f3f5",
+    "stripe": "#0a3b8c",
+    "window": "#141b24",
+    "loco": "#0a3b8c",
+    "locoAccent": "#f6c400"
+   },
+   "formation": [
+    "hle18",
+    "dosto",
+    "dosto",
+    "dosto",
+    "dosto",
+    "dosto_ctrlR"
+   ],
+   "seats": 700,
+   "phys": {
+    "massT": 415,
+    "powerKW": 5000,
+    "tractiveKN": 300,
+    "vmax": 200,
+    "davis": [
+     4.2,
+     0.036,
+     0.0007
+    ],
+    "serviceDecel": 0.9,
+    "pnDecel": 0.85,
+    "emDecel": 1.2,
+    "brakeSystem": "P",
+    "edKN": 150,
+    "edKW": 5000,
+    "adhesionRatio": 0.3,
+    "antiSlip": true,
+    "mgBrake": false,
+    "regen": true,
+    "rotFactor": 1.05,
+    "tracTau": 1.2,
+    "payloadT": 55,
+    "auxKW": 180,
+    "wsp": true
+   },
+   "desc": "Locomotief van de NMBS uit dezelfde Siemens-reeks als de HLE 18 (zelfde koetswerk, kleinere reeks van 25 stuks), hier met M6-dubbeldeksrijtuigen.",
    "lengthM": 153.1,
    "country": "BE",
    "volts": [
@@ -6921,7 +7035,11 @@
     "ZUB",
     "ETCS"
    ],
-   "volts": ["15kV", "25kV", "3kV"],
+   "volts": [
+    "15kV",
+    "25kV",
+    "3kV"
+   ],
    "admit": [
     "CH",
     "DE",

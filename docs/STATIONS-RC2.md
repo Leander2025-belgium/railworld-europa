@@ -127,6 +127,37 @@ Aparte controle Paris Gare de Lyon (vier kijkrichtingen vanaf het voorplein, zel
 Station Experience 6.0 is daarom **gedeeltelijk** (🟡): de hallen bestaan en zijn betreedbaar in 24 stations, maar de buitenkant is bij
 een groot deel van de stations generiek en er zijn de bovenstaande zichtbare fouten.
 
+## RC2+: correcties na de visuele controle
+
+Alle onderstaande punten zijn na de wijziging opnieuw gerenderd (WebGL2, SwiftShader, 13:00) en de beelden zijn door mij bekeken.
+Beelden: `docs/screenshots-rc2/stations-rc2plus/`. Een geslaagde technische test geldt hier niet als bewijs. Alleen het beeld telt.
+
+| Station | Probleem in RC2 | Oorzaak | Correctie in RC2+ | Resultaat (eigen beeldcontrole) |
+|---|---|---|---|---|
+| Brussel-Centraal | luchtbeeld zonder sporen en perrons; zwart beeld aan de kop | de route ligt over de hele stationslengte in de tunnel van de Noord-Zuidverbinding: perrons onzichtbaar en tunnelverduistering op de camera | tunnel over perronlengte + 2 × 40 m opengesneden (`OPEN_STATIONS` in `routeCore.js`); tunnelverduistering alleen als de camera echt in de tunnelbuis zit (≤ 14 m van de as en ≤ 12 m boven het spoor) | perrons, sporen en trein zichtbaar; perronbeeld helder. **Vereenvoudiging**: in werkelijkheid ligt het station ondergronds onder het Horta-gebouw |
+| Liège-Guillemins | geen betreedbare hal; camera buiten in het gras | landmark zonder interieur | Hal 6.0 onder het gewelf (110 × 20 m, glasgevel, café, winkels, tweetalig FR/NL); vloer en plein onder de overkapping; terrein in het hele overkappingsvlak vlak | gewelf + glazen hal + café zichtbaar. Indeling **GESCHAT** (geen bouwtekeningen) |
+| Frankfurt (Main) Hbf | geen binnenruimte; donker vlak in de gevel | massief kopgebouw | kopgebouw is een schil met betreedbare hal op perronhoogte (deuren naar het kopperron en naar het voorplein, treden van pleinhoogte), lichter glas met roeden in het grote venster | hal en venster zichtbaar; `stationcheck` plein → hal → 12/12 perrons geslaagd. Indeling **GESCHAT** |
+| Hamburg Hbf | gras door vloer en wanden | (1) terreindekking dekte de halbreedte niet; (2) het vlakke terrein volgde de hellende spoorhoogte i.p.v. de stationshoogte | `coverage()` verbreedt tot `hallNeed`; in de halzone ligt het terrein ≥ 0,75 m onder de stationsvloer (`hallElev`) | geen gras meer in de hal. Voor de gevel ligt nog gras op het voorplein (buiten) |
+| Lille Europe | donkergroen terrein in de vloer; zwart kopbeeld | zelfde terreinoorzaak; station ligt in de tunnel/overkapping van de LGV | zelfde terreincorrectie; tunnel over het station opengesneden; tunnelverduistering alleen in de buis | vloer schoon; gebouw + glazen overkapping zichtbaar. **Vereenvoudiging**: in werkelijkheid ligt het station onder een betonnen overkapping |
+| Luxembourg | toren door de hal; camera tegen een wand | torens van het gebouwmodule begonnen op de grond binnen de hal | torens binnen een Hal 6.0-gebouw beginnen boven het dak | geen toren meer in de hal, loket zichtbaar |
+| Paris Gare de Lyon | gebouw niet zichtbaar; zwarte boog | beeld voor het laden; `glassDark` vrijwel zwart | boog met eigen glasmateriaal en roeden; `glassDark` lichter (0x33424f, minder metaalachtig) | gevel + boog met roeden zichtbaar |
+| Rotterdam Centraal | zwart puntdak | gedeelde indices gaven nulnormalen | puntdak als losse driehoeken met eigen normalen; houten onderzijde beide kanten | dak niet meer zwart; luchtbeeld: glazen overkapping over de perrons |
+| Utrecht Centraal | gebouwen verdwenen | OSM-gebouwen werden aan beide zijden over ≥ 95 m weggehaald | aan de overzijde alleen nog `halfW + 30` | gebouw + golvend dak en de stad eromheen zichtbaar |
+
+**Camerastandpunten**: de kopcamera van de vergelijkingstool (`compare_versions.cjs`, `head`) stond bij binnenstadsstations in een
+OSM-gebouw (Brussel-Centraal). Nieuw kijkpunt `headhigh` (60 m hoog, boven de bebouwing) voor zulke stations.
+
+**Drie premiumstations zonder speelbare route** (onderzocht in RC2+; niets verzonnen):
+
+| Station | Onderzoek | Resultaat |
+|---|---|---|
+| Den Haag Centraal | route Den Haag Centraal – Leiden gegenereerd uit de graaf | **geweigerd**: zonder tussenpunt liep het pad via Ypenburg/Voorburg, met tussenpunt bij Laan van NOI via Delft en Rotterdam. De aansluiting van het kopstation op de lijn naar Leiden ontbreekt in het graafextract |
+| London St Pancras | route St Pancras – Stratford Int. – Ebbsfleet – Ashford (HS1) gegenereerd | **geweigerd**: het pad liep over de Northern City Line, de North London Line en de c2c-lijn; de Londense HS1-tunnels zijn in het extract niet bruikbaar. Een route over klassieke lijnen zou fictief zijn |
+| Strasbourg | stationslijst doorzocht | **geblokkeerd**: het hoofdstation Strasbourg ontbreekt in `data/world/stations.json` (alleen Strasbourg-Roethig); zonder het echte station geen route |
+
+Oplossing voor alle drie: een vollediger OSM-extract voor die knooppunten (graaf + stationslijst). Dat kon in deze sessie niet worden
+opgehaald en gecontroleerd.
+
 ## Tests
 
 - `tests/station6_rc2.test.mjs` (unit, in `npm test`): afmetingen gelijk aan `BLD90`, kopstationvlag, terreinvlak voor alle 24,

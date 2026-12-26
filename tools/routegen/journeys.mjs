@@ -41,6 +41,8 @@ const PRESETS = [
   ['berlin-praha', 'Berlin – Elsterwerda – Dresden – Bad Schandau – Děčín – Praha', [['berlin-dresden', null, 'dresden-hbf'], ['dresden-decin', 'dresden-hbf', 'decin-hlavni-nadrazi'], ['praha-decin', 'decin-hlavni-nadrazi', 'praha-hlavni-nadrazi']]],
   ['zuerich-milano', 'Zürich – Zug – Arth-Goldau – Gotthard-Basistunnel – Lugano – Milano', [['zuerich-arth-goldau', null, 'arth-goldau'], ['gotthard-basis', 'arth-goldau', null]]],
   ['paris-montpellier', 'Paris – Lyon – Valence TGV – Nîmes – Montpellier', [['paris-lyon', null, 'lyon-part-dieu'], ['lyon-montpellier', 'lyon-part-dieu', null]]],
+  /* RC2+: Paris – Brussel als één trein via de boog van Fretin (geen kopmaken in Lille-Europe) */
+  ['paris-brussel', 'Paris – TGV Haute-Picardie – Fretin – Brussel', [['paris-lille', null, 'tgv-haute-picardie'], ['haute-picardie-brussel', 'tgv-haute-picardie', null]]],
   ['frankfurt-basel', 'Frankfurt – Darmstadt – Mannheim – Karlsruhe – Freiburg – Basel', [['frankfurt-mannheim', null, 'mannheim-hbf'], ['mannheim-karlsruhe', 'mannheim-hauptbahnhof', 'karlsruhe-hauptbahnhof'], ['karlsruhe-basel', 'karlsruhe-hauptbahnhof', null]]],
   ['brussel-paris', 'Brussel – Lille – Paris (LGV 1 / LGV Nord)', [['brussel-lille', null, 'lille-europe'], ['paris-lille', 'lille-europe', 'paris-nord']]],
   ['basel-chur', 'Basel – Zürich – Chur', [['basel-zuerich', null, 'zurich-hauptbahnhof'], ['zuerich-chur', 'zurich-hb', null]]],

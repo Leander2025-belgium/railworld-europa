@@ -7,6 +7,7 @@ let _ovh = null; const OVERHEAD = () => _ovh || (_ovh = new THREE.MeshStandardMa
 
 export const CAB_VARIANTS = {
   nmbs_hle18: { name: 'Locomotief BE (Vectron-achtig)', accent: 0x2c5aa0, panel: 0x4a4f55, side: 'left', overhead: 2, consoles: [{ z: 1, screens: ['GSM-R', 'TBL1+'] }, { z: -1, screens: ['ETCS'] }], handbrake: true, seatHead: true },
+  nmbs_hle19: { name: 'Locomotief BE (Vectron-achtig)', accent: 0x2c5aa0, panel: 0x4a4f55, side: 'left', overhead: 2, consoles: [{ z: 1, screens: ['GSM-R', 'TBL1+'] }, { z: -1, screens: ['ETCS'] }], handbrake: true, seatHead: true },
   obb_railjet: { name: 'Locomotief AT (Taurus-achtig)', accent: 0xc8102e, panel: 0x50545a, side: 'left', overhead: 2, consoles: [{ z: 1, screens: ['PZB/LZB', 'GSM-R'] }], handbrake: true, pedal: true },
   ns_virm: { name: 'Treinstel NL (dubbeldeks)', accent: 0xf0c000, panel: 0x3d4246, overhead: 1, consoles: [{ z: 1, screens: ['ATB', 'GSM-R'] }, { z: -1, screens: ['DIENST'] }], pedal: true, stripe: true },
   ns_icng: { name: 'Treinstel NL (ICNG-achtig)', accent: 0xf0c000, panel: 0x2f3438, overhead: 1, consoles: [{ z: 1, screens: ['ETCS', 'ATB'] }, { z: -1, screens: ['GSM-R'] }], pedal: true, stripe: true, wideDesk: true },

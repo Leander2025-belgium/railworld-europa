@@ -1,5 +1,5 @@
 // Wereldbeheer: chunk-streaming langs de route, ver-terrein, floating origin, tijdgebudgetteerd opbouwen.
-import { HALL100 } from '../stations/hall100.js';
+import { HALL100, hall6Of } from '../stations/hall100.js';
 import * as THREE from 'three';
 import { buildTerrainDetail, applyTerrainDetail } from '../rendering/terrainDetail.js';
 import { ORIGIN, anchor, unanchor, maybeShift } from './origin.js';
@@ -99,7 +99,7 @@ export class World {
       const y = this.W.route.yards.find(y => y.id === st.id || (st.id === 'maschen' && y.id === 'maschen'));
       const sideMax = (sg) => Math.max(0, ...st.tracks.filter(t => t.lat * sg > 0).map(t => Math.abs(t.lat) + 3.2), ...st.platforms.filter(p => (p.lat0 + p.lat1) * sg > 0).map(p => Math.max(Math.abs(p.lat0), Math.abs(p.lat1)) + 0.5));
       const hb = HALL100[String(st.id).split(':').pop()], sd = st.buildingSide || 1; // 10.0: vlak terrein onder het betreedbare stationsgebouw en het plein (alleen gebouwzijde)
-      const hall = hb && !hb.pads ? { side: sd, lat1: sideMax(sd) + 6 + 8 + hb.dep + (hb.plaza ?? 34), len: hb.len + 60 } : null, halls = hb?.pads ? hb.pads.map(p => ({ ...p })) : null;
+      const hall = hb && !hb.pads ? { side: sd, lat1: sideMax(sd) + 6 + 8 + hb.dep + (hb.plaza ?? 34), len: hb.len + 60 } : null, halls = hb?.pads ? hb.pads.map(p => ({ ...p })) : hb?.cover ? [-1, 1].map(k => ({ side: k, lat1: sideMax(k) + hb.cover, len: hb.coverLen })) : null; /* RC2+ cover: vlak en verhard onder een overkapping aan beide zijden (Liège-Guillemins) */
       return { s: st.s, half, len: st.platLen + 2 * st.maxTrans, layout: st.layout, yard: null, hall, halls, bal: [sideMax(-1), sideMax(1)] }; // bal: werkelijke spoor-/perronbreedte per kant (grind)
     }).concat(this.W.route.yards.map(y => ({ s: y.s, half: 6.9, len: y.length, layout: 'yard', yard: { side: y.side, lat0: 20, lat1: 24 + y.tracks * 5 + 6, len: y.length } })).concat(sidingFootprints(this.W.route)));
   }
@@ -144,7 +144,11 @@ export class World {
   osmBlocked(P, c, cls) { // echte gebouwen niet op het spoor/perron of in stationszones waar het station zelf gebouwd wordt
     const W = this.W, R = W.route; if (c.d > 650) return true;
     if (this.coversTrack(P, c)) return true;
-    for (const st of W.infra.stations) { const lm = landmarkFor(st); if (lm && Math.abs(c.s - st.s) < st.platLen / 2 + lm.reach && Math.abs(c.lat) < Math.max(lm.lat, (st.halfW || 0) + 30)) return true; } // eigen herbouwd megastation (6.0) // voetafdruk die het spoor zelf omsluit (bv. hal Paris-Nord): nooit als massief blok over de trein (v4-fout)
+    for (const st of W.infra.stations) { const lm = landmarkFor(st); if (!lm || Math.abs(c.s - st.s) >= st.platLen / 2 + lm.reach) continue;
+      /* RC2+: bij stations met een doorgaande Hal 6.0 wordt aan de overkant van het gebouw alleen de spoorbundel + 30 m vrijgehouden
+         (was aan beide kanten 95 m: Utrecht Centraal verloor zo Hoog Catharijne/Jaarbeurs-zijde, 'verdwenen gebouwen') */
+      const h6 = hall6Of(st.id), opp = h6 && !h6.term && Math.sign(c.lat) === -(st.buildingSide || 1); const lim = opp ? (st.halfW || 0) + 30 : Math.max(lm.lat, (st.halfW || 0) + 30);
+      if (Math.abs(c.lat) < lim) return true; } // eigen herbouwd megastation (6.0) // voetafdruk die het spoor zelf omsluit (bv. hal Paris-Nord): nooit als massief blok over de trein (v4-fout)
     if (cls === 'train_station') { for (const p of P) { const n = R.nearest(p[0], p[1], 8); if (n && Math.abs(n.lat) < W.terrain.corridorHalf(n.s, Math.sign(n.lat) || 1) + 2) return true; } return false; } // echt stationsgebouw (OSM-voetafdruk)
     for (const st of W.infra.stations) if (Math.abs(c.s - st.s) < st.platLen / 2 + 30 && Math.abs(c.lat) < (st.layout === 'hbf' ? Math.max(75, (st.halfW || 0) + 20) : st.passenger ? 40 : 22)) return true;
     for (const p of P) { const n = R.nearest(p[0], p[1], 8); if (n && Math.abs(n.lat) < W.terrain.corridorHalf(n.s, Math.sign(n.lat) || 1) + 4) return true; }
@@ -198,7 +202,7 @@ export class World {
     this.watchdog();
     if (maybeShift(camWorld.x, camWorld.z, 2000)) this.r.camera.position.set(camWorld.x - ORIGIN.x, this.r.camera.position.y, camWorld.z - ORIGIN.z);
     const g = gfx(), R = this.W.route;
-    const near = R.nearest(camWorld.x, camWorld.z, 20); if (near) this.camS = near.s;
+    const near = R.nearest(camWorld.x, camWorld.z, 20); if (near) this.camS = near.s; this.camLat = near ? near.dist : Infinity; this.camY = camWorld.y; /* RC2+: voor de tunnelverduistering (alleen in de tunnelbuis) */
     const f = R.frame(this.camS, {}); const dot = camDir.x * f.tx + camDir.z * f.tz; this.dirHint = dot >= 0 ? 1 : -1;
     const ahead = g.ahead, behind = g.behind;
     const lo = this.dirHint > 0 ? this.camS - behind : this.camS - ahead, hi = this.dirHint > 0 ? this.camS + ahead : this.camS + behind;

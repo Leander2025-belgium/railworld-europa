@@ -1703,5 +1703,10 @@
  "Uw plaats {p} in rijtuig {c}: nog {n} rijtuig {dir} (u bent in rijtuig {cur})": "Ihr Platz {p} in Wagen {c}: noch {n} Wagen {dir} (Sie sind in Wagen {cur})",
  "Uw plaats {p} in rijtuig {c}: nog {n} rijtuigen {dir} (u bent in rijtuig {cur})": "Ihr Platz {p} in Wagen {c}: noch {n} Wagen {dir} (Sie sind in Wagen {cur})",
  "Uw rijtuig {c}: nog {n} rijtuig {dir} (u bent in rijtuig {cur})": "Ihr Wagen {c}: noch {n} Wagen {dir} (Sie sind in Wagen {cur})",
- "Uw rijtuig {c}: nog {n} rijtuigen {dir} (u bent in rijtuig {cur})": "Ihr Wagen {c}: noch {n} Wagen {dir} (Sie sind in Wagen {cur})"
+ "Uw rijtuig {c}: nog {n} rijtuigen {dir} (u bent in rijtuig {cur})": "Ihr Wagen {c}: noch {n} Wagen {dir} (Sie sind in Wagen {cur})",
+ "HLE 19 (Siemens ES60U3) met M6-rijtuigen": "HLE 19 (Siemens ES60U3) mit M6-Wagen",
+ "Locomotief van de NMBS uit dezelfde Siemens-reeks als de HLE 18 (zelfde koetswerk, kleinere reeks van 25 stuks), hier met M6-dubbeldeksrijtuigen.": "Lokomotive der SNCB aus derselben Siemens-Baureihe wie die HLE 18 (gleicher Wagenkasten, kleinere Serie von 25 Stück), hier mit M6-Doppelstockwagen.",
+ "TGV Haute-Picardie – LGV Nord – Fretin – HSL 1 – Brussel-Zuid": "TGV Haute-Picardie – LGV Nord – Fretin – HSL 1 – Brüssel-Süd",
+ "Paris – TGV Haute-Picardie – Fretin – Brussel": "Paris – TGV Haute-Picardie – Fretin – Brüssel",
+ "Eurostar (Paris–Brussel)": "Eurostar (Paris–Brüssel)"
 }

@@ -17,7 +17,7 @@ for (const id of ids) {
       bogies: d.bogies || [], axleR: d.axleR || 0.46, gangway: !!d.gangway, deck2: !!d.deck2, nose: d.noseF || null, noseP: d.noseP || null, cab: d.cab || null,
       winInsetF: d.winInsetF || 0, win: d.win || [], stripes: (d.stripes || []).map(s => ({ ...s, c: hex(s.c) })), panto: d.panto || [], interior: d.interior,
       color: hex(d.color), front: hex(d.front), accent: hex(d.accent), lounge: !!d.lounge,
-      kind: d.kind, noseR: d.noseR || null, lstripe: (d.lstripe || []).map(s => ({ ...s, c: hex(s.c) })), buffers: !!d.buffers };
+      kind: d.kind, wag: d.wag || null, noseR: d.noseR || null, lstripe: (d.lstripe || []).map(s => ({ ...s, c: hex(s.c) })), buffers: !!d.buffers };
   }
   out.trains[id] = { id, name: t.name, livery: t.livery, formation: t.formation, cars };
 }

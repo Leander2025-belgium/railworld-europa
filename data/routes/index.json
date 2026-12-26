@@ -28273,6 +28273,67 @@
      "cat": 3
     }
    ]
+  },
+  {
+   "id": "haute-picardie-brussel",
+   "name": "TGV Haute-Picardie – LGV Nord – Fretin – HSL 1 – Brussel-Zuid",
+   "country": "FR",
+   "electrification": "25 kV 50 Hz / 3 kV DC",
+   "minPlatform": 320,
+   "countries": [
+    "FR",
+    "BE"
+   ],
+   "km": 186.1,
+   "stations": 5,
+   "tunnels": 3,
+   "bridges": 15,
+   "minElev": 18,
+   "maxElev": 144,
+   "from": "TGV Haute-Picardie",
+   "to": "Brussel-Zuid",
+   "narrow": false,
+   "protection": "TVM 430 / TBL2 / TBL1+",
+   "sizeKB": 2417,
+   "tutorial": null,
+   "defaultTrain": "eurostar",
+   "start": [
+    {
+     "id": "tgv-haute-picardie",
+     "name": "TGV Haute-Picardie",
+     "lat": 49.859177,
+     "lon": 2.832132,
+     "cat": 3
+    },
+    {
+     "id": "lembeek",
+     "name": "Lembeek",
+     "lat": 50.714107,
+     "lon": 4.220728,
+     "cat": 1
+    },
+    {
+     "id": "buizingen",
+     "name": "Buizingen",
+     "lat": 50.751279,
+     "lon": 4.258516,
+     "cat": 1
+    },
+    {
+     "id": "ruisbroek",
+     "name": "Ruisbroek",
+     "lat": 50.791136,
+     "lon": 4.294834,
+     "cat": 2
+    },
+    {
+     "id": "brussel-zuid",
+     "name": "Brussel-Zuid",
+     "lat": 50.835579,
+     "lon": 4.336357,
+     "cat": 3
+    }
+   ]
   }
  ]
 }
