@@ -8,12 +8,12 @@ Ruwe resultaten: `docs/tests-rc2/`. Screenshots: `docs/screenshots-rc2/`.
 
 | Test | Resultaat |
 |---|---|
-| `npm test` (game) | **722 / 722** geslaagd (commit 67152a2) |
+| `npm test` (game) | **724 geslaagd, 0 mislukt, 2 overgeslagen** van 726 (commit 80698b9). De 2 overgeslagen zijn importtests van de assetpipeline die alleen draaien als `tools/assetpipeline/node_modules` geïnstalleerd is (niet in deze werkmap); geen regressie |
 | CI "Tests" op GitHub | geslaagd op elke push van deze fase |
 | `multiplayer-server` | 11 / 11 |
 | `platform-server` (tegen een tijdelijke lokale PostgreSQL 16) | 52 / 52 |
 | Multiplayer-belastingstest 10 sessies × 8 spelers, 30 s | 0 fouten, RTT p50 3,3 / p95 8,2 / p99 15,6 ms — lokaal, één proces; **geen capaciteitsclaim** |
-| Taalcontrole (`tools/i18n/check.mjs`) | 0 ontbrekende sleutels in FR/DE/EN; geen nieuwe hardgecodeerde teksten (395, gelijk aan RC1) |
+| Taalcontrole (`tools/i18n/check.mjs`) | 0 ontbrekende sleutels en teksten in FR/DE/EN; hardgecodeerde kandidaten 395 → **371** (nog niet alles vertaald, zie `docs/LANGUAGE-RC2.md`) |
 | GLB-validatie (`tools/trainmodels/validate_rc2.mjs`) | 363 modellen, 0 fouten, 363/363 met 3 LOD's |
 | Windows-bestandsnamen (`tests/winpaths_rc2.test.mjs`) | geslaagd |
 
@@ -43,7 +43,9 @@ doorgaande treinen (`docs/tests-rc2/longdist_rc2.json`).
 | `seamcross100` RC1 en RC2, WebGL2 en WebGPU | 300 km/h over de grens, geheugen | 4 / 4 geslaagd |
 | `taa_rc2` WebGL2 | TAA aan/uit, tekenaanroepen | geslaagd (+2) |
 | `taa_rc2` WebGPU (`?gpuOffscreen`) | idem | geslaagd (+1), 0 fouten — zie `docs/GRAPHICS-RC2.md` |
-| `station6_rc2` | 7 + 2 + 1 stations binnen/buiten | geslaagd |
+| `station6_rc2` | 27 stations binnen/buiten | 26 / 27, na winkelfix Luxembourg 8 / 8 herhaald; beelden en eigen beoordeling in `docs/STATIONS-RC2.md` |
+| `seamdrive_rc2` WebGPU | dezelfde 7 grenzen, beelden via `renderer.capture()` | **7 / 7** geslaagd |
+| `restart_rc2` (nieuw) | 4 ritten in één pagina: oude rit vrijgegeven, geen extra luisteraars, heap stabiel | geslaagd (416/529/541/538 MB) |
 | `lang_rc2` | NL/FR/DE/EN zonder herstart, HUD, notatie | geslaagd, 0 JS-fouten |
 | `mp97` | multiplayer: 2 spelers, lobby, chat, sync, servervalidatie, herverbinden | ALLES GESLAAGD |
 | `packs90` | wereldpakket installeren/pauzeren/verifiëren/herstellen/verwijderen, **offline** laden via service worker | geslaagd |
@@ -54,7 +56,18 @@ lokaal slagen alle controles in beide renderers.
 
 ## 5. QA van alle routes in de echte game (`tests/e2e/qa100.cjs`)
 
-Volgt (loopt).
+Per route: echte game, machinistmodus, standaardtrein, ±20 s rijden met ×4, controles: geen JS-fouten, geen rijrapport (rit niet
+onverwacht beëindigd), > 1 station, landgebruik geladen. SwiftShader, profiel Laag.
+
+| Renderer | Code | Routes | Geslaagd | JS-fouten | Laadtijd mediaan / max | Heap max |
+|---|---|---|---|---|---|---|
+| WebGL2 | e940bca | 179 | **179** | 0 | 16 s / 26 s | 599 MB |
+<!-- QA-WEBGPU -->
+
+WebGL2 draaide op e940bca; daarna veranderden alleen vertalingen, de lekfix (opruimen bij een nieuwe rit) en de winkelplaatsing in
+stationshallen. Een eerste WebGPU-ronde (71 routes, 71 geslaagd) is afgebroken omdat de beelden daarin paginascreenshots waren (bij
+`?gpuOffscreen` alleen de HUD). WebGPU is daarna volledig opnieuw gedraaid met een beeldcontrole: `renderer.capture()` + `shotChecked`,
+een zwart/egaal beeld of een beeld dat niet uit de readback komt telt als fout.
 
 ## 6. Duurtest 4 uur in echte tijd (`tests/e2e/soak4h_rc2.cjs`)
 
@@ -75,7 +88,7 @@ Met de echte scripts (`deploy/scripts/update.sh`, `rollback.sh`, `install.sh --y
 Vergeleken: alle tabellen (aantallen + inhoudshash), mail-outbox, downloads, multiplayerinstelling (`MP_ENABLED=0`, blijft uit) en de
 vingerafdruk van de ondertekeningssleutel. Logs en momentopnames: `docs/tests-rc2/sandbox/`.
 
-## 8. Desktopbuilds (Build Factory-run 51972089700, commit 1554ded, GitHub-runners)
+## 8. Desktopbuilds (Build Factory-run 51993306835, commit 80698b9 = eindcode RC2, GitHub-runners; eerder ook 51972089700 op 1554ded)
 
 | Platform | Gebouwd | Gestart op de runner | Grafisch op de runner | Gebruikersgegevens |
 |---|---|---|---|---|

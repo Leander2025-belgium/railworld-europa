@@ -339,21 +339,24 @@ laatste kolom; testverslag: `docs/TESTS-RC2.md`.
 | | profielen 4/8/16/32/64 GB + Automatisch | ✅ | | MEMORY-RC2 |
 | | diagnose in Instellingen: JS-heap, GPU, proces apart | ✅ | GPU = aantallen (geen browser geeft bytes); proces alleen in de desktopapp | MEMORY-RC2 |
 | | geen groei over 4 uur | zie §6 TESTS-RC2 | duurtest 4 uur echte tijd | TESTS-RC2 |
-| 2 Language Engine 3.0 | NL/FR/DE/EN, wisselen zonder herstart, notaties | ✅ | 0 ontbrekende sleutels; e2e `lang_rc2` geslaagd | TESTS-RC2 §4 |
+| 2 Language Engine 3.0 | NL/FR/DE/EN, wisselen zonder herstart, notaties | 🟡 | interface (menu's, instellingen, HUD, RailPhone, rijmeldingen) volledig: 0 ontbrekende sleutels/teksten, e2e `lang_rc2`; **nog niet vertaald**: o.a. 131 stationsbeschrijvingen, beschrijvingen van beveiligingssystemen en geluiden (± 255 teksten) | LANGUAGE-RC2 |
 | | installatieprogramma's vertaald | ✅ | NSIS-installer (Windows) met taalkeuze NL/FR/DE/EN; ZIP-installatiescripts (macOS/Linux/Windows) melden in de systeemtaal (NL/FR/DE/EN); DMG en AppImage hebben geen installatiedialoog | |
-| | automatische controle ontbrekende sleutels / hardgecodeerde teksten | ✅ | `tools/i18n/check.mjs`; 395 kandidaat-teksten blijven (gelijk aan RC1, niet nieuw) | |
+| | automatische controle ontbrekende sleutels / hardgecodeerde teksten | ✅ | `tools/i18n/check.mjs` in `npm test`; kandidaat-teksten 395 → 371, de test laat geen stijging toe | LANGUAGE-RC2 |
 | 3 Seamless World 3.0 | grensovergang met rijdende trein, toestand behouden, geen laadscherm/sprong/dubbel | 🟡 | 7 van 7 reizen geslaagd (TGV tot 294 km/h op de aanloop); snelheid op de grens 54–58 km/h omdat alle grenzen in grote stations liggen (Speed Engine 60 km/h); **160–300 km/h op de grens alleen met seamcross100** (geforceerde snelheid), niet met echte rijdynamiek | SEAMLESS-RC2 |
 | | gevraagde testtrajecten | 🟡 | Hamburg–Berlin–München, Zürich–Basel–DE: geen doorgaande reis; Paris–Strasbourg: geen route | SEAMLESS-RC2 |
 | 4 European Network 3.0 | 11 gevraagde verbindingen | 🟡 | 5 volledig als één doorgaande trein, 2 gedeeltelijk, 3 routes zonder doorgaande reis (kopmaken/knik), Paris–London geblokkeerd (geen HS1/tunnel in de data); 14 doorgaande reizen waarvan 10 internationaal; geen fictieve verbindingen | NETWORK-RC2 |
 | 5 Train Experience 6.0 | GLB-validatie, 3 LOD's | ✅ | 363 modellen, 0 fouten, 363/363 met 3 LOD's; goede modellen niet herbouwd | TRAINS-RC2 |
+| | nieuwe/verbeterde Blender-modellen | 🟡 | in 10.0 t.o.v. 9.8: 1 nieuw type (BR 193) en 13 types opnieuw gebouwd (27 modellen), allemaal al in RC1; **tussen RC1 en RC2 geen enkel model gewijzigd**; AM96-livreigrens per vlak blijft zichtbaar | TRAINS-RC2 |
 | 6 Desktop Engine 2.0 | Windows-EXE, Linux AppImage/DEB | ✅ | gebouwd en gestart op de runner; gebruikersgegevens behouden bij update | TESTS-RC2 §8 |
 | | macOS Apple Silicon | 🟡 | gebouwd en gestart op een macOS-runner (WebGL2 via Metal, virtuele GPU), gegevens behouden bij update; **niet ondertekend/genotariseerd** (geen Apple-ontwikkelaarscertificaat), niet op een echte Mac getest | TESTS-RC2 §8 |
-| 7 Graphics Engine 6.0 | TAA | ✅ | WebGL2 eigen TAAPass, WebGPU TRAANode; geen extra tekenaanroepen van betekenis | GRAPHICS-RC2 |
+| 7 Graphics Engine 6.0 | vergelijking RC1 ↔ RC2 | 🟡 | 27 stations naast elkaar (WebGL2) + WebGPU-steekproef: 3D-wereld vrijwel identiek, verschillen door TAA/wolken; Utrechtse toren verdwenen (regressie, gedocumenteerd) | GRAPHICS-RC2 |
+| | WebGPU-beeldbewijs | 🟡 | headless WebGPU (`?gpuOffscreen`) toont in een paginascreenshot alleen de HUD; daarom beelden via `renderer.capture()` met automatische zwart/egaal-controle. Geen echte GPU getest | GRAPHICS-RC2 |
+| | TAA | ✅ | WebGL2 eigen TAAPass, WebGPU TRAANode; geen extra tekenaanroepen van betekenis | GRAPHICS-RC2 |
 | | cascaded shadow maps | ❌ | niet gebouwd (risico op shaderbreuk via `onBeforeCompile` in de bestaande materialen) | GRAPHICS-RC2 |
 | | volumetrische wolken | ❌ | ongewijzigd t.o.v. RC1 | |
 | | profielen Ultra Low … Cinematic + Automatisch, Batterijbesparing | ✅ | | |
 | | ≥ 30 % minder tekenaanroepen dan 9.8 | ✅ | RC2 gemeten: 2540 tegenover 4421 draw calls (−43 %), driehoeken −56 % (deterministische stationsscène) | PERFORMANCE-10.0 |
-| 8 Station Experience 6.0 | 30 benoemde stations, gedeelde modules | 🟡 | per station staat wat echt (OSM) en wat geschat is; 4 stations behouden hun eigen 9.x-landmark | STATIONS-RC2 |
+| 8 Station Experience 6.0 | 30 benoemde stations, gedeelde modules | 🟡 | 24 met Hal 6.0, 3 met eigen 9.x-landmark, 3 onmogelijk (Den Haag C., Strasbourg, St Pancras: op geen route); schermafbeeldingen binnen/buiten van 27 stations; **zichtbare fouten**: zwarte boogingangen, gras in de hal van Hamburg en op de vloer van Lille, zwarte dakdriehoek Rotterdam, zwarte overstek Luxembourg | STATIONS-RC2 |
 | 9 QA | alle tests, routes, beide renderers, 4 talen, desktop, multiplayer, offline, install/update/rollback | zie TESTS-RC2 | | TESTS-RC2 |
 | | echte hardware | ❓ | niet beschikbaar | |
 | 10 Levering | volledig ZIP, installers, SHA-256, changelog, verslagen, herstelprocedure | conceptrelease | RC2 alleen als concept; RC1 en 9.8 blijven herstelversies | RECOVERY-RC2 |

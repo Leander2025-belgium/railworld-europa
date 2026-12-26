@@ -58,7 +58,9 @@ Op die beelden zijn sporen, bovenleiding, gebouwen, terrein en lucht zichtbaar, 
 `tests/e2e/compare98.cjs` met dezelfde scènelijst (`SCJSON`) voor beide versies: 27 stations uit de opdracht, per station een
 luchtbeeld (`aerial`) en een beeld op spoorhoogte (`head`), profiel Hoog, WebGL2, SwiftShader. RC1 = `10.0.0-rc.1` (0b759ff, eigen
 worktree), RC2 = deze branch. Per paar: zij-aan-zij-beeld en het gemiddelde absolute pixelverschil (0–255) plus het aandeel pixels met
-een verschil > 24. Ik heb alle 54 paren ook zelf bekeken; de kolom "Waarneming" komt daarvan, niet van de cijfers.
+een verschil > 24. De kolom "Waarneming" is een eigen visuele beoordeling. **Correctie:** in een eerste versie van deze tabel stonden enkele rijen
+alleen op basis van de cijfers als "vrijwel gelijk"; bij een tweede, volledige visuele controle bleken rij 01 (Brussel-Centraal),
+11 (Liège) en 29/30 (Amsterdam) wel te verschillen. Die rijen zijn aangepast.
 
 ### Uitkomst (eerlijk)
 
@@ -68,6 +70,9 @@ een verschil > 24. Ik heb alle 54 paren ook zelf bekeken; de kolom "Waarneming" 
   TAA. Vanuit de lucht of vanaf het spoor zie je de hallen niet.
 - Zichtbaar verschil buiten: rond de nieuwe hallen is het voorplein vrijgemaakt van OSM-gebouwen. In Utrecht verdwijnt daardoor een
   hoge toren naast het station: dat is een **achteruitgang in realisme** voor dat station (de hal is geschat, de toren was echte OSM).
+- **Brussel-Centraal (luchtbeeld): in RC2 ontbreken station en sporen op het beeld.** Vermoedelijk een opname vóór het laden
+  (de test wachtte niet op het streamen rond het station); wordt met een gecorrigeerde test opnieuw opgenomen voordat dit als
+  testfout of als regressie wordt geboekt.
 - 12 van de 54 beelden zijn **in beide versies onbruikbaar** (fout in de test, niet in de game): 10 met het rijrapport over het beeld
   (start in een kopstation, de rit eindigt meteen) en 2 met een zwarte scène (Rotterdam Centraal). De test verbergt het rijrapport nu
   vóór de opname; die 5 stations worden opnieuw opgenomen (zie hieronder).
@@ -75,7 +80,7 @@ een verschil > 24. Ik heb alle 54 paren ook zelf bekeken; de kolom "Waarneming" 
 
 | # | Camera | gem. verschil | pixels > 24 | Beeld | Waarneming |
 |---|---|---|---|---|---|
-| 01 | brussel-centraal-aerial | 3.9 | 4.4 % | [RC1 ↔ RC2](screenshots-rc2/vergelijking-rc1-rc2/01_brussel-koeln_st-brussel-centraal-aerial.jpg) | 3D vrijwel gelijk; verschil = randen (TAA), dag-/wolkenstand, HUD |
+| 01 | brussel-centraal-aerial | 3.9 | 4.4 % | [RC1 ↔ RC2](screenshots-rc2/vergelijking-rc1-rc2/01_brussel-koeln_st-brussel-centraal-aerial.jpg) | **RC2: station, sporen en treinen ontbreken op het beeld** (lege grond). Eerste opname na het laden; de test wachtte bij stationscamera's niet op het streamen van de wereld. Ook in WebGPU gezien. Wordt opnieuw opgenomen met een test die wacht (zie hieronder) |
 | 02 | brussel-centraal-head | 0.5 | 0.2 % | [RC1 ↔ RC2](screenshots-rc2/vergelijking-rc1-rc2/02_brussel-koeln_st-brussel-centraal-head.jpg) | 3D vrijwel gelijk; verschil = randen (TAA), dag-/wolkenstand, HUD |
 | 03 | brussel-noord-aerial | 4.6 | 4.3 % | [RC1 ↔ RC2](screenshots-rc2/vergelijking-rc1-rc2/03_brussel-koeln_st-brussel-noord-aerial.jpg) | 3D vrijwel gelijk; verschil = randen (TAA), dag-/wolkenstand, HUD |
 | 04 | brussel-noord-head | 7.2 | 4.3 % | [RC1 ↔ RC2](screenshots-rc2/vergelijking-rc1-rc2/04_brussel-koeln_st-brussel-noord-head.jpg) | 3D vrijwel gelijk; verschil = randen (TAA), dag-/wolkenstand, HUD |
@@ -85,7 +90,7 @@ een verschil > 24. Ik heb alle 54 paren ook zelf bekeken; de kolom "Waarneming" 
 | 08 | mechelen-head | 4.4 | 3.8 % | [RC1 ↔ RC2](screenshots-rc2/vergelijking-rc1-rc2/08_brussel-antwerpen_st-mechelen-head.jpg) | 3D vrijwel gelijk; verschil = randen (TAA), dag-/wolkenstand, HUD |
 | 09 | antwerpen-centraal-aerial | 1.1 | 0.2 % | [RC1 ↔ RC2](screenshots-rc2/vergelijking-rc1-rc2/09_antwerpen-rotterdam_st-antwerpen-centraal-aerial.jpg) | 3D vrijwel gelijk; verschil = randen (TAA), dag-/wolkenstand, HUD |
 | 10 | antwerpen-centraal-head | 1.6 | 0.8 % | [RC1 ↔ RC2](screenshots-rc2/vergelijking-rc1-rc2/10_antwerpen-rotterdam_st-antwerpen-centraal-head.jpg) | 3D vrijwel gelijk; verschil = randen (TAA), dag-/wolkenstand, HUD |
-| 11 | liege-guillemins-aerial | 10.3 | 7.4 % | [RC1 ↔ RC2](screenshots-rc2/vergelijking-rc1-rc2/11_brussel-koeln_st-liege-guillemins-aerial.jpg) | 3D vrijwel gelijk; verschil = randen (TAA), dag-/wolkenstand, HUD |
+| 11 | liege-guillemins-aerial | 10.3 | 7.4 % | [RC1 ↔ RC2](screenshots-rc2/vergelijking-rc1-rc2/11_brussel-koeln_st-liege-guillemins-aerial.jpg) | RC2 toont meer OSM-gebouwen (kantoorblok links, huizen vooraan rechts); mogelijk ook een verschil in laadmoment, wordt opnieuw opgenomen |
 | 12 | liege-guillemins-head | 4.2 | 4.0 % | [RC1 ↔ RC2](screenshots-rc2/vergelijking-rc1-rc2/12_brussel-koeln_st-liege-guillemins-head.jpg) | 3D vrijwel gelijk; verschil = randen (TAA), dag-/wolkenstand, HUD |
 | 13 | frankfurt-main-hbf-aerial | 0.3 | 0.0 % | [RC1 ↔ RC2](screenshots-rc2/vergelijking-rc1-rc2/13_koeln-frankfurt_st-frankfurt-main-hbf-aerial.jpg) | **onbruikbaar**: rijrapport bedekt het beeld in RC1 én RC2 (start in kopstation); herhaald, zie onder |
 | 14 | frankfurt-main-hbf-head | 0.1 | 0.0 % | [RC1 ↔ RC2](screenshots-rc2/vergelijking-rc1-rc2/14_koeln-frankfurt_st-frankfurt-main-hbf-head.jpg) | **onbruikbaar**: rijrapport bedekt het beeld in RC1 én RC2 (start in kopstation); herhaald, zie onder |
@@ -103,8 +108,8 @@ een verschil > 24. Ik heb alle 54 paren ook zelf bekeken; de kolom "Waarneming" 
 | 26 | stuttgart-hauptbahnhof-head | 5.3 | 6.7 % | [RC1 ↔ RC2](screenshots-rc2/vergelijking-rc1-rc2/26_stuttgart-ulm_st-stuttgart-hauptbahnhof-head.jpg) | 3D vrijwel gelijk; verschil = randen (TAA), dag-/wolkenstand, HUD |
 | 27 | hannover-hauptbahnhof-aerial | 4.8 | 4.9 % | [RC1 ↔ RC2](screenshots-rc2/vergelijking-rc1-rc2/27_fulda-hannover_st-hannover-hauptbahnhof-aerial.jpg) | 3D vrijwel gelijk; verschil = randen (TAA), dag-/wolkenstand, HUD |
 | 28 | hannover-hauptbahnhof-head | 4.8 | 5.1 % | [RC1 ↔ RC2](screenshots-rc2/vergelijking-rc1-rc2/28_fulda-hannover_st-hannover-hauptbahnhof-head.jpg) | 3D vrijwel gelijk; verschil = randen (TAA), dag-/wolkenstand, HUD |
-| 29 | amsterdam-centraal-aerial | 8.4 | 8.5 % | [RC1 ↔ RC2](screenshots-rc2/vergelijking-rc1-rc2/29_rotterdam-amsterdam_st-amsterdam-centraal-aerial.jpg) | 3D vrijwel gelijk; verschil = randen (TAA), dag-/wolkenstand, HUD |
-| 30 | amsterdam-centraal-head | 5.4 | 5.0 % | [RC1 ↔ RC2](screenshots-rc2/vergelijking-rc1-rc2/30_rotterdam-amsterdam_st-amsterdam-centraal-head.jpg) | 3D vrijwel gelijk; verschil = randen (TAA), dag-/wolkenstand, HUD |
+| 29 | amsterdam-centraal-aerial | 8.4 | 8.5 % | [RC1 ↔ RC2](screenshots-rc2/vergelijking-rc1-rc2/29_rotterdam-amsterdam_st-amsterdam-centraal-aerial.jpg) | **RC2: nieuw voorplein** (vlak, grijs, zonder textuur) aan de stadszijde van het gebouw, waar RC1 water/oever toonde: voorplein van de nieuwe hal (Hal 6.0), geschatte maat |
+| 30 | amsterdam-centraal-head | 5.4 | 5.0 % | [RC1 ↔ RC2](screenshots-rc2/vergelijking-rc1-rc2/30_rotterdam-amsterdam_st-amsterdam-centraal-head.jpg) | voorplein van de nieuwe hal links zichtbaar; verder gelijk |
 | 31 | rotterdam-centraal-aerial | 0.0 | 0.0 % | [RC1 ↔ RC2](screenshots-rc2/vergelijking-rc1-rc2/31_antwerpen-rotterdam_st-rotterdam-centraal-aerial.jpg) | **onbruikbaar**: 3D-scène zwart in RC1 én RC2 (camera vermoedelijk in het dak) |
 | 32 | rotterdam-centraal-head | 0.0 | 0.0 % | [RC1 ↔ RC2](screenshots-rc2/vergelijking-rc1-rc2/32_antwerpen-rotterdam_st-rotterdam-centraal-head.jpg) | **onbruikbaar**: 3D-scène zwart in RC1 én RC2 (camera vermoedelijk in het dak) |
 | 33 | utrecht-centraal-aerial | 12.0 | 15.3 % | [RC1 ↔ RC2](screenshots-rc2/vergelijking-rc1-rc2/33_amsterdam-arnhem_st-utrecht-centraal-aerial.jpg) | RC2: hoge OSM-toren naast het station is weg (stadsuitsparing rond het voorplein van de nieuwe hal) |
