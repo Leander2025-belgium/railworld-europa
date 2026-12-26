@@ -20,7 +20,7 @@ export const MEM_IDS = ['auto', '4', '8', '16', '32', '64'];
 // desktopapp meegeeft (window.__rwSystemMemoryGB); zonder gegevens: mobiel 4, anders 8 (veilig voor 8 GB-MacBooks).
 export function autoProfileId(env = globalThis) {
   const nav = env.navigator || {}, ua = nav.userAgent || '';
-  const sys = Number(env.__rwSystemMemoryGB) || null, dm = Number(nav.deviceMemory) || null;
+  const sys = Number(env.__rwSystemMemoryGB) || Number(env.__RW_HOST?.systemMemoryGB) || null, dm = Number(nav.deviceMemory) || null;
   const mobile = /Android|iPhone|iPad|Mobile/i.test(ua) || (/Macintosh/.test(ua) && nav.maxTouchPoints > 1);
   const gb = sys || dm || (mobile ? 4 : 8);
   return gb >= 48 ? '64' : gb >= 24 ? '32' : gb >= 12 ? '16' : gb >= 6 ? '8' : '4';
@@ -37,6 +37,14 @@ export function memProfile() {
   return { id, auto: (settings.memProfile || 'auto') === 'auto', ...P, citySleep: P.citySleep ? Math.max(2500, P.citySleep * f) : (MEM_STATE.pressure ? 15000 * f : 0), cityWake: P.cityWake ? Math.max(1800, P.cityWake * f) : (MEM_STATE.pressure ? 11000 * f : 0), pressure: MEM_STATE.pressure };
 }
 
+// procesgeheugen: alleen de desktopapp kan het meten (Electron app.getAppMetrics via de preload, per procestype);
+// in de browser bestaat geen betrouwbare bron (measureUserAgentSpecificMemory vereist cross-origin isolation) → null.
+export const PROC_MEM = { last: null, at: 0 };
+export async function refreshProcMem(env = globalThis) {
+  const f = env.__RW_HOST?.memory; if (typeof f !== 'function') return null;
+  try { const m = await f(); if (m && Number.isFinite(m.totalMB)) { PROC_MEM.last = m; PROC_MEM.at = Date.now(); } } catch { }
+  return PROC_MEM.last;
+}
 // diagnostiek voor Instellingen → Geheugen en het diagnoserapport (F4). Alles wat niet meetbaar is, blijft null.
 export function memDiag(game) {
   const pm = globalThis.performance?.memory, r = game?.r?.stats?.() || {}, W = game?.world, CL = W?.city, P = memProfile();
@@ -45,6 +53,7 @@ export function memDiag(game) {
     profile: P.id, auto: P.auto, pressure: P.pressure, heapBudgetMB: P.heapMB,
     jsHeap: { usedMB: mb(pm?.usedJSHeapSize), totalMB: mb(pm?.totalJSHeapSize), limitMB: mb(pm?.jsHeapSizeLimit), source: pm ? 'performance.memory (Chromium)' : _t('niet beschikbaar in deze browser') },
     gpu: { geometries: r.geometries ?? null, textures: r.textures ?? null, note: 'aantal GPU-objecten (three.js); de browser geeft geen GPU-geheugen in bytes' },
+    process: PROC_MEM.last ? { totalMB: PROC_MEM.last.totalMB, byType: PROC_MEM.last.byType || {}, ageS: Math.round((Date.now() - PROC_MEM.at) / 1000), source: 'Electron app.getAppMetrics' } : null,
     world: { chunks: W?.chunks?.size ?? null, osmChunks: W?.osm?.size ?? null },
     cities: CL ? { awake: CL.cities.map(c => c.id), sleeping: [...(CL.sleeping?.keys() || [])], cells: CL.cells?.size ?? 0, slept: CL.stats?.slept || 0, woken: CL.stats?.woken || 0, sleepAtM: Math.round(P.citySleep), wakeAtM: Math.round(P.cityWake) } : null,
     adaptLevel: game?.adaptLevel ?? 0, guard: globalThis.__mem ? { checks: globalThis.__mem.stats.checks, pressure: globalThis.__mem.stats.pressure, actions: globalThis.__mem.stats.actions.slice(-8), last: globalThis.__mem.last } : null,

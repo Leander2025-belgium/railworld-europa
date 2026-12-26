@@ -907,5 +907,7 @@
  "pause.cloudOffline": "Cloud : hors ligne – sera envoyé plus tard",
  "pause.cloudDirty": "Cloud : modifications locales pas encore envoyées",
  "pause.cloudOk": "Cloud : synchronisé",
- "pause.cloudNever": "Cloud : pas encore synchronisé"
+ "pause.cloudNever": "Cloud : pas encore synchronisé",
+ "memd.proc": "Mémoire des processus",
+ "memd.procNone": "mesurable uniquement dans l’application de bureau"
 }

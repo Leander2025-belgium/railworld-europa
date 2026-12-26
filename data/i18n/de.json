@@ -907,5 +907,7 @@
  "pause.cloudOffline": "Cloud: offline – wird später hochgeladen",
  "pause.cloudDirty": "Cloud: lokale Änderungen noch nicht hochgeladen",
  "pause.cloudOk": "Cloud: synchronisiert",
- "pause.cloudNever": "Cloud: noch nicht synchronisiert"
+ "pause.cloudNever": "Cloud: noch nicht synchronisiert",
+ "memd.proc": "Prozessspeicher",
+ "memd.procNone": "nur in der Desktop-App messbar"
 }

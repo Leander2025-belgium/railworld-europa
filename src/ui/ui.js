@@ -1,6 +1,6 @@
 import { soundCatalog, catalogHtml } from '../audio/catalog.js';
 import { VERSION } from '../core/version.js';
-import { MEM_IDS, autoProfileId, memDiag } from '../core/memory.js';
+import { MEM_IDS, autoProfileId, memDiag, refreshProcMem } from '../core/memory.js';
 import { memDiagText } from './memDiagText.js';
 import { europeSection, wireEurope } from './europlanUI.js';
 import { recent, favs, rideSummary } from './recent.js';
@@ -265,7 +265,7 @@ export class UI {
     $('#xCamP').onchange = e => { const p = CAM_PRESETS[e.target.value]; if (p) document.querySelectorAll('.xCam').forEach(i => { if (i.dataset.k in p) { i.value = p[i.dataset.k]; i.previousElementSibling.value = Math.round(p[i.dataset.k] * 100) + '%'; } }); };
     $('#xProf').onchange = e => { $('#xCustom').hidden = e.target.value !== 'custom'; };
     $('#xHudReset').onclick = () => { try { localStorage.removeItem(LAYOUT_KEY); } catch (e) { /* geen opslag */ } this.dhud?.panelsCtl?.reset(); this.toast('↺ HUD', 'info'); }; // 9.7.1 alle apparaatklassen
-    $('#btnMemDiag').onclick = () => { const el = $('#memDiag'); el.hidden = false; el.textContent = memDiagText(memDiag(this.app.game)); };
+    $('#btnMemDiag').onclick = async () => { const el = $('#memDiag'); el.hidden = false; await refreshProcMem(); el.textContent = memDiagText(memDiag(this.app.game)); };
     $('#btnBench').onclick = () => this.benchmark(); const bc = $('#btnBenchCmp'); if (bc) bc.onclick = () => this.benchmark({ renderers: ['webgpu', 'webgl2'] }); const bs = $('#btnBenchSt'); if (bs) bs.onclick = () => this.benchmark({ scene: 'station' });
     const slots = $('#slots'); for (const s of this.app.saves.list()) { const row = h('div', { class: 'slot' }, `<span>${s.id === 'auto' ? t('save.auto') : s.id === 'quick' ? (t('save.quick') === 'save.quick' ? _t('Snelle opslag') : t('save.quick')) : t('save.slot') + ' ' + s.id}: ${s.meta ? new Date(s.meta.time).toLocaleString() + ' · ' + (s.meta.train || s.meta.mode) : '—'}</span>`); if (s.meta) { const b = h('button', {}, t('save.load')); b.onclick = () => this.app.loadSave(s.id); const d = h('button', {}, '🗑'); d.onclick = () => { this.app.saves.remove(s.id); this.settingsScreen(); }; row.append(b, d); } slots.appendChild(row); }
     $('#xLang').onchange = async (e) => { await setLang(e.target.value); }; /* RC2: taal meteen toepassen (setLang bewaart de taal en herbouwt de zichtbare schermen via rw:lang) */

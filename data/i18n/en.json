@@ -907,5 +907,7 @@
  "pause.cloudOffline": "Cloud: offline – will be uploaded later",
  "pause.cloudDirty": "Cloud: local changes not yet uploaded",
  "pause.cloudOk": "Cloud: synchronised",
- "pause.cloudNever": "Cloud: not yet synchronised"
+ "pause.cloudNever": "Cloud: not yet synchronised",
+ "memd.proc": "Process memory",
+ "memd.procNone": "only measurable in the desktop app"
 }

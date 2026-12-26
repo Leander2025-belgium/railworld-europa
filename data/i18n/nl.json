@@ -907,5 +907,7 @@
  "pause.cloudOffline": "Cloud: offline – wordt later geüpload",
  "pause.cloudDirty": "Cloud: lokale wijzigingen nog niet geüpload",
  "pause.cloudOk": "Cloud: gesynchroniseerd",
- "pause.cloudNever": "Cloud: nog niet gesynchroniseerd"
+ "pause.cloudNever": "Cloud: nog niet gesynchroniseerd",
+ "memd.proc": "Procesgeheugen",
+ "memd.procNone": "alleen meetbaar in de desktopapp"
 }
