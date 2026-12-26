@@ -22,7 +22,7 @@ const BASE = RND === 'webgpu' ? SECURE_BASE : BASE0;
     await p.evaluate(() => { const g = window.__game, t = g.playerTrain; g.paused = false; g.timeScale = 8; g.setCam?.('chase'); if (!t.autopilot && g.controls?.autopilot) g.controls.autopilot(); if (!t.autopilot) t.autopilot = true; t.autoDoors = true; }); };
   await start();
   const rows = []; const t0 = Date.now(); let lastS = null, still = 0;
-  while (Date.now() - t0 < MIN * 60000) {
+  while (rows.length < MIN && Date.now() - t0 < (MIN + 30) * 60000) { /* RC2+: tot er echt MIN minuutmetingen zijn (herstarts kosten tijd); harde bovengrens +30 min */
     await p.waitForTimeout(60000);
     const r = await p.evaluate(() => { try { globalThis.gc?.(); } catch { } const g = window.__game, m = g?.r?.stats?.() || {}; let objs = 0; g?.scene?.traverse(() => objs++);
       return { heapMB: performance.memory ? Math.round(performance.memory.usedJSHeapSize / 1048576) : null, geo: m.geometries ?? null, tex: m.textures ?? null, calls: m.calls ?? null, objs, chunks: g?.world?.chunks?.size ?? null,

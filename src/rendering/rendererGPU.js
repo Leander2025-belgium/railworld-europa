@@ -17,7 +17,8 @@ import { skyMaterial, MatConverter, precipMaterial } from './nodeMats.js';
 import { createPhysGPU, heightFogNode } from './physSkyGPU.js';
 import { FOGH } from './atmosphere.js';
 import { postParams, postAfter, post100TSL } from './post100.js';
-import { taaOn } from './taa.js';
+import { taaOn, csmOn } from './taa.js';
+import { CSMShadowNode } from 'three/addons/csm/CSMShadowNode.js';
 
 export class RendererGPU extends Renderer {
   static async create(canvas) {
@@ -85,6 +86,12 @@ export class RendererGPU extends Renderer {
     r.shadowMap.enabled = g.shadows > 0; this.sun.castShadow = g.shadows > 0;
     if (g.shadows) { this.sun.shadow.mapSize.set(g.shadows, g.shadows); if (this.sun.shadow.map) { this.sun.shadow.map.dispose(); this.sun.shadow.map = null; } const ext = this._shExt = g.shadows >= 4096 ? 160 : g.shadows >= 2048 ? 120 : 80; Object.assign(this.sun.shadow.camera, { left: -ext, right: ext, top: ext, bottom: -ext, near: 1, far: 1500 }); this.sun.shadow.camera.updateProjectionMatrix(); }
     this.camera.far = g.view + 3000; this.camera.updateProjectionMatrix();
+    /* RC2+: cascaded shadow maps (3 cascades tot 900 m) in de profielen Ultra/Cinematic/Foto/Extreem: scherpe schaduwen dichtbij én schaduwen
+       van gebouwen, bomen en treinen tot op grote afstand. Zonder CSM eindigt de schaduw na ±160 m (één schaduwkaart rond de camera). */
+    const wantCsm = csmOn(g, settings); if (wantCsm && !this._csm) { try { this._csm = new CSMShadowNode(this.sun, { cascades: 3, maxFar: 900, mode: 'practical', lightMargin: 150 }); this.sun.shadow.shadowNode = this._csm; } catch (e) { console.warn('CSM', e.message); this._csm = null; } }
+    else if (!wantCsm && this._csm) { this.sun.shadow.shadowNode = null; this._csm.dispose?.(); this._csm = null; }
+    else if (this._csm && this._csm.camera) this._csm.updateFrustums();
+    this.csmActive = !!this._csm;
     this.setupPhysSky(g); this.buildPipeline(g);
   }
   buildPipeline(g) {
@@ -141,7 +148,7 @@ export class RendererGPU extends Renderer {
     this.pipe = new THREE.RenderPipeline(this.renderer, col); if (ownOutput) this.pipe.outputColorTransform = false; this.scenePass = scenePass;
   }
   setResScale(f) { f = Math.max(0.5, Math.min(1, f)); if (Math.abs(f - (this.resScale || 1)) < 0.02) return; this.resScale = f; this.renderer.setPixelRatio(Math.min(devicePixelRatio || 1, this.g.pixelRatio) * f); this.resize(); }
-  resize() { this.camera.aspect = innerWidth / innerHeight; this.camera.updateProjectionMatrix(); this.renderer.setSize(innerWidth, innerHeight, false); if (this.offRT) this.setOffscreen(true); }
+  resize() { this.camera.aspect = innerWidth / innerHeight; this.camera.updateProjectionMatrix(); if (this._csm?.camera) this._csm.updateFrustums(); this.renderer.setSize(innerWidth, innerHeight, false); if (this.offRT) this.setOffscreen(true); }
   precipMaterial(U) { return precipMaterial(U); } // 9.0 neerslag als TSL-billboards (zie weather.js)
   dofComposer() { return null; }
   setDof(o) { this.dof = null; } // scherptediepte: alleen WebGL2

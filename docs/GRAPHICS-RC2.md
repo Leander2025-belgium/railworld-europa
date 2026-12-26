@@ -139,16 +139,44 @@ Ruwe cijfers: `docs/screenshots-rc2/vergelijking-rc1-rc2/diff.json`.
 
 <!-- RC2-GPU-VERGELIJKING -->
 
-## Schaduwen: geen CSM
+## Schaduwen: cascaded shadow maps (RC2+, alleen WebGPU)
 
-Er is **geen cascaded shadow map (CSM)**. Het spel gebruikt bewust één stabiele schaduwkaart die met de camera meeschuift
-(texelgesnapt, geen zwemmen). Een CSM met 3–4 cascades zou de schaduwpass 3–4× uitvoeren en het tekenaanroepbudget (≥ 30 % onder 9.8)
-breken. CSM is daarom **niet geïmplementeerd** in RC2; dit onderdeel van de opdracht is open.
+**Wat er is:** in de WebGPU-renderer gebruiken de profielen **Ultra, Cinematic, Foto en Extreem** nu een cascaded shadow map met
+3 cascades (three.js-addon `CSMShadowNode` uit three r187, MIT, meegeleverd in `vendor/three/addons/csm/`), verdeling *practical*,
+maximale schaduwafstand 900 m, lichtmarge 150 m. De lagere profielen houden de ene meeschuivende, texelgesnapte schaduwkaart.
+In het menu Grafisch staat een schakelaar *Cascaded shadow maps (WebGPU, Ultra en hoger)*: Automatisch / Uit.
+Code: `src/rendering/rendererGPU.js` (`applyProfile`, `resize`), `src/rendering/taa.js` (`csmOn`), `src/core/settings.js` (`csm: true`).
+
+**Visuele controle:** `tests/e2e/csm_rc2.cjs` (Brugge, 19:00, laag en hoog standpunt). De beelden komen uit het **WebGPU-render target**
+(`RendererGPU.capture()`), niet uit een pagina-screenshot — die toont bij `?gpuOffscreen` alleen de HUD. Handmatig bekeken: met CSM zijn
+de schaduwen van de bovenleidingmasten op het perrondak en van gebouwen verder weg scherper en vallen ze ook op grotere afstand;
+zonder CSM zijn ze zachter of ontbreken ze daar. Er zijn geen artefacten (strepen, *shadow acne*) gezien in deze twee standpunten.
+Beelden: `docs/screenshots-rc2/graphics/csm_{on,off}_{laag,hoog}_webgpu.jpg`.
+
+| (SwiftShader, softwarematig — geen hardwaremeting) | CSM aan | CSM uit |
+|---|---|---|
+| tekenaanroepen per frame (Ultra, Brugge) | 675 | 598 |
+| JS-fouten | 0 | 0 |
+| beeld niet zwart (helderheid/spreiding) | ja | ja |
+
+CSM kost dus **+77 tekenaanroepen (+13 %)** in Ultra. Het budget "≥ 30 % minder tekenaanroepen dan 9.8" wordt gemeten in profiel Hoog
+(zonder CSM) en verandert daardoor niet.
+
+**Wat er niet is:** **WebGL2 heeft geen CSM.** De WebGL2-versie van three.js heeft geen CSM in de kern; de oude addon werkt via
+`onBeforeCompile` op elk materiaal en botst met de eigen shaderaanpassingen van het spel (terrein, gras, gevels, natte materialen).
+Dat is in RC2 niet gedaan om geen regressies in de standaardrenderer te riskeren. Echte GPU-prestaties van CSM zijn niet gemeten
+(geen hardware beschikbaar).
 
 ## Volumetrie en weer
 
 - Godrays (volumetrisch zonlicht, schermruimte) in beide renderers, hoogtemist, wolkenschaduwen, regen/sneeuw met natte materialen
-  en voorruitregen bestonden al in 9.8/10.0 en zijn ongewijzigd behouden. Er zijn in RC2 geen nieuwe volumetrische effecten toegevoegd.
+  en voorruitregen bestonden al in 9.8/10.0 en zijn ongewijzigd behouden.
+- **Onderzocht, niet gebouwd in RC2:** echte volumetrische wolken (raymarching door een 3D-ruisvolume) en volumetrische mist. Beide
+  vragen per pixel tientallen tot honderden texture-lookups; in SwiftShader (de enige beschikbare testomgeving) is dat niet te valideren,
+  en zonder hardwaremeting is niet aan te tonen dat het de beeldsnelheid op gewone pc's haalt. De bestaande wolkenlaag (hemelshader +
+  wolkenschaduw op het terrein) en hoogtemist blijven. **Open.**
+- **Reflecties:** schermruimtereflecties (SSR, post100) op natte perrons en water bestaan al sinds 10.0 in beide renderers; in RC2+
+  niet gewijzigd. Geen geraytracete reflecties.
 
 ## Profielen
 

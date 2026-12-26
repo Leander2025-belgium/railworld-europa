@@ -314,16 +314,18 @@ def body_color(x, y, z, t_nose, z0=None, y0=None):
     elif NOSE == 'dosto' and t_nose >= 0:
         if t_nose > 0.4 and yd < 0.36 * H: c = COL['front']
         if t_nose > 0.25 and 0.46 * H < yd < 0.86 * H and abs(zd) < 0.42 * W: c = COL['dark']
-    elif NOSE == 'm7' and t_nose >= 0:
+    elif NOSE == 'm7' and t_nose >= 0:  # RC2+: grote omlopende voorruit met V-vormige onderrand (punt in het midden), gele kop eronder
         if t_nose > 0.45 and yq < 0.6 * H: c = COL['front']
-        if t_nose > 0.3 and 0.5 * H < yq < 0.84 * H and abs(z) < 0.4 * W: c = COL['dark']
+        if t_nose > 0.3 and (0.46 + 0.16 * min(1.0, abs(z) / (0.47 * W))) * H < yq < 0.86 * H and abs(z) < 0.47 * W: c = COL['dark']
+    elif NOSE == 'icctrl' and t_nose >= 0:  # RC2+: stuurstandrijtuig (I11, Railjet): donkere voorruit boven de lampen; ontbrak, waardoor de kop zonder voorruit was
+        if t_nose > 0.22 and 0.52 * H < yq < 0.86 * H and abs(z) < 0.43 * W: c = COL['dark']
     elif NOSE == 'smooth' and t_nose >= 0:
         if t_nose > 0.3 and yq < 0.52 * H: c = COL['front']
         if 0.52 * H < yq < 0.84 * H and abs(z) < 0.42 * W and t_nose > 0.12: c = COL['dark']
     if yr < 0.035: c = COL['under']
     return c
 
-NOCRISP = '--nocrisp' in argv  # RC2+: alleen voor vergelijkingsbeelden (oude trapjesgrenzen)
+NOCRISP = '--nocrisp' in argv or bool(os.environ.get('RW98_NOCRISP'))  # RC2+: alleen voor vergelijkingsbeelden (oude trapjesgrenzen)
 def crisp_split(v, cols, tv, p0, faces, fcs):
     """RC2+: scherpe livreigrenzen. Een vlak krijgt één kleur (kleur in het midden); waar de grens van een band of de voorruit
     schuin door de vlakken loopt, gaf dat trapjes (AM96, ICNG …). Hier wordt elk vlak met hoeken van verschillende kleur langs de
@@ -399,18 +401,36 @@ def build_body(M, nring, dx, lod):
         return body_color(a(0), a(1), a(2), sum(tv[i] for i in face) / n_, b(0), b(1))
     for s in range(len(secs) - 1):
         for i in range(nr): a = s * nr + i; b = s * nr + (i + 1) % nr; f.append((a, b, b + nr, a + nr)); fc.append(fcol(f[-1]))
+    def cap(ring, ctr, rev):
+        """RC2+: kopse kap van de neus als concentrische ringen i.p.v. één waaier. Bij stompe koppen (M7, dosto) ligt de voorruit op
+        deze kap; met alleen randpunten kon crisp_split de grens niet vinden en verdween de voorruit (hoekkleuren = buitenrand)."""
+        nrc = {0: 14, 1: 5, 2: 1}[lod]; cz0, cy0 = 0.0, ctr[1]; prev = ring
+        for k in range(1, nrc + 1):
+            sc = 1 - k / nrc
+            if k == nrc:
+                v.append(ctr); tv.append(1.0); p0.append((cz0, cy0)); cols.append(body_color(ctr[0], ctr[1], ctr[2], 1.0, cz0, cy0)); c0 = len(v) - 1
+                for i in range(len(prev)):
+                    a, b = prev[i], prev[(i + 1) % len(prev)]; f.append((b, a, c0) if rev else (a, b, c0)); fc.append(fcol(f[-1]))
+                break
+            cur = []
+            for i in ring:
+                q = v[i]; z0_, y0_ = p0[i]
+                v.append(tuple(ctr[j] + (q[j] - ctr[j]) * sc for j in range(3))); tv.append(1.0); p0.append((cz0 + (z0_ - cz0) * sc, cy0 + (y0_ - cy0) * sc))
+                cols.append(body_color(*v[-1], 1.0, *p0[-1])); cur.append(len(v) - 1)
+            for i in range(len(ring)):
+                a, b, c, d = prev[i], prev[(i + 1) % len(ring)], cur[(i + 1) % len(ring)], cur[i]
+                f.append((b, a, d, c) if rev else (a, b, c, d)); fc.append(fcol(f[-1]))
+            prev = cur
     # kappen
     if NOSE_R:
         cx = sum(v[i][0] for i in range(nr)) / nr; cy = sum(v[i][1] for i in range(nr)) / nr
-        v.append((cx - 0.02, cy, 0)); cols.append(cols[0]); tv.append(1.0); p0.append((0, cy)); cb = len(v) - 1
-        for i in range(nr): f.append(((i + 1) % nr, i, cb)); fc.append(fcol(f[-1]))
+        cap(list(range(nr)), (cx - 0.02, cy, 0.0), True)
     else:
         f.append(tuple(range(nr - 1, -1, -1))); fc.append(COL['body'])
     last = (len(secs) - 1) * nr
     if cabCar:  # punt sluiten met een waaier rond het zwaartepunt
         cx = sum(v[last + i][0] for i in range(nr)) / nr; cy = sum(v[last + i][1] for i in range(nr)) / nr
-        v.append((cx + 0.02, cy, 0)); cols.append(cols[last]); tv.append(1.0); p0.append((0, cy)); c0 = len(v) - 1
-        for i in range(nr): f.append((last + i, last + (i + 1) % nr, c0)); fc.append(fcol(f[-1]))
+        cap([last + i for i in range(nr)], (cx + 0.02, cy, 0.0), False)
     else:
         f.append(tuple(last + i for i in range(nr))); fc.append(COL['body'])
     if not NOCRISP: v, cols, f, fc = crisp_split(v, cols, tv, p0, f, fc)

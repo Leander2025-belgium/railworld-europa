@@ -70,3 +70,5 @@ export function taaBegin(st, cam, w, h) {
   if (st.pass) { const u = st.pass.mat.uniforms; _vp.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse); u.invVP.value.copy(_vp).invert(); u.prevVP.value.copy(st.prev || st.unjVP); }
 }
 export function taaEnd(st, cam) { cam.clearViewOffset(); st.prev = (st.prev || new THREE.Matrix4()).copy(st.unjVP); st.lastPos = (st.lastPos || new THREE.Vector3()).setFromMatrixPosition(cam.matrixWorld); }
+// RC2+: cascaded shadow maps (alleen WebGPU, three.js-addon CSMShadowNode r187): aan als het profiel het vraagt (g.csm) en de speler het niet uitzette
+export const csmOn = (g, s) => !!(g && g.csm && g.shadows) && s?.csm !== 'off';
