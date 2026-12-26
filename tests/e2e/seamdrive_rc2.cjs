@@ -34,7 +34,7 @@ const DEF = ['reis:oostende-frankfurt', 'reis:amsterdam-brussel', 'reis:amsterda
         g.timeScale = 6; g.setCam('chase'); if (!tr.autopilot && g.controls?.autopilot) g.controls.autopilot(); if (!tr.autopilot) { tr.autopilot = true; tr.autoDoors = true; }
         window.__train0 = tr; window.__loadCalls = 0; return { removedStops: before - run.stops.length, autopilot: tr.autopilot, train: tr.spec?.id || tr.trainId }; }, [info.border, info.fromS]);
       const samples = []; const t0 = Date.now(); let shot = false;
-      while (Date.now() - t0 < 900000) {
+      while (Date.now() - t0 < (+process.env.SEAM_MAX_S || 900) * 1000) { /* 10.0 RC2: lange aanloop (LGV zonder tussenstations) vraagt meer tijd */
         await p.waitForTimeout(1000);
         const st = await p.evaluate(() => { const g = window.__game, tr = g.playerTrain; return { s: tr.sFront, v: tr.phys.v, route: g.route.data.id, same: (g.__id === window.__gid) && tr === window.__train0, marker: window.__marker,
           ready: g.world.readyAround(tr.sFront, 700), lim: g.route.lineLimit(tr.sFront), loadCalls: window.__loadCalls, emerg: !!(tr.phys.emergency || tr.emergency), heap: Math.round((performance.memory?.usedJSHeapSize || 0) / 1048576) }; });

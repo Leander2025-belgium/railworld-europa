@@ -174,7 +174,7 @@ jobs:
   # Gatekeeper toont bij de eerste start een waarschuwing (rechtsklik → Open). Starttest op een GitHub macOS-14-runner (M1, virtueel).
   macos:
     needs: tests
-    runs-on: macos-14
+    runs-on: macos-latest   # Apple Silicon (arm64); macos-14 wordt niet meer ondersteund
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4

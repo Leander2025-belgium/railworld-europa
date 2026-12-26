@@ -13,7 +13,7 @@
 //  - Updates: GET /api/update/check met hetzelfde token; download via een tijdelijke link, SHA-256-controle, dan installeren.
 // Eerlijk: wat lokaal staat kan iemand met genoeg moeite kopiëren; deze maatregelen beperken misbruik, ze maken het niet onmogelijk.
 'use strict';
-const { app, BrowserWindow, protocol, net, shell, safeStorage, dialog, Menu } = require('electron');
+const { app, BrowserWindow, protocol, net, shell, safeStorage, dialog, Menu, ipcMain } = require('electron');
 const fs = require('node:fs'); const path = require('node:path'); const os = require('node:os'); const crypto = require('node:crypto');
 const { pathToFileURL } = require('node:url'); const { spawn } = require('node:child_process');
 const { createContentIndex, allowed } = require('./lib/contentRules.cjs');
@@ -122,7 +122,7 @@ async function checkUpdate(manual = false) {
 // ---------------------------------------------------------------- venster
 function createWindow() {
   win = new BrowserWindow({ width: 1600, height: 900, show: !SMOKE, backgroundColor: '#0b0e13', autoHideMenuBar: true, title: 'RailWorld Europe', icon: path.join(__dirname, 'build', 'icon.png'),
-    webPreferences: { preload: path.join(__dirname, 'preload.cjs'), contextIsolation: true, sandbox: true, additionalArguments: ['--rw-server=' + SERVER, '--rw-version=' + app.getVersion()] } });
+    webPreferences: { preload: path.join(__dirname, 'preload.cjs'), contextIsolation: true, sandbox: true, additionalArguments: ['--rw-server=' + SERVER, '--rw-version=' + app.getVersion(), '--rw-mem-gb=' + Math.round(os.totalmem() / 1073741824)] } });
   const ext = (url) => { if (/^https:\/\//.test(url)) shell.openExternal(url); };
   win.webContents.setWindowOpenHandler(({ url }) => { ext(url); return { action: 'deny' }; });
   win.webContents.on('will-navigate', (e, url) => { if (!url.startsWith('rw://game/')) { e.preventDefault(); ext(url); } });
@@ -164,6 +164,13 @@ async function smoke() {
   });
 }
 
+// RC2 Memory Engine 2.0: procesgeheugen per procestype (hoofdproces, renderer, GPU …) voor de geheugendiagnose in de game.
+// Alleen lezen; geeft geen paden, tokens of andere gegevens door.
+ipcMain.handle('rw:mem', () => {
+  const byType = {}; let total = 0;
+  for (const m of app.getAppMetrics()) { const kb = m.memory?.workingSetSize || 0; byType[m.type] = (byType[m.type] || 0) + Math.round(kb / 1024); total += kb; }
+  return { totalMB: Math.round(total / 1024), byType, systemGB: Math.round(os.totalmem() / 1073741824) };
+});
 app.whenReady().then(() => {
   if (!process.env.RW_LANG) { setLang(app.getLocale()); buildMenu(); } /* systeemtaal pas na ready bekend */
   store = new Store(app.getPath('userData'), safeStorage); CACHE = path.join(app.getPath('userData'), 'content'); loadIndex();
