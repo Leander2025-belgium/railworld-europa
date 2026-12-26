@@ -86,7 +86,7 @@ jobs:
           if ($s2.ExitCode -ne 0) { throw "starttest zonder server mislukt ($($s2.ExitCode))" }
           Get-ChildItem $dir | Select-Object -ExpandProperty Name | Out-String | Write-Host
           # 10.0 RC2 update-test: gebruikersgegevens in de standaardmap moeten een herinstallatie (update) en het verwijderen overleven
-          $ud = Join-Path $env:APPDATA 'RailWorld Europe'; New-Item -ItemType Directory -Force -Path $ud | Out-Null
+          $ud = (Get-Content "$env:RUNNER_TEMP\smoke-windows.json" -Raw | ConvertFrom-Json).defaultUserData; Write-Host "standaard-gebruikersmap: $ud"; New-Item -ItemType Directory -Force -Path $ud | Out-Null
           $marker = Join-Path $ud 'rw-update-marker.json'; '{"save":"rc2-update-test"}' | Set-Content -Encoding utf8 $marker
           $h0 = (Get-FileHash $marker).Hash
           $p2 = Start-Process -FilePath $exe.FullName -ArgumentList "/S","/D=$dir" -Wait -PassThru
@@ -144,8 +144,9 @@ jobs:
           RW_SERVER= RW_USER_DATA=$RUNNER_TEMP/ud2 xvfb-run -a "$A" --no-sandbox --smoke-test --standalone --smoke-out=$RUNNER_TEMP/smoke-appimage-standalone.json
           cat $RUNNER_TEMP/smoke-appimage*.json
           # 10.0 RC2 update-test: standaard-gebruikersmap (~/.config/RailWorld Europe) blijft ongewijzigd na starten van de nieuwe versie
-          UD="$HOME/.config/RailWorld Europe"; mkdir -p "$UD"; echo '{"save":"rc2-update-test"}' > "$UD/rw-update-marker.json"; H0=$(sha256sum "$UD/rw-update-marker.json")
+          UD=$(node -p "require('$RUNNER_TEMP/smoke-appimage.json').defaultUserData"); echo "standaard-gebruikersmap: $UD"; mkdir -p "$UD"; echo '{"save":"rc2-update-test"}' > "$UD/rw-update-marker.json"; H0=$(sha256sum "$UD/rw-update-marker.json")
           RW_SERVER= xvfb-run -a "$A" --no-sandbox --smoke-test --standalone --smoke-out=$RUNNER_TEMP/smoke-appimage-update.json
+          test "$(node -p "require('$RUNNER_TEMP/smoke-appimage-update.json').userData")" = "$UD" && echo "app gebruikt de geteste gebruikersmap"
           test "$(sha256sum "$UD/rw-update-marker.json")" = "$H0" && echo "update: gebruikersgegevens behouden" | tee $RUNNER_TEMP/smoke-update-linux.txt
       - name: Starttest DEB – installeren, starten, verwijderen
         working-directory: platform/desktop
@@ -155,8 +156,9 @@ jobs:
           test -f /usr/share/applications/railworld-europe.desktop
           RW_USER_DATA=$RUNNER_TEMP/ud3 xvfb-run -a "$BIN" --no-sandbox --smoke-test --smoke-out=$RUNNER_TEMP/smoke-deb.json
           cat $RUNNER_TEMP/smoke-deb.json
-          sudo apt-get install -y --reinstall "./$D" && test -f "$HOME/.config/RailWorld Europe/rw-update-marker.json" && echo "deb-herinstallatie: gebruikersgegevens behouden" | tee -a $RUNNER_TEMP/smoke-update-linux.txt
-          sudo apt-get purge -y railworld-europe && test -f "$HOME/.config/RailWorld Europe/rw-update-marker.json" && ! dpkg -s railworld-europe 2>/dev/null && test ! -e "/opt/RailWorld Europe" && test ! -e /usr/share/applications/railworld-europe.desktop
+          UD=$(node -p "require('$RUNNER_TEMP/smoke-deb.json').defaultUserData"); mkdir -p "$UD"; test -f "$UD/rw-update-marker.json" || echo '{"save":"rc2-update-test"}' > "$UD/rw-update-marker.json"
+          sudo apt-get install -y --reinstall "./$D" && test -f "$UD/rw-update-marker.json" && echo "deb-herinstallatie: gebruikersgegevens behouden" | tee -a $RUNNER_TEMP/smoke-update-linux.txt
+          sudo apt-get purge -y railworld-europe && test -f "$UD/rw-update-marker.json" && ! dpkg -s railworld-europe 2>/dev/null && test ! -e "/opt/RailWorld Europe" && test ! -e /usr/share/applications/railworld-europe.desktop
       - name: Artefact
         uses: actions/upload-artifact@v4
         with:
@@ -201,9 +203,10 @@ jobs:
           APP=$(find /tmp/rwapp -maxdepth 1 -name '*.app' | head -1); ls "$APP/Contents/MacOS"
           BIN="$APP/Contents/MacOS/$(ls "$APP/Contents/MacOS" | head -1)"; file "$BIN" | tee $RUNNER_TEMP/macos-arch.txt
           RW_USER_DATA=$RUNNER_TEMP/udm1 "$BIN" --smoke-test --smoke-out=$RUNNER_TEMP/smoke-macos.json
-          UD="$HOME/Library/Application Support/RailWorld Europe"; mkdir -p "$UD"; echo '{"save":"rc2-update-test"}' > "$UD/rw-update-marker.json"; H0=$(shasum -a 256 "$UD/rw-update-marker.json")
+          UD=$(node -p "require('$RUNNER_TEMP/smoke-macos.json').defaultUserData"); echo "standaard-gebruikersmap: $UD"; mkdir -p "$UD"; echo '{"save":"rc2-update-test"}' > "$UD/rw-update-marker.json"; H0=$(shasum -a 256 "$UD/rw-update-marker.json")
           RW_SERVER= "$BIN" --smoke-test --standalone --smoke-out=$RUNNER_TEMP/smoke-macos-standalone.json
           test "$(shasum -a 256 "$UD/rw-update-marker.json")" = "$H0" && echo "update: gebruikersgegevens behouden" | tee $RUNNER_TEMP/smoke-update-macos.txt
+          test "$(node -p "require('$RUNNER_TEMP/smoke-macos-standalone.json').userData")" = "$UD" && echo "app gebruikt de geteste gebruikersmap" | tee -a $RUNNER_TEMP/smoke-update-macos.txt
           cat $RUNNER_TEMP/smoke-macos*.json
       - name: Artefact
         uses: actions/upload-artifact@v4

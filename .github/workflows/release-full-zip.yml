@@ -17,8 +17,13 @@ on:
         description: "Als concept (draft) publiceren: alleen zichtbaar en downloadbaar voor wie schrijfrechten op de repository heeft"
         type: boolean
         default: true
+      desktop_run:
+        description: "Optioneel: run-ID van een geslaagde Build Factory-run; de EXE, AppImage/DEB en macOS-pakketten daarvan worden meegepubliceerd"
+        default: ''
+        required: false
 permissions:
   contents: write
+  actions: read
 jobs:
   release:
     runs-on: ubuntu-latest
@@ -65,4 +70,12 @@ jobs:
           for x in tools/release/railworld-installeren-macos.command tools/release/railworld-installeren-windows.bat tools/release/railworld-installeren.ps1 tools/release/railworld-installeren.sh INSTALL.md docs/TESTPROCEDURE-10.0.md; do [ -f "$x" ] && ASSETS+=("$x"); done
           { echo; echo "**Eenvoudig installeren:** zet de delen, het .sha256-bestand en het installatiescript voor je systeem in één map en start het script (zie INSTALL.md):";
             echo "macOS \`railworld-installeren-macos.command\` · Windows \`railworld-installeren-windows.bat\` + \`railworld-installeren.ps1\` · Linux \`railworld-installeren.sh\`."; } >> "$RUNNER_TEMP/notes.md"
+          # 10.0 RC2: desktopinstallatiepakketten uit een Build Factory-run (zelfde commit aanbevolen) + extra documenten
+          for x in CHANGELOG.md docs/TESTS-RC2.md docs/STATUS-10.0.md docs/RECOVERY-RC2.md; do [ -f "$x" ] && ASSETS+=("$x"); done
+          if [ -n "${{ inputs.desktop_run }}" ]; then
+            mkdir -p "$RUNNER_TEMP/desk"; for n in windows linux macos; do gh run download "${{ inputs.desktop_run }}" -n "$n" -D "$RUNNER_TEMP/desk/$n" || echo "artefact $n ontbreekt"; done
+            ( cd "$RUNNER_TEMP/desk" && find . -type f \( -name '*.exe' -o -name '*.AppImage' -o -name '*.deb' -o -name '*.dmg' -o -name '*-macOS-*.zip' \) -exec mv {} . \; && shopt -s nullglob && P=(*.exe *.AppImage *.deb *.dmg *-macOS-*.zip) && { [ ${#P[@]} -eq 0 ] || sha256sum "${P[@]}" > SHA256SUMS-desktop.txt; } )
+            for f in "$RUNNER_TEMP"/desk/*.exe "$RUNNER_TEMP"/desk/*.AppImage "$RUNNER_TEMP"/desk/*.deb "$RUNNER_TEMP"/desk/*.dmg "$RUNNER_TEMP"/desk/*-macOS-*.zip "$RUNNER_TEMP/desk/SHA256SUMS-desktop.txt"; do [ -f "$f" ] && ASSETS+=("$f"); done
+            { echo; echo "**Desktopinstallatiepakketten** (Build Factory-run ${{ inputs.desktop_run }}): Windows-EXE, Linux AppImage/DEB, macOS Apple Silicon (niet ondertekend). Controlesommen: \`SHA256SUMS-desktop.txt\`."; } >> "$RUNNER_TEMP/notes.md"
+          fi
           gh release create "$TAG" "${ASSETS[@]}" --target "$SHA" "${VIS[@]}" --title "RAILWORLD EUROPE $V — FULL ($(date -u +%Y-%m-%d))" --notes-file "$RUNNER_TEMP/notes.md"

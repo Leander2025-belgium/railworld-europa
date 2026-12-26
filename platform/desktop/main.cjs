@@ -139,7 +139,7 @@ buildMenu();
 
 // ---------------------------------------------------------------- rooktest (Build Factory): start, poort/menu, bescherming
 async function smoke() {
-  const res = { version: app.getVersion(), platform: PLATFORM_ID, electron: process.versions.electron, server: !!SERVER, steps: [] }; const step = (name, ok, info) => res.steps.push({ name, ok: !!ok, info });
+  const res = { version: app.getVersion(), platform: PLATFORM_ID, electron: process.versions.electron, server: !!SERVER, userData: app.getPath('userData'), defaultUserData: path.join(app.getPath('appData'), app.getName()), steps: [] }; /* RC2: echte gebruikersmap voor de update-test */ const step = (name, ok, info) => res.steps.push({ name, ok: !!ok, info });
   const w = createWindow(); const js = (s) => w.webContents.executeJavaScript(s, true);
   let done = false; const timeout = setTimeout(() => { step('timeout', false, '240 s'); finish(); }, 240000);
   function finish() { if (done) return; done = true; clearTimeout(timeout); res.ok = res.steps.length > 0 && res.steps.every(s => s.ok); const out = JSON.stringify(res, null, 1); if (SMOKE_OUT) fs.writeFileSync(SMOKE_OUT, out); console.log(out); app.exit(res.ok ? 0 : 1); }
