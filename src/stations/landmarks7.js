@@ -2,7 +2,7 @@
 // GELOOFWAARDIGE RECONSTRUCTIES van publiek bekende hoofdkenmerken (vorm, materiaal, orde van grootte, torens, kappen);
 // niet maatvast uit bouwtekeningen, geen logo's. Lokaal stelsel van StationView: x langs het spoor, z zijwaarts, y t.o.v. spoorstaaf.
 import { buildBrugge40 } from './brugge40.js';
-import { buildHall100 } from './hall100.js';
+import { buildHall100, hall6Of, hall6Layout, hall6Text } from './hall100.js';
 import { buildHistoric40, buildModern40 } from './historic40.js';
 import { clockMat } from './oostende40.js';
 import * as THREE from 'three';
@@ -74,12 +74,23 @@ export function building(B, sv, o) {
   const P = (a, d) => [cx + al[0] * a + out[0] * d, cz + al[1] * a + out[1] * d]; // a langs de gevel, d naar buiten
   const bx = (m, a, d, y, la, dd, h) => { const [x, z] = P(a, d); B.box(m, x, y, z, al[0] ? la : dd, h, al[0] ? dd : la); };
   const geoAt = (g, a, d) => { const [x, z] = P(a, d); if (!al[0]) g.rotateY(Math.PI / 2); g.translate(x, 0, z); B.add(o.flat ? trim : roofM, g); };
-  bx(wall, 0, 0, gy + H / 2, len, dep, H); bx(trim, 0, 0, gy + H + 0.3, len + 0.6, dep + 0.6, 0.6);
+  // 10.0 RC2 Station Experience 6.0: betreedbare hal → het gebouw wordt een schil met deuropeningen (zelfde buitenmaten)
+  const h6 = o.noHall ? null : hall6Of(st.id), lay = h6 ? hall6Layout({ ...o, len }) : null, hy = side ? PH : gy, DOORW = 3.5, DOORH = 3.0;
+  if (h6 && (h6.len !== len || h6.dep !== dep)) console.warn('hall6: maten wijken af', st.id, len, dep);
+  const facade = (dsg, doors) => { const d = dsg * (dep / 2 - 0.15), gaps = doors.map(a => [a - DOORW / 2, a + DOORW / 2]).sort((p, q) => p[0] - q[0]); let a = -len / 2;
+    for (const [g0, g1] of gaps) { if (g0 > a) bx(wall, (a + g0) / 2, d, gy + H / 2, g0 - a, 0.3, H); bx(wall, (g0 + g1) / 2, d, (hy + DOORH + gy + H) / 2, g1 - g0, 0.3, gy + H - hy - DOORH); if (hy > gy) bx(wall, (g0 + g1) / 2, d, (gy + hy) / 2, g1 - g0, 0.3, hy - gy); a = g1; }
+    if (a < len / 2) bx(wall, (a + len / 2) / 2, d, gy + H / 2, len / 2 - a, 0.3, H); };
+  if (lay) { facade(1, side ? [] : lay.doorsOut); facade(-1, lay.doorsIn); for (const e of [-1, 1]) bx(wall, e * (len / 2 - 0.15), 0, gy + H / 2, 0.3, dep - 0.6, H); bx(wall, 0, 0, gy + H - 0.15, len - 0.6, dep - 0.6, 0.3); }
+  else bx(wall, 0, 0, gy + H / 2, len, dep, H);
+  bx(trim, 0, 0, gy + H + 0.3, len + 0.6, dep + 0.6, 0.6);
   if (o.flat) bx(colorMat(0x8a9096, 0.6, 0.3), 0, 0, gy + H + 0.7, len - 2, dep - 2, 0.3); else if (o.roof === 'pitched') geoAt(pitched(0, gy + H + 0.6, 0, dep, len, o.roofH ?? 7), 0, 0); else geoAt(mansard(0, gy + H + 0.6, 0, len, dep, o.roofH ?? 5), 0, 0);
   // ramen: rijen langs de buitengevel en de spoorzijde
   const rows = o.flat ? [[H * 0.5, H * 0.8]] : [[H * 0.3, H * 0.34], [H * 0.72, H * 0.24]]; const pitch = o.winPitch ?? 4.5;
-  for (const dsg of [1, -1]) for (let a = -len / 2 + 4; a <= len / 2 - 4; a += pitch) { if (o.centre && Math.abs(a) < o.centre.w / 2 + 1) continue; for (const [yy, hh] of rows) bx(o.flat ? mat('glass') : dark, a, dsg * (dep / 2 + 0.05), gy + yy, o.flat ? pitch - 0.2 : pitch * 0.45, 0.3, hh); }
-  if (o.centre) { const c = o.centre; bx(wall, 0, c.dd ?? 1.5, gy + c.h / 2, c.w, dep + 3, c.h); bx(trim, 0, c.dd ?? 1.5, gy + c.h + 0.3, c.w + 0.6, dep + 3.6, 0.6);
+  for (const dsg of [1, -1]) for (let a = -len / 2 + 4; a <= len / 2 - 4; a += pitch) { if (o.centre && Math.abs(a) < o.centre.w / 2 + 1) continue; if (lay && (dsg > 0 ? (side ? [] : lay.doorsOut) : lay.doorsIn).some(dA => Math.abs(a - dA) < 2.2 + pitch * 0.25)) continue; for (const [yy, hh] of rows) bx(o.flat ? mat('glass') : dark, a, dsg * (dep / 2 + 0.05), gy + yy, o.flat ? pitch - 0.2 : pitch * 0.45, 0.3, hh); }
+  if (o.centre) { const c = o.centre; if (lay) { const dd = c.dd ?? 1.5, df = dd + (dep + 3) / 2; /* schil: voorgevel, uitsprong-zijwanden, deel boven het hoofddak */
+      bx(wall, 0, df - 0.15, gy + c.h / 2, c.w, 0.3, c.h); for (const e of [-1, 1]) bx(wall, e * (c.w / 2 - 0.15), (dep / 2 + df) / 2, gy + c.h / 2, 0.3, df - dep / 2, c.h);
+      if (c.h > H) { bx(wall, 0, dd, gy + H + (c.h - H) / 2, c.w, dep + 3, c.h - H); } }
+    else bx(wall, 0, c.dd ?? 1.5, gy + c.h / 2, c.w, dep + 3, c.h); bx(trim, 0, c.dd ?? 1.5, gy + c.h + 0.3, c.w + 0.6, dep + 3.6, 0.6);
     if (c.dome) { const [x, z] = P(0, 1.5); B.add(roofM, new THREE.SphereGeometry(c.dome, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2).translate(x, gy + c.h + 0.6, z)); B.cyl(accent, x, gy + c.h + c.dome + 2, z, 0.6, 1.6, 4, 12); }
     else if (c.roof === 'pitched') geoAt(pitched(0, gy + c.h + 0.6, 0, dep + 3, c.w, c.roofH ?? 8), 0, 1.5); else geoAt(mansard(0, gy + c.h + 0.6, 0, c.w, dep + 3, c.roofH ?? 8), 0, 1.5);
     if (c.arch) { const g = new THREE.CylinderGeometry(c.arch, c.arch, 0.3, 24, 1, false, 0, Math.PI); g.rotateZ(Math.PI / 2); g.rotateY(Math.PI / 2); if (!al[0]) g.rotateY(Math.PI / 2); const [x, z] = P(0, dep / 2 + 3.1); g.translate(x, gy + c.h * 0.42, z); B.add(dark, g); bx(dark, 0, dep / 2 + 3.1, gy + c.h * 0.21, c.arch * 2, 0.3, c.h * 0.42); }
@@ -90,7 +101,14 @@ export function building(B, sv, o) {
   for (const s of o.statues || []) { const [x, z] = P(s * len / 2, dep / 2); B.box(trim, x, gy + H + 1.6, z, 1.2, 2.6, 1.2); }
   if (side) { const xq0 = side * st.platLen / 2, xq1 = cx - side * dep / 2; B.box(mat('paving'), (xq0 + xq1) / 2, PH - 0.05, cz, Math.abs(xq1 - xq0), 0.1, z1 - z0 + 8); sv.floor(xq0, xq1, z0 - 4, z1 + 4, PH);
     for (const t of st.tracks) B.box(colorMat(0xb5121b, 0.5), side * (st.platLen / 2 - 1), PH + 0.1, t.lat, 1.2, 1.2, 2.6); }
-  const ent = P(0, -dep / 2 + 1), pz = P(0, dep / 2 + 12); sv.node('entrance', ent[0], side ? PH : gy, ent[1]); sv.node('plaza', pz[0], gy, pz[1]);
+  const ent = P(lay?.doorsIn[0] ?? 0, -dep / 2 + 1), pz = P(0, dep / 2 + 12); sv.node('entrance', ent[0], side ? PH : gy, ent[1]); sv.node('plaza', pz[0], gy, pz[1]);
+  if (lay) { const tx = hall6Text(h6.lang), Hc = Math.min(7.5, H - 1.4);
+    try { sv.hall100 = buildHall100(B, sv, { cx, cz, s: side || sv.side || 1, axis: side ? 'z' : undefined, len: lay.len, dep: dep - 0.6, gy: hy, ceil: Hc, lang: h6.lang, colStyle: o.flat ? 'modern' : 'classic',
+      doorsOut: side ? [] : lay.doorsOut, doorsIn: lay.doorsIn, pillars: lay.pillars, shops: tx.shops, cafe: tx.cafe, plaza: side ? 0 : 30, vertical: !side, wall: o.flat ? 0xdedcd6 : 0xe8e0cf }); }
+    catch (e) { console.warn('hall6', st.id, e); }
+    // oudere afsluitingen (rand van het haltepleintje) die nu dwars door de hal zouden lopen, vervallen: de hal is de afsluiting
+    const [hxa, hza] = P(-len / 2, -dep / 2), [hxb, hzb] = P(len / 2, dep / 2), X0 = Math.min(hxa, hxb), X1 = Math.max(hxa, hxb), Z0 = Math.min(hza, hzb), Z1 = Math.max(hza, hzb);
+    if (sv.blocks) sv.blocks = sv.blocks.filter(b => !(b.tag === 'boundary' && b.x0 < X1 + 2.5 && b.x1 > X0 - 2.5 && b.z0 < Z1 + 2.5 && b.z1 > Z0 - 2.5)); sv.hall6 = { X0, X1, Z0, Z1, lang: h6.lang }; }
   return { side, cx, cz };
 }
 // over de sporen hellend puntdak (Rotterdam-type) + doorlopende glazen perronkap

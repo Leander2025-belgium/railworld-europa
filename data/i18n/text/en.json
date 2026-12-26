@@ -504,7 +504,7 @@
  "Volgende camera": "Next camera",
  "Volgende rang:": "Next rank:",
  "Volgende wissel omleggen": "Throw next switch",
- "Volgens profiel": "According to profile",
+ "Volgens profiel": "Per profile",
  "Volledige installatie controleren": "Check full installation",
  "Voltooid:": "Completed:",
  "Vrije plaatskeuze: kies het rijtuig waar u wilt instappen (balk = verwachte bezetting).": "Free seating: choose the coach you want to board (bar = expected occupancy).",
@@ -684,5 +684,6 @@
  "🧭 Doel…": "🧭 Destination…",
  "🧳 reiziger": "🧳 passenger",
  "🩺 Diagnose": "🩺 Diagnostics",
- "🪪 Bevoegdheden": "🪪 Qualifications"
+ "🪪 Bevoegdheden": "🪪 Qualifications",
+ "Temporele anti-aliasing (TAA)": "Temporal anti-aliasing (TAA)"
 }

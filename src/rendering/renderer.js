@@ -11,6 +11,7 @@ import { BokehPass } from 'three/addons/postprocessing/BokehPass.js';
 import { gfx, settings } from '../core/settings.js';
 import { EyeAdapt } from './eyeAdapt.js';
 import { POST100_GLSL, postParams, postAfter } from './post100.js';
+import { TAAPass, taaBegin, taaEnd, taaOn } from './taa.js';
 import { clamp, lerp } from '../core/util.js';
 import { GODRAY_GLSL, godrayParams, bloomCap } from './godrays.js';
 import { NIGHT_GLSL, nightSky, moonLight } from './nightSky.js';
@@ -135,12 +136,13 @@ export class Renderer {
     if (g.shadows) { this.sun.shadow.mapSize.set(g.shadows, g.shadows); if (this.sun.shadow.map) { this.sun.shadow.map.dispose(); this.sun.shadow.map = null; } const ext = this._shExt = g.shadows >= 4096 ? 160 : g.shadows >= 2048 ? 120 : 80; Object.assign(this.sun.shadow.camera, { left: -ext, right: ext, top: ext, bottom: -ext, near: 1, far: 1500 }); this.sun.shadow.camera.updateProjectionMatrix(); }
     this.camera.far = g.view + 3000; this.camera.updateProjectionMatrix();
     this.setupPhysSky(g);
-    if (this.composer) { this.composer.renderTarget1.dispose(); this.composer.renderTarget2.dispose(); this.composer = null; }
+    if (this.composer) { this.taa?.dispose(); this.composer.renderTarget1.dispose(); this.composer.renderTarget2.dispose(); this.composer = null; }
     if (g.pixelRatio >= 1 || g.smaa) {
       const size = r.getDrawingBufferSize(new THREE.Vector2());
-      const gr = !!(g.godrays ?? g.bloom), p100 = !!(g.ssr || g.motionBlur); const rt = new THREE.WebGLRenderTarget(size.x, size.y, { type: THREE.HalfFloatType, samples: r.capabilities.isWebGL2 ? 4 : 0, ...(gr || p100 ? { depthTexture: new THREE.DepthTexture(size.x, size.y) } : {}) });
+      const gr = !!(g.godrays ?? g.bloom), p100 = !!(g.ssr || g.motionBlur), taa = taaOn(g, settings); const rt = new THREE.WebGLRenderTarget(size.x, size.y, { type: THREE.HalfFloatType, samples: r.capabilities.isWebGL2 ? 4 : 0, ...(gr || p100 || taa ? { depthTexture: new THREE.DepthTexture(size.x, size.y) } : {}) });
       const c = new EffectComposer(r, rt); c.setPixelRatio(1); c.setSize(size.x, size.y);
       { const rp = new RenderPass(this.scene, this.camera), rr = rp.render.bind(rp); rp.render = (ren, wb, rb, dt, mask) => { this.sceneDepth = rb.depthTexture; rr(ren, wb, rb, dt, mask); }; c.addPass(rp); } // 10.0: diepte van de scène vastleggen (de buffers wisselen per pass)
+      if (taa) { this.taa = new TAAPass(() => this.sceneDepth); c.addPass(this.taa); this.taaSt = { pass: this.taa }; } else { this.taa = null; this.taaSt = null; } // 10.0 RC2: temporele AA (taa.js)
       if (p100) { const pp = new ShaderPass(POST100_GLSL), rd = pp.render.bind(pp); pp.render = (ren, wb, rb, dt, mask) => { pp.uniforms.tDepth.value = this.sceneDepth; rd(ren, wb, rb, dt, mask); }; this.p100 = pp; c.addPass(pp); } else this.p100 = null; // 10.0 natte reflecties + bewegingsonscherpte
       if (g.gtao) { try { this.gtao = new GTAOPass(this.scene, this.camera, size.x, size.y); this.gtao.output = GTAOPass.OUTPUT.Default; this.gtao.blendIntensity = 0.85; this.gtao.updateGtaoMaterial({ radius: 0.9, distanceExponent: 1.5, thickness: 1.0, scale: 1.0 }); c.addPass(this.gtao); } catch (e) { console.warn('GTAO niet beschikbaar', e); } }
       if (gr) { const gp = new ShaderPass(GODRAY_GLSL); const rd = gp.render.bind(gp); gp.render = (ren, wb, rb, dt, mask) => { gp.uniforms.tDepth.value = this.sceneDepth || rb.depthTexture; rd(ren, wb, rb, dt, mask); }; this.godray = gp; c.addPass(gp); } else this.godray = null; // 9.0 lichtstralen
@@ -273,7 +275,8 @@ export class Renderer {
     if (this.bloom?.materialHighPassFilter?.uniforms.maxLum) this.bloom.materialHighPassFilter.uniforms.maxLum.value = bloomCap(this.nightF);
     if (this.p100) { const P = this._pp = postParams(this, settings, this._pp), u = this.p100.uniforms; u.invVP.value.copy(P.invVP); u.curVP.value.copy(P.curVP); u.prevVP.value.copy(P.prevVP); u.camPos.value.copy(this.camera.position); for (let i = 0; i < P.tp.length; i++) u.tp.value[i].copy(P.tp[i]);
       u.wet.value = this.g.ssr ? P.wet : 0; u.mb.value = P.mbNow; u.shutter.value = P.shutter; const s = this.renderer.getDrawingBufferSize(this._dbs || (this._dbs = new THREE.Vector2())); u.texel.value.set(1 / s.x, 1 / s.y); }
-    if (this.composer) this.composer.render(); else this.renderer.render(this.scene, this.camera);
+    if (this.taaSt && this.composer) { const s = this.renderer.getDrawingBufferSize(this._dbs || (this._dbs = new THREE.Vector2())); taaBegin(this.taaSt, this.camera, s.x, s.y); }
+    try { if (this.composer) this.composer.render(); else this.renderer.render(this.scene, this.camera); } finally { if (this.taaSt && this.composer) taaEnd(this.taaSt, this.camera); }
     if (this._pp) postAfter(this._pp);
     if (on) ea.meter(this.renderer); this.renderer.toneMappingExposure = base;
   }

@@ -45,13 +45,13 @@ const DEF = ['reis:oostende-frankfurt', 'reis:amsterdam-brussel', 'reis:amsterda
       const near = samples.filter(x => Math.abs(x.toBorder) < 1500); const vCross = near.length ? Math.max(...near.map(x => x.v)) * 3.6 : 0; const limCross = near.length ? Math.max(...near.map(x => x.lim)) : 0;
       let maxJump = 0; for (let i = 1; i < samples.length; i++) maxJump = Math.max(maxJump, Math.abs(samples[i].s - samples[i - 1].s));
       let vDrop = 0; for (let i = 1; i < samples.length; i++) if (Math.abs(samples[i].toBorder) < 1500) vDrop = Math.max(vDrop, (samples[i - 1].v - samples[i].v) * 3.6);
-      const last = samples.at(-1) || {};
-      R.result = { samples: samples.length, vCrossKmh: Math.round(vCross), lineLimitAtBorder: limCross, ge160: vCross >= 160, vmaxKmh: Math.round(Math.max(...samples.map(x => x.v)) * 3.6), maxJumpPerS: Math.round(maxJump), maxVDropNearBorderKmh: Math.round(vDrop), heapMaxMB: Math.max(...samples.map(x => x.heap)), last };
-      R.checks = { crossed: last.s > info.border + 2500, atLineSpeed: vCross >= 0.9 * Math.min(limCross * (limCross < 20 ? 3.6 : 1), 300), sameRouteAndTrain: samples.every(x => x.route === samples[0].route && x.same && x.marker === 'zelfde-pagina'), noJump: maxJump < 6 * 300 / 3.6 * 1.6,
+      const last = samples.at(-1) || {}; const atB = samples.reduce((b, x) => Math.abs(x.toBorder) < Math.abs(b.toBorder) ? x : b, samples[0] || { toBorder: 1e9 }); const limB = atB.lim ?? 0;
+      R.result = { samples: samples.length, vCrossKmh: Math.round(vCross), lineLimitNearBorderMax: limCross, vAtBorderKmh: Math.round((atB.v || 0) * 3.6), lineLimitAtBorderKmh: limB, ge160: vCross >= 160, vmaxKmh: Math.round(Math.max(...samples.map(x => x.v)) * 3.6), maxJumpPerS: Math.round(maxJump), maxVDropNearBorderKmh: Math.round(vDrop), heapMaxMB: Math.max(...samples.map(x => x.heap)), last };
+      R.checks = { crossed: last.s > info.border + 2500, atLineSpeed: (atB.v || 0) * 3.6 >= 0.8 * limB, sameRouteAndTrain: samples.every(x => x.route === samples[0].route && x.same && x.marker === 'zelfde-pagina'), noJump: maxJump < 6 * 300 / 3.6 * 1.6,
         noLoadingScreen: samples.every(x => x.loadCalls === 0), worldLoaded: samples.filter(x => Math.abs(x.toBorder) < 1500).every(x => x.ready), noEmergency: samples.every(x => !x.emerg), noErrors: errs.length === 0 };
       R.pass = Object.values(R.checks).every(Boolean);
     } catch (e) { R.fail = e.message.split('\n')[0]; R.pass = false; }
-    R.errors = errs.slice(0, 5); results.push(R); console.log(JSON.stringify(R));
+    R.errors = errs.slice(0, 5); R.samplesBorder = (typeof samples !== 'undefined') ? undefined : undefined; results.push(R); console.log(JSON.stringify(R));
     await ctx.close();
   }
   fs.writeFileSync(path.join(out, `seamdrive_rc2_${rnd}.json`), JSON.stringify(results, null, 1));

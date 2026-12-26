@@ -34,7 +34,45 @@ export const HALL100 = { 'gent-sint-pieters': { len: 130, dep: 20, plaza: 64 }, 
 const TXT = {
   nl: { counters: 'Loketten', wait: 'Wachtzaal', info: 'Info', tracks: 'Sporen  ›', exit: 'Uitgang', wc: 'WC' },
   bi: { counters: 'Loketten · Guichets', wait: 'Wachtzaal · Salle d’attente', info: 'Info', tracks: 'Sporen · Voies  ›', exit: 'Uitgang · Sortie', wc: 'WC' },
+  // 10.0 RC2 Station Experience 6.0: meertalige bewegwijzering (landstaal + Engels) voor de Europese stations
+  nlen: { counters: 'Kaartverkoop · Tickets', wait: 'Wachtruimte · Waiting room', info: 'Info', tracks: 'Sporen · Platforms  ›', exit: 'Uitgang · Exit', wc: 'WC' }, /* i18n-ok: bewegwijzering in de wereld (landstaal + Engels) */
+  de: { counters: 'Fahrkarten · Tickets', wait: 'Wartesaal · Waiting room', info: 'Information', tracks: 'Gleise · Platforms  ›', exit: 'Ausgang · Exit', wc: 'WC' }, /* i18n-ok: bewegwijzering in de wereld (landstaal + Engels) */
+  fr: { counters: 'Billets · Tickets', wait: 'Salle d’attente · Waiting room', info: 'Accueil · Info', tracks: 'Voies · Platforms  ›', exit: 'Sortie · Exit', wc: 'Toilettes' }, /* i18n-ok: bewegwijzering in de wereld (landstaal + Engels) */
+  it: { counters: 'Biglietteria · Tickets', wait: 'Sala d’attesa · Waiting room', info: 'Informazioni', tracks: 'Binari · Platforms  ›', exit: 'Uscita · Exit', wc: 'WC' }, /* i18n-ok: bewegwijzering in de wereld (landstaal + Engels) */
+  lu: { counters: 'Billets · Fahrkarten', wait: 'Salle d’attente · Wartesaal', info: 'Info', tracks: 'Voies · Gleise  ›', exit: 'Sortie · Ausgang', wc: 'WC' }, /* i18n-ok: bewegwijzering in de wereld (landstaal + Engels) */
 };
+// 10.0 RC2 Station Experience 6.0: betreedbare hal (hall100) in de gedeelde gebouwmodule (landmarks7.building) voor 24 grote
+// Europese stations. len/dep = maten van het stationsgebouw in die module (test controleert dat ze overeenkomen); term = kopstation
+// (hal op perronhoogte aan de kop van de sporen, alleen bereikbaar vanaf het kopperron). Indeling GESCHAT (geen bouwtekeningen).
+const SHOPS6 = { nl: ['Bakkerij', 'Koffiebar', 'Krantenwinkel'], nlen: ['Bakkerij', 'Koffiebar', 'Krantenwinkel'], bi: ['Boulangerie · Bakkerij', 'Café', 'Presse · Pers'],
+  de: ['Bäckerei', 'Kaffee', 'Presse'], fr: ['Boulangerie', 'Café', 'Presse'], it: ['Panetteria', 'Caffè', 'Edicola'], lu: ['Boulangerie', 'Café', 'Presse'] };
+const CAFE6 = { nl: 'Stationscafé', nlen: 'Stationscafé', bi: 'Café de la Gare', de: 'Bahnhofscafé', fr: 'Buffet de la gare', it: 'Bar della stazione', lu: 'Buffet de la gare' };
+export const HALL6 = {
+  'leuven': { len: 90, dep: 18, lang: 'nl' }, 'mechelen': { len: 100, dep: 24, lang: 'nl' }, 'brussel-centraal': { len: 130, dep: 30, lang: 'bi' }, 'brussel-noord': { len: 120, dep: 28, lang: 'bi' },
+  'amsterdam-centraal': { len: 300, dep: 26, lang: 'nlen' }, 'rotterdam-centraal': { len: 90, dep: 24, lang: 'nlen' }, 'utrecht-centraal': { len: 160, dep: 34, lang: 'nlen' }, 'eindhoven-centraal': { len: 140, dep: 18, lang: 'nlen' },
+  'koln-hauptbahnhof': { len: 120, dep: 28, lang: 'de' }, 'berlin-hauptbahnhof': { len: 90, dep: 40, lang: 'de' }, 'hamburg-hauptbahnhof': { len: 140, dep: 22, lang: 'de' },
+  'dusseldorf-hauptbahnhof': { len: 170, dep: 30, lang: 'de' }, 'hannover-hauptbahnhof': { len: 160, dep: 24, lang: 'de' }, 'munchen-hauptbahnhof': { len: 200, dep: 30, lang: 'de', term: true },
+  'stuttgart-hauptbahnhof': { len: 160, dep: 26, lang: 'de', term: true }, 'zurich-hauptbahnhof': { len: 170, dep: 30, lang: 'de', term: true }, 'basel-sbb': { len: 200, dep: 22, lang: 'de' },
+  'wien-hauptbahnhof': { len: 140, dep: 30, lang: 'de' }, 'luxembourg': { len: 120, dep: 20, lang: 'lu' }, 'lille-europe': { len: 200, dep: 20, lang: 'fr' },
+  'paris-nord': { len: 180, dep: 18, lang: 'fr', term: true }, 'gare-de-lyon': { len: 150, dep: 22, lang: 'fr', term: true }, 'paris-gare-de-l-est': { len: 140, dep: 20, lang: 'fr', term: true },
+  'milano-centrale': { len: 200, dep: 40, lang: 'it', term: true },
+};
+const ALIAS6 = { 'koln-hbf': 'koln-hauptbahnhof', 'munchen-hbf': 'munchen-hauptbahnhof', 'hannover-hbf': 'hannover-hauptbahnhof', 'luxembourg-gare-centrale': 'luxembourg' };
+export const hall6Of = (id) => { const k = String(id).split(':').pop(); return HALL6[k] || HALL6[ALIAS6[k]] || null; };
+// terreinvlak onder het gebouw en het plein (ook kopstations: op routes waar ze doorgaand liggen, staat het gebouw zijdelings)
+for (const [k, v] of Object.entries(HALL6)) if (!HALL100[k]) HALL100[k] = { len: v.len, dep: v.dep, plaza: 30 };
+for (const [a, k] of Object.entries(ALIAS6)) if (HALL100[k] && !HALL100[a]) HALL100[a] = HALL100[k];
+// deurposities (a langs de gevel) die vrij blijven van middenrisaliet en torens; hal-uiteinden vóór eindtorens
+export function hall6Layout(o) {
+  const len = o.len, half = len / 2, cw = o.centre ? o.centre.w / 2 + 2.4 : 0, towers = (o.towers || []).map(t => ({ a: t.at * half, w: t.w ?? 7 }));
+  let aEnd = half - 0.6; for (const t of towers) if (Math.abs(t.a) + t.w / 2 > half - 1.5) aEnd = Math.min(aEnd, Math.abs(t.a) - t.w / 2 - 0.4);
+  const inner = towers.filter(t => Math.abs(t.a) + t.w / 2 <= half - 1.5 && Math.abs(t.a) - t.w / 2 < aEnd);
+  const ok = (a) => Math.abs(a) > cw && Math.abs(a) < aEnd - 3.5 && inner.every(t => Math.abs(a - t.a) > t.w / 2 + 2.4);
+  const pick = (c, n) => { const out = []; for (const a of c) if (ok(a) && out.every(b => Math.abs(b - a) > 8) && out.length < n) out.push(Math.round(a * 10) / 10); return out; };
+  const L = 2 * aEnd; const cand = [0, -L / 4, L / 4, -L / 3, L / 3, -L / 6, L / 6, -L / 8, L / 8, -L * 0.4, L * 0.4];
+  return { len: L, doorsOut: pick(cand, 3), doorsIn: pick(cand, 2), pillars: inner.map(t => ({ a: t.a, d: 0, w: t.w })) };
+}
+export const hall6Text = (lang) => ({ shops: SHOPS6[lang] || SHOPS6.nl, cafe: CAFE6[lang] || CAFE6.nl });
 
 // automatische schuifdeur: openingsgraad naar doel (pure functie, getest). pts: punten {x,z} in stationscoördinaten,
 // door: {x,z,ax} (ax 'x' = deur langs x), r: detectiestraal. Openen in ~0,6 s, sluiten na ~1,5 s vrije tijd.

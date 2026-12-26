@@ -259,4 +259,5 @@ export const ALIAS90 = {
 'koln-hbf': 'koln-hauptbahnhof', 'munchen-hbf': 'munchen-hauptbahnhof', 'hannover-hbf': 'hannover-hauptbahnhof',
   'frankfurt-main-hauptbahnhof': 'frankfurt-main-hbf', 'k-benhavns-hovedbanegard': 'k-benhavn-h', 'luxembourg-gare-centrale': 'luxembourg', 'mannheim-hbf': 'mannheim-hauptbahnhof',
 };
+export const BLD90 = D;
 export const LANDMARKS90 = Object.fromEntries(Object.entries(D).map(([k, o]) => [k, make(k, o)]));

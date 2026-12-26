@@ -16,6 +16,7 @@ import { skyMaterial, MatConverter, precipMaterial } from './nodeMats.js';
 import { createPhysGPU, heightFogNode } from './physSkyGPU.js';
 import { FOGH } from './atmosphere.js';
 import { postParams, postAfter, post100TSL } from './post100.js';
+import { taaOn } from './taa.js';
 
 export class RendererGPU extends Renderer {
   static async create(canvas) {
@@ -86,16 +87,21 @@ export class RendererGPU extends Renderer {
     this.setupPhysSky(g); this.buildPipeline(g);
   }
   buildPipeline(g) {
-    if (this.pipe) { this.pipe.dispose?.(); this.pipe = null; }
+    if (this.pipe) { this.post?.traa?.dispose?.(); this.pipe.dispose?.(); this.pipe = null; }
     const { pass, mrt, output, normalView, uniform, vec3, vec4, float, dot, mix, pow, length, screenUV, clamp } = TSL;
     if (!(g.pixelRatio >= 1 || g.smaa || g.bloom || g.gtao || g.grade)) return; // 'zeer laag': rechtstreeks renderen
     const scenePass = pass(this.scene, this.camera);
     let col = scenePass.getTextureNode('output');
-    this.post = { gtao: null, bloom: null, scenePass }; this.p100 = null;
-    if ((g.ssr || g.motionBlur) && this.addons?.post100) { try { const P = this.addons.post100(TSL, scenePass.getTextureNode('output'), scenePass.getTextureNode('depth')); this.p100 = P.u; col = P.node; } catch (e) { console.warn('10.0 post (WebGPU) niet beschikbaar', e); } } // natte reflecties + bewegingsonscherpte
+    this.post = { gtao: null, bloom: null, scenePass, traa: null }; this.p100 = null;
+    // 10.0 RC2: één MRT voor GTAO (normalen) en TAA (snelheid per object); TRAANode (three.js-addon) doet jitter, terugprojectie en clipping
+    const wantAO = !!(g.gtao && this.addons?.ao), wantTAA = !!(taaOn(g, settings) && this.addons?.traa);
+    if (wantAO || wantTAA) scenePass.setMRT(mrt({ output, ...(wantAO ? { normal: normalView } : {}), ...(wantTAA ? { velocity: TSL.velocity } : {}) }));
+    let base = scenePass.getTextureNode('output');
+    if (wantTAA) { try { const tr = this.addons.traa(base, scenePass.getTextureNode('depth'), scenePass.getTextureNode('velocity'), this.camera); this.post.traa = tr; col = tr; base = tr.getTextureNode(); } catch (e) { console.warn('TAA (WebGPU) niet beschikbaar', e); } }
+    if ((g.ssr || g.motionBlur) && this.addons?.post100) { try { const P = this.addons.post100(TSL, base, scenePass.getTextureNode('depth')); this.p100 = P.u; col = P.node; } catch (e) { console.warn('10.0 post (WebGPU) niet beschikbaar', e); } } // natte reflecties + bewegingsonscherpte
     // GTAO (ambient occlusion) vraagt normalen uit dezelfde pass (MRT)
     if (g.gtao && this.addons?.ao) {
-      try { scenePass.setMRT(mrt({ output, normal: normalView })); const aoN = this.addons.ao(scenePass.getTextureNode('depth'), scenePass.getTextureNode('normal'), this.camera); aoN.radius.value = 0.9; aoN.thickness.value = 1.0; aoN.distanceExponent.value = 1.5;
+      try { const aoN = this.addons.ao(scenePass.getTextureNode('depth'), scenePass.getTextureNode('normal'), this.camera); aoN.radius.value = 0.9; aoN.thickness.value = 1.0; aoN.distanceExponent.value = 1.5;
         this.post.gtao = aoN; col = vec4(col.rgb.mul(mix(float(1), aoN.getTextureNode().r, float(0.85))), col.a); } catch (e) { console.warn('GTAO (WebGPU) niet beschikbaar', e); }
     }
     this.godU = null;
@@ -161,6 +167,7 @@ export class RendererGPU extends Renderer {
 RendererGPU.loadAddons = async () => {
   const out = {}; try { out.ao = (await import('three/addons/tsl/display/GTAONode.js')).ao; } catch (e) { console.warn('GTAONode', e.message); }
   try { out.bloom = (await import('three/addons/tsl/display/BloomNode.js')).bloom; } catch (e) { console.warn('BloomNode', e.message); }
+  try { out.traa = (await import('three/addons/tsl/display/TRAANode.js')).traa; } catch (e) { console.warn('TRAANode', e.message); }
   out.post100 = post100TSL;
   return out;
 };
