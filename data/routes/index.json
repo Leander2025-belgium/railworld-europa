@@ -27716,6 +27716,563 @@
      "cat": 3
     }
    ]
+  },
+  {
+   "id": "arnhem-duisburg",
+   "name": "Arnhem Centraal – Zevenaar – Emmerich – Wesel – Oberhausen Hbf – Duisburg Hbf",
+   "country": "DE",
+   "electrification": "1,5 kV DC / 15 kV 16,7 Hz",
+   "minPlatform": 320,
+   "countries": [
+    "NL",
+    "DE"
+   ],
+   "km": 100.1,
+   "stations": 14,
+   "tunnels": 1,
+   "bridges": 6,
+   "minElev": 8,
+   "maxElev": 43,
+   "from": "Arnhem Centraal",
+   "to": "Duisburg Hauptbahnhof",
+   "narrow": false,
+   "protection": "ATB-EG / PZB / ETCS L2",
+   "sizeKB": 1336,
+   "tutorial": null,
+   "defaultTrain": "ice406",
+   "start": [
+    {
+     "id": "arnhem-centraal",
+     "name": "Arnhem Centraal",
+     "lat": 51.985212,
+     "lon": 5.899981,
+     "cat": 3
+    },
+    {
+     "id": "westervoort",
+     "name": "Westervoort",
+     "lat": 51.962983,
+     "lon": 5.969324,
+     "cat": 2
+    },
+    {
+     "id": "zevenaar",
+     "name": "Zevenaar",
+     "lat": 51.923109,
+     "lon": 6.071993,
+     "cat": 3
+    },
+    {
+     "id": "emmerich",
+     "name": "Emmerich",
+     "lat": 51.834544,
+     "lon": 6.255544,
+     "cat": 3
+    },
+    {
+     "id": "millingen-bei-rees",
+     "name": "Millingen (bei Rees)",
+     "lat": 51.809511,
+     "lon": 6.399904,
+     "cat": 1
+    },
+    {
+     "id": "haldern-rheinland",
+     "name": "Haldern (Rheinland)",
+     "lat": 51.773156,
+     "lon": 6.454853,
+     "cat": 1
+    },
+    {
+     "id": "mehrhoog",
+     "name": "Mehrhoog",
+     "lat": 51.738984,
+     "lon": 6.518078,
+     "cat": 2
+    },
+    {
+     "id": "wesel",
+     "name": "Wesel",
+     "lat": 51.656145,
+     "lon": 6.627283,
+     "cat": 3
+    },
+    {
+     "id": "friedrichsfeld-niederrhein",
+     "name": "Friedrichsfeld (Niederrhein)",
+     "lat": 51.621201,
+     "lon": 6.651582,
+     "cat": 1
+    },
+    {
+     "id": "dinslaken",
+     "name": "Dinslaken",
+     "lat": 51.567357,
+     "lon": 6.738017,
+     "cat": 2
+    },
+    {
+     "id": "oberhausen-holten",
+     "name": "Oberhausen-Holten",
+     "lat": 51.53447,
+     "lon": 6.81057,
+     "cat": 1
+    },
+    {
+     "id": "oberhausen-sterkrade",
+     "name": "Oberhausen-Sterkrade",
+     "lat": 51.512044,
+     "lon": 6.843452,
+     "cat": 2
+    },
+    {
+     "id": "oberhausen-hbf",
+     "name": "Oberhausen Hbf",
+     "lat": 51.474942,
+     "lon": 6.851836,
+     "cat": 3
+    },
+    {
+     "id": "duisburg-hauptbahnhof",
+     "name": "Duisburg Hauptbahnhof",
+     "lat": 51.429904,
+     "lon": 6.775168,
+     "cat": 3
+    }
+   ]
+  },
+  {
+   "id": "berlin-dresden",
+   "name": "Berlin Hbf – Berlin Südkreuz – Elsterwerda – Dresden-Neustadt – Dresden Hbf",
+   "country": "DE",
+   "electrification": "15 kV 16,7 Hz",
+   "minPlatform": 320,
+   "countries": [
+    "DE"
+   ],
+   "km": 180.9,
+   "stations": 21,
+   "tunnels": 1,
+   "bridges": 10,
+   "minElev": 30,
+   "maxElev": 167,
+   "from": "Berlin Hauptbahnhof",
+   "to": "Dresden Hbf",
+   "narrow": false,
+   "protection": "PZB / LZB",
+   "sizeKB": 2234,
+   "tutorial": null,
+   "defaultTrain": "ec",
+   "start": [
+    {
+     "id": "berlin-hauptbahnhof",
+     "name": "Berlin Hauptbahnhof",
+     "lat": 52.524917,
+     "lon": 13.369891,
+     "cat": 3
+    },
+    {
+     "id": "berlin-sudkreuz",
+     "name": "Berlin Südkreuz",
+     "lat": 52.476572,
+     "lon": 13.365875,
+     "cat": 3
+    },
+    {
+     "id": "blankenfelde-teltow-flaming",
+     "name": "Blankenfelde (Teltow-Fläming)",
+     "lat": 52.337037,
+     "lon": 13.416195,
+     "cat": 2
+    },
+    {
+     "id": "rangsdorf",
+     "name": "Rangsdorf",
+     "lat": 52.294707,
+     "lon": 13.430527,
+     "cat": 2
+    },
+    {
+     "id": "dabendorf",
+     "name": "Dabendorf",
+     "lat": 52.237023,
+     "lon": 13.437407,
+     "cat": 1
+    },
+    {
+     "id": "wunsdorf-waldstadt",
+     "name": "Wünsdorf-Waldstadt",
+     "lat": 52.165544,
+     "lon": 13.468027,
+     "cat": 2
+    },
+    {
+     "id": "baruth-mark",
+     "name": "Baruth (Mark)",
+     "lat": 52.058677,
+     "lon": 13.511621,
+     "cat": 2
+    },
+    {
+     "id": "klasdorf-glashutte",
+     "name": "Klasdorf Glashütte",
+     "lat": 52.021628,
+     "lon": 13.543389,
+     "cat": 1
+    },
+    {
+     "id": "golssen-niederlausitz",
+     "name": "Golßen (Niederlausitz)",
+     "lat": 51.973978,
+     "lon": 13.57488,
+     "cat": 2
+    },
+    {
+     "id": "luckau-uckro",
+     "name": "Luckau-Uckro",
+     "lat": 51.851855,
+     "lon": 13.607966,
+     "cat": 2
+    },
+    {
+     "id": "walddrehna",
+     "name": "Walddrehna",
+     "lat": 51.772842,
+     "lon": 13.617168,
+     "cat": 2
+    },
+    {
+     "id": "doberlug-kirchhain",
+     "name": "Doberlug-Kirchhain",
+     "lat": 51.620628,
+     "lon": 13.564269,
+     "cat": 2
+    },
+    {
+     "id": "ruckersdorf",
+     "name": "Rückersdorf",
+     "lat": 51.567224,
+     "lon": 13.574266,
+     "cat": 2
+    },
+    {
+     "id": "hohenleipisch",
+     "name": "Hohenleipisch",
+     "lat": 51.493179,
+     "lon": 13.565678,
+     "cat": 1
+    },
+    {
+     "id": "elsterwerda",
+     "name": "Elsterwerda",
+     "lat": 51.459915,
+     "lon": 13.516362,
+     "cat": 3
+    },
+    {
+     "id": "frauenhain",
+     "name": "Frauenhain",
+     "lat": 51.38433,
+     "lon": 13.503614,
+     "cat": 2
+    },
+    {
+     "id": "radebeul-zitzschewig",
+     "name": "Radebeul-Zitzschewig",
+     "lat": 51.114407,
+     "lon": 13.606437,
+     "cat": 1
+    },
+    {
+     "id": "radebeul-weintraube",
+     "name": "Radebeul-Weintraube",
+     "lat": 51.102949,
+     "lon": 13.656145,
+     "cat": 1
+    },
+    {
+     "id": "dresden-trachau",
+     "name": "Dresden-Trachau",
+     "lat": 51.089822,
+     "lon": 13.703976,
+     "cat": 1
+    },
+    {
+     "id": "dresden-neustadt",
+     "name": "Dresden-Neustadt",
+     "lat": 51.065612,
+     "lon": 13.738024,
+     "cat": 3
+    },
+    {
+     "id": "dresden-hbf",
+     "name": "Dresden Hbf",
+     "lat": 51.040688,
+     "lon": 13.732428,
+     "cat": 3
+    }
+   ]
+  },
+  {
+   "id": "gotthard-basis",
+   "name": "Arth-Goldau – Altdorf – Gotthard-Basistunnel – Bellinzona – Ceneri-Basistunnel – Lugano – Chiasso – Como – Milano Centrale",
+   "country": "CH",
+   "electrification": "15 kV 16,7 Hz / 3 kV DC",
+   "minPlatform": 320,
+   "countries": [
+    "CH",
+    "IT"
+   ],
+   "km": 207.3,
+   "stations": 24,
+   "tunnels": 15,
+   "bridges": 11,
+   "minElev": 126,
+   "maxElev": 511,
+   "from": "Arth-Goldau",
+   "to": "Milano Centrale",
+   "narrow": false,
+   "protection": "ETCS L2 / ZUB / SCMT",
+   "sizeKB": 2579,
+   "tutorial": null,
+   "defaultTrain": "sbb_giruno",
+   "start": [
+    {
+     "id": "arth-goldau",
+     "name": "Arth-Goldau",
+     "lat": 47.048781,
+     "lon": 8.549619,
+     "cat": 3
+    },
+    {
+     "id": "steinen",
+     "name": "Steinen",
+     "lat": 47.047634,
+     "lon": 8.607258,
+     "cat": 2
+    },
+    {
+     "id": "schwyz",
+     "name": "Schwyz",
+     "lat": 47.02633,
+     "lon": 8.631839,
+     "cat": 2
+    },
+    {
+     "id": "brunnen",
+     "name": "Brunnen",
+     "lat": 46.999126,
+     "lon": 8.61047,
+     "cat": 2
+    },
+    {
+     "id": "sisikon",
+     "name": "Sisikon",
+     "lat": 46.949339,
+     "lon": 8.620683,
+     "cat": 1
+    },
+    {
+     "id": "altdorf-ur",
+     "name": "Altdorf UR",
+     "lat": 46.875591,
+     "lon": 8.631197,
+     "cat": 3
+    },
+    {
+     "id": "castione-arbedo",
+     "name": "Castione-Arbedo",
+     "lat": 46.224236,
+     "lon": 9.041376,
+     "cat": 2
+    },
+    {
+     "id": "bellinzona",
+     "name": "Bellinzona",
+     "lat": 46.194839,
+     "lon": 9.029464,
+     "cat": 3
+    },
+    {
+     "id": "giubiasco",
+     "name": "Giubiasco",
+     "lat": 46.174039,
+     "lon": 9.003434,
+     "cat": 2
+    },
+    {
+     "id": "lugano",
+     "name": "Lugano",
+     "lat": 46.005366,
+     "lon": 8.946432,
+     "cat": 3
+    },
+    {
+     "id": "melide",
+     "name": "Melide",
+     "lat": 45.955865,
+     "lon": 8.948731,
+     "cat": 2
+    },
+    {
+     "id": "maroggia-melano",
+     "name": "Maroggia-Melano",
+     "lat": 45.932549,
+     "lon": 8.973899,
+     "cat": 2
+    },
+    {
+     "id": "capolago-lago",
+     "name": "Capolago Lago",
+     "lat": 45.906015,
+     "lon": 8.980984,
+     "cat": 1
+    },
+    {
+     "id": "mendrisio-san-martino",
+     "name": "Mendrisio San Martino",
+     "lat": 45.877374,
+     "lon": 8.982988,
+     "cat": 1
+    },
+    {
+     "id": "chiasso",
+     "name": "Chiasso",
+     "lat": 45.831879,
+     "lon": 9.031164,
+     "cat": 3
+    },
+    {
+     "id": "como-san-giovanni",
+     "name": "Como San Giovanni",
+     "lat": 45.80897,
+     "lon": 9.072496,
+     "cat": 3
+    },
+    {
+     "id": "cucciago",
+     "name": "Cucciago",
+     "lat": 45.740913,
+     "lon": 9.082274,
+     "cat": 2
+    },
+    {
+     "id": "cantu-cermenate",
+     "name": "Cantù-Cermenate",
+     "lat": 45.716184,
+     "lon": 9.099324,
+     "cat": 2
+    },
+    {
+     "id": "camnago-lentate",
+     "name": "Camnago-Lentate",
+     "lat": 45.668212,
+     "lon": 9.133657,
+     "cat": 2
+    },
+    {
+     "id": "seregno",
+     "name": "Seregno",
+     "lat": 45.645884,
+     "lon": 9.202864,
+     "cat": 2
+    },
+    {
+     "id": "desio",
+     "name": "Desio",
+     "lat": 45.620169,
+     "lon": 9.218491,
+     "cat": 2
+    },
+    {
+     "id": "monza",
+     "name": "Monza",
+     "lat": 45.577686,
+     "lon": 9.272906,
+     "cat": 2
+    },
+    {
+     "id": "sesto-san-giovanni",
+     "name": "Sesto San Giovanni",
+     "lat": 45.541028,
+     "lon": 9.239284,
+     "cat": 2
+    },
+    {
+     "id": "milano-centrale",
+     "name": "Milano Centrale",
+     "lat": 45.494036,
+     "lon": 9.212209,
+     "cat": 3
+    }
+   ]
+  },
+  {
+   "id": "lyon-montpellier",
+   "name": "Lyon Part-Dieu – Valence TGV – Nîmes Pont-du-Gard – Montpellier Sud de France",
+   "country": "FR",
+   "electrification": "25 kV 50 Hz",
+   "minPlatform": 320,
+   "countries": [
+    "FR"
+   ],
+   "km": 307.9,
+   "stations": 6,
+   "tunnels": 6,
+   "bridges": 47,
+   "minElev": 6,
+   "maxElev": 459,
+   "from": "Lyon Part-Dieu",
+   "to": "Montpellier-Sud-de-France",
+   "narrow": false,
+   "protection": "TVM 430 / KVB",
+   "sizeKB": 3990,
+   "tutorial": null,
+   "defaultTrain": "tgv_duplex",
+   "start": [
+    {
+     "id": "lyon-part-dieu",
+     "name": "Lyon Part-Dieu",
+     "lat": 45.760532,
+     "lon": 4.860235,
+     "cat": 3
+    },
+    {
+     "id": "venissieux",
+     "name": "Vénissieux",
+     "lat": 45.70503,
+     "lon": 4.888217,
+     "cat": 2
+    },
+    {
+     "id": "saint-priest",
+     "name": "Saint-Priest",
+     "lat": 45.686443,
+     "lon": 4.934442,
+     "cat": 2
+    },
+    {
+     "id": "valence-tgv-sud-rhone-alpes",
+     "name": "Valence TGV Sud Rhône-Alpes",
+     "lat": 44.991925,
+     "lon": 4.978776,
+     "cat": 3
+    },
+    {
+     "id": "nimes-pont-du-gard",
+     "name": "Nîmes Pont du Gard",
+     "lat": 43.81682,
+     "lon": 4.507574,
+     "cat": 3
+    },
+    {
+     "id": "montpellier-sud-de-france",
+     "name": "Montpellier-Sud-de-France",
+     "lat": 43.594853,
+     "lon": 3.924216,
+     "cat": 3
+    }
+   ]
   }
  ]
 }

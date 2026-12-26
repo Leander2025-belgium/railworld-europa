@@ -36,6 +36,13 @@ const PRESETS = [
   ['frankfurt-hannover', 'Frankfurt – Fulda – Kassel – Hannover', [['frankfurt-fulda', null, 'fulda'], ['fulda-hannover', 'fulda', null]]],
   ['berlin-dresden', 'Berlin – Leipzig – Dresden', [['berlin-leipzig', null, 'leipzig-hauptbahnhof'], ['leipzig-dresden', 'leipzig-hauptbahnhof', null]]],
   ['berlin-amersfoort', 'Berlin – Hannover – Osnabrück – Amersfoort', [['berlin-hannover', null, 'hannover-hauptbahnhof'], ['hannover-osnabrueck', 'hannover-hauptbahnhof', 'osnabruck-hauptbahnhof'], ['osnabrueck-amersfoort', 'osnabruck-hauptbahnhof', null]]],
+  // 10.0 RC2 European Network 3.0: doorgaande internationale treinen over de nieuwe schakels (alleen opgenomen als alle controles slagen)
+  ['amsterdam-koeln', 'Amsterdam – Utrecht – Arnhem – Oberhausen – Duisburg – Düsseldorf – Köln', [['amsterdam-arnhem', null, 'arnhem-centraal'], ['arnhem-duisburg', 'arnhem-centraal', 'duisburg-hauptbahnhof'], ['koeln-dortmund', 'duisburg-hauptbahnhof', 'koln-hauptbahnhof']]],
+  ['berlin-praha', 'Berlin – Elsterwerda – Dresden – Bad Schandau – Děčín – Praha', [['berlin-dresden', null, 'dresden-hbf'], ['dresden-decin', 'dresden-hbf', 'decin-hlavni-nadrazi'], ['praha-decin', 'decin-hlavni-nadrazi', 'praha-hlavni-nadrazi']]],
+  ['zuerich-milano', 'Zürich – Zug – Arth-Goldau – Gotthard-Basistunnel – Lugano – Milano', [['zuerich-arth-goldau', null, 'arth-goldau'], ['gotthard-basis', 'arth-goldau', null]]],
+  ['paris-montpellier', 'Paris – Lyon – Valence TGV – Nîmes – Montpellier', [['paris-lyon', null, 'lyon-part-dieu'], ['lyon-montpellier', 'lyon-part-dieu', null]]],
+  ['frankfurt-basel', 'Frankfurt – Darmstadt – Mannheim – Karlsruhe – Freiburg – Basel', [['frankfurt-mannheim', null, 'mannheim-hbf'], ['mannheim-karlsruhe', 'mannheim-hauptbahnhof', 'karlsruhe-hauptbahnhof'], ['karlsruhe-basel', 'karlsruhe-hauptbahnhof', null]]],
+  ['brussel-paris', 'Brussel – Lille – Paris (LGV 1 / LGV Nord)', [['brussel-lille', null, 'lille-europe'], ['paris-lille', 'lille-europe', 'paris-nord']]],
   ['basel-chur', 'Basel – Zürich – Chur', [['basel-zuerich', null, 'zurich-hauptbahnhof'], ['zuerich-chur', 'zurich-hb', null]]],
 ];
 const out = [], rejected = [];

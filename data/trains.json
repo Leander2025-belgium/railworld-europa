@@ -6921,9 +6921,7 @@
     "ZUB",
     "ETCS"
    ],
-   "volts": [
-    "15kV"
-   ],
+   "volts": ["15kV", "25kV", "3kV"],
    "admit": [
     "CH",
     "DE",

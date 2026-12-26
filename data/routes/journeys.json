@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-10T10:33:54.441Z",
+ "generated": "2026-12-26T11:20:29.024Z",
  "note": "Doorlopende reizen: één tracé over meerdere routebestanden, gecontroleerd door tools/routegen/journeys.mjs",
  "journeys": [
   {
@@ -333,8 +333,8 @@
      "to": null
     }
    ],
-   "km": 524.7,
-   "stations": 60,
+   "km": 522.7,
+   "stations": 64,
    "gauge": 1.435,
    "junctions": [
     {
@@ -350,7 +350,7 @@
      "kink60mDeg": 15
     }
    ],
-   "tunnels": 37,
+   "tunnels": 36,
    "bridges": 55
   },
   {
@@ -638,7 +638,7 @@
     }
    ],
    "km": 348,
-   "stations": 51,
+   "stations": 55,
    "gauge": 1.435,
    "junctions": [
     {
@@ -1072,7 +1072,7 @@
     }
    ],
    "km": 341,
-   "stations": 55,
+   "stations": 59,
    "gauge": 1.435,
    "junctions": [
     {
@@ -1585,7 +1585,7 @@
     }
    ],
    "km": 118.2,
-   "stations": 11,
+   "stations": 15,
    "gauge": 1.435,
    "junctions": [
     {
@@ -1798,7 +1798,7 @@
      "to": null
     }
    ],
-   "km": 160.1,
+   "km": 159.7,
    "stations": 32,
    "gauge": 1.435,
    "junctions": [
@@ -2139,7 +2139,7 @@
    "from": "Frankfurt (Main) Hauptbahnhof",
    "to": "München Hauptbahnhof",
    "narrow": false,
-   "minElev": 93,
+   "minElev": 94,
    "maxElev": 526,
    "minPlatform": 320,
    "start": [
@@ -2407,7 +2407,7 @@
      "to": null
     }
    ],
-   "km": 407.6,
+   "km": 403.5,
    "stations": 47,
    "gauge": 1.435,
    "junctions": [
@@ -2418,8 +2418,8 @@
      "kink60mDeg": 0.4
     }
    ],
-   "tunnels": 18,
-   "bridges": 52
+   "tunnels": 17,
+   "bridges": 51
   },
   {
    "id": "reis:muenchen-wien",
@@ -2932,7 +2932,7 @@
      "to": null
     }
    ],
-   "km": 348,
+   "km": 345.8,
    "stations": 28,
    "gauge": 1.435,
    "junctions": [
@@ -2943,8 +2943,8 @@
      "kink60mDeg": 1.4
     }
    ],
-   "tunnels": 39,
-   "bridges": 44
+   "tunnels": 38,
+   "bridges": 43
   },
   {
    "id": "reis:berlin-amersfoort",
@@ -3380,6 +3380,655 @@
    ],
    "tunnels": 6,
    "bridges": 27
+  },
+  {
+   "id": "reis:amsterdam-koeln",
+   "journey": true,
+   "name": "Amsterdam – Utrecht – Arnhem – Oberhausen – Duisburg – Düsseldorf – Köln",
+   "country": "NL",
+   "from": "Amsterdam Centraal",
+   "to": "Köln Hauptbahnhof",
+   "narrow": false,
+   "minElev": -3,
+   "maxElev": 55,
+   "minPlatform": 320,
+   "start": [
+    {
+     "id": "amsterdam-centraal",
+     "name": "Amsterdam Centraal",
+     "lat": 52.378967,
+     "lon": 4.900555,
+     "cat": 3
+    },
+    {
+     "id": "amsterdam-muiderpoort",
+     "name": "Amsterdam Muiderpoort",
+     "lat": 52.360865,
+     "lon": 4.930557,
+     "cat": 2
+    },
+    {
+     "id": "abcoude",
+     "name": "Abcoude",
+     "lat": 52.278493,
+     "lon": 4.977379,
+     "cat": 2
+    },
+    {
+     "id": "breukelen",
+     "name": "Breukelen",
+     "lat": 52.170863,
+     "lon": 4.99053,
+     "cat": 2
+    },
+    {
+     "id": "maarssen",
+     "name": "Maarssen",
+     "lat": 52.135854,
+     "lon": 5.032953,
+     "cat": 2
+    },
+    {
+     "id": "utrecht-zuilen",
+     "name": "Utrecht Zuilen",
+     "lat": 52.103153,
+     "lon": 5.089253,
+     "cat": 2
+    },
+    {
+     "id": "utrecht-centraal",
+     "name": "Utrecht Centraal",
+     "lat": 52.089393,
+     "lon": 5.109626,
+     "cat": 3
+    },
+    {
+     "id": "driebergen-zeist",
+     "name": "Driebergen-Zeist",
+     "lat": 52.065183,
+     "lon": 5.260304,
+     "cat": 3
+    },
+    {
+     "id": "maarn",
+     "name": "Maarn",
+     "lat": 52.064105,
+     "lon": 5.370589,
+     "cat": 2
+    },
+    {
+     "id": "ede-wageningen",
+     "name": "Ede-Wageningen",
+     "lat": 52.027397,
+     "lon": 5.67407,
+     "cat": 3
+    },
+    {
+     "id": "wolfheze",
+     "name": "Wolfheze",
+     "lat": 52.005573,
+     "lon": 5.792425,
+     "cat": 2
+    },
+    {
+     "id": "oosterbeek",
+     "name": "Oosterbeek",
+     "lat": 51.994753,
+     "lon": 5.840496,
+     "cat": 2
+    },
+    {
+     "id": "arnhem-centraal",
+     "name": "Arnhem Centraal",
+     "lat": 51.985272,
+     "lon": 5.900039,
+     "cat": 3
+    },
+    {
+     "id": "westervoort",
+     "name": "Westervoort",
+     "lat": 51.962983,
+     "lon": 5.969324,
+     "cat": 2
+    },
+    {
+     "id": "zevenaar",
+     "name": "Zevenaar",
+     "lat": 51.923109,
+     "lon": 6.071993,
+     "cat": 3
+    },
+    {
+     "id": "emmerich",
+     "name": "Emmerich",
+     "lat": 51.834544,
+     "lon": 6.255544,
+     "cat": 3
+    },
+    {
+     "id": "mehrhoog",
+     "name": "Mehrhoog",
+     "lat": 51.738984,
+     "lon": 6.518078,
+     "cat": 2
+    },
+    {
+     "id": "wesel",
+     "name": "Wesel",
+     "lat": 51.656145,
+     "lon": 6.627283,
+     "cat": 3
+    },
+    {
+     "id": "dinslaken",
+     "name": "Dinslaken",
+     "lat": 51.567357,
+     "lon": 6.738017,
+     "cat": 2
+    },
+    {
+     "id": "oberhausen-sterkrade",
+     "name": "Oberhausen-Sterkrade",
+     "lat": 51.512044,
+     "lon": 6.843452,
+     "cat": 2
+    },
+    {
+     "id": "oberhausen-hbf",
+     "name": "Oberhausen Hbf",
+     "lat": 51.474942,
+     "lon": 6.851836,
+     "cat": 3
+    },
+    {
+     "id": "duisburg-hauptbahnhof",
+     "name": "Duisburg Hauptbahnhof",
+     "lat": 51.429904,
+     "lon": 6.775168,
+     "cat": 3
+    },
+    {
+     "id": "duisburg-grossenbaum",
+     "name": "Duisburg-Großenbaum",
+     "lat": 51.364689,
+     "lon": 6.7774,
+     "cat": 2
+    },
+    {
+     "id": "dusseldorf-unterrath",
+     "name": "Düsseldorf-Unterrath",
+     "lat": 51.276517,
+     "lon": 6.788741,
+     "cat": 2
+    },
+    {
+     "id": "dusseldorf-hauptbahnhof",
+     "name": "Düsseldorf Hauptbahnhof",
+     "lat": 51.21964,
+     "lon": 6.794501,
+     "cat": 3
+    },
+    {
+     "id": "langenfeld-rheinland",
+     "name": "Langenfeld (Rheinland)",
+     "lat": 51.10282,
+     "lon": 6.938303,
+     "cat": 2
+    },
+    {
+     "id": "leverkusen-chempark",
+     "name": "Leverkusen Chempark",
+     "lat": 51.011358,
+     "lon": 6.996634,
+     "cat": 2
+    },
+    {
+     "id": "koln-hauptbahnhof",
+     "name": "Köln Hauptbahnhof",
+     "lat": 50.942993,
+     "lon": 6.959544,
+     "cat": 3
+    }
+   ],
+   "electrification": "1,5 kV DC / 1,5 kV DC / 15 kV 16,7 Hz / 15 kV 16,7 Hz",
+   "protection": "ATB-EG / ATB-EG / PZB / ETCS L2 / PZB / LZB",
+   "countries": [
+    "NL",
+    "DE"
+   ],
+   "defaultTrain": "ice406",
+   "segments": [
+    {
+     "route": "amsterdam-arnhem",
+     "from": null,
+     "to": "arnhem-centraal"
+    },
+    {
+     "route": "arnhem-duisburg",
+     "from": "arnhem-centraal",
+     "to": "duisburg-hauptbahnhof"
+    },
+    {
+     "route": "koeln-dortmund",
+     "from": "duisburg-hauptbahnhof",
+     "to": "koln-hauptbahnhof"
+    }
+   ],
+   "km": 260.8,
+   "stations": 46,
+   "gauge": 1.435,
+   "junctions": [
+    {
+     "at": "arnhem-centraal",
+     "maxStepM": 2,
+     "turnDeg": 7.6,
+     "kink60mDeg": 1.5
+    },
+    {
+     "at": "duisburg-hauptbahnhof",
+     "maxStepM": 2,
+     "turnDeg": 35.7,
+     "kink60mDeg": 8.2
+    }
+   ],
+   "tunnels": 1,
+   "bridges": 21
+  },
+  {
+   "id": "reis:berlin-praha",
+   "journey": true,
+   "name": "Berlin – Elsterwerda – Dresden – Bad Schandau – Děčín – Praha",
+   "country": "DE",
+   "from": "Berlin Hauptbahnhof",
+   "to": "Praha hlavní nádraží",
+   "narrow": false,
+   "minElev": 30,
+   "maxElev": 217,
+   "minPlatform": 320,
+   "start": [
+    {
+     "id": "berlin-hauptbahnhof",
+     "name": "Berlin Hauptbahnhof",
+     "lat": 52.524917,
+     "lon": 13.369891,
+     "cat": 3
+    },
+    {
+     "id": "berlin-sudkreuz",
+     "name": "Berlin Südkreuz",
+     "lat": 52.476572,
+     "lon": 13.365875,
+     "cat": 3
+    },
+    {
+     "id": "blankenfelde-teltow-flaming",
+     "name": "Blankenfelde (Teltow-Fläming)",
+     "lat": 52.337037,
+     "lon": 13.416195,
+     "cat": 2
+    },
+    {
+     "id": "rangsdorf",
+     "name": "Rangsdorf",
+     "lat": 52.294707,
+     "lon": 13.430527,
+     "cat": 2
+    },
+    {
+     "id": "wunsdorf-waldstadt",
+     "name": "Wünsdorf-Waldstadt",
+     "lat": 52.165544,
+     "lon": 13.468027,
+     "cat": 2
+    },
+    {
+     "id": "baruth-mark",
+     "name": "Baruth (Mark)",
+     "lat": 52.058677,
+     "lon": 13.511621,
+     "cat": 2
+    },
+    {
+     "id": "golssen-niederlausitz",
+     "name": "Golßen (Niederlausitz)",
+     "lat": 51.973978,
+     "lon": 13.57488,
+     "cat": 2
+    },
+    {
+     "id": "luckau-uckro",
+     "name": "Luckau-Uckro",
+     "lat": 51.851855,
+     "lon": 13.607966,
+     "cat": 2
+    },
+    {
+     "id": "walddrehna",
+     "name": "Walddrehna",
+     "lat": 51.772842,
+     "lon": 13.617168,
+     "cat": 2
+    },
+    {
+     "id": "doberlug-kirchhain",
+     "name": "Doberlug-Kirchhain",
+     "lat": 51.620628,
+     "lon": 13.564269,
+     "cat": 2
+    },
+    {
+     "id": "ruckersdorf",
+     "name": "Rückersdorf",
+     "lat": 51.567224,
+     "lon": 13.574266,
+     "cat": 2
+    },
+    {
+     "id": "elsterwerda",
+     "name": "Elsterwerda",
+     "lat": 51.459915,
+     "lon": 13.516362,
+     "cat": 3
+    },
+    {
+     "id": "frauenhain",
+     "name": "Frauenhain",
+     "lat": 51.38433,
+     "lon": 13.503614,
+     "cat": 2
+    },
+    {
+     "id": "dresden-neustadt",
+     "name": "Dresden-Neustadt",
+     "lat": 51.065612,
+     "lon": 13.738024,
+     "cat": 3
+    },
+    {
+     "id": "dresden-hbf",
+     "name": "Dresden Hbf",
+     "lat": 51.040688,
+     "lon": 13.732428,
+     "cat": 3
+    },
+    {
+     "id": "pirna",
+     "name": "Pirna",
+     "lat": 50.962515,
+     "lon": 13.928496,
+     "cat": 3
+    },
+    {
+     "id": "kurort-rathen",
+     "name": "Kurort Rathen",
+     "lat": 50.956715,
+     "lon": 14.075516,
+     "cat": 2
+    },
+    {
+     "id": "bad-schandau",
+     "name": "Bad Schandau",
+     "lat": 50.918834,
+     "lon": 14.139023,
+     "cat": 3
+    },
+    {
+     "id": "dolni-zleb",
+     "name": "Dolní Žleb",
+     "lat": 50.846422,
+     "lon": 14.215168,
+     "cat": 2
+    },
+    {
+     "id": "decin-hlavni-nadrazi",
+     "name": "Děčín hlavní nádraží",
+     "lat": 50.773443,
+     "lon": 14.201029,
+     "cat": 3
+    },
+    {
+     "id": "usti-nad-labem-hlavni-nadrazi",
+     "name": "Ústí nad Labem hlavní nádraží",
+     "lat": 50.65918,
+     "lon": 14.04504,
+     "cat": 3
+    },
+    {
+     "id": "hrobce",
+     "name": "Hrobce",
+     "lat": 50.458072,
+     "lon": 14.229803,
+     "cat": 2
+    },
+    {
+     "id": "hnevice",
+     "name": "Hněvice",
+     "lat": 50.453297,
+     "lon": 14.361286,
+     "cat": 2
+    },
+    {
+     "id": "dolni-berkovice",
+     "name": "Dolní Beřkovice",
+     "lat": 50.389653,
+     "lon": 14.435788,
+     "cat": 2
+    },
+    {
+     "id": "kralupy-nad-vltavou",
+     "name": "Kralupy nad Vltavou",
+     "lat": 50.238341,
+     "lon": 14.313415,
+     "cat": 3
+    },
+    {
+     "id": "roztoky-u-prahy",
+     "name": "Roztoky u Prahy",
+     "lat": 50.159669,
+     "lon": 14.398455,
+     "cat": 2
+    },
+    {
+     "id": "praha-holesovice",
+     "name": "Praha-Holešovice",
+     "lat": 50.110639,
+     "lon": 14.439728,
+     "cat": 2
+    },
+    {
+     "id": "praha-hlavni-nadrazi",
+     "name": "Praha hlavní nádraží",
+     "lat": 50.082797,
+     "lon": 14.436774,
+     "cat": 3
+    }
+   ],
+   "electrification": "15 kV 16,7 Hz / 15 kV 16,7 Hz / 3 kV DC / 3 kV DC",
+   "protection": "PZB / LZB / PZB / LS / LS / ETCS",
+   "countries": [
+    "DE",
+    "CZ"
+   ],
+   "defaultTrain": "ec",
+   "segments": [
+    {
+     "route": "berlin-dresden",
+     "from": null,
+     "to": "dresden-hbf"
+    },
+    {
+     "route": "dresden-decin",
+     "from": "dresden-hbf",
+     "to": "decin-hlavni-nadrazi"
+    },
+    {
+     "route": "praha-decin",
+     "from": "decin-hlavni-nadrazi",
+     "to": "praha-hlavni-nadrazi"
+    }
+   ],
+   "km": 378.2,
+   "stations": 61,
+   "gauge": 1.435,
+   "junctions": [
+    {
+     "at": "dresden-hbf",
+     "maxStepM": 2,
+     "turnDeg": 11.2,
+     "kink60mDeg": 3.2
+    },
+    {
+     "at": "decin-hlavni-nadrazi",
+     "maxStepM": 2,
+     "turnDeg": 5.8,
+     "kink60mDeg": 1.4
+    }
+   ],
+   "tunnels": 4,
+   "bridges": 44
+  },
+  {
+   "id": "reis:paris-montpellier",
+   "journey": true,
+   "name": "Paris – Lyon – Valence TGV – Nîmes – Montpellier",
+   "country": "FR",
+   "from": "Gare de Lyon",
+   "to": "Montpellier-Sud-de-France",
+   "narrow": false,
+   "minElev": 6,
+   "maxElev": 486,
+   "minPlatform": 320,
+   "start": [
+    {
+     "id": "gare-de-lyon",
+     "name": "Gare de Lyon",
+     "lat": 48.8444,
+     "lon": 2.374137,
+     "cat": 3
+    },
+    {
+     "id": "maisons-alfort-alfortville",
+     "name": "Maisons-Alfort - Alfortville",
+     "lat": 48.80227,
+     "lon": 2.426333,
+     "cat": 2
+    },
+    {
+     "id": "villeneuve-saint-georges",
+     "name": "Villeneuve-Saint-Georges",
+     "lat": 48.730033,
+     "lon": 2.446524,
+     "cat": 2
+    },
+    {
+     "id": "brunoy",
+     "name": "Brunoy",
+     "lat": 48.69933,
+     "lon": 2.506725,
+     "cat": 2
+    },
+    {
+     "id": "lieusaint-moissy",
+     "name": "Lieusaint - Moissy",
+     "lat": 48.628335,
+     "lon": 2.569888,
+     "cat": 2
+    },
+    {
+     "id": "le-creusot-tgv-montceau-montchanin",
+     "name": "Le Creusot TGV (Montceau - Montchanin)",
+     "lat": 46.765282,
+     "lon": 4.499931,
+     "cat": 2
+    },
+    {
+     "id": "macon-loche-tgv",
+     "name": "Mâcon-Loché-TGV",
+     "lat": 46.282805,
+     "lon": 4.778363,
+     "cat": 2
+    },
+    {
+     "id": "sathonay-rillieux",
+     "name": "Sathonay-Rillieux",
+     "lat": 45.820119,
+     "lon": 4.875568,
+     "cat": 2
+    },
+    {
+     "id": "lyon-part-dieu",
+     "name": "Lyon Part-Dieu",
+     "lat": 45.760588,
+     "lon": 4.86016,
+     "cat": 3
+    },
+    {
+     "id": "venissieux",
+     "name": "Vénissieux",
+     "lat": 45.70503,
+     "lon": 4.888217,
+     "cat": 2
+    },
+    {
+     "id": "saint-priest",
+     "name": "Saint-Priest",
+     "lat": 45.686443,
+     "lon": 4.934442,
+     "cat": 2
+    },
+    {
+     "id": "valence-tgv-sud-rhone-alpes",
+     "name": "Valence TGV Sud Rhône-Alpes",
+     "lat": 44.991925,
+     "lon": 4.978776,
+     "cat": 3
+    },
+    {
+     "id": "nimes-pont-du-gard",
+     "name": "Nîmes Pont du Gard",
+     "lat": 43.81682,
+     "lon": 4.507574,
+     "cat": 3
+    },
+    {
+     "id": "montpellier-sud-de-france",
+     "name": "Montpellier-Sud-de-France",
+     "lat": 43.594853,
+     "lon": 3.924216,
+     "cat": 3
+    }
+   ],
+   "electrification": "25 kV 50 Hz",
+   "protection": "TVM 430 / KVB",
+   "countries": [
+    "FR"
+   ],
+   "defaultTrain": "tgv_duplex",
+   "segments": [
+    {
+     "route": "paris-lyon",
+     "from": null,
+     "to": "lyon-part-dieu"
+    },
+    {
+     "route": "lyon-montpellier",
+     "from": "lyon-part-dieu",
+     "to": null
+    }
+   ],
+   "km": 736.9,
+   "stations": 14,
+   "gauge": 1.435,
+   "junctions": [
+    {
+     "at": "lyon-part-dieu",
+     "maxStepM": 2,
+     "turnDeg": 5.9,
+     "kink60mDeg": 1.3
+    }
+   ],
+   "tunnels": 11,
+   "bridges": 64
   }
  ],
  "rejected": [
@@ -3402,6 +4051,18 @@
   {
    "id": "berlin-dresden",
    "reason": "knik van 145° over 60 m bij leipzig-hauptbahnhof"
+  },
+  {
+   "id": "zuerich-milano",
+   "reason": "knik van 21° over 60 m bij arth-goldau"
+  },
+  {
+   "id": "frankfurt-basel",
+   "reason": "knik van 160° over 60 m bij mannheim-hbf"
+  },
+  {
+   "id": "brussel-paris",
+   "reason": "knik van 180° over 60 m bij lille-europe"
   },
   {
    "id": "basel-chur",

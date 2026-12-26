@@ -3,8 +3,9 @@ import test from 'node:test'; import assert from 'node:assert/strict'; import fs
 import { buildPlanner, findNode, earliest, journeys, MIN_CHANGE } from '../src/gameplay/europlanner.js';
 const net = JSON.parse(fs.readFileSync(new URL('../data/network/europlan100.json', import.meta.url), 'utf8')); const P = buildPlanner(net);
 const fmt = (s) => `${String(Math.floor(s / 3600)).padStart(2, '0')}:${String(Math.floor(s / 60) % 60).padStart(2, '0')}`;
-test('netwerk dekt alle 175 routes; echte bronnen gemarkeerd', () => { assert.equal(net.routes.length, 175); assert.ok(net.trips.some(t => t[2] === 0) && net.trips.some(t => t[2] === 1)); });
-for (const [a, b] of [['Oostende', 'Frankfurt (Main) Hbf'], ['Amsterdam Centraal', 'Brussel-Zuid'], ['Brugge', 'Liège-Guillemins'], ['Hamburg Hauptbahnhof', 'Kiel Hauptbahnhof'], ['Amsterdam Centraal', 'München Hauptbahnhof'], ['Hamburg Hauptbahnhof', 'München Hauptbahnhof']]) {
+const IDX = JSON.parse(fs.readFileSync(new URL('../data/routes/index.json', import.meta.url), 'utf8')).routes.filter(r => !r.journey);
+test('netwerk dekt alle speelbare routes (RC2: 179); echte bronnen gemarkeerd', () => { assert.ok(IDX.length >= 179); assert.deepEqual(net.routes.map(r => r[0]).sort(), IDX.map(r => r.id).sort()); assert.ok(net.trips.some(t => t[2] === 0) && net.trips.some(t => t[2] === 1)); });
+for (const [a, b] of [['Oostende', 'Frankfurt (Main) Hbf'], ['Amsterdam Centraal', 'Brussel-Zuid'], ['Brugge', 'Liège-Guillemins'], ['Hamburg Hauptbahnhof', 'Kiel Hauptbahnhof'], ['Amsterdam Centraal', 'München Hauptbahnhof'], ['Hamburg Hauptbahnhof', 'München Hauptbahnhof'], ['Amsterdam Centraal', 'Köln Hauptbahnhof'], ['Zürich HB', 'Milano Centrale'], ['Gare de Lyon', 'Montpellier-Sud-de-France']]) {
   test(`verbinding ${a} → ${b}: tijden kloppen, overstaptijd gerespecteerd, aaneengesloten`, () => {
     const f = findNode(P, a), t = findNode(P, b); assert.ok(f != null, a); assert.ok(t != null, b);
     const js = journeys(P, f, t, 7 * 3600, 3); assert.ok(js.length >= 1, 'geen verbinding');

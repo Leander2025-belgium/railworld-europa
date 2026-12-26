@@ -1,0 +1,118 @@
+{
+ "routeId": "gotthard-basis",
+ "note": "Gegenereerde dienstregeling naar het patroon van het werkelijke aanbod (geen officiële dienstregeling).",
+ "lines": [
+  {
+   "id": "IC",
+   "product": "IC",
+   "label": "EC (Giruno)",
+   "trains": [
+    "sbb_giruno"
+   ],
+   "every": 60,
+   "dwell": 60,
+   "freight": false,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "05:40",
+     "last": "22:10",
+     "stops": [
+      "arth-goldau",
+      "steinen",
+      "schwyz",
+      "brunnen",
+      "altdorf-ur",
+      "castione-arbedo",
+      "bellinzona",
+      "giubiasco",
+      "lugano",
+      "melide",
+      "maroggia-melano",
+      "chiasso",
+      "como-san-giovanni",
+      "cucciago",
+      "cantu-cermenate",
+      "camnago-lentate",
+      "seregno",
+      "desio",
+      "monza",
+      "sesto-san-giovanni",
+      "milano-centrale"
+     ],
+     "origin": "Arth-Goldau",
+     "dest": "Milano Centrale",
+     "num": 36301
+    },
+    {
+     "dir": -1,
+     "first": "05:40",
+     "last": "22:10",
+     "stops": [
+      "milano-centrale",
+      "sesto-san-giovanni",
+      "monza",
+      "desio",
+      "seregno",
+      "camnago-lentate",
+      "cantu-cermenate",
+      "cucciago",
+      "como-san-giovanni",
+      "chiasso",
+      "maroggia-melano",
+      "melide",
+      "lugano",
+      "giubiasco",
+      "bellinzona",
+      "castione-arbedo",
+      "altdorf-ur",
+      "brunnen",
+      "schwyz",
+      "steinen",
+      "arth-goldau"
+     ],
+     "origin": "Milano Centrale",
+     "dest": "Arth-Goldau",
+     "num": 36302
+    }
+   ]
+  },
+  {
+   "id": "GZ",
+   "product": "GZ",
+   "label": "Goederentrein",
+   "trains": [
+    "br185"
+   ],
+   "every": 120,
+   "dwell": 60,
+   "freight": true,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "05:10",
+     "last": "21:10",
+     "stops": [
+      "arth-goldau",
+      "milano-centrale"
+     ],
+     "origin": "Arth-Goldau",
+     "dest": "Milano Centrale",
+     "num": 36381
+    },
+    {
+     "dir": -1,
+     "first": "05:10",
+     "last": "21:10",
+     "stops": [
+      "milano-centrale",
+      "arth-goldau"
+     ],
+     "origin": "Milano Centrale",
+     "dest": "Arth-Goldau",
+     "num": 36382
+    }
+   ]
+  }
+ ]
+}

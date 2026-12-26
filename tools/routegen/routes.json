@@ -13955,6 +13955,318 @@
    ],
    "v90": true,
    "v90b": true
+  },
+  {
+   "id": "arnhem-duisburg",
+   "name": "Arnhem Centraal – Zevenaar – Emmerich – Wesel – Oberhausen Hbf – Duisburg Hbf",
+   "line": "Hollandstrecke · KBS 420",
+   "country": "DE",
+   "cc": "NL,DE",
+   "classes": [
+    "standard_gauge",
+    "unknown"
+   ],
+   "via": [
+    "Arnhem Centraal",
+    "Zevenaar",
+    "Emmerich",
+    "Wesel",
+    "Oberhausen Hbf",
+    "Duisburg Hauptbahnhof"
+   ],
+   "majors": [
+    "Arnhem Centraal",
+    "Zevenaar",
+    "Emmerich",
+    "Wesel",
+    "Oberhausen Hbf",
+    "Duisburg Hauptbahnhof"
+   ],
+   "vmax": 160,
+   "sections": [],
+   "electrification": "1,5 kV DC / 15 kV 16,7 Hz",
+   "protection": "ATB-EG / PZB / ETCS L2",
+   "defaultTrain": "ice406",
+   "maxGrade": 0.01,
+   "minSpacing": 3000,
+   "lines": [
+    {
+     "id": "IC",
+     "product": "IC",
+     "label": "ICE International",
+     "trains": [
+      "ice406"
+     ],
+     "every": 120,
+     "first": "05:40",
+     "last": "22:10",
+     "stops": "major",
+     "num": 36101,
+     "dwell": 60
+    },
+    {
+     "id": "R",
+     "product": "RE",
+     "label": "Regional-Express",
+     "trains": [
+      "flirt"
+     ],
+     "every": 60,
+     "first": "05:20",
+     "last": "22:20",
+     "stops": "all",
+     "num": 36151,
+     "dwell": 40
+    },
+    {
+     "id": "GZ",
+     "product": "GZ",
+     "label": "Goederentrein",
+     "trains": [
+      "br185",
+      "br193"
+     ],
+     "every": 120,
+     "first": "05:10",
+     "last": "21:10",
+     "stops": [
+      "Arnhem Centraal",
+      "Duisburg Hauptbahnhof"
+     ],
+     "freight": true,
+     "num": 36181,
+     "dwell": 0
+    }
+   ],
+   "v90": true,
+   "v90b": true,
+   "rc2": true
+  },
+  {
+   "id": "berlin-dresden",
+   "name": "Berlin Hbf – Berlin Südkreuz – Elsterwerda – Dresden-Neustadt – Dresden Hbf",
+   "line": "Dresdner Bahn · KBS 240",
+   "country": "DE",
+   "cc": "DE",
+   "classes": [
+    "standard_gauge",
+    "unknown"
+   ],
+   "via": [
+    "Berlin Hauptbahnhof",
+    "Berlin Südkreuz",
+    "Elsterwerda",
+    "Dresden-Neustadt",
+    "Dresden Hbf"
+   ],
+   "majors": [
+    "Berlin Hauptbahnhof",
+    "Berlin Südkreuz",
+    "Elsterwerda",
+    "Dresden-Neustadt",
+    "Dresden Hbf"
+   ],
+   "vmax": 160,
+   "sections": [],
+   "electrification": "15 kV 16,7 Hz",
+   "protection": "PZB / LZB",
+   "defaultTrain": "ec",
+   "maxGrade": 0.01,
+   "minSpacing": 3000,
+   "lines": [
+    {
+     "id": "IC",
+     "product": "IC",
+     "label": "EC Berlin–Praha",
+     "trains": [
+      "ec"
+     ],
+     "every": 120,
+     "first": "05:40",
+     "last": "22:10",
+     "stops": "major",
+     "num": 36201,
+     "dwell": 60
+    },
+    {
+     "id": "GZ",
+     "product": "GZ",
+     "label": "Goederentrein",
+     "trains": [
+      "br185",
+      "br193"
+     ],
+     "every": 120,
+     "first": "05:10",
+     "last": "21:10",
+     "stops": [
+      "Berlin Hauptbahnhof",
+      "Dresden Hbf"
+     ],
+     "freight": true,
+     "num": 36281,
+     "dwell": 0
+    }
+   ],
+   "v90": true,
+   "v90b": true,
+   "rc2": true
+  },
+  {
+   "id": "gotthard-basis",
+   "name": "Arth-Goldau – Altdorf – Gotthard-Basistunnel – Bellinzona – Ceneri-Basistunnel – Lugano – Chiasso – Como – Milano Centrale",
+   "line": "Gotthard-/Ceneri-Achse (NEAT)",
+   "country": "CH",
+   "cc": "CH,IT",
+   "classes": [
+    "standard_gauge",
+    "unknown"
+   ],
+   "via": [
+    "Arth-Goldau",
+    "Altdorf UR",
+    {
+     "wp": [
+      8.7701,
+      46.6661
+     ],
+     "label": "Gotthard-Basistunnel (MFS Sedrun)",
+     "r": 60
+    },
+    "Bellinzona",
+    {
+     "wp": [
+      8.9672,
+      46.0985
+     ],
+     "label": "Ceneri-Basistunnel",
+     "r": 60
+    },
+    "Lugano",
+    "Chiasso",
+    "Como San Giovanni",
+    "Milano Centrale"
+   ],
+   "majors": [
+    "Arth-Goldau",
+    "Altdorf UR",
+    "Bellinzona",
+    "Lugano",
+    "Chiasso",
+    "Como San Giovanni",
+    "Milano Centrale"
+   ],
+   "vmax": 200,
+   "sections": [],
+   "electrification": "15 kV 16,7 Hz / 3 kV DC",
+   "protection": "ETCS L2 / ZUB / SCMT",
+   "defaultTrain": "sbb_giruno",
+   "maxGrade": 0.0125,
+   "minSpacing": 3000,
+   "lines": [
+    {
+     "id": "IC",
+     "product": "IC",
+     "label": "EC (Giruno)",
+     "trains": [
+      "sbb_giruno"
+     ],
+     "every": 60,
+     "first": "05:40",
+     "last": "22:10",
+     "stops": "major",
+     "num": 36301,
+     "dwell": 60
+    },
+    {
+     "id": "GZ",
+     "product": "GZ",
+     "label": "Goederentrein",
+     "trains": [
+      "br185"
+     ],
+     "every": 120,
+     "first": "05:10",
+     "last": "21:10",
+     "stops": [
+      "Arth-Goldau",
+      "Milano Centrale"
+     ],
+     "freight": true,
+     "num": 36381,
+     "dwell": 0
+    }
+   ],
+   "v90": true,
+   "v90b": true,
+   "rc2": true
+  },
+  {
+   "id": "lyon-montpellier",
+   "name": "Lyon Part-Dieu – Valence TGV – Nîmes Pont-du-Gard – Montpellier Sud de France",
+   "line": "LGV Rhône-Alpes / Méditerranée / CNM",
+   "country": "FR",
+   "cc": "FR",
+   "classes": [
+    "standard_gauge",
+    "unknown"
+   ],
+   "via": [
+    "Lyon Part-Dieu",
+    "Valence TGV Sud Rhône-Alpes",
+    "Nîmes Pont du Gard",
+    "Montpellier-Sud-de-France"
+   ],
+   "majors": [
+    "Lyon Part-Dieu",
+    "Valence TGV Sud Rhône-Alpes",
+    "Nîmes Pont du Gard",
+    "Montpellier-Sud-de-France"
+   ],
+   "vmax": 300,
+   "sections": [],
+   "electrification": "25 kV 50 Hz",
+   "protection": "TVM 430 / KVB",
+   "defaultTrain": "tgv_duplex",
+   "maxGrade": 0.035,
+   "minSpacing": 3000,
+   "lines": [
+    {
+     "id": "IC",
+     "product": "IC",
+     "label": "TGV",
+     "trains": [
+      "tgv_duplex"
+     ],
+     "every": 60,
+     "first": "05:40",
+     "last": "22:10",
+     "stops": "major",
+     "num": 36401,
+     "dwell": 90
+    },
+    {
+     "id": "GZ",
+     "product": "GZ",
+     "label": "Goederentrein",
+     "trains": [
+      "sncf_bb26000"
+     ],
+     "every": 120,
+     "first": "05:10",
+     "last": "21:10",
+     "stops": [
+      "Lyon Part-Dieu",
+      "Montpellier-Sud-de-France"
+     ],
+     "freight": true,
+     "num": 36481,
+     "dwell": 0
+    }
+   ],
+   "v90": true,
+   "v90b": true,
+   "rc2": true
   }
  ]
 }

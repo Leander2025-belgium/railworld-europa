@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-25",
+ "generated": "2026-12-26",
  "note": "Overstapstations tussen speelbare routes (automatisch uit de routebestanden).",
  "stations": {
   "uic:8001071": [
@@ -2460,6 +2460,213 @@
     ],
     "first": "Zürich Hauptbahnhof",
     "last": "Arth-Goldau"
+   },
+   {
+    "route": "gotthard-basis",
+    "routeName": "Arth-Goldau – Altdorf – Gotthard-Basistunnel – Bellinzona – Ceneri-Basistunnel – Lugano – Chiasso – Como – Milano Centrale",
+    "station": "arth-goldau",
+    "name": "Arth-Goldau",
+    "pos": "start",
+    "dirs": [
+     1
+    ],
+    "first": "Arth-Goldau",
+    "last": "Milano Centrale"
+   }
+  ],
+  "uic:8505005": [
+   {
+    "route": "gotthard",
+    "routeName": "Gotthard-Bergstrecke: Arth-Goldau – Erstfeld – Göschenen – Airolo – Bellinzona",
+    "station": "steinen",
+    "name": "Steinen",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Arth-Goldau",
+    "last": "Bellinzona"
+   },
+   {
+    "route": "gotthard-basis",
+    "routeName": "Arth-Goldau – Altdorf – Gotthard-Basistunnel – Bellinzona – Ceneri-Basistunnel – Lugano – Chiasso – Como – Milano Centrale",
+    "station": "steinen",
+    "name": "Steinen",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Arth-Goldau",
+    "last": "Milano Centrale"
+   }
+  ],
+  "uic:8505006": [
+   {
+    "route": "gotthard",
+    "routeName": "Gotthard-Bergstrecke: Arth-Goldau – Erstfeld – Göschenen – Airolo – Bellinzona",
+    "station": "schwyz",
+    "name": "Schwyz",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Arth-Goldau",
+    "last": "Bellinzona"
+   },
+   {
+    "route": "gotthard-basis",
+    "routeName": "Arth-Goldau – Altdorf – Gotthard-Basistunnel – Bellinzona – Ceneri-Basistunnel – Lugano – Chiasso – Como – Milano Centrale",
+    "station": "schwyz",
+    "name": "Schwyz",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Arth-Goldau",
+    "last": "Milano Centrale"
+   }
+  ],
+  "uic:8505007": [
+   {
+    "route": "gotthard",
+    "routeName": "Gotthard-Bergstrecke: Arth-Goldau – Erstfeld – Göschenen – Airolo – Bellinzona",
+    "station": "brunnen",
+    "name": "Brunnen",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Arth-Goldau",
+    "last": "Bellinzona"
+   },
+   {
+    "route": "gotthard-basis",
+    "routeName": "Arth-Goldau – Altdorf – Gotthard-Basistunnel – Bellinzona – Ceneri-Basistunnel – Lugano – Chiasso – Como – Milano Centrale",
+    "station": "brunnen",
+    "name": "Brunnen",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Arth-Goldau",
+    "last": "Milano Centrale"
+   }
+  ],
+  "uic:8505111": [
+   {
+    "route": "gotthard",
+    "routeName": "Gotthard-Bergstrecke: Arth-Goldau – Erstfeld – Göschenen – Airolo – Bellinzona",
+    "station": "sisikon",
+    "name": "Sisikon",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Arth-Goldau",
+    "last": "Bellinzona"
+   },
+   {
+    "route": "gotthard-basis",
+    "routeName": "Arth-Goldau – Altdorf – Gotthard-Basistunnel – Bellinzona – Ceneri-Basistunnel – Lugano – Chiasso – Como – Milano Centrale",
+    "station": "sisikon",
+    "name": "Sisikon",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Arth-Goldau",
+    "last": "Milano Centrale"
+   }
+  ],
+  "uic:8505113": [
+   {
+    "route": "gotthard",
+    "routeName": "Gotthard-Bergstrecke: Arth-Goldau – Erstfeld – Göschenen – Airolo – Bellinzona",
+    "station": "altdorf-ur",
+    "name": "Altdorf UR",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Arth-Goldau",
+    "last": "Bellinzona"
+   },
+   {
+    "route": "gotthard-basis",
+    "routeName": "Arth-Goldau – Altdorf – Gotthard-Basistunnel – Bellinzona – Ceneri-Basistunnel – Lugano – Chiasso – Como – Milano Centrale",
+    "station": "altdorf-ur",
+    "name": "Altdorf UR",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Arth-Goldau",
+    "last": "Milano Centrale"
+   }
+  ],
+  "uic:8505212": [
+   {
+    "route": "gotthard",
+    "routeName": "Gotthard-Bergstrecke: Arth-Goldau – Erstfeld – Göschenen – Airolo – Bellinzona",
+    "station": "castione-arbedo",
+    "name": "Castione-Arbedo",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Arth-Goldau",
+    "last": "Bellinzona"
+   },
+   {
+    "route": "gotthard-basis",
+    "routeName": "Arth-Goldau – Altdorf – Gotthard-Basistunnel – Bellinzona – Ceneri-Basistunnel – Lugano – Chiasso – Como – Milano Centrale",
+    "station": "castione-arbedo",
+    "name": "Castione-Arbedo",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Arth-Goldau",
+    "last": "Milano Centrale"
+   }
+  ],
+  "uic:8505213": [
+   {
+    "route": "gotthard",
+    "routeName": "Gotthard-Bergstrecke: Arth-Goldau – Erstfeld – Göschenen – Airolo – Bellinzona",
+    "station": "bellinzona",
+    "name": "Bellinzona",
+    "pos": "end",
+    "dirs": [
+     -1
+    ],
+    "first": "Arth-Goldau",
+    "last": "Bellinzona"
+   },
+   {
+    "route": "gotthard-basis",
+    "routeName": "Arth-Goldau – Altdorf – Gotthard-Basistunnel – Bellinzona – Ceneri-Basistunnel – Lugano – Chiasso – Como – Milano Centrale",
+    "station": "bellinzona",
+    "name": "Bellinzona",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Arth-Goldau",
+    "last": "Milano Centrale"
    }
   ],
   "uic:8100044": [
@@ -2820,6 +3027,32 @@
     "last": "Zwolle"
    }
   ],
+  "uic:8400071": [
+   {
+    "route": "amsterdam-arnhem",
+    "routeName": "Rhijnspoorweg: Amsterdam Centraal – Utrecht Centraal – Ede-Wageningen – Arnhem Centraal",
+    "station": "arnhem-centraal",
+    "name": "Arnhem Centraal",
+    "pos": "end",
+    "dirs": [
+     -1
+    ],
+    "first": "Amsterdam Centraal",
+    "last": "Arnhem Centraal"
+   },
+   {
+    "route": "arnhem-duisburg",
+    "routeName": "Arnhem Centraal – Zevenaar – Emmerich – Wesel – Oberhausen Hbf – Duisburg Hbf",
+    "station": "arnhem-centraal",
+    "name": "Arnhem Centraal",
+    "pos": "start",
+    "dirs": [
+     1
+    ],
+    "first": "Arnhem Centraal",
+    "last": "Duisburg Hauptbahnhof"
+   }
+  ],
   "wd:Q47350": [
    {
     "route": "zwolle-groningen",
@@ -3057,6 +3290,18 @@
     ],
     "first": "Berlin Hauptbahnhof",
     "last": "Rostock Hauptbahnhof"
+   },
+   {
+    "route": "berlin-dresden",
+    "routeName": "Berlin Hbf – Berlin Südkreuz – Elsterwerda – Dresden-Neustadt – Dresden Hbf",
+    "station": "berlin-hauptbahnhof",
+    "name": "Berlin Hauptbahnhof",
+    "pos": "start",
+    "dirs": [
+     1
+    ],
+    "first": "Berlin Hauptbahnhof",
+    "last": "Dresden Hbf"
    }
   ],
   "uic:8718213": [
@@ -3439,6 +3684,33 @@
     ],
     "first": "Hasselt",
     "last": "Leuven"
+   }
+  ],
+  "uic:8010316": [
+   {
+    "route": "koeln-dortmund",
+    "routeName": "Köln Hbf – Düsseldorf – Duisburg – Essen – Bochum – Dortmund",
+    "station": "duisburg-hauptbahnhof",
+    "name": "Duisburg Hauptbahnhof",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Köln Hauptbahnhof",
+    "last": "Dortmund Hbf"
+   },
+   {
+    "route": "arnhem-duisburg",
+    "routeName": "Arnhem Centraal – Zevenaar – Emmerich – Wesel – Oberhausen Hbf – Duisburg Hbf",
+    "station": "duisburg-hauptbahnhof",
+    "name": "Duisburg Hauptbahnhof",
+    "pos": "end",
+    "dirs": [
+     -1
+    ],
+    "first": "Arnhem Centraal",
+    "last": "Duisburg Hauptbahnhof"
    }
   ],
   "uic:8010053": [
@@ -4032,6 +4304,34 @@
     "last": "Basel SBB"
    }
   ],
+  "uic:8065971": [
+   {
+    "route": "berlin-leipzig",
+    "routeName": "Berlin Hbf – Lutherstadt Wittenberg – Leipzig Hbf",
+    "station": "berlin-sudkreuz",
+    "name": "Berlin Südkreuz",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Berlin Hauptbahnhof",
+    "last": "Leipzig Hauptbahnhof"
+   },
+   {
+    "route": "berlin-dresden",
+    "routeName": "Berlin Hbf – Berlin Südkreuz – Elsterwerda – Dresden-Neustadt – Dresden Hbf",
+    "station": "berlin-sudkreuz",
+    "name": "Berlin Südkreuz",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Berlin Hauptbahnhof",
+    "last": "Dresden Hbf"
+   }
+  ],
   "uic:8023179": [
    {
     "route": "berlin-leipzig",
@@ -4106,6 +4406,18 @@
     ],
     "first": "Dresden Hbf",
     "last": "Děčín hlavní nádraží"
+   },
+   {
+    "route": "berlin-dresden",
+    "routeName": "Berlin Hbf – Berlin Südkreuz – Elsterwerda – Dresden-Neustadt – Dresden Hbf",
+    "station": "dresden-hbf",
+    "name": "Dresden Hbf",
+    "pos": "end",
+    "dirs": [
+     -1
+    ],
+    "first": "Berlin Hauptbahnhof",
+    "last": "Dresden Hbf"
    }
   ],
   "uic:8013540": [
@@ -4793,6 +5105,18 @@
     ],
     "first": "Lyon Part-Dieu",
     "last": "Marseille Saint-Charles"
+   },
+   {
+    "route": "lyon-montpellier",
+    "routeName": "Lyon Part-Dieu – Valence TGV – Nîmes Pont-du-Gard – Montpellier Sud de France",
+    "station": "lyon-part-dieu",
+    "name": "Lyon Part-Dieu",
+    "pos": "start",
+    "dirs": [
+     1
+    ],
+    "first": "Lyon Part-Dieu",
+    "last": "Montpellier-Sud-de-France"
    }
   ],
   "uic:8101081": [
@@ -5202,6 +5526,18 @@
     ],
     "first": "Milano Centrale",
     "last": "Genova Piazza Principe"
+   },
+   {
+    "route": "gotthard-basis",
+    "routeName": "Arth-Goldau – Altdorf – Gotthard-Basistunnel – Bellinzona – Ceneri-Basistunnel – Lugano – Chiasso – Como – Milano Centrale",
+    "station": "milano-centrale",
+    "name": "Milano Centrale",
+    "pos": "end",
+    "dirs": [
+     -1
+    ],
+    "first": "Arth-Goldau",
+    "last": "Milano Centrale"
    }
   ],
   "wd:Q801184": [
@@ -7032,6 +7368,90 @@
     ],
     "first": "Gare Montparnasse",
     "last": "Rennes"
+   }
+  ],
+  "uic:8772332": [
+   {
+    "route": "lyon-marseille",
+    "routeName": "Lyon Part-Dieu – Valence TGV – Avignon TGV – Aix-en-Provence TGV – Marseille Saint-Charles",
+    "station": "venissieux",
+    "name": "Vénissieux",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Lyon Part-Dieu",
+    "last": "Marseille Saint-Charles"
+   },
+   {
+    "route": "lyon-montpellier",
+    "routeName": "Lyon Part-Dieu – Valence TGV – Nîmes Pont-du-Gard – Montpellier Sud de France",
+    "station": "venissieux",
+    "name": "Vénissieux",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Lyon Part-Dieu",
+    "last": "Montpellier-Sud-de-France"
+   }
+  ],
+  "uic:8772335": [
+   {
+    "route": "lyon-marseille",
+    "routeName": "Lyon Part-Dieu – Valence TGV – Avignon TGV – Aix-en-Provence TGV – Marseille Saint-Charles",
+    "station": "saint-priest",
+    "name": "Saint-Priest",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Lyon Part-Dieu",
+    "last": "Marseille Saint-Charles"
+   },
+   {
+    "route": "lyon-montpellier",
+    "routeName": "Lyon Part-Dieu – Valence TGV – Nîmes Pont-du-Gard – Montpellier Sud de France",
+    "station": "saint-priest",
+    "name": "Saint-Priest",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Lyon Part-Dieu",
+    "last": "Montpellier-Sud-de-France"
+   }
+  ],
+  "uic:8776302": [
+   {
+    "route": "lyon-marseille",
+    "routeName": "Lyon Part-Dieu – Valence TGV – Avignon TGV – Aix-en-Provence TGV – Marseille Saint-Charles",
+    "station": "valence-tgv-sud-rhone-alpes",
+    "name": "Valence TGV Sud Rhône-Alpes",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Lyon Part-Dieu",
+    "last": "Marseille Saint-Charles"
+   },
+   {
+    "route": "lyon-montpellier",
+    "routeName": "Lyon Part-Dieu – Valence TGV – Nîmes Pont-du-Gard – Montpellier Sud de France",
+    "station": "valence-tgv-sud-rhone-alpes",
+    "name": "Valence TGV Sud Rhône-Alpes",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Lyon Part-Dieu",
+    "last": "Montpellier-Sud-de-France"
    }
   ],
   "uic:8778400": [
