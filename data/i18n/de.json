@@ -391,7 +391,7 @@
  "compat.rack": "kein Zahnradantrieb",
  "compat.length": "Zug {tr} m länger als Bahnsteig {pl} m",
  "compat.noWire": "Strecke nicht elektrifiziert",
- "prof.battery": "Battery Saver",
+ "prof.battery": "Akkusparmodus",
  "prof.verylow": "Sehr niedrig",
  "prof.photo": "Fotorealistisch",
  "xfer.title": "Umsteigen",

@@ -1,0 +1,97 @@
+{
+ "steps": [
+  [
+   "instellingen live in fr",
+   {
+    "h": "Paramètres",
+    "reload": false,
+    "saved": "fr",
+    "sample": "Langue\nNederlands\nFrançais\nDeutsch\nEnglish\nDansk\nProfil graphique\nBattery Saver\nTrès bas\nL"
+   },
+   true
+  ],
+  [
+   "instellingen live in de",
+   {
+    "h": "Einstellungen",
+    "reload": false,
+    "saved": "de",
+    "sample": "Sprache\nNederlands\nFrançais\nDeutsch\nEnglish\nDansk\nGrafikprofil\nBattery Saver\nSehr niedrig\n"
+   },
+   true
+  ],
+  [
+   "instellingen live in en",
+   {
+    "h": "Settings",
+    "reload": false,
+    "saved": "en",
+    "sample": "Language\nNederlands\nFrançais\nDeutsch\nEnglish\nDansk\nGraphics profile\nBattery Saver\nVery low"
+   },
+   true
+  ],
+  [
+   "hoofdmenu na wissel (en) verschilt van nl",
+   {
+    "nl": "RailWorld Europe\n10.0.0-RC.2\nTHE LIVING RAILWAY\n\n175 echte r",
+    "en": "RailWorld Europe\n10.0.0-RC.2\nTHE LIVING RAILWAY\n\n175 real ro"
+   },
+   true
+  ],
+  [
+   "rit: taal de zonder herstart (HUD, toetsenbalk, bedragen)",
+   {
+    "lang": "de",
+    "hud": true,
+    "money": "1.234,50 €",
+    "reload": false,
+    "miss": 0,
+    "keys": "🚪 Türen T 📯 Horn H 💡 Licht L 🌧 Wischer I ⚡ Stromabnehmer P ⏻ Hauptsch. O 🛡 Zugbeeinfl. Q 🎥 Kamera C 🗺 Karte N ❔ Bedienung F1 Zugkraft 0% ← Bremse − ↑ Zug"
+   },
+   true
+  ],
+  [
+   "rit: taal fr zonder herstart (HUD, toetsenbalk, bedragen)",
+   {
+    "lang": "fr",
+    "hud": true,
+    "money": "1 234,50 €",
+    "reload": false,
+    "miss": 0,
+    "keys": "🚪 Portes T 📯 Klaxon H 💡 Feux L 🌧 Essuie-glaces I ⚡ Pantographe P ⏻ Disj. O 🛡 Protection Q 🎥 Caméra C 🗺 Carte N ❔ Commandes F1 Traction 0% ← Frein − ↑ Tra"
+   },
+   true
+  ],
+  [
+   "rit: taal nl zonder herstart (HUD, toetsenbalk, bedragen)",
+   {
+    "lang": "nl",
+    "hud": true,
+    "money": "€ 1.234,50",
+    "reload": false,
+    "miss": 0,
+    "keys": "🚪 Deuren T 📯 Hoorn H 💡 Licht L 🌧 Wissers I ⚡ Pantograaf P ⏻ Hoofdschak. O 🛡 Beveiliging Q 🎥 Camera C 🗺 Kaart N ❔ Bediening F1 Tractie 0% ← Rem − ↑ Tracti"
+   },
+   true
+  ],
+  [
+   "rit: taal en zonder herstart (HUD, toetsenbalk, bedragen)",
+   {
+    "lang": "en",
+    "hud": true,
+    "money": "€1,234.50",
+    "reload": false,
+    "miss": 0,
+    "keys": "🚪 Doors T 📯 Horn H 💡 Lights L 🌧 Wipers I ⚡ Pantograph P ⏻ Main sw. O 🛡 Protection Q 🎥 Camera C 🗺 Map N ❔ Controls F1 Traction 0% ← Brake − ↑ Traction + ↓"
+   },
+   true
+  ],
+  [
+   "geen JS-fouten",
+   [],
+   true
+  ]
+ ],
+ "pass": true,
+ "fail": 0
+}
