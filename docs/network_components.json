@@ -1,7 +1,7 @@
 [
  {
-  "routes": 139,
-  "km": 17836,
+  "routes": 137,
+  "km": 17667,
   "countries": [
    "AT",
    "BE",
@@ -178,6 +178,26 @@
   ],
   "ids": [
    "budapest-miskolc"
+  ]
+ },
+ {
+  "routes": 1,
+  "km": 112,
+  "countries": [
+   "AT"
+  ],
+  "ids": [
+   "semmering"
+  ]
+ },
+ {
+  "routes": 1,
+  "km": 56,
+  "countries": [
+   "DE"
+  ],
+  "ids": [
+   "erkner-frankfurt-oder"
   ]
  }
 ]

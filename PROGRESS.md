@@ -1,4 +1,6 @@
-# PROGRESS — RailWorld Europe 9.0 (9.0-tussenstand)
+# PROGRESS — RailWorld Europe 9.0 (9.0-tussenstand) (historisch)
+
+> Historisch document van 9.0. Actuele status van 10.0.0-rc.1: `docs/STATUS-10.0.md`.
 
 Hervatbaar voortgangsbestand. Elke stap noemt het commando waarmee hij opnieuw kan worden uitgevoerd.
 

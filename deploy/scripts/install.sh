@@ -64,7 +64,7 @@ TOKEN=$(envval FIRST_ADMIN_TOKEN)
 cat <<MSG
 
 ==========================================================================================
- RailWorld Europe 9.4 draait.
+ RailWorld Europe $(sed -n 's/.*"version": *"\([^"]*\)".*/\1/p' "$SRC/package.json" | head -1) draait.
    lokaal:   http://127.0.0.1:$WEB_PORT/          (API: http://127.0.0.1:$API_PORT/api/health)
    map:      $RW_DIR      instellingen: $RW_DIR/.env
 

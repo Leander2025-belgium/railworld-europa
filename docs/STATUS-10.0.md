@@ -1,0 +1,326 @@
+# Implementatiestatus RailWorld Europe 10.0.0-rc.1: afgesproken onderdelen
+
+Peildatum 2026-12-26. Gecontroleerde code: branch `next-generation-100`.
+
+Dit document legt elk afgesproken onderdeel naast wat er werkelijk in de code en de gegevens staat. Bronnen zijn de
+opdracht "10.0 — Next Generation" en de vervolgopdrachten van 24 en 25 december 2026. Gecontroleerd is in de code (bestanden,
+gegevens, modelmanifest) en niet alleen in de documentatie.
+
+**Geslaagde tests betekenen niet automatisch dat een ontwikkelingsdoel gehaald is.** Een groene test bewijst dat iets werkt
+zoals het gebouwd is, niet dat het de kwaliteit heeft die gevraagd werd. Subjectieve doelen, zoals "AAA-niveau",
+"herkenbaar", "duidelijk zichtbaar verschil met 9.8" of "zo dicht mogelijk bij echte spoorwegfotografie", kunnen alleen
+door de eigenaar beoordeeld worden. Zie `docs/TESTPROCEDURE-10.0.md`.
+
+**Legenda**
+- ✅ **volledig**: gebouwd, in het spel werkend en getest, zonder bekende grote beperking.
+- 🟡 **gedeeltelijk**: werkt, maar niet zoals volledig gevraagd. De beperking staat erbij.
+- ❌ **ontbreekt**: niet gebouwd.
+- ❓ **niet meetbaar hier**: vraagt echte hardware of een oordeel van de eigenaar.
+
+## Samenvatting
+
+| | ✅ | 🟡 | ❌ | ❓ |
+|---|---|---|---|---|
+| Aantal regels hieronder | 105 | 50 | 11 | 4 |
+
+**Hoofdpunten die 10.0 nog niet volledig maken**
+1. **Niets is op echte hardware getest.** Er zijn geen FPS-metingen op een MacBook Air of HP ProBook, en iOS en Android zijn
+   alleen in emulatie getest.
+2. **Seamless World:** een wereldwissel terwijl de trein rijdt (zonder halte) ontbreekt.
+3. **Treinen:**
+   - 17 treintypes staan in de nieuwe Blender-pijplijn;
+   - HLE 13, de klassieke ICE 3, de Stadler FLIRT en de goederenwagons zijn oude procedurele modellen;
+   - de HLE 19 bestaat niet in het spel;
+   - deuren, pantografen en koppelingen zijn procedureel;
+   - er zijn geen vuil- of slijtagetexturen per model.
+4. **Geluid:** de treinspecifieke klank komt uit modelparameters, niet uit opnames van het echte type.
+5. **Stations:** alleen de vier Belgische referentiestations zijn in 10.0 herbouwd. De andere 14 prioritaire stations
+   (Antwerpen-Centraal, Frankfurt Hbf, …) zijn niet opnieuw opgebouwd.
+6. **OVFlow en Wheaterflow:** de adapters zijn klaar, maar niet aangesloten. De API-documentatie van de eigenaar ontbreekt
+   nog; er worden geen endpoints verzonnen.
+7. **Rendering:** TAA, cascaded shadow maps, volumetrische wolken en 8K-texturen ontbreken.
+8. **Vertalingen:** nieuwere schermen zijn grotendeels alleen in het Nederlands (Europese reisplanner, RailPhone,
+   prestatietest).
+9. **Desktopinstallatiepakketten:** de workflows voor de Windows-EXE en Linux AppImage/DEB bestaan (sinds 9.5), maar zijn
+   voor 10.0.0-rc.1 niet gebouwd. Er zijn nu installatiescripts voor het ZIP.
+
+---
+
+## 1. Bestaande game analyseren en herstellen
+| onderdeel | status | toelichting |
+|---|---|---|
+| Herstelversie bewaren | ✅ | 9.8 op `main`, tag `v9.8.0`, onaangeroerd. |
+| Bugs, regressies, technische schuld | ✅ | Zie `CHANGELOG.md` en `docs/tests-10.0/TESTREPORT-10.0.md`. Laatste ronde: 4 oorzaken van lange blokkades, 2 roodseinpassages, adhesie van 16 varianten, ICNG zonder romp. |
+| Geen routes, treinen, stations of modi verwijderd | ✅ | 175 routes, 196 treintypes, 3 014 stations (`WORLD_COVERAGE.md`, opnieuw gemeten). |
+| Alle knoppen en instellingen werken | 🟡 | Gecontroleerd in fase F1 en met e2e-tests op de belangrijkste schermen. Niet elke combinatie is handmatig nagelopen. |
+| Onderscheid geïmplementeerd / gedeeltelijk / ontbrekend | ✅ | Dit document. |
+
+## 2. Graphics engine
+| onderdeel | status | toelichting |
+|---|---|---|
+| WebGPU met WebGL2-fallback | ✅ | Beide renderers: 175/175 routes zonder fouten. |
+| Physically Based Rendering | ✅ | |
+| Globale verlichting (waar haalbaar) | 🟡 | GTAO (ultra en cinematic) en gebakken AO in de Blender-modellen. Geen echte GI. |
+| Dynamische schaduwen met hoge resolutie | 🟡 | Tot 4096² (ultra), maar geen cascades: voorbij 120 m (high) of 160 m (ultra) zijn er geen zonneschaduwen. |
+| Reflecties op treinen, ramen en natte oppervlakken | ✅ | SSR (vanaf high) en fysisch treinglas. |
+| Volumetrische mist | ✅ | Variabele dichtheid, hoogte en mistbanken. |
+| Volumetrische wolken | ❌ | Wolkenlaag met wolkenschaduwtextuur. Geen volumetrische wolken. |
+| Lichtstralen | 🟡 | Lichtkegels van lantaarns. Geen geraymarchte stralen door overkappingen of wolken. |
+| Atmosferische verstrooiing, zonsopgang en zonsondergang | ✅ | |
+| Automatische oogaanpassing | ✅ | `src/rendering/eyeAdapt.js` |
+| Ambient occlusion | ✅ | GTAO en gebakken AO. |
+| Temporal anti-aliasing | ❌ | SMAA in plaats van TAA. |
+| 2K- en 4K-texturen | 🟡 | KTX2-pijplijn. 4K-scans in cinematic en extreme. Niet voor alle materialen. |
+| Optionele 8K-texturen | ❌ | |
+| Dynamische scherptediepte | 🟡 | Alleen in de fotomodus (bokeh), niet tijdens het rijden. |
+| Nachtverlichting, nachthemel (maan, sterren) | ✅ | |
+| Bewegingsonscherpte | ✅ | |
+| Regen op ramen en voorruit | ✅ | |
+| Natte spoorstaven, plassen, sneeuw, ijs | ✅ | |
+| Gelijkwaardigheid WebGL2 ↔ WebGPU | 🟡 | Functioneel gelijk. WebGPU is overdag 4–20 % lichter en de bloom verschilt (`docs/RENDERING-10.0.md`). |
+| Foto-realisme "zo dicht mogelijk bij echte foto's" | ❓ | Oordeel van de eigenaar op echte hardware. |
+
+## 3. Treinmodellen (Blender)
+De Blender-pijplijn (`tools/blender/`) bouwt nu 17 treintypes, met LOD0/1/2 en een SHA-256-manifest:
+`nmbs_m7`, `nmbs_m6`, `nmbs_am08`, `nmbs_am96`, `nmbs_am80`, `nmbs_hle18`, `nmbs_i11`, `ice408` (ICE 3neo),
+`ice411` (ICE T), `ice4`, `tgv_duplex`, `eurostar` (e320), `ns_icng`, `ns_virm`, `obb_railjet`, `br193` (Vectron) en
+`pkp_eu44`. De overige 152 treintypes met een GLB komen uit de oudere procedurele generator (`tools/trainmodels`).
+
+| prioritaire trein | status | toelichting |
+|---|---|---|
+| NMBS M7, M6, AM08, AM96, AM80, HLE 18 | ✅ | Blender |
+| NMBS HLE 19 | ❌ | Bestaat niet in het spel (geen treintype). |
+| NMBS HLE 13 | 🟡 | Alleen als `lineas_hle13`, oud procedureel model. |
+| ICE 3neo, ICE 4, ICE T | ✅ | Blender |
+| ICE 3 (klassiek) | 🟡 | `ice3` en `db_et403` zijn oude procedurele modellen. |
+| TGV Duplex, Eurostar e320 | ✅ | Blender |
+| NS VIRM, NS ICNG | ✅ | Blender (ICNG in deze ronde hersteld). |
+| ÖBB Railjet, Siemens Vectron | ✅ | Blender (Taurus-loc + Railjet; BR 193) |
+| Stadler FLIRT | 🟡 | `flirt`, `ns_flirt`, `mav_flirt`, `keolis_flirt_dd`: oude procedurele modellen. |
+| Europese goederenwagons | 🟡 | Procedureel, niet in Blender. |
+
+| eis per trein | status | toelichting |
+|---|---|---|
+| Correcte afmetingen en verhoudingen | 🟡 | Uit `data/trains.json`, vormen naar referentiefoto's. Benaderingen, geen bouwtekeningen. |
+| Draaistellen, werkende wielstellen | ✅ | |
+| Pantografen, bewegende koppelingen, deurmechanismen | 🟡 | Ze werken in het spel, maar procedureel: niet als Blender-onderdelen en niet treinspecifiek. |
+| Transparante ramen | ✅ | Echte raamopeningen in de Blender-modellen. |
+| Volledig uitgewerkte interieurs | 🟡 | M7 volledig, met een beloopbaar dubbeldek. Andere treinen hebben een algemene interieurkit per klasse (stoelen, rekken, lichtlijnen), niet treinspecifiek. |
+| Binnenverlichting | ✅ | |
+| Detailniveaus (LOD) | ✅ | LOD0/1/2 |
+| Bestemmingsdisplays, kop- en sluitseinen | ✅ | |
+| Vuil, slijtage, weersinvloeden | 🟡 | Shaderlaag op elk rijtuig (`src/rendering/grime.js`). Geen eigen texturen per model. |
+| "Duidelijk zichtbaar kwaliteitsverschil met 9.8" | ❓ | Oordeel van de eigenaar. Vergelijkingsbeelden: `docs/screenshots-10.0/`. |
+
+## 4. Interactieve stuurcabines
+| onderdeel | status | toelichting |
+|---|---|---|
+| Snelheidsmeter, tractie- en remhendel, remdrukmeters | ✅ | |
+| ETCS-DMI, TBL1+, PZB/LZB, SIFA, ATB, KVB | ✅ | Landspecifiek: `src/signalling/` |
+| Batterij, pantograaf, hoofdschakelaar | ✅ | Toetsen 1, P, O en klikbaar. |
+| Ruitenwissers met verschillende snelheden | ✅ | Uit, interval, continu (toets I). |
+| Zonneschermen, cabineverlichting, instrumentverlichting | ✅ | Instrumentdimmer 100/65/35 % (N). |
+| Deurbediening, zandstrooier, noodrem | ✅ | |
+| Treinradio | 🟡 | GSM-R-meldingen. Geen volledig bedienbare radio. |
+| Verwarming en ventilatie | ✅ | Toets X, ]/[ |
+| Koude start, stuurpostwissel, remproef | ✅ | |
+| Eigen herkenbare cabine per belangrijke trein | 🟡 | Vlaggenschipcabines voor een deel van de treinen. De rest gebruikt de algemene cabinekit, met een vorm per familie. |
+
+## 5. Railway Physics 5.0
+| onderdeel | status | toelichting |
+|---|---|---|
+| Tractie per snelheid, acceleratie, massa incl. reizigers en lading | ✅ | |
+| Rol- en luchtweerstand, hellingen, verkanting | ✅ | |
+| Adhesie, wielslip, wielblokkering | ✅ | 16 adhesiewaarden in deze ronde gecorrigeerd. |
+| ED-, pneumatische en regeneratieve rem; remleiding per rijtuig; vertraging | ✅ | |
+| Koppelkrachten, energieverbruik | ✅ | |
+| Draaistel- en cabinebewegingen | ✅ | |
+| Zijwind | ✅ | Nieuw in 10.0. |
+| Weersinvloeden | ✅ | |
+| Echte technische gegevens | 🟡 | Waar beschikbaar. Anders gedocumenteerde aannames; geen meetdata per treintype. |
+
+## 6. European Railway Network 5.0 en Infrastructure 5.0
+| onderdeel | status | toelichting |
+|---|---|---|
+| 15 landen, 175 routes, 26 148 km | ✅ | Behouden. |
+| Eén aaneengesloten net | 🟡 | 17 netwerkdelen. Het grootste deel telt 137 routes, 17 667 km en 12 landen. |
+| Oostende → … → Wenen zonder hoofdmenu | 🟡 | Mogelijk als drie doorgaande reizen na elkaar: Oostende–Frankfurt, Frankfurt–München, München–Wien. Niet als één reis. |
+| Meersporige lijnen, wissels, bovenleiding, bruggen, tunnels, viaducten | ✅ | |
+| Rangeerterreinen, goederenstations, depots | 🟡 | Waar OSM ze heeft en de route ze opbouwt. Niet overal. |
+| Overwegen, kilometerpalen, snelheidsbeperkingen, landspecifieke seinen | ✅ | |
+| Elektrificatiesystemen | ✅ | |
+| Verschillende spoorbreedtes | 🟡 | Geen overgang tussen spoorbreedtes in het spel. Daarom kan een wereldwissel tijdens het rijden nog niet. |
+| Ontbrekende OSM-imports voltooien | 🟡 | Voor Oostende–Brussel echte 3e en 4e sporen. De OSM-kilometerpalen en -wissels voor de resterende routebestanden uit 9.8 zijn niet in 10.0 afgewerkt. |
+| Geen verzonnen spoorverbindingen | ✅ | |
+
+## 7. Stations 5.0
+| onderdeel | status | toelichting |
+|---|---|---|
+| Oostende, Brugge, Gent-Sint-Pieters, Brussel-Zuid | ✅ | Betreedbare hal: kolommen, daglichtkap, glasgevels, schuifdeuren, roltrap, lift, café, loketten, automaten, klokken met speltijd, vertrek- en aankomstborden. Maten zijn **geschat**, zonder bouwtekeningen. |
+| Brussel-Centraal, Brussel-Noord, Antwerpen-Centraal, Luik-Guillemins | 🟡 | Stations uit 9.x. Niet herbouwd in 10.0. |
+| Amsterdam C, Rotterdam C, Köln, Frankfurt, Berlin, München, Paris Nord, Zürich, Wien, St Pancras | 🟡 | Stations uit 9.x. Niet herbouwd in 10.0. |
+| Straat → perron → instappen → zitten zonder teleportatie | ✅ | |
+| Dynamische perronwijzigingen, omroepen in de lokale taal | ✅ | |
+| Dynamische stationsverlichting (tijd, weer, daglicht, openingsuren) | ✅ | `src/stations/light100.js` |
+| Stationspersoneel, schoonmakers, winkelpersoneel | ✅ | |
+| Reizigersstromen (spits, weekend, feestdagen) | ✅ | |
+| Bereikbaarheid van alle perrons (4 referentiestations) | ✅ | Gecontroleerd met grid-pathfinding (`tools/stationcheck.mjs`). |
+
+## 8. Living Europe
+| onderdeel | status | toelichting |
+|---|---|---|
+| Voetgangers, auto's, vrachtwagens, bussen | ✅ | |
+| Trams en metro | ✅ | Gent, Antwerpen, Brussel, Luik en de Kusttram, met echte lijnen. |
+| Fietsers | 🟡 | Fietsenstallingen en fietsen staan in de stad. Geen rijdende fietsers. |
+| Verkeerslichten | 🟡 | Aanwezig in het straatbeeld. Geen volledig gestuurde kruispunten. |
+| Winkels met openingsuren, hotels, appartementen | ✅ | |
+| Water, landbouw, industrie, bergen | ✅ | |
+| Scheepvaart Oostende | 🟡 | Er varen schepen. De beweegbare bruggen zijn niet geanimeerd. |
+
+## 9. Live World 3.0
+| onderdeel | status | toelichting |
+|---|---|---|
+| OVFlow-integratie | 🟡 | De adapter is klaar (`server/hub/providers/ownProjects.mjs`), maar niet aangesloten: de API-documentatie van de eigenaar ontbreekt. |
+| Wheaterflow-integratie | 🟡 | Idem. Actueel weer werkt via de bestaande open bronnen. |
+| Echte vertrektijden (BE/NL realtime, DE dienstregeling) | ✅ | Live World-modus |
+| Onderscheid echt / geschat / gesimuleerd | ✅ | |
+| Offline fallback | ✅ | |
+
+## 10. Sound Engine 3.0
+| onderdeel | status | toelichting |
+|---|---|---|
+| Treinspecifieke motor- en omvormerklank, deurwaarschuwing, hoorn | 🟡 | Per treintype, maar uit **modelparameters**. 18 vrij gelicentieerde opnames uit 9.8 spelen mee. Geen opnames van het echte type. |
+| Compressoren, ventilatoren, remmen, wielen, flens, wissels, pantograaf | ✅ | |
+| Doppler, 3D-positie, tunnelgalm, stationsakoestiek, gedempt in de trein | ✅ | |
+| Regen op de voorruit, wind volgens snelheid, passerende treinen | ✅ | |
+| Meertalige stationsomroepen | ✅ | |
+| Surround | 🟡 | Ruimtelijk via Web Audio (HRTF of stereo). Geen expliciete 5.1-uitvoer. |
+| "Aanzienlijk betere geluidskwaliteit" | ❓ | Oordeel van de eigenaar. |
+
+## 11. Intelligent verkeer en verkeersleiding
+| onderdeel | status | toelichting |
+|---|---|---|
+| AI-treinen, rijwegen, blokbeveiliging, conflictcontrole, voorrang, inhalen, tegenspoor | ✅ | |
+| Goederentreinen, keren aan eindstations | ✅ | |
+| Rangeerbewegingen | 🟡 | Voor de speler (zijsporen, stuurpostwissel tot 40 km/h). AI-rangeren is beperkt. |
+| Verstoringen, spoorwerken, omleidingen, vertragingsvoortplanting | ✅ | 15 soorten verstoringen en verkeersleiding (aansluitingen, inkorten). |
+| Geen botsingen, impasses of roodseinpassages | ✅ | 175 routes: 0 roodseinpassages, 0 lange blokkades. 4-uursritten: idem. |
+
+## 12. Spelmodi en gameplay
+| onderdeel | status | toelichting |
+|---|---|---|
+| Machinist, reiziger, conducteur, verkeersleider | ✅ | |
+| Rangeerder | 🟡 | Rangeren kan in de machinistenmodus. Geen aparte modus. |
+| Carrière (opleiding, examens, bevoegdheden) | ✅ | Career 4.0 |
+| Vrije wereld, Live World, fotomodus, scenario-editor, museum (collectie) | ✅ | |
+| Multiplayer | 🟡 | Zie §13. |
+| Operationele gebeurtenissen (defecten, spoorwerken, weer, vervangtreinen) | ✅ | |
+
+## 13. Multiplayer
+| onderdeel | status | toelichting |
+|---|---|---|
+| Meerdere spelers per sessie (2–8) met rollen | ✅ | Alpha, lokaal en sandbox. Belastingstest: 10 sessies, 80 spelers lokaal. Geen capaciteitsclaim voor een server. |
+| Gesynchroniseerde tijd, weer, sessietrein, deuren, vertreksein | ✅ | |
+| Gesynchroniseerde seinen en wissels | 🟡 | Het vertreksein is gesynchroniseerd. Geen volledig gedeelde seingeving en wissels in de wereld. |
+| Automatisch opnieuw verbinden, validatie op de server, misbruikbeveiliging | ✅ | |
+| Publieke en private servers | 🟡 | Private sessies met code. Publiek staat bewust uit tot de eigenaar beslist (`MP_ENABLED=0`). |
+| Singleplayer zonder internet | ✅ | |
+
+## 14. Gebruikersinterface
+| onderdeel | status | toelichting |
+|---|---|---|
+| HUD-inhoud (snelheid, toegestaan, volgende beperking, sein en afstand, station en afstand, ETA, vertraging, tractie, remdruk, helling, deuren, pantograaf, beveiliging) | ✅ | |
+| HUD-modi | ✅ | Beginner, standaard, expert, immersief; daarnaast uitgebreid, compact, cabine of uit (F7). |
+| Hoofdmenu, Europese kaart, treinselectie, dienstregeling, instellingen | ✅ | |
+| Nederlands, Frans, Duits, Engels | 🟡 | Basisinterface in 4 talen (+ Deens). Nieuwere schermen, zoals de Europese reisplanner, delen van de RailPhone en de prestatietest, zijn grotendeels alleen Nederlands. |
+
+## 15. Performance Engine
+| onderdeel | status | toelichting |
+|---|---|---|
+| Asynchrone streaming, instancing, frustum culling, LOD, KTX2, Draco/meshopt, dynamische resolutie, automatische kwaliteit | ✅ | |
+| ≥ 30 % minder renderbelasting in een zware stationsscène | ✅ | −42 % draw calls, −57 % driehoeken (deterministisch, SwiftShader). |
+| Profielen: Battery Saver, Low, Medium, High, Ultra, Extreme Reality, Cinematic, Apple Silicon | ✅ | Plus mobiele profielen. |
+| Benchmark voor de eigenaar (FPS, frametijden, geheugen, export) | ✅ | Instellingen → Prestaties. Export als JSON of CSV. |
+| 30 FPS op lichtere toestellen, 60 FPS op krachtigere | ❓ | **Niet gemeten**: geen echte hardware beschikbaar. |
+| Geheugen | 🟡 | JS-heap tot 2,2 GB in de passagiersmodus op een samengestelde reis van 200+ km (SwiftShader). Hoog voor toestellen met 8 GB; testpunt voor de eigenaar. |
+
+## 16. Distributie
+| onderdeel | status | toelichting |
+|---|---|---|
+| Volledig ZIP met SHA-256 | ✅ | Concept-release, twee delen. |
+| Installatiescripts macOS, Windows, Linux (samenvoegen en controleren) | ✅ | `tools/release/`, getest op de echte releasedelen (Linux: sh en PowerShell 7). **Niet getest op echte macOS of Windows.** |
+| Windows-installatiepakket (EXE), Linux AppImage/DEB | 🟡 | De workflows bestaan sinds 9.5, maar zijn voor 10.0.0-rc.1 niet gebouwd. |
+| macOS: browserervaring | ✅ | Geen native app. Het spel draait in de browser via de lokale server. |
+| Online browserversie op de eigen server | 🟡 | De installatie werkt in de sandbox (update, rollback en herinstallatie getest). De productieserver is bewust nog niet bijgewerkt. |
+| Mobiele browser | 🟡 | Werkt in emulatie. Echte iPhone en Android zijn niet getest. |
+| Offline wereldpakketten, updates, herstel, cloud saves, licenties, downloadbeheer, rollback | ✅ | Platform 9.4/9.5, in de sandbox getest met 10.0. |
+
+## 17. Assets en licenties
+| onderdeel | status | toelichting |
+|---|---|---|
+| Eigen Blender-modellen, Poly Haven, ambientCG, vrij gelicentieerde geluiden | ✅ | Automatische licentiecontrole. Referentiefoto's zitten niet in de ZIP. |
+| Licenties van dienstregelingsbronnen (iRail, gtfs.de) voor verkoop | 🟡 | Moeten vóór commerciële verkoop schriftelijk bevestigd worden. Betalingen blijven uit. |
+
+## 18. Kwaliteitscontrole
+| onderdeel | status | toelichting |
+|---|---|---|
+| Regressie alle routes, beide renderers | ✅ | 175/175 in WebGL2 en in WebGPU. |
+| Fysica, remmen, seinen, wissels, deuren, multiplayer, offline, installatie, update, rollback | ✅ | `npm test` 695/695, servers 52/52 en 11/11, sandbox. |
+| Lange internationale ritten | ✅ | 4 uur, 9 reizen. |
+| Streaming bij 300 km/h | 🟡 | Getest met 300 km/h speltijd. Door de trage softwareframes was dat in echte tijd ongeveer 120 km/h. |
+| Regen, sneeuw, nacht | ✅ | |
+| Visuele vergelijking met 9.8 | ✅ | `docs/screenshots-10.0/` |
+| Gameplay-opnames (video) | ❌ | Geen nieuwe video's voor 10.0. Alleen screenshots. |
+| Tests op echte hardware | ❌ | Niet beschikbaar in de ontwikkelcontainer. |
+
+## Seamless World 2.0 (vervolgopdracht)
+| onderdeel | status | toelichting |
+|---|---|---|
+| Geen laadscherm bij doorgaande diensten | ✅ | |
+| Eén gedeelde renderer en GPU-bronnen | ✅ | |
+| Voorspellend laden, prewarm van shaders en texturen | ✅ | |
+| Routegrenzen op volle snelheid binnen een samengesteld tracé | ✅ | |
+| Wereldwissel terwijl de trein rijdt (zonder halte) | ❌ | Wissels gebeuren bij de halte waar het deel eindigt. |
+| Losse routes uit het menu zonder laadscherm | ❌ | |
+| Geheugen bij wereldwissels gemeten | 🟡 | Gemeten in SwiftShader. Op hardware niet. |
+
+## Premium Belgium (vervolgopdrachten)
+| onderdeel | status | toelichting |
+|---|---|---|
+| Vier herbouwde stations | ✅ | Zie §7. |
+| Echte 3e en 4e sporen, geluidsschermen, tussenstations (Maria-Aalter, Hansbeke, Landegem, Drongen) | ✅ | |
+| Seinen op de parallelle sporen L50A | ❌ | Ontbreken. |
+| Belgische seinen, TBL1+/ETCS, bovenleiding en portalen | ✅ | |
+| Kusttramhalte, busstation, taxi, fietsen, plein en haven in Oostende | ✅ | Indeling deels geschat. |
+| Beweegbare bruggen geanimeerd | ❌ | |
+| Herkenbare gebouwen rond de stations en tussen de stations | 🟡 | Uit OSM-gebouwdata met variatie. Geen handgemaakte herkenningspunten. |
+
+## Passenger Experience 3.0 en RailPhone 3.0
+| onderdeel | status | toelichting |
+|---|---|---|
+| Volledige reis: woning of hotel → bus of tram → trein → bestemming | ✅ | Deur-tot-treinplanner, Kusttram en bussen. |
+| Ticket kopen, rijtuig en zitplaats kiezen, overstappen | ✅ | |
+| Reservering alleen waar het echte product die kent (geen reservering voor een NMBS-IC) | ✅ | Gecontroleerd. |
+| Stoelnummers zichtbaar op de 3D-stoelen, sectoraanduiding op het perron | ❌ | |
+| Europese reisplanner (offline, 175 routes) | 🟡 | Werkt. Internationale doorgaande treinen tussen routes (Eurostar, ICE Amsterdam–Frankfurt) ontbreken in het netwerk, waardoor er veel overstappen zijn. |
+| Kaarten, digitale tickets, vertrektijden, meldingen bij vertraging, alternatieven, offline | ✅ | |
+| Live treinposities | 🟡 | In het spel: gesimuleerde posities. Echt: alleen in Live World (BE/NL). |
+| Weer via Wheaterflow, vervoer via OVFlow | 🟡 | Zie §9. |
+| Europese dienstregelingen offline | 🟡 | Echte feeds voor DE (45 routes), BE (16 + grens) en NL. De rest is gegenereerd en zo gemarkeerd. De gratis gtfs.de-feed is onvolledig. |
+
+## Wat zou RC2 moeten bevatten? (voorstel, geen nieuwe grote functionaliteit)
+Afhankelijk van de praktijktests:
+1. Problemen uit de hardwaretest oplossen: prestaties, geheugen, Safari/iOS, Android.
+2. Vertalingen van de nieuwere schermen (FR/DE/EN).
+3. De Windows-EXE en de Linux AppImage/DEB voor 10.0 bouwen met de bestaande workflow.
+4. Seinen op L50A.
+5. Kleinere ontbrekende punten uit deze lijst als de eigenaar ze voor 10.0.0 vereist, bijvoorbeeld de HLE 19 of
+   stoelnummers.
+
+De grote ontbrekende onderdelen passen niet in een release candidate zonder grote nieuwe functionaliteit:
+- wereldwissel tijdens het rijden;
+- herbouw van 14 internationale stations;
+- treinspecifieke geluidsopnames;
+- TAA, cascaded shadow maps en volumetrische wolken.
+
+Daarvoor moet de eigenaar beslissen: als bekende beperking in 10.0.0, of in een latere versie.

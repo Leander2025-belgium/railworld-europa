@@ -119,6 +119,11 @@ test('9.7.1 één versiebron: package.json = game = platformserver = desktop = w
   assert.equal(J('platform-server/package.json').version, V); assert.equal(J('platform/desktop/package.json').version, V); assert.equal(J('website/build.json').version, V.replace(/\.0$/, '')); // website toont de korte versie (version-sync)
   const cfgSrc = fs.readFileSync(new URL('../platform-server/src/config.mjs', import.meta.url), 'utf8'); assert.ok(/version: PKG_VERSION/.test(cfgSrc) && !/version: '\d/.test(cfgSrc)); // serverversie komt uit zijn package.json
   const sw = fs.readFileSync(new URL('../sw.js', import.meta.url), 'utf8'); assert.ok(sw.includes("crypto.subtle.digest('SHA-256'") && sw.includes('x-sha256'));
+  /* 10.0 RC: geen vaste versienummers meer in het diagnoserapport (F4), de serverbanner en de coverage-kop */
+  const uiSrc = fs.readFileSync(new URL('../src/ui/ui.js', import.meta.url), 'utf8'); assert.ok(/return \{ version: VERSION, time:/.test(uiSrc) && !/version: '\d/.test(uiSrc));
+  const srvSrc = fs.readFileSync(new URL('../server.mjs', import.meta.url), 'utf8'); assert.ok(srvSrc.includes('RailWorld Europe ${PKG_VERSION}') && !/RailWorld Europe \d/.test(srvSrc));
+  assert.ok(!/RailWorld Europe \d/.test(fs.readFileSync(new URL('../tools/coverage.mjs', import.meta.url), 'utf8')));
+  assert.ok(fs.readFileSync(new URL('../website/nl/index.html', import.meta.url), 'utf8').includes('v' + V.replace(/\.0$/, '') + '</p>'));
 });
 test('9.7.1 Tunnels 4.0: geen stationsgebouw aan een tunnelmond (Best, Delft Campus, Campocologno)', async () => {
   const { portalFreeX } = await import('../src/stations/stations.js');

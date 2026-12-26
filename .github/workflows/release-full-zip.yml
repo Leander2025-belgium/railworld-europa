@@ -61,4 +61,8 @@ jobs:
               echo "# Windows (PowerShell): cmd /c copy /b RAILWORLD-EUROPE-$V-FULL.zip.part00+RAILWORLD-EUROPE-$V-FULL.zip.part01 RAILWORLD-EUROPE-$V-FULL.zip"; echo '```'; } >> "$RUNNER_TEMP/notes.md"
             cat "$F".part?? | sha256sum | cut -d' ' -f1 | grep -qx "$(cut -d' ' -f1 "$F.sha256")" || { echo "delen samengevoegd ≠ ZIP"; exit 1; }
           fi
+          # 10.0: installatiescripts (samenvoegen + SHA-256 + uitpakken + manifestcontrole) en handleidingen als losse bestanden
+          for x in tools/release/railworld-installeren-macos.command tools/release/railworld-installeren-windows.bat tools/release/railworld-installeren.ps1 tools/release/railworld-installeren.sh INSTALL.md docs/TESTPROCEDURE-10.0.md; do [ -f "$x" ] && ASSETS+=("$x"); done
+          { echo; echo "**Eenvoudig installeren:** zet de delen, het .sha256-bestand en het installatiescript voor je systeem in één map en start het script (zie INSTALL.md):";
+            echo "macOS \`railworld-installeren-macos.command\` · Windows \`railworld-installeren-windows.bat\` + \`railworld-installeren.ps1\` · Linux \`railworld-installeren.sh\`."; } >> "$RUNNER_TEMP/notes.md"
           gh release create "$TAG" "${ASSETS[@]}" --target "$SHA" "${VIS[@]}" --title "RAILWORLD EUROPE $V — FULL ($(date -u +%Y-%m-%d))" --notes-file "$RUNNER_TEMP/notes.md"

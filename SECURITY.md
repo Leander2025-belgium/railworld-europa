@@ -1,4 +1,17 @@
-# Beveiliging — RailWorld Europe 9.7 (in ontwikkeling)
+# Beveiliging — RailWorld Europe (10.0.0-rc.1; secties per versie)
+
+## 10.0.0-rc.1
+Aan het beveiligingsmodel van het platform veranderde in 10.0 niets.
+- Er zijn geen nieuwe server-endpoints, geen nieuwe geheimen en geen wijzigingen aan accounts, licenties of betalingen.
+- Echte betalingen en bestellingen blijven uit tot de eigenaar ze opent.
+- Multiplayer blijft standaard uit (`MP_ENABLED=0`).
+- De private ondertekeningssleutel zit niet in de client of de ZIP: gecontroleerd met een zoekactie op private sleutels en
+  `.env`-bestanden in het uitgepakte ZIP en met de e2e-controle `platform-server/test/e2e-desktop95.mjs`.
+- Nieuw zijn alleen de lokale installatiescripts (`tools/release/`). Die lezen en schrijven uitsluitend in hun eigen map,
+  doen geen netwerkverzoeken en wijzigen geen systeeminstellingen. Op macOS halen ze alleen de quarantainemarkering van de
+  uitgepakte map. Op Windows gebruiken ze `-ExecutionPolicy Bypass`, alleen voor die ene uitvoering.
+
+## 9.7
 
 Uitgebreide beveiligingsdocumentatie van het platform: `docs/SECURITY-94.md` en `docs/SECURITY-AUDIT-95.md`.
 Dit bestand somt op wat 9.7 aan de beveiliging verandert.

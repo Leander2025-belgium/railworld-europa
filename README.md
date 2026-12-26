@@ -1,18 +1,34 @@
-# RAILWORLD EUROPE 9.8 — REALISM & IMMERSION
+# RAILWORLD EUROPE 10.0.0-rc.1 — NEXT GENERATION (release candidate)
+
+**Status:** release candidate op branch `next-generation-100`, voor praktijktests door de eigenaar.
+De stabiele herstelversie blijft **9.8** op `main` (tag `v9.8.0`). 10.0 is nog niet gemerged en staat nog niet op de productieserver.
 
 ## Download
-**Officiële repository:** https://github.com/Leander2025-belgium/railworld-europa
-**Volledige game (één bestand):** https://github.com/Leander2025-belgium/railworld-europa/releases/latest/download/RAILWORLD-EUROPE-9.4-FULL.zip
-(Gebouwd en geverifieerd door de workflow "Release: full ZIP"; zie `DEVELOPMENT.md`.) macOS-installatie: `INSTALL-macOS.md`.
+- **Repository:** https://github.com/Leander2025-belgium/railworld-europa
+- **10.0.0-rc.1:** staat als **concept-release** op GitHub, niet openbaar. Alleen accounts met schrijfrechten op de repository
+  zien hem. Het ZIP is groter dan 2 GiB en staat daarom in twee delen (`.part00`, `.part01`) met een `.sha256`-bestand.
+- Download de installatiescripts uit `tools/release/` mee. Ze voegen de delen samen en controleren alles.
+  Uitleg per systeem: **`INSTALL.md`** (macOS, Windows, Linux).
+- Er is bewust geen openbare downloadlink: de eigenaar beslist zelf over distributie en licenties. Een GitHub-release is geen
+  beveiligde betaalde download.
 
-## Installatie en starten
-1. Pak **`RAILWORLD-EUROPE-9.4-FULL.zip`** uit (één bestand, het volledige spel met alle routes, stations, treinen, texturen, geluiden en wereldpakketten). macOS: zie **INSTALL-macOS.md** (dubbelklik daarna `start-macos.command`).
-2. Of handmatig: open een terminal in de uitgepakte map en start `python3 -m http.server 8080`.
-3. Open http://localhost:8080/ in een recente Chromium-, Firefox- of Safari-browser. Safari is niet getest.
-4. Optioneel: het Control Center met de live-API start je met `node server.mjs 8080` (Node 18+), daarna http://localhost:8080/tools/control/.
-5. Tests: `npm test` (Node 22). Voor de e2e-tests in `tests/e2e/` heb je Playwright + Chromium nodig (zie TESTS.md).
+## Installatie en starten (kort)
+1. Download `RAILWORLD-EUROPE-10.0.0-rc.1-FULL.zip.part00`, `.part01` en `.sha256` in één map.
+2. Zet het installatiescript voor je systeem in diezelfde map:
+   - macOS: `railworld-installeren-macos.command`;
+   - Windows: `railworld-installeren-windows.bat` + `railworld-installeren.ps1`;
+   - Linux: `railworld-installeren.sh`.
+3. Start het script. Het voegt de delen samen, controleert de SHA-256 en pakt uit. Daarna controleert het elk bestand
+   tegen `MANIFEST-SHA256.txt`.
+4. Start het spel met `start-macos.command`, `start-windows.bat` of `start-linux.sh`, of met `node server.mjs 8080`.
+   Open daarna http://localhost:8080/. Node.js 18 of nieuwer wordt aanbevolen. Zonder Node start het spel via Python 3,
+   maar dan zonder Control Center.
+5. Praktijktest op je eigen hardware: **`docs/TESTPROCEDURE-10.0.md`**.
+6. Wat af is, wat gedeeltelijk af is en wat ontbreekt: **`docs/STATUS-10.0.md`**.
+7. Testresultaten in de ontwikkelcontainer: `docs/tests-10.0/TESTREPORT-10.0.md`.
+8. Wijzigingen: `CHANGELOG.md`. Tests: `npm test` (Node 22). Voor de e2e-tests in `tests/e2e/` heb je Playwright en Chromium nodig (zie `TESTS.md`).
 
-## Nieuw in 9.8 — Realism & Immersion (branch `realism-immersion-98`, nog niet gemerged; geen publieke 9.8-ZIP)
+## Nieuw in 9.8 — Realism & Immersion (stabiele herstelversie op `main`, tag `v9.8.0`)
 - **Graphics (nieuwe generatie, vergelijking 9.7.1 ↔ 9.8 in `docs/visual-9.8/`):**
   - nieuwe Blender-modellen voor NMBS M7, NMBS AM08 Desiro en DB ICE 3neo (3 detailniveaus, echte raamopeningen, draaistellen, gebakken AO);
   - ingerichte perrons (banken, vuilnisbakken, vitrines, infomonitors, wachthuisjes, geleidelijnen, lichtlijnen);

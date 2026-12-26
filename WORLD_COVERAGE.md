@@ -1,6 +1,6 @@
-# WORLD COVERAGE — RailWorld Europe 9.0 (in ontwikkeling)
+# WORLD COVERAGE — RailWorld Europe 10.0.0-rc.1
 
-Automatisch gegenereerd met `node tools/coverage.mjs --md` uit de echte routebestanden (2026-12-10).
+Automatisch gegenereerd met `node tools/coverage.mjs --md` uit de echte routebestanden (2026-12-26).
 Alleen **speelbare** routes tellen (gegenereerd, met dienstregeling en standaardtrein). Routeringsgrafen zonder route tellen niet.
 
 ## Totaal
@@ -8,18 +8,18 @@ Alleen **speelbare** routes tellen (gegenereerd, met dienstregeling en standaard
 |---|---|
 | Speelbare routes | 175 |
 | Spoor-km (som van routelengtes, incl. ±2 km uitloop per kopstation) | 26.148 |
-| Unieke stations op speelbare routes | 3.010 |
+| Unieke stations op speelbare routes | 3.014 |
 | Landen met speelbare routes | 15 (AT, BE, CH, CZ, DE, DK, ES, FR, GB, HU, IT, LU, NL, PL, SE) |
 | Doorlopende reizen (meerdere routes zonder hoofdmenu) | 11 |
-| Treintypes in de catalogus | 76 (waarvan 16 9.0-varianten op een gedeelde vormfamilie) |
-| Netwerkcomponenten (routes verbonden via overstapstations) | 15; grootste: 139 routes, 17.836 km, 12 landen |
+| Treintypes in de catalogus | 196 (waarvan 136 9.0-varianten op een gedeelde vormfamilie) |
+| Netwerkcomponenten (routes verbonden via overstapstations) | 17; grootste: 137 routes, 17.667 km, 12 landen |
 
 ## Netwerkcomponenten
 Het net is **niet** volledig samenhangend. Losse delen ontstaan waar de echte verbindingslijn (nog) geen speelbare route is of de OSM-graaf een gat heeft.
 
 | Routes | km | Landen | Routes (kleine delen) |
 |---|---|---|---|
-| 139 | 17.836 | AT, BE, CH, CZ, DE, DK, FR, HU, IT, LU, NL, SE |  |
+| 137 | 17.667 | AT, BE, CH, CZ, DE, DK, FR, HU, IT, LU, NL, SE |  |
 | 8 | 1.895 | PL | warszawa-krakow, warszawa-gdansk, warszawa-poznan, wroclaw-krakow, poznan-wroclaw, krakow-przemysl, rzepin-poznan, lodz-warszawa |
 | 4 | 1.253 | ES | madrid-zaragoza, madrid-valencia, madrid-cordoba, zaragoza-tarragona |
 | 2 | 907 | FR | paris-bordeaux, paris-rennes |
@@ -34,6 +34,8 @@ Het net is **niet** volledig samenhangend. Losse delen ontstaan waar de echte ve
 | 2 | 190 | ES, FR | perpignan-figueres, sete-perpignan |
 | 1 | 184 | ES | madrid-valladolid |
 | 1 | 181 | HU | budapest-miskolc |
+| 1 | 112 | AT | semmering |
+| 1 | 56 | DE | erkner-frankfurt-oder |
 
 ## Per land
 Km van grensroutes is verdeeld naar het aandeel stations per land.
@@ -41,7 +43,7 @@ Km van grensroutes is verdeeld naar het aandeel stations per land.
 | Code | Land | Routes (incl. grensroutes) | km | Stations |
 |---|---|---|---|---|
 | AT | Oostenrijk | 11 | 1.106 | 177 |
-| BE | België | 19 | 1.417 | 207 |
+| BE | België | 19 | 1.417 | 211 |
 | CH | Zwitserland | 15 | 1.092 | 231 |
 | CZ | Tsjechië | 8 | 943 | 194 |
 | DE | Duitsland | 54 | 7.320 | 1009 |

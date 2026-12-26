@@ -1,4 +1,6 @@
-# COMPLETION REPORT — RAILWORLD EUROPE 9.0 — BEYOND REALITY (tussenstand; nog niet "Complete Edition")
+# COMPLETION REPORT — RAILWORLD EUROPE 9.0 — BEYOND REALITY (tussenstand; nog niet "Complete Edition") (historisch)
+
+> Historisch document van 9.0. Actuele status van 10.0.0-rc.1: `docs/STATUS-10.0.md`.
 
 Dit rapport legt elk punt van de opdracht "9.0 — Final Completion — No Compromise" naast wat er echt is opgeleverd.
 

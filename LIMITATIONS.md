@@ -1,4 +1,23 @@
-# Bekende beperkingen – RAILWORLD EUROPE 9.8 (`main`, tag `v9.8.0`; oudere secties onderaan)
+# Bekende beperkingen – RAILWORLD EUROPE (10.0.0-rc.1; oudere secties onderaan)
+
+## 10.0.0-rc.1
+Het volledige overzicht staat in **`docs/STATUS-10.0.md`**: volledig af, gedeeltelijk af of ontbrekend, per afgesproken
+onderdeel. De belangrijkste beperkingen:
+- **Niets is op echte hardware getest.** Er zijn geen FPS-metingen op een MacBook Air of HP ProBook, en iOS Safari en
+  Android Chrome zijn alleen in emulatie getest. Alle metingen komen uit headless Chromium met SwiftShader-softwarerendering.
+- **Seamless World:** een wereldwissel terwijl de trein rijdt (zonder halte) is nog niet gebouwd. Losse routes uit het menu
+  gebruiken nog een laadscherm.
+- **Treinmodellen:** het zijn eigen, benaderende Blender-modellen zonder bouwtekeningen. Deuren, pantografen en
+  koppelingen zijn procedureel. Er zijn geen vuil- of slijtagetexturen per model.
+- **Geluid:** de treinspecifieke klank komt uit modelparameters, niet uit opnames van het echte treintype.
+- **Reisplanner:** internationale doorgaande treinen tussen routes (Eurostar Amsterdam–Brussel, ICE Amsterdam–Frankfurt)
+  zitten niet in het netwerk. Daardoor geeft de planner veel overstappen.
+- **Dienstregelingen:** de gratis gtfs.de-feed is onvolledig. De licenties van iRail en gtfs.de moeten vóór commerciële
+  verkoop schriftelijk bevestigd worden.
+- **Rendering:** geen cascaded shadow maps, geen volumetrische wolken met eigen schaduw, geen TAA. WebGPU is overdag 4–20 %
+  lichter dan WebGL2.
+
+## Beperkingen van 9.8 (`main`, tag `v9.8.0`)
 
 ## Open voor 9.9 (resterende beperkingen van 9.8)
 

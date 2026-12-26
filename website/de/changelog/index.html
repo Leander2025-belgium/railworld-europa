@@ -7,8 +7,510 @@
 <a class="skip" href="#main">↓</a>
 <header class="top"><a class="brand" href="/de/"><img src="/assets/icon.svg" alt="" width="28" height="28"><span>RailWorld Europe</span></a>
 <nav class="main-nav" aria-label="menu"><a href="/de/">Start</a><a href="/de/play/">Online spielen</a><a href="/de/routes/">Strecken</a><a href="/de/trains/">Züge</a><a href="/de/downloads/">Downloads</a><a href="/de/news/">Neuigkeiten</a><a href="/de/manual/">Handbuch</a><a href="/de/support/">Support</a><a href="/de/status/">Serverstatus</a></nav><div class="langs"><a href="/nl/changelog/" hreflang="nl" lang="nl">NL</a><a href="/en/changelog/" hreflang="en" lang="en">EN</a><a href="/fr/changelog/" hreflang="fr" lang="fr">FR</a><a href="/de/changelog/" hreflang="de" lang="de" aria-current="true">DE</a></div><a class="btn small account-link" href="/de/account/">Konto</a></header>
-<main id="main"><section class=""><h1>Änderungen</h1><p class="small">Die Änderungsliste wird auf Niederländisch geführt.</p><div class="md" lang="nl"><h3>9.7 – THE LIVING RAILWAY REVOLUTION (branch <code>living-railway-97</code>, in ontwikkeling; geen publieke volledige ZIP)</h3>
-<p>Voortgang per onderdeel: <code>docs/PROGRESS-97.md</code>. Niet naar <code>main</code> gemerged zonder toestemming van de eigenaar.</p>
+<main id="main"><section class=""><h1>Änderungen</h1><p class="small">Die Änderungsliste wird auf Niederländisch geführt.</p><div class="md" lang="nl"><h3>10.0.0-rc.1 – NEXT GENERATION (release candidate; branch <code>next-generation-100</code>; nog <strong>niet</strong> gemerged, geen productie-update)</h3>
+<p>Alles hieronder is gebouwd en in de ontwikkelcontainer getest (headless Chromium, <strong>SwiftShader-softwarerendering</strong>, geen</p>
+<p>echte GPU of Mac). Details, metingen en eerlijke beperkingen per onderdeel staan in <code>docs/*-10.0.md</code>. Testverslag:</p>
+<p><code>docs/tests-10.0/TESTREPORT-10.0.md</code>.</p>
+<p><strong>Rendering</strong> (<code>docs/RENDERING-10.0.md</code>)</p>
+<ul>
+<li>Natte reflecties (SSR) en bewegingsonscherpte, in WebGL2 en WebGPU.</li>
+<li>Fysisch treinglas (IOR 1,52 + clearcoat).</li>
+<li>Regendruppelrimpels in plassen en opspattend water bij de wielen.</li>
+<li>Volumetrische lichtkegels van straatlantaarns.</li>
+<li>Nachthemel: de maan met echte positie en fase, sterren en Melkweg volgens de sterrentijd.</li>
+<li>Betere schaduwen zonder extra draw calls.</li>
+<li>Variabele mist en lichtbalans.</li>
+<li>WebGPU-nachtpariteit.</li>
+</ul>
+<p><strong>Performance</strong> (<code>docs/PERFORMANCE-10.0.md</code>)</p>
+<ul>
+<li>Zware stationsscène (deterministische benchmark): ruim 40 % minder draw calls en ongeveer 55 % minder driehoeken dan</li>
+</ul>
+<p>  9.8. De eis was minstens 30 %. Meetwaarden staan in het verslag.</p>
+<ul>
+<li>Boom-LOD op camera-afstand.</li>
+<li>Stationsbatching.</li>
+<li>Culling van het wegverkeer.</li>
+</ul>
+<p><strong>Seamless World</strong> (<code>docs/SEAMLESS-10.0.md</code>)</p>
+<ul>
+<li>Bij een doorgaande dienst wordt het volgende deel op de achtergrond opgebouwd. De wissel gebeurt zonder laadscherm.</li>
+<li>Er is één gedeelde renderer.</li>
+<li>Routegrenzen binnen een samengesteld tracé zijn op volle snelheid getest.</li>
+</ul>
+<p><strong>Train Experience 5.0</strong> (<code>docs/TRAINS-10.0.md</code>)</p>
+<ul>
+<li>Blender-pijplijn met LOD0/1/2 en manifest met SHA-256.</li>
+<li>Nieuwe of vernieuwde modellen:</li>
+<ul>
+<li>Eurostar e320, HLE 18, Taurus-familie;</li>
+<li>AM96, AM80, ICNG, VIRM, ICE T, ICE 4, TGV Duplex, M6;</li>
+<li>Vectron.</li>
+</ul>
+<li>Referentiefoto&#39;s van Commons. Hun licentie is gecontroleerd en ze zitten niet in de ZIP.</li>
+<li>Interieurkit met stoelen per klasse, bagagerekken en lichtlijnen.</li>
+<li>Reizigers met gezicht, handen en bagage.</li>
+<li>Cabinekit met machinistenstoel, plafondpaneel en daglicht.</li>
+</ul>
+<p><strong>Sound Engine 3.0</strong></p>
+<ul>
+<li>Eigen omvormerklank per treintype, deurwaarschuwing per vervoerder en hoorn per land.</li>
+<li>Dit zijn modelparameters, geen opnames.</li>
+</ul>
+<p><strong>Premium Belgium / Station Experience 5.0</strong> (<code>docs/PREMIUM-BELGIUM-10.0.md</code>)</p>
+<ul>
+<li>Betreedbare stationshallen in Gent-Sint-Pieters, Brussel-Zuid en Brugge. Elke hal heeft:</li>
+<ul>
+<li>kolommen, daglichtkap, glasgevels en schuifdeuren;</li>
+<li>roltrap, lift en café.</li>
+</ul>
+<li>Dynamische stationsverlichting.</li>
+<li>Eigen stationsgeluid.</li>
+<li>Personeel en openingsuren. De openingsuren zijn geschat.</li>
+<li>Premium Oostende:</li>
+<ul>
+<li>betreedbare hal in het historische gebouw;</li>
+<li>busstation, taxi, fietsen, plein en haven;</li>
+<li>Kusttramhalte;</li>
+<li>deur-tot-trein-planner.</li>
+</ul>
+<li>Belgian Railway 5.0 op Oostende–Brussel:</li>
+<ul>
+<li>echte 3e en 4e sporen uit OSM;</li>
+<li>geluidsschermen;</li>
+<li>echte haltes: Maria-Aalter, Hansbeke, Landegem en Drongen.</li>
+</ul>
+</ul>
+<p><strong>Passenger Experience 3.0</strong></p>
+<ul>
+<li>Rijtuig- en zitplaatskeuze volgens de echte samenstelling.</li>
+<li>Reservering alleen voor producten die in werkelijkheid reserveren.</li>
+<li>Begeleiding in de trein.</li>
+<li>Reizigers gaan zitten zodra er na het uitstappen plaatsen vrijkomen.</li>
+</ul>
+<p><strong>Europese dienstregelingen offline</strong> (<code>docs/TIMETABLES-RAILPHONE-10.0.md</code>)</p>
+<ul>
+<li>Echte dienstregelingen:</li>
+<ul>
+<li>DE: gtfs.de, 45 routes;</li>
+<li>BE: iRail, 16 routes plus de Belgische kant van grensroutes;</li>
+<li>NL: OVapi.</li>
+</ul>
+<li>De importeur koppelt stations via meerdere ouderhaltes en op naam.</li>
+<li>Treinen die de route verlaten, eindigen daar. Ze rijden niet als spooktrein door.</li>
+<li>Bij een onvolledige fernverkehrfeed blijven de gegenereerde ICE/IC-lijnen staan. Ze zijn gemarkeerd als gegenereerd.</li>
+<li>Heropbouwen: <code>tools/import/import_all100.sh</code>.</li>
+</ul>
+<p><strong>RailPhone 3.0: reisplanner voor heel Europa (offline)</strong></p>
+<ul>
+<li>Connection Scan over alle 175 routes.</li>
+<li>Overstappen tussen routes, met minimaal 4 minuten overstaptijd.</li>
+<li>Wandelverbindingen tussen nabije stations.</li>
+<li>Opties met minder overstappen.</li>
+<li>Bronvermelding in de app.</li>
+<li>Amsterdam–München loopt over de bestaande speelbare lijnen, via Brussel en Köln.</li>
+<li>Dezelfde trein die over een routegrens doorrijdt, telt niet als overstap.</li>
+</ul>
+<p><strong>Treindienstleiding – stabiliteit</strong></p>
+<ul>
+<li>Drie impasses opgelost. Ze kwamen aan het licht door de echte dienstregelingen:</li>
+<ul>
+<li>doorrijdende trein met een uitrijweg vóór het inrijsein;</li>
+<li>inhaalwacht terwijl de snelle trein zelf vaststaat;</li>
+<li>trein die in de wisselzone verschijnt.</li>
+</ul>
+<li>Lange reizen van 4 uur: 0 roodseinpassages en 0 lange blokkades.</li>
+<li>Foute UIC-codes in 6 routebestanden geven geen onmogelijke overstappen meer (overstapgroepen liggen &lt; 3 km uit elkaar).</li>
+<li>Vier extra oorzaken van lange blokkades (QA RC, 175 routes):</li>
+<ul>
+<li>Brussel-Zuid: de langst wachtende trein vertrekt nu eerst wanneer meerdere treinen tegelijk aan hun uitrijsein staan. Vroeger werd één trein 7 keer na elkaar overgeslagen.</li>
+<li>Inhalen (Fulda–Hannover): een trage trein wacht alleen als de snelle trein binnen 8 minuten aankomt. De berekening telt nu ook de geplande haltes van de snelle trein mee. Vroeger wachtte de trage trein tot 15 minuten op een ICE die nog 12 minuten in Göttingen stond.</li>
+<li>Seinplaatsing: het inrijsein ligt nooit meer vóór het uitrijsein van het vorige station (Magdeburg-Buckau ↔ Hbf, + 1 route). Zo&#39;n bloksectie met negatieve lengte gaf een wederzijdse blokkade.</li>
+<li>AI-machinist op steile afdalingen: hij plant met het werkelijke maximum van de bedrijfsrem (luchtrem + elektrische rem − helling), en de oude ondergrenzen gelden alleen nog als de trein die ook echt haalt. Volstaat de volle bedrijfsrem gemeten niet om vóór een stoppunt (&lt; 300 m) te stoppen, dan gebruikt de AI de noodrem. Aanleiding: een goederentrein van 689 t op 3,5 % bij Ronco Scrivia (Milano–Genova) kroop door rood, omdat de elektrische rem bij lage snelheid wegviel en de G-luchtrem traag opbouwde. Andere treinen rijden ongewijzigd: Brussel–Keulen gaf een identieke simulatie.</li>
+<li>Bernina: de Bernina Express rijdt met ABe 8/12 Allegra in plaats van Ge 4/4 III + panoramarijtuigen. De Ge 4/4 III rijdt niet op de Berninalijn (7 %, 1000 V DC) en bleef in het spel op de helling staan.</li>
+</ul>
+<li>Lokale treinen: 367 S-Bahn-, RE-, RB- en Sprinterlijnen in 36 dienstregelingen hadden hogesnelheidsmaterieel gekregen door een terugval in de import. Ze krijgen nu passend regionaal materieel per land (<code>tools/import/local_stock100.py</code>, ook in <code>gtfs_import.py</code>).</li>
+<li>Adhesie: 16 treinvarianten van 9.0 hadden een verkeerd berekende adhesieverhouding (trekkracht / gewicht in plaats van het aandeel gewicht op aangedreven assen). Ze stonden daardoor stil op hellingen. Nu erven ze de waarde van hun basistype (<code>tools/trains90.mjs</code>).</li>
+</ul>
+<p><strong>Verkeersleiding</strong> (<code>src/traffic/control100.js</code>)</p>
+<ul>
+<li>Aansluitingen bewaken: een trein wacht op een vertraagde aanvoertrein, tot 3, 5 of 10 minuten (de laatste trein van de dag).</li>
+<li>Vertragingsbeheer: een trein die zwaar vertraagd is, keert eerder om.</li>
+<li>Meldingen in het spel en in het dispatcherscherm.</li>
+</ul>
+<p><strong>Overig</strong></p>
+<ul>
+<li>NS ICNG: het rijtuigmodel had geen LOD0-carrosserie, omdat overlappende ramen de Blender-boolean braken. Het model is opnieuw gebouwd. De bouwstraat kort overlappende ramen nu in en valt veilig terug. Er is een regressietest bij gekomen (<code>tests/glbbody100.test.mjs</code>).</li>
+<li>HUD: de klimaatchip verschijnt alleen bij mist, met de klimaatregeling uit, of op expertniveau. Zo past de HUD weer op 1024×600.</li>
+<li>Tests: cj971, seamless100 en mem971 starten de echte ICE uit de gtfs.de-dienstregeling via <code>tests/e2e/realice100.cjs</code>. Op de dienstdag rijden de ICE&#39;s naar München via Köln Messe/Deutz, dus ze komen pas bij Siegburg/Bonn op de route. sound98 meet langer, omdat de trein in de dichtere echte dienstregeling langer aan het uitrijsein wacht. Geen enkel criterium is versoepeld.</li>
+<li>Wind in de treinfysica.</li>
+<li>Cabineklimaat en aanslag op de voorruit.</li>
+<li>HUD-niveaus.</li>
+<li>Wegverkeer staat naast de weg en zweeft niet meer.</li>
+<li>Versie: <code>10.0.0-rc.1</code>.</li>
+</ul>
+<p><strong>Bekende beperkingen</strong> (zie de documenten)</p>
+<ul>
+<li>Geen hardwaremetingen: MacBook Air en HP ProBook zijn niet getest, en FPS onder SwiftShader is niet representatief.</li>
+<li>Een wereldwissel terwijl de trein rijdt (zonder halte) is nog niet gebouwd.</li>
+<li>Stoelnummers zijn niet zichtbaar op de 3D-stoelen. Er is geen sectoraanduiding op het perron.</li>
+<li>Op de parallelle sporen L50A staan geen seinen.</li>
+<li>Beweegbare bruggen in Oostende zijn niet geanimeerd.</li>
+<li>De gratis gtfs.de-feed is onvolledig. De licenties van iRail en gtfs.de moeten vóór de commerciële verkoop schriftelijk</li>
+</ul>
+<p>  bevestigd worden. Betalingen blijven uit.</p>
+<h3>9.8 – REALISM &amp; IMMERSION (met toestemming van de eigenaar naar <code>main</code> gemerged op 2026-12-22, tag <code>v9.8.0</code>; geen productie-update, volledige ZIP alleen als concept-release)</h3>
+<h4>Uitlevering</h4>
+<ul>
+<li><strong>Routegegevens-update zonder volledige release</strong> (<code>tools/routedata/routedata.mjs</code>, workflow &quot;Routegegevens: pakket&quot;,</li>
+</ul>
+<p>  <code>deploy/scripts/route-data-update.sh</code>): later geïmporteerde OSM-routes worden als klein, met SHA-256 gecontroleerd pakket</p>
+<p>  geïnstalleerd, op de server als nieuwe, terugdraaibare release. Alleen routebestanden en het pakketmanifest zijn toegestaan.</p>
+<p>  Database, sleutels en saves worden niet aangeraakt. Uitleg: <code>docs/UPDATE-98.md</code> §5.</p>
+<ul>
+<li>Workflow &quot;Release: full ZIP&quot;: te bouwen vanaf een tag of commit (<code>ref</code>) en standaard als <strong>concept</strong> (draft), dus niet openbaar.</li>
+<li>De OSM-importworkflow draait nooit meer op <code>main</code>.</li>
+<li>9.7.1 blijft als volledige herstelversie beschikbaar: tag <code>v9.7.1</code> en branch <code>continuous-journey-971</code>.</li>
+</ul>
+<p>Testresultaten en beelden: <code>docs/tests-9.8/</code> en <code>TESTS.md</code>. Alles hieronder is gebouwd en getest. Waar iets een model of een</p>
+<p>benadering is (en geen meting of opname), staat dat er uitdrukkelijk bij.</p>
+<p><strong>Sound Engine 2.0</strong> (<code>src/audio/soundEngine2.js</code>, <code>acoustics.js</code>, <code>samples.js</code>)</p>
+<ul>
+<li>Geluid per aandrijving en treintype:</li>
+<ul>
+<li>tractiemotor/omvormer (IGBT, GTO, gelijkstroom, diesel, stoom);</li>
+<li>compressor (zuiger, schroef);</li>
+<li>ventilatoren, remmen en deuren.</li>
+</ul>
+<li>De toonhoogtes zijn een model op basis van het aandrijvingstype, geen opname per treintype.</li>
+<li>Spoorgeluid uit echte routegegevens:</li>
+<ul>
+<li>puntstukken van echte wissels: overloopwissels, zijspooraansluitingen en (nieuw) OSM-wissels in het hoofdspoor;</li>
+<li>geïsoleerde lassen bij seinen;</li>
+<li>voegen alleen op lijnen tot 80 km/u (aanname: langgelaste spoorstaven daarboven);</li>
+<li>bruggen.</li>
+</ul>
+<li>Doppler voor AI-treinen, berekend uit de verandering van de afstand.</li>
+<li>Akoestiek in tunnel, station, cabine en rijtuig (convolutie). Regen, wind en onweer.</li>
+<li>Audiostreaming: opnames worden geladen wanneer ze nodig zijn en vrijgegeven na 90 s zonder gebruik.</li>
+<li>Opnames:</li>
+<ul>
+<li>8 nieuwe opnames van Wikimedia Commons (18 in totaal), allemaal CC0, PD of CC BY; geen share-alike.</li>
+<li><code>tools/audio/verify_licenses.py</code> controleert automatisch licentie, auteur en SHA-256. De workflow <code>audio-license-verify.yml</code> controleert ook online.</li>
+<li>Laatste run op de branch: geslaagd, 18 opnames, 0 problemen.</li>
+</ul>
+<li>Fragmentkeuze: de gebruikte fragmenten zijn gekozen op signaalanalyse, niet door te luisteren.</li>
+</ul>
+<p><strong>Passenger Engine 3.0</strong> (<code>src/passengers/demand.js</code>, <code>doorFlow.js</code>, <code>ledger.js</code>, <code>crowd.js</code>, <code>people.js</code>)</p>
+<ul>
+<li>Vraagmodel per uur, dagtype (werkdag/weekend), stationsgewicht, soort dienst en spitsrichting.</li>
+<li>Halteertijd per deur volgens het deurstroommodel:</li>
+<ul>
+<li>eerst uitstappen, dan instappen;</li>
+<li>deurbreedte, treden, bagage en drukte;</li>
+<li>wachtrijen en instaptempo per deur.</li>
+</ul>
+<li>Minimale overstaptijd: 60 s op hetzelfde perron, tot 360 s in een hoofdstation.</li>
+<li>Stationsdrukte volgt het uurprofiel. Verre stations worden minder vaak bijgewerkt.</li>
+<li>Animatie-LOD voor mensen. Gemeten in Node (CPU, 900 personen): 2,30 → 0,60 ms per frame.</li>
+<li>Het vraagmodel is een model; de parameters zijn niet uit tellingen van vervoerders geijkt.</li>
+</ul>
+<p><strong>Station Experience 2.0</strong> (<code>src/stations/experience98.js</code>)</p>
+<ul>
+<li>Werkende stationsklokken:</li>
+<ul>
+<li>nevenklok met verspringende minuutwijzer;</li>
+<li>Zwitserse stop-to-go-secondewijzer (58,5 s);</li>
+<li>ook op de stationsgebouwen (7.0).</li>
+</ul>
+<li>Vertrekborden tonen de verwachte tijd. Die is gesynchroniseerd met het verkeer: nooit vóór nu en niet vóór het einde van de halte.</li>
+<li>Automatische omroep in de lokale taal (BE: NL/FR/DE per gewest):</li>
+<ul>
+<li>binnenrijdende trein, vertrek en vertraging;</li>
+<li>afgeschafte trein en perronwijziging;</li>
+<li>doorrijdende trein, met het spoor erbij.</li>
+</ul>
+</ul>
+<p><strong>Railway Physics 3.0</strong> (<code>src/physics/physics98.js</code>, <code>trainPhysics.js</code>)</p>
+<ul>
+<li>Wielslip als kruipmodel in plaats van aan/uit:</li>
+<ul>
+<li>antislipregeling;</li>
+<li>koppelval bij serieschakelingsmotoren;</li>
+<li>herstel.</li>
+</ul>
+<li>Adhesiebenutting per aandrijfgeneratie (IGBT 0,99 … stoom 0,85).</li>
+<li>Adhesiegewicht: bij locgetrokken treinen het locgewicht; bij treinstellen volgt het de bezetting.</li>
+<li>Remleiding met voortplantingstijd: ep 0,15 s; anders 200/250 m/s.</li>
+<li>Trekkracht valt af boven vmax.</li>
+<li>Alle beveiligingssystemen (TBL1+, ETCS, PZB, …) ongewijzigd en getest.</li>
+</ul>
+<p><strong>Weather 3.0</strong> (<code>src/weather/weather.js</code>, <code>src/trains/windshield.js</code>)</p>
+<ul>
+<li>Spoorstaaftoestand:</li>
+<ul>
+<li>een vuilfilm bouwt op in droge periodes; de eerste regen is extra glad;</li>
+<li>ijzel bij ≤ 0 °C en natheid.</li>
+</ul>
+<li>Wheaterflow-velden via de Live Hub: neerslag, zicht, sneeuwhoogte en temperatuur.</li>
+<li>Druppels op de voorruit vloeien samen; de wisser laat een natte boog achter.</li>
+<li>Bestaand en behouden: sneeuwbedekking en mist/zicht.</li>
+</ul>
+<p><strong>Infrastructure 3.0</strong> (<code>tools/osm/trackside98.mjs</code>, <code>routeCore.js</code>, <code>infra.js</code>, <code>trackMesh.js</code>)</p>
+<ul>
+<li>Echte OSM-gegevens (ODbL), opgehaald via Overpass op een GitHub-runner (workflow <code>osm-trackside-import.yml</code>); de ontwikkelcontainer kan Overpass niet bereiken.</li>
+<li>Kilometerpalen (<code>railway=milestone</code>, <code>railway:position</code>) tonen de echte lijnkilometrering op hun echte plaats en spoorzijde.</li>
+<ul>
+<li>Parallelle lijnen met een eigen nummering worden in ketens gescheiden.</li>
+<li>Routes zonder (genoeg) OSM-palen houden de berekende paaltjes.</li>
+</ul>
+<li>Wissels (<code>railway=switch</code>):</li>
+<ul>
+<li>type: gewoon, Engels wissel, driewegwissel, …;</li>
+<li>elektrische aandrijving of handwisselbok;</li>
+<li>puntstukgeluid in het hoofdspoor.</li>
+</ul>
+<li>Dekking: zie <code>docs/infra/osm-trackside-report.json</code>.</li>
+</ul>
+<p><strong>Dynamic Events</strong> (<code>src/traffic/dynamic98.js</code>, <code>events.js</code>)</p>
+<ul>
+<li>Opvolgvertraging: een trein die voor rood wacht, krijgt een oorzaak, met de grondoorzaak doorgegeven langs de keten (defect, halte, sein).</li>
+<li>Nieuw: drukte-piek in een station. Meer instappers betekent via het deurstroommodel een langere halteertijd.</li>
+<li>Elke soort gebeurtenis is afzonderlijk uit te schakelen in de instellingen. De globale schakelaar en frequentie blijven.</li>
+</ul>
+<p><strong>Performance 4.0</strong> (<code>src/core/perf98.js</code>, <code>main.js</code>, <code>settings.js</code>)</p>
+<ul>
+<li>Automatisch beginprofiel uit wat de browser meldt: GPU-naam, geheugen, kernen, schermresolutie, mobiel, databesparing.</li>
+<ul>
+<li>Dit is een startpunt, geen meting.</li>
+<li>De bestaande dynamische resolutie en kwaliteitstrappen sturen daarna bij op gemeten frametijden.</li>
+</ul>
+<li>Geheugenbewaking:</li>
+<ul>
+<li>houdt JS-heap (alleen Chromium meldt die) en GPU-objecten tegen een budget;</li>
+<li>eerst worden ongebruikte opnames vrijgegeven, daarna gaat de kwaliteit één trap omlaag (afkoeltijd 30 s).</li>
+</ul>
+<li>Behouden: WebGPU en WebGL2, dynamische LOD, audiostreaming, animatie-LOD voor reizigers, smartphoneprofielen.</li>
+</ul>
+<p><strong>Graphics 9.8 – zichtbare kwaliteitsfase</strong> (vergelijkingsrapport: <code>docs/visual-9.8/</code>)</p>
+<p>Vijf gebieden, allemaal eigen werk; geen nieuwe externe assets of bibliotheken. Getest in WebGL2 en WebGPU (SwiftShader).</p>
+<ul>
+<li><strong>Treinmodellen in Blender</strong> (<code>tools/blender/spec98.mjs</code>, <code>train98.py</code>, <code>build98.mjs</code>; Blender 4.0, headless):</li>
+<ul>
+<li>NMBS M7 (stuurstand en rijtuig), NMBS AM08 Desiro (beide eindrijtuigen) en DB ICE 3neo (eind-, midden- en bistrorijtuig).</li>
+</ul>
+</ul>
+<p>    De ICE 3neo (<code>ice408</code>) had tot nu toe geen GLB-model en werd procedureel opgebouwd; nu heeft hij een eigen model.</p>
+<ul>
+<ul>
+<li>Maten en indeling (deuren, ramen, draaistellen, lichten, cabine-oog) komen uit de bestaande treingegevens;</li>
+</ul>
+</ul>
+<p>    Blender bouwt daarop de vorm: geloft koetsprofiel met neus per type, echte raamopeningen (boolean) met kozijnen en</p>
+<p>    verzonken glas, deurkaders en treeplanken, dakuitrusting (airco, pantograafplatform met isolatoren), onderbakken met</p>
+<p>    roosters, kabelgoten, balgen, koppeling, draaistellen (zijramen, asdozen, schroefveren, luchtveren, dempers,</p>
+<p>    remunits, schijfremmen) en ambient occlusion die in de vertexkleuren gebakken is.</p>
+<ul>
+<ul>
+<li>Drie detailniveaus per rijtuig: M7-stuurstand 70 470 / 7 494 / 1 006 driehoeken (9.7.1: 125 432 / 26 692 / 5 768),</li>
+</ul>
+</ul>
+<p>    AM08-eindrijtuig 69 266 / 7 538 / 954 (9.7.1: 34 672 / 8 284 / 5 500), ICE 3neo-eindrijtuig 58 842 / 6 206 / 818 (nieuw).</p>
+<p>    Het M7-model heeft dus mínder driehoeken dan in 9.7.1: de oude tessellatie was zwaar maar niet gedetailleerder; de</p>
+<p>    LOD1/LOD2 zijn 3,5–6× lichter. Bestanden: M7-stuurstand 3,4 MB → 1,4 MB.</p>
+<ul>
+<ul>
+<li>Zelfde GLB-formaat als de bestaande pijplijn (LOD0/1/2, WHEELSET, DOOR, extras, <code>KHR_mesh_quantization</code>); de livrei</li>
+</ul>
+</ul>
+<p>    blijft een vertexkleur, dus eigen livreien werken nog. Pantografen, deuren en lampen tekent het spel zoals voorheen.</p>
+<ul>
+<li><strong>Stations</strong> (<code>src/stations/furnish98.js</code>, voor elk station, dus ook Oostende, Brugge, Brussel-Zuid, Köln Hbf en</li>
+</ul>
+<p>  Frankfurt Hbf): om de 16 m een element in een vast ritme – dubbele bank, vuilnisbak met verlichte reclamevitrine,</p>
+<p>  infomonitor op paal (BE: met valideerautomaat), glazen wachthuisje op het onoverdekte deel, enkele bank. Geleidelijnen op</p>
+<p>  0,8 m van de perronrand, lichtlijnen onder de overkapping, botsvolumes voor alles; trapzones blijven vrij. Bestaande</p>
+<p>  liften, trappen, roltrappen en borden blijven.</p>
+<ul>
+<li><strong>Cabines</strong> (<code>src/trains/cab98.js</code>; M7, AM08, ICE 3neo/ICE 3): lessenaar met fijne korrel, aluminium sierlijsten,</li>
+</ul>
+<p>  schermranden met softkeys en zonnekappen, knoppenbanken met verlichte ringen, plafondconsole, ontwasemingsrooster langs de</p>
+<p>  voorruit, brandblusser, documentenhouder, voetsteun, antislipvloer; nachtgloed (amber led-strip, knopringen) die met de</p>
+<p>  cabinedimmer meegaat en een vullamp bij cabinelicht. De nieuwe knoppenbanken zijn decor; alle bestaande bediening</p>
+<p>  (hendels, schakelaars, wissers, zonnescherm, stoel) blijft werken zoals in 9.7.1.</p>
+<ul>
+<li><strong>Landschap en spoor:</strong></li>
+<ul>
+<li>terrein: macrovariatie op drie schalen (380/95/26 m) en een tweede textuurschaal, in GLSL én TSL (WebGPU);</li>
+<li>gras: fijnere textuur (256 px, ~150 halmen, zaadpluimen), dubbele dichtheid en polletjes in plaats van losse plukjes;</li>
+<li>hagen en houtwallen op perceelgrenzen (uit de landgebruiksraster), niet langs wegen of water;</li>
+<li>gevels: winkelpuien met luifels, gordijnen, luiken, bloembakken, regenstrepen, verwering en kleurspreiding per gebouw;</li>
+<li>water: eigen golf-normal map (vervangt de betonkaart), bewegend in beide renderers;</li>
+<li>spoorballast: grijze steenslag (de CC0-scan was bruin).</li>
+</ul>
+<li><strong>Kleur en licht:</strong> kleurcorrectie (contrast, verzadiging, mild vignet) nu ook in de profielen hoog, ultra en M4-kwaliteit,</li>
+</ul>
+<p>  met dezelfde waarden in WebGL2 en WebGPU.</p>
+<ul>
+<li><strong>Niet veranderd in deze fase:</strong> bovenleiding, bruggen, tunnels (verlichting bestond al), wissels; zie <code>LIMITATIONS.md</code>.</li>
+</ul>
+<h3>9.7.1 – CONTINUOUS JOURNEY &amp; STABILITY (tag <code>v9.7.1</code>; via de 9.8-merge in <code>main</code> opgenomen; geen publieke volledige ZIP)</h3>
+<p>Upgrade en terugdraaien: <code>docs/UPDATE-971.md</code>. Testresultaten en beelden: <code>docs/tests-9.7.1/</code>.</p>
+<ul>
+<li>Na de eerste merge gevonden: <code>data/packs/manifest.json</code> had een verouderde SHA-256 voor <code>src/passengers/trainPax.js</code> (Asset Streaming zou dat bestand weigeren). Manifest opnieuw gegenereerd; <code>tests/packs90.test.mjs</code> controleert nu ook het <code>core</code>-pakket.</li>
+</ul>
+<p><strong>Continuous Journey 2.0</strong> (<code>src/gameplay/through.js</code>, <code>serviceInfo.js</code>)</p>
+<ul>
+<li>Een dienst met een eindbestemming buiten de gekozen route wordt automatisch gepland over echte overstapstations.</li>
+</ul>
+<p>  Voorbeeld: Köln → Frankfurt → München.</p>
+<ul>
+<li>Kopstations (Frankfurt Hbf, München Hbf) splitsen de dienst in delen.</li>
+<li>Een onbereikbare bestemming wordt vóór de start gemeld. Er worden geen verbindingen verzonnen.</li>
+<li>Overgang naar het volgende deel tijdens de halte, met dezelfde trein:</li>
+<ul>
+<li>treinnummer, bestemming, fysica, energie en kilometerteller;</li>
+<li>rapport, reizigers met hun bestemming en de vertraging.</li>
+</ul>
+<li>Het volgende deel wordt vooraf geladen. Bewaren en laden midden in een samengestelde rit werkt.</li>
+<li>Destination Intelligence: één bron (<code>serviceInfo</code>) voor eindbestemming, speelbaar deel, overgang en gewijzigde bestemming, in alle weergaven.</li>
+<li>Fouten opgelost in de samengestelde dienstregeling (<code>continental.js</code>, <code>timetable.js</code>, <code>traffic.js</code>, <code>infra.js</code>).</li>
+</ul>
+<p>  Ze bestonden al in 9.7 en zijn gevonden met de nieuwe lange-afstandsregressie (<code>tools/longdist971.mjs</code>):</p>
+<ul>
+<ul>
+<li>bij een segment in tegenrichting werden de haltes omgekeerd, waardoor AI-treinen hun haltes achterstevoren afreden;</li>
+<li>segmentlijnen reden aan een overgang tussen segmenten door tot de rand van de hele reis (bv. stoptrein Amsterdam–Rotterdam tot Brussel);</li>
+<li>GTFS-tijden schoven op als haltes buiten het segmentdeel wegvielen;</li>
+<li>een trein die bij de warme start al aan zijn eindperron stond, bleef als rijdende trein zonder halte staan;</li>
+<li>het stoppunt in een eindstation aan de rand van de reis lag buiten het tracé (de trein verdween vóór aankomst).</li>
+<li>Gevolg op Amsterdam → Brussel (4 u verkeer): 20 → 1 542 aankomsten, 70 → 4 stilstaande treinen op het eindmoment</li>
+</ul>
+</ul>
+<p>    (geen enkele langer dan 10 min), de doorgaande EC komt nu aan (0 → 4 ritten). Op alle 8 geteste reizen: 0 SPAD&#39;s.</p>
+<p><strong>Railway Geometry 4.0</strong> (<code>src/world/geometry.js</code>, <code>tools/geometry971.mjs</code>)</p>
+<ul>
+<li>Detector voor geometriefouten per route.</li>
+<li>Kwaliteitsscore per route in het (lokale) Control Center (<code>tools/control</code>).</li>
+<li>Kopstations Frankfurt/München gecorrigeerd: het tracé liep door de S-Bahn-tunnel verder; het perron stopt nu vóór het stootjuk. Details: <code>docs/tests-9.7.1/terminus-fix.json</code>.</li>
+</ul>
+<p><strong>Timetable 6.0 – dynamische ETA</strong> (<code>src/gameplay/eta.js</code>)</p>
+<ul>
+<li>Rijtijd berekend vanaf de huidige plek. Houdt rekening met:</li>
+<ul>
+<li>snelheid, beperkingen per 50 m, tractie/vermogen, rijweerstand (Davis);</li>
+<li>helling, massa, adhesie en halteertijd;</li>
+<li>nooit vroeger vertrekken dan gepland.</li>
+</ul>
+<li>Rood sein = onzekerheid; de ETA toont dan een ondergrens.</li>
+<li>Gekalibreerd tegen de AI-machinisten: de unittest eist ≥ 75 % binnen 20 %.</li>
+</ul>
+<p><strong>PZB-uitleg met live waarden</strong></p>
+<ul>
+<li>Restrictieve bewaking toont live: frequentie (1000/500 Hz), Zugart, toegestane snelheid en resterende afstand.</li>
+</ul>
+<p>  Er staat geen vaste &quot;45 km/h&quot; meer bij 500 Hz.</p>
+<ul>
+<li>Ook de herstelstappen tonen deze live waarden.</li>
+<li>Een spelerrit zonder vertrekstation start nu aan het eerste station (eindigde vroeger meteen).</li>
+</ul>
+<p><strong>Speed 6.1</strong> (<code>tools/speed/audit971.mjs</code>, <code>validate-osm.mjs</code>)</p>
+<ul>
+<li>Echte OSM-maxspeed toegepast op 6 corridors, alle gevalideerd met 0 SPAD&#39;s:</li>
+</ul>
+<p>  | Corridor | OSM-dekking |</p>
+<p>  |---|---|</p>
+<p>  | Köln–Frankfurt | 65 % |</p>
+<p>  | Frankfurt–Nürnberg | 73 % |</p>
+<p>  | Nürnberg–München | 82 % |</p>
+<p>  | Oostende–Brussel | 80 % |</p>
+<p>  | Paris–Lille | 89 % |</p>
+<p>  | Rotterdam–Amsterdam | 71 % |</p>
+<ul>
+<li>Geen enkele maximumsnelheid verhoogd boven de gedocumenteerde lijnsnelheid. De audit meldt afwijkingen zonder iets automatisch te wijzigen.</li>
+</ul>
+<p><strong>Overhead line 4.0</strong> (<code>src/railway/ocs.js</code>, <code>trackMesh.js</code>)</p>
+<ul>
+<li>Rechte rijdraad tussen de steunpunten. De veldlengte volgt de boogstraal: kortere velden in bochten.</li>
+<li>Zigzag; geen knik meer aan chunkgrenzen.</li>
+<li>Draagkabel met doorhang en hangers.</li>
+<li>0,16 % van de velden wijkt meer dan 0,42 m zijdelings af, vooral op de Bernina/Albula en bij geometriesprongen.</li>
+</ul>
+<p><strong>Tunnels en bruggen</strong> (<code>src/world/structures.js</code>)</p>
+<ul>
+<li>Nooit een stationsgebouw aan een tunnelmond: het gebouw schuift op, en vervalt als er geen plaats is.</li>
+<li>Tunnels:</li>
+<ul>
+<li>nooduitgangen om de 500 m, met deur en verlicht bord;</li>
+<li>vluchtwegborden om de 50 m, met pijl en afstand naar de dichtstbijzijnde uitgang;</li>
+<li>kabelgoten aan beide zijden, oriëntatieverlichting op leuninghoogte.</li>
+</ul>
+<li>Bruggen: randbalken of stenen borstwering, kabelgoot op het dek, leuning.</li>
+<li>Fout opgelost: de kabelbundel in tunnels en de brugleuning waren één rechte balk over de hele chunk en sneden in bochten dwars door de buis.</li>
+<li>De vrije camera en de fotocamera kunnen nu een tunnel in; voorheen werden ze op het maaiveld erboven gezet.</li>
+</ul>
+<p><strong>HUD 7.1</strong> (<code>src/ui/hudLayout.js</code>, <code>drivingHud.js</code>)</p>
+<ul>
+<li>Vier niveaus: Beginner, Standard, Expert en Immersive. Wisselen met F7.</li>
+</ul>
+<p>  Immersive verbergt ook de toetsenbalk; de aanraakknoppen blijven.</p>
+<ul>
+<li>Panelen zijn verplaatsbaar en vergroot- of verkleinbaar, met instelbare transparantie en inklapbaar.</li>
+</ul>
+<p>  De indeling wordt per apparaattype (telefoon/tablet/desktop) bewaard. Shift+F7 zet ze terug.</p>
+<ul>
+<li>Het linkerpaneel wordt niet meer afgeknipt (getest op 1024×600, 1280×720, 1366×768 en 844×390).</li>
+</ul>
+<p><strong>Pauzemenu en opslaan</strong></p>
+<ul>
+<li>Snelle opslag (F5 en knop in het pauzemenu).</li>
+<li>Na het opslaan wordt de save teruggelezen en gecontroleerd.</li>
+<li>Het pauzemenu toont de lokale opslagstatus (niet opgeslagen, opgeslagen en gecontroleerd met slot/leeftijd/speltijd/grootte, mislukt, sindsdien gewijzigd) en een tweede regel met de echte Cloud Save-toestand: alleen lokaal, synchroniseren, gesynchroniseerd, lokale wijzigingen niet geüpload, offline, conflict of mislukt. Cloud Save meldt nu de echte spelversie (was vast 9.6).</li>
+</ul>
+<p><strong>Versie</strong></p>
+<ul>
+<li>9.7.1 overal uit één bron (<code>package.json</code> → <code>tools/version-sync.mjs</code>).</li>
+<li>Geen cachemenging: <code>no-cache</code> voor code, SHA-256-controle in de service worker en een eenmalige herlaadactie bij een andere versie.</li>
+</ul>
+<p><strong>Reizigers</strong></p>
+<ul>
+<li>Zittende reizigers staan op vaste gemodelleerde stoelen, en de zichtbare bezetting volgt de echte bezetting.</li>
+<ul>
+<li>Het register telt de echte capaciteit (M7: 128 per rijtuig), het 3D-interieur heeft minder stoelen (88).</li>
+<li>Elke modelstoel staat voor een vast deel van de registerplaatsen; zo is een rijtuig dat voor 60 % bezet is ook in beeld ~60 % bezet.</li>
+<li>Voorheen gingen zittende reizigers boven het aantal modelstoelen onzichtbaar verloren en bleef het beeld leger dan de trein.</li>
+<li>Een tussenversie in 9.7.1 vulde het model te vol, waardoor de speler geen vrije stoel meer vond; gevonden met e2e <code>journey93</code> en verbeterd.</li>
+</ul>
+</ul>
+<p><strong>Multiplayer-stabiliteit</strong> (alleen lokaal, niet publiek)</p>
+<ul>
+<li>De client detecteert een &quot;stille&quot; verbinding (geen sluiten, geen data) met een waakhond en hervat dan zelf.</li>
+<li>Nieuwe tests met vertraging, jitter, herhaalde onderbrekingen en een stil gat.</li>
+</ul>
+<p><strong>Geheugen / WebGPU</strong></p>
+<ul>
+<li>Fout opgelost: met WebGPU bleef elke verwijderde chunk in het geheugen.</li>
+<ul>
+<li>Gemeten: ~12 MB JS-heap per gereden km, 2,3 GB na ~190 km.</li>
+<li>Oorzaak: three.js&#39; WebGPU-renderer houdt per object een render-object vast tot het object zelf een <code>dispose</code>-gebeurtenis krijgt.</li>
+<li>Oplossing: <code>src/rendering/release.js</code>, gebruikt bij chunks, verre terreinmesh, stadsblokken, stations en treinen.</li>
+</ul>
+<li>De omzetting naar node-materialen houdt haar lijst nu ook zwak vast.</li>
+</ul>
+<p><strong>Kleine graphics</strong></p>
+<ul>
+<li>Contactschaduw onder elk rijtuig, ook zonder schaduwkaarten.</li>
+</ul>
+<p><strong>Niet gedaan in 9.7.1</strong> (zie LIMITATIONS.md): geen nieuwe cabinemodellen voor ICE 3neo/ICE 3/M7/AM08/HLE 18, geen nieuwe geluidsopnames, de meeste punten uit §15 (hagen, vuile ruiten, AI-treinverlichting, …) niet nieuw.</p>
+<h3>9.7 – THE LIVING RAILWAY REVOLUTION (branch <code>living-railway-97</code>, met toestemming van de eigenaar naar <code>main</code> gemerged op 2026-12-20; geen publieke volledige ZIP)</h3>
+<p>Voortgang per onderdeel: <code>docs/PROGRESS-97.md</code>.</p>
+<p><strong>Serverdeploy (bij de merge):</strong></p>
+<ul>
+<li>multiplayer voorbereid maar standaard uit (<code>scripts/multiplayer.sh</code>, nginx-route <code>/mp</code> geeft 404 tot <code>public on</code>; <code>docs/MULTIPLAYER-97.md</code>);</li>
+<li>desktop-app 9.7.0;</li>
+<li><code>update.sh</code> geeft geen foutcode meer na een geslaagde update;</li>
+<li><code>deploy/.env.example</code> (sjabloon zonder geheimen) stond door <code>.gitignore</code> niet in de repository, waardoor <code>install.sh</code> vanuit een git-checkout faalde. Het staat er nu in, met de 9.7-instellingen.</li>
+</ul>
 <p><strong>Living Passengers 7.0</strong> (<code>src/passengers/ledger.js</code>, <code>crowd.js</code>, <code>trainPax.js</code>)</p>
 <ul>
 <li>Persistent reizigersregister: herkomst, bestemming, overstap, klasse, leeftijdscategorie, bagage, uiterlijk, zitplaats of staanplaats en ticket blijven de hele rit behouden.</li>
@@ -57,6 +559,13 @@
 <li>Multimodale planner in de RailPhone: trein (dienstregeling van de simulatie) → te voet → tram/metro met hoogstens één overstap.</li>
 <li>Route &amp; Scenario Studio (scenario v2, v1 blijft werken): weerscenario, geplande verstoringen (8 soorten, op km), eigen treinservices in de dienstregeling, eigen haltes en halteertijd voor je trein, validatie die opslaan blokkeert bij fouten, voorvertoning van het traject, ongedaan maken/opnieuw.</li>
 <li>Cloud Save v3: maatschappij en leven synchroniseren mee.</li>
+</ul>
+<p><strong>P3 – Multiplayer-alpha, Control Center, winkel, website</strong> (alleen lokaal/sandbox getest; productie niet aangeraakt)</p>
+<ul>
+<li>Multiplayer-alpha (<code>multiplayer-server/</code>, <code>src/net/</code>, <code>src/ui/mpui.js</code>): autoritatieve WebSocket-server met lobby, uitnodigingscode/-link, rollen (machinist, conducteur, treindienstleider, reizigers), klaar/start, één gedeelde sessietrein (positie, snelheid, deuren), vertreksein, gerepliceerde rijwegen, avatars met naam, chat, serverklok, opnieuw verbinden met hervattingssleutel en servervalidatie (rollen, snelheid, sprongen, berichtlimieten). Standaard alleen op 127.0.0.1; geen publieke server.</li>
+<li>Control Center 4.0: storingsmeldingen (weinig schijfruimte, mislukte of verouderde back-up, falende gezondheidscontrole, mislukte e-mails), één e-mail per open periode aan beheerders, automatisch afgesloten na herstel, &quot;gezien&quot;-bevestiging met auditlog; multiplayerstatus (via <code>MP_STATUS_URL</code>), softwareversies en databasemigraties. Migratie <code>007_admin_alerts.sql</code> (alleen toevoegend). Geen Docker-socket, geen shell.</li>
+<li>Store 4.0: PDF-bestelbevestiging (geen factuur) voor de eigen bestelling en in het Control Center; boekhoudjournaal (CSV) met betalingen (+) en terugbetalingen (−), datumfilter, testbestellingen apart; er wordt geen btw berekend. Bestaande beveiligingen tegen dubbele betalingen/licenties ongewijzigd; echte verkoop blijft uit.</li>
+<li>Website 4.0: nieuwe pagina&#39;s Routes, Treinen (tabellen uit de gamedata) en Handleiding (spelmodi en toetsenbediening uit de game zelf), in NL/EN/FR/DE; PDF-knop bij Mijn bestellingen.</li>
 </ul>
 <h3>9.6.2 – THE DETAILS UPDATE (branch <code>details-update-962</code>; geen publieke volledige ZIP)</h3>
 <p>Alleen de game is gewijzigd; <code>platform-server/</code> en <code>deploy/</code> niet. Serverupdate: <code>docs/UPDATE-962.md</code>. Tests: <code>TESTS.md</code> (sectie 9.6.2). Beperkingen: <code>LIMITATIONS.md</code> (sectie 9.6.2). Beelden: <code>docs/tests-9.6.2/</code>.</p>
@@ -141,214 +650,7 @@
 <li>in 9.6.1 gebeurde hetzelfde aan de achterkant, omdat de spot daar bij rijrichting −1 op de verkeerde kop zat;</li>
 <li>nu begrenst de renderer &#39;s nachts de luminantie die de bloom ingaat (<code>bloomCap</code>, WebGL2 en WebGPU); overdag verandert niets.</li>
 </ul>
-</ul>
-<h3>9.6.1 – INTELLIGENT DRIVING SYSTEM (branch <code>intelligent-driving-961</code>; geen publieke volledige ZIP)</h3>
-<p>Alleen de game is gewijzigd; <code>platform-server/</code> en <code>deploy/</code> niet. Serverupdate: <code>docs/UPDATE-961.md</code>. Tests: <code>TESTS.md</code> (sectie 9.6.1). Beperkingen: <code>LIMITATIONS.md</code> (sectie 9.6.1). Beelden: <code>docs/tests-9.6.1/</code>.</p>
-<p><strong>Oorzaken (gereproduceerd)</strong></p>
-<ul>
-<li><strong>HUD 140 km/h terwijl PZB 85/70 wisselt, gevolgd door een noodremming (Duitse routes):</strong></li>
-<ul>
-<li>de HUD, de AFB en de autopiloot volgden alleen de baanvak- en seinsnelheid;</li>
-<li>de PZB-bewaking (1000 Hz-curve, 500 Hz, restriktiv 45/25) zat in een apart object dat niemand anders las;</li>
-<li>een speler die de HUD volgde, reed dus boven de bewakingscurve en kreeg een terechte dwangremming.</li>
-<li>Gemeten in 9.6 (Node, AI volgt de HUD): hamburg-hannover 125, munchen-garmisch 39 PZB-dwangremmingen per uur.</li>
-<li>In 9.6 in-game (munchen-garmisch, Desiro HC, 25 speelminuten): 5 dwangremmingen.</li>
-</ul>
-<li><strong>Berlin–Hannover: SPAD&#39;s met de OSM-snelheden:</strong></li>
-<ul>
-<li>een instapsein bleef groen nadat de trein het gepasseerd was, zolang zijn rijweg lag (Signalhaltfall ontbrak);</li>
-<li>een volgtrein reed daardoor het bezette perronspoor op;</li>
-<li>blokseinen vielen daarna 200–420 m vóór een trein van ~117 km/h op rood.</li>
-</ul>
-<li><strong>Vals &quot;End of Authority&quot; (ETCS) en vroegtijdig remmen:</strong> <code>targetsAhead</code> gaf een net gepasseerd bloksein dat op rood viel nog als doel.</li>
-<li><strong>SIFA-noodremming onder de autopiloot:</strong> de autopiloot bevestigde PZB en de nationale systemen wel, maar bediende de dodemansinrichting niet. Na ±30 s zonder invoer volgde een noodremming (in 9.6 in-game 5× in 25 min).</li>
-<li><strong>HUD-limiet één beeldframe te laat:</strong> de HUD wordt per frame opgebouwd. Een magneet in de laatste fysicastap (ná de Authority) bleef één frame onzichtbaar; bij een 500 Hz-magneet scheelde dat tot ~55 km/h.</li>
-</ul>
-<p><strong>Oplossingen</strong></p>
-<ul>
-<li><strong>Unified Speed Authority</strong> (<code>src/signalling/authority.js</code>): één bron voor HUD, cabine, AI, autopiloot, AFB en remassistent.</li>
-<ul>
-<li>toegestaan = min(baanvak, trein, seinen, TSR, bewaking van het actieve systeem);</li>
-<li>elke beperking heeft een bron en een reden (zichtbaar in de HUD);</li>
-<li>de HUD rekent zelf niets uit en past de actuele bewaking per frame live toe;</li>
-<li>de beveiliging wordt nooit uitgeschakeld of versoepeld.</li>
-</ul>
-<li><strong>PZB 5.0</strong> (<code>src/signalling/protection.js</code>):</li>
-<ul>
-<li>Zugart O/M/U per trein;</li>
-<li>1000/500/2000 Hz; restriktiv; lampbeelden (85/70 wisselend);</li>
-<li>Wachsam/Frei/Befehl met redenen waarom Frei (nog) niet mag;</li>
-<li>herstel na een noodremming; logboek; momentopname in opslagbestanden; onderdrukt onder LZB.</li>
-</ul>
-<li><strong>Autopiloot bedient SIFA</strong>, net zoals hij PZB en de nationale systemen al bevestigde. Handmatig rijden en AFB: SIFA ongewijzigd.</li>
-<li><strong>Signalhaltfall</strong> (<code>interlocking.js</code>): instap- en uitrijseinen vallen op stop zodra de kop van de rijwegtrein ze passeert.</li>
-<li><strong>Nationale systemen leveren aan de Authority:</strong></li>
-<ul>
-<li>PZB: 500 Hz-punt vóór een rood sein;</li>
-<li>TBL1+, AWS/TPWS, ASFA: bakensnelheid;</li>
-<li>LS/EVM: codebanden;</li>
-<li>remcurveparameters per systeem, nooit strenger dan wat de trein kan remmen (treinremvermogen × 0,9);</li>
-<li>TVM 430 is herschreven als bewaakte curve met afgeronde codes.</li>
-</ul>
-<li><strong>HUD 6.0:</strong></li>
-<ul>
-<li>snelheidsmeter met toegestane zone, tolerantie en overschrijding;</li>
-<li>doelmarkering; bronnen en redenen; remmoment; volgende beperking;</li>
-<li>logboek; rijmodus;</li>
-<li>desktop, tablet en telefoon; NL/EN/FR/DE (DA = EN).</li>
-</ul>
-<li><strong>Remassistent (optioneel, instelling):</strong> advies uit de werkelijke remweg (fysica, adhesie, helling). Hij bedient en vervangt de beveiliging nooit.</li>
-<li><strong>Noodremdiagnose:</strong> paneel met oorzaak, systeem, zone, snelheid, toegestane snelheid, remdruk, tractie en de stappen om verder te rijden. Plus een beveiligingslogboek.</li>
-<li><strong>Rijmodi:</strong> Beginner (uitleg, automatisch bevestigen), Realistisch, Expert (minimale HUD).</li>
-<li><strong>Berlin–Hannover:</strong> de gevalideerde OSM-snelheden zijn terug (0 SPAD). <code>docs/speed/validated-961.json</code> telt 26 routes.</li>
-</ul>
-<p><strong>Resultaten:</strong> zie <code>TESTS.md</code> (9.6.1).</p>
-<ul>
-<li>Beschermde AI-vloot over 19 routes en 16 systemen, 30 min elk: 283 noodremmingen in 9.6 → 0 in 9.6.1, en 0 keer sneller dan de bewaking.</li>
-<li>SPAD&#39;s over 175 routes (1 u): 8 → 2. De twee resterende vallen in de eerste fysicastap na de warme start (plaatsingsartefact, ook in 9.6).</li>
-</ul>
-<h3>9.6 Early Access – BEYOND REALITY (gemerged naar <code>main</code> op 2026-12-15; geen publieke volledige ZIP)</h3>
-<ul>
-<li>Snelheidsgegevens: alleen de gevalideerde OSM-imports (25 routes) zitten erin; zie <code>docs/speed/validated-96-ea.json</code>. Berlin–Hannover is teruggezet naar de 9.5-gegevens (3 SPAD&#39;s in AI-verkeer met de nieuwe zones). De overige routes behouden hun 9.5-snelheden tot hun import gevalideerd is.</li>
-<li>Voortgang per fase: <code>docs/PROGRESS-96.md</code>.</li>
-<li>Wat niet gedaan is: <code>LIMITATIONS.md</code> (sectie 9.6).</li>
-<li>Tests: <code>TESTS.md</code> (sectie 9.6). Beelden en JSON: <code>docs/tests-9.6/</code>.</li>
-<li><strong>Serverupdate:</strong> <code>docs/UPDATE-96.md</code>. Alleen de game is gewijzigd; <code>platform-server/</code> en <code>deploy/</code> niet.</li>
-</ul>
-<p><strong>Uitgevoerd en getest</strong></p>
-<ul>
-<li><strong>M7-vlaggenschip:</strong></li>
-<ul>
-<li>PBR-interieur met gescande CC0-materialen: stof, linoleum, leder;</li>
-<li>doorkijkglas: van buiten zie je het interieur;</li>
-<li>bagagerekken, afvalbakjes, stopcontacten, kapstokken, plinten;</li>
-<li>beloopbare trap naar het bovendek;</li>
-<li>9.5-vs-9.6-beelden in WebGL2 en WebGPU.</li>
-</ul>
-<li><strong>Cab 6.0:</strong></li>
-<ul>
-<li>statusscherm in de taal van het land (NL/FR/DE);</li>
-<li>storingsdiagnose uit de echte simulatietoestand;</li>
-<li><strong>GSM-R-cabineradio</strong> met belknop naar de seinpost: het antwoord volgt uit het echte rode sein of de echte vertraging, en er zijn automatische meldingen;</li>
-<li>e2e op M7, ICE en TGV.</li>
-</ul>
-<li><strong>Real Sound:</strong> 10 echte opnames van Wikimedia Commons, opgehaald via GitHub Actions met licentiecontrole. Alleen CC0, PD en CC BY 4.0; geen share-alike.</li>
-<ul>
-<li>overwegbel België en Duitsland;</li>
-<li>NMBS reeks 41-diesel;</li>
-<li>deuren open en dicht;</li>
-<li>tractiemotor;</li>
-<li>regen;</li>
-<li>EMU-interieur;</li>
-<li>wielgeklop;</li>
-<li>stationshal.</li>
-</ul>
-<li><strong>Treinmodellen importeren</strong> (<code>tools/assets/import_train.mjs</code>):</li>
-<ul>
-<li>GLB, glTF of OBJ+MTL → LOD0/1/2, met correctie van schaal, oriëntatie en positie op de rail;</li>
-<li>licentiecontrole; maker en bron zijn verplicht.</li>
-</ul>
-<li><strong>Landscape 4.0:</strong></li>
-<ul>
-<li>zwevende straatlantaarns opgelost: 139 van 3196 (9.5) → 1 van 3196, gemeten;</li>
-<li>bomen: 0 zwevend (gemeten);</li>
-<li>fietspaden in rood asfalt en veldwegen in grind (CC0-scans) in plaats van een zwarte strook.</li>
-</ul>
-<li><strong>Speed Engine 5.1:</strong></li>
-<ul>
-<li>de OSM-<code>maxspeed</code>-import is hervatbaar per batch van 10 routes;</li>
-<li>OSM-zones boven de profielsnelheid van de route worden genegeerd. Een parallel normaalspoor in Chur gaf anders een AI-roodseinpassage op de Albulalijn.</li>
-</ul>
-<li><strong>Career 2.0:</strong></li>
-<ul>
-<li>de RailPhone-app Jobs toont de echte loopbaan: rang, XP, opdrachten aannemen, laatste ritten;</li>
-<li>ritloon en bonus komen als virtueel spelgeld op de RailPhone-rekening.</li>
-</ul>
-<li><strong>RailPhone:</strong> Instellingen toont de echte account- en cloudstatus.</li>
-<li><strong>Referentietraject Oostende–Brugge:</strong> renders van 9.5 en 9.6 vanuit dezelfde standpunten.</li>
-<li><strong>Mobiel:</strong> emulatie van iPhone, Pixel en iPad, apart in WebGL2 en WebGPU. Alles geslaagd.</li>
-</ul>
-<h3>9.5 – THE ULTIMATE REALISM &amp; PLATFORM UPDATE (branch <code>ultimate-95</code>)</h3>
-<p>Bijwerken van de server: <code>docs/UPDATE-95.md</code>. Wat niet gedaan is: <code>LIMITATIONS.md</code> (sectie 9.5). Tests: <code>TESTS.md</code> (sectie 9.5).</p>
-<p><strong>P0 – uitgevoerd en getest</strong></p>
-<ul>
-<li><strong>§2 Speed Engine 5.0</strong> (<code>docs/SPEED-ENGINE-95.md</code>):</li>
-<ul>
-<li>boogstraal over 60 en 180 m in plaats van losse knikken, en de gangbare boogformule (h+I = 250 mm, HSL 280 mm);</li>
-<li>samengevoegde zones, elk met bron, betrouwbaarheid en reden;</li>
-<li>modi Realistisch, Balanced (standaard) en Free Drive (met waarschuwing &quot;ontsporingsrisico&quot;);</li>
-<li>Route Speed Editor (<code>/tools/speed-editor/</code>).</li>
-<li>Gemeten over 175 routes (zonder OSM-import):</li>
-<ul>
-<li>snelheidswisselingen van 246 naar 36 per 100 km;</li>
-<li>zones korter dan 1 km van 61.201 naar 4.078;</li>
-<li>afstand onder de baanvaksnelheid van 55 % naar 25 %.</li>
-</ul>
-<li>OSM-<code>maxspeed</code>-import als GitHub-workflow. Overpass is vanuit de ontwikkelomgeving niet bereikbaar.</li>
-</ul>
-<li><strong>§15 HUD:</strong> routeprofiel van 0–20 km vooruit (toegestane snelheid, seinen, haltes, helling), plus de huidige en volgende zone met bron en reden.</li>
-<li><strong>§16 Mobiel:</strong> controle in emulatie (iPhone 13, Pixel 7, iPad Pro 11):</li>
-<ul>
-<li>aanraakbediening en de rij-HUD overlappen niet;</li>
-<li>het routeprofiel is bereikbaar via ℹ;</li>
-<li>de hendel werkt met echte touch-events.</li>
-<li><strong>Bug opgelost:</strong> het infopaneel (ℹ) overlapte op telefoons de knoppen &quot;Deuren&quot; en &quot;Dodemansknop&quot; en viel op de iPhone buiten beeld. Het staat nu links van de knoppen; bij lage hoogte zijn de details verborgen, zodat halte, vooruitblik en routeprofiel passen.</li>
-<li>Er zijn geen metingen op echte toestellen gedaan.</li>
-</ul>
-<li><strong>§17–18 Desktopapp</strong> (Electron) voor Windows 64-bit (NSIS-installatie) en Linux (AppImage, DEB) (<code>docs/DESKTOP-95.md</code>):</li>
-<ul>
-<li>inloggen, licentie, betaalde inhoud per bestand van de server, cloud saves, update-melding;</li>
-<li>offline licentie (Ed25519, publieke sleutel vastgepind; de privésleutel staat alleen op de server).</li>
-</ul>
-<li><strong>§19–20 Download Center:</strong></li>
-<ul>
-<li>releases, hervatbare uploads (32 MB-stukken, SHA-256 op de server), publiceren en intrekken;</li>
-<li>tijdelijke HMAC-links via nginx <code>X-Accel-Redirect</code> met Range;</li>
-<li>limieten per download, gebruiker en server; controle van de schijfruimte;</li>
-<li>opslag in <code>/srv/railworld/downloads</code>;</li>
-<li>Control Center-tab Downloads;</li>
-<li>downloadpagina in 4 talen met OS-detectie en alleen echte bestandsgegevens.</li>
-</ul>
-<li><strong>§19 Beveiligingsaudit</strong> (<code>docs/SECURITY-AUDIT-95.md</code>):</li>
-<ul>
-<li>de publieke repository en 3 publieke releases bevatten de volledige game;</li>
-<li>migratievoorstel ter beslissing van de eigenaar (niets gewijzigd).</li>
-</ul>
-<li><strong>§21 Build Factory</strong> (<code>.github/workflows/build-factory.yml</code>):</li>
-<ul>
-<li>bouwt de EXE, AppImage en DEB, plus <code>SHA256SUMS</code> en een manifest;</li>
-<li><strong>installeert, start en verwijdert</strong> ze op echte Windows- en Ubuntu-runners van GitHub;</li>
-<li>geen publieke release;</li>
-<li><strong>niet ondertekend</strong> (geen certificaat).</li>
-</ul>
-</ul>
-<ul>
-<li><strong>§24 Textuurlek opgelost:</strong></li>
-<ul>
-<li>de skeletten van geanimeerde figuren worden nu vrijgegeven;</li>
-<li>de cache met nummerborden van seinen groeit niet meer mee met de route.</li>
-<li>Gemeten: op de lijn blijft het aantal texturen vlak (166 → 177 over 20 km, vroeger 170 → 209). Zie <code>PERFORMANCE.md</code>.</li>
-</ul>
-</ul>
-<p><strong>P1/P2 – gedeeltelijk</strong></p>
-<ul>
-<li><strong>§4 Treinen:</strong></li>
-<ul>
-<li>Eurostar heeft nu een eigen Velaro e320-geometrie (16 rijtuigen, 389,5 m) in plaats van ICE 3;</li>
-<li>NS VIRM heeft een eigen dubbeldekker (6 rijtuigen, 162,2 m) in plaats van de KISS-geometrie;</li>
-<li>getest met unittests en in het spel.</li>
-<li>PBR, LODs en glTF-import zijn <strong>niet</strong> gedaan.</li>
-</ul>
-<li><strong>§23 Store 3.0:</strong></li>
-<ul>
-<li>HTML-e-mails (4 talen);</li>
-<li>betalingsherinneringen en automatisch annuleren na de betaaltermijn plus een respijtperiode (instelbaar, standaard 7 + 7 dagen; migratie 005);</li>
-<li>beheerknop &quot;Nu controleren&quot;.</li>
-<li>Een speler kan nooit zelf betalen of bevestigen, en echte verkoop blijft uit.</li>
-</ul>
-</ul>
-<p><strong>Niet in 9.5:</strong> §3, §5–§14, §26 en §27, en grote delen van §4, §8 en §22. Zie <code>LIMITATIONS.md</code>.</p>
-<p><strong>Versie:</strong> game, platformserver en desktopapp 9.5.0. Migraties 004 en 005 zijn alleen additief.</p></div></section></main>
+</ul></div></section></main>
 <footer><nav><a href="/de/about/">Über das Spiel</a><a href="/de/requirements/">Systemanforderungen</a><a href="/de/changelog/">Änderungen</a><a href="/de/licenses/">Lizenzen</a><a href="/de/privacy/">Datenschutz</a><a href="/de/terms/">Nutzungsbedingungen</a><a href="/de/status/">Serverstatus</a><a href="/de/shop/">Shop</a></nav>
-<p>RailWorld Europe · Daten © OpenStreetMap-Mitwirkende, Overture Maps Foundation und weitere Quellen (siehe Lizenzen im Spiel) · v9.7</p></footer>
+<p>RailWorld Europe · Daten © OpenStreetMap-Mitwirkende, Overture Maps Foundation und weitere Quellen (siehe Lizenzen im Spiel) · v10.0.0-rc.1</p></footer>
 </body></html>

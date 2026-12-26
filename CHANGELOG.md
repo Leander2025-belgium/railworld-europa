@@ -116,6 +116,22 @@ echte GPU of Mac). Details, metingen en eerlijke beperkingen per onderdeel staan
 - Wegverkeer staat naast de weg en zweeft niet meer.
 - Versie: `10.0.0-rc.1`.
 
+**Na de RC1-build (in de branch, niet in het RC1-ZIP van 2026-12-26; het spel zelf is ongewijzigd)**
+- Installatiescripts voor macOS, Windows en Linux in `tools/release/`. Ze voegen de ZIP-delen samen, controleren de SHA-256,
+  pakken uit en controleren elk bestand tegen het manifest. Ze zijn getest op de echte releasedelen, onder Linux met sh en
+  met PowerShell 7. De release-workflow voegt ze voortaan als losse bestanden toe.
+- `INSTALL.md` (alle systemen) is nieuw. `INSTALL-macOS.md` was nog voor 9.1 geschreven en is herschreven voor 10.0.0-rc.1.
+- Nieuwe testprocedure voor de eigenaar: `docs/TESTPROCEDURE-10.0.md`.
+- Nieuwe implementatiestatus (volledig, gedeeltelijk of ontbrekend): `docs/STATUS-10.0.md`.
+- Versienummers gecorrigeerd. Het spel toonde al overal 10.0.0-rc.1: tabblad, hoofdmenu, laadscherm.
+  - Diagnoserapport (F4): `9.6` → actuele versie.
+  - Banner van de lokale server: `9.3` → actuele versie.
+  - Websitevoet: `v9.7` → actuele versie, plus de changelogpagina.
+  - Kopjes van README, LIMITATIONS, PERFORMANCE, SECURITY en WORLD_COVERAGE: oude versies → actuele versie.
+  - De downloadlink in de README verwees naar een niet-bestaand 9.4-bestand en is vervangen.
+  - `WORLD_COVERAGE.md` is opnieuw gemeten: 3 014 stations, 196 treintypes en 17 netwerkdelen (het oude bestand was verouderd).
+- De multiplayerserver houdt bewust zijn protocolversie `9.7.0-alpha`: het protocol is sinds 9.7 ongewijzigd.
+
 **Bekende beperkingen** (zie de documenten)
 - Geen hardwaremetingen: MacBook Air en HP ProBook zijn niet getest, en FPS onder SwiftShader is niet representatief.
 - Een wereldwissel terwijl de trein rijdt (zonder halte) is nog niet gebouwd.

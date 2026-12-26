@@ -1,4 +1,14 @@
-# PERFORMANCE — RailWorld Europe 9.8 (branch `realism-immersion-98`; oudere secties onderaan)
+# PERFORMANCE — RailWorld Europe (10.0.0-rc.1; oudere secties onderaan)
+
+## 10.0.0-rc.1
+Het volledige verslag staat in `docs/PERFORMANCE-10.0.md`. Gemeten in de deterministische stationsbenchmark (Gent-Sint-Pieters,
+profiel high, WebGL2, SwiftShader):
+- 9.8: 4421 draw calls, 14,05 M driehoeken;
+- 10.0.0-rc.1: 2545 draw calls, 6,08 M driehoeken;
+- dat is **−42 % draw calls** en **−57 % driehoeken**.
+
+Dit zijn rendertellingen, geen FPS. Op echte hardware (MacBook Air, HP ProBook) is nog niet gemeten: daarvoor dient de
+ingebouwde prestatietest (Instellingen → Prestaties), zie `docs/TESTPROCEDURE-10.0.md`.
 
 ## 9.8 – grafische fase (2026-12-22, ontwikkelcontainer, SwiftShader; geen fps-claims)
 Gemeten met `tests/e2e/perf98.cjs` op 9.7.1 (c3cdf43) en 9.8 (`realism-immersion-98`), zelfde standpunten, venster 1100×640.

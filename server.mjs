@@ -14,13 +14,14 @@ const T = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.mjs
 const stats = { started: Date.now(), requests: 0, bytes: 0, errors: 0, notFound: 0 };
 const jobs = []; const MAX_JOBS = 50;
 const readJSON = p => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, p))); } catch { return null; } };
+const PKG_VERSION = readJSON('package.json')?.version || '?';
 const dirSize = d => { let n = 0; try { for (const e of fs.readdirSync(d, { withFileTypes: true })) n += e.isDirectory() ? dirSize(path.join(d, e.name)) : fs.statSync(path.join(d, e.name)).size; } catch { } return n; };
 let cpuPrev = os.cpus().map(c => c.times);
 function cpuLoad() { const now = os.cpus().map(c => c.times); let idle = 0, tot = 0; now.forEach((t, i) => { const p = cpuPrev[i] || t; const d = k => t[k] - p[k]; const all = d('user') + d('nice') + d('sys') + d('idle') + d('irq'); tot += all; idle += d('idle'); }); cpuPrev = now; return tot ? Math.round((1 - idle / tot) * 100) : 0; }
 export function status() {
   let disk = null; try { const s = fs.statfsSync(ROOT); disk = { totalGB: +(s.blocks * s.bsize / 1e9).toFixed(1), freeGB: +(s.bavail * s.bsize / 1e9).toFixed(1) }; } catch { }
   const m = process.memoryUsage();
-  return { app: 'RailWorld Europe 3.0', node: process.version, platform: `${os.platform()} ${os.arch()}`, uptimeS: Math.round((Date.now() - stats.started) / 1000),
+  return { app: `RailWorld Europe ${PKG_VERSION}`, node: process.version, platform: `${os.platform()} ${os.arch()}`, uptimeS: Math.round((Date.now() - stats.started) / 1000),
     cpu: { cores: os.cpus().length, loadPct: cpuLoad(), loadavg: os.loadavg().map(x => +x.toFixed(2)) }, ram: { totalMB: Math.round(os.totalmem() / 1048576), freeMB: Math.round(os.freemem() / 1048576), serverRssMB: Math.round(m.rss / 1048576) },
     disk, data: { worldMB: +(dirSize(path.join(ROOT, 'data/world')) / 1048576).toFixed(1), routesMB: +(dirSize(path.join(ROOT, 'data/routes')) / 1048576).toFixed(1), demCacheMB: +(dirSize(path.join(ROOT, 'tools/cache/dem')) / 1048576).toFixed(1) },
     http: { ...stats, started: undefined }, jobs: { running: jobs.filter(j => j.state === 'running').length, total: jobs.length } };
@@ -75,5 +76,5 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   const port = +process.argv[2] || +process.env.PORT || 8080, host = process.env.HOST || '127.0.0.1';
   const srv = http.createServer(handle); srv.requestTimeout = 30000;
   srv.on('error', e => { console.error(e.code === 'EADDRINUSE' ? `Poort ${port} is al in gebruik – start met: node server.mjs <andere poort>` : e.message); process.exit(1); });
-  srv.listen(port, host, () => console.log(`RailWorld Europe 9.3 → http://localhost:${port}/   ·   Control Center → http://localhost:${port}/control   (Ctrl+C om te stoppen)`));
+  srv.listen(port, host, () => console.log(`RailWorld Europe ${PKG_VERSION} → http://localhost:${port}/   ·   Control Center → http://localhost:${port}/control   (Ctrl+C om te stoppen)`));
 }

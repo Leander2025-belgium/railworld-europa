@@ -1,4 +1,7 @@
-# STATUS – RAILWORLD EUROPE 9.0 — BEYOND REALITY (in ontwikkeling) (voor de volgende ontwikkelsessie)
+# STATUS – RAILWORLD EUROPE 9.0 (historisch; tussenstand van 9.0)
+
+> Dit is de historische tussenstand van 9.0. De actuele status van 10.0.0-rc.1, met wat volledig af is, wat gedeeltelijk af
+> is en wat ontbreekt, staat in **`docs/STATUS-10.0.md`**.
 
 Start: `python3 -m http.server 8080`. Tests: `npm test`, e2e in `tests/e2e/*90.cjs` (zie TESTS.md). Telling: `node tools/coverage.mjs --md`.
 

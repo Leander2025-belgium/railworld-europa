@@ -1,8 +1,8 @@
 {
- "generated": "2026-12-10T15:20:36.388Z",
+ "generated": "2026-12-26T09:16:09.502Z",
  "routes": 175,
  "km": 26148,
- "stations": 3010,
+ "stations": 3014,
  "countries": [
   "AT",
   "BE",
@@ -21,13 +21,13 @@
   "SE"
  ],
  "journeys": 11,
- "trains": 76,
- "trainsVariantOnSharedShape": 16,
- "shapeFamilies": 25,
- "components": 15,
+ "trains": 196,
+ "trainsVariantOnSharedShape": 136,
+ "shapeFamilies": 30,
+ "components": 17,
  "largestComponent": {
-  "routes": 139,
-  "km": 17836,
+  "routes": 137,
+  "km": 17667,
   "countries": [
    "AT",
    "BE",
@@ -52,7 +52,7 @@
   "BE": {
    "routes": 19,
    "km": 1417,
-   "stations": 207
+   "stations": 211
   },
   "CH": {
    "routes": 15,
