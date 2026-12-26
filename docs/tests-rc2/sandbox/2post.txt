@@ -1,0 +1,32 @@
+users 102 ff6369a9469d11972f8d769901d591cd
+licenses 101 63198f4302a0658870435b41668b176b
+license_codes 100 92055a0447f040081b330b91cd5b6443
+license_types 6 6db6bb099ec43572dbb531f9870f0ddd
+license_history 201 9b1229ee66c0734de04c7d4e6bf25fad
+license_activations 100 1c8f7c3ee09669e3b5770c7956b0d2d2
+saves 101 ef8710660b5dd1641a463046c65a9dd2
+save_versions 955 2b80780d60d7adfadf9db3b85d5619ff
+orders 40 b47779d00d2fe559c21744e3fbd83294
+order_payments 20 576b4c1d9da468202491e11c4a8d4955
+settings 11 72a50b03353c34e6bd496da92c6aa606
+products 4 804301817eb3a3542894e49bcdb878b7
+devices 108 866c06444bc4e40825b9dda69e7f1696
+discount_codes 0 -
+releases 0 -
+uploads 0 -
+downloads 1 73733b32b0b960391beb96f0bb36e16b
+c966a514dbded097
+70
+license_signing_key.pem mp mp-previous.conf nginx.conf offsite.pass 
+06277c329bf3cc9a
+sha256sum: /srv/railworld/config/mp: Is a directory
+e125f6ef29f5754d
+75a781961ee21dbe
+e6a5941e3b2f6d41
+migrations: 001_core.sql,002_shop_status.sql,003_store_bank_transfer.sql,004_download_center.sql,005_store_terms.sql,006_mail_outbox.sql,007_admin_alerts.sql
+mail_outbox: 11
+mail_outbox_hash: e5694d0daa1082394fd195659afb169d
+downloads_dir: a1f88e2713747a82
+mail_outbox_dir: 59ed07baed3d35cf
+mp: 149ddd466bb76cd9 MP_ENABLED=0
+signing_key: 06277c329bf3cc9a
