@@ -1,6 +1,6 @@
 // 9.7 Railway Company Manager – scherm (hoofdmenu → Maatschappij) en RailPhone-app. Logica: gameplay/company.js.
 // Uitsluitend virtueel spelgeld; los van de persoonlijke portemonnee. Geen echt geld, geen microtransacties.
-import { _t, fmt, trMap } from '../core/i18n.js';
+import { _t, fmt, trMap, locale } from '../core/i18n.js';
 import * as Co from '../gameplay/company.js';
 
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -17,7 +17,7 @@ export function companyHtml(app) {
     .map(([k, n]) => `<button data-cotab="${k}" class="${k === tab ? 'on' : ''}">${n}</button>`).join('');
   let body = '';
   if (tab === 'overview') body = `<div class="stats"><div><b>${eur(c.cash)}</b><span>${_t('kas')}</span></div><div><b>${c.fleet.length}</b><span>${_t('treinen')}</span></div><div><b>${c.services.length}</b><span>${_t('diensten')}</span></div><div><b>${Math.round(c.sat * 100)} %</b><span>${_t('tevredenheid')}</span></div><div><b>${Math.round(st.rel * 100)} %</b><span>${_t('betrouwbaarheid (30 d)')}</span></div><div><b>${Math.round(st.load * 100)} %</b><span>${_t('bezetting (30 d)')}</span></div><div><b>${st.pax.toLocaleString('nl-BE')}</b><span>${_t('reizigers (30 d)')}</span></div><div><b>${eur(st.profit)}</b><span>${_t('resultaat (30 d)')}</span></div></div>
-    ${last ? `<p>${_t('Gisteren (dag')} ${last.day}): ${last.trips} ritten, ${last.cancelled} uitgevallen, ${last.pax} reizigers, resultaat <b>${eur(last.profit)}</b>.</p>` : '<p class="muted">' + _t('Nog geen dag gesimuleerd.') + '</p>'}
+    ${last ? `<p>${_t('Gisteren (dag')} ${last.day}): ${_t('{t} ritten, {c} uitgevallen, {p} reizigers, resultaat', { t: last.trips, c: last.cancelled, p: last.pax })} <b>${eur(last.profit)}</b>.</p>` : '<p class="muted">' + _t('Nog geen dag gesimuleerd.') + '</p>'}
     <h4>${_t('Logboek')}</h4><div class="reports">${c.log.slice(-8).reverse().map(l => `<div>${_t('Dag')} ${l.d}: ${esc(l.txt)}</div>`).join('') || '—'}</div>`;
   if (tab === 'fleet') body = `<div class="reports">${c.fleet.map(u => { const s = spec(u), used = c.services.find(x => x.unit === u.id) || c.freight.active.find(x => x.unit === u.id);
       return `<div><b>${u.id}</b> ${esc(s?.name)} · ${u.how === 'buy' ? 'eigendom' : 'lease ' + eur(Co.leasePerDay(s)) + '/dag'} · ${fmt.num(u.km)} km · slijtage ${Math.round(u.wear * 100)} %${u.state === 'maint' ? ' · <i>' + _t('in onderhoud') + '</i>' : ''}${used ? ' · ingezet' : ''}
@@ -33,10 +33,10 @@ export function companyHtml(app) {
   if (tab === 'freight') { const locos = c.fleet.filter(u => spec(u)?.cat === 'freight' && !c.freight.active.some(f => f.unit === u.id) && !c.services.some(s => s.unit === u.id));
     body = `<h4>${_t('Lopende contracten')}</h4><div class="reports">${c.freight.active.map(f => `<div>${f.id} · ${f.tonnes} t ${esc(f.goods)} · ${esc(f.name)} · ${f.unit} · leveren tegen dag ${f.due} · ${eur(f.pay)}</div>`).join('') || '—'}</div>
     <h4>${_t('Aanbod vandaag')}</h4><div class="reports">${(c.freight.offers.length ? c.freight.offers : Co.freightOffers(c, index)).map((o, i) => `<div>${o.tonnes} t ${esc(o.goods)} · ${esc(o.name)} · ${o.days} dagen · <b>${eur(o.pay)}</b> <select data-coloco="${i}">${locos.map(u => `<option value="${u.id}">${u.id} ${esc(spec(u)?.name)}</option>`).join('')}</select><button data-cofr="${i}" ${locos.length ? '' : 'disabled'}>${_t('Aannemen')}</button></div>`).join('')}</div>
-    <p class="muted small">${_t('Voltooid:')} ${c.freight.done}. Een goederenlocomotief (categorie goederen) is nodig. Te laat = boete 20 %.</p>`; }
+    <p class="muted small">${_t('Voltooid:')} ${c.freight.done}. ${_t('Een goederenlocomotief (categorie goederen) is nodig. Te laat = boete 20 %.')}</p>`; }
   if (tab === 'finance') body = `<table><tr><th>${_t('Dag')}</th><th>${_t('Ritten')}</th><th>${_t('Reizigers')}</th><th>${_t('Opbrengst')}</th><th>${_t('OD-vergoeding')}</th><th>${_t('Goederen')}</th><th>${_t('Energie')}</th><th>${_t('Personeel')}</th><th>${_t('Onderhoud')}</th><th>${_t('Lease')}</th><th>${_t('Spoor')}</th><th>${_t('Resultaat')}</th></tr>
     ${c.history.slice(-14).reverse().map(d => `<tr><td>${d.day}</td><td>${d.trips}${d.cancelled ? ` (−${d.cancelled})` : ''}</td><td>${d.pax}</td><td>${eur(d.rev)}</td><td>${eur(d.pso)}</td><td>${eur(d.freightRev)}</td><td>${eur(d.energy)}</td><td>${eur(d.staff)}</td><td>${eur(d.maint)}</td><td>${eur(d.lease)}</td><td>${eur(d.track)}</td><td><b>${eur(d.profit)}</b></td></tr>`).join('')}</table>
-    <p class="muted small">${_t('Model: vraag per halte volgens stationsgrootte en uur, tarief per km, vergoeding openbare dienst per trein-km, energie')} ${Co.ENERGY_EUR_KWH} €/kWh, gebruiksvergoeding ${Co.TRACK_EUR_KM} €/trein-km. Geen echte marktgegevens.</p>`;
+    <p class="muted small">${_t('Model: vraag per halte volgens stationsgrootte en uur, tarief per km, vergoeding openbare dienst per trein-km, energie')} ${Co.ENERGY_EUR_KWH} €/kWh, ${_t('gebruiksvergoeding')} ${Co.TRACK_EUR_KM} ${_t('€/trein-km. Geen echte marktgegevens.')}</p>`;
   return `<div class="rank"><b>${esc(c.name)}</b> ${_t('· dag')} ${c.day} · ${eur(c.cash)}</div><div class="seg">${tabs}</div><div id="coBody">${body}</div>
     <div class="row"><button class="primary" id="coDay">${_t('▶ Volgende dag simuleren')}</button><button id="coWeek">${_t('▶▶ 7 dagen')}</button><button id="coReset">${_t('Maatschappij opheffen')}</button></div>`;
 }
@@ -54,9 +54,9 @@ export function wireCompany(ui, root, rerender) {
   root.querySelectorAll('[data-cosell]').forEach(b => b.onclick = () => withC(c => done(Co.sell(c, b.dataset.cosell, specs), 'Afgehandeld')));
   root.querySelectorAll('[data-cohire]').forEach(b => b.onclick = () => withC(c => Co.hire(c, b.dataset.cohire, +b.dataset.n)));
   root.querySelectorAll('[data-codel]').forEach(b => b.onclick = () => withC(c => Co.removeService(c, b.dataset.codel)));
-  q('#coAdd') && (q('#coAdd').onclick = () => withC(c => { const r = Co.addService(c, { route: q('#coRoute').value, unit: q('#coUnit').value, perDay: +q('#coPer').value, start: +q('#coStart').value, fare: +q('#coFare').value }, index); done(r, 'Dienst toegevoegd'); if (r.why === 'tooMany') ui.toast('Maximaal ' + r.max + _t(' ritten per dag op deze route'), 'info'); }));
+  q('#coAdd') && (q('#coAdd').onclick = () => withC(c => { const r = Co.addService(c, { route: q('#coRoute').value, unit: q('#coUnit').value, perDay: +q('#coPer').value, start: +q('#coStart').value, fare: +q('#coFare').value }, index); done(r, _t('Dienst toegevoegd')); if (r.why === 'tooMany') ui.toast('Maximaal ' + r.max + _t(' ritten per dag op deze route'), 'info'); }));
   root.querySelectorAll('[data-cofr]').forEach(b => b.onclick = () => withC(c => { const offers = c.freight.offers.length ? c.freight.offers : (c.freight.offers = Co.freightOffers(c, index)); const o = offers[+b.dataset.cofr]; const r = Co.acceptFreight(c, o, q(`[data-coloco="${b.dataset.cofr}"]`)?.value, specs); if (r.ok) offers.splice(+b.dataset.cofr, 1); done(r, 'Contract aangenomen'); }));
-  const sim = (n) => withC(c => { let d; for (let i = 0; i < n; i++) d = Co.simulateDay(c, index, specs); ui.toast(`Dag ${d.day}: ${d.trips} ritten, resultaat € ${Math.round(d.profit).toLocaleString('nl-BE')}`, d.profit >= 0 ? 'good' : 'bad'); });
+  const sim = (n) => withC(c => { let d; for (let i = 0; i < n; i++) d = Co.simulateDay(c, index, specs); ui.toast(`${_t('Dag')} ${d.day}: ${_t('{t} ritten, resultaat', { t: d.trips })} € ${Math.round(d.profit).toLocaleString(locale())}`, d.profit >= 0 ? 'good' : 'bad'); });
   q('#coDay') && (q('#coDay').onclick = () => sim(1)); q('#coWeek') && (q('#coWeek').onclick = () => sim(7));
   q('#coReset') && (q('#coReset').onclick = () => { if (confirm(_t('Maatschappij en alle gegevens ervan wissen?'))) { try { localStorage.removeItem(Co.KEY); } catch (e) { /* */ } rerender(); } });
 }
@@ -72,8 +72,8 @@ export function companyScreen(ui) {
 export function companyPhone(app) {
   const c = Co.load(); if (!c) return '<p>' + _t('Je hebt nog geen maatschappij. Richt er een op via hoofdmenu → Maatschappij.') + '</p>';
   const st = Co.stats(c), last = c.history.at(-1);
-  return `<div class="ticket"><b>${esc(c.name)}</b><br>${_t('Dag')} ${c.day} · kas ${eur(c.cash)}<br>${c.fleet.length} treinen · ${c.services.length} diensten · tevredenheid ${Math.round(c.sat * 100)} %</div>`
-    + (last ? `<p>${_t('Gisteren:')} ${last.trips} ritten (${last.cancelled} uitgevallen), ${last.pax} reizigers, resultaat <b>${eur(last.profit)}</b></p>` : '')
+  return `<div class="ticket"><b>${esc(c.name)}</b><br>${_t('Dag')} ${c.day} · ${_t('kas')} ${eur(c.cash)}<br>${_t('{f} treinen · {s} diensten · tevredenheid', { f: c.fleet.length, s: c.services.length })} ${Math.round(c.sat * 100)} %</div>`
+    + (last ? `<p>${_t('Gisteren:')} ${_t('{t} ritten, {c} uitgevallen, {p} reizigers, resultaat', { t: last.trips, c: last.cancelled, p: last.pax })} <b>${eur(last.profit)}</b></p>` : '')
     + `<p>${_t('30 dagen:')} ${eur(st.profit)} · betrouwbaarheid ${Math.round(st.rel * 100)} %</p><button data-rp="coday">${_t('▶ Volgende dag')}</button>`;
 }
 export function companyPhoneDay(app) { const c = Co.load(); if (!c) return null; const d = Co.simulateDay(c, (app.data.index || []).filter(r => !r.journey && r.km), app.data.trains.trains); Co.save(c); return d; }

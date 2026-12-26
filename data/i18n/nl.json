@@ -1,5 +1,5 @@
 {
- "menu.sub": "175 echte routes in 15 landen op ware schaal · ±26.000 routekm · 196 treintypes",
+ "menu.sub": "{routes} echte routes in {countries} landen op ware schaal · ±{km} routekm · {trains} treintypes",
  "menu.continue": "Verder spelen",
  "menu.new": "Nieuwe rit",
  "menu.free": "Vrije wereld (alle treinen)",

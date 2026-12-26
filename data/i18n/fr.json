@@ -1,5 +1,5 @@
 {
- "menu.sub": "175 lignes réelles dans 15 pays à l'échelle · ±26 000 km · 196 types de trains",
+ "menu.sub": "{routes} lignes réelles dans {countries} pays à l'échelle · ±{km} km · {trains} types de trains",
  "menu.continue": "Continuer",
  "menu.new": "Nouveau trajet",
  "menu.free": "Monde libre (tous les trains)",

@@ -1,5 +1,5 @@
 {
- "menu.sub": "175 real routes in 15 countries at true scale · ±26,000 route km · 196 train types",
+ "menu.sub": "{routes} real routes in {countries} countries at true scale · ±{km} route km · {trains} train types",
  "menu.continue": "Continue",
  "menu.new": "New run",
  "menu.free": "Free world (all trains)",

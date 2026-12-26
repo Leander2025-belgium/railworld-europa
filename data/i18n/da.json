@@ -1,5 +1,5 @@
 {
- "menu.sub": "70 ægte ruter i 8 lande i fuld skala · ±9.000 rutekm · 60 togtyper",
+ "menu.sub": "{routes} ægte ruter i {countries} lande i fuld skala · ±{km} rutekm · {trains} togtyper",
  "menu.continue": "Fortsæt",
  "menu.new": "Ny tur",
  "menu.free": "Fri verden (alle tog)",

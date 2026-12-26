@@ -3,7 +3,7 @@ import { t, _t } from '../core/i18n.js';
 import { fmtTime, parseTime } from '../core/util.js';
 import { compat } from '../core/compat.js';
 import { settings } from '../core/settings.js';
-import { CHALLENGES, GOALS, SEASONS, WEATHERS, evaluateGoals, passed, loadScenarios, saveScenario, deleteScenario, bestScores, recordResult, exportJSON, importJSON, toStartCfg, randomService, sanitizeScenario } from '../gameplay/scenarios.js';
+import { CHALLENGES, scenarioName, GOALS, SEASONS, WEATHERS, evaluateGoals, passed, loadScenarios, saveScenario, deleteScenario, bestScores, recordResult, exportJSON, importJSON, toStartCfg, randomService, sanitizeScenario } from '../gameplay/scenarios.js';
 import { PRESETS, LIVERY_KEYS, customLiveries, setLivery, applyLiveries, cleanLivery } from '../trains/liveries.js';
 import { clearTemplateCache } from '../trains/builder.js';
 import { studioHtml, readStudio, drawPreview, showValidation, studioHistory, studioDefaults } from './studioui.js';
@@ -19,7 +19,7 @@ const download = (name, text) => { const a = document.createElement('a'); a.down
 // ---------- uitdagingen + eigen scenario's ----------
 export function challengesScreen(ui) {
   const app = ui.app; ui.show('p3Screen'); const best = bestScores();
-  const card = (s, own) => { const b = best[s.id]; return `<div class="p3card"><h3>${esc(s.name)}</h3><div class="muted small">${esc(routeName(app, s.route))}<br>${esc(trainName(app, s.trainId))} · ${fmtTime(s.time).slice(0, 5)} · ${t('season.' + s.season)} · ${t('weather.' + s.weather)}</div>
+  const card = (s, own) => { const b = best[s.id]; return `<div class="p3card"><h3>${esc(scenarioName(s))}</h3><div class="muted small">${esc(routeName(app, s.route))}<br>${esc(trainName(app, s.trainId))} · ${fmtTime(s.time).slice(0, 5)} · ${t('season.' + s.season)} · ${t('weather.' + s.weather)}</div>
     <div class="goals">🎯 ${esc(goalTxt(s.goals))}</div><div class="best">${b ? (b.ok ? '🏆 ' : '') + t('p3.best', { v: b.total, d: b.date }) : t('p3.notPlayed')}</div>
     <div class="row"><button class="primary" data-play="${esc(s.id)}">▶ ${t('p3.play')}</button>${own ? `<button data-edit="${esc(s.id)}">✎</button><button data-exp="${esc(s.id)}">${_t('⤓ JSON')}</button><button data-del="${esc(s.id)}">🗑</button>` : ''}</div></div>`; };
   const own = loadScenarios();
@@ -41,7 +41,7 @@ export async function playScenario(app, s) {
 // na de rit: doelen evalueren en tonen (wordt vanuit App.finishDrive aangeroepen)
 export function scenarioResult(ui, sc, report) {
   const res = evaluateGoals(sc.goals, report); const ok = passed(res); recordResult(sc.id, report, ok);
-  const html = `<h3>${ok ? '🏆 ' + t('p3.passed') : '❌ ' + t('p3.failed')} – ${esc(sc.name)}</h3><ul class="goalres">${res.map(r => `<li class="${r.ok ? 'ok' : 'no'}">${t('goal.' + r.key, { v: r.target })}: <b>${r.value}</b></li>`).join('')}</ul>`;
+  const html = `<h3>${ok ? '🏆 ' + t('p3.passed') : '❌ ' + t('p3.failed')} – ${esc(scenarioName(sc))}</h3><ul class="goalres">${res.map(r => `<li class="${r.ok ? 'ok' : 'no'}">${t('goal.' + r.key, { v: r.target })}: <b>${r.value}</b></li>`).join('')}</ul>`;
   const card = document.querySelector('#modal .card'); if (card) { const d = document.createElement('div'); d.className = 'scenRes'; d.innerHTML = html; card.insertBefore(d, card.querySelector('.row')); }
   return { res, ok };
 }

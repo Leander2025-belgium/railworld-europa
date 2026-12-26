@@ -22,7 +22,7 @@ import { installTrainPax } from './passengers/trainPax.js';
 import { UI } from './ui/ui.js';
 import { DispatcherUI } from './ui/dispatcher.js';
 import { Input } from './core/input.js';
-import { loadLang, applyI18n, t, _t } from './core/i18n.js';
+import { loadLang, applyI18n, t, _t, setI18nStats } from './core/i18n.js';
 import { settings, gfx, saveSettings } from './core/settings.js';
 import { hudLevelOf, nextLevel } from './ui/hudLayout.js';
 import { VERSION } from './core/version.js';
@@ -45,7 +45,7 @@ addEventListener('unhandledrejection', e => { const m = String(e.reason?.message
 class App {
   async init() {
     await loadLang(settings.lang); applyI18n();
-    this.saves = new SaveStore(); this.data = await loadData(); this.ui = new UI(this); installRailPhone(this.ui); this.input = new Input(document.getElementById('gl'));
+    this.saves = new SaveStore(); this.data = await loadData(); { const R = (this.data.allIndex || this.data.index).filter(r => !r.journey); setI18nStats({ routes: R.length, km: Math.round(R.reduce((a, r) => a + (r.km || 0), 0) / 100) * 100, trains: this.data.trains.trains.length, countries: new Set(R.flatMap(r => r.countries || [r.country]).filter(Boolean)).size }); applyI18n(); } /* RC2: menu-aantallen uit de gegevens */ this.ui = new UI(this); installRailPhone(this.ui); this.input = new Input(document.getElementById('gl'));
     this.freeMode = false;
     const on = (id, f) => document.getElementById(id).onclick = f;
     on('btnContinue', () => this.loadSave(this.saves.latest().id)); on('btnNew', () => this.ui.newRide()); on('btnFree', () => { this.freeMode = true; this.ui.newRide('passenger'); });

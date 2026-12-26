@@ -2,12 +2,13 @@
 import test from 'node:test'; import assert from 'node:assert/strict'; import fs from 'node:fs';
 import { report, scan } from '../tools/i18n/check.mjs';
 import { settings } from '../src/core/settings.js';
-import { t, _t, fmt, setDicts, setLang, i18nMissing, MAIN_LANGS, LOCALE } from '../src/core/i18n.js';
+import { t, _t, fmt, setDicts, setLang, i18nMissing, MAIN_LANGS, LOCALE, applyI18n, setI18nStats } from '../src/core/i18n.js';
+import { CHALLENGES, scenarioName } from '../src/gameplay/scenarios.js';
 const J = (f) => JSON.parse(fs.readFileSync(new URL('../' + f, import.meta.url), 'utf8'));
 const R = report();
 // bovengrens hardgecodeerde kandidaten (heuristiek, incl. vals-positieven en bewust landstalige seinteksten/omroepen):
 // mag alleen dalen. Verlaag dit getal wanneer er meer teksten omgezet worden; verhogen is niet toegestaan.
-const MAX_CANDIDATES = 395;
+const MAX_CANDIDATES = 390; // RC2-validatie: 395 → 390 (ui/railphone/companyui/benchmark/scenario's omgezet)
 
 test('i18n: elke vertaalsleutel uit nl.json bestaat in fr/de/en en elke t()-sleutel bestaat in nl.json', () => {
   assert.deepEqual(R.missingKeysNl, [], 'sleutels in de code zonder Nederlandse tekst');
@@ -79,4 +80,21 @@ test('RC2 desktop-schil: menu/dialogen in 4 talen, geen Nederlandse literals mee
   assert.equal(pkg.build.nsis.multiLanguageInstaller, true); assert.deepEqual(pkg.build.nsis.installerLanguages, ['nl_NL', 'fr_FR', 'de_DE', 'en_US']);
   assert.equal(pkg.build.nsis.deleteAppDataOnUninstall, false, 'gebruikersgegevens blijven bij verwijderen/updaten');
   assert.deepEqual(pkg.build.mac.target.map(t => t.arch[0]), ['arm64', 'arm64']);
+});
+
+test('i18n: menu-ondertitel toont aantallen uit de gegevens (geen hardgecodeerde "175 routes") in de notatie van de taal', () => {
+  setDicts('nl', J('data/i18n/nl.json')); for (const L of ['fr', 'de', 'en']) setDicts(L, J(`data/i18n/${L}.json`), J(`data/i18n/text/${L}.json`));
+  for (const L of ['nl', 'fr', 'de', 'en', 'da']) assert.doesNotMatch(J(`data/i18n/${L}.json`)['menu.sub'], /\d{2,}/, L + ': menu.sub bevat een vast aantal');
+  const el = { dataset: { i18n: 'menu.sub' }, textContent: '' }, root = { querySelectorAll: (q) => (q === '[data-i18n]' ? [el] : []) };
+  setI18nStats({ routes: 179, km: 26900, trains: 196, countries: 15 });
+  const want = { nl: '26.900', de: '26.900', fr: '26\u202f900', en: '26,900' }; const prev = settings.lang;
+  try { for (const L of Object.keys(want)) { settings.lang = L; applyI18n(root); assert.match(el.textContent, /179/); assert.match(el.textContent, /196/); assert.match(el.textContent, /15/); assert.ok(el.textContent.includes(want[L]) || (L === 'fr' && /26\s900/.test(el.textContent)), L + ': ' + el.textContent); assert.doesNotMatch(el.textContent, /\{/); } }
+  finally { settings.lang = prev; }
+});
+
+test('i18n: titels van ingebouwde uitdagingen volgen de taal; eigen scenario\'s houden hun naam', () => {
+  const prev = settings.lang;
+  try { settings.lang = 'de'; const n = CHALLENGES.map(scenarioName); assert.equal(new Set(n).size, CHALLENGES.length); for (let i = 0; i < CHALLENGES.length; i++) assert.notEqual(n[i], CHALLENGES[i].name, 'onvertaald: ' + CHALLENGES[i].name);
+    assert.equal(scenarioName({ id: CHALLENGES[1].id, name: 'Mijn eigen rit' }), 'Mijn eigen rit'); settings.lang = 'nl'; assert.equal(scenarioName(CHALLENGES[1]), CHALLENGES[1].name); }
+  finally { settings.lang = prev; }
 });

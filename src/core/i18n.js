@@ -42,8 +42,16 @@ export const fmt = {
     return new Intl.DateTimeFormat(locale(), { hour: '2-digit', minute: '2-digit', second: withSec ? '2-digit' : undefined, hour12: false, timeZone: 'UTC' }).format(d); },
   date: (d, long = false) => { const x = d instanceof Date ? d : new Date(d); return Number.isNaN(+x) ? '—' : new Intl.DateTimeFormat(locale(), long ? { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' } : { day: '2-digit', month: '2-digit', year: 'numeric' }).format(x); },
 };
+// RC2: aantallen in teksten (menu.sub) uit de geladen gegevens, niet hardgecodeerd; getallen in de notatie van de taal
+export const I18N_STATS = {};
+export function setI18nStats(o) { Object.assign(I18N_STATS, o); }
+function withStats(s) {
+  if (typeof s !== 'string' || s.indexOf('{') < 0) return s;
+  const nf = (n) => { try { return new Intl.NumberFormat(locale()).format(n); } catch { return String(n); } };
+  return s.replace(/\{(routes|km|trains|countries)\}/g, (m, k) => (I18N_STATS[k] == null ? '…' : nf(I18N_STATS[k])));
+}
 export function applyI18n(root = document) {
-  root.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = t(el.dataset.i18n); });
+  root.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = withStats(t(el.dataset.i18n)); });
   root.querySelectorAll('[data-i18n-title]').forEach(el => { el.title = t(el.dataset.i18nTitle); });
   root.querySelectorAll('[data-i18n-ph]').forEach(el => { el.placeholder = t(el.dataset.i18nPh); });
   root.querySelectorAll('[data-tx]').forEach(el => { if (!el.dataset.txSrc) el.dataset.txSrc = el.textContent.trim(); el.textContent = _t(el.dataset.txSrc); });

@@ -1,5 +1,5 @@
 {
- "menu.sub": "175 echte Strecken in 15 Ländern im Maßstab 1:1 · ±26.000 Streckenkm · 196 Zugtypen",
+ "menu.sub": "{routes} echte Strecken in {countries} Ländern im Maßstab 1:1 · ±{km} Streckenkm · {trains} Zugtypen",
  "menu.continue": "Weiterspielen",
  "menu.new": "Neue Fahrt",
  "menu.free": "Freie Welt (alle Züge)",
