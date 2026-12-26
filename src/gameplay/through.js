@@ -55,7 +55,7 @@ export async function planThrough(ctx, svc, opts = {}) {
     res.legs = [{ kind: 'route', id: svc.route, segments: [{ route: svc.route, from: svc.from, to }], from: svc.from, to, dir: svc.dir }]; res.playableEnd = curData.stations.find(s => s.id === to)?.name || null; res.reason = why; return res; };
   if (!svc.dest || names.has(normName(svc.dest))) { res.reachable = true; return single(null); } // bestemming ligt op deze route
   const targets = stationsNamed(ctx.conn, ctx.index, svc.dest).filter(t => t.route !== svc.route && idx.has(t.route));
-  if (!targets.length) return single('Eindbestemming ' + svc.dest + ' ligt niet op een speelbare route');
+  if (!targets.length) return single(_t('Eindbestemming {d} ligt niet op een speelbare route', { d: svc.dest }));
   let chains = [];
   for (const t of targets) chains.push(...candidateChains(ctx.conn, { route: svc.route, station: svc.from }, { route: t.route, station: t.station }, { maxLegs: opts.maxLegs || 6, limit: 24, routeOk: (r) => idx.has(r) }));
   // de dienst rijdt op deze route tot zijn laatste halte; daar moet de keten de route verlaten
@@ -65,13 +65,13 @@ export async function planThrough(ctx, svc, opts = {}) {
   for (const chain of chains.slice(0, opts.maxChains || 8)) {
     try {
       // treintoelating op elk segment
-      if (train) for (const g of chain) { if (g.route === svc.route) continue; /* de dienst rijdt hier al */ const c = compat(train, idx.get(g.route)); if (!c.ok) throw new Error(`${train.name || train.id} niet toegelaten op ${idx.get(g.route)?.name || g.route} (${c.problems.filter(p => p.hard).map(p => p.key + (p.country ? " " + p.country : "")).join(", ")})`); }
+      if (train) for (const g of chain) { if (g.route === svc.route) continue; /* de dienst rijdt hier al */ const c = compat(train, idx.get(g.route)); if (!c.ok) throw new Error(`${train.name || train.id} ${_t('niet toegelaten op')} ${idx.get(g.route)?.name || g.route} (${c.problems.filter(p => p.hard).map(p => p.key + (p.country ? " " + p.country : "")).join(", ")})`); }
       const datas = await Promise.all(chain.map(g => load(g.route))); chain.forEach((g, k) => { g.dir = order(datas[k], g.from, g.to) ? 1 : -1; });
       // opdelen bij keerpunten
       const groups = [[0]]; const revs = [];
       for (let k = 1; k < chain.length; k++) { const r = reversesAt(datas[k - 1], chain[k - 1], datas[k], chain[k]);
         // kopstation zonder keren = een tracé loopt door het station heen (datafout, bv. München–Salzburg door de S-Bahn-stamlijn)
-        const term = ctx.termini && (ctx.termini[chain[k - 1].to] || ctx.termini[chain[k].from]); if (term && !r.rev) throw new Error(`${_t('tracé loopt door kopstation')} ${term} zonder te keren (routedata niet gevalideerd)`);
+        const term = ctx.termini && (ctx.termini[chain[k - 1].to] || ctx.termini[chain[k].from]); if (term && !r.rev) throw new Error(`${_t('tracé loopt door kopstation')} ${term} ${_t('zonder te keren (routedata niet gevalideerd)')}`);
         if (r.rev) { groups.push([k]); revs.push({ station: chain[k].from, deg: r.deg }); } else groups[groups.length - 1].push(k); }
       const legs = [];
       for (const gk of groups) {

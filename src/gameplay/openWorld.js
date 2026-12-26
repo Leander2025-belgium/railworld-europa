@@ -35,7 +35,7 @@ export function installOpenWorld(game) {
     const nd = Math.floor(until / day) - Math.floor(game.time / day); if (nd > 0 && typeof game.day === 'number') game.day = (game.day + nd - 1) % 365 + 1; // zonnestand: volgende dag
     game.traffic.resetDay(T); game.time = T; game.accum = 0; };
   game.openWorldTick = () => { const s = game.citySleep; if (!s) return; if (!s.done && game.time < s.until && performance.now() - s.t0 > 2500) { game.wakeAt(s.until); s.done = true; }
-    if (s.done || game.time >= s.until) { game.timeScale = s.prev; game.citySleep = null; toast('☀ ' + t('hotel.morning'), 'good'); if (s.where === 'hotel' && (H.state().hotel?.left ?? 0) <= 0) phoneMessage('Hotel', 'Je verblijf is voorbij: check uit via RailPhone → Hotels.', game.time); } };
+    if (s.done || game.time >= s.until) { game.timeScale = s.prev; game.citySleep = null; toast('☀ ' + t('hotel.morning'), 'good'); if (s.where === 'hotel' && (H.state().hotel?.left ?? 0) <= 0) phoneMessage('Hotel', _t('Je verblijf is voorbij: check uit via RailPhone → Hotels.'), game.time); } };
   // starten vanuit de eigen woning (cfg.startAt === 'home'): voor de voordeur op de echte stoep
   game.startAtHome = () => { const S = H.state(); if (!S.home?.door || !game.enterCity) return false; return game.enterCity(S.home.door.x, S.home.door.z, S.home.door.yaw); };
 }

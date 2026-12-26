@@ -28,6 +28,10 @@ const OUT = process.argv[2] || 'out-lang-rc2';
   }
   await p.click('#settingsScreen [data-back]'); await p.waitForTimeout(300);
   const en = await menuTxt(); step('hoofdmenu na wissel (en) verschilt van nl', { nl: nl.slice(0, 60), en: en.slice(0, 60) }, en !== nl && en.length > 20);
+  { /* RC2+: treinnamen/-beschrijvingen en routenamen met Nederlandse exoniemen volgen de taal (localizeFields) */
+    const d = await p.evaluate(() => { const D = window.__app.data; const tr = D.trains.trains.find(t => t.id === 'br185') || D.trains.trains[0]; const r = D.index.find(x => /Liège|Luik/.test(x.name));
+      return { train: tr.name, desc: tr.desc.slice(0, 50), json: JSON.parse(JSON.stringify(tr)).name, route: r && r.name, nl: r && r.nameNl, sel: document.querySelector('#sTrain, #trainSel, select[id*=rain]')?.selectedOptions?.[0]?.textContent || '' }; });
+    step('treinen en routes in en (localizeFields)', d, !/Goederentrein/.test(d.train) && d.json === d.train && (!d.route || (/Liège/.test(d.route) && !/Luik/.test(d.route) && /Luik/.test(d.nl)))); }
   await shotChecked(p, path.join(OUT, 'lang_menu_en.png'));
   // rijdende HUD + RailPhone-bedragen: wissel tijdens de rit
   await p.evaluate(async () => { await window.__app.selectRoute('oostende-brussel'); window.__app.start({ mode: 'driver', route: 'oostende-brussel', trainId: 'nmbs_am08', from: 'oostende', dir: 1, time: 11 * 3600, season: 'summer', weather: 'clear' }); });

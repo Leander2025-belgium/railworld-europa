@@ -26,7 +26,7 @@ export function seatPlan(train, spec, product) {
   const reservation = RESERVATION.test(String(product || train?.run?.product || ''));
   const coaches = coachesOf(spec).map((c, i) => { const k = c.cls === 1 ? 0.55 : 1; const v = 0.7 + 0.6 * hash(id + ':' + i); // kop/staart iets drukker bij de perrontoegang
     const occ = Math.max(0, Math.min(0.98, load * k * v)); return { ...c, occ, free: Math.max(0, Math.round(c.seats * (1 - occ))) }; });
-  return { train: id, reservation, coaches, note: reservation ? 'reservering (plaatsnummer)' : _t('vrije plaatskeuze — rijtuig met bezettingsindicatie'), estimated: true };
+  return { train: id, reservation, coaches, note: reservation ? _t('reservering (plaatsnummer)') : _t('vrije plaatskeuze — rijtuig met bezettingsindicatie'), estimated: true };
 }
 
 // stoelnummer in een rijtuig: echt nummerbereik per rijtuig (11–…), eerste vrije in een vaste, deterministische volgorde
@@ -49,6 +49,6 @@ export function bestCoach(plan, cls) { const ok = plan.coaches.filter(c => cls =
 export function coachOfCar(spec, ci) { const f = (spec && spec.formation) || []; let no = 0; for (let i = 0; i <= ci && i < f.length; i++) if (!(spec.loco && String(f[i]).startsWith(spec.loco)) && !LOCO.test(String(f[i]))) no++; return no || null; }
 export function guidance(seat, curCoach) {
   if (!seat || !curCoach) return null; const d = seat.coach - curCoach;
-  if (d === 0) return { here: true, text: seat.reserved ? `${_t('U bent in rijtuig')} ${seat.coach} — plaats ${seat.seat}` : `${_t('U bent in rijtuig')} ${seat.coach} (gekozen rijtuig)` };
-  return { here: false, text: `Uw ${seat.reserved ? 'plaats ' + seat.seat + ' ' : ''}rijtuig ${seat.coach}: nog ${Math.abs(d)} rijtuig${Math.abs(d) > 1 ? 'en' : ''} ${d > 0 ? _t('naar achteren') : _t('naar voren')} (u bent in rijtuig ${curCoach})` };
+  if (d === 0) return { here: true, text: seat.reserved ? `${_t('U bent in rijtuig')} ${seat.coach} — ${_t('plaats')} ${seat.seat}` : `${_t('U bent in rijtuig')} ${seat.coach} (${_t('gekozen rijtuig')})` };
+  return { here: false, text: _t(seat.reserved ? (Math.abs(d) > 1 ? 'Uw plaats {p} in rijtuig {c}: nog {n} rijtuigen {dir} (u bent in rijtuig {cur})' : 'Uw plaats {p} in rijtuig {c}: nog {n} rijtuig {dir} (u bent in rijtuig {cur})') : (Math.abs(d) > 1 ? 'Uw rijtuig {c}: nog {n} rijtuigen {dir} (u bent in rijtuig {cur})' : 'Uw rijtuig {c}: nog {n} rijtuig {dir} (u bent in rijtuig {cur})'), { p: seat.seat, c: seat.coach, n: Math.abs(d), dir: d > 0 ? _t('naar achteren') : _t('naar voren'), cur: curCoach }) };
 }

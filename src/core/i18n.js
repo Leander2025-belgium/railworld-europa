@@ -64,3 +64,15 @@ export async function setLang(lang) {
   return true;
 }
 export function i18nInfo() { return { lang: settings.lang, locale: locale(), loaded: Object.keys(dicts), texts: Object.fromEntries(Object.entries(texts).map(([k, v]) => [k, Object.keys(v).length])), missing: [...i18nMissing].slice(0, 50), missingCount: i18nMissing.size }; }
+
+// RC2: beschrijvende velden uit gegevensbestanden (treinnaam, -model, -beschrijving) volgen de taal zonder herladen.
+// De Nederlandse brontekst blijft bewaard in <veld>Nl; het veld zelf is een getter die vertaalt bij elk lezen.
+export function localizeFields(obj, fields) {
+  if (!obj) return obj;
+  for (const f of fields) {
+    const d = Object.getOwnPropertyDescriptor(obj, f); if (!d || typeof d.value !== 'string') continue;
+    const nl = d.value; Object.defineProperty(obj, f + 'Nl', { value: nl, enumerable: false, writable: true, configurable: true });
+    Object.defineProperty(obj, f, { get() { return _t(this[f + 'Nl']); }, set(v) { this[f + 'Nl'] = v; }, enumerable: true, configurable: true });
+  }
+  return obj;
+}

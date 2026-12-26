@@ -245,7 +245,7 @@ class App {
     { const ct = this.game?.cfg?.contract; if (ct) { const res = contractResult(ct, report); if (applyContract(C, ct, res)) this.ui.toast(_t('📋 Opdracht voltooid: +€ ') + res.bonus + ' / +' + res.xp + ' XP', 'good'); else if (!res.ok) this.ui.toast(_t('📋 Opdracht niet gehaald (') + ({ spad: 'STS-passage', stars: _t('te weinig sterren'), late: _t('niet stipt genoeg') })[res.why] + ')', 'bad'); } } // 8.0
     { // 9.6 Career 2.0: ritloon (+ opdrachtbonus) ook als virtueel spelgeld op de RailPhone-rekening (geen echt geld)
       const ct = this.game?.cfg?.contract, bonus = ct && (C.contracts?.done || []).includes(ct.id) && !this._paidCt?.has(ct.id) ? ct.bonus : 0; if (bonus) (this._paidCt ||= new Set()).add(ct.id);
-      const total = (report.pay || 0) + bonus; if (total > 0) earnWage(total, 'Ritloon ' + (sim.spec.name || '') + (bonus ? ' + opdrachtbonus' : ''), 'job', this.game?.time); }
+      const total = (report.pay || 0) + bonus; if (total > 0) earnWage(total, _t('Ritloon') + ' ' + (sim.spec.name || '') + (bonus ? ' + ' + _t('opdrachtbonus') : ''), 'job', this.game?.time); }
     this.saves.saveCareer(C); try { for (const m of afterDrive(this, { report, sim })) this.ui.toast(m, 'good'); lifeTrip(this, { role: this.game?.mode === 'conductor' ? 'conductor' : 'driver', title: (sim.spec.name || '') + ' · ' + (this.data.route?.name || ''), km: report.km, stars: report.stars, countries: (this.data.index || []).find(r => r.id === this.data.routeId)?.countries || [] }); } catch (e) { console.error('career4', e); } // 9.7 Career 4.0
     this.ui.report(report, exam, passed); if (this.game?.cfg?.scenario) scenarioResult(this.ui, this.game.cfg.scenario, report);
   }

@@ -7,13 +7,13 @@ export function europeSection(ui) {
   const g = ui.g, here = g.infra?.stations?.find(s => s.id === (g.player?.space?.sv?.st?.id)) || null;
   return `<details class="eu" id="euBox"><summary>🌍 ${_t('Heel Europa (offline)')}</summary><datalist id="euNames"></datalist>
   <label>${_t('Van')}<input id="euFrom" list="euNames" value="${esc(here?.name || '')}" autocomplete="off"></label><label>${_t('Naar')}<input id="euTo" list="euNames" autocomplete="off"></label>
-  <button id="euGo">${_t('Zoeken')}</button><div id="euRes" class="muted">Reisnetwerk van alle speelbare routes; overstappen tussen routes en te voet tussen nabije stations.</div>
-  <small class="muted" id="euSrc">Bronnen dienstregeling: gtfs.de (DELFI, CC BY 4.0), OVapi (NL), iRail (NMBS/SNCB); ◐ = gegenereerd naar typisch patroon.</small></details>`;
+  <button id="euGo">${_t('Zoeken')}</button><div id="euRes" class="muted">${_t('Reisnetwerk van alle speelbare routes; overstappen tussen routes en te voet tussen nabije stations.')}</div>
+  <small class="muted" id="euSrc">${_t('Bronnen dienstregeling: gtfs.de (DELFI, CC BY 4.0), OVapi (NL), iRail (NMBS/SNCB); ◐ = gegenereerd naar typisch patroon.')}</small></details>`;
 }
 export function renderJourneys(js) {
   if (!js.length) return '<p>' + _t('Geen verbinding gevonden in het speelbare netwerk (alleen bestaande spoorlijnen van het spel).') + '</p>';
-  return js.map(j => `<div class="conn"><b>${hm(j.dep)} → ${hm(j.arr)}</b> · ${Math.round((j.arr - j.dep) / 60)} min · ${j.changes}× overstappen${j.estimated ? ' · <i title="' + _t('Minstens één deel volgt de gegenereerde dienstregeling') + '">' + _t('◐ deels geschat') + '</i>' : ''}<br>${j.legs.map(l => l.walk
-    ? `🚶 ${hm(l.dep)} te voet naar ${esc(l.toName)} (${Math.round((l.arr - l.dep) / 60)} min)`
+  return js.map(j => `<div class="conn"><b>${hm(j.dep)} → ${hm(j.arr)}</b> · ${Math.round((j.arr - j.dep) / 60)} min · ${_t('{n}× overstappen', { n: j.changes })}${j.estimated ? ' · <i title="' + _t('Minstens één deel volgt de gegenereerde dienstregeling') + '">' + _t('◐ deels geschat') + '</i>' : ''}<br>${j.legs.map(l => l.walk
+    ? `🚶 ${hm(l.dep)} ${_t('te voet naar')} ${esc(l.toName)} (${Math.round((l.arr - l.dep) / 60)} min)`
     : `🚆 ${hm(l.dep)} <b>${esc(l.train)}</b>${l.track ? ` sp. ${esc(l.track)}` : ''} ${esc(l.fromName)} → ${esc(l.toName)} ${hm(l.arr)}${l.gen ? ' ◐' : ''}`).join('<br>')}</div>`).join('');
 }
 export async function wireEurope(ui) {

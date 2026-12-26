@@ -909,5 +909,17 @@
  "pause.cloudOk": "Cloud: synchronised",
  "pause.cloudNever": "Cloud: not yet synchronised",
  "memd.proc": "Process memory",
- "memd.procNone": "only measurable in the desktop app"
+ "memd.procNone": "only measurable in the desktop app",
+ "menu.company": "🏢 Company",
+ "menu.multiplayer": "👥 Multiplayer (alpha)",
+ "menu.packs": "📦 World packs",
+ "menu.diag": "🩺 Diagnostics",
+ "packs.intro": "Download routes, timetables and land use per country, plus the train models, to play offline. Every file is checked with SHA-256. Pausing and resuming skips files that were already verified.",
+ "hud.dragTitle": "Drag",
+ "walk.recoverTitle": "Back to the last valid position",
+ "walk.recover": "⟲ Reset player",
+ "walk.navSelTitle": "Choose navigation target",
+ "walk.navTitle": "Show the walking route to your platform",
+ "walk.nav": "🧭 To platform",
+ "ui.rotate": "↻ Rotate your device to landscape for the cab"
 }

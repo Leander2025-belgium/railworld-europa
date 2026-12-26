@@ -108,11 +108,11 @@ export class LZB {
 // t1 = lampje, t2 = zoemer/alarm, t3 = noodrem (seconden zonder bediening).
 export const NATIONAL = {
   DE: { vig: { name: 'SIFA', t1: 30, t2: 32.5, t3: 35 }, style: 'ks', speedAtSignal: 'Zs3', aspects: { Hp0: 'Hp 0 (Halt)', Ks1: 'Ks 1 (Fahrt)', Ks2: 'Ks 2 (Halt erwarten)', Zs1: 'Zs 1 (Ersatzsignal)' } },
-  AT: { vig: { name: 'SIFA', t1: 30, t2: 32.5, t3: 35 }, style: 'at', speedAtSignal: 'aspect', aspects: { Hp0: 'Halt', Ks1: 'Frei', Ks2: 'Vorsicht', Zs1: 'Ersatzsignal' }, speedAspect: _t('Frei mit') },
+  AT: { vig: { name: 'SIFA', t1: 30, t2: 32.5, t3: 35 }, style: 'at', speedAtSignal: 'aspect', aspects: { Hp0: 'Halt', Ks1: 'Frei', Ks2: 'Vorsicht', Zs1: 'Ersatzsignal' }, speedAspect: 'Frei mit' },
   CH: { vig: { name: 'SIFA', t1: 30, t2: 32.5, t3: 35 }, style: 'ch', speedAtSignal: 'aspect', aspects: { Hp0: 'Halt', Ks1: 'Fahrt', Ks2: 'Warnung', Zs1: 'Hilfssignal' }, speedAspect: 'Fahrbegriff' },
-  BE: { vig: { name: 'Dodeman', t1: 60, t2: 62.5, t3: 65 }, style: 'be', speedAtSignal: 'number', aspects: { Hp0: 'Rood', Ks1: 'Groen', Ks2: _t('Dubbel geel'), Zs1: _t('Wit (toelating)') } },
+  BE: { vig: { name: 'Dodeman', t1: 60, t2: 62.5, t3: 65 }, style: 'be', speedAtSignal: 'number', aspects: { Hp0: 'Rood', Ks1: 'Groen', Ks2: 'Dubbel geel', Zs1: 'Wit (toelating)' } },
   LU: { vig: { name: 'Veille', t1: 60, t2: 62.5, t3: 65 }, style: 'be', speedAtSignal: 'number', aspects: { Hp0: 'Rouge', Ks1: 'Vert', Ks2: 'Double jaune', Zs1: 'Blanc' } },
-  NL: { vig: { name: 'Dodeman', t1: 60, t2: 62.5, t3: 65 }, style: 'nl', speedAtSignal: 'number', aspects: { Hp0: 'Rood', Ks1: 'Groen', Ks2: 'Geel', Zs1: _t('Wit (op zicht)') } },
+  NL: { vig: { name: 'Dodeman', t1: 60, t2: 62.5, t3: 65 }, style: 'nl', speedAtSignal: 'number', aspects: { Hp0: 'Rood', Ks1: 'Groen', Ks2: 'Geel', Zs1: 'Wit (op zicht)' } },
   FR: { vig: { name: 'VACMA', t1: 55, t2: 57.5, t3: 60 }, style: 'fr', speedAtSignal: 'none', aspects: { Hp0: 'Carré / sémaphore', Ks1: 'Voie libre', Ks2: 'Avertissement', Zs1: 'Rouge clignotant (marche à vue)' } },
   DK: { vig: { name: 'Dødmand', t1: 60, t2: 62.5, t3: 65 }, style: 'dk', speedAtSignal: 'aspect', aspects: { Hp0: 'Stop', Ks1: 'Kør', Ks2: 'Kør med forsigtighed', Zs1: 'Hvidt blink (forbikørsel)' }, speedAspect: 'Kør' },
   // 9.2: overige landen (seinvorm vereenvoudigd, zie SYSTEM_INFO in systems.js)

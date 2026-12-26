@@ -5,6 +5,7 @@
 //    knoppen voor gebruiken, rennen, camera, RailPhone, menu.
 //  - Multi-touch: elk bedieningselement volgt zijn eigen vinger (pointer capture); kijken en lopen tegelijk werkt.
 //  - Safe area (notch, home-indicator) via env(safe-area-inset-*); alles is groot genoeg voor duimen (≥ 48 px).
+import { _t } from '../core/i18n.js';
 import { clamp } from '../core/util.js';
 
 export const isTouchDevice = () => (typeof matchMedia === 'function' && matchMedia('(pointer: coarse)').matches) || 'ontouchstart' in globalThis || (navigator.maxTouchPoints || 0) > 1;
@@ -56,20 +57,20 @@ export function mountMobileControls(ui, game) {
   const left = document.createElement('div'), right = document.createElement('div'), top = document.createElement('div'); left.className = 'mLeft'; right.className = 'mRight'; top.className = 'mTop';
   root.append(left, right, top);
   const phone = () => ui.phone?.(); const menu = () => press(I, 'Escape');
-  button(top, { label: '☰', title: 'Menu', onTap: menu, I });
-  if (drv) { const info = button(top, { label: 'ℹ', title: 'Rit-informatie', onTap: () => { const on = !document.body.classList.contains('mInfo'); document.body.classList.toggle('mInfo', on); info.classList.toggle('lock', on); }, I }); } button(top, { label: '📱', title: 'RailPhone', onTap: phone, I }); button(top, { label: '🎥', title: 'Camera', code: 'KeyC', I });
+  button(top, { label: '☰', title: _t('Menu'), onTap: menu, I });
+  if (drv) { const info = button(top, { label: 'ℹ', title: _t('Rit-informatie'), onTap: () => { const on = !document.body.classList.contains('mInfo'); document.body.classList.toggle('mInfo', on); info.classList.toggle('lock', on); }, I }); } button(top, { label: '📱', title: _t('RailPhone'), onTap: phone, I }); button(top, { label: '🎥', title: _t('Camera'), code: 'KeyC', I });
   let tick = null;
   if (drv) {
     tick = lever(left, game);
-    button(right, { label: '⛔', title: 'Noodrem', cls: 'em', code: 'VK_emergency', I });
-    button(right, { label: '🚪', title: 'Deuren', code: 'KeyT', I }); button(right, { label: '📯', title: 'Hoorn', code: 'KeyH', hold: true, I });
-    button(right, { label: 'ATP<small>✓</small>', title: 'Beveiliging bevestigen', code: 'KeyQ', I }); button(right, { label: 'SIFA', title: 'Dodemansknop', code: 'KeyF', I });
-    button(right, { label: 'Frei', title: 'PZB Frei / vrijgave', code: 'KeyR', I }); button(right, { label: '⏩', title: 'Tijd versnellen', code: 'KeyZ', I });
+    button(right, { label: '⛔', title: _t('Noodrem'), cls: 'em', code: 'VK_emergency', I });
+    button(right, { label: '🚪', title: _t('Deuren'), code: 'KeyT', I }); button(right, { label: '📯', title: _t('Hoorn'), code: 'KeyH', hold: true, I });
+    button(right, { label: 'ATP<small>✓</small>', title: _t('Beveiliging bevestigen'), code: 'KeyQ', I }); button(right, { label: 'SIFA', title: _t('Dodemansknop'), code: 'KeyF', I });
+    button(right, { label: 'Frei', title: _t('PZB Frei / vrijgave'), code: 'KeyR', I }); button(right, { label: '⏩', title: _t('Tijd versnellen'), code: 'KeyZ', I });
   } else {
     stick(left, game);
-    button(right, { label: '✋', title: 'Gebruiken', cls: 'big', code: 'KeyE', I });
-    const run = button(right, { label: '🏃', title: 'Rennen aan/uit', onTap: () => { const on = !I.virtual.has('ShiftLeft'); I.setVirtual('ShiftLeft', on); run.classList.toggle('lock', on); }, I });
-    if (game.mode === 'conductor') { button(right, { label: '🚪', title: 'Deuren sluiten', code: 'KeyT', I }); button(right, { label: '🟢', title: 'Vertreksein', code: 'KeyG', I }); }
+    button(right, { label: '✋', title: _t('Gebruiken'), cls: 'big', code: 'KeyE', I });
+    const run = button(right, { label: '🏃', title: _t('Rennen aan/uit'), onTap: () => { const on = !I.virtual.has('ShiftLeft'); I.setVirtual('ShiftLeft', on); run.classList.toggle('lock', on); }, I });
+    if (game.mode === 'conductor') { button(right, { label: '🚪', title: _t('Deuren sluiten'), code: 'KeyT', I }); button(right, { label: '🟢', title: _t('Vertreksein'), code: 'KeyG', I }); }
   }
   if (tick) ui._mobIv = setInterval(() => { if (!root.isConnected) return clearInterval(ui._mobIv); tick(); }, 100);
   return root;

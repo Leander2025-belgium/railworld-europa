@@ -1,5 +1,6 @@
 // Procedurele treinmodellen. Elk rijtuigtype wordt één keer per livery opgebouwd (gecachte, samengevoegde geometrie);
 // instanties delen geometrie en materialen. Deuren, wielstellen, pantografen en lampen zijn aparte meshes voor animatie.
+import { _t } from '../core/i18n.js';
 import { liveryKey } from './liveries.js';
 import * as THREE from 'three';
 import { Batch, mergeGeometries } from '../rendering/geo.js';
@@ -116,7 +117,7 @@ function def0(code, train) {
     case 'br01': return { kind: 'steam', W: 3.0, H: 4.3, by: 1.0, cab: 'steam', doors: [], win: [], bogies: [] };
     case 'tender01': return { kind: 'tender', W: 2.9, H: 3, by: 1.1, doors: [], win: [], bogies: [] };
   }
-  throw new Error('onbekend rijtuigtype ' + code);
+  throw new Error(_t('onbekend rijtuigtype') + ' ' + code);
 }
 
 // ----------------- opbouw van een rijtuigsjabloon -----------------

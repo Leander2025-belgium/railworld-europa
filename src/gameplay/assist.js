@@ -30,19 +30,19 @@ export function installAssist(game) {
     const path = pathToPlatform(sv, { ...P.p }, tgt.pl);
     if (!path) { game.nav = null; toast(t('nav.noPath'), 'bad'); return null; }
     const idx = sv.st.platforms.indexOf(tgt.pl) + 1;
-    game.nav = { sv, pl: tgt.pl, path, i: 1, done: (p) => { const zc = (tgt.pl.lat0 + tgt.pl.lat1) / 2; return Math.abs(p.z - zc) < Math.abs(tgt.pl.lat1 - tgt.pl.lat0) / 2 && Math.abs(p.y - 0.76) < 0.3; }, label: `Perron ${idx}` + (tgt.train ? ` (${tgt.train.run?.line || tgt.train.id} → ${tgt.train.run?.dest || ''})` : '') };
+    game.nav = { sv, pl: tgt.pl, path, i: 1, done: (p) => { const zc = (tgt.pl.lat0 + tgt.pl.lat1) / 2; return Math.abs(p.z - zc) < Math.abs(tgt.pl.lat1 - tgt.pl.lat0) / 2 && Math.abs(p.y - 0.76) < 0.3; }, label: `${_t('Perron')} ${idx}` + (tgt.train ? ` (${tgt.train.run?.line || tgt.train.id} → ${tgt.train.run?.dest || ''})` : '') };
     navMarkers(); return game.nav;
   };
   // 9.0: navigatie naar een gekozen doel: elk perron, winkel/kiosk, ticketautomaat of uitgang (stationsplein)
   game.navTargets = () => { const s = P.space; if (s?.kind !== 'station') return []; const sv = s.sv, out = [];
-    sv.st.platforms.forEach((pl, i) => out.push({ id: 'pl:' + i, kind: 'platform', label: `Perron ${i + 1}`, pl }));
+    sv.st.platforms.forEach((pl, i) => out.push({ id: 'pl:' + i, kind: 'platform', label: `${_t('Perron')} ${i + 1}`, pl }));
     // 9.0: navigatie naar een specifieke trein: de eerstvolgende vertrekken (ook treinen die nog niet getekend worden)
     const hm = (t) => { const m = Math.floor(((t % 86400) + 86400) % 86400 / 60); return String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0'); };
     const deps = []; for (const sim of game.traffic?.trains || []) { const tr = sim.assign?.[sv.st.id]; if (!tr?.platform) continue; const stop = sim.run?.stops?.find(x => x.station === sv.st.id); const tt = stop?.dep ?? stop?.arr; if (tt == null || tt < game.time - 60 || tt > game.time + 3 * 3600) continue; deps.push({ tt, pl: tr.platform, sim }); }
-    deps.sort((x, y) => x.tt - y.tt).slice(0, 5).forEach((d, k) => { const n = sv.st.platforms.indexOf(d.pl) + 1; out.push({ id: 'tr:' + k, kind: 'train', label: `🚆 ${d.sim.run?.line || d.sim.id} → ${d.sim.run?.dest || '?'} ${hm(d.tt)} · perron ${n}`, pl: d.pl, train: d.sim }); });
+    deps.sort((x, y) => x.tt - y.tt).slice(0, 5).forEach((d, k) => { const n = sv.st.platforms.indexOf(d.pl) + 1; out.push({ id: 'tr:' + k, kind: 'train', label: `🚆 ${d.sim.run?.line || d.sim.id} → ${d.sim.run?.dest || '?'} ${hm(d.tt)} · ${_t('perron')} ${n}`, pl: d.pl, train: d.sim }); });
     const seen = new Set(); for (const it of sv.inter || []) { if (it.kind !== 'shop' && it.kind !== 'ticket') continue; const key = it.kind + (it.name || '') + Math.round(it.x / 20); if (seen.has(key)) continue; seen.add(key);
       out.push({ id: 'it:' + out.length, kind: it.kind, label: it.kind === 'ticket' ? 'Ticketautomaat' : `Winkel: ${it.name || 'kiosk'}`, pt: it.door ? { x: it.door.x, y: it.y, z: it.door.z } : it }); }
-    const ex = sv.nodes?.plaza || sv.nodes?.plazaFront || sv.nodes?.entrance; if (ex) out.push({ id: 'exit', kind: 'exit', label: 'Uitgang / stationsplein', pt: ex });
+    const ex = sv.nodes?.plaza || sv.nodes?.plazaFront || sv.nodes?.entrance; if (ex) out.push({ id: 'exit', kind: 'exit', label: _t('Uitgang / stationsplein'), pt: ex });
     return out; };
   game.navTo = (id) => { const T = game.navTargets().find(t => t.id === id); if (!T) return null; if (T.kind === 'platform') return game.navToPlatform(T.pl); if (T.kind === 'train') { const N = game.navToPlatform(T.pl); if (N) N.label = T.label.replace(/^🚆 /, ''); return N; }
     const sv = P.space.sv, q = T.pt, R = T.kind === 'exit' ? 4 : 2.6, near = (n) => Math.hypot(n.x - q.x, n.z - q.z) < R && Math.abs(n.y - q.y) < 0.7;

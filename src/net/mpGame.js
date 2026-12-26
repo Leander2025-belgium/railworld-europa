@@ -1,10 +1,10 @@
 // 9.7 Multiplayer Alpha – in het spel: klok, weer, sessietrein (machinist → server → anderen), deuren, vertreksein,
 // rijwegen van de treindienstleider, posities van spelers (avatars met naam), tekstchat. De server valideert elke actie.
-import { _t } from '../core/i18n.js';
+import { _t, trMap } from '../core/i18n.js';
 import * as THREE from 'three';
 import { ORIGIN } from '../world/origin.js';
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const ROLE_NL = { driver: '🚆 machinist', conductor: '🎫 conducteur', passenger: '🧳 reiziger', dispatcher: '🗺 treindienstleider' };
+const ROLE_NL = trMap({ driver: '🚆 machinist', conductor: '🎫 conducteur', passenger: '🧳 reiziger', dispatcher: '🗺 treindienstleider' }); /* RC2: vertaald bij lezen */
 export const roleNl = (r) => ROLE_NL[r] || r;
 function worldPos(g) { const P = g.player; if (P?.space?.kind === 'city') return { x: P.p.x, y: P.p.y, z: P.p.z, yaw: P.yaw || 0, space: 'city' }; if (P?.space?.kind === 'station') { const w = P.space.sv.toWorld(P.p.x, P.p.y, P.p.z); return { x: w.x, y: w.y, z: w.z, yaw: P.yaw || 0, space: 'station' }; }
   const c = g.cameraWorld?.(); return c ? { x: c.x, y: c.y ?? 0, z: c.z, yaw: g.cam?.yaw || 0, space: P?.space?.kind === 'train' || g.mode === 'driver' ? 'train' : 'world' } : null; }

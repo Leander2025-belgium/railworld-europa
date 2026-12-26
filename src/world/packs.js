@@ -26,7 +26,7 @@ export async function fetchBytes(url, { signal, stallMs = 30000, tries = 3, onBy
       const out = new Uint8Array(n); let o = 0; for (const p of parts) { out.set(p, o); o += p.byteLength; }
       return { buf: out.buffer, type: r.headers.get('content-type') };
     } catch (e) {
-      last = signal?.aborted ? e : (e.name === 'AbortError' ? new Error(_t('verbinding stilgevallen (') + Math.round(stallMs / 1000) + ' s geen data)') : e);
+      last = signal?.aborted ? e : (e.name === 'AbortError' ? new Error(_t('verbinding stilgevallen ({s} s geen data)', { s: Math.round(stallMs / 1000) })) : e);
       if (signal?.aborted || (e.status && e.status < 500 && e.status !== 408 && e.status !== 429)) throw last; // 4xx (bv. 403 licentie) niet herhalen
       if (a < tries - 1) await new Promise(r => setTimeout(r, 1000 * 2 ** a));
     } finally { clearTimeout(timer); signal?.removeEventListener('abort', stop); }
@@ -61,7 +61,7 @@ export class PackManager {
       for (const f of pk.files) { if (ac.signal.aborted) return 'paused';
         const old = await c.match(this.url(f)); if (old && old.headers.get('x-sha256') === f.h) { done++; bytes += f.b; tick(false, { file: f.p, cached: true }); continue; }
         try { const { buf, type } = await fetchBytes(this.url(f), { signal: ac.signal, init: { cache: 'no-cache' }, onBytes: (n) => tick(false, { file: f.p, partial: Math.min(n, f.b) }) });
-          const h = hex(await crypto.subtle.digest('SHA-256', buf)); if (h !== f.h) throw new Error('hash klopt niet');
+          const h = hex(await crypto.subtle.digest('SHA-256', buf)); if (h !== f.h) throw new Error(_t('hash klopt niet'));
           await c.put(this.url(f), new Response(buf, { headers: { 'content-type': type || 'application/octet-stream', 'x-sha256': h } })); done++; bytes += f.b;
         } catch (e) { if (ac.signal.aborted) return 'paused'; errors.push(f.p + ': ' + e.message); }
         tick(true, { file: f.p }); }
@@ -87,7 +87,7 @@ export class PackManager {
     let done = b.files.length - todo.length, bytes = have; const errors = []; const total = b.files.length, totalBytes = b.bytes; onProgress({ done, total, bytes, totalBytes });
     for (const f of todo) { if (signal?.aborted) return { paused: true, done, total };
       try { let lp = 0; const { buf, type } = await fetchBytes(this.url(f), { signal, init: { cache: 'no-cache', credentials: 'same-origin' }, onBytes: (n) => { const t = Date.now(); if (t - lp > 250) { lp = t; onProgress({ done, total, bytes: bytes + Math.min(n, f.b), totalBytes, file: f.p }); } } });
-        const h = hex(await crypto.subtle.digest('SHA-256', buf)); if (h !== f.h) throw new Error('hash klopt niet');
+        const h = hex(await crypto.subtle.digest('SHA-256', buf)); if (h !== f.h) throw new Error(_t('hash klopt niet'));
         await c.put(this.url(f), new Response(buf, { headers: { 'content-type': type || 'application/octet-stream', 'x-sha256': h } }));
       } catch (e) { if (signal?.aborted) return { paused: true, done, total }; errors.push(f.p + ': ' + e.message); }
       done++; bytes += f.b; onProgress({ done, total, bytes, totalBytes, file: f.p }); }

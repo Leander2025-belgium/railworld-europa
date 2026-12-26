@@ -1,3 +1,4 @@
+import { _t } from '../core/i18n.js';
 // Speed Engine 5.0 (9.5) – baanvaksnelheden per route, puur (geen three.js).
 //
 // Wat er anders is dan vóór 9.5 (zie docs/SPEED-ENGINE-95.md):
@@ -60,12 +61,12 @@ export function buildSpeedProfile(R, o = {}) {
   const curveZones = merged.filter(z => { if (mode === 'realistic') return true; let nomMin = 999; for (let b = z.b0; b <= z.b1; b++) nomMin = Math.min(nomMin, nominal[b]); return !(nomMin - z.v <= 10 && (z.b1 - z.b0) * LB < 500); });
   // 4) samenstellen met bron per emmer
   const line = new Float32Array(nb), src = new Array(nb), why = new Array(nb);
-  for (let b = 0; b < nb; b++) { line[b] = nominal[b]; src[b] = nomSrc[b]; why[b] = nomSrc[b] === 'osm' ? 'baanvaksnelheid (OSM maxspeed)' : nomSrc[b] === 'editor' ? 'handmatig (Route Speed Editor)' + (nomWhy[b] ? ': ' + String(nomWhy[b]).slice(0, 120) : '') : 'baanvaksnelheid (benaderd per stationsvak)'; }
-  for (const z of curveZones) for (let b = z.b0; b <= z.b1; b++) if (z.v < line[b] && src[b] !== 'editor') { line[b] = z.v; src[b] = 'curve'; why[b] = `boog R≈${Math.round(minR(radius, z.b0, z.b1))} m`; }
+  for (let b = 0; b < nb; b++) { line[b] = nominal[b]; src[b] = nomSrc[b]; why[b] = nomSrc[b] === 'osm' ? _t('baanvaksnelheid (OSM maxspeed)') : nomSrc[b] === 'editor' ? _t('handmatig (Route Speed Editor)') + (nomWhy[b] ? ': ' + String(nomWhy[b]).slice(0, 120) : '') : _t('baanvaksnelheid (benaderd per stationsvak)'); }
+  for (const z of curveZones) for (let b = z.b0; b <= z.b1; b++) if (z.v < line[b] && src[b] !== 'editor') { line[b] = z.v; src[b] = 'curve'; why[b] = `${_t('boog')} R≈${Math.round(minR(radius, z.b0, z.b1))} m`; }
   for (let b = 0; b < nb; b++) { const s = b * LB;
     for (const st of R.stations) { if (st.layout !== 'hbf' || src[b] === 'editor') continue; const d = Math.abs(s - st.s);
-      if (d < 520 && line[b] > 60) { line[b] = 60; src[b] = 'station'; why[b] = `wisselstraten ${st.name}`; } else if (d < 1000 && line[b] > 100) { line[b] = 100; src[b] = 'station'; why[b] = `stationsaanloop ${st.name}`; } }
-    if ((s < 300 || s > R.L - 300) && line[b] > 40) { line[b] = 40; src[b] = 'end'; why[b] = 'begin/einde van de route (stootjuk of aansluiting)'; } }
+      if (d < 520 && line[b] > 60) { line[b] = 60; src[b] = 'station'; why[b] = `${_t('wisselstraten')} ${st.name}`; } else if (d < 1000 && line[b] > 100) { line[b] = 100; src[b] = 'station'; why[b] = `${_t('stationsaanloop')} ${st.name}`; } }
+    if ((s < 300 || s > R.L - 300) && line[b] > 40) { line[b] = 40; src[b] = 'end'; why[b] = _t('begin/einde van de route (stootjuk of aansluiting)'); } }
   // 5) geen korte versnellingen: een zone korter dan MIN die hoger ligt dan beide buren krijgt de hoogste burenwaarde
   const MIN = Math.round((mode === 'realistic' ? 300 : 1000) / LB);
   for (let pass = 0; pass < 3; pass++) { const runs = runsOf(line); for (let i = 1; i < runs.length - 1; i++) { const r = runs[i], a = runs[i - 1], c = runs[i + 1];

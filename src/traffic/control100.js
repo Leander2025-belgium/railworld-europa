@@ -52,8 +52,8 @@ export class TrafficControl {
   // korte tekst voor UI/RailPhone
   static text(d) {
     const id = (x) => String(x).replace(/-\d+$/, ''); const m = (s) => Math.max(1, Math.round(s / 60));
-    if (d.kind === 'holdConnection') return `${id(d.train)} wacht in ${d.name} op ${d.feederPlayer ? _t('uw trein') : id(d.feeder)} (aansluiting, +${m(d.wait)} min)`;
-    if (d.kind === 'shortTurnDelay') return `${id(d.train)} eindigt in ${d.name} i.p.v. ${d.planned} (vertraging ${m(d.delay)} min)`;
+    if (d.kind === 'holdConnection') return _t('{t} wacht in {s} op {f} (aansluiting, +{m} min)', { t: id(d.train), s: d.name, f: d.feederPlayer ? _t('uw trein') : id(d.feeder), m: m(d.wait) });
+    if (d.kind === 'shortTurnDelay') return _t('{t} eindigt in {s} i.p.v. {p} (vertraging {m} min)', { t: id(d.train), s: d.name, p: d.planned, m: m(d.delay) });
     return d.kind;
   }
 }

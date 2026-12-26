@@ -11,8 +11,21 @@ export const LANGS = ['fr', 'de', 'en'];
 // typisch Nederlandse woorden (niet Duits/Engels/Frans); één treffer als heel woord volstaat
 const NL = 'het een van niet naar voor wordt worden geen nog bij uit ook zijn deze dit wat alle alleen kies kiezen rit ritten trein treinen reiziger reizigers opslaan instellingen starten gestart laden geladen beschikbaar tijdens wanneer binnen buiten kaart vertrek aankomst perron halte overstap overstappen dienstregeling vertraging snelheid rijden rijdt remmen deur deuren sein seinen machinist conducteur uur minuten opnieuw terug sluiten ja nee fout waarschuwing klaar bezig wachten kopen betalen saldo geopend gesloten verbinding verbonden spelers sessie maken gemaakt zoeken gevonden verwijderen toevoegen bewaren tonen verbergen huidige volgende vorige aan uitgeschakeld ingeschakeld werkt mogelijk gebruik gebruiken hier daar waar welke jouw je jij uw u zie meer minder hoog laag snel langzaam stad steden station stations wissel wissels spoor sporen lijn lijnen dag nacht regen sneeuw mist weer geluid beeld scherm knop klik druk toets toetsen tijd datum prijs kosten betaald kaartje kaartjes zitplaats zitplaatsen rijtuig wagon klasse eerste tweede bestemming richting via over ongeveer of en met op in te om dan als maar'.split(' ');
 const NLRE = new RegExp('(^|[^A-Za-zÀ-ÿ])(' + NL.join('|') + ')(?=$|[^A-Za-zÀ-ÿ])', 'i');
+/* RC2-validatie: woordenschat uitgebreid met alle Nederlandse brontekst uit de taalbestanden (nl.json + sleutels van text/*.json),
+   min woorden die ook in de FR/DE/EN-vertalingen voorkomen (namen, eenheden, gedeelde woorden). Zo vindt de controle ook korte
+   teksten zoals 'Rolgeluid' of 'Gebouwen / wegen / water', die de vaste woordenlijst miste. */
+const WORDS = (x) => String(x).toLowerCase().match(/[a-zà-ÿ]{4,}/g) || [];
+const NLX = (() => { try {
+  const nlv = Object.values(J('data/i18n/nl.json')), src = new Set(), other = new Set();
+  for (const v of nlv) for (const w of WORDS(v)) src.add(w);
+  for (const L of LANGS) { for (const k of Object.keys(J(`data/i18n/text/${L}.json`))) for (const w of WORDS(k)) src.add(w);
+    for (const v of Object.values(J(`data/i18n/${L}.json`))) for (const w of WORDS(v)) other.add(w); for (const v of Object.values(J(`data/i18n/text/${L}.json`))) for (const w of WORDS(v)) other.add(w); }
+  for (const w of other) src.delete(w); return src; } catch (e) { return new Set(); } })();
+const nlx = (x) => WORDS(x).some(w => NLX.has(w));
+/* losse woorden met hoofdletter ('Deuren', 'Hoorn') vallen onder CODEY; scan2 controleert ze apart tegen de woordenschat */
+export const dutchWord = (x) => /^[A-ZÀ-Ý][a-zà-ÿ]{3,}$/.test(x.trim()) && NLX.has(x.trim().toLowerCase());
 const CODEY = /^[\w.\-/#:@]+$|=>|^\s*[.#\[]|\b(function|return|const|let)\b|^\w+\(|^[A-Z_]+$|^(ok|nl|fr|de|en|da)$/;
-export function looksDutch(s) { const x = s.trim(); if (x.length < 3 || !/[a-zà-ÿ]{2}/i.test(x) || CODEY.test(x)) return false; if (/^(https?:|data:|\.\.?\/|\/)/.test(x)) return false; return NLRE.test(x) && /[a-zà-ÿ]{3}/i.test(x); }
+export function looksDutch(s, ext = false) { const x = s.trim(); if (x.length < 3 || !/[a-zà-ÿ]{2}/i.test(x) || CODEY.test(x)) return false; if (/^(https?:|data:|\.\.?\/|\/)/.test(x)) return false; return (NLRE.test(x) || (ext && nlx(x))) && /[a-zà-ÿ]{3}/i.test(x); } /* ext: uitgebreide woordenschat (scan2); zonder ext ongewijzigd t.o.v. RC2-validatie zodat MAX_CANDIDATES vergelijkbaar blijft */
 // kandidaten in één bronbestand: string-literals ('…', "…") en tekstknopen in templates (>tekst< of >tekst${)
 export function scan(src) {
   const out = []; const lines = src.split('\n'); let inMap = false;

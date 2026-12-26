@@ -32,14 +32,14 @@
    </div>
    <h3 class="sec" data-i18n="menu.sec.explore"></h3>
    <div class="tiles">
-    <button id="btnCareer" data-i18n="menu.career"></button><button id="btnCompany">🏢 Maatschappij</button><button id="btnMp">👥 Multiplayer (alpha)</button><button id="btnChallenges" data-i18n="menu.challenges"></button><button id="btnRandom" data-i18n="menu.random"></button>
+    <button id="btnCareer" data-i18n="menu.career"></button><button id="btnCompany" data-i18n="menu.company">🏢 Maatschappij</button><button id="btnMp" data-i18n="menu.multiplayer">👥 Multiplayer (alpha)</button><button id="btnChallenges" data-i18n="menu.challenges"></button><button id="btnRandom" data-i18n="menu.random"></button>
     <button id="btnPlanner" data-i18n="menu.planner"></button><button id="btnMap" data-i18n="menu.map"></button><button id="btnCollection" data-i18n="menu.collection"></button>
     <button id="btnTutorial" data-i18n="menu.tutorial"></button>
    </div>
    <h3 class="sec" data-i18n="menu.sec.create"></h3>
    <div class="tiles two"><button id="btnScenEd" data-i18n="menu.scenEditor"></button><button id="btnLivEd" data-i18n="menu.livEditor"></button></div>
    <footer class="sys">
-    <div class="sysBtns"><button id="btnSettings" data-i18n="menu.settings"></button><button id="btnPacks">📦 Wereldpakketten</button><button id="btnDiag">🩺 Diagnose</button></div>
+    <div class="sysBtns"><button id="btnSettings" data-i18n="menu.settings"></button><button id="btnPacks" data-i18n="menu.packs">📦 Wereldpakketten</button><button id="btnDiag" data-i18n="menu.diag">🩺 Diagnose</button></div>
     <div id="menuCareer" class="muted"></div>
    </footer>
   </div>
@@ -50,28 +50,28 @@
  <section id="p3Screen" class="screen panel" hidden><div id="p3Body"></div><button data-back data-i18n="ui.back"></button></section>
  <section id="careerScreen" class="screen panel" hidden><h2 data-i18n="menu.career"></h2><div id="careerBody"></div><button data-back data-i18n="ui.back"></button></section>
  <section id="settingsScreen" class="screen panel" hidden><h2 data-i18n="menu.settings"></h2><div id="settingsBody"></div><div class="row"><button class="primary" id="btnSettingsSave" data-i18n="ui.save"></button><button data-back data-i18n="ui.back"></button></div></section>
- <section id="packsScreen" class="screen panel" hidden><h2>📦 Wereldpakketten</h2><p class="muted small">Download per land de routes, dienstregelingen en het landgebruik, plus de treinmodellen, om offline te spelen. Elk bestand wordt met SHA-256 gecontroleerd. Pauzeren en hervatten slaat reeds gecontroleerde bestanden over.</p><div id="packsBody"></div><button data-back data-i18n="ui.back"></button></section>
+ <section id="packsScreen" class="screen panel" hidden><h2 data-i18n="menu.packs">📦 Wereldpakketten</h2><p class="muted small" data-i18n="packs.intro">Download per land de routes, dienstregelingen en het landgebruik, plus de treinmodellen, om offline te spelen. Elk bestand wordt met SHA-256 gecontroleerd. Pauzeren en hervatten slaat reeds gecontroleerde bestanden over.</p><div id="packsBody"></div><button data-back data-i18n="ui.back"></button></section>
  <section id="loading" class="screen" hidden><div class="loadBox"><h2>RAILWORLD EUROPE 10.0.0-rc.2</h2><div id="loadRide" class="loadRide"></div><div class="bar"><i id="loadBar"></i></div><div id="loadTxt"></div><div id="loadTip" class="muted"></div></div></section>
  <section id="hud" class="screen" hidden>
   <button id="btnTransfer" class="xfer" hidden>🔁</button>
   <div id="hudTop"><span id="clock"></span></div>
-  <div id="hudDriver"><div class="grip" title="Verslepen">⋮⋮</div>
+  <div id="hudDriver"><div class="grip" title="Verslepen" data-i18n-title="hud.dragTitle">⋮⋮</div>
    <div class="speed"><b id="hSpeed">0</b><small>km/h</small><span id="hLim" class="lim">--</span></div>
    <div class="info"><div><span data-i18n="hud.nextLimit"></span> <b id="hNext"></b></div><div><span data-i18n="hud.signal"></span> <b id="hSig"></b></div><div id="hStop"></div><div id="hLever"></div><div id="hBrake" class="muted"></div><div id="hLzb" class="lzb"></div><div id="hProt" class="lamps"></div><div id="hStatus" class="status"></div><div id="hEnergy" class="muted"></div></div>
   </div>
-  <div id="hudWalk"><div id="walkInfo"></div><div id="navInfo"></div><div class="walkBtns"><button id="btnRecover" title="Terug naar de laatste geldige plek">⟲ Speler herstellen</button><select id="navSel" title="Navigatiedoel kiezen" hidden></select><button id="btnNav" title="Toon de looproute naar je perron">🧭 Naar perron</button></div></div>
+  <div id="hudWalk"><div id="walkInfo"></div><div id="walkDesc"></div><div id="navInfo"></div><div class="walkBtns"><button id="btnRecover" title="Terug naar de laatste geldige plek" data-i18n-title="walk.recoverTitle" data-i18n="walk.recover">⟲ Speler herstellen</button><select id="navSel" title="Navigatiedoel kiezen" data-i18n-title="walk.navSelTitle" hidden></select><button id="btnNav" title="Toon de looproute naar je perron" data-i18n-title="walk.navTitle" data-i18n="walk.nav">🧭 Naar perron</button></div></div>
   <div id="dispatch" hidden><canvas></canvas></div>
   <div id="prompt" hidden></div>
   <div id="announce" hidden></div>
   <div id="touch" hidden></div>
-  <div id="rotateHint">↻ Draai je toestel liggend voor de cabine</div>
+  <div id="rotateHint" data-i18n="ui.rotate">↻ Draai je toestel liggend voor de cabine</div>
   <div id="phone" hidden></div>
   <pre id="diag" hidden></pre>
  </section>
  <div id="toasts"></div>
  <div id="modal" hidden></div>
 </div>
-<noscript>Deze game heeft JavaScript nodig.</noscript>
+<noscript>Deze game heeft JavaScript nodig. · Ce jeu nécessite JavaScript. · Dieses Spiel benötigt JavaScript. · This game requires JavaScript.</noscript>
 <!-- 9.4 Online-poort: draait vóór de beveiligde gamecode. Op het online platform (/play/) eerst inloggen + geldige licentie;
      lokaal (ZIP, eigen server) of als desktopschil start de game meteen. Bewust inline: alles behalve index.html/sw.js
      vraagt online een licentie. De echte controle gebeurt op de server (elk bestand), deze poort is alleen de interface. -->

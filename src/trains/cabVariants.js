@@ -44,7 +44,7 @@ function panelTex(title, accent) {
   if (typeof document === 'undefined') return null; const cv = document.createElement('canvas'); cv.width = 256; cv.height = 160; const c = cv.getContext('2d');
   c.fillStyle = '#0b0f14'; c.fillRect(0, 0, 256, 160); c.fillStyle = '#' + accent.toString(16).padStart(6, '0'); c.fillRect(0, 0, 256, 26);
   c.fillStyle = '#fff'; c.font = 'bold 18px sans-serif'; c.fillText(title, 8, 19); c.font = '15px monospace'; c.fillStyle = '#8fe0a0';
-  const L = { 'GSM-R': ['KANAAL 1', 'REG OK', 'OPROEP —'], 'TBL1+': ['● GEEL  ○ ROOD', 'SNELH 40', 'TEST OK'], ETCS: ['NIVEAU 2', 'MODUS FS', 'RBC OK'], 'PZB/LZB': ['1000Hz ○', '500Hz ○', 'LZB AAN'], ATB: ['ATB-EG', 'ATB-NG ○', 'SNELH 140'], DIENST: ['RIT  ----', 'DIENST OK'], DIS: ['OMROEP', 'DEUREN L/R'], ATC: ['ATC AAN', 'V MAX 180'], MEMOR: ['MEMOR II+', 'KROKODIL OK'] }[title] || ['OK'];
+  const L = { 'GSM-R': ['KANAAL 1', 'REG OK', 'OPROEP —'], 'TBL1+': ['● GEEL  ○ ROOD', 'SNELH 40', 'TEST OK'], ETCS: ['NIVEAU 2', 'MODUS FS', 'RBC OK'], 'PZB/LZB': ['1000Hz ○', '500Hz ○', 'LZB EIN'], ATB: ['ATB-EG', 'ATB-NG ○', 'SNELH 140'], DIENST: ['RIT  ----', 'DIENST OK'], DIS: ['OMROEP', 'DEUREN L/R'], ATC: ['ATC ●', 'V MAX 180'], MEMOR: ['MEMOR II+', 'KROKODIL OK'] }[title] || ['OK'];
   L.forEach((s, i) => c.fillText(s, 10, 52 + i * 26)); const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; return t;
 }
 // bouwt de familie-indeling in de cabinegroep; geeft de variant terug (of null)

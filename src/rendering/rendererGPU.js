@@ -6,6 +6,7 @@
 //  - omgevingsbelichting: PMREM van de WebGPU-bundel
 // Niet (nog) in WebGPU: de volumetrische wolkenpass van de fysieke lucht, scherptediepte in de fotomodus, automatische
 // oogaanpassing en de hoogtemist met zonnestrooiing (WebGPU gebruikt de gewone afstandsmist). Zie LIMITATIONS.md.
+import { _t } from '../core/i18n.js';
 import * as THREE from 'three/webgpu';
 import * as TSL from 'three/tsl';
 import { Renderer } from './renderer.js';
@@ -22,7 +23,7 @@ export class RendererGPU extends Renderer {
   static async create(canvas) {
     const core = new THREE.WebGPURenderer({ canvas, antialias: false, powerPreference: 'high-performance', stencil: false });
     await core.init();
-    if (!core.backend?.isWebGPUBackend) throw new Error('WebGPURenderer koos de WebGL-backend (geen echte WebGPU)');
+    if (!core.backend?.isWebGPUBackend) throw new Error(_t('WebGPURenderer koos de WebGL-backend (geen echte WebGPU)'));
     return new RendererGPU(canvas, core);
   }
   constructor(canvas, core, opt = {}) {

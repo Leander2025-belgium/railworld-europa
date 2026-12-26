@@ -62,12 +62,12 @@ export const passed = (res) => res.length > 0 && res.every(r => r.ok);
 
 // validatie van een (geïmporteerd) scenario; geeft een opgeschoond object of gooit een fout
 export function sanitizeScenario(s) {
-  if (!s || typeof s !== 'object') throw new Error('geen scenario-object');
+  if (!s || typeof s !== 'object') throw new Error(_t('geen scenario-object'));
   const str = (v, max = 80) => String(v ?? '').slice(0, max);
   const o = { id: str(s.id || 'sc-' + Date.now().toString(36), 40).replace(/[^\w-]/g, ''), name: str(s.name || 'Scenario'), route: str(s.route, 60), trainId: str(s.trainId, 40), from: str(s.from, 60), to: s.to ? str(s.to, 60) : null,
     dir: s.dir === -1 ? -1 : 1, time: Math.max(0, Math.min(86399, Math.round(+s.time || 8 * 3600))), season: SEASONS.includes(s.season) ? s.season : 'summer', weather: WEATHERS.includes(s.weather) ? s.weather : 'clear',
     dynamicWeather: !!s.dynamicWeather, difficulty: ['beginner', 'advanced', 'realistic', 'expert'].includes(s.difficulty) ? s.difficulty : 'advanced', traffic: s.traffic !== false, events: !!s.events, goals: {} };
-  if (!o.route || !o.from) throw new Error('route en vertrekstation zijn verplicht');
+  if (!o.route || !o.from) throw new Error(_t('route en vertrekstation zijn verplicht'));
   for (const [k, v] of Object.entries(s.goals || {})) if (GOALS[k] && Number.isFinite(+v)) o.goals[k] = Math.max(0, Math.min(100, +v));
   Object.assign(o, sanitizeStudio(s)); // 9.7 Studio (v2); v1-scenario's krijgen lege lijsten
   return o;

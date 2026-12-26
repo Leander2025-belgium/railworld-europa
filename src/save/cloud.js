@@ -1,3 +1,4 @@
+import { _t } from '../core/i18n.js';
 // 9.4 Cloud Save (alleen online platform). Het hele spelersprofiel – savegames (auto + 3 handmatig), carrière, portemonnee,
 // woning, eigen scenario's/livreien – gaat als één 'profiel' naar slot "profile" op de server. Zo werkt het ook met een demo
 // (1 slot). Extra slots ("cloud-1" …) zijn bewuste kopieën ("opslaan als") voor licenties met meer slots.
@@ -62,7 +63,7 @@ export class CloudSave {
   }
   hasLocalProgress() { return this.keys.some((k) => k !== 'rw.route' && !SINCE_V2.has(k) && this.st.getItem(k) != null); }
   async download() {
-    const s = await this.api('GET', '/saves/' + this.slot); if (!s?.data?.keys) throw new Error('ongeldige cloudsave');
+    const s = await this.api('GET', '/saves/' + this.slot); if (!s?.data?.keys) throw new Error(_t('ongeldige cloudsave'));
     this.apply(s.data); this.setMeta({ version: s.version, hash: this.hash(), syncedAt: this.now() }); this.state = 'ok'; this.conflict = null; this.emit(); return { downloaded: true, version: s.version };
   }
   // conflict oplossen: 'local' = deze stand naar de server (server bewaart de andere als conflictversie); 'server' = serverstand laden

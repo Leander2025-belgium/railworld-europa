@@ -1,3 +1,4 @@
+import { _t } from '../core/i18n.js';
 // Echt landgebruik langs de route (OpenStreetMap via Overture Maps, ODbL), voorbewerkt door
 // tools/import/landcover_raster.mjs: wereldtegels van 512 m met cellen van 8 m (klasse + perceelvariant).
 // Puur (geen DOM/three): draait in de hoofdthread én in de terreinworker.
@@ -18,7 +19,7 @@ export class LandCover {
 }
 export async function gunzip(resp) {
   if (typeof DecompressionStream !== 'undefined') { const ds = resp.body.pipeThrough(new DecompressionStream('gzip')); return await new Response(ds).arrayBuffer(); }
-  throw new Error('DecompressionStream niet beschikbaar');
+  throw new Error(_t('DecompressionStream niet beschikbaar'));
 }
 // laadt raster + objecten (gebouwen, wegen, waterlijnen); bij ontbreken: null (procedureel terrein blijft werken)
 export async function loadLandCover(id, base) {

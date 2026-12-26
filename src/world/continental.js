@@ -8,6 +8,7 @@
 //   2. projecteert alle bronnen tijdens het spelen naar het gemeenschappelijke stelsel van de reis
 //      (CompositeDem, CompositeLandCover, compositeFeatures), zonder de brondata te dupliceren.
 // Puur (geen DOM/three): draait in de hoofdthread én in de terreinworker.
+import { _t } from '../core/i18n.js';
 import { DemGrid } from './dem.js';
 import { LandCover } from './landcover.js';
 
@@ -22,14 +23,14 @@ export function affine(M, S) {
 // ------------------------------------------------------------------ reis samenstellen
 // segs: [{ data, from?, to? }] in rijvolgorde; from/to = station-id in DIE route waar de reis het segment binnenkomt/verlaat.
 export function composeJourney(segs, meta = {}) {
-  if (segs.length < 2) throw new Error('een reis heeft minstens twee routes nodig');
+  if (segs.length < 2) throw new Error(_t('een reis heeft minstens twee routes nodig'));
   const gauge = segs[0].data.gauge || 1.435;
-  for (const g of segs) { if (Math.abs((g.data.gauge || 1.435) - gauge) > 0.01) throw new Error('spoorwijdte verschilt: ' + g.data.id); if (!g.data.exact) throw new Error('alleen OSM-tracés (exact) zijn samenstelbaar: ' + g.data.id); }
+  for (const g of segs) { if (Math.abs((g.data.gauge || 1.435) - gauge) > 0.01) throw new Error(_t('spoorwijdte verschilt:') + ' ' + g.data.id); if (!g.data.exact) throw new Error(_t('alleen OSM-tracés (exact) zijn samenstelbaar:') + ' ' + g.data.id); }
   const refLat = segs.reduce((a, g) => a + g.data.refLat, 0) / segs.length, refLon = segs.reduce((a, g) => a + g.data.refLon, 0) / segs.length;
   const wps = [], stations = [], stIds = new Map(), speed = [], tunnels = [], bridges = [], countries = [], rivers = [], yards = [], sidings = [], crossovers = [], milestones = [], osmSwitches = [], lcs = [], villages = [], parts = [], segments = [];
   let prevJunction = null, trimCount = 0; // { id in gecombineerde lijst }
   segs.forEach((g, k) => {
-    const d = g.data, W = d.waypoints, idx = (sid) => { const i = W.findIndex(w => w.station === sid); if (i < 0) throw new Error(`station ${sid} ligt niet op ${d.id}`); return i; };
+    const d = g.data, W = d.waypoints, idx = (sid) => { const i = W.findIndex(w => w.station === sid); if (i < 0) throw new Error(_t('station {s} ligt niet op {r}', { s: sid, r: d.id })); return i; };
     let e = g.from ? idx(g.from) : null, x = g.to ? idx(g.to) : null;
     if (e === null) e = x > W.length / 2 ? 0 : W.length - 1; if (x === null) x = e < W.length / 2 ? W.length - 1 : 0;
     const fwd = x >= e, slice = fwd ? W.slice(e, x + 1) : W.slice(x, e + 1).reverse();
@@ -46,7 +47,7 @@ export function composeJourney(segs, meta = {}) {
       else if (!trimmed(w)) wps.push(w); else trimCount++;
     });
     const last = slice[slice.length - 1]; prevJunction = last.station ? local.get(last.station) : null;
-    if (k < segs.length - 1 && !prevJunction) throw new Error('segment ' + d.id + ' eindigt niet op een station');
+    if (k < segs.length - 1 && !prevJunction) throw new Error(_t('segment {s} eindigt niet op een station', { s: d.id }));
     segments.push({ id: d.id, name: d.name, country: d.country, protection: d.protection, electrification: d.electrification, fwd, until: k < segs.length - 1 ? prevJunction : null });
     for (const p of d.speedProfile || []) { const a = local.get(p.from), b = local.get(p.to); if (a && b && a !== b) speed.push(fwd ? { ...p, from: a, to: b } : { ...p, from: b, to: a }); }
     const strip = (t) => { const o = { ...t, seg: k }; delete o.sa; delete o.sb; delete o.s; return o; }; // s-hints gelden in het bronstelsel: weg
@@ -65,7 +66,7 @@ export function composeJourney(segs, meta = {}) {
     country: segs[0].data.country, countries, exact: true, gauge, rack: segs.find(g => g.data.rack)?.data.rack || null,
     electrification: uniq(segs.map(g => g.data.electrification)).join(' / '), protection: uniq(segs.map(g => g.data.protection)).join(' / '),
     refLat, refLon, composite: true, segments,
-    note: 'Doorlopende reis samengesteld uit ' + ids.join(', ') + ' (Continental World Engine 6.0). ' + (segs[0].data.note || ''),
+    note: _t('Doorlopende reis samengesteld uit {ids} (Continental World Engine 6.0).', { ids: ids.join(', ') }) + ' ' + routeNote(segs[0].data.note),
     provenance: { composedFrom: ids, junctionBlendM: meta.trim ?? 400, junctionPointsInterpolated: trimCount, sources: segs.map(g => g.data.provenance || null) },
     waypoints: wps, stations, speedProfile: speed, rivers, yards, sidings, crossovers, milestones, osmSwitches, levelCrossings: lcs, villages: uniq(villages), tunnels, bridges,
     dem: { composite: true, parts },
@@ -86,7 +87,7 @@ export function composeTimetable(journey, tts, opts = {}) {
   const big = journey.stations.filter(s => s.layout === 'hbf' || s.cat >= 3 || journey.segments.some(g => g.until === s.id)).map(s => s.id);
   if (big.length >= 2 && (opts.trains || []).length) lines.unshift({ id: 'EC-reis', product: 'EC', label: 'EC doorgaand', trains: opts.trains || [], every: 120, dwell: 120, freight: false, through: true,
     dirs: [{ dir: 1, first: '06:10', last: '20:10', stops: big, origin: journey.stations[0].name, dest: journey.stations[journey.stations.length - 1].name, num: 9100 }, { dir: -1, first: '06:40', last: '20:40', stops: big.slice().reverse(), origin: journey.stations[journey.stations.length - 1].name, dest: journey.stations[0].name, num: 9101 }] });
-  return { routeId: journey.id, note: 'Samengestelde dienstregeling (segmentlijnen + doorgaande lijn). Gegenereerd, geen officiële dienstregeling.', lines };
+  return { routeId: journey.id, note: _t('Samengestelde dienstregeling (segmentlijnen + doorgaande lijn). Gegenereerd, geen officiële dienstregeling.'), lines };
 }
 
 // ------------------------------------------------------------------ eigenaar per plek (welk segment levert de data)
@@ -165,3 +166,10 @@ export function compositeFeatures(parts, R) {
 export function routeKeyAt(R, x, z) { if (!R.data.composite) return R.id; const o = R._own || (R._own = new Ownership(R)); const i = o.at(x, z); return R.data.segments[Math.max(0, i)]?.id || R.id; }
 // regio-sleutel + breedtegraad bij booglengte s (voor regionOf)
 export function regionAtS(R, s) { const f = R.frame(Math.max(0, Math.min(R.L - 1, s)), {}); const lat = R.unproject ? R.unproject(f.x, f.z)[0] : (R.stations[0]?.lat || 50); return [routeKeyAt(R, f.x, f.z), lat]; }
+
+// RC2: de standaard-bronvermelding in elke routedataset (Nederlands) wordt in de taal van de speler getoond
+const NOTE_RE = /^Tracé, stations, bruggen en tunnels uit OpenStreetMap \(© OSM-bijdragers, ODbL, via Overture Maps ([\w.-]+)\)\. Hoogtes uit Terrarium-DEM \(zoom (\d+)\)\. Sporenindeling, seinen, perrons, gebouwen en snelheden zijn procedureel\/benaderd\.$/;
+export function routeNote(note) {
+  const m = NOTE_RE.exec(note || ''); if (!m) return note ? _t(note) : '';
+  return _t('Tracé, stations, bruggen en tunnels uit OpenStreetMap (© OSM-bijdragers, ODbL, via Overture Maps {v}). Hoogtes uit Terrarium-DEM (zoom {z}). Sporenindeling, seinen, perrons, gebouwen en snelheden zijn procedureel/benaderd.', { v: m[1], z: m[2] });
+}

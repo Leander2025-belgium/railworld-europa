@@ -2,7 +2,7 @@
 import { _t, trMap } from '../core/i18n.js';
 import { doorProfile, DOOR_TYPES } from '../trains/doors.js';
 const DOOR_TXT = trMap({ plug: 'Schuif-/zwenkdeuren (plug) · sluitwaarschuwing {w} s · sluiten {c} s', sbahn: 'Brede schuifdeuren (S-Bahn) · sluitwaarschuwing {w} s', hs: 'Hogesnelheidsdeuren · sluitwaarschuwing {w} s · sluiten {c} s', slide: 'Schuifdeuren (ouder type) · sluitwaarschuwing {w} s', swing: 'Draaideuren (historisch) · geen centrale vergrendeling', none: 'Geen reizigersdeuren (goederen)' });
-const TRAC = { electric: 'Elektrisch', diesel: 'Diesel', steam: 'Stoom', hybrid: 'Hybride', battery: 'Accu' };
+const TRAC = trMap({ electric: 'Elektrisch', diesel: 'Diesel', steam: 'Stoom', hybrid: 'Hybride', battery: 'Accu' });
 export function protectList(tr) { const p = Array.isArray(tr?.protect) && tr.protect.length ? [...tr.protect] : ['PZB']; if (tr?.lzb && !p.includes('LZB')) p.push('LZB'); if (tr?.etcs && !p.includes('ETCS')) p.push('ETCS'); return p; }
 export function manualFacts(tr) {
   const p = tr.phys || {}, D = doorProfile(tr), prof = Object.keys(DOOR_TYPES).find(k => DOOR_TYPES[k] === D) || D.type;

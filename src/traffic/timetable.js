@@ -1,9 +1,10 @@
 // Dienstregeling-generator (puur): bouwt treinritten uit lijnpatronen; rijtijden via fysica-simulatie.
+import { _t } from '../core/i18n.js';
 import { parseTime, Rng } from '../core/util.js';
 import { TrainPhysics } from '../physics/trainPhysics.js';
 import { aiControl } from './driverAI.js';
 
-export function trainSpec(catalog, id) { const t = catalog.byId[id]; if (!t) throw new Error('onbekende trein ' + id); return t; }
+export function trainSpec(catalog, id) { const t = catalog.byId[id]; if (!t) throw new Error(_t('onbekende trein') + ' ' + id); return t; }
 // Zware goederentreinen inkorten als de loc de steilste helling van de route niet kan nemen
 // (in werkelijkheid: schuiflok of beperkte treinmassa, bv. Ronheide bij Aken). Geeft een afgeleide spec met minder wagens.
 export function fitForRoute(catalog, spec, route) {
@@ -14,7 +15,7 @@ export function fitForRoute(catalog, spec, route) {
   if (needT >= totT) { catalog.byId[key] = spec; return spec; }
   const nW = spec.formation.length - 1, locoT = 85, wagonT = (totT - locoT) / Math.max(1, nW); const keep = Math.max(3, Math.min(nW, Math.floor((needT - locoT) / wagonT)));
   const f = (1 + keep * wagonT / locoT) / (1 + nW * wagonT / locoT); const L1 = spec.lengthM / spec.formation.length;
-  const d = { ...spec, id: key, baseId: spec.id, formation: spec.formation.slice(0, 1 + keep), lengthM: Math.round((spec.lengthM - (nW - keep) * L1) * 10) / 10, phys: { ...p, massT: p.massT * f, payloadT: (p.payloadT || 0) * f }, note: `ingekort tot ${keep} wagens voor ${(G * 100).toFixed(1)} % helling` };
+  const d = { ...spec, id: key, baseId: spec.id, formation: spec.formation.slice(0, 1 + keep), lengthM: Math.round((spec.lengthM - (nW - keep) * L1) * 10) / 10, phys: { ...p, massT: p.massT * f, payloadT: (p.payloadT || 0) * f }, note: _t('ingekort tot {n} wagens voor {g} % helling', { n: keep, g: (G * 100).toFixed(1) }) };
   catalog.byId[key] = d; return d;
 }
 export function makeCatalog(json) { const byId = {}; for (const t of json.trains) byId[t.id] = t; return { ...json, byId }; }

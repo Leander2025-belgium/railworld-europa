@@ -1,3 +1,4 @@
+import { _t } from './i18n.js';
 // 9.8 Performance 4.0: automatische grafische instellingen en geheugenbeheer.
 // autoProfile(): beginprofiel uit wat de browser echt meldt (GPU-naam, geheugen, kernen, scherm, mobiel). Het is een
 // startpunt, geen meting: daarna stuurt de bestaande dynamische resolutie/kwaliteitstrappen (main.js dynRes) bij op
@@ -19,14 +20,14 @@ export function autoProfile(info = {}) {
   const cls = gpuClass(info.gpu), mem = info.memoryGB ?? null, cores = info.cores ?? null, px = (info.w || 1920) * (info.h || 1080) * (info.dpr || 1) ** 2;
   let p, why = [];
   if (cls === 'software') { p = 'verylow'; why.push('software-renderer'); }
-  else if (info.mobile || cls === 'mobile') { p = (mem != null && mem >= 6) ? 'mobileQuality' : (mem != null && mem <= 3) ? 'mobileSaver' : 'mobile'; if (info.tablet && p !== 'mobileSaver') p = 'tablet'; why.push('mobiel toestel'); }
+  else if (info.mobile || cls === 'mobile') { p = (mem != null && mem >= 6) ? 'mobileQuality' : (mem != null && mem <= 3) ? 'mobileSaver' : 'mobile'; if (info.tablet && p !== 'mobileSaver') p = 'tablet'; why.push(_t('mobiel toestel')); }
   else if (cls === 'apple') { p = /m[3-9] (pro|max)/i.test(info.gpu) ? 'm4quality' : 'm4balanced'; why.push('Apple Silicon'); }
   else if (cls === 'discrete') { p = (mem == null || mem >= 8) && (cores == null || cores >= 8) ? 'ultra' : 'high'; why.push('losse GPU'); }
-  else if (cls === 'integrated') { p = (mem != null && mem < 8) || (cores != null && cores < 4) ? 'low' : 'medium'; why.push('geïntegreerde GPU'); }
-  else { p = mem != null && mem <= 4 ? 'low' : 'high'; why.push('GPU onbekend'); }
+  else if (cls === 'integrated') { p = (mem != null && mem < 8) || (cores != null && cores < 4) ? 'low' : 'medium'; why.push(_t('geïntegreerde GPU')); }
+  else { p = mem != null && mem <= 4 ? 'low' : 'high'; why.push(_t('GPU onbekend')); }
   // zeer hoge resolutie (4K/retina) kost veel pixels: één stap terug op niet-losse GPU's
   const down = { ultra: 'high', high: 'medium', medium: 'low', m4quality: 'm4balanced' };
-  if (px > 7e6 && cls !== 'discrete' && down[p]) { p = down[p]; why.push('hoge resolutie'); }
+  if (px > 7e6 && cls !== 'discrete' && down[p]) { p = down[p]; why.push(_t('hoge resolutie')); }
   if (info.saveData) { p = info.mobile ? 'mobileSaver' : 'battery'; why.push('databesparing'); }
   return { profile: p, gpuClass: cls, why };
 }

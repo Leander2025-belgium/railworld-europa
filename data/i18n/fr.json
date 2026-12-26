@@ -909,5 +909,17 @@
  "pause.cloudOk": "Cloud : synchronisé",
  "pause.cloudNever": "Cloud : pas encore synchronisé",
  "memd.proc": "Mémoire des processus",
- "memd.procNone": "mesurable uniquement dans l’application de bureau"
+ "memd.procNone": "mesurable uniquement dans l’application de bureau",
+ "menu.company": "🏢 Compagnie",
+ "menu.multiplayer": "👥 Multijoueur (alpha)",
+ "menu.packs": "📦 Packs du monde",
+ "menu.diag": "🩺 Diagnostic",
+ "packs.intro": "Téléchargez par pays les lignes, les horaires et l'occupation du sol, ainsi que les modèles de trains, pour jouer hors ligne. Chaque fichier est vérifié par SHA-256. Une pause puis une reprise ignorent les fichiers déjà vérifiés.",
+ "hud.dragTitle": "Déplacer",
+ "walk.recoverTitle": "Revenir au dernier emplacement valide",
+ "walk.recover": "⟲ Replacer le joueur",
+ "walk.navSelTitle": "Choisir la destination",
+ "walk.navTitle": "Afficher le trajet à pied vers votre quai",
+ "walk.nav": "🧭 Vers le quai",
+ "ui.rotate": "↻ Tournez votre appareil en mode paysage pour la cabine"
 }

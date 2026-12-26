@@ -11,12 +11,12 @@ import { seeded } from './contracts.js';
 
 export const KEY = 'rw.company';
 export const START_CASH = 40e6, PSO_EUR_KM = { regional: 7, sbahn: 8, ic: 3 }, ENERGY_EUR_KWH = 0.12, TRACK_EUR_KM = 3.2, DEPOT_EUR_DAY = 2500, DEPOT_PRICE = 2.5e6, DEPOT_SLOTS = 6;
-export const STAFF = { driver: { wage: 260, label: 'Machinisten' }, conductor: { wage: 210, label: 'Treinbegeleiders' }, mechanic: { wage: 230, label: 'Technici' }, dispatcher: { wage: 280, label: 'Verkeersleiders' } };
+export const STAFF = { /* label: vertaald bij weergave (_t) */ driver: { wage: 260, label: 'Machinisten' }, conductor: { wage: 210, label: 'Treinbegeleiders' }, mechanic: { wage: 230, label: 'Technici' }, dispatcher: { wage: 280, label: 'Verkeersleiders' } };
 const CAT = { hst: { price: 32e6, kwh: 22, maint: 3.1, fare: 0.16 }, ic: { price: 14e6, kwh: 15, maint: 1.9, fare: 0.12 }, regional: { price: 9e6, kwh: 11, maint: 1.4, fare: 0.11 },
   sbahn: { price: 7e6, kwh: 9, maint: 1.2, fare: 0.1 }, freight: { price: 4.5e6, kwh: 18, maint: 1.6, fare: 0 }, historic: { price: 1.2e6, kwh: 14, maint: 4.5, fare: 0.14 } };
 const r2 = (x) => Math.round(x * 100) / 100;
 
-export function fresh(name = 'Mijn Spoorwegen') {
+export function fresh(name = _t('Mijn Spoorwegen')) {
   return { v: 1, name, day: 1, cash: START_CASH, fleet: [], staff: { driver: 0, conductor: 0, mechanic: 0, dispatcher: 0 }, depots: [], services: [], freight: { offers: [], active: [], done: 0 },
     sat: 0.7, history: [], log: [], seq: 1 };
 }
@@ -32,7 +32,7 @@ export function buy(c, spec, how = 'buy') {
   if (!spec) return { ok: false, why: 'unknown' }; const p = price(spec);
   if (how === 'buy' && c.cash < p) return { ok: false, why: 'funds' }; if (how === 'lease' && c.cash < leasePerDay(spec) * 30) return { ok: false, why: 'funds' };
   if (how === 'buy') c.cash = r2(c.cash - p);
-  const u = { id: 'U' + c.seq++, trainId: spec.id, how, km: 0, wear: 0, state: 'ok', since: c.day }; c.fleet.push(u); log(c, `${how === 'buy' ? 'Gekocht' : 'Geleased'}: ${spec.name} (${u.id})`); return { ok: true, unit: u };
+  const u = { id: 'U' + c.seq++, trainId: spec.id, how, km: 0, wear: 0, state: 'ok', since: c.day }; c.fleet.push(u); log(c, `${how === 'buy' ? _t('Gekocht') : _t('Geleased')}: ${spec.name} (${u.id})`); return { ok: true, unit: u };
 }
 export function sell(c, unitId, specs) {
   const i = c.fleet.findIndex(u => u.id === unitId); if (i < 0) return { ok: false }; const u = c.fleet[i];
@@ -45,7 +45,7 @@ export function maintain(c, unitId) {
   if (c.staff.mechanic < 1) return { ok: false, why: 'staff' }; u.state = 'maint'; log(c, `${_t('Onderhoud gepland:')} ${u.id}`); return { ok: true };
 }
 // ---- personeel, depots ----
-export function hire(c, role, n = 1) { if (!STAFF[role]) return { ok: false }; c.staff[role] = Math.max(0, c.staff[role] + n); log(c, `${n > 0 ? 'Aangenomen' : 'Ontslagen'}: ${Math.abs(n)} ${STAFF[role].label.toLowerCase()}`); return { ok: true }; }
+export function hire(c, role, n = 1) { if (!STAFF[role]) return { ok: false }; c.staff[role] = Math.max(0, c.staff[role] + n); log(c, `${n > 0 ? _t('Aangenomen') : _t('Ontslagen')}: ${Math.abs(n)} ${_t(STAFF[role].label).toLowerCase()}`); return { ok: true }; }
 export function buildDepot(c, cc) { if (c.cash < DEPOT_PRICE) return { ok: false, why: 'funds' }; c.cash = r2(c.cash - DEPOT_PRICE); c.depots.push({ cc, slots: DEPOT_SLOTS }); log(c, `${_t('Depot gebouwd (')}${cc})`); return { ok: true }; }
 
 // ---- diensten ----
@@ -54,7 +54,7 @@ export function addService(c, { route, unit, perDay = 8, start = 6, fare = 1 }, 
   const R = index.find(r => r.id === route), u = c.fleet.find(x => x.id === unit); if (!R || !u) return { ok: false, why: 'unknown' };
   if (c.services.some(s => s.unit === unit)) return { ok: false, why: 'inuse' };
   const hrs = (R.km / 80 + 0.25) * 2; const max = Math.floor(18 / Math.max(0.5, hrs)); if (perDay > max) return { ok: false, why: 'tooMany', max };
-  const s = { id: 'S' + c.seq++, route, unit, perDay, start, fare: Math.max(0.6, Math.min(1.6, fare)) }; c.services.push(s); log(c, `Dienst ${s.id}: ${R.name}, ${perDay}× heen en terug`); return { ok: true, service: s };
+  const s = { id: 'S' + c.seq++, route, unit, perDay, start, fare: Math.max(0.6, Math.min(1.6, fare)) }; c.services.push(s); log(c, _t('Dienst {id}: {route}, {n}× heen en terug', { id: s.id, route: R.name, n: perDay })); return { ok: true, service: s };
 }
 export function removeService(c, id) { const i = c.services.findIndex(s => s.id === id); if (i < 0) return { ok: false }; c.services.splice(i, 1); log(c, `Dienst ${id} geschrapt`); return { ok: true }; }
 // benodigd personeel per dag (8-uursdiensten); reizigersdiensten met begeleider
@@ -73,7 +73,7 @@ export function freightOffers(c, index, day = c.day) {
 export function acceptFreight(c, offer, unitId, specs) {
   const u = c.fleet.find(x => x.id === unitId), sp = specs.find(s => s.id === u?.trainId); if (!u || sp?.cat !== 'freight') return { ok: false, why: 'loco' };
   if (c.services.some(s => s.unit === unitId) || c.freight.active.some(f => f.unit === unitId)) return { ok: false, why: 'inuse' };
-  c.freight.active.push({ ...offer, unit: unitId, due: c.day + offer.days, left: 1 }); log(c, `Goederencontract ${offer.id}: ${offer.tonnes} t ${offer.goods}`); return { ok: true };
+  c.freight.active.push({ ...offer, unit: unitId, due: c.day + offer.days, left: 1 }); log(c, `${_t('Goederencontract')} ${offer.id}: ${offer.tonnes} t ${offer.goods}`); return { ok: true };
 }
 
 // ---- één dag simuleren ----
@@ -98,9 +98,9 @@ export function simulateDay(c, index, specs) {
   // goederen: elk actief contract = 1 rit per dag; geleverd bij aankomst, boete bij te laat
   for (const f of c.freight.active.slice()) {
     const R = index.find(r => r.id === f.route), u = c.fleet.find(x => x.id === f.unit), sp = specs.find(x => x.id === u?.trainId); if (!R || !u) continue;
-    if (u.state === 'maint' || rng() > short.driver) { if (c.day >= f.due) { c.freight.active.splice(c.freight.active.indexOf(f), 1); log(c, `Goederencontract ${f.id} niet geleverd (boete)`); d.freightRev -= Math.round(f.pay * 0.2); } continue; }
+    if (u.state === 'maint' || rng() > short.driver) { if (c.day >= f.due) { c.freight.active.splice(c.freight.active.indexOf(f), 1); log(c, _t('Goederencontract {id} niet geleverd (boete)', { id: f.id })); d.freightRev -= Math.round(f.pay * 0.2); } continue; }
     d.kwh += R.km * catOf(sp).kwh * 1.4; d.maint += R.km * catOf(sp).maint; d.track += R.km * TRACK_EUR_KM * 1.5; u.km += R.km; u.wear = Math.min(1, u.wear + R.km / 100000);
-    c.freight.active.splice(c.freight.active.indexOf(f), 1); c.freight.done++; d.freightRev += f.pay; log(c, `Goederencontract ${f.id} geleverd: € ${f.pay}`);
+    c.freight.active.splice(c.freight.active.indexOf(f), 1); c.freight.done++; d.freightRev += f.pay; log(c, _t('Goederencontract {id} geleverd: € {p}', { id: f.id, p: f.pay }));
   }
   // onderhoud: eenheden in 'maint' staan de hele dag in het depot en komen 's avonds terug, max. slots per depot
   let slots = c.depots.reduce((a, x) => a + x.slots, 0) * Math.min(1, short.mechanic || 0);
@@ -114,7 +114,7 @@ export function simulateDay(c, index, specs) {
   for (const k of ['rev', 'pso', 'freightRev', 'energy', 'staff', 'maint', 'lease', 'depots', 'track']) d[k] = Math.round(d[k]);
   d.cost = d.energy + d.staff + d.maint + d.lease + d.depots + d.track; d.profit = d.rev + d.pso + d.freightRev - d.cost; d.sat = c.sat; d.rel = r2(rel); d.load = r2(d.load);
   c.cash = r2(c.cash + d.profit); c.history.push(d); if (c.history.length > 120) c.history.shift(); c.day++; c.freight.offers = freightOffers(c, index);
-  if (c.cash < 0) log(c, 'Negatieve kaspositie: verkoop materieel of schrap verlieslatende diensten');
+  if (c.cash < 0) log(c, _t('Negatieve kaspositie: verkoop materieel of schrap verlieslatende diensten'));
   return d;
 }
 export function stats(c) {

@@ -3,6 +3,7 @@
 //                    voetpaden/boordstenen/markeringen/zebra's, tramsporen, straatmeubilair, bomen
 //   LOD1 (verder):   gebouwmassa's met geschilderde gevels (nachtverlichting), rijbanen, vlakken, zee
 // Opbouw per frame binnen een tijdsbudget; cellen buiten bereik worden vrijgegeven (gedeelde geometrie blijft).
+import { _t } from '../core/i18n.js';
 import * as THREE from 'three';
 import { CELL, loadCity, pointInPoly, distToSeg, CAR_ROADS, dropCity } from './cityData.js';
 import { memProfile } from '../core/memory.js';
@@ -174,6 +175,6 @@ export function transitFromData(city, d) {
     if (L < 1500 || l.stops.length < 3) continue; const key = l.mode + l.ref + '|' + l.to + '|' + l.stops.map(s => s.name).join(','); if (seen.has(key)) continue; seen.add(key);
     lines.push({ ref: l.ref, mode: l.mode, name: l.name, dest: l.to || l.stops[l.stops.length - 1].name, colour: l.colour, tu: l.tu, P, stops: l.stops.map(s => { const [x, z] = city.proj(s.lat, s.lon); return { name: s.name, x, z }; }) });
   }
-  const label = { gent: 'Tram Gent', antwerpen: 'Tram Antwerpen', brussel: 'MIVB tram/metro', luik: 'Tram Luik' }[city.id] || 'Tram';
+  const label = { gent: 'Tram Gent', antwerpen: 'Tram Antwerpen', brussel: 'MIVB tram/metro', luik: _t('Tram Luik') }[city.id] || 'Tram';
   return lines.length ? { label, lines, source: d.source, license: d.license } : null;
 }

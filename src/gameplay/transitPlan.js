@@ -12,12 +12,12 @@ export function cityStation(g, city) { // spoorwegstation van de huidige route b
 function nearestStation(g, pos) { let best = null; for (const st of g.infra.stations) { if (!st.passenger) continue; const p = stPos(g, st), d = Math.hypot(p.x - pos.x, p.z - pos.z); if (!best || d < best.d) best = { st, d }; } return best?.st || null; }
 // plan(g, ui, netIndex, doelhalte) → { legs:[{kind:'train'|'walk'|'tram', ...}], dep, arr } of { error }
 export function plan(g, ui, ni, toStop, t0 = g.time) {
-  const N = networks(g)[ni]; if (!N) return { error: 'Geen tram-/metronet geladen in deze stad.' }; const { k, city } = N; const pos = playerPos(g); if (!pos) return { error: _t('Positie onbekend.') };
+  const N = networks(g)[ni]; if (!N) return { error: _t('Geen tram-/metronet geladen in deze stad.') }; const { k, city } = N; const pos = playerPos(g); if (!pos) return { error: _t('Positie onbekend.') };
   const legs = []; let t = t0, sx = pos.x, sz = pos.z;
   if (!city.contains(pos.x, pos.z)) { // eerst met de trein naar het station in die stad
     const dst = cityStation(g, city); if (!dst) return { error: `${_t('Geen station van deze route in')} ${city.name || city.id}.` };
     const from = pos.st || nearestStation(g, pos); if (!from) return { error: _t('Geen vertrekstation gevonden.') };
-    if (from.id !== dst.st.id) { const r = ui.plan(from.id, dst.st.id)[0]; if (!r) return { error: `${_t('Geen treinverbinding')} ${from.name} → ${dst.st.name} meer vandaag.` };
+    if (from.id !== dst.st.id) { const r = ui.plan(from.id, dst.st.id)[0]; if (!r) return { error: _t('Geen treinverbinding {a} → {b} meer vandaag.', { a: from.name, b: dst.st.name }) };
       legs.push({ kind: 'train', from: from.name, to: dst.st.name, dep: r.dep, arr: r.arr, trains: r.legs.map(l => l.train), track: r.legs[0]?.track, fromId: from.id, toId: dst.st.id }); t = r.arr + 120; }
     sx = dst.x; sz = dst.z; }
   // te voet naar de beste opstaphalte (binnen 1,2 km), daarna tram/metro
@@ -50,14 +50,14 @@ export function planOut(g, ui, toId, t0 = g.time) {
   const ready = access.arr + (access.legs.length ? CHANGE_TRAIN : 0);
   const opts = ui.plan(from.id, toId).filter(r => r.dep >= ready).map(r => { const sim = g.traffic?.byId?.get(r.legs[0]?.train); const delay = Math.max(0, sim?.delay || 0);
     return { kind: 'train', from: from.name, to: to.name, dep: r.dep, arr: r.arr, delay, trains: r.legs.map(l => l.train), track: r.legs[0]?.track, fromId: from.id, toId, changes: r.legs.length - 1 }; });
-  if (!opts.length) return { error: `${_t('Geen trein')} ${from.name} → ${to.name} meer bereikbaar (klaar op het perron om ${Math.floor(ready / 3600) % 24}:${String(Math.floor(ready / 60) % 60).padStart(2, '0')}).`, legs: access.legs };
+  if (!opts.length) return { error: _t('Geen trein {a} → {b} meer bereikbaar (klaar op het perron om {t}).', { a: from.name, b: to.name, t: `${Math.floor(ready / 3600) % 24}:${String(Math.floor(ready / 60) % 60).padStart(2, '0')}` }), legs: access.legs };
   const [best, ...alt] = opts; return { legs: [...access.legs, best], dep: t0, arr: best.arr + best.delay, alternatives: alt.slice(0, 3), net: net?.label, note: net?.note };
 }
 // meldingen voor een gevolgde reis: vertraging (≥ 2 min verschil), spoorwijziging, afschaffing. watch = { train, track, delay }; deps = game.departures(...)
 export function journeyAlerts(watch, deps) {
   const d = deps.find(x => x.train === watch.train); const out = []; if (!d) return out;
-  if (d.cancelled && !watch.cancelled) { watch.cancelled = true; out.push({ kind: 'cancel', text: `Trein ${watch.train} is afgeschaft – kies een alternatief in de RailPhone.` }); }
-  if (d.track != null && watch.track != null && String(d.track) !== String(watch.track)) { out.push({ kind: 'track', text: `Spoorwijziging: trein ${watch.train} vertrekt van spoor ${d.track} (was ${watch.track}).` }); watch.track = d.track; }
-  const dl = Math.round((d.delay || 0) / 60); if (Math.abs(dl - Math.round((watch.delay || 0) / 60)) >= 2) { out.push({ kind: 'delay', text: dl > 0 ? `Trein ${watch.train} heeft nu ${dl} min vertraging.` : `Trein ${watch.train} rijdt weer op tijd.` }); watch.delay = d.delay || 0; }
+  if (d.cancelled && !watch.cancelled) { watch.cancelled = true; out.push({ kind: 'cancel', text: _t('Trein {t} is afgeschaft – kies een alternatief in de RailPhone.', { t: watch.train }) }); }
+  if (d.track != null && watch.track != null && String(d.track) !== String(watch.track)) { out.push({ kind: 'track', text: _t('Spoorwijziging: trein {t} vertrekt van spoor {n} (was {o}).', { t: watch.train, n: d.track, o: watch.track }) }); watch.track = d.track; }
+  const dl = Math.round((d.delay || 0) / 60); if (Math.abs(dl - Math.round((watch.delay || 0) / 60)) >= 2) { out.push({ kind: 'delay', text: dl > 0 ? _t('Trein {t} heeft nu {m} min vertraging.', { t: watch.train, m: dl }) : _t('Trein {t} rijdt weer op tijd.', { t: watch.train }) }); watch.delay = d.delay || 0; }
   return out;
 }

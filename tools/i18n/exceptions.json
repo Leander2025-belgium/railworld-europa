@@ -1,0 +1,228 @@
+{
+ "_uitleg": "RC2 Language Engine 3.0 – legitieme uitzonderingen op de vertaalcontrole (tools/i18n/scan2.mjs). Elke regel noemt bestand + tekst(fragment) en een reden. Reden 'lazy' betekent: de tekst wordt pas bij weergave met _t() vertaald; tests/i18n_rc2.test.mjs controleert dat elke 'lazy'-tekst een FR/DE/EN-vertaling heeft. Alle andere redenen zijn teksten die bewust niet in de interfacetaal getoond worden of nooit getoond worden.",
+ "rules": [
+  {
+   "file": "rendering/atmosphere.js",
+   "all": true,
+   "reason": "code: GLSL-shaderbron (geen tekst)"
+  },
+  {
+   "file": "rendering/renderer.js",
+   "re": "smoothstep|overcast|fract\\(|vec2",
+   "reason": "code: GLSL-shaderbron (geen tekst)"
+  },
+  {
+   "file": "rendering/grime.js",
+   "re": "float|vec2",
+   "reason": "code: GLSL-shaderbron (geen tekst)"
+  },
+  {
+   "file": "rendering/post100.js",
+   "re": "stepLen|vec2",
+   "reason": "code: GLSL-shaderbron (geen tekst)"
+  },
+  {
+   "file": "rendering/terrainDetail.js",
+   "re": "vec2|float",
+   "reason": "code: GLSL-shaderbron (geen tekst)"
+  },
+  {
+   "file": "weather/weather.js",
+   "re": "uniform vec3",
+   "reason": "code: GLSL-shaderbron (geen tekst)"
+  },
+  {
+   "file": "ui/drivingHud.js",
+   "text": "<span class=\"dh-lamp",
+   "reason": "code: HTML-klassenaam"
+  },
+  {
+   "file": "ui/p3.js",
+   "text": "oostende-brussel|oostende",
+   "reason": "code: route|station-id als standaardwaarde"
+  },
+  {
+   "file": "gameplay/through.js",
+   "re": "^brussel (zuid|noord|centraal)$",
+   "reason": "code: genormaliseerde zoeksleutels voor stationsnamen (niet getoond)"
+  },
+  {
+   "file": "core/benchmark.js",
+   "text": "renderer;profiel;scenario;frame",
+   "reason": "code: kolomkoppen van het CSV-exportformaat (vaste machineleesbare kolomnamen)"
+  },
+  {
+   "file": "world/geometry.js",
+   "all": true,
+   "reason": "ontwikkelaarstool: geometrie-QA-rapport, alleen gebruikt door tools/geometry971.mjs en tests (niet in de game geladen)"
+  },
+  {
+   "file": "signalling/systems.js",
+   "re": ".",
+   "reason": "niet getoond: SYSTEM_INFO.cc/type/what is documentatie in de code; de game toont alleen .level niet als tekst",
+   "lines": [
+    10,
+    28
+   ]
+  },
+  {
+   "file": "audio/soundEngine3.js",
+   "re": "HLE 18|GTO|chopper|bouwjaar",
+   "reason": "niet getoond: interne notitie bij het geluidsprofiel"
+  },
+  {
+   "file": "ui/ui.js",
+   "text": ") · stations",
+   "reason": "internationaal woord: 'stations' is gelijk in EN/FR (DE-weergave: Stationen niet nodig voor een technisch overzicht); diagnose-overlay"
+  },
+  {
+   "file": "ui/p3.js",
+   "text": "stations ·",
+   "reason": "internationaal woord: 'stations' (aantal), gelijk in EN/FR"
+  },
+  {
+   "file": "weather/weather.js",
+   "re": "via Live Hub$",
+   "reason": "eigennaam: naam van de weerbron (Wheaterflow / Open-Meteo via Live Hub)"
+  },
+  {
+   "file": "signalling/protection.js",
+   "re": ".",
+   "reason": "landstaal: officiële namen van de seinbeelden per land (BE/NL Nederlands, LU Frans, IT Italiaans, …), net als 'Hp 0 (Halt)' in DE",
+   "lines": [
+    109,
+    127
+   ]
+  },
+  {
+   "file": "trains/cab.js",
+   "re": "^(Dienstregeling|Deur|Bevestig|Geel|Noodrem)$",
+   "reason": "in-world: opschriften op cabine-instrumenten in de taal van het land van de trein (BE/NL: Nederlands, DE: Tür …)"
+  },
+  {
+   "file": "trains/cabVariants.js",
+   "re": ".",
+   "reason": "in-world: opschriften op een paneel in de 3D-cabine (Belgisch/Nederlands paneelontwerp)",
+   "lines": [
+    47,
+    47
+   ]
+  },
+  {
+   "file": "stations/hall100.js",
+   "re": "^Sporen · |^Roltrap$|^Uitgang · |^Presse · Pers$",
+   "reason": "in-world: tweetalige bewegwijzering in de stationshal (landstaal van het station)"
+  },
+  {
+   "file": "stations/hall100.js",
+   "re": "^(Weekend aan zee|Trein \\+ fiets|Reis slim: kies daluren|Verse koffie · 2,50)$",
+   "reason": "in-world: reclameaffiches in een Vlaamse stationshal (landstaal)"
+  },
+  {
+   "file": "stations/landmarks7.js",
+   "text": "BRUSSEL-ZUID · BRUXELLES-MIDI",
+   "reason": "in-world: officiële tweetalige stationsnaam op de gevel"
+  },
+  {
+   "file": "stations/oostendeTram.js",
+   "re": ".",
+   "reason": "in-world: vertrekborden en haltebord in Oostende (landstaal; 'Oostende Station' is de haltenaam)"
+  },
+  {
+   "file": "stations/oostendeSquare.js",
+   "text": "Busstation · geen officiële dienstregeling",
+   "reason": "in-world: bord op het stationsplein van Oostende (landstaal)"
+  },
+  {
+   "file": "city/cityAssets.js",
+   "re": ".",
+   "reason": "eigennaam: fictieve winkelnamen op gevels in Oostende"
+  },
+  {
+   "file": "gameplay/housing.js",
+   "reason": "eigennaam: fictieve hotelnamen",
+   "re": "^Hotel "
+  },
+  {
+   "file": "audio/catalog.js",
+   "re": ".",
+   "reason": "lazy: label wordt in catalogHtml() met _t(s.label) vertaald",
+   "lazy": true
+  },
+  {
+   "file": "core/benchmark.js",
+   "re": "^(Camerarit Keulen–Frankfurt|Station Gent-Sint-Pieters \\(spits\\))$",
+   "reason": "lazy: scènenaam wordt bij gebruik met _t(label) vertaald",
+   "lazy": true
+  },
+  {
+   "file": "gameplay/company.js",
+   "re": "^(Machinisten|Treinbegeleiders|Technici|Verkeersleiders)$",
+   "reason": "lazy: personeelslabel wordt bij weergave met _t(s.label) vertaald",
+   "lazy": true
+  },
+  {
+   "file": "gameplay/shops.js",
+   "re": ".",
+   "reason": "lazy: productnaam wordt bij weergave met _t(it.name) vertaald",
+   "lazy": true
+  },
+  {
+   "file": "city/kusttram.js",
+   "re": "^Benadering",
+   "reason": "lazy: wordt bij gebruik met _t(TRAM_FREQ_NOTE / CITY_FREQ_NOTE) vertaald",
+   "lazy": true
+  },
+  {
+   "file": "stations/landmarks90.js",
+   "re": ".",
+   "reason": "lazy: stationsbeschrijving (veld real) wordt in de wandel-HUD (#walkDesc) met _t() vertaald",
+   "lazy": true
+  },
+  {
+   "file": "ui/keyControls.js",
+   "text": "Spatie",
+   "reason": "lazy: toetsnaam wordt in keyName() met _t() vertaald",
+   "lazy": true
+  },
+  {
+   "file": "stations/details50.js",
+   "re": "^Uitgang",
+   "reason": "in-world: bewegwijzering 'Uitgang' per land van het station (EXIT-tabel per landcode)"
+  },
+  {
+   "file": "trains/interior.js",
+   "re": "^(Soep|Ontbijt|Koffie|Frisdrank)$",
+   "reason": "in-world: menukaart op een scherm in het restauratierijtuig (getekende textuur)"
+  },
+  {
+   "file": "stations/landmarks7.js",
+   "text": "Presse · Pers",
+   "reason": "in-world: tweetalig winkelopschrift (FR/NL) in een Brusselse stationshal"
+  },
+  {
+   "file": "rendering/nightSky.js",
+   "re": "uniform|fract\\(",
+   "reason": "code: GLSL-shaderbron (geen tekst)"
+  },
+  {
+   "file": "rendering/scanned.js",
+   "re": "#include|varying",
+   "reason": "code: GLSL-shaderbron (geen tekst)"
+  },
+  {
+   "file": "trains/cabVariants.js",
+   "re": "^(Locomotief|Treinstel|Hogesnelheidstrein)( |$)",
+   "reason": "niet zichtbaar: interne naam van de cabinevariant (cab.variant.name, alleen voor ontwikkelaars/tests; nergens in de interface getoond)"
+  },
+  {
+   "file": "gameplay/life.js",
+   "re": "^(Energie|Verzadiging)$",
+   "lines": [
+    6,
+    6
+   ],
+   "reason": "niet getoond: interne label in NEEDS; de interface (lifeui.js) toont _t('Energie') / _t('Verzadiging')"
+  }
+ ]
+}

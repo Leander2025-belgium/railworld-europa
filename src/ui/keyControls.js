@@ -9,8 +9,8 @@ export const DRIVER_KEYS = { KeyQ: 'pzbWachsam', KeyR: 'pzbFrei', KeyF: 'sifa', 
 export const KEY_ACTIONS = ['tracUp', 'brakeUp', 'tracDn', 'brakeDn', 'emergency'];
 export const DEFAULT_KEYS = { tracUp: ['ArrowUp', 'KeyW'], brakeUp: ['ArrowDown', 'KeyD'], tracDn: ['ArrowRight', 'KeyS'], brakeDn: ['ArrowLeft', 'KeyA'], emergency: ['Space'] };
 const LABEL = trMap({ tracUp: 'Tractie +', brakeUp: 'Rem +', tracDn: 'Tractie −', brakeDn: 'Rem −', emergency: 'Noodrem' });
-const SYM = { ArrowUp: '↑', ArrowDown: '↓', ArrowLeft: '←', ArrowRight: '→', Space: 'Spatie' };
-export const keyName = (c) => SYM[c] || (c || '').replace(/^Key|^Digit/, '').replace(/^Numpad/, 'Num ');
+const SYM = { ArrowUp: '↑', ArrowDown: '↓', ArrowLeft: '←', ArrowRight: '→', Space: 'Spatie' }; /* 'Spatie' wordt in keyName() vertaald */
+export const keyName = (c) => (SYM[c] ? _t(SYM[c]) : '') || (c || '').replace(/^Key|^Digit/, '').replace(/^Numpad/, 'Num ');
 
 export function keysFor(action) { const k = settings.keys && settings.keys[action]; return Array.isArray(k) && k.length ? k : DEFAULT_KEYS[action]; }
 export const virtualCode = (action) => 'VK_' + action; // muisklik op de toetsenbalk

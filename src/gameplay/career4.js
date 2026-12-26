@@ -36,15 +36,15 @@ export function apply(C, D, empId, role, now) {
   const app = { emp: empId, role, status, at: now ?? Date.now() }; S.apps.push(app); if (S.apps.length > 40) S.apps.shift();
   if (status === 'hired') {
     const prev = S.employer; S.employer = empId; S.role = role; S.roster = null;
-    note(S, `${prev && prev !== empId ? _t('Werkgever gewisseld naar') : _t('Aangenomen bij')} ${E.name} als ${D.roles[role].name.nl}`, now);
-  } else note(S, `Sollicitatie ${E.name} (${D.roles[role].name.nl}): eerst opleiding en theorie-examen`, now);
+    note(S, `${prev && prev !== empId ? _t('Werkgever gewisseld naar') : _t('Aangenomen bij')} ${_t(E.name)} ${_t('als')} ${_t(D.roles[role].name.nl)}`, now);
+  } else note(S, _t('Sollicitatie {emp} ({role}): eerst opleiding en theorie-examen', { emp: _t(E.name), role: _t(D.roles[role].name.nl) }), now);
   return { ok: true, status };
 }
 // theorie-examen voor treinbegeleider of treindienstleider afleggen (antwoorden = gekozen indexen)
 export function gradeTheory(C, D, examId, answers) {
   const Q = D.questions[examId]; if (!Q) return { ok: false, why: 'unknown' };
   const right = Q.reduce((n, q, i) => n + (answers[i] === q.ok ? 1 : 0), 0), pass = right >= D.exams[examId].pass;
-  if (pass && !(C.passed ||= []).includes(examId)) { C.passed.push(examId); note(state(C), `Theorie-examen ${examId} geslaagd (${right}/${Q.length})`); }
+  if (pass && !(C.passed ||= []).includes(examId)) { C.passed.push(examId); note(state(C), _t('Theorie-examen {id} geslaagd ({ok}/{n})', { id: examId, ok: right, n: Q.length })); }
   return { ok: true, right, total: Q.length, pass };
 }
 
@@ -56,7 +56,7 @@ export function recordTrip(C, { route, countries = [], trainId, trains = [], sta
   const t = L.types[fam] = (L.types[fam] || 0) + 1; if (t === TYPE_TRIPS) gained.push('type:' + fam);
   const r = L.routes[route] ||= { trips: 0 }; r.trips++; r.last = Date.now(); if (r.trips === ROUTE_KNOW_TRIPS) gained.push('route:' + route);
   for (const cc of countries) { if (cc === home) continue; if (stars < 2) continue; const c = L.countries[cc] = (L.countries[cc] || 0) + 1; if (c === COUNTRY_TRIPS) gained.push('country:' + cc); }
-  for (const g of gained) note(S, 'Bevoegdheid behaald: ' + g);
+  for (const g of gained) note(S, _t('Bevoegdheid behaald:') + ' ' + g);
   return { gained };
 }
 // mag de speler deze rit zelfstandig rijden? Ontbrekende bevoegdheden = begeleide leerrit (blokkeert het spel niet)
@@ -103,7 +103,7 @@ export function completeShift(C, D, shiftId, { score, spad = false, label = '' }
   const sc = spad ? Math.min(score, 30) : score, pay = wage(C, D, sh, sc), R = S.roles[sh.role]; R.shifts++; R.xp += Math.round(40 + sc);
   S.scores.push({ role: sh.role, score: sc, spad, at: now ?? Date.now() }); if (S.scores.length > 60) S.scores.shift();
   S.pay.push({ id: shiftId, date: sh.date, kind: sh.kind, hours: sh.hours, eur: pay, label }); if (S.pay.length > 60) S.pay.shift();
-  note(S, `Dienst ${sh.date} (${sh.kind}) afgerond: score ${Math.round(sc)}, loon € ${pay.toFixed(2)}`, now);
+  note(S, _t('Dienst {d} ({k}) afgerond: score {s}, loon € {p}', { d: sh.date, k: sh.kind, s: Math.round(sc), p: pay.toFixed(2) }), now);
   let review = null, promoted = false;
   if (R.shifts % REVIEW_EVERY === 0) { review = makeReview(S, sh.role, now); promoted = maybePromote(S, D, sh.role, now); }
   return { ok: true, pay, xp: Math.round(40 + sc), review, promoted };
@@ -111,7 +111,7 @@ export function completeShift(C, D, shiftId, { score, spad = false, label = '' }
 function makeReview(S, role, now) {
   const last = S.scores.filter(s => s.role === role).slice(-REVIEW_EVERY), avg = last.reduce((a, s) => a + s.score, 0) / Math.max(1, last.length), spads = last.filter(s => s.spad).length;
   const grade = spads ? 'D' : avg >= 85 ? 'A' : avg >= 72 ? 'B' : avg >= 60 ? 'C' : 'D', rv = { role, avg: Math.round(avg), spads, grade, at: now ?? Date.now() };
-  S.reviews.push(rv); if (S.reviews.length > 30) S.reviews.shift(); note(S, `Beoordeling ${role}: ${grade} (gemiddeld ${rv.avg})`, now); return rv;
+  S.reviews.push(rv); if (S.reviews.length > 30) S.reviews.shift(); note(S, _t('Beoordeling {r}: {g} (gemiddeld {a})', { r: role, g: grade, a: rv.avg }), now); return rv;
 }
 function maybePromote(S, D, role, now) {
   if (role === 'driver') return false; // machinist: rangen + praktijkexamens van het bestaande systeem
@@ -124,7 +124,7 @@ export function practical(C, D, role, { stars = 0, score = 0, minutes = 0, spad 
   const S = state(C), R = S.roles[role], P = D.roles[role].practical; if (!P || R.grade >= 1) return { ok: false, why: R.grade >= 1 ? 'done' : 'na' };
   if (!hasTheory(C, D, role)) return { ok: false, why: 'theory' };
   const pass = !spad && (role === 'conductor' ? stars >= P.minStars : score >= P.minScore && minutes >= P.minMinutes);
-  if (pass) { R.grade = 1; note(S, `Praktijkexamen ${D.roles[role].name.nl} geslaagd`, now); }
+  if (pass) { R.grade = 1; note(S, _t('Praktijkexamen {r} geslaagd', { r: _t(D.roles[role].name.nl) }), now); }
   return { ok: true, pass };
 }
 // score voor een dienst als treindienstleider: gemeten op het echte verkeer (vertraging bij begin en einde, conflicten, STS)

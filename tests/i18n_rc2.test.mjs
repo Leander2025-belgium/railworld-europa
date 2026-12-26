@@ -1,15 +1,12 @@
 // RC2 Language Engine 3.0 – automatische controles op vertalingen (NL/FR/DE/EN).
 import test from 'node:test'; import assert from 'node:assert/strict'; import fs from 'node:fs';
 import { report, scan } from '../tools/i18n/check.mjs';
+import { report2, scanFile } from '../tools/i18n/scan2.mjs';
 import { settings } from '../src/core/settings.js';
 import { t, _t, fmt, setDicts, setLang, i18nMissing, MAIN_LANGS, LOCALE, applyI18n, setI18nStats } from '../src/core/i18n.js';
 import { CHALLENGES, scenarioName } from '../src/gameplay/scenarios.js';
 const J = (f) => JSON.parse(fs.readFileSync(new URL('../' + f, import.meta.url), 'utf8'));
 const R = report();
-// bovengrens hardgecodeerde kandidaten (heuristiek, incl. vals-positieven en bewust landstalige seinteksten/omroepen):
-// mag alleen dalen. Verlaag dit getal wanneer er meer teksten omgezet worden; verhogen is niet toegestaan.
-const MAX_CANDIDATES = 371; // RC2-validatie: 395 → 390 (ui/railphone/companyui/benchmark/scenario's omgezet) → 371 (beveiligingsmeldingen, studio, Live Hub, benchmark, wissels)
-
 test('i18n: elke vertaalsleutel uit nl.json bestaat in fr/de/en en elke t()-sleutel bestaat in nl.json', () => {
   assert.deepEqual(R.missingKeysNl, [], 'sleutels in de code zonder Nederlandse tekst');
   for (const L of ['fr', 'de', 'en']) assert.deepEqual(R.langs[L].missingKeys, [], L + ': ontbrekende sleutels');
@@ -30,7 +27,6 @@ test('i18n: plaatshouders {x} blijven gelijk in elke vertaling (sleutels en bron
 test('i18n: omgezette bestanden bevatten geen hardgecodeerde Nederlandse interfaceteksten meer', () => {
   assert.ok(R.converted.length >= 10);
   assert.deepEqual(R.hardcoded, {});
-  assert.ok(R.candidatesTotal <= MAX_CANDIDATES, `hardgecodeerde kandidaten gestegen: ${R.candidatesTotal} > ${MAX_CANDIDATES}`);
 });
 test('i18n: de checker herkent hardgecodeerde teksten en negeert t()/_t()/i18n-ok', () => {
   assert.equal(scan("toast('Trein vertrekt nu');").length, 1);
@@ -97,4 +93,62 @@ test('i18n: titels van ingebouwde uitdagingen volgen de taal; eigen scenario\'s 
   try { settings.lang = 'de'; const n = CHALLENGES.map(scenarioName); assert.equal(new Set(n).size, CHALLENGES.length); for (let i = 0; i < CHALLENGES.length; i++) assert.notEqual(n[i], CHALLENGES[i].name, 'onvertaald: ' + CHALLENGES[i].name);
     assert.equal(scenarioName({ id: CHALLENGES[1].id, name: 'Mijn eigen rit' }), 'Mijn eigen rit'); settings.lang = 'nl'; assert.equal(scenarioName(CHALLENGES[1]), CHALLENGES[1].name); }
   finally { settings.lang = prev; }
+});
+
+// RC2+: volledige meertaligheid. Geen plafond meer op het aantal onvertaalde teksten: elke spelerzichtbare Nederlandse tekst
+// in src/ moet vertaald worden (_t/t/trMap/taaltabel) of als beredeneerde uitzondering in tools/i18n/exceptions.json staan.
+const R2 = report2();
+test('i18n RC2+: parser-controle – geen enkele niet-geclassificeerde Nederlandse tekst in src/, geen bevroren _t() op moduleniveau', () => {
+  assert.deepEqual(R2.parseErrors, []);
+  assert.ok(R2.files > 150, 'te weinig bronbestanden gescand: ' + R2.files);
+  assert.deepEqual(R2.unclassified.map(u => `${u.file}:${u.line} ${u.text.slice(0, 60)}`), [], 'onvertaalde spelerzichtbare teksten');
+  assert.deepEqual(R2.frozen.map(z => `${z.file}:${z.line}`), [], '_t() op moduleniveau blijft na een taalwissel in de oude taal');
+});
+test('i18n RC2+: elke uitzondering heeft een reden en elke lazy vertaalde tekst heeft FR/DE/EN', () => {
+  const ex = JSON.parse(fs.readFileSync(new URL('../tools/i18n/exceptions.json', import.meta.url), 'utf8'));
+  for (const r of ex.rules) { assert.ok(r.file && r.reason && r.reason.length > 10, 'uitzondering zonder reden: ' + JSON.stringify(r)); assert.ok(r.all || r.text || r.re, 'uitzondering zonder patroon: ' + r.file); }
+  for (const L of ['fr', 'de', 'en']) { const tx = J(`data/i18n/text/${L}.json`); const miss = R2.lazyTexts.filter(x => !(x in tx)); assert.deepEqual(miss, [], L + ': lazy teksten zonder vertaling'); }
+});
+test('i18n RC2+: de parser-controle vindt hardgecodeerde teksten, ook korte stukjes in templates', () => {
+  const tmp = new URL('./.i18n_probe.js', import.meta.url);
+  fs.writeFileSync(tmp, "export function f(x) { toast('Trein vertrekt nu'); return `${x} bestanden · ${x} van ${x} ontbreken` + (x ? ' als ' : ''); }\nexport function g() { return _t('Trein vertrekt nu'); }\n");
+  try { const r = scanFile(tmp.pathname); assert.equal(r.items.length >= 3, true, JSON.stringify(r.items)); assert.ok(r.items.every(i => i.line === 1)); }
+  finally { fs.unlinkSync(tmp); }
+});
+test('i18n RC2+: treinnamen, -modellen en -beschrijvingen (196 treinen) hebben FR/DE/EN en volgen de taal', async () => {
+  const { localizeFields } = await import('../src/core/i18n.js');
+  const T = J('data/trains.json').trains, tx = { fr: J('data/i18n/text/fr.json'), de: J('data/i18n/text/de.json'), en: J('data/i18n/text/en.json') };
+  assert.ok(T.length >= 196);
+  for (const tr of T) for (const L of ['fr', 'de', 'en']) { assert.ok(tr.desc in tx[L], `${L}: beschrijving ${tr.id}`); assert.notEqual(tx[L][tr.desc], tr.desc, `${L}: beschrijving ${tr.id} onvertaald`); }
+  for (const L of ['fr', 'en']) for (const tr of T.filter(x => /goederen|rijtuigen|historisch|dubbeldeks|Stoomlocomotief/.test(x.name))) assert.ok(tr.name in tx[L], `${L}: naam ${tr.name}`);
+  const prev = settings.lang; setDicts('de', J('data/i18n/de.json'), tx.de);
+  try { const o = localizeFields({ ...T.find(x => x.id === 'br185') }, ['name', 'desc']); settings.lang = 'de'; assert.equal(o.name, 'Güterzug BR 185'); assert.match(o.desc, /Güterzug/); settings.lang = 'nl'; assert.equal(o.name, 'Goederentrein BR 185'); }
+  finally { settings.lang = prev; }
+});
+test('i18n RC2+: Career 4.0 – werkgevers, rollen, alle examenvragen en antwoorden hebben FR/DE/EN', () => {
+  const C = J('data/career4.json'); const nl = [...C.employers.map(e => e.name)];
+  const walk = (v) => { if (Array.isArray(v)) v.forEach(walk); else if (v && typeof v === 'object') { if (typeof v.nl === 'string') nl.push(v.nl); Object.values(v).forEach(walk); } }; walk(C.roles); walk(C.questions);
+  assert.ok(nl.length > 90);
+  for (const L of ['fr', 'de', 'en']) { const tx = J(`data/i18n/text/${L}.json`); assert.deepEqual(nl.filter(x => !(x in tx)), [], L + ': career4'); }
+  const c2 = J('data/career.json'); for (const q of c2.questions) for (const L of ['fr', 'de', 'en']) { assert.ok(q.q[L], 'career.json vraag ' + L); for (const a of q.a) assert.ok(a[L], 'career.json antwoord ' + L); }
+});
+test('i18n RC2+: routenamen met Nederlandse exoniemen (Luik, Keulen, Brussel …) hebben FR/DE/EN; 135 stationsbeschrijvingen vertaald', async () => {
+  const names = J('data/routes/index.json').routes.map(r => r.name).concat(J('data/routes/journeys.json').journeys.map(j => j.name));
+  const tx = { fr: J('data/i18n/text/fr.json'), de: J('data/i18n/text/de.json'), en: J('data/i18n/text/en.json') };
+  for (const n of names.filter(x => /\b(Brussel|Luik|Aken|Keulen|Namen|Aarlen|Nijvel|Moeskroen|Elzas)\b/.test(x))) for (const L of ['fr', 'de', 'en']) assert.ok(n in tx[L], `${L}: route ${n}`);
+  assert.equal(tx.de['Brussel – Leuven – Luik – Aken – Keulen'], 'Brüssel – Leuven – Lüttich – Aachen – Köln');
+  const { LANDMARKS90 } = await import('../src/stations/landmarks90.js').catch(() => ({}));
+  if (LANDMARKS90) { const reals = Object.values(LANDMARKS90).map(l => l.real).filter(Boolean); assert.ok(reals.length >= 100); for (const L of ['fr', 'de', 'en']) assert.deepEqual(reals.filter(r => !(r in tx[L])), [], L + ': stationsbeschrijvingen'); }
+});
+test('i18n RC2+: index.html – zichtbare statische teksten hebben data-i18n(-title/-ph) en die sleutels bestaan in alle talen', () => {
+  const html = fs.readFileSync(new URL('../index.html', import.meta.url), 'utf8'); const keys = [...html.matchAll(/data-i18n(?:-title|-ph)?="([^"]+)"/g)].map(m => m[1]);
+  assert.ok(keys.length > 40, 'te weinig data-i18n: ' + keys.length);
+  for (const L of ['nl', 'fr', 'de', 'en']) { const d = J(`data/i18n/${L}.json`); assert.deepEqual([...new Set(keys)].filter(k => !(k in d)), [], L + ': index.html-sleutels'); }
+  for (const k of ['menu.company', 'menu.multiplayer', 'menu.packs', 'menu.diag', 'walk.recover', 'walk.nav']) assert.ok(keys.includes(k), 'index.html mist ' + k);
+});
+test('i18n RC2+: alle winkelartikelen (stations, bakker, kiosk, restaurant …) hebben FR/DE/EN', async () => {
+  const m = await import('../src/gameplay/shops.js'); const items = new Set();
+  for (const v of Object.values(m)) if (v && typeof v === 'object') for (const s of Object.values(v)) if (s && Array.isArray(s.items)) s.items.forEach(i => items.add(i[0]));
+  assert.ok(items.size > 40, 'te weinig artikelen gevonden: ' + items.size);
+  for (const L of ['fr', 'de', 'en']) { const tx = J(`data/i18n/text/${L}.json`); assert.deepEqual([...items].filter(x => !(x in tx)), [], L + ': winkelartikelen'); }
 });

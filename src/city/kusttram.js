@@ -5,6 +5,7 @@
 // EERLIJKHEID: de echte De Lijn-dienstregeling (GTFS) is vanuit deze omgeving niet bereikbaar. De frequentie is
 // daarom een BENADERING (zomer elke 10 min, anders 15 min, 05:30–24:00) en wordt zo in het spel vermeld; er worden
 // geen vertrektijden als officieel voorgesteld. Het voertuig is een generieke lagevloertram (geen merklogo's).
+import { _t } from '../core/i18n.js';
 import * as THREE from 'three';
 import { ORIGIN } from '../world/origin.js';
 
@@ -70,7 +71,7 @@ const sAt = (pr, tau) => { if (tau <= 0) return 0; if (tau >= pr.dur) return pr.
 export class Kusttram {
   constructor(city, scene, season = 'summer', net = null) {
     this.city = city; this.season = season; this.headway = season === 'summer' ? 600 : 900; this.service = [5.5 * 3600, 24 * 3600];
-    const H = city.ctx.H; this.H = H; this.label = 'Kusttram'; this.note = TRAM_FREQ_NOTE;
+    const H = city.ctx.H; this.H = H; this.label = 'Kusttram'; this.note = _t(TRAM_FREQ_NOTE);
     if (net) { this.initNet(net); this.build(scene); return; }
     this.lines = chains(city).map(P => new Line(P));
     // richting: van west (x klein) naar oost of omgekeerd; voor elk spoor de bestemming
@@ -84,7 +85,7 @@ export class Kusttram {
   }
   // 9.7: vooraf opgebouwde lijnen (lokale x/z) uit OSM; per lijn een eigen frequentie (tram 10 min, metro 6 min)
   initNet(net) {
-    this.label = net.label || 'Tram'; this.note = CITY_FREQ_NOTE; this.headway = 600;
+    this.label = net.label || 'Tram'; this.note = _t(CITY_FREQ_NOTE); this.headway = 600;
     this.lines = net.lines.map(l => { const L = new Line(l.P); Object.assign(L, { ref: l.ref, mode: l.mode, dest: l.dest, colour: l.colour, name: l.name, dir: l.ref + '>' + l.dest, tu: l.tu || null, headway: l.mode === 'subway' ? 360 : 600 });
       const by = new Map(); for (const st of l.stops) { const pr = L.project(st.x, st.z); if (!pr || pr.d > 40) continue; const o = by.get(st.name); if (!o || pr.d < o.d) by.set(st.name, { name: st.name, s: pr.s, d: pr.d, x: st.x, z: st.z, tu: L.tunnelAt(pr.s) }); }
       L.stops = [...by.values()].filter(x => x.s > 4 && x.s < L.L - 4).sort((a, b) => a.s - b.s); L.prof = profile(L, L.stops); L.cycle = L.prof.dur + LAYOVER; return L; }).filter(L => L.stops.length >= 2);

@@ -25,12 +25,12 @@ export function validate(s, ctx) {
   if (!st.has(s.from)) E(_t('Vertrekstation bestaat niet op deze route.')); if (s.to && !st.has(s.to)) E(_t('Eindstation bestaat niet op deze route.')); if (s.to && s.to === s.from) E(_t('Vertrek- en eindstation zijn gelijk.'));
   if (!tr.has(s.trainId)) E(_t('Trein bestaat niet.')); else if (ctx.compat && !ctx.compat(tr.get(s.trainId))) E(_t('Deze trein is niet toegelaten op deze route.'));
   (s.weatherPlan || []).forEach((w, i) => { if (i && w.at === s.weatherPlan[i - 1].at) W(`${_t('Twee weerwissels op minuut')} ${w.at}.`); });
-  for (const d of s.disruptions || []) { if (['tsr', 'lowAdhesion', 'catenary', 'signalFailure'].includes(d.kind) && km && (d.km <= 0.5 || d.km >= km - 0.5)) E(`Verstoring ${d.kind} op km ${d.km} ligt buiten het traject (0,5–${(km - 0.5).toFixed(1)} km).`);
-    if (d.kind === 'tsr' && d.v < 20) W(_t('Snelheidsbeperking onder 20 km/u.')); if (d.at > 240) W(`${_t('Verstoring op minuut')} ${d.at}: de rit is mogelijk al voorbij.`); }
-  (s.services || []).forEach((x, i) => { const n = `${_t('Eigen dienst')} ${i + 1}`; if (!tr.has(x.trainId)) E(`${n}: trein bestaat niet.`); else if (ctx.compat && !ctx.compat(tr.get(x.trainId))) E(`${n}: trein niet toegelaten op deze route.`); else if (tr.get(x.trainId).cat === 'freight') W(`${n}: goederentrein als reizigersdienst.`);
-    const bad = x.stops.filter(id => !st.has(id)); if (bad.length) E(`${n}: onbekende haltes ${bad.join(', ')}.`);
-    const ss = x.stops.map(id => st.get(id)?.s).filter(v => v != null); for (let k = 1; k < ss.length; k++) if (x.dir * (ss[k] - ss[k - 1]) <= 0) { E(`${n}: haltes staan niet in rijrichting.`); break; }
-    if (x.count > 1 && x.count * x.every > 20 * 60) W(`${n}: ${x.count} ritten om de ${x.every} min loopt over middernacht.`); });
+  for (const d of s.disruptions || []) { if (['tsr', 'lowAdhesion', 'catenary', 'signalFailure'].includes(d.kind) && km && (d.km <= 0.5 || d.km >= km - 0.5)) E(_t('Verstoring {k} op km {km} ligt buiten het traject (0,5–{max} km).', { k: d.kind, km: d.km, max: (km - 0.5).toFixed(1) }));
+    if (d.kind === 'tsr' && d.v < 20) W(_t('Snelheidsbeperking onder 20 km/u.')); if (d.at > 240) W(_t('Verstoring op minuut {m}: de rit is mogelijk al voorbij.', { m: d.at })); }
+  (s.services || []).forEach((x, i) => { const n = `${_t('Eigen dienst')} ${i + 1}`; if (!tr.has(x.trainId)) E(`${n}: ${_t('trein bestaat niet.')}`); else if (ctx.compat && !ctx.compat(tr.get(x.trainId))) E(`${n}: ${_t('trein niet toegelaten op deze route.')}`); else if (tr.get(x.trainId).cat === 'freight') W(`${n}: ${_t('goederentrein als reizigersdienst.')}`);
+    const bad = x.stops.filter(id => !st.has(id)); if (bad.length) E(`${n}: ${_t('onbekende haltes')} ${bad.join(', ')}.`);
+    const ss = x.stops.map(id => st.get(id)?.s).filter(v => v != null); for (let k = 1; k < ss.length; k++) if (x.dir * (ss[k] - ss[k - 1]) <= 0) { E(`${n}: ${_t('haltes staan niet in rijrichting.')}`); break; }
+    if (x.count > 1 && x.count * x.every > 20 * 60) W(`${n}: ${_t('{c} ritten om de {e} min loopt over middernacht.', { c: x.count, e: x.every })}`); });
   if (s.stopPlan) { const bad = s.stopPlan.stops.filter(id => !st.has(id)); if (bad.length) E(_t('Dienstregeling: onbekende haltes ') + bad.join(', ') + '.');
     if (s.to && st.has(s.from) && st.has(s.to)) { const a = st.get(s.from).s, b = st.get(s.to).s, lo = Math.min(a, b), hi = Math.max(a, b); const off = s.stopPlan.stops.filter(id => st.has(id) && (st.get(id).s < lo || st.get(id).s > hi)); if (off.length) W(_t('Dienstregeling: haltes buiten het gekozen traject worden genegeerd: ') + off.join(', ') + '.'); } }
   return out; }

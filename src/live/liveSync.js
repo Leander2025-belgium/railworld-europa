@@ -1,3 +1,4 @@
+import { _t } from '../core/i18n.js';
 // 9.2 Live Railway Traffic 2.0 (puur, testbaar)
 //
 // 1. Echte vertrekken → gesimuleerde AI-treinen. De dienstregeling in het spel is gegenereerd (echte lijnen, echte
@@ -38,16 +39,16 @@ export function matchDepartures(runs, stationId, items, used = new Set()) {
 export function applyLive(m, traffic, station, platformChanges) {
   const { run, item } = m, sim = traffic.byId.get(run.id), res = { run: run.id, train: item.train, changes: [] };
   run.live = { train: item.train, delay: item.delay || 0, canceled: !!item.canceled, platform: item.platform || null, at: traffic.time };
-  if (item.canceled) { if (!run.spawned && !run.cancelled) { run.cancelled = true; res.changes.push('afgeschaft'); } else if (sim) res.changes.push('afgeschaft (rijdt al: niet verwijderd)'); return res; }
+  if (item.canceled) { if (!run.spawned && !run.cancelled) { run.cancelled = true; res.changes.push(_t('afgeschaft')); } else if (sim) res.changes.push(_t('afgeschaft (rijdt al: niet verwijderd)')); return res; }
   const want = Math.max(0, item.delay || 0);
   if (want > 0) {
-    if (!run.spawned && !sim) { const add = want - (run.liveShift || 0); if (add > 0) { run.spawnTime += add; run.liveShift = want; res.changes.push(`vertrek +${Math.round(add / 60)} min`); } }
+    if (!run.spawned && !sim) { const add = want - (run.liveShift || 0); if (add > 0) { run.spawnTime += add; run.liveShift = want; res.changes.push(_t('vertrek +{m} min', { m: Math.round(add / 60) })); } }
     else if (sim) { const add = want - Math.max(0, sim.delay || 0); if (add > 30) { sim.extraDwell = (sim.extraDwell || 0) + add; res.changes.push(`+${Math.round(add / 60)} min halteren`); } }
   }
   if (item.platform && station && platformChanges) {
     const tr = station.tracks.find(t => String(t.no) === String(item.platform) && t.dir === run.dir && t.platform && !t.closed);
     const sp = run.stops.find(x => x.station === station.id);
-    if (tr && sp && tr.id !== sp.trackId) { platformChanges.set(station.id + '|' + run.id, tr.id); sp.trackId = tr.id; res.changes.push(`spoor ${item.platform}`); }
+    if (tr && sp && tr.id !== sp.trackId) { platformChanges.set(station.id + '|' + run.id, tr.id); sp.trackId = tr.id; res.changes.push(`${_t('spoor')} ${item.platform}`); }
   }
   return res;
 }

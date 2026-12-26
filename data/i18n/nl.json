@@ -909,5 +909,17 @@
  "pause.cloudOk": "Cloud: gesynchroniseerd",
  "pause.cloudNever": "Cloud: nog niet gesynchroniseerd",
  "memd.proc": "Procesgeheugen",
- "memd.procNone": "alleen meetbaar in de desktopapp"
+ "memd.procNone": "alleen meetbaar in de desktopapp",
+ "menu.company": "🏢 Maatschappij",
+ "menu.multiplayer": "👥 Multiplayer (alpha)",
+ "menu.packs": "📦 Wereldpakketten",
+ "menu.diag": "🩺 Diagnose",
+ "packs.intro": "Download per land de routes, dienstregelingen en het landgebruik, plus de treinmodellen, om offline te spelen. Elk bestand wordt met SHA-256 gecontroleerd. Pauzeren en hervatten slaat reeds gecontroleerde bestanden over.",
+ "hud.dragTitle": "Verslepen",
+ "walk.recoverTitle": "Terug naar de laatste geldige plek",
+ "walk.recover": "⟲ Speler herstellen",
+ "walk.navSelTitle": "Navigatiedoel kiezen",
+ "walk.navTitle": "Toon de looproute naar je perron",
+ "walk.nav": "🧭 Naar perron",
+ "ui.rotate": "↻ Draai je toestel liggend voor de cabine"
 }

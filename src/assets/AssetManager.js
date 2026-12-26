@@ -3,6 +3,7 @@
 // - normalisatie: elk model wordt geschaald naar zijn echte hoogte (manifest 'h' in meter), op de grond gezet en gecentreerd
 // - statische assets: InstancedMesh per onderdeel, met LOD0/LOD1 (THREE.LOD, wisselt automatisch op afstand)
 // - geanimeerde assets (skelet): SkeletonUtils.clone + AnimationMixer, alleen bijgewerkt binnen bereik
+import { _t } from '../core/i18n.js';
 import * as THREE from 'three';
 import { makeGLTFLoader } from '../rendering/gltf.js';
 import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
@@ -12,7 +13,7 @@ const _m = new THREE.Matrix4(), _v = new THREE.Vector3(), _q = new THREE.Quatern
 export class AssetManager {
   constructor(base = 'assets/') { this.base = base; this.loader = makeGLTFLoader(); this.byId = new Map(); this.cache = new Map(); this.mixers = new Set(); this.stats = { loaded: 0, failed: 0, instances: 0, animated: 0, bytes: 0, errors: [] }; this.ready = false; }
   async init() {
-    const r = await fetch(this.base + 'manifest.json'); if (!r.ok) throw new Error('assets/manifest.json ontbreekt (' + r.status + ')');
+    const r = await fetch(this.base + 'manifest.json'); if (!r.ok) throw new Error(_t('assets/manifest.json ontbreekt') + ' (' + r.status + ')');
     const man = await r.json(); for (const a of man.assets) this.byId.set(a.id, a); this.manifest = man; this.ready = true; return this;
   }
   has(id) { return this.byId.has(id); }
@@ -26,7 +27,7 @@ export class AssetManager {
   async parts(id, lod = 0) {
     const key = id + '#' + lod; if (this.cache.has(key)) return this.cache.get(key);
     const p = (async () => {
-      const a = this.byId.get(id); if (!a) throw new Error('onbekende asset ' + id);
+      const a = this.byId.get(id); if (!a) throw new Error(_t('onbekende asset') + ' ' + id);
       const g = await this._gltf(lod && a.lod1 ? a.lod1 : a.file); const root = g.scene; root.updateMatrixWorld(true);
       const norm = await this.norm(id); const out = [];
       root.traverse(o => { if (!o.isMesh || o.isSkinnedMesh) return; const geo = o.geometry.clone(); geo.applyMatrix4(o.matrixWorld); geo.applyMatrix4(norm); geo.userData.shared = true; geo.computeBoundingSphere();
@@ -46,7 +47,7 @@ export class AssetManager {
   }
   // geïnstancieerde plaatsing: items = [{ x, y, z, yaw, s }] in de ruimte van 'parent'. Geeft een THREE.LOD (of Group) terug.
   async instanced(id, items, { lodDist = 90, shadow = false, parent = null } = {}) {
-    if (!items.length) return null; const a = this.byId.get(id); if (!a) throw new Error('onbekende asset ' + id);
+    if (!items.length) return null; const a = this.byId.get(id); if (!a) throw new Error(_t('onbekende asset') + ' ' + id);
     let cx = 0, cy = 0, cz = 0; for (const it of items) { cx += it.x; cy += it.y; cz += it.z; } cx /= items.length; cy /= items.length; cz /= items.length;
     const build = (parts) => { const grp = new THREE.Group(); for (const { geo, mat } of parts) { const im = new THREE.InstancedMesh(geo, mat, items.length); items.forEach((it, i) => { _e.set(0, it.yaw || 0, 0); _q.setFromEuler(_e); const s = it.s || 1; _s.set(s, s, s); _v.set(it.x - cx, it.y - cy, it.z - cz); im.setMatrixAt(i, _m.compose(_v, _q, _s)); });
       im.instanceMatrix.needsUpdate = true; im.computeBoundingSphere(); im.castShadow = shadow; im.receiveShadow = true; im.userData.asset = id; grp.add(im); } return grp; };

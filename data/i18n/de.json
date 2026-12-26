@@ -909,5 +909,17 @@
  "pause.cloudOk": "Cloud: synchronisiert",
  "pause.cloudNever": "Cloud: noch nicht synchronisiert",
  "memd.proc": "Prozessspeicher",
- "memd.procNone": "nur in der Desktop-App messbar"
+ "memd.procNone": "nur in der Desktop-App messbar",
+ "menu.company": "🏢 Bahngesellschaft",
+ "menu.multiplayer": "👥 Mehrspieler (Alpha)",
+ "menu.packs": "📦 Weltpakete",
+ "menu.diag": "🩺 Diagnose",
+ "packs.intro": "Laden Sie pro Land die Strecken, Fahrpläne und die Landnutzung sowie die Zugmodelle herunter, um offline zu spielen. Jede Datei wird per SHA-256 geprüft. Beim Pausieren und Fortsetzen werden bereits geprüfte Dateien übersprungen.",
+ "hud.dragTitle": "Verschieben",
+ "walk.recoverTitle": "Zurück zur letzten gültigen Position",
+ "walk.recover": "⟲ Spieler zurücksetzen",
+ "walk.navSelTitle": "Navigationsziel wählen",
+ "walk.navTitle": "Fußweg zu Ihrem Bahnsteig anzeigen",
+ "walk.nav": "🧭 Zum Bahnsteig",
+ "ui.rotate": "↻ Drehen Sie Ihr Gerät ins Querformat für den Führerstand"
 }

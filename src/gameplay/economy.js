@@ -1,4 +1,4 @@
-import { fmt } from '../core/i18n.js';
+import { fmt, _t } from '../core/i18n.js';
 // 9.3: Economy 1.0 – uitsluitend VIRTUEEL spelgeld. Geen echte betalingen, geen gokmechanismen, geen microtransacties,
 // geen aankopen met echt geld. Eén portemonnee voor winkels (shops.js), tickets, hotel en woning; transacties worden
 // lokaal bewaard (localStorage 'rw.wallet', compatibel met 8.0/9.2: { eur, items }) en meegenomen in savegames.
@@ -16,7 +16,7 @@ export function pay(eur, label, cat = 'shop', time = null) {
 }
 export function earn(eur, label, cat = 'job', time = null) { eur = r2(eur); if (!(eur > 0)) return { ok: false }; const w = read(); w.eur = r2(w.eur + eur); w.tx = [...w.tx, { a: eur, l: label, c: cat, t: time }].slice(-200); write(w); return { ok: true, balance: w.eur }; }
 // eenmalig startkapitaal 9.3 (open wereld: kamer, huur, tickets); spelgeld, niet koopbaar
-export function grant93() { const w = read(); if (w.g93) return false; w.g93 = 1; w.eur = r2(w.eur + START_93 - START); w.tx = [...w.tx, { a: START_93 - START, l: 'Startkapitaal open wereld (spelgeld)', c: 'grant' }]; write(w); return true; }
+export function grant93() { const w = read(); if (w.g93) return false; w.g93 = 1; w.eur = r2(w.eur + START_93 - START); w.tx = [...w.tx, { a: START_93 - START, l: _t('Startkapitaal open wereld (spelgeld)'), c: 'grant' }]; write(w); return true; }
 // savegame: portemonnee meenemen en terugzetten
 export const snapshot = () => read();
 export function restore(w) { if (w && typeof w.eur === 'number') write({ eur: w.eur, items: w.items || [], tx: w.tx || [], g93: w.g93 }); }

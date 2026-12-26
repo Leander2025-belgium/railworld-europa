@@ -1,8 +1,9 @@
+import { _t } from '../core/i18n.js';
 // 9.7 Life Simulation: behoeften (energie, verzadiging), inventaris en eten/drinken, kleding dragen, agenda met
 // herinneringen (dienst, hotel, eigen afspraken), reisgeschiedenis en een dagplanning. Pure logica + localStorage.
 // Alles in spelgeld via de bestaande portemonnee (economy.js / shops.js); geen echt geld.
 const KEY = 'rw.life';
-export const NEEDS = { energy: { perH: -5, label: 'Energie' }, food: { perH: -7, label: 'Verzadiging' } };
+export const NEEDS = { energy: { perH: -5, label: 'Energie' }, food: { perH: -7, label: 'Verzadiging' } }; /* label: niet getoond (lifeui vertaalt zelf) */
 // voeding per artikel (naam uit shops.js); waarde = verzadiging, drank geeft ook wat energie (koffie)
 const FOOD = [[/croissant|pain au|appelflap|muffin|chips|chocoladereep|kauwgom/i, 12], [/broodje|sandwich|croque|fruitsalade|salade|soep/i, 30], [/ontbijt|chili|schnitzel|stoofvlees|mosselen|vispannetje|garnaalkroket|portie kaas/i, 55], [/dame blanche|dessert|pralines/i, 15]];
 const DRINK = [[/espresso|koffie|cappuccino|latte/i, 0, 12], [/thee/i, 0, 6], [/water|sap|frisdrank/i, 4, 2], [/bier|pils|trappist|wijn/i, 3, -4]];
@@ -39,7 +40,7 @@ export function use(s, name) {
 // eten in een restaurant/bar: direct consumeren (geen inventaris)
 export function eat(s, name) { const k = itemKind(name); if (k.kind !== 'food' && k.kind !== 'drink') return false; s.food = clamp(s.food + k.food); s.energy = clamp(s.energy + k.energy); return true; }
 export function mood(s) { const m = Math.min(s.energy, s.food); return m > 60 ? 'goed' : m > 30 ? 'moe' : 'uitgeput'; }
-export function warnings(s) { const w = []; if (s.energy < 25) w.push('Je bent moe: slaap thuis of in een hotel.'); if (s.food < 25) w.push('Je hebt honger: eet iets in een bakker, restaurant of uit je inventaris.'); return w; }
+export function warnings(s) { const w = []; if (s.energy < 25) w.push(_t('Je bent moe: slaap thuis of in een hotel.')); if (s.food < 25) w.push(_t('Je hebt honger: eet iets in een bakker, restaurant of uit je inventaris.')); return w; }
 
 // ---- agenda ----
 // eigen afspraak: dag (YYYY-MM-DD), uur (0-24), tekst; herinnering 30 spelminuten vooraf
@@ -48,9 +49,9 @@ export function removeEvent(s, id) { const n = s.agenda.length; s.agenda = s.age
 // agenda van een dag samenvoegen: eigen afspraken + diensten (career4-rooster) + hotel/woning
 export function dayAgenda(s, date, { roster = null, hotel = null, home = null } = {}) {
   const out = s.agenda.filter(e => e.date === date).map(e => ({ ...e }));
-  for (const sh of roster?.shifts || []) if (sh.date === date) { out.push({ kind: 'shift', hour: sh.start, text: `Dienst (${sh.kind === 'early' ? 'vroeg' : sh.kind === 'late' ? 'laat' : 'nacht'}) – vertrek ${sh.place || ''}`, shift: sh.id, place: sh.place }); out.push({ kind: 'break', hour: sh.brk.at, text: `Pauze ${sh.brk.min} min` }); }
-  if (hotel && !hotel.out) out.push({ kind: 'hotel', hour: 22, text: `${hotel.name}: ${hotel.inn ? 'ingecheckt' : 'inchecken'} (nog ${hotel.left} nacht(en))` });
-  if (home) out.push({ kind: 'home', hour: 23, text: `Thuis: ${home.street || 'woning'}` });
+  for (const sh of roster?.shifts || []) if (sh.date === date) { out.push({ kind: 'shift', hour: sh.start, text: _t('Dienst ({k}) – vertrek {p}', { k: _t(sh.kind === 'early' ? 'vroeg' : sh.kind === 'late' ? 'laat' : 'nacht'), p: sh.place || '' }), shift: sh.id, place: sh.place }); out.push({ kind: 'break', hour: sh.brk.at, text: _t('Pauze {m} min', { m: sh.brk.min }) }); }
+  if (hotel && !hotel.out) out.push({ kind: 'hotel', hour: 22, text: `${hotel.name}: ${_t(hotel.inn ? 'ingecheckt' : 'inchecken')} (${_t('nog {n} nacht(en)', { n: hotel.left })})` });
+  if (home) out.push({ kind: 'home', hour: 23, text: `${_t('Thuis:')} ${home.street || _t('woning')}` });
   return out.sort((a, b) => a.hour - b.hour);
 }
 // herinneringen die nu (speltijd) moeten afgaan; elk één keer

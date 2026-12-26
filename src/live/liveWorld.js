@@ -10,11 +10,17 @@ import { live, BOARD_COVERAGE, epochToGameTime } from './liveClient.js';
 import { matchDepartures, applyLive, snapVehicle } from './liveSync.js';
 import { noteText } from '../gameplay/announce.js';
 const REFRESH = 60, STATS_EVERY = 300, MAX_STATIONS = 3, VEH_EVERY = 90;
+/* RC2: live-omroep in de taal van het station (NL/BE: Nederlands, DE: Duits) – in-world, volgt niet de interfacetaal */
+const LIVE_ANN = {
+  nl: { cancel: 'De {t} van {h} naar {d} is afgeschaft.', delay: 'De {t} van {h} naar {d} heeft ongeveer {m} minuten vertraging.', track: 'Opgelet: de {t} naar {d} vertrekt vandaag van spoor {p}.' },
+  de: { cancel: 'Der {t} von {h} nach {d} fällt heute aus.', delay: 'Der {t} von {h} nach {d} hat circa {m} Minuten Verspätung.', track: 'Achtung: Der {t} nach {d} fährt heute von Gleis {p}.' },
+};
+const fillAnn = (s, v) => s.replace(/\{(\w+)\}/g, (_, k) => v[k] ?? '');
 export class LiveWorld {
   constructor(game, route, client = live, toast = () => { }) { this.g = game; this.route = route; this.toast = toast; this.c = client; this.boards = new Map(); this.t = REFRESH; this.ts = 0; this.announced = new Set(); this.queue = []; this.annT = 0; this.stats = null; this.ok = null; this.busy = false; this.log = []; this.baseRate = game.disruptions?.rate ?? 1; this.matched = new Set(); this.syncLog = []; this.vehicles = []; this.tv = VEH_EVERY - 10; }
   async start() {
     this.ok = await this.c.probe(true);
-    this.toast(this.ok ? `🌍 Live World · Live Hub ${this.c.state.version || ''} verbonden` : `${_t('🌍 Live World · Live Hub niet bereikbaar (')}${this.c.state.error || '?'}) – alleen live weer; dienstregeling gesimuleerd`, this.ok ? 'good' : 'info');
+    this.toast(this.ok ? `🌍 Live World · Live Hub ${this.c.state.version || ''} verbonden` : `${_t('🌍 Live World · Live Hub niet bereikbaar (')}${this.c.state.error || '?'}) – ${_t('alleen live weer; dienstregeling gesimuleerd')}`, this.ok ? 'good' : 'info');
     return this.ok;
   }
   stationsOfInterest() {
@@ -66,12 +72,12 @@ export class LiveWorld {
   }
   react(st, b) {
     if (b.kind !== 'realtime' || !this.g.nearStation?.(this.g.infra?.stationById[st.id] || st)) return;
-    const now = Date.now() / 1000, lang = st.cc === 'DE' ? 'de-DE' : st.cc === 'NL' ? 'nl-NL' : 'nl-BE';
+    const now = Date.now() / 1000, lang = st.cc === 'DE' ? 'de-DE' : st.cc === 'NL' ? 'nl-NL' : 'nl-BE', A = LIVE_ANN[lang.slice(0, 2)] || LIVE_ANN.nl; /* omroep in de taal van het station (in-world) */
     for (const d of b.items) { if (d.time > now + 20 * 60 || d.time + (d.delay || 0) < now) continue;
       const k = (w) => `${st.id}|${d.train}|${d.time}|${w}`; const hhmm = new Date(d.time * 1000).toLocaleTimeString('nl-BE', { hour: '2-digit', minute: '2-digit' });
-      if (d.canceled && !this.announced.has(k('c'))) { this.announced.add(k('c')); this.queue.push({ st, lang, text: `De ${d.train} van ${hhmm} naar ${d.dest} is afgeschaft.` }); }
-      else if (d.delay >= 300 && !this.announced.has(k('d' + Math.floor(d.delay / 300)))) { this.announced.add(k('d' + Math.floor(d.delay / 300))); this.queue.push({ st, lang, text: `De ${d.train} van ${hhmm} naar ${d.dest} heeft ongeveer ${Math.round(d.delay / 60)} minuten vertraging.` }); }
-      if (d.platformChanged && d.platform && !this.announced.has(k('p' + d.platform))) { this.announced.add(k('p' + d.platform)); this.queue.push({ st, lang, text: `Opgelet: de ${d.train} naar ${d.dest} vertrekt vandaag van spoor ${d.platform}.` }); } }
+      if (d.canceled && !this.announced.has(k('c'))) { this.announced.add(k('c')); this.queue.push({ st, lang, text: fillAnn(A.cancel, { t: d.train, h: hhmm, d: d.dest }) }); }
+      else if (d.delay >= 300 && !this.announced.has(k('d' + Math.floor(d.delay / 300)))) { this.announced.add(k('d' + Math.floor(d.delay / 300))); this.queue.push({ st, lang, text: fillAnn(A.delay, { t: d.train, h: hhmm, d: d.dest, m: Math.round(d.delay / 60) }) }); }
+      if (d.platformChanged && d.platform && !this.announced.has(k('p' + d.platform))) { this.announced.add(k('p' + d.platform)); this.queue.push({ st, lang, text: fillAnn(A.track, { t: d.train, d: d.dest, p: d.platform }) }); } }
     if (this.queue.length > 6) this.queue.splice(0, this.queue.length - 6);
   }
   // Drukte: geen echte reizigersaantallen beschikbaar → afgeleid uit het aantal echte vertrekken (30 min) en de bezetting

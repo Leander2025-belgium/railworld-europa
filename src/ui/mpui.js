@@ -63,5 +63,5 @@ async function startGame(ui, C, m) {
   await app.start({ mode, route: cfg.route, trainId: cfg.trainId, from: cfg.from, to: cfg.to, dir: cfg.dir, time: cfg.time, season: cfg.season, weather: cfg.weather, dynamicWeather: false, seed: cfg.seed, dayType: cfg.dayType, traffic: true, events: false, world: 'sim', prepTime: 150, mp: { role, code: C.code } });
   if (!app.game?.running) return; C.send({ t: 'clock' }); const mp = installMpGame(app, app.game, C, { cfg, clock: m.clock ?? null });
   if (m.train?.s != null && app.game.mpTrain?.remote) Object.assign(app.game.mpTrain.remote, { s: m.train.s, v: m.train.v, doors: m.train.doors, at: app.game.time });
-  ui.toast(`👥 Multiplayer: je bent ${roleNl(role)}`, 'good'); return mp;
+  ui.toast(`👥 Multiplayer: ${_t('je bent')} ${roleNl(role)}`, 'good'); return mp;
 }

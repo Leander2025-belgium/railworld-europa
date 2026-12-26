@@ -33,7 +33,7 @@ export class SidingNet {
       if (!sd.sw || !(sd.sw[0] || sd.sw[1])) continue;               // geen echte aansluiting → decor
       const k = sd.sw[0] ? 0 : 1, swS = k ? sd.s1 : sd.s0, stubS = k ? sd.s0 : sd.s1, len = sd.s1 - sd.s0;
       if (len < 60) continue;
-      const id = 'ZS' + (++i), sp = { id, sd, side: Math.sign(sd.side) || 1, swEnd: k, swS, stubS, len, both: !!(sd.sw[0] && sd.sw[1]), name: `Zijspoor ${id} (km ${(swS / 1000).toFixed(1)})` };
+      const id = 'ZS' + (++i), sp = { id, sd, side: Math.sign(sd.side) || 1, swEnd: k, swS, stubS, len, both: !!(sd.sw[0] && sd.sw[1]), name: `${_t('Zijspoor')} ${id} (km ${(swS / 1000).toFixed(1)})` };
       // wisselpositie: waar het zijspoor meer dan een spoorwijdte van het hoofdspoor af ligt (begin van de afbuiging)
       const sw = { id: 'W' + id.slice(2), siding: sp, s: swS, side: sp.side, set: 'straight', k: 0, target: 0, lockedBy: null };
       sp.sw = sw; this.sidings.push(sp); this.switches.push(sw);
@@ -42,7 +42,7 @@ export class SidingNet {
     this.xos = []; this.res = null;
     for (const x of route.crossovers || []) {
       if (this.switches.some(sw => Math.abs(sw.s - x.sA) < 40 || Math.abs(sw.s - x.sB) < 40)) continue;
-      this.xos.push({ ...x, kind: 'xo', set: 'straight', k: 0, target: 0, name: `Overloopwissel ${x.id} (km ${(Math.min(x.sA, x.sB) / 1000).toFixed(1)})` });
+      this.xos.push({ ...x, kind: 'xo', set: 'straight', k: 0, target: 0, name: `${_t('Overloopwissel')} ${x.id} (km ${(Math.min(x.sA, x.sB) / 1000).toFixed(1)})` });
     }
   }
   // ---- rijstrook van een trein op het hoofdspoor (na een overloopwissel) ----
@@ -69,7 +69,7 @@ export class SidingNet {
     return null;
   }
   canThrowXo(x, trains, by) {
-    const R = this.res; if (R && (R.xin === x || R.xout === x) && R.by !== by) return 'rijweg vastgelegd';
+    const R = this.res; if (R && (R.xin === x || R.xout === x) && R.by !== by) return _t('rijweg vastgelegd');
     for (const t of trains) {
       if (t.inactive || t.siding) continue; const lo = Math.min(t.sFront, t.sFront - t.dir * t.len), hi = Math.max(t.sFront, t.sFront - t.dir * t.len);
       if (hi >= x.s0 - 25 && lo <= x.s1 + 25) return _t('wissel bezet');
@@ -88,9 +88,9 @@ export class SidingNet {
     // een halte van deze trein binnen het traject wordt geweigerd (perron, deurkant en vertrek zijn op het eigen spoor gebaseerd)
     const stops = (me.run?.stops || []).slice(Math.max(0, me.stopIdx || 0)), byId = Object.fromEntries((this.route.stations || []).map(st => [st.id, st]));
     const halt = stops.map(x => byId[x.station]).find(st => st && sm * (st.s - e.exit) > 0 && st.s > lo - ST_ZONE && st.s < hi + ST_ZONE); // alleen haltes vóór de trein
-    if (halt) return { why: `halte ${halt.name || halt.id} op het traject` };
+    if (halt) return { why: _t('halte {h} op het traject', { h: halt.name || halt.id }) };
     for (const t of trains) { if (t === me || t.inactive || t.siding) continue; if (this.sideAt(t, t.sFront) !== wrong) continue;
-      const p0 = Math.min(t.sFront, t.sFront - t.dir * t.len), p1 = Math.max(t.sFront, t.sFront - t.dir * t.len); if (p1 >= lo - RES_GUARD && p0 <= hi + RES_GUARD) return { why: `tegentrein ${t.id} binnen 3 km` }; }
+      const p0 = Math.min(t.sFront, t.sFront - t.dir * t.len), p1 = Math.max(t.sFront, t.sFront - t.dir * t.len); if (p1 >= lo - RES_GUARD && p0 <= hi + RES_GUARD) return { why: _t('tegentrein {t} binnen 3 km', { t: t.id }) }; }
     return { res: { by: me.id, side: wrong, lo, hi, xin: x, xout: back } };
   }
   // geeft true als het interval [b0, b1] op spoorkant `dir` in of te dicht bij een vastgelegd tegenspoortraject ligt
@@ -181,7 +181,7 @@ export class SidingNet {
     }
     for (const x of this.xos) { if (x.set === 'straight') continue; // omgelegde overloopwissel op het eigen spoor: flankbescherming
       for (const [end, side] of [[x.sA, x.sideA], [x.sB, x.sideB]]) { if (side !== t.dir) continue; const dist = t.dir * (end - t.sFront); if (dist >= -5 && dist <= 4000) out.push({ dist: Math.max(0, dist - 60), v: 0, kind: 'signal', why: 'overloopwissel' }); } }
-    const R = this.res; if (R && R.side === t.dir && R.by !== t.id) { const b = t.dir > 0 ? R.lo : R.hi, dist = t.dir * (b - t.sFront); if (dist > -t.len && dist < 8000) out.push({ dist: Math.max(0, dist - 100), v: 0, kind: 'signal', why: 'tegenspoor vastgelegd' }); }
+    const R = this.res; if (R && R.side === t.dir && R.by !== t.id) { const b = t.dir > 0 ? R.lo : R.hi, dist = t.dir * (b - t.sFront); if (dist > -t.len && dist < 8000) out.push({ dist: Math.max(0, dist - 100), v: 0, kind: 'signal', why: _t('tegenspoor vastgelegd') }); }
     return out;
   }
   // uitrijsein (dwergsein) van een zijspoor: vrij als de wissel afbuigend ligt en geen trein binnen 3 km nadert op dat hoofdspoor

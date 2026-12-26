@@ -1,3 +1,4 @@
+import { _t } from '../core/i18n.js';
 // 8.0 (P1): winkels met assortiment, openingsuren en een virtueel aankoopsysteem (spelgeld, geen echte betalingen).
 // Winkeltype volgt uit de naam (bakker, koffie, kiosk, boekhandel, apotheek, supermarkt) of uit de plek (bordbistro/-restaurant).
 // Portemonnee en gekochte artikelen staan in localStorage ('rw.wallet'); prijzen zijn indicatief, in de munt van het land.
@@ -40,5 +41,5 @@ export function resetWallet() { write({ eur: START, items: [] }); }
 export function buy(type, cc, idx, hour, where = '') {
   if (!isOpen(type, hour)) return { ok: false, why: 'closed' }; const item = catalog(type, cc)[idx]; if (!item) return { ok: false, why: 'item' };
   const eur = Math.round(item.price / currency(cc)[1] * 100) / 100; const w = read(); if (w.eur < eur) return { ok: false, why: 'funds' };
-  w.eur = Math.round((w.eur - eur) * 100) / 100; w.items = [...(w.items || []), { n: item.name, at: where, p: eur }].slice(-40); w.tx = [...(w.tx || []), { a: -eur, l: item.name + (where ? ' · ' + where : ''), c: 'shop' }].slice(-200); write(w); return { ok: true, item, eur, balance: w.eur };
+  w.eur = Math.round((w.eur - eur) * 100) / 100; w.items = [...(w.items || []), { n: item.name, at: where, p: eur }].slice(-40); w.tx = [...(w.tx || []), { a: -eur, l: _t(item.name) + (where ? ' · ' + where : ''), c: 'shop' }].slice(-200); write(w); return { ok: true, item, eur, balance: w.eur };
 }

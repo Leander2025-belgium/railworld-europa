@@ -54,9 +54,9 @@ export async function createRenderer(canvas, input, shared = null) {
       try {
         const c = freshCanvas(canvas, 'webgpu', input); const { RendererGPU } = await import('./rendererGPU.js');
         const r = await RendererGPU.create(c);
-        r.renderer.onDeviceLost = (info) => { BACKEND.lost = info?.message || 'apparaat verloren'; BACKEND.lostAt = Math.round(performance.now()); window.__lostAt?.(BACKEND.lost + ' @' + BACKEND.lostAt + 'ms'); try { sessionStorage.setItem(LOST_KEY, '1'); } catch (e) { /* */ } bus.emit('toast', { text: _t('WebGPU-apparaat verloren – de volgende rit start met WebGL2.'), kind: 'warn' }); };
+        r.renderer.onDeviceLost = (info) => { BACKEND.lost = info?.message || _t('apparaat verloren'); BACKEND.lostAt = Math.round(performance.now()); window.__lostAt?.(BACKEND.lost + ' @' + BACKEND.lostAt + 'ms'); try { sessionStorage.setItem(LOST_KEY, '1'); } catch (e) { /* */ } bus.emit('toast', { text: _t('WebGPU-apparaat verloren – de volgende rit start met WebGL2.'), kind: 'warn' }); };
         BACKEND.active = 'webgpu'; BACKEND.initMs = Math.round(performance.now() - t0); return r;
-      } catch (e) { console.warn('WebGPU kon niet starten, terugval naar WebGL2:', e); BACKEND.fallback = 'WebGPU-start mislukt: ' + (e.message || e); }
+      } catch (e) { console.warn('WebGPU kon niet starten, terugval naar WebGL2:', e); BACKEND.fallback = _t('WebGPU-start mislukt:') + ' ' + (e.message || e); }
     }
     if (want === 'webgpu') bus.emit('toast', { text: _t('WebGPU niet beschikbaar (') + BACKEND.fallback + _t(') – WebGL2 wordt gebruikt.'), kind: 'warn' });
   }

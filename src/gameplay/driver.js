@@ -79,19 +79,19 @@ export function installDriver(game) {
       const why = net.throwSwitch(sw, game.traffic.trains, sim.id, mv); if (why) return say('msg.switchLocked', { id: sw.id, r: why }, 'bad'); audio.click(0.3, 0.6); say('msg.switchThrown', { id: sw.id, to: t(sw.target ? 'net.diverging' : 'net.straight'), sp: sw.siding ? sw.siding.name : sw.name }); if (sw.kind === 'xo' && sw.target && net.res && net.res.by === sim.id && net.res.xin === sw) say('msg.resSet', { a: (net.res.lo / 1000).toFixed(1), b: (net.res.hi / 1000).toFixed(1), back: net.res.xout.id }); report.ev('switch', `${sw.id} → ${sw.target ? 'afbuigend' : 'rechtdoor'}`); },
     couple: () => { if (!net) return; const hit = net.couplable(sim, sim.phys.v); if (!hit) return say('msg.noCouple', null, 'bad');
       const r = net.couple(sim, spec.formation, hit); if (hit.end === 'front') sim.extraFront += r.n; else sim.extraRear += r.n;
-      rebuild(r.formation, r.massT, r.addLen, r.frontShift); audio.click(0.5, 0.4); say('msg.coupled', { n: r.n, t: Math.round(sim.phys.mass / 1000) }); report.ev('couple', `${r.n} wagens gekoppeld`); },
+      rebuild(r.formation, r.massT, r.addLen, r.frontShift); audio.click(0.5, 0.4); say('msg.coupled', { n: r.n, t: Math.round(sim.phys.mass / 1000) }); report.ev('couple', _t('{n} wagens gekoppeld', { n: r.n })); },
     uncouple: () => { if (!net) return; if (Math.abs(sim.phys.v) > 0.05) return say('msg.doorsMoving', null, 'bad'); if (!sim.siding) return say('msg.uncoupleSiding', null, 'bad');
       const end = sim.extraRear > 0 ? 'rear' : sim.extraFront > 0 ? 'front' : null; if (!end) return say('msg.noUncouple', null, 'bad');
       const n = end === 'rear' ? sim.extraRear : sim.extraFront; const r = net.uncouple(sim, spec.formation, n, carL, end); if (!r) return;
       if (end === 'rear') sim.extraRear = 0; else sim.extraFront = 0;
-      rebuild(r.formation, -r.cut.massT, -r.removeLen, -r.frontShift); say('msg.uncoupled', { n }); report.ev('uncouple', `${n} wagens afgekoppeld`); },
+      rebuild(r.formation, -r.cut.massT, -r.removeLen, -r.frontShift); say('msg.uncoupled', { n }); report.ev('uncouple', _t('{n} wagens afgekoppeld', { n })); },
     // kopmaken: de machinist wisselt van cabine (stilstand, rijrichtingschakelaar op 0). De trein blijft op hetzelfde spoor;
     // vanuit de andere cabine rijdt hij terug als rangeerbeweging (max. 40 km/h).
     cabChange: () => { if (Math.abs(sim.phys.v) > 0.05) return say('msg.reverserMoving', null, 'bad'); if (D.reverser !== 0) return say('msg.reverserZero', null, 'bad');
       const v = game.views.get(sim.id); const idx = sim.cabEnd === 'front' ? Math.min((v?.cars.length || 1) - 1, sim.extraFront + origCars - 1) : sim.extraFront; const car = v?.cars[idx];
       if (!car || !(car.T.cab || origCars === 1)) return say('msg.noCab', null, 'bad');
       sim.cabEnd = sim.cabEnd === 'front' ? 'rear' : 'front'; sim.shunting = sim.cabEnd === 'rear' || !!sim.siding; game.cabFlip = sim.cabEnd === 'rear' && !car.flip; // achterste stuurrijtuig dat (nog) vooruit kijkt → cabine 180° draaien
-      if (cab && cab.group.parent) cab.group.parent.remove(cab.group); ensureCab(); say('msg.cabChanged', { e: t(sim.cabEnd === 'rear' ? 'net.rearCab' : 'net.frontCab') }); report.ev('cab', 'Kopmaken'); },
+      if (cab && cab.group.parent) cab.group.parent.remove(cab.group); ensureCab(); say('msg.cabChanged', { e: t(sim.cabEnd === 'rear' ? 'net.rearCab' : 'net.frontCab') }); report.ev('cab', _t('Kopmaken')); },
     // 9.2: kopmaken te voet — de machinist neemt de sleutel mee (rijrichting 0, rem aan) en loopt door de trein naar de
     // andere stuurpost; daar 'E' = cabine innemen (zelfde cabinewissel als toets 6). Alleen met een doorgaande binnenruimte.
     walk: () => { if (game.walking) return endWalk(false); const why = walkBlocked(); if (why) return say(why, null, 'bad'); startWalk(); }
@@ -203,7 +203,7 @@ export function installDriver(game) {
     if (type === 'net' && d.train === sim) {
       if (d.type === 'enter') { sim.shunting = true; say('msg.enterSiding', { sp: d.sp.name }); report.ev('siding', d.sp.name); }
       else if (d.type === 'exit') { sim.shunting = sim.cabEnd === 'rear'; say('msg.exitSiding'); }
-      else if (d.type === 'xoEnter') { say(d.wrong ? 'msg.xoWrong' : 'msg.xoBack', { id: d.x.id }, d.wrong ? 'info' : 'good'); report.ev('xo', `${d.x.id} → ${d.wrong ? 'tegenspoor' : _t('eigen spoor')}`); }
+      else if (d.type === 'xoEnter') { say(d.wrong ? 'msg.xoWrong' : 'msg.xoBack', { id: d.x.id }, d.wrong ? 'info' : 'good'); report.ev('xo', `${d.x.id} → ${d.wrong ? _t('tegenspoor') : _t('eigen spoor')}`); }
       else if (d.type === 'resReleased') say('msg.resFree', null, 'good');
       else if (d.type === 'trailedThrough') { if (!emergencyLatch) { setCause({ sys: 'infra', code: 'diag.trailed', reason: t('msg.trailed', { id: d.sw.id }) }); emergencyLatch = true; report.ev('trailed', t('msg.trailed', { id: d.sw.id })); say('msg.trailed', { id: d.sw.id }, 'bad'); } }
       else if ((d.type === 'buffer' || d.type === 'cut') && d.v > 0.3 && game.time - (game._bumpT || -99) > 3) { game._bumpT = game.time; const kmh = d.v * 3.6; audio.click(Math.min(1, 0.4 + kmh / 15), 0.25); if (kmh > 7) { report.ev('bump', t('msg.hardBump', { v: kmh.toFixed(0) })); say('msg.hardBump', { v: kmh.toFixed(0) }, 'bad'); } else say(d.type === 'cut' ? 'msg.touchCut' : 'msg.buffer'); }
@@ -270,7 +270,7 @@ export function installDriver(game) {
       if (c.sys === 'driver') logP('driver', 'diag.manual'); }
     if (!ph.ctl.emergency && game.tripDiag?.open) { game.tripDiag.open = false; game.tripDiag.closedAt = game.time; logP(game.tripDiag.sys, 'diag.cleared'); cause = null; }
     // Free Drive met ontsporingsrisico: ver boven de toegelaten boogsnelheid (×1,45) → noodremming en melding (geen grafische ontsporing)
-    if (free && settings.freeDerail && !emergencyLatch) { const R = game.route.radiusAt(sim.sFront); if (R < 3000 && vk > Math.sqrt(R * 250 / 11.8) * 1.45) { setCause({ sys: 'physics', code: 'diag.derail', reason: 'Ontsporingsgevaar' }); emergencyLatch = true; report.ev('derail', _t('Ontsporingsgevaar in boog')); say('msg.derailRisk', null, 'bad'); } }
+    if (free && settings.freeDerail && !emergencyLatch) { const R = game.route.radiusAt(sim.sFront); if (R < 3000 && vk > Math.sqrt(R * 250 / 11.8) * 1.45) { setCause({ sys: 'physics', code: 'diag.derail', reason: _t('Ontsporingsgevaar') }); emergencyLatch = true; report.ev('derail', _t('Ontsporingsgevaar in boog')); say('msg.derailRisk', null, 'bad'); } }
     if (Math.abs(ph.a) > 1.3 && ph.ctl.emergency === false) report.hardBrake += h * 0.2;
     // deuren dicht -> vertrekgereed
     if (sim.state === 'dwell' && sim.doors === 0 && sim.doorTarget === 0 && game.time > (sim.arrivedAt || 0) + 3) {

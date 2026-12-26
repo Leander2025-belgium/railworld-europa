@@ -37,7 +37,7 @@ export function checkJunctions(route, J) {
     const turn = Math.abs(wrap(route.heading(Math.min(route.L - 1, s + 350)) - route.heading(Math.max(0, s - 350)))) * 180 / Math.PI;
     let kink = 0; for (let x = s - 300; x < s + 300; x += 10) kink = Math.max(kink, Math.abs(wrap(route.heading(x + 30) - route.heading(x - 30))) * 180 / Math.PI);
     checks.push({ at: g.until, maxStepM: +maxStep.toFixed(2), turnDeg: +turn.toFixed(1), kink60mDeg: +kink.toFixed(1) });
-    if (maxStep > 25) throw new Error(`${_t('sprong van')} ${maxStep.toFixed(1)} m bij ${g.until}`); if (turn > 100) throw new Error(`${_t('kopmaken nodig bij')} ${g.until}`); if (kink > 20) throw new Error(`${_t('knik van')} ${kink.toFixed(0)}° bij ${g.until}`);
+    if (maxStep > 25) throw new Error(`${_t('sprong van')} ${maxStep.toFixed(1)} m ${_t('bij')} ${g.until}`); if (turn > 100) throw new Error(`${_t('kopmaken nodig bij')} ${g.until}`); if (kink > 20) throw new Error(`${_t('knik van')} ${kink.toFixed(0)}° ${_t('bij')} ${g.until}`);
   }
   return checks;
 }
@@ -53,7 +53,7 @@ export async function planJourney(ctx, from, to, opts = {}) {
       const route = new Route(J); const checks = checkJunctions(route, J);
       const segIdx = chain.map(g => idx.get(g.route)); const ok = (t) => t && segIdx.every(i => i && compat(t, i).ok);
       const pref = segIdx.map(i => i.defaultTrain).filter(Boolean); const train = (pref.map(p => ctx.trains.find(t => t.id === p)).find(ok) || ctx.trains.find(ok) || {}).id;
-      if (!train) throw new Error('geen trein toegelaten op alle segmenten');
+      if (!train) throw new Error(_t('geen trein toegelaten op alle segmenten'));
       const cc = [...new Set(route.countries.map(c => c.cc))]; const name = route.stations[0].name + ' – ' + route.stations.at(-1).name;
       const entry = { id, journey: true, planned: true, name, country: cc[0], countries: cc, from: route.stations[0].name, to: route.stations.at(-1).name, narrow: false, minPlatform: Math.min(...segIdx.map(i => i.minPlatform ?? 400)),
         electrification: J.electrification, protection: J.protection, defaultTrain: train, segments: chain, km: +(route.L / 1000).toFixed(1), stations: route.stations.length, junctions: checks,

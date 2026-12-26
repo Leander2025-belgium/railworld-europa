@@ -1,6 +1,7 @@
 // 9.7 Sound 6.0: eerlijke lijst van geluidsbronnen. Elke klank is óf een echte opname (met licentie/auteur uit
 // assets/audio/manifest.json) óf SYNTHETISCH (in de browser opgewekt). Een synthetische klank die door een opname kan
 // worden vervangen, vermeldt die rol; ontbreekt de opname, dan hoort de speler de synthetische versie.
+import { _t } from '../core/i18n.js';
 export const SYNTH = [
   { id: 'motor', label: 'Tractiemotor / omvormer', role: 'traction_motor' },
   { id: 'roll', label: 'Rolgeluid', role: 'roll_interior' },
@@ -30,7 +31,7 @@ export function soundCatalog(manifest) {
   return { recorded: rec, synthetic: syn };
 }
 export function catalogHtml(cat, esc = (x) => String(x ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]))) {
-  const r = cat.recorded.map(s => `<li><b>${esc(s.id)}</b> – opname, ${esc(s.license)}, ${esc(s.author)}</li>`).join('');
-  const y = cat.synthetic.map(s => `<li>${esc(s.label)} – <i>synthetisch</i>${s.replacedBy ? ' (vervangen door opname zodra geladen)' : ''}</li>`).join('');
-  return `<details><summary>Geluidsbronnen (${cat.recorded.length} opnames, ${cat.synthetic.length} synthetisch)</summary><p class="mut small">Opnames: vrije licenties, zie assets/audio/CREDITS.md.</p><ul class="small">${r}</ul><p class="mut small">Synthetisch opgewekt (geen opname beschikbaar of als terugval):</p><ul class="small">${y}</ul></details>`;
+  const r = cat.recorded.map(s => `<li><b>${esc(s.id)}</b> – ${_t('opname')}, ${esc(s.license)}, ${esc(s.author)}</li>`).join('');
+  const y = cat.synthetic.map(s => `<li>${esc(_t(s.label))} – <i>${_t('synthetisch')}</i>${s.replacedBy ? ' ' + _t('(vervangen door opname zodra geladen)') : ''}</li>`).join('');
+  return `<details><summary>${_t('Geluidsbronnen')} (${cat.recorded.length} ${_t('opnames')}, ${cat.synthetic.length} ${_t('synthetisch')})</summary><p class="mut small">${_t('Opnames: vrije licenties, zie assets/audio/CREDITS.md.')}</p><ul class="small">${r}</ul><p class="mut small">${_t('Synthetisch opgewekt (geen opname beschikbaar of als terugval):')}</p><ul class="small">${y}</ul></details>`;
 }

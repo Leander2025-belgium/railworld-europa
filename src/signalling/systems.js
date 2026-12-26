@@ -4,27 +4,27 @@
 //   'uitgebreid'    = alle hoofdfuncties die de speler merkt (waarschuwen, bevestigen, bewaken, ingrijpen)
 //   'vereenvoudigd' = het principe (intermitterend of continu, bevestigen, ingrijpen) met benaderde tijden/snelheden
 // Geen enkel systeem is een gecertificeerde nabootsing; tijden en curves zijn plausibele, gedocumenteerde benaderingen.
-import { _t } from '../core/i18n.js';
+import { _t , trMap } from '../core/i18n.js';
 import { clamp } from '../core/util.js';
 
 export const SYSTEM_INFO = {
   'PZB':      { cc: 'DE/AT', type: 'intermitterend', level: 'uitgebreid', what: '1000/500/2000 Hz, Wachsam, Frei, Befehl, bewaakte snelheden Zugart O, restriktiv' },
-  'LZB':      { cc: 'DE/AT/ES', type: 'continu', level: 'vereenvoudigd', what: _t('remcurve naar doelen tot 9 km, bedrijfs- en noodremming') },
+  'LZB':      { cc: 'DE/AT/ES', type: 'continu', level: 'vereenvoudigd', what: 'remcurve naar doelen tot 9 km, bedrijfs- en noodremming' },
   'TBL1+':    { cc: 'BE', type: 'intermitterend', level: 'uitgebreid', what: 'bevestiging (3 s) bij beperkend voorsein met geheugenlamp tot het hoofdsein, 40 km/h-controle bij het baken 300 m vóór rood, noodrem bij rood sein (behalve toelating ≤ 40), herbewapenen pas bij stilstand' },
   'ATB-EG':   { cc: 'NL', type: 'continu (codes)', level: 'uitgebreid', what: 'snelheidscodes 40/60/80/130/140, gong bij hogere code, bel bij lagere code, remcriterium (≥ 0,35 m/s² of remkraan ≥ 30 % binnen 2 s), remingreep tot onder de code met opheffen via bevestiging, ATB-Vv-remcurve vóór rood' },
   'ZUB':      { cc: 'CH', type: 'intermitterend', level: 'uitgebreid', what: 'Signum-waarschuwing bij Warnung (bevestigen binnen 4 s), ZUB-remcurve naar Halt met vrijgavesnelheid 40/25 km/h, overschrijding +5 waarschuwing en +10 noodrem, Signum-Haltstopp' },
-  'ZSI 127':  { cc: _t('CH (smalspoor)'), type: 'continu', level: 'vereenvoudigd', what: 'remcurve' },
+  'ZSI 127':  { cc: 'CH (smalspoor)', type: 'continu', level: 'vereenvoudigd', what: 'remcurve' },
   'KVB':      { cc: 'FR/LU', type: 'continu (remcurve)', level: 'uitgebreid', what: 'lijnsnelheid en remcurven naar snelheidsdalingen en het gesloten sein (vrijgavesnelheid 30 km/h, laatste 150 m 10 km/h), VISU-display 000/00/b/FU, survitesse +5 alarm, +10 noodrem (FU), herbewapenen bij stilstand' },
   'TVM 430':  { cc: 'FR/BE (LGV/HSL)', type: 'cabinesignalisatie', level: 'uitgebreid', what: 'bloksnelheden 300/270/230/170/80/000 in de cabine, aankondiging (knipperend), bewaking en noodrem' },
   'ETCS L2':  { cc: 'EU-HSL', type: 'cabinesignalisatie', level: 'uitgebreid', what: 'Movement Authority tot het volgende rode sein, MRSP, remcurves P/W/SBI/EBI, releasesnelheid, DMI, bedrijfs- en noodremming' },
   'AWS/TPWS': { cc: 'GB', type: 'intermitterend', level: 'uitgebreid', what: 'AWS: bel bij groen, hoorn bij beperkend sein met bevestiging binnen 2,7 s; TPWS: OSS (snelheidssensor vóór rood) en TSS (rood sein)' },
-  'SCMT':     { cc: 'IT', type: 'intermitterend (balises)', level: 'vereenvoudigd', what: _t('remcurve na beperkende balise, stop bij rood') },
-  'ATC-2':    { cc: 'SE', type: 'intermitterend (balises)', level: 'vereenvoudigd', what: _t('remcurve met doelsnelheid, stop bij rood') },
+  'SCMT':     { cc: 'IT', type: 'intermitterend (balises)', level: 'vereenvoudigd', what: 'remcurve na beperkende balise, stop bij rood' },
+  'ATC-2':    { cc: 'SE', type: 'intermitterend (balises)', level: 'vereenvoudigd', what: 'remcurve met doelsnelheid, stop bij rood' },
   'ATC':      { cc: 'DK', type: 'intermitterend (balises)', level: 'vereenvoudigd', what: 'remcurve' },
-  'SHP':      { cc: 'PL', type: 'intermitterend', level: 'vereenvoudigd', what: _t('waakzaamheidscontrole bij elk voorsein (bevestigen binnen 5 s), anders noodrem') },
+  'SHP':      { cc: 'PL', type: 'intermitterend', level: 'vereenvoudigd', what: 'waakzaamheidscontrole bij elk voorsein (bevestigen binnen 5 s), anders noodrem' },
   'LS':       { cc: 'CZ', type: 'continu (codes)', level: 'vereenvoudigd', what: 'cabinecodes vrij/verwacht/stop, bevestigen bij beperkende code' },
-  'EVM':      { cc: 'HU', type: 'continu (codes)', level: 'vereenvoudigd', what: _t('snelheidscodes, bevestigen bij beperking') },
-  'ASFA':     { cc: 'ES', type: 'intermitterend', level: 'vereenvoudigd', what: _t('bevestiging binnen 3 s bij voorsein in waarschuwing, snelheidsbewaking, stop bij rood') },
+  'EVM':      { cc: 'HU', type: 'continu (codes)', level: 'vereenvoudigd', what: 'snelheidscodes, bevestigen bij beperking' },
+  'ASFA':     { cc: 'ES', type: 'intermitterend', level: 'vereenvoudigd', what: 'bevestiging binnen 3 s bij voorsein in waarschuwing, snelheidsbewaking, stop bij rood' },
 };
 
 const NAT = { DE: 'PZB', AT: 'PZB', BE: 'TBL1+', NL: 'ATB-EG', LU: 'KVB', CH: 'ZUB', FR: 'KVB', GB: 'AWS/TPWS', IT: 'SCMT', SE: 'ATC-2', DK: 'ATC', PL: 'SHP', CZ: 'LS', HU: 'EVM', ES: 'ASFA' };
@@ -64,7 +64,7 @@ export function etcsCurves(targets, lim, b = 0.6) {
 // ---------------- ATP 9.2 ----------------
 // Zelfde interface als NationalATP (protection.js): magnet(), ack(), release(), step(), lamps(), emergency/service/waitAck/vPerm.
 const TVM_STEPS = [300, 270, 230, 170, 80, 0];
-const LS_CODES = { free: 'vrij', caution: 'verwacht stop', stop: 'stop' };
+const LS_CODES = trMap({ free: 'vrij', caution: 'verwacht stop', stop: 'stop' });
 export const ATB_CODES = [40, 60, 80, 130, 140];
 // remcurve-snelheid (km/h) op afstand d (m) tot een doel met doelsnelheid vt (km/h) en vertraging b (m/s²)
 export const curveKmh = (d, vt, b) => kmh(Math.sqrt((vt / 3.6) ** 2 + 2 * b * Math.max(0, d)));
@@ -83,31 +83,31 @@ export class ATP92 {
         if (hz === 500 && sg) { // AWS-magneet ±180 m (hier 250 m) vóór elk sein + TPWS-OSS vóór rood
           if (asp === 'Ks1' && !sg.pre) { this.sounds.push('bell'); this.aws = 'clear'; }
           else { this.sounds.push('horn'); this.aws = 'warn'; this.waitAck = true; this.ackDeadline = 2.7; }
-          if (asp === 'Hp0' && vk > 40 && !befehl) this.trip(`TPWS OSS: ${Math.round(vk)} km/h vóór rood sein`);
+          if (asp === 'Hp0' && vk > 40 && !befehl) this.trip(_t('TPWS OSS: {v} km/h vóór rood sein', { v: Math.round(vk) }));
         }
-        if (hz === 2000 && active && !befehl) this.trip('TPWS TSS: sein op gevaar gepasseerd (SPAD)');
+        if (hz === 2000 && active && !befehl) this.trip(_t('TPWS TSS: sein op gevaar gepasseerd (SPAD)'));
         break;
       case 'SCMT': case 'ATC-2':
         if (hz === 1000 && active) { this.curveT = 0; this.curveDist = 0; this.sounds.push('beep'); }
-        if (hz === 2000 && active && !befehl) this.trip('stop bij rood sein');
+        if (hz === 2000 && active && !befehl) this.trip(_t('stop bij rood sein'));
         break;
       case 'SHP': // waakzaamheidscontrole bij elk voorsein, ongeacht het seinbeeld
         if (hz === 1000) { this.waitAck = true; this.ackDeadline = 5; this.sounds.push('beep'); }
-        if (hz === 2000 && active && !befehl) this.trip('rood sein gepasseerd');
+        if (hz === 2000 && active && !befehl) this.trip(_t('rood sein gepasseerd'));
         break;
       case 'ASFA':
         if (hz === 1000 && active) { this.waitAck = true; this.ackDeadline = 3; this.curveT = 0; this.curveDist = 0; this.sounds.push('beep'); }
         if (hz === 500 && active && vk > 60) this.trip(`${Math.round(vk)} > ${_t('60 km/h bij baken vóór rood')}`);
-        if (hz === 2000 && active && !befehl) this.trip('rood sein gepasseerd');
+        if (hz === 2000 && active && !befehl) this.trip(_t('rood sein gepasseerd'));
         break;
       case 'TBL1+':
         if (hz === 1000 && active) { this.waitAck = true; this.ackDeadline = 3; this.mem = { dist: 0 }; this.sounds.push('beep'); } // beperkend voorsein: bevestigen + geheugen
         if (hz === 500 && active && vk > 40 && !befehl) this.trip(`snelheid ${Math.round(vk)} > ${_t('40 km/h bij baken vóór rood sein')}`);
-        if (hz === 2000) { if (active && !(befehl && vk <= 40)) this.trip('rood sein gepasseerd'); if (!active) this.mem = null; }
+        if (hz === 2000) { if (active && !(befehl && vk <= 40)) this.trip(_t('rood sein gepasseerd')); if (!active) this.mem = null; }
         break;
       case 'ATB-EG':
         if (hz === 500 && active) this.vv = { sg }; // ATB-Vv: remcurve naar het rode sein
-        if (hz === 2000) { if (active && vk > 40 && !befehl) this.trip('ATB-Vv: rood sein gepasseerd boven 40 km/h'); this.vv = null; }
+        if (hz === 2000) { if (active && vk > 40 && !befehl) this.trip(_t('ATB-Vv: rood sein gepasseerd boven 40 km/h')); this.vv = null; }
         break;
       case 'ZUB':
         if (hz === 1000 && active) { this.waitAck = true; this.ackDeadline = 4; this.zub = { dist: 0 }; this.sounds.push('horn'); } // Signum-Warnung
@@ -117,7 +117,7 @@ export class ATP92 {
         if (hz === 2000 && active && !befehl) this.trip('KVB: franchissement du signal fermé (FU)');
         break;
       case 'LS': case 'EVM': case 'TVM 430': case 'ETCS L2':
-        if (hz === 2000 && active && !befehl) this.trip(this.sys === 'ETCS L2' ? _t('End of Authority gepasseerd (trip)') : 'rood/000 gepasseerd');
+        if (hz === 2000 && active && !befehl) this.trip(this.sys === 'ETCS L2' ? _t('End of Authority gepasseerd (trip)') : _t('rood/000 gepasseerd'));
         break;
     }
   }
@@ -125,7 +125,7 @@ export class ATP92 {
   release(v) { if (this.emergency && Math.abs(v) < 0.1) { this.emergency = false; this.reason = ''; return true; } return false; }
   step(dt, st, lim, targets, auto) {
     const vk = Math.abs(st.v) * 3.6; this.lampT += dt; this.service = false; this.warn = false;
-    if (this.waitAck) { if (auto) this.ack(); else if ((this.ackDeadline -= dt) <= 0) { this.waitAck = false; this.trip(this.sys === 'AWS/TPWS' ? _t('AWS-waarschuwing niet bevestigd') : 'bevestiging niet gegeven'); } }
+    if (this.waitAck) { if (auto) this.ack(); else if ((this.ackDeadline -= dt) <= 0) { this.waitAck = false; this.trip(this.sys === 'AWS/TPWS' ? _t('AWS-waarschuwing niet bevestigd') : _t('bevestiging niet gegeven')); } }
     const red = targets.filter(t => t.kind === 'signal' && t.v === 0).sort((a, b) => a.dist - b.dist)[0] || null;
     if (this.prevV != null && dt > 0) this.decel += (((this.prevV - Math.abs(st.v)) / dt) - this.decel) * Math.min(1, dt * 3); this.prevV = Math.abs(st.v);
     switch (this.sys) {
@@ -177,7 +177,7 @@ export class ATP92 {
         const step = (v) => TVM_STEPS.find(x => x <= v + 0.5) ?? 0;
         const vp = vAt(0), code = vp <= 30.5 && red ? 0 : step(vp), nxt = red && vAt(1500) <= 30.5 ? 0 : step(vAt(1500));
         this.code = code; this.ann = nxt < code; this.vPerm = vp;
-        this.warn = vk > vp + 2; this.service = !auto && vk > vp + 8; if (vk > vp + 15) this.trip(`snelheid ${Math.round(vk)} > ${Math.round(vp)} km/h (TVM ${code})`); if (auto && vk > vp) this.service = true;
+        this.warn = vk > vp + 2; this.service = !auto && vk > vp + 8; if (vk > vp + 15) this.trip(_t('snelheid {v} > {p} km/h ({c})', { v: Math.round(vk), p: Math.round(vp), c: 'TVM ' + code })); if (auto && vk > vp) this.service = true;
         break;
       }
       case 'ETCS L2': {
@@ -186,7 +186,7 @@ export class ATP92 {
         const status = c.target ? (c.release != null && c.target.eoa && c.target.dist < 450 ? 'RSM' : 'TSM') : 'CSM';
         let col = 'white'; if (vk > c.P) col = 'orange'; if (vk > c.W) col = 'orange'; if (vk > c.SBI) col = 'red';
         if (vk > c.W) this.warn = true; if (vk > c.SBI) this.svcLatch = true; if (this.svcLatch && vk <= c.P) this.svcLatch = false; this.service = !!this.svcLatch; // bedrijfsremming tot onder de P-curve
-        if (tg.some(t => t.eoa && t.dist < -5) && vk > 0.5) this.trip('End of Authority gepasseerd (trip)');
+        if (tg.some(t => t.eoa && t.dist < -5) && vk > 0.5) this.trip(_t('End of Authority gepasseerd (trip)'));
         if (vk > c.EBI) this.trip(`${_t('EBI-curve overschreden (')}${Math.round(vk)} > ${Math.round(c.EBI)} km/h)`);
         if (auto && vk > c.P) this.service = true;
         this.dmi = { mode: 'FS', level: 2, status, vPerm: Math.round(c.P), vWarn: Math.round(c.W), vSbi: Math.round(c.SBI), vEbi: Math.round(c.EBI), vTarget: c.target ? Math.round(c.target.v) : null, distTarget: c.target ? Math.round(c.target.dist) : null, release: c.release, color: col, planning: tg.slice().sort((a, b) => a.dist - b.dist).slice(0, 6).map(t => ({ dist: Math.round(t.dist), v: Math.round(t.v), eoa: t.eoa })) };
@@ -199,7 +199,7 @@ export class ATP92 {
           if (red) vp = Math.min(vp, Math.max(red.dist > 60 ? 15 : 0, kmh(Math.sqrt(Math.max(0, 2 * b * Math.max(0, red.dist - 20)))))); else if (this.curveDist > 1500) this.curveT = null;
           if (this.sys === 'ASFA') vp = Math.min(vp, 160); }
         this.vPerm = vp; this.warn = vk > vp + 3; if (vk > vp + 5) this.svcLatch = true; if (this.svcLatch && vk <= vp) this.svcLatch = false; this.service = !!this.svcLatch || (auto && vk > vp);
-        if (vk > vp + 15) this.trip(`snelheid ${Math.round(vk)} > ${Math.round(vp)} km/h`);
+        if (vk > vp + 15) this.trip(_t('snelheid {v} > {p} km/h', { v: Math.round(vk), p: Math.round(vp) }));
         break;
       }
       case 'LS': case 'EVM': {
@@ -207,7 +207,7 @@ export class ATP92 {
         const code = !red ? 'free' : red.dist < 400 ? 'stop' : red.dist < 1600 ? 'caution' : 'free';
         if (code !== 'free' && this.code !== code && this.code != null) { this.waitAck = true; this.ackDeadline = this.sys === 'LS' ? 4 : 3.5; this.sounds.push('beep'); }
         this.code = code; let vp = lim; if (code === 'caution') vp = Math.min(vp, 120); if (code === 'stop') vp = Math.min(vp, 40);
-        this.vPerm = vp; this.warn = vk > vp + 3; if (vk > vp + 10) this.trip(`snelheid ${Math.round(vk)} > ${vp} km/h (${LS_CODES[code]})`); if (auto && vk > vp) this.service = true;
+        this.vPerm = vp; this.warn = vk > vp + 3; if (vk > vp + 10) this.trip(_t('snelheid {v} > {p} km/h ({c})', { v: Math.round(vk), p: vp, c: LS_CODES[code] })); if (auto && vk > vp) this.service = true;
         break;
       }
       default: this.vPerm = Infinity;

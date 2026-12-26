@@ -52,7 +52,7 @@ export function memDiag(game) {
   return {
     profile: P.id, auto: P.auto, pressure: P.pressure, heapBudgetMB: P.heapMB,
     jsHeap: { usedMB: mb(pm?.usedJSHeapSize), totalMB: mb(pm?.totalJSHeapSize), limitMB: mb(pm?.jsHeapSizeLimit), source: pm ? 'performance.memory (Chromium)' : _t('niet beschikbaar in deze browser') },
-    gpu: { geometries: r.geometries ?? null, textures: r.textures ?? null, note: 'aantal GPU-objecten (three.js); de browser geeft geen GPU-geheugen in bytes' },
+    gpu: { geometries: r.geometries ?? null, textures: r.textures ?? null, note: _t('aantal GPU-objecten (three.js); de browser geeft geen GPU-geheugen in bytes') },
     process: PROC_MEM.last ? { totalMB: PROC_MEM.last.totalMB, byType: PROC_MEM.last.byType || {}, ageS: Math.round((Date.now() - PROC_MEM.at) / 1000), source: 'Electron app.getAppMetrics' } : null,
     world: { chunks: W?.chunks?.size ?? null, osmChunks: W?.osm?.size ?? null },
     cities: CL ? { awake: CL.cities.map(c => c.id), sleeping: [...(CL.sleeping?.keys() || [])], cells: CL.cells?.size ?? 0, slept: CL.stats?.slept || 0, woken: CL.stats?.woken || 0, sleepAtM: Math.round(P.citySleep), wakeAtM: Math.round(P.cityWake) } : null,

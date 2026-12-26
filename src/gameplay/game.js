@@ -62,7 +62,7 @@ import { setTextureSize } from '../rendering/textures.js';
 import { loadScanned } from '../rendering/scanned.js';
 import { mat } from '../rendering/materials.js';
 import { clamp, lerp, fmtTime, bus, Rng } from '../core/util.js';
-import { t, _t } from '../core/i18n.js';
+import { t, _t, localizeFields } from '../core/i18n.js';
 import { applyLiveries } from '../trains/liveries.js';
 import { SidingNet } from '../railway/network.js';
 import { stationText, joinText, noteText } from './announce.js';
@@ -79,13 +79,15 @@ export const DEFAULT_ROUTE = 'hamburg-hannover';
 export async function loadData() {
   if (DATA) return DATA;
   const [trains, career, index, jn, career4] = await Promise.all([jget('data/trains.json'), jget('data/career.json'), jget('data/routes/index.json').catch(() => ({ routes: [{ id: DEFAULT_ROUTE, name: _t('Hamburg – Hannover') }] })), jget('data/routes/journeys.json').catch(() => ({ journeys: [] })), jget('data/career4.json').catch(() => null)]);
+  for (const tr of trains.trains) localizeFields(tr, ['name', 'model', 'desc']); /* RC2: naam/model/beschrijving in de taal van de speler */
   applyLiveries(trains.trains); // 7.2: eigen livreien uit de livrei-editor
+  for (const r of index.routes.concat(jn.journeys || [])) localizeFields(r, ['name']); /* RC2: Nederlandse exoniemen (Luik, Keulen …) in de taal van de speler */
   DATA = { trains, career, career4, index: index.routes.concat(jn.journeys || []), journeys: jn.journeys || [], route: null, tt: null, routeId: null }; // 6.0: doorlopende reizen staan als 'reis:...' in de index
   // 9.4 online: alleen routes/reizen uit de licentie aanbieden (de server weigert de rest toch); volledige lijst blijft in allIndex
   if (LIC.LICENSING_ENABLED) { DATA.allIndex = DATA.index; DATA.index = DATA.index.filter((r) => LIC.canRoute(r, DATA.allIndex)); DATA.journeys = DATA.journeys.filter((j) => LIC.canRoute(j, DATA.allIndex)); }
   let id = DEFAULT_ROUTE; try { id = localStorage.getItem('rw.route') || id; } catch { }
   if (!DATA.index.some(r => r.id === id)) id = DATA.index.some(r => r.id === DEFAULT_ROUTE) ? DEFAULT_ROUTE : (DATA.index.find(r => !r.journey) || DATA.index[0])?.id;
-  if (!id) throw new Error('Geen enkele route in je licentie');
+  if (!id) throw new Error(_t('Geen enkele route in je licentie'));
   await loadRoute(id); return DATA;
 }
 export async function loadRoute(id) {
@@ -97,7 +99,7 @@ export async function loadRoute(id) {
 }
 async function fetchRoute(id) {
   if (id.startsWith('reis:')) { // 6.0: doorlopende reis = één tracé over meerdere routebestanden (geen laadscherm of nieuwe wereld bij de grens)
-    const J = DATA.journeys.find(j => j.id === id); if (!J) throw new Error('onbekende reis ' + id);
+    const J = DATA.journeys.find(j => j.id === id); if (!J) throw new Error(_t('onbekende reis') + ' ' + id);
     const segs = await Promise.all(J.segments.map(g => Promise.all([jget('data/routes/' + g.route + '.json'), jget('data/timetables/' + g.route + '.json').catch(() => null)])));
     const route = composeJourney(J.segments.map((g, k) => ({ data: segs[k][0], from: g.from, to: g.to })), { id, name: J.name }); return [route, composeTimetable(route, segs.map(x => x[1]), { trains: [J.defaultTrain].filter(Boolean) })];
   }

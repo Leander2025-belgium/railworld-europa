@@ -2,6 +2,7 @@
 // (hotelcategorie / appartementsgebouwen); namen zijn fictief (geen echte merken of zaaknamen), adressen = echte
 // straatnaam van de dichtstbijzijnde weg. Betalen gebeurt met virtueel spelgeld (economy.js). Toestand lokaal in
 // localStorage 'rw.housing' en in savegames. Slapen versnelt de tijd, behalve in Live-modus (echte klok).
+import { _t } from '../core/i18n.js';
 import { pay, fmtEur } from './economy.js';
 import { profile } from '../city/architecture.js';
 import { okAt } from '../city/cityNav.js';
@@ -46,7 +47,7 @@ export function properties(layer, x, z, max = 8) {
 // huren (eerste maand) of kopen; één woning tegelijk
 export function takeHome(p, how, time) {
   const s = read(); if (s.home && s.home.id === p.id) return { ok: false, why: 'already' };
-  const price = how === 'buy' ? p.buy : p.rent; const r = pay(price, (how === 'buy' ? 'Aankoop woning ' : 'Huur (1e maand) ') + p.street, 'home', time); if (!r.ok) return r;
+  const price = how === 'buy' ? p.buy : p.rent; const r = pay(price, (how === 'buy' ? _t('Aankoop woning') : _t('Huur (1e maand)')) + ' ' + p.street, 'home', time); if (!r.ok) return r;
   s.home = { id: p.id, city: p.city, bId: p.bId, how, street: p.street, floor: p.floor, m2: p.m2, door: p.door, since: time }; write(s); return { ok: true, home: s.home, balance: r.balance };
 }
 export function bookHotel(h, nights, time) {
