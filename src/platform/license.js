@@ -1,3 +1,4 @@
+import { _t } from '../core/i18n.js';
 // 9.4 Licenties in de client. DE ECHTE CONTROLE GEBEURT OP DE SERVER: elk beveiligd gamebestand wordt per verzoek gecontroleerd
 // (nginx auth_request → /api/internal/authz). Deze module is alleen voor de interface: tonen wat de speler heeft en knoppen voor
 // niet-inbegrepen inhoud uitgrijzen. Browsercode kan nooit volledig tegen kopiëren beschermd worden (zie docs/LICENSING-94.md).
@@ -10,7 +11,7 @@ export const EDITIONS = ['demo', 'beta', 'standard', 'premium', 'developer', 'cu
 
 export function licenseStatus() {
   const o = info();
-  if (!o) return { enabled: false, active: false, edition: 'local', reason: 'Lokale versie (ZIP of eigen server): geen licentiecontrole.' };
+  if (!o) return { enabled: false, active: false, edition: 'local', reason: _t('Lokale versie (ZIP of eigen server): geen licentiecontrole.') };
   const l = o.license || {};
   return { enabled: true, active: !!l.valid, edition: l.type || null, name: l.name || null, expiresAt: l.expiresAt || null, offlineUntil: l.offlineUntil || null, mode: o.mode, entitlements: l.entitlements || [], saveSlots: l.saveSlots || 1 };
 }

@@ -1,6 +1,6 @@
 // 9.3: open-wereldinteracties in de stad: inchecken aan de hoteldeur, thuiskomen aan de eigen voordeur, slapen
 // (tijdversnelling tot 07:00; NIET in Live-modus, waar de tijd de echte klok volgt), starten vanuit de eigen woning.
-import { t } from '../core/i18n.js';
+import { t, _t } from '../core/i18n.js';
 import * as H from './housing.js';
 import { grant93, snapshot as econSnap, restore as econRestore } from './economy.js';
 import { phoneMessage } from '../ui/railphone.js';
@@ -21,7 +21,7 @@ export function installOpenWorld(game) {
     if (S.home?.door) out.push({ kind: 'home', name: S.home.street || '', x: S.home.door.x, z: S.home.door.z, y: P.p.y });
     return out; };
   game.openWorldInteract = (it) => {
-    if (it.kind === 'hotelDesk') { const r = H.checkIn(); if (r.ok) { toast('🏨 ' + t('hotel.in', { name: it.name }), 'good'); phoneMessage(it.name, 'Welkom! Je kamer is klaar. Slapen kan via RailPhone → Hotels of hier aan de deur (E).', game.time); } return true; }
+    if (it.kind === 'hotelDesk') { const r = H.checkIn(); if (r.ok) { toast('🏨 ' + t('hotel.in', { name: it.name }), 'good'); phoneMessage(it.name, _t('Welkom! Je kamer is klaar. Slapen kan via RailPhone → Hotels of hier aan de deur (E).'), game.time); } return true; }
     if (it.kind === 'hotelRoom') { game.sleepAt('hotel'); return true; }
     if (it.kind === 'home') { game.sleepAt('home'); return true; }
     return false; };

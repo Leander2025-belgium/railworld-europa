@@ -3,6 +3,7 @@
 //  - Eigen scenario's uit de scenario-editor: opgeslagen in localStorage, export/import als JSON.
 //  - Willekeurige dienst: kiest een route, een toegelaten trein, een vertrekstation, tijd en weer.
 // Doelen worden geëvalueerd op het rapport van ScoreKeeper.compute() (scoring.js).
+import { _t } from '../core/i18n.js';
 import { compat } from '../core/compat.js';
 import { sanitizeStudio } from './studio.js';
 
@@ -16,7 +17,7 @@ export const WEATHERS = ['clear', 'cloudy', 'lightRain', 'heavyRain', 'thunder',
 
 const C = (id, name, route, trainId, from, to, time, season, weather, goals, extra = {}) => ({ id, name, route, trainId, from, to, dir: 1, time, season, weather, dynamicWeather: false, difficulty: 'advanced', traffic: true, events: false, goals, builtin: true, ...extra });
 export const CHALLENGES = [
-  C('ch-rhein', 'Stipt langs de Rijn', 'koeln-mainz', 'ic101', 'koln-hauptbahnhof', 'bruhl', 7 * 3600 + 40 * 60, 'autumn', 'cloudy', { minPunct: 90, maxSpad: 0, minStops: 3 }),
+  C('ch-rhein', _t('Stipt langs de Rijn'), 'koeln-mainz', 'ic101', 'koln-hauptbahnhof', 'bruhl', 7 * 3600 + 40 * 60, 'autumn', 'cloudy', { minPunct: 90, maxSpad: 0, minStops: 3 }),
   C('ch-gotthard', 'Gotthard in de winter', 'gotthard', 'sbb_re460', 'arth-goldau', 'brunnen', 9 * 3600, 'winter', 'snow', { minSafety: 90, minTotal: 70, maxSpad: 0 }),
   C('ch-berlin', 'Nachtregen naar Berlijn', 'hamburg-berlin', 'ice4', 'hamburg-hauptbahnhof', 'schwarzenbek', 22 * 3600 + 50 * 60, 'autumn', 'heavyRain', { minPunct: 80, maxEmergency: 0 }),
   C('ch-bernina', 'Comfortabel over de Bernina', 'bernina', 'rhb_allegra', 'st-moritz', 'morteratsch', 11 * 3600, 'winter', 'snow', { minComfort: 85, maxEmergency: 0 }),

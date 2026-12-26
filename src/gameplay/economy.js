@@ -1,3 +1,4 @@
+import { fmt } from '../core/i18n.js';
 // 9.3: Economy 1.0 – uitsluitend VIRTUEEL spelgeld. Geen echte betalingen, geen gokmechanismen, geen microtransacties,
 // geen aankopen met echt geld. Eén portemonnee voor winkels (shops.js), tickets, hotel en woning; transacties worden
 // lokaal bewaard (localStorage 'rw.wallet', compatibel met 8.0/9.2: { eur, items }) en meegenomen in savegames.
@@ -19,4 +20,5 @@ export function grant93() { const w = read(); if (w.g93) return false; w.g93 = 1
 // savegame: portemonnee meenemen en terugzetten
 export const snapshot = () => read();
 export function restore(w) { if (w && typeof w.eur === 'number') write({ eur: w.eur, items: w.items || [], tx: w.tx || [], g93: w.g93 }); }
-export const fmtEur = (x) => '€ ' + (Math.round(x * 100) / 100).toFixed(2).replace('.', ',');
+/* RC2: bedragen in de notatie van de gekozen taal (nl-BE/fr-BE: € 12,50 · de-DE: 12,50 € · en-GB: €12.50) */
+export const fmtEur = (x) => fmt.money(Math.round(x * 100) / 100);

@@ -49,13 +49,18 @@ export class CityLife {
   constructor(layer, scene, opts = {}) {
     this.layer = layer; this.scene = scene; this.rnd = mulberry(9301); this.R = opts.radius || 450; this.carsMax = opts.cars ?? 90; this.pedMax = opts.peds ?? 140; this.crowd = opts.crowd || null;
     // grafen pas opbouwen wanneer de speler in die stad komt (zes steden met elk duizenden wegen)
-    this.cities = layer.cities.map(c => { const C = { c, H: c.ctx.H }; let road = null, walk = null;
-      Object.defineProperty(C, 'road', { get: () => road || (road = roadGraph(c, r => r.t === 'road' && CAR_ROADS.has(r.cls) && !r.tunnel && DRIVE[r.cls])) });
-      Object.defineProperty(C, 'walk', { get: () => walk || (walk = roadGraph(c, r => r.t === 'road' && !r.tunnel && (WALK_CLS.has(r.cls) || (CAR_ROADS.has(r.cls) && SIDEWALK[r.cls])))) });
-      Object.defineProperty(C, 'built', { get: () => !!road }); return C; });
+    this.cities = layer.cities.map(c => this.entry(c)); this.layerVer = layer.ver;
     this.cars = []; this.peds = []; this.meshes = new Map(); this.mat = vehicleMaterial(); this.o = {}; this.m = new THREE.Matrix4(); this.q = new THREE.Quaternion(); this.p = new THREE.Vector3(); this.s = new THREE.Vector3(1, 1, 1);
     this.goals = this.cities.map(C => this.goalsOf(C.c)); this.cityList = this.cities; this.t = 0; this.stats = { spawnedCars: 0, spawnedPeds: 0, junctions: 0, arrived: 0, playerStops: 0 };
   }
+  entry(c) { const C = { c, H: c.ctx.H }; let road = null, walk = null;
+    Object.defineProperty(C, 'road', { get: () => road || (road = roadGraph(c, r => r.t === 'road' && CAR_ROADS.has(r.cls) && !r.tunnel && DRIVE[r.cls])) });
+    Object.defineProperty(C, 'walk', { get: () => walk || (walk = roadGraph(c, r => r.t === 'road' && !r.tunnel && (WALK_CLS.has(r.cls) || (CAR_ROADS.has(r.cls) && SIDEWALK[r.cls])))) });
+    Object.defineProperty(C, 'built', { get: () => !!road }); return C; }
+  // RC2 Memory Engine 2.0: de stadslaag laat verre steden slapen; grafen/doelen van die steden loslaten, nieuwe opnemen
+  sync() { const keep = this.cities.filter(C => this.layer.cities.includes(C.c)); const gone = this.cities.length !== keep.length;
+    for (const c of this.layer.cities) if (!keep.some(C => C.c === c)) keep.push(this.entry(c));
+    if (gone) this.hide(); this.cities = keep; this.cityList = keep; this.goals = keep.map(C => this.goalsOf(C.c)); this.layerVer = this.layer.ver; }
   goalsOf(city) { const out = { shop: [], food: [], station: [], any: [] };
     for (const p of city.places) { const k = p.kind; const g = { x: p.x, z: p.z, n: p.name }; if (k === 'cafe' || k === 'restaurant' || k === 'bar') out.food.push(g); else if (k) out.shop.push(g); out.any.push(g); }
     for (const i of city.infra) if (i.c === 'stop_position' || i.c === 'station' || i.c === 'platform') out.station.push({ x: i.x, z: i.z, n: i.n }); return out; }
@@ -109,6 +114,7 @@ export class CityLife {
   }
   // ------------------------------------------------------------------ per frame
   update(dt, P, hour, gfxScale = 1, pw = null) {
+    if (this.layerVer !== this.layer.ver) this.sync();
     this.t += dt; dt = Math.min(dt, 0.1); pw = pw || (P?.space?.kind === 'city' ? P.p : null); if (!pw) return;
     const C = this.cities.find(c => c.c.contains(pw.x, pw.z)); if (!C) { this.hide(); return; }
     const hf = hour < 5.5 ? 0.15 : hour < 7 ? 0.5 : hour < 22 ? 1 : 0.45, pf = hour < 6 ? 0.08 : hour < 8 ? 0.6 : hour < 21 ? 1 : hour < 23.5 ? 0.55 : 0.15;

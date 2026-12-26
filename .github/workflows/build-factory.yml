@@ -85,6 +85,14 @@ jobs:
           Get-Content "$env:RUNNER_TEMP\smoke-windows-standalone.json"
           if ($s2.ExitCode -ne 0) { throw "starttest zonder server mislukt ($($s2.ExitCode))" }
           Get-ChildItem $dir | Select-Object -ExpandProperty Name | Out-String | Write-Host
+          # 10.0 RC2 update-test: gebruikersgegevens in de standaardmap moeten een herinstallatie (update) en het verwijderen overleven
+          $ud = Join-Path $env:APPDATA 'RailWorld Europe'; New-Item -ItemType Directory -Force -Path $ud | Out-Null
+          $marker = Join-Path $ud 'rw-update-marker.json'; '{"save":"rc2-update-test"}' | Set-Content -Encoding utf8 $marker
+          $h0 = (Get-FileHash $marker).Hash
+          $p2 = Start-Process -FilePath $exe.FullName -ArgumentList "/S","/D=$dir" -Wait -PassThru
+          if ($p2.ExitCode -ne 0) { throw "update-installatie exitcode $($p2.ExitCode)" }
+          if (!(Test-Path $marker) -or (Get-FileHash $marker).Hash -ne $h0) { throw "gebruikersgegevens gewijzigd of verdwenen na update" }
+          "update: gebruikersgegevens behouden" | Tee-Object -Append -FilePath "$env:RUNNER_TEMP\shortcuts.txt"
           $un = Get-ChildItem "$dir\Uninstall*.exe" | Select-Object -First 1
           if (!$un) { throw "geen uninstaller gevonden in $dir" }
           Start-Process -FilePath $un.FullName -ArgumentList "/S" -Wait | Out-Null
@@ -93,6 +101,8 @@ jobs:
           if (Test-Path "$dir\railworld-europe.exe") { throw "verwijderen mislukt" }
           if (Test-Path $lnk) { throw "snelkoppeling in het startmenu na verwijderen nog aanwezig" }
           "verwijderd: ok" | Tee-Object -Append -FilePath "$env:RUNNER_TEMP\shortcuts.txt"
+          if (!(Test-Path $marker)) { throw "gebruikersgegevens gewist bij verwijderen" }
+          "na verwijderen: gebruikersgegevens behouden" | Tee-Object -Append -FilePath "$env:RUNNER_TEMP\shortcuts.txt"
           $sig = Get-AuthenticodeSignature $exe.FullName
           "authenticode: $($sig.Status)" | Tee-Object -FilePath "$env:RUNNER_TEMP\signature.txt"
       - name: Artefact
@@ -133,6 +143,10 @@ jobs:
           RW_USER_DATA=$RUNNER_TEMP/ud1 xvfb-run -a "$A" --no-sandbox --smoke-test --smoke-out=$RUNNER_TEMP/smoke-appimage.json
           RW_SERVER= RW_USER_DATA=$RUNNER_TEMP/ud2 xvfb-run -a "$A" --no-sandbox --smoke-test --standalone --smoke-out=$RUNNER_TEMP/smoke-appimage-standalone.json
           cat $RUNNER_TEMP/smoke-appimage*.json
+          # 10.0 RC2 update-test: standaard-gebruikersmap (~/.config/RailWorld Europe) blijft ongewijzigd na starten van de nieuwe versie
+          UD="$HOME/.config/RailWorld Europe"; mkdir -p "$UD"; echo '{"save":"rc2-update-test"}' > "$UD/rw-update-marker.json"; H0=$(sha256sum "$UD/rw-update-marker.json")
+          RW_SERVER= xvfb-run -a "$A" --no-sandbox --smoke-test --standalone --smoke-out=$RUNNER_TEMP/smoke-appimage-update.json
+          test "$(sha256sum "$UD/rw-update-marker.json")" = "$H0" && echo "update: gebruikersgegevens behouden" | tee $RUNNER_TEMP/smoke-update-linux.txt
       - name: Starttest DEB – installeren, starten, verwijderen
         working-directory: platform/desktop
         run: |
@@ -141,7 +155,8 @@ jobs:
           test -f /usr/share/applications/railworld-europe.desktop
           RW_USER_DATA=$RUNNER_TEMP/ud3 xvfb-run -a "$BIN" --no-sandbox --smoke-test --smoke-out=$RUNNER_TEMP/smoke-deb.json
           cat $RUNNER_TEMP/smoke-deb.json
-          sudo apt-get purge -y railworld-europe && ! dpkg -s railworld-europe 2>/dev/null && test ! -e "/opt/RailWorld Europe" && test ! -e /usr/share/applications/railworld-europe.desktop
+          sudo apt-get install -y --reinstall "./$D" && test -f "$HOME/.config/RailWorld Europe/rw-update-marker.json" && echo "deb-herinstallatie: gebruikersgegevens behouden" | tee -a $RUNNER_TEMP/smoke-update-linux.txt
+          sudo apt-get purge -y railworld-europe && test -f "$HOME/.config/RailWorld Europe/rw-update-marker.json" && ! dpkg -s railworld-europe 2>/dev/null && test ! -e "/opt/RailWorld Europe" && test ! -e /usr/share/applications/railworld-europe.desktop
       - name: Artefact
         uses: actions/upload-artifact@v4
         with:
@@ -153,6 +168,53 @@ jobs:
             platform/desktop/stage-report.json
             ${{ runner.temp }}/smoke-*.json
             ${{ runner.temp }}/smoke-*.png
+            ${{ runner.temp }}/smoke-update-linux.txt
+
+  # 10.0 RC2: macOS (Apple Silicon, arm64). NIET ondertekend en NIET genotariseerd (geen Apple Developer-certificaat):
+  # Gatekeeper toont bij de eerste start een waarschuwing (rechtsklik → Open). Starttest op een GitHub macOS-14-runner (M1, virtueel).
+  macos:
+    needs: tests
+    runs-on: macos-14
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - name: Basisgame klaarzetten en configureren
+        working-directory: platform/desktop
+        run: |
+          node ../../tools/desktop/stage-game.mjs game-core
+          node -e "require('fs').writeFileSync('app-config.json', JSON.stringify({ server: process.env.RW_SERVER_URL }))"
+          npm ci --no-audit --no-fund || npm install --no-audit --no-fund
+      - name: DMG en ZIP bouwen (arm64, niet ondertekend)
+        working-directory: platform/desktop
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+        run: npx electron-builder --mac dmg zip --arm64 --publish never
+      - name: Starttest – DMG koppelen, app starten, update-test
+        working-directory: platform/desktop
+        run: |
+          set -e; uname -m; sw_vers
+          DMG=$(ls dist/*.dmg | head -1); hdiutil attach "$DMG" -nobrowse -mountpoint /tmp/rwdmg
+          test -d "/tmp/rwdmg/RailWorld Europe.app"; cp -R "/tmp/rwdmg/RailWorld Europe.app" /tmp/; hdiutil detach /tmp/rwdmg
+          BIN="/tmp/RailWorld Europe.app/Contents/MacOS/RailWorld Europe"; file "$BIN" | tee $RUNNER_TEMP/macos-arch.txt
+          RW_USER_DATA=$RUNNER_TEMP/udm1 "$BIN" --smoke-test --smoke-out=$RUNNER_TEMP/smoke-macos.json
+          UD="$HOME/Library/Application Support/RailWorld Europe"; mkdir -p "$UD"; echo '{"save":"rc2-update-test"}' > "$UD/rw-update-marker.json"; H0=$(shasum -a 256 "$UD/rw-update-marker.json")
+          RW_SERVER= "$BIN" --smoke-test --standalone --smoke-out=$RUNNER_TEMP/smoke-macos-standalone.json
+          test "$(shasum -a 256 "$UD/rw-update-marker.json")" = "$H0" && echo "update: gebruikersgegevens behouden" | tee $RUNNER_TEMP/smoke-update-macos.txt
+          cat $RUNNER_TEMP/smoke-macos*.json
+      - name: Artefact
+        uses: actions/upload-artifact@v4
+        with:
+          name: macos
+          retention-days: 7
+          path: |
+            platform/desktop/dist/*.dmg
+            platform/desktop/dist/*-macOS-*.zip
+            ${{ runner.temp }}/smoke-macos*.json
+            ${{ runner.temp }}/smoke-*.png
+            ${{ runner.temp }}/smoke-update-macos.txt
+            ${{ runner.temp }}/macos-arch.txt
 
   dev-zip:
     if: ${{ inputs.zip }}
@@ -173,7 +235,7 @@ jobs:
           path: ${{ runner.temp }}/*.zip
 
   manifest:
-    needs: [windows, linux]
+    needs: [windows, linux, macos]
     if: ${{ always() && needs.windows.result == 'success' && needs.linux.result == 'success' }}
     runs-on: ubuntu-latest
     steps:
@@ -182,22 +244,24 @@ jobs:
         with: { path: out }
       - name: SHA256SUMS + manifest.json + samenvatting
         run: |
-          cd out; find . -type f \( -name '*.exe' -o -name '*.AppImage' -o -name '*.deb' -o -name '*.zip' \) -exec mv {} . \;
-          sha256sum *.exe *.AppImage *.deb $(ls *.zip 2>/dev/null) > SHA256SUMS
+          cd out; find . -type f \( -name '*.exe' -o -name '*.AppImage' -o -name '*.deb' -o -name '*.dmg' -o -name '*.zip' \) -exec mv {} . \;
+          sha256sum *.exe *.AppImage *.deb $(ls *.dmg *.zip 2>/dev/null) > SHA256SUMS
           export SIG=$(cat windows/signature.txt 2>/dev/null || echo "authenticode: onbekend")
           node - <<'EOF' > manifest.json
           const fs = require('fs'); const sums = fs.readFileSync('SHA256SUMS', 'utf8').trim().split('\n').map(l => l.split(/\s+\*?/));
           const sig = (process.env.SIG || ''); const signed = /Valid/.test(sig);
-          const smoke = {}; for (const d of ['windows', 'linux']) for (const f of fs.readdirSync(d).filter(f => f.endsWith('.json'))) smoke[f] = JSON.parse(fs.readFileSync(`${d}/${f}`, 'utf8'));
+          const smoke = {}; for (const d of ['windows', 'linux', 'macos'].filter(d => fs.existsSync(d))) for (const f of fs.readdirSync(d).filter(f => f.endsWith('.json'))) smoke[f] = JSON.parse(fs.readFileSync(`${d}/${f}`, 'utf8'));
           console.log(JSON.stringify({ version: require('../platform/desktop/package.json').version, commit: process.env.GITHUB_SHA, builtAt: new Date().toISOString(),
             files: sums.map(([sha, f]) => ({ file: f, sha256: sha, size: fs.statSync(f).size, codeSigned: f.endsWith('.exe') ? signed : false })), smokeTests: smoke }, null, 1));
           EOF
           {
             echo "## RailWorld Build Factory"; echo; if [ "$RW_SERVER_URL" = "https://example.invalid" ]; then echo "> ⚠ **TESTBUILD** zonder echte server-URL (example.invalid): alleen voor de starttests, niet verspreiden."; echo; fi; echo '| bestand | grootte | SHA-256 |'; echo '|---|---:|---|'
-            for f in *.exe *.AppImage *.deb $(ls *.zip 2>/dev/null); do echo "| $f | $(numfmt --to=iec --suffix=B $(stat -c %s "$f")) | \`$(sha256sum "$f" | cut -c1-16)…\` |"; done
+            for f in *.exe *.AppImage *.deb $(ls *.dmg *.zip 2>/dev/null); do echo "| $f | $(numfmt --to=iec --suffix=B $(stat -c %s "$f")) | \`$(sha256sum "$f" | cut -c1-16)…\` |"; done
             echo; echo "**Windows-codesigning:** $SIG"
             if ! echo "$SIG" | grep -q Valid; then echo; echo "> ⚠ De Windows-installer is **niet digitaal ondertekend**. SmartScreen kan waarschuwen. Voeg een codesigning-certificaat toe (geheimen WIN_CSC_LINK en WIN_CSC_KEY_PASSWORD) om dit op te lossen."; fi
-            echo; echo "**Starttests:**"; for j in windows/*.json linux/*.json; do echo "- $(basename $j): $(node -p "const r=require('./$j'); (r.ok?'✅ geslaagd':'❌ mislukt')+' – '+r.steps.map(s=>(s.ok?'✓ ':'✗ ')+s.name).join(', ')")"; done
+            echo; echo "**Starttests:**"; for j in windows/*.json linux/*.json $(ls macos/*.json 2>/dev/null); do echo "- $(basename $j): $(node -p "const r=require('./$j'); (r.ok?'✅ geslaagd':'❌ mislukt')+' – '+r.steps.map(s=>(s.ok?'✓ ':'✗ ')+s.name).join(', ')")"; done
+            echo; echo "**macOS (Apple Silicon):** $([ -d macos ] && echo 'gebouwd en gestart op een GitHub macos-14-runner (arm64, virtueel); niet ondertekend/genotariseerd' || echo '❌ niet gebouwd (zie job macos)')"
+            echo; echo "**Update-tests (gebruikersgegevens behouden):**"; cat windows/shortcuts.txt linux/smoke-update-linux.txt macos/smoke-update-macos.txt 2>/dev/null | sed 's/^/- /'
           } >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
         with:

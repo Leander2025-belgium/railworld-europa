@@ -26,7 +26,7 @@ export const SIDEWALK = { primary: 2.6, secondary: 2.4, tertiary: 2.2, residenti
 
 export class CityData {
   constructor(id, raw, route) {
-    this.id = id; this.raw = raw; this.license = raw.source; const proj = this.proj = (lat, lon) => route.project(lat, lon);
+    this.id = id; this.license = raw.source; /* RC2 Memory Engine 2.0: de ruwe JSON wordt niet bewaard (alleen nodig tijdens de opbouw) */ const proj = this.proj = (lat, lon) => route.project(lat, lon);
     this.grid = new Map(); const cellOf = (x, z) => { const k = key(Math.floor(x / CELL), Math.floor(z / CELL)); let c = this.grid.get(k); if (!c) this.grid.set(k, c = { k, gx: Math.floor(x / CELL), gz: Math.floor(z / CELL), b: [], r: [], i: [], t: [], poly: [], p: [] }); return c; };
     let minX = Infinity, minZ = Infinity, maxX = -Infinity, maxZ = -Infinity; const ext = (x, z) => { if (x < minX) minX = x; if (x > maxX) maxX = x; if (z < minZ) minZ = z; if (z > maxZ) maxZ = z; };
     // gebouwen
@@ -101,10 +101,16 @@ export function shopKind(cat, tax = []) {
   if (/bank|financial|credit_union|atm/.test(c)) return 'bank';
   return null;
 }
-const CACHE = new Map();
+// RC2 Memory Engine 2.0: de cache hield vroeger elke stad per route voor altijd vast (bij elke naadloze routeovergang een
+// extra kopie). Nu: alleen steden van de laatste CACHE_ROUTES routes (huidige + vooraf geladen volgende route).
+const CACHE = new Map(), CACHE_ROUTES = 2, recent = [];
+export function dropCity(id, routeId) { CACHE.delete(id + routeId); }
+export function cityCacheInfo() { return { entries: CACHE.size, routes: [...recent] }; }
+export function releaseCities(keep = []) { for (const [k, c] of CACHE) if (!keep.includes(c.routeId)) CACHE.delete(k); for (let i = recent.length - 1; i >= 0; i--) if (!keep.includes(recent[i])) recent.splice(i, 1); }
 export async function loadCity(id, route, base) {
+  const i = recent.indexOf(route.id); if (i) { if (i > 0) recent.splice(i, 1); recent.unshift(route.id); if (recent.length > CACHE_ROUTES) releaseCities(recent.slice(0, CACHE_ROUTES)); }
   if (CACHE.has(id + route.id)) return CACHE.get(id + route.id);
-  const url = new URL(`data/world/city/${id}.json`, base); const raw = await (await fetch(url)).json(); const C = new CityData(id, raw, route); CACHE.set(id + route.id, C); return C;
+  const url = new URL(`data/world/city/${id}.json`, base); let raw = await (await fetch(url)).json(); const C = new CityData(id, raw, route); raw = null; C.routeId = route.id; CACHE.set(id + route.id, C); return C;
 }
 // welke showcasestad ligt op (of naast) deze route? (lon/lat-bbox tegen de routepunten)
 export function citiesForRoute(data) {

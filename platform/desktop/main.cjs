@@ -19,6 +19,7 @@ const { pathToFileURL } = require('node:url'); const { spawn } = require('node:c
 const { createContentIndex, allowed } = require('./lib/contentRules.cjs');
 const { verifyOffline, acceptOffline } = require('./lib/offline.cjs');
 const { Store } = require('./lib/store.cjs');
+const { T, setLang } = require('./lib/i18n.cjs');
 
 const ARGS = process.argv.slice(1); const SMOKE = ARGS.includes('--smoke-test'); const SMOKE_OUT = (ARGS.find(a => a.startsWith('--smoke-out=')) || '').slice(12);
 let CFG = {}; try { CFG = JSON.parse(fs.readFileSync(path.join(__dirname, 'app-config.json'), 'utf8')); } catch { }
@@ -52,11 +53,11 @@ async function refreshOffline() {
 
 // /api/* → RailWorld-server met het desktoptoken
 async function proxyApi(req, u) {
-  if (!SERVER) return json({ error: 'no_server', message: 'geen server ingesteld' }, 503);
+  if (!SERVER) return json({ error: 'no_server', message: T('noServer') }, 503);
   const p = u.pathname; const h = { accept: 'application/json', ...authHeaders() }; const ct = req.headers.get('content-type'); if (ct) h['content-type'] = ct;
   let body; if (req.method !== 'GET' && req.method !== 'HEAD') body = Buffer.from(await req.arrayBuffer());
   if (p === '/api/auth/login' && body) { let b = {}; try { b = JSON.parse(body.toString() || '{}'); } catch { } b.kind = 'desktop'; b.device = { platform: process.platform === 'win32' ? 'windows' : 'linux', clientId: store.get('clientId'), name: ('RailWorld · ' + os.hostname()).slice(0, 60) }; body = Buffer.from(JSON.stringify(b)); h['content-type'] = 'application/json'; delete h.authorization; }
-  let r; try { r = await net.fetch(SERVER + p + u.search, { method: req.method, headers: h, body }); } catch { return json({ error: 'offline', message: 'server niet bereikbaar' }, 502); }
+  let r; try { r = await net.fetch(SERVER + p + u.search, { method: req.method, headers: h, body }); } catch { return json({ error: 'offline', message: T('offline') }, 502); }
   if (p === '/api/auth/login' || p === '/api/auth/logout' || p === '/api/licenses/check' || p === '/api/auth/session') {
     const txt = await r.text(); let j = {}; try { j = JSON.parse(txt); } catch { }
     if (p === '/api/auth/login' && r.ok && j.token) { store.setToken(j.token); delete j.token; }
@@ -71,15 +72,15 @@ async function proxyApi(req, u) {
 // gamebestanden: basis uit de installatie, betaalde inhoud uit de cache of (met licentie) van de server
 async function serveFile(rel) {
   const res = ci.resource(rel);
-  if (res.kind !== 'core' && !(ents && allowed(ents, res, null, ci))) return json({ error: ents ? 'forbidden' : 'unauthorized', message: ents ? 'niet in je licentie' : 'log in om te spelen' }, ents ? 403 : 401);
+  if (res.kind !== 'core' && !(ents && allowed(ents, res, null, ci))) return json({ error: ents ? 'forbidden' : 'unauthorized', message: ents ? T('notLicensed') : T('login') }, ents ? 403 : 401);
   const type = MIME[path.extname(rel).toLowerCase()] || 'application/octet-stream';
   const local = path.join(GAME, rel); if (fs.existsSync(local) && fs.statSync(local).isFile()) return net.fetch(pathToFileURL(local).href);
   const cached = path.join(CACHE, rel); if (fs.existsSync(cached)) return new Response(fs.readFileSync(cached), { headers: { 'content-type': type } });
-  if (!SERVER || mode !== 'online') return json({ error: 'not_downloaded', message: 'deze inhoud is nog niet gedownload; maak verbinding met internet' }, 404);
+  if (!SERVER || mode !== 'online') return json({ error: 'not_downloaded', message: T('notDownloaded') }, 404);
   let r; try { r = await net.fetch(SERVER + '/play/' + rel.split('/').map(encodeURIComponent).join('/'), { headers: authHeaders() }); } catch { return json({ error: 'offline' }, 503); }
   if (!r.ok) return new Response(r.body, { status: r.status, headers: { 'content-type': r.headers.get('content-type') || 'text/plain' } });
   const buf = Buffer.from(await r.arrayBuffer()); const want = hashOf.get(rel);
-  if (want && crypto.createHash('sha256').update(buf).digest('hex') !== want) return json({ error: 'checksum', message: 'gedownload bestand beschadigd' }, 502);
+  if (want && crypto.createHash('sha256').update(buf).digest('hex') !== want) return json({ error: 'checksum', message: T('corrupt') }, 502);
   fs.mkdirSync(path.dirname(cached), { recursive: true }); const t = cached + '.' + process.pid + '.tmp'; fs.writeFileSync(t, buf); fs.renameSync(t, cached);
   return new Response(buf, { headers: { 'content-type': type } });
 }
@@ -97,12 +98,12 @@ async function handle(req) {
 // ---------------------------------------------------------------- updates
 async function checkUpdate(manual = false) {
   if (!SERVER || SMOKE) return;
-  let j; try { const r = await net.fetch(`${SERVER}/api/update/check?platform=${PLATFORM_ID}&current=${encodeURIComponent(app.getVersion())}`, { headers: authHeaders() }); j = await r.json(); } catch { if (manual) dialog.showErrorBox('Updates', 'Server niet bereikbaar.'); return; }
-  if (!j.update) { if (manual) dialog.showMessageBox(win, { message: `RailWorld Europe ${app.getVersion()} is de nieuwste versie.` }); return; }
-  if (!j.allowed) { if (manual) dialog.showMessageBox(win, { message: `Versie ${j.latest.version} is beschikbaar, maar je licentie omvat geen downloads.` }); return; }
+  let j; try { const r = await net.fetch(`${SERVER}/api/update/check?platform=${PLATFORM_ID}&current=${encodeURIComponent(app.getVersion())}`, { headers: authHeaders() }); j = await r.json(); } catch { if (manual) dialog.showErrorBox('Updates', T('serverDown')); return; }
+  if (!j.update) { if (manual) dialog.showMessageBox(win, { message: T('latest', { v: app.getVersion() }) }); return; }
+  if (!j.allowed) { if (manual) dialog.showMessageBox(win, { message: T('noLicense', { v: j.latest.version }) }); return; }
   const mb = (j.latest.size / 1e6).toFixed(0);
-  const { response } = await dialog.showMessageBox(win, { type: 'info', buttons: ['Nu bijwerken', 'Later'], defaultId: 0, cancelId: 1, title: 'Update beschikbaar',
-    message: `RailWorld Europe ${j.latest.version} is beschikbaar (${mb} MB).`, detail: (j.latest.notes || '') + (j.latest.codeSigned ? '' : '\n\nLet op: dit bestand is niet digitaal ondertekend. De SHA-256-controlesom wordt automatisch gecontroleerd.') });
+  const { response } = await dialog.showMessageBox(win, { type: 'info', buttons: [T('updNow'), T('later')], defaultId: 0, cancelId: 1, title: T('updTitle'),
+    message: T('updMsg', { v: j.latest.version, mb }), detail: (j.latest.notes || '') + (j.latest.codeSigned ? '' : '\n\n' + T('unsigned')) });
   if (response !== 0) return;
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'rw-update-')); const file = path.join(dir, j.latest.file);
   try {
@@ -110,12 +111,12 @@ async function checkUpdate(manual = false) {
     const h = crypto.createHash('sha256'); const out = fs.createWriteStream(file); let got = 0; const reader = r.body.getReader();
     for (;;) { const { done, value } = await reader.read(); if (done) break; h.update(value); got += value.length; if (!out.write(value)) await new Promise(ok => out.once('drain', ok)); win?.setProgressBar(got / j.latest.size); }
     await new Promise(ok => out.end(ok)); win?.setProgressBar(-1);
-    if (h.digest('hex') !== j.latest.sha256) throw new Error('controlesom klopt niet; update geannuleerd');
+    if (h.digest('hex') !== j.latest.sha256) throw new Error(T('checksum'));
     if (PLATFORM_ID === 'windows-x64') { spawn(file, [], { detached: true, stdio: 'ignore' }).unref(); app.quit(); }
     else if (PLATFORM_ID === 'linux-appimage') { const target = process.env.APPIMAGE; fs.chmodSync(file, 0o755); fs.copyFileSync(file, target + '.new'); fs.chmodSync(target + '.new', 0o755); fs.renameSync(target + '.new', target); app.relaunch(); app.quit(); }
     else { const dst = path.join(app.getPath('downloads'), j.latest.file); fs.copyFileSync(file, dst); shell.showItemInFolder(dst);
-      dialog.showMessageBox(win, { message: 'Update gedownload', detail: `Installeer met:\nsudo apt install ${JSON.stringify(dst)}` }); }
-  } catch (e) { win?.setProgressBar(-1); dialog.showErrorBox('Update mislukt', e.message); }
+      dialog.showMessageBox(win, { message: T('downloaded'), detail: `${T('installWith')}\nsudo apt install ${JSON.stringify(dst)}` }); }
+  } catch (e) { win?.setProgressBar(-1); dialog.showErrorBox(T('updFailed'), e.message); }
 }
 
 // ---------------------------------------------------------------- venster
@@ -128,10 +129,11 @@ function createWindow() {
   win.loadURL('rw://game/index.html');
   return win;
 }
-Menu.setApplicationMenu(Menu.buildFromTemplate([
-  { label: 'RailWorld', submenu: [{ label: 'Controleren op updates', click: () => checkUpdate(true) }, { label: 'Website en account', click: () => SERVER && shell.openExternal(SERVER + '/') }, { type: 'separator' },
-    { label: 'Gedownloade inhoud verwijderen', click: async () => { const { response } = await dialog.showMessageBox(win, { buttons: ['Verwijderen', 'Annuleren'], cancelId: 1, message: 'Alle gedownloade routes en treinen verwijderen? Ze worden opnieuw gedownload als je ze speelt.' }); if (response === 0) { fs.rmSync(CACHE, { recursive: true, force: true }); win.reload(); } } },
-    { type: 'separator' }, { role: 'togglefullscreen', label: 'Volledig scherm' }, { role: 'reload', label: 'Herladen' }, { role: 'quit', label: 'Afsluiten' }] }]));
+function buildMenu() { Menu.setApplicationMenu(Menu.buildFromTemplate([
+  { label: 'RailWorld', submenu: [{ label: T('checkUpd'), click: () => checkUpdate(true) }, { label: T('website'), click: () => SERVER && shell.openExternal(SERVER + '/') }, { type: 'separator' },
+    { label: T('clearCache'), click: async () => { const { response } = await dialog.showMessageBox(win, { buttons: [T('del'), T('cancel')], cancelId: 1, message: T('clearAsk') }); if (response === 0) { fs.rmSync(CACHE, { recursive: true, force: true }); win.reload(); } } },
+    { type: 'separator' }, { role: 'togglefullscreen', label: T('fullscreen') }, { role: 'reload', label: T('reload') }, { role: 'quit', label: T('quit') }] }])); }
+buildMenu();
 
 // ---------------------------------------------------------------- rooktest (Build Factory): start, poort/menu, bescherming
 async function smoke() {
@@ -163,6 +165,7 @@ async function smoke() {
 }
 
 app.whenReady().then(() => {
+  if (!process.env.RW_LANG) { setLang(app.getLocale()); buildMenu(); } /* systeemtaal pas na ready bekend */
   store = new Store(app.getPath('userData'), safeStorage); CACHE = path.join(app.getPath('userData'), 'content'); loadIndex();
   protocol.handle('rw', handle);
   if (SMOKE) return smoke();

@@ -1,3 +1,4 @@
+import { _t } from '../core/i18n.js';
 // 10.0 Passenger Experience 3.0: zitplaatskeuze.
 // Stoelplan per trein uit de echte samenstelling in data/trains.json (formation + totaal zitplaatsen). Reserveren kan alleen
 // bij producten die in werkelijkheid reserveringen kennen (ICE, Eurostar, TGV, Railjet, EC/ECE); NMBS/NS/S-treinen hebben
@@ -25,20 +26,20 @@ export function seatPlan(train, spec, product) {
   const reservation = RESERVATION.test(String(product || train?.run?.product || ''));
   const coaches = coachesOf(spec).map((c, i) => { const k = c.cls === 1 ? 0.55 : 1; const v = 0.7 + 0.6 * hash(id + ':' + i); // kop/staart iets drukker bij de perrontoegang
     const occ = Math.max(0, Math.min(0.98, load * k * v)); return { ...c, occ, free: Math.max(0, Math.round(c.seats * (1 - occ))) }; });
-  return { train: id, reservation, coaches, note: reservation ? 'reservering (plaatsnummer)' : 'vrije plaatskeuze — rijtuig met bezettingsindicatie', estimated: true };
+  return { train: id, reservation, coaches, note: reservation ? 'reservering (plaatsnummer)' : _t('vrije plaatskeuze — rijtuig met bezettingsindicatie'), estimated: true };
 }
 
 // stoelnummer in een rijtuig: echt nummerbereik per rijtuig (11–…), eerste vrije in een vaste, deterministische volgorde
 export function pickSeat(plan, coachNo, cls, taken = []) {
   const c = plan.coaches.find(x => x.no === coachNo); if (!c) return null;
-  if (cls === 1 && c.cls === 2) return { error: 'Dit rijtuig heeft alleen 2e klasse' };
-  if (cls === 2 && c.cls === 1) return { error: 'Dit rijtuig is 1e klasse' };
-  if (c.free <= 0) return { error: 'Rijtuig vol' };
+  if (cls === 1 && c.cls === 2) return { error: _t('Dit rijtuig heeft alleen 2e klasse') };
+  if (cls === 2 && c.cls === 1) return { error: _t('Dit rijtuig is 1e klasse') };
+  if (c.free <= 0) return { error: _t('Rijtuig vol') };
   // vrije plaatskeuze (NMBS IC/L/S, NS, regionaal): geen plaatsnummer — in werkelijkheid bestaat daar geen plaatsreservering
   if (!plan.reservation) return { coach: coachNo, seat: null, reserved: false, cls: c.cls === 12 ? cls : c.cls };
   const used = new Set(taken.filter(t => t.coach === coachNo).map(t => t.seat)); const start = 11 + Math.floor(hash(plan.train + ':s' + coachNo) * Math.max(1, c.seats - c.free));
   for (let k = 0; k < c.seats; k++) { const seat = 11 + ((start - 11 + k) % c.seats); if (!used.has(seat)) return { coach: coachNo, seat, reserved: plan.reservation, cls: c.cls === 12 ? cls : c.cls }; }
-  return { error: 'Rijtuig vol' };
+  return { error: _t('Rijtuig vol') };
 }
 
 // beste rijtuig voor de gekozen klasse (laagste bezetting)
@@ -48,6 +49,6 @@ export function bestCoach(plan, cls) { const ok = plan.coaches.filter(c => cls =
 export function coachOfCar(spec, ci) { const f = (spec && spec.formation) || []; let no = 0; for (let i = 0; i <= ci && i < f.length; i++) if (!(spec.loco && String(f[i]).startsWith(spec.loco)) && !LOCO.test(String(f[i]))) no++; return no || null; }
 export function guidance(seat, curCoach) {
   if (!seat || !curCoach) return null; const d = seat.coach - curCoach;
-  if (d === 0) return { here: true, text: seat.reserved ? `U bent in rijtuig ${seat.coach} — plaats ${seat.seat}` : `U bent in rijtuig ${seat.coach} (gekozen rijtuig)` };
-  return { here: false, text: `Uw ${seat.reserved ? 'plaats ' + seat.seat + ' ' : ''}rijtuig ${seat.coach}: nog ${Math.abs(d)} rijtuig${Math.abs(d) > 1 ? 'en' : ''} ${d > 0 ? 'naar achteren' : 'naar voren'} (u bent in rijtuig ${curCoach})` };
+  if (d === 0) return { here: true, text: seat.reserved ? `${_t('U bent in rijtuig')} ${seat.coach} — plaats ${seat.seat}` : `${_t('U bent in rijtuig')} ${seat.coach} (gekozen rijtuig)` };
+  return { here: false, text: `Uw ${seat.reserved ? 'plaats ' + seat.seat + ' ' : ''}rijtuig ${seat.coach}: nog ${Math.abs(d)} rijtuig${Math.abs(d) > 1 ? 'en' : ''} ${d > 0 ? _t('naar achteren') : _t('naar voren')} (u bent in rijtuig ${curCoach})` };
 }

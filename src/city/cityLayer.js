@@ -4,7 +4,8 @@
 //   LOD1 (verder):   gebouwmassa's met geschilderde gevels (nachtverlichting), rijbanen, vlakken, zee
 // Opbouw per frame binnen een tijdsbudget; cellen buiten bereik worden vrijgegeven (gedeelde geometrie blijft).
 import * as THREE from 'three';
-import { CELL, loadCity, pointInPoly, distToSeg, CAR_ROADS } from './cityData.js';
+import { CELL, loadCity, pointInPoly, distToSeg, CAR_ROADS, dropCity } from './cityData.js';
+import { memProfile } from '../core/memory.js';
 import { Acc, buildDetailed, buildSimple, profile, CITY_STYLE, setLod1Night, l1Remap, setSubVisible } from './architecture.js';
 import { buildStreets, buildGround, buildSea, nearestRoadIn, SEA_T } from './streets.js';
 import { buildFurniture, cityTrees, setSignals } from './furniture.js';
@@ -17,12 +18,37 @@ import { releaseRender } from '../rendering/release.js';
 export class CityLayer {
   constructor(world, ids) { this.world = world; this.W = world.W; this.ids = ids; this.cities = []; this.cells = new Map(); this.queue = []; this.stats = { built: 0, disposed: 0, ms: 0, cells0: 0, cells1: 0, buildings: 0 }; this.enabled = true; }
   async load(base) {
+    this.base = base; this.ver = 0; this.sleeping = new Map(); this._chk = 0; this.stats.slept = 0; this.stats.woken = 0;
     for (const id of this.ids) { try { const c = await loadCity(id, this.W.route, base); this.prepare(c); this.cities.push(c); } catch (e) { console.warn('stad niet geladen', id, e.message || e); } }
-    // 9.3: Kusttram (echte sporen en haltes; frequentie benaderd, zie kusttram.js)
-    this.trams = []; for (const c of this.cities) { if (c.id !== 'oostende' || !c.roads.some(r => r.t === 'rail' && r.cls === 'tram')) continue; /* alleen de Kusttram; trams van andere steden worden niet als lijnen verzonnen */ try { const { Kusttram } = await import('./kusttram.js'); const k = new Kusttram(c, this.world.scene, this.world.season); if (k.lines.length) { c.tram = k; this.trams.push(k); } else k.dispose(); } catch (e) { console.warn('Kusttram niet geladen', e.message || e); } }
-    // 9.7 Public Transport 3.0: tram-/metronetten van Gent, Antwerpen, Brussel en Luik (echte OSM-lijnen; frequentie benaderd)
-    for (const c of this.cities) { if (c.tram) continue; try { const net = await loadTransit(c, base); if (!net) continue; const { Kusttram } = await import('./kusttram.js'); const k = new Kusttram(c, this.world.scene, this.world.season, net); if (k.lines.length) { c.tram = k; this.trams.push(k); } else k.dispose(); } catch (e) { console.warn('stadsnet niet geladen', c.id, e.message || e); } }
+    this.trams = []; for (const c of this.cities) await this.attachTram(c);
     return this.cities.length;
+  }
+  // 9.3 Kusttram (echte sporen en haltes; frequentie benaderd, zie kusttram.js) en 9.7 Public Transport 3.0: tram-/metronetten van
+  // Gent, Antwerpen, Brussel en Luik (echte OSM-lijnen; frequentie benaderd). Trams van andere steden worden niet als lijnen verzonnen.
+  async attachTram(c) {
+    const base = this.base;
+    if (c.id === 'oostende' && c.roads.some(r => r.t === 'rail' && r.cls === 'tram')) { try { const { Kusttram } = await import('./kusttram.js'); const k = new Kusttram(c, this.world.scene, this.world.season); if (k.lines.length) { c.tram = k; this.trams.push(k); } else k.dispose(); } catch (e) { console.warn('Kusttram niet geladen', e.message || e); } }
+    if (c.tram) return; { try { const net = await loadTransit(c, base); if (!net) return; const { Kusttram } = await import('./kusttram.js'); const k = new Kusttram(c, this.world.scene, this.world.season, net); if (k.lines.length) { c.tram = k; this.trams.push(k); } else k.dispose(); } catch (e) { console.warn('stadsnet niet geladen', c.id, e.message || e); } }
+  }
+  // RC2 Memory Engine 2.0: steden ver van de camera "slapen" (cellen, zee, tram en stadsdata vrijgegeven) en worden opnieuw
+  // geladen bij nadering. De bodemrechthoek (terrein) en de dekking tegen dubbele OSM-gebouwen blijven gelden tijdens de slaap.
+  manage(cam) {
+    const M = memProfile(); if (!M.citySleep) { for (const id of [...this.sleeping.keys()]) this.wake(id); return; }
+    const d = (b) => Math.hypot(Math.max(b[0] - cam.x, 0, cam.x - b[2]), Math.max(b[1] - cam.z, 0, cam.z - b[3]));
+    for (const c of [...this.cities]) if (d(c.groundRect()) > M.citySleep) this.sleep(c);
+    for (const [id, z] of this.sleeping) if (!z.loading && d(z.rect) < M.cityWake) this.wake(id);
+  }
+  sleep(c) {
+    const i = this.cities.indexOf(c); if (i < 0) return;
+    for (const [key, u] of this.cells) if (u.city === c) this.dispose(key); this.queue = this.queue.filter(k => this.cells.has(k));
+    if (c.tram) { const j = this.trams.indexOf(c.tram); if (j >= 0) this.trams.splice(j, 1); try { c.tram.dispose(); } catch (e) { } c.tram = null; }
+    if (c.seaGroup) { this.release({ group: c.seaGroup }); c.seaGroup = null; }
+    this.cities.splice(i, 1); this.sleeping.set(c.id, { b: c.bounds.slice(), rect: c.groundRect(), loading: false }); dropCity(c.id, this.W.route.id); this.ver++; this.stats.slept++;
+  }
+  async wake(id) {
+    const z = this.sleeping.get(id); if (!z || z.loading) return; z.loading = true;
+    try { const c = await loadCity(id, this.W.route, this.base); if (this.dead || !this.sleeping.has(id)) return; this.prepare(c); await this.attachTram(c); this.cities.push(c); this.sleeping.delete(id); this.ver++; this.stats.woken++; }
+    catch (e) { console.warn('stad niet opnieuw geladen', id, e.message || e); z.loading = false; }
   }
   // per stad: kustlijn-raster, bbox per gebouw, centrum, zeeniveau, geblokkeerde gebouwen (spoor/station)
   prepare(city) {
@@ -40,7 +66,7 @@ export class CityLayer {
   makeCtx(city) {
     const W = this.W, R = W.route, T = W.terrain, world = this.world; const hCache = new Map();
     // 9.3: hoogte op een 1 m-raster gecachet, daartussen bilineair (vroeger: per afgeronde meter → traptreden op hellingen)
-    const Hg = (i, j) => { const k = i * 1048576 + j; let h = hCache.get(k); if (h === undefined) { h = T.height(i, j); if (hCache.size > 600000) hCache.clear(); hCache.set(k, h); } return h; };
+    const hMax = memProfile().hCache; /* RC2: grootte volgt het geheugenprofiel (was vast 600 000 per stad) */ const Hg = (i, j) => { const k = i * 1048576 + j; let h = hCache.get(k); if (h === undefined) { h = T.height(i, j); if (hCache.size > hMax) hCache.clear(); hCache.set(k, h); } return h; };
     const H = (x, z) => { const i = Math.floor(x), j = Math.floor(z), u = x - i, v = z - j; return (Hg(i, j) * (1 - u) + Hg(i + 1, j) * u) * (1 - v) + (Hg(i, j + 1) * (1 - u) + Hg(i + 1, j + 1) * u) * v; };
     // snelle uitsluiting per 160 m-cel: ver van het spoor (> 220 m) hoeft niets per punt berekend te worden
     const railC = new Map(); const nearRail = (x, z, r = 0) => { const k = Math.floor(x / CELL) + ',' + Math.floor(z / CELL); let d = railC.get(k); if (d === undefined) { const n = R.nearest((Math.floor(x / CELL) + 0.5) * CELL, (Math.floor(z / CELL) + 0.5) * CELL, 6); d = n ? n.dist : 1e9; railC.set(k, d); } return d < 220 + r + 600; };
@@ -76,10 +102,11 @@ export class CityLayer {
     for (const b of city.buildings) { const n = R.nearest(b.cx, b.cz, 4); if (!n || n.dist > 700) continue; if (world.osmBlocked(b.P, { s: n.s, lat: n.lat, d: 0 }, b.cls === 'train_station' ? 'train_station' : b.cls)) b.blocked = true; }
     return ctx;
   }
-  covers(x, z) { for (const c of this.cities) if (c.contains(x, z, -40)) return true; return false; }
+  covers(x, z) { for (const c of this.cities) if (c.contains(x, z, -40)) return true; if (this.sleeping) for (const z0 of this.sleeping.values()) { const b = z0.b; if (x >= b[0] + 40 && x <= b[2] - 40 && z >= b[1] + 40 && z <= b[3] - 40) return true; } return false; }
   radii() { const g = gfx(), q = Math.max(0.3, Math.min(1.2, g.buildings ?? 0.7)); return [150 + 190 * q, 500 + 900 * q]; }
   // eenheden: LOD0 = cel van 160 m, LOD1 = blok van 2×2 cellen (320 m) met per deelcel verbergbare draw-bereiken
   update(dt, cam, t) {
+    if (this.sleeping && (this._chk -= dt) <= 0) { this._chk = 1.5; this.manage(cam); }
     if (!this.cities.length) return; SEA_T.value = t; setSignals(t);
     const [r0, r1] = this.radii(); const want = new Map();
     for (const city of this.cities) { if (!city.contains(cam.x, cam.z, r1)) continue; const gx0 = Math.floor((cam.x - r1) / CELL), gx1 = Math.floor((cam.x + r1) / CELL), gz0 = Math.floor((cam.z - r1) / CELL), gz1 = Math.floor((cam.z + r1) / CELL);
@@ -118,7 +145,7 @@ export class CityLayer {
   }
   release(u) { const g = u.group; if (!g) return; unanchor(g); this.world.scene.remove(g); g.traverse(o => { if (o.isInstancedMesh) o.dispose(); else if (o.isMesh && o.geometry?.userData.owned) o.geometry.dispose(); }); releaseRender(g); for (const d of u.disp || []) d.dispose?.(); u.group = null; }
   dispose(key) { const u = this.cells.get(key); if (!u) return; u.dead = true; if (u.gen) { try { u.gen.return(); } catch (e) { } u.gen = null; } this.release(u); this.cells.delete(key); this.stats.disposed++; }
-  disposeAll() { for (const k of [...this.cells.keys()]) this.dispose(k); }
+  disposeAll() { this.dead = true; for (const k of [...this.cells.keys()]) this.dispose(k); }
   info() { let n0 = 0, n1 = 0, b = 0, ms0 = 0, ms1 = 0; for (const c of this.cells.values()) { if (!c.built) continue; if (c.lod === 0) { n0++; ms0 = Math.max(ms0, c.ms || 0); } else { n1++; ms1 = Math.max(ms1, c.ms || 0); } b += c.lod === 0 ? c.n?.buildings || 0 : 0; } return { cities: this.cities.map(c => c.id), cells0: n0, cells1: n1, buildings0: b, buildings: b, queue: this.queue.length, built: this.stats.built, ms: +this.stats.ms.toFixed(1), maxMs0: Math.round(ms0), maxMs1: Math.round(ms1), maxStep: Math.round(this.stats.maxStep || 0), maxStepAt: this.stats.maxStepAt, stage: this.stats.stage }; }
   // gebouwprofiel op een punt (voor interactie in F2: deur, winkel, hotel)
   buildingAt(x, z) { for (const city of this.cities) { if (!city.contains(x, z)) continue; for (const c of city.cellsAround(x, z, 1)) for (const b of c.b) { if (b.blocked || x < b.bb[0] || x > b.bb[2] || z < b.bb[1] || z > b.bb[3]) continue; if (pointInPoly(x, z, b.P)) return { city, b, prof: profile(b, city, city.ctx) }; } } return null; }

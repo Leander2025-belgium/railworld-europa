@@ -1,5 +1,6 @@
 // 9.7 Multiplayer Alpha – in het spel: klok, weer, sessietrein (machinist → server → anderen), deuren, vertreksein,
 // rijwegen van de treindienstleider, posities van spelers (avatars met naam), tekstchat. De server valideert elke actie.
+import { _t } from '../core/i18n.js';
 import * as THREE from 'three';
 import { ORIGIN } from '../world/origin.js';
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -22,9 +23,9 @@ export function installMpGame(app, g, client, start) {
   const role0 = g.cfg?.mp?.role || start?.cfg?.mp?.role || ''; const cab = role0 === 'driver' || role0 === 'conductor';
   hud.style.cssText = (cab ? 'position:fixed;right:8px;bottom:8px;max-height:34vh;overflow:auto;width:228px;' : 'position:fixed;left:10px;top:60px;width:270px;') + 'z-index:30;background:rgba(10,16,24,.82);color:#e8eef5;border-radius:10px;padding:8px;font:12px system-ui;pointer-events:auto';
   document.body.appendChild(hud);
-  const draw = () => { const me = client.me?.id; hud.innerHTML = `<b>👥 Multiplayer-alpha · ${esc(client.code)}</b> <span style="color:${client.state === 'online' ? '#7c7' : '#fc6'}">● ${client.state}</span>
-    <div>${players().map(p => `<div>${p.online ? '🟢' : '⚪'} ${esc(p.name)}${p.id === me ? ' (jij)' : ''} · ${roleNl(p.role)}</div>`).join('')}</div>
-    ${role === 'conductor' || role === 'driver' ? `<div style="margin:4px 0"><button data-mp="open">🚪 Deuren open</button> <button data-mp="close">Deuren dicht</button>${role === 'conductor' ? ' <button data-mp="depart">🟢 Vertreksein</button>' : ''}</div>` : ''}
+  const draw = () => { const me = client.me?.id; hud.innerHTML = `<b>${_t('👥 Multiplayer-alpha ·')} ${esc(client.code)}</b> <span style="color:${client.state === 'online' ? '#7c7' : '#fc6'}">● ${client.state}</span>
+    <div>${players().map(p => `<div>${p.online ? '🟢' : '⚪'} ${esc(p.name)}${p.id === me ? _t(' (jij)') : ''} · ${roleNl(p.role)}</div>`).join('')}</div>
+    ${role === 'conductor' || role === 'driver' ? `<div style="margin:4px 0"><button data-mp="open">${_t('🚪 Deuren open')}</button> <button data-mp="close">${_t('Deuren dicht')}</button>${role === 'conductor' ? ' <button data-mp="depart">' + _t('🟢 Vertreksein') + '</button>' : ''}</div>` : ''}
     <div id="mpChat" style="max-height:110px;overflow:auto;margin:4px 0">${g.mp.log.slice(-8).map(c => `<div><b>${esc(c.name)}:</b> ${esc(c.text)}</div>`).join('')}</div>
     <input id="mpMsg" maxlength="300" placeholder="Bericht… (Enter)" style="width:100%">`;
     hud.querySelectorAll('[data-mp]').forEach(b => b.onclick = () => { const a = b.dataset.mp; if (a === 'open' || a === 'close') client.send({ t: 'doors', open: a === 'open' }); else client.send({ t: 'depart' }); });
@@ -34,10 +35,10 @@ export function installMpGame(app, g, client, start) {
     client.on('lobby', () => { for (const [id, o] of others) if (!players().some(p => p.id === id && p.online)) { o.mesh.parent?.remove(o.mesh); o.mesh.userData.dispose(); others.delete(id); } draw(); }),
     client.on('chat', (m) => { g.mp.log.push(m); if (!hud.contains(document.activeElement)) draw(); else { const c = hud.querySelector('#mpChat'); c.insertAdjacentHTML('beforeend', `<div><b>${esc(m.name)}:</b> ${esc(m.text)}</div>`); } }),
     client.on('clock', (m) => setClock(m.g)),
-    client.on('weather', (m) => { g.weather.set(m.weather); app.ui.toast('🌦 Weer gewijzigd door de gastheer', 'info'); }),
+    client.on('weather', (m) => { g.weather.set(m.weather); app.ui.toast(_t('🌦 Weer gewijzigd door de gastheer'), 'info'); }),
     client.on('train', (m) => { const sim = g.mpTrain; if (sim?.remote) { sim.remote.s = m.s; sim.remote.v = m.v; sim.remote.doors = m.doors; sim.remote.at = g.time; } }),
-    client.on('doors', (m) => { const sim = g.mpTrain; if (!sim) return; if (sim.remote) sim.remote.doors = m.open ? 1 : 0; else { sim.doorTarget = m.open ? 1 : 0; st.doorSeen = sim.doorTarget; } g.mp.departOk = false; app.ui.toast(m.open ? '🚪 Deuren open' : '🚪 Deuren dicht', 'info'); }),
-    client.on('depart', () => { g.mp.departOk = true; app.ui.toast('🟢 Vertreksein van de conducteur', 'good'); }),
+    client.on('doors', (m) => { const sim = g.mpTrain; if (!sim) return; if (sim.remote) sim.remote.doors = m.open ? 1 : 0; else { sim.doorTarget = m.open ? 1 : 0; st.doorSeen = sim.doorTarget; } g.mp.departOk = false; app.ui.toast(m.open ? _t('🚪 Deuren open') : _t('🚪 Deuren dicht'), 'info'); }),
+    client.on('depart', () => { g.mp.departOk = true; app.ui.toast(_t('🟢 Vertreksein van de conducteur'), 'good'); }),
     client.on('route', (m) => { if (role === 'dispatcher' && m.by === client.me?.id) return; const sim = g.traffic.byId.get(m.train), stn = g.infra.stationById[m.from]; if (!sim || !stn) return; const ilk = g.traffic.ilk;
       if (m.kind === 'entry') { const tr = stn.tracks.find(x => x.id === m.to); if (tr) ilk.setEntry(stn, sim.dir, sim, tr); } else ilk.setExit(stn, sim.dir, sim); }),
     client.on('pos', (m) => { let o = others.get(m.id); if (!o) { const p = players().find(q => q.id === m.id); const i = players().indexOf(p); o = { mesh: avatar(p?.name || m.id, COLOURS[(i < 0 ? 0 : i) % 8]) }; g.scene.add(o.mesh); others.set(m.id, o); }

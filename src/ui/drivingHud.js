@@ -4,7 +4,7 @@
 // zodat hij nooit een hogere toegestane snelheid kan tonen dan de beveiliging toelaat (tests/authority961.test.mjs).
 // Verder: remassistent (gameplay/brakeAdvisor.js), noodremdiagnose met dynamische herstelprocedure, logboek van
 // beveiligingsmeldingen, Beginner-uitleg. Drie indelingen: compact, uitgebreid, cabine (DMI-stijl); desktop, tablet en telefoon.
-import { t } from '../core/i18n.js';
+import { t, _t } from '../core/i18n.js';
 import { fmtTime, fmtDist } from '../core/util.js';
 import { aspectLabel } from '../signalling/protection.js';
 import { serviceInfo, serviceLine } from '../gameplay/serviceInfo.js';
@@ -47,7 +47,7 @@ export function sourceLabel(s) {
 const AUTH_NL = { 'auth.line': 'routegegevens', 'auth.train': 'maximumsnelheid van de trein', 'auth.lzb': 'LZB-toelating', 'auth.lzbTarget': 'LZB-remcurve naar {v} km/h over {dist} m', 'auth.nat': '{sys}-bewaking {c}', 'auth.tsr': '{why}', 'auth.switch': 'afbuigende rijweg', 'auth.shunt': 'zijspoor / rangeerbeweging', 'auth.wrongLine': 'rijden op tegenspoor', 'auth.zs1': 'vervangsein', 'auth.rear': 'treinlengte: zone wordt vrijgemaakt',
   'auth.pzb.1000': '1000 Hz-remcurve → {end} km/h over {sec} s (Zugart {z})', 'auth.pzb.r1000': 'restrictieve bewaking 1000 Hz, nog {rest} m', 'auth.pzb.500': '500 Hz-remcurve → {end} km/h (Zugart {z})', 'auth.pzb.r500': 'restrictieve bewaking 500 Hz, nog {rest} m' };
 export function sourceWhy(s) { const W = s.why || {}; return W.code ? tt(W.code, AUTH_NL[W.code] || '', W) : ''; }
-const KIND = { limit: ['dh.k.limit', 'snelheidsbeperking'], tsr: ['dh.k.tsr', 'tijdelijke beperking'], switch: ['dh.k.switch', 'wissels'], signal: ['dh.k.signal', 'sein stop'], stop: ['dh.k.stop', 'halte'], end: ['dh.k.end', 'einde rijweg'], pzb: ['dh.k.pzb', 'PZB-curve'], pzb500: ['dh.k.pzb500', 'PZB 500 Hz-magneet'], beacon: ['dh.k.beacon', 'baken vóór rood sein'], code: ['dh.k.code', 'lagere cabinecode'], cut: ['dh.k.end', 'einde rijweg'] };
+const KIND = { limit: ['dh.k.limit', 'snelheidsbeperking'], tsr: ['dh.k.tsr', 'tijdelijke beperking'], switch: ['dh.k.switch', 'wissels'], signal: ['dh.k.signal', _t('sein stop')], stop: ['dh.k.stop', 'halte'], end: ['dh.k.end', 'einde rijweg'], pzb: ['dh.k.pzb', 'PZB-curve'], pzb500: ['dh.k.pzb500', _t('PZB 500 Hz-magneet')], beacon: ['dh.k.beacon', _t('baken vóór rood sein')], code: ['dh.k.code', 'lagere cabinecode'], cut: ['dh.k.end', 'einde rijweg'] };
 const kindTxt = (k) => { const x = KIND[k]; return x ? tt(x[0], x[1]) : (k || ''); };
 
 export class DrivingHud {
@@ -141,7 +141,7 @@ export class DrivingHud {
     el.overarc.setAttribute('d', lim > 0 && interv < max ? arc(dialAngle(interv, max), 405, 92) : '');
     const nx = A?.next; el.tgtmark.setAttribute('d', nx && nx.v < max ? (() => { const a = dialAngle(nx.v, max), [x0, y0] = pt(a, 97), [x1, y1] = pt(a - 3, 105), [x2, y2] = pt(a + 3, 105); return `M${x0.toFixed(1)} ${y0.toFixed(1)}L${x1.toFixed(1)} ${y1.toFixed(1)}L${x2.toFixed(1)} ${y2.toFixed(1)}Z`; })() : '');
     this.root.classList.toggle('over', over); this.root.classList.toggle('over2', over2);
-    el.warn.hidden = !over || !!H.diag?.open; if (over) el.warn.innerHTML = `⚠ ${tt('dh.overspeed', 'Te snel')}: <b>${Math.round(v)}</b> km/h · max <b>${Math.round(lim)}</b>${gov ? ' <small>(' + esc(sourceLabel(gov)) + ')</small>' : ''}${over2 ? ' – ' + tt('dh.brakeNow', 'remmen!') : ''}`;
+    el.warn.hidden = !over || !!H.diag?.open; if (over) el.warn.innerHTML = `⚠ ${tt('dh.overspeed', 'Te snel')}: <b>${Math.round(v)}</b> ${_t('km/h · max')} <b>${Math.round(lim)}</b>${gov ? ' <small>(' + esc(sourceLabel(gov)) + ')</small>' : ''}${over2 ? ' – ' + tt('dh.brakeNow', 'remmen!') : ''}`;
     el.dirind.textContent = H.cabRear ? '◀' : D.reverser > 0 ? '▲' : D.reverser < 0 ? '▼' : '●';
     el.dirind.title = D.reverser > 0 ? tt('dh.fwd', 'Vooruit') : D.reverser < 0 ? tt('dh.rev', 'Achteruit') : tt('dh.neutral', 'Rijrichting 0');
     // toegestane snelheid met bron en reden van iedere actieve beperking
@@ -173,7 +173,7 @@ export class DrivingHud {
     const st = [chip(`🚪 ${H.doors > 0.01 ? tt('dh.doorsOpen', 'Deuren open') : tt('dh.doorsClosed', 'Deuren dicht')}`, H.doors > 0.01 ? 'warn' : 'ok')];
     if (H.electric) st.push(chip(`⚡ ${D.panto ? tt('dh.pantoUp', 'Pantograaf op') : tt('dh.pantoDown', 'Pantograaf neer')}`, D.panto ? 'ok' : 'bad'));
     st.push(chip(`⏻ ${D.mainSwitch ? tt('dh.mainOn', 'Hoofdschakelaar in') : tt('dh.mainOff', 'Hoofdschakelaar uit')}`, D.mainSwitch ? 'ok' : 'bad'));
-    if (H.climate && (H.climate.fog > 0.3 || H.climate.mode === 'off' || this.level === 'expert')) { const C = H.climate; st.push(chip(`🌡 ${String(C.T).replace('.', ',')} °C · ${tt('dh.hvac.' + C.mode, ({ off: 'klimaat uit', vent: 'ventilatie', heat: 'verwarming', cool: 'airco', auto: 'auto' })[C.mode])}${C.fog > 0.3 ? ' · ' + tt('dh.fogged', 'ruit beslagen') : ''}`, C.fog > 0.3 ? 'warn' : C.mode === 'off' ? 'bad' : 'ok')); } // 10.0: alleen bij beslagen ruit/klimaat uit of in Expert (past op 1024×600)
+    if (H.climate && (H.climate.fog > 0.3 || H.climate.mode === 'off' || this.level === 'expert')) { const C = H.climate; st.push(chip(`🌡 ${String(C.T).replace('.', ',')} °C · ${tt('dh.hvac.' + C.mode, ({ off: _t('klimaat uit'), vent: 'ventilatie', heat: 'verwarming', cool: 'airco', auto: 'auto' })[C.mode])}${C.fog > 0.3 ? ' · ' + tt('dh.fogged', 'ruit beslagen') : ''}`, C.fog > 0.3 ? 'warn' : C.mode === 'off' ? 'bad' : 'ok')); } // 10.0: alleen bij beslagen ruit/klimaat uit of in Expert (past op 1024×600)
     if (H.wind && (Math.abs(H.wind.head) >= 15 || H.wind.cross >= 25)) st.push(chip(`💨 ${H.wind.head >= 0 ? tt('dh.headwind', 'tegenwind') : tt('dh.tailwind', 'meewind')} ${Math.abs(H.wind.head)} · ${tt('dh.crosswind', 'zijwind')} ${H.wind.cross} km/h${H.wind.live ? '' : ' (' + tt('dh.simulated', 'gesimuleerd') + ')'}`, H.wind.cross >= 60 ? 'warn' : 'info'));
     st.push(chip(`↕ ${D.reverser > 0 ? tt('dh.fwd', 'Vooruit') : D.reverser < 0 ? tt('dh.rev', 'Achteruit') : tt('dh.neutral', 'Rijrichting 0')}`, D.reverser === 0 ? 'warn' : ''));
     if (H.emergency) st.push(chip('⛔ ' + tt('hud.emergency', 'Noodrem'), 'bad'));
@@ -235,9 +235,9 @@ export class DrivingHud {
       el.cs.innerHTML = `<b>${tt('cs.title', 'Opstarten')}</b> <small>HR ${S.mr.toFixed(1)} · HL ${S.bp.toFixed(1)} bar${S.comp ? ' · ' + tt('cs.comp', 'compressor') : ''}${S.aux ? ' · ' + tt('cs.aux', 'hulpcompr.') : ''}</small>` + (() => { const done = S.steps.filter(x => x.ok).length, open = S.steps.filter(x => !x.ok).slice(0, 3); return `<div class="ok">✔ ${done}/${S.steps.length}</div>` + open.map((x, i) => `<div class="${i ? '' : 'nx'}">${i ? '○' : '▶'} ${esc(lab[x.k] || x.k)}</div>`).join(''); })(); }
     const M = H.dmi; el.dmi.hidden = !M;
     if (M) { const fmt = v => v == null || !Number.isFinite(v) ? '–' : Math.round(v);
-      el.dmi.innerHTML = `<div class="dh-dmih"><b>ETCS L${M.level ?? 2}</b> <span>${esc(M.mode || 'FS')}</span> <span class="st-${esc((M.status || 'CSM').toLowerCase())}">${esc(M.status || 'CSM')}</span></div>` +
-        `<div class="dh-grid"><span>V perm</span><b>${fmt(M.vPerm)}</b><span>V warn</span><b>${fmt(M.vWarn)}</b><span>SBI</span><b>${fmt(M.vSbi)}</b><span>EBI</span><b>${fmt(M.vEbi)}</b>` +
-        (M.vTarget != null ? `<span>${tt('dh.target', 'Doel')}</span><b>${fmt(M.vTarget)} km/h · ${fmtDist(M.distTarget || 0)}</b>` : '') + (M.release ? `<span>Release</span><b>${fmt(M.release)}</b>` : '') + `</div>`; }
+      el.dmi.innerHTML = `<div class="dh-dmih"><b>${_t('ETCS L')}${M.level ?? 2}</b> <span>${esc(M.mode || 'FS')}</span> <span class="st-${esc((M.status || 'CSM').toLowerCase())}">${esc(M.status || 'CSM')}</span></div>` +
+        `<div class="dh-grid"><span>${_t('V perm')}</span><b>${fmt(M.vPerm)}</b><span>${_t('V warn')}</span><b>${fmt(M.vWarn)}</b><span>${_t('SBI')}</span><b>${fmt(M.vSbi)}</b><span>${_t('EBI')}</span><b>${fmt(M.vEbi)}</b>` +
+        (M.vTarget != null ? `<span>${tt('dh.target', 'Doel')}</span><b>${fmt(M.vTarget)} km/h · ${fmtDist(M.distTarget || 0)}</b>` : '') + (M.release ? `<span>${_t('Release')}</span><b>${fmt(M.release)}</b>` : '') + `</div>`; }
     const kn = (x) => Number.isFinite(x) ? Math.round(x) : '–';
     el.x.innerHTML = `<div><span>${tt('dh.stopDist', 'Remweg (bedrijf / snel)')}</span> <b>${fmtDist(P.stopDist || 0)} / ${fmtDist(P.emDist || 0)}</b>${H.auth ? ` · <span>${tt('dh.bTrain', 'remvermogen')}</span> <b>${H.auth.bTrain.toFixed(2)} m/s²</b>` : ''}</div>` +
       `<div><span>${tt('dh.power', 'Vermogen')}</span> <b>${kn(P.kw)} kW</b> · <span>${tt('dh.energy', 'net')}</span> <b>${(P.draw || 0).toFixed(1)} kWh</b> · <span>${tt('dh.regen', 'terug')}</span> <b>${(P.regen || 0).toFixed(1)} kWh</b>${P.fuel ? ` · <b>${P.fuel.toFixed(0)} l</b>` : ''}</div>` +

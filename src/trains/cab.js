@@ -1,4 +1,5 @@
 // Interactieve stuurcabine: klikbare/sleepbare bediening + werkende instrumenten (canvas-texturen).
+import { _t } from '../core/i18n.js';
 import * as THREE from 'three';
 import { WindshieldRain } from './windshield.js';
 import { buildCabVariant } from './cabVariants.js';
@@ -27,7 +28,7 @@ function quadGeo(a, b, c, d) { const g = new THREE.BufferGeometry(); g.setAttrib
 export const cabLang = (cc) => (cc === 'BE' || cc === 'NL') ? 'nl' : (cc === 'FR' || cc === 'LU') ? 'fr' : 'de';
 // 9.6 GSM-R: berichten van/naar de seinpost, gebaseerd op de echte simulatietoestand (geen verzonnen gebeurtenissen)
 export const GSMR_TXT = {
-  nl: { net: 'GSM-R', reg: 'Geregistreerd', call: 'Oproep seinpost…', post: 'Seinpost', red: 'Sein {sig} gesloten: wachten op opening.', delay: 'Vertraging +{min} min genoteerd.', ok: 'Geen bijzonderheden. Goede rit.', wait: 'Gesloten sein {sig}: even geduld, ander treinverkeer.', emg: 'Noodremming gemeld aan seinpost.', btn: 'OPROEP' },
+  nl: { net: 'GSM-R', reg: 'Geregistreerd', call: _t('Oproep seinpost…'), post: 'Seinpost', red: 'Sein {sig} gesloten: wachten op opening.', delay: 'Vertraging +{min} min genoteerd.', ok: _t('Geen bijzonderheden. Goede rit.'), wait: 'Gesloten sein {sig}: even geduld, ander treinverkeer.', emg: _t('Noodremming gemeld aan seinpost.'), btn: 'OPROEP' },
   fr: { net: 'GSM-R', reg: 'Enregistré', call: 'Appel au poste…', post: 'Poste', red: 'Signal {sig} fermé : attendre l’ouverture.', delay: 'Retard +{min} min noté.', ok: 'Rien à signaler. Bonne route.', wait: 'Signal {sig} fermé : patientez, circulation.', emg: 'Freinage d’urgence signalé au poste.', btn: 'APPEL' },
   de: { net: 'GSM-R', reg: 'Registriert', call: 'Ruf Fahrdienstleiter…', post: 'Fdl', red: 'Signal {sig} zeigt Halt: auf Fahrt warten.', delay: 'Verspätung +{min} min notiert.', ok: 'Keine Besonderheiten. Gute Fahrt.', wait: 'Signal {sig} Halt: bitte warten, Zugverkehr.', emg: 'Notbremsung an Fdl gemeldet.', btn: 'RUF' },
 };
@@ -41,8 +42,8 @@ export function gsmrReply(lang, st) {
 export const STATUS_TXT = {
   de: { force: 'Zugkraft / Bremskraft', main: 'Hauptschalter', panto: 'Stromabnehmer', dir: 'Fahrtrichtung', doors: 'Türen', afb: 'AFB', energy: 'Energie', slip: 'Schleuderschutz', wsp: 'Gleitschutz', on: 'EIN', off: 'AUS', up: 'GEHOBEN', down: 'GESENKT', fwd: 'V', rev: 'R', open: 'OFFEN', closed: 'ZU', active: 'AKTIV', slipping: 'SCHLEUDERN!', faults: 'Störungen', noFaults: 'Keine Störungen',
     f: { noVoltage: 'Zugkraft ohne Hauptschalter/Spannung', pantoDown: 'Hauptschalter ein, Stromabnehmer gesenkt', doorsTraction: 'Zugkraft bei offenen Türen gesperrt', lowPipe: 'Hauptluftleitung < 4,5 bar', slip: 'Schleudern erkannt', emergency: 'Notbremsung aktiv', noDir: 'Zugkraft ohne Fahrtrichtung' } },
-  nl: { force: 'Trekkracht / remkracht', main: 'Hoofdschakelaar', panto: 'Stroomafnemer', dir: 'Rijrichting', doors: 'Deuren', afb: 'Snelheidsregelaar', energy: 'Energie', slip: 'Antislip', wsp: 'Antiblokkeer', on: 'AAN', off: 'UIT', up: 'OP', down: 'NEER', fwd: 'V', rev: 'A', open: 'OPEN', closed: 'DICHT', active: 'ACTIEF', slipping: 'SLIP!', faults: 'Storingen', noFaults: 'Geen storingen',
-    f: { noVoltage: 'Tractie gevraagd zonder hoofdschakelaar/spanning', pantoDown: 'Hoofdschakelaar aan, stroomafnemer neer', doorsTraction: 'Tractie geblokkeerd: deuren open', lowPipe: 'Hoofdleiding < 4,5 bar', slip: 'Slippen gedetecteerd', emergency: 'Noodremming actief', noDir: 'Tractie zonder rijrichting' } },
+  nl: { force: 'Trekkracht / remkracht', main: 'Hoofdschakelaar', panto: 'Stroomafnemer', dir: 'Rijrichting', doors: 'Deuren', afb: 'Snelheidsregelaar', energy: 'Energie', slip: 'Antislip', wsp: 'Antiblokkeer', on: 'AAN', off: 'UIT', up: 'OP', down: 'NEER', fwd: 'V', rev: 'A', open: 'OPEN', closed: 'DICHT', active: 'ACTIEF', slipping: 'SLIP!', faults: 'Storingen', noFaults: _t('Geen storingen'),
+    f: { noVoltage: 'Tractie gevraagd zonder hoofdschakelaar/spanning', pantoDown: _t('Hoofdschakelaar aan, stroomafnemer neer'), doorsTraction: _t('Tractie geblokkeerd: deuren open'), lowPipe: 'Hoofdleiding < 4,5 bar', slip: _t('Slippen gedetecteerd'), emergency: _t('Noodremming actief'), noDir: _t('Tractie zonder rijrichting') } },
   fr: { force: 'Effort de traction / freinage', main: 'Disjoncteur', panto: 'Pantographe', dir: 'Sens de marche', doors: 'Portes', afb: 'Vitesse imposée', energy: 'Énergie', slip: 'Anti-patinage', wsp: 'Anti-enrayage', on: 'FERMÉ', off: 'OUVERT', up: 'LEVÉ', down: 'BAISSÉ', fwd: 'AV', rev: 'AR', open: 'OUVERTES', closed: 'FERMÉES', active: 'ACTIF', slipping: 'PATINAGE !', faults: 'Défauts', noFaults: 'Aucun défaut',
     f: { noVoltage: 'Traction demandée sans disjoncteur/tension', pantoDown: 'Disjoncteur fermé, pantographe baissé', doorsTraction: 'Traction bloquée : portes ouvertes', lowPipe: 'Conduite générale < 4,5 bar', slip: 'Patinage détecté', emergency: 'Freinage d\'urgence actif', noDir: 'Traction sans sens de marche' } },
 };
@@ -434,7 +435,7 @@ export class Cab {
   }
   drawDIS(info) {
     const s = this.dis, c = s.ctx, W = s.cv.width, H = s.cv.height; c.fillStyle = '#0a1830'; c.fillRect(0, 0, W, H);
-    const rows = (info.ebula || []).filter(r => r.stop || r.name).slice(0, 3); c.fillStyle = '#f6c400'; c.font = 'bold 26px Arial'; c.textAlign = 'left'; c.fillText('DIS · reizigersinfo', 12, 32);
+    const rows = (info.ebula || []).filter(r => r.stop || r.name).slice(0, 3); c.fillStyle = '#f6c400'; c.font = 'bold 26px Arial'; c.textAlign = 'left'; c.fillText(_t('DIS · reizigersinfo'), 12, 32);
     c.fillStyle = '#fff'; c.font = '24px Arial'; rows.forEach((r, i) => c.fillText((r.name || r.txt || r.km || '').toString().slice(0, 26), 12, 80 + i * 44));
     if (!rows.length) c.fillText('—', 12, 80); s.t.needsUpdate = true;
   }

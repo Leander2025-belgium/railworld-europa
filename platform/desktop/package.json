@@ -68,7 +68,15 @@
       "deleteAppDataOnUninstall": false,
       "runAfterFinish": true,
       "installerIcon": "build/icon.ico",
-      "uninstallerIcon": "build/icon.ico"
+      "uninstallerIcon": "build/icon.ico",
+      "multiLanguageInstaller": true,
+      "installerLanguages": [
+        "nl_NL",
+        "fr_FR",
+        "de_DE",
+        "en_US"
+      ],
+      "language": "1043"
     },
     "linux": {
       "target": [
@@ -95,7 +103,33 @@
         "libsecret-1-0"
       ]
     },
-    "publish": null
+    "publish": null,
+    "mac": {
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "arm64"
+          ]
+        },
+        {
+          "target": "zip",
+          "arch": [
+            "arm64"
+          ]
+        }
+      ],
+      "category": "public.app-category.simulation-games",
+      "icon": "build/icon.png",
+      "identity": null,
+      "hardenedRuntime": false,
+      "gatekeeperAssess": false,
+      "artifactName": "RailWorld-Europe-${version}-macOS-${arch}.${ext}"
+    },
+    "dmg": {
+      "title": "RailWorld Europe ${version}",
+      "writeUpdateInfo": false
+    }
   },
   "desktopName": "railworld-europe.desktop"
 }

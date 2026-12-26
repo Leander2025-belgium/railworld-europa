@@ -10,6 +10,7 @@
 //     aan hetzelfde perron staan (Game.handover).
 // Er worden geen verbindingen verzonnen: ontbreekt een route of is de trein er niet toegelaten, dan eindigt het speelbare
 // traject daar en wordt dat vóór de start gemeld (playableEnd + reason).
+import { _t } from '../core/i18n.js';
 import { composeJourney } from '../world/continental.js';
 import { Route } from '../world/routeCore.js';
 import { candidateChains, checkJunctions } from './planner.js';
@@ -70,7 +71,7 @@ export async function planThrough(ctx, svc, opts = {}) {
       const groups = [[0]]; const revs = [];
       for (let k = 1; k < chain.length; k++) { const r = reversesAt(datas[k - 1], chain[k - 1], datas[k], chain[k]);
         // kopstation zonder keren = een tracé loopt door het station heen (datafout, bv. München–Salzburg door de S-Bahn-stamlijn)
-        const term = ctx.termini && (ctx.termini[chain[k - 1].to] || ctx.termini[chain[k].from]); if (term && !r.rev) throw new Error(`tracé loopt door kopstation ${term} zonder te keren (routedata niet gevalideerd)`);
+        const term = ctx.termini && (ctx.termini[chain[k - 1].to] || ctx.termini[chain[k].from]); if (term && !r.rev) throw new Error(`${_t('tracé loopt door kopstation')} ${term} zonder te keren (routedata niet gevalideerd)`);
         if (r.rev) { groups.push([k]); revs.push({ station: chain[k].from, deg: r.deg }); } else groups[groups.length - 1].push(k); }
       const legs = [];
       for (const gk of groups) {
@@ -88,7 +89,7 @@ export async function planThrough(ctx, svc, opts = {}) {
       res.legs = legs; res.reachable = true; res.playableEnd = legs.at(-1).endName; res.chain = chain; res.reversals = revs; return res;
     } catch (e) { res.tried.push({ chain: chain.map(g => g.route), why: e.message }); }
   }
-  return single(res.tried.length ? 'Geen geldige doorgaande verbinding: ' + res.tried[0].why : 'Geen aansluitende speelbare route naar ' + svc.dest);
+  return single(res.tried.length ? _t('Geen geldige doorgaande verbinding: ') + res.tried[0].why : _t('Geen aansluitende speelbare route naar ') + svc.dest);
 }
 
 // Het spel is al geladen op de huidige route: begint het eerste deel met die route en loopt het naadloos verder, dan wordt

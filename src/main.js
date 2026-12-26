@@ -1,3 +1,4 @@
+import { memProfile, memProfileId, raisePressure, relaxPressure } from './core/memory.js';
 import { recent, rideSummary } from './ui/recent.js';
 import { TrafficControl } from './traffic/control100.js';
 import { earn as earnWage } from './gameplay/economy.js';
@@ -21,7 +22,7 @@ import { installTrainPax } from './passengers/trainPax.js';
 import { UI } from './ui/ui.js';
 import { DispatcherUI } from './ui/dispatcher.js';
 import { Input } from './core/input.js';
-import { loadLang, applyI18n, t } from './core/i18n.js';
+import { loadLang, applyI18n, t, _t } from './core/i18n.js';
 import { settings, gfx, saveSettings } from './core/settings.js';
 import { hudLevelOf, nextLevel } from './ui/hudLayout.js';
 import { VERSION } from './core/version.js';
@@ -76,7 +77,7 @@ class App {
       const ac = new AbortController(); const to = setTimeout(() => ac.abort(), 120000);
       const r = await PM.prefetch(cfg.route || this.data?.routeId, cfg.trainId, (p) => this.ui.loading(0.02 + 0.2 * p.done / Math.max(1, p.total), `Assets ${p.done}/${p.total} · ${(p.bytes / 1e6).toFixed(1)} / ${(p.totalBytes / 1e6).toFixed(1)} MB`), { signal: ac.signal });
       clearTimeout(to); if (r?.errors?.length) console.warn('prefetch', r.errors.slice(0, 3)); } catch (e) { console.warn('prefetch', e.message); } }
-    try { await g.start(cfg, (p, txt) => this.ui.loading(p, txt)); } catch (e) { console.error(e); this.ui.rideInfo = null; this.ui.toast('Fout bij starten: ' + e.message, 'bad'); this.ui.menu(); return; }
+    try { await g.start(cfg, (p, txt) => this.ui.loading(p, txt)); } catch (e) { console.error(e); this.ui.rideInfo = null; this.ui.toast(_t('Fout bij starten: ') + e.message, 'bad'); this.ui.menu(); return; }
     this.ui.rideInfo = null; this.savedAt = performance.now(); if (!cfg.exam && !cfg.carry) recent.add({ ...cfg, through: undefined, route: cfg.route || this.data?.routeId }); // 9.6.2: recente ritten
     if (cfg.mode === 'dispatcher') { this.ui.disp = new DispatcherUI(g, document.getElementById('dispatch')); this.ui.disp.view = { s0: g.dispFocus - 20000, s1: g.dispFocus + 20000 }; for (const st of g.infra.stations) g.traffic.manual.delete(st.id); this.ui.disp.startStats(); mountDispatchEnd(this, g); }
     if (cfg.tutorial) this.tutorial(g);
@@ -179,10 +180,13 @@ class App {
   }
   // 9.8 Performance 4.0: geheugenbeheer – bij overschrijding van het budget eerst ongebruikte opnames vrijgeven, dan één kwaliteitstrap omlaag
   memTick(g, dt) {
-    if (!this.mem) { const info = deviceInfo(); this.mem = new MemoryGuard({ budget: memoryBudget(info, performance.memory?.jsHeapSizeLimit || null), onPressure: (step, over) => {
+    if (!this.mem) { const info = deviceInfo(); const B = memoryBudget(info, performance.memory?.jsHeapSizeLimit || null); B.heapMB = Math.min(B.heapMB, memProfile().heapMB); /* RC2: budget volgt ook het geheugenprofiel */
+      this.mem = new MemoryGuard({ budget: B, onPressure: (step, over) => {
+      if (over.includes('heap')) raisePressure(over.join(',')); /* RC2: steden vroeger laten slapen */
       if (step === 'evict') samples.ensure(new Set(audio.needed || []), Date.now() / 1000, 20);
       else if (ADAPT.level < 3 && this.game) { ADAPT.level++; this.game.adaptLevel = ADAPT.level; this.game.r.applyProfile(); }
       console.info('[geheugen]', step, over.join(','), this.mem.last); } }); window.__mem = this.mem; }
+    relaxPressure(dt); if (this.mem.budget && this._memPid !== memProfileId()) { this._memPid = memProfileId(); this.mem.budget.heapMB = Math.min(memoryBudget(deviceInfo(), performance.memory?.jsHeapSizeLimit || null).heapMB, memProfile().heapMB); }
     this.mem.update(dt, () => { const st = g.r?.stats?.() || {}; return { heapMB: performance.memory ? Math.round(performance.memory.usedJSHeapSize / 1048576) : null, textures: st.textures || 0, geometries: st.geometries || 0 }; });
   }
   keys(g) {
@@ -234,7 +238,7 @@ class App {
     C.reports.push({ date: new Date().toLocaleDateString(), train: sim.spec.name, km: report.km, total: report.total, stars: report.stars }); if (C.reports.length > 40) C.reports.shift();
     let passed = false; if (exam) { const ex = this.data.career.exams[exam]; passed = report.total >= ex.minScore && !report.events.some(e => e.kind === 'spad'); if (passed) { const ni = C.rank + 1; const rk = this.data.career.ranks[ni]; if (rk && rk.exam === exam) { C.rank = ni; C.certs.push(rk.id); } } }
     if (!C.achievements.includes('firstStop') && report.stops.length) C.achievements.push('firstStop');
-    { const ct = this.game?.cfg?.contract; if (ct) { const res = contractResult(ct, report); if (applyContract(C, ct, res)) this.ui.toast('📋 Opdracht voltooid: +€ ' + res.bonus + ' / +' + res.xp + ' XP', 'good'); else if (!res.ok) this.ui.toast('📋 Opdracht niet gehaald (' + ({ spad: 'STS-passage', stars: 'te weinig sterren', late: 'niet stipt genoeg' })[res.why] + ')', 'bad'); } } // 8.0
+    { const ct = this.game?.cfg?.contract; if (ct) { const res = contractResult(ct, report); if (applyContract(C, ct, res)) this.ui.toast(_t('📋 Opdracht voltooid: +€ ') + res.bonus + ' / +' + res.xp + ' XP', 'good'); else if (!res.ok) this.ui.toast(_t('📋 Opdracht niet gehaald (') + ({ spad: 'STS-passage', stars: _t('te weinig sterren'), late: _t('niet stipt genoeg') })[res.why] + ')', 'bad'); } } // 8.0
     { // 9.6 Career 2.0: ritloon (+ opdrachtbonus) ook als virtueel spelgeld op de RailPhone-rekening (geen echt geld)
       const ct = this.game?.cfg?.contract, bonus = ct && (C.contracts?.done || []).includes(ct.id) && !this._paidCt?.has(ct.id) ? ct.bonus : 0; if (bonus) (this._paidCt ||= new Set()).add(ct.id);
       const total = (report.pay || 0) + bonus; if (total > 0) earnWage(total, 'Ritloon ' + (sim.spec.name || '') + (bonus ? ' + opdrachtbonus' : ''), 'job', this.game?.time); }
@@ -266,4 +270,4 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol) && !/[?&
   let tried = false; try { tried = sessionStorage.getItem('rw.verfix') === want; sessionStorage.setItem('rw.verfix', want); } catch (e) { tried = true; }
   if (!tried) { location.reload(); return; }
   const b = document.createElement('div'); b.id = 'verMix'; b.setAttribute('role', 'alert'); b.style.cssText = 'position:fixed;left:50%;top:8px;transform:translateX(-50%);z-index:9999;background:#7a1010;color:#fff;padding:8px 14px;border-radius:8px;font:600 14px system-ui';
-  b.textContent = `Gemengde versies: pagina ${want}, code ${VERSION}. Herlaad volledig (Ctrl/Cmd+Shift+R) of wis de sitegegevens.`; document.body.appendChild(b); })();
+  b.textContent = `${_t('Gemengde versies: pagina')} ${want}, code ${VERSION}. Herlaad volledig (Ctrl/Cmd+Shift+R) of wis de sitegegevens.`; document.body.appendChild(b); })();

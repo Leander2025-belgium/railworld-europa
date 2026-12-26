@@ -62,7 +62,7 @@ import { setTextureSize } from '../rendering/textures.js';
 import { loadScanned } from '../rendering/scanned.js';
 import { mat } from '../rendering/materials.js';
 import { clamp, lerp, fmtTime, bus, Rng } from '../core/util.js';
-import { t } from '../core/i18n.js';
+import { t, _t } from '../core/i18n.js';
 import { applyLiveries } from '../trains/liveries.js';
 import { SidingNet } from '../railway/network.js';
 import { stationText, joinText, noteText } from './announce.js';
@@ -78,7 +78,7 @@ const jget = async (p, tries = 3) => { // fetch met time-out en retry
 export const DEFAULT_ROUTE = 'hamburg-hannover';
 export async function loadData() {
   if (DATA) return DATA;
-  const [trains, career, index, jn, career4] = await Promise.all([jget('data/trains.json'), jget('data/career.json'), jget('data/routes/index.json').catch(() => ({ routes: [{ id: DEFAULT_ROUTE, name: 'Hamburg – Hannover' }] })), jget('data/routes/journeys.json').catch(() => ({ journeys: [] })), jget('data/career4.json').catch(() => null)]);
+  const [trains, career, index, jn, career4] = await Promise.all([jget('data/trains.json'), jget('data/career.json'), jget('data/routes/index.json').catch(() => ({ routes: [{ id: DEFAULT_ROUTE, name: _t('Hamburg – Hannover') }] })), jget('data/routes/journeys.json').catch(() => ({ journeys: [] })), jget('data/career4.json').catch(() => null)]);
   applyLiveries(trains.trains); // 7.2: eigen livreien uit de livrei-editor
   DATA = { trains, career, career4, index: index.routes.concat(jn.journeys || []), journeys: jn.journeys || [], route: null, tt: null, routeId: null }; // 6.0: doorlopende reizen staan als 'reis:...' in de index
   // 9.4 online: alleen routes/reizen uit de licentie aanbieden (de server weigert de rest toch); volledige lijst blijft in allIndex

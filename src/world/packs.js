@@ -1,3 +1,4 @@
+import { _t } from '../core/i18n.js';
 // 9.0 Wereldpakketten: downloadbeheer op Cache Storage (offline spelen via sw.js).
 // 9.4 Asset Streaming 2.0: online (platform) komt de lijst uit /api/assets/manifest, met per pakket of het in je licentie zit
 // (bestandenlijst alleen dan); vóór een rit worden alleen de bestanden voor die route + trein opgehaald (/api/assets/bundle),
@@ -25,7 +26,7 @@ export async function fetchBytes(url, { signal, stallMs = 30000, tries = 3, onBy
       const out = new Uint8Array(n); let o = 0; for (const p of parts) { out.set(p, o); o += p.byteLength; }
       return { buf: out.buffer, type: r.headers.get('content-type') };
     } catch (e) {
-      last = signal?.aborted ? e : (e.name === 'AbortError' ? new Error('verbinding stilgevallen (' + Math.round(stallMs / 1000) + ' s geen data)') : e);
+      last = signal?.aborted ? e : (e.name === 'AbortError' ? new Error(_t('verbinding stilgevallen (') + Math.round(stallMs / 1000) + ' s geen data)') : e);
       if (signal?.aborted || (e.status && e.status < 500 && e.status !== 408 && e.status !== 429)) throw last; // 4xx (bv. 403 licentie) niet herhalen
       if (a < tries - 1) await new Promise(r => setTimeout(r, 1000 * 2 ** a));
     } finally { clearTimeout(timer); signal?.removeEventListener('abort', stop); }

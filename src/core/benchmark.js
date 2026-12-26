@@ -2,6 +2,7 @@
 // één keer per kwaliteitsprofiel. Meet uitsluitend wat de browser betrouwbaar kan meten: tijd tussen frames (rAF),
 // CPU-tijd van een spelframe, draw calls, driehoeken en JS-heap. Geen GPU-temperatuur of stroomverbruik (niet uitleesbaar).
 // Tijdens de test staan dynamische resolutie, adaptieve kwaliteit en FPS-limiet uit, zodat de profielen eerlijk vergelijkbaar zijn.
+import { _t } from './i18n.js';
 import { settings, saveSettings, ADAPT, PROFILES } from './settings.js';
 
 export const BENCH = {
@@ -13,8 +14,8 @@ export const BENCH = {
 // 10.0: meetscenario's. 'route' = de bestaande camerarit; 'station' = zware stationsscène (Gent-Sint-Pieters, ochtendspits, verkeer,
 // reizigers): vrije camera op het perron die langzaam rondkijkt. Zelfde scène voor elk profiel/renderer → vergelijkbaar.
 export const SCENES = {
-  route: { label: 'Camerarit Keulen–Frankfurt' },
-  station: { label: 'Station Gent-Sint-Pieters (spits)', route: 'oostende-brussel', from: 'gent-sint-pieters', hour: 8.1, seconds: 30 },
+  route: { label: _t('Camerarit Keulen–Frankfurt') },
+  station: { label: _t('Station Gent-Sint-Pieters (spits)'), route: 'oostende-brussel', from: 'gent-sint-pieters', hour: 8.1, seconds: 30 },
 };
 // Pose in het lokale stelsel van het station (x langs het perron, z dwars): ooghoogte, langzaam heen en weer kijkend (pure functie).
 export function stationPose(t, L, zc) { const yaw = 0.55 * Math.sin(t * 0.21), x = -0.25 * L + 0.1 * L * Math.sin(t * 0.05); return { p: [x, 1.7, zc + 0.3], look: [x + 60 * Math.cos(yaw), 2.2, zc + 60 * Math.sin(yaw)] }; }
@@ -115,9 +116,9 @@ export async function runBenchmark(app, opt = {}) {
 
 // Leesbare samenvatting voor in het spel (HTML-tabel).
 export function benchTable(rep) {
-  const rows = rep.results.map(r => `<tr><td>${rep.compare ? `${r.renderer === 'webgpu' ? 'WebGPU' : 'WebGL2'}${r.fallback ? ' ⚠ (terugval van ' + r.requested + ')' : ''} · ` : ''}${r.profile}</td><td>${r.stats.avgFps ?? '–'}</td><td>${r.stats.low1Fps ?? '–'}</td><td>${r.stats.p50 ?? '–'} / ${r.stats.p95 ?? '–'} / ${r.stats.p99 ?? '–'}</td><td>${r.cpuMs.p50 ?? '–'}</td><td>${r.drawCalls ?? '–'}</td><td>${r.heapMB ?? '–'}</td></tr>`).join('');
+  const rows = rep.results.map(r => `<tr><td>${rep.compare ? `${r.renderer === 'webgpu' ? 'WebGPU' : 'WebGL2'}${r.fallback ? _t(' ⚠ (terugval van ') + r.requested + ')' : ''} · ` : ''}${r.profile}</td><td>${r.stats.avgFps ?? '–'}</td><td>${r.stats.low1Fps ?? '–'}</td><td>${r.stats.p50 ?? '–'} / ${r.stats.p95 ?? '–'} / ${r.stats.p99 ?? '–'}</td><td>${r.cpuMs.p50 ?? '–'}</td><td>${r.drawCalls ?? '–'}</td><td>${r.heapMB ?? '–'}</td></tr>`).join('');
   const rec = rep.recommend60; return `<p class="small muted">${rep.gpu || ''} · ${rep.screen.w}×${rep.screen.h} @${rep.screen.dpr}x · ${rep.sceneLabel || ("route " + rep.route)} · ${rep.seconds} s per profiel</p>
-    <table class="bench"><tr><th>Profiel</th><th>Gem. FPS</th><th>1%-low</th><th>Frametijd p50/p95/p99 ms</th><th>CPU ms</th><th>Draw calls</th><th>Heap MB</th></tr>${rows}</table>
-    ${(rep.rendererCompare || []).length ? `<h3>WebGPU vs WebGL2</h3><table class="bench"><tr><th>Profiel</th><th>WebGPU gem./1%-low</th><th>WebGL2 gem./1%-low</th><th>Verhouding</th></tr>${rep.rendererCompare.map(c => `<tr><td>${c.profile}</td><td>${c.webgpu.avgFps} / ${c.webgpu.low1Fps}</td><td>${c.webgl2.avgFps} / ${c.webgl2.low1Fps}</td><td>${c.fpsRatio ?? '–'}×</td></tr>`).join('')}</table>` : rep.compare ? '<p class="small">⚠ Geen volledige vergelijking: één van beide renderers kon niet starten (zie terugval in de tabel).</p>' : ''}
+    <table class="bench"><tr><th>${_t('Profiel')}</th><th>${_t('Gem. FPS')}</th><th>${_t('1%-low')}</th><th>${_t('Frametijd p50/p95/p99 ms')}</th><th>${_t('CPU ms')}</th><th>${_t('Draw calls')}</th><th>${_t('Heap MB')}</th></tr>${rows}</table>
+    ${(rep.rendererCompare || []).length ? `<h3>${_t('WebGPU vs WebGL2')}</h3><table class="bench"><tr><th>${_t('Profiel')}</th><th>${_t('WebGPU gem./1%-low')}</th><th>${_t('WebGL2 gem./1%-low')}</th><th>${_t('Verhouding')}</th></tr>${rep.rendererCompare.map(c => `<tr><td>${c.profile}</td><td>${c.webgpu.avgFps} / ${c.webgpu.low1Fps}</td><td>${c.webgl2.avgFps} / ${c.webgl2.low1Fps}</td><td>${c.fpsRatio ?? '–'}×</td></tr>`).join('')}</table>` : rep.compare ? '<p class="small">' + _t('⚠ Geen volledige vergelijking: één van beide renderers kon niet starten (zie terugval in de tabel).') + '</p>' : ''}
     <p>${rec ? (rec.fps ? `Advies: <b>${rec.profile}</b>${rec.renderer && rep.compare ? ' met ' + (rec.renderer === 'webgpu' ? 'WebGPU' : 'WebGL2') : ''} haalt stabiel ${rec.fps} FPS op dit apparaat.` : `Geen profiel haalt 30 FPS stabiel; lichtste profiel: <b>${rec.profile}</b>.`) : ''}</p>`;
 }

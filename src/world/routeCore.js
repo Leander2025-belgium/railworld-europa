@@ -53,6 +53,7 @@ export function decodeCrossovers(list, R) {
 export function crossoverLat(x, s) { const u = Math.max(0, Math.min(1, (s - x.sA) / (x.sB - x.sA))); const k = u * u * (3 - 2 * u); return (x.sideA + (x.sideB - x.sideA) * k) * MAIN_LAT; }
 export function sidingLat(sd, s) { const S = sd.S; let lo = 0, hi = S.length - 1; if (s <= S[0]) return sd.Lt[0]; if (s >= S[hi]) return sd.Lt[hi]; while (hi - lo > 1) { const m = (lo + hi) >> 1; if (S[m] <= s) lo = m; else hi = m; } const t = (s - S[lo]) / ((S[hi] - S[lo]) || 1); return sd.Lt[lo] + (sd.Lt[hi] - sd.Lt[lo]) * t; }
 
+const gk = (x, z) => x * 131072 + z; /* uniek zolang |z| < 65536 cellen (16 000 km) */
 export class Route {
   static defaultSpeedMode = 'balanced';
   constructor(data) {
@@ -209,9 +210,10 @@ export class Route {
   }
   setSpeedMode(mode) { this.speedMode = mode; this._buildLimits(); return this; }
   zoneAt(s) { const z = this.speedZones; let lo = 0, hi = z.length - 1; while (lo < hi) { const m = (lo + hi + 1) >> 1; if (z[m].s0 <= s) lo = m; else hi = m - 1; } return z[lo]; }
+  // RC2 Memory Engine 2.0: numerieke rastersleutels (vroeger een nieuwe string per bekeken cel: tot 225 per oproep, miljoenen per minuut)
   _buildGrid() {
     const C = 250, g = new Map(); this.gridC = C;
-    for (let i = 0; i < this.N; i += 4) { const key = Math.floor(this.PX[i] / C) + ',' + Math.floor(this.PZ[i] / C); if (!g.has(key)) g.set(key, []); g.get(key).push(i); }
+    for (let i = 0; i < this.N; i += 4) { const key = gk(Math.floor(this.PX[i] / C), Math.floor(this.PZ[i] / C)); if (!g.has(key)) g.set(key, []); g.get(key).push(i); }
     this.grid = g;
   }
   // --- queries ---
@@ -236,11 +238,11 @@ export class Route {
     for (let ring = 0; ring <= maxRing && best < 0; ring++) {
       for (let a = -ring; a <= ring; a++) for (let b = -ring; b <= ring; b++) {
         if (Math.max(Math.abs(a), Math.abs(b)) !== ring) continue;
-        const l = this.grid.get((cx + a) + ',' + (cz + b)); if (!l) continue;
+        const l = this.grid.get(gk(cx + a, cz + b)); if (!l) continue;
         for (const i of l) { const d = (this.PX[i] - x) ** 2 + (this.PZ[i] - z) ** 2; if (d < bd) { bd = d; best = i; } }
       }
       if (best >= 0 && ring < maxRing) { // één extra ring voor correctheid
-        for (let a = -ring - 1; a <= ring + 1; a++) for (let b = -ring - 1; b <= ring + 1; b++) { if (Math.max(Math.abs(a), Math.abs(b)) !== ring + 1) continue; const l = this.grid.get((cx + a) + ',' + (cz + b)); if (!l) continue; for (const i of l) { const d = (this.PX[i] - x) ** 2 + (this.PZ[i] - z) ** 2; if (d < bd) { bd = d; best = i; } } }
+        for (let a = -ring - 1; a <= ring + 1; a++) for (let b = -ring - 1; b <= ring + 1; b++) { if (Math.max(Math.abs(a), Math.abs(b)) !== ring + 1) continue; const l = this.grid.get(gk(cx + a, cz + b)); if (!l) continue; for (const i of l) { const d = (this.PX[i] - x) ** 2 + (this.PZ[i] - z) ** 2; if (d < bd) { bd = d; best = i; } } }
       }
     }
     if (best < 0) return null;

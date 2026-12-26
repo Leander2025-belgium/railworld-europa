@@ -2,6 +2,7 @@
 // Pure logica (geen DOM): werkgevers, sollicitaties, opleiding, bevoegdheden (treintype, routekennis, land),
 // dienstroosters (vroeg/laat/nacht met pauzes), loon in VIRTUEEL spelgeld, beoordelingen, promoties, dossier.
 // Staat leeft in het bestaande loopbaanbestand (saves.career()) onder C.c4; de 8.x–9.6-velden blijven ongewijzigd.
+import { _t } from '../core/i18n.js';
 import { seeded } from './contracts.js';
 import { randomService } from './scenarios.js';
 
@@ -35,7 +36,7 @@ export function apply(C, D, empId, role, now) {
   const app = { emp: empId, role, status, at: now ?? Date.now() }; S.apps.push(app); if (S.apps.length > 40) S.apps.shift();
   if (status === 'hired') {
     const prev = S.employer; S.employer = empId; S.role = role; S.roster = null;
-    note(S, `${prev && prev !== empId ? 'Werkgever gewisseld naar' : 'Aangenomen bij'} ${E.name} als ${D.roles[role].name.nl}`, now);
+    note(S, `${prev && prev !== empId ? _t('Werkgever gewisseld naar') : _t('Aangenomen bij')} ${E.name} als ${D.roles[role].name.nl}`, now);
   } else note(S, `Sollicitatie ${E.name} (${D.roles[role].name.nl}): eerst opleiding en theorie-examen`, now);
   return { ok: true, status };
 }

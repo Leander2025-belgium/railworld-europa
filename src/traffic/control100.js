@@ -1,3 +1,4 @@
+import { _t } from '../core/i18n.js';
 // 10.0 Verkeersleiding (Traffic Control): automatische dispositiebeslissingen bovenop de seinen en rijwegen.
 //  1. Aansluitingen bewaken: een vertrekkende reizigerstrein wacht een beperkte tijd op een vertraagde aanvoertrein die volgens
 //     de dienstregeling een overstap op hem heeft (geplande aankomst vóór het geplande vertrek, 2–20 min overstaptijd).
@@ -51,7 +52,7 @@ export class TrafficControl {
   // korte tekst voor UI/RailPhone
   static text(d) {
     const id = (x) => String(x).replace(/-\d+$/, ''); const m = (s) => Math.max(1, Math.round(s / 60));
-    if (d.kind === 'holdConnection') return `${id(d.train)} wacht in ${d.name} op ${d.feederPlayer ? 'uw trein' : id(d.feeder)} (aansluiting, +${m(d.wait)} min)`;
+    if (d.kind === 'holdConnection') return `${id(d.train)} wacht in ${d.name} op ${d.feederPlayer ? _t('uw trein') : id(d.feeder)} (aansluiting, +${m(d.wait)} min)`;
     if (d.kind === 'shortTurnDelay') return `${id(d.train)} eindigt in ${d.name} i.p.v. ${d.planned} (vertraging ${m(d.delay)} min)`;
     return d.kind;
   }

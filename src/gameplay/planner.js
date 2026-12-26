@@ -3,6 +3,7 @@
 // er één doorlopend tracé van samen (continental.composeJourney) en controleert het zoals tools/routegen/journeys.mjs:
 // geen sprong (> 25 m) of knik (> 20° over 60 m) bij een overgang, geen kopmaken (> 100°), gelijke spoorwijdte, en minstens
 // één trein die op alle segmenten is toegelaten. Lukt een keten niet, dan wordt de volgende geprobeerd.
+import { _t } from '../core/i18n.js';
 import { composeJourney } from '../world/continental.js';
 import { Route, DS } from '../world/routeCore.js';
 import { compat } from '../core/compat.js';
@@ -36,7 +37,7 @@ export function checkJunctions(route, J) {
     const turn = Math.abs(wrap(route.heading(Math.min(route.L - 1, s + 350)) - route.heading(Math.max(0, s - 350)))) * 180 / Math.PI;
     let kink = 0; for (let x = s - 300; x < s + 300; x += 10) kink = Math.max(kink, Math.abs(wrap(route.heading(x + 30) - route.heading(x - 30))) * 180 / Math.PI);
     checks.push({ at: g.until, maxStepM: +maxStep.toFixed(2), turnDeg: +turn.toFixed(1), kink60mDeg: +kink.toFixed(1) });
-    if (maxStep > 25) throw new Error(`sprong van ${maxStep.toFixed(1)} m bij ${g.until}`); if (turn > 100) throw new Error(`kopmaken nodig bij ${g.until}`); if (kink > 20) throw new Error(`knik van ${kink.toFixed(0)}° bij ${g.until}`);
+    if (maxStep > 25) throw new Error(`${_t('sprong van')} ${maxStep.toFixed(1)} m bij ${g.until}`); if (turn > 100) throw new Error(`${_t('kopmaken nodig bij')} ${g.until}`); if (kink > 20) throw new Error(`${_t('knik van')} ${kink.toFixed(0)}° bij ${g.until}`);
   }
   return checks;
 }
@@ -60,5 +61,5 @@ export async function planJourney(ctx, from, to, opts = {}) {
       return { entry, tried };
     } catch (e) { tried.push({ chain: chain.map(g => g.route).join(' → '), reason: e.message }); }
   }
-  return { entry: null, tried, reason: chains.length ? 'alle ketens afgekeurd' : 'geen verbinding gevonden' };
+  return { entry: null, tried, reason: chains.length ? _t('alle ketens afgekeurd') : _t('geen verbinding gevonden') };
 }

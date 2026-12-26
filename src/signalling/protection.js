@@ -1,4 +1,5 @@
 // Duitse treinbeïnvloeding (vereenvoudigd maar functioneel): PZB 90 (Zugart O), LZB en SIFA.
+import { _t } from '../core/i18n.js';
 import { clamp } from '../core/util.js';
 
 // ---------------- PZB 90 (9.6.1: PZB 5.0) ----------------
@@ -107,11 +108,11 @@ export class LZB {
 // t1 = lampje, t2 = zoemer/alarm, t3 = noodrem (seconden zonder bediening).
 export const NATIONAL = {
   DE: { vig: { name: 'SIFA', t1: 30, t2: 32.5, t3: 35 }, style: 'ks', speedAtSignal: 'Zs3', aspects: { Hp0: 'Hp 0 (Halt)', Ks1: 'Ks 1 (Fahrt)', Ks2: 'Ks 2 (Halt erwarten)', Zs1: 'Zs 1 (Ersatzsignal)' } },
-  AT: { vig: { name: 'SIFA', t1: 30, t2: 32.5, t3: 35 }, style: 'at', speedAtSignal: 'aspect', aspects: { Hp0: 'Halt', Ks1: 'Frei', Ks2: 'Vorsicht', Zs1: 'Ersatzsignal' }, speedAspect: 'Frei mit' },
+  AT: { vig: { name: 'SIFA', t1: 30, t2: 32.5, t3: 35 }, style: 'at', speedAtSignal: 'aspect', aspects: { Hp0: 'Halt', Ks1: 'Frei', Ks2: 'Vorsicht', Zs1: 'Ersatzsignal' }, speedAspect: _t('Frei mit') },
   CH: { vig: { name: 'SIFA', t1: 30, t2: 32.5, t3: 35 }, style: 'ch', speedAtSignal: 'aspect', aspects: { Hp0: 'Halt', Ks1: 'Fahrt', Ks2: 'Warnung', Zs1: 'Hilfssignal' }, speedAspect: 'Fahrbegriff' },
-  BE: { vig: { name: 'Dodeman', t1: 60, t2: 62.5, t3: 65 }, style: 'be', speedAtSignal: 'number', aspects: { Hp0: 'Rood', Ks1: 'Groen', Ks2: 'Dubbel geel', Zs1: 'Wit (toelating)' } },
+  BE: { vig: { name: 'Dodeman', t1: 60, t2: 62.5, t3: 65 }, style: 'be', speedAtSignal: 'number', aspects: { Hp0: 'Rood', Ks1: 'Groen', Ks2: _t('Dubbel geel'), Zs1: _t('Wit (toelating)') } },
   LU: { vig: { name: 'Veille', t1: 60, t2: 62.5, t3: 65 }, style: 'be', speedAtSignal: 'number', aspects: { Hp0: 'Rouge', Ks1: 'Vert', Ks2: 'Double jaune', Zs1: 'Blanc' } },
-  NL: { vig: { name: 'Dodeman', t1: 60, t2: 62.5, t3: 65 }, style: 'nl', speedAtSignal: 'number', aspects: { Hp0: 'Rood', Ks1: 'Groen', Ks2: 'Geel', Zs1: 'Wit (op zicht)' } },
+  NL: { vig: { name: 'Dodeman', t1: 60, t2: 62.5, t3: 65 }, style: 'nl', speedAtSignal: 'number', aspects: { Hp0: 'Rood', Ks1: 'Groen', Ks2: 'Geel', Zs1: _t('Wit (op zicht)') } },
   FR: { vig: { name: 'VACMA', t1: 55, t2: 57.5, t3: 60 }, style: 'fr', speedAtSignal: 'none', aspects: { Hp0: 'Carré / sémaphore', Ks1: 'Voie libre', Ks2: 'Avertissement', Zs1: 'Rouge clignotant (marche à vue)' } },
   DK: { vig: { name: 'Dødmand', t1: 60, t2: 62.5, t3: 65 }, style: 'dk', speedAtSignal: 'aspect', aspects: { Hp0: 'Stop', Ks1: 'Kør', Ks2: 'Kør med forsigtighed', Zs1: 'Hvidt blink (forbikørsel)' }, speedAspect: 'Kør' },
   // 9.2: overige landen (seinvorm vereenvoudigd, zie SYSTEM_INFO in systems.js)
@@ -156,7 +157,7 @@ export class NationalATP {
     if (!active) return; const vk = Math.abs(st.v) * 3.6;
     if (this.sys === 'TBL1+') {
       if (hz === 1000) { this.waitAck = true; this.ackDeadline = 3; this.cautionDist = 0; }
-      if (hz === 500 && vk > 40) this.trip(`snelheid ${Math.round(vk)} > 40 km/h vóór rood sein`);
+      if (hz === 500 && vk > 40) this.trip(`snelheid ${Math.round(vk)} > ${_t('40 km/h vóór rood sein')}`);
       if (hz === 2000 && !(befehl && vk <= 40)) this.trip('rood sein gepasseerd');
     } else if (this.sys === 'ATB-EG') { if (hz === 2000 && vk > 40 && !befehl) this.trip('ATB-Vv: rood sein gepasseerd boven 40 km/h'); }
     else if (this.sys === 'ZUB' && hz === 2000 && !befehl) this.trip('Signum/ZUB: Halt überfahren');
@@ -178,7 +179,7 @@ export class NationalATP {
     if (this.continuous) { // remcurve zoals ETCS/ATC: vPerm uit doelen, eerst bedrijfsremming, daarna noodrem
       const b0 = this.sys === 'ZSI 127' ? 0.45 : 0.55, b = Number.isFinite(this.bTrain) && this.bTrain > 0 ? Math.min(b0, this.bTrain * 0.9) : b0; let vp = lim;
       for (const t of targets) vp = Math.min(vp, Math.sqrt(Math.max(0, (t.v / 3.6) ** 2 + 2 * b * Math.max(0, t.dist - 25))) * 3.6);
-      this.vPerm = vp; this.warn = vk > vp + 2; this.service = vk > vp + 5; if (vk > vp + 12) this.trip(`remcurve overschreden (${Math.round(vk)} > ${Math.round(vp)} km/h)`);
+      this.vPerm = vp; this.warn = vk > vp + 2; this.service = vk > vp + 5; if (vk > vp + 12) this.trip(`${_t('remcurve overschreden (')}${Math.round(vk)} > ${Math.round(vp)} km/h)`);
       return;
     }
     if (this.cautionDist != null) { this.cautionDist += Math.abs(st.v) * dt; if (this.cautionDist > 1500) this.cautionDist = null; }

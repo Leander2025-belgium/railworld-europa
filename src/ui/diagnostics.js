@@ -1,4 +1,5 @@
 // 9.0 Uitgebreid diagnosescherm (hoofdmenu → 🩺 Diagnose, of F6 in het spel).
+import { _t } from '../core/i18n.js';
 import { VERSION } from '../core/version.js';
 // 1) Systeem: browser, WebGL2/WebGPU, GPU, limieten, opslag. 2) Installatie: elk bestand waarnaar de game verwijst (modellen, treinen,
 // fototexturen, routes, landgebruik, dienstregelingen) wordt opgevraagd; ontbrekende bestanden worden per categorie getoond.
@@ -21,9 +22,9 @@ export async function systemInfo() {
   if (gl) { const e = gl.getExtension('WEBGL_debug_renderer_info'); Object.assign(I, { gpu: e ? gl.getParameter(e.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER), vendor: e ? gl.getParameter(e.UNMASKED_VENDOR_WEBGL) : gl.getParameter(gl.VENDOR),
     maxTexture: gl.getParameter(gl.MAX_TEXTURE_SIZE), maxSamples: gl.getParameter(gl.MAX_SAMPLES), floatRT: !!gl.getExtension('EXT_color_buffer_float'), astc: !!gl.getExtension('WEBGL_compressed_texture_astc'), s3tc: !!gl.getExtension('WEBGL_compressed_texture_s3tc'), etc: !!gl.getExtension('WEBGL_compressed_texture_etc') });
     gl.getExtension('WEBGL_lose_context')?.loseContext(); }
-  if (navigator.gpu) { try { const a = await navigator.gpu.requestAdapter(); I.webgpuAdapter = a ? (a.info?.description || a.info?.architecture || a.info?.vendor || 'ja') : 'geen adapter'; } catch (e) { I.webgpuAdapter = 'fout: ' + e.message; } }
+  if (navigator.gpu) { try { const a = await navigator.gpu.requestAdapter(); I.webgpuAdapter = a ? (a.info?.description || a.info?.architecture || a.info?.vendor || 'ja') : _t('geen adapter'); } catch (e) { I.webgpuAdapter = 'fout: ' + e.message; } }
   try { const est = await navigator.storage?.estimate?.(); if (est) I.storage = { usedMB: Math.round(est.usage / 1e6), quotaMB: Math.round(est.quota / 1e6) }; } catch { }
-  I.profile = settings.profile; I.view = gfx().view; I.platform = { kind: PLATFORM.kind, os: PLATFORM.os, mobile: PLATFORM.mobile, origin: PLATFORM.origin }; { const ls = licenseStatus(); I.licensing = ls.enabled ? (ls.active ? `${ls.edition} (${ls.mode})` : 'geen geldige licentie') : 'lokale versie (geen controle)'; } return I;
+  I.profile = settings.profile; I.view = gfx().view; I.platform = { kind: PLATFORM.kind, os: PLATFORM.os, mobile: PLATFORM.mobile, origin: PLATFORM.origin }; { const ls = licenseStatus(); I.licensing = ls.enabled ? (ls.active ? `${ls.edition} (${ls.mode})` : _t('geen geldige licentie')) : _t('lokale versie (geen controle)'); } return I;
 }
 
 // Lijst van alle bestanden waarnaar de game verwijst, per categorie (zelfde bronnen als tools/assetcheck.mjs).
@@ -58,24 +59,24 @@ export function worldInfo(g) {
 // ---------- scherm ----------
 export async function diagnosticsScreen(ui) {
   const g = ui.app?.game?.running ? ui.app.game : null; const rep = { version: VERSION, time: new Date().toISOString() };
-  ui.modal(`<h2>🩺 Diagnose</h2><div id="dgBody"><p>Systeem controleren…</p></div><div class="row"><button id="dgFull">Volledige installatie controleren</button><button id="dgJson">Rapport downloaden (JSON)</button><button id="dgClose">Sluiten</button></div>`, 'wide');
+  ui.modal(`<h2>${_t('🩺 Diagnose')}</h2><div id="dgBody"><p>${_t('Systeem controleren…')}</p></div><div class="row"><button id="dgFull">${_t('Volledige installatie controleren')}</button><button id="dgJson">${_t('Rapport downloaden (JSON)')}</button><button id="dgClose">${_t('Sluiten')}</button></div>`, 'wide');
   const B = document.getElementById('dgBody'); document.getElementById('dgClose').onclick = () => { ui.closeModal(); if (g) g.paused = false; };
   document.getElementById('dgJson').onclick = () => { const a = document.createElement('a'); a.download = 'railworld-diagnose-' + Date.now() + '.json'; a.href = URL.createObjectURL(new Blob([JSON.stringify(rep, null, 1)], { type: 'application/json' })); a.click(); };
   const ok = (b) => b ? '✅' : '❌', row = (k, v) => `<tr><td>${esc(k)}</td><td>${v}</td></tr>`;
   const draw = () => {
     const S = rep.system, Wd = rep.world, In = rep.install; let h = '';
-    if (S) h += `<h3>Systeem</h3><table class="bench">${row('Browser', esc(S.ua))}${row('GPU', esc(S.gpu || '?') + ' · ' + esc(S.vendor || ''))}${row('WebGL2', ok(S.webgl2))}${row('WebGPU', S.webgpu ? '✅ beschikbaar (' + esc(S.webgpuAdapter || '') + ') – de game rendert nog met WebGL2' : '— niet beschikbaar in deze browser')}
-      ${row('Max. textuur', S.maxTexture)}${row('Textuurcompressie', ['astc', 's3tc', 'etc'].filter(k => S[k]).join(', ') || 'geen')}${row('Scherm', S.screen + ' @' + S.dpr + 'x')}${row('Kernen / geheugen', (S.cores || '?') + ' / ' + (S.memoryGB ? S.memoryGB + ' GB' : '?'))}
-      ${row('Opslag', S.storage ? S.storage.usedMB + ' MB van ' + S.storage.quotaMB + ' MB' : '?')}${row('Veilige context (https/localhost)', ok(S.secure))}${row('Profiel / zichtafstand', esc(S.profile) + ' / ' + S.view + ' m')}</table>`;
-    if (Wd) h += `<h3>Huidige wereld (${esc(Wd.route)})</h3><table class="bench">${row('Landgebruik / OSM-objecten', ok(Wd.landuse) + ' / ' + ok(Wd.osmObjects))}${row('Chunks klaar', Wd.ready + ' / ' + Wd.chunks)}
+    if (S) h += `<h3>${_t('Systeem')}</h3><table class="bench">${row('Browser', esc(S.ua))}${row('GPU', esc(S.gpu || '?') + ' · ' + esc(S.vendor || ''))}${row('WebGL2', ok(S.webgl2))}${row('WebGPU', S.webgpu ? _t('✅ beschikbaar (') + esc(S.webgpuAdapter || '') + _t(') – de game rendert nog met WebGL2') : '— niet beschikbaar in deze browser')}
+      ${row(_t('Max. textuur'), S.maxTexture)}${row('Textuurcompressie', ['astc', 's3tc', 'etc'].filter(k => S[k]).join(', ') || 'geen')}${row('Scherm', S.screen + ' @' + S.dpr + 'x')}${row('Kernen / geheugen', (S.cores || '?') + ' / ' + (S.memoryGB ? S.memoryGB + ' GB' : '?'))}
+      ${row('Opslag', S.storage ? S.storage.usedMB + _t(' MB van ') + S.storage.quotaMB + ' MB' : '?')}${row('Veilige context (https/localhost)', ok(S.secure))}${row('Profiel / zichtafstand', esc(S.profile) + ' / ' + S.view + ' m')}</table>`;
+    if (Wd) h += `<h3>${_t('Huidige wereld (')}${esc(Wd.route)})</h3><table class="bench">${row('Landgebruik / OSM-objecten', ok(Wd.landuse) + ' / ' + ok(Wd.osmObjects))}${row(_t('Chunks klaar'), Wd.ready + ' / ' + Wd.chunks)}
       ${row('Gebouwen / wegen / water', Wd.buildings + ' / ' + Wd.roads + ' / ' + Wd.water)}${row('Bomen / grasplukken', Wd.trees + ' / ' + Wd.grass)}${row('Straatlantaarns / schepen', Wd.lamps + ' / ' + Wd.ships)}
-      ${row('Chunks zonder gebouwen én bomen', Wd.emptyChunks.length ? '⚠ ' + Wd.emptyChunks.length + ': ' + esc(Wd.emptyChunks.slice(0, 8).join(', ')) : '0')}${row('Stations gebouwd / op route', Wd.stationsBuilt + ' / ' + Wd.stationsOnRoute)}
-      ${row('Treinen (gesimuleerd / getekend)', Wd.trainsSim + ' / ' + Wd.trainsDrawn)}${row('Fototexturen', esc(Wd.textures.photoRes) + ' · ' + Wd.textures.photoLoaded + ' van ' + Wd.textures.photoAvailable + ' geladen' + (Wd.textures.photoFailed.length ? ' · ❌ mislukt: ' + esc(Wd.textures.photoFailed.join(', ')) : ''))}
-      ${row('GPU-texturen / geometrieën', Wd.textures.gpuTextures + ' / ' + Wd.textures.geometries)}${row('Draw calls / driehoeken', Wd.drawCalls + ' / ' + (Wd.triangles || 0).toLocaleString('nl'))}${row('Weggelaten ongeldige geometrie', Wd.droppedNaNGeometry)}${row('JS-heap', Wd.heapMB != null ? Wd.heapMB + ' MB' : 'n.v.t. (niet in deze browser)')}</table>`;
-    if (In) { const miss = Object.values(In).reduce((a, x) => a + x.missing.length, 0); h += `<h3>Installatie ${miss ? '⚠ ' + miss + ' bestanden ontbreken' : '✅ compleet'}</h3><table class="bench">` + Object.entries(In).map(([k, x]) => row(k, (x.missing.length ? '❌ ' + x.missing.length + ' van ' + x.total + ' ontbreken: ' + esc(x.missing.slice(0, 5).join(', ')) + (x.missing.length > 5 ? ' …' : '') : '✅ ' + x.total))).join('') + '</table>'
-      + (In.dienstregelingen?.missing.length ? '<p class="small muted">Zonder dienstregelingsbestand gebruikt een route de gegenereerde dienstregeling (geen fout).</p>' : ''); }
-    else if (rep.installProgress) h += `<p>Installatie controleren… ${rep.installProgress}</p>`;
-    const E = window.__errors || []; h += `<h3>Laatste fouten (${E.length})</h3>` + (E.length ? '<pre class="small">' + esc(E.slice(-15).map(e => e.t + ' ' + e.m).join('\n')) + '</pre>' : '<p>Geen fouten opgevangen in deze sessie.</p>');
+      ${row(_t('Chunks zonder gebouwen én bomen'), Wd.emptyChunks.length ? '⚠ ' + Wd.emptyChunks.length + ': ' + esc(Wd.emptyChunks.slice(0, 8).join(', ')) : '0')}${row('Stations gebouwd / op route', Wd.stationsBuilt + ' / ' + Wd.stationsOnRoute)}
+      ${row(_t('Treinen (gesimuleerd / getekend)'), Wd.trainsSim + ' / ' + Wd.trainsDrawn)}${row('Fototexturen', esc(Wd.textures.photoRes) + ' · ' + Wd.textures.photoLoaded + ' van ' + Wd.textures.photoAvailable + ' geladen' + (Wd.textures.photoFailed.length ? ' · ❌ mislukt: ' + esc(Wd.textures.photoFailed.join(', ')) : ''))}
+      ${row('GPU-texturen / geometrieën', Wd.textures.gpuTextures + ' / ' + Wd.textures.geometries)}${row('Draw calls / driehoeken', Wd.drawCalls + ' / ' + (Wd.triangles || 0).toLocaleString('nl'))}${row(_t('Weggelaten ongeldige geometrie'), Wd.droppedNaNGeometry)}${row('JS-heap', Wd.heapMB != null ? Wd.heapMB + ' MB' : 'n.v.t. (niet in deze browser)')}</table>`;
+    if (In) { const miss = Object.values(In).reduce((a, x) => a + x.missing.length, 0); h += `<h3>${_t('Installatie')} ${miss ? '⚠ ' + miss + _t(' bestanden ontbreken') : '✅ compleet'}</h3><table class="bench">` + Object.entries(In).map(([k, x]) => row(k, (x.missing.length ? '❌ ' + x.missing.length + ' van ' + x.total + ' ontbreken: ' + esc(x.missing.slice(0, 5).join(', ')) + (x.missing.length > 5 ? ' …' : '') : '✅ ' + x.total))).join('') + '</table>'
+      + (In.dienstregelingen?.missing.length ? '<p class="small muted">' + _t('Zonder dienstregelingsbestand gebruikt een route de gegenereerde dienstregeling (geen fout).') + '</p>' : ''); }
+    else if (rep.installProgress) h += `<p>${_t('Installatie controleren…')} ${rep.installProgress}</p>`;
+    const E = window.__errors || []; h += `<h3>${_t('Laatste fouten (')}${E.length})</h3>` + (E.length ? '<pre class="small">' + esc(E.slice(-15).map(e => e.t + ' ' + e.m).join('\n')) + '</pre>' : '<p>' + _t('Geen fouten opgevangen in deze sessie.') + '</p>');
     rep.errors = E.slice(); B.innerHTML = h; };
   rep.system = await systemInfo(); if (g) { g.paused = true; rep.world = worldInfo(g); } draw();
   const run = async (only) => { rep.install = null; rep.installProgress = '0 %'; draw(); rep.install = await checkInstall((d, n) => { rep.installProgress = Math.round(100 * d / n) + ' % (' + d + '/' + n + ')'; if (d % 160 === 0 || d === n) draw(); }, only); draw(); };

@@ -1,5 +1,5 @@
 // 8.1 Reizigershulp: 'Speler herstellen' (noodknop), navigatie naar je perron en de ontwikkelaarsweergave van botsingen.
-import { t } from '../core/i18n.js';
+import { t, _t } from '../core/i18n.js';
 import * as THREE from 'three';
 import { pathToPlatform, pathTo } from '../stations/nav.js';
 import { settings } from '../core/settings.js';
@@ -61,7 +61,7 @@ export function installAssist(game) {
     if (on) { game.nav = null; navMarkers(); toast(t('nav.arrived', { to: N.label }), 'good'); return null; }
     let rest = Math.hypot(w.x - P.p.x, w.z - P.p.z); for (let i = N.i + 1; i < N.path.length; i++) rest += Math.hypot(N.path[i].x - N.path[i - 1].x, N.path[i].z - N.path[i - 1].z);
     const ang = Math.atan2(w.z - P.p.z, w.x - P.p.x) - P.yaw; const rel = Math.atan2(Math.sin(ang), Math.cos(ang)); const arrows = ['⬆', '↗', '➡', '↘', '⬇', '↙', '⬅', '↖'];
-    const arrow = arrows[((Math.round(rel / (Math.PI / 4)) % 8) + 8) % 8]; const vert = w.y > P.p.y + 0.4 ? ' · trap op' : w.y < P.p.y - 0.4 ? ' · trap af' : '';
+    const arrow = arrows[((Math.round(rel / (Math.PI / 4)) % 8) + 8) % 8]; const vert = w.y > P.p.y + 0.4 ? _t(' · trap op') : w.y < P.p.y - 0.4 ? _t(' · trap af') : '';
     return `🧭 ${N.label}: ${arrow} ${Math.round(rest)} m${vert}`;
   };
   // ---- ontwikkelaarsmodus: botsingsvolumes en vloeren tonen ----

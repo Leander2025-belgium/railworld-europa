@@ -1,3 +1,4 @@
+import { _t } from '../core/i18n.js';
 // 9.7 Route & Scenario Studio – scenarioformaat v2 (achterwaarts compatibel met v1):
 //  weatherPlan  [{ at: min, type }]                         weerwissels tijdens de rit
 //  disruptions  [{ at: min, kind, km?, len?, v?, dur: min }] geplande verstoringen (via het bestaande Disruptions-systeem)
@@ -23,22 +24,22 @@ export function validate(s, ctx) {
   const st = new Map((ctx.route?.stations || []).map(x => [x.id, x])), km = (ctx.route?.L || 0) / 1000, tr = new Map((ctx.trains || []).map(t => [t.id, t]));
   if (!st.has(s.from)) E('Vertrekstation bestaat niet op deze route.'); if (s.to && !st.has(s.to)) E('Eindstation bestaat niet op deze route.'); if (s.to && s.to === s.from) E('Vertrek- en eindstation zijn gelijk.');
   if (!tr.has(s.trainId)) E('Trein bestaat niet.'); else if (ctx.compat && !ctx.compat(tr.get(s.trainId))) E('Deze trein is niet toegelaten op deze route.');
-  (s.weatherPlan || []).forEach((w, i) => { if (i && w.at === s.weatherPlan[i - 1].at) W(`Twee weerwissels op minuut ${w.at}.`); });
+  (s.weatherPlan || []).forEach((w, i) => { if (i && w.at === s.weatherPlan[i - 1].at) W(`${_t('Twee weerwissels op minuut')} ${w.at}.`); });
   for (const d of s.disruptions || []) { if (['tsr', 'lowAdhesion', 'catenary', 'signalFailure'].includes(d.kind) && km && (d.km <= 0.5 || d.km >= km - 0.5)) E(`Verstoring ${d.kind} op km ${d.km} ligt buiten het traject (0,5–${(km - 0.5).toFixed(1)} km).`);
-    if (d.kind === 'tsr' && d.v < 20) W('Snelheidsbeperking onder 20 km/u.'); if (d.at > 240) W(`Verstoring op minuut ${d.at}: de rit is mogelijk al voorbij.`); }
-  (s.services || []).forEach((x, i) => { const n = `Eigen dienst ${i + 1}`; if (!tr.has(x.trainId)) E(`${n}: trein bestaat niet.`); else if (ctx.compat && !ctx.compat(tr.get(x.trainId))) E(`${n}: trein niet toegelaten op deze route.`); else if (tr.get(x.trainId).cat === 'freight') W(`${n}: goederentrein als reizigersdienst.`);
+    if (d.kind === 'tsr' && d.v < 20) W('Snelheidsbeperking onder 20 km/u.'); if (d.at > 240) W(`${_t('Verstoring op minuut')} ${d.at}: de rit is mogelijk al voorbij.`); }
+  (s.services || []).forEach((x, i) => { const n = `${_t('Eigen dienst')} ${i + 1}`; if (!tr.has(x.trainId)) E(`${n}: trein bestaat niet.`); else if (ctx.compat && !ctx.compat(tr.get(x.trainId))) E(`${n}: trein niet toegelaten op deze route.`); else if (tr.get(x.trainId).cat === 'freight') W(`${n}: goederentrein als reizigersdienst.`);
     const bad = x.stops.filter(id => !st.has(id)); if (bad.length) E(`${n}: onbekende haltes ${bad.join(', ')}.`);
     const ss = x.stops.map(id => st.get(id)?.s).filter(v => v != null); for (let k = 1; k < ss.length; k++) if (x.dir * (ss[k] - ss[k - 1]) <= 0) { E(`${n}: haltes staan niet in rijrichting.`); break; }
     if (x.count > 1 && x.count * x.every > 20 * 60) W(`${n}: ${x.count} ritten om de ${x.every} min loopt over middernacht.`); });
-  if (s.stopPlan) { const bad = s.stopPlan.stops.filter(id => !st.has(id)); if (bad.length) E('Dienstregeling: onbekende haltes ' + bad.join(', ') + '.');
-    if (s.to && st.has(s.from) && st.has(s.to)) { const a = st.get(s.from).s, b = st.get(s.to).s, lo = Math.min(a, b), hi = Math.max(a, b); const off = s.stopPlan.stops.filter(id => st.has(id) && (st.get(id).s < lo || st.get(id).s > hi)); if (off.length) W('Dienstregeling: haltes buiten het gekozen traject worden genegeerd: ' + off.join(', ') + '.'); } }
+  if (s.stopPlan) { const bad = s.stopPlan.stops.filter(id => !st.has(id)); if (bad.length) E(_t('Dienstregeling: onbekende haltes ') + bad.join(', ') + '.');
+    if (s.to && st.has(s.from) && st.has(s.to)) { const a = st.get(s.from).s, b = st.get(s.to).s, lo = Math.min(a, b), hi = Math.max(a, b); const off = s.stopPlan.stops.filter(id => st.has(id) && (st.get(id).s < lo || st.get(id).s > hi)); if (off.length) W(_t('Dienstregeling: haltes buiten het gekozen traject worden genegeerd: ') + off.join(', ') + '.'); } }
   return out; }
 // eigen diensten → extra lijnen in de dienstregeling (dezelfde generator als de ingebouwde lijnen)
 const hhmm = (t) => `${String(Math.floor(t / 3600) % 24).padStart(2, '0')}:${String(Math.floor(t / 60) % 60).padStart(2, '0')}`;
 export function ttWithServices(tt, services, stationById) {
   if (!services?.length) return tt; const lines = [...(tt.lines || [])];
   services.forEach((x, i) => { const stops = x.stops.filter(id => stationById[id]); if (stops.length < 2) return;
-    lines.push({ id: 'USR' + (i + 1), product: 'D', label: 'Eigen dienst ' + (i + 1), trains: [x.trainId], dwell: 60, every: x.every, user: true,
+    lines.push({ id: 'USR' + (i + 1), product: 'D', label: _t('Eigen dienst ') + (i + 1), trains: [x.trainId], dwell: 60, every: x.every, user: true,
       dirs: [{ dir: x.dir, stops, first: hhmm(x.time), last: hhmm(x.time + (x.count - 1) * x.every * 60), num: 9001 + i * 40, origin: stationById[stops[0]].name, dest: stationById[stops[stops.length - 1]].name }] }); });
   return { ...tt, lines }; }
 // speltijd-hook: weerwissels en verstoringen op hun minuut sinds de start

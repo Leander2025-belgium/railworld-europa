@@ -1,3 +1,4 @@
+import { _t } from '../core/i18n.js';
 // 9.7 Multiplayer Alpha – client: WebSocket naar de eigen multiplayerserver (geen standaard-URL van een productieserver).
 // Opnieuw verbinden met de hervattingssleutel (sessionStorage, alleen dit tabblad) met oplopende wachttijd tot 2 min.
 const KEY = 'rw.mp.v1';
@@ -20,14 +21,14 @@ export class MpClient {
   kick() { this.stale(); if (this.state === 'reconnecting' && this.nextAt && Date.now() >= this.nextAt) this.attempt(); }
   open(first) { return new Promise((res, rej) => { let ws; try { ws = new WebSocket(this.url); } catch (e) { return rej(e); } this.ws = ws; this.state = 'connecting'; let done = false;
     // zonder time-out bleef een vastgelopen verbindingspoging eeuwig 'connecting' (gezien in e2e/mp97); nu: afwijzen → volgende poging
-    const to = setTimeout(() => { if (done) return; done = true; if (this.ws === ws) this.ws = null; rej(Object.assign(new Error('Time-out bij verbinden met ' + this.url), { code: 'timeout' })); try { ws.close(); } catch (e) { /* al dicht */ } }, this.openTimeout);
+    const to = setTimeout(() => { if (done) return; done = true; if (this.ws === ws) this.ws = null; rej(Object.assign(new Error(_t('Time-out bij verbinden met ') + this.url), { code: 'timeout' })); try { ws.close(); } catch (e) { /* al dicht */ } }, this.openTimeout);
     ws.onopen = () => ws.send(JSON.stringify(first));
     ws.onmessage = (e) => { if (this.ws === ws) this.lastMsg = Date.now(); let m; try { m = JSON.parse(e.data); } catch (er) { return; }
       if (m.t === 'welcome') { this.me = m.you; this.code = m.code; this.state = 'online'; this.retry = 0; this.lobby = m; this.lastMsg = Date.now(); this.watch(); saveConn({ url: this.url, code: m.code, token: m.you.token }); if (!done) { done = true; clearTimeout(to); res(m); } }
       else if (m.t === 'err' && !done) { done = true; clearTimeout(to); rej(Object.assign(new Error(m.msg), { code: m.code })); ws.close(); return; }
       if (m.t === 'lobby') this.lobby = { ...this.lobby, ...m }; if (m.t === 'started' && this.lobby) this.lobby.status = 'running'; if (m.t === 'kicked') { this.closedByUser = true; saveConn(null); } this.emit(m.t, m); };
-    ws.onerror = () => { if (!done) { done = true; clearTimeout(to); rej(new Error('Geen verbinding met ' + this.url)); } };
-    ws.onclose = (e) => { clearTimeout(to); if (!done) { done = true; rej(Object.assign(new Error('Verbinding gesloten (' + e.code + ')'), { code: 'closed' })); }
+    ws.onerror = () => { if (!done) { done = true; clearTimeout(to); rej(new Error(_t('Geen verbinding met ') + this.url)); } };
+    ws.onclose = (e) => { clearTimeout(to); if (!done) { done = true; rej(Object.assign(new Error(_t('Verbinding gesloten (') + e.code + ')'), { code: 'closed' })); }
       if (this.ws !== ws || this.state === 'reconnecting') return; // oudere verbinding of mislukte poging (wachttijd loopt al): toestand niet overschrijven
       const was = this.state; this.state = 'offline'; this.emit('close', { code: e.code });
       // alleen na een geslaagde aanmelding hier opnieuw verbinden; mislukte pogingen lopen via de catch in attempt()

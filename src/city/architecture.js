@@ -4,6 +4,7 @@
 // met POI's, balkons (zeezijde/appartementen), zadeldaken met overstek, dakkapellen, schoorstenen, dakgoten en regenpijpen.
 // Hoogte/verdiepingen: OSM waar bekend, anders afgeleid uit klasse, oppervlak, afstand tot zee en centrum (gemarkeerd als benadering).
 import * as THREE from 'three';
+import { F32 } from '../core/f32buf.js';
 import { cityAssets, CITY_NIGHT, ROOM_VARIANTS, SHOP_KINDS } from './cityAssets.js';
 import { pointInPoly } from './cityData.js';
 
@@ -23,14 +24,16 @@ export const CITY_STYLE = {
 // een stadscel kost zo enkele tientallen draw calls i.p.v. honderden. Optioneel:
 //   remap(mat) → { mat, col } : LOD1 vervangt materialen door één vertexkleurmateriaal
 //   sub(k)                    : deelcel-markering; de mesh kan per deelcel verborgen worden (geometry groups)
-const WHITE = [1, 1, 1], _c = new THREE.Color();
+const WHITE = [1, 1, 1], _c = new THREE.Color(), _PM = [0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1];
 const flatCache = new WeakMap();
 function flat(geo) { let f = flatCache.get(geo); if (f) return f; const g = geo.index ? geo.toNonIndexed() : geo; f = { p: g.attributes.position.array, n: g.attributes.normal.array, uv: g.attributes.uv ? g.attributes.uv.array : null }; flatCache.set(geo, f); return f; }
+// RC2 Memory Engine 2.0: groeiende Float32Array-buffers i.p.v. JS-arrays met push (8 → 4 bytes per waarde, geen
+// herhaald kopiëren van steeds grotere arrays; de uitvoer is bit-identiek, want die werd toch al naar Float32 omgezet)
 export class Acc {
   constructor(bx, bz, remap = null) { this.bx = bx; this.bz = bz; this.geo = new Map(); this.count = 0; this.remap = remap; this.k = 0; this.col = WHITE; }
   sub(k) { this.k = k; }
-  G(mat) { let col = this.col; if (this.remap) { const r = this.remap(mat); mat = r.mat; col = r.col; } let a = this.geo.get(mat); if (!a) this.geo.set(mat, a = { p: [], n: [], uv: [], c: mat.vertexColors ? [] : null, seg: [] }); const nv = a.p.length / 3; if (!a.seg.length || a.seg[a.seg.length - 1][0] !== this.k) a.seg.push([this.k, nv]); a.col = col; return a; }
-  v(A, x, y, z, nx, ny, nz, u, w) { A.p.push(x - this.bx, y, z - this.bz); A.n.push(nx, ny, nz); A.uv.push(u, w); if (A.c) A.c.push(A.col[0], A.col[1], A.col[2]); }
+  G(mat) { let col = this.col; if (this.remap) { const r = this.remap(mat); mat = r.mat; col = r.col; } let a = this.geo.get(mat); if (!a) this.geo.set(mat, a = { p: new F32(), n: new F32(), uv: new F32(1024), c: mat.vertexColors ? new F32() : null, seg: [] }); const nv = a.p.length / 3; if (!a.seg.length || a.seg[a.seg.length - 1][0] !== this.k) a.seg.push([this.k, nv]); a.col = col; return a; }
+  v(A, x, y, z, nx, ny, nz, u, w) { A.p.push3(x - this.bx, y, z - this.bz); A.n.push3(nx, ny, nz); A.uv.push2(u, w); if (A.c) A.c.push3(A.col[0], A.col[1], A.col[2]); }
   quad(mat, a, b, c, d, uvs = null) { const A = this.G(mat); const n = nrm(a, b, d), l = Math.hypot(n[0], n[1], n[2]) || 1; const U = uvs || Q_UV; const P = [a, b, c, d];
     for (const i of [0, 1, 2, 0, 2, 3]) { const q = P[i]; this.v(A, q[0], q[1], q[2], n[0] / l, n[1] / l, n[2] / l, U[i][0], U[i][1]); } this.count += 2; }
   quadO(mat, a, b, c, d, h, uvs) { const n = nrm(a, b, d); if (n[0] * h[0] + n[1] * h[1] + n[2] * h[2] < 0) this.quad(mat, a, d, c, b, uvs && [uvs[0], uvs[3], uvs[2], uvs[1]]); else this.quad(mat, a, b, c, d, uvs); }
@@ -39,7 +42,7 @@ export class Acc {
   ledge(mat, F, u0, u1, y0, y1, out) { const P = (u, y, o) => [F.ax + F.tx * u + F.nx * o, y, F.az + F.tz * u + F.nz * o];
     this.quad(mat, P(u0, y0, out), P(u1, y0, out), P(u1, y1, out), P(u0, y1, out)); this.quad(mat, P(u0, y1, out), P(u1, y1, out), P(u1, y1, 0), P(u0, y1, 0)); this.quad(mat, P(u0, y0, 0), P(u1, y0, 0), P(u1, y0, out), P(u0, y0, out)); }
   // module langs een gevel: lokale x = gevelrichting, y = omhoog, z = naar buiten
-  put(key, geo, mat, F, u, y, dz = 0, color = null) { this.putM(key, geo, mat, [F.tx, 0, F.tz, 0, 0, 1, 0, 0, F.nx, 0, F.nz, 0, F.ax + F.tx * u + F.nx * dz, y, F.az + F.tz * u + F.nz * dz, 1], color); }
+  put(key, geo, mat, F, u, y, dz = 0, color = null) { const m = _PM; m[0] = F.tx; m[2] = F.tz; m[8] = F.nx; m[10] = F.nz; m[12] = F.ax + F.tx * u + F.nx * dz; m[13] = y; m[14] = F.az + F.tz * u + F.nz * dz; this.putM(key, geo, mat, m, color); } /* RC2: hergebruikte matrix (putM leest ze meteen) */
   // module met een (orthonormale) matrix in kolomvolgorde, wereldcoördinaten; ingebakken in de mesh van mat
   putM(key, geo, mat, m, color = null) { if (!geo) return; const f = flat(geo), A = this.G(mat); if (color != null && A.c) { _c.set(color); A.col = [_c.r, _c.g, _c.b]; }
     const p = f.p, n = f.n, uv = f.uv; for (let i = 0, j = 0; i < p.length; i += 3, j += 2) { const x = p[i], y = p[i + 1], z = p[i + 2], nx = n[i], ny = n[i + 1], nz = n[i + 2];
@@ -47,8 +50,8 @@ export class Acc {
     this.count += p.length / 9; }
   build(group) {
     const out = [];
-    for (const [mat, a] of this.geo) { if (!a.p.length) continue; const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(a.p, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(a.n, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(a.uv, 2)); if (a.c) g.setAttribute('color', new THREE.Float32BufferAttribute(a.c, 3));
-      g.computeBoundingSphere(); g.userData.owned = true; const nv = a.p.length / 3; g.userData.seg = a.seg.map(([k, s], i) => [k, s, i + 1 < a.seg.length ? a.seg[i + 1][1] : nv]);
+    for (const [mat, a] of this.geo) { if (!a.p.length) continue; const g = new THREE.BufferGeometry(); const nv = a.p.length / 3; g.setAttribute('position', new THREE.BufferAttribute(a.p.done(), 3)); g.setAttribute('normal', new THREE.BufferAttribute(a.n.done(), 3)); g.setAttribute('uv', new THREE.BufferAttribute(a.uv.done(), 2)); if (a.c) g.setAttribute('color', new THREE.BufferAttribute(a.c.done(), 3));
+      g.computeBoundingSphere(); g.userData.owned = true; g.userData.seg = a.seg.map(([k, s], i) => [k, s, i + 1 < a.seg.length ? a.seg[i + 1][1] : nv]);
       const m = new THREE.Mesh(g, mat); m.castShadow = !mat.transparent && !mat.userData.noShadow; m.receiveShadow = true; m.name = 'city'; if (mat.transparent) m.renderOrder = 3; group.add(m); out.push(m); }
     return out;
   }

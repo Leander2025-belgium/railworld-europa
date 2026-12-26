@@ -6,6 +6,7 @@
 //    goederen = vaste contractprijs bij levering
 //  - kosten = energie (kWh/trein-km × energieprijs) + personeel (dagloon) + onderhoud (per km) + lease + depots + gebruiksvergoeding spoor
 //  - slijtage stijgt per km; boven 80 % kans op defect (rit vervalt); onderhoud in een depot zet slijtage terug
+import { _t } from '../core/i18n.js';
 import { seeded } from './contracts.js';
 
 export const KEY = 'rw.company';
@@ -37,15 +38,15 @@ export function sell(c, unitId, specs) {
   const i = c.fleet.findIndex(u => u.id === unitId); if (i < 0) return { ok: false }; const u = c.fleet[i];
   if (c.services.some(s => s.unit === unitId)) return { ok: false, why: 'inuse' };
   const spec = specs.find(s => s.id === u.trainId); let back = 0; if (u.how === 'buy') { back = Math.round(price(spec) * Math.max(0.3, 0.75 - u.km / 4e6)); c.cash = r2(c.cash + back); }
-  c.fleet.splice(i, 1); log(c, `${u.how === 'buy' ? 'Verkocht' : 'Lease beëindigd'}: ${u.id}${back ? ' voor € ' + back : ''}`); return { ok: true, back };
+  c.fleet.splice(i, 1); log(c, `${u.how === 'buy' ? 'Verkocht' : _t('Lease beëindigd')}: ${u.id}${back ? _t(' voor € ') + back : ''}`); return { ok: true, back };
 }
 export function maintain(c, unitId) {
   const u = c.fleet.find(x => x.id === unitId); if (!u) return { ok: false }; if (!c.depots.length) return { ok: false, why: 'depot' };
-  if (c.staff.mechanic < 1) return { ok: false, why: 'staff' }; u.state = 'maint'; log(c, `Onderhoud gepland: ${u.id}`); return { ok: true };
+  if (c.staff.mechanic < 1) return { ok: false, why: 'staff' }; u.state = 'maint'; log(c, `${_t('Onderhoud gepland:')} ${u.id}`); return { ok: true };
 }
 // ---- personeel, depots ----
 export function hire(c, role, n = 1) { if (!STAFF[role]) return { ok: false }; c.staff[role] = Math.max(0, c.staff[role] + n); log(c, `${n > 0 ? 'Aangenomen' : 'Ontslagen'}: ${Math.abs(n)} ${STAFF[role].label.toLowerCase()}`); return { ok: true }; }
-export function buildDepot(c, cc) { if (c.cash < DEPOT_PRICE) return { ok: false, why: 'funds' }; c.cash = r2(c.cash - DEPOT_PRICE); c.depots.push({ cc, slots: DEPOT_SLOTS }); log(c, `Depot gebouwd (${cc})`); return { ok: true }; }
+export function buildDepot(c, cc) { if (c.cash < DEPOT_PRICE) return { ok: false, why: 'funds' }; c.cash = r2(c.cash - DEPOT_PRICE); c.depots.push({ cc, slots: DEPOT_SLOTS }); log(c, `${_t('Depot gebouwd (')}${cc})`); return { ok: true }; }
 
 // ---- diensten ----
 // perDay = aantal ritten heen en terug; start = eerste vertrek (uur); fare = tarieffactor 0.6..1.6 t.o.v. het standaardtarief

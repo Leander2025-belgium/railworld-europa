@@ -3,6 +3,7 @@
 // Hoogtes, dakvormen en gevelmaterialen zijn – waar OSM ze niet geeft – afgeleid (gemarkeerd in LIMITATIONS.md).
 import { applySurfaceFx } from '../weather/surfaceFx.js';
 import * as THREE from 'three';
+import { F32 } from '../core/f32buf.js';
 import { spawnShips } from './ships.js';
 import { applyTerrainDetail } from '../rendering/terrainDetail.js';
 import { mulberry, clamp } from '../core/util.js';
@@ -232,7 +233,7 @@ function indexTile(W, k) { // eenmalig per tegel: elk object krijgt één chunk 
 export function buildOsmChunk(W, ch, group, dyn, opts = {}) {
   const out = { buildings: 0, roads: 0, water: 0 }; if (!W.feat) return out;
   const M = mats(), u = W.feat.unit, R = W.route, region = regionOf(...regionAtS(R, (ch.s0 + ch.s1) / 2)), sty = REGION_STY[region] || REGION_STY.flanders, pitch = (PITCH[region] || 40) * Math.PI / 180;
-  const bx = ch.bx, bz = ch.bz, T = W.terrain; const acc = new Map(); const A = (mat) => { if (!acc.has(mat)) acc.set(mat, { p: [], n: [], uv: [] }); return acc.get(mat); };
+  const bx = ch.bx, bz = ch.bz, T = W.terrain; const acc = new Map(); const A = (mat) => { if (!acc.has(mat)) acc.set(mat, { p: new F32(), n: new F32(), uv: new F32(1024) }); /* RC2: Float32-buffers */ return acc.get(mat); };
   const groundH = (x, z) => { const nr = R.nearest(x, z, 8); if (nr && ch.sample) { const q = ch.sample(nr.s, nr.lat) || opts.sampleAt?.(nr.s, nr.lat); if (q) return q.y; } return T.height(x, z) - 2.2 * (T.cityDip ? T.cityDip(x, z) : 0); }; // 9.6: zelfde stadsverlaging als het terreinmesh (anders zwevende lantaarns/gebouwen)
   const density = opts.density ?? 1; const lamps = [], shipLines = [], roadLines = [];
   for (const k of tilesFor(W, ch)) {
@@ -264,7 +265,7 @@ export function buildOsmChunk(W, ch, group, dyn, opts = {}) {
   out.cars = opts.traffic > 0 ? spawnRoadTraffic(W, ch, group, dyn, roadLines, opts.traffic) : 0; // 9.0 wegverkeer op echte OSM-wegen
   // watervlakken uit het raster (cellen van deze chunk, één cel verbreed; oever volgt het verlaagde terrein)
   out.water += waterCells(W, ch, A(M.water));
-  for (const [mat, a] of acc) { dropNaN(a); if (!a.p.length) continue; const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(a.p, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(a.n, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(a.uv, 2)); g.computeBoundingSphere();
+  for (const [mat, a] of acc) { dropNaN(a); if (!a.p.length) continue; const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(a.p.done(), 3)); g.setAttribute('normal', new THREE.BufferAttribute(a.n.done(), 3)); g.setAttribute('uv', new THREE.BufferAttribute(a.uv.done(), 2)); g.computeBoundingSphere();
     const m = new THREE.Mesh(g, mat); m.castShadow = mat !== M.water && !acc.get(mat).flat && mat !== M.road && mat !== M.roadMinor && mat !== M.track && mat !== M.cycle; m.receiveShadow = true; m.name = 'osm'; group.add(m); }
   return out;
 }
@@ -289,8 +290,8 @@ function waterCells(W, ch, a) {
 }
 // verwijdert driehoeken met ongeldige hoogtes (bijv. buiten het DEM-raster), anders faalt de bounding sphere
 function dropNaN(a) {
-  if (!a.p.some(v => !Number.isFinite(v))) return; const p = [], n = [], uv = [];
-  for (let t = 0; t < a.p.length / 9; t++) { let ok = true; for (let k = 0; k < 9; k++) if (!Number.isFinite(a.p[t * 9 + k])) { ok = false; break; } if (!ok) continue; p.push(...a.p.slice(t * 9, t * 9 + 9)); n.push(...a.n.slice(t * 9, t * 9 + 9)); uv.push(...a.uv.slice(t * 6, t * 6 + 6)); }
+  if (!a.p.hasNaN()) return; const P = a.p.a, N = a.n.a, U = a.uv.a, p = new F32(a.p.length), n = new F32(a.n.length), uv = new F32(a.uv.length);
+  for (let t = 0; t < a.p.length / 9; t++) { let ok = true; for (let k = 0; k < 9; k++) if (!Number.isFinite(P[t * 9 + k])) { ok = false; break; } if (!ok) continue; for (let k = 0; k < 9; k++) { p.push(P[t * 9 + k]); n.push(N[t * 9 + k]); } for (let k = 0; k < 6; k++) uv.push(U[t * 6 + k]); }
   a.p = p; a.n = n; a.uv = uv;
 }
 function ribbon(W, ch, a, P, w, hf, dy, skipCorridor) {

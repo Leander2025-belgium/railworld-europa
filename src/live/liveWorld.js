@@ -5,6 +5,7 @@
 // - Reizigersdrukte volgt het aantal echte vertrekken in het komende halfuur en de bezettingsgraad (iRail).
 // - Storingen in de gesimuleerde dienst komen vaker voor naarmate het echte net vertraagd is (aandeel ≥ 5 min).
 // Zonder hub: alleen live weer (rechtstreeks), de rest blijft gesimuleerd – het spel meldt dat één keer.
+import { _t } from '../core/i18n.js';
 import { live, BOARD_COVERAGE, epochToGameTime } from './liveClient.js';
 import { matchDepartures, applyLive, snapVehicle } from './liveSync.js';
 import { noteText } from '../gameplay/announce.js';
@@ -13,7 +14,7 @@ export class LiveWorld {
   constructor(game, route, client = live, toast = () => { }) { this.g = game; this.route = route; this.toast = toast; this.c = client; this.boards = new Map(); this.t = REFRESH; this.ts = 0; this.announced = new Set(); this.queue = []; this.annT = 0; this.stats = null; this.ok = null; this.busy = false; this.log = []; this.baseRate = game.disruptions?.rate ?? 1; this.matched = new Set(); this.syncLog = []; this.vehicles = []; this.tv = VEH_EVERY - 10; }
   async start() {
     this.ok = await this.c.probe(true);
-    this.toast(this.ok ? `🌍 Live World · Live Hub ${this.c.state.version || ''} verbonden` : `🌍 Live World · Live Hub niet bereikbaar (${this.c.state.error || '?'}) – alleen live weer; dienstregeling gesimuleerd`, this.ok ? 'good' : 'info');
+    this.toast(this.ok ? `🌍 Live World · Live Hub ${this.c.state.version || ''} verbonden` : `${_t('🌍 Live World · Live Hub niet bereikbaar (')}${this.c.state.error || '?'}) – alleen live weer; dienstregeling gesimuleerd`, this.ok ? 'good' : 'info');
     return this.ok;
   }
   stationsOfInterest() {
