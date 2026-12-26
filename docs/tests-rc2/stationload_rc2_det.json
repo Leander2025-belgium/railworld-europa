@@ -1,0 +1,566 @@
+{
+ "renderer": "webgl2",
+ "profile": "high",
+ "drawCalls": 2540,
+ "triangles": 6113821,
+ "cpuMs": {
+  "p50": null,
+  "p95": null
+ },
+ "heapMB": 527,
+ "deterministic": true,
+ "poses": [
+  [
+   2951,
+   5720032
+  ],
+  [
+   2971,
+   5807648
+  ],
+  [
+   2951,
+   5827810
+  ],
+  [
+   2805,
+   6087986
+  ],
+  [
+   2549,
+   6087588
+  ],
+  [
+   2507,
+   6099906
+  ],
+  [
+   2484,
+   6115748
+  ],
+  [
+   2475,
+   6125252
+  ],
+  [
+   2454,
+   6119851
+  ],
+  [
+   2431,
+   6082098
+  ],
+  [
+   2444,
+   6174352
+  ],
+  [
+   2439,
+   6171716
+  ],
+  [
+   2431,
+   6154203
+  ],
+  [
+   2422,
+   6149823
+  ],
+  [
+   2423,
+   6152125
+  ],
+  [
+   2444,
+   6216361
+  ],
+  [
+   2444,
+   6213334
+  ],
+  [
+   2450,
+   6234116
+  ],
+  [
+   2464,
+   6249887
+  ],
+  [
+   2480,
+   6205914
+  ],
+  [
+   2478,
+   6201806
+  ],
+  [
+   2493,
+   6233456
+  ],
+  [
+   2493,
+   6227656
+  ],
+  [
+   2480,
+   6073036
+  ]
+ ],
+ "visibleMeshes": 1812,
+ "top": [
+  {
+   "k": "Group :: Mesh",
+   "n": 168,
+   "calls": 251,
+   "tris": 33198
+  },
+  {
+   "k": "Group/Group :: Mesh",
+   "n": 176,
+   "calls": 202,
+   "tris": 4274
+  },
+  {
+   "k": "chunk128/Group :: Mesh",
+   "n": 90,
+   "calls": 90,
+   "tris": 2218
+  },
+  {
+   "k": "city:0:gent:27,10 :: city",
+   "n": 49,
+   "calls": 49,
+   "tris": 209716
+  },
+  {
+   "k": "city:0:gent:26,10 :: city",
+   "n": 47,
+   "calls": 47,
+   "tris": 201993
+  },
+  {
+   "k": "city:0:gent:27,8 :: city",
+   "n": 45,
+   "calls": 45,
+   "tris": 127871
+  },
+  {
+   "k": "city:0:gent:26,9 :: city",
+   "n": 39,
+   "calls": 39,
+   "tris": 64448
+  },
+  {
+   "k": "Group/LOD :: Mesh",
+   "n": 33,
+   "calls": 33,
+   "tris": 73476
+  },
+  {
+   "k": "chunk133/LOD :: Mesh",
+   "n": 33,
+   "calls": 33,
+   "tris": 12760
+  },
+  {
+   "k": "chunk139/LOD :: Mesh",
+   "n": 33,
+   "calls": 33,
+   "tris": 12424
+  },
+  {
+   "k": "city:0:gent:25,9 :: city",
+   "n": 26,
+   "calls": 26,
+   "tris": 132077
+  },
+  {
+   "k": "chunk131/Group :: Mesh",
+   "n": 26,
+   "calls": 26,
+   "tris": 378
+  },
+  {
+   "k": "chunk138/LOD :: Mesh",
+   "n": 26,
+   "calls": 26,
+   "tris": 24100
+  },
+  {
+   "k": "chunk129 :: Mesh",
+   "n": 25,
+   "calls": 25,
+   "tris": 213980
+  },
+  {
+   "k": "city:0:gent:27,9 :: city",
+   "n": 25,
+   "calls": 25,
+   "tris": 6021
+  },
+  {
+   "k": "chunk131 :: Mesh",
+   "n": 25,
+   "calls": 25,
+   "tris": 175008
+  },
+  {
+   "k": "chunk128 :: trees",
+   "n": 24,
+   "calls": 24,
+   "tris": 36248
+  },
+  {
+   "k": "chunk137/Group :: Mesh",
+   "n": 24,
+   "calls": 24,
+   "tris": 344
+  },
+  {
+   "k": "chunk140/LOD :: Mesh",
+   "n": 24,
+   "calls": 24,
+   "tris": 5056
+  },
+  {
+   "k": "chunk130 :: Mesh",
+   "n": 23,
+   "calls": 23,
+   "tris": 174916
+  },
+  {
+   "k": "chunk132 :: Mesh",
+   "n": 23,
+   "calls": 23,
+   "tris": 170352
+  },
+  {
+   "k": "chunk137/LOD :: Mesh",
+   "n": 22,
+   "calls": 22,
+   "tris": 11908
+  },
+  {
+   "k": "chunk128 :: Mesh",
+   "n": 21,
+   "calls": 21,
+   "tris": 271448
+  },
+  {
+   "k": "chunk133 :: Mesh",
+   "n": 20,
+   "calls": 20,
+   "tris": 165588
+  },
+  {
+   "k": "chunk137 :: Mesh",
+   "n": 19,
+   "calls": 19,
+   "tris": 164484
+  },
+  {
+   "k": "chunk129/Group :: Mesh",
+   "n": 18,
+   "calls": 18,
+   "tris": 494
+  },
+  {
+   "k": "chunk133 :: trees",
+   "n": 18,
+   "calls": 18,
+   "tris": 5348
+  },
+  {
+   "k": "chunk134 :: trees",
+   "n": 18,
+   "calls": 18,
+   "tris": 2652
+  },
+  {
+   "k": "chunk135 :: trees",
+   "n": 18,
+   "calls": 18,
+   "tris": 1992
+  },
+  {
+   "k": "chunk136 :: trees",
+   "n": 18,
+   "calls": 18,
+   "tris": 1836
+  },
+  {
+   "k": "chunk137 :: trees",
+   "n": 18,
+   "calls": 18,
+   "tris": 4012
+  },
+  {
+   "k": "chunk138 :: trees",
+   "n": 18,
+   "calls": 18,
+   "tris": 5544
+  },
+  {
+   "k": "chunk139 :: trees",
+   "n": 18,
+   "calls": 18,
+   "tris": 8464
+  },
+  {
+   "k": "chunk140 :: trees",
+   "n": 18,
+   "calls": 18,
+   "tris": 6580
+  },
+  {
+   "k": "chunk131 :: trees",
+   "n": 17,
+   "calls": 17,
+   "tris": 692
+  },
+  {
+   "k": "chunk132/LOD :: Mesh",
+   "n": 17,
+   "calls": 17,
+   "tris": 4076
+  },
+  {
+   "k": "chunk134 :: Mesh",
+   "n": 17,
+   "calls": 17,
+   "tris": 164436
+  },
+  {
+   "k": "chunk135 :: Mesh",
+   "n": 17,
+   "calls": 17,
+   "tris": 164436
+  },
+  {
+   "k": "chunk136 :: Mesh",
+   "n": 17,
+   "calls": 17,
+   "tris": 164436
+  },
+  {
+   "k": "chunk138 :: Mesh",
+   "n": 17,
+   "calls": 17,
+   "tris": 164436
+  }
+ ],
+ "detail": [
+  [
+   "Group/Group :: Mesh | root=6f95 ud=wb | MeshStandardMaterial",
+   {
+    "n": 612,
+    "mats": 612
+   }
+  ],
+  [
+   "Group :: Mesh | root=6f95 ud=wb | MeshStandardMaterial,MeshStandardMaterial",
+   {
+    "n": 138,
+    "mats": 276
+   }
+  ],
+  [
+   "Group :: Mesh | root=6f95 ud=wb | MeshStandardMaterial",
+   {
+    "n": 162,
+    "mats": 162
+   }
+  ],
+  [
+   "Group/Group :: Mesh | root=6f95 ud=wb | MeshStandardMaterial,MeshStandardMaterial",
+   {
+    "n": 48,
+    "mats": 96
+   }
+  ],
+  [
+   "chunk128/Group :: Mesh | root=chunk128 ud=wb | MeshStandardMaterial",
+   {
+    "n": 84,
+    "mats": 84
+   }
+  ],
+  [
+   "chunk127/Group :: Mesh | root=chunk127 ud=wb | MeshStandardMaterial",
+   {
+    "n": 66,
+    "mats": 66
+   }
+  ],
+  [
+   "Group/Group :: Mesh | root=6f95 ud=wb | MeshBasicMaterial",
+   {
+    "n": 48,
+    "mats": 48
+   }
+  ],
+  [
+   "chunk125/Group :: Mesh | root=chunk125 ud=wb | MeshStandardMaterial",
+   {
+    "n": 28,
+    "mats": 28
+   }
+  ],
+  [
+   "chunk131/Group :: Mesh | root=chunk131 ud=wb | MeshStandardMaterial",
+   {
+    "n": 24,
+    "mats": 24
+   }
+  ],
+  [
+   "chunk123/Group :: Mesh | root=chunk123 ud=wb | MeshStandardMaterial",
+   {
+    "n": 24,
+    "mats": 24
+   }
+  ],
+  [
+   "chunk122/Group :: Mesh | root=chunk122 ud=wb | MeshStandardMaterial",
+   {
+    "n": 22,
+    "mats": 22
+   }
+  ],
+  [
+   "chunk137/Group :: Mesh | root=chunk137 ud=wb | MeshStandardMaterial",
+   {
+    "n": 22,
+    "mats": 22
+   }
+  ],
+  [
+   "chunk126/Group :: Mesh | root=chunk126 ud=wb | MeshStandardMaterial",
+   {
+    "n": 18,
+    "mats": 18
+   }
+  ],
+  [
+   "chunk129/Group :: Mesh | root=chunk129 ud=wb | MeshStandardMaterial",
+   {
+    "n": 17,
+    "mats": 17
+   }
+  ],
+  [
+   "chunk133/Group :: Mesh | root=chunk133 ud=wb | MeshStandardMaterial",
+   {
+    "n": 11,
+    "mats": 11
+   }
+  ],
+  [
+   "chunk135/Group :: Mesh | root=chunk135 ud=wb | MeshStandardMaterial",
+   {
+    "n": 11,
+    "mats": 11
+   }
+  ],
+  [
+   "chunk139/Group :: Mesh | root=chunk139 ud=wb | MeshStandardMaterial",
+   {
+    "n": 11,
+    "mats": 11
+   }
+  ],
+  [
+   "chunk127/Group :: Mesh | root=chunk127 ud=wb | MeshBasicMaterial",
+   {
+    "n": 6,
+    "mats": 6
+   }
+  ],
+  [
+   "chunk128/Group :: Mesh | root=chunk128 ud=wb | MeshBasicMaterial",
+   {
+    "n": 6,
+    "mats": 6
+   }
+  ],
+  [
+   "chunk130/Group :: Mesh | root=chunk130 ud=wb | MeshStandardMaterial",
+   {
+    "n": 2,
+    "mats": 2
+   }
+  ],
+  [
+   "chunk125/Group :: Mesh | root=chunk125 ud=wb | MeshBasicMaterial",
+   {
+    "n": 2,
+    "mats": 2
+   }
+  ],
+  [
+   "chunk131/Group :: Mesh | root=chunk131 ud=wb | MeshBasicMaterial",
+   {
+    "n": 2,
+    "mats": 2
+   }
+  ],
+  [
+   "Group :: Mesh | root=6f95 ud=wb | MeshBasicMaterial",
+   {
+    "n": 2,
+    "mats": 2
+   }
+  ],
+  [
+   "chunk124/Group :: Mesh | root=chunk124 ud=wb | MeshStandardMaterial",
+   {
+    "n": 2,
+    "mats": 2
+   }
+  ],
+  [
+   "chunk123/Group :: Mesh | root=chunk123 ud=wb | MeshBasicMaterial",
+   {
+    "n": 2,
+    "mats": 2
+   }
+  ],
+  [
+   "chunk122/Group :: Mesh | root=chunk122 ud=wb | MeshBasicMaterial",
+   {
+    "n": 2,
+    "mats": 2
+   }
+  ],
+  [
+   "chunk137/Group :: Mesh | root=chunk137 ud=wb | MeshBasicMaterial",
+   {
+    "n": 2,
+    "mats": 2
+   }
+  ],
+  [
+   "chunk129/Group :: Mesh | root=chunk129 ud=wb | MeshBasicMaterial",
+   {
+    "n": 1,
+    "mats": 1
+   }
+  ],
+  [
+   "chunk133/Group :: Mesh | root=chunk133 ud=wb | MeshBasicMaterial",
+   {
+    "n": 1,
+    "mats": 1
+   }
+  ],
+  [
+   "chunk135/Group :: Mesh | root=chunk135 ud=wb | MeshBasicMaterial",
+   {
+    "n": 1,
+    "mats": 1
+   }
+  ]
+ ],
+ "errors": []
+}

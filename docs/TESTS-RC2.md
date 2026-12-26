@@ -38,7 +38,8 @@ doorgaande treinen (`docs/tests-rc2/longdist_rc2.json`).
 
 | Test | Wat | Resultaat |
 |---|---|---|
-| `seamdrive_rc2` | echte trein over 7 routegrenzen | zie `docs/SEAMLESS-RC2.md` |
+| `seamdrive_rc2` | echte trein over 7 routegrenzen | **7 / 7** geslaagd (na testfix Paris–Montpellier), zie `docs/SEAMLESS-RC2.md` |
+| `stationload100` (DET=1) | draw calls / driehoeken zware stationsscène | 2540 / 6,11 M: −43 % / −56 % t.o.v. 9.8 (`docs/PERFORMANCE-10.0.md`) |
 | `seamcross100` RC1 en RC2, WebGL2 en WebGPU | 300 km/h over de grens, geheugen | 4 / 4 geslaagd |
 | `taa_rc2` WebGL2 | TAA aan/uit, tekenaanroepen | geslaagd (+2) |
 | `taa_rc2` WebGPU (`?gpuOffscreen`) | idem | geslaagd (+1), 0 fouten — zie `docs/GRAPHICS-RC2.md` |

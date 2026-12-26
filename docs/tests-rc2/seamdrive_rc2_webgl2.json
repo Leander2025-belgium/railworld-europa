@@ -235,56 +235,9 @@
   "errors": []
  },
  {
-  "id": "reis:paris-montpellier",
-  "renderer": "webgl2",
-  "border": "Lyon Part-Dieu",
-  "setup": {
-   "removedStops": 3,
-   "autopilot": true,
-   "train": "tgv_duplex"
-  },
-  "result": {
-   "samples": 776,
-   "vCrossKmh": 0,
-   "lineLimitNearBorderMax": 0,
-   "vAtBorderKmh": 0,
-   "lineLimitAtBorderKmh": 250,
-   "ge160": false,
-   "vmaxKmh": 0,
-   "maxJumpPerS": 0,
-   "maxVDropNearBorderKmh": 0,
-   "heapMaxMB": 647,
-   "last": {
-    "s": 366924,
-    "v": 0,
-    "route": "reis:paris-montpellier",
-    "same": true,
-    "marker": "zelfde-pagina",
-    "ready": true,
-    "lim": 250,
-    "loadCalls": 0,
-    "emerg": false,
-    "heap": 527,
-    "toBorder": 63328
-   }
-  },
-  "checks": {
-   "crossed": false,
-   "atLineSpeed": false,
-   "sameRouteAndTrain": true,
-   "noJump": true,
-   "noLoadingScreen": true,
-   "worldLoaded": true,
-   "noEmergency": true,
-   "noErrors": true
-  },
-  "pass": false,
-  "errors": []
- },
- {
   "id": "reis:frankfurt-muenchen",
   "renderer": "webgl2",
-  "border": "Nürnberg Hauptbahnhof",
+  "border": "N\u00fcrnberg Hauptbahnhof",
   "setup": {
    "removedStops": 2,
    "autopilot": true,
@@ -327,5 +280,54 @@
   },
   "pass": true,
   "errors": []
+ },
+ {
+  "id": "reis:paris-montpellier",
+  "renderer": "webgl2",
+  "border": "Lyon Part-Dieu",
+  "setup": {
+   "removedStops": 2,
+   "stopsLeft": 1,
+   "autopilot": true,
+   "train": "tgv_duplex"
+  },
+  "result": {
+   "samples": 616,
+   "vCrossKmh": 114,
+   "lineLimitNearBorderMax": 280,
+   "vAtBorderKmh": 55,
+   "lineLimitAtBorderKmh": 60,
+   "ge160": false,
+   "vmaxKmh": 294,
+   "maxJumpPerS": 293,
+   "maxVDropNearBorderKmh": 5,
+   "heapMaxMB": 765,
+   "last": {
+    "s": 432799.1208627048,
+    "v": 19.839321987487292,
+    "route": "reis:paris-montpellier",
+    "same": true,
+    "marker": "zelfde-pagina",
+    "ready": true,
+    "lim": 100,
+    "loadCalls": 0,
+    "emerg": false,
+    "heap": 693,
+    "toBorder": -2547
+   }
+  },
+  "checks": {
+   "crossed": true,
+   "atLineSpeed": true,
+   "sameRouteAndTrain": true,
+   "noJump": true,
+   "noLoadingScreen": true,
+   "worldLoaded": true,
+   "noEmergency": true,
+   "noErrors": true
+  },
+  "pass": true,
+  "errors": [],
+  "note": "herhaling met SEAM_MAX_S=3000 na testfix (huidige vertrekhalte niet meer verwijderd)"
  }
 ]

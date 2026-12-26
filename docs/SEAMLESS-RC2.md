@@ -21,7 +21,7 @@ geen JS-fouten. WebGL2, SwiftShader.
 | München – Salzburg – Wien | Salzburg Hbf | ÖBB Railjet | 57 km/h | 60 km/h | 159 km/h | **geslaagd** |
 | Berlin – Dresden – Praha | Dresden Hbf | EC | 57 km/h | 60 km/h | 135 km/h | **geslaagd** |
 | Frankfurt – Nürnberg – München | Nürnberg Hbf | ICE 3 | 57 km/h | 60 km/h | 176 km/h | **geslaagd** |
-| Paris – Lyon – Montpellier | Lyon Part-Dieu | TGV Duplex | — | — | — | **niet geslaagd** in de eerste ronde (zie onder) |
+| Paris – Lyon – Montpellier | Lyon Part-Dieu | TGV Duplex | 55 km/h | 60 km/h | **294 km/h** | **geslaagd** (na testfix, zie onder) |
 
 **Waarom niet 160–300 km/h óp de grens.** Alle routegrenzen liggen in grote stations. De Speed Engine begrenst de snelheid daar
 (60 km/h binnen 520 m van een groot station), net als in werkelijkheid. Een echte trein die zich aan de lijnsnelheid houdt, kan dus
@@ -31,9 +31,14 @@ niet met 160–300 km/h over deze grenzen. Die grenzen zijn **niet** verhoogd om
 - het streamen van de wereld bij hoge snelheid: `seamcross100` (vrije camera met 300 km/h speltijd over de grens Brussel-Zuid) en de
   duurtest `soak4h_rc2` (TGV Duplex op de LGV Sud-Est: gemeten **284 km/h**, wereld geladen, geen fouten).
 
-**Paris – Montpellier.** Op de LGV ligt het dichtstbijzijnde station vóór Lyon 63 km van de grens (in plaats van ± 9 km). In het
-tijdsbudget van 15 minuten (SwiftShader: speltijd loopt ± 0,5× echte tijd) kwam de trein niet tot vertrek en grens. Het budget is nu
-instelbaar (`SEAM_MAX_S`); de herhaling met 50 minuten staat in `docs/tests-rc2/`. Er is niets aan de reis of de snelheden veranderd.
+**Paris – Montpellier.** De eerste twee rondes faalden: de trein vertrok nooit (0 km/h gedurende 15 en 50 minuten). Oorzaak lag
+**in de test**, niet in de game: de test haalt de haltes tussen start en grens uit de rit met `s > start + 50 m`. In Mâcon-Loché TGV
+ligt de stoppositie van de trein 142 m voorbij het stationspunt, waardoor ook de **huidige vertrekhalte** verwijderd werd; de rit had
+daarna geen haltes meer en eindigde meteen (`state: ended → gone`). Fix: de huidige halte wordt nooit verwijderd. De slaagcriteria zijn
+niet veranderd. Daarna: start 63 km voor de grens, **294 km/h** op de LGV, 55 km/h op de grens, geen sprong, geen laadscherm, geen
+fouten (budget `SEAM_MAX_S=3000`, gebruikt: ± 10 minuten). Screenshot: `docs/screenshots-rc2/seamdrive_paris-montpellier_webgl2.png`.
+
+**Resultaat: 7 van 7 reizen geslaagd.**
 
 ### 2. Vrije camera met 300 km/h over de grens (`tests/e2e/seamcross100.cjs`)
 

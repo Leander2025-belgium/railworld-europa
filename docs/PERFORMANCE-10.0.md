@@ -95,3 +95,16 @@ Train Experience 5.0-modellen, de interieur- en cabinekits en Premium Belgium:
 Resultaat: **−42 % draw calls** en **−57 % driehoeken** tegenover 9.8. De eis was minstens 30 %.
 
 Het zijn tellingen van de renderer (SwiftShader, WebGL2, profiel Hoog). Het zijn geen FPS-metingen op echte hardware.
+
+## Release candidate 10.0.0-rc.2 (2026-12-26)
+Zelfde meting (`DET=1 node tests/e2e/stationload100.cjs`, Gent-Sint-Pieters spits, 24 vaste camerastanden, WebGL2, profiel Hoog),
+nu mét TAA (standaard aan in Hoog) en de RC2-geheugenwijzigingen. Ruwe uitvoer: `docs/tests-rc2/stationload_rc2_det.json`.
+
+| versie | draw calls | driehoeken |
+|---|---|---|
+| 10.0.0-rc.2 | **2540** | **6,11 M** |
+| 10.0.0-rc.1 | 2545 | 6,08 M |
+| 9.8 (gemiddelde van 2 runs) | 4421 | 14,05 M |
+
+Resultaat: **−43 % draw calls** en **−56 % driehoeken** tegenover 9.8 (eis: minstens 30 %); tegenover RC1 gelijk (−5 calls, +0,5 %
+driehoeken). Geheugen (JS-heap) in RC2: zie `docs/MEMORY-RC2.md`. Renderer-tellingen onder SwiftShader; geen FPS-claim.
