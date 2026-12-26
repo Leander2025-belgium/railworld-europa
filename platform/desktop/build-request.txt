@@ -3,3 +3,4 @@
 2026-12-14 eerste testbuild 9.5.0
 2026-12-14 tweede testbuild 9.5.0 (uninstall-controles)
 2026-12-26 RC2-build 10.0.0-rc.2 (Windows EXE, Linux AppImage/DEB, macOS Apple Silicon) – testbuild zonder server-URL
+2026-12-26 RC2-build 10.0.0-rc.2 opnieuw (pakketmanifest bijgewerkt)
