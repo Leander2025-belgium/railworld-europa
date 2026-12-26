@@ -10,3 +10,9 @@ export function setOrigin(x, z) {
 }
 export function maybeShift(wx, wz, limit = 2500) { if (Math.hypot(wx - ORIGIN.x, wz - ORIGIN.z) > limit) { setOrigin(wx, wz); return true; } return false; }
 export const anchoredCount = () => anchored.size;
+// RC2: bij het einde van een rit alle verankerde objecten van die scène loslaten. Anders hield deze globale set de hele wereld van elke
+// vorige rit vast (nieuwe rit, overstap of keren zonder herladen: ~+150-300 MB per rit). keep = scène van de nieuwe wereld (naadloos).
+export function unanchorTree(root, keep = null) {
+  if (!root) return 0; let keepSet = null; if (keep) { keepSet = new Set(); keep.traverse?.((o) => keepSet.add(o)); }
+  let n = 0; root.traverse?.((o) => { if (anchored.has(o) && !(keepSet && keepSet.has(o))) { anchored.delete(o); n++; } }); return n;
+}

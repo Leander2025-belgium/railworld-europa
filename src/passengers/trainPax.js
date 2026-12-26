@@ -2,7 +2,7 @@
 // Voor alle spelmodi (machinist, reiziger, conducteur): dezelfde persoon, zitplaats, ticket en bestemming tijdens de hele rit;
 // bij nadering van hun halte staan uitstappers op en wachten ze bij de deur; ingestapte perronreizigers verschijnen in de wagen.
 import { accFor } from './ledger.js';
-import { bus } from '../core/util.js';
+import { bus, listenOn } from '../core/util.js';
 
 export function installTrainPax(game) {
   // 9.7 Living Passengers 7.0: de reizigers in de wagen zijn de echte reizigers uit het register (zelfde persoon, zitplaats,
@@ -51,5 +51,5 @@ export function installTrainPax(game) {
   game.syncTrainPax = (view) => { for (let i = 0; i < view.cars.length; i++) { const c = view.cars[i]; if (!c.I) continue; if (c.paxVer === view.sim.paxVer && !!c.paxSoon === !!(view.sim.nextStop && view.sim.state === 'run' && Math.abs((game.infra.stationById[view.sim.nextStop.station]?.s ?? 1e9) - view.sim.sFront) < 700 && Math.abs(view.sim.phys.v) < 25)) continue; game.syncCarPax(view, c, c.I, i); } };
   game.populateCar = (view, c, I, ci) => { game.syncCarPax(view, c, I, ci); };
   game.releaseTrainNPCs = (view) => { for (const c of view.cars) { for (const p of c.npcs || []) game.crowd.remove(p); c.npcs = []; c.paxNpc?.clear(); c.seatOf?.clear(); c.seatTaken?.clear(); c.paxVer = null; } };
-  bus.on('traffic:despawn', ({ train }) => { if (game !== globalThis.__game) return; const v = game.views.get(train.id); if (v) game.releaseTrainNPCs(v); });
+  listenOn(game, 'traffic:despawn', ({ train }) => { if (game !== globalThis.__game) return; const v = game.views.get(train.id); if (v) game.releaseTrainNPCs(v); });
 }

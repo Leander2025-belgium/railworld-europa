@@ -70,6 +70,7 @@ class App {
     if (!cfg.trainId && cfg.mode !== 'dispatcher' && this.data) { const D = this.data, RI = (D.index || []).find(r => r.id === (cfg.route || D.routeId)) || {}; const all = D.trains?.trains || [], def = all.find(x => x.id === RI.defaultTrain); const okT = (x) => x && LIC.can('train:' + x.id) && compat(x, RI, { sandbox: !!settings.sandbox || !!cfg.sandbox }).ok; cfg = { ...cfg, trainId: okT(def) ? def.id : (all.find(okT)?.id || RI.defaultTrain || all[0]?.id) }; } // zonder keuze: standaardtrein van de route, anders de eerste toegelaten trein
     if (cfg.trainId && cfg.mode !== 'passenger' && cfg.mode !== 'dispatcher' && this.data) { const D = this.data, RI = (D.index || []).find(r => r.id === (cfg.route || D.routeId)), tr = D.trains?.trains?.find(x => x.id === cfg.trainId); if (RI && tr) { const c = compat(tr, RI, { sandbox: !!settings.sandbox || !!cfg.sandbox }); if (!c.ok) { this.ui.toast(t('compat.blocked') + ': ' + c.problems.filter(p => p.hard).map(p => t('compat.' + p.key, { m: (p.missing || p.needs || p.countries || []).join('/'), c: p.country || '' })).join(' · '), 'bad'); this.ui.menu(); return; } } }
     if (this.ui.showroom) this.ui.showroom.on = false;
+    { const prev = this.game; if (prev && !prev._disposed && prev !== this._bg?.game) { /* RC2: rit die nog liep (bv. job starten vanuit de RailPhone) eerst opruimen; anders bleef de hele oude wereld in het geheugen */ try { prev.dispose(); prev.r?.renderer?.dispose?.(); } catch (e) { /* al gestopt */ } } }
     const g = this.game = new Game(document.getElementById('gl'), this.input); window.__game = g;
     g.installMode = (gg) => { installTrainPax(gg); /* 9.7 */ if (cfg.mode === 'driver') installDriver(gg); else if (cfg.mode !== 'dispatcher') installPassenger(gg); };
     // 9.4 Asset Streaming 2.0 (alleen online): eerst de bestanden voor deze route + trein, met voortgang; mislukt het, dan laadt de game ze gewoon zelf
@@ -128,7 +129,7 @@ class App {
         .catch((e) => { console.warn('seamless', e); bg.state = 'failed'; this.dropBg(); });
     } catch (e) { console.warn('seamless', e); bg.state = 'failed'; this.dropBg(); }
   }
-  dropBg() { const bg = this._bg; if (!bg) return; try { bg.game?.dispose(); if (bg.shared) { if (bg.game?.scene) freeSceneDiff(bg.game.scene, this.game?.scene); bg.game?.r?.disposeOwn?.(); } else bg.game?.r?.renderer?.dispose?.(); } catch (e) { /* al vrij */ } bg.canvas?.remove(); this._bg = bg.state === 'failed' ? { ...bg, game: null, canvas: null } : null; }
+  dropBg() { const bg = this._bg; if (!bg) return; try { bg.game?.dispose(this.game?.scene); if (bg.shared) { if (bg.game?.scene) freeSceneDiff(bg.game.scene, this.game?.scene); bg.game?.r?.disposeOwn?.(); } else bg.game?.r?.renderer?.dispose?.(); } catch (e) { /* al vrij */ } bg.canvas?.remove(); this._bg = bg.state === 'failed' ? { ...bg, game: null, canvas: null } : null; }
   async handover() {
     const old = this.game, T = old?.through; if (!old || !T || this._handing) return; const next = T.plan.legs[T.legIdx + 1]; if (!next) return;
     this._handing = true;
@@ -149,7 +150,7 @@ class App {
     ng.applyCarry(carry); { const dd = Math.round(carry.delay - (bg.cfg.carry?.delay || 0)), run = ng.playerTrain?.run; if (dd && run) for (const x of run.stops) { if (x.arr != null) x.arr -= dd; if (x.dep != null && x !== run.stops[0]) x.dep -= dd; } } // vertraging gewijzigd sinds het voorbereiden
     { let d = Math.min(1800, old.time - ng.traffic.time); while (d > 0) { const h = Math.min(1, d); ng.traffic.step(h); d -= h; } ng.time = ng.traffic.time; } /* speeltijd loopt niet terug (verkeer mee vooruit) */
     if (ng.playerTrain) ng.playerTrain.delay = carry.delay; if (ng.weather.type !== wx.type) ng.weather.set(wx.type, true); Object.assign(ng.weather, { wet: wx.wet, snowCover: wx.snowCover, rime: wx.rime, film: wx.film }); ng.cfg.carry = carry;
-    const c1 = document.getElementById('gl'); old.dispose();
+    const c1 = document.getElementById('gl'); old.dispose(ng.scene);
     if (bg.shared) { const t0 = performance.now(); let freed = 0; try { freed = freeSceneDiff(old.scene, ng.scene); old.r?.disposeOwn?.(); } catch (e) { console.warn('seamless free', e); } ng.r.shared = false; /* nu de enige gebruiker */ this.seamlessFree = { freed, ms: Math.round(performance.now() - t0) }; }
     else { try { old.r?.renderer?.dispose?.(); } catch (e) { /* al vrijgegeven */ } bg.canvas.id = 'gl'; bg.canvas.style.cssText = ''; c1.remove(); this.input.attach(bg.canvas); }
     ng.r.resize?.();
@@ -179,13 +180,16 @@ class App {
     if (L !== ADAPT.level) { ADAPT.level = L; g.adaptLevel = L; g.r.applyProfile(); }
   }
   // 9.8 Performance 4.0: geheugenbeheer – bij overschrijding van het budget eerst ongebruikte opnames vrijgeven, dan één kwaliteitstrap omlaag
-  memTick(g, dt) {
-    if (!this.mem) { const info = deviceInfo(); const B = memoryBudget(info, performance.memory?.jsHeapSizeLimit || null); B.heapMB = Math.min(B.heapMB, memProfile().heapMB); /* RC2: budget volgt ook het geheugenprofiel */
+  // RC2: de geheugenbewaking wordt eenmalig aangemaakt in een eigen methode zonder de rit (g) in scope. Eerder ontstond onPressure in
+  // memTick(g); V8 deelt de closure-context met de stats-callback, waardoor de eerste rit nooit vrijkwam (+~300 MB per nieuwe rit zonder herladen).
+  memInit() { const info = deviceInfo(); const B = memoryBudget(info, performance.memory?.jsHeapSizeLimit || null); B.heapMB = Math.min(B.heapMB, memProfile().heapMB); /* RC2: budget volgt ook het geheugenprofiel */
       this.mem = new MemoryGuard({ budget: B, onPressure: (step, over) => {
       if (over.includes('heap')) raisePressure(over.join(',')); /* RC2: steden vroeger laten slapen */
       if (step === 'evict') samples.ensure(new Set(audio.needed || []), Date.now() / 1000, 20);
       else if (ADAPT.level < 3 && this.game) { ADAPT.level++; this.game.adaptLevel = ADAPT.level; this.game.r.applyProfile(); }
       console.info('[geheugen]', step, over.join(','), this.mem.last); } }); window.__mem = this.mem; }
+  memTick(g, dt) {
+    if (!this.mem) this.memInit();
     relaxPressure(dt); if (this.mem.budget && this._memPid !== memProfileId()) { this._memPid = memProfileId(); this.mem.budget.heapMB = Math.min(memoryBudget(deviceInfo(), performance.memory?.jsHeapSizeLimit || null).heapMB, memProfile().heapMB); }
     this.mem.update(dt, () => { const st = g.r?.stats?.() || {}; return { heapMB: performance.memory ? Math.round(performance.memory.usedJSHeapSize / 1048576) : null, textures: st.textures || 0, geometries: st.geometries || 0 }; });
   }

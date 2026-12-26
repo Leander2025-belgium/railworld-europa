@@ -239,6 +239,8 @@ export class Renderer {
   }
   // 10.0: alleen wat deze wrapper zelf aanmaakte vrijgeven (render targets, omgevingskaart, schaduwkaart); de renderer zelf
   // blijft bestaan wanneer een andere wereld hem deelt (Seamless 2.0). Zonder delen roept de beller daarna renderer.dispose().
+  // RC2: resize-luisteraar loskoppelen bij het einde van een rit (Game.dispose); anders houdt de closure de oude renderer + scène vast
+  unlisten() { removeEventListener('resize', this._onResize); }
   disposeOwn() { removeEventListener('resize', this._onResize); const T = (x) => { try { x?.dispose?.(); } catch (e) { /* al vrij */ } };
     T(this.envRT); this.envRT = null; T(this.sun?.shadow?.map); if (this.sun?.shadow) this.sun.shadow.map = null; T(this.composer?.renderTarget1); T(this.composer?.renderTarget2);
     for (const pass of this.composer?.passes || []) T(pass); T(this.phys?.rt); T(this.phys?.rt2); T(this.pmrem); T(this.offRT); this.offRT = null; T(this.pipe); }

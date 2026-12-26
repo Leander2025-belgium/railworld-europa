@@ -41,3 +41,5 @@ export class Bus {
   emit(ev, data) { const s = this.h.get(ev); if (s) for (const fn of [...s]) { try { fn(data); } catch (e) { console.error('[bus]', ev, e); } } }
 }
 export const bus = new Bus();
+// RC2: abonnement dat bij een rit hoort; met Game.listen wordt het bij dispose() opgezegd (geen geheugenlek bij een nieuwe rit zonder herladen)
+export const listenOn = (g, ev, fn) => (g && typeof g.listen === 'function' ? g.listen(ev, fn) : bus.on(ev, fn));

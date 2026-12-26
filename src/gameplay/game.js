@@ -30,7 +30,7 @@ import { TrafficSim } from '../traffic/traffic.js';
 import { Disruptions } from '../traffic/events.js';
 import { createRenderer } from '../rendering/backend.js';
 import { World } from '../world/world.js';
-import { ORIGIN, setOrigin } from '../world/origin.js';
+import { ORIGIN, setOrigin, unanchorTree } from '../world/origin.js';
 import { TrainView } from '../trains/view.js';
 import { TRAIN_GLASS, SEE_GLASS } from '../trains/builder.js';
 import { setSeePaint } from '../trains/seePaint.js';
@@ -671,5 +671,7 @@ export class Game {
   serialize() {
     const p = this.playerTrain; return { v: 2, mode: this.mode, cfg: { ...this.cfg, restore: null, carry: null, handoverText: null, time: this.time }, time: this.time, weather: this.weather.snapshot(), day: this.day, player: this.player.snapshot(), playerTrain: p ? { id: p.id, run: this.playerRun ? { ...this.playerRun, profile: [] } : null, s: p.sFront, phys: p.phys.snapshot(), odometer: p.odometer || 0, boiler: p.boiler?.snapshot(), stopIdx: p.stopIdx, served: [...p.served], state: p.state, doors: p.doors, prot: this.protectionSnapshot?.() || null, assign: Object.fromEntries(Object.entries(p.assign).map(([k, v]) => [k, v.id])) } : null, drive: this.report?.snapshot?.() || null, through: this.through || null, tickets: this.tickets, openWorld: this.openWorldSnapshot ? this.openWorldSnapshot() : null, events: this.disruptions.snapshot(), traffic: { manual: [...this.traffic.manual] }, label: this.playerTrain?.id || this.mode, trainName: this.playerTrain?.spec.name, gameTime: this.time };
   }
-  dispose() { this.running = false; audio.stopAnnouncements?.(); for (const [, v] of this.views) v.dispose(); for (const [, v] of this.cutViews || []) v.dispose(); for (const [, s] of this.stationViews) s.dispose(); this.world?.worker?.terminate(); }
+  // RC2: bus-abonnementen die bij deze rit horen; bij dispose() opgezegd (anders houdt de globale bus de oude rit vast)
+  listen(ev, fn) { const off = bus.on(ev, fn); (this._busOff || (this._busOff = [])).push(off); return off; }
+  dispose(keepScene = null) { if (this._disposed) return; this._disposed = true; this.running = false; try { unanchorTree(this.scene, keepScene); } catch (e) { /* geen scène */ } for (const off of this._busOff || []) { try { off(); } catch (e) { /* al weg */ } } this._busOff = []; try { this.r?.unlisten?.(); } catch (e) { /* geen renderer */ } audio.stopAnnouncements?.(); for (const [, v] of this.views) v.dispose(); for (const [, v] of this.cutViews || []) v.dispose(); for (const [, s] of this.stationViews) s.dispose(); this.world?.worker?.terminate(); }
 }

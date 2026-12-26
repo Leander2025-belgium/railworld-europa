@@ -84,11 +84,12 @@ export function relabelKeyBar() {
   for (const b of bar.querySelectorAll('.kbF[data-f]')) { const f = FUNC_BTNS.find(x => x[0] === b.dataset.f); if (!f) continue; const l = _t(f[2]); b.title = l; const sm = b.querySelector('small'); if (sm) sm.textContent = l; }
 }
 export function mountFuncRow(bar, input, onSpecial) {
-  if (bar.querySelector('.kbFunc')) return; const row = document.createElement('div'); row.className = 'kbFunc';
+  /* RC2: de rij blijft bestaan tussen ritten; alleen de callback van de huidige rit bewaren (anders hield de eerste callback de eerste rit vast) */
+  const had = bar.querySelector('.kbFunc'); if (had) { had._onSpecial = onSpecial; return; } const row = document.createElement('div'); row.className = 'kbFunc'; row._onSpecial = onSpecial;
   row.innerHTML = FUNC_BTNS.map(([id, ic, l0, k]) => { const l = _t(l0); return `<button class="kbF" data-f="${id}" data-code="${k() || ''}" title="${l}"><span>${ic}</span><small>${l}</small><kbd>${keyName(k() || '')}</kbd></button>`; }).join('');
   bar.prepend(row);
   for (const b of row.querySelectorAll('.kbF')) { const code = b.dataset.code, f = b.dataset.f;
-    b.addEventListener('pointerdown', (e) => { e.preventDefault(); if (onSpecial && onSpecial(f)) return; if (code) { input.pressed.add(code); input.virtual.add(code); } });
+    b.addEventListener('pointerdown', (e) => { e.preventDefault(); const cb = row._onSpecial; if (cb && cb(f)) return; if (code) { input.pressed.add(code); input.virtual.add(code); } });
     const up = () => code && input.virtual.delete(code); b.addEventListener('pointerup', up); b.addEventListener('pointercancel', up); b.addEventListener('pointerleave', up); }
 }
 export function updateFuncRow(input, state) {

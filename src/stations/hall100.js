@@ -250,8 +250,10 @@ export function buildHall100(B, sv, A) {
     take(wA - 0.5, wB + 0.5, wd0 - 1.5, wd1 + 1.5); }
   // ---- winkels aan de pleingevel (verlichting volgt openingsuren) ----
   const shops = A.shops || ['Bakkerij', 'Koffiebar', 'Krantenwinkel']; let placed = 0;
-  shops.forEach((nm, i) => { const a = len / 4 + door / 2 + 6 + i * 8.6; if (a + 4 > a1) return; if (!free(a - 3.8, a + 3.8, dOut - 5.6, dOut - 0.1)) return; const [x, z] = W(a, dOut - 5.4); sv.shop(nm, x, gy, z, yawIn, { D: 4.8, H: 3.4 });
-    if (sv.lastShopMats) registerShop(sv.lastShopMats, /koffie|caf/i.test(nm)); { const [qx, qz] = W(a - 2.2, dOut - 4.2); staff.push({ x: qx, y: gy, z: qz, yaw: yawIn, role: 'winkel', zone: 'shop' }); } take(a - 3.9, a + 3.9, dOut - 6.4, dOut); placed++; });
+  const putShop = (nm, a) => { const [x, z] = W(a, dOut - 5.4); sv.shop(nm, x, gy, z, yawIn, { D: 4.8, H: 3.4 });
+    if (sv.lastShopMats) registerShop(sv.lastShopMats, /koffie|caf/i.test(nm)); { const [qx, qz] = W(a - 2.2, dOut - 4.2); staff.push({ x: qx, y: gy, z: qz, yaw: yawIn, role: 'winkel', zone: 'shop' }); } take(a - 3.9, a + 3.9, dOut - 6.4, dOut); placed++; };
+  const left = [];
+  shops.forEach((nm, i) => { const a = len / 4 + door / 2 + 6 + i * 8.6; if (a + 4 > a1 || !free(a - 3.8, a + 3.8, dOut - 5.6, dOut - 0.1)) { left.push(nm); return; } putShop(nm, a); });
   // ---- café met terras (interactie 'restaurant', type café) aan de linker pleingevel ----
   { const cw = 10, cand = [-len / 4 - door / 2 - 3 - cw, -len / 4 + door / 2 + 1.5, door / 2 + 1.5, -door / 2 - 1.5 - cw, len / 4 + door / 2 + 1.5]; const cA = cand.find(c => free(c - 0.5, c + cw + 0.5, dOut - 9.5, dOut - 0.1)); if (cA != null) {
       const cafeM = fillMat(ownMat(A.cafeColor ?? 0x5b3a29, 0.6), 0.8), top = fillMat(ownMat(0xeae4d8, 0.35), 0.8);
@@ -269,6 +271,9 @@ export function buildHall100(B, sv, A) {
         for (const e of [-1, 1]) { box(cafeM, ta + e * 0.62 - 0.2, ta + e * 0.62 + 0.2, td - 0.2, td + 0.2, gy + 0.43, gy + 0.47); box(cafeM, ta + e * 0.8 - 0.02, ta + e * 0.8 + 0.02, td - 0.2, td + 0.2, gy + 0.47, gy + 0.9); for (const q of [-0.16, 0.16]) box(dark, ta + e * 0.62 - 0.02, ta + e * 0.62 + 0.02, td + q - 0.02, td + q + 0.02, gy, gy + 0.43);
           const [x, z] = W(ta + e * 0.62, td), [tx, tz] = W(ta, td), yw = Math.atan2(tz - z, tx - x); sv.inter.push({ kind: 'seat', seat: { x, z, y: gy, face: 1, no: 0, yaw: yw, stand: { x: x - Math.cos(yw) * 0.6, z: z - Math.sin(yw) * 0.6 } }, x, y: gy, z }); } }
       sv.node('cafe', ...[W(cA + cw / 2, dOut - 6)[0], gy, W(cA + cw / 2, dOut - 6)[1]]); take(cA - 0.5, cA + cw + 0.5, dOut - 9.5, dOut); } }
+  /* RC2: winkels die niet op hun vaste plek passen (ondiepe hal, trap/lift ervoor) zoeken een andere vrije plek aan de pleingevel,
+     pas na het café zodat dat zijn plek houdt. Hallen waar alles al paste, blijven ongewijzigd. */
+  for (const nm of left) { for (let a = a0 + 4.5; a + 4 <= a1; a += 1.5) { if (free(a - 3.8, a + 3.8, dOut - 5.6, dOut - 0.1)) { putShop(nm, a); break; } } }
   // ---- kolommen met liggers (stijl per station), daarna banken/vuilbakken/reclame in vrije traveeën ----
   const step = A.colStep ?? 8, rowD = Math.round(dep * 0.24 * 10) / 10, cols = [];
   for (const d of [-rowD, rowD]) { box(beamM, a0, a1, d - 0.25, d + 0.25, gy + Hc - 0.55, gy + Hc); // langsligger

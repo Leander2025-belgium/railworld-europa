@@ -9,7 +9,7 @@ import { ORIGIN } from '../world/origin.js';
 import { audio } from '../audio/audio.js';
 import { PRIO } from '../audio/announcer.js';
 import { stationText, joinText } from './announce.js';
-import { clamp, fmtTime, bus, mulberry } from '../core/util.js';
+import { clamp, fmtTime, bus, mulberry, listenOn } from '../core/util.js';
 import { t } from '../core/i18n.js';
 import { installCityPortal } from './cityPortal.js';
 import { installAssist } from './assist.js';
@@ -30,7 +30,7 @@ export function installPassenger(game) {
     for (const s of I.seats) { if (rnd() > load * 0.85) continue; const p = game.crowd.spawn({ pose: 'sit', carRef: c.body, lx: s.x - s.face * 0.08, ly: s.y, lz: s.z, lyaw: s.face > 0 ? Math.PI / 2 : -Math.PI / 2 }); s.occupied = p; const tk = rnd(); p.ticket = { kind: tk < 0.82 ? 'valid' : tk < 0.9 ? 'wrongClass' : tk < 0.96 ? 'expired' : 'none', cls: I.zones.some(z => z.kind === 'first') ? 1 : 2, checked: false }; p.help = rnd() < 0.08; p.seat = s; c.npcs.push(p); }
   };
   game.releaseTrainNPCs = (view) => { for (const c of view.cars) { for (const p of c.npcs || []) game.crowd.remove(p); c.npcs = []; c.paxNpc?.clear(); c.paxVer = null; } };
-  bus.on('traffic:despawn', ({ train }) => { const v = game.views.get(train.id); if (v) game.releaseTrainNPCs(v); });
+  listenOn(game, 'traffic:despawn', ({ train }) => { const v = game.views.get(train.id); if (v) game.releaseTrainNPCs(v); });
   installAssist(game); // 8.1: noodknop, navigatie, botsingsweergave
   installCityPortal(game); installCityInteract(game); installOpenWorld(game); installTramPlay(game); // 9.3: station ↔ stad, winkels in de stad
   // ---- portalen: in/uitstappen, rijtuig wisselen ----
@@ -123,7 +123,7 @@ export function installPassenger(game) {
       if (a === 'depart') { if (sim.state !== 'dwell' || sim.doors > 0) return say('cond.doorsOpen', null, 'bad'); audio.whistle?.(); /* 9.6.2: vertrekfluit */ const ex = sim.nextStop; sim.departOrder = true; const late = game.time - (ex?.dep ?? game.time); game.score.conductor += late < 30 ? 30 : late < 120 ? 10 : 0; audio.tone([2200], 0.5, 'sine', 0.1, 6000); say('cond.departed', null, 'good'); }
       if (a === 'report' && cs.incident) { cs.incident.reported = true; game.score.conductor += 50; say('cond.reported', null, 'good'); sim.dwellExtra = 180; }
     };
-    bus.on('traffic', ({ type, d }) => {
+    listenOn(game, 'traffic', ({ type, d }) => {
       if (d === sim && type === 'arrive') { if (rnd() < 0.15) { const v = game.views.get(sim.id); const ci = Math.floor(rnd() * v.cars.length); const c = v.cars[ci]; if (c.doors.length) { cs.obstruction = { ci, door: c.doors[0] }; say('cond.obstruction', { car: ci + 1 }, 'bad'); } } }
       if (d?.train === sim && type === 'depart') { cs.annNext = false; }
     });
@@ -165,7 +165,7 @@ export function installPassenger(game) {
   // 9.6.2: automatische treinomroepen voor de reiziger (in de taal van de streek), via de omroepwachtrij (geen overlap/herhaling)
   if (!conductor) {
     const pa = (key, kind, sim, st, vars, prio = PRIO.info) => { const parts = kind.flatMap(k => stationText(k, st, vars)); audio.announceParts(parts, () => bus.emit('announce', { de: joinText(parts), txt: joinText(parts) }), { channel: 'train', train: sim, prio, key: key + '|' + sim.id }); };
-    bus.on('traffic', ({ type, d }) => { if (game.running === false) return; const sim = game.passengerTrain; if (!sim) return;
+    listenOn(game, 'traffic', ({ type, d }) => { if (game.running === false) return; const sim = game.passengerTrain; if (!sim) return;
       if (type === 'doorsOpen' && d === sim && sim.state === 'dwell') { const stop = sim.run.stops[sim.stopIdx]; const st = stop && game.infra.stationById[stop.station]; if (!st) return; const last = sim.stopIdx >= sim.run.stops.length - 1; pa('gap|' + stop.station, last ? ['mindGap', 'leaveNothing'] : ['mindGap'], sim, st, {}, PRIO.safety); }
       if (type === 'depart' && d?.train === sim) { const nx = sim.nextStop; const st = nx && game.infra.stationById[nx.station]; if (!st) return;
         if (sim.stopIdx <= 1 && !sim._welcomed) { sim._welcomed = true; pa('wel', sim.delay > 180 ? ['welcome', 'delay'] : ['welcome'], sim, st, { line: sim.run.line || sim.run.id, dest: sim.run.dest, min: Math.max(1, Math.round(sim.delay / 60)) }); }
