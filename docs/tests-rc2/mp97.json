@@ -1,0 +1,210 @@
+{
+ "steps": [
+  [
+   "sessie aangemaakt",
+   "NCZ2YB",
+   true
+  ],
+  [
+   "lobby: 2 spelers, rollen, klaar",
+   [
+    [
+     "Anna",
+     "driver",
+     false
+    ],
+    [
+     "Bram",
+     "passenger",
+     true
+    ]
+   ],
+   true
+  ],
+  [
+   "lobbychat",
+   "ontvangen",
+   true
+  ],
+  [
+   "beide in dezelfde wereld (zelfde seed, sessietrein, tijd)",
+   [
+    {
+     "mode": "driver",
+     "time": 31191,
+     "train": {
+      "s": 1932,
+      "v": 0,
+      "doors": 1,
+      "remote": false
+     },
+     "id": "IC 508",
+     "seed": 160429
+    },
+    {
+     "mode": "passenger",
+     "time": 31191,
+     "train": {
+      "s": 1932,
+      "v": 0,
+      "doors": 0.7666666666666675,
+      "remote": true
+     },
+     "id": "IC 508",
+     "seed": 160429
+    }
+   ],
+   true
+  ],
+  [
+   "positiesynchronisatie: elk ziet de ander",
+   [
+    [
+     {
+      "id": "p2",
+      "x": -50733,
+      "z": -20160,
+      "space": "station"
+     }
+    ],
+    [
+     {
+      "id": "p1",
+      "x": -50546,
+      "z": -19775,
+      "space": "train"
+     }
+    ]
+   ],
+   true
+  ],
+  [
+   "servervalidatie: reiziger kan de trein niet verplaatsen",
+   {
+    "t": "err",
+    "code": "role",
+    "msg": "Alleen de machinist stuurt de trein"
+   },
+   true
+  ],
+  [
+   "chat in het spel",
+   "ontvangen",
+   true
+  ],
+  [
+   "gezamenlijke deuren (machinist sluit → reiziger ziet dicht)",
+   0,
+   true
+  ],
+  [
+   "opnieuw verbonden met dezelfde speler",
+   {
+    "state": "online",
+    "id": "p2",
+    "log": [
+     [
+      "vis",
+      "visible"
+     ],
+     [
+      267,
+      "close",
+      4000
+     ],
+     [
+      267,
+      "reconnecting",
+      1000
+     ],
+     [
+      1627,
+      "welcome",
+      "NCZ2YB"
+     ],
+     [
+      1627,
+      "resumed",
+      "NCZ2YB"
+     ]
+    ],
+    "hartslag": {
+     "ticks": 1,
+     "frames": 8,
+     "long": [
+      [
+       0,
+       265
+      ],
+      [
+       273,
+       264
+      ],
+      [
+       538,
+       267
+      ],
+      [
+       809,
+       276
+      ],
+      [
+       1089,
+       261
+      ],
+      [
+       1357,
+       264
+      ],
+      [
+       1627,
+       242
+      ]
+     ]
+    }
+   },
+   true
+  ],
+  [
+   "treinsynchronisatie tijdens het rijden",
+   [
+    {
+     "s": 2012,
+     "v": 5.91,
+     "doors": 0,
+     "remote": false
+    },
+    {
+     "s": 2011,
+     "v": 5.84,
+     "doors": 0,
+     "remote": true
+    }
+   ],
+   true
+  ],
+  [
+   "server /health",
+   {
+    "ok": true,
+    "service": "railworld-multiplayer-alpha",
+    "version": "9.7.0-alpha",
+    "uptimeS": 185,
+    "sessions": 1,
+    "running": 1,
+    "players": 2,
+    "connections": 2,
+    "messages": 452,
+    "rejected": 0,
+    "rssMB": 61
+   },
+   true
+  ],
+  [
+   "geen JS-fouten",
+   [],
+   true
+  ]
+ ],
+ "errors": []
+}

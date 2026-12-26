@@ -1,0 +1,45 @@
+{
+ "on": {
+  "stats": {
+   "backend": "RendererGPU",
+   "taaWebGL": false,
+   "taaWebGPU": true,
+   "frames": null,
+   "calls": [
+    194,
+    194,
+    194,
+    194,
+    194,
+    194
+   ]
+  },
+  "errors": []
+ },
+ "off": {
+  "stats": {
+   "backend": "RendererGPU",
+   "taaWebGL": false,
+   "taaWebGPU": false,
+   "frames": null,
+   "calls": [
+    193,
+    193,
+    193,
+    193,
+    193,
+    193
+   ]
+  },
+  "errors": []
+ },
+ "checks": {
+  "taaActive": true,
+  "taaOffWorks": true,
+  "noErrors": true,
+  "drawCallsOn": 194,
+  "drawCallsOff": 193,
+  "extraCallsLe3": true
+ },
+ "pass": true
+}

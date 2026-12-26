@@ -1,5 +1,50 @@
 # Changelog
 
+## 10.0.0-rc.2 – Performance & European Expansion (release candidate; branch `next-generation-100`; nog **niet** gemerged, geen productie-update)
+
+Alles is gebouwd en getest in de ontwikkelcontainer (headless Chromium, **SwiftShader-softwarerendering**, geen echte GPU of Mac)
+en op GitHub-runners (desktopbuilds). Testverslag: `docs/TESTS-RC2.md`. Status per onderdeel: `docs/STATUS-10.0.md` (deel RC2).
+RC1 (`v10.0.0-rc.1-…`, concept) en 9.8 (`main`, `v9.8.0`) blijven ongewijzigd als herstelversies.
+
+**Memory Engine 2.0** (`docs/MEMORY-RC2.md`)
+- Steden slapen buiten een afstand per geheugenprofiel; hoogtecache begrensd; geheugenbewaking met drukniveaus.
+- Geheugenprofielen 4/8/16/32/64 GB en Automatisch; diagnose in Instellingen → Geheugen.
+- JS-heap, GPU-objecten (aantallen) en procesgeheugen (alleen desktopapp) apart gemeten; niets geschat.
+- Gemeten (seamcross100, SwiftShader): WebGL2 piek −43 %, gemiddeld −38 %; WebGPU piek −35 %, gemiddeld −34 % t.o.v. RC1.
+
+**Language Engine 3.0**
+- Eén centraal vertaalsysteem; NL/FR/DE/EN in game, website, installers en desktopapp.
+- Taal wisselen zonder herstart; datum-, getal- en bedragnotatie per taal (Intl).
+- Automatische controle op ontbrekende sleutels en hardgecodeerde teksten (`tools/i18n/check.mjs`, in de tests).
+
+**Seamless World 3.0** (`docs/SEAMLESS-RC2.md`)
+- Getest met echte treinen over 6 routegrenzen (zelfde treinobject, geen laadscherm, geen sprong, geen noodrem).
+- Grenzen liggen in grote stations met 60 km/h; hoge snelheid getest met vrije camera (300 km/h) en de duurrit (284 km/h).
+
+**European Network 3.0** (`docs/NETWORK-RC2.md`)
+- Nieuwe echte routes: Arnhem–Duisburg, Berlin–Dresden, Gotthard-basislijn tot Milano, Lyon–Montpellier (179 routes).
+- Doorgaande reizen als één trein: o.a. Amsterdam–Köln, Berlin–Praha, Paris–Montpellier, München–Wien.
+- Niet gebouwd (geen data of geen echte verbinding in het extract): Kanaaltunnel, Figueres–Barcelona, Oderbrug; gedocumenteerd.
+
+**Train Experience 6.0** (`docs/TRAINS-RC2.md`)
+- GLB-validatie van alle 363 modellen: 0 fouten, 3 LOD's per rijtuig. Geen goede modellen opnieuw gebouwd.
+
+**Desktop Engine 2.0**
+- Windows EXE (NSIS), Linux AppImage/DEB en macOS Apple Silicon (DMG/ZIP, niet ondertekend) via de Build Factory.
+- Gebruikersgegevens blijven behouden bij update, herinstallatie en verwijderen (getest op de runners).
+
+**Graphics Engine 6.0** (`docs/GRAPHICS-RC2.md`)
+- Temporele anti-aliasing: WebGL2 eigen TAA-pass, WebGPU three.js TRAANode; aan vanaf profiel High, schakelaar in de instellingen.
+- +2 draw calls door TAA; de −42 % t.o.v. 9.8 blijft. Geen cascaded shadow maps (niet gebouwd, gedocumenteerd).
+
+**Station Experience 6.0** (`docs/STATIONS-RC2.md`)
+- 24 stations met betreedbare hal uit een gedeelde module + 3 met bestaande eigen landmark; 3 niet mogelijk (geen route).
+- Sporen echt (OSM), gebouwen en hallen geschat — per station gedocumenteerd.
+
+**Overig**
+- Windows-checkout: Commons-bestandsnaam die op een punt eindigde, hernoemd; test op Windows-ongeldige bestandsnamen.
+- Profiel "Battery Saver" vertaald in FR/DE/NL.
+
 ## 10.0.0-rc.1 – NEXT GENERATION (release candidate; branch `next-generation-100`; nog **niet** gemerged, geen productie-update)
 
 Alles hieronder is gebouwd en in de ontwikkelcontainer getest (headless Chromium, **SwiftShader-softwarerendering**, geen

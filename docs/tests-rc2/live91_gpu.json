@@ -1,0 +1,295 @@
+{
+ "webgpu": {
+  "live": {
+   "errors": [],
+   "active": "webgpu",
+   "state": {
+    "world": "live",
+    "time": 55396.57999999997,
+    "clockDiff": 23.420000000027358,
+    "weather": "cloudy",
+    "liveWx": {
+     "type": "cloudy",
+     "temp": 10,
+     "wind": 26.3,
+     "windDir": 207,
+     "code": 3,
+     "precipRate": null,
+     "visibility": 20720,
+     "snowDepth": null,
+     "cloud": 100,
+     "source": "Open-Meteo via Live Hub"
+    },
+    "live": {
+     "ok": true,
+     "hub": {
+      "available": true,
+      "checkedAt": 1798298594865,
+      "error": null,
+      "version": "9.3",
+      "base": "http://localhost:7777/api/v1"
+     },
+     "boards": [
+      {
+       "id": "brussel-zuid",
+       "at": "2026-12-26T15:23:32.733Z",
+       "n": 47,
+       "kind": "realtime",
+       "source": "irail"
+      },
+      {
+       "id": "anderlecht",
+       "at": "2026-12-26T15:23:32.915Z",
+       "n": 2,
+       "kind": "realtime",
+       "source": "irail"
+      },
+      {
+       "id": "gent-sint-pieters",
+       "at": "2026-12-26T15:23:32.915Z",
+       "n": 20,
+       "kind": "realtime",
+       "source": "irail"
+      }
+     ],
+     "crowd": {
+      "station": "brussel-zuid",
+      "departures30": 23,
+      "occupancy": 0.96,
+      "factor": 1.4
+     },
+     "stats": null,
+     "rate": 1,
+     "queued": 3,
+     "announced": 4,
+     "errors": [],
+     "sync": [
+      {
+       "st": "brussel-zuid",
+       "run": "IC 1536",
+       "train": "IC 1537",
+       "changes": [
+        "vertrek +1 min"
+       ],
+       "at": 1798298612751
+      }
+     ],
+     "vehicles": {
+      "n": 0,
+      "byKind": {},
+      "at": null
+     }
+    },
+    "board": {
+     "n": 12,
+     "live": {
+      "kind": "realtime",
+      "source": "irail",
+      "attribution": "Belgische treingegevens: iRail (api.irail.be), bron NMBS/SNCB",
+      "station": "Brussel-Zuid",
+      "stale": false,
+      "at": 1798298612733
+     },
+     "real": 12,
+     "first": [
+      {
+       "t": 55380,
+       "train": "IC 2313",
+       "dest": "Brussels Airport - Zaventem",
+       "track": "14",
+       "delay": 0,
+       "note": ""
+      },
+      {
+       "t": 55440,
+       "train": "IC 2237",
+       "dest": "Gent-Sint-Pieters",
+       "track": "13",
+       "delay": 0,
+       "note": "Changement de voie"
+      },
+      {
+       "t": 55500,
+       "train": "ICE 317",
+       "dest": "Frankfurt am Main Hbf",
+       "track": "9",
+       "delay": 600,
+       "note": "Changement de voie"
+      }
+     ]
+    },
+    "crowdFactor": 1.398097826086957
+   },
+   "boardShot": "/tmp/claude-0/s/096296796332/scratchpad/off_rc2/live91_webgpu_live_board.png",
+   "map": {
+    "counts": {
+     "gps": 2015,
+     "estimated": 382,
+     "scheduled": 242,
+     "sim": 12
+    },
+    "info": "Nederlandse OV-gegevens: OVapi (gtfs.ovapi.nl), bron NDOV Loket · 2366 · Duitse dienstregeling: gtfs.de, gegevens DELFI e.V. (CC BY 4.0) · 242 · Belgische treingegevens: iRail (api.irail.be), bron NMBS/SNCB · 31"
+   },
+   "mapShot": "/tmp/claude-0/s/096296796332/scratchpad/off_rc2/live91_webgpu_map.png",
+   "requests": [
+    "/api/v1/weather?lat=51.083&lon=3.489",
+    "/api/v1/board?cc=BE&uic=8814001&lat=50.83557&lon=4.33635",
+    "/api/v1/board?cc=BE&uic=8811940&lat=50.81796&lon=4.29202",
+    "/api/v1/board?cc=BE&uic=8892007&lat=51.03508&lon=3.71036",
+    "/api/v1/vehicles?bbox=2.877%2C50.768%2C4.386%2C51.279&cc=BE",
+    "/api/v1/vehicles?bbox=-5.293%2C48.673%2C15.693%2C54.127"
+   ],
+   "healthProbes": 2,
+   "toasts": [
+    "Live (Open-Meteo): Bewolkt · 10 °C (Open-Meteo via Live Hub)",
+    "🌍 Live World · Live Hub 9.3 verbonden"
+   ]
+  },
+  "offline": {
+   "errors": [],
+   "active": "webgpu",
+   "state": {
+    "world": "offline",
+    "time": 10802.366666666632,
+    "clockDiff": 41709.36666666664,
+    "weather": "clear",
+    "liveWx": null,
+    "live": null,
+    "board": {
+     "n": 0,
+     "live": null,
+     "real": 0,
+     "first": []
+    },
+    "crowdFactor": null
+   },
+   "requests": [],
+   "healthProbes": 0,
+   "toasts": []
+  },
+  "sim": {
+   "errors": [],
+   "active": "webgpu",
+   "state": {
+    "world": "sim",
+    "time": 10802.69999999996,
+    "clockDiff": 41648.69999999995,
+    "weather": "cloudy",
+    "liveWx": {
+     "type": "cloudy",
+     "temp": 10,
+     "wind": 26.3,
+     "windDir": 207,
+     "code": 3,
+     "precipRate": null,
+     "visibility": 20720,
+     "snowDepth": null,
+     "cloud": 100,
+     "source": "Open-Meteo via Live Hub"
+    },
+    "live": null,
+    "board": {
+     "n": 0,
+     "live": null,
+     "real": 0,
+     "first": []
+    },
+    "crowdFactor": null
+   },
+   "requests": [
+    "/api/v1/weather?lat=51.083&lon=3.489"
+   ],
+   "healthProbes": 1,
+   "toasts": [
+    "Live (Open-Meteo): Bewolkt · 10 °C (Open-Meteo via Live Hub)"
+   ]
+  },
+  "nohub": {
+   "errors": [],
+   "active": "webgpu",
+   "state": {
+    "world": "live",
+    "time": 55596.018999999964,
+    "clockDiff": 21.98100000002887,
+    "weather": "clear",
+    "liveWx": null,
+    "live": {
+     "ok": false,
+     "hub": {
+      "available": false,
+      "checkedAt": 1798298794062,
+      "error": "HTTP 404",
+      "version": null,
+      "base": "http://localhost:7777/api/v1"
+     },
+     "boards": [],
+     "crowd": null,
+     "stats": null,
+     "rate": 1,
+     "queued": 0,
+     "announced": 0,
+     "errors": [],
+     "sync": [],
+     "vehicles": {
+      "n": 0,
+      "byKind": {},
+      "at": null
+     }
+    },
+    "board": {
+     "n": 12,
+     "live": null,
+     "real": 0,
+     "first": [
+      {
+       "t": 55680,
+       "train": "IC 1514",
+       "dest": "Hasselt",
+       "track": "1",
+       "delay": 0,
+       "note": ""
+      },
+      {
+       "t": 55740,
+       "train": "IC 1536",
+       "dest": "Blankenberge",
+       "track": "2",
+       "delay": 0,
+       "note": ""
+      },
+      {
+       "t": 56280,
+       "train": "IC 436",
+       "dest": "Kortrijk",
+       "track": "2",
+       "delay": 0,
+       "note": ""
+      }
+     ]
+    },
+    "crowdFactor": null
+   },
+   "requests": [
+    "/v1/forecast?latitude=51.083&longitude=3.489&current=weather_code,temperature_2m,wind_speed_10m,wind_direction_10m,precipitation"
+   ],
+   "healthProbes": 2,
+   "toasts": [
+    "Echt weer niet beschikbaar (offline?) – gekozen standaardweer gebruikt",
+    "🌍 Live World · Live Hub niet bereikbaar (HTTP 404) – alleen live weer; dienstregeling gesimuleerd"
+   ]
+  },
+  "checks": {
+   "active": true,
+   "liveClock": true,
+   "liveWeatherViaHub": true,
+   "liveBoardReal": true,
+   "liveCrowd": true,
+   "mapKinds": true,
+   "offlineNoNetwork": true,
+   "simNoBoardFetch": true,
+   "noHubGraceful": true,
+   "noErrors": true
+  },
+  "pass": true
+ }
+}

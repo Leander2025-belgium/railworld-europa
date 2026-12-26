@@ -13,7 +13,7 @@ const { chromium } = require('playwright'); const { serve, BASE, SECURE_BASE } =
     const p = await ctx.newPage(); const errs = []; p.on('pageerror', e => errs.push(e.message)); p.on('console', m => { if (m.type() === 'error' && !/favicon|api\/v1/.test(m.text())) errs.push(m.text().slice(0, 300)); });
     const R = res[mode] = {};
     try {
-      await p.goto(base + 'index.html'); await p.waitForFunction(() => window.__app && window.__app.data, null, { timeout: 90000 });
+      await p.goto(base + 'index.html' + (rnd === 'webgpu' ? '?gpuOffscreen' : '')); /* zoals alle WebGPU-tests: SwiftShader breekt headless bij canvaspresentatie */ await p.waitForFunction(() => window.__app && window.__app.data, null, { timeout: 90000 });
       await p.evaluate(() => window.__app.start({ mode: 'driver', route: 'oostende-brussel', trainId: 'nmbs_m7', from: 'oostende', dir: 1, time: 14 * 3600, season: 'summer', weather: 'clear', dynamicWeather: false, difficulty: 'beginner', traffic: false, events: false }));
       await p.waitForFunction(() => window.__game?.running, null, { timeout: 600000, polling: 1000 });
       await p.evaluate(() => { const g = window.__game; g.setCam('chase'); g.paused = false; });

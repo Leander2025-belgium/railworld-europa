@@ -19,16 +19,23 @@
 | Renderer | TAA actief | tekenaanroepen/frame aan | uit | verschil | JS-fouten |
 |---|---|---|---|---|---|
 | WebGL2 | ja | 1044 | 1042 | **+2** | geen → **geslaagd** |
-| WebGPU | ja (TRAANode) | 984 | 985 | −1 | zie hieronder |
+| WebGPU (canvaspresentatie) | ja (TRAANode) | 984 | 985 | −1 | `createBuffer`-fouten, zie hieronder |
+| WebGPU (`?gpuOffscreen`) | ja (TRAANode) | 194 | 193 | **+1** | geen → **geslaagd** |
 
 TAA kost dus 1–2 extra tekenaanroepen (de resolve-pass); het budget "≥ 30 % minder tekenaanroepen dan 9.8" blijft ongewijzigd gehaald
 (zie `docs/PERFORMANCE-10.0.md`: −42 % tot −45 %).
 
-**WebGPU onder SwiftShader**: in beide standen (TAA aan én uit) en ook op de vorige commit zonder TAA verschijnen
-`createBuffer … too large for the implementation when mappedAtCreation == true`-fouten. Dat is een beperking van de SwiftShader-
-WebGPU-adapter in deze container (bestaand, niet door TAA veroorzaakt; op b82f4d2 zonder TAA gemeten). De WebGPU-test telt daarom als
-**niet geslaagd** op het criterium "geen JS-fouten", en WebGPU-TAA is **alleen functioneel gecontroleerd** (de node wordt gebouwd en
-rendert), niet op echte hardware. Dat moet bij de hardwaretest bevestigd worden.
+**WebGPU onder SwiftShader — oorzaak van de fouten gevonden.** De fouten
+`createBuffer … too large for the implementation when mappedAtCreation == true` verschijnen **alleen** wanneer de WebGPU-renderer
+headless naar het canvas presenteert (`tests/e2e/taa_rc2.cjs` deed dat in de eerste versie), met én zonder TAA, en ook op de
+commit vóór TAA. Met `?gpuOffscreen` — waarmee alle andere WebGPU-tests van het project al draaien, omdat SwiftShader headless
+bij canvaspresentatie breekt (`src/rendering/rendererGPU.js`) — zijn er **0 fouten** (probe: profiel Hoog, on-screen 3 fouten,
+offscreen 0). De test is daarop aangepast en slaagt nu ook voor WebGPU.
+
+Beperkingen die blijven: in de offscreen-stand toont een screenshot alleen de HUD (de 3D-beelden van WebGPU zijn dus niet
+visueel te vergelijken in deze container), en het aantal tekenaanroepen is in die stand niet vergelijkbaar met de on-screen-telling
+(alleen het verschil aan/uit telt). Of de canvaspresentatie op echte hardware foutloos is, kan hier niet getest worden: dat hoort
+bij de hardwaretest.
 
 ## Schaduwen: geen CSM
 
