@@ -25,13 +25,13 @@ const { chromium } = require('playwright'); const { serve, SECURE_BASE: BASE } =
       const seg = g.route.data.segments.map(x => ({ id: x.id, until: x.until })); const V = 300 / 3.6, s0 = j.s - 4000, s1 = j.s + 4000; g.setCam('free'); if (g._blend) g._blend = null;
       const put = (s) => { const P = Rt.pos(s, 7, 6, {}); Object.assign(g.cam.free, { x: P.x, y: P.y, z: P.z }); g.cam.yaw = Rt.heading(s) + Math.PI; g.cam.pitch = -0.08; g.world.camS = s; return P; };
       put(s0); const t0 = performance.now(); while (!g.world.readyAround(s0, 900) && performance.now() - t0 < 120000) await new Promise(r => setTimeout(r, 300));
-      const rows = []; let s = s0, prevP = null, prev = performance.now(); const heap0 = performance.memory?.usedJSHeapSize || 0; let heapMax = heap0;
+      const rows = []; let s = s0, prevP = null, prev = performance.now(); const heap0 = performance.memory?.usedJSHeapSize || 0; let heapMax = heap0, heapSum = 0, heapN = 0;
       await new Promise(done => { app.onFrame = () => { const now = performance.now(), dt = Math.min(0.1, (now - prev) / 1000); /* zelfde begrenzing als de spellus */ const ft = now - prev; prev = now; s += V * dt; const P = put(s);
-        const step = prevP ? Math.hypot(P.x - prevP.x, P.z - prevP.z) : 0, dy = prevP ? Math.abs(P.y - prevP.y) : 0; prevP = P; const h = performance.memory?.usedJSHeapSize || 0; if (h > heapMax) heapMax = h;
+        const step = prevP ? Math.hypot(P.x - prevP.x, P.z - prevP.z) : 0, dy = prevP ? Math.abs(P.y - prevP.y) : 0; prevP = P; const h = performance.memory?.usedJSHeapSize || 0; if (h > heapMax) heapMax = h; heapSum += h; heapN++;
         rows.push({ s: Math.round(s - j.s), ft: Math.round(ft), ready: g.world.readyAround(s, 600), step: +step.toFixed(2), dy: +dy.toFixed(2), dts: +(V * dt).toFixed(2) }); if (s >= s1 || rows.length > 20000) { app.onFrame = null; done(); } }; });
       const nr = rows.filter(r => !r.ready), jumps = rows.filter(r => r.step > r.dts * 1.5 + 0.5 || r.dy > 1.5), fts = rows.map(r => r.ft).sort((a, b) => a - b);
       return { junctionS: Math.round(j.s), segments: seg, frames: rows.length, notReady: nr.length, notReadyNearJ: nr.filter(r => Math.abs(r.s) < 600).length, jumps: jumps.slice(0, 5), p50: fts[fts.length >> 1], p95: fts[Math.floor(fts.length * 0.95)], max: fts.at(-1),
-        heap0MB: Math.round(heap0 / 1048576), heapMaxMB: Math.round(heapMax / 1048576), heapEndMB: Math.round((performance.memory?.usedJSHeapSize || 0) / 1048576), chunks: g.world.chunks.size, loadCalls: window.__loadCalls, canvases: document.querySelectorAll('canvas').length,
+        heap0MB: Math.round(heap0 / 1048576), heapMaxMB: Math.round(heapMax / 1048576), heapAvgMB: Math.round(heapSum / Math.max(1, heapN) / 1048576), heapEndMB: Math.round((performance.memory?.usedJSHeapSize || 0) / 1048576), chunks: g.world.chunks.size, loadCalls: window.__loadCalls, canvases: document.querySelectorAll('canvas').length,
         slowest: [...rows].sort((a, b) => b.ft - a.ft).slice(0, 5).map(r => [r.s, r.ft]) }; });
     await p.screenshot({ path: path.join(out, `seamcross_${rnd}.png`) });
     const X = R.run; R.checks = { crossed: X.frames > 50, worldLoaded: X.notReady / X.frames < 0.02 && X.notReadyNearJ === 0, noJumps: X.jumps.length === 0, noLoadingScreen: X.loadCalls === 0, oneCanvas: X.canvases >= 1, noErrors: errs.length === 0 };

@@ -112,7 +112,7 @@ test('9.7.1 HUD 7.1: vier niveaus, apparaatklasse, panelen blijven op het scherm
 });
 test('9.7.1 één versiebron: package.json = game = platformserver = desktop = website; SW controleert SHA (geen cachemenging)', async () => {
   const { execFileSync } = await import('node:child_process'); const J = (f) => JSON.parse(fs.readFileSync(new URL('../' + f, import.meta.url), 'utf8'));
-  const V = J('package.json').version; assert.equal(V, '10.0.0-rc.1'); // 10.0: release candidate
+  const V = J('package.json').version; assert.equal(V, '10.0.0-rc.2'); // 10.0: release candidate 2
   assert.match(execFileSync(process.execPath, [new URL('../tools/version-sync.mjs', import.meta.url).pathname, '--check']).toString(), /alles gelijk/);
   const { VERSION } = await import('../src/core/version.js'); assert.equal(VERSION, V);
   const html = fs.readFileSync(new URL('../index.html', import.meta.url), 'utf8'); assert.ok(html.includes(`<meta name="rw-version" content="${V}">`)); assert.ok(!/9\.7\.[01]|>9\.7</.test(html.replace(new RegExp(V.replace(/\./g, '\\.'), 'g'), '')));
