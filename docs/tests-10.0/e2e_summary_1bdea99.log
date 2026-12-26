@@ -1,0 +1,25 @@
+commit 1bdea9902f16ddd4d9fcebb8bf1a426851e3eed8 next-generation-100 02:10:57
+RESULT osm rc=0 100s :: 
+RESULT europlan_e2e rc=0 33s :: 
+RESULT trainmodels rc=0 1094s :: 
+RESULT glbtrains rc=0 242s :: 
+RESULT cab96 rc=0 356s :: 
+RESULT station98_gl rc=0 122s :: 
+RESULT station98_gpu rc=0 123s :: 
+RESULT sound98_gl rc=0 111s :: 
+RESULT sound98_gpu rc=0 112s :: 
+RESULT mp97 rc=0 181s :: ALLES GESLAAGD 
+RESULT cj971 rc=0 72s :: 
+RESULT hud971 rc=0 111s :: 
+RESULT pzb971 rc=0 34s :: 
+RESULT journey93 rc=0 690s :: ALLES GESLAAGD 
+RESULT seamless100 rc=0 61s :: 
+RESULT seamcross100 rc=0 285s :: 
+RESULT webgpu90 rc=0 79s :: 
+RESULT webgl90 rc=0 78s :: 
+RESULT mobile_gl rc=0 275s :: ALLES GESLAAGD 
+RESULT mobile_gpu rc=0 155s :: ALLES GESLAAGD 
+RESULT mem_gl rc=0 895s :: 
+RESULT mem_gpu rc=0 522s :: 
+tree: 1 wijzigingen, HEAD 1bdea99
+ALLDONE

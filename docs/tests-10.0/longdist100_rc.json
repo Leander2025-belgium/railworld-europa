@@ -1,0 +1,252 @@
+[
+ {
+  "case": "koeln-frankfurt@koln-hbf → München Hbf",
+  "reachable": true,
+  "playableEnd": "München Hauptbahnhof",
+  "reversals": 1,
+  "legs": [
+   {
+    "id": "koeln-frankfurt",
+    "kind": "route",
+    "note": "gewone route (zie 175-routesregressie)"
+   },
+   {
+    "id": "reis:auto:frankfurt-nuernberg@frankfurt-main-hauptbahnhof>nurnberg-hauptbahnhof+nuernberg-muenchen@nurnberg-hauptbahnhof>munchen-hauptbahnhof",
+    "kind": "journey",
+    "km": 403.5,
+    "stations": 47,
+    "from": "Frankfurt (Main) Hauptbahnhof",
+    "to": "München Hauptbahnhof",
+    "runs": 1573,
+    "throughRuns": 16,
+    "throughSeen": 6,
+    "throughCompleted": 3,
+    "spad": 0,
+    "arrivals": 872,
+    "stuckNow": 0,
+    "longWait": 0,
+    "throughMaxKm": 403.4,
+    "simH": 4,
+    "wallS": 58
+   }
+  ]
+ },
+ {
+  "case": "oostende-brussel@oostende → München Hbf",
+  "reachable": true,
+  "playableEnd": "München Hauptbahnhof",
+  "reversals": 1,
+  "legs": [
+   {
+    "id": "reis:auto:oostende-brussel@oostende>brussel-zuid+brussel-koeln@brussel-zuid>koln-hauptbahnhof+koeln-frankfurt@koln-hbf>frankfurt-main-hbf",
+    "kind": "journey",
+    "km": 520.9,
+    "stations": 64,
+    "from": "Oostende",
+    "to": "Frankfurt (Main) Hbf",
+    "runs": 1159,
+    "throughRuns": 16,
+    "throughSeen": 6,
+    "throughCompleted": 2,
+    "spad": 0,
+    "arrivals": 555,
+    "stuckNow": 0,
+    "longWait": 0,
+    "throughMaxKm": 520.8,
+    "simH": 4,
+    "wallS": 47
+   },
+   {
+    "id": "reis:auto:frankfurt-nuernberg@frankfurt-main-hauptbahnhof>nurnberg-hauptbahnhof+nuernberg-muenchen@nurnberg-hauptbahnhof>munchen-hauptbahnhof",
+    "kind": "journey",
+    "km": 403.5,
+    "stations": 47,
+    "from": "Frankfurt (Main) Hauptbahnhof",
+    "to": "München Hauptbahnhof",
+    "runs": 1573,
+    "throughRuns": 16,
+    "throughSeen": 6,
+    "throughCompleted": 3,
+    "spad": 0,
+    "arrivals": 871,
+    "stuckNow": 0,
+    "longWait": 0,
+    "throughMaxKm": 403.4,
+    "simH": 4,
+    "wallS": 50
+   }
+  ]
+ },
+ {
+  "case": "oostende-brussel@oostende → Köln Hbf",
+  "reachable": true,
+  "playableEnd": "Köln Hauptbahnhof",
+  "reversals": 0,
+  "legs": [
+   {
+    "id": "reis:auto:oostende-brussel@oostende>brussel-zuid+brussel-koeln@brussel-zuid>koln-hauptbahnhof",
+    "kind": "journey",
+    "km": 341.5,
+    "stations": 55,
+    "from": "Oostende",
+    "to": "Köln Hauptbahnhof",
+    "runs": 507,
+    "throughRuns": 16,
+    "throughSeen": 6,
+    "throughCompleted": 4,
+    "spad": 0,
+    "arrivals": 315,
+    "stuckNow": 0,
+    "longWait": 0,
+    "throughMaxKm": 341.4,
+    "simH": 4,
+    "wallS": 26
+   }
+  ]
+ },
+ {
+  "case": "hamburg-hannover@hamburg-hbf → München Hbf",
+  "reachable": true,
+  "playableEnd": "München Hauptbahnhof",
+  "reversals": 1,
+  "legs": [
+   {
+    "id": "reis:auto:hamburg-hannover@hamburg-hbf>hannover-hbf+fulda-hannover@hannover-hauptbahnhof>fulda+frankfurt-fulda@fulda>frankfurt-main-hauptbahnhof",
+    "kind": "journey",
+    "km": 521.5,
+    "stations": 43,
+    "from": "Hamburg Hbf",
+    "to": "Frankfurt (Main) Hauptbahnhof",
+    "runs": 1705,
+    "throughRuns": 16,
+    "throughSeen": 6,
+    "throughCompleted": 3,
+    "spad": 0,
+    "arrivals": 720,
+    "stuckNow": 0,
+    "longWait": 0,
+    "throughMaxKm": 521.4,
+    "simH": 4,
+    "wallS": 42
+   },
+   {
+    "id": "reis:auto:frankfurt-nuernberg@frankfurt-main-hauptbahnhof>nurnberg-hauptbahnhof+nuernberg-muenchen@nurnberg-hauptbahnhof>munchen-hauptbahnhof",
+    "kind": "journey",
+    "km": 403.5,
+    "stations": 47,
+    "from": "Frankfurt (Main) Hauptbahnhof",
+    "to": "München Hauptbahnhof",
+    "runs": 1573,
+    "throughRuns": 16,
+    "throughSeen": 6,
+    "throughCompleted": 3,
+    "spad": 0,
+    "arrivals": 872,
+    "stuckNow": 0,
+    "longWait": 0,
+    "throughMaxKm": 403.4,
+    "simH": 4,
+    "wallS": 51
+   }
+  ]
+ },
+ {
+  "case": "rotterdam-amsterdam@amsterdam-centraal → Brussel-Zuid",
+  "reachable": true,
+  "playableEnd": "Brussel-Zuid",
+  "reversals": 0,
+  "legs": [
+   {
+    "id": "reis:auto:rotterdam-amsterdam@amsterdam-centraal>rotterdam-centraal+antwerpen-rotterdam@rotterdam-centraal>antwerpen-centraal+brussel-antwerpen@antwerpen-centraal>brussel-zuid",
+    "kind": "journey",
+    "km": 223.4,
+    "stations": 47,
+    "from": "Amsterdam Centraal",
+    "to": "Brussel-Zuid",
+    "runs": 4165,
+    "throughRuns": 16,
+    "throughSeen": 3,
+    "throughCompleted": 3,
+    "spad": 0,
+    "arrivals": 1542,
+    "stuckNow": 1,
+    "longWait": 0,
+    "throughMaxKm": 223.3,
+    "simH": 4,
+    "wallS": 62
+   }
+  ]
+ },
+ {
+  "case": "paris-lille@paris-nord → Bruxelles-Midi",
+  "reachable": true,
+  "playableEnd": "Brussel-Zuid",
+  "reversals": 1,
+  "legs": [
+   {
+    "id": "paris-lille",
+    "kind": "route",
+    "note": "gewone route (zie 175-routesregressie)"
+   },
+   {
+    "id": "brussel-lille",
+    "kind": "route",
+    "note": "gewone route (zie 175-routesregressie)"
+   }
+  ]
+ },
+ {
+  "case": "brussel-koeln@brussel-zuid → Frankfurt (Main) Hbf",
+  "reachable": true,
+  "playableEnd": "Frankfurt (Main) Hbf",
+  "reversals": 0,
+  "legs": [
+   {
+    "id": "reis:auto:brussel-koeln@brussel-zuid>koln-hauptbahnhof+koeln-frankfurt@koln-hbf>frankfurt-main-hbf",
+    "kind": "journey",
+    "km": 407.6,
+    "stations": 52,
+    "from": "Brussel-Zuid",
+    "to": "Frankfurt (Main) Hbf",
+    "runs": 798,
+    "throughRuns": 16,
+    "throughSeen": 6,
+    "throughCompleted": 3,
+    "spad": 0,
+    "arrivals": 342,
+    "stuckNow": 0,
+    "longWait": 0,
+    "throughMaxKm": 407.5,
+    "simH": 4,
+    "wallS": 27
+   }
+  ]
+ },
+ {
+  "case": "frankfurt-nuernberg@frankfurt-main-hauptbahnhof → München Hbf",
+  "reachable": true,
+  "playableEnd": "München Hauptbahnhof",
+  "reversals": 0,
+  "legs": [
+   {
+    "id": "reis:auto:frankfurt-nuernberg@frankfurt-main-hauptbahnhof>nurnberg-hauptbahnhof+nuernberg-muenchen@nurnberg-hauptbahnhof>munchen-hauptbahnhof",
+    "kind": "journey",
+    "km": 403.5,
+    "stations": 47,
+    "from": "Frankfurt (Main) Hauptbahnhof",
+    "to": "München Hauptbahnhof",
+    "runs": 1573,
+    "throughRuns": 16,
+    "throughSeen": 6,
+    "throughCompleted": 3,
+    "spad": 0,
+    "arrivals": 872,
+    "stuckNow": 0,
+    "longWait": 0,
+    "throughMaxKm": 403.4,
+    "simH": 4,
+    "wallS": 51
+   }
+  ]
+ }
+]

@@ -1,4 +1,21 @@
-# Testoverzicht – RAILWORLD EUROPE 9.8 (`main`, tag `v9.8.0`; oudere secties onderaan)
+# Testoverzicht – RAILWORLD EUROPE (10.0.0-rc.1 op `next-generation-100`; 9.8 op `main`, tag `v9.8.0`; oudere secties onderaan)
+
+## 10.0.0-rc.1 NEXT GENERATION – eindvalidatie (2026-12-26, ontwikkelcontainer, SwiftShader; mobiel = emulatie)
+
+Volledig rapport: `docs/tests-10.0/TESTREPORT-10.0.md`. Gevalideerde commit: `1bdea99` (branch `next-generation-100`).
+Niets is op echte hardware of op de productieserver getest.
+
+| Onderdeel | Resultaat |
+|---|---|
+| `npm test` | 695/695 |
+| Platformserver / multiplayerserver | 52/52 / 11/11 |
+| 175 routes, AI-verkeer (werkdag + zondag) | 0 SPAD, **0 lange blokkades** (9.8: 78), 0 fouten, 27 299 aankomsten |
+| Doorgaande ritten van 4 uur | 0 SPAD, 0 lange blokkades, 27 doorgaande treinen voltooid (9.8: 22) |
+| QA alle routes in de game | WebGL2 175/175, WebGPU 175/175, 0 JS-fouten |
+| e2e in de browser (23 tests, o.a. treinmodellen, geluid, multiplayer, Seamless, mobiel) | 23/23 geslaagd |
+| Sandbox: update 9.8 → 10.0, rollback, update, herinstallatie | rc 0 bij elke stap, gebruikersgegevens identiek |
+| Prestaties t.o.v. 9.8 (deterministisch, rendertellingen) | −42 % draw calls, −57 % driehoeken |
+| Mobiel iOS Safari / Android Chrome | **alleen emulatie** (Chromium-apparaatprofielen); echte toestellen niet getest |
 
 ## 9.8 Realism & Immersion – grafische fase (2026-12-22, ontwikkelcontainer, SwiftShader; mobiel = emulatie)
 
