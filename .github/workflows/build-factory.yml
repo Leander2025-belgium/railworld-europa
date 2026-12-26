@@ -196,8 +196,10 @@ jobs:
         run: |
           set -e; uname -m; sw_vers
           DMG=$(ls dist/*.dmg | head -1); hdiutil attach "$DMG" -nobrowse -mountpoint /tmp/rwdmg
-          test -d "/tmp/rwdmg/RailWorld Europe.app"; cp -R "/tmp/rwdmg/RailWorld Europe.app" /tmp/; hdiutil detach /tmp/rwdmg
-          BIN="/tmp/RailWorld Europe.app/Contents/MacOS/RailWorld Europe"; file "$BIN" | tee $RUNNER_TEMP/macos-arch.txt
+          ls -la /tmp/rwdmg; APPSRC=$(find /tmp/rwdmg -maxdepth 1 -name '*.app' | head -1); test -n "$APPSRC"
+          rm -rf /tmp/rwapp; mkdir -p /tmp/rwapp; cp -R "$APPSRC" /tmp/rwapp/; hdiutil detach /tmp/rwdmg
+          APP=$(find /tmp/rwapp -maxdepth 1 -name '*.app' | head -1); ls "$APP/Contents/MacOS"
+          BIN="$APP/Contents/MacOS/$(ls "$APP/Contents/MacOS" | head -1)"; file "$BIN" | tee $RUNNER_TEMP/macos-arch.txt
           RW_USER_DATA=$RUNNER_TEMP/udm1 "$BIN" --smoke-test --smoke-out=$RUNNER_TEMP/smoke-macos.json
           UD="$HOME/Library/Application Support/RailWorld Europe"; mkdir -p "$UD"; echo '{"save":"rc2-update-test"}' > "$UD/rw-update-marker.json"; H0=$(shasum -a 256 "$UD/rw-update-marker.json")
           RW_SERVER= "$BIN" --smoke-test --standalone --smoke-out=$RUNNER_TEMP/smoke-macos-standalone.json
