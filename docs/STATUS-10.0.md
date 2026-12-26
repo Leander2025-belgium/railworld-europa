@@ -324,3 +324,38 @@ De grote ontbrekende onderdelen passen niet in een release candidate zonder grot
 - TAA, cascaded shadow maps en volumetrische wolken.
 
 Daarvoor moet de eigenaar beslissen: als bekende beperking in 10.0.0, of in een latere versie.
+
+---
+
+# Status 10.0.0-rc.2 (peildatum 2026-12-26)
+
+Zelfde legenda als hierboven. Alle metingen in de ontwikkelcontainer zijn **SwiftShader (softwarerendering)**; desktopbuilds zijn
+gebouwd en gestart op GitHub-runners. Niets hieronder is een meting op echte hardware. Details per fase: de documenten in de
+laatste kolom; testverslag: `docs/TESTS-RC2.md`.
+
+| Fase | Onderdeel | Status | Toelichting | Document |
+|---|---|---|---|---|
+| 1 Memory Engine 2.0 | piek −30 %, gemiddeld −20 % | ✅ | WebGL2 piek 2338 → 1329 MB (−43 %), gemiddeld 1143 → 705 MB (−38 %); WebGPU piek −35 %, gemiddeld −34 % (JS-heap, seamcross100) | MEMORY-RC2 |
+| | profielen 4/8/16/32/64 GB + Automatisch | ✅ | | MEMORY-RC2 |
+| | diagnose in Instellingen: JS-heap, GPU, proces apart | ✅ | GPU = aantallen (geen browser geeft bytes); proces alleen in de desktopapp | MEMORY-RC2 |
+| | geen groei over 4 uur | zie §6 TESTS-RC2 | duurtest 4 uur echte tijd | TESTS-RC2 |
+| 2 Language Engine 3.0 | NL/FR/DE/EN, wisselen zonder herstart, notaties | ✅ | 0 ontbrekende sleutels; e2e `lang_rc2` geslaagd | TESTS-RC2 §4 |
+| | installatieprogramma's vertaald | ✅ | NSIS-installer (Windows) met taalkeuze NL/FR/DE/EN; ZIP-installatiescripts (macOS/Linux/Windows) melden in de systeemtaal (NL/FR/DE/EN); DMG en AppImage hebben geen installatiedialoog | |
+| | automatische controle ontbrekende sleutels / hardgecodeerde teksten | ✅ | `tools/i18n/check.mjs`; 395 kandidaat-teksten blijven (gelijk aan RC1, niet nieuw) | |
+| 3 Seamless World 3.0 | grensovergang met rijdende trein, toestand behouden, geen laadscherm/sprong/dubbel | 🟡 | 6 van 7 reizen geslaagd; snelheid op de grens 54–58 km/h omdat alle grenzen in grote stations liggen (Speed Engine 60 km/h); **160–300 km/h op de grens alleen met seamcross100** (geforceerde snelheid), niet met echte rijdynamiek | SEAMLESS-RC2 |
+| | gevraagde testtrajecten | 🟡 | Hamburg–Berlin–München, Zürich–Basel–DE: geen doorgaande reis; Paris–Strasbourg: geen route | SEAMLESS-RC2 |
+| 4 European Network 3.0 | 11 gevraagde verbindingen | 🟡 | 5 berijdbaar als één reis, 4 gedeeltelijk/zonder doorgaande reis, Paris–London geblokkeerd (geen HS1/tunnel in de data); geen fictieve verbindingen toegevoegd | NETWORK-RC2 |
+| 5 Train Experience 6.0 | GLB-validatie, 3 LOD's | ✅ | 363 modellen, 0 fouten, 363/363 met 3 LOD's; goede modellen niet herbouwd | TRAINS-RC2 |
+| 6 Desktop Engine 2.0 | Windows-EXE, Linux AppImage/DEB | ✅ | gebouwd en gestart op de runner; gebruikersgegevens behouden bij update | TESTS-RC2 §8 |
+| | macOS Apple Silicon | zie TESTS-RC2 §8 | niet ondertekend/genotariseerd (geen Apple-ontwikkelaarscertificaat) | TESTS-RC2 §8 |
+| 7 Graphics Engine 6.0 | TAA | ✅ | WebGL2 eigen TAAPass, WebGPU TRAANode; geen extra tekenaanroepen van betekenis | GRAPHICS-RC2 |
+| | cascaded shadow maps | ❌ | niet gebouwd (risico op shaderbreuk via `onBeforeCompile` in de bestaande materialen) | GRAPHICS-RC2 |
+| | volumetrische wolken | ❌ | ongewijzigd t.o.v. RC1 | |
+| | profielen Ultra Low … Cinematic + Automatisch, Batterijbesparing | ✅ | | |
+| | ≥ 30 % minder tekenaanroepen dan 9.8 | ✅ | behouden uit RC1 (geen regressie: TAA +1/+2) | GRAPHICS-RC2 |
+| 8 Station Experience 6.0 | 30 benoemde stations, gedeelde modules | 🟡 | per station staat wat echt (OSM) en wat geschat is; 4 stations behouden hun eigen 9.x-landmark | STATIONS-RC2 |
+| 9 QA | alle tests, routes, beide renderers, 4 talen, desktop, multiplayer, offline, install/update/rollback | zie TESTS-RC2 | | TESTS-RC2 |
+| | echte hardware | ❓ | niet beschikbaar | |
+| 10 Levering | volledig ZIP, installers, SHA-256, changelog, verslagen, herstelprocedure | conceptrelease | RC2 alleen als concept; RC1 en 9.8 blijven herstelversies | RECOVERY-RC2 |
+
+**Niet aangeraakt:** `main`, de productieserver (Wheaterflow) en de diensten daarop, echte betalingen, publieke multiplayer.

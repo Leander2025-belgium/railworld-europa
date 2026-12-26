@@ -30,9 +30,9 @@ const DEF = ['reis:oostende-frankfurt', 'reis:amsterdam-brussel', 'reis:amsterda
       await p.evaluate(([id, from]) => window.__app.start({ mode: 'driver', route: id, from, dir: 1, time: 11 * 3600, season: 'summer', weather: 'clear', difficulty: 'beginner', traffic: false, events: false }), [JID, info.from]);
       await p.waitForFunction(() => window.__game && window.__game.running, null, { timeout: 900000, polling: 1000 });
       R.setup = await p.evaluate(([border, fromS]) => { const g = window.__game, tr = g.playerTrain; window.__gid = g.__id || (g.__id = Math.random());
-        const run = tr.run; const before = run.stops.length; run.stops = run.stops.filter(st => !(st.s > fromS + 50 && st.s < border + 3000)); tr.stopIdx = Math.min(tr.stopIdx, run.stops.length);
+        const run = tr.run; const before = run.stops.length; const cur = tr.stopIdx; run.stops = run.stops.filter((st, i) => i <= cur || !(st.s > fromS + 50 && st.s < border + 3000)); /* RC2-fix: de huidige vertrekhalte nooit verwijderen (stoppositie kan > 50 m na het stationspunt liggen, bv. Mâcon-Loché TGV +142 m; anders eindigt de rit meteen) */ tr.stopIdx = Math.min(tr.stopIdx, run.stops.length);
         g.timeScale = 6; g.setCam('chase'); if (!tr.autopilot && g.controls?.autopilot) g.controls.autopilot(); if (!tr.autopilot) { tr.autopilot = true; tr.autoDoors = true; }
-        window.__train0 = tr; window.__loadCalls = 0; return { removedStops: before - run.stops.length, autopilot: tr.autopilot, train: tr.spec?.id || tr.trainId }; }, [info.border, info.fromS]);
+        window.__train0 = tr; window.__loadCalls = 0; return { removedStops: before - run.stops.length, stopsLeft: run.stops.length - tr.stopIdx, autopilot: tr.autopilot, train: tr.spec?.id || tr.trainId }; }, [info.border, info.fromS]);
       const samples = []; const t0 = Date.now(); let shot = false;
       while (Date.now() - t0 < (+process.env.SEAM_MAX_S || 900) * 1000) { /* 10.0 RC2: lange aanloop (LGV zonder tussenstations) vraagt meer tijd */
         await p.waitForTimeout(1000);
