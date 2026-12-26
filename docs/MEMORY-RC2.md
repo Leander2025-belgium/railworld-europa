@@ -39,6 +39,38 @@ kwaliteitstrap lager. Elke ingreep wordt in de diagnose gelogd.
 
 Niets wordt geschat of verzonnen: wat niet meetbaar is, blijft leeg. Test: `tests/memproc_rc2.test.mjs`.
 
+## Geheugenlek bij een nieuwe rit zonder herladen (gevonden en opgelost in RC2)
+
+**Gevonden door de duurtest.** In de tweede poging van de 4-uurstest begon de rit na het einde opnieuw in dezelfde pagina (minuut 149).
+De JS-heap sprong daarbij van ±575 naar ±1000 MB en zakte niet meer terug. Hetzelfde gebeurt in het spel bij elke nieuwe rit
+zonder herladen: overstap of keren aan het eindstation, een job starten vanuit de RailPhone, of een save laden.
+
+**Gemeten** (`leakprobe`, Oostende–Brussel, heap na garbage collection, SwiftShader):
+
+| | menu | rit 1 | rit 2 | rit 3 | rit 4 | rit 5 |
+|---|---|---|---|---|---|---|
+| vóór de fix (met `dispose()`) | 25 | 426 | 749 | 992 | — | — |
+| vóór de fix (zonder `dispose()`) | 24 | 432 | 745 | 997 | — | — |
+| na de fix (met `dispose()`) | 33 | 458 | 530 | 541 | 552 | 540 |
+| na de fix (zonder `dispose()`, zoals de RailPhone-job) | 24 | 419 | 526 | 539 | 540 | — |
+
+Rit 2 ligt hoger dan rit 1 door caches die één keer opwarmen (modellen, texturen, gedeelde geometrie); daarna blijft de heap vlak.
+
+**Oorzaken** (gevonden met heap-snapshots en het retainerpad naar het oude `Game`-object, één voor één opgelost en opnieuw gemeten):
+
+1. twee `resize`-luisteraars per rit (renderer en HUD-panelen) bleven op `window` hangen;
+2. de geheugenbewaking (`MemoryGuard`, sinds 9.8) hield via een closure de eerste rit vast;
+3. abonnementen op de globale event-bus (`traffic…`) in reizigers- en treinreizigerslogica werden nooit opgezegd;
+4. de functierij van de toetsbalk bewaarde de callback van de eerste rit;
+5. de globale lijst van de floating origin (`anchored`) hield **alle** verankerde objecten van elke vorige wereld vast: de grootste
+   post (±380 MB ArrayBuffers in de snapshot);
+6. bovendien ruimde `App.start` een nog lopende rit niet op (RailPhone-job).
+
+Daarna is het oude `Game`-object na garbage collection weg (WeakRef leeg) en zijn er geen extra luisteraars meer. Tests:
+`tests/restart_rc2.test.mjs` (in `npm test`) en `tests/e2e/restart_rc2.cjs` (4 ritten in één pagina: oude ritten vrij, geen extra
+luisteraars, heap na rit N ≤ 1,10 × rit 2, geen fouten). Resultaat: **geslaagd**, heap 416 / 529 / 541 / 538 MB
+(`docs/tests-rc2/restart_rc2.json`). Het lek bestond al in RC1 en 9.8 (zelfde code), het is dus geen RC2-regressie.
+
 ## Duurtest 4 uur (`tests/e2e/soak4h_rc2.cjs`)
 
 Echte rit in echte tijd: TGV Duplex Paris – Lyon – Montpellier, autopiloot, verkeer aan, profiel medium, tijdversnelling ×8 (na de
@@ -46,5 +78,12 @@ eindbestemming begint de rit opnieuw). Elke minuut, na garbage collection: JS-he
 Criteria: mediaan van het laatste uur ≤ 1,10 × mediaan van het eerste uur (minuut 10–60), geometrieën en texturen idem, volle duur,
 geen JS-fouten. Resultaat: zie `docs/tests-rc2/soak4h_webgl2.json` en `docs/TESTS-RC2.md`.
 
-Opmerking: een eerste poging stopte na 31 minuten doordat de testcontainer herstartte (niet door de game). Tot dan: heap 478–548 MB,
-gemeten topsnelheid 284 km/h, geen fouten. De test is daarna volledig opnieuw gestart.
+| Poging | Code | Resultaat |
+|---|---|---|
+| 1 | vóór de lekfix | gestopt na 31 min: de testcontainer herstartte (niet de game). Tot dan heap 478–548 MB, geen fouten |
+| 2 | vóór de lekfix | **niet geslaagd**: heap mediaan eerste uur 466 MB, laatste uur 895 MB (max 1068 MB) door het lek hierboven bij de herstart op minuut 149; geometrieën (1692 → 1514) en texturen (290 → 287) groeiden **niet**; 0 JS-fouten. Ruwe data: `docs/tests-rc2/soak4h_webgl2_poging2_lek.json(l)` |
+| 3 | met de lekfix (63c39f5) | zie hieronder |
+
+Waarneming poging 2: de TGV stond van minuut 142 tot 147 stil op km 430,4 (Lyon Part-Dieu) waardoor de test na 5 minuten stilstand
+een herstart deed. Of dat een normale halteertijd was of een vastloper, is in poging 2 niet vastgelegd; poging 3 logt daarom per minuut
+ook toestand, resterende halteertijd, halte en speeltijd.

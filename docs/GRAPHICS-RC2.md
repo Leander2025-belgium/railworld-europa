@@ -32,10 +32,24 @@ commit vóór TAA. Met `?gpuOffscreen` — waarmee alle andere WebGPU-tests van 
 bij canvaspresentatie breekt (`src/rendering/rendererGPU.js`) — zijn er **0 fouten** (probe: profiel Hoog, on-screen 3 fouten,
 offscreen 0). De test is daarop aangepast en slaagt nu ook voor WebGPU.
 
-Beperkingen die blijven: in de offscreen-stand toont een screenshot alleen de HUD (de 3D-beelden van WebGPU zijn dus niet
-visueel te vergelijken in deze container), en het aantal tekenaanroepen is in die stand niet vergelijkbaar met de on-screen-telling
-(alleen het verschil aan/uit telt). Of de canvaspresentatie op echte hardware foutloos is, kan hier niet getest worden: dat hoort
-bij de hardwaretest.
+### Beperking van WebGPU-schermafbeeldingen en hoe die wordt omzeild
+
+**Een gewone pagina-screenshot bewijst bij WebGPU niets over de 3D-wereld.** In deze container draait WebGPU op SwiftShader
+(software, geen GPU). Presenteren naar het canvas breekt daar, dus alle WebGPU-tests draaien met `?gpuOffscreen`: de renderer
+tekent in een render target in plaats van op het zichtbare canvas. Een Playwright-pagina-screenshot toont dan **alleen de HTML-HUD**
+op een leeg canvas. Een beeld waarop enkel de HUD staat, is dus **geen** bewijs dat de wereld correct getekend wordt.
+
+**Aanvullende visuele validatie.** `RendererGPU.capture()` (`src/rendering/rendererGPU.js`) leest het render target terug
+(`readRenderTargetPixelsAsync`), dus de pixels die WebGPU echt heeft getekend. `tests/e2e/serve.cjs → shot()` gebruikt die readback
+voor WebGPU, en `shotChecked()` controleert elk beeld op gemiddelde helderheid, spreiding en het aandeel bijna-zwarte pixels: een
+zwart of egaal beeld telt als fout. Alle WebGPU-beelden van RC2 in `docs/screenshots-rc2/` met `_webgpu` in de naam zijn zo gemaakt.
+Op die beelden zijn sporen, bovenleiding, gebouwen, terrein en lucht zichtbaar, dus de 3D-wereld wordt echt getekend.
+
+**Wat dit niet bewijst:**
+- De readback toont het render target, niet wat een echte GPU op een echt scherm presenteert (swapchain, kleurformaat, vsync).
+  Of de canvaspresentatie op echte hardware klopt, is **niet getest** en hoort bij de hardwaretest.
+- SwiftShader is een software-implementatie. Kleuren en precisie zijn representatief, snelheid niet: geen FPS-cijfers uit WebGPU-runs.
+- In de offscreen-stand telt het aantal tekenaanroepen anders dan on-screen; alleen verschillen binnen dezelfde stand zijn vergelijkbaar.
 
 ## Schaduwen: geen CSM
 

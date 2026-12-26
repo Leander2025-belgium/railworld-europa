@@ -17,7 +17,7 @@ const BASE = RND === 'webgpu' ? SECURE_BASE : BASE0;
   const p = await ctx.newPage(); const errs = []; p.on('pageerror', e => errs.push(String(e.message).slice(0, 300))); p.on('console', m => { if (m.type() === 'error' && !/favicon|api\/v1|createBuffer/.test(m.text())) errs.push(m.text().slice(0, 300)); });
   await p.goto(BASE + 'index.html'); await p.waitForFunction(() => window.__app?.data, null, { timeout: 120000 });
   let starts = 0;
-  const start = async () => { starts++; await p.evaluate(async (id) => { const app = window.__app; await app.selectRoute(id); return app.start({ mode: 'driver', route: id, dir: 1, time: 8 * 3600 + 9 * 60 + 40, season: 'summer', weather: 'clear', dynamicWeather: false, difficulty: 'beginner', traffic: true, events: false }); }, JID);
+  const start = async () => { starts++; await p.evaluate(async (id) => { const app = window.__app; if (app.game) (window.__soakOld = window.__soakOld || []).push(new WeakRef(app.game)); await app.selectRoute(id); return app.start({ mode: 'driver', route: id, dir: 1, time: 8 * 3600 + 9 * 60 + 40, season: 'summer', weather: 'clear', dynamicWeather: false, difficulty: 'beginner', traffic: true, events: false }); }, JID);
     await p.waitForFunction(() => window.__game?.running, null, { timeout: 900000, polling: 1000 }); await p.waitForTimeout(3000);
     await p.evaluate(() => { const g = window.__game, t = g.playerTrain; g.paused = false; g.timeScale = 8; g.setCam?.('chase'); if (!t.autopilot && g.controls?.autopilot) g.controls.autopilot(); if (!t.autopilot) t.autopilot = true; t.autoDoors = true; }); };
   await start();
@@ -26,7 +26,9 @@ const BASE = RND === 'webgpu' ? SECURE_BASE : BASE0;
     await p.waitForTimeout(60000);
     const r = await p.evaluate(() => { try { globalThis.gc?.(); } catch { } const g = window.__game, m = g?.r?.stats?.() || {}; let objs = 0; g?.scene?.traverse(() => objs++);
       return { heapMB: performance.memory ? Math.round(performance.memory.usedJSHeapSize / 1048576) : null, geo: m.geometries ?? null, tex: m.textures ?? null, calls: m.calls ?? null, objs, chunks: g?.world?.chunks?.size ?? null,
-        s: Math.round(g?.playerTrain?.sFront ?? 0), v: Math.round((g?.playerTrain?.phys?.v ?? 0) * 3.6), route: g?.route?.data?.id, running: !!g?.running, emerg: !!(g?.playerTrain?.phys?.emergency || g?.playerTrain?.emergency) }; }).catch(e => ({ err: e.message.slice(0, 200) }));
+        s: Math.round(g?.playerTrain?.sFront ?? 0), v: Math.round((g?.playerTrain?.phys?.v ?? 0) * 3.6), route: g?.route?.data?.id, running: !!g?.running, emerg: !!(g?.playerTrain?.phys?.emergency || g?.playerTrain?.emergency),
+        /* diagnose bij stilstand: toestand, resterende halteertijd, halte, speeltijd, vorige ritten nog in geheugen */
+        st: g?.playerTrain?.state, dwellLeft: g?.playerTrain?.state === 'dwell' ? Math.round((g.playerTrain.dwellUntil || 0) - g.time) : null, stop: g?.playerTrain?.run?.stops?.[g.playerTrain.stopIdx]?.name || null, gt: Math.round(g?.time ?? 0), oldAlive: (window.__soakOld || []).filter(w => w.deref()).length }; }).catch(e => ({ err: e.message.slice(0, 200) }));
     r.min = Math.round((Date.now() - t0) / 60000); r.starts = starts; rows.push(r); log.write(JSON.stringify(r) + '\n');
     /* einde van de reis (staat stil op dezelfde plaats, 5 min) of gestopt → opnieuw starten in dezelfde pagina */
     if (r.s === lastS && r.v === 0) still++; else still = 0; lastS = r.s;

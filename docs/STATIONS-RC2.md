@@ -65,6 +65,68 @@ Samengevat: **24** stations met de nieuwe hal, **3** met hun bestaande eigen lan
 niet te breken) en **3** die niet gebouwd kunnen worden omdat ze op geen enkele route liggen. Er zijn geen fictieve routes toegevoegd
 om ze toch te kunnen tonen.
 
+## Schermafbeeldingen per station (RC2, WebGL2)
+
+Opgenomen met `tests/e2e/station6_rc2.cjs` (reizigersmodus, 13:00, zomer, helder; SwiftShader). Per station één beeld van buiten (voorplein,
+kijkend naar het gebouw) en één van binnen (hal, langs de gevel). De beelden zijn **niet nabewerkt** en tonen ook wat niet goed is; de
+kolom "Beoordeling" is mijn eigen visuele controle van elk beeld. Een geslaagde e2e-test betekent alleen: hal gebouwd, speler in de hal,
+geen JS-fouten. Hij zegt niets over hoe mooi het station eruitziet.
+
+Resultaat e2e (27 stations met route): **26 / 27** in de eerste ronde; Luxembourg faalde (0 winkels: de vaste winkelplekken waren bezet
+door trap en lift). Opgelost in `hall100.js` (winkels zoeken een andere vrije plek aan de pleingevel, na het café); daarna 8 / 8 opnieuw
+getest (Leuven, Mechelen, Berlin, Stuttgart, Hannover, Rotterdam, Eindhoven, Luxembourg), allemaal met 3 winkels.
+
+| Station | Buiten | Binnen | Beoordeling buiten | Beoordeling binnen |
+|---|---|---|---|---|
+| Antwerpen-Centraal | [beeld](screenshots-rc2/stations/station6_antwerpen-centraal_buiten_webgl2.jpg) | [beeld](screenshots-rc2/stations/station6_antwerpen-centraal_binnen_webgl2.jpg) | eigen 9.x-landmark: gevel met glazen boog en lantaarns | binnenbeeld toont de perronhal (geen Hal 6.0) |
+| Brussel-Centraal | [beeld](screenshots-rc2/stations/station6_brussel-centraal_buiten_webgl2.jpg) | [beeld](screenshots-rc2/stations/station6_brussel-centraal_binnen_webgl2.jpg) | vlakke, donkere gevel zonder detail | hal met zuilen, loketten, borden |
+| Brussel-Noord | [beeld](screenshots-rc2/stations/station6_brussel-noord_buiten_webgl2.jpg) | [beeld](screenshots-rc2/stations/station6_brussel-noord_binnen_webgl2.jpg) | glazen gevel; voorplein als onverharde grond | hal in orde |
+| Leuven | [beeld](screenshots-rc2/stations/station6_leuven_buiten_webgl2.jpg) | [beeld](screenshots-rc2/stations/station6_leuven_binnen_webgl2.jpg) | gevel met klok en boogingang | hal met café en winkels |
+| Liège-Guillemins | [beeld](screenshots-rc2/stations/station6_liege-guillemins_buiten_webgl2.jpg) | [beeld](screenshots-rc2/stations/station6_liege-guillemins_binnen_webgl2.jpg) | **niet representatief**: eigen landmark zonder gebouw; camera staat laag in het gras | **niet representatief**: geen betreedbare hal, camera staat buiten |
+| Mechelen | [beeld](screenshots-rc2/stations/station6_mechelen_buiten_webgl2.jpg) | [beeld](screenshots-rc2/stations/station6_mechelen_binnen_webgl2.jpg) | glazen gevel, lantaarnpaal | hal in orde |
+| Frankfurt (Main) Hbf | [beeld](screenshots-rc2/stations/station6_frankfurt-main-hbf_buiten_webgl2.jpg) | [beeld](screenshots-rc2/stations/station6_frankfurt-main-hbf_binnen_webgl2.jpg) | eigen 9.x-landmark: gevel met donker vlak | **niet representatief**: geen betreedbare hal, camera staat buiten tussen reizigers |
+| Köln Hbf | [beeld](screenshots-rc2/stations/station6_koln-hauptbahnhof_buiten_webgl2.jpg) | [beeld](screenshots-rc2/stations/station6_koln-hauptbahnhof_binnen_webgl2.jpg) | glazen gevel (generiek) | hal in orde |
+| Berlin Hbf | [beeld](screenshots-rc2/stations/station6_berlin-hauptbahnhof_buiten_webgl2.jpg) | [beeld](screenshots-rc2/stations/station6_berlin-hauptbahnhof_binnen_webgl2.jpg) | donker laag gebouw met twee torens | hal in orde (donkere vloer) |
+| München Hbf | [beeld](screenshots-rc2/stations/station6_munchen-hauptbahnhof_buiten_webgl2.jpg) | [beeld](screenshots-rc2/stations/station6_munchen-hauptbahnhof_binnen_webgl2.jpg) | glazen gevel (generiek) | hal in orde |
+| Hamburg Hbf | [beeld](screenshots-rc2/stations/station6_hamburg-hauptbahnhof_buiten_webgl2.jpg) | [beeld](screenshots-rc2/stations/station6_hamburg-hauptbahnhof_binnen_webgl2.jpg) | gevel met raamrijen | hal in orde; **gras zichtbaar** aan de voet van de wanden en in de trapopening naar de onderdoorgang |
+| Düsseldorf Hbf | [beeld](screenshots-rc2/stations/station6_dusseldorf-hauptbahnhof_buiten_webgl2.jpg) | [beeld](screenshots-rc2/stations/station6_dusseldorf-hauptbahnhof_binnen_webgl2.jpg) | glazen gevel (generiek) | hal in orde, omroeptekst zichtbaar |
+| Stuttgart Hbf | [beeld](screenshots-rc2/stations/station6_stuttgart-hauptbahnhof_buiten_webgl2.jpg) | [beeld](screenshots-rc2/stations/station6_stuttgart-hauptbahnhof_binnen_webgl2.jpg) | gevel met grote boogingang (zwart vlak) | hal in orde |
+| Hannover Hbf | [beeld](screenshots-rc2/stations/station6_hannover-hauptbahnhof_buiten_webgl2.jpg) | [beeld](screenshots-rc2/stations/station6_hannover-hauptbahnhof_binnen_webgl2.jpg) | bakstenen gevel met boogingang | hal in orde |
+| Amsterdam Centraal | [beeld](screenshots-rc2/stations/station6_amsterdam-centraal_buiten_webgl2.jpg) | [beeld](screenshots-rc2/stations/station6_amsterdam-centraal_binnen_webgl2.jpg) | bakstenen gevel met boogingang | hal met borden en omroeptekst |
+| Rotterdam Centraal | [beeld](screenshots-rc2/stations/station6_rotterdam-centraal_buiten_webgl2.jpg) | [beeld](screenshots-rc2/stations/station6_rotterdam-centraal_binnen_webgl2.jpg) | glazen gevel; **puntdak toont een zwarte driehoek** | hal in orde |
+| Utrecht Centraal | [beeld](screenshots-rc2/stations/station6_utrecht-centraal_buiten_webgl2.jpg) | [beeld](screenshots-rc2/stations/station6_utrecht-centraal_binnen_webgl2.jpg) | glazen gevel (generiek) | hal in orde |
+| Eindhoven Centraal | [beeld](screenshots-rc2/stations/station6_eindhoven-centraal_buiten_webgl2.jpg) | [beeld](screenshots-rc2/stations/station6_eindhoven-centraal_binnen_webgl2.jpg) | glazen gevel (generiek) | hal met café en winkels (na de winkelfix opnieuw opgenomen) |
+| Paris Nord | [beeld](screenshots-rc2/stations/station6_paris-nord_buiten_webgl2.jpg) | [beeld](screenshots-rc2/stations/station6_paris-nord_binnen_webgl2.jpg) | gevel met grote boogingang (zwart vlak) | hal in orde |
+| Paris Gare de Lyon | [beeld](screenshots-rc2/stations/station6_gare-de-lyon_buiten_webgl2.jpg) | [beeld](screenshots-rc2/stations/station6_gare-de-lyon_binnen_webgl2.jpg) | **alleen gras en lucht**: het beeld werd genomen voor het gebouw geladen was; een aparte opname vanaf dezelfde plek toont de gevel met boogingang (zie onder) | hal in orde |
+| Paris Est | [beeld](screenshots-rc2/stations/station6_paris-gare-de-l-est_buiten_webgl2.jpg) | [beeld](screenshots-rc2/stations/station6_paris-gare-de-l-est_binnen_webgl2.jpg) | gevel met grote boogingang (zwart vlak) | hal in orde |
+| Lille Europe | [beeld](screenshots-rc2/stations/station6_lille-europe_buiten_webgl2.jpg) | [beeld](screenshots-rc2/stations/station6_lille-europe_binnen_webgl2.jpg) | donkere gevel, donkere grond | **vloer toont donkergroen terrein** (zelfde oorzaak als Hamburg vermoed, niet opgelost) |
+| Zürich HB | [beeld](screenshots-rc2/stations/station6_zurich-hauptbahnhof_buiten_webgl2.jpg) | [beeld](screenshots-rc2/stations/station6_zurich-hauptbahnhof_binnen_webgl2.jpg) | gevel met grote boogingang (zwart vlak) | hal in orde |
+| Basel SBB | [beeld](screenshots-rc2/stations/station6_basel-sbb_buiten_webgl2.jpg) | [beeld](screenshots-rc2/stations/station6_basel-sbb_binnen_webgl2.jpg) | gevel met grote boogingang (zwart vlak) | hal in orde |
+| Wien Hbf | [beeld](screenshots-rc2/stations/station6_wien-hauptbahnhof_buiten_webgl2.jpg) | [beeld](screenshots-rc2/stations/station6_wien-hauptbahnhof_binnen_webgl2.jpg) | glazen gevel (generiek) | hal in orde |
+| Milano Centrale | [beeld](screenshots-rc2/stations/station6_milano-centrale_buiten_webgl2.jpg) | [beeld](screenshots-rc2/stations/station6_milano-centrale_binnen_webgl2.jpg) | zeer grote zwarte boogingang | hal in orde |
+| Luxembourg | [beeld](screenshots-rc2/stations/station6_luxembourg-gare-centrale_buiten_webgl2.jpg) | [beeld](screenshots-rc2/stations/station6_luxembourg-gare-centrale_binnen_webgl2.jpg) | gevel met raamrijen; zwart overstek bovenaan | winkels nu gebouwd (3, voorheen 0); **camera kijkt tegen een grote wand** |
+| Den Haag Centraal | — | — | niet mogelijk (geen route, zie boven) | — |
+| Strasbourg | — | — | niet mogelijk (geen route, zie boven) | — |
+| London St Pancras | — | — | niet mogelijk (geen route, zie boven) | — |
+
+Aparte controle Paris Gare de Lyon (vier kijkrichtingen vanaf het voorplein, zelfde code):
+[beeld](screenshots-rc2/stations/gare-de-lyon_voorplein_4richtingen.jpg).
+
+### Zichtbare tekortkomingen (eerlijk overzicht)
+
+- **Grote boogingangen worden als vrijwel zwart vlak getekend** (materiaal `glassDark`): Amsterdam, Hannover, Stuttgart, Paris Nord/Est,
+  Zürich, Basel, Milano. Van dichtbij leest dat als een zwart gat in plaats van glas.
+- **Generieke glazen gevels** voor Köln, Düsseldorf, Eindhoven, München, Utrecht, Wien, Mechelen: functioneel, maar niet herkenbaar als
+  het echte station. De gevels zijn geschat, niet gemodelleerd naar foto's of plannen.
+- **Gras zichtbaar in de hal** (Hamburg: wandvoet en trapopening; Lille: vloer). Vermoedelijk ligt het natuurlijke terrein hoger dan de
+  halvloer (beide stations liggen in werkelijkheid verdiept). Niet opgelost in RC2.
+- **Rotterdam**: onderkant van het puntdak verschijnt als zwarte driehoek. **Luxembourg**: zwart overstek; het binnenbeeld kijkt tegen een wand.
+- **Landmarkstations zonder betreedbare hal** (Liège-Guillemins, Frankfurt, Antwerpen): het binnenbeeld van de test is daar niet zinvol.
+- Testbeelden worden 4 s na het verplaatsen genomen; bij Gare de Lyon was het gebouw dan nog niet zichtbaar.
+
+Station Experience 6.0 is daarom **gedeeltelijk** (🟡): de hallen bestaan en zijn betreedbaar in 24 stations, maar de buitenkant is bij
+een groot deel van de stations generiek en er zijn de bovenstaande zichtbare fouten.
+
 ## Tests
 
 - `tests/station6_rc2.test.mjs` (unit, in `npm test`): afmetingen gelijk aan `BLD90`, kopstationvlag, terreinvlak voor alle 24,

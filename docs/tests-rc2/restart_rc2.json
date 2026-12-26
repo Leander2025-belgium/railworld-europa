@@ -1,0 +1,43 @@
+{
+ "route": "oostende-brussel",
+ "rides": 4,
+ "rows": [
+  {
+   "ride": 1,
+   "heapMB": 416,
+   "oldAlive": 0,
+   "resize": 3
+  },
+  {
+   "ride": 2,
+   "heapMB": 529,
+   "oldAlive": 0,
+   "resize": 3
+  },
+  {
+   "ride": 3,
+   "heapMB": 541,
+   "oldAlive": 0,
+   "resize": 3
+  },
+  {
+   "ride": 4,
+   "heapMB": 538,
+   "oldAlive": 0,
+   "resize": 3
+  }
+ ],
+ "limit": {
+  "heapMaxMB": 582,
+  "basis": "rit 2"
+ },
+ "checks": {
+  "oudeRittenVrij": true,
+  "geenExtraLuisteraars": true,
+  "heapStabiel": true,
+  "geenFouten": true
+ },
+ "errors": [],
+ "pass": true,
+ "note": "SwiftShader (software); geheugenmeting na gc, geen prestatiemeting"
+}
