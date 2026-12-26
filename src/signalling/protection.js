@@ -158,17 +158,17 @@ export class NationalATP {
     if (this.sys === 'TBL1+') {
       if (hz === 1000) { this.waitAck = true; this.ackDeadline = 3; this.cautionDist = 0; }
       if (hz === 500 && vk > 40) this.trip(`snelheid ${Math.round(vk)} > ${_t('40 km/h vóór rood sein')}`);
-      if (hz === 2000 && !(befehl && vk <= 40)) this.trip('rood sein gepasseerd');
-    } else if (this.sys === 'ATB-EG') { if (hz === 2000 && vk > 40 && !befehl) this.trip('ATB-Vv: rood sein gepasseerd boven 40 km/h'); }
+      if (hz === 2000 && !(befehl && vk <= 40)) this.trip(_t('rood sein gepasseerd'));
+    } else if (this.sys === 'ATB-EG') { if (hz === 2000 && vk > 40 && !befehl) this.trip(_t('ATB-Vv: rood sein gepasseerd boven 40 km/h')); }
     else if (this.sys === 'ZUB' && hz === 2000 && !befehl) this.trip('Signum/ZUB: Halt überfahren');
-    else if (this.continuous && hz === 2000 && !befehl) this.trip('rood sein / End of Authority gepasseerd');
+    else if (this.continuous && hz === 2000 && !befehl) this.trip(_t('rood sein / End of Authority gepasseerd'));
   }
   ack() { if (this.waitAck) { this.waitAck = false; return true; } if (this.warn) { this.warnT = -99; return true; } return false; }
   release(v) { if (this.emergency && Math.abs(v) < 0.1) { this.emergency = false; this.reason = ''; return true; } return false; }
   // lim = actuele lijnsnelheid, targets = [{dist, v}] (snelheidsdalingen en rode seinen)
   step(dt, st, lim, targets, auto) {
     const vk = Math.abs(st.v) * 3.6; this.lampT += dt; this.service = false;
-    if (this.waitAck) { if (auto) this.waitAck = false; else if ((this.ackDeadline -= dt) <= 0) { this.waitAck = false; this.trip('gele bevestiging niet gegeven'); } }
+    if (this.waitAck) { if (auto) this.waitAck = false; else if ((this.ackDeadline -= dt) <= 0) { this.waitAck = false; this.trip(_t('gele bevestiging niet gegeven')); } }
     if (this.sys === 'ATB-EG') { // continue snelheidscode; bel bij overschrijding, remmen binnen 2 s of noodrem
       let c = ATB_CODES.find(x => x >= lim) ?? Infinity; for (const t of targets) if (t.dist < 1200) c = Math.min(c, ATB_CODES.find(x => x >= t.v) ?? 40);
       this.code = c; this.vPerm = c;

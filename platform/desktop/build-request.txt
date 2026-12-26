@@ -9,3 +9,4 @@
 2026-12-26 RC2-build opnieuw (macOS: .app dynamisch zoeken)
 2026-12-26 RC2-build opnieuw (macOS-rooktest via Metal + GPU-diagnose)
 rc2 build 2026-12-26T16:01:13Z – macOS opnieuw (runnercapaciteit), userData-test
+2026-12-26 RC2-build opnieuw (eindcode: lekfix, vertalingen, winkel-fallback)

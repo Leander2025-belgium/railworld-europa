@@ -22,11 +22,11 @@ export function sanitizeStudio(s) {
 export function validate(s, ctx) {
   const out = [], E = (msg) => out.push({ level: 'error', msg }), W = (msg) => out.push({ level: 'warn', msg });
   const st = new Map((ctx.route?.stations || []).map(x => [x.id, x])), km = (ctx.route?.L || 0) / 1000, tr = new Map((ctx.trains || []).map(t => [t.id, t]));
-  if (!st.has(s.from)) E('Vertrekstation bestaat niet op deze route.'); if (s.to && !st.has(s.to)) E('Eindstation bestaat niet op deze route.'); if (s.to && s.to === s.from) E('Vertrek- en eindstation zijn gelijk.');
-  if (!tr.has(s.trainId)) E('Trein bestaat niet.'); else if (ctx.compat && !ctx.compat(tr.get(s.trainId))) E('Deze trein is niet toegelaten op deze route.');
+  if (!st.has(s.from)) E(_t('Vertrekstation bestaat niet op deze route.')); if (s.to && !st.has(s.to)) E(_t('Eindstation bestaat niet op deze route.')); if (s.to && s.to === s.from) E(_t('Vertrek- en eindstation zijn gelijk.'));
+  if (!tr.has(s.trainId)) E(_t('Trein bestaat niet.')); else if (ctx.compat && !ctx.compat(tr.get(s.trainId))) E(_t('Deze trein is niet toegelaten op deze route.'));
   (s.weatherPlan || []).forEach((w, i) => { if (i && w.at === s.weatherPlan[i - 1].at) W(`${_t('Twee weerwissels op minuut')} ${w.at}.`); });
   for (const d of s.disruptions || []) { if (['tsr', 'lowAdhesion', 'catenary', 'signalFailure'].includes(d.kind) && km && (d.km <= 0.5 || d.km >= km - 0.5)) E(`Verstoring ${d.kind} op km ${d.km} ligt buiten het traject (0,5–${(km - 0.5).toFixed(1)} km).`);
-    if (d.kind === 'tsr' && d.v < 20) W('Snelheidsbeperking onder 20 km/u.'); if (d.at > 240) W(`${_t('Verstoring op minuut')} ${d.at}: de rit is mogelijk al voorbij.`); }
+    if (d.kind === 'tsr' && d.v < 20) W(_t('Snelheidsbeperking onder 20 km/u.')); if (d.at > 240) W(`${_t('Verstoring op minuut')} ${d.at}: de rit is mogelijk al voorbij.`); }
   (s.services || []).forEach((x, i) => { const n = `${_t('Eigen dienst')} ${i + 1}`; if (!tr.has(x.trainId)) E(`${n}: trein bestaat niet.`); else if (ctx.compat && !ctx.compat(tr.get(x.trainId))) E(`${n}: trein niet toegelaten op deze route.`); else if (tr.get(x.trainId).cat === 'freight') W(`${n}: goederentrein als reizigersdienst.`);
     const bad = x.stops.filter(id => !st.has(id)); if (bad.length) E(`${n}: onbekende haltes ${bad.join(', ')}.`);
     const ss = x.stops.map(id => st.get(id)?.s).filter(v => v != null); for (let k = 1; k < ss.length; k++) if (x.dir * (ss[k] - ss[k - 1]) <= 0) { E(`${n}: haltes staan niet in rijrichting.`); break; }

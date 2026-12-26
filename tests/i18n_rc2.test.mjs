@@ -8,7 +8,7 @@ const J = (f) => JSON.parse(fs.readFileSync(new URL('../' + f, import.meta.url),
 const R = report();
 // bovengrens hardgecodeerde kandidaten (heuristiek, incl. vals-positieven en bewust landstalige seinteksten/omroepen):
 // mag alleen dalen. Verlaag dit getal wanneer er meer teksten omgezet worden; verhogen is niet toegestaan.
-const MAX_CANDIDATES = 390; // RC2-validatie: 395 → 390 (ui/railphone/companyui/benchmark/scenario's omgezet)
+const MAX_CANDIDATES = 371; // RC2-validatie: 395 → 390 (ui/railphone/companyui/benchmark/scenario's omgezet) → 371 (beveiligingsmeldingen, studio, Live Hub, benchmark, wissels)
 
 test('i18n: elke vertaalsleutel uit nl.json bestaat in fr/de/en en elke t()-sleutel bestaat in nl.json', () => {
   assert.deepEqual(R.missingKeysNl, [], 'sleutels in de code zonder Nederlandse tekst');

@@ -16,6 +16,7 @@
 //    vastgelegd: tegentreinen stoppen ervoor en worden er niet in geplaatst. Op tegenspoor gelden de seinen van het eigen
 //    spoor niet; rijden op bevel met max. 40 km/h (vereenvoudigd: geen banalisatieseinen).
 import { MAIN_LAT, sidingLat, crossoverLat } from '../world/routeCore.js';
+import { _t } from '../core/i18n.js';
 
 export const THROW_S = 3;
 export const SHUNT_KMH = 40;                // rangeerbeweging / zijspoor: max. 40 km/h (zoals Rangierfahrt / rangeerbeweging)
@@ -62,7 +63,7 @@ export class SidingNet {
   canThrow(sw, trains, by) {
     for (const t of trains) {
       if (t.inactive) continue; const lo = Math.min(t.sFront, t.sFront - t.dir * t.len), hi = Math.max(t.sFront, t.sFront - t.dir * t.len);
-      if (sw.s >= lo - 25 && sw.s <= hi + 25 && (t.dir === sw.side || t.siding?.sw === sw)) return 'wissel bezet';
+      if (sw.s >= lo - 25 && sw.s <= hi + 25 && (t.dir === sw.side || t.siding?.sw === sw)) return _t('wissel bezet');
       if (t.id !== by && t.dir === sw.side && !t.siding) { const dist = t.dir * (sw.s - t.sFront); if (dist > 0 && dist < APPROACH) return `trein ${t.id} nadert`; }
     }
     return null;
@@ -71,7 +72,7 @@ export class SidingNet {
     const R = this.res; if (R && (R.xin === x || R.xout === x) && R.by !== by) return 'rijweg vastgelegd';
     for (const t of trains) {
       if (t.inactive || t.siding) continue; const lo = Math.min(t.sFront, t.sFront - t.dir * t.len), hi = Math.max(t.sFront, t.sFront - t.dir * t.len);
-      if (hi >= x.s0 - 25 && lo <= x.s1 + 25) return 'wissel bezet';
+      if (hi >= x.s0 - 25 && lo <= x.s1 + 25) return _t('wissel bezet');
       if (t.id === by) continue; const v = Math.abs(t.phys?.v || 0); if (v < 1) continue; // stilstaande (vastgehouden) treinen naderen niet
       for (const [end, side] of [[x.sA, x.sideA], [x.sB, x.sideB]]) { if (this.sideAt(t, t.sFront) !== side) continue; const dist = t.dir * (end - t.sFront); if (dist > 0 && dist < Math.min(APPROACH, v * v / 1.4 + 300)) return `trein ${t.id} nadert`; }
     }
@@ -81,7 +82,7 @@ export class SidingNet {
   reserveFor(x, me, sm, trains) {
     const e = this.xoEntry(x, sm), wrong = e.to; if (wrong === me.dir) return { res: null }; // terug naar het eigen spoor
     const back = this.xos.filter(y => y !== x && sm * (this.xoEntry(y, sm).entry - e.exit) > 30 && this.xoEntry(y, sm).from === wrong).sort((a, b) => sm * (this.xoEntry(a, sm).entry - this.xoEntry(b, sm).entry))[0];
-    if (!back || sm * (this.xoEntry(back, sm).entry - e.exit) > RES_MAX) return { why: 'geen overloopwissel terug binnen 20 km' };
+    if (!back || sm * (this.xoEntry(back, sm).entry - e.exit) > RES_MAX) return { why: _t('geen overloopwissel terug binnen 20 km') };
     const a = e.exit, b = this.xoEntry(back, sm).entry, lo = Math.min(a, b) - RES_PAD, hi = Math.max(a, b) + RES_PAD;
     // doorrijden door een station op tegenspoor mag (de hoofdsporen liggen ook in stations op ±MAIN_LAT); stoppen niet:
     // een halte van deze trein binnen het traject wordt geweigerd (perron, deurkant en vertrek zijn op het eigen spoor gebaseerd)

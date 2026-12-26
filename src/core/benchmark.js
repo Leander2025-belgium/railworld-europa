@@ -68,16 +68,16 @@ async function waitFor(f, ms, step = 250) { const t0 = performance.now(); while 
 export async function runBenchmark(app, opt = {}) {
   const SC = SCENES[opt.scene] && opt.scene !== 'route' ? SCENES[opt.scene] : null; const o = { ...BENCH, ...(SC ? { route: SC.route, seconds: SC.seconds } : {}), ...opt }, prog = opt.onProgress || (() => { }), keep = { profile: settings.profile, dynRes: settings.dynRes, adaptive: settings.adaptive, fpsLimit: settings.fpsLimit, energySaver: settings.energySaver, renderer: settings.renderer };
   const rends = o.renderers || [null], runs = rends.flatMap(rd => o.profiles.map(prof => ({ rd, prof }))); // 9.0: renderervergelijking = zelfde route, poses en profielen per renderer
-  const IDX = app.data?.index || [], RI = IDX.find(r => r.id === o.route) || IDX[0]; if (!RI) throw new Error('geen routes geladen');
+  const IDX = app.data?.index || [], RI = IDX.find(r => r.id === o.route) || IDX[0]; if (!RI) throw new Error(_t('geen routes geladen'));
   const out = { version: '9.6', kind: 'railworld-benchmark', time: new Date().toISOString(), ua: navigator.userAgent, screen: { w: innerWidth, h: innerHeight, dpr: devicePixelRatio || 1 },
-    route: RI.id, scene: SC ? opt.scene : 'route', sceneLabel: (SC || SCENES.route).label, seconds: o.seconds, compare: !!o.renderers, speedKmh: Math.round(o.speed * 3.6), gpu: null, results: [], note: 'Gemeten in deze browser op dit apparaat; rAF is begrensd op de verversingsfrequentie van het scherm.' };
+    route: RI.id, scene: SC ? opt.scene : 'route', sceneLabel: (SC || SCENES.route).label, seconds: o.seconds, compare: !!o.renderers, speedKmh: Math.round(o.speed * 3.6), gpu: null, results: [], note: _t('Gemeten in deze browser op dit apparaat; rAF is begrensd op de verversingsfrequentie van het scherm.') };
   try {
     for (let i = 0; i < runs.length; i++) {
       const { rd, prof } = runs[i], tag = (rd ? rd.toUpperCase() + ' · ' : '') + 'Profiel ' + prof; prog(i / runs.length, `${tag}: laden…`);
       Object.assign(settings, { profile: prof, dynRes: false, adaptive: false, fpsLimit: 0, energySaver: false }); if (rd) settings.renderer = rd; ADAPT.level = 0;
       if (app.game) { try { app.game.dispose(); app.game.r?.renderer?.dispose?.(); } catch (e) { /* oude sessie */ } app.game = null; }
       await app.start({ route: RI.id, mode: 'passenger', from: SC?.from || RI.start?.[0]?.id, dir: 1, time: SC ? SC.hour * 3600 : 17 * 3600 + 1800, season: 'summer', weather: 'clear', dynamicWeather: false, traffic: !o.deterministic, events: false, bench: true });
-      const g = app.game; if (!g || !await waitFor(() => g.running, 600000)) throw new Error('route niet gestart');
+      const g = app.game; if (!g || !await waitFor(() => g.running, 600000)) throw new Error(_t('route niet gestart'));
       const R = g.route, s0 = (g.startStation?.s ?? R.stations?.[0]?.s ?? 2000) - 200; g.timeScale = 1; g.setCam('free'); if (g._blend) g._blend = null;
       let put = (t) => { const P = benchPose(R, s0, t, o); Object.assign(g.cam.free, { x: P.x, y: P.y, z: P.z }); g.cam.yaw = P.yaw; g.cam.pitch = P.pitch; g.world.camS = P.s; return P; };
       if (SC) { await waitFor(() => g.stationViews?.size, 120000, 500); let sv = null; for (const v of g.stationViews.values()) if (String(v.st.id).split(':').pop() === SC.from) sv = v;

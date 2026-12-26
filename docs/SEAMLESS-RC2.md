@@ -38,7 +38,27 @@ daarna geen haltes meer en eindigde meteen (`state: ended → gone`). Fix: de hu
 niet veranderd. Daarna: start 63 km voor de grens, **294 km/h** op de LGV, 55 km/h op de grens, geen sprong, geen laadscherm, geen
 fouten (budget `SEAM_MAX_S=3000`, gebruikt: ± 10 minuten). Screenshot: `docs/screenshots-rc2/seamdrive_paris-montpellier_webgl2.png`.
 
-**Resultaat: 7 van 7 reizen geslaagd.**
+**Resultaat WebGL2: 7 van 7 reizen geslaagd.**
+
+### 1b. Dezelfde 7 reizen in WebGPU (`seamdrive_rc2.cjs … webgpu`, `?gpuOffscreen`)
+
+Zelfde test en zelfde criteria als hierboven, renderer WebGPU (SwiftShader-adapter). De beelden zijn gemaakt met `renderer.capture()`
+(uitlezen van het offscreen render target) en tonen de **3D-wereld zelf** (sporen, bovenleiding, gebouwen, trein); een gewone
+paginascreenshot zou in deze modus alleen de HUD tonen en bewijst dan niets (zie `docs/GRAPHICS-RC2.md`). Ik heb elk van de 7 beelden
+bekeken: overal is de scène zichtbaar onder de HUD.
+
+| Reis | Grens | Trein | v op de grens | lijnsnelheid daar | vmax aanloop | heap max | Resultaat | Beeld |
+|---|---|---|---|---|---|---|---|---|
+| Oostende – Brussel – Köln – Frankfurt | Brussel-Zuid | ice406 | 58 km/h | 60 km/h | 159 km/h | 1932 MB | **geslaagd** | [beeld](screenshots-rc2/seamdrive_oostende-frankfurt_webgpu.png) |
+| Amsterdam – Rotterdam – Antwerpen – Brussel | Rotterdam Centraal | ns_icng | 54 km/h | 60 km/h | 134 km/h | 928 MB | **geslaagd** | [beeld](screenshots-rc2/seamdrive_amsterdam-brussel_webgpu.png) |
+| Amsterdam – Arnhem – Oberhausen – Köln | Arnhem Centraal | ice406 | 54 km/h | 60 km/h | 136 km/h | 752 MB | **geslaagd** | [beeld](screenshots-rc2/seamdrive_amsterdam-koeln_webgpu.png) |
+| München – Salzburg – Wien | Salzburg Hauptbahnhof | obb_railjet | 57 km/h | 60 km/h | 159 km/h | 702 MB | **geslaagd** | [beeld](screenshots-rc2/seamdrive_muenchen-wien_webgpu.png) |
+| Berlin – Dresden – Praha | Dresden Hbf | ec | 57 km/h | 60 km/h | 135 km/h | 635 MB | **geslaagd** | [beeld](screenshots-rc2/seamdrive_berlin-praha_webgpu.png) |
+| Paris – Lyon – Montpellier | Lyon Part-Dieu | tgv_duplex | 55 km/h | 60 km/h | 294 km/h | 777 MB | **geslaagd** | [beeld](screenshots-rc2/seamdrive_paris-montpellier_webgpu.png) |
+| Frankfurt – Nürnberg – München | Nürnberg Hauptbahnhof | ice3 | 57 km/h | 60 km/h | 176 km/h | 843 MB | **geslaagd** | [beeld](screenshots-rc2/seamdrive_frankfurt-muenchen_webgpu.png) |
+
+**Resultaat WebGPU: 7 van 7 reizen geslaagd.** Ruwe data: `docs/tests-rc2/seamdrive_rc2_webgpu.json`. Wat dit niet bewijst: de
+presentatie op een echt canvas met een echte GPU, en snelheid (SwiftShader).
 
 ### 2. Vrije camera met 300 km/h over de grens (`tests/e2e/seamcross100.cjs`)
 

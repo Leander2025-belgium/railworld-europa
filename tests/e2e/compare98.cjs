@@ -102,6 +102,8 @@ async function view(p, cam) {
     if (process.env.CLEAN) await p.addStyleTag({ content: '#keyBar,#btnTransfer{display:none!important}' }).catch(() => {});
     await p.waitForTimeout(4000); await p.evaluate(() => Promise.all([...(window.__game.stationViews?.values() || [])].map(v => v.assetsReady)));
     for (const cam of cams) { n++; const vis = await view(p, cam).catch(e => false); if (!vis) { log.push({ n, route, cam, error: 'standpunt bestaat niet in deze versie' }); continue; } await p.waitForTimeout(6000); const f = file(n, route, cam);
+      /* RC2: start in een kopstation → de rit eindigt meteen en het rijrapport bedekt het beeld (in RC1 en RC2 gelijk); venster verbergen, de scène blijft getekend */
+      await p.evaluate(() => { for (const e of document.querySelectorAll('.modal:not([hidden]), #report:not([hidden])')) e.hidden = true; }).catch(() => { });
       let ok = false; for (let t = 0; t < 2 && !ok; t++) { try { if (RND === 'webgpu') await shot(p, path.join(OUT, f)); else await p.screenshot({ path: path.join(OUT, f), timeout: 240000 }); ok = true; } catch (e) { console.log('opname mislukt', f, e.message.split('\n')[0]); } }
       const info = await p.evaluate(() => { const g = window.__game, r = g?.renderer?.renderer || g?.renderer; const i = r?.info?.render || {}; return { backend: window.__backend?.active || window.__backend?.kind || (r?.isWebGPURenderer ? 'webgpu' : 'webgl2'), calls: i.calls ?? i.drawCalls ?? null, triangles: i.triangles ?? null }; }).catch(() => null);
       log.push(ok ? { n, route, train, cam, file: f, info } : { n, route, train, cam, error: 'screenshot time-out' }); }
