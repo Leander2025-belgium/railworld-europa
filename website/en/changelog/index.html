@@ -7,7 +7,59 @@
 <a class="skip" href="#main">↓</a>
 <header class="top"><a class="brand" href="/en/"><img src="/assets/icon.svg" alt="" width="28" height="28"><span>RailWorld Europe</span></a>
 <nav class="main-nav" aria-label="menu"><a href="/en/">Home</a><a href="/en/play/">Play online</a><a href="/en/routes/">Routes</a><a href="/en/trains/">Trains</a><a href="/en/downloads/">Downloads</a><a href="/en/news/">News</a><a href="/en/manual/">Manual</a><a href="/en/support/">Support</a><a href="/en/status/">Server status</a></nav><div class="langs"><a href="/nl/changelog/" hreflang="nl" lang="nl">NL</a><a href="/en/changelog/" hreflang="en" lang="en" aria-current="true">EN</a><a href="/fr/changelog/" hreflang="fr" lang="fr">FR</a><a href="/de/changelog/" hreflang="de" lang="de">DE</a></div><a class="btn small account-link" href="/en/account/">Account</a></header>
-<main id="main"><section class=""><h1>Changelog</h1><p class="small">The changelog is maintained in Dutch.</p><div class="md" lang="nl"><h3>10.0.0-rc.1 – NEXT GENERATION (release candidate; branch <code>next-generation-100</code>; nog <strong>niet</strong> gemerged, geen productie-update)</h3>
+<main id="main"><section class=""><h1>Changelog</h1><p class="small">The changelog is maintained in Dutch.</p><div class="md" lang="nl"><h3>10.0.0-rc.2 – Performance &amp; European Expansion (release candidate; branch <code>next-generation-100</code>; nog <strong>niet</strong> gemerged, geen productie-update)</h3>
+<p>Alles is gebouwd en getest in de ontwikkelcontainer (headless Chromium, <strong>SwiftShader-softwarerendering</strong>, geen echte GPU of Mac)</p>
+<p>en op GitHub-runners (desktopbuilds). Testverslag: <code>docs/TESTS-RC2.md</code>. Status per onderdeel: <code>docs/STATUS-10.0.md</code> (deel RC2).</p>
+<p>RC1 (<code>v10.0.0-rc.1-…</code>, concept) en 9.8 (<code>main</code>, <code>v9.8.0</code>) blijven ongewijzigd als herstelversies.</p>
+<p><strong>Memory Engine 2.0</strong> (<code>docs/MEMORY-RC2.md</code>)</p>
+<ul>
+<li>Steden slapen buiten een afstand per geheugenprofiel; hoogtecache begrensd; geheugenbewaking met drukniveaus.</li>
+<li>Geheugenprofielen 4/8/16/32/64 GB en Automatisch; diagnose in Instellingen → Geheugen.</li>
+<li>JS-heap, GPU-objecten (aantallen) en procesgeheugen (alleen desktopapp) apart gemeten; niets geschat.</li>
+<li>Gemeten (seamcross100, SwiftShader): WebGL2 piek −43 %, gemiddeld −38 %; WebGPU piek −35 %, gemiddeld −34 % t.o.v. RC1.</li>
+</ul>
+<p><strong>Language Engine 3.0</strong></p>
+<ul>
+<li>Eén centraal vertaalsysteem; NL/FR/DE/EN in game, website, installers en desktopapp.</li>
+<li>Taal wisselen zonder herstart; datum-, getal- en bedragnotatie per taal (Intl).</li>
+<li>Automatische controle op ontbrekende sleutels en hardgecodeerde teksten (<code>tools/i18n/check.mjs</code>, in de tests).</li>
+</ul>
+<p><strong>Seamless World 3.0</strong> (<code>docs/SEAMLESS-RC2.md</code>)</p>
+<ul>
+<li>Getest met echte treinen over 6 routegrenzen (zelfde treinobject, geen laadscherm, geen sprong, geen noodrem).</li>
+<li>Grenzen liggen in grote stations met 60 km/h; hoge snelheid getest met vrije camera (300 km/h) en de duurrit (284 km/h).</li>
+</ul>
+<p><strong>European Network 3.0</strong> (<code>docs/NETWORK-RC2.md</code>)</p>
+<ul>
+<li>Nieuwe echte routes: Arnhem–Duisburg, Berlin–Dresden, Gotthard-basislijn tot Milano, Lyon–Montpellier (179 routes).</li>
+<li>Doorgaande reizen als één trein: o.a. Amsterdam–Köln, Berlin–Praha, Paris–Montpellier, München–Wien.</li>
+<li>Niet gebouwd (geen data of geen echte verbinding in het extract): Kanaaltunnel, Figueres–Barcelona, Oderbrug; gedocumenteerd.</li>
+</ul>
+<p><strong>Train Experience 6.0</strong> (<code>docs/TRAINS-RC2.md</code>)</p>
+<ul>
+<li>GLB-validatie van alle 363 modellen: 0 fouten, 3 LOD&#39;s per rijtuig. Geen goede modellen opnieuw gebouwd.</li>
+</ul>
+<p><strong>Desktop Engine 2.0</strong></p>
+<ul>
+<li>Windows EXE (NSIS), Linux AppImage/DEB en macOS Apple Silicon (DMG/ZIP, niet ondertekend) via de Build Factory.</li>
+<li>Gebruikersgegevens blijven behouden bij update, herinstallatie en verwijderen (getest op de runners).</li>
+</ul>
+<p><strong>Graphics Engine 6.0</strong> (<code>docs/GRAPHICS-RC2.md</code>)</p>
+<ul>
+<li>Temporele anti-aliasing: WebGL2 eigen TAA-pass, WebGPU three.js TRAANode; aan vanaf profiel High, schakelaar in de instellingen.</li>
+<li>+2 draw calls door TAA; de −42 % t.o.v. 9.8 blijft. Geen cascaded shadow maps (niet gebouwd, gedocumenteerd).</li>
+</ul>
+<p><strong>Station Experience 6.0</strong> (<code>docs/STATIONS-RC2.md</code>)</p>
+<ul>
+<li>24 stations met betreedbare hal uit een gedeelde module + 3 met bestaande eigen landmark; 3 niet mogelijk (geen route).</li>
+<li>Sporen echt (OSM), gebouwen en hallen geschat — per station gedocumenteerd.</li>
+</ul>
+<p><strong>Overig</strong></p>
+<ul>
+<li>Windows-checkout: Commons-bestandsnaam die op een punt eindigde, hernoemd; test op Windows-ongeldige bestandsnamen.</li>
+<li>Profiel &quot;Battery Saver&quot; vertaald in FR/DE/NL.</li>
+</ul>
+<h3>10.0.0-rc.1 – NEXT GENERATION (release candidate; branch <code>next-generation-100</code>; nog <strong>niet</strong> gemerged, geen productie-update)</h3>
 <p>Alles hieronder is gebouwd en in de ontwikkelcontainer getest (headless Chromium, <strong>SwiftShader-softwarerendering</strong>, geen</p>
 <p>echte GPU of Mac). Details, metingen en eerlijke beperkingen per onderdeel staan in <code>docs/*-10.0.md</code>. Testverslag:</p>
 <p><code>docs/tests-10.0/TESTREPORT-10.0.md</code>.</p>
@@ -587,90 +639,6 @@
 <li>Control Center 4.0: storingsmeldingen (weinig schijfruimte, mislukte of verouderde back-up, falende gezondheidscontrole, mislukte e-mails), één e-mail per open periode aan beheerders, automatisch afgesloten na herstel, &quot;gezien&quot;-bevestiging met auditlog; multiplayerstatus (via <code>MP_STATUS_URL</code>), softwareversies en databasemigraties. Migratie <code>007_admin_alerts.sql</code> (alleen toevoegend). Geen Docker-socket, geen shell.</li>
 <li>Store 4.0: PDF-bestelbevestiging (geen factuur) voor de eigen bestelling en in het Control Center; boekhoudjournaal (CSV) met betalingen (+) en terugbetalingen (−), datumfilter, testbestellingen apart; er wordt geen btw berekend. Bestaande beveiligingen tegen dubbele betalingen/licenties ongewijzigd; echte verkoop blijft uit.</li>
 <li>Website 4.0: nieuwe pagina&#39;s Routes, Treinen (tabellen uit de gamedata) en Handleiding (spelmodi en toetsenbediening uit de game zelf), in NL/EN/FR/DE; PDF-knop bij Mijn bestellingen.</li>
-</ul>
-<h3>9.6.2 – THE DETAILS UPDATE (branch <code>details-update-962</code>; geen publieke volledige ZIP)</h3>
-<p>Alleen de game is gewijzigd; <code>platform-server/</code> en <code>deploy/</code> niet. Serverupdate: <code>docs/UPDATE-962.md</code>. Tests: <code>TESTS.md</code> (sectie 9.6.2). Beperkingen: <code>LIMITATIONS.md</code> (sectie 9.6.2). Beelden: <code>docs/tests-9.6.2/</code>.</p>
-<p>Bestaande systemen zijn verbeterd, niet gedupliceerd. De treinbeveiliging is nergens uitgeschakeld of versoepeld.</p>
-<p><strong>Treindisplays</strong> (<code>src/trains/displays.js</code>, <code>view.js</code>)</p>
-<ul>
-<li>Frontdisplay aan de stuurstandkant, zijdisplays per rijtuig, binnenscherm.</li>
-<li>Inhoud uit de echte rit: bestemming, treinnummer, volgende halte, via, vertraging, eindpunt, afgeschafte rit.</li>
-<li>LED-weergave met lopende tekst, helderheid dag/nacht/tunnel, stijlen BE/NL/DE/FR (+ terugval).</li>
-<li>Spelersritten toonden &quot;D 0&quot; (nummer 0): nu categorie en nummer uit de rit-id.</li>
-</ul>
-<p><strong>Stationsborden</strong> (<code>src/stations/boards.js</code>, <code>stations.js</code>, <code>concourse.js</code>)</p>
-<ul>
-<li>Halborden vertrek en aankomst, perronborden met groot spoornummer.</li>
-<li>Via en status wisselen om de 4 s; afgeschafte ritten doorstreept; spoorwijziging, &quot;binnenkomend&quot;, &quot;instappen&quot;, vertraging in de taal van het station.</li>
-<li>Goederentreinen staan niet meer op reizigersborden.</li>
-<li><strong>Oorzaak taalfout (Oostende Duits/Frans):</strong> de stations in de infrastructuur hadden geen land (<code>cc</code>) en coördinaten. Opgelost in <code>src/railway/infra.js</code>.</li>
-<li>Antwerpen, Frankfurt, Liège en Oostende: het oude oranje vlak hing achter de galerij (onzichtbaar). Nu een staand portaal met twee borden.</li>
-</ul>
-<p><strong>Omroepen</strong> (<code>src/audio/announcer.js</code>, <code>audio.js</code>, <code>game.js</code>, <code>passenger.js</code>)</p>
-<ul>
-<li>Eén wachtrij met prioriteiten (info / dienst / veiligheid), geen overlap, geen herhaling (sleutel + cooldown), verlopen meldingen vallen weg.</li>
-<li>Aparte kanalen station / trein / cabine: alleen hoorbaar waar de speler is.</li>
-<li>Vroeger brak <code>speechSynthesis.cancel()</code> de lopende omroep af.</li>
-<li>Nieuwe teksten (NL/FR/DE/EN): binnenkomende trein, vertraging, afgeschaft, &quot;let op de opening&quot;, &quot;vergeet niets&quot;.</li>
-</ul>
-<p><strong>Train Lighting 3.0</strong> (<code>view.js</code>, <code>game.js</code>, <code>cab.js</code>, <code>driver.js</code>)</p>
-<ul>
-<li>Witte frontlichten aan de leidende kant, rode sluitlichten aan de achterkant, ook na kopmaken.</li>
-<li>Uit / dimlicht / grootlicht (L); lichtbundel in mist; natte rails glanzen meer.</li>
-<li><strong>Fout:</strong> de koplamp-spot wees bij rijrichting −1 naar achteren. Opgelost.</li>
-<li>GLB-lampglazen brandden op elk rijtuig; de cabineschakelaar toonde wit en rood tegelijk. Beide opgelost.</li>
-<li><strong>Nachtcabine:</strong> dimbare instrumenten (N: 100/65/35 %), verlichte knoppen, leeslamp, gloed, ruitreflectie.</li>
-</ul>
-<p><strong>Door System 6.0 en Boarding 2.0</strong> (<code>src/trains/doors.js</code>, <code>traffic.js</code>, <code>view.js</code>, <code>crowd.js</code>)</p>
-<ul>
-<li>Deurtypes per trein: plug / S-Bahn / hogesnelheid / schuif / draai / geen; eigen tijden.</li>
-<li>Sluitwaarschuwing met zoemer en knipperende knoppen; deuren individueel en gespreid; selectieve vrijgave alleen langs het perron.</li>
-<li>Tractie geblokkeerd tot de deuren dicht zijn; de vertrekmoment van de AI blijft gelijk.</li>
-<li>Reizigers verzamelen bij de deuren, laten eerst uitstappen, stappen niet meer in tijdens de waarschuwing.</li>
-<li>Conducteur op het perron (fluitje in BE/FR/LU/NL/IT); synthetisch fluitsignaal.</li>
-</ul>
-<p><strong>Sound 5.0 en Tunnel 3.0</strong> (<code>src/audio/audio.js</code>, <code>src/audio/ambience.js</code>, <code>src/world/tunnelLight.js</code>)</p>
-<ul>
-<li>Tunnelecho (vertraging met terugkoppeling volgens de tunneldiepte).</li>
-<li>Branding en meeuwen aan de Belgische kust (Oostende); vogels overdag bij droog weer; voetstappen van de speler.</li>
-<li><strong>Fout:</strong> AI-geluid nam de eerste 6 treinen in lijstvolgorde, niet de dichtstbijzijnde, en bronnen bleven op hun laatste volume hangen. Nu de 6 dichtstbijzijnde binnen 900 m; de rest wordt vrijgegeven.</li>
-<li>Alle nieuwe klanken zijn synthetisch (Web Audio); de 10 echte opnames blijven ongewijzigd.</li>
-<li>Tunnel: geleidelijke oogadaptatie in en uit de tunnel, begrensd zodat er nooit een witte flits ontstaat.</li>
-</ul>
-<p><strong>QoL, laadscherm, hoofdmenu</strong> (<code>src/ui/recent.js</code>, <code>manual.js</code>, <code>ui.js</code>, <code>main.js</code>, <code>index.html</code>)</p>
-<ul>
-<li>Recente ritten in het hoofdmenu (direct opnieuw starten) en favoriete routes (★) in de ritkeuze.</li>
-<li>Bevestiging vóór het verlaten van een niet-opgeslagen rit (pauzemenu en sluiten van het tabblad).</li>
-<li>HUD-grootte (75–150 %); autosave elke 5 min (was 2 min).</li>
-<li>Handleiding per treintype in de collectie, afgeleid uit de treingegevens. De beveiligingsregel toonde altijd &quot;PZB 90&quot;; nu de echte systemen van de trein.</li>
-<li>Laadscherm: trein, van → naar, afstand, stations, weer (echte ritgegevens). Hoofdmenu: &quot;9.6.2 · The Details Update&quot;.</li>
-<li>Meldingen van tram, navigatie en hotel waren alleen in het Nederlands. Nu in 5 talen.</li>
-</ul>
-<p><strong>Bugfixes (gereproduceerd in de verkeerssimulatie)</strong></p>
-<ul>
-<li><strong>2 warmStart-SPAD&#39;s</strong> (osnabrueck-amersfoort, rotterdam-amsterdam):</li>
-<ul>
-<li>een rijdend opgewarmde trein werd 5 m vóór een sein geplaatst dat pas daarna rood werd;</li>
-<li>nu wordt de beginsnelheid zo begrensd dat de trein vóór het eerste rode sein kan stoppen (<code>warmSafeSpeed</code>).</li>
-</ul>
-<li><strong>Brussel–Keulen, AI-treinen vast bij de grens:</strong></li>
-<ul>
-<li>een goederentrein van 517 t met één loc (adhesie ≈100 kN) kon de helling bij Aken (≈30 ‰, hellingskracht ≈150 kN) niet op;</li>
-<li>daardoor stonden 12 treinen achter hem vast;</li>
-<li>nu rijden zware AI-goederentreinen met dubbel- of drievoudige tractie, zoals in werkelijkheid (<code>src/traffic/banking.js</code>).</li>
-</ul>
-<li><strong>Bern–Lausanne (SPAD die verscheen na de vorige fix):</strong></li>
-<ul>
-<li>de AI-remcurve gebruikte alleen de helling op de huidige plek;</li>
-<li>een zware goederentrein die bergop naderde en vlak vóór het rode sein de afdaling in reed, remde te laat;</li>
-<li>de remcurve kijkt nu vooruit naar de steilste afdaling binnen de remweg (<code>aheadDown</code>).</li>
-</ul>
-<li><strong>Wit scherm vóór een trein met koplampen &#39;s nachts</strong> (gevonden in vergelijkingspaar 20, Frankfurt Hbf 22 h):</li>
-<ul>
-<li>de koplampspot zet de grond vlak vóór de trein op extreme HDR-waarden; de bloom smeerde dat over het hele beeld;</li>
-<li>in 9.6.1 gebeurde hetzelfde aan de achterkant, omdat de spot daar bij rijrichting −1 op de verkeerde kop zat;</li>
-<li>nu begrenst de renderer &#39;s nachts de luminantie die de bloom ingaat (<code>bloomCap</code>, WebGL2 en WebGPU); overdag verandert niets.</li>
-</ul>
 </ul></div></section></main>
 <footer><nav><a href="/en/about/">About</a><a href="/en/requirements/">System requirements</a><a href="/en/changelog/">Changelog</a><a href="/en/licenses/">Licences</a><a href="/en/privacy/">Privacy</a><a href="/en/terms/">Terms of use</a><a href="/en/status/">Server status</a><a href="/en/shop/">Shop</a></nav>
 <p>RailWorld Europe · data © OpenStreetMap contributors, Overture Maps Foundation and other sources (see licences in the game) · v10.0.0-rc.2</p></footer>
