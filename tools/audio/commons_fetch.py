@@ -75,7 +75,7 @@ def main():
             lic, why = licence_ok(g('LicenseShortName'))
             if not lic: rejected[t] = 'licentie: ' + why; continue
             if (ii.get('size') or 0) > max_b: rejected[t] = f'te groot ({ii.get("size")} B)'; continue
-            name = re.sub(r'[^A-Za-z0-9._-]+', '_', t[5:])[:90]
+            name = re.sub(r'[^A-Za-z0-9._-]+', '_', t[5:])[:90].rstrip('. ')  # geen punt of spatie op het einde (ongeldig onder Windows)
             sources[t] = dict(file=name, url=ii['url'].split('?')[0], page='https://commons.wikimedia.org/wiki/' + urllib.parse.quote(t.replace(' ', '_')),
                               license=lic, licenseUrl=g('LicenseUrl'), author=strip_html(g('Artist'))[:200], credit=strip_html(g('Credit'))[:200],
                               description=strip_html(g('ImageDescription'))[:400], sha1=ii.get('sha1'), size=ii.get('size'), mime=ii.get('mime'),
