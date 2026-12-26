@@ -1,7 +1,7 @@
 // E2E 10.0 RC2 Station Experience 6.0: per station (reizigersmodus) het stationsgebouw van buiten (plein) en de betreedbare hal van
 // binnen (speler op de halknoop). Controleert: hal gebouwd (loketten, winkels, deuren), speler staat echt in de hal (vloer), geen JS-fouten.
 // Gebruik: NODE_PATH=... node tests/e2e/station6_rc2.cjs <uitmap> [webgl2|webgpu] [route:station ...]   (SwiftShader: geen hardwaremeting)
-const { chromium } = require('playwright'); const { serve, BASE } = require('./serve.cjs'); const fs = require('fs'), path = require('path');
+const { chromium } = require('playwright'); const { serve, BASE, shotChecked } = require('./serve.cjs'); /* RC2: WebGPU-beeld via renderer.capture() (3D-wereld, niet alleen de HUD) */ const fs = require('fs'), path = require('path');
 const DEF = ['brussel-koeln:koln-hauptbahnhof', 'rotterdam-amsterdam:amsterdam-centraal', 'milano-bologna:milano-centrale', 'basel-zuerich:zurich-hauptbahnhof', 'brussel-koeln:leuven', 'salzburg-wien:wien-hauptbahnhof'];
 (async () => {
   const out = process.argv[2] || 'out-station6', rnd = process.argv[3] || 'webgl2', list = process.argv.slice(4).length ? process.argv.slice(4) : DEF; fs.mkdirSync(out, { recursive: true });
@@ -21,13 +21,16 @@ const DEF = ['brussel-koeln:koln-hauptbahnhof', 'rotterdam-amsterdam:amsterdam-c
         window.__sv = sv; return { name: st.name, hall: sv.hall100 || null, hall6: sv.hall6 || null, nodes: Object.keys(sv.nodes) }; }, sid);
       // buiten: plein, kijkend naar het gebouw
       await p.evaluate(() => { const g = window.__game, sv = window.__sv; g.enterStationPlaza(sv.st); const n = sv.nodes.plaza, h = sv.nodes.hall, L = Math.hypot(h.x - n.x, h.z - n.z) || 1, ux = (n.x - h.x) / L, uz = (n.z - h.z) / L; g.player.enterStation(sv, n.x + ux * 14, n.y, n.z + uz * 14, 0); g.player.yaw = Math.atan2(-uz, -ux); g.cam.yaw = g.player.yaw; g.cam.pitch = 0.18; });
-      await p.waitForTimeout(4000); await p.screenshot({ path: path.join(out, `station6_${sid}_buiten_${rnd}.png`), timeout: 240000 });
+      await p.waitForTimeout(4000); R.shotOut = await shotChecked(p, path.join(out, `station6_${sid}_buiten_${rnd}.png`));
       // binnen: halknoop, kijkend langs de gevel
       R.inside = await p.evaluate(() => { const g = window.__game, sv = window.__sv, h = sv.nodes.hall; g.player.enterStation(sv, h.x, h.y, h.z, 0); const H = sv.hall6;
         const ax = H && (H.X1 - H.X0) > (H.Z1 - H.Z0) ? 0 : Math.PI / 2; g.player.yaw = ax; g.cam.yaw = ax; g.cam.pitch = 0.05;
         const pp = g.player.p; return { p: { x: +pp.x.toFixed(1), y: +pp.y.toFixed(2), z: +pp.z.toFixed(1) }, inRect: !!H && pp.x > H.X0 && pp.x < H.X1 && pp.z > H.Z0 && pp.z < H.Z1, space: g.player.space?.kind || null }; });
-      await p.waitForTimeout(4000); await p.screenshot({ path: path.join(out, `station6_${sid}_binnen_${rnd}.png`), timeout: 240000 });
-      const hl = R.info.hall; R.checks = { hallBuilt: !!hl && hl.counters > 0 && hl.doors > 0 && hl.shops > 0, playerInHall: R.inside.inRect, noErrors: errs.length === 0 };
+      await p.waitForTimeout(4000); R.shotIn = await shotChecked(p, path.join(out, `station6_${sid}_binnen_${rnd}.png`));
+      const hl = R.info.hall; R.kind = R.info.hall6 ? 'hal6' : 'landmark';
+      /* Hal 6.0-stations: hal gebouwd + speler in de hal. Eigen 9.x-landmarks (geen Hal 6.0): alleen beeld + geen fouten, apart gemeld (kind: 'landmark'). */
+      R.checks = R.kind === 'hal6' ? { hallBuilt: !!hl && hl.counters > 0 && hl.doors > 0 && hl.shops > 0, playerInHall: R.inside.inRect, imageOutside: !R.shotOut.black, imageInside: !R.shotIn.black, noErrors: errs.length === 0 }
+        : { imageOutside: !R.shotOut.black, imageInside: !R.shotIn.black, noErrors: errs.length === 0 };
       R.pass = Object.values(R.checks).every(Boolean);
     } catch (e) { R.fail = e.message.split('\n')[0]; R.pass = false; }
     R.errors = errs.slice(0, 5); res.push(R); console.log(JSON.stringify(R)); await ctx.close();

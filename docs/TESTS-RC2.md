@@ -75,13 +75,22 @@ Met de echte scripts (`deploy/scripts/update.sh`, `rollback.sh`, `install.sh --y
 Vergeleken: alle tabellen (aantallen + inhoudshash), mail-outbox, downloads, multiplayerinstelling (`MP_ENABLED=0`, blijft uit) en de
 vingerafdruk van de ondertekeningssleutel. Logs en momentopnames: `docs/tests-rc2/sandbox/`.
 
-## 8. Desktopbuilds (Build Factory, GitHub-runners)
+## 8. Desktopbuilds (Build Factory-run 51972089700, commit 1554ded, GitHub-runners)
 
-| Platform | Gebouwd | Gestart op de runner | Gebruikersgegevens bij update | Opmerking |
+| Platform | Gebouwd | Gestart op de runner | Grafisch op de runner | Gebruikersgegevens |
 |---|---|---|---|---|
-| Windows x64 (NSIS-EXE) | ja | ja: stil installeren, starten, controles, verwijderen | behouden (ook na verwijderen) | softwarerendering op de runner |
-| Linux (AppImage + DEB) | ja | ja: AppImage starten; DEB installeren, herinstalleren, verwijderen | behouden | softwarerendering op de runner |
-| macOS Apple Silicon (DMG + ZIP, niet ondertekend) | ja | zie onder | zie onder | |
+| Windows x64 (NSIS-EXE, 4 talen) | ja | ja: stil installeren, starten (met en zonder server), licentie- en padcontroles, verwijderen | WebGL2 via **SwiftShader** (runner heeft geen GPU) | behouden bij update én na verwijderen |
+| Linux x64 (AppImage + DEB) | ja | ja: AppImage starten; DEB installeren, herinstalleren, verwijderen (purge) | WebGL2 via **SwiftShader** | behouden bij update, herinstallatie en purge |
+| macOS Apple Silicon (DMG + ZIP) | ja, **niet ondertekend/genotariseerd** | ja: DMG koppelen, app kopiëren, starten (met en zonder server), controles | WebGL2 via **Metal** (`ANGLE Metal Renderer: Apple Paravirtual device` = virtuele GPU van de runner, geen echte Mac-GPU) | behouden bij update |
+
+Gebruikersmap zoals de app hem zelf meldt: Windows `%APPDATA%\railworld-europe`, Linux `~/.config/railworld-europe`, macOS
+`~/Library/Application Support/railworld-europe`. **Correctie t.o.v. eerdere runs:** de update-test schreef zijn controlebestand eerder
+in `…/RailWorld Europe`, een map die de app niet gebruikt; die test bewees dus niets. Sinds commit 2c87b3b meldt de starttest de echte
+map (`userData`/`defaultUserData`) en controleert de workflow ook dat de nieuwe versie exact die map gebruikt.
+
+Niet getest: starten op een echte Mac, Windows-pc of Linux-pc met GPU; Gatekeeper-gedrag van de niet-ondertekende app op een echte Mac
+(eerste start via rechtsklik → Open, zie INSTALL.md); automatische updates via een updateserver (er is geen updateserver ingesteld).
+Een eerdere macOS-run (51968989557) werd door GitHub geannuleerd: geen runner beschikbaar (capaciteit), geen buildfout.
 
 ## 9. Niet getest
 

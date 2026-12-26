@@ -344,10 +344,10 @@ laatste kolom; testverslag: `docs/TESTS-RC2.md`.
 | | automatische controle ontbrekende sleutels / hardgecodeerde teksten | ✅ | `tools/i18n/check.mjs`; 395 kandidaat-teksten blijven (gelijk aan RC1, niet nieuw) | |
 | 3 Seamless World 3.0 | grensovergang met rijdende trein, toestand behouden, geen laadscherm/sprong/dubbel | 🟡 | 7 van 7 reizen geslaagd (TGV tot 294 km/h op de aanloop); snelheid op de grens 54–58 km/h omdat alle grenzen in grote stations liggen (Speed Engine 60 km/h); **160–300 km/h op de grens alleen met seamcross100** (geforceerde snelheid), niet met echte rijdynamiek | SEAMLESS-RC2 |
 | | gevraagde testtrajecten | 🟡 | Hamburg–Berlin–München, Zürich–Basel–DE: geen doorgaande reis; Paris–Strasbourg: geen route | SEAMLESS-RC2 |
-| 4 European Network 3.0 | 11 gevraagde verbindingen | 🟡 | 5 berijdbaar als één reis, 4 gedeeltelijk/zonder doorgaande reis, Paris–London geblokkeerd (geen HS1/tunnel in de data); geen fictieve verbindingen toegevoegd | NETWORK-RC2 |
+| 4 European Network 3.0 | 11 gevraagde verbindingen | 🟡 | 5 volledig als één doorgaande trein, 2 gedeeltelijk, 3 routes zonder doorgaande reis (kopmaken/knik), Paris–London geblokkeerd (geen HS1/tunnel in de data); 14 doorgaande reizen waarvan 10 internationaal; geen fictieve verbindingen | NETWORK-RC2 |
 | 5 Train Experience 6.0 | GLB-validatie, 3 LOD's | ✅ | 363 modellen, 0 fouten, 363/363 met 3 LOD's; goede modellen niet herbouwd | TRAINS-RC2 |
 | 6 Desktop Engine 2.0 | Windows-EXE, Linux AppImage/DEB | ✅ | gebouwd en gestart op de runner; gebruikersgegevens behouden bij update | TESTS-RC2 §8 |
-| | macOS Apple Silicon | zie TESTS-RC2 §8 | niet ondertekend/genotariseerd (geen Apple-ontwikkelaarscertificaat) | TESTS-RC2 §8 |
+| | macOS Apple Silicon | 🟡 | gebouwd en gestart op een macOS-runner (WebGL2 via Metal, virtuele GPU), gegevens behouden bij update; **niet ondertekend/genotariseerd** (geen Apple-ontwikkelaarscertificaat), niet op een echte Mac getest | TESTS-RC2 §8 |
 | 7 Graphics Engine 6.0 | TAA | ✅ | WebGL2 eigen TAAPass, WebGPU TRAANode; geen extra tekenaanroepen van betekenis | GRAPHICS-RC2 |
 | | cascaded shadow maps | ❌ | niet gebouwd (risico op shaderbreuk via `onBeforeCompile` in de bestaande materialen) | GRAPHICS-RC2 |
 | | volumetrische wolken | ❌ | ongewijzigd t.o.v. RC1 | |

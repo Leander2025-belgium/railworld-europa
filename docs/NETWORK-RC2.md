@@ -45,9 +45,33 @@ kopmaken (`tools/routegen/journeys.mjs`). Drie kandidaten werden door die contro
 | Berlin – Praha | **berijdbaar als één reis** | `berlin-dresden` (nieuw) → `dresden-decin` → `praha-decin` |
 | Berlin – Warszawa | **gedeeltelijk** | `erkner-frankfurt-oder`, `rzepin-poznan`, `warszawa-poznan` bestaan. Ontbreekt: Berlin Ostkreuz – Erkner en de Oderbrug Frankfurt (Oder) – Rzepin |
 
-Samengevat: 6 van de 11 verbindingen zijn als één doorgaande trein berijdbaar (waarvan 3 nieuw in RC2: Amsterdam–Oberhausen, Berlin–Praha
-en Paris–Montpellier als deel van Paris–Barcelona). De rest is geblokkeerd door ontbrekende echte trajectdata of door een geometrische
-aansluiting die kopmaken zou vereisen. Er is niets verzonnen om die gaten te dichten.
+Samengevat: **5 van de 11** gevraagde verbindingen zijn volledig als één doorgaande trein berijdbaar (Amsterdam–Arnhem–Oberhausen,
+Amsterdam–Rotterdam–Antwerpen–Brussel, Brussel–Köln, München–Salzburg–Wien, Berlin–Praha). **2 gedeeltelijk** (Paris–Barcelona: alleen
+Paris–Lyon–Montpellier; Berlin–Warszawa: routes zonder aansluiting), **3** hebben routes maar geen doorgaande reis (Brussel–Paris,
+Frankfurt–Basel, Milano–Zürich: kopmaken of knik op de grens) en **1 is geblokkeerd** (Paris–London: geen HS1/Kanaaltunnel in de data).
+Er is niets verzonnen om die gaten te dichten.
+
+## Alle doorgaande reizen in RC2 (`data/routes/journeys.json`)
+
+| Reis | Routes | Landen | Standaardtrein | km | Internationaal |
+|---|---|---|---|---|---|
+| Oostende – Brussel – Luik – Keulen – Frankfurt | `oostende-brussel` → `brussel-koeln` → `koeln-frankfurt` | BE/DE | ice406 | 523 | ja |
+| Oostende – Brussel – Luik – Aken – Keulen | `oostende-brussel` → `brussel-koeln` | BE/DE | ice406 | 344 | ja |
+| Oostende – Brussel – Antwerpen – Rotterdam – Amsterdam | `oostende-brussel` → `brussel-antwerpen` → `antwerpen-rotterdam` → `rotterdam-amsterdam` | BE/NL | ns_icng | 342 | ja |
+| Amsterdam – Rotterdam – Antwerpen – Brussel | `rotterdam-amsterdam` → `antwerpen-rotterdam` → `brussel-antwerpen` | NL/BE | ns_icng | 230 | ja |
+| Oostende – Brugge – Knokke | `oostende-brussel` → `brugge-knokke` | BE | nmbs_m6 | 133 | nee |
+| München – Garmisch-Partenkirchen – Innsbruck | `munchen-garmisch` → `garmisch-innsbruck` | DE/AT | talent2 | 166 | ja |
+| Hamburg – Flensburg – Odense – København | `hamburg-odense` → `kobenhavn-odense` | DE/DK | dsb_ic3 | 526 | ja |
+| Frankfurt – Würzburg – Nürnberg – München | `frankfurt-nuernberg` → `nuernberg-muenchen` | DE | ice3 | 402 | nee |
+| München – Salzburg – Linz – Wien | `muenchen-salzburg` → `salzburg-wien` | DE/AT | obb_railjet | 459 | ja |
+| Frankfurt – Fulda – Kassel – Hannover | `frankfurt-fulda` → `fulda-hannover` | DE | ice3 | 344 | nee |
+| Berlin – Hannover – Osnabrück – Amersfoort | `berlin-hannover` → `hannover-osnabrueck` → `osnabrueck-amersfoort` | DE/NL | ice406 | 603 | ja |
+| Amsterdam – Utrecht – Arnhem – Oberhausen – Duisburg – Düsseldorf – Köln | `amsterdam-arnhem` → `arnhem-duisburg` → `koeln-dortmund` | NL/DE | ice406 | 314 | ja |
+| Berlin – Elsterwerda – Dresden – Bad Schandau – Děčín – Praha | `berlin-dresden` → `dresden-decin` → `praha-decin` | DE/CZ | ec | 377 | ja |
+| Paris – Lyon – Valence TGV – Nîmes – Montpellier | `paris-lyon` → `lyon-montpellier` | FR | tgv_duplex | 733 | nee |
+
+10 van de 14 reizen zijn internationaal. Nieuw in RC2: Amsterdam–Köln, Berlin–Praha, Paris–Montpellier. Alle 7 reizen uit de
+naadloostest (`docs/SEAMLESS-RC2.md`) zijn in deze lijst.
 
 ## Snelheid op de routegrenzen (belangrijk voor Seamless 3.0)
 

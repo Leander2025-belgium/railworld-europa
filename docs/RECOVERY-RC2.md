@@ -28,7 +28,8 @@ Opgeslagen spellen staan in de browser per adres en poort; ze worden niet verwij
 ## 2. Desktopapp (Windows / Linux / macOS)
 
 Gebruikersgegevens (instellingen, saves, licentie, gedownloade inhoud) staan buiten de app-map:
-Windows `%APPDATA%\RailWorld Europe`, macOS `~/Library/Application Support/RailWorld Europe`, Linux `~/.config/RailWorld Europe`.
+Windows `%APPDATA%\railworld-europe`, macOS `~/Library/Application Support/railworld-europe`, Linux `~/.config/railworld-europe`
+(zoals de app ze zelf meldt in de starttest op de runners, Build Factory-run 51972089700).
 Ze blijven behouden bij update, herinstallatie en verwijderen (getest op de Build Factory-runners voor Windows, Linux en macOS).
 
 Terug naar een oudere desktopversie: de oudere installer (EXE / AppImage / DEB / DMG) opnieuw installeren. Wie zeker wil zijn,
