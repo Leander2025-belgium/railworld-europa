@@ -149,6 +149,27 @@
 <li>Wegverkeer staat naast de weg en zweeft niet meer.</li>
 <li>Versie: <code>10.0.0-rc.1</code>.</li>
 </ul>
+<p><strong>Na de RC1-build (in de branch, niet in het RC1-ZIP van 2026-12-26; het spel zelf is ongewijzigd)</strong></p>
+<ul>
+<li>Installatiescripts voor macOS, Windows en Linux in <code>tools/release/</code>. Ze voegen de ZIP-delen samen, controleren de SHA-256,</li>
+</ul>
+<p>  pakken uit en controleren elk bestand tegen het manifest. Ze zijn getest op de echte releasedelen, onder Linux met sh en</p>
+<p>  met PowerShell 7. De release-workflow voegt ze voortaan als losse bestanden toe.</p>
+<ul>
+<li><code>INSTALL.md</code> (alle systemen) is nieuw. <code>INSTALL-macOS.md</code> was nog voor 9.1 geschreven en is herschreven voor 10.0.0-rc.1.</li>
+<li>Nieuwe testprocedure voor de eigenaar: <code>docs/TESTPROCEDURE-10.0.md</code>.</li>
+<li>Nieuwe implementatiestatus (volledig, gedeeltelijk of ontbrekend): <code>docs/STATUS-10.0.md</code>.</li>
+<li>Versienummers gecorrigeerd. Het spel toonde al overal 10.0.0-rc.1: tabblad, hoofdmenu, laadscherm.</li>
+<ul>
+<li>Diagnoserapport (F4): <code>9.6</code> → actuele versie.</li>
+<li>Banner van de lokale server: <code>9.3</code> → actuele versie.</li>
+<li>Websitevoet: <code>v9.7</code> → actuele versie, plus de changelogpagina.</li>
+<li>Kopjes van README, LIMITATIONS, PERFORMANCE, SECURITY en WORLD_COVERAGE: oude versies → actuele versie.</li>
+<li>De downloadlink in de README verwees naar een niet-bestaand 9.4-bestand en is vervangen.</li>
+<li><code>WORLD_COVERAGE.md</code> is opnieuw gemeten: 3 014 stations, 196 treintypes en 17 netwerkdelen (het oude bestand was verouderd).</li>
+</ul>
+<li>De multiplayerserver houdt bewust zijn protocolversie <code>9.7.0-alpha</code>: het protocol is sinds 9.7 ongewijzigd.</li>
+</ul>
 <p><strong>Bekende beperkingen</strong> (zie de documenten)</p>
 <ul>
 <li>Geen hardwaremetingen: MacBook Air en HP ProBook zijn niet getest, en FPS onder SwiftShader is niet representatief.</li>
@@ -652,5 +673,5 @@
 </ul>
 </ul></div></section></main>
 <footer><nav><a href="/nl/about/">Over het spel</a><a href="/nl/requirements/">Systeemvereisten</a><a href="/nl/changelog/">Wijzigingen</a><a href="/nl/licenses/">Licenties</a><a href="/nl/privacy/">Privacy</a><a href="/nl/terms/">Gebruiksvoorwaarden</a><a href="/nl/status/">Serverstatus</a><a href="/nl/shop/">Winkel</a></nav>
-<p>RailWorld Europe · gegevens © OpenStreetMap-bijdragers, Overture Maps Foundation en andere bronnen (zie licenties in het spel) · v10.0.0-rc.1</p></footer>
+<p>RailWorld Europe · gegevens © OpenStreetMap-bijdragers, Overture Maps Foundation en andere bronnen (zie licenties in het spel) · v10.0.0-rc.2</p></footer>
 </body></html>
