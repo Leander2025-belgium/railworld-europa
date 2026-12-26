@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-25T19:00:59.389Z",
+ "generated": "2026-12-25T22:47:17.752Z",
  "license": "CC0-1.0",
  "note": "Eigen modellen, gegenereerd door tools/trainmodels en (9.8, M7/AM08/ICE 3neo) tools/blender met Blender (geen externe 3D-bronnen).",
  "models": [
@@ -933,10 +933,10 @@
    "key": "ns_icng:core",
    "file": "ns_icng/core.glb",
    "lite": false,
-   "bytes": 370176,
-   "sha256": "f280323fd0b4e4416eff2f8264375044b34e2b9d40e20faf74751272a29eaf6a",
+   "bytes": 1219180,
+   "sha256": "5d64ab3d4fd6f0374247e485556c01de11c4abf130b6dcd3443f9badeff3ba58",
    "triangles": [
-    67306,
+    63290,
     6678,
     670
    ],

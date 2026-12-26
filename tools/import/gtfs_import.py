@@ -7,9 +7,11 @@ Gebruik: python3 tools/import/gtfs_import.py <feed.zip> [<feed2.zip> ...] --cc D
            --name "gtfs.de (DELFI e.V.)" --url https://gtfs.de/ --license "CC BY 4.0" [--routes a,b]
 """
 import zlib, unicodedata, csv, io, json, math, os, sys, zipfile, argparse, re
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from local_stock100 import fix_stock  # 10.0 RC
 from collections import defaultdict
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+ROUTE_CC = {f[:-5]: json.load(open(os.path.join(ROOT, 'data/routes', f))).get('country') for f in os.listdir(os.path.join(ROOT, 'data/routes')) if f.endswith('.json') and f not in ('index.json', 'connections.json')}  # 10.0 RC
 ap = argparse.ArgumentParser(); ap.add_argument('zips', nargs='+'); ap.add_argument('--date', required=True); ap.add_argument('--routes', default='')
 ap.add_argument('--cc', required=True); ap.add_argument('--tag', required=True); ap.add_argument('--name', required=True); ap.add_argument('--url', required=True); ap.add_argument('--license', required=True)
 ap.add_argument('--merge', action='store_true', help='routes met een echte dienstregeling uit een andere feed aanvullen met de haltes van dit land (grensroutes)')
@@ -184,6 +186,7 @@ for rid, d in games.items():
         tl.sort(key=lambda x: x['t'][0][1]); n_trips += len(tl)
         trains = next((trains_by[p] for p in TRAINMAP.get(pr, [pr]) if p in trains_by), fallback)
         if A.cc == 'BE' and pr in ('L', 'S', 'P') and not any(p in trains_by for p in ('L', 'S', 'P')): trains = ['nmbs_am08', 'nmbs_am96', 'nmbs_am80']  # NMBS-stoptreinen (niet het materieel van een buitenlandse feed)
+        trains = fix_stock(pr, trains, A.cc, ROUTE_CC.get(rid))  # 10.0 RC: lokaal product nooit met hogesnelheidsmaterieel (tools/import/local_stock100.py)
         lid = f'{pr}-{dirn > 0 and "a" or "b"}{len(lines)}'
         lines.append({'id': lid, 'product': pr, 'label': LABEL_CC.get(A.cc, {}).get(pr) or LABEL.get(pr, pr), 'trains': trains, 'dwell': 60, 'freight': False, 'source': A.tag,
                       'dirs': [{'dir': dirn, 'stops': [sts[k]['id'] for k in ks], 'origin': tl[0]['origin'], 'dest': tl[0]['dest'], 'num': tl[0]['num'], 'trips': tl, **({} if ks[-1] in (0, len(sts) - 1) else {'noCont': True})}]})  # 10.0 noCont: verlaat de route aan de laatste halte (geen spookrit tot de routerand)

@@ -154,7 +154,7 @@ export class TrafficSim {
       let c;
       const holdHere = t.state === 'dwell' || t.doors > 0 || (t.defectUntil && T < t.defectUntil) || t.state === 'ended';
       c = holdHere ? { power: 0, brake: 1 } : aiControl(ctx, t);
-      t.phys.ctl.power = c.power; t.phys.ctl.brake = c.brake; t.phys.ctl.emergency = false;
+      t.phys.ctl.power = c.power; t.phys.ctl.brake = c.brake; t.phys.ctl.emergency = !!c.emergency;
       if (t.boiler) { t.boiler.regulator = c.power; t.boiler.cutoff = 0.25 + 0.5 * c.power; }
     }
     if (t.defectUntil && T < t.defectUntil) { t.phys.ctl.power = 0; }
@@ -254,7 +254,9 @@ export class TrafficSim {
           if (t.player) ready = t.state !== 'dwell' && (stopIdx < 0 || t.served.has(stopIdx)) && (stopIdx < 0 || t.run.stops[stopIdx].dep == null || T >= t.run.stops[stopIdx].dep - 20);
           else ready = !stopsHere || (t.state === 'dwell' && T >= t.dwellUntil - 25) || t.served.has(stopIdx);
           if (t.state === 'dwell' && t.doors > 0 && T < t.dwellUntil - 25) ready = false;
-          if (ready && (!cand || d * (t.sFront - cand.sFront) > 0)) cand = t;
+          // 10.0 RC: bij gelijke positie (meerdere perronsporen, treinen staan aan hun uitrijsein) gaat de langst wachtende voor;
+          // zonder deze volgorde kon een trein telkens overgeslagen worden (Brussel-Zuid: 7 keer na elkaar, > 12 min).
+          if (ready && (!cand || d * (t.sFront - cand.sFront) > 2 || (Math.abs(t.sFront - cand.sFront) <= 2 && t.waitSignal > cand.waitSignal))) cand = t;
         }
         if (cand) ilk.setExit(st, d, cand);
       }
@@ -279,11 +281,18 @@ export class TrafficSim {
     return loops.find(free) || null;
   }
   shouldOvertake(st, d, s) {
-    const vS = Math.min(s.spec.phys.vmax, 160) * 0.85;
+    const vS = Math.min(s.spec.phys.vmax, s.lzbActive ? 200 : 160) * 0.85; // 10.0 RC: zelfde regel als de snelle trein (anders wacht een ICE op een even snelle ICE)
     for (const f of this.trains) {
       if (f === s || f.dir !== d || f.inactive) continue; const gap = d * (s.sFront - f.sFront); if (gap <= 0 || gap > 30000) continue;
       const vF = Math.min(f.spec.phys.vmax, f.lzbActive ? 200 : 160) * 0.85; if (vF < vS * 1.15) continue;
       const stopsF = f.run.stops.some(x => x.station === st.id && !f.served.has(f.run.stops.indexOf(x))); if (stopsF && !s.run.freight) continue;
+      // 10.0 RC: niet wachten op een trein die nog ver weg is of eerst nog (lang) stopt: verwachte aankomst van de snelle trein
+      // hier (rijtijd + 60 s per tussenliggende halte, en nooit vóór het geplande vertrek aan die halte + rijtijd vandaar)
+      // moet binnen 8 min liggen; anders wachtte de trage tot de grens van 15 min (Fulda–Hannover: ICE 12 min in Göttingen).
+      const between = f.run.stops.filter((x, i) => !f.served.has(i) && x.s != null && d * (x.s - f.sFront) > 0 && d * (st.s - x.s) > 0);
+      let eta = gap / (vF / 3.6) + between.length * 60;
+      for (const x of between) if (x.dep != null) eta = Math.max(eta, x.dep - this.time + d * (st.s - x.s) / (vF / 3.6));
+      if (eta > 480) continue;
       const tCatch = gap / ((vF - vS) / 3.6); const distS = vS / 3.6 * tCatch;
       const nextLoop = this.ctx.infra.stations.filter(x => d * (x.s - st.s) > 1000 && x.tracks.some(tr => tr.dir === d && !tr.main)).sort((a, b) => d * (a.s - b.s))[0];
       const toNext = nextLoop ? d * (nextLoop.s - st.s) : 1e9;

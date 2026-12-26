@@ -93,12 +93,18 @@ export function aiControl(ctx, t, opts = {}) {
   // 9.6.2: steilste afdaling binnen de remweg vooruit (niet alleen de huidige helling). Een zware goederentrein die bergop
   // nadert en net vóór het rode sein de afdaling in rijdt, plande anders met te veel remvermogen (Bern–Lausanne, Vauderens).
   const down = 9.81 * Math.max(0, -(t.gradeNow || 0), aheadDown(ctx, t, v)), mRatio = ph.mass > 0 ? Math.min(1, spec.massT * 1000 / ph.mass) : 1;
-  const effDec = Math.max(0.15, spec.serviceDecel * mRatio - down);
-  const bOwn = Math.max(0.12, Math.min(0.55, spec.serviceDecel * 0.6 * mRatio) - down) * (ctx.adhesion < 0.8 ? 0.75 : 1);
+  // 10.0 RC: de ondergrenzen 0,15/0,12 gelden alleen zolang de trein met volle bedrijfsrem ook werkelijk zo veel haalt. Een zware
+  // goederentrein (689 t, 3,5 % bij Ronco Scrivia) haalt netto maar ~0,06 m/s²: dan wordt met 85 % van die echte waarde gepland
+  // (anders begon de AI te laat te remmen en kroop hij door rood). Treinen die genoeg remvermogen hebben, rijden ongewijzigd.
+  // werkelijk maximum van de bedrijfsrem zoals de fysica het levert: luchtrem (pnDecel) + elektrische rem (edMax), begrensd door serviceDecel
+  const edA = ph.edMax && spec.edKN ? ph.edMax(ph.v) / Math.max(1, ph.mass) : 0;
+  const cap = Math.min(spec.serviceDecel * mRatio, (spec.pnDecel ?? spec.serviceDecel) + edA) - down;
+  const effDec = Math.max(Math.min(0.15, Math.max(0.03, cap)), cap);
+  const bOwn = Math.max(Math.min(0.12, Math.max(0.03, cap * 0.85)), Math.min(0.55, spec.serviceDecel * 0.6 * mRatio) - down) * (ctx.adhesion < 0.8 ? 0.75 : 1);
   const A = t.atpAuth, C = A?.curve; // 9.6.1: nooit scherper plannen dan de remcurve van de actieve beveiliging // 9.6.1: bewaakte snelheid van de treinbeveiliging (PZB-curve, LZB, nationaal systeem) – zelfde bron als de HUD
   const vl = Math.max(0, Math.min(opts.vCap ?? currentLimit(ctx, t), A?.cap ?? Infinity) / 3.6 - 0.6);
   const lag = ({ ep: 0.8, P: 2.2, G: 9, R: 2 })[spec.brakeSystem || 'P'] * (ph.c < 0.5 ? 1 : 0.4); // remopbouwtijd
-  let target = vl, areq = 0;
+  let target = vl, areq = 0, stopReq = 0;
   for (const g of (A?.targets?.length ? targetsAhead(ctx, t, opts.range ?? (spec.serviceDecel < 0.6 ? 9000 : 6500)).concat(A.targets) : targetsAhead(ctx, t, opts.range ?? (spec.serviceDecel < 0.6 ? 9000 : 6500)))) {
     const vt = Math.max(0, g.v / 3.6 - (g.v > 0 ? 0.7 : 0));
     const cv = C && g.kind !== 'stop', bPlan = cv ? Math.min(bOwn, C.b) : bOwn;
@@ -108,7 +114,11 @@ export function aiControl(ctx, t, opts = {}) {
     if (vb < target) target = vb;
     if (v > vt) areq = Math.max(areq, (v * v - vt * vt) / (2 * Math.max(dist, 0.5)));
     if (g.v === 0 && g.dist < 0.5 && v < 0.6) return { power: 0, brake: 1 };
+    if (g.v === 0 && g.dist < 300 && v > 0.3) stopReq = Math.max(stopReq, v * v / (2 * Math.max(0.3, g.dist - 0.5)));
   }
+  // 10.0 RC: noodrem als de volle bedrijfsrem gemeten niet volstaat om vóór een stoppunt te stoppen (bv. zware goederentrein op 3,5 %:
+  // de elektrische rem valt bij lage snelheid weg en de G-luchtrem bouwt traag op). Zo doet een echte machinist het ook.
+  if (stopReq > 0 && ph.ctl?.brake >= 0.95 && -(ph.a || 0) < stopReq * 0.95) return { power: 0, brake: 1, emergency: true };
   if (opts.hold) return { power: 0, brake: 1 };
   if (target < 1.0) {
     // eindnadering: kruipen tot het doel

@@ -372,6 +372,19 @@ if C.get('kind') in ('loco', 'pc'):  # 10.0: zijramen van de cabine(s) en machin
     if not WINS:
         for sx in ((1, -1) if NOSE_R else (1,)):
             xc = sx * (xN - 0.55); WINS.append((xc - 0.42, xc + 0.42, BY + 0.55 * H, BY + 0.80 * H))
+# 10.0 RC: overlappende ramen (bv. ICNG: lange raamband + cabinezijraam) gaven een zichzelf snijdende cutter -> EXACT sneed de
+# hele romp weg. Overlap oplossen: het langste raam inkorten (6 cm tussenstijl), zodat een klein cabinezijraam blijft; te smal (< 0,3 m) -> weglaten.
+_ws = []
+for w in sorted((tuple(w) for w in WINS), key=lambda w: w[0]):
+    x0, x1, y0, y1 = w
+    for k_, p_ in enumerate(_ws):
+        if x0 < p_[1] + 0.06 and x1 > p_[0] - 0.06 and y0 < p_[3] and y1 > p_[2]:
+            if (p_[1] - p_[0]) > (x1 - x0) and x0 - 0.06 - p_[0] >= 0.3: _ws[k_] = (p_[0], x0 - 0.06, p_[2], p_[3])  # lange band inkorten
+            else: x0 = max(x0, p_[1] + 0.06)
+    if x1 - x0 >= 0.3: _ws.append((x0, x1, y0, y1))
+    else: print('RW98 WARN raam weggelaten (overlap):', w)
+if len(_ws) != len(WINS) or any(a != tuple(b) for a, b in zip(_ws, sorted((tuple(w) for w in WINS), key=lambda w: w[0]))): print('RW98 ramen gecorrigeerd (overlap):', len(WINS), '->', len(_ws))
+WINS = _ws
 BOOL_OK = True
 
 def side_z(y):
@@ -631,11 +644,19 @@ for lod, (nring, dx) in enumerate((LOD0, (64, 0.8), (24, 3.0))):
         nf0 = len(body_obj.data.polygons); keep = body_obj.data.copy()
         cut = window_cutters(); mod = body_obj.modifiers.new('ramen', 'BOOLEAN'); mod.operation = 'DIFFERENCE'; mod.object = cut; mod.solver = 'EXACT'
         bpy.context.view_layer.objects.active = body_obj; bpy.ops.object.modifier_apply(modifier='ramen'); bpy.data.objects.remove(cut)
-        if len(body_obj.data.polygons) < nf0 * 0.5:  # 10.0: EXACT mislukt (romp grotendeels weg) -> opnieuw met FAST; anders romp zonder openingen
-            print('RW98 WARN boolean EXACT faalde:', nf0, '->', len(body_obj.data.polygons)); body_obj.data = keep.copy()
-            cut = window_cutters(); mod = body_obj.modifiers.new('ramen', 'BOOLEAN'); mod.operation = 'DIFFERENCE'; mod.object = cut; mod.solver = 'FAST'
+        body_obj.data.validate(); ok_ = len(body_obj.data.polygons) >= nf0 * 0.5
+        # 10.0 RC: EXACT kan bij sommige rompen (ICNG) alles wegsnijden; FAST gaf dan een ongeldige mesh die de exporter
+        # weglaat (wagenbak verdwenen). Volgorde: EXACT hole-tolerant -> FAST; na elke poging validate(); anders romp zonder openingen.
+        for solver, tol in (('EXACT', True), ('FAST', False)):
+            if ok_: break
+            print('RW98 WARN boolean faalde:', nf0, '->', len(body_obj.data.polygons), '- opnieuw met', solver, 'hole_tolerant' if tol else '', '(punten samengevoegd)')
+            body_obj.data = keep.copy(); bm_ = bmesh.new(); bm_.from_mesh(body_obj.data)
+            bmesh.ops.remove_doubles(bm_, verts=bm_.verts, dist=1e-4); bmesh.ops.recalc_face_normals(bm_, faces=bm_.faces); bm_.to_mesh(body_obj.data); bm_.free()
+            cut = window_cutters(); mod = body_obj.modifiers.new('ramen', 'BOOLEAN'); mod.operation = 'DIFFERENCE'; mod.object = cut; mod.solver = solver
+            if tol: mod.use_hole_tolerant = True
             bpy.ops.object.modifier_apply(modifier='ramen'); bpy.data.objects.remove(cut)
-            if len(body_obj.data.polygons) < nf0 * 0.5: print('RW98 WARN boolean FAST faalde'); body_obj.data = keep; BOOL_OK = False
+            invalid = body_obj.data.validate(); ok_ = len(body_obj.data.polygons) >= nf0 * 0.5 and not (solver == 'FAST' and invalid)
+        if not ok_: print('RW98 WARN boolean faalde volledig: romp zonder raamopeningen'); body_obj.data = keep; BOOL_OK = False
         else: bpy.data.meshes.remove(keep)
     D = Mesh(); window_details(D, lod); windscreen(D, lod); door_frames(D, lod); roof_equipment(D, lod); underframe(D, lod); gangway(D, lod); coupler(D, lod)
     for i, xb in enumerate(C['bogies']): bogie(D, xb, lod, leading=cabCar and xb == max(C['bogies']))

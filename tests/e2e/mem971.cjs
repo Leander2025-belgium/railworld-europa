@@ -13,7 +13,7 @@ const OUT = process.argv[2] || '.', RND = process.argv[3] || 'webgl2', MIN = +(p
   await ctx.addInitScript((r) => localStorage.setItem('tsd2.settings', JSON.stringify({ profile: 'low', renderer: r, lang: 'nl', voice: false, tutorialSeen: true })), RND);
   const p = await ctx.newPage(); const errs = []; p.on('pageerror', e => errs.push(String(e.message).slice(0, 200)));
   await p.goto(BASE + 'index.html' + (RND === 'webgpu' ? '?gpuOffscreen' : '')); await p.waitForFunction(() => window.__app?.data, null, { timeout: 90000 });
-  await p.evaluate(() => window.__app.start({ mode: 'driver', route: 'koeln-frankfurt', from: 'koln-hbf', dir: 1, trainId: 'ice3', time: 9 * 3600, season: 'summer', weather: 'clear', dynamicWeather: false, difficulty: 'beginner', traffic: true, events: false }));
+  await require('./realice100.cjs').startRealIce(p, { dynamicWeather: false }); // 10.0: echte ICE (gtfs.de), kopmaken in Frankfurt Hbf naar München
   await p.waitForFunction(() => window.__game?.running, null, { timeout: 600000, polling: 1000 }); await p.waitForTimeout(3000);
   const sample = () => p.evaluate(() => { try { globalThis.gc?.(); } catch { } const g = window.__game, m = g.r?.stats?.() || {}; let objs = 0; g.scene?.traverse(() => { objs++; });
     return { route: g.route?.data?.id, leg: g.through?.legIdx ?? null, geo: m.geometries ?? null, tex: m.textures ?? null, objs, conv: g.r?.conv ? { pairs: g.r.conv.pairs.length, made: g.r.conv.count } : undefined,

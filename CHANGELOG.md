@@ -82,6 +82,24 @@ echte GPU of Mac). Details, metingen en eerlijke beperkingen per onderdeel staan
 - Wandelverbindingen tussen nabije stations.
 - Opties met minder overstappen.
 - Bronvermelding in de app.
+- Amsterdam–München loopt over de bestaande speelbare lijnen, via Brussel en Köln.
+- Dezelfde trein die over een routegrens doorrijdt, telt niet als overstap.
+
+**Treindienstleiding – stabiliteit**
+- Drie impasses opgelost. Ze kwamen aan het licht door de echte dienstregelingen:
+  - doorrijdende trein met een uitrijweg vóór het inrijsein;
+  - inhaalwacht terwijl de snelle trein zelf vaststaat;
+  - trein die in de wisselzone verschijnt.
+- Lange reizen van 4 uur: 0 roodseinpassages en 0 lange blokkades.
+- Foute UIC-codes in 6 routebestanden geven geen onmogelijke overstappen meer (overstapgroepen liggen < 3 km uit elkaar).
+- Vier extra oorzaken van lange blokkades (QA RC, 175 routes):
+  - Brussel-Zuid: de langst wachtende trein vertrekt nu eerst wanneer meerdere treinen tegelijk aan hun uitrijsein staan. Vroeger werd één trein 7 keer na elkaar overgeslagen.
+  - Inhalen (Fulda–Hannover): een trage trein wacht alleen als de snelle trein binnen 8 minuten aankomt. De berekening telt nu ook de geplande haltes van de snelle trein mee. Vroeger wachtte de trage trein tot 15 minuten op een ICE die nog 12 minuten in Göttingen stond.
+  - Seinplaatsing: het inrijsein ligt nooit meer vóór het uitrijsein van het vorige station (Magdeburg-Buckau ↔ Hbf, + 1 route). Zo'n bloksectie met negatieve lengte gaf een wederzijdse blokkade.
+  - AI-machinist op steile afdalingen: hij plant met het werkelijke maximum van de bedrijfsrem (luchtrem + elektrische rem − helling), en de oude ondergrenzen gelden alleen nog als de trein die ook echt haalt. Volstaat de volle bedrijfsrem gemeten niet om vóór een stoppunt (< 300 m) te stoppen, dan gebruikt de AI de noodrem. Aanleiding: een goederentrein van 689 t op 3,5 % bij Ronco Scrivia (Milano–Genova) kroop door rood, omdat de elektrische rem bij lage snelheid wegviel en de G-luchtrem traag opbouwde. Andere treinen rijden ongewijzigd: Brussel–Keulen gaf een identieke simulatie.
+  - Bernina: de Bernina Express rijdt met ABe 8/12 Allegra in plaats van Ge 4/4 III + panoramarijtuigen. De Ge 4/4 III rijdt niet op de Berninalijn (7 %, 1000 V DC) en bleef in het spel op de helling staan.
+- Lokale treinen: 367 S-Bahn-, RE-, RB- en Sprinterlijnen in 36 dienstregelingen hadden hogesnelheidsmaterieel gekregen door een terugval in de import. Ze krijgen nu passend regionaal materieel per land (`tools/import/local_stock100.py`, ook in `gtfs_import.py`).
+- Adhesie: 16 treinvarianten van 9.0 hadden een verkeerd berekende adhesieverhouding (trekkracht / gewicht in plaats van het aandeel gewicht op aangedreven assen). Ze stonden daardoor stil op hellingen. Nu erven ze de waarde van hun basistype (`tools/trains90.mjs`).
 
 **Verkeersleiding** (`src/traffic/control100.js`)
 - Aansluitingen bewaken: een trein wacht op een vertraagde aanvoertrein, tot 3, 5 of 10 minuten (de laatste trein van de dag).
@@ -89,6 +107,9 @@ echte GPU of Mac). Details, metingen en eerlijke beperkingen per onderdeel staan
 - Meldingen in het spel en in het dispatcherscherm.
 
 **Overig**
+- NS ICNG: het rijtuigmodel had geen LOD0-carrosserie, omdat overlappende ramen de Blender-boolean braken. Het model is opnieuw gebouwd. De bouwstraat kort overlappende ramen nu in en valt veilig terug. Er is een regressietest bij gekomen (`tests/glbbody100.test.mjs`).
+- HUD: de klimaatchip verschijnt alleen bij mist, met de klimaatregeling uit, of op expertniveau. Zo past de HUD weer op 1024×600.
+- Tests: cj971, seamless100 en mem971 starten de echte ICE uit de gtfs.de-dienstregeling via `tests/e2e/realice100.cjs`. Op de dienstdag rijden de ICE's naar München via Köln Messe/Deutz, dus ze komen pas bij Siegburg/Bonn op de route. sound98 meet langer, omdat de trein in de dichtere echte dienstregeling langer aan het uitrijsein wacht. Geen enkel criterium is versoepeld.
 - Wind in de treinfysica.
 - Cabineklimaat en aanslag op de voorruit.
 - HUD-niveaus.

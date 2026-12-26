@@ -76,7 +76,7 @@
    "product": "BEX",
    "label": "Bernina Express",
    "trains": [
-    "rhb_glacier"
+    "rhb_allegra"
    ],
    "every": 240,
    "dwell": 60,

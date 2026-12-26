@@ -9,7 +9,7 @@ const { chromium } = require('playwright'); const { serve, BASE } = require('./s
   await ctx.addInitScript(() => localStorage.setItem('tsd2.settings', JSON.stringify({ profile: 'low', lang: 'nl', voice: false })));
   const p = await ctx.newPage(); const errs = []; p.on('pageerror', e => errs.push(e.message)); p.on('console', m => { if (m.type() === 'error') errs.push(m.text()); });
   await p.goto(BASE + 'index.html'); await p.waitForFunction(() => window.__app && window.__app.data, null, { timeout: 60000 });
-  await p.evaluate(() => window.__app.start({ mode: 'driver', route: 'koeln-frankfurt', from: 'koln-hbf', dir: 1, trainId: 'ice3', time: 9 * 3600, season: 'summer', weather: 'clear', difficulty: 'beginner', traffic: true, events: false }));
+  await require('./realice100.cjs').startRealIce(p); // 10.0: echte ICE (gtfs.de) die in Frankfurt Hbf kopmaakt naar München
   await p.waitForFunction(() => window.__game && window.__game.running, null, { timeout: 300000, polling: 1000 });
   const st = () => p.evaluate(() => { const g = window.__game, s = g.playerTrain, si = window.__svc ? window.__svc(g) : null; return { route: g.route.data.id, legIdx: g.through?.legIdx ?? null, legs: (g.through?.plan?.legs || []).map(L => ({ id: L.id.slice(0, 90), from: L.from, to: L.to, rev: L.reverseAtStart })), reachable: g.through?.plan?.reachable, playableEnd: g.through?.plan?.playableEnd,
     train: s?.id, dest: s?.run?.dest, lastStop: s?.run?.stops?.at(-1)?.name, throughNext: !!s?.run?.throughNext, start: g.startStation?.name, odo: Math.round(s?.odometer || 0), eIn: s?.phys?.energyIn, pax: s?.pax?.length ?? null, paxD: (s?.pax || []).filter(q => q.d).length, report: g.report ? { stops: g.report.stops.length, startOdo: g.report.startOdo } : null,

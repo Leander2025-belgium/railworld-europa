@@ -68,13 +68,17 @@ export class Infra {
     let sid = 0; const mk = (o) => { const sg = { id: 'S' + (++sid), aspect: 'Hp0', failed: false, hold: false, zs1: false, ...o }; this.signals.push(sg); return sg; };
     for (const d of DIRS) {
       const sts = this.stations.slice().sort((a, b) => d * (a.s - b.s));
-      const main = [];
+      const main = []; let prevExitS = null;
       for (const st of sts) {
-        const entryS = st.s - d * (st.platLen / 2 + 30 + st.maxTrans + 60);
+        let entryS = st.s - d * (st.platLen / 2 + 30 + st.maxTrans + 60);
+        // 10.0 RC: stations dicht op elkaar (Magdeburg-Buckau ↔ Hbf, ...): het inrijsein mag niet vóór het uitrijsein van het
+        // vorige station liggen; anders ontstond een bloksectie met negatieve lengte en blokkeerden treinen elkaar wederzijds.
+        if (prevExitS != null && d * (entryS - prevExitS) < 25) entryS = Math.min(Math.max(prevExitS + d * 25, d > 0 ? -Infinity : st.s + st.platLen / 2 + 10), d > 0 ? st.s - st.platLen / 2 - 10 : Infinity);
         const exitS = st.s + d * (st.platLen / 2 + 22);
         st['entry' + d] = mk({ dir: d, s: entryS, kind: 'entry', station: st, name: 'A' + (d > 0 ? '' : '') });
         st['exits' + d] = {};
         for (const tr of this.tracksOf(st, d)) { const sg = mk({ dir: d, s: exitS, kind: 'exit', station: st, track: tr, lat: tr.lat }); st['exits' + d][tr.no] = sg; tr.exitSignal = sg; }
+        prevExitS = exitS;
       }
       // secties in rijrichting
       const secs = this.sections[d];

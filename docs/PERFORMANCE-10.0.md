@@ -82,3 +82,16 @@ gemelde −46 % / −55 % (niet-deterministische meting) blijft dus behouden. Bi
 worden nog niet alle dynamische objecten via dezelfde lijsten beheerd.
 
 Spreiding tussen twee runs: 0,2 % (zonder deze modus: 1,8 % en meer). De kleine rest komt van het streamen van bomen/LOD's.
+
+## Release candidate 10.0.0-rc.1 (2026-12-25)
+`DET=1 node tests/e2e/stationload100.cjs`, met dezelfde scène en dezelfde 24 camerastanden. De meting is gedaan na alle
+Train Experience 5.0-modellen, de interieur- en cabinekits en Premium Belgium:
+
+| versie | draw calls | driehoeken |
+|---|---|---|
+| 10.0.0-rc.1 | **2545** | **6,08 M** |
+| 9.8 (gemiddelde van 2 runs) | 4421 | 14,05 M |
+
+Resultaat: **−42 % draw calls** en **−57 % driehoeken** tegenover 9.8. De eis was minstens 30 %.
+
+Het zijn tellingen van de renderer (SwiftShader, WebGL2, profiel Hoog). Het zijn geen FPS-metingen op echte hardware.

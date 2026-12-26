@@ -2498,7 +2498,7 @@
      "product": "BEX",
      "label": "Bernina Express",
      "trains": [
-      "rhb_glacier"
+      "rhb_allegra"
      ],
      "every": 240,
      "first": "08:15",

@@ -15,4 +15,5 @@ for r in json.load(open('data/routes/index.json'))['routes']:
 PY
 python3 tools/import/gtfs_import.py "$G/de_fv.zip" "$G/de_rv.zip" --cc DE --date 20270113 --tag gtfs-de --name "gtfs.de (DELFI e.V.)" --url https://gtfs.de/ --license "CC BY 4.0"
 python3 tools/import/gtfs_import.py "$G/be_irail.zip" --cc BE --date 20270113 --tag irail --name "iRail (open data NMBS/SNCB)" --url https://api.irail.be/ --license "open data via iRail (voorwaarden vóór verkoop bevestigen)" --merge
+python3 tools/import/local_stock100.py  # 10.0 RC: lokale producten nooit met hogesnelheidsmaterieel
 node --import ./tests/three-loader.mjs tools/routegen/netplan100.mjs

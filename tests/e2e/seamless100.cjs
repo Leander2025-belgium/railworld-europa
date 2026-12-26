@@ -14,7 +14,7 @@ const { chromium } = require('playwright'); const { serve, SECURE_BASE: BASE } =
   const R = { renderer: rnd };
   try {
     await p.goto(BASE + 'index.html' + (rnd === 'webgpu' ? '?gpuOffscreen' : '')); await p.waitForFunction(() => window.__app && window.__app.data, null, { timeout: 60000 });
-    await p.evaluate(() => window.__app.start({ mode: 'driver', route: 'koeln-frankfurt', from: 'koln-hbf', dir: 1, trainId: 'ice3', time: 9 * 3600, season: 'summer', weather: 'rain', dynamicWeather: false, difficulty: 'beginner', traffic: true, events: false }));
+    await require('./realice100.cjs').startRealIce(p, { weather: 'rain', dynamicWeather: false }); // 10.0: echte ICE (gtfs.de), kopmaken in Frankfurt Hbf naar München
     await p.waitForFunction(() => window.__game && window.__game.running, null, { timeout: 600000, polling: 1000 });
     const st = () => p.evaluate(() => { const g = window.__game, s = g.playerTrain; return { route: g.route.data.id, legIdx: g.through?.legIdx ?? null, train: s?.id, dest: s?.run?.dest, start: g.startStation?.name,
       odo: Math.round(s?.odometer || 0), eIn: s?.phys?.energyIn, pax: s?.pax?.length ?? null, delay: Math.round(s?.delay || 0), stops: g.report?.stops?.length ?? null, time: Math.round(g.time), wx: g.weather.type, wet: +(g.weather.wet || 0).toFixed(2),

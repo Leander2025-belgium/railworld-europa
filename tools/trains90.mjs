@@ -8,7 +8,7 @@ const P = new URL('../data/trains.json', import.meta.url); const D = JSON.parse(
 const get = id => D.trains.find(t => t.id === id);
 const L = (f, carLen) => +f.reduce((s, c) => s + ((carLen && carLen[c]) || D.carLengths[c] || D.carLengths[c + 'R'] || 0), 0).toFixed(1);
 const rep = (c, n) => Array(n).fill(c);
-function mk(base, o) { const b = get(base); const phys = { ...b.phys, ...o.phys }; phys.edKW = Math.min(phys.powerKW, o.phys.edKW ?? phys.powerKW); phys.adhesionRatio = +(phys.tractiveKN / (phys.massT * 9.81)).toFixed(3);
+function mk(base, o) { const b = get(base); const phys = { ...b.phys, ...o.phys }; phys.edKW = Math.min(phys.powerKW, o.phys.edKW ?? phys.powerKW); phys.adhesionRatio = o.phys.adhesionRatio ?? b.phys.adhesionRatio; /* 10.0 RC: aandeel van de massa op aangedreven assen, zoals de basisfamilie (was ten onrechte trekkracht/gewicht) */
   const t = { ...b, ...o, phys, v90: true }; delete t.customLivery; t.lengthM = L(t.formation, t.carLen); return t; }
 const N = [
  mk('ice4', { id: 'lner_azuma', name: 'LNER Azuma (Class 801)', model: 'Hitachi AT300 Class 801, 9 rijtuigen', cat: 'hst', built: 2017, family: 'coradia', cab: 'emu', sound: 'emu', lzb: false,
