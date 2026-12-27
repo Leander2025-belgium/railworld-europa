@@ -35,3 +35,20 @@ test('versie: één bron (package.json) – spel, desktop, platformserver, websi
 test('versie: hub meldt de API-versie apart van de spelversie', async () => {
   const { createHub, APP_VERSION } = await import('../server/hub/hub.mjs'); assert.equal(APP_VERSION, JSON.parse(fs.readFileSync('package.json', 'utf8')).version);
 });
+
+test('10.1 benchmark: soort rendering wordt herkend en het rapport scheidt echte hardware van software/virtueel', async () => {
+  const B = await import('../src/core/benchmark.js'); const R = await import('../tools/bench/report101.mjs');
+  assert.equal(B.classifyGpu('ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero)), SwiftShader driver)'), 'software');
+  assert.equal(B.classifyGpu('llvmpipe (LLVM 17.0.6, 256 bits)'), 'software');
+  assert.equal(B.classifyGpu('Microsoft Basic Render Driver'), 'software');
+  assert.equal(B.classifyGpu('SVGA3D; build: RELEASE'), 'virtual');
+  assert.equal(B.classifyGpu('ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Direct3D11 vs_5_0 ps_5_0)'), 'hardware');
+  assert.equal(B.classifyGpu('apple metal-3 Apple M4 Pro'), 'hardware');
+  assert.equal(B.classifyGpu('?'), 'unknown'); assert.equal(B.classifyGpu(''), 'unknown');
+  const mk = (gpu, fps) => ({ gpu, screen: { w: 1280, h: 720, dpr: 1 }, results: [{ profile: 'm4balanced', renderer: 'webgl2', gpu, stats: { frames: 100, avgFps: fps, low1Fps: fps / 2, p95: 20 }, cpuMs: { p50: 5 } }] });
+  const rows = R.summarize([{ file: 'a', rep: mk('google swiftshader', 1) }, { file: 'b', rep: mk('ANGLE (AMD, Radeon RX 6600)', 90) }]);
+  assert.deepEqual(rows.map(r => r.hw), ['hardware', 'software']);
+  const md = R.toMarkdown(rows, '10.1.0'); assert.match(md, /## echte GPU/); assert.match(md, /## softwarerendering/);
+  assert.doesNotMatch(R.toMarkdown(R.summarize([{ file: 'a', rep: mk('google swiftshader', 1) }])), /## echte GPU/);
+  assert.match(R.toMarkdown(R.summarize([{ file: 'a', rep: mk('google swiftshader', 1) }])), /geen metingen op echte hardware/);
+});

@@ -2,7 +2,7 @@
 // één keer per kwaliteitsprofiel. Meet uitsluitend wat de browser betrouwbaar kan meten: tijd tussen frames (rAF),
 // CPU-tijd van een spelframe, draw calls, driehoeken en JS-heap. Geen GPU-temperatuur of stroomverbruik (niet uitleesbaar).
 // Tijdens de test staan dynamische resolutie, adaptieve kwaliteit en FPS-limiet uit, zodat de profielen eerlijk vergelijkbaar zijn.
-import { _t } from './i18n.js';
+import { _t, trMap } from './i18n.js';
 import { settings, saveSettings, ADAPT, PROFILES } from './settings.js';
 
 export const BENCH = {
@@ -25,6 +25,17 @@ export function benchCsv(rep) {
   for (const r of rep.results || []) (r.ft || []).forEach((ms, i) => rows.push([r.renderer, r.profile, rep.scene || 'route', i, ms.toFixed(2), (r.cpu?.[i] ?? 0).toFixed(2)].join(';')));
   return rows.join('\n') + '\n';
 }
+// 10.1 Benchmark-eerlijkheid: soort rendering uit de adapter-/rendererstring. 'software' = CPU-rasterizer (SwiftShader, llvmpipe,
+// WARP, Basic Render Driver), 'virtual' = gevirtualiseerde GPU (VMware SVGA, VirtualBox, Parallels, virgl/virtio, QEMU, Hyper-V,
+// Apple Paravirtual), anders 'hardware'; onbekend/leeg → 'unknown'. Een software- of virtuele meting is nooit een hardwaretest.
+export function classifyGpu(name) {
+  const s = String(name || '').toLowerCase().trim();
+  if (!s || s === '?' || s === 'webgpu-adapter') return 'unknown';
+  if (/swiftshader|llvmpipe|softpipe|lavapipe|software|microsoft basic render|\bwarp\b|mesa offscreen/.test(s)) return 'software';
+  if (/vmware|svga3d|virtualbox|vbox|parallels|virgl|virtio|qemu|hyper-v|apple paravirtual|red hat|bochs|cirrus/.test(s)) return 'virtual';
+  return 'hardware';
+}
+export const HW_LABEL = trMap({ hardware: 'echte GPU', virtual: 'virtuele GPU (geen hardwaretest)', software: 'softwarerendering (geen hardwaretest)', unknown: 'onbekende adapter' }); /* vertaalt bij het lezen (taalwissel-veilig) */
 // Statistiek over frametijden in ms (pure functie, unit-getest).
 export function frameStats(ms) {
   const a = [...ms].filter(x => Number.isFinite(x) && x > 0).sort((x, y) => x - y), n = a.length;
@@ -70,7 +81,7 @@ export async function runBenchmark(app, opt = {}) {
   const rends = o.renderers || [null], runs = rends.flatMap(rd => o.profiles.map(prof => ({ rd, prof }))); // 9.0: renderervergelijking = zelfde route, poses en profielen per renderer
   const IDX = app.data?.index || [], RI = IDX.find(r => r.id === o.route) || IDX[0]; if (!RI) throw new Error(_t('geen routes geladen'));
   const out = { version: '9.6', kind: 'railworld-benchmark', time: new Date().toISOString(), ua: navigator.userAgent, screen: { w: innerWidth, h: innerHeight, dpr: devicePixelRatio || 1 },
-    route: RI.id, scene: SC ? opt.scene : 'route', sceneLabel: _t((SC || SCENES.route).label), seconds: o.seconds, compare: !!o.renderers, speedKmh: Math.round(o.speed * 3.6), gpu: null, results: [], note: _t('Gemeten in deze browser op dit apparaat; rAF is begrensd op de verversingsfrequentie van het scherm.') };
+    route: RI.id, scene: SC ? opt.scene : 'route', sceneLabel: SC ? _t(SC.label) : RI.id === 'koeln-frankfurt' ? _t(SCENES.route.label) : _t('Camerarit') + ' ' + (RI.name || RI.id), seconds: o.seconds, compare: !!o.renderers, speedKmh: Math.round(o.speed * 3.6), gpu: null, results: [], note: _t('Gemeten in deze browser op dit apparaat; rAF is begrensd op de verversingsfrequentie van het scherm.') };
   try {
     for (let i = 0; i < runs.length; i++) {
       const { rd, prof } = runs[i], tag = (rd ? rd.toUpperCase() + ' · ' : '') + _t('Profiel') + ' ' + prof; prog(i / runs.length, `${tag}: ${_t('laden…')}`);
@@ -99,10 +110,10 @@ export async function runBenchmark(app, opt = {}) {
           if ((ft.length & 15) === 0) { const I = g.r.stats(); calls += I.calls; tris += I.triangles; nInfo++; }
           if (t >= o.warmup + o.seconds) { app.onFrame = null; done(); } else prog((i + Math.min(1, (t - o.warmup) / o.seconds)) / runs.length, `${tag}: ${Math.ceil(o.warmup + o.seconds - t)} s`); };
       });
-      if (!out.gpu) { out.gpu = g.r.gpuName(); out.renderer = g.r.backend; }
+      if (!out.gpu) { out.gpu = g.r.gpuName(); out.renderer = g.r.backend; out.hwClass = classifyGpu(out.gpu); }
       const cs = frameStats(cpu), heap1 = performance.memory?.usedJSHeapSize || null;
       const B = (typeof window !== 'undefined' && window.__backend) || {};
-      out.results.push({ profile: prof, renderer: g.r.backend, requested: rd || settings.renderer || 'auto', fallback: rd && g.r.backend !== rd ? (B.fallback || 'terugval') : null, gpu: g.r.gpuName(), stats: frameStats(ft), cpuMs: { p50: cs.p50 ?? null, p95: cs.p95 ?? null }, drawCalls: nInfo ? Math.round(calls / nInfo) : null, triangles: nInfo ? Math.round(tris / nInfo) : null,
+      out.results.push({ profile: prof, renderer: g.r.backend, requested: rd || settings.renderer || 'auto', fallback: rd && g.r.backend !== rd ? (B.fallback || 'terugval') : null, gpu: g.r.gpuName(), hwClass: classifyGpu(g.r.gpuName()), stats: frameStats(ft), cpuMs: { p50: cs.p50 ?? null, p95: cs.p95 ?? null }, drawCalls: nInfo ? Math.round(calls / nInfo) : null, triangles: nInfo ? Math.round(tris / nInfo) : null,
         heapMB: heap1 ? Math.round(heap1 / 1048576) : null, heapGrowMB: heap0 && heap1 ? Math.round((heap1 - heap0) / 1048576) : null, chunks: g.world?.chunks?.size ?? null, pixelRatio: +g.r.renderer.getPixelRatio().toFixed(2), distanceKm: SC ? 0 : +((o.speed * o.seconds) / 1000).toFixed(1), ft: ft.map(x => +x.toFixed(2)), cpu: cpu.map(x => +x.toFixed(2)),
         gpuMem: { geometries: g.r.stats().geometries ?? null, textures: g.r.stats().textures ?? null }, ...(o.deterministic ? { deterministic: true, poses } : {}) });
     }
@@ -117,7 +128,7 @@ export async function runBenchmark(app, opt = {}) {
 // Leesbare samenvatting voor in het spel (HTML-tabel).
 export function benchTable(rep) {
   const rows = rep.results.map(r => `<tr><td>${rep.compare ? `${r.renderer === 'webgpu' ? 'WebGPU' : 'WebGL2'}${r.fallback ? _t(' ⚠ (terugval van ') + r.requested + ')' : ''} · ` : ''}${r.profile}</td><td>${r.stats.avgFps ?? '–'}</td><td>${r.stats.low1Fps ?? '–'}</td><td>${r.stats.p50 ?? '–'} / ${r.stats.p95 ?? '–'} / ${r.stats.p99 ?? '–'}</td><td>${r.cpuMs.p50 ?? '–'}</td><td>${r.drawCalls ?? '–'}</td><td>${r.heapMB ?? '–'}</td></tr>`).join('');
-  const rec = rep.recommend60; return `<p class="small muted">${rep.gpu || ''} · ${rep.screen.w}×${rep.screen.h} @${rep.screen.dpr}x · ${rep.sceneLabel || ("route " + rep.route)} · ${_t('{s} s per profiel', { s: rep.seconds })}</p>
+  const rec = rep.recommend60; const hw = rep.hwClass || classifyGpu(rep.gpu); return `${hw === 'software' || hw === 'virtual' ? `<p class="bad">⚠ ${HW_LABEL[hw]}: ${_t('deze cijfers zeggen niets over echte grafische kaarten.')}</p>` : ''}<p class="small muted">${rep.gpu || ''} (${HW_LABEL[hw]}) · ${rep.screen.w}×${rep.screen.h} @${rep.screen.dpr}x · ${rep.sceneLabel || ("route " + rep.route)} · ${_t('{s} s per profiel', { s: rep.seconds })}</p>
     <table class="bench"><tr><th>${_t('Profiel')}</th><th>${_t('Gem. FPS')}</th><th>${_t('1%-low')}</th><th>${_t('Frametijd p50/p95/p99 ms')}</th><th>${_t('CPU ms')}</th><th>${_t('Draw calls')}</th><th>${_t('Heap MB')}</th></tr>${rows}</table>
     ${(rep.rendererCompare || []).length ? `<h3>${_t('WebGPU vs WebGL2')}</h3><table class="bench"><tr><th>${_t('Profiel')}</th><th>${_t('WebGPU gem./1%-low')}</th><th>${_t('WebGL2 gem./1%-low')}</th><th>${_t('Verhouding')}</th></tr>${rep.rendererCompare.map(c => `<tr><td>${c.profile}</td><td>${c.webgpu.avgFps} / ${c.webgpu.low1Fps}</td><td>${c.webgl2.avgFps} / ${c.webgl2.low1Fps}</td><td>${c.fpsRatio ?? '–'}×</td></tr>`).join('')}</table>` : rep.compare ? '<p class="small">' + _t('⚠ Geen volledige vergelijking: één van beide renderers kon niet starten (zie terugval in de tabel).') + '</p>' : ''}
     <p>${rec ? (rec.fps ? `${_t('Advies:')} <b>${rec.profile}</b>${rec.renderer && rep.compare ? ' ' + _t('met') + ' ' + (rec.renderer === 'webgpu' ? 'WebGPU' : 'WebGL2') : ''} ${_t('haalt stabiel {fps} FPS op dit apparaat.', { fps: rec.fps })}` : `${_t('Geen profiel haalt 30 FPS stabiel; lichtste profiel:')} <b>${rec.profile}</b>.`) : ''}</p>`;

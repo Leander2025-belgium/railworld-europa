@@ -1736,5 +1736,11 @@
  "Brussel – Fretin – TGV Haute-Picardie – Paris": "Bruxelles – Fretin – TGV Haute-Picardie – Paris",
  "Perpignan – Perthustunnel – Figueres – Girona – Barcelona": "Perpignan – tunnel du Perthus – Figueres – Gérone – Barcelone",
  "Figueres Vilafant – Girona – Barcelona Sants (LAV)": "Figueres Vilafant – Gérone – Barcelone Sants (LGV)",
- "Paris – Lyon Part-Dieu – Avignon TGV – Marseille": "Paris – Lyon Part-Dieu – Avignon TGV – Marseille"
+ "Paris – Lyon Part-Dieu – Avignon TGV – Marseille": "Paris – Lyon Part-Dieu – Avignon TGV – Marseille",
+ "echte GPU": "GPU réel",
+ "virtuele GPU (geen hardwaretest)": "GPU virtuel (pas un test matériel)",
+ "softwarerendering (geen hardwaretest)": "rendu logiciel (pas un test matériel)",
+ "onbekende adapter": "adaptateur inconnu",
+ "deze cijfers zeggen niets over echte grafische kaarten.": "ces chiffres ne disent rien sur de vraies cartes graphiques.",
+ "Camerarit": "Trajet caméra"
 }
