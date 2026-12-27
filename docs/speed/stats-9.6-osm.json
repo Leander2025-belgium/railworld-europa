@@ -449,6 +449,16 @@
   "meanKmh": 137,
   "osmPct": 0
  },
+ "figueres-barcelona": {
+  "km": 131.8,
+  "changes": 46,
+  "perHundredKm": 34.9,
+  "zonesUnder1km": 20,
+  "belowNominalPct": 72.5,
+  "idealMin": 41.7,
+  "meanKmh": 189,
+  "osmPct": 72.7
+ },
  "firenze-roma": {
   "km": 270.7,
   "changes": 134,
@@ -941,12 +951,12 @@
  },
  "london-lille": {
   "km": 267.4,
-  "changes": 116,
-  "perHundredKm": 43.4,
-  "zonesUnder1km": 53,
-  "belowNominalPct": 34.8,
-  "idealMin": 69.2,
-  "meanKmh": 232,
+  "changes": 91,
+  "perHundredKm": 34,
+  "zonesUnder1km": 42,
+  "belowNominalPct": 50.1,
+  "idealMin": 76.9,
+  "meanKmh": 209,
   "osmPct": 57.5
  },
  "london-newport": {

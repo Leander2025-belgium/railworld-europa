@@ -1,7 +1,7 @@
 {
- "london-lille": {
-  "ways": 854,
-  "zones": 39,
-  "coveragePct": 57.5
+ "figueres-barcelona": {
+  "ways": 467,
+  "zones": 25,
+  "coveragePct": 72.7
  }
 }
