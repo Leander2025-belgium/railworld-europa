@@ -14454,6 +14454,69 @@
     "St Pancras International": "London St Pancras International",
     "Calais - Fréthun": "Calais-Fréthun"
    }
+  },
+  {
+   "id": "figueres-barcelona",
+   "name": "Figueres Vilafant – Girona – Barcelona Sants (LAV)",
+   "line": "Línea de alta velocidad Madrid–Barcelona–Frontera francesa",
+   "country": "ES",
+   "cc": "ES",
+   "classes": [
+    "standard_gauge",
+    "unknown"
+   ],
+   "via": [
+    "Figueres Vilafant",
+    "Girona",
+    "Barcelona - Sants"
+   ],
+   "majors": [
+    "Figueres Vilafant",
+    "Girona",
+    "Barcelona - Sants"
+   ],
+   "vmax": 300,
+   "sections": [],
+   "electrification": "25 kV 50 Hz",
+   "protection": "ETCS L1",
+   "defaultTrain": "tgv_duplex",
+   "maxGrade": 0.02,
+   "minSpacing": 3000,
+   "lines": [
+    {
+     "id": "IC",
+     "product": "IC",
+     "label": "AVE / TGV",
+     "trains": [
+      "tgv_duplex",
+      "renfe_s103"
+     ],
+     "every": 60,
+     "first": "05:40",
+     "last": "22:10",
+     "stops": "major",
+     "num": 102401,
+     "dwell": 90
+    }
+   ],
+   "v90": true,
+   "v90b": true,
+   "v101": true,
+   "rename": {
+    "Barcelona - Sants": "Barcelona Sants"
+   },
+   "stations": [
+    {
+     "name": "Figueres Vilafant"
+    },
+    {
+     "name": "Girona"
+    },
+    {
+     "name": "Barcelona Sants",
+     "osm": "Barcelona - Sants"
+    }
+   ]
   }
  ]
 }

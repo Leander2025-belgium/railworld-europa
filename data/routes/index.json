@@ -28402,6 +28402,52 @@
      "cat": 3
     }
    ]
+  },
+  {
+   "id": "figueres-barcelona",
+   "name": "Figueres Vilafant – Girona – Barcelona Sants (LAV)",
+   "country": "ES",
+   "electrification": "25 kV 50 Hz",
+   "minPlatform": 400,
+   "countries": [
+    "ES"
+   ],
+   "km": 128.3,
+   "stations": 3,
+   "tunnels": 13,
+   "bridges": 17,
+   "minElev": 24,
+   "maxElev": 234,
+   "from": "Figueres Vilafant",
+   "to": "Barcelona Sants",
+   "narrow": false,
+   "protection": "ETCS L1",
+   "sizeKB": 1703,
+   "tutorial": null,
+   "defaultTrain": "tgv_duplex",
+   "start": [
+    {
+     "id": "figueres-vilafant",
+     "name": "Figueres Vilafant",
+     "lat": 42.264769,
+     "lon": 2.94268,
+     "cat": 3
+    },
+    {
+     "id": "girona",
+     "name": "Girona",
+     "lat": 41.97918,
+     "lon": 2.815796,
+     "cat": 3
+    },
+    {
+     "id": "barcelona-sants",
+     "name": "Barcelona Sants",
+     "lat": 41.379153,
+     "lon": 2.139777,
+     "cat": 3
+    }
+   ]
   }
  ]
 }

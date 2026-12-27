@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-27T21:57:27.864Z",
+ "generated": "2026-12-27T22:07:37.167Z",
  "note": "Doorlopende reizen: één tracé over meerdere routebestanden, gecontroleerd door tools/routegen/journeys.mjs",
  "journeys": [
   {
@@ -5589,6 +5589,230 @@
    ],
    "tunnels": 31,
    "bridges": 48
+  },
+  {
+   "id": "reis:paris-marseille",
+   "journey": true,
+   "name": "Paris – Lyon Part-Dieu – Avignon TGV – Marseille",
+   "country": "FR",
+   "from": "Gare de Lyon",
+   "to": "Marseille Saint-Charles",
+   "narrow": false,
+   "minElev": 2,
+   "maxElev": 485,
+   "minPlatform": 320,
+   "start": [
+    {
+     "id": "gare-de-lyon",
+     "name": "Gare de Lyon",
+     "lat": 48.8444,
+     "lon": 2.374137,
+     "cat": 3
+    },
+    {
+     "id": "maisons-alfort-alfortville",
+     "name": "Maisons-Alfort - Alfortville",
+     "lat": 48.80227,
+     "lon": 2.426333,
+     "cat": 2
+    },
+    {
+     "id": "villeneuve-saint-georges",
+     "name": "Villeneuve-Saint-Georges",
+     "lat": 48.730033,
+     "lon": 2.446524,
+     "cat": 2
+    },
+    {
+     "id": "brunoy",
+     "name": "Brunoy",
+     "lat": 48.69933,
+     "lon": 2.506725,
+     "cat": 2
+    },
+    {
+     "id": "lieusaint-moissy",
+     "name": "Lieusaint - Moissy",
+     "lat": 48.628335,
+     "lon": 2.569888,
+     "cat": 2
+    },
+    {
+     "id": "le-creusot-tgv-montceau-montchanin",
+     "name": "Le Creusot TGV (Montceau - Montchanin)",
+     "lat": 46.765282,
+     "lon": 4.499931,
+     "cat": 2
+    },
+    {
+     "id": "macon-loche-tgv",
+     "name": "Mâcon-Loché-TGV",
+     "lat": 46.282805,
+     "lon": 4.778363,
+     "cat": 2
+    },
+    {
+     "id": "sathonay-rillieux",
+     "name": "Sathonay-Rillieux",
+     "lat": 45.820119,
+     "lon": 4.875568,
+     "cat": 2
+    },
+    {
+     "id": "lyon-part-dieu",
+     "name": "Lyon Part-Dieu",
+     "lat": 45.760588,
+     "lon": 4.86016,
+     "cat": 3
+    },
+    {
+     "id": "venissieux",
+     "name": "Vénissieux",
+     "lat": 45.705042,
+     "lon": 4.888187,
+     "cat": 2
+    },
+    {
+     "id": "saint-priest",
+     "name": "Saint-Priest",
+     "lat": 45.686365,
+     "lon": 4.934636,
+     "cat": 2
+    },
+    {
+     "id": "valence-tgv-sud-rhone-alpes",
+     "name": "Valence TGV Sud Rhône-Alpes",
+     "lat": 44.991949,
+     "lon": 4.978773,
+     "cat": 3
+    },
+    {
+     "id": "avignon-tgv",
+     "name": "Avignon TGV",
+     "lat": 43.921742,
+     "lon": 4.786157,
+     "cat": 3
+    },
+    {
+     "id": "aix-en-provence-tgv",
+     "name": "Aix-en-Provence TGV",
+     "lat": 43.455089,
+     "lon": 5.317217,
+     "cat": 3
+    },
+    {
+     "id": "marseille-saint-charles",
+     "name": "Marseille Saint-Charles",
+     "lat": 43.303449,
+     "lon": 5.381146,
+     "cat": 3
+    }
+   ],
+   "electrification": "25 kV 50 Hz",
+   "protection": "TVM 430 / KVB",
+   "countries": [
+    "FR"
+   ],
+   "defaultTrain": "tgv_duplex",
+   "segments": [
+    {
+     "route": "paris-lyon",
+     "from": null,
+     "to": "lyon-part-dieu"
+    },
+    {
+     "route": "lyon-marseille",
+     "from": "lyon-part-dieu",
+     "to": null
+    }
+   ],
+   "km": 754.2,
+   "stations": 15,
+   "gauge": 1.435,
+   "junctions": [
+    {
+     "at": "lyon-part-dieu",
+     "maxStepM": 2,
+     "turnDeg": 6,
+     "kink60mDeg": 1.3
+    }
+   ],
+   "tunnels": 13,
+   "bridges": 58
+  },
+  {
+   "id": "reis:perpignan-barcelona",
+   "journey": true,
+   "name": "Perpignan – Perthustunnel – Figueres – Girona – Barcelona",
+   "country": "FR",
+   "from": "Gare de Perpignan",
+   "to": "Barcelona Sants",
+   "narrow": false,
+   "minElev": 24,
+   "maxElev": 234,
+   "minPlatform": 400,
+   "start": [
+    {
+     "id": "gare-de-perpignan",
+     "name": "Gare de Perpignan",
+     "lat": 42.696176,
+     "lon": 2.879093,
+     "cat": 3
+    },
+    {
+     "id": "figueres-vilafant",
+     "name": "Figueres Vilafant",
+     "lat": 42.264608,
+     "lon": 2.94243,
+     "cat": 3
+    },
+    {
+     "id": "girona",
+     "name": "Girona",
+     "lat": 41.97918,
+     "lon": 2.815796,
+     "cat": 3
+    },
+    {
+     "id": "barcelona-sants",
+     "name": "Barcelona Sants",
+     "lat": 41.379153,
+     "lon": 2.139777,
+     "cat": 3
+    }
+   ],
+   "electrification": "25 kV 50 Hz",
+   "protection": "ETCS L1",
+   "countries": [
+    "FR",
+    "ES"
+   ],
+   "defaultTrain": "tgv_duplex",
+   "segments": [
+    {
+     "route": "perpignan-figueres",
+     "from": null,
+     "to": "figueres-vilafant"
+    },
+    {
+     "route": "figueres-barcelona",
+     "from": "figueres-vilafant",
+     "to": null
+    }
+   ],
+   "km": 184.8,
+   "stations": 4,
+   "gauge": 1.435,
+   "junctions": [
+    {
+     "at": "figueres-vilafant",
+     "maxStepM": 2,
+     "turnDeg": 6.6,
+     "kink60mDeg": 1.6
+    }
+   ],
+   "tunnels": 18,
+   "bridges": 23
   }
  ],
  "rejected": [

@@ -1,0 +1,424 @@
+{
+ "generated": "2026-12-27",
+ "graph": {
+  "files": 16,
+  "edges": 506803,
+  "nodes": 339838,
+  "km": 380748,
+  "components": 3303,
+  "largestPct": 94.2,
+  "afterSnap15": {
+   "merged": 2013,
+   "components": 3109,
+   "largestPct": 94.3
+  },
+  "componentsOver50km": 74,
+  "crossBorderNodes": {
+   "AT–DE": 16,
+   "AT–CH": 3,
+   "AT–IT": 5,
+   "AT–CZ": 10,
+   "AT–HU": 2,
+   "BE–FR": 11,
+   "BE–NL": 13,
+   "BE–DE": 3,
+   "BE–FR–LU": 2,
+   "BE–LU": 13,
+   "CH–FR": 38,
+   "CH–DE": 85,
+   "CH–IT": 14,
+   "CZ–DE": 15,
+   "CZ–PL": 56,
+   "DE–FR": 65,
+   "DE–LU": 27,
+   "DE–NL": 17,
+   "DE–DK": 3,
+   "DE–PL": 221,
+   "DK–SE": 763,
+   "ES–FR": 10,
+   "FR–XM": 2,
+   "FR–IT": 4,
+   "FR–LU": 16,
+   "GB–XM": 2
+  },
+  "duplicateEdges": 21474,
+  "deadEnds": 11500
+ },
+ "links": [
+  {
+   "a": "Oostende",
+   "b": "Brussel-Zuid",
+   "journey": "reis:oostende-frankfurt",
+   "route": "oostende-brussel",
+   "planner": {
+    "changes": 0,
+    "min": 70,
+    "routes": [
+     "oostende-brussel"
+    ]
+   },
+   "status": "doorgaand"
+  },
+  {
+   "a": "Brussel-Zuid",
+   "b": "Amsterdam Centraal",
+   "journey": "reis:oostende-amsterdam",
+   "route": null,
+   "planner": {
+    "changes": 3,
+    "min": 240,
+    "routes": [
+     "brussel-antwerpen",
+     "antwerpen-rotterdam",
+     "rotterdam-amsterdam"
+    ]
+   },
+   "status": "doorgaand"
+  },
+  {
+   "a": "Den Haag HS",
+   "b": "Rotterdam Centraal",
+   "journey": "reis:oostende-amsterdam",
+   "route": "rotterdam-amsterdam",
+   "planner": {
+    "changes": 0,
+    "min": 17,
+    "routes": [
+     "rotterdam-amsterdam"
+    ]
+   },
+   "status": "doorgaand"
+  },
+  {
+   "a": "Amsterdam Centraal",
+   "b": "Oberhausen Hbf",
+   "journey": "reis:amsterdam-koeln",
+   "route": null,
+   "planner": {
+    "changes": 1,
+    "min": 126,
+    "routes": [
+     "amsterdam-arnhem",
+     "arnhem-duisburg"
+    ]
+   },
+   "status": "doorgaand"
+  },
+  {
+   "a": "Brussel-Zuid",
+   "b": "Köln Hbf",
+   "journey": null,
+   "route": "brussel-koeln",
+   "planner": {
+    "changes": 0,
+    "min": 128,
+    "routes": [
+     "brussel-koeln"
+    ]
+   },
+   "status": "doorgaand"
+  },
+  {
+   "a": "Köln Hbf",
+   "b": "Frankfurt (Main) Hbf",
+   "journey": null,
+   "route": "koeln-frankfurt",
+   "planner": {
+    "changes": 1,
+    "min": 105,
+    "routes": [
+     "koeln-au",
+     "koeln-frankfurt"
+    ]
+   },
+   "status": "doorgaand"
+  },
+  {
+   "a": "Frankfurt (Main) Hbf",
+   "b": "Basel SBB",
+   "journey": null,
+   "route": null,
+   "planner": {
+    "changes": 5,
+    "min": 463,
+    "routes": [
+     "frankfurt-nuernberg",
+     "wuerzburg-stuttgart",
+     "karlsruhe-stuttgart",
+     "karlsruhe-basel",
+     "basel-verbindungsbahn"
+    ]
+   },
+   "status": "met echte overstap"
+  },
+  {
+   "a": "Hamburg Hauptbahnhof",
+   "b": "München Hauptbahnhof",
+   "journey": null,
+   "route": null,
+   "planner": {
+    "changes": 2,
+    "min": 428,
+    "routes": [
+     "hamburg-berlin",
+     "nuernberg-erfurt",
+     "nuernberg-muenchen"
+    ]
+   },
+   "status": "met echte overstap"
+  },
+  {
+   "a": "Frankfurt (Main) Hbf",
+   "b": "München Hauptbahnhof",
+   "journey": null,
+   "route": null,
+   "planner": {
+    "changes": 1,
+    "min": 243,
+    "routes": [
+     "frankfurt-nuernberg",
+     "nuernberg-muenchen"
+    ]
+   },
+   "status": "met echte overstap"
+  },
+  {
+   "a": "Berlin Hauptbahnhof",
+   "b": "Praha hlavní nádraží",
+   "journey": "reis:berlin-praha",
+   "route": null,
+   "planner": {
+    "changes": 3,
+    "min": 337,
+    "routes": [
+     "berlin-dresden",
+     "dresden-decin",
+     "praha-decin"
+    ]
+   },
+   "status": "doorgaand"
+  },
+  {
+   "a": "Berlin Hauptbahnhof",
+   "b": "Warszawa Centralna",
+   "journey": null,
+   "route": null,
+   "planner": null,
+   "status": "geen verbinding"
+  },
+  {
+   "a": "Paris Nord",
+   "b": "Brussel-Zuid",
+   "journey": "reis:paris-brussel",
+   "route": null,
+   "planner": {
+    "changes": 1,
+    "min": 121,
+    "routes": [
+     "paris-lille",
+     "brussel-lille"
+    ]
+   },
+   "status": "doorgaand"
+  },
+  {
+   "a": "Gare de Lyon",
+   "b": "Marseille Saint-Charles",
+   "journey": "reis:paris-marseille",
+   "route": null,
+   "planner": {
+    "changes": 1,
+    "min": 286,
+    "routes": [
+     "paris-lyon",
+     "lyon-marseille"
+    ]
+   },
+   "status": "doorgaand"
+  },
+  {
+   "a": "Paris Gare de l'Est",
+   "b": "Offenburg",
+   "journey": null,
+   "route": null,
+   "planner": null,
+   "status": "geen verbinding"
+  },
+  {
+   "a": "Gare de Lyon",
+   "b": "Barcelona Sants",
+   "journey": null,
+   "route": null,
+   "planner": null,
+   "status": "geen verbinding"
+  },
+  {
+   "a": "Figueres Vilafant",
+   "b": "Barcelona Sants",
+   "journey": "reis:perpignan-barcelona",
+   "route": "figueres-barcelona",
+   "planner": {
+    "changes": 0,
+    "min": 43,
+    "routes": [
+     "figueres-barcelona"
+    ]
+   },
+   "status": "doorgaand"
+  },
+  {
+   "a": "Gare de Perpignan",
+   "b": "Barcelona Sants",
+   "journey": "reis:perpignan-barcelona",
+   "route": null,
+   "planner": {
+    "changes": 1,
+    "min": 103,
+    "routes": [
+     "perpignan-figueres",
+     "figueres-barcelona"
+    ]
+   },
+   "status": "doorgaand"
+  },
+  {
+   "a": "Zürich HB",
+   "b": "Basel SBB",
+   "journey": null,
+   "route": "basel-zuerich",
+   "planner": {
+    "changes": 0,
+    "min": 85,
+    "routes": [
+     "basel-zuerich"
+    ]
+   },
+   "status": "doorgaand"
+  },
+  {
+   "a": "Zürich HB",
+   "b": "Milano Centrale",
+   "journey": null,
+   "route": null,
+   "planner": {
+    "changes": 1,
+    "min": 235,
+    "routes": [
+     "zuerich-arth-goldau",
+     "gotthard-basis"
+    ]
+   },
+   "status": "met echte overstap"
+  },
+  {
+   "a": "München Hauptbahnhof",
+   "b": "Wien Hauptbahnhof",
+   "journey": "reis:muenchen-wien",
+   "route": null,
+   "planner": {
+    "changes": 1,
+    "min": 293,
+    "routes": [
+     "muenchen-salzburg",
+     "salzburg-wien"
+    ]
+   },
+   "status": "doorgaand"
+  },
+  {
+   "a": "Wien Hauptbahnhof",
+   "b": "Budapest-Kelenföld",
+   "journey": null,
+   "route": "wien-budapest",
+   "planner": {
+    "changes": 0,
+    "min": 174,
+    "routes": [
+     "wien-budapest"
+    ]
+   },
+   "status": "doorgaand"
+  },
+  {
+   "a": "Innsbruck Hauptbahnhof",
+   "b": "Verona Porta Nuova",
+   "journey": null,
+   "route": null,
+   "planner": {
+    "changes": 1,
+    "min": 253,
+    "routes": [
+     "innsbruck-brenner",
+     "verona-brennero"
+    ]
+   },
+   "status": "met echte overstap"
+  },
+  {
+   "a": "Milano Centrale",
+   "b": "Roma Termini",
+   "journey": null,
+   "route": null,
+   "planner": {
+    "changes": 2,
+    "min": 351,
+    "routes": [
+     "milano-bologna",
+     "bologna-firenze",
+     "firenze-roma"
+    ]
+   },
+   "status": "met echte overstap"
+  },
+  {
+   "a": "London St Pancras International",
+   "b": "Brussel-Zuid",
+   "journey": "reis:london-brussel",
+   "route": null,
+   "planner": {
+    "changes": 1,
+    "min": 190,
+    "routes": [
+     "london-lille",
+     "brussel-lille"
+    ]
+   },
+   "status": "doorgaand"
+  },
+  {
+   "a": "London St Pancras International",
+   "b": "Paris Nord",
+   "journey": "reis:london-paris",
+   "route": null,
+   "planner": {
+    "changes": 1,
+    "min": 161,
+    "routes": [
+     "london-lille",
+     "paris-lille"
+    ]
+   },
+   "status": "doorgaand"
+  },
+  {
+   "a": "Amsterdam Centraal",
+   "b": "London St Pancras International",
+   "journey": "reis:amsterdam-london",
+   "route": null,
+   "planner": {
+    "changes": 6,
+    "min": 499,
+    "routes": [
+     "rotterdam-amsterdam",
+     "antwerpen-rotterdam",
+     "brussel-antwerpen",
+     "brussel-lille",
+     "london-lille"
+    ]
+   },
+   "status": "doorgaand"
+  }
+ ],
+ "routes": 182,
+ "journeys": 24
+}

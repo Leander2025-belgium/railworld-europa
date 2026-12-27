@@ -53,6 +53,8 @@ const PRESETS = [
   ['paris-london', 'Paris Nord – Lille-Europe – Kanaaltunnel – London St Pancras', [['paris-lille', null, 'lille-europe'], ['london-lille', 'lille-europe', null]]],
   ['amsterdam-london', 'Amsterdam – Rotterdam – Antwerpen – Brussel – Lille – Kanaaltunnel – London', [['rotterdam-amsterdam', null, 'rotterdam-centraal'], ['antwerpen-rotterdam', 'rotterdam-centraal', 'antwerpen-centraal'], ['brussel-antwerpen', 'antwerpen-centraal', 'brussel-zuid'], ['brussel-lille', 'brussel-zuid', 'lille-europe'], ['london-lille', 'lille-europe', null]]],
   ['london-amsterdam', 'London – Kanaaltunnel – Lille – Brussel – Antwerpen – Rotterdam – Amsterdam', [['london-lille', null, 'lille-europe'], ['brussel-lille', 'lille-europe', 'brussel-zuid'], ['brussel-antwerpen', 'brussel-zuid', 'antwerpen-centraal'], ['antwerpen-rotterdam', 'antwerpen-centraal', 'rotterdam-centraal'], ['rotterdam-amsterdam', 'rotterdam-centraal', null]]],
+  ['paris-marseille', 'Paris – Lyon Part-Dieu – Avignon TGV – Marseille', [['paris-lyon', null, 'lyon-part-dieu'], ['lyon-marseille', 'lyon-part-dieu', null]]],
+  ['perpignan-barcelona', 'Perpignan – Perthustunnel – Figueres – Girona – Barcelona', [['perpignan-figueres', null, 'figueres-vilafant'], ['figueres-barcelona', 'figueres-vilafant', null]]],
   ['basel-chur', 'Basel – Zürich – Chur', [['basel-zuerich', null, 'zurich-hauptbahnhof'], ['zuerich-chur', 'zurich-hb', null]]],
 ];
 const out = [], rejected = [];

@@ -46,3 +46,13 @@ test('doorgaande Eurostar-reizen London ↔ Brussel/Paris/Amsterdam en Brussel �
   assert.ok(by['reis:london-brussel'].km > 365 && by['reis:london-brussel'].km < 385, 'London–Brussel ≈ 374 km');
   assert.ok(!js.some(j => j.segments.some((s, k) => k && s.route === 'paris-lille' && j.segments[k - 1].route === 'brussel-lille')), 'geen Brussel–Paris met kopmaken in Lille-Europe');
 });
+
+test('10.1 nieuwe schakels: figueres-barcelona over de LAV (alleen LAV-stations), reizen Perpignan–Barcelona en Paris–Marseille', () => {
+  const d = J('data/routes/figueres-barcelona.json'); assert.deepEqual(d.stations.map(s => s.name), ['Figueres Vilafant', 'Girona', 'Barcelona Sants']);
+  const R = new Route(d); assert.ok(R.L > 125000 && R.L < 140000, 'Figueres–Barcelona ≈ 131 km: ' + R.L);
+  const js = Object.fromEntries(J('data/routes/journeys.json').journeys.map(j => [j.id, j]));
+  assert.deepEqual(js['reis:perpignan-barcelona'].segments.map(s => s.route), ['perpignan-figueres', 'figueres-barcelona']);
+  assert.deepEqual(js['reis:paris-marseille'].segments.map(s => s.route), ['paris-lyon', 'lyon-marseille']);
+  const cov = J('docs/network-101.json'); assert.ok(cov.links.length >= 25); assert.ok(cov.links.every(l => ['doorgaand', 'met echte overstap', 'geen verbinding', 'station niet in het spel'].includes(l.status)));
+  assert.equal(cov.links.find(l => /Pancras/.test(l.a) && /Paris/.test(l.b)).status, 'doorgaand');
+});

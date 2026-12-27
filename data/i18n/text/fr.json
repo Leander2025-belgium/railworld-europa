@@ -1733,5 +1733,8 @@
  "Amsterdam – Rotterdam – Antwerpen – Brussel – Lille – Kanaaltunnel – London": "Amsterdam – Rotterdam – Anvers – Bruxelles – Lille – Tunnel sous la Manche – Londres",
  "London – Kanaaltunnel – Lille – Brussel – Antwerpen – Rotterdam – Amsterdam": "Londres – Tunnel sous la Manche – Lille – Bruxelles – Anvers – Rotterdam – Amsterdam",
  "Kanaaltunnel": "Tunnel sous la Manche",
- "Brussel – Fretin – TGV Haute-Picardie – Paris": "Bruxelles – Fretin – TGV Haute-Picardie – Paris"
+ "Brussel – Fretin – TGV Haute-Picardie – Paris": "Bruxelles – Fretin – TGV Haute-Picardie – Paris",
+ "Perpignan – Perthustunnel – Figueres – Girona – Barcelona": "Perpignan – tunnel du Perthus – Figueres – Gérone – Barcelone",
+ "Figueres Vilafant – Girona – Barcelona Sants (LAV)": "Figueres Vilafant – Gérone – Barcelone Sants (LGV)",
+ "Paris – Lyon Part-Dieu – Avignon TGV – Marseille": "Paris – Lyon Part-Dieu – Avignon TGV – Marseille"
 }

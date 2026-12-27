@@ -7587,6 +7587,32 @@
     "last": "Gare de Perpignan"
    }
   ],
+  "uic:7104307": [
+   {
+    "route": "perpignan-figueres",
+    "routeName": "Perpignan – Tunnel du Perthus – Figueres Vilafant",
+    "station": "figueres-vilafant",
+    "name": "Figueres Vilafant",
+    "pos": "end",
+    "dirs": [
+     -1
+    ],
+    "first": "Gare de Perpignan",
+    "last": "Figueres Vilafant"
+   },
+   {
+    "route": "figueres-barcelona",
+    "routeName": "Figueres Vilafant – Girona – Barcelona Sants (LAV)",
+    "station": "figueres-vilafant",
+    "name": "Figueres Vilafant",
+    "pos": "start",
+    "dirs": [
+     1
+    ],
+    "first": "Figueres Vilafant",
+    "last": "Barcelona Sants"
+   }
+  ],
   "uic:8016043": [
    {
     "route": "nuernberg-erfurt",
