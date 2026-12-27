@@ -10,6 +10,12 @@ const jsonVer = (key = 'version', val = V) => (s) => s.replace(new RegExp(`("${k
 edit('src/core/version.js', () => `// Gegenereerd door tools/version-sync.mjs uit package.json – niet met de hand wijzigen.\nexport const VERSION = '${V}';\nexport const VERSION_SHORT = '${short}';\n`);
 edit('index.html', (s) => s.replace(/(<span class="pill">)[^<]*(<\/span>)/, `$1${short}$2`).replace(/(<h2>RAILWORLD EUROPE )[^<]*(<\/h2>)/, `$1${short}$2`).replace(/<title>RAILWORLD EUROPE [^<]*<\/title>/, `<title>RAILWORLD EUROPE ${short}</title>`).replace(/<meta name="rw-version" content="[^"]*">/, `<meta name="rw-version" content="${V}">`));
 edit('platform-server/package.json', jsonVer());
+/* 10.1 Stability Engine 7.0: ook de installatiehandleidingen en de titel van de README volgen de centrale versie (vroeger bleven die op een oudere RC staan) */
+const VER_RE = /(9\.\d+(?:\.\d+)?|10\.\d+\.\d+(?:-[a-z]+\.\d+)?)/;
+const zipNames = (s) => s.replace(new RegExp('RAILWORLD-EUROPE-' + VER_RE.source + '(?=[-/`. )]|$)', 'gm'), `RAILWORLD-EUROPE-${V}`).replace(new RegExp('v' + VER_RE.source + '-full-', 'g'), `v${V}-full-`);
+const title = (s) => s.replace(new RegExp('^(# (?:RailWorld Europe|RAILWORLD EUROPE) )' + VER_RE.source), `$1${V}`);
+for (const f of ['INSTALL.md', 'INSTALL-macOS.md']) edit(f, (s) => title(zipNames(s)).replace(new RegExp('(tonen \\*\\*)' + VER_RE.source + '(\\*\\*)'), `$1${V}$3`));
+edit('README.md', (s) => title(s));
 edit('platform/desktop/package.json', jsonVer());
 edit('website/build.json', jsonVer('version', short));
 console.log(`versie ${V}: ${diffs.length ? (check ? 'VERSCHILLEN in ' : 'bijgewerkt: ') + diffs.join(', ') : 'alles gelijk'}`);

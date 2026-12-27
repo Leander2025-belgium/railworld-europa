@@ -11,6 +11,25 @@
 <p>Alles is gebouwd en getest in de ontwikkelcontainer (headless Chromium, <strong>SwiftShader-softwarerendering</strong>, geen echte GPU of Mac)</p>
 <p>en op GitHub-runners (desktopbuilds). Testverslag: <code>docs/TESTS-RC2.md</code>. Status per onderdeel: <code>docs/STATUS-10.0.md</code> (deel RC2).</p>
 <p>RC1 (<code>v10.0.0-rc.1-…</code>, concept) en 9.8 (<code>main</code>, <code>v9.8.0</code>) blijven ongewijzigd als herstelversies.</p>
+<p><strong>Eindfase RC2 (RC2+ en laatste correcties, 27 december 2026)</strong></p>
+<ul>
+<li>Meertaligheid: alle 463 kandidaat-teksten beoordeeld; 129 vertaald (FR/DE/EN), 334 gemotiveerde uitzonderingen; de test laat geen ongeklasseerde tekst toe.</li>
+<li>Treinmodellen (Blender): HLE 13, HLE 19, klassieke ICE 3, FLIRT-kop, 4 goederenwagens, I11/Railjet/EU44-rijtuigen; kleurgrenzen AM96/ICNG.</li>
+</ul>
+<p>  Eindcontrole van alle 58 herbouwde modellen: 53 726 driehoeken zonder oppervlak verwijderd, beeld identiek (<code>docs/TRAINS-RC2.md</code>).</p>
+<ul>
+<li>Stations: zadeldaken stonden 90° gedraaid (dakplaat van 120 m over plein en sporen); opgelost voor Luxembourg, Aachen en 27 andere</li>
+</ul>
+<p>  stations. Frankfurt Hbf: grijze wand uit de hal verwijderd. Rotterdam Centraal: puntdak in roestvrij staal. Hamburg, Utrecht,</p>
+<p>  Brussel-C, Lille en Rotterdam: eerdere fouten uit de RC2-beelden opgelost (<code>docs/STATIONS-RC2.md</code>).</p>
+<ul>
+<li>Internationaal: nieuwe echte route Haute-Picardie – Brussel (190,5 km) en doorgaande reis Paris – Brussel zonder kopmaken.</li>
+<li>Graphics: cascaded shadow maps in WebGPU (Ultra en hoger, schakelaar). Donkere streepjeslijn op de horizon opgelost: dat was de</li>
+</ul>
+<p>  rijdraad als 1-pixellijn, die nu verder dan 600 m niet meer getekend wordt (beide renderers).</p>
+<ul>
+<li>Bekende beperkingen en de lijst voor 10.1: <code>docs/STATUS-10.0.md</code> en <code>docs/ROADMAP-10.1.md</code>.</li>
+</ul>
 <p><strong>Memory Engine 2.0</strong> (<code>docs/MEMORY-RC2.md</code>)</p>
 <ul>
 <li>Steden slapen buiten een afstand per geheugenprofiel; hoogtecache begrensd; geheugenbewaking met drukniveaus.</li>
@@ -641,5 +660,5 @@
 <li>Website 4.0: nieuwe pagina&#39;s Routes, Treinen (tabellen uit de gamedata) en Handleiding (spelmodi en toetsenbediening uit de game zelf), in NL/EN/FR/DE; PDF-knop bij Mijn bestellingen.</li>
 </ul></div></section></main>
 <footer><nav><a href="/en/about/">About</a><a href="/en/requirements/">System requirements</a><a href="/en/changelog/">Changelog</a><a href="/en/licenses/">Licences</a><a href="/en/privacy/">Privacy</a><a href="/en/terms/">Terms of use</a><a href="/en/status/">Server status</a><a href="/en/shop/">Shop</a></nav>
-<p>RailWorld Europe · data © OpenStreetMap contributors, Overture Maps Foundation and other sources (see licences in the game) · v10.0.0-rc.2</p></footer>
+<p>RailWorld Europe · data © OpenStreetMap contributors, Overture Maps Foundation and other sources (see licences in the game) · v10.1</p></footer>
 </body></html>

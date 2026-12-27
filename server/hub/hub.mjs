@@ -5,7 +5,10 @@ import { Cache } from './cache.mjs'; import { SOURCES, RESEARCHED, keyStatus } f
 import { openMeteo } from './providers/openmeteo.mjs'; import { iRail } from './providers/irail.mjs'; import { ovapi } from './providers/ovapi.mjs';
 import { gtfsDe } from './providers/gtfsde.mjs'; import { weatherFlow } from './providers/weatherflow.mjs';
 import { ownProject } from './providers/ownProjects.mjs';
-export const HUB_VERSION = '9.3';
+export const HUB_VERSION = '9.3'; /* API-versie van de hub (protocol), niet de spelversie */
+import { readFileSync as _rf } from 'node:fs';
+let APP_VERSION = '?'; try { APP_VERSION = JSON.parse(_rf(new URL('../../package.json', import.meta.url), 'utf8')).version; } catch (e) { /* package.json niet gevonden */ }
+export { APP_VERSION };
 export function createHub({ dataDir = process.env.RW_DATA_DIR || null, fetchImpl = null, live = process.env.RW_LIVE !== 'off' } = {}) {
   const hub = { cache: new Cache({ dir: dataDir }), fetchImpl, live, started: Date.now(), status: {} };
   for (const id of Object.keys(SOURCES)) hub.status[id] = { calls: 0, ok: 0, errors: 0, lastOk: null, lastError: null, lastErrorAt: null, lastMs: null };
@@ -28,7 +31,7 @@ export function createHub({ dataDir = process.env.RW_DATA_DIR || null, fetchImpl
 
   // Geeft { code, body } terug; de aanroeper (server.mjs) verstuurt het.
   hub.route = async (path, u) => {
-    if (path === '/api/v1/health') return { code: 200, body: { ok: true, version: HUB_VERSION, live: hub.live, uptimeS: Math.round((Date.now() - hub.started) / 1000), cache: hub.cache.stats } };
+    if (path === '/api/v1/health') return { code: 200, body: { ok: true, version: HUB_VERSION, api: HUB_VERSION, app: APP_VERSION, /* 10.1: spelversie apart, zodat '9.3' niet als actuele versie gelezen wordt */ live: hub.live, uptimeS: Math.round((Date.now() - hub.started) / 1000), cache: hub.cache.stats } };
     if (path === '/api/v1/sources') return { code: 200, body: { sources: Object.entries(SOURCES).map(([id, s]) => ({ id, ...s, blocked: hub.blocked.has(id), status: hub.status[id], key: keyStatus()[id], ...(id === 'ovflow' || id === 'wheaterflow' ? { adapter: { state: P[id === 'ovflow' ? 'ovflow' : 'wxflow'].status, config: P[id === 'ovflow' ? 'ovflow' : 'wxflow'].config } } : {}) })), researched: RESEARCHED } };
     if (path === '/api/v1/weather') {
       const lat = num(u, 'lat'), lon = num(u, 'lon');

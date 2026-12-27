@@ -1,19 +1,19 @@
-# RailWorld Europe 10.0.0-rc.1: downloaden en installeren (macOS, Windows, Linux)
+# RailWorld Europe 10.1.0: downloaden en installeren (macOS, Windows, Linux)
 
-De game is één volledig ZIP-bestand: `RAILWORLD-EUROPE-10.0.0-rc.1-FULL.zip` (2,26 GB, uitgepakt ongeveer 3 GB).
+De game is één volledig ZIP-bestand: `RAILWORLD-EUROPE-10.1.0-FULL.zip` (ongeveer 2,4 GB, uitgepakt ongeveer 3 GB).
 Je hebt geen bestanden uit eerdere versies nodig. GitHub staat per bestand hoogstens 2 GiB toe. Daarom staat het ZIP in de
 release in **twee delen** en een controlebestand:
 
-| bestand | grootte |
+| bestand | inhoud |
 |---|---|
-| `RAILWORLD-EUROPE-10.0.0-rc.1-FULL.zip.part00` | 1 992 294 400 bytes (1900 MiB) |
-| `RAILWORLD-EUROPE-10.0.0-rc.1-FULL.zip.part01` | 272 548 272 bytes |
-| `RAILWORLD-EUROPE-10.0.0-rc.1-FULL.zip.sha256` | SHA-256 van het samengevoegde ZIP: `429b5f675739fc852197ca9e15ed6f1e578acbf89e7d286677eee34ee890ce15` |
+| `RAILWORLD-EUROPE-10.1.0-FULL.zip.part00` | eerste deel (1900 MiB) |
+| `RAILWORLD-EUROPE-10.1.0-FULL.zip.part01` | rest van het ZIP |
+| `RAILWORLD-EUROPE-10.1.0-FULL.zip.sha256` | SHA-256 van het samengevoegde ZIP (ook vermeld in de releasetekst) |
 
 De delen zijn samen byte voor byte hetzelfde ZIP. Er is niets weggelaten.
 
 > De release is een **concept**: je ziet hem alleen als je met een account met schrijfrechten bent aangemeld op GitHub
-> (repository → *Releases* → "RAILWORLD EUROPE 10.0.0-rc.1 — FULL (2026-12-26)").
+> (repository → *Releases*; de naam begint met `v10.1.0-full-`).
 
 ## Wat heb je nodig
 - Ongeveer **8 GB vrije schijfruimte** tijdens de installatie: de delen, het samengevoegde ZIP en het uitgepakte spel.
@@ -38,7 +38,7 @@ Het script doet automatisch het volgende:
 2. Het voegt de delen samen tot één ZIP.
 3. Het controleert de **SHA-256** van het ZIP tegen het `.sha256`-bestand. Klopt die niet, dan stopt het met een duidelijke
    melding: download het betreffende deel dan opnieuw.
-4. Het pakt uit naar de map `RAILWORLD-EUROPE-10.0.0-rc.1`, naast het ZIP.
+4. Het pakt uit naar de map `RAILWORLD-EUROPE-10.1.0`, naast het ZIP.
 5. Het controleert **elk uitgepakt bestand** (3 644 stuks) tegen `MANIFEST-SHA256.txt`.
 6. Het haalt de internetmarkering van de uitgepakte map: de quarantaine op macOS, de blokkering op Windows.
 7. Het biedt aan het spel meteen te starten.
@@ -74,19 +74,19 @@ Je hebt `unzip` of `python3` nodig om uit te pakken (Ubuntu/Debian: `sudo apt in
 ### Zonder script (handmatig)
 - macOS / Linux:
   ```
-  cat RAILWORLD-EUROPE-10.0.0-rc.1-FULL.zip.part?? > RAILWORLD-EUROPE-10.0.0-rc.1-FULL.zip
-  shasum -a 256 -c RAILWORLD-EUROPE-10.0.0-rc.1-FULL.zip.sha256     # Linux: sha256sum -c …
-  unzip -q RAILWORLD-EUROPE-10.0.0-rc.1-FULL.zip
+  cat RAILWORLD-EUROPE-10.1.0-FULL.zip.part?? > RAILWORLD-EUROPE-10.1.0-FULL.zip
+  shasum -a 256 -c RAILWORLD-EUROPE-10.1.0-FULL.zip.sha256     # Linux: sha256sum -c …
+  unzip -q RAILWORLD-EUROPE-10.1.0-FULL.zip
   ```
 - Windows (opdrachtprompt):
   ```
-  copy /b RAILWORLD-EUROPE-10.0.0-rc.1-FULL.zip.part00+RAILWORLD-EUROPE-10.0.0-rc.1-FULL.zip.part01 RAILWORLD-EUROPE-10.0.0-rc.1-FULL.zip
-  certutil -hashfile RAILWORLD-EUROPE-10.0.0-rc.1-FULL.zip SHA256
+  copy /b RAILWORLD-EUROPE-10.1.0-FULL.zip.part00+RAILWORLD-EUROPE-10.1.0-FULL.zip.part01 RAILWORLD-EUROPE-10.1.0-FULL.zip
+  certutil -hashfile RAILWORLD-EUROPE-10.1.0-FULL.zip SHA256
   ```
   Vergelijk de uitvoer van certutil met de waarde in het `.sha256`-bestand en pak het ZIP daarna uit met de Verkenner.
 
 ## Stap 3: spelen
-Open de map `RAILWORLD-EUROPE-10.0.0-rc.1` en start:
+Open de map `RAILWORLD-EUROPE-10.1.0` en start:
 - **macOS:** `start-macos.command` (de eerste keer ook via rechtsklik → Open, tenzij het installatiescript de quarantaine
   al verwijderde);
 - **Windows:** `start-windows.bat`;
@@ -96,7 +96,7 @@ De browser opent http://localhost:8080/. Laat het terminalvenster open zolang je
 het venster te sluiten. Is poort 8080 al in gebruik, start dan met een andere poort (macOS/Linux: `./start-macos.command 8090`)
 of met `node server.mjs 8090`, en open die poort.
 
-Het titelscherm, het laadscherm en het tabblad tonen **10.0.0-rc.1**. Zie je een andere versie of de melding "Gemengde
+Het titelscherm, het laadscherm en het tabblad tonen **10.1.0**. Zie je een andere versie of de melding "Gemengde
 versies", herlaad dan volledig (Ctrl/Cmd+Shift+R) of wis de sitegegevens van localhost. Een oudere versie in de cache van
 de browser kan anders blijven hangen.
 
@@ -124,12 +124,12 @@ Let op:
 - Doe dit alleen in je eigen thuisnetwerk en stop de server daarna. Zet `HOST=0.0.0.0` niet op een publiek bereikbare
   machine.
 
-## Terug naar 9.8
-10.0.0-rc.1 staat in een eigen map en verandert niets aan een bestaande 9.8-installatie. Je kunt beide naast elkaar
+## Terug naar een herstelversie (10.0.0-rc.2 of 9.8)
+Elke versie staat in een eigen map en verandert niets aan een bestaande installatie van 10.0.0-rc.2 of 9.8. Je kunt beide naast elkaar
 bewaren. Speel je ze om beurten op dezelfde poort, wis dan de sitegegevens of gebruik een andere poort, zodat de browser
 geen bestanden van de andere versie uit de cache haalt. Opgeslagen spellen staan in de browser (per adres en poort).
 De server-installatie (Docker, `deploy/`) heeft eigen update- en rollbackscripts: zie `docs/DEPLOYMENT-94.md`. De
-productieserver is voor 10.0 nog niet bijgewerkt.
+productieserver wordt alleen bijgewerkt na toestemming van de eigenaar.
 
 ## Problemen
 | melding | oplossing |

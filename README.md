@@ -1,4 +1,4 @@
-# RAILWORLD EUROPE 10.0.0-rc.1 — NEXT GENERATION (release candidate)
+# RAILWORLD EUROPE 10.1.0 — NEXT GENERATION (release candidate)
 
 **Status:** release candidate op branch `next-generation-100`, voor praktijktests door de eigenaar.
 De stabiele herstelversie blijft **9.8** op `main` (tag `v9.8.0`). 10.0 is nog niet gemerged en staat nog niet op de productieserver.

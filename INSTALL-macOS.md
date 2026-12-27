@@ -1,4 +1,4 @@
-# RAILWORLD EUROPE 10.0.0-rc.1 — installeren en starten op macOS
+# RAILWORLD EUROPE 10.1.0 — installeren en starten op macOS
 
 Voor alle systemen (ook Windows en Linux) en meer details: **`INSTALL.md`**.
 
@@ -11,9 +11,9 @@ Zonder Node.js werkt het spel ook via de Python 3 van macOS, maar dan zonder Con
 
 ## 2. Downloaden en installeren
 De release bevat het ZIP in twee delen, plus een controlebestand. Zet in **één map** (bijvoorbeeld `~/Downloads/RailWorld`):
-- `RAILWORLD-EUROPE-10.0.0-rc.1-FULL.zip.part00`
-- `RAILWORLD-EUROPE-10.0.0-rc.1-FULL.zip.part01`
-- `RAILWORLD-EUROPE-10.0.0-rc.1-FULL.zip.sha256`
+- `RAILWORLD-EUROPE-10.1.0-FULL.zip.part00`
+- `RAILWORLD-EUROPE-10.1.0-FULL.zip.part01`
+- `RAILWORLD-EUROPE-10.1.0-FULL.zip.sha256`
 - `railworld-installeren-macos.command` (uit `tools/release/` in de repository)
 
 Open Terminal en typ:
@@ -32,10 +32,10 @@ Het script:
 Liever in Finder? Rechtsklik op het script → **Open** → **Open**. Op macOS 15 en nieuwer kan het nodig zijn om daarna via
 **Systeeminstellingen → Privacy en beveiliging → Toch openen** te bevestigen.
 
-Je hebt een volledig ZIP in plaats van delen? Dubbelklik het in Finder. Er verschijnt dan een map `RAILWORLD-EUROPE-10.0.0-rc.1`.
+Je hebt een volledig ZIP in plaats van delen? Dubbelklik het in Finder. Er verschijnt dan een map `RAILWORLD-EUROPE-10.1.0`.
 
 ## 3. Starten
-1. Open de map `RAILWORLD-EUROPE-10.0.0-rc.1`.
+1. Open de map `RAILWORLD-EUROPE-10.1.0`.
 2. Dubbelklik `start-macos.command`. Heeft het installatiescript de quarantaine niet verwijderd, gebruik dan de eerste keer
    rechtsklik → **Open**.
 3. Er opent een Terminal-venster. Laat dat open staan. Je browser opent http://localhost:8080/.
@@ -43,7 +43,7 @@ Je hebt een volledig ZIP in plaats van delen? Dubbelklik het in Finder. Er versc
 
 ### Lukt dubbelklikken niet?
 ```
-cd ~/Downloads/RailWorld/RAILWORLD-EUROPE-10.0.0-rc.1
+cd ~/Downloads/RailWorld/RAILWORLD-EUROPE-10.1.0
 chmod +x start-macos.command
 ./start-macos.command
 ```
@@ -62,7 +62,7 @@ daarna de **Prestatietest** in Instellingen → Prestaties. Die meet FPS, framet
 ## Inhoud controleren (optioneel)
 In de map staat `MANIFEST-SHA256.txt` met de SHA-256 van elk bestand. Controle in Terminal:
 ```
-cd ~/Downloads/RailWorld/RAILWORLD-EUROPE-10.0.0-rc.1
+cd ~/Downloads/RailWorld/RAILWORLD-EUROPE-10.1.0
 shasum -a 256 -c MANIFEST-SHA256.txt --quiet && echo "Alles compleet"
 ```
 

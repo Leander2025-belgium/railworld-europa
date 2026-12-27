@@ -6,9 +6,9 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: Versienummer in de bestandsnaam
-        default: '9.8'
-        required: true
+        description: "Versienummer in de bestandsnaam (leeg = version uit package.json van de gekozen ref)"
+        default: ''
+        required: false
       ref:
         description: Tag, branch of commit om te bouwen (bv. v9.8.0 of v9.7.1)
         default: main
@@ -35,13 +35,20 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Versie bepalen
+        env:
+          IN_VERSION: ${{ inputs.version }}
+        run: |
+          V="$IN_VERSION"; [ -n "$V" ] || V=$(node -p "require('./package.json').version")
+          case "$V" in *[!0-9A-Za-z.-]*|'') echo "ongeldige versie: $V"; exit 1;; esac
+          echo "RWV=$V" >> "$GITHUB_ENV"; echo "versie: $V"
       - name: Unittests
         run: npm test
       - name: ZIP bouwen en volledig verifiëren
-        run: python3 tools/package_full.py "$RUNNER_TEMP/RAILWORLD-EUROPE-${{ inputs.version }}-FULL.zip" --version "${{ inputs.version }}" | tee "$RUNNER_TEMP/info.json"
+        run: python3 tools/package_full.py "$RUNNER_TEMP/RAILWORLD-EUROPE-${RWV}-FULL.zip" --version "${RWV}" | tee "$RUNNER_TEMP/info.json"
       - name: Opstarttest vanuit het uitgepakte ZIP
         run: |
-          cd "$RUNNER_TEMP" && unzip -q "RAILWORLD-EUROPE-${{ inputs.version }}-FULL.zip" && cd "RAILWORLD-EUROPE-${{ inputs.version }}"
+          cd "$RUNNER_TEMP" && unzip -q "RAILWORLD-EUROPE-${RWV}-FULL.zip" && cd "RAILWORLD-EUROPE-${RWV}"
           sha256sum -c MANIFEST-SHA256.txt --quiet
           node server.mjs 8099 & sleep 3
           for u in index.html data/routes/index.json data/trains.json assets/trains/manifest.json data/routes/koeln-frankfurt.json; do curl -fsS -o /dev/null "http://localhost:8099/$u" && echo "ok $u"; done
@@ -49,7 +56,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          SHA=$(git rev-parse HEAD); V="${{ inputs.version }}"; TAG="v$V-full-$(date -u +%Y%m%d-%H%M)"; F="$RUNNER_TEMP/RAILWORLD-EUROPE-$V-FULL.zip"
+          SHA=$(git rev-parse HEAD); V="${RWV}"; TAG="v$V-full-$(date -u +%Y%m%d-%H%M)"; F="$RUNNER_TEMP/RAILWORLD-EUROPE-$V-FULL.zip"
           { echo "Volledige, zelfstandig speelbare build van RAILWORLD EUROPE $V (commit $SHA, ref ${{ inputs.ref }})."; echo;
             echo "Eén bestand: **RAILWORLD-EUROPE-$V-FULL.zip**. macOS: uitpakken, rechtsklik start-macos.command → Open (zie INSTALL-macOS.md)."; echo;
             [ "${{ inputs.draft }}" = true ] && echo "Concept (draft): alleen zichtbaar voor wie schrijfrechten heeft. Download via de Releases-pagina (aangemeld)." || echo "Directe link (altijd de nieuwste): https://github.com/${GITHUB_REPOSITORY}/releases/latest/download/RAILWORLD-EUROPE-$V-FULL.zip"; echo;

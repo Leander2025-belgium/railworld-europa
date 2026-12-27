@@ -25,3 +25,13 @@ test('oogaanpassing: eerste meting van een rit geldt meteen (start in een tunnel
   e.setLum(0.9); assert.equal(e.k, k0, 'tweede meting: geen sprong'); assert.ok(e.target < k0);
   e.lum0 = null; e.setLum(0.9); assert.equal(e.k, e.target, 'na reset (nieuwe rit) weer direct'); assert.ok(e.k < k0);
 });
+import { execFileSync } from 'node:child_process'; import fs from 'node:fs';
+test('versie: één bron (package.json) – spel, desktop, platformserver, website, handleidingen en README zijn gelijk', () => {
+  const out = execFileSync(process.execPath, ['tools/version-sync.mjs', '--check'], { encoding: 'utf8' }); assert.match(out, /alles gelijk/);
+  const V = JSON.parse(fs.readFileSync('package.json', 'utf8')).version;
+  assert.ok(fs.readFileSync('index.html', 'utf8').includes(`content="${V}"`)); assert.ok(fs.readFileSync('INSTALL.md', 'utf8').startsWith(`# RailWorld Europe ${V}`));
+  for (const f of ['INSTALL.md', 'INSTALL-macOS.md']) assert.ok(!/RAILWORLD-EUROPE-(9\.|10\.0)/.test(fs.readFileSync(f, 'utf8')), f + ' noemt geen oude versie als download');
+});
+test('versie: hub meldt de API-versie apart van de spelversie', async () => {
+  const { createHub, APP_VERSION } = await import('../server/hub/hub.mjs'); assert.equal(APP_VERSION, JSON.parse(fs.readFileSync('package.json', 'utf8')).version);
+});
