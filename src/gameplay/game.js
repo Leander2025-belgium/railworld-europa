@@ -196,7 +196,7 @@ export class Game {
     this.world.initialLoad = false; this.ensureStations(true); this.updateViews(true);
     if (this.installMode) this.installMode(this);
     if (this.pendingSpace) { this.pendingSpace(); this.pendingSpace = null; }
-    this.r.updateEnv(true); progress(1, t('load.ready'));
+    this.r.updateEnv(true); if (this.r.eye) this.r.eye.lum0 = null; /* 10.1: nieuwe rit (gedeelde renderer): eerste lichtmeting geldt meteen */ progress(1, t('load.ready'));
     try { installStudio(this); } catch (e) { console.warn('studio', e); }
     this.running = true; this.lastSave = performance.now();
     bus.emit('game:start', this);

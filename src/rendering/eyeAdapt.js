@@ -8,7 +8,7 @@ export class EyeAdapt {
   constructor() { this.k = 1; this.target = 1; this.t = 0; this.last = performance.now(); this.lum = null; this.buf = new Uint8Array(64 * 36 * 4); }
   meter(renderer) {
     const now = performance.now(), dt = Math.min(0.2, (now - this.last) / 1000); this.last = now;
-    // traag naar het doel
+    // traag naar het doel (10.1: behalve bij de eerste meting van een rit: dan meteen, het oog was al aangepast)
     const up = this.target > this.k; this.k += (this.target - this.k) * Math.min(1, dt / (up ? 2.5 : 0.6) * 1.0);
     this.t += dt; if (this.t < 0.5) return; this.t = 0;
     try {
@@ -17,11 +17,11 @@ export class EyeAdapt {
       let sum = 0, n = 0; for (let i = 0; i < this.buf.length; i += 16) { const l = (0.2126 * this.buf[i] + 0.7152 * this.buf[i + 1] + 0.0722 * this.buf[i + 2]) / 255; sum += Math.log(0.02 + l); n++; }
       const L = Math.exp(sum / n) - 0.02; this.lum = L; // log-gemiddelde helderheid na tonemapping
       // gewenste weergavehelderheid ≈ 0,42; factor t.o.v. de huidige factor (feedback op het getoonde beeld)
-      const want = this.k * Math.pow(0.42 / Math.max(0.03, L), 0.5); this.target = Math.min(1.7, Math.max(0.7, want));
+      const want = this.k * Math.pow(0.42 / Math.max(0.03, L), 0.5); this.target = Math.min(1.7, Math.max(0.7, want)); if (this.lum0 == null) { this.lum0 = L; this.k = this.target; } /* 10.1: eerste meting = startwaarde (geen trage aanpassing vanaf 1 bij een start in een tunnel) */
     } catch (e) { this.target = 1; }
   }
   // gemeten weergavehelderheid → nieuw doel (zelfde regel als hierboven)
-  setLum(L) { this.lum = L; const want = this.k * Math.pow(0.42 / Math.max(0.03, L), 0.5); this.target = Math.min(1.7, Math.max(0.7, want)); }
+  setLum(L) { this.lum = L; const want = this.k * Math.pow(0.42 / Math.max(0.03, L), 0.5); this.target = Math.min(1.7, Math.max(0.7, want)); if (this.lum0 == null) { this.lum0 = L; this.k = this.target; } }
   // 9.0 WebGPU: zelfde meting, maar asynchroon op de HDR-scènepass (lineair, vóór tonemapping). ACES + sRGB-benadering
   // geeft de weergavehelderheid; de uitlezing blokkeert de GPU niet (hooguit één tegelijk).
   meterGPU(renderer, rt, exposure, DataUtils) {

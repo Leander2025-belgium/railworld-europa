@@ -65,6 +65,18 @@ export class RendererGPU extends Renderer {
   }
   makeSkyMaterial() { return skyMaterial(this.skyU); }
   makePMREM(r) { return new THREE.PMREMGenerator(r); }
+  /* 10.1 Stability Engine 7.0: de omgevingskaart wordt in hetzelfde render target bijgewerkt (vaste textuur). Oorzaak van de bijna zwarte
+     WebGPU-tunnelstarts (RC2: Bologna–Firenze, Praha–České Budějovice): een node-materiaal houdt de omgevingstextuur vast die bestond toen het
+     gebouwd werd (EnvironmentNode → TextureNode.value). updateEnv() maakte elke 8 s een nieuw PMREM-target en gaf het oude vrij; materialen die
+     niet opnieuw gebouwd werden, bemonsterden daarna een vrijgegeven (lege) textuur en verloren hun omgevingslicht. Met één vast target kan
+     dat niet meer gebeuren. */
+  updateEnv(force) {
+    const sig = (this.nightF || 0) * 4 + (this.dayF || 0) * 2 + (this.skyU.cloudCover.value || 0);
+    if (!force && performance.now() - this.envTime < 8000 && Math.abs(sig - (this.envSig ?? -9)) < 0.12) return;
+    this.envTime = performance.now(); this.envSig = sig;
+    this.envRT = this.pmrem.fromScene(this.envScene, 0, 0.1, 100, this.envRT ? { renderTarget: this.envRT } : {});
+    if (this.scene.environment !== this.envRT.texture) this.scene.environment = this.envRT.texture; this.scene.environmentIntensity = this.envIntensity();
+  }
   // fysieke lucht + volumetrische wolken (WGSL-port, physSkyGPU.js); profielen zonder wolken houden de goedkope 8.x-lucht
   setupPhysSky(g) {
     const steps = g.clouds ?? 0;
@@ -97,7 +109,8 @@ export class RendererGPU extends Renderer {
   buildPipeline(g) {
     if (this.pipe) { this.post?.traa?.dispose?.(); this.pipe.dispose?.(); this.pipe = null; }
     const { pass, mrt, output, normalView, uniform, vec3, vec4, float, dot, mix, pow, length, screenUV, clamp } = TSL;
-    if (!(g.pixelRatio >= 1 || g.smaa || g.bloom || g.gtao || g.grade)) return; // 'zeer laag': rechtstreeks renderen
+    /* 10.1: ook in Laag/Zeer laag een (goedkope) scènepass: de automatische oogaanpassing meet op die pass. Vroeger renderden die profielen
+       rechtstreeks, bleef de belichtingsfactor op 1 en was elke tunnel in WebGPU ±30 % donkerder dan in WebGL2 (dat op het canvas meet). */
     const scenePass = pass(this.scene, this.camera);
     let col = scenePass.getTextureNode('output');
     this.post = { gtao: null, bloom: null, scenePass, traa: null }; this.p100 = null;
