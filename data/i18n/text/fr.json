@@ -1742,5 +1742,11 @@
  "softwarerendering (geen hardwaretest)": "rendu logiciel (pas un test matériel)",
  "onbekende adapter": "adaptateur inconnu",
  "deze cijfers zeggen niets over echte grafische kaarten.": "ces chiffres ne disent rien sur de vraies cartes graphiques.",
- "Camerarit": "Trajet caméra"
+ "Camerarit": "Trajet caméra",
+ "routegrens in {at}: in het spel als één doorgaande rit berijdbaar ({name}), zonder laadscherm": "limite de route à {at} : jouable comme un seul trajet continu ({name}), sans écran de chargement",
+ "echte overstap in {at}": "correspondance réelle à {at}",
+ "{m} min": "{m} min",
+ "(zelfde trein over een routegrens)": "(même train au-delà d’une limite de route)",
+ "Geen echte overstap: volledig doorgaand te berijden.": "Aucune correspondance réelle : entièrement jouable en continu.",
+ "{n}× echte overstap": "{n} correspondance(s) réelle(s)"
 }

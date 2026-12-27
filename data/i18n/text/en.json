@@ -1740,5 +1740,11 @@
  "softwarerendering (geen hardwaretest)": "software rendering (not a hardware test)",
  "onbekende adapter": "unknown adapter",
  "deze cijfers zeggen niets over echte grafische kaarten.": "these figures say nothing about real graphics cards.",
- "Camerarit": "Camera run"
+ "Camerarit": "Camera run",
+ "routegrens in {at}: in het spel als één doorgaande rit berijdbaar ({name}), zonder laadscherm": "route boundary at {at}: drivable in the game as one continuous run ({name}), no loading screen",
+ "echte overstap in {at}": "real change at {at}",
+ "{m} min": "{m} min",
+ "(zelfde trein over een routegrens)": "(same train across a route boundary)",
+ "Geen echte overstap: volledig doorgaand te berijden.": "No real change: fully drivable as a through run.",
+ "{n}× echte overstap": "{n} real change(s)"
 }

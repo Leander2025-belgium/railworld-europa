@@ -1727,5 +1727,11 @@
  "softwarerendering (geen hardwaretest)": "Software-Rendering (kein Hardwaretest)",
  "onbekende adapter": "unbekannter Adapter",
  "deze cijfers zeggen niets over echte grafische kaarten.": "diese Werte sagen nichts über echte Grafikkarten aus.",
- "Camerarit": "Kamerafahrt"
+ "Camerarit": "Kamerafahrt",
+ "routegrens in {at}: in het spel als één doorgaande rit berijdbaar ({name}), zonder laadscherm": "Streckengrenze in {at}: im Spiel als eine durchgehende Fahrt befahrbar ({name}), ohne Ladebildschirm",
+ "echte overstap in {at}": "echter Umstieg in {at}",
+ "{m} min": "{m} Min.",
+ "(zelfde trein over een routegrens)": "(derselbe Zug über eine Streckengrenze)",
+ "Geen echte overstap: volledig doorgaand te berijden.": "Kein echter Umstieg: vollständig durchgehend befahrbar.",
+ "{n}× echte overstap": "{n}× echter Umstieg"
 }

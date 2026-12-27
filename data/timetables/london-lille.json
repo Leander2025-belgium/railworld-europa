@@ -3,8 +3,8 @@
  "note": "Gegenereerde dienstregeling naar het patroon van het werkelijke aanbod (geen officiële dienstregeling).",
  "lines": [
   {
-   "id": "IC",
-   "product": "IC",
+   "id": "EST",
+   "product": "EST",
    "label": "Eurostar",
    "trains": [
     "eurostar",

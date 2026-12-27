@@ -14385,8 +14385,8 @@
    "minSpacing": 3000,
    "lines": [
     {
-     "id": "IC",
-     "product": "IC",
+     "id": "EST",
+     "product": "EST",
      "label": "Eurostar",
      "trains": [
       "eurostar",

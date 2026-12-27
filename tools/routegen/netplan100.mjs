@@ -27,6 +27,9 @@ const cell = new Map(), ck = (la, lo) => Math.floor(la * 80) + ':' + Math.floor(
 nodes.forEach((n, i) => { if (n[4] == null) return; const k = ck(n[4], n[5]); if (!cell.has(k)) cell.set(k, []); cell.get(k).push(i); });
 nodes.forEach((n, i) => { if (n[4] == null) return; const a = Math.floor(n[4] * 80), b = Math.floor(n[5] * 50);
   for (let x = -1; x <= 1; x++) for (let y = -1; y <= 1; y++) for (const j of cell.get((a + x) + ':' + (b + y)) || []) { if (j <= i) continue; const d = hav(n[4], n[5], nodes[j][4], nodes[j][5]); if (d <= MAXW) foot.push([i, j, Math.round(d * DETOUR / WALK + 120)]); } });
-const out = { version: 2, foot, generated: new Date().toISOString(), note: 'Offline reisnetwerk (werkdag). gen=1: gegenereerde dienstregeling (patroon van het werkelijke aanbod, geen officiële); gen=0: echte bron (GTFS/iRail).', routes, nodes, trips };
+// 10.1: doorgaande reizen (journeys.json) als routereeksen, zodat de planner een routegrens die in het spel zonder laadscherm
+// door te rijden is kan onderscheiden van een echte overstap
+const jr = (() => { try { return readJSON('data/routes/journeys.json').journeys.map(j => [j.id, j.name, j.segments.map(x => x.route)]); } catch { return []; } })();
+const out = { version: 2, foot, journeys: jr, generated: new Date().toISOString(), note: 'Offline reisnetwerk (werkdag). gen=1: gegenereerde dienstregeling (patroon van het werkelijke aanbod, geen officiële); gen=0: echte bron (GTFS/iRail).', routes, nodes, trips };
 fs.writeFileSync('data/network/europlan100.json', JSON.stringify(out));
 console.log('looppaden', foot.length, 'routes', routes.length, 'knopen', nodes.length, 'ritten', nRuns, 'waarvan echte bron', nReal, 'bytes', fs.statSync('data/network/europlan100.json').size);

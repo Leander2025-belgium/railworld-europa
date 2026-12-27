@@ -56,3 +56,17 @@ test('10.1 nieuwe schakels: figueres-barcelona over de LAV (alleen LAV-stations)
   const cov = J('docs/network-101.json'); assert.ok(cov.links.length >= 25); assert.ok(cov.links.every(l => ['doorgaand', 'met echte overstap', 'geen verbinding', 'station niet in het spel'].includes(l.status)));
   assert.equal(cov.links.find(l => /Pancras/.test(l.a) && /Paris/.test(l.b)).status, 'doorgaand');
 });
+
+test('10.1 Journey Engine: RailPhone-planner onderscheidt interne routegrens (doorgaande reis) van echte overstap', async () => {
+  const E = await import('../src/gameplay/europlanner.js'); const U = await import('../src/ui/europlanUI.js');
+  const P = E.buildPlanner(J('data/network/europlan100.json')); assert.ok(P.journeys.length >= 24, 'reizen in het planner-netwerk');
+  const j = E.journeys(P, E.findNode(P, 'London St Pancras International'), E.findNode(P, 'Brussel-Zuid'), 8 * 3600, 1)[0];
+  assert.deepEqual(j.legs.filter(l => !l.walk).map(l => l.route), ['london-lille', 'brussel-lille']);
+  const C = E.classifyChanges(P, j); assert.equal(C.length, 1); assert.equal(C[0].kind, 'journey'); assert.equal(C[0].id, 'reis:london-brussel'); assert.equal(C[0].at, 'Lille-Europe');
+  const html = U.renderJourneys([j], P); assert.match(html, /routegrens in Lille-Europe/); assert.match(html, /Geen echte overstap/); assert.match(html, /0× echte overstap/);
+  // een overstap tussen routes die geen doorgaande reis vormen blijft een echte overstap
+  const fake = { legs: [{ route: 'oostende-brussel', toName: 'X', arr: 0 }, { route: 'london-lille', dep: 600 }] };
+  assert.deepEqual(E.classifyChanges(P, fake).map(c => c.kind), ['transfer']);
+  const walk = { legs: [{ route: 'london-lille', toName: 'X', arr: 0 }, { walk: true }, { route: 'brussel-lille', dep: 600 }] };
+  assert.deepEqual(E.classifyChanges(P, walk).map(c => c.kind), ['transfer'], 'te voet = echte overstap');
+});

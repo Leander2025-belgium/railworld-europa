@@ -85,7 +85,7 @@ export function composeTimetable(journey, tts, opts = {}) {
       // haltes staan al in rijvolgorde: alleen de richting keert om (9.7.1-fix: de lijst werd ook omgekeerd)
       if (inEntry && e.start === 'edge') delete e.start; if (inExit) { if (e.end === 'edge') delete e.end; e.noCont = true; } dirs.push(e); } if (dirs.length) lines.push({ ...L, id: journey.segments[k].id + ':' + L.id, dirs }); } });
   const big = journey.stations.filter(s => s.layout === 'hbf' || s.cat >= 3 || journey.segments.some(g => g.until === s.id)).map(s => s.id);
-  if (big.length >= 2 && (opts.trains || []).length) lines.unshift({ id: 'EC-reis', product: 'EC', label: 'EC doorgaand', trains: opts.trains || [], every: 120, dwell: 120, freight: false, through: true,
+  if (big.length >= 2 && (opts.trains || []).length) lines.unshift({ id: 'EC-reis', product: 'EC', label: 'EuroCity' /* productnaam, taalneutraal */, trains: opts.trains || [], every: 120, dwell: 120, freight: false, through: true,
     dirs: [{ dir: 1, first: '06:10', last: '20:10', stops: big, origin: journey.stations[0].name, dest: journey.stations[journey.stations.length - 1].name, num: 9100 }, { dir: -1, first: '06:40', last: '20:40', stops: big.slice().reverse(), origin: journey.stations[journey.stations.length - 1].name, dest: journey.stations[0].name, num: 9101 }] });
   return { routeId: journey.id, note: _t('Samengestelde dienstregeling (segmentlijnen + doorgaande lijn). Gegenereerd, geen officiële dienstregeling.'), lines };
 }

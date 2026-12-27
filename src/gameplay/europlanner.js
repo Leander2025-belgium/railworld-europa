@@ -10,7 +10,19 @@ export function buildPlanner(net) {
   C.sort((a, b) => a[0] - b[0] || a[1] - b[1]);
   const byName = new Map(); net.nodes.forEach((n, i) => { for (const nm of [n[1], ...(n[6] || [])]) { const k = norm(nm); if (!byName.has(k)) byName.set(k, i); } });
   const F = net.nodes.map(() => []); for (const [a, b, d] of net.foot || []) { F[a].push([b, d]); F[b].push([a, d]); } // looppaden (multimodaal: te voet overstappen)
-  return { net, C, byName, nodes: net.nodes, F };
+  return { net, C, byName, nodes: net.nodes, F, journeys: net.journeys || [] };
+}
+// 10.1 International Journey Engine: aard van elke overgang tussen twee ritdelen. 'journey' = routegrens die in het spel als één
+// doorgaande rit (Seamless, zonder laadscherm) te berijden is volgens journeys.json; 'transfer' = echte overstap (andere trein,
+// eventueel te voet). Een deel met through=true is dezelfde trein over een routegrens (al samengevoegd door earliest). Pure functie.
+export function classifyChanges(P, j) {
+  const out = [], rides = j.legs.map((l, i) => [l, i]).filter(([l]) => !l.walk);
+  for (let k = 0; k + 1 < rides.length; k++) {
+    const [a, ia] = rides[k], [b, ib] = rides[k + 1], walk = ib - ia > 1;
+    const hit = !walk && (P.journeys || []).find(([, , rs]) => rs.some((r, i) => r === a.route && rs[i + 1] === b.route));
+    out.push(hit ? { at: a.toName, kind: 'journey', id: hit[0], name: hit[1], wait: b.dep - a.arr } : { at: a.toName, kind: 'transfer', walk, wait: b.dep - a.arr });
+  }
+  return out;
 }
 export const norm = (s) => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
 export function findNode(P, q) { const k = norm(q); if (P.byName.has(k)) return P.byName.get(k); let best = -1, bl = 1e9; for (const [m, i] of P.byName) if (m.startsWith(k) && m.length < bl) { best = i; bl = m.length; } return best >= 0 ? best : null; }

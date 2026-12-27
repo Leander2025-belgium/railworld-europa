@@ -40,7 +40,7 @@ for s_ in NEW[:1]:
     # Southeastern Highspeed (Class 395) rijdt in werkelijkheid St Pancras – Ashford over HS1; niet door de tunnel. Daarom alleen Eurostar.
     # Eurostar stopt sinds 2020 niet meer in Ebbsfleet en Ashford (stations en perrons bestaan wel); daarom St Pancras – Lille-Europe zonder tussenstops.
     # Patroon (geen officiële dienstregeling): om de 2 uur, zoals het aantal Londen–Lille/Brussel-treinen per dag.
-    s_['lines'][0].update({'origin': 'London St Pancras International', 'dest': 'Lille-Europe', 'stops': ['St Pancras International', 'Lille-Europe'], 'every': 120, 'first': '07:04', 'last': '19:04', 'dwell': 120})
+    s_['lines'][0].update({'origin': 'London St Pancras International', 'dest': 'Lille-Europe', 'stops': ['St Pancras International', 'Lille-Europe'], 'every': 120, 'first': '07:04', 'last': '19:04', 'dwell': 120, 'id': 'EST', 'product': 'EST'})
 have = {r['id']: i for i, r in enumerate(D['routes'])}
 for s in NEW:
     if s['id'] in have: D['routes'][have[s['id']]] = s
