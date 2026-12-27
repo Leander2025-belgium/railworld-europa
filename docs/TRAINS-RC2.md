@@ -44,6 +44,16 @@ stuurstand is de voorruit hersteld (de laatste had in een tussenversie geen voor
 
 ---
 
+### Eindcontrole van de 58 herbouwde Blender-modellen (RC2 eind)
+
+Automatisch (`glTF-Transform`, alle 58 GLB's) en visueel:
+- geen NaN-posities, alle normalen geldig, elk primitief heeft een materiaal, LOD0/1/2 aanwezig, draaistel-/wielnodes aanwezig in alle 58;
+  geen glasmateriaal alleen bij de 4 goederenwagens (correct: geen ramen);
+- **gevonden:** 8 kopmodellen hadden 2–6,6 % driehoeken met oppervlakte nul (bij het snijden langs de kleurgrenzen en in de ringkappen).
+  Onzichtbaar maar onnodig rekenwerk. Verwijderd met `tools/blender/degen98.mjs` (ook ingebouwd in `build98.mjs`): **53 726 driehoeken
+  minder** over 55 modellen, beeld identiek (vergeleken in Blender: AM96, BR 193); manifest (bytes, sha256, driehoeken) bijgewerkt;
+- maten (lengte, breedte 3,0–3,3 m, hoogte met stroomafnemer) plausibel; geen ontbrekende onderdelen gevonden in de voorbeeldbeelden.
+
 ## Historische stand RC2 (vóór de vervolgopdracht)
 
 

@@ -63,7 +63,7 @@ const CAT = { DE: { mast: 0xa4aaad, metal: 0.45, ins: 'brown' }, AT: { mast: 0x9
   BE: { mast: 0x7f8788, metal: 0.35, ins: 'white', portal: 0.5 }, LU: { mast: 0x8c9396, metal: 0.4, ins: 'white' }, NL: { mast: 0x9ba3a5, metal: 0.4, ins: 'brown', portal: 1, tube: true }, DK: { mast: 0x6f7475, metal: 0.3, ins: 'grey' } };
 const DC = { BE: true, NL: true };
 const INS = { brown: colorMat(0x5a3420, 0.4), white: colorMat(0xe8e6df, 0.3), grey: colorMat(0x8a9094, 0.5) };
-let WLM = null; const wireLineMat = () => WLM || (WLM = new THREE.LineBasicMaterial({ color: 0x3b2f27 })); // gedeeld, nooit vrijgeven
+export const WIRE_LINE_FAR = 600; let WLM = null; const wireLineMat = () => WLM || (WLM = new THREE.LineBasicMaterial({ color: 0x3b2f27 })); // gedeeld, nooit vrijgeven
 let zs3Tex = {};
 function zs3Texture(v) { if (!zs3Tex[v]) zs3Tex[v] = textTexture(String(v / 10), { w: 64, h: 64, bg: '#000', fg: '#fff', size: 52 }); return zs3Tex[v]; }
 
@@ -222,7 +222,11 @@ export function buildTrackChunk(W, ch, group, dyn) {
   }
 
   wires.build(group, { cast: false, receive: false });
-  if (wireLines.length) { const lg = new THREE.BufferGeometry(); lg.setAttribute('position', new THREE.Float32BufferAttribute(wireLines, 3)); lg.computeBoundingSphere(); const ln = new THREE.LineSegments(lg, wireLineMat()); ln.name = 'catenaryLines'; ln.castShadow = ln.receiveShadow = false; group.add(ln); }
+  if (wireLines.length) { const lg = new THREE.BufferGeometry(); lg.setAttribute('position', new THREE.Float32BufferAttribute(wireLines, 3)); lg.computeBoundingSphere(); const ln = new THREE.LineSegments(lg, wireLineMat()); ln.name = 'catenaryLines'; ln.castShadow = ln.receiveShadow = false;
+    /* RC2 eind: 1-pixellijnen worden niet dunner met de afstand: op 1 km lag de rijdraad als donkere streepjeslijn op de horizon. Per stuk een LOD:
+       verder dan WIRE_LINE_FAR van het middelpunt geen lijnen (een draad van 12 mm is daar onzichtbaar). Geen extra tekenaanroepen. */
+    const c = lg.boundingSphere.center.clone(); lg.translate(-c.x, -c.y, -c.z); lg.computeBoundingSphere(); const lod = new THREE.LOD(); lod.name = 'catenaryLinesLOD'; lod.position.copy(c);
+    lod.addLevel(ln, 0); lod.addLevel(new THREE.Object3D(), WIRE_LINE_FAR); group.add(lod); }
   // --- hectometerpaaltjes ---
   const posts = inf.kmPosts.filter(k => ins(k.s));
   if (posts.length) {

@@ -1,0 +1,69 @@
+{
+ "on": {
+  "laag": {
+   "via": "capture",
+   "mean": 134.7,
+   "sd": 52.7,
+   "dark": 0,
+   "black": false
+  },
+  "hoog": {
+   "via": "capture",
+   "mean": 127.5,
+   "sd": 58.2,
+   "dark": 0.001,
+   "black": false
+  },
+  "stats": {
+   "backend": "webgpu",
+   "csm": true,
+   "calls": [
+    742,
+    742,
+    742,
+    742,
+    742,
+    742
+   ]
+  },
+  "errors": []
+ },
+ "off": {
+  "laag": {
+   "via": "capture",
+   "mean": 134.8,
+   "sd": 52.6,
+   "dark": 0,
+   "black": false
+  },
+  "hoog": {
+   "via": "capture",
+   "mean": 121.9,
+   "sd": 58.1,
+   "dark": 0.013,
+   "black": false
+  },
+  "stats": {
+   "backend": "webgpu",
+   "csm": false,
+   "calls": [
+    579,
+    579,
+    579,
+    579,
+    579,
+    579
+   ]
+  },
+  "errors": []
+ },
+ "checks": {
+  "csmActive": true,
+  "csmOffWorks": true,
+  "noErrors": true,
+  "notBlack": true,
+  "callsOn": 742,
+  "callsOff": 579
+ },
+ "pass": true
+}

@@ -83,7 +83,7 @@ export function building(B, sv, o) {
   if (lay) { facade(1, side ? [] : lay.doorsOut); facade(-1, lay.doorsIn); for (const e of [-1, 1]) bx(wall, e * (len / 2 - 0.15), 0, gy + H / 2, 0.3, dep - 0.6, H); bx(wall, 0, 0, gy + H - 0.15, len - 0.6, dep - 0.6, 0.3); }
   else bx(wall, 0, 0, gy + H / 2, len, dep, H);
   bx(trim, 0, 0, gy + H + 0.3, len + 0.6, dep + 0.6, 0.6);
-  if (o.flat) bx(colorMat(0x8a9096, 0.6, 0.3), 0, 0, gy + H + 0.7, len - 2, dep - 2, 0.3); else if (o.roof === 'pitched') geoAt(pitched(0, gy + H + 0.6, 0, dep, len, o.roofH ?? 7), 0, 0); else geoAt(mansard(0, gy + H + 0.6, 0, len, dep, o.roofH ?? 5), 0, 0);
+  if (o.flat) bx(colorMat(0x8a9096, 0.6, 0.3), 0, 0, gy + H + 0.7, len - 2, dep - 2, 0.3); else if (o.roof === 'pitched') geoAt(pitched(0, gy + H + 0.6, 0, dep, len, o.roofH ?? 7).rotateY(Math.PI / 2), 0, 0); /* RC2 eind: nok langs de gevel (stond 90° gedraaid: dakplaat van 120 m over plein en sporen, Luxembourg) */ else geoAt(mansard(0, gy + H + 0.6, 0, len, dep, o.roofH ?? 5), 0, 0);
   // ramen: rijen langs de buitengevel en de spoorzijde
   const rows = o.flat ? [[H * 0.5, H * 0.8]] : [[H * 0.3, H * 0.34], [H * 0.72, H * 0.24]]; const pitch = o.winPitch ?? 4.5;
   for (const dsg of [1, -1]) for (let a = -len / 2 + 4; a <= len / 2 - 4; a += pitch) { if (o.centre && Math.abs(a) < o.centre.w / 2 + 1) continue; if (lay && (dsg > 0 ? (side ? [] : lay.doorsOut) : lay.doorsIn).some(dA => Math.abs(a - dA) < 2.2 + pitch * 0.25)) continue; for (const [yy, hh] of rows) bx(o.flat ? mat('glass') : dark, a, dsg * (dep / 2 + 0.05), gy + yy, o.flat ? pitch - 0.2 : pitch * 0.45, 0.3, hh); }
@@ -92,7 +92,7 @@ export function building(B, sv, o) {
       if (c.h > H) { bx(wall, 0, dd, gy + H + (c.h - H) / 2, c.w, dep + 3, c.h - H); } }
     else bx(wall, 0, c.dd ?? 1.5, gy + c.h / 2, c.w, dep + 3, c.h); bx(trim, 0, c.dd ?? 1.5, gy + c.h + 0.3, c.w + 0.6, dep + 3.6, 0.6);
     if (c.dome) { const [x, z] = P(0, 1.5); B.add(roofM, new THREE.SphereGeometry(c.dome, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2).translate(x, gy + c.h + 0.6, z)); B.cyl(accent, x, gy + c.h + c.dome + 2, z, 0.6, 1.6, 4, 12); }
-    else if (c.roof === 'pitched') geoAt(pitched(0, gy + c.h + 0.6, 0, dep + 3, c.w, c.roofH ?? 8), 0, 1.5); else geoAt(mansard(0, gy + c.h + 0.6, 0, c.w, dep + 3, c.roofH ?? 8), 0, 1.5);
+    else if (c.roof === 'pitched') geoAt(pitched(0, gy + c.h + 0.6, 0, c.w, dep + 3, c.roofH ?? 8), 0, 1.5); /* RC2 eind: topgevel naar het plein, breedte c.w langs de gevel */ else geoAt(mansard(0, gy + c.h + 0.6, 0, c.w, dep + 3, c.roofH ?? 8), 0, 1.5);
     if (c.arch) { const g = new THREE.CylinderGeometry(c.arch, c.arch, 0.3, 24, 1, false, 0, Math.PI); g.rotateZ(Math.PI / 2); g.rotateY(Math.PI / 2); if (!al[0]) g.rotateY(Math.PI / 2); const [x, z] = P(0, dep / 2 + 3.1); g.translate(x, gy + c.h * 0.42, z); const archG = colorMat(0x5f7787, 0.15, 0.5); B.add(archG, g); /* RC2+: lichter glas met roeden i.p.v. donker vlak */ for (let k = -2; k <= 2; k++) { const hm = c.h * 0.42 + c.arch * Math.sqrt(1 - (k * 0.38) ** 2) - 0.3; bx(colorMat(0x2b3033, 0.5, 0.6), k * c.arch * 0.38, dep / 2 + 3.3, gy + hm / 2, 0.22, 0.12, hm); } bx(colorMat(0x2b3033, 0.5, 0.6), 0, dep / 2 + 3.3, gy + c.h * 0.42, c.arch * 2, 0.12, 0.25); bx(archG, 0, dep / 2 + 3.1, gy + c.h * 0.21, c.arch * 2, 0.3, c.h * 0.42); }
     if (c.clock) { const [x, z] = P(0, dep / 2 + 3.2); B.cyl(colorMat(0xf4f1e6, 0.5), x, gy + c.h - 2.5, z, 1.6, 1.6, 0.3, 24, out[0] ? 'x' : 'z'); clockFace(B, P, 0, dep / 2 + 3.2 + 0.17, gy + c.h - 2.5, 1.5, out[0], out[1]); } }
   for (const t of o.towers || []) { const a = t.at * len / 2, tw = t.w ?? 7, inner = lay && tw < dep && Math.abs(a) + tw / 2 <= len / 2 - 1.5 && t.h > H; /* RC2+: binnentoren pas boven het dak (stond als massief blok midden in de betreedbare hal: Luxembourg) */
@@ -113,12 +113,14 @@ export function building(B, sv, o) {
   return { side, cx, cz };
 }
 // over de sporen hellend puntdak (Rotterdam-type) + doorlopende glazen perronkap
-export function pointedRoof(B, st, sv, o) { const { z0, z1 } = extent(st), s = sv.side || 1, zf = s > 0 ? z1 + 6 : z0 - 6, steel = colorMat(o.color ?? 0x9aa1a6, 0.45, 0.7), wood = colorMat(0x8a6a4a, 0.8);
+export function pointedRoof(B, st, sv, o) { const { z0, z1 } = extent(st), s = sv.side || 1, zf = s > 0 ? z1 + 6 : z0 - 6, steel = colorMat(o.color ?? 0x9aa1a6, 0.45, 0.7);
   const tip = [0, PH + (o.h ?? 30), zf + s * 28], back = zf - s * 14, hw = o.hw ?? 40; const pts = [[-hw, PH + 10, back], [hw, PH + 10, back], tip];
   const tri = (q) => { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(q.flat(), 3)); g.computeVertexNormals(); return g; };
   /* RC2+: voor- en achterzijde als aparte driehoeken. Eén driehoek met indices 0,1,2,2,1,0 gaf genormaliseerde nul-normalen (beide zijden heffen elkaar op): een zwart vlak boven Rotterdam Centraal */
   const g = tri(pts); B.add(steel, g); B.add(steel, tri([pts[1], pts[0], pts[2]]));
-  for (const q of [[pts[0], pts[1], pts[2]], [pts[1], pts[0], pts[2]]]) B.add(wood, tri(q.map(([x, y, z]) => [x, y - 0.5, z]))); for (const sg of [-1, 1]) B.beam(steel, [sg * hw * 0.6, PH - 0.5, zf + s * 6], [sg * hw * 0.6, PH + 14, zf + s * 6], 0.6);
+  /* RC2 eind: onderzijde in geborsteld roestvrij staal (was donkerbruin hout: vanaf het plein zag je vooral dat vlak) + stalen randprofiel langs beide schuine zijden */
+  const inox = colorMat(0xc9ced2, 0.32, 0.85); for (const q of [[pts[0], pts[1], pts[2]], [pts[1], pts[0], pts[2]]]) B.add(inox, tri(q.map(([x, y, z]) => [x, y - 0.5, z])));
+  for (const e of [pts[0], pts[1]]) B.beam(steel, [e[0], e[1] - 0.25, e[2]], [tip[0], tip[1] - 0.25, tip[2]], 0.7); for (const sg of [-1, 1]) B.beam(steel, [sg * hw * 0.6, PH - 0.5, zf + s * 6], [sg * hw * 0.6, PH + 14, zf + s * 6], 0.6);
   B.box(mat('glass'), 0, PH + 6, zf + s * 4, hw * 1.6, 12, 0.2); }
 
 // ---------- stations ----------

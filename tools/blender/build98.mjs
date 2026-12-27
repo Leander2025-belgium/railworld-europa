@@ -5,7 +5,7 @@
 // Vereist Blender 4.x (BLENDER=/pad/naar/blender, standaard 'blender'). Lay-out (ramen, lampen, cabine-oog) komt uit het
 // vorige model van hetzelfde rijtuig, zodat interieur, doorkijk en verlichting blijven aansluiten.
 import fs from 'node:fs'; import path from 'node:path'; import os from 'node:os'; import crypto from 'node:crypto'; import { execFileSync } from 'node:child_process'; import { fileURLToPath } from 'node:url';
-import { createRequire } from 'node:module'; import { pathToFileURL } from 'node:url';
+import { createRequire } from 'node:module'; import { pathToFileURL } from 'node:url'; import { dropDegenerate } from './degen98.mjs';
 // glTF-Transform uit tools/assets (cd tools/assets && npm install), zoals de importpipeline (tools/assets/import_train.mjs)
 const req = createRequire(new URL('../assets/package.json', import.meta.url)); const imp = (n) => import(pathToFileURL(req.resolve(n)).href);
 const { NodeIO } = await imp('@gltf-transform/core'); const { ALL_EXTENSIONS } = await imp('@gltf-transform/extensions'); const { quantize } = await imp('@gltf-transform/functions'); const { KHRMeshQuantization } = await imp('@gltf-transform/extensions');
@@ -41,6 +41,7 @@ for (const tid of TRAINS) for (const code of Object.keys(SPEC.trains[tid].cars))
   // zoals de bestaande pijplijn (tools/trainmodels/lib.mjs): KHR_mesh_quantization voor normalen/kleuren/uv (8 bit), posities blijven float (meters)
   await doc.transform(quantize({ pattern: /^(NORMAL|COLOR_0|TEXCOORD_\d)$/, quantizeNormal: 8, quantizeColor: 8, quantizeTexcoord: 12 }));
   doc.createExtension(KHRMeshQuantization).setRequired(true); // Blender exporteert al int8-normalen: extensie expliciet declareren (geldig glTF)
+  { const { lods } = dropDegenerate(doc); ex.lods.forEach((l, i) => { if (lods[i] != null) l.triangles = lods[i]; }); root.setExtras({ ...ex }); } /* RC2 eind: driehoeken zonder oppervlak weg (tools/blender/degen98.mjs) */
   const buf = Buffer.from(await io.writeBinary(doc)); const file = `${tid}/${code}.glb`; fs.mkdirSync(path.join(OUT, tid), { recursive: true }); fs.writeFileSync(path.join(OUT, file), buf);
   const old = man.models.findIndex(x => x.key === tid + ':' + code); const prev = old >= 0 ? man.models[old] : null;
   const entry = { key: tid + ':' + code, file, lite: false, bytes: buf.length, sha256: crypto.createHash('sha256').update(buf).digest('hex'), triangles: ex.lods.map(l => l.triangles), lengthM: ex.lengthM, blender98: true, alsoFor: prev?.alsoFor || [] };

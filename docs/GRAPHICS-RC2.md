@@ -188,3 +188,16 @@ Batterij, Zeer laag (*Ultra Low*), Laag, Gemiddeld, Hoog, Ultra, Cinematic, Foto
 Beide renderers hebben TAA, GTAO, godrays, bloom, post100 (SSR/bewegingsonscherpte), fysische hemel en hoogtemist. Verschil: WebGPU
 gebruikt per-object snelheidsvectoren (ook bewegende treinen correct), WebGL2 reconstrueert de beweging uit de camera (bewegende
 objecten worden door de variance clipping opgevangen, met iets minder scherpte op snel bewegende treinen).
+
+
+## Eindcontrole schaduwen (RC2 eind)
+
+- Herhaald op de eindcode (`tests/e2e/csm_rc2.cjs`, 19 u, WebGPU, beelden via het render target): CSM aan/uit werkt, 0 fouten, beelden niet zwart.
+  Tekenaanroepen **742 met CSM / 579 zonder** in deze opname (+163; eerder 675/598 = +77: hangt af van welke stukken geladen zijn). Dat is de
+  prijs van drie schaduwcascades en geldt alleen in Ultra en hoger; profiel Hoog (zonder CSM) blijft 2540 tegenover 4421 in 9.8.
+- **Gevonden en opgelost:** een donkere streepjeslijn op de horizon. Eerst leek het een CSM-fout; met raycasting op de donkere pixels bleek het
+  de **rijdraad als 1-pixellijn** (`catenaryLines`) op 1,0–1,2 km: pixellijnen worden niet dunner met de afstand. Bleef ook staan met CSM uit
+  in dezelfde sessie, dus geen CSM-fout. Oplossing: per stuk een LOD, verder dan 600 m van het stuk geen lijnen (`WIRE_LINE_FAR` in
+  `trackMesh.js`); geen extra tekenaanroepen. Beide renderers.
+- Handmatig bekeken (`docs/screenshots-rc2/graphics/csm_*`): geen zichtbare cascadenaden, geen schaduwacne, geen loszwevende schaduwen.
+- Niet gedaan: casters per cascade beperken (kleine objecten niet in de verre cascade) om de extra tekenaanroepen te verlagen → lijst 10.1.

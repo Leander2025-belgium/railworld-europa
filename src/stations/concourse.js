@@ -7,7 +7,7 @@ import { extent, endSide, LANDMARK_ALIAS } from './landmarks.js';
 const PH = 0.76;
 export const CONCOURSE = {
   'antwerpen-centraal': { gy: 4.6, shops: ['Bakkerij', 'Koffiebar', 'Boekhandel', 'Chocolatier'], floor: 0xcfc6b4, rail: 0x2f3a3c },
-  'frankfurt-main-hbf': { gy: 4.6, shops: ['Bäckerei', 'Kaffeebar', 'Buchhandlung', 'Apotheke'], floor: 0xc9c4ba, rail: 0x3a3f44 },
+  'frankfurt-main-hbf': { gy: 4.6, shell: true, shops: ['Bäckerei', 'Kaffeebar', 'Buchhandlung', 'Apotheke'], floor: 0xc9c4ba, rail: 0x3a3f44 },
   'liege-guillemins': { gy: 4.6, shops: ['Boulangerie', 'Café', 'Librairie', 'Pharmacie'], floor: 0xe4e4e0, rail: 0xdcdedf }, // kopse hal alleen waar Guillemins eindpunt is (Gouvy – Luik)
   'oostende': { gy: 4.2, realHall: true, shops: ['Bakkerij', 'Koffiebar', 'Krantenwinkel'], floor: 0xd2ccbe, rail: 0x2c5a6e },
 };
@@ -26,8 +26,10 @@ export function buildConcourse(sv) {
   // 10.0 realHall (Oostende): geen binnengevel/ontvangsthal/trap – de betreedbare hal in het stationsgebouw (hall100) sluit rechtstreeks aan op het dwarsperron
   if (!C.realHall) { box(gevel, 9.8, 10.0, PH, GY + 3.2, zA, dA, true, 'wall'); box(gevel, 9.8, 10.0, PH, GY + 3.2, dB, zB, true, 'wall'); box(gevel, 9.8, 10.0, PH + 4, GY + 3.2, dA, dB); }
   // ontvangsthal (PH) tot x = L/2 + 24, brede trap naar het plein (maaiveld -0,7) en het plein zelf
+  /* RC2 eind: kopgebouw is een betreedbare schil (C.shell, Frankfurt; landmarks.js bouwt het na deze hal): de zijwanden van de ontvangsthal vallen weg (stonden als grijs blok van 14 × 6 m in de hal); vloer, trap en plein blijven (looproutes) */
+  const shell = !C.realHall && !!C.shell;
   if (!C.realHall) { box(floorM, 10.0, 24, PH - 0.12, PH - 0.01, zc - 14, zc + 14); floor(10.0, 24, zc - 14, zc + 14, PH);
-  for (const zz of [zc - 14, zc + 14]) box(gevel, 10, 24, PH, PH + 6, zz - 0.1, zz + 0.1, true, 'wall');
+  if (!shell) for (const zz of [zc - 14, zc + 14]) box(gevel, 10, 24, PH, PH + 6, zz - 0.1, zz + 0.1, true, 'wall');
   { const n = 8; for (let k = 0; k < n; k++) box(floorM, 24 + k * 3.5 / n, 24 + (k + 1) * 3.5 / n, -0.82, PH - 0.12 - (PH + 0.7) * (k + 1) / n, zc - 8, zc + 8); const [x0r, x1r] = xr(24, 27.5); sv.ramp(side > 0 ? x0r : x1r, side > 0 ? x1r : x0r, zc - 8, zc + 8, PH, -0.7); }
   floor(27.5, 140, zA - 60, zB + 60, -0.7, { plaza: true }); sv.node('plazaFront', X(40), -0.7, zc); }
   else { floor(42, 140, zA - 60, zB + 60, -0.7, { plaza: true }); sv.node('plazaFront', X(46), -0.7, zc); }

@@ -177,9 +177,9 @@ Alle browsertests draaien met SwiftShader (softwarerendering). Het zijn function
 
 | Station | Wat nog zichtbaar is | Status |
 |---|---|---|
-| Brussel-Centraal | open bak in plaats van het echte ondergrondse station; de `headhigh`-camera valt op een dak, daarom luchtbeeld gebruikt | vereenvoudiging, gedocumenteerd |
-| Lille Europe | open in plaats van onder de betonnen overkapping; gras op het voorplein (buiten de hal, geen fout in de vloer) | vereenvoudiging |
-| Luxembourg | donkere, omgekeerde piramidevorm boven het voorplein: onderkant van een parapluluifel in tegenlicht | **open** (niet opgelost) |
-| Frankfurt Hbf | grijs blok van de liftschacht in de hal (was er al in RC2) | **open**, cosmetisch |
-| Rotterdam Centraal | puntdak in bruin/koper in plaats van de echte RVS-bekleding | **open**, materiaal |
+| Brussel-Centraal | open bak in plaats van het echte ondergrondse station; de `headhigh`-camera valt op een dak, daarom luchtbeeld gebruikt | vereenvoudiging, gedocumenteerd; **niet verder aangepast**: geen betrouwbare 3D-gegevens van het Horta-gebouw en de perronoverkapping; terug overkappen zou de sporen en perrons in de luchtbeelden opnieuw verbergen (de oorspronkelijke klacht). Voor 10.1 |
+| Lille Europe | open in plaats van onder de betonnen overkapping; gras op het voorplein (buiten de hal, geen fout in de vloer) | vereenvoudiging; **niet verder aangepast** om dezelfde reden (geen betrouwbare maatgegevens van de overkapping met torens). Voor 10.1 |
+| Luxembourg | donkere, omgekeerde piramidevorm boven het voorplein | **opgelost (RC2 eind)**: het was geen luifel maar het zadeldak van het stationsgebouw, 90° gedraaid in de code (`building()` in `landmarks7.js`): een dakplaat van 120 m lag over plein en sporen. Dezelfde fout zat in **31 andere stations** met een zadeldak (landmarks90) en in het middenrisaliet van Aachen; alle gecorrigeerd. Beelden: `station6_luxembourg-*`, `eind_dakfix_*` |
+| Frankfurt Hbf | grijs blok in de hal | **opgelost (RC2 eind)**: geen liftschacht maar een zijwand (14 × 6 m) van de oude 8.0-ontvangsthal (`concourse.js`) die in de betreedbare kopgebouwhal stond; de twee zijwanden vallen weg, vloer/trap/plein blijven (looproutetest `p81` groen) |
+| Rotterdam Centraal | puntdak in bruin in plaats van RVS | **opgelost (RC2 eind)**: onderzijde van het puntdak in geborsteld roestvrij staal (was donker hout; vanaf het plein zag je vooral dat vlak) + stalen randprofiel langs beide schuine zijden |
 | Den Haag C., London St Pancras, Strasbourg | niet op een speelbare route (zie NETWORK-RC2): geen betrouwbare verbinding in de spoorgraaf of station ontbreekt in de data | geblokkeerd door data, geen fictieve sporen |
