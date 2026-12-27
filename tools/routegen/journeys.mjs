@@ -45,6 +45,13 @@ const PRESETS = [
   ['paris-brussel', 'Paris – TGV Haute-Picardie – Fretin – Brussel', [['paris-lille', null, 'tgv-haute-picardie'], ['haute-picardie-brussel', 'tgv-haute-picardie', null]]],
   ['frankfurt-basel', 'Frankfurt – Darmstadt – Mannheim – Karlsruhe – Freiburg – Basel', [['frankfurt-mannheim', null, 'mannheim-hbf'], ['mannheim-karlsruhe', 'mannheim-hauptbahnhof', 'karlsruhe-hauptbahnhof'], ['karlsruhe-basel', 'karlsruhe-hauptbahnhof', null]]],
   ['brussel-paris', 'Brussel – Lille – Paris (LGV 1 / LGV Nord)', [['brussel-lille', null, 'lille-europe'], ['paris-lille', 'lille-europe', 'paris-nord']]],
+  /* 10.1 Connected Europe: Eurostar door de Kanaaltunnel (HS1 – Running Tunnel – LGV Nord), alleen opgenomen als alle controles slagen */
+  ['london-brussel', 'London St Pancras – Kanaaltunnel – Lille-Europe – Brussel-Zuid', [['london-lille', null, 'lille-europe'], ['brussel-lille', 'lille-europe', null]]],
+  ['brussel-london', 'Brussel-Zuid – Lille-Europe – Kanaaltunnel – London St Pancras', [['brussel-lille', null, 'lille-europe'], ['london-lille', 'lille-europe', null]]],
+  ['london-paris', 'London St Pancras – Kanaaltunnel – Lille-Europe – Paris Nord', [['london-lille', null, 'lille-europe'], ['paris-lille', 'lille-europe', null]]],
+  ['paris-london', 'Paris Nord – Lille-Europe – Kanaaltunnel – London St Pancras', [['paris-lille', null, 'lille-europe'], ['london-lille', 'lille-europe', null]]],
+  ['amsterdam-london', 'Amsterdam – Rotterdam – Antwerpen – Brussel – Lille – Kanaaltunnel – London', [['rotterdam-amsterdam', null, 'rotterdam-centraal'], ['antwerpen-rotterdam', 'rotterdam-centraal', 'antwerpen-centraal'], ['brussel-antwerpen', 'antwerpen-centraal', 'brussel-zuid'], ['brussel-lille', 'brussel-zuid', 'lille-europe'], ['london-lille', 'lille-europe', null]]],
+  ['london-amsterdam', 'London – Kanaaltunnel – Lille – Brussel – Antwerpen – Rotterdam – Amsterdam', [['london-lille', null, 'lille-europe'], ['brussel-lille', 'lille-europe', 'brussel-zuid'], ['brussel-antwerpen', 'brussel-zuid', 'antwerpen-centraal'], ['antwerpen-rotterdam', 'antwerpen-centraal', 'rotterdam-centraal'], ['rotterdam-amsterdam', 'rotterdam-centraal', null]]],
   ['basel-chur', 'Basel – Zürich – Chur', [['basel-zuerich', null, 'zurich-hauptbahnhof'], ['zuerich-chur', 'zurich-hb', null]]],
 ];
 const out = [], rejected = [];

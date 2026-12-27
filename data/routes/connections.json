@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-26",
+ "generated": "2026-12-27",
  "note": "Overstapstations tussen speelbare routes (automatisch uit de routebestanden).",
  "stations": {
   "uic:8001071": [
@@ -1109,6 +1109,18 @@
      -1
     ],
     "first": "Brussel-Zuid",
+    "last": "Lille-Europe"
+   },
+   {
+    "route": "london-lille",
+    "routeName": "London St Pancras – High Speed 1 – Kanaaltunnel – Calais-Fréthun – Lille-Europe",
+    "station": "lille-europe",
+    "name": "Lille-Europe",
+    "pos": "end",
+    "dirs": [
+     -1
+    ],
+    "first": "London St Pancras International",
     "last": "Lille-Europe"
    }
   ],

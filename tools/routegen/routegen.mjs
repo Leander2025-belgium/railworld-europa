@@ -21,7 +21,7 @@ const b64 = (i16) => Buffer.from(i16.buffer, i16.byteOffset, i16.byteLength).toS
 async function gen(spec, net, dem) {
   log(`\n== ${spec.id}: ${spec.name}`);
   const find = (n, cc) => { const c = stationsAll.filter(s => (s.n === n || s.n === n.replace(/ Hbf$/, ' Hauptbahnhof')) && (!cc || s.cc === cc)); if (!c.length) throw new Error('station niet gevonden: ' + n); return c.sort((a, b) => (a.k === 'station' ? 0 : 1) - (b.k === 'station' ? 0 : 1) || a.d - b.d)[0]; };
-  const via = spec.via.map(v => typeof v === 'string' ? find(v) : v.wp ? { id: 'wp:' + v.wp.join(','), n: v.label || 'tussenpunt', lon: v.wp[0], lat: v.wp[1], d: v.r || 60, wp: true } : find(v.n, v.cc)); // wp = tussenpunt op het spoor (geen station), om de juiste lijn af te dwingen
+  const via = spec.via.map(v => typeof v === 'string' ? find(v) : v.wp ? { id: 'wp:' + v.wp.join(','), n: v.label || 'tussenpunt', lon: v.wp[0], lat: v.wp[1], d: v.r || 60, wp: true, strict: !!v.strict } : find(v.n, v.cc)); // wp = tussenpunt op het spoor (geen station), om de juiste lijn af te dwingen
   // 1. routeren langs de via-stations, met doorlopende rijrichting
   // 9.0: bij 'surface'-stations stedelijke tunnelranden (S-Bahn/RER) binnen 3 km uitsluiten, zodat IC/ICE bovengronds rijden
   let exclude = null; if ((spec.surface || []).length) { exclude = new Set(); const sv = spec.surface.map(n => find(n));
@@ -29,11 +29,12 @@ async function gen(spec, net, dem) {
     for (const e of net.edges) if (tl(e) > 400 && e.g.some(p => sv.some(s => llDist(p, [s.lon, s.lat]) < 3000))) exclude.add(e.i); log(`  ${exclude.size} stedelijke tunnelranden uitgesloten`); }
   const legsAll = []; let lastDir = null;
   for (let i = 0; i < via.length - 1; i++) {
-    const a = via[i], b = via[i + 1]; const cand = (s) => { let c = net.candidates(s.lon, s.lat, s.d + 160, spec.preferClasses || spec.classes); if ((spec.surface || []).includes(s.n)) c = c.filter(k => !(net.edges[k.edge].tun || []).some(([x, y]) => k.pi >= x && k.pi <= y)); /* bovengronds station: ondergrondse perrons (RER, S-Bahn) uitsluiten */ if (!c.length) { const e = net.edgeOf(s.e[0], s.e[1]); return [{ edge: e.i, pi: s.e[2] }]; } return c; };
+    const a = via[i], b = via[i + 1]; const cand = (s) => { let c = net.candidates(s.lon, s.lat, s.strict ? s.d : s.d + 160, /* 10.1: strict = alleen het spoor binnen r (bv. HS1-tunnel naast de North London Line) */ spec.preferClasses || spec.classes); if ((spec.surface || []).includes(s.n)) c = c.filter(k => !(net.edges[k.edge].tun || []).some(([x, y]) => k.pi >= x && k.pi <= y)); /* bovengronds station: ondergrondse perrons (RER, S-Bahn) uitsluiten */ if (!c.length) { const e = net.edgeOf(s.e[0], s.e[1]); return [{ edge: e.i, pi: s.e[2] }]; } return c; };
     let from = cand(a), startDirs = [1, -1];
     if (legsAll.length) { const L = legsAll[legsAll.length - 1]; from = [{ edge: L.e, pi: L.to }]; startDirs = [L.dir]; legsAll.pop(); }
     const r = net.route(from, cand(b), { classes: spec.classes, startDirs, maxTurnDeg: spec.maxTurnDeg || 65, exclude });
     if (!r) throw new Error(`geen route ${a.n} -> ${b.n}`); log(`  ${a.n} -> ${b.n}: ${(r.cost / 1000).toFixed(1)} km-kosten, ${r.legs.length} delen`);
+    if (process.env.RW_DEBUG) { const nm = []; for (const L of r.legs) { const e = net.edges[L.e], k = e.n || '?'; if (!nm.length || nm[nm.length - 1][0] !== k) nm.push([k, 0]); nm[nm.length - 1][1] += e.len; } log('    ' + nm.map(([n, l]) => n + ':' + (l / 1000).toFixed(1)).join(' | ').slice(0, 900)); }
     legsAll.push(...r.legs);
   }
   // doorloop na het eindstation / vóór het beginstation langs het echte spoor (rechtste vervolg), anders recht doorgetrokken
@@ -84,7 +85,7 @@ async function gen(spec, net, dem) {
   // verlengen indien doodlopend (kopstation): recht doorgetrokken, gemarkeerd als procedureel
   const extend = (atEnd, meters) => { if (meters <= 50) return 0; const p = atEnd ? pts[pts.length - 1] : pts[0]; let q = atEnd ? pts[pts.length - 2] : pts[1]; /* 9.0: richting over >=40 m meten (bijna samenvallende eindpunten gaven een knik) */ for (let k = 1; k < 40 && k < pts.length && llDist(p, q) < 40; k++) q = atEnd ? pts[pts.length - 1 - k] : pts[k]; const dx = p[0] - q[0], dy = p[1] - q[1], l = llDist(p, q) || 1; const n = Math.ceil(meters / 50), add = [];
     for (let k = 1; k <= n; k++) add.push([p[0] + dx / l * 50 * k, p[1] + dy / l * 50 * k]); if (atEnd) pts = pts.concat(add); else pts = add.reverse().concat(pts); return n * 50; };
-  const extendTo = (to, past) => { const p = pts[0], d = llDist(p, to), n = Math.ceil((d + past) / 50), dx = (to[0] - p[0]) / d, dy = (to[1] - p[1]) / d, add = []; for (let k = 1; k <= n; k++) add.push([p[0] + dx * 50 * k, p[1] + dy * 50 * k]); pts = add.reverse().concat(pts); return n * 50; };
+  const extendTo = (to, past) => { if (llDist(pts[0], to) < 5) { const q = pts[1], dd = llDist(pts[0], q) || 1; to = [pts[0][0] + (pts[0][0] - q[0]) / dd * 1e-9, pts[0][1] + (pts[0][1] - q[1]) / dd * 1e-9]; /* 10.1: spoor eindigt al op het doel (kopstation): richting van het laatste stuk volgen */ } const p = pts[0], d = Math.max(llDist(p, to), 1e-6), n = Math.ceil((d + past) / 50), dx = (to[0] - p[0]) / d, dy = (to[1] - p[1]) / d, add = []; for (let k = 1; k <= n; k++) add.push([p[0] + dx * 50 * k, p[1] + dy * 50 * k]); pts = add.reverse().concat(pts); return n * 50; };
   const extHead = spec.headTo ? extendTo(spec.headTo, spec.headPast ?? 250) : extend(false, RUN - headRest - head.acc), extTail = extend(true, RUN - tailRest - tail.acc);
   cum = [0]; for (let i = 1; i < pts.length; i++) cum.push(cum[i - 1] + llDist(pts[i - 1], pts[i])); const L = cum[cum.length - 1];
   const shift = extHead; const tunnels = A.tunnels.map(([a, b]) => [a + shift, b + shift]), bridges = A.bridges.map(([a, b]) => [a + shift, b + shift]);
@@ -176,9 +177,10 @@ async function gen(spec, net, dem) {
 
 const ccs = (process.env.RW_CC || 'DE,BE,NL,LU,DK,FR,CH,AT').split(','); // 9.0: landen te laden (bv. RW_CC=GB of RW_CC=IT,CH,AT)
 log('netwerk laden…'); const net = new RailNetwork(ccs.map(cc => J('data/world/network/' + cc + '.json')));
+if (process.env.RW_SNAP) log(`10.1: ${net.snapGaps(+process.env.RW_SNAP)} losse eindpunten samengevoegd (≤ ${process.env.RW_SNAP} m, geen nieuw spoor)`); // 10.1: o.a. HS1 (Overture splitst daar zonder gedeeld knooppunt)
 log(`${net.edges.length} randen, ${net.nodeEdges.size} knooppunten`);
 const dem = new DEM(path.join(ROOT, 'tools/cache/dem'), 12);
 const idxFile = path.join(ROOT, 'data/routes/index.json'); const index = fs.existsSync(idxFile) ? JSON.parse(fs.readFileSync(idxFile, 'utf8')) : { routes: [] };
-for (const spec of todo) { try { const r = await gen(spec, net, dem); index.routes = index.routes.filter(x => x.id !== r.id).concat([r]); } catch (e) { console.error('MISLUKT', spec.id, e.message, process.env.RG_STACK ? e.stack : ''); process.exitCode = 1; } }
+for (const spec of todo) { try { const r = await gen(spec, net, dem); index.routes = index.routes.filter(x => x.id !== r.id).concat([r]); } catch (e) { console.error('MISLUKT', spec.id, e.message, process.env.RW_DEBUG ? e.stack : '', process.env.RG_STACK ? e.stack : ''); process.exitCode = 1; } }
 index.routes.sort((a, b) => specs.findIndex(s => s.id === a.id) - specs.findIndex(s => s.id === b.id));
 fs.writeFileSync(idxFile, JSON.stringify(index, null, 1));

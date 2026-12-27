@@ -28334,6 +28334,74 @@
      "cat": 3
     }
    ]
+  },
+  {
+   "id": "london-lille",
+   "name": "London St Pancras – High Speed 1 – Kanaaltunnel – Calais-Fréthun – Lille-Europe",
+   "country": "GB",
+   "electrification": "25 kV 50 Hz",
+   "minPlatform": 400,
+   "countries": [
+    "GB",
+    "FR"
+   ],
+   "km": 263.5,
+   "stations": 6,
+   "tunnels": 15,
+   "bridges": 10,
+   "minElev": -1,
+   "maxElev": 118,
+   "from": "London St Pancras International",
+   "to": "Lille-Europe",
+   "narrow": false,
+   "protection": "TVM 430 / KVB (HS1, Kanaaltunnel, LGV Nord)",
+   "sizeKB": 3496,
+   "tutorial": null,
+   "defaultTrain": "eurostar",
+   "start": [
+    {
+     "id": "london-st-pancras-international",
+     "name": "London St Pancras International",
+     "lat": 51.540809,
+     "lon": -0.123236,
+     "cat": 3
+    },
+    {
+     "id": "stratford-international",
+     "name": "Stratford International",
+     "lat": 51.544705,
+     "lon": -0.008832,
+     "cat": 3
+    },
+    {
+     "id": "ebbsfleet-international",
+     "name": "Ebbsfleet International",
+     "lat": 51.443386,
+     "lon": 0.320698,
+     "cat": 3
+    },
+    {
+     "id": "ashford-international",
+     "name": "Ashford International",
+     "lat": 51.143757,
+     "lon": 0.875547,
+     "cat": 3
+    },
+    {
+     "id": "calais-frethun",
+     "name": "Calais-Fréthun",
+     "lat": 50.901916,
+     "lon": 1.811299,
+     "cat": 3
+    },
+    {
+     "id": "lille-europe",
+     "name": "Lille-Europe",
+     "lat": 50.638944,
+     "lon": 3.075441,
+     "cat": 3
+    }
+   ]
   }
  ]
 }

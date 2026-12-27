@@ -1,0 +1,44 @@
+{
+ "routeId": "london-lille",
+ "note": "Gegenereerde dienstregeling naar het patroon van het werkelijke aanbod (geen officiële dienstregeling).",
+ "lines": [
+  {
+   "id": "IC",
+   "product": "IC",
+   "label": "Eurostar",
+   "trains": [
+    "eurostar",
+    "eurostar_e300"
+   ],
+   "every": 120,
+   "dwell": 120,
+   "freight": false,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "07:04",
+     "last": "19:04",
+     "stops": [
+      "london-st-pancras-international",
+      "lille-europe"
+     ],
+     "origin": "London St Pancras International",
+     "dest": "Lille-Europe",
+     "num": 101101
+    },
+    {
+     "dir": -1,
+     "first": "07:04",
+     "last": "19:04",
+     "stops": [
+      "lille-europe",
+      "london-st-pancras-international"
+     ],
+     "origin": "Lille-Europe",
+     "dest": "London St Pancras International",
+     "num": 101102
+    }
+   ]
+  }
+ ]
+}

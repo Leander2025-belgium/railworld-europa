@@ -4276,9 +4276,8 @@
     "KVB",
     "TBL1+",
     "ATB",
-    "ETCS"
-   ],
-   "admit": [
+    "ETCS", "AWS", "TPWS"],
+   "admit": ["GB", 
     "FR",
     "BE",
     "NL",

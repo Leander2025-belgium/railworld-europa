@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-26T21:55:46.427Z",
+ "generated": "2026-12-27T21:40:44.368Z",
  "note": "Doorlopende reizen: één tracé over meerdere routebestanden, gecontroleerd door tools/routegen/journeys.mjs",
  "journeys": [
   {
@@ -4124,6 +4124,1376 @@
    ],
    "tunnels": 4,
    "bridges": 27
+  },
+  {
+   "id": "reis:london-brussel",
+   "journey": true,
+   "name": "London St Pancras – Kanaaltunnel – Lille-Europe – Brussel-Zuid",
+   "country": "GB",
+   "from": "London St Pancras International",
+   "to": "Brussel-Zuid",
+   "narrow": false,
+   "minElev": -1,
+   "maxElev": 116,
+   "minPlatform": 320,
+   "start": [
+    {
+     "id": "london-st-pancras-international",
+     "name": "London St Pancras International",
+     "lat": 51.540809,
+     "lon": -0.123236,
+     "cat": 3
+    },
+    {
+     "id": "stratford-international",
+     "name": "Stratford International",
+     "lat": 51.544705,
+     "lon": -0.008832,
+     "cat": 3
+    },
+    {
+     "id": "ebbsfleet-international",
+     "name": "Ebbsfleet International",
+     "lat": 51.443386,
+     "lon": 0.320698,
+     "cat": 3
+    },
+    {
+     "id": "ashford-international",
+     "name": "Ashford International",
+     "lat": 51.143757,
+     "lon": 0.875547,
+     "cat": 3
+    },
+    {
+     "id": "calais-frethun",
+     "name": "Calais-Fréthun",
+     "lat": 50.901916,
+     "lon": 1.811299,
+     "cat": 3
+    },
+    {
+     "id": "lille-europe",
+     "name": "Lille-Europe",
+     "lat": 50.638944,
+     "lon": 3.075441,
+     "cat": 3
+    },
+    {
+     "id": "ruisbroek",
+     "name": "Ruisbroek",
+     "lat": 50.79112,
+     "lon": 4.294822,
+     "cat": 2
+    },
+    {
+     "id": "brussel-zuid",
+     "name": "Brussel-Zuid",
+     "lat": 50.835565,
+     "lon": 4.33634,
+     "cat": 3
+    }
+   ],
+   "electrification": "25 kV 50 Hz",
+   "protection": "TVM 430 / KVB (HS1, Kanaaltunnel, LGV Nord) / TBL2 / TVM 430",
+   "countries": [
+    "GB",
+    "FR",
+    "BE"
+   ],
+   "defaultTrain": "eurostar",
+   "segments": [
+    {
+     "route": "london-lille",
+     "from": null,
+     "to": "lille-europe"
+    },
+    {
+     "route": "brussel-lille",
+     "from": "lille-europe",
+     "to": null
+    }
+   ],
+   "km": 374.1,
+   "stations": 9,
+   "gauge": 1.435,
+   "junctions": [
+    {
+     "at": "lille-europe",
+     "maxStepM": 2,
+     "turnDeg": 7.3,
+     "kink60mDeg": 1.6
+    }
+   ],
+   "tunnels": 20,
+   "bridges": 20
+  },
+  {
+   "id": "reis:brussel-london",
+   "journey": true,
+   "name": "Brussel-Zuid – Lille-Europe – Kanaaltunnel – London St Pancras",
+   "country": "BE",
+   "from": "Brussel-Zuid",
+   "to": "London St Pancras International",
+   "narrow": false,
+   "minElev": -1,
+   "maxElev": 117,
+   "minPlatform": 320,
+   "start": [
+    {
+     "id": "brussel-zuid",
+     "name": "Brussel-Zuid",
+     "lat": 50.835565,
+     "lon": 4.33634,
+     "cat": 3
+    },
+    {
+     "id": "ruisbroek",
+     "name": "Ruisbroek",
+     "lat": 50.79112,
+     "lon": 4.294822,
+     "cat": 2
+    },
+    {
+     "id": "lille-europe",
+     "name": "Lille-Europe",
+     "lat": 50.639004,
+     "lon": 3.075791,
+     "cat": 3
+    },
+    {
+     "id": "calais-frethun",
+     "name": "Calais-Fréthun",
+     "lat": 50.901916,
+     "lon": 1.811299,
+     "cat": 3
+    },
+    {
+     "id": "ashford-international",
+     "name": "Ashford International",
+     "lat": 51.143757,
+     "lon": 0.875547,
+     "cat": 3
+    },
+    {
+     "id": "ebbsfleet-international",
+     "name": "Ebbsfleet International",
+     "lat": 51.443386,
+     "lon": 0.320698,
+     "cat": 3
+    },
+    {
+     "id": "stratford-international",
+     "name": "Stratford International",
+     "lat": 51.544705,
+     "lon": -0.008832,
+     "cat": 3
+    },
+    {
+     "id": "london-st-pancras-international",
+     "name": "London St Pancras International",
+     "lat": 51.540809,
+     "lon": -0.123236,
+     "cat": 3
+    }
+   ],
+   "electrification": "25 kV 50 Hz",
+   "protection": "TBL2 / TVM 430 / TVM 430 / KVB (HS1, Kanaaltunnel, LGV Nord)",
+   "countries": [
+    "BE",
+    "FR",
+    "GB"
+   ],
+   "defaultTrain": "eurostar",
+   "segments": [
+    {
+     "route": "brussel-lille",
+     "from": null,
+     "to": "lille-europe"
+    },
+    {
+     "route": "london-lille",
+     "from": "lille-europe",
+     "to": null
+    }
+   ],
+   "km": 374.1,
+   "stations": 9,
+   "gauge": 1.435,
+   "junctions": [
+    {
+     "at": "lille-europe",
+     "maxStepM": 2,
+     "turnDeg": 1.9,
+     "kink60mDeg": 0.8
+    }
+   ],
+   "tunnels": 20,
+   "bridges": 20
+  },
+  {
+   "id": "reis:london-paris",
+   "journey": true,
+   "name": "London St Pancras – Kanaaltunnel – Lille-Europe – Paris Nord",
+   "country": "GB",
+   "from": "London St Pancras International",
+   "to": "Paris Nord",
+   "narrow": false,
+   "minElev": -1,
+   "maxElev": 144,
+   "minPlatform": 320,
+   "start": [
+    {
+     "id": "london-st-pancras-international",
+     "name": "London St Pancras International",
+     "lat": 51.540809,
+     "lon": -0.123236,
+     "cat": 3
+    },
+    {
+     "id": "stratford-international",
+     "name": "Stratford International",
+     "lat": 51.544705,
+     "lon": -0.008832,
+     "cat": 3
+    },
+    {
+     "id": "ebbsfleet-international",
+     "name": "Ebbsfleet International",
+     "lat": 51.443386,
+     "lon": 0.320698,
+     "cat": 3
+    },
+    {
+     "id": "ashford-international",
+     "name": "Ashford International",
+     "lat": 51.143757,
+     "lon": 0.875547,
+     "cat": 3
+    },
+    {
+     "id": "calais-frethun",
+     "name": "Calais-Fréthun",
+     "lat": 50.901916,
+     "lon": 1.811299,
+     "cat": 3
+    },
+    {
+     "id": "lille-europe",
+     "name": "Lille-Europe",
+     "lat": 50.638944,
+     "lon": 3.075441,
+     "cat": 3
+    },
+    {
+     "id": "tgv-haute-picardie",
+     "name": "TGV Haute-Picardie",
+     "lat": 49.859191,
+     "lon": 2.83225,
+     "cat": 3
+    },
+    {
+     "id": "villiers-le-bel-gonesse-arnouville",
+     "name": "Villiers-le-Bel - Gonesse - Arnouville",
+     "lat": 48.993767,
+     "lon": 2.416552,
+     "cat": 2
+    },
+    {
+     "id": "pierrefitte-stains-t11",
+     "name": "Pierrefitte - Stains T11",
+     "lat": 48.960256,
+     "lon": 2.36705,
+     "cat": 2
+    },
+    {
+     "id": "stade-de-france-saint-denis",
+     "name": "Stade de France - Saint-Denis",
+     "lat": 48.917649,
+     "lon": 2.349937,
+     "cat": 2
+    },
+    {
+     "id": "paris-nord",
+     "name": "Paris Nord",
+     "lat": 48.890547,
+     "lon": 2.356617,
+     "cat": 3
+    }
+   ],
+   "electrification": "25 kV 50 Hz",
+   "protection": "TVM 430 / KVB (HS1, Kanaaltunnel, LGV Nord) / TVM 430 / KVB",
+   "countries": [
+    "GB",
+    "FR"
+   ],
+   "defaultTrain": "eurostar",
+   "segments": [
+    {
+     "route": "london-lille",
+     "from": null,
+     "to": "lille-europe"
+    },
+    {
+     "route": "paris-lille",
+     "from": "lille-europe",
+     "to": null
+    }
+   ],
+   "km": 491.5,
+   "stations": 11,
+   "gauge": 1.435,
+   "junctions": [
+    {
+     "at": "lille-europe",
+     "maxStepM": 2,
+     "turnDeg": 7.4,
+     "kink60mDeg": 1.6
+    }
+   ],
+   "tunnels": 19,
+   "bridges": 24
+  },
+  {
+   "id": "reis:paris-london",
+   "journey": true,
+   "name": "Paris Nord – Lille-Europe – Kanaaltunnel – London St Pancras",
+   "country": "FR",
+   "from": "Paris Nord",
+   "to": "London St Pancras International",
+   "narrow": false,
+   "minElev": -1,
+   "maxElev": 143,
+   "minPlatform": 320,
+   "start": [
+    {
+     "id": "paris-nord",
+     "name": "Paris Nord",
+     "lat": 48.890547,
+     "lon": 2.356617,
+     "cat": 3
+    },
+    {
+     "id": "stade-de-france-saint-denis",
+     "name": "Stade de France - Saint-Denis",
+     "lat": 48.917649,
+     "lon": 2.349937,
+     "cat": 2
+    },
+    {
+     "id": "pierrefitte-stains-t11",
+     "name": "Pierrefitte - Stains T11",
+     "lat": 48.960256,
+     "lon": 2.36705,
+     "cat": 2
+    },
+    {
+     "id": "villiers-le-bel-gonesse-arnouville",
+     "name": "Villiers-le-Bel - Gonesse - Arnouville",
+     "lat": 48.993767,
+     "lon": 2.416552,
+     "cat": 2
+    },
+    {
+     "id": "tgv-haute-picardie",
+     "name": "TGV Haute-Picardie",
+     "lat": 49.859191,
+     "lon": 2.83225,
+     "cat": 3
+    },
+    {
+     "id": "lille-europe",
+     "name": "Lille-Europe",
+     "lat": 50.639017,
+     "lon": 3.075779,
+     "cat": 3
+    },
+    {
+     "id": "calais-frethun",
+     "name": "Calais-Fréthun",
+     "lat": 50.901916,
+     "lon": 1.811299,
+     "cat": 3
+    },
+    {
+     "id": "ashford-international",
+     "name": "Ashford International",
+     "lat": 51.143757,
+     "lon": 0.875547,
+     "cat": 3
+    },
+    {
+     "id": "ebbsfleet-international",
+     "name": "Ebbsfleet International",
+     "lat": 51.443386,
+     "lon": 0.320698,
+     "cat": 3
+    },
+    {
+     "id": "stratford-international",
+     "name": "Stratford International",
+     "lat": 51.544705,
+     "lon": -0.008832,
+     "cat": 3
+    },
+    {
+     "id": "london-st-pancras-international",
+     "name": "London St Pancras International",
+     "lat": 51.540809,
+     "lon": -0.123236,
+     "cat": 3
+    }
+   ],
+   "electrification": "25 kV 50 Hz",
+   "protection": "TVM 430 / KVB / TVM 430 / KVB (HS1, Kanaaltunnel, LGV Nord)",
+   "countries": [
+    "FR",
+    "GB"
+   ],
+   "defaultTrain": "eurostar",
+   "segments": [
+    {
+     "route": "paris-lille",
+     "from": null,
+     "to": "lille-europe"
+    },
+    {
+     "route": "london-lille",
+     "from": "lille-europe",
+     "to": null
+    }
+   ],
+   "km": 491.5,
+   "stations": 11,
+   "gauge": 1.435,
+   "junctions": [
+    {
+     "at": "lille-europe",
+     "maxStepM": 2,
+     "turnDeg": 1.9,
+     "kink60mDeg": 0.8
+    }
+   ],
+   "tunnels": 19,
+   "bridges": 24
+  },
+  {
+   "id": "reis:amsterdam-london",
+   "journey": true,
+   "name": "Amsterdam – Rotterdam – Antwerpen – Brussel – Lille – Kanaaltunnel – London",
+   "country": "NL",
+   "from": "Amsterdam Centraal",
+   "to": "London St Pancras International",
+   "narrow": false,
+   "minElev": -7,
+   "maxElev": 117,
+   "minPlatform": 320,
+   "start": [
+    {
+     "id": "amsterdam-centraal",
+     "name": "Amsterdam Centraal",
+     "lat": 52.378803,
+     "lon": 4.900418,
+     "cat": 3
+    },
+    {
+     "id": "amsterdam-sloterdijk",
+     "name": "Amsterdam Sloterdijk",
+     "lat": 52.389053,
+     "lon": 4.838232,
+     "cat": 2
+    },
+    {
+     "id": "amsterdam-lelylaan",
+     "name": "Amsterdam Lelylaan",
+     "lat": 52.357837,
+     "lon": 4.834125,
+     "cat": 2
+    },
+    {
+     "id": "schiphol-airport",
+     "name": "Schiphol Airport",
+     "lat": 52.309671,
+     "lon": 4.76196,
+     "cat": 3
+    },
+    {
+     "id": "hoofddorp",
+     "name": "Hoofddorp",
+     "lat": 52.292715,
+     "lon": 4.69902,
+     "cat": 2
+    },
+    {
+     "id": "nieuw-vennep",
+     "name": "Nieuw Vennep",
+     "lat": 52.258773,
+     "lon": 4.645296,
+     "cat": 2
+    },
+    {
+     "id": "sassenheim",
+     "name": "Sassenheim",
+     "lat": 52.214918,
+     "lon": 4.51623,
+     "cat": 2
+    },
+    {
+     "id": "leiden-centraal",
+     "name": "Leiden Centraal",
+     "lat": 52.166534,
+     "lon": 4.481862,
+     "cat": 3
+    },
+    {
+     "id": "de-vink",
+     "name": "De Vink",
+     "lat": 52.147198,
+     "lon": 4.456305,
+     "cat": 2
+    },
+    {
+     "id": "voorschoten",
+     "name": "Voorschoten",
+     "lat": 52.126302,
+     "lon": 4.433678,
+     "cat": 2
+    },
+    {
+     "id": "den-haag-mariahoeve",
+     "name": "Den Haag Mariahoeve",
+     "lat": 52.090991,
+     "lon": 4.36997,
+     "cat": 2
+    },
+    {
+     "id": "den-haag-hs",
+     "name": "Den Haag HS",
+     "lat": 52.069817,
+     "lon": 4.322573,
+     "cat": 3
+    },
+    {
+     "id": "den-haag-moerwijk",
+     "name": "Den Haag Moerwijk",
+     "lat": 52.05458,
+     "lon": 4.308811,
+     "cat": 2
+    },
+    {
+     "id": "rijswijk",
+     "name": "Rijswijk",
+     "lat": 52.037667,
+     "lon": 4.322156,
+     "cat": 2
+    },
+    {
+     "id": "delft-campus",
+     "name": "Delft Campus",
+     "lat": 51.991146,
+     "lon": 4.364861,
+     "cat": 2
+    },
+    {
+     "id": "rotterdam-centraal",
+     "name": "Rotterdam Centraal",
+     "lat": 51.925095,
+     "lon": 4.469321,
+     "cat": 3
+    },
+    {
+     "id": "rotterdam-zuid",
+     "name": "Rotterdam Zuid",
+     "lat": 51.904875,
+     "lon": 4.509647,
+     "cat": 2
+    },
+    {
+     "id": "rotterdam-lombardijen",
+     "name": "Rotterdam Lombardijen",
+     "lat": 51.880472,
+     "lon": 4.53125,
+     "cat": 2
+    },
+    {
+     "id": "barendrecht",
+     "name": "Barendrecht",
+     "lat": 51.855405,
+     "lon": 4.5527,
+     "cat": 2
+    },
+    {
+     "id": "zwijndrecht",
+     "name": "Zwijndrecht",
+     "lat": 51.815371,
+     "lon": 4.641164,
+     "cat": 2
+    },
+    {
+     "id": "dordrecht",
+     "name": "Dordrecht",
+     "lat": 51.80724,
+     "lon": 4.667609,
+     "cat": 3
+    },
+    {
+     "id": "dordrecht-zuid",
+     "name": "Dordrecht Zuid",
+     "lat": 51.790125,
+     "lon": 4.671537,
+     "cat": 2
+    },
+    {
+     "id": "lage-zwaluwe",
+     "name": "Lage Zwaluwe",
+     "lat": 51.69005,
+     "lon": 4.663649,
+     "cat": 2
+    },
+    {
+     "id": "zevenbergen",
+     "name": "Zevenbergen",
+     "lat": 51.641292,
+     "lon": 4.610085,
+     "cat": 2
+    },
+    {
+     "id": "roosendaal",
+     "name": "Roosendaal",
+     "lat": 51.540257,
+     "lon": 4.458446,
+     "cat": 3
+    },
+    {
+     "id": "essen",
+     "name": "Essen",
+     "lat": 51.462654,
+     "lon": 4.450739,
+     "cat": 2
+    },
+    {
+     "id": "wildert",
+     "name": "Wildert",
+     "lat": 51.427735,
+     "lon": 4.463367,
+     "cat": 2
+    },
+    {
+     "id": "kijkuit",
+     "name": "Kijkuit",
+     "lat": 51.379173,
+     "lon": 4.467273,
+     "cat": 2
+    },
+    {
+     "id": "kapellen",
+     "name": "Kapellen",
+     "lat": 51.313442,
+     "lon": 4.432723,
+     "cat": 2
+    },
+    {
+     "id": "ekeren",
+     "name": "Ekeren",
+     "lat": 51.281758,
+     "lon": 4.434291,
+     "cat": 2
+    },
+    {
+     "id": "antwerpen-noorderdokken",
+     "name": "Antwerpen-Noorderdokken",
+     "lat": 51.261372,
+     "lon": 4.427685,
+     "cat": 2
+    },
+    {
+     "id": "antwerpen-luchtbal",
+     "name": "Antwerpen-Luchtbal",
+     "lat": 51.244354,
+     "lon": 4.42468,
+     "cat": 2
+    },
+    {
+     "id": "antwerpen-centraal",
+     "name": "Antwerpen-Centraal",
+     "lat": 51.215978,
+     "lon": 4.42102,
+     "cat": 3
+    },
+    {
+     "id": "antwerpen-berchem",
+     "name": "Antwerpen-Berchem",
+     "lat": 51.199581,
+     "lon": 4.431758,
+     "cat": 2
+    },
+    {
+     "id": "mortsel-oude-god",
+     "name": "Mortsel-Oude-God",
+     "lat": 51.171195,
+     "lon": 4.455728,
+     "cat": 2
+    },
+    {
+     "id": "hove",
+     "name": "Hove",
+     "lat": 51.153414,
+     "lon": 4.465476,
+     "cat": 2
+    },
+    {
+     "id": "kontich-lint",
+     "name": "Kontich-Lint",
+     "lat": 51.134047,
+     "lon": 4.47669,
+     "cat": 2
+    },
+    {
+     "id": "duffel",
+     "name": "Duffel",
+     "lat": 51.091454,
+     "lon": 4.492921,
+     "cat": 2
+    },
+    {
+     "id": "sint-katelijne-waver",
+     "name": "Sint-Katelijne-Waver",
+     "lat": 51.070672,
+     "lon": 4.495864,
+     "cat": 2
+    },
+    {
+     "id": "mechelen-nekkerspoel",
+     "name": "Mechelen-Nekkerspoel",
+     "lat": 51.030308,
+     "lon": 4.489986,
+     "cat": 2
+    },
+    {
+     "id": "mechelen",
+     "name": "Mechelen",
+     "lat": 51.017807,
+     "lon": 4.483679,
+     "cat": 3
+    },
+    {
+     "id": "weerde",
+     "name": "Weerde",
+     "lat": 50.977876,
+     "lon": 4.470895,
+     "cat": 2
+    },
+    {
+     "id": "vilvoorde",
+     "name": "Vilvoorde",
+     "lat": 50.924439,
+     "lon": 4.433093,
+     "cat": 2
+    },
+    {
+     "id": "schaerbeek-schaarbeek",
+     "name": "Schaerbeek - Schaarbeek",
+     "lat": 50.878205,
+     "lon": 4.378605,
+     "cat": 2
+    },
+    {
+     "id": "brussel-noord",
+     "name": "Brussel-Noord",
+     "lat": 50.860088,
+     "lon": 4.361941,
+     "cat": 3
+    },
+    {
+     "id": "brussel-centraal",
+     "name": "Brussel-Centraal",
+     "lat": 50.845743,
+     "lon": 4.356809,
+     "cat": 3
+    },
+    {
+     "id": "brussel-zuid",
+     "name": "Brussel-Zuid",
+     "lat": 50.836172,
+     "lon": 4.335459,
+     "cat": 3
+    },
+    {
+     "id": "ruisbroek",
+     "name": "Ruisbroek",
+     "lat": 50.79112,
+     "lon": 4.294822,
+     "cat": 2
+    },
+    {
+     "id": "lille-europe",
+     "name": "Lille-Europe",
+     "lat": 50.639004,
+     "lon": 3.075791,
+     "cat": 3
+    },
+    {
+     "id": "calais-frethun",
+     "name": "Calais-Fréthun",
+     "lat": 50.901916,
+     "lon": 1.811299,
+     "cat": 3
+    },
+    {
+     "id": "ashford-international",
+     "name": "Ashford International",
+     "lat": 51.143757,
+     "lon": 0.875547,
+     "cat": 3
+    },
+    {
+     "id": "ebbsfleet-international",
+     "name": "Ebbsfleet International",
+     "lat": 51.443386,
+     "lon": 0.320698,
+     "cat": 3
+    },
+    {
+     "id": "stratford-international",
+     "name": "Stratford International",
+     "lat": 51.544705,
+     "lon": -0.008832,
+     "cat": 3
+    },
+    {
+     "id": "london-st-pancras-international",
+     "name": "London St Pancras International",
+     "lat": 51.540809,
+     "lon": -0.123236,
+     "cat": 3
+    }
+   ],
+   "electrification": "1,5 kV DC / 3 kV DC / 1,5 kV DC / 3 kV DC / 25 kV 50 Hz",
+   "protection": "ATB-EG / TBL1+ / ATB-EG / TBL1+ / ETCS / TBL2 / TVM 430 / TVM 430 / KVB (HS1, Kanaaltunnel, LGV Nord)",
+   "countries": [
+    "NL",
+    "BE",
+    "FR",
+    "GB"
+   ],
+   "defaultTrain": "eurostar",
+   "segments": [
+    {
+     "route": "rotterdam-amsterdam",
+     "from": null,
+     "to": "rotterdam-centraal"
+    },
+    {
+     "route": "antwerpen-rotterdam",
+     "from": "rotterdam-centraal",
+     "to": "antwerpen-centraal"
+    },
+    {
+     "route": "brussel-antwerpen",
+     "from": "antwerpen-centraal",
+     "to": "brussel-zuid"
+    },
+    {
+     "route": "brussel-lille",
+     "from": "brussel-zuid",
+     "to": "lille-europe"
+    },
+    {
+     "route": "london-lille",
+     "from": "lille-europe",
+     "to": null
+    }
+   ],
+   "km": 595.9,
+   "stations": 55,
+   "gauge": 1.435,
+   "junctions": [
+    {
+     "at": "rotterdam-centraal",
+     "maxStepM": 2,
+     "turnDeg": 0.8,
+     "kink60mDeg": 0.4
+    },
+    {
+     "at": "antwerpen-centraal",
+     "maxStepM": 2,
+     "turnDeg": 13.7,
+     "kink60mDeg": 3
+    },
+    {
+     "at": "brussel-zuid",
+     "maxStepM": 2,
+     "turnDeg": 37.6,
+     "kink60mDeg": 9.2
+    },
+    {
+     "at": "lille-europe",
+     "maxStepM": 2,
+     "turnDeg": 1.9,
+     "kink60mDeg": 0.8
+    }
+   ],
+   "tunnels": 31,
+   "bridges": 49
+  },
+  {
+   "id": "reis:london-amsterdam",
+   "journey": true,
+   "name": "London – Kanaaltunnel – Lille – Brussel – Antwerpen – Rotterdam – Amsterdam",
+   "country": "GB",
+   "from": "London St Pancras International",
+   "to": "Amsterdam Centraal",
+   "narrow": false,
+   "minElev": -6,
+   "maxElev": 116,
+   "minPlatform": 320,
+   "start": [
+    {
+     "id": "london-st-pancras-international",
+     "name": "London St Pancras International",
+     "lat": 51.540809,
+     "lon": -0.123236,
+     "cat": 3
+    },
+    {
+     "id": "stratford-international",
+     "name": "Stratford International",
+     "lat": 51.544705,
+     "lon": -0.008832,
+     "cat": 3
+    },
+    {
+     "id": "ebbsfleet-international",
+     "name": "Ebbsfleet International",
+     "lat": 51.443386,
+     "lon": 0.320698,
+     "cat": 3
+    },
+    {
+     "id": "ashford-international",
+     "name": "Ashford International",
+     "lat": 51.143757,
+     "lon": 0.875547,
+     "cat": 3
+    },
+    {
+     "id": "calais-frethun",
+     "name": "Calais-Fréthun",
+     "lat": 50.901916,
+     "lon": 1.811299,
+     "cat": 3
+    },
+    {
+     "id": "lille-europe",
+     "name": "Lille-Europe",
+     "lat": 50.638944,
+     "lon": 3.075441,
+     "cat": 3
+    },
+    {
+     "id": "ruisbroek",
+     "name": "Ruisbroek",
+     "lat": 50.79112,
+     "lon": 4.294822,
+     "cat": 2
+    },
+    {
+     "id": "brussel-zuid",
+     "name": "Brussel-Zuid",
+     "lat": 50.835565,
+     "lon": 4.33634,
+     "cat": 3
+    },
+    {
+     "id": "brussel-centraal",
+     "name": "Brussel-Centraal",
+     "lat": 50.845743,
+     "lon": 4.356809,
+     "cat": 3
+    },
+    {
+     "id": "brussel-noord",
+     "name": "Brussel-Noord",
+     "lat": 50.860088,
+     "lon": 4.361941,
+     "cat": 3
+    },
+    {
+     "id": "schaerbeek-schaarbeek",
+     "name": "Schaerbeek - Schaarbeek",
+     "lat": 50.878205,
+     "lon": 4.378605,
+     "cat": 2
+    },
+    {
+     "id": "vilvoorde",
+     "name": "Vilvoorde",
+     "lat": 50.924439,
+     "lon": 4.433093,
+     "cat": 2
+    },
+    {
+     "id": "weerde",
+     "name": "Weerde",
+     "lat": 50.977876,
+     "lon": 4.470895,
+     "cat": 2
+    },
+    {
+     "id": "mechelen",
+     "name": "Mechelen",
+     "lat": 51.017807,
+     "lon": 4.483679,
+     "cat": 3
+    },
+    {
+     "id": "mechelen-nekkerspoel",
+     "name": "Mechelen-Nekkerspoel",
+     "lat": 51.030308,
+     "lon": 4.489986,
+     "cat": 2
+    },
+    {
+     "id": "sint-katelijne-waver",
+     "name": "Sint-Katelijne-Waver",
+     "lat": 51.070672,
+     "lon": 4.495864,
+     "cat": 2
+    },
+    {
+     "id": "duffel",
+     "name": "Duffel",
+     "lat": 51.091454,
+     "lon": 4.492921,
+     "cat": 2
+    },
+    {
+     "id": "kontich-lint",
+     "name": "Kontich-Lint",
+     "lat": 51.134047,
+     "lon": 4.47669,
+     "cat": 2
+    },
+    {
+     "id": "hove",
+     "name": "Hove",
+     "lat": 51.153414,
+     "lon": 4.465476,
+     "cat": 2
+    },
+    {
+     "id": "mortsel-oude-god",
+     "name": "Mortsel-Oude-God",
+     "lat": 51.171195,
+     "lon": 4.455728,
+     "cat": 2
+    },
+    {
+     "id": "antwerpen-berchem",
+     "name": "Antwerpen-Berchem",
+     "lat": 51.199581,
+     "lon": 4.431758,
+     "cat": 2
+    },
+    {
+     "id": "antwerpen-centraal",
+     "name": "Antwerpen-Centraal",
+     "lat": 51.216072,
+     "lon": 4.421028,
+     "cat": 3
+    },
+    {
+     "id": "antwerpen-luchtbal",
+     "name": "Antwerpen-Luchtbal",
+     "lat": 51.244354,
+     "lon": 4.42468,
+     "cat": 2
+    },
+    {
+     "id": "antwerpen-noorderdokken",
+     "name": "Antwerpen-Noorderdokken",
+     "lat": 51.261372,
+     "lon": 4.427685,
+     "cat": 2
+    },
+    {
+     "id": "ekeren",
+     "name": "Ekeren",
+     "lat": 51.281758,
+     "lon": 4.434291,
+     "cat": 2
+    },
+    {
+     "id": "kapellen",
+     "name": "Kapellen",
+     "lat": 51.313442,
+     "lon": 4.432723,
+     "cat": 2
+    },
+    {
+     "id": "kijkuit",
+     "name": "Kijkuit",
+     "lat": 51.379173,
+     "lon": 4.467273,
+     "cat": 2
+    },
+    {
+     "id": "wildert",
+     "name": "Wildert",
+     "lat": 51.427735,
+     "lon": 4.463367,
+     "cat": 2
+    },
+    {
+     "id": "essen",
+     "name": "Essen",
+     "lat": 51.462654,
+     "lon": 4.450739,
+     "cat": 2
+    },
+    {
+     "id": "roosendaal",
+     "name": "Roosendaal",
+     "lat": 51.540257,
+     "lon": 4.458446,
+     "cat": 3
+    },
+    {
+     "id": "zevenbergen",
+     "name": "Zevenbergen",
+     "lat": 51.641292,
+     "lon": 4.610085,
+     "cat": 2
+    },
+    {
+     "id": "lage-zwaluwe",
+     "name": "Lage Zwaluwe",
+     "lat": 51.69005,
+     "lon": 4.663649,
+     "cat": 2
+    },
+    {
+     "id": "dordrecht-zuid",
+     "name": "Dordrecht Zuid",
+     "lat": 51.790125,
+     "lon": 4.671537,
+     "cat": 2
+    },
+    {
+     "id": "dordrecht",
+     "name": "Dordrecht",
+     "lat": 51.80724,
+     "lon": 4.667609,
+     "cat": 3
+    },
+    {
+     "id": "zwijndrecht",
+     "name": "Zwijndrecht",
+     "lat": 51.815371,
+     "lon": 4.641164,
+     "cat": 2
+    },
+    {
+     "id": "barendrecht",
+     "name": "Barendrecht",
+     "lat": 51.855405,
+     "lon": 4.5527,
+     "cat": 2
+    },
+    {
+     "id": "rotterdam-lombardijen",
+     "name": "Rotterdam Lombardijen",
+     "lat": 51.880472,
+     "lon": 4.53125,
+     "cat": 2
+    },
+    {
+     "id": "rotterdam-zuid",
+     "name": "Rotterdam Zuid",
+     "lat": 51.904875,
+     "lon": 4.509647,
+     "cat": 2
+    },
+    {
+     "id": "rotterdam-centraal",
+     "name": "Rotterdam Centraal",
+     "lat": 51.924892,
+     "lon": 4.46943,
+     "cat": 3
+    },
+    {
+     "id": "delft-campus",
+     "name": "Delft Campus",
+     "lat": 51.991146,
+     "lon": 4.364861,
+     "cat": 2
+    },
+    {
+     "id": "rijswijk",
+     "name": "Rijswijk",
+     "lat": 52.037667,
+     "lon": 4.322156,
+     "cat": 2
+    },
+    {
+     "id": "den-haag-moerwijk",
+     "name": "Den Haag Moerwijk",
+     "lat": 52.05458,
+     "lon": 4.308811,
+     "cat": 2
+    },
+    {
+     "id": "den-haag-hs",
+     "name": "Den Haag HS",
+     "lat": 52.069817,
+     "lon": 4.322573,
+     "cat": 3
+    },
+    {
+     "id": "den-haag-mariahoeve",
+     "name": "Den Haag Mariahoeve",
+     "lat": 52.090991,
+     "lon": 4.36997,
+     "cat": 2
+    },
+    {
+     "id": "voorschoten",
+     "name": "Voorschoten",
+     "lat": 52.126302,
+     "lon": 4.433678,
+     "cat": 2
+    },
+    {
+     "id": "de-vink",
+     "name": "De Vink",
+     "lat": 52.147198,
+     "lon": 4.456305,
+     "cat": 2
+    },
+    {
+     "id": "leiden-centraal",
+     "name": "Leiden Centraal",
+     "lat": 52.166534,
+     "lon": 4.481862,
+     "cat": 3
+    },
+    {
+     "id": "sassenheim",
+     "name": "Sassenheim",
+     "lat": 52.214918,
+     "lon": 4.51623,
+     "cat": 2
+    },
+    {
+     "id": "nieuw-vennep",
+     "name": "Nieuw Vennep",
+     "lat": 52.258773,
+     "lon": 4.645296,
+     "cat": 2
+    },
+    {
+     "id": "hoofddorp",
+     "name": "Hoofddorp",
+     "lat": 52.292715,
+     "lon": 4.69902,
+     "cat": 2
+    },
+    {
+     "id": "schiphol-airport",
+     "name": "Schiphol Airport",
+     "lat": 52.309671,
+     "lon": 4.76196,
+     "cat": 3
+    },
+    {
+     "id": "amsterdam-lelylaan",
+     "name": "Amsterdam Lelylaan",
+     "lat": 52.357837,
+     "lon": 4.834125,
+     "cat": 2
+    },
+    {
+     "id": "amsterdam-sloterdijk",
+     "name": "Amsterdam Sloterdijk",
+     "lat": 52.389053,
+     "lon": 4.838232,
+     "cat": 2
+    },
+    {
+     "id": "amsterdam-centraal",
+     "name": "Amsterdam Centraal",
+     "lat": 52.378803,
+     "lon": 4.900418,
+     "cat": 3
+    }
+   ],
+   "electrification": "25 kV 50 Hz / 3 kV DC / 3 kV DC / 1,5 kV DC / 1,5 kV DC",
+   "protection": "TVM 430 / KVB (HS1, Kanaaltunnel, LGV Nord) / TBL2 / TVM 430 / TBL1+ / ETCS / TBL1+ / ATB-EG / ATB-EG",
+   "countries": [
+    "GB",
+    "FR",
+    "BE",
+    "NL"
+   ],
+   "defaultTrain": "eurostar",
+   "segments": [
+    {
+     "route": "london-lille",
+     "from": null,
+     "to": "lille-europe"
+    },
+    {
+     "route": "brussel-lille",
+     "from": "lille-europe",
+     "to": "brussel-zuid"
+    },
+    {
+     "route": "brussel-antwerpen",
+     "from": "brussel-zuid",
+     "to": "antwerpen-centraal"
+    },
+    {
+     "route": "antwerpen-rotterdam",
+     "from": "antwerpen-centraal",
+     "to": "rotterdam-centraal"
+    },
+    {
+     "route": "rotterdam-amsterdam",
+     "from": "rotterdam-centraal",
+     "to": null
+    }
+   ],
+   "km": 595.8,
+   "stations": 55,
+   "gauge": 1.435,
+   "junctions": [
+    {
+     "at": "lille-europe",
+     "maxStepM": 2,
+     "turnDeg": 7.3,
+     "kink60mDeg": 1.5
+    },
+    {
+     "at": "brussel-zuid",
+     "maxStepM": 2,
+     "turnDeg": 7.1,
+     "kink60mDeg": 1
+    },
+    {
+     "at": "antwerpen-centraal",
+     "maxStepM": 2,
+     "turnDeg": 14.1,
+     "kink60mDeg": 2.9
+    },
+    {
+     "at": "rotterdam-centraal",
+     "maxStepM": 2,
+     "turnDeg": 7.3,
+     "kink60mDeg": 2.2
+    }
+   ],
+   "tunnels": 31,
+   "bridges": 48
   }
  ],
  "rejected": [

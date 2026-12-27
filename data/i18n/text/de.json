@@ -1709,5 +1709,13 @@
  "TGV Haute-Picardie – LGV Nord – Fretin – HSL 1 – Brussel-Zuid": "TGV Haute-Picardie – LGV Nord – Fretin – HSL 1 – Brüssel-Süd",
  "Paris – TGV Haute-Picardie – Fretin – Brussel": "Paris – TGV Haute-Picardie – Fretin – Brüssel",
  "Eurostar (Paris–Brussel)": "Eurostar (Paris–Brüssel)",
- "Cascaded shadow maps (WebGPU, Ultra en hoger)": "Kaskadierte Schattenkarten (WebGPU, Ultra und höher)"
+ "Cascaded shadow maps (WebGPU, Ultra en hoger)": "Kaskadierte Schattenkarten (WebGPU, Ultra und höher)",
+ "London St Pancras – High Speed 1 – Kanaaltunnel – Calais-Fréthun – Lille-Europe": "London St Pancras – High Speed 1 – Eurotunnel – Calais-Fréthun – Lille-Europe",
+ "London St Pancras – Kanaaltunnel – Lille-Europe – Brussel-Zuid": "London St Pancras – Eurotunnel – Lille-Europe – Brüssel-Süd",
+ "Brussel-Zuid – Lille-Europe – Kanaaltunnel – London St Pancras": "Brüssel-Süd – Lille-Europe – Eurotunnel – London St Pancras",
+ "London St Pancras – Kanaaltunnel – Lille-Europe – Paris Nord": "London St Pancras – Eurotunnel – Lille-Europe – Paris Nord",
+ "Paris Nord – Lille-Europe – Kanaaltunnel – London St Pancras": "Paris Nord – Lille-Europe – Eurotunnel – London St Pancras",
+ "Amsterdam – Rotterdam – Antwerpen – Brussel – Lille – Kanaaltunnel – London": "Amsterdam – Rotterdam – Antwerpen – Brüssel – Lille – Eurotunnel – London",
+ "London – Kanaaltunnel – Lille – Brussel – Antwerpen – Rotterdam – Amsterdam": "London – Eurotunnel – Lille – Brüssel – Antwerpen – Rotterdam – Amsterdam",
+ "Kanaaltunnel": "Eurotunnel"
 }

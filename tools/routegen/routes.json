@@ -14315,6 +14315,131 @@
    "rename": {
     "Bruxelles-Midi - Brussel-Zuid": "Brussel-Zuid"
    }
+  },
+  {
+   "id": "london-lille",
+   "name": "London St Pancras – High Speed 1 – Kanaaltunnel – Calais-Fréthun – Lille-Europe",
+   "line": "High Speed 1 / Channel Tunnel / LGV Nord",
+   "country": "GB",
+   "cc": "GB,FR",
+   "classes": [
+    "standard_gauge",
+    "unknown"
+   ],
+   "via": [
+    {
+     "wp": [
+      -0.12885,
+      51.53462
+     ],
+     "label": "St Pancras International (HS1-perrons)",
+     "r": 20,
+     "strict": true
+    },
+    {
+     "wp": [
+      -0.08399,
+      51.54869
+     ],
+     "label": "HS1 London Tunnel 1",
+     "r": 30,
+     "strict": true
+    },
+    {
+     "wp": [
+      0.07733,
+      51.54142
+     ],
+     "label": "HS1 London Tunnel 2",
+     "r": 30,
+     "strict": true
+    },
+    "Ebbsfleet International",
+    "Ashford International",
+    {
+     "wp": [
+      1.41884,
+      51.06343
+     ],
+     "label": "Kanaaltunnel",
+     "r": 30,
+     "strict": true
+    },
+    "Calais - Fréthun",
+    "Lille-Europe"
+   ],
+   "majors": [
+    "St Pancras International",
+    "Stratford International",
+    "Ebbsfleet International",
+    "Ashford International",
+    "Calais - Fréthun",
+    "Lille-Europe"
+   ],
+   "vmax": 300,
+   "sections": [],
+   "electrification": "25 kV 50 Hz",
+   "protection": "TVM 430 / KVB (HS1, Kanaaltunnel, LGV Nord)",
+   "defaultTrain": "eurostar",
+   "maxGrade": 0.025,
+   "minSpacing": 3000,
+   "lines": [
+    {
+     "id": "IC",
+     "product": "IC",
+     "label": "Eurostar",
+     "trains": [
+      "eurostar",
+      "eurostar_e300"
+     ],
+     "every": 120,
+     "first": "07:04",
+     "last": "19:04",
+     "stops": [
+      "St Pancras International",
+      "Lille-Europe"
+     ],
+     "num": 101101,
+     "dwell": 120,
+     "origin": "London St Pancras International",
+     "dest": "Lille-Europe"
+    }
+   ],
+   "v90": true,
+   "v90b": true,
+   "v101": true,
+   "headTo": [
+    -0.12545,
+    51.53038
+   ],
+   "headPast": 250,
+   "headStation": "St Pancras International",
+   "stations": [
+    {
+     "name": "London St Pancras International",
+     "osm": "St Pancras International"
+    },
+    {
+     "name": "Stratford International"
+    },
+    {
+     "name": "Ebbsfleet International"
+    },
+    {
+     "name": "Ashford International"
+    },
+    {
+     "name": "Calais-Fréthun",
+     "osm": "Calais - Fréthun"
+    },
+    {
+     "name": "Lille-Europe"
+    }
+   ],
+   "rename": {
+    "St Pancras International": "London St Pancras International",
+    "Calais - Fréthun": "Calais-Fréthun"
+   }
   }
  ]
 }
