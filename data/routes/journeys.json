@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-27T21:40:44.368Z",
+ "generated": "2026-12-27T21:57:27.864Z",
  "note": "Doorlopende reizen: één tracé over meerdere routebestanden, gecontroleerd door tools/routegen/journeys.mjs",
  "journeys": [
   {
@@ -4126,6 +4126,101 @@
    "bridges": 27
   },
   {
+   "id": "reis:brussel-paris",
+   "journey": true,
+   "name": "Brussel – Fretin – TGV Haute-Picardie – Paris",
+   "country": "BE",
+   "from": "Brussel-Zuid",
+   "to": "Paris Nord",
+   "narrow": false,
+   "minElev": 18,
+   "maxElev": 144,
+   "minPlatform": 320,
+   "start": [
+    {
+     "id": "brussel-zuid",
+     "name": "Brussel-Zuid",
+     "lat": 50.835579,
+     "lon": 4.336357,
+     "cat": 3
+    },
+    {
+     "id": "ruisbroek",
+     "name": "Ruisbroek",
+     "lat": 50.791136,
+     "lon": 4.294834,
+     "cat": 2
+    },
+    {
+     "id": "tgv-haute-picardie",
+     "name": "TGV Haute-Picardie",
+     "lat": 49.859177,
+     "lon": 2.832132,
+     "cat": 3
+    },
+    {
+     "id": "villiers-le-bel-gonesse-arnouville",
+     "name": "Villiers-le-Bel - Gonesse - Arnouville",
+     "lat": 48.993767,
+     "lon": 2.416552,
+     "cat": 2
+    },
+    {
+     "id": "pierrefitte-stains-t11",
+     "name": "Pierrefitte - Stains T11",
+     "lat": 48.960256,
+     "lon": 2.36705,
+     "cat": 2
+    },
+    {
+     "id": "stade-de-france-saint-denis",
+     "name": "Stade de France - Saint-Denis",
+     "lat": 48.917649,
+     "lon": 2.349937,
+     "cat": 2
+    },
+    {
+     "id": "paris-nord",
+     "name": "Paris Nord",
+     "lat": 48.890547,
+     "lon": 2.356617,
+     "cat": 3
+    }
+   ],
+   "electrification": "25 kV 50 Hz / 3 kV DC / 25 kV 50 Hz",
+   "protection": "TVM 430 / TBL2 / TBL1+ / TVM 430 / KVB",
+   "countries": [
+    "BE",
+    "FR"
+   ],
+   "defaultTrain": "eurostar",
+   "segments": [
+    {
+     "route": "haute-picardie-brussel",
+     "from": null,
+     "to": "tgv-haute-picardie"
+    },
+    {
+     "route": "paris-lille",
+     "from": "tgv-haute-picardie",
+     "to": null
+    }
+   ],
+   "km": 314.6,
+   "stations": 9,
+   "gauge": 1.435,
+   "junctions": [
+    {
+     "at": "tgv-haute-picardie",
+     "maxStepM": 2,
+     "turnDeg": 1.5,
+     "kink60mDeg": 0.4
+    }
+   ],
+   "tunnels": 4,
+   "bridges": 27
+  },
+  {
    "id": "reis:london-brussel",
    "journey": true,
    "name": "London St Pancras – Kanaaltunnel – Lille-Europe – Brussel-Zuid",
@@ -5524,10 +5619,6 @@
   {
    "id": "frankfurt-basel",
    "reason": "knik van 160° over 60 m bij mannheim-hbf"
-  },
-  {
-   "id": "brussel-paris",
-   "reason": "knik van 180° over 60 m bij lille-europe"
   },
   {
    "id": "basel-chur",

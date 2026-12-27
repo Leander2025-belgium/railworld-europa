@@ -1717,5 +1717,6 @@
  "Paris Nord – Lille-Europe – Kanaaltunnel – London St Pancras": "Paris Nord – Lille-Europe – Eurotunnel – London St Pancras",
  "Amsterdam – Rotterdam – Antwerpen – Brussel – Lille – Kanaaltunnel – London": "Amsterdam – Rotterdam – Antwerpen – Brüssel – Lille – Eurotunnel – London",
  "London – Kanaaltunnel – Lille – Brussel – Antwerpen – Rotterdam – Amsterdam": "London – Eurotunnel – Lille – Brüssel – Antwerpen – Rotterdam – Amsterdam",
- "Kanaaltunnel": "Eurotunnel"
+ "Kanaaltunnel": "Eurotunnel",
+ "Brussel – Fretin – TGV Haute-Picardie – Paris": "Brüssel – Fretin – TGV Haute-Picardie – Paris"
 }

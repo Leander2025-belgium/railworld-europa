@@ -14408,6 +14408,20 @@
    "v90": true,
    "v90b": true,
    "v101": true,
+   "speedOverrides": [
+    {
+     "a": [
+      51.097113,
+      1.157226
+     ],
+     "b": [
+      50.922948,
+      1.779791
+     ],
+     "kmh": 160,
+     "why": "Kanaaltunnel: 160 km/h (Eurotunnel Network Statement)"
+    }
+   ],
    "headTo": [
     -0.12545,
     51.53038

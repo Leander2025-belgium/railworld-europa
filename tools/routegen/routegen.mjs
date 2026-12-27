@@ -160,7 +160,7 @@ async function gen(spec, net, dem) {
   const route = { id: spec.id, name: spec.name, kbs: spec.line || '', country: spec.country, countries, exact: true, gauge: spec.narrow ? 1.0 : 1.435, rack: spec.rack || null, electrification: spec.electrification, protection: spec.protection, refLat, refLon,
     note: 'Tracé, stations, bruggen en tunnels uit OpenStreetMap (© OSM-bijdragers, ODbL, via Overture Maps ' + (spec.release || '2026-11-18.0') + '). Hoogtes uit Terrarium-DEM (zoom 12). Sporenindeling, seinen, perrons, gebouwen en snelheden zijn procedureel/benaderd.',
     provenance: { geometry: 'osm', elevation: 'dem-z12', stations: 'osm', speeds: spec.speedSource || 'benaderd', layout: 'procedureel', runoutProceduralM: extHead + extTail },
-    waypoints: wps, stations: stations.map(({ _i, ...s }) => s), speedProfile, rivers: [], yards: spec.yards || [], levelCrossings: [], villages: [], tunnels: tunOut, bridges: briOut,
+    waypoints: wps, stations: stations.map(({ _i, ...s }) => s), speedOverrides: spec.speedOverrides, /* 10.1: gedocumenteerde vaste limieten (bron in 'why') */ speedProfile, rivers: [], yards: spec.yards || [], levelCrossings: [], villages: [], tunnels: tunOut, bridges: briOut,
     dem: { tile: TILE, n: TN, scale: 4, tiles: demTiles, far: { x0: fx0, z0: fz0, step: FS, nx: fnx, nz: fnz, data: b64(far) } } };
   fs.writeFileSync(path.join(ROOT, 'data/routes', spec.id + '.json'), JSON.stringify(route));
   // 8. dienstregeling

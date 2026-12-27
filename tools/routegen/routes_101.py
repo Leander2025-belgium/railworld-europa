@@ -16,6 +16,9 @@ NEW = [
       ic_label='Eurostar', ic=['eurostar', 'eurostar_e300'], ic_every=60, loc=False, hs=True, num=1011, ccs='GB,FR',
       el='25 kV 50 Hz', prot='TVM 430 / KVB (HS1, Kanaaltunnel, LGV Nord)', v101=True,
       majors=['St Pancras International', 'Stratford International', 'Ebbsfleet International', 'Ashford International', 'Calais - Fréthun', 'Lille-Europe'],
+      # Kanaaltunnel: 160 km/h voor reizigerstreinen (Eurotunnel, Network Statement). De OSM-import vond op de onderzeese
+      # ways geen bruikbare maxspeed; zonder deze vaste limiet zou het spel er de benaderde 300 km/h gebruiken.
+      speedOverrides=[{'a': [51.097113, 1.157226], 'b': [50.922948, 1.779791], 'kmh': 160, 'why': 'Kanaaltunnel: 160 km/h (Eurotunnel Network Statement)'}],
       headTo=[-0.12545, 51.53038], headPast=250, headStation='St Pancras International',
       # vaste stationslijst: alleen stations met HS1-/LGV-perrons (Dalston, Hackney, Rainham, Sandling … liggen naast of boven HS1 op andere lijnen)
       stations=[{'name': 'London St Pancras International', 'osm': 'St Pancras International'}, {'name': 'Stratford International'}, {'name': 'Ebbsfleet International'},

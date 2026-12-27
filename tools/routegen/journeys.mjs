@@ -44,7 +44,8 @@ const PRESETS = [
   /* RC2+: Paris – Brussel als één trein via de boog van Fretin (geen kopmaken in Lille-Europe) */
   ['paris-brussel', 'Paris – TGV Haute-Picardie – Fretin – Brussel', [['paris-lille', null, 'tgv-haute-picardie'], ['haute-picardie-brussel', 'tgv-haute-picardie', null]]],
   ['frankfurt-basel', 'Frankfurt – Darmstadt – Mannheim – Karlsruhe – Freiburg – Basel', [['frankfurt-mannheim', null, 'mannheim-hbf'], ['mannheim-karlsruhe', 'mannheim-hauptbahnhof', 'karlsruhe-hauptbahnhof'], ['karlsruhe-basel', 'karlsruhe-hauptbahnhof', null]]],
-  ['brussel-paris', 'Brussel – Lille – Paris (LGV 1 / LGV Nord)', [['brussel-lille', null, 'lille-europe'], ['paris-lille', 'lille-europe', 'paris-nord']]],
+  /* 10.1: Brussel → Paris rijdt in werkelijkheid via de boog van Fretin (niet via Lille-Europe, waar kopmaken nodig zou zijn); spiegel van paris-brussel */
+  ['brussel-paris', 'Brussel – Fretin – TGV Haute-Picardie – Paris', [['haute-picardie-brussel', null, 'tgv-haute-picardie'], ['paris-lille', 'tgv-haute-picardie', null]]],
   /* 10.1 Connected Europe: Eurostar door de Kanaaltunnel (HS1 – Running Tunnel – LGV Nord), alleen opgenomen als alle controles slagen */
   ['london-brussel', 'London St Pancras – Kanaaltunnel – Lille-Europe – Brussel-Zuid', [['london-lille', null, 'lille-europe'], ['brussel-lille', 'lille-europe', null]]],
   ['brussel-london', 'Brussel-Zuid – Lille-Europe – Kanaaltunnel – London St Pancras', [['brussel-lille', null, 'lille-europe'], ['london-lille', 'lille-europe', null]]],

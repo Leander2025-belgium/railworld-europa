@@ -1,0 +1,48 @@
+// 10.1 Connected Europe 7.0: Kanaaltunnel, HS1 en doorgaande Eurostar-reizen (geen verzonnen spoor, geen fictieve overstappen)
+import test from 'node:test'; import assert from 'node:assert/strict'; import fs from 'node:fs';
+import { RailNetwork, decodeLine, llDist } from '../src/world/network.js';
+import { Route } from '../src/world/routeCore.js';
+import { compat } from '../src/core/compat.js';
+const J = (p) => JSON.parse(fs.readFileSync(new URL('../' + p, import.meta.url), 'utf8'));
+
+test('Kanaaltunnel: onderzeese randen verbinden bestaande GB- en FR-knopen, met echte Overture-geometrie', () => {
+  const xm = J('data/world/network/XM.json'), gb = J('data/world/network/GB.json'), fr = J('data/world/network/FR.json');
+  const nodesOf = (f) => new Set(f.edges.flatMap(e => [e.a, e.b])); const G = nodesOf(gb), F = nodesOf(fr);
+  assert.equal(xm.edges.length, 2, 'twee tunnelbuizen (Running Tunnel North/South)');
+  for (const e of xm.edges) {
+    assert.ok((G.has(e.a) && F.has(e.b)) || (F.has(e.a) && G.has(e.b)), 'rand verbindt GB met FR');
+    assert.match(e.n, /Channel Tunnel/); assert.match(e.src, /^overture:/); assert.ok(e.len > 26000 && e.len < 29000, 'onderzees deel ≈ 27 km: ' + e.len);
+    const g = decodeLine(e.g, xm.q); let L = 0; for (let i = 0; i < g.length - 1; i++) L += llDist(g[i], g[i + 1]); assert.ok(Math.abs(L - e.len) < 50, 'lengte = geometrie');
+    assert.ok(g.length > 20, 'gedetailleerde geometrie, geen rechte lijn');
+  }
+  const net = new RailNetwork([gb, fr, xm]); net.snapGaps(15);
+  const C = (lon, lat) => net.candidates(lon, lat, 300, ['standard_gauge', 'unknown']);
+  const r = net.route(C(1.1516, 51.0965), C(1.81144, 50.901912), { classes: ['standard_gauge', 'unknown'], startDirs: [1, -1], maxTurnDeg: 65 });
+  assert.ok(r && r.cost > 45000 && r.cost < 70000, 'Folkestone-portaal → Calais-Fréthun routeerbaar door de tunnel: ' + (r && r.cost));
+});
+
+test('route london-lille: HS1 + Kanaaltunnel + LGV Nord, alleen stations met eigen perrons, 160 km/h in de tunnel', () => {
+  const d = J('data/routes/london-lille.json'); const R = new Route(d);
+  assert.deepEqual(d.stations.map(s => s.name), ['London St Pancras International', 'Stratford International', 'Ebbsfleet International', 'Ashford International', 'Calais-Fréthun', 'Lille-Europe']);
+  assert.ok(R.L > 255000 && R.L < 275000, 'lengte ≈ 263 km: ' + R.L);
+  const T = d.tunnels.map(t => t.len).sort((a, b) => b - a)[0]; assert.ok(T > 48000 && T < 51000, 'Kanaaltunnel ≈ 50 km in het spel: ' + T);
+  const tun = d.tunnels.find(t => t.len === T); for (const s of [tun.sa + 3000, (tun.sa + tun.sb) / 2, tun.sb - 3000]) assert.ok(R.zoneAt(s).kmh <= 160, 'tunnel ≤ 160 km/h bij ' + s + ': ' + R.zoneAt(s).kmh);
+  assert.ok(d.speedZonesSource && /OpenStreetMap/.test(d.speedZonesSource.source), 'echte OSM-maxspeed geïmporteerd');
+  assert.deepEqual(J('data/routes/index.json').routes.find(r => r.id === 'london-lille').countries, ['GB', 'FR']);
+  const idx = J('data/routes/index.json').routes.find(r => r.id === 'london-lille'); const T2 = J('data/trains.json').trains;
+  assert.ok(compat(T2.find(t => t.id === 'eurostar'), idx).ok, 'Eurostar e320 (Class 374) toegelaten op HS1/Kanaaltunnel');
+  assert.ok(compat(T2.find(t => t.id === 'eurostar_e300'), idx).ok, 'Eurostar e300 toegelaten');
+  assert.ok(!compat(T2.find(t => t.id === 'gb_class395'), idx).ok, 'Class 395 (alleen HS1) niet door de tunnel naar Frankrijk');
+});
+
+test('doorgaande Eurostar-reizen London ↔ Brussel/Paris/Amsterdam en Brussel → Paris via Fretin: één trein, echte overgangsstations', () => {
+  const js = J('data/routes/journeys.json').journeys; const by = Object.fromEntries(js.map(j => [j.id, j]));
+  const want = { 'reis:london-brussel': ['london-lille', 'brussel-lille'], 'reis:brussel-london': ['brussel-lille', 'london-lille'], 'reis:london-paris': ['london-lille', 'paris-lille'], 'reis:paris-london': ['paris-lille', 'london-lille'],
+    'reis:amsterdam-london': ['rotterdam-amsterdam', 'antwerpen-rotterdam', 'brussel-antwerpen', 'brussel-lille', 'london-lille'], 'reis:london-amsterdam': ['london-lille', 'brussel-lille', 'brussel-antwerpen', 'antwerpen-rotterdam', 'rotterdam-amsterdam'],
+    'reis:brussel-paris': ['haute-picardie-brussel', 'paris-lille'] };
+  for (const [id, segs] of Object.entries(want)) { const j = by[id]; assert.ok(j, id); assert.deepEqual(j.segments.map(s => s.route), segs, id); assert.equal(j.defaultTrain, 'eurostar', id);
+    for (let k = 1; k < j.segments.length; k++) assert.equal(j.segments[k - 1].to, j.segments[k].from, id + ': overgang op hetzelfde station'); }
+  assert.ok(by['reis:london-paris'].km > 480 && by['reis:london-paris'].km < 500, 'London–Paris ≈ 492 km');
+  assert.ok(by['reis:london-brussel'].km > 365 && by['reis:london-brussel'].km < 385, 'London–Brussel ≈ 374 km');
+  assert.ok(!js.some(j => j.segments.some((s, k) => k && s.route === 'paris-lille' && j.segments[k - 1].route === 'brussel-lille')), 'geen Brussel–Paris met kopmaken in Lille-Europe');
+});
