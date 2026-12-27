@@ -1,5 +1,29 @@
 # Memory Engine 2.0 (10.0.0-rc.2)
 
+## Eindmeting op de definitieve code (commit 2518505, 27 december 2026)
+
+Zelfde scenario als hieronder (`seamcross100`, Oostende–Frankfurt, grens Brussel-Zuid). JS-heap in MB, SwiftShader, geen hardware.
+
+| Renderer | Versie | Na laden | Piek | Gemiddeld | Einde |
+|---|---|---|---|---|---|
+| WebGL2 | RC1 | 1319 | 2338 | 1143 | 1036 |
+| WebGL2 | RC2 eind | 542 | **1256** (−46 %) | **699** (−39 %) | 654 |
+| WebGPU | RC1 | 1417 | 2774 | 1496 | 1182 |
+| WebGPU | RC2 eind | 440 | **1679** (−39 %) | **913** (−39 %) | 790 |
+
+**Vieruurstest (WebGL2, Paris–Montpellier, 240 minuten echte tijd):** JS-heap mediaan eerste uur 465 MB, laatste uur 501 MB (+7,7 %;
+grens +10 %), maximum 655 MB. GPU-bronnen: geometrieën max 1699 (eerste uur) → 1653 (laatste uur), texturen 290 → 289. 0 oude
+werelden in het geheugen (`oldAlive` = 0 bij alle 240 metingen), 0 fouten. Een lichte heapstijging blijft: binnen de grens, maar niet nul;
+zie de lijst voor 10.1.
+
+**Nieuwe rit in dezelfde pagina (`restart_rc2`, 4 ritten):** vorige Game telkens vrijgegeven, geen extra resize-luisteraars, heap na
+rit 2/3/4: 535/547/560 MB (+4,7 %, grens +10 %).
+
+**Per route (`qa100`, 180 routes, 20 s na het laden):** WebGL2 mediaan 252 MB, max 578 MB; WebGPU mediaan 327 MB, max 747 MB.
+
+GPU-geheugen in bytes kan een browser niet geven; alleen aantallen geometrieën en texturen. Procesgeheugen alleen in de desktopapp.
+Ruwe data: `docs/tests-rc2/eind/`.
+
 ## Gemeten: RC1 → RC2 (JS-heap, `tests/e2e/seamcross100.cjs`)
 
 Zelfde scenario voor beide versies: Oostende–Frankfurt, vrije camera met 300 km/h speltijd over de grens Brussel-Zuid, profiel medium.

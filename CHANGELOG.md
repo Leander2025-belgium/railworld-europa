@@ -6,6 +6,18 @@ Alles is gebouwd en getest in de ontwikkelcontainer (headless Chromium, **SwiftS
 en op GitHub-runners (desktopbuilds). Testverslag: `docs/TESTS-RC2.md`. Status per onderdeel: `docs/STATUS-10.0.md` (deel RC2).
 RC1 (`v10.0.0-rc.1-…`, concept) en 9.8 (`main`, `v9.8.0`) blijven ongewijzigd als herstelversies.
 
+**Eindfase RC2 (RC2+ en laatste correcties, 27 december 2026)**
+- Meertaligheid: alle 463 kandidaat-teksten beoordeeld; 129 vertaald (FR/DE/EN), 334 gemotiveerde uitzonderingen; de test laat geen ongeklasseerde tekst toe.
+- Treinmodellen (Blender): HLE 13, HLE 19, klassieke ICE 3, FLIRT-kop, 4 goederenwagens, I11/Railjet/EU44-rijtuigen; kleurgrenzen AM96/ICNG.
+  Eindcontrole van alle 58 herbouwde modellen: 53 726 driehoeken zonder oppervlak verwijderd, beeld identiek (`docs/TRAINS-RC2.md`).
+- Stations: zadeldaken stonden 90° gedraaid (dakplaat van 120 m over plein en sporen); opgelost voor Luxembourg, Aachen en 27 andere
+  stations. Frankfurt Hbf: grijze wand uit de hal verwijderd. Rotterdam Centraal: puntdak in roestvrij staal. Hamburg, Utrecht,
+  Brussel-C, Lille en Rotterdam: eerdere fouten uit de RC2-beelden opgelost (`docs/STATIONS-RC2.md`).
+- Internationaal: nieuwe echte route Haute-Picardie – Brussel (190,5 km) en doorgaande reis Paris – Brussel zonder kopmaken.
+- Graphics: cascaded shadow maps in WebGPU (Ultra en hoger, schakelaar). Donkere streepjeslijn op de horizon opgelost: dat was de
+  rijdraad als 1-pixellijn, die nu verder dan 600 m niet meer getekend wordt (beide renderers).
+- Bekende beperkingen en de lijst voor 10.1: `docs/STATUS-10.0.md` en `docs/ROADMAP-10.1.md`.
+
 **Memory Engine 2.0** (`docs/MEMORY-RC2.md`)
 - Steden slapen buiten een afstand per geheugenprofiel; hoogtecache begrensd; geheugenbewaking met drukniveaus.
 - Geheugenprofielen 4/8/16/32/64 GB en Automatisch; diagnose in Instellingen → Geheugen.

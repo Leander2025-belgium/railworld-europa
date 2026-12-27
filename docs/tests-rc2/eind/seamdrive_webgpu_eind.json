@@ -1,0 +1,386 @@
+[
+ {
+  "id": "reis:oostende-frankfurt",
+  "renderer": "webgpu",
+  "border": "Brussel-Zuid",
+  "setup": {
+   "removedStops": 2,
+   "stopsLeft": 10,
+   "autopilot": true,
+   "train": "ice406"
+  },
+  "result": {
+   "samples": 659,
+   "vCrossKmh": 121,
+   "lineLimitNearBorderMax": 130,
+   "vAtBorderKmh": 57,
+   "lineLimitAtBorderKmh": 60,
+   "ge160": false,
+   "vmaxKmh": 159,
+   "maxJumpPerS": 159,
+   "maxVDropNearBorderKmh": 4,
+   "heapMaxMB": 1448,
+   "last": {
+    "s": 118583.17085564985,
+    "v": 15.856610939303145,
+    "route": "reis:oostende-frankfurt",
+    "same": true,
+    "marker": "zelfde-pagina",
+    "ready": true,
+    "lim": 60,
+    "loadCalls": 0,
+    "emerg": false,
+    "heap": 786,
+    "toBorder": -2537
+   }
+  },
+  "checks": {
+   "crossed": true,
+   "atLineSpeed": true,
+   "sameRouteAndTrain": true,
+   "noJump": true,
+   "noLoadingScreen": true,
+   "worldLoaded": true,
+   "noEmergency": true,
+   "noErrors": true
+  },
+  "pass": true,
+  "errors": []
+ },
+ {
+  "id": "reis:amsterdam-brussel",
+  "renderer": "webgpu",
+  "border": "Rotterdam Centraal",
+  "setup": {
+   "removedStops": 1,
+   "stopsLeft": 32,
+   "autopilot": true,
+   "train": "ns_icng"
+  },
+  "result": {
+   "samples": 298,
+   "vCrossKmh": 106,
+   "lineLimitNearBorderMax": 140,
+   "vAtBorderKmh": 54,
+   "lineLimitAtBorderKmh": 60,
+   "ge160": false,
+   "vmaxKmh": 134,
+   "maxJumpPerS": 112,
+   "maxVDropNearBorderKmh": 9,
+   "heapMaxMB": 789,
+   "last": {
+    "s": 87858.73271308566,
+    "v": 35.83839210608074,
+    "route": "reis:amsterdam-brussel",
+    "same": true,
+    "marker": "zelfde-pagina",
+    "ready": true,
+    "lim": 140,
+    "loadCalls": 0,
+    "emerg": false,
+    "heap": 473,
+    "toBorder": -2543
+   }
+  },
+  "checks": {
+   "crossed": true,
+   "atLineSpeed": true,
+   "sameRouteAndTrain": true,
+   "noJump": true,
+   "noLoadingScreen": true,
+   "worldLoaded": true,
+   "noEmergency": true,
+   "noErrors": true
+  },
+  "pass": true,
+  "errors": []
+ },
+ {
+  "id": "reis:amsterdam-koeln",
+  "renderer": "webgpu",
+  "border": "Arnhem Centraal",
+  "setup": {
+   "removedStops": 1,
+   "stopsLeft": 8,
+   "autopilot": true,
+   "train": "ice406"
+  },
+  "result": {
+   "samples": 488,
+   "vCrossKmh": 114,
+   "lineLimitNearBorderMax": 160,
+   "vAtBorderKmh": 54,
+   "lineLimitAtBorderKmh": 60,
+   "ge160": false,
+   "vmaxKmh": 136,
+   "maxJumpPerS": 112,
+   "maxVDropNearBorderKmh": 10,
+   "heapMaxMB": 851,
+   "last": {
+    "s": 101233.34151242758,
+    "v": 37.25030228433438,
+    "route": "reis:amsterdam-koeln",
+    "same": true,
+    "marker": "zelfde-pagina",
+    "ready": true,
+    "lim": 160,
+    "loadCalls": 0,
+    "emerg": false,
+    "heap": 647,
+    "toBorder": -2589
+   }
+  },
+  "checks": {
+   "crossed": true,
+   "atLineSpeed": true,
+   "sameRouteAndTrain": true,
+   "noJump": true,
+   "noLoadingScreen": true,
+   "worldLoaded": true,
+   "noEmergency": true,
+   "noErrors": true
+  },
+  "pass": true,
+  "errors": []
+ },
+ {
+  "id": "reis:muenchen-wien",
+  "renderer": "webgpu",
+  "border": "Salzburg Hauptbahnhof",
+  "setup": {
+   "removedStops": 1,
+   "stopsLeft": 4,
+   "autopilot": true,
+   "train": "obb_railjet"
+  },
+  "result": {
+   "samples": 396,
+   "vCrossKmh": 107,
+   "lineLimitNearBorderMax": 140,
+   "vAtBorderKmh": 57,
+   "lineLimitAtBorderKmh": 60,
+   "ge160": false,
+   "vmaxKmh": 159,
+   "maxJumpPerS": 132,
+   "maxVDropNearBorderKmh": 6,
+   "heapMaxMB": 647,
+   "last": {
+    "s": 151851.86337142446,
+    "v": 24.345272867992648,
+    "route": "reis:muenchen-wien",
+    "same": true,
+    "marker": "zelfde-pagina",
+    "ready": true,
+    "lim": 140,
+    "loadCalls": 0,
+    "emerg": false,
+    "heap": 607,
+    "toBorder": -2578
+   }
+  },
+  "checks": {
+   "crossed": true,
+   "atLineSpeed": true,
+   "sameRouteAndTrain": true,
+   "noJump": true,
+   "noLoadingScreen": true,
+   "worldLoaded": true,
+   "noEmergency": true,
+   "noErrors": true
+  },
+  "pass": true,
+  "errors": []
+ },
+ {
+  "id": "reis:berlin-praha",
+  "renderer": "webgpu",
+  "border": "Dresden Hbf",
+  "setup": {
+   "removedStops": 2,
+   "stopsLeft": 14,
+   "autopilot": true,
+   "train": "ec"
+  },
+  "result": {
+   "samples": 329,
+   "vCrossKmh": 102,
+   "lineLimitNearBorderMax": 120,
+   "vAtBorderKmh": 57,
+   "lineLimitAtBorderKmh": 60,
+   "ge160": false,
+   "vmaxKmh": 136,
+   "maxJumpPerS": 112,
+   "maxVDropNearBorderKmh": 4,
+   "heapMaxMB": 617,
+   "last": {
+    "s": 185665.11042101248,
+    "v": 32.59638609801872,
+    "route": "reis:berlin-praha",
+    "same": true,
+    "marker": "zelfde-pagina",
+    "ready": true,
+    "lim": 120,
+    "loadCalls": 0,
+    "emerg": false,
+    "heap": 617,
+    "toBorder": -2557
+   }
+  },
+  "checks": {
+   "crossed": true,
+   "atLineSpeed": true,
+   "sameRouteAndTrain": true,
+   "noJump": true,
+   "noLoadingScreen": true,
+   "worldLoaded": true,
+   "noEmergency": true,
+   "noErrors": true
+  },
+  "pass": true,
+  "errors": []
+ },
+ {
+  "id": "reis:paris-montpellier",
+  "renderer": "webgpu",
+  "border": "Lyon Part-Dieu",
+  "setup": {
+   "removedStops": 2,
+   "stopsLeft": 1,
+   "autopilot": true,
+   "train": "tgv_duplex"
+  },
+  "result": {
+   "samples": 639,
+   "vCrossKmh": 111,
+   "lineLimitNearBorderMax": 280,
+   "vAtBorderKmh": 55,
+   "lineLimitAtBorderKmh": 60,
+   "ge160": false,
+   "vmaxKmh": 294,
+   "maxJumpPerS": 294,
+   "maxVDropNearBorderKmh": 4,
+   "heapMaxMB": 705,
+   "last": {
+    "s": 432765.2394154218,
+    "v": 20.381002120512147,
+    "route": "reis:paris-montpellier",
+    "same": true,
+    "marker": "zelfde-pagina",
+    "ready": true,
+    "lim": 100,
+    "loadCalls": 0,
+    "emerg": false,
+    "heap": 586,
+    "toBorder": -2513
+   }
+  },
+  "checks": {
+   "crossed": true,
+   "atLineSpeed": true,
+   "sameRouteAndTrain": true,
+   "noJump": true,
+   "noLoadingScreen": true,
+   "worldLoaded": true,
+   "noEmergency": true,
+   "noErrors": true
+  },
+  "pass": true,
+  "errors": []
+ },
+ {
+  "id": "reis:frankfurt-muenchen",
+  "renderer": "webgpu",
+  "border": "Nürnberg Hauptbahnhof",
+  "setup": {
+   "removedStops": 1,
+   "stopsLeft": 3,
+   "autopilot": true,
+   "train": "ice3"
+  },
+  "result": {
+   "samples": 254,
+   "vCrossKmh": 107,
+   "lineLimitNearBorderMax": 110,
+   "vAtBorderKmh": 57,
+   "lineLimitAtBorderKmh": 60,
+   "ge160": false,
+   "vmaxKmh": 175,
+   "maxJumpPerS": 146,
+   "maxVDropNearBorderKmh": 3,
+   "heapMaxMB": 736,
+   "last": {
+    "s": 236599.20418352698,
+    "v": 29.667344054064056,
+    "route": "reis:frankfurt-muenchen",
+    "same": true,
+    "marker": "zelfde-pagina",
+    "ready": true,
+    "lim": 110,
+    "loadCalls": 0,
+    "emerg": false,
+    "heap": 638,
+    "toBorder": -2513
+   }
+  },
+  "checks": {
+   "crossed": true,
+   "atLineSpeed": true,
+   "sameRouteAndTrain": true,
+   "noJump": true,
+   "noLoadingScreen": true,
+   "worldLoaded": true,
+   "noEmergency": true,
+   "noErrors": true
+  },
+  "pass": true,
+  "errors": []
+ },
+ {
+  "id": "reis:paris-brussel",
+  "renderer": "webgpu",
+  "border": "TGV Haute-Picardie",
+  "setup": {
+   "removedStops": 1,
+   "stopsLeft": 2,
+   "autopilot": true,
+   "train": "eurostar"
+  },
+  "result": {
+   "samples": 705,
+   "vCrossKmh": 103,
+   "lineLimitNearBorderMax": 300,
+   "vAtBorderKmh": 55,
+   "lineLimitAtBorderKmh": 60,
+   "ge160": false,
+   "vmaxKmh": 295,
+   "maxJumpPerS": 340,
+   "maxVDropNearBorderKmh": 2,
+   "heapMaxMB": 689,
+   "last": {
+    "s": 128068.10646433785,
+    "v": 40.651212805779636,
+    "route": "reis:paris-brussel",
+    "same": true,
+    "marker": "zelfde-pagina",
+    "ready": true,
+    "lim": 300,
+    "loadCalls": 0,
+    "emerg": false,
+    "heap": 505,
+    "toBorder": -2512
+   }
+  },
+  "checks": {
+   "crossed": true,
+   "atLineSpeed": true,
+   "sameRouteAndTrain": true,
+   "noJump": true,
+   "noLoadingScreen": true,
+   "worldLoaded": true,
+   "noEmergency": true,
+   "noErrors": true
+  },
+  "pass": true,
+  "errors": []
+ }
+]

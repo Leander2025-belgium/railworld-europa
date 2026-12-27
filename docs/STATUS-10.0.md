@@ -379,3 +379,49 @@ Zelfde legenda. Alles in de ontwikkelcontainer is **SwiftShader**; desktopbuilds
 | 7 Kwaliteitscontrole | 🟡 loopt | unittests 738/738, CI groen (8546b1e), Build Factory 3/3 platformen gebouwd en rooktest geslaagd (3c6e3b0) | zie TESTS-RC2 "RC2+" | TESTS-RC2 |
 
 **Niet aangeraakt:** `main`, de productieserver en de diensten daarop, echte betalingen, publieke multiplayer. RC1 en 9.8 blijven herstelversies.
+
+# Status 10.0.0-rc.2 eind (opdracht "Voltooi RC2 vanaf 59eac57", peildatum 2026-12-27)
+
+Geen nieuwe grote functionaliteit; alleen de laatste visuele correcties en de eindvalidatie. Spelcode getest op commit `2518505`;
+de releasecommit voegt alleen documentatie, testresultaten, een testharnasregel en het buildverzoek toe. Alles in de container is
+**SwiftShader**; desktopbuilds op GitHub-runners. Niets is op echte hardware gemeten.
+
+## Laatste visuele correcties
+
+| Opdracht | Status | Wat er gedaan is | Beperking |
+|---|---|---|---|
+| Donkere overkappingsvorm Luxembourg | ✅ | oorzaak: zadeldak 90° gedraaid in `building()` (dakplaat van 120 m over plein en sporen); opgelost voor Luxembourg, Aachen en 27 stations uit `landmarks90` | daken blijven eenvoudige zadeldaken (10.1) |
+| Liftschacht Frankfurt Hbf | ✅ | het grijze blok was een zijwand (14 × 6 m) van de oude ontvangsthal; weggelaten, looproutes ongewijzigd (unittest `p81`) | echte stationshal met vijf overkappingen ontbreekt (10.1) |
+| Dak Rotterdam Centraal in RVS | ✅ | onderzijde geborsteld roestvrij staal + stalen randprofiel | geen echte paneelindeling |
+| Brussel-Centraal, Lille Europe | 🟡 | onderzocht; **niet aangepast**: geen betrouwbare maatgegevens; terug overkappen zou sporen in de luchtbeelden opnieuw verbergen | 10.1 |
+| 58 Blender-modellen controleren | ✅ | alle 58: LOD0/1/2, draaistellen/wielen, materialen, geldige normalen, geen NaN; 53 726 driehoeken zonder oppervlak verwijderd (55 modellen), beeld identiek | interieurs/cabines van de nieuwe modellen ontbreken (10.1) |
+| Schaduwen controleren | ✅ | geen CSM-artefacten gevonden; de donkere streepjes op de horizon waren de rijdraad als 1-pixellijn → verder dan 600 m niet meer getekend; CSM kost +77…+163 tekenaanroepen, alleen in Ultra en hoger | geen CSM in WebGL2 (10.1) |
+
+## Eindvalidatie (details: `docs/TESTS-RC2.md` §0)
+
+| Opdracht | Status | Resultaat |
+|---|---|---|
+| 738 unittests behouden | ✅ | 738/738 |
+| 180 routes in WebGL2 en WebGPU | 🟡 | WebGL2 180/180; **WebGPU 178/180**: twee tunnelstarts soms bijna zwart, oorzaak niet gevonden, testgrens niet verlaagd |
+| 8 naadloze reizen in beide renderers | ✅ | 8/8 WebGL2, 8/8 WebGPU |
+| Vieruurstest | ✅ | 240 minuten, heap +7,7 % (grens 10 %), GPU-bronnen stabiel, 0 fouten |
+| Geheugenlekken en oude wereldobjecten | ✅ | 0 oude werelden (soak en `restart_rc2`); geen extra luisteraars; piek −46 % (WebGL2) / −39 % (WebGPU) t.o.v. RC1 |
+| Vier talen | ✅ | `lang_rc2` geslaagd; 463 kandidaten beoordeeld (129 vertaald, 334 uitzonderingen) — niet nagelezen door moedertaalsprekers |
+| AI-verkeer: roodseinpassages en blokkades | ✅ | 180 routes: 0 SPAD, 0 lange blokkades; 4 u doorgaande ritten: 0 SPAD, 0 lange blokkades |
+| Multiplayer en offline | ✅ | `mp97` (lokaal), `packs90`, `live91` (beide renderers) geslaagd. Lokaal, geen publieke server, geen capaciteitsclaim |
+| Installatie, update, rollback, herinstallatie | ✅ | lokale Docker-sandbox, alle stappen rc=0 |
+| Gebruikersgegevens en licenties behouden | ✅ | tabellen, sleutel en downloads identiek voor/na elke stap |
+| Echte hardware | ❓ | niet beschikbaar |
+
+## Levering
+
+| Onderdeel | Status |
+|---|---|
+| FULL ZIP, Windows EXE, Linux AppImage/DEB, macOS DMG, installatiescripts, SHA-256 | zie de conceptrelease `v10.0.0-rc.2-…`; alle bestanden uit dezelfde releasecommit (Build Factory + `release-full-zip.yml`) |
+| Changelog, testrapport, geheugenrapport, prestatierapport | `CHANGELOG.md`, `docs/TESTS-RC2.md`, `docs/MEMORY-RC2.md`, `docs/PERFORMANCE-10.0.md` |
+| Screenshots | `docs/screenshots-rc2/` (eind: `eind/`, stations: `stations-rc2plus/`, schaduwen: `graphics/`) |
+| Lijst voor 10.1 | `docs/ROADMAP-10.1.md` |
+| macOS | niet ondertekend en niet genotariseerd (geen Apple-certificaat); Windows niet ondertekend |
+
+**Niet aangeraakt:** `main`, de productieserver en de diensten daarop, echte betalingen, publieke multiplayer. RC1 en 9.8 blijven
+herstelversies. RC2 alleen als conceptrelease.

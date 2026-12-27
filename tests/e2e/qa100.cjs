@@ -2,7 +2,7 @@
 // Gebruik: node routes90.cjs <uitvoermap> route1,route2,...
 const { chromium } = require('playwright'); const { serve, BASE: B0, SECURE_BASE, shotChecked } = require('./serve.cjs'); const RND = process.env.RENDERER || 'webgl2'; const BASE = RND === 'webgpu' ? SECURE_BASE : B0; const path = require('path'); const fs = require('fs');
 (async () => {
-  const OUT = process.argv[2] || '.', IDX = JSON.parse(fs.readFileSync(path.join(__dirname, '../../data/routes/index.json'), 'utf8')).routes, ids = (process.argv[3] || 'koeln-dortmund').split(','); const res = [];
+  const OUT = process.argv[2] || '.', IDX = JSON.parse(fs.readFileSync(path.join(__dirname, '../../data/routes/index.json'), 'utf8')).routes, ids = (process.argv[3] || 'koeln-dortmund').split(','); fs.mkdirSync(OUT, { recursive: true }); /* RC2 eind: WebGPU-captures schrijven met fs (page.screenshot maakte de map vroeger impliciet) */ const res = [];
   const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--enable-precise-memory-info', ...(RND === 'webgpu' ? ['--enable-unsafe-webgpu', '--use-webgpu-adapter=swiftshader'] : [])] });
   for (const id of ids) { const ctx = await b.newContext({ viewport: { width: 800, height: 450 } }); await serve(ctx, BASE);
     await ctx.addInitScript((rnd) => localStorage.setItem('tsd2.settings', JSON.stringify({ profile: 'low', renderer: rnd, lang: 'nl', voice: false, tutorialSeen: true })), RND);

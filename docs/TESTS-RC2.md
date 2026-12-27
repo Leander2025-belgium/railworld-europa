@@ -4,6 +4,41 @@ Branch `next-generation-100`. Alle browsertests: headless Chromium met **SwiftSh
 GPU, geen Mac, geen telefoon: niets hieronder is een hardwaremeting. Desktopbuilds zijn gebouwd en gestart op GitHub-runners.
 Ruwe resultaten: `docs/tests-rc2/`. Screenshots: `docs/screenshots-rc2/`.
 
+## 0. Eindvalidatie op de definitieve spelcode (commit 2518505, 27 december 2026)
+
+Alle tests hieronder draaiden op commit `2518505` (laatste visuele correcties). De releasecommit verschilt daarvan alleen in
+documentatie, testresultaten, `tests/e2e/qa100.cjs` (map voor captures aanmaken) en `platform/desktop/build-request.txt`:
+geen spelcode. SwiftShader, geen hardware. Ruwe data: `docs/tests-rc2/eind/`, sandbox: `docs/tests-rc2/sandbox-eind/`.
+
+| Test | Resultaat |
+|---|---|
+| Unittests (`npm test`) | **738/738** |
+| Alle 180 routes, WebGL2 (`qa100`) | **180/180** geslaagd; laadtijd mediaan 11 s (max 21 s), JS-heap mediaan 252 MB (max 578 MB) |
+| Alle 180 routes, WebGPU (`qa100`, beelden via `renderer.capture()`) | **178/180**; mislukt: `bologna-firenze` en `praha-ceske-budejovice`, beeld bijna zwart (zie hieronder); JS-heap mediaan 327 MB (max 747 MB) |
+| 8 naadloze reizen, WebGL2 (`seamdrive_rc2`) | **8/8**, o.a. Paris–Brussel (Eurostar, 295 km/h op de aanloop) |
+| 8 naadloze reizen, WebGPU | **8/8** |
+| Grensovergang met geheugenmeting (`seamcross100`) | geslaagd in beide renderers (zie geheugenrapport) |
+| Vieruurstest in echte tijd, WebGL2 (`soak4h_rc2`, Paris–Montpellier) | **geslaagd**: 240 metingen, 2 ritstarts, 0 fouten, 0 noodremmingen; JS-heap mediaan 1e uur 465 MB → laatste uur 501 MB (+7,7 %, grens +10 %), max 655 MB; geometrieën 1699 → 1653, texturen 290 → 289; 0 oude werelden in het geheugen |
+| Nieuwe rit in dezelfde pagina (`restart_rc2`) | geslaagd: oude Game vrijgegeven, geen extra luisteraars, heap 535 → 560 MB over ritten 2–4 (< +10 %) |
+| Vier talen (`lang_rc2`) | geslaagd: NL/FR/DE/EN wisselen zonder herstart, 0 fouten |
+| AI-verkeer, alle 180 routes (`allroutes100`, 1 u werkdag + 1 u zondag) | **0 roodseinpassages, 0 lange blokkades (> 10 min), 0 fouten**, 27 501 aankomsten, 109 stilstaande treinen buiten een station op het meetmoment (zelfde als RC1/RC2) |
+| Doorgaande ritten, 4 u simulatietijd (`longdist971`) | 8/8 trajecten bereikbaar; 0 roodseinpassages, 0 lange blokkades; 27 voltooide doorgaande treinen; 6 961 aankomsten; 1 trein stilstaand aan het einde |
+| Multiplayer, lokaal (`mp97`) | geslaagd: lobby, rollen, sessietrein, deuren, positiesync, chat, servervalidatie, opnieuw verbinden |
+| Wereldpakketten en offline laden (`packs90`) | geslaagd: installeren, pauzeren/hervatten, SHA-256, herstel na beschadiging, verwijderen, offline via de service worker |
+| Live/Offline/Simulatie tegen een lokale API Hub (`live91`, beide renderers) | geslaagd in WebGL2 en WebGPU; Offline doet 0 verzoeken naar de hub |
+| Installatie, update, rollback, update, herinstallatie (lokale Docker-sandbox) | alle stappen rc=0; gebruikers (102), licenties (101), saves (101/955 versies), bestellingen, apparaten, instellingen, downloads en ondertekeningssleutel **identiek** voor en na elke stap |
+
+**WebGPU-tunnelstart (2 mislukte routes).** Beide routes starten in een tunnel (Bologna Centrale AV ligt ondergronds; Praha hl.n. bij de
+Vinohradytunnels). In WebGPU wisselt het beeld daar tussen twee toestanden: gemiddelde helderheid ~24 (geslaagd) of ~7 (bijna zwart,
+de test keurt dat af). In WebGL2 is het altijd ~37. Herhaald voor `bologna-firenze` in drie reeksen: 1 van 3, 1 van 4 en 1 van 4 runs bijna zwart; voor
+`praha-ceske-budejovice` 0 van 3. Tunnelfactor, belichting, mist, toonafbeelding en omgevingskaart waren in beide toestanden gelijk
+(gelogd); de oorzaak is **niet gevonden**. In de eerdere RC2-run gaf dezelfde route in WebGPU 75 % donkere pixels (geslaagd, dezelfde "heldere" toestand). De
+testgrens is niet verlaagd. Staat op de lijst voor 10.1.
+
+**Sandbox:** de eerste herinstallatie werd door de voorbereidende controle geweigerd (10 GiB vrij, ~11 GiB nodig) — terecht; na het
+opruimen van oude testmappen slaagde ze. Eén nieuwe interne melding in de uitgaande mailmap ("laatste back-up ouder dan 30 uur", aan het
+testadres van de sandbox, niet verzonden): de sandbox had een dag stilgestaan.
+
 ## 1. Eenheids- en servertests
 
 | Test | Resultaat |

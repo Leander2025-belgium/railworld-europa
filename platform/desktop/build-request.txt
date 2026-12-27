@@ -11,3 +11,4 @@
 rc2 build 2026-12-26T16:01:13Z – macOS opnieuw (runnercapaciteit), userData-test
 2026-12-26 RC2-build opnieuw (eindcode: lekfix, vertalingen, winkel-fallback)
 2026-12-26 RC2+-build (CSM WebGPU, herbouwde Blender-modellen, stationscorrecties, Paris–Brussel)
+2026-12-27 RC2 eindbuild (laatste visuele correcties + eindvalidatie op 2518505; release vanaf deze commit)

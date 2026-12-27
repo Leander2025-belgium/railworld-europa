@@ -108,3 +108,19 @@ nu mét TAA (standaard aan in Hoog) en de RC2-geheugenwijzigingen. Ruwe uitvoer:
 
 Resultaat: **−43 % draw calls** en **−56 % driehoeken** tegenover 9.8 (eis: minstens 30 %); tegenover RC1 gelijk (−5 calls, +0,5 %
 driehoeken). Geheugen (JS-heap) in RC2: zie `docs/MEMORY-RC2.md`. Renderer-tellingen onder SwiftShader; geen FPS-claim.
+
+## 10.0.0-rc.2 eind (commit 2518505, 2026-12-27)
+
+SwiftShader in een container met 4 kernen; **geen hardwarebenchmark**, geen FPS-claim.
+
+| Meting | WebGL2 | WebGPU |
+|---|---|---|
+| Tekenaanroepen, mediaan over 180 routes (profiel Laag, 20 s na laden) | 941 | 231 (WebGPU telt per pass anders; niet onderling vergelijkbaar) |
+| Laadtijd tot rijden, mediaan / max | 11 s / 21 s | 12 s / 25 s |
+| Framegap grensovergang p50 / p95 (`seamcross100`) | 235 / 651 ms | 19 / 89 ms |
+| CSM (alleen WebGPU, Ultra en hoger) | — | +77 tot +163 tekenaanroepen afhankelijk van de scène (`docs/GRAPHICS-RC2.md`) |
+
+De framegaps in SwiftShader zeggen niets over echte GPU's; ze dienen alleen om regressies tussen versies te zien. Het profiel Hoog
+blijft 2540 tegenover 4421 tekenaanroepen in 9.8 (−42 %, deterministische stationsscène, ongewijzigd t.o.v. RC2).
+Rijdraad: de 1-pixellijnen verdwijnen nu verder dan 600 m van het midden van hun stuk (geen extra tekenaanroepen).
+Treinmodellen: 53 726 driehoeken minder over 55 GLB's.
