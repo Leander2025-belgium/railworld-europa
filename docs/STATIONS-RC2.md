@@ -172,3 +172,14 @@ opgehaald en gecontroleerd.
   halttoegang; die blokken worden nu binnen het gebouwvlak ± 2,5 m verwijderd, waarna alle drie weer slagen.
 
 Alle browsertests draaien met SwiftShader (softwarerendering). Het zijn functionele tests, geen hardwarebenchmarks.
+
+### Resterende visuele punten na de eindcontrole RC2+ (handmatig bekeken, `docs/screenshots-rc2/stations-rc2plus/`)
+
+| Station | Wat nog zichtbaar is | Status |
+|---|---|---|
+| Brussel-Centraal | open bak in plaats van het echte ondergrondse station; de `headhigh`-camera valt op een dak, daarom luchtbeeld gebruikt | vereenvoudiging, gedocumenteerd |
+| Lille Europe | open in plaats van onder de betonnen overkapping; gras op het voorplein (buiten de hal, geen fout in de vloer) | vereenvoudiging |
+| Luxembourg | donkere, omgekeerde piramidevorm boven het voorplein: onderkant van een parapluluifel in tegenlicht | **open** (niet opgelost) |
+| Frankfurt Hbf | grijs blok van de liftschacht in de hal (was er al in RC2) | **open**, cosmetisch |
+| Rotterdam Centraal | puntdak in bruin/koper in plaats van de echte RVS-bekleding | **open**, materiaal |
+| Den Haag C., London St Pancras, Strasbourg | niet op een speelbare route (zie NETWORK-RC2): geen betrouwbare verbinding in de spoorgraaf of station ontbreekt in de data | geblokkeerd door data, geen fictieve sporen |

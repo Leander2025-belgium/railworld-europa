@@ -362,3 +362,20 @@ laatste kolom; testverslag: `docs/TESTS-RC2.md`.
 | 10 Levering | volledig ZIP, installers, SHA-256, changelog, verslagen, herstelprocedure | conceptrelease | RC2 alleen als concept; RC1 en 9.8 blijven herstelversies | RECOVERY-RC2 |
 
 **Niet aangeraakt:** `main`, de productieserver (Wheaterflow) en de diensten daarop, echte betalingen, publieke multiplayer.
+
+# Status RC2+ (vervolgopdracht "rond de tests af, maar beschouw RC2 nog niet als voltooid", peildatum 2026-12-27)
+
+Zelfde legenda. Alles in de ontwikkelcontainer is **SwiftShader**; desktopbuilds op GitHub-runners. Niets is op echte hardware gemeten.
+
+| Doel | Status | Wat er nu echt is | Wat ontbreekt / beperking | Document |
+|---|---|---|---|---|
+| 1 Meertaligheid | ✅ | alle 371 (nu 463 door nieuwe code) kandidaten beoordeeld: **129 vertaald** via de taaltabellen (FR/DE/EN), **334 legitieme uitzonderingen** met reden per groep (o.a. 135 stationsbeschrijvingen die bij weergave met `_t()` vertaald worden — de vertalingen zelf staan in de tabellen —, eigennamen, bewegwijzering in de landstaal van het station, cabineopschriften in de taal van de trein); **0 niet geclassificeerd**; test faalt bij elke nieuwe onvertaalde tekst (niet alleen bij stijging) | menselijke taalcontrole door moedertaalsprekers niet gedaan | LANGUAGE-RC2 |
+| 2 Treinmodellen | 🟡 | **60 van 371 manifestregels gewijzigd/nieuw t.o.v. RC1**: HLE 13 (eigen loc), HLE 19 (ES60U3-bak van de HLE 18), klassieke ICE 3 herbouwd, FLIRT nieuwe kop, **4 nieuwe goederenwagens** (Y25), I11/Railjet/EU44-rijtuigen en stuurstanden; **gekartelde kleurgrenzen opgelost in alle 58 Blender-modellen** (`crisp_split` + kopkap in ringen); RC1↔RC2+-beelden (Blender en in het spel) | interieurs, stuurcabines, deuranimaties, verlichting en reizigersdraaistellen **niet** vernieuwd; 311 modellen ongewijzigd | TRAINS-RC2 |
+| 3 Stations | 🟡 | Frankfurt: deuren en trappen in de kopgebouwgevel, geen vloer meer onder de hal; Hamburg: geen gras in de hal; Brussel-C/Lille/Rotterdam: geen zwarte beelden meer (tunnelverduistering alleen nog als de camera echt in de tunnel zit); Utrecht: gebouw en golfdak zichtbaar; Gare de Lyon: boog met stijlen; nieuwe cameraposities (`headhigh`); 9 stations binnen/buiten 9/9 geslaagd + luchtbeelden, handmatig bekeken | Brussel-C en Lille blijven vereenvoudigde open bakken (geschatte geometrie); Luxembourg: donkere parapluluifel boven het voorplein in tegenlicht; Den Haag C. en St Pancras: **geen betrouwbare route uit de graaf** (verkeerde lijnen), Strasbourg: **station ontbreekt in de stationsdata** — geen fictieve sporen toegevoegd | STATIONS-RC2 |
+| 4 Internationale treinen | 🟡 | nieuwe route `haute-picardie-brussel` (190,5 km, echte boog van Fretin) en reis **Paris – Brussel zonder kopmaken** (315 km); 15 doorgaande reizen, 11 internationaal; 6/11 gevraagde verbindingen volledig | Paris–London (HS1/tunnel niet in de data), Frankfurt–Basel en Zürich–Milano door de reiscontrole afgewezen (knik/kopmaken) | NETWORK-RC2 |
+| 5 Graphics | 🟡 | **cascaded shadow maps in WebGPU** (3 cascades, Ultra en hoger, schakelaar), gevalideerd met render-target-captures en handmatig bekeken; +77 tekenaanroepen in Ultra | **geen CSM in WebGL2**; geen volumetrische wolken/mist (onderzocht, niet te valideren zonder hardware); reflecties ongewijzigd (SSR) | GRAPHICS-RC2 |
+| 6 Geheugen | 🟡 loopt | vieruurstest op de eindcode opnieuw (test meet nu tot er echt 240 minuutmetingen zijn); vorige run (63c39f5): heap 469 → 505 MB mediaan, GPU-bronnen stabiel, 0 oude werelden in geheugen, 237/238 metingen (testfout, niet verlaagd maar gecorrigeerd) | | MEMORY-RC2, TESTS-RC2 |
+| 6b Tekenaanroepen ≥ 30 % onder 9.8 | ✅ | profiel Hoog (zonder CSM) ongewijzigd: 2540 tegenover 4421 (−42 %) | CSM (+77) alleen in Ultra en hoger | PERFORMANCE-10.0 |
+| 7 Kwaliteitscontrole | 🟡 loopt | unittests 738/738, CI groen (8546b1e), Build Factory 3/3 platformen gebouwd en rooktest geslaagd (3c6e3b0) | zie TESTS-RC2 "RC2+" | TESTS-RC2 |
+
+**Niet aangeraakt:** `main`, de productieserver en de diensten daarop, echte betalingen, publieke multiplayer. RC1 en 9.8 blijven herstelversies.

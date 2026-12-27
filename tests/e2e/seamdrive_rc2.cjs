@@ -5,7 +5,7 @@
 // game-object, wereld geladen. Controle: geen sprong, geen andere route/pagina, snelheid niet teruggezet, wereld geladen, geen fouten.
 // Gebruik: node tests/e2e/seamdrive_rc2.cjs <uitmap> [webgl2|webgpu] [reis-id ...]   (SwiftShader: geen hardwaremeting)
 const { chromium } = require('playwright'); const { serve, BASE } = require('./serve.cjs'); const fs = require('fs'), path = require('path');
-const DEF = ['reis:oostende-frankfurt', 'reis:amsterdam-brussel', 'reis:amsterdam-koeln', 'reis:muenchen-wien', 'reis:berlin-praha', 'reis:paris-montpellier', 'reis:frankfurt-muenchen'];
+const DEF = ['reis:oostende-frankfurt', 'reis:amsterdam-brussel', 'reis:amsterdam-koeln', 'reis:muenchen-wien', 'reis:berlin-praha', 'reis:paris-montpellier', 'reis:frankfurt-muenchen', 'reis:paris-brussel'];  /* RC2+: Paris – Haute-Picardie – Fretin – Brussel */
 (async () => {
   const out = process.argv[2] || 'out-seamdrive', rnd = process.argv[3] || 'webgl2', ids = process.argv.slice(4).length ? process.argv.slice(4) : DEF; fs.mkdirSync(out, { recursive: true });
   const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--enable-precise-memory-info', '--enable-unsafe-webgpu', '--use-webgpu-adapter=swiftshader'] });
