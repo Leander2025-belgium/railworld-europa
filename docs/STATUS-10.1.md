@@ -48,7 +48,7 @@ Safari, echte spelers).
 | Doorgaande internationale treinen zonder fictieve overstap | volledig waar de spoorgraaf het toelaat | 30 doorgaande reizen (10.0.2: 15); geweigerde reizen met reden in NETWORK-10.1 |
 | 12 prioriteitsverbindingen | gedeeltelijk | 5 volledig doorgaand, 5 gedeeltelijk, 2 ontbrekend — `docs/NETWORK-10.1.md` |
 | ≥ 200 kwaliteitsroutes | ontbrekend (doel niet gehaald) | 185 |
-| Lange reizen ICE, Eurostar, TGV, Railjet, EuroCity, Nightjet | gedeeltelijk | Eurostar, TGV, Railjet (seamdrive), ICE/TGV in de vieruurstest; EuroCity en Nightjet niet apart getest |
+| Lange reizen ICE, Eurostar, TGV, Railjet, EuroCity, Nightjet | gedeeltelijk | doorgaande reizen met Eurostar, TGV, ICE, Railjet en EuroCity; seamdrive getest voor Eurostar, TGV en Railjet; **geen Nightjet-reis** (echte Nightjet-lijnen niet volledig in het netwerk, niets verzonnen) — NETWORK-10.1 §Lange reizen |
 
 ## 5. Seamless
 | Onderdeel | Status | Bewijs / opmerking |

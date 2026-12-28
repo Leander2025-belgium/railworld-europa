@@ -40,10 +40,26 @@ St Pancras. 160 km/h in de tunnel (Eurotunnel), TVM 430 / KVB, AWS/TPWS in GB; e
 bewust niet door de tunnel. Tunnelverlichting via de tunnelzones van de route. De dienstregeling is een gegenereerd patroon
 naar het echte aanbod, geen officiële dienstregeling.
 
+## Lange reizen per treintype
+| Treintype | Doorgaande reizen in 10.1 | Getest als rit over de routegrens (seamdrive) |
+|---|---|---|
+| Eurostar (e320/e300) | London–Paris, London–Brussel, Amsterdam–London, Paris–Brussel (beide richtingen) | ja, WebGL2 en WebGPU |
+| TGV (Duplex, POS) | Paris–Marseille, Paris–Montpellier, Paris–Strasbourg, Paris–Karlsruhe, Perpignan–Barcelona | ja (Paris–Karlsruhe, Perpignan–Barcelona) |
+| ICE (3, 3neo/406) | Oostende–Frankfurt, Oostende–Köln, Frankfurt–München, Frankfurt–Hannover, Berlin–Amersfoort, Amsterdam–Köln | via de vieruurstest en eerdere RC2-ritten |
+| Railjet | München–Wien, München–Wien–Budapest (beide richtingen) | ja, Salzburg en Wien, WebGL2 en WebGPU (nieuw) |
+| EuroCity | Berlin–Praha | niet apart in 10.1 |
+| Nightjet | **geen** | het treinmodel bestaat, maar de echte Nightjet-lijnen (bv. Zürich–Hamburg, Wien–Hamburg, München–Roma) zitten niet volledig in het netwerk; er is geen Nightjet-dienst op een bestaande reis verzonnen |
+
+Railjet-ritten (`docs/tests-10.1/seamless-nieuw/seamdrive_railjet_*.json`): autopiloot met echte fysica en beveiliging rijdt met
+105–116 km/h op de grens af (lijnsnelheid in de aanloop 140–160 km/h), remt naar 57 km/h voor de stationszone van 60 km/h en rijdt
+zonder stop over Salzburg Hbf en Wien Hbf; dezelfde trein en pagina, geen laadscherm, geen sprong (grootste positiestap tussen twee metingen 131–245 m
+bij tijdversnelling ×6; grens van het script 500 m).
+
 ## Seamless bij snelheid
-Alle **43 interne routegrenzen** van de 30 doorgaande reizen liggen in een station; de snelheidsdata van het spel geeft daar
-**60 km/h** (stationszone), met 70–300 km/h binnen ± 3 km (`docs/tests-10.1/seamless-nieuw/seamlimits101.json`,
-`tests/e2e/seamlimits101.cjs`). Een overgang op 80/120/160/200/250/300 km/h is dus op **geen enkele** grens toegelaten door de
+Alle **47 interne routegrenzen** van de 30 doorgaande reizen liggen in een station; de snelheidsdata van het spel geeft daar
+**60 km/h** (stationszone). Voor de 43 grenzen van de 28 eerdere reizen is dat per grens gemeten, met 70–300 km/h binnen ± 3 km
+(`docs/tests-10.1/seamless-nieuw/seamlimits101.json`, `tests/e2e/seamlimits101.cjs`); voor de 4 grenzen van de nieuwe
+Railjet-reizen (Salzburg Hbf, Wien Hbf, beide richtingen) in de seamdrive-rit hieronder (`lineLimitAtBorderKmh` 60). Een overgang op 80/120/160/200/250/300 km/h is dus op **geen enkele** grens toegelaten door de
 lijn en is niet getest; snelheden zijn niet verhoogd om dat te kunnen testen. Getest is: een rijdende trein (autopiloot,
 echte fysica en beveiliging) die met lijnsnelheid (tot 296 km/h) naar de grens rijdt en er zonder stop over rijdt
 (`tests/e2e/seamdrive_rc2.cjs`): geen laadscherm, geen sprong, dezelfde trein en pagina, snelheid niet teruggezet.
