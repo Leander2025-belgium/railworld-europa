@@ -52,7 +52,7 @@ export async function installCloud(app) {
   if (O.mode === 'online') {
     // bij het opstarten: nieuwere cloudstand binnenhalen (eenmalig herladen zodat alle modules de nieuwe stand lezen), conflict tonen
     const r = await cloud.pull();
-    if (r?.downloaded && !sessionStorage.getItem(RELOAD_FLAG)) { sessionStorage.setItem(RELOAD_FLAG, '1'); location.reload(); return cloud; }
+    if (r?.downloaded && !sessionStorage.getItem(RELOAD_FLAG)) { sessionStorage.setItem(RELOAD_FLAG, '1'); app._reloading = true; location.reload(); return cloud; }
     sessionStorage.removeItem(RELOAD_FLAG);
     if (r?.conflict) panel(); else if (r?.none || cloud.dirty) cloud.push();
     cloud.autoSync();

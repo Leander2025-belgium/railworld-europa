@@ -35,6 +35,11 @@ test('main.js meldt stappen, menu-klaar en fouten; knopacties vangen hun fouten 
   const m = fs.readFileSync('src/main.js', 'utf8'); const ui = fs.readFileSync('src/ui/ui.js', 'utf8');
   for (const s of ["BOOT?.step?.('lang')", "BOOT?.step?.('data')", "BOOT?.step?.('menu')", 'BOOT?.menuReady?.()', 'BOOT.fail(this._stage, e)', 'withRetry(() => loadData()', 'this.actionError(id, e)']) assert.ok(m.includes(s), s);
   assert.match(ui, /try \{ this\._startShowroom\(\); \} catch/);
+  // Cloud Save wordt vóór 'menu klaar' binnengehaald (met tijdslimiet); herladen na een download gebeurt dus achter het laadscherm
+  const cu = fs.readFileSync('src/ui/cloudUI.js', 'utf8');
+  assert.ok(/await Promise\.race\(\[import\('\.\/ui\/cloudUI\.js'\)/.test(m), 'cloud wordt afgewacht'); assert.ok(m.includes("BOOT?.step?.('cloud')"));
+  assert.ok(m.indexOf("BOOT?.step?.('cloud')") < m.indexOf("BOOT?.step?.('menu')") || m.indexOf('if (this._reloading) return;') < m.indexOf('BOOT?.menuReady?.()'), 'geen menu-klaar tijdens herladen');
+  assert.ok(m.includes('if (this._reloading) return;')); assert.ok(cu.includes('app._reloading = true; location.reload()'));
 });
 test('versiegebonden service worker en veilige cache-overzetting (saves worden niet aangeraakt)', () => {
   const sw = fs.readFileSync('sw.js', 'utf8'), packs = fs.readFileSync('src/world/packs.js', 'utf8'), m = fs.readFileSync('src/main.js', 'utf8');

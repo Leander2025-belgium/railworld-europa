@@ -6,6 +6,33 @@ Gebouwd en getest in de ontwikkelcontainer (headless Chromium, **SwiftShader-sof
 GitHub-runners (desktopbuilds). Status per fase, met wat niet gedaan is: `docs/STATUS-10.1.md`. 9.8 (`main`, `v9.8.0`) en
 10.0.0-rc.2 (concept) blijven ongewijzigd als herstelversies.
 
+**Hoofdmenu en opstartmotor (kritieke prioriteit)** (`docs/STARTUP-10.1.md`)
+
+Melding: in Safari, met RC2, had het menu knoppen zonder tekst, een lege rode hoofdknop en knoppen die niet reageerden.
+
+Lokaal gereproduceerd in RC2 met WebKit: als één module niet laadt, krijgen 12 van de 20 knoppen geen tekst, geen enkele knop
+krijgt een actie en er verschijnt geen melding. Wat in de Safari van de eigenaar de module laat falen, is niet vastgesteld:
+er was geen echte Safari beschikbaar.
+
+- Statische teksten voor alle menuknoppen en `data-i18n`-elementen. Een ontbrekende vertaling toont nooit meer de ruwe sleutel.
+- Nieuwe opstartmotor, inline en in ES5:
+  - laadscherm met echte voortgang;
+  - foutmelding met de oorzaak, plus Opnieuw proberen, Noodmodus, Service worker herstellen en Diagnose;
+  - automatisch opnieuw proberen bij tijdelijke fouten;
+  - controle op import maps.
+- Diagnosescherm, ook bereikbaar als de game niet start (`?diag`, Ctrl/Cmd+Shift+D).
+- Noodmodus `?safe`: WebGL2, geen showroom en geen service worker.
+- Het 3D-showroom is optioneel: een WebGL-fout houdt het menu niet meer tegen.
+- Knopacties vangen hun fouten op en tonen een melding.
+- Gegevens worden tot 3 keer geladen.
+- Cloud Save wordt vóór "menu klaar" binnengehaald. Herladen na een cloud-download gebeurt nu achter het laadscherm.
+- Service worker per versie (`sw.js?v=…`, `updateViaCache: 'none'`). De cache gaat veilig van `rw-packs-v1` naar `rw-packs-v2`:
+  eerst kopiëren en controleren, dan pas de oude wissen. Saves en instellingen worden niet aangeraakt.
+- Nieuwe tests:
+  - `tests/boot101.test.mjs`;
+  - `tests/e2e/menu101.cjs` (9 scenario's × Chromium/WebKit/Firefox);
+  - `tests/e2e/webupdate101.cjs` (update RC2 → 10.1 van een webinstallatie met bestaande browsercaches).
+
 **Fase 1 – Stabiliteit en prestaties**
 - WebGPU: bijna zwarte beelden bij een start in een tunnel opgelost. Oorzaak: materialen bemonsterden een vrijgegeven
   omgevingstextuur. Helderheid WebGPU/WebGL2 gelijkgetrokken, ook in de profielen Laag en Zeer laag (`tests/stability101.test.mjs`).

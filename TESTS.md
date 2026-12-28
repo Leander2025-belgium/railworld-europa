@@ -1,5 +1,17 @@
 # Testoverzicht – RAILWORLD EUROPE (10.0.0-rc.1 op `next-generation-100`; 9.8 op `main`, tag `v9.8.0`; oudere secties onderaan)
 
+
+## 10.1.0 – Hoofdmenu en opstartmotor (2026-12-28, ontwikkelcontainer; geen echte Safari, geen productieserver)
+
+Details: `docs/STARTUP-10.1.md`.
+
+| Test | Resultaat |
+|---|---|
+| `tests/boot101.test.mjs` (in `npm test`) | 7/7 |
+| `tests/e2e/menu101.cjs` lokaal, 9 scenario's × Chromium 158 / WebKit 26.6 / Firefox 155 (alle knoppen geklikt, module 404/503, taal 500, verkeerd MIME-type, geen WebGL, noodmodus, cachemigratie, diagnose) | 27/27 |
+| RC2-symptoom gereproduceerd (WebKit, één module 404) | 12/20 knoppen zonder tekst, 0/20 met actie, geen melding (`docs/tests-10.1/menu/rc2_symptoom.json`) |
+| `tests/e2e/webupdate101.cjs`: lokale Docker-webinstallatie (nginx + licentiecontrole + API + DB, HTTPS-proxy), RC2 → 10.1 met bestaande caches | WebKit en Firefox geslaagd. Chromium: alles geslaagd behalve de service worker, door het zelfondertekende testcertificaat. In alle drie: 20/20 knoppen echt geklikt met reactie, saves behouden, cache overgezet |
+
 ## 10.0.0-rc.1 NEXT GENERATION – eindvalidatie (2026-12-26, ontwikkelcontainer, SwiftShader; mobiel = emulatie)
 
 Volledig rapport: `docs/tests-10.0/TESTREPORT-10.0.md`. Gevalideerde commit: `1bdea99` (branch `next-generation-100`).

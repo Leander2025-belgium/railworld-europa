@@ -55,6 +55,7 @@ class App {
   async init() {
     const BOOT = globalThis.RWBoot || null; this._stage = 'lang';
     try { await this._init(BOOT); } catch (e) { console.error('opstarten mislukt (' + this._stage + ')', e); if (BOOT?.fail) BOOT.fail(this._stage, e); return; }
+    if (this._reloading) return; // cloudstand binnengehaald: de pagina herlaadt, laadscherm blijft staan
     BOOT?.menuReady?.();
     migratePackCache().then((n) => { if (n) console.info('wereldpakketten overgezet naar de nieuwe cache:', n); }).catch((e) => console.warn('cache-overzetting', e?.message || e));
   }
@@ -75,7 +76,10 @@ class App {
     on('btnTutorial', () => this.start({ route: DEFAULT_ROUTE, mode: 'driver', trainId: 'br430', dir: 1, from: 'celle', to: 'isernhagen', time: 10 * 3600 + 600, season: 'spring', weather: 'clear', dynamicWeather: false, difficulty: 'advanced', traffic: true, events: false, tutorial: true }));
     document.querySelectorAll('[data-back]').forEach(b => b.onclick = () => this.ui.menu());
     this.ui.menu();
-    if (globalThis.__RW_ONLINE?.user) import('./ui/cloudUI.js').then((m) => m.installCloud(this)).catch((e) => console.warn('cloud', e)); // 9.4 account + Cloud Save (alleen online)
+    // 9.4 account + Cloud Save (alleen online). 10.1: vóór 'menu klaar' (max. 10 s), zodat het eenmalige herladen na het binnenhalen
+    // van een nieuwere cloudstand gebeurt terwijl het laadscherm nog staat, en niet net nadat de speler het menu ziet en wil klikken
+    if (globalThis.__RW_ONLINE?.user) { this._stage = 'cloud'; BOOT?.step?.('cloud');
+      try { await Promise.race([import('./ui/cloudUI.js').then((m) => m.installCloud(this)), new Promise((r) => setTimeout(r, 10000))]); } catch (e) { console.warn('cloud', e); } }
     bus.on('ui:ticket', d => this.ui.ticketMachine(d.station)); bus.on('ui:board', d => this.ui.board(d.station)); bus.on('ui:shop', d => this.ui.shop(d.name, d)); bus.on('ui:question', q => this.ui.question(q)); bus.on('ui:ticketCheck', d => this.ui.ticketCheck(d)); bus.on('ui:controlPlayer', d => this.ui.controlPlayer(d)); bus.on('ui:announce', l => this.ui.announceMenu(l)); bus.on('ui:info', d => this.ui.board(d.station.id));
     bus.on('autosave', () => this.saveTo('auto', true)); bus.on('through:handover', () => this.handover()); bus.on('drive:finished', d => this.finishDrive(d)); bus.on('journey:done', d => { const g = this.game, f = g?.infra?.stationById?.[g?.cfg?.from]; lifeTrip(this, { role: 'passenger', title: (f?.name || '') + ' → ' + (d.st?.name || ''), km: f && d.st?.s != null ? Math.abs(d.st.s - f.s) / 1000 : 0, countries: (this.data.index || []).find(r => r.id === this.data.routeId)?.countries || [] }); }); bus.on('journey:done', d => this.ui.toast(t('msg.arrivedDest', { st: d.st.name }), 'good'));
     bus.on('disruption', ({ e, what }) => { if (what === 'start') this.ui.toast('⚠ ' + t('ev.' + (e.reason || e.kind)) + (e.train ? ' · ' + String(e.train).replace(/-\d+$/, '') : '') + (e.v ? ' · ' + e.v + ' km/h' : ''), 'info'); });

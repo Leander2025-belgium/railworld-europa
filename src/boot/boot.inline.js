@@ -16,25 +16,25 @@
   var W = window, D = document;
   var meta = D.querySelector('meta[name="rw-version"]'); var VERSION = meta ? meta.content : '?';
   var T = {
-    nl: { modfail: 'src/main.js of een module die het nodig heeft kon niet laden', modhint: 'zie Diagnose → Bestanden controleren', load: 'Laden', code: 'Code laden', files: 'bestanden', lang: 'Taal laden', data: 'Routes en treinen laden', menu: 'Hoofdmenu klaarzetten', ready: 'Klaar',
+    nl: { cloud: 'Cloud Save synchroniseren', modfail: 'src/main.js of een module die het nodig heeft kon niet laden', modhint: 'zie Diagnose → Bestanden controleren', load: 'Laden', code: 'Code laden', files: 'bestanden', lang: 'Taal laden', data: 'Routes en treinen laden', menu: 'Hoofdmenu klaarzetten', ready: 'Klaar',
       failT: 'RailWorld Europe kon niet volledig starten', stage: 'Stap', err: 'Fout', retry: 'Opnieuw proberen', safe: 'Start in noodmodus', safeOff: 'Noodmodus uitschakelen',
       sw: 'Service worker herstellen en herladen', diag: 'Diagnose', close: 'Sluiten', copy: 'Kopiëren', copied: 'Gekopieerd', check: 'Bestanden controleren',
       wait: 'Nog aan het laden', autoRetry: 'Tijdelijke laadfout. Nieuwe poging', inSec: 'over', sec: 's', stalled: 'Het opstarten staat stil sinds',
       safeOn: 'Noodmodus actief: WebGL2, geen 3D-showroom, geen service worker.', old: 'Deze browser ondersteunt geen import maps. Nodig: Safari 16.4 of nieuwer, Chrome/Edge 89+, Firefox 108+. Werk de browser of het besturingssysteem bij.',
       tryAnyway: 'Toch proberen', saves: 'Je saves, instellingen, account en licentie blijven bewaard.', none: 'geen', yes: 'ja', no: 'nee' },
-    en: { modfail: 'src/main.js or a module it needs could not be loaded', modhint: 'see Diagnostics → Check files', load: 'Loading', code: 'Loading code', files: 'files', lang: 'Loading language', data: 'Loading routes and trains', menu: 'Preparing main menu', ready: 'Ready',
+    en: { cloud: 'Syncing Cloud Save', modfail: 'src/main.js or a module it needs could not be loaded', modhint: 'see Diagnostics → Check files', load: 'Loading', code: 'Loading code', files: 'files', lang: 'Loading language', data: 'Loading routes and trains', menu: 'Preparing main menu', ready: 'Ready',
       failT: 'RailWorld Europe could not start completely', stage: 'Step', err: 'Error', retry: 'Try again', safe: 'Start in safe mode', safeOff: 'Turn off safe mode',
       sw: 'Repair service worker and reload', diag: 'Diagnostics', close: 'Close', copy: 'Copy', copied: 'Copied', check: 'Check files',
       wait: 'Still loading', autoRetry: 'Temporary loading error. Retrying', inSec: 'in', sec: 's', stalled: 'Startup has stalled since',
       safeOn: 'Safe mode is on: WebGL2, no 3D showroom, no service worker.', old: 'This browser does not support import maps. Required: Safari 16.4 or newer, Chrome/Edge 89+, Firefox 108+. Please update the browser or operating system.',
       tryAnyway: 'Try anyway', saves: 'Your saves, settings, account and licence are kept.', none: 'none', yes: 'yes', no: 'no' },
-    fr: { modfail: 'src/main.js ou un module dont il a besoin n’a pas pu être chargé', modhint: 'voir Diagnostic → Vérifier les fichiers', load: 'Chargement', code: 'Chargement du code', files: 'fichiers', lang: 'Chargement de la langue', data: 'Chargement des lignes et des trains', menu: 'Préparation du menu principal', ready: 'Prêt',
+    fr: { cloud: 'Synchronisation de la sauvegarde cloud', modfail: 'src/main.js ou un module dont il a besoin n’a pas pu être chargé', modhint: 'voir Diagnostic → Vérifier les fichiers', load: 'Chargement', code: 'Chargement du code', files: 'fichiers', lang: 'Chargement de la langue', data: 'Chargement des lignes et des trains', menu: 'Préparation du menu principal', ready: 'Prêt',
       failT: 'RailWorld Europe n’a pas pu démarrer complètement', stage: 'Étape', err: 'Erreur', retry: 'Réessayer', safe: 'Démarrer en mode sans échec', safeOff: 'Désactiver le mode sans échec',
       sw: 'Réparer le service worker et recharger', diag: 'Diagnostic', close: 'Fermer', copy: 'Copier', copied: 'Copié', check: 'Vérifier les fichiers',
       wait: 'Chargement en cours', autoRetry: 'Erreur de chargement temporaire. Nouvel essai', inSec: 'dans', sec: 's', stalled: 'Le démarrage est bloqué depuis',
       safeOn: 'Mode sans échec actif : WebGL2, pas de vitrine 3D, pas de service worker.', old: 'Ce navigateur ne prend pas en charge les import maps. Requis : Safari 16.4 ou plus récent, Chrome/Edge 89+, Firefox 108+. Mettez à jour le navigateur ou le système.',
       tryAnyway: 'Essayer quand même', saves: 'Vos sauvegardes, réglages, compte et licence sont conservés.', none: 'aucune', yes: 'oui', no: 'non' },
-    de: { modfail: 'src/main.js oder ein benötigtes Modul konnte nicht geladen werden', modhint: 'siehe Diagnose → Dateien prüfen', load: 'Laden', code: 'Code wird geladen', files: 'Dateien', lang: 'Sprache wird geladen', data: 'Strecken und Züge werden geladen', menu: 'Hauptmenü wird vorbereitet', ready: 'Bereit',
+    de: { cloud: 'Cloud Save wird synchronisiert', modfail: 'src/main.js oder ein benötigtes Modul konnte nicht geladen werden', modhint: 'siehe Diagnose → Dateien prüfen', load: 'Laden', code: 'Code wird geladen', files: 'Dateien', lang: 'Sprache wird geladen', data: 'Strecken und Züge werden geladen', menu: 'Hauptmenü wird vorbereitet', ready: 'Bereit',
       failT: 'RailWorld Europe konnte nicht vollständig starten', stage: 'Schritt', err: 'Fehler', retry: 'Erneut versuchen', safe: 'Im abgesicherten Modus starten', safeOff: 'Abgesicherten Modus beenden',
       sw: 'Service Worker reparieren und neu laden', diag: 'Diagnose', close: 'Schließen', copy: 'Kopieren', copied: 'Kopiert', check: 'Dateien prüfen',
       wait: 'Wird noch geladen', autoRetry: 'Vorübergehender Ladefehler. Neuer Versuch', inSec: 'in', sec: 's', stalled: 'Der Start hängt seit',
@@ -93,7 +93,7 @@
       el('a', { href: '#', class: 'lk', text: L.diag, onclick: function (e) { e.preventDefault(); B.diag(); } })]));
     D.body.appendChild(root); box = root;
   }
-  var STAGES = { code: [2, 58], lang: [60, 64], data: [65, 88], menu: [90, 97], ready: [100, 100] };
+  var STAGES = { code: [2, 58], lang: [60, 64], data: [65, 88], menu: [90, 93], cloud: [94, 98], ready: [100, 100] };
   function render() {
     if (!box || B.failed) return; var s = STAGES[B.stage] || [0, 0], p = s[0];
     if (B.stage === 'code') p = s[0] + (s[1] - s[0]) * Math.min(1, B.resources.n / EXPECT);

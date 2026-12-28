@@ -2,6 +2,10 @@
 
 ## 10.1.0
 Volledig overzicht per fase: **`docs/STATUS-10.1.md`**. De belangrijkste beperkingen:
+- **Hoofdmenu en opstarten:**
+  - niet getest in echte Safari (macOS/iOS), alleen in Playwright-WebKit 26.6 op Linux;
+  - de precieze oorzaak in de Safari van de eigenaar is onbekend (`docs/STARTUP-10.1.md`);
+  - gebeurt het nog, dan toont de opstartmotor de oorzaak. Diagnose → "Kopiëren" geeft de gegevens.
 - **Niets is op echte hardware getest.**
   - Alle prestatie- en geheugenmetingen zijn softwarematige rendering (SwiftShader).
   - De procedure en de rapporttool voor echte apparaten staan klaar (`docs/HARDWARE-TEST-10.1.md`).

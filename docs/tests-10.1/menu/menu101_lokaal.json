@@ -1,13 +1,13 @@
 {
  "pass": true,
  "base": "lokale HTTP-server",
- "when": "2026-12-28T12:11:25.764Z",
+ "when": "2026-12-28T13:43:12.728Z",
  "results": [
   {
    "scenario": "s1:normaal+alle-knoppen",
    "engine": "chromium",
    "version": "158.0.8127.88",
-   "ms": 119618,
+   "ms": 119649,
    "pass": true,
    "gate": "lokaal",
    "ready": {
@@ -16,7 +16,7 @@
     "attempt": 0,
     "stage": "ready",
     "app": true,
-    "ms": 1609,
+    "ms": 1580,
     "timedOut": false
    },
    "menu": {
@@ -134,7 +134,7 @@
    "scenario": "s2:taalbestand-500",
    "engine": "chromium",
    "version": "158.0.8127.88",
-   "ms": 6292,
+   "ms": 5528,
    "pass": true,
    "ready": {
     "ready": true,
@@ -142,7 +142,7 @@
     "attempt": 0,
     "stage": "ready",
     "app": true,
-    "ms": 1448,
+    "ms": 1514,
     "timedOut": false
    },
    "empty": [],
@@ -164,7 +164,7 @@
    "scenario": "s3:tijdelijke-fout-main",
    "engine": "chromium",
    "version": "158.0.8127.88",
-   "ms": 9224,
+   "ms": 9394,
    "pass": true,
    "ready": {
     "ready": true,
@@ -172,7 +172,7 @@
     "attempt": 1,
     "stage": "ready",
     "app": true,
-    "ms": 5252,
+    "ms": 5271,
     "timedOut": false
    },
    "mainHits": 24,
@@ -194,18 +194,18 @@
    "scenario": "s4:module-404",
    "engine": "chromium",
    "version": "158.0.8127.88",
-   "ms": 11740,
+   "ms": 11752,
    "pass": true,
    "ready": {
     "ready": false,
     "failed": {
      "stage": "code",
-     "msg": "src/main.js of een module die het nodig heeft kon niet laden:\nhttp://localhost:35601/src/ui/companyui.js (HTTP 404)"
+     "msg": "src/main.js of een module die het nodig heeft kon niet laden:\nhttp://localhost:33695/src/ui/companyui.js (HTTP 404)"
     },
     "attempt": 2,
     "stage": "code",
     "app": false,
-    "ms": 11425,
+    "ms": 11468,
     "timedOut": false
    },
    "panel": {
@@ -216,7 +216,7 @@
      "Service worker herstellen en herladen",
      "Diagnose"
     ],
-    "text": "RailWorld Europe 10.1.0\nRailWorld Europe kon niet volledig starten\nStap: Code laden · 10.1.0 · #3\nFout: src/main.js of een module die het nodig heeft kon niet laden:\nhttp://localhost:35601/src/ui/companyui.js (HTTP 404)\nJe saves, instellingen, account en licentie blijven bewaard.\nOpnieuw proberen\nSt"
+    "text": "RailWorld Europe 10.1.0\nRailWorld Europe kon niet volledig starten\nStap: Code laden · 10.1.0 · #3\nFout: src/main.js of een module die het nodig heeft kon niet laden:\nhttp://localhost:33695/src/ui/companyui.js (HTTP 404)\nJe saves, instellingen, account en licentie blijven bewaard.\nOpnieuw proberen\nSt"
    },
    "click": {
     "id": "btnNew",
@@ -235,7 +235,7 @@
    "scenario": "s5:mime-type",
    "engine": "chromium",
    "version": "158.0.8127.88",
-   "ms": 11674,
+   "ms": 11249,
    "pass": true,
    "ready": {
     "ready": false,
@@ -246,7 +246,7 @@
     "attempt": 2,
     "stage": "code",
     "app": false,
-    "ms": 11487,
+    "ms": 11080,
     "timedOut": false
    },
    "panel": {
@@ -258,7 +258,7 @@
    "scenario": "s6:geen-webgl",
    "engine": "chromium",
    "version": "158.0.8127.88",
-   "ms": 982,
+   "ms": 907,
    "pass": true,
    "ready": {
     "ready": true,
@@ -266,7 +266,7 @@
     "attempt": 0,
     "stage": "ready",
     "app": true,
-    "ms": 337,
+    "ms": 282,
     "timedOut": false
    },
    "showroomHidden": true,
@@ -289,7 +289,7 @@
    "scenario": "s7:noodmodus",
    "engine": "chromium",
    "version": "158.0.8127.88",
-   "ms": 2336,
+   "ms": 2255,
    "pass": true,
    "ready": {
     "ready": true,
@@ -297,7 +297,7 @@
     "attempt": 0,
     "stage": "ready",
     "app": true,
-    "ms": 297,
+    "ms": 289,
     "timedOut": false
    },
    "st": {
@@ -323,26 +323,26 @@
    "scenario": "s8:cache-migratie+saves",
    "engine": "chromium",
    "version": "158.0.8127.88",
-   "ms": 9699,
+   "ms": 10058,
    "pass": true,
    "lost": [],
    "cacheKeys": [
     "rw-packs-v2"
    ],
-   "sw": "http://localhost:35601/sw.js?v=10.1.0"
+   "sw": "http://localhost:33695/sw.js?v=10.1.0"
   },
   {
    "scenario": "s9:diagnose-zonder-game",
    "engine": "chromium",
    "version": "158.0.8127.88",
-   "ms": 279,
+   "ms": 265,
    "pass": true
   },
   {
    "scenario": "s1:normaal+alle-knoppen",
    "engine": "webkit",
    "version": "26.6",
-   "ms": 65437,
+   "ms": 64858,
    "pass": true,
    "gate": "lokaal",
    "ready": {
@@ -351,7 +351,7 @@
     "attempt": 0,
     "stage": "ready",
     "app": true,
-    "ms": 994,
+    "ms": 999,
     "timedOut": false
    },
    "menu": {
@@ -464,21 +464,21 @@
     }
    ],
    "pageErrors": [
-    "/localhost:35601/assets/models/dog.glb due to access control checks.",
-    "/localhost:35601/assets/models/drinking_fountain.glb due to access control checks.",
-    "/localhost:35601/assets/models/fallen_log.glb due to access control checks.",
-    "/localhost:35601/assets/models/fence_wood.glb due to access control checks.",
-    "/localhost:35601/assets/models/fountain.glb due to access control checks.",
-    "/localhost:35601/assets/models/fox.glb due to access control checks.",
-    "/localhost:35601/assets/models/fridge.glb due to access control checks.",
-    "/localhost:35601/assets/models/fridge.lod1.glb due to access control checks."
+    "/localhost:33695/assets/models/dog.glb due to access control checks.",
+    "/localhost:33695/assets/models/drinking_fountain.glb due to access control checks.",
+    "/localhost:33695/assets/models/fallen_log.glb due to access control checks.",
+    "/localhost:33695/assets/models/fence_wood.glb due to access control checks.",
+    "/localhost:33695/assets/models/fountain.glb due to access control checks.",
+    "/localhost:33695/assets/models/fox.glb due to access control checks.",
+    "/localhost:33695/assets/models/fridge.glb due to access control checks.",
+    "/localhost:33695/assets/models/fridge.lod1.glb due to access control checks."
    ]
   },
   {
    "scenario": "s2:taalbestand-500",
    "engine": "webkit",
    "version": "26.6",
-   "ms": 3548,
+   "ms": 3558,
    "pass": true,
    "ready": {
     "ready": true,
@@ -486,7 +486,7 @@
     "attempt": 0,
     "stage": "ready",
     "app": true,
-    "ms": 932,
+    "ms": 954,
     "timedOut": false
    },
    "empty": [],
@@ -508,7 +508,7 @@
    "scenario": "s3:tijdelijke-fout-main",
    "engine": "webkit",
    "version": "26.6",
-   "ms": 6992,
+   "ms": 7049,
    "pass": true,
    "ready": {
     "ready": true,
@@ -516,7 +516,7 @@
     "attempt": 1,
     "stage": "ready",
     "app": true,
-    "ms": 4676,
+    "ms": 4727,
     "timedOut": false
    },
    "mainHits": 61,
@@ -538,7 +538,7 @@
    "scenario": "s4:module-404",
    "engine": "webkit",
    "version": "26.6",
-   "ms": 12123,
+   "ms": 11973,
    "pass": true,
    "ready": {
     "ready": false,
@@ -549,7 +549,7 @@
     "attempt": 2,
     "stage": "code",
     "app": false,
-    "ms": 11393,
+    "ms": 11289,
     "timedOut": false
    },
    "panel": {
@@ -579,7 +579,7 @@
    "scenario": "s5:mime-type",
    "engine": "webkit",
    "version": "26.6",
-   "ms": 11923,
+   "ms": 11731,
    "pass": true,
    "ready": {
     "ready": false,
@@ -590,7 +590,7 @@
     "attempt": 2,
     "stage": "code",
     "app": false,
-    "ms": 11318,
+    "ms": 11243,
     "timedOut": false
    },
    "panel": {
@@ -602,7 +602,7 @@
    "scenario": "s6:geen-webgl",
    "engine": "webkit",
    "version": "26.6",
-   "ms": 1373,
+   "ms": 979,
    "pass": true,
    "ready": {
     "ready": true,
@@ -610,7 +610,7 @@
     "attempt": 0,
     "stage": "ready",
     "app": true,
-    "ms": 362,
+    "ms": 121,
     "timedOut": false
    },
    "showroomHidden": true,
@@ -633,7 +633,7 @@
    "scenario": "s7:noodmodus",
    "engine": "webkit",
    "version": "26.6",
-   "ms": 2683,
+   "ms": 2564,
    "pass": true,
    "ready": {
     "ready": true,
@@ -667,26 +667,26 @@
    "scenario": "s8:cache-migratie+saves",
    "engine": "webkit",
    "version": "26.6",
-   "ms": 7294,
+   "ms": 6958,
    "pass": true,
    "lost": [],
    "cacheKeys": [
     "rw-packs-v2"
    ],
-   "sw": "http://localhost:35601/sw.js?v=10.1.0"
+   "sw": "http://localhost:33695/sw.js?v=10.1.0"
   },
   {
    "scenario": "s9:diagnose-zonder-game",
    "engine": "webkit",
    "version": "26.6",
-   "ms": 403,
+   "ms": 411,
    "pass": true
   },
   {
    "scenario": "s1:normaal+alle-knoppen",
    "engine": "firefox",
    "version": "155.0",
-   "ms": 29938,
+   "ms": 29757,
    "pass": true,
    "gate": "lokaal",
    "ready": {
@@ -695,7 +695,7 @@
     "attempt": 0,
     "stage": "ready",
     "app": true,
-    "ms": 411,
+    "ms": 369,
     "timedOut": false
    },
    "menu": {
@@ -813,7 +813,7 @@
    "scenario": "s2:taalbestand-500",
    "engine": "firefox",
    "version": "155.0",
-   "ms": 1336,
+   "ms": 1364,
    "pass": true,
    "ready": {
     "ready": true,
@@ -821,7 +821,7 @@
     "attempt": 0,
     "stage": "ready",
     "app": true,
-    "ms": 290,
+    "ms": 307,
     "timedOut": false
    },
    "empty": [],
@@ -843,7 +843,7 @@
    "scenario": "s3:tijdelijke-fout-main",
    "engine": "firefox",
    "version": "155.0",
-   "ms": 4577,
+   "ms": 4555,
    "pass": true,
    "ready": {
     "ready": true,
@@ -851,7 +851,7 @@
     "attempt": 1,
     "stage": "ready",
     "app": true,
-    "ms": 4201,
+    "ms": 4195,
     "timedOut": false
    },
    "mainHits": 98,
@@ -873,18 +873,18 @@
    "scenario": "s4:module-404",
    "engine": "firefox",
    "version": "155.0",
-   "ms": 11765,
+   "ms": 11978,
    "pass": true,
    "ready": {
     "ready": false,
     "failed": {
      "stage": "code",
-     "msg": "src/main.js of een module die het nodig heeft kon niet laden:\nhttp://localhost:35601/favicon.ico (HTTP 404)\nhttp://localhost:35601/src/ui/companyui.js (HTTP 404)"
+     "msg": "src/main.js of een module die het nodig heeft kon niet laden:\nhttp://localhost:33695/favicon.ico (HTTP 404)\nhttp://localhost:33695/src/ui/companyui.js (HTTP 404)"
     },
     "attempt": 2,
     "stage": "code",
     "app": false,
-    "ms": 11066,
+    "ms": 11217,
     "timedOut": false
    },
    "panel": {
@@ -895,7 +895,7 @@
      "Service worker herstellen en herladen",
      "Diagnose"
     ],
-    "text": "RailWorld Europe 10.1.0\nRailWorld Europe kon niet volledig starten\nStap: Code laden · 10.1.0 · #3\nFout: src/main.js of een module die het nodig heeft kon niet laden:\nhttp://localhost:35601/favicon.ico (HTTP 404)\nhttp://localhost:35601/src/ui/companyui.js (HTTP 404)\nJe saves, instellingen, account en"
+    "text": "RailWorld Europe 10.1.0\nRailWorld Europe kon niet volledig starten\nStap: Code laden · 10.1.0 · #3\nFout: src/main.js of een module die het nodig heeft kon niet laden:\nhttp://localhost:33695/favicon.ico (HTTP 404)\nhttp://localhost:33695/src/ui/companyui.js (HTTP 404)\nJe saves, instellingen, account en"
    },
    "click": {
     "id": "btnNew",
@@ -914,18 +914,18 @@
    "scenario": "s5:mime-type",
    "engine": "firefox",
    "version": "155.0",
-   "ms": 11635,
+   "ms": 11518,
    "pass": true,
    "ready": {
     "ready": false,
     "failed": {
      "stage": "code",
-     "msg": "src/main.js of een module die het nodig heeft kon niet laden:\nhttp://localhost:35601/favicon.ico (HTTP 404)"
+     "msg": "src/main.js of een module die het nodig heeft kon niet laden:\nhttp://localhost:33695/favicon.ico (HTTP 404)"
     },
     "attempt": 2,
     "stage": "code",
     "app": false,
-    "ms": 11279,
+    "ms": 11013,
     "timedOut": false
    },
    "panel": {
@@ -937,7 +937,7 @@
    "scenario": "s6:geen-webgl",
    "engine": "firefox",
    "version": "155.0",
-   "ms": 1335,
+   "ms": 1326,
    "pass": true,
    "ready": {
     "ready": true,
@@ -945,7 +945,7 @@
     "attempt": 0,
     "stage": "ready",
     "app": true,
-    "ms": 326,
+    "ms": 323,
     "timedOut": false
    },
    "showroomHidden": true,
@@ -968,7 +968,7 @@
    "scenario": "s7:noodmodus",
    "engine": "firefox",
    "version": "155.0",
-   "ms": 2719,
+   "ms": 2637,
    "pass": true,
    "ready": {
     "ready": true,
@@ -976,7 +976,7 @@
     "attempt": 0,
     "stage": "ready",
     "app": true,
-    "ms": 299,
+    "ms": 293,
     "timedOut": false
    },
    "st": {
@@ -1002,19 +1002,19 @@
    "scenario": "s8:cache-migratie+saves",
    "engine": "firefox",
    "version": "155.0",
-   "ms": 7032,
+   "ms": 6876,
    "pass": true,
    "lost": [],
    "cacheKeys": [
     "rw-packs-v2"
    ],
-   "sw": "http://localhost:35601/sw.js?v=10.1.0"
+   "sw": "http://localhost:33695/sw.js?v=10.1.0"
   },
   {
    "scenario": "s9:diagnose-zonder-game",
    "engine": "firefox",
    "version": "155.0",
-   "ms": 374,
+   "ms": 369,
    "pass": true
   }
  ]

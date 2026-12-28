@@ -1,0 +1,424 @@
+{
+ "phase": "na",
+ "when": "2026-12-28T13:27:16.251Z",
+ "base": "webinstallatie (nginx + API + HTTPS)",
+ "res": [
+  {
+   "engine": "chromium",
+   "browser": "158.0.8127.88",
+   "gate": "al ingelogd",
+   "ready": {
+    "ok": true,
+    "ms": 4507,
+    "boot": {
+     "ready": true,
+     "failed": null
+    },
+    "app": true
+   },
+   "menu": {
+    "version": "10.1.0",
+    "code": "10.1.0",
+    "n": 21,
+    "empty": [],
+    "noHandler": [],
+    "sw": null
+   },
+   "lost": [],
+   "changedByGame": [
+    "rw.online.grace"
+   ],
+   "caches": [
+    "rw-packs-v2"
+   ],
+   "pakket": "{\"pakket\":1}",
+   "clicks": [
+    {
+     "id": "btnNew",
+     "how": "setup",
+     "navsDuring": 0
+    },
+    {
+     "id": "btnFree",
+     "how": "setup",
+     "navsDuring": 0
+    },
+    {
+     "id": "btnDriver",
+     "how": "setup",
+     "navsDuring": 0
+    },
+    {
+     "id": "btnPassenger",
+     "how": "setup",
+     "navsDuring": 0
+    },
+    {
+     "id": "btnConductor",
+     "how": "setup",
+     "navsDuring": 0
+    },
+    {
+     "id": "btnDispatcher",
+     "how": "setup",
+     "navsDuring": 0
+    },
+    {
+     "id": "btnCareer",
+     "how": "careerScreen",
+     "navsDuring": 0
+    },
+    {
+     "id": "btnCompany",
+     "how": "companyScreen",
+     "navsDuring": 0
+    },
+    {
+     "id": "btnMp",
+     "how": "mpScreen",
+     "navsDuring": 0
+    },
+    {
+     "id": "btnChallenges",
+     "how": "p3Screen",
+     "navsDuring": 0
+    },
+    {
+     "id": "btnRandom",
+     "how": "loading",
+     "navsDuring": 0
+    },
+    {
+     "id": "btnPlanner",
+     "how": "p3Screen",
+     "navsDuring": 0
+    },
+    {
+     "id": "btnMap",
+     "how": "map",
+     "navsDuring": 0
+    },
+    {
+     "id": "btnCollection",
+     "how": "collection",
+     "navsDuring": 0
+    },
+    {
+     "id": "btnTutorial",
+     "how": "loading",
+     "navsDuring": 0
+    },
+    {
+     "id": "btnScenEd",
+     "how": "p3Screen",
+     "navsDuring": 0
+    },
+    {
+     "id": "btnLivEd",
+     "how": "p3Screen",
+     "navsDuring": 0
+    },
+    {
+     "id": "btnSettings",
+     "how": "settingsScreen",
+     "navsDuring": 0
+    },
+    {
+     "id": "btnPacks",
+     "how": "packsScreen",
+     "navsDuring": 0
+    },
+    {
+     "id": "btnDiag",
+     "how": "modal",
+     "navsDuring": 0
+    }
+   ],
+   "cloudConflicts": 1,
+   "dead": [],
+   "pass": false,
+   "pageErrors": [],
+   "opmerking": "enige mislukte controle: geen service worker. Oorzaak: Chromium weigert een service worker bij het zelfondertekende testcertificaat (SecurityError: An SSL certificate error occurred when fetching the script). Geen gamefout; het SW-updatepad in Chromium is lokaal getest (menu101 s7/s8)."
+  },
+  {
+   "engine": "webkit",
+   "browser": "26.6",
+   "gate": "al ingelogd",
+   "ready": {
+    "ok": true,
+    "ms": 4470,
+    "boot": {
+     "ready": true,
+     "failed": null
+    },
+    "app": true
+   },
+   "menu": {
+    "version": "10.1.0",
+    "code": "10.1.0",
+    "n": 21,
+    "empty": [],
+    "noHandler": [],
+    "sw": "/play/sw.js?v=10.1.0"
+   },
+   "lost": [],
+   "changedByGame": [
+    "rw.cloud.meta",
+    "rw.route",
+    "rw.online.grace",
+    "rw.cloud.localBackup"
+   ],
+   "caches": [
+    "rw-packs-v2"
+   ],
+   "pakket": "{\"pakket\":1}",
+   "clicks": [
+    {
+     "id": "btnNew",
+     "how": "setup",
+     "navsDuring": 0
+    },
+    {
+     "id": "btnFree",
+     "how": "setup",
+     "navsDuring": 0
+    },
+    {
+     "id": "btnDriver",
+     "how": "setup",
+     "navsDuring": 0
+    },
+    {
+     "id": "btnPassenger",
+     "how": "setup",
+     "navsDuring": 0
+    },
+    {
+     "id": "btnConductor",
+     "how": "setup",
+     "navsDuring": 0
+    },
+    {
+     "id": "btnDispatcher",
+     "how": "setup",
+     "navsDuring": 0
+    },
+    {
+     "id": "btnCareer",
+     "how": "careerScreen",
+     "navsDuring": 0
+    },
+    {
+     "id": "btnCompany",
+     "how": "companyScreen",
+     "navsDuring": 0
+    },
+    {
+     "id": "btnMp",
+     "how": "mpScreen",
+     "navsDuring": 0
+    },
+    {
+     "id": "btnChallenges",
+     "how": "p3Screen",
+     "navsDuring": 0
+    },
+    {
+     "id": "btnRandom",
+     "how": "loading",
+     "navsDuring": 0
+    },
+    {
+     "id": "btnPlanner",
+     "how": "p3Screen",
+     "navsDuring": 0
+    },
+    {
+     "id": "btnMap",
+     "how": "map",
+     "navsDuring": 0
+    },
+    {
+     "id": "btnCollection",
+     "how": "collection",
+     "navsDuring": 0
+    },
+    {
+     "id": "btnTutorial",
+     "how": "loading",
+     "navsDuring": 0
+    },
+    {
+     "id": "btnScenEd",
+     "how": "p3Screen",
+     "navsDuring": 0
+    },
+    {
+     "id": "btnLivEd",
+     "how": "p3Screen",
+     "navsDuring": 0
+    },
+    {
+     "id": "btnSettings",
+     "how": "settingsScreen",
+     "navsDuring": 0
+    },
+    {
+     "id": "btnPacks",
+     "how": "packsScreen",
+     "navsDuring": 0
+    },
+    {
+     "id": "btnDiag",
+     "how": "modal",
+     "navsDuring": 0
+    }
+   ],
+   "cloudConflicts": 1,
+   "dead": [],
+   "pass": true,
+   "pageErrors": [
+    "/localhost:8443/play/data/routes/stuttgart-singen.json due to access control checks.",
+    "/localhost:8443/play/data/routes/hamburg-hannover.json due to access control checks."
+   ]
+  },
+  {
+   "engine": "firefox",
+   "browser": "155.0",
+   "gate": "al ingelogd",
+   "ready": {
+    "ok": true,
+    "ms": 2997,
+    "boot": {
+     "ready": true,
+     "failed": null
+    },
+    "app": true
+   },
+   "menu": {
+    "version": "10.1.0",
+    "code": "10.1.0",
+    "n": 21,
+    "empty": [],
+    "noHandler": [],
+    "sw": "/play/sw.js?v=10.1.0"
+   },
+   "lost": [],
+   "changedByGame": [
+    "rw.online.grace",
+    "rw.route"
+   ],
+   "caches": [
+    "rw-packs-v2"
+   ],
+   "pakket": "{\"pakket\":1}",
+   "clicks": [
+    {
+     "id": "btnNew",
+     "how": "setup",
+     "navsDuring": 0
+    },
+    {
+     "id": "btnFree",
+     "how": "setup",
+     "navsDuring": 0
+    },
+    {
+     "id": "btnDriver",
+     "how": "setup",
+     "navsDuring": 0
+    },
+    {
+     "id": "btnPassenger",
+     "how": "setup",
+     "navsDuring": 0
+    },
+    {
+     "id": "btnConductor",
+     "how": "setup",
+     "navsDuring": 0
+    },
+    {
+     "id": "btnDispatcher",
+     "how": "setup",
+     "navsDuring": 0
+    },
+    {
+     "id": "btnCareer",
+     "how": "careerScreen",
+     "navsDuring": 0
+    },
+    {
+     "id": "btnCompany",
+     "how": "companyScreen",
+     "navsDuring": 0
+    },
+    {
+     "id": "btnMp",
+     "how": "mpScreen",
+     "navsDuring": 0
+    },
+    {
+     "id": "btnChallenges",
+     "how": "p3Screen",
+     "navsDuring": 0
+    },
+    {
+     "id": "btnRandom",
+     "how": "loading",
+     "navsDuring": 0
+    },
+    {
+     "id": "btnPlanner",
+     "how": "p3Screen",
+     "navsDuring": 0
+    },
+    {
+     "id": "btnMap",
+     "how": "map",
+     "navsDuring": 0
+    },
+    {
+     "id": "btnCollection",
+     "how": "collection",
+     "navsDuring": 0
+    },
+    {
+     "id": "btnTutorial",
+     "how": "loading",
+     "navsDuring": 0
+    },
+    {
+     "id": "btnScenEd",
+     "how": "p3Screen",
+     "navsDuring": 0
+    },
+    {
+     "id": "btnLivEd",
+     "how": "p3Screen",
+     "navsDuring": 0
+    },
+    {
+     "id": "btnSettings",
+     "how": "settingsScreen",
+     "navsDuring": 0
+    },
+    {
+     "id": "btnPacks",
+     "how": "packsScreen",
+     "navsDuring": 0
+    },
+    {
+     "id": "btnDiag",
+     "how": "modal",
+     "navsDuring": 0
+    }
+   ],
+   "cloudConflicts": 1,
+   "dead": [],
+   "pass": true,
+   "pageErrors": []
+  }
+ ],
+ "opstelling": "lokale Docker-testinstallatie in de ontwikkelcontainer (nginx + auth_request-licentiecontrole + API + PostgreSQL) achter een lokale HTTPS-proxy met zelfondertekend certificaat; testaccount; NIET de productieserver"
+}
