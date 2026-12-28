@@ -1,9 +1,10 @@
 // 10.1 eindvalidatie – WebGPU-tunnelroutes (Bologna–Firenze, Praha–České Budějovice) herhaaldelijk onder verschillende tijden, weer
 // en grafische profielen, met WebGL2 als referentie. Per start: beeld bij de start (ondergronds station / tunnelmond) en daarna
-// ±60 s rijden met autopiloot en tijdversnelling, elke 4 s een beeld met de tunneldiepte (game.tunnelF).
+// ±100 s rijden met autopiloot en tijdversnelling, elke 4 s een beeld met de tunneldiepte (game.tunnelF).
 // Criteria per run (vooraf vastgelegd):
 //   - geen zwart beeld (shotChecked: > 85 % bijna-zwarte pixels of spreiding < 6) – ook niet in de tunnel;
 //   - geen JavaScript-fouten;
+//   - de trein rijdt echt (> 100 m tijdens de rijfase; toegevoegd in 10.1 nadat bleek dat de trein in de halte bleef staan);
 //   - WebGPU-startbeeld ≥ 0,6 × het WebGL2-startbeeld van dezelfde configuratie (de oude fout: helderheid ±7 tegenover ±24).
 // SwiftShader (software): meet beeldinhoud en helderheid, geen prestaties.
 // Gebruik: node tests/e2e/tunnel101.cjs <uitmap> [routes=bologna-firenze,praha-ceske-budejovice] [herhalingen WebGPU=2]
@@ -32,12 +33,16 @@ async function run(b, id, rnd, c, rep) {
     r.backend = await p.evaluate(() => window.__game.r.constructor.name === 'RendererGPU' ? 'webgpu' : 'webgl2');
     const sample = async (n) => { const s = await shotChecked(p, path.join(OUT, `${tag}_${n}.png`)); const g = await p.evaluate(() => ({ td: +(window.__game.tunnelF || 0).toFixed(2), s: Math.round(window.__game.playerTrain.sFront), v: Math.round(window.__game.playerTrain.phys.v * 3.6) })); return { n, mean: s.mean, sd: s.sd, dark: s.dark, black: s.black, ...g }; };
     r.start = await sample('start');
-    await p.evaluate(() => { const g = window.__game, t = g.playerTrain; g.paused = false; g.timeScale = 8; if (!t.autopilot && g.controls?.autopilot) g.controls.autopilot(); t.autopilot = true; });
-    r.drive = []; for (let i = 1; i <= 15; i++) { await p.waitForTimeout(4000); const s = await sample('d' + i); r.drive.push(s); if (i > 3 && s.td === 0 && r.drive.some((x) => x.td > 0.5)) break; }
-    for (const f of fs.readdirSync(OUT)) if (f.startsWith(tag + '_d') && !/_d(1|5|10|15)\.png$/.test(f) && !r.drive.some((x) => x.black && f === `${tag}_${x.n}.png`)) fs.unlinkSync(path.join(OUT, f)); // beelden beperken; zwarte altijd bewaren
-    r.inTunnel = r.drive.filter((x) => x.td > 0.5).length + (r.start.td > 0.5 ? 1 : 0); r.minTunnelMean = Math.min(...[r.start, ...r.drive].filter((x) => x.td > 0.5).map((x) => x.mean), 999);
+    await p.evaluate(() => { const g = window.__game, t = g.playerTrain; g.paused = false; g.timeScale = 8; if (!t.autopilot && g.controls?.autopilot) g.controls.autopilot(); t.autopilot = true; t.autoDoors = true;
+      /* 10.1: de trein staat bij de start in een dienstregelingshalte (state 'dwell'); onder SwiftShader loopt de spelklok maar ±2 s per s,
+         waardoor de trein binnen de rijfase nooit vertrok en alleen het stilstaande startbeeld getest werd. Halte meteen beëindigen. */
+      const now = g.clock?.t ?? g.time; if (t.state === 'dwell' && t.dwellUntil > now) t.dwellUntil = now; });
+    await p.waitForFunction(() => window.__game.playerTrain.phys.v > 1, null, { timeout: 240000, polling: 1000 }).catch(() => {});
+    r.drive = []; for (let i = 1; i <= 25; i++) { await p.waitForTimeout(4000); const s = await sample('d' + i); r.drive.push(s); if (i > 3 && s.td === 0 && r.drive.some((x) => x.td > 0.5)) break; }
+    for (const f of fs.readdirSync(OUT)) if (f.startsWith(tag + '_d') && !/_d(1|5|10|15|20|25)\.png$/.test(f) && !r.drive.some((x) => x.black && f === `${tag}_${x.n}.png`)) fs.unlinkSync(path.join(OUT, f)); // beelden beperken; zwarte altijd bewaren
+    r.moved = Math.abs(r.drive[r.drive.length - 1].s - r.start.s); r.vmax = Math.max(...r.drive.map((x) => x.v)); r.inTunnel = r.drive.filter((x) => x.td > 0.5).length + (r.start.td > 0.5 ? 1 : 0); r.minTunnelMean = Math.min(...[r.start, ...r.drive].filter((x) => x.td > 0.5).map((x) => x.mean), 999);
     r.black = [r.start, ...r.drive].filter((x) => x.black).map((x) => x.n); r.errors = errs.slice(0, 5);
-    r.ok = !r.black.length && !errs.length && r.backend === rnd;
+    r.ok = !r.black.length && !errs.length && r.backend === rnd && r.moved > 100; /* 10.1: zonder rijden geen geldige rijtest */
   } catch (e) { r.error = e.message.slice(0, 300); r.errors = errs.slice(0, 5); }
   await ctx.close(); log(r); console.log((r.ok ? 'PASS ' : 'FAIL ') + tag + ' start ' + (r.start ? `${r.start.mean}/td${r.start.td}` : '-') + ` tunnelmin ${r.minTunnelMean} intunnel ${r.inTunnel} ${r.error || ''}`); return r;
 }
