@@ -92,25 +92,25 @@
   var W = window, D = document;
   var meta = D.querySelector('meta[name="rw-version"]'); var VERSION = meta ? meta.content : '?';
   var T = {
-    nl: { cloud: 'Cloud Save synchroniseren', modfail: 'src/main.js of een module die het nodig heeft kon niet laden', modhint: 'zie Diagnose → Bestanden controleren', load: 'Laden', code: 'Code laden', files: 'bestanden', lang: 'Taal laden', data: 'Routes en treinen laden', menu: 'Hoofdmenu klaarzetten', ready: 'Klaar',
+    nl: { chain: 'importketen', modlimit: 'Alle {n} codebestanden laden afzonderlijk correct. De server weigerde dus bestanden toen de browser ze tegelijk opvroeg (verbindingslimiet of tijdelijke netwerkfout), of de fout zit in de code zelf (zie de foutmelding hieronder).', htmlNotJs: 'HTML in plaats van JavaScript', modcheck: 'Modules controleren', modok: 'in orde', modbad: 'fout', codeErr: 'Codefout', cloud: 'Cloud Save synchroniseren', modfail: 'src/main.js of een module die het nodig heeft kon niet laden', modhint: 'zie Diagnose → Bestanden controleren', load: 'Laden', code: 'Code laden', files: 'bestanden', lang: 'Taal laden', data: 'Routes en treinen laden', menu: 'Hoofdmenu klaarzetten', ready: 'Klaar',
       failT: 'RailWorld Europe kon niet volledig starten', stage: 'Stap', err: 'Fout', retry: 'Opnieuw proberen', safe: 'Start in noodmodus', safeOff: 'Noodmodus uitschakelen',
       sw: 'Service worker herstellen en herladen', diag: 'Diagnose', close: 'Sluiten', copy: 'Kopiëren', copied: 'Gekopieerd', check: 'Bestanden controleren',
       wait: 'Nog aan het laden', autoRetry: 'Tijdelijke laadfout. Nieuwe poging', inSec: 'over', sec: 's', stalled: 'Het opstarten staat stil sinds',
       safeOn: 'Noodmodus actief: WebGL2, geen 3D-showroom, geen service worker.', old: 'Deze browser ondersteunt geen import maps. Nodig: Safari 16.4 of nieuwer, Chrome/Edge 89+, Firefox 108+. Werk de browser of het besturingssysteem bij.',
       tryAnyway: 'Toch proberen', saves: 'Je saves, instellingen, account en licentie blijven bewaard.', none: 'geen', yes: 'ja', no: 'nee' },
-    en: { cloud: 'Syncing Cloud Save', modfail: 'src/main.js or a module it needs could not be loaded', modhint: 'see Diagnostics → Check files', load: 'Loading', code: 'Loading code', files: 'files', lang: 'Loading language', data: 'Loading routes and trains', menu: 'Preparing main menu', ready: 'Ready',
+    en: { chain: 'import chain', modlimit: 'All {n} code files load correctly one by one. So the server refused files while the browser requested them at the same time (connection limit or temporary network error), or the error is in the code itself (see the error message below).', htmlNotJs: 'HTML instead of JavaScript', modcheck: 'Checking modules', modok: 'OK', modbad: 'failed', codeErr: 'Code error', cloud: 'Syncing Cloud Save', modfail: 'src/main.js or a module it needs could not be loaded', modhint: 'see Diagnostics → Check files', load: 'Loading', code: 'Loading code', files: 'files', lang: 'Loading language', data: 'Loading routes and trains', menu: 'Preparing main menu', ready: 'Ready',
       failT: 'RailWorld Europe could not start completely', stage: 'Step', err: 'Error', retry: 'Try again', safe: 'Start in safe mode', safeOff: 'Turn off safe mode',
       sw: 'Repair service worker and reload', diag: 'Diagnostics', close: 'Close', copy: 'Copy', copied: 'Copied', check: 'Check files',
       wait: 'Still loading', autoRetry: 'Temporary loading error. Retrying', inSec: 'in', sec: 's', stalled: 'Startup has stalled since',
       safeOn: 'Safe mode is on: WebGL2, no 3D showroom, no service worker.', old: 'This browser does not support import maps. Required: Safari 16.4 or newer, Chrome/Edge 89+, Firefox 108+. Please update the browser or operating system.',
       tryAnyway: 'Try anyway', saves: 'Your saves, settings, account and licence are kept.', none: 'none', yes: 'yes', no: 'no' },
-    fr: { cloud: 'Synchronisation de la sauvegarde cloud', modfail: 'src/main.js ou un module dont il a besoin n’a pas pu être chargé', modhint: 'voir Diagnostic → Vérifier les fichiers', load: 'Chargement', code: 'Chargement du code', files: 'fichiers', lang: 'Chargement de la langue', data: 'Chargement des lignes et des trains', menu: 'Préparation du menu principal', ready: 'Prêt',
+    fr: { chain: 'chaîne d’import', modlimit: 'Les {n} fichiers de code se chargent correctement un par un. Le serveur a donc refusé des fichiers demandés simultanément par le navigateur (limite de connexions ou erreur réseau temporaire), ou l’erreur se trouve dans le code lui-même (voir le message ci-dessous).', htmlNotJs: 'HTML au lieu de JavaScript', modcheck: 'Vérification des modules', modok: 'OK', modbad: 'en erreur', codeErr: 'Erreur de code', cloud: 'Synchronisation de la sauvegarde cloud', modfail: 'src/main.js ou un module dont il a besoin n’a pas pu être chargé', modhint: 'voir Diagnostic → Vérifier les fichiers', load: 'Chargement', code: 'Chargement du code', files: 'fichiers', lang: 'Chargement de la langue', data: 'Chargement des lignes et des trains', menu: 'Préparation du menu principal', ready: 'Prêt',
       failT: 'RailWorld Europe n’a pas pu démarrer complètement', stage: 'Étape', err: 'Erreur', retry: 'Réessayer', safe: 'Démarrer en mode sans échec', safeOff: 'Désactiver le mode sans échec',
       sw: 'Réparer le service worker et recharger', diag: 'Diagnostic', close: 'Fermer', copy: 'Copier', copied: 'Copié', check: 'Vérifier les fichiers',
       wait: 'Chargement en cours', autoRetry: 'Erreur de chargement temporaire. Nouvel essai', inSec: 'dans', sec: 's', stalled: 'Le démarrage est bloqué depuis',
       safeOn: 'Mode sans échec actif : WebGL2, pas de vitrine 3D, pas de service worker.', old: 'Ce navigateur ne prend pas en charge les import maps. Requis : Safari 16.4 ou plus récent, Chrome/Edge 89+, Firefox 108+. Mettez à jour le navigateur ou le système.',
       tryAnyway: 'Essayer quand même', saves: 'Vos sauvegardes, réglages, compte et licence sont conservés.', none: 'aucune', yes: 'oui', no: 'non' },
-    de: { cloud: 'Cloud Save wird synchronisiert', modfail: 'src/main.js oder ein benötigtes Modul konnte nicht geladen werden', modhint: 'siehe Diagnose → Dateien prüfen', load: 'Laden', code: 'Code wird geladen', files: 'Dateien', lang: 'Sprache wird geladen', data: 'Strecken und Züge werden geladen', menu: 'Hauptmenü wird vorbereitet', ready: 'Bereit',
+    de: { chain: 'Importkette', modlimit: 'Alle {n} Codedateien laden einzeln korrekt. Der Server hat also Dateien abgelehnt, als der Browser sie gleichzeitig anforderte (Verbindungslimit oder vorübergehender Netzwerkfehler), oder der Fehler liegt im Code selbst (siehe Fehlermeldung unten).', htmlNotJs: 'HTML statt JavaScript', modcheck: 'Module werden geprüft', modok: 'in Ordnung', modbad: 'fehlerhaft', codeErr: 'Codefehler', cloud: 'Cloud Save wird synchronisiert', modfail: 'src/main.js oder ein benötigtes Modul konnte nicht geladen werden', modhint: 'siehe Diagnose → Dateien prüfen', load: 'Laden', code: 'Code wird geladen', files: 'Dateien', lang: 'Sprache wird geladen', data: 'Strecken und Züge werden geladen', menu: 'Hauptmenü wird vorbereitet', ready: 'Bereit',
       failT: 'RailWorld Europe konnte nicht vollständig starten', stage: 'Schritt', err: 'Fehler', retry: 'Erneut versuchen', safe: 'Im abgesicherten Modus starten', safeOff: 'Abgesicherten Modus beenden',
       sw: 'Service Worker reparieren und neu laden', diag: 'Diagnose', close: 'Schließen', copy: 'Kopieren', copied: 'Kopiert', check: 'Dateien prüfen',
       wait: 'Wird noch geladen', autoRetry: 'Vorübergehender Ladefehler. Neuer Versuch', inSec: 'in', sec: 's', stalled: 'Der Start hängt seit',
@@ -136,6 +136,8 @@
   W.addEventListener('error', function (e) {
     var tg = e.target; if (tg && tg !== W && (tg.src || tg.href)) { var u = tg.src || tg.href; B.resources.failed.push(u); err('resource', 'error', u); return; }
     err('error', e.message, (e.filename || '') + (e.lineno ? ':' + e.lineno : '')); // alleen vastleggen: de waakhond en main.js beslissen
+    // 10.0.2: eerste codefout vóór 'klaar' met alles wat de browser meegeeft (SyntaxError, ontbrekende export, fout bij uitvoeren van een module)
+    if (!B.ready && !B.moduleError && e.filename && /\/(src|vendor)\//.test(e.filename)) B.moduleError = { message: String(e.message || ''), file: e.filename, line: e.lineno || null, col: e.colno || null, stack: e.error && e.error.stack ? String(e.error.stack).slice(0, 1500) : null };
   }, true);
   W.addEventListener('unhandledrejection', function (e) {
     var m = String((e.reason && (e.reason.message || e.reason)) || ''); err('promise', m);
@@ -236,6 +238,27 @@
     }).catch(function (e) { err('i18n', 'menuvertaling: ' + e.message); });
   }
 
+  // ---- 10.0.2: controle van alle codebestanden uit src/modules.json (gegenereerd door tools/boot/modules.mjs), 4 tegelijk.
+  // Noemt per fout het bestand, HTTP-status, MIME-type, of er HTML in plaats van JavaScript terugkwam, en de importketen vanaf src/main.js.
+  function chainTo(edges, target) {
+    var prev = { 'src/main.js': null }, qu = ['src/main.js'];
+    while (qu.length) { var f = qu.shift(); if (f === target) break; (edges[f] || []).forEach(function (t) { var dyn = t.charAt(0) === '?', u = dyn ? t.slice(1) : t; if (!(u in prev)) { prev[u] = { from: f, dyn: dyn }; qu.push(u); } }); }
+    if (!(target in prev)) return [target]; var out = [target], c = target; while (prev[c]) { out.unshift(prev[c].from + (prev[c].dyn ? ' (import())' : '')); c = prev[c].from; } return out;
+  }
+  B.checkModules = function (progress) {
+    return fetch('src/modules.json?v=' + encodeURIComponent(VERSION) + '&t=' + Date.now(), { cache: 'no-store', credentials: 'same-origin' }).then(function (r) { if (!r.ok) throw new Error('src/modules.json → HTTP ' + r.status); return r.json(); }).then(function (G) {
+      var list = G.static.concat(G.dynamic || []), i = 0, done = 0, bad = [];
+      function one(p) { return fetch(p + '?modcheck=' + Date.now(), { cache: 'no-store', credentials: 'same-origin' }).then(function (r) { var ct = r.headers.get('content-type') || '';
+        return r.text().then(function (t) { var html = /^\s*</.test(t); return { file: p, status: r.status, type: ct, bytes: t.length, html: html, ok: r.ok && /javascript/.test(ct) && !html && t.length > 0 }; }); })
+        .catch(function (e) { return { file: p, status: 0, error: String(e && e.message || e), ok: false }; }); }
+      function worker() { if (i >= list.length) return Promise.resolve(); var p = list[i++]; return one(p).then(function (x) { done++; if (!x.ok) { x.chain = chainTo(G.edges || {}, p); bad.push(x); } if (progress) progress(done, list.length); return worker(); }); }
+      var ws = []; for (var k = 0; k < 4; k++) ws.push(worker());
+      return Promise.all(ws).then(function () { B.moduleCheck = { total: list.length, static: G.static.length, ok: list.length - bad.length, bad: bad.slice(0, 20) }; return B.moduleCheck; });
+    });
+  };
+  function badLine(x) { return x.file + ' → ' + (x.status ? 'HTTP ' + x.status : x.error) + (x.type ? ' · ' + x.type : '') + (x.html ? ' · ' + L.htmlNotJs : '') + (x.chain && x.chain.length > 1 ? '\n  ' + L.chain + ': ' + x.chain.join(' → ') : ''); }
+  function modErrLine() { var m = B.moduleError; return m ? L.codeErr + ': ' + m.message + ' @ ' + m.file + (m.line ? ':' + m.line + (m.col ? ':' + m.col : '') : '') : ''; }
+
   // ---- gamecode starten (aangeroepen door de poort of meteen bij lokaal spelen)
   function supportsImportMap() { try { return !!(W.HTMLScriptElement && HTMLScriptElement.supports && HTMLScriptElement.supports('importmap')); } catch (e) { return false; } }
   B.start = function (force) {
@@ -248,15 +271,20 @@
     var link = D.createElement('link'); link.rel = 'stylesheet'; link.href = 'src/ui/style.css'; D.head.appendChild(link);
     var sc = D.createElement('script'); sc.type = 'module'; sc.src = 'src/main.js';
     // laadfout van main.js of een van zijn imports (netwerk, 404, MIME-type) -> 'error' op het scriptelement
-    sc.addEventListener('error', function () { setTimeout(function () { // even wachten op de resource-meldingen, dan het echte bestand noemen
-      var bad = B.resources.failed.filter(function (u) { return !/src\/main\.js$/.test(u); }).slice(-3);
-      failSoon('code', L.modfail + (bad.length ? ':\n' + bad.join('\n') : ' (' + L.modhint + ')'), true); }, 300); });
+    // 10.0.2: Safari meldt alleen dat main.js mislukte (geen HTTP-status in Resource Timing) → zelf alle modules nagaan en het echte bestand noemen
+    sc.addEventListener('error', function () { setTimeout(function () {
+      var bad = B.resources.failed.filter(function (u) { return !/src\/main\.js$/.test(u); }).slice(-3), me = modErrLine();
+      var fallback = L.modfail + (bad.length ? ':\n' + bad.join('\n') : ' (' + L.modhint + ')') + (me ? '\n' + me : '');
+      txt.textContent = L.modcheck + '…';
+      B.checkModules(function (n, t) { txt.textContent = L.modcheck + ' · ' + n + '/' + t; }).then(function (res) {
+        failSoon('code', res.bad.length ? L.modfail + ':\n' + res.bad.slice(0, 3).map(badLine).join('\n') + (me ? '\n' + me : '') : L.modlimit.replace('{n}', res.total) + (me ? '\n' + me : ''), true);
+      }, function (e) { err('modcheck', e.message); failSoon('code', fallback, true); }); }, 300); });
     D.body.appendChild(sc);
     // waakhond: menu niet klaar en al 30 s geen voortgang (of na 180 s nog niet klaar) -> foutmelding met de laatste fouten
     B._wd = setInterval(function () {
       if (B.ready || B.failed) return clearInterval(B._wd); var idle = t0() - lastProgress, total = t0() - B.started;
       if (idle > 30000 || total > 180000) { var last = B.errors.slice(-3).map(function (x) { return x.kind + ': ' + x.msg + (x.src ? ' @ ' + x.src : ''); }).join('\n');
-        failNow(B.stage, L.stalled + ' ' + Math.round(idle / 1000) + ' ' + L.sec + (last ? '\n' + last : ''), false); }
+        var me2 = modErrLine(); failNow(B.stage, L.stalled + ' ' + Math.round(idle / 1000) + ' ' + L.sec + (me2 ? '\n' + me2 : '') + (last ? '\n' + last : ''), false); }
     }, 1000);
   };
 
@@ -268,7 +296,8 @@
       serviceWorker: !!(navigator.serviceWorker && navigator.serviceWorker.controller), swScript: navigator.serviceWorker && navigator.serviceWorker.controller ? navigator.serviceWorker.controller.scriptURL : null,
       online: navigator.onLine, stage: B.stage, pct: B.pct, ready: B.ready, attempt: B.attempt, failed: B.failed, codeFiles: B.resources.n, codeBytes: B.resources.bytes,
       failedResources: B.resources.failed.slice(-10), steps: B.steps.slice(-20), errors: B.errors.slice(-25), pageVersion: VERSION, codeVersion: W.__version ? W.__version.code : null,
-      backend: W.__backend ? { requested: W.__backend.requested, active: W.__backend.active, fallback: W.__backend.fallback } : null };
+      backend: W.__backend ? { requested: W.__backend.requested, active: W.__backend.active, fallback: W.__backend.fallback } : null,
+      moduleError: B.moduleError || null, moduleCheck: B.moduleCheck || null };
   }
   B.info = info;
   B.diag = function () {
@@ -287,7 +316,11 @@
       Promise.all(F.map(function (p) { var s = t0(); return fetch(p + (p.indexOf('?') < 0 ? '?diag=' : '&diag=') + Date.now(), { cache: 'no-store', credentials: 'same-origin' }).then(function (r) {
         var ct = r.headers.get('content-type') || '', want = /\.js$/.test(p) ? /javascript/ : /\.json$/.test(p) ? /json/ : /\.css$/.test(p) ? /css/ : /html|javascript/;
         return p + ' → HTTP ' + r.status + ' · ' + (ct || '-') + ' · ' + (t0() - s) + ' ms' + (r.ok && !want.test(ct) ? '  ⚠ MIME-type' : '') + (r.ok ? '' : '  ⚠'); }).catch(function (e) { return p + ' → ' + e.message + '  ⚠'; }); }))
-        .then(function (rows) { files.textContent = rows.join('\n'); });
+        .then(function (rows) { files.textContent = rows.join('\n') + '\n' + L.modcheck + '…';
+          B.checkModules(function (n, t) { files.textContent = rows.join('\n') + '\n' + L.modcheck + ' · ' + n + '/' + t; }).then(function (res) {
+            files.textContent = rows.join('\n') + '\n\n' + L.modcheck + ': ' + res.ok + '/' + res.total + ' ' + L.modok + (res.bad.length ? ' · ' + res.bad.length + ' ' + L.modbad + ':\n' + res.bad.map(badLine).join('\n') : '') + (modErrLine() ? '\n' + modErrLine() : '');
+            I.moduleCheck = res; I.moduleError = B.moduleError || null; pre.textContent = JSON.stringify(I, null, 1);
+          }, function (e) { files.textContent = rows.join('\n') + '\n' + L.modcheck + ': ' + e.message + '  ⚠'; }); });
     };
     var copy = function (ev) { var s = pre.textContent + '\n\n' + files.textContent; (navigator.clipboard ? navigator.clipboard.writeText(s) : Promise.reject()).then(function () { ev.target.textContent = L.copied; }, function () { var ta = el('textarea'); ta.value = s; D.body.appendChild(ta); ta.select(); try { D.execCommand('copy'); ev.target.textContent = L.copied; } catch (e) { /* niet gelukt */ } ta.remove(); }); };
     d = el('div', { id: 'rwDiag', role: 'dialog', 'aria-modal': 'true' }, [el('div', { class: 'in' }, [el('h1', { text: L.diag + ' · RailWorld Europe ' + VERSION, style: 'font-size:20px' }),

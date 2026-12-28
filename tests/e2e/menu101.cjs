@@ -73,7 +73,7 @@ async function scenario(name, engine, b, fn) {
   const srv = EXT ? null : await start(0); const BASE = EXT || srv.base;
   for (const engine of ENGINES) {
     let b; try { b = await launch(engine); } catch (e) { results.push({ scenario: '*', engine, skipped: true, reason: e.message.split('\n')[0] }); log('SKIP ' + engine + ': ' + e.message.split('\n')[0]); continue; }
-    const reset = () => { if (srv) { srv.faults.fail = {}; srv.faults.mime = {}; srv.faults.delay = {}; } };
+    const reset = () => { if (srv) { srv.faults.fail = {}; srv.faults.mime = {}; srv.faults.delay = {}; srv.faults.body = {}; } };
 
     // s1: normaal opstarten, alle knoppen met tekst en handler, elke knop aanklikken
     await scenario('s1:normaal+alle-knoppen', engine, b, async () => {
@@ -115,14 +115,24 @@ async function scenario(name, engine, b, fn) {
       const c = await clickReact(p, 'btnNew').catch((e) => ({ reacted: false, error: e.message }));
       const d = await p.evaluate(() => { window.RWBoot.diag(); return !!document.getElementById('rwDiag'); });
       await ctx.close();
-      return { pass: !w.ready && !!w.failed && panel.visible && panel.buttons.length >= 4 && !!c.reacted && d, ready: w, panel, click: c, diag: d };
+      // 10.0.2: de melding noemt het exacte bestand, de HTTP-status en de importketen vanaf src/main.js
+      const msg = (w.failed && w.failed.msg) || ''; const exact = msg.includes('src/ui/companyui.js → HTTP 404') && /src\/main\.js → .*src\/ui\/companyui\.js/.test(msg);
+      return { pass: !w.ready && !!w.failed && panel.visible && panel.buttons.length >= 4 && !!c.reacted && d && exact, exact, ready: w, panel, click: c, diag: d };
     });
     // s5: verkeerd MIME-type voor een module (text/plain) -> zelfde nette foutmelding
     await scenario('s5:mime-type', engine, b, async () => {
       reset(); srv.faults.mime['src/core/util.js'] = 'text/plain';
       const ctx = await newCtx(b); const p = await ctx.newPage(); watch(p); await p.goto(BASE); const w = await waitReady(p, 60000);
       const panel = await p.evaluate(() => { const b = document.getElementById('rwBoot'); return { visible: !!b && !b.hidden, buttons: b ? b.querySelectorAll('button').length : 0 }; });
-      await ctx.close(); return { pass: !w.ready && !!w.failed && panel.visible && panel.buttons >= 4, ready: w, panel };
+      const msg = (w.failed && w.failed.msg) || ''; const exact = msg.includes('src/core/util.js → HTTP 200 · text/plain'); // 10.0.2: bestand + MIME-type genoemd
+      await ctx.close(); return { pass: !w.ready && !!w.failed && panel.visible && panel.buttons >= 4 && exact, exact, ready: w, panel };
+    });
+    // s10 (10.0.2): syntaxfout in een module -> Diagnose toont bericht, bestand en regel van de browser (geen netwerkfout)
+    await scenario('s10:syntaxfout-module', engine, b, async () => {
+      reset(); srv.faults.body['src/core/util.js'] = 'export const ok = 1;\nexport function kapot( {\n';
+      const ctx = await newCtx(b); const p = await ctx.newPage(); watch(p); await p.goto(BASE); const w = await waitReady(p, 60000);
+      const me = await p.evaluate(() => window.RWBoot.info().moduleError);
+      await ctx.close(); return { pass: !w.ready && !!me && /src\/core\/util\.js/.test(me.file || '') && me.line >= 1 && !!me.message, moduleError: me, ready: w };
     });
     // s6: geen WebGL -> menu werkt zonder 3D-showroom
     await scenario('s6:geen-webgl', engine, b, async () => {
