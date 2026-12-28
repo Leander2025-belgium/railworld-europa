@@ -4,6 +4,7 @@
 // (performance.memory), GPU-resources (renderer.info: geometrieën, texturen), scène-objecten en chunks.
 // Criterium (vooraf vastgelegd): mediaan JS-heap van het laatste uur ≤ 1,10 × mediaan van het eerste uur na opwarmen (min. 10–60),
 // en geometrieën/texturen in het laatste uur niet hoger dan het maximum van het eerste uur + 10 %. Geen JS-fouten.
+// 10.1: daarnaast res.target101 – het 10.1-doel heapgroei < 5 % (alleen strenger, niet in plaats van).
 // SwiftShader (software): meet het verloop van het geheugen, geen echte GPU-geheugengrootte en geen fps.
 // Gebruik: NODE_PATH=... node tests/e2e/soak4h_rc2.cjs <uitmap> [webgl2|webgpu] [minuten=240]
 const { chromium } = require('playwright'); const { serve, BASE: BASE0, SECURE_BASE } = require('./serve.cjs'); const fs = require('fs'), path = require('path');
@@ -43,6 +44,9 @@ const BASE = RND === 'webgpu' ? SECURE_BASE : BASE0;
   res.checks = { heapNoGrowth: res.heap.lastHourMedianMB <= 1.10 * res.heap.firstHourMedianMB, geoNoGrowth: res.gpu.geoLastMax <= 1.10 * res.gpu.geoFirstMax,
     texNoGrowth: res.gpu.texLastMax <= 1.10 * res.gpu.texFirstMax, fullDuration: rows.length >= MIN - 2, noErrors: !errs.length };
   res.pass = Object.values(res.checks).every(Boolean);
+  // 10.1-doel (strenger, apart gerapporteerd; het RC2-criterium hierboven blijft ongewijzigd): heapgroei < 5 %
+  res.heap.growthPct = res.heap.firstHourMedianMB ? Math.round((res.heap.lastHourMedianMB / res.heap.firstHourMedianMB - 1) * 1000) / 10 : null;
+  res.target101 = { heapGrowthUnder5pct: res.heap.growthPct !== null && res.heap.growthPct < 5 };
   fs.writeFileSync(path.join(OUT, `soak4h_${RND}.json`), JSON.stringify({ ...res, rows }, null, 1)); console.log(JSON.stringify(res));
   await b.close(); process.exit(res.pass ? 0 : 1);
 })().catch(e => { console.error('FOUT', e.message); process.exit(1); });
