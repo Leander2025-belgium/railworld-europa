@@ -16,7 +16,9 @@ const BASE = RND === 'webgpu' ? SECURE_BASE : BASE0;
   const ctx = await b.newContext({ viewport: { width: 960, height: 540 }, serviceWorkers: 'block' }); await serve(ctx, BASE);
   await ctx.addInitScript((r) => localStorage.setItem('tsd2.settings', JSON.stringify({ profile: 'medium', lang: 'nl', voice: false, renderer: r, tutorialSeen: true })), RND);
   const p = await ctx.newPage(); const errs = []; p.on('pageerror', e => errs.push(String(e.message).slice(0, 300))); p.on('console', m => { if (m.type() === 'error' && !/favicon|api\/v1|createBuffer/.test(m.text())) errs.push(m.text().slice(0, 300)); });
-  await p.goto(BASE + 'index.html'); await p.waitForFunction(() => window.__app?.data, null, { timeout: 120000 });
+  /* 10.1: WebGPU headless altijd met ?gpuOffscreen, zoals qa100 en de andere WebGPU-tests. Zonder die vlag tekent SwiftShader op het canvas
+     niets (draw calls 0, wereldgeometrie niet geüpload): de eerste 10.1-run mat daardoor 140 min lang geen echte rendering. */
+  await p.goto(BASE + 'index.html' + (RND === 'webgpu' ? '?gpuOffscreen' : '')); await p.waitForFunction(() => window.__app?.data, null, { timeout: 120000 });
   let starts = 0;
   const start = async () => { starts++; await p.evaluate(async (id) => { const app = window.__app; if (app.game) (window.__soakOld = window.__soakOld || []).push(new WeakRef(app.game)); await app.selectRoute(id); return app.start({ mode: 'driver', route: id, dir: 1, time: 8 * 3600 + 9 * 60 + 40, season: 'summer', weather: 'clear', dynamicWeather: false, difficulty: 'beginner', traffic: true, events: false }); }, JID);
     await p.waitForFunction(() => window.__game?.running, null, { timeout: 900000, polling: 1000 }); await p.waitForTimeout(3000);

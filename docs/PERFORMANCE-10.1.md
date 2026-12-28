@@ -79,4 +79,24 @@ de gebouwen er.
 
 ## Vieruurstest
 `tests/e2e/soak4h_rc2.cjs`, één run per renderer. De RC2-criteria (1.10) zijn ongewijzigd. Het 10.1-doel "heapgroei < 5 %" wordt
-apart gerapporteerd (`res.target101`). Resultaten: zie het onderdeel hieronder (wordt ingevuld na afloop van de runs).
+apart gerapporteerd (`res.target101`). Ritten Paris – Lyon – Montpellier met autopiloot en tijdversnelling ×8.
+
+**WebGL2** (code 79b9746, ritgegevens: `docs/tests-10.1/soak/soak4h_webgl2.jsonl`)
+- 239 minuutmetingen en 2 starts. De run is bij minuut 242 afgebroken door een herstart van de testcontainer, net voor het
+  wegschrijven van de samenvatting. De samenvatting is daarna met dezelfde formules uit het script berekend uit de metingen.
+- JS-heap: mediaan eerste uur 385 MB, laatste uur 379 MB (−1,6 %), maximum 776 MB.
+- Geometrieën 1624 → 1610, texturen 271 → 268.
+- RC2-criteria (≤ +10 %) geslaagd. 10.1-doel (< 5 % heapgroei) gehaald.
+- **Niet bewezen:** "geen JS-fouten". De foutenlijst stond alleen in het geheugen van het afgebroken proces.
+
+**WebGPU: eerste run ongeldig** (`docs/tests-10.1/soak/soak4h_webgpu_canvas_ongeldig.jsonl`)
+- Het script startte WebGPU zonder `?gpuOffscreen`. In headless SwiftShader tekent WebGPU dan niets op het canvas:
+  - 140 minuten lang 0 draw calls;
+  - de wereldgeometrie werd nooit geüpload (203 geometrieën tegenover ±1000–1450 bij echte rendering);
+  - 21 tegenover 70–127 pipelines.
+- Vanaf start 7 liep de heap op tot 2–4 GB. Een eerdere run (andere code) crashte op dezelfde manier na 152 minuten.
+- Controle met een aparte meting (zelfde rit, offscreen, elke 8 minuten een herstart): over de eerste 20 minuten en 2 herstarts
+  bleef de heap tussen 430 en 570 MB, bij 900–1700 draw calls.
+- Het script gebruikt voor WebGPU nu `?gpuOffscreen`, zoals qa100 en alle andere WebGPU-tests. De criteria zijn ongewijzigd.
+- De nieuwe vieruurstest in WebGPU loopt. Het resultaat volgt in dit document.
+- Of de heapgroei in canvasmodus ook op een echte GPU optreedt, is niet te bepalen zonder echte hardware.
