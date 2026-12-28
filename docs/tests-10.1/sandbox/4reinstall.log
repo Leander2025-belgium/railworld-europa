@@ -1,0 +1,108 @@
+[railworld] Voorbereidende controle (verandert niets)
+  OK    besturingssysteem: Ubuntu 24.04.5 LTS
+  OK    CPU: 4 kernen (Intel(R) Xeon(R) Processor)
+  OK    RAM: totaal 16087 MiB, beschikbaar 7320 MiB
+  OK    schijf: 15 GiB vrij op / (nodig ~11 GiB incl. 1 vorige versie)
+  OK    Docker 29.9.3
+  OK    Docker Compose 5.7.1
+  OK    hulpprogramma: curl
+  OK    hulpprogramma: openssl
+  OK    hulpprogramma: rsync
+  OK    hulpprogramma: ss
+  OK    poort 8094: in gebruik door RailWorld zelf
+  OK    poort 8095: in gebruik door RailWorld zelf
+  OK    geen andere containers actief
+  OK    netwerk railworld_internal bestaat al (eerdere installatie)
+  LET OP geen actieve cloudflared gevonden; publieke toegang via Cloudflare later toevoegen (docs/DEPLOYMENT-94.md)
+  OK    installatiemap /srv/railworld bestaat (update/herinstallatie: .env en database blijven behouden)
+[railworld] resultaat: 0 fout(en), 1 waarschuwing(en)
+[railworld] mappen aanmaken in /srv/railworld
+  OK    .env bestaat al – blijft ongewijzigd (alleen expliciet meegegeven SMTP-opties worden ingevuld)
+  LET OP MAIL_TRANSPORT=file: e-mails worden NIET verstuurd maar bewaard in /srv/railworld/mail-outbox (tijdelijk!)
+[railworld] game kopiëren naar /srv/railworld/releases/20261228-052240/game (kan enkele minuten duren)…
+  OK    release 20261228-052240 geactiveerd
+[railworld] containers bouwen en starten (project 'railworld')…
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 1.16kB done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/node:22-alpine
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [stage-0 1/9] FROM docker.io/library/node:22-alpine@sha256:2dcba0c1231f6aeb65339ab6c76a46f4c1e5f697de5a48243abdcbf50edbc498
+#4 resolve docker.io/library/node:22-alpine@sha256:2dcba0c1231f6aeb65339ab6c76a46f4c1e5f697de5a48243abdcbf50edbc498 0.0s done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 3.37kB done
+#5 DONE 0.0s
+
+#6 [stage-0 8/9] COPY src/live/wmo.js /app/src/live/wmo.js
+#6 CACHED
+
+#7 [stage-0 3/9] COPY platform-server/package.json platform-server/package-lock.json ./
+#7 CACHED
+
+#8 [stage-0 5/9] COPY platform-server/src ./src
+#8 CACHED
+
+#9 [stage-0 7/9] COPY server/hub /app/server/hub
+#9 CACHED
+
+#10 [stage-0 6/9] COPY platform-server/migrations ./migrations
+#10 CACHED
+
+#11 [stage-0 4/9] RUN --mount=type=secret,id=ca,required=false sh -c 'if [ -s /run/secrets/ca ]; then export NODE_EXTRA_CA_CERTS=/run/secrets/ca npm_config_cafile=/run/secrets/ca; fi; npm ci --omit=dev --no-audit --no-fund && npm cache clean --force'
+#11 CACHED
+
+#12 [stage-0 2/9] WORKDIR /app/platform-server
+#12 CACHED
+
+#13 [stage-0 9/9] RUN mkdir -p /var/lib/railworld && chown node:node /var/lib/railworld
+#13 CACHED
+
+#14 exporting to image
+#14 exporting layers done
+#14 exporting manifest sha256:04290c0d4e599745c761119b1e08f676dd5ca11f5c7f84c9112d30f1107e3e15 done
+#14 exporting config sha256:9ef24540784481dfe57c5a9161e239ee15cb20fd3cdc8bc5b95d28859621c205 done
+#14 exporting attestation manifest sha256:f3aad72acdb86f4c6b5fcd4713f6f3be5e8a4342e0fd7bd78431a00378eedcff
+#14 exporting attestation manifest sha256:f3aad72acdb86f4c6b5fcd4713f6f3be5e8a4342e0fd7bd78431a00378eedcff done
+#14 exporting manifest list sha256:3dbd4259f531a126aba63a0ed01d4f260d3a53f8a2456c34bf1c35fc7d4cda8d done
+#14 naming to docker.io/library/railworld-api:20261228-052240 done
+#14 unpacking to docker.io/library/railworld-api:20261228-052240 done
+#14 DONE 0.1s
+ Container railworld-backup-1 Running 
+ Container railworld-db-1 Running 
+ Container railworld-web-1 Running 
+ Container railworld-api-1 Recreate 
+ Container railworld-api-1 Recreated 
+ Container railworld-db-1 Waiting 
+ Container railworld-db-1 Healthy 
+ Container railworld-api-1 Starting 
+ Container railworld-api-1 Started 
+ Container railworld-api-1 Waiting 
+ Container railworld-api-1 Healthy 
+  OK    alle diensten gezond
+
+==========================================================================================
+ RailWorld Europe 10.1.0 draait.
+   lokaal:   http://127.0.0.1:8094/          (API: http://127.0.0.1:8095/api/health)
+   map:      /srv/railworld      instellingen: /srv/railworld/.env
+
+ 1) Eerste beheerder aanmaken (eenmalig): open  http://127.0.0.1:8094/account/#setup
+    installatiecode: c9180ef0fe794571de63f90eca4ed936
+    Daarna: inloggen, tweestapsverificatie inschakelen (verplicht voor beheer), FIRST_ADMIN_TOKEN in .env leegmaken
+    en 'sudo /srv/railworld/scripts/update.sh --restart'.
+ 2) E-mail: TIJDELIJK outbox-modus – vul SMTP_* in .env in, zet MAIL_TRANSPORT=smtp en 'sudo /srv/railworld/scripts/update.sh --restart'
+ 3) Publiek maken via je bestaande Cloudflare Tunnel (configuratie wordt door dit script NIET gewijzigd):
+    Cloudflare Zero Trust → Networks → Tunnels → jouw tunnel → Public Hostname → Add:
+      subdomein/domein naar keuze  →  Service: HTTP  →  URL: localhost:8094
+    Zet daarna PUBLIC_URL=https://<jouw-domein> in .env en herstart (zie docs/DEPLOYMENT-94.md).
+==========================================================================================
+reinstall rc=0

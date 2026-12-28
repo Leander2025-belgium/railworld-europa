@@ -1,0 +1,5 @@
+{"id":"denhaag-gouda","ok":true,"zones":13,"rejected":0,"osmUsed":6,"vmin":40,"vmax":130,"profileOk":true,"spad":0,"arrivals":31}
+{"id":"lorraine-strasbourg","ok":true,"zones":10,"rejected":0,"osmUsed":14,"vmin":30,"vmax":320,"profileOk":true,"spad":0,"arrivals":2}
+{"id":"strasbourg-karlsruhe","ok":true,"zones":33,"rejected":0,"osmUsed":17,"vmin":30,"vmax":160,"profileOk":true,"spad":0,"arrivals":4}
+{"id":"london-lille","ok":true,"zones":39,"rejected":0,"osmUsed":28,"vmin":40,"vmax":300,"profileOk":true,"spad":0,"arrivals":2}
+{"id":"figueres-barcelona","ok":true,"zones":25,"rejected":0,"osmUsed":26,"vmin":30,"vmax":300,"profileOk":true,"spad":0,"arrivals":4}

@@ -13,7 +13,8 @@ Volledig overzicht per fase: **`docs/STATUS-10.1.md`**. De belangrijkste beperki
 - **Netwerk:**
   - geen doorgaande Berlin – Warszawa en Paris – Barcelona: de graaf is op die plekken niet routeerbaar;
   - Den Haag Centraal alleen via Gouda, niet via Leiden;
-  - denhaag-gouda heeft benaderde snelheden tot de OSM-maxspeedimport slaagt.
+  - de vijf nieuwe routes gebruiken OSM-maxspeed (Den Haag – Gouda: 93,5 % dekking); de rest is benaderd.
+    Validatie: 1 uur AI-verkeer, 0 SPAD (`docs/tests-10.1/speed-validate-new-routes.jsonl`).
 - **Dienstregelingen:** gegenereerde patronen naar het echte aanbod, geen officiële dienstregeling.
 
 ## 10.0.0-rc.1
