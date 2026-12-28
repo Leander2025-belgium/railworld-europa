@@ -1,0 +1,98 @@
+[
+ {
+  "id": "reis:muenchen-budapest",
+  "renderer": "webgl2",
+  "border": "Salzburg Hauptbahnhof",
+  "setup": {
+   "removedStops": 1,
+   "stopsLeft": 8,
+   "autopilot": true,
+   "train": "obb_railjet"
+  },
+  "result": {
+   "samples": 403,
+   "vCrossKmh": 107,
+   "lineLimitNearBorderMax": 140,
+   "vAtBorderKmh": 57,
+   "lineLimitAtBorderKmh": 60,
+   "ge160": false,
+   "vmaxKmh": 159,
+   "maxJumpPerS": 131,
+   "maxVDropNearBorderKmh": 5,
+   "heapMaxMB": 882,
+   "last": {
+    "s": 152045.2514455355,
+    "v": 24.440541149322595,
+    "route": "reis:muenchen-budapest",
+    "same": true,
+    "marker": "zelfde-pagina",
+    "ready": true,
+    "lim": 140,
+    "loadCalls": 0,
+    "emerg": false,
+    "heap": 620,
+    "toBorder": -2563
+   }
+  },
+  "checks": {
+   "crossed": true,
+   "atLineSpeed": true,
+   "sameRouteAndTrain": true,
+   "noJump": true,
+   "noLoadingScreen": true,
+   "worldLoaded": true,
+   "noEmergency": true,
+   "noErrors": true
+  },
+  "pass": true,
+  "errors": []
+ },
+ {
+  "id": "reis:budapest-muenchen",
+  "renderer": "webgl2",
+  "border": "Wien Hauptbahnhof",
+  "setup": {
+   "removedStops": 1,
+   "stopsLeft": 1,
+   "autopilot": true,
+   "train": "obb_railjet"
+  },
+  "result": {
+   "samples": 307,
+   "vCrossKmh": 105,
+   "lineLimitNearBorderMax": 140,
+   "vAtBorderKmh": 57,
+   "lineLimitAtBorderKmh": 60,
+   "ge160": false,
+   "vmaxKmh": 157,
+   "maxJumpPerS": 131,
+   "maxVDropNearBorderKmh": 5,
+   "heapMaxMB": 772,
+   "last": {
+    "s": 248233.64534428084,
+    "v": 37.57684236073119,
+    "route": "reis:budapest-muenchen",
+    "same": true,
+    "marker": "zelfde-pagina",
+    "ready": true,
+    "lim": 140,
+    "loadCalls": 0,
+    "emerg": false,
+    "heap": 397,
+    "toBorder": -2562
+   }
+  },
+  "checks": {
+   "crossed": true,
+   "atLineSpeed": true,
+   "sameRouteAndTrain": true,
+   "noJump": true,
+   "noLoadingScreen": true,
+   "worldLoaded": true,
+   "noEmergency": true,
+   "noErrors": true
+  },
+  "pass": true,
+  "errors": []
+ }
+]

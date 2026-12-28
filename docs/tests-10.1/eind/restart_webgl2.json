@@ -6,31 +6,31 @@
  "rows": [
   {
    "ride": 1,
-   "heapMB": 319,
+   "heapMB": 328,
    "oldAlive": 0,
    "resize": 3
   },
   {
    "ride": 2,
-   "heapMB": 344,
+   "heapMB": 347,
    "oldAlive": 0,
    "resize": 3
   },
   {
    "ride": 3,
-   "heapMB": 357,
+   "heapMB": 374,
    "oldAlive": 0,
    "resize": 3
   },
   {
    "ride": 4,
-   "heapMB": 368,
+   "heapMB": 355,
    "oldAlive": 0,
    "resize": 3
   }
  ],
  "limit": {
-  "heapMaxMB": 378,
+  "heapMaxMB": 382,
   "basis": "rit 2"
  },
  "checks": {

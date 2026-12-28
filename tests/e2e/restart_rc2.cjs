@@ -11,7 +11,7 @@ const RND = process.argv[5] || 'webgl2', BASE = RND === 'webgpu' ? SECURE_BASE :
   const ctx = await b.newContext({ viewport: { width: 960, height: 540 }, serviceWorkers: 'block' }); await serve(ctx, BASE);
   await ctx.addInitScript((r) => localStorage.setItem('tsd2.settings', JSON.stringify({ profile: 'medium', lang: 'nl', voice: false, renderer: r, tutorialSeen: true })), RND);
   const p = await ctx.newPage(); const errs = []; p.on('pageerror', e => errs.push(String(e.message).slice(0, 200))); p.on('console', m => { if (m.type() === 'error' && !/favicon|api\/v1/.test(m.text())) errs.push(m.text().slice(0, 200)); });
-  await p.goto(BASE + 'index.html'); await p.waitForFunction(() => window.__app?.data, null, { timeout: 120000 });
+  await p.goto(BASE + 'index.html' + (RND === 'webgpu' ? '?gpuOffscreen' : '')); /* 10.1: zoals alle WebGPU-tests (SwiftShader breekt bij canvaspresentatie, zie GRAPHICS-RC2) */ await p.waitForFunction(() => window.__app?.data, null, { timeout: 120000 });
   const cdp = await ctx.newCDPSession(p);
   const resizeN = async () => { const { result } = await cdp.send('Runtime.evaluate', { expression: 'window' }); const { listeners } = await cdp.send('DOMDebugger.getEventListeners', { objectId: result.objectId, depth: 0 }); return listeners.filter(l => l.type === 'resize').length; };
   const measure = async () => { await p.waitForTimeout(1500); return p.evaluate(async () => { for (let i = 0; i < 3; i++) { gc(); await new Promise(r => setTimeout(r, 300)); } return { heapMB: Math.round(performance.memory.usedJSHeapSize / 1048576), oldAlive: (window.__rcOld || []).filter(w => w.deref()).length }; }); };

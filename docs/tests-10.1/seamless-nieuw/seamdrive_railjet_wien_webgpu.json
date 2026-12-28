@@ -1,0 +1,50 @@
+[
+ {
+  "id": "reis:budapest-muenchen",
+  "renderer": "webgpu",
+  "border": "Wien Hauptbahnhof",
+  "setup": {
+   "removedStops": 1,
+   "stopsLeft": 1,
+   "autopilot": true,
+   "train": "obb_railjet"
+  },
+  "result": {
+   "samples": 312,
+   "vCrossKmh": 105,
+   "lineLimitNearBorderMax": 140,
+   "vAtBorderKmh": 57,
+   "lineLimitAtBorderKmh": 60,
+   "ge160": false,
+   "vmaxKmh": 157,
+   "maxJumpPerS": 131,
+   "maxVDropNearBorderKmh": 5,
+   "heapMaxMB": 763,
+   "last": {
+    "s": 248215.17912501708,
+    "v": 37.61642086722266,
+    "route": "reis:budapest-muenchen",
+    "same": true,
+    "marker": "zelfde-pagina",
+    "ready": true,
+    "lim": 140,
+    "loadCalls": 0,
+    "emerg": false,
+    "heap": 440,
+    "toBorder": -2543
+   }
+  },
+  "checks": {
+   "crossed": true,
+   "atLineSpeed": true,
+   "sameRouteAndTrain": true,
+   "noJump": true,
+   "noLoadingScreen": true,
+   "worldLoaded": true,
+   "noEmergency": true,
+   "noErrors": true
+  },
+  "pass": true,
+  "errors": []
+ }
+]

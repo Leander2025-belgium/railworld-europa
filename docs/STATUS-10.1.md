@@ -1,0 +1,69 @@
+# RailWorld Europe 10.1 — Connected Realism: status per onderdeel
+
+Branch `connected-realism-101`. Niet gemerged naar `main`, geen productie-update. Alle tests in de ontwikkelcontainer draaien
+in headless Chromium met **SwiftShader (softwarerendering)** of WebKit/Firefox van Playwright; desktopbuilds draaien op
+GitHub-runners (virtuele machines, geen echte GPU). **Niets hieronder is op echte GPU-hardware, een echte Mac of een echte
+Safari getest**, tenzij het er uitdrukkelijk bij staat.
+
+Statuswaarden: **volledig** (gebouwd en getest), **gedeeltelijk** (een deel gebouwd/getest; wat ontbreekt staat erbij),
+**ontbrekend** (niet gebouwd), **niet gevalideerd** (gebouwd, maar de vereiste test kon hier niet: echte hardware, echte
+Safari, echte spelers).
+
+## 1. Stability Engine
+| Onderdeel | Status | Bewijs / opmerking |
+|---|---|---|
+| Fixes 10.0.1/10.0.2 behouden (menu, knopteksten/-acties, noodmodus, diagnose, service worker, cachemigratie, Cloud Save-init, nginx `/play/` 1024, account/licentie, HTTP/2) | volledig | in `connected-realism-101` (commit 2783034); `tests/boot101.test.mjs`, `tests/boot1002.test.mjs`, menu101, h2burst1002 |
+| WebGPU-tunnelroutes Bologna–Firenze en Praha–České Budějovice, herhaald bij verschillende tijd/weer/kwaliteit | [TUNNEL] | `tests/e2e/tunnel101.cjs`, `docs/tests-10.1/tunnel101/` |
+| Volledige Docker-webinstallatie met HTTPS, HTTP/2, authenticatie en bestaande browsercaches | [UPGRADE] | `docs/tests-10.1/sandbox/upgrade-1002-101/` |
+
+## 2. Geheugen en prestaties
+| Onderdeel | Status | Bewijs / opmerking |
+|---|---|---|
+| Vieruurstest WebGPU (`?gpuOffscreen`) | [SOAKGPU] | `docs/tests-10.1/soak/` |
+| Vieruurstest WebGL2 (met foutregistratie) | [SOAKGL] | idem |
+| Langetests schrijven voortgang, fouten en metingen meteen weg | volledig | `soak4h_rc2.cjs` (JSONL per minuut + elke fout), `tools/soak/eval.mjs` evalueert ook onderbroken runs |
+| ≥ 15 % minder renderbelasting | gedeeltelijk | WebGL2 High −16 %, Ultra −58 %; WebGPU High −11,5 % (doel niet gehaald) — `docs/PERFORMANCE-10.1.md` |
+| ≥ 15 % minder piekgeheugen | ontbrekend (doel niet gehaald) | piek −5 tot −11 %, eindgeheugen −13 tot −14 %; reden in PERFORMANCE-10.1 |
+| < 5 % heapgroei over 4 uur | [HEAP] | |
+| Geen lekken bij nieuwe ritten | volledig (SwiftShader) | `docs/tests-10.1/eind/restart_*.json` |
+| Automatische kwaliteit | gedeeltelijk | logica + unittest; niet gevalideerd op echte hardware |
+| Echte GPU-metingen (FPS, VRAM, geïntegreerde GPU's) | niet gevalideerd | geen echte GPU beschikbaar; procedure `docs/HARDWARE-BENCH-10.1.md` |
+
+## 3. Train Experience 7.0
+| Onderdeel | Status | Bewijs / opmerking |
+|---|---|---|
+| Functiematrix prioriteitstreinen (M7, M6, AM08, AM96, HLE18, HLE19, ICE3, ICE3neo, ICE4, ICNG, VIRM, e320, e300, TGV Duplex, Railjet, FLIRT) | volledig | `docs/trains-101-matrix.md` |
+| Interieurs: stoelnummers, 1e/2e klas, bagagerekken, toiletten, trappen dubbeldeks, restaurant/bistro, infoschermen, verlichting, vrij lopen, transparante ramen | gedeeltelijk | alle 16 treinen hebben 1e+2e klas, toiletten, stoelnummers zonder dubbels; indeling schematisch, niet volgens fabrikantplattegrond — `docs/TRAINS-10.1.md` |
+| Cabines: tractie-/remhendel, ETCS-DMI, GSM-R, deuren, stroomafnemer, hoofdschakelaar, wissers, instrumentverlichting, koude start, remproef, cabinewissel | gedeeltelijk | bestonden al (procedureel per type); ICE 4-zijpanelen toegevoegd; cabinewissel M6/VIRM hersteld (walk92); geen nieuwe treinspecifieke cabinemodellen |
+| Animaties (deuren, stroomafnemers, wielen, draaistellen, verlichting, bestemmingsborden) | gedeeltelijk | bestaand; stroomafnemers ICE 3/3neo toegevoegd; ICE 4, ICNG, VIRM, AM08, AM96, e320/e300, FLIRT nog zonder (geen referentie) |
+| Geluid (Sound 4.0, opnames) | ontbrekend | synthese per omvormerfamilie, geen nieuwe opnames |
+| Nieuwe Blender-modellen | ontbrekend in 10.1 | 25 treinen zonder GLB (lijst in TRAINS-10.1) |
+| Schermafbeeldingen en functionele tests | volledig | `docs/screenshots-10.1/te7/` (15), `docs/tests-10.1/te7/` |
+
+## 4. Connected Europe 7.0
+| Onderdeel | Status | Bewijs / opmerking |
+|---|---|---|
+| Kanaaltunnel speelbaar (Franse zijde, tunnel, Britse zijde, HS1, St Pancras, e320/e300, elektrificatie, snelheden, beveiliging) | volledig | route `london-lille`; `docs/CONNECTED-EUROPE-10.1.md` |
+| Internationale dienstregeling Kanaaltunnel | gedeeltelijk | gegenereerd patroon naar het echte aanbod, geen officiële dienstregeling |
+| Doorgaande internationale treinen zonder fictieve overstap | volledig waar de spoorgraaf het toelaat | 30 doorgaande reizen (10.0.2: 15); geweigerde reizen met reden in NETWORK-10.1 |
+| 12 prioriteitsverbindingen | gedeeltelijk | 5 volledig doorgaand, 5 gedeeltelijk, 2 ontbrekend — `docs/NETWORK-10.1.md` |
+| ≥ 200 kwaliteitsroutes | ontbrekend (doel niet gehaald) | 185 |
+| Lange reizen ICE, Eurostar, TGV, Railjet, EuroCity, Nightjet | gedeeltelijk | Eurostar, TGV, Railjet (seamdrive), ICE/TGV in de vieruurstest; EuroCity en Nightjet niet apart getest |
+
+## 5. Seamless
+| Onderdeel | Status | Bewijs / opmerking |
+|---|---|---|
+| Overgang tijdens het rijden zonder laadscherm, sprong, dubbele trein | volledig (SwiftShader) | seamdrive: London–Paris, London–Brussel, Paris–Karlsruhe, Perpignan–Barcelona, München–Budapest (Salzburg, Wien) |
+| Overgangen op 80/120/160/200/250/300 km/h | niet gevalideerd | alle 43 grenzen liggen in stations met 60 km/h; hogere snelheid daar niet toegelaten door de lijn, dus niet getest |
+
+## 6. Eindvalidatie
+[EINDVALIDATIE]
+
+## 7. Release Factory
+[RELEASE]
+
+## 8. Bekende beperkingen
+- Geen echte GPU, Mac, iPhone of Safari: alle grafische tests zijn SwiftShader/WebKit-emulatie.
+- Multiplayer: alleen lokaal getest, niet publiek geactiveerd, geen capaciteitsclaim.
+- Winkel: echte bestellingen blijven uit; geen echte betalingen.
+- macOS-DMG: afhankelijk van een beschikbare macOS-runner, niet ondertekend/genotariseerd.
