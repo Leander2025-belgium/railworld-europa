@@ -1,0 +1,46 @@
+{
+ "route": "oostende-brussel",
+ "renderer": "webgl2",
+ "backend": "webgl2",
+ "rides": 4,
+ "rows": [
+  {
+   "ride": 1,
+   "heapMB": 319,
+   "oldAlive": 0,
+   "resize": 3
+  },
+  {
+   "ride": 2,
+   "heapMB": 344,
+   "oldAlive": 0,
+   "resize": 3
+  },
+  {
+   "ride": 3,
+   "heapMB": 357,
+   "oldAlive": 0,
+   "resize": 3
+  },
+  {
+   "ride": 4,
+   "heapMB": 368,
+   "oldAlive": 0,
+   "resize": 3
+  }
+ ],
+ "limit": {
+  "heapMaxMB": 378,
+  "basis": "rit 2"
+ },
+ "checks": {
+  "oudeRittenVrij": true,
+  "geenExtraLuisteraars": true,
+  "heapStabiel": true,
+  "geenFouten": true,
+  "rendererKlopt": true
+ },
+ "errors": [],
+ "pass": true,
+ "note": "SwiftShader (software); geheugenmeting na gc, geen prestatiemeting"
+}

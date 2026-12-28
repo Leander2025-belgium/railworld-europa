@@ -1,0 +1,122 @@
+[
+ {
+  "id": "london-lille",
+  "loadS": 14,
+  "report": false,
+  "sFront": 1592,
+  "train": "eurostar",
+  "km": 267.4,
+  "stations": 6,
+  "lc": 3966,
+  "chunks": 11,
+  "calls": 227,
+  "simTrains": 2,
+  "heapMB": 272,
+  "renderer": "webgpu",
+  "shot": {
+   "via": "capture",
+   "mean": 129.7,
+   "sd": 64.2,
+   "dark": 0.037,
+   "black": false
+  },
+  "errors": [],
+  "pass": true
+ },
+ {
+  "id": "lorraine-strasbourg",
+  "loadS": 14,
+  "report": false,
+  "sFront": 2256,
+  "train": "tgv_duplex",
+  "km": 140.8,
+  "stations": 2,
+  "lc": 2064,
+  "chunks": 10,
+  "calls": 231,
+  "simTrains": 2,
+  "heapMB": 158,
+  "renderer": "webgpu",
+  "shot": {
+   "via": "capture",
+   "mean": 126.6,
+   "sd": 63.9,
+   "dark": 0.045,
+   "black": false
+  },
+  "errors": [],
+  "pass": true
+ },
+ {
+  "id": "strasbourg-karlsruhe",
+  "loadS": 16,
+  "report": false,
+  "sFront": 2448,
+  "train": "tgv_pos",
+  "km": 86.5,
+  "stations": 16,
+  "lc": 1287,
+  "chunks": 11,
+  "calls": 229,
+  "simTrains": 2,
+  "heapMB": 198,
+  "renderer": "webgpu",
+  "shot": {
+   "via": "capture",
+   "mean": 105.6,
+   "sd": 59.7,
+   "dark": 0.086,
+   "black": false
+  },
+  "errors": [],
+  "pass": true
+ },
+ {
+  "id": "figueres-barcelona",
+  "loadS": 15,
+  "report": false,
+  "sFront": 2612,
+  "train": "tgv_duplex",
+  "km": 131.8,
+  "stations": 3,
+  "lc": 1960,
+  "chunks": 12,
+  "calls": 227,
+  "simTrains": 2,
+  "heapMB": 178,
+  "renderer": "webgpu",
+  "shot": {
+   "via": "capture",
+   "mean": 125.5,
+   "sd": 63,
+   "dark": 0.043,
+   "black": false
+  },
+  "errors": [],
+  "pass": true
+ },
+ {
+  "id": "denhaag-gouda",
+  "loadS": 16,
+  "report": false,
+  "sFront": 2410,
+  "train": "ns_virm",
+  "km": 33.1,
+  "stations": 7,
+  "lc": 498,
+  "chunks": 11,
+  "calls": 225,
+  "simTrains": 6,
+  "heapMB": 236,
+  "renderer": "webgpu",
+  "shot": {
+   "via": "capture",
+   "mean": 108.1,
+   "sd": 68.3,
+   "dark": 0.132,
+   "black": false
+  },
+  "errors": [],
+  "pass": true
+ }
+]

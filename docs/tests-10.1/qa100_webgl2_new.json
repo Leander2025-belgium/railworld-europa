@@ -1,0 +1,122 @@
+[
+ {
+  "id": "london-lille",
+  "loadS": 10,
+  "report": false,
+  "sFront": 1592,
+  "train": "eurostar",
+  "km": 267.4,
+  "stations": 6,
+  "lc": 3966,
+  "chunks": 11,
+  "calls": 1055,
+  "simTrains": 2,
+  "heapMB": 246,
+  "renderer": "webgl2",
+  "shot": {
+   "via": "page",
+   "mean": 88.8,
+   "sd": 56.9,
+   "dark": 0.061,
+   "black": false
+  },
+  "errors": [],
+  "pass": true
+ },
+ {
+  "id": "lorraine-strasbourg",
+  "loadS": 11,
+  "report": false,
+  "sFront": 2256,
+  "train": "tgv_duplex",
+  "km": 140.8,
+  "stations": 2,
+  "lc": 2064,
+  "chunks": 10,
+  "calls": 637,
+  "simTrains": 2,
+  "heapMB": 143,
+  "renderer": "webgl2",
+  "shot": {
+   "via": "page",
+   "mean": 95.1,
+   "sd": 61.2,
+   "dark": 0.057,
+   "black": false
+  },
+  "errors": [],
+  "pass": true
+ },
+ {
+  "id": "strasbourg-karlsruhe",
+  "loadS": 11,
+  "report": false,
+  "sFront": 2448,
+  "train": "tgv_pos",
+  "km": 86.5,
+  "stations": 16,
+  "lc": 1287,
+  "chunks": 11,
+  "calls": 832,
+  "simTrains": 2,
+  "heapMB": 220,
+  "renderer": "webgl2",
+  "shot": {
+   "via": "page",
+   "mean": 82.8,
+   "sd": 55.2,
+   "dark": 0.076,
+   "black": false
+  },
+  "errors": [],
+  "pass": true
+ },
+ {
+  "id": "figueres-barcelona",
+  "loadS": 11,
+  "report": false,
+  "sFront": 2612,
+  "train": "tgv_duplex",
+  "km": 131.8,
+  "stations": 3,
+  "lc": 1960,
+  "chunks": 12,
+  "calls": 924,
+  "simTrains": 2,
+  "heapMB": 163,
+  "renderer": "webgl2",
+  "shot": {
+   "via": "page",
+   "mean": 92.2,
+   "sd": 58.7,
+   "dark": 0.068,
+   "black": false
+  },
+  "errors": [],
+  "pass": true
+ },
+ {
+  "id": "denhaag-gouda",
+  "loadS": 12,
+  "report": false,
+  "sFront": 2410,
+  "train": "ns_virm",
+  "km": 33.1,
+  "stations": 7,
+  "lc": 498,
+  "chunks": 11,
+  "calls": 1142,
+  "simTrains": 6,
+  "heapMB": 226,
+  "renderer": "webgl2",
+  "shot": {
+   "via": "page",
+   "mean": 85.2,
+   "sd": 61.6,
+   "dark": 0.103,
+   "black": false
+  },
+  "errors": [],
+  "pass": true
+ }
+]
