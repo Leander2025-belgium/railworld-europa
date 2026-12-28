@@ -44,7 +44,16 @@ export async function loadScanned(res, names, base = new URL('../../', import.me
       // terrainDetail leest pixels op de CPU; een KTX2-textuur is GPU-gecomprimeerd en niet tekenbaar → daarvoor tijdelijk de JPG (vrijgegeven na het bouwen)
       if (CPU_LAYERS.has(n) && (diff.isCompressedTexture || nor.isCompressedTexture)) set.src = await Promise.all(['diff', 'nor'].map(k => load(new URL(`assets/pbr/${r}/${n}_${k}.jpg`, base).href, false).then(t => t.image)));
       state.sets.set(n, set); } catch (e) { SCAN_FAIL.push(n + ' (' + r + ')'); /* 4k-pakket niet geïnstalleerd of offline */ } }));
-  state.ready = state.sets.size > 0; return state.ready;
+  state.ready = state.sets.size > 0; rebindTriplanar(); return state.ready;
+}
+// 10.1-fix: modules cachen hun scanmaterialen over spellen heen (materials.js, osmFeatures, cityAssets). Een nieuw spel laadt de
+// texturen opnieuw (nieuwe renderer, KTX2-formaat per GPU) en geeft de CPU-kopie na upload vrij; zonder dit bleven de gecachte
+// materialen naar de texturen van het vorige spel wijzen (al vrijgegeven → lege upload in de nieuwe renderer) en bleven de
+// nieuw geladen texturen ongebruikt in het geheugen (gemeten: +60 MB per herstart, heap-snapshots WebGL2).
+const TRI = new Set(); // WeakRef's naar triplanaire materialen met hun setnaam
+export function rebindTriplanar() {
+  for (const ref of TRI) { const m = ref.deref(); if (!m) { TRI.delete(ref); continue; } const s = state.sets.get(m.userData.scanned), u = m.userData.tri; if (!s || !u) continue;
+    if (u.triDiff.value !== s.diff) { u.triDiff.value = s.diff; u.triNor.value = s.nor; u.triArm.value = s.arm; m.needsUpdate = true; } }
 }
 export function hasScan(name) { return state.sets.has(name); }
 
@@ -53,7 +62,7 @@ export function scannedMaterial(name, opts = {}) {
   const s = state.sets.get(name); if (!s) return null;
   const m = new THREE.MeshStandardMaterial({ color: opts.tint ?? 0xffffff, roughness: opts.roughMul ?? 1, metalness: opts.metal ? 1 : 0, side: opts.side ?? THREE.FrontSide, transparent: false });
   if (opts.rgb) m.color.setRGB(...opts.rgb); // 9.8: lineaire kleurfactor per kanaal (mag > 1), bv. bruine scan naar grijze steenslag
-  applyTriplanar(m, s, opts); m.userData.scanned = name; return m;
+  applyTriplanar(m, s, opts); m.userData.scanned = name; TRI.add(new WeakRef(m)); return m;
 }
 export function applyTriplanar(m, s, opts = {}) {
   const u = { triDiff: { value: s.diff }, triNor: { value: s.nor }, triArm: { value: s.arm }, triScale: { value: 1 / (s.dim * (opts.scale || 1)) }, triNormalScale: { value: opts.normalScale ?? 1 }, triMetal: { value: opts.metal ? 1 : 0 } };
