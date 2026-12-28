@@ -1,5 +1,47 @@
 # Changelog
 
+## 10.1.0 – Connected Realism (conceptrelease; branch `connected-realism-101`; nog **niet** gemerged, geen productie-update)
+
+Gebouwd en getest in de ontwikkelcontainer (headless Chromium, **SwiftShader-softwarerendering**, geen echte GPU of Mac) en op
+GitHub-runners (desktopbuilds). Status per fase, met wat niet gedaan is: `docs/STATUS-10.1.md`. 9.8 (`main`, `v9.8.0`) en
+10.0.0-rc.2 (concept) blijven ongewijzigd als herstelversies.
+
+**Fase 1 – Stabiliteit en prestaties**
+- WebGPU: bijna zwarte beelden bij een start in een tunnel opgelost. Oorzaak: materialen bemonsterden een vrijgegeven
+  omgevingstextuur. Helderheid WebGPU/WebGL2 gelijkgetrokken, ook in de profielen Laag en Zeer laag (`tests/stability101.test.mjs`).
+- Geheugen en renderbelasting (`docs/PERFORMANCE-10.1.md`, SwiftShader):
+  - schaduwproxy's;
+  - CPU-kopieën van statische geometrie en KTX2-mipmaps vrijgegeven na upload;
+  - Int8-normalen.
+  - WebGL2 High: −16 % tekenaanroepen, −14 % eindgeheugen.
+  - Piekgeheugen −5 tot −11 %: het doel van 15 % is **niet** gehaald (reden in het rapport).
+- Prestatietest herkent echte GPU, virtuele GPU en softwarerendering. Rapporttool `tools/bench/report101.mjs`; procedure voor
+  echte hardware in `docs/HARDWARE-TEST-10.1.md`. Er zijn geen hardwaremetingen: geen echte GPU beschikbaar.
+- Centrale versie 10.1.0 in spel, desktop, platformserver, website, handleidingen en release-workflow.
+
+**Fase 3 – Connected Europe** (`docs/CONNECTED-EUROPE-10.1.md`, `docs/NETWORK-101-COVERAGE.md`)
+- Kanaaltunnel en High Speed 1: London St Pancras International – Calais-Fréthun – Lille-Europe. Echte Overture-geometrie van
+  de tunnelbuizen; 160 km/h in de tunnel.
+- Nieuwe routes:
+  - Lorraine TGV – Strasbourg (LGV Est);
+  - Strasbourg – Kehl – Karlsruhe;
+  - Figueres – Barcelona (LAV);
+  - Den Haag Centraal – Zoetermeer – Gouda (haltes volgens de NS-dienstregeling, OVapi GTFS CC0).
+  - In totaal 185 routes (RC2: 180).
+- 13 nieuwe doorgaande reizen: o.a. London ↔ Paris, London ↔ Brussel, Amsterdam ↔ London, Paris ↔ Strasbourg/Karlsruhe,
+  Perpignan → Barcelona, Brussel → Paris via Fretin.
+- Alle 15 verplichte stations (St Pancras, Lille Europe, Calais-Fréthun, Brussel-C/Zuid, Paris Nord, Den Haag C, Strasbourg,
+  Frankfurt Hbf, Basel SBB, Zürich HB, Milano C, Barcelona Sants, Berlin Hbf, Wien Hbf) liggen op een speelbare route.
+- De RailPhone-reisplanner onderscheidt een interne routegrens (doorgaande reis) van een echte overstap.
+- Niet opgenomen, met reden: Berlin – Warszawa doorgaand, Paris – Barcelona doorgaand, Strasbourg – Offenburg regionaal.
+  Er is geen spoor of dienst verzonnen.
+
+**Fase 2 – Treinen** (`docs/TRAINS-10.1.md`)
+- Grotendeels **niet** uitgevoerd.
+- Wel gedaan: Eurostar-toelating over HS1 en de Kanaaltunnel, en een controle op alle 197 treinen (cabine, interieur, deuren)
+  als regressietest.
+- Open: FLIRT-tussenrijtuig zonder deuren (geen referentie beschikbaar) en 25 treinen zonder Blender-model.
+
 ## 10.0.0-rc.2 – Performance & European Expansion (release candidate; branch `next-generation-100`; nog **niet** gemerged, geen productie-update)
 
 Alles is gebouwd en getest in de ontwikkelcontainer (headless Chromium, **SwiftShader-softwarerendering**, geen echte GPU of Mac)

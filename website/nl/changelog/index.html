@@ -7,7 +7,66 @@
 <a class="skip" href="#main">↓</a>
 <header class="top"><a class="brand" href="/nl/"><img src="/assets/icon.svg" alt="" width="28" height="28"><span>RailWorld Europe</span></a>
 <nav class="main-nav" aria-label="menu"><a href="/nl/">Start</a><a href="/nl/play/">Online spelen</a><a href="/nl/routes/">Routes</a><a href="/nl/trains/">Treinen</a><a href="/nl/downloads/">Downloads</a><a href="/nl/news/">Nieuws</a><a href="/nl/manual/">Handleiding</a><a href="/nl/support/">Support</a><a href="/nl/status/">Serverstatus</a></nav><div class="langs"><a href="/nl/changelog/" hreflang="nl" lang="nl" aria-current="true">NL</a><a href="/en/changelog/" hreflang="en" lang="en">EN</a><a href="/fr/changelog/" hreflang="fr" lang="fr">FR</a><a href="/de/changelog/" hreflang="de" lang="de">DE</a></div><a class="btn small account-link" href="/nl/account/">Account</a></header>
-<main id="main"><section class=""><h1>Wijzigingen</h1><p class="small">De wijzigingslijst wordt in het Nederlands bijgehouden.</p><div class="md" lang="nl"><h3>10.0.0-rc.2 – Performance &amp; European Expansion (release candidate; branch <code>next-generation-100</code>; nog <strong>niet</strong> gemerged, geen productie-update)</h3>
+<main id="main"><section class=""><h1>Wijzigingen</h1><p class="small">De wijzigingslijst wordt in het Nederlands bijgehouden.</p><div class="md" lang="nl"><h3>10.1.0 – Connected Realism (conceptrelease; branch <code>connected-realism-101</code>; nog <strong>niet</strong> gemerged, geen productie-update)</h3>
+<p>Gebouwd en getest in de ontwikkelcontainer (headless Chromium, <strong>SwiftShader-softwarerendering</strong>, geen echte GPU of Mac) en op</p>
+<p>GitHub-runners (desktopbuilds). Status per fase, met wat niet gedaan is: <code>docs/STATUS-10.1.md</code>. 9.8 (<code>main</code>, <code>v9.8.0</code>) en</p>
+<p>10.0.0-rc.2 (concept) blijven ongewijzigd als herstelversies.</p>
+<p><strong>Fase 1 – Stabiliteit en prestaties</strong></p>
+<ul>
+<li>WebGPU: bijna zwarte beelden bij een start in een tunnel opgelost. Oorzaak: materialen bemonsterden een vrijgegeven</li>
+</ul>
+<p>  omgevingstextuur. Helderheid WebGPU/WebGL2 gelijkgetrokken, ook in de profielen Laag en Zeer laag (<code>tests/stability101.test.mjs</code>).</p>
+<ul>
+<li>Geheugen en renderbelasting (<code>docs/PERFORMANCE-10.1.md</code>, SwiftShader):</li>
+<ul>
+<li>schaduwproxy&#39;s;</li>
+<li>CPU-kopieën van statische geometrie en KTX2-mipmaps vrijgegeven na upload;</li>
+<li>Int8-normalen.</li>
+<li>WebGL2 High: −16 % tekenaanroepen, −14 % eindgeheugen.</li>
+<li>Piekgeheugen −5 tot −11 %: het doel van 15 % is <strong>niet</strong> gehaald (reden in het rapport).</li>
+</ul>
+<li>Prestatietest herkent echte GPU, virtuele GPU en softwarerendering. Rapporttool <code>tools/bench/report101.mjs</code>; procedure voor</li>
+</ul>
+<p>  echte hardware in <code>docs/HARDWARE-TEST-10.1.md</code>. Er zijn geen hardwaremetingen: geen echte GPU beschikbaar.</p>
+<ul>
+<li>Centrale versie 10.1.0 in spel, desktop, platformserver, website, handleidingen en release-workflow.</li>
+</ul>
+<p><strong>Fase 3 – Connected Europe</strong> (<code>docs/CONNECTED-EUROPE-10.1.md</code>, <code>docs/NETWORK-101-COVERAGE.md</code>)</p>
+<ul>
+<li>Kanaaltunnel en High Speed 1: London St Pancras International – Calais-Fréthun – Lille-Europe. Echte Overture-geometrie van</li>
+</ul>
+<p>  de tunnelbuizen; 160 km/h in de tunnel.</p>
+<ul>
+<li>Nieuwe routes:</li>
+<ul>
+<li>Lorraine TGV – Strasbourg (LGV Est);</li>
+<li>Strasbourg – Kehl – Karlsruhe;</li>
+<li>Figueres – Barcelona (LAV);</li>
+<li>Den Haag Centraal – Zoetermeer – Gouda (haltes volgens de NS-dienstregeling, OVapi GTFS CC0).</li>
+<li>In totaal 185 routes (RC2: 180).</li>
+</ul>
+<li>13 nieuwe doorgaande reizen: o.a. London ↔ Paris, London ↔ Brussel, Amsterdam ↔ London, Paris ↔ Strasbourg/Karlsruhe,</li>
+</ul>
+<p>  Perpignan → Barcelona, Brussel → Paris via Fretin.</p>
+<ul>
+<li>Alle 15 verplichte stations (St Pancras, Lille Europe, Calais-Fréthun, Brussel-C/Zuid, Paris Nord, Den Haag C, Strasbourg,</li>
+</ul>
+<p>  Frankfurt Hbf, Basel SBB, Zürich HB, Milano C, Barcelona Sants, Berlin Hbf, Wien Hbf) liggen op een speelbare route.</p>
+<ul>
+<li>De RailPhone-reisplanner onderscheidt een interne routegrens (doorgaande reis) van een echte overstap.</li>
+<li>Niet opgenomen, met reden: Berlin – Warszawa doorgaand, Paris – Barcelona doorgaand, Strasbourg – Offenburg regionaal.</li>
+</ul>
+<p>  Er is geen spoor of dienst verzonnen.</p>
+<p><strong>Fase 2 – Treinen</strong> (<code>docs/TRAINS-10.1.md</code>)</p>
+<ul>
+<li>Grotendeels <strong>niet</strong> uitgevoerd.</li>
+<li>Wel gedaan: Eurostar-toelating over HS1 en de Kanaaltunnel, en een controle op alle 197 treinen (cabine, interieur, deuren)</li>
+</ul>
+<p>  als regressietest.</p>
+<ul>
+<li>Open: FLIRT-tussenrijtuig zonder deuren (geen referentie beschikbaar) en 25 treinen zonder Blender-model.</li>
+</ul>
+<h3>10.0.0-rc.2 – Performance &amp; European Expansion (release candidate; branch <code>next-generation-100</code>; nog <strong>niet</strong> gemerged, geen productie-update)</h3>
 <p>Alles is gebouwd en getest in de ontwikkelcontainer (headless Chromium, <strong>SwiftShader-softwarerendering</strong>, geen echte GPU of Mac)</p>
 <p>en op GitHub-runners (desktopbuilds). Testverslag: <code>docs/TESTS-RC2.md</code>. Status per onderdeel: <code>docs/STATUS-10.0.md</code> (deel RC2).</p>
 <p>RC1 (<code>v10.0.0-rc.1-…</code>, concept) en 9.8 (<code>main</code>, <code>v9.8.0</code>) blijven ongewijzigd als herstelversies.</p>
@@ -593,72 +652,7 @@
 <ul>
 <li>Contactschaduw onder elk rijtuig, ook zonder schaduwkaarten.</li>
 </ul>
-<p><strong>Niet gedaan in 9.7.1</strong> (zie LIMITATIONS.md): geen nieuwe cabinemodellen voor ICE 3neo/ICE 3/M7/AM08/HLE 18, geen nieuwe geluidsopnames, de meeste punten uit §15 (hagen, vuile ruiten, AI-treinverlichting, …) niet nieuw.</p>
-<h3>9.7 – THE LIVING RAILWAY REVOLUTION (branch <code>living-railway-97</code>, met toestemming van de eigenaar naar <code>main</code> gemerged op 2026-12-20; geen publieke volledige ZIP)</h3>
-<p>Voortgang per onderdeel: <code>docs/PROGRESS-97.md</code>.</p>
-<p><strong>Serverdeploy (bij de merge):</strong></p>
-<ul>
-<li>multiplayer voorbereid maar standaard uit (<code>scripts/multiplayer.sh</code>, nginx-route <code>/mp</code> geeft 404 tot <code>public on</code>; <code>docs/MULTIPLAYER-97.md</code>);</li>
-<li>desktop-app 9.7.0;</li>
-<li><code>update.sh</code> geeft geen foutcode meer na een geslaagde update;</li>
-<li><code>deploy/.env.example</code> (sjabloon zonder geheimen) stond door <code>.gitignore</code> niet in de repository, waardoor <code>install.sh</code> vanuit een git-checkout faalde. Het staat er nu in, met de 9.7-instellingen.</li>
-</ul>
-<p><strong>Living Passengers 7.0</strong> (<code>src/passengers/ledger.js</code>, <code>crowd.js</code>, <code>trainPax.js</code>)</p>
-<ul>
-<li>Persistent reizigersregister: herkomst, bestemming, overstap, klasse, leeftijdscategorie, bagage, uiterlijk, zitplaats of staanplaats en ticket blijven de hele rit behouden.</li>
-<li>Reizigers verdwijnen niet meer bij het instappen; uitstappen alleen aan de eigen bestemming of het overstapstation; overstappers nemen een aansluitende trein.</li>
-<li>Bezetting bepaalt treinmassa, halteertijd (in-/uitstapstroom per deur) en comfort.</li>
-<li>Stationsmenigte en wagens tonen de registerreizigers; in machinistmodus zijn de wagens niet langer leeg. Uitstappers staan op vóór hun halte.</li>
-<li>Conducteurscontrole toont de echte herkomst en bestemming.</li>
-</ul>
-<p><strong>Koplamp</strong> (<code>src/rendering/headlightBeam.js</code>)</p>
-<ul>
-<li>Lichtverdeling als bij een echte koplamp (lichtsjabloon): weinig licht steil naar beneden, gelijkmatige verlichting tot de reikwijdte, licht boven de horizon voor seinen en bovenleiding.</li>
-<li>Lagere lichtsterkte (12 000 / 21 000 i.p.v. 40 000 / 70 000). Lost de overbelichte vlek vóór de trein op aan de bron, niet alleen in de bloom.</li>
-</ul>
-<p><strong>Mail 2.0</strong> (<code>platform-server/src/mail.mjs</code>, migratie <code>006_mail_outbox.sql</code>)</p>
-<ul>
-<li>Wachtrij met herpogingen (1 min, 5 min, 30 min, 2 u, 6 u), geldigheid per soort, begrijpelijke diagnose van SMTP-fouten zonder geheimen.</li>
-<li>Inhoud gewist en adres gemaskeerd na verzending of vervallen.</li>
-<li>Registratie en wachtwoordherstel falen niet meer bij een tijdelijke SMTP-storing.</li>
-<li>Control Center: tab E-mail met verbindingstest, wachtrij en testbericht (alleen naar het eigen adres van de beheerder).</li>
-</ul>
-<p><strong>Cloud Save</strong></p>
-<ul>
-<li>Recente ritten en favoriete routes synchroniseren nu echt (snapshot v2); een oudere cloudstand wist ze niet.</li>
-</ul>
-<p><strong>P1 – Wereld, treinen, stations, geluid, dienstregeling, weer</strong></p>
-<ul>
-<li>Grafisch: sneeuwlucht volgens een CIE-bewolkt hemelmodel (minder witte waas); natte materialen (donkerder, glanzender) op ballast, dwarsliggers, perrons, wegen, daken en muren; drijvende wolkenschaduwen bij half bewolkt weer; treinvervuiling op lak en onderbouw (instelbaar: schoon/normaal/vuil).</li>
-<li>M7: van buiten zie je door de ramen het interieur (zetels, reizigers, trappen), in WebGL2 en WebGPU. Zittende reizigers zitten echt (dij + onderbeen), niet meer als staande pop.</li>
-<li>Landschap: akkers met maïs, tarwe en suikerbieten in rijen per perceel, volgens seizoen, bewegend in de wind; minder trapjes aan waterranden (gedeeltelijk).</li>
-<li>Cabine: als de trein niet vertrekt, legt de game uit waarom (noodrem, stuurstroom, pantograaf, hoofdschakelaar, hoofdleiding, remproef, deuren, rijrichting, rem, helling).</li>
-<li>Dienstregeling: werkdag, zaterdag en zon-/feestdag (gesimuleerd patroon: later beginnen, halve frequentie, minder goederentreinen); GTFS-ritten blijven ongewijzigd. Nieuwe storing &quot;ingekorte rit&quot;: een trein eindigt eerder, de bestemmingsborden tonen de nieuwe bestemming met de oorspronkelijke.</li>
-<li>Stations: sectorborden (A, B, C …) langs elk perron en bewegwijzering naar de uitgang in de landstaal (NL geel/blauw, elders blauw/wit), met lift- en roltrapsymbool.</li>
-<li>Geluid: ruimteakoestiek per plek (cabine, rijtuig, perron, stationshal, onderdoorgang, tunnel) als synthetisch model; in de instellingen een eerlijke lijst van alle geluidsbronnen (opname met licentie of synthetisch).</li>
-<li>Lucht bij zware bewolking, regen en sneeuw: neutraal grijs en helderder, geen zonneschijf meer door het wolkendek, wolken zonder blauwe/oranje zweem (WebGL2 en WebGPU).</li>
-<li>Weer: lokale buien langs de route die met de wind meedrijven, naderend onweer met waarschuwing en betrekkende lucht, smeltende sneeuw maakt rails nat, mistbanken op koude ochtenden, plaatselijke bladfilm in de herfst met minder adhesie.</li>
-<li>Vergelijkingsbeelden 9.6.2 ↔ 9.7: <code>docs/tests-9.7/p1/vergelijking/</code> (39 paren, met eerlijke beschrijving per beeld).</li>
-</ul>
-<p><strong>P2 – Loopbaan, maatschappij, leven, openbaar vervoer, Studio</strong></p>
-<ul>
-<li>Loopbaan 4.0 (<code>career4.js</code>): rollen machinist, conducteur en treindienstleider; 15 fictieve werkgevers (één per land); bevoegdheden (theorie, materieel, route, land) die je echt verdient; weekrooster vroeg/laat/nacht met pauze; loon met nacht- en weekendtoeslag (spelgeld); beoordeling na elke 5 diensten; promotie; dossier.</li>
-<li>Treindienstleidersdienst met echte score (vertraging, rijwegen, conflicten, STS-passages) en &quot;Dienst afsluiten&quot;.</li>
-<li>Spoorwegmaatschappij (<code>company.js</code>, knop 🏢 Maatschappij): fictief bedrijf met spelgeld; materieel kopen/leasen, depots, personeel, diensten met vraagmodel, onderhoud, goederenopdrachten, dagresultaat en financiën.</li>
-<li>Life Simulation (<code>life.js</code>): energie en honger, eten en drinken uit de winkels, kleding (kleur op de eenvoudige avatar), agenda met diensten en herinneringen, reisgeschiedenis.</li>
-<li>RailPhone: nieuwe apps Dienstrooster, Bedrijf, Ik, Agenda, Reishistoriek, Statistieken en <strong>Tram &amp; metro</strong>.</li>
-<li>Public Transport 3.0: echte tram- en metrolijnen uit OpenStreetMap voor Gent (T1–T4), Antwerpen (11 lijnen), Brussel (metro 1/2/5/6 + 14 tramlijnen) en Luik (T1): rijdende trams met lijnkleur, instappen met spelgeldticket, meerijden, besturen; metro rijdt ondergronds (onzichtbaar in tunnels). Frequenties zijn een benadering en zo gelabeld.</li>
-<li>Multimodale planner in de RailPhone: trein (dienstregeling van de simulatie) → te voet → tram/metro met hoogstens één overstap.</li>
-<li>Route &amp; Scenario Studio (scenario v2, v1 blijft werken): weerscenario, geplande verstoringen (8 soorten, op km), eigen treinservices in de dienstregeling, eigen haltes en halteertijd voor je trein, validatie die opslaan blokkeert bij fouten, voorvertoning van het traject, ongedaan maken/opnieuw.</li>
-<li>Cloud Save v3: maatschappij en leven synchroniseren mee.</li>
-</ul>
-<p><strong>P3 – Multiplayer-alpha, Control Center, winkel, website</strong> (alleen lokaal/sandbox getest; productie niet aangeraakt)</p>
-<ul>
-<li>Multiplayer-alpha (<code>multiplayer-server/</code>, <code>src/net/</code>, <code>src/ui/mpui.js</code>): autoritatieve WebSocket-server met lobby, uitnodigingscode/-link, rollen (machinist, conducteur, treindienstleider, reizigers), klaar/start, één gedeelde sessietrein (positie, snelheid, deuren), vertreksein, gerepliceerde rijwegen, avatars met naam, chat, serverklok, opnieuw verbinden met hervattingssleutel en servervalidatie (rollen, snelheid, sprongen, berichtlimieten). Standaard alleen op 127.0.0.1; geen publieke server.</li>
-<li>Control Center 4.0: storingsmeldingen (weinig schijfruimte, mislukte of verouderde back-up, falende gezondheidscontrole, mislukte e-mails), één e-mail per open periode aan beheerders, automatisch afgesloten na herstel, &quot;gezien&quot;-bevestiging met auditlog; multiplayerstatus (via <code>MP_STATUS_URL</code>), softwareversies en databasemigraties. Migratie <code>007_admin_alerts.sql</code> (alleen toevoegend). Geen Docker-socket, geen shell.</li>
-<li>Store 4.0: PDF-bestelbevestiging (geen factuur) voor de eigen bestelling en in het Control Center; boekhoudjournaal (CSV) met betalingen (+) en terugbetalingen (−), datumfilter, testbestellingen apart; er wordt geen btw berekend. Bestaande beveiligingen tegen dubbele betalingen/licenties ongewijzigd; echte verkoop blijft uit.</li>
-<li>Website 4.0: nieuwe pagina&#39;s Routes, Treinen (tabellen uit de gamedata) en Handleiding (spelmodi en toetsenbediening uit de game zelf), in NL/EN/FR/DE; PDF-knop bij Mijn bestellingen.</li>
-</ul></div></section></main>
+<p><strong>Niet gedaan in 9.7.1</strong> (zie LIMITATIONS.md): geen nieuwe cabinemodellen voor ICE 3neo/ICE 3/M7/AM08/HLE 18, geen nieuwe geluidsopnames, de meeste punten uit §15 (hagen, vuile ruiten, AI-treinverlichting, …) niet nieuw.</p></div></section></main>
 <footer><nav><a href="/nl/about/">Over het spel</a><a href="/nl/requirements/">Systeemvereisten</a><a href="/nl/changelog/">Wijzigingen</a><a href="/nl/licenses/">Licenties</a><a href="/nl/privacy/">Privacy</a><a href="/nl/terms/">Gebruiksvoorwaarden</a><a href="/nl/status/">Serverstatus</a><a href="/nl/shop/">Winkel</a></nav>
 <p>RailWorld Europe · gegevens © OpenStreetMap-bijdragers, Overture Maps Foundation en andere bronnen (zie licenties in het spel) · v10.1</p></footer>
 </body></html>

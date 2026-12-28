@@ -1,4 +1,20 @@
-# Bekende beperkingen – RAILWORLD EUROPE (10.0.0-rc.1; oudere secties onderaan)
+# Bekende beperkingen – RAILWORLD EUROPE (10.1.0; oudere secties onderaan)
+
+## 10.1.0
+Volledig overzicht per fase: **`docs/STATUS-10.1.md`**. De belangrijkste beperkingen:
+- **Niets is op echte hardware getest.**
+  - Alle prestatie- en geheugenmetingen zijn softwarematige rendering (SwiftShader).
+  - De procedure en de rapporttool voor echte apparaten staan klaar (`docs/HARDWARE-TEST-10.1.md`).
+- **Piekgeheugen:** −5 tot −11 % tegenover RC2. Het doel was −15 % en is niet gehaald. Het eindgeheugen is wel −14 %.
+- **Treinen (fase 2):**
+  - geen nieuwe modellen, interieurs, cabines of opnames;
+  - FLIRT-tussenrijtuigen hebben geen deuren;
+  - 25 treinen gebruiken nog het procedurele model.
+- **Netwerk:**
+  - geen doorgaande Berlin – Warszawa en Paris – Barcelona: de graaf is op die plekken niet routeerbaar;
+  - Den Haag Centraal alleen via Gouda, niet via Leiden;
+  - denhaag-gouda heeft benaderde snelheden tot de OSM-maxspeedimport slaagt.
+- **Dienstregelingen:** gegenereerde patronen naar het echte aanbod, geen officiële dienstregeling.
 
 ## 10.0.0-rc.1
 Het volledige overzicht staat in **`docs/STATUS-10.0.md`**: volledig af, gedeeltelijk af of ontbrekend, per afgesproken
