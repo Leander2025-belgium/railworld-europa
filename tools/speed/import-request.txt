@@ -2,3 +2,4 @@
 lorraine-strasbourg
 strasbourg-karlsruhe
 denhaag-gouda
+# herhaling 2026-12-28: denhaag-gouda (eerste poging: Overpass-fout 'fetch failed')
