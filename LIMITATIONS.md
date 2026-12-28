@@ -1,5 +1,15 @@
 # Bekende beperkingen – RAILWORLD EUROPE (10.0.0-rc.1; oudere secties onderaan)
 
+## 10.0.2 – Module Graph Hotfix
+
+- Getest met Playwright-WebKit 26.6 op Linux achter een eigen HTTP/2-voorkant, **niet** in echte Safari 27.3.1 op een Mac en
+  **niet** achter de echte Cloudflare/Wheaterflow.
+- De oorzaak in productie bevestig je met de logcontrole in `docs/UPDATE-1002.md` §0.
+- Chromium registreert op de testinstallatie geen service worker (zelfondertekend certificaat). Met een geldig certificaat is
+  dit niet van toepassing.
+- De diagnose toont regel en stacktrace alleen als de browser die doorgeeft. Safari geeft bij een netwerkfout in een module
+  geen status in Resource Timing; daarom controleert de diagnose zelf elk codebestand.
+
 ## 10.0.1 – Startup & Stability Hotfix
 - Niet getest in echte Safari (macOS/iOS), alleen in Playwright-WebKit 26.6 op Linux.
 - De precieze oorzaak in de Safari van de eigenaar is onbekend. Gebeurt het nog, dan toont de opstartmotor de oorzaak

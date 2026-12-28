@@ -1,0 +1,218 @@
+{
+ "base": "https://localhost:8444/play/",
+ "modules": 226,
+ "server": {
+  "login": 200,
+  "files": 226,
+  "status": {
+   "200": 72,
+   "503": 154
+  },
+  "bad": [
+   {
+    "f": "src/audio/acoustics.js",
+    "s": 503,
+    "ct": "text/html; charset=utf-8",
+    "b": 190
+   },
+   {
+    "f": "src/audio/ambience.js",
+    "s": 503,
+    "ct": "text/html; charset=utf-8",
+    "b": 190
+   },
+   {
+    "f": "src/audio/announcer.js",
+    "s": 503,
+    "ct": "text/html; charset=utf-8",
+    "b": 190
+   },
+   {
+    "f": "src/audio/audio.js",
+    "s": 503,
+    "ct": "text/html; charset=utf-8",
+    "b": 190
+   },
+   {
+    "f": "src/audio/catalog.js",
+    "s": 503,
+    "ct": "text/html; charset=utf-8",
+    "b": 190
+   },
+   {
+    "f": "src/audio/samples.js",
+    "s": 503,
+    "ct": "text/html; charset=utf-8",
+    "b": 190
+   },
+   {
+    "f": "src/audio/soundEngine2.js",
+    "s": 503,
+    "ct": "text/html; charset=utf-8",
+    "b": 190
+   },
+   {
+    "f": "src/audio/soundEngine3.js",
+    "s": 503,
+    "ct": "text/html; charset=utf-8",
+    "b": 190
+   },
+   {
+    "f": "src/audio/station100.js",
+    "s": 503,
+    "ct": "text/html; charset=utf-8",
+    "b": 190
+   },
+   {
+    "f": "src/city/architecture.js",
+    "s": 503,
+    "ct": "text/html; charset=utf-8",
+    "b": 190
+   }
+  ],
+  "ok": false
+ },
+ "browsers": [
+  {
+   "engine": "webkit",
+   "q": "",
+   "ok": false,
+   "gate": "open",
+   "ready": true,
+   "failed": null,
+   "stage": "ready",
+   "pct": 100,
+   "codeFiles": 230,
+   "failedResources": [],
+   "moduleError": null,
+   "backend": null,
+   "buttons": 21,
+   "buttonsNoText": 0,
+   "buttonsNoHandler": 0,
+   "http4xx5xx": [
+    "503 /play/src/audio/ambience.js",
+    "503 /play/src/trains/cab100.js",
+    "503 /play/src/trains/interiorKit.js",
+    "503 /play/src/gameplay/tramPlay.js",
+    "503 /play/src/gameplay/openWorld.js",
+    "503 /play/src/weather/weather5.js",
+    "503 /play/src/physics/consist.js",
+    "503 /play/src/physics/wind100.js",
+    "503 /play/src/gameplay/hvac100.js",
+    "503 /play/src/gameplay/coldStart.js"
+   ],
+   "webgpuLoaded": []
+  },
+  {
+   "engine": "webkit",
+   "q": "?safe",
+   "ok": false,
+   "gate": "open",
+   "ready": true,
+   "failed": null,
+   "stage": "ready",
+   "pct": 100,
+   "codeFiles": 230,
+   "failedResources": [],
+   "moduleError": null,
+   "backend": null,
+   "buttons": 21,
+   "buttonsNoText": 0,
+   "buttonsNoHandler": 0,
+   "http4xx5xx": [
+    "503 /play/src/gameplay/life.js",
+    "503 /play/src/gameplay/company.js",
+    "503 /play/src/gameplay/hvac100.js",
+    "503 /play/src/gameplay/coldStart.js",
+    "503 /play/src/gameplay/scoring.js",
+    "503 /play/src/signalling/systems.js",
+    "503 /play/src/gameplay/brakeAdvisor.js",
+    "503 /play/src/signalling/authority.js",
+    "503 /play/src/signalling/protection.js",
+    "503 /play/src/trains/cab.js"
+   ],
+   "webgpuLoaded": []
+  },
+  {
+   "engine": "chromium",
+   "q": "",
+   "ok": true,
+   "gate": "open",
+   "ready": true,
+   "failed": null,
+   "stage": "ready",
+   "pct": 100,
+   "codeFiles": 230,
+   "failedResources": [],
+   "moduleError": null,
+   "backend": null,
+   "buttons": 21,
+   "buttonsNoText": 0,
+   "buttonsNoHandler": 0,
+   "http4xx5xx": [],
+   "webgpuLoaded": []
+  },
+  {
+   "engine": "chromium",
+   "q": "?safe",
+   "ok": true,
+   "gate": "open",
+   "ready": true,
+   "failed": null,
+   "stage": "ready",
+   "pct": 100,
+   "codeFiles": 230,
+   "failedResources": [],
+   "moduleError": null,
+   "backend": null,
+   "buttons": 21,
+   "buttonsNoText": 0,
+   "buttonsNoHandler": 0,
+   "http4xx5xx": [],
+   "webgpuLoaded": []
+  },
+  {
+   "engine": "firefox",
+   "q": "",
+   "ok": true,
+   "gate": "open",
+   "ready": true,
+   "failed": null,
+   "stage": "ready",
+   "pct": 100,
+   "codeFiles": 230,
+   "failedResources": [
+    "https://localhost:8444/favicon.ico (HTTP 404)"
+   ],
+   "moduleError": null,
+   "backend": null,
+   "buttons": 21,
+   "buttonsNoText": 0,
+   "buttonsNoHandler": 0,
+   "http4xx5xx": [],
+   "webgpuLoaded": []
+  },
+  {
+   "engine": "firefox",
+   "q": "?safe",
+   "ok": true,
+   "gate": "open",
+   "ready": true,
+   "failed": null,
+   "stage": "ready",
+   "pct": 100,
+   "codeFiles": 230,
+   "failedResources": [
+    "https://localhost:8444/favicon.ico (HTTP 404)"
+   ],
+   "moduleError": null,
+   "backend": null,
+   "buttons": 21,
+   "buttonsNoText": 0,
+   "buttonsNoHandler": 0,
+   "http4xx5xx": [],
+   "webgpuLoaded": []
+  }
+ ],
+ "pass": false
+}

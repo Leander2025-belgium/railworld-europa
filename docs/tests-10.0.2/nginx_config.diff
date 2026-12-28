@@ -1,0 +1,7 @@
+6a7,10
+> # 10.0.2: aparte teller voor de game (/play/). De browser vraagt bij het starten de hele modulegraaf van src/main.js (±246 bestanden)
+> # tegelijk op; via HTTP/2 (Cloudflare) zijn dat honderden gelijktijdige verzoeken van één IP. Met de algemene limiet van 64 kreeg de rest
+> # 503 en startte de game niet ("Stage code · src/main.js"). Elk bestand blijft per verzoek gecontroleerd door auth_request.
+> limit_conn_zone $rw_client_ip zone=rw_play:10m;
+88a93
+>     limit_conn rw_play 1024; limit_conn_status 429;   # 10.0.2: vervangt hier de algemene limiet van 64 (zie limit_conn_zone rw_play)

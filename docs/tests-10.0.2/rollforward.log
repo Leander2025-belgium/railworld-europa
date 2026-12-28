@@ -1,0 +1,79 @@
+[railworld] update 20261228-145509 → 20261228-173424
+  OK    database-back-up: /srv/railworld/backups/pre-update-20261228-145509-20261228-173424.dump
+[railworld] game kopiëren naar /srv/railworld/releases/20261228-173424/game (kan enkele minuten duren)…
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 1.16kB done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/node:22-alpine
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [stage-0 1/9] FROM docker.io/library/node:22-alpine@sha256:2dcba0c1231f6aeb65339ab6c76a46f4c1e5f697de5a48243abdcbf50edbc498
+#4 resolve docker.io/library/node:22-alpine@sha256:2dcba0c1231f6aeb65339ab6c76a46f4c1e5f697de5a48243abdcbf50edbc498 done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 3.37kB done
+#5 DONE 0.0s
+
+#6 [stage-0 7/9] COPY server/hub /app/server/hub
+#6 CACHED
+
+#7 [stage-0 4/9] RUN --mount=type=secret,id=ca,required=false sh -c 'if [ -s /run/secrets/ca ]; then export NODE_EXTRA_CA_CERTS=/run/secrets/ca npm_config_cafile=/run/secrets/ca; fi; npm ci --omit=dev --no-audit --no-fund && npm cache clean --force'
+#7 CACHED
+
+#8 [stage-0 2/9] WORKDIR /app/platform-server
+#8 CACHED
+
+#9 [stage-0 5/9] COPY platform-server/src ./src
+#9 CACHED
+
+#10 [stage-0 6/9] COPY platform-server/migrations ./migrations
+#10 CACHED
+
+#11 [stage-0 8/9] COPY src/live/wmo.js /app/src/live/wmo.js
+#11 CACHED
+
+#12 [stage-0 3/9] COPY platform-server/package.json platform-server/package-lock.json ./
+#12 CACHED
+
+#13 [stage-0 9/9] RUN mkdir -p /var/lib/railworld && chown node:node /var/lib/railworld
+#13 CACHED
+
+#14 exporting to image
+#14 exporting layers done
+#14 exporting manifest sha256:e1b432e55f4ba6c6fab97d2e75c9d12ef418a84bbaef578c0c062e5afb2ca827 done
+#14 exporting config sha256:e808810663b09467d30250dba087206a26b83dfc6454967d724ac85e964c846d done
+#14 exporting attestation manifest sha256:155ba78e7982b77f6362c18a2a155f324f24b76c0cfc9ed94e613c044fdc7075 done
+#14 exporting manifest list sha256:043caf2b3e84a944fab117fc8edda2735b967297f4019e12da14cab986dd5f2e done
+#14 naming to docker.io/library/railworld-api:20261228-173424 done
+#14 unpacking to docker.io/library/railworld-api:20261228-173424 done
+#14 DONE 0.0s
+ Container railworld-db-1 Recreate 
+ Container railworld-db-1 Recreated 
+ Container railworld-api-1 Recreate 
+ Container railworld-backup-1 Recreate 
+ Container railworld-api-1 Recreated 
+ Container railworld-web-1 Recreate 
+ Container railworld-web-1 Recreated 
+ Container railworld-backup-1 Recreated 
+ Container railworld-db-1 Starting 
+ Container railworld-db-1 Started 
+ Container railworld-db-1 Waiting 
+ Container railworld-db-1 Healthy 
+ Container railworld-api-1 Starting 
+ Container railworld-backup-1 Starting 
+ Container railworld-api-1 Started 
+ Container railworld-api-1 Waiting 
+ Container railworld-backup-1 Started 
+ Container railworld-api-1 Healthy 
+ Container railworld-web-1 Starting 
+ Container railworld-web-1 Started 
+  OK    update geslaagd: release 20261228-173424 actief
+[railworld] oude release verwijderd: 20261228-144954

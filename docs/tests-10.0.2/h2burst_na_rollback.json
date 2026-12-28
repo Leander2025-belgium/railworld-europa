@@ -1,0 +1,148 @@
+{
+ "base": "https://localhost:8444/play/",
+ "modules": 226,
+ "server": {
+  "login": 200,
+  "files": 226,
+  "status": {
+   "200": 73,
+   "503": 153
+  },
+  "bad": [
+   {
+    "f": "src/core/i18n.js",
+    "s": 503,
+    "ct": "text/html; charset=utf-8",
+    "b": 190
+   },
+   {
+    "f": "src/core/input.js",
+    "s": 503,
+    "ct": "text/html; charset=utf-8",
+    "b": 190
+   },
+   {
+    "f": "src/core/memory.js",
+    "s": 503,
+    "ct": "text/html; charset=utf-8",
+    "b": 190
+   },
+   {
+    "f": "src/core/motion.js",
+    "s": 503,
+    "ct": "text/html; charset=utf-8",
+    "b": 190
+   },
+   {
+    "f": "src/core/perf98.js",
+    "s": 503,
+    "ct": "text/html; charset=utf-8",
+    "b": 190
+   },
+   {
+    "f": "src/core/settings.js",
+    "s": 503,
+    "ct": "text/html; charset=utf-8",
+    "b": 190
+   },
+   {
+    "f": "src/core/util.js",
+    "s": 503,
+    "ct": "text/html; charset=utf-8",
+    "b": 190
+   },
+   {
+    "f": "src/core/version.js",
+    "s": 503,
+    "ct": "text/html; charset=utf-8",
+    "b": 190
+   },
+   {
+    "f": "src/gameplay/announce.js",
+    "s": 503,
+    "ct": "text/html; charset=utf-8",
+    "b": 190
+   },
+   {
+    "f": "src/gameplay/cityInteract.js",
+    "s": 503,
+    "ct": "text/html; charset=utf-8",
+    "b": 190
+   }
+  ],
+  "ok": false
+ },
+ "browsers": [
+  {
+   "engine": "webkit",
+   "q": "",
+   "ok": false,
+   "gate": "open",
+   "ready": false,
+   "failed": {
+    "stage": "code",
+    "msg": "src/main.js or a module it needs could not be loaded (see Diagnostics → Check files)"
+   },
+   "stage": "code",
+   "pct": 58,
+   "codeFiles": 210,
+   "failedResources": [
+    "https://localhost:8444/play/src/main.js"
+   ],
+   "moduleError": null,
+   "backend": null,
+   "buttons": 20,
+   "buttonsNoText": 0,
+   "buttonsNoHandler": 20,
+   "http4xx5xx": [
+    "503 /play/src/city/architecture.js",
+    "503 /play/src/rendering/textures.js",
+    "503 /play/src/rendering/scanned.js",
+    "503 /play/src/rendering/materials.js",
+    "503 /play/src/railway/network.js",
+    "503 /play/src/gameplay/announce.js",
+    "503 /play/src/stations/experience98.js",
+    "503 /play/src/gameplay/cityInteract.js",
+    "503 /play/src/gameplay/openWorld.js",
+    "503 /play/src/gameplay/tramPlay.js"
+   ],
+   "webgpuLoaded": []
+  },
+  {
+   "engine": "webkit",
+   "q": "?safe",
+   "ok": false,
+   "gate": "open",
+   "ready": false,
+   "failed": {
+    "stage": "code",
+    "msg": "src/main.js or a module it needs could not be loaded (see Diagnostics → Check files)"
+   },
+   "stage": "code",
+   "pct": 58,
+   "codeFiles": 165,
+   "failedResources": [
+    "https://localhost:8444/play/src/main.js"
+   ],
+   "moduleError": null,
+   "backend": null,
+   "buttons": 20,
+   "buttonsNoText": 0,
+   "buttonsNoHandler": 20,
+   "http4xx5xx": [
+    "503 /play/src/net/mpGame.js",
+    "503 /play/src/traffic/driverAI.js",
+    "503 /play/src/stations/light100.js",
+    "503 /play/src/passengers/ledger.js",
+    "503 /play/src/railway/infra.js",
+    "503 /play/src/gameplay/life.js",
+    "503 /play/src/gameplay/company.js",
+    "503 /play/src/gameplay/cityInteract.js",
+    "503 /play/src/gameplay/cityPortal.js",
+    "503 /play/src/gameplay/eta.js"
+   ],
+   "webgpuLoaded": []
+  }
+ ],
+ "pass": false
+}

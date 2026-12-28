@@ -1,5 +1,42 @@
 # Changelog
 
+## 10.0.2 – Module Graph Hotfix (op 10.0.1; branch `hotfix-10.0.2`)
+
+**Opgelost:** de game startte niet op de echte server. Safari bleef staan op "Code laden · 58 %" met de melding dat
+`src/main.js` niet kon laden.
+
+**Oorzaak:**
+- Bij het starten vraagt de browser alle 226 modules van `src/main.js` tegelijk op.
+- Via Cloudflare (HTTP/2) komen die als honderden gelijktijdige verzoeken van één IP-adres bij nginx aan.
+- nginx stond per IP maar 64 gelijktijdige verzoeken toe (`limit_conn rw_conn 64`) en gaf de rest **HTTP 503**.
+- Eén mislukte module laat de hele graaf mislukken, dus `src/main.js` faalt.
+- Safari geeft geen HTTP-status in Resource Timing door. Daardoor zag de diagnose alleen `src/main.js` mislukken, terwijl
+  elk bestand afzonderlijk gewoon 200 gaf.
+- Lokaal en in de vorige tests (HTTP/1.1, hooguit 6 verbindingen) trad dit nooit op.
+
+**Wijzigingen:**
+- `deploy/nginx/railworld.conf`: de game (`/play/`) krijgt een eigen verbindingslimiet: 1024 per IP, status 429 bij
+  overschrijding.
+  - Website en API houden de limiet van 64.
+  - Elk gamebestand blijft per verzoek gecontroleerd door de licentiecontrole (`auth_request`).
+  - `update.sh` installeert deze configuratie, zoals bij elke update. `rollback.sh` zet de vorige terug.
+- Diagnose:
+  - Na een laadfout controleert het opstartscript zelf alle 246 codebestanden uit `src/modules.json`.
+  - Het noemt het exacte bestand, de HTTP-status, het MIME-type, of er HTML in plaats van JavaScript terugkwam, en de
+    importketen vanaf `src/main.js`.
+  - Een codefout wordt getoond met bericht, bestand, regel, kolom en stacktrace, voor zover de browser die doorgeeft.
+  - "Bestanden controleren" controleert nu alle codebestanden.
+- `tools/boot/modules.mjs` (nieuw) controleert de modulegraaf op:
+  - ontbrekende bestanden en hoofdletterverschillen;
+  - absolute paden (breken onder `/play/`) en specifiers buiten de importmap;
+  - ontbrekende named exports en top-level await.
+- Regressietests:
+  - `tests/boot1002.test.mjs`;
+  - `tests/e2e/h2burst1002.cjs`: serverburst over HTTP/2, plus browserstart normaal en in noodmodus.
+- Geen databasemigratie. Geen wijziging aan `.env`, `docker-compose.yml`, accounts, licenties of saves.
+- Alleen de nginx-configuratie van RailWorld zelf verandert. Die draait in de eigen container, niet in Caddy, Cloudflare of
+  andere diensten.
+
 ## 10.0.1 – Startup & Stability Hotfix (op 10.0.0-rc.2; branch `hotfix-10.0.1`)
 
 Alleen de menu- en opstartfixes uit 10.1 (commits `399dd52` en `d5887de`), overgezet op RC2. Er zit geen andere

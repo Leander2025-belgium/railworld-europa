@@ -1,6 +1,19 @@
 # Testoverzicht – RAILWORLD EUROPE (10.0.0-rc.1 op `next-generation-100`; 9.8 op `main`, tag `v9.8.0`; oudere secties onderaan)
 
 
+## 10.0.2 – Module Graph Hotfix (2026-12-28, ontwikkelcontainer; HTTP/2-voorkant; geen echte Safari, geen productieserver)
+
+Details: `docs/STARTUP-10.0.2.md` §5. Ruwe resultaten: `docs/tests-10.0.2/`.
+
+- **Oorzaak gereproduceerd:** 226 gelijktijdige moduleverzoeken → 64 × 200 en 162 × 503 (nginx `limit_conn 64`).
+  Playwright-WebKit via HTTP/2 → `Stage code · src/main.js`.
+- **`npm test`:** 748/748, met de nieuwe regressietest `tests/boot1002.test.mjs`.
+- **`menu101`:** 30/30 in Chromium, WebKit en Firefox. Nieuw: het exacte bestand en de importketen worden gecontroleerd, en
+  `s10` test een syntaxfout met bestand en regel.
+- **Echte update 10.0.1 → 10.0.2:** rc 0, database ongewijzigd.
+- **`h2burst1002`:** vóór de update MISLUKT, na de update OK (226/226 en 3 engines × normaal/`?safe`), na rollback MISLUKT, na
+  roll-forward OK.
+
 ## 10.0.1 – Startup & Stability Hotfix (2026-12-28, ontwikkelcontainer; geen echte Safari, geen echte GPU, geen productieserver)
 
 Details: `docs/STARTUP-10.0.1.md` §3. Resultaatbestanden: `docs/tests-10.0.1/`.

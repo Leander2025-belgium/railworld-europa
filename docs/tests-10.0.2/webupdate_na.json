@@ -1,0 +1,424 @@
+{
+ "phase": "na",
+ "when": "2026-12-28T17:25:11.454Z",
+ "base": "webinstallatie (nginx + API + HTTPS)",
+ "res": [
+  {
+   "engine": "chromium",
+   "browser": "158.0.8127.88",
+   "gate": "al ingelogd",
+   "ready": {
+    "ok": true,
+    "ms": 3705,
+    "boot": {
+     "ready": true,
+     "failed": null
+    },
+    "app": true
+   },
+   "menu": {
+    "version": "10.0.2",
+    "code": "10.0.2",
+    "n": 21,
+    "empty": [],
+    "noHandler": [],
+    "sw": null
+   },
+   "lost": [],
+   "changedByGame": [
+    "rw.online.grace"
+   ],
+   "caches": [
+    "rw-packs-v2"
+   ],
+   "pakket": "{\"pakket\":1}",
+   "clicks": [
+    {
+     "id": "btnNew",
+     "how": "setup",
+     "navsDuring": 0
+    },
+    {
+     "id": "btnFree",
+     "how": "setup",
+     "navsDuring": 0
+    },
+    {
+     "id": "btnDriver",
+     "how": "setup",
+     "navsDuring": 0
+    },
+    {
+     "id": "btnPassenger",
+     "how": "setup",
+     "navsDuring": 0
+    },
+    {
+     "id": "btnConductor",
+     "how": "setup",
+     "navsDuring": 0
+    },
+    {
+     "id": "btnDispatcher",
+     "how": "setup",
+     "navsDuring": 0
+    },
+    {
+     "id": "btnCareer",
+     "how": "careerScreen",
+     "navsDuring": 0
+    },
+    {
+     "id": "btnCompany",
+     "how": "companyScreen",
+     "navsDuring": 0
+    },
+    {
+     "id": "btnMp",
+     "how": "mpScreen",
+     "navsDuring": 0
+    },
+    {
+     "id": "btnChallenges",
+     "how": "p3Screen",
+     "navsDuring": 0
+    },
+    {
+     "id": "btnRandom",
+     "how": "loading",
+     "navsDuring": 0
+    },
+    {
+     "id": "btnPlanner",
+     "how": "p3Screen",
+     "navsDuring": 0
+    },
+    {
+     "id": "btnMap",
+     "how": "map",
+     "navsDuring": 0
+    },
+    {
+     "id": "btnCollection",
+     "how": "collection",
+     "navsDuring": 0
+    },
+    {
+     "id": "btnTutorial",
+     "how": "loading",
+     "navsDuring": 0
+    },
+    {
+     "id": "btnScenEd",
+     "how": "p3Screen",
+     "navsDuring": 0
+    },
+    {
+     "id": "btnLivEd",
+     "how": "p3Screen",
+     "navsDuring": 0
+    },
+    {
+     "id": "btnSettings",
+     "how": "settingsScreen",
+     "navsDuring": 0
+    },
+    {
+     "id": "btnPacks",
+     "how": "packsScreen",
+     "navsDuring": 0
+    },
+    {
+     "id": "btnDiag",
+     "how": "modal",
+     "navsDuring": 0
+    }
+   ],
+   "cloudConflicts": 1,
+   "dead": [],
+   "pass": false,
+   "pageErrors": []
+  },
+  {
+   "engine": "webkit",
+   "browser": "26.6",
+   "gate": "al ingelogd",
+   "ready": {
+    "ok": true,
+    "ms": 2599,
+    "boot": {
+     "ready": true,
+     "failed": null
+    },
+    "app": true
+   },
+   "menu": {
+    "version": "10.0.2",
+    "code": "10.0.2",
+    "n": 21,
+    "empty": [],
+    "noHandler": [],
+    "sw": "/play/sw.js?v=10.0.2"
+   },
+   "lost": [],
+   "changedByGame": [
+    "rw.cloud.meta",
+    "rw.route",
+    "rw.online.grace",
+    "rw.cloud.localBackup"
+   ],
+   "caches": [
+    "rw-packs-v2"
+   ],
+   "pakket": "{\"pakket\":1}",
+   "clicks": [
+    {
+     "id": "btnNew",
+     "how": "setup",
+     "navsDuring": 0
+    },
+    {
+     "id": "btnFree",
+     "how": "setup",
+     "navsDuring": 0
+    },
+    {
+     "id": "btnDriver",
+     "how": "setup",
+     "navsDuring": 0
+    },
+    {
+     "id": "btnPassenger",
+     "how": "setup",
+     "navsDuring": 0
+    },
+    {
+     "id": "btnConductor",
+     "how": "setup",
+     "navsDuring": 0
+    },
+    {
+     "id": "btnDispatcher",
+     "how": "setup",
+     "navsDuring": 0
+    },
+    {
+     "id": "btnCareer",
+     "how": "careerScreen",
+     "navsDuring": 0
+    },
+    {
+     "id": "btnCompany",
+     "how": "companyScreen",
+     "navsDuring": 0
+    },
+    {
+     "id": "btnMp",
+     "how": "mpScreen",
+     "navsDuring": 0
+    },
+    {
+     "id": "btnChallenges",
+     "how": "p3Screen",
+     "navsDuring": 0
+    },
+    {
+     "id": "btnRandom",
+     "how": "loading",
+     "navsDuring": 0
+    },
+    {
+     "id": "btnPlanner",
+     "how": "p3Screen",
+     "navsDuring": 0
+    },
+    {
+     "id": "btnMap",
+     "how": "map",
+     "navsDuring": 0
+    },
+    {
+     "id": "btnCollection",
+     "how": "collection",
+     "navsDuring": 0
+    },
+    {
+     "id": "btnTutorial",
+     "how": "loading",
+     "navsDuring": 0
+    },
+    {
+     "id": "btnScenEd",
+     "how": "p3Screen",
+     "navsDuring": 0
+    },
+    {
+     "id": "btnLivEd",
+     "how": "p3Screen",
+     "navsDuring": 0
+    },
+    {
+     "id": "btnSettings",
+     "how": "settingsScreen",
+     "navsDuring": 0
+    },
+    {
+     "id": "btnPacks",
+     "how": "packsScreen",
+     "navsDuring": 0
+    },
+    {
+     "id": "btnDiag",
+     "how": "modal",
+     "navsDuring": 0
+    }
+   ],
+   "cloudConflicts": 1,
+   "dead": [],
+   "pass": true,
+   "pageErrors": [
+    "/localhost:8444/play/data/routes/brno-wien.json due to access control checks.",
+    "/localhost:8444/play/data/routes/hamburg-hannover.json due to access control checks."
+   ]
+  },
+  {
+   "engine": "firefox",
+   "browser": "155.0",
+   "gate": "al ingelogd",
+   "ready": {
+    "ok": true,
+    "ms": 1713,
+    "boot": {
+     "ready": true,
+     "failed": null
+    },
+    "app": true
+   },
+   "menu": {
+    "version": "10.0.2",
+    "code": "10.0.2",
+    "n": 21,
+    "empty": [],
+    "noHandler": [],
+    "sw": "/play/sw.js?v=10.0.2"
+   },
+   "lost": [],
+   "changedByGame": [
+    "rw.online.grace",
+    "rw.route",
+    "rw.cloud.meta",
+    "rw.cloud.localBackup"
+   ],
+   "caches": [
+    "rw-packs-v2"
+   ],
+   "pakket": "{\"pakket\":1}",
+   "clicks": [
+    {
+     "id": "btnNew",
+     "how": "setup",
+     "navsDuring": 0
+    },
+    {
+     "id": "btnFree",
+     "how": "setup",
+     "navsDuring": 0
+    },
+    {
+     "id": "btnDriver",
+     "how": "setup",
+     "navsDuring": 0
+    },
+    {
+     "id": "btnPassenger",
+     "how": "setup",
+     "navsDuring": 0
+    },
+    {
+     "id": "btnConductor",
+     "how": "setup",
+     "navsDuring": 0
+    },
+    {
+     "id": "btnDispatcher",
+     "how": "setup",
+     "navsDuring": 0
+    },
+    {
+     "id": "btnCareer",
+     "how": "careerScreen",
+     "navsDuring": 0
+    },
+    {
+     "id": "btnCompany",
+     "how": "companyScreen",
+     "navsDuring": 0
+    },
+    {
+     "id": "btnMp",
+     "how": "mpScreen",
+     "navsDuring": 0
+    },
+    {
+     "id": "btnChallenges",
+     "how": "p3Screen",
+     "navsDuring": 0
+    },
+    {
+     "id": "btnRandom",
+     "how": "loading",
+     "navsDuring": 0
+    },
+    {
+     "id": "btnPlanner",
+     "how": "p3Screen",
+     "navsDuring": 0
+    },
+    {
+     "id": "btnMap",
+     "how": "map",
+     "navsDuring": 0
+    },
+    {
+     "id": "btnCollection",
+     "how": "collection",
+     "navsDuring": 0
+    },
+    {
+     "id": "btnTutorial",
+     "how": "loading",
+     "navsDuring": 0
+    },
+    {
+     "id": "btnScenEd",
+     "how": "p3Screen",
+     "navsDuring": 0
+    },
+    {
+     "id": "btnLivEd",
+     "how": "p3Screen",
+     "navsDuring": 0
+    },
+    {
+     "id": "btnSettings",
+     "how": "settingsScreen",
+     "navsDuring": 0
+    },
+    {
+     "id": "btnPacks",
+     "how": "packsScreen",
+     "navsDuring": 0
+    },
+    {
+     "id": "btnDiag",
+     "how": "modal",
+     "navsDuring": 0
+    }
+   ],
+   "cloudConflicts": 1,
+   "dead": [],
+   "pass": true,
+   "pageErrors": []
+  }
+ ]
+}
