@@ -979,6 +979,16 @@
   "meanKmh": 177,
   "osmPct": 0
  },
+ "lorraine-strasbourg": {
+  "km": 140.8,
+  "changes": 35,
+  "perHundredKm": 24.9,
+  "zonesUnder1km": 20,
+  "belowNominalPct": 15.5,
+  "idealMin": 34.5,
+  "meanKmh": 245,
+  "osmPct": 96.3
+ },
  "luxembourg-metz": {
   "km": 67.2,
   "changes": 39,
@@ -1598,6 +1608,16 @@
   "idealMin": 41.5,
   "meanKmh": 157,
   "osmPct": 0
+ },
+ "strasbourg-karlsruhe": {
+  "km": 86.5,
+  "changes": 27,
+  "perHundredKm": 31.2,
+  "zonesUnder1km": 15,
+  "belowNominalPct": 96.9,
+  "idealMin": 40.7,
+  "meanKmh": 128,
+  "osmPct": 96.7
  },
  "stuttgart-singen": {
   "km": 169.8,

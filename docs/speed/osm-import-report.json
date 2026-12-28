@@ -1,7 +1,12 @@
 {
- "figueres-barcelona": {
-  "ways": 467,
-  "zones": 25,
-  "coveragePct": 72.7
+ "lorraine-strasbourg": {
+  "ways": 566,
+  "zones": 10,
+  "coveragePct": 96.3
+ },
+ "strasbourg-karlsruhe": {
+  "ways": 807,
+  "zones": 33,
+  "coveragePct": 96.7
  }
 }
