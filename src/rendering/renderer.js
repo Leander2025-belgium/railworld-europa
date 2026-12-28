@@ -1,5 +1,6 @@
 // Renderer: WebGL2 + HDR-pijplijn (MSAA-rendertarget, GTAO, bloom, SMAA, kleurcorrectie), lucht, zon, omgevingsbelichting.
 import * as THREE from 'three';
+import { enableShadowLayer } from './shadowProxy.js';
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
@@ -115,7 +116,7 @@ export class Renderer {
     // licht
     this.hemi = new THREE.HemisphereLight(0xcfe3ff, 0x5d6b3c, 0.9); this.scene.add(this.hemi);
     this.sun = new THREE.DirectionalLight(0xffffff, 3); this.sun.castShadow = true; this.scene.add(this.sun); this.scene.add(this.sun.target);
-    this.sun.shadow.bias = -0.0003; this.sun.shadow.normalBias = 0.04;
+    this.sun.shadow.bias = -0.0003; this.sun.shadow.normalBias = 0.04; enableShadowLayer(this.sun); /* 10.1 schaduwproxy's */
     // lucht
     this.skyU = { sunDir: { value: new THREE.Vector3(0.3, 0.6, 0.2) }, sunColor: { value: new THREE.Color(1, 0.95, 0.85) }, zenith: { value: new THREE.Color() }, horizon: { value: new THREE.Color() }, groundCol: { value: new THREE.Color(0x404535) }, cloudCol: { value: new THREE.Color(1, 1, 1) }, cloudCover: { value: 0.35 }, time: { value: 0 }, night: { value: 0 }, moonPhase: { value: 0.5 }, sunSize: { value: 0.00025 }, haze: { value: 0.3 } };
     Object.assign(this.skyU, { uSkyR0: { value: new THREE.Vector3(1, 0, 0) }, uSkyR1: { value: new THREE.Vector3(0, 1, 0) }, uSkyR2: { value: new THREE.Vector3(0, 0, 1) }, moonDir: { value: new THREE.Vector3(0, -1, 0) }, moonSun: { value: new THREE.Vector3(0, 1, 0) }, moonIllum: { value: 0 } }); // 10.0 nachthemel
@@ -144,7 +145,13 @@ export class Renderer {
       { const rp = new RenderPass(this.scene, this.camera), rr = rp.render.bind(rp); rp.render = (ren, wb, rb, dt, mask) => { this.sceneDepth = rb.depthTexture; rr(ren, wb, rb, dt, mask); }; c.addPass(rp); } // 10.0: diepte van de scène vastleggen (de buffers wisselen per pass)
       if (taa) { this.taa = new TAAPass(() => this.sceneDepth); c.addPass(this.taa); this.taaSt = { pass: this.taa }; } else { this.taa = null; this.taaSt = null; } // 10.0 RC2: temporele AA (taa.js)
       if (p100) { const pp = new ShaderPass(POST100_GLSL), rd = pp.render.bind(pp); pp.render = (ren, wb, rb, dt, mask) => { pp.uniforms.tDepth.value = this.sceneDepth; rd(ren, wb, rb, dt, mask); }; this.p100 = pp; c.addPass(pp); } else this.p100 = null; // 10.0 natte reflecties + bewegingsonscherpte
-      if (g.gtao) { try { this.gtao = new GTAOPass(this.scene, this.camera, size.x, size.y); this.gtao.output = GTAOPass.OUTPUT.Default; this.gtao.blendIntensity = 0.85; this.gtao.updateGtaoMaterial({ radius: 0.9, distanceExponent: 1.5, thickness: 1.0, scale: 1.0 }); c.addPass(this.gtao); } catch (e) { console.warn('GTAO niet beschikbaar', e); } }
+      if (g.gtao) { try { this.gtao = new GTAOPass(this.scene, this.camera, size.x, size.y); this.gtao.output = GTAOPass.OUTPUT.Default; this.gtao.blendIntensity = 0.85; this.gtao.updateGtaoMaterial({ radius: 0.9, distanceExponent: 1.5, thickness: 1.0, scale: 1.0 });
+          // 10.1: diepte van de hoofdpass hergebruiken (normalen uit diepte, officiële GTAOPass-modus) i.p.v. de hele scène een tweede
+          // keer te tekenen met MeshNormalMaterial (≈ zelfde aantal draw calls als de hoofdpass). Alleen als die diepte bestaat.
+          if (rt.depthTexture) { const G = this.gtao, gr0 = G.render.bind(G); let cur = null;
+            G.render = (ren, wb, rb, dt, mask) => { const d = this.sceneDepth || rb.depthTexture; if (d && d !== cur) { if (cur === null) { G.setGBuffer(d); G.normalRenderTarget?.dispose(); } else { G.depthTexture = d; G.gtaoMaterial.uniforms.tDepth.value = d; G.pdMaterial.uniforms.tDepth.value = d; G.depthRenderMaterial.uniforms.tDepth.value = d; } cur = d; } gr0(ren, wb, rb, dt, mask); };
+            this.gtaoReuseDepth = true; }
+          c.addPass(this.gtao); } catch (e) { console.warn('GTAO niet beschikbaar', e); } }
       if (gr) { const gp = new ShaderPass(GODRAY_GLSL); const rd = gp.render.bind(gp); gp.render = (ren, wb, rb, dt, mask) => { gp.uniforms.tDepth.value = this.sceneDepth || rb.depthTexture; rd(ren, wb, rb, dt, mask); }; this.godray = gp; c.addPass(gp); } else this.godray = null; // 9.0 lichtstralen
       if (g.bloom) { this.bloom = new UnrealBloomPass(new THREE.Vector2(size.x / 2, size.y / 2), 0.22, 0.45, 0.93); c.addPass(this.bloom);
         const hp = this.bloom.materialHighPassFilter; hp.uniforms.maxLum = { value: 1e4 }; /* 9.6.2: HDR-grens van de bloom-invoer (zie bloomCap) */

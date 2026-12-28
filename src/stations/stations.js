@@ -1,6 +1,7 @@
 // Stations: perrons, overkappingen, toegang (onderdoorgang of Wandelhalle), stationsgebouwen, winkels, automaten,
 // vertrekborden, liften — met loopruimte (vloeren/botsingen) en een navigatienetwerk voor AI-reizigers.
 // Lokaal stelsel: x langs het spoor (+s), z = zijrichting (lat), y = hoogte t.o.v. spoorstaaf.
+import { buildShadowProxies } from '../rendering/shadowProxy.js';
 import { platformDetails } from './details50.js';
 import * as THREE from 'three';
 import { Batch, boxByMat } from '../rendering/geo.js';
@@ -44,7 +45,7 @@ export class StationView {
     this.B = new Batch(); this.vert = new Vertical(this); this.A = W.assets || null; this.slots = new Map(); this.walkers = []; this.animInst = [];
     this.buildPlatforms(); this.buildAccess(); this.buildBuilding(); this.buildFurniture(); if (this.landmark) buildConcourse(this); // 8.0: Grand Station-hal met galerij
     if (this.landmark) { try { this.landmarkGroup = this.landmark.build(this); } catch (e) { console.warn('landmark ' + st.id, e); } }
-    this.B.build(this.group);
+    buildShadowProxies(this.group, { meshes: this.B.build(this.group) }); // 10.1: statische stationsbatch → schaduwproxy's
     this.group.traverse(o => { if (o.isMesh) { o.receiveShadow = true; } });
     if (this.A) { this.buildSquare(); this.assetsReady = this.placeAssets(); }
     finalizeWalk(this); // 8.1: centrale toegankelijkheid (maaiveld, trapgaten, ruimtelijke index)
@@ -141,10 +142,11 @@ export class StationView {
     }
   }
   trackSign(no, x, z, sg) {
-    const g = new THREE.Group(); g.position.set(x, PH, z); this.group.add(g);
     this.B.cyl(mat('galv'), x, PH + 1.5, z, 0.06, 0.06, 3.0, 8); // 10.0: mast in de stationsbatch (geen eigen draw call)
-    const t = textTexture(String(no), { w: 256, h: 256, bg: '#0a3d91', fg: '#fff', size: 170 }); this.textures.push(t);
-    const fm = new THREE.MeshStandardMaterial({ map: t, emissive: 0xffffff, emissiveMap: t, emissiveIntensity: 0.2 }), box = boxByMat(0.06, 0.7, 0.7, [mat('dark'), mat('dark'), mat('dark'), mat('dark'), fm, fm]); box.position.y = 3.2; box.rotation.y = Math.PI / 2; g.add(box);
+    const TM = this._trackMats ||= new Map(); /* 10.1: één textuur/materiaal per spoornummer (was: per bord) */
+    if (!TM.has(String(no))) { const t = textTexture(String(no), { w: 256, h: 256, bg: '#0a3d91', fg: '#fff', size: 170 }); this.textures.push(t); TM.set(String(no), new THREE.MeshStandardMaterial({ map: t, emissive: 0xffffff, emissiveMap: t, emissiveIntensity: 0.2 })); }
+    const fm = TM.get(String(no)); /* 10.1: zijkanten in de stationsbatch, twee gezichten één draw call */
+    this.B.boxSides([mat('dark'), mat('dark'), mat('dark'), mat('dark'), fm, fm], x, PH + 3.2, z, 0.06, 0.7, 0.7, Math.PI / 2);
   }
   dsa(tr, x, z, sg) { // dynamische perronaanwijzer (vertrekinformatie per spoor)
     const cv = document.createElement('canvas'); cv.width = 1024; cv.height = 200; const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace; this.textures.push(tex);
@@ -354,7 +356,9 @@ export class StationView {
       // banken, lampen, naamborden, afvalbakken, klokken, infozuil
       for (let x = -L / 2 + 25; x < L / 2 - 20; x += 32) { if (Math.abs(x + 24) < 9 && this.style.access === 'under') continue; if (this.A) this.slot('bench', x, PH, zc, Math.PI / 2); else { B.box(mat('wood'), x, PH + 0.45, zc, 2.0, 0.08, 0.5); B.box(mat('galv'), x, PH + 0.22, zc, 0.1, 0.44, 0.4); } this.block(x - 1, x + 1, zc - 0.3, zc + 0.3, PH, PH + 0.5, 'bench'); }
       for (let x = -L / 2 + 12; x < L / 2 - 8; x += 28) { if (style === 'hall') break; B.cyl(mat('galv'), x, PH + 2.5, zc + w * 0.3, 0.06, 0.08, 5, 8); B.box(emissiveMat(0xfff0d0, 2.5), x, PH + 5.0, zc + w * 0.3, 0.6, 0.12, 0.3); }
-      for (let x = -L / 2 + 18; x < L / 2 - 15; x += 55) { const nameT = textTexture(st.name, { w: 1024, h: 180, bg: '#0a3d91', fg: '#fff', size: 100, border: '#fff', bw: 8 }); this.textures.push(nameT); for (const zz of [zc - w * 0.32, zc + w * 0.32]) { const nm = new THREE.MeshStandardMaterial({ map: nameT }), b = boxByMat(3.2, 0.56, 0.06, [mat('dark'), mat('dark'), mat('dark'), mat('dark'), nm, nm]); b.position.set(x + 6, PH + 2.9, zz); this.group.add(b); B.cyl(mat('galv'), x + 4.6, PH + 1.5, zz, 0.05, 0.05, 3, 6); B.cyl(mat('galv'), x + 7.4, PH + 1.5, zz, 0.05, 0.05, 3, 6); } }
+      for (let x = -L / 2 + 18; x < L / 2 - 15; x += 55) { /* 10.1: één naamtextuur en -materiaal per station (was: nieuwe textuur + materiaal per bord) en de borden in de stationsbatch */
+        if (!this._nameMat) { const nameT = textTexture(st.name, { w: 1024, h: 180, bg: '#0a3d91', fg: '#fff', size: 100, border: '#fff', bw: 8 }); this.textures.push(nameT); this._nameMat = new THREE.MeshStandardMaterial({ map: nameT }); }
+        for (const zz of [zc - w * 0.32, zc + w * 0.32]) { const nm = this._nameMat; B.boxSides([mat('dark'), mat('dark'), mat('dark'), mat('dark'), nm, nm], x + 6, PH + 2.9, zz, 3.2, 0.56, 0.06); B.cyl(mat('galv'), x + 4.6, PH + 1.5, zz, 0.05, 0.05, 3, 6); B.cyl(mat('galv'), x + 7.4, PH + 1.5, zz, 0.05, 0.05, 3, 6); } }
       for (let x = -L / 2 + 40; x < L / 2; x += 70) { if (this.A) this.slot('bin_sorting', x + 3, PH, zc - 0.9, Math.PI / 2); else B.cyl(colorMat(0x5a5a5a, 0.5, 0.6), x + 3, PH + 0.45, zc - 0.9, 0.22, 0.22, 0.9, 10); }
       if (this.A) { // 5.0: echte assets op het perron (instanced + LOD)
         for (const x of [-L / 2 + 6, L / 2 - 6]) this.slot('planter', x, PH, zc, 0);

@@ -40,6 +40,10 @@ export class Batch {
   add(mat, geo) { if (!geo) return; if (!this.m.has(mat)) this.m.set(mat, []); this.m.get(mat).push(geo); }
   box(mat, cx, cy, cz, sx, sy, sz, yaw = 0, rx = 0, rz = 0) { const g = new THREE.BoxGeometry(sx, sy, sz); if (rx || rz) g.applyQuaternion(new THREE.Quaternion().setFromEuler(new THREE.Euler(rx, 0, rz))); if (yaw) g.rotateY(yaw); g.translate(cx, cy, cz); this.add(mat, g); return g; }
   beam(mat, a, b, t, t2) { const A = new THREE.Vector3(...a), B = new THREE.Vector3(...b); const d = B.clone().sub(A), len = d.length(); const g = new THREE.BoxGeometry(len, t, t2 ?? t); g.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(1, 0, 0), d.normalize())); g.translate((A.x + B.x) / 2, (A.y + B.y) / 2, (A.z + B.z) / 2); this.add(mat, g); }
+  // 10.1: doos met een materiaal per zijde (volgorde +x,-x,+y,-y,+z,-z) in de batch: elke zijde komt bij de batch van haar materiaal
+  // (zelfde beeld als boxByMat, maar geen eigen mesh/draw calls per doos)
+  boxSides(mats, cx, cy, cz, sx, sy, sz, yaw = 0) { const g = new THREE.BoxGeometry(sx, sy, sz); if (yaw) g.rotateY(yaw); g.translate(cx, cy, cz); const idx = g.index.array;
+    for (const gr of g.groups) { const sub = new THREE.BufferGeometry(); for (const k of ['position', 'normal', 'uv']) sub.setAttribute(k, g.attributes[k]); sub.setIndex(Array.from(idx.subarray(gr.start, gr.start + gr.count))); this.add(mats[gr.materialIndex], sub); } }
   cyl(mat, cx, cy, cz, r0, r1, h, seg = 10, axis = 'y') { const g = new THREE.CylinderGeometry(r0, r1, h, seg); if (axis === 'x') g.rotateZ(Math.PI / 2); if (axis === 'z') g.rotateX(Math.PI / 2); g.translate(cx, cy, cz); this.add(mat, g); }
   build(parent, opts = {}) {
     const meshes = [];

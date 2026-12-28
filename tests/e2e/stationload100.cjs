@@ -7,6 +7,7 @@
 const { chromium } = require('playwright'); const { serve, BASE: B0, SECURE_BASE } = require('./serve.cjs'); const fs = require('fs');
 const RND = process.env.RENDERER || 'webgl2', BASE = RND === 'webgpu' ? SECURE_BASE : B0, OUT = process.argv[2] || 'stationload.json';
 (async () => {
+  const MEM = require('./procmem.cjs').sampler(1000); // 10.1: piek-PSS van alle browserprocessen
   const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', ...(RND === 'webgpu' ? ['--enable-unsafe-webgpu', '--use-webgpu-adapter=swiftshader'] : [])] });
   const ctx = await b.newContext({ viewport: { width: 1100, height: 640 } }); await serve(ctx, BASE);
   await ctx.addInitScript((x) => localStorage.setItem('tsd2.settings', JSON.stringify(x)), { profile: process.env.PROFILE || 'high', renderer: RND, lang: 'nl', voice: false, hud: 'off', tutorialSeen: true, dynRes: false, adaptive: false });
@@ -29,5 +30,8 @@ const RND = process.env.RENDERER || 'webgl2', BASE = RND === 'webgpu' ? SECURE_B
     const top = Object.entries(by).sort((a, b) => b[1].calls - a[1].calls).slice(0, 40).map(([k, v]) => ({ k, ...v, tris: Math.round(v.tris) }));
     const r = rep.results[0]; return { renderer: r.renderer, profile: r.profile, drawCalls: r.drawCalls, triangles: r.triangles, cpuMs: r.cpuMs, fps_swiftshader: r.stats.avgFps, heapMB: r.heapMB, deterministic: !!r.deterministic, poses: r.poses, visibleMeshes: meshes, top, detail: R_det };
   });
+  // 10.1: geheugen na geforceerde GC (rust) en piek over de hele run
+  try { const cdp = await ctx.newCDPSession(p); await cdp.send('HeapProfiler.collectGarbage'); await p.waitForTimeout(1500); const h = await cdp.send('Runtime.getHeapUsage'); R.heapAfterGcMB = Math.round(h.usedSize / 1048576); } catch { }
+  const M = MEM.stop(); R.pssPeakMB = M.peak; R.pssEndMB = M.last;
   R.errors = errs.slice(0, 5); fs.writeFileSync(OUT, JSON.stringify(R, null, 1)); console.log(JSON.stringify({ ...R, top: R.top.slice(0, 15) }, null, 1)); await b.close();
 })();

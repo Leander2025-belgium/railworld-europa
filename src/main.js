@@ -1,4 +1,5 @@
 import { memProfile, memProfileId, raisePressure, relaxPressure } from './core/memory.js';
+import { autoQuality, newAQState } from './core/autoQuality.js';
 import { recent, rideSummary } from './ui/recent.js';
 import { TrafficControl } from './traffic/control100.js';
 import { earn as earnWage } from './gameplay/economy.js';
@@ -170,13 +171,9 @@ class App {
     requestAnimationFrame(f);
   }
   // 7.0: dynamische resolutie op basis van gemeten frametijden (geen temperatuur: die is in de browser niet betrouwbaar leesbaar)
-  dynRes(g, dt, cap) { // 7.0 resolutie + 8.0 kwaliteitstrappen met hysterese (eerst resolutie, dan pas detail; terug omhoog pas na lange rustige periode)
-    const D = this._dr || (this._dr = { ema: 1 / 60, t: 0, n: 0, slow: 0, fast: 0 }); D.ema += (dt - D.ema) * 0.05; D.t += dt; D.n++;
-    if (settings.dynRes === false || !g.r?.setResScale || D.t < 1.0 || D.n < 20) return; const target = 1 / Math.min(cap || 60, 60), sc = g.r.resScale || 1; const win = D.t; D.t = 0; D.n = 0;
-    if (D.ema > target * 1.2) g.r.setResScale(sc - 0.1); else if (D.ema < target * 0.8 && sc < 1) g.r.setResScale(sc + 0.05);
-    if (settings.adaptive === false) return;
-    D.slow = D.ema > target * 1.25 && (g.r.resScale || 1) <= 0.61 ? D.slow + win : 0; D.fast = D.ema < target * 0.7 && (g.r.resScale || 1) >= 0.99 ? D.fast + win : 0;
-    let L = ADAPT.level; if (D.slow > 4 && L < 3) { L++; D.slow = 0; } else if (D.fast > 12 && L > 0) { L--; D.fast = 0; }
+  dynRes(g, dt, cap) { // 7.0 resolutie + 8.0 kwaliteitstrappen met hysterese; 10.1: logica in core/autoQuality.js (getest)
+    const D = this._dr || (this._dr = newAQState()); const r = g.r;
+    const L = autoQuality(D, dt, cap, { res: () => r?.resScale || 1, setRes: r?.setResScale ? (f) => r.setResScale(f) : null, level: ADAPT.level, dynRes: settings.dynRes, adaptive: settings.adaptive });
     if (L !== ADAPT.level) { ADAPT.level = L; g.adaptLevel = L; g.r.applyProfile(); }
   }
   // 9.8 Performance 4.0: geheugenbeheer – bij overschrijding van het budget eerst ongebruikte opnames vrijgeven, dan één kwaliteitstrap omlaag

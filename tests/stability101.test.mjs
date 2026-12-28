@@ -52,3 +52,23 @@ test('10.1 benchmark: soort rendering wordt herkend en het rapport scheidt echte
   assert.doesNotMatch(R.toMarkdown(R.summarize([{ file: 'a', rep: mk('google swiftshader', 1) }])), /## echte GPU/);
   assert.match(R.toMarkdown(R.summarize([{ file: 'a', rep: mk('google swiftshader', 1) }])), /geen metingen op echte hardware/);
 });
+
+// 10.1 F1.3: automatische kwaliteitsaanpassing op basis van frametijd
+import { autoQuality, newAQState } from '../src/core/autoQuality.js';
+function simAQ(frames, dtOf, { level = 0, res = 1, cap = 60, adaptive = true } = {}) {
+  const D = newAQState(), R = { s: res }, io = { res: () => R.s, setRes: (f) => { f = Math.max(0.5, Math.min(1, f)); if (Math.abs(f - R.s) >= 0.02) R.s = f; }, level, dynRes: true, adaptive };
+  const log = []; let t = 0; for (let i = 0; i < frames; i++) { const dt = dtOf(t); t += dt; io.level = autoQuality(D, dt, cap, io); log.push([t, R.s, io.level]); }
+  return { res: R.s, level: io.level, log };
+}
+test('autoQuality: aanhoudend trage frames → eerst resolutie omlaag, daarna pas een kwaliteitstrap', () => {
+  const r = simAQ(30 * 20, () => 1 / 30); // 20 s aan 30 fps tegen een doel van 60
+  const firstLevel = r.log.find(x => x[2] > 0); const resAtFirstLevel = firstLevel?.[1];
+  assert.ok(firstLevel, 'kwaliteitstrap verlaagd'); assert.ok(resAtFirstLevel <= 0.61, 'pas op minimale resolutie (' + resAtFirstLevel + ')');
+  assert.ok(r.log.find(x => x[1] < 1)[0] < firstLevel[0], 'resolutie zakt vóór de kwaliteitstrap'); assert.ok(r.level <= 3);
+});
+test('autoQuality: snelle frames herstellen resolutie en (na lange rust) kwaliteit; korte pieken veranderen niets', () => {
+  const up = simAQ(120 * 40, () => 1 / 120, { level: 2, res: 0.5 }); assert.equal(up.res, 1); assert.ok(up.level < 2, 'kwaliteit terug omhoog na rust');
+  const firstUp = up.log.find(x => x[2] < 2); const resFull = up.log.find(x => x[1] >= 0.99); assert.ok(resFull[0] <= firstUp[0], 'eerst volle resolutie, dan kwaliteit');
+  const spike = simAQ(60 * 10, (t) => (Math.floor(t * 10) % 50 === 0 ? 1 / 20 : 1 / 60)); assert.equal(spike.level, 0); assert.equal(spike.res, 1);
+  const off = simAQ(30 * 20, () => 1 / 30, { adaptive: false }); assert.equal(off.level, 0, 'adaptief uit: alleen resolutie');
+});

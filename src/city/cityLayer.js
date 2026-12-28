@@ -7,6 +7,8 @@ import { _t } from '../core/i18n.js';
 import * as THREE from 'three';
 import { CELL, loadCity, pointInPoly, distToSeg, CAR_ROADS, dropCity } from './cityData.js';
 import { memProfile } from '../core/memory.js';
+import { freeAfterUpload } from '../rendering/gpuOnly.js';
+import { buildShadowProxies } from '../rendering/shadowProxy.js';
 import { Acc, buildDetailed, buildSimple, profile, CITY_STYLE, setLod1Night, l1Remap, setSubVisible } from './architecture.js';
 import { buildStreets, buildGround, buildSea, nearestRoadIn, SEA_T } from './streets.js';
 import { buildFurniture, cityTrees, setSignals } from './furniture.js';
@@ -138,7 +140,7 @@ export class CityLayer {
       const T = this.stats.stage ||= {}; const tm = (k, t) => { const d = performance.now() - t; if (d > (T[k] || 0)) T[k] = Math.round(d); };
       let ts = performance.now(); buildGround(acc, city, c, ctx, lod, this.W.lc, this.W.terrain); tm('ground' + lod, ts); yield; ts = performance.now(); nr += buildStreets(acc, city, c, ctx, lod).roads; tm('streets' + lod, ts); yield; ts = performance.now(); nf += buildFurniture(acc, city, c, ctx, lod); tm('furn' + lod, ts); yield;
       if (gfx().trees > 0.1) for (const t of cityTrees(c, ctx)) trees.push({ ...t, x: t.x - bx, z: t.z - bz, sub: subOf(c) }); }
-    { const ts = performance.now(); acc.build(group); const d = performance.now() - ts, T = this.stats.stage ||= {}; if (d > (T['acc' + lod] || 0)) T['acc' + lod] = Math.round(d); } yield; const disp = [];
+    { const ts = performance.now(); acc.build(group); buildShadowProxies(group); /* 10.1: één schaduw-draw-call per zijde i.p.v. één per materiaal */ for (const o of group.children) if (o.isMesh && !o.isInstancedMesh && o.geometry?.userData.owned) freeAfterUpload(o.geometry); /* 10.1: stadsgeometrie wordt nooit geraycast → CPU-kopie weg na upload */ const d = performance.now() - ts, T = this.stats.stage ||= {}; if (d > (T['acc' + lod] || 0)) T['acc' + lod] = Math.round(d); } yield; const disp = [];
     if (trees.length) { const ims = buildTreeInstances(treeLibrary(this.world.r.renderer, this.world.season), trees, lod ? 2 : 0, group, disp); if (lod) for (const im of ims) { const sub = new Uint8Array(im.count), M0 = im.instanceMatrix.array.slice(); const e = new THREE.Matrix4(); for (let i = 0; i < im.count; i++) { im.getMatrixAt(i, e); sub[i] = subAt(e.elements[12], e.elements[14]); } im.userData.sub = sub; im.userData.M0 = M0; } }
     if (u.dead) { u.group = group; this.release(u); return; }
     this.world.scene.add(group); anchor(group, bx, bz);

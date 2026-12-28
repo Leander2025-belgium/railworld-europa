@@ -1,5 +1,6 @@
 // Spoorinfrastructuur per chunk: ballastbed, dwarsliggers, rails, wissels, kabelgoten, bovenleiding,
 // seinen per land (Ks/Zs3 in DE, ÖBB, Signal L, NMBS, ProRail, SNCF-cible, Banedanmark), voorseinen, PZB-magneten/krokodillen/balises, Lf 6/Lf 7-borden, hectometerpaaltjes, geluidsschermen.
+import { buildShadowProxies } from '../rendering/shadowProxy.js';
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { sweep, PROFILE, Batch } from '../rendering/geo.js';
@@ -256,7 +257,7 @@ export function buildTrackChunk(W, ch, group, dyn) {
     Bn.add(mat('noiseWall100'), sweep(R, base, nb.side > 0 ? [[-0.12, -0.6], [-0.12, 2.6], [0.12, 2.6], [0.12, -0.6]] : [[0.12, -0.6], [0.12, 2.6], [-0.12, 2.6], [-0.12, -0.6]], lat, lo, hi, 4, 4, { uAlong: true }));
     for (let s = Math.ceil(lo / 4) * 4; s < hi; s += 4) { const p = R.pos(s, lat(s) - nb.side * 0.15, 1.1, {}); Bn.box(colorMat(0x5b6460, 0.55, 0.55), p.x - base.x, p.y, p.z - base.z, 0.16, 3.6, 0.16, R.heading(s)); } // HEA-staanders om de 4 m
   }
-  B.build(group); Bn.build(group);
+  buildShadowProxies(group, { meshes: B.build(group), cell: 160 }); Bn.build(group); /* 10.1: statische spoorbatch → schaduwproxy's */
 }
 function buildSignal(W, sg, base, B, group, dyn) {
   const R = W.route; const d = sg.dir; const trLat = sg.kind === 'exit' ? sg.track.lat : d * MAIN_LAT;

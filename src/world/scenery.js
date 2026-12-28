@@ -1,4 +1,5 @@
 // Kunstwerken en omgeving: spoorbruggen, viaducten, overwegen, rivieren, emplacementen, windturbines.
+import { buildShadowProxies } from '../rendering/shadowProxy.js';
 import * as THREE from 'three';
 import { Batch } from '../rendering/geo.js';
 import { mat, colorMat, emissiveMat } from '../rendering/materials.js';
@@ -38,7 +39,7 @@ export function buildScenery(W, ch, group, dyn) {
   if (!R.dem && ch.s0 > 30000 && ch.s0 < 160000 && rnd() < 0.22) {
     const side = rnd() < 0.5 ? -1 : 1, cov = side > 0 ? ch.covR : ch.covL; if (cov > 700) { const lat = side * (600 + rnd() * (cov - 650)); const p = ch.sample(ch.s0 + rnd() * 400, lat); if (p) dyn.turbines.push(buildTurbine(p, group)); }
   }
-  B.build(group);
+  buildShadowProxies(group, { meshes: B.build(group), cell: 160 }); /* 10.1: statische landschapsbatch → schaduwproxy's */
 }
 function buildRailBridge(W, c, base, B) {
   const R = W.route, len = c.width + 50, s0 = c.s - len / 2, s1 = c.s + len / 2, y0 = R.elev(c.s);
