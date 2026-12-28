@@ -106,3 +106,15 @@ test('route denhaag-gouda: Den Haag Centraal (kopstation) – Zoetermeer – Gou
   const idx = J('data/routes/index.json').routes.find(r => r.id === 'denhaag-gouda'); const T2 = J('data/trains.json').trains;
   for (const t of ['ns_virm', 'ns_icm', 'ns_sng', 'ns_slt']) assert.ok(compat(T2.find(x => x.id === t), idx).ok, t + ' toegelaten (1,5 kV DC, ATB)');
 });
+
+// 10.1: de doorgaande lijn van een reis draagt het product van de trein die ze rijdt (RC2: altijd 'EC', ook voor Eurostar/TGV/ICE)
+test('doorgaande reizen: productcode volgt de trein (Eurostar = EST, TGV, ICE, Railjet)', async () => {
+  const { throughProduct } = await import('../src/world/continental.js');
+  const fs = await import('fs'); const TR = new Map(JSON.parse(fs.readFileSync('data/trains.json', 'utf8')).trains.map(t => [t.id, t]));
+  const J = JSON.parse(fs.readFileSync('data/routes/journeys.json', 'utf8')).journeys; const P = (id) => { const j = J.find(x => x.id === id); return throughProduct(TR.get(j.defaultTrain), j.countries).product; };
+  assert.equal(P('reis:london-paris'), 'EST'); assert.equal(P('reis:amsterdam-london'), 'EST'); assert.equal(P('reis:paris-brussel'), 'EST');
+  assert.equal(P('reis:paris-montpellier'), 'TGV'); assert.equal(P('reis:paris-karlsruhe'), 'TGV'); assert.equal(P('reis:perpignan-barcelona'), 'TGV');
+  assert.equal(P('reis:frankfurt-muenchen'), 'ICE'); assert.equal(P('reis:muenchen-wien'), 'RJ'); assert.equal(P('reis:berlin-praha'), 'EC');
+  assert.equal(P('reis:oostende-knokke'), 'IC');
+  for (const j of J) { const p = throughProduct(TR.get(j.defaultTrain), j.countries); assert.ok(/^(EST|TGV|ICE|RJ|EC|IC|RE)$/.test(p.product), j.id + ' ' + p.product); }
+});

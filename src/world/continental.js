@@ -72,6 +72,17 @@ export function composeJourney(segs, meta = {}) {
     dem: { composite: true, parts },
   };
 }
+// 10.1: productcode van de doorgaande lijn volgens de trein die ze rijdt (vroeger altijd 'EC', ook voor Eurostar, TGV en ICE).
+// Alleen voor de doorgaande lijn; de segmentlijnen houden hun eigen product uit de routedienstregeling.
+export function throughProduct(train, countries = []) {
+  const id = String(train?.id || ''), fam = String(train?.family || '');
+  if (id === 'eurostar' || fam === 'velaro_e320') return { product: 'EST', label: 'Eurostar' };
+  if (fam.startsWith('tgv')) return { product: 'TGV', label: 'TGV' };
+  if (id.startsWith('ice') || fam.startsWith('ice')) return { product: 'ICE', label: 'ICE' };
+  if (id.includes('railjet')) return { product: 'RJ', label: 'Railjet' };
+  if (train?.cat === 'regional') return countries.length && countries.every(c => c === 'BE') ? { product: 'IC', label: 'InterCity' } : { product: 'RE', label: 'Regional-Express' };
+  return { product: 'EC', label: 'EuroCity' };
+}
 // dienstregeling van een reis: de lijnen van elk segment (haltes omgezet naar reis-id's) + één doorgaande lijn
 export function composeTimetable(journey, tts, opts = {}) {
   const idOf = new Map(); for (const st of journey.stations) idOf.set(st.seg + ':' + (st.id.includes(':') ? st.id.split(':').pop() : st.id), st.id);
@@ -85,7 +96,8 @@ export function composeTimetable(journey, tts, opts = {}) {
       // haltes staan al in rijvolgorde: alleen de richting keert om (9.7.1-fix: de lijst werd ook omgekeerd)
       if (inEntry && e.start === 'edge') delete e.start; if (inExit) { if (e.end === 'edge') delete e.end; e.noCont = true; } dirs.push(e); } if (dirs.length) lines.push({ ...L, id: journey.segments[k].id + ':' + L.id, dirs }); } });
   const big = journey.stations.filter(s => s.layout === 'hbf' || s.cat >= 3 || journey.segments.some(g => g.until === s.id)).map(s => s.id);
-  if (big.length >= 2 && (opts.trains || []).length) lines.unshift({ id: 'EC-reis', product: 'EC', label: 'EuroCity' /* productnaam, taalneutraal */, trains: opts.trains || [], every: 120, dwell: 120, freight: false, through: true,
+  const P = throughProduct(opts.train, opts.countries); // 10.1: product van de trein die de reis rijdt (Eurostar is geen EuroCity)
+  if (big.length >= 2 && (opts.trains || []).length) lines.unshift({ id: 'EC-reis', product: P.product, label: P.label /* productnaam, taalneutraal */, trains: opts.trains || [], every: 120, dwell: 120, freight: false, through: true,
     dirs: [{ dir: 1, first: '06:10', last: '20:10', stops: big, origin: journey.stations[0].name, dest: journey.stations[journey.stations.length - 1].name, num: 9100 }, { dir: -1, first: '06:40', last: '20:40', stops: big.slice().reverse(), origin: journey.stations[journey.stations.length - 1].name, dest: journey.stations[0].name, num: 9101 }] });
   return { routeId: journey.id, note: _t('Samengestelde dienstregeling (segmentlijnen + doorgaande lijn). Gegenereerd, geen officiële dienstregeling.'), lines };
 }

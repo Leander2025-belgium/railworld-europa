@@ -101,7 +101,7 @@ async function fetchRoute(id) {
   if (id.startsWith('reis:')) { // 6.0: doorlopende reis = één tracé over meerdere routebestanden (geen laadscherm of nieuwe wereld bij de grens)
     const J = DATA.journeys.find(j => j.id === id); if (!J) throw new Error(_t('onbekende reis') + ' ' + id);
     const segs = await Promise.all(J.segments.map(g => Promise.all([jget('data/routes/' + g.route + '.json'), jget('data/timetables/' + g.route + '.json').catch(() => null)])));
-    const route = composeJourney(J.segments.map((g, k) => ({ data: segs[k][0], from: g.from, to: g.to })), { id, name: J.name }); return [route, composeTimetable(route, segs.map(x => x[1]), { trains: [J.defaultTrain].filter(Boolean) })];
+    const route = composeJourney(J.segments.map((g, k) => ({ data: segs[k][0], from: g.from, to: g.to })), { id, name: J.name }); return [route, composeTimetable(route, segs.map(x => x[1]), { trains: [J.defaultTrain].filter(Boolean), train: DATA.trains?.trains?.find(t => t.id === J.defaultTrain), countries: J.countries || [] })];
   }
   return Promise.all([jget('data/routes/' + id + '.json'), jget('data/timetables/' + id + '.json')]);
 }
