@@ -1,0 +1,154 @@
+{
+ "base": "https://localhost:8444/play/",
+ "modules": 229,
+ "server": {
+  "login": 200,
+  "files": 229,
+  "status": {
+   "200": 226,
+   "404": 3
+  },
+  "bad": [
+   {
+    "f": "src/core/autoQuality.js",
+    "s": 404,
+    "ct": "text/html; charset=utf-8",
+    "b": 146
+   },
+   {
+    "f": "src/rendering/gpuOnly.js",
+    "s": 404,
+    "ct": "text/html; charset=utf-8",
+    "b": 146
+   },
+   {
+    "f": "src/rendering/shadowProxy.js",
+    "s": 404,
+    "ct": "text/html; charset=utf-8",
+    "b": 146
+   }
+  ],
+  "ok": false
+ },
+ "browsers": [
+  {
+   "engine": "webkit",
+   "q": "",
+   "ok": true,
+   "gate": "open",
+   "ready": true,
+   "failed": null,
+   "stage": "ready",
+   "pct": 100,
+   "codeFiles": 230,
+   "failedResources": [],
+   "moduleError": null,
+   "backend": null,
+   "buttons": 21,
+   "buttonsNoText": 0,
+   "buttonsNoHandler": 0,
+   "http4xx5xx": [],
+   "webgpuLoaded": []
+  },
+  {
+   "engine": "webkit",
+   "q": "?safe",
+   "ok": true,
+   "gate": "open",
+   "ready": true,
+   "failed": null,
+   "stage": "ready",
+   "pct": 100,
+   "codeFiles": 230,
+   "failedResources": [],
+   "moduleError": null,
+   "backend": null,
+   "buttons": 21,
+   "buttonsNoText": 0,
+   "buttonsNoHandler": 0,
+   "http4xx5xx": [],
+   "webgpuLoaded": []
+  },
+  {
+   "engine": "chromium",
+   "q": "",
+   "ok": true,
+   "gate": "open",
+   "ready": true,
+   "failed": null,
+   "stage": "ready",
+   "pct": 100,
+   "codeFiles": 230,
+   "failedResources": [],
+   "moduleError": null,
+   "backend": null,
+   "buttons": 21,
+   "buttonsNoText": 0,
+   "buttonsNoHandler": 0,
+   "http4xx5xx": [],
+   "webgpuLoaded": []
+  },
+  {
+   "engine": "chromium",
+   "q": "?safe",
+   "ok": true,
+   "gate": "open",
+   "ready": true,
+   "failed": null,
+   "stage": "ready",
+   "pct": 100,
+   "codeFiles": 230,
+   "failedResources": [],
+   "moduleError": null,
+   "backend": null,
+   "buttons": 21,
+   "buttonsNoText": 0,
+   "buttonsNoHandler": 0,
+   "http4xx5xx": [],
+   "webgpuLoaded": []
+  },
+  {
+   "engine": "firefox",
+   "q": "",
+   "ok": true,
+   "gate": "open",
+   "ready": true,
+   "failed": null,
+   "stage": "ready",
+   "pct": 100,
+   "codeFiles": 230,
+   "failedResources": [
+    "https://localhost:8444/favicon.ico (HTTP 404)"
+   ],
+   "moduleError": null,
+   "backend": null,
+   "buttons": 21,
+   "buttonsNoText": 0,
+   "buttonsNoHandler": 0,
+   "http4xx5xx": [],
+   "webgpuLoaded": []
+  },
+  {
+   "engine": "firefox",
+   "q": "?safe",
+   "ok": true,
+   "gate": "open",
+   "ready": true,
+   "failed": null,
+   "stage": "ready",
+   "pct": 100,
+   "codeFiles": 230,
+   "failedResources": [
+    "https://localhost:8444/favicon.ico (HTTP 404)"
+   ],
+   "moduleError": null,
+   "backend": null,
+   "buttons": 21,
+   "buttonsNoText": 0,
+   "buttonsNoHandler": 0,
+   "http4xx5xx": [],
+   "webgpuLoaded": []
+  }
+ ],
+ "pass": false
+}

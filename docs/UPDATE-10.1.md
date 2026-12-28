@@ -67,3 +67,25 @@ sudo /srv/railworld/scripts/rollback.sh --list
 sudo /srv/railworld/scripts/rollback.sh <release-id van 10.0.2>
 ```
 Er is geen migratie, dus de database blijft zoals ze is. Daarna opnieuw naar 10.1: stap 2 nogmaals.
+
+## 5. Zo is deze update getest (sandbox, niet je server)
+Docker-sandbox met dezelfde opbouw als productie (`/srv/railworld`, Docker Compose, PostgreSQL 16, nginx op 8094, API op 8095),
+daarvoor een HTTPS-proxy met **HTTP/2** (zelfondertekend certificaat), een bestaand testaccount met licentie, Cloud Save-ritten
+en bestaande browserprofielen (instellingen, pakketcache `rw-packs-v2`) uit 10.0.2. Resultaten:
+`docs/tests-10.1/sandbox-upgrade-1002-101/`.
+
+| Stap | Resultaat |
+|---|---|
+| `update.sh` 10.0.2 → 10.1.0 | rc 0; API meldt `10.1.0` |
+| Database vóór/na (gebruikers, licenties, saves, saveversies, instellingen, bestellingen, laatste migratie) | identiek: 102 / 102 / 102 / 973 / 11 / 40 / `007_admin_alerts.sql` |
+| nginx-configuratie, `docker-compose.yml` | ongewijzigd (lege diff, md5 gelijk); in `.env` verandert alleen `RELEASE_ID` |
+| HTTP/2-burst na update (inloggen, 229 codebestanden tegelijk, WebKit/Chromium/Firefox, normaal en `?safe`) | geslaagd, 229 × HTTP 200 |
+| Bestaande browserprofielen na update (`webupdate101`) | WebKit en Firefox geslaagd: niets verloren, pakketcache behouden, alle 20 menuknoppen werken, `sw.js?v=10.1.0`. Chromium: alles in orde behalve de service worker — Chromium weigert elke service worker bij het zelfondertekende testcertificaat (zelfde als bij 10.0.1 en 10.0.2; met een geldig certificaat via Cloudflare speelt dat niet) |
+| `rollback.sh` → 10.0.2 | rc 0; API `10.0.2`; HTTP/2-burst geslaagd (226 bestanden) |
+| Opnieuw `update.sh` → 10.1.0 | rc 0; HTTP/2-burst geslaagd |
+
+Opmerkingen:
+- Het aantal saveversies steeg tijdens de tests van 973 naar 975: de tests slaan zelf twee ritten op in de cloud.
+- De burst-test van 10.1 vóór de update gaf 3 × 404 op 10.0.2: die test vraagt ook de drie nieuwe codebestanden van 10.1
+  (`autoQuality.js`, `gpuOnly.js`, `shadowProxy.js`) op, die in 10.0.2 niet bestaan. Alle zes browserstarts waren in orde.
+- Niet getest: Cloudflare zelf, je echte certificaat en je echte gegevens. Daarom eerst de back-up in stap 1.

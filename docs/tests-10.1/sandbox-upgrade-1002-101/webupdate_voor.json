@@ -1,0 +1,100 @@
+{
+ "phase": "voor",
+ "when": "2026-12-28T22:30:40.761Z",
+ "base": "webinstallatie (nginx + API + HTTPS)",
+ "res": [
+  {
+   "engine": "chromium",
+   "browser": "158.0.8127.88",
+   "gate": "ingelogd",
+   "ready": {
+    "ok": true,
+    "ms": 13533,
+    "boot": {
+     "ready": true,
+     "failed": null
+    },
+    "app": true
+   },
+   "menu": {
+    "version": "10.0.2",
+    "code": "10.0.2",
+    "n": 21,
+    "empty": [],
+    "noHandler": [],
+    "sw": null
+   },
+   "seeded": {
+    "caches": [
+     "rw-packs-v2",
+     "rw-packs-v1"
+    ],
+    "lsKeys": 7
+   },
+   "pass": true,
+   "pageErrors": []
+  },
+  {
+   "engine": "webkit",
+   "browser": "26.6",
+   "gate": "ingelogd",
+   "ready": {
+    "ok": true,
+    "ms": 7411,
+    "boot": {
+     "ready": true,
+     "failed": null
+    },
+    "app": true
+   },
+   "menu": {
+    "version": "10.0.2",
+    "code": "10.0.2",
+    "n": 21,
+    "empty": [],
+    "noHandler": [],
+    "sw": "/play/sw.js?v=10.0.2"
+   },
+   "seeded": {
+    "caches": [
+     "rw-packs-v2",
+     "rw-packs-v1"
+    ],
+    "lsKeys": 7
+   },
+   "pass": true,
+   "pageErrors": []
+  },
+  {
+   "engine": "firefox",
+   "browser": "155.0",
+   "gate": "ingelogd",
+   "ready": {
+    "ok": true,
+    "ms": 3651,
+    "boot": {
+     "ready": true,
+     "failed": null
+    },
+    "app": true
+   },
+   "menu": {
+    "version": "10.0.2",
+    "code": "10.0.2",
+    "n": 21,
+    "empty": [],
+    "noHandler": [],
+    "sw": "/play/sw.js?v=10.0.2"
+   },
+   "seeded": {
+    "caches": [
+     "rw-packs-v2",
+     "rw-packs-v1"
+    ],
+    "lsKeys": 7
+   },
+   "pass": true,
+   "pageErrors": []
+  }
+ ]
+}

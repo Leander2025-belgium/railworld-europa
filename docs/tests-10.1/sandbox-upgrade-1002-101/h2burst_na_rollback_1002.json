@@ -1,0 +1,54 @@
+{
+ "base": "https://localhost:8444/play/",
+ "modules": 226,
+ "server": {
+  "login": 200,
+  "files": 226,
+  "status": {
+   "200": 226
+  },
+  "bad": [],
+  "ok": true
+ },
+ "browsers": [
+  {
+   "engine": "webkit",
+   "q": "",
+   "ok": true,
+   "gate": "open",
+   "ready": true,
+   "failed": null,
+   "stage": "ready",
+   "pct": 100,
+   "codeFiles": 230,
+   "failedResources": [],
+   "moduleError": null,
+   "backend": null,
+   "buttons": 21,
+   "buttonsNoText": 0,
+   "buttonsNoHandler": 0,
+   "http4xx5xx": [],
+   "webgpuLoaded": []
+  },
+  {
+   "engine": "webkit",
+   "q": "?safe",
+   "ok": true,
+   "gate": "open",
+   "ready": true,
+   "failed": null,
+   "stage": "ready",
+   "pct": 100,
+   "codeFiles": 230,
+   "failedResources": [],
+   "moduleError": null,
+   "backend": null,
+   "buttons": 21,
+   "buttonsNoText": 0,
+   "buttonsNoHandler": 0,
+   "http4xx5xx": [],
+   "webgpuLoaded": []
+  }
+ ],
+ "pass": true
+}

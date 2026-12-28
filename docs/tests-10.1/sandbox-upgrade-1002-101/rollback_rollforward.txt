@@ -1,0 +1,5 @@
+rollback rc=0 API: {"version":"10.0.2","component DB: 102|102|102|975|11|40|007_admin_alerts.sql
+rw_play-regels na rollback: 2
+h2burst na rollback (10.0.2) rc=0
+rollforward rc=0 API: {"version":"10.1.0","component DB: 102|102|102|975|11|40|007_admin_alerts.sql
+h2burst na rollforward (10.1) rc=0

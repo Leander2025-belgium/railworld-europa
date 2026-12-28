@@ -1,0 +1,13 @@
+h2burst voor rc=1
+DB voor:  102|102|102|973|11|40|007_admin_alerts.sql
+API voor: {"version":"10.0.2","component
+update.sh rc=0
+DB na:    102|102|102|973|11|40|007_admin_alerts.sql
+API na:   {"version":"10.1.0","component
+/srv/railworld/.env: FAILED
+/srv/railworld/config/nginx.conf: OK
+/srv/railworld/docker-compose.yml: OK
+md5sum: WARNING: 1 computed checksum did NOT match
+< RELEASE_ID=…
+> RELEASE_ID=…
+h2burst na rc=0
