@@ -4,6 +4,7 @@
 // Profielen: Low/Battery = procedureel (geen download), Medium = 1k, High/Ultra = 2k, Cinematic/Extreme/Foto = 4k (indien geïnstalleerd, anders 2k).
 import * as THREE from 'three';
 import { KTX2Loader } from 'three/addons/loaders/KTX2Loader.js';
+import { freeTexAfterUpload } from './gpuOnly.js';
 import { settings } from '../core/settings.js';
 
 const state = { res: 0, sets: new Map(), manifest: null, ready: false };
@@ -28,7 +29,7 @@ export const SCAN_FAIL = []; // 9.0 diagnose: fototexturen die niet geladen kond
 export function scanInfo() { return { ktx2: { ...KTX_STATE }, res: state.res, loaded: [...state.sets.keys()], failed: [...SCAN_FAIL], available: Object.keys(state.manifest?.materials || {}) }; }
 function load(url, srgb) { return new Promise((res, rej) => loader.load(url, t => { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8; if (srgb) t.colorSpace = THREE.SRGBColorSpace; res(t); }, undefined, rej)); }
 async function loadKtx(url, srgb) { const t = await ktx.loadAsync(url); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8; t.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace;
-  KTX_STATE.used++; KTX_STATE.format ??= t.format; return t; }
+  KTX_STATE.used++; KTX_STATE.format ??= t.format; return freeTexAfterUpload(t); } // 10.1: CPU-kopie weg na upload (per spel opnieuw geladen)
 // KTX2 als het manifest er een heeft en de loader werkt; anders (of bij fout) de JPG
 async function loadMap(rel, f, srgb, base) { if (ktx && f?.ktx2) { try { return await loadKtx(new URL(f.ktx2.path, base).href, srgb); } catch (e) { KTX_STATE.fallback++; KTX_STATE.error ??= e.message; } } return load(new URL(rel, base).href, srgb); }
 

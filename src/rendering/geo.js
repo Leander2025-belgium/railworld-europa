@@ -1,5 +1,5 @@
 // Geometrie-hulpmiddelen: profielen langs het spoor vegen, samenvoegen per materiaal, balken, daken.
-import { compactNormals } from './gpuOnly.js';
+import { compactNormals, freeAfterUpload } from './gpuOnly.js';
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 
@@ -54,7 +54,7 @@ export class Batch {
       const ok = clean.filter(g => { const a = g.attributes.position.array; for (let i = 0; i < a.length; i++) if (!Number.isFinite(a[i])) { NAN_DROPPED.n++; return false; } return true; }); // ongeldige maten (bijv. ontbrekende treinparameter) niet tekenen
       const merged = ok.length ? mergeGeometries(ok, false) : null; clean.forEach(g => g.dispose()); list.forEach(g => g.dispose());
       if (!merged) continue; merged.computeBoundingSphere();
-      if (opts.compact) compactNormals(merged); // 10.1: statische batches (station, landschap, spoor): Int8-normalen
+      if (opts.compact) compactNormals(merged); if (opts.free) freeAfterUpload(merged); /* 10.1: free = geen latere CPU-toegang (geen raycast) */ // 10.1: statische batches (station, landschap, spoor): Int8-normalen
       const mesh = new THREE.Mesh(merged, mat); mesh.castShadow = opts.cast ?? true; mesh.receiveShadow = opts.receive ?? true; parent.add(mesh); meshes.push(mesh);
     }
     this.m.clear(); return meshes;

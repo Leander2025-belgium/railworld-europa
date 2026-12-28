@@ -11,6 +11,7 @@ import { getSet } from '../rendering/textures.js';
 import { waterNormal } from '../rendering/water98.js';
 import { WIND } from './vegetation.js';
 import { scannedMaterial } from '../rendering/scanned.js';
+import { freeAfterUpload, compactNormals } from '../rendering/gpuOnly.js';
 import { lightVolumeGeometry, lightVolumeMaterial } from '../rendering/lightVolume.js'; // 10.0
 import { spawnRoadTraffic, ROAD_CLASS } from './roadTraffic.js';
 import { LC, regionOf } from './landcover.js';
@@ -266,6 +267,7 @@ export function buildOsmChunk(W, ch, group, dyn, opts = {}) {
   // watervlakken uit het raster (cellen van deze chunk, één cel verbreed; oever volgt het verlaagde terrein)
   out.water += waterCells(W, ch, A(M.water));
   for (const [mat, a] of acc) { dropNaN(a); if (!a.p.length) continue; const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(a.p.done(), 3)); g.setAttribute('normal', new THREE.BufferAttribute(a.n.done(), 3)); g.setAttribute('uv', new THREE.BufferAttribute(a.uv.done(), 2)); g.computeBoundingSphere();
+    freeAfterUpload(compactNormals(g)); // 10.1: statisch, nooit geraycast → Int8-normalen en geen CPU-kopie na upload
     const m = new THREE.Mesh(g, mat); m.castShadow = mat !== M.water && !acc.get(mat).flat && mat !== M.road && mat !== M.roadMinor && mat !== M.track && mat !== M.cycle; m.receiveShadow = true; m.name = 'osm'; group.add(m); }
   return out;
 }

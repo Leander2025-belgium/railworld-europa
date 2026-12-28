@@ -14,6 +14,11 @@ export function freeAfterUpload(geo) {
 export function uploadHookWebGPU(core) { const info = core?.info; if (!info?.createAttribute || info._rwHook) return; info._rwHook = true;
   for (const fn of ['createAttribute', 'createIndexAttribute']) { if (!info[fn]) continue; const orig = info[fn].bind(info);
     info[fn] = (a) => { orig(a); if (Object.prototype.hasOwnProperty.call(a, 'onUploadCallback')) a.onUploadCallback(); }; } }
+// 10.1 Memory: CPU-kopie van een GPU-gecomprimeerde textuur (KTX2: mipmaps[].data) vrijgeven zodra hij geüpload is. three
+// roept texture.onUpdate in beide renderers direct na de upload aan. Alleen voor texturen die per spel opnieuw geladen worden
+// en nooit opnieuw geüpload hoeven (geen latere needsUpdate of andere sampler-instellingen; zie scanned.js).
+function freeTexData(t) { for (const m of t.mipmaps || []) if (m?.data?.length) m.data = new m.data.constructor(0); t.onUpdate = null; t.userData.gpuOnly = true; }
+export function freeTexAfterUpload(t) { if (t?.isCompressedTexture && t.mipmaps?.length) t.onUpdate = freeTexData; return t; }
 // 10.1 Memory: normalen als genormaliseerde Int8 (3 i.p.v. 12 bytes per vertex; WebGPU vult zelf aan tot snorm8x4). Hoekfout
 // ≤ 0,45° (1/127) – onzichtbaar op de vlakke gevels/daken/perrons waar dit voor gebruikt wordt. Alleen voor geometrie die
 // daarna niet meer op de CPU met normalen rekent (geen computeTangents, geen samenvoegen achteraf).
