@@ -1,0 +1,92 @@
+{
+ "routeId": "denhaag-gouda",
+ "note": "Gegenereerde dienstregeling naar het patroon van het werkelijke aanbod (geen officiële dienstregeling).",
+ "lines": [
+  {
+   "id": "IC",
+   "product": "IC",
+   "label": "Intercity",
+   "trains": [
+    "ns_virm",
+    "ns_icm"
+   ],
+   "every": 15,
+   "dwell": 60,
+   "freight": false,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "05:40",
+     "last": "23:40",
+     "stops": [
+      "den-haag-centraal",
+      "gouda"
+     ],
+     "origin": "Den Haag Centraal",
+     "dest": "Gouda",
+     "num": 102701
+    },
+    {
+     "dir": -1,
+     "first": "05:40",
+     "last": "23:40",
+     "stops": [
+      "gouda",
+      "den-haag-centraal"
+     ],
+     "origin": "Gouda",
+     "dest": "Den Haag Centraal",
+     "num": 102702
+    }
+   ]
+  },
+  {
+   "id": "R",
+   "product": "SPR",
+   "label": "Sprinter",
+   "trains": [
+    "ns_sng",
+    "ns_slt"
+   ],
+   "every": 30,
+   "dwell": 40,
+   "freight": false,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "05:45",
+     "last": "23:45",
+     "stops": [
+      "den-haag-centraal",
+      "voorburg",
+      "den-haag-ypenburg",
+      "zoetermeer",
+      "zoetermeer-oost",
+      "lansingerland-zoetermeer",
+      "gouda"
+     ],
+     "origin": "Den Haag Centraal",
+     "dest": "Gouda",
+     "num": 102751
+    },
+    {
+     "dir": -1,
+     "first": "05:45",
+     "last": "23:45",
+     "stops": [
+      "gouda",
+      "lansingerland-zoetermeer",
+      "zoetermeer-oost",
+      "zoetermeer",
+      "den-haag-ypenburg",
+      "voorburg",
+      "den-haag-centraal"
+     ],
+     "origin": "Gouda",
+     "dest": "Den Haag Centraal",
+     "num": 102752
+    }
+   ]
+  }
+ ]
+}

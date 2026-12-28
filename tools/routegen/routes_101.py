@@ -51,6 +51,16 @@ LINKS = [
        {'wp': [7.97236, 48.54384], 'label': 'Appenweierer Kurve', 'r': 20, 'strict': True}, 'Rastatt', 'Karlsruhe Hauptbahnhof'], 250, 0.012,
       ic_label='TGV / ICE', ic=['tgv_pos', 'ice406'], ic_every=120, loc=False, num=1026, ccs='FR,DE', el='25 kV 50 Hz / 15 kV 16,7 Hz', prot='KVB / PZB / LZB', v101=True,
       majors=['Strasbourg', 'Karlsruhe Hauptbahnhof'], rename={'Krimmeri Meinau': 'Krimmeri-Meinau', 'Karlsruhe Hauptbahnhof': 'Karlsruhe Hbf'}, straightHead=True),
+ # Den Haag Centraal (kopstation). Eerst geprobeerd via de lijn Leiden – Den Haag C (IC20/IC30, Sprinters S42/S43): de spoorgraaf
+ # (Overture-uittreksel) heeft aan die kant geen perronsporen van Den Haag C – het enige perronspoor in de graaf is alleen vanaf de
+ # zuidoostkant bereikbaar; de generator moest dan via Ypenburg of Rotterdam keren. Geen verzonnen spoor → die route niet.
+ # Wel echt rijdbaar: Den Haag C – Gouda (Leiden-onafhankelijke oostkant). Haltes en bediening volgens de NS-dienstregeling in de
+ # OVapi GTFS (CC0, opgehaald 2026-12-28, woensdag 13-01-2027): IC5/IC6/IC15 Den Haag C – Gouda zonder tussenstop (samen ±4 per
+ # uur → elke 15 min); Sprinter S78 met Voorburg, Ypenburg, Zoetermeer, Zoetermeer Oost, Lansingerland-Zoetermeer (elke 30 min).
+ spec('denhaag-gouda', 'Den Haag Centraal – Zoetermeer – Gouda', 'Den Haag – Gouda', 'NL', ['Den Haag Centraal', 'Den Haag Ypenburg', 'Gouda'], 140, 0.01,
+      ic_label='Intercity', ic=['ns_virm', 'ns_icm'], ic_every=15, lc=['ns_sng', 'ns_slt'], num=1027, v101=True, minSpacing=1000,
+      majors=['Den Haag Centraal', 'Gouda'],
+      stations=[{'name': 'Den Haag Centraal'}, {'name': 'Voorburg'}, {'name': 'Den Haag Ypenburg'}, {'name': 'Zoetermeer'}, {'name': 'Zoetermeer Oost'}, {'name': 'Lansingerland-Zoetermeer'}, {'name': 'Gouda'}]),
  spec('figueres-barcelona', 'Figueres Vilafant – Girona – Barcelona Sants (LAV)', 'Línea de alta velocidad Madrid–Barcelona–Frontera francesa', 'ES', ['Figueres Vilafant', 'Girona', 'Barcelona - Sants'], 300, 0.02,
       ic_label='AVE / TGV', ic=['tgv_duplex', 'renfe_s103'], loc=False, num=1024, el='25 kV 50 Hz', prot='ETCS L1', hs=True, v101=True, rename={'Barcelona - Sants': 'Barcelona Sants'},
       # alleen stations met LAV-perrons (Maçanet, Hostalric, Montmeló … liggen aan de parallelle klassieke lijn)
@@ -59,6 +69,9 @@ LINKS = [
 NEW += LINKS
 for s_ in NEW:
     if s_['id'] == 'lorraine-strasbourg': s_['lines'] = [l for l in s_['lines'] if not l.get('freight')]  # geen goederentreinen op de LGV
+    if s_['id'] == 'denhaag-gouda':
+        s_['lines'] = [l for l in s_['lines'] if not l.get('freight')]
+        for l in s_['lines']: l.update({'first': '05:40', 'last': '23:40', 'stops': ['Den Haag Centraal', 'Gouda']} if l['id'] == 'IC' else {'every': 30, 'first': '05:45', 'last': '23:45'})
     if s_['id'] == 'strasbourg-karlsruhe': s_['lines'][0].update({'first': '06:50', 'last': '20:50'})
 for s_ in NEW[:1]:
     # Southeastern Highspeed (Class 395) rijdt in werkelijkheid St Pancras – Ashford over HS1; niet door de tunnel. Daarom alleen Eurostar.

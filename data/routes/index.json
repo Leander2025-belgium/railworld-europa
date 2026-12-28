@@ -28625,6 +28625,80 @@
      "cat": 3
     }
    ]
+  },
+  {
+   "id": "denhaag-gouda",
+   "name": "Den Haag Centraal – Zoetermeer – Gouda",
+   "country": "NL",
+   "electrification": "1,5 kV DC",
+   "minPlatform": 320,
+   "countries": [
+    "NL"
+   ],
+   "km": 26.7,
+   "stations": 7,
+   "tunnels": 0,
+   "bridges": 2,
+   "minElev": -7,
+   "maxElev": 9,
+   "from": "Den Haag Centraal",
+   "to": "Gouda",
+   "narrow": false,
+   "protection": "ATB-EG",
+   "sizeKB": 458,
+   "tutorial": null,
+   "defaultTrain": "ns_virm",
+   "start": [
+    {
+     "id": "den-haag-centraal",
+     "name": "Den Haag Centraal",
+     "lat": 52.080735,
+     "lon": 4.324255,
+     "cat": 3
+    },
+    {
+     "id": "voorburg",
+     "name": "Voorburg",
+     "lat": 52.066594,
+     "lon": 4.359711,
+     "cat": 2
+    },
+    {
+     "id": "den-haag-ypenburg",
+     "name": "Den Haag Ypenburg",
+     "lat": 52.055864,
+     "lon": 4.390864,
+     "cat": 2
+    },
+    {
+     "id": "zoetermeer",
+     "name": "Zoetermeer",
+     "lat": 52.047628,
+     "lon": 4.476807,
+     "cat": 2
+    },
+    {
+     "id": "zoetermeer-oost",
+     "name": "Zoetermeer Oost",
+     "lat": 52.046423,
+     "lon": 4.493345,
+     "cat": 2
+    },
+    {
+     "id": "lansingerland-zoetermeer",
+     "name": "Lansingerland-Zoetermeer",
+     "lat": 52.040966,
+     "lon": 4.518933,
+     "cat": 2
+    },
+    {
+     "id": "gouda",
+     "name": "Gouda",
+     "lat": 52.017444,
+     "lon": 4.706053,
+     "cat": 3
+    }
+   ]
   }
  ]
 }

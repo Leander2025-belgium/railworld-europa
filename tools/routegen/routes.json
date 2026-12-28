@@ -14696,6 +14696,94 @@
     "Karlsruhe Hauptbahnhof": "Karlsruhe Hbf"
    },
    "straightHead": true
+  },
+  {
+   "id": "denhaag-gouda",
+   "name": "Den Haag Centraal – Zoetermeer – Gouda",
+   "line": "Den Haag – Gouda",
+   "country": "NL",
+   "cc": "NL",
+   "classes": [
+    "standard_gauge",
+    "unknown"
+   ],
+   "via": [
+    "Den Haag Centraal",
+    "Den Haag Ypenburg",
+    "Gouda"
+   ],
+   "majors": [
+    "Den Haag Centraal",
+    "Gouda"
+   ],
+   "vmax": 140,
+   "sections": [],
+   "electrification": "1,5 kV DC",
+   "protection": "ATB-EG",
+   "defaultTrain": "ns_virm",
+   "maxGrade": 0.01,
+   "minSpacing": 1000,
+   "lines": [
+    {
+     "id": "IC",
+     "product": "IC",
+     "label": "Intercity",
+     "trains": [
+      "ns_virm",
+      "ns_icm"
+     ],
+     "every": 15,
+     "first": "05:40",
+     "last": "23:40",
+     "stops": [
+      "Den Haag Centraal",
+      "Gouda"
+     ],
+     "num": 102701,
+     "dwell": 60
+    },
+    {
+     "id": "R",
+     "product": "SPR",
+     "label": "Sprinter",
+     "trains": [
+      "ns_sng",
+      "ns_slt"
+     ],
+     "every": 30,
+     "first": "05:45",
+     "last": "23:45",
+     "stops": "all",
+     "num": 102751,
+     "dwell": 40
+    }
+   ],
+   "v90": true,
+   "v90b": true,
+   "v101": true,
+   "stations": [
+    {
+     "name": "Den Haag Centraal"
+    },
+    {
+     "name": "Voorburg"
+    },
+    {
+     "name": "Den Haag Ypenburg"
+    },
+    {
+     "name": "Zoetermeer"
+    },
+    {
+     "name": "Zoetermeer Oost"
+    },
+    {
+     "name": "Lansingerland-Zoetermeer"
+    },
+    {
+     "name": "Gouda"
+    }
+   ]
   }
  ]
 }

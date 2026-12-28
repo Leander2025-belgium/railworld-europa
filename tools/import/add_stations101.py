@@ -3,12 +3,16 @@
 Bron van de coördinaten: gtfs.de Fernverkehr- en Regionalverkehr-feed (DELFI e.V., CC BY 4.0, https://gtfs.de/), stops.txt, opgehaald 2026-12-28
 (download.gtfs.de/germany/fv_free/latest.zip). Geen verzonnen ligging: alleen stops die in die feed staan.
 Het station wordt op dezelfde manier op de spoorgraaf gesnapt als in build_network.py (dichtstbijzijnde knooppunt, max. 650 m).
+Nederland: OVapi GTFS (gtfs.ovapi.nl, stops.txt CC0-1.0).
 Gebruik: python3 tools/import/add_stations101.py [--dry]"""
 import json, math, sys
 NEW = [  # naam in het spel, land, gtfs.de stop_id, lat, lon (uit stops.txt)
     {'n': 'Strasbourg', 'cc': 'FR', 'gtfs': '620c', 'lat': 48.58534, 'lon': 7.734067, 'op': 'SNCF Gares & Connexions'},
     # Regionalverkehr-feed (download.gtfs.de/germany/rv_free/latest.zip, zelfde licentie): halte van de RS4 Offenburg – Strasbourg
     {'n': 'Legelshurst', 'cc': 'DE', 'gtfs': '2q02', 'lat': 48.558582, 'lon': 7.91361, 'op': None, 'k': 'halt'},
+    # OVapi GTFS Nederland (gtfs.ovapi.nl/nl/gtfs-nl.zip, stops.txt: CC0-1.0, opgehaald 2026-12-28), stoparea:17901 (IFF laa):
+    # halte van de Sprinters S42/S43 Leiden Centraal – Den Haag Centraal
+    {'n': 'Den Haag Laan van NOI', 'cc': 'NL', 'gtfs': 'nl17901', 'lat': 52.0789900522, 'lon': 4.34311330318, 'op': 'NS', 'src': 'OVapi GTFS NL (CC0-1.0)'},
 ]
 P = 'data/world/stations.json'
 def ll_dist(a, b):
@@ -34,6 +38,6 @@ for s in NEW:
             if d < bd: bd, best = d, (ei, pi if t < 0.5 else pi + 1, q)
     if not best or bd > 650: raise SystemExit(f"{s['n']}: geen spoor binnen 650 m")
     st = {'id': 'g' + s['gtfs'][:7], 'n': s['n'], 'lon': s['lon'], 'lat': s['lat'], 'cc': s['cc'], 'k': s.get('k', 'station'), 'uic': None, 'op': s['op'], 'wd': None,
-          'e': [s['cc'], best[0], best[1]], 'd': round(bd), 'src': 'gtfs.de (DELFI e.V., CC BY 4.0)'}
+          'e': [s['cc'], best[0], best[1]], 'd': round(bd), 'src': s.get('src', 'gtfs.de (DELFI e.V., CC BY 4.0)')}
     D['stations'].append(st); print('toegevoegd', st)
 if '--dry' not in sys.argv: json.dump(D, open(P, 'w', encoding='utf8'), ensure_ascii=False, separators=(',', ':'))

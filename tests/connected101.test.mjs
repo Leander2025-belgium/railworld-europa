@@ -95,3 +95,14 @@ test('reizen paris-strasbourg en paris-karlsruhe; dekking Paris-Est – Offenbur
   for (const id of ['reis:paris-strasbourg', 'reis:paris-karlsruhe', 'reis:karlsruhe-paris']) assert.ok(arr.find(x => x.id === id), id); const cov = J('docs/network-101.json').links.find(l => l.a === "Paris Gare de l'Est" && l.b === 'Offenburg');
   assert.equal(cov.status, 'met echte overstap');
 });
+test('route denhaag-gouda: Den Haag Centraal (kopstation) – Zoetermeer – Gouda, haltes volgens NS-GTFS, IC zonder tussenstop', () => {
+  const d = J('data/routes/denhaag-gouda.json'); const R = new Route(d);
+  assert.deepEqual(d.stations.map(s => s.name), ['Den Haag Centraal', 'Voorburg', 'Den Haag Ypenburg', 'Zoetermeer', 'Zoetermeer Oost', 'Lansingerland-Zoetermeer', 'Gouda']);
+  assert.ok(R.L > 28000 && R.L < 36000, 'lengte ≈ 28 km (plus doorloop): ' + R.L);
+  assert.ok(llDist([d.stations[0].lon, d.stations[0].lat], [4.3243, 52.0807]) < 300, 'Den Haag C op de echte plaats');
+  assert.equal(noReversal(d), 0);
+  const tt = J('data/timetables/denhaag-gouda.json'); const ic = tt.lines.find(l => l.id === 'IC');
+  assert.deepEqual(ic.dirs[0].stops, ['den-haag-centraal', 'gouda']); assert.equal(ic.every, 15); assert.ok(!tt.lines.some(l => l.freight));
+  const idx = J('data/routes/index.json').routes.find(r => r.id === 'denhaag-gouda'); const T2 = J('data/trains.json').trains;
+  for (const t of ['ns_virm', 'ns_icm', 'ns_sng', 'ns_slt']) assert.ok(compat(T2.find(x => x.id === t), idx).ok, t + ' toegelaten (1,5 kV DC, ATB)');
+});

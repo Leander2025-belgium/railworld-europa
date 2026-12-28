@@ -45,7 +45,7 @@ Grensoverschrijdende knopen (gedeelde OSM-knopen tussen twee landbestanden):
 
 ## Prioritaire verbindingen (26)
 
-Speelbaar: 184 routes en 28 doorgaande reizen. "Doorgaand" = één trein in het spel (route of gecontroleerde reis). "Met echte overstap" = alleen via de reisplanner, met overstap op een echt station.
+Speelbaar: 185 routes en 28 doorgaande reizen. "Doorgaand" = één trein in het spel (route of gecontroleerde reis). "Met echte overstap" = alleen via de reisplanner, met overstap op een echt station.
 
 | Van | Naar | Status | Doorgaande reis / route | Reisplanner (snelste, 06:00) |
 |---|---|---|---|---|

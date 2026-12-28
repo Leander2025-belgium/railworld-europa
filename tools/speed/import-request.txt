@@ -1,3 +1,4 @@
 # Route-id's voor de OSM-maxspeedimport (één per regel; leeg = alle routes). Wijzigen start de workflow "Speed: OSM maxspeed import".
 lorraine-strasbourg
 strasbourg-karlsruhe
+denhaag-gouda
