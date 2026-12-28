@@ -27,3 +27,9 @@ export function compactNormals(geo) {
   const a = n.array, q = new Int8Array(a.length); for (let i = 0; i < a.length; i++) { const v = a[i]; q[i] = v >= 1 ? 127 : v <= -1 ? -127 : Math.round(v * 127); }
   geo.setAttribute('normal', new THREE.BufferAttribute(q, 3, true)); return geo;
 }
+// 10.1-fix: WebGPURenderer.dispose() brak af zodra één attribuut geen GPU-buffer had (createBuffer mislukt, bv. tijdelijk geen
+// geheugen voor mappedAtCreation: three laat dan attribuutdata zonder buffer/ref achter → 'reading destroy' of 'Invalid
+// unregisterToken'). Alles na _geometries.dispose (attributen, pijplijnen, nodes, bindings, texturen, het GPU-device) bleef
+// dan bestaan: gemeten +300–400 MB heap per nieuw spel onder WebGPU (ook in RC2). Per attribuut opvangen laat de rest opruimen.
+export function hardenDisposeWebGPU(core) { const A = core?._attributes; if (!A?.delete || A._safeDel) return; A._safeDel = true; const orig = A.delete.bind(A);
+  A.delete = (attr) => { try { return orig(attr); } catch (e) { core._disposeErrors = (core._disposeErrors || 0) + 1; return null; } }; }

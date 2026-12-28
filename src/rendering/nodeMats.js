@@ -207,16 +207,20 @@ export function toNodeMaterial(m) {
 
 // Zet bij WebGPU de eigen materialen van nieuwe objecten om (gecachet; gedeelde materialen worden één keer omgezet).
 export class MatConverter {
-  constructor(r) { this.r = r; this.cache = new WeakMap(); this.pairs = []; this.dirty = true; this.count = 0; this.failed = 0; }
+  constructor(r) { this.r = r; this.cache = new WeakMap(); this.pairs = []; this.dirty = true; this.count = 0; this.failed = 0; this.listen = []; }
   conv(m) {
     if (!needsNode(m)) return m; let n = this.cache.get(m);
     // 9.7.1: de lijst voor update() houdt beide materialen alleen ZWAK vast. Vroeger hield ze elk omgezet materiaal (en via de
     // node-graaf zijn texturen/uniforms) voor altijd vast: per geladen chunk bleef er geheugen hangen tot de route wisselde
     // (gemeten: ~12 MB JS-heap per gereden km met WebGPU, WebGL2 niet). Verdwijnt het origineel (dispose) → ook de kopie.
     if (!n) { try { n = toNodeMaterial(m); this.count++; const pair = [new WeakRef(m), new WeakRef(n)]; this.pairs.push(pair); const nn = n;
-        n.addEventListener('dispose', () => { pair[1] = null; }); m.addEventListener('dispose', () => { this.cache.delete(m); pair[1] = null; nn.dispose(); }); } catch (e) { this.failed++; console.warn('node-materiaal mislukt voor', m.name || m.type, e); n = m; } this.cache.set(m, n); }
+        n.addEventListener('dispose', () => { pair[1] = null; }); const onDisp = () => { this.cache.delete(m); pair[1] = null; nn.dispose(); }; m.addEventListener('dispose', onDisp); this.listen.push([new WeakRef(m), onDisp]); } catch (e) { this.failed++; console.warn('node-materiaal mislukt voor', m.name || m.type, e); n = m; } this.cache.set(m, n); }
     return n;
   }
+  // 10.1-fix: luisteraars van dit spel van de originele materialen halen. Modules cachen materialen over spellen heen (treinen,
+  // materials.js, stad); hun 'dispose'-luisteraar hield via deze converter de hele vorige renderer vast (envScene, node-graaf,
+  // texturen): gemeten +200 MB heap per nieuw spel onder WebGPU (heap-snapshots na start 1, 2 en 3; ook in RC2).
+  release() { for (const [ref, fn] of this.listen) ref.deref()?.removeEventListener('dispose', fn); this.listen = []; this.pairs = []; this.cache = new WeakMap(); }
   sweep(scene) {
     this.dirty = false;
     scene.traverse(o => {
