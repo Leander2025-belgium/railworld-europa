@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-27T22:07:37.167Z",
+ "generated": "2026-12-28T02:29:52.321Z",
  "note": "Doorlopende reizen: één tracé over meerdere routebestanden, gecontroleerd door tools/routegen/journeys.mjs",
  "journeys": [
   {
@@ -5813,6 +5813,630 @@
    ],
    "tunnels": 18,
    "bridges": 23
+  },
+  {
+   "id": "reis:paris-strasbourg",
+   "journey": true,
+   "name": "Paris-Est – LGV Est – Strasbourg",
+   "country": "FR",
+   "from": "Paris Gare de l'Est",
+   "to": "Strasbourg",
+   "narrow": false,
+   "minElev": 39,
+   "maxElev": 353,
+   "minPlatform": 320,
+   "start": [
+    {
+     "id": "paris-gare-de-l-est",
+     "name": "Paris Gare de l'Est",
+     "lat": 48.877729,
+     "lon": 2.360656,
+     "cat": 3
+    },
+    {
+     "id": "pantin",
+     "name": "Pantin",
+     "lat": 48.897915,
+     "lon": 2.400426,
+     "cat": 2
+    },
+    {
+     "id": "noisy-le-sec",
+     "name": "Noisy-le-Sec",
+     "lat": 48.896547,
+     "lon": 2.459704,
+     "cat": 2
+    },
+    {
+     "id": "le-raincy-villemomble-montfermeil",
+     "name": "Le Raincy Villemomble Montfermeil",
+     "lat": 48.889212,
+     "lon": 2.512064,
+     "cat": 2
+    },
+    {
+     "id": "le-chenay-gagny",
+     "name": "Le Chénay Gagny",
+     "lat": 48.877096,
+     "lon": 2.553136,
+     "cat": 2
+    },
+    {
+     "id": "vaires-torcy",
+     "name": "Vaires - Torcy",
+     "lat": 48.875214,
+     "lon": 2.638692,
+     "cat": 2
+    },
+    {
+     "id": "champagne-ardenne-tgv",
+     "name": "Champagne-Ardenne TGV",
+     "lat": 49.214211,
+     "lon": 3.994428,
+     "cat": 3
+    },
+    {
+     "id": "meuse-tgv",
+     "name": "Meuse TGV",
+     "lat": 48.978683,
+     "lon": 5.271038,
+     "cat": 3
+    },
+    {
+     "id": "lorraine-tgv",
+     "name": "Lorraine TGV",
+     "lat": 48.947454,
+     "lon": 6.169853,
+     "cat": 3
+    },
+    {
+     "id": "strasbourg",
+     "name": "Strasbourg",
+     "lat": 48.585587,
+     "lon": 7.733445,
+     "cat": 3
+    }
+   ],
+   "electrification": "25 kV 50 Hz",
+   "protection": "TVM 430 / KVB",
+   "countries": [
+    "FR"
+   ],
+   "defaultTrain": "tgv_duplex",
+   "segments": [
+    {
+     "route": "paris-lorraine",
+     "from": null,
+     "to": "lorraine-tgv"
+    },
+    {
+     "route": "lorraine-strasbourg",
+     "from": "lorraine-tgv",
+     "to": null
+    }
+   ],
+   "km": 442.2,
+   "stations": 10,
+   "gauge": 1.435,
+   "junctions": [
+    {
+     "at": "lorraine-tgv",
+     "maxStepM": 2,
+     "turnDeg": 0.8,
+     "kink60mDeg": 0.1
+    }
+   ],
+   "tunnels": 4,
+   "bridges": 25
+  },
+  {
+   "id": "reis:strasbourg-paris",
+   "journey": true,
+   "name": "Strasbourg – LGV Est – Paris-Est",
+   "country": "FR",
+   "from": "Strasbourg",
+   "to": "Paris Gare de l'Est",
+   "narrow": false,
+   "minElev": 39,
+   "maxElev": 354,
+   "minPlatform": 320,
+   "start": [
+    {
+     "id": "strasbourg",
+     "name": "Strasbourg",
+     "lat": 48.585587,
+     "lon": 7.733445,
+     "cat": 3
+    },
+    {
+     "id": "lorraine-tgv",
+     "name": "Lorraine TGV",
+     "lat": 48.947467,
+     "lon": 6.169918,
+     "cat": 3
+    },
+    {
+     "id": "meuse-tgv",
+     "name": "Meuse TGV",
+     "lat": 48.978683,
+     "lon": 5.271038,
+     "cat": 3
+    },
+    {
+     "id": "champagne-ardenne-tgv",
+     "name": "Champagne-Ardenne TGV",
+     "lat": 49.214211,
+     "lon": 3.994428,
+     "cat": 3
+    },
+    {
+     "id": "vaires-torcy",
+     "name": "Vaires - Torcy",
+     "lat": 48.875214,
+     "lon": 2.638692,
+     "cat": 2
+    },
+    {
+     "id": "le-chenay-gagny",
+     "name": "Le Chénay Gagny",
+     "lat": 48.877096,
+     "lon": 2.553136,
+     "cat": 2
+    },
+    {
+     "id": "le-raincy-villemomble-montfermeil",
+     "name": "Le Raincy Villemomble Montfermeil",
+     "lat": 48.889212,
+     "lon": 2.512064,
+     "cat": 2
+    },
+    {
+     "id": "noisy-le-sec",
+     "name": "Noisy-le-Sec",
+     "lat": 48.896547,
+     "lon": 2.459704,
+     "cat": 2
+    },
+    {
+     "id": "pantin",
+     "name": "Pantin",
+     "lat": 48.897915,
+     "lon": 2.400426,
+     "cat": 2
+    },
+    {
+     "id": "paris-gare-de-l-est",
+     "name": "Paris Gare de l'Est",
+     "lat": 48.877729,
+     "lon": 2.360656,
+     "cat": 3
+    }
+   ],
+   "electrification": "25 kV 50 Hz",
+   "protection": "TVM 430 / KVB",
+   "countries": [
+    "FR"
+   ],
+   "defaultTrain": "tgv_duplex",
+   "segments": [
+    {
+     "route": "lorraine-strasbourg",
+     "from": null,
+     "to": "lorraine-tgv"
+    },
+    {
+     "route": "paris-lorraine",
+     "from": "lorraine-tgv",
+     "to": null
+    }
+   ],
+   "km": 442.2,
+   "stations": 10,
+   "gauge": 1.435,
+   "junctions": [
+    {
+     "at": "lorraine-tgv",
+     "maxStepM": 2,
+     "turnDeg": 0.8,
+     "kink60mDeg": 0.1
+    }
+   ],
+   "tunnels": 4,
+   "bridges": 25
+  },
+  {
+   "id": "reis:paris-karlsruhe",
+   "journey": true,
+   "name": "Paris-Est – Strasbourg – Kehl – Karlsruhe",
+   "country": "FR",
+   "from": "Paris Gare de l'Est",
+   "to": "Karlsruhe Hbf",
+   "narrow": false,
+   "minElev": 39,
+   "maxElev": 354,
+   "minPlatform": 320,
+   "start": [
+    {
+     "id": "paris-gare-de-l-est",
+     "name": "Paris Gare de l'Est",
+     "lat": 48.877729,
+     "lon": 2.360656,
+     "cat": 3
+    },
+    {
+     "id": "pantin",
+     "name": "Pantin",
+     "lat": 48.897915,
+     "lon": 2.400426,
+     "cat": 2
+    },
+    {
+     "id": "noisy-le-sec",
+     "name": "Noisy-le-Sec",
+     "lat": 48.896547,
+     "lon": 2.459704,
+     "cat": 2
+    },
+    {
+     "id": "le-raincy-villemomble-montfermeil",
+     "name": "Le Raincy Villemomble Montfermeil",
+     "lat": 48.889212,
+     "lon": 2.512064,
+     "cat": 2
+    },
+    {
+     "id": "le-chenay-gagny",
+     "name": "Le Chénay Gagny",
+     "lat": 48.877096,
+     "lon": 2.553136,
+     "cat": 2
+    },
+    {
+     "id": "vaires-torcy",
+     "name": "Vaires - Torcy",
+     "lat": 48.875214,
+     "lon": 2.638692,
+     "cat": 2
+    },
+    {
+     "id": "champagne-ardenne-tgv",
+     "name": "Champagne-Ardenne TGV",
+     "lat": 49.214211,
+     "lon": 3.994428,
+     "cat": 3
+    },
+    {
+     "id": "meuse-tgv",
+     "name": "Meuse TGV",
+     "lat": 48.978683,
+     "lon": 5.271038,
+     "cat": 3
+    },
+    {
+     "id": "lorraine-tgv",
+     "name": "Lorraine TGV",
+     "lat": 48.947454,
+     "lon": 6.169853,
+     "cat": 3
+    },
+    {
+     "id": "strasbourg",
+     "name": "Strasbourg",
+     "lat": 48.585587,
+     "lon": 7.733445,
+     "cat": 3
+    },
+    {
+     "id": "krimmeri-meinau",
+     "name": "Krimmeri-Meinau",
+     "lat": 48.563646,
+     "lon": 7.75256,
+     "cat": 2
+    },
+    {
+     "id": "kehl",
+     "name": "Kehl",
+     "lat": 48.576763,
+     "lon": 7.807126,
+     "cat": 2
+    },
+    {
+     "id": "kork",
+     "name": "Kork",
+     "lat": 48.570241,
+     "lon": 7.874267,
+     "cat": 2
+    },
+    {
+     "id": "achern",
+     "name": "Achern",
+     "lat": 48.633995,
+     "lon": 8.065156,
+     "cat": 2
+    },
+    {
+     "id": "bahnhof-baden-oos",
+     "name": "Bahnhof Baden-Oos",
+     "lat": 48.790385,
+     "lon": 8.190914,
+     "cat": 2
+    },
+    {
+     "id": "rastatt",
+     "name": "Rastatt",
+     "lat": 48.860434,
+     "lon": 8.215866,
+     "cat": 2
+    },
+    {
+     "id": "otigheim",
+     "name": "Ötigheim",
+     "lat": 48.888579,
+     "lon": 8.240576,
+     "cat": 2
+    },
+    {
+     "id": "durmersheim",
+     "name": "Durmersheim",
+     "lat": 48.928606,
+     "lon": 8.272404,
+     "cat": 2
+    },
+    {
+     "id": "forchheim-b-karlsruhe",
+     "name": "Forchheim (b Karlsruhe)",
+     "lat": 48.964699,
+     "lon": 8.338756,
+     "cat": 2
+    },
+    {
+     "id": "karlsruhe-hbf",
+     "name": "Karlsruhe Hbf",
+     "lat": 48.993749,
+     "lon": 8.40193,
+     "cat": 3
+    }
+   ],
+   "electrification": "25 kV 50 Hz / 25 kV 50 Hz / 15 kV 16,7 Hz",
+   "protection": "TVM 430 / KVB / KVB / PZB / LZB",
+   "countries": [
+    "FR",
+    "DE"
+   ],
+   "defaultTrain": "tgv_pos",
+   "segments": [
+    {
+     "route": "paris-lorraine",
+     "from": null,
+     "to": "lorraine-tgv"
+    },
+    {
+     "route": "lorraine-strasbourg",
+     "from": "lorraine-tgv",
+     "to": "strasbourg"
+    },
+    {
+     "route": "strasbourg-karlsruhe",
+     "from": "strasbourg",
+     "to": null
+    }
+   ],
+   "km": 523.7,
+   "stations": 25,
+   "gauge": 1.435,
+   "junctions": [
+    {
+     "at": "lorraine-tgv",
+     "maxStepM": 2,
+     "turnDeg": 0.8,
+     "kink60mDeg": 0.1
+    },
+    {
+     "at": "strasbourg",
+     "maxStepM": 2,
+     "turnDeg": 18,
+     "kink60mDeg": 4.4
+    }
+   ],
+   "tunnels": 4,
+   "bridges": 32
+  },
+  {
+   "id": "reis:karlsruhe-paris",
+   "journey": true,
+   "name": "Karlsruhe – Kehl – Strasbourg – Paris-Est",
+   "country": "DE",
+   "from": "Karlsruhe Hbf",
+   "to": "Paris Gare de l'Est",
+   "narrow": false,
+   "minElev": 39,
+   "maxElev": 353,
+   "minPlatform": 320,
+   "start": [
+    {
+     "id": "karlsruhe-hbf",
+     "name": "Karlsruhe Hbf",
+     "lat": 48.993749,
+     "lon": 8.40193,
+     "cat": 3
+    },
+    {
+     "id": "forchheim-b-karlsruhe",
+     "name": "Forchheim (b Karlsruhe)",
+     "lat": 48.964699,
+     "lon": 8.338756,
+     "cat": 2
+    },
+    {
+     "id": "durmersheim",
+     "name": "Durmersheim",
+     "lat": 48.928606,
+     "lon": 8.272404,
+     "cat": 2
+    },
+    {
+     "id": "otigheim",
+     "name": "Ötigheim",
+     "lat": 48.888579,
+     "lon": 8.240576,
+     "cat": 2
+    },
+    {
+     "id": "rastatt",
+     "name": "Rastatt",
+     "lat": 48.860434,
+     "lon": 8.215866,
+     "cat": 2
+    },
+    {
+     "id": "bahnhof-baden-oos",
+     "name": "Bahnhof Baden-Oos",
+     "lat": 48.790385,
+     "lon": 8.190914,
+     "cat": 2
+    },
+    {
+     "id": "achern",
+     "name": "Achern",
+     "lat": 48.633995,
+     "lon": 8.065156,
+     "cat": 2
+    },
+    {
+     "id": "kork",
+     "name": "Kork",
+     "lat": 48.570241,
+     "lon": 7.874267,
+     "cat": 2
+    },
+    {
+     "id": "kehl",
+     "name": "Kehl",
+     "lat": 48.576763,
+     "lon": 7.807126,
+     "cat": 2
+    },
+    {
+     "id": "krimmeri-meinau",
+     "name": "Krimmeri-Meinau",
+     "lat": 48.563646,
+     "lon": 7.75256,
+     "cat": 2
+    },
+    {
+     "id": "strasbourg",
+     "name": "Strasbourg",
+     "lat": 48.585602,
+     "lon": 7.7333,
+     "cat": 3
+    },
+    {
+     "id": "lorraine-tgv",
+     "name": "Lorraine TGV",
+     "lat": 48.947467,
+     "lon": 6.169918,
+     "cat": 3
+    },
+    {
+     "id": "meuse-tgv",
+     "name": "Meuse TGV",
+     "lat": 48.978683,
+     "lon": 5.271038,
+     "cat": 3
+    },
+    {
+     "id": "champagne-ardenne-tgv",
+     "name": "Champagne-Ardenne TGV",
+     "lat": 49.214211,
+     "lon": 3.994428,
+     "cat": 3
+    },
+    {
+     "id": "vaires-torcy",
+     "name": "Vaires - Torcy",
+     "lat": 48.875214,
+     "lon": 2.638692,
+     "cat": 2
+    },
+    {
+     "id": "le-chenay-gagny",
+     "name": "Le Chénay Gagny",
+     "lat": 48.877096,
+     "lon": 2.553136,
+     "cat": 2
+    },
+    {
+     "id": "le-raincy-villemomble-montfermeil",
+     "name": "Le Raincy Villemomble Montfermeil",
+     "lat": 48.889212,
+     "lon": 2.512064,
+     "cat": 2
+    },
+    {
+     "id": "noisy-le-sec",
+     "name": "Noisy-le-Sec",
+     "lat": 48.896547,
+     "lon": 2.459704,
+     "cat": 2
+    },
+    {
+     "id": "pantin",
+     "name": "Pantin",
+     "lat": 48.897915,
+     "lon": 2.400426,
+     "cat": 2
+    },
+    {
+     "id": "paris-gare-de-l-est",
+     "name": "Paris Gare de l'Est",
+     "lat": 48.877729,
+     "lon": 2.360656,
+     "cat": 3
+    }
+   ],
+   "electrification": "25 kV 50 Hz / 15 kV 16,7 Hz / 25 kV 50 Hz",
+   "protection": "KVB / PZB / LZB / TVM 430 / KVB",
+   "countries": [
+    "DE",
+    "FR"
+   ],
+   "defaultTrain": "tgv_pos",
+   "segments": [
+    {
+     "route": "strasbourg-karlsruhe",
+     "from": null,
+     "to": "strasbourg"
+    },
+    {
+     "route": "lorraine-strasbourg",
+     "from": "strasbourg",
+     "to": "lorraine-tgv"
+    },
+    {
+     "route": "paris-lorraine",
+     "from": "lorraine-tgv",
+     "to": null
+    }
+   ],
+   "km": 523.7,
+   "stations": 25,
+   "gauge": 1.435,
+   "junctions": [
+    {
+     "at": "strasbourg",
+     "maxStepM": 2,
+     "turnDeg": 22.1,
+     "kink60mDeg": 5.3
+    },
+    {
+     "at": "lorraine-tgv",
+     "maxStepM": 2,
+     "turnDeg": 0.8,
+     "kink60mDeg": 0.1
+    }
+   ],
+   "tunnels": 4,
+   "bridges": 32
   }
  ],
  "rejected": [

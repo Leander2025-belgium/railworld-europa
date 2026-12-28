@@ -1,4 +1,4 @@
-# Connected Europe 7.0 – netwerkdekking (2026-12-27)
+# Connected Europe 7.0 – netwerkdekking (2026-12-28)
 
 Automatisch berekend met `node tools/routegen/coverage101.mjs` uit de bestanden in de repository; niets is geschat of met de hand ingevuld.
 
@@ -45,7 +45,7 @@ Grensoverschrijdende knopen (gedeelde OSM-knopen tussen twee landbestanden):
 
 ## Prioritaire verbindingen (26)
 
-Speelbaar: 182 routes en 24 doorgaande reizen. "Doorgaand" = één trein in het spel (route of gecontroleerde reis). "Met echte overstap" = alleen via de reisplanner, met overstap op een echt station.
+Speelbaar: 184 routes en 28 doorgaande reizen. "Doorgaand" = één trein in het spel (route of gecontroleerde reis). "Met echte overstap" = alleen via de reisplanner, met overstap op een echt station.
 
 | Van | Naar | Status | Doorgaande reis / route | Reisplanner (snelste, 06:00) |
 |---|---|---|---|---|
@@ -62,10 +62,10 @@ Speelbaar: 182 routes en 24 doorgaande reizen. "Doorgaand" = één trein in het 
 | Berlin Hauptbahnhof | Warszawa Centralna | geen verbinding | – | – |
 | Paris Nord | Brussel-Zuid | doorgaand | reis:paris-brussel | 1× overstap, 2 u 01 – paris-lille → brussel-lille |
 | Gare de Lyon | Marseille Saint-Charles | doorgaand | reis:paris-marseille | 1× overstap, 4 u 46 – paris-lyon → lyon-marseille |
-| Paris Gare de l'Est | Offenburg | geen verbinding | – | – |
+| Paris Gare de l'Est | Offenburg | met echte overstap | – | 3× overstap, 4 u 15 – paris-lorraine → lorraine-strasbourg → strasbourg-karlsruhe → karlsruhe-basel |
 | Gare de Lyon | Barcelona Sants | geen verbinding | – | – |
-| Figueres Vilafant | Barcelona Sants | doorgaand | reis:perpignan-barcelona | 0× overstap, 0 u 43 – figueres-barcelona |
-| Gare de Perpignan | Barcelona Sants | doorgaand | reis:perpignan-barcelona | 1× overstap, 1 u 43 – perpignan-figueres → figueres-barcelona |
+| Figueres Vilafant | Barcelona Sants | doorgaand | reis:perpignan-barcelona | 0× overstap, 0 u 48 – figueres-barcelona |
+| Gare de Perpignan | Barcelona Sants | doorgaand | reis:perpignan-barcelona | 1× overstap, 1 u 48 – perpignan-figueres → figueres-barcelona |
 | Zürich HB | Basel SBB | doorgaand | basel-zuerich | 0× overstap, 1 u 25 – basel-zuerich |
 | Zürich HB | Milano Centrale | met echte overstap | – | 1× overstap, 3 u 55 – zuerich-arth-goldau → gotthard-basis |
 | München Hauptbahnhof | Wien Hauptbahnhof | doorgaand | reis:muenchen-wien | 1× overstap, 4 u 53 – muenchen-salzburg → salzburg-wien |

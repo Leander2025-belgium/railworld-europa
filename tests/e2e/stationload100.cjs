@@ -32,6 +32,6 @@ const RND = process.env.RENDERER || 'webgl2', BASE = RND === 'webgpu' ? SECURE_B
   });
   // 10.1: geheugen na geforceerde GC (rust) en piek over de hele run
   try { const cdp = await ctx.newCDPSession(p); await cdp.send('HeapProfiler.collectGarbage'); await p.waitForTimeout(1500); const h = await cdp.send('Runtime.getHeapUsage'); R.heapAfterGcMB = Math.round(h.usedSize / 1048576); } catch { }
-  const M = MEM.stop(); R.pssPeakMB = M.peak; R.pssEndMB = M.last;
+  const M = MEM.stop(); R.pssPeakMB = M.peak; R.pssEndMB = M.last; R.pssPeakByType = M.peakBy; R.pssEndByType = M.lastBy;
   R.errors = errs.slice(0, 5); fs.writeFileSync(OUT, JSON.stringify(R, null, 1)); console.log(JSON.stringify({ ...R, top: R.top.slice(0, 15) }, null, 1)); await b.close();
 })();

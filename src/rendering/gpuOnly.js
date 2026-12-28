@@ -2,6 +2,7 @@
 // geeft haar CPU-kopie vrij zodra de GPU-buffer bestaat. De GPU houdt de data; de CPU-array wordt een lege array van hetzelfde
 // type (niet null: pijplijncode leest nog array.constructor/BYTES_PER_ELEMENT; count blijft een eigen eigenschap).
 // Voorwaarde voor de aanroeper: begrenzingsbol vooraf berekend en geen latere CPU-toegang (raycast, merge, computeX).
+import * as THREE from 'three';
 function freeArray() { this.array = new this.array.constructor(0); }
 export function freeAfterUpload(geo) {
   if (!geo || geo.userData.gpuOnly) return geo; if (!geo.boundingSphere) geo.computeBoundingSphere();
@@ -13,3 +14,11 @@ export function freeAfterUpload(geo) {
 export function uploadHookWebGPU(core) { const info = core?.info; if (!info?.createAttribute || info._rwHook) return; info._rwHook = true;
   for (const fn of ['createAttribute', 'createIndexAttribute']) { if (!info[fn]) continue; const orig = info[fn].bind(info);
     info[fn] = (a) => { orig(a); if (Object.prototype.hasOwnProperty.call(a, 'onUploadCallback')) a.onUploadCallback(); }; } }
+// 10.1 Memory: normalen als genormaliseerde Int8 (3 i.p.v. 12 bytes per vertex; WebGPU vult zelf aan tot snorm8x4). Hoekfout
+// ≤ 0,45° (1/127) – onzichtbaar op de vlakke gevels/daken/perrons waar dit voor gebruikt wordt. Alleen voor geometrie die
+// daarna niet meer op de CPU met normalen rekent (geen computeTangents, geen samenvoegen achteraf).
+export function compactNormals(geo) {
+  const n = geo?.attributes?.normal; if (!n || !(n.array instanceof Float32Array) || n.itemSize !== 3 || n.isInterleavedBufferAttribute) return geo;
+  const a = n.array, q = new Int8Array(a.length); for (let i = 0; i < a.length; i++) { const v = a[i]; q[i] = v >= 1 ? 127 : v <= -1 ? -127 : Math.round(v * 127); }
+  geo.setAttribute('normal', new THREE.BufferAttribute(q, 3, true)); return geo;
+}

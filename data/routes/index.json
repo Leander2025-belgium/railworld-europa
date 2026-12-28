@@ -28448,6 +28448,183 @@
      "cat": 3
     }
    ]
+  },
+  {
+   "id": "lorraine-strasbourg",
+   "name": "Lorraine TGV – LGV Est (Saverne-tunnel) – Vendenheim – Strasbourg",
+   "country": "FR",
+   "electrification": "25 kV 50 Hz",
+   "minPlatform": 400,
+   "countries": [
+    "FR"
+   ],
+   "km": 138,
+   "stations": 2,
+   "tunnels": 1,
+   "bridges": 10,
+   "minElev": 139,
+   "maxElev": 350,
+   "from": "Lorraine TGV",
+   "to": "Strasbourg",
+   "narrow": false,
+   "protection": "TVM 430 / KVB",
+   "sizeKB": 1748,
+   "tutorial": null,
+   "defaultTrain": "tgv_duplex",
+   "start": [
+    {
+     "id": "lorraine-tgv",
+     "name": "Lorraine TGV",
+     "lat": 48.947467,
+     "lon": 6.169918,
+     "cat": 3
+    },
+    {
+     "id": "strasbourg",
+     "name": "Strasbourg",
+     "lat": 48.585587,
+     "lon": 7.733445,
+     "cat": 3
+    }
+   ]
+  },
+  {
+   "id": "strasbourg-karlsruhe",
+   "name": "Strasbourg – Kehl – Appenweier – Baden-Baden – Karlsruhe Hbf",
+   "country": "FR",
+   "electrification": "25 kV 50 Hz / 15 kV 16,7 Hz",
+   "minPlatform": 320,
+   "countries": [
+    "FR",
+    "DE"
+   ],
+   "km": 80.4,
+   "stations": 16,
+   "tunnels": 0,
+   "bridges": 7,
+   "minElev": 111,
+   "maxElev": 148,
+   "from": "Strasbourg",
+   "to": "Karlsruhe Hbf",
+   "narrow": false,
+   "protection": "KVB / PZB / LZB",
+   "sizeKB": 1094,
+   "tutorial": null,
+   "defaultTrain": "tgv_pos",
+   "start": [
+    {
+     "id": "strasbourg",
+     "name": "Strasbourg",
+     "lat": 48.585602,
+     "lon": 7.7333,
+     "cat": 3
+    },
+    {
+     "id": "krimmeri-meinau",
+     "name": "Krimmeri-Meinau",
+     "lat": 48.563646,
+     "lon": 7.75256,
+     "cat": 2
+    },
+    {
+     "id": "kehl",
+     "name": "Kehl",
+     "lat": 48.576763,
+     "lon": 7.807126,
+     "cat": 2
+    },
+    {
+     "id": "kork",
+     "name": "Kork",
+     "lat": 48.570241,
+     "lon": 7.874267,
+     "cat": 2
+    },
+    {
+     "id": "legelshurst",
+     "name": "Legelshurst",
+     "lat": 48.558562,
+     "lon": 7.913715,
+     "cat": 1
+    },
+    {
+     "id": "renchen",
+     "name": "Renchen",
+     "lat": 48.592552,
+     "lon": 8.007009,
+     "cat": 1
+    },
+    {
+     "id": "achern",
+     "name": "Achern",
+     "lat": 48.633995,
+     "lon": 8.065156,
+     "cat": 2
+    },
+    {
+     "id": "buhl-baden",
+     "name": "Bühl (Baden)",
+     "lat": 48.69663,
+     "lon": 8.129342,
+     "cat": 1
+    },
+    {
+     "id": "baden-baden-rebland",
+     "name": "Baden-Baden Rebland",
+     "lat": 48.733762,
+     "lon": 8.146543,
+     "cat": 1
+    },
+    {
+     "id": "sinzheim",
+     "name": "Sinzheim",
+     "lat": 48.759777,
+     "lon": 8.158408,
+     "cat": 1
+    },
+    {
+     "id": "bahnhof-baden-oos",
+     "name": "Bahnhof Baden-Oos",
+     "lat": 48.790385,
+     "lon": 8.190914,
+     "cat": 2
+    },
+    {
+     "id": "rastatt",
+     "name": "Rastatt",
+     "lat": 48.860434,
+     "lon": 8.215866,
+     "cat": 2
+    },
+    {
+     "id": "otigheim",
+     "name": "Ötigheim",
+     "lat": 48.888579,
+     "lon": 8.240576,
+     "cat": 2
+    },
+    {
+     "id": "durmersheim",
+     "name": "Durmersheim",
+     "lat": 48.928606,
+     "lon": 8.272404,
+     "cat": 2
+    },
+    {
+     "id": "forchheim-b-karlsruhe",
+     "name": "Forchheim (b Karlsruhe)",
+     "lat": 48.964699,
+     "lon": 8.338756,
+     "cat": 2
+    },
+    {
+     "id": "karlsruhe-hbf",
+     "name": "Karlsruhe Hbf",
+     "lat": 48.993749,
+     "lon": 8.40193,
+     "cat": 3
+    }
+   ]
   }
  ]
 }

@@ -2,7 +2,7 @@
 import test from 'node:test'; import assert from 'node:assert/strict'; import * as THREE from 'three';
 import { buildShadowProxies, proxyable, SHADOW_LAYER, enableShadowLayer, uploadHookWebGPU } from '../src/rendering/shadowProxy.js';
 import { Batch } from '../src/rendering/geo.js';
-import { freeAfterUpload } from '../src/rendering/gpuOnly.js';
+import { freeAfterUpload, compactNormals } from '../src/rendering/gpuOnly.js';
 const mk = (mat, x, seg) => { const g = new THREE.BoxGeometry(1, 1, 1).toNonIndexed(); g.translate(x, 0, 10); if (seg) g.userData.seg = seg; const m = new THREE.Mesh(g, mat); m.castShadow = true; return m; };
 test('proxy vervangt de schaduwdraw calls, behoudt geometrie en segmenten', () => {
   const grp = new THREE.Group(), a = new THREE.MeshStandardMaterial(), b = new THREE.MeshStandardMaterial(), glass = new THREE.MeshStandardMaterial({ transparent: true });
@@ -38,4 +38,10 @@ test('CPU-kopie van de proxy wordt na upload vrijgegeven (WebGL-callback en WebG
 test('freeAfterUpload: alle attributen + index (WebGL-callback), begrenzingsbol vooraf berekend', () => {
   const g = new THREE.BoxGeometry(2, 2, 2); freeAfterUpload(g); assert.ok(g.boundingSphere && g.userData.gpuOnly);
   for (const a of [...Object.values(g.attributes), g.index]) { const n = a.count, C = a.array.constructor; a.onUploadCallback(); assert.equal(a.array.length, 0); assert.ok(a.array instanceof C); assert.equal(a.count, n); }
+});
+test('compactNormals: Int8 genormaliseerd, hoekfout < 0,5°, andere attributen ongemoeid', () => {
+  const g = new THREE.SphereGeometry(1, 24, 16); const ref = g.attributes.normal.array.slice(); compactNormals(g); const n = g.attributes.normal;
+  assert.ok(n.array instanceof Int8Array && n.normalized && n.itemSize === 3); let worst = 0;
+  for (let i = 0; i < n.count; i++) { const a = new THREE.Vector3(ref[i * 3], ref[i * 3 + 1], ref[i * 3 + 2]), b = new THREE.Vector3(n.getX(i), n.getY(i), n.getZ(i)).normalize(); worst = Math.max(worst, a.angleTo(b)); }
+  assert.ok(worst * 180 / Math.PI < 0.5, 'hoekfout ' + (worst * 180 / Math.PI).toFixed(3) + '°'); assert.ok(g.attributes.position.array instanceof Float32Array);
 });

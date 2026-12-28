@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-27",
+ "generated": "2026-12-28",
  "graph": {
   "files": 16,
   "edges": 506803,
@@ -241,8 +241,17 @@
    "b": "Offenburg",
    "journey": null,
    "route": null,
-   "planner": null,
-   "status": "geen verbinding"
+   "planner": {
+    "changes": 3,
+    "min": 255,
+    "routes": [
+     "paris-lorraine",
+     "lorraine-strasbourg",
+     "strasbourg-karlsruhe",
+     "karlsruhe-basel"
+    ]
+   },
+   "status": "met echte overstap"
   },
   {
    "a": "Gare de Lyon",
@@ -259,7 +268,7 @@
    "route": "figueres-barcelona",
    "planner": {
     "changes": 0,
-    "min": 43,
+    "min": 48,
     "routes": [
      "figueres-barcelona"
     ]
@@ -273,7 +282,7 @@
    "route": null,
    "planner": {
     "changes": 1,
-    "min": 103,
+    "min": 108,
     "routes": [
      "perpignan-figueres",
      "figueres-barcelona"
@@ -419,6 +428,6 @@
    "status": "doorgaand"
   }
  ],
- "routes": 182,
- "journeys": 24
+ "routes": 184,
+ "journeys": 28
 }

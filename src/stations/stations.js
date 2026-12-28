@@ -45,7 +45,7 @@ export class StationView {
     this.B = new Batch(); this.vert = new Vertical(this); this.A = W.assets || null; this.slots = new Map(); this.walkers = []; this.animInst = [];
     this.buildPlatforms(); this.buildAccess(); this.buildBuilding(); this.buildFurniture(); if (this.landmark) buildConcourse(this); // 8.0: Grand Station-hal met galerij
     if (this.landmark) { try { this.landmarkGroup = this.landmark.build(this); } catch (e) { console.warn('landmark ' + st.id, e); } }
-    buildShadowProxies(this.group, { meshes: this.B.build(this.group) }); // 10.1: statische stationsbatch → schaduwproxy's
+    buildShadowProxies(this.group, { meshes: this.B.build(this.group, { compact: true }) }); // 10.1: statische stationsbatch → schaduwproxy's
     this.group.traverse(o => { if (o.isMesh) { o.receiveShadow = true; } });
     if (this.A) { this.buildSquare(); this.assetsReady = this.placeAssets(); }
     finalizeWalk(this); // 8.1: centrale toegankelijkheid (maaiveld, trapgaten, ruimtelijke index)

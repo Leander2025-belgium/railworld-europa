@@ -1,0 +1,99 @@
+{
+ "routeId": "strasbourg-karlsruhe",
+ "note": "Gegenereerde dienstregeling naar het patroon van het werkelijke aanbod (geen officiële dienstregeling).",
+ "lines": [
+  {
+   "id": "IC",
+   "product": "IC",
+   "label": "TGV / ICE",
+   "trains": [
+    "tgv_pos",
+    "ice406"
+   ],
+   "every": 120,
+   "dwell": 60,
+   "freight": false,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "06:50",
+     "last": "20:50",
+     "stops": [
+      "strasbourg",
+      "krimmeri-meinau",
+      "kehl",
+      "kork",
+      "achern",
+      "bahnhof-baden-oos",
+      "rastatt",
+      "otigheim",
+      "durmersheim",
+      "forchheim-b-karlsruhe",
+      "karlsruhe-hbf"
+     ],
+     "origin": "Strasbourg",
+     "dest": "Karlsruhe Hbf",
+     "num": 102601
+    },
+    {
+     "dir": -1,
+     "first": "06:50",
+     "last": "20:50",
+     "stops": [
+      "karlsruhe-hbf",
+      "forchheim-b-karlsruhe",
+      "durmersheim",
+      "otigheim",
+      "rastatt",
+      "bahnhof-baden-oos",
+      "achern",
+      "kork",
+      "kehl",
+      "krimmeri-meinau",
+      "strasbourg"
+     ],
+     "origin": "Karlsruhe Hbf",
+     "dest": "Strasbourg",
+     "num": 102602
+    }
+   ]
+  },
+  {
+   "id": "GZ",
+   "product": "GZ",
+   "label": "Goederentrein",
+   "trains": [
+    "sncf_bb26000"
+   ],
+   "every": 120,
+   "dwell": 60,
+   "freight": true,
+   "dirs": [
+    {
+     "dir": 1,
+     "first": "05:10",
+     "last": "21:10",
+     "stops": [
+      "strasbourg",
+      "karlsruhe-hbf"
+     ],
+     "origin": "Strasbourg",
+     "dest": "Karlsruhe Hbf",
+     "num": 102681
+    },
+    {
+     "dir": -1,
+     "first": "05:10",
+     "last": "21:10",
+     "stops": [
+      "karlsruhe-hbf",
+      "strasbourg"
+     ],
+     "origin": "Karlsruhe Hbf",
+     "dest": "Strasbourg",
+     "num": 102682
+    }
+   ]
+  }
+ ]
+}

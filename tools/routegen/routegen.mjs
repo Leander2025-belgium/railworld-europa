@@ -53,7 +53,7 @@ async function gen(spec, net, dem) {
   const ct = clip(le.g, last.to, last.dir > 0 ? 1 : -1, RUN); last.to = ct.i; const tail = ct.end && ct.acc < RUN && !spec.straightTail ? walk(last.e, last.dir, RUN - tailRest) : { legs: [], acc: 0 }; legsAll.push(...tail.legs);
   const first = legsAll[0]; const fe = net.edges[first.e];
   const headRest = first.dir > 0 ? llDist(fe.g[0], fe.g[first.from]) : llDist(fe.g[fe.g.length - 1], fe.g[first.from]);
-  const ch = clip(fe.g, first.from, first.dir > 0 ? -1 : 1, RUN); if (process.env.RG_DEBUG) log("  kop:", first, fe.g.length, fe.len, ch, legsAll.length); first.from = ch.i; const head = spec.headTo || !(ch.end && ch.acc < RUN) ? { legs: [], acc: 0 } : walk(first.e, -first.dir, RUN - headRest); // headTo: kopstation ontbreekt in de graaf -> procedureel naar het echte stationspunt
+  const ch = clip(fe.g, first.from, first.dir > 0 ? -1 : 1, RUN); if (process.env.RG_DEBUG) log("  kop:", first, fe.g.length, fe.len, ch, legsAll.length); first.from = ch.i; const head = spec.headTo || spec.straightHead || !(ch.end && ch.acc < RUN) ? /* 10.1 straightHead: geen doorloop langs de graaf (keert anders via een overloopwissel terug, bv. Strasbourg) */ { legs: [], acc: 0 } : walk(first.e, -first.dir, RUN - headRest); // headTo: kopstation ontbreekt in de graaf -> procedureel naar het echte stationspunt
   const headLegs = head.legs.reverse().map(L => ({ e: L.e, dir: -L.dir, from: L.to, to: L.from })); legsAll.unshift(...headLegs);
   const A = net.assemble(legsAll); let pts = A.pts, cum = A.cum;
   // 9.0: uitstapjes heen-en-terug (keerlus op een zijtak/stationsspoor in de graaf) wegknippen: komt het pad binnen 25 m

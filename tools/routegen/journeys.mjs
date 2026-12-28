@@ -55,6 +55,10 @@ const PRESETS = [
   ['london-amsterdam', 'London – Kanaaltunnel – Lille – Brussel – Antwerpen – Rotterdam – Amsterdam', [['london-lille', null, 'lille-europe'], ['brussel-lille', 'lille-europe', 'brussel-zuid'], ['brussel-antwerpen', 'brussel-zuid', 'antwerpen-centraal'], ['antwerpen-rotterdam', 'antwerpen-centraal', 'rotterdam-centraal'], ['rotterdam-amsterdam', 'rotterdam-centraal', null]]],
   ['paris-marseille', 'Paris – Lyon Part-Dieu – Avignon TGV – Marseille', [['paris-lyon', null, 'lyon-part-dieu'], ['lyon-marseille', 'lyon-part-dieu', null]]],
   ['perpignan-barcelona', 'Perpignan – Perthustunnel – Figueres – Girona – Barcelona', [['perpignan-figueres', null, 'figueres-vilafant'], ['figueres-barcelona', 'figueres-vilafant', null]]],
+  ['paris-strasbourg', 'Paris-Est – LGV Est – Strasbourg', [['paris-lorraine', null, 'lorraine-tgv'], ['lorraine-strasbourg', 'lorraine-tgv', null]]],
+  ['strasbourg-paris', 'Strasbourg – LGV Est – Paris-Est', [['lorraine-strasbourg', null, 'lorraine-tgv'], ['paris-lorraine', 'lorraine-tgv', null]]],
+  ['paris-karlsruhe', 'Paris-Est – Strasbourg – Kehl – Karlsruhe', [['paris-lorraine', null, 'lorraine-tgv'], ['lorraine-strasbourg', 'lorraine-tgv', 'strasbourg'], ['strasbourg-karlsruhe', 'strasbourg', null]]],
+  ['karlsruhe-paris', 'Karlsruhe – Kehl – Strasbourg – Paris-Est', [['strasbourg-karlsruhe', null, 'strasbourg'], ['lorraine-strasbourg', 'strasbourg', 'lorraine-tgv'], ['paris-lorraine', 'lorraine-tgv', null]]],
   ['basel-chur', 'Basel – Zürich – Chur', [['basel-zuerich', null, 'zurich-hauptbahnhof'], ['zuerich-chur', 'zurich-hb', null]]],
 ];
 const out = [], rejected = [];

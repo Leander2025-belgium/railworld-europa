@@ -1746,5 +1746,11 @@
  "{m} min": "{m} min",
  "(zelfde trein over een routegrens)": "(same train across a route boundary)",
  "Geen echte overstap: volledig doorgaand te berijden.": "No real change: fully drivable as a through run.",
- "{n}× echte overstap": "{n} real change(s)"
+ "{n}× echte overstap": "{n} real change(s)",
+ "Lorraine TGV – LGV Est (Saverne-tunnel) – Vendenheim – Strasbourg": "Lorraine TGV – LGV Est (Saverne Tunnel) – Vendenheim – Strasbourg",
+ "Paris-Est – LGV Est – Strasbourg": "Paris-Est – LGV Est – Strasbourg",
+ "Strasbourg – LGV Est – Paris-Est": "Strasbourg – LGV Est – Paris-Est",
+ "Strasbourg – Kehl – Appenweier – Baden-Baden – Karlsruhe Hbf": "Strasbourg – Kehl – Appenweier – Baden-Baden – Karlsruhe Hbf",
+ "Paris-Est – Strasbourg – Kehl – Karlsruhe": "Paris-Est – Strasbourg – Kehl – Karlsruhe",
+ "Karlsruhe – Kehl – Strasbourg – Paris-Est": "Karlsruhe – Kehl – Strasbourg – Paris-Est"
 }

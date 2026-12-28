@@ -70,3 +70,28 @@ test('10.1 Journey Engine: RailPhone-planner onderscheidt interne routegrens (do
   const walk = { legs: [{ route: 'london-lille', toName: 'X', arr: 0 }, { walk: true }, { route: 'brussel-lille', dep: 600 }] };
   assert.deepEqual(E.classifyChanges(P, walk).map(c => c.kind), ['transfer'], 'te voet = echte overstap');
 });
+
+// 10.1 §3.3: Paris-Est – Strasbourg – Offenburg (LGV Est fase 2 + Europabahn), stations uit gtfs.de (CC BY 4.0)
+const noReversal = (d) => { const w = d.waypoints.filter(x => x.lat != null); let n = 0; const P = w.map(x => [x.lon * 73700, x.lat * 110540]);
+  for (let i = 2; i < P.length - 2; i++) { const a = [P[i][0] - P[i - 2][0], P[i][1] - P[i - 2][1]], b = [P[i + 2][0] - P[i][0], P[i + 2][1] - P[i][1]]; const na = Math.hypot(...a), nb = Math.hypot(...b); if (na > 1 && nb > 1 && (a[0] * b[0] + a[1] * b[1]) / (na * nb) < -0.5) n++; } return n; };
+test('route lorraine-strasbourg: LGV Est met Saverne-tunnel (≈ 4 km), Strasbourg op de echte plaats, geen keerpunt', () => {
+  const d = J('data/routes/lorraine-strasbourg.json'); const R = new Route(d);
+  assert.deepEqual(d.stations.map(s => s.name), ['Lorraine TGV', 'Strasbourg']);
+  assert.ok(R.L > 130000 && R.L < 150000, 'lengte ≈ 140 km: ' + R.L);
+  const T = Math.max(...d.tunnels.map(t => t.len)); assert.ok(T > 3800 && T < 4400, 'Saverne-tunnel ≈ 4 km: ' + T);
+  const st = d.stations[1]; assert.ok(llDist([st.lon, st.lat], [7.734067, 48.58534]) < 150, 'Strasbourg ≤ 150 m van de gtfs.de-halte');
+  assert.equal(noReversal(d), 0); assert.ok(!J('data/timetables/lorraine-strasbourg.json').lines.some(l => l.freight), 'geen goederentreinen op de LGV');
+});
+test('route strasbourg-karlsruhe: weg van TGV/ICE Paris–Stuttgart (Kehl, Appenweierer Kurve), systeemwissel FR/DE, geen keerpunt', () => {
+  const d = J('data/routes/strasbourg-karlsruhe.json'); const R = new Route(d); const N = d.stations.map(s => s.name);
+  assert.equal(N[0], 'Strasbourg'); assert.equal(N[N.length - 1], 'Karlsruhe Hbf'); for (const n of ['Kehl', 'Rastatt']) assert.ok(N.includes(n), n);
+  assert.ok(!N.includes('Appenweier') && !N.includes('Offenburg'), 'over de Appenweierer Kurve, niet door Appenweier/Offenburg');
+  assert.ok(R.L > 80000 && R.L < 92000, 'lengte ≈ 84 km (plus doorloop): ' + R.L);
+  assert.deepEqual(J('data/routes/index.json').routes.find(r => r.id === 'strasbourg-karlsruhe').countries, ['FR', 'DE']);
+  assert.equal(noReversal(d), 0); const tt = J('data/timetables/strasbourg-karlsruhe.json'); assert.ok(tt.lines.every(l => l.trains.every(t => ['tgv_pos', 'ice406'].includes(t)) || l.freight));
+});
+test('reizen paris-strasbourg en paris-karlsruhe; dekking Paris-Est – Offenburg met echte overstap', () => {
+  const j = J('data/routes/journeys.json'); const arr = j.journeys || j;
+  for (const id of ['reis:paris-strasbourg', 'reis:paris-karlsruhe', 'reis:karlsruhe-paris']) assert.ok(arr.find(x => x.id === id), id); const cov = J('docs/network-101.json').links.find(l => l.a === "Paris Gare de l'Est" && l.b === 'Offenburg');
+  assert.equal(cov.status, 'met echte overstap');
+});

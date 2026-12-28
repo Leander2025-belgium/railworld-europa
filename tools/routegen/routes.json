@@ -14517,6 +14517,185 @@
      "osm": "Barcelona - Sants"
     }
    ]
+  },
+  {
+   "id": "lorraine-strasbourg",
+   "name": "Lorraine TGV – LGV Est (Saverne-tunnel) – Vendenheim – Strasbourg",
+   "line": "LGV Est européenne",
+   "country": "FR",
+   "cc": "FR",
+   "classes": [
+    "standard_gauge",
+    "unknown"
+   ],
+   "via": [
+    "Lorraine TGV",
+    {
+     "wp": [
+      6.80689,
+      48.85767
+     ],
+     "label": "LGV Est",
+     "r": 30,
+     "strict": true
+    },
+    {
+     "wp": [
+      7.41827,
+      48.77829
+     ],
+     "label": "LGV Est (Vendenheim)",
+     "r": 30,
+     "strict": true
+    },
+    {
+     "wp": [
+      7.73541,
+      48.5868
+     ],
+     "label": "Strasbourg (perronhal, lijn Noisy-le-Sec – Strasbourg)",
+     "r": 15,
+     "strict": true
+    },
+    "Strasbourg",
+    {
+     "wp": [
+      7.729529,
+      48.578699
+     ],
+     "label": "Strasbourg (zuid, doorloop)",
+     "r": 25,
+     "strict": true
+    }
+   ],
+   "majors": [
+    "Lorraine TGV",
+    "Strasbourg"
+   ],
+   "vmax": 320,
+   "sections": [],
+   "electrification": "25 kV 50 Hz",
+   "protection": "TVM 430 / KVB",
+   "defaultTrain": "tgv_duplex",
+   "maxGrade": 0.035,
+   "minSpacing": 3000,
+   "lines": [
+    {
+     "id": "IC",
+     "product": "IC",
+     "label": "TGV inOui",
+     "trains": [
+      "tgv_duplex",
+      "tgv_pos"
+     ],
+     "every": 60,
+     "first": "05:40",
+     "last": "22:10",
+     "stops": "major",
+     "num": 102501,
+     "dwell": 90
+    }
+   ],
+   "v90": true,
+   "v90b": true,
+   "v101": true,
+   "stations": [
+    {
+     "name": "Lorraine TGV"
+    },
+    {
+     "name": "Strasbourg"
+    }
+   ]
+  },
+  {
+   "id": "strasbourg-karlsruhe",
+   "name": "Strasbourg – Kehl – Appenweier – Baden-Baden – Karlsruhe Hbf",
+   "line": "Europabahn / Rheintalbahn",
+   "country": "FR",
+   "cc": "FR,DE",
+   "classes": [
+    "standard_gauge",
+    "unknown"
+   ],
+   "via": [
+    "Strasbourg",
+    {
+     "wp": [
+      7.729529,
+      48.578699
+     ],
+     "label": "Strasbourg (zuid)",
+     "r": 25,
+     "strict": true
+    },
+    "Kehl",
+    {
+     "wp": [
+      7.97236,
+      48.54384
+     ],
+     "label": "Appenweierer Kurve",
+     "r": 20,
+     "strict": true
+    },
+    "Rastatt",
+    "Karlsruhe Hauptbahnhof"
+   ],
+   "majors": [
+    "Strasbourg",
+    "Karlsruhe Hauptbahnhof"
+   ],
+   "vmax": 250,
+   "sections": [],
+   "electrification": "25 kV 50 Hz / 15 kV 16,7 Hz",
+   "protection": "KVB / PZB / LZB",
+   "defaultTrain": "tgv_pos",
+   "maxGrade": 0.012,
+   "minSpacing": 3000,
+   "lines": [
+    {
+     "id": "IC",
+     "product": "IC",
+     "label": "TGV / ICE",
+     "trains": [
+      "tgv_pos",
+      "ice406"
+     ],
+     "every": 120,
+     "first": "06:50",
+     "last": "20:50",
+     "stops": "major",
+     "num": 102601,
+     "dwell": 60
+    },
+    {
+     "id": "GZ",
+     "product": "GZ",
+     "label": "Goederentrein",
+     "trains": [
+      "sncf_bb26000"
+     ],
+     "every": 120,
+     "first": "05:10",
+     "last": "21:10",
+     "stops": [
+      "Strasbourg",
+      "Karlsruhe Hauptbahnhof"
+     ],
+     "freight": true,
+     "num": 102681,
+     "dwell": 0
+    }
+   ],
+   "v90": true,
+   "v90b": true,
+   "v101": true,
+   "rename": {
+    "Krimmeri Meinau": "Krimmeri-Meinau",
+    "Karlsruhe Hauptbahnhof": "Karlsruhe Hbf"
+   },
+   "straightHead": true
   }
  ]
 }

@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-27",
+ "generated": "2026-12-28",
  "note": "Overstapstations tussen speelbare routes (automatisch uit de routebestanden).",
  "stations": {
   "uic:8001071": [
@@ -4327,6 +4327,186 @@
     ],
     "first": "Mannheim Hauptbahnhof",
     "last": "Karlsruhe Hauptbahnhof"
+   },
+   {
+    "route": "strasbourg-karlsruhe",
+    "routeName": "Strasbourg – Kehl – Appenweier – Baden-Baden – Karlsruhe Hbf",
+    "station": "karlsruhe-hbf",
+    "name": "Karlsruhe Hbf",
+    "pos": "end",
+    "dirs": [
+     -1
+    ],
+    "first": "Strasbourg",
+    "last": "Karlsruhe Hbf"
+   }
+  ],
+  "uic:8014234": [
+   {
+    "route": "karlsruhe-basel",
+    "routeName": "Karlsruhe Hbf – Offenburg – Freiburg (Breisgau) – Basel Bad Bf",
+    "station": "forchheim-b-karlsruhe",
+    "name": "Forchheim (b Karlsruhe)",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Karlsruhe Hauptbahnhof",
+    "last": "Basel Badischer Bahnhof"
+   },
+   {
+    "route": "strasbourg-karlsruhe",
+    "routeName": "Strasbourg – Kehl – Appenweier – Baden-Baden – Karlsruhe Hbf",
+    "station": "forchheim-b-karlsruhe",
+    "name": "Forchheim (b Karlsruhe)",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Strasbourg",
+    "last": "Karlsruhe Hbf"
+   }
+  ],
+  "uic:8069229": [
+   {
+    "route": "karlsruhe-basel",
+    "routeName": "Karlsruhe Hbf – Offenburg – Freiburg (Breisgau) – Basel Bad Bf",
+    "station": "sinzheim",
+    "name": "Sinzheim",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Karlsruhe Hauptbahnhof",
+    "last": "Basel Badischer Bahnhof"
+   },
+   {
+    "route": "strasbourg-karlsruhe",
+    "routeName": "Strasbourg – Kehl – Appenweier – Baden-Baden – Karlsruhe Hbf",
+    "station": "sinzheim",
+    "name": "Sinzheim",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Strasbourg",
+    "last": "Karlsruhe Hbf"
+   }
+  ],
+  "uic:8069224": [
+   {
+    "route": "karlsruhe-basel",
+    "routeName": "Karlsruhe Hbf – Offenburg – Freiburg (Breisgau) – Basel Bad Bf",
+    "station": "baden-baden-rebland",
+    "name": "Baden-Baden Rebland",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Karlsruhe Hauptbahnhof",
+    "last": "Basel Badischer Bahnhof"
+   },
+   {
+    "route": "strasbourg-karlsruhe",
+    "routeName": "Strasbourg – Kehl – Appenweier – Baden-Baden – Karlsruhe Hbf",
+    "station": "baden-baden-rebland",
+    "name": "Baden-Baden Rebland",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Strasbourg",
+    "last": "Karlsruhe Hbf"
+   }
+  ],
+  "uic:8014281": [
+   {
+    "route": "karlsruhe-basel",
+    "routeName": "Karlsruhe Hbf – Offenburg – Freiburg (Breisgau) – Basel Bad Bf",
+    "station": "buhl-baden",
+    "name": "Bühl (Baden)",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Karlsruhe Hauptbahnhof",
+    "last": "Basel Badischer Bahnhof"
+   },
+   {
+    "route": "strasbourg-karlsruhe",
+    "routeName": "Strasbourg – Kehl – Appenweier – Baden-Baden – Karlsruhe Hbf",
+    "station": "buhl-baden",
+    "name": "Bühl (Baden)",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Strasbourg",
+    "last": "Karlsruhe Hbf"
+   }
+  ],
+  "uic:8014283": [
+   {
+    "route": "karlsruhe-basel",
+    "routeName": "Karlsruhe Hbf – Offenburg – Freiburg (Breisgau) – Basel Bad Bf",
+    "station": "achern",
+    "name": "Achern",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Karlsruhe Hauptbahnhof",
+    "last": "Basel Badischer Bahnhof"
+   },
+   {
+    "route": "strasbourg-karlsruhe",
+    "routeName": "Strasbourg – Kehl – Appenweier – Baden-Baden – Karlsruhe Hbf",
+    "station": "achern",
+    "name": "Achern",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Strasbourg",
+    "last": "Karlsruhe Hbf"
+   }
+  ],
+  "uic:8014288": [
+   {
+    "route": "karlsruhe-basel",
+    "routeName": "Karlsruhe Hbf – Offenburg – Freiburg (Breisgau) – Basel Bad Bf",
+    "station": "renchen",
+    "name": "Renchen",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Karlsruhe Hauptbahnhof",
+    "last": "Basel Badischer Bahnhof"
+   },
+   {
+    "route": "strasbourg-karlsruhe",
+    "routeName": "Strasbourg – Kehl – Appenweier – Baden-Baden – Karlsruhe Hbf",
+    "station": "renchen",
+    "name": "Renchen",
+    "pos": "mid",
+    "dirs": [
+     1,
+     -1
+    ],
+    "first": "Strasbourg",
+    "last": "Karlsruhe Hbf"
    }
   ],
   "uic:8500090": [
@@ -7423,6 +7603,32 @@
     "last": "Pécs"
    }
   ],
+  "uic:8714210": [
+   {
+    "route": "paris-lorraine",
+    "routeName": "Paris-Est – Champagne-Ardenne TGV – Meuse TGV – Lorraine TGV",
+    "station": "lorraine-tgv",
+    "name": "Lorraine TGV",
+    "pos": "end",
+    "dirs": [
+     -1
+    ],
+    "first": "Paris Gare de l'Est",
+    "last": "Lorraine TGV"
+   },
+   {
+    "route": "lorraine-strasbourg",
+    "routeName": "Lorraine TGV – LGV Est (Saverne-tunnel) – Vendenheim – Strasbourg",
+    "station": "lorraine-tgv",
+    "name": "Lorraine TGV",
+    "pos": "start",
+    "dirs": [
+     1
+    ],
+    "first": "Lorraine TGV",
+    "last": "Strasbourg"
+   }
+  ],
   "uic:8739100": [
    {
     "route": "paris-bordeaux",
@@ -8029,6 +8235,32 @@
     ],
     "first": "Halle (Saale) Hauptbahnhof",
     "last": "Magdeburg Hauptbahnhof"
+   }
+  ],
+  "osm:Strasbourg": [
+   {
+    "route": "lorraine-strasbourg",
+    "routeName": "Lorraine TGV – LGV Est (Saverne-tunnel) – Vendenheim – Strasbourg",
+    "station": "strasbourg",
+    "name": "Strasbourg",
+    "pos": "end",
+    "dirs": [
+     -1
+    ],
+    "first": "Lorraine TGV",
+    "last": "Strasbourg"
+   },
+   {
+    "route": "strasbourg-karlsruhe",
+    "routeName": "Strasbourg – Kehl – Appenweier – Baden-Baden – Karlsruhe Hbf",
+    "station": "strasbourg",
+    "name": "Strasbourg",
+    "pos": "start",
+    "dirs": [
+     1
+    ],
+    "first": "Strasbourg",
+    "last": "Karlsruhe Hbf"
    }
   ]
  }
