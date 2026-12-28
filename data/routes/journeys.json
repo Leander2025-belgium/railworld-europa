@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-28T04:51:50.488Z",
+ "generated": "2026-12-28T21:43:54.206Z",
  "note": "Doorlopende reizen: één tracé over meerdere routebestanden, gecontroleerd door tools/routegen/journeys.mjs",
  "journeys": [
   {
@@ -6437,6 +6437,1018 @@
    ],
    "tunnels": 4,
    "bridges": 32
+  },
+  {
+   "id": "reis:muenchen-budapest",
+   "journey": true,
+   "name": "München – Salzburg – Linz – Wien – Győr – Budapest",
+   "country": "DE",
+   "from": "München Hauptbahnhof",
+   "to": "Budapest-Kelenföld",
+   "narrow": false,
+   "minElev": 105,
+   "maxElev": 623,
+   "minPlatform": 320,
+   "start": [
+    {
+     "id": "munchen-hauptbahnhof",
+     "name": "München Hauptbahnhof",
+     "lat": 48.141842,
+     "lon": 11.55759,
+     "cat": 3
+    },
+    {
+     "id": "rosenheimer-platz",
+     "name": "Rosenheimer Platz",
+     "lat": 48.129199,
+     "lon": 11.593202,
+     "cat": 2
+    },
+    {
+     "id": "berg-am-laim",
+     "name": "Berg am Laim",
+     "lat": 48.133934,
+     "lon": 11.633624,
+     "cat": 2
+    },
+    {
+     "id": "zorneding",
+     "name": "Zorneding",
+     "lat": 48.089558,
+     "lon": 11.832464,
+     "cat": 2
+    },
+    {
+     "id": "kirchseeon",
+     "name": "Kirchseeon",
+     "lat": 48.070843,
+     "lon": 11.887187,
+     "cat": 2
+    },
+    {
+     "id": "grafing-bahnhof",
+     "name": "Grafing Bahnhof",
+     "lat": 48.043461,
+     "lon": 11.940081,
+     "cat": 2
+    },
+    {
+     "id": "assling-oberbayern",
+     "name": "Aßling (Oberbayern)",
+     "lat": 47.989609,
+     "lon": 11.993544,
+     "cat": 2
+    },
+    {
+     "id": "ostermunchen",
+     "name": "Ostermünchen",
+     "lat": 47.942136,
+     "lon": 12.041626,
+     "cat": 2
+    },
+    {
+     "id": "grosskarolinenfeld",
+     "name": "Großkarolinenfeld",
+     "lat": 47.888846,
+     "lon": 12.085015,
+     "cat": 2
+    },
+    {
+     "id": "rosenheim",
+     "name": "Rosenheim",
+     "lat": 47.850086,
+     "lon": 12.119255,
+     "cat": 3
+    },
+    {
+     "id": "bad-endorf-oberbay",
+     "name": "Bad Endorf (Oberbay)",
+     "lat": 47.904849,
+     "lon": 12.301759,
+     "cat": 2
+    },
+    {
+     "id": "prien-am-chiemsee",
+     "name": "Prien am Chiemsee",
+     "lat": 47.855074,
+     "lon": 12.346922,
+     "cat": 2
+    },
+    {
+     "id": "ubersee",
+     "name": "Übersee",
+     "lat": 47.822076,
+     "lon": 12.487395,
+     "cat": 2
+    },
+    {
+     "id": "traunstein",
+     "name": "Traunstein",
+     "lat": 47.869674,
+     "lon": 12.638793,
+     "cat": 2
+    },
+    {
+     "id": "teisendorf",
+     "name": "Teisendorf",
+     "lat": 47.849133,
+     "lon": 12.834876,
+     "cat": 2
+    },
+    {
+     "id": "freilassing",
+     "name": "Freilassing",
+     "lat": 47.83691,
+     "lon": 12.976704,
+     "cat": 2
+    },
+    {
+     "id": "salzburg-hauptbahnhof",
+     "name": "Salzburg Hauptbahnhof",
+     "lat": 47.81316,
+     "lon": 13.045456,
+     "cat": 3
+    },
+    {
+     "id": "hallwang-elixhausen",
+     "name": "Hallwang-Elixhausen",
+     "lat": 47.857927,
+     "lon": 13.091797,
+     "cat": 2
+    },
+    {
+     "id": "neumarkt-am-wallersee",
+     "name": "Neumarkt am Wallersee",
+     "lat": 47.955772,
+     "lon": 13.225922,
+     "cat": 2
+    },
+    {
+     "id": "frankenmarkt",
+     "name": "Frankenmarkt",
+     "lat": 47.982902,
+     "lon": 13.431966,
+     "cat": 2
+    },
+    {
+     "id": "vocklamarkt",
+     "name": "Vöcklamarkt",
+     "lat": 47.99799,
+     "lon": 13.489461,
+     "cat": 2
+    },
+    {
+     "id": "redl-zipf",
+     "name": "Redl-Zipf",
+     "lat": 48.026218,
+     "lon": 13.515035,
+     "cat": 2
+    },
+    {
+     "id": "vocklabruck",
+     "name": "Vöcklabruck",
+     "lat": 48.010067,
+     "lon": 13.663727,
+     "cat": 2
+    },
+    {
+     "id": "attnang-puchheim",
+     "name": "Attnang-Puchheim",
+     "lat": 48.012636,
+     "lon": 13.72067,
+     "cat": 2
+    },
+    {
+     "id": "schwanenstadt",
+     "name": "Schwanenstadt",
+     "lat": 48.053485,
+     "lon": 13.767164,
+     "cat": 2
+    },
+    {
+     "id": "gunskirchen",
+     "name": "Gunskirchen",
+     "lat": 48.132681,
+     "lon": 13.946111,
+     "cat": 2
+    },
+    {
+     "id": "wels-hauptbahnhof",
+     "name": "Wels Hauptbahnhof",
+     "lat": 48.165841,
+     "lon": 14.026533,
+     "cat": 2
+    },
+    {
+     "id": "marchtrenk",
+     "name": "Marchtrenk",
+     "lat": 48.201302,
+     "lon": 14.09998,
+     "cat": 2
+    },
+    {
+     "id": "horsching",
+     "name": "Hörsching",
+     "lat": 48.245549,
+     "lon": 14.186021,
+     "cat": 2
+    },
+    {
+     "id": "linz-hauptbahnhof",
+     "name": "Linz Hauptbahnhof",
+     "lat": 48.290429,
+     "lon": 14.291494,
+     "cat": 3
+    },
+    {
+     "id": "st-valentin",
+     "name": "St. Valentin",
+     "lat": 48.178698,
+     "lon": 14.521231,
+     "cat": 2
+    },
+    {
+     "id": "amstetten",
+     "name": "Amstetten",
+     "lat": 48.121519,
+     "lon": 14.878592,
+     "cat": 2
+    },
+    {
+     "id": "blindenmarkt",
+     "name": "Blindenmarkt",
+     "lat": 48.125174,
+     "lon": 14.979911,
+     "cat": 2
+    },
+    {
+     "id": "ybbs-an-der-donau",
+     "name": "Ybbs an der Donau",
+     "lat": 48.15885,
+     "lon": 15.099765,
+     "cat": 2
+    },
+    {
+     "id": "pochlarn",
+     "name": "Pöchlarn",
+     "lat": 48.207992,
+     "lon": 15.216368,
+     "cat": 2
+    },
+    {
+     "id": "prinzersdorf",
+     "name": "Prinzersdorf",
+     "lat": 48.203059,
+     "lon": 15.526138,
+     "cat": 2
+    },
+    {
+     "id": "st-polten-hauptbahnhof",
+     "name": "St. Pölten Hauptbahnhof",
+     "lat": 48.208545,
+     "lon": 15.624751,
+     "cat": 3
+    },
+    {
+     "id": "tullnerfeld",
+     "name": "Tullnerfeld",
+     "lat": 48.295162,
+     "lon": 15.996531,
+     "cat": 2
+    },
+    {
+     "id": "wien-hauptbahnhof",
+     "name": "Wien Hauptbahnhof",
+     "lat": 48.184645,
+     "lon": 16.377842,
+     "cat": 3
+    },
+    {
+     "id": "himberg",
+     "name": "Himberg",
+     "lat": 48.081931,
+     "lon": 16.445173,
+     "cat": 2
+    },
+    {
+     "id": "gramatneusiedl",
+     "name": "Gramatneusiedl",
+     "lat": 48.03633,
+     "lon": 16.488362,
+     "cat": 2
+    },
+    {
+     "id": "gotzendorf-an-der-leitha",
+     "name": "Götzendorf an der Leitha",
+     "lat": 48.025738,
+     "lon": 16.586222,
+     "cat": 2
+    },
+    {
+     "id": "bruck-an-der-leitha",
+     "name": "Bruck an der Leitha",
+     "lat": 48.019032,
+     "lon": 16.78094,
+     "cat": 2
+    },
+    {
+     "id": "zurndorf",
+     "name": "Zurndorf",
+     "lat": 47.968118,
+     "lon": 17.023999,
+     "cat": 2
+    },
+    {
+     "id": "nickelsdorf",
+     "name": "Nickelsdorf",
+     "lat": 47.942848,
+     "lon": 17.086255,
+     "cat": 2
+    },
+    {
+     "id": "hegyeshalom",
+     "name": "Hegyeshalom",
+     "lat": 47.91308,
+     "lon": 17.146545,
+     "cat": 3
+    },
+    {
+     "id": "mosonmagyarovar",
+     "name": "Mosonmagyaróvár",
+     "lat": 47.84942,
+     "lon": 17.267562,
+     "cat": 2
+    },
+    {
+     "id": "kimle-karolyhaza",
+     "name": "Kimle-Károlyháza",
+     "lat": 47.804244,
+     "lon": 17.341967,
+     "cat": 2
+    },
+    {
+     "id": "lebeny-mosonszentmiklos",
+     "name": "Lébény-Mosonszentmiklós",
+     "lat": 47.755874,
+     "lon": 17.42543,
+     "cat": 2
+    },
+    {
+     "id": "otteveny",
+     "name": "Öttevény",
+     "lat": 47.71961,
+     "lon": 17.489303,
+     "cat": 2
+    },
+    {
+     "id": "gyor",
+     "name": "Győr",
+     "lat": 47.681876,
+     "lon": 17.634881,
+     "cat": 3
+    },
+    {
+     "id": "gyorszentivan",
+     "name": "Győrszentiván",
+     "lat": 47.688572,
+     "lon": 17.746011,
+     "cat": 2
+    },
+    {
+     "id": "nagyszentjanos",
+     "name": "Nagyszentjános",
+     "lat": 47.705516,
+     "lon": 17.87195,
+     "cat": 2
+    },
+    {
+     "id": "acs",
+     "name": "Ács",
+     "lat": 47.717006,
+     "lon": 18.004513,
+     "cat": 2
+    },
+    {
+     "id": "komarom",
+     "name": "Komárom",
+     "lat": 47.749457,
+     "lon": 18.113875,
+     "cat": 2
+    },
+    {
+     "id": "almasfuzito",
+     "name": "Almásfüzitő",
+     "lat": 47.724818,
+     "lon": 18.26156,
+     "cat": 2
+    },
+    {
+     "id": "tata",
+     "name": "Tata",
+     "lat": 47.66392,
+     "lon": 18.327856,
+     "cat": 2
+    },
+    {
+     "id": "tatabanya",
+     "name": "Tatabánya",
+     "lat": 47.585171,
+     "lon": 18.392436,
+     "cat": 3
+    },
+    {
+     "id": "szarliget",
+     "name": "Szárliget",
+     "lat": 47.51903,
+     "lon": 18.495275,
+     "cat": 2
+    },
+    {
+     "id": "bicske",
+     "name": "Bicske",
+     "lat": 47.484093,
+     "lon": 18.618417,
+     "cat": 2
+    },
+    {
+     "id": "herceghalom",
+     "name": "Herceghalom",
+     "lat": 47.493669,
+     "lon": 18.745832,
+     "cat": 2
+    },
+    {
+     "id": "biatorbagy",
+     "name": "Biatorbágy",
+     "lat": 47.480289,
+     "lon": 18.8345,
+     "cat": 2
+    },
+    {
+     "id": "budaors",
+     "name": "Budaörs",
+     "lat": 47.447599,
+     "lon": 18.964982,
+     "cat": 2
+    },
+    {
+     "id": "budapest-kelenfold",
+     "name": "Budapest-Kelenföld",
+     "lat": 47.464361,
+     "lon": 19.020963,
+     "cat": 3
+    }
+   ],
+   "electrification": "15 kV 16,7 Hz / 15 kV 16,7 Hz / 25 kV 50 Hz",
+   "protection": "PZB / LZB / PZB / ETCS / PZB / EVM / ETCS",
+   "countries": [
+    "DE",
+    "AT",
+    "HU"
+   ],
+   "defaultTrain": "obb_railjet",
+   "segments": [
+    {
+     "route": "muenchen-salzburg",
+     "from": null,
+     "to": "salzburg-hauptbahnhof"
+    },
+    {
+     "route": "salzburg-wien",
+     "from": "salzburg-hauptbahnhof",
+     "to": "wien-hauptbahnhof"
+    },
+    {
+     "route": "wien-budapest",
+     "from": "wien-hauptbahnhof",
+     "to": null
+    }
+   ],
+   "km": 706.3,
+   "stations": 94,
+   "gauge": 1.435,
+   "junctions": [
+    {
+     "at": "salzburg-hauptbahnhof",
+     "maxStepM": 2,
+     "turnDeg": 9.3,
+     "kink60mDeg": 1.7
+    },
+    {
+     "at": "wien-hauptbahnhof",
+     "maxStepM": 2,
+     "turnDeg": 33.8,
+     "kink60mDeg": 6.7
+    }
+   ],
+   "tunnels": 20,
+   "bridges": 41
+  },
+  {
+   "id": "reis:budapest-muenchen",
+   "journey": true,
+   "name": "Budapest – Győr – Wien – Linz – Salzburg – München",
+   "country": "HU",
+   "from": "Budapest-Kelenföld",
+   "to": "München Hauptbahnhof",
+   "narrow": false,
+   "minElev": 105,
+   "maxElev": 623,
+   "minPlatform": 320,
+   "start": [
+    {
+     "id": "budapest-kelenfold",
+     "name": "Budapest-Kelenföld",
+     "lat": 47.464361,
+     "lon": 19.020963,
+     "cat": 3
+    },
+    {
+     "id": "budaors",
+     "name": "Budaörs",
+     "lat": 47.447599,
+     "lon": 18.964982,
+     "cat": 2
+    },
+    {
+     "id": "biatorbagy",
+     "name": "Biatorbágy",
+     "lat": 47.480289,
+     "lon": 18.8345,
+     "cat": 2
+    },
+    {
+     "id": "herceghalom",
+     "name": "Herceghalom",
+     "lat": 47.493669,
+     "lon": 18.745832,
+     "cat": 2
+    },
+    {
+     "id": "bicske",
+     "name": "Bicske",
+     "lat": 47.484093,
+     "lon": 18.618417,
+     "cat": 2
+    },
+    {
+     "id": "szarliget",
+     "name": "Szárliget",
+     "lat": 47.51903,
+     "lon": 18.495275,
+     "cat": 2
+    },
+    {
+     "id": "tatabanya",
+     "name": "Tatabánya",
+     "lat": 47.585171,
+     "lon": 18.392436,
+     "cat": 3
+    },
+    {
+     "id": "tata",
+     "name": "Tata",
+     "lat": 47.66392,
+     "lon": 18.327856,
+     "cat": 2
+    },
+    {
+     "id": "almasfuzito",
+     "name": "Almásfüzitő",
+     "lat": 47.724818,
+     "lon": 18.26156,
+     "cat": 2
+    },
+    {
+     "id": "komarom",
+     "name": "Komárom",
+     "lat": 47.749457,
+     "lon": 18.113875,
+     "cat": 2
+    },
+    {
+     "id": "acs",
+     "name": "Ács",
+     "lat": 47.717006,
+     "lon": 18.004513,
+     "cat": 2
+    },
+    {
+     "id": "nagyszentjanos",
+     "name": "Nagyszentjános",
+     "lat": 47.705516,
+     "lon": 17.87195,
+     "cat": 2
+    },
+    {
+     "id": "gyorszentivan",
+     "name": "Győrszentiván",
+     "lat": 47.688572,
+     "lon": 17.746011,
+     "cat": 2
+    },
+    {
+     "id": "gyor",
+     "name": "Győr",
+     "lat": 47.681876,
+     "lon": 17.634881,
+     "cat": 3
+    },
+    {
+     "id": "otteveny",
+     "name": "Öttevény",
+     "lat": 47.71961,
+     "lon": 17.489303,
+     "cat": 2
+    },
+    {
+     "id": "lebeny-mosonszentmiklos",
+     "name": "Lébény-Mosonszentmiklós",
+     "lat": 47.755874,
+     "lon": 17.42543,
+     "cat": 2
+    },
+    {
+     "id": "kimle-karolyhaza",
+     "name": "Kimle-Károlyháza",
+     "lat": 47.804244,
+     "lon": 17.341967,
+     "cat": 2
+    },
+    {
+     "id": "mosonmagyarovar",
+     "name": "Mosonmagyaróvár",
+     "lat": 47.84942,
+     "lon": 17.267562,
+     "cat": 2
+    },
+    {
+     "id": "hegyeshalom",
+     "name": "Hegyeshalom",
+     "lat": 47.91308,
+     "lon": 17.146545,
+     "cat": 3
+    },
+    {
+     "id": "nickelsdorf",
+     "name": "Nickelsdorf",
+     "lat": 47.942848,
+     "lon": 17.086255,
+     "cat": 2
+    },
+    {
+     "id": "zurndorf",
+     "name": "Zurndorf",
+     "lat": 47.968118,
+     "lon": 17.023999,
+     "cat": 2
+    },
+    {
+     "id": "bruck-an-der-leitha",
+     "name": "Bruck an der Leitha",
+     "lat": 48.019032,
+     "lon": 16.78094,
+     "cat": 2
+    },
+    {
+     "id": "gotzendorf-an-der-leitha",
+     "name": "Götzendorf an der Leitha",
+     "lat": 48.025738,
+     "lon": 16.586222,
+     "cat": 2
+    },
+    {
+     "id": "gramatneusiedl",
+     "name": "Gramatneusiedl",
+     "lat": 48.03633,
+     "lon": 16.488362,
+     "cat": 2
+    },
+    {
+     "id": "himberg",
+     "name": "Himberg",
+     "lat": 48.081931,
+     "lon": 16.445173,
+     "cat": 2
+    },
+    {
+     "id": "wien-hauptbahnhof",
+     "name": "Wien Hauptbahnhof",
+     "lat": 48.184438,
+     "lon": 16.377881,
+     "cat": 3
+    },
+    {
+     "id": "tullnerfeld",
+     "name": "Tullnerfeld",
+     "lat": 48.295162,
+     "lon": 15.996531,
+     "cat": 2
+    },
+    {
+     "id": "st-polten-hauptbahnhof",
+     "name": "St. Pölten Hauptbahnhof",
+     "lat": 48.208545,
+     "lon": 15.624751,
+     "cat": 3
+    },
+    {
+     "id": "prinzersdorf",
+     "name": "Prinzersdorf",
+     "lat": 48.203059,
+     "lon": 15.526138,
+     "cat": 2
+    },
+    {
+     "id": "pochlarn",
+     "name": "Pöchlarn",
+     "lat": 48.207992,
+     "lon": 15.216368,
+     "cat": 2
+    },
+    {
+     "id": "ybbs-an-der-donau",
+     "name": "Ybbs an der Donau",
+     "lat": 48.15885,
+     "lon": 15.099765,
+     "cat": 2
+    },
+    {
+     "id": "blindenmarkt",
+     "name": "Blindenmarkt",
+     "lat": 48.125174,
+     "lon": 14.979911,
+     "cat": 2
+    },
+    {
+     "id": "amstetten",
+     "name": "Amstetten",
+     "lat": 48.121519,
+     "lon": 14.878592,
+     "cat": 2
+    },
+    {
+     "id": "st-valentin",
+     "name": "St. Valentin",
+     "lat": 48.178698,
+     "lon": 14.521231,
+     "cat": 2
+    },
+    {
+     "id": "linz-hauptbahnhof",
+     "name": "Linz Hauptbahnhof",
+     "lat": 48.290429,
+     "lon": 14.291494,
+     "cat": 3
+    },
+    {
+     "id": "horsching",
+     "name": "Hörsching",
+     "lat": 48.245549,
+     "lon": 14.186021,
+     "cat": 2
+    },
+    {
+     "id": "marchtrenk",
+     "name": "Marchtrenk",
+     "lat": 48.201302,
+     "lon": 14.09998,
+     "cat": 2
+    },
+    {
+     "id": "wels-hauptbahnhof",
+     "name": "Wels Hauptbahnhof",
+     "lat": 48.165841,
+     "lon": 14.026533,
+     "cat": 2
+    },
+    {
+     "id": "gunskirchen",
+     "name": "Gunskirchen",
+     "lat": 48.132681,
+     "lon": 13.946111,
+     "cat": 2
+    },
+    {
+     "id": "schwanenstadt",
+     "name": "Schwanenstadt",
+     "lat": 48.053485,
+     "lon": 13.767164,
+     "cat": 2
+    },
+    {
+     "id": "attnang-puchheim",
+     "name": "Attnang-Puchheim",
+     "lat": 48.012636,
+     "lon": 13.72067,
+     "cat": 2
+    },
+    {
+     "id": "vocklabruck",
+     "name": "Vöcklabruck",
+     "lat": 48.010067,
+     "lon": 13.663727,
+     "cat": 2
+    },
+    {
+     "id": "redl-zipf",
+     "name": "Redl-Zipf",
+     "lat": 48.026218,
+     "lon": 13.515035,
+     "cat": 2
+    },
+    {
+     "id": "vocklamarkt",
+     "name": "Vöcklamarkt",
+     "lat": 47.99799,
+     "lon": 13.489461,
+     "cat": 2
+    },
+    {
+     "id": "frankenmarkt",
+     "name": "Frankenmarkt",
+     "lat": 47.982902,
+     "lon": 13.431966,
+     "cat": 2
+    },
+    {
+     "id": "neumarkt-am-wallersee",
+     "name": "Neumarkt am Wallersee",
+     "lat": 47.955772,
+     "lon": 13.225922,
+     "cat": 2
+    },
+    {
+     "id": "hallwang-elixhausen",
+     "name": "Hallwang-Elixhausen",
+     "lat": 47.857927,
+     "lon": 13.091797,
+     "cat": 2
+    },
+    {
+     "id": "salzburg-hauptbahnhof",
+     "name": "Salzburg Hauptbahnhof",
+     "lat": 47.812802,
+     "lon": 13.046439,
+     "cat": 3
+    },
+    {
+     "id": "freilassing",
+     "name": "Freilassing",
+     "lat": 47.83691,
+     "lon": 12.976704,
+     "cat": 2
+    },
+    {
+     "id": "teisendorf",
+     "name": "Teisendorf",
+     "lat": 47.849133,
+     "lon": 12.834876,
+     "cat": 2
+    },
+    {
+     "id": "traunstein",
+     "name": "Traunstein",
+     "lat": 47.869674,
+     "lon": 12.638793,
+     "cat": 2
+    },
+    {
+     "id": "ubersee",
+     "name": "Übersee",
+     "lat": 47.822076,
+     "lon": 12.487395,
+     "cat": 2
+    },
+    {
+     "id": "prien-am-chiemsee",
+     "name": "Prien am Chiemsee",
+     "lat": 47.855074,
+     "lon": 12.346922,
+     "cat": 2
+    },
+    {
+     "id": "bad-endorf-oberbay",
+     "name": "Bad Endorf (Oberbay)",
+     "lat": 47.904849,
+     "lon": 12.301759,
+     "cat": 2
+    },
+    {
+     "id": "rosenheim",
+     "name": "Rosenheim",
+     "lat": 47.850086,
+     "lon": 12.119255,
+     "cat": 3
+    },
+    {
+     "id": "grosskarolinenfeld",
+     "name": "Großkarolinenfeld",
+     "lat": 47.888846,
+     "lon": 12.085015,
+     "cat": 2
+    },
+    {
+     "id": "ostermunchen",
+     "name": "Ostermünchen",
+     "lat": 47.942136,
+     "lon": 12.041626,
+     "cat": 2
+    },
+    {
+     "id": "assling-oberbayern",
+     "name": "Aßling (Oberbayern)",
+     "lat": 47.989609,
+     "lon": 11.993544,
+     "cat": 2
+    },
+    {
+     "id": "grafing-bahnhof",
+     "name": "Grafing Bahnhof",
+     "lat": 48.043461,
+     "lon": 11.940081,
+     "cat": 2
+    },
+    {
+     "id": "kirchseeon",
+     "name": "Kirchseeon",
+     "lat": 48.070843,
+     "lon": 11.887187,
+     "cat": 2
+    },
+    {
+     "id": "zorneding",
+     "name": "Zorneding",
+     "lat": 48.089558,
+     "lon": 11.832464,
+     "cat": 2
+    },
+    {
+     "id": "berg-am-laim",
+     "name": "Berg am Laim",
+     "lat": 48.133934,
+     "lon": 11.633624,
+     "cat": 2
+    },
+    {
+     "id": "rosenheimer-platz",
+     "name": "Rosenheimer Platz",
+     "lat": 48.129199,
+     "lon": 11.593202,
+     "cat": 2
+    },
+    {
+     "id": "munchen-hauptbahnhof",
+     "name": "München Hauptbahnhof",
+     "lat": 48.141842,
+     "lon": 11.55759,
+     "cat": 3
+    }
+   ],
+   "electrification": "15 kV 16,7 Hz / 25 kV 50 Hz / 15 kV 16,7 Hz",
+   "protection": "PZB / EVM / ETCS / PZB / ETCS / PZB / LZB",
+   "countries": [
+    "HU",
+    "AT",
+    "DE"
+   ],
+   "defaultTrain": "obb_railjet",
+   "segments": [
+    {
+     "route": "wien-budapest",
+     "from": null,
+     "to": "wien-hauptbahnhof"
+    },
+    {
+     "route": "salzburg-wien",
+     "from": "wien-hauptbahnhof",
+     "to": "salzburg-hauptbahnhof"
+    },
+    {
+     "route": "muenchen-salzburg",
+     "from": "salzburg-hauptbahnhof",
+     "to": null
+    }
+   ],
+   "km": 706.3,
+   "stations": 94,
+   "gauge": 1.435,
+   "junctions": [
+    {
+     "at": "wien-hauptbahnhof",
+     "maxStepM": 2,
+     "turnDeg": 26.6,
+     "kink60mDeg": 4.7
+    },
+    {
+     "at": "salzburg-hauptbahnhof",
+     "maxStepM": 2,
+     "turnDeg": 35.8,
+     "kink60mDeg": 8.3
+    }
+   ],
+   "tunnels": 20,
+   "bridges": 41
   }
  ],
  "rejected": [

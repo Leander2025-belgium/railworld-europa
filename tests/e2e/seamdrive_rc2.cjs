@@ -24,8 +24,8 @@ const DEF = ['reis:oostende-frankfurt', 'reis:amsterdam-brussel', 'reis:amsterda
       await p.evaluate((id) => { window.__marker = 'zelfde-pagina'; window.__loadCalls = 0; const ui = window.__app.ui, o = ui.loading.bind(ui); ui.loading = (...x) => { window.__loadCalls++; return o(...x); };
         return window.__app.start({ mode: 'driver', route: id, dir: 1, time: 11 * 3600, season: 'summer', weather: 'clear', difficulty: 'beginner', traffic: false, events: false }); }, JID);
       await p.waitForFunction(() => window.__game && window.__game.running, null, { timeout: 900000, polling: 1000 });
-      const info = await p.evaluate(() => { const g = window.__game, Rt = g.route; const j = Rt.data.segments.find(s => s.until); const B = Rt.stationById[j.until];
-        const cand = Rt.stations.filter(s => s.s < B.s - 9000).sort((a, b) => b.s - a.s); return { L: Rt.L, border: B.s, borderName: B.name, borderId: B.id, from: (cand[0] || Rt.stations[0]).id, fromS: (cand[0] || Rt.stations[0]).s }; });
+      const info = await p.evaluate((bi) => { const g = window.__game, Rt = g.route; const j = Rt.data.segments.filter(s => s.until)[bi] || Rt.data.segments.find(s => s.until); /* 10.1: SEAM_BORDER=n kiest de n-de interne grens */ const B = Rt.stationById[j.until];
+        const cand = Rt.stations.filter(s => s.s < B.s - 9000).sort((a, b) => b.s - a.s); return { L: Rt.L, border: B.s, borderName: B.name, borderId: B.id, from: (cand[0] || Rt.stations[0]).id, fromS: (cand[0] || Rt.stations[0]).s }; }, +(process.env.SEAM_BORDER || 0));
       R.border = info.borderName;
       await p.evaluate(([id, from]) => window.__app.start({ mode: 'driver', route: id, from, dir: 1, time: 11 * 3600, season: 'summer', weather: 'clear', difficulty: 'beginner', traffic: false, events: false }), [JID, info.from]);
       await p.waitForFunction(() => window.__game && window.__game.running, null, { timeout: 900000, polling: 1000 });

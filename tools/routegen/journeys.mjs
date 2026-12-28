@@ -59,6 +59,9 @@ const PRESETS = [
   ['strasbourg-paris', 'Strasbourg – LGV Est – Paris-Est', [['lorraine-strasbourg', null, 'lorraine-tgv'], ['paris-lorraine', 'lorraine-tgv', null]]],
   ['paris-karlsruhe', 'Paris-Est – Strasbourg – Kehl – Karlsruhe', [['paris-lorraine', null, 'lorraine-tgv'], ['lorraine-strasbourg', 'lorraine-tgv', 'strasbourg'], ['strasbourg-karlsruhe', 'strasbourg', null]]],
   ['karlsruhe-paris', 'Karlsruhe – Kehl – Strasbourg – Paris-Est', [['strasbourg-karlsruhe', null, 'strasbourg'], ['lorraine-strasbourg', 'strasbourg', 'lorraine-tgv'], ['paris-lorraine', 'lorraine-tgv', null]]],
+  /* 10.1 Connected Europe 7.0: Railjet München – Wien – Budapest rijdt in werkelijkheid zonder kopmaken door Wien Hbf (doorgangsstation) */
+  ['muenchen-budapest', 'München – Salzburg – Linz – Wien – Győr – Budapest', [['muenchen-salzburg', null, 'salzburg-hauptbahnhof'], ['salzburg-wien', 'salzburg-hauptbahnhof', 'wien-hauptbahnhof'], ['wien-budapest', 'wien-hauptbahnhof', null]]],
+  ['budapest-muenchen', 'Budapest – Győr – Wien – Linz – Salzburg – München', [['wien-budapest', null, 'wien-hauptbahnhof'], ['salzburg-wien', 'wien-hauptbahnhof', 'salzburg-hauptbahnhof'], ['muenchen-salzburg', 'salzburg-hauptbahnhof', null]]],
   ['basel-chur', 'Basel – Zürich – Chur', [['basel-zuerich', null, 'zurich-hauptbahnhof'], ['zuerich-chur', 'zurich-hb', null]]],
 ];
 const out = [], rejected = [];

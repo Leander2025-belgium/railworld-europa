@@ -1,0 +1,615 @@
+{
+ "reis:oostende-frankfurt": {
+  "L": 522664,
+  "borders": [
+   {
+    "station": "Brussel-Zuid",
+    "id": "brussel-zuid",
+    "s": 116046,
+    "limAt": 60,
+    "limMinus1k": 130,
+    "limPlus1k": 60,
+    "minWithin3k": 60,
+    "maxWithin3k": 160,
+    "stops": true
+   },
+   {
+    "station": "Köln Hauptbahnhof",
+    "id": "koln-hauptbahnhof",
+    "s": 343884,
+    "limAt": 60,
+    "limMinus1k": 70,
+    "limPlus1k": 100,
+    "minWithin3k": 60,
+    "maxWithin3k": 300,
+    "stops": true
+   }
+  ]
+ },
+ "reis:oostende-koeln": {
+  "L": 348015,
+  "borders": [
+   {
+    "station": "Brussel-Zuid",
+    "id": "brussel-zuid",
+    "s": 115814,
+    "limAt": 60,
+    "limMinus1k": 130,
+    "limPlus1k": 60,
+    "minWithin3k": 60,
+    "maxWithin3k": 160,
+    "stops": true
+   }
+  ]
+ },
+ "reis:oostende-amsterdam": {
+  "L": 340999,
+  "borders": [
+   {
+    "station": "Brussel-Zuid",
+    "id": "brussel-zuid",
+    "s": 114584,
+    "limAt": 60,
+    "limMinus1k": 130,
+    "limPlus1k": 60,
+    "minWithin3k": 60,
+    "maxWithin3k": 160,
+    "stops": true
+   },
+   {
+    "station": "Antwerpen-Centraal",
+    "id": "antwerpen-centraal",
+    "s": 161600,
+    "limAt": 60,
+    "limMinus1k": 160,
+    "limPlus1k": 140,
+    "minWithin3k": 60,
+    "maxWithin3k": 160,
+    "stops": true
+   },
+   {
+    "station": "Rotterdam Centraal",
+    "id": "rotterdam-centraal",
+    "s": 255486,
+    "limAt": 60,
+    "limMinus1k": 140,
+    "limPlus1k": 100,
+    "minWithin3k": 60,
+    "maxWithin3k": 140,
+    "stops": true
+   }
+  ]
+ },
+ "reis:amsterdam-brussel": {
+  "L": 230215,
+  "borders": [
+   {
+    "station": "Rotterdam Centraal",
+    "id": "rotterdam-centraal",
+    "s": 85316,
+    "limAt": 60,
+    "limMinus1k": 140,
+    "limPlus1k": 90,
+    "minWithin3k": 60,
+    "maxWithin3k": 140,
+    "stops": false
+   },
+   {
+    "station": "Antwerpen-Centraal",
+    "id": "antwerpen-centraal",
+    "s": 179146,
+    "limAt": 60,
+    "limMinus1k": 140,
+    "limPlus1k": 100,
+    "minWithin3k": 60,
+    "maxWithin3k": 160,
+    "stops": false
+   }
+  ]
+ },
+ "reis:oostende-knokke": {
+  "L": 118187,
+  "borders": [
+   {
+    "station": "Brugge",
+    "id": "brugge",
+    "s": 94518,
+    "limAt": 60,
+    "limMinus1k": 160,
+    "limPlus1k": 100,
+    "minWithin3k": 60,
+    "maxWithin3k": 160,
+    "stops": true
+   }
+  ]
+ },
+ "reis:muenchen-innsbruck": {
+  "L": 159691,
+  "borders": [
+   {
+    "station": "Garmisch-Partenkirchen",
+    "id": "garmisch-partenkirchen",
+    "s": 99632,
+    "limAt": 60,
+    "limMinus1k": 100,
+    "limPlus1k": 100,
+    "minWithin3k": 60,
+    "maxWithin3k": 100,
+    "stops": false
+   }
+  ]
+ },
+ "reis:hamburg-kobenhavn": {
+  "L": 517452,
+  "borders": [
+   {
+    "station": "Odense",
+    "id": "odense",
+    "s": 354222,
+    "limAt": 60,
+    "limMinus1k": 100,
+    "limPlus1k": 100,
+    "minWithin3k": 60,
+    "maxWithin3k": 180,
+    "stops": true
+   }
+  ]
+ },
+ "reis:frankfurt-muenchen": {
+  "L": 403531,
+  "borders": [
+   {
+    "station": "Nürnberg Hauptbahnhof",
+    "id": "nurnberg-hauptbahnhof",
+    "s": 234086,
+    "limAt": 60,
+    "limMinus1k": 90,
+    "limPlus1k": 100,
+    "minWithin3k": 60,
+    "maxWithin3k": 200,
+    "stops": false
+   }
+  ]
+ },
+ "reis:muenchen-wien": {
+  "L": 462789,
+  "borders": [
+   {
+    "station": "Salzburg Hauptbahnhof",
+    "id": "salzburg-hauptbahnhof",
+    "s": 149274,
+    "limAt": 60,
+    "limMinus1k": 110,
+    "limPlus1k": 100,
+    "minWithin3k": 60,
+    "maxWithin3k": 160,
+    "stops": true
+   }
+  ]
+ },
+ "reis:frankfurt-hannover": {
+  "L": 345792,
+  "borders": [
+   {
+    "station": "Fulda",
+    "id": "fulda",
+    "s": 109298,
+    "limAt": 60,
+    "limMinus1k": 200,
+    "limPlus1k": 100,
+    "minWithin3k": 60,
+    "maxWithin3k": 250,
+    "stops": true
+   }
+  ]
+ },
+ "reis:berlin-amersfoort": {
+  "L": 603597,
+  "borders": [
+   {
+    "station": "Hannover Hauptbahnhof",
+    "id": "hannover-hauptbahnhof",
+    "s": 257890,
+    "limAt": 60,
+    "limMinus1k": 200,
+    "limPlus1k": 100,
+    "minWithin3k": 60,
+    "maxWithin3k": 250,
+    "stops": true
+   },
+   {
+    "station": "Osnabrück Hauptbahnhof",
+    "id": "osnabruck-hauptbahnhof",
+    "s": 389652,
+    "limAt": 60,
+    "limMinus1k": 200,
+    "limPlus1k": 100,
+    "minWithin3k": 60,
+    "maxWithin3k": 200,
+    "stops": true
+   }
+  ]
+ },
+ "reis:amsterdam-koeln": {
+  "L": 260781,
+  "borders": [
+   {
+    "station": "Arnhem Centraal",
+    "id": "arnhem-centraal",
+    "s": 98644,
+    "limAt": 60,
+    "limMinus1k": 140,
+    "limPlus1k": 100,
+    "minWithin3k": 60,
+    "maxWithin3k": 160,
+    "stops": true
+   },
+   {
+    "station": "Duisburg Hauptbahnhof",
+    "id": "duisburg-hauptbahnhof",
+    "s": 197646,
+    "limAt": 60,
+    "limMinus1k": 160,
+    "limPlus1k": 100,
+    "minWithin3k": 60,
+    "maxWithin3k": 160,
+    "stops": true
+   }
+  ]
+ },
+ "reis:berlin-praha": {
+  "L": 378208,
+  "borders": [
+   {
+    "station": "Dresden Hbf",
+    "id": "dresden-hbf",
+    "s": 183108,
+    "limAt": 60,
+    "limMinus1k": 100,
+    "limPlus1k": 100,
+    "minWithin3k": 60,
+    "maxWithin3k": 120,
+    "stops": true
+   },
+   {
+    "station": "Děčín hlavní nádraží",
+    "id": "decin-hlavni-nadrazi",
+    "s": 244644,
+    "limAt": 60,
+    "limMinus1k": 100,
+    "limPlus1k": 100,
+    "minWithin3k": 60,
+    "maxWithin3k": 140,
+    "stops": false
+   }
+  ]
+ },
+ "reis:paris-montpellier": {
+  "L": 736893,
+  "borders": [
+   {
+    "station": "Lyon Part-Dieu",
+    "id": "lyon-part-dieu",
+    "s": 430252,
+    "limAt": 60,
+    "limMinus1k": 140,
+    "limPlus1k": 100,
+    "minWithin3k": 60,
+    "maxWithin3k": 280,
+    "stops": true
+   }
+  ]
+ },
+ "reis:paris-brussel": {
+  "L": 314566,
+  "borders": [
+   {
+    "station": "TGV Haute-Picardie",
+    "id": "tgv-haute-picardie",
+    "s": 125556,
+    "limAt": 60,
+    "limMinus1k": 300,
+    "limPlus1k": 100,
+    "minWithin3k": 60,
+    "maxWithin3k": 300,
+    "stops": true
+   }
+  ]
+ },
+ "reis:brussel-paris": {
+  "L": 314566,
+  "borders": [
+   {
+    "station": "TGV Haute-Picardie",
+    "id": "tgv-haute-picardie",
+    "s": 188992,
+    "limAt": 60,
+    "limMinus1k": 300,
+    "limPlus1k": 100,
+    "minWithin3k": 60,
+    "maxWithin3k": 300,
+    "stops": true
+   }
+  ]
+ },
+ "reis:london-brussel": {
+  "L": 374068,
+  "borders": [
+   {
+    "station": "Lille-Europe",
+    "id": "lille-europe",
+    "s": 265978,
+    "limAt": 60,
+    "limMinus1k": 160,
+    "limPlus1k": 100,
+    "minWithin3k": 60,
+    "maxWithin3k": 300,
+    "stops": true
+   }
+  ]
+ },
+ "reis:brussel-london": {
+  "L": 374067,
+  "borders": [
+   {
+    "station": "Lille-Europe",
+    "id": "lille-europe",
+    "s": 108044,
+    "limAt": 60,
+    "limMinus1k": 250,
+    "limPlus1k": 100,
+    "minWithin3k": 60,
+    "maxWithin3k": 300,
+    "stops": true
+   }
+  ]
+ },
+ "reis:london-paris": {
+  "L": 491472,
+  "borders": [
+   {
+    "station": "Lille-Europe",
+    "id": "lille-europe",
+    "s": 267744,
+    "limAt": 60,
+    "limMinus1k": 160,
+    "limPlus1k": 100,
+    "minWithin3k": 60,
+    "maxWithin3k": 300,
+    "stops": true
+   }
+  ]
+ },
+ "reis:paris-london": {
+  "L": 491471,
+  "borders": [
+   {
+    "station": "Lille-Europe",
+    "id": "lille-europe",
+    "s": 223682,
+    "limAt": 60,
+    "limMinus1k": 250,
+    "limPlus1k": 100,
+    "minWithin3k": 60,
+    "maxWithin3k": 300,
+    "stops": true
+   }
+  ]
+ },
+ "reis:amsterdam-london": {
+  "L": 595876,
+  "borders": [
+   {
+    "station": "Rotterdam Centraal",
+    "id": "rotterdam-centraal",
+    "s": 85606,
+    "limAt": 60,
+    "limMinus1k": 140,
+    "limPlus1k": 90,
+    "minWithin3k": 60,
+    "maxWithin3k": 140,
+    "stops": true
+   },
+   {
+    "station": "Antwerpen-Centraal",
+    "id": "antwerpen-centraal",
+    "s": 179610,
+    "limAt": 60,
+    "limMinus1k": 140,
+    "limPlus1k": 100,
+    "minWithin3k": 60,
+    "maxWithin3k": 160,
+    "stops": true
+   },
+   {
+    "station": "Brussel-Zuid",
+    "id": "brussel-zuid",
+    "s": 226654,
+    "limAt": 60,
+    "limMinus1k": 60,
+    "limPlus1k": 100,
+    "minWithin3k": 60,
+    "maxWithin3k": 300,
+    "stops": true
+   },
+   {
+    "station": "Lille-Europe",
+    "id": "lille-europe",
+    "s": 331866,
+    "limAt": 60,
+    "limMinus1k": 250,
+    "limPlus1k": 100,
+    "minWithin3k": 60,
+    "maxWithin3k": 300,
+    "stops": true
+   }
+  ]
+ },
+ "reis:london-amsterdam": {
+  "L": 595849,
+  "borders": [
+   {
+    "station": "Lille-Europe",
+    "id": "lille-europe",
+    "s": 263968,
+    "limAt": 60,
+    "limMinus1k": 160,
+    "limPlus1k": 100,
+    "minWithin3k": 60,
+    "maxWithin3k": 300,
+    "stops": true
+   },
+   {
+    "station": "Brussel-Zuid",
+    "id": "brussel-zuid",
+    "s": 369160,
+    "limAt": 60,
+    "limMinus1k": 230,
+    "limPlus1k": 60,
+    "minWithin3k": 60,
+    "maxWithin3k": 300,
+    "stops": false
+   },
+   {
+    "station": "Antwerpen-Centraal",
+    "id": "antwerpen-centraal",
+    "s": 416190,
+    "limAt": 60,
+    "limMinus1k": 160,
+    "limPlus1k": 100,
+    "minWithin3k": 60,
+    "maxWithin3k": 160,
+    "stops": false
+   },
+   {
+    "station": "Rotterdam Centraal",
+    "id": "rotterdam-centraal",
+    "s": 510172,
+    "limAt": 60,
+    "limMinus1k": 140,
+    "limPlus1k": 100,
+    "minWithin3k": 60,
+    "maxWithin3k": 140,
+    "stops": false
+   }
+  ]
+ },
+ "reis:paris-marseille": {
+  "L": 754188,
+  "borders": [
+   {
+    "station": "Lyon Part-Dieu",
+    "id": "lyon-part-dieu",
+    "s": 430328,
+    "limAt": 60,
+    "limMinus1k": 140,
+    "limPlus1k": 100,
+    "minWithin3k": 60,
+    "maxWithin3k": 280,
+    "stops": true
+   }
+  ]
+ },
+ "reis:perpignan-barcelona": {
+  "L": 184765,
+  "borders": [
+   {
+    "station": "Figueres Vilafant",
+    "id": "figueres-vilafant",
+    "s": 55644,
+    "limAt": 60,
+    "limMinus1k": 300,
+    "limPlus1k": 100,
+    "minWithin3k": 60,
+    "maxWithin3k": 300,
+    "stops": true
+   }
+  ]
+ },
+ "reis:paris-strasbourg": {
+  "L": 442234,
+  "borders": [
+   {
+    "station": "Lorraine TGV",
+    "id": "lorraine-tgv",
+    "s": 303848,
+    "limAt": 60,
+    "limMinus1k": 320,
+    "limPlus1k": 100,
+    "minWithin3k": 60,
+    "maxWithin3k": 320,
+    "stops": true
+   }
+  ]
+ },
+ "reis:strasbourg-paris": {
+  "L": 442234,
+  "borders": [
+   {
+    "station": "Lorraine TGV",
+    "id": "lorraine-tgv",
+    "s": 138300,
+    "limAt": 60,
+    "limMinus1k": 320,
+    "limPlus1k": 320,
+    "minWithin3k": 60,
+    "maxWithin3k": 320,
+    "stops": true
+   }
+  ]
+ },
+ "reis:paris-karlsruhe": {
+  "L": 523656,
+  "borders": [
+   {
+    "station": "Lorraine TGV",
+    "id": "lorraine-tgv",
+    "s": 304324,
+    "limAt": 60,
+    "limMinus1k": 320,
+    "limPlus1k": 100,
+    "minWithin3k": 60,
+    "maxWithin3k": 320,
+    "stops": true
+   },
+   {
+    "station": "Strasbourg",
+    "id": "strasbourg",
+    "s": 439478,
+    "limAt": 60,
+    "limMinus1k": 90,
+    "limPlus1k": 100,
+    "minWithin3k": 60,
+    "maxWithin3k": 230,
+    "stops": false
+   }
+  ]
+ },
+ "reis:karlsruhe-paris": {
+  "L": 523659,
+  "borders": [
+   {
+    "station": "Strasbourg",
+    "id": "strasbourg",
+    "s": 84108,
+    "limAt": 60,
+    "limMinus1k": 100,
+    "limPlus1k": 90,
+    "minWithin3k": 60,
+    "maxWithin3k": 230,
+    "stops": true
+   },
+   {
+    "station": "Lorraine TGV",
+    "id": "lorraine-tgv",
+    "s": 219250,
+    "limAt": 60,
+    "limMinus1k": 320,
+    "limPlus1k": 320,
+    "minWithin3k": 60,
+    "maxWithin3k": 320,
+    "stops": true
+   }
+  ]
+ }
+}
