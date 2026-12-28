@@ -1,5 +1,19 @@
 # Testoverzicht – RAILWORLD EUROPE (10.0.0-rc.1 op `next-generation-100`; 9.8 op `main`, tag `v9.8.0`; oudere secties onderaan)
 
+
+## 10.0.1 – Startup & Stability Hotfix (2026-12-28, ontwikkelcontainer; geen echte Safari, geen echte GPU, geen productieserver)
+
+Details: `docs/STARTUP-10.0.1.md` §3. Resultaatbestanden: `docs/tests-10.0.1/`.
+
+| Test | Resultaat |
+|---|---|
+| `npm test` | 743/743 (ook GitHub CI) |
+| `tests/e2e/menu101.cjs` (9 scenario's × Chromium/WebKit/Firefox) | 27/27 |
+| Routes (`qa100.cjs`, 6 routes) | WebGL2 6/6, WebGPU 6/6, 0 JS-fouten |
+| Update RC2 → 10.0.1 met `update.sh` op de lokale testinstallatie | geslaagd; accounts, licenties, saves, instellingen en bestellingen identiek; geen configuratiewijziging buiten `RELEASE_ID` |
+| `rollback.sh` naar RC2 en terug | geslaagd |
+| Bestaande browsercaches RC2 → 10.0.1 (`webupdate101.cjs`) | WebKit en Firefox geslaagd. Chromium: alles geslaagd behalve de service worker, door het zelfondertekende testcertificaat |
+
 ## 10.0.0-rc.1 NEXT GENERATION – eindvalidatie (2026-12-26, ontwikkelcontainer, SwiftShader; mobiel = emulatie)
 
 Volledig rapport: `docs/tests-10.0/TESTREPORT-10.0.md`. Gevalideerde commit: `1bdea99` (branch `next-generation-100`).

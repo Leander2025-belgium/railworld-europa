@@ -1,0 +1,9 @@
+Kolommen: users | licenses | saves | save_versions | settings | orders | laatste migratie
+DB voor:  102|102|102|967|11|40|007_admin_alerts.sql
+API voor: {"version":"10.0.0-rc.2","comp
+update.sh rc=0
+DB na:    102|102|102|967|11|40|007_admin_alerts.sql
+API na:   {"version":"10.0.1","component
+/srv/railworld/.env: FAILED   (verwacht: update.sh schrijft alleen de regel RELEASE_ID= bij, deploy/scripts/lib.sh activate_release)
+/srv/railworld/config/nginx.conf: OK
+/srv/railworld/docker-compose.yml: OK

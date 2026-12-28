@@ -1,0 +1,151 @@
+{
+ "versie": "10.0.1",
+ "renderer": "webgpu",
+ "opmerking": "headless Chromium, SwiftShader-softwarerendering; geen echte GPU",
+ "routes": [
+  {
+   "id": "oostende-brussel",
+   "loadS": 12,
+   "report": false,
+   "sFront": 1932,
+   "train": "nmbs_m6",
+   "km": 118.5,
+   "stations": 13,
+   "lc": 1765,
+   "chunks": 11,
+   "calls": 205,
+   "simTrains": 15,
+   "heapMB": 433,
+   "renderer": "webgpu",
+   "shot": {
+    "via": "capture",
+    "mean": 126.8,
+    "sd": 64.4,
+    "dark": 0.049,
+    "black": false
+   },
+   "errors": [],
+   "pass": true
+  },
+  {
+   "id": "brussel-koeln",
+   "loadS": 13,
+   "report": false,
+   "sFront": 4274,
+   "train": "ice406",
+   "km": 237.1,
+   "stations": 43,
+   "lc": 3488,
+   "chunks": 10,
+   "calls": 233,
+   "simTrains": 12,
+   "heapMB": 741,
+   "renderer": "webgpu",
+   "shot": {
+    "via": "capture",
+    "mean": 65.5,
+    "sd": 57.9,
+    "dark": 0.306,
+    "black": false
+   },
+   "errors": [],
+   "pass": true
+  },
+  {
+   "id": "paris-lille",
+   "loadS": 10,
+   "report": false,
+   "sFront": 1588,
+   "train": "tgv_duplex",
+   "km": 227.3,
+   "stations": 6,
+   "lc": 3396,
+   "chunks": 11,
+   "calls": 201,
+   "simTrains": 6,
+   "heapMB": 375,
+   "renderer": "webgpu",
+   "shot": {
+    "via": "capture",
+    "mean": 137,
+    "sd": 64.3,
+    "dark": 0.04,
+    "black": false
+   },
+   "errors": [],
+   "pass": true
+  },
+  {
+   "id": "hamburg-berlin",
+   "loadS": 11,
+   "report": false,
+   "sFront": 2500,
+   "train": "ice4",
+   "km": 289.9,
+   "stations": 27,
+   "lc": 4292,
+   "chunks": 12,
+   "calls": 201,
+   "simTrains": 34,
+   "heapMB": 352,
+   "renderer": "webgpu",
+   "shot": {
+    "via": "capture",
+    "mean": 125.1,
+    "sd": 63.4,
+    "dark": 0.044,
+    "black": false
+   },
+   "errors": [],
+   "pass": true
+  },
+  {
+   "id": "antwerpen-gent",
+   "loadS": 12,
+   "report": false,
+   "sFront": 3570,
+   "train": "nmbs_am08",
+   "km": 72.8,
+   "stations": 14,
+   "lc": 1061,
+   "chunks": 12,
+   "calls": 281,
+   "simTrains": 18,
+   "heapMB": 826,
+   "renderer": "webgpu",
+   "shot": {
+    "via": "capture",
+    "mean": 23.3,
+    "sd": 34.4,
+    "dark": 0.739,
+    "black": false
+   },
+   "errors": [],
+   "pass": true
+  },
+  {
+   "id": "koeln-dortmund",
+   "loadS": 9,
+   "report": false,
+   "sFront": 1824,
+   "train": "ice3",
+   "km": 120.2,
+   "stations": 29,
+   "lc": 1764,
+   "chunks": 11,
+   "calls": 245,
+   "simTrains": 33,
+   "heapMB": 367,
+   "renderer": "webgpu",
+   "shot": {
+    "via": "capture",
+    "mean": 122.5,
+    "sd": 70.2,
+    "dark": 0.059,
+    "black": false
+   },
+   "errors": [],
+   "pass": true
+  }
+ ]
+}

@@ -1,0 +1,5 @@
+[railworld] update 20261228-144954 → 20261228-145509
+  OK    database-back-up: /srv/railworld/backups/pre-update-20261228-144954-20261228-145509.dump
+#8 1.155 npm notice To update run: npm install -g npm@12.2.3
+  OK    update geslaagd: release 20261228-145509 actief
+real	0m18.752s

@@ -1,5 +1,11 @@
 # Bekende beperkingen – RAILWORLD EUROPE (10.0.0-rc.1; oudere secties onderaan)
 
+## 10.0.1 – Startup & Stability Hotfix
+- Niet getest in echte Safari (macOS/iOS), alleen in Playwright-WebKit 26.6 op Linux.
+- De precieze oorzaak in de Safari van de eigenaar is onbekend. Gebeurt het nog, dan toont de opstartmotor de oorzaak
+  (Diagnose → "Kopiëren").
+- Verder gelden alle beperkingen van 10.0.0-rc.2 hieronder; de hotfix wijzigt niets anders.
+
 ## 10.0.0-rc.1
 Het volledige overzicht staat in **`docs/STATUS-10.0.md`**: volledig af, gedeeltelijk af of ontbrekend, per afgesproken
 onderdeel. De belangrijkste beperkingen:

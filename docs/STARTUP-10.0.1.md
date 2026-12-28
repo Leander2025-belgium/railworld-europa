@@ -1,4 +1,4 @@
-# Hoofdmenu en opstartmotor 10.1
+# Hoofdmenu en opstartmotor – 10.0.1 Startup & Stability Hotfix (op 10.0.0-rc.2)
 
 Melding van de eigenaar (10.0.0-RC.2, Safari, online versie):
 
@@ -32,7 +32,7 @@ Er was geen foutmelding en geen nieuwe poging.
 ### Wat aangetoond is
 
 Lokaal is RC2 getest in WebKit met een echte HTTP-server. Eén module (`src/ui/companyui.js`) geeft HTTP 404
-(`docs/tests-10.1/menu/rc2_symptoom.json`, `rc2_webkit_module_404.png`):
+(`docs/tests-10.0.1/rc2_symptoom.json`, `rc2_webkit_module_404.png`):
 
 - 12 van de 20 menuknoppen hebben geen tekst, ook de rode hoofdknop "Nieuwe rit";
 - geen enkele knop heeft een actie;
@@ -131,87 +131,47 @@ oorzaak. Vraag aan de eigenaar:
   - onder een Web Lock.
 - Saves, instellingen, accounts en licenties (localStorage, IndexedDB, cookies) worden niet aangeraakt.
 
-## 3. Tests
+## 3. Tests van 10.0.1
 
-Alle tests draaien in de ontwikkelcontainer. Het zijn Playwright-browsers op Linux:
+Alles draait in de ontwikkelcontainer, met Playwright-browsers op Linux:
 
 - Chromium 158;
 - WebKit 26.6 (de engine van Safari);
 - Firefox 155.
 
-Dit is **geen echte Safari op een Mac** en geen echte GPU.
-
-Afwijkingen van de headless browsers:
+Dit is **geen echte Safari op een Mac** en geen echte GPU (SwiftShader-softwarerendering). Afwijkingen van de headless
+browsers:
 - headless WebKit heeft geen WebGPU;
 - headless Firefox heeft geen WebGL.
 
-**Regressietests (`npm test`): `tests/boot101.test.mjs`.**
-- Elke menuknop heeft een statische tekst.
-- Er is geen leeg `data-i18n`-element.
-- Het opstartscript staat inline en bevat geen moderne syntaxis.
-- De vier talen zijn compleet.
-- Stappen, fouten en knopacties worden gemeld.
-- Cloud Save wordt vóór "menu klaar" binnengehaald.
-- De service worker is versiegebonden en de cachemigratie is veilig.
-
-**Browsertest lokaal: `tests/e2e/menu101.cjs`.** 9 scenario's, uitgevoerd in de 3 browsers, met een echte HTTP-server met
-foutinjectie:
-
-| Scenario | Wat er gebeurt |
+| Test | Resultaat |
 |---|---|
-| s1 | Alle 20 knoppen: tekst aanwezig, actie gekoppeld, echt geklikt, met een zichtbare reactie |
-| s2 | Taalbestand geeft HTTP 500 |
-| s3 | `main.js` geeft eenmaal 503; het automatisch opnieuw proberen wordt gecontroleerd |
-| s4 | Een module geeft blijvend 404: foutmelding, knoppen reageren, diagnose opent |
-| s5 | Verkeerd MIME-type |
-| s6 | Geen WebGL |
-| s7 | Noodmodus |
-| s8 | Oude cache v1 met saves wordt overgezet zonder verlies |
-| s9 | Diagnose toont de HTTP-fout |
+| `npm test` (RC2-suite + `tests/boot101.test.mjs`) | 743/743, ook in GitHub CI (`Tests`) |
+| `tests/e2e/menu101.cjs`: 9 scenario's × 3 browsers | 27/27 (`docs/tests-10.0.1/menu101_hotfix.json`) |
+| RC2-symptoom ter vergelijking (WebKit, één module 404) | 12/20 knoppen zonder tekst, 0/20 met actie, geen melding (`rc2_symptoom.json`) |
+| Routes starten en rijden (`tests/e2e/qa100.cjs`, 6 routes) | WebGL2 6/6, WebGPU 6/6: 0 JS-fouten, geen zwart beeld (`qa_webgl2.json`, `qa_webgpu.json`) |
+| Update RC2 → 10.0.1 met `deploy/scripts/update.sh` op de testinstallatie | geslaagd (`update_rc2_naar_1001.log`) |
+| Gegevens vóór en na de update: users, licenses, saves, save_versions, settings, orders, migratie | identiek: 102/102/102/967/11/40, `007_admin_alerts.sql` (`update_rc2_naar_1001_db.txt`) |
+| Serverconfiguratie | `nginx.conf` en `docker-compose.yml` ongewijzigd; in `.env` alleen `RELEASE_ID=` (zoals bij elke update) |
+| Terugdraaien naar RC2 en weer vooruit (`rollback.sh`) | beide geslaagd; API meldt telkens de juiste versie, gegevens intact |
+| Browsers met bestaande RC2-caches, daarna dezelfde profielen op 10.0.1 (`tests/e2e/webupdate101.cjs`) | zie de tabel hieronder |
 
-- Resultaat: 27/27 (`docs/tests-10.1/menu/menu101_lokaal.json`).
-- Een zichtbaar menu telt alleen als geslaagd als elke knop een tekst heeft, een actie heeft en na een echte klik zichtbaar
-  reageert. Een foutmelding van de actie telt als "geen reactie".
+**Browsers vóór en na de update** (`webupdate_voor.json`, `webupdate_na.json`):
 
-**Update van een webinstallatie met bestaande browsercaches: `tests/e2e/webupdate101.cjs`.**
-
-De opstelling is de lokale Docker-testinstallatie in de container (niet de productieserver):
-- nginx met licentiecontrole (`auth_request`), API en PostgreSQL;
-- daarvoor een lokale HTTPS-proxy;
-- inloggen met een testaccount.
-
-Verloop:
-1. Fase *voor*: RC2 openen in een blijvend browserprofiel en inloggen. Er wordt een save-merker gezet en een
-   wereldpakketitem in `rw-packs-v1`.
-2. De installatie wordt bijgewerkt naar 10.1.
-3. Fase *na*: hetzelfde profiel opnieuw openen. Gecontroleerd wordt:
-   - de nieuwe service worker is actief;
-   - de cache is overgezet;
-   - geen enkele save-sleutel is verloren;
-   - alle 20 knoppen zijn echt geklikt.
-
-Resultaat (`docs/tests-10.1/menu/webupdate101_voor.json`, `webupdate101_na.json`):
-
-| Browser | Voor (RC2) | Na (10.1): menu, 20 knoppen echt geklikt | Saves | Cache v1→v2 | Nieuwe service worker |
+| Browser | Voor (RC2) | Na (10.0.1): menu, 20 knoppen echt geklikt | Saves | Cache v1→v2 | Nieuwe service worker |
 |---|---|---|---|---|---|
-| WebKit 26.6 | menu werkt | 20/20 reageren, alle teksten aanwezig | niets verloren | overgezet | `sw.js?v=10.1.0` |
-| Firefox 155 | **start niet volledig** (WebGL-fout in het showroom) | 20/20, alle teksten aanwezig | niets verloren | overgezet | `sw.js?v=10.1.0` |
+| WebKit 26.6 | menu werkt | 20/20 reageren, alle teksten aanwezig | niets verloren | overgezet | `sw.js?v=10.0.1` |
+| Firefox 155 | **start niet volledig** (WebGL-fout in het showroom) | 20/20, alle teksten aanwezig | niets verloren | overgezet | `sw.js?v=10.0.1` |
 | Chromium 158 | menu werkt | 20/20, alle teksten aanwezig | niets verloren | overgezet | **geen**, zie hieronder |
 
 - **Chromium:** de enige mislukte controle. Chromium weigert elke service worker bij het zelfondertekende testcertificaat
   (`SecurityError: An SSL certificate error occurred when fetching the script`), ook bij RC2. Dit is geen gamefout. Het
-  service-worker-updatepad in Chromium is lokaal over `http://localhost` getest (menu101 s7/s8). Met een echt certificaat
-  geldt deze beperking niet, maar dat is hier niet getest.
+  service-worker-updatepad in Chromium is lokaal over `http://localhost` getest (menu101 s7/s8). Met een echt certificaat geldt
+  deze beperking niet, maar dat is hier niet getest.
 - **Cloud Save-conflict:** in elke browser verscheen één keer het venster "op een ander apparaat is een nieuwere stand
-  opgeslagen". Dat is correct gedrag: drie browsers gebruiken hetzelfde testaccount. De test kiest "Deze stand houden"; de
-  andere stand blijft als versie op de server.
-
-Twee fouten in de testscripts zelf zijn onderweg verbeterd. De criteria zijn niet versoepeld:
-- de waarschuwing "rit niet opgeslagen" bij het verlaten van een rit wordt nu bevestigd;
-- het Cloud Save-conflictvenster wordt behandeld.
-
-Account, licentie en instellingen bleven behouden: dezelfde sessie, "al ingelogd" na de update, licentie Premium.
-In de testdatabase zijn de apparaatactiveringen van het testaccount tussen de runs gewist (apparaatlimiet 3).
+  opgeslagen". Dat is correct gedrag: drie browsers gebruiken hetzelfde testaccount. De test kiest "Deze stand houden".
+- **Account en licentie:** bleven behouden: "al ingelogd" na de update, licentie Premium.
+- **Testdatabase:** de apparaatactiveringen van het testaccount zijn vóór de test gewist (apparaatlimiet 3).
 
 ## 4. Niet getest
 
