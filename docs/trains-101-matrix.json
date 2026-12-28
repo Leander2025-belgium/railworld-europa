@@ -280,7 +280,7 @@
   "interior": {
    "paxCars": 3,
    "withInterior": 3,
-   "seats": 196,
+   "seats": 190,
    "seatNumbers": true,
    "duplicateSeatNumbers": 0,
    "first": true,
@@ -326,12 +326,10 @@
     "doors": 4,
     "pantos": 0,
     "deck2": false,
-    "seats": 52,
+    "seats": 46,
     "zones": [
      "second",
      "first",
-     "bike",
-     "wheelchair",
      "toilet"
     ],
     "inter": [
@@ -378,7 +376,7 @@
   "interior": {
    "paxCars": 3,
    "withInterior": 3,
-   "seats": 119,
+   "seats": 113,
    "seatNumbers": true,
    "duplicateSeatNumbers": 0,
    "first": true,
@@ -422,12 +420,10 @@
     "doors": 2,
     "pantos": 0,
     "deck2": false,
-    "seats": 31,
+    "seats": 25,
     "zones": [
      "second",
      "first",
-     "bike",
-     "wheelchair",
      "toilet"
     ],
     "inter": [
@@ -1367,7 +1363,7 @@
   "interior": {
    "paxCars": 6,
    "withInterior": 6,
-   "seats": 255,
+   "seats": 249,
    "seatNumbers": true,
    "duplicateSeatNumbers": 0,
    "first": true,
@@ -1413,12 +1409,10 @@
     "doors": 2,
     "pantos": 0,
     "deck2": false,
-    "seats": 31,
+    "seats": 25,
     "zones": [
      "second",
      "first",
-     "bike",
-     "wheelchair",
      "toilet"
     ],
     "inter": [
@@ -2561,7 +2555,7 @@
   "interior": {
    "paxCars": 4,
    "withInterior": 4,
-   "seats": 166,
+   "seats": 160,
    "seatNumbers": true,
    "duplicateSeatNumbers": 0,
    "first": true,
@@ -2615,12 +2609,10 @@
     "doors": 2,
     "pantos": 0,
     "deck2": false,
-    "seats": 38,
+    "seats": 32,
     "zones": [
      "second",
      "first",
-     "bike",
-     "wheelchair",
      "toilet"
     ],
     "inter": [

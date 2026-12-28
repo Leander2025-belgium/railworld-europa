@@ -109,7 +109,8 @@ export function installDriver(game) {
   function outerX(v, ci, nb) { const c = v.cars[ci], I = c.I, n = v.cars[nb]; if (!n) return I.x1; n.body.updateWorldMatrix(true, false); c.body.updateWorldMatrix(true, false); const loc = c.body.worldToLocal(n.body.getWorldPosition(new THREE.Vector3())); return loc.x > 0 ? I.x0 : I.x1; }
   function startWalk() { const v = game.views.get(sim.id), path = walkPath(v); game.ensureInteriors(v); const st = Math.sign(path.to - path.from) || 1;
     const c = v.cars[path.from], I = c.I; if (!I) return say('msg.walkNoPath', null, 'bad'); const ox = outerX(v, path.from, path.from + st), inward = ox === I.x1 ? -1 : 1;
-    game.player.enterCar(v, path.from, I, ox + inward * 1.2, interiorFloorAt(I, ox + inward * 1.2, 0, I.decks[0].y + 0.3) ?? I.decks[0].y, 0, inward > 0 ? 0 : Math.PI);
+    const sx = (ox === I.x1 && I.cabX != null ? I.cabX : ox) + inward * 1.2; // 10.1: in een stuurstandrijtuig vóór de cabinewand beginnen (VIRM: start lag ín de cabine, achter de wand)
+    game.player.enterCar(v, path.from, I, sx, interiorFloorAt(I, sx, 0, I.decks[0].y + 0.3) ?? I.decks[0].y, 0, inward > 0 ? 0 : Math.PI);
     game.walking = { path, t0: game.time, promptShown: false }; game.setCam('fp'); game.cam.yaw = game.player.yaw; game.cam.pitch = 0; /* na setCam: die zet de kijkrichting op 0 */ game.updateInsideVisibility(); say('msg.walkStart', { n: Math.abs(path.to - path.from) + 1 }); }
   function endWalk(change) { const w = game.walking; if (!w) return; game.walking = null; game.walkAtCab = false; game.player.space = null; game.player.sitting = null; game.setCam('cab'); game.updateInsideVisibility();
     if (change) { act.cabChange(); report.ev('walk', `${_t('Te voet gekopmaakt (')}${Math.round(game.time - w.t0)} s)`); } else say('msg.walkCancel'); }
@@ -120,7 +121,8 @@ export function installDriver(game) {
       const ex = clamp(loc.x, n.I.x0 + 0.5, n.I.x1 - 0.5); pl.enterCar(v, nj, n.I, ex, interiorFloorAt(n.I, ex, 0, pl.p.y + 0.3) ?? n.I.decks[0].y, 0, /* 9.2: zelfde niveau als de doorgang (M7: tussenverdieping) */ pl.yaw + (n.flip !== c.flip ? Math.PI : 0)); game.cam.yaw = pl.yaw; game.updateInsideVisibility(); return; } } };
   // staat de speler aan het buiteneinde van het laatste rijtuig van het pad (bij de andere stuurpost)?
   game.walkAtEnd = () => { const w = game.walking, P = game.player; if (!w || !P.space || P.space.kind !== 'car') return false; const v = P.space.view; const st = Math.sign(w.path.to - w.path.from) || 1;
-    return P.space.ci === w.path.to && Math.abs(P.p.x - outerX(v, w.path.to, w.path.to - st)) < 2.6; };
+    const I = P.space.I, ox = outerX(v, w.path.to, w.path.to - st); const endX = ox === I.x1 && I.cabX != null ? I.cabX : ox; // 10.1: stuurstandrijtuig met cabinewand (M6, VIRM): einde = cabinewand, niet het rijtuigeinde (cabine innemen was onmogelijk)
+    return P.space.ci === w.path.to && Math.abs(P.p.x - endX) < 2.6; };
   game.walkTakeCab = () => { if (game.walkAtEnd()) { endWalk(true); return true; } say('msg.walkNotYet', null, 'bad'); return false; };
   function walkFrame(dt) { const I = game.input, P = game.player, w = game.walking; if (!P.space) return endWalk(false);
     const fw = (I.down('KeyW') || I.down('ArrowUp') ? 1 : 0) - (I.down('KeyS') || I.down('ArrowDown') ? 1 : 0) + (I.axes ? -I.axes.ly : 0) + (game.touchMove?.y || 0);

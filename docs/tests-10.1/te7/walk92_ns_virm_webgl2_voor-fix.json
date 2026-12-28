@@ -1,0 +1,65 @@
+{
+ "renderer": "webgl2",
+ "train": "ns_virm",
+ "steps": [
+  [
+   "backend",
+   "webgl2"
+  ],
+  [
+   "weigering",
+   {
+    "walking": false
+   }
+  ],
+  [
+   "start lopen",
+   {
+    "walking": true,
+    "cam": "fp",
+    "path": {
+     "from": 0,
+     "to": 5,
+     "cab": 5
+    },
+    "cars": "IC I I I I IC",
+    "ci": 0,
+    "cabEnd": "front"
+   }
+  ],
+  [
+   "gelopen",
+   {
+    "atEnd": false,
+    "cars": [
+     0
+    ],
+    "t": 3.9,
+    "ci": 0,
+    "x": 8.52,
+    "z": 0,
+    "stuck": 91
+   }
+  ],
+  [
+   "cabine ingenomen",
+   {
+    "ok": false,
+    "cabEnd": "front",
+    "cam": "fp",
+    "walking": true
+   }
+  ],
+  [
+   "terugrijden",
+   {
+    "moved": 25.2,
+    "dirSign": 1,
+    "trainDir": 1,
+    "vmaxKmh": 11.6,
+    "limit": 0
+   }
+  ]
+ ],
+ "errors": []
+}

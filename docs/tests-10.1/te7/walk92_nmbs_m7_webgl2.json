@@ -1,0 +1,70 @@
+{
+ "renderer": "webgl2",
+ "train": "nmbs_m7",
+ "steps": [
+  [
+   "backend",
+   "webgl2"
+  ],
+  [
+   "weigering",
+   {
+    "walking": false
+   }
+  ],
+  [
+   "start lopen",
+   {
+    "walking": true,
+    "cam": "fp",
+    "path": {
+     "from": 0,
+     "to": 4,
+     "cab": 5
+    },
+    "cars": "IC I I I I -C",
+    "ci": 0,
+    "cabEnd": "front"
+   }
+  ],
+  [
+   "gelopen",
+   {
+    "atEnd": true,
+    "cars": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "t": 82.3,
+    "ci": 4,
+    "x": -10.11,
+    "z": 0,
+    "stuck": 0
+   }
+  ],
+  [
+   "cabine ingenomen",
+   {
+    "ok": true,
+    "cabEnd": "rear",
+    "cam": "cab",
+    "walking": false,
+    "shunting": true
+   }
+  ],
+  [
+   "terugrijden",
+   {
+    "moved": -26.7,
+    "dirSign": -1,
+    "trainDir": 1,
+    "vmaxKmh": 9,
+    "limit": 40
+   }
+  ]
+ ],
+ "errors": []
+}

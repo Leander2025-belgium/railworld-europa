@@ -35,7 +35,7 @@ export function buildInterior(T, train, carIndex, opts = {}) {
   /* 10.1 Train Experience 7.0: indeling per rijtuig uit de treindata (data/trains.json → interiorPlan[rijtuigindex] = { first: 'half'|'all', wc: true }).
      Aanwezigheid van 1e klas en toiletten volgt de echte trein; de exacte plaats in het rijtuig is schematisch (zie docs/TRAINS-10.1.md). */
   const plan = (train?.interiorPlan || {})[carIndex] || {}; const firstAll = plan.first === 'all' || type === 'dosto1', firstHalf = plan.first === 'half';
-  const isFirstX = (x) => firstAll || (firstHalf && x > 0);
+  const firstSide = type === 'regio' || type === 'sbahn' ? -1 : 1; /* enkeldeks: helft weg van toilet en cabine */ const isFirstX = (x) => firstAll || (firstHalf && x * firstSide > 0);
   // --- vloer/plafond/wanden ---
   const winY0 = (d) => d.y + 0.72, winY1 = (d) => Math.min(d.top - 0.28, d.y + 1.7);
   for (const d of decks) {
@@ -106,7 +106,7 @@ export function buildInterior(T, train, carIndex, opts = {}) {
     col.push({ x0: x - 0.3, x1: x + 0.3, z0: z - w / 2, z1: z + w / 2, y0: yb, y1: yb + 1.2, tag: 'seat' });
   };
   const table = (x, z, w, yb = fy) => { B.box(tableM, x, yb + 0.72, z, 0.6, 0.04, w); B.box(darkM, x, yb + 0.36, z, 0.08, 0.72, 0.08); col.push({ x0: x - 0.3, x1: x + 0.3, z0: z - w / 2, z1: z + w / 2, y0: yb, y1: yb + 0.8, tag: 'table' }); };
-  const toilet = (xa, side) => { // toiletruimte 1,6 m lang aan zijde 'side'
+  const fyBase = fy; const toilet = (xa, side, ty) => { const fy = ty ?? fyBase; // toiletruimte 1,6 m lang aan zijde 'side' (10.1: optioneel eigen vloerhoogte, bv. portaal dubbeldeks)
     const xb = xa + 1.6, zc = side * (hw - 0.75);
     B.box(wallM, (xa + xb) / 2, fy + 1.05, side * 0.05 * 0 + side * (0.1 - 0.06), 1.6, 2.1, 0.06);
     B.box(wallM, xa, fy + 1.05, zc, 0.06, 2.1, 1.5); B.box(wallM, xb, fy + 1.05, zc, 0.06, 2.1, 1.5);
@@ -122,11 +122,11 @@ export function buildInterior(T, train, carIndex, opts = {}) {
   const counter = (xa, xb) => { B.box(m('counter', { color: 0x5a3a2a, roughness: 0.5 }), (xa + xb) / 2, fy + 0.55, hw - 0.4, xb - xa, 1.1, 0.7); B.box(metalM, (xa + xb) / 2, fy + 1.12, hw - 0.4, xb - xa, 0.04, 0.72); col.push({ x0: xa, x1: xb, z0: hw - 0.8, z1: hw, y0: fy, y1: fy + 1.2, tag: 'counter' }); inter.push({ kind: 'bistro', x: (xa + xb) / 2, z: hw - 1.0, y: fy }); };
   // ---- 8.0: vernieuwde interieurs ----
   const lampM = m('readlamp', { color: 0xfff6e0, emissive: 0xffe9c0, emissiveIntensity: 1.2 }), leatherM = m('leather1', { color: 0x3a3d44, roughness: 0.45, metalness: 0.05 }), clothM = m('cloth', { color: 0xf4f1ea, roughness: 0.9 }), woodM = m('iwood', { color: 0x8a6448, roughness: 0.5 });
-  const firstClass = (xa, xb) => { // tapijt, leren armleuningen, leeslampjes, glazen scheidingswand met schuifdeur
+  const firstClass = (xa, xb, wx = xa - 0.15) => { // tapijt, leren armleuningen, leeslampjes, glazen scheidingswand met schuifdeur
     B.box(m('carpet1', { color: 0x4a2f2f, roughness: 1 }), (xa + xb) / 2, fy + 0.003, 0, xb - xa, 0.01, hw * 2 - 0.1);
     for (const st of seats.filter(q => q.cls === 1)) { if (KITON) { B.box(lampM, st.x - st.face * 0.1, ceil - 0.08, Math.sign(st.z || 1) * (hw - 0.45), 0.12, 0.02, 0.12); continue; } for (const sd of [-1, 1]) B.box(leatherM, st.x, st.y + 0.62, st.z + sd * 0.33, 0.46, 0.06, 0.07); B.box(lampM, st.x - st.face * 0.1, ceil - 0.08, Math.sign(st.z || 1) * (hw - 0.45), 0.12, 0.02, 0.12); B.box(leatherM, st.x - st.face * 0.29, st.y + 0.85, st.z, 0.04, 0.6, 0.5); }
-    B.box(glassM, xa - 0.15, (fy + ceil) / 2, -(hw / 2 + 0.25), 0.03, ceil - fy, hw - 0.5); B.box(glassM, xa - 0.15, (fy + ceil) / 2, hw / 2 + 0.25, 0.03, ceil - fy, hw - 0.5); B.box(metalM, xa - 0.15, ceil - 0.05, 0, 0.06, 0.06, hw * 2);
-    sign('1', xa - 0.12, ceil - 0.25, 0, Math.PI / 2, 0.3, '#b8902a'); };
+    B.box(glassM, wx, (fy + ceil) / 2, -(hw / 2 + 0.25), 0.03, ceil - fy, hw - 0.5); B.box(glassM, wx, (fy + ceil) / 2, hw / 2 + 0.25, 0.03, ceil - fy, hw - 0.5); B.box(metalM, wx, ceil - 0.05, 0, 0.06, 0.06, hw * 2);
+    sign('1', wx + 0.03, ceil - 0.25, 0, Math.PI / 2, 0.3, '#b8902a'); };
   const dining = (ca, cb, full) => { // tafelkleden, tafellampjes, koelvitrine, barkrukken, menubord
     for (const c of col.filter(q => q.tag === 'table')) { const cx = (c.x0 + c.x1) / 2, cz = (c.z0 + c.z1) / 2; B.box(clothM, cx, fy + 0.745, cz, 0.66, 0.01, c.z1 - c.z0 + 0.06); B.box(lampM, cx, fy + 0.86, cz, 0.06, 0.16, 0.06); B.box(woodM, cx, fy + 0.77, cz, 0.12, 0.02, 0.12); }
     const fx = (ca + cb) / 2; B.box(glassM, fx, fy + 1.55, hw - 0.4, (cb - ca) * 0.5, 0.7, 0.6); B.box(lampM, fx, fy + 1.88, hw - 0.4, (cb - ca) * 0.5, 0.02, 0.5); for (let k = 0; k < 4; k++) B.box(m('bottle' + (k % 3), { color: [0x2f7a3a, 0xc8a020, 0x9a1f2b][k % 3], roughness: 0.3 }), fx - (cb - ca) * 0.2 + k * (cb - ca) * 0.13, fy + 1.35, hw - 0.4, 0.07, 0.24, 0.07);
@@ -164,15 +164,15 @@ export function buildInterior(T, train, carIndex, opts = {}) {
       sign('Bordbistro', (xa + xb) / 2, ceil - 0.2, 0, 0, 1.3, '#8a1f2b'); break;
     }
     case 'regio': case 'sbahn': {
-      const sb = type === 'sbahn'; let x = xa + 0.8; zones.push({ kind: 'second', x0: xa, x1: firstHalf ? 0 : xb }); if (firstAll || firstHalf) zones.push({ kind: 'first', x0: firstAll ? xa : 0, x1: xb });
-      if (!sb && carIndex % 2 === 0) { // fiets/rolstoel
+      const sb = type === 'sbahn'; let x = xa + 0.8; zones.push({ kind: 'second', x0: firstHalf ? 0 : xa, x1: xb }); if (firstAll || firstHalf) zones.push({ kind: 'first', x0: xa, x1: firstAll ? xb : 0 });
+      if (!sb && carIndex % 2 === 0 && !firstAll && !(firstHalf && isFirstX((doorXs.length ? doorXs[0] + 1.4 : xa + 2) + 1.5))) { // fiets/rolstoel (10.1: niet in de 1e klas)
         const fx = doorXs.length ? doorXs[0] + 1.4 : xa + 2; B.box(m('bike', { color: 0x2a6fb5, roughness: 0.6 }), fx + 1.5, fy + 0.005, hw - 0.6, 3, 0.01, 0.9); sign('🚲 ♿ Mehrzweckbereich', fx + 1.5, ceil - 0.2, 0, 0, 1.6, '#2a6fb5'); for (let k = 0; k < 3; k++) { B.box(metalM, fx + 0.5 + k, fy + 0.6, hw - 0.12, 0.06, 1.2, 0.2); } zones.push({ kind: 'bike', x0: fx, x1: fx + 3 }); zones.push({ kind: 'wheelchair', x0: fx, x1: fx + 3 }); }
       const wcX = !sb && (plan.wc ?? carIndex === 0) ? xb - 1.8 : null; if (wcX != null) toilet(wcX, 1); // 10.1: plan.wc uit de treindata, anders zoals vroeger in het eerste rijtuig
       while (x < (wcX != null ? wcX - 1.7 : xb - 1.2)) { // 8.1: geen zitbanken in/naast de toiletruimte (gangpad was 0,35 m) if (nearDoor(x) || zones.some(z => z.kind === 'bike' && x > z.x0 - 0.5 && x < z.x1 + 0.5)) { if (sb) { B.box(metalM, x, (fy + ceil) / 2, 0.45, 0.04, ceil - fy, 0.04); B.box(metalM, x, (fy + ceil) / 2, -0.45, 0.04, ceil - fy, 0.04); } x += 1.2; continue; }
         // vis-à-vis-banken
         for (const z of [-(hw - 0.33), -(hw - 0.82), hw - 0.82, hw - 0.33]) for (const [xs, f] of [[x, 1], [x + 1.55, -1]]) { const c1 = isFirstX(xs); if (c1 && z === -(hw - 0.82)) continue; addSeat(xs, c1 && z === -(hw - 0.33) ? -(hw - 0.45) : z, f, c1 ? 1 : 2, fy); } // 10.1: 1e klas 2+1
         x += 2.4; }
-      if (firstAll || firstHalf) firstClass(firstAll ? xa + 0.3 : 0.2, xb - 0.3);
+      if (firstAll || firstHalf) firstClass(xa + 0.3, firstAll ? xb - 0.3 : -0.2, firstAll ? xa + 0.15 : 0); // glazen scheidingswand op de klassengrens
       break;
     }
     case 'dosto': case 'dosto1': {
@@ -181,7 +181,9 @@ export function buildInterior(T, train, carIndex, opts = {}) {
         for (let x = a; x < b - 1.2; x += 2.4) for (const z of [-(hw - 0.33), -(hw - 0.82), hw - 0.82, hw - 0.33]) { const free = (xs) => !(d.lo && z > 0 && Math.abs(xs) > L / 2 - vest - 3.0 - 0.35); /* 8.1: geen zetels in de trap naar boven */
           for (const [xs, f] of [[x, 1], [x + 1.55, -1]]) { if (!free(xs)) continue; const c1 = isFirstX(xs); if (c1 && z === -(hw - 0.82)) continue; /* 1e klas 2+1 */ addSeat(xs, c1 && z === -(hw - 0.33) ? -(hw - 0.45) : z, f, c1 ? 1 : 2, d.y); } }
         if (firstAll || firstHalf) { const fa = firstAll ? a : Math.max(a, 0.2); B.box(m('carpet1', { color: 0x4a2f2f, roughness: 1 }), (fa + b) / 2, d.y + 0.003, 0, b - fa, 0.01, hw * 2 - 0.1); sign('1', fa - 0.1, d.top - 0.25, 0, Math.PI / 2, 0.3, '#b8902a'); } }
-      if (plan.wc) { const xa = L / 2 - vest - 0.4 + 0.9; if (xa + 1.6 < L / 2 - 0.6) toilet(xa, 1); } // toilet in het portaal (eind +x), weg van trap en doorgang
+      if (plan.wc) { // 10.1: toilet in het portaal (eind +x) op de portaalvloer, op een plaats zonder buitendeur
+        const va = L / 2 - vest - 0.4 + 1.0 /* 1 m vrij achter trap en doorgang */, vb = L / 2 - 0.75, vy = by + 0.2; let done = false;
+        for (const sd of [1, -1]) { for (let xa = va; xa + 1.6 <= vb && !done; xa += 0.1) { if (T.doors.some(dd => dd.side === sd && xa < dd.x + (dd.w || 1.3) / 2 + 0.2 && xa + 1.6 > dd.x - (dd.w || 1.3) / 2 - 0.2)) continue; toilet(xa, sd, vy); done = true; } if (done) break; } }
       break;
     }
     case 'sleeper': case 'couchette': case 'old': {
