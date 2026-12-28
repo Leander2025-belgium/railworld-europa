@@ -51,9 +51,12 @@ function withStats(s) {
   return s.replace(/\{(routes|km|trains|countries)\}/g, (m, k) => (I18N_STATS[k] == null ? '…' : nf(I18N_STATS[k])));
 }
 export function applyI18n(root = document) {
-  root.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = withStats(t(el.dataset.i18n)); });
-  root.querySelectorAll('[data-i18n-title]').forEach(el => { el.title = t(el.dataset.i18nTitle); });
-  root.querySelectorAll('[data-i18n-ph]').forEach(el => { el.placeholder = t(el.dataset.i18nPh); });
+  // 10.1: ontbreekt een vertaling (bv. taalbestand niet geladen), dan blijft de bestaande tekst staan (Nederlandse terugvaltekst
+  // uit index.html) in plaats van de ruwe sleutel ('menu.new') te tonen
+  const tr = (k) => { const v = t(k); return v === k ? null : v; };
+  root.querySelectorAll('[data-i18n]').forEach(el => { const v = tr(el.dataset.i18n); if (v != null || !el.textContent.trim()) el.textContent = withStats(v ?? el.dataset.i18n); });
+  root.querySelectorAll('[data-i18n-title]').forEach(el => { const v = tr(el.dataset.i18nTitle); if (v != null || !el.title) el.title = v ?? el.dataset.i18nTitle; });
+  root.querySelectorAll('[data-i18n-ph]').forEach(el => { const v = tr(el.dataset.i18nPh); if (v != null || !el.placeholder) el.placeholder = v ?? el.dataset.i18nPh; });
   root.querySelectorAll('[data-tx]').forEach(el => { if (!el.dataset.txSrc) el.dataset.txSrc = el.textContent.trim(); el.textContent = _t(el.dataset.txSrc); });
   if (root.documentElement) root.documentElement.lang = settings.lang;
 }

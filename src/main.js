@@ -27,6 +27,7 @@ import { loadLang, applyI18n, t, _t, setI18nStats } from './core/i18n.js';
 import { settings, gfx, saveSettings } from './core/settings.js';
 import { hudLevelOf, nextLevel } from './ui/hudLayout.js';
 import { VERSION } from './core/version.js';
+import { migratePackCache } from './world/packs.js';
 const tx = (k, nl) => { const v = t(k); return v === k ? nl : v; };
 import { SaveStore } from './save/save.js';
 import { audio } from './audio/audio.js';
@@ -43,12 +44,30 @@ export const ERRORS = []; const pushErr = (m) => { ERRORS.push({ t: new Date().t
 addEventListener('error', e => pushErr(e.message + (e.filename ? ' @ ' + e.filename.split('/').pop() + ':' + e.lineno : ''))); export const WGPU_NOISE = { n: 0 }; window.__wgpuNoise = WGPU_NOISE;
 addEventListener('unhandledrejection', e => { const m = String(e.reason?.message || e.reason); if (/Instance dropped in popErrorScope/.test(m)) { e.preventDefault(); WGPU_NOISE.n++; return; } pushErr('Promise: ' + m); }); // 9.0: three.js (WebGPU) vangt een afgebroken foutbereik niet af; onschadelijk, wel geteld
 { const ce = console.error.bind(console); console.error = (...a) => { pushErr(a.map(x => x?.message || x).join(' ')); ce(...a); }; }
+// 10.1: tijdelijke laadfouten (netwerk, 5xx) bij het opstarten tot 3 keer opnieuw proberen (na 1 s en 3 s)
+async function withRetry(fn, onTry) {
+  let last; for (let i = 0; i < 3; i++) { try { if (i) onTry?.(i); return await fn(); } catch (e) { last = e; console.warn('laden mislukt, poging ' + (i + 1) + '/3:', e?.message || e); if (i < 2) await new Promise((r) => setTimeout(r, i ? 3000 : 1000)); } }
+  throw last;
+}
 class App {
+  // 10.1 Startup Engine: init meldt elke stap aan het opstartscript in index.html (window.RWBoot: laadscherm, foutmelding,
+  // automatisch opnieuw proberen, diagnose). Een fout in een stap wordt zichtbaar gemeld in plaats van een stil, dood menu.
   async init() {
-    await loadLang(settings.lang); applyI18n();
-    this.saves = new SaveStore(); this.data = await loadData(); { const R = (this.data.allIndex || this.data.index).filter(r => !r.journey); setI18nStats({ routes: R.length, km: Math.round(R.reduce((a, r) => a + (r.km || 0), 0) / 100) * 100, trains: this.data.trains.trains.length, countries: new Set(R.flatMap(r => r.countries || [r.country]).filter(Boolean)).size }); applyI18n(); } /* RC2: menu-aantallen uit de gegevens */ this.ui = new UI(this); installRailPhone(this.ui); this.input = new Input(document.getElementById('gl'));
+    const BOOT = globalThis.RWBoot || null; this._stage = 'lang';
+    try { await this._init(BOOT); } catch (e) { console.error('opstarten mislukt (' + this._stage + ')', e); if (BOOT?.fail) BOOT.fail(this._stage, e); return; }
+    BOOT?.menuReady?.();
+    migratePackCache().then((n) => { if (n) console.info('wereldpakketten overgezet naar de nieuwe cache:', n); }).catch((e) => console.warn('cache-overzetting', e?.message || e));
+  }
+  actionError(id, e) { console.error('knop ' + id, e); try { this.ui?.toast?.(_t('Deze actie lukte niet:') + ' ' + (e?.message || e), 'bad'); } catch (x) { /* geen UI */ } }
+  async _init(BOOT) {
+    BOOT?.step?.('lang'); try { await loadLang(settings.lang); } catch (e) { console.warn('taal laden mislukt, Nederlandse teksten blijven staan', e); } applyI18n();
+    this._stage = 'data'; BOOT?.step?.('data');
+    this.saves = new SaveStore(); this.data = await withRetry(() => loadData(), (n) => BOOT?.step?.('data', n / 3)); { const R = (this.data.allIndex || this.data.index).filter(r => !r.journey); setI18nStats({ routes: R.length, km: Math.round(R.reduce((a, r) => a + (r.km || 0), 0) / 100) * 100, trains: this.data.trains.trains.length, countries: new Set(R.flatMap(r => r.countries || [r.country]).filter(Boolean)).size }); applyI18n(); } /* RC2: menu-aantallen uit de gegevens */ this.ui = new UI(this); installRailPhone(this.ui); this.input = new Input(document.getElementById('gl'));
     this.freeMode = false;
-    const on = (id, f) => document.getElementById(id).onclick = f;
+    this._stage = 'menu'; BOOT?.step?.('menu');
+    // 10.1: elke knopactie vangt haar eigen fouten op (melding i.p.v. een knop die niets lijkt te doen); ontbrekende knop = waarschuwing
+    const on = (id, f) => { const b = document.getElementById(id); if (!b) { console.warn('menuknop ontbreekt:', id); return; }
+      b.onclick = (ev) => { try { const r = f(ev); if (r && typeof r.catch === 'function') r.catch((e) => this.actionError(id, e)); } catch (e) { this.actionError(id, e); } }; };
     on('btnContinue', () => this.loadSave(this.saves.latest().id)); on('btnNew', () => this.ui.newRide()); on('btnFree', () => { this.freeMode = true; this.ui.newRide('passenger'); });
     on('btnDriver', () => this.ui.newRide('driver')); on('btnPassenger', () => this.ui.newRide('passenger')); on('btnConductor', () => this.ui.newRide('conductor')); on('btnDispatcher', () => this.ui.newRide('dispatcher'));
     on('btnCareer', () => this.ui.career()); on('btnCompany', () => companyScreen(this.ui)); on('btnMp', () => mpScreen(this.ui)); on('btnCollection', () => this.ui.collection()); on('btnMap', () => this.ui.worldMap()); on('btnSettings', () => this.ui.settingsScreen()); on('btnPacks', () => this.ui.packsScreen()); on('btnDiag', () => import('./ui/diagnostics.js').then(m => m.diagnosticsScreen(this.ui))); // 9.0 // 9.0
@@ -79,7 +98,7 @@ class App {
       const ac = new AbortController(); const to = setTimeout(() => ac.abort(), 120000);
       const r = await PM.prefetch(cfg.route || this.data?.routeId, cfg.trainId, (p) => this.ui.loading(0.02 + 0.2 * p.done / Math.max(1, p.total), `Assets ${p.done}/${p.total} · ${(p.bytes / 1e6).toFixed(1)} / ${(p.totalBytes / 1e6).toFixed(1)} MB`), { signal: ac.signal });
       clearTimeout(to); if (r?.errors?.length) console.warn('prefetch', r.errors.slice(0, 3)); } catch (e) { console.warn('prefetch', e.message); } }
-    try { await g.start(cfg, (p, txt) => this.ui.loading(p, txt)); } catch (e) { console.error(e); this.ui.rideInfo = null; this.ui.toast(_t('Fout bij starten: ') + e.message, 'bad'); this.ui.menu(); return; }
+    try { await g.start(cfg, (p, txt) => this.ui.loading(p, txt)); } catch (e) { console.error(e); this.ui.rideInfo = null; this.ui.toast(_t('Fout bij starten: ') + e.message + (/WebGL|WebGPU|context/i.test(e.message || '') ? ' · ' + _t('Probeer de noodmodus (Diagnose → Noodmodus of ?safe).') : ''), 'bad'); this.ui.menu(); return; }
     this.ui.rideInfo = null; this.savedAt = performance.now(); if (!cfg.exam && !cfg.carry) recent.add({ ...cfg, through: undefined, route: cfg.route || this.data?.routeId }); // 9.6.2: recente ritten
     if (cfg.mode === 'dispatcher') { this.ui.disp = new DispatcherUI(g, document.getElementById('dispatch')); this.ui.disp.view = { s0: g.dispFocus - 20000, s1: g.dispFocus + 20000 }; for (const st of g.infra.stations) g.traffic.manual.delete(st.id); this.ui.disp.startStats(); mountDispatchEnd(this, g); }
     if (cfg.tutorial) this.tutorial(g);
@@ -263,7 +282,9 @@ addEventListener('beforeunload', (e) => { const A = window.__app; if (A && !A._l
 new App().init();
 
 // 9.0: service worker voor offline spelen met wereldpakketten (alleen via http(s), nooit verplicht)
-if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol) && !/[?&]nosw\b/.test(location.search)) navigator.serviceWorker.register('./sw.js').catch(() => { });
+// 10.1: versiegebonden registratie (sw.js?v=<versie>, nooit uit de HTTP-cache), zodat elke nieuwe versie haar eigen service worker
+// installeert; die zet de oude cache veilig over (zie sw.js). Noodmodus en ?nosw: geen service worker.
+if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol) && !/[?&]nosw\b/.test(location.search) && !globalThis.RWBoot?.safe) navigator.serviceWorker.register('./sw.js?v=' + encodeURIComponent(VERSION), { updateViaCache: 'none' }).catch((e) => console.warn('service worker', e?.message || e));
 // 9.7.1 cachemenging voorkomen: de pagina (index.html) en de geladen code moeten dezelfde versie hebben. Zo niet, dan één keer
 // herladen; blijft het verschil, dan een duidelijke melding in plaats van stil met gemengde bestanden te spelen.
 (() => { const want = document.querySelector('meta[name="rw-version"]')?.content; window.__version = { page: want || null, code: VERSION };

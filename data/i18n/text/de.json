@@ -1741,5 +1741,8 @@
  "Paris-Est – Strasbourg – Kehl – Karlsruhe": "Paris-Est – Straßburg – Kehl – Karlsruhe",
  "Karlsruhe – Kehl – Strasbourg – Paris-Est": "Karlsruhe – Kehl – Straßburg – Paris-Est",
  "Den Haag Centraal – Zoetermeer – Gouda": "Den Haag Centraal – Zoetermeer – Gouda",
- "Den Haag – Gouda": "Den Haag – Gouda"
+ "Den Haag – Gouda": "Den Haag – Gouda",
+ "Deze actie lukte niet:": "Diese Aktion ist fehlgeschlagen:",
+ "noodmodus": "abgesicherter Modus",
+ "Probeer de noodmodus (Diagnose → Noodmodus of ?safe).": "Versuche den abgesicherten Modus (Diagnose → Abgesicherter Modus oder ?safe)."
 }
