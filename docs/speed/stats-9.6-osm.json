@@ -409,6 +409,16 @@
   "meanKmh": 164,
   "osmPct": 0
  },
+ "denhaag-gouda": {
+  "km": 33.1,
+  "changes": 9,
+  "perHundredKm": 27.2,
+  "zonesUnder1km": 5,
+  "belowNominalPct": 11.1,
+  "idealMin": 16.5,
+  "meanKmh": 120,
+  "osmPct": 0
+ },
  "dortmund-hannover": {
   "km": 211.7,
   "changes": 67,
