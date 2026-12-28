@@ -17,7 +17,7 @@ export const CAB_VARIANTS = {
   cfl_kiss: { name: 'Treinstel LU (dubbeldeks)', accent: 0x009ad9, panel: 0x3c4249, overhead: 1, consoles: [{ z: 1, screens: ['ETCS', 'GSM-R'] }, { z: -1, screens: ['MEMOR'] }], stripe: true },
 };
 // ICE 4 gebruikt dezelfde indeling als ICE 3 (cab.js 'ice') maar met een plafondconsole
-CAB_VARIANTS.ice4 = { name: 'ICE 4', accent: 0xd0101a, panel: 0x45484b, overhead: 2, consoles: [], pedal: true };
+CAB_VARIANTS.ice4 = { name: 'ICE 4', accent: 0xd0101a, panel: 0x45484b, overhead: 2, consoles: [{ z: 1, screens: ['ETCS', 'GSM-R'] }, { z: -1, screens: ['PZB/LZB'] }], pedal: true }; // 10.1: zijpanelen (ICE 4 heeft ETCS, PZB/LZB en GSM-R)
 
 // 9.0: indeling voor ELKE trein, afgeleid uit echte kenmerken (geen willekeur): beveiligingssystemen → beeldschermen,
 // bouwjaar → analoge meters / houten lessenaar / plafondconsole, tractie en type → handrem, schakelaars, lessenaarbreedte,

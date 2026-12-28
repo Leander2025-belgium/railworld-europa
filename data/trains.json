@@ -242,6 +242,7 @@
   },
   {
    "id": "ice3",
+   "pantoCars": {"1": [-0.3], "6": [0.3]},
    "name": "ICE 3",
    "model": "BR 403",
    "cat": "hst",
@@ -389,6 +390,7 @@
   },
   {
    "id": "ice408",
+   "pantoCars": {"1": [-0.3], "6": [0.3]},
    "name": "ICE 3neo",
    "model": "BR 408",
    "cat": "hst",
@@ -1113,6 +1115,7 @@
   },
   {
    "id": "flirt",
+   "interiorPlan": {"0": {"first": "half", "wc": true}},
    "name": "FLIRT",
    "model": "Stadler FLIRT 3",
    "cat": "regional",
@@ -2076,6 +2079,7 @@
   },
   {
    "id": "nmbs_m6",
+   "interiorPlan": {"2": {"first": "half", "wc": true}, "4": {"wc": true}},
    "name": "NMBS M6 + HLE 18",
    "model": "M6 dubbeldeks (Bombardier)",
    "cat": "regional",
@@ -2373,6 +2377,7 @@
   },
   {
    "id": "nmbs_am08",
+   "interiorPlan": {"0": {"first": "half", "wc": true}},
    "name": "NMBS AM08 Desiro",
    "model": "AM08 Desiro ML",
    "cat": "sbahn",
@@ -2472,6 +2477,7 @@
   },
   {
    "id": "nmbs_am96",
+   "interiorPlan": {"0": {"first": "half", "wc": true}},
    "name": "NMBS AM96",
    "model": "AM96 (Bombardier/ACEC)",
    "cat": "ic",
@@ -2750,6 +2756,7 @@
   },
   {
    "id": "ns_icng",
+   "interiorPlan": {"0": {"first": "half", "wc": true}, "3": {"wc": true}},
    "name": "NS ICNG",
    "model": "ICNG (Alstom Coradia Stream)",
    "cat": "ic",
@@ -2838,6 +2845,7 @@
   },
   {
    "id": "ns_virm",
+   "interiorPlan": {"1": {"first": "half", "wc": true}, "4": {"first": "half", "wc": true}},
    "name": "NS VIRM",
    "model": "VIRM (dubbeldeks)",
    "cat": "ic",
@@ -3974,6 +3982,7 @@
   },
   {
    "id": "tgv_duplex",
+   "interiorPlan": {"1": {"wc": true}, "3": {"wc": true}, "5": {"wc": true}, "7": {"wc": true}},
    "name": "TGV Duplex (Euroduplex)",
    "model": "TGV 2N2 (Alstom)",
    "cat": "hst",
@@ -4306,6 +4315,7 @@
   },
   {
    "id": "nmbs_hle18",
+   "interiorPlan": {"2": {"first": "half", "wc": true}, "4": {"wc": true}},
    "name": "NMBS HLE 18 + M6",
    "model": "HLE 18 (Siemens ES60U3) met M6-rijtuigen",
    "cat": "ic",
@@ -4419,6 +4429,7 @@
   },
   {
    "id": "nmbs_hle19",
+   "interiorPlan": {"2": {"first": "half", "wc": true}, "4": {"wc": true}},
    "name": "NMBS HLE 19 + M6",
    "model": "HLE 19 (Siemens ES60U3) met M6-rijtuigen",
    "cat": "ic",

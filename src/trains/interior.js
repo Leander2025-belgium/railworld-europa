@@ -8,7 +8,7 @@ import { kitReady, addKitSeats, addKitRacks, addKitCeiling, addKitFrames, seatKi
 
 const M = {};
 const m = (k, o) => M[k] || (M[k] = new THREE.MeshStandardMaterial(o));
-const SEAT = { ice2nd: 0x7d1d28, ice1st: 0x5b5f66, ic2nd: 0x2f4f7a, ic1st: 0x6a2a2a, regio: 0x3f6a8a, sbahn: 0x8a2a2a, dosto: 0x355e8a, restaurant: 0x8a1f2b, bistro: 0x8a1f2b, old: 0x6a4a2a, sleeper: 0x445c7a, couchette: 0x445c7a };
+const SEAT = { ice2nd: 0x7d1d28, ice1st: 0x5b5f66, ic2nd: 0x2f4f7a, ic1st: 0x6a2a2a, regio: 0x3f6a8a, sbahn: 0x8a2a2a, dosto: 0x355e8a, dosto1: 0x6a2a2a, restaurant: 0x8a1f2b, bistro: 0x8a1f2b, old: 0x6a4a2a, sleeper: 0x445c7a, couchette: 0x445c7a };
 export const INTERIOR_LIGHT = { v: 1 };
 export function buildInterior(T, train, carIndex, opts = {}) {
   const type = T.interior; if (!type) return null;
@@ -31,7 +31,11 @@ export function buildInterior(T, train, carIndex, opts = {}) {
   const KITON = kitReady() && opts.kit !== false, kitSeats = [], kitRacks = [], kitCeil = [], kitFrames = []; // 10.0 Train Experience 5.0: Blender-interieurkit
   const col = [], floors = [], inter = [], seats = []; const block = (cx, cz, sx, sz, y0 = fy, y1 = ceil, tag) => { col.push({ x0: cx - sx / 2, x1: cx + sx / 2, z0: cz - sz / 2, z1: cz + sz / 2, y0, y1, tag }); };
   const decks = T.deck2 ? [{ y: fy, top: by + 2.05, lo: true }, { y: by + 2.25, top: ceil, lo: false }] : [{ y: fy, top: ceil }];
-  const vest = T.deck2 ? 6.6 : 0; // dubbeldeks: einde-portalen boven draaistellen
+  const vest = T.deck2 ? (T.def.vest ?? 6.6) : 0; // dubbeldeks: einde-portalen boven draaistellen (10.1: per rijtuig, TGV Duplex 3 m)
+  /* 10.1 Train Experience 7.0: indeling per rijtuig uit de treindata (data/trains.json → interiorPlan[rijtuigindex] = { first: 'half'|'all', wc: true }).
+     Aanwezigheid van 1e klas en toiletten volgt de echte trein; de exacte plaats in het rijtuig is schematisch (zie docs/TRAINS-10.1.md). */
+  const plan = (train?.interiorPlan || {})[carIndex] || {}; const firstAll = plan.first === 'all' || type === 'dosto1', firstHalf = plan.first === 'half';
+  const isFirstX = (x) => firstAll || (firstHalf && x > 0);
   // --- vloer/plafond/wanden ---
   const winY0 = (d) => d.y + 0.72, winY1 = (d) => Math.min(d.top - 0.28, d.y + 1.7);
   for (const d of decks) {
@@ -160,19 +164,24 @@ export function buildInterior(T, train, carIndex, opts = {}) {
       sign('Bordbistro', (xa + xb) / 2, ceil - 0.2, 0, 0, 1.3, '#8a1f2b'); break;
     }
     case 'regio': case 'sbahn': {
-      const sb = type === 'sbahn'; let x = xa + 0.8; zones.push({ kind: 'second', x0: xa, x1: xb });
+      const sb = type === 'sbahn'; let x = xa + 0.8; zones.push({ kind: 'second', x0: xa, x1: firstHalf ? 0 : xb }); if (firstAll || firstHalf) zones.push({ kind: 'first', x0: firstAll ? xa : 0, x1: xb });
       if (!sb && carIndex % 2 === 0) { // fiets/rolstoel
         const fx = doorXs.length ? doorXs[0] + 1.4 : xa + 2; B.box(m('bike', { color: 0x2a6fb5, roughness: 0.6 }), fx + 1.5, fy + 0.005, hw - 0.6, 3, 0.01, 0.9); sign('🚲 ♿ Mehrzweckbereich', fx + 1.5, ceil - 0.2, 0, 0, 1.6, '#2a6fb5'); for (let k = 0; k < 3; k++) { B.box(metalM, fx + 0.5 + k, fy + 0.6, hw - 0.12, 0.06, 1.2, 0.2); } zones.push({ kind: 'bike', x0: fx, x1: fx + 3 }); zones.push({ kind: 'wheelchair', x0: fx, x1: fx + 3 }); }
-      const wcX = !sb && carIndex === 0 ? xb - 1.8 : null; if (wcX != null) toilet(wcX, 1);
+      const wcX = !sb && (plan.wc ?? carIndex === 0) ? xb - 1.8 : null; if (wcX != null) toilet(wcX, 1); // 10.1: plan.wc uit de treindata, anders zoals vroeger in het eerste rijtuig
       while (x < (wcX != null ? wcX - 1.7 : xb - 1.2)) { // 8.1: geen zitbanken in/naast de toiletruimte (gangpad was 0,35 m) if (nearDoor(x) || zones.some(z => z.kind === 'bike' && x > z.x0 - 0.5 && x < z.x1 + 0.5)) { if (sb) { B.box(metalM, x, (fy + ceil) / 2, 0.45, 0.04, ceil - fy, 0.04); B.box(metalM, x, (fy + ceil) / 2, -0.45, 0.04, ceil - fy, 0.04); } x += 1.2; continue; }
         // vis-à-vis-banken
-        for (const z of [-(hw - 0.33), -(hw - 0.82), hw - 0.82, hw - 0.33]) { addSeat(x, z, 1, 2, fy); addSeat(x + 1.55, z, -1, 2, fy); }
+        for (const z of [-(hw - 0.33), -(hw - 0.82), hw - 0.82, hw - 0.33]) for (const [xs, f] of [[x, 1], [x + 1.55, -1]]) { const c1 = isFirstX(xs); if (c1 && z === -(hw - 0.82)) continue; addSeat(xs, c1 && z === -(hw - 0.33) ? -(hw - 0.45) : z, f, c1 ? 1 : 2, fy); } // 10.1: 1e klas 2+1
         x += 2.4; }
+      if (firstAll || firstHalf) firstClass(firstAll ? xa + 0.3 : 0.2, xb - 0.3);
       break;
     }
-    case 'dosto': {
-      zones.push({ kind: 'second', x0: x0, x1: x1 });
-      for (const d of decks) { const a = -L / 2 + vest + 1.0 + (d.lo ? 0 : 2.8), b = L / 2 - vest - 1.0 - (d.lo ? 0 : 2.8); for (let x = a; x < b - 1.2; x += 2.4) for (const z of [-(hw - 0.33), -(hw - 0.82), hw - 0.82, hw - 0.33]) { const free = (xs) => !(d.lo && z > 0 && Math.abs(xs) > L / 2 - vest - 3.0 - 0.35); /* 8.1: geen zetels in de trap naar boven */ if (free(x)) addSeat(x, z, 1, 2, d.y); if (free(x + 1.55)) addSeat(x + 1.55, z, -1, 2, d.y); } }
+    case 'dosto': case 'dosto1': {
+      if (!firstAll) zones.push({ kind: 'second', x0: firstHalf ? x0 : x0, x1: firstHalf ? 0 : x1 }); if (firstAll || firstHalf) zones.push({ kind: 'first', x0: firstAll ? x0 : 0, x1 });
+      for (const d of decks) { const a = -L / 2 + vest + 1.0 + (d.lo ? 0 : 2.8), b = L / 2 - vest - 1.0 - (d.lo ? 0 : 2.8);
+        for (let x = a; x < b - 1.2; x += 2.4) for (const z of [-(hw - 0.33), -(hw - 0.82), hw - 0.82, hw - 0.33]) { const free = (xs) => !(d.lo && z > 0 && Math.abs(xs) > L / 2 - vest - 3.0 - 0.35); /* 8.1: geen zetels in de trap naar boven */
+          for (const [xs, f] of [[x, 1], [x + 1.55, -1]]) { if (!free(xs)) continue; const c1 = isFirstX(xs); if (c1 && z === -(hw - 0.82)) continue; /* 1e klas 2+1 */ addSeat(xs, c1 && z === -(hw - 0.33) ? -(hw - 0.45) : z, f, c1 ? 1 : 2, d.y); } }
+        if (firstAll || firstHalf) { const fa = firstAll ? a : Math.max(a, 0.2); B.box(m('carpet1', { color: 0x4a2f2f, roughness: 1 }), (fa + b) / 2, d.y + 0.003, 0, b - fa, 0.01, hw * 2 - 0.1); sign('1', fa - 0.1, d.top - 0.25, 0, Math.PI / 2, 0.3, '#b8902a'); } }
+      if (plan.wc) { const xa = L / 2 - vest - 0.4 + 0.9; if (xa + 1.6 < L / 2 - 0.6) toilet(xa, 1); } // toilet in het portaal (eind +x), weg van trap en doorgang
       break;
     }
     case 'sleeper': case 'couchette': case 'old': {

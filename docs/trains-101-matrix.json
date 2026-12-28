@@ -1,0 +1,2673 @@
+[
+ {
+  "id": "nmbs_m7",
+  "name": "NMBS M7",
+  "cab": "loco",
+  "built": 2018,
+  "cars": 6,
+  "glbExterior": false,
+  "interior": {
+   "paxCars": 5,
+   "withInterior": 5,
+   "seats": 243,
+   "seatNumbers": true,
+   "duplicateSeatNumbers": 0,
+   "first": true,
+   "second": true,
+   "toilet": true,
+   "restaurant": false,
+   "bistro": false,
+   "stairs": true,
+   "infoScreens": 5
+  },
+  "anim": {
+   "doors": 20,
+   "pantographs": 2,
+   "wheelsets": 24,
+   "headLights": 9,
+   "tailLights": 24
+  },
+  "cabin": {
+   "variant": "afgeleid",
+   "name": "Locomotief BE (2018)",
+   "screens": [
+    "TBL1+",
+    "ETCS",
+    "GSM-R"
+   ],
+   "switches": [
+    "cabLight",
+    "lights",
+    "wipers",
+    "panto",
+    "mainSwitch"
+   ]
+  },
+  "sound": {
+   "specific": true,
+   "converter": "siemens_igbt",
+   "operator": "NMBS",
+   "horn": [
+    370,
+    466
+   ],
+   "source": "synthese (geen opname)"
+  },
+  "carsDetail": [
+   {
+    "code": "m7ctrl",
+    "kind": "coach",
+    "interior": "dosto",
+    "doors": 4,
+    "pantos": 0,
+    "deck2": true,
+    "seats": 48,
+    "zones": [
+     "second"
+    ],
+    "inter": []
+   },
+   {
+    "code": "m7",
+    "kind": "coach",
+    "interior": "dosto",
+    "doors": 4,
+    "pantos": 0,
+    "deck2": true,
+    "seats": 48,
+    "zones": [
+     "second"
+    ],
+    "inter": []
+   },
+   {
+    "code": "m7",
+    "kind": "coach",
+    "interior": "dosto",
+    "doors": 4,
+    "pantos": 0,
+    "deck2": true,
+    "seats": 48,
+    "zones": [
+     "second"
+    ],
+    "inter": []
+   },
+   {
+    "code": "m7",
+    "kind": "coach",
+    "interior": "dosto",
+    "doors": 4,
+    "pantos": 0,
+    "deck2": true,
+    "seats": 48,
+    "zones": [
+     "second"
+    ],
+    "inter": []
+   },
+   {
+    "code": "m7a",
+    "kind": "coach",
+    "interior": "ic1st",
+    "doors": 4,
+    "pantos": 0,
+    "deck2": true,
+    "seats": 51,
+    "zones": [
+     "toilet",
+     "first",
+     "quiet"
+    ],
+    "inter": [
+     "toilet"
+    ]
+   },
+   {
+    "code": "hle18R",
+    "kind": "loco",
+    "interior": null,
+    "doors": 0,
+    "pantos": 2,
+    "deck2": false
+   }
+  ]
+ },
+ {
+  "id": "nmbs_m6",
+  "name": "NMBS M6 + HLE 18",
+  "cab": "loco",
+  "built": 2002,
+  "cars": 6,
+  "glbExterior": false,
+  "interior": {
+   "paxCars": 5,
+   "withInterior": 5,
+   "seats": 274,
+   "seatNumbers": true,
+   "duplicateSeatNumbers": 0,
+   "first": true,
+   "second": true,
+   "toilet": true,
+   "restaurant": false,
+   "bistro": false,
+   "stairs": true,
+   "infoScreens": 5
+  },
+  "anim": {
+   "doors": 20,
+   "pantographs": 2,
+   "wheelsets": 24,
+   "headLights": 9,
+   "tailLights": 24
+  },
+  "cabin": {
+   "variant": "afgeleid",
+   "name": "Locomotief BE (2002)",
+   "screens": [
+    "TBL1+",
+    "ETCS",
+    "GSM-R"
+   ],
+   "switches": [
+    "cabLight",
+    "lights",
+    "wipers",
+    "panto",
+    "mainSwitch"
+   ]
+  },
+  "sound": {
+   "specific": true,
+   "converter": "siemens_igbt",
+   "operator": "NMBS",
+   "horn": [
+    370,
+    466
+   ],
+   "source": "synthese (geen opname)"
+  },
+  "carsDetail": [
+   {
+    "code": "taurus",
+    "kind": "loco",
+    "interior": null,
+    "doors": 0,
+    "pantos": 2,
+    "deck2": false
+   },
+   {
+    "code": "dosto",
+    "kind": "coach",
+    "interior": "dosto",
+    "doors": 4,
+    "pantos": 0,
+    "deck2": true,
+    "seats": 56,
+    "zones": [
+     "second"
+    ],
+    "inter": []
+   },
+   {
+    "code": "dosto",
+    "kind": "coach",
+    "interior": "dosto",
+    "doors": 4,
+    "pantos": 0,
+    "deck2": true,
+    "seats": 48,
+    "zones": [
+     "second",
+     "first",
+     "toilet"
+    ],
+    "inter": [
+     "toilet"
+    ]
+   },
+   {
+    "code": "dosto",
+    "kind": "coach",
+    "interior": "dosto",
+    "doors": 4,
+    "pantos": 0,
+    "deck2": true,
+    "seats": 56,
+    "zones": [
+     "second"
+    ],
+    "inter": []
+   },
+   {
+    "code": "dosto",
+    "kind": "coach",
+    "interior": "dosto",
+    "doors": 4,
+    "pantos": 0,
+    "deck2": true,
+    "seats": 56,
+    "zones": [
+     "second",
+     "toilet"
+    ],
+    "inter": [
+     "toilet"
+    ]
+   },
+   {
+    "code": "dosto_ctrlR",
+    "kind": "coach",
+    "interior": "dosto",
+    "doors": 4,
+    "pantos": 0,
+    "deck2": true,
+    "seats": 58,
+    "zones": [
+     "second"
+    ],
+    "inter": []
+   }
+  ]
+ },
+ {
+  "id": "nmbs_am08",
+  "name": "NMBS AM08 Desiro",
+  "cab": "emu",
+  "built": 2012,
+  "cars": 3,
+  "glbExterior": false,
+  "interior": {
+   "paxCars": 3,
+   "withInterior": 3,
+   "seats": 196,
+   "seatNumbers": true,
+   "duplicateSeatNumbers": 0,
+   "first": true,
+   "second": true,
+   "toilet": true,
+   "restaurant": false,
+   "bistro": false,
+   "stairs": false,
+   "infoScreens": 3
+  },
+  "anim": {
+   "doors": 12,
+   "pantographs": 0,
+   "wheelsets": 12,
+   "headLights": 6,
+   "tailLights": 12
+  },
+  "cabin": {
+   "variant": "handgemaakt",
+   "name": "Treinstel BE (Desiro-achtig)",
+   "screens": [
+    "TBL1+",
+    "GSM-R",
+    "DIS"
+   ],
+   "switches": null
+  },
+  "sound": {
+   "specific": true,
+   "converter": "siemens_igbt",
+   "operator": "NMBS",
+   "horn": [
+    370,
+    466
+   ],
+   "source": "synthese (geen opname)"
+  },
+  "carsDetail": [
+   {
+    "code": "dhce",
+    "kind": "coach",
+    "interior": "regio",
+    "doors": 4,
+    "pantos": 0,
+    "deck2": false,
+    "seats": 52,
+    "zones": [
+     "second",
+     "first",
+     "bike",
+     "wheelchair",
+     "toilet"
+    ],
+    "inter": [
+     "toilet"
+    ]
+   },
+   {
+    "code": "dhcm",
+    "kind": "coach",
+    "interior": "regio",
+    "doors": 4,
+    "pantos": 0,
+    "deck2": false,
+    "seats": 80,
+    "zones": [
+     "second"
+    ],
+    "inter": []
+   },
+   {
+    "code": "dhceR",
+    "kind": "coach",
+    "interior": "regio",
+    "doors": 4,
+    "pantos": 0,
+    "deck2": false,
+    "seats": 64,
+    "zones": [
+     "second",
+     "bike",
+     "wheelchair"
+    ],
+    "inter": []
+   }
+  ]
+ },
+ {
+  "id": "nmbs_am96",
+  "name": "NMBS AM96",
+  "cab": "emu",
+  "built": 1996,
+  "cars": 3,
+  "glbExterior": false,
+  "interior": {
+   "paxCars": 3,
+   "withInterior": 3,
+   "seats": 119,
+   "seatNumbers": true,
+   "duplicateSeatNumbers": 0,
+   "first": true,
+   "second": true,
+   "toilet": true,
+   "restaurant": false,
+   "bistro": false,
+   "stairs": false,
+   "infoScreens": 3
+  },
+  "anim": {
+   "doors": 6,
+   "pantographs": 0,
+   "wheelsets": 12,
+   "headLights": 6,
+   "tailLights": 12
+  },
+  "cabin": {
+   "variant": "handgemaakt",
+   "name": "Treinstel BE (AM96)",
+   "screens": [
+    "TBL1+"
+   ],
+   "switches": null
+  },
+  "sound": {
+   "specific": true,
+   "converter": "gto",
+   "operator": "NMBS",
+   "horn": [
+    370,
+    466
+   ],
+   "source": "synthese (geen opname)"
+  },
+  "carsDetail": [
+   {
+    "code": "core",
+    "kind": "coach",
+    "interior": "regio",
+    "doors": 2,
+    "pantos": 0,
+    "deck2": false,
+    "seats": 31,
+    "zones": [
+     "second",
+     "first",
+     "bike",
+     "wheelchair",
+     "toilet"
+    ],
+    "inter": [
+     "toilet"
+    ]
+   },
+   {
+    "code": "corm",
+    "kind": "coach",
+    "interior": "regio",
+    "doors": 2,
+    "pantos": 0,
+    "deck2": false,
+    "seats": 48,
+    "zones": [
+     "second"
+    ],
+    "inter": []
+   },
+   {
+    "code": "coreR",
+    "kind": "coach",
+    "interior": "regio",
+    "doors": 2,
+    "pantos": 0,
+    "deck2": false,
+    "seats": 40,
+    "zones": [
+     "second",
+     "bike",
+     "wheelchair"
+    ],
+    "inter": []
+   }
+  ]
+ },
+ {
+  "id": "nmbs_hle18",
+  "name": "NMBS HLE 18 + M6",
+  "cab": "loco",
+  "built": 2009,
+  "cars": 6,
+  "glbExterior": false,
+  "interior": {
+   "paxCars": 5,
+   "withInterior": 5,
+   "seats": 274,
+   "seatNumbers": true,
+   "duplicateSeatNumbers": 0,
+   "first": true,
+   "second": true,
+   "toilet": true,
+   "restaurant": false,
+   "bistro": false,
+   "stairs": true,
+   "infoScreens": 5
+  },
+  "anim": {
+   "doors": 20,
+   "pantographs": 2,
+   "wheelsets": 24,
+   "headLights": 9,
+   "tailLights": 24
+  },
+  "cabin": {
+   "variant": "handgemaakt",
+   "name": "Locomotief BE (Vectron-achtig)",
+   "screens": [
+    "GSM-R",
+    "TBL1+",
+    "ETCS"
+   ],
+   "switches": null
+  },
+  "sound": {
+   "specific": true,
+   "converter": "siemens_igbt",
+   "operator": "NMBS",
+   "horn": [
+    370,
+    466
+   ],
+   "source": "synthese (geen opname)"
+  },
+  "carsDetail": [
+   {
+    "code": "hle18",
+    "kind": "loco",
+    "interior": null,
+    "doors": 0,
+    "pantos": 2,
+    "deck2": false
+   },
+   {
+    "code": "dosto",
+    "kind": "coach",
+    "interior": "dosto",
+    "doors": 4,
+    "pantos": 0,
+    "deck2": true,
+    "seats": 56,
+    "zones": [
+     "second"
+    ],
+    "inter": []
+   },
+   {
+    "code": "dosto",
+    "kind": "coach",
+    "interior": "dosto",
+    "doors": 4,
+    "pantos": 0,
+    "deck2": true,
+    "seats": 48,
+    "zones": [
+     "second",
+     "first",
+     "toilet"
+    ],
+    "inter": [
+     "toilet"
+    ]
+   },
+   {
+    "code": "dosto",
+    "kind": "coach",
+    "interior": "dosto",
+    "doors": 4,
+    "pantos": 0,
+    "deck2": true,
+    "seats": 56,
+    "zones": [
+     "second"
+    ],
+    "inter": []
+   },
+   {
+    "code": "dosto",
+    "kind": "coach",
+    "interior": "dosto",
+    "doors": 4,
+    "pantos": 0,
+    "deck2": true,
+    "seats": 56,
+    "zones": [
+     "second",
+     "toilet"
+    ],
+    "inter": [
+     "toilet"
+    ]
+   },
+   {
+    "code": "dosto_ctrlR",
+    "kind": "coach",
+    "interior": "dosto",
+    "doors": 4,
+    "pantos": 0,
+    "deck2": true,
+    "seats": 58,
+    "zones": [
+     "second"
+    ],
+    "inter": []
+   }
+  ]
+ },
+ {
+  "id": "nmbs_hle19",
+  "name": "NMBS HLE 19 + M6",
+  "cab": "loco",
+  "built": 2009,
+  "cars": 6,
+  "glbExterior": false,
+  "interior": {
+   "paxCars": 5,
+   "withInterior": 5,
+   "seats": 274,
+   "seatNumbers": true,
+   "duplicateSeatNumbers": 0,
+   "first": true,
+   "second": true,
+   "toilet": true,
+   "restaurant": false,
+   "bistro": false,
+   "stairs": true,
+   "infoScreens": 5
+  },
+  "anim": {
+   "doors": 20,
+   "pantographs": 2,
+   "wheelsets": 24,
+   "headLights": 9,
+   "tailLights": 24
+  },
+  "cabin": {
+   "variant": "handgemaakt",
+   "name": "Locomotief BE (Vectron-achtig)",
+   "screens": [
+    "GSM-R",
+    "TBL1+",
+    "ETCS"
+   ],
+   "switches": null
+  },
+  "sound": {
+   "specific": true,
+   "converter": "siemens_igbt",
+   "operator": "NMBS",
+   "horn": [
+    370,
+    466
+   ],
+   "source": "synthese (geen opname)"
+  },
+  "carsDetail": [
+   {
+    "code": "hle18",
+    "kind": "loco",
+    "interior": null,
+    "doors": 0,
+    "pantos": 2,
+    "deck2": false
+   },
+   {
+    "code": "dosto",
+    "kind": "coach",
+    "interior": "dosto",
+    "doors": 4,
+    "pantos": 0,
+    "deck2": true,
+    "seats": 56,
+    "zones": [
+     "second"
+    ],
+    "inter": []
+   },
+   {
+    "code": "dosto",
+    "kind": "coach",
+    "interior": "dosto",
+    "doors": 4,
+    "pantos": 0,
+    "deck2": true,
+    "seats": 48,
+    "zones": [
+     "second",
+     "first",
+     "toilet"
+    ],
+    "inter": [
+     "toilet"
+    ]
+   },
+   {
+    "code": "dosto",
+    "kind": "coach",
+    "interior": "dosto",
+    "doors": 4,
+    "pantos": 0,
+    "deck2": true,
+    "seats": 56,
+    "zones": [
+     "second"
+    ],
+    "inter": []
+   },
+   {
+    "code": "dosto",
+    "kind": "coach",
+    "interior": "dosto",
+    "doors": 4,
+    "pantos": 0,
+    "deck2": true,
+    "seats": 56,
+    "zones": [
+     "second",
+     "toilet"
+    ],
+    "inter": [
+     "toilet"
+    ]
+   },
+   {
+    "code": "dosto_ctrlR",
+    "kind": "coach",
+    "interior": "dosto",
+    "doors": 4,
+    "pantos": 0,
+    "deck2": true,
+    "seats": 58,
+    "zones": [
+     "second"
+    ],
+    "inter": []
+   }
+  ]
+ },
+ {
+  "id": "ice3",
+  "name": "ICE 3",
+  "cab": "ice",
+  "built": 2000,
+  "cars": 8,
+  "glbExterior": false,
+  "interior": {
+   "paxCars": 8,
+   "withInterior": 8,
+   "seats": 424,
+   "seatNumbers": true,
+   "duplicateSeatNumbers": 0,
+   "first": true,
+   "second": true,
+   "toilet": true,
+   "restaurant": false,
+   "bistro": true,
+   "stairs": false,
+   "infoScreens": 8
+  },
+  "anim": {
+   "doors": 16,
+   "pantographs": 2,
+   "wheelsets": 32,
+   "headLights": 6,
+   "tailLights": 32
+  },
+  "cabin": {
+   "variant": "afgeleid",
+   "name": "Hogesnelheidstrein DE (2000)",
+   "screens": [
+    "PZB/LZB",
+    "ETCS",
+    "GSM-R",
+    "DIENST"
+   ],
+   "switches": [
+    "cabLight",
+    "lights",
+    "wipers",
+    "panto",
+    "mainSwitch",
+    "doorL",
+    "doorR"
+   ]
+  },
+  "sound": {
+   "specific": true,
+   "converter": "siemens_igbt",
+   "operator": "DB",
+   "horn": [
+    330,
+    415
+   ],
+   "source": "synthese (geen opname)"
+  },
+  "carsDetail": [
+   {
+    "code": "ice3e",
+    "kind": "coach",
+    "interior": "ice1st",
+    "doors": 2,
+    "pantos": 0,
+    "deck2": false,
+    "seats": 27,
+    "zones": [
+     "toilet",
+     "first"
+    ],
+    "inter": [
+     "toilet"
+    ]
+   },
+   {
+    "code": "ice3m",
+    "kind": "coach",
+    "interior": "ice2nd",
+    "doors": 2,
+    "pantos": 0,
+    "deck2": false,
+    "seats": 74,
+    "zones": [
+     "toilet",
+     "second",
+     "quiet"
+    ],
+    "inter": [
+     "toilet"
+    ]
+   },
+   {
+    "code": "ice3m",
+    "kind": "coach",
+    "interior": "ice2nd",
+    "doors": 2,
+    "pantos": 0,
+    "deck2": false,
+    "seats": 74,
+    "zones": [
+     "toilet",
+     "second",
+     "family"
+    ],
+    "inter": [
+     "toilet"
+    ]
+   },
+   {
+    "code": "ice3m",
+    "kind": "coach",
+    "interior": "ice2nd",
+    "doors": 2,
+    "pantos": 0,
+    "deck2": false,
+    "seats": 74,
+    "zones": [
+     "toilet",
+     "second"
+    ],
+    "inter": [
+     "toilet"
+    ]
+   },
+   {
+    "code": "ice3b",
+    "kind": "coach",
+    "interior": "bistro",
+    "doors": 2,
+    "pantos": 0,
+    "deck2": false,
+    "seats": 0,
+    "zones": [
+     "bistro"
+    ],
+    "inter": [
+     "bistro"
+    ]
+   },
+   {
+    "code": "ice3m",
+    "kind": "coach",
+    "interior": "ice2nd",
+    "doors": 2,
+    "pantos": 0,
+    "deck2": false,
+    "seats": 74,
+    "zones": [
+     "toilet",
+     "second"
+    ],
+    "inter": [
+     "toilet"
+    ]
+   },
+   {
+    "code": "ice3m",
+    "kind": "coach",
+    "interior": "ice2nd",
+    "doors": 2,
+    "pantos": 0,
+    "deck2": false,
+    "seats": 74,
+    "zones": [
+     "toilet",
+     "second",
+     "family"
+    ],
+    "inter": [
+     "toilet"
+    ]
+   },
+   {
+    "code": "ice3eR",
+    "kind": "coach",
+    "interior": "ice1st",
+    "doors": 2,
+    "pantos": 0,
+    "deck2": false,
+    "seats": 27,
+    "zones": [
+     "toilet",
+     "first",
+     "quiet"
+    ],
+    "inter": [
+     "toilet"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ice408",
+  "name": "ICE 3neo",
+  "cab": "ice",
+  "built": 2022,
+  "cars": 8,
+  "glbExterior": false,
+  "interior": {
+   "paxCars": 8,
+   "withInterior": 8,
+   "seats": 424,
+   "seatNumbers": true,
+   "duplicateSeatNumbers": 0,
+   "first": true,
+   "second": true,
+   "toilet": true,
+   "restaurant": false,
+   "bistro": true,
+   "stairs": false,
+   "infoScreens": 8
+  },
+  "anim": {
+   "doors": 16,
+   "pantographs": 2,
+   "wheelsets": 32,
+   "headLights": 6,
+   "tailLights": 32
+  },
+  "cabin": {
+   "variant": "afgeleid",
+   "name": "Hogesnelheidstrein DE (2022)",
+   "screens": [
+    "PZB/LZB",
+    "ETCS",
+    "GSM-R",
+    "DIENST"
+   ],
+   "switches": [
+    "cabLight",
+    "lights",
+    "wipers",
+    "panto",
+    "mainSwitch",
+    "doorL",
+    "doorR"
+   ]
+  },
+  "sound": {
+   "specific": true,
+   "converter": "siemens_igbt",
+   "operator": "DB",
+   "horn": [
+    330,
+    415
+   ],
+   "source": "synthese (geen opname)"
+  },
+  "carsDetail": [
+   {
+    "code": "ice3e",
+    "kind": "coach",
+    "interior": "ice1st",
+    "doors": 2,
+    "pantos": 0,
+    "deck2": false,
+    "seats": 27,
+    "zones": [
+     "toilet",
+     "first"
+    ],
+    "inter": [
+     "toilet"
+    ]
+   },
+   {
+    "code": "ice3m",
+    "kind": "coach",
+    "interior": "ice2nd",
+    "doors": 2,
+    "pantos": 0,
+    "deck2": false,
+    "seats": 74,
+    "zones": [
+     "toilet",
+     "second",
+     "quiet"
+    ],
+    "inter": [
+     "toilet"
+    ]
+   },
+   {
+    "code": "ice3m",
+    "kind": "coach",
+    "interior": "ice2nd",
+    "doors": 2,
+    "pantos": 0,
+    "deck2": false,
+    "seats": 74,
+    "zones": [
+     "toilet",
+     "second",
+     "family"
+    ],
+    "inter": [
+     "toilet"
+    ]
+   },
+   {
+    "code": "ice3m",
+    "kind": "coach",
+    "interior": "ice2nd",
+    "doors": 2,
+    "pantos": 0,
+    "deck2": false,
+    "seats": 74,
+    "zones": [
+     "toilet",
+     "second"
+    ],
+    "inter": [
+     "toilet"
+    ]
+   },
+   {
+    "code": "ice3b",
+    "kind": "coach",
+    "interior": "bistro",
+    "doors": 2,
+    "pantos": 0,
+    "deck2": false,
+    "seats": 0,
+    "zones": [
+     "bistro"
+    ],
+    "inter": [
+     "bistro"
+    ]
+   },
+   {
+    "code": "ice3m",
+    "kind": "coach",
+    "interior": "ice2nd",
+    "doors": 2,
+    "pantos": 0,
+    "deck2": false,
+    "seats": 74,
+    "zones": [
+     "toilet",
+     "second"
+    ],
+    "inter": [
+     "toilet"
+    ]
+   },
+   {
+    "code": "ice3m",
+    "kind": "coach",
+    "interior": "ice2nd",
+    "doors": 2,
+    "pantos": 0,
+    "deck2": false,
+    "seats": 74,
+    "zones": [
+     "toilet",
+     "second",
+     "family"
+    ],
+    "inter": [
+     "toilet"
+    ]
+   },
+   {
+    "code": "ice3eR",
+    "kind": "coach",
+    "interior": "ice1st",
+    "doors": 2,
+    "pantos": 0,
+    "deck2": false,
+    "seats": 27,
+    "zones": [
+     "toilet",
+     "first",
+     "quiet"
+    ],
+    "inter": [
+     "toilet"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ice4",
+  "name": "ICE 4",
+  "cab": "ice",
+  "built": 2017,
+  "cars": 12,
+  "glbExterior": false,
+  "interior": {
+   "paxCars": 12,
+   "withInterior": 12,
+   "seats": 879,
+   "seatNumbers": true,
+   "duplicateSeatNumbers": 0,
+   "first": true,
+   "second": true,
+   "toilet": true,
+   "restaurant": true,
+   "bistro": false,
+   "stairs": false,
+   "infoScreens": 12
+  },
+  "anim": {
+   "doors": 42,
+   "pantographs": 0,
+   "wheelsets": 48,
+   "headLights": 6,
+   "tailLights": 48
+  },
+  "cabin": {
+   "variant": "handgemaakt",
+   "name": "ICE 4",
+   "screens": [
+    "ETCS",
+    "GSM-R",
+    "PZB/LZB"
+   ],
+   "switches": null
+  },
+  "sound": {
+   "specific": true,
+   "converter": "siemens_igbt",
+   "operator": "DB",
+   "horn": [
+    330,
+    415
+   ],
+   "source": "synthese (geen opname)"
+  },
+  "carsDetail": [
+   {
+    "code": "ice4e",
+    "kind": "coach",
+    "interior": "ice1st",
+    "doors": 2,
+    "pantos": 0,
+    "deck2": false,
+    "seats": 45,
+    "zones": [
+     "toilet",
+     "first"
+    ],
+    "inter": [
+     "toilet"
+    ]
+   },
+   {
+    "code": "ice4m",
+    "kind": "coach",
+    "interior": "ice2nd",
+    "doors": 4,
+    "pantos": 0,
+    "deck2": false,
+    "seats": 81,
+    "zones": [
+     "toilet",
+     "second",
+     "quiet"
+    ],
+    "inter": [
+     "toilet"
+    ]
+   },
+   {
+    "code": "ice4m",
+    "kind": "coach",
+    "interior": "ice2nd",
+    "doors": 4,
+    "pantos": 0,
+    "deck2": false,
+    "seats": 81,
+    "zones": [
+     "toilet",
+     "second",
+     "family"
+    ],
+    "inter": [
+     "toilet"
+    ]
+   },
+   {
+    "code": "ice4m",
+    "kind": "coach",
+    "interior": "ice2nd",
+    "doors": 4,
+    "pantos": 0,
+    "deck2": false,
+    "seats": 81,
+    "zones": [
+     "toilet",
+     "second"
+    ],
+    "inter": [
+     "toilet"
+    ]
+   },
+   {
+    "code": "ice4m",
+    "kind": "coach",
+    "interior": "ice2nd",
+    "doors": 4,
+    "pantos": 0,
+    "deck2": false,
+    "seats": 81,
+    "zones": [
+     "toilet",
+     "second",
+     "quiet"
+    ],
+    "inter": [
+     "toilet"
+    ]
+   },
+   {
+    "code": "ice4r",
+    "kind": "coach",
+    "interior": "restaurant",
+    "doors": 2,
+    "pantos": 0,
+    "deck2": false,
+    "seats": 60,
+    "zones": [
+     "restaurant"
+    ],
+    "inter": [
+     "restaurant"
+    ]
+   },
+   {
+    "code": "ice4m",
+    "kind": "coach",
+    "interior": "ice2nd",
+    "doors": 4,
+    "pantos": 0,
+    "deck2": false,
+    "seats": 81,
+    "zones": [
+     "toilet",
+     "second",
+     "family"
+    ],
+    "inter": [
+     "toilet"
+    ]
+   },
+   {
+    "code": "ice4m",
+    "kind": "coach",
+    "interior": "ice2nd",
+    "doors": 4,
+    "pantos": 0,
+    "deck2": false,
+    "seats": 81,
+    "zones": [
+     "toilet",
+     "second",
+     "quiet"
+    ],
+    "inter": [
+     "toilet"
+    ]
+   },
+   {
+    "code": "ice4m",
+    "kind": "coach",
+    "interior": "ice2nd",
+    "doors": 4,
+    "pantos": 0,
+    "deck2": false,
+    "seats": 81,
+    "zones": [
+     "toilet",
+     "second"
+    ],
+    "inter": [
+     "toilet"
+    ]
+   },
+   {
+    "code": "ice4m",
+    "kind": "coach",
+    "interior": "ice2nd",
+    "doors": 4,
+    "pantos": 0,
+    "deck2": false,
+    "seats": 81,
+    "zones": [
+     "toilet",
+     "second"
+    ],
+    "inter": [
+     "toilet"
+    ]
+   },
+   {
+    "code": "ice4m",
+    "kind": "coach",
+    "interior": "ice2nd",
+    "doors": 4,
+    "pantos": 0,
+    "deck2": false,
+    "seats": 81,
+    "zones": [
+     "toilet",
+     "second",
+     "quiet",
+     "family"
+    ],
+    "inter": [
+     "toilet"
+    ]
+   },
+   {
+    "code": "ice4eR",
+    "kind": "coach",
+    "interior": "ice1st",
+    "doors": 2,
+    "pantos": 0,
+    "deck2": false,
+    "seats": 45,
+    "zones": [
+     "toilet",
+     "first"
+    ],
+    "inter": [
+     "toilet"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ns_icng",
+  "name": "NS ICNG",
+  "cab": "emu",
+  "built": 2023,
+  "cars": 6,
+  "glbExterior": false,
+  "interior": {
+   "paxCars": 6,
+   "withInterior": 6,
+   "seats": 255,
+   "seatNumbers": true,
+   "duplicateSeatNumbers": 0,
+   "first": true,
+   "second": true,
+   "toilet": true,
+   "restaurant": false,
+   "bistro": false,
+   "stairs": false,
+   "infoScreens": 6
+  },
+  "anim": {
+   "doors": 12,
+   "pantographs": 0,
+   "wheelsets": 24,
+   "headLights": 6,
+   "tailLights": 24
+  },
+  "cabin": {
+   "variant": "handgemaakt",
+   "name": "Treinstel NL (ICNG-achtig)",
+   "screens": [
+    "ETCS",
+    "ATB",
+    "GSM-R"
+   ],
+   "switches": null
+  },
+  "sound": {
+   "specific": true,
+   "converter": "alstom_igbt",
+   "operator": "NS",
+   "horn": [
+    311,
+    392
+   ],
+   "source": "synthese (geen opname)"
+  },
+  "carsDetail": [
+   {
+    "code": "core",
+    "kind": "coach",
+    "interior": "regio",
+    "doors": 2,
+    "pantos": 0,
+    "deck2": false,
+    "seats": 31,
+    "zones": [
+     "second",
+     "first",
+     "bike",
+     "wheelchair",
+     "toilet"
+    ],
+    "inter": [
+     "toilet"
+    ]
+   },
+   {
+    "code": "corm",
+    "kind": "coach",
+    "interior": "regio",
+    "doors": 2,
+    "pantos": 0,
+    "deck2": false,
+    "seats": 48,
+    "zones": [
+     "second"
+    ],
+    "inter": []
+   },
+   {
+    "code": "corm",
+    "kind": "coach",
+    "interior": "regio",
+    "doors": 2,
+    "pantos": 0,
+    "deck2": false,
+    "seats": 48,
+    "zones": [
+     "second",
+     "bike",
+     "wheelchair"
+    ],
+    "inter": []
+   },
+   {
+    "code": "corm",
+    "kind": "coach",
+    "interior": "regio",
+    "doors": 2,
+    "pantos": 0,
+    "deck2": false,
+    "seats": 40,
+    "zones": [
+     "second",
+     "toilet"
+    ],
+    "inter": [
+     "toilet"
+    ]
+   },
+   {
+    "code": "corm",
+    "kind": "coach",
+    "interior": "regio",
+    "doors": 2,
+    "pantos": 0,
+    "deck2": false,
+    "seats": 48,
+    "zones": [
+     "second",
+     "bike",
+     "wheelchair"
+    ],
+    "inter": []
+   },
+   {
+    "code": "coreR",
+    "kind": "coach",
+    "interior": "regio",
+    "doors": 2,
+    "pantos": 0,
+    "deck2": false,
+    "seats": 40,
+    "zones": [
+     "second"
+    ],
+    "inter": []
+   }
+  ]
+ },
+ {
+  "id": "ns_virm",
+  "name": "NS VIRM",
+  "cab": "emu",
+  "built": 1994,
+  "cars": 6,
+  "glbExterior": false,
+  "interior": {
+   "paxCars": 6,
+   "withInterior": 6,
+   "seats": 324,
+   "seatNumbers": true,
+   "duplicateSeatNumbers": 0,
+   "first": true,
+   "second": true,
+   "toilet": true,
+   "restaurant": false,
+   "bistro": false,
+   "stairs": true,
+   "infoScreens": 6
+  },
+  "anim": {
+   "doors": 24,
+   "pantographs": 0,
+   "wheelsets": 24,
+   "headLights": 6,
+   "tailLights": 24
+  },
+  "cabin": {
+   "variant": "handgemaakt",
+   "name": "Treinstel NL (dubbeldeks)",
+   "screens": [
+    "ATB",
+    "GSM-R",
+    "DIENST"
+   ],
+   "switches": null
+  },
+  "sound": {
+   "specific": true,
+   "converter": "gto",
+   "operator": "NS",
+   "horn": [
+    311,
+    392
+   ],
+   "source": "synthese (geen opname)"
+  },
+  "carsDetail": [
+   {
+    "code": "virme",
+    "kind": "coach",
+    "interior": "dosto",
+    "doors": 4,
+    "pantos": 0,
+    "deck2": true,
+    "seats": 58,
+    "zones": [
+     "second"
+    ],
+    "inter": []
+   },
+   {
+    "code": "virmm",
+    "kind": "coach",
+    "interior": "dosto",
+    "doors": 4,
+    "pantos": 0,
+    "deck2": true,
+    "seats": 48,
+    "zones": [
+     "second",
+     "first",
+     "toilet"
+    ],
+    "inter": [
+     "toilet"
+    ]
+   },
+   {
+    "code": "virmm",
+    "kind": "coach",
+    "interior": "dosto",
+    "doors": 4,
+    "pantos": 0,
+    "deck2": true,
+    "seats": 56,
+    "zones": [
+     "second"
+    ],
+    "inter": []
+   },
+   {
+    "code": "virmm",
+    "kind": "coach",
+    "interior": "dosto",
+    "doors": 4,
+    "pantos": 0,
+    "deck2": true,
+    "seats": 56,
+    "zones": [
+     "second"
+    ],
+    "inter": []
+   },
+   {
+    "code": "virmm",
+    "kind": "coach",
+    "interior": "dosto",
+    "doors": 4,
+    "pantos": 0,
+    "deck2": true,
+    "seats": 48,
+    "zones": [
+     "second",
+     "first",
+     "toilet"
+    ],
+    "inter": [
+     "toilet"
+    ]
+   },
+   {
+    "code": "virmeR",
+    "kind": "coach",
+    "interior": "dosto",
+    "doors": 4,
+    "pantos": 0,
+    "deck2": true,
+    "seats": 58,
+    "zones": [
+     "second"
+    ],
+    "inter": []
+   }
+  ]
+ },
+ {
+  "id": "eurostar",
+  "name": "Eurostar e320",
+  "cab": "ice",
+  "built": 2015,
+  "cars": 16,
+  "glbExterior": false,
+  "interior": {
+   "paxCars": 16,
+   "withInterior": 16,
+   "seats": 958,
+   "seatNumbers": true,
+   "duplicateSeatNumbers": 0,
+   "first": true,
+   "second": true,
+   "toilet": true,
+   "restaurant": false,
+   "bistro": true,
+   "stairs": false,
+   "infoScreens": 16
+  },
+  "anim": {
+   "doors": 32,
+   "pantographs": 0,
+   "wheelsets": 64,
+   "headLights": 6,
+   "tailLights": 64
+  },
+  "cabin": {
+   "variant": "afgeleid",
+   "name": "Hogesnelheidstrein FR (2015)",
+   "screens": [
+    "TVM",
+    "KVB",
+    "GSM-R",
+    "DIENST"
+   ],
+   "switches": [
+    "cabLight",
+    "lights",
+    "wipers",
+    "panto",
+    "mainSwitch",
+    "doorL",
+    "doorR"
+   ]
+  },
+  "sound": {
+   "specific": true,
+   "converter": "siemens_igbt",
+   "operator": "SNCF",
+   "horn": [
+    392,
+    494
+   ],
+   "source": "synthese (geen opname)"
+  },
+  "carsDetail": [
+   {
+    "code": "e320e",
+    "kind": "coach",
+    "interior": "ice1st",
+    "doors": 2,
+    "pantos": 0,
+    "deck2": false,
+    "seats": 24,
+    "zones": [
+     "toilet",
+     "first"
+    ],
+    "inter": [
+     "toilet"
+    ]
+   },
+   {
+    "code": "e320m",
+    "kind": "coach",
+    "interior": "ice2nd",
+    "doors": 2,
+    "pantos": 0,
+    "deck2": false,
+    "seats": 70,
+    "zones": [
+     "toilet",
+     "second",
+     "quiet"
+    ],
+    "inter": [
+     "toilet"
+    ]
+   },
+   {
+    "code": "e320m",
+    "kind": "coach",
+    "interior": "ice2nd",
+    "doors": 2,
+    "pantos": 0,
+    "deck2": false,
+    "seats": 70,
+    "zones": [
+     "toilet",
+     "second",
+     "family"
+    ],
+    "inter": [
+     "toilet"
+    ]
+   },
+   {
+    "code": "e320m",
+    "kind": "coach",
+    "interior": "ice2nd",
+    "doors": 2,
+    "pantos": 0,
+    "deck2": false,
+    "seats": 70,
+    "zones": [
+     "toilet",
+     "second"
+    ],
+    "inter": [
+     "toilet"
+    ]
+   },
+   {
+    "code": "e320m",
+    "kind": "coach",
+    "interior": "ice2nd",
+    "doors": 2,
+    "pantos": 0,
+    "deck2": false,
+    "seats": 70,
+    "zones": [
+     "toilet",
+     "second",
+     "quiet"
+    ],
+    "inter": [
+     "toilet"
+    ]
+   },
+   {
+    "code": "e320m",
+    "kind": "coach",
+    "interior": "ice2nd",
+    "doors": 2,
+    "pantos": 0,
+    "deck2": false,
+    "seats": 70,
+    "zones": [
+     "toilet",
+     "second"
+    ],
+    "inter": [
+     "toilet"
+    ]
+   },
+   {
+    "code": "e320m",
+    "kind": "coach",
+    "interior": "ice2nd",
+    "doors": 2,
+    "pantos": 0,
+    "deck2": false,
+    "seats": 70,
+    "zones": [
+     "toilet",
+     "second",
+     "family"
+    ],
+    "inter": [
+     "toilet"
+    ]
+   },
+   {
+    "code": "e320b",
+    "kind": "coach",
+    "interior": "bistro",
+    "doors": 2,
+    "pantos": 0,
+    "deck2": false,
+    "seats": 0,
+    "zones": [
+     "bistro"
+    ],
+    "inter": [
+     "bistro"
+    ]
+   },
+   {
+    "code": "e320m",
+    "kind": "coach",
+    "interior": "ice2nd",
+    "doors": 2,
+    "pantos": 0,
+    "deck2": false,
+    "seats": 70,
+    "zones": [
+     "toilet",
+     "second"
+    ],
+    "inter": [
+     "toilet"
+    ]
+   },
+   {
+    "code": "e320m",
+    "kind": "coach",
+    "interior": "ice2nd",
+    "doors": 2,
+    "pantos": 0,
+    "deck2": false,
+    "seats": 70,
+    "zones": [
+     "toilet",
+     "second"
+    ],
+    "inter": [
+     "toilet"
+    ]
+   },
+   {
+    "code": "e320m",
+    "kind": "coach",
+    "interior": "ice2nd",
+    "doors": 2,
+    "pantos": 0,
+    "deck2": false,
+    "seats": 70,
+    "zones": [
+     "toilet",
+     "second",
+     "quiet",
+     "family"
+    ],
+    "inter": [
+     "toilet"
+    ]
+   },
+   {
+    "code": "e320m",
+    "kind": "coach",
+    "interior": "ice2nd",
+    "doors": 2,
+    "pantos": 0,
+    "deck2": false,
+    "seats": 70,
+    "zones": [
+     "toilet",
+     "second"
+    ],
+    "inter": [
+     "toilet"
+    ]
+   },
+   {
+    "code": "e320m",
+    "kind": "coach",
+    "interior": "ice2nd",
+    "doors": 2,
+    "pantos": 0,
+    "deck2": false,
+    "seats": 70,
+    "zones": [
+     "toilet",
+     "second"
+    ],
+    "inter": [
+     "toilet"
+    ]
+   },
+   {
+    "code": "e320m",
+    "kind": "coach",
+    "interior": "ice2nd",
+    "doors": 2,
+    "pantos": 0,
+    "deck2": false,
+    "seats": 70,
+    "zones": [
+     "toilet",
+     "second",
+     "quiet"
+    ],
+    "inter": [
+     "toilet"
+    ]
+   },
+   {
+    "code": "e320m",
+    "kind": "coach",
+    "interior": "ice2nd",
+    "doors": 2,
+    "pantos": 0,
+    "deck2": false,
+    "seats": 70,
+    "zones": [
+     "toilet",
+     "second",
+     "family"
+    ],
+    "inter": [
+     "toilet"
+    ]
+   },
+   {
+    "code": "e320eR",
+    "kind": "coach",
+    "interior": "ice1st",
+    "doors": 2,
+    "pantos": 0,
+    "deck2": false,
+    "seats": 24,
+    "zones": [
+     "toilet",
+     "first"
+    ],
+    "inter": [
+     "toilet"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "eurostar_e300",
+  "name": "Eurostar e300 (Class 373)",
+  "cab": "ice",
+  "built": 1993,
+  "cars": 10,
+  "glbExterior": false,
+  "interior": {
+   "paxCars": 10,
+   "withInterior": 10,
+   "seats": 444,
+   "seatNumbers": true,
+   "duplicateSeatNumbers": 0,
+   "first": true,
+   "second": true,
+   "toilet": true,
+   "restaurant": false,
+   "bistro": false,
+   "stairs": false,
+   "infoScreens": 10
+  },
+  "anim": {
+   "doors": 20,
+   "pantographs": 0,
+   "wheelsets": 40,
+   "headLights": 6,
+   "tailLights": 40
+  },
+  "cabin": {
+   "variant": "afgeleid",
+   "name": "Hogesnelheidstrein GB (1993)",
+   "screens": [
+    "AWS/TPWS",
+    "TVM",
+    "RADIO",
+    "DIENST"
+   ],
+   "switches": [
+    "cabLight",
+    "lights",
+    "wipers",
+    "panto",
+    "mainSwitch",
+    "doorL",
+    "doorR"
+   ]
+  },
+  "sound": {
+   "specific": false,
+   "converter": "gto",
+   "operator": "default",
+   "horn": [
+    370,
+    466
+   ],
+   "source": "synthese (geen opname)"
+  },
+  "carsDetail": [
+   {
+    "code": "ice3e",
+    "kind": "coach",
+    "interior": "ice1st",
+    "doors": 2,
+    "pantos": 0,
+    "deck2": false,
+    "seats": 18,
+    "zones": [
+     "toilet",
+     "first"
+    ],
+    "inter": [
+     "toilet"
+    ]
+   },
+   {
+    "code": "ice3m",
+    "kind": "coach",
+    "interior": "ice2nd",
+    "doors": 2,
+    "pantos": 0,
+    "deck2": false,
+    "seats": 51,
+    "zones": [
+     "toilet",
+     "second",
+     "quiet"
+    ],
+    "inter": [
+     "toilet"
+    ]
+   },
+   {
+    "code": "ice3m",
+    "kind": "coach",
+    "interior": "ice2nd",
+    "doors": 2,
+    "pantos": 0,
+    "deck2": false,
+    "seats": 51,
+    "zones": [
+     "toilet",
+     "second",
+     "family"
+    ],
+    "inter": [
+     "toilet"
+    ]
+   },
+   {
+    "code": "ice3m",
+    "kind": "coach",
+    "interior": "ice2nd",
+    "doors": 2,
+    "pantos": 0,
+    "deck2": false,
+    "seats": 51,
+    "zones": [
+     "toilet",
+     "second"
+    ],
+    "inter": [
+     "toilet"
+    ]
+   },
+   {
+    "code": "ice3m",
+    "kind": "coach",
+    "interior": "ice2nd",
+    "doors": 2,
+    "pantos": 0,
+    "deck2": false,
+    "seats": 51,
+    "zones": [
+     "toilet",
+     "second",
+     "quiet"
+    ],
+    "inter": [
+     "toilet"
+    ]
+   },
+   {
+    "code": "ice3m",
+    "kind": "coach",
+    "interior": "ice2nd",
+    "doors": 2,
+    "pantos": 0,
+    "deck2": false,
+    "seats": 51,
+    "zones": [
+     "toilet",
+     "second"
+    ],
+    "inter": [
+     "toilet"
+    ]
+   },
+   {
+    "code": "ice3m",
+    "kind": "coach",
+    "interior": "ice2nd",
+    "doors": 2,
+    "pantos": 0,
+    "deck2": false,
+    "seats": 51,
+    "zones": [
+     "toilet",
+     "second",
+     "family"
+    ],
+    "inter": [
+     "toilet"
+    ]
+   },
+   {
+    "code": "ice3m",
+    "kind": "coach",
+    "interior": "ice2nd",
+    "doors": 2,
+    "pantos": 0,
+    "deck2": false,
+    "seats": 51,
+    "zones": [
+     "toilet",
+     "second",
+     "quiet"
+    ],
+    "inter": [
+     "toilet"
+    ]
+   },
+   {
+    "code": "ice3m",
+    "kind": "coach",
+    "interior": "ice2nd",
+    "doors": 2,
+    "pantos": 0,
+    "deck2": false,
+    "seats": 51,
+    "zones": [
+     "toilet",
+     "second"
+    ],
+    "inter": [
+     "toilet"
+    ]
+   },
+   {
+    "code": "ice3eR",
+    "kind": "coach",
+    "interior": "ice1st",
+    "doors": 2,
+    "pantos": 0,
+    "deck2": false,
+    "seats": 18,
+    "zones": [
+     "toilet",
+     "first"
+    ],
+    "inter": [
+     "toilet"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "tgv_duplex",
+  "name": "TGV Duplex (Euroduplex)",
+  "cab": "tgv",
+  "built": 2011,
+  "cars": 10,
+  "glbExterior": false,
+  "interior": {
+   "paxCars": 8,
+   "withInterior": 8,
+   "seats": 258,
+   "seatNumbers": true,
+   "duplicateSeatNumbers": 0,
+   "first": true,
+   "second": true,
+   "toilet": true,
+   "restaurant": false,
+   "bistro": true,
+   "stairs": true,
+   "infoScreens": 8
+  },
+  "anim": {
+   "doors": 14,
+   "pantographs": 2,
+   "wheelsets": 40,
+   "headLights": 6,
+   "tailLights": 40
+  },
+  "cabin": {
+   "variant": "afgeleid",
+   "name": "Hogesnelheidstrein FR (2011)",
+   "screens": [
+    "TVM",
+    "KVB",
+    "GSM-R",
+    "DIENST"
+   ],
+   "switches": [
+    "cabLight",
+    "lights",
+    "wipers",
+    "panto",
+    "mainSwitch",
+    "doorL",
+    "doorR"
+   ]
+  },
+  "sound": {
+   "specific": true,
+   "converter": "alstom_igbt",
+   "operator": "SNCF",
+   "horn": [
+    392,
+    494
+   ],
+   "source": "synthese (geen opname)"
+  },
+  "carsDetail": [
+   {
+    "code": "tgvpc",
+    "kind": "pc",
+    "interior": null,
+    "doors": 0,
+    "pantos": 1,
+    "deck2": false
+   },
+   {
+    "code": "tgvdd1",
+    "kind": "coach",
+    "interior": "dosto1",
+    "doors": 2,
+    "pantos": 0,
+    "deck2": true,
+    "seats": 30,
+    "zones": [
+     "first",
+     "toilet"
+    ],
+    "inter": [
+     "toilet"
+    ]
+   },
+   {
+    "code": "tgvdd1",
+    "kind": "coach",
+    "interior": "dosto1",
+    "doors": 2,
+    "pantos": 0,
+    "deck2": true,
+    "seats": 30,
+    "zones": [
+     "first"
+    ],
+    "inter": []
+   },
+   {
+    "code": "tgvdd1",
+    "kind": "coach",
+    "interior": "dosto1",
+    "doors": 2,
+    "pantos": 0,
+    "deck2": true,
+    "seats": 30,
+    "zones": [
+     "first",
+     "toilet"
+    ],
+    "inter": [
+     "toilet"
+    ]
+   },
+   {
+    "code": "tgvddb",
+    "kind": "coach",
+    "interior": "bistro",
+    "doors": 0,
+    "pantos": 0,
+    "deck2": true,
+    "seats": 0,
+    "zones": [
+     "bistro"
+    ],
+    "inter": [
+     "bistro"
+    ]
+   },
+   {
+    "code": "tgvdd",
+    "kind": "coach",
+    "interior": "dosto",
+    "doors": 2,
+    "pantos": 0,
+    "deck2": true,
+    "seats": 42,
+    "zones": [
+     "second",
+     "toilet"
+    ],
+    "inter": [
+     "toilet"
+    ]
+   },
+   {
+    "code": "tgvdd",
+    "kind": "coach",
+    "interior": "dosto",
+    "doors": 2,
+    "pantos": 0,
+    "deck2": true,
+    "seats": 42,
+    "zones": [
+     "second"
+    ],
+    "inter": []
+   },
+   {
+    "code": "tgvdd",
+    "kind": "coach",
+    "interior": "dosto",
+    "doors": 2,
+    "pantos": 0,
+    "deck2": true,
+    "seats": 42,
+    "zones": [
+     "second",
+     "toilet"
+    ],
+    "inter": [
+     "toilet"
+    ]
+   },
+   {
+    "code": "tgvdd",
+    "kind": "coach",
+    "interior": "dosto",
+    "doors": 2,
+    "pantos": 0,
+    "deck2": true,
+    "seats": 42,
+    "zones": [
+     "second"
+    ],
+    "inter": []
+   },
+   {
+    "code": "tgvpcR",
+    "kind": "pc",
+    "interior": null,
+    "doors": 0,
+    "pantos": 1,
+    "deck2": false
+   }
+  ]
+ },
+ {
+  "id": "obb_railjet",
+  "name": "ÖBB Railjet",
+  "cab": "loco",
+  "built": 2008,
+  "cars": 8,
+  "glbExterior": false,
+  "interior": {
+   "paxCars": 7,
+   "withInterior": 7,
+   "seats": 431,
+   "seatNumbers": true,
+   "duplicateSeatNumbers": 0,
+   "first": true,
+   "second": true,
+   "toilet": true,
+   "restaurant": false,
+   "bistro": true,
+   "stairs": false,
+   "infoScreens": 7
+  },
+  "anim": {
+   "doors": 28,
+   "pantographs": 2,
+   "wheelsets": 32,
+   "headLights": 9,
+   "tailLights": 32
+  },
+  "cabin": {
+   "variant": "handgemaakt",
+   "name": "Locomotief AT (Taurus-achtig)",
+   "screens": [
+    "PZB/LZB",
+    "GSM-R"
+   ],
+   "switches": null
+  },
+  "sound": {
+   "specific": true,
+   "converter": "siemens_igbt",
+   "operator": "OBB",
+   "horn": [
+    349,
+    440
+   ],
+   "source": "synthese (geen opname)"
+  },
+  "carsDetail": [
+   {
+    "code": "taurus",
+    "kind": "loco",
+    "interior": null,
+    "doors": 0,
+    "pantos": 2,
+    "deck2": false
+   },
+   {
+    "code": "ec_a",
+    "kind": "coach",
+    "interior": "ic1st",
+    "doors": 4,
+    "pantos": 0,
+    "deck2": false,
+    "seats": 57,
+    "zones": [
+     "toilet",
+     "first",
+     "quiet"
+    ],
+    "inter": [
+     "toilet"
+    ]
+   },
+   {
+    "code": "ec_a",
+    "kind": "coach",
+    "interior": "ic1st",
+    "doors": 4,
+    "pantos": 0,
+    "deck2": false,
+    "seats": 57,
+    "zones": [
+     "toilet",
+     "first"
+    ],
+    "inter": [
+     "toilet"
+    ]
+   },
+   {
+    "code": "ec_bistro",
+    "kind": "coach",
+    "interior": "bistro",
+    "doors": 4,
+    "pantos": 0,
+    "deck2": false,
+    "seats": 0,
+    "zones": [
+     "bistro"
+    ],
+    "inter": [
+     "bistro"
+    ]
+   },
+   {
+    "code": "ec_b",
+    "kind": "coach",
+    "interior": "ic2nd",
+    "doors": 4,
+    "pantos": 0,
+    "deck2": false,
+    "seats": 84,
+    "zones": [
+     "toilet",
+     "second",
+     "quiet"
+    ],
+    "inter": [
+     "toilet"
+    ]
+   },
+   {
+    "code": "ec_b",
+    "kind": "coach",
+    "interior": "ic2nd",
+    "doors": 4,
+    "pantos": 0,
+    "deck2": false,
+    "seats": 84,
+    "zones": [
+     "toilet",
+     "second"
+    ],
+    "inter": [
+     "toilet"
+    ]
+   },
+   {
+    "code": "ec_b",
+    "kind": "coach",
+    "interior": "ic2nd",
+    "doors": 4,
+    "pantos": 0,
+    "deck2": false,
+    "seats": 84,
+    "zones": [
+     "toilet",
+     "second",
+     "family"
+    ],
+    "inter": [
+     "toilet"
+    ]
+   },
+   {
+    "code": "ic_ctrlR",
+    "kind": "coach",
+    "interior": "ic2nd",
+    "doors": 4,
+    "pantos": 0,
+    "deck2": false,
+    "seats": 65,
+    "zones": [
+     "toilet",
+     "second",
+     "quiet"
+    ],
+    "inter": [
+     "toilet"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "flirt",
+  "name": "FLIRT",
+  "cab": "emu",
+  "built": 2016,
+  "cars": 4,
+  "glbExterior": false,
+  "interior": {
+   "paxCars": 4,
+   "withInterior": 4,
+   "seats": 166,
+   "seatNumbers": true,
+   "duplicateSeatNumbers": 0,
+   "first": true,
+   "second": true,
+   "toilet": true,
+   "restaurant": false,
+   "bistro": false,
+   "stairs": false,
+   "infoScreens": 4
+  },
+  "anim": {
+   "doors": 4,
+   "pantographs": 0,
+   "wheelsets": 16,
+   "headLights": 6,
+   "tailLights": 16
+  },
+  "cabin": {
+   "variant": "afgeleid",
+   "name": "Treinstel DE (2016)",
+   "screens": [
+    "PZB/LZB",
+    "GSM-R",
+    "DIENST"
+   ],
+   "switches": [
+    "cabLight",
+    "lights",
+    "wipers",
+    "panto",
+    "mainSwitch",
+    "doorL",
+    "doorR"
+   ]
+  },
+  "sound": {
+   "specific": false,
+   "converter": "igbt",
+   "operator": "DB",
+   "horn": [
+    330,
+    415
+   ],
+   "source": "synthese (geen opname)"
+  },
+  "carsDetail": [
+   {
+    "code": "flre",
+    "kind": "coach",
+    "interior": "regio",
+    "doors": 2,
+    "pantos": 0,
+    "deck2": false,
+    "seats": 38,
+    "zones": [
+     "second",
+     "first",
+     "bike",
+     "wheelchair",
+     "toilet"
+    ],
+    "inter": [
+     "toilet"
+    ]
+   },
+   {
+    "code": "flrm",
+    "kind": "coach",
+    "interior": "regio",
+    "doors": 0,
+    "pantos": 0,
+    "deck2": false,
+    "seats": 40,
+    "zones": [
+     "second"
+    ],
+    "inter": []
+   },
+   {
+    "code": "flrm",
+    "kind": "coach",
+    "interior": "regio",
+    "doors": 0,
+    "pantos": 0,
+    "deck2": false,
+    "seats": 40,
+    "zones": [
+     "second",
+     "bike",
+     "wheelchair"
+    ],
+    "inter": []
+   },
+   {
+    "code": "flreR",
+    "kind": "coach",
+    "interior": "regio",
+    "doors": 2,
+    "pantos": 0,
+    "deck2": false,
+    "seats": 48,
+    "zones": [
+     "second"
+    ],
+    "inter": []
+   }
+  ]
+ }
+]
