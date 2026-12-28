@@ -1,12 +1,7 @@
 {
- "lorraine-strasbourg": {
-  "ways": 566,
-  "zones": 10,
-  "coveragePct": 96.3
- },
- "strasbourg-karlsruhe": {
-  "ways": 807,
-  "zones": 33,
-  "coveragePct": 96.7
+ "denhaag-gouda": {
+  "ways": 435,
+  "zones": 13,
+  "coveragePct": 93.5
  }
 }
