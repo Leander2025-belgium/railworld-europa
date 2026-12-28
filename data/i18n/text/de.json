@@ -1709,5 +1709,8 @@
  "TGV Haute-Picardie – LGV Nord – Fretin – HSL 1 – Brussel-Zuid": "TGV Haute-Picardie – LGV Nord – Fretin – HSL 1 – Brüssel-Süd",
  "Paris – TGV Haute-Picardie – Fretin – Brussel": "Paris – TGV Haute-Picardie – Fretin – Brüssel",
  "Eurostar (Paris–Brussel)": "Eurostar (Paris–Brüssel)",
- "Cascaded shadow maps (WebGPU, Ultra en hoger)": "Kaskadierte Schattenkarten (WebGPU, Ultra und höher)"
+ "Cascaded shadow maps (WebGPU, Ultra en hoger)": "Kaskadierte Schattenkarten (WebGPU, Ultra und höher)",
+ "Deze actie lukte niet:": "Diese Aktion ist fehlgeschlagen:",
+ "noodmodus": "abgesicherter Modus",
+ "Probeer de noodmodus (Diagnose → Noodmodus of ?safe).": "Versuche den abgesicherten Modus (Diagnose → Abgesicherter Modus oder ?safe)."
 }

@@ -1724,5 +1724,8 @@
  "TGV Haute-Picardie – LGV Nord – Fretin – HSL 1 – Brussel-Zuid": "TGV Haute-Picardie – LGV Nord – Fretin – LGV 1 – Bruxelles-Midi",
  "Paris – TGV Haute-Picardie – Fretin – Brussel": "Paris – TGV Haute-Picardie – Fretin – Bruxelles",
  "Eurostar (Paris–Brussel)": "Eurostar (Paris–Bruxelles)",
- "Cascaded shadow maps (WebGPU, Ultra en hoger)": "Ombres en cascade (WebGPU, Ultra et plus)"
+ "Cascaded shadow maps (WebGPU, Ultra en hoger)": "Ombres en cascade (WebGPU, Ultra et plus)",
+ "Deze actie lukte niet:": "Cette action a échoué :",
+ "noodmodus": "mode sans échec",
+ "Probeer de noodmodus (Diagnose → Noodmodus of ?safe).": "Essayez le mode sans échec (Diagnostic → Mode sans échec, ou ?safe)."
 }

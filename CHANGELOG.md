@@ -1,5 +1,38 @@
 # Changelog
 
+## 10.0.1 – Startup & Stability Hotfix (op 10.0.0-rc.2; branch `hotfix-10.0.1`)
+
+Alleen de menu- en opstartfixes uit 10.1 (commits `399dd52` en `d5887de`), overgezet op RC2. Er zit geen andere
+10.1-functionaliteit in: geen nieuwe routes, treinen, rendering- of geheugenwijzigingen. Er is geen databasemigratie en geen
+wijziging aan `.env`, `docker-compose.yml` of nginx. Details en tests: `docs/STARTUP-10.0.1.md`; update: `docs/UPDATE-1001.md`.
+
+Melding: in Safari had het menu knoppen zonder tekst, een lege rode hoofdknop en knoppen die niet reageerden.
+
+Lokaal gereproduceerd in RC2 met WebKit: als één module niet laadt, krijgen 12 van de 20 knoppen geen tekst, geen enkele knop
+krijgt een actie en er verschijnt geen melding (`docs/tests-10.0.1/rc2_symptoom.json`). Wat in de Safari van de eigenaar de
+module laat falen, is niet vastgesteld: er was geen echte Safari beschikbaar.
+
+- Statische teksten voor alle menuknoppen en `data-i18n`-elementen. Een ontbrekende vertaling toont nooit de ruwe sleutel.
+- Opstartmotor, inline en in ES5:
+  - laadscherm met echte voortgang;
+  - foutmelding met de oorzaak, plus Opnieuw proberen, Noodmodus, Service worker herstellen en Diagnose;
+  - automatisch opnieuw proberen bij tijdelijke fouten;
+  - controle op import maps.
+- Diagnosescherm, ook bereikbaar als de game niet start (`?diag`, Ctrl/Cmd+Shift+D).
+- Noodmodus `?safe`: WebGL2, geen showroom en geen service worker.
+- Het 3D-showroom is optioneel: een WebGL-fout houdt het menu niet meer tegen.
+- Knopacties vangen hun fouten op en tonen een melding.
+- Gegevens worden tot 3 keer geladen.
+- Cloud Save wordt vóór "menu klaar" binnengehaald. Herladen na een cloud-download gebeurt achter het laadscherm.
+- Service worker per versie (`sw.js?v=10.0.1`, `updateViaCache: 'none'`). De cache gaat veilig van `rw-packs-v1` naar
+  `rw-packs-v2`: eerst kopiëren en controleren, dan pas de oude wissen. Saves, instellingen, accounts en licenties worden niet
+  aangeraakt.
+- Versie 10.0.1 overal (`tools/version-sync.mjs`); de website is opnieuw gebouwd.
+- Nieuwe tests:
+  - `tests/boot101.test.mjs` (in `npm test`);
+  - `tests/e2e/menu101.cjs`;
+  - `tests/e2e/webupdate101.cjs`.
+
 ## 10.0.0-rc.2 – Performance & European Expansion (release candidate; branch `next-generation-100`; nog **niet** gemerged, geen productie-update)
 
 Alles is gebouwd en getest in de ontwikkelcontainer (headless Chromium, **SwiftShader-softwarerendering**, geen echte GPU of Mac)

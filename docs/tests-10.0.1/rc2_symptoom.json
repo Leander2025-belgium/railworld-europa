@@ -1,0 +1,52 @@
+{
+ "versie": "10.0.0-rc.2 (f6d57fa)",
+ "browser": "Playwright WebKit 26.6 (Linux)",
+ "res": {
+  "taal_500": {
+   "knoppen": 20,
+   "zonderTekst": [],
+   "zonderActie": [],
+   "foutmelding": false
+  },
+  "module_404": {
+   "knoppen": 20,
+   "zonderTekst": [
+    "btnNew",
+    "btnFree",
+    "btnCareer",
+    "btnChallenges",
+    "btnRandom",
+    "btnPlanner",
+    "btnMap",
+    "btnCollection",
+    "btnTutorial",
+    "btnScenEd",
+    "btnLivEd",
+    "btnSettings"
+   ],
+   "zonderActie": [
+    "btnNew",
+    "btnFree",
+    "btnDriver",
+    "btnPassenger",
+    "btnConductor",
+    "btnDispatcher",
+    "btnCareer",
+    "btnCompany",
+    "btnMp",
+    "btnChallenges",
+    "btnRandom",
+    "btnPlanner",
+    "btnMap",
+    "btnCollection",
+    "btnTutorial",
+    "btnScenEd",
+    "btnLivEd",
+    "btnSettings",
+    "btnPacks",
+    "btnDiag"
+   ],
+   "foutmelding": false
+  }
+ }
+}

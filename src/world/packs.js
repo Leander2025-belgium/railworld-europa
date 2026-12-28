@@ -7,7 +7,19 @@ import { _t } from '../core/i18n.js';
 // 'Cache-Control: private' (nooit in een gedeelde cache zoals Cloudflare). Lokaal (ZIP) verandert er niets.
 // Installeren met voortgang, pauzeren/hervatten (reeds gecontroleerde bestanden worden overgeslagen), SHA-256-controle per bestand,
 // updates (gewijzigde hashes), verwijderen en benodigde ruimte. Werkt alleen in een veilige context (https of localhost).
-export const CACHE = 'rw-packs-v1';
+export const CACHE = 'rw-packs-v2'; // 10.0.1: was rw-packs-v1; de service worker en migratePackCache() zetten de oude cache over
+export const OLD_CACHES = ['rw-packs-v1'];
+// 10.0.1: oude pakketcache overzetten (eerst kopiëren, dan verwijderen). Ook hier, want zonder service worker (noodmodus, ?nosw) moet het ook werken.
+export async function migratePackCache() {
+  if (typeof caches === 'undefined') return 0;
+  const run = async () => { const dst = await caches.open(CACHE); let moved = 0;
+    for (const old of OLD_CACHES) { if (!(await caches.has(old))) continue; const src = await caches.open(old); const keys = await src.keys(); let missing = 0;
+      for (const req of keys) { if (await dst.match(req)) continue; const r = await src.match(req); if (r) { await dst.put(req, r); moved++; } }
+      for (const req of keys) if (!(await dst.match(req))) missing++;
+      if (!missing) await caches.delete(old); } // pas verwijderen als alles in de nieuwe cache staat
+    return moved; };
+  return globalThis.navigator?.locks?.request ? navigator.locks.request('rw-cache-migrate', run) : run(); // zelfde lock als sw.js
+}
 const hex = (b) => [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('');
 // 9.4 F15 (vastlopende downloads): een verbinding die stilvalt bleef eeuwig hangen (geen time-out) en grote bestanden
 // toonden geen voortgang. Nu: lezen per blok met een stilstand-bewaking (geen bytes binnen stallMs = afbreken),

@@ -56,8 +56,14 @@ export class UI {
     const c = this.app.saves.career(); $('#menuCareer').textContent = `${t('career.rank')}: ${this.app.data.career.ranks[c.rank].name[settings.lang] || this.app.data.career.ranks[c.rank].name.nl} · ${c.xp} XP`;
     this.startShowroom(); this.renderRecent();
   }
+  // 10.0.1: de 3D-showroom is optioneel. Lukt WebGL niet (geen WebGL, contextlimiet, noodmodus), dan blijft het menu volledig werken.
   startShowroom() {
-    if (this.showroom) { this.showroom.on = true; return; } const cv = $('#showroom'); const r = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: true, preserveDrawingBuffer: true }); r.setPixelRatio(Math.min(devicePixelRatio, 1.5)); r.toneMapping = THREE.ACESFilmicToneMapping; r.outputColorSpace = THREE.SRGBColorSpace;
+    if (this.showroom) { this.showroom.on = true; return; } if (this.showroomError) return;
+    if (globalThis.RWBoot?.safe) { this.showroomError = 'noodmodus'; const c = $('#showroom'); if (c) c.hidden = true; return; }
+    try { this._startShowroom(); } catch (e) { console.warn('3D-showroom niet beschikbaar, menu werkt verder zonder:', e?.message || e); this.showroomError = String(e?.message || e); this.showroom = null; const c = $('#showroom'); if (c) c.hidden = true; }
+  }
+  _startShowroom() {
+    const cv = $('#showroom'); const r = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: true, preserveDrawingBuffer: true }); r.setPixelRatio(Math.min(devicePixelRatio, 1.5)); r.toneMapping = THREE.ACESFilmicToneMapping; r.outputColorSpace = THREE.SRGBColorSpace;
     const sc = new THREE.Scene(); const cam = new THREE.PerspectiveCamera(32, 1, 0.1, 500); sc.add(new THREE.HemisphereLight(0xdfe8ff, 0x3a2a20, 1.2)); const sun = new THREE.DirectionalLight(0xffd8b0, 3); sun.position.set(-20, 15, 10); sc.add(sun);
     const pm = new THREE.PMREMGenerator(r); const env = new THREE.Scene(); env.background = new THREE.Color(0xa0b8d8); const ball = new THREE.Mesh(new THREE.SphereGeometry(10, 16, 8), new THREE.MeshBasicMaterial({ color: 0xffd8a8, side: THREE.BackSide })); env.add(ball); sc.environment = pm.fromScene(env).texture;
     const floor = new THREE.Mesh(new THREE.CircleGeometry(30, 48).rotateX(-Math.PI / 2), new THREE.MeshStandardMaterial({ color: 0x1a1f26, roughness: 0.35, metalness: 0.3 })); sc.add(floor);
@@ -121,7 +127,7 @@ export class UI {
   collection() {
     this.show('collection'); const L = $('#collList'); L.innerHTML = ''; const cats = ['hst', 'ic', 'regional', 'sbahn', 'freight', 'historic'];
     for (const c of cats) { L.appendChild(h('h4', {}, t('cat.' + c))); for (const tr of this.app.data.trains.trains.filter(x => x.cat === c)) { const b = h('button', { class: 'trainbtn' }, `<b>${tr.name}</b><small>${tr.model}</small>`); b.onclick = () => { this.showTrain(tr.id); this.specs(tr); }; L.appendChild(b); } }
-    this.startShowroom(); this.specs(this.app.data.trains.trains.find(x => x.id === this.showroom.id)); mountMuseumBar(this, $('#collection')).redraw();
+    this.startShowroom(); this.specs(this.app.data.trains.trains.find(x => x.id === this.showroom?.id) || this.app.data.trains.trains[2]); mountMuseumBar(this, $('#collection')).redraw();
   }
   specs(tr) { const p = tr.phys; $('#collSpecs').innerHTML = `<h3>${tr.name}</h3><div class="muted">${tr.model}</div><p>${tr.desc}</p><table>${[[t('spec.vmax'), p.vmax + ' km/h'], [t('spec.power'), (p.powerKW / 1000).toFixed(1) + ' MW'], [t('spec.tractive'), p.tractiveKN + ' kN'], [t('spec.mass'), Math.round(p.massT) + ' t'], [t('spec.length'), tr.lengthM + ' m'], [t('spec.seats'), tr.seats || '—'], [t('spec.built'), tr.built], [t('spec.cars'), tr.formation.length], [t('spec.brake'), p.brakeSystem + (p.edKN ? ' + ED' : '') + (p.mgBrake ? ' + Mg' : '')], [t('spec.protect'), protectList(tr).join(', ')]].map(([a, b]) => `<tr><td>${a}</td><td>${b}</td></tr>`).join('')}</table>${trainManual(tr, t, controlsOverviewHtml)}`; }
   // ---------------- wereldkaart ----------------
