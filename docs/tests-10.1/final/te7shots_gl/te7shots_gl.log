@@ -1,0 +1,17 @@
+OK  tgv_duplex 1 1 {"ci":1,"code":"tgvdd1","interior":"dosto1","decks":2,"seats":30,"first":30,"second":0,"zones":["first","toilet"],"toilets":1} {"via":"page","mean":148.6,"sd":57.9,"dark":0.005,"black":false}
+OK  tgv_duplex 5 0 {"ci":5,"code":"tgvdd","interior":"dosto","decks":2,"seats":42,"first":0,"second":42,"zones":["second","toilet"],"toilets":1,"ceilMean":151.5,"ceilLit":true} {"via":"page","mean":125.9,"sd":42.7,"dark":0.026,"black":false}
+OK  tgv_duplex 5 1 {"ci":5,"code":"tgvdd","interior":"dosto","decks":2,"seats":42,"first":0,"second":42,"zones":["second","toilet"],"toilets":1} {"via":"page","mean":125,"sd":54.2,"dark":0.009,"black":false}
+OK  nmbs_m6 2 1 {"ci":2,"code":"dosto","interior":"dosto","decks":2,"seats":48,"first":20,"second":28,"zones":["second","first","toilet"],"toilets":1} {"via":"page","mean":129,"sd":67.6,"dark":0.078,"black":false}
+OK  nmbs_m6 2 0 {"ci":2,"code":"dosto","interior":"dosto","decks":2,"seats":48,"first":20,"second":28,"zones":["second","first","toilet"],"toilets":1,"ceilMean":152.7,"ceilLit":true} {"via":"page","mean":134.7,"sd":42.9,"dark":0.025,"black":false}
+OK  ns_virm 1 1 {"ci":1,"code":"virmm","interior":"dosto","decks":2,"seats":48,"first":20,"second":28,"zones":["second","first","toilet"],"toilets":1} {"via":"page","mean":145.1,"sd":58.4,"dark":0.025,"black":false}
+OK  ns_icng 0 0 {"ci":0,"code":"core","interior":"regio","decks":1,"seats":25,"first":21,"second":4,"zones":["second","first","toilet"],"toilets":1} {"via":"page","mean":143.3,"sd":57,"dark":0.021,"black":false}
+OK  nmbs_am08 0 0 {"ci":0,"code":"dhce","interior":"regio","decks":1,"seats":46,"first":30,"second":16,"zones":["second","first","toilet"],"toilets":1} {"via":"page","mean":143.6,"sd":50.4,"dark":0.002,"black":false}
+OK  nmbs_am96 0 0 {"ci":0,"code":"core","interior":"regio","decks":1,"seats":25,"first":21,"second":4,"zones":["second","first","toilet"],"toilets":1} {"via":"page","mean":144.6,"sd":53,"dark":0.001,"black":false}
+OK  flirt 0 0 {"ci":0,"code":"flre","interior":"regio","decks":1,"seats":32,"first":24,"second":8,"zones":["second","first","toilet"],"toilets":1} {"via":"page","mean":143.7,"sd":52.3,"dark":0.002,"black":false}
+OK  ice3 3 0 {"ci":3,"code":"ice3m","interior":"ice2nd","decks":1,"seats":74,"first":0,"second":74,"zones":["toilet","second"],"toilets":1} {"via":"page","mean":134.6,"sd":52.5,"dark":0.003,"black":false}
+OK  ice4 2 0 {"ci":2,"code":"ice4m","interior":"ice2nd","decks":1,"seats":81,"first":0,"second":81,"zones":["toilet","second","family"],"toilets":1} {"via":"page","mean":142.1,"sd":54.8,"dark":0.001,"black":false}
+OK  eurostar 2 0 {"ci":2,"code":"e320m","interior":"ice2nd","decks":1,"seats":70,"first":0,"second":70,"zones":["toilet","second","family"],"toilets":1} {"via":"page","mean":133.8,"sd":54.5,"dark":0.016,"black":false}
+OK  obb_railjet 1 0 {"ci":1,"code":"ec_a","interior":"ic1st","decks":1,"seats":57,"first":54,"second":3,"zones":["toilet","first","quiet"],"toilets":1} {"via":"page","mean":126.1,"sd":58.4,"dark":0.013,"black":false}
+OK  nmbs_m7 2 1 {"ci":2,"code":"m7","interior":"dosto","decks":3,"seats":88,"first":0,"second":88,"zones":["toilet","second"],"toilets":1} {"via":"page","mean":165.5,"sd":53,"dark":0.022,"black":false}
+GEEN JS-FOUTEN
+ALLES GESLAAGD
