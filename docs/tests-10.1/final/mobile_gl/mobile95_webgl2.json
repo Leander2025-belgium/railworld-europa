@@ -1,0 +1,346 @@
+{
+ "renderer": "webgl2",
+ "emulation": true,
+ "devices": [
+  {
+   "device": "iPhone 13 landscape",
+   "profile": "mobile",
+   "steps": [
+    [
+     "aanraakbediening zichtbaar",
+     {
+      "mobileUI": true,
+      "knoppen": 12,
+      "w": 750,
+      "h": 342
+     },
+     true
+    ],
+    [
+     "rij-HUD zichtbaar en binnen beeld",
+     {
+      "delen": [
+       "#dhud .dh-gauge",
+       "#dhud .dh-left"
+      ],
+      "buitenBeeld": []
+     },
+     true
+    ],
+    [
+     "geen overlap HUD ↔ aanraakknoppen",
+     [],
+     true
+    ],
+    [
+     "ℹ → routeprofiel 20 km zichtbaar, binnen beeld, zonder overlap",
+     {
+      "profiel": {
+       "w": 244,
+       "h": 94,
+       "binnenBeeld": true
+      },
+      "overlaps": []
+     },
+     true
+    ],
+    [
+     "hendel omhoog (touch) → tractie",
+     {
+      "voor": {
+       "trac": 0,
+       "brake": 0.3
+      },
+      "tijdens": {
+       "trac": 0.9494919601459998,
+       "brake": 0,
+       "lever": 0.9494919601459998
+      }
+     },
+     true
+    ],
+    [
+     "hendel omlaag (touch) → rem",
+     {
+      "voor": {
+       "trac": 0.9494919601459998,
+       "brake": 0,
+       "lever": null
+      },
+      "tijdens": {
+       "trac": 0,
+       "brake": 0.9494919601459999,
+       "lever": -0.9494919601459999
+      }
+     },
+     true
+    ],
+    [
+     "frametijden gemeten (SwiftShader-emulatie, geen telefoonmeting)",
+     {
+      "frames": 70,
+      "median": 200,
+      "p95": 216.7,
+      "fps": 4.7
+     },
+     true
+    ],
+    [
+     "beeld niet zwart",
+     {
+      "via": "page",
+      "mean": 98.7,
+      "sd": 60.5,
+      "dark": 0.061,
+      "black": false
+     },
+     true
+    ],
+    [
+     "renderer actief",
+     "webgl2",
+     true
+    ],
+    [
+     "JS-fouten",
+     [],
+     true
+    ]
+   ],
+   "frameTimes": {
+    "frames": 70,
+    "median": 200,
+    "p95": 216.7,
+    "fps": 4.7
+   }
+  },
+  {
+   "device": "Pixel 7 landscape",
+   "profile": "mobile",
+   "steps": [
+    [
+     "aanraakbediening zichtbaar",
+     {
+      "mobileUI": true,
+      "knoppen": 12,
+      "w": 863,
+      "h": 360
+     },
+     true
+    ],
+    [
+     "rij-HUD zichtbaar en binnen beeld",
+     {
+      "delen": [
+       "#dhud .dh-gauge",
+       "#dhud .dh-left"
+      ],
+      "buitenBeeld": []
+     },
+     true
+    ],
+    [
+     "geen overlap HUD ↔ aanraakknoppen",
+     [],
+     true
+    ],
+    [
+     "ℹ → routeprofiel 20 km zichtbaar, binnen beeld, zonder overlap",
+     {
+      "profiel": {
+       "w": 357,
+       "h": 94,
+       "binnenBeeld": true
+      },
+      "overlaps": []
+     },
+     true
+    ],
+    [
+     "hendel omhoog (touch) → tractie",
+     {
+      "voor": {
+       "trac": 0,
+       "brake": 0.3
+      },
+      "tijdens": {
+       "trac": 0.9532163742690059,
+       "brake": 0,
+       "lever": 0.9532163742690059
+      }
+     },
+     true
+    ],
+    [
+     "hendel omlaag (touch) → rem",
+     {
+      "voor": {
+       "trac": 0.9532163742690059,
+       "brake": 0,
+       "lever": null
+      },
+      "tijdens": {
+       "trac": 0,
+       "brake": 0.9532163742690059,
+       "lever": -0.9532163742690059
+      }
+     },
+     true
+    ],
+    [
+     "frametijden gemeten (SwiftShader-emulatie, geen telefoonmeting)",
+     {
+      "frames": 71,
+      "median": 200,
+      "p95": 266.6,
+      "fps": 4.7
+     },
+     true
+    ],
+    [
+     "beeld niet zwart",
+     {
+      "via": "page",
+      "mean": 98.4,
+      "sd": 59.5,
+      "dark": 0.064,
+      "black": false
+     },
+     true
+    ],
+    [
+     "renderer actief",
+     "webgl2",
+     true
+    ],
+    [
+     "JS-fouten",
+     [],
+     true
+    ]
+   ],
+   "frameTimes": {
+    "frames": 71,
+    "median": 200,
+    "p95": 266.6,
+    "fps": 4.7
+   }
+  },
+  {
+   "device": "iPad Pro 11 landscape",
+   "profile": "tablet",
+   "steps": [
+    [
+     "aanraakbediening zichtbaar",
+     {
+      "mobileUI": true,
+      "knoppen": 12,
+      "w": 1194,
+      "h": 834
+     },
+     true
+    ],
+    [
+     "rij-HUD zichtbaar en binnen beeld",
+     {
+      "delen": [
+       "#dhud .dh-gauge",
+       "#dhud .dh-left",
+       "#dhud .dh-right",
+       "#dhud .dh-profile",
+       "#dhud canvas"
+      ],
+      "buitenBeeld": []
+     },
+     true
+    ],
+    [
+     "geen overlap HUD ↔ aanraakknoppen",
+     [],
+     true
+    ],
+    [
+     "ℹ → routeprofiel 20 km zichtbaar, binnen beeld, zonder overlap",
+     {
+      "profiel": {
+       "w": 344,
+       "h": 122,
+       "binnenBeeld": true
+      },
+      "overlaps": []
+     },
+     true
+    ],
+    [
+     "hendel omhoog (touch) → tractie",
+     {
+      "voor": {
+       "trac": 0,
+       "brake": 0.3
+      },
+      "tijdens": {
+       "trac": 0.9634703196347032,
+       "brake": 0,
+       "lever": 0.9634703196347032
+      }
+     },
+     true
+    ],
+    [
+     "hendel omlaag (touch) → rem",
+     {
+      "voor": {
+       "trac": 0.9634703196347032,
+       "brake": 0,
+       "lever": null
+      },
+      "tijdens": {
+       "trac": 0,
+       "brake": 0.9634703196347032,
+       "lever": -0.9634703196347032
+      }
+     },
+     true
+    ],
+    [
+     "frametijden gemeten (SwiftShader-emulatie, geen telefoonmeting)",
+     {
+      "frames": 9,
+      "median": 1716.5,
+      "p95": 2716.6,
+      "fps": 0.6
+     },
+     true
+    ],
+    [
+     "beeld niet zwart",
+     {
+      "via": "page",
+      "mean": 84.6,
+      "sd": 61.5,
+      "dark": 0.131,
+      "black": false
+     },
+     true
+    ],
+    [
+     "renderer actief",
+     "webgl2",
+     true
+    ],
+    [
+     "JS-fouten",
+     [],
+     true
+    ]
+   ],
+   "frameTimes": {
+    "frames": 9,
+    "median": 1716.5,
+    "p95": 2716.6,
+    "fps": 0.6
+   }
+  }
+ ],
+ "fail": 0
+}
