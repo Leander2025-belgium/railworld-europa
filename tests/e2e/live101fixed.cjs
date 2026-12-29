@@ -44,6 +44,9 @@ function nightOf(day) {
       R.active = await p.evaluate(() => window.__game.r.backend);
       if (world === 'live' && !opts.noHub) await p.waitForFunction(() => { const L = window.__game.liveWorld; return L && (L.ok === false || L.boards?.size > 0); }, null, { timeout: 120000, polling: 1000 }).catch(() => { });
       await p.waitForTimeout(6000);
+      // opname: wacht ook op de periodieke opvraging van voertuigen rond de route (VEH_EVERY = 90 s echte tijd); anders ontbreekt die
+      // in de opname zodra een tragere renderer (WebGPU) langer draait dan de opnamerun (eindvalidatie: allFromFixture faalde zo)
+      if (opts.rec) await p.waitForFunction(() => window.__game.liveWorld?.vehAt, null, { timeout: 240000, polling: 1000 }).catch(() => { });
       R.state = await p.evaluate(() => { const g = window.__game; const d = new Date(); const local = d.getHours() * 3600 + d.getMinutes() * 60 + d.getSeconds();
         const bd = g.boardDepartures('brussel-zuid', 7200, 12); const L = g.liveWorld;
         const simRunning = g.traffic?.byId?.size ?? -1; // gesimuleerde treinen in de wereld (dezelfde bron als 'sim' op de kaart)

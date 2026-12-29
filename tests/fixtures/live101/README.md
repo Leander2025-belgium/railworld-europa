@@ -8,5 +8,9 @@
   Licentiestatus van de bronnen: zie `LICENSES.md` (iRail: commercieel gebruik onzeker; OVapi-realtime: licentie nog te
   bevestigen). Deze opname is alleen testmateriaal en wordt niet in het spel gebruikt.
 - De **nachtdienstregeling** wordt niet opgeslagen maar in de test afgeleid van `day.json`: dezelfde antwoorden met lege
-  vertreklijsten en voertuiglijsten (synthetisch: "er rijdt niets"), klok vast op 03:30 Brussel. Er worden geen ritten verzonnen.
+  vertreklijsten en voertuiglijsten (synthetisch: "er rijdt niets"), klok vast op 03:30 en 01:30 Brussel. Er worden geen ritten verzonnen.
 - De test vergelijkt **gedrag**, geen live-actualiteit: bij een nieuwe opname veranderen de getallen, de criteria niet.
+- Opname vernieuwd tijdens de eindvalidatie (29-12, 18:22 UTC): de eerste opname miste de periodieke opvraging van voertuigen
+  rond de route (elke 90 s echte tijd). De WebGPU-run duurt langer en deed die opvraging wel, waardoor `allFromFixture` faalde.
+  De opnamemodus wacht nu op die opvraging. Gamecode ongewijzigd; het gefaalde resultaat blijft bewaard in
+  `docs/tests-10.1/final/live101fixed/`.
