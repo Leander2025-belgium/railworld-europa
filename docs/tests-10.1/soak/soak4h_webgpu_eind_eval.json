@@ -1,0 +1,34 @@
+{
+ "file": "docs/tests-10.1/soak/soak4h_webgpu_eind.jsonl",
+ "renderer": "webgpu",
+ "commit": "de9b74f",
+ "samples": 240,
+ "spanMin": 246,
+ "interrupted": false,
+ "starts": 9,
+ "heap": {
+  "firstHourMedianMB": 616,
+  "lastHourMedianMB": 606,
+  "maxMB": 846,
+  "growthPct": -1.6
+ },
+ "gpu": {
+  "geoFirstMax": 2071,
+  "geoLastMax": 2024,
+  "texFirstMax": 384,
+  "texLastMax": 374,
+  "callsMedian": 1122
+ },
+ "errors": 0,
+ "firstErrors": [],
+ "checks": {
+  "complete": true,
+  "heapNoGrowth": true,
+  "geoNoGrowth": true,
+  "texNoGrowth": true,
+  "noErrors": true,
+  "rendered": true
+ },
+ "pass": true,
+ "target101HeapUnder5pct": true
+}

@@ -46,7 +46,7 @@ uitgevoerd, omdat er in deze omgeving geen echte GPU is.
 |---|---|---|
 | ≥ 15 % minder renderbelasting | WebGL2 High −16 % tekenaanroepen, Ultra −58 %; WebGPU High −11,5 % | **Gedeeltelijk**: WebGL2 ja, WebGPU nee (−11,5 %) |
 | ≥ 15 % minder piekgeheugen | −5 tot −11 % piek; eindgeheugen −13 tot −14 % (High) | **Nee** |
-| < 5 % heapgroei over 4 uur | zie "Vieruurstest" hieronder | zie hieronder |
+| < 5 % heapgroei over 4 uur | WebGL2 −3,3 %, WebGPU +1,5 % (mediaan eerste → laatste uur, 240 min, 0 fouten) | **Ja**, beide renderers (SwiftShader) |
 | Automatische kwaliteit op basis van frametijd | `src/core/autoQuality.js` (resolutie eerst, daarna kwaliteitstrap, met hysterese), getest in `tests/stability101.test.mjs` | Ja (logica); niet gevalideerd op echte hardware |
 
 ### Waarom het piekgeheugen het doel niet haalt
@@ -98,5 +98,37 @@ apart gerapporteerd (`res.target101`). Ritten Paris – Lyon – Montpellier met
 - Controle met een aparte meting (zelfde rit, offscreen, elke 8 minuten een herstart): over de eerste 20 minuten en 2 herstarts
   bleef de heap tussen 430 en 570 MB, bij 900–1700 draw calls.
 - Het script gebruikt voor WebGPU nu `?gpuOffscreen`, zoals qa100 en alle andere WebGPU-tests. De criteria zijn ongewijzigd.
-- De nieuwe vieruurstest in WebGPU loopt. Het resultaat volgt in dit document.
+- De vieruurstest is daarna voor beide renderers opnieuw gedaan: zie "Eindmeting" hieronder.
 - Of de heapgroei in canvasmodus ook op een echte GPU optreedt, is niet te bepalen zonder echte hardware.
+
+### Eindmeting (beide renderers tegelijk, 240 minuten, 28–29 december 2026)
+Code de9b74f (10.1 met alle geheugen- en renderwijzigingen; de latere commits wijzigen interieurs, het lopen door de trein en
+reisdata, niet het streamen of renderen van de wereld). Paris – Lyon – Montpellier, autopiloot, herstart na elke rit. Ruwe
+metingen per minuut: `docs/tests-10.1/soak/soak4h_{webgl2,webgpu}_eind.jsonl`; samenvatting van het script (`*_eind.json`) en
+van `tools/soak/eval.mjs` (`*_eind_eval.json`).
+
+| | WebGL2 | WebGPU (`?gpuOffscreen`) |
+|---|---|---|
+| Duur, metingen | 240 min, 240 | 240 min, 240 |
+| Ritten (starts) | 2 | 9 |
+| JS-heap mediaan eerste → laatste uur | 392 → 379 MB (**−3,3 %**) | 616 → 625 MB (**+1,5 %**) |
+| JS-heap maximum | 472 MB | 846 MB |
+| Geometrieën max eerste → laatste uur | 1619 → 1582 | 2071 → 2024 |
+| Texturen max eerste → laatste uur | 271 → 267 | 384 → 374 |
+| Oude werelden in het geheugen | 0 bij alle metingen | 0 bij alle metingen |
+| JavaScript-fouten | 0 | 0 |
+| RC2-criteria (≤ +10 %, volledige duur, geen fouten) | geslaagd | geslaagd |
+| 10.1-doel heapgroei < 5 % | gehaald | gehaald |
+
+(`eval.mjs` rekent het laatste uur als de laatste 60 metingen en geeft voor WebGPU 616 → 606 MB, −1,6 %; het script zelf +1,5 %.)
+
+**Plaats op de route telt.** Geometrieën en texturen pieken telkens bij Lyon Part-Dieu (430 km, grote stad) en dalen na een
+herstart. WebGL2 rijdt onder SwiftShader veel trager dan WebGPU (2 tegenover 9 ritten), waardoor "eerste uur" en "laatste uur"
+op een andere plek op de route kunnen liggen. Daarom is er een aanvullende vergelijking op dezelfde routepositie (± 2 km) tegenover
+de eerste rit (`tools/soak/posmatch.mjs`, `*_eind_posmatch.json`; vervangt de criteria niet):
+- WebGL2, rit 2: heap +2,4 %, geometrieën −1,3 %, texturen −1,3 %.
+- WebGPU, ritten 2–9: heap −6,2 tot +3,9 %, geometrieën −2,9 tot +4,6 %, texturen −4,4 tot +8,6 %, zonder stijgende lijn
+  over de ritten.
+
+Geen lek gevonden. Dit is softwarerendering in een container: het zegt niets over FPS of VRAM op echte hardware.
+

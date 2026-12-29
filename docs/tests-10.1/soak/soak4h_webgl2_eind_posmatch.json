@@ -1,0 +1,28 @@
+{
+ "file": "docs/tests-10.1/soak/soak4h_webgl2_eind.jsonl",
+ "tolKm": 2,
+ "rides": [
+  {
+   "start": 1,
+   "samples": 146,
+   "kmFrom": 1,
+   "kmTo": 430,
+   "matched": 0,
+   "heapMedianPct": null,
+   "geoMedianPct": null,
+   "texMedianPct": null,
+   "oldAliveMax": 0
+  },
+  {
+   "start": 2,
+   "samples": 94,
+   "kmFrom": 1,
+   "kmTo": 316,
+   "matched": 79,
+   "heapMedianPct": 2.4,
+   "geoMedianPct": -1.3,
+   "texMedianPct": -1.3,
+   "oldAliveMax": 0
+  }
+ ]
+}

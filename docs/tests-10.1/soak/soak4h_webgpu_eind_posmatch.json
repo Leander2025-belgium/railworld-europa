@@ -1,0 +1,105 @@
+{
+ "file": "docs/tests-10.1/soak/soak4h_webgpu_eind.jsonl",
+ "tolKm": 2,
+ "rides": [
+  {
+   "start": 1,
+   "samples": 37,
+   "kmFrom": 7,
+   "kmTo": 430,
+   "matched": 0,
+   "heapMedianPct": null,
+   "geoMedianPct": null,
+   "texMedianPct": null,
+   "oldAliveMax": 0
+  },
+  {
+   "start": 2,
+   "samples": 33,
+   "kmFrom": 6,
+   "kmTo": 430,
+   "matched": 18,
+   "heapMedianPct": -0.9,
+   "geoMedianPct": 2,
+   "texMedianPct": -1.2,
+   "oldAliveMax": 0
+  },
+  {
+   "start": 3,
+   "samples": 29,
+   "kmFrom": 6,
+   "kmTo": 430,
+   "matched": 18,
+   "heapMedianPct": -0.4,
+   "geoMedianPct": 4.3,
+   "texMedianPct": -0.4,
+   "oldAliveMax": 0
+  },
+  {
+   "start": 4,
+   "samples": 28,
+   "kmFrom": 6,
+   "kmTo": 430,
+   "matched": 14,
+   "heapMedianPct": 0.5,
+   "geoMedianPct": 1.6,
+   "texMedianPct": -1.3,
+   "oldAliveMax": 0
+  },
+  {
+   "start": 5,
+   "samples": 32,
+   "kmFrom": 4,
+   "kmTo": 430,
+   "matched": 14,
+   "heapMedianPct": -0.3,
+   "geoMedianPct": -2.4,
+   "texMedianPct": -4.4,
+   "oldAliveMax": 0
+  },
+  {
+   "start": 6,
+   "samples": 25,
+   "kmFrom": 7,
+   "kmTo": 430,
+   "matched": 15,
+   "heapMedianPct": 3.9,
+   "geoMedianPct": 4.6,
+   "texMedianPct": 8.6,
+   "oldAliveMax": 0
+  },
+  {
+   "start": 7,
+   "samples": 25,
+   "kmFrom": 7,
+   "kmTo": 430,
+   "matched": 17,
+   "heapMedianPct": -0.8,
+   "geoMedianPct": 4.5,
+   "texMedianPct": 8,
+   "oldAliveMax": 0
+  },
+  {
+   "start": 8,
+   "samples": 25,
+   "kmFrom": 7,
+   "kmTo": 430,
+   "matched": 15,
+   "heapMedianPct": -0.7,
+   "geoMedianPct": -2.9,
+   "texMedianPct": -4.3,
+   "oldAliveMax": 0
+  },
+  {
+   "start": 9,
+   "samples": 6,
+   "kmFrom": 7,
+   "kmTo": 96,
+   "matched": 4,
+   "heapMedianPct": -6.2,
+   "geoMedianPct": 2,
+   "texMedianPct": 7.6,
+   "oldAliveMax": 0
+  }
+ ]
+}
