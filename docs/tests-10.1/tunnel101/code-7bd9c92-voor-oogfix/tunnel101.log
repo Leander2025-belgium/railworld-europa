@@ -1,0 +1,32 @@
+PASS webgl2_bologna-firenze_11_clear_high_1 start 35.9/td1 tunnelmin 34.5 intunnel 26 
+PASS webgpu_bologna-firenze_11_clear_high_1 start 18.5/td1 tunnelmin 18.5 intunnel 12 
+PASS webgpu_bologna-firenze_11_clear_high_2 start 18.5/td1 tunnelmin 18.5 intunnel 9 
+PASS webgl2_bologna-firenze_20.5_rain_ultra_1 start 30.7/td1 tunnelmin 28.8 intunnel 26 
+FAIL webgpu_bologna-firenze_20.5_rain_ultra_1 start 8.6/td1 tunnelmin 8.6 intunnel 7 
+FAIL webgpu_bologna-firenze_20.5_rain_ultra_2 start 8.6/td1 tunnelmin 8.6 intunnel 7 
+PASS webgl2_bologna-firenze_23.5_fog_low_1 start 28.4/td1 tunnelmin 26.4 intunnel 26 
+PASS webgpu_bologna-firenze_23.5_fog_low_1 start 14.4/td1 tunnelmin 14.4 intunnel 16 
+PASS webgpu_bologna-firenze_23.5_fog_low_2 start 14.4/td1 tunnelmin 14.4 intunnel 18 
+PASS webgl2_bologna-firenze_8_snow_medium_1 start 32.6/td1 tunnelmin 31.2 intunnel 26 
+PASS webgpu_bologna-firenze_8_snow_medium_1 start 15.5/td1 tunnelmin 15.5 intunnel 12 
+PASS webgpu_bologna-firenze_8_snow_medium_2 start 15.5/td1 tunnelmin 15.5 intunnel 12 
+PASS webgl2_bologna-firenze_15_storm_verylow_1 start 34/td1 tunnelmin 31.9 intunnel 26 
+PASS webgpu_bologna-firenze_15_storm_verylow_1 start 20.1/td1 tunnelmin 20.1 intunnel 25 
+PASS webgpu_bologna-firenze_15_storm_verylow_2 start 20.1/td1 tunnelmin 20.1 intunnel 8 
+PASS webgl2_praha-ceske-budejovice_11_clear_high_1 start 36.8/td1 tunnelmin 34.3 intunnel 23 
+PASS webgpu_praha-ceske-budejovice_11_clear_high_1 start 19.2/td1 tunnelmin 19.2 intunnel 1 
+FAIL webgpu_praha-ceske-budejovice_11_clear_high_2 start 19.2/td1 tunnelmin 19.2 intunnel 2 
+PASS webgl2_praha-ceske-budejovice_20.5_rain_ultra_1 start 30.3/td1 tunnelmin 28.7 intunnel 25 
+FAIL webgpu_praha-ceske-budejovice_20.5_rain_ultra_1 start 8.6/td1 tunnelmin 8.6 intunnel 1 
+FAIL webgpu_praha-ceske-budejovice_20.5_rain_ultra_2 start 8.6/td1 tunnelmin 8.6 intunnel 1 
+PASS webgl2_praha-ceske-budejovice_23.5_fog_low_1 start 28.3/td1 tunnelmin 26.5 intunnel 14 
+FAIL webgpu_praha-ceske-budejovice_23.5_fog_low_1 start 14.5/td1 tunnelmin 14.5 intunnel 3 
+FAIL webgpu_praha-ceske-budejovice_23.5_fog_low_2 start 14.5/td1 tunnelmin 14.5 intunnel 3 
+PASS webgl2_praha-ceske-budejovice_8_snow_medium_1 start 32.7/td1 tunnelmin 31.1 intunnel 22 
+FAIL webgpu_praha-ceske-budejovice_8_snow_medium_1 start 15/td1 tunnelmin 15 intunnel 2 
+FAIL webgpu_praha-ceske-budejovice_8_snow_medium_2 start 15/td1 tunnelmin 15 intunnel 2 
+PASS webgl2_praha-ceske-budejovice_15_storm_verylow_1 start 34.3/td1 tunnelmin 32.3 intunnel 12 
+PASS webgpu_praha-ceske-budejovice_15_storm_verylow_1 start 28.8/td1 tunnelmin 28.8 intunnel 2 
+PASS webgpu_praha-ceske-budejovice_15_storm_verylow_2 start 19.8/td1 tunnelmin 19.8 intunnel 4 
+TUNNEL101 MISLUKT {"runs":30,"pass":11,"fail":["webgpu/bologna-firenze/11/clear/high/1 (donker t.o.v. WebGL2 0.52)","webgpu/bologna-firenze/11/clear/high/2 (donker t.o.v. WebGL2 0.52)","webgpu/bologna-firenze/20.5/rain/ultra/1 (donker t.o.v. WebGL2 0.28)","webgpu/bologna-firenze/20.5/rain/ultra/2 (donker t.o.v. WebGL2 0.28)","webgpu/bologna-firenze/23.5/fog/low/1 (donker t.o.v. WebGL2 0.51)","webgpu/bologna-firenze/23.5/fog/low/2 (donker t.o.v. WebGL2 0.51)","webgpu/bologna-firenze/8/snow/medium/1 (donker t.o.v. WebGL2 0.48)","webgpu/bologna-firenze/8/snow/medium/2 (donker t.o.v. WebGL2 0.48)","webgpu/bologna-firenze/15/storm/verylow/1 (donker t.o.v. WebGL2 0.59)","webgpu/bologna-firenze/15/storm/verylow/2 (donker t.o.v. WebGL2 0.59)","webgpu/praha-ceske-budejovice/11/clear/high/1 (donker t.o.v. WebGL2 0.52)","webgpu/praha-ceske-budejovice/11/clear/high/2 (donker t.o.v. WebGL2 0.52)","webgpu/praha-ceske-budejovice/20.5/rain/ultra/1 (donker t.o.v. WebGL2 0.28)","webgpu/praha-ceske-budejovice/20.5/rain/ultra/2 (donker t.o.v. WebGL2 0.28)","webgpu/praha-ceske-budejovice/23.5/fog/low/1 (donker t.o.v. WebGL2 0.51)","webgpu/praha-ceske-budejovice/23.5/fog/low/2 (donker t.o.v. WebGL2 0.51)","webgpu/praha-ceske-budejovice/8/snow/medium/1 (donker t.o.v. WebGL2 0.46)","webgpu/praha-ceske-budejovice/8/snow/medium/2 (donker t.o.v. WebGL2 0.46)","webgpu/praha-ceske-budejovice/15/storm/verylow/2 (donker t.o.v. WebGL2 0.58)"],"gpuRatios":[0.52,0.52,0.28,0.28,0.51,0.51,0.48,0.48,0.59,0.59,0.52,0.52,0.28,0.28,0.51,0.51,0.46,0.46,0.84,0.58],"tunnelSamples":373}
+rc=1

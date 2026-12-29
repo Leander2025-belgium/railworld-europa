@@ -1,0 +1,5729 @@
+{
+ "runs": 30,
+ "pass": 11,
+ "fail": [
+  "webgpu/bologna-firenze/11/clear/high/1 (donker t.o.v. WebGL2 0.52)",
+  "webgpu/bologna-firenze/11/clear/high/2 (donker t.o.v. WebGL2 0.52)",
+  "webgpu/bologna-firenze/20.5/rain/ultra/1 (donker t.o.v. WebGL2 0.28)",
+  "webgpu/bologna-firenze/20.5/rain/ultra/2 (donker t.o.v. WebGL2 0.28)",
+  "webgpu/bologna-firenze/23.5/fog/low/1 (donker t.o.v. WebGL2 0.51)",
+  "webgpu/bologna-firenze/23.5/fog/low/2 (donker t.o.v. WebGL2 0.51)",
+  "webgpu/bologna-firenze/8/snow/medium/1 (donker t.o.v. WebGL2 0.48)",
+  "webgpu/bologna-firenze/8/snow/medium/2 (donker t.o.v. WebGL2 0.48)",
+  "webgpu/bologna-firenze/15/storm/verylow/1 (donker t.o.v. WebGL2 0.59)",
+  "webgpu/bologna-firenze/15/storm/verylow/2 (donker t.o.v. WebGL2 0.59)",
+  "webgpu/praha-ceske-budejovice/11/clear/high/1 (donker t.o.v. WebGL2 0.52)",
+  "webgpu/praha-ceske-budejovice/11/clear/high/2 (donker t.o.v. WebGL2 0.52)",
+  "webgpu/praha-ceske-budejovice/20.5/rain/ultra/1 (donker t.o.v. WebGL2 0.28)",
+  "webgpu/praha-ceske-budejovice/20.5/rain/ultra/2 (donker t.o.v. WebGL2 0.28)",
+  "webgpu/praha-ceske-budejovice/23.5/fog/low/1 (donker t.o.v. WebGL2 0.51)",
+  "webgpu/praha-ceske-budejovice/23.5/fog/low/2 (donker t.o.v. WebGL2 0.51)",
+  "webgpu/praha-ceske-budejovice/8/snow/medium/1 (donker t.o.v. WebGL2 0.46)",
+  "webgpu/praha-ceske-budejovice/8/snow/medium/2 (donker t.o.v. WebGL2 0.46)",
+  "webgpu/praha-ceske-budejovice/15/storm/verylow/2 (donker t.o.v. WebGL2 0.58)"
+ ],
+ "gpuRatios": [
+  0.52,
+  0.52,
+  0.28,
+  0.28,
+  0.51,
+  0.51,
+  0.48,
+  0.48,
+  0.59,
+  0.59,
+  0.52,
+  0.52,
+  0.28,
+  0.28,
+  0.51,
+  0.51,
+  0.46,
+  0.46,
+  0.84,
+  0.58
+ ],
+ "tunnelSamples": 373,
+ "all": [
+  {
+   "id": "bologna-firenze",
+   "rnd": "webgl2",
+   "h": 11,
+   "season": "summer",
+   "weather": "clear",
+   "profile": "high",
+   "rep": 1,
+   "ok": true,
+   "backend": "webgl2",
+   "start": {
+    "n": "start",
+    "mean": 35.9,
+    "sd": 33.1,
+    "dark": 0.49,
+    "black": false,
+    "td": 1,
+    "s": 2302,
+    "v": 0
+   },
+   "drive": [
+    {
+     "n": "d1",
+     "mean": 36.6,
+     "sd": 33.8,
+     "dark": 0.474,
+     "black": false,
+     "td": 1,
+     "s": 2319,
+     "v": 4
+    },
+    {
+     "n": "d2",
+     "mean": 35.7,
+     "sd": 32.7,
+     "dark": 0.478,
+     "black": false,
+     "td": 1,
+     "s": 2329,
+     "v": 1
+    },
+    {
+     "n": "d3",
+     "mean": 36.2,
+     "sd": 33.4,
+     "dark": 0.457,
+     "black": false,
+     "td": 1,
+     "s": 2330,
+     "v": 0
+    },
+    {
+     "n": "d4",
+     "mean": 36.4,
+     "sd": 33.5,
+     "dark": 0.453,
+     "black": false,
+     "td": 1,
+     "s": 2330,
+     "v": 0
+    },
+    {
+     "n": "d5",
+     "mean": 36.5,
+     "sd": 33.7,
+     "dark": 0.455,
+     "black": false,
+     "td": 1,
+     "s": 2330,
+     "v": 0
+    },
+    {
+     "n": "d6",
+     "mean": 36.5,
+     "sd": 33.6,
+     "dark": 0.453,
+     "black": false,
+     "td": 1,
+     "s": 2330,
+     "v": 0
+    },
+    {
+     "n": "d7",
+     "mean": 36.5,
+     "sd": 33.7,
+     "dark": 0.454,
+     "black": false,
+     "td": 1,
+     "s": 2330,
+     "v": 0
+    },
+    {
+     "n": "d8",
+     "mean": 36.5,
+     "sd": 33.6,
+     "dark": 0.453,
+     "black": false,
+     "td": 1,
+     "s": 2330,
+     "v": 0
+    },
+    {
+     "n": "d9",
+     "mean": 36.5,
+     "sd": 33.7,
+     "dark": 0.455,
+     "black": false,
+     "td": 1,
+     "s": 2330,
+     "v": 0
+    },
+    {
+     "n": "d10",
+     "mean": 36.5,
+     "sd": 33.6,
+     "dark": 0.453,
+     "black": false,
+     "td": 1,
+     "s": 2330,
+     "v": 0
+    },
+    {
+     "n": "d11",
+     "mean": 36.5,
+     "sd": 33.6,
+     "dark": 0.454,
+     "black": false,
+     "td": 1,
+     "s": 2330,
+     "v": 0
+    },
+    {
+     "n": "d12",
+     "mean": 36.5,
+     "sd": 33.5,
+     "dark": 0.453,
+     "black": false,
+     "td": 1,
+     "s": 2330,
+     "v": 0
+    },
+    {
+     "n": "d13",
+     "mean": 35,
+     "sd": 32.1,
+     "dark": 0.476,
+     "black": false,
+     "td": 1,
+     "s": 2337,
+     "v": 11
+    },
+    {
+     "n": "d14",
+     "mean": 34.9,
+     "sd": 31.5,
+     "dark": 0.463,
+     "black": false,
+     "td": 1,
+     "s": 2397,
+     "v": 34
+    },
+    {
+     "n": "d15",
+     "mean": 35.2,
+     "sd": 31.9,
+     "dark": 0.46,
+     "black": false,
+     "td": 1,
+     "s": 2516,
+     "v": 53
+    },
+    {
+     "n": "d16",
+     "mean": 34.5,
+     "sd": 31.7,
+     "dark": 0.474,
+     "black": false,
+     "td": 1,
+     "s": 2660,
+     "v": 54
+    },
+    {
+     "n": "d17",
+     "mean": 34.6,
+     "sd": 31.2,
+     "dark": 0.455,
+     "black": false,
+     "td": 1,
+     "s": 2802,
+     "v": 54
+    },
+    {
+     "n": "d18",
+     "mean": 35.3,
+     "sd": 32.1,
+     "dark": 0.455,
+     "black": false,
+     "td": 1,
+     "s": 2954,
+     "v": 64
+    },
+    {
+     "n": "d19",
+     "mean": 34.6,
+     "sd": 31.7,
+     "dark": 0.475,
+     "black": false,
+     "td": 1,
+     "s": 3149,
+     "v": 82
+    },
+    {
+     "n": "d20",
+     "mean": 35,
+     "sd": 31.6,
+     "dark": 0.461,
+     "black": false,
+     "td": 1,
+     "s": 3389,
+     "v": 96
+    },
+    {
+     "n": "d21",
+     "mean": 35.4,
+     "sd": 31.5,
+     "dark": 0.453,
+     "black": false,
+     "td": 1,
+     "s": 3692,
+     "v": 113
+    },
+    {
+     "n": "d22",
+     "mean": 35.4,
+     "sd": 33,
+     "dark": 0.491,
+     "black": false,
+     "td": 1,
+     "s": 4039,
+     "v": 126
+    },
+    {
+     "n": "d23",
+     "mean": 36.1,
+     "sd": 33.5,
+     "dark": 0.483,
+     "black": false,
+     "td": 1,
+     "s": 4366,
+     "v": 116
+    },
+    {
+     "n": "d24",
+     "mean": 35.1,
+     "sd": 32.5,
+     "dark": 0.477,
+     "black": false,
+     "td": 1,
+     "s": 4722,
+     "v": 114
+    },
+    {
+     "n": "d25",
+     "mean": 34.6,
+     "sd": 32.5,
+     "dark": 0.484,
+     "black": false,
+     "td": 1,
+     "s": 5078,
+     "v": 114
+    }
+   ],
+   "moved": 2776,
+   "vmax": 126,
+   "inTunnel": 26,
+   "minTunnelMean": 34.5,
+   "black": [],
+   "errors": []
+  },
+  {
+   "id": "bologna-firenze",
+   "rnd": "webgpu",
+   "h": 11,
+   "season": "summer",
+   "weather": "clear",
+   "profile": "high",
+   "rep": 1,
+   "ok": false,
+   "backend": "webgpu",
+   "start": {
+    "n": "start",
+    "mean": 18.5,
+    "sd": 32,
+    "dark": 0.818,
+    "black": false,
+    "td": 1,
+    "s": 2302,
+    "v": 0
+   },
+   "drive": [
+    {
+     "n": "d1",
+     "mean": 30.3,
+     "sd": 37.4,
+     "dark": 0.6,
+     "black": false,
+     "td": 1,
+     "s": 3049,
+     "v": 73
+    },
+    {
+     "n": "d2",
+     "mean": 29.9,
+     "sd": 38.1,
+     "dark": 0.594,
+     "black": false,
+     "td": 1,
+     "s": 6513,
+     "v": 0
+    },
+    {
+     "n": "d3",
+     "mean": 30.5,
+     "sd": 38.1,
+     "dark": 0.579,
+     "black": false,
+     "td": 1,
+     "s": 7863,
+     "v": 130
+    },
+    {
+     "n": "d4",
+     "mean": 31.5,
+     "sd": 37.6,
+     "dark": 0.557,
+     "black": false,
+     "td": 1,
+     "s": 14354,
+     "v": 214
+    },
+    {
+     "n": "d5",
+     "mean": 152,
+     "sd": 68.3,
+     "dark": 0.034,
+     "black": false,
+     "td": 1,
+     "s": 26060,
+     "v": 274
+    },
+    {
+     "n": "d6",
+     "mean": 31.4,
+     "sd": 38.4,
+     "dark": 0.557,
+     "black": false,
+     "td": 1,
+     "s": 36599,
+     "v": 226
+    },
+    {
+     "n": "d7",
+     "mean": 31.2,
+     "sd": 38.1,
+     "dark": 0.553,
+     "black": false,
+     "td": 1,
+     "s": 42046,
+     "v": 262
+    },
+    {
+     "n": "d8",
+     "mean": 31.7,
+     "sd": 39.1,
+     "dark": 0.557,
+     "black": false,
+     "td": 0.65,
+     "s": 48904,
+     "v": 153
+    },
+    {
+     "n": "d9",
+     "mean": 31.2,
+     "sd": 38,
+     "dark": 0.555,
+     "black": false,
+     "td": 1,
+     "s": 53130,
+     "v": 106
+    },
+    {
+     "n": "d10",
+     "mean": 31.4,
+     "sd": 38,
+     "dark": 0.55,
+     "black": false,
+     "td": 1,
+     "s": 57707,
+     "v": 147
+    },
+    {
+     "n": "d11",
+     "mean": 32.1,
+     "sd": 38.1,
+     "dark": 0.55,
+     "black": false,
+     "td": 1,
+     "s": 62109,
+     "v": 113
+    },
+    {
+     "n": "d12",
+     "mean": 146.3,
+     "sd": 62.6,
+     "dark": 0.035,
+     "black": false,
+     "td": 0,
+     "s": 68038,
+     "v": 109
+    }
+   ],
+   "moved": 65736,
+   "vmax": 274,
+   "inTunnel": 12,
+   "minTunnelMean": 18.5,
+   "black": [],
+   "errors": [],
+   "ratio": 0.52,
+   "dimStart": true
+  },
+  {
+   "id": "bologna-firenze",
+   "rnd": "webgpu",
+   "h": 11,
+   "season": "summer",
+   "weather": "clear",
+   "profile": "high",
+   "rep": 2,
+   "ok": false,
+   "backend": "webgpu",
+   "start": {
+    "n": "start",
+    "mean": 18.5,
+    "sd": 32,
+    "dark": 0.817,
+    "black": false,
+    "td": 1,
+    "s": 2302,
+    "v": 0
+   },
+   "drive": [
+    {
+     "n": "d1",
+     "mean": 30.9,
+     "sd": 38.7,
+     "dark": 0.589,
+     "black": false,
+     "td": 1,
+     "s": 4450,
+     "v": 115
+    },
+    {
+     "n": "d2",
+     "mean": 30.1,
+     "sd": 37.9,
+     "dark": 0.591,
+     "black": false,
+     "td": 1,
+     "s": 6513,
+     "v": 0
+    },
+    {
+     "n": "d3",
+     "mean": 31,
+     "sd": 37.8,
+     "dark": 0.572,
+     "black": false,
+     "td": 1,
+     "s": 11620,
+     "v": 193
+    },
+    {
+     "n": "d4",
+     "mean": 31.4,
+     "sd": 38,
+     "dark": 0.563,
+     "black": false,
+     "td": 1,
+     "s": 25736,
+     "v": 274
+    },
+    {
+     "n": "d5",
+     "mean": 31.5,
+     "sd": 38.4,
+     "dark": 0.557,
+     "black": false,
+     "td": 1,
+     "s": 41517,
+     "v": 259
+    },
+    {
+     "n": "d6",
+     "mean": 31.6,
+     "sd": 38.8,
+     "dark": 0.551,
+     "black": false,
+     "td": 1,
+     "s": 51444,
+     "v": 166
+    },
+    {
+     "n": "d7",
+     "mean": 32.1,
+     "sd": 39.2,
+     "dark": 0.556,
+     "black": false,
+     "td": 1,
+     "s": 57258,
+     "v": 125
+    },
+    {
+     "n": "d8",
+     "mean": 32.1,
+     "sd": 38,
+     "dark": 0.547,
+     "black": false,
+     "td": 1,
+     "s": 62179,
+     "v": 110
+    },
+    {
+     "n": "d9",
+     "mean": 135.6,
+     "sd": 63.5,
+     "dark": 0.037,
+     "black": false,
+     "td": 0,
+     "s": 69061,
+     "v": 114
+    }
+   ],
+   "moved": 66759,
+   "vmax": 274,
+   "inTunnel": 9,
+   "minTunnelMean": 18.5,
+   "black": [],
+   "errors": [],
+   "ratio": 0.52,
+   "dimStart": true
+  },
+  {
+   "id": "bologna-firenze",
+   "rnd": "webgl2",
+   "h": 20.5,
+   "season": "autumn",
+   "weather": "rain",
+   "profile": "ultra",
+   "rep": 1,
+   "ok": true,
+   "backend": "webgl2",
+   "start": {
+    "n": "start",
+    "mean": 30.7,
+    "sd": 34,
+    "dark": 0.557,
+    "black": false,
+    "td": 1,
+    "s": 2302,
+    "v": 0
+   },
+   "drive": [
+    {
+     "n": "d1",
+     "mean": 31.1,
+     "sd": 34.1,
+     "dark": 0.549,
+     "black": false,
+     "td": 1,
+     "s": 2320,
+     "v": 4
+    },
+    {
+     "n": "d2",
+     "mean": 30.1,
+     "sd": 33.3,
+     "dark": 0.563,
+     "black": false,
+     "td": 1,
+     "s": 2329,
+     "v": 2
+    },
+    {
+     "n": "d3",
+     "mean": 30.7,
+     "sd": 34,
+     "dark": 0.552,
+     "black": false,
+     "td": 1,
+     "s": 2330,
+     "v": 0
+    },
+    {
+     "n": "d4",
+     "mean": 30.9,
+     "sd": 34.2,
+     "dark": 0.546,
+     "black": false,
+     "td": 1,
+     "s": 2330,
+     "v": 0
+    },
+    {
+     "n": "d5",
+     "mean": 30.9,
+     "sd": 34.3,
+     "dark": 0.547,
+     "black": false,
+     "td": 1,
+     "s": 2330,
+     "v": 0
+    },
+    {
+     "n": "d6",
+     "mean": 30.9,
+     "sd": 34.4,
+     "dark": 0.547,
+     "black": false,
+     "td": 1,
+     "s": 2330,
+     "v": 0
+    },
+    {
+     "n": "d7",
+     "mean": 31,
+     "sd": 34.3,
+     "dark": 0.546,
+     "black": false,
+     "td": 1,
+     "s": 2330,
+     "v": 0
+    },
+    {
+     "n": "d8",
+     "mean": 30.8,
+     "sd": 34.3,
+     "dark": 0.554,
+     "black": false,
+     "td": 1,
+     "s": 2330,
+     "v": 0
+    },
+    {
+     "n": "d9",
+     "mean": 30.8,
+     "sd": 34.2,
+     "dark": 0.554,
+     "black": false,
+     "td": 1,
+     "s": 2330,
+     "v": 0
+    },
+    {
+     "n": "d10",
+     "mean": 30.8,
+     "sd": 34.3,
+     "dark": 0.557,
+     "black": false,
+     "td": 1,
+     "s": 2330,
+     "v": 0
+    },
+    {
+     "n": "d11",
+     "mean": 30.9,
+     "sd": 34.3,
+     "dark": 0.554,
+     "black": false,
+     "td": 1,
+     "s": 2330,
+     "v": 0
+    },
+    {
+     "n": "d12",
+     "mean": 30.8,
+     "sd": 34.3,
+     "dark": 0.556,
+     "black": false,
+     "td": 1,
+     "s": 2330,
+     "v": 0
+    },
+    {
+     "n": "d13",
+     "mean": 30.9,
+     "sd": 34.3,
+     "dark": 0.554,
+     "black": false,
+     "td": 1,
+     "s": 2330,
+     "v": 1
+    },
+    {
+     "n": "d14",
+     "mean": 30.6,
+     "sd": 33.4,
+     "dark": 0.556,
+     "black": false,
+     "td": 1,
+     "s": 2354,
+     "v": 19
+    },
+    {
+     "n": "d15",
+     "mean": 29.1,
+     "sd": 31.4,
+     "dark": 0.574,
+     "black": false,
+     "td": 1,
+     "s": 2424,
+     "v": 38
+    },
+    {
+     "n": "d16",
+     "mean": 30,
+     "sd": 33.7,
+     "dark": 0.576,
+     "black": false,
+     "td": 1,
+     "s": 2537,
+     "v": 53
+    },
+    {
+     "n": "d17",
+     "mean": 28.8,
+     "sd": 31.7,
+     "dark": 0.582,
+     "black": false,
+     "td": 1,
+     "s": 2668,
+     "v": 54
+    },
+    {
+     "n": "d18",
+     "mean": 30.1,
+     "sd": 31.4,
+     "dark": 0.561,
+     "black": false,
+     "td": 1,
+     "s": 2799,
+     "v": 54
+    },
+    {
+     "n": "d19",
+     "mean": 30.1,
+     "sd": 32.4,
+     "dark": 0.573,
+     "black": false,
+     "td": 1,
+     "s": 2949,
+     "v": 62
+    },
+    {
+     "n": "d20",
+     "mean": 29.8,
+     "sd": 32.5,
+     "dark": 0.57,
+     "black": false,
+     "td": 1,
+     "s": 3133,
+     "v": 76
+    },
+    {
+     "n": "d21",
+     "mean": 29.7,
+     "sd": 32.6,
+     "dark": 0.577,
+     "black": false,
+     "td": 1,
+     "s": 3335,
+     "v": 89
+    },
+    {
+     "n": "d22",
+     "mean": 29.7,
+     "sd": 32.4,
+     "dark": 0.58,
+     "black": false,
+     "td": 1,
+     "s": 3589,
+     "v": 102
+    },
+    {
+     "n": "d23",
+     "mean": 29.5,
+     "sd": 32.2,
+     "dark": 0.58,
+     "black": false,
+     "td": 1,
+     "s": 3876,
+     "v": 114
+    },
+    {
+     "n": "d24",
+     "mean": 29.6,
+     "sd": 33.1,
+     "dark": 0.582,
+     "black": false,
+     "td": 1,
+     "s": 4190,
+     "v": 121
+    },
+    {
+     "n": "d25",
+     "mean": 29.4,
+     "sd": 33.2,
+     "dark": 0.587,
+     "black": false,
+     "td": 1,
+     "s": 4503,
+     "v": 115
+    }
+   ],
+   "moved": 2201,
+   "vmax": 121,
+   "inTunnel": 26,
+   "minTunnelMean": 28.8,
+   "black": [],
+   "errors": []
+  },
+  {
+   "id": "bologna-firenze",
+   "rnd": "webgpu",
+   "h": 20.5,
+   "season": "autumn",
+   "weather": "rain",
+   "profile": "ultra",
+   "rep": 1,
+   "ok": false,
+   "backend": "webgpu",
+   "start": {
+    "n": "start",
+    "mean": 8.6,
+    "sd": 29.2,
+    "dark": 0.946,
+    "black": true,
+    "td": 1,
+    "s": 2302,
+    "v": 0
+   },
+   "drive": [
+    {
+     "n": "d1",
+     "mean": 14.5,
+     "sd": 34.6,
+     "dark": 0.848,
+     "black": false,
+     "td": 1,
+     "s": 4594,
+     "v": 115
+    },
+    {
+     "n": "d2",
+     "mean": 14.9,
+     "sd": 35.3,
+     "dark": 0.841,
+     "black": false,
+     "td": 1,
+     "s": 6628,
+     "v": 42
+    },
+    {
+     "n": "d3",
+     "mean": 15.1,
+     "sd": 35,
+     "dark": 0.835,
+     "black": false,
+     "td": 1,
+     "s": 14340,
+     "v": 209
+    },
+    {
+     "n": "d4",
+     "mean": 15.4,
+     "sd": 35.7,
+     "dark": 0.828,
+     "black": false,
+     "td": 1,
+     "s": 25717,
+     "v": 274
+    },
+    {
+     "n": "d5",
+     "mean": 15.2,
+     "sd": 35.3,
+     "dark": 0.835,
+     "black": false,
+     "td": 1,
+     "s": 38038,
+     "v": 242
+    },
+    {
+     "n": "d6",
+     "mean": 15.9,
+     "sd": 35.7,
+     "dark": 0.822,
+     "black": false,
+     "td": 0.99,
+     "s": 49894,
+     "v": 294
+    },
+    {
+     "n": "d7",
+     "mean": 15.6,
+     "sd": 35.5,
+     "dark": 0.828,
+     "black": false,
+     "td": 0,
+     "s": 65347,
+     "v": 260
+    }
+   ],
+   "moved": 63045,
+   "vmax": 294,
+   "inTunnel": 7,
+   "minTunnelMean": 8.6,
+   "black": [
+    "start"
+   ],
+   "errors": [],
+   "ratio": 0.28,
+   "dimStart": true
+  },
+  {
+   "id": "bologna-firenze",
+   "rnd": "webgpu",
+   "h": 20.5,
+   "season": "autumn",
+   "weather": "rain",
+   "profile": "ultra",
+   "rep": 2,
+   "ok": false,
+   "backend": "webgpu",
+   "start": {
+    "n": "start",
+    "mean": 8.6,
+    "sd": 29.2,
+    "dark": 0.946,
+    "black": true,
+    "td": 1,
+    "s": 2302,
+    "v": 0
+   },
+   "drive": [
+    {
+     "n": "d1",
+     "mean": 14.4,
+     "sd": 34.6,
+     "dark": 0.843,
+     "black": false,
+     "td": 1,
+     "s": 6514,
+     "v": 0
+    },
+    {
+     "n": "d2",
+     "mean": 14.9,
+     "sd": 35.3,
+     "dark": 0.841,
+     "black": false,
+     "td": 1,
+     "s": 13088,
+     "v": 200
+    },
+    {
+     "n": "d3",
+     "mean": 14.1,
+     "sd": 30.8,
+     "dark": 0.876,
+     "black": true,
+     "td": 1,
+     "s": 27604,
+     "v": 274
+    },
+    {
+     "n": "d4",
+     "mean": 17.1,
+     "sd": 36.2,
+     "dark": 0.81,
+     "black": false,
+     "td": 1,
+     "s": 44782,
+     "v": 288
+    },
+    {
+     "n": "d5",
+     "mean": 15.2,
+     "sd": 35.2,
+     "dark": 0.833,
+     "black": false,
+     "td": 1,
+     "s": 60157,
+     "v": 287
+    },
+    {
+     "n": "d6",
+     "mean": 24.8,
+     "sd": 39.1,
+     "dark": 0.69,
+     "black": false,
+     "td": 1,
+     "s": 84715,
+     "v": 131
+    },
+    {
+     "n": "d7",
+     "mean": 15.4,
+     "sd": 35.4,
+     "dark": 0.826,
+     "black": false,
+     "td": 0,
+     "s": 90425,
+     "v": 95
+    }
+   ],
+   "moved": 88123,
+   "vmax": 288,
+   "inTunnel": 7,
+   "minTunnelMean": 8.6,
+   "black": [
+    "start",
+    "d3"
+   ],
+   "errors": [],
+   "ratio": 0.28,
+   "dimStart": true
+  },
+  {
+   "id": "bologna-firenze",
+   "rnd": "webgl2",
+   "h": 23.5,
+   "season": "summer",
+   "weather": "fog",
+   "profile": "low",
+   "rep": 1,
+   "ok": true,
+   "backend": "webgl2",
+   "start": {
+    "n": "start",
+    "mean": 28.4,
+    "sd": 29.1,
+    "dark": 0.603,
+    "black": false,
+    "td": 1,
+    "s": 2302,
+    "v": 0
+   },
+   "drive": [
+    {
+     "n": "d1",
+     "mean": 28.6,
+     "sd": 29.3,
+     "dark": 0.593,
+     "black": false,
+     "td": 1,
+     "s": 2326,
+     "v": 4
+    },
+    {
+     "n": "d2",
+     "mean": 28.7,
+     "sd": 29.7,
+     "dark": 0.598,
+     "black": false,
+     "td": 1,
+     "s": 2329,
+     "v": 0
+    },
+    {
+     "n": "d3",
+     "mean": 28.7,
+     "sd": 29.6,
+     "dark": 0.598,
+     "black": false,
+     "td": 1,
+     "s": 2330,
+     "v": 0
+    },
+    {
+     "n": "d4",
+     "mean": 28.7,
+     "sd": 29.6,
+     "dark": 0.598,
+     "black": false,
+     "td": 1,
+     "s": 2330,
+     "v": 0
+    },
+    {
+     "n": "d5",
+     "mean": 28.7,
+     "sd": 29.6,
+     "dark": 0.598,
+     "black": false,
+     "td": 1,
+     "s": 2330,
+     "v": 0
+    },
+    {
+     "n": "d6",
+     "mean": 28.7,
+     "sd": 29.6,
+     "dark": 0.598,
+     "black": false,
+     "td": 1,
+     "s": 2330,
+     "v": 0
+    },
+    {
+     "n": "d7",
+     "mean": 28.7,
+     "sd": 29.6,
+     "dark": 0.598,
+     "black": false,
+     "td": 1,
+     "s": 2330,
+     "v": 0
+    },
+    {
+     "n": "d8",
+     "mean": 28.7,
+     "sd": 29.6,
+     "dark": 0.598,
+     "black": false,
+     "td": 1,
+     "s": 2330,
+     "v": 1
+    },
+    {
+     "n": "d9",
+     "mean": 26.9,
+     "sd": 27.8,
+     "dark": 0.623,
+     "black": false,
+     "td": 1,
+     "s": 2402,
+     "v": 35
+    },
+    {
+     "n": "d10",
+     "mean": 26.9,
+     "sd": 27.8,
+     "dark": 0.621,
+     "black": false,
+     "td": 1,
+     "s": 2609,
+     "v": 54
+    },
+    {
+     "n": "d11",
+     "mean": 27.4,
+     "sd": 28,
+     "dark": 0.61,
+     "black": false,
+     "td": 1,
+     "s": 2835,
+     "v": 54
+    },
+    {
+     "n": "d12",
+     "mean": 26.8,
+     "sd": 28.1,
+     "dark": 0.627,
+     "black": false,
+     "td": 1,
+     "s": 3110,
+     "v": 79
+    },
+    {
+     "n": "d13",
+     "mean": 27.8,
+     "sd": 28.6,
+     "dark": 0.619,
+     "black": false,
+     "td": 1,
+     "s": 3542,
+     "v": 106
+    },
+    {
+     "n": "d14",
+     "mean": 28.2,
+     "sd": 28.9,
+     "dark": 0.607,
+     "black": false,
+     "td": 1,
+     "s": 4091,
+     "v": 126
+    },
+    {
+     "n": "d15",
+     "mean": 27.9,
+     "sd": 28.8,
+     "dark": 0.611,
+     "black": false,
+     "td": 1,
+     "s": 4617,
+     "v": 114
+    },
+    {
+     "n": "d16",
+     "mean": 27.2,
+     "sd": 28.4,
+     "dark": 0.624,
+     "black": false,
+     "td": 1,
+     "s": 5125,
+     "v": 114
+    },
+    {
+     "n": "d17",
+     "mean": 28.5,
+     "sd": 29.4,
+     "dark": 0.596,
+     "black": false,
+     "td": 1,
+     "s": 5637,
+     "v": 98
+    },
+    {
+     "n": "d18",
+     "mean": 26.8,
+     "sd": 28.5,
+     "dark": 0.647,
+     "black": false,
+     "td": 1,
+     "s": 6134,
+     "v": 119
+    },
+    {
+     "n": "d19",
+     "mean": 27,
+     "sd": 28.8,
+     "dark": 0.645,
+     "black": false,
+     "td": 1,
+     "s": 6742,
+     "v": 143
+    },
+    {
+     "n": "d20",
+     "mean": 26.8,
+     "sd": 28.6,
+     "dark": 0.646,
+     "black": false,
+     "td": 1,
+     "s": 7483,
+     "v": 159
+    },
+    {
+     "n": "d21",
+     "mean": 27.3,
+     "sd": 29.2,
+     "dark": 0.634,
+     "black": false,
+     "td": 1,
+     "s": 8293,
+     "v": 170
+    },
+    {
+     "n": "d22",
+     "mean": 26.9,
+     "sd": 28.4,
+     "dark": 0.644,
+     "black": false,
+     "td": 1,
+     "s": 9131,
+     "v": 172
+    },
+    {
+     "n": "d23",
+     "mean": 26.9,
+     "sd": 28.7,
+     "dark": 0.648,
+     "black": false,
+     "td": 1,
+     "s": 9977,
+     "v": 177
+    },
+    {
+     "n": "d24",
+     "mean": 27.3,
+     "sd": 29.3,
+     "dark": 0.642,
+     "black": false,
+     "td": 1,
+     "s": 10913,
+     "v": 189
+    },
+    {
+     "n": "d25",
+     "mean": 26.4,
+     "sd": 28.6,
+     "dark": 0.652,
+     "black": false,
+     "td": 1,
+     "s": 11948,
+     "v": 199
+    }
+   ],
+   "moved": 9646,
+   "vmax": 199,
+   "inTunnel": 26,
+   "minTunnelMean": 26.4,
+   "black": [],
+   "errors": []
+  },
+  {
+   "id": "bologna-firenze",
+   "rnd": "webgpu",
+   "h": 23.5,
+   "season": "summer",
+   "weather": "fog",
+   "profile": "low",
+   "rep": 1,
+   "ok": false,
+   "backend": "webgpu",
+   "start": {
+    "n": "start",
+    "mean": 14.4,
+    "sd": 31.1,
+    "dark": 0.845,
+    "black": false,
+    "td": 1,
+    "s": 2302,
+    "v": 0
+   },
+   "drive": [
+    {
+     "n": "d1",
+     "mean": 20.2,
+     "sd": 35.1,
+     "dark": 0.795,
+     "black": false,
+     "td": 1,
+     "s": 2330,
+     "v": 0
+    },
+    {
+     "n": "d2",
+     "mean": 21.2,
+     "sd": 35.8,
+     "dark": 0.79,
+     "black": false,
+     "td": 1,
+     "s": 4179,
+     "v": 124
+    },
+    {
+     "n": "d3",
+     "mean": 22.3,
+     "sd": 37.2,
+     "dark": 0.778,
+     "black": false,
+     "td": 1,
+     "s": 6652,
+     "v": 139
+    },
+    {
+     "n": "d4",
+     "mean": 21.6,
+     "sd": 36.2,
+     "dark": 0.786,
+     "black": false,
+     "td": 1,
+     "s": 9888,
+     "v": 176
+    },
+    {
+     "n": "d5",
+     "mean": 22.4,
+     "sd": 37,
+     "dark": 0.781,
+     "black": false,
+     "td": 1,
+     "s": 15516,
+     "v": 224
+    },
+    {
+     "n": "d6",
+     "mean": 21,
+     "sd": 35.7,
+     "dark": 0.798,
+     "black": false,
+     "td": 0.12,
+     "s": 19838,
+     "v": 242
+    },
+    {
+     "n": "d7",
+     "mean": 22.5,
+     "sd": 36.8,
+     "dark": 0.78,
+     "black": false,
+     "td": 1,
+     "s": 27590,
+     "v": 276
+    },
+    {
+     "n": "d8",
+     "mean": 22.3,
+     "sd": 36.3,
+     "dark": 0.778,
+     "black": false,
+     "td": 0.93,
+     "s": 35105,
+     "v": 234
+    },
+    {
+     "n": "d9",
+     "mean": 22,
+     "sd": 36.5,
+     "dark": 0.782,
+     "black": false,
+     "td": 1,
+     "s": 38459,
+     "v": 245
+    },
+    {
+     "n": "d10",
+     "mean": 21.9,
+     "sd": 36.3,
+     "dark": 0.781,
+     "black": false,
+     "td": 1,
+     "s": 42251,
+     "v": 274
+    },
+    {
+     "n": "d11",
+     "mean": 39.2,
+     "sd": 46.3,
+     "dark": 0.508,
+     "black": false,
+     "td": 1,
+     "s": 50347,
+     "v": 294
+    },
+    {
+     "n": "d12",
+     "mean": 21.2,
+     "sd": 35.8,
+     "dark": 0.789,
+     "black": false,
+     "td": 1,
+     "s": 58357,
+     "v": 274
+    },
+    {
+     "n": "d13",
+     "mean": 52.4,
+     "sd": 48,
+     "dark": 0.442,
+     "black": false,
+     "td": 0.01,
+     "s": 67831,
+     "v": 254
+    },
+    {
+     "n": "d14",
+     "mean": 22.1,
+     "sd": 36.2,
+     "dark": 0.782,
+     "black": false,
+     "td": 1,
+     "s": 75609,
+     "v": 294
+    },
+    {
+     "n": "d15",
+     "mean": 22.2,
+     "sd": 36.1,
+     "dark": 0.781,
+     "black": false,
+     "td": 1,
+     "s": 80005,
+     "v": 281
+    },
+    {
+     "n": "d16",
+     "mean": 22.2,
+     "sd": 36.1,
+     "dark": 0.778,
+     "black": false,
+     "td": 1,
+     "s": 85463,
+     "v": 112
+    },
+    {
+     "n": "d17",
+     "mean": 22.4,
+     "sd": 36.2,
+     "dark": 0.779,
+     "black": false,
+     "td": 1,
+     "s": 87076,
+     "v": 74
+    },
+    {
+     "n": "d18",
+     "mean": 63,
+     "sd": 50.5,
+     "dark": 0.394,
+     "black": false,
+     "td": 0,
+     "s": 89893,
+     "v": 95
+    }
+   ],
+   "moved": 87591,
+   "vmax": 294,
+   "inTunnel": 16,
+   "minTunnelMean": 14.4,
+   "black": [],
+   "errors": [],
+   "ratio": 0.51,
+   "dimStart": true
+  },
+  {
+   "id": "bologna-firenze",
+   "rnd": "webgpu",
+   "h": 23.5,
+   "season": "summer",
+   "weather": "fog",
+   "profile": "low",
+   "rep": 2,
+   "ok": false,
+   "backend": "webgpu",
+   "start": {
+    "n": "start",
+    "mean": 14.4,
+    "sd": 31.1,
+    "dark": 0.845,
+    "black": false,
+    "td": 1,
+    "s": 2302,
+    "v": 0
+   },
+   "drive": [
+    {
+     "n": "d1",
+     "mean": 19.5,
+     "sd": 34.7,
+     "dark": 0.8,
+     "black": false,
+     "td": 1,
+     "s": 2330,
+     "v": 0
+    },
+    {
+     "n": "d2",
+     "mean": 20.9,
+     "sd": 35.6,
+     "dark": 0.788,
+     "black": false,
+     "td": 1,
+     "s": 2949,
+     "v": 64
+    },
+    {
+     "n": "d3",
+     "mean": 21.3,
+     "sd": 35.7,
+     "dark": 0.786,
+     "black": false,
+     "td": 1,
+     "s": 5569,
+     "v": 103
+    },
+    {
+     "n": "d4",
+     "mean": 21.7,
+     "sd": 35.9,
+     "dark": 0.785,
+     "black": false,
+     "td": 1,
+     "s": 9781,
+     "v": 175
+    },
+    {
+     "n": "d5",
+     "mean": 22.1,
+     "sd": 36,
+     "dark": 0.78,
+     "black": false,
+     "td": 1,
+     "s": 13462,
+     "v": 211
+    },
+    {
+     "n": "d6",
+     "mean": 22.1,
+     "sd": 36.2,
+     "dark": 0.782,
+     "black": false,
+     "td": 1,
+     "s": 16986,
+     "v": 231
+    },
+    {
+     "n": "d7",
+     "mean": 22.1,
+     "sd": 36.4,
+     "dark": 0.783,
+     "black": false,
+     "td": 1,
+     "s": 24343,
+     "v": 274
+    },
+    {
+     "n": "d8",
+     "mean": 20.5,
+     "sd": 35.3,
+     "dark": 0.795,
+     "black": false,
+     "td": 1,
+     "s": 29057,
+     "v": 276
+    },
+    {
+     "n": "d9",
+     "mean": 27.6,
+     "sd": 35.9,
+     "dark": 0.71,
+     "black": false,
+     "td": 0.99,
+     "s": 35629,
+     "v": 224
+    },
+    {
+     "n": "d10",
+     "mean": 22.1,
+     "sd": 36.6,
+     "dark": 0.784,
+     "black": false,
+     "td": 1,
+     "s": 42754,
+     "v": 277
+    },
+    {
+     "n": "d11",
+     "mean": 22.4,
+     "sd": 37.3,
+     "dark": 0.783,
+     "black": false,
+     "td": 1,
+     "s": 47523,
+     "v": 280
+    },
+    {
+     "n": "d12",
+     "mean": 22.7,
+     "sd": 37.1,
+     "dark": 0.777,
+     "black": false,
+     "td": 1,
+     "s": 56494,
+     "v": 294
+    },
+    {
+     "n": "d13",
+     "mean": 22.6,
+     "sd": 36.8,
+     "dark": 0.778,
+     "black": false,
+     "td": 1,
+     "s": 62566,
+     "v": 294
+    },
+    {
+     "n": "d14",
+     "mean": 64,
+     "sd": 50.5,
+     "dark": 0.39,
+     "black": false,
+     "td": 0.99,
+     "s": 70368,
+     "v": 282
+    },
+    {
+     "n": "d15",
+     "mean": 21.4,
+     "sd": 36.2,
+     "dark": 0.788,
+     "black": false,
+     "td": 1,
+     "s": 80311,
+     "v": 267
+    },
+    {
+     "n": "d16",
+     "mean": 21.6,
+     "sd": 35.9,
+     "dark": 0.786,
+     "black": false,
+     "td": 1,
+     "s": 85817,
+     "v": 93
+    },
+    {
+     "n": "d17",
+     "mean": 22,
+     "sd": 36,
+     "dark": 0.782,
+     "black": false,
+     "td": 1,
+     "s": 86824,
+     "v": 74
+    },
+    {
+     "n": "d18",
+     "mean": 64.8,
+     "sd": 52.2,
+     "dark": 0.379,
+     "black": false,
+     "td": 0,
+     "s": 89781,
+     "v": 95
+    }
+   ],
+   "moved": 87479,
+   "vmax": 294,
+   "inTunnel": 18,
+   "minTunnelMean": 14.4,
+   "black": [],
+   "errors": [],
+   "ratio": 0.51,
+   "dimStart": true
+  },
+  {
+   "id": "bologna-firenze",
+   "rnd": "webgl2",
+   "h": 8,
+   "season": "winter",
+   "weather": "snow",
+   "profile": "medium",
+   "rep": 1,
+   "ok": true,
+   "backend": "webgl2",
+   "start": {
+    "n": "start",
+    "mean": 32.6,
+    "sd": 33.5,
+    "dark": 0.559,
+    "black": false,
+    "td": 1,
+    "s": 2302,
+    "v": 0
+   },
+   "drive": [
+    {
+     "n": "d1",
+     "mean": 33.3,
+     "sd": 34,
+     "dark": 0.532,
+     "black": false,
+     "td": 1,
+     "s": 2320,
+     "v": 4
+    },
+    {
+     "n": "d2",
+     "mean": 32.9,
+     "sd": 33.4,
+     "dark": 0.538,
+     "black": false,
+     "td": 1,
+     "s": 2329,
+     "v": 1
+    },
+    {
+     "n": "d3",
+     "mean": 33.1,
+     "sd": 33.7,
+     "dark": 0.534,
+     "black": false,
+     "td": 1,
+     "s": 2330,
+     "v": 0
+    },
+    {
+     "n": "d4",
+     "mean": 33,
+     "sd": 33.7,
+     "dark": 0.534,
+     "black": false,
+     "td": 1,
+     "s": 2330,
+     "v": 0
+    },
+    {
+     "n": "d5",
+     "mean": 33,
+     "sd": 33.7,
+     "dark": 0.534,
+     "black": false,
+     "td": 1,
+     "s": 2330,
+     "v": 0
+    },
+    {
+     "n": "d6",
+     "mean": 33,
+     "sd": 33.7,
+     "dark": 0.535,
+     "black": false,
+     "td": 1,
+     "s": 2330,
+     "v": 0
+    },
+    {
+     "n": "d7",
+     "mean": 33,
+     "sd": 33.7,
+     "dark": 0.535,
+     "black": false,
+     "td": 1,
+     "s": 2330,
+     "v": 0
+    },
+    {
+     "n": "d8",
+     "mean": 33,
+     "sd": 33.7,
+     "dark": 0.535,
+     "black": false,
+     "td": 1,
+     "s": 2330,
+     "v": 0
+    },
+    {
+     "n": "d9",
+     "mean": 33,
+     "sd": 33.7,
+     "dark": 0.535,
+     "black": false,
+     "td": 1,
+     "s": 2330,
+     "v": 0
+    },
+    {
+     "n": "d10",
+     "mean": 33.1,
+     "sd": 33.7,
+     "dark": 0.534,
+     "black": false,
+     "td": 1,
+     "s": 2330,
+     "v": 0
+    },
+    {
+     "n": "d11",
+     "mean": 32.9,
+     "sd": 33.7,
+     "dark": 0.541,
+     "black": false,
+     "td": 1,
+     "s": 2330,
+     "v": 0
+    },
+    {
+     "n": "d12",
+     "mean": 32.9,
+     "sd": 33.7,
+     "dark": 0.541,
+     "black": false,
+     "td": 1,
+     "s": 2330,
+     "v": 0
+    },
+    {
+     "n": "d13",
+     "mean": 31.6,
+     "sd": 32.5,
+     "dark": 0.56,
+     "black": false,
+     "td": 1,
+     "s": 2343,
+     "v": 15
+    },
+    {
+     "n": "d14",
+     "mean": 31.6,
+     "sd": 32.2,
+     "dark": 0.557,
+     "black": false,
+     "td": 1,
+     "s": 2414,
+     "v": 38
+    },
+    {
+     "n": "d15",
+     "mean": 31.4,
+     "sd": 32.4,
+     "dark": 0.559,
+     "black": false,
+     "td": 1,
+     "s": 2554,
+     "v": 54
+    },
+    {
+     "n": "d16",
+     "mean": 31.2,
+     "sd": 32,
+     "dark": 0.562,
+     "black": false,
+     "td": 1,
+     "s": 2698,
+     "v": 54
+    },
+    {
+     "n": "d17",
+     "mean": 31.7,
+     "sd": 32.3,
+     "dark": 0.559,
+     "black": false,
+     "td": 1,
+     "s": 2852,
+     "v": 54
+    },
+    {
+     "n": "d18",
+     "mean": 32.3,
+     "sd": 33,
+     "dark": 0.549,
+     "black": false,
+     "td": 1,
+     "s": 3017,
+     "v": 70
+    },
+    {
+     "n": "d19",
+     "mean": 32.4,
+     "sd": 33,
+     "dark": 0.551,
+     "black": false,
+     "td": 1,
+     "s": 3268,
+     "v": 90
+    },
+    {
+     "n": "d20",
+     "mean": 32,
+     "sd": 33,
+     "dark": 0.56,
+     "black": false,
+     "td": 1,
+     "s": 3573,
+     "v": 107
+    },
+    {
+     "n": "d21",
+     "mean": 31.9,
+     "sd": 32.6,
+     "dark": 0.558,
+     "black": false,
+     "td": 1,
+     "s": 3932,
+     "v": 123
+    },
+    {
+     "n": "d22",
+     "mean": 32.8,
+     "sd": 32.9,
+     "dark": 0.541,
+     "black": false,
+     "td": 1,
+     "s": 4262,
+     "v": 120
+    },
+    {
+     "n": "d23",
+     "mean": 32.2,
+     "sd": 32.8,
+     "dark": 0.552,
+     "black": false,
+     "td": 1,
+     "s": 4622,
+     "v": 115
+    },
+    {
+     "n": "d24",
+     "mean": 31.7,
+     "sd": 32.4,
+     "dark": 0.557,
+     "black": false,
+     "td": 1,
+     "s": 4978,
+     "v": 114
+    },
+    {
+     "n": "d25",
+     "mean": 34.5,
+     "sd": 34,
+     "dark": 0.511,
+     "black": false,
+     "td": 1,
+     "s": 5274,
+     "v": 105
+    }
+   ],
+   "moved": 2972,
+   "vmax": 123,
+   "inTunnel": 26,
+   "minTunnelMean": 31.2,
+   "black": [],
+   "errors": []
+  },
+  {
+   "id": "bologna-firenze",
+   "rnd": "webgpu",
+   "h": 8,
+   "season": "winter",
+   "weather": "snow",
+   "profile": "medium",
+   "rep": 1,
+   "ok": false,
+   "backend": "webgpu",
+   "start": {
+    "n": "start",
+    "mean": 15.5,
+    "sd": 31.8,
+    "dark": 0.836,
+    "black": false,
+    "td": 1,
+    "s": 2302,
+    "v": 0
+   },
+   "drive": [
+    {
+     "n": "d1",
+     "mean": 21.2,
+     "sd": 35.2,
+     "dark": 0.784,
+     "black": false,
+     "td": 1,
+     "s": 4333,
+     "v": 117
+    },
+    {
+     "n": "d2",
+     "mean": 22.4,
+     "sd": 37.3,
+     "dark": 0.772,
+     "black": false,
+     "td": 1,
+     "s": 6513,
+     "v": 0
+    },
+    {
+     "n": "d3",
+     "mean": 23.1,
+     "sd": 36.9,
+     "dark": 0.768,
+     "black": false,
+     "td": 1,
+     "s": 8696,
+     "v": 150
+    },
+    {
+     "n": "d4",
+     "mean": 22.8,
+     "sd": 36.5,
+     "dark": 0.776,
+     "black": false,
+     "td": 1,
+     "s": 16295,
+     "v": 223
+    },
+    {
+     "n": "d5",
+     "mean": 27,
+     "sd": 39.2,
+     "dark": 0.7,
+     "black": false,
+     "td": 1,
+     "s": 27089,
+     "v": 271
+    },
+    {
+     "n": "d6",
+     "mean": 24.6,
+     "sd": 36.9,
+     "dark": 0.751,
+     "black": false,
+     "td": 1,
+     "s": 38378,
+     "v": 245
+    },
+    {
+     "n": "d7",
+     "mean": 24.6,
+     "sd": 36.6,
+     "dark": 0.75,
+     "black": false,
+     "td": 0.98,
+     "s": 49677,
+     "v": 294
+    },
+    {
+     "n": "d8",
+     "mean": 24.9,
+     "sd": 36.6,
+     "dark": 0.748,
+     "black": false,
+     "td": 1,
+     "s": 61876,
+     "v": 293
+    },
+    {
+     "n": "d9",
+     "mean": 78,
+     "sd": 52,
+     "dark": 0.165,
+     "black": false,
+     "td": 1,
+     "s": 74283,
+     "v": 294
+    },
+    {
+     "n": "d10",
+     "mean": 24.4,
+     "sd": 36,
+     "dark": 0.75,
+     "black": false,
+     "td": 1,
+     "s": 83622,
+     "v": 162
+    },
+    {
+     "n": "d11",
+     "mean": 26.3,
+     "sd": 38.2,
+     "dark": 0.725,
+     "black": false,
+     "td": 1,
+     "s": 87161,
+     "v": 74
+    },
+    {
+     "n": "d12",
+     "mean": 76.8,
+     "sd": 53.8,
+     "dark": 0.205,
+     "black": false,
+     "td": 0,
+     "s": 87962,
+     "v": 0
+    }
+   ],
+   "moved": 85660,
+   "vmax": 294,
+   "inTunnel": 12,
+   "minTunnelMean": 15.5,
+   "black": [],
+   "errors": [],
+   "ratio": 0.48,
+   "dimStart": true
+  },
+  {
+   "id": "bologna-firenze",
+   "rnd": "webgpu",
+   "h": 8,
+   "season": "winter",
+   "weather": "snow",
+   "profile": "medium",
+   "rep": 2,
+   "ok": false,
+   "backend": "webgpu",
+   "start": {
+    "n": "start",
+    "mean": 15.5,
+    "sd": 31.8,
+    "dark": 0.836,
+    "black": false,
+    "td": 1,
+    "s": 2302,
+    "v": 0
+   },
+   "drive": [
+    {
+     "n": "d1",
+     "mean": 21.5,
+     "sd": 35.6,
+     "dark": 0.781,
+     "black": false,
+     "td": 1,
+     "s": 4234,
+     "v": 121
+    },
+    {
+     "n": "d2",
+     "mean": 23.3,
+     "sd": 38.9,
+     "dark": 0.767,
+     "black": false,
+     "td": 1,
+     "s": 6514,
+     "v": 0
+    },
+    {
+     "n": "d3",
+     "mean": 22.5,
+     "sd": 35.5,
+     "dark": 0.771,
+     "black": false,
+     "td": 1,
+     "s": 8887,
+     "v": 154
+    },
+    {
+     "n": "d4",
+     "mean": 23.2,
+     "sd": 35.8,
+     "dark": 0.763,
+     "black": false,
+     "td": 1,
+     "s": 18449,
+     "v": 233
+    },
+    {
+     "n": "d5",
+     "mean": 25.3,
+     "sd": 37.6,
+     "dark": 0.736,
+     "black": false,
+     "td": 1,
+     "s": 30502,
+     "v": 273
+    },
+    {
+     "n": "d6",
+     "mean": 24.8,
+     "sd": 37.1,
+     "dark": 0.739,
+     "black": false,
+     "td": 1,
+     "s": 41083,
+     "v": 267
+    },
+    {
+     "n": "d7",
+     "mean": 64,
+     "sd": 49.2,
+     "dark": 0.273,
+     "black": false,
+     "td": 1,
+     "s": 53197,
+     "v": 294
+    },
+    {
+     "n": "d8",
+     "mean": 24.8,
+     "sd": 36.5,
+     "dark": 0.746,
+     "black": false,
+     "td": 1,
+     "s": 60129,
+     "v": 286
+    },
+    {
+     "n": "d9",
+     "mean": 55.3,
+     "sd": 48.4,
+     "dark": 0.183,
+     "black": false,
+     "td": 1,
+     "s": 73679,
+     "v": 294
+    },
+    {
+     "n": "d10",
+     "mean": 24.6,
+     "sd": 36.3,
+     "dark": 0.752,
+     "black": false,
+     "td": 1,
+     "s": 83151,
+     "v": 174
+    },
+    {
+     "n": "d11",
+     "mean": 25,
+     "sd": 36,
+     "dark": 0.733,
+     "black": false,
+     "td": 1,
+     "s": 87083,
+     "v": 74
+    },
+    {
+     "n": "d12",
+     "mean": 76.4,
+     "sd": 53.6,
+     "dark": 0.206,
+     "black": false,
+     "td": 0,
+     "s": 87962,
+     "v": 0
+    }
+   ],
+   "moved": 85660,
+   "vmax": 294,
+   "inTunnel": 12,
+   "minTunnelMean": 15.5,
+   "black": [],
+   "errors": [],
+   "ratio": 0.48,
+   "dimStart": true
+  },
+  {
+   "id": "bologna-firenze",
+   "rnd": "webgl2",
+   "h": 15,
+   "season": "spring",
+   "weather": "storm",
+   "profile": "verylow",
+   "rep": 1,
+   "ok": true,
+   "backend": "webgl2",
+   "start": {
+    "n": "start",
+    "mean": 34,
+    "sd": 29.1,
+    "dark": 0.482,
+    "black": false,
+    "td": 1,
+    "s": 2302,
+    "v": 0
+   },
+   "drive": [
+    {
+     "n": "d1",
+     "mean": 33.6,
+     "sd": 28.7,
+     "dark": 0.487,
+     "black": false,
+     "td": 1,
+     "s": 2329,
+     "v": 1
+    },
+    {
+     "n": "d2",
+     "mean": 33.8,
+     "sd": 29,
+     "dark": 0.471,
+     "black": false,
+     "td": 1,
+     "s": 2330,
+     "v": 0
+    },
+    {
+     "n": "d3",
+     "mean": 33.8,
+     "sd": 29,
+     "dark": 0.471,
+     "black": false,
+     "td": 1,
+     "s": 2330,
+     "v": 0
+    },
+    {
+     "n": "d4",
+     "mean": 33.8,
+     "sd": 29,
+     "dark": 0.471,
+     "black": false,
+     "td": 1,
+     "s": 2330,
+     "v": 0
+    },
+    {
+     "n": "d5",
+     "mean": 33.8,
+     "sd": 29.1,
+     "dark": 0.471,
+     "black": false,
+     "td": 1,
+     "s": 2330,
+     "v": 0
+    },
+    {
+     "n": "d6",
+     "mean": 33.6,
+     "sd": 29.1,
+     "dark": 0.485,
+     "black": false,
+     "td": 1,
+     "s": 2330,
+     "v": 0
+    },
+    {
+     "n": "d7",
+     "mean": 32.1,
+     "sd": 27.4,
+     "dark": 0.506,
+     "black": false,
+     "td": 1,
+     "s": 2388,
+     "v": 31
+    },
+    {
+     "n": "d8",
+     "mean": 31.9,
+     "sd": 27.4,
+     "dark": 0.498,
+     "black": false,
+     "td": 1,
+     "s": 2596,
+     "v": 54
+    },
+    {
+     "n": "d9",
+     "mean": 32.9,
+     "sd": 28.1,
+     "dark": 0.495,
+     "black": false,
+     "td": 1,
+     "s": 2908,
+     "v": 59
+    },
+    {
+     "n": "d10",
+     "mean": 32.6,
+     "sd": 27.8,
+     "dark": 0.502,
+     "black": false,
+     "td": 1,
+     "s": 3379,
+     "v": 95
+    },
+    {
+     "n": "d11",
+     "mean": 33.5,
+     "sd": 28.7,
+     "dark": 0.502,
+     "black": false,
+     "td": 1,
+     "s": 4052,
+     "v": 126
+    },
+    {
+     "n": "d12",
+     "mean": 32.4,
+     "sd": 27.8,
+     "dark": 0.504,
+     "black": false,
+     "td": 1,
+     "s": 4733,
+     "v": 115
+    },
+    {
+     "n": "d13",
+     "mean": 35,
+     "sd": 29.7,
+     "dark": 0.48,
+     "black": false,
+     "td": 1,
+     "s": 5328,
+     "v": 102
+    },
+    {
+     "n": "d14",
+     "mean": 35.2,
+     "sd": 30.1,
+     "dark": 0.479,
+     "black": false,
+     "td": 1,
+     "s": 5772,
+     "v": 79
+    },
+    {
+     "n": "d15",
+     "mean": 33.3,
+     "sd": 28.6,
+     "dark": 0.504,
+     "black": false,
+     "td": 1,
+     "s": 6154,
+     "v": 53
+    },
+    {
+     "n": "d16",
+     "mean": 34.3,
+     "sd": 29.6,
+     "dark": 0.494,
+     "black": false,
+     "td": 1,
+     "s": 6392,
+     "v": 30
+    },
+    {
+     "n": "d17",
+     "mean": 34.2,
+     "sd": 29.9,
+     "dark": 0.503,
+     "black": false,
+     "td": 1,
+     "s": 6502,
+     "v": 10
+    },
+    {
+     "n": "d18",
+     "mean": 32.9,
+     "sd": 28.6,
+     "dark": 0.501,
+     "black": false,
+     "td": 1,
+     "s": 6514,
+     "v": 0
+    },
+    {
+     "n": "d19",
+     "mean": 32.9,
+     "sd": 28.6,
+     "dark": 0.501,
+     "black": false,
+     "td": 1,
+     "s": 6514,
+     "v": 0
+    },
+    {
+     "n": "d20",
+     "mean": 32.9,
+     "sd": 28.6,
+     "dark": 0.501,
+     "black": false,
+     "td": 1,
+     "s": 6514,
+     "v": 0
+    },
+    {
+     "n": "d21",
+     "mean": 32.9,
+     "sd": 28.6,
+     "dark": 0.501,
+     "black": false,
+     "td": 1,
+     "s": 6514,
+     "v": 0
+    },
+    {
+     "n": "d22",
+     "mean": 32.9,
+     "sd": 28.6,
+     "dark": 0.501,
+     "black": false,
+     "td": 1,
+     "s": 6514,
+     "v": 0
+    },
+    {
+     "n": "d23",
+     "mean": 32.9,
+     "sd": 28.6,
+     "dark": 0.501,
+     "black": false,
+     "td": 1,
+     "s": 6514,
+     "v": 0
+    },
+    {
+     "n": "d24",
+     "mean": 32.9,
+     "sd": 28.5,
+     "dark": 0.501,
+     "black": false,
+     "td": 1,
+     "s": 6514,
+     "v": 1
+    },
+    {
+     "n": "d25",
+     "mean": 32.1,
+     "sd": 27.7,
+     "dark": 0.513,
+     "black": false,
+     "td": 1,
+     "s": 6617,
+     "v": 42
+    }
+   ],
+   "moved": 4315,
+   "vmax": 126,
+   "inTunnel": 26,
+   "minTunnelMean": 31.9,
+   "black": [],
+   "errors": []
+  },
+  {
+   "id": "bologna-firenze",
+   "rnd": "webgpu",
+   "h": 15,
+   "season": "spring",
+   "weather": "storm",
+   "profile": "verylow",
+   "rep": 1,
+   "ok": false,
+   "backend": "webgpu",
+   "start": {
+    "n": "start",
+    "mean": 20.1,
+    "sd": 32.3,
+    "dark": 0.807,
+    "black": false,
+    "td": 1,
+    "s": 2302,
+    "v": 0
+   },
+   "drive": [
+    {
+     "n": "d1",
+     "mean": 29.2,
+     "sd": 36.4,
+     "dark": 0.581,
+     "black": false,
+     "td": 1,
+     "s": 2330,
+     "v": 0
+    },
+    {
+     "n": "d2",
+     "mean": 30.7,
+     "sd": 37.5,
+     "dark": 0.541,
+     "black": false,
+     "td": 1,
+     "s": 3055,
+     "v": 74
+    },
+    {
+     "n": "d3",
+     "mean": 30.5,
+     "sd": 37.2,
+     "dark": 0.539,
+     "black": false,
+     "td": 1,
+     "s": 5917,
+     "v": 70
+    },
+    {
+     "n": "d4",
+     "mean": 31.2,
+     "sd": 37.7,
+     "dark": 0.524,
+     "black": false,
+     "td": 1,
+     "s": 6513,
+     "v": 0
+    },
+    {
+     "n": "d5",
+     "mean": 31.3,
+     "sd": 37.7,
+     "dark": 0.522,
+     "black": false,
+     "td": 1,
+     "s": 6513,
+     "v": 0
+    },
+    {
+     "n": "d6",
+     "mean": 30.8,
+     "sd": 37.1,
+     "dark": 0.527,
+     "black": false,
+     "td": 1,
+     "s": 8596,
+     "v": 146
+    },
+    {
+     "n": "d7",
+     "mean": 30.7,
+     "sd": 37.3,
+     "dark": 0.534,
+     "black": false,
+     "td": 1,
+     "s": 10972,
+     "v": 152
+    },
+    {
+     "n": "d8",
+     "mean": 31.3,
+     "sd": 38.2,
+     "dark": 0.539,
+     "black": false,
+     "td": 1,
+     "s": 13856,
+     "v": 152
+    },
+    {
+     "n": "d9",
+     "mean": 31.3,
+     "sd": 37.7,
+     "dark": 0.518,
+     "black": false,
+     "td": 1,
+     "s": 18074,
+     "v": 152
+    },
+    {
+     "n": "d10",
+     "mean": 28.1,
+     "sd": 36.2,
+     "dark": 0.611,
+     "black": false,
+     "td": 1,
+     "s": 21756,
+     "v": 154
+    },
+    {
+     "n": "d11",
+     "mean": 29.6,
+     "sd": 37.2,
+     "dark": 0.566,
+     "black": false,
+     "td": 1,
+     "s": 25724,
+     "v": 152
+    },
+    {
+     "n": "d12",
+     "mean": 31.6,
+     "sd": 38.9,
+     "dark": 0.534,
+     "black": false,
+     "td": 1,
+     "s": 29706,
+     "v": 152
+    },
+    {
+     "n": "d13",
+     "mean": 31.6,
+     "sd": 38.4,
+     "dark": 0.529,
+     "black": false,
+     "td": 1,
+     "s": 33506,
+     "v": 152
+    },
+    {
+     "n": "d14",
+     "mean": 34,
+     "sd": 38.2,
+     "dark": 0.479,
+     "black": false,
+     "td": 0.99,
+     "s": 35342,
+     "v": 154
+    },
+    {
+     "n": "d15",
+     "mean": 31.5,
+     "sd": 37.8,
+     "dark": 0.522,
+     "black": false,
+     "td": 1,
+     "s": 38249,
+     "v": 155
+    },
+    {
+     "n": "d16",
+     "mean": 31.1,
+     "sd": 37.3,
+     "dark": 0.538,
+     "black": false,
+     "td": 1,
+     "s": 40848,
+     "v": 156
+    },
+    {
+     "n": "d17",
+     "mean": 31.3,
+     "sd": 37.5,
+     "dark": 0.528,
+     "black": false,
+     "td": 1,
+     "s": 44481,
+     "v": 156
+    },
+    {
+     "n": "d18",
+     "mean": 31.9,
+     "sd": 38.4,
+     "dark": 0.52,
+     "black": false,
+     "td": 1,
+     "s": 46750,
+     "v": 155
+    },
+    {
+     "n": "d19",
+     "mean": 51.2,
+     "sd": 43.3,
+     "dark": 0.178,
+     "black": false,
+     "td": 0.98,
+     "s": 49296,
+     "v": 154
+    },
+    {
+     "n": "d20",
+     "mean": 29.4,
+     "sd": 36.9,
+     "dark": 0.557,
+     "black": false,
+     "td": 1,
+     "s": 52855,
+     "v": 154
+    },
+    {
+     "n": "d21",
+     "mean": 30.3,
+     "sd": 37.6,
+     "dark": 0.551,
+     "black": false,
+     "td": 1,
+     "s": 54642,
+     "v": 154
+    },
+    {
+     "n": "d22",
+     "mean": 30.6,
+     "sd": 37.4,
+     "dark": 0.545,
+     "black": false,
+     "td": 1,
+     "s": 58868,
+     "v": 154
+    },
+    {
+     "n": "d23",
+     "mean": 30.9,
+     "sd": 37.6,
+     "dark": 0.532,
+     "black": false,
+     "td": 1,
+     "s": 60483,
+     "v": 154
+    },
+    {
+     "n": "d24",
+     "mean": 31,
+     "sd": 37.6,
+     "dark": 0.528,
+     "black": false,
+     "td": 1,
+     "s": 63396,
+     "v": 154
+    },
+    {
+     "n": "d25",
+     "mean": 132.1,
+     "sd": 70.9,
+     "dark": 0.046,
+     "black": false,
+     "td": 0,
+     "s": 65228,
+     "v": 154
+    }
+   ],
+   "moved": 62926,
+   "vmax": 156,
+   "inTunnel": 25,
+   "minTunnelMean": 20.1,
+   "black": [],
+   "errors": [],
+   "ratio": 0.59,
+   "dimStart": true
+  },
+  {
+   "id": "bologna-firenze",
+   "rnd": "webgpu",
+   "h": 15,
+   "season": "spring",
+   "weather": "storm",
+   "profile": "verylow",
+   "rep": 2,
+   "ok": false,
+   "backend": "webgpu",
+   "start": {
+    "n": "start",
+    "mean": 20.1,
+    "sd": 32.3,
+    "dark": 0.807,
+    "black": false,
+    "td": 1,
+    "s": 2302,
+    "v": 0
+   },
+   "drive": [
+    {
+     "n": "d1",
+     "mean": 28.1,
+     "sd": 35.9,
+     "dark": 0.621,
+     "black": false,
+     "td": 1,
+     "s": 2330,
+     "v": 0
+    },
+    {
+     "n": "d2",
+     "mean": 29.4,
+     "sd": 36.8,
+     "dark": 0.579,
+     "black": false,
+     "td": 1,
+     "s": 2996,
+     "v": 68
+    },
+    {
+     "n": "d3",
+     "mean": 30.3,
+     "sd": 37.6,
+     "dark": 0.55,
+     "black": false,
+     "td": 1,
+     "s": 6348,
+     "v": 35
+    },
+    {
+     "n": "d4",
+     "mean": 30.8,
+     "sd": 37.6,
+     "dark": 0.533,
+     "black": false,
+     "td": 1,
+     "s": 6513,
+     "v": 0
+    },
+    {
+     "n": "d5",
+     "mean": 31,
+     "sd": 37.8,
+     "dark": 0.543,
+     "black": false,
+     "td": 1,
+     "s": 7591,
+     "v": 118
+    },
+    {
+     "n": "d6",
+     "mean": 30.6,
+     "sd": 37.8,
+     "dark": 0.538,
+     "black": false,
+     "td": 1,
+     "s": 12259,
+     "v": 152
+    },
+    {
+     "n": "d7",
+     "mean": 30.8,
+     "sd": 37.6,
+     "dark": 0.534,
+     "black": false,
+     "td": 1,
+     "s": 15504,
+     "v": 152
+    },
+    {
+     "n": "d8",
+     "mean": 96.2,
+     "sd": 68.1,
+     "dark": 0.165,
+     "black": false,
+     "td": 0,
+     "s": 20089,
+     "v": 152
+    }
+   ],
+   "moved": 17787,
+   "vmax": 152,
+   "inTunnel": 8,
+   "minTunnelMean": 20.1,
+   "black": [],
+   "errors": [],
+   "ratio": 0.59,
+   "dimStart": true
+  },
+  {
+   "id": "praha-ceske-budejovice",
+   "rnd": "webgl2",
+   "h": 11,
+   "season": "summer",
+   "weather": "clear",
+   "profile": "high",
+   "rep": 1,
+   "ok": true,
+   "backend": "webgl2",
+   "start": {
+    "n": "start",
+    "mean": 36.8,
+    "sd": 33.2,
+    "dark": 0.436,
+    "black": false,
+    "td": 1,
+    "s": 2330,
+    "v": 0
+   },
+   "drive": [
+    {
+     "n": "d1",
+     "mean": 37.3,
+     "sd": 32.6,
+     "dark": 0.41,
+     "black": false,
+     "td": 1,
+     "s": 2357,
+     "v": 2
+    },
+    {
+     "n": "d2",
+     "mean": 37.1,
+     "sd": 33.4,
+     "dark": 0.419,
+     "black": false,
+     "td": 1,
+     "s": 2358,
+     "v": 0
+    },
+    {
+     "n": "d3",
+     "mean": 37.4,
+     "sd": 33.9,
+     "dark": 0.418,
+     "black": false,
+     "td": 1,
+     "s": 2358,
+     "v": 0
+    },
+    {
+     "n": "d4",
+     "mean": 37.4,
+     "sd": 33.9,
+     "dark": 0.416,
+     "black": false,
+     "td": 1,
+     "s": 2358,
+     "v": 0
+    },
+    {
+     "n": "d5",
+     "mean": 37.4,
+     "sd": 33.9,
+     "dark": 0.415,
+     "black": false,
+     "td": 1,
+     "s": 2358,
+     "v": 0
+    },
+    {
+     "n": "d6",
+     "mean": 37.4,
+     "sd": 33.9,
+     "dark": 0.416,
+     "black": false,
+     "td": 1,
+     "s": 2358,
+     "v": 0
+    },
+    {
+     "n": "d7",
+     "mean": 37.5,
+     "sd": 33.9,
+     "dark": 0.414,
+     "black": false,
+     "td": 1,
+     "s": 2358,
+     "v": 0
+    },
+    {
+     "n": "d8",
+     "mean": 37.4,
+     "sd": 33.9,
+     "dark": 0.414,
+     "black": false,
+     "td": 1,
+     "s": 2358,
+     "v": 0
+    },
+    {
+     "n": "d9",
+     "mean": 37.4,
+     "sd": 33.8,
+     "dark": 0.414,
+     "black": false,
+     "td": 1,
+     "s": 2358,
+     "v": 0
+    },
+    {
+     "n": "d10",
+     "mean": 37.3,
+     "sd": 33.8,
+     "dark": 0.415,
+     "black": false,
+     "td": 1,
+     "s": 2358,
+     "v": 0
+    },
+    {
+     "n": "d11",
+     "mean": 37.4,
+     "sd": 33.8,
+     "dark": 0.414,
+     "black": false,
+     "td": 1,
+     "s": 2358,
+     "v": 0
+    },
+    {
+     "n": "d12",
+     "mean": 37.4,
+     "sd": 33.9,
+     "dark": 0.417,
+     "black": false,
+     "td": 1,
+     "s": 2359,
+     "v": 4
+    },
+    {
+     "n": "d13",
+     "mean": 36.2,
+     "sd": 32.3,
+     "dark": 0.429,
+     "black": false,
+     "td": 1,
+     "s": 2417,
+     "v": 37
+    },
+    {
+     "n": "d14",
+     "mean": 35.9,
+     "sd": 31.8,
+     "dark": 0.448,
+     "black": false,
+     "td": 1,
+     "s": 2560,
+     "v": 54
+    },
+    {
+     "n": "d15",
+     "mean": 35.7,
+     "sd": 31.6,
+     "dark": 0.443,
+     "black": false,
+     "td": 1,
+     "s": 2703,
+     "v": 54
+    },
+    {
+     "n": "d16",
+     "mean": 36.2,
+     "sd": 32.4,
+     "dark": 0.437,
+     "black": false,
+     "td": 1,
+     "s": 2858,
+     "v": 54
+    },
+    {
+     "n": "d17",
+     "mean": 35.9,
+     "sd": 32.5,
+     "dark": 0.454,
+     "black": false,
+     "td": 1,
+     "s": 3012,
+     "v": 54
+    },
+    {
+     "n": "d18",
+     "mean": 35,
+     "sd": 32.3,
+     "dark": 0.464,
+     "black": false,
+     "td": 1,
+     "s": 3143,
+     "v": 54
+    },
+    {
+     "n": "d19",
+     "mean": 34.4,
+     "sd": 31.6,
+     "dark": 0.479,
+     "black": false,
+     "td": 1,
+     "s": 3277,
+     "v": 60
+    },
+    {
+     "n": "d20",
+     "mean": 34.3,
+     "sd": 31.1,
+     "dark": 0.481,
+     "black": false,
+     "td": 1,
+     "s": 3460,
+     "v": 73
+    },
+    {
+     "n": "d21",
+     "mean": 35,
+     "sd": 31.2,
+     "dark": 0.466,
+     "black": false,
+     "td": 1,
+     "s": 3656,
+     "v": 74
+    },
+    {
+     "n": "d22",
+     "mean": 35.1,
+     "sd": 32.4,
+     "dark": 0.473,
+     "black": false,
+     "td": 0.65,
+     "s": 3853,
+     "v": 74
+    },
+    {
+     "n": "d23",
+     "mean": 101.8,
+     "sd": 66.9,
+     "dark": 0.05,
+     "black": false,
+     "td": 0.02,
+     "s": 4049,
+     "v": 73
+    },
+    {
+     "n": "d24",
+     "mean": 96.7,
+     "sd": 63,
+     "dark": 0.05,
+     "black": false,
+     "td": 0,
+     "s": 4214,
+     "v": 62
+    }
+   ],
+   "moved": 1884,
+   "vmax": 74,
+   "inTunnel": 23,
+   "minTunnelMean": 34.3,
+   "black": [],
+   "errors": []
+  },
+  {
+   "id": "praha-ceske-budejovice",
+   "rnd": "webgpu",
+   "h": 11,
+   "season": "summer",
+   "weather": "clear",
+   "profile": "high",
+   "rep": 1,
+   "ok": false,
+   "backend": "webgpu",
+   "start": {
+    "n": "start",
+    "mean": 19.2,
+    "sd": 30.5,
+    "dark": 0.81,
+    "black": false,
+    "td": 1,
+    "s": 2330,
+    "v": 0
+   },
+   "drive": [
+    {
+     "n": "d1",
+     "mean": 29.2,
+     "sd": 35.8,
+     "dark": 0.569,
+     "black": false,
+     "td": 0,
+     "s": 4895,
+     "v": 0
+    },
+    {
+     "n": "d2",
+     "mean": 148.3,
+     "sd": 61,
+     "dark": 0.033,
+     "black": false,
+     "td": 0,
+     "s": 7246,
+     "v": 80
+    },
+    {
+     "n": "d3",
+     "mean": 141.8,
+     "sd": 62.6,
+     "dark": 0.033,
+     "black": false,
+     "td": 0,
+     "s": 11742,
+     "v": 36
+    },
+    {
+     "n": "d4",
+     "mean": 113.3,
+     "sd": 53.1,
+     "dark": 0.037,
+     "black": false,
+     "td": 0,
+     "s": 15068,
+     "v": 108
+    },
+    {
+     "n": "d5",
+     "mean": 133.4,
+     "sd": 65.5,
+     "dark": 0.039,
+     "black": false,
+     "td": 0,
+     "s": 19475,
+     "v": 49
+    },
+    {
+     "n": "d6",
+     "mean": 132.5,
+     "sd": 65.9,
+     "dark": 0.039,
+     "black": false,
+     "td": 0,
+     "s": 22001,
+     "v": 84
+    },
+    {
+     "n": "d7",
+     "mean": 127.4,
+     "sd": 64.6,
+     "dark": 0.043,
+     "black": false,
+     "td": 0,
+     "s": 25010,
+     "v": 118
+    },
+    {
+     "n": "d8",
+     "mean": 131.3,
+     "sd": 60.2,
+     "dark": 0.047,
+     "black": false,
+     "td": 0,
+     "s": 26806,
+     "v": 38
+    },
+    {
+     "n": "d9",
+     "mean": 116.9,
+     "sd": 61,
+     "dark": 0.053,
+     "black": false,
+     "td": 0,
+     "s": 30991,
+     "v": 75
+    },
+    {
+     "n": "d10",
+     "mean": 111.5,
+     "sd": 65.3,
+     "dark": 0.061,
+     "black": false,
+     "td": 0,
+     "s": 34256,
+     "v": 81
+    },
+    {
+     "n": "d11",
+     "mean": 120.4,
+     "sd": 64.4,
+     "dark": 0.059,
+     "black": false,
+     "td": 0,
+     "s": 37280,
+     "v": 41
+    },
+    {
+     "n": "d12",
+     "mean": 116,
+     "sd": 64.9,
+     "dark": 0.072,
+     "black": false,
+     "td": 0,
+     "s": 39657,
+     "v": 66
+    },
+    {
+     "n": "d13",
+     "mean": 118.8,
+     "sd": 58.8,
+     "dark": 0.069,
+     "black": false,
+     "td": 0,
+     "s": 42536,
+     "v": 35
+    },
+    {
+     "n": "d14",
+     "mean": 98.4,
+     "sd": 57.4,
+     "dark": 0.075,
+     "black": false,
+     "td": 0,
+     "s": 46228,
+     "v": 13
+    },
+    {
+     "n": "d15",
+     "mean": 110.6,
+     "sd": 62,
+     "dark": 0.079,
+     "black": false,
+     "td": 0,
+     "s": 49968,
+     "v": 63
+    },
+    {
+     "n": "d16",
+     "mean": 108.6,
+     "sd": 58.5,
+     "dark": 0.082,
+     "black": false,
+     "td": 0,
+     "s": 53799,
+     "v": 54
+    },
+    {
+     "n": "d17",
+     "mean": 86.3,
+     "sd": 47,
+     "dark": 0.083,
+     "black": false,
+     "td": 0,
+     "s": 57781,
+     "v": 67
+    },
+    {
+     "n": "d18",
+     "mean": 112.4,
+     "sd": 58.8,
+     "dark": 0.077,
+     "black": false,
+     "td": 0,
+     "s": 60290,
+     "v": 120
+    },
+    {
+     "n": "d19",
+     "mean": 113.8,
+     "sd": 58.7,
+     "dark": 0.079,
+     "black": false,
+     "td": 0,
+     "s": 64162,
+     "v": 67
+    },
+    {
+     "n": "d20",
+     "mean": 99.2,
+     "sd": 63.1,
+     "dark": 0.108,
+     "black": false,
+     "td": 0.14,
+     "s": 70182,
+     "v": 105
+    },
+    {
+     "n": "d21",
+     "mean": 104.3,
+     "sd": 59.7,
+     "dark": 0.082,
+     "black": false,
+     "td": 0,
+     "s": 76601,
+     "v": 40
+    },
+    {
+     "n": "d22",
+     "mean": 62.8,
+     "sd": 41,
+     "dark": 0.111,
+     "black": false,
+     "td": 0,
+     "s": 81534,
+     "v": 35
+    },
+    {
+     "n": "d23",
+     "mean": 110.8,
+     "sd": 61.3,
+     "dark": 0.077,
+     "black": false,
+     "td": 0,
+     "s": 86343,
+     "v": 0
+    },
+    {
+     "n": "d24",
+     "mean": 112.2,
+     "sd": 64,
+     "dark": 0.072,
+     "black": false,
+     "td": 0,
+     "s": 93783,
+     "v": 57
+    },
+    {
+     "n": "d25",
+     "mean": 119.3,
+     "sd": 59.6,
+     "dark": 0.055,
+     "black": false,
+     "td": 0,
+     "s": 99611,
+     "v": 74
+    }
+   ],
+   "moved": 97281,
+   "vmax": 120,
+   "inTunnel": 1,
+   "minTunnelMean": 19.2,
+   "black": [],
+   "errors": [],
+   "ratio": 0.52,
+   "dimStart": true
+  },
+  {
+   "id": "praha-ceske-budejovice",
+   "rnd": "webgpu",
+   "h": 11,
+   "season": "summer",
+   "weather": "clear",
+   "profile": "high",
+   "rep": 2,
+   "ok": false,
+   "backend": "webgpu",
+   "start": {
+    "n": "start",
+    "mean": 19.2,
+    "sd": 30.5,
+    "dark": 0.81,
+    "black": false,
+    "td": 1,
+    "s": 2330,
+    "v": 0
+   },
+   "drive": [
+    {
+     "n": "d1",
+     "mean": 30,
+     "sd": 36.7,
+     "dark": 0.561,
+     "black": false,
+     "td": 0,
+     "s": 4895,
+     "v": 0
+    },
+    {
+     "n": "d2",
+     "mean": 148.6,
+     "sd": 63.9,
+     "dark": 0.032,
+     "black": false,
+     "td": 0,
+     "s": 8470,
+     "v": 73
+    },
+    {
+     "n": "d3",
+     "mean": 145.1,
+     "sd": 62.6,
+     "dark": 0.032,
+     "black": false,
+     "td": 0,
+     "s": 11488,
+     "v": 49
+    },
+    {
+     "n": "d4",
+     "mean": 124.4,
+     "sd": 55.7,
+     "dark": 0.034,
+     "black": false,
+     "td": 0,
+     "s": 15648,
+     "v": 96
+    },
+    {
+     "n": "d5",
+     "mean": 130.4,
+     "sd": 67.4,
+     "dark": 0.038,
+     "black": false,
+     "td": 0,
+     "s": 19756,
+     "v": 36
+    },
+    {
+     "n": "d6",
+     "mean": 130.4,
+     "sd": 64.3,
+     "dark": 0.04,
+     "black": false,
+     "td": 0,
+     "s": 22039,
+     "v": 84
+    },
+    {
+     "n": "d7",
+     "mean": 122.4,
+     "sd": 64,
+     "dark": 0.047,
+     "black": false,
+     "td": 0,
+     "s": 25322,
+     "v": 111
+    },
+    {
+     "n": "d8",
+     "mean": 130.5,
+     "sd": 60.1,
+     "dark": 0.049,
+     "black": false,
+     "td": 0,
+     "s": 28366,
+     "v": 82
+    },
+    {
+     "n": "d9",
+     "mean": 109.3,
+     "sd": 53.9,
+     "dark": 0.046,
+     "black": false,
+     "td": 0,
+     "s": 32818,
+     "v": 41
+    },
+    {
+     "n": "d10",
+     "mean": 121.6,
+     "sd": 65.5,
+     "dark": 0.066,
+     "black": false,
+     "td": 0,
+     "s": 36082,
+     "v": 0
+    },
+    {
+     "n": "d11",
+     "mean": 113.8,
+     "sd": 64.8,
+     "dark": 0.067,
+     "black": false,
+     "td": 0,
+     "s": 40516,
+     "v": 64
+    },
+    {
+     "n": "d12",
+     "mean": 122.6,
+     "sd": 59.7,
+     "dark": 0.063,
+     "black": false,
+     "td": 0,
+     "s": 42587,
+     "v": 28
+    },
+    {
+     "n": "d13",
+     "mean": 115.8,
+     "sd": 63.3,
+     "dark": 0.075,
+     "black": false,
+     "td": 0,
+     "s": 44769,
+     "v": 84
+    },
+    {
+     "n": "d14",
+     "mean": 113.1,
+     "sd": 60.1,
+     "dark": 0.07,
+     "black": false,
+     "td": 0,
+     "s": 48899,
+     "v": 64
+    },
+    {
+     "n": "d15",
+     "mean": 105,
+     "sd": 56.6,
+     "dark": 0.077,
+     "black": false,
+     "td": 0,
+     "s": 53603,
+     "v": 54
+    },
+    {
+     "n": "d16",
+     "mean": 112.8,
+     "sd": 63.9,
+     "dark": 0.085,
+     "black": false,
+     "td": 0,
+     "s": 60264,
+     "v": 120
+    },
+    {
+     "n": "d17",
+     "mean": 112.9,
+     "sd": 58,
+     "dark": 0.081,
+     "black": false,
+     "td": 0,
+     "s": 67576,
+     "v": 72
+    },
+    {
+     "n": "d18",
+     "mean": 103.8,
+     "sd": 61.2,
+     "dark": 0.085,
+     "black": false,
+     "td": 0,
+     "s": 71704,
+     "v": 25
+    },
+    {
+     "n": "d19",
+     "mean": 101.4,
+     "sd": 59.8,
+     "dark": 0.085,
+     "black": false,
+     "td": 0,
+     "s": 78405,
+     "v": 94
+    },
+    {
+     "n": "d20",
+     "mean": 15.6,
+     "sd": 30.4,
+     "dark": 0.853,
+     "black": true,
+     "td": 0,
+     "s": 81828,
+     "v": 7
+    },
+    {
+     "n": "d21",
+     "mean": 105.3,
+     "sd": 59.7,
+     "dark": 0.086,
+     "black": false,
+     "td": 0,
+     "s": 86032,
+     "v": 36
+    },
+    {
+     "n": "d22",
+     "mean": 94.5,
+     "sd": 54.7,
+     "dark": 0.086,
+     "black": false,
+     "td": 0.71,
+     "s": 91465,
+     "v": 125
+    },
+    {
+     "n": "d23",
+     "mean": 106.8,
+     "sd": 58,
+     "dark": 0.083,
+     "black": false,
+     "td": 0,
+     "s": 97336,
+     "v": 131
+    }
+   ],
+   "moved": 95006,
+   "vmax": 131,
+   "inTunnel": 2,
+   "minTunnelMean": 19.2,
+   "black": [
+    "d20"
+   ],
+   "errors": [],
+   "ratio": 0.52,
+   "dimStart": true
+  },
+  {
+   "id": "praha-ceske-budejovice",
+   "rnd": "webgl2",
+   "h": 20.5,
+   "season": "autumn",
+   "weather": "rain",
+   "profile": "ultra",
+   "rep": 1,
+   "ok": true,
+   "backend": "webgl2",
+   "start": {
+    "n": "start",
+    "mean": 30.3,
+    "sd": 33.8,
+    "dark": 0.579,
+    "black": false,
+    "td": 1,
+    "s": 2330,
+    "v": 0
+   },
+   "drive": [
+    {
+     "n": "d1",
+     "mean": 30.6,
+     "sd": 33.4,
+     "dark": 0.569,
+     "black": false,
+     "td": 1,
+     "s": 2355,
+     "v": 5
+    },
+    {
+     "n": "d2",
+     "mean": 30.6,
+     "sd": 34.2,
+     "dark": 0.574,
+     "black": false,
+     "td": 1,
+     "s": 2358,
+     "v": 0
+    },
+    {
+     "n": "d3",
+     "mean": 30.9,
+     "sd": 34.6,
+     "dark": 0.57,
+     "black": false,
+     "td": 1,
+     "s": 2358,
+     "v": 0
+    },
+    {
+     "n": "d4",
+     "mean": 30.9,
+     "sd": 34.8,
+     "dark": 0.571,
+     "black": false,
+     "td": 1,
+     "s": 2358,
+     "v": 0
+    },
+    {
+     "n": "d5",
+     "mean": 30.9,
+     "sd": 34.7,
+     "dark": 0.57,
+     "black": false,
+     "td": 1,
+     "s": 2358,
+     "v": 0
+    },
+    {
+     "n": "d6",
+     "mean": 30.9,
+     "sd": 34.8,
+     "dark": 0.572,
+     "black": false,
+     "td": 1,
+     "s": 2358,
+     "v": 0
+    },
+    {
+     "n": "d7",
+     "mean": 30.9,
+     "sd": 34.7,
+     "dark": 0.569,
+     "black": false,
+     "td": 1,
+     "s": 2358,
+     "v": 0
+    },
+    {
+     "n": "d8",
+     "mean": 30.9,
+     "sd": 34.8,
+     "dark": 0.571,
+     "black": false,
+     "td": 1,
+     "s": 2358,
+     "v": 0
+    },
+    {
+     "n": "d9",
+     "mean": 30.9,
+     "sd": 34.7,
+     "dark": 0.569,
+     "black": false,
+     "td": 1,
+     "s": 2358,
+     "v": 0
+    },
+    {
+     "n": "d10",
+     "mean": 30.8,
+     "sd": 34.7,
+     "dark": 0.579,
+     "black": false,
+     "td": 1,
+     "s": 2358,
+     "v": 0
+    },
+    {
+     "n": "d11",
+     "mean": 30.8,
+     "sd": 34.7,
+     "dark": 0.579,
+     "black": false,
+     "td": 1,
+     "s": 2358,
+     "v": 0
+    },
+    {
+     "n": "d12",
+     "mean": 30.8,
+     "sd": 34.7,
+     "dark": 0.578,
+     "black": false,
+     "td": 1,
+     "s": 2358,
+     "v": 0
+    },
+    {
+     "n": "d13",
+     "mean": 30.8,
+     "sd": 34.7,
+     "dark": 0.578,
+     "black": false,
+     "td": 1,
+     "s": 2358,
+     "v": 2
+    },
+    {
+     "n": "d14",
+     "mean": 29.3,
+     "sd": 33.9,
+     "dark": 0.609,
+     "black": false,
+     "td": 1,
+     "s": 2393,
+     "v": 26
+    },
+    {
+     "n": "d15",
+     "mean": 28.7,
+     "sd": 32.2,
+     "dark": 0.606,
+     "black": false,
+     "td": 1,
+     "s": 2495,
+     "v": 50
+    },
+    {
+     "n": "d16",
+     "mean": 29.1,
+     "sd": 32.3,
+     "dark": 0.601,
+     "black": false,
+     "td": 1,
+     "s": 2637,
+     "v": 54
+    },
+    {
+     "n": "d17",
+     "mean": 29.1,
+     "sd": 32.6,
+     "dark": 0.604,
+     "black": false,
+     "td": 1,
+     "s": 2780,
+     "v": 54
+    },
+    {
+     "n": "d18",
+     "mean": 29.3,
+     "sd": 33.1,
+     "dark": 0.609,
+     "black": false,
+     "td": 1,
+     "s": 2923,
+     "v": 54
+    },
+    {
+     "n": "d19",
+     "mean": 29.1,
+     "sd": 33,
+     "dark": 0.613,
+     "black": false,
+     "td": 1,
+     "s": 3054,
+     "v": 54
+    },
+    {
+     "n": "d20",
+     "mean": 29.6,
+     "sd": 33.3,
+     "dark": 0.596,
+     "black": false,
+     "td": 1,
+     "s": 3185,
+     "v": 54
+    },
+    {
+     "n": "d21",
+     "mean": 28.8,
+     "sd": 31.9,
+     "dark": 0.606,
+     "black": false,
+     "td": 1,
+     "s": 3325,
+     "v": 64
+    },
+    {
+     "n": "d22",
+     "mean": 29.1,
+     "sd": 31.9,
+     "dark": 0.6,
+     "black": false,
+     "td": 1,
+     "s": 3496,
+     "v": 73
+    },
+    {
+     "n": "d23",
+     "mean": 29.5,
+     "sd": 32.5,
+     "dark": 0.597,
+     "black": false,
+     "td": 1,
+     "s": 3676,
+     "v": 74
+    },
+    {
+     "n": "d24",
+     "mean": 29.5,
+     "sd": 32.4,
+     "dark": 0.593,
+     "black": false,
+     "td": 0.62,
+     "s": 3856,
+     "v": 74
+    },
+    {
+     "n": "d25",
+     "mean": 36.2,
+     "sd": 41.7,
+     "dark": 0.566,
+     "black": false,
+     "td": 0.03,
+     "s": 4030,
+     "v": 67
+    }
+   ],
+   "moved": 1700,
+   "vmax": 74,
+   "inTunnel": 25,
+   "minTunnelMean": 28.7,
+   "black": [],
+   "errors": []
+  },
+  {
+   "id": "praha-ceske-budejovice",
+   "rnd": "webgpu",
+   "h": 20.5,
+   "season": "autumn",
+   "weather": "rain",
+   "profile": "ultra",
+   "rep": 1,
+   "ok": false,
+   "backend": "webgpu",
+   "start": {
+    "n": "start",
+    "mean": 8.6,
+    "sd": 28.6,
+    "dark": 0.944,
+    "black": true,
+    "td": 1,
+    "s": 2330,
+    "v": 0
+   },
+   "drive": [
+    {
+     "n": "d1",
+     "mean": 32.6,
+     "sd": 44.5,
+     "dark": 0.597,
+     "black": false,
+     "td": 0,
+     "s": 8341,
+     "v": 75
+    },
+    {
+     "n": "d2",
+     "mean": 22.2,
+     "sd": 39.4,
+     "dark": 0.819,
+     "black": false,
+     "td": 0,
+     "s": 16537,
+     "v": 34
+    },
+    {
+     "n": "d3",
+     "mean": 22.4,
+     "sd": 37.7,
+     "dark": 0.806,
+     "black": false,
+     "td": 0,
+     "s": 24108,
+     "v": 91
+    },
+    {
+     "n": "d4",
+     "mean": 23,
+     "sd": 37.6,
+     "dark": 0.784,
+     "black": false,
+     "td": 0,
+     "s": 32353,
+     "v": 71
+    },
+    {
+     "n": "d5",
+     "mean": 23.2,
+     "sd": 37.3,
+     "dark": 0.776,
+     "black": false,
+     "td": 0,
+     "s": 37732,
+     "v": 0
+    },
+    {
+     "n": "d6",
+     "mean": 29.9,
+     "sd": 39.4,
+     "dark": 0.587,
+     "black": false,
+     "td": 0,
+     "s": 42558,
+     "v": 69
+    },
+    {
+     "n": "d7",
+     "mean": 27,
+     "sd": 42.5,
+     "dark": 0.71,
+     "black": false,
+     "td": 0,
+     "s": 48034,
+     "v": 64
+    },
+    {
+     "n": "d8",
+     "mean": 26.9,
+     "sd": 40.3,
+     "dark": 0.682,
+     "black": false,
+     "td": 0,
+     "s": 53390,
+     "v": 1
+    },
+    {
+     "n": "d9",
+     "mean": 22,
+     "sd": 37.2,
+     "dark": 0.78,
+     "black": false,
+     "td": 0,
+     "s": 64588,
+     "v": 117
+    },
+    {
+     "n": "d10",
+     "mean": 35.5,
+     "sd": 47,
+     "dark": 0.571,
+     "black": false,
+     "td": 0,
+     "s": 72013,
+     "v": 71
+    },
+    {
+     "n": "d11",
+     "mean": 25.6,
+     "sd": 41.3,
+     "dark": 0.757,
+     "black": false,
+     "td": 0,
+     "s": 83699,
+     "v": 76
+    },
+    {
+     "n": "d12",
+     "mean": 23.9,
+     "sd": 38.6,
+     "dark": 0.791,
+     "black": false,
+     "td": 0,
+     "s": 88100,
+     "v": 97
+    },
+    {
+     "n": "d13",
+     "mean": 25.6,
+     "sd": 36.7,
+     "dark": 0.664,
+     "black": false,
+     "td": 0,
+     "s": 93432,
+     "v": 82
+    },
+    {
+     "n": "d14",
+     "mean": 23.6,
+     "sd": 37.3,
+     "dark": 0.774,
+     "black": false,
+     "td": 0,
+     "s": 94769,
+     "v": 79
+    },
+    {
+     "n": "d15",
+     "mean": 22.7,
+     "sd": 37.1,
+     "dark": 0.779,
+     "black": false,
+     "td": 0,
+     "s": 102876,
+     "v": 11
+    },
+    {
+     "n": "d16",
+     "mean": 25,
+     "sd": 41.1,
+     "dark": 0.786,
+     "black": false,
+     "td": 0,
+     "s": 106942,
+     "v": 35
+    },
+    {
+     "n": "d17",
+     "mean": 24,
+     "sd": 40,
+     "dark": 0.765,
+     "black": false,
+     "td": 0,
+     "s": 113030,
+     "v": 65
+    },
+    {
+     "n": "d18",
+     "mean": 25.3,
+     "sd": 39.5,
+     "dark": 0.758,
+     "black": false,
+     "td": 0,
+     "s": 120491,
+     "v": 87
+    },
+    {
+     "n": "d19",
+     "mean": 24.4,
+     "sd": 38,
+     "dark": 0.769,
+     "black": false,
+     "td": 0,
+     "s": 121592,
+     "v": 0
+    },
+    {
+     "n": "d20",
+     "mean": 25.1,
+     "sd": 39.2,
+     "dark": 0.76,
+     "black": false,
+     "td": 0,
+     "s": 125448,
+     "v": 86
+    },
+    {
+     "n": "d21",
+     "mean": 23.6,
+     "sd": 37.7,
+     "dark": 0.774,
+     "black": false,
+     "td": 0,
+     "s": 130263,
+     "v": 77
+    },
+    {
+     "n": "d22",
+     "mean": 29,
+     "sd": 39.4,
+     "dark": 0.61,
+     "black": false,
+     "td": 0,
+     "s": 133220,
+     "v": 36
+    },
+    {
+     "n": "d23",
+     "mean": 26.4,
+     "sd": 38.5,
+     "dark": 0.648,
+     "black": false,
+     "td": 0,
+     "s": 137233,
+     "v": 64
+    },
+    {
+     "n": "d24",
+     "mean": 24.6,
+     "sd": 38.8,
+     "dark": 0.745,
+     "black": false,
+     "td": 0,
+     "s": 139759,
+     "v": 35
+    },
+    {
+     "n": "d25",
+     "mean": 25,
+     "sd": 38.5,
+     "dark": 0.719,
+     "black": false,
+     "td": 0,
+     "s": 143663,
+     "v": 36
+    }
+   ],
+   "moved": 141333,
+   "vmax": 117,
+   "inTunnel": 1,
+   "minTunnelMean": 8.6,
+   "black": [
+    "start"
+   ],
+   "errors": [],
+   "ratio": 0.28,
+   "dimStart": true
+  },
+  {
+   "id": "praha-ceske-budejovice",
+   "rnd": "webgpu",
+   "h": 20.5,
+   "season": "autumn",
+   "weather": "rain",
+   "profile": "ultra",
+   "rep": 2,
+   "ok": false,
+   "backend": "webgpu",
+   "start": {
+    "n": "start",
+    "mean": 8.6,
+    "sd": 28.6,
+    "dark": 0.944,
+    "black": true,
+    "td": 1,
+    "s": 2330,
+    "v": 0
+   },
+   "drive": [
+    {
+     "n": "d1",
+     "mean": 15.3,
+     "sd": 34.6,
+     "dark": 0.853,
+     "black": true,
+     "td": 0.21,
+     "s": 3922,
+     "v": 73
+    },
+    {
+     "n": "d2",
+     "mean": 23,
+     "sd": 37.7,
+     "dark": 0.776,
+     "black": false,
+     "td": 0,
+     "s": 6136,
+     "v": 69
+    },
+    {
+     "n": "d3",
+     "mean": 25.7,
+     "sd": 43.5,
+     "dark": 0.8,
+     "black": false,
+     "td": 0,
+     "s": 9175,
+     "v": 0
+    },
+    {
+     "n": "d4",
+     "mean": 24.2,
+     "sd": 40.9,
+     "dark": 0.797,
+     "black": false,
+     "td": 0,
+     "s": 11997,
+     "v": 0
+    },
+    {
+     "n": "d5",
+     "mean": 23.8,
+     "sd": 38.7,
+     "dark": 0.782,
+     "black": false,
+     "td": 0,
+     "s": 17949,
+     "v": 105
+    },
+    {
+     "n": "d6",
+     "mean": 25.9,
+     "sd": 42.9,
+     "dark": 0.77,
+     "black": false,
+     "td": 0,
+     "s": 22825,
+     "v": 50
+    },
+    {
+     "n": "d7",
+     "mean": 22.6,
+     "sd": 37.7,
+     "dark": 0.793,
+     "black": false,
+     "td": 0,
+     "s": 25655,
+     "v": 88
+    },
+    {
+     "n": "d8",
+     "mean": 23.9,
+     "sd": 38.1,
+     "dark": 0.763,
+     "black": false,
+     "td": 0,
+     "s": 30242,
+     "v": 0
+    },
+    {
+     "n": "d9",
+     "mean": 23.9,
+     "sd": 39.9,
+     "dark": 0.806,
+     "black": false,
+     "td": 0,
+     "s": 32555,
+     "v": 61
+    },
+    {
+     "n": "d10",
+     "mean": 20.6,
+     "sd": 36.5,
+     "dark": 0.835,
+     "black": false,
+     "td": 0,
+     "s": 36598,
+     "v": 80
+    },
+    {
+     "n": "d11",
+     "mean": 22.7,
+     "sd": 37.3,
+     "dark": 0.79,
+     "black": false,
+     "td": 0,
+     "s": 37731,
+     "v": 0
+    },
+    {
+     "n": "d12",
+     "mean": 23.4,
+     "sd": 36.8,
+     "dark": 0.768,
+     "black": false,
+     "td": 0,
+     "s": 40507,
+     "v": 64
+    },
+    {
+     "n": "d13",
+     "mean": 30.6,
+     "sd": 42,
+     "dark": 0.594,
+     "black": false,
+     "td": 0,
+     "s": 43895,
+     "v": 36
+    },
+    {
+     "n": "d14",
+     "mean": 28.5,
+     "sd": 43.9,
+     "dark": 0.706,
+     "black": false,
+     "td": 0,
+     "s": 46088,
+     "v": 66
+    },
+    {
+     "n": "d15",
+     "mean": 22.8,
+     "sd": 38.5,
+     "dark": 0.802,
+     "black": false,
+     "td": 0,
+     "s": 49099,
+     "v": 64
+    },
+    {
+     "n": "d16",
+     "mean": 28.6,
+     "sd": 42.1,
+     "dark": 0.661,
+     "black": false,
+     "td": 0,
+     "s": 52296,
+     "v": 63
+    },
+    {
+     "n": "d17",
+     "mean": 29.1,
+     "sd": 41.7,
+     "dark": 0.637,
+     "black": false,
+     "td": 0,
+     "s": 55966,
+     "v": 84
+    },
+    {
+     "n": "d18",
+     "mean": 31.6,
+     "sd": 41,
+     "dark": 0.587,
+     "black": false,
+     "td": 0,
+     "s": 60883,
+     "v": 128
+    },
+    {
+     "n": "d19",
+     "mean": 33.2,
+     "sd": 41.9,
+     "dark": 0.529,
+     "black": false,
+     "td": 0,
+     "s": 67608,
+     "v": 63
+    },
+    {
+     "n": "d20",
+     "mean": 24.1,
+     "sd": 38.2,
+     "dark": 0.778,
+     "black": false,
+     "td": 0,
+     "s": 71642,
+     "v": 18
+    },
+    {
+     "n": "d21",
+     "mean": 25.2,
+     "sd": 41.4,
+     "dark": 0.74,
+     "black": false,
+     "td": 0.49,
+     "s": 79293,
+     "v": 95
+    },
+    {
+     "n": "d22",
+     "mean": 29.7,
+     "sd": 47.7,
+     "dark": 0.742,
+     "black": false,
+     "td": 0,
+     "s": 85606,
+     "v": 60
+    },
+    {
+     "n": "d23",
+     "mean": 25.6,
+     "sd": 39.5,
+     "dark": 0.751,
+     "black": false,
+     "td": 0.06,
+     "s": 91594,
+     "v": 79
+    },
+    {
+     "n": "d24",
+     "mean": 23.6,
+     "sd": 37.8,
+     "dark": 0.771,
+     "black": false,
+     "td": 0,
+     "s": 94438,
+     "v": 0
+    },
+    {
+     "n": "d25",
+     "mean": 25.7,
+     "sd": 39.4,
+     "dark": 0.743,
+     "black": false,
+     "td": 0,
+     "s": 98173,
+     "v": 97
+    }
+   ],
+   "moved": 95843,
+   "vmax": 128,
+   "inTunnel": 1,
+   "minTunnelMean": 8.6,
+   "black": [
+    "start",
+    "d1"
+   ],
+   "errors": [],
+   "ratio": 0.28,
+   "dimStart": true
+  },
+  {
+   "id": "praha-ceske-budejovice",
+   "rnd": "webgl2",
+   "h": 23.5,
+   "season": "summer",
+   "weather": "fog",
+   "profile": "low",
+   "rep": 1,
+   "ok": true,
+   "backend": "webgl2",
+   "start": {
+    "n": "start",
+    "mean": 28.3,
+    "sd": 29.6,
+    "dark": 0.629,
+    "black": false,
+    "td": 1,
+    "s": 2330,
+    "v": 0
+   },
+   "drive": [
+    {
+     "n": "d1",
+     "mean": 27.4,
+     "sd": 29.4,
+     "dark": 0.645,
+     "black": false,
+     "td": 1,
+     "s": 2357,
+     "v": 0
+    },
+    {
+     "n": "d2",
+     "mean": 28.4,
+     "sd": 30.2,
+     "dark": 0.628,
+     "black": false,
+     "td": 1,
+     "s": 2358,
+     "v": 0
+    },
+    {
+     "n": "d3",
+     "mean": 28.4,
+     "sd": 30.2,
+     "dark": 0.628,
+     "black": false,
+     "td": 1,
+     "s": 2358,
+     "v": 0
+    },
+    {
+     "n": "d4",
+     "mean": 28.4,
+     "sd": 30.2,
+     "dark": 0.627,
+     "black": false,
+     "td": 1,
+     "s": 2358,
+     "v": 0
+    },
+    {
+     "n": "d5",
+     "mean": 28.4,
+     "sd": 30.2,
+     "dark": 0.627,
+     "black": false,
+     "td": 1,
+     "s": 2358,
+     "v": 0
+    },
+    {
+     "n": "d6",
+     "mean": 28.4,
+     "sd": 30.2,
+     "dark": 0.627,
+     "black": false,
+     "td": 1,
+     "s": 2358,
+     "v": 0
+    },
+    {
+     "n": "d7",
+     "mean": 28.4,
+     "sd": 30.2,
+     "dark": 0.627,
+     "black": false,
+     "td": 1,
+     "s": 2358,
+     "v": 0
+    },
+    {
+     "n": "d8",
+     "mean": 26.5,
+     "sd": 28.4,
+     "dark": 0.652,
+     "black": false,
+     "td": 1,
+     "s": 2458,
+     "v": 49
+    },
+    {
+     "n": "d9",
+     "mean": 26.5,
+     "sd": 28.4,
+     "dark": 0.651,
+     "black": false,
+     "td": 1,
+     "s": 2732,
+     "v": 54
+    },
+    {
+     "n": "d10",
+     "mean": 27.5,
+     "sd": 29.3,
+     "dark": 0.648,
+     "black": false,
+     "td": 1,
+     "s": 3006,
+     "v": 54
+    },
+    {
+     "n": "d11",
+     "mean": 26.6,
+     "sd": 28.7,
+     "dark": 0.661,
+     "black": false,
+     "td": 1,
+     "s": 3173,
+     "v": 54
+    },
+    {
+     "n": "d12",
+     "mean": 26.7,
+     "sd": 28.5,
+     "dark": 0.654,
+     "black": false,
+     "td": 1,
+     "s": 3373,
+     "v": 71
+    },
+    {
+     "n": "d13",
+     "mean": 28.4,
+     "sd": 29.3,
+     "dark": 0.625,
+     "black": false,
+     "td": 1,
+     "s": 3617,
+     "v": 74
+    },
+    {
+     "n": "d14",
+     "mean": 28.3,
+     "sd": 29.6,
+     "dark": 0.636,
+     "black": false,
+     "td": 0.41,
+     "s": 3879,
+     "v": 74
+    },
+    {
+     "n": "d15",
+     "mean": 51,
+     "sd": 39.3,
+     "dark": 0.339,
+     "black": false,
+     "td": 0.01,
+     "s": 4107,
+     "v": 70
+    },
+    {
+     "n": "d16",
+     "mean": 47,
+     "sd": 35.1,
+     "dark": 0.346,
+     "black": false,
+     "td": 0,
+     "s": 4301,
+     "v": 56
+    }
+   ],
+   "moved": 1971,
+   "vmax": 74,
+   "inTunnel": 14,
+   "minTunnelMean": 26.5,
+   "black": [],
+   "errors": []
+  },
+  {
+   "id": "praha-ceske-budejovice",
+   "rnd": "webgpu",
+   "h": 23.5,
+   "season": "summer",
+   "weather": "fog",
+   "profile": "low",
+   "rep": 1,
+   "ok": false,
+   "backend": "webgpu",
+   "start": {
+    "n": "start",
+    "mean": 14.5,
+    "sd": 30.3,
+    "dark": 0.854,
+    "black": true,
+    "td": 1,
+    "s": 2330,
+    "v": 0
+   },
+   "drive": [
+    {
+     "n": "d1",
+     "mean": 20.6,
+     "sd": 34.8,
+     "dark": 0.797,
+     "black": false,
+     "td": 1,
+     "s": 2358,
+     "v": 0
+    },
+    {
+     "n": "d2",
+     "mean": 21.4,
+     "sd": 35.2,
+     "dark": 0.789,
+     "black": false,
+     "td": 1,
+     "s": 2358,
+     "v": 4
+    },
+    {
+     "n": "d3",
+     "mean": 21.9,
+     "sd": 35.4,
+     "dark": 0.783,
+     "black": false,
+     "td": 0,
+     "s": 4306,
+     "v": 56
+    },
+    {
+     "n": "d4",
+     "mean": 55.9,
+     "sd": 46.1,
+     "dark": 0.403,
+     "black": false,
+     "td": 0,
+     "s": 4895,
+     "v": 0
+    }
+   ],
+   "moved": 2565,
+   "vmax": 56,
+   "inTunnel": 3,
+   "minTunnelMean": 14.5,
+   "black": [
+    "start"
+   ],
+   "errors": [],
+   "ratio": 0.51,
+   "dimStart": true
+  },
+  {
+   "id": "praha-ceske-budejovice",
+   "rnd": "webgpu",
+   "h": 23.5,
+   "season": "summer",
+   "weather": "fog",
+   "profile": "low",
+   "rep": 2,
+   "ok": false,
+   "backend": "webgpu",
+   "start": {
+    "n": "start",
+    "mean": 14.5,
+    "sd": 30.3,
+    "dark": 0.854,
+    "black": true,
+    "td": 1,
+    "s": 2330,
+    "v": 0
+   },
+   "drive": [
+    {
+     "n": "d1",
+     "mean": 21.4,
+     "sd": 35.2,
+     "dark": 0.79,
+     "black": false,
+     "td": 1,
+     "s": 2358,
+     "v": 0
+    },
+    {
+     "n": "d2",
+     "mean": 22.2,
+     "sd": 35.5,
+     "dark": 0.778,
+     "black": false,
+     "td": 1,
+     "s": 3088,
+     "v": 54
+    },
+    {
+     "n": "d3",
+     "mean": 67.9,
+     "sd": 51.5,
+     "dark": 0.353,
+     "black": false,
+     "td": 0,
+     "s": 4598,
+     "v": 36
+    },
+    {
+     "n": "d4",
+     "mean": 58.1,
+     "sd": 47.1,
+     "dark": 0.397,
+     "black": false,
+     "td": 0,
+     "s": 4895,
+     "v": 0
+    }
+   ],
+   "moved": 2565,
+   "vmax": 54,
+   "inTunnel": 3,
+   "minTunnelMean": 14.5,
+   "black": [
+    "start"
+   ],
+   "errors": [],
+   "ratio": 0.51,
+   "dimStart": true
+  },
+  {
+   "id": "praha-ceske-budejovice",
+   "rnd": "webgl2",
+   "h": 8,
+   "season": "winter",
+   "weather": "snow",
+   "profile": "medium",
+   "rep": 1,
+   "ok": true,
+   "backend": "webgl2",
+   "start": {
+    "n": "start",
+    "mean": 32.7,
+    "sd": 34.1,
+    "dark": 0.566,
+    "black": false,
+    "td": 1,
+    "s": 2330,
+    "v": 0
+   },
+   "drive": [
+    {
+     "n": "d1",
+     "mean": 32.8,
+     "sd": 33.8,
+     "dark": 0.555,
+     "black": false,
+     "td": 1,
+     "s": 2356,
+     "v": 3
+    },
+    {
+     "n": "d2",
+     "mean": 32.8,
+     "sd": 34.4,
+     "dark": 0.558,
+     "black": false,
+     "td": 1,
+     "s": 2358,
+     "v": 0
+    },
+    {
+     "n": "d3",
+     "mean": 32.9,
+     "sd": 34.4,
+     "dark": 0.558,
+     "black": false,
+     "td": 1,
+     "s": 2358,
+     "v": 0
+    },
+    {
+     "n": "d4",
+     "mean": 32.9,
+     "sd": 34.4,
+     "dark": 0.556,
+     "black": false,
+     "td": 1,
+     "s": 2358,
+     "v": 0
+    },
+    {
+     "n": "d5",
+     "mean": 32.9,
+     "sd": 34.3,
+     "dark": 0.555,
+     "black": false,
+     "td": 1,
+     "s": 2358,
+     "v": 0
+    },
+    {
+     "n": "d6",
+     "mean": 33,
+     "sd": 34.3,
+     "dark": 0.555,
+     "black": false,
+     "td": 1,
+     "s": 2358,
+     "v": 0
+    },
+    {
+     "n": "d7",
+     "mean": 33,
+     "sd": 34.3,
+     "dark": 0.554,
+     "black": false,
+     "td": 1,
+     "s": 2358,
+     "v": 0
+    },
+    {
+     "n": "d8",
+     "mean": 33.1,
+     "sd": 34.3,
+     "dark": 0.553,
+     "black": false,
+     "td": 1,
+     "s": 2358,
+     "v": 0
+    },
+    {
+     "n": "d9",
+     "mean": 33.1,
+     "sd": 34.3,
+     "dark": 0.551,
+     "black": false,
+     "td": 1,
+     "s": 2358,
+     "v": 0
+    },
+    {
+     "n": "d10",
+     "mean": 33.2,
+     "sd": 34.3,
+     "dark": 0.55,
+     "black": false,
+     "td": 1,
+     "s": 2358,
+     "v": 0
+    },
+    {
+     "n": "d11",
+     "mean": 33.1,
+     "sd": 34.3,
+     "dark": 0.559,
+     "black": false,
+     "td": 1,
+     "s": 2358,
+     "v": 0
+    },
+    {
+     "n": "d12",
+     "mean": 31.9,
+     "sd": 33.6,
+     "dark": 0.583,
+     "black": false,
+     "td": 1,
+     "s": 2370,
+     "v": 16
+    },
+    {
+     "n": "d13",
+     "mean": 31.3,
+     "sd": 32.6,
+     "dark": 0.583,
+     "black": false,
+     "td": 1,
+     "s": 2462,
+     "v": 47
+    },
+    {
+     "n": "d14",
+     "mean": 31.1,
+     "sd": 32.3,
+     "dark": 0.584,
+     "black": false,
+     "td": 1,
+     "s": 2614,
+     "v": 54
+    },
+    {
+     "n": "d15",
+     "mean": 31.3,
+     "sd": 32.9,
+     "dark": 0.587,
+     "black": false,
+     "td": 1,
+     "s": 2769,
+     "v": 54
+    },
+    {
+     "n": "d16",
+     "mean": 31.8,
+     "sd": 33.5,
+     "dark": 0.588,
+     "black": false,
+     "td": 1,
+     "s": 2936,
+     "v": 54
+    },
+    {
+     "n": "d17",
+     "mean": 31.6,
+     "sd": 33.5,
+     "dark": 0.588,
+     "black": false,
+     "td": 1,
+     "s": 3078,
+     "v": 54
+    },
+    {
+     "n": "d18",
+     "mean": 32.6,
+     "sd": 33.4,
+     "dark": 0.563,
+     "black": false,
+     "td": 1,
+     "s": 3209,
+     "v": 54
+    },
+    {
+     "n": "d19",
+     "mean": 33.1,
+     "sd": 34.8,
+     "dark": 0.577,
+     "black": false,
+     "td": 1,
+     "s": 3372,
+     "v": 70
+    },
+    {
+     "n": "d20",
+     "mean": 32.7,
+     "sd": 33.4,
+     "dark": 0.558,
+     "black": false,
+     "td": 1,
+     "s": 3566,
+     "v": 74
+    },
+    {
+     "n": "d21",
+     "mean": 31.2,
+     "sd": 33,
+     "dark": 0.59,
+     "black": false,
+     "td": 1,
+     "s": 3763,
+     "v": 74
+    },
+    {
+     "n": "d22",
+     "mean": 42.6,
+     "sd": 36.5,
+     "dark": 0.312,
+     "black": false,
+     "td": 0.1,
+     "s": 3958,
+     "v": 71
+    },
+    {
+     "n": "d23",
+     "mean": 43.7,
+     "sd": 37.3,
+     "dark": 0.295,
+     "black": false,
+     "td": 0,
+     "s": 4133,
+     "v": 61
+    }
+   ],
+   "moved": 1803,
+   "vmax": 74,
+   "inTunnel": 22,
+   "minTunnelMean": 31.1,
+   "black": [],
+   "errors": []
+  },
+  {
+   "id": "praha-ceske-budejovice",
+   "rnd": "webgpu",
+   "h": 8,
+   "season": "winter",
+   "weather": "snow",
+   "profile": "medium",
+   "rep": 1,
+   "ok": false,
+   "backend": "webgpu",
+   "start": {
+    "n": "start",
+    "mean": 15,
+    "sd": 31.1,
+    "dark": 0.851,
+    "black": true,
+    "td": 1,
+    "s": 2330,
+    "v": 0
+   },
+   "drive": [
+    {
+     "n": "d1",
+     "mean": 22.8,
+     "sd": 38,
+     "dark": 0.767,
+     "black": false,
+     "td": 1,
+     "s": 2726,
+     "v": 54
+    },
+    {
+     "n": "d2",
+     "mean": 39.2,
+     "sd": 42.7,
+     "dark": 0.405,
+     "black": false,
+     "td": 0,
+     "s": 4872,
+     "v": 15
+    },
+    {
+     "n": "d3",
+     "mean": 44.7,
+     "sd": 43.7,
+     "dark": 0.19,
+     "black": false,
+     "td": 0,
+     "s": 5283,
+     "v": 77
+    },
+    {
+     "n": "d4",
+     "mean": 45.6,
+     "sd": 42.6,
+     "dark": 0.163,
+     "black": false,
+     "td": 0,
+     "s": 6862,
+     "v": 0
+    }
+   ],
+   "moved": 4532,
+   "vmax": 77,
+   "inTunnel": 2,
+   "minTunnelMean": 15,
+   "black": [
+    "start"
+   ],
+   "errors": [],
+   "ratio": 0.46,
+   "dimStart": true
+  },
+  {
+   "id": "praha-ceske-budejovice",
+   "rnd": "webgpu",
+   "h": 8,
+   "season": "winter",
+   "weather": "snow",
+   "profile": "medium",
+   "rep": 2,
+   "ok": false,
+   "backend": "webgpu",
+   "start": {
+    "n": "start",
+    "mean": 15,
+    "sd": 31.2,
+    "dark": 0.851,
+    "black": true,
+    "td": 1,
+    "s": 2330,
+    "v": 0
+   },
+   "drive": [
+    {
+     "n": "d1",
+     "mean": 21.4,
+     "sd": 34.6,
+     "dark": 0.78,
+     "black": false,
+     "td": 1,
+     "s": 3201,
+     "v": 54
+    },
+    {
+     "n": "d2",
+     "mean": 47.4,
+     "sd": 51.3,
+     "dark": 0.313,
+     "black": false,
+     "td": 0,
+     "s": 4896,
+     "v": 0
+    },
+    {
+     "n": "d3",
+     "mean": 44.1,
+     "sd": 42.8,
+     "dark": 0.174,
+     "black": false,
+     "td": 0,
+     "s": 6795,
+     "v": 25
+    },
+    {
+     "n": "d4",
+     "mean": 47.6,
+     "sd": 43.7,
+     "dark": 0.164,
+     "black": false,
+     "td": 0,
+     "s": 8226,
+     "v": 80
+    }
+   ],
+   "moved": 5896,
+   "vmax": 80,
+   "inTunnel": 2,
+   "minTunnelMean": 15,
+   "black": [
+    "start"
+   ],
+   "errors": [],
+   "ratio": 0.46,
+   "dimStart": true
+  },
+  {
+   "id": "praha-ceske-budejovice",
+   "rnd": "webgl2",
+   "h": 15,
+   "season": "spring",
+   "weather": "storm",
+   "profile": "verylow",
+   "rep": 1,
+   "ok": true,
+   "backend": "webgl2",
+   "start": {
+    "n": "start",
+    "mean": 34.3,
+    "sd": 29.8,
+    "dark": 0.498,
+    "black": false,
+    "td": 1,
+    "s": 2330,
+    "v": 0
+   },
+   "drive": [
+    {
+     "n": "d1",
+     "mean": 34.4,
+     "sd": 30.1,
+     "dark": 0.493,
+     "black": false,
+     "td": 1,
+     "s": 2358,
+     "v": 0
+    },
+    {
+     "n": "d2",
+     "mean": 34.4,
+     "sd": 30.2,
+     "dark": 0.491,
+     "black": false,
+     "td": 1,
+     "s": 2358,
+     "v": 0
+    },
+    {
+     "n": "d3",
+     "mean": 34.4,
+     "sd": 30.2,
+     "dark": 0.491,
+     "black": false,
+     "td": 1,
+     "s": 2358,
+     "v": 0
+    },
+    {
+     "n": "d4",
+     "mean": 34.4,
+     "sd": 30.2,
+     "dark": 0.491,
+     "black": false,
+     "td": 1,
+     "s": 2358,
+     "v": 0
+    },
+    {
+     "n": "d5",
+     "mean": 34.4,
+     "sd": 30.2,
+     "dark": 0.491,
+     "black": false,
+     "td": 1,
+     "s": 2358,
+     "v": 0
+    },
+    {
+     "n": "d6",
+     "mean": 34.3,
+     "sd": 30.2,
+     "dark": 0.491,
+     "black": false,
+     "td": 1,
+     "s": 2358,
+     "v": 0
+    },
+    {
+     "n": "d7",
+     "mean": 32.5,
+     "sd": 28.6,
+     "dark": 0.532,
+     "black": false,
+     "td": 1,
+     "s": 2436,
+     "v": 41
+    },
+    {
+     "n": "d8",
+     "mean": 32.3,
+     "sd": 28.5,
+     "dark": 0.523,
+     "black": false,
+     "td": 1,
+     "s": 2714,
+     "v": 54
+    },
+    {
+     "n": "d9",
+     "mean": 33.6,
+     "sd": 29.3,
+     "dark": 0.512,
+     "black": false,
+     "td": 1,
+     "s": 3035,
+     "v": 54
+    },
+    {
+     "n": "d10",
+     "mean": 33,
+     "sd": 28.8,
+     "dark": 0.517,
+     "black": false,
+     "td": 1,
+     "s": 3393,
+     "v": 71
+    },
+    {
+     "n": "d11",
+     "mean": 34.7,
+     "sd": 29.8,
+     "dark": 0.488,
+     "black": false,
+     "td": 0.52,
+     "s": 3865,
+     "v": 74
+    },
+    {
+     "n": "d12",
+     "mean": 80.8,
+     "sd": 51.3,
+     "dark": 0.061,
+     "black": false,
+     "td": 0,
+     "s": 4213,
+     "v": 56
+    }
+   ],
+   "moved": 1883,
+   "vmax": 74,
+   "inTunnel": 12,
+   "minTunnelMean": 32.3,
+   "black": [],
+   "errors": []
+  },
+  {
+   "id": "praha-ceske-budejovice",
+   "rnd": "webgpu",
+   "h": 15,
+   "season": "spring",
+   "weather": "storm",
+   "profile": "verylow",
+   "rep": 1,
+   "ok": true,
+   "backend": "webgpu",
+   "start": {
+    "n": "start",
+    "mean": 28.8,
+    "sd": 35.3,
+    "dark": 0.577,
+    "black": false,
+    "td": 1,
+    "s": 2330,
+    "v": 0
+   },
+   "drive": [
+    {
+     "n": "d1",
+     "mean": 30.5,
+     "sd": 36.3,
+     "dark": 0.517,
+     "black": false,
+     "td": 1,
+     "s": 2358,
+     "v": 0
+    },
+    {
+     "n": "d2",
+     "mean": 30.8,
+     "sd": 35.7,
+     "dark": 0.517,
+     "black": false,
+     "td": 0.09,
+     "s": 3983,
+     "v": 69
+    },
+    {
+     "n": "d3",
+     "mean": 111,
+     "sd": 55.5,
+     "dark": 0.048,
+     "black": false,
+     "td": 0,
+     "s": 4815,
+     "v": 29
+    },
+    {
+     "n": "d4",
+     "mean": 102.8,
+     "sd": 56.2,
+     "dark": 0.108,
+     "black": false,
+     "td": 0,
+     "s": 4896,
+     "v": 0
+    }
+   ],
+   "moved": 2566,
+   "vmax": 69,
+   "inTunnel": 2,
+   "minTunnelMean": 28.8,
+   "black": [],
+   "errors": [],
+   "ratio": 0.84
+  },
+  {
+   "id": "praha-ceske-budejovice",
+   "rnd": "webgpu",
+   "h": 15,
+   "season": "spring",
+   "weather": "storm",
+   "profile": "verylow",
+   "rep": 2,
+   "ok": false,
+   "backend": "webgpu",
+   "start": {
+    "n": "start",
+    "mean": 19.8,
+    "sd": 31.4,
+    "dark": 0.812,
+    "black": false,
+    "td": 1,
+    "s": 2330,
+    "v": 0
+   },
+   "drive": [
+    {
+     "n": "d1",
+     "mean": 29.9,
+     "sd": 36,
+     "dark": 0.54,
+     "black": false,
+     "td": 1,
+     "s": 2358,
+     "v": 0
+    },
+    {
+     "n": "d2",
+     "mean": 30.5,
+     "sd": 36.4,
+     "dark": 0.523,
+     "black": false,
+     "td": 1,
+     "s": 2381,
+     "v": 22
+    },
+    {
+     "n": "d3",
+     "mean": 34,
+     "sd": 40.4,
+     "dark": 0.516,
+     "black": false,
+     "td": 1,
+     "s": 3477,
+     "v": 73
+    },
+    {
+     "n": "d4",
+     "mean": 129.5,
+     "sd": 61.2,
+     "dark": 0.031,
+     "black": false,
+     "td": 0,
+     "s": 4254,
+     "v": 53
+    }
+   ],
+   "moved": 1924,
+   "vmax": 73,
+   "inTunnel": 4,
+   "minTunnelMean": 19.8,
+   "black": [],
+   "errors": [],
+   "ratio": 0.58,
+   "dimStart": true
+  }
+ ]
+}
