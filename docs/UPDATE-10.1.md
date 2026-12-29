@@ -32,15 +32,18 @@ curl -s http://127.0.0.1:8095/api/status | head -c 80   # "version":"10.0.2"
 ```bash
 cd ~/railworld-europa                            # of waar je clone van railworld-europa staat
 git status --short                               # moet leeg zijn
-git fetch origin connected-realism-101
-git checkout --detach origin/connected-realism-101
+git fetch origin tag v10.1.0-full-20261229-2125               # de tag van de conceptrelease (commit a837a54)
+git checkout --detach v10.1.0-full-20261229-2125
 grep '"version"' package.json                    # "version": "10.1.0"
 grep -c 'rw_play' deploy/nginx/railworld.conf    # 2 (de limiet van 10.0.2 blijft)
 sudo ./deploy/scripts/update.sh                  # databasedump → nieuwe release → gezondheidscontrole; bij een fout automatisch terug
 ```
 
-**Manier B – met het volledige ZIP** uit de conceptrelease "RailWorld Europe 10.1 — Connected Realism" (alleen zichtbaar voor
-wie op GitHub aangemeld is met schrijfrechten; het ZIP staat in delen):
+**Manier B – met het volledige ZIP** uit de conceptrelease `v10.1.0-full-20261229-2125` ("RAILWORLD EUROPE 10.1.0 — FULL (2026-12-29)"; alleen
+zichtbaar voor wie op GitHub aangemeld is met schrijfrechten). Download de bestanden `RAILWORLD-EUROPE-10.1.0-FULL.zip.part00`,
+`RAILWORLD-EUROPE-10.1.0-FULL.zip.part01` en `RAILWORLD-EUROPE-10.1.0-FULL.zip.sha256` naar één map, bijvoorbeeld via de
+releasepagina in de browser. Verwachte SHA-256 van het samengevoegde ZIP:
+`985309c231ddd0a0bbb48bd2b12513ff6805e58053831223323d419e3098b73d`.
 ```bash
 cat RAILWORLD-EUROPE-10.1.0-FULL.zip.part?? > RAILWORLD-EUROPE-10.1.0-FULL.zip
 sha256sum -c RAILWORLD-EUROPE-10.1.0-FULL.zip.sha256      # "OK"

@@ -71,7 +71,24 @@ Volledig rapport: `docs/TESTREPORT-10.1.md`; ruwe resultaten `docs/tests-10.1/fi
 | Multiplayer lokaal | volledig, na fix | fout gevonden en opgelost (d56082e), `mp97_2` geslaagd |
 
 ## 7. Release Factory
-[RELEASE]
+Conceptrelease **`v10.1.0-full-20261229-2125`** (draft, commit a837a54), gebouwd door de workflow "RailWorld full ZIP" met de
+desktopbuilds van Build Factory-run 52610140705 (gamecode d56082e + desktopfix 2e3d9de).
+
+| Bestand | Status |
+|---|---|
+| `RAILWORLD-EUROPE-10.1.0-FULL.zip` (2 delen + `.sha256`) | volledig: na download SHA-256 en manifest OK; uitgepakt getest (`docs/tests-10.1/release-zip/`) |
+| Windows `RailWorld-Europe-10.1.0-Setup-x64.exe` | volledig (GitHub-runner): gebouwd + starttest; niet ondertekend |
+| Linux `RailWorld-Europe-10.1.0-x86_64.AppImage`, `RailWorld-Europe-10.1.0-amd64.deb` | volledig (GitHub-runner): gebouwd + starttest |
+| macOS `RailWorld-Europe-10.1.0-macOS-arm64.dmg` / `.zip` | gebouwd en gestart op een macOS-runner van GitHub (virtuele machine, arm64): DMG koppelen, app starten, gebruikersgegevens behouden bij update. **Niet ondertekend/genotariseerd, niet op een echte Mac getest** |
+| `SHA256SUMS-desktop.txt`, installatiescripts (`railworld-installeren*.sh/.ps1/.bat/.command`), `INSTALL.md`, `CHANGELOG.md` | aanwezig |
+| Serverupdate | `docs/UPDATE-10.1.md` (exacte commando's, tag, SHA-256); serverkant ongewijzigd sinds 10.0.2 |
+
+Opmerkingen:
+- De releasetitel is de standaardtitel van de workflow ("RAILWORLD EUROPE 10.1.0 — FULL (2026-12-29)").
+- De losse documenten in de release zijn de standaardset van de workflow (o.a. `STATUS-10.0.md`, `TESTS-RC2.md`). De
+  10.1-documenten (`STATUS-10.1`, `TESTREPORT-10.1`, `UPDATE-10.1`, `MEMORY-10.1`, `CONNECTED-EUROPE-10.1`) staan in het ZIP
+  onder `docs/`.
+- `docs/UPDATE-10.1.md` in het ZIP noemt de tag nog niet: die bestond pas na de build. Op de branch staat de versie met tag.
 
 ## 8. Bekende beperkingen
 - Geen echte GPU, Mac, iPhone of Safari: alle grafische tests zijn SwiftShader/WebKit-emulatie.
