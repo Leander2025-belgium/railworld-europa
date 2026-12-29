@@ -19,9 +19,9 @@
    "shot": "00_tgv_duplex_r1_v1_webgl2.png",
    "img": {
     "via": "page",
-    "mean": 130.7,
-    "sd": 56.9,
-    "dark": 0.012,
+    "mean": 144.2,
+    "sd": 58,
+    "dark": 0.007,
     "black": false
    },
    "ok": true
@@ -44,9 +44,9 @@
    "shot": "01_tgv_duplex_r5_v0_webgl2.png",
    "img": {
     "via": "page",
-    "mean": 103.4,
-    "sd": 59.1,
-    "dark": 0.103,
+    "mean": 99,
+    "sd": 61.7,
+    "dark": 0.024,
     "black": false
    },
    "ok": true
@@ -69,9 +69,9 @@
    "shot": "02_tgv_duplex_r5_v1_webgl2.png",
    "img": {
     "via": "page",
-    "mean": 128.4,
-    "sd": 54.9,
-    "dark": 0.009,
+    "mean": 146.7,
+    "sd": 56.3,
+    "dark": 0.006,
     "black": false
    },
    "ok": true
@@ -95,9 +95,9 @@
    "shot": "03_nmbs_m6_r2_v1_webgl2.png",
    "img": {
     "via": "page",
-    "mean": 119.3,
-    "sd": 65.8,
-    "dark": 0.125,
+    "mean": 117.7,
+    "sd": 65.6,
+    "dark": 0.133,
     "black": false
    },
    "ok": true
@@ -121,9 +121,9 @@
    "shot": "04_nmbs_m6_r2_v0_webgl2.png",
    "img": {
     "via": "page",
-    "mean": 101.4,
-    "sd": 56.5,
-    "dark": 0.09,
+    "mean": 104.6,
+    "sd": 65.1,
+    "dark": 0.021,
     "black": false
    },
    "ok": true
@@ -147,9 +147,9 @@
    "shot": "05_ns_virm_r1_v1_webgl2.png",
    "img": {
     "via": "page",
-    "mean": 129.9,
-    "sd": 58.2,
-    "dark": 0.038,
+    "mean": 129.1,
+    "sd": 61.9,
+    "dark": 0.073,
     "black": false
    },
    "ok": true
@@ -173,8 +173,8 @@
    "shot": "06_ns_icng_r0_v0_webgl2.png",
    "img": {
     "via": "page",
-    "mean": 146,
-    "sd": 52.8,
+    "mean": 142.8,
+    "sd": 54,
     "dark": 0.014,
     "black": false
    },
@@ -199,9 +199,9 @@
    "shot": "07_nmbs_am08_r0_v0_webgl2.png",
    "img": {
     "via": "page",
-    "mean": 146.8,
-    "sd": 45.3,
-    "dark": 0.002,
+    "mean": 139.2,
+    "sd": 48.5,
+    "dark": 0.005,
     "black": false
    },
    "ok": true
@@ -225,9 +225,9 @@
    "shot": "08_nmbs_am96_r0_v0_webgl2.png",
    "img": {
     "via": "page",
-    "mean": 142.8,
-    "sd": 54.1,
-    "dark": 0.012,
+    "mean": 139.4,
+    "sd": 53.4,
+    "dark": 0.014,
     "black": false
    },
    "ok": true
@@ -251,9 +251,9 @@
    "shot": "09_flirt_r0_v0_webgl2.png",
    "img": {
     "via": "page",
-    "mean": 138.6,
-    "sd": 45.5,
-    "dark": 0.003,
+    "mean": 139.9,
+    "sd": 46.8,
+    "dark": 0.002,
     "black": false
    },
    "ok": true
@@ -276,9 +276,9 @@
    "shot": "10_ice3_r3_v0_webgl2.png",
    "img": {
     "via": "page",
-    "mean": 134.3,
-    "sd": 53.3,
-    "dark": 0.003,
+    "mean": 133.3,
+    "sd": 56.3,
+    "dark": 0.013,
     "black": false
    },
    "ok": true
@@ -302,9 +302,9 @@
    "shot": "11_ice4_r2_v0_webgl2.png",
    "img": {
     "via": "page",
-    "mean": 134.1,
-    "sd": 56.4,
-    "dark": 0.015,
+    "mean": 131.5,
+    "sd": 54.8,
+    "dark": 0.009,
     "black": false
    },
    "ok": true
@@ -328,9 +328,9 @@
    "shot": "12_eurostar_r2_v0_webgl2.png",
    "img": {
     "via": "page",
-    "mean": 134.8,
-    "sd": 53.3,
-    "dark": 0.004,
+    "mean": 129.7,
+    "sd": 55.7,
+    "dark": 0.019,
     "black": false
    },
    "ok": true
@@ -354,9 +354,9 @@
    "shot": "13_obb_railjet_r1_v0_webgl2.png",
    "img": {
     "via": "page",
-    "mean": 133.1,
-    "sd": 58.4,
-    "dark": 0.004,
+    "mean": 140.3,
+    "sd": 59.3,
+    "dark": 0.002,
     "black": false
    },
    "ok": true
@@ -379,7 +379,7 @@
    "shot": "14_nmbs_m7_r2_v1_webgl2.png",
    "img": {
     "via": "page",
-    "mean": 157.2,
+    "mean": 160,
     "sd": 53,
     "dark": 0.023,
     "black": false

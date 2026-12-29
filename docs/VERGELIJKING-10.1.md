@@ -51,3 +51,34 @@
 | 13_rotterdam-amsterdam_st-amsterdam-centraal-aerial | 6.0 | 1.7 | 13.9 | 0.1 | [WebGL2](screenshots-10.1/vergelijking/webgl2/13_rotterdam-amsterdam_st-amsterdam-centraal-aerial.jpg) · [WebGPU](screenshots-10.1/vergelijking/webgpu/13_rotterdam-amsterdam_st-amsterdam-centraal-aerial.jpg) |
 | 14_oostende-brussel_cab | 11.2 | 2.4 | 9.9 | 0.0 | [WebGL2](screenshots-10.1/vergelijking/webgl2/14_oostende-brussel_cab.jpg) · [WebGPU](screenshots-10.1/vergelijking/webgpu/14_oostende-brussel_cab.jpg) |
 | 15_oostende-brussel_chase | 13.3 | 1.7 | 10.2 | 4.0 | [WebGL2](screenshots-10.1/vergelijking/webgl2/15_oostende-brussel_chase.jpg) · [WebGPU](screenshots-10.1/vergelijking/webgpu/15_oostende-brussel_chase.jpg) |
+
+## 10.0.2 (productie) ↔ 10.1: reizigersinterieurs
+
+**Hoe gemaakt.** Ik heb hetzelfde script (`tests/e2e/te7shots101.cjs`) gedraaid op de 10.0.2-code (`hotfix-10.0.2`, d8b451c) en op de 10.1-code. Instellingen: WebGL2 (SwiftShader, software), Oostende–Brussel, 13:00, zomer, helder. In beide versies stonden dezelfde trein, hetzelfde rijtuig, hetzelfde dek en dezelfde camerapositie.
+- De weergavecode van 10.0.2 en RC2 verschilt alleen in `backend.js` (3 regels) en `packs.js`. De beelden 9.8 | RC2 | 10.1 hierboven gelden dus ook voor 10.0.2 (exterieur, stations, landschap).
+- Ruwe gegevens:
+  - `docs/tests-10.1/te7/vergelijking-1002/te7shots_op_1002_webgl2.json`;
+  - `docs/tests-10.1/te7/te7shots101_webgl2.json`.
+- Beelden: `docs/screenshots-10.1/vergelijking-1002/interieurs/*_1002-vs-101.jpg` (links 10.0.2, rechts 10.1), plus de tabel `vergelijking.json`.
+- Beide runs: 15/15 beelden, geen JS-fouten, geen zwarte beelden.
+
+**Correctie aan het script (29-12).** De actie `walk` schakelt aan en uit. Bij het tweede beeld van dezelfde trein ging de speler daardoor terug naar de cabine. De eerder vastgelegde 10.1-beelden 01 (TGV Duplex, rijtuig 5) en 04 (M6, benedendek) toonden dus de stuurpost in plaats van het reizigersinterieur. Het script roept `walk` nu alleen aan wanneer de speler nog niet loopt. De beelden zijn opnieuw gemaakt. De criteria zijn ongewijzigd: zitplaatsen > 0 en geen zwart beeld.
+
+| # | Trein | Rijtuig/dek | 10.0.2 | 10.1 |
+|---|---|---|---|---|
+| 00 | TGV Duplex | 1 / boven | ice1st, 33 zitpl. (31 1e + 2 2e), wc 1 | dosto1, 30 zitpl. (30 1e), wc 1: echte dubbeldeks 1e klas |
+| 01–02 | TGV Duplex | 5 / beneden, boven | dosto, **4 zitpl.**, geen wc | dosto, 42 zitpl., wc 1 |
+| 03–04 | NMBS M6 | 2 / boven, beneden | dosto, 56 zitpl. (alleen 2e), geen wc | 48 zitpl. (20 1e + 28 2e), wc 1 |
+| 05 | NS VIRM | 1 / boven | 56 zitpl. (alleen 2e), geen wc | 48 zitpl. (20 1e + 28 2e), wc 1 |
+| 06 | NS ICNG | 0 | regio, 32 zitpl. (alleen 2e) | 25 zitpl. (21 1e + 4 2e): stuurstand met 1e klas |
+| 07 | NMBS AM08 | 0 | regio, 56 zitpl. (alleen 2e) | 46 zitpl. (30 1e + 16 2e) |
+| 08 | NMBS AM96 | 0 | regio, 32 zitpl. (alleen 2e) | 25 zitpl. (21 1e + 4 2e) |
+| 09 | FLIRT | 0 | regio, 40 zitpl. (alleen 2e) | 32 zitpl. (24 1e + 8 2e) |
+| 10–14 | ICE 3, ICE 4, Eurostar e320, Railjet, M7 | – | ongewijzigd | ongewijzigd (die waren al in 10.0 vernieuwd) |
+
+**Wat het laat zien.**
+- In 10.1 hebben de gemengde rijtuigen een echte scheiding tussen 1e en 2e klas, en hebben de dubbeldeksrijtuigen een toilet.
+- De TGV Duplex heeft in rijtuig 5 nu volledige zitrijen in plaats van 4 losse stoelen.
+- Er zijn minder zitplaatsen in de gemengde rijtuigen, omdat 1e klas ruimer is ingedeeld.
+
+**Open punt (zichtbaar op beeld 01).** Het benedendek van het TGV Duplex-rijtuig toont in 10.1 een donker plafond (de onderkant van de bovenvloer) zonder plafondverlichting. Het bovendek heeft wel lichtlijnen. Dat is opgenomen als open punt in TRAINS-10.1 en is niet opgelost in 10.1.

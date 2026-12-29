@@ -18,7 +18,7 @@ const SHOTS = [ // [trein, rijtuigindex, verdieping (0 = beneden/enkel, 1 = bove
   for (const [k, [train, ci, deck, pos, dir]] of SHOTS.entries()) {
     if (cur !== train) { await p.evaluate(c => window.__app.start(c), { mode: 'driver', route: 'oostende-brussel', trainId: train, from: 'oostende', dir: 1, time: 13 * 3600, season: 'summer', weather: 'clear', dynamicWeather: false, difficulty: 'beginner', traffic: false, events: false, sandbox: true });
       await p.waitForFunction(t => window.__game && window.__game.running && window.__game.playerTrain && window.__game.playerTrain.spec.id === t, train, { timeout: 600000, polling: 1000 }); cur = train; await p.waitForTimeout(1500); }
-    const info = await p.evaluate(([ci, deck, pos, dir]) => { const g = window.__game, sim = g.playerTrain; sim.doorTarget = 0; g.D.reverser = 0; g.D.brake = 0.6; g.driverAction('walk');
+    const info = await p.evaluate(([ci, deck, pos, dir]) => { const g = window.__game, sim = g.playerTrain; sim.doorTarget = 0; g.D.reverser = 0; g.D.brake = 0.6; if (!g.walking) g.driverAction('walk'); /* 10.1: 'walk' schakelt om; bij het tweede beeld van dezelfde trein ging de speler anders terug naar de cabine */
       if (!g.enterTrainAt(sim, ci)) return { err: 'enterTrainAt' }; const P = g.player, I = P.space.I, d = I.decks[Math.min(deck, I.decks.length - 1)];
       const x = (I.x0 + I.x1) / 2 + pos * (I.x1 - I.x0) / 2; Object.assign(P.p, { x, y: d.y, z: 0 }); P.yaw = dir > 0 ? 0 : Math.PI; g.cam.yaw = P.yaw; P.pitch = -0.08; g.updateInsideVisibility?.();
       const cls = { 1: 0, 2: 0 }; for (const s of I.seats) cls[s.cls] = (cls[s.cls] || 0) + 1;

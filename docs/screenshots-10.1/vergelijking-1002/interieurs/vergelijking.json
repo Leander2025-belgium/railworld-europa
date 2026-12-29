@@ -1,0 +1,349 @@
+[
+ {
+  "nr": "00",
+  "train": "tgv_duplex",
+  "rijtuig": 1,
+  "dek": 1,
+  "int1002": "ice1st",
+  "int101": "dosto1",
+  "zit1002": 33,
+  "zit101": 30,
+  "eerste1002": 31,
+  "eerste101": 30,
+  "wc1002": 1,
+  "wc101": 1,
+  "zones1002": [
+   "toilet",
+   "first",
+   "quiet"
+  ],
+  "zones101": [
+   "first",
+   "toilet"
+  ]
+ },
+ {
+  "nr": "01",
+  "train": "tgv_duplex",
+  "rijtuig": 5,
+  "dek": 0,
+  "int1002": "dosto",
+  "int101": "dosto",
+  "zit1002": 4,
+  "zit101": 42,
+  "eerste1002": 0,
+  "eerste101": 0,
+  "wc1002": 0,
+  "wc101": 1,
+  "zones1002": [
+   "second"
+  ],
+  "zones101": [
+   "second",
+   "toilet"
+  ]
+ },
+ {
+  "nr": "02",
+  "train": "tgv_duplex",
+  "rijtuig": 5,
+  "dek": 1,
+  "int1002": "dosto",
+  "int101": "dosto",
+  "zit1002": 4,
+  "zit101": 42,
+  "eerste1002": 0,
+  "eerste101": 0,
+  "wc1002": 0,
+  "wc101": 1,
+  "zones1002": [
+   "second"
+  ],
+  "zones101": [
+   "second",
+   "toilet"
+  ]
+ },
+ {
+  "nr": "03",
+  "train": "nmbs_m6",
+  "rijtuig": 2,
+  "dek": 1,
+  "int1002": "dosto",
+  "int101": "dosto",
+  "zit1002": 56,
+  "zit101": 48,
+  "eerste1002": 0,
+  "eerste101": 20,
+  "wc1002": 0,
+  "wc101": 1,
+  "zones1002": [
+   "second"
+  ],
+  "zones101": [
+   "second",
+   "first",
+   "toilet"
+  ]
+ },
+ {
+  "nr": "04",
+  "train": "nmbs_m6",
+  "rijtuig": 2,
+  "dek": 0,
+  "int1002": "dosto",
+  "int101": "dosto",
+  "zit1002": 56,
+  "zit101": 48,
+  "eerste1002": 0,
+  "eerste101": 20,
+  "wc1002": 0,
+  "wc101": 1,
+  "zones1002": [
+   "second"
+  ],
+  "zones101": [
+   "second",
+   "first",
+   "toilet"
+  ]
+ },
+ {
+  "nr": "05",
+  "train": "ns_virm",
+  "rijtuig": 1,
+  "dek": 1,
+  "int1002": "dosto",
+  "int101": "dosto",
+  "zit1002": 56,
+  "zit101": 48,
+  "eerste1002": 0,
+  "eerste101": 20,
+  "wc1002": 0,
+  "wc101": 1,
+  "zones1002": [
+   "second"
+  ],
+  "zones101": [
+   "second",
+   "first",
+   "toilet"
+  ]
+ },
+ {
+  "nr": "06",
+  "train": "ns_icng",
+  "rijtuig": 0,
+  "dek": 0,
+  "int1002": "regio",
+  "int101": "regio",
+  "zit1002": 32,
+  "zit101": 25,
+  "eerste1002": 0,
+  "eerste101": 21,
+  "wc1002": 1,
+  "wc101": 1,
+  "zones1002": [
+   "second",
+   "bike",
+   "wheelchair",
+   "toilet"
+  ],
+  "zones101": [
+   "second",
+   "first",
+   "toilet"
+  ]
+ },
+ {
+  "nr": "07",
+  "train": "nmbs_am08",
+  "rijtuig": 0,
+  "dek": 0,
+  "int1002": "regio",
+  "int101": "regio",
+  "zit1002": 56,
+  "zit101": 46,
+  "eerste1002": 0,
+  "eerste101": 30,
+  "wc1002": 1,
+  "wc101": 1,
+  "zones1002": [
+   "second",
+   "bike",
+   "wheelchair",
+   "toilet"
+  ],
+  "zones101": [
+   "second",
+   "first",
+   "toilet"
+  ]
+ },
+ {
+  "nr": "08",
+  "train": "nmbs_am96",
+  "rijtuig": 0,
+  "dek": 0,
+  "int1002": "regio",
+  "int101": "regio",
+  "zit1002": 32,
+  "zit101": 25,
+  "eerste1002": 0,
+  "eerste101": 21,
+  "wc1002": 1,
+  "wc101": 1,
+  "zones1002": [
+   "second",
+   "bike",
+   "wheelchair",
+   "toilet"
+  ],
+  "zones101": [
+   "second",
+   "first",
+   "toilet"
+  ]
+ },
+ {
+  "nr": "09",
+  "train": "flirt",
+  "rijtuig": 0,
+  "dek": 0,
+  "int1002": "regio",
+  "int101": "regio",
+  "zit1002": 40,
+  "zit101": 32,
+  "eerste1002": 0,
+  "eerste101": 24,
+  "wc1002": 1,
+  "wc101": 1,
+  "zones1002": [
+   "second",
+   "bike",
+   "wheelchair",
+   "toilet"
+  ],
+  "zones101": [
+   "second",
+   "first",
+   "toilet"
+  ]
+ },
+ {
+  "nr": "10",
+  "train": "ice3",
+  "rijtuig": 3,
+  "dek": 0,
+  "int1002": "ice2nd",
+  "int101": "ice2nd",
+  "zit1002": 74,
+  "zit101": 74,
+  "eerste1002": 0,
+  "eerste101": 0,
+  "wc1002": 1,
+  "wc101": 1,
+  "zones1002": [
+   "toilet",
+   "second"
+  ],
+  "zones101": [
+   "toilet",
+   "second"
+  ]
+ },
+ {
+  "nr": "11",
+  "train": "ice4",
+  "rijtuig": 2,
+  "dek": 0,
+  "int1002": "ice2nd",
+  "int101": "ice2nd",
+  "zit1002": 81,
+  "zit101": 81,
+  "eerste1002": 0,
+  "eerste101": 0,
+  "wc1002": 1,
+  "wc101": 1,
+  "zones1002": [
+   "toilet",
+   "second",
+   "family"
+  ],
+  "zones101": [
+   "toilet",
+   "second",
+   "family"
+  ]
+ },
+ {
+  "nr": "12",
+  "train": "eurostar",
+  "rijtuig": 2,
+  "dek": 0,
+  "int1002": "ice2nd",
+  "int101": "ice2nd",
+  "zit1002": 70,
+  "zit101": 70,
+  "eerste1002": 0,
+  "eerste101": 0,
+  "wc1002": 1,
+  "wc101": 1,
+  "zones1002": [
+   "toilet",
+   "second",
+   "family"
+  ],
+  "zones101": [
+   "toilet",
+   "second",
+   "family"
+  ]
+ },
+ {
+  "nr": "13",
+  "train": "obb_railjet",
+  "rijtuig": 1,
+  "dek": 0,
+  "int1002": "ic1st",
+  "int101": "ic1st",
+  "zit1002": 57,
+  "zit101": 57,
+  "eerste1002": 54,
+  "eerste101": 54,
+  "wc1002": 1,
+  "wc101": 1,
+  "zones1002": [
+   "toilet",
+   "first",
+   "quiet"
+  ],
+  "zones101": [
+   "toilet",
+   "first",
+   "quiet"
+  ]
+ },
+ {
+  "nr": "14",
+  "train": "nmbs_m7",
+  "rijtuig": 2,
+  "dek": 1,
+  "int1002": "dosto",
+  "int101": "dosto",
+  "zit1002": 88,
+  "zit101": 88,
+  "eerste1002": 0,
+  "eerste101": 0,
+  "wc1002": 1,
+  "wc101": 1,
+  "zones1002": [
+   "toilet",
+   "second"
+  ],
+  "zones101": [
+   "toilet",
+   "second"
+  ]
+ }
+]
