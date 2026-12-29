@@ -25,7 +25,7 @@ const ARGS = process.argv.slice(1); const SMOKE = ARGS.includes('--smoke-test');
 let CFG = {}; try { CFG = JSON.parse(fs.readFileSync(path.join(__dirname, 'app-config.json'), 'utf8')); } catch { }
 const SERVER = String(process.env.RW_SERVER ?? (ARGS.includes('--standalone') ? '' : CFG.server || '')).replace(/\/+$/, '');
 const GAME = process.env.RW_GAME_DIR || (app.isPackaged ? path.join(process.resourcesPath, 'game') : path.resolve(__dirname, '../..'));
-const PLATFORM_ID = process.platform === 'win32' ? 'windows-x64' : process.env.APPIMAGE ? 'linux-appimage' : 'linux-deb';
+const PLATFORM_ID = process.platform === 'win32' ? 'windows-x64' : process.platform === 'darwin' ? 'macos-' + process.arch : process.env.APPIMAGE ? 'linux-appimage' : 'linux-deb';
 if (process.env.RW_USER_DATA) app.setPath('userData', process.env.RW_USER_DATA);
 
 // Software-rendering (SwiftShader) voor pc's/CI-runners zonder bruikbare GPU: --software-gl of RW_SOFTWARE_GL=1 (de rooktest zet het zelf aan).
@@ -100,6 +100,8 @@ async function handle(req) {
 // ---------------------------------------------------------------- updates
 async function checkUpdate(manual = false) {
   if (!SERVER || SMOKE) return;
+  // 10.1: de updateserver kent nog geen macOS-pakket; nooit een Linux-pakket aanbieden. Nieuwe versie via het Download Center.
+  if (PLATFORM_ID.startsWith('macos')) { if (manual) dialog.showMessageBox(win, { message: T('macUpdate') }); return; }
   let j; try { const r = await net.fetch(`${SERVER}/api/update/check?platform=${PLATFORM_ID}&current=${encodeURIComponent(app.getVersion())}`, { headers: authHeaders() }); j = await r.json(); } catch { if (manual) dialog.showErrorBox('Updates', T('serverDown')); return; }
   if (!j.update) { if (manual) dialog.showMessageBox(win, { message: T('latest', { v: app.getVersion() }) }); return; }
   if (!j.allowed) { if (manual) dialog.showMessageBox(win, { message: T('noLicense', { v: j.latest.version }) }); return; }

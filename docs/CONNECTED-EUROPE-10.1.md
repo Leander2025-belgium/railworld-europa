@@ -48,12 +48,13 @@ toegevoegd voor een latere Leiden-route.
 ## Kanaaltunnel, Eurostar en internationale reizen: wat is speelbaar (eindcontrole)
 Getest in het echte spel met `tests/e2e/channel101.cjs` (rit starten als bestuurder, stations, trein, Kanaaltunnel, lijnsnelheid,
 plus een rit met autopiloot vanaf Calais-Fréthun tot 2 km diep in de tunnel). SwiftShader-softwarerendering, geen hardware.
-Eindresultaat op de definitieve gamecode in beide renderers: `docs/tests-10.1/final/channel101/` [CHANNEL].
+Eindresultaat op de definitieve gamecode in beide renderers: `docs/tests-10.1/final/channel101/`: **geslaagd in WebGL2 en WebGPU**, 11/11 gevallen per renderer;
+rit door de tunnel: WebGL2 2049 m en WebGPU 2238 m diep, beide 154 km/h onder limiet 160, beeld niet zwart, geen fouten.
 
 | Onderdeel | Speelbaar | Opmerking |
 |---|---|---|
 | Route `london-lille` (St Pancras – Stratford – Ebbsfleet – Ashford – Calais-Fréthun – Lille-Europe) | ja | Kanaaltunnel 48,9 km in het spel (echt 50,5 km, waarvan ≈ 38 km onder zee); 160 km/h in de tunnel; Eurostar e320 en e300 |
-| Rit door de Kanaaltunnel | ja | Calais → London: trein 2 km diep in de tunnel, 154 km/h onder limiet 160, beeld niet zwart, geen fouten (WebGL2) |
+| Rit door de Kanaaltunnel | ja | Calais → London: trein 2 km diep in de tunnel, 154 km/h onder limiet 160, beeld niet zwart, geen fouten (WebGL2 en WebGPU) |
 | Reizen London ↔ Brussel-Zuid, London ↔ Paris-Nord, London ↔ Amsterdam (via Rotterdam, Antwerpen, Brussel) | ja, na fix | Vóór de eindfase gold in deze 6 reizen **300 km/h in de Kanaaltunnel** (vaste limiet van london-lille werd niet overgenomen). Opgelost in `src/world/continental.js` |
 | Paris ↔ Brussel (Eurostar via Fretin) | ja | `reis:paris-brussel`, `reis:brussel-paris` |
 | Amsterdam ↔ Brussel (IC) | ja | NS ICNG |

@@ -12,6 +12,7 @@ const D = {
   serverDown: ['Server niet bereikbaar.', 'Serveur injoignable.', 'Server nicht erreichbar.', 'Server not reachable.'],
   checksum: ['controlesom klopt niet; update geannuleerd', 'somme de contrôle incorrecte ; mise à jour annulée', 'Prüfsumme stimmt nicht; Update abgebrochen', 'checksum mismatch; update cancelled'],
   downloaded: ['Update gedownload', 'Mise à jour téléchargée', 'Update heruntergeladen', 'Update downloaded'],
+  macUpdate: ['Automatisch bijwerken is op macOS nog niet beschikbaar. Download de nieuwe versie via het Download Center op de website.', 'La mise à jour automatique n’est pas encore disponible sur macOS. Téléchargez la nouvelle version depuis le Download Center du site web.', 'Automatische Updates sind unter macOS noch nicht verfügbar. Lade die neue Version im Download Center auf der Website herunter.', 'Automatic updates are not yet available on macOS. Download the new version from the Download Center on the website.'],
   installWith: ['Installeer met:', 'Installer avec :', 'Installieren mit:', 'Install with:'],
   updFailed: ['Update mislukt', 'Échec de la mise à jour', 'Update fehlgeschlagen', 'Update failed'],
   checkUpd: ['Controleren op updates', 'Rechercher des mises à jour', 'Nach Updates suchen', 'Check for updates'],

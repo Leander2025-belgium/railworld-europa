@@ -87,6 +87,10 @@ er was geen echte Safari beschikbaar.
 - **Fout gevonden en opgelost (eindvalidatie, multiplayer):** een speler verstuurde zijn positie alleen bij beweging. Wie later
   klaar was met laden, zag een stilstaande medespeler nooit (`mp97` faalde reproduceerbaar in 10.1, 10.0.2 slaagde). Nu herhaalt
   een stilstaande speler zijn positie elke 2 s (`src/net/mpGame.js`, alleen client). Daarna slaagt `mp97` volledig.
+- **Fout gevonden en opgelost (eindvalidatie, macOS-app):** de app meldde zich op macOS als `linux-deb`. Een updatecontrole zou
+  daardoor een Linux-pakket aanbieden met `sudo apt install`. Nu `macos-arm64`. De updateserver kent nog geen macOS-pakket:
+  op macOS wordt daarom niet automatisch bijgewerkt en meldt "Controleren op updates" (4 talen) dat de nieuwe versie via het
+  Download Center komt. Test: `tests/desktop101.test.mjs`.
 - Vertrekbord: als er in de komende twee uur niets vertrekt (bijvoorbeeld 's nachts), toont het bord nu een melding in plaats
   van een lege tabel (NL/FR/DE/EN).
 - Live Data reproduceerbaar: `tests/e2e/live101fixed.cjs` speelt opgenomen hubantwoorden af met een vaste testklok

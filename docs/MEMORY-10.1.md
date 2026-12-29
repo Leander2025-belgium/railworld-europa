@@ -50,7 +50,35 @@ GPU-bronnen daalt na de wissel: de vorige omgeving wordt vrijgegeven.
 
 ## Seamless-overgang: A/B 10.0.2 tegen 10.1 (`seamcross100`)
 
-[MEMAB]
+Dezelfde test (`tests/e2e/seamcross100.cjs`: Oostende → Liège-Guillemins, wissel van traject in Brussel-Zuid zonder laadscherm)
+is drie keer per renderer gedraaid op **10.0.2** (`hotfix-10.0.2`, d8b451c) en drie keer op **10.1** (definitieve gamecode).
+Alle 12 runs slaagden (overgang zonder sprongen, zonder laadscherm, één canvas, geen fouten). Ruwe resultaten:
+`docs/tests-10.1/final/memab_1002_*` en `docs/tests-10.1/final/memab_101_*`.
+
+Mediaan van 3 runs (JS-heap, MB):
+
+| Renderer | Versie | Start | Piek | Gemiddeld | Einde | Frametijd p50 / p95 (ms) |
+|---|---|---|---|---|---|---|
+| WebGL2 | 10.0.2 | 544 | 1538 | 721 | 674 | 199 / 513 |
+| WebGL2 | 10.1 | 835 | 1385 | 707 | 674 | 242 / 917 |
+| WebGPU | 10.0.2 | 569 | 1780 | 905 | 773 | 17 / 56 |
+| WebGPU | 10.1 | 716 | 1709 | 847 | 882 | 18 / 94 |
+
+Per run (start / piek / gemiddeld / einde):
+- WebGL2 10.0.2: 493/1550/721/623 · 912/1538/686/696 · 544/1323/766/674
+- WebGL2 10.1: 835/1339/707/674 · 795/1385/696/574 · 863/1478/877/981
+- WebGPU 10.0.2: 576/1688/905/731 · 569/1780/904/773 · 569/1819/921/1143
+- WebGPU 10.1: 473/1574/764/652 · 716/1709/847/1320 · 812/1753/909/882
+
+**Conclusie (eerlijk):**
+- Piek: WebGL2 **−10 %**, WebGPU **−4 %**. Gemiddeld: WebGL2 −2 %, WebGPU −6 %. Het doel van **≥ 15 % minder piekgeheugen is in
+  deze test niet gehaald**.
+- Start en einde spreiden sterk per run (bv. WebGPU-einde 652–1320 MB): de heap wordt gemeten zonder geforceerde opruiming, dus
+  het moment van de garbage collector bepaalt die waarden. Ze zijn hier niet bruikbaar als lekbewijs, en ook niet als
+  verbetering. De lekcontrole staat in de vieruurstests en `restart` hierboven.
+- Frametijden zijn **niet vergelijkbaar**: de 10.1-runs draaiden tegelijk met twee andere browsertests (seamdrive); de
+  10.0.2-runs liepen na elkaar in één wachtrij, zonder die tests. SwiftShader-softwarerendering; geen hardwarebenchmark.
+- Er zijn geen risicovolle optimalisaties toegevoegd om een percentage te halen.
 
 ## Wat niet gemeten kon worden
 - GPU-geheugen in bytes (geen browser-API).

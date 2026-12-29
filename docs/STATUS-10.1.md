@@ -13,7 +13,7 @@ Safari, echte spelers).
 | Onderdeel | Status | Bewijs / opmerking |
 |---|---|---|
 | Fixes 10.0.1/10.0.2 behouden (menu, knopteksten/-acties, noodmodus, diagnose, service worker, cachemigratie, Cloud Save-init, nginx `/play/` 1024, account/licentie, HTTP/2) | volledig | in `connected-realism-101` (commit 2783034); `tests/boot101.test.mjs`, `tests/boot1002.test.mjs`, menu101, h2burst1002 |
-| WebGPU-tunnelroutes Bologna–Firenze en Praha–České Budějovice, herhaald bij verschillende tijd/weer/kwaliteit | [TUNNEL] | `tests/e2e/tunnel101.cjs`, `docs/tests-10.1/tunnel101/` |
+| WebGPU-tunnelroutes Bologna–Firenze en Praha–České Budějovice, herhaald bij verschillende tijd/weer/kwaliteit | gedeeltelijk: 28/30 geslaagd | eindcode, `docs/tests-10.1/final/tunnel_matrix/`: geen zwart beeld, geen fouten, 362 tunnelmetingen. 2 mislukt: Bologna–Firenze 20:30 regen Ultra, WebGPU/WebGL2-helderheid 0,58 < 0,6 (criterium niet verlaagd). De WebGL2-beelden bevatten de HUD; zonder HUD gemeten 0,91 (Bologna) en 0,94 (Praha), `docs/tests-10.1/final/tunnel_zonder_hud/` | `tests/e2e/tunnel101.cjs`, `docs/tests-10.1/tunnel101/` |
 | Volledige Docker-webinstallatie met HTTPS, HTTP/2, authenticatie en bestaande browsercaches | volledig (sandbox, zelfondertekend certificaat) | update 10.0.2 → 10.1, rollback en opnieuw update: rc 0, database identiek, HTTP/2-burst 229 × 200 in drie browsers; bestaande browserprofielen behouden (WebKit, Firefox; Chromium zonder service worker door het testcertificaat). Niet getest: Cloudflare en je echte certificaat. `docs/UPDATE-10.1.md` §5 | `docs/tests-10.1/sandbox/upgrade-1002-101/` |
 
 ## 2. Geheugen en prestaties
