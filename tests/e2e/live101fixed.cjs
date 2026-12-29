@@ -49,7 +49,7 @@ function nightOf(day) {
         const simRunning = g.traffic?.byId?.size ?? -1; // gesimuleerde treinen in de wereld (dezelfde bron als 'sim' op de kaart)
         return { world: g.worldMode, time: g.time, local, clockDiff: Math.abs(((g.time % 86400) - local + 129600) % 86400 - 43200), weather: g.weather.type, liveWx: g.liveWx ? { source: g.liveWx.source || null } : null,
           live: (() => { const i = L?.info?.(); return i ? { ok: i.ok ?? null, crowd: i.crowd ? { departures30: i.crowd.departures30 } : null } : null; })(), simRunning,
-          board: { n: bd.length, live: bd.live ? { kind: bd.live.kind, source: bd.live.source } : null, real: bd.filter(x => x.real).length, first: bd.slice(0, 3).map(x => ({ t: x.time, train: x.train, dest: x.dest, delay: x.delay })) }, crowdFactor: g.crowdFactor ?? null }; });
+          board: { n: bd.length, live: bd.live ? { kind: bd.live.kind, source: bd.live.source } : null, real: bd.filter(x => x.real).length, minT: bd.length ? Math.min(...bd.map(x => x.time)) : null, liveRows: bd.filter(x => x.real || x.live || x.realtime).length, first: bd.slice(0, 3).map(x => ({ t: x.time, train: x.train, dest: x.dest, delay: x.delay })) }, crowdFactor: g.crowdFactor ?? null }; });
       if (opts.board) { await p.evaluate(() => window.__app.ui.board('brussel-zuid')); await p.waitForTimeout(800); R.boardEmptyMsg = await p.evaluate(() => !!document.getElementById('boardEmpty')); R.boardRows = await p.evaluate(() => document.querySelectorAll('table.board tr').length); await p.screenshot({ path: path.join(OUT, `live101_${opts.tag}_${rnd}_board.png`) }); await p.evaluate(() => window.__app.ui.closeModal()); }
       await shot(p, path.join(OUT, `live101_${opts.tag}_${rnd}.png`));
       if (opts.map) {
@@ -72,14 +72,17 @@ function nightOf(day) {
   }
   const day = JSON.parse(fs.readFileSync(path.join(FIX, 'day.json'), 'utf8')); const night = nightOf(day);
   const d0 = new Date(day.recordedAt); const nightClock = new Date(Date.UTC(d0.getUTCFullYear(), d0.getUTCMonth(), d0.getUTCDate(), 2, 30, 0)).toISOString(); // 03:30 Brussel (winter, UTC+1)
+  // 01:30 Brussel: in het venster van twee uur rijdt er volgens de dienstregeling niets (03:30: de eerste ochtendtreinen na 05:00 vallen er wél in)
+  const deepClock = new Date(Date.UTC(d0.getUTCFullYear(), d0.getUTCMonth(), d0.getUTCDate(), 0, 30, 0)).toISOString();
   const res = { fixture: { recordedAt: day.recordedAt, keys: Object.keys(day.responses).length, night: night.kind, nightClock } };
   for (const rnd of which === 'beide' ? ['webgl2', 'webgpu'] : [which]) {
     const C = day.recordedAt;
     const L = await run(rnd, 'live', { board: true, map: true, fixture: day, clock: C, tag: 'dag_live' }), L2 = await run(rnd, 'live', { fixture: day, clock: C, tag: 'dag_live2' });
     const S = await run(rnd, 'sim', { fixture: day, clock: C, tag: 'dag_sim' }), O = await run(rnd, 'offline', { fixture: day, clock: C, tag: 'dag_offline' }), N = await run(rnd, 'live', { noHub: true, clock: C, tag: 'dag_nohub' });
     const NL = await run(rnd, 'live', { board: true, map: true, fixture: night, clock: nightClock, tag: 'nacht_live' }), NS = await run(rnd, 'sim', { board: true, fixture: night, clock: nightClock, tag: 'nacht_sim' });
-    const r = res[rnd] = { dag: { live: L, live2: L2, sim: S, offline: O, nohub: N }, nacht: { live: NL, sim: NS } };
-    const all = [L, L2, S, O, N, NL, NS];
+    const ND = await run(rnd, 'live', { board: true, fixture: night, clock: deepClock, tag: 'diepenacht_live' });
+    const r = res[rnd] = { dag: { live: L, live2: L2, sim: S, offline: O, nohub: N }, nacht: { live: NL, sim: NS, diep: ND } };
+    const all = [L, L2, S, O, N, NL, NS, ND];
     r.checks = {
       // dag: zelfde criteria als live91, maar met vaste klok en opgenomen gegevens
       active: all.every(x => x.active === rnd),
@@ -97,7 +100,11 @@ function nightOf(day) {
       // nacht zonder treinen
       nightClock: NL.state?.clockDiff < 120 && Math.abs(NL.state.local - 3.5 * 3600) < 120,
       nightLiveHubOk: NL.state?.world === 'live' && NL.state.live?.ok !== false,
-      nightLiveBoardEmpty: NL.state?.board?.n === 0 && NL.boardEmptyMsg === true && NL.boardRows === 0,
+      // 03:30: geen live vertrekken; wat er staat is alleen de dienstregeling (niet als live/echt gemarkeerd) en pas vanaf 05:00
+      nightLiveBoardOnlyPlanned: NL.state?.board?.live === null && NL.state.board.real === 0 && NL.state.board.liveRows === 0 && NL.boardRows === NL.state.board.n && (NL.state.board.n === 0 ? NL.boardEmptyMsg === true : NL.state.board.minT >= 5 * 3600),
+      // 01:30: niets in het venster van twee uur → leeg bord met melding
+      deepNightClock: ND.state?.clockDiff < 120 && Math.abs(ND.state.local - 1.5 * 3600) < 120,
+      deepNightBoardEmpty: ND.state?.world === 'live' && ND.state.board.n === 0 && ND.boardEmptyMsg === true && ND.boardRows === 0 && ND.state.simRunning === 0,
       nightNoSimTrains: NL.state?.simRunning === 0 && (NL.map?.counts?.sim || 0) === 0 && !!NL.map?.info,
       nightSimBoardEmpty: NS.state?.world === 'sim' && NS.state.board.n === 0 && NS.boardEmptyMsg === true && NS.state.simRunning === 0,
       noErrors: all.every(x => !x.errors.length && !x.fail),

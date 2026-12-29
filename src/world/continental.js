@@ -27,7 +27,7 @@ export function composeJourney(segs, meta = {}) {
   const gauge = segs[0].data.gauge || 1.435;
   for (const g of segs) { if (Math.abs((g.data.gauge || 1.435) - gauge) > 0.01) throw new Error(_t('spoorwijdte verschilt:') + ' ' + g.data.id); if (!g.data.exact) throw new Error(_t('alleen OSM-tracés (exact) zijn samenstelbaar:') + ' ' + g.data.id); }
   const refLat = segs.reduce((a, g) => a + g.data.refLat, 0) / segs.length, refLon = segs.reduce((a, g) => a + g.data.refLon, 0) / segs.length;
-  const wps = [], stations = [], stIds = new Map(), speed = [], tunnels = [], bridges = [], countries = [], rivers = [], yards = [], sidings = [], crossovers = [], milestones = [], osmSwitches = [], lcs = [], villages = [], parts = [], segments = [];
+  const wps = [], stations = [], stIds = new Map(), speed = [], overrides = [], tunnels = [], bridges = [], countries = [], rivers = [], yards = [], sidings = [], crossovers = [], milestones = [], osmSwitches = [], lcs = [], villages = [], parts = [], segments = [];
   let prevJunction = null, trimCount = 0; // { id in gecombineerde lijst }
   segs.forEach((g, k) => {
     const d = g.data, W = d.waypoints, idx = (sid) => { const i = W.findIndex(w => w.station === sid); if (i < 0) throw new Error(_t('station {s} ligt niet op {r}', { s: sid, r: d.id })); return i; };
@@ -49,6 +49,10 @@ export function composeJourney(segs, meta = {}) {
     const last = slice[slice.length - 1]; prevJunction = last.station ? local.get(last.station) : null;
     if (k < segs.length - 1 && !prevJunction) throw new Error(_t('segment {s} eindigt niet op een station', { s: d.id }));
     segments.push({ id: d.id, name: d.name, country: d.country, protection: d.protection, electrification: d.electrification, fwd, until: k < segs.length - 1 ? prevJunction : null });
+    // 10.1: gedocumenteerde vaste limieten (bv. Kanaaltunnel 160 km/h) gaan mee in de reis. Alleen zones met coördinaten (a/b):
+    // die worden op de samengestelde route opnieuw geprojecteerd; s0/s1 geldt in het bronstelsel en blijft weg. Vroeger vergeten,
+    // waardoor Eurostar-reizen 300 km/h door de Kanaaltunnel toelieten.
+    overrides.push(...(d.speedOverrides || []).filter(z => Array.isArray(z.a) && Array.isArray(z.b)).map(z => ({ a: z.a, b: z.b, kmh: z.kmh, lzb: z.lzb, why: z.why })));
     for (const p of d.speedProfile || []) { const a = local.get(p.from), b = local.get(p.to); if (a && b && a !== b) speed.push(fwd ? { ...p, from: a, to: b } : { ...p, from: b, to: a }); }
     const strip = (t) => { const o = { ...t, seg: k }; delete o.sa; delete o.sb; delete o.s; return o; }; // s-hints gelden in het bronstelsel: weg
     tunnels.push(...(d.tunnels || []).map(strip)); bridges.push(...(d.bridges || []).map(strip));
@@ -68,7 +72,7 @@ export function composeJourney(segs, meta = {}) {
     refLat, refLon, composite: true, segments,
     note: _t('Doorlopende reis samengesteld uit {ids} (Continental World Engine 6.0).', { ids: ids.join(', ') }) + ' ' + routeNote(segs[0].data.note),
     provenance: { composedFrom: ids, junctionBlendM: meta.trim ?? 400, junctionPointsInterpolated: trimCount, sources: segs.map(g => g.data.provenance || null) },
-    waypoints: wps, stations, speedProfile: speed, rivers, yards, sidings, crossovers, milestones, osmSwitches, levelCrossings: lcs, villages: uniq(villages), tunnels, bridges,
+    waypoints: wps, stations, speedProfile: speed, speedOverrides: overrides.length ? overrides : undefined, rivers, yards, sidings, crossovers, milestones, osmSwitches, levelCrossings: lcs, villages: uniq(villages), tunnels, bridges,
     dem: { composite: true, parts },
   };
 }

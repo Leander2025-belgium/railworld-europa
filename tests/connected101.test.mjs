@@ -47,6 +47,16 @@ test('doorgaande Eurostar-reizen London ↔ Brussel/Paris/Amsterdam en Brussel �
   assert.ok(!js.some(j => j.segments.some((s, k) => k && s.route === 'paris-lille' && j.segments[k - 1].route === 'brussel-lille')), 'geen Brussel–Paris met kopmaken in Lille-Europe');
 });
 
+test('10.1 doorgaande Eurostar-reizen: 160 km/h in de Kanaaltunnel (gedocumenteerde limiet van london-lille gaat mee in de reis)', async () => {
+  const { composeJourney } = await import('../src/world/continental.js'); const js = J('data/routes/journeys.json').journeys;
+  for (const id of ['reis:london-brussel', 'reis:brussel-london', 'reis:london-paris', 'reis:paris-london', 'reis:amsterdam-london', 'reis:london-amsterdam']) {
+    const j = js.find(x => x.id === id); const D = composeJourney(j.segments.map(g => ({ data: J('data/routes/' + g.route + '.json'), from: g.from, to: g.to })), { id, name: j.name });
+    const R = new Route(D); const T = R.tunnels.reduce((m, t) => (t.s1 - t.s0 > m.s1 - m.s0 ? t : m), R.tunnels[0]); assert.ok(T.s1 - T.s0 > 45000, id + ': Kanaaltunnel aanwezig');
+    for (const f of [0.1, 0.5, 0.9]) { const s = T.s0 + f * (T.s1 - T.s0); assert.equal(R.lineLimit(s), 160, id + ': lijnsnelheid in de tunnel op ' + Math.round(s) + ' m'); }
+    assert.ok(R.lineLimit(T.s0 - 8000) > 160 || R.lineLimit(T.s1 + 8000) > 160, id + ': buiten de tunnel blijft de hogesnelheidslimiet');
+  }
+});
+
 test('10.1 nieuwe schakels: figueres-barcelona over de LAV (alleen LAV-stations), reizen Perpignan–Barcelona en Paris–Marseille', () => {
   const d = J('data/routes/figueres-barcelona.json'); assert.deepEqual(d.stations.map(s => s.name), ['Figueres Vilafant', 'Girona', 'Barcelona Sants']);
   const R = new Route(d); assert.ok(R.L > 125000 && R.L < 140000, 'Figueres–Barcelona ≈ 131 km: ' + R.L);
