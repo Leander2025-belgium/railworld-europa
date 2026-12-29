@@ -1,0 +1,304 @@
+{
+ "webgpu": {
+  "live": {
+   "errors": [],
+   "active": "webgpu",
+   "state": {
+    "world": "live",
+    "time": 43536.69933333332,
+    "clockDiff": 21.30066666667699,
+    "weather": "drizzle",
+    "liveWx": {
+     "type": "drizzle",
+     "temp": 8.8,
+     "wind": 16.9,
+     "windDir": 246,
+     "code": 51,
+     "precipRate": null,
+     "visibility": 50000,
+     "snowDepth": null,
+     "cloud": 39,
+     "source": "Open-Meteo via Live Hub"
+    },
+    "live": {
+     "ok": true,
+     "hub": {
+      "available": true,
+      "checkedAt": 1798545935820,
+      "error": null,
+      "version": "9.3",
+      "base": "http://localhost:7777/api/v1"
+     },
+     "boards": [
+      {
+       "id": "brussel-zuid",
+       "at": "2026-12-29T12:05:48.458Z",
+       "n": 57,
+       "kind": "realtime",
+       "source": "irail"
+      },
+      {
+       "id": "anderlecht",
+       "at": "2026-12-29T12:05:48.874Z",
+       "n": 4,
+       "kind": "realtime",
+       "source": "irail"
+      },
+      {
+       "id": "gent-sint-pieters",
+       "at": "2026-12-29T12:05:49.327Z",
+       "n": 25,
+       "kind": "realtime",
+       "source": "irail"
+      }
+     ],
+     "crowd": {
+      "station": "brussel-zuid",
+      "departures30": 26,
+      "occupancy": 0.85,
+      "factor": 1.35
+     },
+     "stats": null,
+     "rate": 1,
+     "queued": 0,
+     "announced": 1,
+     "errors": [],
+     "sync": [
+      {
+       "st": "brussel-zuid",
+       "run": "IC 533",
+       "train": "IC 534",
+       "changes": [
+        "+1 min halteren"
+       ],
+       "at": 1798545948495
+      },
+      {
+       "st": "anderlecht",
+       "run": "S 3961",
+       "train": "S8 3962",
+       "changes": [
+        "vertrek +1 min"
+       ],
+       "at": 1798545948879
+      }
+     ],
+     "vehicles": {
+      "n": 0,
+      "byKind": {},
+      "at": null
+     }
+    },
+    "board": {
+     "n": 12,
+     "live": {
+      "kind": "realtime",
+      "source": "irail",
+      "attribution": "Belgische treingegevens: iRail (api.irail.be), bron NMBS/SNCB",
+      "station": "Brussel-Zuid",
+      "stale": false,
+      "at": 1798545948458
+     },
+     "real": 12,
+     "first": [
+      {
+       "t": 43620,
+       "train": "IC 534",
+       "dest": "Oostende",
+       "track": "11",
+       "delay": 60,
+       "note": ""
+      },
+      {
+       "t": 43620,
+       "train": "IC 5134",
+       "dest": "Kortrijk",
+       "track": "14",
+       "delay": 0,
+       "note": ""
+      },
+      {
+       "t": 43740,
+       "train": "IC 3712",
+       "dest": "Brussels Airport - Zaventem",
+       "track": "3",
+       "delay": 0,
+       "note": ""
+      }
+     ]
+    },
+    "crowdFactor": 1.3458333333333337
+   },
+   "boardShot": "/tmp/claude-0/s/096296796332/scratchpad/out101/final/live91_gpu/live91_webgpu_live_board.png",
+   "map": {
+    "counts": {
+     "gps": 3129,
+     "estimated": 439,
+     "scheduled": 241,
+     "sim": 13
+    },
+    "info": "Nederlandse OV-gegevens: OVapi (gtfs.ovapi.nl), bron NDOV Loket · 3536 · Duitse dienstregeling: gtfs.de, gegevens DELFI e.V. (CC BY 4.0) · 241 · Belgische treingegevens: iRail (api.irail.be), bron NMBS/SNCB · 32"
+   },
+   "mapShot": "/tmp/claude-0/s/096296796332/scratchpad/out101/final/live91_gpu/live91_webgpu_map.png",
+   "requests": [
+    "/api/v1/weather?lat=51.083&lon=3.489",
+    "/api/v1/board?cc=BE&uic=8814001&lat=50.83557&lon=4.33635",
+    "/api/v1/board?cc=BE&uic=8811940&lat=50.81796&lon=4.29202",
+    "/api/v1/board?cc=BE&uic=8892007&lat=51.03508&lon=3.71036",
+    "/api/v1/vehicles?bbox=2.877%2C50.768%2C4.386%2C51.279&cc=BE",
+    "/api/v1/vehicles?bbox=-5.293%2C48.673%2C15.693%2C54.127"
+   ],
+   "healthProbes": 2,
+   "toasts": [
+    "Live (Open-Meteo): Motregen · 9 °C (Open-Meteo via Live Hub)",
+    "🌍 Live World · Live Hub 9.3 verbonden"
+   ]
+  },
+  "offline": {
+   "errors": [],
+   "active": "webgpu",
+   "state": {
+    "world": "offline",
+    "time": 10801.266666666648,
+    "clockDiff": 32811.73333333335,
+    "weather": "clear",
+    "liveWx": null,
+    "live": null,
+    "board": {
+     "n": 0,
+     "live": null,
+     "real": 0,
+     "first": []
+    },
+    "crowdFactor": null
+   },
+   "requests": [],
+   "healthProbes": 0,
+   "toasts": []
+  },
+  "sim": {
+   "errors": [],
+   "active": "webgpu",
+   "state": {
+    "world": "sim",
+    "time": 10801.466666666645,
+    "clockDiff": 32861.533333333355,
+    "weather": "drizzle",
+    "liveWx": {
+     "type": "drizzle",
+     "temp": 8.8,
+     "wind": 16.9,
+     "windDir": 246,
+     "code": 51,
+     "precipRate": null,
+     "visibility": 50000,
+     "snowDepth": null,
+     "cloud": 39,
+     "source": "Open-Meteo via Live Hub"
+    },
+    "live": null,
+    "board": {
+     "n": 0,
+     "live": null,
+     "real": 0,
+     "first": []
+    },
+    "crowdFactor": null
+   },
+   "requests": [
+    "/api/v1/weather?lat=51.083&lon=3.489"
+   ],
+   "healthProbes": 1,
+   "toasts": [
+    "Live (Open-Meteo): Motregen · 9 °C (Open-Meteo via Live Hub)"
+   ]
+  },
+  "nohub": {
+   "errors": [],
+   "active": "webgpu",
+   "state": {
+    "world": "live",
+    "time": 43693.98299999998,
+    "clockDiff": 20.017000000021653,
+    "weather": "clear",
+    "liveWx": null,
+    "live": {
+     "ok": false,
+     "hub": {
+      "available": false,
+      "checkedAt": 1798546093289,
+      "error": "HTTP 404",
+      "version": null,
+      "base": "http://localhost:7777/api/v1"
+     },
+     "boards": [],
+     "crowd": null,
+     "stats": null,
+     "rate": 1,
+     "queued": 0,
+     "announced": 0,
+     "errors": [],
+     "sync": [],
+     "vehicles": {
+      "n": 0,
+      "byKind": {},
+      "at": null
+     }
+    },
+    "board": {
+     "n": 12,
+     "live": null,
+     "real": 0,
+     "first": [
+      {
+       "t": 43680,
+       "train": "IC 2810",
+       "dest": "Liège-Guillemins",
+       "track": "1",
+       "delay": 14,
+       "note": ""
+      },
+      {
+       "t": 44160,
+       "train": "S 3961",
+       "dest": "Louvain-la-Neuve",
+       "track": "1",
+       "delay": 0,
+       "note": ""
+      },
+      {
+       "t": 44160,
+       "train": "S 6583",
+       "dest": "Zottegem",
+       "track": "2",
+       "delay": 0,
+       "note": ""
+      }
+     ]
+    },
+    "crowdFactor": null
+   },
+   "requests": [
+    "/v1/forecast?latitude=51.083&longitude=3.489&current=weather_code,temperature_2m,wind_speed_10m,wind_direction_10m,precipitation"
+   ],
+   "healthProbes": 2,
+   "toasts": [
+    "Echt weer niet beschikbaar (offline?) – gekozen standaardweer gebruikt",
+    "🌍 Live World · Live Hub niet bereikbaar (HTTP 404) – alleen live weer; dienstregeling gesimuleerd"
+   ]
+  },
+  "checks": {
+   "active": true,
+   "liveClock": true,
+   "liveWeatherViaHub": true,
+   "liveBoardReal": true,
+   "liveCrowd": true,
+   "mapKinds": true,
+   "offlineNoNetwork": true,
+   "simNoBoardFetch": true,
+   "noHubGraceful": true,
+   "noErrors": true
+  },
+  "pass": true
+ }
+}
