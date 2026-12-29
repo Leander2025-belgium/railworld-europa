@@ -1,0 +1,86 @@
+{
+ "res": [
+  {
+   "route": "oostende-brussel",
+   "train": "nmbs_m7",
+   "normaal": {
+    "faults": [],
+    "country": "BE"
+   },
+   "gsmr": [
+    "me: Oproep seinpost…",
+    "post: Sein S2 gesloten: wachten op opening."
+   ],
+   "pantoNeer": {
+    "faults": [
+     "noVoltage",
+     "doorsTraction",
+     "lowPipe"
+    ],
+    "country": "BE"
+   },
+   "noodrem": {
+    "faults": [
+     "emergency"
+    ],
+    "country": "BE"
+   },
+   "fouten": []
+  },
+  {
+   "route": "brussel-koeln",
+   "train": "ice406",
+   "normaal": {
+    "faults": [],
+    "country": "DE"
+   },
+   "gsmr": [
+    "me: Ruf Fahrdienstleiter…",
+    "post: Signal S2 zeigt Halt: auf Fahrt warten."
+   ],
+   "pantoNeer": {
+    "faults": [
+     "noVoltage",
+     "doorsTraction",
+     "lowPipe"
+    ],
+    "country": "DE"
+   },
+   "noodrem": {
+    "faults": [
+     "emergency"
+    ],
+    "country": "DE"
+   },
+   "fouten": []
+  },
+  {
+   "route": "paris-lille",
+   "train": "tgv_duplex",
+   "normaal": {
+    "faults": [],
+    "country": "FR"
+   },
+   "gsmr": [
+    "me: Appel au poste…",
+    "post: Signal S2 fermé : attendre l’ouverture."
+   ],
+   "pantoNeer": {
+    "faults": [
+     "noVoltage",
+     "doorsTraction",
+     "lowPipe"
+    ],
+    "country": "FR"
+   },
+   "noodrem": {
+    "faults": [
+     "emergency"
+    ],
+    "country": "FR"
+   },
+   "fouten": []
+  }
+ ],
+ "fail": 0
+}
