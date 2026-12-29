@@ -13,8 +13,11 @@ function avatar(name, colour) { const grp = new THREE.Group(); const m = new THR
   const cv = document.createElement('canvas'); cv.width = 256; cv.height = 64; const c = cv.getContext('2d'); c.fillStyle = 'rgba(0,0,0,0.55)'; c.fillRect(0, 8, 256, 48); c.fillStyle = '#fff'; c.font = 'bold 30px sans-serif'; c.textAlign = 'center'; c.fillText(name.slice(0, 16), 128, 43);
   const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(cv), depthTest: false, transparent: true })); sp.scale.set(1.6, 0.4, 1); sp.position.y = 2.15; grp.add(sp); grp.userData.dispose = () => { grp.traverse(o => { o.geometry?.dispose(); o.material?.map?.dispose(); o.material?.dispose(); }); }; return grp; }
 const COLOURS = [0x1e88e5, 0xe53935, 0x43a047, 0xfb8c00, 0x8e24aa, 0x00897b, 0xfdd835, 0x6d4c41];
+// 10.1: een stilstaande speler herhaalt zijn positie elke 2 s. Vroeger alleen bij beweging: wie later klaar was met laden
+// (bv. tragere pc, of de eerste belichtingsmeting vóór het eerste beeld) miste de enige melding en zag die speler nooit (mp97).
+const POS_HEARTBEAT = 2000;
 export function installMpGame(app, g, client, start) {
-  const cfg = start.cfg, role = g.cfg.mp.role, T0 = g.time, G0 = cfg.time; const others = new Map(); const st = { lastTrain: 0, lastPos: 0, lastSent: null, doorSeen: null, drift: [] };
+  const cfg = start.cfg, role = g.cfg.mp.role, T0 = g.time, G0 = cfg.time; const others = new Map(); const st = { lastTrain: 0, lastPos: 0, lastSent: null, lastSentAt: 0, doorSeen: null, drift: [] };
   g.mp = { client, role, others, T0, log: [], departOk: false };
   const setClock = (gs) => { const want = T0 + (gs - G0), d = want - g.time; st.drift.push(+d.toFixed(2)); if (st.drift.length > 20) st.drift.shift(); if (Math.abs(d) > 1.5) { g.time = want; g.traffic.time = want; } };
   if (start.clock != null) setClock(start.clock);
@@ -52,7 +55,7 @@ export function installMpGame(app, g, client, start) {
     for (const o of others.values()) if (o.pos) o.mesh.position.set(o.pos.x - ORIGIN.x, o.pos.y, o.pos.z - ORIGIN.z);
     if (role === 'driver' && g.playerTrain && now - st.lastTrain > 100) { st.lastTrain = now; const sim = g.playerTrain; client.send({ t: 'train', s: +sim.sFront.toFixed(2), v: +Math.abs(sim.phys.v).toFixed(3) });
       const dtg = sim.doorTarget ? 1 : 0; if (st.doorSeen == null) st.doorSeen = dtg; if (dtg !== st.doorSeen) { st.doorSeen = dtg; client.send({ t: 'doors', open: !!dtg }); } }
-    if (now - st.lastPos > 100) { st.lastPos = now; const p = worldPos(g); if (p && (!st.lastSent || Math.hypot(p.x - st.lastSent.x, p.z - st.lastSent.z) > 0.05 || p.space !== st.lastSent.space)) { const jump = st.lastSent && p.space === st.lastSent.space && Math.hypot(p.x - st.lastSent.x, p.z - st.lastSent.z) > 60; client.send({ t: 'pos', ...p, jump: jump || undefined }); st.lastSent = p; } } };
+    if (now - st.lastPos > 100) { st.lastPos = now; const p = worldPos(g); if (p && (!st.lastSent || now - st.lastSentAt > POS_HEARTBEAT || Math.hypot(p.x - st.lastSent.x, p.z - st.lastSent.z) > 0.05 || p.space !== st.lastSent.space)) { const jump = st.lastSent && p.space === st.lastSent.space && Math.hypot(p.x - st.lastSent.x, p.z - st.lastSent.z) > 60; client.send({ t: 'pos', ...p, jump: jump || undefined }); st.lastSent = p; st.lastSentAt = now; } } };
   g.mp.stats = () => ({ drift: st.drift.slice(-5), others: [...others.entries()].map(([id, o]) => ({ id, x: Math.round(o.pos?.x), z: Math.round(o.pos?.z), space: o.pos?.space })), train: g.mpTrain ? { s: Math.round(g.mpTrain.sFront), v: +g.mpTrain.phys.v.toFixed(2), doors: g.mpTrain.doors, remote: !!g.mpTrain.remote } : null });
   g.mp.dispose = () => { offs.forEach(f => f()); hud.remove(); for (const o of others.values()) { o.mesh.parent?.remove(o.mesh); o.mesh.userData.dispose(); } others.clear(); app.onFrame = prevFrame; };
   return g.mp;
