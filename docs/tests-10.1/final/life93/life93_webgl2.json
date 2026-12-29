@@ -1,0 +1,242 @@
+{
+ "renderer": "webgl2",
+ "steps": [
+  [
+   "start",
+   {
+    "space": "station",
+    "city": true
+   },
+   true
+  ],
+  [
+   "RailPhone vergrendeld → ontgrendeld, apps",
+   {
+    "locked": true,
+    "apps": [
+     "🗺Kaart",
+     "🚆Vervoer",
+     "🚋Tram & metro",
+     "🎫Tickets",
+     "⛅Weer",
+     "🏦Bank",
+     "📷Camera",
+     "🖼Galerij",
+     "🏨Hotels",
+     "🏠Woningen",
+     "💼Jobs",
+     "📅Dienstrooster",
+     "🏢Bedrijf",
+     "🧍Ik",
+     "🗓Agenda",
+     "🧾Reishistoriek",
+     "📊Statistieken",
+     "💬Berichten",
+     "⚙Instellingen"
+    ]
+   },
+   true
+  ],
+  [
+   "woning gehuurd (spelgeld)",
+   {
+    "home": {
+     "id": "oostende:22203",
+     "city": "oostende",
+     "bId": 22203,
+     "how": "rent",
+     "street": "Sint-Paulusstraat",
+     "floor": 3,
+     "m2": 57,
+     "door": {
+      "d": 2.664321071124512,
+      "x": -50890.618925205745,
+      "z": -20174.76295531477,
+      "yaw": -2.026131919054818,
+      "street": "Sint-Paulusstraat"
+     },
+     "since": 46801.86666666664
+    },
+    "voor": 1500,
+    "na": 350
+   },
+   true
+  ],
+  [
+   "start aan de voordeur",
+   {
+    "r": true,
+    "space": "city",
+    "d": 0
+   },
+   true
+  ],
+  [
+   "woning → station Oostende te voet",
+   {
+    "pad": {
+     "t": 73.1,
+     "space": "city",
+     "kinds": [
+      "city"
+     ],
+     "dist": 0.8,
+     "pathLen": 163,
+     "points": 4,
+     "tWalk": 111.7
+    },
+    "ingang": {
+     "t": 1.1,
+     "space": "station",
+     "kinds": [
+      "city",
+      "station"
+     ],
+     "dist": 32
+    }
+   },
+   true
+  ],
+  [
+   "RailPhone-ticket Oostende → Brugge",
+   {
+    "tk": {
+     "tickets": [
+      [
+       "Oostende",
+       "Brugge",
+       8.4,
+       true
+      ]
+     ]
+    },
+    "voor": 350,
+    "na": 341.6
+   },
+   true
+  ],
+  [
+   "hotel geboekt",
+   {
+    "id": "oostende:22189",
+    "city": "oostende",
+    "bId": 22189,
+    "name": "Hotel Ensorhof",
+    "nights": 1,
+    "left": 1,
+    "door": {
+     "d": 7.708412826753673,
+     "x": -50847.44398224486,
+     "z": -20091.515288189275,
+     "yaw": -0.3248280005756083,
+     "street": "Visserskaai"
+    },
+    "booked": 46807.299999999894,
+    "inn": false,
+    "out": false
+   },
+   true
+  ],
+  [
+   "naar het hotel",
+   {
+    "uit": {
+     "t": 90,
+     "space": "station",
+     "kinds": [
+      "station"
+     ],
+     "dist": 0
+    },
+    "pad": {
+     "t": 18.5,
+     "space": "city",
+     "kinds": [
+      "city"
+     ],
+     "dist": 0.8,
+     "pathLen": 137,
+     "points": 3,
+     "tWalk": 94.1
+    }
+   },
+   true
+  ],
+  [
+   "ingecheckt aan de hoteldeur (E)",
+   {
+    "inn": true,
+    "name": "Hotel Ensorhof"
+   },
+   true
+  ],
+  [
+   "slapen gestart",
+   {
+    "ok": true,
+    "until": 111600,
+    "hours": 18
+   },
+   true
+  ],
+  [
+   "wakker om 07:00 (nieuwe dag, treinen rijden)",
+   {
+    "voor": 46811.09999999984,
+    "na": {
+     "t": 25202.299999999967,
+     "sleep": false,
+     "scale": 1,
+     "dagen": 1,
+     "treinen": 15,
+     "space": "city"
+    },
+    "uur": 7
+   },
+   true
+  ],
+  [
+   "opslaan + herstellen",
+   {
+    "before": {
+     "kind": "city",
+     "x": -50847.017410379165,
+     "z": -20092.171325111634,
+     "eur": 246.6,
+     "hotel": true
+    },
+    "after": {
+     "r": "city",
+     "kind": "city",
+     "x": -50847.017410379165,
+     "z": -20092.171325111634,
+     "eur": 246.6,
+     "hotel": true
+    }
+   },
+   true
+  ],
+  [
+   "Live-modus: slapen geweigerd",
+   {
+    "mode": "live",
+    "plan": {
+     "ok": false,
+     "why": "live"
+    }
+   },
+   true
+  ],
+  [
+   "renderer actief",
+   "webgl2",
+   true
+  ],
+  [
+   "JS-fouten",
+   [],
+   true
+  ]
+ ],
+ "pass": true
+}
