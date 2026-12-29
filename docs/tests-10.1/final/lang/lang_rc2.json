@@ -1,0 +1,109 @@
+{
+ "steps": [
+  [
+   "instellingen live in fr",
+   {
+    "h": "Paramètres",
+    "reload": false,
+    "saved": "fr",
+    "sample": "Langue\nNederlands\nFrançais\nDeutsch\nEnglish\nDansk\nProfil graphique\nÉconomie de batterie\nTrè"
+   },
+   true
+  ],
+  [
+   "instellingen live in de",
+   {
+    "h": "Einstellungen",
+    "reload": false,
+    "saved": "de",
+    "sample": "Sprache\nNederlands\nFrançais\nDeutsch\nEnglish\nDansk\nGrafikprofil\nAkkusparmodus\nSehr niedrig\n"
+   },
+   true
+  ],
+  [
+   "instellingen live in en",
+   {
+    "h": "Settings",
+    "reload": false,
+    "saved": "en",
+    "sample": "Language\nNederlands\nFrançais\nDeutsch\nEnglish\nDansk\nGraphics profile\nBattery Saver\nVery low"
+   },
+   true
+  ],
+  [
+   "hoofdmenu na wissel (en) verschilt van nl",
+   {
+    "nl": "RailWorld Europe\n10.1\nTHE LIVING RAILWAY\n\n185 echte routes i",
+    "en": "RailWorld Europe\n10.1\nTHE LIVING RAILWAY\n\n185 real routes in"
+   },
+   true
+  ],
+  [
+   "treinen en routes in en (localizeFields)",
+   {
+    "train": "Freight train BR 185",
+    "desc": "Heavy freight train (~1400 t, G brake): long braki",
+    "json": "Freight train BR 185",
+    "route": "Brussels – Leuven – Liège – Aachen – Cologne",
+    "nl": "Brussel – Leuven – Luik – Aken – Keulen",
+    "sel": ""
+   },
+   true
+  ],
+  [
+   "rit: taal de zonder herstart (HUD, toetsenbalk, bedragen)",
+   {
+    "lang": "de",
+    "hud": true,
+    "money": "1.234,50 €",
+    "reload": false,
+    "miss": 20,
+    "keys": "🚪 Türen T 📯 Horn H 💡 Licht L 🌧 Wischer I ⚡ Stromabnehmer P ⏻ Hauptsch. O 🛡 Zugbeeinfl. Q 🎥 Kamera C 🗺 Karte N ❔ Bedienung F1 Zugkraft 0% ← Bremse − ↑ Zug"
+   },
+   true
+  ],
+  [
+   "rit: taal fr zonder herstart (HUD, toetsenbalk, bedragen)",
+   {
+    "lang": "fr",
+    "hud": true,
+    "money": "1 234,50 €",
+    "reload": false,
+    "miss": 22,
+    "keys": "🚪 Portes T 📯 Klaxon H 💡 Feux L 🌧 Essuie-glaces I ⚡ Pantographe P ⏻ Disj. O 🛡 Protection Q 🎥 Caméra C 🗺 Carte N ❔ Commandes F1 Traction 0% ← Frein − ↑ Tra"
+   },
+   true
+  ],
+  [
+   "rit: taal nl zonder herstart (HUD, toetsenbalk, bedragen)",
+   {
+    "lang": "nl",
+    "hud": true,
+    "money": "€ 1.234,50",
+    "reload": false,
+    "miss": 22,
+    "keys": "🚪 Deuren T 📯 Hoorn H 💡 Licht L 🌧 Wissers I ⚡ Pantograaf P ⏻ Hoofdschak. O 🛡 Beveiliging Q 🎥 Camera C 🗺 Kaart N ❔ Bediening F1 Tractie 0% ← Rem − ↑ Tracti"
+   },
+   true
+  ],
+  [
+   "rit: taal en zonder herstart (HUD, toetsenbalk, bedragen)",
+   {
+    "lang": "en",
+    "hud": true,
+    "money": "€1,234.50",
+    "reload": false,
+    "miss": 22,
+    "keys": "🚪 Doors T 📯 Horn H 💡 Lights L 🌧 Wipers I ⚡ Pantograph P ⏻ Main sw. O 🛡 Protection Q 🎥 Camera C 🗺 Map N ❔ Controls F1 Traction 0% ← Brake − ↑ Traction + ↓"
+   },
+   true
+  ],
+  [
+   "geen JS-fouten",
+   [],
+   true
+  ]
+ ],
+ "pass": true,
+ "fail": 0
+}
