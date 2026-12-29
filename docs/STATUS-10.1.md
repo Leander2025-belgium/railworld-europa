@@ -57,7 +57,18 @@ Safari, echte spelers).
 | Overgangen op 80/120/160/200/250/300 km/h | niet gevalideerd | alle 43 grenzen liggen in stations met 60 km/h; hogere snelheid daar niet toegelaten door de lijn, dus niet getest |
 
 ## 6. Eindvalidatie
-[EINDVALIDATIE]
+Volledig rapport: `docs/TESTREPORT-10.1.md`; ruwe resultaten `docs/tests-10.1/final/`.
+
+| Onderdeel | Status | Bewijs / opmerking |
+|---|---|---|
+| Alle 185 routes, WebGL2 en WebGPU, dezelfde gamecode | volledig (SwiftShader) | `qa_gl` en `qa_gpu`: 185/185 |
+| npm test | volledig | 795/795 |
+| Live Data reproduceerbaar (vaste klok + testdienstregeling, dag/nacht/diepe nacht) | volledig | `live101fixed_2` in beide renderers; echte livedata: `live91_gl/gpu` |
+| Kanaaltunnel, Eurostar, internationale reizen | volledig voor wat bestaat | `channel101` 11/11 per renderer; ontbrekende verbindingen in `docs/CONNECTED-EUROPE-10.1.md` |
+| Seamless tijdens het rijden | volledig (SwiftShader) | `seamdrive_gpu` 8/8, `seamdrive_gl_2` 8/8 (eerste WebGL2-poging 6/8 onder zware belasting, bewaard) |
+| Tunnelmatrix | gedeeltelijk | 28/30; zie sectie 1 |
+| Geheugenvergelijking 10.0.2 ↔ 10.1 | volledig gemeten, doel niet gehaald | piek −10 % (WebGL2), −4 % (WebGPU); `docs/MEMORY-10.1.md` |
+| Multiplayer lokaal | volledig, na fix | fout gevonden en opgelost (d56082e), `mp97_2` geslaagd |
 
 ## 7. Release Factory
 [RELEASE]

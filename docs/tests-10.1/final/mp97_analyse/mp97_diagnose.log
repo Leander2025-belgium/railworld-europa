@@ -1,0 +1,14 @@
+OK  sessie aangemaakt "89RPLQ"
+OK  lobby: 2 spelers, rollen, klaar [["Anna","driver",false],["Bram","passenger",true]]
+OK  lobbychat "ontvangen"
+OK  beide in dezelfde wereld (zelfde seed, sessietrein, tijd) [{"mode":"driver","time":31200,"train":{"s":1932,"v":0,"doors":1,"remote":false},"id":"IC 508","seed":471324},{"mode":"passenger","time":31201,"train":{"s":1932,"v":0,"doors":0.7333333333333343,"remote":true},"id":"IC 508","seed":471324}]
+FOUT positiesynchronisatie: elk ziet de ander [[],[{"id":"p1","x":-50546,"z":-19775,"space":"train"}]]
+DBG [{"hidden":false,"vis":"visible","mode":"driver","running":true,"appGameIsG":true,"hasOnFrame":true,"space":null,"hasP":true,"drawN":35,"lum0":0.29914160803294804,"live":true,"frames":null,"lastErr":null,"wp":"ERR Cannot read properties of null (reading 'kind')","pp":[0,0,0,0]},{"hidden":false,"vis":"visible","mode":"passenger","running":true,"appGameIsG":true,"hasOnFrame":true,"space":"station","hasP":true,"drawN":71,"lum0":0.8178949239149061,"live":true,"frames":null,"lastErr":null,"wp":{"x":-50732.97672572424,"z":-20159.93615634632,"y":3.899999904632568},"pp":[-246,-0.7,0,1.5707963267948966]}]
+OK  servervalidatie: reiziger kan de trein niet verplaatsen {"t":"err","code":"role","msg":"Alleen de machinist stuurt de trein"}
+OK  chat in het spel "ontvangen"
+OK  gezamenlijke deuren (machinist sluit → reiziger ziet dicht) 0
+OK  opnieuw verbonden met dezelfde speler {"state":"online","id":"p2","log":[["vis","visible"],[313,"close",4000],[313,"reconnecting",1000],[2020,"welcome","89RPLQ"],[2020,"resumed","89RPLQ"]],"hartslag":{"ticks":2,"frames":6,"long":[[0,309],[314,256],[573,973],[1550,243],[1795,220]]}}
+OK  treinsynchronisatie tijdens het rijden [{"s":2004,"v":5.61,"doors":0,"remote":false},{"s":2004,"v":5.53,"doors":0,"remote":true}]
+OK  server /health {"ok":true,"service":"railworld-multiplayer-alpha","version":"9.7.0-alpha","uptimeS":185,"sessions":1,"running":1,"players":2,"connections":2,"messages":343,"rejected":0,"rssMB":61}
+OK  geen JS-fouten []
+MISLUKT (1)

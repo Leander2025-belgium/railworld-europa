@@ -1,0 +1,13 @@
+OK  sessie aangemaakt "P75UQW"
+OK  lobby: 2 spelers, rollen, klaar [["Anna","driver",false],["Bram","passenger",true]]
+OK  lobbychat "ontvangen"
+OK  beide in dezelfde wereld (zelfde seed, sessietrein, tijd) [{"mode":"driver","time":34799,"train":{"s":1932,"v":0,"doors":1,"remote":false},"id":"IC 509","seed":91149},{"mode":"passenger","time":34800,"train":{"s":1932,"v":0,"doors":0.8000000000000007,"remote":true},"id":"IC 509","seed":91149}]
+OK  positiesynchronisatie: elk ziet de ander [[{"id":"p2","x":-50733,"z":-20160,"space":"station"}],[{"id":"p1","x":-50546,"z":-19775,"space":"train"}]]
+OK  servervalidatie: reiziger kan de trein niet verplaatsen {"t":"err","code":"role","msg":"Alleen de machinist stuurt de trein"}
+OK  chat in het spel "ontvangen"
+OK  gezamenlijke deuren (machinist sluit → reiziger ziet dicht) 0
+OK  opnieuw verbonden met dezelfde speler {"state":"online","id":"p2","log":[["vis","visible"],[343,"close",4000],[343,"reconnecting",1000],[2303,"welcome","P75UQW"],[2304,"resumed","P75UQW"]],"hartslag":{"ticks":3,"frames":10,"long":[[0,340],[344,349],[695,305],[1000,327],[1335,337],[1673,308],[1982,321],[2304,370],[2682,320],[3003,303]]}}
+OK  treinsynchronisatie tijdens het rijden [{"s":2000,"v":5.71,"doors":0,"remote":false},{"s":1998,"v":5.54,"doors":0,"remote":true}]
+OK  server /health {"ok":true,"service":"railworld-multiplayer-alpha","version":"9.7.0-alpha","uptimeS":187,"sessions":1,"running":1,"players":2,"connections":2,"messages":335,"rejected":0,"rssMB":61}
+OK  geen JS-fouten []
+ALLES GESLAAGD

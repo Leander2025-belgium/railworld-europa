@@ -1,0 +1,13 @@
+OK  sessie aangemaakt "LNU5V4"
+OK  lobby: 2 spelers, rollen, klaar [["Anna","driver",false],["Bram","passenger",true]]
+OK  lobbychat "ontvangen"
+OK  beide in dezelfde wereld (zelfde seed, sessietrein, tijd) [{"mode":"driver","time":32817,"train":{"s":1932,"v":0,"doors":1,"remote":false},"id":"IC 1809","seed":708043},{"mode":"passenger","time":32818,"train":{"s":1932,"v":0,"doors":0.7333333333333343,"remote":true},"id":"IC 1809","seed":708043}]
+OK  positiesynchronisatie: elk ziet de ander [[{"id":"p2","x":-50733,"z":-20160,"space":"station"}],[{"id":"p1","x":-50546,"z":-19775,"space":"train"}]]
+OK  servervalidatie: reiziger kan de trein niet verplaatsen {"t":"err","code":"role","msg":"Alleen de machinist stuurt de trein"}
+OK  chat in het spel "ontvangen"
+OK  gezamenlijke deuren (machinist sluit → reiziger ziet dicht) 0
+OK  opnieuw verbonden met dezelfde speler {"state":"online","id":"p2","log":[["vis","visible"],[377,"close",4000],[377,"reconnecting",1000],[2244,"welcome","LNU5V4"],[2244,"resumed","LNU5V4"]],"hartslag":{"ticks":2,"frames":8,"long":[[2,374],[377,346],[724,381],[1106,308],[1426,401],[1835,404],[2245,362]]}}
+OK  treinsynchronisatie tijdens het rijden [{"s":1996,"v":5.47,"doors":0,"remote":false},{"s":1995,"v":5.3,"doors":0,"remote":true}]
+OK  server /health {"ok":true,"service":"railworld-multiplayer-alpha","version":"9.7.0-alpha","uptimeS":185,"sessions":1,"running":1,"players":2,"connections":2,"messages":433,"rejected":0,"rssMB":61}
+OK  geen JS-fouten []
+ALLES GESLAAGD
