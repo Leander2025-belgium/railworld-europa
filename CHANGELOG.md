@@ -44,6 +44,22 @@ er was geen echte Safari beschikbaar.
   Gemeten in de tunnel van Bologna (20:30, regen, Ultra, zonder HUD): na 3 s is het beeld 15,7 helder, vroeger 9,0. In de eerste
   ~1,5–2 s blijft het tunnelbeeld donker: de tunnelwanden zijn dan nog niet verlicht. Die oorzaak is **niet gevonden**. Drie
   geteste verklaringen bleken fout: extra opwarmbeelden, `prewarm` en de lichtbundeltextuur.
+- **Donkere tunnelbeelden – eindfase, oorzaken gevonden en opgelost** (`tests/e2e/depth101.cjs`, `tests/firstframe101.test.mjs`):
+  - *WebGL2, diepte:* de schermvullende pass van post100 schreef diepte 0 in de MSAA-dieptebuffer. Daardoor zagen GTAO
+    (omgevingsschaduw) en godrays een lege diepte: GTAO was vlak en godrays werkten niet, in alle post100-profielen.
+    Godrays waren al in 10.0.2 getroffen; GTAO sinds commit 3865c90 (hergebruik van de diepte). **De prestatiewinst die
+    toen voor dat hergebruik werd gemeld, is gemeten met een niet-werkende GTAO en is dus niet geldig.** Nu wordt de
+    scènediepte direct na de scènepass gekopieerd (`renderer.js`, `depthCopy`). depth101: alle afnemers ≈ referentie (0,998).
+  - *WebGPU, GTAO:* de MRT-normalen gaven radiale banden (AO-spreiding 54 tegenover 3–7 in WebGL2). GTAO reconstrueert de
+    normalen nu uit de diepte (`rendererGPU.js`); de AO is daarmee gelijkmatig.
+  - *Eerste zichtbare beeld:* de belichtingsmeter van WebGPU is asynchroon, dus het eerste beeld na het laadscherm werd
+    nog met belichting 1,0 getekend (beeld 10,6 tegenover 18,4 daarna). `Game.start()` wacht nu, achter het laadscherm, tot
+    de eerste meting en één volledig getekend beeld (`awaitFirstExposure`, maximaal 60 s; alleen als de automatische belichting
+    actief is). Gemeten in de tunnel van Bologna (20:30, regen, Ultra, SwiftShader): eerste beeld 18,3, daarna 18,4–18,7.
+    Verhouding WebGPU/WebGL2 in de stabiele toestand nu ≈ 0,93 (was ≈ 0,7–0,8).
+  - Bisectie van het eerste beeld: textuur, schaduwen, CSM, pixelverhouding, wolken, zichtafstand, lichtvolumes,
+    omgevingskaart en shadercompilatie waren **niet** de oorzaak.
+- TGV Duplex en andere dubbeldekkers: het benedendek had geen plafond met lichtlijnen (plafondhelderheid 37 → 175–188).
 - Geheugen en renderbelasting (`docs/PERFORMANCE-10.1.md`, SwiftShader):
   - schaduwproxy's;
   - CPU-kopieën van statische geometrie en KTX2-mipmaps vrijgegeven na upload;
@@ -65,6 +81,14 @@ er was geen echte Safari beschikbaar.
   - In totaal 185 routes (RC2: 180).
 - 15 nieuwe doorgaande reizen (30 in totaal): o.a. München ↔ Budapest (Railjet), London ↔ Paris, London ↔ Brussel, Amsterdam ↔ London, Paris ↔ Strasbourg/Karlsruhe,
   Perpignan → Barcelona, Brussel → Paris via Fretin.
+- **Fout gevonden en opgelost (eindfase):** op de zes doorgaande Eurostar-reizen (London ↔ Brussel/Paris/Amsterdam) gold in de
+  Kanaaltunnel 300 km/h in plaats van 160 km/h. `composeJourney` nam de vaste limieten van london-lille niet mee. Gevonden met
+  de nieuwe speelbaarheidstest `tests/e2e/channel101.cjs`; regressietest in `tests/connected101.test.mjs`.
+- Vertrekbord: als er in de komende twee uur niets vertrekt (bijvoorbeeld 's nachts), toont het bord nu een melding in plaats
+  van een lege tabel (NL/FR/DE/EN).
+- Live Data reproduceerbaar: `tests/e2e/live101fixed.cjs` speelt opgenomen hubantwoorden af met een vaste testklok
+  (`tests/fixtures/live101/`), overdag en 's nachts (synthetisch: zonder treinen). Dit komt naast de bestaande test met echte
+  livegegevens (`live91.cjs`).
 - Alle 15 verplichte stations (St Pancras, Lille Europe, Calais-Fréthun, Brussel-C/Zuid, Paris Nord, Den Haag C, Strasbourg,
   Frankfurt Hbf, Basel SBB, Zürich HB, Milano C, Barcelona Sants, Berlin Hbf, Wien Hbf) liggen op een speelbare route.
 - De RailPhone-reisplanner onderscheidt een interne routegrens (doorgaande reis) van een echte overstap.
