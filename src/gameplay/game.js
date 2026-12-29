@@ -200,6 +200,22 @@ export class Game {
     try { installStudio(this); } catch (e) { console.warn('studio', e); }
     this.running = true; this.lastSave = performance.now();
     bus.emit('game:start', this);
+    await this.awaitFirstExposure();
+  }
+  /* 10.1: het laadscherm pas weghalen als de automatische oogaanpassing het eerste beeld gemeten heeft en daarna een beeld met
+     die belichting gerenderd is. Vroeger kreeg het eerste zichtbare beeld de startfactor 1,0: in WebGPU wordt asynchroon gemeten,
+     zodat bij nacht in een tunnel het eerste beeld ~43 % te donker was (gemeten 10,4 tegen 18,2 gemiddelde helderheid) en bij
+     lage beeldsnelheid seconden bleef staan. De hoofdlus draait pas na start(); daarom worden hier zelf beelden gerenderd met
+     frame(0): dezelfde volgorde als in het spel (camera, tunnel/atmosfeer, renderen), zonder simulatietijd. Op een echte GPU
+     duurt dit enkele beelden; bij softwarerendering (SwiftShader) kost het eerste WebGPU-beeld door het compileren van de shaders
+     20–30 s. Begrensd op 60 s; daarna start het spel zoals vroeger. */
+  async awaitFirstExposure(maxMs = 60000) {
+    const r = this.r; if (!r.exposureLive?.() || typeof document === 'undefined' || document.hidden) return;
+    const t0 = performance.now(), live = () => this.running && performance.now() - t0 < maxMs;
+    const step = async () => { this.frame(0); await new Promise(f => setTimeout(f, 16)); };
+    while (live() && r.eye?.lum0 == null) await step();
+    const n0 = r.drawN || 0; while (live() && (r.drawN || 0) <= n0) await step();
+    while (live() && r._busy) await new Promise(f => setTimeout(f, 16)); // WebGPU offscreen: beeld is pas klaar als de GPU het afgewerkt heeft
   }
   // ---------------- spelertrein ----------------
   preparePlayerRun(cfg) {

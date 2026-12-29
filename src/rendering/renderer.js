@@ -7,6 +7,7 @@ import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js'
 import { SMAAPass } from 'three/addons/postprocessing/SMAAPass.js';
 import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
 import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
+import { FullScreenQuad } from 'three/addons/postprocessing/Pass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { BokehPass } from 'three/addons/postprocessing/BokehPass.js';
 import { gfx, settings } from '../core/settings.js';
@@ -137,12 +138,24 @@ export class Renderer {
     if (g.shadows) { this.sun.shadow.mapSize.set(g.shadows, g.shadows); if (this.sun.shadow.map) { this.sun.shadow.map.dispose(); this.sun.shadow.map = null; } const ext = this._shExt = g.shadows >= 4096 ? 160 : g.shadows >= 2048 ? 120 : 80; Object.assign(this.sun.shadow.camera, { left: -ext, right: ext, top: ext, bottom: -ext, near: 1, far: 1500 }); this.sun.shadow.camera.updateProjectionMatrix(); }
     this.camera.far = g.view + 3000; this.camera.updateProjectionMatrix();
     this.setupPhysSky(g);
-    if (this.composer) { this.taa?.dispose(); this.composer.renderTarget1.dispose(); this.composer.renderTarget2.dispose(); this.composer = null; }
+    if (this.composer) { this.taa?.dispose(); this.composer.renderTarget1.dispose(); this.composer.renderTarget2.dispose(); this.composer = null; } if (this.depthCopy) { this.depthCopy.dispose(); this.depthCopy = null; this._depthQuad?.dispose(); this._depthQuad = null; this.sceneDepth = null; }
     if (g.pixelRatio >= 1 || g.smaa) {
       const size = r.getDrawingBufferSize(new THREE.Vector2());
       const gr = !!(g.godrays ?? g.bloom), p100 = !!(g.ssr || g.motionBlur), taa = taaOn(g, settings); const rt = new THREE.WebGLRenderTarget(size.x, size.y, { type: THREE.HalfFloatType, samples: r.capabilities.isWebGL2 ? 4 : 0, ...(gr || p100 || taa ? { depthTexture: new THREE.DepthTexture(size.x, size.y) } : {}) });
       const c = new EffectComposer(r, rt); c.setPixelRatio(1); c.setSize(size.x, size.y);
-      { const rp = new RenderPass(this.scene, this.camera), rr = rp.render.bind(rp); rp.render = (ren, wb, rb, dt, mask) => { this.sceneDepth = rb.depthTexture; rr(ren, wb, rb, dt, mask); }; c.addPass(rp); } // 10.0: diepte van de scène vastleggen (de buffers wisselen per pass)
+      /* 10.0: diepte van de scène vastleggen (de buffers wisselen per pass).
+         10.1-fix: de diepte meteen na de scènepass kopiëren naar een eigen float-target dat geen enkele latere pass als schrijfbuffer
+         gebruikt. Vroeger wezen TAA, natte reflecties/bewegingsonscherpte, GTAO en lichtstralen naar de dieptetextuur van de
+         composerbuffer zelf; de volgende schermvullende pass (post100) tekende in diezelfde MSAA-buffer met diepte 0, en bij het
+         oplossen van de MSAA kwam die 0 in de dieptetextuur. Gevolg (gemeten, tests/e2e/depth101.cjs): GTAO zonder werking (vlakke
+         AO-buffer) en lichtstralen zonder geldige luchtdetectie in elk profiel met post100 (Gemiddeld en hoger). */
+      { const rp = new RenderPass(this.scene, this.camera), rr = rp.render.bind(rp);
+        const dc = this.depthCopy = rt.depthTexture && r.extensions.has('EXT_color_buffer_float') ? new THREE.WebGLRenderTarget(size.x, size.y, { type: THREE.FloatType, format: THREE.RedFormat, minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter, depthBuffer: false, generateMipmaps: false }) : null;
+        const dq = dc ? new FullScreenQuad(new THREE.ShaderMaterial({ uniforms: { tD: { value: null } }, vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }', fragmentShader: 'uniform sampler2D tD; varying vec2 vUv; void main(){ gl_FragColor = vec4(texture2D(tD, vUv).r, 0.0, 0.0, 1.0); }', depthTest: false, depthWrite: false })) : null;
+        this._depthQuad = dq;
+        rp.render = (ren, wb, rb, dt, mask) => { rr(ren, wb, rb, dt, mask);
+          if (dc && rb.depthTexture) { const prev = ren.getRenderTarget(); dq.material.uniforms.tD.value = rb.depthTexture; ren.setRenderTarget(dc); dq.render(ren); ren.setRenderTarget(prev); this.sceneDepth = dc.texture; } else this.sceneDepth = rb.depthTexture; };
+        c.addPass(rp); }
       if (taa) { this.taa = new TAAPass(() => this.sceneDepth); c.addPass(this.taa); this.taaSt = { pass: this.taa }; } else { this.taa = null; this.taaSt = null; } // 10.0 RC2: temporele AA (taa.js)
       if (p100) { const pp = new ShaderPass(POST100_GLSL), rd = pp.render.bind(pp); pp.render = (ren, wb, rb, dt, mask) => { pp.uniforms.tDepth.value = this.sceneDepth; rd(ren, wb, rb, dt, mask); }; this.p100 = pp; c.addPass(pp); } else this.p100 = null; // 10.0 natte reflecties + bewegingsonscherpte
       if (g.gtao) { try { this.gtao = new GTAOPass(this.scene, this.camera, size.x, size.y); this.gtao.output = GTAOPass.OUTPUT.Default; this.gtao.blendIntensity = 0.85; this.gtao.updateGtaoMaterial({ radius: 0.9, distanceExponent: 1.5, thickness: 1.0, scale: 1.0 });
@@ -191,7 +204,7 @@ export class Renderer {
   }
   // 7.0: dynamische resolutie: schaal 0,5–1 op de pixelverhouding van het profiel (zonder de postprocessing opnieuw op te bouwen)
   setResScale(f) { f = Math.max(0.5, Math.min(1, f)); if (Math.abs(f - (this.resScale || 1)) < 0.02) return; this.resScale = f; this.renderer.setPixelRatio(Math.min(devicePixelRatio || 1, this.g.pixelRatio) * f); this.resize(); }
-  resize() { this.resizePhys(); this.camera.aspect = innerWidth / innerHeight; this.camera.updateProjectionMatrix(); this.renderer.setSize(innerWidth, innerHeight, false); if (this.composer) { const s = this.renderer.getDrawingBufferSize(new THREE.Vector2()); this.composer.setSize(s.x, s.y); if (this.gtao) this.gtao.setSize(s.x, s.y); } }
+  resize() { this.resizePhys(); this.camera.aspect = innerWidth / innerHeight; this.camera.updateProjectionMatrix(); this.renderer.setSize(innerWidth, innerHeight, false); if (this.composer) { const s = this.renderer.getDrawingBufferSize(new THREE.Vector2()); this.composer.setSize(s.x, s.y); this.depthCopy?.setSize(s.x, s.y); if (this.gtao) this.gtao.setSize(s.x, s.y); } }
   // atmosfeer bijwerken vanuit zonnestand + weer
   setAtmosphere(sunDir, w, gameTime) {
     const el = sunDir.y; const day = clamp(el * 4 + 0.25, 0, 1), sunset = clamp(1 - Math.abs(el - 0.05) * 6, 0, 1), night = clamp(-el * 6, 0, 1);
@@ -249,7 +262,7 @@ export class Renderer {
   // RC2: resize-luisteraar loskoppelen bij het einde van een rit (Game.dispose); anders houdt de closure de oude renderer + scène vast
   unlisten() { removeEventListener('resize', this._onResize); this.conv?.release?.(); } // 10.1-fix: ook de materiaalconverter (WebGPU) loslaten
   disposeOwn() { removeEventListener('resize', this._onResize); const T = (x) => { try { x?.dispose?.(); } catch (e) { /* al vrij */ } };
-    T(this.envRT); this.envRT = null; T(this.sun?.shadow?.map); if (this.sun?.shadow) this.sun.shadow.map = null; T(this.composer?.renderTarget1); T(this.composer?.renderTarget2);
+    T(this.envRT); this.envRT = null; T(this.sun?.shadow?.map); if (this.sun?.shadow) this.sun.shadow.map = null; T(this.composer?.renderTarget1); T(this.composer?.renderTarget2); T(this.depthCopy); T(this._depthQuad);
     for (const pass of this.composer?.passes || []) T(pass); T(this.phys?.rt); T(this.phys?.rt2); T(this.pmrem); T(this.offRT); this.offRT = null; T(this.pipe); }
   // 10.0 Seamless 2.0: scène vooraf compileren en texturen uploaden zonder te tekenen (KHR_parallel_shader_compile / async)
   async prewarm() { const r = this.renderer; this.camera.updateMatrixWorld(); if (r.compileAsync) await r.compileAsync(this.scene, this.camera); else r.compile?.(this.scene, this.camera);
@@ -287,8 +300,9 @@ export class Renderer {
     if (this.taaSt && this.composer) { const s = this.renderer.getDrawingBufferSize(this._dbs || (this._dbs = new THREE.Vector2())); taaBegin(this.taaSt, this.camera, s.x, s.y); }
     try { if (this.composer) this.composer.render(); else this.renderer.render(this.scene, this.camera); } finally { if (this.taaSt && this.composer) taaEnd(this.taaSt, this.camera); }
     if (this._pp) postAfter(this._pp);
-    if (on) ea.meter(this.renderer); this.renderer.toneMappingExposure = base;
+    if (on) ea.meter(this.renderer); this.renderer.toneMappingExposure = base; this.drawN = (this.drawN || 0) + 1;
   }
+  exposureLive() { return settings.autoExposure !== false && !this.photoLock; } // 10.1: zie Game.awaitFirstExposure
   info() { return this.renderer.info; }
   // 9.0: rendererneutrale tellers (WebGL: render.calls, WebGPU: render.drawCalls)
   stats() { const i = this.renderer.info, R = i.render || {}; return { calls: R.calls ?? R.drawCalls ?? 0, triangles: R.triangles ?? 0, geometries: i.memory?.geometries ?? 0, textures: i.memory?.textures ?? 0 }; }

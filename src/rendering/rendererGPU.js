@@ -53,6 +53,8 @@ export class RendererGPU extends Renderer {
     if (this._pp) postAfter(this._pp);
     if (on) ea.meterGPU(r, sp.renderTarget, r.toneMappingExposure, THREE.DataUtils); r.toneMappingExposure = base;
   }
+  // 10.1: draait de automatische oogaanpassing (alleen met de nabewerkingsketen; zie Game.awaitFirstExposure)
+  exposureLive() { return !!this.post?.scenePass && settings.autoExposure !== false && !this.photoLock; }
   // beeld teruglezen (fotomodus, tests): rendert één frame in een render target en geeft een 2D-canvas terug
   async capture() {
     const r = this.renderer, s = r.getDrawingBufferSize(new THREE.Vector2()); let rt = this.offRT, temp = false;
@@ -119,13 +121,17 @@ export class RendererGPU extends Renderer {
     this.post = { gtao: null, bloom: null, scenePass, traa: null }; this.p100 = null;
     // 10.0 RC2: één MRT voor GTAO (normalen) en TAA (snelheid per object); TRAANode (three.js-addon) doet jitter, terugprojectie en clipping
     const wantAO = !!(g.gtao && this.addons?.ao), wantTAA = !!(taaOn(g, settings) && this.addons?.traa);
-    if (wantAO || wantTAA) scenePass.setMRT(mrt({ output, ...(wantAO ? { normal: normalView } : {}), ...(wantTAA ? { velocity: TSL.velocity } : {}) }));
+    /* 10.1-fix: GTAO reconstrueert de normalen uit de diepte (zoals GTAOPass in WebGL2) en krijgt geen MRT-normalen meer. De MRT-normalen
+       (normalView) van binnenuit bekeken tunnelwanden wezen van de camera weg; GTAO zag die vlakken als afgekeerd en verdonkerde de hele
+       tunnelwand in stralen vanaf het verdwijnpunt (AO-gemiddelde 210/255 tegen 239 met normalen uit diepte, WebGL2 247). Eén
+       render-target minder in de scènepass. */
+    if (wantTAA) scenePass.setMRT(mrt({ output, velocity: TSL.velocity }));
     let base = scenePass.getTextureNode('output');
     if (wantTAA) { try { const tr = this.addons.traa(base, scenePass.getTextureNode('depth'), scenePass.getTextureNode('velocity'), this.camera); this.post.traa = tr; col = tr; base = tr.getTextureNode(); } catch (e) { console.warn('TAA (WebGPU) niet beschikbaar', e); } }
     if ((g.ssr || g.motionBlur) && this.addons?.post100) { try { const P = this.addons.post100(TSL, base, scenePass.getTextureNode('depth')); this.p100 = P.u; col = P.node; } catch (e) { console.warn('10.0 post (WebGPU) niet beschikbaar', e); } } // natte reflecties + bewegingsonscherpte
-    // GTAO (ambient occlusion) vraagt normalen uit dezelfde pass (MRT)
+    // GTAO (ambient occlusion): normalen uit de diepte (zie hierboven)
     if (g.gtao && this.addons?.ao) {
-      try { const aoN = this.addons.ao(scenePass.getTextureNode('depth'), scenePass.getTextureNode('normal'), this.camera); aoN.radius.value = 0.9; aoN.thickness.value = 1.0; aoN.distanceExponent.value = 1.5;
+      try { const aoN = this.addons.ao(scenePass.getTextureNode('depth'), null, this.camera); aoN.radius.value = 0.9; aoN.thickness.value = 1.0; aoN.distanceExponent.value = 1.5;
         this.post.gtao = aoN; col = vec4(col.rgb.mul(mix(float(1), aoN.getTextureNode().r, float(0.85))), col.a); } catch (e) { console.warn('GTAO (WebGPU) niet beschikbaar', e); }
     }
     this.godU = null;
@@ -175,11 +181,11 @@ export class RendererGPU extends Renderer {
     const sky = () => { if (this.phys) { this.camera.updateMatrixWorld(); this.renderSkyPass(); } };
     if (this.offRT) { // offscreen geen presentatie → zelf tempo houden: pas een nieuw frame als de GPU het vorige af heeft
       if (this._busy) { this.skipped = (this.skipped || 0) + 1; return; }
-      sky(); this.renderer.setRenderTarget(this.offRT); this.renderFrame(); this.renderer.setRenderTarget(null); this.keepStats();
+      sky(); this.renderer.setRenderTarget(this.offRT); this.renderFrame(); this.renderer.setRenderTarget(null); this.keepStats(); this.drawN = (this.drawN || 0) + 1;
       const q = this.renderer.backend.device?.queue; if (q) { this._busy = true; q.onSubmittedWorkDone().then(() => { this._busy = false; }, () => { this._busy = false; }); }
       return;
     }
-    sky(); this.renderFrame(); this.keepStats();
+    sky(); this.renderFrame(); this.keepStats(); this.drawN = (this.drawN || 0) + 1;
   }
   // info.render wordt per render()-aanroep gereset (ook door een readback of een overgeslagen offscreen-frame) → laatste volledige frame bewaren
   keepStats() { const R = this.renderer.info.render || {}; this._last = { calls: R.drawCalls ?? R.calls ?? 0, triangles: R.triangles ?? 0 }; }
