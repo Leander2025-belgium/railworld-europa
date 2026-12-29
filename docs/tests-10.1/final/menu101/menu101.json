@@ -1,0 +1,1105 @@
+{
+ "pass": true,
+ "base": "lokale HTTP-server",
+ "when": "2026-12-29T19:15:00.138Z",
+ "results": [
+  {
+   "scenario": "s1:normaal+alle-knoppen",
+   "engine": "chromium",
+   "version": "158.0.8127.88",
+   "ms": 130541,
+   "pass": true,
+   "gate": "lokaal",
+   "ready": {
+    "ready": true,
+    "failed": null,
+    "attempt": 0,
+    "stage": "ready",
+    "app": true,
+    "ms": 1850,
+    "timedOut": false
+   },
+   "menu": {
+    "empty": [],
+    "noHandler": [],
+    "missing": [],
+    "n": 20
+   },
+   "dead": [],
+   "clicks": [
+    {
+     "id": "btnNew",
+     "ok": true,
+     "how": "setup"
+    },
+    {
+     "id": "btnFree",
+     "ok": true,
+     "how": "setup"
+    },
+    {
+     "id": "btnDriver",
+     "ok": true,
+     "how": "setup"
+    },
+    {
+     "id": "btnPassenger",
+     "ok": true,
+     "how": "setup"
+    },
+    {
+     "id": "btnConductor",
+     "ok": true,
+     "how": "setup"
+    },
+    {
+     "id": "btnDispatcher",
+     "ok": true,
+     "how": "setup"
+    },
+    {
+     "id": "btnCareer",
+     "ok": true,
+     "how": "careerScreen"
+    },
+    {
+     "id": "btnCompany",
+     "ok": true,
+     "how": "companyScreen"
+    },
+    {
+     "id": "btnMp",
+     "ok": true,
+     "how": "mpScreen"
+    },
+    {
+     "id": "btnChallenges",
+     "ok": true,
+     "how": "p3Screen"
+    },
+    {
+     "id": "btnRandom",
+     "ok": true,
+     "how": "loading"
+    },
+    {
+     "id": "btnPlanner",
+     "ok": true,
+     "how": "p3Screen"
+    },
+    {
+     "id": "btnMap",
+     "ok": true,
+     "how": "map"
+    },
+    {
+     "id": "btnCollection",
+     "ok": true,
+     "how": "collection"
+    },
+    {
+     "id": "btnTutorial",
+     "ok": true,
+     "how": "loading"
+    },
+    {
+     "id": "btnScenEd",
+     "ok": true,
+     "how": "p3Screen"
+    },
+    {
+     "id": "btnLivEd",
+     "ok": true,
+     "how": "p3Screen"
+    },
+    {
+     "id": "btnSettings",
+     "ok": true,
+     "how": "settingsScreen"
+    },
+    {
+     "id": "btnPacks",
+     "ok": true,
+     "how": "packsScreen"
+    },
+    {
+     "id": "btnDiag",
+     "ok": true,
+     "how": "modal"
+    }
+   ],
+   "pageErrors": []
+  },
+  {
+   "scenario": "s2:taalbestand-500",
+   "engine": "chromium",
+   "version": "158.0.8127.88",
+   "ms": 5775,
+   "pass": true,
+   "ready": {
+    "ready": true,
+    "failed": null,
+    "attempt": 0,
+    "stage": "ready",
+    "app": true,
+    "ms": 1477,
+    "timedOut": false
+   },
+   "empty": [],
+   "click": {
+    "id": "btnNew",
+    "reacted": true,
+    "how": {
+     "scr": [
+      "setup"
+     ],
+     "modal": false,
+     "toast": null,
+     "boot": false,
+     "diag": false
+    }
+   }
+  },
+  {
+   "scenario": "s3:tijdelijke-fout-main",
+   "engine": "chromium",
+   "version": "158.0.8127.88",
+   "ms": 10524,
+   "pass": true,
+   "ready": {
+    "ready": true,
+    "failed": null,
+    "attempt": 1,
+    "stage": "ready",
+    "app": true,
+    "ms": 6261,
+    "timedOut": false
+   },
+   "mainHits": 25,
+   "click": {
+    "id": "btnSettings",
+    "reacted": true,
+    "how": {
+     "scr": [
+      "settingsScreen"
+     ],
+     "modal": false,
+     "toast": null,
+     "boot": false,
+     "diag": false
+    }
+   }
+  },
+  {
+   "scenario": "s4:module-404",
+   "engine": "chromium",
+   "version": "158.0.8127.88",
+   "ms": 13671,
+   "pass": true,
+   "exact": true,
+   "ready": {
+    "ready": false,
+    "failed": {
+     "stage": "code",
+     "msg": "src/main.js of een module die het nodig heeft kon niet laden:\nsrc/ui/companyui.js → HTTP 404 · text/plain\n  importketen: src/main.js → src/ui/companyui.js"
+    },
+    "attempt": 2,
+    "stage": "code",
+    "app": false,
+    "ms": 13187,
+    "timedOut": false
+   },
+   "panel": {
+    "visible": true,
+    "buttons": [
+     "Opnieuw proberen",
+     "Start in noodmodus",
+     "Service worker herstellen en herladen",
+     "Diagnose"
+    ],
+    "text": "RailWorld Europe 10.1.0\nRailWorld Europe kon niet volledig starten\nStap: Code laden · 10.1.0 · #3\nFout: src/main.js of een module die het nodig heeft kon niet laden:\nsrc/ui/companyui.js → HTTP 404 · text/plain\n  importketen: src/main.js → src/ui/companyui.js\nJe saves, instellingen, account en licent"
+   },
+   "click": {
+    "id": "btnNew",
+    "reacted": true,
+    "how": {
+     "scr": [],
+     "modal": false,
+     "toast": null,
+     "boot": true,
+     "diag": false
+    }
+   },
+   "diag": true
+  },
+  {
+   "scenario": "s5:mime-type",
+   "engine": "chromium",
+   "version": "158.0.8127.88",
+   "ms": 13020,
+   "pass": true,
+   "exact": true,
+   "ready": {
+    "ready": false,
+    "failed": {
+     "stage": "code",
+     "msg": "src/main.js of een module die het nodig heeft kon niet laden:\nsrc/core/util.js → HTTP 200 · text/plain\n  importketen: src/main.js → src/core/util.js"
+    },
+    "attempt": 2,
+    "stage": "code",
+    "app": false,
+    "ms": 12818,
+    "timedOut": false
+   },
+   "panel": {
+    "visible": true,
+    "buttons": 4
+   }
+  },
+  {
+   "scenario": "s10:syntaxfout-module",
+   "engine": "chromium",
+   "version": "158.0.8127.88",
+   "ms": 31170,
+   "pass": true,
+   "moduleError": {
+    "message": "Uncaught SyntaxError: Unexpected end of input",
+    "file": "http://localhost:40861/src/core/util.js",
+    "line": 3,
+    "col": 1,
+    "stack": "SyntaxError: Unexpected end of input"
+   },
+   "ready": {
+    "ready": false,
+    "failed": {
+     "stage": "code",
+     "msg": "Het opstarten staat stil sinds 30 s\nCodefout: Uncaught SyntaxError: Unexpected end of input @ http://localhost:40861/src/core/util.js:3:1\nerror: Uncaught SyntaxError: Unexpected end of input @ http://localhost:40861/src/core/util.js:3"
+    },
+    "attempt": 0,
+    "stage": "code",
+    "app": false,
+    "ms": 30559,
+    "timedOut": false
+   }
+  },
+  {
+   "scenario": "s6:geen-webgl",
+   "engine": "chromium",
+   "version": "158.0.8127.88",
+   "ms": 828,
+   "pass": true,
+   "ready": {
+    "ready": true,
+    "failed": null,
+    "attempt": 0,
+    "stage": "ready",
+    "app": true,
+    "ms": 294,
+    "timedOut": false
+   },
+   "showroomHidden": true,
+   "click": {
+    "id": "btnNew",
+    "reacted": true,
+    "how": {
+     "scr": [
+      "setup"
+     ],
+     "modal": false,
+     "toast": null,
+     "boot": false,
+     "diag": false
+    }
+   },
+   "pageErrors": []
+  },
+  {
+   "scenario": "s7:noodmodus",
+   "engine": "chromium",
+   "version": "158.0.8127.88",
+   "ms": 2300,
+   "pass": true,
+   "ready": {
+    "ready": true,
+    "failed": null,
+    "attempt": 0,
+    "stage": "ready",
+    "app": true,
+    "ms": 289,
+    "timedOut": false
+   },
+   "st": {
+    "banner": true,
+    "sw": 0,
+    "safe": true
+   },
+   "click": {
+    "id": "btnSettings",
+    "reacted": true,
+    "how": {
+     "scr": [
+      "settingsScreen"
+     ],
+     "modal": false,
+     "toast": null,
+     "boot": false,
+     "diag": false
+    }
+   }
+  },
+  {
+   "scenario": "s8:cache-migratie+saves",
+   "engine": "chromium",
+   "version": "158.0.8127.88",
+   "ms": 11117,
+   "pass": true,
+   "lost": [],
+   "cacheKeys": [
+    "rw-packs-v2"
+   ],
+   "sw": "http://localhost:40861/sw.js?v=10.1.0"
+  },
+  {
+   "scenario": "s9:diagnose-zonder-game",
+   "engine": "chromium",
+   "version": "158.0.8127.88",
+   "ms": 301,
+   "pass": true
+  },
+  {
+   "scenario": "s1:normaal+alle-knoppen",
+   "engine": "webkit",
+   "version": "26.6",
+   "ms": 71319,
+   "pass": true,
+   "gate": "lokaal",
+   "ready": {
+    "ready": true,
+    "failed": null,
+    "attempt": 0,
+    "stage": "ready",
+    "app": true,
+    "ms": 1070,
+    "timedOut": false
+   },
+   "menu": {
+    "empty": [],
+    "noHandler": [],
+    "missing": [],
+    "n": 20
+   },
+   "dead": [],
+   "clicks": [
+    {
+     "id": "btnNew",
+     "ok": true,
+     "how": "setup"
+    },
+    {
+     "id": "btnFree",
+     "ok": true,
+     "how": "setup"
+    },
+    {
+     "id": "btnDriver",
+     "ok": true,
+     "how": "setup"
+    },
+    {
+     "id": "btnPassenger",
+     "ok": true,
+     "how": "setup"
+    },
+    {
+     "id": "btnConductor",
+     "ok": true,
+     "how": "setup"
+    },
+    {
+     "id": "btnDispatcher",
+     "ok": true,
+     "how": "setup"
+    },
+    {
+     "id": "btnCareer",
+     "ok": true,
+     "how": "careerScreen"
+    },
+    {
+     "id": "btnCompany",
+     "ok": true,
+     "how": "companyScreen"
+    },
+    {
+     "id": "btnMp",
+     "ok": true,
+     "how": "mpScreen"
+    },
+    {
+     "id": "btnChallenges",
+     "ok": true,
+     "how": "p3Screen"
+    },
+    {
+     "id": "btnRandom",
+     "ok": true,
+     "how": "loading"
+    },
+    {
+     "id": "btnPlanner",
+     "ok": true,
+     "how": "p3Screen"
+    },
+    {
+     "id": "btnMap",
+     "ok": true,
+     "how": "map"
+    },
+    {
+     "id": "btnCollection",
+     "ok": true,
+     "how": "collection"
+    },
+    {
+     "id": "btnTutorial",
+     "ok": true,
+     "how": "loading"
+    },
+    {
+     "id": "btnScenEd",
+     "ok": true,
+     "how": "p3Screen"
+    },
+    {
+     "id": "btnLivEd",
+     "ok": true,
+     "how": "p3Screen"
+    },
+    {
+     "id": "btnSettings",
+     "ok": true,
+     "how": "settingsScreen"
+    },
+    {
+     "id": "btnPacks",
+     "ok": true,
+     "how": "packsScreen"
+    },
+    {
+     "id": "btnDiag",
+     "ok": true,
+     "how": "modal"
+    }
+   ],
+   "pageErrors": [
+    "/localhost:40861/assets/models/dog.glb due to access control checks.",
+    "/localhost:40861/assets/models/drinking_fountain.glb due to access control checks.",
+    "/localhost:40861/assets/models/fallen_log.glb due to access control checks.",
+    "/localhost:40861/assets/models/fence_wood.glb due to access control checks.",
+    "/localhost:40861/assets/models/fountain.glb due to access control checks.",
+    "/localhost:40861/assets/models/fox.glb due to access control checks.",
+    "/localhost:40861/assets/models/fridge.glb due to access control checks.",
+    "/localhost:40861/assets/models/fridge.lod1.glb due to access control checks."
+   ]
+  },
+  {
+   "scenario": "s2:taalbestand-500",
+   "engine": "webkit",
+   "version": "26.6",
+   "ms": 3809,
+   "pass": true,
+   "ready": {
+    "ready": true,
+    "failed": null,
+    "attempt": 0,
+    "stage": "ready",
+    "app": true,
+    "ms": 956,
+    "timedOut": false
+   },
+   "empty": [],
+   "click": {
+    "id": "btnNew",
+    "reacted": true,
+    "how": {
+     "scr": [
+      "setup"
+     ],
+     "modal": false,
+     "toast": null,
+     "boot": false,
+     "diag": false
+    }
+   }
+  },
+  {
+   "scenario": "s3:tijdelijke-fout-main",
+   "engine": "webkit",
+   "version": "26.6",
+   "ms": 7165,
+   "pass": true,
+   "ready": {
+    "ready": true,
+    "failed": null,
+    "attempt": 1,
+    "stage": "ready",
+    "app": true,
+    "ms": 5167,
+    "timedOut": false
+   },
+   "mainHits": 70,
+   "click": {
+    "id": "btnSettings",
+    "reacted": true,
+    "how": {
+     "scr": [
+      "settingsScreen"
+     ],
+     "modal": false,
+     "toast": null,
+     "boot": false,
+     "diag": false
+    }
+   }
+  },
+  {
+   "scenario": "s4:module-404",
+   "engine": "webkit",
+   "version": "26.6",
+   "ms": 13706,
+   "pass": true,
+   "exact": true,
+   "ready": {
+    "ready": false,
+    "failed": {
+     "stage": "code",
+     "msg": "src/main.js of een module die het nodig heeft kon niet laden:\nsrc/ui/companyui.js → HTTP 404 · text/plain\n  importketen: src/main.js → src/ui/companyui.js"
+    },
+    "attempt": 2,
+    "stage": "code",
+    "app": false,
+    "ms": 12993,
+    "timedOut": false
+   },
+   "panel": {
+    "visible": true,
+    "buttons": [
+     "Opnieuw proberen",
+     "Start in noodmodus",
+     "Service worker herstellen en herladen",
+     "Diagnose"
+    ],
+    "text": "RailWorld Europe 10.1.0\nRailWorld Europe kon niet volledig starten\nStap: Code laden · 10.1.0 · #3\nFout: src/main.js of een module die het nodig heeft kon niet laden:\nsrc/ui/companyui.js → HTTP 404 · text/plain\n  importketen: src/main.js → src/ui/companyui.js\nJe saves, instellingen, account en licent"
+   },
+   "click": {
+    "id": "btnNew",
+    "reacted": true,
+    "how": {
+     "scr": [],
+     "modal": false,
+     "toast": null,
+     "boot": true,
+     "diag": false
+    }
+   },
+   "diag": true
+  },
+  {
+   "scenario": "s5:mime-type",
+   "engine": "webkit",
+   "version": "26.6",
+   "ms": 13219,
+   "pass": true,
+   "exact": true,
+   "ready": {
+    "ready": false,
+    "failed": {
+     "stage": "code",
+     "msg": "src/main.js of een module die het nodig heeft kon niet laden:\nsrc/core/util.js → HTTP 200 · text/plain\n  importketen: src/main.js → src/core/util.js"
+    },
+    "attempt": 2,
+    "stage": "code",
+    "app": false,
+    "ms": 12583,
+    "timedOut": false
+   },
+   "panel": {
+    "visible": true,
+    "buttons": 4
+   }
+  },
+  {
+   "scenario": "s10:syntaxfout-module",
+   "engine": "webkit",
+   "version": "26.6",
+   "ms": 31439,
+   "pass": true,
+   "moduleError": {
+    "message": "SyntaxError: Unexpected end of script",
+    "file": "http://localhost:40861/src/core/util.js",
+    "line": 3,
+    "col": null,
+    "stack": null
+   },
+   "ready": {
+    "ready": false,
+    "failed": {
+     "stage": "code",
+     "msg": "Het opstarten staat stil sinds 31 s\nCodefout: SyntaxError: Unexpected end of script @ http://localhost:40861/src/core/util.js:3\nerror: SyntaxError: Unexpected end of script @ http://localhost:40861/src/core/util.js:3"
+    },
+    "attempt": 0,
+    "stage": "code",
+    "app": false,
+    "ms": 30852,
+    "timedOut": false
+   }
+  },
+  {
+   "scenario": "s6:geen-webgl",
+   "engine": "webkit",
+   "version": "26.6",
+   "ms": 1244,
+   "pass": true,
+   "ready": {
+    "ready": true,
+    "failed": null,
+    "attempt": 0,
+    "stage": "ready",
+    "app": true,
+    "ms": 328,
+    "timedOut": false
+   },
+   "showroomHidden": true,
+   "click": {
+    "id": "btnNew",
+    "reacted": true,
+    "how": {
+     "scr": [
+      "setup"
+     ],
+     "modal": false,
+     "toast": null,
+     "boot": false,
+     "diag": false
+    }
+   },
+   "pageErrors": []
+  },
+  {
+   "scenario": "s7:noodmodus",
+   "engine": "webkit",
+   "version": "26.6",
+   "ms": 2617,
+   "pass": true,
+   "ready": {
+    "ready": true,
+    "failed": null,
+    "attempt": 0,
+    "stage": "ready",
+    "app": true,
+    "ms": 318,
+    "timedOut": false
+   },
+   "st": {
+    "banner": true,
+    "sw": 0,
+    "safe": true
+   },
+   "click": {
+    "id": "btnSettings",
+    "reacted": true,
+    "how": {
+     "scr": [
+      "settingsScreen"
+     ],
+     "modal": false,
+     "toast": null,
+     "boot": false,
+     "diag": false
+    }
+   }
+  },
+  {
+   "scenario": "s8:cache-migratie+saves",
+   "engine": "webkit",
+   "version": "26.6",
+   "ms": 7381,
+   "pass": true,
+   "lost": [],
+   "cacheKeys": [
+    "rw-packs-v2"
+   ],
+   "sw": "http://localhost:40861/sw.js?v=10.1.0"
+  },
+  {
+   "scenario": "s9:diagnose-zonder-game",
+   "engine": "webkit",
+   "version": "26.6",
+   "ms": 532,
+   "pass": true
+  },
+  {
+   "scenario": "s1:normaal+alle-knoppen",
+   "engine": "firefox",
+   "version": "155.0",
+   "ms": 36325,
+   "pass": true,
+   "gate": "lokaal",
+   "ready": {
+    "ready": true,
+    "failed": null,
+    "attempt": 0,
+    "stage": "ready",
+    "app": true,
+    "ms": 327,
+    "timedOut": false
+   },
+   "menu": {
+    "empty": [],
+    "noHandler": [],
+    "missing": [],
+    "n": 20
+   },
+   "dead": [],
+   "clicks": [
+    {
+     "id": "btnNew",
+     "ok": true,
+     "how": "setup"
+    },
+    {
+     "id": "btnFree",
+     "ok": true,
+     "how": "setup"
+    },
+    {
+     "id": "btnDriver",
+     "ok": true,
+     "how": "setup"
+    },
+    {
+     "id": "btnPassenger",
+     "ok": true,
+     "how": "setup"
+    },
+    {
+     "id": "btnConductor",
+     "ok": true,
+     "how": "setup"
+    },
+    {
+     "id": "btnDispatcher",
+     "ok": true,
+     "how": "setup"
+    },
+    {
+     "id": "btnCareer",
+     "ok": true,
+     "how": "careerScreen"
+    },
+    {
+     "id": "btnCompany",
+     "ok": true,
+     "how": "companyScreen"
+    },
+    {
+     "id": "btnMp",
+     "ok": true,
+     "how": "mpScreen"
+    },
+    {
+     "id": "btnChallenges",
+     "ok": true,
+     "how": "p3Screen"
+    },
+    {
+     "id": "btnRandom",
+     "ok": true,
+     "how": "loading"
+    },
+    {
+     "id": "btnPlanner",
+     "ok": true,
+     "how": "p3Screen"
+    },
+    {
+     "id": "btnMap",
+     "ok": true,
+     "how": "map"
+    },
+    {
+     "id": "btnCollection",
+     "ok": true,
+     "how": "collection"
+    },
+    {
+     "id": "btnTutorial",
+     "ok": true,
+     "how": "loading"
+    },
+    {
+     "id": "btnScenEd",
+     "ok": true,
+     "how": "p3Screen"
+    },
+    {
+     "id": "btnLivEd",
+     "ok": true,
+     "how": "p3Screen"
+    },
+    {
+     "id": "btnSettings",
+     "ok": true,
+     "how": "settingsScreen"
+    },
+    {
+     "id": "btnPacks",
+     "ok": true,
+     "how": "packsScreen"
+    },
+    {
+     "id": "btnDiag",
+     "ok": true,
+     "how": "modal"
+    }
+   ],
+   "pageErrors": []
+  },
+  {
+   "scenario": "s2:taalbestand-500",
+   "engine": "firefox",
+   "version": "155.0",
+   "ms": 1471,
+   "pass": true,
+   "ready": {
+    "ready": true,
+    "failed": null,
+    "attempt": 0,
+    "stage": "ready",
+    "app": true,
+    "ms": 323,
+    "timedOut": false
+   },
+   "empty": [],
+   "click": {
+    "id": "btnNew",
+    "reacted": true,
+    "how": {
+     "scr": [
+      "setup"
+     ],
+     "modal": false,
+     "toast": null,
+     "boot": false,
+     "diag": false
+    }
+   }
+  },
+  {
+   "scenario": "s3:tijdelijke-fout-main",
+   "engine": "firefox",
+   "version": "155.0",
+   "ms": 5014,
+   "pass": true,
+   "ready": {
+    "ready": true,
+    "failed": null,
+    "attempt": 1,
+    "stage": "ready",
+    "app": true,
+    "ms": 4569,
+    "timedOut": false
+   },
+   "mainHits": 115,
+   "click": {
+    "id": "btnSettings",
+    "reacted": true,
+    "how": {
+     "scr": [
+      "settingsScreen"
+     ],
+     "modal": false,
+     "toast": null,
+     "boot": false,
+     "diag": false
+    }
+   }
+  },
+  {
+   "scenario": "s4:module-404",
+   "engine": "firefox",
+   "version": "155.0",
+   "ms": 14340,
+   "pass": true,
+   "exact": true,
+   "ready": {
+    "ready": false,
+    "failed": {
+     "stage": "code",
+     "msg": "src/main.js of een module die het nodig heeft kon niet laden:\nsrc/ui/companyui.js → HTTP 404 · text/plain\n  importketen: src/main.js → src/ui/companyui.js"
+    },
+    "attempt": 2,
+    "stage": "code",
+    "app": false,
+    "ms": 13507,
+    "timedOut": false
+   },
+   "panel": {
+    "visible": true,
+    "buttons": [
+     "Opnieuw proberen",
+     "Start in noodmodus",
+     "Service worker herstellen en herladen",
+     "Diagnose"
+    ],
+    "text": "RailWorld Europe 10.1.0\nRailWorld Europe kon niet volledig starten\nStap: Code laden · 10.1.0 · #3\nFout: src/main.js of een module die het nodig heeft kon niet laden:\nsrc/ui/companyui.js → HTTP 404 · text/plain\n  importketen: src/main.js → src/ui/companyui.js\nJe saves, instellingen, account en licent"
+   },
+   "click": {
+    "id": "btnNew",
+    "reacted": true,
+    "how": {
+     "scr": [],
+     "modal": false,
+     "toast": null,
+     "boot": true,
+     "diag": false
+    }
+   },
+   "diag": true
+  },
+  {
+   "scenario": "s5:mime-type",
+   "engine": "firefox",
+   "version": "155.0",
+   "ms": 14023,
+   "pass": true,
+   "exact": true,
+   "ready": {
+    "ready": false,
+    "failed": {
+     "stage": "code",
+     "msg": "src/main.js of een module die het nodig heeft kon niet laden:\nsrc/core/util.js → HTTP 200 · text/plain\n  importketen: src/main.js → src/core/util.js"
+    },
+    "attempt": 2,
+    "stage": "code",
+    "app": false,
+    "ms": 13537,
+    "timedOut": false
+   },
+   "panel": {
+    "visible": true,
+    "buttons": 4
+   }
+  },
+  {
+   "scenario": "s10:syntaxfout-module",
+   "engine": "firefox",
+   "version": "155.0",
+   "ms": 31383,
+   "pass": true,
+   "moduleError": {
+    "message": "SyntaxError: expected property name, got end of script",
+    "file": "http://localhost:40861/src/core/util.js",
+    "line": 3,
+    "col": 1,
+    "stack": null
+   },
+   "ready": {
+    "ready": false,
+    "failed": {
+     "stage": "code",
+     "msg": "Het opstarten staat stil sinds 31 s\nCodefout: SyntaxError: expected property name, got end of script @ http://localhost:40861/src/core/util.js:3:1\nresource: HTTP 404 @ http://localhost:40861/favicon.ico\nerror: SyntaxError: expected property name, got end of script @ http://localhost:40861/src/core/util.js:3"
+    },
+    "attempt": 0,
+    "stage": "code",
+    "app": false,
+    "ms": 30892,
+    "timedOut": false
+   }
+  },
+  {
+   "scenario": "s6:geen-webgl",
+   "engine": "firefox",
+   "version": "155.0",
+   "ms": 1430,
+   "pass": true,
+   "ready": {
+    "ready": true,
+    "failed": null,
+    "attempt": 0,
+    "stage": "ready",
+    "app": true,
+    "ms": 301,
+    "timedOut": false
+   },
+   "showroomHidden": true,
+   "click": {
+    "id": "btnNew",
+    "reacted": true,
+    "how": {
+     "scr": [
+      "setup"
+     ],
+     "modal": false,
+     "toast": null,
+     "boot": false,
+     "diag": false
+    }
+   },
+   "pageErrors": []
+  },
+  {
+   "scenario": "s7:noodmodus",
+   "engine": "firefox",
+   "version": "155.0",
+   "ms": 3019,
+   "pass": true,
+   "ready": {
+    "ready": true,
+    "failed": null,
+    "attempt": 0,
+    "stage": "ready",
+    "app": true,
+    "ms": 305,
+    "timedOut": false
+   },
+   "st": {
+    "banner": true,
+    "sw": 0,
+    "safe": true
+   },
+   "click": {
+    "id": "btnSettings",
+    "reacted": true,
+    "how": {
+     "scr": [
+      "settingsScreen"
+     ],
+     "modal": false,
+     "toast": null,
+     "boot": false,
+     "diag": false
+    }
+   }
+  },
+  {
+   "scenario": "s8:cache-migratie+saves",
+   "engine": "firefox",
+   "version": "155.0",
+   "ms": 7585,
+   "pass": true,
+   "lost": [],
+   "cacheKeys": [
+    "rw-packs-v2"
+   ],
+   "sw": "http://localhost:40861/sw.js?v=10.1.0"
+  },
+  {
+   "scenario": "s9:diagnose-zonder-game",
+   "engine": "firefox",
+   "version": "155.0",
+   "ms": 574,
+   "pass": true
+  }
+ ]
+}
