@@ -2,7 +2,7 @@
 
 ## Eindmeting op de definitieve code (commit 2518505, 27 december 2026)
 
-Zelfde scenario als hieronder (`seamcross100`, Oostende–Frankfurt, grens Brussel-Zuid). JS-heap in MB, SwiftShader, geen hardware.
+Zelfde scenario als hieronder (`seamcross100`, reisplan Oostende → Liège-Guillemins (218 km), grens Brussel-Zuid). JS-heap in MB, SwiftShader, geen hardware.
 
 | Renderer | Versie | Na laden | Piek | Gemiddeld | Einde |
 |---|---|---|---|---|---|
@@ -26,7 +26,7 @@ Ruwe data: `docs/tests-rc2/eind/`.
 
 ## Gemeten: RC1 → RC2 (JS-heap, `tests/e2e/seamcross100.cjs`)
 
-Zelfde scenario voor beide versies: Oostende–Frankfurt, vrije camera met 300 km/h speltijd over de grens Brussel-Zuid, profiel medium.
+Zelfde scenario voor beide versies: reisplan Oostende → Liège-Guillemins (218 km; correctie 29-12-2026, eerder stond hier ten onrechte Oostende–Frankfurt), vrije camera met 300 km/h speltijd over de grens Brussel-Zuid, profiel medium.
 Waarden in MB, gemeten met `performance.memory` (Chromium) na het laden en tijdens de rit. SwiftShader, geen hardware.
 
 | Renderer | Versie | Na laden | Piek | Gemiddeld | Einde |
