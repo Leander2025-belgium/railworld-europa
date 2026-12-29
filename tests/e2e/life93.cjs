@@ -31,7 +31,10 @@ const START = { mode: 'passenger', route: 'oostende-brussel', from: 'oostende', 
   await start(START); step('start', await p.evaluate(() => ({ space: window.__game.player.space.kind, city: !!window.__game.world.city })));
   // 1. RailPhone
   const ph = await p.evaluate(() => { const ui = window.__app.ui; ui.phone(); const el = document.getElementById('phone'); const locked = !!el.querySelector('.rpLock'); el.querySelector('[data-rp="unlock"]').click(); return { locked, apps: [...el.querySelectorAll('.rpApp')].map(a => a.textContent.trim()) }; });
-  step('RailPhone vergrendeld → ontgrendeld, apps', ph, ph.locked && ph.apps.length === 12); await shot('1_phone');
+  // 10.1: de RailPhone kreeg in 9.3+/9.7 extra apps (Tram & metro, Dienstrooster, Bedrijf, Ik, Agenda, Reishistoriek, Statistieken) → 19.
+  // Strenger dan vroeger: alle 12 oorspronkelijke 9.3-apps moeten aanwezig zijn én het totaal moet exact 19 zijn.
+  const APPS93 = ['Kaart', 'Vervoer', 'Tickets', 'Weer', 'Bank', 'Camera', 'Galerij', 'Hotels', 'Woningen', 'Jobs', 'Berichten', 'Instellingen'];
+  step('RailPhone vergrendeld → ontgrendeld, apps', ph, ph.locked && ph.apps.length === 19 && APPS93.every(a => ph.apps.some(x => x.endsWith(a)))); await shot('1_phone');
   // 2. woning huren
   const b0 = await bal(); const home = await p.evaluate(() => { const el = document.getElementById('phone'); el.querySelector('[data-app="homes"]').click(); const btn = el.querySelector('[data-rp="rent"]'); if (!btn) return { none: true, html: el.innerText.slice(0, 200) }; btn.click(); return JSON.parse(localStorage.getItem('rw.housing') || '{}').home || null; });
   const b1 = await bal(); step('woning gehuurd (spelgeld)', { home, voor: b0, na: b1 }, !!home?.door && b1 < b0); await shot('2_woning');
