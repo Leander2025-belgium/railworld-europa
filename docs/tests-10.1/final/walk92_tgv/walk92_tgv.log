@@ -1,0 +1,8 @@
+backend "webgpu"
+weigering {"walking":false}
+start lopen {"walking":true,"cam":"fp","path":{"from":1,"to":8,"cab":9},"cars":"-C I I I I I I I I -C","ci":1,"cabEnd":"front"}
+gelopen {"atEnd":true,"cars":[1,2,3,4,5,6,7,8],"t":92.1,"ci":8,"x":-6.25,"z":0,"stuck":0}
+cabine ingenomen {"ok":true,"cabEnd":"rear","cam":"cab","walking":false,"shunting":true}
+terugrijden {"moved":-25.8,"dirSign":-1,"trainDir":1,"vmaxKmh":9.6,"limit":40}
+GEEN JS-FOUTEN
+ALLES GESLAAGD
