@@ -26,6 +26,12 @@ Doorloop- en cabinewisseltest (`tests/e2e/walk92.cjs`): M6, VIRM, M7, ICNG, AM08
 ## Nog open in Train Experience 7.0
 - **Stroomafnemers van ICE 4, ICNG, VIRM, AM08, AM96, e320/e300 en FLIRT**: niet geplaatst. De dakpositie per rijtuig verschilt
   per type en er was geen referentie beschikbaar (Wikimedia Commons gaf opnieuw "429 Too Many Requests"). Niet gegokt.
+  Poging 29-12 met andere technische bronnen dan Commons: een zoekopdracht vond primaire bronnen voor de ICE 4 (DB-Einsatzmerkblätter
+  `DB-412_12-13T_01-2024-data.pdf` en `DB-412_7T_01-2024-data.pdf` op www1.deutschebahn.com, Siemens-datasheet op
+  assets.new.siemens.com). Beide hosts zijn **niet bereikbaar** vanuit de bouwomgeving (netwerkbeleid; DNS-fout), dus niet gelezen.
+  De zoekresultaten zelf vermelden de wagenpositie van de stroomafnemers niet. Voor ICNG, VIRM, AM08, AM96, e320/e300 en FLIRT is
+  niets nieuws gevonden. Om dit af te ronden zijn nodig: toegang tot www1.deutschebahn.com en assets.new.siemens.com, of
+  fabrikantdocumentatie die de eigenaar aanlevert. Status: **niet opgelost**, niet gegokt.
 - Nieuwe Blender-modellen, nieuwe animaties (draaistellen/vering/koppelingen bestaan procedureel), nieuwe materialen.
 - **Sound 4.0**: het geluid blijft synthese per omvormerfamilie (`src/audio/soundEngine3.js`), geen nieuwe opnames.
 - Treinspecifieke stoelindelingen volgens fabrikantplattegrond (nu: schematische indeling per interieurtype).

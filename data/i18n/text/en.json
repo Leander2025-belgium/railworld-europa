@@ -1757,5 +1757,6 @@
  "Den Haag – Gouda": "The Hague – Gouda",
  "Deze actie lukte niet:": "This action failed:",
  "noodmodus": "safe mode",
- "Probeer de noodmodus (Diagnose → Noodmodus of ?safe).": "Try safe mode (Diagnostics → Safe mode, or ?safe)."
+ "Probeer de noodmodus (Diagnose → Noodmodus of ?safe).": "Try safe mode (Diagnostics → Safe mode, or ?safe).",
+ "Geen vertrekken in de komende twee uur (bijvoorbeeld 's nachts).": "No departures in the next two hours (for example at night)."
 }
