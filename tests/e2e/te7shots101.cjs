@@ -26,7 +26,12 @@ const SHOTS = [ // [trein, rijtuigindex, verdieping (0 = beneden/enkel, 1 = bove
       return { ci: P.space.ci, code: P.space.car.T.code || null, interior: P.space.car.T.interior, decks: I.decks.length, seats: I.seats.length, first: cls[1], second: cls[2], zones: [...new Set(I.zones.map(z => z.kind))], toilets: I.inter.filter(q => q.kind === 'toilet').length }; }, [ci, deck, pos, dir]);
     await p.waitForTimeout(2500); const name = `${String(k).padStart(2, '0')}_${train}_r${ci}_v${deck}_${RND}.png`; const st = await shotChecked(p, path.join(OUT, name));
     await p.evaluate(() => { for (const el of document.body.children) el.style.visibility = ''; });
-    const ok = !info.err && info.seats > 0 && !st.black; if (!ok) fail++; res.shots.push({ train, ci, deck, ...info, shot: name, img: st, ok }); console.log(ok ? 'OK ' : 'FOUT', train, ci, deck, JSON.stringify(info), JSON.stringify(st));
+    /* 10.1: plafond van het benedendek in dubbeldeksrijtuigen (TGV Duplex/M6/…) moet verlicht zijn: helderheid van de bovenste 12 % van het
+       beeld (plafond recht boven het gangpad). Vóór de fix: donkere onderkant van de bovenvloer (≈25/255). */
+    if (deck === 0 && info.decks >= 2) { const buf = fs.readFileSync(path.join(OUT, name)).toString('base64');
+      info.ceilMean = await p.evaluate(async (b64) => { const im = new Image(); im.src = 'data:image/png;base64,' + b64; await im.decode(); const c = document.createElement('canvas'); c.width = 220; c.height = 128; const k = c.getContext('2d'); k.drawImage(im, 0, 0, 220, 128); const d = k.getImageData(40, 0, 140, 15).data; let s = 0; for (let i = 0; i < d.length; i += 4) s += 0.2126 * d[i] + 0.7152 * d[i + 1] + 0.0722 * d[i + 2]; return +(s / (d.length / 4)).toFixed(1); }, buf);
+      info.ceilLit = info.ceilMean > 80; }
+    const ok = !info.err && info.seats > 0 && !st.black && info.ceilLit !== false; if (!ok) fail++; res.shots.push({ train, ci, deck, ...info, shot: name, img: st, ok }); console.log(ok ? 'OK ' : 'FOUT', train, ci, deck, JSON.stringify(info), JSON.stringify(st));
   }
   res.errors = errs; res.pass = !fail && !errs.length; fs.writeFileSync(path.join(OUT, `te7shots101_${RND}.json`), JSON.stringify(res, null, 1));
   console.log(errs.length ? 'JS-FOUTEN: ' + errs.slice(0, 5).join(' | ') : 'GEEN JS-FOUTEN'); console.log(res.pass ? 'ALLES GESLAAGD' : 'MISLUKT: ' + fail); await b.close(); process.exit(res.pass ? 0 : 1);

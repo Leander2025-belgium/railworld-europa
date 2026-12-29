@@ -46,6 +46,16 @@ export function buildInterior(T, train, carIndex, opts = {}) {
     } else B.box(floorM, (a + b) / 2, d.y - 0.03, 0, b - a, 0.06, hw * 2);
     if (!T.deck2 || !d.lo) B.box(ceilM, (a + b) / 2, d.top + 0.03, 0, b - a, 0.06, hw * 2);
     if (KITON && (!T.deck2 || !d.lo)) for (let x = a + 0.5; x < b; x += 1) kitCeil.push({ x: Math.min(x, b - 0.5), y: d.top - 0.005, hw: hw - 0.02 });
+    /* 10.1: benedendek van dubbeldeksrijtuigen (TGV Duplex, M7, Dosto, VIRM, …) met de Blender-kit: vroeger geen plafond en geen
+       lichtlijnen; je zag de donkere onderkant van de bovenvloer. Nu een vlak plafond (de gebogen kitmodule zakt 0,22 m aan de
+       zijkanten en past niet onder de bovenvloer) met twee lichtlijnen. Boven de trappen (z 0,35..hw aan beide uiteinden) blijft
+       het plafond open, net als de bovenvloer. Plafond 2,05–2,11 m boven de bodem, bovenvloer vanaf 2,19 m: geen overlapping. */
+    if (KITON && T.deck2 && d.lo) {
+      const span = b - a - 5.2, cy = d.top + 0.03;
+      B.box(ceilM, (a + b) / 2, cy, 0, span, 0.06, hw * 2);
+      for (const e of [1, -1]) { const xc = (a + b) / 2 + e * ((b - a) / 2 - 1.3); B.box(ceilM, xc, cy, (-hw + 0.35) / 2, 2.6, 0.06, hw + 0.35); }
+      for (const sd of [1, -1]) B.box(lightM, (a + b) / 2, d.top - 0.005, sd * 0.42, span - 0.4, 0.012, 0.12);
+    }
     for (const sd of [1, -1]) {
       B.box(wallM, (a + b) / 2, (d.y + winY0(d)) / 2, sd * hw, b - a, winY0(d) - d.y, 0.06);
       B.box(wallM, (a + b) / 2, (winY1(d) + d.top) / 2, sd * hw, b - a, d.top - winY1(d), 0.06);

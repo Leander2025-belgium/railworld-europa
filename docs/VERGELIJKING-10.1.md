@@ -81,4 +81,4 @@
 - De TGV Duplex heeft in rijtuig 5 nu volledige zitrijen in plaats van 4 losse stoelen.
 - Er zijn minder zitplaatsen in de gemengde rijtuigen, omdat 1e klas ruimer is ingedeeld.
 
-**Open punt (zichtbaar op beeld 01).** Het benedendek van het TGV Duplex-rijtuig toont in 10.1 een donker plafond (de onderkant van de bovenvloer) zonder plafondverlichting. Het bovendek heeft wel lichtlijnen. Dat is opgenomen als open punt in TRAINS-10.1 en is niet opgelost in 10.1.
+**Open punt (zichtbaar op beeld 01) – opgelost op 29-12.** Het benedendek van het TGV Duplex-rijtuig toonde een donker plafond (de onderkant van de bovenvloer) zonder plafondverlichting. Het benedendek van dubbeldeksrijtuigen met de interieurkit heeft nu een vlak plafond met twee lichtlijnen (zie TRAINS-10.1, gemeten met het criterium `ceilLit` in `tests/e2e/te7shots101.cjs`). Beeld 01 hierboven is vóór de fix gemaakt; de nieuwe beelden staan in de eindvalidatie.

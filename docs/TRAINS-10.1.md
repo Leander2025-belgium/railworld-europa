@@ -62,9 +62,11 @@ Doorloop- en cabinewisseltest (`tests/e2e/walk92.cjs`): M6, VIRM, M7, ICNG, AM08
 - **Nieuwe stuurcabines, animaties en materialen voor de modellen uit RC2+** (HLE 13, HLE 19, FLIRT, goederenwagens): niet
   gebouwd. Deze treinen gebruiken de bestaande procedurele cabines (`loco` / `emu`); de interieurs kregen in 10.1 wel 1e klas en
   toiletten waar ze ontbraken (zie boven).
-- **Plafondverlichting benedendek TGV Duplex**: in 10.1 heeft het benedendek een donker plafond (onderkant van de bovenvloer) zonder
-  lichtlijnen (zie `docs/screenshots-10.1/vergelijking-1002/interieurs/01_tgv_duplex_r5_v0_1002-vs-101.jpg`). Het is niet aangepast
-  in deze eindfase om geen nieuwe weergaverisico's toe te voegen. Status: gedeeltelijk.
+- **Plafondverlichting benedendek dubbeldeksrijtuigen (TGV Duplex, M6/Dosto, VIRM, KISS, …)** — opgelost op 29-12: het benedendek
+  had met de Blender-interieurkit geen plafond en geen lichtlijnen (je zag de donkere onderkant van de bovenvloer). Nu een vlak plafond
+  met twee lichtlijnen, open boven de trappen. Gemeten met `tests/e2e/te7shots101.cjs` (nieuw criterium `ceilLit`: helderheid van het
+  plafond boven het gangpad > 80/255): TGV Duplex vóór 37,1 (faalt), na 174,6 (WebGPU) – M6 187,7, M7 182,6 (M7 heeft een eigen
+  interieur en was niet getroffen). Software-rendering (SwiftShader).
 
 ## Vergelijking met 10.0.2 (productie)
 Dezelfde camerapositie in 10.0.2 en 10.1, 15 beelden: zie `docs/VERGELIJKING-10.1.md`, sectie "10.0.2 (productie) ↔ 10.1".
