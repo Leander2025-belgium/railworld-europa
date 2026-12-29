@@ -55,7 +55,7 @@ er was geen echte Safari beschikbaar.
   - Figueres – Barcelona (LAV);
   - Den Haag Centraal – Zoetermeer – Gouda (haltes volgens de NS-dienstregeling, OVapi GTFS CC0).
   - In totaal 185 routes (RC2: 180).
-- 13 nieuwe doorgaande reizen: o.a. London ↔ Paris, London ↔ Brussel, Amsterdam ↔ London, Paris ↔ Strasbourg/Karlsruhe,
+- 15 nieuwe doorgaande reizen (30 in totaal): o.a. München ↔ Budapest (Railjet), London ↔ Paris, London ↔ Brussel, Amsterdam ↔ London, Paris ↔ Strasbourg/Karlsruhe,
   Perpignan → Barcelona, Brussel → Paris via Fretin.
 - Alle 15 verplichte stations (St Pancras, Lille Europe, Calais-Fréthun, Brussel-C/Zuid, Paris Nord, Den Haag C, Strasbourg,
   Frankfurt Hbf, Basel SBB, Zürich HB, Milano C, Barcelona Sants, Berlin Hbf, Wien Hbf) liggen op een speelbare route.
@@ -63,11 +63,32 @@ er was geen echte Safari beschikbaar.
 - Niet opgenomen, met reden: Berlin – Warszawa doorgaand, Paris – Barcelona doorgaand, Strasbourg – Offenburg regionaal.
   Er is geen spoor of dienst verzonnen.
 
-**Fase 2 – Treinen** (`docs/TRAINS-10.1.md`)
-- Grotendeels **niet** uitgevoerd.
-- Wel gedaan: Eurostar-toelating over HS1 en de Kanaaltunnel, en een controle op alle 197 treinen (cabine, interieur, deuren)
-  als regressietest.
-- Open: FLIRT-tussenrijtuig zonder deuren (geen referentie beschikbaar) en 25 treinen zonder Blender-model.
+**Fase 2 – Train Experience 7.0** (`docs/TRAINS-10.1.md`, `docs/trains-101-matrix.md`)
+- Functiematrix van de 16 prioriteitstreinen (M7, M6, AM08, AM96, HLE18, HLE19, ICE 3, ICE 3neo, ICE 4, ICNG, VIRM, e320, e300,
+  TGV Duplex, Railjet, FLIRT): interieur, klassen, toiletten, stoelnummers, stroomafnemers, cabinepanelen.
+- Alle 16 hebben nu 1e en 2e klas, toiletten en unieke stoelnummers (`tests/te7_101.test.mjs`). 1e klas en toiletten per rijtuig
+  via `interiorPlan` in `data/trains.json` (M6, HLE18/19, VIRM, ICNG, AM08, AM96, FLIRT, TGV Duplex).
+- TGV Duplex: echte dubbeldeksindeling met korte portalen (Jakobsdraaistellen), 1e klas 2+1 boven (`dosto1`), 258 zitplaatsen
+  (was 115).
+- ICE 3 / ICE 3neo: stroomafnemers op de transformatorrijtuigen; ICE 4-cabine met ETCS-, GSM-R- en PZB/LZB-panelen.
+- **Fout van vóór 10.1 opgelost:** in de stuurstandrijtuigen van M6 en VIRM kon de cabine niet worden ingenomen (einde gemeten
+  tot het rijtuigeinde in plaats van de cabinewand; VIRM-start lag in de cabine). `walk92` slaagt nu voor M6, VIRM, M7, ICNG,
+  AM08 en TGV Duplex.
+- 15 schermafbeeldingen uit het echte spel (`docs/screenshots-10.1/te7/`).
+- **Niet gedaan:** nieuwe Blender-modellen, nieuwe animaties, Sound 4.0 (opnames), stroomafnemers van ICE 4, ICNG, VIRM, AM08,
+  AM96, e320/e300 en FLIRT (geen referentie: Wikimedia Commons gaf "429"), stoelindelingen volgens fabrikantplattegrond.
+  Een trein met alleen een vernieuwd exterieur geldt niet als afgewerkt.
+
+**Eindfase 10.1 (28–29 december 2026)**
+- München – Wien – Budapest als doorgaande Railjet-reis (beide richtingen, 706 km, 94 stations); seamless over Salzburg Hbf en
+  Wien Hbf getest in WebGL2 en WebGPU. 30 doorgaande reizen (10.0.2: 15). Geen Nightjet-reis: de echte Nightjet-lijnen zitten
+  niet volledig in het netwerk (`docs/NETWORK-10.1.md`).
+- Vieruurstests WebGL2 en WebGPU geslaagd: heap −3,3 % / +1,5 % (doel < 5 %), 0 fouten (`docs/PERFORMANCE-10.1.md`).
+- Testcorrecties (criteria nooit verlaagd): herstarttest WebGPU nu met `?gpuOffscreen` zoals alle WebGPU-tests;
+  `tunnel101` laat de trein echt rijden en eist > 100 m rijden (de trein bleef eerder in de halte staan).
+- Update 10.0.2 → 10.1 in de Docker-sandbox via HTTPS/HTTP2 met bestaande profielen, rollback en opnieuw update geslaagd
+  (`docs/UPDATE-10.1.md`).
+- Status per onderdeel: `docs/STATUS-10.1.md`; testrapport: `docs/TESTREPORT-10.1.md`.
 
 ## 10.0.0-rc.2 – Performance & European Expansion (release candidate; branch `next-generation-100`; nog **niet** gemerged, geen productie-update)
 

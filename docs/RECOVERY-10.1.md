@@ -1,6 +1,6 @@
-# Herstelprocedure – terug naar 10.0.0-rc.2 of 9.8
+# Herstelprocedure – terug naar 10.0.2, 10.0.0-rc.2 of 9.8
 
-10.1 vervangt niets. RC2 en 9.8 blijven ongewijzigd bestaan en kun je altijd opnieuw installeren. 10.1 is een conceptrelease op
+10.1 vervangt niets. 10.0.2 (nu in productie), 10.0.1, RC2 en 9.8 blijven ongewijzigd bestaan en kun je altijd opnieuw installeren. 10.1 is een conceptrelease op
 branch `connected-realism-101`. Er is niet naar `main` gemerged en de productieserver is niet bijgewerkt.
 
 ## Herstelversies
@@ -11,6 +11,8 @@ branch `connected-realism-101`. Er is niet naar `main` gemerged en de producties
 | 9.8 – volledig ZIP | conceptrelease `v9.8-full-20261222-2019` | `0c7ec84` |
 | 10.0.0-rc.1 – volledig ZIP | conceptrelease `v10.0.0-rc.1-full-20261226-0355` | `579e2b4` |
 | 10.0.0-rc.2 – volledig ZIP + desktopbuilds | conceptrelease `v10.0.0-rc.2-full-20261227-1449` | `f6d57fa` |
+| 10.0.1 – volledig ZIP + desktopbuilds | conceptrelease `v10.0.1-full-20261228-1603`, branch `hotfix-10.0.1` | `678dc56` |
+| **10.0.2 – volledig ZIP + desktopbuilds (in productie)** | conceptrelease `v10.0.2-full-20261228-1807`, branch `hotfix-10.0.2` | `d8b451c` |
 | 10.1.0 | branch `connected-realism-101` + nieuwe conceptrelease | zie de release |
 
 Conceptreleases zie je alleen met schrijfrechten (GitHub → Releases). Een concept heeft nog geen git-tag; de commit staat bij de
@@ -75,5 +77,12 @@ aangepast.
 git fetch origin
 git checkout main                    # 9.8
 git checkout f6d57fa                 # 10.0.0-rc.2
+git checkout d8b451c                 # 10.0.2 (productie)
 git checkout connected-realism-101   # 10.1.0
 ```
+
+## Webserver (Wheaterflow): terug naar 10.0.2
+Zie `docs/UPDATE-10.1.md` §4: `sudo /srv/railworld/scripts/rollback.sh --list` en daarna
+`sudo /srv/railworld/scripts/rollback.sh <release-id van 10.0.2>`. 10.1 heeft geen databasemigratie en wijzigt nginx en Docker
+Compose niet; de rollback is in de sandbox getest (`docs/tests-10.1/sandbox-upgrade-1002-101/`).
+
