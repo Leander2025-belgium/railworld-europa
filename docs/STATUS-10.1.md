@@ -14,17 +14,17 @@ Safari, echte spelers).
 |---|---|---|
 | Fixes 10.0.1/10.0.2 behouden (menu, knopteksten/-acties, noodmodus, diagnose, service worker, cachemigratie, Cloud Save-init, nginx `/play/` 1024, account/licentie, HTTP/2) | volledig | in `connected-realism-101` (commit 2783034); `tests/boot101.test.mjs`, `tests/boot1002.test.mjs`, menu101, h2burst1002 |
 | WebGPU-tunnelroutes Bologna–Firenze en Praha–České Budějovice, herhaald bij verschillende tijd/weer/kwaliteit | [TUNNEL] | `tests/e2e/tunnel101.cjs`, `docs/tests-10.1/tunnel101/` |
-| Volledige Docker-webinstallatie met HTTPS, HTTP/2, authenticatie en bestaande browsercaches | [UPGRADE] | `docs/tests-10.1/sandbox/upgrade-1002-101/` |
+| Volledige Docker-webinstallatie met HTTPS, HTTP/2, authenticatie en bestaande browsercaches | volledig (sandbox, zelfondertekend certificaat) | update 10.0.2 → 10.1, rollback en opnieuw update: rc 0, database identiek, HTTP/2-burst 229 × 200 in drie browsers; bestaande browserprofielen behouden (WebKit, Firefox; Chromium zonder service worker door het testcertificaat). Niet getest: Cloudflare en je echte certificaat. `docs/UPDATE-10.1.md` §5 | `docs/tests-10.1/sandbox/upgrade-1002-101/` |
 
 ## 2. Geheugen en prestaties
 | Onderdeel | Status | Bewijs / opmerking |
 |---|---|---|
-| Vieruurstest WebGPU (`?gpuOffscreen`) | [SOAKGPU] | `docs/tests-10.1/soak/` |
-| Vieruurstest WebGL2 (met foutregistratie) | [SOAKGL] | idem |
+| Vieruurstest WebGPU (`?gpuOffscreen`) | volledig (SwiftShader) | 240 min, `?gpuOffscreen`, Paris–Montpellier: heap mediaan 616 → 625 MB (+1,5 %), 0 oude werelden, 0 fouten; `soak4h_webgpu_eind*` | `docs/tests-10.1/soak/` |
+| Vieruurstest WebGL2 (met foutregistratie) | volledig (SwiftShader) | 240 min, Paris–Montpellier, met foutregistratie: heap 392 → 379 MB (−3,3 %), 0 fouten; `soak4h_webgl2_eind*` | idem |
 | Langetests schrijven voortgang, fouten en metingen meteen weg | volledig | `soak4h_rc2.cjs` (JSONL per minuut + elke fout), `tools/soak/eval.mjs` evalueert ook onderbroken runs |
 | ≥ 15 % minder renderbelasting | gedeeltelijk | WebGL2 High −16 %, Ultra −58 %; WebGPU High −11,5 % (doel niet gehaald) — `docs/PERFORMANCE-10.1.md` |
 | ≥ 15 % minder piekgeheugen | ontbrekend (doel niet gehaald) | piek −5 tot −11 %, eindgeheugen −13 tot −14 %; reden in PERFORMANCE-10.1 |
-| < 5 % heapgroei over 4 uur | [HEAP] | |
+| < 5 % heapgroei over 4 uur | volledig (SwiftShader) | WebGL2 −3,3 %, WebGPU +1,5 % (mediaan eerste → laatste uur); `docs/MEMORY-10.1.md` | |
 | Geen lekken bij nieuwe ritten | volledig (SwiftShader) | `docs/tests-10.1/eind/restart_*.json` |
 | Automatische kwaliteit | gedeeltelijk | logica + unittest; niet gevalideerd op echte hardware |
 | Echte GPU-metingen (FPS, VRAM, geïntegreerde GPU's) | niet gevalideerd | geen echte GPU beschikbaar; procedure `docs/HARDWARE-BENCH-10.1.md` |

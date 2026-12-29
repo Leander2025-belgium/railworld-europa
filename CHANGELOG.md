@@ -35,7 +35,15 @@ er was geen echte Safari beschikbaar.
 
 **Fase 1 – Stabiliteit en prestaties**
 - WebGPU: bijna zwarte beelden bij een start in een tunnel opgelost. Oorzaak: materialen bemonsterden een vrijgegeven
-  omgevingstextuur. Helderheid WebGPU/WebGL2 gelijkgetrokken, ook in de profielen Laag en Zeer laag (`tests/stability101.test.mjs`).
+  omgevingstextuur. Helderheidsverschil WebGPU/WebGL2 verkleind, ook in de profielen Laag en Zeer laag (`tests/stability101.test.mjs`).
+  **Correctie eindfase:** de helderheid is *niet* gelijk. In de tunnelmatrix (`docs/tests-10.1/tunnel101/`, SwiftShader) is WebGPU
+  bij de start in de tunnel nog 0,3–0,6 keer zo helder als WebGL2 (de WebGL2-beelden bevatten de HUD; zonder HUD in de stabiele toestand ongeveer 0,73). Bij 20:30 met regen en profiel Ultra bleef het beginbeeld
+  zelfs zwart (2 van 2 runs, oude code).
+- WebGPU: de automatische belichting mat pas na 8–15 s voor het eerst, omdat bij softwarerendering weinig beelden echt getekend worden.
+  Nu meet ze bij het eerste beeld (beide renderers; `src/rendering/eyeAdapt.js`, test in `tests/stability101.test.mjs`).
+  Gemeten in de tunnel van Bologna (20:30, regen, Ultra, zonder HUD): na 3 s is het beeld 15,7 helder, vroeger 9,0. In de eerste
+  ~1,5–2 s blijft het tunnelbeeld donker: de tunnelwanden zijn dan nog niet verlicht. Die oorzaak is **niet gevonden**. Drie
+  geteste verklaringen bleken fout: extra opwarmbeelden, `prewarm` en de lichtbundeltextuur.
 - Geheugen en renderbelasting (`docs/PERFORMANCE-10.1.md`, SwiftShader):
   - schaduwproxy's;
   - CPU-kopieën van statische geometrie en KTX2-mipmaps vrijgegeven na upload;
