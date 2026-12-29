@@ -25,6 +25,16 @@ test('oogaanpassing: eerste meting van een rit geldt meteen (start in een tunnel
   e.setLum(0.9); assert.equal(e.k, k0, 'tweede meting: geen sprong'); assert.ok(e.target < k0);
   e.lum0 = null; e.setLum(0.9); assert.equal(e.k, e.target, 'na reset (nieuwe rit) weer direct'); assert.ok(e.k < k0);
 });
+test('oogaanpassing WebGPU: zonder eerdere meting wordt al bij het eerste beeld gemeten (geen wachttijd bij lage beeldsnelheid)', async () => {
+  // eindvalidatie 10.1: onder softwarerendering kwamen de eerste WebGPU-beelden pas na 8–15 s aan een meting (≥3 beelden à max. 0,2 s + 0,5 s drempel);
+  // tot dan bleef k = 1 en was een start in een tunnel bij nacht bijna zwart. WebGL2 en WebGPU moeten de eerste meting meteen doen.
+  const reads = []; const rd = { readRenderTargetPixelsAsync: (rt, x, y, w, h) => { reads.push([w, h]); return Promise.resolve(new Uint8Array(w * h * 4).fill(30)); } };
+  const e = new EyeAdapt(); e.meterGPU(rd, { width: 800, height: 450 }, 1.15, null); assert.equal(reads.length, 1, 'eerste beeld: meteen een meting');
+  await new Promise((r) => setTimeout(r, 0)); assert.ok(e.lum0 != null && e.k > 1.5, 'donkere tunnel: belichting meteen omhoog, k=' + e.k);
+  e.meterGPU(rd, { width: 800, height: 450 }, 1.15, null); assert.equal(reads.length, 1, 'daarna weer om de 0,5 s (niet elk beeld)');
+  const gl = { canvas: { width: 800, height: 450 }, FRAMEBUFFER: 0, RGBA: 0, UNSIGNED_BYTE: 0, bindFramebuffer() {}, readPixels(x, y, w, h, f, t, buf) { gl.n = (gl.n || 0) + 1; buf.fill(30); } };
+  const e2 = new EyeAdapt(); e2.meter({ getContext: () => gl }); assert.equal(gl.n, 1, 'WebGL2: ook meteen bij het eerste beeld'); assert.ok(e2.k > 1.5);
+});
 import { execFileSync } from 'node:child_process'; import fs from 'node:fs';
 test('versie: één bron (package.json) – spel, desktop, platformserver, website, handleidingen en README zijn gelijk', () => {
   const out = execFileSync(process.execPath, ['tools/version-sync.mjs', '--check'], { encoding: 'utf8' }); assert.match(out, /alles gelijk/);

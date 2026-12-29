@@ -10,7 +10,7 @@ export class EyeAdapt {
     const now = performance.now(), dt = Math.min(0.2, (now - this.last) / 1000); this.last = now;
     // traag naar het doel (10.1: behalve bij de eerste meting van een rit: dan meteen, het oog was al aangepast)
     const up = this.target > this.k; this.k += (this.target - this.k) * Math.min(1, dt / (up ? 2.5 : 0.6) * 1.0);
-    this.t += dt; if (this.t < 0.5) return; this.t = 0;
+    this.t += dt; if (this.t < 0.5 && this.lum0 != null) return; this.t = 0; // 10.1: zonder meting (start van een rit) meteen meten
     try {
       const gl = renderer.getContext(), c = gl.canvas, w = 64, h = 36, x = Math.max(0, (c.width >> 1) - 32), y = Math.max(0, Math.round(c.height * 0.55) - 18);
       gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.readPixels(x, y, w, h, gl.RGBA, gl.UNSIGNED_BYTE, this.buf);
@@ -27,7 +27,7 @@ export class EyeAdapt {
   meterGPU(renderer, rt, exposure, DataUtils) {
     const now = performance.now(), dt = Math.min(0.2, (now - this.last) / 1000); this.last = now;
     const up = this.target > this.k; this.k += (this.target - this.k) * Math.min(1, dt / (up ? 2.5 : 0.6));
-    this.t += dt; if (this.t < 0.5 || this.busy || !rt) return; this.t = 0; this.busy = true; fromHalf = fromHalf || DataUtils?.fromHalfFloat;
+    this.t += dt; if ((this.t < 0.5 && this.lum0 != null) || this.busy || !rt) return; this.t = 0; this.busy = true; /* 10.1 eindvalidatie: zonder meting meteen meten – bij lage beeldsnelheid (softwarerendering, offscreen) kwam de eerste meting pas na 8–15 s en bleef een tunnelstart bij nacht bijna zwart */ fromHalf = fromHalf || DataUtils?.fromHalfFloat;
     const w = Math.min(64, rt.width), h = Math.min(36, rt.height), x = Math.max(0, (rt.width >> 1) - (w >> 1)), y = Math.max(0, Math.round(rt.height * 0.45) - (h >> 1)); // WebGPU: y van boven
     renderer.readRenderTargetPixelsAsync(rt, x, y, w, h).then((px) => {
       const row = px.length / h, half = px instanceof Uint16Array, byte = px instanceof Uint8Array; let sum = 0, n = 0;
