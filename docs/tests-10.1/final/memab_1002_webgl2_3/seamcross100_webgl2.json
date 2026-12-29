@@ -1,0 +1,74 @@
+{
+ "renderer": "webgl2",
+ "plan": {
+  "id": "reis:plan:oostende>liege-guillemins",
+  "km": 218.2,
+  "junctions": [
+   {
+    "at": "brussel-zuid",
+    "maxStepM": 2,
+    "turnDeg": 3.6,
+    "kink60mDeg": 0.6
+   }
+  ]
+ },
+ "run": {
+  "junctionS": 114062,
+  "segments": [
+   {
+    "id": "oostende-brussel",
+    "until": "brussel-zuid"
+   },
+   {
+    "id": "brussel-koeln",
+    "until": null
+   }
+  ],
+  "frames": 1196,
+  "notReady": 0,
+  "notReadyNearJ": 0,
+  "jumps": [],
+  "p50": 199,
+  "p95": 559,
+  "max": 1374,
+  "heap0MB": 544,
+  "heapMaxMB": 1323,
+  "heapAvgMB": 766,
+  "heapEndMB": 674,
+  "chunks": 12,
+  "loadCalls": 0,
+  "canvases": 4,
+  "slowest": [
+   [
+    1993,
+    1374
+   ],
+   [
+    2188,
+    1210
+   ],
+   [
+    3168,
+    1204
+   ],
+   [
+    714,
+    1196
+   ],
+   [
+    3339,
+    1192
+   ]
+  ]
+ },
+ "checks": {
+  "crossed": true,
+  "worldLoaded": true,
+  "noJumps": true,
+  "noLoadingScreen": true,
+  "oneCanvas": true,
+  "noErrors": true
+ },
+ "pass": true,
+ "errors": []
+}
