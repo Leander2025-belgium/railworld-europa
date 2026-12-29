@@ -1,0 +1,58 @@
+{
+ "ref": {
+  "min": 0.90995,
+  "max": 0.99973,
+  "mean": 0.9595
+ },
+ "seen": {
+  "taa": {
+   "min": 0.90999,
+   "max": 0.99973,
+   "mean": 0.95947,
+   "closeToRef": 0.999
+  },
+  "post100": {
+   "min": 0.90999,
+   "max": 0.99973,
+   "mean": 0.95947,
+   "closeToRef": 0.999
+  },
+  "gtao": {
+   "min": 0.90999,
+   "max": 0.99973,
+   "mean": 0.95947,
+   "closeToRef": 0.999
+  },
+  "godrays": {
+   "min": 0.90999,
+   "max": 0.99973,
+   "mean": 0.95947,
+   "closeToRef": 0.999
+  }
+ },
+ "ao": {
+  "mean": 251.2,
+  "sd": 1.84
+ },
+ "passes": [
+  "RenderPass",
+  "TAAPass",
+  "ShaderPass",
+  "GTAOPass",
+  "ShaderPass",
+  "UnrealBloomPass",
+  "OutputPass",
+  "ShaderPass"
+ ],
+ "checks": {
+  "refHasDepth": true,
+  "gtaoDepth": true,
+  "godraysDepth": true,
+  "post100Depth": true,
+  "taaDepth": true,
+  "aoNotFlat": true,
+  "noErrors": true
+ },
+ "errors": [],
+ "pass": true
+}
