@@ -15,3 +15,4 @@ rc2 build 2026-12-26T16:01:13Z – macOS opnieuw (runnercapaciteit), userData-te
 2026-12-29 10.1.0 Connected Realism – build (Train Experience 7.0, München–Wien–Budapest, vieruurstests geslaagd)
 2026-12-29 10.1.0 eindcode (na oogaanpassingsfix 94b1163)
 2026-12-29 10.1.0 definitieve gamecode 5f5b647 (dieptekopie/GTAO/eerste beeld, Duplex-plafond, Kanaaltunnel 160 km/h in reizen, nachtbord)
+2026-12-29 10.1.0 definitieve gamecode d56082e (5f5b647 + multiplayer-positieherhaling)

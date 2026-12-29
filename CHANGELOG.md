@@ -84,6 +84,9 @@ er was geen echte Safari beschikbaar.
 - **Fout gevonden en opgelost (eindfase):** op de zes doorgaande Eurostar-reizen (London ↔ Brussel/Paris/Amsterdam) gold in de
   Kanaaltunnel 300 km/h in plaats van 160 km/h. `composeJourney` nam de vaste limieten van london-lille niet mee. Gevonden met
   de nieuwe speelbaarheidstest `tests/e2e/channel101.cjs`; regressietest in `tests/connected101.test.mjs`.
+- **Fout gevonden en opgelost (eindvalidatie, multiplayer):** een speler verstuurde zijn positie alleen bij beweging. Wie later
+  klaar was met laden, zag een stilstaande medespeler nooit (`mp97` faalde reproduceerbaar in 10.1, 10.0.2 slaagde). Nu herhaalt
+  een stilstaande speler zijn positie elke 2 s (`src/net/mpGame.js`, alleen client). Daarna slaagt `mp97` volledig.
 - Vertrekbord: als er in de komende twee uur niets vertrekt (bijvoorbeeld 's nachts), toont het bord nu een melding in plaats
   van een lege tabel (NL/FR/DE/EN).
 - Live Data reproduceerbaar: `tests/e2e/live101fixed.cjs` speelt opgenomen hubantwoorden af met een vaste testklok
