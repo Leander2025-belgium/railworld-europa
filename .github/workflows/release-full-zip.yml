@@ -21,6 +21,18 @@ on:
         description: "Optioneel: run-ID van een geslaagde Build Factory-run; de EXE, AppImage/DEB en macOS-pakketten daarvan worden meegepubliceerd"
         default: ''
         required: false
+      tag:
+        description: "Optioneel: vaste tag (bv. v10.1.0). Leeg = v<versie>-full-<datum>"
+        default: ''
+        required: false
+      title:
+        description: "Optioneel: titel van de release. Leeg = RAILWORLD EUROPE <versie> — FULL (<datum>)"
+        default: ''
+        required: false
+      notes:
+        description: "Optioneel: pad (in de repository) van een Markdown-bestand dat bovenaan de releasebeschrijving komt"
+        default: ''
+        required: false
 permissions:
   contents: write
   actions: read
@@ -55,12 +67,20 @@ jobs:
       - name: Release publiceren
         env:
           GH_TOKEN: ${{ github.token }}
+          IN_TAG: ${{ inputs.tag }}
+          IN_TITLE: ${{ inputs.title }}
+          IN_NOTES: ${{ inputs.notes }}
         run: |
           SHA=$(git rev-parse HEAD); V="${RWV}"; TAG="v$V-full-$(date -u +%Y%m%d-%H%M)"; F="$RUNNER_TEMP/RAILWORLD-EUROPE-$V-FULL.zip"
+          # 10.1: vaste tag, eigen titel en releasebeschrijving uit een bestand in de repository (allemaal optioneel)
+          if [ -n "$IN_TAG" ]; then case "$IN_TAG" in v[0-9]*) ;; *) echo "ongeldige tag: $IN_TAG"; exit 1;; esac; case "$IN_TAG" in *[!0-9A-Za-z.-]*) echo "ongeldige tag: $IN_TAG"; exit 1;; esac; TAG="$IN_TAG"; fi
+          TITLE="RAILWORLD EUROPE $V — FULL ($(date -u +%Y-%m-%d))"; [ -n "$IN_TITLE" ] && TITLE="$IN_TITLE"
+          : > "$RUNNER_TEMP/notes.md"
+          if [ -n "$IN_NOTES" ]; then [ -f "$IN_NOTES" ] || { echo "notes-bestand ontbreekt: $IN_NOTES"; exit 1; }; { cat "$IN_NOTES"; echo; echo '---'; echo; } >> "$RUNNER_TEMP/notes.md"; fi
           { echo "Volledige, zelfstandig speelbare build van RAILWORLD EUROPE $V (commit $SHA, ref ${{ inputs.ref }})."; echo;
             echo "Eén bestand: **RAILWORLD-EUROPE-$V-FULL.zip**. macOS: uitpakken, rechtsklik start-macos.command → Open (zie INSTALL-macOS.md)."; echo;
             [ "${{ inputs.draft }}" = true ] && echo "Concept (draft): alleen zichtbaar voor wie schrijfrechten heeft. Download via de Releases-pagina (aangemeld)." || echo "Directe link (altijd de nieuwste): https://github.com/${GITHUB_REPOSITORY}/releases/latest/download/RAILWORLD-EUROPE-$V-FULL.zip"; echo;
-            echo '```'; cat "$RUNNER_TEMP/info.json"; echo '```'; } > "$RUNNER_TEMP/notes.md"
+            echo '```'; cat "$RUNNER_TEMP/info.json"; echo '```'; } >> "$RUNNER_TEMP/notes.md"
           # 9.8: standaard een concept (draft) – niet openbaar; openbaar maken alleen bewust door de eigenaar
           if [ "${{ inputs.draft }}" = true ]; then VIS=(--draft); else VIS=(--latest); fi
           # GitHub staat maximaal 2 GiB per release-bestand toe. Een groter ZIP wordt ongewijzigd in delen van 1900 MiB geknipt
@@ -78,11 +98,12 @@ jobs:
           { echo; echo "**Eenvoudig installeren:** zet de delen, het .sha256-bestand en het installatiescript voor je systeem in één map en start het script (zie INSTALL.md):";
             echo "macOS \`railworld-installeren-macos.command\` · Windows \`railworld-installeren-windows.bat\` + \`railworld-installeren.ps1\` · Linux \`railworld-installeren.sh\`."; } >> "$RUNNER_TEMP/notes.md"
           # 10.0 RC2: desktopinstallatiepakketten uit een Build Factory-run (zelfde commit aanbevolen) + extra documenten
-          for x in CHANGELOG.md docs/TESTS-RC2.md docs/STATUS-10.0.md docs/RECOVERY-RC2.md; do [ -f "$x" ] && ASSETS+=("$x"); done
+          DOCS=(CHANGELOG.md); case "$V" in 10.0*) DOCS+=(docs/TESTS-RC2.md docs/STATUS-10.0.md docs/RECOVERY-RC2.md);; 10.1*) DOCS+=(INSTALL-macOS.md docs/STATUS-10.1.md docs/TESTREPORT-10.1.md docs/UPDATE-10.1.md docs/MEMORY-10.1.md docs/CONNECTED-EUROPE-10.1.md);; esac
+          for x in "${DOCS[@]}"; do [ -f "$x" ] && ASSETS+=("$x"); done
           if [ -n "${{ inputs.desktop_run }}" ]; then
             mkdir -p "$RUNNER_TEMP/desk"; for n in windows linux macos; do gh run download "${{ inputs.desktop_run }}" -n "$n" -D "$RUNNER_TEMP/desk/$n" || echo "artefact $n ontbreekt"; done
             ( cd "$RUNNER_TEMP/desk" && find . -type f \( -name '*.exe' -o -name '*.AppImage' -o -name '*.deb' -o -name '*.dmg' -o -name '*-macOS-*.zip' \) -exec mv {} . \; && shopt -s nullglob && P=(*.exe *.AppImage *.deb *.dmg *-macOS-*.zip) && { [ ${#P[@]} -eq 0 ] || sha256sum "${P[@]}" > SHA256SUMS-desktop.txt; } )
             for f in "$RUNNER_TEMP"/desk/*.exe "$RUNNER_TEMP"/desk/*.AppImage "$RUNNER_TEMP"/desk/*.deb "$RUNNER_TEMP"/desk/*.dmg "$RUNNER_TEMP"/desk/*-macOS-*.zip "$RUNNER_TEMP/desk/SHA256SUMS-desktop.txt"; do [ -f "$f" ] && ASSETS+=("$f"); done
             { echo; echo "**Desktopinstallatiepakketten** (Build Factory-run ${{ inputs.desktop_run }}): Windows-EXE, Linux AppImage/DEB, macOS Apple Silicon (niet ondertekend). Controlesommen: \`SHA256SUMS-desktop.txt\`."; } >> "$RUNNER_TEMP/notes.md"
           fi
-          gh release create "$TAG" "${ASSETS[@]}" --target "$SHA" "${VIS[@]}" --title "RAILWORLD EUROPE $V — FULL ($(date -u +%Y-%m-%d))" --notes-file "$RUNNER_TEMP/notes.md"
+          gh release create "$TAG" "${ASSETS[@]}" --target "$SHA" "${VIS[@]}" --title "$TITLE" --notes-file "$RUNNER_TEMP/notes.md"

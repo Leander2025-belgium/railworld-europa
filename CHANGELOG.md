@@ -1,10 +1,10 @@
 # Changelog
 
-## 10.1.0 – Connected Realism (conceptrelease; branch `connected-realism-101`; nog **niet** gemerged, geen productie-update)
+## 10.1.0 – Connected Realism (uitgebracht 2026-12-29; `main`, tag `v10.1.0`)
 
 Gebouwd en getest in de ontwikkelcontainer (headless Chromium, **SwiftShader-softwarerendering**, geen echte GPU of Mac) en op
-GitHub-runners (desktopbuilds). Status per fase, met wat niet gedaan is: `docs/STATUS-10.1.md`. 9.8 (`main`, `v9.8.0`) en
-10.0.0-rc.2 (concept) blijven ongewijzigd als herstelversies.
+GitHub-runners (desktopbuilds). Status per fase, met wat niet gedaan is: `docs/STATUS-10.1.md`. Herstelversies: 10.0.2
+(branch `hotfix-10.0.2`, commit d8b451c, conceptrelease `v10.0.2-full-20261228-1807`) en 9.8 (commit 5c76659).
 
 **Hoofdmenu en opstartmotor (kritieke prioriteit)** (`docs/STARTUP-10.1.md`)
 

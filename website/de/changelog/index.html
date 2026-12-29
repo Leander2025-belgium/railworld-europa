@@ -7,16 +7,89 @@
 <a class="skip" href="#main">↓</a>
 <header class="top"><a class="brand" href="/de/"><img src="/assets/icon.svg" alt="" width="28" height="28"><span>RailWorld Europe</span></a>
 <nav class="main-nav" aria-label="menu"><a href="/de/">Start</a><a href="/de/play/">Online spielen</a><a href="/de/routes/">Strecken</a><a href="/de/trains/">Züge</a><a href="/de/downloads/">Downloads</a><a href="/de/news/">Neuigkeiten</a><a href="/de/manual/">Handbuch</a><a href="/de/support/">Support</a><a href="/de/status/">Serverstatus</a></nav><div class="langs"><a href="/nl/changelog/" hreflang="nl" lang="nl">NL</a><a href="/en/changelog/" hreflang="en" lang="en">EN</a><a href="/fr/changelog/" hreflang="fr" lang="fr">FR</a><a href="/de/changelog/" hreflang="de" lang="de" aria-current="true">DE</a></div><a class="btn small account-link" href="/de/account/">Konto</a></header>
-<main id="main"><section class=""><h1>Änderungen</h1><p class="small">Die Änderungsliste wird auf Niederländisch geführt.</p><div class="md" lang="nl"><h3>10.1.0 – Connected Realism (conceptrelease; branch <code>connected-realism-101</code>; nog <strong>niet</strong> gemerged, geen productie-update)</h3>
+<main id="main"><section class=""><h1>Änderungen</h1><p class="small">Die Änderungsliste wird auf Niederländisch geführt.</p><div class="md" lang="nl"><h3>10.1.0 – Connected Realism (uitgebracht 2026-12-29; <code>main</code>, tag <code>v10.1.0</code>)</h3>
 <p>Gebouwd en getest in de ontwikkelcontainer (headless Chromium, <strong>SwiftShader-softwarerendering</strong>, geen echte GPU of Mac) en op</p>
-<p>GitHub-runners (desktopbuilds). Status per fase, met wat niet gedaan is: <code>docs/STATUS-10.1.md</code>. 9.8 (<code>main</code>, <code>v9.8.0</code>) en</p>
-<p>10.0.0-rc.2 (concept) blijven ongewijzigd als herstelversies.</p>
+<p>GitHub-runners (desktopbuilds). Status per fase, met wat niet gedaan is: <code>docs/STATUS-10.1.md</code>. Herstelversies: 10.0.2</p>
+<p>(branch <code>hotfix-10.0.2</code>, commit d8b451c, conceptrelease <code>v10.0.2-full-20261228-1807</code>) en 9.8 (commit 5c76659).</p>
+<p><strong>Hoofdmenu en opstartmotor (kritieke prioriteit)</strong> (<code>docs/STARTUP-10.1.md</code>)</p>
+<p>Melding: in Safari, met RC2, had het menu knoppen zonder tekst, een lege rode hoofdknop en knoppen die niet reageerden.</p>
+<p>Lokaal gereproduceerd in RC2 met WebKit: als één module niet laadt, krijgen 12 van de 20 knoppen geen tekst, geen enkele knop</p>
+<p>krijgt een actie en er verschijnt geen melding. Wat in de Safari van de eigenaar de module laat falen, is niet vastgesteld:</p>
+<p>er was geen echte Safari beschikbaar.</p>
+<ul>
+<li>Statische teksten voor alle menuknoppen en <code>data-i18n</code>-elementen. Een ontbrekende vertaling toont nooit meer de ruwe sleutel.</li>
+<li>Nieuwe opstartmotor, inline en in ES5:</li>
+<ul>
+<li>laadscherm met echte voortgang;</li>
+<li>foutmelding met de oorzaak, plus Opnieuw proberen, Noodmodus, Service worker herstellen en Diagnose;</li>
+<li>automatisch opnieuw proberen bij tijdelijke fouten;</li>
+<li>controle op import maps.</li>
+</ul>
+<li>Diagnosescherm, ook bereikbaar als de game niet start (<code>?diag</code>, Ctrl/Cmd+Shift+D).</li>
+<li>Noodmodus <code>?safe</code>: WebGL2, geen showroom en geen service worker.</li>
+<li>Het 3D-showroom is optioneel: een WebGL-fout houdt het menu niet meer tegen.</li>
+<li>Knopacties vangen hun fouten op en tonen een melding.</li>
+<li>Gegevens worden tot 3 keer geladen.</li>
+<li>Cloud Save wordt vóór &quot;menu klaar&quot; binnengehaald. Herladen na een cloud-download gebeurt nu achter het laadscherm.</li>
+<li>Service worker per versie (<code>sw.js?v=…</code>, <code>updateViaCache: &#39;none&#39;</code>). De cache gaat veilig van <code>rw-packs-v1</code> naar <code>rw-packs-v2</code>:</li>
+</ul>
+<p>  eerst kopiëren en controleren, dan pas de oude wissen. Saves en instellingen worden niet aangeraakt.</p>
+<ul>
+<li>Nieuwe tests:</li>
+<ul>
+<li><code>tests/boot101.test.mjs</code>;</li>
+<li><code>tests/e2e/menu101.cjs</code> (9 scenario&#39;s × Chromium/WebKit/Firefox);</li>
+<li><code>tests/e2e/webupdate101.cjs</code> (update RC2 → 10.1 van een webinstallatie met bestaande browsercaches).</li>
+</ul>
+</ul>
 <p><strong>Fase 1 – Stabiliteit en prestaties</strong></p>
 <ul>
 <li>WebGPU: bijna zwarte beelden bij een start in een tunnel opgelost. Oorzaak: materialen bemonsterden een vrijgegeven</li>
 </ul>
-<p>  omgevingstextuur. Helderheid WebGPU/WebGL2 gelijkgetrokken, ook in de profielen Laag en Zeer laag (<code>tests/stability101.test.mjs</code>).</p>
+<p>  omgevingstextuur. Helderheidsverschil WebGPU/WebGL2 verkleind, ook in de profielen Laag en Zeer laag (<code>tests/stability101.test.mjs</code>).</p>
+<p>  <strong>Correctie eindfase:</strong> de helderheid is *niet* gelijk. In de tunnelmatrix (<code>docs/tests-10.1/tunnel101/</code>, SwiftShader) is WebGPU</p>
+<p>  bij de start in de tunnel nog 0,3–0,6 keer zo helder als WebGL2 (de WebGL2-beelden bevatten de HUD; zonder HUD in de stabiele toestand ongeveer 0,73). Bij 20:30 met regen en profiel Ultra bleef het beginbeeld</p>
+<p>  zelfs zwart (2 van 2 runs, oude code).</p>
 <ul>
+<li>WebGPU: de automatische belichting mat pas na 8–15 s voor het eerst, omdat bij softwarerendering weinig beelden echt getekend worden.</li>
+</ul>
+<p>  Nu meet ze bij het eerste beeld (beide renderers; <code>src/rendering/eyeAdapt.js</code>, test in <code>tests/stability101.test.mjs</code>).</p>
+<p>  Gemeten in de tunnel van Bologna (20:30, regen, Ultra, zonder HUD): na 3 s is het beeld 15,7 helder, vroeger 9,0. In de eerste</p>
+<p>  ~1,5–2 s blijft het tunnelbeeld donker: de tunnelwanden zijn dan nog niet verlicht. Die oorzaak is <strong>niet gevonden</strong>. Drie</p>
+<p>  geteste verklaringen bleken fout: extra opwarmbeelden, <code>prewarm</code> en de lichtbundeltextuur.</p>
+<ul>
+<li><strong>Donkere tunnelbeelden – eindfase, oorzaken gevonden en opgelost</strong> (<code>tests/e2e/depth101.cjs</code>, <code>tests/firstframe101.test.mjs</code>):</li>
+<ul>
+<li>*WebGL2, diepte:* de schermvullende pass van post100 schreef diepte 0 in de MSAA-dieptebuffer. Daardoor zagen GTAO</li>
+</ul>
+</ul>
+<p>    (omgevingsschaduw) en godrays een lege diepte: GTAO was vlak en godrays werkten niet, in alle post100-profielen.</p>
+<p>    Godrays waren al in 10.0.2 getroffen; GTAO sinds commit 3865c90 (hergebruik van de diepte). **De prestatiewinst die</p>
+<p>    toen voor dat hergebruik werd gemeld, is gemeten met een niet-werkende GTAO en is dus niet geldig.** Nu wordt de</p>
+<p>    scènediepte direct na de scènepass gekopieerd (<code>renderer.js</code>, <code>depthCopy</code>). depth101: alle afnemers ≈ referentie (0,998).</p>
+<ul>
+<ul>
+<li>*WebGPU, GTAO:* de MRT-normalen gaven radiale banden (AO-spreiding 54 tegenover 3–7 in WebGL2). GTAO reconstrueert de</li>
+</ul>
+</ul>
+<p>    normalen nu uit de diepte (<code>rendererGPU.js</code>); de AO is daarmee gelijkmatig.</p>
+<ul>
+<ul>
+<li>*Eerste zichtbare beeld:* de belichtingsmeter van WebGPU is asynchroon, dus het eerste beeld na het laadscherm werd</li>
+</ul>
+</ul>
+<p>    nog met belichting 1,0 getekend (beeld 10,6 tegenover 18,4 daarna). <code>Game.start()</code> wacht nu, achter het laadscherm, tot</p>
+<p>    de eerste meting en één volledig getekend beeld (<code>awaitFirstExposure</code>, maximaal 60 s; alleen als de automatische belichting</p>
+<p>    actief is). Gemeten in de tunnel van Bologna (20:30, regen, Ultra, SwiftShader): eerste beeld 18,3, daarna 18,4–18,7.</p>
+<p>    Verhouding WebGPU/WebGL2 in de stabiele toestand nu ≈ 0,93 (was ≈ 0,7–0,8).</p>
+<ul>
+<ul>
+<li>Bisectie van het eerste beeld: textuur, schaduwen, CSM, pixelverhouding, wolken, zichtafstand, lichtvolumes,</li>
+</ul>
+</ul>
+<p>    omgevingskaart en shadercompilatie waren <strong>niet</strong> de oorzaak.</p>
+<ul>
+<li>TGV Duplex en andere dubbeldekkers: het benedendek had geen plafond met lichtlijnen (plafondhelderheid 37 → 175–188).</li>
 <li>Geheugen en renderbelasting (<code>docs/PERFORMANCE-10.1.md</code>, SwiftShader):</li>
 <ul>
 <li>schaduwproxy&#39;s;</li>
@@ -45,9 +118,34 @@
 <li>Den Haag Centraal – Zoetermeer – Gouda (haltes volgens de NS-dienstregeling, OVapi GTFS CC0).</li>
 <li>In totaal 185 routes (RC2: 180).</li>
 </ul>
-<li>13 nieuwe doorgaande reizen: o.a. London ↔ Paris, London ↔ Brussel, Amsterdam ↔ London, Paris ↔ Strasbourg/Karlsruhe,</li>
+<li>15 nieuwe doorgaande reizen (30 in totaal): o.a. München ↔ Budapest (Railjet), London ↔ Paris, London ↔ Brussel, Amsterdam ↔ London, Paris ↔ Strasbourg/Karlsruhe,</li>
 </ul>
 <p>  Perpignan → Barcelona, Brussel → Paris via Fretin.</p>
+<ul>
+<li><strong>Fout gevonden en opgelost (eindfase):</strong> op de zes doorgaande Eurostar-reizen (London ↔ Brussel/Paris/Amsterdam) gold in de</li>
+</ul>
+<p>  Kanaaltunnel 300 km/h in plaats van 160 km/h. <code>composeJourney</code> nam de vaste limieten van london-lille niet mee. Gevonden met</p>
+<p>  de nieuwe speelbaarheidstest <code>tests/e2e/channel101.cjs</code>; regressietest in <code>tests/connected101.test.mjs</code>.</p>
+<ul>
+<li><strong>Fout gevonden en opgelost (eindvalidatie, multiplayer):</strong> een speler verstuurde zijn positie alleen bij beweging. Wie later</li>
+</ul>
+<p>  klaar was met laden, zag een stilstaande medespeler nooit (<code>mp97</code> faalde reproduceerbaar in 10.1, 10.0.2 slaagde). Nu herhaalt</p>
+<p>  een stilstaande speler zijn positie elke 2 s (<code>src/net/mpGame.js</code>, alleen client). Daarna slaagt <code>mp97</code> volledig.</p>
+<ul>
+<li><strong>Fout gevonden en opgelost (eindvalidatie, macOS-app):</strong> de app meldde zich op macOS als <code>linux-deb</code>. Een updatecontrole zou</li>
+</ul>
+<p>  daardoor een Linux-pakket aanbieden met <code>sudo apt install</code>. Nu <code>macos-arm64</code>. De updateserver kent nog geen macOS-pakket:</p>
+<p>  op macOS wordt daarom niet automatisch bijgewerkt en meldt &quot;Controleren op updates&quot; (4 talen) dat de nieuwe versie via het</p>
+<p>  Download Center komt. Test: <code>tests/desktop101.test.mjs</code>.</p>
+<ul>
+<li>Vertrekbord: als er in de komende twee uur niets vertrekt (bijvoorbeeld &#39;s nachts), toont het bord nu een melding in plaats</li>
+</ul>
+<p>  van een lege tabel (NL/FR/DE/EN).</p>
+<ul>
+<li>Live Data reproduceerbaar: <code>tests/e2e/live101fixed.cjs</code> speelt opgenomen hubantwoorden af met een vaste testklok</li>
+</ul>
+<p>  (<code>tests/fixtures/live101/</code>), overdag en &#39;s nachts (synthetisch: zonder treinen). Dit komt naast de bestaande test met echte</p>
+<p>  livegegevens (<code>live91.cjs</code>).</p>
 <ul>
 <li>Alle 15 verplichte stations (St Pancras, Lille Europe, Calais-Fréthun, Brussel-C/Zuid, Paris Nord, Den Haag C, Strasbourg,</li>
 </ul>
@@ -57,14 +155,48 @@
 <li>Niet opgenomen, met reden: Berlin – Warszawa doorgaand, Paris – Barcelona doorgaand, Strasbourg – Offenburg regionaal.</li>
 </ul>
 <p>  Er is geen spoor of dienst verzonnen.</p>
-<p><strong>Fase 2 – Treinen</strong> (<code>docs/TRAINS-10.1.md</code>)</p>
+<p><strong>Fase 2 – Train Experience 7.0</strong> (<code>docs/TRAINS-10.1.md</code>, <code>docs/trains-101-matrix.md</code>)</p>
 <ul>
-<li>Grotendeels <strong>niet</strong> uitgevoerd.</li>
-<li>Wel gedaan: Eurostar-toelating over HS1 en de Kanaaltunnel, en een controle op alle 197 treinen (cabine, interieur, deuren)</li>
+<li>Functiematrix van de 16 prioriteitstreinen (M7, M6, AM08, AM96, HLE18, HLE19, ICE 3, ICE 3neo, ICE 4, ICNG, VIRM, e320, e300,</li>
 </ul>
-<p>  als regressietest.</p>
+<p>  TGV Duplex, Railjet, FLIRT): interieur, klassen, toiletten, stoelnummers, stroomafnemers, cabinepanelen.</p>
 <ul>
-<li>Open: FLIRT-tussenrijtuig zonder deuren (geen referentie beschikbaar) en 25 treinen zonder Blender-model.</li>
+<li>Alle 16 hebben nu 1e en 2e klas, toiletten en unieke stoelnummers (<code>tests/te7_101.test.mjs</code>). 1e klas en toiletten per rijtuig</li>
+</ul>
+<p>  via <code>interiorPlan</code> in <code>data/trains.json</code> (M6, HLE18/19, VIRM, ICNG, AM08, AM96, FLIRT, TGV Duplex).</p>
+<ul>
+<li>TGV Duplex: echte dubbeldeksindeling met korte portalen (Jakobsdraaistellen), 1e klas 2+1 boven (<code>dosto1</code>), 258 zitplaatsen</li>
+</ul>
+<p>  (was 115).</p>
+<ul>
+<li>ICE 3 / ICE 3neo: stroomafnemers op de transformatorrijtuigen; ICE 4-cabine met ETCS-, GSM-R- en PZB/LZB-panelen.</li>
+<li><strong>Fout van vóór 10.1 opgelost:</strong> in de stuurstandrijtuigen van M6 en VIRM kon de cabine niet worden ingenomen (einde gemeten</li>
+</ul>
+<p>  tot het rijtuigeinde in plaats van de cabinewand; VIRM-start lag in de cabine). <code>walk92</code> slaagt nu voor M6, VIRM, M7, ICNG,</p>
+<p>  AM08 en TGV Duplex.</p>
+<ul>
+<li>15 schermafbeeldingen uit het echte spel (<code>docs/screenshots-10.1/te7/</code>).</li>
+<li><strong>Niet gedaan:</strong> nieuwe Blender-modellen, nieuwe animaties, Sound 4.0 (opnames), stroomafnemers van ICE 4, ICNG, VIRM, AM08,</li>
+</ul>
+<p>  AM96, e320/e300 en FLIRT (geen referentie: Wikimedia Commons gaf &quot;429&quot;), stoelindelingen volgens fabrikantplattegrond.</p>
+<p>  Een trein met alleen een vernieuwd exterieur geldt niet als afgewerkt.</p>
+<p><strong>Eindfase 10.1 (28–29 december 2026)</strong></p>
+<ul>
+<li>München – Wien – Budapest als doorgaande Railjet-reis (beide richtingen, 706 km, 94 stations); seamless over Salzburg Hbf en</li>
+</ul>
+<p>  Wien Hbf getest in WebGL2 en WebGPU. 30 doorgaande reizen (10.0.2: 15). Geen Nightjet-reis: de echte Nightjet-lijnen zitten</p>
+<p>  niet volledig in het netwerk (<code>docs/NETWORK-10.1.md</code>).</p>
+<ul>
+<li>Vieruurstests WebGL2 en WebGPU geslaagd: heap −3,3 % / +1,5 % (doel &lt; 5 %), 0 fouten (<code>docs/PERFORMANCE-10.1.md</code>).</li>
+<li>Testcorrecties (criteria nooit verlaagd): herstarttest WebGPU nu met <code>?gpuOffscreen</code> zoals alle WebGPU-tests;</li>
+</ul>
+<p>  <code>tunnel101</code> laat de trein echt rijden en eist &gt; 100 m rijden (de trein bleef eerder in de halte staan).</p>
+<ul>
+<li>Update 10.0.2 → 10.1 in de Docker-sandbox via HTTPS/HTTP2 met bestaande profielen, rollback en opnieuw update geslaagd</li>
+</ul>
+<p>  (<code>docs/UPDATE-10.1.md</code>).</p>
+<ul>
+<li>Status per onderdeel: <code>docs/STATUS-10.1.md</code>; testrapport: <code>docs/TESTREPORT-10.1.md</code>.</li>
 </ul>
 <h3>10.0.0-rc.2 – Performance &amp; European Expansion (release candidate; branch <code>next-generation-100</code>; nog <strong>niet</strong> gemerged, geen productie-update)</h3>
 <p>Alles is gebouwd en getest in de ontwikkelcontainer (headless Chromium, <strong>SwiftShader-softwarerendering</strong>, geen echte GPU of Mac)</p>

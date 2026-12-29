@@ -1,6 +1,6 @@
 # RailWorld Europe 10.1 — Connected Realism: status per onderdeel
 
-Branch `connected-realism-101`. Niet gemerged naar `main`, geen productie-update. Alle tests in de ontwikkelcontainer draaien
+Uitgebracht als 10.1.0: `main`, tag `v10.1.0`. Niet automatisch op de productieserver gezet (de eigenaar installeert handmatig). Alle tests in de ontwikkelcontainer draaien
 in headless Chromium met **SwiftShader (softwarerendering)** of WebKit/Firefox van Playwright; desktopbuilds draaien op
 GitHub-runners (virtuele machines, geen echte GPU). **Niets hieronder is op echte GPU-hardware, een echte Mac of een echte
 Safari getest**, tenzij het er uitdrukkelijk bij staat.

@@ -32,20 +32,19 @@ curl -s http://127.0.0.1:8095/api/status | head -c 80   # "version":"10.0.2"
 ```bash
 cd ~/railworld-europa                            # of waar je clone van railworld-europa staat
 git status --short                               # moet leeg zijn
-git fetch origin connected-realism-101
-git checkout --detach a837a546c7c9fb28f1c2c65a9c42aa6035026196   # exact de code van conceptrelease v10.1.0-full-20261229-2125
-# (een conceptrelease krijgt pas een git-tag wanneer je ze publiceert; daarom de commit en niet de tag)
+git fetch origin tag v10.1.0
+git checkout --detach v10.1.0                    # exact de code van release v10.1.0
 grep '"version"' package.json                    # "version": "10.1.0"
 grep -c 'rw_play' deploy/nginx/railworld.conf    # 2 (de limiet van 10.0.2 blijft)
 sudo ./deploy/scripts/update.sh                  # databasedump → nieuwe release → gezondheidscontrole; bij een fout automatisch terug
 ```
 
-**Manier B – met het volledige ZIP** uit de conceptrelease `v10.1.0-full-20261229-2125` ("RAILWORLD EUROPE 10.1.0 — FULL (2026-12-29)"; alleen
-zichtbaar voor wie op GitHub aangemeld is met schrijfrechten). Download de bestanden `RAILWORLD-EUROPE-10.1.0-FULL.zip.part00`,
-`RAILWORLD-EUROPE-10.1.0-FULL.zip.part01` en `RAILWORLD-EUROPE-10.1.0-FULL.zip.sha256` naar één map, bijvoorbeeld via de
-releasepagina in de browser. Verwachte SHA-256 van het samengevoegde ZIP:
-`985309c231ddd0a0bbb48bd2b12513ff6805e58053831223323d419e3098b73d`.
+**Manier B – met het volledige ZIP** uit de release `v10.1.0` ("RailWorld Europe 10.1 — Connected Realism"). Download
+`RAILWORLD-EUROPE-10.1.0-FULL.zip.part00`, `RAILWORLD-EUROPE-10.1.0-FULL.zip.part01` en `RAILWORLD-EUROPE-10.1.0-FULL.zip.sha256`
+naar één map:
 ```bash
+B=https://github.com/Leander2025-belgium/railworld-europa/releases/download/v10.1.0
+for f in RAILWORLD-EUROPE-10.1.0-FULL.zip.part00 RAILWORLD-EUROPE-10.1.0-FULL.zip.part01 RAILWORLD-EUROPE-10.1.0-FULL.zip.sha256; do curl -fLO "$B/$f"; done
 cat RAILWORLD-EUROPE-10.1.0-FULL.zip.part?? > RAILWORLD-EUROPE-10.1.0-FULL.zip
 sha256sum -c RAILWORLD-EUROPE-10.1.0-FULL.zip.sha256      # "OK"
 unzip -q RAILWORLD-EUROPE-10.1.0-FULL.zip -d /tmp/rw101

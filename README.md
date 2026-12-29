@@ -1,34 +1,53 @@
-# RAILWORLD EUROPE 10.1.0 — NEXT GENERATION (release candidate)
+# RAILWORLD EUROPE 10.1.0 — Connected Realism
 
-**Status:** release candidate op branch `next-generation-100`, voor praktijktests door de eigenaar.
-De stabiele herstelversie blijft **9.8** op `main` (tag `v9.8.0`). 10.0 is nog niet gemerged en staat nog niet op de productieserver.
+**Status:** uitgebracht. `main` = 10.1.0, tag **`v10.1.0`**. Release: https://github.com/Leander2025-belgium/railworld-europa/releases/tag/v10.1.0
+
+**Herstelversies** (blijven ongewijzigd beschikbaar):
+- **10.0.2**: branch `hotfix-10.0.2` (commit d8b451c) en de conceptrelease `v10.0.2-full-20261228-1807`;
+- **9.8**: commit 5c76659, de vorige stand van `main`.
+
+Wat af is, wat gedeeltelijk af is en wat ontbreekt: **`docs/STATUS-10.1.md`**. Testresultaten: **`docs/TESTREPORT-10.1.md`**.
 
 ## Download
-- **Repository:** https://github.com/Leander2025-belgium/railworld-europa
-- **10.0.0-rc.1:** staat als **concept-release** op GitHub, niet openbaar. Alleen accounts met schrijfrechten op de repository
-  zien hem. Het ZIP is groter dan 2 GiB en staat daarom in twee delen (`.part00`, `.part01`) met een `.sha256`-bestand.
-- Download de installatiescripts uit `tools/release/` mee. Ze voegen de delen samen en controleren alles.
-  Uitleg per systeem: **`INSTALL.md`** (macOS, Windows, Linux).
-- Er is bewust geen openbare downloadlink: de eigenaar beslist zelf over distributie en licenties. Een GitHub-release is geen
-  beveiligde betaalde download.
+Alle bestanden staan in de release `v10.1.0`: https://github.com/Leander2025-belgium/railworld-europa/releases/tag/v10.1.0
+
+| Bestand | Wat |
+|---|---|
+| `RAILWORLD-EUROPE-10.1.0-FULL.zip.part00`, `.part01`, `.sha256` | het volledige, zelfstandig speelbare spel (ZIP > 2 GiB, daarom in twee delen) |
+| `RailWorld-Europe-10.1.0-Setup-x64.exe` | Windows-installer (niet ondertekend) |
+| `RailWorld-Europe-10.1.0-x86_64.AppImage`, `RailWorld-Europe-10.1.0-amd64.deb` | Linux |
+| `RailWorld-Europe-10.1.0-macOS-arm64.dmg` / `-macOS-arm64.zip` | macOS, Apple Silicon (niet ondertekend of genotariseerd) |
+| `SHA256SUMS-desktop.txt` | controlesommen van de installers |
+| `railworld-installeren*.sh/.ps1/.bat/.command` | installatiescripts voor het ZIP |
+
+Een publieke GitHub-release is geen beveiligde betaalde download.
 
 ## Installatie en starten (kort)
-1. Download `RAILWORLD-EUROPE-10.0.0-rc.1-FULL.zip.part00`, `.part01` en `.sha256` in één map.
+1. Download `RAILWORLD-EUROPE-10.1.0-FULL.zip.part00`, `.part01` en `.sha256` in één map.
 2. Zet het installatiescript voor je systeem in diezelfde map:
    - macOS: `railworld-installeren-macos.command`;
    - Windows: `railworld-installeren-windows.bat` + `railworld-installeren.ps1`;
    - Linux: `railworld-installeren.sh`.
-3. Start het script. Het voegt de delen samen, controleert de SHA-256 en pakt uit. Daarna controleert het elk bestand
-   tegen `MANIFEST-SHA256.txt`.
+3. Start het script. Het voegt de delen samen, controleert de SHA-256, pakt uit en controleert elk bestand tegen
+   `MANIFEST-SHA256.txt`.
 4. Start het spel met `start-macos.command`, `start-windows.bat` of `start-linux.sh`, of met `node server.mjs 8080`.
    Open daarna http://localhost:8080/. Node.js 18 of nieuwer wordt aanbevolen. Zonder Node start het spel via Python 3,
    maar dan zonder Control Center.
-5. Praktijktest op je eigen hardware: **`docs/TESTPROCEDURE-10.0.md`**.
-6. Wat af is, wat gedeeltelijk af is en wat ontbreekt: **`docs/STATUS-10.0.md`**.
-7. Testresultaten in de ontwikkelcontainer: `docs/tests-10.0/TESTREPORT-10.0.md`.
-8. Wijzigingen: `CHANGELOG.md`. Tests: `npm test` (Node 22). Voor de e2e-tests in `tests/e2e/` heb je Playwright en Chromium nodig (zie `TESTS.md`).
+5. Een eigen server (Docker) bijwerken van 10.0.2 naar 10.1.0: **`docs/UPDATE-10.1.md`**.
+6. Uitleg per systeem: **`INSTALL.md`** en **`INSTALL-macOS.md`**. Wijzigingen: `CHANGELOG.md`.
+7. Tests: `npm test` (Node 22). Voor de e2e-tests in `tests/e2e/` heb je Playwright en Chromium nodig (zie `TESTS.md`).
 
-## Nieuw in 9.8 — Realism & Immersion (stabiele herstelversie op `main`, tag `v9.8.0`)
+## Bekende beperkingen van 10.1.0
+- Niet getest op echte GPU's, een echte Mac, iPhone of Safari. Alle grafische tests draaiden met softwarematige rendering
+  (SwiftShader) en zijn geen hardwarebenchmark.
+- De installers zijn niet ondertekend. Op macOS werkt automatisch bijwerken nog niet: de nieuwe versie komt via de release.
+- WebGPU-tunnelmatrix 28/30: in 2 combinaties (Bologna–Firenze 20:30, regen, Ultra) is WebGPU iets donkerder dan de grens.
+- Geheugendoel (≥ 15 % minder piek) niet gehaald: −10 % (WebGL2) en −4 % (WebGPU).
+- Ontbrekende doorgaande reizen: Paris–Brussel–Amsterdam, Paris–Brussel–Köln en London–Marne-la-Vallée/Alpen.
+- Pantograafposities van een aantal treinen zijn niet opgelost (geen betrouwbare bron bereikbaar).
+- Multiplayer: alleen lokaal getest, niet publiek geactiveerd. Winkel: echte bestellingen blijven uit.
+
+## Nieuw in 9.8 — Realism & Immersion (herstelversie, commit 5c76659)
 - **Graphics (nieuwe generatie, vergelijking 9.7.1 ↔ 9.8 in `docs/visual-9.8/`):**
   - nieuwe Blender-modellen voor NMBS M7, NMBS AM08 Desiro en DB ICE 3neo (3 detailniveaus, echte raamopeningen, draaistellen, gebakken AO);
   - ingerichte perrons (banken, vuilnisbakken, vitrines, infomonitors, wachthuisjes, geleidelijnen, lichtlijnen);
