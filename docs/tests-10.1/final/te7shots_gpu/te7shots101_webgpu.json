@@ -1,0 +1,396 @@
+{
+ "renderer": "webgpu",
+ "shots": [
+  {
+   "train": "tgv_duplex",
+   "ci": 1,
+   "deck": 1,
+   "code": "tgvdd1",
+   "interior": "dosto1",
+   "decks": 2,
+   "seats": 30,
+   "first": 30,
+   "second": 0,
+   "zones": [
+    "first",
+    "toilet"
+   ],
+   "toilets": 1,
+   "shot": "00_tgv_duplex_r1_v1_webgpu.png",
+   "img": {
+    "via": "capture",
+    "mean": 149.7,
+    "sd": 59.1,
+    "dark": 0.011,
+    "black": false
+   },
+   "ok": true
+  },
+  {
+   "train": "tgv_duplex",
+   "ci": 5,
+   "deck": 0,
+   "code": "tgvdd",
+   "interior": "dosto",
+   "decks": 2,
+   "seats": 42,
+   "first": 0,
+   "second": 42,
+   "zones": [
+    "second",
+    "toilet"
+   ],
+   "toilets": 1,
+   "ceilMean": 176.5,
+   "ceilLit": true,
+   "shot": "01_tgv_duplex_r5_v0_webgpu.png",
+   "img": {
+    "via": "capture",
+    "mean": 156.5,
+    "sd": 40,
+    "dark": 0.002,
+    "black": false
+   },
+   "ok": true
+  },
+  {
+   "train": "tgv_duplex",
+   "ci": 5,
+   "deck": 1,
+   "code": "tgvdd",
+   "interior": "dosto",
+   "decks": 2,
+   "seats": 42,
+   "first": 0,
+   "second": 42,
+   "zones": [
+    "second",
+    "toilet"
+   ],
+   "toilets": 1,
+   "shot": "02_tgv_duplex_r5_v1_webgpu.png",
+   "img": {
+    "via": "capture",
+    "mean": 141,
+    "sd": 53.9,
+    "dark": 0.008,
+    "black": false
+   },
+   "ok": true
+  },
+  {
+   "train": "nmbs_m6",
+   "ci": 2,
+   "deck": 1,
+   "code": "dosto",
+   "interior": "dosto",
+   "decks": 2,
+   "seats": 48,
+   "first": 20,
+   "second": 28,
+   "zones": [
+    "second",
+    "first",
+    "toilet"
+   ],
+   "toilets": 1,
+   "shot": "03_nmbs_m6_r2_v1_webgpu.png",
+   "img": {
+    "via": "capture",
+    "mean": 139.7,
+    "sd": 69,
+    "dark": 0.005,
+    "black": false
+   },
+   "ok": true
+  },
+  {
+   "train": "nmbs_m6",
+   "ci": 2,
+   "deck": 0,
+   "code": "dosto",
+   "interior": "dosto",
+   "decks": 2,
+   "seats": 48,
+   "first": 20,
+   "second": 28,
+   "zones": [
+    "second",
+    "first",
+    "toilet"
+   ],
+   "toilets": 1,
+   "ceilMean": 178.6,
+   "ceilLit": true,
+   "shot": "04_nmbs_m6_r2_v0_webgpu.png",
+   "img": {
+    "via": "capture",
+    "mean": 159.3,
+    "sd": 44.8,
+    "dark": 0.008,
+    "black": false
+   },
+   "ok": true
+  },
+  {
+   "train": "ns_virm",
+   "ci": 1,
+   "deck": 1,
+   "code": "virmm",
+   "interior": "dosto",
+   "decks": 2,
+   "seats": 48,
+   "first": 20,
+   "second": 28,
+   "zones": [
+    "second",
+    "first",
+    "toilet"
+   ],
+   "toilets": 1,
+   "shot": "05_ns_virm_r1_v1_webgpu.png",
+   "img": {
+    "via": "capture",
+    "mean": 152,
+    "sd": 61,
+    "dark": 0.008,
+    "black": false
+   },
+   "ok": true
+  },
+  {
+   "train": "ns_icng",
+   "ci": 0,
+   "deck": 0,
+   "code": "core",
+   "interior": "regio",
+   "decks": 1,
+   "seats": 25,
+   "first": 21,
+   "second": 4,
+   "zones": [
+    "second",
+    "first",
+    "toilet"
+   ],
+   "toilets": 1,
+   "shot": "06_ns_icng_r0_v0_webgpu.png",
+   "img": {
+    "via": "capture",
+    "mean": 161.1,
+    "sd": 54,
+    "dark": 0,
+    "black": false
+   },
+   "ok": true
+  },
+  {
+   "train": "nmbs_am08",
+   "ci": 0,
+   "deck": 0,
+   "code": "dhce",
+   "interior": "regio",
+   "decks": 1,
+   "seats": 46,
+   "first": 30,
+   "second": 16,
+   "zones": [
+    "second",
+    "first",
+    "toilet"
+   ],
+   "toilets": 1,
+   "shot": "07_nmbs_am08_r0_v0_webgpu.png",
+   "img": {
+    "via": "capture",
+    "mean": 166.8,
+    "sd": 45.6,
+    "dark": 0,
+    "black": false
+   },
+   "ok": true
+  },
+  {
+   "train": "nmbs_am96",
+   "ci": 0,
+   "deck": 0,
+   "code": "core",
+   "interior": "regio",
+   "decks": 1,
+   "seats": 25,
+   "first": 21,
+   "second": 4,
+   "zones": [
+    "second",
+    "first",
+    "toilet"
+   ],
+   "toilets": 1,
+   "shot": "08_nmbs_am96_r0_v0_webgpu.png",
+   "img": {
+    "via": "capture",
+    "mean": 164,
+    "sd": 53.7,
+    "dark": 0,
+    "black": false
+   },
+   "ok": true
+  },
+  {
+   "train": "flirt",
+   "ci": 0,
+   "deck": 0,
+   "code": "flre",
+   "interior": "regio",
+   "decks": 1,
+   "seats": 32,
+   "first": 24,
+   "second": 8,
+   "zones": [
+    "second",
+    "first",
+    "toilet"
+   ],
+   "toilets": 1,
+   "shot": "09_flirt_r0_v0_webgpu.png",
+   "img": {
+    "via": "capture",
+    "mean": 155.6,
+    "sd": 50.5,
+    "dark": 0.001,
+    "black": false
+   },
+   "ok": true
+  },
+  {
+   "train": "ice3",
+   "ci": 3,
+   "deck": 0,
+   "code": "ice3m",
+   "interior": "ice2nd",
+   "decks": 1,
+   "seats": 74,
+   "first": 0,
+   "second": 74,
+   "zones": [
+    "toilet",
+    "second"
+   ],
+   "toilets": 1,
+   "shot": "10_ice3_r3_v0_webgpu.png",
+   "img": {
+    "via": "capture",
+    "mean": 139.2,
+    "sd": 56.4,
+    "dark": 0.022,
+    "black": false
+   },
+   "ok": true
+  },
+  {
+   "train": "ice4",
+   "ci": 2,
+   "deck": 0,
+   "code": "ice4m",
+   "interior": "ice2nd",
+   "decks": 1,
+   "seats": 81,
+   "first": 0,
+   "second": 81,
+   "zones": [
+    "toilet",
+    "second",
+    "family"
+   ],
+   "toilets": 1,
+   "shot": "11_ice4_r2_v0_webgpu.png",
+   "img": {
+    "via": "capture",
+    "mean": 147.1,
+    "sd": 54,
+    "dark": 0.002,
+    "black": false
+   },
+   "ok": true
+  },
+  {
+   "train": "eurostar",
+   "ci": 2,
+   "deck": 0,
+   "code": "e320m",
+   "interior": "ice2nd",
+   "decks": 1,
+   "seats": 70,
+   "first": 0,
+   "second": 70,
+   "zones": [
+    "toilet",
+    "second",
+    "family"
+   ],
+   "toilets": 1,
+   "shot": "12_eurostar_r2_v0_webgpu.png",
+   "img": {
+    "via": "capture",
+    "mean": 139.1,
+    "sd": 54.3,
+    "dark": 0.009,
+    "black": false
+   },
+   "ok": true
+  },
+  {
+   "train": "obb_railjet",
+   "ci": 1,
+   "deck": 0,
+   "code": "ec_a",
+   "interior": "ic1st",
+   "decks": 1,
+   "seats": 57,
+   "first": 54,
+   "second": 3,
+   "zones": [
+    "toilet",
+    "first",
+    "quiet"
+   ],
+   "toilets": 1,
+   "shot": "13_obb_railjet_r1_v0_webgpu.png",
+   "img": {
+    "via": "capture",
+    "mean": 144.2,
+    "sd": 59.6,
+    "dark": 0.003,
+    "black": false
+   },
+   "ok": true
+  },
+  {
+   "train": "nmbs_m7",
+   "ci": 2,
+   "deck": 1,
+   "code": "m7",
+   "interior": "dosto",
+   "decks": 3,
+   "seats": 88,
+   "first": 0,
+   "second": 88,
+   "zones": [
+    "toilet",
+    "second"
+   ],
+   "toilets": 1,
+   "shot": "14_nmbs_m7_r2_v1_webgpu.png",
+   "img": {
+    "via": "capture",
+    "mean": 166.9,
+    "sd": 52.5,
+    "dark": 0.022,
+    "black": false
+   },
+   "ok": true
+  }
+ ],
+ "errors": [],
+ "pass": true
+}
