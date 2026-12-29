@@ -71,24 +71,22 @@ Volledig rapport: `docs/TESTREPORT-10.1.md`; ruwe resultaten `docs/tests-10.1/fi
 | Multiplayer lokaal | volledig, na fix | fout gevonden en opgelost (d56082e), `mp97_2` geslaagd |
 
 ## 7. Release Factory
-Conceptrelease **`v10.1.0-full-20261229-2125`** (draft, commit a837a54), gebouwd door de workflow "RailWorld full ZIP" met de
-desktopbuilds van Build Factory-run 52610140705 (gamecode d56082e + desktopfix 2e3d9de).
+Release **`v10.1.0`** "RailWorld Europe 10.1 — Connected Realism" (gepubliceerd, *latest*), commit **4012452**
+(`main`), gebouwd door de workflow "Release: full ZIP" (run 52628692823) met de desktopbuilds van Build Factory-run
+52626079844 (zelfde commit 4012452; alle jobs geslaagd, ook macOS).
 
 | Bestand | Status |
 |---|---|
-| `RAILWORLD-EUROPE-10.1.0-FULL.zip` (2 delen + `.sha256`) | volledig: na download SHA-256 en manifest OK; uitgepakt getest (`docs/tests-10.1/release-zip/`) |
+| `RAILWORLD-EUROPE-10.1.0-FULL.zip` (2 delen + `.sha256`) | volledig: via de openbare link gedownload, SHA-256 en manifest OK, elk bestand gelijk aan commit 4012452, uitgepakt getest (`docs/tests-10.1/release-v10.1.0/`) |
 | Windows `RailWorld-Europe-10.1.0-Setup-x64.exe` | volledig (GitHub-runner): gebouwd + starttest; niet ondertekend |
 | Linux `RailWorld-Europe-10.1.0-x86_64.AppImage`, `RailWorld-Europe-10.1.0-amd64.deb` | volledig (GitHub-runner): gebouwd + starttest |
-| macOS `RailWorld-Europe-10.1.0-macOS-arm64.dmg` / `.zip` | gebouwd en gestart op een macOS-runner van GitHub (virtuele machine, arm64): DMG koppelen, app starten, gebruikersgegevens behouden bij update. **Niet ondertekend/genotariseerd, niet op een echte Mac getest** |
-| `SHA256SUMS-desktop.txt`, installatiescripts (`railworld-installeren*.sh/.ps1/.bat/.command`), `INSTALL.md`, `CHANGELOG.md` | aanwezig |
-| Serverupdate | `docs/UPDATE-10.1.md` (exacte commando's, tag, SHA-256); serverkant ongewijzigd sinds 10.0.2 |
+| macOS `RailWorld-Europe-10.1.0-macOS-arm64.dmg` / `.zip` | gebouwd en gestart op een macOS-runner van GitHub (virtuele machine, arm64): meldt platform `macos-arm64`, gebruikersgegevens behouden bij update. **Niet ondertekend/genotariseerd, niet op een echte Mac getest** |
+| `SHA256SUMS-desktop.txt` | komt overeen met de SHA-256 die GitHub voor elk installatiebestand toont |
+| 10.1-documenten, installatiescripts, `INSTALL.md`, `INSTALL-macOS.md`, `CHANGELOG.md` | aanwezig als losse bestanden |
+| Serverupdate | `docs/UPDATE-10.1.md` (tag `v10.1.0`); serverkant en Nginx ongewijzigd sinds 10.0.2 |
 
-Opmerkingen:
-- De releasetitel is de standaardtitel van de workflow ("RAILWORLD EUROPE 10.1.0 — FULL (2026-12-29)").
-- De losse documenten in de release zijn de standaardset van de workflow (o.a. `STATUS-10.0.md`, `TESTS-RC2.md`). De
-  10.1-documenten (`STATUS-10.1`, `TESTREPORT-10.1`, `UPDATE-10.1`, `MEMORY-10.1`, `CONNECTED-EUROPE-10.1`) staan in het ZIP
-  onder `docs/`.
-- `docs/UPDATE-10.1.md` in het ZIP noemt de tag nog niet: die bestond pas na de build. Op de branch staat de versie met tag.
+De eerdere conceptrelease `v10.1.0-full-20261229-2125` (commit a837a54, zelfde gamecode) bestaat nog als draft; de
+definitieve release is `v10.1.0`.
 
 ## 8. Bekende beperkingen
 - Geen echte GPU, Mac, iPhone of Safari: alle grafische tests zijn SwiftShader/WebKit-emulatie.
