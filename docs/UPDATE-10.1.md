@@ -32,8 +32,9 @@ curl -s http://127.0.0.1:8095/api/status | head -c 80   # "version":"10.0.2"
 ```bash
 cd ~/railworld-europa                            # of waar je clone van railworld-europa staat
 git status --short                               # moet leeg zijn
-git fetch origin tag v10.1.0-full-20261229-2125               # de tag van de conceptrelease (commit a837a54)
-git checkout --detach v10.1.0-full-20261229-2125
+git fetch origin connected-realism-101
+git checkout --detach a837a546c7c9fb28f1c2c65a9c42aa6035026196   # exact de code van conceptrelease v10.1.0-full-20261229-2125
+# (een conceptrelease krijgt pas een git-tag wanneer je ze publiceert; daarom de commit en niet de tag)
 grep '"version"' package.json                    # "version": "10.1.0"
 grep -c 'rw_play' deploy/nginx/railworld.conf    # 2 (de limiet van 10.0.2 blijft)
 sudo ./deploy/scripts/update.sh                  # databasedump → nieuwe release → gezondheidscontrole; bij een fout automatisch terug
