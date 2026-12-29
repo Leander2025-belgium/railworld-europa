@@ -45,6 +45,31 @@ zelfs Rotterdam keren (80 km in plaats van 15 km). Er wordt geen spoor verzonnen
 Gouda is in de graaf wel zonder keren berijdbaar. Station Den Haag Laan van NOI (OVapi GTFS) is aan de wereldstationslijst
 toegevoegd voor een latere Leiden-route.
 
+## Kanaaltunnel, Eurostar en internationale reizen: wat is speelbaar (eindcontrole)
+Getest in het echte spel met `tests/e2e/channel101.cjs` (rit starten als bestuurder, stations, trein, Kanaaltunnel, lijnsnelheid,
+plus een rit met autopiloot vanaf Calais-Fréthun tot 2 km diep in de tunnel). SwiftShader-softwarerendering, geen hardware.
+Eindresultaat op de definitieve gamecode in beide renderers: `docs/tests-10.1/final/channel101/` [CHANNEL].
+
+| Onderdeel | Speelbaar | Opmerking |
+|---|---|---|
+| Route `london-lille` (St Pancras – Stratford – Ebbsfleet – Ashford – Calais-Fréthun – Lille-Europe) | ja | Kanaaltunnel 48,9 km in het spel (echt 50,5 km, waarvan ≈ 38 km onder zee); 160 km/h in de tunnel; Eurostar e320 en e300 |
+| Rit door de Kanaaltunnel | ja | Calais → London: trein 2 km diep in de tunnel, 154 km/h onder limiet 160, beeld niet zwart, geen fouten (WebGL2) |
+| Reizen London ↔ Brussel-Zuid, London ↔ Paris-Nord, London ↔ Amsterdam (via Rotterdam, Antwerpen, Brussel) | ja, na fix | Vóór de eindfase gold in deze 6 reizen **300 km/h in de Kanaaltunnel** (vaste limiet van london-lille werd niet overgenomen). Opgelost in `src/world/continental.js` |
+| Paris ↔ Brussel (Eurostar via Fretin) | ja | `reis:paris-brussel`, `reis:brussel-paris` |
+| Amsterdam ↔ Brussel (IC) | ja | NS ICNG |
+| Brussel – Lille, Paris – Lille | ja | losse routes |
+| Dienstregeling Eurostar op london-lille | ja, patroon | elke 2 uur 07:04–19:04 per richting; **gegenereerd patroon, geen officiële dienstregeling** |
+
+**Ontbrekende Eurostar-verbindingen (niet verzonnen, alleen gemeld):**
+- **Paris – Brussel – Amsterdam** (Eurostar, ex-Thalys) als doorgaande reis: bestaat niet. De losse routes zijn er
+  (paris-lille, haute-picardie-brussel, brussel-antwerpen, antwerpen-rotterdam, rotterdam-amsterdam), maar er is geen reis gedefinieerd.
+- **Paris – Brussel – Köln** (Eurostar) als doorgaande reis: bestaat niet. De losse routes paris-lille, haute-picardie-brussel
+  en brussel-koeln zijn er wel.
+- **London – Marne-la-Vallée (Disneyland Paris)** en de seizoensdiensten naar de Alpen: niet in het netwerk.
+- Stroomafnemerposities van de e320/e300 ontbreken (zie `docs/TRAINS-10.1.md`).
+Deze reizen toevoegen vraagt een controle van de knooppunten (`journeys.mjs`: geen kopmaken, geen knik van 180°). Dat is in deze
+eindfase niet gebeurd, omdat er geen nieuwe functies meer bij mochten.
+
 ## Niet opgenomen, met de echte reden
 | Verbinding | Reden |
 |---|---|
