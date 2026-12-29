@@ -1,0 +1,835 @@
+{
+ "fixture": {
+  "recordedAt": "2026-12-29T18:22:06.540Z",
+  "keys": 7,
+  "night": "synthetisch: testdienstregeling zonder treinen (nacht), afgeleid van 2026-12-29T18:22:06.540Z",
+  "nightClock": "2026-12-29T02:30:00.000Z"
+ },
+ "webgl2": {
+  "dag": {
+   "live": {
+    "errors": [],
+    "clock": "2026-12-29T18:22:06.540Z",
+    "active": "webgl2",
+    "state": {
+     "world": "live",
+     "time": 69727.5400000002,
+     "local": 69726,
+     "clockDiff": 1.540000000197324,
+     "weather": "drizzle",
+     "liveWx": {
+      "source": "Open-Meteo via Live Hub"
+     },
+     "live": {
+      "ok": true,
+      "crowd": {
+       "departures30": 27
+      }
+     },
+     "simRunning": 12,
+     "board": {
+      "n": 12,
+      "live": {
+       "kind": "realtime",
+       "source": "irail"
+      },
+      "real": 12,
+      "minT": 69180,
+      "liveRows": 12,
+      "first": [
+       {
+        "t": 69180,
+        "train": "EUR 9376",
+        "dest": "Parijs Noord",
+        "delay": 1620
+       },
+       {
+        "t": 69780,
+        "train": "IC 2316",
+        "dest": "Brussels Airport - Zaventem",
+        "delay": 0
+       },
+       {
+        "t": 69840,
+        "train": "IC 2240",
+        "dest": "Gent-Sint-Pieters",
+        "delay": 0
+       }
+      ]
+     },
+     "crowdFactor": 1.399305555555556
+    },
+    "boardEmptyMsg": false,
+    "boardRows": 14,
+    "map": {
+     "counts": {
+      "gps": 61,
+      "estimated": 40,
+      "scheduled": 20,
+      "sim": 12
+     },
+     "info": "Nederlandse OV-gegevens: OVapi (gtfs.ovapi.nl), bron NDOV Loket · 2749 · Duitse dienstregeling: gtfs.de, gegevens DELFI e.V. (CC BY 4.0) · 239 · Belgische treingegevens: iRail (api.irail.be), bron NMBS/SNCB · 28"
+    },
+    "requests": [
+     "/api/v1/weather?lat=51.083&lon=3.489",
+     "/api/v1/board?cc=BE&uic=8814001&lat=50.83557&lon=4.33635",
+     "/api/v1/board?cc=BE&uic=8811940&lat=50.81796&lon=4.29202",
+     "/api/v1/board?cc=BE&uic=8892007&lat=51.03508&lon=3.71036",
+     "/api/v1/vehicles?bbox=-5.293%2C48.673%2C15.693%2C54.127"
+    ],
+    "healthProbes": 2,
+    "unmatched": []
+   },
+   "live2": {
+    "errors": [],
+    "clock": "2026-12-29T18:22:06.540Z",
+    "active": "webgl2",
+    "state": {
+     "world": "live",
+     "time": 69726.94000000008,
+     "local": 69726,
+     "clockDiff": 0.9400000000750879,
+     "weather": "drizzle",
+     "liveWx": {
+      "source": "Open-Meteo via Live Hub"
+     },
+     "live": {
+      "ok": true,
+      "crowd": {
+       "departures30": 27
+      }
+     },
+     "simRunning": 12,
+     "board": {
+      "n": 12,
+      "live": {
+       "kind": "realtime",
+       "source": "irail"
+      },
+      "real": 12,
+      "minT": 69180,
+      "liveRows": 12,
+      "first": [
+       {
+        "t": 69180,
+        "train": "EUR 9376",
+        "dest": "Parijs Noord",
+        "delay": 1620
+       },
+       {
+        "t": 69780,
+        "train": "IC 2316",
+        "dest": "Brussels Airport - Zaventem",
+        "delay": 0
+       },
+       {
+        "t": 69840,
+        "train": "IC 2240",
+        "dest": "Gent-Sint-Pieters",
+        "delay": 0
+       }
+      ]
+     },
+     "crowdFactor": 1.399305555555556
+    },
+    "requests": [
+     "/api/v1/weather?lat=51.083&lon=3.489",
+     "/api/v1/board?cc=BE&uic=8814001&lat=50.83557&lon=4.33635",
+     "/api/v1/board?cc=BE&uic=8811940&lat=50.81796&lon=4.29202",
+     "/api/v1/board?cc=BE&uic=8892007&lat=51.03508&lon=3.71036"
+    ],
+    "healthProbes": 2,
+    "unmatched": []
+   },
+   "sim": {
+    "errors": [],
+    "clock": "2026-12-29T18:22:06.540Z",
+    "active": "webgl2",
+    "state": {
+     "world": "sim",
+     "time": 10800.399999999994,
+     "local": 69726,
+     "clockDiff": 27474.399999999994,
+     "weather": "drizzle",
+     "liveWx": {
+      "source": "Open-Meteo via Live Hub"
+     },
+     "live": null,
+     "simRunning": 0,
+     "board": {
+      "n": 0,
+      "live": null,
+      "real": 0,
+      "minT": null,
+      "liveRows": 0,
+      "first": []
+     },
+     "crowdFactor": null
+    },
+    "requests": [
+     "/api/v1/weather?lat=51.083&lon=3.489"
+    ],
+    "healthProbes": 1,
+    "unmatched": []
+   },
+   "offline": {
+    "errors": [],
+    "clock": "2026-12-29T18:22:06.540Z",
+    "active": "webgl2",
+    "state": {
+     "world": "offline",
+     "time": 10800.299999999996,
+     "local": 69726,
+     "clockDiff": 27474.29999999999,
+     "weather": "clear",
+     "liveWx": null,
+     "live": null,
+     "simRunning": 0,
+     "board": {
+      "n": 0,
+      "live": null,
+      "real": 0,
+      "minT": null,
+      "liveRows": 0,
+      "first": []
+     },
+     "crowdFactor": null
+    },
+    "requests": [],
+    "healthProbes": 0,
+    "unmatched": []
+   },
+   "nohub": {
+    "errors": [],
+    "clock": "2026-12-29T18:22:06.540Z",
+    "active": "webgl2",
+    "state": {
+     "world": "live",
+     "time": 69726.84000000005,
+     "local": 69726,
+     "clockDiff": 0.8400000000547152,
+     "weather": "clear",
+     "liveWx": null,
+     "live": {
+      "ok": false,
+      "crowd": null
+     },
+     "simRunning": 12,
+     "board": {
+      "n": 12,
+      "live": null,
+      "real": 0,
+      "minT": 69780,
+      "liveRows": 0,
+      "first": [
+       {
+        "t": 69780,
+        "train": "IC 418",
+        "dest": "Leuven",
+        "delay": 0
+       },
+       {
+        "t": 70020,
+        "train": "IC 1518",
+        "dest": "Hasselt",
+        "delay": 0
+       },
+       {
+        "t": 70140,
+        "train": "IC 1540",
+        "dest": "Blankenberge",
+        "delay": 0
+       }
+      ]
+     },
+     "crowdFactor": null
+    },
+    "requests": [
+     "/v1/forecast?latitude=51.083&longitude=3.489&current=weather_code,temperature_2m,wind_speed_10m,wind_direction_10m,precipitation"
+    ],
+    "healthProbes": 2,
+    "unmatched": []
+   }
+  },
+  "nacht": {
+   "live": {
+    "errors": [],
+    "clock": "2026-12-29T02:30:00.000Z",
+    "active": "webgl2",
+    "state": {
+     "world": "live",
+     "time": 12600.633333333324,
+     "local": 12600,
+     "clockDiff": 0.6333333333313931,
+     "weather": "drizzle",
+     "liveWx": {
+      "source": "Open-Meteo via Live Hub"
+     },
+     "live": {
+      "ok": true,
+      "crowd": {
+       "departures30": 0
+      }
+     },
+     "simRunning": 0,
+     "board": {
+      "n": 3,
+      "live": null,
+      "real": 0,
+      "minT": 18480,
+      "liveRows": 0,
+      "first": [
+       {
+        "t": 18480,
+        "train": "IC 2803",
+        "dest": "Liège-Guillemins",
+        "delay": 0
+       },
+       {
+        "t": 19440,
+        "train": "IC 404",
+        "dest": "Leuven",
+        "delay": 0
+       },
+       {
+        "t": 19740,
+        "train": "IC 1526",
+        "dest": "Blankenberge",
+        "delay": 0
+       }
+      ]
+     },
+     "crowdFactor": 0.5
+    },
+    "boardEmptyMsg": false,
+    "boardRows": 3,
+    "map": {
+     "counts": {},
+     "info": "Nederlandse OV-gegevens: OVapi (gtfs.ovapi.nl), bron NDOV Loket · 2749 · Duitse dienstregeling: gtfs.de, gegevens DELFI e.V. (CC BY 4.0) · 239 · Belgische treingegevens: iRail (api.irail.be), bron NMBS/SNCB · 28"
+    },
+    "requests": [
+     "/api/v1/weather?lat=51.083&lon=3.489",
+     "/api/v1/board?cc=BE&uic=8814001&lat=50.83557&lon=4.33635",
+     "/api/v1/board?cc=BE&uic=8811940&lat=50.81796&lon=4.29202",
+     "/api/v1/board?cc=BE&uic=8892007&lat=51.03508&lon=3.71036",
+     "/api/v1/vehicles?bbox=-5.293%2C48.673%2C15.693%2C54.127"
+    ],
+    "healthProbes": 2,
+    "unmatched": []
+   },
+   "sim": {
+    "errors": [],
+    "clock": "2026-12-29T02:30:00.000Z",
+    "active": "webgl2",
+    "state": {
+     "world": "sim",
+     "time": 10800.433333333327,
+     "local": 12600,
+     "clockDiff": 1799.5666666666802,
+     "weather": "drizzle",
+     "liveWx": {
+      "source": "Open-Meteo via Live Hub"
+     },
+     "live": null,
+     "simRunning": 0,
+     "board": {
+      "n": 0,
+      "live": null,
+      "real": 0,
+      "minT": null,
+      "liveRows": 0,
+      "first": []
+     },
+     "crowdFactor": null
+    },
+    "boardEmptyMsg": true,
+    "boardRows": 0,
+    "requests": [
+     "/api/v1/weather?lat=51.083&lon=3.489"
+    ],
+    "healthProbes": 1,
+    "unmatched": []
+   },
+   "diep": {
+    "errors": [],
+    "clock": "2026-12-29T00:30:00.000Z",
+    "active": "webgl2",
+    "state": {
+     "world": "live",
+     "time": 5400.633333333341,
+     "local": 5400,
+     "clockDiff": 0.633333333345945,
+     "weather": "drizzle",
+     "liveWx": {
+      "source": "Open-Meteo via Live Hub"
+     },
+     "live": {
+      "ok": true,
+      "crowd": {
+       "departures30": 0
+      }
+     },
+     "simRunning": 0,
+     "board": {
+      "n": 0,
+      "live": null,
+      "real": 0,
+      "minT": null,
+      "liveRows": 0,
+      "first": []
+     },
+     "crowdFactor": 0.5
+    },
+    "boardEmptyMsg": true,
+    "boardRows": 0,
+    "requests": [
+     "/api/v1/weather?lat=51.083&lon=3.489",
+     "/api/v1/board?cc=BE&uic=8814001&lat=50.83557&lon=4.33635",
+     "/api/v1/board?cc=BE&uic=8811940&lat=50.81796&lon=4.29202",
+     "/api/v1/board?cc=BE&uic=8892007&lat=51.03508&lon=3.71036"
+    ],
+    "healthProbes": 2,
+    "unmatched": []
+   }
+  },
+  "checks": {
+   "active": true,
+   "liveClock": true,
+   "liveWeatherViaHub": true,
+   "liveBoardReal": true,
+   "liveCrowd": true,
+   "mapKinds": true,
+   "offlineNoNetwork": true,
+   "simNoBoardFetch": true,
+   "noHubGraceful": true,
+   "allFromFixture": true,
+   "repeatIdentical": true,
+   "nightClock": true,
+   "nightLiveHubOk": true,
+   "nightLiveBoardOnlyPlanned": true,
+   "deepNightClock": true,
+   "deepNightBoardEmpty": true,
+   "nightNoSimTrains": true,
+   "nightSimBoardEmpty": true,
+   "noErrors": true
+  },
+  "pass": true
+ },
+ "webgpu": {
+  "dag": {
+   "live": {
+    "errors": [],
+    "clock": "2026-12-29T18:22:06.540Z",
+    "active": "webgpu",
+    "state": {
+     "world": "live",
+     "time": 69727.84000000026,
+     "local": 69726,
+     "clockDiff": 1.840000000258442,
+     "weather": "drizzle",
+     "liveWx": {
+      "source": "Open-Meteo via Live Hub"
+     },
+     "live": {
+      "ok": true,
+      "crowd": {
+       "departures30": 27
+      }
+     },
+     "simRunning": 12,
+     "board": {
+      "n": 12,
+      "live": {
+       "kind": "realtime",
+       "source": "irail"
+      },
+      "real": 12,
+      "minT": 69180,
+      "liveRows": 12,
+      "first": [
+       {
+        "t": 69180,
+        "train": "EUR 9376",
+        "dest": "Parijs Noord",
+        "delay": 1620
+       },
+       {
+        "t": 69780,
+        "train": "IC 2316",
+        "dest": "Brussels Airport - Zaventem",
+        "delay": 0
+       },
+       {
+        "t": 69840,
+        "train": "IC 2240",
+        "dest": "Gent-Sint-Pieters",
+        "delay": 0
+       }
+      ]
+     },
+     "crowdFactor": 1.399305555555556
+    },
+    "boardEmptyMsg": false,
+    "boardRows": 14,
+    "map": {
+     "counts": {
+      "gps": 61,
+      "estimated": 40,
+      "scheduled": 20,
+      "sim": 12
+     },
+     "info": "Nederlandse OV-gegevens: OVapi (gtfs.ovapi.nl), bron NDOV Loket · 2749 · Duitse dienstregeling: gtfs.de, gegevens DELFI e.V. (CC BY 4.0) · 239 · Belgische treingegevens: iRail (api.irail.be), bron NMBS/SNCB · 28"
+    },
+    "requests": [
+     "/api/v1/weather?lat=51.083&lon=3.489",
+     "/api/v1/board?cc=BE&uic=8814001&lat=50.83557&lon=4.33635",
+     "/api/v1/board?cc=BE&uic=8811940&lat=50.81796&lon=4.29202",
+     "/api/v1/board?cc=BE&uic=8892007&lat=51.03508&lon=3.71036",
+     "/api/v1/vehicles?bbox=2.877%2C50.768%2C4.386%2C51.279&cc=BE",
+     "/api/v1/vehicles?bbox=-5.293%2C48.673%2C15.693%2C54.127",
+     "/api/v1/board?cc=BE&uic=8814001&lat=50.83557&lon=4.33635",
+     "/api/v1/board?cc=BE&uic=8811940&lat=50.81796&lon=4.29202",
+     "/api/v1/board?cc=BE&uic=8892007&lat=51.03508&lon=3.71036"
+    ],
+    "healthProbes": 2,
+    "unmatched": []
+   },
+   "live2": {
+    "errors": [],
+    "clock": "2026-12-29T18:22:06.540Z",
+    "active": "webgpu",
+    "state": {
+     "world": "live",
+     "time": 69727.34000000016,
+     "local": 69726,
+     "clockDiff": 1.3400000001565786,
+     "weather": "drizzle",
+     "liveWx": {
+      "source": "Open-Meteo via Live Hub"
+     },
+     "live": {
+      "ok": true,
+      "crowd": {
+       "departures30": 27
+      }
+     },
+     "simRunning": 12,
+     "board": {
+      "n": 12,
+      "live": {
+       "kind": "realtime",
+       "source": "irail"
+      },
+      "real": 12,
+      "minT": 69180,
+      "liveRows": 12,
+      "first": [
+       {
+        "t": 69180,
+        "train": "EUR 9376",
+        "dest": "Parijs Noord",
+        "delay": 1620
+       },
+       {
+        "t": 69780,
+        "train": "IC 2316",
+        "dest": "Brussels Airport - Zaventem",
+        "delay": 0
+       },
+       {
+        "t": 69840,
+        "train": "IC 2240",
+        "dest": "Gent-Sint-Pieters",
+        "delay": 0
+       }
+      ]
+     },
+     "crowdFactor": 1.399305555555556
+    },
+    "requests": [
+     "/api/v1/weather?lat=51.083&lon=3.489",
+     "/api/v1/board?cc=BE&uic=8814001&lat=50.83557&lon=4.33635",
+     "/api/v1/board?cc=BE&uic=8811940&lat=50.81796&lon=4.29202",
+     "/api/v1/board?cc=BE&uic=8892007&lat=51.03508&lon=3.71036",
+     "/api/v1/vehicles?bbox=2.877%2C50.768%2C4.386%2C51.279&cc=BE"
+    ],
+    "healthProbes": 2,
+    "unmatched": []
+   },
+   "sim": {
+    "errors": [],
+    "clock": "2026-12-29T18:22:06.540Z",
+    "active": "webgpu",
+    "state": {
+     "world": "sim",
+     "time": 10801.199999999983,
+     "local": 69726,
+     "clockDiff": 27475.199999999983,
+     "weather": "drizzle",
+     "liveWx": {
+      "source": "Open-Meteo via Live Hub"
+     },
+     "live": null,
+     "simRunning": 0,
+     "board": {
+      "n": 0,
+      "live": null,
+      "real": 0,
+      "minT": null,
+      "liveRows": 0,
+      "first": []
+     },
+     "crowdFactor": null
+    },
+    "requests": [
+     "/api/v1/weather?lat=51.083&lon=3.489"
+    ],
+    "healthProbes": 1,
+    "unmatched": []
+   },
+   "offline": {
+    "errors": [],
+    "clock": "2026-12-29T18:22:06.540Z",
+    "active": "webgpu",
+    "state": {
+     "world": "offline",
+     "time": 10802.2333333333,
+     "local": 69726,
+     "clockDiff": 27476.233333333308,
+     "weather": "clear",
+     "liveWx": null,
+     "live": null,
+     "simRunning": 0,
+     "board": {
+      "n": 0,
+      "live": null,
+      "real": 0,
+      "minT": null,
+      "liveRows": 0,
+      "first": []
+     },
+     "crowdFactor": null
+    },
+    "requests": [],
+    "healthProbes": 0,
+    "unmatched": []
+   },
+   "nohub": {
+    "errors": [],
+    "clock": "2026-12-29T18:22:06.540Z",
+    "active": "webgpu",
+    "state": {
+     "world": "live",
+     "time": 69727.84000000026,
+     "local": 69726,
+     "clockDiff": 1.840000000258442,
+     "weather": "clear",
+     "liveWx": null,
+     "live": {
+      "ok": false,
+      "crowd": null
+     },
+     "simRunning": 12,
+     "board": {
+      "n": 12,
+      "live": null,
+      "real": 0,
+      "minT": 69780,
+      "liveRows": 0,
+      "first": [
+       {
+        "t": 69780,
+        "train": "IC 418",
+        "dest": "Leuven",
+        "delay": 0
+       },
+       {
+        "t": 70020,
+        "train": "IC 1518",
+        "dest": "Hasselt",
+        "delay": 0
+       },
+       {
+        "t": 70140,
+        "train": "IC 1540",
+        "dest": "Blankenberge",
+        "delay": 0
+       }
+      ]
+     },
+     "crowdFactor": null
+    },
+    "requests": [
+     "/v1/forecast?latitude=51.083&longitude=3.489&current=weather_code,temperature_2m,wind_speed_10m,wind_direction_10m,precipitation"
+    ],
+    "healthProbes": 2,
+    "unmatched": []
+   }
+  },
+  "nacht": {
+   "live": {
+    "errors": [],
+    "clock": "2026-12-29T02:30:00.000Z",
+    "active": "webgpu",
+    "state": {
+     "world": "live",
+     "time": 12600.966666666653,
+     "local": 12600,
+     "clockDiff": 0.9666666666453239,
+     "weather": "drizzle",
+     "liveWx": {
+      "source": "Open-Meteo via Live Hub"
+     },
+     "live": {
+      "ok": true,
+      "crowd": {
+       "departures30": 0
+      }
+     },
+     "simRunning": 0,
+     "board": {
+      "n": 3,
+      "live": null,
+      "real": 0,
+      "minT": 18480,
+      "liveRows": 0,
+      "first": [
+       {
+        "t": 18480,
+        "train": "IC 2803",
+        "dest": "Liège-Guillemins",
+        "delay": 0
+       },
+       {
+        "t": 19440,
+        "train": "IC 404",
+        "dest": "Leuven",
+        "delay": 0
+       },
+       {
+        "t": 19740,
+        "train": "IC 1526",
+        "dest": "Blankenberge",
+        "delay": 0
+       }
+      ]
+     },
+     "crowdFactor": 0.5
+    },
+    "boardEmptyMsg": false,
+    "boardRows": 3,
+    "map": {
+     "counts": {},
+     "info": "Nederlandse OV-gegevens: OVapi (gtfs.ovapi.nl), bron NDOV Loket · 2749 · Duitse dienstregeling: gtfs.de, gegevens DELFI e.V. (CC BY 4.0) · 239 · Belgische treingegevens: iRail (api.irail.be), bron NMBS/SNCB · 28"
+    },
+    "requests": [
+     "/api/v1/weather?lat=51.083&lon=3.489",
+     "/api/v1/board?cc=BE&uic=8814001&lat=50.83557&lon=4.33635",
+     "/api/v1/board?cc=BE&uic=8811940&lat=50.81796&lon=4.29202",
+     "/api/v1/board?cc=BE&uic=8892007&lat=51.03508&lon=3.71036",
+     "/api/v1/vehicles?bbox=2.877%2C50.768%2C4.386%2C51.279&cc=BE",
+     "/api/v1/vehicles?bbox=-5.293%2C48.673%2C15.693%2C54.127"
+    ],
+    "healthProbes": 2,
+    "unmatched": []
+   },
+   "sim": {
+    "errors": [],
+    "clock": "2026-12-29T02:30:00.000Z",
+    "active": "webgpu",
+    "state": {
+     "world": "sim",
+     "time": 10802.033333333304,
+     "local": 12600,
+     "clockDiff": 1797.9666666667035,
+     "weather": "drizzle",
+     "liveWx": {
+      "source": "Open-Meteo via Live Hub"
+     },
+     "live": null,
+     "simRunning": 0,
+     "board": {
+      "n": 0,
+      "live": null,
+      "real": 0,
+      "minT": null,
+      "liveRows": 0,
+      "first": []
+     },
+     "crowdFactor": null
+    },
+    "boardEmptyMsg": true,
+    "boardRows": 0,
+    "requests": [
+     "/api/v1/weather?lat=51.083&lon=3.489"
+    ],
+    "healthProbes": 1,
+    "unmatched": []
+   },
+   "diep": {
+    "errors": [],
+    "clock": "2026-12-29T00:30:00.000Z",
+    "active": "webgpu",
+    "state": {
+     "world": "live",
+     "time": 5401.666666666688,
+     "local": 5400,
+     "clockDiff": 1.6666666666860692,
+     "weather": "drizzle",
+     "liveWx": {
+      "source": "Open-Meteo via Live Hub"
+     },
+     "live": {
+      "ok": true,
+      "crowd": {
+       "departures30": 0
+      }
+     },
+     "simRunning": 0,
+     "board": {
+      "n": 0,
+      "live": null,
+      "real": 0,
+      "minT": null,
+      "liveRows": 0,
+      "first": []
+     },
+     "crowdFactor": 0.5
+    },
+    "boardEmptyMsg": true,
+    "boardRows": 0,
+    "requests": [
+     "/api/v1/weather?lat=51.083&lon=3.489",
+     "/api/v1/board?cc=BE&uic=8814001&lat=50.83557&lon=4.33635",
+     "/api/v1/board?cc=BE&uic=8811940&lat=50.81796&lon=4.29202",
+     "/api/v1/board?cc=BE&uic=8892007&lat=51.03508&lon=3.71036",
+     "/api/v1/vehicles?bbox=2.877%2C50.768%2C4.386%2C51.279&cc=BE"
+    ],
+    "healthProbes": 2,
+    "unmatched": []
+   }
+  },
+  "checks": {
+   "active": true,
+   "liveClock": true,
+   "liveWeatherViaHub": true,
+   "liveBoardReal": true,
+   "liveCrowd": true,
+   "mapKinds": true,
+   "offlineNoNetwork": true,
+   "simNoBoardFetch": true,
+   "noHubGraceful": true,
+   "allFromFixture": true,
+   "repeatIdentical": true,
+   "nightClock": true,
+   "nightLiveHubOk": true,
+   "nightLiveBoardOnlyPlanned": true,
+   "deepNightClock": true,
+   "deepNightBoardEmpty": true,
+   "nightNoSimTrains": true,
+   "nightSimBoardEmpty": true,
+   "noErrors": true
+  },
+  "pass": true
+ }
+}
