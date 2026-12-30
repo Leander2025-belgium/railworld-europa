@@ -22,6 +22,10 @@ import { taaOn, csmOn } from './taa.js';
 import { CSMShadowNode } from 'three/addons/csm/CSMShadowNode.js';
 
 export class RendererGPU extends Renderer {
+  // 10.2 prewarmAll (renderer.js): WebGPU-rendertarget en eerst de materialen omzetten naar node materials (zoals elk beeld)
+  _warmTarget() { return new THREE.RenderTarget(64, 64); }
+  _lightMake(T) { return T === 'Group' ? new THREE.Group() : new THREE[T](0xffffff, 0); } // WebGPU-bouw van three (node-lichtbibliotheek kijkt naar de klasse)
+  _warmPrep() { try { this.conv.sweep(this.scene); this.conv.update(); } catch (e) { /* omzetten gebeurt dan in het eerste beeld */ } }
   static async create(canvas) {
     const core = new THREE.WebGPURenderer({ canvas, antialias: false, powerPreference: 'high-performance', stencil: false });
     await core.init();
@@ -175,6 +179,7 @@ export class RendererGPU extends Renderer {
   dofComposer() { return null; }
   setDof(o) { this.dof = null; } // scherptediepte: alleen WebGL2
   render() {
+    this.stableLights(); // 10.2 (renderer.js)
     this.sky.position.copy(this.camera.position);
     if ((this.frameN++ & 7) === 0 || this.conv.dirty) this.conv.sweep(this.scene); // eigen shaders → node materials (nieuwe chunks)
     this.conv.update();

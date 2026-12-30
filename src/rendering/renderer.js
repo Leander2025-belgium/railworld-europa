@@ -1,5 +1,6 @@
 // Renderer: WebGL2 + HDR-pijplijn (MSAA-rendertarget, GTAO, bloom, SMAA, kleurcorrectie), lucht, zon, omgevingsbelichting.
 import * as THREE from 'three';
+import { createStableLights } from './stableLights.js';
 import { enableShadowLayer } from './shadowProxy.js';
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
@@ -108,12 +109,13 @@ export class Renderer {
     const g = gfx();
     if (!core) installHeightFog(); // 9.0: hoogtemist met zonnestrooiing voor alle materialen (WebGL: ShaderChunk)
     this.renderer = core || new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance', stencil: false });
-    // 10.2 Freeze Prevention: WebGL-contextverlies (GPU-reset, driver, te veel geheugen, mobiel op de achtergrond). three.js zelf
-    // voorkomt het standaardgedrag en bouwt bij 'webglcontextrestored' de GL-toestand opnieuw op; hier wordt het aan het spel gemeld
-    // (melding, waakhond, ritherstel als het herstel uitblijft). Dezelfde canvas kan meermaals verloren gaan en terugkomen.
+    // 10.2 Freeze Prevention: WebGL-contextverlies (GPU-reset, driver, te veel geheugen, mobiel op de achtergrond). three.js
+    // herstelt na 'webglcontextrestored' alleen zijn eigen toestand; eigen GPU-bronnen van de game (rendertargets, datatexturen,
+    // fotoscans, post-processing) ontbreken dan – gemeten in 10.1: gebouwen, perron, ballast en AA weg. Daarom meldt de renderer
+    // het aan het spel, dat de rit vanuit een momentopname op een nieuwe canvas herbouwt (main.js installGpuLoss).
     if (!core && canvas?.addEventListener) {
       canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); this.contextLost = performance.now(); canvas.__rwLost = true; try { globalThis.dispatchEvent?.(new CustomEvent('rw:gpu-lost', { detail: { kind: 'webgl', reason: 'context lost' } })); } catch (x) { /* geen window */ } }, false);
-      canvas.addEventListener('webglcontextrestored', () => { const ms = this.contextLost ? Math.round(performance.now() - this.contextLost) : null; this.contextLost = 0; canvas.__rwLost = false; try { globalThis.dispatchEvent?.(new CustomEvent('rw:gpu-restored', { detail: { kind: 'webgl', ms } })); } catch (x) { /* */ } }, false);
+      canvas.addEventListener('webglcontextrestored', () => { const ms = this.contextLost ? Math.round(performance.now() - this.contextLost) : null; this.contextLost = 0; /* __rwLost blijft: de rit wordt op een nieuwe canvas herbouwd */ try { globalThis.dispatchEvent?.(new CustomEvent('rw:gpu-restored', { detail: { kind: 'webgl', ms } })); } catch (x) { /* */ } }, false);
     }
     const r = this.renderer;
     r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 1.0; r.outputColorSpace = THREE.SRGBColorSpace;
@@ -272,19 +274,27 @@ export class Renderer {
     T(this.envRT); this.envRT = null; T(this.sun?.shadow?.map); if (this.sun?.shadow) this.sun.shadow.map = null; T(this.composer?.renderTarget1); T(this.composer?.renderTarget2); T(this.depthCopy); T(this._depthQuad);
     for (const pass of this.composer?.passes || []) T(pass); T(this.phys?.rt); T(this.phys?.rt2); T(this.pmrem); T(this.offRT); this.offRT = null; T(this.pipe); }
   // 10.0 Seamless 2.0: scène vooraf compileren en texturen uploaden zonder te tekenen (KHR_parallel_shader_compile / async)
-  // 10.2: shaders van ALLE objecten voorbereiden (ook die nu verborgen zijn: cabine-interieur, exterieur-LOD's, andere camera's),
-  // zodat een camerawissel of het betreden van de cabine niet midden in het spel synchroon moet compileren (de typische hapering
-  // van één tot enkele seconden). Zichtbaarheid wordt tijdelijk aangezet en daarna exact hersteld. compileAsync gebruikt
-  // KHR_parallel_shader_compile waar beschikbaar (blokkeert de hoofdthread niet); begrensd in tijd door de aanroeper.
+  // 10.2: shaders, geometrie en texturen van ALLE geladen objecten voorbereiden – ook die nu verborgen zijn (cabine-interieur,
+  // exterieur-LOD's) of buiten het beeld van de startcamera vallen (alles achter de cabine, wat pas de volgcamera, drone of
+  // perroncamera ziet). Anders gebeurt het compileren en uploaden synchroon bij de eerste camerawissel (meting 10.1: tot 4,4 s).
+  // Werkwijze: zichtbaarheid en frustum culling tijdelijk uit, shaders parallel compileren (compileAsync, waar mogelijk
+  // KHR_parallel_shader_compile), daarna één keer renderen in een klein, onzichtbaar beeld (64×64) zodat ook de buffers en
+  // texturen op de GPU staan. Alles wordt exact hersteld. Alleen onder het laadscherm aangeroepen, begrensd in tijd.
+  _warmTarget() { return new THREE.WebGLRenderTarget(64, 64); }
+  _warmPrep() { /* WebGPU: materialen eerst omzetten (rendererGPU) */ }
   async prewarmAll(maxMs = 8000) {
-    const r = this.renderer; if (!r?.compileAsync && !r?.compile) return { n: 0 }; const hidden = []; const t0 = performance.now();
-    this.scene.traverse((o) => { if (!o.visible) { hidden.push(o); o.visible = true; } });
-    try { this.camera.updateMatrixWorld(); const job = r.compileAsync ? r.compileAsync(this.scene, this.camera) : Promise.resolve(r.compile(this.scene, this.camera));
-      // WebGL verzamelt de materialen synchroon bij de aanroep, WebGPU pas na een await: zichtbaarheid pas herstellen als het
-      // compileren klaar is (of na maxMs). Aangeroepen tijdens het laadscherm, vóór de spellus draait.
-      await Promise.race([job, new Promise((f) => setTimeout(f, maxMs))]); } catch (e) { console.warn('prewarmAll', e?.message || e); }
-    finally { for (const o of hidden) o.visible = false; }
-    return { ms: Math.round(performance.now() - t0), programs: r.info?.programs?.length ?? null };
+    const r = this.renderer; if (!r?.compileAsync && !r?.compile) return { n: 0 }; const hidden = [], culled = []; const t0 = performance.now(); const out = {};
+    this.scene.traverse((o) => { if (!o.visible) { hidden.push(o); o.visible = true; } if (o.frustumCulled) { culled.push(o); o.frustumCulled = false; } });
+    try {
+      this._stableL?.rescan(); this.stableLights(); /* alle lichten zichtbaar: hoogste telling vastleggen vóór het compileren */
+      this._warmPrep(); this.camera.updateMatrixWorld(); const job = r.compileAsync ? r.compileAsync(this.scene, this.camera) : Promise.resolve(r.compile(this.scene, this.camera));
+      await Promise.race([job, new Promise((f) => setTimeout(f, maxMs))]); out.compileMs = Math.round(performance.now() - t0);
+      if (performance.now() - t0 < maxMs) { const rt = this._warmTarget(), sm = r.shadowMap, au = sm?.autoUpdate; if (sm) { sm.autoUpdate = false; sm.needsUpdate = false; } const prev = r.getRenderTarget?.() ?? null;
+        try { r.setRenderTarget(rt); r.render(this.scene, this.camera); } finally { r.setRenderTarget(prev); if (sm) sm.autoUpdate = au; rt.dispose(); } out.uploadMs = Math.round(performance.now() - t0 - out.compileMs); }
+    } catch (e) { console.warn('prewarmAll', e?.message || e); out.err = String(e?.message || e).slice(0, 120); }
+    finally { for (const o of hidden) o.visible = false; for (const o of culled) o.frustumCulled = true; }
+    out.ms = Math.round(performance.now() - t0); out.objects = culled.length; out.hidden = hidden.length; out.programs = r.info?.programs?.length ?? null; out.geometries = r.info?.memory?.geometries ?? null; out.textures = r.info?.memory?.textures ?? null;
+    return out;
   }
   async prewarm() { const r = this.renderer; this.camera.updateMatrixWorld(); if (r.compileAsync) await r.compileAsync(this.scene, this.camera); else r.compile?.(this.scene, this.camera);
     if (r.initTexture) { const seen = new Set(); let n = 0; this.scene.traverse((o) => { for (const m of Array.isArray(o.material) ? o.material : [o.material]) if (m) for (const k in m) { const v = m[k]; if (v && v.isTexture && !seen.has(v)) { seen.add(v); try { r.initTexture(v); n++; } catch (e) { /* */ } } } }); if (n && (n & 31) === 0) await new Promise(f => setTimeout(f, 0)); } }
@@ -306,7 +316,11 @@ export class Renderer {
     if (this.gradePass) c.addPass(new ShaderPass(GRADE));
     this._dofC = { c, bokeh, w: s.x, h: s.y }; return this._dofC;
   }
+  // 10.2: constant aantal lichten per type (stableLights.js) – geen hercompilatie van materialen bij een camerawissel
+  _lightMake(T) { return T === 'Group' ? new THREE.Group() : new THREE[T](0xffffff, 0); }
+  stableLights() { const S = this._stableL || (this._stableL = createStableLights(this.scene, (T) => this._lightMake(T))); S.update(); return S; }
   render() {
+    this.stableLights();
     { const I = this.renderer.info; I.autoReset = false; I.reset(); } // 9.0: draw calls/driehoeken over het hele frame (alle passes), niet alleen de laatste
     this.sky.position.copy(this.camera.position);
     if (this.phys) { this.camera.updateMatrixWorld(); this.renderSkyPass(); }

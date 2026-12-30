@@ -218,16 +218,16 @@ class App {
     Promise.resolve().then(() => this.start(cfg)).catch((e) => { console.error('herstel mislukt', e); this.ui.toast(_t('De weergave kon niet hersteld worden. Sla je rit op en start opnieuw.'), 'bad'); }).finally(() => { this._recovering = false; window.__rwRecover.done = Math.round(performance.now()); });
     return true;
   }
-  // GPU-verlies: WebGPU → meteen herstellen (volgende renderer = WebGL2); WebGL → three.js herstelt de context zelf; komt die niet
-  // binnen 6 s terug, dan de rit herstellen op een nieuwe canvas (nieuwe context).
+  // GPU-verlies: WebGPU → meteen herstellen (volgende renderer = WebGL2). WebGL → wachten tot de browser de context teruggeeft
+  // (dan pas kan een nieuwe context gemaakt worden) en de rit herbouwen; komt hij niet binnen 6 s terug, toch herbouwen.
+  // Een herstel 'ter plaatse' is onvolledig (zie renderer.js), dus altijd herbouwen vanuit de momentopname.
   installGpuLoss() {
     if (this._gpuLoss) return; this._gpuLoss = true;
     addEventListener('rw:gpu-lost', (e) => { const k = e.detail?.kind; this.wd.event(performance.now(), 'gpuLost', { k, reason: e.detail?.reason });
       if (k === 'webgpu') { this.recoverRide('webgpu-device-lost'); return; }
       this.ui.toast(_t('Grafische context verloren – herstellen…'), 'warn'); clearTimeout(this._ctxT); const g0 = this.game;
-      this._ctxT = setTimeout(() => { if (this.game === g0 && g0?.r?.renderer?.getContext?.()?.isContextLost?.()) this.recoverRide('webgl-context-timeout'); }, 6000); });
-    addEventListener('rw:gpu-restored', (e) => { clearTimeout(this._ctxT); this.wd.event(performance.now(), 'gpuRestored', { ms: e.detail?.ms }); window.__rwRecover = { why: 'webgl-context-restored', ok: true, inPlace: true, ms: e.detail?.ms, n: (window.__rwRecover?.n || 0) + 1 };
-      const g = this.game; try { g?.r?.updateEnv?.(true); g?.r?.applyProfile?.(); } catch (x) { /* */ } this.ui.toast(_t('Grafische context hersteld.'), 'good'); });
+      this._ctxT = setTimeout(() => { if (this.game === g0) this.recoverRide('webgl-context-timeout'); }, 6000); });
+    addEventListener('rw:gpu-restored', (e) => { clearTimeout(this._ctxT); this.wd.event(performance.now(), 'gpuRestored', { ms: e.detail?.ms }); this.recoverRide('webgl-context-restored'); });
   }
   loop() {
     this.startWatchdog(); this.installGpuLoss();

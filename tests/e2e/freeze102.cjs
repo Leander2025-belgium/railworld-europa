@@ -53,11 +53,17 @@ async function waitServer(url) { for (let i = 0; i < 100; i++) { try { const r =
       delete document.hidden; delete document.visibilityState; document.dispatchEvent(new Event('visibilitychange')); await new Promise(f => setTimeout(f, 1500)); n++; } void d; void v; return { cycles: n }; }));
   await phase('rotate', async () => { let n = 0; for (let k = 0; k < 10; k++) { await p.setViewportSize(k % 2 ? { width: 960, height: 540 } : { width: 540, height: 960 }); await p.waitForTimeout(1500); n++; } await p.setViewportSize({ width: 960, height: 540 }); return { rotations: n }; });
   await phase('offline', async () => { await ctx.setOffline(true); await p.waitForTimeout(20000); await ctx.setOffline(false); await p.waitForTimeout(3000); return { offlineS: 20 }; });
+  const SHOT = process.env.SHOT ? path.resolve(process.env.SHOT) : null; if (SHOT) fs.mkdirSync(SHOT, { recursive: true });
+  const shot = async (n) => { if (!SHOT) return null; const f = path.join(SHOT, RND + '_' + n + '.png'); await p.screenshot({ path: f }); const st = await p.evaluate(() => { const c = document.createElement('canvas'), gl = document.getElementById('gl'); return gl ? { w: gl.width, h: gl.height } : null; }); return f; };
+  if (PHASES.includes('ctxloss')) await shot('voor_contextverlies');
   await phase('ctxloss', async () => p.evaluate(async () => {
     const g = window.__game, R = g.r, r = R.renderer; const out = { backend: r.isWebGPURenderer ? 'webgpu' : 'webgl2' };
     if (!r.isWebGPURenderer) { const gl = r.getContext(), ext = gl.getExtension('WEBGL_lose_context'); if (!ext) return { ...out, skipped: 'geen WEBGL_lose_context' }; ext.loseContext(); await new Promise(f => setTimeout(f, 3000)); out.lostSeen = gl.isContextLost(); ext.restoreContext(); await new Promise(f => setTimeout(f, 8000)); out.lostAfter = gl.isContextLost(); }
     else { const dev = r.backend?.device; if (!dev) return { ...out, skipped: 'geen device' }; dev.destroy(); await new Promise(f => setTimeout(f, 12000)); }
+    // 10.2 herbouwt de rit (nieuwe Game): wachten tot die loopt (max. 120 s); 10.1 herstelt ter plaatse (zelfde Game)
+    if (window.__rwRecover) { const t0 = performance.now(); while (performance.now() - t0 < 120000 && !(window.__game !== g && window.__game?.running && window.__rwRecover?.done)) await new Promise(f => setTimeout(f, 250)); out.rebuildMs = Math.round(performance.now() - t0); }
     const g2 = window.__game; out.sameGame = g2 === g; out.running = !!g2?.running; out.backendNow = g2?.r?.renderer?.isWebGPURenderer ? 'webgpu' : 'webgl2'; out.recovered = window.__rwRecover || null; return out; }));
+  if (PHASES.includes('ctxloss')) { await p.waitForTimeout(3000); await shot('na_contextverlies'); }
   res.memEnd = await mem(); res.final = await alive(); res.pageErrors = errs.slice(0, 20); res.pageErrorCount = errs.length;
   console.log('eind', JSON.stringify({ memStart: res.memStart, memEnd: res.memEnd, final: res.final, errors: errs.length }));
   fs.writeFileSync(OUT, JSON.stringify(res, null, 1)); await ctx.close(); fs.rmSync(dir, { recursive: true, force: true }); srv.kill(); process.exit(0);

@@ -45,3 +45,23 @@ test('WebGL-contextverlies en WebGPU-apparaatverlies worden afgehandeld (niet al
 test('shaders worden vóór het einde van het laadscherm voorbereid, ook voor verborgen objecten (camerawissel zonder compileren)', () => {
   assert.match(G, /prewarmAll\?\.\(/); assert.match(R, /prewarmAll\(/);
 });
+
+// 10.2: constant aantal lichten (geen hercompilatie bij camerawissel cabine ↔ buiten)
+import * as THREE from 'three';
+import { createStableLights, effVisible } from '../src/rendering/stableLights.js';
+const mk = (T) => (T === 'Group' ? new THREE.Group() : T === 'SpotLight' ? new THREE.SpotLight(0xffffff, 0) : new THREE.PointLight(0xffffff, 0));
+const countVis = (scene) => { const c = { PointLight: 0, SpotLight: 0 }; scene.traverseVisible((o) => { if (c[o.type] != null) c[o.type]++; }); return c; };
+test('stabiele lichten: cabine verbergen laat het aantal zichtbare punt-/spotlichten gelijk (plaatsvervangers, intensiteit 0)', () => {
+  const scene = new THREE.Scene(); const head = new THREE.SpotLight(0xffffff, 1); scene.add(head); const cab = new THREE.Group(); scene.add(cab);
+  for (let i = 0; i < 3; i++) cab.add(new THREE.PointLight(0xffffff, 1)); cab.add(new THREE.SpotLight(0xffffff, 1));
+  const SL = createStableLights(scene, mk); SL.update(true); const before = countVis(scene); assert.deepEqual(before, { PointLight: 3, SpotLight: 2 });
+  cab.visible = false; SL.update(); assert.deepEqual(countVis(scene), before, 'zelfde telling met verborgen cabine'); assert.equal(SL.placeholders, 4);
+  scene.traverseVisible((o) => { if (o.userData.rwPlaceholder) assert.equal(o.intensity, 0); });
+  cab.visible = true; SL.update(); assert.deepEqual(countVis(scene), before, 'terug in de cabine: geen plaatsvervangers'); assert.equal(SL.placeholders, 0);
+});
+test('stabiele lichten: lichten met schaduw tellen niet mee; begrensd; effVisible volgt de ouders', () => {
+  const scene = new THREE.Scene(); const g = new THREE.Group(); scene.add(g); const L = new THREE.PointLight(); g.add(L);
+  assert.equal(effVisible(L, scene), true); g.visible = false; assert.equal(effVisible(L, scene), false);
+  const sh = new THREE.PointLight(); sh.castShadow = true; scene.add(sh); const many = new THREE.Group(); scene.add(many); for (let i = 0; i < 10; i++) many.add(new THREE.PointLight());
+  const SL = createStableLights(scene, mk); SL.update(true); assert.equal(SL.hw.PointLight, 6); many.visible = false; SL.update(); assert.ok(SL.placeholders <= 6);
+});

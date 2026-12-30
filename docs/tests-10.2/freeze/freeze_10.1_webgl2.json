@@ -1,0 +1,281 @@
+{
+ "version": "10.1.0",
+ "renderer": "webgl2",
+ "profile": "low",
+ "phases": {
+  "cams": {
+   "switches": 500,
+   "switchToFrameP50": 663,
+   "switchToFrameP95": 1364,
+   "switchToFrameMax": 4217,
+   "firstSwitches": [
+    799,
+    4217,
+    742,
+    777,
+    584,
+    593,
+    581,
+    425,
+    528
+   ],
+   "ms": 292904,
+   "frames": 827,
+   "p50": 339,
+   "p95": 810,
+   "max": 1589,
+   "hitches": 14,
+   "hitchThresholdMs": 1356,
+   "after": {
+    "framesIn4s": 10,
+    "running": true
+   },
+   "mem0": {
+    "heapMB": 307,
+    "geometries": 672,
+    "textures": 124,
+    "programs": 48,
+    "sceneObjs": 4074
+   },
+   "mem1": {
+    "heapMB": 307,
+    "geometries": 1780,
+    "textures": 225,
+    "programs": 90,
+    "sceneObjs": 4395
+   },
+   "errors": []
+  },
+  "phone": {
+   "opens": 20,
+   "ms": 37846,
+   "frames": 85,
+   "p50": 415,
+   "p95": 812,
+   "max": 1120,
+   "hitches": 0,
+   "hitchThresholdMs": 1660,
+   "after": {
+    "framesIn4s": 9,
+    "running": true
+   },
+   "mem0": {
+    "heapMB": 307,
+    "geometries": 1780,
+    "textures": 225,
+    "programs": 90,
+    "sceneObjs": 4395
+   },
+   "mem1": {
+    "heapMB": 307,
+    "geometries": 1780,
+    "textures": 225,
+    "programs": 90,
+    "sceneObjs": 4395
+   },
+   "errors": []
+  },
+  "walk": {
+   "toggles": 10,
+   "walkingAtEnd": false,
+   "cam": "cab",
+   "ms": 24680,
+   "frames": 55,
+   "p50": 413,
+   "p95": 1452,
+   "max": 1512,
+   "hitches": 0,
+   "hitchThresholdMs": 1652,
+   "after": {
+    "framesIn4s": 8,
+    "running": true
+   },
+   "mem0": {
+    "heapMB": 307,
+    "geometries": 1780,
+    "textures": 225,
+    "programs": 90,
+    "sceneObjs": 4395
+   },
+   "mem1": {
+    "heapMB": 307,
+    "geometries": 1780,
+    "textures": 225,
+    "programs": 90,
+    "sceneObjs": 4395
+   },
+   "errors": []
+  },
+  "profile": {
+   "changes": 12,
+   "ms": 31820,
+   "frames": 49,
+   "p50": 431,
+   "p95": 2008,
+   "max": 5789,
+   "hitches": 5,
+   "hitchThresholdMs": 1724,
+   "after": {
+    "framesIn4s": 9,
+    "running": true
+   },
+   "mem0": {
+    "heapMB": 307,
+    "geometries": 1780,
+    "textures": 225,
+    "programs": 90,
+    "sceneObjs": 4395
+   },
+   "mem1": {
+    "heapMB": 307,
+    "geometries": 1906,
+    "textures": 249,
+    "programs": 160,
+    "sceneObjs": 4705
+   },
+   "errors": []
+  },
+  "hidden": {
+   "cycles": 10,
+   "ms": 37375,
+   "frames": 49,
+   "p50": 406,
+   "p95": 2581,
+   "max": 2958,
+   "hitches": 5,
+   "hitchThresholdMs": 1624,
+   "after": {
+    "framesIn4s": 9,
+    "running": true
+   },
+   "mem0": {
+    "heapMB": 307,
+    "geometries": 1906,
+    "textures": 249,
+    "programs": 160,
+    "sceneObjs": 4705
+   },
+   "mem1": {
+    "heapMB": 307,
+    "geometries": 1906,
+    "textures": 249,
+    "programs": 160,
+    "sceneObjs": 4705
+   },
+   "errors": []
+  },
+  "rotate": {
+   "rotations": 10,
+   "ms": 17067,
+   "frames": 43,
+   "p50": 407,
+   "p95": 789,
+   "max": 1467,
+   "hitches": 0,
+   "hitchThresholdMs": 1628,
+   "after": {
+    "framesIn4s": 9,
+    "running": true
+   },
+   "mem0": {
+    "heapMB": 307,
+    "geometries": 1906,
+    "textures": 249,
+    "programs": 160,
+    "sceneObjs": 4705
+   },
+   "mem1": {
+    "heapMB": 307,
+    "geometries": 1906,
+    "textures": 249,
+    "programs": 160,
+    "sceneObjs": 4705
+   },
+   "errors": []
+  },
+  "offline": {
+   "offlineS": 20,
+   "ms": 23918,
+   "frames": 53,
+   "p50": 419,
+   "p95": 1467,
+   "max": 1523,
+   "hitches": 0,
+   "hitchThresholdMs": 1676,
+   "after": {
+    "framesIn4s": 10,
+    "running": true
+   },
+   "mem0": {
+    "heapMB": 307,
+    "geometries": 1906,
+    "textures": 249,
+    "programs": 160,
+    "sceneObjs": 4705
+   },
+   "mem1": {
+    "heapMB": 307,
+    "geometries": 1906,
+    "textures": 249,
+    "programs": 160,
+    "sceneObjs": 4705
+   },
+   "errors": []
+  },
+  "ctxloss": {
+   "backend": "webgl2",
+   "lostSeen": true,
+   "lostAfter": false,
+   "sameGame": true,
+   "running": true,
+   "backendNow": "webgl2",
+   "recovered": null,
+   "ms": 12469,
+   "frames": 193,
+   "p50": 17,
+   "p95": 26,
+   "max": 4303,
+   "hitches": 2,
+   "hitchThresholdMs": 1000,
+   "after": {
+    "framesIn4s": 10,
+    "running": true
+   },
+   "mem0": {
+    "heapMB": 307,
+    "geometries": 1906,
+    "textures": 249,
+    "programs": 160,
+    "sceneObjs": 4705
+   },
+   "mem1": {
+    "heapMB": 307,
+    "geometries": 627,
+    "textures": 114,
+    "programs": 44,
+    "sceneObjs": 4705
+   },
+   "errors": []
+  }
+ },
+ "memStart": {
+  "heapMB": 307,
+  "geometries": 672,
+  "textures": 124,
+  "programs": 48,
+  "sceneObjs": 4074
+ },
+ "memEnd": {
+  "heapMB": 307,
+  "geometries": 627,
+  "textures": 114,
+  "programs": 44,
+  "sceneObjs": 4705
+ },
+ "final": {
+  "framesIn4s": 11,
+  "running": true
+ },
+ "pageErrors": [],
+ "pageErrorCount": 0
+}
