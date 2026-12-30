@@ -923,5 +923,7 @@
  "walk.navSelTitle": "Choisir la destination",
  "walk.navTitle": "Afficher le trajet à pied vers votre quai",
  "walk.nav": "🧭 Vers le quai",
- "ui.rotate": "↻ Tournez votre appareil en mode paysage pour la cabine"
+ "ui.rotate": "↻ Tournez votre appareil en mode paysage pour la cabine",
+ "menu.bench": "Benchmark",
+ "prof.mobileHD": "Mobile HD – net (smartphones récents)"
 }

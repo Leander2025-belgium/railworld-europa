@@ -2,6 +2,7 @@
 // ↑ tractie+ · ↓ rem+ · → tractie− · ← rem− · spatie noodrem. WASD blijft als tweede binding (W tractie+, S tractie−, D rem+, A rem−).
 // Werkt met KeyboardEvent.code, dus gelijk op Windows en macOS (ook op AZERTY/QWERTZ: de fysieke toetspositie telt).
 import { _t, trMap } from '../core/i18n.js';
+import { icon } from './icons.js';
 import { settings, saveSettings } from '../core/settings.js';
 
 // sneltoetsen in de cabine (functie per fysieke toets); de rijfuncties hierboven hebben voorrang
@@ -63,9 +64,9 @@ export function wireKeySettings(root) {
 const keyOf = (action) => Object.keys(DRIVER_KEYS).find(k => DRIVER_KEYS[k] === action && k.startsWith('Key')) || null;
 /* i18n-lijst:2 – labels worden bij gebruik met _t() vertaald */
 export const FUNC_BTNS = [
-  ['doors', '🚪', 'Deuren', () => 'KeyT'], ['horn', '📯', 'Hoorn', () => keyOf('horn')], ['lights', '💡', 'Licht', () => keyOf('lights')],
-  ['wipers', '🌧', 'Wissers', () => keyOf('wipers')], ['panto', '⚡', 'Pantograaf', () => keyOf('panto')], ['main', '⏻', 'Hoofdschak.', () => keyOf('mainSwitch')],
-  ['atp', '🛡', 'Beveiliging', () => keyOf('pzbWachsam')], ['cam', '🎥', 'Camera', () => 'KeyC'], ['map', '🗺', 'Kaart', () => 'KeyN'], ['help', '❔', 'Bediening', () => 'F1']];
+  ['doors', icon('doors', 18), 'Deuren', () => 'KeyT'], ['horn', icon('horn', 18), 'Hoorn', () => keyOf('horn')], ['lights', icon('bulb', 18), 'Licht', () => keyOf('lights')],
+  ['wipers', icon('wipers', 18), 'Wissers', () => keyOf('wipers')], ['panto', icon('bolt', 18), 'Pantograaf', () => keyOf('panto')], ['main', icon('power', 18), 'Hoofdschak.', () => keyOf('mainSwitch')],
+  ['atp', icon('shield', 18), 'Beveiliging', () => keyOf('pzbWachsam')], ['cam', icon('camera', 18), 'Camera', () => 'KeyC'], ['map', icon('map', 18), 'Kaart', () => 'KeyN'], ['help', icon('help', 18), 'Bediening', () => 'F1']];
 /* i18n-lijst:1 – labels worden bij gebruik met _t() vertaald */
 const OTHER_KEYS = [['KeyT', 'Deuren open/dicht'], ['KeyC', 'Volgende camera'], ['KeyZ', 'Tijdversnelling'], ['KeyN', 'Smartphone (dienstregeling, tickets, kaart)'], ['KeyM', 'Geluid aan/uit'], ['F1', 'Bedieningsoverzicht'], ['F3', 'Diagnose'], ['F4', 'Diagnoserapport exporteren'], ['F5', 'Opslaan'], ['Escape', 'Pauze/menu'], ['ShiftLeft', 'Ingedrukt: sneller regelen']];
 const ACT_NL = trMap({ pzbWachsam: 'Beveiliging bevestigen (PZB Wachsam / TBL1+ / ATB)', pzbFrei: 'Beveiliging vrijgeven', sifa: 'Dodemansknop (SIFA/VACMA)', horn: 'Hoorn', reverser: 'Rijrichtingschakelaar', panto: 'Pantograaf', mainSwitch: 'Hoofdschakelaar', lights: 'Frontverlichting (uit / dimlicht / grootlicht)', dimmer: 'Instrumentdimmer (100 / 65 / 35 %)', wipers: 'Ruitenwissers', afb: 'Snelheidsregeling (AFB) aan/uit', afbUp: 'AFB-snelheid +', afbDown: 'AFB-snelheid −', injector: 'Injector (stoom)', firing: 'Stoken (stoom)', autoFireman: 'Automatische stoker', pzbBefehl: 'Befehl (PZB)', sanding: 'Zand strooien', switchNext: 'Volgende wissel omleggen', couple: 'Koppelen', uncouple: 'Ontkoppelen', cabChange: 'Kopmaken (cabine wisselen)', walk: 'Door de trein naar de andere cabine lopen (E = cabine innemen)', battery: 'Batterij aan/uit', cabActivate: 'Stuurpost activeren (sleutel)', auxCompressor: 'Hulpcompressor (pantograaf)', brakeTest: 'Remproef', compressor: 'Hoofdcompressor automatisch/uit', horn2: 'Hoorn', emergency: 'Noodrem' , hvac: 'Klimaatregeling: stand (uit/ventilatie/verwarming/airco/auto)', hvacUp: 'Cabinetemperatuur +', hvacDown: 'Cabinetemperatuur −'});

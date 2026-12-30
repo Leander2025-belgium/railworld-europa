@@ -1,0 +1,271 @@
+{
+ "version": "10.1.0",
+ "renderer": "webgpu",
+ "profile": "low",
+ "mode": "passenger",
+ "phases": {
+  "cams": {
+   "switches": 200,
+   "switchToFrameP50": 17,
+   "switchToFrameP95": 42,
+   "switchToFrameMax": 246,
+   "firstSwitches": [
+    19,
+    26,
+    27,
+    5,
+    21,
+    12,
+    16,
+    22,
+    18
+   ],
+   "worst": [
+    [
+     66,
+     "platform",
+     246,
+     11,
+     18,
+     143,
+     [
+      [
+       17,
+       "osm<chunk9<Scene",
+       "MeshStandardNodeMaterial",
+       "beeld"
+      ],
+      [
+       10,
+       "Mesh<chunk10<Scene",
+       "MeshStandardNodeMaterial",
+       "beeld"
+      ],
+      [
+       9,
+       "osm<chunk9<Scene",
+       "MeshStandardNodeMaterial",
+       "beeld"
+      ],
+      [
+       9,
+       "osm<chunk10<Scene",
+       "MeshStandardNodeMaterial",
+       "beeld"
+      ],
+      [
+       9,
+       "Mesh<chunk9<Scene",
+       "MeshStandardNodeMaterial",
+       "beeld"
+      ],
+      [
+       9,
+       "Mesh<chunk8<Scene",
+       "MeshStandardNodeMaterial",
+       "beeld"
+      ],
+      [
+       9,
+       "Mesh<chunk7<Scene",
+       "MeshStandardNodeMaterial",
+       "beeld"
+      ],
+      [
+       9,
+       "Mesh<chunk6<Scene",
+       "MeshStandardNodeMaterial",
+       "beeld"
+      ]
+     ]
+    ],
+    [
+     95,
+     "trackside",
+     84,
+     0,
+     0,
+     0,
+     []
+    ],
+    [
+     20,
+     "fp",
+     53,
+     0,
+     0,
+     0,
+     []
+    ],
+    [
+     34,
+     "drone",
+     45,
+     0,
+     0,
+     0,
+     []
+    ],
+    [
+     22,
+     "chase",
+     44,
+     0,
+     0,
+     0,
+     []
+    ],
+    [
+     31,
+     "tp",
+     42,
+     0,
+     0,
+     0,
+     []
+    ]
+   ],
+   "newPipelines": 11,
+   "views": [
+    "fp",
+    "tp",
+    "chase",
+    "side",
+    "drone",
+    "trackside",
+    "platform",
+    "cinematic",
+    "free",
+    "photo"
+   ],
+   "perView": {
+    "fp": {
+     "n": 12,
+     "p50": 18,
+     "p95": 53,
+     "max": 53,
+     "first": 19,
+     "newPipelines": 0
+    },
+    "tp": {
+     "n": 12,
+     "p50": 16,
+     "p95": 42,
+     "max": 42,
+     "first": 26,
+     "newPipelines": 0
+    },
+    "chase": {
+     "n": 12,
+     "p50": 16,
+     "p95": 44,
+     "max": 44,
+     "first": 27,
+     "newPipelines": 0
+    },
+    "side": {
+     "n": 12,
+     "p50": 16,
+     "p95": 22,
+     "max": 22,
+     "first": 5,
+     "newPipelines": 0
+    },
+    "drone": {
+     "n": 12,
+     "p50": 17,
+     "p95": 45,
+     "max": 45,
+     "first": 21,
+     "newPipelines": 0
+    },
+    "trackside": {
+     "n": 12,
+     "p50": 16,
+     "p95": 84,
+     "max": 84,
+     "first": 12,
+     "newPipelines": 0
+    },
+    "platform": {
+     "n": 12,
+     "p50": 17,
+     "p95": 246,
+     "max": 246,
+     "first": 16,
+     "newPipelines": 11
+    },
+    "cinematic": {
+     "n": 12,
+     "p50": 16,
+     "p95": 22,
+     "max": 22,
+     "first": 22,
+     "newPipelines": 0
+    },
+    "free": {
+     "n": 12,
+     "p50": 17,
+     "p95": 20,
+     "max": 20,
+     "first": 18,
+     "newPipelines": 0
+    },
+    "photo": {
+     "n": 12,
+     "p50": 18,
+     "p95": 22,
+     "max": 22,
+     "first": 17,
+     "newPipelines": 0
+    }
+   },
+   "ms": 3295,
+   "frames": 183,
+   "p50": 17,
+   "p95": 24,
+   "max": 246,
+   "hitches": 0,
+   "hitchThresholdMs": 1000,
+   "after": {
+    "framesIn4s": 236,
+    "running": true
+   },
+   "mem0": {
+    "heapMB": 468,
+    "geometries": 697,
+    "textures": 102,
+    "programs": null,
+    "sceneObjs": 5040
+   },
+   "mem1": {
+    "heapMB": 468,
+    "geometries": 1049,
+    "textures": 161,
+    "programs": null,
+    "sceneObjs": 5040
+   },
+   "errors": []
+  }
+ },
+ "memStart": {
+  "heapMB": 468,
+  "geometries": 697,
+  "textures": 102,
+  "programs": null,
+  "sceneObjs": 5040
+ },
+ "memEnd": {
+  "heapMB": 468,
+  "geometries": 1049,
+  "textures": 161,
+  "programs": null,
+  "sceneObjs": 5040
+ },
+ "final": {
+  "framesIn4s": 236,
+  "running": true
+ },
+ "pageErrors": [],
+ "pageErrorCount": 0
+}

@@ -42,7 +42,7 @@ test('WebGL-contextverlies en WebGPU-apparaatverlies worden afgehandeld (niet al
   assert.match(R, /webglcontextlost/); assert.match(R, /webglcontextrestored/);
   assert.match(B, /rw:gpu-lost/); assert.match(MAIN, /rw:gpu-lost/);
 });
-test('shaders worden vóór het einde van het laadscherm voorbereid, ook voor verborgen objecten (camerawissel zonder compileren)', () => {
+test('shaders worden voorbereid, ook voor verborgen objecten (camerawissel zonder compileren); sinds 10.2-late direct na het eerste beeld', () => {
   assert.match(G, /prewarmAll\?\.\(/); assert.match(R, /prewarmAll\(/);
 });
 
@@ -188,4 +188,11 @@ test('versievergelijking: alleen gelijke sleutels, software gemarkeerd, geen har
   const hw = cmp.find(c => c.hw === 'hardware'); assert.equal(hw.a.avg, 40); assert.equal(hw.b.avg, 50);
   const sw = cmp.find(c => c.hw === 'software'); assert.equal(sw.a.n, 0); assert.equal(sw.a.avg, null);
   const md = C.toMarkdown(cmp); assert.match(md, /40 → 50 \| \+25 %/); assert.match(md, /softwarerendering/);
+});
+test('10.2 Instant Loading + Camera Engine: voorverwarmen pas na het eerste beeld; avatar vooraf (verborgen) voor rollen die lopen', () => {
+  const G = fs.readFileSync('src/gameplay/game.js', 'utf8');
+  const fe = G.indexOf("await this.awaitFirstExposure(); mark('firstExposure');"), pw = G.indexOf('this.r.prewarmAll?.('), av = G.indexOf('this.ensureAvatar(); await Promise.race([this._avP');
+  assert.ok(fe > 0 && pw > fe, 'prewarmAll na awaitFirstExposure'); assert.ok(av > fe && av < pw, 'avatar vóór het voorverwarmen');
+  assert.match(G, /case 'tp': \{[^\n]*\n\s*const av = this\.ensureAvatar\(\);/);
+  assert.match(G, /ensureAvatar\(\) \{[\s\S]{0,900}g\.visible = false; this\.r\.scene\.add\(g\)/);
 });

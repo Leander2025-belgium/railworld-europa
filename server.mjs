@@ -10,7 +10,7 @@
 import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path'; import os from 'node:os'; import zlib from 'node:zlib';
 import { spawn } from 'node:child_process'; import { fileURLToPath } from 'node:url';
 export const ROOT = path.dirname(fileURLToPath(import.meta.url));
-const T = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.mjs': 'text/javascript', '.json': 'application/json', '.css': 'text/css', '.png': 'image/png', '.svg': 'image/svg+xml', '.wasm': 'application/wasm', '.glb': 'model/gltf-binary', '.webp': 'image/webp', '.md': 'text/plain; charset=utf-8' };
+const T = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.mjs': 'text/javascript', '.json': 'application/json', '.webmanifest': 'application/manifest+json', '.css': 'text/css', '.png': 'image/png', '.svg': 'image/svg+xml', '.wasm': 'application/wasm', '.glb': 'model/gltf-binary', '.webp': 'image/webp', '.md': 'text/plain; charset=utf-8' };
 const stats = { started: Date.now(), requests: 0, bytes: 0, errors: 0, notFound: 0 };
 const jobs = []; const MAX_JOBS = 50;
 const readJSON = p => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, p))); } catch { return null; } };

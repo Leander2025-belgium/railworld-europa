@@ -2,6 +2,7 @@
 // app "Vervoer": planner, vertrekken, live rit, routekaart). Alle betalingen gebruiken virtueel spelgeld (economy.js);
 // er zijn geen echte betalingen, accounts of aankopen met echt geld.
 import { _t, trMap } from '../core/i18n.js';
+import { iconize } from './icons.js';
 import { balance, transactions, fmtEur, grant93 } from '../gameplay/economy.js';
 import * as H from '../gameplay/housing.js';
 import { fmtTime } from '../core/util.js';
@@ -29,11 +30,11 @@ export function installRailPhone(ui) {
     el.hidden = false; const R = this.rp; if (tab) { R.locked = false; R.app = tab === 'home' ? null : tab; }
     const time = fmtTime(g.time, false), wx = [WXI[g.weather?.type] || '☀', WXN[g.weather?.type] || g.weather?.type || '']; /* RC2: weernaam bij weergave vertalen */
     const top = `<div class="phtop">${time} <span>📶 🔋 ${fmtEur(balance())}</span></div>`;
-    if (R.locked) { el.innerHTML = `<div class="rpLock"><div class="rpClock">${time}</div><div class="rpDate">${wx[0]} ${esc(wx[1])}${g.liveWx?.temp != null ? ' · ' + Math.round(g.liveWx.temp) + ' °C' : ''}</div><div class="rpNote">${msgs.length ? '💬 ' + esc(msgs[msgs.length - 1].text) : ''}</div><button class="primary rpUnlock" data-rp="unlock">${_t('🔓 Ontgrendelen')}</button></div><button class="phclose">✕</button>`; wire(this, el); return; }
+    if (R.locked) { el.innerHTML = `<div class="rpLock"><div class="rpClock">${time}</div><div class="rpDate">${wx[0]} ${esc(wx[1])}${g.liveWx?.temp != null ? ' · ' + Math.round(g.liveWx.temp) + ' °C' : ''}</div><div class="rpNote">${msgs.length ? '💬 ' + esc(msgs[msgs.length - 1].text) : ''}</div><button class="primary rpUnlock" data-rp="unlock">${_t('🔓 Ontgrendelen')}</button></div><button class="phclose">✕</button>`; iconize(el); wire(this, el); return; }
     let body = '';
     if (!R.app) body = `<div class="rpGrid">${APPS.map(([k, ic, n]) => `<button class="rpApp" data-app="${k}"><span>${ic}</span>${_t(n)}</button>`).join('')}</div>`;
     else body = `<div class="rpBar"><button data-app="home">‹</button><b>${_t(APPS.find(a => a[0] === R.app)?.[2] || '')}</b></div><div class="phbody">${appBody(this, R.app)}</div>`;
-    el.innerHTML = top + body + `<button class="phclose">✕</button>`; wire(this, el); if (R.app === 'map') drawMap(this); if (R.app === 'tram') tramWire(this, el);
+    el.innerHTML = top + body + `<button class="phclose">✕</button>`; iconize(el); wire(this, el); if (R.app === 'map') drawMap(this); if (R.app === 'tram') tramWire(this, el);
   };
 }
 function addHome(ui, el) { const b = document.createElement('button'); b.className = 'rpHomeBtn'; b.textContent = '⌂'; b.onclick = () => ui.phone('home'); el.appendChild(b); }

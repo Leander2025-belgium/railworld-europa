@@ -120,11 +120,14 @@ export class RendererGPU extends Renderer {
     const { pass, mrt, output, normalView, uniform, vec3, vec4, float, dot, mix, pow, length, screenUV, clamp } = TSL;
     /* 10.1: ook in Laag/Zeer laag een (goedkope) scènepass: de automatische oogaanpassing meet op die pass. Vroeger renderden die profielen
        rechtstreeks, bleef de belichtingsfactor op 1 en was elke tunnel in WebGPU ±30 % donkerder dan in WebGL2 (dat op het canvas meet). */
-    const scenePass = pass(this.scene, this.camera);
-    let col = scenePass.getTextureNode('output');
-    this.post = { gtao: null, bloom: null, scenePass, traa: null }; this.p100 = null;
     // 10.0 RC2: één MRT voor GTAO (normalen) en TAA (snelheid per object); TRAANode (three.js-addon) doet jitter, terugprojectie en clipping
     const wantAO = !!(g.gtao && this.addons?.ao), wantTAA = !!(taaOn(g, settings) && this.addons?.traa);
+    /* 10.2 Mobile Graphics: tot nu toe had de WebGPU-pijplijn zonder TAA géén anti-aliasing (iPhone met Safari/WebGPU: kartelige bovenleiding,
+       sporen en gevels). Profielen met msaa krijgen 4× MSAA in de scènepass – alleen zonder TAA/GTAO/dieptenabewerking, die de diepte van de pass lezen. */
+    const msaa = !!(g.msaa && !wantTAA && !g.gtao && !g.ssr && !g.motionBlur); this.msaaSamples = msaa ? 4 : 0;
+    const scenePass = msaa ? pass(this.scene, this.camera, { samples: 4 }) : pass(this.scene, this.camera);
+    let col = scenePass.getTextureNode('output');
+    this.post = { gtao: null, bloom: null, scenePass, traa: null }; this.p100 = null;
     /* 10.1-fix: GTAO reconstrueert de normalen uit de diepte (zoals GTAOPass in WebGL2) en krijgt geen MRT-normalen meer. De MRT-normalen
        (normalView) van binnenuit bekeken tunnelwanden wezen van de camera weg; GTAO zag die vlakken als afgekeerd en verdonkerde de hele
        tunnelwand in stralen vanaf het verdwijnpunt (AO-gemiddelde 210/255 tegen 239 met normalen uit diepte, WebGL2 247). Eén

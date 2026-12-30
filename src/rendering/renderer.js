@@ -132,7 +132,10 @@ export class Renderer {
     this.canvas = canvas; this.backend = opt.backend || (core ? 'webgpu' : 'webgl2'); this.shared = !!opt.shared;
     const g = gfx();
     if (!core) installHeightFog(); // 9.0: hoogtemist met zonnestrooiing voor alle materialen (WebGL: ShaderChunk)
-    this.renderer = core || new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance', stencil: false });
+    const g0 = gfx(); /* 10.2 Mobile Graphics: profielen met msaa die rechtstreeks op het canvas tekenen (zonder HDR-composer, pixelratio < 1)
+       krijgen 4× MSAA op het canvas zelf; met composer zit MSAA al in de rendertarget (samples: 4). Geldt voor het canvas dat bij deze start
+       gemaakt wordt; wie daarna naar zo'n profiel wisselt, krijgt het bij de volgende start. */
+    this.renderer = core || new THREE.WebGLRenderer({ canvas, antialias: !!(g0.msaa && !(g0.pixelRatio >= 1 || g0.smaa)), powerPreference: 'high-performance', stencil: false });
     // 10.2 Freeze Prevention: WebGL-contextverlies (GPU-reset, driver, te veel geheugen, mobiel op de achtergrond). three.js
     // herstelt na 'webglcontextrestored' alleen zijn eigen toestand; eigen GPU-bronnen van de game (rendertargets, datatexturen,
     // fotoscans, post-processing) ontbreken dan – gemeten in 10.1: gebouwen, perron, ballast en AA weg. Daarom meldt de renderer

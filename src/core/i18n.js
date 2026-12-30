@@ -6,6 +6,7 @@
 //   setLang(taal)             : wisselen zonder herstart (DOM bijwerken + gebeurtenis 'rw:lang' voor menu, HUD, RailPhone)
 // Ontbrekende vertalingen vallen terug op Nederlands en worden geregistreerd (i18nMissing) voor de diagnose en de tests.
 import { settings, saveSettings } from './settings.js';
+import { iconize } from '../ui/icons.js'; // 10.2 Mobile UI 3.0: emoji in vertaalde teksten → vectoriconen
 const dicts = {}, texts = {};
 export const LANGS = [['nl', 'Nederlands'], ['fr', 'Français'], ['de', 'Deutsch'], ['en', 'English'], ['da', 'Dansk']];
 export const MAIN_LANGS = ['nl', 'fr', 'de', 'en'];
@@ -58,6 +59,7 @@ export function applyI18n(root = document) {
   root.querySelectorAll('[data-i18n-title]').forEach(el => { const v = tr(el.dataset.i18nTitle); if (v != null || !el.title) el.title = v ?? el.dataset.i18nTitle; });
   root.querySelectorAll('[data-i18n-ph]').forEach(el => { const v = tr(el.dataset.i18nPh); if (v != null || !el.placeholder) el.placeholder = v ?? el.dataset.i18nPh; });
   root.querySelectorAll('[data-tx]').forEach(el => { if (!el.dataset.txSrc) el.dataset.txSrc = el.textContent.trim(); el.textContent = _t(el.dataset.txSrc); });
+  try { iconize(root.body || root); } catch (e) { /* geen DOM (tests) */ }
   if (root.documentElement) root.documentElement.lang = settings.lang;
 }
 // taal wisselen zonder herstart: woordenboeken laden, instelling bewaren, DOM vertalen en de interface laten herrenderen

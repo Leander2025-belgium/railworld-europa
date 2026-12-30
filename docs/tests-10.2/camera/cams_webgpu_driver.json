@@ -1,0 +1,213 @@
+{
+ "version": "10.1.0",
+ "renderer": "webgpu",
+ "profile": "low",
+ "mode": "driver",
+ "phases": {
+  "cams": {
+   "switches": 184,
+   "switchToFrameP50": 16,
+   "switchToFrameP95": 52,
+   "switchToFrameMax": 82,
+   "firstSwitches": [
+    6,
+    37,
+    15,
+    17,
+    17,
+    16,
+    19,
+    50,
+    10
+   ],
+   "worst": [
+    [
+     105,
+     "cinematic",
+     82,
+     0,
+     0,
+     0,
+     []
+    ],
+    [
+     64,
+     "chase",
+     80,
+     0,
+     0,
+     0,
+     []
+    ],
+    [
+     42,
+     "cinematic",
+     61,
+     0,
+     0,
+     0,
+     []
+    ],
+    [
+     18,
+     "cab",
+     59,
+     0,
+     0,
+     0,
+     []
+    ],
+    [
+     47,
+     "side",
+     54,
+     5,
+     0,
+     0,
+     []
+    ],
+    [
+     14,
+     "platform",
+     52,
+     0,
+     0,
+     0,
+     []
+    ]
+   ],
+   "newPipelines": 5,
+   "views": [
+    "cab",
+    "chase",
+    "side",
+    "drone",
+    "trackside",
+    "platform",
+    "cinematic",
+    "free",
+    "photo"
+   ],
+   "perView": {
+    "cab": {
+     "n": 12,
+     "p50": 22,
+     "p95": 59,
+     "max": 59,
+     "first": 6,
+     "newPipelines": 0
+    },
+    "chase": {
+     "n": 12,
+     "p50": 14,
+     "p95": 80,
+     "max": 80,
+     "first": 37,
+     "newPipelines": 0
+    },
+    "side": {
+     "n": 12,
+     "p50": 18,
+     "p95": 54,
+     "max": 54,
+     "first": 15,
+     "newPipelines": 5
+    },
+    "drone": {
+     "n": 12,
+     "p50": 17,
+     "p95": 47,
+     "max": 47,
+     "first": 17,
+     "newPipelines": 0
+    },
+    "trackside": {
+     "n": 12,
+     "p50": 16,
+     "p95": 37,
+     "max": 37,
+     "first": 17,
+     "newPipelines": 0
+    },
+    "platform": {
+     "n": 12,
+     "p50": 16,
+     "p95": 52,
+     "max": 52,
+     "first": 16,
+     "newPipelines": 0
+    },
+    "cinematic": {
+     "n": 12,
+     "p50": 19,
+     "p95": 82,
+     "max": 82,
+     "first": 19,
+     "newPipelines": 0
+    },
+    "free": {
+     "n": 12,
+     "p50": 15,
+     "p95": 50,
+     "max": 50,
+     "first": 50,
+     "newPipelines": 0
+    },
+    "photo": {
+     "n": 12,
+     "p50": 12,
+     "p95": 22,
+     "max": 22,
+     "first": 10,
+     "newPipelines": 0
+    }
+   },
+   "ms": 3373,
+   "frames": 181,
+   "p50": 17,
+   "p95": 45,
+   "max": 61,
+   "hitches": 0,
+   "hitchThresholdMs": 1000,
+   "after": {
+    "framesIn4s": 219,
+    "running": true
+   },
+   "mem0": {
+    "heapMB": 391,
+    "geometries": 613,
+    "textures": 239,
+    "programs": null,
+    "sceneObjs": 4458
+   },
+   "mem1": {
+    "heapMB": 391,
+    "geometries": 695,
+    "textures": 239,
+    "programs": null,
+    "sceneObjs": 4458
+   },
+   "errors": []
+  }
+ },
+ "memStart": {
+  "heapMB": 391,
+  "geometries": 613,
+  "textures": 239,
+  "programs": null,
+  "sceneObjs": 4458
+ },
+ "memEnd": {
+  "heapMB": 391,
+  "geometries": 695,
+  "textures": 239,
+  "programs": null,
+  "sceneObjs": 4458
+ },
+ "final": {
+  "framesIn4s": 235,
+  "running": true
+ },
+ "pageErrors": [],
+ "pageErrorCount": 0
+}

@@ -10,10 +10,11 @@ export function autoQuality(D, dt, cap, io) {
   D.ema += (dt - D.ema) * AQ.emaK; D.t += dt; D.n++;
   if (io.dynRes === false || !io.setRes || D.t < AQ.minWin || D.n < AQ.minFrames) return io.level;
   const target = 1 / Math.min(cap || 60, 60), sc = io.res() || 1, win = D.t; D.t = 0; D.n = 0;
-  if (D.ema > target * AQ.resDown) io.setRes(sc - AQ.stepRes); else if (D.ema < target * AQ.resUp && sc < 1) io.setRes(sc + AQ.stepResUp);
+  const floor = io.minRes || 0; // 10.2: laagste schaal van het profiel (Mobile HD 0,8); daaronder eerst kwaliteitstrappen
+  if (D.ema > target * AQ.resDown) { if (sc > floor + 1e-6) io.setRes(Math.max(floor, sc - AQ.stepRes)); } else if (D.ema < target * AQ.resUp && sc < 1) io.setRes(sc + AQ.stepResUp);
   if (io.adaptive === false) return io.level;
   const r = io.res() || 1;
-  D.slow = D.ema > target * AQ.slowK && r <= AQ.slowAt ? D.slow + win : 0; D.fast = D.ema < target * AQ.fastK && r >= AQ.fastAt ? D.fast + win : 0;
+  D.slow = D.ema > target * AQ.slowK && r <= Math.max(AQ.slowAt, floor + 0.01) ? D.slow + win : 0; D.fast = D.ema < target * AQ.fastK && r >= AQ.fastAt ? D.fast + win : 0;
   let L = io.level; if (D.slow > AQ.slowSec && L < AQ.maxLevel) { L++; D.slow = 0; } else if (D.fast > AQ.fastSec && L > 0) { L--; D.fast = 0; }
   return L;
 }

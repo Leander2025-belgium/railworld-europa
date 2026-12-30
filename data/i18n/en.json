@@ -923,5 +923,7 @@
  "walk.navSelTitle": "Choose navigation target",
  "walk.navTitle": "Show the walking route to your platform",
  "walk.nav": "🧭 To platform",
- "ui.rotate": "↻ Rotate your device to landscape for the cab"
+ "ui.rotate": "↻ Rotate your device to landscape for the cab",
+ "menu.bench": "Benchmark",
+ "prof.mobileHD": "Mobile HD – sharp (recent smartphones)"
 }

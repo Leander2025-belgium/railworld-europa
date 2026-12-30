@@ -78,7 +78,7 @@ stage_release() {
   mkdir -p "$dst"/{backend,game,website,deploy}
   local ld=(); [ -n "$prev" ] && ld=(--link-dest="$prev/game")
   log "game kopiëren naar $dst/game (kan enkele minuten duren)…"
-  rsync -a --delete "${ld[@]}" --include='/index.html' --include='/sw.js' --include='/src/***' --include='/vendor/***' --include='/data/***' --include='/assets/***' --exclude='*' "$src/" "$dst/game/"
+  rsync -a --delete "${ld[@]}" --include='/index.html' --include='/sw.js' --include='/manifest.webmanifest' --include='/icons/***' --include='/src/***' --include='/vendor/***' --include='/data/***' --include='/assets/***' --exclude='*' "$src/" "$dst/game/"
   rsync -a --delete --exclude node_modules --exclude var --exclude test "$src/platform-server" "$dst/backend/"
   mkdir -p "$dst/backend/server"; rsync -a --delete "$src/server/hub" "$dst/backend/server/"
   # de hub deelt één module met de game (WMO-weercodes); zelfde relatieve plek als in de broncode

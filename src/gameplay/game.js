@@ -204,13 +204,20 @@ export class Game {
     mark('worldAround'); LT.push({ k: 'worldAroundParts', ms: LT[LT.length - 1].ms, parts: { it: WA.it, buildMs: Math.round(WA.buildMs), starved: WA.starved, chunks: this.world.stats.built, stageMs: (this.world.stats.stageMs || []).map(Math.round), city: this.world.city?.stats ? { ...this.world.city.stats } : null } }); this.world.initialLoad = false; this.ensureStations(true); mark('stations'); this.updateViews(true); mark('views');
     if (this.installMode) this.installMode(this);
     if (this.pendingSpace) { this.pendingSpace(); this.pendingSpace = null; }
-    // 10.2 Freeze Prevention: alle shaders (ook van verborgen objecten: cabine, interieurs, exterieur) nu voorbereiden, onder het laadscherm
-    try { /* 10.2: niet wachten – alleen het synchrone deel (opdrachten geven) blokkeert; compileren en texturen gaan door terwijl de rit loopt */ const pwOff = typeof location !== 'undefined' && /[?&]noPrewarm\b/.test(location.search); /* diagnose: voorverwarmen uit */ this.prewarmJob = pwOff ? null : this.r.prewarmAll?.(this.r.backend === 'webgpu' ? 12000 : 8000); this.prewarmJob?.then?.((pw) => { this.prewarmInfo = pw || null; }); } catch (e) { console.warn('prewarm', e?.message || e); } mark('prewarm');
     this.r.updateEnv(true); if (this.r.eye) this.r.eye.lum0 = null; /* 10.1: nieuwe rit (gedeelde renderer): eerste lichtmeting geldt meteen */ progress(1, t('load.ready'));
     try { installStudio(this); } catch (e) { console.warn('studio', e); }
     this.running = true; this.lastSave = performance.now(); mark('running');
     bus.emit('game:start', this);
-    await this.awaitFirstExposure(); mark('firstExposure'); if (typeof window !== 'undefined') window.__loadTimeline = LT;
+    await this.awaitFirstExposure(); mark('firstExposure');
+    // 10.2 Freeze Prevention: alle shaders (ook van verborgen objecten: cabine, interieurs, exterieur) voorbereiden – pas NA het eerste
+    // beeld. Gemeten (SwiftShader, WebGPU, Oostende–Brussel High): gelijktijdig met het eerste beeld kostte het voorverwarmen +11 à 15 s
+    // tot het eerste speelbare beeld (51,8 s tegen 36,8 s zonder; 10.1: 40,8 s). Nu ziet de speler de rit eerst; wat in die eerste
+    // seconden nog niet voorbereid is, compileert zoals in 10.1 bij de eerste camerawissel.
+    if (this.running && this.mode !== 'driver' && this.mode !== 'dispatcher') { try { this.ensureAvatar(); await Promise.race([this._avP, new Promise(r => setTimeout(r, 4000))]); } catch (e) { /* terugval: capsule */ } }
+    if (this.running) {
+      try { /* 10.2: niet wachten – alleen het synchrone deel (opdrachten geven) blokkeert; compileren en texturen gaan door terwijl de rit loopt */ const pwOff = typeof location !== 'undefined' && /[?&]noPrewarm\b/.test(location.search); /* diagnose: voorverwarmen uit */ this.prewarmJob = pwOff ? null : this.r.prewarmAll?.(this.r.backend === 'webgpu' ? 12000 : 8000); this.prewarmJob?.then?.((pw) => { this.prewarmInfo = pw || null; }); } catch (e) { console.warn('prewarm', e?.message || e); } mark('prewarm');
+    }
+    if (typeof window !== 'undefined') window.__loadTimeline = LT;
   }
   /* 10.1: het laadscherm pas weghalen als de automatische oogaanpassing het eerste beeld gemeten heeft en daarna een beeld met
      die belichting gerenderd is. Vroeger kreeg het eerste zichtbare beeld de startfactor 1,0: in WebGPU wordt asynchroon gemeten,
@@ -617,11 +624,7 @@ export class Game {
       case 'trackside': case 'platform': case 'cinematic': this.tracksideCam(dt, ft, v); break;
       case 'free': case 'photo': { const f = this.cam.free; const k = this.input; if (this.camMode === 'photo') { const pk = pathStep(dt); if (pk) { f.x = pk.x; f.y = pk.y; f.z = pk.z; this.cam.yaw = pk.yaw; this.cam.pitch = pk.pitch; } if (Math.abs(cam.fov - photo.fov) > 0.01) { cam.fov = photo.fov; cam.updateProjectionMatrix(); } } const sp = (k.down('ShiftLeft') ? 60 : 15) * dt; const fw = (k.down('KeyW') || k.down('ArrowUp') ? 1 : 0) - (k.down('KeyS') || k.down('ArrowDown') ? 1 : 0), st = (k.down('KeyD') ? 1 : 0) - (k.down('KeyA') ? 1 : 0), up = (k.down('KeyE') ? 1 : 0) - (k.down('KeyQ') ? 1 : 0); f.yaw = this.cam.yaw; f.pitch = this.cam.pitch; const d = new THREE.Vector3(Math.cos(f.yaw) * Math.cos(f.pitch), Math.sin(f.pitch), Math.sin(f.yaw) * Math.cos(f.pitch)); const r = new THREE.Vector3(-Math.sin(f.yaw), 0, Math.cos(f.yaw)); f.x += (d.x * fw + r.x * st) * sp; f.z += (d.z * fw + r.z * st) * sp; f.y += (d.y * fw + up) * sp; const g = this.camFloor(f.x, f.z, f.y) + 0.8; if (f.y < g) f.y = g; cam.position.set(f.x - ORIGIN.x, f.y, f.z - ORIGIN.z); cam.lookAt(cam.position.clone().add(d)); break; }
       case 'tp': { if (!this.player.space) break; const P = this.player; P.yaw = this.cam.yaw; P.pitch = this.cam.pitch; // 9.0 derdepersoonscamera met eenvoudige avatar
-        const av = this.avatar || (this.avatar = (() => { const g = new THREE.Group(), m = new THREE.MeshStandardMaterial({ color: 0x2c5d8f, roughness: 0.7 }), sk = new THREE.MeshStandardMaterial({ color: 0xd9b08c, roughness: 0.6 });
-          const body = new THREE.Mesh(new THREE.CapsuleGeometry(0.22, 0.95, 4, 10), m); body.position.y = 0.95; const head = new THREE.Mesh(new THREE.SphereGeometry(0.12, 12, 10), sk); head.position.y = 1.6; const pack = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.4, 0.16), new THREE.MeshStandardMaterial({ color: 0x333333 })); pack.position.set(-0.2, 1.15, 0); pack.rotation.y = Math.PI / 2;
-          g.add(body, head, pack); g.traverse(o => { o.castShadow = true; }); this.r.scene.add(g); return g; })());
-        // 9.3: geanimeerd personage (passenger_walk.glb, skelet + loopcyclus) zodra geladen; de capsule blijft als terugval
-        if (!this._avReq && this.assets?.has('passenger_walk')) { this._avReq = true; this.assets.animated('passenger_walk').then(inst => { const o = inst.object; o.traverse(m => { if (m.isMesh) m.castShadow = true; }); this.r.scene.add(o); this.avatarAnim = inst; o.visible = false; }).catch(() => {}); }
+        const av = this.ensureAvatar();
         const AA = this.avatarAnim; av.visible = !AA; const f = P.lookDirWorld(); P.localToWorld(P.p.x, P.p.y + (P.sitting ? -0.45 : 0), P.p.z, av.position); av.rotation.set(0, Math.atan2(-f.z, f.x), 0); /* lokale +x = kijkrichting, rugzak achteraan */
         if (AA) { const o = AA.object; const lp = this._avLast || (this._avLast = new THREE.Vector3().copy(av.position)); const sp = dt > 0 ? Math.hypot(av.position.x - lp.x, av.position.z - lp.z) / dt : 0; lp.copy(av.position);
           o.visible = true; o.position.copy(av.position); o.rotation.set(0, Math.atan2(f.x, f.z), 0); AA.mixer.timeScale = P.sitting ? 0 : sp > 0.25 ? Math.min(2.2, sp / 1.3) : 0; }
@@ -693,6 +696,16 @@ export class Game {
       if (c._see !== near) { c._see = near; for (const m of c.glass) m.material = near ? SEE_GLASS : TRAIN_GLASS; setSeePaint(c, near); if (this.r.conv) this.r.conv.dirty = true; } /* 9.7: lak met uitgesneden ruiten */
       if (c.I && !inTrain) c.I.group.visible = near; }
     this.seeThrough = any;
+  }
+  // 9.0/9.3 derdepersoonsavatar (capsule als terugval + geanimeerd personage). 10.2 Camera Engine: ook vóór het voorverwarmen aangemaakt
+  // (verborgen) in rollen die kunnen lopen – gemeten onder WebGPU: de eerste wissel naar derde persoon maakte anders 20 nieuwe pijplijnen (346 ms).
+  ensureAvatar() {
+    if (!this.avatar) this.avatar = (() => { const g = new THREE.Group(), m = new THREE.MeshStandardMaterial({ color: 0x2c5d8f, roughness: 0.7 }), sk = new THREE.MeshStandardMaterial({ color: 0xd9b08c, roughness: 0.6 });
+          const body = new THREE.Mesh(new THREE.CapsuleGeometry(0.22, 0.95, 4, 10), m); body.position.y = 0.95; const head = new THREE.Mesh(new THREE.SphereGeometry(0.12, 12, 10), sk); head.position.y = 1.6; const pack = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.4, 0.16), new THREE.MeshStandardMaterial({ color: 0x333333 })); pack.position.set(-0.2, 1.15, 0); pack.rotation.y = Math.PI / 2;
+          g.add(body, head, pack); g.traverse(o => { o.castShadow = true; }); g.visible = false; this.r.scene.add(g); return g; })();
+        // 9.3: geanimeerd personage (passenger_walk.glb, skelet + loopcyclus) zodra geladen; de capsule blijft als terugval
+    if (!this._avReq && this.assets?.has('passenger_walk')) { this._avReq = true; this._avP = this.assets.animated('passenger_walk').then(inst => { const o = inst.object; o.traverse(m => { if (m.isMesh) m.castShadow = true; }); this.r.scene.add(o); this.avatarAnim = inst; o.visible = false; }).catch(() => {}); }
+    return this.avatar;
   }
   updateInsideVisibility() {
     for (const [, v] of this.views) for (const c of v.cars) { const inside = this.player.space?.kind === 'car' && this.player.space.car === c; const anyInTrain = this.player.space?.kind === 'car' && this.player.space.view === v; if (c.I) c.I.group.visible = anyInTrain; for (const ch of c.body.children) if (ch !== c.I?.group && ch.name !== 'cab') ch.visible = !inside && !(this.camMode === 'cab' && v.sim === this.playerTrain && c === v.cars[0]); }

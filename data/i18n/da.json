@@ -818,5 +818,6 @@
  "dh.headwind": "modvind",
  "dh.tailwind": "medvind",
  "dh.crosswind": "sidevind",
- "dh.simulated": "simuleret"
+ "dh.simulated": "simuleret",
+ "prof.mobileHD": "Mobil HD – skarp (nyere smartphones)"
 }

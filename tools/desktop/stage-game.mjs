@@ -6,7 +6,7 @@ import fs from 'node:fs'; import path from 'node:path';
 const ROOT = path.resolve(import.meta.dirname, '..', '..'); const OUT = path.resolve(process.argv[2] || 'game-core');
 const man = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/packs/manifest.json'), 'utf8'));
 const paid = new Set(); for (const p of man.packs) if (p.id !== 'core') for (const f of p.files) paid.add(f.p);
-const TOP = ['index.html', 'sw.js', 'manifest.webmanifest', 'src', 'vendor', 'assets', 'data', 'LICENSES.md'];
+const TOP = ['index.html', 'sw.js', 'manifest.webmanifest', 'icons', 'src', 'vendor', 'assets', 'data', 'LICENSES.md'];
 const SKIP = /(^|\/)(\.|node_modules\/)|\.(py|sh|mjs|map)$|^data\/.*\.(md|txt)$/;
 fs.rmSync(OUT, { recursive: true, force: true }); let n = 0, bytes = 0, skippedPaid = 0, paidBytes = 0;
 function walk(rel) { const full = path.join(ROOT, rel); if (!fs.existsSync(full)) return; const st = fs.statSync(full);

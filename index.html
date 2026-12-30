@@ -2,7 +2,17 @@
 <html lang="nl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<!-- 10.2 Mobile UI 3.0: als app op het beginscherm (volledig scherm, draaien toegestaan); viewport-fit=cover laat het beeld tot in de
+     schermhoeken lopen, de bediening blijft binnen de veilige zones (env(safe-area-inset-*) in style.css) -->
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="RailWorld">
+<meta name="theme-color" content="#0e2848">
 <meta name="rw-version" content="10.1.0">
 <title>RAILWORLD EUROPE 10.1</title>
 <meta name="description" content="Duitse spoorwegsimulator: Hamburg – Hannover op ware schaal, 30 treinen, machinist, passagier, conducteur en treindienstleider.">
@@ -39,7 +49,7 @@
    <h3 class="sec" data-i18n="menu.sec.create">Zelf maken</h3>
    <div class="tiles two"><button id="btnScenEd" data-i18n="menu.scenEditor">Scenario-editor</button><button id="btnLivEd" data-i18n="menu.livEditor">Livrei-editor</button></div>
    <footer class="sys">
-    <div class="sysBtns"><button id="btnSettings" data-i18n="menu.settings">Instellingen</button><button id="btnPacks" data-i18n="menu.packs">📦 Wereldpakketten</button><button id="btnDiag" data-i18n="menu.diag">🩺 Diagnose</button></div>
+    <div class="sysBtns"><button id="btnSettings" data-i18n="menu.settings">Instellingen</button><button id="btnPacks" data-i18n="menu.packs">📦 Wereldpakketten</button><button id="btnDiag" data-i18n="menu.diag">🩺 Diagnose</button><button id="btnBenchMenu" data-i18n="menu.bench">Benchmark</button></div>
     <div id="menuCareer" class="muted"></div>
    </footer>
   </div>

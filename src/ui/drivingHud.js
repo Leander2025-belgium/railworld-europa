@@ -9,6 +9,7 @@ import { fmtTime, fmtDist } from '../core/util.js';
 import { aspectLabel } from '../signalling/protection.js';
 import { serviceInfo, serviceLine } from '../gameplay/serviceInfo.js';
 import { HudPanels, HUD_LEVELS } from './hudLayout.js';
+import { icon } from './icons.js';
 
 export const HUD_MODES = ['extended', 'compact', 'cab'];
 const legacy = { full: 'extended', minimal: 'compact' };
@@ -141,7 +142,7 @@ export class DrivingHud {
     el.overarc.setAttribute('d', lim > 0 && interv < max ? arc(dialAngle(interv, max), 405, 92) : '');
     const nx = A?.next; el.tgtmark.setAttribute('d', nx && nx.v < max ? (() => { const a = dialAngle(nx.v, max), [x0, y0] = pt(a, 97), [x1, y1] = pt(a - 3, 105), [x2, y2] = pt(a + 3, 105); return `M${x0.toFixed(1)} ${y0.toFixed(1)}L${x1.toFixed(1)} ${y1.toFixed(1)}L${x2.toFixed(1)} ${y2.toFixed(1)}Z`; })() : '');
     this.root.classList.toggle('over', over); this.root.classList.toggle('over2', over2);
-    el.warn.hidden = !over || !!H.diag?.open; if (over) el.warn.innerHTML = `⚠ ${tt('dh.overspeed', 'Te snel')}: <b>${Math.round(v)}</b> ${_t('km/h · max')} <b>${Math.round(lim)}</b>${gov ? ' <small>(' + esc(sourceLabel(gov)) + ')</small>' : ''}${over2 ? ' – ' + tt('dh.brakeNow', 'remmen!') : ''}`;
+    el.warn.hidden = !over || !!H.diag?.open; if (over) el.warn.innerHTML = `${icon('warn', 14)} ${tt('dh.overspeed', 'Te snel')}: <b>${Math.round(v)}</b> ${_t('km/h · max')} <b>${Math.round(lim)}</b>${gov ? ' <small>(' + esc(sourceLabel(gov)) + ')</small>' : ''}${over2 ? ' – ' + tt('dh.brakeNow', 'remmen!') : ''}`;
     el.dirind.textContent = H.cabRear ? '◀' : D.reverser > 0 ? '▲' : D.reverser < 0 ? '▼' : '●';
     el.dirind.title = D.reverser > 0 ? tt('dh.fwd', 'Vooruit') : D.reverser < 0 ? tt('dh.rev', 'Achteruit') : tt('dh.neutral', 'Rijrichting 0');
     // toegestane snelheid met bron en reden van iedere actieve beperking
@@ -162,7 +163,7 @@ export class DrivingHud {
     el.adv.hidden = !showAdv; if (showAdv) { const AT = adv.target;
       const msg = { prepare: tt('adv.prepare', 'Remmen voorbereiden: {v} km/h over {d}', { v: kmh(AT?.v), d: fmtDist(AT?.dist || 0) }), brake: tt('adv.brake', 'Nu remmen naar {v} km/h – vertraging {a} m/s²', { v: kmh(AT?.v), a: adv.reqDecel.toFixed(2) }), low: tt('adv.low', 'Onvoldoende remmen! Nodig {a} m/s², nu {n} m/s²', { a: adv.reqDecel.toFixed(2), n: Math.max(0, -(H.accel || 0)).toFixed(2) }), over: tt('adv.over', 'Boven de toegestane snelheid – remmen tot {v} km/h', { v: kmh(lim) }), hold: tt('adv.hold', 'Stilstaan: doel 0 km/h') }[adv.state] || '';
       el.adv.className = 'dh-adv st-' + adv.state; el.adv.innerHTML = `<b>${tt('adv.title', 'Remassistent')}</b> ${esc(msg)}${adv.adh < 0.95 ? ` <small>· ${tt('adv.adh', 'adhesie')} ×${adv.adh.toFixed(2)}</small>` : ''}`; }
-    const hint = H.hint; el.hint.hidden = !hint; if (hint) el.hint.innerHTML = '💡 ' + esc(tt(hint.code, HINT_NL[hint.code] || '', hint));
+    const hint = H.hint; el.hint.hidden = !hint; if (hint) el.hint.innerHTML = icon('bulb', 14) + ' ' + esc(tt(hint.code, HINT_NL[hint.code] || '', hint));
     el.dmode.textContent = tt('mode961.' + (H.driveMode || 'realistic'), ({ beginner: 'Beginner', realistic: 'Realistic', expert: 'Expert' })[H.driveMode || 'realistic']);
     // tractie / rem (kN) / druk
     const cp = H.ctlPct || {}; const trc = cp.trac ?? Math.max(0, D.master ?? D.traction ?? 0), brk = cp.brake ?? Math.max(D.brake || 0, D.master < 0 ? -D.master : 0); const P = H.phys || {};
@@ -170,15 +171,15 @@ export class DrivingHud {
     const gpm = (P.grade || 0) * 1000; el.grade.textContent = `${gpm >= 0 ? '+' : ''}${gpm.toFixed(1).replace('.', ',')} ‰ ${gpm > 0.5 ? '↗' : gpm < -0.5 ? '↘' : '→'}`;
     el.air.textContent = H.phys ? `HL ${P.hl.toFixed(1)} · C ${P.c.toFixed(1)} bar` : '';
     const chip = (txt, cls) => `<span class="dh-chip ${cls}">${txt}</span>`;
-    const st = [chip(`🚪 ${H.doors > 0.01 ? tt('dh.doorsOpen', 'Deuren open') : tt('dh.doorsClosed', 'Deuren dicht')}`, H.doors > 0.01 ? 'warn' : 'ok')];
-    if (H.electric) st.push(chip(`⚡ ${D.panto ? tt('dh.pantoUp', 'Pantograaf op') : tt('dh.pantoDown', 'Pantograaf neer')}`, D.panto ? 'ok' : 'bad'));
+    const st = [chip(`${icon('doors', 14)} ${H.doors > 0.01 ? tt('dh.doorsOpen', 'Deuren open') : tt('dh.doorsClosed', 'Deuren dicht')}`, H.doors > 0.01 ? 'warn' : 'ok')];
+    if (H.electric) st.push(chip(`${icon('bolt', 14)} ${D.panto ? tt('dh.pantoUp', 'Pantograaf op') : tt('dh.pantoDown', 'Pantograaf neer')}`, D.panto ? 'ok' : 'bad'));
     st.push(chip(`⏻ ${D.mainSwitch ? tt('dh.mainOn', 'Hoofdschakelaar in') : tt('dh.mainOff', 'Hoofdschakelaar uit')}`, D.mainSwitch ? 'ok' : 'bad'));
-    if (H.climate && (H.climate.fog > 0.3 || H.climate.mode === 'off' || this.level === 'expert')) { const C = H.climate; st.push(chip(`🌡 ${String(C.T).replace('.', ',')} °C · ${tt('dh.hvac.' + C.mode, ({ off: _t('klimaat uit'), vent: 'ventilatie', heat: 'verwarming', cool: 'airco', auto: 'auto' })[C.mode])}${C.fog > 0.3 ? ' · ' + tt('dh.fogged', 'ruit beslagen') : ''}`, C.fog > 0.3 ? 'warn' : C.mode === 'off' ? 'bad' : 'ok')); } // 10.0: alleen bij beslagen ruit/klimaat uit of in Expert (past op 1024×600)
-    if (H.wind && (Math.abs(H.wind.head) >= 15 || H.wind.cross >= 25)) st.push(chip(`💨 ${H.wind.head >= 0 ? tt('dh.headwind', 'tegenwind') : tt('dh.tailwind', 'meewind')} ${Math.abs(H.wind.head)} · ${tt('dh.crosswind', 'zijwind')} ${H.wind.cross} km/h${H.wind.live ? '' : ' (' + tt('dh.simulated', 'gesimuleerd') + ')'}`, H.wind.cross >= 60 ? 'warn' : 'info'));
+    if (H.climate && (H.climate.fog > 0.3 || H.climate.mode === 'off' || this.level === 'expert')) { const C = H.climate; st.push(chip(`${icon('thermo', 14)} ${String(C.T).replace('.', ',')} °C · ${tt('dh.hvac.' + C.mode, ({ off: _t('klimaat uit'), vent: 'ventilatie', heat: 'verwarming', cool: 'airco', auto: 'auto' })[C.mode])}${C.fog > 0.3 ? ' · ' + tt('dh.fogged', 'ruit beslagen') : ''}`, C.fog > 0.3 ? 'warn' : C.mode === 'off' ? 'bad' : 'ok')); } // 10.0: alleen bij beslagen ruit/klimaat uit of in Expert (past op 1024×600)
+    if (H.wind && (Math.abs(H.wind.head) >= 15 || H.wind.cross >= 25)) st.push(chip(`${icon('wind', 14)} ${H.wind.head >= 0 ? tt('dh.headwind', 'tegenwind') : tt('dh.tailwind', 'meewind')} ${Math.abs(H.wind.head)} · ${tt('dh.crosswind', 'zijwind')} ${H.wind.cross} km/h${H.wind.live ? '' : ' (' + tt('dh.simulated', 'gesimuleerd') + ')'}`, H.wind.cross >= 60 ? 'warn' : 'info'));
     st.push(chip(`↕ ${D.reverser > 0 ? tt('dh.fwd', 'Vooruit') : D.reverser < 0 ? tt('dh.rev', 'Achteruit') : tt('dh.neutral', 'Rijrichting 0')}`, D.reverser === 0 ? 'warn' : ''));
-    if (H.emergency) st.push(chip('⛔ ' + tt('hud.emergency', 'Noodrem'), 'bad'));
-    if (H.adhesion < 0.8 || (P.adhF != null && P.adhF < 0.8)) st.push(chip('❄ ' + tt('hud.lowAdh', 'Weinig adhesie'), 'warn'));
-    if (H.boiler) st.push(chip(`♨ ${H.boiler.p.toFixed(1)} bar · ${Math.round(H.boiler.water * 100)}%`, ''));
+    if (H.emergency) st.push(chip(icon('stop', 14) + ' ' + tt('hud.emergency', 'Noodrem'), 'bad'));
+    if (H.adhesion < 0.8 || (P.adhF != null && P.adhF < 0.8)) st.push(chip(icon('snow', 14) + ' ' + tt('hud.lowAdh', 'Weinig adhesie'), 'warn'));
+    if (H.boiler) st.push(chip(`${icon('steam', 14)} ${H.boiler.p.toFixed(1)} bar · ${Math.round(H.boiler.water * 100)}%`, ''));
     if (H.shunting) st.push(chip('↔ ' + tt('dh.shunting', 'Rangeren') + (H.siding ? ' · ' + esc(H.siding) : ''), 'warn'));
     if (H.wrongLine) st.push(chip('⇄ ' + tt('dh.wrongLine', 'Tegenspoor · max. 40') + (H.xoRes ? ' · ' + tt('dh.back', 'terug') + ' ' + esc(H.xoRes.back) : ''), 'warn'));
     if (H.cabEnd === 'rear') st.push(chip('⇆ ' + tt('dh.rearCab', 'Achterste cabine'), 'warn'));
@@ -217,7 +218,7 @@ export class DrivingHud {
     const zone = G.zone ? ({ '1000': tt('diag.z.1000', '1000 Hz-bewaking'), '500': tt('diag.z.500', '500 Hz-bewaking'), r1000: tt('diag.z.r1000', 'restrictieve 1000 Hz-bewaking'), r500: tt('diag.z.r500', 'restrictieve 500 Hz-bewaking'), '2000': tt('diag.z.2000', '2000 Hz (rood sein)') })[G.zone] || G.zone : '—';
     const cause = tt(G.code, DIAG_NL[G.code] || G.reason || '', { r: G.reason, v: G.v, lim: G.allowed });
     const steps = (G.steps || []).map(s => `<li>${esc(tt(s.code, DIAG_NL[s.code] || s.code, s))}</li>`).join('');
-    el.innerHTML = `<div class="dh-dh"><b>⛔ ${tt('diag.title', 'Noodremming – diagnose')}</b><button class="dh-dclose" type="button" aria-label="${tt('diag.close', 'Sluiten')}">✕</button></div>
+    el.innerHTML = `<div class="dh-dh"><b>${icon('stop', 14)} ${tt('diag.title', 'Noodremming – diagnose')}</b><button class="dh-dclose" type="button" aria-label="${tt('diag.close', 'Sluiten')}">${icon('close', 14)}</button></div>
       <div class="dh-dc">${esc(cause)}</div>${G.reason && G.code !== 'diag.manual' ? `<div class="dh-dr"><small>${esc(G.reason)}</small></div>` : ''}
       <div class="dh-grid"><span>${tt('diag.sys', 'Systeem')}</span><b>${esc(G.sys)}${G.zugart ? ' · Zugart ' + esc(G.zugart) : ''}</b><span>${tt('diag.zone', 'Bewakingszone')}</span><b>${esc(zone)}${G.restrictive ? ' (' + tt('diag.restr', 'restrictief') + ')' : ''}</b>
       <span>${tt('diag.vAt', 'Snelheid bij ingreep')}</span><b>${kmh(G.v)} km/h</b><span>${tt('diag.vAllowed', 'Toegestaan op dat moment')}</span><b>${G.allowed != null ? kmh(G.allowed) + ' km/h' : '—'}</b>
@@ -232,7 +233,7 @@ export class DrivingHud {
     const el = this.el, S = H.startup, P = H.phys || {}, C = H.consist || {};
     const showCs = !!S && S.manual && !S.ready; el.cs.hidden = !showCs;
     if (showCs) { const lab = { battery: tt('cs.battery', 'Batterij (1)'), control: tt('cs.control', 'Stuurpost (2)'), panto: tt('cs.panto', 'Pantograaf (P)'), mainSwitch: tt('cs.main', 'Hoofdschakelaar (O)'), mr: tt('cs.mr', 'Hoofdreservoir ≥ 8,5 bar (5)'), bp: tt('cs.bp', 'Hoofdleiding 5 bar'), brakeTest: tt('cs.bt', 'Remproef (4)'), reverser: tt('cs.rev', 'Rijrichting (V)') };
-      el.cs.innerHTML = `<b>${tt('cs.title', 'Opstarten')}</b> <small>HR ${S.mr.toFixed(1)} · HL ${S.bp.toFixed(1)} bar${S.comp ? ' · ' + tt('cs.comp', 'compressor') : ''}${S.aux ? ' · ' + tt('cs.aux', 'hulpcompr.') : ''}</small>` + (() => { const done = S.steps.filter(x => x.ok).length, open = S.steps.filter(x => !x.ok).slice(0, 3); return `<div class="ok">✔ ${done}/${S.steps.length}</div>` + open.map((x, i) => `<div class="${i ? '' : 'nx'}">${i ? '○' : '▶'} ${esc(lab[x.k] || x.k)}</div>`).join(''); })(); }
+      el.cs.innerHTML = `<b>${tt('cs.title', 'Opstarten')}</b> <small>HR ${S.mr.toFixed(1)} · HL ${S.bp.toFixed(1)} bar${S.comp ? ' · ' + tt('cs.comp', 'compressor') : ''}${S.aux ? ' · ' + tt('cs.aux', 'hulpcompr.') : ''}</small>` + (() => { const done = S.steps.filter(x => x.ok).length, open = S.steps.filter(x => !x.ok).slice(0, 3); return `<div class="ok">${icon('check', 14)} ${done}/${S.steps.length}</div>` + open.map((x, i) => `<div class="${i ? '' : 'nx'}">${i ? '○' : '▶'} ${esc(lab[x.k] || x.k)}</div>`).join(''); })(); }
     const M = H.dmi; el.dmi.hidden = !M;
     if (M) { const fmt = v => v == null || !Number.isFinite(v) ? '–' : Math.round(v);
       el.dmi.innerHTML = `<div class="dh-dmih"><b>${_t('ETCS L')}${M.level ?? 2}</b> <span>${esc(M.mode || 'FS')}</span> <span class="st-${esc((M.status || 'CSM').toLowerCase())}">${esc(M.status || 'CSM')}</span></div>` +

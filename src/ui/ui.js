@@ -1,3 +1,4 @@
+import { iconize } from './icons.js'; // 10.2 Mobile UI 3.0
 import { soundCatalog, catalogHtml } from '../audio/catalog.js';
 import { VERSION } from '../core/version.js';
 import { MEM_IDS, autoProfileId, memDiag, refreshProcMem } from '../core/memory.js';
@@ -45,7 +46,7 @@ export class UI {
     try { relabelKeyBar(); } catch (e) { /* geen toetsenbalk */ }
     if (this.dhud && this.g) { const p = $('#hud'), om = this.dhud.onMode; try { this.dhud.destroy(); this.dhud = new DrivingHud(p); this.dhud.onMode = om; } catch (e) { console.warn('HUD na taalwissel', e); } }
   }
-  toast(text, kind = 'info') { const e = h('div', { class: 'toast ' + kind }, text); this.toasts.prepend(e); setTimeout(() => e.remove(), 5000); while (this.toasts.children.length > 5) this.toasts.lastChild.remove(); }
+  toast(text, kind = 'info') { const e = iconize(h('div', { class: 'toast ' + kind }, text)); this.toasts.prepend(e); setTimeout(() => e.remove(), 5000); while (this.toasts.children.length > 5) this.toasts.lastChild.remove(); }
   announce(a) { const el = $('#announce'); el.innerHTML = (a.de ? `<b>🔊 ${a.de}</b>` : '') + (settings.subtitles && a.txt ? `<div>${a.txt}</div>` : ''); el.hidden = false; clearTimeout(this.annT); this.annT = setTimeout(() => el.hidden = true, 9000); }
   show(id) { for (const s of document.querySelectorAll('.screen')) s.hidden = s.id !== id; if (id === 'menu' || id === 'collection') { const cv = $('#showroom'), sc = $('#' + id); if (cv && sc && cv.parentElement !== sc) sc.prepend(cv); } } // 8.0: showroom-canvas zichtbaar in de collectie (museum)
   modal(html, cls = '') { const m = $('#modal'); m.innerHTML = `<div class="card ${cls}">${html}</div>`; m.hidden = false; applyI18n(m); return m.firstChild; }
@@ -252,7 +253,7 @@ export class UI {
       <label class="chk"><input id="xDyn" type="checkbox" ${S.dynRes !== false ? 'checked' : ''}> ${_t('Dynamische resolutie (houdt de framerate stabiel)')}</label>
       <label>${_t('Energiebesparing (max. 30 FPS, resolutie ≤ 85 %)')}<select id="xEco">${opts([['off', _t('Uit')], ['auto', _t('Automatisch op batterij (< 50 %)')], ['on', _t('Altijd aan')]], S.energySaver === true ? 'on' : (S.energySaver || 'off'))}</select></label>
       <p class="mut small">${_t('‘Automatisch’ werkt alleen in browsers die de batterijstatus doorgeven (Chrome/Edge); in Safari kies je ‘Altijd aan’.')}</p>
-      <button id="btnBenchStd" type="button" title="${_t('Vaste test voor echte toestellen: zelfde rit als 10.1, beide renderers, camerawissels')}">${_t('⏱ Standaardbenchmark 10.2 (±12 min)')}</button> <button id="btnBench" type="button">${_t('⏱ Prestatietest starten (±3 min)')}</button> <button id="btnBenchCmp" type="button" title="${_t('Zelfde route, camerarit en profielen; eerst WebGPU, dan WebGL2')}">${_t('⚖ WebGPU vs WebGL2 vergelijken (±6 min)')}</button> <button id="btnBenchSt" type="button" title="Zware stationsscène (Gent-Sint-Pieters, ochtendspits) per profiel">${_t('🚉 Stationstest (±2 min)')}</button>
+      <button id="btnBenchQuick" type="button" title="${_t('Huidig profiel en huidige renderer, 45 s camerarit en 12 camerawissels')}">${_t('Snelle benchmark (±1 min)')}</button> <button id="btnBenchStd" type="button" title="${_t('Vaste test voor echte toestellen: zelfde rit als 10.1, beide renderers, camerawissels')}">${_t('⏱ Standaardbenchmark 10.2 (±12 min)')}</button> <button id="btnBench" type="button">${_t('⏱ Prestatietest starten (±3 min)')}</button> <button id="btnBenchCmp" type="button" title="${_t('Zelfde route, camerarit en profielen; eerst WebGPU, dan WebGL2')}">${_t('⚖ WebGPU vs WebGL2 vergelijken (±6 min)')}</button> <button id="btnBenchSt" type="button" title="Zware stationsscène (Gent-Sint-Pieters, ochtendspits) per profiel">${_t('🚉 Stationstest (±2 min)')}</button>
       <h4>${t('mem.title')}</h4><label>${t('mem.profile')}<select id="xMem">${opts(MEM_IDS.map(id => [id, id === 'auto' ? t('mem.auto', { p: autoProfileId() }) : t('mem.gb', { n: id })]), S.memProfile || 'auto')}</select></label>
       <p class="mut small">${t('mem.help')}</p><button id="btnMemDiag" type="button">${t('mem.diag')}</button><pre id="memDiag" class="small" hidden></pre>
       <label>${t('set.eventRate')}<select id="xEvRate">${opts([[0, t('ev.rate0')], [0.5, t('ev.rate05')], [1, t('ev.rate1')], [2, t('ev.rate2')], [3, t('ev.rate3')]], S.eventRate ?? 1)}</select></label>
@@ -274,7 +275,7 @@ export class UI {
     $('#xProf').onchange = e => { $('#xCustom').hidden = e.target.value !== 'custom'; };
     $('#xHudReset').onclick = () => { try { localStorage.removeItem(LAYOUT_KEY); } catch (e) { /* geen opslag */ } this.dhud?.panelsCtl?.reset(); this.toast('↺ HUD', 'info'); }; // 9.7.1 alle apparaatklassen
     $('#btnMemDiag').onclick = async () => { const el = $('#memDiag'); el.hidden = false; await refreshProcMem(); el.textContent = memDiagText(memDiag(this.app.game)); };
-    $('#btnBench').onclick = () => this.benchmark(); const bc = $('#btnBenchCmp'); if (bc) bc.onclick = () => this.benchmark({ renderers: ['webgpu', 'webgl2'] }); const bs = $('#btnBenchSt'); if (bs) bs.onclick = () => this.benchmark({ scene: 'station' }); const bstd = $('#btnBenchStd'); if (bstd) bstd.onclick = async () => { const B = await import('../core/benchmark.js'); this.benchmark(B.standardOpts()); };
+    $('#btnBench').onclick = () => this.benchmark(); const bc = $('#btnBenchCmp'); if (bc) bc.onclick = () => this.benchmark({ renderers: ['webgpu', 'webgl2'] }); const bs = $('#btnBenchSt'); if (bs) bs.onclick = () => this.benchmark({ scene: 'station' }); const bq = $('#btnBenchQuick'); if (bq) bq.onclick = async () => { const B = await import('../core/benchmark.js'); this.benchmark(B.quickOpts()); }; const bstd = $('#btnBenchStd'); if (bstd) bstd.onclick = async () => { const B = await import('../core/benchmark.js'); this.benchmark(B.standardOpts()); };
     const slots = $('#slots'); for (const s of this.app.saves.list()) { const row = h('div', { class: 'slot' }, `<span>${s.id === 'auto' ? t('save.auto') : s.id === 'quick' ? (t('save.quick') === 'save.quick' ? _t('Snelle opslag') : t('save.quick')) : t('save.slot') + ' ' + s.id}: ${s.meta ? new Date(s.meta.time).toLocaleString() + ' · ' + (s.meta.train || s.meta.mode) : '—'}</span>`); if (s.meta) { const b = h('button', {}, t('save.load')); b.onclick = () => this.app.loadSave(s.id); const d = h('button', {}, '🗑'); d.onclick = () => { this.app.saves.remove(s.id); this.settingsScreen(); }; row.append(b, d); } slots.appendChild(row); }
     $('#xLang').onchange = async (e) => { await setLang(e.target.value); }; /* RC2: taal meteen toepassen (setLang bewaart de taal en herbouwt de zichtbare schermen via rw:lang) */
     $('#btnSettingsSave').onclick = async () => { S.lang = $('#xLang').value; S.memProfile = $('#xMem')?.value || 'auto'; S.profile = $('#xProf').value; if (S.profile === 'custom') S.custom = { ...PROFILES.high, view: +$('#cView').value, ahead: +$('#cView').value, shadows: +$('#cSh').value, trees: +$('#cTrees').value, grass: +$('#cGrass').value, pixelRatio: +$('#cPx').value, bloom: $('#cBloom').checked, gtao: $('#cAo').checked };
@@ -372,18 +373,30 @@ export class UI {
       await draw(); };
     await draw(); }
   // 9.0 ingebouwde prestatietest: vaste camerarit, drie M4-profielen, rapport + advies, JSON downloaden
+  // 10.2: benchmark rechtstreeks uit het hoofdmenu (zonder F8, ook op smartphones en tablets): snel of uitgebreid
+  async benchChoice() {
+    const B = await import('../core/benchmark.js');
+    this.modal(`<h2>${_t('Hardwarebenchmark')}</h2><p>${_t('Meet FPS, frametijden, laadtijd, camerawissels, renderresolutie, geheugen (waar de browser het doorgeeft) en de grafische instellingen op dit toestel. Het rapport kun je achteraf als JSON downloaden.')}</p>
+      <div class="row"><button id="bQuick" class="primary">${_t('Snelle benchmark (±1 min)')}</button><button id="bFull">${_t('Uitgebreide benchmark (±12 min)')}</button></div>
+      <p class="mut small">${_t('Snel: huidig profiel en huidige renderer, 45 s camerarit en 12 camerawissels. Uitgebreid: de vaste standaardbenchmark 10.2 (drie profielen, WebGPU en WebGL2 als het toestel beide heeft, 30 camerawissels per meting), vergelijkbaar tussen toestellen. Laat het toestel tijdens de test met rust en, bij een smartphone, liefst aan de lader.')}</p>
+      ${this.lastBench || localStorage.getItem('rw.bench.last') ? `<p class="small"><button id="bLast" type="button">${_t('Vorig rapport tonen')}</button></p>` : ''}`);
+    $('#bQuick').onclick = () => { this.closeModal(); this.benchmark(B.quickOpts()); };
+    $('#bFull').onclick = () => { this.closeModal(); this.benchmark(B.standardOpts()); };
+    const bl = $('#bLast'); if (bl) bl.onclick = () => { let rep = this.lastBench; try { rep = rep || JSON.parse(localStorage.getItem('rw.bench.last')); } catch (e) { rep = null; } this.closeModal(); if (rep) this.showBench(B, rep); };
+  }
   async benchmark(extra = {}) {
     const B = await import('../core/benchmark.js'); let rep;
     try { rep = await B.runBenchmark(this.app, { ...extra, onProgress: (p, txt) => this.loading(p, '⏱ ' + _t('Prestatietest') + ' – ' + txt) }); }
     catch (e) { this.toast(_t('Prestatietest mislukt: ') + e.message, 'bad'); this.menu(); return null; }
     try { this.app.game?.dispose(); } catch (e) { /* al gestopt */ } this.app.game = null; this.lastBench = rep; window.__bench = rep;
     try { localStorage.setItem('rw.bench.last', JSON.stringify(rep)); } catch (e) { /* geen opslag */ }
-    this.menu(); const rec = rep.recommend60?.fps ? rep.recommend60 : rep.recommend30;
+    this.menu(); this.showBench(B, rep); return rep; }
+  showBench(B, rep) { const rec = rep.recommend60?.fps ? rep.recommend60 : rep.recommend30;
     this.modal(`<h2>${_t('⏱ Prestatietest')}</h2>${B.benchTable(rep)}<div class="row">${rec?.profile ? `<button id="bApply">${_t('Profiel')} ${rec.profile} gebruiken</button>` : ''}<button id="bJson">${_t('Rapport downloaden (JSON)')}</button><button id="bCsv">${_t('Frametijden (CSV)')}</button></div>`);
     const ap = document.getElementById('bApply'); if (ap) ap.onclick = () => { settings.profile = rec.profile; if (rep.compare && rec.renderer) settings.renderer = rec.renderer; saveSettings(); this.toast(_t('Profiel {p} ingesteld', { p: rec.profile }), 'good'); this.closeModal(); };
     document.getElementById('bCsv').onclick = () => { const a = document.createElement('a'); a.download = 'railworld-frametijden-' + (rep.scene || 'route') + '-' + Date.now() + '.csv'; a.href = URL.createObjectURL(new Blob([B.benchCsv(rep)], { type: 'text/csv' })); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); };
     document.getElementById('bJson').onclick = () => { const a = document.createElement('a'); a.download = 'railworld-' + (rep.standard ? 'standaardbenchmark-' + (rep.appVersion || '') + '-' : 'prestatietest-') + (rep.compare ? 'renderers-' : '') + Date.now() + '.json'; a.href = URL.createObjectURL(new Blob([JSON.stringify(rep, null, 1)], { type: 'application/json' })); a.click(); };
-    return rep; }
+  }
   exportDiag() { const r = this.diagReport(); const a = document.createElement('a'); a.download = 'railworld-diagnose-' + Date.now() + '.json'; a.href = URL.createObjectURL(new Blob([JSON.stringify(r, null, 1)], { type: 'application/json' })); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); this.toast(_t('Diagnoserapport opgeslagen'), 'good'); return r; }
   diag() {
     const g = this.g, st = g.r.stats(), m = performance.memory; const el = $('#diag'); el.hidden = false; this.fps = this.fps || { n: 0, t: performance.now(), v: 0, ft: 0 };

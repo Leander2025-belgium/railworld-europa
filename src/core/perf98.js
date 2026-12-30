@@ -20,7 +20,10 @@ export function autoProfile(info = {}) {
   const cls = gpuClass(info.gpu), mem = info.memoryGB ?? null, cores = info.cores ?? null, px = (info.w || 1920) * (info.h || 1080) * (info.dpr || 1) ** 2;
   let p, why = [];
   if (cls === 'software') { p = 'verylow'; why.push('software-renderer'); }
-  else if (info.mobile || cls === 'mobile') { p = (mem != null && mem >= 6) ? 'mobileQuality' : (mem != null && mem <= 3) ? 'mobileSaver' : 'mobile'; if (info.tablet && p !== 'mobileSaver') p = 'tablet'; why.push(_t('mobiel toestel')); }
+  else if (info.mobile || cls === 'mobile') { p = (mem != null && mem >= 6) ? 'mobileQuality' : (mem != null && mem <= 3) ? 'mobileSaver' : 'mobile'; if (info.tablet && p !== 'mobileSaver') p = 'tablet'; why.push(_t('mobiel toestel'));
+    /* 10.2 Mobile HD: smartphones met WebGPU zijn recente toestellen (iOS 26+: iPhone 11 en nieuwer; Android: Chrome 121+ met Vulkan).
+       iOS meldt geen geheugen; Android pas vanaf 8 GB. Startpunt, geen meting: de kwaliteitstrappen sturen bij, de benchmark toont het resultaat. */
+    if (info.webgpu && !info.tablet && p !== 'mobileSaver' && (mem == null ? !!info.ios : mem >= 8)) { p = 'mobileHD'; why.push('WebGPU'); } }
   else if (cls === 'apple') { p = /m[3-9] (pro|max)/i.test(info.gpu) ? 'm4quality' : 'm4balanced'; why.push('Apple Silicon'); }
   else if (cls === 'discrete') { p = (mem == null || mem >= 8) && (cores == null || cores >= 8) ? 'ultra' : 'high'; why.push('losse GPU'); }
   else if (cls === 'integrated') { p = (mem != null && mem < 8) || (cores != null && cores < 4) ? 'low' : 'medium'; why.push(_t('geïntegreerde GPU')); }
@@ -33,7 +36,7 @@ export function autoProfile(info = {}) {
 }
 export function deviceInfo(gl) {
   const ua = globalThis.navigator?.userAgent || '', nav = globalThis.navigator || {};
-  const I = { mobile: /Android|iPhone|iPad|Mobile/i.test(ua) || (/Macintosh/.test(ua) && nav.maxTouchPoints > 1),
+  const I = { mobile: /Android|iPhone|iPad|Mobile/i.test(ua) || (/Macintosh/.test(ua) && nav.maxTouchPoints > 1), ios: /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && nav.maxTouchPoints > 1), webgpu: !!nav.gpu,
     tablet: /iPad/.test(ua) || (/Macintosh/.test(ua) && nav.maxTouchPoints > 1) || (/Android/.test(ua) && !/Mobile/.test(ua)),
     memoryGB: nav.deviceMemory ?? null, cores: nav.hardwareConcurrency ?? null, w: globalThis.screen?.width || globalThis.innerWidth, h: globalThis.screen?.height || globalThis.innerHeight, dpr: globalThis.devicePixelRatio || 1, saveData: !!nav.connection?.saveData };
   try { const c = gl || globalThis.document?.createElement('canvas').getContext('webgl2'); if (c) { const e = c.getExtension('WEBGL_debug_renderer_info'); I.gpu = e ? c.getParameter(e.UNMASKED_RENDERER_WEBGL) : c.getParameter(c.RENDERER); } } catch (e) { /* geen WebGL2 */ }

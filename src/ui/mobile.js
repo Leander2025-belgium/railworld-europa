@@ -77,7 +77,7 @@ export function mountMobileControls(ui, game) {
     button(em, { label: icon('emergency', 34), title: _t('Noodrem'), cls: 'em', code: 'VK_emergency', I });
     button(right, { label: icon('doors'), title: _t('Deuren'), code: 'KeyT', I }); button(right, { label: icon('horn'), title: _t('Hoorn'), code: 'KeyH', hold: true, I });
     // pro: beveiliging en tijd altijd zichtbaar; eenvoudig: achter 'meer' (de waarschuwingen in het beeld blijven, de toetsen ook)
-    button(pro, { label: 'ATP<small>✓</small>', title: _t('Beveiliging bevestigen'), code: 'KeyQ', I }); button(pro, { label: 'SIFA', title: _t('Dodemansknop'), code: 'KeyF', I });
+    button(pro, { label: 'ATP<small>' + icon('check', 12) + '</small>', title: _t('Beveiliging bevestigen'), code: 'KeyQ', I }); button(pro, { label: 'SIFA', title: _t('Dodemansknop'), code: 'KeyF', I });
     button(pro, { label: 'Frei', title: _t('PZB Frei / vrijgave'), code: 'KeyR', I }); button(pro, { label: icon('fast'), title: _t('Tijd versnellen'), code: 'KeyZ', I });
     right.append(pro);
     if (mode === 'simple') { const more = button(right, { label: icon('more'), title: _t('Meer knoppen'), onTap: () => { const on = !root.classList.contains('mMore'); root.classList.toggle('mMore', on); more.classList.toggle('lock', on); }, I }); }

@@ -1797,5 +1797,17 @@
  "Standaardbenchmark (±12 min)": "Standard-Benchmark (±12 Min.)",
  "Vaste test voor echte toestellen: zelfde rit als 10.1, beide renderers, camerawissels": "Fester Test für echte Geräte: gleiche Fahrt wie 10.1, beide Renderer, Kamerawechsel",
  "⏱ Standaardbenchmark 10.2 (±12 min)": "⏱ Standard-Benchmark 10.2 (±12 Min.)",
- "Op dit kleine scherm staan de extra knoppen achter \"meer\".": "Auf diesem kleinen Bildschirm liegen die zusätzlichen Tasten hinter „mehr“."
+ "Op dit kleine scherm staan de extra knoppen achter \"meer\".": "Auf diesem kleinen Bildschirm liegen die zusätzlichen Tasten hinter „mehr“.",
+ "Laadtijd en resolutie": "Ladezeit und Auflösung",
+ "Laadtijd s": "Ladezeit s",
+ "Scherm (CSS-pixels × DPR)": "Bildschirm (CSS-Pixel × DPR)",
+ "Renderresolutie": "Renderauflösung",
+ "Aandeel van de schermpixels": "Anteil der Bildschirmpixel",
+ "Huidig profiel en huidige renderer, 45 s camerarit en 12 camerawissels": "Aktuelles Profil und aktueller Renderer, 45 s Kamerafahrt und 12 Kamerawechsel",
+ "Snelle benchmark (±1 min)": "Schnell-Benchmark (±1 Min.)",
+ "Hardwarebenchmark": "Hardware-Benchmark",
+ "Meet FPS, frametijden, laadtijd, camerawissels, renderresolutie, geheugen (waar de browser het doorgeeft) en de grafische instellingen op dit toestel. Het rapport kun je achteraf als JSON downloaden.": "Misst FPS, Frametimes, Ladezeit, Kamerawechsel, Renderauflösung, Speicher (sofern der Browser ihn meldet) und die Grafikeinstellungen auf diesem Gerät. Den Bericht kannst du anschließend als JSON herunterladen.",
+ "Uitgebreide benchmark (±12 min)": "Ausführlicher Benchmark (±12 Min.)",
+ "Snel: huidig profiel en huidige renderer, 45 s camerarit en 12 camerawissels. Uitgebreid: de vaste standaardbenchmark 10.2 (drie profielen, WebGPU en WebGL2 als het toestel beide heeft, 30 camerawissels per meting), vergelijkbaar tussen toestellen. Laat het toestel tijdens de test met rust en, bij een smartphone, liefst aan de lader.": "Schnell: aktuelles Profil und aktueller Renderer, 45 s Kamerafahrt und 12 Kamerawechsel. Ausführlich: der feste Standard-Benchmark 10.2 (drei Profile, WebGPU und WebGL2, wenn das Gerät beides hat, 30 Kamerawechsel pro Messung), zwischen Geräten vergleichbar. Das Gerät während des Tests nicht bedienen und ein Smartphone möglichst am Ladegerät lassen.",
+ "Vorig rapport tonen": "Vorherigen Bericht anzeigen"
 }

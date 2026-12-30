@@ -923,5 +923,7 @@
  "walk.navSelTitle": "Navigationsziel wählen",
  "walk.navTitle": "Fußweg zu Ihrem Bahnsteig anzeigen",
  "walk.nav": "🧭 Zum Bahnsteig",
- "ui.rotate": "↻ Drehen Sie Ihr Gerät ins Querformat für den Führerstand"
+ "ui.rotate": "↻ Drehen Sie Ihr Gerät ins Querformat für den Führerstand",
+ "menu.bench": "Benchmark",
+ "prof.mobileHD": "Mobil HD – scharf (aktuelle Smartphones)"
 }

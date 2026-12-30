@@ -73,7 +73,7 @@ class App {
       b.onclick = (ev) => { try { const r = f(ev); if (r && typeof r.catch === 'function') r.catch((e) => this.actionError(id, e)); } catch (e) { this.actionError(id, e); } }; };
     on('btnContinue', () => this.loadSave(this.saves.latest().id)); on('btnNew', () => this.ui.newRide()); on('btnFree', () => { this.freeMode = true; this.ui.newRide('passenger'); });
     on('btnDriver', () => this.ui.newRide('driver')); on('btnPassenger', () => this.ui.newRide('passenger')); on('btnConductor', () => this.ui.newRide('conductor')); on('btnDispatcher', () => this.ui.newRide('dispatcher'));
-    on('btnCareer', () => this.ui.career()); on('btnCompany', () => companyScreen(this.ui)); on('btnMp', () => mpScreen(this.ui)); on('btnCollection', () => this.ui.collection()); on('btnMap', () => this.ui.worldMap()); on('btnSettings', () => this.ui.settingsScreen()); on('btnPacks', () => this.ui.packsScreen()); on('btnDiag', () => import('./ui/diagnostics.js').then(m => m.diagnosticsScreen(this.ui))); // 9.0 // 9.0
+    on('btnCareer', () => this.ui.career()); on('btnCompany', () => companyScreen(this.ui)); on('btnMp', () => mpScreen(this.ui)); on('btnCollection', () => this.ui.collection()); on('btnMap', () => this.ui.worldMap()); on('btnSettings', () => this.ui.settingsScreen()); on('btnPacks', () => this.ui.packsScreen()); on('btnDiag', () => import('./ui/diagnostics.js').then(m => m.diagnosticsScreen(this.ui))); on('btnBenchMenu', () => this.ui.benchChoice()); // 10.2: benchmark zonder F8 // 9.0 // 9.0
     on('btnChallenges', () => challengesScreen(this.ui)); on('btnRandom', () => randomRide(this)); on('btnPlanner', () => journeyPlanner(this.ui)); on('btnScenEd', () => scenarioEditor(this.ui)); on('btnLivEd', () => liveryEditor(this.ui)); // 7.2 (P3)
     on('btnTutorial', () => this.start({ route: DEFAULT_ROUTE, mode: 'driver', trainId: 'br430', dir: 1, from: 'celle', to: 'isernhagen', time: 10 * 3600 + 600, season: 'spring', weather: 'clear', dynamicWeather: false, difficulty: 'advanced', traffic: true, events: false, tutorial: true }));
     document.querySelectorAll('[data-back]').forEach(b => b.onclick = () => this.ui.menu());
@@ -240,7 +240,7 @@ class App {
   // 7.0: dynamische resolutie op basis van gemeten frametijden (geen temperatuur: die is in de browser niet betrouwbaar leesbaar)
   dynRes(g, dt, cap) { // 7.0 resolutie + 8.0 kwaliteitstrappen met hysterese; 10.1: logica in core/autoQuality.js (getest)
     const D = this._dr || (this._dr = newAQState()); const r = g.r;
-    const L = autoQuality(D, dt, cap, { res: () => r?.resScale || 1, setRes: r?.setResScale ? (f) => r.setResScale(f) : null, level: ADAPT.level, dynRes: settings.dynRes, adaptive: settings.adaptive });
+    const L = autoQuality(D, dt, cap, { res: () => r?.resScale || 1, setRes: r?.setResScale ? (f) => r.setResScale(f) : null, level: ADAPT.level, dynRes: settings.dynRes, adaptive: settings.adaptive, minRes: gfx().resFloor || 0 }); /* 10.2: Mobile HD houdt minstens 80 % resolutie */
     if (L !== ADAPT.level) { ADAPT.level = L; g.adaptLevel = L; g.r.applyProfile(); }
   }
   // 9.8 Performance 4.0: geheugenbeheer – bij overschrijding van het budget eerst ongebruikte opnames vrijgeven, dan één kwaliteitstrap omlaag

@@ -923,5 +923,7 @@
  "walk.navSelTitle": "Navigatiedoel kiezen",
  "walk.navTitle": "Toon de looproute naar je perron",
  "walk.nav": "🧭 Naar perron",
- "ui.rotate": "↻ Draai je toestel liggend voor de cabine"
+ "ui.rotate": "↻ Draai je toestel liggend voor de cabine",
+ "menu.bench": "Benchmark",
+ "prof.mobileHD": "Mobiel HD – scherp (recente smartphones)"
 }

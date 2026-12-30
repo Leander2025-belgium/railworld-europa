@@ -48,7 +48,8 @@ const PAGE_RES = () => { const out = {}; const nav = performance.getEntriesByTyp
       const errs = [];
       const once = async (lab) => {
         const p = ctx.pages()[0] || await ctx.newPage(); p.removeAllListeners('pageerror'); p.on('pageerror', e => errs.push(lab + ': ' + e.message));
-        await p.goto(BASE + 'index.html' + (RND === 'webgpu' ? '?gpuOffscreen' : ''), { waitUntil: 'commit' });
+        const q = [RND === 'webgpu' ? 'gpuOffscreen' : '', process.env.QUERY || ''].filter(Boolean).join('&'); /* QUERY=noPrewarm: diagnose-experimenten */
+        await p.goto(BASE + 'index.html' + (q ? '?' + q : ''), { waitUntil: 'commit' });
         await p.waitForFunction(() => window.RWBoot && window.RWBoot.ready && window.__app && window.__app.data, null, { timeout: 180000, polling: 20 });
         const menuMs = await p.evaluate(() => Math.round(performance.now())); const menu = await p.evaluate(PAGE_RES);
         const st = await p.evaluate(async (c) => { const t0 = performance.now(); const tNav = Math.round(t0); window.__loadTimeline = null; window.__app.start(c);

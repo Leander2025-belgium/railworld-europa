@@ -6,7 +6,16 @@ Of 10.2 op jouw MacBook of iPhone echt sneller is, blijkt alleen uit deze proced
 
 ## 1. Wat de standaardbenchmark meet
 
-Je start de test via Instellingen → **⏱ Standaardbenchmark 10.2**, of via het Performance Control Center (F8) → **Standaardbenchmark**. De test bestaat uit:
+Je start de test via **Hoofdmenu → Benchmark** (ook op smartphone en tablet, F8 is niet nodig), via Instellingen → **⏱ Standaardbenchmark 10.2**, of via het Performance Control Center (F8) → **Standaardbenchmark**. In het hoofdmenu kies je:
+
+- **Snelle benchmark (±1 min)**: huidig profiel, huidige renderer, 45 s camerarit en 12 camerawissels. Handig om snel te zien hoe een instelling uitpakt.
+- **Uitgebreide benchmark (±12 min)**: de standaardbenchmark 10.2 hieronder. Gebruik deze voor vergelijkingen tussen versies en toestellen.
+
+Elk rapport bevat per meting ook de **laadtijd** (en de laadfasen), de **renderresolutie** tegenover de schermpixels (CSS-pixels × pixeldichtheid) en de **grafische instellingen** waarmee gemeten werd. Je kunt het als JSON downloaden.
+
+Wil je 10.2 testen zonder je bestaande installatie te vervangen? Volg dan `docs/TESTVERSIE-10.2.md`. Daarin staat hoe je een tijdelijke, met een sleutel beveiligde testversie draait op je MacBook, en via je eigen wifi ook op je iPhone.
+
+De standaardbenchmark bestaat uit:
 
 - **Vaste camerarit** over Keulen–Frankfurt. Route, camerastanden, snelheid, tijdstip en weer zijn dezelfde als bij de prestatietest van 10.1. Daardoor kun je beide versies vergelijken.
 - **Profielen** `m4battery`, `m4balanced` en `m4quality`. Die bestaan in 10.1 en in 10.2.

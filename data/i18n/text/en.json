@@ -1810,5 +1810,17 @@
  "Standaardbenchmark (±12 min)": "Standard benchmark (±12 min)",
  "Vaste test voor echte toestellen: zelfde rit als 10.1, beide renderers, camerawissels": "Fixed test for real devices: same run as 10.1, both renderers, camera switches",
  "⏱ Standaardbenchmark 10.2 (±12 min)": "⏱ Standard benchmark 10.2 (±12 min)",
- "Op dit kleine scherm staan de extra knoppen achter \"meer\".": "On this small screen the extra buttons are behind \"more\"."
+ "Op dit kleine scherm staan de extra knoppen achter \"meer\".": "On this small screen the extra buttons are behind \"more\".",
+ "Laadtijd en resolutie": "Load time and resolution",
+ "Laadtijd s": "Load time s",
+ "Scherm (CSS-pixels × DPR)": "Screen (CSS pixels × DPR)",
+ "Renderresolutie": "Render resolution",
+ "Aandeel van de schermpixels": "Share of screen pixels",
+ "Huidig profiel en huidige renderer, 45 s camerarit en 12 camerawissels": "Current profile and renderer, 45 s camera run and 12 camera switches",
+ "Snelle benchmark (±1 min)": "Quick benchmark (±1 min)",
+ "Hardwarebenchmark": "Hardware benchmark",
+ "Meet FPS, frametijden, laadtijd, camerawissels, renderresolutie, geheugen (waar de browser het doorgeeft) en de grafische instellingen op dit toestel. Het rapport kun je achteraf als JSON downloaden.": "Measures FPS, frame times, load time, camera switches, render resolution, memory (where the browser reports it) and the graphics settings on this device. You can download the report as JSON afterwards.",
+ "Uitgebreide benchmark (±12 min)": "Extended benchmark (±12 min)",
+ "Snel: huidig profiel en huidige renderer, 45 s camerarit en 12 camerawissels. Uitgebreid: de vaste standaardbenchmark 10.2 (drie profielen, WebGPU en WebGL2 als het toestel beide heeft, 30 camerawissels per meting), vergelijkbaar tussen toestellen. Laat het toestel tijdens de test met rust en, bij een smartphone, liefst aan de lader.": "Quick: current profile and renderer, 45 s camera run and 12 camera switches. Extended: the fixed standard benchmark 10.2 (three profiles, WebGPU and WebGL2 if the device has both, 30 camera switches per run), comparable between devices. Leave the device alone during the test and, for a smartphone, preferably on the charger.",
+ "Vorig rapport tonen": "Show previous report"
 }

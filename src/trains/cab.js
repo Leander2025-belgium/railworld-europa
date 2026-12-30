@@ -9,7 +9,9 @@ import { clamp } from '../core/util.js';
 
 const mats = {};
 const M = (k, o) => mats[k] || (mats[k] = new THREE.MeshStandardMaterial(o));
-function screen(w, h, pw, ph) { const cv = document.createElement('canvas'); cv.width = pw; cv.height = ph; const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: t, toneMapped: false })); return { m, cv, ctx: cv.getContext('2d'), t }; }
+// 10.2 Mobile Graphics: cabineschermen worden schuin bekeken (lessenaar) – anisotrope filtering houdt cijfers en tekst scherp
+// (zonder: wazig onder een hoek, vooral bij lagere resolutie op telefoons). Enkele kleine texturen: verwaarloosbare kost.
+function screen(w, h, pw, ph) { const cv = document.createElement('canvas'); cv.width = pw; cv.height = ph; const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: t, toneMapped: false })); return { m, cv, ctx: cv.getContext('2d'), t }; }
 
 // 6.0: geometrie van de cabine-schaal afgeleid van de voorruit van het GLB-model (cabEye = [oog x, oog y, ruitlengte, ruit onder y, ruit boven y])
 function cabShell(ce, type, W) {

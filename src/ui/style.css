@@ -315,6 +315,10 @@ body.mobileUI #hudDriver { left: calc(var(--sl, 10px) + 100px); }
 #mobileUI .mBtn { width: var(--bs); height: var(--bs); opacity: var(--mo); }
 #mobileUI .mBtn.on, #mobileUI .mBtn.lock { opacity: 1; }
 #mobileUI .mBtn .ico { display: block; width: 46%; height: 46%; }
+#mobileUI .mBtn small .ico { display: inline-block; width: 1em; height: 1em; vertical-align: -0.12em; }
+/* 10.2 Mobile UI 3.0: vectoriconen in rij-HUD, functiebalk en diagnose (volgen de tekstkleur, scherp op elke pixeldichtheid) */
+.ico { display: inline-block; vertical-align: -0.15em; flex-shrink: 0; }
+.kbF > span .ico { width: 1.15em; height: 1.15em; vertical-align: middle; }
 #mobileUI .mTop .mBtn { width: max(44px, calc(46px * var(--ms))); height: max(44px, calc(46px * var(--ms))); }
 #mobileUI .mPro { display: contents; }
 #mobileUI.m-simple:not(.mMore) .mPro { display: none; }
@@ -418,3 +422,5 @@ body.mobileUI.mobXTop #btnTransfer.xfer { top: calc(var(--st, 8px) + 52px); bott
 #mobileUI[style*="--emX"] .mEm { transform: translateX(var(--emX)); }
 body.mobileUI[style*="--mobTL"] #toasts { left: var(--mobTL); }
 body.mobileUI[style*="--mobTR"] #toasts { right: var(--mobTR); }
+/* 10.2 Mobile UI 3.0: iconen uit iconize() (emoji vervangen) staan op de tekstlijn; in het hoofdmenu op dezelfde plek als vroeger het emoji */
+.menuPanel .mode i .ico { width: 24px; height: 24px; margin: 0; }
