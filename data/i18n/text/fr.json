@@ -1824,5 +1824,9 @@
  "Meet FPS, frametijden, laadtijd, camerawissels, renderresolutie, geheugen (waar de browser het doorgeeft) en de grafische instellingen op dit toestel. Het rapport kun je achteraf als JSON downloaden.": "Mesure les FPS, les temps d’image, le temps de chargement, les changements de caméra, la résolution de rendu, la mémoire (si le navigateur la fournit) et les réglages graphiques sur cet appareil. Le rapport peut ensuite être téléchargé en JSON.",
  "Uitgebreide benchmark (±12 min)": "Benchmark complet (±12 min)",
  "Snel: huidig profiel en huidige renderer, 45 s camerarit en 12 camerawissels. Uitgebreid: de vaste standaardbenchmark 10.2 (drie profielen, WebGPU en WebGL2 als het toestel beide heeft, 30 camerawissels per meting), vergelijkbaar tussen toestellen. Laat het toestel tijdens de test met rust en, bij een smartphone, liefst aan de lader.": "Rapide : profil et moteur de rendu actuels, parcours caméra de 45 s et 12 changements de caméra. Complet : le benchmark standard fixe 10.2 (trois profils, WebGPU et WebGL2 si l’appareil dispose des deux, 30 changements de caméra par mesure), comparable entre appareils. Ne touchez pas l’appareil pendant le test et, pour un smartphone, laissez-le de préférence sur le chargeur.",
- "Vorig rapport tonen": "Afficher le rapport précédent"
+ "Vorig rapport tonen": "Afficher le rapport précédent",
+ "Beeldkwaliteit": "Qualité d'image",
+ "Energiebesparing": "Économie d'énergie",
+ "Energiebesparing: max. 30 FPS en resolutie ≤ 85 % – minder warmte en langer spelen op batterij.": "Économie d'énergie : max. 30 FPS et résolution ≤ 85 % – moins de chaleur et plus d'autonomie sur batterie.",
+ "Beeldkwaliteit aangepast – texturen en zichtafstand volledig vanaf de volgende rit": "Qualité d'image modifiée – textures et distance de vue complètement à partir du prochain trajet"
 }

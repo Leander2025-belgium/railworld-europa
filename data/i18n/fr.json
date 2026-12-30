@@ -925,5 +925,6 @@
  "walk.nav": "🧭 Vers le quai",
  "ui.rotate": "↻ Tournez votre appareil en mode paysage pour la cabine",
  "menu.bench": "Benchmark",
- "prof.mobileHD": "Mobile HD – net (smartphones récents)"
+ "prof.mobileHD": "Mobile HD – net (smartphones récents)",
+ "prof.mobileUltra": "Ultra Mobile – 60 FPS si possible (smartphones les plus rapides)"
 }

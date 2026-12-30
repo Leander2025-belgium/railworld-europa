@@ -5,10 +5,12 @@
 //    knoppen voor gebruiken, rennen, camera, RailPhone, menu.
 //  - Multi-touch: elk bedieningselement volgt zijn eigen vinger (pointer capture); kijken en lopen tegelijk werkt.
 //  - Safe area (notch, home-indicator) via env(safe-area-inset-*); alles is groot genoeg voor duimen (≥ 48 px).
-import { _t } from '../core/i18n.js';
+import { _t, t } from '../core/i18n.js';
 import { clamp } from '../core/util.js';
 import { icon } from './icons.js';
 import { settings, saveSettings } from '../core/settings.js';
+// 10.2: mobiele beeldprofielen voor de snelle keuze in 'Bediening aanpassen' (van zuinig tot Ultra Mobile)
+const MOB_PROFILES = ['mobileSaver', 'mobile', 'mobileQuality', 'mobileHD', 'mobileUltra', 'tablet'];
 // 10.2 Mobile Experience 3.0: vectoricoontjes, instelbare grootte/transparantie/kant, eenvoudig- en pro-modus, volledig scherm,
 // trillen uitschakelbaar, staand en liggend. De noodrem staat altijd zichtbaar op een vaste plek (nooit achter 'meer').
 export const PRO_MIN = 360;
@@ -162,12 +164,17 @@ export function mobileSettings(ui, game) {
     <label class="chk"><input id="mobSwap" type="checkbox" ${O.swap ? 'checked' : ''}> ${_t('Hendel rechts, knoppen links')}</label>
     <label>${_t('Modus')} <select id="mobMode"><option value="simple" ${O.mode === 'simple' ? 'selected' : ''}>${_t('Eenvoudig')}</option><option value="pro" ${O.mode === 'pro' ? 'selected' : ''}>${_t('Pro (alle knoppen)')}</option></select></label>
     <label class="chk"><input id="mobHap" type="checkbox" ${O.haptics ? 'checked' : ''}> ${_t('Trillen bij aanraken')}</label>
+    <label>${_t('Beeldkwaliteit')} <select id="mobProf">${MOB_PROFILES.map(p => `<option value="${p}" ${settings.profile === p ? 'selected' : ''}>${t('prof.' + p)}</option>`).join('')}${MOB_PROFILES.includes(settings.profile) ? '' : `<option value="${settings.profile}" selected>${t('prof.' + settings.profile)}</option>`}</select></label>
+    <label>${_t('Energiebesparing')} <select id="mobEco">${[['off', _t('Uit')], ['auto', _t('Automatisch op batterij (< 50 %)')], ['on', _t('Altijd aan')]].map(([v, l]) => `<option value="${v}" ${(settings.energySaver === true ? 'on' : (settings.energySaver || 'off')) === v ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
+    <p class="small muted">${_t('Energiebesparing: max. 30 FPS en resolutie ≤ 85 % – minder warmte en langer spelen op batterij.')}</p>
     ${document.fullscreenEnabled && document.documentElement.requestFullscreen ? `<p><button id="mobFull">${_t('Volledig scherm')}</button></p>` : ''}
     <p class="small muted">${_t('De noodrem blijft altijd zichtbaar.')} ${Math.min(innerWidth, innerHeight) < PRO_MIN ? _t('Op dit kleine scherm staan de extra knoppen achter "meer".') : ''}</p>
     <div class="row"><button id="mobReset">${_t('Standaard')}</button><button id="mobOk">${_t('Sluiten')}</button></div>`);
   const $ = (id) => m.querySelector('#' + id);
   const apply = () => { settings.mob = { scale: +$('mobScale').value, opacity: +$('mobOpacity').value, swap: $('mobSwap').checked, mode: $('mobMode').value, haptics: $('mobHap').checked }; saveSettings(); mountMobileControls(ui, game); };
   for (const id of ['mobScale', 'mobOpacity', 'mobSwap', 'mobMode', 'mobHap']) $(id).addEventListener('change', apply);
+  $('mobProf').addEventListener('change', () => { settings.profile = $('mobProf').value; saveSettings(); try { game.r?.applyProfile?.(); } catch (e) { /* volgende rit */ } ui.toast?.(_t('Beeldkwaliteit aangepast – texturen en zichtafstand volledig vanaf de volgende rit'), 'good'); });
+  $('mobEco').addEventListener('change', () => { settings.energySaver = $('mobEco').value; saveSettings(); });
   const fs = $('mobFull'); if (fs) fs.onclick = () => { if (document.fullscreenElement) document.exitFullscreen?.(); else document.documentElement.requestFullscreen({ navigationUI: 'hide' }).catch(() => {}); };
   $('mobReset').onclick = () => { settings.mob = { ...MOB_DEFAULTS }; saveSettings(); ui.closeModal(); game.paused = was; mountMobileControls(ui, game); };
   $('mobOk').onclick = () => { ui.closeModal(); game.paused = was; };

@@ -27,3 +27,13 @@ test('startscript: --lan zonder certificaat weigert (geen onbeveiligde wifi-toeg
   const r = await new Promise(ok => { const c = spawn(process.execPath, ['tools/testbuild/serve-test.mjs', '--lan'], { stdio: ['ignore', 'pipe', 'pipe'] }); let e = ''; c.stderr.on('data', d => e += d); c.on('exit', code => ok({ code, e })); });
   assert.equal(r.code, 2); assert.match(r.e, /certificaat/);
 });
+test('--bind: alleen privé-/Tailscale-adressen, met certificaat; nooit publiek', async () => {
+  const { args, privateAddr } = await import('../tools/testbuild/serve-test.mjs');
+  for (const ip of ['100.101.102.103', '192.168.1.20', '10.0.0.5', '172.20.1.1', '127.0.0.1', 'fd7a:115c:a1e0::1']) assert.ok(privateAddr(ip), ip);
+  for (const ip of ['0.0.0.0', '8.8.8.8', '100.128.0.1', '172.32.0.1', '81.2.3.4', '2a02::1', '300.1.1.1', '']) assert.ok(!privateAddr(ip), ip);
+  assert.throws(() => args(['--bind', '81.2.3.4', '--cert', 'c', '--key', 'k']), /publiek/);
+  assert.throws(() => args(['--bind', '100.101.102.103']), /certificaat/);
+  assert.throws(() => args(['--bind', '100.101.102.103', '--lan', '--cert', 'c', '--key', 'k']), /samen/);
+  assert.equal(args(['--bind', '100.101.102.103', '--cert', 'c', '--key', 'k']).bind, '100.101.102.103');
+  assert.equal(args(['--port', '8102']).bind, null);
+});

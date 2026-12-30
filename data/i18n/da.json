@@ -819,5 +819,6 @@
  "dh.tailwind": "medvind",
  "dh.crosswind": "sidevind",
  "dh.simulated": "simuleret",
- "prof.mobileHD": "Mobil HD – skarp (nyere smartphones)"
+ "prof.mobileHD": "Mobil HD – skarp (nyere smartphones)",
+ "prof.mobileUltra": "Ultra Mobil – 60 FPS hvor muligt (hurtigste smartphones)"
 }

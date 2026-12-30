@@ -925,5 +925,6 @@
  "walk.nav": "🧭 Zum Bahnsteig",
  "ui.rotate": "↻ Drehen Sie Ihr Gerät ins Querformat für den Führerstand",
  "menu.bench": "Benchmark",
- "prof.mobileHD": "Mobil HD – scharf (aktuelle Smartphones)"
+ "prof.mobileHD": "Mobil HD – scharf (aktuelle Smartphones)",
+ "prof.mobileUltra": "Ultra Mobil – 60 FPS wo möglich (schnellste Smartphones)"
 }
