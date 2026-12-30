@@ -1,0 +1,68 @@
+{
+ "version": "10.1.0",
+ "renderer": "webgpu",
+ "profile": "low",
+ "phases": {
+  "ctxloss": {
+   "backend": "webgpu",
+   "simulatedLoss": true,
+   "rebuildMs": 16826,
+   "sameGame": false,
+   "running": true,
+   "backendNow": "webgpu",
+   "recovered": {
+    "why": "webgpu-device-lost",
+    "at": 39156,
+    "ok": true,
+    "n": 1,
+    "done": 67739
+   },
+   "ms": 28858,
+   "frames": 1978,
+   "p50": 9,
+   "p95": 18,
+   "max": 7287,
+   "hitches": 2,
+   "hitchThresholdMs": 1000,
+   "after": {
+    "framesIn4s": 224,
+    "running": true
+   },
+   "mem0": {
+    "heapMB": 497,
+    "geometries": 613,
+    "textures": 140,
+    "programs": null,
+    "sceneObjs": 4458
+   },
+   "mem1": {
+    "heapMB": 497,
+    "geometries": 603,
+    "textures": 137,
+    "programs": null,
+    "sceneObjs": 4458
+   },
+   "errors": []
+  }
+ },
+ "memStart": {
+  "heapMB": 497,
+  "geometries": 613,
+  "textures": 140,
+  "programs": null,
+  "sceneObjs": 4458
+ },
+ "memEnd": {
+  "heapMB": 497,
+  "geometries": 603,
+  "textures": 137,
+  "programs": null,
+  "sceneObjs": 4458
+ },
+ "final": {
+  "framesIn4s": 218,
+  "running": true
+ },
+ "pageErrors": [],
+ "pageErrorCount": 0
+}

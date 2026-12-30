@@ -48,22 +48,35 @@ test('shaders worden vóór het einde van het laadscherm voorbereid, ook voor ve
 
 // 10.2: constant aantal lichten (geen hercompilatie bij camerawissel cabine ↔ buiten)
 import * as THREE from 'three';
-import { createStableLights, effVisible } from '../src/rendering/stableLights.js';
+import { createStableLights, effVisible, MAX_KEEP } from '../src/rendering/stableLights.js';
 const mk = (T) => (T === 'Group' ? new THREE.Group() : T === 'SpotLight' ? new THREE.SpotLight(0xffffff, 0) : new THREE.PointLight(0xffffff, 0));
 const countVis = (scene) => { const c = { PointLight: 0, SpotLight: 0 }; scene.traverseVisible((o) => { if (c[o.type] != null) c[o.type]++; }); return c; };
-test('stabiele lichten: cabine verbergen laat het aantal zichtbare punt-/spotlichten gelijk (plaatsvervangers, intensiteit 0)', () => {
-  const scene = new THREE.Scene(); const head = new THREE.SpotLight(0xffffff, 1); scene.add(head); const cab = new THREE.Group(); scene.add(cab);
-  for (let i = 0; i < 3; i++) cab.add(new THREE.PointLight(0xffffff, 1)); cab.add(new THREE.SpotLight(0xffffff, 1));
-  const SL = createStableLights(scene, mk); SL.update(true); const before = countVis(scene); assert.deepEqual(before, { PointLight: 3, SpotLight: 2 });
-  cab.visible = false; SL.update(); assert.deepEqual(countVis(scene), before, 'zelfde telling met verborgen cabine'); assert.equal(SL.placeholders, 4);
-  scene.traverseVisible((o) => { if (o.userData.rwPlaceholder) assert.equal(o.intensity, 0); });
-  cab.visible = true; SL.update(); assert.deepEqual(countVis(scene), before, 'terug in de cabine: geen plaatsvervangers'); assert.equal(SL.placeholders, 0);
+// wat de renderer als lichtlijst ziet (WebGL projectObject / WebGPU project): zichtbaar én op een laag van de camera
+const seen = (scene, cam = new THREE.PerspectiveCamera()) => { const out = []; scene.traverseVisible((o) => { if (o.isLight && o.layers.test(cam.layers)) out.push(o); }); return out.sort((a, b) => a.id - b.id); };
+test('stabiele lichten: de renderer ziet altijd dezelfde lichtobjecten (ids, volgorde) – ook onder WebGPU geen nieuwe shaders bij cabine verbergen', () => {
+  const scene = new THREE.Scene(); const head = new THREE.SpotLight(0xffffff, 1); head.castShadow = true; scene.add(head); const cab = new THREE.Group(); cab.position.set(10, 2, -5); scene.add(cab);
+  const lamps = []; for (let i = 0; i < 3; i++) { const L = new THREE.PointLight(0xffeedd, 2 + i, 12, 2); L.position.set(i, 1, 0); cab.add(L); lamps.push(L); } const desk = new THREE.SpotLight(0x88aaff, 3, 6, 0.5, 0.3, 1); desk.position.set(0, 1.5, 0); desk.target.position.set(0, 0, 1); cab.add(desk, desk.target);
+  scene.updateMatrixWorld(true); const SL = createStableLights(scene, mk); SL.update(true);
+  const ids0 = seen(scene).map(o => o.id); assert.equal(ids0.length, 5, 'zon/koplamp met schaduw + 3 punt + 1 spot');
+  assert.ok(lamps.every(L => !L.layers.test(new THREE.PerspectiveCamera().layers)), 'echte cabinelichten buiten de lichtlijst (eigen laag)');
+  assert.ok(head.layers.test(new THREE.PerspectiveCamera().layers), 'lichten met schaduw blijven ongemoeid');
+  const pool = seen(scene).filter(o => o.userData.rwPlaceholder); assert.equal(pool.length, 4);
+  const p0 = pool.find(o => o.isPointLight && o.intensity === 2); assert.ok(p0, 'pool neemt intensiteit over'); assert.equal(p0.distance, 12); assert.equal(p0.decay, 2); assert.equal(p0.color.getHex(), 0xffeedd);
+  assert.deepEqual(p0.position.toArray(), [10, 3, -5], 'wereldpositie van de bron');
+  const ps = pool.find(o => o.isSpotLight); assert.equal(ps.angle, 0.5); assert.equal(ps.penumbra, 0.3); assert.equal(ps.intensity, 3); assert.deepEqual(ps.target.position.toArray(), [10, 2, -4]);
+  cab.position.x = 20; cab.visible = false; SL.update(); assert.deepEqual(seen(scene).map(o => o.id), ids0, 'cabine verborgen: zelfde objecten, zelfde volgorde');
+  assert.ok(pool.every(o => o.intensity === 0), 'verborgen bron → intensiteit 0'); assert.equal(SL.placeholders, 4);
+  cab.visible = true; SL.update(); assert.deepEqual(seen(scene).map(o => o.id), ids0); assert.equal(pool.find(o => o.isPointLight && o.intensity === 2).position.x, 20, 'positie volgt de bron zonder beeld vertraging'); assert.equal(SL.placeholders, 0);
 });
-test('stabiele lichten: lichten met schaduw tellen niet mee; begrensd; effVisible volgt de ouders', () => {
+test('stabiele lichten: pool groeit eenmalig met nieuwe lichten, krimpt nooit; effVisible volgt de ouders; begrensd (overschot blijft echt)', () => {
   const scene = new THREE.Scene(); const g = new THREE.Group(); scene.add(g); const L = new THREE.PointLight(); g.add(L);
-  assert.equal(effVisible(L, scene), true); g.visible = false; assert.equal(effVisible(L, scene), false);
-  const sh = new THREE.PointLight(); sh.castShadow = true; scene.add(sh); const many = new THREE.Group(); scene.add(many); for (let i = 0; i < 10; i++) many.add(new THREE.PointLight());
-  const SL = createStableLights(scene, mk); SL.update(true); assert.equal(SL.hw.PointLight, 6); many.visible = false; SL.update(); assert.ok(SL.placeholders <= 6);
+  assert.equal(effVisible(L, scene), true); g.visible = false; assert.equal(effVisible(L, scene), false); g.visible = true;
+  const SL = createStableLights(scene, mk); SL.update(true); assert.equal(SL.hw.PointLight, 1);
+  const extra = new THREE.Group(); scene.add(extra); for (let i = 0; i < 3; i++) extra.add(new THREE.PointLight()); SL.update(true); assert.equal(SL.hw.PointLight, 4);
+  const ids = seen(scene).map(o => o.id); extra.visible = false; SL.update(true); assert.equal(SL.hw.PointLight, 4); assert.deepEqual(seen(scene).map(o => o.id), ids);
+  const many = new THREE.Group(); scene.add(many); for (let i = 0; i < MAX_KEEP + 5; i++) many.add(new THREE.PointLight(0xffffff, 1)); SL.update(true);
+  assert.equal(SL.hw.PointLight, MAX_KEEP); const vis = seen(scene).filter(o => o.isPointLight); assert.equal(vis.filter(o => o.userData.rwPlaceholder).length, MAX_KEEP);
+  assert.equal(vis.filter(o => !o.userData.rwPlaceholder).length, 1 + 0 + MAX_KEEP + 5 - MAX_KEEP, 'wat niet in de pool past, wordt gewoon zelf getekend (geen licht verdwijnt)');
 });
 
 // 10.2: afstandsgrens voor fijne details (dwarsliggers)

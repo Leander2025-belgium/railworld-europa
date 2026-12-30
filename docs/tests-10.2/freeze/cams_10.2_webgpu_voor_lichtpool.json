@@ -1,0 +1,109 @@
+{
+ "version": "10.1.0",
+ "renderer": "webgpu",
+ "profile": "low",
+ "phases": {
+  "cams": {
+   "switches": 500,
+   "switchToFrameP50": 16,
+   "switchToFrameP95": 39,
+   "switchToFrameMax": 2767,
+   "firstSwitches": [
+    21,
+    32,
+    28,
+    8,
+    11,
+    18,
+    120,
+    6,
+    878
+   ],
+   "worst": [
+    [
+     9,
+     "cab",
+     2767,
+     0
+    ],
+    [
+     8,
+     "photo",
+     878,
+     48
+    ],
+    [
+     6,
+     "cinematic",
+     120,
+     0
+    ],
+    [
+     10,
+     "chase",
+     98,
+     0
+    ],
+    [
+     78,
+     "cinematic",
+     89,
+     0
+    ],
+    [
+     15,
+     "cinematic",
+     66,
+     0
+    ]
+   ],
+   "newPipelines": 48,
+   "ms": 13398,
+   "frames": 498,
+   "p50": 17,
+   "p95": 43,
+   "max": 2766,
+   "hitches": 1,
+   "hitchThresholdMs": 1000,
+   "after": {
+    "framesIn4s": 218,
+    "running": true
+   },
+   "mem0": {
+    "heapMB": 391,
+    "geometries": 613,
+    "textures": 140,
+    "programs": null,
+    "sceneObjs": 4450
+   },
+   "mem1": {
+    "heapMB": 391,
+    "geometries": 699,
+    "textures": 154,
+    "programs": null,
+    "sceneObjs": 4456
+   },
+   "errors": []
+  }
+ },
+ "memStart": {
+  "heapMB": 391,
+  "geometries": 613,
+  "textures": 140,
+  "programs": null,
+  "sceneObjs": 4450
+ },
+ "memEnd": {
+  "heapMB": 391,
+  "geometries": 699,
+  "textures": 154,
+  "programs": null,
+  "sceneObjs": 4456
+ },
+ "final": {
+  "framesIn4s": 226,
+  "running": true
+ },
+ "pageErrors": [],
+ "pageErrorCount": 0
+}

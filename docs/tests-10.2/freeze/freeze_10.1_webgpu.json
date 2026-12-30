@@ -1,0 +1,386 @@
+{
+ "version": "10.1.0",
+ "renderer": "webgpu",
+ "profile": "low",
+ "phases": {
+  "cams": {
+   "switches": 500,
+   "switchToFrameP50": 16,
+   "switchToFrameP95": 29,
+   "switchToFrameMax": 832,
+   "firstSwitches": [
+    63,
+    43,
+    16,
+    14,
+    12,
+    16,
+    29,
+    5,
+    23
+   ],
+   "worst": [
+    [
+     121,
+     "trackside",
+     832,
+     0,
+     0,
+     0,
+     []
+    ],
+    [
+     35,
+     "photo",
+     778,
+     56,
+     94,
+     630,
+     [
+      [
+       22,
+       "Mesh<chunk5<Scene",
+       "MeshStandardNodeMaterial",
+       "beeld"
+      ],
+      [
+       22,
+       "osm<chunk9<Scene",
+       "MeshStandardNodeMaterial",
+       "beeld"
+      ],
+      [
+       21,
+       "trees<chunk4<Scene",
+       "MeshStandardNodeMaterial",
+       "beeld"
+      ],
+      [
+       19,
+       "Mesh<Scene",
+       "MeshStandardMaterial",
+       "beeld"
+      ],
+      [
+       17,
+       "Mesh<Group<glb<Group",
+       "MeshStandardMaterial",
+       "beeld"
+      ],
+      [
+       13,
+       "Mesh<Group<Scene",
+       "MeshStandardNodeMaterial",
+       "beeld"
+      ],
+      [
+       11,
+       "Mesh<chunk6<Scene",
+       "MeshStandardNodeMaterial",
+       "beeld"
+      ],
+      [
+       10,
+       "Mesh<chunk2<Scene",
+       "MeshStandardNodeMaterial",
+       "beeld"
+      ]
+     ]
+    ],
+    [
+     204,
+     "cinematic",
+     117,
+     0,
+     0,
+     0,
+     []
+    ],
+    [
+     195,
+     "cinematic",
+     86,
+     0,
+     0,
+     0,
+     []
+    ],
+    [
+     0,
+     "cab",
+     63,
+     0,
+     0,
+     0,
+     []
+    ],
+    [
+     255,
+     "drone",
+     62,
+     0,
+     0,
+     0,
+     []
+    ]
+   ],
+   "newPipelines": 56,
+   "ms": 9067,
+   "frames": 439,
+   "p50": 17,
+   "p95": 26,
+   "max": 831,
+   "hitches": 0,
+   "hitchThresholdMs": 1000,
+   "after": {
+    "framesIn4s": 139,
+    "running": true
+   },
+   "mem0": {
+    "heapMB": 368,
+    "geometries": 608,
+    "textures": 122,
+    "programs": null,
+    "sceneObjs": 4395
+   },
+   "mem1": {
+    "heapMB": 368,
+    "geometries": 731,
+    "textures": 130,
+    "programs": null,
+    "sceneObjs": 4395
+   },
+   "errors": []
+  },
+  "phone": {
+   "opens": 20,
+   "ms": 10291,
+   "frames": 568,
+   "p50": 17,
+   "p95": 28,
+   "max": 265,
+   "hitches": 0,
+   "hitchThresholdMs": 1000,
+   "after": {
+    "framesIn4s": 226,
+    "running": true
+   },
+   "mem0": {
+    "heapMB": 368,
+    "geometries": 731,
+    "textures": 130,
+    "programs": null,
+    "sceneObjs": 4395
+   },
+   "mem1": {
+    "heapMB": 368,
+    "geometries": 731,
+    "textures": 130,
+    "programs": null,
+    "sceneObjs": 4395
+   },
+   "errors": []
+  },
+  "walk": {
+   "toggles": 10,
+   "walkingAtEnd": false,
+   "cam": "cab",
+   "ms": 16559,
+   "frames": 931,
+   "p50": 17,
+   "p95": 36,
+   "max": 78,
+   "hitches": 0,
+   "hitchThresholdMs": 1000,
+   "after": {
+    "framesIn4s": 217,
+    "running": true
+   },
+   "mem0": {
+    "heapMB": 368,
+    "geometries": 731,
+    "textures": 130,
+    "programs": null,
+    "sceneObjs": 4395
+   },
+   "mem1": {
+    "heapMB": 368,
+    "geometries": 731,
+    "textures": 130,
+    "programs": null,
+    "sceneObjs": 4395
+   },
+   "errors": []
+  },
+  "profile": {
+   "changes": 12,
+   "ms": 18271,
+   "frames": 561,
+   "p50": 17,
+   "p95": 53,
+   "max": 2545,
+   "hitches": 2,
+   "hitchThresholdMs": 1000,
+   "after": {
+    "framesIn4s": 214,
+    "running": true
+   },
+   "mem0": {
+    "heapMB": 368,
+    "geometries": 731,
+    "textures": 130,
+    "programs": null,
+    "sceneObjs": 4395
+   },
+   "mem1": {
+    "heapMB": 368,
+    "geometries": 880,
+    "textures": 137,
+    "programs": null,
+    "sceneObjs": 4597
+   },
+   "errors": []
+  },
+  "hidden": {
+   "cycles": 10,
+   "ms": 30171,
+   "frames": 847,
+   "p50": 17,
+   "p95": 38,
+   "max": 1624,
+   "hitches": 9,
+   "hitchThresholdMs": 1000,
+   "after": {
+    "framesIn4s": 219,
+    "running": true
+   },
+   "mem0": {
+    "heapMB": 368,
+    "geometries": 880,
+    "textures": 137,
+    "programs": null,
+    "sceneObjs": 4597
+   },
+   "mem1": {
+    "heapMB": 368,
+    "geometries": 880,
+    "textures": 139,
+    "programs": null,
+    "sceneObjs": 4597
+   },
+   "errors": []
+  },
+  "rotate": {
+   "rotations": 10,
+   "ms": 15371,
+   "frames": 844,
+   "p50": 17,
+   "p95": 37,
+   "max": 81,
+   "hitches": 0,
+   "hitchThresholdMs": 1000,
+   "after": {
+    "framesIn4s": 226,
+    "running": true
+   },
+   "mem0": {
+    "heapMB": 368,
+    "geometries": 880,
+    "textures": 139,
+    "programs": null,
+    "sceneObjs": 4597
+   },
+   "mem1": {
+    "heapMB": 368,
+    "geometries": 880,
+    "textures": 139,
+    "programs": null,
+    "sceneObjs": 4597
+   },
+   "errors": []
+  },
+  "offline": {
+   "offlineS": 20,
+   "ms": 23028,
+   "frames": 1288,
+   "p50": 17,
+   "p95": 37,
+   "max": 123,
+   "hitches": 0,
+   "hitchThresholdMs": 1000,
+   "after": {
+    "framesIn4s": 221,
+    "running": true
+   },
+   "mem0": {
+    "heapMB": 368,
+    "geometries": 880,
+    "textures": 139,
+    "programs": null,
+    "sceneObjs": 4597
+   },
+   "mem1": {
+    "heapMB": 368,
+    "geometries": 880,
+    "textures": 139,
+    "programs": null,
+    "sceneObjs": 4597
+   },
+   "errors": []
+  },
+  "ctxloss": {
+   "backend": "webgpu",
+   "simulatedLoss": true,
+   "sameGame": true,
+   "running": true,
+   "backendNow": "webgpu",
+   "recovered": null,
+   "ms": 12020,
+   "frames": 708,
+   "p50": 17,
+   "p95": 33,
+   "max": 258,
+   "hitches": 0,
+   "hitchThresholdMs": 1000,
+   "after": {
+    "framesIn4s": 240,
+    "running": true
+   },
+   "mem0": {
+    "heapMB": 368,
+    "geometries": 880,
+    "textures": 139,
+    "programs": null,
+    "sceneObjs": 4597
+   },
+   "mem1": {
+    "heapMB": 368,
+    "geometries": 880,
+    "textures": 139,
+    "programs": null,
+    "sceneObjs": 4597
+   },
+   "errors": []
+  }
+ },
+ "memStart": {
+  "heapMB": 368,
+  "geometries": 608,
+  "textures": 122,
+  "programs": null,
+  "sceneObjs": 4395
+ },
+ "memEnd": {
+  "heapMB": 368,
+  "geometries": 880,
+  "textures": 139,
+  "programs": null,
+  "sceneObjs": 4597
+ },
+ "final": {
+  "framesIn4s": 240,
+  "running": true
+ },
+ "pageErrors": [],
+ "pageErrorCount": 0
+}

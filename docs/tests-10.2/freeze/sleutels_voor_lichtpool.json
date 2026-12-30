@@ -1,0 +1,654 @@
+{
+ "pwLights": [
+  "183536:5771950758541051:HDS0A0S0P0PP0",
+  "830:6398047290335281:",
+  "19687:5771950758541051:HDS0A0S0P0PP0"
+ ],
+ "swLights": [
+  "19687:6306964815929879:HDS0A0Pp0Pp0Pp0Sp0"
+ ],
+ "pwCalls": 1072,
+ "pwUnique": 222,
+ "swNew": 86,
+ "samples": [
+  {
+   "path": "Mesh<Scene",
+   "mt": "MeshBasicNodeMaterial",
+   "ms": 8,
+   "inst": false,
+   "ic": false,
+   "cnt": 1,
+   "shadow": false,
+   "own": true,
+   "inPw": true,
+   "sameDyn": false,
+   "d": [
+    "8372666674152053",
+    "8372666674152053"
+   ]
+  },
+  {
+   "path": "city<city:oostende:zee<Scene",
+   "mt": "MeshStandardMaterial",
+   "ms": 7,
+   "inst": false,
+   "ic": false,
+   "cnt": 1,
+   "shadow": false,
+   "own": true,
+   "inPw": true,
+   "sameDyn": false,
+   "d": [
+    "6085070341228824",
+    "6085070341228824"
+   ]
+  },
+  {
+   "path": "sleepers<chunk3<Scene",
+   "mt": "MeshStandardMaterial",
+   "ms": 7,
+   "inst": true,
+   "ic": false,
+   "cnt": 500,
+   "shadow": false,
+   "own": true,
+   "inPw": true,
+   "sameDyn": false,
+   "d": [
+    "773202137375725",
+    "773202137375725"
+   ]
+  },
+  {
+   "path": "sleepers<chunk3<Scene",
+   "mt": "MeshStandardNodeMaterial",
+   "ms": 19,
+   "inst": true,
+   "ic": false,
+   "cnt": 500,
+   "shadow": false,
+   "own": true,
+   "inPw": true,
+   "sameDyn": false,
+   "d": [
+    "405559662128310",
+    "405559662128310"
+   ]
+  },
+  {
+   "path": "Cesium_Man<Armature<Z_UP<Group",
+   "mt": "MeshStandardMaterial",
+   "ms": 7,
+   "inst": false,
+   "ic": false,
+   "cnt": 1,
+   "shadow": false,
+   "own": true,
+   "inPw": true,
+   "sameDyn": false,
+   "d": [
+    "6491482245587367",
+    "6491482245587367"
+   ]
+  },
+  {
+   "path": "city<city:1:oostende:-156,-62<Scene",
+   "mt": "MeshStandardMaterial",
+   "ms": 6,
+   "inst": false,
+   "ic": false,
+   "cnt": 1,
+   "shadow": false,
+   "own": true,
+   "inPw": true,
+   "sameDyn": false,
+   "d": [
+    "7138777016038934",
+    "7138777016038934"
+   ]
+  },
+  {
+   "path": "Mesh<Group<Scene",
+   "mt": "MeshStandardMaterial",
+   "ms": 6,
+   "inst": false,
+   "ic": false,
+   "cnt": 1,
+   "shadow": false,
+   "own": true,
+   "inPw": true,
+   "sameDyn": false,
+   "d": [
+    "6050850036066670",
+    "6050850036066670"
+   ]
+  },
+  {
+   "path": "Mesh<Group<Scene",
+   "mt": "MeshStandardMaterial",
+   "ms": 7,
+   "inst": false,
+   "ic": false,
+   "cnt": 1,
+   "shadow": false,
+   "own": true,
+   "inPw": true,
+   "sameDyn": false,
+   "d": [
+    "4329515508919204",
+    "4329515508919204"
+   ]
+  },
+  {
+   "path": "Mesh<Group<LOD<Group",
+   "mt": "MeshStandardMaterial",
+   "ms": 6,
+   "inst": true,
+   "ic": false,
+   "cnt": 8,
+   "shadow": false,
+   "own": true,
+   "inPw": true,
+   "sameDyn": false,
+   "d": [
+    "887619946288948",
+    "887619946288948"
+   ]
+  },
+  {
+   "path": "Mesh<Group<Scene",
+   "mt": "MeshStandardNodeMaterial",
+   "ms": 9,
+   "inst": false,
+   "ic": false,
+   "cnt": 1,
+   "shadow": false,
+   "own": true,
+   "inPw": true,
+   "sameDyn": false,
+   "d": [
+    "3682860669899854",
+    "3682860669899854"
+   ]
+  },
+  {
+   "path": "Mesh<Group<Scene",
+   "mt": "MeshStandardNodeMaterial",
+   "ms": 10,
+   "inst": false,
+   "ic": false,
+   "cnt": 1,
+   "shadow": false,
+   "own": true,
+   "inPw": true,
+   "sameDyn": false,
+   "d": [
+    "8777774674058948",
+    "8777774674058948"
+   ]
+  },
+  {
+   "path": "Mesh<Group<Scene",
+   "mt": "MeshStandardNodeMaterial",
+   "ms": 10,
+   "inst": false,
+   "ic": false,
+   "cnt": 1,
+   "shadow": false,
+   "own": true,
+   "inPw": true,
+   "sameDyn": false,
+   "d": [
+    "2063459720155673",
+    "2063459720155673"
+   ]
+  },
+  {
+   "path": "Mesh<chunk3<Scene",
+   "mt": "MeshStandardNodeMaterial",
+   "ms": 11,
+   "inst": false,
+   "ic": false,
+   "cnt": 1,
+   "shadow": false,
+   "own": true,
+   "inPw": true,
+   "sameDyn": false,
+   "d": [
+    "5389184003891102",
+    "5389184003891102"
+   ]
+  },
+  {
+   "path": "Mesh<Group<Scene",
+   "mt": "MeshStandardMaterial",
+   "ms": 6,
+   "inst": false,
+   "ic": false,
+   "cnt": 1,
+   "shadow": false,
+   "own": true,
+   "inPw": true,
+   "sameDyn": false,
+   "d": [
+    "8283450807192708",
+    "8283450807192708"
+   ]
+  },
+  {
+   "path": "Mesh<chunk3<Scene",
+   "mt": "MeshStandardNodeMaterial",
+   "ms": 21,
+   "inst": false,
+   "ic": false,
+   "cnt": 1,
+   "shadow": false,
+   "own": true,
+   "inPw": true,
+   "sameDyn": false,
+   "d": [
+    "2135069329295958",
+    "2135069329295958"
+   ]
+  },
+  {
+   "path": "Mesh<chunk3<Scene",
+   "mt": "MeshStandardNodeMaterial",
+   "ms": 9,
+   "inst": false,
+   "ic": false,
+   "cnt": 1,
+   "shadow": false,
+   "own": true,
+   "inPw": true,
+   "sameDyn": false,
+   "d": [
+    "7888378485936589",
+    "7888378485936589"
+   ]
+  },
+  {
+   "path": "Mesh<chunk3<Scene",
+   "mt": "MeshStandardMaterial",
+   "ms": 6,
+   "inst": false,
+   "ic": false,
+   "cnt": 1,
+   "shadow": false,
+   "own": true,
+   "inPw": true,
+   "sameDyn": false,
+   "d": [
+    "7218685733610276",
+    "7218685733610276"
+   ]
+  },
+  {
+   "path": "catenaryLines<catenaryLinesLOD<chunk3<Scene",
+   "mt": "LineBasicMaterial",
+   "ms": 2,
+   "inst": false,
+   "ic": false,
+   "shadow": false,
+   "own": true,
+   "inPw": true,
+   "sameDyn": false,
+   "d": [
+    "3884118627995389",
+    "3884118627995389"
+   ]
+  },
+  {
+   "path": "Mesh<Group<glb<Group",
+   "mt": "MeshStandardMaterial",
+   "ms": 6,
+   "inst": false,
+   "ic": false,
+   "cnt": 1,
+   "shadow": false,
+   "own": true,
+   "inPw": true,
+   "sameDyn": false,
+   "d": [
+    "7265128224946485",
+    "7265128224946485"
+   ]
+  },
+  {
+   "path": "Mesh<Group<glb<Group",
+   "mt": "MeshPhysicalNodeMaterial",
+   "ms": 9,
+   "inst": false,
+   "ic": false,
+   "cnt": 1,
+   "shadow": false,
+   "own": true,
+   "inPw": true,
+   "sameDyn": false,
+   "d": [
+    "8107053014674524",
+    "8107053014674524"
+   ]
+  },
+  {
+   "path": "Mesh<Group<glb<Group",
+   "mt": "MeshStandardNodeMaterial",
+   "ms": 7,
+   "inst": false,
+   "ic": false,
+   "cnt": 1,
+   "shadow": false,
+   "own": true,
+   "inPw": false,
+   "sameDyn": false,
+   "d": [
+    "8571041873174809",
+    "8552765714015704"
+   ]
+  },
+  {
+   "path": "Mesh<Group<glb<Group",
+   "mt": "MeshStandardNodeMaterial",
+   "ms": 6,
+   "inst": false,
+   "ic": false,
+   "cnt": 1,
+   "shadow": false,
+   "own": true,
+   "inPw": true,
+   "sameDyn": false,
+   "d": [
+    "5243808803521498",
+    "5243808803521498"
+   ]
+  },
+  {
+   "path": "Mesh<Group<glb<Group",
+   "mt": "MeshStandardMaterial",
+   "ms": 7,
+   "inst": false,
+   "ic": false,
+   "cnt": 1,
+   "shadow": false,
+   "own": true,
+   "inPw": true,
+   "sameDyn": false,
+   "d": [
+    "7746527006774431",
+    "7746527006774431"
+   ]
+  },
+  {
+   "path": "city<city:1:oostende:-159,-62<Scene",
+   "mt": "MeshStandardMaterial",
+   "ms": 6,
+   "inst": false,
+   "ic": false,
+   "cnt": 1,
+   "shadow": false,
+   "own": true,
+   "inPw": true,
+   "sameDyn": false,
+   "d": [
+    "496840946022141",
+    "496840946022141"
+   ]
+  },
+  {
+   "path": "Mesh<Scene",
+   "mt": "MeshStandardMaterial",
+   "ms": 7,
+   "inst": false,
+   "ic": false,
+   "cnt": 1,
+   "shadow": false,
+   "own": true,
+   "inPw": true,
+   "sameDyn": false,
+   "d": [
+    "285611709783777",
+    "285611709783777"
+   ]
+  },
+  {
+   "path": "Mesh<Scene",
+   "mt": "MeshStandardMaterial",
+   "ms": 6,
+   "inst": true,
+   "ic": false,
+   "cnt": 0,
+   "shadow": false,
+   "own": true,
+   "inPw": true,
+   "sameDyn": false,
+   "d": [
+    "1229542347748529",
+    "1229542347748529"
+   ]
+  },
+  {
+   "path": "crowdLo<Scene",
+   "mt": "MeshStandardMaterial",
+   "ms": 6,
+   "inst": true,
+   "ic": true,
+   "cnt": 1,
+   "shadow": false,
+   "own": true,
+   "inPw": true,
+   "sameDyn": false,
+   "d": [
+    "7859130759609615",
+    "7859130759609615"
+   ]
+  },
+  {
+   "path": "Mesh<Scene",
+   "mt": "MeshStandardMaterial",
+   "ms": 17,
+   "inst": true,
+   "ic": false,
+   "cnt": 0,
+   "shadow": false,
+   "own": true,
+   "inPw": true,
+   "sameDyn": false,
+   "d": [
+    "8783158446443392",
+    "8783158446443392"
+   ]
+  },
+  {
+   "path": "Mesh<Scene",
+   "mt": "MeshStandardMaterial",
+   "ms": 6,
+   "inst": true,
+   "ic": true,
+   "cnt": 20,
+   "shadow": false,
+   "own": true,
+   "inPw": true,
+   "sameDyn": false,
+   "d": [
+    "7572239442251563",
+    "7572239442251563"
+   ]
+  },
+  {
+   "path": "Mesh<Scene",
+   "mt": "MeshStandardMaterial",
+   "ms": 6,
+   "inst": true,
+   "ic": false,
+   "cnt": 20,
+   "shadow": false,
+   "own": true,
+   "inPw": true,
+   "sameDyn": false,
+   "d": [
+    "5907105807228429",
+    "5907105807228429"
+   ]
+  },
+  {
+   "path": "Mesh<Group<Group<train:IC 1814",
+   "mt": "MeshBasicMaterial",
+   "ms": 3,
+   "inst": false,
+   "ic": false,
+   "cnt": 1,
+   "shadow": false,
+   "own": true,
+   "inPw": true,
+   "sameDyn": false,
+   "d": [
+    "4197611945154695",
+    "4197611945154695"
+   ]
+  },
+  {
+   "path": "Mesh<Group<glb<Group",
+   "mt": "MeshStandardMaterial",
+   "ms": 6,
+   "inst": false,
+   "ic": false,
+   "cnt": 1,
+   "shadow": false,
+   "own": true,
+   "inPw": false,
+   "sameDyn": false,
+   "d": [
+    "6763831653804326",
+    "6706356443119532"
+   ]
+  },
+  {
+   "path": "Mesh<Group<chunk3<Scene",
+   "mt": "MeshBasicMaterial",
+   "ms": 3,
+   "inst": false,
+   "ic": false,
+   "cnt": 1,
+   "shadow": false,
+   "own": true,
+   "inPw": true,
+   "sameDyn": false,
+   "d": [
+    "2107291071617134",
+    "2107291071617134"
+   ]
+  },
+  {
+   "path": "Mesh<Group<chunk3<Scene",
+   "mt": "MeshStandardMaterial",
+   "ms": 6,
+   "inst": false,
+   "ic": false,
+   "cnt": 1,
+   "shadow": false,
+   "own": true,
+   "inPw": true,
+   "sameDyn": false,
+   "d": [
+    "8915931647256709",
+    "8915931647256709"
+   ]
+  },
+  {
+   "path": "Mesh<Group<chunk3<Scene",
+   "mt": "MeshStandardMaterial",
+   "ms": 6,
+   "inst": false,
+   "ic": false,
+   "cnt": 1,
+   "shadow": false,
+   "own": true,
+   "inPw": true,
+   "sameDyn": false,
+   "d": [
+    "5214054247128504",
+    "5214054247128504"
+   ]
+  },
+  {
+   "path": "Mesh<Group<chunk3<Scene",
+   "mt": "MeshStandardNodeMaterial",
+   "ms": 10,
+   "inst": false,
+   "ic": false,
+   "cnt": 1,
+   "shadow": false,
+   "own": true,
+   "inPw": true,
+   "sameDyn": false,
+   "d": [
+    "8793757997954993",
+    "8793757997954993"
+   ]
+  },
+  {
+   "path": "trees<chunk4<Scene",
+   "mt": "MeshStandardNodeMaterial",
+   "ms": 7,
+   "inst": true,
+   "ic": true,
+   "cnt": 3,
+   "shadow": false,
+   "own": true,
+   "inPw": true,
+   "sameDyn": false,
+   "d": [
+    "6410220857211617",
+    "6410220857211617"
+   ]
+  },
+  {
+   "path": "trees<chunk4<Scene",
+   "mt": "MeshStandardNodeMaterial",
+   "ms": 7,
+   "inst": true,
+   "ic": true,
+   "cnt": 1,
+   "shadow": false,
+   "own": true,
+   "inPw": true,
+   "sameDyn": false,
+   "d": [
+    "2215985242905334",
+    "2215985242905334"
+   ]
+  },
+  {
+   "path": "trees<chunk4<Scene",
+   "mt": "MeshStandardNodeMaterial",
+   "ms": 7,
+   "inst": true,
+   "ic": false,
+   "cnt": 3,
+   "shadow": false,
+   "own": true,
+   "inPw": true,
+   "sameDyn": false,
+   "d": [
+    "2941529851579689",
+    "2941529851579689"
+   ]
+  },
+  {
+   "path": "trees<chunk4<Scene",
+   "mt": "MeshStandardNodeMaterial",
+   "ms": 21,
+   "inst": true,
+   "ic": false,
+   "cnt": 1,
+   "shadow": false,
+   "own": true,
+   "inPw": true,
+   "sameDyn": false,
+   "d": [
+    "529519171135479",
+    "529519171135479"
+   ]
+  }
+ ]
+}
