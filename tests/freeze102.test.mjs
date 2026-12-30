@@ -65,3 +65,20 @@ test('stabiele lichten: lichten met schaduw tellen niet mee; begrensd; effVisibl
   const sh = new THREE.PointLight(); sh.castShadow = true; scene.add(sh); const many = new THREE.Group(); scene.add(many); for (let i = 0; i < 10; i++) many.add(new THREE.PointLight());
   const SL = createStableLights(scene, mk); SL.update(true); assert.equal(SL.hw.PointLight, 6); many.visible = false; SL.update(); assert.ok(SL.placeholders <= 6);
 });
+
+// 10.2: afstandsgrens voor fijne details (dwarsliggers)
+import { createDistCull } from '../src/rendering/distCull.js';
+test('distCull: verbergt voorbij de grens (rand van de omhullende bol), hysterese 10 %, profielfactor, afgebroken objecten vallen weg', () => {
+  const scene = new THREE.Scene(); const geo = new THREE.BoxGeometry(2, 2, 2); geo.computeBoundingSphere(); const m = new THREE.Mesh(geo); m.position.set(500, 0, 0); scene.add(m); scene.updateMatrixWorld(true);
+  const C = createDistCull(); C.add(m, 450); const cam = { x: 0, y: 0, z: 0 }; const r = geo.boundingSphere.radius;
+  C.update(cam); assert.equal(m.visible, false, '500 m - r > 450 m');
+  cam.x = 500 - 450 + r - 10; C.update(cam); assert.equal(m.visible, false, 'binnen de grens maar niet binnen de hysterese');
+  cam.x = 500 - 400; C.update(cam); assert.equal(m.visible, true);
+  cam.x = 500 - 440 - r; C.update(cam); assert.equal(m.visible, true, 'zichtbaar blijft zichtbaar tot de grens');
+  C.update({ x: 0, y: 0, z: 0 }, 1.2); assert.equal(m.visible, true, 'factor 1,2: grens 540 m');
+  scene.remove(m); C.update(cam); assert.equal(C.size, 0);
+});
+test('trackMesh: dwarsliggers in blokken met afstandsgrens', async () => {
+  const src = fs.readFileSync(new URL('../src/railway/trackMesh.js', import.meta.url), 'utf8');
+  assert.match(src, /SLEEPER_BLOCK/); assert.match(src, /DIST_CULL\.add\(m, SLEEPER_FAR\)/);
+});

@@ -1,5 +1,6 @@
 // Spoorinfrastructuur per chunk: ballastbed, dwarsliggers, rails, wissels, kabelgoten, bovenleiding,
 // seinen per land (Ks/Zs3 in DE, ÖBB, Signal L, NMBS, ProRail, SNCF-cible, Banedanmark), voorseinen, PZB-magneten/krokodillen/balises, Lf 6/Lf 7-borden, hectometerpaaltjes, geluidsschermen.
+import { DIST_CULL } from '../rendering/distCull.js';
 import { buildShadowProxies } from '../rendering/shadowProxy.js';
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
@@ -76,11 +77,17 @@ function sleeperGeo(hg) { // ligger B70-achtig (taps), onderlegplaten + Pandrol-
   const g0 = mergeGeometries(parts.filter(x => x[1] === 0).map(x => x[0])), g1 = mergeGeometries(parts.filter(x => x[1] === 1).map(x => x[0])); g0.userData.shared = g1.userData.shared = true;
   SLP = { key, g0, g1 }; return SLP;
 }
+// 10.2: dwarsliggers in blokken van ~150 m (250 stuks per spoor) i.p.v. één InstancedMesh per baanvak: frustum culling werkt per
+// blok, en voorbij SLEEPER_FAR (× profielfactor, zie renderer) worden blokken verborgen – daar is een ligger < 1 pixel breed en
+// gaf hij alleen flikkering (meting 10.1: 120 000 driehoeken per baanvak tot 1,6 km ver). Ballast en spoorstaven blijven.
+export const SLEEPER_FAR = 450, SLEEPER_BLOCK = 250;
 function sleepers3D(R, base, group, lats, s0, s1) {
   const G = sleeperGeo(R.halfGauge - 0.0325), n = Math.floor((s1 - s0) / 0.6); const M = new THREE.Matrix4(), Q = new THREE.Quaternion(), S = new THREE.Vector3(1, 1, 1), P = new THREE.Vector3(), up = new THREE.Vector3(0, 1, 0);
-  const a = new THREE.InstancedMesh(G.g0, mat('concrete'), n * lats.length), b = new THREE.InstancedMesh(G.g1, colorMat(0x1e1f21, 0.6, 0.4), n * lats.length); let k = 0;
-  for (const lt of lats) for (let i = 0; i < n; i++) { const s = s0 + (i + 0.5) * 0.6; const q = R.pos(s, lt, -0.27, {}); P.set(q.x - base.x, q.y, q.z - base.z); Q.setFromAxisAngle(up, R.heading(s)); M.compose(P, Q, S); a.setMatrixAt(k, M); b.setMatrixAt(k, M); k++; }
-  for (const m of [a, b]) { m.count = k; m.receiveShadow = true; m.castShadow = false; m.computeBoundingSphere(); group.add(m); }
+  const mA = mat('concrete'), mB = colorMat(0x1e1f21, 0.6, 0.4);
+  for (let b0 = 0; b0 < n; b0 += SLEEPER_BLOCK) { const b1 = Math.min(n, b0 + SLEEPER_BLOCK), cnt = (b1 - b0) * lats.length;
+    const a = new THREE.InstancedMesh(G.g0, mA, cnt), b = new THREE.InstancedMesh(G.g1, mB, cnt); let k = 0;
+    for (const lt of lats) for (let i = b0; i < b1; i++) { const s = s0 + (i + 0.5) * 0.6; const q = R.pos(s, lt, -0.27, {}); P.set(q.x - base.x, q.y, q.z - base.z); Q.setFromAxisAngle(up, R.heading(s)); M.compose(P, Q, S); a.setMatrixAt(k, M); b.setMatrixAt(k, M); k++; }
+    for (const m of [a, b]) { m.count = k; m.receiveShadow = true; m.castShadow = false; m.name = 'sleepers'; m.computeBoundingSphere(); group.add(m); DIST_CULL.add(m, SLEEPER_FAR); } }
 }
 // 9.4 F15: kopstations met een kopgebouw (Oostende, Antwerpen-Centraal, Frankfurt Hbf, ...): de routegeometrie loopt vaak nog
 // honderden meters door voorbij het kopgebouw (uitloop in de brongegevens). Daar ligt in werkelijkheid geen spoor: het spoor

@@ -1,6 +1,7 @@
 // Renderer: WebGL2 + HDR-pijplijn (MSAA-rendertarget, GTAO, bloom, SMAA, kleurcorrectie), lucht, zon, omgevingsbelichting.
 import * as THREE from 'three';
 import { createStableLights } from './stableLights.js';
+import { DIST_CULL } from './distCull.js';
 import { enableShadowLayer } from './shadowProxy.js';
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
@@ -318,9 +319,11 @@ export class Renderer {
   }
   // 10.2: constant aantal lichten per type (stableLights.js) – geen hercompilatie van materialen bij een camerawissel
   _lightMake(T) { return T === 'Group' ? new THREE.Group() : new THREE[T](0xffffff, 0); }
+  // 10.2: afstandsgrens voor fijne details (distCull.js); factor volgt de zichtafstand van het profiel (High = 1)
+  distCull() { const v = gfx().view || 6500; this.camera.updateMatrixWorld(); const c = this.camera.getWorldPosition(this._dcP || (this._dcP = new THREE.Vector3())); this.distHidden = DIST_CULL.update(c, Math.min(1.4, Math.max(0.55, v / 6500))); }
   stableLights() { const S = this._stableL || (this._stableL = createStableLights(this.scene, (T) => this._lightMake(T))); S.update(); return S; }
   render() {
-    this.stableLights();
+    this.stableLights(); this.distCull();
     { const I = this.renderer.info; I.autoReset = false; I.reset(); } // 9.0: draw calls/driehoeken over het hele frame (alle passes), niet alleen de laatste
     this.sky.position.copy(this.camera.position);
     if (this.phys) { this.camera.updateMatrixWorld(); this.renderSkyPass(); }

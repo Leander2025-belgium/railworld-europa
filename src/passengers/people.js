@@ -2,6 +2,8 @@
 import * as THREE from 'three';
 import { mulberry } from '../core/util.js';
 import { makeGLTFLoader } from '../rendering/gltf.js';
+import { gfx, settings } from '../core/settings.js';
+import { csmOn } from '../rendering/taa.js';
 
 // 10.0 Train Experience 5.0: lichaamsdelen uit Blender (tools/blender/people100.py, eigen werk CC0) met dezelfde draaipunten als
 // de procedurele delen hieronder; die blijven de terugval (tests zonder browser, laadfout). Handen zijn een apart instanced deel
@@ -29,6 +31,7 @@ function partGeos() {
   return { torso, head, hair, legL: leg, legR: leg, shinL: leg, shinR: leg, armL: arm, armR: arm, shoeL: shoe, shoeR: shoe, bag, suitcase, backpack, hand };
 }
 export class Crowd {
+  static SMALL = new Set(['hand', 'shoeL', 'shoeR', 'hair', 'bag', 'suitcase', 'backpack']);
   constructor(scene, cap = 900) {
     this.cap = cap; this.people = []; this.free = []; const G = partGeos(); this.G = G;
     const mat = (rough = 0.85) => new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: rough, metalness: 0 });
@@ -59,7 +62,12 @@ export class Crowd {
   remove(p) { const i = this.people.indexOf(p); if (i >= 0) this.people.splice(i, 1); }
   clear(filter) { this.people = filter ? this.people.filter(p => !filter(p)) : []; }
   // per frame: matrices opbouwen (alleen dichtbij de camera)
+  // 10.2: kleine delen (handen, schoenen, haar, tassen) zijn zonder CSM kleiner dan een schaduwkaartpixel (High: 240 m / 2048 =
+  // 11,7 cm) en dragen niets zichtbaars bij aan de schaduw, maar kostten per persoon honderden driehoeken in de schaduwpass.
+  // Met CSM (Ultra/Cinematic/Foto/Extreme: scherpe nabije cascade) blijft elk deel schaduw werpen.
+  shadowDetail(full) { if (this._shFull === full) return; this._shFull = full; for (const k of Object.keys(this.meshes)) this.meshes[k].castShadow = full || !Crowd.SMALL.has(k); }
   update(dt, cam, range = 220) {
+    if ((this.frame & 63) === 0) { let full = true; try { full = csmOn(gfx(), settings); } catch (e) { /* standaard: alles */ } this.shadowDetail(full); }
     const M = this.meshes, mm = this._m, pm = this._p, q = this._q, e = this._e, v = this._v, s = this._s, c = this._c;
     let n = 0; const r2 = range * range; this.frame++; const L = this.lod, n2 = L.near * L.near, m2 = L.mid * L.mid;
     // 9.8 Performance 4.0: kleur alleen schrijven wanneer een persoon een ander instance-slot krijgt (of zijn kleur wijzigt)

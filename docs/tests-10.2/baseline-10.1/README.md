@@ -12,7 +12,15 @@ Scenario's: zie `tests/e2e/bench102.cjs` (6 vaste scenario's, viewport 1100×640
 
 Samenvatting: `summary.txt`. Ruwe gegevens: `bench_webgl2.json`, `bench_webgpu.json`.
 
-Eerste bevindingen (oorzaken nog te onderzoeken, M2):
-- Menu bij herladen is 2–14× trager dan koud (WebGL2 3,1–7,0 s; WebGPU tot 23 s) – de cache maakt het nu trager i.p.v. sneller.
+Bevindingen:
+- **Menu bij herladen ná een rit** (bench: WebGL2 3,1–7,0 s, WebGPU tot 23 s) – onderzocht met `tests/e2e/menuprobe102.cjs` (map `menu/`):
+  koud 1,5 s; herladen zonder rit 1,5–1,7 s; herladen direct na een rit 13,4 s (WebGPU), waarvan ~12 s waarin zelfs het eerste
+  init-script van de nieuwe pagina nog niet draait. Na 20 s zonder renderen vóór het herladen: 1,46 s (WebGPU) / 1,38 s (WebGL2).
+  De wachttijd zit dus in het afbouwen van de GPU-werklast van de vorige pagina in Chromiums GPU-proces (softwarematige GPU,
+  vermoedelijk achterstallige pipelinecompilatie), niet in de menucode, de service worker, localStorage of een beforeunload-dialoog
+  (alle drie apart uitgesloten). Op echte hardware niet aantoonbaar met deze container; daarom geen 'oplossing' gebouwd.
+  Gevolg voor metingen: `menuR`/`startR` in `summary.txt` bevatten deze afbouwtijd en zijn geen betrouwbare maat voor de menutijd.
+- **WebGPU-FPS in deze container**: offscreen (`?gpuOffscreen`) met maximaal 1 beeld in uitvoering; de FPS zijn wel voltooide beelden,
+  maar van SwiftShader-WebGPU en niet vergelijkbaar met WebGL2 (ANGLE/SwiftShader) – alleen 10.1 ↔ 10.2 per renderer vergelijken.
 - WebGL2 telt 3,6–6,0 M driehoeken en 1150–1590 draw calls per beeld bij High (inclusief schaduwpassen).
 - 40–76 lange JS-taken (> 50 ms) in de meetperiode.

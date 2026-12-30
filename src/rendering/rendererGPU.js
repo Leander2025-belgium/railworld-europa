@@ -179,7 +179,7 @@ export class RendererGPU extends Renderer {
   dofComposer() { return null; }
   setDof(o) { this.dof = null; } // scherptediepte: alleen WebGL2
   render() {
-    this.stableLights(); // 10.2 (renderer.js)
+    this.stableLights(); this.distCull(); // 10.2 (renderer.js)
     this.sky.position.copy(this.camera.position);
     if ((this.frameN++ & 7) === 0 || this.conv.dirty) this.conv.sweep(this.scene); // eigen shaders → node materials (nieuwe chunks)
     this.conv.update();

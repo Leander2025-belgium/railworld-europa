@@ -1,6 +1,5 @@
-// 10.2: waar komt de renderbelasting vandaan? Per groep in de scène (2 niveaus diep, alleen groepen met ≥ 2 % van het
-// totaal) wordt de groep verborgen, één volledig beeld gerenderd (alle passes, ook schaduwkaarten) en het verschil in
-// tekenaanroepen/driehoeken genoteerd. Daarnaast: totaal met en zonder schaduwkaarten. Alleen WebGL2 (renderer.info per beeld).
+// 10.2: waar komt de renderbelasting vandaan? Eén volledig beeld (alle passes, ook schaduwkaarten); elke tekenaanroep wordt via
+// renderBufferDirect toegewezen aan zijn groep in de scène (niveau 1 en 2), de pass en het materiaal. Alleen WebGL2.
 // Gebruik: node tests/e2e/breakdown102.cjs <game-map> <uitvoer.json> <route> <trein> <van> <camera> <profiel>
 const { chromium } = require('playwright'); const path = require('path'); const fs = require('fs');
 const [ROOT, OUT, route, train, from, cam, prof] = [path.resolve(process.argv[2]), path.resolve(process.argv[3]), ...process.argv.slice(4)];
@@ -14,22 +13,33 @@ const { serve, BASE } = require(path.join(ROOT, 'tests/e2e/serve.cjs'));
   await p.waitForFunction(() => window.__game && window.__game.running, null, { timeout: 300000, polling: 500 });
   await p.evaluate(c => window.__game.setCam(c), cam); await p.waitForTimeout(10000);
   const res = await p.evaluate(async () => {
-    const g = window.__game, R = g.r, r = R.renderer, inf = r.info, sc = g.scene; g.paused = true;
-    const frame = () => new Promise(f => { const o = R.render; let got = null; R.render = function (...a) { inf.autoReset = false; inf.reset(); const x = o.apply(this, a); got = { calls: inf.render.calls, tris: inf.render.triangles }; R.render = o; return x; }; const k = () => got ? f(got) : requestAnimationFrame(k); requestAnimationFrame(k); });
-    // gepauzeerd spel rendert misschien niet: render dan zelf
-    const one = async () => { const o = R.render; inf.autoReset = false; inf.reset(); o.call(R); return { calls: inf.render.calls, tris: inf.render.triangles }; };
-    const base = await one(); const out = { base, groups: [] };
-    const sm = r.shadowMap.enabled; r.shadowMap.enabled = false; r.shadowMap.needsUpdate = true; out.noShadows = await one(); r.shadowMap.enabled = sm; r.shadowMap.needsUpdate = true;
-    const label = (o) => (o.name || o.userData?.kind || o.userData?.tag || o.type) + (o.isInstancedMesh ? '[inst ' + o.count + ']' : '');
-    const visit = async (o, depth, pathS) => {
-      for (const c of [...o.children]) { if (!c.visible) continue; c.visible = false; const m = await one(); c.visible = true;
-        const d = { path: pathS + '/' + label(c), dCalls: base.calls - m.calls, dTris: base.tris - m.tris, kids: c.children.length };
-        if (d.dTris > base.tris * 0.02 || d.dCalls > base.calls * 0.02) { out.groups.push(d); if (depth < 2 && c.children.length) await visit(c, depth + 1, d.path); } }
+    // één volledig beeld; elke tekenaanroep (renderBufferDirect) wordt toegewezen aan zijn groep (niveau 1 en 2 onder de scène)
+    // en aan de pass (schaduwkaart / hoofdbeeld / overige rendertargets). Driehoeken = index- of positietelling / 3 × instanties.
+    const g = window.__game, R = g.r, r = R.renderer, sc = g.scene; g.paused = true;
+    const label = (o) => (o.name || o.userData?.kind || o.userData?.tag || o.type);
+    const pathOf = (o) => { const ch = []; for (let x = o; x && x !== sc; x = x.parent) ch.unshift(x); return [ch[0] ? label(ch[0]) : '?', ch[1] ? label(ch[0]) + '/' + label(ch[1]) : null]; };
+    const agg = { l1: {}, l2: {}, pass: {}, mat: {}, obj: {} }; const add = (m, k, c, t) => { const a = m[k] || (m[k] = { calls: 0, tris: 0 }); a.calls += c; a.tris += t; };
+    const orig = r.renderBufferDirect.bind(r);
+    r.renderBufferDirect = function (camera, scene, geometry, material, object, group) {
+      try { const idx = geometry.index, pos = geometry.attributes.position; let n = idx ? idx.count : (pos ? pos.count : 0);
+        const dr = geometry.drawRange; n = Math.min(n, dr.count === Infinity ? n : dr.count); if (group) n = Math.min(n, group.count);
+        const inst = object.isInstancedMesh ? object.count : (geometry.isInstancedBufferGeometry ? geometry.instanceCount : 1);
+        const tris = object.isMesh ? Math.round(n / 3) * inst : 0; const rt = r.getRenderTarget();
+        const pass = material.isMeshDepthMaterial || material.isMeshDistanceMaterial || (rt && /shadow/i.test(rt.texture?.name || '')) ? 'schaduw' : rt ? 'rendertarget' : 'hoofdbeeld';
+        const [p1, p2] = pathOf(object); add(agg.l1, p1 + ' · ' + pass, 1, tris); if (p2) add(agg.l2, p2 + ' · ' + pass, 1, tris); add(agg.pass, pass, 1, tris);
+        add(agg.mat, (material.name || material.type) + ' · ' + pass, 1, tris);
+        { const k = object.id + ' · ' + pass; const a = agg.obj[k] || (agg.obj[k] = { calls: 0, tris: 0, name: label(object), parent: object.parent ? label(object.parent) : '', mat: material.name || material.type, geo: geometry.type + ':' + (geometry.name || ''), inst: inst, dist: Math.round(object.getWorldPosition(new object.position.constructor()).distanceTo(camera.position)), verts: pos ? pos.count : 0 }); a.calls++; a.tris += tris; }
+      } catch (e) { /* telling overslaan */ }
+      return orig(camera, scene, geometry, material, object, group);
     };
-    await visit(sc, 0, ''); out.cam = { x: g.camera.position.x, y: g.camera.position.y, z: g.camera.position.z, far: g.camera.far };
-    out.sceneChildren = sc.children.length; return out;
+    r.shadowMap.needsUpdate = true; const inf = r.info; inf.autoReset = false; inf.reset(); R.render(); r.renderBufferDirect = orig;
+    const top = (m, n) => Object.entries(m).sort((a, b) => b[1].tris - a[1].tris).slice(0, n).map(([k, v]) => ({ k, ...v }));
+    return { info: { calls: inf.render.calls, tris: inf.render.triangles }, pass: agg.pass, l1: top(agg.l1, 40), l2: top(agg.l2, 60), mat: top(agg.mat, 40), obj: top(agg.obj, 40),
+      cam: { far: g.camera.far }, sceneChildren: sc.children.length, profile: (await import('./src/core/settings.js')).settings.profile };
   });
-  fs.writeFileSync(OUT, JSON.stringify(res, null, 1)); console.log(JSON.stringify(res.base), 'zonder schaduw', JSON.stringify(res.noShadows));
-  for (const x of res.groups.sort((a, b) => b.dTris - a.dTris).slice(0, 40)) console.log(String(x.dTris).padStart(9), String(x.dCalls).padStart(5), x.path, x.kids);
+  fs.writeFileSync(OUT, JSON.stringify(res, null, 1)); console.log('three.info', JSON.stringify(res.info), 'per pass', JSON.stringify(res.pass));
+  console.log('--- niveau 1'); for (const x of res.l1.slice(0, 25)) console.log(String(x.tris).padStart(9), String(x.calls).padStart(5), x.k);
+  console.log('--- objecten'); for (const x of res.obj.slice(0, 25)) console.log(String(x.tris).padStart(9), String(x.calls).padStart(4), x.k, '|', x.name, '<', x.parent, '|', x.mat, '|', x.geo, '| inst', x.inst, '| d', x.dist, '| v', x.verts);
+  console.log('--- niveau 2'); for (const x of res.l2.slice(0, 30)) console.log(String(x.tris).padStart(9), String(x.calls).padStart(5), x.k);
   await b.close();
 })();

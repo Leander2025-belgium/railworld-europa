@@ -1,0 +1,515 @@
+{
+ "renderer": "webgl2",
+ "query": "",
+ "runs": [
+  {
+   "label": "koud",
+   "wall": 1547,
+   "ls": {
+    "ms": 0,
+    "at": 11,
+    "n": 1,
+    "kB": 0
+   },
+   "steps": [
+    [
+     "code",
+     14
+    ],
+    [
+     "lang",
+     276
+    ],
+    [
+     "data",
+     284
+    ],
+    [
+     "menu",
+     396
+    ],
+    [
+     "ready",
+     555
+    ]
+   ],
+   "n": 239,
+   "viaSW": 1,
+   "netKB": 2558,
+   "lastResourceEnd": 442,
+   "nav": {
+    "ttfb": 6,
+    "respEnd": 6,
+    "domInteractive": 16,
+    "dcl": 16,
+    "sw": false,
+    "workerStart": 0,
+    "fetchStart": 0
+   },
+   "first": [
+    [
+     "/src/ui/style.css",
+     15,
+     20
+    ],
+    [
+     "/src/main.js",
+     15,
+     21
+    ],
+    [
+     "/src/core/memory.js",
+     47,
+     52
+    ],
+    [
+     "/src/core/autoQuality.js",
+     47,
+     53
+    ]
+   ],
+   "controller": true,
+   "slow": [
+    {
+     "n": "/src/stations/furnish98.js",
+     "ms": 80,
+     "start": 136,
+     "tx": 3060,
+     "sw": null
+    },
+    {
+     "n": "/src/trains/displays.js",
+     "ms": 79,
+     "start": 129,
+     "tx": 4809,
+     "sw": null
+    },
+    {
+     "n": "/src/stations/concourse.js",
+     "ms": 79,
+     "start": 136,
+     "tx": 4181,
+     "sw": null
+    },
+    {
+     "n": "/src/live/wmo.js",
+     "ms": 78,
+     "start": 139,
+     "tx": 1094,
+     "sw": null
+    },
+    {
+     "n": "/src/live/liveSync.js",
+     "ms": 78,
+     "start": 139,
+     "tx": 2473,
+     "sw": null
+    },
+    {
+     "n": "/src/rendering/release.js",
+     "ms": 77,
+     "start": 129,
+     "tx": 1098,
+     "sw": null
+    },
+    {
+     "n": "/src/assets/scatter.js",
+     "ms": 77,
+     "start": 129,
+     "tx": 1665,
+     "sw": null
+    },
+    {
+     "n": "/src/world/crops.js",
+     "ms": 77,
+     "start": 129,
+     "tx": 3766,
+     "sw": null
+    }
+   ]
+  },
+  {
+   "label": "herladen-1",
+   "wall": 1743,
+   "ls": {
+    "ms": 0,
+    "at": 348,
+    "n": 3,
+    "kB": 0
+   },
+   "steps": [
+    [
+     "code",
+     350
+    ],
+    [
+     "lang",
+     632
+    ],
+    [
+     "data",
+     638
+    ],
+    [
+     "menu",
+     677
+    ],
+    [
+     "ready",
+     812
+    ]
+   ],
+   "n": 239,
+   "viaSW": 239,
+   "netKB": 0,
+   "lastResourceEnd": 710,
+   "nav": {
+    "ttfb": 106,
+    "respEnd": 109,
+    "domInteractive": 351,
+    "dcl": 351,
+    "sw": true,
+    "workerStart": 103,
+    "fetchStart": 103
+   },
+   "first": [
+    [
+     "/src/ui/style.css",
+     351,
+     358
+    ],
+    [
+     "/src/main.js",
+     351,
+     358
+    ],
+    [
+     "/src/core/autoQuality.js",
+     360,
+     366
+    ],
+    [
+     "/src/core/memory.js",
+     360,
+     366
+    ]
+   ],
+   "controller": true,
+   "slow": [
+    {
+     "n": "/src/stations/concourse.js",
+     "ms": 106,
+     "start": 465,
+     "tx": 0,
+     "sw": 103
+    },
+    {
+     "n": "/src/stations/furnish98.js",
+     "ms": 106,
+     "start": 465,
+     "tx": 0,
+     "sw": 103
+    },
+    {
+     "n": "/vendor/three/addons/utils/SkeletonUtils.js",
+     "ms": 106,
+     "start": 465,
+     "tx": 0,
+     "sw": 103
+    },
+    {
+     "n": "/src/stations/vertical.js",
+     "ms": 106,
+     "start": 465,
+     "tx": 0,
+     "sw": 103
+    },
+    {
+     "n": "/src/stations/boards.js",
+     "ms": 106,
+     "start": 465,
+     "tx": 0,
+     "sw": 103
+    },
+    {
+     "n": "/src/traffic/banking.js",
+     "ms": 101,
+     "start": 465,
+     "tx": 0,
+     "sw": 96
+    },
+    {
+     "n": "/src/city/cityWalk.js",
+     "ms": 100,
+     "start": 474,
+     "tx": 0,
+     "sw": 100
+    },
+    {
+     "n": "/src/stations/walk.js",
+     "ms": 100,
+     "start": 465,
+     "tx": 0,
+     "sw": 97
+    }
+   ]
+  },
+  {
+   "label": "herladen-2",
+   "wall": 1573,
+   "ls": {
+    "ms": 0,
+    "at": 190,
+    "n": 3,
+    "kB": 0
+   },
+   "steps": [
+    [
+     "code",
+     192
+    ],
+    [
+     "lang",
+     472
+    ],
+    [
+     "data",
+     480
+    ],
+    [
+     "menu",
+     515
+    ],
+    [
+     "ready",
+     637
+    ]
+   ],
+   "n": 239,
+   "viaSW": 239,
+   "netKB": 0,
+   "lastResourceEnd": 544,
+   "nav": {
+    "ttfb": 94,
+    "respEnd": 96,
+    "domInteractive": 193,
+    "dcl": 193,
+    "sw": true,
+    "workerStart": 88,
+    "fetchStart": 89
+   },
+   "first": [
+    [
+     "/src/ui/style.css",
+     192,
+     201
+    ],
+    [
+     "/src/main.js",
+     193,
+     202
+    ],
+    [
+     "/src/traffic/control100.js",
+     203,
+     218
+    ],
+    [
+     "/src/core/memory.js",
+     203,
+     220
+    ]
+   ],
+   "controller": true,
+   "slow": [
+    {
+     "n": "/vendor/three/three.core.js",
+     "ms": 106,
+     "start": 291,
+     "tx": 0,
+     "sw": 92
+    },
+    {
+     "n": "/src/ui/museum.js",
+     "ms": 104,
+     "start": 256,
+     "tx": 0,
+     "sw": 98
+    },
+    {
+     "n": "/src/net/mpClient.js",
+     "ms": 104,
+     "start": 257,
+     "tx": 0,
+     "sw": 100
+    },
+    {
+     "n": "/src/net/mpGame.js",
+     "ms": 104,
+     "start": 257,
+     "tx": 0,
+     "sw": 100
+    },
+    {
+     "n": "/src/gameplay/life.js",
+     "ms": 103,
+     "start": 260,
+     "tx": 0,
+     "sw": 101
+    },
+    {
+     "n": "/src/stations/landmarks.js",
+     "ms": 101,
+     "start": 256,
+     "tx": 0,
+     "sw": 97
+    },
+    {
+     "n": "/src/gameplay/transitPlan.js",
+     "ms": 99,
+     "start": 264,
+     "tx": 0,
+     "sw": 98
+    },
+    {
+     "n": "/src/trains/shapes.js",
+     "ms": 98,
+     "start": 294,
+     "tx": 0,
+     "sw": 94
+    }
+   ]
+  },
+  {
+   "label": "laden-na-rit-via-blank",
+   "wall": 1545,
+   "ls": {
+    "ms": 0,
+    "at": 18,
+    "n": 5,
+    "kB": 1
+   },
+   "steps": [
+    [
+     "code",
+     21
+    ],
+    [
+     "lang",
+     442
+    ],
+    [
+     "data",
+     448
+    ],
+    [
+     "menu",
+     485
+    ],
+    [
+     "ready",
+     613
+    ]
+   ],
+   "n": 239,
+   "viaSW": 239,
+   "netKB": 0,
+   "lastResourceEnd": 522,
+   "nav": {
+    "ttfb": 8,
+    "respEnd": 9,
+    "domInteractive": 22,
+    "dcl": 22,
+    "sw": true,
+    "workerStart": 0,
+    "fetchStart": 0
+   },
+   "first": [
+    [
+     "/src/ui/style.css",
+     21,
+     36
+    ],
+    [
+     "/src/main.js",
+     22,
+     36
+    ],
+    [
+     "/src/core/memory.js",
+     37,
+     45
+    ],
+    [
+     "/src/core/autoQuality.js",
+     37,
+     45
+    ]
+   ],
+   "controller": true,
+   "slow": [
+    {
+     "n": "/src/gameplay/company.js",
+     "ms": 132,
+     "start": 170,
+     "tx": 0,
+     "sw": 114
+    },
+    {
+     "n": "/src/net/mpGame.js",
+     "ms": 132,
+     "start": 170,
+     "tx": 0,
+     "sw": 113
+    },
+    {
+     "n": "/src/city/cityNav.js",
+     "ms": 132,
+     "start": 170,
+     "tx": 0,
+     "sw": 115
+    },
+    {
+     "n": "/src/net/mpClient.js",
+     "ms": 132,
+     "start": 170,
+     "tx": 0,
+     "sw": 113
+    },
+    {
+     "n": "/src/gameplay/transitPlan.js",
+     "ms": 129,
+     "start": 175,
+     "tx": 0,
+     "sw": 118
+    },
+    {
+     "n": "/src/stations/landmarks.js",
+     "ms": 128,
+     "start": 169,
+     "tx": 0,
+     "sw": 121
+    },
+    {
+     "n": "/src/ui/museum.js",
+     "ms": 128,
+     "start": 169,
+     "tx": 0,
+     "sw": 122
+    },
+    {
+     "n": "/src/audio/soundEngine3.js",
+     "ms": 128,
+     "start": 170,
+     "tx": 0,
+     "sw": 117
+    }
+   ]
+  }
+ ],
+ "blankMs": 3096,
+ "errors": [
+  "Failed to read the 'localStorage' property from 'Window': Access is denied for this document."
+ ],
+ "dialogs": []
+}

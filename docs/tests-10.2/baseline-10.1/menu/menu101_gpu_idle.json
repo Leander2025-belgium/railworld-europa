@@ -1,0 +1,515 @@
+{
+ "renderer": "webgpu",
+ "query": "",
+ "runs": [
+  {
+   "label": "koud",
+   "wall": 1489,
+   "ls": {
+    "ms": 0,
+    "at": 10,
+    "n": 1,
+    "kB": 0
+   },
+   "steps": [
+    [
+     "code",
+     14
+    ],
+    [
+     "lang",
+     279
+    ],
+    [
+     "data",
+     284
+    ],
+    [
+     "menu",
+     398
+    ],
+    [
+     "ready",
+     567
+    ]
+   ],
+   "n": 239,
+   "viaSW": 3,
+   "netKB": 1702,
+   "lastResourceEnd": 442,
+   "nav": {
+    "ttfb": 5,
+    "respEnd": 6,
+    "domInteractive": 15,
+    "dcl": 15,
+    "sw": false,
+    "workerStart": 0,
+    "fetchStart": 0
+   },
+   "first": [
+    [
+     "/src/ui/style.css",
+     14,
+     20
+    ],
+    [
+     "/src/main.js",
+     14,
+     22
+    ],
+    [
+     "/src/core/autoQuality.js",
+     31,
+     42
+    ],
+    [
+     "/src/ui/recent.js",
+     31,
+     42
+    ]
+   ],
+   "controller": true,
+   "slow": [
+    {
+     "n": "/vendor/three/three.core.js",
+     "ms": 87,
+     "start": 104,
+     "tx": 295748,
+     "sw": null
+    },
+    {
+     "n": "/src/trains/interiorM7.js",
+     "ms": 85,
+     "start": 104,
+     "tx": 8333,
+     "sw": null
+    },
+    {
+     "n": "/vendor/three/addons/loaders/KTX2Loader.js",
+     "ms": 83,
+     "start": 147,
+     "tx": 9622,
+     "sw": null
+    },
+    {
+     "n": "/src/rendering/gltf.js",
+     "ms": 81,
+     "start": 112,
+     "tx": 1314,
+     "sw": null
+    },
+    {
+     "n": "/src/trains/interiorPBR.js",
+     "ms": 81,
+     "start": 112,
+     "tx": 2201,
+     "sw": null
+    },
+    {
+     "n": "/src/rendering/gpuOnly.js",
+     "ms": 81,
+     "start": 146,
+     "tx": 2173,
+     "sw": null
+    },
+    {
+     "n": "/src/core/f32buf.js",
+     "ms": 81,
+     "start": 146,
+     "tx": 1661,
+     "sw": null
+    },
+    {
+     "n": "/src/rendering/water98.js",
+     "ms": 81,
+     "start": 146,
+     "tx": 1988,
+     "sw": null
+    }
+   ]
+  },
+  {
+   "label": "herladen-1",
+   "wall": 1707,
+   "ls": {
+    "ms": 0,
+    "at": 353,
+    "n": 3,
+    "kB": 0
+   },
+   "steps": [
+    [
+     "code",
+     356
+    ],
+    [
+     "lang",
+     652
+    ],
+    [
+     "data",
+     659
+    ],
+    [
+     "menu",
+     698
+    ],
+    [
+     "ready",
+     830
+    ]
+   ],
+   "n": 239,
+   "viaSW": 239,
+   "netKB": 0,
+   "lastResourceEnd": 733,
+   "nav": {
+    "ttfb": 116,
+    "respEnd": 118,
+    "domInteractive": 357,
+    "dcl": 357,
+    "sw": true,
+    "workerStart": 110,
+    "fetchStart": 111
+   },
+   "first": [
+    [
+     "/src/ui/style.css",
+     356,
+     364
+    ],
+    [
+     "/src/main.js",
+     357,
+     363
+    ],
+    [
+     "/src/core/memory.js",
+     365,
+     371
+    ],
+    [
+     "/src/core/autoQuality.js",
+     365,
+     373
+    ]
+   ],
+   "controller": true,
+   "slow": [
+    {
+     "n": "/vendor/three/three.core.js",
+     "ms": 115,
+     "start": 475,
+     "tx": 0,
+     "sw": 108
+    },
+    {
+     "n": "/src/city/cityWalk.js",
+     "ms": 112,
+     "start": 481,
+     "tx": 0,
+     "sw": 108
+    },
+    {
+     "n": "/vendor/three/addons/loaders/KTX2Loader.js",
+     "ms": 110,
+     "start": 487,
+     "tx": 0,
+     "sw": 106
+    },
+    {
+     "n": "/src/rendering/gpuOnly.js",
+     "ms": 107,
+     "start": 487,
+     "tx": 0,
+     "sw": 103
+    },
+    {
+     "n": "/src/live/liveSync.js",
+     "ms": 107,
+     "start": 486,
+     "tx": 0,
+     "sw": 103
+    },
+    {
+     "n": "/src/live/wmo.js",
+     "ms": 107,
+     "start": 486,
+     "tx": 0,
+     "sw": 102
+    },
+    {
+     "n": "/src/rendering/water98.js",
+     "ms": 105,
+     "start": 487,
+     "tx": 0,
+     "sw": 102
+    },
+    {
+     "n": "/src/core/f32buf.js",
+     "ms": 105,
+     "start": 487,
+     "tx": 0,
+     "sw": 103
+    }
+   ]
+  },
+  {
+   "label": "herladen-2",
+   "wall": 1521,
+   "ls": {
+    "ms": 0,
+    "at": 201,
+    "n": 3,
+    "kB": 0
+   },
+   "steps": [
+    [
+     "code",
+     203
+    ],
+    [
+     "lang",
+     473
+    ],
+    [
+     "data",
+     480
+    ],
+    [
+     "menu",
+     514
+    ],
+    [
+     "ready",
+     638
+    ]
+   ],
+   "n": 239,
+   "viaSW": 239,
+   "netKB": 0,
+   "lastResourceEnd": 548,
+   "nav": {
+    "ttfb": 103,
+    "respEnd": 104,
+    "domInteractive": 204,
+    "dcl": 205,
+    "sw": true,
+    "workerStart": 95,
+    "fetchStart": 95
+   },
+   "first": [
+    [
+     "/src/ui/style.css",
+     204,
+     210
+    ],
+    [
+     "/src/main.js",
+     204,
+     212
+    ],
+    [
+     "/src/core/memory.js",
+     213,
+     220
+    ],
+    [
+     "/src/core/autoQuality.js",
+     213,
+     221
+    ]
+   ],
+   "controller": true,
+   "slow": [
+    {
+     "n": "/src/signalling/systems.js",
+     "ms": 103,
+     "start": 268,
+     "tx": 0,
+     "sw": 89
+    },
+    {
+     "n": "/src/gameplay/eta.js",
+     "ms": 103,
+     "start": 268,
+     "tx": 0,
+     "sw": 89
+    },
+    {
+     "n": "/src/gameplay/scoring.js",
+     "ms": 103,
+     "start": 268,
+     "tx": 0,
+     "sw": 89
+    },
+    {
+     "n": "/src/gameplay/coldStart.js",
+     "ms": 103,
+     "start": 269,
+     "tx": 0,
+     "sw": 89
+    },
+    {
+     "n": "/src/gameplay/hvac100.js",
+     "ms": 103,
+     "start": 269,
+     "tx": 0,
+     "sw": 89
+    },
+    {
+     "n": "/src/gameplay/assist.js",
+     "ms": 102,
+     "start": 266,
+     "tx": 0,
+     "sw": 88
+    },
+    {
+     "n": "/src/gameplay/departure.js",
+     "ms": 102,
+     "start": 267,
+     "tx": 0,
+     "sw": 89
+    },
+    {
+     "n": "/src/trains/cab.js",
+     "ms": 100,
+     "start": 268,
+     "tx": 0,
+     "sw": 89
+    }
+   ]
+  },
+  {
+   "label": "laden-na-rit-via-blank",
+   "wall": 1455,
+   "ls": {
+    "ms": 0,
+    "at": 93,
+    "n": 4,
+    "kB": 1
+   },
+   "steps": [
+    [
+     "code",
+     96
+    ],
+    [
+     "lang",
+     410
+    ],
+    [
+     "data",
+     418
+    ],
+    [
+     "menu",
+     450
+    ],
+    [
+     "ready",
+     577
+    ]
+   ],
+   "n": 239,
+   "viaSW": 239,
+   "netKB": 0,
+   "lastResourceEnd": 485,
+   "nav": {
+    "ttfb": 4,
+    "respEnd": 5,
+    "domInteractive": 96,
+    "dcl": 97,
+    "sw": true,
+    "workerStart": 0,
+    "fetchStart": 1
+   },
+   "first": [
+    [
+     "/src/ui/style.css",
+     96,
+     100
+    ],
+    [
+     "/src/main.js",
+     96,
+     103
+    ],
+    [
+     "/src/core/memory.js",
+     104,
+     112
+    ],
+    [
+     "/src/core/autoQuality.js",
+     104,
+     113
+    ]
+   ],
+   "controller": true,
+   "slow": [
+    {
+     "n": "/src/stations/experience98.js",
+     "ms": 108,
+     "start": 139,
+     "tx": 0,
+     "sw": 103
+    },
+    {
+     "n": "/src/gameplay/announce.js",
+     "ms": 108,
+     "start": 139,
+     "tx": 0,
+     "sw": 103
+    },
+    {
+     "n": "/src/railway/network.js",
+     "ms": 106,
+     "start": 139,
+     "tx": 0,
+     "sw": 102
+    },
+    {
+     "n": "/src/trains/cabVariants.js",
+     "ms": 101,
+     "start": 260,
+     "tx": 0,
+     "sw": 101
+    },
+    {
+     "n": "/src/trains/cab98.js",
+     "ms": 100,
+     "start": 261,
+     "tx": 0,
+     "sw": 100
+    },
+    {
+     "n": "/src/rendering/lightVolume.js",
+     "ms": 100,
+     "start": 139,
+     "tx": 0,
+     "sw": 94
+    },
+    {
+     "n": "/src/city/cityAssets.js",
+     "ms": 100,
+     "start": 139,
+     "tx": 0,
+     "sw": 94
+    },
+    {
+     "n": "/src/city/architecture.js",
+     "ms": 100,
+     "start": 139,
+     "tx": 0,
+     "sw": 94
+    }
+   ]
+  }
+ ],
+ "blankMs": 29,
+ "errors": [
+  "Failed to read the 'localStorage' property from 'Window': Access is denied for this document."
+ ],
+ "dialogs": []
+}

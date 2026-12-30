@@ -1,0 +1,383 @@
+{
+ "renderer": "webgpu",
+ "query": "",
+ "runs": [
+  {
+   "label": "koud",
+   "wall": 1514,
+   "steps": [
+    [
+     "code",
+     13
+    ],
+    [
+     "lang",
+     301
+    ],
+    [
+     "data",
+     306
+    ],
+    [
+     "menu",
+     421
+    ],
+    [
+     "ready",
+     591
+    ]
+   ],
+   "n": 239,
+   "viaSW": 0,
+   "netKB": 2582,
+   "lastResourceEnd": 468,
+   "nav": {
+    "ttfb": 5,
+    "dcl": 15,
+    "sw": false
+   },
+   "controller": true,
+   "slow": [
+    {
+     "n": "/vendor/three/three.core.js",
+     "ms": 100,
+     "start": 135,
+     "tx": 295748,
+     "sw": null
+    },
+    {
+     "n": "/src/rendering/renderer.js",
+     "ms": 99,
+     "start": 135,
+     "tx": 12151,
+     "sw": null
+    },
+    {
+     "n": "/src/physics/trainPhysics.js",
+     "ms": 99,
+     "start": 135,
+     "tx": 4932,
+     "sw": null
+    },
+    {
+     "n": "/src/traffic/banking.js",
+     "ms": 98,
+     "start": 135,
+     "tx": 2154,
+     "sw": null
+    },
+    {
+     "n": "/src/trains/displays.js",
+     "ms": 98,
+     "start": 137,
+     "tx": 4809,
+     "sw": null
+    },
+    {
+     "n": "/src/stations/concourse.js",
+     "ms": 97,
+     "start": 142,
+     "tx": 4181,
+     "sw": null
+    },
+    {
+     "n": "/src/city/cityNav.js",
+     "ms": 97,
+     "start": 94,
+     "tx": 2498,
+     "sw": null
+    },
+    {
+     "n": "/src/stations/furnish98.js",
+     "ms": 97,
+     "start": 142,
+     "tx": 3060,
+     "sw": null
+    }
+   ]
+  },
+  {
+   "label": "herladen-1",
+   "wall": 1703,
+   "steps": [
+    [
+     "code",
+     344
+    ],
+    [
+     "lang",
+     637
+    ],
+    [
+     "data",
+     643
+    ],
+    [
+     "menu",
+     687
+    ],
+    [
+     "ready",
+     821
+    ]
+   ],
+   "n": 239,
+   "viaSW": 239,
+   "netKB": 0,
+   "lastResourceEnd": 721,
+   "nav": {
+    "ttfb": 107,
+    "dcl": 345,
+    "sw": true
+   },
+   "controller": true,
+   "slow": [
+    {
+     "n": "/src/city/cityNav.js",
+     "ms": 110,
+     "start": 413,
+     "tx": 0,
+     "sw": 105
+    },
+    {
+     "n": "/src/gameplay/life.js",
+     "ms": 110,
+     "start": 413,
+     "tx": 0,
+     "sw": 105
+    },
+    {
+     "n": "/src/gameplay/transitPlan.js",
+     "ms": 110,
+     "start": 413,
+     "tx": 0,
+     "sw": 105
+    },
+    {
+     "n": "/src/ui/museum.js",
+     "ms": 108,
+     "start": 409,
+     "tx": 0,
+     "sw": 100
+    },
+    {
+     "n": "/vendor/three/three.core.js",
+     "ms": 107,
+     "start": 457,
+     "tx": 0,
+     "sw": 91
+    },
+    {
+     "n": "/src/stations/landmarks.js",
+     "ms": 107,
+     "start": 409,
+     "tx": 0,
+     "sw": 97
+    },
+    {
+     "n": "/src/net/mpGame.js",
+     "ms": 107,
+     "start": 413,
+     "tx": 0,
+     "sw": 102
+    },
+    {
+     "n": "/src/trains/shapes.js",
+     "ms": 107,
+     "start": 417,
+     "tx": 0,
+     "sw": 105
+    }
+   ]
+  },
+  {
+   "label": "herladen-2",
+   "wall": 1600,
+   "steps": [
+    [
+     "code",
+     208
+    ],
+    [
+     "lang",
+     512
+    ],
+    [
+     "data",
+     523
+    ],
+    [
+     "menu",
+     561
+    ],
+    [
+     "ready",
+     690
+    ]
+   ],
+   "n": 239,
+   "viaSW": 239,
+   "netKB": 0,
+   "lastResourceEnd": 603,
+   "nav": {
+    "ttfb": 100,
+    "dcl": 209,
+    "sw": true
+   },
+   "controller": true,
+   "slow": [
+    {
+     "n": "/src/net/mpGame.js",
+     "ms": 120,
+     "start": 279,
+     "tx": 0,
+     "sw": 119
+    },
+    {
+     "n": "/src/net/mpClient.js",
+     "ms": 119,
+     "start": 279,
+     "tx": 0,
+     "sw": 118
+    },
+    {
+     "n": "/src/ui/museum.js",
+     "ms": 119,
+     "start": 271,
+     "tx": 0,
+     "sw": 117
+    },
+    {
+     "n": "/src/ui/drivingHud.js",
+     "ms": 119,
+     "start": 271,
+     "tx": 0,
+     "sw": 116
+    },
+    {
+     "n": "/src/stations/landmarks.js",
+     "ms": 119,
+     "start": 271,
+     "tx": 0,
+     "sw": 116
+    },
+    {
+     "n": "/src/ui/memDiagText.js",
+     "ms": 117,
+     "start": 271,
+     "tx": 0,
+     "sw": 115
+    },
+    {
+     "n": "/src/ui/europlanUI.js",
+     "ms": 117,
+     "start": 271,
+     "tx": 0,
+     "sw": 115
+    },
+    {
+     "n": "/src/ui/manual.js",
+     "ms": 117,
+     "start": 271,
+     "tx": 0,
+     "sw": 115
+    }
+   ]
+  },
+  {
+   "label": "herladen-na-rit",
+   "wall": 13677,
+   "steps": [
+    [
+     "code",
+     12294
+    ],
+    [
+     "lang",
+     12632
+    ],
+    [
+     "data",
+     12639
+    ],
+    [
+     "menu",
+     12679
+    ],
+    [
+     "ready",
+     12812
+    ]
+   ],
+   "n": 239,
+   "viaSW": 239,
+   "netKB": 0,
+   "lastResourceEnd": 12713,
+   "nav": {
+    "ttfb": 7,
+    "dcl": 12294,
+    "sw": true
+   },
+   "controller": true,
+   "slow": [
+    {
+     "n": "/src/ui/mobile.js",
+     "ms": 118,
+     "start": 12360,
+     "tx": 0,
+     "sw": 113
+    },
+    {
+     "n": "/src/gameplay/shops.js",
+     "ms": 117,
+     "start": 12360,
+     "tx": 0,
+     "sw": 107
+    },
+    {
+     "n": "/src/ui/drivingHud.js",
+     "ms": 117,
+     "start": 12360,
+     "tx": 0,
+     "sw": 107
+    },
+    {
+     "n": "/src/ui/manual.js",
+     "ms": 117,
+     "start": 12360,
+     "tx": 0,
+     "sw": 111
+    },
+    {
+     "n": "/src/ui/europlanUI.js",
+     "ms": 117,
+     "start": 12360,
+     "tx": 0,
+     "sw": 111
+    },
+    {
+     "n": "/src/ui/museum.js",
+     "ms": 117,
+     "start": 12361,
+     "tx": 0,
+     "sw": 107
+    },
+    {
+     "n": "/src/stations/landmarks.js",
+     "ms": 117,
+     "start": 12361,
+     "tx": 0,
+     "sw": 107
+    },
+    {
+     "n": "/src/audio/catalog.js",
+     "ms": 109,
+     "start": 12360,
+     "tx": 0,
+     "sw": 99
+    }
+   ]
+  }
+ ],
+ "errors": []
+}
