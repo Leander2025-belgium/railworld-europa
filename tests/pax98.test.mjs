@@ -109,6 +109,7 @@ test('stationsdrukte volgt uur, dagtype en stationsgrootte; verre stations worde
 
 test('mensen-renderer LOD: verre personen niet elk frame herberekend, wel binnen enkele frames bijgewerkt; kleuren alleen bij slotwissel', () => {
   const C = new Crowd({ add() {} }, 50);
+  C.lod.lo = Infinity; // dit test het hergebruik binnen één detailniveau (verre LOD: aparte test hieronder)
   const near = C.spawn({ pose: 'walk', speed: 1.3, acc: null }), far = C.spawn({ pose: 'walk', speed: 1.3, acc: null });
   near.rx = 5; near.ry = 0; near.rz = 0; far.rx = 150; far.ry = 0; far.rz = 0;
   const cam = { x: 0, z: 0 }; C.update(1 / 60, cam); const colors0 = C.stats.colors; assert.equal(colors0, 2);
@@ -132,4 +133,39 @@ test('verkeer: bezetting van nieuwe treinen volgt uur en dagtype (echte route), 
   const s = a.ledger.summary(); assert.ok(s.boarded > 300 && s.transferOk > 0, JSON.stringify(s));
   assert.ok(a.ledger.lastDemand && ['weekday', 'weekend'].includes(a.ledger.lastDemand.dayType));
   const flows = a.trains.map(t => t.paxFlow).filter(Boolean); assert.ok(flows.length > 3 && flows.every(f => f.alightFirst <= f.busiest + 0.11 && f.perDoor.length === f.doors));
+});
+
+test('10.2 mensen-renderer: onderbenen alleen voor zittenden (geen lege instanties), juiste slots ook bij hergebruik op afstand', () => {
+  const C = new Crowd({ add() {} }, 50); const cam = { x: 0, z: 0 };
+  C.lod.lo = Infinity; // hergebruik van verre personen binnen het volle detailniveau
+  const st = C.spawn({ pose: 'stand', acc: null }), s1 = C.spawn({ pose: 'sit', acc: null }), st2 = C.spawn({ pose: 'walk', speed: 1, acc: null }), s2 = C.spawn({ pose: 'sit', acc: null });
+  st.rx = 5; s1.rx = 150; st2.rx = 8; s2.rx = 160; for (const p of [st, s1, st2, s2]) { p.ry = 0; p.rz = 0; }
+  C.update(1 / 60, cam);
+  assert.equal(C.meshes.torso.count, 4); assert.equal(C.meshes.shinL.count, 2, 'alleen de 2 zittenden'); assert.equal(C.meshes.shinR.count, 2);
+  const shinX = i => C.meshes.shinL.instanceMatrix.array[i * 16 + 12];
+  assert.ok(Math.abs(shinX(0) - s1.rx) < 0.5 && Math.abs(shinX(1) - s2.rx) < 0.5, 'slot 0 = eerste zittende, slot 1 = tweede');
+  for (let f = 0; f < 8; f++) C.update(1 / 60, cam); // verre zittenden worden hergebruikt
+  assert.ok(C.stats.reused > 0); assert.equal(C.meshes.shinL.count, 2);
+  assert.ok(Math.abs(shinX(0) - s1.rx) < 0.5 && Math.abs(shinX(1) - s2.rx) < 0.5);
+  C.remove(s1); C.update(1 / 60, cam); assert.equal(C.meshes.shinL.count, 1); assert.ok(Math.abs(shinX(0) - s2.rx) < 0.5, 'na verwijderen schuift de tweede zittende naar slot 0');
+  s2.pose = 'stand'; C.update(1 / 60, cam); assert.equal(C.meshes.shinL.count, 0, 'opstaan: geen onderbenen meer');
+});
+
+test('10.2 mensen-renderer verre LOD: vanaf ~45 m eenvoudige delen (geen handen/schoenen/onderbenen/bagage), hysterese, juiste slots', () => {
+  const C = new Crowd({ add() {} }, 50); const cam = { x: 0, z: 0 };
+  const a = C.spawn({ pose: 'walk', speed: 1, acc: 'suitcase' }), b = C.spawn({ pose: 'sit', acc: null }), c = C.spawn({ pose: 'stand', acc: null });
+  a.rx = 10; b.rx = 120; c.rx = 200; for (const p of [a, b, c]) { p.ry = 0; p.rz = 0; }
+  C.update(1 / 60, cam);
+  assert.equal(C.meshes.torso.count, 1); assert.equal(C.lo.torso.count, 2); assert.equal(C.visible, 3); assert.equal(C.visibleLo, 2);
+  assert.equal(C.meshes.hand.count, 2, 'handen alleen voor de nabije persoon'); assert.equal(C.meshes.shinL.count, 0, 'zittende is ver: geen onderbenen'); assert.equal(C.meshes.suitcase.count, 1);
+  const loX = i => C.lo.torso.instanceMatrix.array[i * 16 + 12];
+  assert.ok(Math.abs(loX(0) - b.rx) < 0.5 && Math.abs(loX(1) - c.rx) < 0.5);
+  const tri = (g) => (g.index ? g.index.count : g.attributes.position.count) / 3;
+  const hi = Object.keys(C.lo).reduce((s, k) => s + tri(C.meshes[k].geometry), 0), lo = Object.keys(C.lo).reduce((s, k) => s + tri(C.lo[k].geometry), 0);
+  assert.ok(lo < hi / 3, 'verre LOD minstens 3× minder driehoeken: ' + lo + ' vs ' + hi);
+  a.rx = 46; C.update(1 / 60, cam); assert.equal(C.meshes.torso.count, 1, 'hysterese: 46 m blijft nog vol detail');
+  a.rx = 50; C.update(1 / 60, cam); assert.equal(C.meshes.torso.count, 0); assert.equal(C.lo.torso.count, 3); assert.equal(C.meshes.suitcase.count, 0);
+  a.rx = 43; C.update(1 / 60, cam); assert.equal(C.lo.torso.count, 3, 'hysterese terug: 43 m blijft ver');
+  a.rx = 30; for (let f = 0; f < 5; f++) C.update(1 / 60, cam); assert.equal(C.meshes.torso.count, 1); assert.ok(Math.abs(C.meshes.torso.instanceMatrix.array[12] - 30) < 1e-4);
+  for (let f = 0; f < 8; f++) { c.rx += 0.1; C.update(1 / 60, cam); } assert.ok(Math.abs(loX(1) - c.rx) <= 0.1 * (C.lod.farEvery - 1) + 1e-4, 'verre laag: hergebruik, hoogstens enkele frames achter');
 });

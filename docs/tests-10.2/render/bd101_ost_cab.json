@@ -1,0 +1,1178 @@
+{
+ "info": {
+  "calls": 774,
+  "tris": 2616230
+ },
+ "pass": {
+  "rendertarget": {
+   "calls": 671,
+   "tris": 1937749
+  },
+  "schaduw": {
+   "calls": 106,
+   "tris": 678480
+  },
+  "hoofdbeeld": {
+   "calls": 1,
+   "tris": 1
+  }
+ },
+ "l1": [
+  {
+   "k": "city:0:oostende:-317,-123 · rendertarget",
+   "calls": 41,
+   "tris": 296744
+  },
+  {
+   "k": "chunk4 · rendertarget",
+   "calls": 98,
+   "tris": 291178
+  },
+  {
+   "k": "city:0:oostende:-317,-123 · schaduw",
+   "calls": 11,
+   "tris": 282358
+  },
+  {
+   "k": "chunk3 · rendertarget",
+   "calls": 64,
+   "tris": 224968
+  },
+  {
+   "k": "chunk5 · rendertarget",
+   "calls": 26,
+   "tris": 214655
+  },
+  {
+   "k": "chunk8 · rendertarget",
+   "calls": 25,
+   "tris": 213356
+  },
+  {
+   "k": "chunk6 · rendertarget",
+   "calls": 42,
+   "tris": 204325
+  },
+  {
+   "k": "chunk7 · rendertarget",
+   "calls": 46,
+   "tris": 192609
+  },
+  {
+   "k": "train:IC 1814 · schaduw",
+   "calls": 22,
+   "tris": 118592
+  },
+  {
+   "k": "city:0:oostende:-318,-123 · schaduw",
+   "calls": 2,
+   "tris": 116092
+  },
+  {
+   "k": "Group · rendertarget",
+   "calls": 41,
+   "tris": 93076
+  },
+  {
+   "k": "city:0:oostende:-315,-123 · rendertarget",
+   "calls": 37,
+   "tris": 60082
+  },
+  {
+   "k": "Mesh · rendertarget",
+   "calls": 41,
+   "tris": 58059
+  },
+  {
+   "k": "Group · schaduw",
+   "calls": 15,
+   "tris": 45828
+  },
+  {
+   "k": "chunk4 · schaduw",
+   "calls": 11,
+   "tris": 40810
+  },
+  {
+   "k": "chunk3 · schaduw",
+   "calls": 7,
+   "tris": 39524
+  },
+  {
+   "k": "city:0:oostende:-317,-124 · schaduw",
+   "calls": 7,
+   "tris": 29905
+  },
+  {
+   "k": "city:oostende:zee · rendertarget",
+   "calls": 2,
+   "tris": 21515
+  },
+  {
+   "k": "chunk2 · rendertarget",
+   "calls": 2,
+   "tris": 21380
+  },
+  {
+   "k": "train:IC 1814 · rendertarget",
+   "calls": 86,
+   "tris": 15424
+  },
+  {
+   "k": "train:CUT1 · rendertarget",
+   "calls": 86,
+   "tris": 15334
+  },
+  {
+   "k": "city:1:oostende:-159,-61 · rendertarget",
+   "calls": 8,
+   "tris": 5116
+  },
+  {
+   "k": "Mesh · schaduw",
+   "calls": 20,
+   "tris": 4632
+  },
+  {
+   "k": "city:1:oostende:-157,-61 · rendertarget",
+   "calls": 3,
+   "tris": 3840
+  },
+  {
+   "k": "city:1:oostende:-158,-61 · rendertarget",
+   "calls": 6,
+   "tris": 2039
+  },
+  {
+   "k": "city:1:oostende:-157,-62 · rendertarget",
+   "calls": 3,
+   "tris": 1928
+  },
+  {
+   "k": "city:0:oostende:-315,-124 · rendertarget",
+   "calls": 7,
+   "tris": 1071
+  },
+  {
+   "k": "city:0:oostende:-317,-124 · rendertarget",
+   "calls": 2,
+   "tris": 602
+  },
+  {
+   "k": "city:0:oostende:-316,-123 · rendertarget",
+   "calls": 4,
+   "tris": 446
+  },
+  {
+   "k": "city:0:oostende:-315,-124 · schaduw",
+   "calls": 2,
+   "tris": 332
+  },
+  {
+   "k": "city:0:oostende:-316,-123 · schaduw",
+   "calls": 6,
+   "tris": 212
+  },
+  {
+   "k": "city:0:oostende:-318,-125 · schaduw",
+   "calls": 1,
+   "tris": 101
+  },
+  {
+   "k": "city:1:oostende:-158,-61 · schaduw",
+   "calls": 2,
+   "tris": 94
+  },
+  {
+   "k": "Scene · rendertarget",
+   "calls": 1,
+   "tris": 2
+  },
+  {
+   "k": "Mesh · hoofdbeeld",
+   "calls": 1,
+   "tris": 1
+  }
+ ],
+ "l2": [
+  {
+   "k": "city:0:oostende:-317,-123/city · rendertarget",
+   "calls": 41,
+   "tris": 296744
+  },
+  {
+   "k": "city:0:oostende:-317,-123/shadowProxy · schaduw",
+   "calls": 11,
+   "tris": 282358
+  },
+  {
+   "k": "chunk4/Mesh · rendertarget",
+   "calls": 25,
+   "tris": 216876
+  },
+  {
+   "k": "chunk8/Mesh · rendertarget",
+   "calls": 23,
+   "tris": 211900
+  },
+  {
+   "k": "chunk3/Mesh · rendertarget",
+   "calls": 13,
+   "tris": 207894
+  },
+  {
+   "k": "chunk5/Mesh · rendertarget",
+   "calls": 20,
+   "tris": 202116
+  },
+  {
+   "k": "chunk6/Mesh · rendertarget",
+   "calls": 25,
+   "tris": 194580
+  },
+  {
+   "k": "chunk7/Mesh · rendertarget",
+   "calls": 25,
+   "tris": 184568
+  },
+  {
+   "k": "train:IC 1814/Group · schaduw",
+   "calls": 22,
+   "tris": 118592
+  },
+  {
+   "k": "city:0:oostende:-318,-123/shadowProxy · schaduw",
+   "calls": 2,
+   "tris": 116092
+  },
+  {
+   "k": "city:0:oostende:-315,-123/city · rendertarget",
+   "calls": 37,
+   "tris": 60082
+  },
+  {
+   "k": "chunk4/trees · rendertarget",
+   "calls": 34,
+   "tris": 58896
+  },
+  {
+   "k": "Group/LOD · rendertarget",
+   "calls": 18,
+   "tris": 45248
+  },
+  {
+   "k": "chunk3/shadowProxy · schaduw",
+   "calls": 4,
+   "tris": 35788
+  },
+  {
+   "k": "Group/Group · rendertarget",
+   "calls": 12,
+   "tris": 30144
+  },
+  {
+   "k": "city:0:oostende:-317,-124/shadowProxy · schaduw",
+   "calls": 7,
+   "tris": 29905
+  },
+  {
+   "k": "Group/Group · schaduw",
+   "calls": 6,
+   "tris": 28032
+  },
+  {
+   "k": "chunk4/shadowProxy · schaduw",
+   "calls": 3,
+   "tris": 23482
+  },
+  {
+   "k": "city:oostende:zee/city · rendertarget",
+   "calls": 2,
+   "tris": 21515
+  },
+  {
+   "k": "Group/Mesh · rendertarget",
+   "calls": 11,
+   "tris": 17684
+  },
+  {
+   "k": "Group/shadowProxy · schaduw",
+   "calls": 8,
+   "tris": 17412
+  },
+  {
+   "k": "chunk4/trees · schaduw",
+   "calls": 8,
+   "tris": 17328
+  },
+  {
+   "k": "chunk2/osm · rendertarget",
+   "calls": 1,
+   "tris": 16980
+  },
+  {
+   "k": "chunk3/osm · rendertarget",
+   "calls": 1,
+   "tris": 15810
+  },
+  {
+   "k": "train:IC 1814/Group · rendertarget",
+   "calls": 86,
+   "tris": 15424
+  },
+  {
+   "k": "train:CUT1/Group · rendertarget",
+   "calls": 86,
+   "tris": 15334
+  },
+  {
+   "k": "chunk4/osm · rendertarget",
+   "calls": 1,
+   "tris": 13968
+  },
+  {
+   "k": "chunk5/osm · rendertarget",
+   "calls": 1,
+   "tris": 10661
+  },
+  {
+   "k": "chunk6/osm · rendertarget",
+   "calls": 1,
+   "tris": 8855
+  },
+  {
+   "k": "chunk7/osm · rendertarget",
+   "calls": 1,
+   "tris": 7439
+  },
+  {
+   "k": "city:1:oostende:-159,-61/city · rendertarget",
+   "calls": 3,
+   "tris": 4964
+  },
+  {
+   "k": "chunk2/Mesh · rendertarget",
+   "calls": 1,
+   "tris": 4400
+  },
+  {
+   "k": "city:1:oostende:-157,-61/city · rendertarget",
+   "calls": 3,
+   "tris": 3840
+  },
+  {
+   "k": "chunk3/trees · schaduw",
+   "calls": 2,
+   "tris": 3160
+  },
+  {
+   "k": "city:1:oostende:-158,-61/city · rendertarget",
+   "calls": 3,
+   "tris": 1963
+  },
+  {
+   "k": "city:1:oostende:-157,-62/city · rendertarget",
+   "calls": 3,
+   "tris": 1928
+  },
+  {
+   "k": "chunk5/ship · rendertarget",
+   "calls": 1,
+   "tris": 1810
+  },
+  {
+   "k": "chunk8/trees · rendertarget",
+   "calls": 2,
+   "tris": 1456
+  },
+  {
+   "k": "chunk3/Group · rendertarget",
+   "calls": 49,
+   "tris": 1264
+  },
+  {
+   "k": "city:0:oostende:-315,-124/city · rendertarget",
+   "calls": 7,
+   "tris": 1071
+  },
+  {
+   "k": "chunk4/Group · rendertarget",
+   "calls": 26,
+   "tris": 1070
+  },
+  {
+   "k": "chunk6/grass · rendertarget",
+   "calls": 1,
+   "tris": 666
+  },
+  {
+   "k": "city:0:oostende:-317,-124/city · rendertarget",
+   "calls": 2,
+   "tris": 602
+  },
+  {
+   "k": "chunk3/Group · schaduw",
+   "calls": 1,
+   "tris": 576
+  },
+  {
+   "k": "city:0:oostende:-316,-123/city · rendertarget",
+   "calls": 4,
+   "tris": 446
+  },
+  {
+   "k": "Group/Mesh · schaduw",
+   "calls": 1,
+   "tris": 384
+  },
+  {
+   "k": "chunk4/LOD · rendertarget",
+   "calls": 11,
+   "tris": 368
+  },
+  {
+   "k": "city:0:oostende:-315,-124/shadowProxy · schaduw",
+   "calls": 2,
+   "tris": 332
+  },
+  {
+   "k": "chunk7/grass · rendertarget",
+   "calls": 1,
+   "tris": 324
+  },
+  {
+   "k": "chunk7/Group · rendertarget",
+   "calls": 18,
+   "tris": 274
+  },
+  {
+   "k": "city:0:oostende:-316,-123/shadowProxy · schaduw",
+   "calls": 6,
+   "tris": 212
+  },
+  {
+   "k": "chunk6/Group · rendertarget",
+   "calls": 14,
+   "tris": 206
+  },
+  {
+   "k": "city:1:oostende:-159,-61/trees · rendertarget",
+   "calls": 5,
+   "tris": 152
+  },
+  {
+   "k": "city:0:oostende:-318,-125/shadowProxy · schaduw",
+   "calls": 1,
+   "tris": 101
+  },
+  {
+   "k": "city:1:oostende:-158,-61/shadowProxy · schaduw",
+   "calls": 2,
+   "tris": 94
+  },
+  {
+   "k": "city:1:oostende:-158,-61/trees · rendertarget",
+   "calls": 3,
+   "tris": 76
+  },
+  {
+   "k": "chunk5/Group · rendertarget",
+   "calls": 4,
+   "tris": 68
+  },
+  {
+   "k": "chunk6/flowers · rendertarget",
+   "calls": 1,
+   "tris": 18
+  },
+  {
+   "k": "chunk7/trees · rendertarget",
+   "calls": 1,
+   "tris": 4
+  },
+  {
+   "k": "Scene/Mesh · rendertarget",
+   "calls": 1,
+   "tris": 2
+  }
+ ],
+ "mat": [
+  {
+   "k": "MeshStandardMaterial · rendertarget",
+   "calls": 555,
+   "tris": 1849220
+  },
+  {
+   "k": "MeshDepthMaterial · schaduw",
+   "calls": 106,
+   "tris": 678480
+  },
+  {
+   "k": "Cesium_Man-effect · rendertarget",
+   "calls": 6,
+   "tris": 28032
+  },
+  {
+   "k": "escuro · rendertarget",
+   "calls": 2,
+   "tris": 12288
+  },
+  {
+   "k": "madeira · rendertarget",
+   "calls": 2,
+   "tris": 10584
+  },
+  {
+   "k": "noiseWall100 · rendertarget",
+   "calls": 5,
+   "tris": 5760
+  },
+  {
+   "k": "steel · rendertarget",
+   "calls": 10,
+   "tris": 3904
+  },
+  {
+   "k": "telhado_azul · rendertarget",
+   "calls": 1,
+   "tris": 3744
+  },
+  {
+   "k": "vermelho · rendertarget",
+   "calls": 1,
+   "tris": 3744
+  },
+  {
+   "k": "verde_garrafa · rendertarget",
+   "calls": 1,
+   "tris": 3744
+  },
+  {
+   "k": "amarelo · rendertarget",
+   "calls": 1,
+   "tris": 3744
+  },
+  {
+   "k": "concreto · rendertarget",
+   "calls": 2,
+   "tris": 2464
+  },
+  {
+   "k": "ShaderMaterial · rendertarget",
+   "calls": 18,
+   "tris": 2226
+  },
+  {
+   "k": "wheel · rendertarget",
+   "calls": 8,
+   "tris": 1728
+  },
+  {
+   "k": "parede · rendertarget",
+   "calls": 1,
+   "tris": 1440
+  },
+  {
+   "k": "metal_escuro · rendertarget",
+   "calls": 1,
+   "tris": 1248
+  },
+  {
+   "k": "verde · rendertarget",
+   "calls": 3,
+   "tris": 1232
+  },
+  {
+   "k": "fox_material · rendertarget",
+   "calls": 1,
+   "tris": 576
+  },
+  {
+   "k": "flor_amarela · rendertarget",
+   "calls": 2,
+   "tris": 344
+  },
+  {
+   "k": "flor_rosa · rendertarget",
+   "calls": 2,
+   "tris": 344
+  },
+  {
+   "k": "black · rendertarget",
+   "calls": 2,
+   "tris": 320
+  },
+  {
+   "k": "verde_escuro · rendertarget",
+   "calls": 2,
+   "tris": 280
+  },
+  {
+   "k": "folha · rendertarget",
+   "calls": 2,
+   "tris": 176
+  },
+  {
+   "k": "bogie · rendertarget",
+   "calls": 2,
+   "tris": 144
+  },
+  {
+   "k": "frame · rendertarget",
+   "calls": 2,
+   "tris": 120
+  },
+  {
+   "k": "terra · rendertarget",
+   "calls": 1,
+   "tris": 96
+  },
+  {
+   "k": "paint · rendertarget",
+   "calls": 2,
+   "tris": 48
+  },
+  {
+   "k": "branco · rendertarget",
+   "calls": 1,
+   "tris": 48
+  },
+  {
+   "k": "MeshBasicMaterial · rendertarget",
+   "calls": 24,
+   "tris": 48
+  },
+  {
+   "k": "creme · rendertarget",
+   "calls": 1,
+   "tris": 24
+  },
+  {
+   "k": "cavaco · rendertarget",
+   "calls": 1,
+   "tris": 24
+  },
+  {
+   "k": "madeira_escura · rendertarget",
+   "calls": 1,
+   "tris": 24
+  },
+  {
+   "k": "rosa · rendertarget",
+   "calls": 1,
+   "tris": 24
+  },
+  {
+   "k": "MeshPhysicalMaterial · rendertarget",
+   "calls": 2,
+   "tris": 4
+  },
+  {
+   "k": "unspecified · rendertarget",
+   "calls": 2,
+   "tris": 2
+  },
+  {
+   "k": "OutputShader · rendertarget",
+   "calls": 1,
+   "tris": 1
+  },
+  {
+   "k": "unspecified · hoofdbeeld",
+   "calls": 1,
+   "tris": 1
+  },
+  {
+   "k": "LineBasicMaterial · rendertarget",
+   "calls": 2,
+   "tris": 0
+  }
+ ],
+ "obj": [
+  {
+   "k": "1413 · schaduw",
+   "calls": 1,
+   "tris": 139682,
+   "name": "shadowProxy",
+   "parent": "city:0:oostende:-317,-123",
+   "mat": "MeshDepthMaterial",
+   "geo": "BufferGeometry:",
+   "inst": 1,
+   "dist": 549,
+   "verts": 419046
+  },
+  {
+   "k": "1364 · rendertarget",
+   "calls": 1,
+   "tris": 124128,
+   "name": "city",
+   "parent": "city:0:oostende:-317,-123",
+   "mat": "MeshStandardMaterial",
+   "geo": "BufferGeometry:",
+   "inst": 1,
+   "dist": 199,
+   "verts": 372384
+  },
+  {
+   "k": "1167 · rendertarget",
+   "calls": 1,
+   "tris": 119952,
+   "name": "Mesh",
+   "parent": "chunk4",
+   "mat": "MeshStandardMaterial",
+   "geo": "BufferGeometry:",
+   "inst": 1666,
+   "dist": 72,
+   "verts": 144
+  },
+  {
+   "k": "1915 · rendertarget",
+   "calls": 1,
+   "tris": 119952,
+   "name": "Mesh",
+   "parent": "chunk5",
+   "mat": "MeshStandardMaterial",
+   "geo": "BufferGeometry:",
+   "inst": 1666,
+   "dist": 569,
+   "verts": 144
+  },
+  {
+   "k": "2302 · rendertarget",
+   "calls": 1,
+   "tris": 119952,
+   "name": "Mesh",
+   "parent": "chunk6",
+   "mat": "MeshStandardMaterial",
+   "geo": "BufferGeometry:",
+   "inst": 1666,
+   "dist": 1062,
+   "verts": 144
+  },
+  {
+   "k": "4819 · rendertarget",
+   "calls": 1,
+   "tris": 119952,
+   "name": "Mesh",
+   "parent": "chunk7",
+   "mat": "MeshStandardMaterial",
+   "geo": "BufferGeometry:",
+   "inst": 1666,
+   "dist": 1541,
+   "verts": 144
+  },
+  {
+   "k": "5088 · rendertarget",
+   "calls": 1,
+   "tris": 119952,
+   "name": "Mesh",
+   "parent": "chunk8",
+   "mat": "MeshStandardMaterial",
+   "geo": "BufferGeometry:",
+   "inst": 1666,
+   "dist": 1988,
+   "verts": 144
+  },
+  {
+   "k": "1837 · schaduw",
+   "calls": 1,
+   "tris": 114244,
+   "name": "shadowProxy",
+   "parent": "city:0:oostende:-318,-123",
+   "mat": "MeshDepthMaterial",
+   "geo": "BufferGeometry:",
+   "inst": 1,
+   "dist": 568,
+   "verts": 342732
+  },
+  {
+   "k": "1550 · rendertarget",
+   "calls": 1,
+   "tris": 109440,
+   "name": "Mesh",
+   "parent": "chunk3",
+   "mat": "MeshStandardMaterial",
+   "geo": "BufferGeometry:",
+   "inst": 1520,
+   "dist": 429,
+   "verts": 144
+  },
+  {
+   "k": "1414 · schaduw",
+   "calls": 1,
+   "tris": 72045,
+   "name": "shadowProxy",
+   "parent": "city:0:oostende:-317,-123",
+   "mat": "MeshDepthMaterial",
+   "geo": "BufferGeometry:",
+   "inst": 1,
+   "dist": 549,
+   "verts": 216135
+  },
+  {
+   "k": "1365 · rendertarget",
+   "calls": 1,
+   "tris": 63720,
+   "name": "city",
+   "parent": "city:0:oostende:-317,-123",
+   "mat": "MeshStandardMaterial",
+   "geo": "BufferGeometry:",
+   "inst": 1,
+   "dist": 199,
+   "verts": 191160
+  },
+  {
+   "k": "1412 · schaduw",
+   "calls": 1,
+   "tris": 51214,
+   "name": "shadowProxy",
+   "parent": "city:0:oostende:-317,-123",
+   "mat": "MeshDepthMaterial",
+   "geo": "BufferGeometry:",
+   "inst": 1,
+   "dist": 549,
+   "verts": 153642
+  },
+  {
+   "k": "1276 · rendertarget",
+   "calls": 1,
+   "tris": 51200,
+   "name": "Mesh",
+   "parent": "Scene",
+   "mat": "MeshStandardMaterial",
+   "geo": "BufferGeometry:",
+   "inst": 1,
+   "dist": 53,
+   "verts": 25921
+  },
+  {
+   "k": "3549 · schaduw",
+   "calls": 1,
+   "tris": 42688,
+   "name": "Mesh",
+   "parent": "Group",
+   "mat": "MeshDepthMaterial",
+   "geo": "BufferGeometry:",
+   "inst": 1,
+   "dist": 635,
+   "verts": 26460
+  },
+  {
+   "k": "3627 · schaduw",
+   "calls": 1,
+   "tris": 42688,
+   "name": "Mesh",
+   "parent": "Group",
+   "mat": "MeshDepthMaterial",
+   "geo": "BufferGeometry:",
+   "inst": 1,
+   "dist": 646,
+   "verts": 26460
+  },
+  {
+   "k": "1380 · rendertarget",
+   "calls": 1,
+   "tris": 41496,
+   "name": "city",
+   "parent": "city:0:oostende:-317,-123",
+   "mat": "MeshStandardMaterial",
+   "geo": "BufferGeometry:",
+   "inst": 1,
+   "dist": 199,
+   "verts": 124488
+  },
+  {
+   "k": "1616 · rendertarget",
+   "calls": 1,
+   "tris": 38192,
+   "name": "Mesh",
+   "parent": "chunk3",
+   "mat": "MeshStandardMaterial",
+   "geo": "BufferGeometry:",
+   "inst": 1,
+   "dist": 429,
+   "verts": 114576
+  },
+  {
+   "k": "5100 · rendertarget",
+   "calls": 1,
+   "tris": 32288,
+   "name": "Mesh",
+   "parent": "chunk8",
+   "mat": "MeshStandardMaterial",
+   "geo": "BufferGeometry:",
+   "inst": 1,
+   "dist": 1988,
+   "verts": 96864
+  },
+  {
+   "k": "1225 · rendertarget",
+   "calls": 1,
+   "tris": 31896,
+   "name": "Mesh",
+   "parent": "chunk4",
+   "mat": "MeshStandardMaterial",
+   "geo": "BufferGeometry:",
+   "inst": 1,
+   "dist": 72,
+   "verts": 95688
+  },
+  {
+   "k": "1933 · rendertarget",
+   "calls": 1,
+   "tris": 29524,
+   "name": "Mesh",
+   "parent": "chunk5",
+   "mat": "MeshStandardMaterial",
+   "geo": "BufferGeometry:",
+   "inst": 1,
+   "dist": 569,
+   "verts": 88572
+  },
+  {
+   "k": "1551 · rendertarget",
+   "calls": 1,
+   "tris": 25104,
+   "name": "Mesh",
+   "parent": "chunk3",
+   "mat": "MeshStandardMaterial",
+   "geo": "BufferGeometry:",
+   "inst": 1,
+   "dist": 429,
+   "verts": 75312
+  },
+  {
+   "k": "1640 · rendertarget",
+   "calls": 1,
+   "tris": 24840,
+   "name": "city",
+   "parent": "city:0:oostende:-315,-123",
+   "mat": "MeshStandardMaterial",
+   "geo": "BufferGeometry:",
+   "inst": 1,
+   "dist": 177,
+   "verts": 74520
+  },
+  {
+   "k": "1141 · schaduw",
+   "calls": 1,
+   "tris": 23213,
+   "name": "shadowProxy",
+   "parent": "city:0:oostende:-317,-124",
+   "mat": "MeshDepthMaterial",
+   "geo": "BufferGeometry:",
+   "inst": 1,
+   "dist": 633,
+   "verts": 69639
+  },
+  {
+   "k": "2330 · rendertarget",
+   "calls": 1,
+   "tris": 22792,
+   "name": "Mesh",
+   "parent": "chunk6",
+   "mat": "MeshStandardMaterial",
+   "geo": "BufferGeometry:",
+   "inst": 1,
+   "dist": 1062,
+   "verts": 68376
+  },
+  {
+   "k": "1238 · schaduw",
+   "calls": 1,
+   "tris": 21033,
+   "name": "shadowProxy",
+   "parent": "chunk4",
+   "mat": "MeshDepthMaterial",
+   "geo": "BufferGeometry:",
+   "inst": 1,
+   "dist": 605,
+   "verts": 63099
+  },
+  {
+   "k": "5089 · rendertarget",
+   "calls": 1,
+   "tris": 20556,
+   "name": "Mesh",
+   "parent": "chunk8",
+   "mat": "MeshStandardMaterial",
+   "geo": "BufferGeometry:",
+   "inst": 1,
+   "dist": 1988,
+   "verts": 61668
+  },
+  {
+   "k": "1641 · rendertarget",
+   "calls": 1,
+   "tris": 20496,
+   "name": "city",
+   "parent": "city:0:oostende:-315,-123",
+   "mat": "MeshStandardMaterial",
+   "geo": "BufferGeometry:",
+   "inst": 1,
+   "dist": 177,
+   "verts": 61488
+  },
+  {
+   "k": "1054 · rendertarget",
+   "calls": 1,
+   "tris": 20106,
+   "name": "city",
+   "parent": "city:oostende:zee",
+   "mat": "MeshStandardMaterial",
+   "geo": "BufferGeometry:",
+   "inst": 1,
+   "dist": 4191,
+   "verts": 60318
+  },
+  {
+   "k": "1166 · rendertarget",
+   "calls": 1,
+   "tris": 19992,
+   "name": "Mesh",
+   "parent": "chunk4",
+   "mat": "MeshStandardMaterial",
+   "geo": "BufferGeometry:",
+   "inst": 1666,
+   "dist": 72,
+   "verts": 24
+  },
+  {
+   "k": "1914 · rendertarget",
+   "calls": 1,
+   "tris": 19992,
+   "name": "Mesh",
+   "parent": "chunk5",
+   "mat": "MeshStandardMaterial",
+   "geo": "BufferGeometry:",
+   "inst": 1666,
+   "dist": 569,
+   "verts": 24
+  },
+  {
+   "k": "2301 · rendertarget",
+   "calls": 1,
+   "tris": 19992,
+   "name": "Mesh",
+   "parent": "chunk6",
+   "mat": "MeshStandardMaterial",
+   "geo": "BufferGeometry:",
+   "inst": 1666,
+   "dist": 1062,
+   "verts": 24
+  },
+  {
+   "k": "4818 · rendertarget",
+   "calls": 1,
+   "tris": 19992,
+   "name": "Mesh",
+   "parent": "chunk7",
+   "mat": "MeshStandardMaterial",
+   "geo": "BufferGeometry:",
+   "inst": 1666,
+   "dist": 1541,
+   "verts": 24
+  },
+  {
+   "k": "5087 · rendertarget",
+   "calls": 1,
+   "tris": 19992,
+   "name": "Mesh",
+   "parent": "chunk8",
+   "mat": "MeshStandardMaterial",
+   "geo": "BufferGeometry:",
+   "inst": 1666,
+   "dist": 1988,
+   "verts": 24
+  },
+  {
+   "k": "1198 · rendertarget",
+   "calls": 1,
+   "tris": 19536,
+   "name": "Mesh",
+   "parent": "chunk4",
+   "mat": "MeshStandardMaterial",
+   "geo": "BufferGeometry:",
+   "inst": 1,
+   "dist": 72,
+   "verts": 58608
+  },
+  {
+   "k": "1549 · rendertarget",
+   "calls": 1,
+   "tris": 18240,
+   "name": "Mesh",
+   "parent": "chunk3",
+   "mat": "MeshStandardMaterial",
+   "geo": "BufferGeometry:",
+   "inst": 1520,
+   "dist": 429,
+   "verts": 24
+  },
+  {
+   "k": "1625 · schaduw",
+   "calls": 1,
+   "tris": 17583,
+   "name": "shadowProxy",
+   "parent": "chunk3",
+   "mat": "MeshDepthMaterial",
+   "geo": "BufferGeometry:",
+   "inst": 1,
+   "dist": 871,
+   "verts": 52749
+  },
+  {
+   "k": "2158 · rendertarget",
+   "calls": 1,
+   "tris": 16980,
+   "name": "osm",
+   "parent": "chunk2",
+   "mat": "MeshStandardMaterial",
+   "geo": "BufferGeometry:",
+   "inst": 1,
+   "dist": 929,
+   "verts": 50940
+  },
+  {
+   "k": "4853 · rendertarget",
+   "calls": 1,
+   "tris": 16572,
+   "name": "Mesh",
+   "parent": "chunk7",
+   "mat": "MeshStandardMaterial",
+   "geo": "BufferGeometry:",
+   "inst": 1,
+   "dist": 1541,
+   "verts": 49716
+  },
+  {
+   "k": "1783 · rendertarget",
+   "calls": 1,
+   "tris": 15810,
+   "name": "osm",
+   "parent": "chunk3",
+   "mat": "MeshStandardMaterial",
+   "geo": "BufferGeometry:",
+   "inst": 1,
+   "dist": 429,
+   "verts": 47430
+  },
+  {
+   "k": "2303 · rendertarget",
+   "calls": 1,
+   "tris": 14448,
+   "name": "Mesh",
+   "parent": "chunk6",
+   "mat": "MeshStandardMaterial",
+   "geo": "BufferGeometry:",
+   "inst": 1,
+   "dist": 1062,
+   "verts": 43344
+  }
+ ],
+ "cam": {
+  "far": 9500
+ },
+ "sceneChildren": 75,
+ "profile": "high"
+}

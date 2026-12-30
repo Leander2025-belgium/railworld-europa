@@ -28,7 +28,7 @@ const { serve, BASE } = require(path.join(ROOT, 'tests/e2e/serve.cjs'));
         const pass = material.isMeshDepthMaterial || material.isMeshDistanceMaterial || (rt && /shadow/i.test(rt.texture?.name || '')) ? 'schaduw' : rt ? 'rendertarget' : 'hoofdbeeld';
         const [p1, p2] = pathOf(object); add(agg.l1, p1 + ' · ' + pass, 1, tris); if (p2) add(agg.l2, p2 + ' · ' + pass, 1, tris); add(agg.pass, pass, 1, tris);
         add(agg.mat, (material.name || material.type) + ' · ' + pass, 1, tris);
-        { const k = object.id + ' · ' + pass; const a = agg.obj[k] || (agg.obj[k] = { calls: 0, tris: 0, name: label(object), parent: object.parent ? label(object.parent) : '', mat: material.name || material.type, geo: geometry.type + ':' + (geometry.name || ''), inst: inst, dist: Math.round(object.getWorldPosition(new object.position.constructor()).distanceTo(camera.position)), verts: pos ? pos.count : 0 }); a.calls++; a.tris += tris; }
+        { const k = object.id + ' · ' + pass; const a = agg.obj[k] || (agg.obj[k] = { calls: 0, tris: 0, name: label(object), parent: object.parent ? label(object.parent) : '', mat: material.name || material.type, geo: geometry.type + ':' + (geometry.name || ''), inst: inst, dist: Math.round(object.getWorldPosition(new object.position.constructor()).distanceTo(camera.position)), verts: pos ? pos.count : 0, bb: (geometry.boundingBox || (geometry.computeBoundingBox(), geometry.boundingBox)) ? ['x','y','z'].map(a => +(geometry.boundingBox.max[a] - geometry.boundingBox.min[a]).toFixed(2)).join('x') : '', col: material.color ? material.color.getHexString() : '', cast: object.castShadow }); a.calls++; a.tris += tris; }
       } catch (e) { /* telling overslaan */ }
       return orig(camera, scene, geometry, material, object, group);
     };
@@ -39,7 +39,7 @@ const { serve, BASE } = require(path.join(ROOT, 'tests/e2e/serve.cjs'));
   });
   fs.writeFileSync(OUT, JSON.stringify(res, null, 1)); console.log('three.info', JSON.stringify(res.info), 'per pass', JSON.stringify(res.pass));
   console.log('--- niveau 1'); for (const x of res.l1.slice(0, 25)) console.log(String(x.tris).padStart(9), String(x.calls).padStart(5), x.k);
-  console.log('--- objecten'); for (const x of res.obj.slice(0, 25)) console.log(String(x.tris).padStart(9), String(x.calls).padStart(4), x.k, '|', x.name, '<', x.parent, '|', x.mat, '|', x.geo, '| inst', x.inst, '| d', x.dist, '| v', x.verts);
+  console.log('--- objecten'); for (const x of res.obj.slice(0, 25)) console.log(String(x.tris).padStart(9), String(x.calls).padStart(4), x.k, '|', x.name, '<', x.parent, '|', x.mat, '|', x.geo, '| inst', x.inst, '| d', x.dist, '| v', x.verts, '| bb', x.bb, x.col, x.cast ? 'cast' : '');
   console.log('--- niveau 2'); for (const x of res.l2.slice(0, 30)) console.log(String(x.tris).padStart(9), String(x.calls).padStart(5), x.k);
   await b.close();
 })();
