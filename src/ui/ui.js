@@ -21,7 +21,7 @@ import { HUD_LEVELS, hudLevelOf, nextLevel, LAYOUT_KEY } from './hudLayout.js';
 import * as THREE from 'three';
 import { t, applyI18n, LANGS, loadLang, setLang, _t } from '../core/i18n.js';
 import { landmarkFor } from '../stations/landmarks.js';
-import { settings, saveSettings, PROFILES, gfx } from '../core/settings.js';
+import { settings, saveSettings, PROFILES, MAIN_PROFILES, gfx } from '../core/settings.js';
 import { live } from '../live/liveClient.js';
 import { fmtTime, fmtDur, fmtDist, bus, clamp, parseTime } from '../core/util.js';
 import { carTemplate } from '../trains/builder.js';
@@ -219,7 +219,7 @@ export class UI {
     this.show('settingsScreen'); const S = settings; const opts = (arr, sel) => arr.map(([v, l]) => `<option value="${v}" ${v === sel ? 'selected' : ''}>${l}</option>`).join('');
     const c = S.custom || PROFILES.high;
     $('#settingsBody').innerHTML = `<label>${t('set.lang')}<select id="xLang">${opts(LANGS, S.lang)}</select></label>
-      <label>${t('set.profile')}<select id="xProf">${opts([...Object.keys(PROFILES), 'custom'].map(p => [p, t('prof.' + p)]), S.profile)}</select></label>
+      <label>${t('set.profile')}<select id="xProf"><optgroup label="${_t('Profielen')}">${opts(MAIN_PROFILES.map(p => [p, t('prof.' + p)]), S.profile)}</optgroup><optgroup label="${_t('Meer profielen')}">${opts([...Object.keys(PROFILES).filter(p => !MAIN_PROFILES.includes(p)), 'custom'].map(p => [p, t('prof.' + p)]), S.profile)}</optgroup></select></label>
       <fieldset id="xCustom" ${S.profile === 'custom' ? '' : 'hidden'}><legend>${t('prof.custom')}</legend>
         <label>${t('set.view')}<input id="cView" type="range" min="2500" max="9500" step="500" value="${c.view}"></label><label>${t('set.shadows')}<select id="cSh">${opts([[0, 'uit'], [1024, '1024'], [2048, '2048'], [4096, '4096']], c.shadows)}</select></label>
         <label>${t('set.trees')}<input id="cTrees" type="range" min="0.1" max="1" step="0.05" value="${c.trees}"></label><label>${t('set.grass')}<input id="cGrass" type="range" min="0" max="1" step="0.1" value="${c.grass}"></label>

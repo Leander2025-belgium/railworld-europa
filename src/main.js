@@ -37,6 +37,7 @@ import { companyScreen } from './ui/companyui.js';
 import { mpScreen } from './ui/mpui.js';
 import { lifeTick, lifeTrip } from './ui/lifeui.js';
 import { ecoActive, watchBattery } from './core/energy.js';
+import { PERF } from './core/perfStats.js';
 import { createWatchdog } from './core/watchdog.js';
 
 const CAMS = { driver: ['cab', 'chase', 'side', 'drone', 'trackside', 'platform', 'cinematic', 'free', 'photo'], passenger: ['fp', 'tp', 'chase', 'side', 'drone', 'trackside', 'platform', 'cinematic', 'free', 'photo'], conductor: ['fp', 'tp', 'chase', 'side', 'drone', 'trackside', 'cinematic', 'free', 'photo'], dispatcher: ['drone', 'free', 'trackside'] };
@@ -196,10 +197,11 @@ class App {
   startWatchdog() {
     if (this._wdTimer) return; const W = this.wd; window.__rwWatchdog = W;
     // laatste speleracties (de waakhond koppelt een hapering aan wat er net gebeurde)
-    bus.on('cam', () => W.action('cam:' + (this.game?.camMode || '?'), performance.now()));
-    addEventListener('resize', () => W.action('resize', performance.now())); document.addEventListener('visibilitychange', () => W.action(document.hidden ? 'hidden' : 'visible', performance.now()));
-    addEventListener('online', () => W.action('online', performance.now())); addEventListener('offline', () => W.action('offline', performance.now()));
-    { const ph = document.getElementById('phone'); if (ph && globalThis.MutationObserver) new MutationObserver(() => W.action(ph.hidden ? 'phone:close' : 'phone:open', performance.now())).observe(ph, { attributes: true, attributeFilter: ['hidden'] }); }
+    const act = (l) => { const t = performance.now(); W.action(l, t); PERF.action(l, t); }; // 10.2: waakhond + wisseltijden (Performance Control Center)
+    bus.on('cam', () => act('cam:' + (this.game?.camMode || '?')));
+    addEventListener('resize', () => act('resize')); document.addEventListener('visibilitychange', () => act(document.hidden ? 'hidden' : 'visible'));
+    addEventListener('online', () => act('online')); addEventListener('offline', () => act('offline'));
+    { const ph = document.getElementById('phone'); if (ph && globalThis.MutationObserver) new MutationObserver(() => act(ph.hidden ? 'phone:close' : 'phone:open')).observe(ph, { attributes: true, attributeFilter: ['hidden'] }); }
     this._wdTimer = setInterval(() => { const g = this.game; const active = !!(g && g.running && !g.paused && !document.hidden && !this._recovering);
       const r = W.check(performance.now(), active); if (!r) return; console.warn('waakhond:', r, W.log.at(-1));
       if (r === 'stall') { this._looping = false; this._loopGen = (this._loopGen || 0) + 1; this.loop(); }
@@ -232,7 +234,7 @@ class App {
   loop() {
     this.startWatchdog(); this.installGpuLoss();
     if (this._looping) return; this._looping = true; let last = performance.now(); // één lus; leest altijd het actuele spel (nodig voor overstappen)
-    const gen = this._loopGen || 0; const f = (now) => { if (gen !== (this._loopGen || 0)) return; /* 10.2: herstarte lus vervangt de oude (nooit twee lussen) */ requestAnimationFrame(f); const g = this.game; if (!g || !g.running || document.hidden) { last = now; return; } /* 9.0: verborgen tabblad: niets renderen of simuleren */ const cap = g.paused || document.hidden ? 10 : (settings.fpsLimit || gfx().fpsCap); /* 8.0: pauze/achtergrond: max. 10 FPS */ const eco = !g.paused && ecoActive(); const capE = eco ? Math.min(cap || 30, 30) : cap; /* 9.0 energiebesparing: max. 30 FPS */ if (capE && now - last < 1000 / capE - 1.5) return; const dt = Math.min(0.1, (now - last) / 1000); last = now; /* FPS-limiet: handmatig of uit het profiel */ this.dynRes(g, dt, capE); this.memTick(g, dt); this.seamlessTick(g, dt); if (eco && (g.r.resScale || 1) > 0.85) g.r.setResScale?.(0.85); this.input.pollPad(); this.keys(g); const c0 = performance.now(); try { g.frame(dt); } catch (e) { console.error(e); this.onFrameError(e); } const fms = performance.now() - c0; g.cpuMs = (g.cpuMs || 0) * 0.9 + fms * 0.1; this.wd.beat(performance.now(), fms); /* 10.2: waakhond */ this.ui.hudFrame(dt); this.ui.frameStats(dt); this.onFrame?.(dt); this.input.endFrame(); };
+    const gen = this._loopGen || 0; const f = (now) => { if (gen !== (this._loopGen || 0)) return; /* 10.2: herstarte lus vervangt de oude (nooit twee lussen) */ requestAnimationFrame(f); const g = this.game; if (!g || !g.running || document.hidden) { last = now; return; } /* 9.0: verborgen tabblad: niets renderen of simuleren */ const cap = g.paused || document.hidden ? 10 : (settings.fpsLimit || gfx().fpsCap); /* 8.0: pauze/achtergrond: max. 10 FPS */ const eco = !g.paused && ecoActive(); const capE = eco ? Math.min(cap || 30, 30) : cap; /* 9.0 energiebesparing: max. 30 FPS */ if (capE && now - last < 1000 / capE - 1.5) return; const ivMs = now - last; const dt = Math.min(0.1, ivMs / 1000); last = now; /* FPS-limiet: handmatig of uit het profiel */ this.dynRes(g, dt, capE); this.memTick(g, dt); this.seamlessTick(g, dt); if (eco && (g.r.resScale || 1) > 0.85) g.r.setResScale?.(0.85); this.input.pollPad(); this.keys(g); const c0 = performance.now(); try { g.frame(dt); } catch (e) { console.error(e); this.onFrameError(e); } const fms = performance.now() - c0; g.cpuMs = (g.cpuMs || 0) * 0.9 + fms * 0.1; this.wd.beat(performance.now(), fms); /* 10.2: waakhond */ PERF.frame(ivMs, fms); /* 10.2 Performance Control Center */ this.ui.hudFrame(dt); this.ui.frameStats(dt); this.onFrame?.(dt); this.input.endFrame(); };
     requestAnimationFrame(f);
   }
   // 7.0: dynamische resolutie op basis van gemeten frametijden (geen temperatuur: die is in de browser niet betrouwbaar leesbaar)
@@ -267,6 +269,7 @@ class App {
     if (I.hit('F3')) { settings.showDiag = !settings.showDiag; }
     if (I.hit('F4')) this.ui.exportDiag();
     if (I.hit('F6')) import('./ui/diagnostics.js').then(m => m.diagnosticsScreen(this.ui)); // 9.0 uitgebreide diagnose
+    if (I.hit('F7')) import('./ui/perfCenter.js').then(m => m.perfCenterScreen(this.ui)); // 10.2 Performance Control Center
     if (I.hit('F1')) { g.paused = true; this.ui.help(); }
     if (I.hit('F5')) this.saveTo('quick'); // 9.7.1 snel opslaan (eigen slot, gecontroleerd)
     if (I.hit('F7') && this.ui.dhud) { if (I.keys.has('ShiftLeft') || I.keys.has('ShiftRight')) { this.ui.dhud.panelsCtl.reset(); this.ui.toast('↺ ' + tx('hud.resetDone', 'HUD-panelen hersteld'), 'info'); } else { settings.hudLevel = nextLevel(hudLevelOf(settings)); saveSettings(); this.ui.toast('🖥 ' + tx('hudlvl.' + settings.hudLevel, settings.hudLevel), 'info'); } } // 9.7.1 HUD 7.1

@@ -37,15 +37,8 @@ export function classifyGpu(name) {
 }
 export const HW_LABEL = trMap({ hardware: 'echte GPU', virtual: 'virtuele GPU (geen hardwaretest)', software: 'softwarerendering (geen hardwaretest)', unknown: 'onbekende adapter' }); /* vertaalt bij het lezen (taalwissel-veilig) */
 // Statistiek over frametijden in ms (pure functie, unit-getest).
-export function frameStats(ms) {
-  const a = [...ms].filter(x => Number.isFinite(x) && x > 0).sort((x, y) => x - y), n = a.length;
-  if (!n) return { frames: 0 };
-  const q = (p) => a[Math.min(n - 1, Math.floor(n * p))], sum = a.reduce((s, x) => s + x, 0);
-  const worst = a.slice(Math.floor(n * 0.99)), lowMs = worst.reduce((s, x) => s + x, 0) / worst.length;
-  const r1 = (x) => Math.round(x * 10) / 10;
-  return { frames: n, avgFps: r1(1000 * n / sum), p50: r1(q(0.5)), p95: r1(q(0.95)), p99: r1(q(0.99)), max: r1(a[n - 1]),
-    low1Fps: r1(1000 / lowMs), over33: +(a.filter(x => x > 33.4).length / n).toFixed(3), over50: +(a.filter(x => x > 50).length / n).toFixed(3) };
-}
+export { frameStats } from './perfStats.js'; // 10.2: verhuisd (ook gebruikt door het Performance Control Center)
+import { frameStats } from './perfStats.js';
 
 // Advies: het zwaarste profiel dat het doel haalt. "Haalt" = gemiddelde ≥ 95 % van het doel, p95 ≤ 1,25 × frame-budget
 // en 1%-low ≥ 60 % van het doel. Haalt geen enkel profiel 60, dan het zwaarste dat 30 haalt; anders het lichtste.

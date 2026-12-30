@@ -59,7 +59,8 @@ export function worldInfo(g) {
 // ---------- scherm ----------
 export async function diagnosticsScreen(ui) {
   const g = ui.app?.game?.running ? ui.app.game : null; const rep = { version: VERSION, time: new Date().toISOString() };
-  ui.modal(`<h2>${_t('🩺 Diagnose')}</h2><div id="dgBody"><p>${_t('Systeem controleren…')}</p></div><div class="row"><button id="dgFull">${_t('Volledige installatie controleren')}</button><button id="dgJson">${_t('Rapport downloaden (JSON)')}</button><button id="dgClose">${_t('Sluiten')}</button></div>`, 'wide');
+  ui.modal(`<h2>${_t('🩺 Diagnose')}</h2><div id="dgBody"><p>${_t('Systeem controleren…')}</p></div><div class="row"><button id="dgFull">${_t('Volledige installatie controleren')}</button><button id="dgJson">${_t('Rapport downloaden (JSON)')}</button><button id="dgPerf">${_t('Performance Control Center')}</button><button id="dgClose">${_t('Sluiten')}</button></div>`, 'wide');
+  document.getElementById('dgPerf').onclick = () => import('./perfCenter.js').then(m => m.perfCenterScreen(ui)); // 10.2
   const B = document.getElementById('dgBody'); document.getElementById('dgClose').onclick = () => { ui.closeModal(); if (g) g.paused = false; };
   document.getElementById('dgJson').onclick = () => { const a = document.createElement('a'); a.download = 'railworld-diagnose-' + Date.now() + '.json'; a.href = URL.createObjectURL(new Blob([JSON.stringify(rep, null, 1)], { type: 'application/json' })); a.click(); };
   const ok = (b) => b ? '✅' : '❌', row = (k, v) => `<tr><td>${esc(k)}</td><td>${v}</td></tr>`;

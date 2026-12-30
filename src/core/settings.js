@@ -21,6 +21,15 @@ export const PROFILES = {
   // 9.0: Extreme Reality – maximale zichtafstand en detail voor krachtige gaming-pc's (niet voor laptops zonder actieve koeling)
   extreme:     { taa: true, csm: true, ssr: true, motionBlur: true, clouds: 40, scan: '4k', pixelRatio: 2.0,  shadows: 4096, smaa: true,  bloom: true,  gtao: true,  view: 14000, ahead: 13000, behind: 4000, lateral: 1800, trees: 1.0, grass: 1.0, buildings: 1.0, texSize: 1024, fog: 1.4, rainDrops: 9000, aiRender: 24, grade: true, assets: 1 }
 };
+// 10.2 Adaptive Graphics: zes hoofdprofielen (de keuzelijst toont ze bovenaan; alle bestaande profielen blijven onder
+// 'Meer profielen' en in opgeslagen instellingen geldig). Ultra Light en Balanced zijn nieuw: hun waarden komen uit de
+// bestaande, geteste profielen (Very low resp. Medium) – Ultra Light begrenst daarnaast op 30 FPS en tekent minder AI-treinen.
+PROFILES.ultralight = { ...PROFILES.verylow, pixelRatio: 0.5, aiRender: 2, fpsCap: 30 };
+PROFILES.balanced = { ...PROFILES.medium };
+export const MAIN_PROFILES = ['ultralight', 'mobile', 'balanced', 'high', 'ultra', 'cinematic'];
+// bij welk hoofdprofiel hoort een (oud of automatisch gekozen) profiel – voor weergave in het Performance Control Center
+const MAIN_OF = { verylow: 'ultralight', battery: 'ultralight', mobileSaver: 'ultralight', mobileQuality: 'mobile', tablet: 'mobile', low: 'balanced', medium: 'balanced', m4battery: 'balanced', m4balanced: 'balanced', m4quality: 'high', extreme: 'ultra', photo: 'cinematic' };
+export const mainProfileOf = (id) => MAIN_PROFILES.includes(id) ? id : MAIN_OF[id] || (id === 'custom' ? 'custom' : 'high');
 const KEY = 'tsd2.settings';
 const DEFAULTS = { renderer: 'auto', cabFov: 62, cabPitch: -5, camMotion: 0.5, camPreset: 'stable', camShake: 0, camSway: 0, camVert: 0, camTilt: 0, camSmooth: 0.3, camHeight: 0, camDist: 1, walkBob: 0, autoExposure: true, motionBlur: 'subtle', wetReflections: true, lightVolumes: true, trainGrime: 0.35, walkSpeed: 1.45, runMul: 2.3, devCollision: false, fpsLimit: 0, dynRes: true, energySaver: 'off', hudMode: 'realistic', lang: 'nl', profile: 'high', custom: null, hud: 'full', difficulty: 'beginner', speedMode: 'balanced', freeAtp: true, freeDerail: false, volume: { master: 0.8, train: 0.9, env: 0.7, voice: 0.9 }, voice: true, subtitles: true, sensitivity: 1, invertY: false, showDiag: false, traffic: true, events: true, eventRate: 1, eventSeverity: 'normal', autoSave: true, brakeAdvisor: true, worldMode: 'sim', liveHub: '', memProfile: 'auto' };
 export const settings = load();

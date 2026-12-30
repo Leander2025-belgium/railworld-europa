@@ -82,3 +82,29 @@ test('trackMesh: dwarsliggers in blokken met afstandsgrens', async () => {
   const src = fs.readFileSync(new URL('../src/railway/trackMesh.js', import.meta.url), 'utf8');
   assert.match(src, /SLEEPER_BLOCK/); assert.match(src, /DIST_CULL\.add\(m, SLEEPER_FAR\)/);
 });
+
+// 10.2 Adaptive Graphics: zes hoofdprofielen, oude profielen blijven geldig
+test('profielen: zes hoofdprofielen bestaan, elk oud profiel hoort bij een hoofdprofiel, oplopende zwaarte', async () => {
+  const S = await import('../src/core/settings.js');
+  assert.deepEqual(S.MAIN_PROFILES, ['ultralight', 'mobile', 'balanced', 'high', 'ultra', 'cinematic']);
+  for (const p of S.MAIN_PROFILES) assert.ok(S.PROFILES[p], p);
+  for (const p of Object.keys(S.PROFILES)) assert.ok(S.MAIN_PROFILES.includes(S.mainProfileOf(p)), p + ' → ' + S.mainProfileOf(p));
+  const w = (p) => S.PROFILES[p].view * (S.PROFILES[p].pixelRatio ** 2) * (1 + (S.PROFILES[p].shadows || 0) / 2048);
+  for (let i = 1; i < S.MAIN_PROFILES.length; i++) assert.ok(w(S.MAIN_PROFILES[i]) > w(S.MAIN_PROFILES[i - 1]), S.MAIN_PROFILES[i]);
+  for (const L of ['nl', 'en', 'fr', 'de', 'da']) { const d = JSON.parse(fs.readFileSync(new URL('../data/i18n/' + L + '.json', import.meta.url), 'utf8')); for (const p of S.MAIN_PROFILES) assert.ok(d['prof.' + p], L + ' prof.' + p); }
+});
+
+// 10.2 Performance Control Center: meetkern
+import { createPerfStats } from '../src/core/perfStats.js';
+import { frameStats as fsBench } from '../src/core/benchmark.js';
+test('perfStats: ringbuffer, percentielen, wisseltijd = traagste frame na een actie, onderbroken actie gemarkeerd', () => {
+  const P = createPerfStats({ size: 100, window: 5 });
+  for (let i = 0; i < 150; i++) P.frame(i % 50 === 0 ? 100 : 16.7, 4);
+  const s = P.summary(); assert.equal(s.frames, 100, 'buffer begrensd'); assert.equal(P.frames, 150); assert.ok(s.avgFps > 40 && s.avgFps < 60); assert.equal(s.max, 100); assert.equal(s.cpuAvgMs, 4);
+  assert.deepEqual(s, { ...fsBench(Array.from(P.series().interval)), cpuAvgMs: 4 }, 'zelfde statistiek als de benchmark');
+  P.action('cam:chase', 1000); P.frame(16.7); P.frame(240); P.frame(16.7); P.frame(16.7); P.frame(16.7);
+  assert.deepEqual(P.actions.at(-1), { label: 'cam:chase', at: 1000, worstMs: 240 });
+  P.action('cam:cab', 2000); P.frame(30); P.action('phone:open', 2100); for (let i = 0; i < 5; i++) P.frame(20);
+  const a = P.actions; assert.equal(a.at(-2).label, 'cam:cab'); assert.equal(a.at(-2).cut, true); assert.equal(a.at(-2).worstMs, 30); assert.equal(a.at(-1).worstMs, 20);
+  P.frame(NaN); P.frame(-1); assert.equal(P.frames, 150 + 5 + 1 + 5, 'ongeldige intervallen genegeerd');
+});
