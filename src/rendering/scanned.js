@@ -24,6 +24,11 @@ function ktxLoader(renderer) {
 }
 // lagen die terrainDetail.js op de CPU uitleest (moet overeenkomen met LAYERS daar)
 export const CPU_LAYERS = new Set(['grass', 'meadow', 'forest', 'farmland', 'rock', 'platform', 'sand', 'snow', 'ballast']);
+// 10.2 Instant Loading: lagen die alleen op de CPU gebruikt worden (terreindetail leest hun pixels) en nergens als GPU-materiaal.
+// Daarvan worden geen GPU-texturen (KTX2/JPG-diff/nor/arm) meer geladen, alleen de twee JPG-beelden voor terrainDetail:
+// gemeten 15 KTX2-bestanden (1k: ~15 MB, 2k: ~70 MB) die gedownload en getranscodeerd werden zonder ooit getekend te worden.
+// scannedMaterial() geeft voor deze sets null (procedurele terugval) mocht ooit een module ze toch als materiaal vragen.
+export const CPU_ONLY = new Set(['meadow', 'farmland', 'rock', 'platform', 'snow']);
 export function disposeKtx() { ktx?.dispose(); ktx = null; KTX_STATE.on = false; }
 export const SCAN_FAIL = []; // 9.0 diagnose: fototexturen die niet geladen konden worden
 export function scanInfo() { return { ktx2: { ...KTX_STATE }, res: state.res, loaded: [...state.sets.keys()], failed: [...SCAN_FAIL], available: Object.keys(state.manifest?.materials || {}) }; }
@@ -40,7 +45,8 @@ export async function loadScanned(res, names, base = new URL('../../', import.me
   const want = names || Object.keys(state.manifest.materials).filter(n => state.manifest.materials[n].use !== 'interior'); // 9.6: interieurtexturen laadt interiorPBR.js zelf
   const pick = (n) => { const f = state.manifest.materials[n]?.files || {}; for (const r of [res, '2k', '1k']) if (f[r + '/diff'] && f[r + '/nor'] && f[r + '/arm']) return r; return null; };
   await Promise.all(want.map(async n => { const r = pick(n); if (!r) return; const F = state.manifest.materials[n].files, p = (k) => loadMap(`assets/pbr/${r}/${n}_${k}.jpg`, F[r + '/' + k], k === 'diff', base);
-    try { const [diff, nor, arm] = await Promise.all([p('diff'), p('nor'), p('arm')]); const set = { diff, nor, arm, res: r, dim: scanDim(n) };
+    try { if (CPU_ONLY.has(n)) { const src = await Promise.all(['diff', 'nor'].map(k => load(new URL(`assets/pbr/${r}/${n}_${k}.jpg`, base).href, false).then(t => t.image))); state.sets.set(n, { cpuOnly: true, src, res: r, dim: scanDim(n) }); return; }
+      const [diff, nor, arm] = await Promise.all([p('diff'), p('nor'), p('arm')]); const set = { diff, nor, arm, res: r, dim: scanDim(n) };
       // terrainDetail leest pixels op de CPU; een KTX2-textuur is GPU-gecomprimeerd en niet tekenbaar → daarvoor tijdelijk de JPG (vrijgegeven na het bouwen)
       if (CPU_LAYERS.has(n) && (diff.isCompressedTexture || nor.isCompressedTexture)) set.src = await Promise.all(['diff', 'nor'].map(k => load(new URL(`assets/pbr/${r}/${n}_${k}.jpg`, base).href, false).then(t => t.image)));
       state.sets.set(n, set); } catch (e) { SCAN_FAIL.push(n + ' (' + r + ')'); /* 4k-pakket niet geïnstalleerd of offline */ } }));
@@ -59,7 +65,7 @@ export function hasScan(name) { return state.sets.has(name); }
 
 // Triplanair materiaal. opts: tint (kleur), scale (vermenigvuldiger op de tegelmaat), normalScale, metal (gebruik ARM.b), roughMul
 export function scannedMaterial(name, opts = {}) {
-  const s = state.sets.get(name); if (!s) return null;
+  const s = state.sets.get(name); if (!s || s.cpuOnly) return null;
   const m = new THREE.MeshStandardMaterial({ color: opts.tint ?? 0xffffff, roughness: opts.roughMul ?? 1, metalness: opts.metal ? 1 : 0, side: opts.side ?? THREE.FrontSide, transparent: false });
   if (opts.rgb) m.color.setRGB(...opts.rgb); // 9.8: lineaire kleurfactor per kanaal (mag > 1), bv. bruine scan naar grijze steenslag
   applyTriplanar(m, s, opts); m.userData.scanned = name; TRI.add(new WeakRef(m)); return m;

@@ -135,6 +135,11 @@ export class Game {
     Route.overridesFor = (id) => { try { return JSON.parse(localStorage.getItem('rw.speedOverrides.' + id) || 'null'); } catch { return null; } }; // Route Speed Editor (lokaal)
     this.route = new Route(D.route); this.speedMode = settings.speedMode || 'balanced'; this.infra = new Infra(this.route); this.ilk = new Interlocking(this.infra);
     this.ctx = { route: this.route, infra: this.infra, ilk: this.ilk, drops: buildDrops(this.route), tsr: [], adhesion: 1 };
+    this.r = await createRenderer(this.canvas, this.input, this.sharedR || null); this.sharedR = null; this.canvas = this.r.canvas; this.scene = this.r.scene; this.camera = this.r.camera; mark('renderer'); // 9.0: WebGPU of WebGL2 (automatische terugval)
+    // 9.0: gescande CC0-materialen (terugval: procedureel); na de renderer, zodat KTX2 het juiste GPU-formaat kiest (BC7/ASTC/ETC2).
+    // 10.2 Instant Loading: renderer vroeger aanmaken en de texturen op de achtergrond laden (downloaden/decoderen buiten de hoofdthread)
+    // terwijl dienstregeling, treinmodellen en verkeer opgebouwd worden; pas vóór de wereldopbouw wordt erop gewacht (gemeten: ~1,2 s wachten).
+    const scanP = Promise.race([loadScanned(scanRes(), null, undefined, this.r.renderer), new Promise(r => setTimeout(r, 20000))]).catch(() => { });
     await Promise.race([Promise.all([loadInteriorKit(), loadCabKit()]), new Promise(r => setTimeout(r, 6000))]); mark('kits'); // 10.0: interieurkit (Blender) vóór de eerste interieurs
     this.catalog = makeCatalog(D.trains); progress(0.15, t('load.timetable'));
     // 9.2 Network 3.0: berijdbare zijsporen (alleen met echte wisselaansluiting), wissels, opgestelde wagens
@@ -173,11 +178,11 @@ export class Game {
       if (cfg.mp.role !== 'driver') { sim.remote = { s: null, v: 0, doors: 1, at: this.time }; sim.autopilot = false; if (cfg.mp.role !== 'conductor') { sim.player = false; this.playerTrain = null; } } }
     if (cfg.restore) this.restore(cfg.restore);
     // weergave
-    this.r = await createRenderer(this.canvas, this.input, this.sharedR || null); this.sharedR = null; this.canvas = this.r.canvas; this.scene = this.r.scene; this.camera = this.r.camera; mark('renderer'); // 9.0: WebGPU of WebGL2 (automatische terugval)
-    // 9.0: gescande CC0-materialen (terugval: procedureel); na de renderer, zodat KTX2 het juiste GPU-formaat kiest (BC7/ASTC/ETC2)
-    try { await Promise.race([loadScanned(scanRes(), null, undefined, this.r.renderer), new Promise(r => setTimeout(r, 20000))]); } catch (e) { } mark('materials');
-    this.world = new World({ ...this.ctx, season: this.weather.season }, this.r); this.world.snow = this.weather.snowCover > 0.4 ? this.weather.snowCover : 0;
-    await this.world.ready; mark('worldInit'); progress(0.35, t('load.world'));
+    await scanP; mark('materials');
+    // 10.2 Instant Loading: startpunt doorgeven, zodat steden ver daarvan niet bij de start geladen worden (CityLayer.load)
+    const s0 = this.playerTrain ? this.playerTrain.sFront : this.infra.stationById[cfg.from]?.s; const startXZ = Number.isFinite(s0) ? this.route.pos(s0, 0, 0, {}) : null;
+    this.world = new World({ ...this.ctx, season: this.weather.season, startXZ }, this.r); this.world.snow = this.weather.snowCover > 0.4 ? this.weather.snowCover : 0;
+    await this.world.ready; mark('worldInit'); if (this.world.initT) LT.push({ k: 'worldInitParts', ms: LT[LT.length - 1].ms, parts: { ...this.world.initT } }); progress(0.35, t('load.world'));
     // 5.0: assetpipeline (GLB, gecontroleerde licenties). Uit bij profiel 'Zeer laag'; mislukt laden -> procedurele objecten blijven.
     this.assets = null; if ((gfx().assets ?? 1) > 0) { try { this.assets = await new AssetManager().init(); } catch (e) { console.warn('assets niet geladen:', e.message); this.assets = null; } }
     this.world.W.assets = this.assets; this.world.assetDensity = gfx().assets ?? 1; mark('assets');
@@ -190,12 +195,13 @@ export class Game {
     const camW = this.cameraWorld(); setOrigin(camW.x, camW.z);
     this.world.initialLoad = true;
     const t0 = performance.now();
+    const WA = { it: 0, buildMs: 0, starved: 0 }; // 10.2 laadtijddiagnose: rekentijd in de hoofdthread en wachtrondes zonder werk (terreinworker)
     while (true) { // wachten tot de omgeving rond de start geladen is
-      this.updateWorld(0.016); const s = this.world.camS; const ok = this.world.readyAround(s, 900);
+      const tb = performance.now(); if (!this.world.queue.length && this.world.pending.size) WA.starved++; this.updateWorld(0.016); WA.buildMs += performance.now() - tb; WA.it++; const s = this.world.camS; const ok = this.world.readyAround(s, 900);
       progress(0.35 + 0.6 * Math.min(1, this.world.loadedRange().n / Math.max(4, this.world.loadedRange().total + this.world.queue.length)), t('load.world'));
       if (ok || performance.now() - t0 > 60000) break; await new Promise(r => setTimeout(r, 30));
     }
-    mark('worldAround'); this.world.initialLoad = false; this.ensureStations(true); mark('stations'); this.updateViews(true); mark('views');
+    mark('worldAround'); LT.push({ k: 'worldAroundParts', ms: LT[LT.length - 1].ms, parts: { it: WA.it, buildMs: Math.round(WA.buildMs), starved: WA.starved, chunks: this.world.stats.built, stageMs: (this.world.stats.stageMs || []).map(Math.round), city: this.world.city?.stats ? { ...this.world.city.stats } : null } }); this.world.initialLoad = false; this.ensureStations(true); mark('stations'); this.updateViews(true); mark('views');
     if (this.installMode) this.installMode(this);
     if (this.pendingSpace) { this.pendingSpace(); this.pendingSpace = null; }
     // 10.2 Freeze Prevention: alle shaders (ook van verborgen objecten: cabine, interieurs, exterieur) nu voorbereiden, onder het laadscherm

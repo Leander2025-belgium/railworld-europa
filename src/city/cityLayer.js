@@ -5,7 +5,7 @@
 // Opbouw per frame binnen een tijdsbudget; cellen buiten bereik worden vrijgegeven (gedeelde geometrie blijft).
 import { _t } from '../core/i18n.js';
 import * as THREE from 'three';
-import { CELL, loadCity, pointInPoly, distToSeg, CAR_ROADS, dropCity } from './cityData.js';
+import { CELL, loadCity, pointInPoly, distToSeg, CAR_ROADS, dropCity, deferredCities } from './cityData.js';
 import { memProfile } from '../core/memory.js';
 import { freeAfterUpload, compactNormals } from '../rendering/gpuOnly.js';
 import { buildShadowProxies } from '../rendering/shadowProxy.js';
@@ -20,12 +20,20 @@ import { releaseRender } from '../rendering/release.js';
 
 export class CityLayer {
   constructor(world, ids) { this.world = world; this.W = world.W; this.ids = ids; this.cities = []; this.cells = new Map(); this.queue = []; this.stats = { built: 0, disposed: 0, ms: 0, cells0: 0, cells1: 0, buildings: 0 }; this.enabled = true; }
-  async load(base) {
-    this.base = base; this.ver = 0; this.sleeping = new Map(); this._chk = 0; this.stats.slept = 0; this.stats.woken = 0;
-    for (const id of this.ids) { try { const c = await loadCity(id, this.W.route, base); this.prepare(c); this.cities.push(c); } catch (e) { console.warn('stad niet geladen', id, e.message || e); } }
-    this.trams = []; for (const c of this.cities) await this.attachTram(c);
-    return this.cities.length;
+  async load(base, start = null) {
+    this.base = base; this.ver = 0; this.sleeping = new Map(); this._chk = 0; this.stats.slept = 0; this.stats.woken = 0; this.stats.deferred = 0;
+    // 10.2 Instant Loading: steden ver van het startpunt slapen meteen (zelfde toestand als RC2 Memory Engine 2.0 ze later zou geven),
+    // met vooraf berekende grenzen (tools/world/cityRects.mjs, exact dezelfde berekening). Zo hoeft de start hun stadsdata (10–28 MB
+    // JSON per stad) niet te laden en te verwerken: Oostende–Brussel laadde bij de start vier steden (gemeten 2,6 s), nu alleen Oostende.
+    // Ontbreekt of klopt het bestand niet (andere projectiereferentie), dan laadt alles zoals vroeger.
+    let pre = null; if (start && Number.isFinite(start.x) && this.ids.length > 1) { try { const j = await (await fetch(new URL('data/world/city/rects.json', base))).json(); const e = j?.routes?.[this.W.route.id], d = this.W.route.data; if (e && e.ref && e.ref[0] === d.refLat && e.ref[1] === d.refLon) pre = e; } catch (e) { pre = null; } }
+    const later = new Set(deferredCities(this.ids, pre, start, Math.max(memProfile().cityWake || 0, 3500)));
+    this.loadT = {}; for (const id of this.ids) {
+      if (later.has(id)) { const q = pre[id]; this.sleeping.set(id, { b: q.b.slice(), rect: q.r.slice(), loading: false, pre: true }); this.stats.deferred++; continue; } try { const c = await loadCity(id, this.W.route, base); const t = performance.now(); this.prepare(c); this.cities.push(c); this.loadT[id] = { ...c.loadT, prepare: Math.round(performance.now() - t) }; } catch (e) { console.warn('stad niet geladen', id, e.message || e); } }
+    const tT = performance.now(); this.trams = []; for (const c of this.cities) await this.attachTram(c); this.loadT.trams = Math.round(performance.now() - tT); // 10.2 laadtijddiagnose
+    return this.cities.length + this.sleeping.size;
   }
+  allRects() { return [...this.cities.map(c => c.groundRect()), ...[...this.sleeping.values()].map(z => z.rect)]; } // bodemrechthoeken van alle steden (ook slapende)
   // 9.3 Kusttram (echte sporen en haltes; frequentie benaderd, zie kusttram.js) en 9.7 Public Transport 3.0: tram-/metronetten van
   // Gent, Antwerpen, Brussel en Luik (echte OSM-lijnen; frequentie benaderd). Trams van andere steden worden niet als lijnen verzonnen.
   async attachTram(c) {
@@ -49,9 +57,12 @@ export class CityLayer {
     this.cities.splice(i, 1); this.sleeping.set(c.id, { b: c.bounds.slice(), rect: c.groundRect(), loading: false }); dropCity(c.id, this.W.route.id); this.ver++; this.stats.slept++;
   }
   async wake(id) {
-    const z = this.sleeping.get(id); if (!z || z.loading) return; z.loading = true;
-    try { const c = await loadCity(id, this.W.route, this.base); if (this.dead || !this.sleeping.has(id)) return; this.prepare(c); await this.attachTram(c); this.cities.push(c); this.sleeping.delete(id); this.ver++; this.stats.woken++; }
+    const z = this.sleeping.get(id); if (!z || z.loading || this._waking) return; z.loading = true; this._waking = true; // 10.2: één stad tegelijk (geen opeenstapeling van lange taken)
+    try { const c = await loadCity(id, this.W.route, this.base); if (this.dead || !this.sleeping.has(id)) return; await new Promise(f => setTimeout(f, 0)); if (this.dead || !this.sleeping.has(id)) return;
+      if (z.pre) { const same = (a, b) => a.length === b.length && a.every((v, i) => Math.abs(v - b[i]) < 0.01); if (!same(c.bounds, z.b) || !same(c.groundRect(), z.rect)) { this.stats.rectMismatch = (this.stats.rectMismatch || 0) + 1; console.warn('stadsgrenzen wijken af van rects.json', id); } }
+      this.prepare(c); await this.attachTram(c); this.cities.push(c); this.sleeping.delete(id); this.ver++; this.stats.woken++; }
     catch (e) { console.warn('stad niet opnieuw geladen', id, e.message || e); z.loading = false; }
+    finally { this._waking = false; }
   }
   // per stad: kustlijn-raster, bbox per gebouw, centrum, zeeniveau, geblokkeerde gebouwen (spoor/station)
   prepare(city) {

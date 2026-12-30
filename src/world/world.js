@@ -39,15 +39,16 @@ export class World {
     this.health = { timeouts: 0, retries: 0, fallbacks: 0, restarts: 0, errors: 0 };
     // echt landgebruik (OSM) laden vóór de terreinworker start; zonder data blijft het procedurele terrein werken
     this.lcInfo = null;
+    const tI = performance.now(); this.initT = {}; const tm = (k) => { this.initT[k] = Math.round(performance.now() - tI); }; // 10.2 laadtijddiagnose (deelstappen)
     (async () => { let L = null; const base = new URL('../../', import.meta.url);
       if (W.route.data.composite) { // 6.0: reis over meerdere routes -> landgebruik en OSM-objecten van elk segment, geprojecteerd naar één stelsel
         const parts = await Promise.all(W.route.data.dem.parts.map(async p => { let l = null; try { l = await loadLandCover(p.id, base); } catch (e) { } return { id: p.id, refLat: p.refLat, refLon: p.refLon, buf: l ? l.buf : null, lc: l ? l.lc : null, feat: l ? l.feat : null }; }));
         if (parts.some(p => p.buf)) { const lc = new CompositeLandCover({ composite: true, parts: parts.map(p => ({ ...p, buf: p.lc })) }, W.route); L = { lc, feat: compositeFeatures(parts, W.route), desc: { composite: true, parts: parts.map(p => ({ id: p.id, refLat: p.refLat, refLon: p.refLon, buf: p.buf })) } }; }
       } else { try { L = await loadLandCover(W.route.id, base); } catch (e) { } }
-      if (L) { this.lcBuf = L.desc || L.buf; W.terrain.lc = L.lc; W.lc = L.lc; W.feat = L.feat; this.lcInfo = { tiles: L.lc.head.tiles.length, source: L.lc.source }; }
+      tm('lc'); if (L) { this.lcBuf = L.desc || L.buf; W.terrain.lc = L.lc; W.lc = L.lc; W.feat = L.feat; this.lcInfo = { tiles: L.lc.head.tiles.length, source: L.lc.source }; }
       // 9.3: showcasestad (Oostende, …) vóór de eerste chunks laden, zodat corridor-OSM daar niet dubbel gebouwd wordt
-      try { const ids = settings.cityLayer === false ? [] : citiesForRoute(W.route.data); if (ids.length) { const { CityLayer } = await import('../city/cityLayer.js'); const cl = new CityLayer(this, ids); if (await cl.load(base)) { this.city = cl; W.terrain.cityRects = cl.cities.map(c => c.groundRect()); } } } catch (e) { console.warn('stadslaag niet beschikbaar', e); }
-      this.startWorker(); })();
+      try { const ids = settings.cityLayer === false ? [] : citiesForRoute(W.route.data); if (ids.length) { const { CityLayer } = await import('../city/cityLayer.js'); const cl = new CityLayer(this, ids); if (await cl.load(base, W.startXZ || null)) { this.city = cl; W.terrain.cityRects = cl.allRects(); } } } catch (e) { console.warn('stadslaag niet beschikbaar', e); }
+      tm('city'); if (this.city?.loadT) this.initT.cityParts = this.city.loadT; this.startWorker(); })();
     this.rivers = buildRivers(W, this.scene, anchor);
     this.far = null; this.farCenter = null; this.farPending = false;
     this.camS = 0; this.dirHint = 1; this.dynAll = [];
@@ -104,7 +105,7 @@ export class World {
     }).concat(this.W.route.yards.map(y => ({ s: y.s, half: 6.9, len: y.length, layout: 'yard', yard: { side: y.side, lat0: 20, lat1: 24 + y.tracks * 5 + 6, len: y.length } })).concat(sidingFootprints(this.W.route)));
   }
   onMsg(m) {
-    if (m.type === 'ready') { this.workerReady = true; this._res(); return; }
+    if (m.type === 'ready') { this.workerReady = true; if (this.initT && this.initT.worker == null) this.initT.worker = Math.round(performance.now() - this.workerStart); this._res(); return; }
     if (m.type === 'error') { console.error('worker', m.msg); this.health.errors++; if (m.id === 'far') { this.farPending = false; this.farFails = (this.farFails || 0) + 1; } else this.failPending(m.id, 'error'); return; }
     if (m.type === 'chunk') { const pp = this.pending.get(m.id); const ch = pp && pp.ch; this.pending.delete(m.id); if (!ch || ch.dead) return; Object.assign(ch, { rows: m.rows, ncols: m.cols, pos: m.pos, col: m.col, bx: m.bx, bz: m.bz, covL: m.covL, covR: m.covR, cols: chunkCols(m.covL, m.covR) }); ch.stage = 0; this.queue.push(ch); return; }
     if (m.type === 'far') { this.farPending = false; this.setFar(m); }
@@ -156,7 +157,10 @@ export class World {
     return false;
   }
   // ---- opbouwstappen (tijdgebudgetteerd) ----
-  buildStep(ch) {
+  buildStep(ch) { // 10.2 laadtijddiagnose: rekentijd per opbouwstap (stats.stageMs)
+    const t0 = performance.now(), st = ch.stage, done = this._buildStep(ch); const sm = this.stats.stageMs || (this.stats.stageMs = [0, 0, 0, 0, 0, 0]); if (st >= 0 && st < 6) sm[st] += performance.now() - t0; return done;
+  }
+  _buildStep(ch) {
     const g = gfx(), W = this.W;
     switch (ch.stage) {
       case 0: {

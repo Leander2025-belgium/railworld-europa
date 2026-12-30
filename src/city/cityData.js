@@ -110,7 +110,15 @@ export function releaseCities(keep = []) { for (const [k, c] of CACHE) if (!keep
 export async function loadCity(id, route, base) {
   const i = recent.indexOf(route.id); if (i) { if (i > 0) recent.splice(i, 1); recent.unshift(route.id); if (recent.length > CACHE_ROUTES) releaseCities(recent.slice(0, CACHE_ROUTES)); }
   if (CACHE.has(id + route.id)) return CACHE.get(id + route.id);
-  const url = new URL(`data/world/city/${id}.json`, base); let raw = await (await fetch(url)).json(); const C = new CityData(id, raw, route); raw = null; C.routeId = route.id; CACHE.set(id + route.id, C); return C;
+  const t0 = performance.now(), url = new URL(`data/world/city/${id}.json`, base); const res = await fetch(url); const t1 = performance.now(); let raw = await res.json(); const t2 = performance.now(); const C = new CityData(id, raw, route); raw = null; C.routeId = route.id; CACHE.set(id + route.id, C);
+  C.loadT = { fetch: Math.round(t1 - t0), json: Math.round(t2 - t1), build: Math.round(performance.now() - t2) }; return C; // 10.2 laadtijddiagnose
+}
+// 10.2 Instant Loading: welke steden mogen bij de start meteen slapen? pre = rects.json-item van de route (al gecontroleerd op
+// projectiereferentie), start = {x, z} startpunt, R0 = afstand (m) tot de stadsrand waarbinnen een stad toch meteen laadt.
+export function deferredCities(ids, pre, start, R0) {
+  if (!pre || !start || !Number.isFinite(start.x) || !Number.isFinite(start.z)) return [];
+  const d = (b) => Math.hypot(Math.max(b[0] - start.x, 0, start.x - b[2]), Math.max(b[1] - start.z, 0, start.z - b[3]));
+  return ids.filter(id => pre[id]?.r?.length === 4 && pre[id]?.b?.length === 4 && d(pre[id].r) > R0);
 }
 // welke showcasestad ligt op (of naast) deze route? (lon/lat-bbox tegen de routepunten)
 export function citiesForRoute(data) {

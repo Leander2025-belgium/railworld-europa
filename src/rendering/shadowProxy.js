@@ -35,10 +35,17 @@ export function buildShadowProxies(group, { minMeshes = 2, cell = 80, meshes = n
     const buckets = new Map(); // blok → Map(sleutel → number[])
     for (const m of list) { const g = m.geometry, pos = g.attributes.position, idx = g.index; const n = idx ? idx.count : pos.count;
       m.updateMatrix(); M.copy(m.matrix); const id = M.equals(_I); const seg = !idx && g.userData.seg ? g.userData.seg : [[null, 0, n]];
-      for (const [k, s, e] of seg) for (let t = s; t + 2 < e; t += 3) { const tri = [];
-          for (let j = 0; j < 3; j++) { const vi = idx ? idx.getX(t + j) : t + j; v.fromBufferAttribute(pos, vi); if (!id) v.applyMatrix4(M); tri.push(v.x, v.y, v.z); }
-          const bk = Math.floor((tri[0] + tri[3] + tri[6]) / 3 / cell) + ',' + Math.floor((tri[2] + tri[5] + tri[8]) / 3 / cell);
-          let B = buckets.get(bk); if (!B) buckets.set(bk, B = new Map()); let L = B.get(k); if (!L) B.set(k, L = []); for (const x of tri) L.push(x); } }
+      // 10.2 Instant Loading: rechtstreeks uit de arrays lezen (zelfde getallen en volgorde als fromBufferAttribute/applyMatrix4),
+      // zonder per driehoek een array en een tekstsleutel aan te maken; gemeten ~10 % van de wereldopbouw bij de start.
+      const fast = !pos.isInterleavedBufferAttribute && !pos.normalized && pos.itemSize === 3 && (!idx || !idx.isInterleavedBufferAttribute);
+      const A = pos.array, I = idx ? idx.array : null, e = M.elements; const T = [0, 0, 0, 0, 0, 0, 0, 0, 0];
+      const put = (j, vi) => { let x, y, z; if (fast) { const o = vi * 3; x = A[o]; y = A[o + 1]; z = A[o + 2]; } else { v.fromBufferAttribute(pos, vi); x = v.x; y = v.y; z = v.z; }
+        if (!id) { const w = 1 / (e[3] * x + e[7] * y + e[11] * z + e[15]); const X = (e[0] * x + e[4] * y + e[8] * z + e[12]) * w, Y = (e[1] * x + e[5] * y + e[9] * z + e[13]) * w, Z = (e[2] * x + e[6] * y + e[10] * z + e[14]) * w; x = X; y = Y; z = Z; }
+        T[j] = x; T[j + 1] = y; T[j + 2] = z; };
+      for (const [k, s, en] of seg) for (let t = s; t + 2 < en; t += 3) {
+          for (let j = 0; j < 3; j++) put(j * 3, idx ? (fast ? I[t + j] : idx.getX(t + j)) : t + j);
+          const bk = Math.floor((T[0] + T[3] + T[6]) / 3 / cell) * 1048576 + Math.floor((T[2] + T[5] + T[8]) / 3 / cell); // getal i.p.v. tekst ('bx,bz'): |bz| < 524288 blokken
+          let B = buckets.get(bk); if (!B) buckets.set(bk, B = new Map()); let L = B.get(k); if (!L) B.set(k, L = []); L.push(T[0], T[1], T[2], T[3], T[4], T[5], T[6], T[7], T[8]); } }
     for (const B of buckets.values()) { let total = 0; for (const L of B.values()) total += L.length; const P = new Float32Array(total), seg = []; let o = 0;
       for (const [k, L] of B) { const s0 = o / 3; P.set(L, o); o += L.length; seg.push([k, s0, o / 3]); }
       const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(P, 3)); g.computeBoundingSphere(); g.userData.owned = true; freeAfterUpload(g); /* nooit geraycast (laag 7) */ if (seg.some(x => x[0] !== null)) g.userData.seg = seg; /* sleutel null = nooit verborgen */
