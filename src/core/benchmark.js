@@ -4,6 +4,7 @@
 // Tijdens de test staan dynamische resolutie, adaptieve kwaliteit en FPS-limiet uit, zodat de profielen eerlijk vergelijkbaar zijn.
 import { _t, trMap } from './i18n.js';
 import { settings, saveSettings, ADAPT, PROFILES } from './settings.js';
+import { VERSION } from './version.js';
 
 export const BENCH = {
   route: 'koeln-frankfurt', // druk Duits net met stad, stations, tunnels en snelle lijn
@@ -73,8 +74,8 @@ export async function runBenchmark(app, opt = {}) {
   const SC = SCENES[opt.scene] && opt.scene !== 'route' ? SCENES[opt.scene] : null; const o = { ...BENCH, ...(SC ? { route: SC.route, seconds: SC.seconds } : {}), ...opt }, prog = opt.onProgress || (() => { }), keep = { profile: settings.profile, dynRes: settings.dynRes, adaptive: settings.adaptive, fpsLimit: settings.fpsLimit, energySaver: settings.energySaver, renderer: settings.renderer };
   const rends = o.renderers || [null], runs = rends.flatMap(rd => o.profiles.map(prof => ({ rd, prof }))); // 9.0: renderervergelijking = zelfde route, poses en profielen per renderer
   const IDX = app.data?.index || [], RI = IDX.find(r => r.id === o.route) || IDX[0]; if (!RI) throw new Error(_t('geen routes geladen'));
-  const out = { version: '9.6', kind: 'railworld-benchmark', time: new Date().toISOString(), ua: navigator.userAgent, screen: { w: innerWidth, h: innerHeight, dpr: devicePixelRatio || 1 },
-    route: RI.id, scene: SC ? opt.scene : 'route', sceneLabel: SC ? _t(SC.label) : RI.id === 'koeln-frankfurt' ? _t(SCENES.route.label) : _t('Camerarit') + ' ' + (RI.name || RI.id), seconds: o.seconds, compare: !!o.renderers, speedKmh: Math.round(o.speed * 3.6), gpu: null, results: [], note: _t('Gemeten in deze browser op dit apparaat; rAF is begrensd op de verversingsfrequentie van het scherm.') };
+  const out = { version: '9.6', appVersion: VERSION, kind: 'railworld-benchmark', time: new Date().toISOString(), ua: navigator.userAgent, screen: { w: innerWidth, h: innerHeight, dpr: devicePixelRatio || 1 },
+    route: RI.id, standard: o.standard || null, scene: SC ? opt.scene : 'route', sceneLabel: SC ? _t(SC.label) : RI.id === 'koeln-frankfurt' ? _t(SCENES.route.label) : _t('Camerarit') + ' ' + (RI.name || RI.id), seconds: o.seconds, compare: !!o.renderers, speedKmh: Math.round(o.speed * 3.6), gpu: null, results: [], note: _t('Gemeten in deze browser op dit apparaat; rAF is begrensd op de verversingsfrequentie van het scherm.') };
   try {
     for (let i = 0; i < runs.length; i++) {
       const { rd, prof } = runs[i], tag = (rd ? rd.toUpperCase() + ' · ' : '') + _t('Profiel') + ' ' + prof; prog(i / runs.length, `${tag}: ${_t('laden…')}`);
@@ -103,12 +104,20 @@ export async function runBenchmark(app, opt = {}) {
           if ((ft.length & 15) === 0) { const I = g.r.stats(); calls += I.calls; tris += I.triangles; nInfo++; }
           if (t >= o.warmup + o.seconds) { app.onFrame = null; done(); } else prog((i + Math.min(1, (t - o.warmup) / o.seconds)) / runs.length, `${tag}: ${Math.ceil(o.warmup + o.seconds - t)} s`); };
       });
+      // 10.2 standaardbenchmark: camerawissels na de meting. Per wissel het traagste beeldinterval in de 15 beelden erna (een hapering
+      // door shadercompilatie of het opbouwen van een nieuwe weergave). Dezelfde camera's in vaste volgorde → vergelijkbaar tussen toestellen.
+      let camSw = null;
+      if (o.camSwitches > 0 && !o.deterministic) { const CAMS = ['chase', 'side', 'drone', 'trackside', 'cinematic', 'free']; const worst = [];
+        for (let k = 0; k < o.camSwitches; k++) { prog((i + 0.99) / runs.length, `${tag}: ${_t('camerawissels')} ${k + 1}/${o.camSwitches}`);
+          const c = CAMS[k % CAMS.length]; g.setCam(c); if (c === 'free') put(t);
+          worst.push(await new Promise(done => { let n = 0, prev = performance.now(), w = 0; app.onFrame = () => { const now = performance.now(); w = Math.max(w, now - prev); prev = now; if (++n >= 15) { app.onFrame = null; done(Math.round(w * 10) / 10); } }; })); }
+        const s = [...worst].sort((a, b) => a - b); camSw = { n: worst.length, p50: s[Math.floor(s.length / 2)], p95: s[Math.min(s.length - 1, Math.floor(s.length * 0.95))], max: s[s.length - 1], over250ms: worst.filter(x => x > 250).length, worst }; }
       if (!out.gpu) { out.gpu = g.r.gpuName(); out.renderer = g.r.backend; out.hwClass = classifyGpu(out.gpu); }
       const cs = frameStats(cpu), heap1 = performance.memory?.usedJSHeapSize || null;
       const B = (typeof window !== 'undefined' && window.__backend) || {};
       out.results.push({ profile: prof, renderer: g.r.backend, requested: rd || settings.renderer || 'auto', fallback: rd && g.r.backend !== rd ? (B.fallback || 'terugval') : null, gpu: g.r.gpuName(), hwClass: classifyGpu(g.r.gpuName()), stats: frameStats(ft), cpuMs: { p50: cs.p50 ?? null, p95: cs.p95 ?? null }, drawCalls: nInfo ? Math.round(calls / nInfo) : null, triangles: nInfo ? Math.round(tris / nInfo) : null,
         heapMB: heap1 ? Math.round(heap1 / 1048576) : null, heapGrowMB: heap0 && heap1 ? Math.round((heap1 - heap0) / 1048576) : null, chunks: g.world?.chunks?.size ?? null, pixelRatio: +g.r.renderer.getPixelRatio().toFixed(2), distanceKm: SC ? 0 : +((o.speed * o.seconds) / 1000).toFixed(1), ft: ft.map(x => +x.toFixed(2)), cpu: cpu.map(x => +x.toFixed(2)),
-        gpuMem: { geometries: g.r.stats().geometries ?? null, textures: g.r.stats().textures ?? null }, ...(o.deterministic ? { deterministic: true, poses } : {}) });
+        gpuMem: { geometries: g.r.stats().geometries ?? null, textures: g.r.stats().textures ?? null }, camSwitch: camSw, ...(o.deterministic ? { deterministic: true, poses } : {}) });
     }
   } finally {
     app.onFrame = null; Object.assign(settings, keep); saveSettings();
@@ -118,11 +127,18 @@ export async function runBenchmark(app, opt = {}) {
   return out;
 }
 
+// 10.2 standaardbenchmark voor echte toestellen: vaste camerarit (zelfde route, poses en profielen als de prestatietest van 10.1,
+// zodat 10.1 en 10.2 op hetzelfde toestel vergelijkbaar zijn), in beide renderers als het toestel WebGPU heeft, met 30 camerawissels per meting.
+export const STANDARD = { id: 'rw-standard-10.2', profiles: BENCH.profiles, camSwitches: 30 };
+export const standardRenderers = () => (typeof navigator !== 'undefined' && navigator.gpu ? ['webgpu', 'webgl2'] : ['webgl2']);
+export function standardOpts() { return { renderers: standardRenderers(), profiles: STANDARD.profiles, camSwitches: STANDARD.camSwitches, standard: STANDARD.id }; }
+
 // Leesbare samenvatting voor in het spel (HTML-tabel).
 export function benchTable(rep) {
   const rows = rep.results.map(r => `<tr><td>${rep.compare ? `${r.renderer === 'webgpu' ? 'WebGPU' : 'WebGL2'}${r.fallback ? _t(' ⚠ (terugval van ') + r.requested + ')' : ''} · ` : ''}${r.profile}</td><td>${r.stats.avgFps ?? '–'}</td><td>${r.stats.low1Fps ?? '–'}</td><td>${r.stats.p50 ?? '–'} / ${r.stats.p95 ?? '–'} / ${r.stats.p99 ?? '–'}</td><td>${r.cpuMs.p50 ?? '–'}</td><td>${r.drawCalls ?? '–'}</td><td>${r.heapMB ?? '–'}</td></tr>`).join('');
   const rec = rep.recommend60; const hw = rep.hwClass || classifyGpu(rep.gpu); return `${hw === 'software' || hw === 'virtual' ? `<p class="bad">⚠ ${HW_LABEL[hw]}: ${_t('deze cijfers zeggen niets over echte grafische kaarten.')}</p>` : ''}<p class="small muted">${rep.gpu || ''} (${HW_LABEL[hw]}) · ${rep.screen.w}×${rep.screen.h} @${rep.screen.dpr}x · ${rep.sceneLabel || ("route " + rep.route)} · ${_t('{s} s per profiel', { s: rep.seconds })}</p>
     <table class="bench"><tr><th>${_t('Profiel')}</th><th>${_t('Gem. FPS')}</th><th>${_t('1%-low')}</th><th>${_t('Frametijd p50/p95/p99 ms')}</th><th>${_t('CPU ms')}</th><th>${_t('Draw calls')}</th><th>${_t('Heap MB')}</th></tr>${rows}</table>
+    ${rep.results.some(r => r.camSwitch) ? `<h3>${_t('Camerawissels')}</h3><table class="bench"><tr><th>${_t('Profiel')}</th><th>${_t('Aantal')}</th><th>${_t('Traagste beeld p50/p95/max ms')}</th><th>${_t('> 250 ms')}</th></tr>${rep.results.filter(r => r.camSwitch).map(r => `<tr><td>${rep.compare ? (r.renderer === 'webgpu' ? 'WebGPU' : 'WebGL2') + ' · ' : ''}${r.profile}</td><td>${r.camSwitch.n}</td><td>${r.camSwitch.p50} / ${r.camSwitch.p95} / ${r.camSwitch.max}</td><td>${r.camSwitch.over250ms}</td></tr>`).join('')}</table>` : ''}
     ${(rep.rendererCompare || []).length ? `<h3>${_t('WebGPU vs WebGL2')}</h3><table class="bench"><tr><th>${_t('Profiel')}</th><th>${_t('WebGPU gem./1%-low')}</th><th>${_t('WebGL2 gem./1%-low')}</th><th>${_t('Verhouding')}</th></tr>${rep.rendererCompare.map(c => `<tr><td>${c.profile}</td><td>${c.webgpu.avgFps} / ${c.webgpu.low1Fps}</td><td>${c.webgl2.avgFps} / ${c.webgl2.low1Fps}</td><td>${c.fpsRatio ?? '–'}×</td></tr>`).join('')}</table>` : rep.compare ? '<p class="small">' + _t('⚠ Geen volledige vergelijking: één van beide renderers kon niet starten (zie terugval in de tabel).') + '</p>' : ''}
     <p>${rec ? (rec.fps ? `${_t('Advies:')} <b>${rec.profile}</b>${rec.renderer && rep.compare ? ' ' + _t('met') + ' ' + (rec.renderer === 'webgpu' ? 'WebGPU' : 'WebGL2') : ''} ${_t('haalt stabiel {fps} FPS op dit apparaat.', { fps: rec.fps })}` : `${_t('Geen profiel haalt 30 FPS stabiel; lichtste profiel:')} <b>${rec.profile}</b>.`) : ''}</p>`;
 }

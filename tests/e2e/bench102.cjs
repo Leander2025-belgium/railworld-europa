@@ -45,7 +45,7 @@ async function waitServer(url) { for (let i = 0; i < 100; i++) { try { const r =
     const run = { id, route, train, from, cam, prof }; const errs = [];
     const once = async (label) => {
       const p = ctx.pages()[0] || await ctx.newPage(); p.removeAllListeners('pageerror'); p.on('pageerror', e => errs.push(label + ': ' + e.message));
-      const nav0 = Date.now(); await p.goto(BASE + 'index.html' + (RND === 'webgpu' ? '?gpuOffscreen' : ''), { waitUntil: 'commit' });
+      const nav0 = Date.now(); await p.goto(BASE + 'index.html' + (RND === 'webgpu' ? '?gpuOffscreen' : '?') + (process.env.BENCH_QS ? '&' + process.env.BENCH_QS : ''), { waitUntil: 'commit' });
       await p.waitForFunction(() => window.RWBoot && window.RWBoot.ready && window.__app && window.__app.data, null, { timeout: 120000, polling: 20 });
       const menuMs = await p.evaluate(() => Math.round(performance.now()));
       const st = await p.evaluate(async (c) => { const t0 = performance.now(); window.__app.start(c);

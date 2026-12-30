@@ -1,4 +1,4 @@
-// 10.2 Performance Control Center (F7 in het spel, of via 🩺 Diagnose). Toont uitsluitend gemeten waarden:
+// 10.2 Performance Control Center (F8 in het spel, of via 🩺 Diagnose). Toont uitsluitend gemeten waarden:
 // frametijdgrafiek, FPS (gemiddeld, 1%-low, p95/p99), CPU-tijd van het spel, renderer/GPU, profiel en adaptieve trap,
 // tekenaanroepen/driehoeken, GPU-geometrieën/-texturen, JS-heap, wereldtegels, netwerk (geladen bestanden), laadtijden van de rit,
 // wisseltijden (camera, RailPhone, venster), waakhondlog, herstel en fouten. Alles exporteerbaar als JSON.
@@ -43,7 +43,7 @@ function drawGraph(cv) {
 export function perfCenterScreen(ui) {
   const app = ui.app; let rep = perfSnapshot(app);
   ui.modal(`<h2>${_t('Performance Control Center')}</h2><canvas id="pcGraph" width="600" height="120" style="width:100%;height:120px;border-radius:6px"></canvas><p class="small muted">${_t('Frametijd van de laatste 300 frames (groen < 33 ms, oranje < 50 ms, rood ≥ 50 ms).')}</p>
-    <div id="pcBody"></div><div class="row"><button id="pcJson">${_t('Exporteren (JSON)')}</button><button id="pcBench">${_t('Benchmark starten')}</button><button id="pcClose">${_t('Sluiten')}</button></div>`, 'wide');
+    <div id="pcBody"></div><div class="row"><button id="pcJson">${_t('Exporteren (JSON)')}</button><button id="pcBench">${_t('Standaardbenchmark (±12 min)')}</button><button id="pcClose">${_t('Sluiten')}</button></div>`, 'wide');
   const B = document.getElementById('pcBody'), cv = document.getElementById('pcGraph'), row = (k, v) => `<tr><td>${esc(k)}</td><td>${v ?? '—'}</td></tr>`;
   const draw = () => {
     rep = perfSnapshot(app); const F = rep.frames, R = rep.renderer, S = rep.settings, Rn = rep.render, M = rep.memory, Wd = rep.world, N = rep.network; let h = '';
@@ -60,6 +60,6 @@ export function perfCenterScreen(ui) {
   draw(); const timer = setInterval(() => { if (!document.getElementById('pcBody')) { clearInterval(timer); return; } draw(); }, 1000);
   document.getElementById('pcClose').onclick = () => { clearInterval(timer); ui.closeModal(); };
   document.getElementById('pcJson').onclick = () => { const a = document.createElement('a'); a.download = 'railworld-performance-' + Date.now() + '.json'; a.href = URL.createObjectURL(new Blob([JSON.stringify(perfSnapshot(app), null, 1)], { type: 'application/json' })); a.click(); };
-  document.getElementById('pcBench').onclick = () => { clearInterval(timer); ui.closeModal(); ui.benchmark?.(); };
+  document.getElementById('pcBench').onclick = () => { clearInterval(timer); ui.closeModal(); import('../core/benchmark.js').then(B => ui.benchmark?.(B.standardOpts())); };
   return { draw, stop: () => clearInterval(timer) };
 }

@@ -77,6 +77,11 @@ test('distCull: verbergt voorbij de grens (rand van de omhullende bol), hysteres
   cam.x = 500 - 440 - r; C.update(cam); assert.equal(m.visible, true, 'zichtbaar blijft zichtbaar tot de grens');
   C.update({ x: 0, y: 0, z: 0 }, 1.2); assert.equal(m.visible, true, 'factor 1,2: grens 540 m');
   scene.remove(m); C.update(cam); assert.equal(C.size, 0);
+  // 10.2-fix geheugenlek: een wereldblok wordt als geheel uit de scène gehaald (world.js: scene.remove(ch.group)); de dwarsliggers
+  // houden dan nog een ouder (de losgekoppelde groep). Ze moeten toch uit de lijst, anders blijft het hele blok in het geheugen.
+  const chunk = new THREE.Group(); const s1 = new THREE.Mesh(geo), s2 = new THREE.Mesh(geo); chunk.add(s1, s2); scene.add(chunk); C.add(s1, 450); C.add(s2, 450);
+  C.update(cam); assert.equal(C.size, 2); scene.remove(chunk); C.update(cam); assert.equal(C.size, 0, 'losgekoppeld blok: geen verwijzing meer');
+  const deep = new THREE.Group(), mid = new THREE.Group(), s3 = new THREE.Mesh(geo); deep.add(mid); mid.add(s3); scene.add(deep); C.add(s3, 450); C.update(cam); assert.equal(C.size, 1, 'diep in de scène blijft staan');
 });
 test('trackMesh: dwarsliggers in blokken met afstandsgrens', async () => {
   const src = fs.readFileSync(new URL('../src/railway/trackMesh.js', import.meta.url), 'utf8');
@@ -109,20 +114,62 @@ test('perfStats: ringbuffer, percentielen, wisseltijd = traagste frame na een ac
   P.frame(NaN); P.frame(-1); assert.equal(P.frames, 150 + 5 + 1 + 5, 'ongeldige intervallen genegeerd');
 });
 
-// 10.2: niet-blokkerende voorverwarming – verborgen objecten alleen zichtbaar tijdens de synchrone compileeraanroep
-test('prewarmAll: compileert verborgen/weggeknipte objecten, herstelt zichtbaarheid synchroon, wacht niet, texturen alleen dichtbij', async () => {
+// 10.2: niet-blokkerende voorverwarming zonder de wereld aan te raken; WebGPU: één vervanger per shadercombinatie
+test('prewarmAll: wereld onaangeroerd, één vervanger per shadercombinatie (WebGPU), wacht niet, texturen alleen dichtbij', async () => {
   const { Renderer } = await import('../src/rendering/renderer.js');
-  const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(); scene.add(camera);
-  const tex = (n) => { const t = new THREE.Texture(); t.name = n; return t; };
-  const nearHidden = new THREE.Mesh(new THREE.BoxGeometry(), new THREE.MeshStandardMaterial({ map: tex('near') })); nearHidden.visible = false; nearHidden.position.set(0, 0, -50);
-  const farHidden = new THREE.Mesh(new THREE.BoxGeometry(), new THREE.MeshStandardMaterial({ map: tex('far') })); farHidden.visible = false; farHidden.position.set(0, 0, -5000);
-  const shown = new THREE.Mesh(new THREE.BoxGeometry(), new THREE.MeshStandardMaterial()); scene.add(nearHidden, farHidden, shown);
-  let seenAtCompile = null, resolveCompile; const inited = [];
-  const fake = { scene, camera, _stableL: null, stableLights() {}, _warmPrep() {},
-    renderer: { compileAsync(sc) { const vis = []; sc.traverseVisible(o => { if (o.isMesh) vis.push(o); }); seenAtCompile = vis.length; return new Promise(r => { resolveCompile = r; }); }, initTexture(t) { inited.push(t.name); }, info: { programs: [], memory: { geometries: 3, textures: 1 } } } };
-  const job = Renderer.prototype.prewarmAll.call(fake, 2000, { radius: 400 });
-  assert.equal(seenAtCompile, 3, 'tijdens de aanroep: alle meshes zichtbaar');
-  assert.equal(nearHidden.visible, false); assert.equal(farHidden.visible, false); assert.equal(shown.frustumCulled, true, 'direct na de aanroep hersteld (geen await nodig)');
-  let settled = false; job.then(() => { settled = true; }); await new Promise(r => setTimeout(r, 20)); assert.equal(settled, false, 'wacht op de compilatie, maar blokkeert de aanroeper niet');
-  resolveCompile(); const out = await job; assert.ok(out.compileMs >= 0); assert.deepEqual(inited, ['near'], 'alleen texturen binnen de straal'); assert.equal(out.hidden, 2);
+  const mk = () => { const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(60, 1.5, 0.1, 2000); scene.add(camera); camera.updateMatrixWorld();
+    const tex = (n) => { const t = new THREE.Texture(); t.name = n; return t; }; const shownMat = new THREE.MeshStandardMaterial();
+    const nearHidden = new THREE.Mesh(new THREE.BoxGeometry(), new THREE.MeshStandardMaterial({ map: tex('near') })); nearHidden.visible = false; nearHidden.position.set(0, 0, -50);
+    const farHidden = new THREE.Mesh(new THREE.BoxGeometry(), new THREE.MeshStandardMaterial({ map: tex('far') })); farHidden.visible = false; farHidden.position.set(0, 0, -5000);
+    const twinA = new THREE.Mesh(new THREE.BoxGeometry(), farHidden.material); twinA.visible = false; twinA.position.set(0, 0, -6000); // zelfde combinatie als farHidden → geen extra vervanger
+    const sameAsShown = new THREE.Mesh(new THREE.BoxGeometry(), shownMat); sameAsShown.visible = false; // al gedekt door het zichtbare object
+    const shown = new THREE.Mesh(new THREE.BoxGeometry(), shownMat); shown.position.set(0, 0, -10); scene.add(nearHidden, farHidden, twinA, sameAsShown, shown); scene.updateMatrixWorld(true);
+    return { scene, camera, nearHidden, farHidden, shown }; };
+  // WebGPU-pad: echte scène niet compileren (zou volledige buffers maken), alleen vervangers met mini-geometrie
+  { const W = mk(); const calls = []; let resolveCompile; const inited = [];
+    const fake = { scene: W.scene, camera: W.camera, _stableL: null, stableLights() {}, _warmPrep() {},
+      renderer: { compileAsync(sc, cam, target) { const vis = []; sc.traverseVisible(o => { if (o.isMesh) vis.push(o); }); calls.push({ own: sc === W.scene, target: target === W.scene, n: vis.length, mats: vis.map(o => o.material), geos: vis.map(o => o.geometry) }); return new Promise(r => { resolveCompile = r; }); }, initTexture(t) { inited.push(t.name); }, info: { programs: [], memory: { geometries: 3, textures: 1 } } } };
+    const job = Renderer.prototype.prewarmAll.call(fake, 2000, { radius: 400 });
+    assert.equal(calls.length, 1); assert.ok(!calls[0].own && calls[0].target, 'alleen een tijdelijke scène met de lichten van de wereld');
+    assert.equal(calls[0].n, 3, 'drie unieke combinaties (zichtbaar, near, far); tweeling en dubbel van het zichtbare overgeslagen');
+    assert.ok(calls[0].mats.includes(W.nearHidden.material) && calls[0].mats.includes(W.farHidden.material) && calls[0].mats.includes(W.shown.material));
+    assert.ok(calls[0].geos.every(g => g.attributes.position.count <= 3), 'mini-geometrie, geen kopie van de echte buffers');
+    assert.equal(W.nearHidden.visible, false); assert.equal(W.shown.frustumCulled, true, 'wereld nooit gewijzigd');
+    let settled = false; job.then(() => { settled = true; }); await new Promise(r => setTimeout(r, 20)); assert.equal(settled, false, 'wacht op de compilatie, maar blokkeert de aanroeper niet');
+    resolveCompile(); const out = await job;
+    assert.ok(out.compileMs >= 0); assert.deepEqual(inited, ['near'], 'alleen texturen binnen de straal'); assert.equal(out.hidden, 4); assert.equal(out.reps, 3); }
+  // WebGL2-pad: compile() neemt alle objecten al mee → geen vervangers
+  { const W = mk(); const calls = []; const fake = { scene: W.scene, camera: W.camera, _stableL: null, stableLights() {}, _warmPrep() {},
+      renderer: { isWebGLRenderer: true, compileAsync(sc) { calls.push(sc === W.scene); return Promise.resolve(); }, initTexture() {}, info: { programs: [], memory: {} } } };
+    const out = await Renderer.prototype.prewarmAll.call(fake, 2000, { radius: 400 }); assert.deepEqual(calls, [true]); assert.equal(out.reps, 0); }
+});
+
+test('miniGeometry: zelfde vertex-indeling (namen, itemSize, type, normalized, interleaving, instancing, index, groepen), 3 hoekpunten', async () => {
+  const { miniGeometry } = await import('../src/rendering/renderer.js');
+  const g = new THREE.BoxGeometry(); g.setAttribute('color', new THREE.BufferAttribute(new Uint8Array(g.attributes.position.count * 4), 4, true));
+  const ib = new THREE.InterleavedBuffer(new Float32Array(g.attributes.position.count * 5), 5); g.setAttribute('uv1', new THREE.InterleavedBufferAttribute(ib, 2, 3));
+  g.setAttribute('iScale', new THREE.InstancedBufferAttribute(new Float32Array(30), 3));
+  const m = miniGeometry(g, [new THREE.MeshBasicMaterial(), new THREE.MeshBasicMaterial()]);
+  assert.deepEqual(Object.keys(m.attributes).sort(), Object.keys(g.attributes).sort());
+  for (const k of Object.keys(g.attributes)) { const a = g.attributes[k], b = m.attributes[k];
+    assert.equal(b.itemSize, a.itemSize, k); assert.equal(b.normalized, a.normalized, k); assert.equal(!!b.isInterleavedBufferAttribute, !!a.isInterleavedBufferAttribute, k); assert.equal(!!b.isInstancedBufferAttribute, !!a.isInstancedBufferAttribute, k);
+    const arr = (x) => x.isInterleavedBufferAttribute ? x.data.array : x.array; assert.equal(arr(b).constructor, arr(a).constructor, k); if (a.isInterleavedBufferAttribute) { assert.equal(b.data.stride, a.data.stride); assert.equal(b.offset, a.offset); } }
+  assert.ok(m.attributes.position.count <= 3); assert.ok(m.index && m.index.count === 3 && m.index.array.constructor === g.index.array.constructor); assert.equal(m.groups.length, 2);
+  const mg = new THREE.BoxGeometry(); mg.morphAttributes.position = [mg.attributes.position.clone()]; assert.equal(miniGeometry(mg, null), null, 'morph: origineel gebruiken');
+});
+
+// 10.2 benchmarkpakket voor echte toestellen
+test('standaardbenchmark: zelfde rit en profielen als de prestatietest van 10.1, met camerawissels', async () => {
+  const B = await import('../src/core/benchmark.js');
+  const o = B.standardOpts(); assert.deepEqual(o.profiles, B.BENCH.profiles); assert.equal(o.camSwitches, 30); assert.equal(o.standard, 'rw-standard-10.2'); assert.ok(o.renderers.includes('webgl2'));
+  const src = fs.readFileSync(new URL('../src/core/benchmark.js', import.meta.url), 'utf8'); assert.match(src, /camSwitch: camSw/); assert.match(src, /appVersion: VERSION/);
+});
+test('versievergelijking: alleen gelijke sleutels, software gemarkeerd, geen hardwareclaim', async () => {
+  const C = await import('../tools/bench/compare102.mjs');
+  const mk = (ver, fps, gpu = 'Apple M2') => ({ appVersion: ver, scene: 'route', screen: { w: 1440, h: 900, dpr: 2 }, results: [{ gpu, renderer: 'webgl2', profile: 'm4balanced', stats: { avgFps: fps, low1Fps: fps / 2, p95: 1000 / fps * 1.5, p99: 1000 / fps * 2 }, drawCalls: 900 }] });
+  const rows = [...C.rowsOf('10.1', mk(null, 40)), ...C.rowsOf(null, mk('10.2', 50)), ...C.rowsOf(null, mk('10.2', 99, 'SwiftShader Device'))];
+  const cmp = C.compare(rows, '10.1', '10.2'); assert.equal(cmp.length, 2);
+  const hw = cmp.find(c => c.hw === 'hardware'); assert.equal(hw.a.avg, 40); assert.equal(hw.b.avg, 50);
+  const sw = cmp.find(c => c.hw === 'software'); assert.equal(sw.a.n, 0); assert.equal(sw.a.avg, null);
+  const md = C.toMarkdown(cmp); assert.match(md, /40 → 50 \| \+25 %/); assert.match(md, /softwarerendering/);
 });

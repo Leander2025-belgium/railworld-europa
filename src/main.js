@@ -269,7 +269,7 @@ class App {
     if (I.hit('F3')) { settings.showDiag = !settings.showDiag; }
     if (I.hit('F4')) this.ui.exportDiag();
     if (I.hit('F6')) import('./ui/diagnostics.js').then(m => m.diagnosticsScreen(this.ui)); // 9.0 uitgebreide diagnose
-    if (I.hit('F7')) import('./ui/perfCenter.js').then(m => m.perfCenterScreen(this.ui)); // 10.2 Performance Control Center
+    if (I.hit('F8')) import('./ui/perfCenter.js').then(m => m.perfCenterScreen(this.ui)); // 10.2 Performance Control Center
     if (I.hit('F1')) { g.paused = true; this.ui.help(); }
     if (I.hit('F5')) this.saveTo('quick'); // 9.7.1 snel opslaan (eigen slot, gecontroleerd)
     if (I.hit('F7') && this.ui.dhud) { if (I.keys.has('ShiftLeft') || I.keys.has('ShiftRight')) { this.ui.dhud.panelsCtl.reset(); this.ui.toast('↺ ' + tx('hud.resetDone', 'HUD-panelen hersteld'), 'info'); } else { settings.hudLevel = nextLevel(hudLevelOf(settings)); saveSettings(); this.ui.toast('🖥 ' + tx('hudlvl.' + settings.hudLevel, settings.hudLevel), 'info'); } } // 9.7.1 HUD 7.1

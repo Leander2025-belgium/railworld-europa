@@ -101,6 +101,26 @@ const GRADE = { uniforms: { tDiffuse: { value: null }, sat: { value: 1.04 }, con
   fragmentShader: 'uniform sampler2D tDiffuse; uniform float sat, contrast, vignette; uniform vec3 lift; varying vec2 vUv; void main(){ vec4 c=texture2D(tDiffuse,vUv); float l=dot(c.rgb,vec3(0.2126,0.7152,0.0722)); c.rgb=mix(vec3(l),c.rgb,sat); c.rgb=(c.rgb-0.18)*contrast+0.18+lift; float v=1.0-vignette*pow(length(vUv-0.5)*1.25,2.2); c.rgb*=v; gl_FragColor=c; }' };
 
 const smooth01 = (x) => { x = Math.min(1, Math.max(0, x)); return x * x * (3 - 2 * x); };
+// 10.2: piepkleine geometrie met exact dezelfde vertex-indeling (attribuutnamen, itemSize, type, genormaliseerd, interleaving,
+// instancing, index, groepen) als het origineel. WebGPU-pipelines hangen alleen van die indeling af, niet van de inhoud:
+// zo kost de voorverwarming per shadercombinatie een paar bytes in plaats van een volledige kopie op de GPU.
+export function miniGeometry(g, mat) {
+  if (!g?.attributes || g.morphAttributes && Object.keys(g.morphAttributes).length) return null;
+  const m = new THREE.BufferGeometry(); const ibs = new Map();
+  for (const [k, a] of Object.entries(g.attributes)) {
+    if (a.isInterleavedBufferAttribute) { const src = a.data; let ib = ibs.get(src);
+      if (!ib) { ib = src.isInstancedInterleavedBuffer ? new THREE.InstancedInterleavedBuffer(new src.array.constructor(src.stride), src.stride, 1) : new THREE.InterleavedBuffer(new src.array.constructor(src.stride * 3), src.stride); ibs.set(src, ib); }
+      m.setAttribute(k, new THREE.InterleavedBufferAttribute(ib, a.itemSize, a.offset, a.normalized)); }
+    else if (a.isInstancedBufferAttribute) m.setAttribute(k, new THREE.InstancedBufferAttribute(new a.array.constructor(a.itemSize), a.itemSize, a.normalized, a.meshPerAttribute));
+    else if (a.array) m.setAttribute(k, new THREE.BufferAttribute(new a.array.constructor(a.itemSize * 3), a.itemSize, a.normalized));
+    else return null;
+  }
+  if (g.index) m.setIndex(new THREE.BufferAttribute(new g.index.array.constructor([0, 1, 2]), 1));
+  if (Array.isArray(mat)) { const used = new Set(g.groups.map(x => x.materialIndex ?? 0)); for (const i of used) if (i < mat.length && mat[i]) m.addGroup(0, 3, i); }
+  m.boundingSphere = new THREE.Sphere(new THREE.Vector3(), 1e6); m.userData = { ...g.userData };
+  return m;
+}
+
 export class Renderer {
   // core: een al geïnitialiseerde WebGPURenderer (rendererGPU.js); zonder core: de klassieke WebGL2-renderer
   // 10.0 Seamless 2.0: opt.shared = bestaande WebGL/WebGPU-renderer van een andere wereld hergebruiken (zelfde context, canvas,
@@ -290,17 +310,39 @@ export class Renderer {
   // Geen volledige uploadrender meer (10.2 eerste versie): die laadde ook texturen/geometrie van alles wat (nog) niet zichtbaar
   // is (meting: +60 % GPU-texturen, +2 s laadtijd). Alleen texturen binnen `radius` m worden in tijdsblokjes van 6 ms geüpload.
   prewarmAll(maxMs = 8000, { radius = 400, sliceMs = 6 } = {}) {
-    const r = this.renderer; if (!r?.compileAsync && !r?.compile) return Promise.resolve({ n: 0 }); const hidden = [], culled = [], near = []; const t0 = performance.now(); const out = {};
+    // 10.2 (geheugen): de wereld blijft onaangeroerd. WebGL2 compileert in compile() al élk object (ook verborgen). WebGPU
+    // compileert alleen zichtbare objecten in beeld en maakt per object GPU-buffers en bindings aan: daarom per unieke
+    // shadercombinatie (materiaal + instancing/skinning + attribuutindeling) één vervanger in een tijdelijke scène met dezelfde
+    // lichten, mist en omgeving. Vroeger werden alle verborgen objecten zichtbaar gemaakt: +94 % geometrieën onder WebGPU (gemeten).
+    const r = this.renderer; if (!r?.compileAsync && !r?.compile) return Promise.resolve({ n: 0 }); const near = []; const t0 = performance.now(); const out = {};
     this.camera.updateMatrixWorld(); const cp = this.camera.getWorldPosition(new THREE.Vector3()), wp = new THREE.Vector3(), R2 = radius * radius;
-    let job = Promise.resolve();
-    this.scene.traverse((o) => { if (!o.visible) { hidden.push(o); o.visible = true; } if (o.frustumCulled) { culled.push(o); o.frustumCulled = false; } });
+    let job = Promise.resolve(); const gl = !!r.isWebGLRenderer; let hidden = 0, culled = 0, reps = 0;
     try {
       this._stableL?.rescan(); this.stableLights(); /* alle lichten zichtbaar: hoogste telling vastleggen vóór het compileren */
-      this._warmPrep(); job = r.compileAsync ? r.compileAsync(this.scene, this.camera) : Promise.resolve(r.compile(this.scene, this.camera));
-      if (r.initTexture) for (const o of hidden.concat(culled)) { if (!o.isMesh && !o.isPoints && !o.isLine) continue; o.getWorldPosition(wp); if (wp.distanceToSquared(cp) < R2) near.push(o); }
+      this._warmPrep();
+      const fr = new THREE.Frustum().setFromProjectionMatrix(new THREE.Matrix4().multiplyMatrices(this.camera.projectionMatrix, this.camera.matrixWorldInverse));
+      const effVis = (o) => { for (let p = o; p; p = p.parent) if (!p.visible) return false; return true; };
+      const sig = (o) => { const ms = Array.isArray(o.material) ? o.material : [o.material]; const g = o.geometry; const at = g?.attributes ? Object.keys(g.attributes).sort().join(',') : '';
+        return ms.map(m => m?.uuid).join('+') + '|' + o.type + (o.isInstancedMesh ? 'I' : '') + (o.isSkinnedMesh ? 'S' : '') + (o.isBatchedMesh ? 'B' : '') + (o.morphTargetInfluences ? 'M' : '') + (o.receiveShadow ? 'r' : '') + (o.castShadow ? 'c' : '') + '|' + at + (g?.index ? 'x' : ''); };
+      const covered = new Set(), todo = [], minis = [];
+      this.scene.traverse((o) => { if (!(o.isMesh || o.isPoints || o.isLine) || !o.material || !o.geometry) return;
+        const vis = effVis(o); const inView = vis && (!o.frustumCulled || (() => { try { return fr.intersectsObject(o); } catch (e) { return true; } })());
+        if (!vis) hidden++; else if (!inView) culled++;
+        if (!gl) todo.push(o); if (!inView) { if (r.initTexture) { o.getWorldPosition(wp); if (wp.distanceToSquared(cp) < R2) near.push(o); } } });
+      // WebGL2: compile() van de echte scène (neemt alle objecten mee, laadt geen geometrie). WebGPU: alleen vervangers – ook voor wat
+      // nu in beeld is –, want compileAsync op de echte scène maakt render-objecten met volledige GPU-buffers voor alles in de
+      // laadcamera (gemeten Keulen–Frankfurt: 1443 i.p.v. 973 geometrieën); die krijgen hun buffers bij het eerste echte beeld.
+      if (gl) job = r.compileAsync ? r.compileAsync(this.scene, this.camera) : Promise.resolve(r.compile(this.scene, this.camera));
+      if (!gl) { const tmp = new THREE.Scene(); for (const k of ['fog', 'environment', 'environmentNode', 'fogNode', 'environmentIntensity', 'environmentRotation']) if (this.scene[k] !== undefined) tmp[k] = this.scene[k];
+        const fwd = new THREE.Vector3(0, 0, -20).applyQuaternion(this.camera.quaternion).add(cp);
+        for (const o of todo) { const k = sig(o); if (covered.has(k) || o.isSkinnedMesh || o.isBatchedMesh) continue; covered.add(k);
+          const G = miniGeometry(o.geometry, o.material) || o.geometry;
+          const P = o.isInstancedMesh ? new THREE.InstancedMesh(G, o.material, 1) : o.isPoints ? new THREE.Points(G, o.material) : o.isLineSegments ? new THREE.LineSegments(G, o.material) : o.isLine ? new THREE.Line(G, o.material) : new THREE.Mesh(G, o.material); if (G !== o.geometry) minis.push(G);
+          P.position.copy(fwd); P.frustumCulled = false; P.castShadow = o.castShadow; P.receiveShadow = o.receiveShadow; if (o.morphTargetInfluences) { P.morphTargetInfluences = o.morphTargetInfluences.slice(); P.morphTargetDictionary = o.morphTargetDictionary; }
+          tmp.add(P); reps++; }
+        if (reps) { tmp.updateMatrixWorld(true); /* één aanroep (compileAsync van WebGPU is niet herintreedbaar: _precompilationState) */ job = Promise.resolve(r.compileAsync(tmp, this.camera, this.scene)).finally(() => { tmp.clear(); for (const g of minis) g.dispose(); }); } }
     } catch (e) { console.warn('prewarmAll', e?.message || e); out.err = String(e?.message || e).slice(0, 120); }
-    finally { for (const o of hidden) o.visible = false; for (const o of culled) o.frustumCulled = true; }
-    out.syncMs = Math.round(performance.now() - t0); out.objects = culled.length; out.hidden = hidden.length; out.near = near.length;
+    out.syncMs = Math.round(performance.now() - t0); out.objects = culled; out.hidden = hidden; out.reps = reps; out.near = near.length;
     const texs = []; { const seen = new Set(); for (const o of near) for (const m of Array.isArray(o.material) ? o.material : [o.material]) if (m) for (const k in m) { const v = m[k]; if (v && v.isTexture && !v.isRenderTargetTexture && !seen.has(v)) { seen.add(v); texs.push(v); } } }
     const upload = () => new Promise((done) => { let i = 0; const step = () => { if (this._disposed) return done(); const t1 = performance.now(); try { while (i < texs.length && performance.now() - t1 < sliceMs) r.initTexture(texs[i++]); } catch (e) { out.texErr = String(e?.message || e).slice(0, 80); return done(); } if (i < texs.length && performance.now() - t0 < maxMs) setTimeout(step, 0); else done(); }; step(); });
     return Promise.all([Promise.race([job.then(() => { out.compileMs = Math.round(performance.now() - t0); }), new Promise((f) => setTimeout(f, maxMs))]), upload()]).then(() => {

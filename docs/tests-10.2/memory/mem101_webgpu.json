@@ -1,0 +1,78 @@
+{
+ "version": "10.1.0",
+ "renderer": "webgpu",
+ "driveS": 60,
+ "viewport": "1100x640",
+ "method": "RSS alle browserprocessen /proc elke 250 ms + heap na gc()",
+ "runs": [
+  {
+   "id": "ost_high",
+   "route": "oostende-brussel",
+   "train": "nmbs_m7",
+   "prof": "high",
+   "rss": {
+    "menuMB": 645,
+    "loadPeakMB": 3047,
+    "drivePeakMB": 3751,
+    "peakMB": 3751,
+    "endMB": 3506,
+    "samples": 468
+   },
+   "end": {
+    "heapMB": 489,
+    "geometries": 2671,
+    "textures": 337,
+    "km": 0.52,
+    "kmh": 58,
+    "state": "run"
+   },
+   "errors": []
+  },
+  {
+   "id": "kf_high",
+   "route": "koeln-frankfurt",
+   "train": "ice408",
+   "prof": "high",
+   "rss": {
+    "menuMB": 717,
+    "loadPeakMB": 2684,
+    "drivePeakMB": 3058,
+    "peakMB": 3071,
+    "endMB": 2871,
+    "samples": 424
+   },
+   "end": {
+    "heapMB": 396,
+    "geometries": 1064,
+    "textures": 186,
+    "km": 0.54,
+    "kmh": 57,
+    "state": "run"
+   },
+   "errors": []
+  },
+  {
+   "id": "ost_mobile",
+   "route": "oostende-brussel",
+   "train": "nmbs_m7",
+   "prof": "mobile",
+   "rss": {
+    "menuMB": 721,
+    "loadPeakMB": 2387,
+    "drivePeakMB": 2516,
+    "peakMB": 2516,
+    "endMB": 2332,
+    "samples": 326
+   },
+   "end": {
+    "heapMB": 290,
+    "geometries": 1870,
+    "textures": 247,
+    "km": 0.5,
+    "kmh": 57,
+    "state": "run"
+   },
+   "errors": []
+  }
+ ]
+}

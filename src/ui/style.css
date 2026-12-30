@@ -309,12 +309,38 @@ body.mobileUI #keyBar, body.mobileUI #funcRow, body.mobileUI #touch { display: n
 #mobileUI .mStick { position: absolute; width: 120px; height: 120px; margin: -60px 0 0 -60px; border-radius: 50%; background: #ffffff18; border: 2px solid #ffffff50; }
 #mobileUI .mStick i { position: absolute; left: 35px; top: 35px; width: 50px; height: 50px; border-radius: 50%; background: #ffffffc0; }
 body.mobileUI #hudDriver { left: calc(var(--sl, 10px) + 100px); }
+/* 10.2 Mobile Experience 3.0 — grootte (--ms), zichtbaarheid (--mo), vaste noodrem, eenvoudig/pro, kant wisselen, staand */
+#mobileUI { --ms: 1; --mo: .85; --bs: max(44px, calc(64px * var(--ms))); --gap: calc(10px * var(--ms)); --cols: 2; }
+#mobileUI .mRight { grid-template-columns: repeat(var(--cols), var(--bs)); gap: var(--gap); }
+#mobileUI .mBtn { width: var(--bs); height: var(--bs); opacity: var(--mo); }
+#mobileUI .mBtn.on, #mobileUI .mBtn.lock { opacity: 1; }
+#mobileUI .mBtn .ico { display: block; width: 46%; height: 46%; }
+#mobileUI .mTop .mBtn { width: max(44px, calc(46px * var(--ms))); height: max(44px, calc(46px * var(--ms))); }
+#mobileUI .mPro { display: contents; }
+#mobileUI.m-simple:not(.mMore) .mPro { display: none; }
+#mobileUI .mEm { position: absolute; right: calc(var(--sr) + var(--cols) * (var(--bs) + var(--gap))); bottom: var(--sb); pointer-events: none; }
+#mobileUI .mEm .mBtn.em { width: calc(76px * var(--ms)); height: calc(76px * var(--ms)); opacity: max(var(--mo), .92); grid-column: auto; }
+#mobileUI .mLever { width: calc(84px * var(--ms)); opacity: max(var(--mo), .75); }
+#mobileUI.swap .mLeft { left: auto; right: var(--sr); }
+#mobileUI.swap.walk .mLeft { left: auto; right: 0; }
+#mobileUI.swap .mRight { right: auto; left: var(--sl); }
+#mobileUI.swap .mEm { right: auto; left: calc(var(--sl) + var(--cols) * (var(--bs) + var(--gap))); }
+@media (orientation: landscape) and (max-height: 430px) { #mobileUI { --bs: max(44px, calc(56px * var(--ms))); --gap: calc(8px * var(--ms)); --cols: 3; } #mobileUI .mBtn { width: var(--bs); height: var(--bs); } #mobileUI .mEm .mBtn.em { width: calc(64px * var(--ms)); height: calc(64px * var(--ms)); } }
+@media (orientation: portrait) {
+  #mobileUI { --bs: max(44px, calc(56px * var(--ms))); --gap: calc(8px * var(--ms)); }
+  #mobileUI .mTop { flex-direction: column; }
+  #mobileUI .mLever { height: min(36vh, 240px); }
+  #mobileUI .mEm { right: var(--sr); bottom: calc(var(--sb) + 2 * (var(--bs) + var(--gap)) + 4px); }
+  #mobileUI.swap .mEm { right: auto; left: var(--sl); }
+  #mobileUI.m-pro .mEm, #mobileUI.mMore .mEm { bottom: calc(var(--sb) + 4 * (var(--bs) + var(--gap)) + 4px); }
+}
+
 @media (orientation: landscape) and (max-height: 430px) { #mobileUI .mRight { grid-template-columns: repeat(3, 56px); gap: 8px; } #mobileUI .mBtn { width: 56px; height: 56px; font-size: 16px; } #mobileUI .mBtn.em { width: 64px; height: 64px; grid-column: span 3; } #mobileUI .mBtn.big { grid-column: span 3; } #mobileUI .mLever { height: min(70vh, 260px); width: 76px; } }
 /* 9.4 Mobile Edition: HUD naast de bediening (geen overlapping). Tablet: beide panelen, links naast de hendel.
    Telefoon (liggend, lage hoogte): compacte snelheidsmeter; het infopaneel opent met de ℹ-knop. */
 body.mobileUI #dhud .dh-left { left: calc(var(--sl, 10px) + 104px); }
 body.mobileUI #dhud .dh-right { right: calc(var(--sr, 10px) + 160px); top: 60px; }
-body.mobileUI #btnTransfer.xfer { top: auto; bottom: max(10px, env(safe-area-inset-bottom)); }
+body.mobileUI #btnTransfer.xfer { top: auto; bottom: max(10px, env(safe-area-inset-bottom)); left: calc(var(--sl, 10px) + 104px); transform: none; } /* 10.2: naast de hendel, niet meer in het midden (overlapte de noodrem) */
 @media (max-height: 500px) {
   body.mobileUI #dhud { --dhs0: .78; }
   body.mobileUI #dhud .dh-left { top: max(6px, env(safe-area-inset-top)); width: 150px; padding: 4px 6px; max-height: calc(100vh - 16px); }
@@ -322,7 +348,7 @@ body.mobileUI #btnTransfer.xfer { top: auto; bottom: max(10px, env(safe-area-ins
   body.mobileUI #dhud .dh-left :is(.dh-gradrow, .dh-chips, .dh-compact, .dh-cs) { display: none; }
   body.mobileUI #dhud .dh-right { display: none; }
   body.mobileUI.mInfo #dhud .dh-right { display: block; left: calc(var(--sl, 10px) + 268px); right: calc(var(--sr, 10px) + 140px); width: auto; top: 58px; max-height: calc(100vh - 70px); }
-  body.mobileUI #hudTop { transform: scale(.75); transform-origin: top center; }
+  body.mobileUI #hudTop { transform: translateX(-50%) scale(.75); transform-origin: top center; } /* 10.2: centreren blijft (scale alleen verving de translateX: klok stond rechts van het midden) */
   body.mobileUI #whyBox { top: 46px; left: calc(var(--sl, 10px) + 268px); right: calc(var(--sr, 10px) + 140px); transform: none; font-size: 11px; padding: 4px 8px; max-height: 30vh; overflow: auto; }
   body.mobileUI #toasts { left: calc(var(--sl, 10px) + 268px); right: calc(var(--sr, 10px) + 140px); width: auto; }
 }
@@ -368,3 +394,27 @@ body.hudImmersive #keyBar{display:none}
 @media (max-height: 520px){#dhud .dh-left .dh-bars,#dhud .dh-left .dh-speeds,#dhud .dh-left .dh-gradrow,#dhud .dh-auth .dh-src:not(.gov){display:none}#dhud .dh-left{padding:5px 8px}}
 @media (max-height: 650px){#dhud .dh-cs div:not(.nx):not(.ok){display:none}#dhud .dh-cs{margin-top:3px;padding:4px 6px}}
 @media (max-height: 520px){#dhud .dh-cs small,#dhud .dh-cs div.ok{display:none}#dhud .dh-cs{font-size:11px;line-height:1.3}#dhud .dh-left .dh-chips{gap:2px;margin-top:2px}#dhud .dh-left .dh-chip,#dhud .dh-left .dh-lamp{font-size:.8em;padding:0 4px}}
+/* 10.2 Mobile 3.0: telefoon liggend – kleinere bovenknoppen (vrij van de klok); telefoon staand – compacte rij-HUD bovenaan links */
+@media (orientation: landscape) and (max-height: 430px) { #mobileUI .mTop { gap: 6px; } #mobileUI .mTop .mBtn { width: max(40px, calc(40px * var(--ms))); height: max(40px, calc(40px * var(--ms))); }
+  body.mobileUI #hudTop { left: auto; right: var(--sr, 10px); top: var(--mobCT, calc(var(--st, 8px) + 46px)); transform: scale(.75); transform-origin: top right; } /* klok rechts onder de bovenknoppen: vrij van rij-HUD en knoppen, ook op 568 px breed */ }
+@media (orientation: portrait) and (max-width: 600px) {
+  body.mobileUI #dhud { --dhs0: .78; }
+  body.mobileUI #dhud .dh-left { left: var(--sl, 10px); top: calc(var(--st, 8px) + 40px); width: 150px; padding: 4px 6px; max-height: 45vh; }
+  body.mobileUI #dhud .dh-left .dh-gauge { max-width: 112px; }
+  body.mobileUI #dhud .dh-left :is(.dh-gradrow, .dh-chips, .dh-compact, .dh-cs) { display: none; }
+  body.mobileUI #dhud .dh-right { display: none; }
+  body.mobileUI.mInfo #dhud .dh-right { display: block; left: calc(var(--sl, 10px) + 166px); right: calc(var(--sr, 10px) + 60px); width: auto; top: calc(var(--st, 8px) + 40px); max-height: 50vh; overflow: auto; }
+  body.mobileUI #toasts { left: calc(var(--sl, 10px) + 166px); right: calc(var(--sr, 10px) + 60px); width: auto; }
+  body.mobileUI #btnTransfer.xfer { left: var(--sl, 10px); bottom: calc(var(--sb, 10px) + min(36vh, 240px) + 34px); }
+}
+/* 10.2: door fitHud (mobile.js) gemeten vrije ruimte – alleen gezet als een paneel anders bediening zou bedekken */
+body.mobileUI[style*="--mobHL"] #dhud .dh-left:not(.dh-moved) { left: var(--mobHL); }
+body.mobileUI[style*="--mobHLT"] #dhud .dh-left:not(.dh-moved) { top: var(--mobHLT); }
+body.mobileUI[style*="--mobHT"] #dhud .dh-right:not(.dh-moved) { top: var(--mobHT); }
+body.mobileUI[style*="--mobHR"] #dhud .dh-right:not(.dh-moved) { right: var(--mobHR); left: auto; }
+body.mobileUI[style*="--mobXL"] #btnTransfer.xfer { left: var(--mobXL); bottom: max(10px, env(safe-area-inset-bottom)); }
+body.mobileUI.mobXTop #btnTransfer.xfer { top: calc(var(--st, 8px) + 52px); bottom: auto; left: 50%; transform: translateX(-50%); }
+#mobileUI[style*="--emB"] .mEm { bottom: var(--emB) !important; }
+#mobileUI[style*="--emX"] .mEm { transform: translateX(var(--emX)); }
+body.mobileUI[style*="--mobTL"] #toasts { left: var(--mobTL); }
+body.mobileUI[style*="--mobTR"] #toasts { right: var(--mobTR); }
