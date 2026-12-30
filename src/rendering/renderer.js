@@ -121,6 +121,9 @@ export function miniGeometry(g, mat) {
   return m;
 }
 
+// 10.2: eigenschappen die in WebGPU de shader of de pijplijnstatus veranderen (bij > 0: fysieke uitbreidingen aan/uit)
+const PIPE_POS = new Set(['clearcoat', 'sheen', 'iridescence', 'transmission', 'anisotropy', 'dispersion', 'thickness', 'reflectivity', 'specularIntensity']);
+const PIPE_FLAGS = ['normalMapType', 'combine', 'toneMapped', 'colorWrite', 'depthTest', 'depthFunc', 'stencilWrite', 'shadowSide', 'polygonOffset', 'alphaHash', 'forceSinglePass', 'blendSrc', 'blendDst', 'blendEquation', 'linewidth', ...PIPE_POS];
 export class Renderer {
   // core: een al geïnitialiseerde WebGPURenderer (rendererGPU.js); zonder core: de klassieke WebGL2-renderer
   // 10.0 Seamless 2.0: opt.shared = bestaande WebGL/WebGPU-renderer van een andere wereld hergebruiken (zelfde context, canvas,
@@ -322,8 +325,15 @@ export class Renderer {
       this._warmPrep();
       const fr = new THREE.Frustum().setFromProjectionMatrix(new THREE.Matrix4().multiplyMatrices(this.camera.projectionMatrix, this.camera.matrixWorldInverse));
       const effVis = (o) => { for (let p = o; p; p = p.parent) if (!p.visible) return false; return true; };
+      // shadersleutel: materialen met hetzelfde type, dezelfde aanwezige texturen en dezelfde vlaggen geven dezelfde shader (pijplijn);
+      // eigen node-grafen, onBeforeCompile of eigen programmasleutels blijven per materiaal (uuid). Vroeger één vervanger per
+      // materiaal: 450 vervangers op Keulen–Frankfurt, +330 MB piekgeheugen onder WebGPU (gemeten).
+      const mkey = (m) => { if (!m) return '-'; let custom = m.onBeforeCompile && m.onBeforeCompile !== THREE.Material.prototype.onBeforeCompile; const tx = [];
+        for (const k in m) { const v = m[k]; if (v == null) continue; if (v.isTexture) tx.push(k + (v.isCubeTexture ? 'C' : v.isDataArrayTexture ? 'A' : v.isCompressedTexture ? 'K' : '') + (v.channel || '')); else if (v.isNode && k !== 'shadowPositionNode') custom = true; }
+        if (custom || m.isShaderMaterial || m.isRawShaderMaterial || (m.customProgramCacheKey && m.customProgramCacheKey !== THREE.Material.prototype.customProgramCacheKey)) return m.uuid;
+        return [m.type, tx.sort().join(','), m.transparent ? 't' : '', m.side, m.vertexColors ? 'v' : '', m.flatShading ? 'f' : '', m.alphaTest > 0 ? 'a' : '', m.alphaToCoverage ? 'c' : '', m.fog === false ? 'F' : '', m.wireframe ? 'w' : '', m.blending, m.depthWrite ? '' : 'd', m.dithering ? 'D' : '', m.premultipliedAlpha ? 'p' : '', m.sizeAttenuation === false ? 's' : '', m.defines ? JSON.stringify(m.defines) : '', ...PIPE_FLAGS.map((k) => { const v = m[k]; return v === undefined ? '' : typeof v === 'number' && PIPE_POS.has(k) ? (v > 0 ? 1 : 0) : String(v); })].join(':'); };
       const sig = (o) => { const ms = Array.isArray(o.material) ? o.material : [o.material]; const g = o.geometry; const at = g?.attributes ? Object.keys(g.attributes).sort().join(',') : '';
-        return ms.map(m => m?.uuid).join('+') + '|' + o.type + (o.isInstancedMesh ? 'I' : '') + (o.isSkinnedMesh ? 'S' : '') + (o.isBatchedMesh ? 'B' : '') + (o.morphTargetInfluences ? 'M' : '') + (o.receiveShadow ? 'r' : '') + (o.castShadow ? 'c' : '') + '|' + at + (g?.index ? 'x' : ''); };
+        return ms.map(mkey).join('+') + '|' + o.type + (o.isInstancedMesh ? 'I' : '') + (o.isSkinnedMesh ? 'S' : '') + (o.isBatchedMesh ? 'B' : '') + (o.morphTargetInfluences ? 'M' : '') + (o.receiveShadow ? 'r' : '') + (o.castShadow ? 'c' : '') + '|' + at + (g?.index ? 'x' : ''); };
       const covered = new Set(), todo = [], minis = [];
       this.scene.traverse((o) => { if (!(o.isMesh || o.isPoints || o.isLine) || !o.material || !o.geometry) return;
         const vis = effVis(o); const inView = vis && (!o.frustumCulled || (() => { try { return fr.intersectsObject(o); } catch (e) { return true; } })());

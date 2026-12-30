@@ -1,0 +1,97 @@
+{
+ "version": "10.1.0",
+ "renderer": "webgl2",
+ "driveS": 120,
+ "viewport": "1100x640",
+ "method": "RSS alle browserprocessen /proc elke 250 ms + heap na gc()",
+ "runs": [
+  {
+   "id": "kf_high",
+   "route": "koeln-frankfurt",
+   "train": "ice408",
+   "prof": "high",
+   "rss": {
+    "menuMB": 715,
+    "loadPeakMB": 2333,
+    "drivePeakMB": 2444,
+    "peakMB": 2444,
+    "endMB": 2372,
+    "samples": 628,
+    "peakBy": {
+     "phase": "rijden",
+     "browser": 109,
+     "utility": 136,
+     "zygote": 85,
+     "renderer": 1288,
+     "gpu-process": 826
+    }
+   },
+   "end": {
+    "prewarm": {
+     "syncMs": 98,
+     "objects": 496,
+     "hidden": 161,
+     "reps": 0,
+     "near": 263,
+     "compileMs": 6245,
+     "textures": 30,
+     "ms": 6245,
+     "programs": 106,
+     "geometries": 576,
+     "gpuTextures": 132
+    },
+    "heapMB": 305,
+    "geometries": 2100,
+    "textures": 291,
+    "km": 0,
+    "kmh": 0,
+    "state": "dwell"
+   },
+   "errors": []
+  },
+  {
+   "id": "ost_mobile",
+   "route": "oostende-brussel",
+   "train": "nmbs_m7",
+   "prof": "mobile",
+   "rss": {
+    "menuMB": 662,
+    "loadPeakMB": 1900,
+    "drivePeakMB": 1972,
+    "peakMB": 1972,
+    "endMB": 1832,
+    "samples": 566,
+    "peakBy": {
+     "phase": "rijden",
+     "browser": 107,
+     "utility": 137,
+     "zygote": 84,
+     "renderer": 1078,
+     "gpu-process": 566
+    }
+   },
+   "end": {
+    "prewarm": {
+     "syncMs": 78,
+     "objects": 888,
+     "hidden": 67,
+     "reps": 0,
+     "near": 821,
+     "compileMs": 4456,
+     "textures": 38,
+     "ms": 4844,
+     "programs": 80,
+     "geometries": 387,
+     "gpuTextures": 85
+    },
+    "heapMB": 224,
+    "geometries": 1941,
+    "textures": 231,
+    "km": 0,
+    "kmh": 0,
+    "state": "dwell"
+   },
+   "errors": []
+  }
+ ]
+}

@@ -120,24 +120,27 @@ test('prewarmAll: wereld onaangeroerd, één vervanger per shadercombinatie (Web
   const mk = () => { const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(60, 1.5, 0.1, 2000); scene.add(camera); camera.updateMatrixWorld();
     const tex = (n) => { const t = new THREE.Texture(); t.name = n; return t; }; const shownMat = new THREE.MeshStandardMaterial();
     const nearHidden = new THREE.Mesh(new THREE.BoxGeometry(), new THREE.MeshStandardMaterial({ map: tex('near') })); nearHidden.visible = false; nearHidden.position.set(0, 0, -50);
-    const farHidden = new THREE.Mesh(new THREE.BoxGeometry(), new THREE.MeshStandardMaterial({ map: tex('far') })); farHidden.visible = false; farHidden.position.set(0, 0, -5000);
+    const farHidden = new THREE.Mesh(new THREE.BoxGeometry(), new THREE.MeshStandardMaterial({ map: tex('far'), normalMap: tex('farN') })); farHidden.visible = false; farHidden.position.set(0, 0, -5000);
     const twinA = new THREE.Mesh(new THREE.BoxGeometry(), farHidden.material); twinA.visible = false; twinA.position.set(0, 0, -6000); // zelfde combinatie als farHidden → geen extra vervanger
     const sameAsShown = new THREE.Mesh(new THREE.BoxGeometry(), shownMat); sameAsShown.visible = false; // al gedekt door het zichtbare object
-    const shown = new THREE.Mesh(new THREE.BoxGeometry(), shownMat); shown.position.set(0, 0, -10); scene.add(nearHidden, farHidden, twinA, sameAsShown, shown); scene.updateMatrixWorld(true);
-    return { scene, camera, nearHidden, farHidden, shown }; };
+    const sameShader = new THREE.Mesh(new THREE.BoxGeometry(), new THREE.MeshStandardMaterial({ color: 0xff0000, roughness: 0.2 })); sameShader.visible = false; // ander materiaal, zelfde shader → geen vervanger
+    const physical = new THREE.Mesh(new THREE.BoxGeometry(), new THREE.MeshPhysicalMaterial({ clearcoat: 1 })); physical.visible = false; // andere shader → wel
+    const nodeMat = new THREE.Mesh(new THREE.BoxGeometry(), new THREE.MeshStandardMaterial()); nodeMat.material.colorNode = { isNode: true }; nodeMat.visible = false; // eigen node-graaf → per materiaal
+    const shown = new THREE.Mesh(new THREE.BoxGeometry(), shownMat); shown.position.set(0, 0, -10); scene.add(nearHidden, farHidden, twinA, sameAsShown, sameShader, physical, nodeMat, shown); scene.updateMatrixWorld(true);
+    return { scene, camera, nearHidden, farHidden, shown, physical, nodeMat }; };
   // WebGPU-pad: echte scène niet compileren (zou volledige buffers maken), alleen vervangers met mini-geometrie
   { const W = mk(); const calls = []; let resolveCompile; const inited = [];
     const fake = { scene: W.scene, camera: W.camera, _stableL: null, stableLights() {}, _warmPrep() {},
       renderer: { compileAsync(sc, cam, target) { const vis = []; sc.traverseVisible(o => { if (o.isMesh) vis.push(o); }); calls.push({ own: sc === W.scene, target: target === W.scene, n: vis.length, mats: vis.map(o => o.material), geos: vis.map(o => o.geometry) }); return new Promise(r => { resolveCompile = r; }); }, initTexture(t) { inited.push(t.name); }, info: { programs: [], memory: { geometries: 3, textures: 1 } } } };
     const job = Renderer.prototype.prewarmAll.call(fake, 2000, { radius: 400 });
     assert.equal(calls.length, 1); assert.ok(!calls[0].own && calls[0].target, 'alleen een tijdelijke scène met de lichten van de wereld');
-    assert.equal(calls[0].n, 3, 'drie unieke combinaties (zichtbaar, near, far); tweeling en dubbel van het zichtbare overgeslagen');
-    assert.ok(calls[0].mats.includes(W.nearHidden.material) && calls[0].mats.includes(W.farHidden.material) && calls[0].mats.includes(W.shown.material));
+    assert.equal(calls[0].n, 5, 'vijf unieke shaders (zichtbaar, near, far, clearcoat, node-graaf); tweeling, dubbel en zelfde-shader overgeslagen');
+    assert.ok(calls[0].mats.includes(W.nearHidden.material) && calls[0].mats.includes(W.farHidden.material) && calls[0].mats.includes(W.shown.material) && calls[0].mats.includes(W.physical.material) && calls[0].mats.includes(W.nodeMat.material));
     assert.ok(calls[0].geos.every(g => g.attributes.position.count <= 3), 'mini-geometrie, geen kopie van de echte buffers');
     assert.equal(W.nearHidden.visible, false); assert.equal(W.shown.frustumCulled, true, 'wereld nooit gewijzigd');
     let settled = false; job.then(() => { settled = true; }); await new Promise(r => setTimeout(r, 20)); assert.equal(settled, false, 'wacht op de compilatie, maar blokkeert de aanroeper niet');
     resolveCompile(); const out = await job;
-    assert.ok(out.compileMs >= 0); assert.deepEqual(inited, ['near'], 'alleen texturen binnen de straal'); assert.equal(out.hidden, 4); assert.equal(out.reps, 3); }
+    assert.ok(out.compileMs >= 0); assert.deepEqual(inited, ['near'], 'alleen texturen binnen de straal'); assert.equal(out.hidden, 7); assert.equal(out.reps, 5); }
   // WebGL2-pad: compile() neemt alle objecten al mee → geen vervangers
   { const W = mk(); const calls = []; const fake = { scene: W.scene, camera: W.camera, _stableL: null, stableLights() {}, _warmPrep() {},
       renderer: { isWebGLRenderer: true, compileAsync(sc) { calls.push(sc === W.scene); return Promise.resolve(); }, initTexture() {}, info: { programs: [], memory: {} } } };

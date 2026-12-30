@@ -23,6 +23,9 @@ function tree(root) { // alle nakomelingen van root (incl. root)
 function findBrowser(dir) { // hoofdproces van deze browser: het proces met --user-data-dir=<dir> waarvan de ouder dat niet heeft
   const has = (pid) => { try { return fs.readFileSync(`/proc/${pid}/cmdline`, 'utf8').includes('--user-data-dir=' + dir); } catch (e) { return false; } };
   for (const d of fs.readdirSync('/proc')) { if (!/^\d+$/.test(d) || !has(d)) continue; try { const st = fs.readFileSync(`/proc/${d}/stat`, 'utf8'); const pp = st.slice(st.lastIndexOf(')') + 2).split(' ')[1]; if (!has(pp)) return +d; } catch (e) { /* */ } } return null; }
+// per procestype (browser, renderer = JS/DOM/three.js-objecten, gpu-process = SwiftShader-buffers/-texturen/-rendertargets, utility)
+const ptype = (pid) => { try { const c = fs.readFileSync(`/proc/${pid}/cmdline`, 'utf8'); const m = c.match(/--type=([a-z-]+)/); return m ? m[1] : 'browser'; } catch (e) { return 'weg'; } };
+const rssByType = (pids) => { const o = {}; for (const p of pids) { try { const k = ptype(p); o[k] = (o[k] || 0) + +fs.readFileSync(`/proc/${p}/statm`, 'utf8').split(' ')[1] * PAGE; } catch (e) { /* weg */ } } for (const k in o) o[k] = Math.round(o[k] / 1048576); return o; };
 const rssMB = (pids) => { let s = 0; for (const p of pids) { try { s += +fs.readFileSync(`/proc/${p}/statm`, 'utf8').split(' ')[1] * PAGE; } catch (e) { /* weg */ } } return Math.round(s / 1048576); };
 async function waitServer(url) { for (let i = 0; i < 100; i++) { try { const r = await fetch(url); if (r.ok) return; } catch (e) { /* nog niet */ } await new Promise(r => setTimeout(r, 200)); } throw new Error('server start niet'); }
 (async () => {
@@ -36,7 +39,7 @@ async function waitServer(url) { for (let i = 0; i < 100; i++) { try { const r =
     const bpid = findBrowser(dir);
     await ctx.addInitScript((x) => localStorage.setItem('tsd2.settings', JSON.stringify(x)), { profile: prof, renderer: RND, lang: 'nl', voice: false, tutorialSeen: true, dynRes: false, adaptive: false });
     const run = { id, route, train, prof }; const samples = []; let phase = 'menu';
-    const iv = setInterval(() => { if (bpid) samples.push([phase, rssMB(tree(bpid))]); }, 250);
+    let peakBy = null, peakTot = 0; const iv = setInterval(() => { if (!bpid) return; const pids = tree(bpid); const tot = rssMB(pids); samples.push([phase, tot]); if (tot > peakTot) { peakTot = tot; peakBy = { phase, ...rssByType(pids) }; } }, 250);
     try {
       const p = await ctx.newPage(); const errs = []; p.on('pageerror', e => errs.push(e.message.slice(0, 160)));
       await p.goto(BASE + 'index.html' + (RND === 'webgpu' ? '?gpuOffscreen' : '') + (process.env.MEM_QS ? (RND === 'webgpu' ? '&' : '?') + process.env.MEM_QS : '')); await p.waitForFunction(() => window.__app?.data, null, { timeout: 120000 });
@@ -50,7 +53,7 @@ async function waitServer(url) { for (let i = 0; i < 100; i++) { try { const r =
       await new Promise(r => setTimeout(r, 1000));
       const by = (ph) => samples.filter(s => s[0] === ph).map(s => s[1]);
       const pk = (a) => a.length ? Math.max(...a) : null;
-      run.rss = { menuMB: pk(by('menu')), loadPeakMB: pk(by('laden')), drivePeakMB: pk(by('rijden')), peakMB: pk(samples.map(s => s[1])), endMB: samples.length ? samples[samples.length - 1][1] : null, samples: samples.length };
+      run.rss = { menuMB: pk(by('menu')), loadPeakMB: pk(by('laden')), drivePeakMB: pk(by('rijden')), peakMB: pk(samples.map(s => s[1])), endMB: samples.length ? samples[samples.length - 1][1] : null, samples: samples.length, peakBy };
       run.end = end; run.errors = errs.slice(0, 5);
     } catch (e) { run.error = String(e.message).slice(0, 200); }
     clearInterval(iv); res.runs.push(run); console.log(id, JSON.stringify(run.rss || run.error), JSON.stringify(run.end || {}));
