@@ -1,4 +1,4 @@
-import { iconize } from './icons.js'; // 10.2 Mobile UI 3.0
+import { iconize, iconText, setIconText } from './icons.js'; // 10.2 Mobile UI 3.0
 import { soundCatalog, catalogHtml } from '../audio/catalog.js';
 import { VERSION } from '../core/version.js';
 import { MEM_IDS, autoProfileId, memDiag, refreshProcMem } from '../core/memory.js';
@@ -38,7 +38,7 @@ import { audio } from '../audio/audio.js';
 const $ = (s, r = document) => r.querySelector(s);
 const h = (tag, attrs = {}, html = '') => { const e = document.createElement(tag); for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v); e.innerHTML = html; return e; };
 export class UI {
-  constructor(app) { this.app = app; this.root = $('#ui'); this.toasts = $('#toasts'); globalThis.addEventListener?.('rw:lang', () => this.onLang()); bus.on('toast', (x) => this.toast(x.text, x.kind)); bus.on('atpChange', (x) => this.toast(t('atp.change', { cc: x.cc, from: x.from, to: x.to }), 'info')); bus.on('announce', (a) => this.announce(a)); bus.on('prompt', (p) => { const el = $('#prompt'); el.textContent = p ? '[E] ' + p : ''; el.hidden = !p; }); bus.on('cabHover', (n) => { const el = $('#prompt'); if (n) { el.textContent = '🖱 ' + n; el.hidden = false; } }); }
+  constructor(app) { this.app = app; this.root = $('#ui'); this.toasts = $('#toasts'); globalThis.addEventListener?.('rw:lang', () => this.onLang()); bus.on('toast', (x) => this.toast(x.text, x.kind)); bus.on('atpChange', (x) => this.toast(t('atp.change', { cc: x.cc, from: x.from, to: x.to }), 'info')); bus.on('announce', (a) => this.announce(a)); bus.on('prompt', (p) => { const el = $('#prompt'); el.textContent = p ? '[E] ' + p : ''; el.hidden = !p; }); bus.on('cabHover', (n) => { const el = $('#prompt'); if (n) { setIconText(el, '🖱 ' + n); el.hidden = false; } }); }
   // RC2 Language Engine 3.0: taal gewisseld zonder herstart → zichtbare schermen opnieuw opbouwen (menu, instellingen, rijdende HUD)
   onLang() {
     const vis = (id) => { const e = $('#' + id); return e && !e.hidden; };
@@ -299,7 +299,7 @@ export class UI {
     $('#touch').hidden = !('ontouchstart' in window);
     $('#btnRecover').onclick = () => this.g?.recoverPlayer?.(); $('#navSel').onchange = (e) => { const v = e.target.value; e.target.value = ''; if (v) this.g?.navTo?.(v); e.target.blur(); }; // 9.0 $('#btnNav').onclick = () => { const g = this.g; if (!g?.navToPlatform) return; if (g.nav) { g.nav = null; g.navUpdate(); } else g.navToPlatform(); }; // 8.1
     this.buildTouch(game); this.hudT = 0; $('#btnTransfer').hidden = true; $('#btnTransfer').onclick = () => this.transferMenu();
-    clearInterval(this.xferIv); this.xferIv = setInterval(() => { if (this.g !== game || !game.running) return; this.transferOptions().then(o => { const b = $('#btnTransfer'); b.hidden = !o.length; b.textContent = '🔁 ' + t('xfer.title') + (o.length ? ' (' + o.length + ')' : ''); }).catch(() => { }); }, 1000); // overstapknop bij stilstand op een overstapstation
+    clearInterval(this.xferIv); this.xferIv = setInterval(() => { if (this.g !== game || !game.running) return; this.transferOptions().then(o => { const b = $('#btnTransfer'); b.hidden = !o.length; b.innerHTML = iconText('🔁 ' + t('xfer.title') + (o.length ? ' (' + o.length + ')' : ''), 18); }).catch(() => { }); }, 1000); // overstapknop bij stilstand op een overstapstation
   }
   buildTouch(game) {
     if (isTouchDevice()) { $('#touch').hidden = true; $('#touch').innerHTML = ''; mountMobileControls(this, game); return; } // 9.4 Mobile Edition
@@ -310,7 +310,7 @@ export class UI {
   }
   hudFrame(dt) {
     const g = this.g; if (!g) return; this.hudT -= dt; if (this.hudT > 0) return; this.hudT = 0.1;
-    $('#clock').textContent = fmtTime(g.time) + (g.timeScale > 1 ? '  ⏩x' + g.timeScale : '') + (g.paused ? '  ⏸' : '');
+    setIconText($('#clock'), fmtTime(g.time) + (g.timeScale > 1 ? '  ⏩x' + g.timeScale : '') + (g.paused ? '  ⏸' : ''));
     const hmode = hudModeOf(settings.hud), show = hmode !== 'off'; $('#hudTop').hidden = !show && g.mode === 'driver';
     if (g.mode === 'driver' && g.hud) {
       const H = g.hud; if (this.dhud) { this.dhud.root.hidden = !show || g.camMode === 'photo'; if (show) { this.dhud.setMode(hmode); this.dhud.setLevel(hudLevelOf(settings)); } } if (g.mode === 'driver') { if (g.input) g.input.block = allBoundKeys(); updateKeyBar({ visible: g.camMode !== 'photo', held: g.keyHeld || {}, trac: g.ctlPct?.trac || 0, brake: g.ctlPct?.brake || 0 }); { let wb = document.getElementById('whyBox'); if (!wb) { wb = document.createElement('div'); wb.id = 'whyBox'; document.body.appendChild(wb); } const w = g.departWhy || []; wb.hidden = !w.length; if (w.length) wb.innerHTML = '<b>' + _t('Trein kan niet vertrekken:') + '</b>' + w.map(x => '<div>• ' + x + '</div>').join(''); } const D = g.D || {}, ps = g.playerTrain; updateFuncRow(g.input, { doors: ps && (ps.doors > 0 || ps.doorTarget > 0), lights: D.lights > 0, wipers: D.wipers > 0, panto: !!D.panto, main: !!D.mainSwitch }); }
@@ -319,7 +319,7 @@ export class UI {
       const H = g.hud; const tr = H.train; let txt = '';
       if (H.station) txt = `📍 ${H.station.name}`; if (tr) { const nx = tr.nextStop; txt += ` 🚆 ${tr.run.idBase || tr.id} → ${tr.run.dest} · ${Math.round(Math.abs(tr.phys.v) * 3.6)} km/h` + (nx ? ` · ${t('hud.next')}: ${nx.name} ${nx.arr ? fmtTime(nx.arr, false) : ''}` : '') + (tr.delay > 60 ? ` (+${Math.round(tr.delay / 60)})` : ''); }
       if (H.conductor) txt += ` · ⭐ ${H.conductor.conductor} · ${t('cond.checks')} ${H.conductor.checks}` + (H.conductor.state.obstruction ? ' · ⚠ ' + t('cond.obstructedShort') : '') + (H.conductor.state.incident && !H.conductor.state.incident.reported ? ' · 🚑 ' + t('cond.incidentShort') : '');
-      $('#walkInfo').textContent = txt + (g.tickets.length ? ` · 🎫 ${g.tickets.length}` : ''); { const el = $('#walkDesc'); if (el) { const d = H.station ? landmarkFor(H.station)?.real : null; const v = d ? _t(d) : ''; if (el.textContent !== v) el.textContent = v; el.hidden = !v; } } /* RC2: stationsbeschrijving (vertaald) */ $('#navInfo').textContent = g.navText || ''; $('#btnNav').hidden = H.space !== 'station'; { const sel = $('#navSel'); sel.hidden = H.space !== 'station'; const sv = g.player?.space?.sv; if (sel && !sel.hidden && sel._sv !== sv && g.navTargets) { sel._sv = sv; sel.innerHTML = '<option value="">' + _t('🧭 Doel…') + '</option>' + g.navTargets().map(t => `<option value="${t.id}">${t.label}</option>`).join(''); } }
+      setIconText($('#walkInfo'), txt + (g.tickets.length ? ` · 🎫 ${g.tickets.length}` : '')); { const el = $('#walkDesc'); if (el) { const d = H.station ? landmarkFor(H.station)?.real : null; const v = d ? _t(d) : ''; if (el.textContent !== v) el.textContent = v; el.hidden = !v; } } /* RC2: stationsbeschrijving (vertaald) */ $('#navInfo').textContent = g.navText || ''; $('#btnNav').hidden = H.space !== 'station'; { const sel = $('#navSel'); sel.hidden = H.space !== 'station'; const sv = g.player?.space?.sv; if (sel && !sel.hidden && sel._sv !== sv && g.navTargets) { sel._sv = sv; sel.innerHTML = '<option value="">' + _t('🧭 Doel…') + '</option>' + g.navTargets().map(t => `<option value="${t.id}">${t.label}</option>`).join(''); } }
     }
     if (g.mode === 'dispatcher' && this.disp) this.disp.draw();
     if (settings.showDiag) this.diag(); else $('#diag').hidden = true;
@@ -364,7 +364,7 @@ export class UI {
       body.innerHTML = (allLocal ? '<p class="good">' + _t('✅ Alle wereldgegevens staan in deze installatie en worden automatisch gebruikt. Downloaden is niet nodig; een offline kopie is alleen handig als je het spel via internet host.') + '</p>' : '<p class="bad">' + _t('⚠ Niet alle bestanden zijn aanwezig in deze installatie. Pak de volledige ZIP opnieuw uit of gebruik Diagnose.') + '</p>') + (est ? `<p class="small muted">${_t('Opslag:')} ${_t('{u} gebruikt van {q} beschikbaar.', { u: mb(est.usage || 0), q: mb(est.quota || 0) })}</p>` : '') + rows.join(''); };
     body.onclick = async (e) => { const a = e.target.dataset?.a; if (!a) return; const pk = M.packs.find(p => p.id === e.target.closest('.packRow').dataset.id); const info = (t) => this.toast(t, "info");
       if (a === 'install') { const need = (await PM.status(pk)).need, sp = await PM.space(); if (sp && sp.quota && sp.quota - sp.usage < need) { info(_t('Onvoldoende opslagruimte: ') + mb(need) + _t(' nodig')); return; }
-        const pr = PM.install(pk, (p) => { const row = body.querySelector(`[data-id="${pk.id}"]`); if (row) { const got = p.bytes + (p.partial || 0); row.querySelector('.bar i').style.width = Math.round(100 * (pk.bytes ? Math.min(1, got / pk.bytes) : p.done / p.total)) + '%'; row.querySelector('.small:last-of-type').textContent = `⏬ ${p.done}/${p.total} · ${mb(got)}`; /* 9.4: voortgang per blok, ook tijdens één groot bestand */ } });
+        const pr = PM.install(pk, (p) => { const row = body.querySelector(`[data-id="${pk.id}"]`); if (row) { const got = p.bytes + (p.partial || 0); row.querySelector('.bar i').style.width = Math.round(100 * (pk.bytes ? Math.min(1, got / pk.bytes) : p.done / p.total)) + '%'; setIconText(row.querySelector('.small:last-of-type'), `⏬ ${p.done}/${p.total} · ${mb(got)}`); /* 9.4: voortgang per blok, ook tijdens één groot bestand */ } });
         await draw(); const r = await pr; info(r === 'ok' ? _t(pk.name) + _t(': geïnstalleerd en gecontroleerd') : r === 'paused' ? pk.name + _t(': gepauzeerd') : pk.name + ': ' + (r.errors?.length || 0) + _t(' fouten')); }
       else if (a === 'pause') PM.pause(pk.id);
       else if (a === 'verify') { const v = await PM.verify(pk); info(`${_t(pk.name)}: ${_t('{n} bestanden in orde', { n: v.ok })}${v.bad.length ? ', ' + v.bad.length + _t(' beschadigd (opnieuw downloaden)') : ''}`); }

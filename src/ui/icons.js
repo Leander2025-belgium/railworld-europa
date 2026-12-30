@@ -115,6 +115,8 @@ export function iconText(text, size = 16) {
   const esc = (x) => String(x).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   return esc(text).replace(EMO_RE_G, (m, e) => icon(EMOJI[e], size));
 }
+// tekst met emoji in een element zetten; alleen als de tekst verandert (klok/HUD worden vaak bijgewerkt)
+export function setIconText(el, text, size = 16) { if (!el) return; const v = String(text); if (el._icoTxt === v) return; el._icoTxt = v; el.innerHTML = iconText(v, size); }
 // alle tekstknopen onder el: emoji → <svg>. Niet in invoervelden, scripts, stijlen, canvas of al omgezette iconen.
 export function iconize(el, size) {
   if (!el || typeof document === 'undefined') return el;

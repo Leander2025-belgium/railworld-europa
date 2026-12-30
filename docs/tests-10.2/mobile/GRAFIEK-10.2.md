@@ -42,3 +42,12 @@
   `docs/TESTVERSIE-10.2.md`; het JSON-rapport bevat renderresolutie, profiel en beeldtijden.
 - Temporele upscaling (TAA met lagere interne resolutie) is niet ingeschakeld op telefoons: TAA kost onder WebGPU extra
   geheugen en een volle-resolutie geschiedenisbuffer; eerst meten op echte toestellen.
+
+## Beeldvergelijking (emulatie iPhone 13 liggend, DPR 3, Chromium/SwiftShader – geen echte telefoon)
+
+`beeld/iphone13_cab_*.jpg` en `beeld/iphone13_chase_*.jpg`, van boven naar onder:
+1. 10.1, profiel `mobile`: buffer 562×256 voor 2250×1026 schermpixels, geen anti-aliasing → trapjes op sporen, perrons, bovenleiding.
+2. 10.2, profiel `mobile` (MSAA): zelfde buffer, randen zacht, maar nog onscherp door de lage resolutie.
+3. 10.2, **Mobile HD**: buffer 1125×513 + MSAA: cabineschermen leesbaar, bovenleiding en draagkabels als doorlopende lijnen,
+   ballast- en perrontexturen zichtbaar. Ook de knoppen gebruiken nu vectoriconen in plaats van emoji.
+Of Mobile HD op een echte iPhone 30 bps haalt, moet de benchmark op het toestel uitwijzen.

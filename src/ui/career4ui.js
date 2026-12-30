@@ -1,6 +1,7 @@
 // 9.7 Career 4.0 – scherm, examens, diensten starten en afronden. Logica: gameplay/career4.js.
 // Alle lonen zijn virtueel spelgeld (economy.earn); geen echt geld.
 import { _t, trMap } from '../core/i18n.js';
+import { iconText } from './icons.js';
 import * as K from '../gameplay/career4.js';
 import { earn } from '../gameplay/economy.js';
 import { fmtTime } from '../core/util.js';
@@ -88,7 +89,7 @@ function finishShift(app, C, id, res) {
 // dienstleider: knop "Dienst afsluiten" in het bedieningspaneel (alleen bij een dienst of praktijkexamen)
 export function mountDispatchEnd(app, g) {
   const el = document.getElementById('dispatch'); if (!el || !(g.cfg.shift || g.cfg.practical4 === 'dispatcher')) return;
-  el.querySelector('.dispEnd')?.remove(); const b = document.createElement('button'); b.className = 'dispEnd primary'; b.textContent = _t('🏁 Dienst afsluiten'); b.style.cssText = 'position:absolute;right:12px;top:12px;z-index:3'; el.appendChild(b);
+  el.querySelector('.dispEnd')?.remove(); const b = document.createElement('button'); b.className = 'dispEnd primary'; b.innerHTML = iconText(_t('🏁 Dienst afsluiten')); b.style.cssText = 'position:absolute;right:12px;top:12px;z-index:3'; el.appendChild(b);
   b.onclick = () => {
     const st = app.ui.disp.shiftStats(), score = K.dispatchScore(st), D = app.data.career4, C = app.saves.career(), out = [_t('Score {s} · {m} min · {r} rijwegen · vertraging {a} → {b} s', { s: score, m: Math.round(st.minutes), r: st.routesSet, a: Math.round(st.delayStart), b: Math.round(st.delayEnd) })];
     if (g.cfg.practical4 === 'dispatcher') { const r = K.practical(C, D, 'dispatcher', { score, minutes: st.minutes, spad: st.spads > 0 }); if (r.ok) out.push(r.pass ? _t('🎓 Praktijkexamen geslaagd') : _t('🎓 Niet geslaagd (min. {p} punten en {m} min)', { p: D.roles.dispatcher.practical.minScore, m: D.roles.dispatcher.practical.minMinutes })); }

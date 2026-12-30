@@ -1,3 +1,4 @@
+import { setIconText } from './icons.js'; // 10.2 Mobile UI 3.0
 // 9.4 Online-onderdelen in het hoofdmenu: account (ingelogd als …, licentie, uitloggen) en Cloud Save (status, nu synchroniseren,
 // herstelpunt, versies terugzetten, conflict oplossen). Alleen actief op het online platform; lokaal (ZIP) verandert er niets.
 import { _t, locale } from '../core/i18n.js';
@@ -23,7 +24,7 @@ export async function installCloud(app) {
   const ui = app.ui, acc = new AccountService(), lic = licenseStatus();
   const cloud = new CloudSave({ api: (m, p, b, o) => platformApi(m, p, b, o), gameVersion: VERSION });
   const bar = document.querySelector('.sysBtns'); const btn = document.createElement('button'); btn.id = 'btnCloud'; bar?.prepend(btn);
-  const label = () => { const i = cloud.info(); btn.textContent = O.mode === 'offline' ? '☁ offline' : i.state === 'conflict' ? '☁ ⚠ conflict' : i.state === 'syncing' ? '☁ …' : i.dirty ? '☁ ●' : '☁ ✓'; btn.title = _t('Account en Cloud Save'); };
+  const label = () => { const i = cloud.info(); setIconText(btn, O.mode === 'offline' ? '☁ offline' : i.state === 'conflict' ? '☁ ⚠ conflict' : i.state === 'syncing' ? '☁ …' : i.dirty ? '☁ ●' : '☁ ✓'); btn.title = _t('Account en Cloud Save'); };
   cloud.on(label); label();
   const panel = async () => {
     const i = cloud.info(); let versions = [];
