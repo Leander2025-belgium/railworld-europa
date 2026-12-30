@@ -1,6 +1,6 @@
 // 10.2 Instant Loading: rapport uit de laadketenmetingen (tests/e2e/load102.cjs → JSONL).
 // Gebruik: node tools/bench/load102report.mjs docs/tests-10.2/load/load102.jsonl [--out docs/tests-10.2/load/RESULTS.md]
-// Per scenario × renderer × koud/gecacht: mediaan en spreiding (min–max) over de herhalingen, per fase van de laadtijdlijn,
+// Per scenario × renderer × koud/gecacht/warm: mediaan en spreiding (min–max) over de herhalingen, per fase van de laadtijdlijn,
 // tijd tot speelbaar beeld, gedecodeerd downloadvolume per bestandssoort en JS-heap. Geen cijfers die niet in de JSONL staan.
 import fs from 'node:fs';
 
@@ -18,7 +18,7 @@ const at = (tl, k) => (tl || []).find(e => e.k === k && !e.parts)?.ms ?? null;
 const MB = (res) => { let s = 0; for (const v of Object.values(res || {})) s += v.dec || 0; return s / 1024; };
 
 const groups = new Map();
-for (const r of rows) for (const kind of ['cold', 'cached']) { const R = r[kind]; if (!R) continue; const k = `${r.id}|${r.renderer}|${kind}`; if (!groups.has(k)) groups.set(k, {}); const G = groups.get(k); (G[r.label] ||= []).push(R); }
+for (const r of rows) for (const kind of ['cold', 'cached', 'warm']) { const R = r[kind]; if (!R) continue; const k = `${r.id}|${r.renderer}|${kind}`; if (!groups.has(k)) groups.set(k, {}); const G = groups.get(k); (G[r.label] ||= []).push(R); }
 const labels = [...new Set(rows.map(r => r.label))]; const [A, B] = labels;
 let md = `# Laadketen ${labels.join(' tegen ')} – gemeten resultaten\n\nBron: \`${file}\` (${rows.length} metingen, gemaakt met \`tests/e2e/load102.cjs\`).\n\n`;
 md += `**Let op:** gemeten in een container zonder GPU (Chromium met SwiftShader, softwarerendering op ${rows[0]?.host?.cpus ?? '?'} CPU-kernen). De CPU-fasen (route, dienstregeling, wereldopbouw) zijn vergelijkbaar tussen de versies. De eerste beeldopbouw (shadercompilatie, \`firstExposure\`) is hier veel trager dan op een echte GPU. Dit is **geen hardwaremeting** en zegt niets over de absolute laadtijd op een iPhone of MacBook.\n\n`;
@@ -29,7 +29,7 @@ for (const [k, G] of [...groups.entries()].sort()) {
   const [id, rend, kind] = k.split('|'); const a = G[A] || [], b = G[B] || [];
   const f = (L, fn) => L.map(fn);
   const ready = (L) => f(L, R => at(R.timeline, 'running')), play = (L) => f(L, R => R.firstPlayableMs), menu = (L) => f(L, R => R.menuMs);
-  md += `## ${id} · ${rend} · ${kind === 'cold' ? 'koude start (leeg profiel)' : 'gecacht (zelfde profiel, opnieuw geladen)'}\n\n`;
+  md += `## ${id} · ${rend} · ${kind === 'cold' ? 'koude start (leeg profiel)' : kind === 'warm' ? 'warme start (tweede rit in dezelfde sessie, zonder herladen)' : 'gecachte route (zelfde profiel, pagina opnieuw geladen)'}\n\n`;
   md += `| | ${A} (n=${a.length}) | ${B ?? '–'} (n=${b.length}) | verschil (mediaan) |\n|---|---|---|---|\n`;
   const line = (name, fa, fb) => { md += `| ${name} | ${cell(fa)} | ${cell(fb)} | ${pct(med(fa), med(fb))} |\n`; };
   line('Menu klaar', menu(a), menu(b)); line('Spel klaar (`running`)', ready(a), ready(b)); line('**Speelbaar (eerste beeld)**', play(a), play(b));
@@ -39,5 +39,5 @@ for (const [k, G] of [...groups.entries()].sort()) {
   summary.push({ id, rend, kind, readyA: med(ready(a)), readyB: med(ready(b)), playA: med(play(a)), playB: med(play(b)), mbA, mbB });
 }
 md += `## Overzicht\n\n| Scenario | Renderer | Start | Spel klaar ${A} → ${B} | Speelbaar ${A} → ${B} | Volume MB |\n|---|---|---|---|---|---|\n`;
-for (const s of summary) md += `| ${s.id} | ${s.rend} | ${s.kind === 'cold' ? 'koud' : 'gecacht'} | ${sec(s.readyA)} → ${sec(s.readyB)} s (${pct(s.readyA, s.readyB)}) | ${sec(s.playA)} → ${sec(s.playB)} s (${pct(s.playA, s.playB)}) | ${s.mbA?.toFixed(0) ?? '–'} → ${s.mbB?.toFixed(0) ?? '–'} |\n`;
+for (const s of summary) md += `| ${s.id} | ${s.rend} | ${({ cold: 'koud', cached: 'gecacht', warm: 'warm' })[s.kind]} | ${sec(s.readyA)} → ${sec(s.readyB)} s (${pct(s.readyA, s.readyB)}) | ${sec(s.playA)} → ${sec(s.playB)} s (${pct(s.playA, s.playB)}) | ${s.mbA?.toFixed(0) ?? '–'} → ${s.mbB?.toFixed(0) ?? '–'} |\n`;
 if (out) { fs.writeFileSync(out, md); console.log('geschreven: ' + out); } else process.stdout.write(md);

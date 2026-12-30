@@ -1,0 +1,2 @@
+kf_high {"menuMB":657,"loadPeakMB":2663,"drivePeakMB":3732,"peakMB":3732,"endMB":3096,"samples":666,"peakBy":{"phase":"rijden","browser":108,"utility":136,"zygote":85,"renderer":1913,"gpu-process":1491},"pssPeakMB":3226,"pssEndMB":2656,"pssLoadPeakMB":2235,"heapPeakMB":393} {"prewarm":null,"heapMB":404,"geometries":995,"textures":184,"km":5.73,"kmh":79,"state":"run"}
+klaar → /tmp/claude-0/s/096296796332/scratchpad/perfwt/docs/tests-10.2/memory/ab102/kf_high_webgpu_101_r1.json.tmp

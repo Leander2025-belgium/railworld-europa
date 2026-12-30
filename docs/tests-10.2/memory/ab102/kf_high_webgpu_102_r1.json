@@ -1,0 +1,57 @@
+{
+ "version": "10.1.0",
+ "renderer": "webgpu",
+ "driveS": 120,
+ "viewport": "1100x640",
+ "method": "RSS alle browserprocessen /proc elke 250 ms + heap na gc()",
+ "runs": [
+  {
+   "id": "kf_high",
+   "route": "koeln-frankfurt",
+   "train": "ice408",
+   "prof": "high",
+   "rss": {
+    "menuMB": 662,
+    "loadPeakMB": 2602,
+    "drivePeakMB": 3768,
+    "peakMB": 3768,
+    "endMB": 3100,
+    "samples": 649,
+    "peakBy": {
+     "phase": "rijden",
+     "browser": 108,
+     "utility": 135,
+     "zygote": 85,
+     "renderer": 1870,
+     "gpu-process": 1569
+    },
+    "pssPeakMB": 3324,
+    "pssEndMB": 2658,
+    "pssLoadPeakMB": 2101,
+    "heapPeakMB": 464
+   },
+   "end": {
+    "prewarm": {
+     "syncMs": 27,
+     "objects": 1764,
+     "hidden": 1612,
+     "reps": 138,
+     "near": 1690,
+     "textures": 152,
+     "ms": 12178,
+     "programs": null,
+     "geometries": 1037,
+     "gpuTextures": 293,
+     "compileMs": 15611
+    },
+    "heapMB": 316,
+    "geometries": 1341,
+    "textures": 208,
+    "km": 6.08,
+    "kmh": 72,
+    "state": "run"
+   },
+   "errors": []
+  }
+ ]
+}

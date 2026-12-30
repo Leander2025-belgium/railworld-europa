@@ -1,0 +1,2 @@
+ost_mobile {"menuMB":709,"loadPeakMB":1859,"drivePeakMB":2110,"peakMB":2110,"endMB":1861,"samples":547,"peakBy":{"phase":"rijden","browser":107,"utility":136,"zygote":85,"renderer":1162,"gpu-process":619},"pssPeakMB":1704,"pssEndMB":1456,"pssLoadPeakMB":1451,"heapPeakMB":350} {"prewarm":null,"heapMB":226,"geometries":1871,"textures":227,"km":0,"kmh":0,"state":"dwell"}
+klaar → /tmp/claude-0/s/096296796332/scratchpad/perfwt/docs/tests-10.2/memory/ab102/ost_mobile_webgl2_101_r3.json.tmp

@@ -1,0 +1,45 @@
+{
+ "version": "10.1.0",
+ "renderer": "webgl2",
+ "driveS": 120,
+ "viewport": "1100x640",
+ "method": "RSS alle browserprocessen /proc elke 250 ms + heap na gc()",
+ "runs": [
+  {
+   "id": "kf_high",
+   "route": "koeln-frankfurt",
+   "train": "ice408",
+   "prof": "high",
+   "rss": {
+    "menuMB": 663,
+    "loadPeakMB": 2309,
+    "drivePeakMB": 2457,
+    "peakMB": 2457,
+    "endMB": 2386,
+    "samples": 651,
+    "peakBy": {
+     "phase": "rijden",
+     "browser": 108,
+     "utility": 136,
+     "zygote": 85,
+     "renderer": 1140,
+     "gpu-process": 988
+    },
+    "pssPeakMB": 2046,
+    "pssEndMB": 1975,
+    "pssLoadPeakMB": 1901,
+    "heapPeakMB": 145
+   },
+   "end": {
+    "prewarm": null,
+    "heapMB": 285,
+    "geometries": 2046,
+    "textures": 285,
+    "km": 0,
+    "kmh": 0,
+    "state": "dwell"
+   },
+   "errors": []
+  }
+ ]
+}

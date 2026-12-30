@@ -46,12 +46,13 @@ const PAGE_RES = () => { const out = {}; const nav = performance.getEntriesByTyp
       await ctx.addInitScript((x) => { try { performance.setResourceTimingBufferSize(20000); } catch (e) { /* oud */ } if (!localStorage.getItem('tsd2.settings')) localStorage.setItem('tsd2.settings', JSON.stringify(x)); }, // standaardbuffer = 250 items: daarna niets meer
         { profile: prof, renderer: RND, lang: 'nl', voice: false, tutorialSeen: true, dynRes: false, adaptive: false });
       const errs = [];
-      const once = async (lab) => {
-        const p = ctx.pages()[0] || await ctx.newPage(); p.removeAllListeners('pageerror'); p.on('pageerror', e => errs.push(lab + ': ' + e.message));
+      const once = async (lab, warmP = null) => {
+        const p = warmP || ctx.pages()[0] || await ctx.newPage(); p.removeAllListeners('pageerror'); p.on('pageerror', e => errs.push(lab + ': ' + e.message));
+        let menuMs = null, menu = null; if (!warmP) {
         const q = [RND === 'webgpu' ? 'gpuOffscreen' : '', process.env.QUERY || ''].filter(Boolean).join('&'); /* QUERY=noPrewarm: diagnose-experimenten */
         await p.goto(BASE + 'index.html' + (q ? '?' + q : ''), { waitUntil: 'commit' });
         await p.waitForFunction(() => window.RWBoot && window.RWBoot.ready && window.__app && window.__app.data, null, { timeout: 180000, polling: 20 });
-        const menuMs = await p.evaluate(() => Math.round(performance.now())); const menu = await p.evaluate(PAGE_RES);
+        menuMs = await p.evaluate(() => Math.round(performance.now())); menu = await p.evaluate(PAGE_RES); } else if (process.env.WARM_OFF) await p.evaluate(async () => { (await import('./src/core/settings.js')).settings.warmStart = false; }); /* diagnose: tweede rit zonder hergebruik van de renderer */ /* warm: zelfde pagina, tweede rit in dezelfde sessie (geen herladen) */
         const st = await p.evaluate(async (c) => { const t0 = performance.now(); const tNav = Math.round(t0); window.__loadTimeline = null; window.__app.start(c);
           await new Promise((f, rj) => { const k = () => { if (window.__loadTimeline) f(); else if (performance.now() - t0 > 400000) rj(new Error('start > 400 s')); else setTimeout(k, 20); }; k(); });
           const g = window.__game; return { startAt: tNav, firstPlayableMs: Math.round(performance.now() - t0), timeline: window.__loadTimeline.slice(), backend: g.r.backend || (g.r.renderer.isWebGPURenderer ? 'webgpu' : 'webgl2'), resScale: g.r.resScale || 1,
@@ -64,7 +65,8 @@ const PAGE_RES = () => { const out = {}; const nav = performance.getEntriesByTyp
         const a = await once('koud'); const { p, ...ra } = a; rec.cold = ra;
         await p.waitForTimeout(3000); // service worker/caches laten afronden
         const b = await once('gecacht'); const { p: _p, ...rb } = b; rec.cached = rb;
-        console.log(key, 'koud', a.menuMs, '+', a.firstPlayableMs, '| gecacht', b.menuMs, '+', b.firstPlayableMs);
+        if (!process.env.NO_WARM) { await _p.waitForTimeout(3000); const w = await once('warm', _p); const { p: _w, ...rw } = w; rec.warm = rw; rec.warm.warmStart = await _p.evaluate(() => !!window.__game?.warmStart); }
+        console.log(key, 'koud', a.menuMs, '+', a.firstPlayableMs, '| gecacht', b.menuMs, '+', b.firstPlayableMs, '| warm', rec.warm?.firstPlayableMs ?? '–', rec.warm?.warmStart ? '(renderer hergebruikt)' : '');
       } catch (e) { rec.error = String(e.message || e).slice(0, 300); console.log(key, 'FOUT', rec.error); }
       rec.pageErrors = errs.slice(0, 5); await ctx.close().catch(() => {}); fs.rmSync(dir, { recursive: true, force: true });
       fs.appendFileSync(OUT, JSON.stringify(rec) + '\n');

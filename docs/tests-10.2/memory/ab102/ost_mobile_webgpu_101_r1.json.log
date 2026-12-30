@@ -1,0 +1,2 @@
+ost_mobile {"menuMB":670,"loadPeakMB":2397,"drivePeakMB":2813,"peakMB":2813,"endMB":2406,"samples":568,"peakBy":{"phase":"rijden","browser":108,"utility":136,"zygote":84,"renderer":1481,"gpu-process":1004},"pssPeakMB":2354,"pssEndMB":1958,"pssLoadPeakMB":1931,"heapPeakMB":478} {"prewarm":null,"heapMB":221,"geometries":890,"textures":137,"km":8.56,"kmh":158,"state":"run"}
+klaar → /tmp/claude-0/s/096296796332/scratchpad/perfwt/docs/tests-10.2/memory/ab102/ost_mobile_webgpu_101_r1.json.tmp

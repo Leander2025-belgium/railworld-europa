@@ -1,0 +1,45 @@
+{
+ "version": "10.1.0",
+ "renderer": "webgpu",
+ "driveS": 120,
+ "viewport": "1100x640",
+ "method": "RSS alle browserprocessen /proc elke 250 ms + heap na gc()",
+ "runs": [
+  {
+   "id": "ost_mobile",
+   "route": "oostende-brussel",
+   "train": "nmbs_m7",
+   "prof": "mobile",
+   "rss": {
+    "menuMB": 688,
+    "loadPeakMB": 2065,
+    "drivePeakMB": 2812,
+    "peakMB": 2812,
+    "endMB": 2388,
+    "samples": 568,
+    "peakBy": {
+     "phase": "rijden",
+     "browser": 107,
+     "utility": 136,
+     "zygote": 85,
+     "renderer": 1466,
+     "gpu-process": 1018
+    },
+    "pssPeakMB": 2362,
+    "pssEndMB": 1972,
+    "pssLoadPeakMB": 1643,
+    "heapPeakMB": 408
+   },
+   "end": {
+    "prewarm": null,
+    "heapMB": 221,
+    "geometries": 811,
+    "textures": 135,
+    "km": 8.65,
+    "kmh": 158,
+    "state": "run"
+   },
+   "errors": []
+  }
+ ]
+}
