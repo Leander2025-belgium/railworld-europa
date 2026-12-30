@@ -108,3 +108,21 @@ test('perfStats: ringbuffer, percentielen, wisseltijd = traagste frame na een ac
   const a = P.actions; assert.equal(a.at(-2).label, 'cam:cab'); assert.equal(a.at(-2).cut, true); assert.equal(a.at(-2).worstMs, 30); assert.equal(a.at(-1).worstMs, 20);
   P.frame(NaN); P.frame(-1); assert.equal(P.frames, 150 + 5 + 1 + 5, 'ongeldige intervallen genegeerd');
 });
+
+// 10.2: niet-blokkerende voorverwarming – verborgen objecten alleen zichtbaar tijdens de synchrone compileeraanroep
+test('prewarmAll: compileert verborgen/weggeknipte objecten, herstelt zichtbaarheid synchroon, wacht niet, texturen alleen dichtbij', async () => {
+  const { Renderer } = await import('../src/rendering/renderer.js');
+  const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(); scene.add(camera);
+  const tex = (n) => { const t = new THREE.Texture(); t.name = n; return t; };
+  const nearHidden = new THREE.Mesh(new THREE.BoxGeometry(), new THREE.MeshStandardMaterial({ map: tex('near') })); nearHidden.visible = false; nearHidden.position.set(0, 0, -50);
+  const farHidden = new THREE.Mesh(new THREE.BoxGeometry(), new THREE.MeshStandardMaterial({ map: tex('far') })); farHidden.visible = false; farHidden.position.set(0, 0, -5000);
+  const shown = new THREE.Mesh(new THREE.BoxGeometry(), new THREE.MeshStandardMaterial()); scene.add(nearHidden, farHidden, shown);
+  let seenAtCompile = null, resolveCompile; const inited = [];
+  const fake = { scene, camera, _stableL: null, stableLights() {}, _warmPrep() {},
+    renderer: { compileAsync(sc) { const vis = []; sc.traverseVisible(o => { if (o.isMesh) vis.push(o); }); seenAtCompile = vis.length; return new Promise(r => { resolveCompile = r; }); }, initTexture(t) { inited.push(t.name); }, info: { programs: [], memory: { geometries: 3, textures: 1 } } } };
+  const job = Renderer.prototype.prewarmAll.call(fake, 2000, { radius: 400 });
+  assert.equal(seenAtCompile, 3, 'tijdens de aanroep: alle meshes zichtbaar');
+  assert.equal(nearHidden.visible, false); assert.equal(farHidden.visible, false); assert.equal(shown.frustumCulled, true, 'direct na de aanroep hersteld (geen await nodig)');
+  let settled = false; job.then(() => { settled = true; }); await new Promise(r => setTimeout(r, 20)); assert.equal(settled, false, 'wacht op de compilatie, maar blokkeert de aanroeper niet');
+  resolveCompile(); const out = await job; assert.ok(out.compileMs >= 0); assert.deepEqual(inited, ['near'], 'alleen texturen binnen de straal'); assert.equal(out.hidden, 2);
+});

@@ -199,7 +199,7 @@ export class Game {
     if (this.installMode) this.installMode(this);
     if (this.pendingSpace) { this.pendingSpace(); this.pendingSpace = null; }
     // 10.2 Freeze Prevention: alle shaders (ook van verborgen objecten: cabine, interieurs, exterieur) nu voorbereiden, onder het laadscherm
-    try { const pw = await this.r.prewarmAll?.(this.r.backend === 'webgpu' ? 12000 : 8000); this.prewarmInfo = pw || null; } catch (e) { console.warn('prewarm', e?.message || e); } mark('prewarm');
+    try { /* 10.2: niet wachten – alleen het synchrone deel (opdrachten geven) blokkeert; compileren en texturen gaan door terwijl de rit loopt */ this.prewarmJob = this.r.prewarmAll?.(this.r.backend === 'webgpu' ? 12000 : 8000); this.prewarmJob?.then?.((pw) => { this.prewarmInfo = pw || null; }); } catch (e) { console.warn('prewarm', e?.message || e); } mark('prewarm');
     this.r.updateEnv(true); if (this.r.eye) this.r.eye.lum0 = null; /* 10.1: nieuwe rit (gedeelde renderer): eerste lichtmeting geldt meteen */ progress(1, t('load.ready'));
     try { installStudio(this); } catch (e) { console.warn('studio', e); }
     this.running = true; this.lastSave = performance.now(); mark('running');

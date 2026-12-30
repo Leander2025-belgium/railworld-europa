@@ -283,19 +283,29 @@ export class Renderer {
   // texturen op de GPU staan. Alles wordt exact hersteld. Alleen onder het laadscherm aangeroepen, begrensd in tijd.
   _warmTarget() { return new THREE.WebGLRenderTarget(64, 64); }
   _warmPrep() { /* WebGPU: materialen eerst omzetten (rendererGPU) */ }
-  async prewarmAll(maxMs = 8000) {
-    const r = this.renderer; if (!r?.compileAsync && !r?.compile) return { n: 0 }; const hidden = [], culled = []; const t0 = performance.now(); const out = {};
+  // 10.2 Freeze Prevention + Instant Loading: niet-blokkerende voorverwarming. compileAsync doorloopt de scène synchroon
+  // bij de aanroep (WebGL én WebGPU in three r187: prepareAsync is leeg), dus verborgen en weggeknipte objecten worden
+  // alleen tijdens die aanroep zichtbaar gezet en meteen hersteld: er wordt nooit een beeld met verborgen objecten getekend.
+  // De shaders compileren daarna op de achtergrond (KHR_parallel_shader_compile / WebGPU-pijplijnen) terwijl de rit al loopt.
+  // Geen volledige uploadrender meer (10.2 eerste versie): die laadde ook texturen/geometrie van alles wat (nog) niet zichtbaar
+  // is (meting: +60 % GPU-texturen, +2 s laadtijd). Alleen texturen binnen `radius` m worden in tijdsblokjes van 6 ms geüpload.
+  prewarmAll(maxMs = 8000, { radius = 400, sliceMs = 6 } = {}) {
+    const r = this.renderer; if (!r?.compileAsync && !r?.compile) return Promise.resolve({ n: 0 }); const hidden = [], culled = [], near = []; const t0 = performance.now(); const out = {};
+    this.camera.updateMatrixWorld(); const cp = this.camera.getWorldPosition(new THREE.Vector3()), wp = new THREE.Vector3(), R2 = radius * radius;
+    let job = Promise.resolve();
     this.scene.traverse((o) => { if (!o.visible) { hidden.push(o); o.visible = true; } if (o.frustumCulled) { culled.push(o); o.frustumCulled = false; } });
     try {
       this._stableL?.rescan(); this.stableLights(); /* alle lichten zichtbaar: hoogste telling vastleggen vóór het compileren */
-      this._warmPrep(); this.camera.updateMatrixWorld(); const job = r.compileAsync ? r.compileAsync(this.scene, this.camera) : Promise.resolve(r.compile(this.scene, this.camera));
-      await Promise.race([job, new Promise((f) => setTimeout(f, maxMs))]); out.compileMs = Math.round(performance.now() - t0);
-      if (performance.now() - t0 < maxMs) { const rt = this._warmTarget(), sm = r.shadowMap, au = sm?.autoUpdate; if (sm) { sm.autoUpdate = false; sm.needsUpdate = false; } const prev = r.getRenderTarget?.() ?? null;
-        try { r.setRenderTarget(rt); r.render(this.scene, this.camera); } finally { r.setRenderTarget(prev); if (sm) sm.autoUpdate = au; rt.dispose(); } out.uploadMs = Math.round(performance.now() - t0 - out.compileMs); }
+      this._warmPrep(); job = r.compileAsync ? r.compileAsync(this.scene, this.camera) : Promise.resolve(r.compile(this.scene, this.camera));
+      if (r.initTexture) for (const o of hidden.concat(culled)) { if (!o.isMesh && !o.isPoints && !o.isLine) continue; o.getWorldPosition(wp); if (wp.distanceToSquared(cp) < R2) near.push(o); }
     } catch (e) { console.warn('prewarmAll', e?.message || e); out.err = String(e?.message || e).slice(0, 120); }
     finally { for (const o of hidden) o.visible = false; for (const o of culled) o.frustumCulled = true; }
-    out.ms = Math.round(performance.now() - t0); out.objects = culled.length; out.hidden = hidden.length; out.programs = r.info?.programs?.length ?? null; out.geometries = r.info?.memory?.geometries ?? null; out.textures = r.info?.memory?.textures ?? null;
-    return out;
+    out.syncMs = Math.round(performance.now() - t0); out.objects = culled.length; out.hidden = hidden.length; out.near = near.length;
+    const texs = []; { const seen = new Set(); for (const o of near) for (const m of Array.isArray(o.material) ? o.material : [o.material]) if (m) for (const k in m) { const v = m[k]; if (v && v.isTexture && !v.isRenderTargetTexture && !seen.has(v)) { seen.add(v); texs.push(v); } } }
+    const upload = () => new Promise((done) => { let i = 0; const step = () => { if (this._disposed) return done(); const t1 = performance.now(); try { while (i < texs.length && performance.now() - t1 < sliceMs) r.initTexture(texs[i++]); } catch (e) { out.texErr = String(e?.message || e).slice(0, 80); return done(); } if (i < texs.length && performance.now() - t0 < maxMs) setTimeout(step, 0); else done(); }; step(); });
+    return Promise.all([Promise.race([job.then(() => { out.compileMs = Math.round(performance.now() - t0); }), new Promise((f) => setTimeout(f, maxMs))]), upload()]).then(() => {
+      out.textures = texs.length; out.ms = Math.round(performance.now() - t0); out.programs = r.info?.programs?.length ?? null; out.geometries = r.info?.memory?.geometries ?? null; out.gpuTextures = r.info?.memory?.textures ?? null; return out;
+    }).catch((e) => { out.err = String(e?.message || e).slice(0, 120); return out; });
   }
   async prewarm() { const r = this.renderer; this.camera.updateMatrixWorld(); if (r.compileAsync) await r.compileAsync(this.scene, this.camera); else r.compile?.(this.scene, this.camera);
     if (r.initTexture) { const seen = new Set(); let n = 0; this.scene.traverse((o) => { for (const m of Array.isArray(o.material) ? o.material : [o.material]) if (m) for (const k in m) { const v = m[k]; if (v && v.isTexture && !seen.has(v)) { seen.add(v); try { r.initTexture(v); n++; } catch (e) { /* */ } } } }); if (n && (n & 31) === 0) await new Promise(f => setTimeout(f, 0)); } }
