@@ -58,7 +58,7 @@ const inHall100 = (sv, p) => { const r = sv?.hallRect100; return !!r && p.x > r.
 import { setLightVolumes, lightVolumeIntensity } from '../rendering/lightVolume.js';
 import { setCityNight } from '../city/cityAssets.js';
 import { setLod1Night } from '../city/architecture.js';
-import { setTextureSize } from '../rendering/textures.js';
+import { setTextureSize, prefetchTextures } from '../rendering/textures.js';
 import { loadScanned } from '../rendering/scanned.js';
 import { mat } from '../rendering/materials.js';
 import { clamp, lerp, fmtTime, bus, Rng } from '../core/util.js';
@@ -130,7 +130,7 @@ export class Game {
     // 10.2 laadtijddiagnose: elke stap van de ritstart met tijdstempel (ms sinds start), zichtbaar in diagnose en Performance Control Center
     const T0 = performance.now(), LT = this.loadTimeline = []; const mark = (k) => LT.push({ k, ms: Math.round(performance.now() - T0) });
     this.cfg = cfg; this.mode = cfg.mode; await loadData(); mark('data'); const D = await loadRoute(cfg.route || DATA.routeId); mark('route'); progress(0.05, t('load.data'));
-    setTextureSize(gfx().texSize);
+    setTextureSize(gfx().texSize); prefetchTextures(); // 10.2: procedurele texturen in een Web Worker voorberekenen (byte-identiek, zie texgen.js)
     Route.defaultSpeedMode = settings.speedMode === 'free' ? 'balanced' : (settings.speedMode || 'balanced'); // Free Drive toont het Balanced-profiel
     Route.overridesFor = (id) => { try { return JSON.parse(localStorage.getItem('rw.speedOverrides.' + id) || 'null'); } catch { return null; } }; // Route Speed Editor (lokaal)
     this.route = new Route(D.route); this.speedMode = settings.speedMode || 'balanced'; this.infra = new Infra(this.route); this.ilk = new Interlocking(this.infra);
@@ -199,7 +199,7 @@ export class Game {
     while (true) { // wachten tot de omgeving rond de start geladen is
       const tb = performance.now(); if (!this.world.queue.length && this.world.pending.size) WA.starved++; this.updateWorld(0.016); WA.buildMs += performance.now() - tb; WA.it++; const s = this.world.camS; const ok = this.world.readyAround(s, 900);
       progress(0.35 + 0.6 * Math.min(1, this.world.loadedRange().n / Math.max(4, this.world.loadedRange().total + this.world.queue.length)), t('load.world'));
-      if (ok || performance.now() - t0 > 60000) break; await new Promise(r => setTimeout(r, 30));
+      if (ok || performance.now() - t0 > 60000) break; await new Promise(r => setTimeout(r, this.world.queue.length ? 4 : 16)); // 10.2: korter wachten als er nog opbouwwerk klaarligt (was steeds 30 ms: gemeten ~10 % van deze fase stilstand)
     }
     mark('worldAround'); LT.push({ k: 'worldAroundParts', ms: LT[LT.length - 1].ms, parts: { it: WA.it, buildMs: Math.round(WA.buildMs), starved: WA.starved, chunks: this.world.stats.built, stageMs: (this.world.stats.stageMs || []).map(Math.round), city: this.world.city?.stats ? { ...this.world.city.stats } : null } }); this.world.initialLoad = false; this.ensureStations(true); mark('stations'); this.updateViews(true); mark('views');
     if (this.installMode) this.installMode(this);

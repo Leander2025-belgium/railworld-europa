@@ -47,3 +47,10 @@ test('CPU-lagen zonder GPU-textuur worden nergens als materiaal gebruikt', async
   const files = execFileSync('git', ['ls-files', 'src'], { encoding: 'utf8' }).split('\n').filter(f => f.endsWith('.js'));
   for (const f of files) { const t = fs.readFileSync(f, 'utf8'); for (const n of CPU_ONLY) for (const re of [new RegExp(`scannedMaterial\\(\\s*'${n}'`), new RegExp(`scanMat\\(\\s*'${n}'`), new RegExp(`\\[\\s*'${n}'\\s*,\\s*\\{`), new RegExp(`scan\\(\\s*'${n}'`)]) assert.ok(!re.test(t), `${f} gebruikt ${n} als materiaal`); }
 });
+test('procedurele texturen: pixelberekening zonder DOM, deterministisch, juiste maten (byte-gelijkheid met 10.1 gecontroleerd in Chromium)', async () => {
+  const { PIX, sizeOf } = await import('../src/rendering/texgen.js');
+  assert.deepEqual(Object.keys(PIX).sort(), ['asphalt', 'ballast', 'brick', 'concrete', 'grass', 'metal', 'paving', 'plaster', 'roofTiles', 'tactile', 'wood']);
+  for (const n of Object.keys(PIX)) { const S = sizeOf(n, 64) === 64 ? 64 : 32; const a = PIX[n](S), b = PIX[n](S); assert.equal(a.a.length, a.w * a.h * 4); assert.deepEqual(a.a, b.a); assert.deepEqual(a.n, b.n); assert.deepEqual(a.r, b.r); }
+  assert.equal(sizeOf('tactile', 512), 128); assert.equal(sizeOf('ballast', 512), 256); assert.equal(sizeOf('asphalt', 1024), 1024);
+  const src = fs.readFileSync('src/rendering/texgen.js', 'utf8'); assert.ok(!/document\.|Math\.random\(|from 'three'/.test(src), 'texgen.js moet zonder DOM/three/toeval blijven (worker, byte-identiek)');
+});
