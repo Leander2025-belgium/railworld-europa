@@ -112,7 +112,7 @@ export function drawDisplay(ctx, W, H, content, style, t) {
   }
 }
 // wisselende pagina's (kop: bestemming ↔ via) om de 3 s; lichtkrant: 30 px/s, start rechts, herhaalt
-function pageOf(c, t) { if (c.pages && c.pages.length > 1) return c.pages[Math.floor(t / 3) % c.pages.length]; return c.pages ? c.pages[0] : c.lines; }
+function pageOf(c, t) { if (c.pages && c.pages.length > 1) return c.pages[Math.floor(t / 3) % c.pages.length]; return (c.pages ? c.pages[0] : c.lines) || []; } // 10.2: bord zonder tekst (nog geen dienst) gaf een TypeError in rasterText
 export function scrollOff(t, textW, boxW) { const speed = Math.max(18, boxW / 7), span = textW + boxW * 0.6; return boxW - ((t * speed) % (span + boxW)); }
 // automatische helderheid: overdag fel (zonlicht), 's nachts gedimd tegen verblinding; tunnels tellen als nacht
 export function displayBrightness(night) { return 1.25 - Math.min(1, Math.max(0, night)) * 0.6; }

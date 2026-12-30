@@ -152,7 +152,7 @@ export class StationView {
     const cv = document.createElement('canvas'); cv.width = 1024; cv.height = 200; const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace; this.textures.push(tex);
     const m = new THREE.MeshBasicMaterial({ map: tex, toneMapped: false });
     const gs = []; for (const xx of [x - 60, x + 60]) { const g = new THREE.Group(); g.position.set(xx, PH, z); this.group.add(g); gs.push(g); for (const zz of [-0.35, 0.35]) this.B.cyl(mat('galv'), xx + zz * 4, PH + 1.45, z, 0.05, 0.05, 2.9, 8); this.B.box(mat('dark'), xx, PH + 3.0, z, 3.2, 0.72, 0.16); /* 10.0: masten + behuizing in de stationsbatch */ for (const s of [1, -1]) { const p = new THREE.Mesh(new THREE.PlaneGeometry(3.05, 0.6), m); p.position.set(0, 3.0, s * 0.085); if (s < 0) p.rotation.y = Math.PI; g.add(p); } g.rotation.y = 0; }
-    this.displays.push({ kind: 'dsa', tr, cv, ctx: cv.getContext('2d'), tex, mesh: gs[0] });
+    this.displays.push({ kind: 'dsa', tr, cv, ctx: cv.getContext('2d'), tex, mesh: gs[0], mat: m });
   }
   // ---- toegang ----
   buildAccess() {
@@ -338,7 +338,7 @@ export class StationView {
     const cv = document.createElement('canvas'); cv.width = 1024; cv.height = 512; const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace; this.textures.push(tex);
     const p = new THREE.Mesh(new THREE.PlaneGeometry(w, w / 2), new THREE.MeshBasicMaterial({ map: tex, toneMapped: false })); p.position.set(x, y, z); p.rotation.y = rot; this.group.add(p);
     const fr = new THREE.Mesh(new THREE.BoxGeometry(w + 0.3, w / 2 + 0.3, 0.2), mat('dark')); fr.position.set(x, y, z); fr.rotation.y = rot; fr.translateZ(-0.12); this.group.add(fr);
-    this.displays.push({ kind, cv, ctx: cv.getContext('2d'), tex, mesh: p }); if (!inter) return p;
+    this.displays.push({ kind, cv, ctx: cv.getContext('2d'), tex, mesh: p, mat: p.material }); if (!inter) return p;
     const fz = new THREE.Vector3(0, 0, 4).applyAxisAngle(new THREE.Vector3(0, 1, 0), rot); this.inter.push({ kind: 'board', x: x + fz.x, y: y - 4, z: z + fz.z });
   }
   buildFurniture() {
@@ -373,8 +373,20 @@ export class StationView {
     }
   }
   // ---- displays bijwerken ----
+  // 10.2 Memory Engine 4.0: borden van stations op afstand slapen. Een bord (1024×200 of 1024×512 canvas, ~1–2,7 MB GPU + ~0,8–2 MB
+  // canvas) werd voor elk station binnen 2,2–3,2 km elke seconde opnieuw getekend en geüpload. Op > 900 m is de tekst kleiner dan
+  // een pixel: het bord toont dan één pixel in zijn gemiddelde kleur (zelfde indruk op afstand), canvas en GPU-textuur worden
+  // vrijgegeven. Onder 700 m (hysterese) wordt het meteen weer getekend – ruim voordat iets leesbaar is.
+  sleepDisplays(sleep) {
+    if (!!this._dispSleep === !!sleep || typeof document === 'undefined') return false; this._dispSleep = !!sleep;
+    for (const d of this.displays) { if (!d.mat) continue;
+      if (sleep) { const c = document.createElement('canvas'); c.width = c.height = 1; try { c.getContext('2d').drawImage(d.cv, 0, 0, 1, 1); } catch (e) { /* leeg canvas */ }
+        const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; d.W = d.cv.width; d.H = d.cv.height; d.mat.map = t; d.tex.dispose(); d.sleepTex = t; d.cv.width = d.cv.height = 1; }
+      else { d.cv.width = d.W || 1024; d.cv.height = d.H || 200; d.ctx = d.cv.getContext('2d'); const t = new THREE.CanvasTexture(d.cv); t.colorSpace = THREE.SRGBColorSpace; d.tex = t; d.mat.map = t; d.sleepTex?.dispose(); d.sleepTex = null; } }
+    return true;
+  }
   updateDisplays(deps, now, lang, tReal = 0, arrs = null) { // 9.6.2: borden per land (boards.js), gelokaliseerd, met binnenrijdende/afgeschafte treinen en spoorwijzigingen
-    for (const d of this.displays) {
+    for (const d of this.displays) { if (this._dispSleep && d.mat) continue; /* 10.2: slapend bord niet tekenen */
       const c = d.ctx, W = d.cv.width, H = d.cv.height; c.save();
       if (d.kind === 'board') drawHallBoard(c, W, H, deps, this.st, now, deps.live, tReal);
       else if (d.kind === 'arrivals') drawHallBoard(c, W, H, arrs || [], this.st, now, null, tReal, 'arr');
@@ -394,7 +406,7 @@ export class StationView {
     const sg = ((b.x - a.x) * (p1.x - p0.x) + (b.z - a.z) * (p1.z - p0.z)) >= 0 ? 1 : -1;
     return portalFreeX(R.tunnels, st.s, sg, cx, len, (st.platLen || st.platformLen || 200) / 2); }
   toWorld(x, y, z, out = {}) { const c = Math.cos(this.yaw), s = Math.sin(this.yaw); out.x = this.ox + x * c + z * s; out.z = this.oz - x * s + z * c; out.y = this.oy + y; return out; }
-  dispose() { this.disposed = true; releaseLights(this); this.updaters = null; for (const i of this.animInst) this.A?.release(i); unanchor(this.group); this.scene.remove(this.group); this.group.traverse(o => { if (o.isInstancedMesh && o.userData.asset) { o.dispose(); return; } if (o.isMesh && o.geometry && !o.geometry.userData.shared) o.geometry.dispose(); }); releaseRender(this.group); for (const t of this.textures) t.dispose(); }
+  dispose() { this.disposed = true; for (const d of this.displays) { try { d.tex?.dispose(); d.sleepTex?.dispose(); } catch (e) { /* al vrij */ } } releaseLights(this); this.updaters = null; for (const i of this.animInst) this.A?.release(i); unanchor(this.group); this.scene.remove(this.group); this.group.traverse(o => { if (o.isInstancedMesh && o.userData.asset) { o.dispose(); return; } if (o.isMesh && o.geometry && !o.geometry.userData.shared) o.geometry.dispose(); }); releaseRender(this.group); for (const t of this.textures) t.dispose(); }
 }
 const fmtHM = (t) => { t = Math.floor(((t % 86400) + 86400) % 86400); return String(Math.floor(t / 3600)).padStart(2, '0') + ':' + String(Math.floor(t / 60) % 60).padStart(2, '0'); };
 // 9.7.1: zuivere functie (getest): lokale x van het gebouwmidden zodat geen portaal binnen 25 m van het gebouw ligt; null = geen plek

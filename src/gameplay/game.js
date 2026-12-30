@@ -59,7 +59,8 @@ import { setLightVolumes, lightVolumeIntensity } from '../rendering/lightVolume.
 import { setCityNight } from '../city/cityAssets.js';
 import { setLod1Night } from '../city/architecture.js';
 import { setTextureSize, prefetchTextures } from '../rendering/textures.js';
-import { loadScanned } from '../rendering/scanned.js';
+import { loadScanned, scanPending } from '../rendering/scanned.js';
+import { memProfile } from '../core/memory.js';
 import { mat } from '../rendering/materials.js';
 import { clamp, lerp, fmtTime, bus, Rng } from '../core/util.js';
 import { t, _t, localizeFields } from '../core/i18n.js';
@@ -201,6 +202,7 @@ export class Game {
       progress(0.35 + 0.6 * Math.min(1, this.world.loadedRange().n / Math.max(4, this.world.loadedRange().total + this.world.queue.length)), t('load.world'));
       if (ok || performance.now() - t0 > 60000) break; await new Promise(r => setTimeout(r, this.world.queue.length ? 4 : 16)); // 10.2: korter wachten als er nog opbouwwerk klaarligt (was steeds 30 ms: gemeten ~10 % van deze fase stilstand)
     }
+    { const tw = performance.now(); await Promise.race([scanPending(), new Promise(r => setTimeout(r, 15000))]).catch(() => { }); LT.push({ k: 'scanLazyWaitMs', ms: Math.round(performance.now() - tw) }); } // 10.2: fotoscansets die de startwereld vroeg
     mark('worldAround'); LT.push({ k: 'worldAroundParts', ms: LT[LT.length - 1].ms, parts: { it: WA.it, buildMs: Math.round(WA.buildMs), starved: WA.starved, chunks: this.world.stats.built, stageMs: (this.world.stats.stageMs || []).map(Math.round), city: this.world.city?.stats ? { ...this.world.city.stats } : null } }); this.world.initialLoad = false; this.ensureStations(true); mark('stations'); this.updateViews(true); mark('views');
     if (this.installMode) this.installMode(this);
     if (this.pendingSpace) { this.pendingSpace(); this.pendingSpace = null; }
@@ -463,11 +465,11 @@ export class Game {
   // stations rond de camera laden/opruimen
   ensureStations(force) {
     if (!this.stTimer || force) this.stTimer = 0; this.stTimer -= 1; if (this.stTimer > 0 && !force) return; this.stTimer = 20;
-    const s = this.world.camS;
+    const s = this.world.camS; const MP = memProfile(); /* 10.2: afstanden volgen geheugenprofiel en -druk */
     for (const st of this.infra.stations) {
       if (!st.passenger) continue; const d = Math.abs(st.s - s); const has = this.stationViews.has(st.id);
-      if (!has && d < 2200) { const sv = new StationView({ route: this.route, infra: this.infra, assets: this.assets, terrain: this.world.W.terrain, feat: this.world.W.feat }, st, this.scene); this.stationViews.set(st.id, sv); sv.dispT = 0; }
-      else if (has && d > 3200 && !(this.player.space?.sv?.st === st)) { const sv = this.stationViews.get(st.id); this.crowds.clearStation(sv); sv.dispose(); this.stationViews.delete(st.id); }
+      if (!has && d < MP.stWake) { const sv = new StationView({ route: this.route, infra: this.infra, assets: this.assets, terrain: this.world.W.terrain, feat: this.world.W.feat }, st, this.scene); this.stationViews.set(st.id, sv); sv.dispT = 0; }
+      else if (has && d > MP.stSleep && !(this.player.space?.sv?.st === st)) { const sv = this.stationViews.get(st.id); this.crowds.clearStation(sv); sv.dispose(); this.stationViews.delete(st.id); }
     }
   }
   // treinen rond de camera weergeven
@@ -495,6 +497,7 @@ export class Game {
     const svs = [...this.stationViews.values()]; const camW = this.cameraWorld();
     for (const sv of svs) if (sv.vert) sv.vert.update(this.paused ? 0 : dt, this.player); // 8.0: liften en roltrappen
     for (const sv of svs) if (sv.updaters) for (const u of sv.updaters) { try { u(this.paused ? 0 : dt, this); } catch (e) { /* 10.0: stationsanimaties (deuren) mogen het spel niet stoppen */ } }
+    { const cs = this.world?.camS ?? 0; const inSt = this.player?.space?.sv; for (const sv of svs) { const d = Math.abs(sv.st.s - cs); if (sv !== inSt && d > 900) sv.sleepDisplays?.(true); else if (d < 700 || sv === inSt) { if (sv.sleepDisplays?.(false)) sv.dispT = 0; } } } // 10.2: borden op afstand slapen
     for (const sv of svs) { sv.dispT -= dt; if (sv.dispT <= 0) { sv.dispT = 1; /* 9.6.2: borden elke s hertekenen (knipperen), gegevens elke 4 s */ sv.depT = (sv.depT ?? 0) - 1; if (sv.depT <= 0 || !sv._deps) { sv.depT = 4; sv._deps = this.boardDepartures(sv.st.id, 7200, 24); sv._arrs = sv.displays?.some(d => d.kind === 'arrivals') ? this.arrivals(sv.st.id, 7200, 12) : null; } sv.updateDisplays(sv._deps, this.time, null, this.t, sv._arrs); this.stationAnnouncements(sv, sv._deps); } }
     { const near = svs.reduce((b, sv) => !b || Math.abs(sv.st.s - (this.world?.camS ?? 0)) < Math.abs(b.st.s - (this.world?.camS ?? 0)) ? sv : b, null); tickClocks(this.time, near?.st?.cc || this.infra?.stations?.[0]?.cc); } // 9.8: werkende stationsklokken
     // 9.6.2: machinist hoort de automatische reizigersomroep van de eigen trein zacht via de cabineluidspreker

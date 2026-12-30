@@ -269,6 +269,8 @@ export function buildOsmChunk(W, ch, group, dyn, opts = {}) {
   for (const [mat, a] of acc) { dropNaN(a); if (!a.p.length) continue; const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(a.p.done(), 3)); g.setAttribute('normal', new THREE.BufferAttribute(a.n.done(), 3)); g.setAttribute('uv', new THREE.BufferAttribute(a.uv.done(), 2)); g.computeBoundingSphere();
     freeAfterUpload(compactNormals(g)); // 10.1: statisch, nooit geraycast → Int8-normalen en geen CPU-kopie na upload
     const m = new THREE.Mesh(g, mat); m.castShadow = mat !== M.water && !acc.get(mat).flat && mat !== M.road && mat !== M.roadMinor && mat !== M.track && mat !== M.cycle; m.receiveShadow = true; m.name = 'osm'; group.add(m); }
+  acc.clear(); /* 10.2 Memory Engine 4.0: groundH (bewaard in road.gh voor het wegverkeer) deelt de V8-context met A en hield zo alle
+     opbouwbuffers (F32, tot 2× de eindgrootte) van elk OSM-blok vast – gemeten ~40 MB op Keulen–Frankfurt */
   return out;
 }
 function waterLevel(T, x, z) { const n = T.near(x, z); return T.natural(x, z, n) - 0.55; }

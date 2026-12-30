@@ -50,15 +50,15 @@ export function memoryBudget(info = {}, heapLimit = null) {
 }
 export class MemoryGuard {
   constructor({ budget, every = 5, cooldown = 30, onPressure } = {}) { this.budget = budget; this.every = every; this.cooldown = cooldown; this.onPressure = onPressure; this.t = 0; this.lastAct = -1e9; this.clock = 0; this.stats = { checks: 0, pressure: 0, actions: [] }; this.last = null; }
-  sample(m) { // m: { heapMB, textures, geometries }
-    const B = this.budget; const over = []; if (m.heapMB != null && m.heapMB > B.heapMB) over.push('heap'); if (m.textures > B.textures) over.push('textures'); if (m.geometries > B.geometries) over.push('geometries');
+  sample(m) { // m: { heapMB, textures, geometries, gpuMB? }
+    const B = this.budget; const over = []; if (m.heapMB != null && m.heapMB > B.heapMB) over.push('heap'); if (m.gpuMB != null && B.gpuMB && m.gpuMB > B.gpuMB) over.push('gpu'); /* 10.2: ook zonder performance.memory (Safari) */ if (m.textures > B.textures) over.push('textures'); if (m.geometries > B.geometries) over.push('geometries');
     this.last = { ...m, over }; return over;
   }
   update(dt, read) {
     this.clock += dt; this.t += dt; if (this.t < this.every) return null; this.t = 0; this.stats.checks++;
     const over = this.sample(read()); if (!over.length) return null; this.stats.pressure++;
     if (this.clock - this.lastAct < this.cooldown) return null; this.lastAct = this.clock;
-    const step = this.stats.actions.length === 0 || over.includes('heap') && this.stats.actions[this.stats.actions.length - 1] !== 'evict' ? 'evict' : 'adapt';
+    const step = this.stats.actions.length === 0 || (over.includes('heap') || over.includes('gpu')) && this.stats.actions[this.stats.actions.length - 1] !== 'evict' ? 'evict' : 'adapt';
     this.stats.actions.push(step); this.onPressure?.(step, over); return step;
   }
 }

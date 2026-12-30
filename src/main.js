@@ -1,4 +1,4 @@
-import { memProfile, memProfileId, raisePressure, relaxPressure } from './core/memory.js';
+import { sceneGpuMB, memProfile, memProfileId, raisePressure, relaxPressure } from './core/memory.js';
 import { autoQuality, newAQState } from './core/autoQuality.js';
 import { recent, rideSummary } from './ui/recent.js';
 import { TrafficControl } from './traffic/control100.js';
@@ -246,16 +246,16 @@ class App {
   // 9.8 Performance 4.0: geheugenbeheer – bij overschrijding van het budget eerst ongebruikte opnames vrijgeven, dan één kwaliteitstrap omlaag
   // RC2: de geheugenbewaking wordt eenmalig aangemaakt in een eigen methode zonder de rit (g) in scope. Eerder ontstond onPressure in
   // memTick(g); V8 deelt de closure-context met de stats-callback, waardoor de eerste rit nooit vrijkwam (+~300 MB per nieuwe rit zonder herladen).
-  memInit() { const info = deviceInfo(); const B = memoryBudget(info, performance.memory?.jsHeapSizeLimit || null); B.heapMB = Math.min(B.heapMB, memProfile().heapMB); /* RC2: budget volgt ook het geheugenprofiel */
+  memInit() { const info = deviceInfo(); const B = memoryBudget(info, performance.memory?.jsHeapSizeLimit || null); B.heapMB = Math.min(B.heapMB, memProfile().heapMB); B.gpuMB = memProfile().gpuMB; /* RC2: budget volgt ook het geheugenprofiel; 10.2: GPU-schatting */
       this.mem = new MemoryGuard({ budget: B, onPressure: (step, over) => {
-      if (over.includes('heap')) raisePressure(over.join(',')); /* RC2: steden vroeger laten slapen */
+      if (over.includes('heap') || over.includes('gpu')) raisePressure(over.join(',')); /* RC2: steden vroeger laten slapen */
       if (step === 'evict') samples.ensure(new Set(audio.needed || []), Date.now() / 1000, 20);
       else if (ADAPT.level < 3 && this.game) { ADAPT.level++; this.game.adaptLevel = ADAPT.level; this.game.r.applyProfile(); }
       console.info('[geheugen]', step, over.join(','), this.mem.last); } }); window.__mem = this.mem; }
   memTick(g, dt) {
     if (!this.mem) this.memInit();
-    relaxPressure(dt); if (this.mem.budget && this._memPid !== memProfileId()) { this._memPid = memProfileId(); this.mem.budget.heapMB = Math.min(memoryBudget(deviceInfo(), performance.memory?.jsHeapSizeLimit || null).heapMB, memProfile().heapMB); }
-    this.mem.update(dt, () => { const st = g.r?.stats?.() || {}; return { heapMB: performance.memory ? Math.round(performance.memory.usedJSHeapSize / 1048576) : null, textures: st.textures || 0, geometries: st.geometries || 0 }; });
+    relaxPressure(dt); if (this.mem.budget && this._memPid !== memProfileId()) { this._memPid = memProfileId(); this.mem.budget.heapMB = Math.min(memoryBudget(deviceInfo(), performance.memory?.jsHeapSizeLimit || null).heapMB, memProfile().heapMB); this.mem.budget.gpuMB = memProfile().gpuMB; }
+    this.mem.update(dt, () => { const st = g.r?.stats?.() || {}; const est = sceneGpuMB(g.scene || g.r?.scene); return { heapMB: performance.memory ? Math.round(performance.memory.usedJSHeapSize / 1048576) : null, textures: st.textures || 0, geometries: st.geometries || 0, gpuMB: est?.totalMB ?? null }; });
   }
   keys(g) {
     const I = this.input;

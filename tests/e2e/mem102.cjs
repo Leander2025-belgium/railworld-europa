@@ -26,6 +26,9 @@ function findBrowser(dir) { // hoofdproces van deze browser: het proces met --us
 // per procestype (browser, renderer = JS/DOM/three.js-objecten, gpu-process = SwiftShader-buffers/-texturen/-rendertargets, utility)
 const ptype = (pid) => { try { const c = fs.readFileSync(`/proc/${pid}/cmdline`, 'utf8'); const m = c.match(/--type=([a-z-]+)/); return m ? m[1] : 'browser'; } catch (e) { return 'weg'; } };
 const rssByType = (pids) => { const o = {}; for (const p of pids) { try { const k = ptype(p); o[k] = (o[k] || 0) + +fs.readFileSync(`/proc/${p}/statm`, 'utf8').split(' ')[1] * PAGE; } catch (e) { /* weg */ } } for (const k in o) o[k] = Math.round(o[k] / 1048576); return o; };
+// 10.2: PSS (proportioneel): gedeeld geheugen (WebGPU-overdrachtbuffers, canvassen, shared memory tussen renderer en GPU-proces)
+// telt maar één keer – de RSS-som telt het in beide processen. Beide cijfers worden gerapporteerd.
+const pssMB = (pids) => { let s = 0; for (const p of pids) { try { const m = fs.readFileSync(`/proc/${p}/smaps_rollup`, 'utf8').match(/^Pss:\s+(\d+) kB/m); if (m) s += +m[1]; } catch (e) { /* weg */ } } return Math.round(s / 1024); };
 const rssMB = (pids) => { let s = 0; for (const p of pids) { try { s += +fs.readFileSync(`/proc/${p}/statm`, 'utf8').split(' ')[1] * PAGE; } catch (e) { /* weg */ } } return Math.round(s / 1048576); };
 async function waitServer(url) { for (let i = 0; i < 100; i++) { try { const r = await fetch(url); if (r.ok) return; } catch (e) { /* nog niet */ } await new Promise(r => setTimeout(r, 200)); } throw new Error('server start niet'); }
 (async () => {
@@ -39,10 +42,11 @@ async function waitServer(url) { for (let i = 0; i < 100; i++) { try { const r =
     const bpid = findBrowser(dir);
     await ctx.addInitScript((x) => localStorage.setItem('tsd2.settings', JSON.stringify(x)), { profile: prof, renderer: RND, lang: 'nl', voice: false, tutorialSeen: true, dynRes: false, adaptive: false });
     const run = { id, route, train, prof }; const samples = []; let phase = 'menu';
-    let peakBy = null, peakTot = 0; const iv = setInterval(() => { if (!bpid) return; const pids = tree(bpid); const tot = rssMB(pids); samples.push([phase, tot]); if (tot > peakTot) { peakTot = tot; peakBy = { phase, ...rssByType(pids) }; } }, 250);
+    let peakBy = null, peakTot = 0, peakPss = 0, nS = 0; const pssS = []; const iv = setInterval(() => { if (!bpid) return; const pids = tree(bpid); const tot = rssMB(pids); samples.push([phase, tot]); if (nS++ % 4 === 0) { const ps = pssMB(pids); pssS.push([phase, ps]); if (ps > peakPss) peakPss = ps; } if (tot > peakTot) { peakTot = tot; peakBy = { phase, ...rssByType(pids) }; } }, 250);
     try {
       const p = await ctx.newPage(); const errs = []; p.on('pageerror', e => errs.push(e.message.slice(0, 160)));
       await p.goto(BASE + 'index.html' + (RND === 'webgpu' ? '?gpuOffscreen' : '') + (process.env.MEM_QS ? (RND === 'webgpu' ? '&' : '?') + process.env.MEM_QS : '')); await p.waitForFunction(() => window.__app?.data, null, { timeout: 120000 });
+      const cdp = await ctx.newCDPSession(p); let heapPeak = 0; const hv = setInterval(async () => { try { const h = await cdp.send('Runtime.getHeapUsage'); const v = Math.round((h.usedSize + (h.embedderHeapUsedSize || 0)) / 1048576); if (v > heapPeak) heapPeak = v; } catch (e) { /* pagina weg */ } }, 500); run._hv = hv; run._hp = () => heapPeak;
       phase = 'laden'; await p.evaluate((c) => window.__app.start(c), { mode: 'driver', route, trainId: train, from, dir: 1, time: 13 * 3600, season: 'summer', weather: 'clear', dynamicWeather: false, difficulty: 'beginner', traffic: true, events: false, seed: 7 });
       await p.waitForFunction(() => window.__game?.running, null, { timeout: 300000, polling: 200 });
       await p.evaluate(() => { window.__s0 = window.__game.playerTrain?.sFront || 0; }); phase = 'rijden'; await p.evaluate(() => { const g = window.__game, s = g.playerTrain; g.paused = false; g.timeScale = 4; if (s && !s.autopilot && g.controls?.autopilot) g.controls.autopilot(); if (s) { s.autopilot = true; s.autoDoors = true; } }); /* autopiloot (beginner): de trein rijdt echt, de wereld streamt */
@@ -53,10 +57,10 @@ async function waitServer(url) { for (let i = 0; i < 100; i++) { try { const r =
       await new Promise(r => setTimeout(r, 1000));
       const by = (ph) => samples.filter(s => s[0] === ph).map(s => s[1]);
       const pk = (a) => a.length ? Math.max(...a) : null;
-      run.rss = { menuMB: pk(by('menu')), loadPeakMB: pk(by('laden')), drivePeakMB: pk(by('rijden')), peakMB: pk(samples.map(s => s[1])), endMB: samples.length ? samples[samples.length - 1][1] : null, samples: samples.length, peakBy };
+      run.rss = { menuMB: pk(by('menu')), loadPeakMB: pk(by('laden')), drivePeakMB: pk(by('rijden')), peakMB: pk(samples.map(s => s[1])), endMB: samples.length ? samples[samples.length - 1][1] : null, samples: samples.length, peakBy, pssPeakMB: peakPss, pssEndMB: pssS.length ? pssS[pssS.length - 1][1] : null, pssLoadPeakMB: pk(pssS.filter(x => x[0] === 'laden').map(x => x[1])), heapPeakMB: run._hp ? run._hp() : null };
       run.end = end; run.errors = errs.slice(0, 5);
     } catch (e) { run.error = String(e.message).slice(0, 200); }
-    clearInterval(iv); res.runs.push(run); console.log(id, JSON.stringify(run.rss || run.error), JSON.stringify(run.end || {}));
+    clearInterval(iv); if (run._hv) clearInterval(run._hv); delete run._hv; delete run._hp; res.runs.push(run); console.log(id, JSON.stringify(run.rss || run.error), JSON.stringify(run.end || {}));
     await b.close(); try { fs.rmSync(dir, { recursive: true, force: true }); } catch (e) { /* laat staan */ }
   }
   srv.kill(); fs.writeFileSync(OUT, JSON.stringify(res, null, 1)); console.log('klaar →', OUT);

@@ -87,9 +87,11 @@ function copyMat(m) {
 function triLayer(u) { // → { col (vec3 factor), arm (vec3), nrm (wereldnormaal) }
   const sc = float(u.triScale.value), ns = float(u.triNormalScale.value); const p = T.positionWorld.mul(sc), n = normalize(T.normalWorld);
   let w = pow(abs(n), vec3(6)); w = w.div(w.x.add(w.y).add(w.z).add(1e-5));
-  const samp = (tex) => texture(tex, p.zy).mul(w.x).add(texture(tex, p.xz).mul(w.y)).add(texture(tex, p.xy).mul(w.z));
-  const col = samp(u.triDiff.value).rgb, arm = samp(u.triArm.value).rgb;
-  const tn = (uvp) => { const t = texture(u.triNor.value, uvp).xyz.mul(2).sub(1); return vec3(t.xy.mul(ns), t.z); };
+  // 10.2: texture-nodes per uniform bewaren, zodat scanned.js (sets op aanvraag) de textuur later kan inwisselen (node.value)
+  const TN = u._tn = { triDiff: [], triArm: [], triNor: [] }; const tex = (k, uv) => { const t = texture(u[k].value, uv); TN[k].push(t); return t; };
+  const samp = (k) => tex(k, p.zy).mul(w.x).add(tex(k, p.xz).mul(w.y)).add(tex(k, p.xy).mul(w.z));
+  const col = samp('triDiff').rgb, arm = samp('triArm').rgb;
+  const tn = (uvp) => { const t = tex('triNor', uvp).xyz.mul(2).sub(1); return vec3(t.xy.mul(ns), t.z); };
   const tx0 = tn(p.zy), ty0 = tn(p.xz), tz0 = tn(p.xy);
   const tx = vec3(tx0.xy.add(n.zy), abs(tx0.z).mul(n.x)), ty = vec3(ty0.xy.add(n.xz), abs(ty0.z).mul(n.y)), tz = vec3(tz0.xy.add(n.xy), abs(tz0.z).mul(n.z));
   const nrm = normalize(tx.zyx.mul(w.x).add(ty.xzy.mul(w.y)).add(tz.xyz.mul(w.z)));

@@ -7,7 +7,7 @@ import { KTX2Loader } from 'three/addons/loaders/KTX2Loader.js';
 import { freeTexAfterUpload } from './gpuOnly.js';
 import { settings } from '../core/settings.js';
 
-const state = { res: 0, sets: new Map(), manifest: null, ready: false };
+const state = { res: 0, sets: new Map(), manifest: null, ready: false, gen: 0 };
 export const scanState = state;
 // echte afmeting (m) per materiaal; uit het manifest (Poly Haven "dimensions"), met redelijke terugval
 const DIM_FALLBACK = { ballast: 2, concrete: 2, paving: 2, asphalt: 3, brick: 1, plaster: 2, roofTiles: 2.5, roofSlate: 3, metal: 1.12, wood: 1, grass: 2, meadow: 2, forest: 3.15, rock: 2.38, snow: 2, sand: 15, farmland: 2, rust: 2.2, cobble: 1, platform: 2.5 };
@@ -40,17 +40,54 @@ async function loadMap(rel, f, srgb, base) { if (ktx && f?.ktx2) { try { return 
 
 // Laadt de gescande sets voor de gevraagde resolutie. Fouten (offline, pakket niet geïnstalleerd) → procedurele terugval.
 export async function loadScanned(res, names, base = new URL('../../', import.meta.url), renderer = null) {
-  state.res = res || 0; if (!res) return false; if (renderer && settings.ktx2 !== false) ktxLoader(renderer);
+  state.res = res || 0; state.gen++; if (!res) return false; if (renderer && settings.ktx2 !== false) ktxLoader(renderer);
   try { state.manifest = await (await fetch(new URL('assets/pbr/manifest.json', base))).json(); } catch (e) { state.res = 0; return false; }
   const want = names || Object.keys(state.manifest.materials).filter(n => state.manifest.materials[n].use !== 'interior'); // 9.6: interieurtexturen laadt interiorPBR.js zelf
   const pick = (n) => { const f = state.manifest.materials[n]?.files || {}; for (const r of [res, '2k', '1k']) if (f[r + '/diff'] && f[r + '/nor'] && f[r + '/arm']) return r; return null; };
   await Promise.all(want.map(async n => { const r = pick(n); if (!r) return; const F = state.manifest.materials[n].files, p = (k) => loadMap(`assets/pbr/${r}/${n}_${k}.jpg`, F[r + '/' + k], k === 'diff', base);
     try { if (CPU_ONLY.has(n)) { const src = await Promise.all(['diff', 'nor'].map(k => load(new URL(`assets/pbr/${r}/${n}_${k}.jpg`, base).href, false).then(t => t.image))); state.sets.set(n, { cpuOnly: true, src, res: r, dim: scanDim(n) }); return; }
+      if (LAZY_ON()) { // 10.2: GPU-texturen pas bij het eerste materiaal dat erom vraagt (ensureSet); terreindetail krijgt nu al zijn JPG-beelden
+        const set = { lazy: true, n, F, base, res: r, dim: scanDim(n), diff: placeholder('diff'), nor: placeholder('nor'), arm: placeholder('arm') };
+        if (CPU_LAYERS.has(n)) set.src = await Promise.all(['diff', 'nor'].map(k => load(new URL(`assets/pbr/${r}/${n}_${k}.jpg`, base).href, false).then(t => t.image)));
+        state.sets.set(n, set); return; }
       const [diff, nor, arm] = await Promise.all([p('diff'), p('nor'), p('arm')]); const set = { diff, nor, arm, res: r, dim: scanDim(n) };
       // terrainDetail leest pixels op de CPU; een KTX2-textuur is GPU-gecomprimeerd en niet tekenbaar → daarvoor tijdelijk de JPG (vrijgegeven na het bouwen)
       if (CPU_LAYERS.has(n) && (diff.isCompressedTexture || nor.isCompressedTexture)) set.src = await Promise.all(['diff', 'nor'].map(k => load(new URL(`assets/pbr/${r}/${n}_${k}.jpg`, base).href, false).then(t => t.image)));
       state.sets.set(n, set); } catch (e) { SCAN_FAIL.push(n + ' (' + r + ')'); /* 4k-pakket niet geïnstalleerd of offline */ } }));
   state.ready = state.sets.size > 0; rebindTriplanar(); return state.ready;
+}
+// 10.2 Memory Engine 4.0 + Instant Loading 2.0: fotoscansets op aanvraag. Gemeten (Keulen–Frankfurt, High, heap-snapshot): 9 van
+// de 19 GPU-sets werden bij elke start gedownload en getranscodeerd zonder dat één materiaal ze gebruikte – nooit geüpload, dus
+// bleef hun CPU-kopie (35 MB) staan. Nu krijgt een materiaal eerst neutrale 1×1-texturen; ensureSet laadt de set en wisselt de
+// texturen in (WebGL: uniformwaarde, WebGPU: TextureNode.value – three ververst dan zelf de binding, geen nieuwe pijplijn).
+// Het spel wacht vóór het eerste beeld op alles wat de startwereld vroeg (scanPending), dus bij de start is er geen wissel
+// zichtbaar; sets die pas tijdens de rit nodig zijn, komen ver vooruit (zichtafstand) in beeld. settings.lazyScans === false: oud gedrag.
+const LAZY_ON = () => settings.lazyScans !== false;
+const PH = {};
+export function placeholder(kind) {
+  if (PH[kind]) return PH[kind]; const c = kind === 'diff' ? [140, 140, 136, 255] : kind === 'nor' ? [128, 128, 255, 255] : [255, 210, 0, 255];
+  const t = new THREE.DataTexture(new Uint8Array(c), 1, 1); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.magFilter = t.minFilter = THREE.LinearFilter;
+  t.colorSpace = kind === 'diff' ? THREE.SRGBColorSpace : THREE.NoColorSpace; t.userData.placeholder = true; t.needsUpdate = true; return (PH[kind] = t);
+}
+const PENDING = new Set();
+export function ensureSet(name) {
+  const s = state.sets.get(name); if (!s || !s.lazy) return null; if (s.loadP) return s.loadP; const gen = state.gen;
+  const p = (k) => loadMap(`assets/pbr/${s.res}/${name}_${k}.jpg`, s.F[s.res + '/' + k], k === 'diff', s.base);
+  const P = s.loadP = Promise.all([p('diff'), p('nor'), p('arm')]).then(([diff, nor, arm]) => {
+    if (state.gen !== gen || state.sets.get(name) !== s) { for (const t of [diff, nor, arm]) t?.dispose?.(); return; } // ondertussen nieuw spel
+    Object.assign(s, { diff, nor, arm, lazy: false }); bindSet(name);
+  }).catch((e) => { SCAN_FAIL.push(name + ' (' + s.res + ', ' + (e?.message || e) + ')'); s.failed = true; }).finally(() => PENDING.delete(P));
+  PENDING.add(P); return P;
+}
+// alle wachtende sets (het spel wacht hierop vóór het eerste beeld)
+export function scanPending() { return Promise.all([...PENDING]); }
+export function scanLazyInfo() { let lazy = 0, loaded = 0; for (const s of state.sets.values()) { if (s.cpuOnly) continue; if (s.lazy) lazy++; else loaded++; } return { lazy, loaded, pending: PENDING.size }; }
+// texturen van een (net geladen) set in alle materialen die hem gebruiken zetten, zonder het materiaal opnieuw op te bouwen
+export function bindSet(name) {
+  const s = state.sets.get(name); if (!s) return;
+  for (const ref of TRI) { const m = ref.deref(); if (!m) { TRI.delete(ref); continue; } if (m.userData.scanned !== name) continue; const u = m.userData.tri; if (!u) continue;
+    u.triDiff.value = s.diff; u.triNor.value = s.nor; u.triArm.value = s.arm; m.uniformsNeedUpdate = true;
+    if (u._tn) for (const k of ['triDiff', 'triNor', 'triArm']) for (const node of u._tn[k] || []) node.value = u[k].value; }
 }
 // 10.1-fix: modules cachen hun scanmaterialen over spellen heen (materials.js, osmFeatures, cityAssets). Een nieuw spel laadt de
 // texturen opnieuw (nieuwe renderer, KTX2-formaat per GPU) en geeft de CPU-kopie na upload vrij; zonder dit bleven de gecachte
@@ -59,13 +96,14 @@ export async function loadScanned(res, names, base = new URL('../../', import.me
 const TRI = new Set(); // WeakRef's naar triplanaire materialen met hun setnaam
 export function rebindTriplanar() {
   for (const ref of TRI) { const m = ref.deref(); if (!m) { TRI.delete(ref); continue; } const s = state.sets.get(m.userData.scanned), u = m.userData.tri; if (!s || !u) continue;
+    if (s.lazy) ensureSet(m.userData.scanned); /* 10.2: gecachte materialen van een vorig spel vragen hun set ook op */
     if (u.triDiff.value !== s.diff) { u.triDiff.value = s.diff; u.triNor.value = s.nor; u.triArm.value = s.arm; m.needsUpdate = true; } }
 }
 export function hasScan(name) { return state.sets.has(name); }
 
 // Triplanair materiaal. opts: tint (kleur), scale (vermenigvuldiger op de tegelmaat), normalScale, metal (gebruik ARM.b), roughMul
 export function scannedMaterial(name, opts = {}) {
-  const s = state.sets.get(name); if (!s || s.cpuOnly) return null;
+  const s = state.sets.get(name); if (!s || s.cpuOnly || s.failed) return null; if (s.lazy) ensureSet(name);
   const m = new THREE.MeshStandardMaterial({ color: opts.tint ?? 0xffffff, roughness: opts.roughMul ?? 1, metalness: opts.metal ? 1 : 0, side: opts.side ?? THREE.FrontSide, transparent: false });
   if (opts.rgb) m.color.setRGB(...opts.rgb); // 9.8: lineaire kleurfactor per kanaal (mag > 1), bv. bruine scan naar grijze steenslag
   applyTriplanar(m, s, opts); m.userData.scanned = name; TRI.add(new WeakRef(m)); return m;
