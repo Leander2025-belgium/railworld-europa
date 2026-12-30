@@ -127,21 +127,23 @@ const _orbF = new THREE.Vector3(), _orbUp = new THREE.Vector3(0, 1, 0); const an
 export class Game {
   constructor(canvas, input) { this.canvas = canvas; this.input = input; this.views = new Map(); this.stationViews = new Map(); this.timeScale = 1; this.paused = false; this.camMode = 'cab'; this.cam = { yaw: 0, pitch: 0, dist: 1, free: null }; this.accum = 0; this.t = 0; this.tickets = []; this.platformChanges = new Map(); this.toastLog = []; }
   async start(cfg, progress = () => { }) {
-    this.cfg = cfg; this.mode = cfg.mode; await loadData(); const D = await loadRoute(cfg.route || DATA.routeId); progress(0.05, t('load.data'));
+    // 10.2 laadtijddiagnose: elke stap van de ritstart met tijdstempel (ms sinds start), zichtbaar in diagnose en Performance Control Center
+    const T0 = performance.now(), LT = this.loadTimeline = []; const mark = (k) => LT.push({ k, ms: Math.round(performance.now() - T0) });
+    this.cfg = cfg; this.mode = cfg.mode; await loadData(); mark('data'); const D = await loadRoute(cfg.route || DATA.routeId); mark('route'); progress(0.05, t('load.data'));
     setTextureSize(gfx().texSize);
     Route.defaultSpeedMode = settings.speedMode === 'free' ? 'balanced' : (settings.speedMode || 'balanced'); // Free Drive toont het Balanced-profiel
     Route.overridesFor = (id) => { try { return JSON.parse(localStorage.getItem('rw.speedOverrides.' + id) || 'null'); } catch { return null; } }; // Route Speed Editor (lokaal)
     this.route = new Route(D.route); this.speedMode = settings.speedMode || 'balanced'; this.infra = new Infra(this.route); this.ilk = new Interlocking(this.infra);
     this.ctx = { route: this.route, infra: this.infra, ilk: this.ilk, drops: buildDrops(this.route), tsr: [], adhesion: 1 };
-    await Promise.race([Promise.all([loadInteriorKit(), loadCabKit()]), new Promise(r => setTimeout(r, 6000))]); // 10.0: interieurkit (Blender) vóór de eerste interieurs
+    await Promise.race([Promise.all([loadInteriorKit(), loadCabKit()]), new Promise(r => setTimeout(r, 6000))]); mark('kits'); // 10.0: interieurkit (Blender) vóór de eerste interieurs
     this.catalog = makeCatalog(D.trains); progress(0.15, t('load.timetable'));
     // 9.2 Network 3.0: berijdbare zijsporen (alleen met echte wisselaansluiting), wissels, opgestelde wagens
     this.net = new SidingNet(this.route); this.net.placeCuts(undefined, (c) => this.catalog.carLengths?.[c]); this.ctx.net = this.net; this.infra.net = this.net; this.cutViews = new Map();
     await new Promise(r => setTimeout(r, 20));
     this.dayType = ['weekday', 'saturday', 'sunday'].includes(cfg.dayType) ? cfg.dayType : 'weekday'; this.ctx.dayType = this.dayType; // 9.8: reizigersvraag volgt het dagtype
-    this.runs = generateTimetable(this.ctx, ttWithServices(D.tt, cfg.services, this.infra.stationById), this.catalog, { seed: cfg.seed || 7, dayType: this.dayType }); // 9.7: dagtype
+    this.runs = generateTimetable(this.ctx, ttWithServices(D.tt, cfg.services, this.infra.stationById), this.catalog, { seed: cfg.seed || 7, dayType: this.dayType }); mark('timetable'); // 9.7: dagtype
     // 6.0: GLB-treinmodellen laden voor de treinen in deze rit (speler + dienstregeling); procedureel als ze ontbreken
-    if ((gfx().trainGlb ?? 1) > 0) { const ids = new Set([cfg.trainId, ...this.runs.map(r => r.baseTypeId || r.typeId)].filter(Boolean)); try { this.glbTrains = await loadTrainModels(ids); } catch (e) { console.warn('GLB-treinen', e.message); } }
+    if ((gfx().trainGlb ?? 1) > 0) { const ids = new Set([cfg.trainId, ...this.runs.map(r => r.baseTypeId || r.typeId)].filter(Boolean)); try { this.glbTrains = await loadTrainModels(ids); } catch (e) { console.warn('GLB-treinen', e.message); } } mark('trainModels');
     // 9.1 wereldmodi: Live = echte klok en echt weer; Offline = geen enkel netwerkverzoek (live weer → helder)
     this.worldMode = worldMode(cfg); if (this.worldMode === 'live') { cfg.time = localSecondsNow(); cfg.weather = 'live'; } else if (this.worldMode === 'offline' && cfg.weather === 'live') cfg.weather = 'clear';
     this.time = cfg.time ?? 8 * 3600;
@@ -160,7 +162,7 @@ export class Game {
     this.traffic = new TrafficSim(this.ctx, this.runs, this.catalog, { maxTrains: cfg.traffic === false ? 1 : 70, seed: cfg.seed || 11 });
     if (cfg.traffic === false) for (const r of this.runs) if (r !== this.playerRun) r.cancelled = true;
     progress(0.25, t('load.traffic'));
-    this.traffic.warmStart(this.time);
+    this.traffic.warmStart(this.time); mark('trafficWarm');
     this.disruptions = new Disruptions(this.traffic, { enabled: (cfg.events ?? settings.events) && (settings.eventRate ?? 1) > 0, rate: settings.eventRate || 1, severity: cfg.eventSeverity || settings.eventSeverity, off: settings.eventsOff || [], seed: (cfg.seed || 1) * 3 }); // 9.8: soorten afzonderlijk uit te schakelen
     this.disruptions.on((e, what) => this.onDisruption(e, what));
     this.control = new TrafficControl(this.traffic, { enabled: settings.trafficControl !== false }); this.control.onEvent((d) => bus.emit('control', d)); // 10.0 verkeersleiding
@@ -171,14 +173,14 @@ export class Game {
       if (cfg.mp.role !== 'driver') { sim.remote = { s: null, v: 0, doors: 1, at: this.time }; sim.autopilot = false; if (cfg.mp.role !== 'conductor') { sim.player = false; this.playerTrain = null; } } }
     if (cfg.restore) this.restore(cfg.restore);
     // weergave
-    this.r = await createRenderer(this.canvas, this.input, this.sharedR || null); this.sharedR = null; this.canvas = this.r.canvas; this.scene = this.r.scene; this.camera = this.r.camera; // 9.0: WebGPU of WebGL2 (automatische terugval)
+    this.r = await createRenderer(this.canvas, this.input, this.sharedR || null); this.sharedR = null; this.canvas = this.r.canvas; this.scene = this.r.scene; this.camera = this.r.camera; mark('renderer'); // 9.0: WebGPU of WebGL2 (automatische terugval)
     // 9.0: gescande CC0-materialen (terugval: procedureel); na de renderer, zodat KTX2 het juiste GPU-formaat kiest (BC7/ASTC/ETC2)
-    try { await Promise.race([loadScanned(scanRes(), null, undefined, this.r.renderer), new Promise(r => setTimeout(r, 20000))]); } catch (e) { }
+    try { await Promise.race([loadScanned(scanRes(), null, undefined, this.r.renderer), new Promise(r => setTimeout(r, 20000))]); } catch (e) { } mark('materials');
     this.world = new World({ ...this.ctx, season: this.weather.season }, this.r); this.world.snow = this.weather.snowCover > 0.4 ? this.weather.snowCover : 0;
-    await this.world.ready; progress(0.35, t('load.world'));
+    await this.world.ready; mark('worldInit'); progress(0.35, t('load.world'));
     // 5.0: assetpipeline (GLB, gecontroleerde licenties). Uit bij profiel 'Zeer laag'; mislukt laden -> procedurele objecten blijven.
     this.assets = null; if ((gfx().assets ?? 1) > 0) { try { this.assets = await new AssetManager().init(); } catch (e) { console.warn('assets niet geladen:', e.message); this.assets = null; } }
-    this.world.W.assets = this.assets; this.world.assetDensity = gfx().assets ?? 1;
+    this.world.W.assets = this.assets; this.world.assetDensity = gfx().assets ?? 1; mark('assets');
     this.crowd = new Crowd(this.scene, 900); this.crowds = new StationCrowds(this.crowd, this);
     this.player = new Player(); this.precip = new Precip(this.scene, gfx().rainDrops, this.r.precipMaterial ? (U) => this.r.precipMaterial(U) : null);
     this.headSpot = new THREE.SpotLight(0xfff1d0, 0, 400, 0.33, 0.6, 1.6); this.scene.add(this.headSpot); this.scene.add(this.headSpot.target);
@@ -193,14 +195,16 @@ export class Game {
       progress(0.35 + 0.6 * Math.min(1, this.world.loadedRange().n / Math.max(4, this.world.loadedRange().total + this.world.queue.length)), t('load.world'));
       if (ok || performance.now() - t0 > 60000) break; await new Promise(r => setTimeout(r, 30));
     }
-    this.world.initialLoad = false; this.ensureStations(true); this.updateViews(true);
+    mark('worldAround'); this.world.initialLoad = false; this.ensureStations(true); mark('stations'); this.updateViews(true); mark('views');
     if (this.installMode) this.installMode(this);
     if (this.pendingSpace) { this.pendingSpace(); this.pendingSpace = null; }
+    // 10.2 Freeze Prevention: alle shaders (ook van verborgen objecten: cabine, interieurs, exterieur) nu voorbereiden, onder het laadscherm
+    try { const pw = await this.r.prewarmAll?.(this.r.backend === 'webgpu' ? 12000 : 8000); this.prewarmInfo = pw || null; } catch (e) { console.warn('prewarm', e?.message || e); } mark('prewarm');
     this.r.updateEnv(true); if (this.r.eye) this.r.eye.lum0 = null; /* 10.1: nieuwe rit (gedeelde renderer): eerste lichtmeting geldt meteen */ progress(1, t('load.ready'));
     try { installStudio(this); } catch (e) { console.warn('studio', e); }
-    this.running = true; this.lastSave = performance.now();
+    this.running = true; this.lastSave = performance.now(); mark('running');
     bus.emit('game:start', this);
-    await this.awaitFirstExposure();
+    await this.awaitFirstExposure(); mark('firstExposure'); if (typeof window !== 'undefined') window.__loadTimeline = LT;
   }
   /* 10.1: het laadscherm pas weghalen als de automatische oogaanpassing het eerste beeld gemeten heeft en daarna een beeld met
      die belichting gerenderd is. Vroeger kreeg het eerste zichtbare beeld de startfactor 1,0: in WebGPU wordt asynchroon gemeten,

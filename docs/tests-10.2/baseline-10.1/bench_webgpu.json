@@ -1,0 +1,283 @@
+{
+ "version": "10.1.0",
+ "renderer": "webgpu",
+ "warmS": 8,
+ "measS": 20,
+ "viewport": "1100x640",
+ "host": {
+  "cpus": 4,
+  "model": "Intel(R) Xeon(R) Processor"
+ },
+ "runs": [
+  {
+   "id": "ost_cab_high",
+   "route": "oostende-brussel",
+   "train": "nmbs_m7",
+   "from": "oostende",
+   "cam": "cab",
+   "prof": "high",
+   "cold": {
+    "menuMs": 1646,
+    "startMs": 12970,
+    "firstFrameMs": 13061,
+    "timeline": null
+   },
+   "steady": {
+    "jsAvg": 7.7,
+    "jsP95": 9.6,
+    "calls": 716,
+    "triangles": 1988789,
+    "geometries": 955,
+    "textures": 192,
+    "programs": null,
+    "heapMB": 631,
+    "longTasks": 1,
+    "longTaskMs": 1991,
+    "adapter": "WebGPU",
+    "backend": "webgpu",
+    "resScale": 1,
+    "frames": 482,
+    "fpsAvg": 50.3,
+    "fps1Low": 20.3,
+    "p50": 17.8,
+    "p95": 25.9,
+    "p99": 39.4,
+    "max": 60.9,
+    "over100ms": 0,
+    "over250ms": 0
+   },
+   "cached": {
+    "menuMs": 2220,
+    "startMs": 11657,
+    "firstFrameMs": 11829,
+    "timeline": null
+   },
+   "pageErrors": []
+  },
+  {
+   "id": "ost_chase_high",
+   "route": "oostende-brussel",
+   "train": "nmbs_m7",
+   "from": "oostende",
+   "cam": "chase",
+   "prof": "high",
+   "cold": {
+    "menuMs": 1622,
+    "startMs": 18015,
+    "firstFrameMs": 18246,
+    "timeline": null
+   },
+   "steady": {
+    "jsAvg": 55.9,
+    "jsP95": 80.4,
+    "calls": 728,
+    "triangles": 1998699,
+    "geometries": 950,
+    "textures": 193,
+    "programs": null,
+    "heapMB": 561,
+    "longTasks": 40,
+    "longTaskMs": 11792,
+    "adapter": "WebGPU",
+    "backend": "webgpu",
+    "resScale": 1,
+    "frames": 306,
+    "fpsAvg": 22.3,
+    "fps1Low": 5.4,
+    "p50": 36.2,
+    "p95": 96.6,
+    "p99": 139.5,
+    "max": 243.9,
+    "over100ms": 13,
+    "over250ms": 0
+   },
+   "cached": {
+    "menuMs": 23369,
+    "startMs": 18710,
+    "firstFrameMs": 18964,
+    "timeline": null
+   },
+   "pageErrors": []
+  },
+  {
+   "id": "kf_chase_high",
+   "route": "koeln-frankfurt",
+   "train": "ice408",
+   "from": "koln-hbf",
+   "cam": "chase",
+   "prof": "high",
+   "cold": {
+    "menuMs": 2160,
+    "startMs": 15042,
+    "firstFrameMs": 15248,
+    "timeline": null
+   },
+   "steady": {
+    "jsAvg": 62,
+    "jsP95": 101.7,
+    "calls": 1077,
+    "triangles": 2019793,
+    "geometries": 909,
+    "textures": 162,
+    "programs": null,
+    "heapMB": 415,
+    "longTasks": 38,
+    "longTaskMs": 11602,
+    "adapter": "WebGPU",
+    "backend": "webgpu",
+    "resScale": 1,
+    "frames": 267,
+    "fpsAvg": 20.6,
+    "fps1Low": 6.7,
+    "p50": 39.3,
+    "p95": 127.2,
+    "p99": 145.9,
+    "max": 150,
+    "over100ms": 24,
+    "over250ms": 0
+   },
+   "cached": {
+    "menuMs": 21304,
+    "startMs": 15397,
+    "firstFrameMs": 15601,
+    "timeline": null
+   },
+   "pageErrors": []
+  },
+  {
+   "id": "ll_cab_high",
+   "route": "london-lille",
+   "train": "eurostar",
+   "from": "calais-frethun",
+   "cam": "cab",
+   "prof": "high",
+   "cold": {
+    "menuMs": 2252,
+    "startMs": 11560,
+    "firstFrameMs": 11643,
+    "timeline": null
+   },
+   "steady": {
+    "jsAvg": 9.3,
+    "jsP95": 7.3,
+    "calls": 968,
+    "triangles": 1901085,
+    "geometries": 776,
+    "textures": 157,
+    "programs": null,
+    "heapMB": 368,
+    "longTasks": 1,
+    "longTaskMs": 3166,
+    "adapter": "WebGPU",
+    "backend": "webgpu",
+    "resScale": 1,
+    "frames": 440,
+    "fpsAvg": 53.9,
+    "fps1Low": 25.4,
+    "p50": 17.3,
+    "p95": 25.5,
+    "p99": 36.3,
+    "max": 42.8,
+    "over100ms": 0,
+    "over250ms": 0
+   },
+   "cached": {
+    "menuMs": 7664,
+    "startMs": 13783,
+    "firstFrameMs": 14076,
+    "timeline": null
+   },
+   "pageErrors": []
+  },
+  {
+   "id": "ost_cab_mobile",
+   "route": "oostende-brussel",
+   "train": "nmbs_m7",
+   "from": "oostende",
+   "cam": "cab",
+   "prof": "mobile",
+   "cold": {
+    "menuMs": 2311,
+    "startMs": 14745,
+    "firstFrameMs": 14970,
+    "timeline": null
+   },
+   "steady": {
+    "jsAvg": 14.3,
+    "jsP95": 42.4,
+    "calls": 634,
+    "triangles": 1823883,
+    "geometries": 502,
+    "textures": 98,
+    "programs": null,
+    "heapMB": 307,
+    "longTasks": 46,
+    "longTaskMs": 4516,
+    "adapter": "WebGPU",
+    "backend": "webgpu",
+    "resScale": 1,
+    "frames": 363,
+    "fpsAvg": 17.9,
+    "fps1Low": 0.5,
+    "p50": 33.5,
+    "p95": 96.1,
+    "p99": 168.7,
+    "max": 5230.9,
+    "over100ms": 16,
+    "over250ms": 1
+   },
+   "cached": {
+    "menuMs": 4338,
+    "startMs": 14078,
+    "firstFrameMs": 14207,
+    "timeline": null
+   },
+   "pageErrors": []
+  },
+  {
+   "id": "kf_chase_mobile",
+   "route": "koeln-frankfurt",
+   "train": "ice408",
+   "from": "koln-hbf",
+   "cam": "chase",
+   "prof": "mobile",
+   "cold": {
+    "menuMs": 2518,
+    "startMs": 11390,
+    "firstFrameMs": 11544,
+    "timeline": null
+   },
+   "steady": {
+    "jsAvg": 41.5,
+    "jsP95": 108.7,
+    "calls": 689,
+    "triangles": 1842048,
+    "geometries": 597,
+    "textures": 113,
+    "programs": null,
+    "heapMB": 228,
+    "longTasks": 76,
+    "longTaskMs": 9650,
+    "adapter": "WebGPU",
+    "backend": "webgpu",
+    "resScale": 1,
+    "frames": 225,
+    "fpsAvg": 17.2,
+    "fps1Low": 2.5,
+    "p50": 43.5,
+    "p95": 141.7,
+    "p99": 213.4,
+    "max": 550.8,
+    "over100ms": 27,
+    "over250ms": 2
+   },
+   "cached": {
+    "menuMs": 4549,
+    "startMs": 10891,
+    "firstFrameMs": 10941,
+    "timeline": null
+   },
+   "pageErrors": []
+  }
+ ]
+}

@@ -37,6 +37,7 @@ import { companyScreen } from './ui/companyui.js';
 import { mpScreen } from './ui/mpui.js';
 import { lifeTick, lifeTrip } from './ui/lifeui.js';
 import { ecoActive, watchBattery } from './core/energy.js';
+import { createWatchdog } from './core/watchdog.js';
 
 const CAMS = { driver: ['cab', 'chase', 'side', 'drone', 'trackside', 'platform', 'cinematic', 'free', 'photo'], passenger: ['fp', 'tp', 'chase', 'side', 'drone', 'trackside', 'platform', 'cinematic', 'free', 'photo'], conductor: ['fp', 'tp', 'chase', 'side', 'drone', 'trackside', 'cinematic', 'free', 'photo'], dispatcher: ['drone', 'free', 'trackside'] };
 // 9.0 diagnose: laatste 50 fouten bijhouden (zichtbaar in het diagnosescherm)
@@ -188,9 +189,50 @@ class App {
     old.dispose(); try { old.r?.renderer?.dispose?.()?.catch?.(e => console.warn("renderer-dispose:", e?.message)); } catch (e) { } this.ui.closeModal?.(); this.journey = [...(this.journey || [old.route?.data?.id]), opt.route];
     await this.start(cfg); this.ui.toast(t('xfer.done', { st: opt.name, route: opt.routeName }), 'info');
   }
+  // 10.2 Freeze Prevention: waakhond (core/watchdog.js). Elke seconde: kwam er nog een beeld terwijl de rit zichtbaar loopt?
+  // Bij een blokkade wordt de lus opnieuw gestart; blijft het hangen (3× binnen 60 s) of stapelen fouten zich op, dan wordt de rit
+  // veilig opnieuw opgebouwd vanuit een momentopname (recoverRide). Haperingen worden met de laatste actie gelogd (diagnose).
+  get wd() { return this._wd || (this._wd = createWatchdog()); }
+  startWatchdog() {
+    if (this._wdTimer) return; const W = this.wd; window.__rwWatchdog = W;
+    // laatste speleracties (de waakhond koppelt een hapering aan wat er net gebeurde)
+    bus.on('cam', () => W.action('cam:' + (this.game?.camMode || '?'), performance.now()));
+    addEventListener('resize', () => W.action('resize', performance.now())); document.addEventListener('visibilitychange', () => W.action(document.hidden ? 'hidden' : 'visible', performance.now()));
+    addEventListener('online', () => W.action('online', performance.now())); addEventListener('offline', () => W.action('offline', performance.now()));
+    { const ph = document.getElementById('phone'); if (ph && globalThis.MutationObserver) new MutationObserver(() => W.action(ph.hidden ? 'phone:close' : 'phone:open', performance.now())).observe(ph, { attributes: true, attributeFilter: ['hidden'] }); }
+    this._wdTimer = setInterval(() => { const g = this.game; const active = !!(g && g.running && !g.paused && !document.hidden && !this._recovering);
+      const r = W.check(performance.now(), active); if (!r) return; console.warn('waakhond:', r, W.log.at(-1));
+      if (r === 'stall') { this._looping = false; this._loopGen = (this._loopGen || 0) + 1; this.loop(); }
+      else if (r === 'recover') this.recoverRide('watchdog-stall'); }, 1000);
+  }
+  onFrameError(e) { const r = this.wd.error(performance.now(), e); if (r === 'errorStorm' && this.game) { if (ADAPT.level < 3) { ADAPT.level++; this.game.adaptLevel = ADAPT.level; try { this.game.r.applyProfile(); } catch (x) { /* */ } } this.ui.toast(_t('Herhaalde fouten in de weergave – grafische kwaliteit tijdelijk verlaagd.'), 'warn'); } else if (r === 'recover') this.recoverRide('watchdog-errors'); }
+  // 10.2: de lopende rit opnieuw opbouwen vanuit een momentopname in het geheugen (zelfde gegevens als opslaan: tijd, trein, fysica,
+  // reizigers, dienst, weer), op een nieuwe canvas en zo nodig met WebGL2. Gebruikt bij GPU-verlies of een blijvende blokkade.
+  recoverRide(why) {
+    const g = this.game; if (!g || this._recovering) return false; let d = null; try { d = g.serialize(); } catch (e) { console.error('momentopname mislukt', e); }
+    this.wd.event(performance.now(), 'recoverRide', { why, ok: !!d }); window.__rwRecover = { why, at: Math.round(performance.now()), ok: !!d, n: (window.__rwRecover?.n || 0) + 1 };
+    if (!d) { this.ui.toast(_t('De weergave kon niet hersteld worden. Sla je rit op en start opnieuw.'), 'bad'); return false; }
+    this._recovering = true; this.ui.toast(_t('Weergave wordt hersteld – je rit gaat verder.'), 'warn');
+    const cfg = { ...d.cfg, time: d.time, season: d.weather?.season, weather: d.weather?.type, dynamicWeather: d.weather?.dynamic, restore: d, recovered: why }; if (d.playerTrain?.run && cfg.mode !== 'passenger') cfg.from = d.playerTrain.run.stops[0]?.station || cfg.from;
+    try { g.running = false; } catch (e) { /* */ }
+    Promise.resolve().then(() => this.start(cfg)).catch((e) => { console.error('herstel mislukt', e); this.ui.toast(_t('De weergave kon niet hersteld worden. Sla je rit op en start opnieuw.'), 'bad'); }).finally(() => { this._recovering = false; window.__rwRecover.done = Math.round(performance.now()); });
+    return true;
+  }
+  // GPU-verlies: WebGPU → meteen herstellen (volgende renderer = WebGL2); WebGL → three.js herstelt de context zelf; komt die niet
+  // binnen 6 s terug, dan de rit herstellen op een nieuwe canvas (nieuwe context).
+  installGpuLoss() {
+    if (this._gpuLoss) return; this._gpuLoss = true;
+    addEventListener('rw:gpu-lost', (e) => { const k = e.detail?.kind; this.wd.event(performance.now(), 'gpuLost', { k, reason: e.detail?.reason });
+      if (k === 'webgpu') { this.recoverRide('webgpu-device-lost'); return; }
+      this.ui.toast(_t('Grafische context verloren – herstellen…'), 'warn'); clearTimeout(this._ctxT); const g0 = this.game;
+      this._ctxT = setTimeout(() => { if (this.game === g0 && g0?.r?.renderer?.getContext?.()?.isContextLost?.()) this.recoverRide('webgl-context-timeout'); }, 6000); });
+    addEventListener('rw:gpu-restored', (e) => { clearTimeout(this._ctxT); this.wd.event(performance.now(), 'gpuRestored', { ms: e.detail?.ms }); window.__rwRecover = { why: 'webgl-context-restored', ok: true, inPlace: true, ms: e.detail?.ms, n: (window.__rwRecover?.n || 0) + 1 };
+      const g = this.game; try { g?.r?.updateEnv?.(true); g?.r?.applyProfile?.(); } catch (x) { /* */ } this.ui.toast(_t('Grafische context hersteld.'), 'good'); });
+  }
   loop() {
+    this.startWatchdog(); this.installGpuLoss();
     if (this._looping) return; this._looping = true; let last = performance.now(); // één lus; leest altijd het actuele spel (nodig voor overstappen)
-    const f = (now) => { requestAnimationFrame(f); const g = this.game; if (!g || !g.running || document.hidden) { last = now; return; } /* 9.0: verborgen tabblad: niets renderen of simuleren */ const cap = g.paused || document.hidden ? 10 : (settings.fpsLimit || gfx().fpsCap); /* 8.0: pauze/achtergrond: max. 10 FPS */ const eco = !g.paused && ecoActive(); const capE = eco ? Math.min(cap || 30, 30) : cap; /* 9.0 energiebesparing: max. 30 FPS */ if (capE && now - last < 1000 / capE - 1.5) return; const dt = Math.min(0.1, (now - last) / 1000); last = now; /* FPS-limiet: handmatig of uit het profiel */ this.dynRes(g, dt, capE); this.memTick(g, dt); this.seamlessTick(g, dt); if (eco && (g.r.resScale || 1) > 0.85) g.r.setResScale?.(0.85); this.input.pollPad(); this.keys(g); const c0 = performance.now(); try { g.frame(dt); } catch (e) { console.error(e); } g.cpuMs = (g.cpuMs || 0) * 0.9 + (performance.now() - c0) * 0.1; this.ui.hudFrame(dt); this.ui.frameStats(dt); this.onFrame?.(dt); this.input.endFrame(); };
+    const gen = this._loopGen || 0; const f = (now) => { if (gen !== (this._loopGen || 0)) return; /* 10.2: herstarte lus vervangt de oude (nooit twee lussen) */ requestAnimationFrame(f); const g = this.game; if (!g || !g.running || document.hidden) { last = now; return; } /* 9.0: verborgen tabblad: niets renderen of simuleren */ const cap = g.paused || document.hidden ? 10 : (settings.fpsLimit || gfx().fpsCap); /* 8.0: pauze/achtergrond: max. 10 FPS */ const eco = !g.paused && ecoActive(); const capE = eco ? Math.min(cap || 30, 30) : cap; /* 9.0 energiebesparing: max. 30 FPS */ if (capE && now - last < 1000 / capE - 1.5) return; const dt = Math.min(0.1, (now - last) / 1000); last = now; /* FPS-limiet: handmatig of uit het profiel */ this.dynRes(g, dt, capE); this.memTick(g, dt); this.seamlessTick(g, dt); if (eco && (g.r.resScale || 1) > 0.85) g.r.setResScale?.(0.85); this.input.pollPad(); this.keys(g); const c0 = performance.now(); try { g.frame(dt); } catch (e) { console.error(e); this.onFrameError(e); } const fms = performance.now() - c0; g.cpuMs = (g.cpuMs || 0) * 0.9 + fms * 0.1; this.wd.beat(performance.now(), fms); /* 10.2: waakhond */ this.ui.hudFrame(dt); this.ui.frameStats(dt); this.onFrame?.(dt); this.input.endFrame(); };
     requestAnimationFrame(f);
   }
   // 7.0: dynamische resolutie op basis van gemeten frametijden (geen temperatuur: die is in de browser niet betrouwbaar leesbaar)

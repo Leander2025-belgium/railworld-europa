@@ -1,0 +1,16 @@
+== docs/tests-10.2/baseline-10.1/bench_webgl2.json webgl2 10.1.0
+id                menuC  menuR  startC  startR      tri calls   geo  tex prog heap  fps    p95  LT
+ost_cab_high       1588   5420   14980   14563  3780158  1150  1047  197   81  468  0.5 2831.7  42 
+ost_chase_high     1571   6010   15339   14998  6016362  1295  1196  217  127  497  0.4 3080.8  43 
+kf_chase_high      1590   7044   12112   10945  4241681  1590   992  175  112  368  0.4 3023.5  43 
+ll_cab_high        1623   6078   11431   10875  3621650  1303   813  163   79  242  0.4 3223.4  40 
+ost_cab_mobile     1589   3137   10074    8973  1846298   621   503  100   44  257  2.1  458.5  42 
+kf_chase_mobile    1606   3065    7130    6726  1855533   696   632  115   72  190  2.3  421.4  46 
+== docs/tests-10.2/baseline-10.1/bench_webgpu.json webgpu 10.1.0
+id                menuC  menuR  startC  startR      tri calls   geo  tex prog heap  fps    p95  LT
+ost_cab_high       1646   2220   12970   11657  1988789   716   955  192    -  631 50.3   25.9   1 
+ost_chase_high     1622  23369   18015   18710  1998699   728   950  193    -  561 22.3   96.6  40 
+kf_chase_high      2160  21304   15042   15397  2019793  1077   909  162    -  415 20.6  127.2  38 
+ll_cab_high        2252   7664   11560   13783  1901085   968   776  157    -  368 53.9   25.5   1 
+ost_cab_mobile     2311   4338   14745   14078  1823883   634   502   98    -  307 17.9   96.1  46 
+kf_chase_mobile    2518   4549   11390   10891  1842048   689   597  113    -  228 17.2  141.7  76 

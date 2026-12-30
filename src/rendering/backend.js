@@ -35,7 +35,7 @@ export function plannedBackend(want = settings.renderer || 'auto') {
 }
 
 function freshCanvas(canvas, kind, input) {
-  if (!canvas.__rwCtx || canvas.__rwCtx === kind) { canvas.__rwCtx = kind; return canvas; }
+  if (!canvas.__rwLost && (!canvas.__rwCtx || canvas.__rwCtx === kind)) { canvas.__rwCtx = kind; return canvas; } // 10.2: na GPU-/contextverlies altijd een nieuwe canvas (anders dezelfde verloren context)
   const c = canvas.cloneNode(false); canvas.replaceWith(c); c.__rwCtx = kind; input?.attach?.(c); return c;
 }
 
@@ -55,7 +55,7 @@ export async function createRenderer(canvas, input, shared = null) {
       try {
         const c = freshCanvas(canvas, 'webgpu', input); const { RendererGPU } = await import('./rendererGPU.js');
         const r = await RendererGPU.create(c);
-        r.renderer.onDeviceLost = (info) => { BACKEND.lost = info?.message || _t('apparaat verloren'); BACKEND.lostAt = Math.round(performance.now()); window.__lostAt?.(BACKEND.lost + ' @' + BACKEND.lostAt + 'ms'); try { sessionStorage.setItem(LOST_KEY, '1'); } catch (e) { /* */ } bus.emit('toast', { text: _t('WebGPU-apparaat verloren – de volgende rit start met WebGL2.'), kind: 'warn' }); };
+        r.renderer.onDeviceLost = (info) => { c.__rwLost = true; BACKEND.lost = info?.message || _t('apparaat verloren'); BACKEND.lostAt = Math.round(performance.now()); window.__lostAt?.(BACKEND.lost + ' @' + BACKEND.lostAt + 'ms'); try { sessionStorage.setItem(LOST_KEY, '1'); } catch (e) { /* */ } bus.emit('toast', { text: _t('WebGPU-apparaat verloren – de rit wordt hersteld met WebGL2.'), kind: 'warn' }); /* 10.2: de lopende rit herstellen (main.js recoverRide) */ try { globalThis.dispatchEvent?.(new CustomEvent('rw:gpu-lost', { detail: { kind: 'webgpu', reason: BACKEND.lost } })); } catch (x) { /* geen window */ } };
         BACKEND.active = 'webgpu'; BACKEND.initMs = Math.round(performance.now() - t0); return r;
       } catch (e) { console.warn('WebGPU kon niet starten, terugval naar WebGL2:', e); BACKEND.fallback = _t('WebGPU-start mislukt:') + ' ' + (e.message || e); }
     }

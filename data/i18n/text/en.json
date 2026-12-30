@@ -1758,5 +1758,11 @@
  "Deze actie lukte niet:": "This action failed:",
  "noodmodus": "safe mode",
  "Probeer de noodmodus (Diagnose → Noodmodus of ?safe).": "Try safe mode (Diagnostics → Safe mode, or ?safe).",
- "Geen vertrekken in de komende twee uur (bijvoorbeeld 's nachts).": "No departures in the next two hours (for example at night)."
+ "Geen vertrekken in de komende twee uur (bijvoorbeeld 's nachts).": "No departures in the next two hours (for example at night).",
+ "WebGPU-apparaat verloren – de rit wordt hersteld met WebGL2.": "WebGPU device lost – the trip is being restored with WebGL2.",
+ "Herhaalde fouten in de weergave – grafische kwaliteit tijdelijk verlaagd.": "Repeated rendering errors – graphics quality temporarily reduced.",
+ "De weergave kon niet hersteld worden. Sla je rit op en start opnieuw.": "The display could not be restored. Save your trip and start again.",
+ "Weergave wordt hersteld – je rit gaat verder.": "Restoring the display – your trip continues.",
+ "Grafische context verloren – herstellen…": "Graphics context lost – restoring…",
+ "Grafische context hersteld.": "Graphics context restored."
 }

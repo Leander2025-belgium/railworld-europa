@@ -108,6 +108,13 @@ export class Renderer {
     const g = gfx();
     if (!core) installHeightFog(); // 9.0: hoogtemist met zonnestrooiing voor alle materialen (WebGL: ShaderChunk)
     this.renderer = core || new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance', stencil: false });
+    // 10.2 Freeze Prevention: WebGL-contextverlies (GPU-reset, driver, te veel geheugen, mobiel op de achtergrond). three.js zelf
+    // voorkomt het standaardgedrag en bouwt bij 'webglcontextrestored' de GL-toestand opnieuw op; hier wordt het aan het spel gemeld
+    // (melding, waakhond, ritherstel als het herstel uitblijft). Dezelfde canvas kan meermaals verloren gaan en terugkomen.
+    if (!core && canvas?.addEventListener) {
+      canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); this.contextLost = performance.now(); canvas.__rwLost = true; try { globalThis.dispatchEvent?.(new CustomEvent('rw:gpu-lost', { detail: { kind: 'webgl', reason: 'context lost' } })); } catch (x) { /* geen window */ } }, false);
+      canvas.addEventListener('webglcontextrestored', () => { const ms = this.contextLost ? Math.round(performance.now() - this.contextLost) : null; this.contextLost = 0; canvas.__rwLost = false; try { globalThis.dispatchEvent?.(new CustomEvent('rw:gpu-restored', { detail: { kind: 'webgl', ms } })); } catch (x) { /* */ } }, false);
+    }
     const r = this.renderer;
     r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 1.0; r.outputColorSpace = THREE.SRGBColorSpace;
     r.shadowMap.type = THREE.PCFShadowMap; // r187: PCFSoftShadowMap is verwijderd (PCF is nu zacht)
@@ -265,6 +272,20 @@ export class Renderer {
     T(this.envRT); this.envRT = null; T(this.sun?.shadow?.map); if (this.sun?.shadow) this.sun.shadow.map = null; T(this.composer?.renderTarget1); T(this.composer?.renderTarget2); T(this.depthCopy); T(this._depthQuad);
     for (const pass of this.composer?.passes || []) T(pass); T(this.phys?.rt); T(this.phys?.rt2); T(this.pmrem); T(this.offRT); this.offRT = null; T(this.pipe); }
   // 10.0 Seamless 2.0: scène vooraf compileren en texturen uploaden zonder te tekenen (KHR_parallel_shader_compile / async)
+  // 10.2: shaders van ALLE objecten voorbereiden (ook die nu verborgen zijn: cabine-interieur, exterieur-LOD's, andere camera's),
+  // zodat een camerawissel of het betreden van de cabine niet midden in het spel synchroon moet compileren (de typische hapering
+  // van één tot enkele seconden). Zichtbaarheid wordt tijdelijk aangezet en daarna exact hersteld. compileAsync gebruikt
+  // KHR_parallel_shader_compile waar beschikbaar (blokkeert de hoofdthread niet); begrensd in tijd door de aanroeper.
+  async prewarmAll(maxMs = 8000) {
+    const r = this.renderer; if (!r?.compileAsync && !r?.compile) return { n: 0 }; const hidden = []; const t0 = performance.now();
+    this.scene.traverse((o) => { if (!o.visible) { hidden.push(o); o.visible = true; } });
+    try { this.camera.updateMatrixWorld(); const job = r.compileAsync ? r.compileAsync(this.scene, this.camera) : Promise.resolve(r.compile(this.scene, this.camera));
+      // WebGL verzamelt de materialen synchroon bij de aanroep, WebGPU pas na een await: zichtbaarheid pas herstellen als het
+      // compileren klaar is (of na maxMs). Aangeroepen tijdens het laadscherm, vóór de spellus draait.
+      await Promise.race([job, new Promise((f) => setTimeout(f, maxMs))]); } catch (e) { console.warn('prewarmAll', e?.message || e); }
+    finally { for (const o of hidden) o.visible = false; }
+    return { ms: Math.round(performance.now() - t0), programs: r.info?.programs?.length ?? null };
+  }
   async prewarm() { const r = this.renderer; this.camera.updateMatrixWorld(); if (r.compileAsync) await r.compileAsync(this.scene, this.camera); else r.compile?.(this.scene, this.camera);
     if (r.initTexture) { const seen = new Set(); let n = 0; this.scene.traverse((o) => { for (const m of Array.isArray(o.material) ? o.material : [o.material]) if (m) for (const k in m) { const v = m[k]; if (v && v.isTexture && !seen.has(v)) { seen.add(v); try { r.initTexture(v); n++; } catch (e) { /* */ } } } }); if (n && (n & 31) === 0) await new Promise(f => setTimeout(f, 0)); } }
   envIntensity() { return 1 - 0.3 * (this.clearSun || 0); } // 10.0: minder hemel-IBL bij volle zon (zie lichtbalans)

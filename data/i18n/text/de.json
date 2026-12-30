@@ -1745,5 +1745,11 @@
  "Deze actie lukte niet:": "Diese Aktion ist fehlgeschlagen:",
  "noodmodus": "abgesicherter Modus",
  "Probeer de noodmodus (Diagnose → Noodmodus of ?safe).": "Versuche den abgesicherten Modus (Diagnose → Abgesicherter Modus oder ?safe).",
- "Geen vertrekken in de komende twee uur (bijvoorbeeld 's nachts).": "Keine Abfahrten in den nächsten zwei Stunden (zum Beispiel nachts)."
+ "Geen vertrekken in de komende twee uur (bijvoorbeeld 's nachts).": "Keine Abfahrten in den nächsten zwei Stunden (zum Beispiel nachts).",
+ "WebGPU-apparaat verloren – de rit wordt hersteld met WebGL2.": "WebGPU-Gerät verloren – die Fahrt wird mit WebGL2 wiederhergestellt.",
+ "Herhaalde fouten in de weergave – grafische kwaliteit tijdelijk verlaagd.": "Wiederholte Darstellungsfehler – Grafikqualität vorübergehend reduziert.",
+ "De weergave kon niet hersteld worden. Sla je rit op en start opnieuw.": "Die Darstellung konnte nicht wiederhergestellt werden. Speichere deine Fahrt und starte neu.",
+ "Weergave wordt hersteld – je rit gaat verder.": "Darstellung wird wiederhergestellt – deine Fahrt geht weiter.",
+ "Grafische context verloren – herstellen…": "Grafikkontext verloren – wird wiederhergestellt…",
+ "Grafische context hersteld.": "Grafikkontext wiederhergestellt."
 }
