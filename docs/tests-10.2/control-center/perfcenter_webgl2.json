@@ -1,0 +1,60 @@
+{
+ "renderer": "webgl2",
+ "graphPx": 72000,
+ "h3": [
+  "Beeld",
+  "Renderer en instellingen",
+  "Belasting",
+  "Laadtijden van deze rit",
+  "Wisseltijden (traagste frame na de actie)",
+  "Haperingen en herstel",
+  "Laatste fouten (0)"
+ ],
+ "rows": 18,
+ "fps": "FPS gemiddeld / 1%-low 0.4 / 0.3 Frametijd p50 / p95 / p99 / max 2016.6 / 3049.9",
+ "bench": true,
+ "export": {
+  "keys": [
+   "version",
+   "time",
+   "ua",
+   "frames",
+   "framesAll",
+   "actions",
+   "renderer",
+   "settings",
+   "render",
+   "memory",
+   "world",
+   "network",
+   "load",
+   "prewarm",
+   "watchdog",
+   "recover",
+   "errors"
+  ],
+  "frames": 31,
+  "backend": "webgl2",
+  "actions": 2
+ },
+ "errors": [],
+ "benchButton": {
+  "started": true,
+  "ms": 77099,
+  "text": "Prestatietest – WEBGPU · Profiel m4battery: 40 s"
+ },
+ "benchShort": {
+  "standard": "rw-standard-10.2",
+  "route": "koeln-frankfurt",
+  "renderer": "webgl2",
+  "frames": 82,
+  "camSwitch": {
+   "n": 6,
+   "p50": 4673.8,
+   "max": 5214.8
+  },
+  "modal": true,
+  "wallS": 304
+ },
+ "ok": true
+}

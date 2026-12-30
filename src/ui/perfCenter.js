@@ -43,7 +43,7 @@ function drawGraph(cv) {
 export function perfCenterScreen(ui) {
   const app = ui.app; let rep = perfSnapshot(app);
   ui.modal(`<h2>${_t('Performance Control Center')}</h2><canvas id="pcGraph" width="600" height="120" style="width:100%;height:120px;border-radius:6px"></canvas><p class="small muted">${_t('Frametijd van de laatste 300 frames (groen < 33 ms, oranje < 50 ms, rood ≥ 50 ms).')}</p>
-    <div id="pcBody"></div><div class="row"><button id="pcJson">${_t('Exporteren (JSON)')}</button><button id="pcBench">${_t('Standaardbenchmark (±12 min)')}</button><button id="pcClose">${_t('Sluiten')}</button></div>`, 'wide');
+    <div class="row"><button id="pcJson">${_t('Exporteren (JSON)')}</button><button id="pcBench">${_t('Standaardbenchmark (±12 min)')}</button><button id="pcClose">${_t('Sluiten')}</button></div><div id="pcBody"></div>`, 'wide');
   const B = document.getElementById('pcBody'), cv = document.getElementById('pcGraph'), row = (k, v) => `<tr><td>${esc(k)}</td><td>${v ?? '—'}</td></tr>`;
   const draw = () => {
     rep = perfSnapshot(app); const F = rep.frames, R = rep.renderer, S = rep.settings, Rn = rep.render, M = rep.memory, Wd = rep.world, N = rep.network; let h = '';

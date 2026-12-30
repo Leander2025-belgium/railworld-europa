@@ -1,0 +1,181 @@
+{
+ "version": "10.1.0",
+ "time": "2026-12-30T16:10:11.585Z",
+ "ua": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.88 Safari/537.36",
+ "frames": {
+  "frames": 458,
+  "avgFps": 33.8,
+  "p50": 16.7,
+  "p95": 66.7,
+  "p99": 133.3,
+  "max": 1316.6,
+  "low1Fps": 2.5,
+  "over33": 0.207,
+  "over50": 0.096,
+  "cpuAvgMs": 11.2
+ },
+ "framesAll": {
+  "frames": 458,
+  "avgFps": 33.8,
+  "p50": 16.7,
+  "p95": 66.7,
+  "p99": 133.3,
+  "max": 1316.6,
+  "low1Fps": 2.5,
+  "over33": 0.207,
+  "over50": 0.096,
+  "cpuAvgMs": 11.2
+ },
+ "actions": [
+  {
+   "label": "cam:chase",
+   "at": 60148,
+   "worstMs": 233.3
+  },
+  {
+   "label": "cam:cab",
+   "at": 62957,
+   "worstMs": 1316.6
+  }
+ ],
+ "renderer": {
+  "backend": "webgpu",
+  "gpu": "google swiftshader",
+  "resScale": 0.5000000000000001,
+  "lost": null,
+  "fallback": null
+ },
+ "settings": {
+  "profile": "balanced",
+  "mainProfile": "balanced",
+  "adaptLevel": 1,
+  "fpsLimit": 0,
+  "view": 4800,
+  "shadows": 1024,
+  "pixelRatio": 1,
+  "dynRes": true,
+  "adaptive": true
+ },
+ "render": {
+  "calls": 1213,
+  "triangles": 3081893,
+  "geometries": 976,
+  "textures": 203,
+  "programs": null,
+  "distHidden": 76
+ },
+ "memory": {
+  "heapMB": 468,
+  "heapLimitMB": 3586
+ },
+ "world": {
+  "route": "oostende-brussel",
+  "chunks": {
+   "total": 14,
+   "ready": 14
+  },
+  "trainsSim": 15,
+  "trainsDrawn": 1,
+  "people": 235,
+  "peopleFar": 137
+ },
+ "network": {
+  "files": 250,
+  "transferMB": 2.5,
+  "fromCache": 7
+ },
+ "load": [
+  {
+   "k": "data",
+   "ms": 0
+  },
+  {
+   "k": "route",
+   "ms": 62
+  },
+  {
+   "k": "kits",
+   "ms": 212
+  },
+  {
+   "k": "timetable",
+   "ms": 418
+  },
+  {
+   "k": "trainModels",
+   "ms": 617
+  },
+  {
+   "k": "trafficWarm",
+   "ms": 804
+  },
+  {
+   "k": "renderer",
+   "ms": 902
+  },
+  {
+   "k": "materials",
+   "ms": 1871
+  },
+  {
+   "k": "worldInit",
+   "ms": 5360
+  },
+  {
+   "k": "assets",
+   "ms": 5365
+  },
+  {
+   "k": "worldAround",
+   "ms": 7922
+  },
+  {
+   "k": "stations",
+   "ms": 8076
+  },
+  {
+   "k": "views",
+   "ms": 8115
+  },
+  {
+   "k": "prewarm",
+   "ms": 8173
+  },
+  {
+   "k": "running",
+   "ms": 8200
+  },
+  {
+   "k": "firstExposure",
+   "ms": 52126
+  }
+ ],
+ "prewarm": {
+  "syncMs": 46,
+  "objects": 833,
+  "hidden": 106,
+  "reps": 152,
+  "near": 767,
+  "compileMs": 11170,
+  "textures": 41,
+  "ms": 11170,
+  "programs": null,
+  "geometries": 459,
+  "gpuTextures": 145
+ },
+ "watchdog": {
+  "hitches": 1,
+  "recovers": 0,
+  "log": [
+   {
+    "t": 62956.099999997765,
+    "kind": "hitch",
+    "ms": 1302,
+    "after": "cam:chase",
+    "sinceAction": 2808
+   }
+  ]
+ },
+ "recover": null,
+ "errors": []
+}
