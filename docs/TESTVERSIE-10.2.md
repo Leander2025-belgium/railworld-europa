@@ -76,19 +76,24 @@ Hiermee draait 10.2 op je server, terwijl de productie-installatie (standaard Do
 
 ### C1. Uitpakken in een aparte map (één keer)
 
-Download op je Mac `RAILWORLD-EUROPE-10.2.0-FULL.zip` en `SHA256SUMS` uit de conceptrelease. Kopieer ze daarna naar de server:
+GitHub accepteert geen bestanden groter dan 2 GiB. Daarom staat het volledige ZIP in de conceptrelease in delen:
+- `RAILWORLD-EUROPE-10.2.0-FULL.zip.part00`, `.part01`, enzovoort;
+- `RAILWORLD-EUROPE-10.2.0-FULL.zip.sha256`, de controlesom van het samengevoegde ZIP.
+
+Download die bestanden op je Mac en kopieer ze naar de server:
 
 ```
-scp RAILWORLD-EUROPE-10.2.0-FULL.zip SHA256SUMS <jij>@<server>:~/
+scp RAILWORLD-EUROPE-10.2.0-FULL.zip.part?? RAILWORLD-EUROPE-10.2.0-FULL.zip.sha256 <jij>@<server>:~/
 ```
 
-Pak de ZIP op de server uit in een **nieuwe** map:
+Voeg ze op de server samen, controleer ze en pak ze uit in een **nieuwe** map:
 
 ```
-cd ~ && sha256sum -c --ignore-missing SHA256SUMS      # moet "OK" tonen
+cd ~ && cat RAILWORLD-EUROPE-10.2.0-FULL.zip.part?? > RAILWORLD-EUROPE-10.2.0-FULL.zip
+sha256sum -c RAILWORLD-EUROPE-10.2.0-FULL.zip.sha256          # moet "OK" tonen
 mkdir -p ~/railworld-test-10.2 && cd ~/railworld-test-10.2
 unzip -q ~/RAILWORLD-EUROPE-10.2.0-FULL.zip
-cd RAILWORLD-EUROPE-10.2.0 && node tools/version-sync.mjs --check   # moet zonder fout eindigen
+cd RAILWORLD-EUROPE-10.2.0 && sha256sum -c --quiet MANIFEST-SHA256.txt && node tools/version-sync.mjs --check   # geen uitvoer of fout = in orde
 ```
 
 Staat Node.js (18 of nieuwer) niet op de server? Gebruik dan variant C2-Docker hieronder. Daarvoor installeer je niets op de host.
@@ -166,7 +171,7 @@ Je wijzigt niets aan Tailscale. De testserver luistert alleen op het Tailscale-a
 ### C4. Stoppen en opruimen
 
 1. Stop de server: Ctrl+C in de tmux-sessie, of `docker stop rw-test-102`. Hij stopt ook vanzelf na `--hours`.
-2. Opruimen: `rm -rf ~/railworld-test-10.2 ~/RAILWORLD-EUROPE-10.2.0-FULL.zip`. Dit raakt alleen de testmap en het ZIP-bestand.
+2. Opruimen: `rm -rf ~/railworld-test-10.2 ~/RAILWORLD-EUROPE-10.2.0-FULL.zip*`. Dit raakt alleen de testmap, het ZIP-bestand en de delen.
 3. Verwijder het testcertificaat op de iPhone: Instellingen → Algemeen → VPN en apparaatbeheer.
 
 Je productie-installatie is in geen enkele stap gewijzigd. Controleren kan met `docker compose ps` in de productiemap: dezelfde containers, dezelfde uptime.
