@@ -10,7 +10,7 @@
 // Gebruik: RENDERER=webgl2|webgpu node tests/e2e/smooth102.cjs <game-map> <uitvoer.json> [profiel] [poort]
 const { chromium } = require('playwright'); const path = require('path'); const fs = require('fs'); const os = require('os');
 const { spawn } = require('child_process');
-const ROOT = path.resolve(process.argv[2] || '.'), OUT = path.resolve(process.argv[3] || 'smooth102.json'), PROF = process.argv[4] || 'medium';
+const ROOT = path.resolve(process.argv[2] || '.'), OUT = path.resolve(process.argv[3] || 'smooth102.json'), PROF = process.argv[4] || 'verylow';
 const RND = process.env.RENDERER || 'webgl2', PORT = +(process.argv[5] || 8480 + (RND === 'webgpu' ? 1 : 0)), SEC = +(process.env.SEC || 20);
 const PHASES = (process.env.PHASES || 'idle,phone,settings,walk,rain,snow,night,background,busy,passenger').split(',');
 async function waitServer(url) { for (let i = 0; i < 100; i++) { try { const r = await fetch(url); if (r.ok) return; } catch (e) { /* */ } await new Promise(r => setTimeout(r, 200)); } throw new Error('server start niet'); }
@@ -44,7 +44,7 @@ const RIDE = { mode: 'driver', route: 'oostende-brussel', trainId: 'nmbs_m7', fr
     while (performance.now() - T0 < N * 1000) { ui.pauseMenu(); await new Promise(f => setTimeout(f, 600)); const b = document.getElementById('pRes'); if (b) { ok++; b.click(); } await new Promise(f => setTimeout(f, 600));
       if (M.mobileSettings) { M.mobileSettings(ui, g); await new Promise(f => setTimeout(f, 600)); const c = document.getElementById('mobOk'); if (c) { ok++; c.click(); } await new Promise(f => setTimeout(f, 600)); } n++; }
     g.paused = false; return { cycles: n, dialogsSeen: ok }; }, SEC));
-  await phase('walk', async () => p.evaluate(async (N) => { const g = window.__game; let n = 0, walked = 0; const T0 = performance.now(); while (performance.now() - T0 < N * 1000) { g.driverAction?.('walk'); await new Promise(f => setTimeout(f, 1500)); if (g.walking) walked++; n++; } if (g.walking) { g.driverAction?.('walk'); await new Promise(f => setTimeout(f, 1500)); } return { toggles: n, timesWalking: walked, cabAtEnd: g.camMode }; }, SEC));
+  await phase('walk', async () => p.evaluate(async (N) => { const g = window.__game; if (g.D) { g.D.reverser = 0; g.D.brake = 1; } /* lopen mag alleen met omkeerschakelaar 0 en rem aan */ let n = 0, walked = 0; const T0 = performance.now(); while (performance.now() - T0 < N * 1000) { g.driverAction?.('walk'); await new Promise(f => setTimeout(f, 1500)); if (g.walking) walked++; n++; } if (g.walking) { g.driverAction?.('walk'); await new Promise(f => setTimeout(f, 1500)); } return { toggles: n, timesWalking: walked, cabAtEnd: g.camMode }; }, SEC));
   const wx = (type) => async () => { const o = await p.evaluate((t) => { const g = window.__game; g.weather.set(t, false); return g.weather.type; }, type); await wait(SEC * 1000); return { weather: o }; };
   await phase('rain', wx('rain'));
   await phase('snow', wx('snow'));
@@ -55,9 +55,23 @@ const RIDE = { mode: 'driver', route: 'oostende-brussel', trainId: 'nmbs_m7', fr
     const t1 = await now(); await wait(SEC * 1000); const info = await p.evaluate(() => { const g = window.__game; let npc = 0; g.scene?.traverse(o => { if (o.userData?.npc || o.isSkinnedMesh) npc++; }); return { warmStart: !!g.warmStart, station: g.startStation?.name, people: npc }; });
     return { ...info, loadMs: load, measuredFromMs: Math.round(t1) }; });
   await phase('passenger', async () => { await start({ ...RIDE, mode: 'passenger', from: 'brugge', time: 13 * 3600 + 5 * 60 });
-    return p.evaluate(async (N) => { const g = window.__game; const log = []; let last = !!g.passengerTrain; const T0 = performance.now();
-      while (performance.now() - T0 < N * 3 * 1000) { try { g.interact?.(); } catch (e) { log.push('fout: ' + e.message); } await new Promise(f => setTimeout(f, 1000)); const on = !!g.passengerTrain; if (on !== last) { log.push((on ? 'ingestapt' : 'uitgestapt') + ' @' + Math.round(performance.now() - T0)); last = on; }
-        const tb = document.getElementById('btnTransfer'); if (tb && !tb.hidden && tb.offsetParent) { tb.click(); log.push('overstapknop @' + Math.round(performance.now() - T0)); await new Promise(f => setTimeout(f, 800)); window.__app.ui.closeModal?.(); } }
-      return { events: log.slice(0, 20), onTrainAtEnd: !!g.passengerTrain }; }, SEC); });
+    // echt in- en uitstappen zoals een speler: naar een open deur van een stilstaande trein gaan en vooruit lopen (W)
+    return p.evaluate(async (N) => { const g = window.__game, P = g.player, I = g.input; const log = []; const T0 = performance.now(); let onAt = 0, boards = 0, alights = 0, transfers = 0; const ts0 = g.timeScale;
+      const walkIn = async (ms) => { I.setVirtual('KeyW', true); await new Promise(f => setTimeout(f, ms)); I.setVirtual('KeyW', false); };
+      while (performance.now() - T0 < N * 6 * 1000) {
+        const sp = P.space;
+        if (sp?.kind === 'station') { g.timeScale = 4; let done = false;
+          for (const [, v] of g.views) { const sim = v.sim; if (sim.doors < 0.9 || sim.state !== 'dwell' || !sim.assign[sp.sv.st.id]) continue; const pts = g.crowds.doorPoints(sp.sv, v, sim); if (!pts.length) continue; const d = pts[0];
+            P.p.x = d.x; P.p.z = d.z; await walkIn(700); if (g.passengerTrain) { boards++; onAt = performance.now(); log.push('ingestapt in ' + sim.id + ' @' + Math.round(performance.now() - T0)); done = true; break; } }
+          if (!done) await new Promise(f => setTimeout(f, 800)); }
+        else if (sp?.kind === 'car') { const sim = sp.view.sim; g.timeScale = sim.state === 'dwell' ? 1 : 6;
+          if (sim.state === 'dwell' && sim.doors >= 0.9 && performance.now() - onAt > 8000) { const c = sp.car, hw = sp.I.hw; const dr = c.doors.find(dr => dr.d.side * (c.flip ? -1 : 1) === (sim.doorSide || 1));
+            if (dr) { P.p.x = dr.d.x; P.p.z = dr.d.side * (hw - 0.5); P.yaw = dr.d.side > 0 ? -Math.PI / 2 : Math.PI / 2; g.cam.yaw = P.yaw; await walkIn(700); if (!g.passengerTrain) { alights++; log.push('uitgestapt @' + Math.round(performance.now() - T0)); } } }
+          await new Promise(f => setTimeout(f, 700)); }
+        else if (sp?.kind === 'city') { const sv = g.stationViews.get(g.startStation?.id) || [...g.stationViews.values()][0]; if (sv) { P.enterStation(sv, 0, 0.76, 0, 0); log.push('straat → station (verplaatst, het wandelen ernaartoe is niet gemeten) @' + Math.round(performance.now() - T0)); } await new Promise(f => setTimeout(f, 700)); }
+        else await new Promise(f => setTimeout(f, 700));
+        const tb = document.getElementById('btnTransfer'); if (transfers < 3 && tb && !tb.hidden && tb.offsetParent) { tb.click(); transfers++; log.push('overstapknop @' + Math.round(performance.now() - T0)); await new Promise(f => setTimeout(f, 800)); window.__app.ui.closeModal?.(); }
+        if (boards >= 2 && alights >= 2) break; }
+      g.timeScale = ts0; return { boards, alights, transferButton: transfers, events: log.slice(0, 20), onTrainAtEnd: !!g.passengerTrain }; }, SEC); });
   res.errors = errs.slice(0, 20); fs.writeFileSync(OUT, JSON.stringify(res, null, 1)); await ctx.close(); srv.kill(); fs.rmSync(dir, { recursive: true, force: true });
 })().catch(e => { console.error(e); process.exit(1); });

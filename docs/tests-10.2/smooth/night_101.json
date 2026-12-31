@@ -1,0 +1,49 @@
+{
+ "version": "10.1.0",
+ "renderer": "webgpu",
+ "profile": "verylow",
+ "secPerPhase": 15,
+ "at": "2026-12-31T02:25:34.635Z",
+ "host": {
+  "cpus": 4
+ },
+ "phases": {
+  "idle": {
+   "what": "rust op het perron (Oostende, 13 u)",
+   "ms": 15008,
+   "frames": 890,
+   "fps": 59.3,
+   "low1": 19.5,
+   "p50": 16.6,
+   "p95": 27.7,
+   "p99": 37.2,
+   "maxMs": 84,
+   "longTasks": 2,
+   "longOver200": 0,
+   "longestTaskMs": 80,
+   "blockedMs": 131,
+   "longtaskApi": true,
+   "runningAfter": true,
+   "errors": []
+  },
+  "night": {
+   "time": 81000,
+   "ms": 15030,
+   "frames": 776,
+   "fps": 51.6,
+   "low1": 3.4,
+   "p50": 16.6,
+   "p95": 21.9,
+   "p99": 32.5,
+   "maxMs": 2068,
+   "longTasks": 1,
+   "longOver200": 1,
+   "longestTaskMs": 2067,
+   "blockedMs": 2067,
+   "longtaskApi": true,
+   "runningAfter": true,
+   "errors": []
+  }
+ },
+ "errors": []
+}
