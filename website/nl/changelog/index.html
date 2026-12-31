@@ -7,7 +7,70 @@
 <a class="skip" href="#main">↓</a>
 <header class="top"><a class="brand" href="/nl/"><img src="/assets/icon.svg" alt="" width="28" height="28"><span>RailWorld Europe</span></a>
 <nav class="main-nav" aria-label="menu"><a href="/nl/">Start</a><a href="/nl/play/">Online spelen</a><a href="/nl/routes/">Routes</a><a href="/nl/trains/">Treinen</a><a href="/nl/downloads/">Downloads</a><a href="/nl/news/">Nieuws</a><a href="/nl/manual/">Handleiding</a><a href="/nl/support/">Support</a><a href="/nl/status/">Serverstatus</a></nav><div class="langs"><a href="/nl/changelog/" hreflang="nl" lang="nl" aria-current="true">NL</a><a href="/en/changelog/" hreflang="en" lang="en">EN</a><a href="/fr/changelog/" hreflang="fr" lang="fr">FR</a><a href="/de/changelog/" hreflang="de" lang="de">DE</a></div><a class="btn small account-link" href="/nl/account/">Account</a></header>
-<main id="main"><section class=""><h1>Wijzigingen</h1><p class="small">De wijzigingslijst wordt in het Nederlands bijgehouden.</p><div class="md" lang="nl"><h3>10.1.0 – Connected Realism (uitgebracht 2026-12-29; <code>main</code>, tag <code>v10.1.0</code>)</h3>
+<main id="main"><section class=""><h1>Wijzigingen</h1><p class="small">De wijzigingslijst wordt in het Nederlands bijgehouden.</p><div class="md" lang="nl"><h3>10.2.0 – Performance &amp; Experience (conceptrelease, branch <code>performance-experience-102</code>; niet op <code>main</code>)</h3>
+<p>Gebouwd en gemeten in de ontwikkelcontainer: headless Chromium met <strong>SwiftShader-softwarerendering</strong>, zonder echte GPU, iPhone of Mac.</p>
+<ul>
+<li><strong>Geen</strong> van de cijfers hieronder is een hardwaremeting. Gemiste doelen staan in <code>docs/STATUS-10.2.md</code> en <code>docs/TESTREPORT-10.2.md</code>.</li>
+<li>Echte apparaten testen: <code>docs/TESTVERSIE-10.2.md</code> (beveiligde testversie, ook naast de productie op een eigen server) en <code>docs/HARDWARE-TEST-10.2.md</code>.</li>
+</ul>
+<p><strong>Freeze Prevention en camerawissels</strong></p>
+<ul>
+<li>Vaste lichtpool: onder WebGPU worden de shaders niet meer herbouwd bij camerawissels.</li>
+<li>Shaders worden voorverwarmd per shader in plaats van per materiaal (116 in plaats van 450 vervangers). Dit gebeurt niet-blokkerend, in tijdsblokjes.</li>
+<li>Waakhond en herbouw na contextverlies; echt apparaatverlies zit in de vriestest.</li>
+</ul>
+<p><strong>Memory Engine 4.0</strong> (<code>docs/tests-10.2/memory/</code>)</p>
+<ul>
+<li>Wat op aanvraag geladen of vrijgegeven wordt:</li>
+<ul>
+<li>fotoscansets laden op aanvraag;</li>
+<li>OSM-opbouwbuffers worden vrijgegeven;</li>
+<li>borden op afstand slapen.</li>
+</ul>
+<li>Een GPU-schatting voedt het adaptieve geheugenbudget, ook in Safari/iOS.</li>
+<li>Een geheugenlek is gedicht.</li>
+<li>Gemeten piekgeheugen (PSS, mediaan van 3 runs): −2 % tot −8 %, JS-heap −15 tot −20 %. <strong>Het doel van −25 % is niet gehaald.</strong></li>
+</ul>
+<p><strong>Instant Loading Engine 2.0</strong> (<code>docs/tests-10.2/load/RESULTS-2.0.md</code>)</p>
+<ul>
+<li>Laadketen per fase gemeten.</li>
+<li>Verre steden slapen bij de start.</li>
+<li>Procedurele texturen worden byte-identiek in een Web Worker voorberekend.</li>
+<li>Warme start: een volgende rit in dezelfde sessie hergebruikt de renderer en de shaderprogramma&#39;s.</li>
+<li>Koud, gecacht en warm gemeten met 5 herhalingen, 3 scenario&#39;s en 2 renderers:</li>
+<ul>
+<li>spel klaar −21 tot −48 %;</li>
+<li>speelbaar meestal −2 tot −48 %, maar Oostende mobiel onder WebGPU +1 tot +8 %.</li>
+</ul>
+<li>Warme start tegenover koude start (10.2, tijd tot speelbaar):</li>
+<ul>
+<li>WebGPU: sneller, 29,9 s tegen 32,1 s en 30,3 s tegen 36,6 s;</li>
+<li>Oostende mobiel onder WebGL2: sneller, 5,9 s tegen 8,1 s;</li>
+<li>de twee high-scenario&#39;s onder WebGL2: <strong>trager</strong>, 16,9 s tegen 15,2 s en 17,5 s tegen 15,5 s. De oorzaak is niet gevonden.</li>
+</ul>
+</ul>
+<p><strong>Adaptive Graphics en mobiel</strong></p>
+<ul>
+<li>Zes hoofdprofielen: Ultra Light … Cinematic. De oude profielen blijven bestaan.</li>
+<li>Mobile HD met MSAA.</li>
+<li><strong>Ultra Mobile</strong>: 60 FPS, met automatische terugval naar stabiele 30 FPS.</li>
+<li>De cabine blijft op telefoon en tablet scherp: de resolutievloer is 0,9.</li>
+<li>Snelle keuze voor beeldkwaliteit en energiebesparing in de mobiele instellingen.</li>
+<li>Vectoriconen in plaats van emoji; PWA.</li>
+<li>Performance Control Center (F7 / Diagnose) met frametijdmeting en wisseltijden.</li>
+<li>Benchmarkpakket in het menu.</li>
+</ul>
+<p><strong>Algemene soepelheid</strong> (<code>docs/tests-10.2/smooth/RESULTS.md</code>)</p>
+<ul>
+<li>Meetscript voor RailPhone, instellingen, lopen, regen, sneeuw, nacht, achtergrondtaken, een druk station en instappen.</li>
+<li>Gemeten: FPS, 1%-low, p95/p99 en blokkades van de hoofdthread.</li>
+</ul>
+<p><strong>Testversie</strong></p>
+<ul>
+<li><code>tools/testbuild/serve-test.mjs</code> (token-cookie, alleen lezen, automatische stop).</li>
+<li><code>--bind</code> voor een privé-adres naast een bestaande productie-installatie.</li>
+</ul>
+<h3>10.1.0 – Connected Realism (uitgebracht 2026-12-29; <code>main</code>, tag <code>v10.1.0</code>)</h3>
 <p>Gebouwd en getest in de ontwikkelcontainer (headless Chromium, <strong>SwiftShader-softwarerendering</strong>, geen echte GPU of Mac) en op</p>
 <p>GitHub-runners (desktopbuilds). Status per fase, met wat niet gedaan is: <code>docs/STATUS-10.1.md</code>. Herstelversies: 10.0.2</p>
 <p>(branch <code>hotfix-10.0.2</code>, commit d8b451c, conceptrelease <code>v10.0.2-full-20261228-1807</code>) en 9.8 (commit 5c76659).</p>
@@ -636,155 +699,7 @@
 <p>  met dezelfde waarden in WebGL2 en WebGPU.</p>
 <ul>
 <li><strong>Niet veranderd in deze fase:</strong> bovenleiding, bruggen, tunnels (verlichting bestond al), wissels; zie <code>LIMITATIONS.md</code>.</li>
-</ul>
-<h3>9.7.1 – CONTINUOUS JOURNEY &amp; STABILITY (tag <code>v9.7.1</code>; via de 9.8-merge in <code>main</code> opgenomen; geen publieke volledige ZIP)</h3>
-<p>Upgrade en terugdraaien: <code>docs/UPDATE-971.md</code>. Testresultaten en beelden: <code>docs/tests-9.7.1/</code>.</p>
-<ul>
-<li>Na de eerste merge gevonden: <code>data/packs/manifest.json</code> had een verouderde SHA-256 voor <code>src/passengers/trainPax.js</code> (Asset Streaming zou dat bestand weigeren). Manifest opnieuw gegenereerd; <code>tests/packs90.test.mjs</code> controleert nu ook het <code>core</code>-pakket.</li>
-</ul>
-<p><strong>Continuous Journey 2.0</strong> (<code>src/gameplay/through.js</code>, <code>serviceInfo.js</code>)</p>
-<ul>
-<li>Een dienst met een eindbestemming buiten de gekozen route wordt automatisch gepland over echte overstapstations.</li>
-</ul>
-<p>  Voorbeeld: Köln → Frankfurt → München.</p>
-<ul>
-<li>Kopstations (Frankfurt Hbf, München Hbf) splitsen de dienst in delen.</li>
-<li>Een onbereikbare bestemming wordt vóór de start gemeld. Er worden geen verbindingen verzonnen.</li>
-<li>Overgang naar het volgende deel tijdens de halte, met dezelfde trein:</li>
-<ul>
-<li>treinnummer, bestemming, fysica, energie en kilometerteller;</li>
-<li>rapport, reizigers met hun bestemming en de vertraging.</li>
-</ul>
-<li>Het volgende deel wordt vooraf geladen. Bewaren en laden midden in een samengestelde rit werkt.</li>
-<li>Destination Intelligence: één bron (<code>serviceInfo</code>) voor eindbestemming, speelbaar deel, overgang en gewijzigde bestemming, in alle weergaven.</li>
-<li>Fouten opgelost in de samengestelde dienstregeling (<code>continental.js</code>, <code>timetable.js</code>, <code>traffic.js</code>, <code>infra.js</code>).</li>
-</ul>
-<p>  Ze bestonden al in 9.7 en zijn gevonden met de nieuwe lange-afstandsregressie (<code>tools/longdist971.mjs</code>):</p>
-<ul>
-<ul>
-<li>bij een segment in tegenrichting werden de haltes omgekeerd, waardoor AI-treinen hun haltes achterstevoren afreden;</li>
-<li>segmentlijnen reden aan een overgang tussen segmenten door tot de rand van de hele reis (bv. stoptrein Amsterdam–Rotterdam tot Brussel);</li>
-<li>GTFS-tijden schoven op als haltes buiten het segmentdeel wegvielen;</li>
-<li>een trein die bij de warme start al aan zijn eindperron stond, bleef als rijdende trein zonder halte staan;</li>
-<li>het stoppunt in een eindstation aan de rand van de reis lag buiten het tracé (de trein verdween vóór aankomst).</li>
-<li>Gevolg op Amsterdam → Brussel (4 u verkeer): 20 → 1 542 aankomsten, 70 → 4 stilstaande treinen op het eindmoment</li>
-</ul>
-</ul>
-<p>    (geen enkele langer dan 10 min), de doorgaande EC komt nu aan (0 → 4 ritten). Op alle 8 geteste reizen: 0 SPAD&#39;s.</p>
-<p><strong>Railway Geometry 4.0</strong> (<code>src/world/geometry.js</code>, <code>tools/geometry971.mjs</code>)</p>
-<ul>
-<li>Detector voor geometriefouten per route.</li>
-<li>Kwaliteitsscore per route in het (lokale) Control Center (<code>tools/control</code>).</li>
-<li>Kopstations Frankfurt/München gecorrigeerd: het tracé liep door de S-Bahn-tunnel verder; het perron stopt nu vóór het stootjuk. Details: <code>docs/tests-9.7.1/terminus-fix.json</code>.</li>
-</ul>
-<p><strong>Timetable 6.0 – dynamische ETA</strong> (<code>src/gameplay/eta.js</code>)</p>
-<ul>
-<li>Rijtijd berekend vanaf de huidige plek. Houdt rekening met:</li>
-<ul>
-<li>snelheid, beperkingen per 50 m, tractie/vermogen, rijweerstand (Davis);</li>
-<li>helling, massa, adhesie en halteertijd;</li>
-<li>nooit vroeger vertrekken dan gepland.</li>
-</ul>
-<li>Rood sein = onzekerheid; de ETA toont dan een ondergrens.</li>
-<li>Gekalibreerd tegen de AI-machinisten: de unittest eist ≥ 75 % binnen 20 %.</li>
-</ul>
-<p><strong>PZB-uitleg met live waarden</strong></p>
-<ul>
-<li>Restrictieve bewaking toont live: frequentie (1000/500 Hz), Zugart, toegestane snelheid en resterende afstand.</li>
-</ul>
-<p>  Er staat geen vaste &quot;45 km/h&quot; meer bij 500 Hz.</p>
-<ul>
-<li>Ook de herstelstappen tonen deze live waarden.</li>
-<li>Een spelerrit zonder vertrekstation start nu aan het eerste station (eindigde vroeger meteen).</li>
-</ul>
-<p><strong>Speed 6.1</strong> (<code>tools/speed/audit971.mjs</code>, <code>validate-osm.mjs</code>)</p>
-<ul>
-<li>Echte OSM-maxspeed toegepast op 6 corridors, alle gevalideerd met 0 SPAD&#39;s:</li>
-</ul>
-<p>  | Corridor | OSM-dekking |</p>
-<p>  |---|---|</p>
-<p>  | Köln–Frankfurt | 65 % |</p>
-<p>  | Frankfurt–Nürnberg | 73 % |</p>
-<p>  | Nürnberg–München | 82 % |</p>
-<p>  | Oostende–Brussel | 80 % |</p>
-<p>  | Paris–Lille | 89 % |</p>
-<p>  | Rotterdam–Amsterdam | 71 % |</p>
-<ul>
-<li>Geen enkele maximumsnelheid verhoogd boven de gedocumenteerde lijnsnelheid. De audit meldt afwijkingen zonder iets automatisch te wijzigen.</li>
-</ul>
-<p><strong>Overhead line 4.0</strong> (<code>src/railway/ocs.js</code>, <code>trackMesh.js</code>)</p>
-<ul>
-<li>Rechte rijdraad tussen de steunpunten. De veldlengte volgt de boogstraal: kortere velden in bochten.</li>
-<li>Zigzag; geen knik meer aan chunkgrenzen.</li>
-<li>Draagkabel met doorhang en hangers.</li>
-<li>0,16 % van de velden wijkt meer dan 0,42 m zijdelings af, vooral op de Bernina/Albula en bij geometriesprongen.</li>
-</ul>
-<p><strong>Tunnels en bruggen</strong> (<code>src/world/structures.js</code>)</p>
-<ul>
-<li>Nooit een stationsgebouw aan een tunnelmond: het gebouw schuift op, en vervalt als er geen plaats is.</li>
-<li>Tunnels:</li>
-<ul>
-<li>nooduitgangen om de 500 m, met deur en verlicht bord;</li>
-<li>vluchtwegborden om de 50 m, met pijl en afstand naar de dichtstbijzijnde uitgang;</li>
-<li>kabelgoten aan beide zijden, oriëntatieverlichting op leuninghoogte.</li>
-</ul>
-<li>Bruggen: randbalken of stenen borstwering, kabelgoot op het dek, leuning.</li>
-<li>Fout opgelost: de kabelbundel in tunnels en de brugleuning waren één rechte balk over de hele chunk en sneden in bochten dwars door de buis.</li>
-<li>De vrije camera en de fotocamera kunnen nu een tunnel in; voorheen werden ze op het maaiveld erboven gezet.</li>
-</ul>
-<p><strong>HUD 7.1</strong> (<code>src/ui/hudLayout.js</code>, <code>drivingHud.js</code>)</p>
-<ul>
-<li>Vier niveaus: Beginner, Standard, Expert en Immersive. Wisselen met F7.</li>
-</ul>
-<p>  Immersive verbergt ook de toetsenbalk; de aanraakknoppen blijven.</p>
-<ul>
-<li>Panelen zijn verplaatsbaar en vergroot- of verkleinbaar, met instelbare transparantie en inklapbaar.</li>
-</ul>
-<p>  De indeling wordt per apparaattype (telefoon/tablet/desktop) bewaard. Shift+F7 zet ze terug.</p>
-<ul>
-<li>Het linkerpaneel wordt niet meer afgeknipt (getest op 1024×600, 1280×720, 1366×768 en 844×390).</li>
-</ul>
-<p><strong>Pauzemenu en opslaan</strong></p>
-<ul>
-<li>Snelle opslag (F5 en knop in het pauzemenu).</li>
-<li>Na het opslaan wordt de save teruggelezen en gecontroleerd.</li>
-<li>Het pauzemenu toont de lokale opslagstatus (niet opgeslagen, opgeslagen en gecontroleerd met slot/leeftijd/speltijd/grootte, mislukt, sindsdien gewijzigd) en een tweede regel met de echte Cloud Save-toestand: alleen lokaal, synchroniseren, gesynchroniseerd, lokale wijzigingen niet geüpload, offline, conflict of mislukt. Cloud Save meldt nu de echte spelversie (was vast 9.6).</li>
-</ul>
-<p><strong>Versie</strong></p>
-<ul>
-<li>9.7.1 overal uit één bron (<code>package.json</code> → <code>tools/version-sync.mjs</code>).</li>
-<li>Geen cachemenging: <code>no-cache</code> voor code, SHA-256-controle in de service worker en een eenmalige herlaadactie bij een andere versie.</li>
-</ul>
-<p><strong>Reizigers</strong></p>
-<ul>
-<li>Zittende reizigers staan op vaste gemodelleerde stoelen, en de zichtbare bezetting volgt de echte bezetting.</li>
-<ul>
-<li>Het register telt de echte capaciteit (M7: 128 per rijtuig), het 3D-interieur heeft minder stoelen (88).</li>
-<li>Elke modelstoel staat voor een vast deel van de registerplaatsen; zo is een rijtuig dat voor 60 % bezet is ook in beeld ~60 % bezet.</li>
-<li>Voorheen gingen zittende reizigers boven het aantal modelstoelen onzichtbaar verloren en bleef het beeld leger dan de trein.</li>
-<li>Een tussenversie in 9.7.1 vulde het model te vol, waardoor de speler geen vrije stoel meer vond; gevonden met e2e <code>journey93</code> en verbeterd.</li>
-</ul>
-</ul>
-<p><strong>Multiplayer-stabiliteit</strong> (alleen lokaal, niet publiek)</p>
-<ul>
-<li>De client detecteert een &quot;stille&quot; verbinding (geen sluiten, geen data) met een waakhond en hervat dan zelf.</li>
-<li>Nieuwe tests met vertraging, jitter, herhaalde onderbrekingen en een stil gat.</li>
-</ul>
-<p><strong>Geheugen / WebGPU</strong></p>
-<ul>
-<li>Fout opgelost: met WebGPU bleef elke verwijderde chunk in het geheugen.</li>
-<ul>
-<li>Gemeten: ~12 MB JS-heap per gereden km, 2,3 GB na ~190 km.</li>
-<li>Oorzaak: three.js&#39; WebGPU-renderer houdt per object een render-object vast tot het object zelf een <code>dispose</code>-gebeurtenis krijgt.</li>
-<li>Oplossing: <code>src/rendering/release.js</code>, gebruikt bij chunks, verre terreinmesh, stadsblokken, stations en treinen.</li>
-</ul>
-<li>De omzetting naar node-materialen houdt haar lijst nu ook zwak vast.</li>
-</ul>
-<p><strong>Kleine graphics</strong></p>
-<ul>
-<li>Contactschaduw onder elk rijtuig, ook zonder schaduwkaarten.</li>
-</ul>
-<p><strong>Niet gedaan in 9.7.1</strong> (zie LIMITATIONS.md): geen nieuwe cabinemodellen voor ICE 3neo/ICE 3/M7/AM08/HLE 18, geen nieuwe geluidsopnames, de meeste punten uit §15 (hagen, vuile ruiten, AI-treinverlichting, …) niet nieuw.</p></div></section></main>
+</ul></div></section></main>
 <footer><nav><a href="/nl/about/">Over het spel</a><a href="/nl/requirements/">Systeemvereisten</a><a href="/nl/changelog/">Wijzigingen</a><a href="/nl/licenses/">Licenties</a><a href="/nl/privacy/">Privacy</a><a href="/nl/terms/">Gebruiksvoorwaarden</a><a href="/nl/status/">Serverstatus</a><a href="/nl/shop/">Winkel</a></nav>
-<p>RailWorld Europe · gegevens © OpenStreetMap-bijdragers, Overture Maps Foundation en andere bronnen (zie licenties in het spel) · v10.1</p></footer>
+<p>RailWorld Europe · gegevens © OpenStreetMap-bijdragers, Overture Maps Foundation en andere bronnen (zie licenties in het spel) · v10.2</p></footer>
 </body></html>

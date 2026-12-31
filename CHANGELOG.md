@@ -1,5 +1,56 @@
 # Changelog
 
+## 10.2.0 – Performance & Experience (conceptrelease, branch `performance-experience-102`; niet op `main`)
+
+Gebouwd en gemeten in de ontwikkelcontainer: headless Chromium met **SwiftShader-softwarerendering**, zonder echte GPU, iPhone of Mac.
+- **Geen** van de cijfers hieronder is een hardwaremeting. Gemiste doelen staan in `docs/STATUS-10.2.md` en `docs/TESTREPORT-10.2.md`.
+- Echte apparaten testen: `docs/TESTVERSIE-10.2.md` (beveiligde testversie, ook naast de productie op een eigen server) en `docs/HARDWARE-TEST-10.2.md`.
+
+**Freeze Prevention en camerawissels**
+- Vaste lichtpool: onder WebGPU worden de shaders niet meer herbouwd bij camerawissels.
+- Shaders worden voorverwarmd per shader in plaats van per materiaal (116 in plaats van 450 vervangers). Dit gebeurt niet-blokkerend, in tijdsblokjes.
+- Waakhond en herbouw na contextverlies; echt apparaatverlies zit in de vriestest.
+
+**Memory Engine 4.0** (`docs/tests-10.2/memory/`)
+- Wat op aanvraag geladen of vrijgegeven wordt:
+  - fotoscansets laden op aanvraag;
+  - OSM-opbouwbuffers worden vrijgegeven;
+  - borden op afstand slapen.
+- Een GPU-schatting voedt het adaptieve geheugenbudget, ook in Safari/iOS.
+- Een geheugenlek is gedicht.
+- Gemeten piekgeheugen (PSS, mediaan van 3 runs): −2 % tot −8 %, JS-heap −15 tot −20 %. **Het doel van −25 % is niet gehaald.**
+
+**Instant Loading Engine 2.0** (`docs/tests-10.2/load/RESULTS-2.0.md`)
+- Laadketen per fase gemeten.
+- Verre steden slapen bij de start.
+- Procedurele texturen worden byte-identiek in een Web Worker voorberekend.
+- Warme start: een volgende rit in dezelfde sessie hergebruikt de renderer en de shaderprogramma's.
+- Koud, gecacht en warm gemeten met 5 herhalingen, 3 scenario's en 2 renderers:
+  - spel klaar −21 tot −48 %;
+  - speelbaar meestal −2 tot −48 %, maar Oostende mobiel onder WebGPU +1 tot +8 %.
+- Warme start tegenover koude start (10.2, tijd tot speelbaar):
+  - WebGPU: sneller, 29,9 s tegen 32,1 s en 30,3 s tegen 36,6 s;
+  - Oostende mobiel onder WebGL2: sneller, 5,9 s tegen 8,1 s;
+  - de twee high-scenario's onder WebGL2: **trager**, 16,9 s tegen 15,2 s en 17,5 s tegen 15,5 s. De oorzaak is niet gevonden.
+
+**Adaptive Graphics en mobiel**
+- Zes hoofdprofielen: Ultra Light … Cinematic. De oude profielen blijven bestaan.
+- Mobile HD met MSAA.
+- **Ultra Mobile**: 60 FPS, met automatische terugval naar stabiele 30 FPS.
+- De cabine blijft op telefoon en tablet scherp: de resolutievloer is 0,9.
+- Snelle keuze voor beeldkwaliteit en energiebesparing in de mobiele instellingen.
+- Vectoriconen in plaats van emoji; PWA.
+- Performance Control Center (F7 / Diagnose) met frametijdmeting en wisseltijden.
+- Benchmarkpakket in het menu.
+
+**Algemene soepelheid** (`docs/tests-10.2/smooth/RESULTS.md`)
+- Meetscript voor RailPhone, instellingen, lopen, regen, sneeuw, nacht, achtergrondtaken, een druk station en instappen.
+- Gemeten: FPS, 1%-low, p95/p99 en blokkades van de hoofdthread.
+
+**Testversie**
+- `tools/testbuild/serve-test.mjs` (token-cookie, alleen lezen, automatische stop).
+- `--bind` voor een privé-adres naast een bestaande productie-installatie.
+
 ## 10.1.0 – Connected Realism (uitgebracht 2026-12-29; `main`, tag `v10.1.0`)
 
 Gebouwd en getest in de ontwikkelcontainer (headless Chromium, **SwiftShader-softwarerendering**, geen echte GPU of Mac) en op
