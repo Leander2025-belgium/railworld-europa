@@ -19,7 +19,7 @@ const MB = (res) => { let s = 0; for (const v of Object.values(res || {})) s += 
 
 const groups = new Map();
 for (const r of rows) for (const kind of ['cold', 'cached', 'warm']) { const R = r[kind]; if (!R) continue; const k = `${r.id}|${r.renderer}|${kind}`; if (!groups.has(k)) groups.set(k, {}); const G = groups.get(k); (G[r.label] ||= []).push(R); }
-const labels = [...new Set(rows.map(r => r.label))]; const [A, B] = labels;
+const labels = [...new Set(rows.map(r => r.label))].sort(); /* oudste versie eerst (v101 → v102) */ const [A, B] = labels;
 let md = `# Laadketen ${labels.join(' tegen ')} – gemeten resultaten\n\nBron: \`${file}\` (${rows.length} metingen, gemaakt met \`tests/e2e/load102.cjs\`).\n\n`;
 md += `**Let op:** gemeten in een container zonder GPU (Chromium met SwiftShader, softwarerendering op ${rows[0]?.host?.cpus ?? '?'} CPU-kernen). De CPU-fasen (route, dienstregeling, wereldopbouw) zijn vergelijkbaar tussen de versies. De eerste beeldopbouw (shadercompilatie, \`firstExposure\`) is hier veel trager dan op een echte GPU. Dit is **geen hardwaremeting** en zegt niets over de absolute laadtijd op een iPhone of MacBook.\n\n`;
 md += `Waarden: mediaan, met tussen haakjes de kleinste en grootste waarde over de herhalingen (s). "Speelbaar" = van de klik op Start tot het eerste belichte beeld (\`firstExposure\`). "Spel klaar" = tot \`running\` (alles opgebouwd, vóór de eerste beeldopbouw).\n\n`;
